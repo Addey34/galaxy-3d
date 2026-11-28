@@ -129,7 +129,9 @@ test('approaching Paris, the tiles beyond the base come from the IGN', async ({
   await expect(look).toHaveValue('90');
   await expect(look).toHaveAttribute('aria-valuetext', /90/);
   expect(Math.abs((await aim()) - nadir)).toBeLessThan(0.01);
-  await page.locator('#sky-look-reset').click();
+  // Le clic est ENVOYÉ (comme dans `cloudShell.spec.ts`) : sur un coureur lent (EPYC 7763, run 46189599015),
+  // `click()` était FAIT (curseur revenu à 0) puis attendait 15 s des « scheduled navigations », trois fois.
+  await page.locator('#sky-look-reset').dispatchEvent('click');
   await expect(look).toHaveValue('0');
 
   for (const url of ign) {
