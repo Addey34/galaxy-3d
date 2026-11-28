@@ -3,7 +3,7 @@
   "id": "venus-magellan-gtdr",
   "type": "heightfield",
   "body": "venus",
-  "title": "Magellan Global Topographic Data Record, radar altimetry (MGN-V-RDRS-5-GDR-TOPOGRAPHIC-V1.0, sinusoidal, 22.76 pixels/degree)",
+  "title": "Magellan Global Topographic Data Record, radar altimetry (MGN-V-RDRS-5-GDR-TOPOGRAPHIC-V1.0): resampled grid of 22.76 pixels/degree, declared sampling resolution 9.28 km",
   "mission": "Magellan",
   "instrument": "Radar System (altimeter)",
   "manifest": "assets/height-tiles/venus/manifest.json",
