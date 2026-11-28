@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "venus-magellan-gtdr",
+  "type": "heightfield",
+  "body": "venus",
+  "title": "Magellan Global Topographic Data Record, radar altimetry (MGN-V-RDRS-5-GDR-TOPOGRAPHIC-V1.0): resampled grid of 22.76 pixels/degree, declared sampling resolution 9.28 km",
+  "mission": "Magellan",
+  "instrument": "Radar System (altimeter)",
+  "manifest": "assets/height-tiles/venus/manifest.json",
+  "generatedBy": "scripts/bake-surface-height-tiles.mjs",
+  "acquired": {
+    "interval": [["1990-09-15T16:22:14Z", "1992-09-14T02:27:41Z"]]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://pds-geosciences.wustl.edu/mgn/mgn-v-gxdr-v1/mg_3002/label/gtdrds.lbl"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds-geosciences.wustl.edu/missions/magellan/gxdr/"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Peter G. Ford, Massachusetts Institute of Technology",
+      "roles": ["producer"]
+    },
+    {
+      "name": "PDS Geosciences Node, Washington University in St. Louis",
+      "roles": ["host"],
+      "url": "https://pds-geosciences.wustl.edu/missions/magellan/gxdr/"
+    }
+  ],
+  "verified": "2026-11-28"
+}

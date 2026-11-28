@@ -1,0 +1,47 @@
+{
+  "$comment": "Écrit par pnpm surface:tiles. Ne pas éditer à la main : les tuiles portent le même quantum et le même offset dans leur propre en-tête.",
+  "id": "venus-magellan-gtdr",
+  "body": "venus",
+  "directory": "assets/height-tiles/venus/b71afa7e0bcd",
+  "format": {
+    "magic": "GXHT",
+    "version": 1,
+    "samples": 257
+  },
+  "quantumMetres": 1,
+  "offsetMetres": 0,
+  "datumRadiusKm": 6051,
+  "coordinateSystem": "Sinusoïdale (GTDR) reprojetée en équirectangulaire, sphère de 6051 km, longitudes Est",
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "referenceLevel": 0,
+    "tileSizePx": 256
+  },
+  "baseLevel": 4,
+  "coverage": [
+    {
+      "level": 4,
+      "global": true,
+      "sourcePixelsPerDegree": 22.755556,
+      "sourceProductId": "MGN-V-RDRS-5-GDR-TOPOGRAPHIC-V1.0",
+      "filled": {
+        "fraction": 0.0259,
+        "samples": 2774282,
+        "rule": "pyramide push-pull : moyenne des échantillons mesurés voisins, aucun détail ajouté"
+      }
+    }
+  ],
+  "elevationMetres": {
+    "minimum": -2985,
+    "maximum": 11399
+  },
+  "figure": {
+    "source": "sphere",
+    "renderRadiusKm": 6051.8,
+    "radiiKm": null
+  },
+  "figureFloorRatio": 0.999374,
+  "tiles": 512,
+  "bytes": 67650560
+}
