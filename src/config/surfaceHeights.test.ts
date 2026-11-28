@@ -700,3 +700,130 @@ describe('le relief se choisit par la grille de l’imagerie (lot 48)', () => {
     ).toBeNull();
   });
 });
+
+describe('reliefs de Mercure et de Vénus, contre des témoins PUBLIÉS (GAL-PLANETARY-RELIEF-001)', () => {
+  /** Le plus haut ou le plus bas échantillon cuit dans une boîte, au niveau donné, et où. */
+  function extreme(
+    setId: string,
+    level: number,
+    box: { west: number; east: number; south: number; north: number },
+    kind: 'max' | 'min'
+  ) {
+    const manifest = loadManifest(setById(setId).manifestPath);
+    const { rows, columns } = tileMatrix(level, manifest.matrix);
+    let best = {
+      metres: kind === 'max' ? -Infinity : Infinity,
+      lat: 0,
+      lon: 0,
+    };
+    for (let row = 0; row < rows; row += 1)
+      for (let column = 0; column < columns; column += 1) {
+        const b = tileBounds({ level, row, column }, manifest.matrix);
+        if (b.east < box.west || b.west > box.east) continue;
+        if (b.north < box.south || b.south > box.north) continue;
+        const tile = loadTile(manifest, { level, row, column });
+        for (let y = 0; y < tile.samples; y += 1)
+          for (let x = 0; x < tile.samples; x += 1) {
+            const lat =
+              b.north - ((b.north - b.south) * y) / (tile.samples - 1);
+            const lon = b.west + ((b.east - b.west) * x) / (tile.samples - 1);
+            if (lat < box.south || lat > box.north) continue;
+            if (lon < box.west || lon > box.east) continue;
+            const m = heightMetresAt(tile, x, y);
+            if (kind === 'max' ? m > best.metres : m < best.metres)
+              best = { metres: m, lat, lon };
+          }
+      }
+    return best;
+  }
+  /** Distance (km) sur une sphère entre deux points. */
+  const distanceKm = (
+    radiusKm: number,
+    a: { lat: number; lon: number },
+    b: { lat: number; lon: number }
+  ) => {
+    const r = Math.PI / 180;
+    const c =
+      Math.sin(a.lat * r) * Math.sin(b.lat * r) +
+      Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.cos((a.lon - b.lon) * r);
+    return radiusKm * Math.acos(Math.min(1, Math.max(-1, c)));
+  };
+
+  it('Mercure : les extrêmes publiés en 2016 (JHU APL : +4,48 km, −5,38 km dans Rachmaninoff)', () => {
+    const manifest = loadManifest(
+      setById('mercury-messenger-usgs-dem').manifestPath
+    );
+    expect(manifest.datumRadiusKm).toBe(2439.4);
+    expect(manifest.minElevationMetres).toBeGreaterThan(-5450);
+    expect(manifest.minElevationMetres).toBeLessThan(-5300);
+    expect(manifest.maxElevationMetres).toBeGreaterThan(4400);
+    expect(manifest.maxElevationMetres).toBeLessThan(4560);
+    // Le point le plus bas est DANS Rachmaninoff (UAI 14653 : 27,661° N, 57,37° E, 305 km), au niveau fin de
+    // l'aire cuite (53,4…61,9° x 25,3…30,9°).
+    const low = extreme(
+      'mercury-messenger-usgs-dem',
+      6,
+      { west: 54, east: 61, south: 26, north: 30.5 },
+      'min'
+    );
+    expect(low.metres).toBeLessThan(-5300);
+    expect(distanceKm(2439.4, low, { lat: 27.661, lon: 57.37 })).toBeLessThan(
+      305 / 2
+    );
+    // Aucun comblement : le MNT de l'USGS n'a pas de trou.
+    expect(
+      manifest.coverage.every((entry) => entry.filledFraction === undefined)
+    ).toBe(true);
+  });
+
+  it('Mercure : Caloris Planitia, qui franchit l’antiméridien, en deux emprises du même nom', () => {
+    const manifest = loadManifest(
+      setById('mercury-messenger-usgs-dem').manifestPath
+    );
+    const caloris = manifest.coverage.filter(
+      (entry) => entry.areaName === 'Caloris Planitia'
+    );
+    expect(caloris).toHaveLength(2);
+    for (const entry of caloris) {
+      expect(entry.bounds!.east - entry.bounds!.west).toBeLessThan(180);
+    }
+  });
+
+  it('Vénus : Maxwell Montes est le plus haut, à sa place ; Maat Mons à la sienne (radar altimétrique)', () => {
+    const manifest = loadManifest(setById('venus-magellan-gtdr').manifestPath);
+    expect(manifest.datumRadiusKm).toBe(6051);
+    const top = extreme(
+      'venus-magellan-gtdr',
+      4,
+      { west: -180, east: 180, south: -90, north: 90 },
+      'max'
+    );
+    // UAI 3766 : 65,2° N, 3,3° E, 797 km. Publié : environ 11 km au-dessus du rayon moyen (6 051,8 km).
+    expect(distanceKm(6051, top, { lat: 65.2, lon: 3.3 })).toBeLessThan(
+      797 / 2
+    );
+    const aboveMean = (6051 + top.metres / 1000 - 6051.8) * 1000;
+    expect(aboveMean).toBeGreaterThan(10000);
+    expect(aboveMean).toBeLessThan(12000);
+    // Maat Mons, UAI 3550 : 0,5° N, 194,6° E (−165,4°), 395 km : le sommet local est dans son disque.
+    const maat = extreme(
+      'venus-magellan-gtdr',
+      4,
+      { west: -170, east: -161, south: -4, north: 5 },
+      'max'
+    );
+    expect(distanceKm(6051, maat, { lat: 0.5, lon: -165.4 })).toBeLessThan(
+      395 / 2
+    );
+    expect(maat.metres - 800).toBeGreaterThan(7000);
+  });
+
+  it('Vénus : les trous de l’altimétrie de Magellan sont comblés ET déclarés, jamais une mesure', () => {
+    const manifest = loadManifest(setById('venus-magellan-gtdr').manifestPath);
+    const global = manifest.coverage.find(
+      (entry) => entry.bounds === undefined
+    )!;
+    expect(global.filledFraction).toBeGreaterThan(0.02);
+    expect(global.filledFraction).toBeLessThan(0.03);
+  });
+});
