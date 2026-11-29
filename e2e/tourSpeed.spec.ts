@@ -49,6 +49,19 @@ test.beforeEach(async ({ page }) => {
     localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
     localStorage.setItem('ssv-locale', 'en');
   });
+  // L'instant de DÉBUT de chaque image, noté avant que l'application n'y synchronise son horloge :
+  // posée au chargement du document, cette boucle s'inscrit la première, et chaque image réinscrit
+  // les deux dans le même ordre. C'est le temps réel de la valeur affichée ensuite.
+  await page.addInitScript(() => {
+    const frame = { at: 0, count: 0 };
+    (window as unknown as { __frame: typeof frame }).__frame = frame;
+    const tick = (): void => {
+      requestAnimationFrame(tick);
+      frame.at = performance.now();
+      frame.count++;
+    };
+    requestAnimationFrame(tick);
+  });
 });
 
 async function load(page: Page): Promise<void> {
@@ -80,129 +93,184 @@ async function speedUi(
   });
 }
 
-/** Deux réécritures effectives de l'horloge affichée (voir `waitForFreshClock`). */
-const FRESH_CLOCK_CHANGES = 2;
-/** À 1:1 une réécriture tombe chaque seconde : de la marge pour une machine chargée. */
-const FRESH_CLOCK_TIMEOUT = 20_000;
-
-/**
- * Attend que l'horloge AFFICHÉE ait été réécrite deux fois depuis l'appel.
- *
- * `ui/timePanel` ne réécrit `#clock-display` et `#date-input` que toutes les 250 ms. Le libellé
- * de vitesse, lui, change tout de suite : à la fermeture d'une visite qui imposait 200 000x, un
- * relevé pris aussitôt lit encore une heure d'AVANT la restitution, et la mesure de vitesse
- * inclut alors jusqu'à 250 ms de temps écoulé à 200 000x (+50 000 s : un échec mesuré à +2 412 s/s
- * au lieu de -23 760 s/s, GAL-RELEASE-013). Une réécriture observée APRÈS l'appel lit une horloge
- * postérieure à la restitution ; la seconde écarte une réécriture déjà en route. On observe un
- * CHANGEMENT de l'affichage, jamais un délai : à 1:1 il tombe chaque seconde, à haute vitesse à
- * chaque cycle, et un délai fixe ne garantirait rien sur une machine chargée.
- */
-async function waitForFreshClock(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    delete (window as unknown as { __clockWatch?: unknown }).__clockWatch;
-  });
-  await page.waitForFunction(
-    (changes) => {
-      const watch = window as unknown as {
-        __clockWatch?: { last: string; seen: number };
-      };
-      const shown =
-        (document.getElementById('date-input') as HTMLInputElement).value +
-        'T' +
-        document.getElementById('clock-display')!.textContent;
-      if (!watch.__clockWatch) {
-        watch.__clockWatch = { last: shown, seen: 0 };
-        return false;
-      }
-      if (shown !== watch.__clockWatch.last) {
-        watch.__clockWatch.last = shown;
-        watch.__clockWatch.seen++;
-      }
-      return watch.__clockWatch.seen >= changes;
-    },
-    FRESH_CLOCK_CHANGES,
-    { polling: 25, timeout: FRESH_CLOCK_TIMEOUT }
-  );
-}
-
-/**
- * La vitesse EFFECTIVE de l'horloge, SIGNÉE : le déplacement de la date et de l'heure de
- * simulation (lues ensemble, minuit compris) par seconde réelle sur deux relevés. Le premier ne
- * part qu'une fois l'affichage réécrit après l'appel (`waitForFreshClock`).
- */
-async function clockRate(page: Page): Promise<{
-  simSeconds: number;
-  elapsed: number;
-  rate: number;
-}> {
-  await waitForFreshClock(page);
-  const sample = (): Promise<{ sim: number; t: number }> =>
-    page.evaluate(() => {
-      const date = (document.getElementById('date-input') as HTMLInputElement)
-        .value;
-      const time = document.getElementById('clock-display')!.textContent!;
-      return {
-        sim: Date.parse(`${date}T${time}Z`) / 1000,
-        t: performance.now(),
-      };
-    });
-  const a = await sample();
-  await page.waitForTimeout(2000);
-  const b = await sample();
-  const simSeconds = b.sim - a.sim;
-  const elapsed = (b.t - a.t) / 1000;
-  return { simSeconds, elapsed, rate: simSeconds / elapsed };
+/** Une valeur affichée de l'horloge, avec le début de l'image qui l'a produite. */
+interface ClockSample {
+  /** Date et heure de simulation lues ensemble, en secondes. */
+  sim: number;
+  /** `performance.now()` au début de cette image, en millisecondes. */
+  t: number;
 }
 
 /** 6,6 h/s, la vitesse des deux positions de départ (80 en avant, 20 en arrière). */
 const SIX_POINT_SIX_HOURS = 23_760;
+/** Intervalles exigés à 6,6 h/s : assez pour qu'une image retenue ne fasse pas la médiane. */
+const FAST_INTERVALS = 8;
+/** À 1:1 l'affichage change une fois par seconde : deux intervalles couvrent la fenêtre. */
+const REAL_TIME_INTERVALS = 2;
+/** Durée minimale observée, en millisecondes. */
+const CLOCK_SPAN = 2_000;
+/**
+ * Délai de garde, pas un seuil : neuf réécritures sur des images de 5 s (les pics mesurés après
+ * un démarrage, `e2e/mainThread.ts`). Une horloge arrêtée échoue toujours, à l'expiration.
+ */
+const CLOCK_TIMEOUT = 45_000;
 
-function expectRate(
-  measured: { rate: number; simSeconds: number; elapsed: number },
+/**
+ * Les valeurs successives de l'horloge AFFICHÉE, datées par l'image qui les a produites.
+ *
+ * LIRE L'AFFICHAGE À UN INSTANT QUELCONQUE NE MESURE PAS UNE VITESSE (GAL-CI-RELIABILITY-001).
+ * `ui/timePanel` réécrit `#clock-display` toutes les 250 ms à partir de la dernière image : la
+ * valeur lue a l'âge de cette image, d'autant plus grand que les images sont longues. Deux
+ * lectures à 2 s d'écart, d'âges différents, se trompent d'une image ou plus (mesuré avec des
+ * images de 430 ms sur une horloge JUSTE : 18 900 et 28 300 s/s pour 23 685). Chaque valeur est
+ * donc relevée au moment de son écriture, avec le début de l'image qu'elle décrit.
+ *
+ * Seules les images postérieures à l'appel comptent : après une visite, une valeur d'AVANT la
+ * restitution (200 000x) ne peut pas entrer dans la mesure (GAL-RELEASE-013). On observe des
+ * CHANGEMENTS de l'affichage, jamais un délai ; au bout du délai de garde, on rend ce qu'on a,
+ * et `expectRate` échoue sur une horloge arrêtée.
+ */
+async function readClock(
+  page: Page,
   startSlider: number
-): void {
-  const info = JSON.stringify(measured);
+): Promise<ClockSample[]> {
+  return page.evaluate(
+    ({ intervals, span, timeout }) =>
+      new Promise<{ sim: number; t: number }[]>((resolve) => {
+        const frame = (
+          window as unknown as { __frame: { at: number; count: number } }
+        ).__frame;
+        const calledAt = frame.count;
+        const clock = document.getElementById('clock-display')!;
+        const date = document.getElementById('date-input') as HTMLInputElement;
+        const samples: { sim: number; t: number }[] = [];
+        // Rappelé après la réécriture ENTIÈRE du panneau : date et heure vont ensemble.
+        const observer = new MutationObserver(() => {
+          const last = samples[samples.length - 1];
+          if (frame.count === calledAt || last?.t === frame.at) return;
+          const sim = Date.parse(`${date.value}T${clock.textContent}Z`) / 1000;
+          samples.push({ sim, t: frame.at });
+          if (samples.length > intervals && frame.at - samples[0]!.t >= span)
+            done();
+        });
+        const guard = setTimeout(done, timeout);
+        function done(): void {
+          observer.disconnect();
+          clearTimeout(guard);
+          resolve(samples);
+        }
+        observer.observe(clock, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+      }),
+    {
+      intervals: startSlider === 50 ? REAL_TIME_INTERVALS : FAST_INTERVALS,
+      span: CLOCK_SPAN,
+      timeout: CLOCK_TIMEOUT,
+    }
+  );
+}
+
+/**
+ * La vitesse SIGNÉE de l'horloge, jugée sur ses valeurs successives.
+ *
+ * La MÉDIANE des intervalles, et non le total : le produit RETIENT la date tant que ses
+ * éphémérides ne sont pas arrivées (lot 17, D3), ce qu'une image chargée provoque en lecture
+ * rapide. C'est une attente voulue, tenue par `ephemerisClockGate.test.ts`, pas une vitesse. Une
+ * horloge arrêtée, trop lente, trop rapide ou lourdement retenue sur la moitié des intervalles
+ * échoue, et AUCUN intervalle ne peut aller à contresens.
+ */
+function expectRate(samples: ClockSample[], startSlider: number): void {
+  const rates = samples.slice(1).map((next, i) => {
+    const previous = samples[i]!;
+    return (next.sim - previous.sim) / ((next.t - previous.t) / 1000);
+  });
+  const sorted = [...rates].sort((a, b) => a - b);
+  const middle = (sorted.length - 1) / 2;
+  const median = (sorted[Math.floor(middle)]! + sorted[Math.ceil(middle)]!) / 2;
+  const first = samples[0];
+  const last = samples[samples.length - 1];
+  const simSeconds = first && last ? last.sim - first.sim : 0;
+  const elapsed = first && last ? (last.t - first.t) / 1000 : 0;
+  const info = JSON.stringify({
+    median: Math.round(median),
+    simSeconds,
+    elapsed: Math.round(elapsed * 1000) / 1000,
+    rates: rates.map(Math.round),
+  });
+  expect(elapsed, info).toBeGreaterThanOrEqual(CLOCK_SPAN / 1000);
   if (startSlider === 50) {
     // 1:1 : progression cohérente avec le temps réel, À LA PRÉCISION DE L'AFFICHAGE. L'heure se lit à la
     // seconde : sur une fenêtre de ~2 s, la lecture entière se trompe d'une seconde au plus, soit ±50 % en
     // taux. Le seuil en taux (0,5) tombait donc sur sa propre borne (run 45533132380 : 1 s simulée en
     // 2,029 s réelles, taux 0,493, vert au réessai). L'écart en SECONDES reste discriminant : une horloge
     // arrêtée ou doublée s'écarte de 2 s, la précision de lecture d'au plus 1 s (+ 0,25 s de marge).
-    expect(Math.abs(measured.simSeconds - measured.elapsed), info).toBeLessThan(
-      1.25
-    );
-  } else if (startSlider > 50) {
-    // En avant : le temps avance, à 6,6 h/s (la lecture est à la seconde près).
-    expect(measured.rate, info).toBeGreaterThan(SIX_POINT_SIX_HOURS * 0.5);
-    expect(measured.rate, info).toBeLessThan(SIX_POINT_SIX_HOURS * 1.5);
-  } else {
-    // En arrière : le temps RECULE, à la même magnitude.
-    expect(measured.rate, info).toBeLessThan(-SIX_POINT_SIX_HOURS * 0.5);
-    expect(measured.rate, info).toBeGreaterThan(-SIX_POINT_SIX_HOURS * 1.5);
+    expect(rates.length, info).toBeGreaterThanOrEqual(REAL_TIME_INTERVALS);
+    expect(Math.abs(simSeconds - elapsed), info).toBeLessThan(1.25);
+    return;
   }
+  expect(rates.length, info).toBeGreaterThanOrEqual(FAST_INTERVALS);
+  // En avant le temps avance, en arrière il RECULE, à la même magnitude.
+  const direction = startSlider > 50 ? 1 : -1;
+  const slowest = Math.min(...rates.map((rate) => rate * direction));
+  expect(slowest, info).toBeGreaterThanOrEqual(0);
+  expect(median * direction, info).toBeGreaterThan(SIX_POINT_SIX_HOURS * 0.5);
+  expect(median * direction, info).toBeLessThan(SIX_POINT_SIX_HOURS * 1.5);
 }
 
-test('la mesure refuse un mauvais signe, un mauvais module et une lecture trop précoce', () => {
-  // Un relevé sur 2 s : le taux suffit aux grandes vitesses, les secondes comptent à 1:1.
-  const at = (rate: number, simSeconds = rate * 2, elapsed = 2) => ({
-    rate,
-    simSeconds,
-    elapsed,
-  });
-  expect(() => expectRate(at(-SIX_POINT_SIX_HOURS), 20)).not.toThrow();
-  expect(() => expectRate(at(SIX_POINT_SIX_HOURS), 20)).toThrow();
-  // Le relevé trop précoce mesuré le 2026-11-13 : le temps de la visite (200 000x) y est mêlé.
-  expect(() => expectRate(at(2_412), 20)).toThrow();
-  expect(() => expectRate(at(-SIX_POINT_SIX_HOURS), 80)).toThrow();
-  expect(() => expectRate(at(1), 80)).toThrow();
-  expect(() => expectRate(at(1), 50)).not.toThrow();
-  expect(() => expectRate(at(SIX_POINT_SIX_HOURS), 50)).toThrow();
-  // 1:1 à la seconde près : le relevé du run 45533132380 (1 s en 2,029 s) est juste, une horloge arrêtée
-  // ou doublée ne l'est pas.
-  expect(() => expectRate(at(1 / 2.029, 1, 2.029), 50)).not.toThrow();
-  expect(() => expectRate(at(3 / 2.01, 3, 2.01), 50)).not.toThrow();
-  expect(() => expectRate(at(0, 0, 2.02), 50)).toThrow();
-  expect(() => expectRate(at(4 / 2.01, 4, 2.01), 50)).toThrow();
+test('la mesure refuse un mauvais signe, un mauvais module et une horloge arrêtée', () => {
+  // Des valeurs successives espacées d'une image : une vitesse par intervalle.
+  const series = (rates: number[], step = 0.4): ClockSample[] => {
+    const samples = [{ sim: 1_800_000_000, t: 5_000 }];
+    for (const rate of rates) {
+      const last = samples[samples.length - 1]!;
+      samples.push({ sim: last.sim + rate * step, t: last.t + step * 1000 });
+    }
+    return samples;
+  };
+  const steady = (rate: number, count = 8): ClockSample[] =>
+    series(Array<number>(count).fill(rate));
+  const six = SIX_POINT_SIX_HOURS;
+
+  expect(() => expectRate(steady(six), 80)).not.toThrow();
+  expect(() => expectRate(steady(-six), 20)).not.toThrow();
+  // Signe, module : la vitesse de la visite (200 000x) ou 1:1 restées après elle.
+  expect(() => expectRate(steady(-six), 80)).toThrow();
+  expect(() => expectRate(steady(six), 20)).toThrow();
+  expect(() => expectRate(steady(200_000), 80)).toThrow();
+  expect(() => expectRate(steady(1), 80)).toThrow();
+  expect(() => expectRate(steady(six * 0.4), 80)).toThrow();
+  // Un seul intervalle à contresens suffit.
+  expect(() =>
+    expectRate(series([six, six, six, -six, six, six, six, six]), 80)
+  ).toThrow();
+  // Une date retenue le temps d'une image (D3) n'est pas une mauvaise vitesse...
+  expect(() =>
+    expectRate(series([six, six, six / 4, six, six, six / 3, six, six]), 80)
+  ).not.toThrow();
+  // ...une horloge retenue plus de la moitié du temps, si ; une horloge arrêtée ne réécrit plus
+  // rien et n'a pas assez de valeurs.
+  expect(() =>
+    expectRate(series([six, 0, 0, six / 5, 0, six / 5, six, six / 5]), 80)
+  ).toThrow();
+  expect(() => expectRate(steady(six, 3), 80)).toThrow();
+  expect(() => expectRate([], 80)).toThrow();
+
+  // 1:1, à la seconde près : le relevé du run 45533132380 (1 s en 2,029 s) est juste, une horloge
+  // arrêtée ou doublée ne l'est pas, ni la vitesse d'avant la visite.
+  const seconds = (simSeconds: number): ClockSample[] => [
+    { sim: 0, t: 0 },
+    { sim: Math.floor(simSeconds / 2), t: 1_015 },
+    { sim: simSeconds, t: 2_029 },
+  ];
+  expect(() => expectRate(seconds(1), 50)).not.toThrow();
+  expect(() => expectRate(seconds(3), 50)).not.toThrow();
+  expect(() => expectRate(seconds(0), 50)).toThrow();
+  expect(() => expectRate(seconds(4), 50)).toThrow();
+  expect(() => expectRate(steady(six), 50)).toThrow();
+  expect(() => expectRate([], 50)).toThrow();
 });
 
 async function startTour(page: Page, index: number): Promise<void> {
@@ -299,7 +367,7 @@ for (const [name, viewport] of [
         expect(after.aria).toBe(start.label);
         expect(after.value).toBe(start.slider);
         expect(after.capped).toBe(false);
-        expectRate(await clockRate(page), start.slider);
+        expectRate(await readClock(page, start.slider), start.slider);
       });
     }
 
@@ -320,7 +388,7 @@ for (const [name, viewport] of [
       expect(after.label).toBe(FORWARD.label);
       expect(after.aria).toBe(FORWARD.label);
       expect(after.value).toBe(FORWARD.slider);
-      expectRate(await clockRate(page), FORWARD.slider);
+      expectRate(await readClock(page, FORWARD.slider), FORWARD.slider);
     });
   });
 }
