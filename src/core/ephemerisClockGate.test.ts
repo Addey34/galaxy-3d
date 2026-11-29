@@ -203,6 +203,16 @@ describe('l’horloge attend ses octets (D3)', () => {
     expect(h.dateMs()).toBe(10 * DAY_MS);
   });
 
+  it('après une pause, la reprise repart de la date figée, sans rattraper le temps écoulé', () => {
+    const h = makeGateHarness();
+    h.setDate(DAY_MS);
+    h.mechanics.update(1);
+    h.mechanics.update(0); // pause
+    h.setDate(30 * DAY_MS); // ce que l'horloge rendrait si la pause comptait
+    h.mechanics.update(1);
+    expect(h.dateMs()).toBe(DAY_MS);
+  });
+
   it('prend de l’avance AVANT d’en avoir besoin, selon la vitesse', () => {
     const h = makeGateHarness();
     h.setTimeScale(86_400); // un jour simulé par seconde réelle

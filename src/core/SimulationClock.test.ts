@@ -67,6 +67,62 @@ describe('SimulationClock', () => {
     expect(drift).toBeLessThanOrEqual(realElapsed * 31_557_600);
   });
 
+  describe('un changement de vitesse ne perd pas de temps', () => {
+    // Temps réel commandé à la main : une image synchronise, puis la vitesse est reposée plus
+    // tard, comme le fait le plafond de débit entre deux images.
+    const START = Date.UTC(2026, 10, 29);
+    const SCALE = 23_760;
+    let now = START;
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+    const running = (): SimulationClock => {
+      now = START;
+      vi.spyOn(Date, 'now').mockImplementation(() => now);
+      const clock = new SimulationClock();
+      clock.setTimeScale(SCALE);
+      clock.syncToRealTime(now);
+      return clock;
+    };
+
+    it('réaffirmer la même vitesse entre deux images ne ralentit pas l’horloge', () => {
+      const clock = running();
+      const from = clock.date.getTime();
+      // Dix images de 400 ms, la vitesse reposée 100 ms après chacune.
+      for (let image = 0; image < 10; image++) {
+        now += 100;
+        clock.setTimeScale(SCALE);
+        now += 300;
+        clock.syncToRealTime(now);
+      }
+      expect(clock.date.getTime() - from).toBe(4_000 * SCALE);
+    });
+
+    it('avant le changement à l’ancienne vitesse, après à la nouvelle', () => {
+      const clock = running();
+      const from = clock.date.getTime();
+      now += 400;
+      clock.setTimeScale(-60);
+      // La date affichée n'avance qu'à l'image suivante.
+      expect(clock.date.getTime()).toBe(from);
+      now += 100;
+      clock.syncToRealTime(now);
+      expect(clock.date.getTime() - from).toBe(400 * SCALE + 100 * -60);
+    });
+
+    it('en pause, changer de vitesse puis reprendre repart de la date figée', () => {
+      const clock = running();
+      const frozen = clock.date.getTime();
+      now += 3_600_000; // une heure de pause, aucune image synchronisée
+      clock.setTimeScale(86_400);
+      expect(clock.date.getTime()).toBe(frozen);
+      clock.holdAt(clock.date); // ce que fait la reprise (`OrbitalMechanics.update`)
+      now += 100;
+      clock.syncToRealTime(now);
+      expect(clock.date.getTime() - frozen).toBe(100 * 86_400);
+    });
+  });
+
   describe('une seule lecture du temps réel par opération', () => {
     // Chaque appel à `Date.now()` avance d'une milliseconde : le pire cas d'un appareil lent,
     // où l'horloge système tourne entre deux lectures. À un an par seconde, une milliseconde
