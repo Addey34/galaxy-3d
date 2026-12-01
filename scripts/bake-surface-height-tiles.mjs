@@ -58,6 +58,17 @@ import {
   readInt16Strips,
   reprojectGtdrSinusoidal,
 } from './height-sources.mjs';
+import {
+  buildCoverageMask,
+  cropPadding,
+  ellipsoidResidual,
+  float32EquirectangularGrid,
+  parsePds4Dtm,
+  readFloat32Raw,
+  readFloat32Strips,
+  transitionToReference,
+  triaxialRadiusM,
+} from './icy-sources.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TARGETS = join(ROOT, 'scripts', 'surface-height-targets.json');
@@ -1004,6 +1015,194 @@ async function loadGtdrBase(set, cacheDir) {
 }
 
 /**
+ * LE SOCLE D'UN MNT RELATIF À UN ELLIPSOÏDE TRIAXIAL (GAL-ICY-WORLDS-001, Encelade) : GeoTIFF flottant
+ * équirectangulaire dont les hauteurs sont des KILOMÈTRES au-dessus de l'ellipsoïde de référence de la source.
+ * Le cuiseur ne place que des RAYONS : chaque échantillon devient (rayon de l'ellipsoïde dans sa direction +
+ * hauteur) − rayon de référence du manifeste. La référence est lue dans l'article de la source (déclarée dans
+ * la cible) puis CONFRONTÉE aux octets (`ellipsoidResidual`) : un résidu à trois axes hors de la borne fait
+ * échouer la cuisson. L'unité est confrontée de la même façon (relief rms plausible), l'étiquette ne la dit pas.
+ */
+async function loadEllipsoidalGeoTiffBase(set, cacheDir) {
+  const src = set.base.ellipsoidalGeoTiff;
+  const name = src.url.split('/').pop();
+  const bytes = await cachedFile(src.url, cacheDir);
+  const grid = float32EquirectangularGrid(readTiffTags(bytes), name, {
+    paddingRows: src.paddingRows ?? 0,
+    paddingColumns: src.paddingColumns ?? 0,
+  });
+  const MISSING = -1e30;
+  const full = readFloat32Strips(bytes, grid, name);
+  const heights = cropPadding(full, grid, (v) => v < MISSING);
+  const unitMetres = src.heightUnitMetres;
+  const datumKm = src.datumRadiusKm;
+  const radii = src.reference.radiiKm;
+  // Les hauteurs en mètres, pour la confrontation.
+  const heightsM = new Float32Array(heights.length);
+  let sumSquares = 0;
+  for (let k = 0; k < heights.length; k += 1) {
+    heightsM[k] = heights[k] * unitMetres;
+    sumSquares += heightsM[k] * heightsM[k];
+  }
+  const rms = Math.sqrt(sumSquares / heights.length);
+  if (rms < src.plausibleRmsMetres[0] || rms > src.plausibleRmsMetres[1])
+    throw new Error(
+      `${name} : relief de ${rms.toFixed(3)} m rms avec l'unité déclarée (${unitMetres} m), hors de la plage ` +
+        `plausible ${src.plausibleRmsMetres.join(' à ')} m : l'unité est fausse`
+    );
+  const residual = ellipsoidResidual(heightsM, grid.width, grid.height);
+  const worst = Math.max(...residual.deltaM.map(Math.abs));
+  console.log(
+    `source ${name} : ${grid.width} x ${grid.height} (remplissage retiré : ${grid.paddingRows} ligne, ` +
+      `${grid.paddingColumns} colonne), ${grid.pixelsPerDegree.toFixed(5)} px/degré (publié ${grid.nominalPixelsPerDegree.toFixed(5)}), ` +
+      `relief ${rms.toFixed(1)} m rms, résidu à trois axes ${residual.deltaM.map((d) => d.toFixed(1)).join(' / ')} m ` +
+      `(moyenne ${residual.meanM.toFixed(1)} m), emprise déclarée à ${grid.gridMismatchDeg.toFixed(4)}° du globe`
+  );
+  if (worst > src.maxAxisResidualMetres)
+    throw new Error(
+      `${name} : résidu à trois axes de ${worst.toFixed(1)} m, au-delà de ${src.maxAxisResidualMetres} m : ` +
+        `les hauteurs ne sont pas relatives à l'ellipsoïde ${radii.join(' x ')} km`
+    );
+  // Rayon au-dessus de la sphère du manifeste : (rayon de l'ellipsoïde + hauteur) − rayon de référence.
+  const samples = new Float32Array(grid.width * grid.height);
+  for (let row = 0; row < grid.height; row += 1) {
+    const latitude = 90 - (row + 0.5) / grid.pixelsPerDegree;
+    for (let col = 0; col < grid.width; col += 1) {
+      const longitude = grid.westDeg + (col + 0.5) / grid.pixelsPerDegree;
+      samples[row * grid.width + col] =
+        triaxialRadiusM(radii, latitude, longitude) -
+        datumKm * 1000 +
+        heightsM[row * grid.width + col];
+    }
+  }
+  const baseLabel = {
+    productId: name,
+    coordinateSystem:
+      `Équirectangulaire (sphère de projection ${grid.radiusKm} km), hauteurs rapportées à l'ellipsoïde ` +
+      `triaxial ${radii.join(' x ')} km puis converties en rayons au-dessus de ${datumKm} km, longitudes Est`,
+    pixelsPerDegree: grid.pixelsPerDegree,
+    westDeg: grid.westDeg,
+    eastDeg: grid.eastDeg,
+    northDeg: grid.northDeg,
+    southDeg: grid.southDeg,
+    lines: grid.height,
+    lineSamples: grid.width,
+    quantumMetres: 1,
+    tileQuantumMetres: src.quantumMetres,
+    radiusKm: datumKm,
+  };
+  let sourceMin = Infinity;
+  let sourceMax = -Infinity;
+  for (let k = 0; k < heightsM.length; k += 1) {
+    if (heightsM[k] < sourceMin) sourceMin = heightsM[k];
+    if (heightsM[k] > sourceMax) sourceMax = heightsM[k];
+  }
+  return {
+    baseLabel,
+    baseDem: new DemGrid(baseLabel, samples),
+    samples,
+    water: null,
+    geoid: null,
+    reference: {
+      kind: 'triaxial-ellipsoid',
+      radiiKm: radii,
+      source: src.reference.source,
+      heightUnit: `${unitMetres} m`,
+      sourceElevationMetres: {
+        minimum: Number(sourceMin.toFixed(1)),
+        maximum: Number(sourceMax.toFixed(1)),
+      },
+      axisResidualMetres: residual.deltaM.map((d) => Number(d.toFixed(1))),
+      rmsMetres: Number(rms.toFixed(1)),
+      verticalPrecisionMetres: src.verticalPrecisionMetres,
+      gridMismatchDeg: Number(grid.gridMismatchDeg.toFixed(5)),
+    },
+  };
+}
+
+/**
+ * LE SOCLE D'UN MNT PDS4 PARTIELLEMENT MESURÉ (GAL-ICY-WORLDS-001, Pluton et Charon de New Horizons) : étiquette
+ * `.lblx` vérifiée, tableau brut de flottants en mètres au-dessus de la sphère de référence, valeur absente
+ * 0xFF7FFFFB sur plus de la moitié du globe. Les échantillons sans mesure ne sont PAS inventés : ils valent la
+ * sphère de référence, et une transition de `fadeKm` ramène la dernière mesure vers elle (voir
+ * `icy-sources.transitionToReference`). Le masque de couverture et les parts sont écrits au manifeste.
+ */
+async function loadPds4DtmBase(set, cacheDir) {
+  const src = set.base.pds4Dtm;
+  const labelName = src.label.split('/').pop();
+  const imageName = src.image.split('/').pop();
+  const label = parsePds4Dtm(
+    (await cachedFile(src.label, cacheDir)).toString('utf8'),
+    labelName
+  );
+  const bytes = await cachedFile(src.image, cacheDir);
+  const { values, minimum, maximum } = readFloat32Raw(bytes, label, imageName);
+  let measuredSamples = 0;
+  for (let k = 0; k < values.length; k += 1)
+    if (!Number.isNaN(values[k])) measuredSamples += 1;
+  console.log(
+    `source ${imageName} : ${label.samples} x ${label.lines} à ${label.pixelsPerDegree} px/degré, rayon de ` +
+      `référence ${label.radiusKm} km, ${((100 * measuredSamples) / values.length).toFixed(1)} % des échantillons ` +
+      `mesurés (par cellule), extrêmes lus ${minimum.toFixed(1)} à ${maximum.toFixed(1)} m, ` +
+      `grille à ${label.gridMismatchDeg.toFixed(4)}° du globe`
+  );
+  const transition = transitionToReference(values, label.samples, label.lines, {
+    radiusKm: label.radiusKm,
+    fadeKm: src.fadeKm,
+  });
+  const mask = buildCoverageMask(transition.state, label.samples, label.lines, {
+    cellDeg: src.maskCellDeg,
+    westDeg: label.westDeg,
+  });
+  const cellShare = (state) =>
+    mask.cells.reduce((n, c) => n + (c === state ? 1 : 0), 0) /
+    mask.cells.length;
+  console.log(
+    `couverture (aire) : mesuré ${(100 * transition.fractions.measured).toFixed(1)} %, transition ` +
+      `${(100 * transition.fractions.edge).toFixed(1)} % (${src.fadeKm} km), sans mesure ` +
+      `${(100 * transition.fractions.none).toFixed(1)} % ; masque ${mask.columns} x ${mask.rows} cellules de ` +
+      `${src.maskCellDeg}° (mesurées ${(100 * cellShare(0)).toFixed(1)} %, bord ${(100 * cellShare(1)).toFixed(1)} %, ` +
+      `sans mesure ${(100 * cellShare(2)).toFixed(1)} %, en nombre de cellules)`
+  );
+  const baseLabel = {
+    productId: imageName,
+    coordinateSystem: `Équirectangulaire, sphère de ${label.radiusKm} km, longitudes Est, méridien central ${label.centerLongDeg}°`,
+    pixelsPerDegree: label.gridPixelsPerDegree,
+    westDeg: label.westDeg,
+    eastDeg: label.eastDeg,
+    northDeg: label.northDeg,
+    southDeg: label.southDeg,
+    lines: label.lines,
+    lineSamples: label.samples,
+    quantumMetres: 1,
+    tileQuantumMetres: src.quantumMetres,
+    radiusKm: label.radiusKm,
+  };
+  // Les cellules décodées ne vont pas au manifeste : il porte `data`, leur forme compacte.
+  const { cells: _cells, ...maskForManifest } = mask;
+  return {
+    baseLabel,
+    baseDem: new DemGrid(baseLabel, values),
+    samples: values,
+    water: null,
+    geoid: null,
+    measurement: {
+      measuredFraction: Number(transition.fractions.measured.toFixed(4)),
+      edgeFraction: Number(transition.fractions.edge.toFixed(4)),
+      noneFraction: Number(transition.fractions.none.toFixed(4)),
+      transitionKm: src.fadeKm,
+      rule: 'mesuré : la valeur du MNT ; transition : surface lisse tendue depuis le bord mesuré, ramenée à la sphère de référence sur la largeur déclarée ; sans mesure : la sphère de référence (aucun relief)',
+      measuredElevationMetres: {
+        minimum: Number(minimum.toFixed(1)),
+        maximum: Number(maximum.toFixed(1)),
+        declaredByLabel: label.declaredStatistics !== null,
+      },
+      gridMismatchDeg: Number(label.gridMismatchDeg.toFixed(5)),
+      mask: maskForManifest,
+    },
+  };
+}
+
+/**
  * Un GeoTIFF flottant d'ETOPO, lu en entier : ses balises (emprise EXACTE attendue, le globe par
  * défaut) et ses valeurs. Une source à trous est refusée : on ne comble pas.
  */
@@ -1266,13 +1465,19 @@ async function bakeSet(set, { cacheDir, dryRun }) {
     geoid,
     fine: fineContext,
     filled,
+    measurement,
+    reference,
   } = set.base.geotiff
     ? await loadGeoTiffBase(set, cacheDir)
     : set.base.projectedGeoTiff
       ? await loadProjectedGeoTiffBase(set, cacheDir)
       : set.base.gtdr
         ? await loadGtdrBase(set, cacheDir)
-        : await loadPdsBase(set, cacheDir);
+        : set.base.ellipsoidalGeoTiff
+          ? await loadEllipsoidalGeoTiffBase(set, cacheDir)
+          : set.base.pds4Dtm
+            ? await loadPds4DtmBase(set, cacheDir)
+            : await loadPdsBase(set, cacheDir);
   const poles = {
     north: baseDem.rowMean(0),
     south: baseDem.rowMean(baseLabel.lines - 1),
@@ -1377,6 +1582,8 @@ async function bakeSet(set, { cacheDir, dryRun }) {
           },
         }
       : {}),
+    // Une grille globale n'est pas une couverture complète (Pluton, Charon) : les parts et le masque.
+    ...(measurement ? { measurement } : {}),
   });
 
   // ETOPO 15″ SUR LES GRANDS RELIEFS (lot 48, pas 8). À 60″, à 3 km du sol, les crêtes sont rondes
@@ -1908,6 +2115,9 @@ async function bakeSet(set, { cacheDir, dryRun }) {
       minimum: Number(minElevation.toFixed(1)),
       maximum: Number(maxElevation.toFixed(1)),
     },
+    // Quand la source est relative à un ellipsoïde (Encelade), ses hauteurs d'origine, et pas seulement
+    // les rayons posés : les altitudes ci-dessus incluent l'aplatissement du corps.
+    ...(reference ? { elevationReference: reference } : {}),
     // Le globe que l'application dessine, et le facteur qui met son enveloppe sous le relief
     // (arrondi PAR DÉFAUT au millionième : arrondir au plus proche pourrait la remonter au-dessus).
     figure: {

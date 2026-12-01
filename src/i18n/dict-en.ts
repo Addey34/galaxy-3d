@@ -445,6 +445,12 @@ export const en = {
   'surface.relief.acquired': 'heights measured from {from} to {to}',
   'surface.relief.filled':
     '{percent}% of the surface without measurement, filled by interpolation',
+  'surface.relief.coverage':
+    '{measured}% of the surface measured, {edge}% interpolated over {km} km at the edge of the measured area, {none}% without measurement (reference sphere, no relief)',
+  'surface.relief.here.none':
+    'no measurement under the view: the ground drawn is the reference sphere, not a measured surface',
+  'surface.relief.here.edge':
+    'edge of the measured area: relief interpolated toward the reference sphere',
   'surface.buildings.headline':
     '3D buildings: {count}. Height colour shows where it comes from. Roofs are drawn flat.',
   'surface.buildings.origin.measured': 'measured',

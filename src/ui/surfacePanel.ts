@@ -384,7 +384,24 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
             percent: decimals(reliefState.filledFraction * 100, 1),
           })
         );
+      // Une grille globale n'est pas une couverture complète (GAL-ICY-WORLDS-001) : les parts du globe, puis ce que
+      // le sol est sous la visée quand il n'est pas une mesure.
+      const partial = reliefState.measurement;
+      if (partial) {
+        reliefParts.push(
+          t('surface.relief.coverage', {
+            measured: decimals(partial.measuredFraction * 100, 1),
+            edge: decimals(partial.edgeFraction * 100, 1),
+            km: decimals(partial.transitionKm, 0),
+            none: decimals(partial.noneFraction * 100, 1),
+          })
+        );
+        if (partial.here !== 'measured')
+          reliefParts.push(t(`surface.relief.here.${partial.here}`));
+      }
       relief.textContent = reliefParts.join(' · ');
+      if (partial) badge.dataset['coverage'] = partial.here;
+      else delete badge.dataset['coverage'];
       badge.dataset['relief'] = String(reliefState.level);
       badge.dataset['reliefM'] = reliefState.groundResolutionM.toFixed(1);
       // Lu par `?debug-surface` : l'altitude du sol, qui n'est pas celle du rayon de référence.
@@ -392,6 +409,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
         badge.dataset['ground'] = reliefState.groundElevationM.toFixed(0);
       else delete badge.dataset['ground'];
     } else {
+      delete badge.dataset['coverage'];
       delete badge.dataset['relief'];
       delete badge.dataset['reliefM'];
       delete badge.dataset['ground'];

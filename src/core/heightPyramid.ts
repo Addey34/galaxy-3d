@@ -17,6 +17,7 @@
  *    (registre grille, 2^n échantillons par côté plus un), ce qui garantit aussi que deux
  *    carreaux voisins partagent exactement les mêmes hauteurs sur leur bord commun.
  */
+import type { HeightCoverageMask } from './heightCoverageMask';
 import {
   tileBounds,
   type TileBounds,
@@ -34,10 +35,32 @@ export interface HeightCoverageEntry {
   /** Nom publié de l'aire, quand c'en est une (répertoire de nomenclature de l'UAI). */
   areaName?: string;
   /**
+   * Le disque publié de la formation (centre et rayon du répertoire de l'UAI), à ne pas confondre avec l'emprise
+   * cuite, un rectangle qui la déborde largement (celle de Sputnik Planitia couvre 95° de large). Le bandeau ne
+   * nomme l'aire que sous la visée qui est dans ce disque, élargi de 25 % comme l'emprise.
+   */
+  areaDisk?: { latitudeDeg: number; longitudeDeg: number; radiusKm: number };
+  /**
    * Part de l'aire de cette entrée COMBLÉE faute de mesure (0 à 1), déclarée par le cuiseur (trous de
    * l'altimétrie de Magellan, GAL-PLANETARY-RELIEF-001) : jamais présentée comme une mesure.
    */
   filledFraction?: number;
+  /**
+   * Une grille globale n'est pas une couverture complète (GAL-ICY-WORLDS-001) : la part mesurée, celle de la
+   * transition interpolée vers la sphère de référence et celle sans mesure, et le masque qui dit laquelle
+   * s'applique en un point. Présent sur le socle d'un relief partiellement mesuré (Pluton, Charon).
+   */
+  measurement?: HeightMeasurement;
+}
+
+/** Ce qu'un relief partiellement mesuré déclare de sa couverture, parts pondérées par l'aire. */
+export interface HeightMeasurement {
+  measuredFraction: number;
+  edgeFraction: number;
+  noneFraction: number;
+  /** Largeur, en km, de la transition qui ramène la dernière mesure vers la sphère de référence. */
+  transitionKm: number;
+  mask: HeightCoverageMask;
 }
 
 /** La tuile de hauteurs retenue, et l'entrée de couverture qui la fournit. */
@@ -156,4 +179,31 @@ export function patchSegments(span: number, cap: number): number {
   let segments = Math.max(1, span);
   while (segments > cap && segments % 2 === 0) segments /= 2;
   return Math.max(1, segments);
+}
+
+/**
+ * Le nom de l'aire d'une entrée de couverture, seulement si la visée est DANS son disque publié (élargi de 25 %).
+ * L'emprise cuite est un rectangle qui déborde la formation : sous Burney, le bandeau disait « aire nommée Sputnik
+ * Planitia » (première plongée sur Pluton, GAL-ICY-WORLDS-001). Sans disque déclaré, le nom reste (anciens
+ * manifestes). Plancher d'un demi-degré d'arc : une aire de quelques mètres (Statio Tranquillitatis, 0,01 km) est
+ * cuite dans une boîte d'au moins ce rayon, et la nommer ne demande pas de viser à quelques mètres près.
+ */
+export function areaNameUnder(
+  entry: HeightCoverageEntry,
+  centre: { latitudeDeg: number; longitudeDeg: number },
+  radiusKm: number
+): string | null {
+  if (!entry.areaName) return null;
+  const disk = entry.areaDisk;
+  if (!disk) return entry.areaName;
+  const r = Math.PI / 180;
+  const c =
+    Math.sin(centre.latitudeDeg * r) * Math.sin(disk.latitudeDeg * r) +
+    Math.cos(centre.latitudeDeg * r) *
+      Math.cos(disk.latitudeDeg * r) *
+      Math.cos((centre.longitudeDeg - disk.longitudeDeg) * r);
+  const distanceKm = radiusKm * Math.acos(Math.min(1, Math.max(-1, c)));
+  return distanceKm <= Math.max(disk.radiusKm * 1.25, radiusKm * 0.5 * r)
+    ? entry.areaName
+    : null;
 }

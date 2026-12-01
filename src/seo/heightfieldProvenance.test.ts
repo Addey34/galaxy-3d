@@ -91,4 +91,37 @@ describe('relief de /sources : socle, boîtes de grand relief, aires nommées', 
     expect(p.reliefBoxes).not.toBeNull();
     expect(p.reliefBoxes!.level).toBeGreaterThan(p.baseLevel);
   });
+
+  it('lit la couverture partielle d’un relief (Pluton, Charon : une grille globale n’est pas une couverture complète)', () => {
+    const p = heightfieldProvenance(product, {
+      matrix,
+      tiles: 1,
+      bytes: 1,
+      coverage: [
+        {
+          level: 4,
+          global: true,
+          measurement: {
+            measuredFraction: 0.452,
+            edgeFraction: 0.009,
+            noneFraction: 0.539,
+            transitionKm: 20,
+          },
+        },
+      ],
+    });
+    expect(p.partialCoverage).toEqual({
+      measured: 0.452,
+      edge: 0.009,
+      none: 0.539,
+      transitionKm: 20,
+    });
+    const whole = heightfieldProvenance(product, {
+      matrix,
+      tiles: 1,
+      bytes: 1,
+      coverage: [{ level: 4, global: true }],
+    });
+    expect(whole.partialCoverage).toBeNull();
+  });
 });
