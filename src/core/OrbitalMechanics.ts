@@ -285,7 +285,7 @@ export class OrbitalMechanics {
     if (!isPaused) {
       // Au premier frame après une reprise, on réancre l'horloge sur l'instant présent
       // pour que la date simulée reparte d'où elle était (sans saut en avant).
-      if (this._prevPaused) this.clock.setTimeScale(this.clock.timeScale);
+      if (this._prevPaused) this.clock.holdAt(this.clock.date);
       this.clock.syncToRealTime();
       this._holdOnMissingWindows(prevMs);
       // Compté en temps RÉEL : c'est la durée que le lecteur subit, pas celle que la date

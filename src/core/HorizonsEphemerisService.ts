@@ -38,6 +38,11 @@ import {
   type HeldSpan,
   type StoreInventory,
 } from './ephemerisStore';
+import {
+  browserResourceSource,
+  TransferEndLookup,
+  type ResourceSourceFactory,
+} from './networkTiming';
 import { TransferRateMeter } from './transferRate';
 import Logger from '@/utils/Logger';
 
@@ -199,6 +204,11 @@ export interface EphemerisLoadOptions {
    */
   now?: () => number;
   /**
+   * D'où viennent les fins de transfert (`core/networkTiming`). Le navigateur par défaut ; un test
+   * en injecte une pour que la mesure du débit soit exacte au lieu de dépendre de Chromium.
+   */
+  resourceEntries?: ResourceSourceFactory;
+  /**
    * Le magasin de cet appareil (lot 17E). `undefined` : on l'ouvre si le navigateur en a un.
    * `null` : on n'en veut pas, ce que demandent les tests qui mesurent le RÉSEAU.
    */
@@ -284,6 +294,7 @@ interface LoadPolicy {
   retryDelaysMs: readonly number[];
   wait: (ms: number) => Promise<void>;
   now: () => number;
+  resourceEntries: ResourceSourceFactory;
 }
 
 export interface HorizonsBodyManifest {
@@ -492,7 +503,7 @@ async function readHeld(
  * plusieurs gigabits par seconde, donc AUCUN plafond de vitesse à afficher (lot 17D) — puis la
  * date se remettrait à attendre en silence dès la première fenêtre réellement manquante.
  * Défaut vu en écrivant cette phase, pas en la relisant : c'est pourquoi la lecture du magasin
- * se fait avant `TransferRateMeter.begin`, et non à l'intérieur de `fetchBody`.
+ * se fait avant la mesure du débit, et non à l'intérieur de `fetchBody`.
  */
 interface FetchedBody {
   readonly body: LoadedBody;
@@ -639,6 +650,31 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
    */
   private readonly _rate = new TransferRateMeter();
 
+  /**
+   * La fin du TRANSFERT de chaque requête, telle que le navigateur la voit, pour que le débit
+   * ne compte pas l'attente du fil principal comme du lien (`core/networkTiming`).
+   */
+  private _ends: TransferEndLookup | null = null;
+
+  private _lookup(policy: LoadPolicy): TransferEndLookup {
+    return (this._ends ??= new TransferEndLookup(policy.resourceEntries));
+  }
+
+  /**
+   * Quand le lien a fini de servir la requête partie à `startedAt`, bornée à `[startedAt, now]` :
+   * une entrée hors de cet intervalle n'est pas celle de cette requête. Sans entrée, `now` : la
+   * mesure redevient celle d'avant, jamais un débit inventé.
+   */
+  private _transferEnd(
+    policy: LoadPolicy,
+    url: string,
+    startedAt: number,
+    now: number
+  ): number {
+    const end = this._lookup(policy).endOf(url, startedAt);
+    return end !== null && end >= startedAt && end <= now ? end : now;
+  }
+
   /** Un seul chargement à la fois : un double clic sur « reprendre » ne doit pas doubler. */
   private _loading: Promise<void> | null = null;
 
@@ -701,6 +737,7 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
       retryDelaysMs: options.retryDelaysMs ?? DEFAULT_RETRY_DELAYS_MS,
       wait: options.wait ?? sleep,
       now: options.now ?? monotonicNow,
+      resourceEntries: options.resourceEntries ?? browserResourceSource,
     };
     const service = new HorizonsEphemerisService(new Map(), {
       declared: 0,
@@ -1362,7 +1399,9 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
             ? null
             : missingSlice(heldWindow(prior), plan);
 
-        this._rate.begin(policy.now());
+        const requestUrl = new URL(body.file, baseUrl).href;
+        this._lookup(policy).watch(requestUrl);
+        const startedAt = policy.now();
         try {
           const received = await fetchBody(
             name,
@@ -1380,7 +1419,12 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
               : received;
           this.bodies.set(name, fetched.body);
           // Ce qui a TRAVERSÉ le lien, pas la fenêtre recomposée : le débit mesure le réseau.
-          this._rate.end(policy.now(), received.body.samples.byteLength);
+          const finishedAt = policy.now();
+          this._rate.record(
+            startedAt,
+            this._transferEnd(policy, requestUrl, startedAt, finishedAt),
+            received.body.samples.byteLength
+          );
           // RANGER N'EST PAS CHARGER : l'écriture part en tâche de fond et n'est JAMAIS
           // attendue ici. Cf. `_store` pour ce que cet `await` a coûté.
           if (pending.store)
@@ -1396,7 +1440,12 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
             );
           return null;
         } catch (error) {
-          this._rate.end(policy.now(), 0);
+          const failedAt = policy.now();
+          this._rate.record(
+            startedAt,
+            this._transferEnd(policy, requestUrl, startedAt, failedAt),
+            0
+          );
           const failure: EphemerisLoadFailure = {
             body: name,
             reason: error instanceof Error ? error.message : String(error),

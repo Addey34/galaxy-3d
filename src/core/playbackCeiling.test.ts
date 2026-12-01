@@ -147,6 +147,51 @@ describe('le débit mesuré par le service (phase 17D)', () => {
     expect(served).toBeLessThan(2_000_000);
   });
 
+  it('compte la fin du TRANSFERT et non la reprise du fil principal (GAL-CI-RELIABILITY-001)', async () => {
+    const log: Served[] = [];
+    stubServer(log);
+    // Chaque requête part à l'instant `at` de l'horloge injectée ; le navigateur dit que le
+    // lien l'a servie en 2 ms, et la réponse n'est lue que 10 ms plus tard (l'attente du fil).
+    const TRANSFER_MS = 2;
+    let tick = 0;
+    const starts: { url: string; at: number }[] = [];
+    const served = globalThis.fetch;
+    vi.stubGlobal('fetch', (async (input: unknown, init?: RequestInit) => {
+      starts.push({ url: String(input), at: tick });
+      return (served as unknown as (i: unknown, n?: RequestInit) => unknown)(
+        input,
+        init
+      );
+    }) as unknown as typeof fetch);
+    let cursor = 0;
+    const service = await HorizonsEphemerisService.load(
+      MANIFEST_URL,
+      bodyDynamics(CELESTIAL_CONFIG),
+      {
+        scene: { date: TODAY, leadDays: 0, orbitPeriodDays: PERIODS },
+        retryDelaysMs: [],
+        concurrency: 1,
+        maxConcurrency: 1,
+        now: () => (tick += MS_PER_CALL),
+        resourceEntries: () => ({
+          take: () =>
+            starts.slice(cursor).map((request) => {
+              cursor += 1;
+              return {
+                name: request.url,
+                startTime: request.at,
+                responseEnd: request.at + TRANSFER_MS,
+              };
+            }),
+        }),
+      }
+    );
+    const bytes = log.reduce((sum, entry) => sum + entry.bytes, 0);
+    // 2 ms de lien par requête, pas les 10 ms de la reprise : le débit est cinq fois plus haut.
+    const expected = (bytes * 1_000) / (log.length * TRANSFER_MS);
+    expect(service.observedBytesPerSecond!).toBeCloseTo(expected, 6);
+  });
+
   it('ne compte PAS un corps hors couverture, qui ne fait aucune requête', async () => {
     const log: Served[] = [];
     const service = await loadMetered(BEFORE_SPACECRAFT, log);
