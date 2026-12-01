@@ -406,6 +406,376 @@
           "cacheFolder": "venus-gtdr-sinus"
         }
       }
+    },
+    {
+      "id": "enceladus-cassini-schenk-dem",
+      "body": "enceladus",
+      "$comment": "GAL-ICY-WORLDS-001. MNT global d'Encelade de Schenk et McKinnon (2024, Icarus 408, 115827) : réseau de contrôle photogrammétrique de plus de 500 images Cassini ISS et près de 100 MNT stéréo, pas de 200 m, précision verticale de 25 à 100 m selon le lieu (fiche USGS Astropedia, publiée le 2024-08-12). Les hauteurs sont des KILOMÈTRES au-dessus de l'ellipsoïde triaxial 256,2 x 251,4 x 248,6 km (Thomas et al. 2016), pas d'une sphère : le cuiseur les convertit en rayons et confronte la référence aux octets. La grille native (22,4 px/degré) est le niveau 4 de la pyramide (22,76 px/degré) : un niveau plus fin n'ajouterait que de l'interpolation.",
+      "output": "public/assets/height-tiles/enceladus",
+      "tiles": {
+        "origin": "https://galaxy-data.adrianguichard.dev",
+        "output": ".cache/galaxy-data",
+        "witnesses": {
+          "$comment": "Les témoins : quelques tuiles copiées DANS le dépôt, pour que les gardes de pnpm verify lisent les vrais octets servis (les autres ne sont que sur le service de données). Les deux pôles, et les formations ou les zones sans mesure que les témoins scientifiques confrontent.",
+          "output": "src/config/heightWitnesses",
+          "tiles": [
+            {
+              "level": 4,
+              "row": 0,
+              "column": 0,
+              "why": "pôle nord"
+            },
+            {
+              "level": 4,
+              "row": 15,
+              "column": 0,
+              "why": "pôle sud"
+            },
+            {
+              "level": 4,
+              "row": 15,
+              "column": 27,
+              "why": "Baghdad Sulcus, fracture polaire sud"
+            },
+            {
+              "level": 4,
+              "row": 15,
+              "column": 22,
+              "why": "Damascus Sulcus, fracture polaire sud"
+            }
+          ]
+        }
+      },
+      "base": {
+        "level": 4,
+        "ellipsoidalGeoTiff": {
+          "url": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_DEM_global_200m_schenk2024.tif",
+          "paddingRows": 1,
+          "paddingColumns": 1,
+          "heightUnitMetres": 1000,
+          "datumRadiusKm": 252.1,
+          "quantumMetres": 1,
+          "plausibleRmsMetres": [
+            100,
+            5000
+          ],
+          "maxAxisResidualMetres": 150,
+          "verticalPrecisionMetres": [
+            25,
+            100
+          ],
+          "reference": {
+            "radiiKm": [
+              256.2,
+              251.4,
+              248.6
+            ],
+            "source": "Schenk et McKinnon 2024 (Icarus 408, 115827), forme triaxiale de Thomas et al. 2016 (a = 256,2 ; b = 251,4 ; c = 248,6 km)"
+          }
+        }
+      },
+      "areas": []
+    },
+    {
+      "id": "pluto-newhorizons-dtm",
+      "body": "pluto",
+      "$comment": "GAL-ICY-WORLDS-001. MNT global de Pluton de New Horizons (Schenk et al. 2018, Icarus 314, 400 ; collection PDS4 nh_derived:plutosystem_geophysics, DOI 10.26007/qc8b-6p65) : 300 m par pixel, hauteurs en MÈTRES au-dessus de la sphère de 1 188,3 km (le texte libre de l'étiquette dit « kilomètres » et se contredit, l'unité de la structure et ses statistiques tranchent). Mesuré sur une part seulement du globe, le reste est la valeur absente : voir `measurement` du manifeste.",
+      "output": "public/assets/height-tiles/pluto",
+      "tiles": {
+        "origin": "https://galaxy-data.adrianguichard.dev",
+        "output": ".cache/galaxy-data",
+        "witnesses": {
+          "$comment": "Les témoins : quelques tuiles copiées DANS le dépôt, pour que les gardes de pnpm verify lisent les vrais octets servis (les autres ne sont que sur le service de données). Les deux pôles, et les formations ou les zones sans mesure que les témoins scientifiques confrontent.",
+          "output": "src/config/heightWitnesses",
+          "tiles": [
+            {
+              "level": 4,
+              "row": 0,
+              "column": 0,
+              "why": "pôle nord"
+            },
+            {
+              "level": 4,
+              "row": 15,
+              "column": 0,
+              "why": "pôle sud, sans mesure"
+            },
+            {
+              "level": 4,
+              "row": 6,
+              "column": 31,
+              "why": "Sputnik Planitia"
+            },
+            {
+              "level": 5,
+              "row": 12,
+              "column": 63,
+              "why": "Sputnik Planitia, aire nommée niveau 5"
+            },
+            {
+              "level": 4,
+              "row": 6,
+              "column": 29,
+              "why": "Coughlin, cratère"
+            },
+            {
+              "level": 4,
+              "row": 11,
+              "column": 31,
+              "why": "point le plus bas du MNT, dans Piccard Mons"
+            },
+            {
+              "level": 4,
+              "row": 10,
+              "column": 28,
+              "why": "point le plus haut du MNT, dans Elcano Montes"
+            },
+            {
+              "level": 4,
+              "row": 12,
+              "column": 0,
+              "why": "zone sans mesure, sphère de référence"
+            }
+          ]
+        }
+      },
+      "base": {
+        "level": 4,
+        "pds4Dtm": {
+          "label": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:plutosystem_geophysics-v1.0/dtm/nh_pluto_dtm.lblx",
+          "image": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:plutosystem_geophysics-v1.0/dtm/nh_pluto_dtm.img",
+          "fadeKm": 20,
+          "maskCellDeg": 1,
+          "quantumMetres": 1
+        }
+      },
+      "areas": [
+        {
+          "id": "sputnik-planitia",
+          "name": "Sputnik Planitia",
+          "gazetteerFeatureId": 15669,
+          "centre": {
+            "latitudeDeg": 19.51,
+            "longitudeDeg": 178.69
+          },
+          "diameterKm": 1492,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "hillary-montes",
+          "name": "Hillary Montes",
+          "gazetteerFeatureId": 15671,
+          "centre": {
+            "latitudeDeg": 3.26,
+            "longitudeDeg": 169.58
+          },
+          "diameterKm": 388,
+          "levels": [
+            5,
+            6
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "piccard-mons",
+          "name": "Piccard Mons",
+          "gazetteerFeatureId": 15834,
+          "centre": {
+            "latitudeDeg": -35.26,
+            "longitudeDeg": 176.79
+          },
+          "diameterKm": 257,
+          "levels": [
+            5,
+            6
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "tartarus-dorsa",
+          "name": "Tartarus Dorsa",
+          "gazetteerFeatureId": 15679,
+          "centre": {
+            "latitudeDeg": 8.5,
+            "longitudeDeg": -126.91
+          },
+          "diameterKm": 850,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        }
+      ]
+    },
+    {
+      "id": "charon-newhorizons-dtm",
+      "body": "charon",
+      "$comment": "GAL-ICY-WORLDS-001. MNT global de Charon de New Horizons (Schenk et al. 2018, Icarus 315, 124 ; même collection que Pluton) : 300 m par pixel, hauteurs en mètres au-dessus de la sphère de 606 km, centré sur le méridien 0° (la mosaïque d'imagerie de même grille aussi). Mesuré sur une part seulement du globe.",
+      "output": "public/assets/height-tiles/charon",
+      "tiles": {
+        "origin": "https://galaxy-data.adrianguichard.dev",
+        "output": ".cache/galaxy-data",
+        "witnesses": {
+          "$comment": "Les témoins : quelques tuiles copiées DANS le dépôt, pour que les gardes de pnpm verify lisent les vrais octets servis (les autres ne sont que sur le service de données). Les deux pôles, et les formations ou les zones sans mesure que les témoins scientifiques confrontent.",
+          "output": "src/config/heightWitnesses",
+          "tiles": [
+            {
+              "level": 4,
+              "row": 0,
+              "column": 0,
+              "why": "pôle nord"
+            },
+            {
+              "level": 4,
+              "row": 15,
+              "column": 0,
+              "why": "pôle sud, sans mesure"
+            },
+            {
+              "level": 4,
+              "row": 8,
+              "column": 19,
+              "why": "Butler Mons"
+            },
+            {
+              "level": 5,
+              "row": 15,
+              "column": 20,
+              "why": "Mandjet Chasma, aire nommée niveau 5"
+            },
+            {
+              "level": 4,
+              "row": 6,
+              "column": 19,
+              "why": "Revati, cratère"
+            },
+            {
+              "level": 4,
+              "row": 2,
+              "column": 6,
+              "why": "Pirx, cratère"
+            },
+            {
+              "level": 4,
+              "row": 7,
+              "column": 18,
+              "why": "Kubrick Mons"
+            },
+            {
+              "level": 4,
+              "row": 8,
+              "column": 16,
+              "why": "Clarke Montes"
+            },
+            {
+              "level": 4,
+              "row": 1,
+              "column": 3,
+              "why": "point le plus bas du MNT, dans Caleuche Chasma"
+            },
+            {
+              "level": 4,
+              "row": 12,
+              "column": 0,
+              "why": "zone sans mesure, sphère de référence"
+            }
+          ]
+        }
+      },
+      "base": {
+        "level": 4,
+        "pds4Dtm": {
+          "label": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:plutosystem_geophysics-v1.0/dtm/nh_charon_dtm.lblx",
+          "image": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:plutosystem_geophysics-v1.0/dtm/nh_charon_dtm.img",
+          "fadeKm": 20,
+          "maskCellDeg": 1,
+          "quantumMetres": 1
+        }
+      },
+      "areas": [
+        {
+          "id": "mandjet-chasma",
+          "name": "Mandjet Chasma",
+          "gazetteerFeatureId": 15733,
+          "centre": {
+            "latitudeDeg": 4.8,
+            "longitudeDeg": -65.60000000000002
+          },
+          "diameterKm": 385,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "argo-chasma",
+          "name": "Argo Chasma",
+          "gazetteerFeatureId": 15734,
+          "centre": {
+            "latitudeDeg": 27.8,
+            "longitudeDeg": 80.4
+          },
+          "diameterKm": 355,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "butler-mons",
+          "name": "Butler Mons",
+          "gazetteerFeatureId": 15735,
+          "centre": {
+            "latitudeDeg": -9.48,
+            "longitudeDeg": 38.74
+          },
+          "diameterKm": 90.6,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "clarke-montes",
+          "name": "Clarke Montes",
+          "gazetteerFeatureId": 15737,
+          "centre": {
+            "latitudeDeg": -5.12,
+            "longitudeDeg": 7.05
+          },
+          "diameterKm": 74.6,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "dorothy",
+          "name": "Dorothy",
+          "gazetteerFeatureId": 15738,
+          "centre": {
+            "latitudeDeg": 58.53,
+            "longitudeDeg": 40.58
+          },
+          "diameterKm": 261,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        }
+      ]
     }
   ]
 }

@@ -15,6 +15,22 @@
       "maxLevel": 6,
       "jpegQuality": 85
     },
+    "enceladus-cassini-schenk-mosaic-100m": {
+      "body": "enceladus",
+      "_doc": "GAL-ICY-WORLDS-001. Mosaique globale de Schenk et McKinnon (2024), de la MEME controle photogrammetrique que le MNT servi : le MNT vu contre elle est aligne a 0,2 km pres (mesure), contre une mediane de 1,6 km et jusqu'a 3 km pour la mosaique Trek de 110 m. GeoTIFF flottant, grille 16 098 x 8 049 a 100 m dont la premiere et la derniere ligne sont du remplissage (valeur absente, verifie) ; etirement lineaire entre les percentiles 0,5 et 99,5, ecrit au manifeste.",
+      "source": {
+        "url": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_mosaic_global_100m_schenk2024.tif",
+        "bytes": 518340175,
+        "width": 16098,
+        "height": 8047,
+        "channels": 1,
+        "convert": { "kind": "float32-linear-percentiles", "paddingRows": 1, "paddingBottomRows": 1, "lowPercentile": 0.5, "highPercentile": 99.5 }
+      },
+      "centerLongitude": 180,
+      "tileSizePx": 256,
+      "maxLevel": 5,
+      "jpegQuality": 85
+    },
     "charon-newhorizons-global-300m": {
       "body": "charon",
       "source": {

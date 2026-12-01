@@ -256,23 +256,28 @@ export function readFloat32Strips(bytes, grid, source) {
 
 /**
  * Retire le remplissage d'une grille complète après avoir VÉRIFIÉ qu'il est entièrement absent et que rien
- * d'autre ne l'est (les premières lignes et colonnes ; une seule de chaque pour Encelade). Un remplissage
+ * d'autre ne l'est (les premières lignes et colonnes ; une seule de chaque pour le MNT d'Encelade ; la mosaïque
+ * d'Encelade a, elle, une ligne de remplissage en haut ET en bas, `paddingBottomRows`). Un remplissage
  * qui porterait des valeurs, ou des trous ailleurs, ferait échouer le cuiseur au lieu d'être ignoré.
  */
 export function cropPadding(values, grid, isMissing) {
   const { fullWidth, fullHeight, paddingRows, paddingColumns } = grid;
+  const paddingBottomRows = grid.paddingBottomRows ?? 0;
   let missingOutside = 0;
   let measuredInPadding = 0;
   for (let row = 0; row < fullHeight; row += 1)
     for (let col = 0; col < fullWidth; col += 1) {
-      const padding = row < paddingRows || col < paddingColumns;
+      const padding =
+        row < paddingRows ||
+        row >= fullHeight - paddingBottomRows ||
+        col < paddingColumns;
       const missing = isMissing(values[row * fullWidth + col]);
       if (padding && !missing) measuredInPadding += 1;
       if (!padding && missing) missingOutside += 1;
     }
   if (measuredInPadding > 0 || missingOutside > 0)
     throw new Error(
-      `remplissage de ${paddingRows} ligne(s) et ${paddingColumns} colonne(s) : ${measuredInPadding} ` +
+      `remplissage de ${paddingRows} + ${paddingBottomRows} ligne(s) et ${paddingColumns} colonne(s) : ${measuredInPadding} ` +
         `échantillons mesurés dedans, ${missingOutside} absents dehors ; la grille n'est pas celle qu'on attend`
     );
   const out = new Float32Array(grid.width * grid.height);

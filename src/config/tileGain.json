@@ -6,7 +6,7 @@
     "ceres": 0.48699,
     "charon": 0.81749,
     "dione": 1.50124,
-    "enceladus": 3.29466,
+    "enceladus": 1.75829,
     "europa": 1.08266,
     "mercury": 1.08819,
     "moon": 0.61723,
@@ -65,14 +65,14 @@
     },
     {
       "body": "enceladus",
-      "tileset": "enceladus-cassini-iss-global-110m",
+      "tileset": "enceladus-cassini-schenk-mosaic-100m",
       "albedo": 1,
       "level": 2,
       "tiles": 32,
       "missingTiles": 0,
-      "blackFraction": 0.0011,
-      "tileMeanLuminance": 0.15176,
-      "gain": 3.29466,
+      "blackFraction": 0.0008,
+      "tileMeanLuminance": 0.28437,
+      "gain": 1.75829,
       "baseGain": 3.48807
     },
     {

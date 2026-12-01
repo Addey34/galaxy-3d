@@ -14,6 +14,7 @@
     "Xeon(R) Platinum 8370C": 1.08,
     "Xeon(R) Platinum 8573C": 0.89
   },
+  "estimated": ["e2e/icyRelief.spec.ts"],
   "seconds": {
     "e2e/a11y-audit.spec.ts": 718,
     "e2e/a11y-screenreader.spec.ts": 218,
@@ -56,6 +57,7 @@
     "e2e/giantSurfaces.spec.ts": 27,
     "e2e/gpuMemory.spec.ts": 31,
     "e2e/guidedTour.spec.ts": 105,
+    "e2e/icyRelief.spec.ts": 200,
     "e2e/i18n-locales.spec.ts": 190,
     "e2e/i18n.spec.ts": 36,
     "e2e/instrumentFacts.spec.ts": 48,

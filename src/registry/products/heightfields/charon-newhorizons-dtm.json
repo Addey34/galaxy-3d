@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "charon-newhorizons-dtm",
+  "type": "heightfield",
+  "body": "charon",
+  "title": "New Horizons LORRI and MVIC global digital terrain model of Charon (nh_charon_dtm), stereo, 300 m grid, 300 to 800 m horizontal and 100 to 300 m vertical resolution, measured over part of the surface only",
+  "mission": "New Horizons",
+  "instrument": "Long Range Reconnaissance Imager (LORRI) and Multispectral Visible Imaging Camera (MVIC)",
+  "manifest": "assets/height-tiles/charon/manifest.json",
+  "generatedBy": "scripts/bake-surface-height-tiles.mjs",
+  "acquired": {
+    "interval": [
+      [
+        "2015-07-07T22:46:05Z",
+        "2015-07-18T00:38:30Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:plutosystem_geophysics-v1.0/dtm/nh_charon_dtm.lblx"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.26007/qc8b-6p65"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Paul M. Schenk, Ross A. Beyer, William B. McKinnon et al., New Horizons Geology, Geophysics and Imaging Team",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "PDS Small Bodies Node, University of Maryland",
+      "roles": [
+        "host"
+      ],
+      "url": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:plutosystem_geophysics-v1.0/"
+    }
+  ],
+  "verified": "2026-12-01"
+}

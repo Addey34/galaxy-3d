@@ -60,7 +60,19 @@ const MIN_WIDTH_PX = 2048;
 
 mkdirSync(CACHE, { recursive: true });
 
+// Une mosaïque cuite par nous et pas encore téléversée (GAL-ICY-WORLDS-001) se lit dans la sortie du cuiseur,
+// `.cache/galaxy-data` : même chemin que sur le service de données, mêmes octets que ceux qui seront servis.
+const DATA_ORIGIN = 'https://galaxy-data.adrianguichard.dev/';
+
 async function fetchTile(url) {
+  if (url.startsWith(DATA_ORIGIN)) {
+    const local = join(
+      ROOT,
+      '.cache/galaxy-data',
+      url.slice(DATA_ORIGIN.length)
+    );
+    if (existsSync(local)) return readFileSync(local);
+  }
   const file = join(CACHE, createHash('sha1').update(url).digest('hex'));
   if (existsSync(file)) return readFileSync(file);
   const response = await fetch(url);

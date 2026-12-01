@@ -1491,6 +1491,7 @@ async function bakeSet(set, { cacheDir, dryRun }) {
   // échantillons ont été convertis en mètres flottants pour la lecture.
   const quantum = baseLabel.tileQuantumMetres ?? baseLabel.quantumMetres;
   const entries = [];
+  const entryIndex = new Map();
   const coverage = [];
   let minElevation = Number.POSITIVE_INFINITY;
   let maxElevation = Number.NEGATIVE_INFINITY;
@@ -1528,12 +1529,23 @@ async function bakeSet(set, { cacheDir, dryRun }) {
         if (ratio < floorRatio) floorRatio = ratio;
       }
     }
-    entries.push({
+    // Deux aires dont les emprises se recouvrent (Sputnik Planitia et Hillary Montes) cuisent la même tuile : une
+    // seule adresse, une seule entrée (le manifeste comptait deux fois ses tuiles et ses octets).
+    const entry = {
       level,
       row,
       column,
       bytes: encodeTile(level, row, column, values, quantum, 0),
-    });
+    };
+    const key = `${level}/${row}/${column}`;
+    const known = entryIndex.get(key);
+    if (known === undefined) {
+      entryIndex.set(key, entries.length);
+      entries.push(entry);
+    } else {
+      // La dernière cuisson l'emporte, comme avant : c'était déjà le fichier écrit en dernier.
+      entries[known] = entry;
+    }
   };
 
   // Socle global, à chaque niveau déclaré : une tuile d'imagerie ne prend qu'un relief de niveau

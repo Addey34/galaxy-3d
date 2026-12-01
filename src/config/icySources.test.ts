@@ -160,6 +160,27 @@ describe("le GeoTIFF flottant d'Encelade", () => {
       /remplissage/
     );
   });
+
+  it('la mosaïque a une ligne de remplissage en haut ET en bas : les deux sont vérifiées et retirées', async () => {
+    const { cropPadding } = await load();
+    const NA = Number.NaN;
+    const grid = {
+      fullWidth: 2,
+      fullHeight: 4,
+      width: 2,
+      height: 2,
+      paddingRows: 1,
+      paddingBottomRows: 1,
+      paddingColumns: 0,
+    };
+    const ok = Float32Array.from([NA, NA, 1, 2, 3, 4, NA, NA]);
+    expect([...cropPadding(ok, grid, Number.isNaN)]).toEqual([1, 2, 3, 4]);
+    // Une dernière ligne mesurée n'est pas du remplissage : refusée, pas rognée.
+    const lastMeasured = Float32Array.from([NA, NA, 1, 2, 3, 4, 5, 6]);
+    expect(() => cropPadding(lastMeasured, grid, Number.isNaN)).toThrow(
+      /remplissage/
+    );
+  });
 });
 
 /** Une étiquette PDS4 réduite à ce que le lecteur confronte, au format de `nh_pluto_dtm.lblx`. */

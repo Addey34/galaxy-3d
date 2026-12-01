@@ -1,4 +1,4 @@
-/* global console, process, document, localStorage, window, URL */
+/* global console, process, document, localStorage, window, URL, setTimeout */
 /**
  * PLONGÉE SUR UNE FORMATION DES MONDES GLACÉS (GAL-ICY-WORLDS-001, 2026-12-01) : Encelade, Pluton, Charon.
  *
@@ -68,44 +68,54 @@ await context.addInitScript(() => {
 const page = await context.newPage();
 const tileLog = { served: 0, bytes: 0, refused: 0, missing: [] };
 if (LOCAL_TILES || NO_RELIEF) {
+  // Les hauteurs ET l'imagerie cuite par nous (la mosaïque d'Encelade de 2024 n'est pas encore sur le service).
   await context.route(
-    `https://${TILE_HOST}/assets/height-tiles/**`,
+    `https://${TILE_HOST}/assets/{height-tiles,imagery}/**`,
     async (route) => {
-      if (NO_RELIEF) {
+      const path = new URL(route.request().url()).pathname;
+      const isHeights = path.startsWith('/assets/height-tiles/');
+      if (NO_RELIEF && isHeights) {
         tileLog.refused += 1;
         return route.fulfill({ status: 404, body: 'absent' });
       }
-      const path = new URL(route.request().url()).pathname;
       const file = resolve('.cache/galaxy-data', `.${path}`);
-      if (!existsSync(file)) {
+      if (!LOCAL_TILES || !existsSync(file)) {
+        if (!isHeights) return route.continue();
         tileLog.missing.push(path);
         return route.fulfill({ status: 404, body: 'absent' });
       }
       const body = readFileSync(file);
-      tileLog.served += 1;
-      tileLog.bytes += body.length;
+      await slowDown(body.length);
+      if (isHeights) {
+        tileLog.served += 1;
+        tileLog.bytes += body.length;
+      }
       return route.fulfill({
         status: 200,
         body,
         headers: {
-          'content-type': 'application/octet-stream',
+          'content-type': isHeights ? 'application/octet-stream' : 'image/jpeg',
           'access-control-allow-origin': '*',
         },
       });
     }
   );
 }
-if (CPU > 1 || SLOW_NET) {
+if (CPU > 1) {
   const cdp = await context.newCDPSession(page);
-  if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
-  if (SLOW_NET)
-    await cdp.send('Network.emulateNetworkConditions', {
-      offline: false,
-      latency: 300,
-      downloadThroughput: (1.5 * 1024 * 1024) / 8,
-      uploadThroughput: (0.75 * 1024 * 1024) / 8,
-    });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
 }
+// `--slow-net` : latence de 300 ms et 1,5 Mb/s sur les tuiles de relief ET d'imagerie servies ci-dessus. L'émulation
+// réseau du protocole de débogage (`Network.emulateNetworkConditions`) fait planter l'onglet quand les réponses sont
+// données par `route.fulfill` (« Target crashed », mesuré le 2026-12-01 sur Charon, avec ou sans relief) : le retard
+// est donc mis dans le gestionnaire, le même avant et après.
+const SLOW_NET_BYTES_PER_MS = (1.5 * 1024 * 1024) / 8 / 1000;
+const slowDown = (bytes) =>
+  SLOW_NET
+    ? new Promise((done) =>
+        setTimeout(done, 300 + bytes / SLOW_NET_BYTES_PER_MS)
+      )
+    : Promise.resolve();
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
 page.on('console', (m) => {
