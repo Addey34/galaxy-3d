@@ -8930,3 +8930,44 @@ Trois mécanismes distincts :
 **Limite assumée.** La médiane ne voit pas une horloge retenue moins de la moitié des intervalles : la garde D3 est tenue ailleurs (`ephemerisClockGate.test.ts`), et ce spec juge la vitesse restituée.
 
 **Observé, non corrigé.** Sous charge prolongée en émulation (430 ms par image, après quelques minutes de lecture), le plafond de débit a ramené la vitesse jusqu'à 1:1, le libellé le disant. `core/transferRate` compte le temps pendant lequel une requête reste ouverte, attente du fil principal comprise : un appareil lent peut passer pour un lien lent. Ni la production ni un appareil réel n'ont été mesurés.
+
+**SUPERSEDED 2026-12-01 pour le paragraphe « Observé, non corrigé » ci-dessus** : la cause est établie et corrigée, voir la suite.
+
+### Le débit est celui du lien, pas celui du fil principal (GAL-CI-RELIABILITY-001, 2026-12-01)
+
+**Le témoin.** Run 46301045894 (campagne de #601) : `satelliteTracking.spec.ts:154` vert au réessai seulement. Le saut de date vers le 9 novembre n'était pas appliqué après 20 s, et le suivi du satellite ne s'arrête qu'une fois la date appliquée. Un saut de date demande 80 requêtes de 119 octets (9 504 octets en tout).
+
+**Mesuré** (`scripts/measure-date-jump.mjs`, hors `verify` ; Chromium sans tête, rendu logiciel, serveur de dev sur la boucle locale). Pour chaque requête d'éphémérides : l'appel à `fetch`, la fin du transfert vue par le navigateur (Resource Timing), la résolution de `fetch` et celle de `arrayBuffer()` côté JavaScript.
+
+| Quatre durées d'un saut, images de 1,4 s | Valeur |
+| --- | --- |
+| Transfert par le lien (union des 80 requêtes) | 59 ms, médiane 4 ms par requête |
+| Attente du fil principal entre la fin du transfert et la lecture | 4 535 ms par requête (trois images) |
+| Temps occupé tel que `core/transferRate` le comptait | 63 603 ms |
+| Saut appliqué | 65 s (72 à 74 s relevés sur un autre poste) |
+
+Aucun traitement de données n'y entre : le coût est l'attente d'un fil occupé, répétée sur chaque vague. Deux mécanismes distincts, séparés par l'instrumentation de `mapWithByteBudget` (retirée ensuite) :
+
+1. **Le débit comptait l'attente du fil principal comme du lien (défaut, corrigé).** `TransferRateMeter` mesurait de `fetch` jusqu'à la reprise du fil. Sur un appareil lent, un débit de 162 Kio/s devenait 0 à 2 Kio/s, le pool retombait sur six requêtes, la lecture accélérée était plafonnée « par votre connexion » sur un lien rapide, et un lien réellement lent passait inaperçu après un démarrage rapide (voir E et F ci-dessous). Le frein d'âge de `mapWithByteBudget` (une requête en vol depuis plus de `2 × IN_FLIGHT_SECONDS` interdit d'élargir) est resté tel quel : il se déclenche quand la réponse a l'âge d'une image lente, ce qui reste prudent.
+2. **Un débit non mesurable laisse le pool au plancher (comportement voulu, NON modifié).** À la fin du démarrage sur une boucle locale, 593 328 octets avaient occupé 65 ms de lien, sous `MIN_BUSY_MS_FOR_RATE` (120 ms) : `bytesPerSecond` vaut `null`, `allowance` vaut `null` 74 fois sur 74, six requêtes en vol, 80 requêtes en 14 vagues. C'est la protection « un lien inconnu reste au plancher ». La relever (par exemple en lisant `octets / max(temps, 120 ms)`) supposerait un débit que rien ne prouve, un démarrage servi par le cache du navigateur donnant le même relevé : le choix est laissé. Conséquence mesurée : un premier saut après un démarrage dont le temps occupé tombe sous ce seuil attend 14 vagues, et c'est un état bimodal (pic de 6 ou de 64 en vol selon que le démarrage a occupé plus ou moins de 120 ms).
+
+**Correction.** `core/transferRate` ne compte plus que la durée où le lien était occupé : `record(début, fin, octets)` réunit des périodes (une union, pas une somme) et `core/networkTiming` donne la FIN DU TRANSFERT (`responseEnd` de Resource Timing, même horloge que `performance.now()`), lue par un `PerformanceObserver` (le tampon de 250 entrées de la page serait saturé par les textures). Seules les adresses annoncées sont gardées, une entrée n'est réclamée qu'une fois, et sans entrée (navigateur sans Resource Timing, test) la fin reste l'instant de lecture : la mesure d'avant, jamais un débit inventé. Rien d'autre ne bouge : plancher, plafond, budget d'octets, frein d'âge, garde D3.
+
+**Avant / après**, même banc, même build, tâche par tâche (millisecondes ; l'application d'un saut compte au moins trois images, donc l'écart ne peut pas aller sous cela) :
+
+| Condition | Avant | Après |
+| --- | --- | --- |
+| A. lien 4 Mio/s, fil occupé 430 ms par image, 4 sauts | 24 309 (pic 6) ; 10 278 ; 10 667 ; 9 083 | 7 263 ; 6 184 ; 4 416 ; 5 487 |
+| B. lien 24 Kio/s, fil libre, 2 sauts | 8 113 ; 10 332 | 8 616 ; 11 838 (aucun écart, le lien est réellement lent : 8 066 ms de transfert) |
+| C. lien 24 Kio/s et fil occupé 430 ms, 2 sauts | 23 962 (pic 6) ; 12 426 | 11 062 ; 9 363 |
+| D. lecture au maximum, lien 4 Mio/s, fil occupé 430 ms, 42 s | date retenue 26 s, puis plafonnée à 2 mois/s « par votre connexion » : 29 mai 2029 | 1 an/s, jamais plafonnée : 4 novembre 2044 |
+| E. lecture au maximum, lien 24 Kio/s, fil libre, 40 s | libellé « 1 an/s » non plafonné, date immobile | plafond affiché (de 2,3 mois/s à 2 sem/s, « limité par votre connexion »), date immobile |
+| F. lecture, lien 24 Kio/s et fil occupé 430 ms | idem E | idem E |
+
+Les premiers sauts de A et de C (pic 6 contre 64) relèvent du mécanisme 2 (seuil de 120 ms franchi ou non par le démarrage de cette exécution), pas de la correction : seuls les sauts suivants comparent. Sur B le lien est réellement lent : transfert et temps occupé coïncident (8 066 et 8 340 ms), la correction n'y change rien, ce qui est le résultat voulu. E et F : avant la correction le curseur promettait un an par seconde sur un lien à 24 Kio/s ; après, il le dit. Dans les deux versions la date affichée n'a pas bougé en 40 s sur ce lien (non élucidé, hors de ce lot).
+
+**Le test satellite.** `e2e/satelliteTracking.spec.ts` posait la date puis attendait 20 s l'arrêt du suivi. Le suivi s'arrête à l'image qui suit l'application de la date, et l'application attend ses fenêtres : 5 s à 130 ms par image, 65 s à 1,5 s par image (mesuré, au plancher de six requêtes). `setDate` attend donc l'ÉTAT (`ui/permalink` n'écrit `?date=` qu'une fois le saut appliqué), avec une borne de 90 s (1,4 fois le pire mesuré) ; les 20 s qui suivent jugent l'arrêt lui-même. Les réessais et les bornes de comportement ne changent pas.
+
+**Contre-épreuves.** `core/transferRate.test.ts` : quatorze vagues de six requêtes dont le lien sert chacune en 10 ms et dont la lecture arrive 4,5 s plus tard rendent plus de 4 Mo/s en comptant le transfert et moins de 15 Ko/s en comptant la lecture ; un lien de 24 Kio/s reste à 24 Kio/s. `core/playbackCeiling.test.ts` : le service, avec une source de fins de transfert injectée, rend le débit du transfert (2 ms par requête) et non celui de la lecture (10 ms) ; le test échoue quand `_transferEnd` rend l'instant de lecture. `core/networkTiming.test.ts` : appariement, réclamation, refus d'une réponse opaque.
+
+**Limites, dites.** Le banc est un poste de développement sur la boucle locale ; ni la production, ni un téléphone réel ne sont mesurés. Resource Timing donne `startTime` et `responseEnd` à une ressource d'une autre origine sans `Timing-Allow-Origin` (seuls les détails sont mis à zéro) : c'est le cas de l'origine des éphémérides, d'après la spécification, mais le banc, en même origine, ne le vérifie pas. Le suivi du débit retombe sur l'ancienne mesure quand une entrée manque. Coût en octets de démarrage : la marge de `worst-case-all` passe de 42 537 à 40 790 octets (plancher du superviseur : 30 Kio).

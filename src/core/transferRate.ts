@@ -12,7 +12,7 @@
  * vol. Les octets de toutes les requêtes divisés par ce temps-là donnent le débit que le lien
  * a réellement soutenu, quelle que soit la simultanéité.
  *
- * Pas d'horloge à l'intérieur : l'appelant passe l'instant. Le module reste pur et testable
+ * Pas d'horloge à l'intérieur : l'appelant passe les instants. Le module reste pur et testable
  * sans réseau, sans minuterie et sans attente.
  */
 
@@ -46,33 +46,69 @@ export const MIN_BUSY_MS_FOR_RATE = 120;
  */
 export const RATE_MEMORY_BYTES = 4 * 1024 * 1024;
 
+/** Combien d'intervalles disjoints on garde pour ne pas compter deux fois un recouvrement. */
+const MAX_COVERED_SPANS = 512;
+
 export class TransferRateMeter {
-  private _inFlight = 0;
-  private _busySinceMs = 0;
+  /** Périodes déjà comptées, triées et DISJOINTES, en millisecondes de l'horloge de l'appelant. */
+  private _covered: [number, number][] = [];
   private _busyMs = 0;
   private _bytes = 0;
 
-  /** Une requête part. `nowMs` est une horloge monotone quelconque, en millisecondes. */
-  begin(nowMs: number): void {
-    if (!Number.isFinite(nowMs)) return;
-    if (this._inFlight === 0) this._busySinceMs = nowMs;
-    this._inFlight += 1;
+  /**
+   * Une requête est FINIE : elle a occupé le lien de `startMs` à `endMs` et rendu `bytes` octets.
+   * Un échec passe ici aussi, avec 0 octet : le temps qu'il a occupé est du temps que le lien a
+   * passé à ne rien livrer, et l'oublier ferait croire le lien plus rapide qu'il n'est.
+   *
+   * `endMs` doit être la fin du TRANSFERT, pas l'instant où le fil principal a repris la main
+   * (GAL-CI-RELIABILITY-001, 2026-12-01) : sur un appareil lent, la réponse attend son tour
+   * entre deux images, et l'ancienne mesure, qui comptait cette attente comme du lien, rendait
+   * 2 ko/s pour un lien qui en servait 144 (80 requêtes de 119 octets : 66 ms de réseau, 5 203 ms
+   * comptées). Le service passe la fin lue par Resource Timing quand le navigateur la donne
+   * (`core/networkTiming`), et l'instant de reprise sinon : c'est alors l'ancienne mesure, jamais
+   * un débit inventé.
+   *
+   * Les périodes se réunissent ici (une UNION, pas une somme) : l'appariement début/fin par
+   * requête est ce qui permet de remplacer la fin d'UNE requête sans toucher aux autres.
+   */
+  record(startMs: number, endMs: number, bytes: number): void {
+    if (Number.isFinite(bytes) && bytes > 0) this._bytes += bytes;
+    if (Number.isFinite(startMs) && Number.isFinite(endMs) && endMs > startMs)
+      this._busyMs += this._cover(startMs, endMs);
+    this._forget();
   }
 
-  /**
-   * Une requête finit, avec les octets qu'elle a rendus. Un échec passe ici aussi, avec 0
-   * octet : le temps qu'il a occupé est du temps que le lien a passé à ne rien livrer, et
-   * l'oublier ferait croire le lien plus rapide qu'il n'est.
-   */
-  end(nowMs: number, bytes: number): void {
-    if (this._inFlight === 0) return;
-    this._inFlight -= 1;
-    if (Number.isFinite(bytes) && bytes > 0) this._bytes += bytes;
-    if (this._inFlight === 0 && Number.isFinite(nowMs)) {
-      const elapsed = nowMs - this._busySinceMs;
-      if (elapsed > 0) this._busyMs += elapsed;
+  /** Ajoute `[a, b]` aux périodes couvertes et rend la durée NOUVELLEMENT couverte. */
+  private _cover(a: number, b: number): number {
+    const covered = this._covered;
+    let start = a;
+    let end = b;
+    let overlap = 0;
+    const kept: [number, number][] = [];
+    let inserted = false;
+    for (const span of covered) {
+      if (span[1] < a) {
+        kept.push(span);
+        continue;
+      }
+      if (span[0] > b) {
+        if (!inserted) {
+          kept.push([start, end]);
+          inserted = true;
+        }
+        kept.push(span);
+        continue;
+      }
+      overlap += Math.min(b, span[1]) - Math.max(a, span[0]);
+      start = Math.min(start, span[0]);
+      end = Math.max(end, span[1]);
     }
-    this._forget();
+    if (!inserted) kept.push([start, end]);
+    this._covered =
+      kept.length > MAX_COVERED_SPANS
+        ? kept.slice(kept.length - MAX_COVERED_SPANS)
+        : kept;
+    return b - a - overlap;
   }
 
   /** Réduit les deux accumulateurs dans la même proportion : le débit mesuré ne change pas. */

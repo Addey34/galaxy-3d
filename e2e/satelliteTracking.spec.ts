@@ -75,6 +75,25 @@ async function arrived(page: Page): Promise<void> {
     .not.toBe('1');
 }
 
+/**
+ * Le temps qu'un saut de date peut mettre à s'appliquer, borne et non attente : le test attend
+ * l'ÉTAT (l'adresse décrit la date), pas cette durée. Un saut ne s'applique que quand ses
+ * fenêtres d'éphémérides sont arrivées (décision D3), et la réponse à chaque requête n'est lue
+ * qu'à l'image suivante : sur un lien dont le débit n'est pas mesurable le pool reste à six
+ * requêtes, soit 80 requêtes en 14 vagues de trois images. Mesuré le 2026-12-01
+ * (`scripts/measure-date-jump.mjs`, GAL-CI-RELIABILITY-001) : 5,2 s à 130 ms par image, 65 s à
+ * 1,5 s par image, à l'identique avant et après la correction du débit. Les coureurs lents de
+ * la CI sont à 0,2 à 0,45 s par image, soit une vingtaine de secondes : les 20 s d'avant
+ * tombaient au hasard de la machine. 90 s = 1,4 fois le pire mesuré.
+ */
+const DATE_SETTLE_MS = 90_000;
+
+/**
+ * Pose la date et attend que la SCÈNE l'ait appliquée : `ui/permalink` n'écrit `?date=` dans
+ * l'adresse qu'une fois le saut appliqué (jamais pendant qu'il attend ses octets). Les
+ * assertions qui suivent portent donc sur la scène à cette date, et non sur le retard d'une
+ * machine lente.
+ */
 async function setDate(page: Page, day: string): Promise<void> {
   const readout = page.locator('#time-readout');
   // `#date-input` est dans le DOM même refermé : c'est l'état du bouton qui dit si le panneau est ouvert.
@@ -85,6 +104,12 @@ async function setDate(page: Page, day: string): Promise<void> {
   await date.fill(day);
   await date.blur();
   await expect(date).toHaveValue(day);
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get('date') ?? '', {
+      timeout: DATE_SETTLE_MS,
+      intervals: [250],
+    })
+    .toMatch(new RegExp(`^${day}`));
 }
 
 test('suivi : la trace de l’orbite est dessinée, la caméra garde l’ISS au centre quand la date change, l’arrêt revient sur la Terre', async ({
