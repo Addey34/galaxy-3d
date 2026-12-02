@@ -557,7 +557,7 @@ test('paints Venus from a PNG tile set, ten levels deep', async ({ page }) => {
  * universitaire (LPG, CNRS / Nantes), ce qui rend son crédit affiché plus intéressant à vérifier
  * que celui des autres.
  */
-for (const { body, layer, extension, optIn } of [
+for (const { body, layer, extension, optIn, urlPart } of [
   {
     body: 'mercury',
     layer: 'Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m',
@@ -590,9 +590,13 @@ for (const { body, layer, extension, optIn } of [
     extension: 'jpg',
   },
   {
+    // GAL-ICY-WORLDS-001 : la mosaïque Trek (décalée de 1,6 km du MNT) est remplacée par la mosaïque de 2024 CUITE,
+    // servie par le service de données : le chemin n'est plus celui d'un WMTS.
     body: 'enceladus',
-    layer: 'Enceladus_Cassini_mosaic_global_110m',
+    layer: 'enceladus-cassini-schenk-mosaic-100m',
     extension: 'jpg',
+    urlPart:
+      '/assets/imagery/enceladus-cassini-schenk-mosaic-100m/fc902f9a5592/default/galaxy-eq2x1/',
   },
   {
     body: 'dione',
@@ -625,7 +629,9 @@ for (const { body, layer, extension, optIn } of [
     expect(seen.length, 'aucune tuile demandée en approche').toBeGreaterThan(0);
 
     for (const request of seen) {
-      expect(request.url()).toContain(`/${layer}/1.0.0//default/default028mm/`);
+      expect(request.url()).toContain(
+        urlPart ?? `/${layer}/1.0.0//default/default028mm/`
+      );
       expect(request.url()).toMatch(
         new RegExp('/' + String.raw`\d+/\d+/\d+\.` + extension + '$')
       );
