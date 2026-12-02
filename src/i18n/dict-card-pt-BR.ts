@@ -623,4 +623,187 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'sky.look.resetHint': 'Voltar ao horizonte',
   'sky.look.hint':
     'Elevar a visada para o céu (setas do teclado); a câmera não se desloca.',
+  // ── laboratoire scientifique (GAL-SCIENCE-LAB-001), généré par labtext.py ──
+  'lab.title': 'Laboratório científico',
+  'lab.close': 'Fechar o laboratório',
+  'lab.tablist': 'Experimentos',
+  'lab.exp.gravity': 'Gravidade',
+  'lab.exp.gravity.blurb':
+    'Pesar, soltar e lançar o mesmo objeto em mundos diferentes.',
+  'lab.exp.scale': 'Escalas',
+  'lab.exp.scale.blurb':
+    'Colocar mundos lado a lado em uma escala comum e cronometrar a luz entre eles.',
+  'lab.exp.orbit': 'Órbitas',
+  'lab.exp.orbit.blurb':
+    'Girar Io, Europa e Ganimedes e ver o que seus períodos implicam.',
+  'lab.bodies.label': 'Mundos para comparar',
+  'lab.bodies.add': 'Adicionar um mundo',
+  'lab.bodies.addNone': 'Adicionar um mundo…',
+  'lab.bodies.remove': 'Remover {name}',
+  'lab.bodies.max': 'Até {max} mundos por vez.',
+  'lab.bodies.open': 'Mostrar {name} na cena',
+  'lab.bodies.group.planet': 'Planetas',
+  'lab.bodies.group.moon': 'Luas',
+  'lab.bodies.group.other': 'Outros mundos',
+  'lab.bodies.group.star': 'Estrela',
+  'lab.nature.measured': 'Medido',
+  'lab.nature.derived': 'Deduzido pelo catálogo',
+  'lab.nature.calculated': 'Calculado pelo laboratório',
+  'lab.source': 'Fonte: {source}',
+  'lab.unavailable.absent': 'Indisponível para este mundo',
+  'lab.unavailable.declaredUnknown': 'Não publicado: {reason}',
+  'lab.unavailable.unsourced': 'Ainda sem fonte',
+  'lab.unavailable.illustrative':
+    'Só existe um valor ilustrativo, por isso não é usado',
+  'lab.unavailable.missingInput':
+    'Não é possível calcular: {missing} indisponível',
+  'lab.field.massKg': 'massa',
+  'lab.field.radiusKm': 'raio',
+  'lab.field.gravity': 'gravidade de referência',
+  'lab.assumptions': 'Hipóteses e limites',
+  'lab.sceneKept':
+    'A cena fica como você a deixou: o laboratório nunca altera sua data, velocidade nem câmera.',
+  'lab.opened': 'Laboratório aberto: {experiment}',
+  'lab.card.button': 'Comparar no laboratório',
+  'lab.card.note':
+    'Peso, velocidade de escape, tamanho e tempo de luz frente a outros mundos.',
+  'lab.card.unavailable':
+    'Este mundo não tem massa nem raio publicados, então não pode entrar nos experimentos de gravidade e de escalas.',
+  'lab.loading': 'Carregando o experimento…',
+  'lab.loadFailed':
+    'Não foi possível carregar este experimento. Tente novamente.',
+  'lab.g.objectMass': 'Massa do objeto',
+  'lab.g.height': 'Altura da queda',
+  'lab.g.speed': 'Velocidade da animação',
+  'lab.g.speed.slow': 'Câmera lenta ×0,25',
+  'lab.g.speed.real': 'Tempo real',
+  'lab.g.speed.fast': 'Acelerado ×4',
+  'lab.g.drop': 'Soltar',
+  'lab.g.reset': 'Voltar ao topo',
+  'lab.g.massVsWeight':
+    'A massa é a quantidade de matéria do objeto: é a mesma em todos os mundos. O peso é a força que a gravidade exerce sobre essa massa: muda de um mundo para outro.',
+  'lab.g.mass': 'Massa do mundo',
+  'lab.g.gravity': 'Gravidade de referência',
+  'lab.g.gravity1Bar': 'Gravidade no nível de 1 bar',
+  'lab.g.weight': 'Peso do objeto',
+  'lab.g.weightRatio': '{ratio} × seu peso na Terra',
+  'lab.g.escape': 'Velocidade de escape',
+  'lab.g.fall': 'Tempo de queda',
+  'lab.g.impact': 'Velocidade na chegada',
+  'lab.g.oneBarNote':
+    'Um planeta gigante não tem superfície sólida. Seu nível de referência é o de pressão de 1 bar, e uma queda ali é um experimento mental.',
+  'lab.g.outOfValidity':
+    'Além da gravidade constante: g muda {pct} nessa altura, então a queda é apenas indicativa.',
+  'lab.g.noFall': 'Sem queda: a gravidade de referência está indisponível.',
+  'lab.g.assume1':
+    'Sem resistência do ar: em um dado mundo todos os objetos caem do mesmo jeito.',
+  'lab.g.assume2':
+    'Gravidade constante durante a queda, válida enquanto g mudar menos de 2 % (altura abaixo de 1 % do raio). Além disso, o resultado é sinalizado.',
+  'lab.g.assume3':
+    'A velocidade de escape supõe um mundo esférico, sem rotação nem atmosfera. É calculada a partir da massa e do raio publicados, não medida.',
+  'lab.g.assume4':
+    'Os pesos usam a gravidade de referência publicada. Onde ela não é publicada, o peso fica indisponível em vez de ser reconstruído com massa e raio.',
+  'lab.g.chart': 'Objetos caindo com a gravidade de cada mundo escolhido',
+  'lab.g.fallSummary': '{name}: {time} para {height}',
+  'lab.g.timer': '{time} s',
+  'lab.s.reference': 'Comparar com',
+  'lab.s.zoom': 'Zoom',
+  'lab.s.zoom.fit': 'Ajustar ao maior',
+  'lab.s.zoom.on': 'Zoom em {name}',
+  'lab.s.sameScale':
+    'Cada mundo é desenhado na mesma escala e nada é ampliado. O zoom muda a escala de todos os mundos juntos, então as proporções continuam verdadeiras.',
+  'lab.s.scaleBar': 'Barra de escala: {length}',
+  'lab.s.locator': '{name}: marcador de localização, fora de escala',
+  'lab.s.offFrame': '{name} ultrapassa o quadro',
+  'lab.s.radius': 'Raio',
+  'lab.s.conv.equatorial1Bar':
+    'Raio equatorial no nível de 1 bar (sem superfície sólida)',
+  'lab.s.conv.equatorial': 'Raio equatorial (metade do diâmetro equatorial)',
+  'lab.s.conv.volumetric': 'Raio de mesmo volume',
+  'lab.s.conv.halfDiameter': 'Metade de um diâmetro publicado',
+  'lab.s.conv.published': 'Raio publicado, convenção não indicada',
+  'lab.s.diameterRatio': 'Diâmetro ×{ratio}',
+  'lab.s.volumeRatio': 'Volume ×{ratio}',
+  'lab.s.volumeUnavailable':
+    'Razão de volume não mostrada: esse raio não dá o volume do mundo.',
+  'lab.s.ratioSame': 'Referência',
+  'lab.s.distances': 'Distâncias e luz',
+  'lab.s.axis': 'Eixo',
+  'lab.s.axis.linear': 'Linear',
+  'lab.s.axis.log': 'Logarítmico',
+  'lab.s.logBadge': 'Eixo logarítmico: cada marca vale dez vezes a anterior',
+  'lab.s.linearBadge': 'Eixo linear',
+  'lab.s.date': 'Distâncias ao Sol e à Terra na data da cena, {date}.',
+  'lab.s.position': 'Posições de {source}.',
+  'lab.s.refresh': 'Ler a data da cena de novo',
+  'lab.s.fromSun': 'Do Sol',
+  'lab.s.fromEarth': 'Da Terra',
+  'lab.s.fromParent': 'De {parent}, distância orbital média',
+  'lab.s.moonNote':
+    'Uma lua é posicionada por sua distância média publicada ao planeta, que não depende da data.',
+  'lab.s.noDistance': 'Sem distância: o Sol é a origem',
+  'lab.s.positionMissing': 'Posição indisponível nesta data',
+  'lab.s.light': 'A luz leva {time}',
+  'lab.s.timeS': '{v} s',
+  'lab.s.timeMin': '{v} min',
+  'lab.s.timeMS': '{m} min {s} s',
+  'lab.s.timeHM': '{h} h {m} min',
+  'lab.s.assume1':
+    'Os raios são os publicados, cada um com sua convenção (exibida). Um raio nem sempre é médio: um mundo achatado é mais largo no equador.',
+  'lab.s.assume2':
+    'As razões de volume só são mostradas quando os dois raios são de mesmo volume ou publicados sem qualificação, e tratam o mundo como uma esfera.',
+  'lab.s.assume3':
+    'O tempo de luz é a distância dividida pela velocidade da luz, 299 792,458 km/s. Uma distância que depende da data é lida nas posições da cena nessa data.',
+  'lab.s.assume4':
+    'O eixo logarítmico é apenas uma ajuda de leitura para distâncias espalhadas por muitas ordens de grandeza. Os números ao lado nunca são logarítmicos.',
+  'lab.s.chartSizes': 'Mundos desenhados em uma escala comum',
+  'lab.s.chartDistances': 'Distâncias ao Sol',
+  'lab.o.intro':
+    'Io, Europa e Ganimedes giram em torno de Júpiter com períodos próximos de 1 : 2 : 4. Gire suas órbitas e veja o que acontece.',
+  'lab.o.model':
+    'Modelo idealizado: órbitas circulares e coplanares em velocidade constante, com os períodos publicados. Não é uma efeméride e não prevê onde as luas estão em uma data real.',
+  'lab.o.clock':
+    'Este experimento tem seu próprio relógio: a data e a velocidade da cena não mudam.',
+  'lab.o.chart':
+    'Vista de cima das órbitas de Io, Europa e Ganimedes em torno de Júpiter',
+  'lab.o.markers':
+    'Os raios orbitais e o tamanho de Júpiter estão em escala. Os marcadores das luas não.',
+  'lab.o.period': 'Período',
+  'lab.o.days': '{v} dias',
+  'lab.o.ratios': 'Razões de períodos',
+  'lab.o.ratio21': 'Europa / Io: {v}',
+  'lab.o.ratio32': 'Ganimedes / Europa: {v}',
+  'lab.o.ratioNote':
+    'Ambas são próximas de 2, mas uma razão próxima de 1 : 2 : 4 não é a ressonância em si.',
+  'lab.o.set': 'Períodos usados',
+  'lab.o.set.published': 'Publicados, quatro algarismos',
+  'lab.o.set.exact': 'Ressonância exata',
+  'lab.o.set.exactNote':
+    'O período de Ganimedes é resolvido para que n₁ − 3n₂ + 2n₃ seja exatamente zero: {period} dias em vez de {published}, uma diferença dentro do arredondamento do valor publicado.',
+  'lab.o.set.publishedNote':
+    'Os períodos publicados têm quatro algarismos, então n₁ − 3n₂ + 2n₃ é zero apenas dentro do arredondamento ({residual} ± {bound} graus por dia). Qualquer deriva de φ abaixo é esse arredondamento, não física.',
+  'lab.o.angle': 'Ângulo ressonante φ = λ₁ − 3λ₂ + 2λ₃',
+  'lab.o.angleValue': '{v}°',
+  'lab.o.stays':
+    'φ fica em 180 graus, então as três luas nunca se alinham juntas.',
+  'lab.o.drifts': 'Neste modelo φ deriva {rate} graus por ano.',
+  'lab.o.libration':
+    'Na realidade φ libra: oscila em torno de 180 graus porque as luas se atraem. Um modelo circular com períodos fixos não tem essa atração: mostra a comensurabilidade 1 : 2 : 4, nunca a libração.',
+  'lab.o.synodic':
+    'Io e Europa se alinham a cada {days} dias; Europa e Ganimedes a cada {days2} dias.',
+  'lab.o.play': 'Reproduzir',
+  'lab.o.pause': 'Pausar',
+  'lab.o.step': 'Avançar um dia',
+  'lab.o.reset': 'Reiniciar',
+  'lab.o.speed': 'Velocidade: {v} dias por segundo',
+  'lab.o.elapsed': 'Decorrido no modelo: {days} dias',
+  'lab.o.trace': 'φ nos últimos {days} dias',
+  'lab.o.traceAlt': 'Gráfico do ângulo ressonante φ em função do tempo',
+  'lab.o.assume1':
+    'As longitudes médias avançam 360 graus divididos pelo período publicado. Os raios orbitais são as distâncias médias publicadas.',
+  'lab.o.assume2':
+    'As fases iniciais são didáticas (Io e Europa em conjunção, Ganimedes a 90 graus, então φ começa em 180 graus). Não são as posições das luas em um dia real.',
+  'lab.o.assume3':
+    'Para posições em uma data real, use a própria cena: suas efemérides cobrem as datas que a cena indica.',
+  // ── fin du laboratoire ──
 };

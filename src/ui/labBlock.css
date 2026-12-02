@@ -1,0 +1,37 @@
+/* Bloc « Laboratoire » de la fiche : mêmes gabarits que le bloc d'inspection 3D (`.bi-craft`), dans le morceau
+   des blocs de fiche, donc hors du CSS du démarrage. */
+.bi-lab {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+.bi-lab[hidden],
+.bi-lab-button[hidden],
+.bi-lab-note[hidden] {
+  display: none;
+}
+.bi-lab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.bi-lab-button {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.bi-lab-button:hover,
+.bi-lab-button:focus-visible {
+  background: var(--control-bg-hover);
+}
+.bi-lab-note {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}

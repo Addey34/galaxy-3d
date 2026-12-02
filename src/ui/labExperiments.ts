@@ -1,0 +1,93 @@
+/**
+ * LE REGISTRE DES EXPÉRIENCES DU LABORATOIRE (GAL-SCIENCE-LAB-001).
+ *
+ * Ajouter une expérience, c'est ajouter UNE entrée ici et un module qui exporte `mount` : le panneau
+ * (`ui/labPanel`) ne connaît aucune expérience par son nom, il parcourt cette liste pour construire ses
+ * onglets, son choix de mondes et son chargement. Chaque expérience se compose de trois couches qui ne se
+ * mélangent pas :
+ *
+ *   - le CALCUL SCIENTIFIQUE, pur et testé, dans `core/lab*` (formules, éligibilité, provenance) ;
+ *   - l'ÉTAT INTERACTIF, dans la vue de l'expérience (valeurs saisies, horloge de l'expérience) ;
+ *   - la PRÉSENTATION, dans la même vue, bâtie avec les composants de `ui/labShared`.
+ *
+ * Les expériences prévues ensuite (topographie comparée, climatologie, mécanique orbitale approfondie,
+ * habitabilité, phénomènes lumineux) s'inscrivent ici de la même façon ; aucune n'est écrite dans ce lot.
+ * Ce module est un morceau différé : rien de tout ça n'est chargé avant le premier clic sur le laboratoire.
+ */
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { forEachBody } from '@/config/catalog';
+import { isGravityEligible } from '@/core/labGravityModel';
+import { labFact } from '@/core/labFacts';
+import type { MessageKey } from '@/i18n/locales';
+import type { CelestialBodyConfig } from '@/types';
+import type { LabExperimentModule } from './labShared';
+
+export type ExperimentId = 'gravity' | 'scale' | 'orbit';
+
+export interface PickerSpec {
+  readonly min: number;
+  readonly max: number;
+  readonly defaults: readonly string[];
+  /** Un monde peut-il entrer dans cette expérience ? Lit les faits du catalogue, jamais un nom. */
+  eligible(cfg: CelestialBodyConfig): boolean;
+}
+
+export interface ExperimentDef {
+  readonly id: ExperimentId;
+  readonly titleKey: MessageKey;
+  readonly blurbKey: MessageKey;
+  /** `null` : l'expérience a ses propres corps (le trio de Jupiter) et n'a pas de sélecteur. */
+  readonly picker: PickerSpec | null;
+  readonly load: () => Promise<LabExperimentModule>;
+}
+
+export const EXPERIMENTS: readonly ExperimentDef[] = [
+  {
+    id: 'gravity',
+    titleKey: 'lab.exp.gravity',
+    blurbKey: 'lab.exp.gravity.blurb',
+    picker: {
+      min: 1,
+      max: 5,
+      defaults: ['earth', 'moon', 'mars'],
+      eligible: isGravityEligible,
+    },
+    load: () => import('./labGravityView'),
+  },
+  {
+    id: 'scale',
+    titleKey: 'lab.exp.scale',
+    blurbKey: 'lab.exp.scale.blurb',
+    picker: {
+      min: 1,
+      max: 8,
+      defaults: ['earth', 'moon', 'jupiter'],
+      eligible: (cfg) => labFact(cfg, 'radiusKm').ok,
+    },
+    load: () => import('./labScaleView'),
+  },
+  {
+    id: 'orbit',
+    titleKey: 'lab.exp.orbit',
+    blurbKey: 'lab.exp.orbit.blurb',
+    picker: null,
+    load: () => import('./labOrbitView'),
+  },
+];
+
+/** Les corps du catalogue dans l'ordre du catalogue (étoile, planètes, puis leurs lunes, puis le reste). */
+export function catalogueOrder(): { name: string; cfg: CelestialBodyConfig }[] {
+  const out: { name: string; cfg: CelestialBodyConfig }[] = [];
+  forEachBody(CELESTIAL_CONFIG, ({ name, config }) => {
+    if (config.kind === 'skybox') return;
+    out.push({ name, cfg: config });
+  });
+  return out;
+}
+
+export function groupOfKind(
+  kind: CelestialBodyConfig['kind']
+): 'star' | 'planet' | 'moon' | 'other' {
+  if (kind === 'star' || kind === 'planet' || kind === 'moon') return kind;
+  return 'other';
+}

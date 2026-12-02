@@ -139,6 +139,7 @@ export const es: Record<MessageKey, string> = {
   'time.expand': 'Ajustes del tiempo',
   'events.title': 'Eventos astronómicos',
   'events.open': 'Eventos astronómicos',
+  'lab.open': 'Laboratorio científico',
   'events.close': 'Cerrar los eventos astronómicos',
   'events.empty': 'Ningún evento próximo',
   'events.newMoon': 'Luna nueva',

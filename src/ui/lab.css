@@ -1,0 +1,588 @@
+/* Laboratoire scientifique (GAL-SCIENCE-LAB-001). Chargé avec le panneau, jamais au démarrage.
+   Surface large, une seule colonne qui défile ; la visualisation vient en premier, les chiffres ensuite.
+   Les teintes de nature (mesuré / déduit / calculé) ne portent jamais seules l'information : le mot est écrit. */
+
+.surface--lab {
+  top: calc(var(--edge) + var(--control-h) + var(--sp-2));
+  right: var(--edge-x);
+  width: min(46rem, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100vh - var(--control-h) - 4 * var(--edge));
+}
+.surface--lab > .lab-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+/* ── onglets ── */
+.lab-tabs {
+  display: flex;
+  gap: var(--sp-1);
+  /* Jamais écrasée par la colonne qui défile : sans ceci le texte des onglets est rogné. Le
+     remplissage haut et bas laisse place au contour du focus que `overflow` rognerait sinon. */
+  flex: 0 0 auto;
+  padding: 4px var(--sp-3) var(--sp-2);
+  overflow-x: auto;
+}
+.lab-tab {
+  flex: 1 1 auto;
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  background: var(--control-bg);
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lab-tab:hover {
+  background: var(--control-bg-hover);
+  color: var(--ink);
+}
+.lab-tab[aria-selected='true'] {
+  border-color: rgba(var(--accent), 0.7);
+  background: rgba(var(--accent), 0.18);
+  color: var(--ink);
+}
+.lab-tab:focus-visible,
+.lab-button:focus-visible,
+.lab-link:focus-visible,
+.lab-chip-remove:focus-visible,
+.lab-number:focus-visible,
+.lab-select:focus-visible,
+.lab-range:focus-visible,
+.lab-assume summary:focus-visible {
+  outline: 2px solid rgba(var(--accent), 0.95);
+  outline-offset: 2px;
+}
+
+.lab-blurb,
+.lab-note,
+.lab-scene-note,
+.lab-picker-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-dim);
+}
+.lab-note--model {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid rgba(255, 200, 87, 0.45);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+}
+.lab-scene-note {
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+}
+.lab-heading {
+  margin: var(--sp-2) 0 0;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+/* ── choix des mondes ── */
+.lab-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.lab-picker-label {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.lab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 0 0 0 var(--sp-3);
+  min-height: 2rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: var(--control-bg);
+  font-size: 0.8rem;
+}
+.lab-chip-remove {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.lab-chip-remove:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lab-picker-add {
+  min-height: 2rem;
+}
+.lab-picker-hint {
+  flex: 1 0 100%;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+}
+
+/* ── commandes ── */
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: var(--sp-3);
+  align-items: end;
+}
+.lab-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.lab-control-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.lab-number,
+.lab-select {
+  min-height: var(--control-h);
+  box-sizing: border-box;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  user-select: text;
+}
+.lab-select option,
+.lab-select optgroup {
+  background: #0d1220;
+  color: #e0ecff;
+}
+.lab-unit {
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+.lab-range {
+  width: 100%;
+  /* Le curseur natif porte une marge de 2 px : elle faisait déborder la colonne à 390 px. */
+  margin: 0;
+  box-sizing: border-box;
+  accent-color: rgb(var(--accent));
+}
+.lab-buttons {
+  display: flex;
+  gap: var(--sp-2);
+}
+.lab-button {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--control-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lab-button:hover {
+  background: var(--control-bg-hover);
+}
+.lab-button--primary {
+  border-color: rgba(var(--accent), 0.7);
+  background: rgba(var(--accent), 0.22);
+}
+.lab-radio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.82rem;
+}
+.lab-radio legend {
+  padding: 0;
+  margin-bottom: var(--sp-1);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.lab-radio label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 2rem;
+}
+
+/* ── visualisations ── */
+.lab-stage,
+.lab-axis,
+.lab-trace {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: rgba(3, 6, 14, 0.6);
+}
+.lab-orbits {
+  display: block;
+  width: min(100%, 26rem);
+  box-sizing: border-box;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: rgba(3, 6, 14, 0.6);
+}
+.lab-track,
+.lab-gridline {
+  stroke: var(--hairline-strong);
+  stroke-width: 1;
+}
+.lab-track {
+  stroke-dasharray: 3 5;
+}
+.lab-ground {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.lab-ball,
+.lab-moon,
+.lab-marker {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.2;
+}
+.lab-disc {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.8;
+}
+.lab-locator {
+  stroke-width: 1.2;
+}
+.lab-orbit-ring {
+  fill: none;
+  stroke: var(--hairline-strong);
+  stroke-width: 0.8;
+}
+.lab-planet {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 0.5;
+}
+.lab-bar-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.lab-frame {
+  fill: none;
+  stroke: var(--hairline);
+}
+.lab-trace-line {
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 1.6;
+}
+.lab-stage-label,
+.lab-stage-sub,
+.lab-stage-text {
+  fill: var(--ink);
+  font-size: 12px;
+}
+.lab-stage-sub {
+  fill: var(--ink-dim);
+  font-size: 11px;
+}
+.lab-stage-text {
+  font-size: 28px;
+  fill: var(--ink-faint);
+}
+.lab-timer {
+  min-height: 1.1em;
+  margin: 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+.lab-badge {
+  margin: 0;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid rgba(255, 200, 87, 0.45);
+  border-radius: var(--r-sm);
+  font-size: 0.74rem;
+  color: var(--ink);
+}
+.lab-offframe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+}
+.lab-offframe:empty {
+  display: none;
+}
+
+/* ── cartes de grandeurs ── */
+.lab-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.lab-cards--compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.03);
+}
+.lab-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.lab-swatch {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.lab-link {
+  min-height: 2rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgb(var(--accent));
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+}
+.lab-fig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-2);
+  min-width: 0;
+}
+.lab-fig-label {
+  flex: 1 0 100%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.lab-fig-value {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.lab-fig--na .lab-fig-value,
+.lab-fig-na {
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-dim);
+}
+.lab-fig-source,
+.lab-fig-note {
+  flex: 1 0 100%;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+}
+.lab-fig-note {
+  color: var(--ink-dim);
+}
+.lab-tag {
+  padding: 0 var(--sp-2);
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lab-tag--measured {
+  color: rgb(var(--explo));
+}
+.lab-tag--derived {
+  color: rgb(var(--accent));
+}
+.lab-tag--calculated {
+  color: #ffc857;
+}
+.lab-meter {
+  height: 0.35rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.lab-meter > i {
+  display: block;
+  height: 100%;
+  background: rgba(var(--accent), 0.85);
+}
+.lab-warning {
+  margin: 0;
+  padding: var(--sp-2);
+  border: 1px solid rgba(255, 200, 87, 0.55);
+  border-radius: var(--r-sm);
+  font-size: 0.74rem;
+  color: var(--ink);
+}
+.lab-light {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+.lab-distances {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-distance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.lab-distance-detail {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.lab-ratio {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.lab-ratios p {
+  margin: 0 0 var(--sp-1);
+}
+.lab-angle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.lab-angle-value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.lab-assume {
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+.lab-assume summary {
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+}
+.lab-assume ul {
+  margin: var(--sp-1) 0 0;
+  padding-left: var(--sp-4);
+  line-height: 1.45;
+}
+
+@media (pointer: coarse) {
+  .lab-tab,
+  .lab-button,
+  .lab-select,
+  .lab-number {
+    min-height: 2.75rem;
+  }
+  .lab-chip-remove {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .lab-chip {
+    min-height: 2.75rem;
+  }
+  .lab-link {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Feuille presque plein écran : le laboratoire a besoin de hauteur. Le dock du temps passe dessous. */
+  .surface.surface--lab {
+    top: calc(var(--edge) + var(--control-h) + var(--sp-2)) !important;
+    bottom: var(--edge-b) !important;
+    max-height: none !important;
+  }
+  .lab-cards,
+  .lab-cards--compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Les textes du SVG se réduisent avec lui : on les grossit pour qu'ils restent lisibles. */
+  .lab-stage-label,
+  .lab-stage-sub {
+    font-size: 19px;
+  }
+  .lab-axis .lab-stage-label,
+  .lab-axis .lab-stage-sub {
+    font-size: 17px;
+  }
+}

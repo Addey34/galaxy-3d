@@ -154,6 +154,7 @@ export const en = {
   'time.expand': 'Time settings',
   'events.title': 'Astronomical events',
   'events.open': 'Astronomical events',
+  'lab.open': 'Science lab',
   'events.close': 'Close astronomical events',
   'events.empty': 'No upcoming event found',
   'events.newMoon': 'New Moon',

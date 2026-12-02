@@ -413,6 +413,41 @@ export interface BootDynamicChunk {
  */
 export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
+    chunk: 'labPanel',
+    reason:
+      "le laboratoire scientifique (2026-12-02, GAL-SCIENCE-LAB-001) : la coque (panneau, onglets, choix des mondes), le registre des expériences, les composants partagés et la feuille de style, importés par `ui/labLauncher` au premier clic sur `#lab-trigger` ou sur le bouton d'une fiche. Ni le démarrage ni une fiche ouverte ne le chargent.",
+  },
+  {
+    chunk: 'labGravityView',
+    reason:
+      "l'expérience « Gravité » du laboratoire (GAL-SCIENCE-LAB-001) : la vue (commandes, scène de chute, cartes), importée par le registre `ui/labExperiments` quand l'onglet est montré. Jamais au démarrage.",
+  },
+  {
+    chunk: 'labScaleView',
+    reason:
+      "l'expérience « Échelles » du laboratoire (GAL-SCIENCE-LAB-001) : la vue (taille commune, rapports, distances datées), importée par le registre quand l'onglet est montré. Jamais au démarrage.",
+  },
+  {
+    chunk: 'labOrbitView',
+    reason:
+      "l'expérience « Orbites » du laboratoire (GAL-SCIENCE-LAB-001) : la vue (vue de dessus, horloge propre, courbe de l'angle résonant), importée par le registre quand l'onglet est montré. Jamais au démarrage.",
+  },
+  {
+    chunk: 'labGravityModel',
+    reason:
+      "le calcul de l'expérience « Gravité » (`core/labGravityModel`, GAL-SCIENCE-LAB-001), partagé par sa vue et par le bloc « Laboratoire » de la fiche (éligibilité) : il part avec l'un ou l'autre, jamais au démarrage.",
+  },
+  {
+    chunk: 'labScaleModel',
+    reason:
+      "le calcul de l'expérience « Échelles » (`core/labScaleModel`, GAL-SCIENCE-LAB-001), partagé par la vue des échelles et par la vue orbitale (UA en km) : il part avec l'une ou l'autre, jamais au démarrage.",
+  },
+  {
+    chunk: 'labOrbitModel',
+    reason:
+      "le calcul de l'expérience « Orbites » (`core/labOrbitModel`, GAL-SCIENCE-LAB-001), partagé par sa vue et par le bloc « Laboratoire » de la fiche (liste des corps de la résonance) : il part avec l'un ou l'autre, jamais au démarrage.",
+  },
+  {
     chunk: 'cloudShell',
     reason:
       "les nuages régionaux (2026-11-24, GAL-EARTH-CLOUD-REGIONAL-001) : le second moteur de tuiles posé sur la coque des nuages, sa façade d'hôte et son matériau, importés par `ui/surfacePanel` avec le moteur d'imagerie, donc seulement quand la caméra approche la Terre. Ni le démarrage ni une vue lointaine ne le chargent.",

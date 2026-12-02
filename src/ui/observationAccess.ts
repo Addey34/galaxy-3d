@@ -1,3 +1,5 @@
+import type { LabRequest } from './labPanel';
+
 /**
  * Ce que la racine de composition prête au bloc « Poursuivre l'observation » (GAL-OBSERVATION-001) : les
  * commandes que l'application possède DÉJÀ, jamais un chemin à lui. Seulement un type : rien au démarrage.
@@ -17,4 +19,6 @@ export interface ObservationActions {
   showSatellites(): void;
   /** Ouvre la vue du voisinage solaire. */
   openNeighbourhood(): void;
+  /** Ouvre le laboratoire scientifique (GAL-SCIENCE-LAB-001), au besoin sur un monde ou une expérience. */
+  openLab(request?: LabRequest): void;
 }

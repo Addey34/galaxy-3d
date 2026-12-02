@@ -1,0 +1,100 @@
+/**
+ * LE BLOC « LABORATOIRE » DE LA FICHE (GAL-SCIENCE-LAB-001). Dans le morceau des blocs de fiche : il n'agit pas
+ * avant qu'une fiche existe.
+ *
+ * Il offre l'entrée du laboratoire depuis le corps montré, avec ce corps déjà dans la comparaison. Le choix de
+ * l'expérience suit les FAITS du catalogue, jamais le nom : la gravité si masse et rayon sont publiés, les
+ * échelles si seul le rayon l'est, et rien d'autre que la raison dite sinon. Les objets d'instrument (sondes,
+ * interstellaires) et le fond d'étoiles n'ont pas ce bloc. Une fiche de la résonance de Laplace offre aussi
+ * l'expérience orbitale. Le bouton passe par la commande que la racine prête (`ObservationActions.openLab`).
+ */
+import './labBlock.css';
+import { labFact } from '@/core/labFacts';
+import { isGravityEligible } from '@/core/labGravityModel';
+import { LAPLACE_SYSTEM } from '@/core/labOrbitModel';
+import { onLocaleChange, t } from '@/i18n';
+import { allBodies } from '@/config/catalog';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import type { PublicAPI } from '@/SolarSystemApp';
+import type { BodyInfoPanel } from './bodyInfo';
+import type { ObservationActions } from './observationAccess';
+
+const KINDS = new Map(
+  allBodies(CELESTIAL_CONFIG).map(({ name, config }) => [name, config])
+);
+
+export function setupLabBlock(
+  api: PublicAPI,
+  bodyInfo: BodyInfoPanel,
+  observation: ObservationActions
+): void {
+  const panel = document.getElementById('body-info');
+  const anchor = panel?.querySelector('.bi-instruments');
+  if (!panel || !anchor) return;
+  const box = document.createElement('div');
+  box.className = 'bi-lab';
+  box.hidden = true;
+  const buttons = document.createElement('div');
+  buttons.className = 'bi-lab-buttons';
+  const compare = document.createElement('button');
+  compare.type = 'button';
+  compare.className = 'bi-lab-button';
+  compare.id = 'lab-compare';
+  const orbit = document.createElement('button');
+  orbit.type = 'button';
+  orbit.className = 'bi-lab-button';
+  orbit.id = 'lab-orbit';
+  const note = document.createElement('p');
+  note.className = 'bi-lab-note';
+  buttons.append(compare, orbit);
+  box.append(buttons, note);
+  anchor.before(box);
+
+  let shown: string | null = null;
+  const render = (current: string | null): void => {
+    shown = current;
+    const cfg = current ? KINDS.get(current) : undefined;
+    if (
+      !current ||
+      !cfg ||
+      cfg.kind === 'spacecraft' ||
+      cfg.kind === 'interstellar' ||
+      cfg.kind === 'skybox'
+    ) {
+      box.hidden = true;
+      return;
+    }
+    const gravity = isGravityEligible(cfg);
+    const scale = labFact(cfg, 'radiusKm').ok;
+    const inLaplace = (LAPLACE_SYSTEM as readonly string[]).includes(current);
+    compare.hidden = !(gravity || scale);
+    compare.textContent = t('lab.card.button');
+    orbit.hidden = !inLaplace;
+    orbit.textContent = t('lab.exp.orbit');
+    note.textContent =
+      gravity || scale ? t('lab.card.note') : t('lab.card.unavailable');
+    compare.dataset['experiment'] = gravity ? 'gravity' : 'scale';
+    box.hidden = false;
+  };
+  compare.addEventListener('click', () => {
+    if (!shown) return;
+    observation.openLab({
+      experiment:
+        compare.dataset['experiment'] === 'scale' ? 'scale' : 'gravity',
+      body: shown,
+    });
+  });
+  orbit.addEventListener('click', () =>
+    observation.openLab({ experiment: 'orbit' })
+  );
+
+  let last = 0;
+  api.animationSystem.onFrame(() => {
+    const at = performance.now();
+    if (at - last < 500) return;
+    last = at;
+    const current = bodyInfo.currentBody();
+    if (current !== shown) render(current);
+  });
+  onLocaleChange(() => render(shown));
+}
