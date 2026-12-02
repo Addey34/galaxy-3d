@@ -26,6 +26,14 @@ import { ORBIT_FADE_FAR_RADII, ORBIT_FADE_NEAR_RADII } from './orbitFade';
  */
 export const TILE_ENGINE_ENTER_RADII = 6;
 
+/**
+ * Le moteur de tuiles, une fois en service, ne le quitte qu'au-delà de cette distance : une caméra qui
+ * franchit d'un cheveu la frontière d'entrée, dans un sens puis dans l'autre, détruisait toute la
+ * couverture et la redemandait au retour (GAL-SURFACE-CONTINUITY-002). Sous l'arrivée minimale, pour
+ * qu'une arrivée cadrée n'ait jamais de carreaux.
+ */
+export const TILE_ENGINE_EXIT_RADII = 7.2;
+
 /** Au-delà de cette taille apparente le gazetteer ne charge rien : le corps n'occupe pas l'écran. */
 export const GAZETTEER_LOAD_RADII = 8;
 
@@ -93,5 +101,6 @@ export const LAYER_DISTANCES = {
   gazetteerLoadsBelow: GAZETTEER_LOAD_RADII,
   surfacePanelLoadsBelow: SURFACE_PANEL_LOAD_RADII,
   tileEngineEntersBelow: TILE_ENGINE_ENTER_RADII,
+  tileEngineExitsAbove: TILE_ENGINE_EXIT_RADII,
   farBaseFrom: FAR_BASE_ENTER_RADII,
 } as const;

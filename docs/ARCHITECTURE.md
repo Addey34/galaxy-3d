@@ -9044,3 +9044,27 @@ Une surface de la couche d'instruments, ouverte depuis la barre du haut (`#lab-t
 **Coût du laboratoire actif.** Frein CPU ×4, rendu logiciel, trois séries : images de la scène à 100 ms (p50) sans laboratoire, 100 à 117 ms avec la gravité ouverte, 100 à 117 ms avec l'orbite en lecture à 100 j/s : l'écart ne dépasse pas un pas de 16,7 ms et ne dérive pas.
 
 **Limites.** Téléphone réel NON vérifié ; l'émulation mobile est un viewport de 390 px dans Chromium, pas Pixel 7 ni iPhone 15 émulés avec GPU ; les textes des quatre langues ont été relus dans les captures en anglais seulement (les autres sont tenus par les gardes de fidélité, de nombres et de gabarits) ; le modèle orbital ne couvre que le trio galiléen de la résonance de Laplace.
+
+## La continuité d'une surface (GAL-SURFACE-CONTINUITY-002, 2026-12-02)
+
+Principe : garder la meilleure représentation effectivement posée jusqu'à ce que son remplaçant soit prêt et voulu, sans rétention illimitée. Deux chemins, un défaut de même nature dans chacun : une décision prise sur ce qui est DEMANDÉ ou DISPONIBLE EN THÉORIE, et non sur ce qui est posé.
+
+**Texture de base** (`CelestialObject.updateLODTextures`, politique pure `core/lodTexturePolicy.ts`). Quatre défauts reproduits avant correction par `components/celestial/CelestialObject.lod.test.ts` (vrai `TextureSystem`, requêtes résolues dans l'ordre voulu par le test) :
+- **Course** : le chargement initial (palier 1k, lancé à la création) arrivait après le LOD et remplaçait le palier fin. Il ne remplace plus jamais un palier plus fin (`acceptLoadedTier`, origine `initial`).
+- **Échec définitif** : le palier était marqué « fait » avant le chargement, donc un échec passager ne se rejouait pas tant que la caméra restait dans le palier. Il n'est posé qu'une fois toutes les couches arrivées et posées ; un échec se retient avec le retard de `core/tileRetry.ts` (8 s, doublé à chaque échec consécutif, plafonné à 60 s) ; une couche en échec n'arrête plus les autres.
+- **Oscillation** : un recul d'un cheveu au-dessus d'un seuil libérait (dispose) le palier fin. La descente d'un palier exige `TIER_DOWNGRADE_MARGIN` (1,25) de distance au-delà du seuil (`keepFinerTier`) ; la montée n'a pas de marge.
+- **Descente obsolète** : un palier plus grossier demandé en reculant, arrivé quand la caméra est revenue, remplaçait le palier fin. `_applyLoadedTexture` compare à ce que la caméra veut MAINTENANT (distance lue avant le garde `_lodPending`) et jette la texture sinon.
+`TextureSystem.resolveLayerQuality` donne le palier d'une couche sans rien charger ; `CelestialObject` suit le palier posé par couche (`_appliedQuality`) et saute une couche déjà posée au palier voulu.
+
+**Moteur de tuiles** (`PlanetarySurfaceEngine`, test `PlanetarySurfaceEngine.continuity.test.ts`) :
+- La vue sans carreau à peindre (plus grossière que la texture livrée) ou trop loin RETIENT les carreaux posés (`_suspend`), au lieu de tout détruire (`_clear`, qui reste pour « sous la surface »). Les retenus restent bornés comme les autres : 45 s (`RETAIN_MS`), 64 Mio (`RETAIN_BYTES`) et quatre fois le budget de carreaux. Les comptes d'échecs sont gardés.
+- Hystérésis : une fois en service, le moteur ne sort qu'au-delà de `TILE_ENGINE_EXIT_RADII` (7,2 rayons, sous l'arrivée minimale) ; l'entrée reste à `TILE_ENGINE_ENTER_RADII` (6), un corps jamais approché ne demande rien.
+- Les tuiles de hauteurs en échec sont redemandées après le même retard qui double ; avant, une seule erreur passagère privait la zone de relief jusqu'à la sortie du corps.
+
+**Mesuré** (`scripts/measure-surface-oscillation.mjs`, builds de production servis par `vite preview`, vrai GPU, 1280 x 800, date fixe, un tirage de trois cycles par cas, A/B sur le même script, `main` puis la branche) : requêtes redemandées lors d'un jitter de molette de part et d'autre de la frontière du palier de texture, Terre à Rome 24 → 0, Lune 6 → 0. Un cycle complet de descente (1,15 à 11 rayons et retour) ne change PAS : Terre 1 475 → 1 478, Lune 518 → 518, Mars 450 → 446 redemandes sur trois cycles. La rétention est bornée et une descente traverse plus de carreaux qu'elle n'en retient ; le budget n'a pas été relevé. Netteté de l'image à la station proche (variance du laplacien) inchangée (0,96 à 1,03 de la référence, identique avant et après), temps de retour au calme du même ordre (bruit entre tirages). Les trois autres défauts de texture (course, échec, descente obsolète) ne se reproduisent pas sur un réseau sain : ils sont tenus par les tests, pas par cette mesure.
+
+**Budget de démarrage** : +1 882 o (1 241 136 → 1 243 018 o), marge `worst-case-all` 38 485 → 36 603 o (plancher 30 Kio), plafond inchangé.
+
+**Couverture** : la politique de base vaut pour tout corps à textures (`CelestialObject`). Le moteur de tuiles vaut pour tout jeu de `src/registry/products/tilesets` (Terre, Lune, Mars, Mercure, Vénus, Cérès, Vesta, Callisto, Europe, Dione, Encelade, Titan, Triton, Pluton, Charon) et pour la coque de nuages (`CloudShellHost`). A/B réel sur la Terre, la Lune et Mars seulement ; les autres corps ne sont pas mesurés.
+
+**Limites** : la rétention ne couvre pas une descente complète (voir ci-dessus) ; le modèle de forme (`_updateModelLOD`) et les textures d'anneau n'ont pas été touchés ; la fermeture à la sortie loin garde jusqu'à 64 Mio de textures de carreaux masqués pendant 45 s ; téléphone réel non vérifié.

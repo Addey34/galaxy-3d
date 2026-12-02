@@ -16,6 +16,7 @@ import {
   SKY_LOAD_RADII,
   SURFACE_PANEL_LOAD_RADII,
   TILE_ENGINE_ENTER_RADII,
+  TILE_ENGINE_EXIT_RADII,
 } from './layerDistances';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -32,6 +33,11 @@ describe('distances d’apparition des couches', () => {
     expect(SURFACE_PANEL_LOAD_RADII).toBeGreaterThanOrEqual(
       TILE_ENGINE_ENTER_RADII
     );
+  });
+
+  it('le moteur de tuiles sort plus haut qu’il n’entre, et jamais à l’arrivée minimale', () => {
+    expect(TILE_ENGINE_EXIT_RADII).toBeGreaterThan(TILE_ENGINE_ENTER_RADII);
+    expect(TILE_ENGINE_EXIT_RADII).toBeLessThan(ARRIVAL_MIN_RADII);
   });
 
   it('l’hystérésis du relief sort plus haut qu’elle n’entre', () => {
