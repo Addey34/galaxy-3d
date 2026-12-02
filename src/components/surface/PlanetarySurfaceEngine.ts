@@ -69,6 +69,7 @@ import {
 } from '@/core/regionalImagery';
 import { screenPixelsPerKm } from '@/core/surfaceApproach';
 import {
+  areaNameUnder,
   heightTileFor,
   heightWindow,
   patchSegments,
@@ -94,6 +95,7 @@ import { prefersReducedMotion } from '@/utils/reducedMotion';
 import { SurfaceTile } from './SurfaceTile';
 import { hasDebugFlag } from '@/utils/debugFlags';
 import { isTileRetryPending } from '@/core/tileRetry';
+import { coverageAt, type CoverageState } from '@/core/heightCoverageMask';
 
 /** Ce que le moteur demande d'un corps. Plus petit qu'un `CelestialObject`, et c'est écrit. */
 export interface SurfaceHost {
@@ -226,6 +228,17 @@ export interface SurfaceReliefState {
   areaName: string | null;
   /** Part comblée faute de mesure, déclarée par le manifeste pour cette entrée (`null` : tout est mesuré). */
   filledFraction: number | null;
+  /**
+   * Couverture d'un relief partiellement mesuré (Pluton, Charon : une grille globale n'est pas une couverture
+   * complète) : les parts du globe, et ce que le sol est SOUS LA VISÉE (`null` : tout le globe est mesuré).
+   */
+  measurement: {
+    measuredFraction: number;
+    edgeFraction: number;
+    noneFraction: number;
+    transitionKm: number;
+    here: CoverageState;
+  } | null;
   /** Intervalle d'acquisition du modèle d'élévation. */
   acquired: { from: number; to: number };
   /**
@@ -1324,12 +1337,33 @@ export class PlanetarySurfaceEngine {
   ): SurfaceReliefState | null {
     const heights = this._heights;
     if (!heights || this._relief.size === 0) return null;
+    // Le plus fin posé SOUS LA VISÉE, s'il y en a un : l'aire nommée affichée est celle que le visiteur regarde,
+    // pas une aire voisine dont un carreau de bord est dans le champ (Hillary Montes affichée au-dessus de
+    // Sputnik Planitia, vu à la première plongée sur Pluton). À défaut, le plus fin du champ.
+    const under = (entry: HeightCoverageEntry): boolean => {
+      const b = entry.bounds;
+      return (
+        !b ||
+        (centre.latitudeDeg >= b.south &&
+          centre.latitudeDeg <= b.north &&
+          centre.longitudeDeg >= b.west &&
+          centre.longitudeDeg <= b.east)
+      );
+    };
     let best: { level: number; entry: HeightCoverageEntry } | null = null;
+    let bestHere: { level: number; entry: HeightCoverageEntry } | null = null;
     for (const [key, relief] of this._relief) {
       if (!this._wanted.has(key) || !this._tiles.has(key)) continue;
       if (!best || relief.level > best.level) best = relief;
+      if (under(relief.entry) && (!bestHere || relief.level > bestHere.level))
+        bestHere = relief;
     }
+    best = bestHere ?? best;
     if (!best) return null;
+    // Le socle porte la couverture ; une aire nommée au-dessus de lui garde la même vérité sous la visée.
+    const partial = heights.manifest.coverage.find(
+      (e) => e.measurement
+    )?.measurement;
     return {
       groundElevationM: this._groundElevationAt(centre, level),
       setId: heights.set.id,
@@ -1344,8 +1378,21 @@ export class PlanetarySurfaceEngine {
           this._radiusKm,
           heights.manifest.matrix
         ) * 1000,
-      areaName: best.entry.areaName ?? null,
+      areaName: areaNameUnder(best.entry, centre, this._radiusKm),
       filledFraction: best.entry.filledFraction ?? null,
+      measurement: partial
+        ? {
+            measuredFraction: partial.measuredFraction,
+            edgeFraction: partial.edgeFraction,
+            noneFraction: partial.noneFraction,
+            transitionKm: partial.transitionKm,
+            here: coverageAt(
+              partial.mask,
+              centre.latitudeDeg,
+              centre.longitudeDeg
+            ),
+          }
+        : null,
       acquired: heights.set.acquired,
     };
   }

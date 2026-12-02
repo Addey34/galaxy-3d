@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  areaNameUnder,
   heightTileFor,
   heightWindow,
   patchSegments,
@@ -105,5 +106,43 @@ describe('densité du maillage', () => {
   it('ne descend jamais sous un segment', () => {
     expect(patchSegments(1, 32)).toBe(1);
     expect(patchSegments(0, 32)).toBe(1);
+  });
+});
+
+describe('le nom de l’aire sous la visée', () => {
+  const entry = {
+    levels: [5],
+    areaName: 'Sputnik Planitia',
+    areaDisk: { latitudeDeg: 19.51, longitudeDeg: 178.69, radiusKm: 746 },
+  };
+  const R = 1188;
+  it('nomme l’aire quand la visée est dans son disque, pas sous un cratère voisin que le rectangle cuit couvre aussi', () => {
+    expect(
+      areaNameUnder(entry, { latitudeDeg: 19.5, longitudeDeg: 178.7 }, R)
+    ).toBe('Sputnik Planitia');
+    // Burney (45,7° N, 133,8° E) est dans le rectangle de l’aire, à plus de 900 km de son centre.
+    expect(
+      areaNameUnder(entry, { latitudeDeg: 45.68, longitudeDeg: 133.78 }, R)
+    ).toBeNull();
+  });
+  it('garde le nom d’un manifeste sans disque, et d’une aire minuscule visée à quelques kilomètres près', () => {
+    expect(
+      areaNameUnder(
+        { levels: [5], areaName: 'x' },
+        { latitudeDeg: 0, longitudeDeg: 0 },
+        R
+      )
+    ).toBe('x');
+    const tiny = {
+      levels: [7],
+      areaName: 'Statio Tranquillitatis',
+      areaDisk: { latitudeDeg: 0.67, longitudeDeg: 23.47, radiusKm: 0.005 },
+    };
+    expect(
+      areaNameUnder(tiny, { latitudeDeg: 0.68, longitudeDeg: 23.48 }, 1737.4)
+    ).toBe('Statio Tranquillitatis');
+    expect(
+      areaNameUnder(tiny, { latitudeDeg: 5, longitudeDeg: 23.47 }, 1737.4)
+    ).toBeNull();
   });
 });

@@ -1,0 +1,34 @@
+{
+  "id": "enceladus-cassini-schenk-mosaic-100m",
+  "body": "enceladus",
+  "source": {
+    "url": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_mosaic_global_100m_schenk2024.tif",
+    "bytes": 518340175,
+    "sha256": "1738c5cf8e856c7ae262d858261af0fbb32503a68a524884d36194afb23afcc5",
+    "width": 16098,
+    "height": 8047,
+    "channels": 1,
+    "centerLongitude": 180,
+    "stretch": {
+      "kind": "linear",
+      "lowPercentile": 0.5,
+      "highPercentile": 99.5,
+      "lowValue": 7531.2001953125,
+      "highValue": 13517.14453125,
+      "absentSamples": 0,
+      "note": "octet = 1 + 254 x (valeur − bas) / (haut − bas), borné à 1…255 ; 0 = sans donnée"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "maxLevel": 5,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "fc902f9a5592",
+  "tileCount": 2730,
+  "totalBytes": 28385187
+}

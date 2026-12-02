@@ -423,6 +423,12 @@ export const fr: Record<MessageKey, string> = {
   'surface.relief.acquired': 'hauteurs mesurées entre {from} et {to}',
   'surface.relief.filled':
     '{percent} % de la surface sans mesure, comblés par interpolation',
+  'surface.relief.coverage':
+    '{measured} % de la surface mesurée, {edge} % interpolés sur {km} km au bord de la zone mesurée, {none} % sans mesure (sphère de référence, aucun relief)',
+  'surface.relief.here.none':
+    'aucune mesure sous la visée : le sol dessiné est la sphère de référence, pas une surface mesurée',
+  'surface.relief.here.edge':
+    'bord de la zone mesurée : relief interpolé vers la sphère de référence',
   'surface.buildings.headline':
     "Bâtiments 3D : {count}. La couleur de la hauteur dit d'où elle vient. Les toits sont dessinés plats.",
   'surface.buildings.origin.measured': 'mesurée',

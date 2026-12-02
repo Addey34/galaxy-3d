@@ -33,6 +33,8 @@ import {
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { readTiffTags } from './geotiff-grid.mjs';
+import { cropPadding, readFloat32Strips } from './icy-sources.mjs';
 import {
   photometryStats,
   readRegionSource,
@@ -86,6 +88,72 @@ function rollHalf(raw, width, height, channels) {
   return out;
 }
 
+/**
+ * UNE SOURCE FLOTTANTE EN 8 BITS (GAL-ICY-WORLDS-001, mosaïque d'Encelade de Schenk et McKinnon 2024) : GeoTIFF
+ * flottant 32 bits non compressé, dont `paddingRows` premières lignes sont du remplissage (valeur absente). Un
+ * étirement LINÉAIRE entre deux percentiles déclarés de la source, lus sur les octets et écrits au manifeste ;
+ * les échantillons absents valent 0 (noir : « sans donnée », comme `measure-tile-gain`). Rend un tampon d'octets
+ * `width x height` et l'étirement employé.
+ */
+function floatSourceToBytes(file, convert) {
+  const bytes = readFileSync(file);
+  const tags = readTiffTags(bytes);
+  const width = tags.get(256)[0];
+  const fullHeight = tags.get(257)[0];
+  if (tags.get(258)[0] !== 32 || (tags.get(339) ?? [1])[0] !== 3)
+    throw new Error(`${file} : pas un GeoTIFF flottant 32 bits`);
+  const grid = {
+    fullWidth: width,
+    fullHeight,
+    width,
+    height: fullHeight - convert.paddingRows - (convert.paddingBottomRows ?? 0),
+    paddingRows: convert.paddingRows,
+    paddingBottomRows: convert.paddingBottomRows ?? 0,
+    paddingColumns: 0,
+    stripOffsets: tags.get(273),
+    stripByteCounts: tags.get(279),
+    rowsPerStrip: (tags.get(278) ?? [fullHeight])[0],
+  };
+  const values = cropPadding(
+    readFloat32Strips(bytes, grid, file),
+    grid,
+    (v) => v < -1e30
+  );
+  // Percentiles sur un échantillon régulier (un sur 16 : 8 millions de valeurs, stable au millième).
+  const sample = [];
+  for (let k = 0; k < values.length; k += 16)
+    if (values[k] >= -1e30) sample.push(values[k]);
+  sample.sort((a, b) => a - b);
+  const at = (q) =>
+    sample[Math.min(sample.length - 1, Math.floor(q * sample.length))];
+  const low = at(convert.lowPercentile / 100);
+  const high = at(convert.highPercentile / 100);
+  const out = Buffer.alloc(values.length);
+  let absent = 0;
+  for (let k = 0; k < values.length; k += 1) {
+    if (values[k] < -1e30) {
+      absent += 1;
+      continue;
+    }
+    const t = (values[k] - low) / (high - low);
+    out[k] = Math.max(1, Math.min(255, Math.round(1 + 254 * t)));
+  }
+  return {
+    raw: out,
+    width: grid.width,
+    height: grid.height,
+    stretch: {
+      kind: 'linear',
+      lowPercentile: convert.lowPercentile,
+      highPercentile: convert.highPercentile,
+      lowValue: low,
+      highValue: high,
+      absentSamples: absent,
+      note: 'octet = 1 + 254 x (valeur − bas) / (haut − bas), borné à 1…255 ; 0 = sans donnée',
+    },
+  };
+}
+
 async function bake(id, target) {
   const { source, tileSizePx, maxLevel, jpegQuality } = target;
   // Le demi-tour exige une largeur paire ; une source deja a l'orientation de l'application (Charon,
@@ -99,7 +167,13 @@ async function bake(id, target) {
     .update(readFileSync(file))
     .digest('hex');
 
-  const meta = await sharp(file, { limitInputPixels: false }).metadata();
+  // Une source flottante est convertie d'abord (`source.convert`) : la recette dit la taille de la grille UTILE.
+  const converted = source.convert
+    ? floatSourceToBytes(file, source.convert)
+    : null;
+  const meta = converted
+    ? { width: converted.width, height: converted.height, channels: 1 }
+    : await sharp(file, { limitInputPixels: false }).metadata();
   if (
     meta.width !== source.width ||
     meta.height !== source.height ||
@@ -117,9 +191,11 @@ async function bake(id, target) {
   if (ch !== 1 && ch !== 3)
     throw new Error(`${id} : ${ch} bandes, 1 ou 3 attendues`);
   const only = (pipeline) => (ch === 1 ? pipeline.extractChannel(0) : pipeline);
-  let raw = await only(sharp(file, { limitInputPixels: false }))
-    .raw()
-    .toBuffer();
+  let raw = converted
+    ? converted.raw
+    : await only(sharp(file, { limitInputPixels: false }))
+        .raw()
+        .toBuffer();
   if (raw.length !== source.width * source.height * ch)
     throw new Error(
       `${id} : ${raw.length} octets lus pour ${source.width * source.height * ch} attendus`
@@ -203,6 +279,7 @@ async function bake(id, target) {
       height: source.height,
       channels: ch,
       centerLongitude: target.centerLongitude ?? 0,
+      ...(converted ? { stretch: converted.stretch } : {}),
     },
     matrix: { columnsAtLevelZero: 2, rowsAtLevelZero: 1, tileSizePx },
     maxLevel,

@@ -106,6 +106,13 @@ export interface HeightfieldProvenance {
   }[];
   /** Part de l'aire comblée faute de mesure (trous de la source), ou `null` : tout est mesuré. */
   filledFraction: number | null;
+  /** Couverture d'un relief partiellement mesuré (GAL-ICY-WORLDS-001), ou `null` : tout le globe est mesuré. */
+  partialCoverage: {
+    measured: number;
+    edge: number;
+    none: number;
+    transitionKm: number;
+  } | null;
   tiles: number;
   bytes: number;
 }
@@ -122,6 +129,12 @@ export interface HeightManifestSummary {
     global?: boolean;
     area?: { name: string };
     sourcePixelsPerDegree?: number;
+    measurement?: {
+      measuredFraction: number;
+      edgeFraction: number;
+      noneFraction: number;
+      transitionKm: number;
+    };
     /** Part de l'aire comblée faute de mesure, déclarée par le cuiseur (GAL-PLANETARY-RELIEF-001). */
     filled?: { fraction: number };
   }[];
@@ -188,6 +201,15 @@ export function heightfieldProvenance(
     ],
     filledFraction:
       manifest.coverage.find((entry) => entry.global)?.filled?.fraction ?? null,
+    partialCoverage: ((measurement) =>
+      measurement
+        ? {
+            measured: measurement.measuredFraction,
+            edge: measurement.edgeFraction,
+            none: measurement.noneFraction,
+            transitionKm: measurement.transitionKm,
+          }
+        : null)(manifest.coverage.find((entry) => entry.global)?.measurement),
     tiles: manifest.tiles,
     bytes: manifest.bytes,
   };
@@ -1202,6 +1224,19 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
                 es: `${(set.filledFraction * 100).toFixed(1).replace('.', ',')} % de la superficie sin medición, completado por interpolación`,
                 'pt-BR': `${(set.filledFraction * 100).toFixed(1).replace('.', ',')} % da superfície sem medição, preenchidos por interpolação`,
               })}`
+            : '') +
+          (set.partialCoverage
+            ? ` · ${(() => {
+                const c = set.partialCoverage!;
+                const pct = (v: number, comma: boolean) =>
+                  (v * 100).toFixed(1).replace('.', comma ? ',' : '.');
+                return L({
+                  en: `${pct(c.measured, false)}% of the surface measured, ${pct(c.edge, false)}% interpolated over ${c.transitionKm} km at the edge of the measured area, ${pct(c.none, false)}% without measurement (reference sphere, no relief)`,
+                  fr: `${pct(c.measured, true)} % de la surface mesurée, ${pct(c.edge, true)} % interpolés sur ${c.transitionKm} km au bord de la zone mesurée, ${pct(c.none, true)} % sans mesure (sphère de référence, aucun relief)`,
+                  es: `${pct(c.measured, true)} % de la superficie medida, ${pct(c.edge, true)} % interpolado en ${c.transitionKm} km al borde de la zona medida, ${pct(c.none, true)} % sin medición (esfera de referencia, sin relieve)`,
+                  'pt-BR': `${pct(c.measured, true)} % da superfície medida, ${pct(c.edge, true)} % interpolados em ${c.transitionKm} km na borda da área medida, ${pct(c.none, true)} % sem medição (esfera de referência, sem relevo)`,
+                });
+              })()}`
             : '') +
           (set.reliefBoxes
             ? ` · ${L({

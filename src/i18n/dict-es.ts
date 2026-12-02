@@ -434,6 +434,12 @@ export const es: Record<MessageKey, string> = {
   'surface.relief.acquired': 'alturas medidas entre {from} y {to}',
   'surface.relief.filled':
     '{percent} % de la superficie sin medición, completado por interpolación',
+  'surface.relief.coverage':
+    '{measured} % de la superficie medida, {edge} % interpolado en {km} km al borde de la zona medida, {none} % sin medición (esfera de referencia, sin relieve)',
+  'surface.relief.here.none':
+    'sin medición bajo la mirada: el suelo dibujado es la esfera de referencia, no una superficie medida',
+  'surface.relief.here.edge':
+    'borde de la zona medida: relieve interpolado hacia la esfera de referencia',
   'surface.buildings.headline':
     'Edificios 3D: {count}. El color de la altura indica su origen. Los tejados se dibujan planos.',
   'surface.buildings.origin.measured': 'medida',

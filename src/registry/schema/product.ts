@@ -604,7 +604,9 @@ const heightfieldSet = z
     /**
      * Pourquoi `other` : domaine public, ou licence libre qui exige une MENTION (`notice`, le
      * Copernicus DEM GLO-30, lot 53). Une mention exigée est portée par un fournisseur dont le
-     * nom la contient mot pour mot, parce que c'est le nom des fournisseurs que le badge affiche.
+     * nom la contient mot pour mot, parce que c'est le nom des fournisseurs que le badge affiche ;
+     * ou par un fournisseur de rôle `licensor` quand la source accorde un usage libre « avec
+     * citation des auteurs » sans être le domaine public (Encelade, Schenk et McKinnon 2024).
      */
     rights: z.enum(['public-domain', 'notice']).optional(),
     links: z.array(link).min(1),
@@ -627,12 +629,15 @@ const heightfieldSet = z
         });
       if (
         product.rights === 'notice' &&
-        !product.providers.some((p) => /all rights reserved/.test(p.name))
+        !product.providers.some(
+          (p) =>
+            /all rights reserved/.test(p.name) || p.roles.includes('licensor')
+        )
       )
         ctx.addIssue({
           code: 'custom',
           message:
-            '« notice » exige un fournisseur dont le nom porte la mention exigée, affichée par le badge',
+            '« notice » exige un fournisseur dont le nom porte la mention exigée (ou de rôle `licensor`, celui qui accorde l’usage), affichée par le badge',
         });
     }
     // L'étiquette PDS lue par le cuiseur est le document qui porte le quantum et l'emprise :

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "enceladus-cassini-schenk-mosaic-100m",
+  "type": "tileset",
+  "body": "enceladus",
+  "title": "Enceladus Cassini ISS global mosaic, 100 m (Enceladus_Cassini_mosaic_global_100m_schenk2024), built on the photogrammetric control network of the global elevation model",
+  "providerId": "galaxy-data-tiles",
+  "mission": "Cassini-Huygens",
+  "instrument": "Imaging Science Subsystem (ISS)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/enceladus-cassini-schenk-mosaic-100m/fc902f9a5592/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 0,
+    "maxLevel": 5
+  },
+  "publishedPixelsPerDegree": 44.72,
+  "acquired": {
+    "interval": [
+      [
+        "2004-07-01T00:00:00Z",
+        "2017-09-15T23:59:59Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "notice",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.lpi.usra.edu/icy_moons/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/enceladus-cassini-schenk-mosaic-100m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-mosaic-100m-schenk"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.1016/j.icarus.2023.115827"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/Space Science Institute, Cassini ISS Team",
+      "roles": ["producer"]
+    },
+    {
+      "name": "Paul M. Schenk and William B. McKinnon, Lunar and Planetary Institute (LPI/USRA), free use with citation of the authors",
+      "roles": [
+        "licensor",
+        "producer"
+      ],
+      "url": "https://www.lpi.usra.edu/icy_moons/"
+    },
+    {
+      "name": "USGS Astrogeology Science Center (Astropedia)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-mosaic-100m-schenk"
+    }
+  ],
+  "verified": "2026-12-01"
+}

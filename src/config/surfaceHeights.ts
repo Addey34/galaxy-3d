@@ -20,6 +20,7 @@ import type { HeightCoverageEntry } from '@/core/heightPyramid';
 import type { TimeInterval } from '@/core/temporal';
 import type { TileMatrixShape } from '@/core/tilePyramid';
 import { sameGrid } from '@/core/heightPyramid';
+import { decodeCoverageMask } from '@/core/heightCoverageMask';
 
 const asHeightfield = (record: unknown): HeightfieldSetProduct =>
   record as HeightfieldSetProduct;
@@ -259,6 +260,13 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
       global?: unknown;
       bounds?: unknown;
       filled?: { fraction?: unknown };
+      measurement?: {
+        measuredFraction?: unknown;
+        edgeFraction?: unknown;
+        noneFraction?: unknown;
+        transitionKm?: unknown;
+        mask?: unknown;
+      };
     };
     const levels = Array.isArray(record.levels)
       ? (record.levels as unknown[]).map((level) =>
@@ -270,7 +278,33 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
       typeof fraction === 'number' && fraction > 0 && fraction < 1
         ? { filledFraction: fraction }
         : {};
-    if (record.global === true) return { levels, ...filled };
+    // Une couverture partielle (Pluton, Charon) : parts et masque, ou la lecture échoue.
+    const measured = record.measurement;
+    const measurement = measured
+      ? {
+          measurement: {
+            measuredFraction: fractionOf(
+              measured.measuredFraction,
+              `couverture ${rank} : part mesurée`
+            ),
+            edgeFraction: fractionOf(
+              measured.edgeFraction,
+              `couverture ${rank} : part de transition`
+            ),
+            noneFraction: fractionOf(
+              measured.noneFraction,
+              `couverture ${rank} : part sans mesure`
+            ),
+            transitionKm: number(
+              measured.transitionKm,
+              `couverture ${rank} : largeur de transition`,
+              0
+            ),
+            mask: decodeCoverageMask(measured.mask),
+          },
+        }
+      : {};
+    if (record.global === true) return { levels, ...filled, ...measurement };
     const bounds = record.bounds as
       | { west?: unknown; east?: unknown; south?: unknown; north?: unknown }
       | undefined;
@@ -278,10 +312,32 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
       throw new Error(
         `manifeste de hauteurs : couverture ${rank} sans emprise et non globale`
       );
-    const name = (entry as { area?: { name?: unknown } }).area?.name;
+    const area = (
+      entry as {
+        area?: {
+          name?: unknown;
+          centre?: { latitudeDeg?: unknown; longitudeDeg?: unknown };
+          diameterKm?: unknown;
+        };
+      }
+    ).area;
+    const name = area?.name;
+    const disk =
+      typeof area?.centre?.latitudeDeg === 'number' &&
+      typeof area.centre.longitudeDeg === 'number' &&
+      typeof area.diameterKm === 'number' &&
+      area.diameterKm > 0
+        ? {
+            areaDisk: {
+              latitudeDeg: area.centre.latitudeDeg,
+              longitudeDeg: area.centre.longitudeDeg,
+              radiusKm: area.diameterKm / 2,
+            },
+          }
+        : {};
     return {
       levels,
-      ...(typeof name === 'string' ? { areaName: name } : {}),
+      ...(typeof name === 'string' ? { areaName: name, ...disk } : {}),
       bounds: {
         west: number(bounds.west, `couverture ${rank} : ouest`, -180),
         east: number(bounds.east, `couverture ${rank} : est`, -180),
@@ -291,6 +347,17 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
     };
   });
 
+  // Les trois parts de la couverture d'un relief partiel font un : un manifeste qui ne les ferme pas ment.
+  for (const entry of coverage) {
+    const m = entry.measurement;
+    if (
+      m &&
+      Math.abs(m.measuredFraction + m.edgeFraction + m.noneFraction - 1) > 2e-3
+    )
+      throw new Error(
+        'manifeste de hauteurs : les parts de couverture ne font pas un'
+      );
+  }
   const samples = number(data.format?.samples, 'échantillons', 2);
   const elevation = data.elevationMetres ?? {};
   return {
@@ -324,6 +391,15 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
         : null,
     },
   };
+}
+
+/** Une part (0 à 1), pour la couverture d'un relief partiel. */
+function fractionOf(value: unknown, name: string): number {
+  if (typeof value !== 'number' || !(value >= 0 && value <= 1))
+    throw new Error(
+      `manifeste de hauteurs : ${name} invalide (${String(value)})`
+    );
+  return value;
 }
 
 /** Le plancher doit être un facteur dans ]0, 1] : au-delà, l'enveloppe passerait AU-DESSUS du relief. */

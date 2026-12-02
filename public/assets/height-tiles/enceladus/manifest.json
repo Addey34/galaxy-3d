@@ -1,0 +1,72 @@
+{
+  "$comment": "Écrit par pnpm surface:tiles. Ne pas éditer à la main : les tuiles portent le même quantum et le même offset dans leur propre en-tête.",
+  "id": "enceladus-cassini-schenk-dem",
+  "body": "enceladus",
+  "directory": "assets/height-tiles/enceladus/470cb7280d26",
+  "format": {
+    "magic": "GXHT",
+    "version": 1,
+    "samples": 257
+  },
+  "quantumMetres": 1,
+  "offsetMetres": 0,
+  "datumRadiusKm": 252.1,
+  "coordinateSystem": "Équirectangulaire (sphère de projection 256.2 km), hauteurs rapportées à l'ellipsoïde triaxial 256.2 x 251.4 x 248.6 km puis converties en rayons au-dessus de 252.1 km, longitudes Est",
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "referenceLevel": 0,
+    "tileSizePx": 256
+  },
+  "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+  "baseLevel": 4,
+  "coverage": [
+    {
+      "level": 4,
+      "global": true,
+      "sourcePixelsPerDegree": 22.355555555555554,
+      "sourceProductId": "Enceladus_Cassini_DEM_global_200m_schenk2024.tif"
+    }
+  ],
+  "elevationMetres": {
+    "minimum": -4624,
+    "maximum": 5661
+  },
+  "elevationReference": {
+    "kind": "triaxial-ellipsoid",
+    "radiiKm": [
+      256.2,
+      251.4,
+      248.6
+    ],
+    "source": "Schenk et McKinnon 2024 (Icarus 408, 115827), forme triaxiale de Thomas et al. 2016 (a = 256,2 ; b = 251,4 ; c = 248,6 km)",
+    "heightUnit": "1000 m",
+    "sourceElevationMetres": {
+      "minimum": -2733,
+      "maximum": 2339.1
+    },
+    "axisResidualMetres": [
+      9.7,
+      -26.8,
+      46.1
+    ],
+    "rmsMetres": 448.6,
+    "verticalPrecisionMetres": [
+      25,
+      100
+    ],
+    "gridMismatchDeg": 0.03401
+  },
+  "figure": {
+    "source": "naif-pck",
+    "renderRadiusKm": 252.1,
+    "radiiKm": [
+      256.6,
+      251.4,
+      248.3
+    ]
+  },
+  "figureFloorRatio": 0.988951,
+  "tiles": 512,
+  "bytes": 67650560
+}
