@@ -30,11 +30,11 @@
     ]
   },
   "license": "other",
-  "rights": "public-domain",
+  "rights": "notice",
   "links": [
     {
       "rel": "license",
-      "href": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-mosaic-100m-schenk"
+      "href": "https://www.lpi.usra.edu/icy_moons/"
     },
     {
       "rel": "describedby",
@@ -62,13 +62,15 @@
       "roles": ["producer"]
     },
     {
-      "name": "Paul M. Schenk and William B. McKinnon (Lunar and Planetary Institute, Washington University in St. Louis)",
+      "name": "Paul M. Schenk and William B. McKinnon, Lunar and Planetary Institute (LPI/USRA), free use with citation of the authors",
       "roles": [
+        "licensor",
         "producer"
-      ]
+      ],
+      "url": "https://www.lpi.usra.edu/icy_moons/"
     },
     {
-      "name": "USGS Astrogeology Science Center",
+      "name": "USGS Astrogeology Science Center (Astropedia)",
       "roles": [
         "processor"
       ],

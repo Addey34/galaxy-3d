@@ -205,3 +205,25 @@ describe('le schéma d’un jeu de tuiles et les droits (GAL-IMMERSION-003B-UNBL
     expect(productSchema.safeParse(record).success).toBe(false);
   });
 });
+
+describe('le schéma d’un jeu de hauteurs et la citation des auteurs (GAL-ICY-WORLDS-001)', () => {
+  const base = JSON.parse(
+    readFileSync(
+      join(PRODUCTS, 'heightfields/enceladus-cassini-schenk-dem.json'),
+      'utf8'
+    )
+  ) as Record<string, unknown>;
+
+  it('accepte un usage libre avec citation, porté par un fournisseur `licensor`', () => {
+    expect(base['rights']).toBe('notice');
+    expect(productSchema.safeParse(base).success).toBe(true);
+  });
+
+  it.each([
+    ['sans fournisseur qui accorde l’usage', { ...base, providers: [{ name: 'Un hébergeur', roles: ['host'] }] }], // prettier-ignore
+    ['sans lien de licence', { ...base, links: (base['links'] as Array<{ rel: string }>).filter((l) => l.rel !== 'license') }], // prettier-ignore
+    ['une raison de droits inventée', { ...base, rights: 'cc0' }], // prettier-ignore
+  ])('refuse %s', (_label, record) => {
+    expect(productSchema.safeParse(record).success).toBe(false);
+  });
+});

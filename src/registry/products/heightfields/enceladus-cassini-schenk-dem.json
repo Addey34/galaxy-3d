@@ -3,7 +3,7 @@
   "id": "enceladus-cassini-schenk-dem",
   "type": "heightfield",
   "body": "enceladus",
-  "title": "Cassini ISS global digital elevation model of Enceladus, photogrammetric control network and stereo models (Enceladus_Cassini_DEM_global_200m_schenk2024): 200 m grid, vertical precision 25 to 100 m, heights above a triaxial ellipsoid",
+  "title": "Cassini ISS global digital elevation model of Enceladus, photogrammetric control network and stereo models (Enceladus_Cassini_DEM_global_200m_schenk2024): 200 m grid (distinct from the spacing of the measurements, about 400 m), published vertical precision 25 to 100 m, heights above a triaxial ellipsoid",
   "mission": "Cassini-Huygens",
   "instrument": "Imaging Science Subsystem (ISS)",
   "manifest": "assets/height-tiles/enceladus/manifest.json",
@@ -17,11 +17,11 @@
     ]
   },
   "license": "other",
-  "rights": "public-domain",
+  "rights": "notice",
   "links": [
     {
       "rel": "license",
-      "href": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-dem-200m-schenk"
+      "href": "https://www.lpi.usra.edu/icy_moons/"
     },
     {
       "rel": "describedby",
@@ -34,13 +34,21 @@
   ],
   "providers": [
     {
-      "name": "Paul M. Schenk and William B. McKinnon (Lunar and Planetary Institute, Washington University in St. Louis)",
+      "name": "Paul M. Schenk and William B. McKinnon, Lunar and Planetary Institute (LPI/USRA), free use with citation of the authors",
+      "roles": [
+        "licensor",
+        "producer"
+      ],
+      "url": "https://www.lpi.usra.edu/icy_moons/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/Space Science Institute, Cassini ISS Team",
       "roles": [
         "producer"
       ]
     },
     {
-      "name": "USGS Astrogeology Science Center",
+      "name": "USGS Astrogeology Science Center (Astropedia)",
       "roles": [
         "host"
       ],
