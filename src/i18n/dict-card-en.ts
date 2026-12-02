@@ -642,6 +642,188 @@ export const cardEn = {
   'sky.look.resetHint': 'Back to the horizon',
   'sky.look.hint':
     'Raise the view towards the sky (arrow keys); the camera does not move.',
+  // ── laboratoire scientifique (GAL-SCIENCE-LAB-001), généré par labtext.py ──
+  'lab.title': 'Science lab',
+  'lab.close': 'Close the lab',
+  'lab.tablist': 'Experiments',
+  'lab.exp.gravity': 'Gravity',
+  'lab.exp.gravity.blurb':
+    'Weigh, drop and launch the same object on different worlds.',
+  'lab.exp.scale': 'Scale',
+  'lab.exp.scale.blurb':
+    'Set worlds side by side at one common scale and time the light between them.',
+  'lab.exp.orbit': 'Orbits',
+  'lab.exp.orbit.blurb':
+    'Turn Io, Europa and Ganymede and see what their periods imply.',
+  'lab.bodies.label': 'Worlds to compare',
+  'lab.bodies.add': 'Add a world',
+  'lab.bodies.addNone': 'Add a world…',
+  'lab.bodies.remove': 'Remove {name}',
+  'lab.bodies.max': 'Up to {max} worlds at a time.',
+  'lab.bodies.open': 'Show {name} in the scene',
+  'lab.bodies.group.planet': 'Planets',
+  'lab.bodies.group.moon': 'Moons',
+  'lab.bodies.group.other': 'Other worlds',
+  'lab.bodies.group.star': 'Star',
+  'lab.nature.measured': 'Measured',
+  'lab.nature.derived': 'Derived by the catalogue',
+  'lab.nature.calculated': 'Calculated by the lab',
+  'lab.source': 'Source: {source}',
+  'lab.unavailable.absent': 'Not available for this world',
+  'lab.unavailable.declaredUnknown': 'Not published: {reason}',
+  'lab.unavailable.unsourced': 'Not yet sourced',
+  'lab.unavailable.illustrative':
+    'Only an illustrative value exists, so it is not used',
+  'lab.unavailable.missingInput':
+    'Cannot be calculated: {missing} not available',
+  'lab.field.massKg': 'mass',
+  'lab.field.radiusKm': 'radius',
+  'lab.field.gravity': 'reference gravity',
+  'lab.assumptions': 'Assumptions and limits',
+  'lab.sceneKept':
+    'The scene stays as you left it: this lab never changes its date, speed or camera.',
+  'lab.opened': 'Science lab open: {experiment}',
+  'lab.card.button': 'Compare in the science lab',
+  'lab.card.note':
+    'Weight, escape speed, size and light time against other worlds.',
+  'lab.card.unavailable':
+    'This world has no published mass and radius, so it cannot enter the gravity or scale experiments.',
+  'lab.loading': 'Loading the experiment…',
+  'lab.loadFailed': 'This experiment could not be loaded. Try again.',
+  'lab.g.objectMass': 'Mass of the object',
+  'lab.g.height': 'Drop height',
+  'lab.g.speed': 'Animation speed',
+  'lab.g.speed.slow': 'Slow motion ×0.25',
+  'lab.g.speed.real': 'Real time',
+  'lab.g.speed.fast': 'Accelerated ×4',
+  'lab.g.drop': 'Drop',
+  'lab.g.reset': 'Reset',
+  'lab.g.massVsWeight':
+    'Mass is how much matter the object holds: it is the same on every world. Weight is the force gravity puts on that mass: it changes from world to world.',
+  'lab.g.mass': 'Mass of the world',
+  'lab.g.gravity': 'Reference gravity',
+  'lab.g.gravity1Bar': 'Gravity at the 1 bar level',
+  'lab.g.weight': 'Weight of the object',
+  'lab.g.weightRatio': '{ratio} × its weight on Earth',
+  'lab.g.escape': 'Escape speed',
+  'lab.g.fall': 'Fall time',
+  'lab.g.impact': 'Speed at impact',
+  'lab.g.oneBarNote':
+    'A giant planet has no solid surface. Its reference level is the 1 bar pressure level, and a drop there is a thought experiment.',
+  'lab.g.outOfValidity':
+    'Beyond constant gravity: g changes by {pct} over this height, so the fall is only indicative.',
+  'lab.g.noFall': 'No fall: the reference gravity is not available.',
+  'lab.g.assume1':
+    'No air resistance: on a given world every object falls the same way.',
+  'lab.g.assume2':
+    'Constant gravity over the drop, valid while g changes by less than 2 % (height under 1 % of the radius). Beyond that the result is flagged.',
+  'lab.g.assume3':
+    'Escape speed assumes a spherical world with no rotation and no atmosphere. It is calculated from the published mass and radius, not measured.',
+  'lab.g.assume4':
+    'Weights use the published reference gravity. Where it is not published, the weight stays unavailable instead of being rebuilt from mass and radius.',
+  'lab.g.chart': 'Objects dropping at the gravity of each selected world',
+  'lab.g.fallSummary': '{name}: {time} for {height}',
+  'lab.g.timer': '{time} s',
+  'lab.s.reference': 'Compare with',
+  'lab.s.zoom': 'Zoom',
+  'lab.s.zoom.fit': 'Fit the largest',
+  'lab.s.zoom.on': 'Zoom on {name}',
+  'lab.s.sameScale':
+    'Every world is drawn at the same scale and nothing is enlarged. Zooming changes the scale of all worlds together, so the size ratios stay true.',
+  'lab.s.scaleBar': 'Scale bar: {length}',
+  'lab.s.locator': '{name}: locator, not to scale',
+  'lab.s.offFrame': '{name} is larger than the frame',
+  'lab.s.radius': 'Radius',
+  'lab.s.conv.equatorial1Bar':
+    'Equatorial radius at the 1 bar level (no solid surface)',
+  'lab.s.conv.equatorial': 'Equatorial radius (half the equatorial diameter)',
+  'lab.s.conv.volumetric': 'Volume-equivalent radius',
+  'lab.s.conv.halfDiameter': 'Half of a published diameter',
+  'lab.s.conv.published': 'Published radius, convention not stated',
+  'lab.s.diameterRatio': 'Diameter ×{ratio}',
+  'lab.s.volumeRatio': 'Volume ×{ratio}',
+  'lab.s.volumeUnavailable':
+    'Volume ratio not shown: this radius does not give the volume of the world.',
+  'lab.s.ratioSame': 'Reference',
+  'lab.s.distances': 'Distances and light',
+  'lab.s.axis': 'Axis',
+  'lab.s.axis.linear': 'Linear',
+  'lab.s.axis.log': 'Logarithmic',
+  'lab.s.logBadge': 'Logarithmic axis: each tick is ten times the previous one',
+  'lab.s.linearBadge': 'Linear axis',
+  'lab.s.date': 'Distances to the Sun and to Earth at the scene date, {date}.',
+  'lab.s.position': 'Positions from {source}.',
+  'lab.s.refresh': 'Read the scene date again',
+  'lab.s.fromSun': 'From the Sun',
+  'lab.s.fromEarth': 'From Earth',
+  'lab.s.fromParent': 'From {parent}, mean orbital distance',
+  'lab.s.moonNote':
+    'A moon is placed by its published mean distance to its planet, which does not depend on the date.',
+  'lab.s.noDistance': 'No distance: the Sun is the origin',
+  'lab.s.positionMissing': 'Position not available at this date',
+  'lab.s.light': 'Light takes {time}',
+  'lab.s.timeS': '{v} s',
+  'lab.s.timeMin': '{v} min',
+  'lab.s.timeMS': '{m} min {s} s',
+  'lab.s.timeHM': '{h} h {m} min',
+  'lab.s.assume1':
+    'The radii are the published ones, each with its own convention (shown). A radius is not always a mean: a flattened world is wider at its equator.',
+  'lab.s.assume2':
+    'Volume ratios are shown only when both radii are volume-equivalent or published without qualification, and treat the world as a sphere.',
+  'lab.s.assume3':
+    'Light time is distance divided by the speed of light, 299 792.458 km/s. A distance that depends on the date is read from the scene positions at that date.',
+  'lab.s.assume4':
+    'The logarithmic axis is only a reading aid for distances spread over many orders of magnitude. The numbers beside it are never logarithmic.',
+  'lab.s.chartSizes': 'Worlds drawn at one common scale',
+  'lab.s.chartDistances': 'Distances to the Sun',
+  'lab.o.intro':
+    'Io, Europa and Ganymede orbit Jupiter in periods close to 1 : 2 : 4. Turn their orbits and see what that does.',
+  'lab.o.model':
+    'Idealised model: circular, coplanar orbits at constant speed, using the published periods. It is not an ephemeris and does not predict where the moons are on any real date.',
+  'lab.o.clock':
+    'This experiment has its own clock: the date and speed of the scene are untouched.',
+  'lab.o.chart':
+    'Top view of the orbits of Io, Europa and Ganymede around Jupiter',
+  'lab.o.markers':
+    'Orbit radii and the size of Jupiter are to scale. The moon markers are not.',
+  'lab.o.period': 'Period',
+  'lab.o.days': '{v} days',
+  'lab.o.ratios': 'Period ratios',
+  'lab.o.ratio21': 'Europa / Io: {v}',
+  'lab.o.ratio32': 'Ganymede / Europa: {v}',
+  'lab.o.ratioNote':
+    'Both are close to 2, but a ratio near 1 : 2 : 4 is not the resonance itself.',
+  'lab.o.set': 'Periods used',
+  'lab.o.set.published': 'Published, four digits',
+  'lab.o.set.exact': 'Exact resonance',
+  'lab.o.set.exactNote':
+    'Ganymede’s period is solved so that n₁ − 3n₂ + 2n₃ is exactly zero: {period} days instead of {published}, a difference inside the rounding of the published value.',
+  'lab.o.set.publishedNote':
+    'The published periods have four digits, so n₁ − 3n₂ + 2n₃ is zero only within rounding ({residual} ± {bound} degrees per day). Any drift of φ below is that rounding, not physics.',
+  'lab.o.angle': 'Resonant angle φ = λ₁ − 3λ₂ + 2λ₃',
+  'lab.o.angleValue': '{v}°',
+  'lab.o.stays':
+    'φ stays at 180 degrees, so the three moons are never lined up together.',
+  'lab.o.drifts': 'In this model φ drifts by {rate} degrees per year.',
+  'lab.o.libration':
+    'In reality φ librates: it oscillates around 180 degrees because the moons pull on each other. A circular model with fixed periods has no such pull, so it can show the 1 : 2 : 4 commensurability but never the libration.',
+  'lab.o.synodic':
+    'Io and Europa line up every {days} days; Europa and Ganymede every {days2} days.',
+  'lab.o.play': 'Play',
+  'lab.o.pause': 'Pause',
+  'lab.o.step': 'Step one day',
+  'lab.o.reset': 'Reset',
+  'lab.o.speed': 'Speed: {v} days per second',
+  'lab.o.elapsed': 'Elapsed in the model: {days} days',
+  'lab.o.trace': 'φ over the last {days} days',
+  'lab.o.traceAlt': 'Graph of the resonant angle φ against time',
+  'lab.o.assume1':
+    'Mean longitudes advance at 360 degrees divided by the published period. Orbit radii are the published mean distances.',
+  'lab.o.assume2':
+    'The starting phases are didactic (Io and Europa in conjunction, Ganymede 90 degrees away, so φ starts at 180 degrees). They are not the moons’ positions on a real day.',
+  'lab.o.assume3':
+    'For positions on a real date, use the scene itself: its ephemerides cover the dates the scene states.',
+  // ── fin du laboratoire ──
 };
 
 export type CardMessageKey = keyof typeof cardEn;

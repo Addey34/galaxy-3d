@@ -9,6 +9,7 @@ export type SecondaryOverlayId =
   | 'deepsky-card'
   | 'neighbour-card'
   | 'satellite-card'
+  | 'lab'
   | 'help';
 
 export interface OverlayCoordinator {

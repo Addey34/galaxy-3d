@@ -206,6 +206,21 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   // Gabarit de ponctuation : seul le français met une espace avant le deux-points, donc les
   // trois autres langues partagent la même forme. C'est le but de cette clé.
   'bi.creditLine': 'ponctuation : identique hors du français',
+  // Laboratoire scientifique (GAL-SCIENCE-LAB-001) : gabarits d'un nombre et d'une unité, et deux mots communs.
+  'lab.g.timer': 'un nombre et « s », l’unité du SI',
+  'lab.s.zoom': '« zoom » s’écrit pareil dans les quatre langues',
+  'lab.s.volumeRatio':
+    '« Volume » s’écrit pareil en anglais, en français et en portugais',
+  'lab.s.timeS': 'un nombre et « s », l’unité du SI',
+  'lab.s.timeMin': 'un nombre et « min », l’abréviation du SI',
+  'lab.s.timeMS': 'minutes et secondes : abréviations du SI',
+  'lab.s.timeHM': 'heures et minutes : abréviations du SI',
+  'lab.o.pause': '« Pause » s’écrit pareil en anglais et en français',
+  'lab.o.angleValue':
+    'un angle en degrés : « ° » collé en espagnol et en portugais comme en anglais',
+  'lab.s.axis.linear': '« Linear » s’écrit pareil en anglais et en portugais',
+  'lab.o.ratio21':
+    'Europa / Io : les deux noms s’écrivent pareil en anglais et en portugais',
 };
 
 const OTHER_LOCALES = LOCALES.filter(

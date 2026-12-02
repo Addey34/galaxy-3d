@@ -14,7 +14,7 @@
     "Xeon(R) Platinum 8370C": 1.08,
     "Xeon(R) Platinum 8573C": 0.89
   },
-  "estimated": ["e2e/icyRelief.spec.ts"],
+  "estimated": ["e2e/icyRelief.spec.ts", "e2e/scienceLab.spec.ts"],
   "seconds": {
     "e2e/a11y-audit.spec.ts": 718,
     "e2e/a11y-screenreader.spec.ts": 218,
@@ -94,6 +94,7 @@
     "e2e/satelliteLayer.spec.ts": 107,
     "e2e/satelliteSelection.spec.ts": 168,
     "e2e/satelliteTracking.spec.ts": 396,
+    "e2e/scienceLab.spec.ts": 150,
     "e2e/search.spec.ts": 198,
     "e2e/seaTemperature.spec.ts": 18,
     "e2e/settingsMobileLayout.spec.ts": 60,

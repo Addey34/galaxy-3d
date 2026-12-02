@@ -55,6 +55,7 @@ import { parsePermalink, requestedSceneDate } from './core/permalink';
 import { LANDING_PAGE_BODIES } from './config/navigable';
 import { setupAstronomicalEventsOnDemand } from './ui/astronomicalEventsLauncher';
 import { setupEarthEventsOnDemand } from './ui/earthEventsLauncher';
+import { setupLabOnDemand, type LabLauncher } from './ui/labLauncher';
 import type { OpticalZoomControl } from './ui/opticalZoom';
 import { ExploHud } from './ui/exploHud';
 import { SmallBodyOverlay } from './ui/smallBodyOverlay';
@@ -372,6 +373,8 @@ function wireChrome(): {
     // retente, espacé : une panne réseau passagère ne doit pas éteindre ces blocs pour la visite.
     // « Poursuivre l'observation » (GAL-OBSERVATION-001) : les commandes existantes, lues AU CLIC (le bloc
     // ne se charge qu'à la première fiche, après le démarrage complet).
+    // Le laboratoire scientifique (GAL-SCIENCE-LAB-001) : son lanceur est créé plus bas, la fiche l'ouvre AU CLIC.
+    let lab: LabLauncher | null = null;
     const observation: ObservationActions = {
       selectBody: (name) => planetNav.selectBody(name),
       setMode: (mode) => modeSwitcher.setMode(mode),
@@ -381,6 +384,7 @@ function wireChrome(): {
       startTour: (id) => tourPlayer.start(id),
       showSatellites: () => satellites?.show(),
       openNeighbourhood: () => stellarAddress.openNeighbourhood(),
+      openLab: (request) => lab?.open(request),
     };
     let cardBlocks: 'idle' | 'loading' | 'ready' = 'idle';
     let cardBlocksRetryAt = 0;
@@ -959,6 +963,11 @@ function wireChrome(): {
       coordinator: overlayCoordinator,
       navigation: planetNav,
       playback,
+    });
+    lab = setupLabOnDemand({
+      om: orbitalMechanics,
+      coordinator: overlayCoordinator,
+      showBody: (name) => planetNav.selectBody(name),
     });
     const tourPlayer = setupTourPlayerOnDemand(
       cameraSystem,

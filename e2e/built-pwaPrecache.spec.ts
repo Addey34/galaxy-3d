@@ -173,3 +173,23 @@ test('le morceau différé des événements terrestres est précaché (ouverture
   ).toHaveLength(1);
   expect(precached).toContain(`assets/${chunks[0]}`);
 });
+
+test('les morceaux différés du laboratoire scientifique sont précachés (ouverture hors ligne)', () => {
+  // GAL-SCIENCE-LAB-001 : coque, trois expériences et leurs modèles, plus la feuille de style, sortis du
+  // démarrage. Workbox précache tout `assets/*.{js,css}` ; ce test le prouve sur le manifeste réel, et
+  // il compte les morceaux pour qu'un morceau ajouté sans passer par `NON_BOOT_CHUNKS` ne s'y glisse pas.
+  const names = readdirSync(join(DIST, 'assets')).filter((f) =>
+    /^lab(Panel|GravityView|ScaleView|OrbitView|GravityModel|ScaleModel|OrbitModel)-.*\.(js|css)$/.test(
+      f
+    )
+  );
+  expect(
+    names.filter((f) => f.endsWith('.js')),
+    'sept morceaux de script du laboratoire dans le build'
+  ).toHaveLength(7);
+  expect(
+    names.filter((f) => f.endsWith('.css')),
+    'une feuille de style du laboratoire'
+  ).toHaveLength(1);
+  for (const name of names) expect(precached).toContain(`assets/${name}`);
+});

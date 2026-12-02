@@ -21,6 +21,7 @@ import type { CraftOpener } from './craftAccess';
 import { setupCraftBlock } from './craftBlock';
 import { setupDiscoveryBlock } from './discoveryBlock';
 import { setupInstrumentsBlock } from './instrumentsBlock';
+import { setupLabBlock } from './labBlock';
 import { setupMissionsBlock } from './missionsBlock';
 import type { ObservationActions } from './observationAccess';
 import { setupObservationBlock } from './observationBlock';
@@ -39,6 +40,7 @@ export function setupCardBlocks(
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft);
+  setupLabBlock(api, bodyInfo, observation);
   setupPlacesBlock(api, bodyInfo);
   setupObservationBlock(api, bodyInfo, openCraft, observation);
   setupSurfaceEditionsBlock(api, bodyInfo);

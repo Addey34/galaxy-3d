@@ -136,6 +136,7 @@ export const ptBR: Record<MessageKey, string> = {
   'time.expand': 'Ajustes de tempo',
   'events.title': 'Eventos astronômicos',
   'events.open': 'Eventos astronômicos',
+  'lab.open': 'Laboratório científico',
   'events.close': 'Fechar os eventos astronômicos',
   'events.empty': 'Nenhum evento próximo',
   'events.newMoon': 'Lua nova',
