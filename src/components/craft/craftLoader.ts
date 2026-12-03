@@ -8,13 +8,23 @@
  * sécurité du site (`script-src 'self'`) ne déclare pas `wasm-unsafe-eval`, et seule la variante
  * JavaScript est DÉMONTRÉE sous cette politique (`e2e/built-craftInspector.spec.ts`).
  *
- * Un chargement est ANNULABLE : `abort()` rend la main tout de suite, ignore l'arrivée tardive du
- * fichier et libère ce qui a été créé (décodeur, géométries, textures). Rien ne reste attaché.
+ * Un chargement est ANNULABLE, et ce qui l'est VRAIMENT est dit ici :
+ *  - la logique : `abort()` rejette la promesse tout de suite (`AbortedCraftLoad`), un résultat arrivé
+ *    tard est libéré sans être rendu ;
+ *  - le téléchargement : lu par `fetch` avec un `AbortController` (le `FileLoader` de three n'a pas de
+ *    signal), donc réellement interrompu ;
+ *  - le décodage Draco : le décodeur est terminé (`DRACOLoader.dispose()` termine ses workers), donc réellement
+ *    interrompu ;
+ *  - PAS interrompu : le décodage des textures embarquées par le navigateur (une balise image sur un `blob:`),
+ *    qui va à son terme puis est ignoré et jamais gardé. Il est borné par construction : un seul chargement
+ *    à la fois par commande, et au plus `MAX_CONCURRENT_LOADS` en cours (les suivants attendent leur tour,
+ *    un chargement annulé en attente ne démarre jamais).
  */
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACO_DECODER_DIR } from '@/config/craftModels';
+import { acquireLoadSlot, activeLoadCount } from '@/core/loadGate';
 
 const DECODER_PATH = `${import.meta.env.BASE_URL}${DRACO_DECODER_DIR.replace(/^\//, '')}`;
 
@@ -75,30 +85,47 @@ export class AbortedCraftLoad extends Error {
   }
 }
 
-/** Lit un modèle d'engin. Le décodeur est créé pour ce chargement et libéré à son terme. */
+/** Chargements de modèles d'engins en cours (téléchargement ou décodage), pour les mesures et les tests. */
+export const activeCraftLoads = activeLoadCount;
+
+/** Lit un modèle d'engin. Le décodeur est créé pour ce chargement et terminé à son terme ou à son abandon. */
 export function loadCraftModel(url: string): CraftLoad {
-  const draco = new DRACOLoader();
-  draco.setDecoderPath(DECODER_PATH);
-  draco.setDecoderConfig({ type: 'js' });
-  const loader = new GLTFLoader();
-  loader.setDRACOLoader(draco);
-  // Les textures embarquées passent par un `blob:`. L'`ImageBitmapLoader` que three choisit dans Chromium le LIT par
-  // `fetch`, donc par `connect-src`, qui ne déclare pas `blob:` (mesuré sous la politique de production le
-  // 2026-11-24 : six violations pour New Horizons). Le `TextureLoader` le lit par une balise image, donc par
-  // `img-src`, qui l'autorise : c'est ce que three utilise déjà dans Safari et Firefox anciens.
-  loader.register((parser) => {
-    parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
-    return { name: 'GALAXY_blob_texture_loader' };
-  });
+  const controller = new AbortController();
   let aborted = false;
   let settled = false;
-  const finish = (): void => {
-    settled = true;
-    draco.dispose();
-  };
-  const promise = loader.loadAsync(url).then(
-    (gltf) => {
-      finish();
+  let draco: DRACOLoader | null = null;
+  let rejectAbort: (reason: Error) => void = () => undefined;
+  const abortion = new Promise<never>((_, reject) => {
+    rejectAbort = reject;
+  });
+  // Évite un « unhandled rejection » si personne n'attend plus la promesse.
+  abortion.catch(() => undefined);
+
+  const work = async (): Promise<THREE.Object3D> => {
+    const release = await acquireLoadSlot(() => aborted);
+    try {
+      if (aborted) throw new AbortedCraftLoad();
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`);
+      const data = await response.arrayBuffer();
+      if (aborted) throw new AbortedCraftLoad();
+      draco = new DRACOLoader();
+      draco.setDecoderPath(DECODER_PATH);
+      draco.setDecoderConfig({ type: 'js' });
+      const loader = new GLTFLoader();
+      loader.setDRACOLoader(draco);
+      // Les textures embarquées passent par un `blob:`. L'`ImageBitmapLoader` que three choisit dans Chromium le LIT par
+      // `fetch`, donc par `connect-src`, qui ne déclare pas `blob:` (mesuré sous la politique de production le
+      // 2026-11-24 : six violations pour New Horizons). Le `TextureLoader` le lit par une balise image, donc par
+      // `img-src`, qui l'autorise : c'est ce que three utilise déjà dans Safari et Firefox anciens.
+      loader.register((parser) => {
+        parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
+        return { name: 'GALAXY_blob_texture_loader' };
+      });
+      const gltf = await loader.parseAsync(
+        data,
+        THREE.LoaderUtils.extractUrlBase(url)
+      );
       if (aborted) {
         disposeCraftObject(gltf.scene);
         throw new AbortedCraftLoad();
@@ -109,18 +136,36 @@ export function loadCraftModel(url: string): CraftLoad {
         throw new Error('glTF sans maillage');
       }
       return gltf.scene;
-    },
-    (error: unknown) => {
-      finish();
-      if (aborted) throw new AbortedCraftLoad();
-      throw error;
+    } finally {
+      draco?.dispose();
+      draco = null;
+      settled = true;
+      release();
     }
+  };
+
+  const running = work();
+  const promise = Promise.race([running, abortion]).catch((error: unknown) => {
+    // Une annulation mal typée (un `fetch` interrompu rejette `AbortError`) reste une annulation.
+    if (aborted) throw new AbortedCraftLoad();
+    throw error;
+  });
+  // Un résultat qui arrive APRÈS l'annulation (le décodage a fini avant la terminaison) est libéré ici.
+  void running.then(
+    (object) => {
+      if (aborted) disposeCraftObject(object);
+    },
+    () => undefined
   );
   return {
     promise,
     abort: () => {
-      if (settled) return;
+      if (aborted || settled) return;
       aborted = true;
+      controller.abort();
+      // Termine les workers de décodage : un décodage Draco en cours s'arrête, il ne se termine pas pour rien.
+      draco?.dispose();
+      rejectAbort(new AbortedCraftLoad());
     },
   };
 }

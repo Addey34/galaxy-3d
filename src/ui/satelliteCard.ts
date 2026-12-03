@@ -68,6 +68,8 @@ interface Options {
     stop(): void;
     /** Suit l'objet puis vole jusqu'à son modèle posé dans la scène (GAL-SPACECRAFT-EXPLORATION-001) ; absent : pas de bouton. */
     approach?(id: number): void;
+    /** Le mode Explo est établi : « Approcher » n'existe qu'à l'échelle vraie, le bouton le dit en Éducatif. */
+    explo?(): boolean;
   };
 }
 
@@ -178,6 +180,21 @@ export async function setupSatelliteCard(
   card.append(header, body);
   document.body.append(card);
 
+  // « Approcher » : bouton en Explo, phrase qui dit pourquoi il manque en Éducatif (relue à chaque tick de la fiche).
+  let approachWanted = false;
+  let modelBase = '';
+  let exploShown: boolean | null = null;
+  function syncApproach(): void {
+    const explo = follow.explo?.() ?? true;
+    if (explo === exploShown && model.textContent) return;
+    exploShown = explo;
+    approach.hidden = !approachWanted || !explo;
+    model.textContent =
+      approachWanted && !explo
+        ? `${modelBase} ${t('craft.approachNeedsExplo')}`
+        : modelBase;
+  }
+
   /** Les lignes qui ne changent que d'objet ou de langue : identité, orbite, validité. */
   function renderStatic(data: SatelliteInfo): void {
     const e = data.elements;
@@ -223,9 +240,10 @@ export async function setupSatelliteCard(
     const isIss = e.id === ISS_NORAD_ID && !!openCraft;
     inspect.hidden = !isIss;
     inspect.textContent = t('craft.button');
-    approach.hidden = !(isIss && follow.approach);
+    approachWanted = isIss && !!follow.approach;
+    modelBase = isIss ? t('sat.model.iss') : t('sat.model.none');
     approach.textContent = t('craft.approach');
-    model.textContent = isIss ? t('sat.model.iss') : t('sat.model.none');
+    syncApproach();
     source.textContent = t('sat.source', { date: instant(data.fetchedAt) });
   }
 
@@ -357,6 +375,7 @@ export async function setupSatelliteCard(
       const data = info(current);
       if (!data) return close();
       if (renderedKey !== `${current}:${getLocale()}`) renderStatic(data);
+      else syncApproach();
       renderLive(data);
     },
     refresh() {

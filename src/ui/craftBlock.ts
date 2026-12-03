@@ -53,11 +53,20 @@ export function setupCraftBlock(
     model = craftModelFor(current);
     button.hidden = !model;
     button.textContent = t('craft.button');
-    approach.hidden = !model;
-    approach.textContent = t('craft.approach');
-    note.hidden = !!model;
-    note.textContent = model ? '' : t('craft.noModel');
     box.hidden = false;
+    renderApproach();
+  };
+  // « Approcher dans la scène » n'existe qu'en Explo (échelle vraie) : en Éducatif le bouton laisse sa place à la phrase qui le dit.
+  let explo = api.orbitalMechanics.scaleMorph >= 1;
+  const renderApproach = (): void => {
+    approach.hidden = !model || !explo;
+    approach.textContent = t('craft.approach');
+    note.hidden = !!model && explo;
+    note.textContent = !model
+      ? t('craft.noModel')
+      : explo
+        ? ''
+        : t('craft.approachNeedsExplo');
   };
   button.addEventListener('click', () => {
     if (model) openCraft(model.id, button);
@@ -72,7 +81,12 @@ export function setupCraftBlock(
     if (at - last < 500) return;
     last = at;
     const current = bodyInfo.currentBody();
+    const nowExplo = api.orbitalMechanics.scaleMorph >= 1;
     if (current !== shown) render(current);
+    if (nowExplo !== explo) {
+      explo = nowExplo;
+      if (shown && PROBES.has(shown)) renderApproach();
+    }
   });
   onLocaleChange(() => render(shown));
 }

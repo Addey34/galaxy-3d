@@ -165,6 +165,37 @@ for (const csp of [true, false]) {
       expect(violations).toEqual([]);
     });
 
+  // GAL-SPACECRAFT-EXPLORATION-001 : le même modèle, approché DANS LA SCÈNE astronomique. Le chargeur partagé lit
+  // désormais le fichier par `fetch` (annulable) puis le décode (`parseAsync`) : sous la CSP, `connect-src` doit
+  // l'autoriser, le décodeur Draco JavaScript tourner, et les textures `blob:` passer par `img-src`.
+  for (const body of ['new-horizons', 'parker-solar-probe', 'jwst'] as const)
+    test(`${body} approché dans la scène : modèle posé, texturé, sans violation ${label}`, async ({
+      page,
+    }) => {
+      test.setTimeout(240_000);
+      const violations = await boot(page, {
+        csp,
+        url: `/?body=${body}&mode=explo&date=2024-07-01T12:00:00Z&debug-perf`,
+      });
+      await page.locator('#craft-approach').click({ timeout: 60_000 });
+      await expect(page.locator('#craft-presence-chip')).toHaveAttribute(
+        'data-state',
+        'shown',
+        { timeout: 120_000 }
+      );
+      const snapshot = await page.evaluate(() =>
+        (
+          window as unknown as {
+            __craftPresence: {
+              snapshot: () => { loaded: boolean; activeLoads: number };
+            };
+          }
+        ).__craftPresence.snapshot()
+      );
+      expect(snapshot.loaded).toBe(true);
+      expect(violations).toEqual([]);
+    });
+
   test(`l’ISS, depuis la couche des satellites, s’affiche ${label}`, async ({
     page,
   }) => {

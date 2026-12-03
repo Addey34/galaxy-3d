@@ -24,13 +24,17 @@ import { craftModelFor, type CraftModel } from '@/config/craftModels';
 import {
   CRAFT_APPROACH_FLOOR_FACTOR,
   CRAFT_APPROACH_RADII,
-  CRAFT_PRESENTATION_RADIUS,
+  CRAFT_INTENT_MS,
   CRAFT_ZOOM_OUT_DISTANCE,
   apparentDiameterPx,
   markerStaysVisible,
+  modelVisible,
+  nextFarSince,
   presenceState,
+  presentationRadiusFor,
   presentationScale,
   shouldLoadModel,
+  shouldReleaseModel,
   type PresenceState,
 } from '@/core/craftPresence';
 import {
@@ -55,6 +59,11 @@ export interface PresenceSubject {
   name(): string;
   group: THREE.Group;
   target: CameraTarget;
+  /**
+   * Rayon de présentation PROPRE à cette cible, en kilomètres : extension prévue (une dimension documentée avec sa
+   * source), absente aujourd'hui pour tous les engins, qui prennent la valeur constante commune.
+   */
+  presentationRadiusKm?: number;
   /** L'engin a une position valide à la date de la scène. */
   available(): boolean;
 }
@@ -74,6 +83,12 @@ export interface PresenceHost {
   bodies(): Iterable<[string, { group: THREE.Group }]>;
   /** À chaque image : la présence s'y branche. */
   onFrame(callback: () => void): void;
+  /**
+   * Le mode Explo est établi (échelle vraie atteinte). En Éducatif (distances comprimées, plancher de zoom 0,05 unité,
+   * soit 200 000 rayons de présentation), un modèle d'un kilomètre ne peut jamais être approché : la présence est
+   * SUSPENDUE, jamais déguisée.
+   */
+  isExplo(): boolean;
   /** Hauteur de la fenêtre en pixels (le diamètre apparent du modèle en dépend). */
   viewportHeight(): number;
   /** Recolle la caméra à l'ancre suivie, posée après le suivi de l'image : sans lui le modèle tremble. */
@@ -109,7 +124,26 @@ export interface CraftPresence {
   state(key: string): PresenceState;
   /** Le nom du sujet dont le point de repère est retiré, sinon `null`. */
   readonly markerSuppressed: string | null;
+  /** Un instantané de la session pour les mesures (`?debug-perf`), `null` sans session. */
+  debug(): PresenceDebug | null;
   dispose(): void;
+}
+
+/** Ce que les bancs de mesure lisent de la session (jamais utilisé par l'interface). */
+export interface PresenceDebug {
+  key: string;
+  state: PresenceState;
+  /** Distance caméra-engin en unités de scène, et en rayons de présentation. */
+  distance: number;
+  radii: number;
+  loaded: boolean;
+  loading: boolean;
+  modelShown: boolean;
+  markerSuppressed: boolean;
+  intentActive: boolean;
+  farForMs: number | null;
+  /** Où l'engin est tombé à l'écran à la dernière image dessinée (pixels) : sa gigue dit si la caméra le suit exactement. */
+  screen: { x: number; y: number };
 }
 
 const LIGHT_EVERY_N_FRAMES = 6;
@@ -123,7 +157,14 @@ interface Session {
   object: THREE.Object3D | null;
   holder: THREE.Group | null;
   failed: boolean;
-  intent: boolean;
+  /** Jusqu'à quand une commande « Approcher » charge le fichier à n'importe quelle distance (ms, horloge du contrôleur). */
+  intentUntil: number;
+  /** Depuis quand la caméra est au-delà de la distance de libération (`null` : elle n'y est pas). */
+  farSince: number | null;
+  /** Le modèle chargé est dessiné (caché quand la caméra est loin, avec hystérésis). */
+  modelShown: boolean;
+  /** L'annonce « modèle posé » n'est faite qu'une fois par session : un va-et-vient ne la répète pas. */
+  announcedShown: boolean;
   hiddenByVisitor: boolean;
   markerVisible: boolean;
   state: PresenceState;
@@ -161,7 +202,8 @@ export type CraftModelLoader = (url: string) => CraftLoad;
 export function createPresenceController(
   host: PresenceHost,
   view: PresenceView,
-  load: CraftModelLoader = loadCraftModel
+  load: CraftModelLoader = loadCraftModel,
+  clock: () => number = () => performance.now()
 ): CraftPresence {
   const subjects = new Map<string, PresenceSubject>();
   let session: Session | null = null;
@@ -172,6 +214,7 @@ export function createPresenceController(
   const sunPos = new THREE.Vector3();
   const craftPos = new THREE.Vector3();
   const cameraPos = new THREE.Vector3();
+  let lastDistance = 0;
   const occluders: SphericalOccluder[] = [];
   const slots: SphericalOccluder[] = [];
 
@@ -254,6 +297,9 @@ export function createPresenceController(
     });
   };
 
+  const radiusOf = (subject: PresenceSubject): number =>
+    presentationRadiusFor(subject.presentationRadiusKm);
+
   const attach = (s: Session, object: THREE.Object3D): void => {
     const box = new THREE.Box3().setFromObject(object);
     const sphere = box.getBoundingSphere(new THREE.Sphere());
@@ -262,7 +308,9 @@ export function createPresenceController(
     // Recentré sur sa boîte, ramené au rayon de présentation (CONSTANT : jamais fonction de la distance).
     object.position.sub(sphere.center);
     holder.add(object);
-    holder.scale.setScalar(presentationScale(sphere.radius));
+    holder.scale.setScalar(
+      presentationScale(sphere.radius, radiusOf(s.subject))
+    );
     s.subject.group.add(holder);
     s.object = object;
     s.holder = holder;
@@ -284,10 +332,11 @@ export function createPresenceController(
   const frameTarget = (s: Session, on: boolean): void => {
     if (s.framed === on) return;
     const target = s.subject.target;
+    const radius = radiusOf(s.subject);
     if (on) {
-      s.subject.group.userData['radius'] = CRAFT_PRESENTATION_RADIUS;
-      target.getFrameRadius = () => CRAFT_PRESENTATION_RADIUS;
-      target.getClearanceRadius = () => CRAFT_PRESENTATION_RADIUS;
+      s.subject.group.userData['radius'] = radius;
+      target.getFrameRadius = () => radius;
+      target.getClearanceRadius = () => radius;
       target.getApproachFloorFactor = () => CRAFT_APPROACH_FLOOR_FACTOR;
       target.getMaxDistance = () => CRAFT_ZOOM_OUT_DISTANCE;
     } else {
@@ -318,7 +367,10 @@ export function createPresenceController(
       object: null,
       holder: null,
       failed: false,
-      intent: false,
+      intentUntil: Number.NEGATIVE_INFINITY,
+      farSince: null,
+      modelShown: false,
+      announcedShown: false,
       hiddenByVisitor: false,
       markerVisible: true,
       state: 'idle',
@@ -395,14 +447,26 @@ export function createPresenceController(
     s.subject.group.getWorldPosition(craftPos);
     host.camera.getWorldPosition(cameraPos);
     const distance = cameraPos.distanceTo(craftPos);
+    lastDistance = distance;
     const available = s.subject.available();
-    const wantLoad = shouldLoadModel(distance, s.intent);
+    const now = clock();
+    const radius = radiusOf(s.subject);
+    const explo = host.isExplo();
+    const intentActive = explo && s.intentUntil > now;
+    const wantLoad = explo && shouldLoadModel(distance, intentActive, radius);
+    s.farSince = nextFarSince(s.farSince, distance, now, radius);
 
     // Une position périmée n'est jamais montrée : hors couverture le modèle part, tout de suite.
     if (!available) {
       s.load?.abort();
       s.load = null;
       detach(s);
+    } else if (shouldReleaseModel(s.farSince, now, intentActive)) {
+      // Loin depuis assez longtemps : le fichier (et un chargement en route) sont rendus, il se rechargera au retour.
+      s.load?.abort();
+      s.load = null;
+      detach(s);
+      s.modelShown = false;
     } else if (
       wantLoad &&
       !s.failed &&
@@ -413,30 +477,39 @@ export function createPresenceController(
       startLoad(s);
     }
 
+    // Chargé mais loin : caché (moins d'un pixel), et le bandeau se tait. Hystérésis dans `modelVisible`.
+    s.modelShown =
+      explo &&
+      s.holder !== null &&
+      modelVisible(s.modelShown, distance, radius);
+    if (s.holder) s.holder.visible = s.modelShown;
     const next = presenceState({
       targeted: true,
       available,
       wantLoad,
-      loaded: s.object !== null,
+      loaded: s.object !== null && (s.modelShown || intentActive),
       failed: s.failed,
       hiddenByVisitor: s.hiddenByVisitor,
     });
     if (next !== s.state) {
       s.state = next;
       renderView(s);
-      if (next === 'shown' || next === 'failed' || next === 'unavailable')
+      if (next === 'shown' && !s.announcedShown) {
+        s.announcedShown = true;
+        view.announce(next, s.subject.name());
+      } else if (next === 'failed' || next === 'unavailable')
         view.announce(next, s.subject.name());
     }
     // Le cadrage de présence tient tant que le modèle peut se montrer ; sinon le repère reprend le sien.
-    frameTarget(s, next !== 'failed' && next !== 'unavailable');
+    frameTarget(s, explo && next !== 'failed' && next !== 'unavailable');
     if (s.holder && frames % LIGHT_EVERY_N_FRAMES === 0) applyEclipse(s);
 
     // Repère ↔ modèle : le point se retire quand le modèle le remplace (hystérésis), jamais les deux, jamais aucun.
     s.markerVisible = markerStaysVisible(
       s.markerVisible,
-      s.holder !== null,
+      s.holder !== null && s.modelShown,
       apparentDiameterPx(
-        CRAFT_PRESENTATION_RADIUS,
+        radius,
         distance,
         host.camera.fov,
         host.viewportHeight()
@@ -477,25 +550,49 @@ export function createPresenceController(
     approach(key) {
       const subject = subjects.get(key);
       if (!subject || !craftModelFor(subject.modelTarget)) return;
+      // Éducatif : rien à approcher à cette échelle (l'interface le dit), la commande ne fait rien.
+      if (!host.isExplo()) return;
       if (!session || session.subject !== subject) {
         if (session) end();
         begin(subject);
       }
       const s = session!;
-      s.intent = true;
+      s.intentUntil = clock() + CRAFT_INTENT_MS;
       s.hiddenByVisitor = false;
       frameTarget(s, true);
       // La distance d'arrivée est lue par `setTarget` : prêtée le temps de l'appel, puis rendue.
-      s.subject.target.cameraDistance = {
-        educ: CRAFT_PRESENTATION_RADIUS * CRAFT_APPROACH_RADII,
-        explo: CRAFT_PRESENTATION_RADIUS * CRAFT_APPROACH_RADII,
-      };
+      const arrival = radiusOf(subject) * CRAFT_APPROACH_RADII;
+      s.subject.target.cameraDistance = { educ: arrival, explo: arrival };
       host.setTarget(key);
       s.subject.target.cameraDistance = s.saved.cameraDistance;
     },
     state: (key) => (session?.subject.key === key ? session.state : 'idle'),
     get markerSuppressed() {
       return suppressed;
+    },
+    debug() {
+      const s = session;
+      if (!s) return null;
+      const radius = radiusOf(s.subject);
+      const now = clock();
+      const ndc = craftPos.clone().project(host.camera);
+      const height = host.viewportHeight();
+      return {
+        screen: {
+          x: ((ndc.x + 1) / 2) * height * host.camera.aspect,
+          y: ((1 - ndc.y) / 2) * height,
+        },
+        key: s.subject.key,
+        state: s.state,
+        distance: lastDistance,
+        radii: lastDistance / radius,
+        loaded: s.object !== null,
+        loading: s.load !== null,
+        modelShown: s.modelShown,
+        markerSuppressed: suppressed !== null,
+        intentActive: s.intentUntil > now,
+        farForMs: s.farSince === null ? null : now - s.farSince,
+      };
     },
     dispose() {
       end();

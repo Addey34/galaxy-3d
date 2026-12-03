@@ -51,6 +51,19 @@ export const CRAFT_APPROACH_RADII = 4;
 export const CRAFT_LOAD_RADII = 2000;
 
 /**
+ * RÉTENTION. Le fichier se charge sous `CRAFT_LOAD_RADII` ; au-delà il est caché (`modelVisible`, avec une
+ * hystérésis de 10 % pour ne pas osciller), et il n'est LIBÉRÉ qu'après `CRAFT_RETAIN_MS` passés
+ * continuellement au-delà de `CRAFT_RELEASE_RADII` (le double de la distance de chargement) : un zoom qui
+ * hésite ne recharge rien, un visiteur qui s'éloigne rend la mémoire. Jamais de rétention illimitée.
+ */
+export const CRAFT_RELEASE_RADII = 2 * CRAFT_LOAD_RADII;
+export const CRAFT_RETAIN_MS = 30_000;
+/** Une commande « Approcher » charge le fichier à n'importe quelle distance, pendant ce temps seulement. */
+export const CRAFT_INTENT_MS = 60_000;
+/** Le modèle est caché au-delà de cette marge au-dessus de la distance de chargement, montré de nouveau en deçà. */
+export const CRAFT_HIDE_MARGIN = 1.1;
+
+/**
  * Le zoom arrière : la distance maximale de la caméra autour d'un engin, conservée à celle que le
  * repère avait avant la présence (0,5 unité x 60). Le modèle n'enlève rien à ce que le visiteur peut
  * voir de l'environnement.
@@ -98,6 +111,51 @@ export function shouldLoadModel(
 ): boolean {
   if (intent) return true;
   return distance <= radius * CRAFT_LOAD_RADII;
+}
+
+/** Le modèle (chargé) est-il dessiné ? Hystérésis : caché au-delà de 110 % de la distance de chargement. */
+export function modelVisible(
+  wasVisible: boolean,
+  distance: number,
+  radius = CRAFT_PRESENTATION_RADIUS
+): boolean {
+  const limit = radius * CRAFT_LOAD_RADII;
+  return wasVisible ? distance <= limit * CRAFT_HIDE_MARGIN : distance <= limit;
+}
+
+/** Depuis quand la caméra est-elle au-delà de la distance de libération ? `null` : elle n'y est pas. */
+export function nextFarSince(
+  previous: number | null,
+  distance: number,
+  now: number,
+  radius = CRAFT_PRESENTATION_RADIUS
+): number | null {
+  return distance > radius * CRAFT_RELEASE_RADII ? (previous ?? now) : null;
+}
+
+/** Le fichier doit-il être libéré : loin depuis assez longtemps, et aucune commande « Approcher » récente. */
+export function shouldReleaseModel(
+  farSince: number | null,
+  now: number,
+  intentActive: boolean
+): boolean {
+  return (
+    !intentActive && farSince !== null && now - farSince >= CRAFT_RETAIN_MS
+  );
+}
+
+/**
+ * Le rayon de présentation d'une cible, en unités de scène. `radiusKm` est la POINTE d'extension d'une future
+ * dimension PROPRE à la cible (documentée, avec sa source) : sans elle, la valeur constante commune. Une valeur
+ * absente, nulle ou non finie retombe sur la constante, jamais sur un rayon dégénéré.
+ */
+export function presentationRadiusFor(radiusKm?: number | null): number {
+  return radiusKm !== null &&
+    radiusKm !== undefined &&
+    radiusKm > 0 &&
+    Number.isFinite(radiusKm)
+    ? (radiusKm / AU_KM) * SQRT_K
+    : CRAFT_PRESENTATION_RADIUS;
 }
 
 /** Échelle à appliquer à un modèle dont la sphère englobante mesure `boundingRadius` (unités du fichier). */

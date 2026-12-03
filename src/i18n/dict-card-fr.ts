@@ -404,6 +404,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'inspect.meta.grid': 'Grille',
   'inspect.meta.gridValue': 'grille de {step}°, interpolée',
   'craft.approach': 'Approcher dans la scène',
+  'craft.approachNeedsExplo':
+    'Approcher dans la scène demande le mode Explo (distances vraies).',
   'craft.presence.shown':
     '{name} : modèle posé à la position réelle. Taille agrandie et orientation illustratives, ce ne sont pas des mesures.',
   'craft.presence.loading': 'Chargement du modèle de {name}…',

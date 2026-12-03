@@ -401,6 +401,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'inspect.meta.grid': 'Grade',
   'inspect.meta.gridValue': 'grade de {step}°, interpolada',
   'craft.approach': 'Aproximar-se na cena',
+  'craft.approachNeedsExplo':
+    'Aproximar-se na cena exige o modo Explo (distâncias reais).',
   'craft.presence.shown':
     '{name}: modelo posicionado na posição real. Tamanho ampliado e orientação ilustrativos, não são medições.',
   'craft.presence.loading': 'Carregando o modelo de {name}…',

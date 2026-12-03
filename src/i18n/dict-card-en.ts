@@ -422,6 +422,8 @@ export const cardEn = {
   'inspect.meta.grid': 'Grid',
   'inspect.meta.gridValue': '{step}° grid, interpolated',
   'craft.approach': 'Approach in the scene',
+  'craft.approachNeedsExplo':
+    'Approaching in the scene needs Explo mode (true distances).',
   'craft.presence.shown':
     '{name}: model placed at the real position. Enlarged size and illustrative orientation, not measurements.',
   'craft.presence.loading': 'Loading the model of {name}…',

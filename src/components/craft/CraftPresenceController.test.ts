@@ -3,7 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CameraTarget } from '@/components/systems/CameraSystem';
 import {
   CRAFT_APPROACH_RADII,
+  CRAFT_INTENT_MS,
+  CRAFT_LOAD_RADII,
   CRAFT_PRESENTATION_RADIUS,
+  CRAFT_RELEASE_RADII,
+  CRAFT_RETAIN_MS,
+  presentationRadiusFor,
 } from '@/core/craftPresence';
 import {
   createPresenceController,
@@ -62,6 +67,7 @@ function setup() {
   const seenDistance: CameraTarget['cameraDistance'][] = [];
   const suppressedCalls: (string | null)[] = [];
   const resync = vi.fn();
+  let explo = true;
   const host: PresenceHost = {
     camera,
     targetName: () => targetName,
@@ -71,6 +77,7 @@ function setup() {
     bodies: () => [],
     onFrame: (cb) => frameCallbacks.push(cb),
     viewportHeight: () => 900,
+    isExplo: () => explo,
     resync,
   };
   const rendered: Parameters<PresenceView['render']>[0][] = [];
@@ -110,7 +117,13 @@ function setup() {
     pendings.push(p);
     return p.load;
   };
-  const presence: CraftPresence = createPresenceController(host, view, loader);
+  let nowMs = 0;
+  const presence: CraftPresence = createPresenceController(
+    host,
+    view,
+    loader,
+    () => nowMs
+  );
   presence.registerSubject(subject);
   const tick = (): void => frameCallbacks.forEach((cb) => cb());
   const place = (distance: number): void => {
@@ -139,6 +152,8 @@ function setup() {
     flush,
     toggleModel: () => toggleModel(),
     toggleFill: () => toggleFill(),
+    advance: (ms: number) => (nowMs += ms),
+    setExplo: (v: boolean) => (explo = v),
   };
 }
 
@@ -384,5 +399,223 @@ describe('présence : éclairage de lecture', () => {
     s.toggleFill();
     expect(material.emissiveIntensity).toBe(1);
     expect(material.emissive.getHex()).toBe(0x000000);
+  });
+});
+
+const AT_LOAD = (k: number): number => CRAFT_PRESENTATION_RADIUS * k;
+
+describe('présence : rétention proportionnée', () => {
+  let s: ReturnType<typeof setup>;
+  async function shownNear(): Promise<void> {
+    s.place(NEAR);
+    s.tick();
+    s.tick();
+    s.pendings[0]!.resolve(makeModel());
+    await s.flush();
+    s.tick();
+    expect(s.presence.state('juno')).toBe('shown');
+  }
+  beforeEach(() => {
+    s = setup();
+  });
+
+  it('reculer cache le modèle sans le libérer, et un retour le montre sans recharger', async () => {
+    await shownNear();
+    const holder = s.group.children[0]!;
+    s.place(AT_LOAD(CRAFT_LOAD_RADII * 1.5));
+    s.tick();
+    expect(holder.visible).toBe(false);
+    expect(s.presence.state('juno')).toBe('pending');
+    expect(s.pendings[0]!.aborted).toBe(false);
+    s.place(NEAR);
+    s.tick();
+    expect(holder.visible).toBe(true);
+    expect(s.presence.state('juno')).toBe('shown');
+    expect(s.pendings).toHaveLength(1);
+  });
+
+  it('hystérésis : autour de la distance de chargement le modèle ne clignote pas', async () => {
+    await shownNear();
+    const holder = s.group.children[0]!;
+    // Dans la marge de 10 % : encore dessiné.
+    s.place(AT_LOAD(CRAFT_LOAD_RADII * 1.05));
+    s.tick();
+    expect(holder.visible).toBe(true);
+    s.place(AT_LOAD(CRAFT_LOAD_RADII * 1.2));
+    s.tick();
+    expect(holder.visible).toBe(false);
+    // Revenu à 1,05 : toujours caché (il faut repasser sous la distance de chargement).
+    s.place(AT_LOAD(CRAFT_LOAD_RADII * 1.05));
+    s.tick();
+    expect(holder.visible).toBe(false);
+    s.place(AT_LOAD(CRAFT_LOAD_RADII * 0.95));
+    s.tick();
+    expect(holder.visible).toBe(true);
+  });
+
+  it('loin assez longtemps, le fichier est LIBÉRÉ ; le retour le recharge', async () => {
+    await shownNear();
+    const geometry = (s.group.children[0] as THREE.Group)
+      .children[0] as THREE.Group;
+    const mesh = geometry.children[0] as THREE.Mesh;
+    const disposed = vi.fn();
+    mesh.geometry.addEventListener('dispose', disposed);
+    s.place(AT_LOAD(CRAFT_RELEASE_RADII * 2));
+    s.tick();
+    // La commande « Approcher » n'a pas lancé : l'intention n'est pas active ici (aucune commande).
+    s.advance(CRAFT_RETAIN_MS - 1);
+    s.tick();
+    expect(s.group.children).toHaveLength(1);
+    s.advance(2);
+    s.tick();
+    expect(s.group.children).toHaveLength(0);
+    expect(disposed).toHaveBeenCalledTimes(1);
+    expect(s.presence.state('juno')).toBe('pending');
+    // Retour : un nouveau fichier est demandé, une seule fois.
+    s.place(NEAR);
+    s.tick();
+    s.tick();
+    expect(s.pendings).toHaveLength(2);
+  });
+
+  it('une brève sortie au-delà de la distance de libération ne libère rien', async () => {
+    await shownNear();
+    s.place(AT_LOAD(CRAFT_RELEASE_RADII * 2));
+    s.tick();
+    s.advance(CRAFT_RETAIN_MS * 0.9);
+    s.tick();
+    // Retour dans la zone : le compteur repart de zéro.
+    s.place(AT_LOAD(CRAFT_LOAD_RADII * 1.5));
+    s.tick();
+    s.place(AT_LOAD(CRAFT_RELEASE_RADII * 2));
+    s.tick();
+    s.advance(CRAFT_RETAIN_MS * 0.9);
+    s.tick();
+    expect(s.group.children).toHaveLength(1);
+  });
+
+  it('un chargement en route est annulé quand la caméra s éloigne durablement', () => {
+    s.place(NEAR);
+    s.tick();
+    s.tick();
+    expect(s.pendings).toHaveLength(1);
+    s.place(AT_LOAD(CRAFT_RELEASE_RADII * 2));
+    s.tick();
+    s.advance(CRAFT_RETAIN_MS + 1);
+    s.tick();
+    expect(s.pendings[0]!.aborted).toBe(true);
+  });
+
+  it('l intention « Approcher » expire : la rétention redevient celle de la distance', async () => {
+    s.presence.approach('juno');
+    s.place(AT_LOAD(CRAFT_RELEASE_RADII * 2));
+    s.tick();
+    s.tick();
+    // Chargé de loin sur commande, jamais libéré pendant l'intention.
+    expect(s.pendings).toHaveLength(1);
+    s.pendings[0]!.resolve(makeModel());
+    await s.flush();
+    s.advance(CRAFT_INTENT_MS - 1);
+    s.tick();
+    expect(s.group.children).toHaveLength(1);
+    s.advance(2);
+    s.tick();
+    // L'intention est finie, la distance est comptée depuis ce tick : libération après la durée de rétention.
+    s.advance(CRAFT_RETAIN_MS + 1);
+    s.tick();
+    expect(s.group.children).toHaveLength(0);
+  });
+
+  it('l annonce « modèle posé » n est faite qu une fois par session', async () => {
+    await shownNear();
+    s.place(AT_LOAD(CRAFT_LOAD_RADII * 1.5));
+    s.tick();
+    s.place(NEAR);
+    s.tick();
+    expect(s.announced.filter((a) => a === 'shown')).toHaveLength(1);
+  });
+});
+
+describe('présence : rayon de présentation propre à une cible (extension)', () => {
+  it('sans rayon propre, la valeur constante ; avec un rayon propre, ce rayon, jamais un rayon dégénéré', () => {
+    expect(presentationRadiusFor()).toBe(CRAFT_PRESENTATION_RADIUS);
+    expect(presentationRadiusFor(0)).toBe(CRAFT_PRESENTATION_RADIUS);
+    expect(presentationRadiusFor(-3)).toBe(CRAFT_PRESENTATION_RADIUS);
+    expect(presentationRadiusFor(Number.NaN)).toBe(CRAFT_PRESENTATION_RADIUS);
+    expect(presentationRadiusFor(2)).toBeCloseTo(
+      2 * CRAFT_PRESENTATION_RADIUS,
+      12
+    );
+  });
+
+  it('le cadrage prêté et le modèle suivent le rayon propre du sujet', async () => {
+    const s = setup();
+    s.subject.presentationRadiusKm = 0.25;
+    const own = presentationRadiusFor(0.25);
+    s.place(own * 4);
+    s.tick();
+    s.tick();
+    expect(s.group.userData['radius']).toBe(own);
+    expect(s.target.getFrameRadius?.('explo')).toBe(own);
+    s.pendings[0]!.resolve(makeModel());
+    await s.flush();
+    s.tick();
+    // La boîte de 2 de côté (rayon englobant √3) est ramenée au rayon propre.
+    const holder = s.group.children[0]!;
+    const radius = Math.sqrt(3) * holder.scale.x;
+    expect(radius).toBeCloseTo(own, 12);
+  });
+});
+
+describe('présence : identité du sujet (satellite suivi partagé)', () => {
+  it("désinscrire le sujet rend le cadrage et le repère d'origine, même au milieu d'un chargement", async () => {
+    const s = setup();
+    s.place(NEAR);
+    s.tick();
+    s.tick();
+    expect(s.pendings).toHaveLength(1);
+    s.presence.unregisterSubject('juno');
+    expect(s.pendings[0]!.aborted).toBe(true);
+    expect(s.group.userData['radius']).toBe(0.5);
+    expect(s.target.cameraDistance).toBe(s.original);
+    expect(s.target.getFrameRadius).toBeUndefined();
+    expect(s.suppressedCalls.at(-1) ?? null).toBeNull();
+    // Un fichier arrivé après coup est libéré, jamais posé sur l'autre satellite.
+    s.pendings[0]!.resolve(makeModel());
+    await s.flush();
+    s.tick();
+    expect(s.group.children).toHaveLength(0);
+  });
+});
+
+describe('présence : Éducatif (échelle comprimée)', () => {
+  it('« Approcher » ne fait rien en Éducatif, et le passage en Éducatif suspend la présence sans la déguiser', async () => {
+    const s = setup();
+    s.setExplo(false);
+    s.presence.approach('juno');
+    expect(s.pendings).toHaveLength(0);
+    expect(s.host.setTarget).not.toHaveBeenCalled();
+    s.setExplo(true);
+    s.presence.approach('juno');
+    s.place(NEAR);
+    s.tick();
+    s.tick();
+    s.pendings[0]!.resolve(makeModel());
+    await s.flush();
+    s.tick();
+    expect(s.presence.state('juno')).toBe('shown');
+    // Éducatif : le modèle est caché (jamais « posé » à une échelle où il serait invisible), le repère revient,
+    // le cadrage d'origine est rendu, le bandeau se tait.
+    s.setExplo(false);
+    s.tick();
+    expect(s.presence.state('juno')).toBe('pending');
+    expect(s.group.children[0]!.visible).toBe(false);
+    expect(s.target.getFrameRadius).toBeUndefined();
+    expect(s.suppressedCalls.at(-1) ?? null).toBeNull();
+    // Retour en Explo : le modèle retenu revient sans recharger.
+    s.setExplo(true);
+    s.tick();
+    expect(s.presence.state('juno')).toBe('shown');
+    expect(s.pendings).toHaveLength(1);
   });
 });

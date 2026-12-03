@@ -403,6 +403,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'inspect.meta.grid': 'Malla',
   'inspect.meta.gridValue': 'malla de {step}°, interpolada',
   'craft.approach': 'Acercarse en la escena',
+  'craft.approachNeedsExplo':
+    'Acercarse en la escena requiere el modo Explo (distancias reales).',
   'craft.presence.shown':
     '{name}: modelo situado en la posición real. Tamaño ampliado y orientación ilustrativos, no son mediciones.',
   'craft.presence.loading': 'Cargando el modelo de {name}…',

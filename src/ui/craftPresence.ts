@@ -18,6 +18,9 @@ import {
 } from '@/components/craft/CraftPresenceController';
 import type { CameraTarget } from '@/components/systems/CameraSystem';
 import { craftModelFor } from '@/config/craftModels';
+import { hasDebugFlag } from '@/utils/debugFlags';
+import { queuedLoadCount } from '@/core/loadGate';
+import { activeCraftLoads } from '@/components/craft/craftLoader';
 import type { PresenceState } from '@/core/craftPresence';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
@@ -129,7 +132,17 @@ export async function setupCraftPresence(
 ): Promise<CraftPresence> {
   // Les phrases du bandeau sont hors démarrage : `t()` rendrait les clés brutes sans elles.
   await loadDeferredMessages();
-  return createPresenceController(host, createChip());
+  const presence = createPresenceController(host, createChip());
+  // Instantané pour les bancs de mesure, avec le paramètre seulement (jamais en usage normal).
+  if (hasDebugFlag('debug-perf'))
+    (window as unknown as Record<string, unknown>)['__craftPresence'] = {
+      snapshot: () => ({
+        ...presence.debug(),
+        activeLoads: activeCraftLoads(),
+        queuedLoads: queuedLoadCount(),
+      }),
+    };
+  return presence;
 }
 
 /** Ce que les sondes demandent des ancres : leurs cibles de caméra et leur disponibilité mesurée. */

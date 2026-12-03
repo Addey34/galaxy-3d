@@ -277,3 +277,140 @@ test('ISS : suivre, approcher, le modèle se pose sur le suivi, arrêter le reti
   await expect(chip).toBeHidden({ timeout: 30_000 });
   await expect(chip).toHaveAttribute('data-state', 'idle');
 });
+
+/** Ouvre la fiche d'un satellite par son nom (même chemin que la recherche au clavier). */
+async function openSatellite(page: Page, name: string): Promise<void> {
+  // Le champ vit dans les réglages (onglet scène) : une autre surface le masque, on le rouvre.
+  if (!(await page.locator('#satellite-search').isVisible())) {
+    await page.locator('#settings-trigger').dispatchEvent('click');
+    await openSettingsTab(page, 'scene');
+  }
+  await page.locator('#satellite-search').fill(name);
+  await page.locator('#satellite-search').press('Enter');
+  await expect(page.locator('#satellite-card')).toBeVisible();
+}
+
+async function bootSatellites(page: Page): Promise<void> {
+  await page.route('**/satellites/elements.json', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: FIXTURE_TEXT,
+    })
+  );
+  await page.goto(
+    '/?mode=explo&body=earth&date=2026-11-02T19:00:00Z&debug-satellites&debug-perf'
+  );
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  await expect(page.locator('#satellites-toggle')).toBeEnabled({
+    timeout: 40_000,
+  });
+  await page.locator('#settings-trigger').dispatchEvent('click');
+  await openSettingsTab(page, 'scene');
+  await page.locator('#satellites-toggle').check();
+  await expect
+    .poll(
+      async () =>
+        Number(
+          await page.locator('#satellite-overlay').getAttribute('data-markers')
+        ),
+      { timeout: 20_000 }
+    )
+    .toBeGreaterThan(0);
+}
+
+const geometries = (page: Page): Promise<number> =>
+  page.evaluate(
+    () =>
+      (
+        window as unknown as {
+          perfProbe: { snapshot: () => { geometries: { count: number } } };
+        }
+      ).perfProbe.snapshot().geometries.count
+  );
+
+test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modèle de l’ISS ne représente jamais l’autre', async ({
+  page,
+}) => {
+  test.setTimeout(360_000);
+  const glb: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('.glb')) glb.push(r.url());
+  });
+  await bootSatellites(page);
+  const before = await geometries(page);
+  await openSatellite(page, 'ISS');
+  await page.locator('#satellite-card-approach').click();
+  const chip = page.locator('#craft-presence-chip');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  await expect(
+    page.locator('#spacecraft-overlay, #satellite-overlay').first()
+  ).toBeAttached();
+  const withModel = await geometries(page);
+  expect(withModel).toBeGreaterThan(before);
+
+  // Passage DIRECT à un autre satellite, sans arrêter le suivi : le modèle part, le cadrage revient, rien de l'ISS.
+  await openSatellite(page, 'ATLAS CENTAUR 2');
+  await page.locator('#satellite-card-follow').click();
+  await expect(page.locator('#satellite-overlay')).toHaveAttribute(
+    'data-following',
+    '694'
+  );
+  await expect(chip).toBeHidden({ timeout: 30_000 });
+  await expect(chip).toHaveAttribute('data-state', 'idle');
+  await expect
+    .poll(() => geometries(page), { timeout: 30_000 })
+    .toBeLessThanOrEqual(before);
+  // Laisser tourner : aucun modèle ne réapparaît sur l'autre satellite.
+  await page.waitForTimeout(2500);
+  await expect(chip).toBeHidden();
+  expect(await geometries(page)).toBeLessThanOrEqual(before);
+
+  // Retour à l'ISS : une session propre, un modèle, le bandeau.
+  await openSatellite(page, 'ISS');
+  await page.locator('#satellite-card-approach').click();
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  expect(glb.length).toBeGreaterThanOrEqual(2);
+});
+
+test('« Approcher » attend le morceau, le visiteur choisit autre chose : la commande périmée ne reprend pas la caméra', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/craftPresence\.ts/, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await boot(page, 'jupiter', '2024-07-01T12:00:00Z');
+  // Cibler Juno : le morceau est demandé (et retenu par la porte), la fiche propose « Approcher ».
+  await page.locator('#orbit-juno').dispatchEvent('click');
+  const button = page.locator('#craft-approach');
+  await expect(button).toBeVisible({ timeout: 60_000 });
+  await button.click();
+  // Avant l'arrivée du morceau, le visiteur choisit Jupiter.
+  await page.locator('#orbit-jupiter').dispatchEvent('click');
+  const onJupiter = (): boolean => {
+    const url = new URL(page.url());
+    return (
+      url.pathname.includes('/jupiter') ||
+      url.searchParams.get('body') === 'jupiter'
+    );
+  };
+  await expect.poll(onJupiter, { timeout: 30_000 }).toBe(true);
+  release();
+  await page.waitForTimeout(3000);
+  // La commande est périmée : Jupiter reste la cible, aucun bandeau, aucun fichier.
+  expect(onJupiter()).toBe(true);
+  await expect(page.locator('#craft-presence-chip')).toBeHidden();
+  await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+    'data-suppressed',
+    ''
+  );
+});
