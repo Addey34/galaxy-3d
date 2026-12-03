@@ -1,5 +1,5 @@
 {
-  "$comment": "Publication ADDITIVE sur galaxy-static (GAL-CATALOG-EXCELLENCE-001). `add` : les fichiers NEUFS attendus, et seulement eux (chemin, octets, SHA-256 du dépôt) ; `retain` : les fichiers déjà en ligne qui ne sont plus dans l'arbre de travail parce qu'une ÉDITION les remplace dans le catalogue, gardés en ligne pour les anciennes versions du client et le retour arrière, lus octet pour octet à leur commit (`commit`, sinon `rollback.commit`). Lu par scripts/static-origin-publish.mjs (préflight, assemblage, vérification) et par src/config/staticOriginPublication.test.ts. Ne pas éditer à la main sans recalculer les empreintes.",
+  "$comment": "Publication ADDITIVE sur galaxy-static (GAL-CATALOG-EXCELLENCE-001). `add` : les fichiers NEUFS attendus, textures de catalogue ET niveaux de modèles de forme (GAL-OBJECT-COVERAGE-001 : Wild 2 et Hartley 2), et seulement eux (chemin, octets, SHA-256 du dépôt) ; `retain` : les fichiers déjà en ligne qui ne sont plus dans l'arbre de travail parce qu'une ÉDITION les remplace dans le catalogue, gardés en ligne pour les anciennes versions du client et le retour arrière, lus octet pour octet à leur commit (`commit`, sinon `rollback.commit`). Lu par scripts/static-origin-publish.mjs (préflight, assemblage, vérification) et par src/config/staticOriginPublication.test.ts. Ne pas éditer à la main sans recalculer les empreintes. Les modèles d'ENGINS (assets/models/craft/) n'y figurent pas : leur source de vérité est src/registry/craft/files.json, lue par le même script.",
   "rollback": {
     "commit": "dd9e54928e0ac6198fedb3ac9b6b02fa52f4c3a0",
     "description": "main après #586 : le client de ce commit lit jupiter_surface__opal_2025a_*, saturn_surface__opal_2025a_1k, uranus_surface_1k et neptune_surface_1k (Solar System Scope). Les clients antérieurs (ebd08ac5) lisent jupiter_surface_{1k,2k,4k} et saturn_surface_1k : tous restent servis."
@@ -64,6 +64,26 @@
       "path": "assets/textures/neptune/neptune_surface__opal_2026a_1k.jpg",
       "bytes": 14765,
       "sha256": "0eaa9901b113501c59efc88e7242270240b681e6bd0b0f548576fc0ac0c19bc2"
+    },
+    {
+      "path": "assets/models/wild-2/wild-2_shape_1k.glb",
+      "bytes": 73556,
+      "sha256": "e400f7640c9a328a90fea0b2c99fdd2ea26fa2c8c8f435a5e035c17125f962b6"
+    },
+    {
+      "path": "assets/models/wild-2/wild-2_shape_2k.glb",
+      "bytes": 271808,
+      "sha256": "928407e91c1802c584bdfc0577c0dcfd0e3206194bf98b74a248dd512a05e5b6"
+    },
+    {
+      "path": "assets/models/hartley-2/hartley-2_shape_1k.glb",
+      "bytes": 74032,
+      "sha256": "4af151aada411848ff731bf9485147b3e9208e1f9e0b947beded63920476af22"
+    },
+    {
+      "path": "assets/models/hartley-2/hartley-2_shape_2k.glb",
+      "bytes": 272072,
+      "sha256": "2a8a281302f3f437f41f553745be4d7416894c49d1ab13184351936c26f70b0f"
     }
   ],
   "retain": [
