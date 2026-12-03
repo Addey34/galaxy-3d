@@ -96,3 +96,8 @@ body.is-capturing .satellite-follow-chip {
     overflow-wrap: anywhere;
   }
 }
+
+/* Les deux boutons de l'ISS (inspecter, approcher) ne se touchent pas. */
+#satellite-card-approach {
+  margin-inline-start: var(--sp-2);
+}

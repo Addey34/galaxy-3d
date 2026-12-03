@@ -1,0 +1,64 @@
+/* Le bandeau de la présence d'un engin dans la scène (GAL-SPACECRAFT-EXPLORATION-001). */
+.craft-presence-chip {
+  position: fixed;
+  left: var(--sp-4);
+  bottom: calc(var(--sp-4) + env(safe-area-inset-bottom, 0px) + 128px);
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-2) var(--sp-3);
+  box-sizing: border-box;
+  /* À gauche de la fiche (22 rem) : le bandeau ne passe jamais dessous. */
+  width: max-content;
+  max-width: min(46rem, calc(100vw - 2 * var(--sp-4) - 22rem));
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg, 14px);
+  background: var(--surface-bg, rgba(12, 16, 28, 0.88));
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.craft-presence-chip[hidden] {
+  display: none;
+}
+body.is-capturing .craft-presence-chip {
+  display: none;
+}
+.craft-presence-text {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.craft-presence-button {
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.craft-presence-button[hidden] {
+  display: none;
+}
+.craft-presence-button:hover,
+.craft-presence-button:focus-visible,
+.craft-presence-button[aria-pressed='true'] {
+  background: var(--control-bg-hover);
+}
+@media (max-width: 900px) {
+  .craft-presence-chip {
+    /* La colonne des boutons de la fenêtre (3,5 rem) reste libre à droite. */
+    max-width: calc(100vw - var(--sp-4) - 4.5rem);
+    right: 4.5rem;
+    bottom: calc(var(--sp-3) + env(safe-area-inset-bottom, 0px) + 200px);
+    justify-content: flex-start;
+  }
+  .craft-presence-button {
+    white-space: normal;
+  }
+}

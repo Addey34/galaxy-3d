@@ -1,0 +1,288 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { queuedLoadCount, MAX_CONCURRENT_LOADS } from '@/core/loadGate';
+import {
+  AbortedCraftLoad,
+  activeCraftLoads,
+  countCraftGeometry,
+  disposeCraftObject,
+  loadCraftModel,
+} from './craftLoader';
+
+/**
+ * INTÉGRATION DU CHARGEUR (GAL-SPACECRAFT-EXPLORATION-001, garde finale d'annulation).
+ *
+ * Les VRAIS `GLTFLoader` et `DRACOLoader` de three (0.176) tournent ; seuls le réseau (`fetch`, `Request`) et les
+ * workers de décodage (`Worker`) sont remplacés. Le faux worker reproduit ce que fait un vrai : un décodage en cours
+ * ne répond que quand on le lui dit, et `terminate()` le coupe SANS jamais régler ce qu'il devait répondre. C'est
+ * exactement le comportement de three qui suspendait `parseAsync` et gardait la place de la porte pour toujours :
+ * deux annulations pendant un décodage saturaient les deux places, et le troisième modèle n'était plus jamais chargé.
+ */
+
+const BASE = 'http://test.invalid';
+
+/** Un GLB minimal dont le seul maillage est compressé en Draco (le contenu du tampon est sans importance ici). */
+function dracoGlb(): ArrayBuffer {
+  const json = {
+    asset: { version: '2.0' },
+    extensionsUsed: ['KHR_draco_mesh_compression'],
+    extensionsRequired: ['KHR_draco_mesh_compression'],
+    scene: 0,
+    scenes: [{ nodes: [0] }],
+    nodes: [{ mesh: 0 }],
+    meshes: [
+      {
+        primitives: [
+          {
+            attributes: { POSITION: 0 },
+            indices: 1,
+            mode: 4,
+            extensions: {
+              KHR_draco_mesh_compression: {
+                bufferView: 0,
+                attributes: { POSITION: 0 },
+              },
+            },
+          },
+        ],
+      },
+    ],
+    accessors: [
+      {
+        componentType: 5126,
+        count: 3,
+        type: 'VEC3',
+        min: [0, 0, 0],
+        max: [1, 1, 1],
+      },
+      { componentType: 5125, count: 3, type: 'SCALAR' },
+    ],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 8 }],
+    buffers: [{ byteLength: 8 }],
+  };
+  const jsonBytes = new TextEncoder().encode(JSON.stringify(json));
+  const jsonLength = Math.ceil(jsonBytes.length / 4) * 4;
+  const total = 12 + 8 + jsonLength + 8 + 8;
+  const out = new ArrayBuffer(total);
+  const view = new DataView(out);
+  const bytes = new Uint8Array(out);
+  view.setUint32(0, 0x46546c67, true); // « glTF »
+  view.setUint32(4, 2, true);
+  view.setUint32(8, total, true);
+  view.setUint32(12, jsonLength, true);
+  view.setUint32(16, 0x4e4f534a, true); // « JSON »
+  bytes.fill(0x20, 20, 20 + jsonLength);
+  bytes.set(jsonBytes, 20);
+  view.setUint32(20 + jsonLength, 8, true);
+  view.setUint32(24 + jsonLength, 0x004e4942, true); // « BIN »
+  return out;
+}
+
+interface FakeWorker {
+  terminated: boolean;
+  decodes: number[];
+  /** Répond à un décodage reçu, comme le ferait le vrai décodeur. */
+  answer(id: number): void;
+}
+const workers: FakeWorker[] = [];
+let workerMode: 'hang' | 'answer' = 'hang';
+let onDecode: (() => void) | null = null;
+let decoderGate: Promise<void> = Promise.resolve();
+
+class FakeWorkerImpl implements FakeWorker {
+  terminated = false;
+  decodes: number[] = [];
+  onmessage: ((event: { data: unknown }) => void) | null = null;
+  constructor() {
+    workers.push(this);
+  }
+  postMessage(message: { type: string; id?: number }): void {
+    if (message.type !== 'decode' || message.id === undefined) return;
+    this.decodes.push(message.id);
+    const hook = onDecode;
+    onDecode = null;
+    hook?.();
+    if (workerMode === 'answer') queueMicrotask(() => this.answer(message.id!));
+  }
+  answer(id: number): void {
+    if (this.terminated) return; // un worker terminé ne répond plus : c'est tout le défaut
+    this.onmessage?.({
+      data: {
+        type: 'decode',
+        id,
+        geometry: {
+          index: { array: new Uint32Array([0, 1, 2]) },
+          attributes: [
+            { name: 'position', array: new Float32Array(9), itemSize: 3 },
+          ],
+        },
+      },
+    });
+  }
+  terminate(): void {
+    this.terminated = true;
+  }
+}
+
+/** Laisse les micro-tâches et les minuteries à zéro s'écouler. */
+const settle = async (ms = 0): Promise<void> => {
+  await new Promise((r) => setTimeout(r, ms));
+};
+
+beforeEach(() => {
+  workers.length = 0;
+  workerMode = 'hang';
+  onDecode = null;
+  decoderGate = Promise.resolve();
+  const glb = dracoGlb();
+  vi.stubGlobal(
+    'Request',
+    class {
+      constructor(public url: string) {}
+    }
+  );
+  // Le `FileLoader` de three construit un `ProgressEvent` en lisant le corps de la réponse ; Node n'en a pas.
+  vi.stubGlobal(
+    'ProgressEvent',
+    class {
+      constructor(
+        public type: string,
+        public init: object = {}
+      ) {}
+    }
+  );
+  vi.stubGlobal('Worker', FakeWorkerImpl);
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (input: string | { url: string }) => {
+      const url = typeof input === 'string' ? input : input.url;
+      if (url.endsWith('draco_decoder.js')) {
+        await decoderGate;
+        return new Response('/* décodeur */');
+      }
+      if (url.endsWith('.glb')) return new Response(glb.slice(0));
+      return new Response('', { status: 404 });
+    })
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('loadCraftModel : annulation pendant le décodage Draco', () => {
+  it('un chargement qui aboutit rend sa place et pose un maillage', async () => {
+    workerMode = 'answer';
+    const load = loadCraftModel(`${BASE}/ok.glb`);
+    const scene = await load.promise;
+    expect(countCraftGeometry(scene).meshes).toBe(1);
+    disposeCraftObject(scene);
+    await settle();
+    expect(activeCraftLoads()).toBe(0);
+    expect(queuedLoadCount()).toBe(0);
+  });
+
+  it('deux annulations en plein décodage, puis un troisième chargement : la file revient à zéro et le troisième aboutit', async () => {
+    for (const name of ['a', 'b']) {
+      const load = loadCraftModel(`${BASE}/${name}.glb`);
+      const outcome = load.promise.then(
+        () => 'resolved',
+        (error: unknown) =>
+          error instanceof AbortedCraftLoad ? 'aborted' : 'error'
+      );
+      // Annule à l'instant où le décodage est envoyé au worker.
+      await new Promise<void>((resolve) => {
+        onDecode = () => {
+          load.abort();
+          resolve();
+        };
+      });
+      expect(await outcome).toBe('aborted');
+      await settle(5);
+      // La place est rendue : sans la correction, `active` valait 1 puis 2 pour toujours.
+      expect(activeCraftLoads()).toBe(0);
+    }
+    expect(queuedLoadCount()).toBe(0);
+    // Tous les workers créés ont été terminés, aucun ne reste en veille.
+    expect(workers.length).toBeGreaterThan(0);
+    expect(workers.every((w) => w.terminated)).toBe(true);
+
+    workerMode = 'answer';
+    const third = loadCraftModel(`${BASE}/c.glb`);
+    const scene = await third.promise;
+    expect(countCraftGeometry(scene).meshes).toBe(1);
+    disposeCraftObject(scene);
+    await settle();
+    expect(activeCraftLoads()).toBe(0);
+    expect(queuedLoadCount()).toBe(0);
+  });
+
+  it('une annulation pendant le chargement du décodeur ne laisse aucun worker en veille et rend la place', async () => {
+    let openDecoder: () => void = () => undefined;
+    decoderGate = new Promise<void>((resolve) => (openDecoder = resolve));
+    const load = loadCraftModel(`${BASE}/early.glb`);
+    const outcome = load.promise.then(
+      () => 'resolved',
+      (error: unknown) =>
+        error instanceof AbortedCraftLoad ? 'aborted' : 'error'
+    );
+    await settle(20);
+    expect(activeCraftLoads()).toBe(1);
+    load.abort();
+    expect(await outcome).toBe('aborted');
+    // Le décodeur arrive APRÈS l'annulation : le worker qu'il fait créer est refusé et terminé.
+    openDecoder();
+    await settle(30);
+    expect(activeCraftLoads()).toBe(0);
+    expect(workers.every((w) => w.terminated)).toBe(true);
+    expect(workers.every((w) => w.decodes.length === 0)).toBe(true);
+  });
+
+  it('une rafale d’annulations ne dépasse jamais la porte et la vide entièrement', async () => {
+    let peak = 0;
+    const loads = Array.from({ length: 8 }, (_, i) =>
+      loadCraftModel(`${BASE}/burst-${i}.glb`)
+    );
+    const outcomes = loads.map((l) =>
+      l.promise.then(
+        () => 'resolved',
+        () => 'rejected'
+      )
+    );
+    const watch = setInterval(
+      () => (peak = Math.max(peak, activeCraftLoads())),
+      0
+    );
+    await settle(20);
+    for (const load of loads) load.abort();
+    expect(await Promise.all(outcomes)).toEqual(Array(8).fill('rejected'));
+    await settle(20);
+    clearInterval(watch);
+    expect(peak).toBeLessThanOrEqual(MAX_CONCURRENT_LOADS);
+    expect(activeCraftLoads()).toBe(0);
+    expect(queuedLoadCount()).toBe(0);
+  });
+
+  it('un résultat arrivé après l’annulation n’est jamais rendu et ne laisse aucun rejet non traité', async () => {
+    const unhandled: unknown[] = [];
+    const record = (reason: unknown) => unhandled.push(reason);
+    process.on('unhandledRejection', record);
+    try {
+      workerMode = 'answer';
+      const load = loadCraftModel(`${BASE}/late.glb`);
+      const outcome = load.promise.then(
+        () => 'resolved',
+        (error: unknown) =>
+          error instanceof AbortedCraftLoad ? 'aborted' : 'error'
+      );
+      load.abort();
+      expect(await outcome).toBe('aborted');
+      await settle(30);
+      expect(unhandled).toEqual([]);
+      expect(activeCraftLoads()).toBe(0);
+      // Annuler deux fois, ou après coup, est sans effet.
+      load.abort();
+      expect(activeCraftLoads()).toBe(0);
+    } finally {
+      process.off('unhandledRejection', record);
+    }
+  });
+});

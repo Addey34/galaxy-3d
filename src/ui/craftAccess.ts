@@ -3,6 +3,10 @@
  * donc rien au démarrage (GAL-OBJECT-IMMERSION-001).
  */
 export type { CraftInspector } from './craftInspector';
+export type { CraftPresence } from './craftPresence';
+
+/** Commande « Approcher » de la fiche : vole jusqu'à l'engin et charge son modèle (GAL-SPACECRAFT-EXPLORATION-001). */
+export type CraftApproach = (name: string) => void;
 
 /**
  * Ouvre l'inspection du modèle `id` ; `opener` reçoit le focus à la fermeture. Résout `true` quand la

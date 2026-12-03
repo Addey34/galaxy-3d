@@ -421,6 +421,22 @@ export const cardEn = {
   'inspect.meta.offset': '{h} h from the requested hour',
   'inspect.meta.grid': 'Grid',
   'inspect.meta.gridValue': '{step}° grid, interpolated',
+  'craft.approach': 'Approach in the scene',
+  'craft.approachNeedsExplo':
+    'Approaching in the scene needs Explo mode (true distances).',
+  'craft.presence.shown':
+    '{name}: model placed at the real position. Enlarged size and illustrative orientation, not measurements.',
+  'craft.presence.loading': 'Loading the model of {name}…',
+  'craft.presence.failed':
+    'The model of {name} could not be loaded: only its marker is shown.',
+  'craft.presence.unavailable':
+    '{name} has no position at this date: no model is shown.',
+  'craft.presence.hidden': 'Model of {name} hidden: only its marker is shown.',
+  'craft.presence.hide': 'Hide the model',
+  'craft.presence.show': 'Show the model',
+  'craft.presence.fill': 'Reading light (not physical)',
+  'craft.presence.leave': 'Back to the overview',
+  'craft.presence.announceShown': 'Model of {name} shown in the scene',
   'craft.button': 'Inspect in 3D',
   'craft.issButton': 'Inspect the ISS in 3D',
   'craft.noModel':
@@ -435,7 +451,7 @@ export const cardEn = {
   'craft.help':
     'Drag or use the arrow keys to turn the model. Scroll, pinch, or use + and - to zoom. Home resets the view, Escape closes it.',
   'craft.scale':
-    'Presentation scale: the craft is shown enlarged here so it can be inspected. In the astronomical scene it is never enlarged.',
+    'Presentation scale: the craft is shown enlarged here so it can be inspected. In the astronomical scene it is also shown at a fixed enlarged size, at its real position; neither size is its real size.',
   'craft.fidelity':
     'Representative model from NASA’s 3D Resources collection. Its proportions and details are those of the file: this project has not checked them against engineering drawings.',
   'craft.rights':
@@ -477,7 +493,7 @@ export const cardEn = {
   'sat.outside':
     'At the date of the scene these elements are out of validity: the object is not drawn rather than drawn in the wrong place.',
   'sat.model.iss':
-    'The ISS has a 3D model (NASA 3D Resources). It is shown enlarged in the inspection only; in space it stays a point.',
+    'The ISS has a 3D model (NASA 3D Resources). Inspect it, or approach it in the scene: it is shown at a fixed enlarged size, at its computed position.',
   'sat.model.none':
     'No 3D model for this object: it stays a point rather than an invented shape.',
   'sat.source':

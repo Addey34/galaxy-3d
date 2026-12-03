@@ -47,6 +47,8 @@ export class SpacecraftOverlay {
   private hiddenLabels: ReadonlySet<string> = new Set();
   /** Objet sélectionné : toujours peint et nommé, quels que soient les réglages. */
   private target: string | null = null;
+  /** Engin dont le modèle 3D remplace le point (GAL-SPACECRAFT-EXPLORATION-001) : son nom reste, et son clic aussi. */
+  private suppressed: string | null = null;
   /**
    * Où chaque marqueur a été peint à la dernière image, en pixels écran. C'est ce qui rend une
    * sonde CLIQUABLE : elle n'a pas de mesh, donc le raycast ne peut pas la toucher — le clic
@@ -157,6 +159,12 @@ export class SpacecraftOverlay {
   setTarget(name: string | null): void {
     if (this.target !== name) this._dirty = true;
     this.target = name;
+  }
+
+  /** Le point de cet engin n'est pas peint (son modèle le remplace) ; son nom et sa cible de clic restent. `null` : tous peints. */
+  setSuppressedMarker(name: string | null): void {
+    if (this.suppressed !== name) this._dirty = true;
+    this.suppressed = name;
   }
 
   /**
@@ -279,10 +287,12 @@ export class SpacecraftOverlay {
       const isTarget = mission.name === this.target;
       const color = `#${mission.color.toString(16).padStart(6, '0')}`;
 
-      this.ctx.fillStyle = color;
-      this.ctx.beginPath();
-      this.ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-      this.ctx.fill();
+      if (mission.name !== this.suppressed) {
+        this.ctx.fillStyle = color;
+        this.ctx.beginPath();
+        this.ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+        this.ctx.fill();
+      }
       this._markers.push({ name: mission.name, x, y });
 
       if (!isTarget && this.hiddenLabels.has(mission.name)) continue;
@@ -324,6 +334,10 @@ export class SpacecraftOverlay {
     const paths = String(this._paths);
     if (this.canvas.dataset['paths'] !== paths)
       this.canvas.dataset['paths'] = paths;
+    // `data-suppressed` : l'engin dont le modèle 3D remplace le point (GAL-SPACECRAFT-EXPLORATION-001), `''` sinon.
+    const suppressed = this.suppressed ?? '';
+    if (this.canvas.dataset['suppressed'] !== suppressed)
+      this.canvas.dataset['suppressed'] = suppressed;
   }
 
   private _paths = 0;

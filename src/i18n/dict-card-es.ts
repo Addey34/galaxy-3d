@@ -402,6 +402,23 @@ export const cardEs: Record<CardMessageKey, string> = {
   'inspect.meta.offset': '{h} h respecto a la hora pedida',
   'inspect.meta.grid': 'Malla',
   'inspect.meta.gridValue': 'malla de {step}°, interpolada',
+  'craft.approach': 'Acercarse en la escena',
+  'craft.approachNeedsExplo':
+    'Acercarse en la escena requiere el modo Explo (distancias reales).',
+  'craft.presence.shown':
+    '{name}: modelo situado en la posición real. Tamaño ampliado y orientación ilustrativos, no son mediciones.',
+  'craft.presence.loading': 'Cargando el modelo de {name}…',
+  'craft.presence.failed':
+    'No se pudo cargar el modelo de {name}: solo se muestra su marcador.',
+  'craft.presence.unavailable':
+    '{name} no tiene posición en esta fecha: no se muestra ningún modelo.',
+  'craft.presence.hidden':
+    'Modelo de {name} oculto: solo se muestra su marcador.',
+  'craft.presence.hide': 'Ocultar el modelo',
+  'craft.presence.show': 'Mostrar el modelo',
+  'craft.presence.fill': 'Luz de lectura (no física)',
+  'craft.presence.leave': 'Volver a la vista general',
+  'craft.presence.announceShown': 'Modelo de {name} mostrado en la escena',
   'craft.button': 'Inspeccionar en 3D',
   'craft.issButton': 'Inspeccionar la ISS en 3D',
   'craft.noModel':
@@ -416,7 +433,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'craft.help':
     'Arrastre o use las flechas para girar el modelo. Rueda, pellizco o teclas + y - para hacer zoom. Inicio restablece la vista, Escape la cierra.',
   'craft.scale':
-    'Escala de presentación: aquí la nave se muestra ampliada para poder inspeccionarla. En la escena astronómica nunca se amplía.',
+    'Escala de presentación: aquí la nave se muestra ampliada para poder inspeccionarla. En la escena astronómica también se muestra con un tamaño ampliado fijo, en su posición real; ninguno de los dos tamaños es su tamaño real.',
   'craft.fidelity':
     'Modelo representativo de la colección 3D Resources de la NASA. Sus proporciones y detalles son los del archivo: este proyecto no los ha comprobado con planos de ingeniería.',
   'craft.rights':
@@ -458,7 +475,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'sat.outside':
     'En la fecha de la escena estos elementos están fuera de su validez: el objeto no se dibuja en lugar de dibujarse en el lugar equivocado.',
   'sat.model.iss':
-    'La ISS tiene un modelo 3D (NASA 3D Resources). Solo se amplía en la inspección; en el espacio sigue siendo un punto.',
+    'La ISS tiene un modelo 3D (NASA 3D Resources). Puedes inspeccionarlo o acercarte en la escena: se muestra con un tamaño ampliado fijo, en su posición calculada.',
   'sat.model.none':
     'No hay modelo 3D de este objeto: sigue siendo un punto en lugar de una forma inventada.',
   'sat.source':

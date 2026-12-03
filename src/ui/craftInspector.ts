@@ -7,8 +7,9 @@
  * remplacement dans `AnimationSystem` (`setRenderOverride`), qui fige la simulation et dessine
  * `CraftScene` à la place. La scène astronomique n'est PAS touchée : ni sa caméra, ni sa date, ni son
  * état ne bougent, et `close()` rend le renderer, le focus et les éléments rendus inertes tels qu'ils
- * étaient. Les distances et les dimensions de la scène astronomique restent vraies ; l'engin n'est
- * agrandi QUE dans l'inspection, et elle le dit.
+ * étaient. Les distances et les dimensions de la scène astronomique restent vraies. L'engin est agrandi
+ * ici, et elle le dit ; la scène astronomique le pose aussi, agrandi à un rayon de présentation constant
+ * et dit (`ui/craftPresence`, GAL-SPACECRAFT-EXPLORATION-001), à sa position réelle.
  *
  * Les contrôles sont attachés à une SURFACE posée au-dessus du canevas (les écouteurs de la scène
  * solaire ne reçoivent rien). Mouvement réduit : pas d'amortissement. Clavier complet : flèches, + et -,

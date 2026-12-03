@@ -23,6 +23,7 @@ import {
 } from 'satellite.js';
 import '@/core/timeScale';
 import { equatorialToScene } from '@/core/frames';
+import { createStaleGuard } from '@/core/staleGuard';
 import { GALAXY_DATA_ORIGIN } from '@/core/galaxyData';
 import { placeInstrument } from '@/core/instrumentPlacement';
 import {
@@ -58,7 +59,8 @@ import type { CelestialBodyConfig } from '@/types';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { onLocaleChange, t } from '@/i18n';
 import { getAnnouncer } from './announcer';
-import type { CraftOpener } from './craftAccess';
+import type { CraftOpener, CraftPresence } from './craftAccess';
+import type { PresenceSubject } from './craftPresence';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import { setupSatelliteCard, type SatelliteInfo } from './satelliteCard';
 import { hasDebugFlag } from '@/utils/debugFlags';
@@ -77,6 +79,14 @@ export interface SatelliteLayerEnvironment {
   earthHelioAU(date: Date): THREE.Vector3 | null;
   /** Ouvre l'inspection 3D d'un modèle d'engin (ici l'ISS) ; absent : pas de bouton. */
   openCraft?: CraftOpener;
+  /**
+   * La présence d'un engin dans la scène (GAL-SPACECRAFT-EXPLORATION-001) : l'ISS suivie y reçoit son modèle,
+   * posé en enfant de l'ancre du suivi, par le même chemin que les sondes. Absente : le suivi cadre
+   * l'environnement seul, comme avant.
+   */
+  craftPresence?: () => Promise<CraftPresence>;
+  /** Le mode Explo est établi (« Approcher » n'existe qu'à l'échelle vraie). */
+  isExplo?: () => boolean;
   /** La fiche d'un satellite se pose là où se posent les autres fiches contextuelles. */
   coordinator: OverlayCoordinator;
   /** La scène : l'ancre du suivi (un groupe vide, aucun pixel) s'y pose, comme celles des sondes. */
@@ -249,6 +259,33 @@ export async function setupSatelliteLayer(
   // ---- le suivi caméra et la trace de l'orbite (GAL-SATELLITE-TRACKING-001)
   let followId: number | null = null;
   let anchor: THREE.Group | null = null;
+  let followTarget: CameraTarget | null = null;
+  // Le modèle de l'ISS dans la scène (GAL-SPACECRAFT-EXPLORATION-001) : le sujet de présence est celui du suivi.
+  let presence: CraftPresence | null = null;
+  // L'ancre du suivi est PARTAGÉE par tous les satellites suivis : le modèle de l'ISS n'a le droit de la
+  // représenter que tant que le satellite suivi EST l'ISS. Le sujet est donc unique (même identité d'un suivi
+  // de l'ISS à l'autre), désinscrit dès que le suivi change de satellite, et sa disponibilité teste l'identité
+  // du satellite suivi, jamais seulement sa validité.
+  let issSubjectCache: PresenceSubject | null = null;
+  const issSubject = (): PresenceSubject | null => {
+    if (!anchor || !followTarget) return null;
+    issSubjectCache ??= {
+      key: FOLLOW_ANCHOR,
+      modelTarget: 'iss',
+      name: () => entries[byId.get(ISS_NORAD_ID) ?? 0]?.elements.name ?? 'ISS',
+      group: anchor,
+      target: followTarget,
+      available: () => {
+        if (followId !== ISS_NORAD_ID) return false;
+        const row = byId.get(ISS_NORAD_ID);
+        return row !== undefined && withinValidity(entries[row]!.epoch, lastMs);
+      },
+    };
+    return issSubjectCache;
+  };
+  // Une commande « Approcher » qui attend le morceau ne reprend jamais la caméra après un autre suivi, un
+  // arrêt ou le choix d'un autre corps : jeton invalidé à chaque changement du suivi.
+  const approachGuard = createStaleGuard();
   let lastMorph = 0;
   let rotationMs = Number.NaN;
   let rotation: readonly (readonly number[])[] = [];
@@ -362,6 +399,32 @@ export async function setupSatelliteLayer(
       active: () => followId,
       start: (id) => startFollow(id),
       stop: () => stopFollow('stop-requested'),
+      explo: env.isExplo,
+      approach: env.craftPresence
+        ? (id) => {
+            if (id !== ISS_NORAD_ID) return;
+            // À l'échelle comprimée, rien à approcher : le bouton est masqué, et la commande ne suit même pas.
+            if (env.isExplo && !env.isExplo()) return;
+            if (followId !== id) startFollow(id);
+            const subject = issSubject();
+            if (followId !== id || !subject) return;
+            const token = approachGuard.issue();
+            void env
+              .craftPresence?.()
+              .then((loaded) => {
+                presence = loaded;
+                if (
+                  !approachGuard.isCurrent(token) ||
+                  followId !== ISS_NORAD_ID ||
+                  env.camera.targetName !== FOLLOW_ANCHOR
+                )
+                  return;
+                loaded.registerSubject(subject);
+                loaded.approach(FOLLOW_ANCHOR);
+              })
+              .catch(() => undefined);
+          }
+        : undefined,
     },
   });
 
@@ -387,23 +450,44 @@ export async function setupSatelliteLayer(
           : env.earth.radius;
       anchor.userData['radius'] = earthRadius('educ') * FOLLOW_FRAME_RADII;
       env.scene.add(anchor);
-      env.camera.registerTargets({
-        [FOLLOW_ANCHOR]: {
-          group: anchor,
-          cameraDistance: {
-            educ: earthRadius('educ') * FOLLOW_VISIT_RADII,
-            explo: earthRadius('explo') * FOLLOW_VISIT_RADII,
-          },
-          getFrameRadius: (mode) => earthRadius(mode) * FOLLOW_FRAME_RADII,
-          getClearanceRadius: (mode) =>
-            earthRadius(mode) * FOLLOW_CLEARANCE_RADII,
-          getApproachFloorFactor: () => 1.15,
+      followTarget = {
+        group: anchor,
+        cameraDistance: {
+          educ: earthRadius('educ') * FOLLOW_VISIT_RADII,
+          explo: earthRadius('explo') * FOLLOW_VISIT_RADII,
         },
-      });
+        getFrameRadius: (mode) => earthRadius(mode) * FOLLOW_FRAME_RADII,
+        getClearanceRadius: (mode) =>
+          earthRadius(mode) * FOLLOW_CLEARANCE_RADII,
+        getApproachFloorFactor: () => 1.15,
+      };
+      env.camera.registerTargets({ [FOLLOW_ANCHOR]: followTarget });
     }
     anchor.position.copy(anchorAt);
+    // Le suivi passe à un AUTRE satellite : l'ancre et la cible de caméra sont les mêmes, donc le sujet de l'ISS
+    // est désinscrit AVANT de recibler (sa session rend le cadrage et le repère d'origine). Sinon le modèle de
+    // l'ISS resterait posé sur l'autre satellite.
+    if (followId !== id) {
+      presence?.unregisterSubject(FOLLOW_ANCHOR);
+      approachGuard.invalidate();
+    }
     followId = id;
     env.camera.setTarget(FOLLOW_ANCHOR);
+    if (id === ISS_NORAD_ID && env.craftPresence) {
+      const subject = issSubject();
+      const token = approachGuard.issue();
+      if (subject)
+        void env
+          .craftPresence()
+          .then((loaded) => {
+            presence = loaded;
+            // Le suivi a pu changer ou finir pendant le chargement du morceau : rien n'est inscrit pour un autre
+            // satellite, ni pour un suivi terminé, ni après une nouvelle commande.
+            if (approachGuard.isCurrent(token) && followId === ISS_NORAD_ID)
+              loaded.registerSubject(subject);
+          })
+          .catch(() => undefined);
+    }
     syncChip();
     card.refresh();
     getAnnouncer().announce(t('sat.following', { name: entry.elements.name }));
@@ -414,6 +498,8 @@ export async function setupSatelliteLayer(
     if (followId === null) return;
     const name = nameOf(followId);
     followId = null;
+    approachGuard.invalidate();
+    presence?.unregisterSubject(FOLLOW_ANCHOR);
     syncChip();
     card.refresh();
     if (reason !== 'stop-retargeted' && env.camera.targetName === FOLLOW_ANCHOR)
@@ -656,9 +742,15 @@ export async function setupSatelliteLayer(
           continue;
         const x = (p.x * 0.5 + 0.5) * w;
         const y = (-p.y * 0.5 + 0.5) * h;
-        ctx.beginPath();
-        ctx.arc(x, y, 2, 0, Math.PI * 2);
-        ctx.fill();
+        // L'ISS dont le modèle est posé dans la scène n'a plus de point : son modèle le remplace.
+        if (!(
+          presence?.markerSuppressed === FOLLOW_ANCHOR &&
+          entry.elements.id === followId
+        )) {
+          ctx.beginPath();
+          ctx.arc(x, y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
         painted += 1;
         hitX[hits] = x;
         hitY[hits] = y;

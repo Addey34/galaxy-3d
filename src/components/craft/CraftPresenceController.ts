@@ -1,0 +1,603 @@
+/**
+ * LE CONTRÔLEUR DE LA PRÉSENCE D'UN ENGIN DANS LA SCÈNE (GAL-SPACECRAFT-EXPLORATION-001) : sans DOM,
+ * sans traduction, sans annonceur. L'interface (`ui/craftPresence`) lui prête une VUE (le bandeau et ses
+ * trois gestes) et il ne parle qu'à elle : c'est ce qui le rend testable sans navigateur.
+ *
+ * UNE capacité générique : un SUJET (une cible de caméra qui a un modèle au registre `craft/`) reçoit son
+ * modèle en ENFANT de son ancre. Les sondes (ancres de `ui/navigableAnchors`) et l'ISS (ancre du suivi de
+ * `ui/satelliteLayer`) passent par le même chemin ; un engin sans modèle n'en reçoit pas et garde son
+ * repère. Rien n'est ajouté à `CELESTIAL_CONFIG`.
+ *
+ * Ce que la présence NE FAIT PAS : déplacer l'ancre (la position est celle d'Horizons / SGP4, jamais
+ * touchée par le cadrage), ajouter une boucle ou un renderer (elle se branche sur la boucle de
+ * l'application et le rendu de la scène), ni déduire une dimension réelle du fichier. Le modèle est
+ * ramené à un rayon de présentation CONSTANT (`core/craftPresence`), dit « agrandi » à l'écran,
+ * orientation illustrative, et se masque en un geste.
+ *
+ * Le cadrage de la caméra est PRÊTÉ à la cible tant que la session dure (rayon, plancher d'approche,
+ * portée du zoom arrière) et RENDU à la fin, tel qu'il était : ce que la caméra lit d'une cible passe par
+ * `CameraTarget`, la présence n'ajoute aucun point d'accroche dans `CameraSystem`.
+ */
+import * as THREE from 'three';
+import type { CameraTarget } from '@/components/systems/CameraSystem';
+import { craftModelFor, type CraftModel } from '@/config/craftModels';
+import {
+  CRAFT_APPROACH_FLOOR_FACTOR,
+  CRAFT_APPROACH_RADII,
+  CRAFT_INTENT_MS,
+  CRAFT_ZOOM_OUT_DISTANCE,
+  apparentDiameterPx,
+  markerStaysVisible,
+  modelVisible,
+  nextFarSince,
+  presenceState,
+  presentationRadiusFor,
+  presentationScale,
+  shouldLoadModel,
+  shouldReleaseModel,
+  type PresenceState,
+} from '@/core/craftPresence';
+import {
+  computeLightAttenuation,
+  type SphericalOccluder,
+} from '@/core/eclipse';
+import Logger from '@/utils/Logger';
+import {
+  AbortedCraftLoad,
+  disposeCraftObject,
+  loadCraftModel,
+  type CraftLoad,
+} from './craftLoader';
+
+/** Ce qui rend une cible capable de recevoir un modèle : l'ancre, ce que la caméra en lit, sa validité. */
+export interface PresenceSubject {
+  /** Le nom de la cible de caméra (nom de l'ancre). */
+  key: string;
+  /** L'engin au registre des modèles : id de sonde, ou `iss`. */
+  modelTarget: string;
+  /** Nom affiché, dans la langue courante. */
+  name(): string;
+  group: THREE.Group;
+  target: CameraTarget;
+  /**
+   * Rayon de présentation PROPRE à cette cible, en kilomètres : extension prévue (une dimension documentée avec sa
+   * source), absente aujourd'hui pour tous les engins, qui prennent la valeur constante commune.
+   */
+  presentationRadiusKm?: number;
+  /** L'engin a une position valide à la date de la scène. */
+  available(): boolean;
+}
+
+/** Ce que la présence demande à l'application. */
+export interface PresenceHost {
+  camera: THREE.PerspectiveCamera;
+  /** Le nom de la cible de caméra courante. */
+  targetName(): string | null;
+  /** Cible la caméra (la distance d'arrivée est lue au moment de l'appel). */
+  setTarget(name: string): void;
+  /** Retour à la vue générale. */
+  leave(): void;
+  /** Le point du repère de cet engin n'est plus peint (le modèle le remplace), ou l'est de nouveau. */
+  setMarkerSuppressed(key: string | null): void;
+  /** Les corps de la scène : leurs ombres éteignent le modèle (éclipse). */
+  bodies(): Iterable<[string, { group: THREE.Group }]>;
+  /** À chaque image : la présence s'y branche. */
+  onFrame(callback: () => void): void;
+  /**
+   * Le mode Explo est établi (échelle vraie atteinte). En Éducatif (distances comprimées, plancher de zoom 0,05 unité,
+   * soit 200 000 rayons de présentation), un modèle d'un kilomètre ne peut jamais être approché : la présence est
+   * SUSPENDUE, jamais déguisée.
+   */
+  isExplo(): boolean;
+  /** Hauteur de la fenêtre en pixels (le diamètre apparent du modèle en dépend). */
+  viewportHeight(): number;
+  /** Recolle la caméra à l'ancre suivie, posée après le suivi de l'image : sans lui le modèle tremble. */
+  resync(): void;
+}
+
+/** Ce que le contrôleur dit au visiteur, et ce que celui-ci lui demande, sans savoir comment c'est dessiné. */
+export interface PresenceView {
+  render(info: {
+    state: PresenceState;
+    name: string;
+    hiddenByVisitor: boolean;
+    readingFill: boolean;
+  }): void;
+  /** Un état qui mérite d'être DIT (annonceur) : modèle posé, échec, hors couverture. */
+  announce(state: 'shown' | 'failed' | 'unavailable', name: string): void;
+  /** Le bandeau est retiré (fin de session). */
+  clear(): void;
+  onToggleModel(callback: () => void): void;
+  onToggleFill(callback: () => void): void;
+  onLeave(callback: () => void): void;
+  dispose(): void;
+}
+
+export interface CraftPresence {
+  registerSubject(subject: PresenceSubject): void;
+  unregisterSubject(key: string): void;
+  /** Le sujet a-t-il un modèle ? */
+  hasModel(key: string): boolean;
+  /** Commande « Approcher » : vole jusqu'à quelques rayons de présentation et charge le modèle. */
+  approach(key: string): void;
+  /** L'état de la session de ce sujet, `idle` s'il n'est pas la cible. */
+  state(key: string): PresenceState;
+  /** Le nom du sujet dont le point de repère est retiré, sinon `null`. */
+  readonly markerSuppressed: string | null;
+  /** Un instantané de la session pour les mesures (`?debug-perf`), `null` sans session. */
+  debug(): PresenceDebug | null;
+  dispose(): void;
+}
+
+/** Ce que les bancs de mesure lisent de la session (jamais utilisé par l'interface). */
+export interface PresenceDebug {
+  key: string;
+  state: PresenceState;
+  /** Distance caméra-engin en unités de scène, et en rayons de présentation. */
+  distance: number;
+  radii: number;
+  loaded: boolean;
+  loading: boolean;
+  modelShown: boolean;
+  markerSuppressed: boolean;
+  intentActive: boolean;
+  farForMs: number | null;
+  /** Où l'engin est tombé à l'écran à la dernière image dessinée (pixels) : sa gigue dit si la caméra le suit exactement. */
+  screen: { x: number; y: number };
+}
+
+const LIGHT_EVERY_N_FRAMES = 6;
+/** Éclairage de lecture : une fraction de la couleur de base en émission. Non physique, nommé tel quel. */
+const READING_FILL = 0.14;
+
+interface Session {
+  subject: PresenceSubject;
+  model: CraftModel;
+  load: CraftLoad | null;
+  object: THREE.Object3D | null;
+  holder: THREE.Group | null;
+  failed: boolean;
+  /** Jusqu'à quand une commande « Approcher » charge le fichier à n'importe quelle distance (ms, horloge du contrôleur). */
+  intentUntil: number;
+  /** Depuis quand la caméra est au-delà de la distance de libération (`null` : elle n'y est pas). */
+  farSince: number | null;
+  /** Le modèle chargé est dessiné (caché quand la caméra est loin, avec hystérésis). */
+  modelShown: boolean;
+  /** L'annonce « modèle posé » n'est faite qu'une fois par session : un va-et-vient ne la répète pas. */
+  announcedShown: boolean;
+  hiddenByVisitor: boolean;
+  markerVisible: boolean;
+  state: PresenceState;
+  /** Ce que la cible déclarait avant la session, rendu à la fin. */
+  saved: {
+    radius: unknown;
+    cameraDistance: CameraTarget['cameraDistance'];
+    getFrameRadius: CameraTarget['getFrameRadius'];
+    getClearanceRadius: CameraTarget['getClearanceRadius'];
+    getApproachFloorFactor: CameraTarget['getApproachFloorFactor'];
+    getMaxDistance: CameraTarget['getMaxDistance'];
+  };
+  framed: boolean;
+}
+
+interface MaterialBase {
+  color: THREE.Color;
+  emissive: THREE.Color;
+  emissiveIntensity: number;
+  emissiveMap: THREE.Texture | null;
+}
+
+function assign<K extends keyof CameraTarget>(
+  target: CameraTarget,
+  key: K,
+  value: CameraTarget[K]
+): void {
+  if (value === undefined) delete target[key];
+  else target[key] = value;
+}
+
+/** Le lecteur de fichier est injectable : les tests lui donnent une promesse qu'ils tiennent. */
+export type CraftModelLoader = (url: string) => CraftLoad;
+
+export function createPresenceController(
+  host: PresenceHost,
+  view: PresenceView,
+  load: CraftModelLoader = loadCraftModel,
+  clock: () => number = () => performance.now()
+): CraftPresence {
+  const subjects = new Map<string, PresenceSubject>();
+  let session: Session | null = null;
+  let readingFill = false;
+  let suppressed: string | null = null;
+  let frames = 0;
+  const bases = new WeakMap<THREE.Material, MaterialBase>();
+  const sunPos = new THREE.Vector3();
+  const craftPos = new THREE.Vector3();
+  const cameraPos = new THREE.Vector3();
+  let lastDistance = 0;
+  const occluders: SphericalOccluder[] = [];
+  const slots: SphericalOccluder[] = [];
+
+  const eachMaterial = (fn: (m: THREE.MeshStandardMaterial) => void): void => {
+    session?.object?.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const list = Array.isArray(mesh.material)
+        ? mesh.material
+        : [mesh.material];
+      for (const m of list)
+        if ((m as THREE.MeshStandardMaterial).isMeshStandardMaterial)
+          fn(m as THREE.MeshStandardMaterial);
+    });
+  };
+  const baseOf = (m: THREE.MeshStandardMaterial): MaterialBase => {
+    let base = bases.get(m);
+    if (!base) {
+      base = {
+        color: m.color.clone(),
+        emissive: m.emissive.clone(),
+        emissiveIntensity: m.emissiveIntensity,
+        emissiveMap: m.emissiveMap,
+      };
+      bases.set(m, base);
+    }
+    return base;
+  };
+  /** Éclairage de lecture : émission d'une fraction de la couleur de base. Désactivé, la lumière du Soleil seule. */
+  const applyReadingFill = (): void => {
+    eachMaterial((m) => {
+      const base = baseOf(m);
+      const emissiveMap = readingFill ? m.map : base.emissiveMap;
+      const changed = m.emissiveMap !== emissiveMap;
+      if (readingFill) {
+        m.emissive.set(0xffffff);
+        m.emissiveIntensity = READING_FILL;
+      } else {
+        m.emissive.copy(base.emissive);
+        m.emissiveIntensity = base.emissiveIntensity;
+      }
+      m.emissiveMap = emissiveMap;
+      if (changed) m.needsUpdate = true;
+    });
+  };
+  /** Ombre des corps sur l'engin : la même fonction que celle des planètes, un scalaire sur sa couleur. */
+  const applyEclipse = (s: Session): void => {
+    if (!s.holder) return;
+    s.subject.group.getWorldPosition(craftPos);
+    let sunRadius = 0;
+    occluders.length = 0;
+    let i = 0;
+    for (const [name, body] of host.bodies()) {
+      const radius = (body.group.userData['radius'] as number | undefined) ?? 0;
+      if (name === 'sun') {
+        sunRadius = radius;
+        body.group.getWorldPosition(sunPos);
+        continue;
+      }
+      if (!(radius > 0) || !body.group.visible) continue;
+      let slot = slots[i];
+      if (!slot) {
+        slot = { position: new THREE.Vector3(), radius: 0 };
+        slots[i] = slot;
+      }
+      body.group.getWorldPosition(slot.position);
+      slot.radius = radius;
+      occluders.push(slot);
+      i++;
+    }
+    if (!(sunRadius > 0)) return;
+    const attenuation = computeLightAttenuation(
+      craftPos,
+      sunPos,
+      sunRadius,
+      occluders
+    );
+    eachMaterial((m) => {
+      m.color.copy(baseOf(m).color).multiplyScalar(attenuation);
+    });
+  };
+
+  const radiusOf = (subject: PresenceSubject): number =>
+    presentationRadiusFor(subject.presentationRadiusKm);
+
+  const attach = (s: Session, object: THREE.Object3D): void => {
+    const box = new THREE.Box3().setFromObject(object);
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const holder = new THREE.Group();
+    holder.name = `craft-presence:${s.model.id}`;
+    // Recentré sur sa boîte, ramené au rayon de présentation (CONSTANT : jamais fonction de la distance).
+    object.position.sub(sphere.center);
+    holder.add(object);
+    holder.scale.setScalar(
+      presentationScale(sphere.radius, radiusOf(s.subject))
+    );
+    s.subject.group.add(holder);
+    s.object = object;
+    s.holder = holder;
+    if (readingFill) applyReadingFill();
+  };
+
+  const detach = (s: Session): void => {
+    if (s.holder) {
+      s.subject.group.remove(s.holder);
+      s.holder = null;
+    }
+    if (s.object) {
+      disposeCraftObject(s.object);
+      s.object = null;
+    }
+  };
+
+  // ---- le cadrage prêté à la cible
+  const frameTarget = (s: Session, on: boolean): void => {
+    if (s.framed === on) return;
+    const target = s.subject.target;
+    const radius = radiusOf(s.subject);
+    if (on) {
+      s.subject.group.userData['radius'] = radius;
+      target.getFrameRadius = () => radius;
+      target.getClearanceRadius = () => radius;
+      target.getApproachFloorFactor = () => CRAFT_APPROACH_FLOOR_FACTOR;
+      target.getMaxDistance = () => CRAFT_ZOOM_OUT_DISTANCE;
+    } else {
+      s.subject.group.userData['radius'] = s.saved.radius;
+      assign(target, 'getFrameRadius', s.saved.getFrameRadius);
+      assign(target, 'getClearanceRadius', s.saved.getClearanceRadius);
+      assign(target, 'getApproachFloorFactor', s.saved.getApproachFloorFactor);
+      assign(target, 'getMaxDistance', s.saved.getMaxDistance);
+    }
+    s.framed = on;
+  };
+
+  const setSuppressed = (key: string | null): void => {
+    if (suppressed === key) return;
+    suppressed = key;
+    host.setMarkerSuppressed(key);
+  };
+
+  // ---- la session
+  const begin = (subject: PresenceSubject): void => {
+    const model = craftModelFor(subject.modelTarget);
+    if (!model) return;
+    const target = subject.target;
+    session = {
+      subject,
+      model,
+      load: null,
+      object: null,
+      holder: null,
+      failed: false,
+      intentUntil: Number.NEGATIVE_INFINITY,
+      farSince: null,
+      modelShown: false,
+      announcedShown: false,
+      hiddenByVisitor: false,
+      markerVisible: true,
+      state: 'idle',
+      saved: {
+        radius: subject.group.userData['radius'],
+        cameraDistance: target.cameraDistance,
+        getFrameRadius: target.getFrameRadius,
+        getClearanceRadius: target.getClearanceRadius,
+        getApproachFloorFactor: target.getApproachFloorFactor,
+        getMaxDistance: target.getMaxDistance,
+      },
+      framed: false,
+    };
+  };
+
+  const end = (): void => {
+    const s = session;
+    if (!s) return;
+    session = null;
+    s.load?.abort();
+    s.load = null;
+    detach(s);
+    // Le cadrage d'avant, tel quel.
+    frameTarget(s, false);
+    s.subject.target.cameraDistance = s.saved.cameraDistance;
+    setSuppressed(null);
+    view.clear();
+  };
+
+  const startLoad = (s: Session): void => {
+    const current = load(s.model.url);
+    s.load = current;
+    void current.promise.then(
+      (object) => {
+        if (session !== s || s.load !== current) {
+          // Une autre cible, ou une annulation : le fichier arrivé trop tard est libéré, jamais posé.
+          disposeCraftObject(object);
+          return;
+        }
+        s.load = null;
+        attach(s, object);
+      },
+      (error: unknown) => {
+        if (error instanceof AbortedCraftLoad) return;
+        if (session !== s || s.load !== current) return;
+        s.load = null;
+        s.failed = true;
+        Logger.warn(`[craftPresence] modèle ${s.model.id} indisponible`, error);
+      }
+    );
+  };
+
+  const renderView = (s: Session): void =>
+    view.render({
+      state: s.state,
+      name: s.subject.name(),
+      hiddenByVisitor: s.hiddenByVisitor,
+      readingFill,
+    });
+
+  const tick = (): void => {
+    const targeted = host.targetName();
+    const wanted = targeted ? subjects.get(targeted) : undefined;
+    if (session && session.subject !== wanted) end();
+    if (!session && wanted && craftModelFor(wanted.modelTarget)) begin(wanted);
+    const s = session;
+    if (!s) {
+      setSuppressed(null);
+      return;
+    }
+    frames++;
+    // L'ancre vient d'être posée pour cette image : la caméra la rejoint avant toute mesure et tout dessin.
+    host.resync();
+    s.subject.group.getWorldPosition(craftPos);
+    host.camera.getWorldPosition(cameraPos);
+    const distance = cameraPos.distanceTo(craftPos);
+    lastDistance = distance;
+    const available = s.subject.available();
+    const now = clock();
+    const radius = radiusOf(s.subject);
+    const explo = host.isExplo();
+    const intentActive = explo && s.intentUntil > now;
+    const wantLoad = explo && shouldLoadModel(distance, intentActive, radius);
+    s.farSince = nextFarSince(s.farSince, distance, now, radius);
+
+    // Une position périmée n'est jamais montrée : hors couverture le modèle part, tout de suite.
+    if (!available) {
+      s.load?.abort();
+      s.load = null;
+      detach(s);
+    } else if (shouldReleaseModel(s.farSince, now, intentActive)) {
+      // Loin depuis assez longtemps : le fichier (et un chargement en route) sont rendus, il se rechargera au retour.
+      s.load?.abort();
+      s.load = null;
+      detach(s);
+      s.modelShown = false;
+    } else if (
+      wantLoad &&
+      !s.failed &&
+      !s.hiddenByVisitor &&
+      !s.object &&
+      !s.load
+    ) {
+      startLoad(s);
+    }
+
+    // Chargé mais loin : caché (moins d'un pixel), et le bandeau se tait. Hystérésis dans `modelVisible`.
+    s.modelShown =
+      explo &&
+      s.holder !== null &&
+      modelVisible(s.modelShown, distance, radius);
+    if (s.holder) s.holder.visible = s.modelShown;
+    const next = presenceState({
+      targeted: true,
+      available,
+      wantLoad,
+      loaded: s.object !== null && (s.modelShown || intentActive),
+      failed: s.failed,
+      hiddenByVisitor: s.hiddenByVisitor,
+    });
+    if (next !== s.state) {
+      s.state = next;
+      renderView(s);
+      if (next === 'shown' && !s.announcedShown) {
+        s.announcedShown = true;
+        view.announce(next, s.subject.name());
+      } else if (next === 'failed' || next === 'unavailable')
+        view.announce(next, s.subject.name());
+    }
+    // Le cadrage de présence tient tant que le modèle peut se montrer ; sinon le repère reprend le sien.
+    frameTarget(s, explo && next !== 'failed' && next !== 'unavailable');
+    if (s.holder && frames % LIGHT_EVERY_N_FRAMES === 0) applyEclipse(s);
+
+    // Repère ↔ modèle : le point se retire quand le modèle le remplace (hystérésis), jamais les deux, jamais aucun.
+    s.markerVisible = markerStaysVisible(
+      s.markerVisible,
+      s.holder !== null && s.modelShown,
+      apparentDiameterPx(
+        radius,
+        distance,
+        host.camera.fov,
+        host.viewportHeight()
+      )
+    );
+    setSuppressed(s.markerVisible ? null : s.subject.key);
+  };
+
+  view.onToggleModel(() => {
+    const s = session;
+    if (!s) return;
+    s.hiddenByVisitor = !s.hiddenByVisitor;
+    if (s.hiddenByVisitor) detach(s);
+    // L'état suit au prochain tick ; la vue montre tout de suite le bouton qui défait le geste.
+    renderView(s);
+  });
+  view.onToggleFill(() => {
+    readingFill = !readingFill;
+    applyReadingFill();
+    if (session) renderView(session);
+  });
+  view.onLeave(() => host.leave());
+
+  host.onFrame(tick);
+
+  return {
+    registerSubject(subject) {
+      subjects.set(subject.key, subject);
+    },
+    unregisterSubject(key) {
+      if (session?.subject.key === key) end();
+      subjects.delete(key);
+    },
+    hasModel: (key) => {
+      const subject = subjects.get(key);
+      return !!subject && craftModelFor(subject.modelTarget) !== null;
+    },
+    approach(key) {
+      const subject = subjects.get(key);
+      if (!subject || !craftModelFor(subject.modelTarget)) return;
+      // Éducatif : rien à approcher à cette échelle (l'interface le dit), la commande ne fait rien.
+      if (!host.isExplo()) return;
+      if (!session || session.subject !== subject) {
+        if (session) end();
+        begin(subject);
+      }
+      const s = session!;
+      s.intentUntil = clock() + CRAFT_INTENT_MS;
+      s.hiddenByVisitor = false;
+      frameTarget(s, true);
+      // La distance d'arrivée est lue par `setTarget` : prêtée le temps de l'appel, puis rendue.
+      const arrival = radiusOf(subject) * CRAFT_APPROACH_RADII;
+      s.subject.target.cameraDistance = { educ: arrival, explo: arrival };
+      host.setTarget(key);
+      s.subject.target.cameraDistance = s.saved.cameraDistance;
+    },
+    state: (key) => (session?.subject.key === key ? session.state : 'idle'),
+    get markerSuppressed() {
+      return suppressed;
+    },
+    debug() {
+      const s = session;
+      if (!s) return null;
+      const radius = radiusOf(s.subject);
+      const now = clock();
+      const ndc = craftPos.clone().project(host.camera);
+      const height = host.viewportHeight();
+      return {
+        screen: {
+          x: ((ndc.x + 1) / 2) * height * host.camera.aspect,
+          y: ((1 - ndc.y) / 2) * height,
+        },
+        key: s.subject.key,
+        state: s.state,
+        distance: lastDistance,
+        radii: lastDistance / radius,
+        loaded: s.object !== null,
+        loading: s.load !== null,
+        modelShown: s.modelShown,
+        markerSuppressed: suppressed !== null,
+        intentActive: s.intentUntil > now,
+        farForMs: s.farSince === null ? null : now - s.farSince,
+      };
+    },
+    dispose() {
+      end();
+      subjects.clear();
+      view.dispose();
+    },
+  };
+}

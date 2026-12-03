@@ -15,6 +15,7 @@ import { ScreenOcclusion, type SceneOccluder } from './core/screenOcclusion';
 import Logger from '@/utils/Logger';
 import { SolarSystemApp } from './SolarSystemApp';
 import { LabelSpace } from '@/core/labelSpace';
+import { createStaleGuard } from '@/core/staleGuard';
 import { initLocale, onLocaleLoading, t } from './i18n';
 import { loadDeferredMessages } from './i18n/deferredMessages';
 import { bodyDisplayName } from './i18n/bodyText';
@@ -65,7 +66,12 @@ import { GazetteerOverlay } from './ui/gazetteerOverlay';
 import { setupGazetteerToggle } from './ui/gazetteerToggle';
 import { setupSkyLayerToggles } from './ui/skyLayerToggles';
 import { setupSatelliteToggle } from './ui/satelliteToggle';
-import type { CraftInspector, CraftOpener } from './ui/craftAccess';
+import type {
+  CraftApproach,
+  CraftInspector,
+  CraftOpener,
+  CraftPresence,
+} from './ui/craftAccess';
 import type { ObservationActions } from './ui/observationAccess';
 import { setupKeepAppearanceToggle } from './ui/keepAppearanceToggle';
 import gazetteerIndex from './config/gazetteerIndex.json';
@@ -362,6 +368,27 @@ function wireChrome(): {
         return view.isOpen;
       });
 
+    // La présence d'un engin dans la scène (GAL-SPACECRAFT-EXPLORATION-001) : le morceau se charge au premier
+    // engin ciblé ; la commande « Approcher » de la fiche l'appelle (branchée plus bas, une fois les ancres faites).
+    let craftPresence: (() => Promise<CraftPresence>) | null = null;
+    // Une commande qui attend le morceau ne reprend JAMAIS la caméra après une nouvelle sélection : jeton émis
+    // au clic, invalidé à chaque changement de cible (`presenceSeen`, plus bas), et la cible doit encore être celle
+    // de la commande à l'arrivée.
+    const approachGuard = createStaleGuard();
+    const approachCraft: CraftApproach = (name) => {
+      const token = approachGuard.issue();
+      void craftPresence?.()
+        .then((presence) => {
+          if (
+            !approachGuard.isCurrent(token) ||
+            cameraSystem.targetName !== name
+          )
+            return;
+          presence.approach(name);
+        })
+        .catch(() => undefined);
+    };
+
     // Fiche d'info par corps : s'ouvre pour toute sélection (barre, clic 3D, label Explo),
     // se ferme sur retour Vue Globale. Toutes les sources passent par planetNav.selectBody.
     let syncPermalink = (): void => undefined;
@@ -396,7 +423,13 @@ function wireChrome(): {
       // afficherait des clés brutes.
       void Promise.all([import('./ui/cardBlocks'), loadDeferredMessages()])
         .then(([module]) => {
-          module.setupCardBlocks(api, bodyInfo, openCraft, observation);
+          module.setupCardBlocks(
+            api,
+            bodyInfo,
+            openCraft,
+            observation,
+            approachCraft
+          );
           cardBlocks = 'ready';
         })
         .catch((error: unknown) => {
@@ -585,6 +618,9 @@ function wireChrome(): {
           earthHelioAU: (date) =>
             orbitalMechanics.heliocentricAU('earth', date),
           openCraft,
+          craftPresence: () =>
+            craftPresence?.() ?? Promise.reject(new Error('presence')),
+          isExplo: () => orbitalMechanics.scaleMorph >= 1,
           coordinator: overlayCoordinator,
           scene: sceneSystem.scene,
           camera: cameraSystem,
@@ -631,6 +667,37 @@ function wireChrome(): {
       placeInstrument
     );
     cameraSystem.registerTargets(navigableAnchors.targets);
+    // Un engin à modèle reçoit ce modèle en enfant de son ancre quand la caméra s'en approche (morceau chargé à la
+    // demande, jamais au démarrage ; `ui/craftPresence`). Le point du repère se retire quand le modèle le remplace.
+    let presenceLoading: Promise<CraftPresence> | null = null;
+    craftPresence = () =>
+      (presenceLoading ??= import('./ui/craftPresence')
+        .then(async (module) => {
+          const presence = await module.setupCraftPresence({
+            camera: cameraSystem.camera,
+            targetName: () => cameraSystem.targetName,
+            setTarget: (name) => cameraSystem.setTarget(name),
+            leave: () => planetNav.selectBody('overview'),
+            setMarkerSuppressed: (key) =>
+              spacecraftOverlay.setSuppressedMarker(key),
+            bodies: () => sceneSystem.bodyEntries(),
+            onFrame: (callback) => animationSystem.onFrame(callback),
+            viewportHeight: () => window.innerHeight,
+            isExplo: () => orbitalMechanics.scaleMorph >= 1,
+            resync: () => cameraSystem.resyncTarget(),
+          });
+          module.registerProbeSubjects(
+            presence,
+            navigableAnchors,
+            SPACECRAFT_MISSIONS
+          );
+          return presence;
+        })
+        .catch((error: unknown) => {
+          presenceLoading = null;
+          throw error;
+        }));
+    let presenceSeen: string | null = null;
     // Une sonde n'existe pas à toute date. La palette grise ce qui n'a pas de position à la
     // date courante plutôt que d'emmener la caméra sur la dernière position connue.
     const instrumentNames = [...NAVIGABLE_TARGETS.keys()];
@@ -811,6 +878,18 @@ function wireChrome(): {
       // AVANT les couches 2D et la caméra : les ancres et les marqueurs doivent décrire la
       // même position à la même frame.
       navigableAnchors.update(orbitalMechanics.simulationDate, morph);
+      const targeted = cameraSystem.targetName;
+      // La caméra rejoint l'ancre qui vient d'être posée AVANT que les étiquettes et les marqueurs ne la projettent :
+      // elles lisent la caméra de cette image, et un engin à 14 km/s avance de 230 m par image (le nom de la sonde
+      // clignotait d'un pixel à l'autre, mesuré). Même geste que celui de la présence (`CameraSystem.resyncTarget`).
+      if (targeted && NAVIGABLE_TARGETS.has(targeted))
+        cameraSystem.resyncTarget();
+      if (targeted !== presenceSeen) {
+        presenceSeen = targeted;
+        approachGuard.invalidate();
+        if (targeted && NAVIGABLE_TARGETS.get(targeted)?.kind === 'spacecraft')
+          void craftPresence?.().catch(() => undefined);
+      }
       refreshOcclusion();
       exploHud.update(cameraSystem.camera, cameraSystem, sceneSystem);
       // L'objet sélectionné est toujours peint et nommé, même quand le tableau le masque
