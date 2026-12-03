@@ -115,17 +115,7 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
       'DAMIT, modèles convexes 6692 (pôle 321°, 77°) et 6693 (152°, 51°), qualité 1, taille non étalonnée',
   },
   // Wild 2 est sorti d'ici le 2026-12-03 : l'hôte du SBN sert de nouveau ses jeux (200, témoin 404).
-  // Hartley 2 est LU et fermé (16 022 sommets, 32 040 plaques ; `--planetocentric` du décimateur),
-  // mais son rayon équivalent-volume, 0,578 km, s'écarte de 27,7 % du rayon du catalogue (0,8 km,
-  // diamètre SBDB de Lamy et al. 2004), au-delà des 25 % que `shapeModels.test.ts` admet : l'importer
-  // exige de re-sourcer le fait `radiusKm`, donc une donnée de référence (GO du propriétaire).
-  {
-    body: 'hartley-2',
-    radiusKm: 0.8,
-    reason: 'published-not-imported',
-    source:
-      'dif-c-hriv_mri-5-hartley2-shape-v1.0 (hartley2_2012_plan.tab, lu le 2026-12-03 ; rayon du catalogue a re-sourcer)',
-  },
+  // Hartley 2 est sorti d'ici le 2026-12-03 : son rayon équivalent-volume (0,58 ± 0,018 km, PDS) concorde avec le modèle.
   { body: 'annefrank', radiusKm: 2.4, reason: 'not-found-in-registries' },
   { body: 'masursky', radiusKm: 5.372, reason: 'not-found-in-registries' },
   { body: 'dinkinesh', radiusKm: 0.3595, reason: 'not-found-in-registries' },
@@ -179,8 +169,14 @@ export const SHAPE_COLLECTIONS_SEARCHED: readonly string[] = [
   // 2026-10-07 : l'index des comètes par type de données, qui nomme le jeu de Borrelly.
   'pds-smallbodies.astro.umd.edu/data_sb/comet_type.shtml (§ Shape Models)',
   // 2026-12-03 : l'hôte `pdssbn.astro.umd.edu/holdings/` répond de nouveau (200, témoin 404) ;
-  // Wild 2 (Stardust) est importé, Hartley 2 (EPOXI) lu et fermé, Borrelly (DS1) en cartes seules.
+  // Wild 2 (Stardust) et Hartley 2 (EPOXI) sont importés, Borrelly (DS1) en cartes seules.
   'pdssbn.astro.umd.edu/holdings/ : jeux de formes de Wild 2, Hartley 2 et Borrelly',
+  // 2026-12-03 (GAL-OBJECT-COVERAGE-001) : l'index entier de `pdssbn.astro.umd.edu/holdings/` relu, noms de jeux
+  // contenant shape/dem/dtm/derived : Tempel 1, Hartley 2, Wild 2, Borrelly (cartes), DART, Arrokoth (Porter 2024,
+  // déjà importé), Lutetia, Šteins, 67P ; aucun autre. Les produits `dtm/`, `albedo/` et `mosaic/` de
+  // `pds4-nh_derived:plutosystem_geophysics` ne nomment que Pluton et Charon ; l'archive SPICE de Lucy chez NAIF
+  // (`spice_kernels/dsk/`) ne porte que Donaldjohanson, aucun fichier pour Dinkinesh.
+  'pdssbn.astro.umd.edu/holdings/ (index entier), NH plutosystem_geophysics (dtm, albedo, mosaic), NAIF Lucy dsk/',
 ];
 
 /** Ce qu'on dit d'un manque, en une ligne, pour l'inventaire. */

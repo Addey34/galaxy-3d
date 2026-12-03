@@ -444,6 +444,35 @@ test('Hubble, Aqua, Terra : la fiche ouvre leur inspection et propose « Approch
     timeout: 90_000,
   });
   expect(glb.some((u) => u.includes('hubble-a'))).toBe(true);
+  // Passage DIRECT d'un satellite à modèle à un autre : le modèle de Hubble ne reste jamais sur Aqua, ni avant
+  // ni pendant le chargement du second, et chacun charge SON fichier.
+  const modelTarget = (): Promise<string | null> =>
+    page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            __craftPresence?: {
+              snapshot: () => { modelTarget: string } | null;
+            };
+          }
+        ).__craftPresence?.snapshot()?.modelTarget ?? null
+    );
+  expect(await modelTarget()).toBe('hubble');
+  await openSatellite(page, 'AQUA');
+  await clickWhenInteractive(page, page.locator('#satellite-card-approach'));
+  await expect.poll(modelTarget, { timeout: 90_000 }).toBe('aqua');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  expect(glb.some((u) => u.includes('aqua-b'))).toBe(true);
+  await openSatellite(page, 'TERRA');
+  await clickWhenInteractive(page, page.locator('#satellite-card-approach'));
+  await expect.poll(modelTarget, { timeout: 90_000 }).toBe('terra');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  expect(glb.some((u) => u.includes('terra'))).toBe(true);
+
   await openSatellite(page, 'ATLAS CENTAUR 2');
   await clickWhenInteractive(page, page.locator('#satellite-card-follow'));
   await expect(page.locator('#satellite-overlay')).toHaveAttribute(

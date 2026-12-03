@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "farnham-thomas-2013-hartley2",
+  "role": "fact-source",
+  "publisher": "Farnham and Thomas, NASA Planetary Data System, Small Bodies Node",
+  "title": "Plate Shape Model of Comet 103P/Hartley 2 V1.0 (DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0)",
+  "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0",
+  "kind": "database",
+  "published": "2013",
+  "accessed": "2026-12-03"
+}

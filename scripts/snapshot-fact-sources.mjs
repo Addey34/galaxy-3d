@@ -1095,6 +1095,13 @@ async function sbdb() {
  * la transcription du chiffre reste humaine, mais le texte qu'elle transcrit est vérifié.
  */
 const ARTICLES = {
+  // LE RAYON DE HARTLEY 2 (2026-12-03) : la fiche du jeu de données PDS du modèle à plaques (Farnham et Thomas,
+  // 2013, d'après Thomas et al. 2013, Icarus 222) donne le rayon de la sphère de même volume, que le catalogue
+  // lit désormais à la place du diamètre SBDB (Lamy et al. 2004, 1,6 km).
+  'farnham-thomas-2013-hartley2': {
+    url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0',
+    quotes: ['Radius of eq. volume sphere: 0.58 +/- 0.018 km'],
+  },
   'sicardy-2011-eris': {
     url: 'https://www.nature.com/articles/nature10550',
     quotes: [
@@ -1346,7 +1353,9 @@ async function articleText({ url, arxiv, arxivPdf }) {
   if (html.includes('<title>Client Challenge</title>'))
     throw new Error(`page de défi au lieu de l'article : ${url}`);
   return {
-    text: decode(html.replace(/<[^>]*>/g, ' ')),
+    // Une balise commence par une lettre, `/` ou `!` : un `<` suivi d'autre chose est du TEXTE (« obtained at <1600 km »
+    // sur la fiche PDS de Hartley 2 effaçait tout ce qui suivait jusqu'au `>` suivant, tableau compris).
+    text: decode(html.replace(/<\/?[A-Za-z!][^>]*>/g, ' ')),
     retrieved: stampOf(path),
   };
 }

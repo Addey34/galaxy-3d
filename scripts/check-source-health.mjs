@@ -231,6 +231,19 @@ const MARKERS = [
     what: 'registre de contexte du PDS',
   },
   {
+    prefix: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp',
+    /**
+     * La page de description d'un jeu PDS3 (GAL-OBJECT-COVERAGE-001, Hartley 2 : rayon du volume
+     * équivalent). Lue le 2026-12-03 sur la réponse RÉELLE (17 345 o, HTTP 200) : l'identifiant du
+     * jeu, tel que l'adresse le demande, y figure deux fois ; une page d'un jeu inconnu ne le porte
+     * pas (témoin `dsid=NO-SUCH-DATASET-ZZZ` : 0 occurrence). Le marqueur se DÉRIVE de l'adresse
+     * (le paramètre `dsid`, décodé), pour qu'un second jeu cité plus tard soit couvert sans
+     * que personne y pense.
+     */
+    marker: (url) => new URL(url).searchParams.get('dsid') ?? 'dsid',
+    what: 'page de description d’un jeu PDS3',
+  },
+  {
     prefix: GALAXY_DATA_ORIGIN,
     /**
      * LE SERVICE DE DONNÉES DE GALAXY (lot 46, 2026-10-12), notre propre serveur. Le marqueur est

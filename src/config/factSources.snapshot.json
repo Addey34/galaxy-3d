@@ -33,7 +33,8 @@
       "2026-10-22"
     ],
     "articles": [
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-03"
     ],
     "nssdcaDefinitions": [
       "2026-10-22"
@@ -5027,6 +5028,13 @@
     }
   },
   "articles": {
+    "farnham-thomas-2013-hartley2": {
+      "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0",
+      "retrieved": "2026-12-03",
+      "verifiedQuotes": [
+        "Radius of eq. volume sphere: 0.58 +/- 0.018 km"
+      ]
+    },
     "sicardy-2011-eris": {
       "url": "https://www.nature.com/articles/nature10550",
       "retrieved": "2026-10-22",

@@ -196,6 +196,63 @@ for (const csp of [true, false]) {
       expect(violations).toEqual([]);
     });
 
+  // GAL-OBJECT-COVERAGE-001 : Hubble, Terra et Aqua, par la couche des satellites. Leurs fichiers sont des GLB à
+  // textures embarquées comme celui de l'ISS : l'inspection puis la présence dans la scène, sous la CSP, sans
+  // violation, avec le BON modèle (jamais celui d'un autre satellite).
+  for (const [id, search, model, title] of [
+    ['hubble', 'HST', 'hubble-a', 'Hubble Space Telescope'],
+    ['terra', 'TERRA', 'terra', 'Terra satellite'],
+    ['aqua', 'AQUA', 'aqua-b', 'Aqua satellite'],
+  ] as const)
+    test(`${id} : inspection puis approche depuis la couche des satellites ${label}`, async ({
+      page,
+    }) => {
+      test.setTimeout(300_000);
+      const violations = await boot(page, {
+        csp,
+        url: `/?mode=explo&body=earth&date=${SATELLITES_DATE}&debug-perf`,
+      });
+      await page.locator('#settings-trigger').dispatchEvent('click');
+      await openSettingsTab(page, 'scene');
+      await page.locator('#satellites-toggle').check();
+      const button = page.locator(`#satellites-craft-${id}`);
+      await expect(button).toBeVisible({ timeout: 60_000 });
+      await button.click();
+      await expect(page.locator('#craft-view')).toHaveAttribute(
+        'data-craft-model',
+        model
+      );
+      await expect(page.locator('#craft-view')).toHaveAttribute(
+        'data-craft-state',
+        'ready',
+        { timeout: 120_000 }
+      );
+      await expect(page.locator('#craft-title')).toContainText(title);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#craft-view')).toHaveCount(0);
+      // Puis la présence dans la scène, par la fiche de l'objet (la recherche vit dans les réglages, que
+      // l'inspection a refermés).
+      await page.locator('#settings-trigger').dispatchEvent('click');
+      await openSettingsTab(page, 'scene');
+      await page.locator('#satellite-search').fill(search);
+      await page.locator('#satellite-search').press('Enter');
+      await page.locator('#satellite-card-approach').click({ timeout: 60_000 });
+      await expect(page.locator('#craft-presence-chip')).toHaveAttribute(
+        'data-state',
+        'shown',
+        { timeout: 120_000 }
+      );
+      const snapshot = await page.evaluate(() =>
+        (
+          window as unknown as {
+            __craftPresence: { snapshot: () => { loaded: boolean } };
+          }
+        ).__craftPresence.snapshot()
+      );
+      expect(snapshot.loaded).toBe(true);
+      expect(violations).toEqual([]);
+    });
+
   test(`l’ISS, depuis la couche des satellites, s’affiche ${label}`, async ({
     page,
   }) => {
