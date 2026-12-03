@@ -483,6 +483,8 @@ export class PlanetarySurfaceEngine {
 
   /** Jeu de hauteurs attaché, s'il y en a un pour ce corps. */
   private _heights: AttachedHeights | null = null;
+  /** Clé de cet exemplaire dans `window.__surfaceRetained` : la coque de nuages a son propre moteur. */
+  private readonly _probeKey = `engine-${engineSequence++}`;
   private readonly _heightTiles = new Map<string, HeightTile>();
   private readonly _heightPending = new Map<string, Promise<HeightTile>>();
   /** Les tuiles de hauteurs en échec : l'instant et le compte, pour un retard qui double (`core/tileRetry`). */
@@ -1556,13 +1558,26 @@ export class PlanetarySurfaceEngine {
     };
   }
 
+  /** Octets GPU ESTIMÉS d'une image de carreau avec ses mipmaps (RGBA, +1/3). */
+  private get _tileBytes(): number {
+    const size = this._tileset?.matrix.tileSizePx ?? 256;
+    return size * size * 4 * (4 / 3);
+  }
+
   /** Nombre de carreaux masqués gardés : le budget de carreaux du palier, borné. */
   private get _retainedLimit(): number {
-    const size = this._tileset?.matrix.tileSizePx ?? 256;
-    // Octets GPU d'une image de carreau avec ses mipmaps (RGBA, +1/3).
-    const bytes = size * size * 4 * (4 / 3);
-    const byBytes = Math.floor(RETAIN_BYTES / bytes);
+    const byBytes = Math.floor(RETAIN_BYTES / this._tileBytes);
     return Math.max(12, Math.min(byBytes, 4 * this._budget.maxTiles));
+  }
+
+  /** Les carreaux retenus et leur estimation en octets, pour la mesure (`?debug-surface` seulement). */
+  private _publishRetained(): void {
+    debugRetained(
+      this._probeKey,
+      this._tileset?.id ?? null,
+      this._retained.size,
+      this._retained.size * this._tileBytes
+    );
   }
 
   private _retain(
@@ -1612,6 +1627,7 @@ export class PlanetarySurfaceEngine {
     kept.tile.mesh.visible = true;
     this._tiles.set(key, kept.tile);
     if (kept.relief) this._relief.set(key, kept.relief);
+    this._publishRetained();
     return true;
   }
 
@@ -1634,6 +1650,7 @@ export class PlanetarySurfaceEngine {
       kept.tile.dispose();
       this._retained.delete(key);
     }
+    this._publishRetained();
   }
 
   /**
@@ -1714,6 +1731,7 @@ export class PlanetarySurfaceEngine {
     this._tiles.clear();
     for (const kept of this._retained.values()) kept.tile.dispose();
     this._retained.clear();
+    this._publishRetained();
     this._fadingTiles = 0;
     this._leavesUnderAncestor = 0;
     this._held.clear();
@@ -1972,6 +1990,23 @@ export class PlanetarySurfaceEngine {
       pending = this._fetchHeights(url, signal).then((bytes) =>
         decodeHeightTile(bytes, index)
       );
+      // Un échec est celui de la REQUÊTE, compté ici UNE fois, quel que soit le nombre de
+      // consommateurs qui attendent la même promesse (sinon trois attentes triplaient le
+      // décompte : le retard de 8 s passait à 32 s dès le premier échec).
+      pending.catch((error: unknown) => {
+        if (
+          (error as Error)?.name === 'AbortError' ||
+          this._heightAbort !== token
+        )
+          return;
+        this._heightFailed.set(key, {
+          at: performance.now(),
+          failures: (this._heightFailed.get(key)?.failures ?? 0) + 1,
+        });
+        Logger.warn(
+          `[Surface] hauteurs non chargées : ${(error as Error)?.message}`
+        );
+      });
       this._heightPending.set(key, pending);
     }
     const mine = pending;
@@ -1979,6 +2014,8 @@ export class PlanetarySurfaceEngine {
       const tile = await mine;
       if (this._heightAbort !== token) return null;
       this._heightFailed.delete(key);
+      const already = this._heightTiles.get(key);
+      if (already) return already;
       // Cache BORNÉ : une descente n'emploie qu'une poignée de tuiles, mais une session qui
       // approche le même corps vingt fois de suite finirait par garder le socle entier en
       // mémoire (512 tuiles de 132 Ko sur la Lune). La plus anciennement posée s'en va.
@@ -1988,19 +2025,8 @@ export class PlanetarySurfaceEngine {
       }
       this._heightTiles.set(key, tile);
       return tile;
-    } catch (error) {
-      if (
-        (error as Error)?.name !== 'AbortError' &&
-        this._heightAbort === token
-      ) {
-        this._heightFailed.set(key, {
-          at: performance.now(),
-          failures: (this._heightFailed.get(key)?.failures ?? 0) + 1,
-        });
-        Logger.warn(
-          `[Surface] hauteurs non chargées : ${(error as Error)?.message}`
-        );
-      }
+    } catch {
+      // L'échec (ou l'annulation) est déjà traité, une fois, à la création de la promesse.
       return null;
     } finally {
       // Seulement SA propre entrée : celle d'un relief plus récent, de même clé, reste.
@@ -2368,6 +2394,40 @@ function debugTileLog(
     key,
     ...extra,
   });
+}
+/** Compteur d'exemplaires du moteur (un par corps peint, plus un par coque de nuages). */
+let engineSequence = 0;
+
+/**
+ * Les carreaux retenus à l'instant, UN enregistrement par exemplaire du moteur, pour la mesure
+ * (`?debug-surface` seulement) : `window.__surfaceRetained[clé]`. `estimatedBytes` est une ESTIMATION du
+ * cache (nombre × octets d'une image RGBA avec mipmaps), pas une mesure du pilote : celle-ci vient du
+ * registre de `?debug-perf` (`core/gpuLedger.ts`).
+ */
+function debugRetained(
+  key: string,
+  tileset: string | null,
+  count: number,
+  estimatedBytes: number
+): void {
+  if (!DEBUG_SURFACE_COVERAGE) return;
+  const w = window as unknown as {
+    __surfaceRetained?: Record<
+      string,
+      {
+        t: number;
+        tileset: string | null;
+        count: number;
+        estimatedBytes: number;
+      }
+    >;
+  };
+  (w.__surfaceRetained ??= {})[key] = {
+    t: Math.round(performance.now()),
+    tileset,
+    count,
+    estimatedBytes: Math.round(estimatedBytes),
+  };
 }
 /** Mémoire d'images que les carreaux masqués ont le droit de garder (hors relief). */
 const RETAIN_BYTES = 64 * 1024 * 1024;

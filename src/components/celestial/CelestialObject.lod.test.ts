@@ -236,4 +236,56 @@ describe('la texture de base ne recule pas sans raison', () => {
     await drain(back);
     expect(surfaceMap(object)).toBe(fine);
   });
+
+  it('une descente partiellement posée puis un retour proche du seuil est rattrapée sur TOUTES les couches', async () => {
+    const object = makeBody();
+    await settle();
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    const drain = async (promise: Promise<void>) => {
+      for (let i = 0; i < 16; i += 1) {
+        for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+        await settle();
+      }
+      await promise;
+    };
+    await drain(startTick(object, 1.5));
+
+    // Juste au-delà de la marge d'hystérésis (2,5 × 1,25 rayons) : la descente est franche, mais
+    // le retour voulu (2,4 rayons, palier fin) reste à moins du seuil de distance (2) de celle-ci.
+    const far = 3.2;
+    const near = 2.4;
+    expect(width(system.resolveSurfaceQuality(EARTH, far)!)).toBeLessThan(
+      width(system.resolveSurfaceQuality(EARTH, near)!)
+    );
+    const slow = startTick(object, far);
+    await settle();
+    // La première couche arrive et est posée (la caméra veut encore le palier bas)…
+    const first = requests.splice(0);
+    expect(first.length).toBeGreaterThan(0);
+    for (const r of first) r.resolve(new THREE.Texture());
+    await settle();
+    // …la caméra revient, puis les couches suivantes du même tick arrivent : celles-là sont jetées.
+    void startTick(object, near);
+    await drain(slow);
+
+    const applied = (
+      object as unknown as { _appliedQuality: Map<string, string> }
+    )._appliedQuality;
+    const stale = (): string[] =>
+      [...applied.entries()]
+        .filter(
+          ([key, quality]) =>
+            quality !== system.resolveLayerQuality(EARTH, key, near)
+        )
+        .map(([key]) => key);
+    expect(
+      stale().length,
+      'la descente a bien été posée en partie : défaut reproduit'
+    ).toBeGreaterThan(0);
+
+    // Le tick suivant, caméra revenue au palier fin, doit remettre toutes les couches au palier voulu.
+    await drain(startTick(object, near));
+    expect(stale(), 'couches restées à un palier plus grossier').toEqual([]);
+  });
 });

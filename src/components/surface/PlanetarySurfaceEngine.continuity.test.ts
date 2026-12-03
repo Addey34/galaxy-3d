@@ -312,4 +312,44 @@ describe('les hauteurs en échec sont redemandées', () => {
     );
     engine.dispose();
   });
+
+  it('une requête échouée compte pour UN échec, quel que soit le nombre de consommateurs', async () => {
+    installClock();
+    const fetchHeights = vi.fn<HeightFetcher>(async () => {
+      throw new Error('429');
+    });
+    const engine = new PlanetarySurfaceEngine({
+      fallbackLevels: 0,
+      budget: { maxTiles: 25, maxConcurrentLoads: 25 },
+      fetchTile: vi.fn<TileFetcher>(async () => bitmap()),
+      fetchHeights,
+    });
+    engine.attach(makeHost(), TILESET, RADIUS_KM, HEIGHTS);
+    const index = { level: 4, row: 3, column: 5 };
+    const heightTile = (
+      engine as unknown as {
+        _heightTile: (i: typeof index) => Promise<unknown>;
+      }
+    )._heightTile.bind(engine);
+
+    // Cinq consommateurs attendent la MÊME promesse : une seule requête, un seul échec.
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () => heightTile(index))
+    );
+    expect(results).toEqual([null, null, null, null, null]);
+    expect(fetchHeights).toHaveBeenCalledTimes(1);
+
+    // Après le premier retard (8 s) la tuile est redemandée. Avec cinq échecs comptés, le retard aurait
+    // été plafonné à 60 s et cette redemande n'aurait pas eu lieu.
+    clockOffsetMs += 1000;
+    await heightTile(index);
+    expect(fetchHeights, 'retenue pendant le délai').toHaveBeenCalledTimes(1);
+    clockOffsetMs += 8000;
+    await heightTile(index);
+    expect(
+      fetchHeights,
+      'redemandée après un seul retard'
+    ).toHaveBeenCalledTimes(2);
+    engine.dispose();
+  });
 });

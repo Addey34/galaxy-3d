@@ -200,7 +200,7 @@ export default class CelestialObject {
   private _wantedTextureDistance = Number.POSITIVE_INFINITY;
   /** Dernier échec du LOD : le palier demandé, son instant, et le nombre d'échecs consécutifs. */
   private _lodFailure: {
-    quality: string;
+    quality: string | null;
     at: number;
     failures: number;
   } | null = null;
@@ -393,6 +393,24 @@ export default class CelestialObject {
   /** Largeur (px) d'un palier ; 0 si inconnu. */
   private _widthOf(quality: string | null | undefined): number {
     return (quality ? TEXTURE_QUALITY_PIXELS[quality] : 0) ?? 0;
+  }
+
+  /**
+   * Chaque couche dont on connaît le palier posé l'est-elle au palier que servirait la caméra ? Une
+   * couche sans palier connu ne compte pas (elle n'a pas été posée par le LOD) : seul l'écart
+   * observable d'une transition partielle fait refaire un passage.
+   */
+  private _layersAtWantedTier(textureDistance: number): boolean {
+    for (const [textureKey, applied] of this._appliedQuality) {
+      if (textureKey === 'clouds' && this._realCloudsActive) continue;
+      const wanted = this.textureSystem.resolveLayerQuality(
+        this.name,
+        textureKey,
+        textureDistance
+      );
+      if (wanted && wanted !== applied) return false;
+    }
+    return true;
   }
 
   /** Jette une texture arrivée qu'on ne pose pas : sauf si c'est celle qui est posée. */
@@ -1851,10 +1869,15 @@ export default class CelestialObject {
       this.name,
       textureDistance
     );
-    // Garde-fou distance : sous le seuil ET même palier → rien à faire.
+    // Garde-fou distance : sous le seuil ET même palier ET toutes les couches posées à ce palier → rien
+    // à faire. La dernière condition compte : une transition multicouche partielle (une couche posée
+    // au palier bas, les suivantes jetées par un retour de caméra) laisse `_lastLODQuality` au palier
+    // fin alors qu'une couche est restée plus grossière ; sans elle, un retour à moins du seuil de
+    // distance du recul la laissait ainsi.
     if (
       nextQuality === this._lastLODQuality &&
-      Math.abs(textureDistance - this.lastLODNormalizedDistance) < threshold
+      Math.abs(textureDistance - this.lastLODNormalizedDistance) < threshold &&
+      this._layersAtWantedTier(textureDistance)
     ) {
       return;
     }
@@ -1882,7 +1905,7 @@ export default class CelestialObject {
     const failure = this._lodFailure;
     if (
       failure &&
-      failure.quality === nextQuality &&
+      failure.quality === (nextQuality ?? null) &&
       isTileRetryPending(failure.at, failure.failures, performance.now())
     )
       return;
@@ -1937,7 +1960,7 @@ export default class CelestialObject {
     } finally {
       if (failed) {
         this._lodFailure = {
-          quality: nextQuality ?? '',
+          quality: nextQuality ?? null,
           at: performance.now(),
           failures:
             this._lodFailure?.quality === nextQuality

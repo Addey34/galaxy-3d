@@ -1,0 +1,188 @@
+/* global console, process, document, localStorage, setTimeout */
+/**
+ * LA COURSE DE LA TEXTURE DE BASE, DANS LE RENDU RÉEL (GAL-SURFACE-CONTINUITY-002).
+ *
+ * Un scénario réseau CONTRÔLÉ, pas la reproduction du défaut vu par l'utilisateur : le chargement INITIAL
+ * (palier 1k de la couche de surface, lancé à la création) est retardé de `--delay` ms par Playwright,
+ * la caméra descend tout de suite au sol, le LOD pose le palier fin, puis le 1k en retard arrive. Sur
+ * un réseau sain l'ordre est l'inverse et rien ne se voit ; ce banc force l'ordre qui fait reculer.
+ *
+ * Les carreaux d'imagerie streamée sont REFUSÉS (hôtes WMTS) : sans eux la texture de base est ce qui se
+ * voit au sol, et la netteté de l'image la mesure. Relevé : netteté (variance du laplacien) de la région
+ * centrale AVANT l'arrivée du 1k (palier fin posé) puis plusieurs fois APRÈS, et l'horloge des requêtes
+ * de la couche de surface.
+ *
+ * A/B sur le MÊME script, deux builds (`vite preview` sur `main` puis sur la branche) :
+ *   node scripts/measure-base-texture-race.mjs --origin http://localhost:5282 --json base.json
+ *   node scripts/measure-base-texture-race.mjs --origin http://localhost:5281 --json branch.json
+ *
+ * VRAI GPU (`--use-angle=d3d11`), fenêtre 1280 x 800, visites coupées, date fixe. PAS un chiffre de
+ * téléphone.
+ */
+import { mkdirSync, writeFileSync } from 'fs';
+import { dirname, resolve } from 'path';
+import { chromium } from 'playwright';
+import sharp from 'sharp';
+
+const args = process.argv.slice(2);
+const flag = (name, fallback) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : fallback;
+};
+const ORIGIN = flag('--origin', 'http://localhost:5273').replace(/\/$/, '');
+const DELAY_MS = Number(flag('--delay', '25000'));
+const REPEAT = Number(flag('--repeat', '1'));
+const SOFTWARE = args.includes('--software');
+const JSON_OUT = flag('--json', null);
+const DATE = '2024-07-01T12:00:00Z';
+const BODY = flag('--body', 'earth');
+const RADIUS_KM = { earth: 6371, pluto: 1188.3, vesta: 262.7 }[BODY] ?? 6371;
+const SURFACE_RE = new RegExp(`${BODY}_surface_([0-9]+k)[.]jpg`);
+const TARGET_RADII = 1.6;
+
+async function sharpness(png) {
+  const { data, info } = await sharp(png)
+    .resize(320, 200, { fit: 'fill' })
+    .grayscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const w = info.width;
+  let sum = 0;
+  let sum2 = 0;
+  let n = 0;
+  for (let y = 1; y < info.height - 1; y += 1)
+    for (let x = 1; x < w - 1; x += 1) {
+      const i = y * w + x;
+      const lap =
+        4 * data[i] - data[i - 1] - data[i + 1] - data[i - w] - data[i + w];
+      sum += lap;
+      sum2 += lap * lap;
+      n += 1;
+    }
+  return sum2 / n - (sum / n) ** 2;
+}
+
+const browser = await chromium.launch({
+  args: SOFTWARE
+    ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    : ['--use-angle=d3d11', '--ignore-gpu-blocklist'],
+});
+
+async function oneRun() {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
+    localStorage.setItem('ssv-locale', 'en');
+  });
+  const page = await context.newPage();
+  const t0 = Date.now();
+  const clock = [];
+  const mark = (what) => clock.push({ ms: Date.now() - t0, what });
+
+  // Le chargement initial de la surface (1k) est retardé ; tout le reste passe.
+  await page.route(new RegExp(`${BODY}_surface_1k[.]jpg`), async (route) => {
+    mark('1k demandé (retenu)');
+    await new Promise((r) => setTimeout(r, DELAY_MS));
+    await route.continue().catch(() => undefined);
+    mark('1k rendu au navigateur');
+  });
+  // Les carreaux d'imagerie streamée sont refusés : la base est ce qu'on voit.
+  await page.route(/WMTS|gibs|eox|trek|\/height-tiles\//i, (route) =>
+    route.abort()
+  );
+  page.on('response', (r) => {
+    const m = SURFACE_RE.exec(r.url());
+    if (m) mark(`réponse ${m[1]}`);
+  });
+
+  await page.goto(
+    `${ORIGIN}/?debug-surface&mode=explo&body=${BODY}&date=${DATE}`,
+    { timeout: 180_000 }
+  );
+  await page.locator('#loader').waitFor({ state: 'hidden', timeout: 180_000 });
+  mark('chargeur masqué');
+  await page.waitForFunction(
+    () => document.querySelector('#surface-probe') !== null,
+    null,
+    { timeout: 60_000 }
+  );
+
+  const box = await page.locator('canvas').first().boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const clip = {
+    x: box.x + box.width * 0.3,
+    y: box.y + box.height * 0.3,
+    width: box.width * 0.4,
+    height: box.height * 0.4,
+  };
+  const altitudeKm = () =>
+    page.evaluate(() => {
+      const t = (document.getElementById('surface-probe')?.innerText ?? '')
+        .split(/\s+/)
+        .join(' ');
+      const km = /altitude ([-0-9.]+) km/.exec(t)?.[1];
+      return km === undefined ? null : Number(km);
+    });
+  const target = (TARGET_RADII - 1) * RADIUS_KM;
+  for (let i = 0; i < 120; i += 1) {
+    const alt = await altitudeKm();
+    if (alt === null) {
+      await page.waitForTimeout(150);
+      continue;
+    }
+    const ratio = (alt + RADIUS_KM) / (target + RADIUS_KM);
+    if (Math.abs(ratio - 1) < 0.04) break;
+    const amount = Math.min(
+      2500,
+      Math.max(60, Math.abs(Math.log(ratio)) * 1400)
+    );
+    await page.mouse.wheel(0, (ratio > 1 ? -1 : 1) * amount);
+    await page.waitForTimeout(120);
+  }
+  mark('caméra au sol');
+
+  // Attendre le palier fin posé par le LOD (sa réponse), puis un peu : il est appliqué au tick suivant.
+  const fineSeen = () => clock.some((c) => /réponse (4|8)k/.test(c.what));
+  for (let i = 0; i < 80 && !fineSeen(); i += 1) await page.waitForTimeout(250);
+  await page.waitForTimeout(2500);
+  const beforeLate = await sharpness(await page.screenshot({ clip }));
+  mark(`netteté avant le 1k : ${Math.round(beforeLate)}`);
+
+  // Le 1k en retard arrive.
+  for (
+    let i = 0;
+    i < 400 && !clock.some((c) => c.what === '1k rendu au navigateur');
+    i += 1
+  )
+    await page.waitForTimeout(250);
+  const after = [];
+  for (let i = 0; i < 4; i += 1) {
+    await page.waitForTimeout(1500);
+    after.push(await sharpness(await page.screenshot({ clip })));
+  }
+  mark(`netteté après le 1k : ${after.map(Math.round).join(', ')}`);
+  await context.close();
+  const sizes = clock
+    .filter((c) => /^réponse/.test(c.what))
+    .map((c) => c.what.replace('réponse ', ''));
+  return {
+    sharpnessBefore: Math.round(beforeLate),
+    sharpnessAfter: after.map(Math.round),
+    minRatioAfter: Number((Math.min(...after) / beforeLate).toFixed(3)),
+    surfaceResponses: sizes,
+    clock,
+  };
+}
+
+const runs = [];
+for (let r = 0; r < REPEAT; r += 1) runs.push(await oneRun());
+await browser.close();
+const result = { origin: ORIGIN, body: BODY, delayMs: DELAY_MS, runs };
+console.log(JSON.stringify(result, null, 2));
+if (JSON_OUT) {
+  mkdirSync(dirname(resolve(JSON_OUT)), { recursive: true });
+  writeFileSync(resolve(JSON_OUT), JSON.stringify(result, null, 2));
+}
