@@ -31,7 +31,7 @@
     "e2e/constellationNames.spec.ts": 29,
     "e2e/context-recovery.spec.ts": 12,
     "e2e/craftInspector.spec.ts": 132,
-    "e2e/craftPresence.spec.ts": 150,
+    "e2e/craftPresence.spec.ts": 427,
     "e2e/deepSkyCard.spec.ts": 155,
     "e2e/deepSkyLayer.spec.ts": 29,
     "e2e/discovery.spec.ts": 244,
