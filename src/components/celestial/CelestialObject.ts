@@ -78,6 +78,13 @@ import {
   type ModelQuality,
 } from '@/core/modelLod';
 import { textureLodDistance } from '@/core/textureLod';
+import {
+  acceptLoadedTier,
+  keepFinerTier,
+  TIER_DOWNGRADE_MARGIN,
+  type TextureOrigin,
+} from '@/core/lodTexturePolicy';
+import { isTileRetryPending } from '@/core/tileRetry';
 import type {
   CameraDistance,
   CelestialBodyConfig,
@@ -183,8 +190,20 @@ export default class CelestialObject {
   // Dernier palier de qualité surface effectivement chargé (ultra/high/…). Le LOD ne
   // relance un chargement que lorsque ce palier CHANGE, pas à chaque petit déplacement
   // caméra : évite le « thrash » d'oscillation entre deux résolutions autour d'un seuil.
+  // Posé SEULEMENT quand tout le palier est arrivé et posé : un échec ou une texture jetée le laisse en
+  // l'état, et le tick suivant redemande (il était posé avant le chargement : un échec ne se rejouait jamais).
   private _lastLODQuality: string | null = null;
   private _lodPending = false;
+  /** Le palier posé PAR COUCHE : ce que la scène montre, que le LOD compare à ce qu'une arrivée apporte. */
+  private readonly _appliedQuality = new Map<string, string>();
+  /** La distance de texture du dernier tick, lue même quand un chargement est en vol : ce que la caméra veut MAINTENANT. */
+  private _wantedTextureDistance = Number.POSITIVE_INFINITY;
+  /** Dernier échec du LOD : le palier demandé, son instant, et le nombre d'échecs consécutifs. */
+  private _lodFailure: {
+    quality: string | null;
+    at: number;
+    failures: number;
+  } | null = null;
   private _disposed = false;
   private readonly _lodWorldPos = new THREE.Vector3();
   private readonly _hasTextures: boolean;
@@ -371,19 +390,73 @@ export default class CelestialObject {
   // TEXTURE LOADING
   // ============================================================================
 
+  /** Largeur (px) d'un palier ; 0 si inconnu. */
+  private _widthOf(quality: string | null | undefined): number {
+    return (quality ? TEXTURE_QUALITY_PIXELS[quality] : 0) ?? 0;
+  }
+
+  /**
+   * Chaque couche dont on connaît le palier posé l'est-elle au palier que servirait la caméra ? Une
+   * couche sans palier connu ne compte pas (elle n'a pas été posée par le LOD) : seul l'écart
+   * observable d'une transition partielle fait refaire un passage.
+   */
+  private _layersAtWantedTier(textureDistance: number): boolean {
+    for (const [textureKey, applied] of this._appliedQuality) {
+      if (textureKey === 'clouds' && this._realCloudsActive) continue;
+      const wanted = this.textureSystem.resolveLayerQuality(
+        this.name,
+        textureKey,
+        textureDistance
+      );
+      if (wanted && wanted !== applied) return false;
+    }
+    return true;
+  }
+
+  /** Jette une texture arrivée qu'on ne pose pas : sauf si c'est celle qui est posée. */
+  private _discard(textureKey: string, texture: THREE.Texture): void {
+    if (this._appliedTextures.get(textureKey) !== texture)
+      this.textureSystem.releaseCachedTexture(texture);
+  }
+
+  /**
+   * Pose une texture arrivée, sauf si elle ferait RECULER la couche sans que la caméra le veuille
+   * (`core/lodTexturePolicy`). Rend vrai si elle est posée ou déjà posée, faux si elle est jetée.
+   */
   private _applyLoadedTexture(
     textureKey: string,
-    texture: THREE.Texture
-  ): void {
+    texture: THREE.Texture,
+    quality: string | null = null,
+    origin: TextureOrigin = 'lod'
+  ): boolean {
     // Une observation GIBS active remplace la carte statique : ne la réinstalle pas
     // lorsqu’un chargement LOD commencé avant l’observation se termine plus tard.
     if (textureKey === 'clouds' && this._realCloudsActive) {
       this.textureSystem.releaseCachedTexture(texture);
-      return;
+      return false;
     }
 
     const previous = this._appliedTextures.get(textureKey);
-    if (previous === texture) return;
+    if (previous === texture) return true;
+    if (
+      !acceptLoadedTier({
+        appliedPx: this._widthOf(this._appliedQuality.get(textureKey)),
+        loadedPx: this._widthOf(quality),
+        wantedPx: this._widthOf(
+          this.textureSystem.resolveLayerQuality(
+            this.name,
+            textureKey,
+            this._wantedTextureDistance
+          )
+        ),
+        origin,
+      })
+    ) {
+      this._discard(textureKey, texture);
+      return false;
+    }
+    if (quality) this._appliedQuality.set(textureKey, quality);
+    else this._appliedQuality.delete(textureKey);
     if (textureKey === 'clouds') this._staticCloudTexture = texture;
     applyTexture(this.layers, textureKey, texture);
     if (textureKey === 'clouds') this._refreshRealCloudStaticFallback();
@@ -395,6 +468,7 @@ export default class CelestialObject {
     // être libérée, ce qui évite de conserver simultanément 1K + 2K + 4K du même layer.
     if (previous && previous !== texture)
       this.textureSystem.releaseCachedTexture(previous);
+    return true;
   }
 
   /**
@@ -422,20 +496,29 @@ export default class CelestialObject {
     textures[layer] = basePath;
     resolutions[layer] = [...tiers];
     this._lastLODQuality = null;
+    // Les paliers de la nouvelle édition ne se comparent pas à ceux de l'ancienne : la carte posée
+    // n'a plus de palier connu, la première arrivée la remplace. Restitué si l'édition échoue.
+    const previousQuality = this._appliedQuality.get(layer);
+    this._appliedQuality.delete(layer);
     try {
       const distance = Number.isFinite(this.lastLODNormalizedDistance)
         ? this.lastLODNormalizedDistance
         : 100;
+      const quality = this.textureSystem.resolveLayerQuality(
+        this.name,
+        layer,
+        distance
+      );
       const texture = await this.textureSystem.getLODTexture(
         this.name,
         layer,
         distance
       );
       if (generation !== this._editionGeneration) {
-        this.textureSystem.releaseCachedTexture(texture);
+        this._discard(layer, texture);
         return false;
       }
-      this._applyLoadedTexture(layer, texture);
+      this._applyLoadedTexture(layer, texture, quality);
       this._applied.set(layer, { base: basePath, tiers: [...tiers] });
       return true;
     } catch {
@@ -447,6 +530,7 @@ export default class CelestialObject {
         textures[layer] = last?.base ?? previousBase;
         resolutions[layer] = last ? [...last.tiers] : previousTiers;
         this._lastLODQuality = null;
+        if (previousQuality) this._appliedQuality.set(layer, previousQuality);
       }
       return false;
     }
@@ -460,8 +544,16 @@ export default class CelestialObject {
           textureKey,
           100
         );
-        this._applyLoadedTexture(textureKey, texture);
-        this._recordApplied(textureKey);
+        // Origine « initial » : arrivé APRÈS le LOD, ce palier léger ne remplace pas un palier plus fin.
+        if (
+          this._applyLoadedTexture(
+            textureKey,
+            texture,
+            this.textureSystem.resolveLayerQuality(this.name, textureKey, 100),
+            'initial'
+          )
+        )
+          this._recordApplied(textureKey);
       } catch {
         Logger.warn(
           `[CelestialObject] Failed to load ${textureKey} for ${this.name}`
@@ -1759,60 +1851,126 @@ export default class CelestialObject {
     // suivant réévaluera une fois celui-ci terminé. Sans ce garde, un corps dont la texture
     // met du temps à décoder (grosse 4k, ex. le Soleil) accumulait des requêtes concurrentes
     // à chaque tick — le garde était décrit en commentaire mais jamais réellement posé.
+    // Le palier de texture suit la TAILLE du disque à l'écran, pas la seule distance : le zoom optique
+    // rétrécit le champ et grossit le disque sans bouger la caméra (`core/textureLod.ts`). Le
+    // relief, lui, reste sur la distance géométrique, plus haut. Lue AVANT le garde : ce que la caméra
+    // veut maintenant décide du sort d'une texture qui arrive pendant le vol (`_applyLoadedTexture`).
+    const textureDistance =
+      camera instanceof THREE.PerspectiveCamera
+        ? textureLodDistance(normalizedDistance, camera.fov)
+        : normalizedDistance;
+    this._wantedTextureDistance = textureDistance;
     if (this._lodPending) return;
 
     // On ne recharge que si le PALIER de qualité change réellement. Comparer la distance
     // brute (± threshold) relançait un chargement au moindre déplacement autour d'un seuil
     // de palier → oscillation entre deux résolutions (« thrash » LOD) et re-décodes inutiles.
-    // Le palier suit la TAILLE du disque à l'écran, pas la seule distance : le zoom optique
-    // rétrécit le champ et grossit le disque sans bouger la caméra (`core/textureLod.ts`). Le
-    // relief, lui, reste sur la distance géométrique, plus haut.
-    const textureDistance =
-      camera instanceof THREE.PerspectiveCamera
-        ? textureLodDistance(normalizedDistance, camera.fov)
-        : normalizedDistance;
     const nextQuality = this.textureSystem.resolveSurfaceQuality(
       this.name,
       textureDistance
     );
-    // Garde-fou distance : sous le seuil ET même palier → rien à faire.
+    // Garde-fou distance : sous le seuil ET même palier ET toutes les couches posées à ce palier → rien
+    // à faire. La dernière condition compte : une transition multicouche partielle (une couche posée
+    // au palier bas, les suivantes jetées par un retour de caméra) laisse `_lastLODQuality` au palier
+    // fin alors qu'une couche est restée plus grossière ; sans elle, un retour à moins du seuil de
+    // distance du recul la laissait ainsi.
     if (
       nextQuality === this._lastLODQuality &&
-      Math.abs(textureDistance - this.lastLODNormalizedDistance) < threshold
+      Math.abs(textureDistance - this.lastLODNormalizedDistance) < threshold &&
+      this._layersAtWantedTier(textureDistance)
     ) {
       return;
     }
+    // HYSTÉRÉSIS : le palier posé n'est quitté vers un palier plus grossier qu'une fois la descente
+    // franche (`core/lodTexturePolicy`). La montée, elle, part tout de suite.
+    const committed = this._lastLODQuality;
+    if (
+      committed &&
+      nextQuality &&
+      nextQuality !== committed &&
+      keepFinerTier({
+        currentPx: this._widthOf(committed),
+        nominalPx: this._widthOf(nextQuality),
+        atMarginPx: this._widthOf(
+          this.textureSystem.resolveSurfaceQuality(
+            this.name,
+            textureDistance / TIER_DOWNGRADE_MARGIN
+          )
+        ),
+      })
+    )
+      return;
+    // Un échec récent de CE palier se retient (le délai double, plafonné) : un service en panne ne
+    // reçoit pas une rafale par image, et un échec passager n'est jamais définitif.
+    const failure = this._lodFailure;
+    if (
+      failure &&
+      failure.quality === (nextQuality ?? null) &&
+      isTileRetryPending(failure.at, failure.failures, performance.now())
+    )
+      return;
 
     this._lodPending = true;
     this.lastLODNormalizedDistance = textureDistance;
-    this._lastLODQuality = nextQuality;
 
     const generation = this._editionGeneration;
+    // Posé seulement si TOUT le palier est arrivé et posé : un échec ou une texture jetée laisse le
+    // palier précédent comme « courant », le tick suivant redemande.
+    let complete = true;
+    let failed = false;
     try {
       for (const textureKey of Object.keys(this.config.textures ?? {})) {
         // Nuages réels actifs : le LOD ne remplace pas la couche `clouds` (l'image
         // satellite GIBS prime sur la texture statique versionnée).
         if (textureKey === 'clouds' && this._realCloudsActive) continue;
-        const texture = await this.textureSystem.getLODTexture(
+        const quality = this.textureSystem.resolveLayerQuality(
           this.name,
           textureKey,
           textureDistance
         );
-        // Une autre édition a été choisie pendant le chargement : cette carte décrit l'ancienne.
-        if (generation !== this._editionGeneration) {
-          this.textureSystem.releaseCachedTexture(texture);
+        // Déjà posée à ce palier : rien à demander.
+        if (quality && this._appliedQuality.get(textureKey) === quality)
           continue;
+        try {
+          const texture = await this.textureSystem.getLODTexture(
+            this.name,
+            textureKey,
+            textureDistance
+          );
+          // Une autre édition a été choisie pendant le chargement : cette carte décrit l'ancienne.
+          if (generation !== this._editionGeneration) {
+            this._discard(textureKey, texture);
+            complete = false;
+            continue;
+          }
+          // Même génération : la configuration lue est celle qui a été chargée.
+          this._recordApplied(textureKey);
+          // Le helper ré-vérifie l'état après l'await : une observation peut avoir
+          // remplacé les nuages pendant le chargement LOD, et la caméra peut avoir changé de palier.
+          if (!this._applyLoadedTexture(textureKey, texture, quality))
+            complete = false;
+        } catch {
+          // Une couche en échec n'arrête pas les autres : la dernière texture valide reste appliquée.
+          failed = true;
         }
-        // Même génération : la configuration lue est celle qui a été chargée.
-        this._recordApplied(textureKey);
-        // Le helper ré-vérifie l'état après l'await : une observation peut avoir
-        // remplacé les nuages pendant le chargement LOD.
-        this._applyLoadedTexture(textureKey, texture);
       }
       if (this.config.ring) await this._loadRingTexture(textureDistance);
     } catch {
-      // Dégradation silencieuse : la dernière texture valide reste appliquée.
+      failed = true;
     } finally {
+      if (failed) {
+        this._lodFailure = {
+          quality: nextQuality ?? null,
+          at: performance.now(),
+          failures:
+            this._lodFailure?.quality === nextQuality
+              ? this._lodFailure.failures + 1
+              : 1,
+        };
+      } else {
+        this._lodFailure = null;
+        if (complete) this._lastLODQuality = nextQuality;
+      }
       this._lodPending = false;
     }
   }

@@ -89,7 +89,10 @@ import {
   type SurfaceHeightSet,
 } from '@/config/surfaceHeights';
 import Logger from '@/utils/Logger';
-import { TILE_ENGINE_ENTER_RADII } from '@/core/layerDistances';
+import {
+  TILE_ENGINE_ENTER_RADII,
+  TILE_ENGINE_EXIT_RADII,
+} from '@/core/layerDistances';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
 
 import { SurfaceTile } from './SurfaceTile';
@@ -480,9 +483,17 @@ export class PlanetarySurfaceEngine {
 
   /** Jeu de hauteurs attaché, s'il y en a un pour ce corps. */
   private _heights: AttachedHeights | null = null;
+  /** Clé de cet exemplaire dans `window.__surfaceRetained` : la coque de nuages a son propre moteur. */
+  private readonly _probeKey = `engine-${engineSequence++}`;
   private readonly _heightTiles = new Map<string, HeightTile>();
   private readonly _heightPending = new Map<string, Promise<HeightTile>>();
-  private readonly _heightFailed = new Set<string>();
+  /** Les tuiles de hauteurs en échec : l'instant et le compte, pour un retard qui double (`core/tileRetry`). */
+  private readonly _heightFailed = new Map<
+    string,
+    { at: number; failures: number }
+  >();
+  /** Vrai une fois la caméra entrée : la frontière de SORTIE est alors plus lointaine (hystérésis). */
+  private _engaged = false;
   /**
    * Les tuiles de hauteurs sont PARTAGÉES par des dizaines de carreaux d'imagerie (une tuile de
    * socle couvre 256 carreaux au niveau 8). Leur annulation ne peut donc pas suivre celle d'un
@@ -915,14 +926,23 @@ export class PlanetarySurfaceEngine {
     // seulement tant que la caméra est au-dessus de son sol.
     const interiorGround =
       radii <= lowest ? (host.interiorGroundRatio?.() ?? null) : null;
+    // HYSTÉRÉSIS : une fois en service, la sortie est plus lointaine que l'entrée. Trop loin, les carreaux
+    // sont RETENUS (masqués, bornés comme les autres retenus) : le retour ne redemande rien. Seul « sous la
+    // surface » détruit tout, comme avant.
     if (
-      radii > TILE_ENGINE_ENTER_RADII ||
-      (radii <= lowest &&
-        (interiorGround === null || !(radii > interiorGround)))
+      radii > (this._engaged ? TILE_ENGINE_EXIT_RADII : TILE_ENGINE_ENTER_RADII)
+    ) {
+      this._suspend();
+      return;
+    }
+    if (
+      radii <= lowest &&
+      (interiorGround === null || !(radii > interiorGround))
     ) {
       this._clear();
       return;
     }
+    this._engaged = true;
 
     const kmPerUnit = this._radiusKm / renderedRadius;
     const centre = host.worldPointToGeographic(
@@ -989,8 +1009,11 @@ export class PlanetarySurfaceEngine {
           : {}),
       }
     );
+    // Aucun carreau à peindre (la vue est devenue plus grossière que la texture livrée) : même sortie que
+    // « trop loin », les carreaux posés sont retenus. C'est LE franchissement courant d'un recul : tout
+    // détruire ici redemandait la couverture entière au moindre aller-retour de molette.
     if (tiles.length === 0) {
-      this._clear();
+      this._suspend();
       return;
     }
     // Le niveau ANNONCÉ est celui du carreau sous la caméra : c'est là que le plancher lit le
@@ -1026,6 +1049,9 @@ export class PlanetarySurfaceEngine {
       const key = this._key(index);
       if (!this._tiles.has(key)) this._revive(key);
     }
+    // Des carreaux revenus d'une sortie lointaine : la coque est abaissée de nouveau sous leur relief
+    // (idempotent), sans quoi ils la traverseraient.
+    if (this._relief.size > 0) this._applyShellScale();
     const missing = tiles.filter((index) => !this._tiles.has(this._key(index)));
     const complete = missing.length === 0;
     this._missing = missing.length;
@@ -1532,13 +1558,26 @@ export class PlanetarySurfaceEngine {
     };
   }
 
+  /** Octets GPU ESTIMÉS d'une image de carreau avec ses mipmaps (RGBA, +1/3). */
+  private get _tileBytes(): number {
+    const size = this._tileset?.matrix.tileSizePx ?? 256;
+    return size * size * 4 * (4 / 3);
+  }
+
   /** Nombre de carreaux masqués gardés : le budget de carreaux du palier, borné. */
   private get _retainedLimit(): number {
-    const size = this._tileset?.matrix.tileSizePx ?? 256;
-    // Octets GPU d'une image de carreau avec ses mipmaps (RGBA, +1/3).
-    const bytes = size * size * 4 * (4 / 3);
-    const byBytes = Math.floor(RETAIN_BYTES / bytes);
+    const byBytes = Math.floor(RETAIN_BYTES / this._tileBytes);
     return Math.max(12, Math.min(byBytes, 4 * this._budget.maxTiles));
+  }
+
+  /** Les carreaux retenus et leur estimation en octets, pour la mesure (`?debug-surface` seulement). */
+  private _publishRetained(): void {
+    debugRetained(
+      this._probeKey,
+      this._tileset?.id ?? null,
+      this._retained.size,
+      this._retained.size * this._tileBytes
+    );
   }
 
   private _retain(
@@ -1588,6 +1627,7 @@ export class PlanetarySurfaceEngine {
     kept.tile.mesh.visible = true;
     this._tiles.set(key, kept.tile);
     if (kept.relief) this._relief.set(key, kept.relief);
+    this._publishRetained();
     return true;
   }
 
@@ -1610,9 +1650,59 @@ export class PlanetarySurfaceEngine {
       kept.tile.dispose();
       this._retained.delete(key);
     }
+    this._publishRetained();
+  }
+
+  /**
+   * La caméra est sortie au-delà de la frontière du moteur : plus de couverture annoncée, plus aucun
+   * chargement, mais les carreaux POSÉS sont retenus (masqués) au lieu d'être détruits. Ils sont décodés et
+   * sur le GPU : le retour les remontre sans requête, tant que la rétention le permet (`RETAIN_MS`,
+   * `RETAIN_BYTES`, `_trimRetained`). Les comptes d'échecs restent : un hôte en panne n'est pas rappelé
+   * à chaque va-et-vient.
+   */
+  private _suspend(): void {
+    this._engaged = false;
+    this._host?.setMeasuredGroundRadiusKm?.(null);
+    this._measuredGroundKm = null;
+    this._wanted = new Set();
+    if (this._tiles.size > 0 || this._pending.size > 0 || this._state) {
+      for (const controller of this._pending.values()) controller.abort();
+      this._pending.clear();
+      this._queue.length = 0;
+      const current = this._prefix();
+      for (const [key, tile] of this._tiles) {
+        // Une autre génération (un autre jour) ne revient pas : détruite.
+        if (!key.startsWith(current)) {
+          tile.dispose();
+          continue;
+        }
+        if (tile.fading) tile.finishFade();
+        this._retain(key, tile, this._relief.get(key));
+      }
+      this._tiles.clear();
+      this._relief.clear();
+      this._held.clear();
+      this._heldSinceMs = null;
+      this._fadingTiles = 0;
+      this._leavesUnderAncestor = 0;
+      this._floorLevel = 0;
+      this._staleTileset = null;
+      this._staleCompare = null;
+      this._staleDeadlineMs = Number.POSITIVE_INFINITY;
+      if (this._shellScaled) {
+        this._host?.setSurfaceShellScale(1);
+        this._shellScaled = false;
+      }
+      if (this._state !== null) {
+        this._state = null;
+        this._onState(null);
+      }
+    }
+    this._trimRetained();
   }
 
   private _clear(): void {
+    this._engaged = false;
     this._host?.setMeasuredGroundRadiusKm?.(null);
     this._measuredGroundKm = null;
     this._wanted = new Set();
@@ -1641,6 +1731,7 @@ export class PlanetarySurfaceEngine {
     this._tiles.clear();
     for (const kept of this._retained.values()) kept.tile.dispose();
     this._retained.clear();
+    this._publishRetained();
     this._fadingTiles = 0;
     this._leavesUnderAncestor = 0;
     this._held.clear();
@@ -1886,7 +1977,12 @@ export class PlanetarySurfaceEngine {
     const key = tileKey(index);
     const cached = this._heightTiles.get(key);
     if (cached) return cached;
-    if (this._heightFailed.has(key)) return null;
+    const failure = this._heightFailed.get(key);
+    if (
+      failure &&
+      isTileRetryPending(failure.at, failure.failures, performance.now())
+    )
+      return null;
     let pending = this._heightPending.get(key);
     if (!pending) {
       const signal = token!.signal;
@@ -1894,12 +1990,32 @@ export class PlanetarySurfaceEngine {
       pending = this._fetchHeights(url, signal).then((bytes) =>
         decodeHeightTile(bytes, index)
       );
+      // Un échec est celui de la REQUÊTE, compté ici UNE fois, quel que soit le nombre de
+      // consommateurs qui attendent la même promesse (sinon trois attentes triplaient le
+      // décompte : le retard de 8 s passait à 32 s dès le premier échec).
+      pending.catch((error: unknown) => {
+        if (
+          (error as Error)?.name === 'AbortError' ||
+          this._heightAbort !== token
+        )
+          return;
+        this._heightFailed.set(key, {
+          at: performance.now(),
+          failures: (this._heightFailed.get(key)?.failures ?? 0) + 1,
+        });
+        Logger.warn(
+          `[Surface] hauteurs non chargées : ${(error as Error)?.message}`
+        );
+      });
       this._heightPending.set(key, pending);
     }
     const mine = pending;
     try {
       const tile = await mine;
       if (this._heightAbort !== token) return null;
+      this._heightFailed.delete(key);
+      const already = this._heightTiles.get(key);
+      if (already) return already;
       // Cache BORNÉ : une descente n'emploie qu'une poignée de tuiles, mais une session qui
       // approche le même corps vingt fois de suite finirait par garder le socle entier en
       // mémoire (512 tuiles de 132 Ko sur la Lune). La plus anciennement posée s'en va.
@@ -1909,16 +2025,8 @@ export class PlanetarySurfaceEngine {
       }
       this._heightTiles.set(key, tile);
       return tile;
-    } catch (error) {
-      if (
-        (error as Error)?.name !== 'AbortError' &&
-        this._heightAbort === token
-      ) {
-        this._heightFailed.add(key);
-        Logger.warn(
-          `[Surface] hauteurs non chargées : ${(error as Error)?.message}`
-        );
-      }
+    } catch {
+      // L'échec (ou l'annulation) est déjà traité, une fois, à la création de la promesse.
       return null;
     } finally {
       // Seulement SA propre entrée : celle d'un relief plus récent, de même clé, reste.
@@ -2286,6 +2394,40 @@ function debugTileLog(
     key,
     ...extra,
   });
+}
+/** Compteur d'exemplaires du moteur (un par corps peint, plus un par coque de nuages). */
+let engineSequence = 0;
+
+/**
+ * Les carreaux retenus à l'instant, UN enregistrement par exemplaire du moteur, pour la mesure
+ * (`?debug-surface` seulement) : `window.__surfaceRetained[clé]`. `estimatedBytes` est une ESTIMATION du
+ * cache (nombre × octets d'une image RGBA avec mipmaps), pas une mesure du pilote : celle-ci vient du
+ * registre de `?debug-perf` (`core/gpuLedger.ts`).
+ */
+function debugRetained(
+  key: string,
+  tileset: string | null,
+  count: number,
+  estimatedBytes: number
+): void {
+  if (!DEBUG_SURFACE_COVERAGE) return;
+  const w = window as unknown as {
+    __surfaceRetained?: Record<
+      string,
+      {
+        t: number;
+        tileset: string | null;
+        count: number;
+        estimatedBytes: number;
+      }
+    >;
+  };
+  (w.__surfaceRetained ??= {})[key] = {
+    t: Math.round(performance.now()),
+    tileset,
+    count,
+    estimatedBytes: Math.round(estimatedBytes),
+  };
 }
 /** Mémoire d'images que les carreaux masqués ont le droit de garder (hors relief). */
 const RETAIN_BYTES = 64 * 1024 * 1024;

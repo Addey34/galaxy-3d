@@ -399,8 +399,22 @@ export class TextureSystem {
    * chaque petit déplacement caméra. Renvoie une chaîne opaque (quelconque marqueur de palier).
    */
   resolveSurfaceQuality(bodyName: string, distance: number): string | null {
-    const bodyConfig = this._resolveBodyConfig(bodyName);
-    const resolutions = bodyConfig?.textureResolutions.surface;
+    return this.resolveLayerQuality(bodyName, 'surface', distance);
+  }
+
+  /**
+   * Le palier que servirait UNE couche à cette distance, sans rien charger. Le LOD compare ce palier
+   * à celui qu'il a posé : il décide ainsi de remplacer, de garder ou de jeter une texture arrivée.
+   */
+  resolveLayerQuality(
+    bodyName: string,
+    textureKey: string,
+    distance: number
+  ): string | null {
+    const resolutions =
+      this._resolveBodyConfig(bodyName)?.textureResolutions[
+        textureKey as keyof CelestialBodyConfig['textureResolutions']
+      ];
     if (!resolutions?.length) return null;
     return this._chooseQuality(distance, resolutions);
   }
