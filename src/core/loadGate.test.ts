@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   MAX_CONCURRENT_LOADS,
   acquireLoadSlot,
   activeLoadCount,
+  createBusyTracker,
   queuedLoadCount,
 } from './loadGate';
 
@@ -60,5 +61,51 @@ describe('porte des chargements', () => {
     release();
     release();
     expect(activeLoadCount()).toBe(0);
+  });
+});
+
+describe('compteur d opérations non interruptibles', () => {
+  it('résout tout de suite quand rien n est en vol', async () => {
+    const tracker = createBusyTracker();
+    expect(await tracker.whenIdle(1000)).toBe('idle');
+  });
+
+  it('attend la dernière opération en vol, pas la première', async () => {
+    const tracker = createBusyTracker();
+    tracker.begin();
+    tracker.begin();
+    let result: string | null = null;
+    void tracker.whenIdle(60_000).then((r) => (result = r));
+    tracker.end();
+    await Promise.resolve();
+    expect(result).toBeNull();
+    expect(tracker.count()).toBe(1);
+    tracker.end();
+    await Promise.resolve();
+    expect(result).toBe('idle');
+  });
+
+  it('un filet borne l attente : une opération qui ne finit jamais ne ferme pas la porte pour toujours', async () => {
+    vi.useFakeTimers();
+    try {
+      const tracker = createBusyTracker();
+      tracker.begin();
+      const pending = tracker.whenIdle(500);
+      await vi.advanceTimersByTimeAsync(499);
+      let done = false;
+      void pending.then(() => (done = true));
+      await Promise.resolve();
+      expect(done).toBe(false);
+      await vi.advanceTimersByTimeAsync(2);
+      expect(await pending).toBe('capped');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('un end() en trop ne rend pas le compte négatif', () => {
+    const tracker = createBusyTracker();
+    tracker.end();
+    expect(tracker.count()).toBe(0);
   });
 });

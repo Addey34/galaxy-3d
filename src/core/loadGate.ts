@@ -57,3 +57,48 @@ export function acquireLoadSlot(cancelled: () => boolean): Promise<() => void> {
     pump();
   });
 }
+
+/**
+ * Compte des opérations NON INTERRUPTIBLES encore en vol (le décodage d'une texture embarquée par le navigateur) pour
+ * que la place d'un chargement annulé ne soit rendue qu'une fois elles terminées : annuler ne doit pas laisser des
+ * décodages réels s'accumuler derrière une porte qui croirait la place libre.
+ */
+export interface BusyTracker {
+  begin(): void;
+  end(): void;
+  count(): number;
+  /** Résout `'idle'` quand plus rien n'est en vol, ou `'capped'` après `capMs` (filet : une porte ne reste jamais fermée). */
+  whenIdle(capMs: number): Promise<'idle' | 'capped'>;
+}
+
+export function createBusyTracker(): BusyTracker {
+  let busy = 0;
+  let waiters: (() => void)[] = [];
+  return {
+    begin: () => {
+      busy++;
+    },
+    end: () => {
+      busy = Math.max(0, busy - 1);
+      if (busy > 0) return;
+      const ready = waiters;
+      waiters = [];
+      for (const wake of ready) wake();
+    },
+    count: () => busy,
+    whenIdle: (capMs) =>
+      busy === 0
+        ? Promise.resolve('idle')
+        : new Promise((resolve) => {
+            const timer = setTimeout(() => {
+              waiters = waiters.filter((w) => w !== wake);
+              resolve('capped');
+            }, capMs);
+            const wake = () => {
+              clearTimeout(timer);
+              resolve('idle');
+            };
+            waiters.push(wake);
+          }),
+  };
+}
