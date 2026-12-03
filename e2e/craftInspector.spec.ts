@@ -78,10 +78,14 @@ test('une sonde à modèle : bouton, modèle chargé, clavier, fermeture, retour
   );
   const provenance = page.locator('#craft-provenance');
   await expect(provenance).toContainText('NASA');
-  await expect(provenance.locator('a')).toHaveAttribute(
+  // Le PREMIER lien est la source du modèle ; les suivants, quand la fiche documente des dimensions (Webb :
+  // miroir et deux côtés du pare-soleil), sont les pages où chaque grandeur a été lue.
+  await expect(provenance.locator('a').first()).toHaveAttribute(
     'href',
     /raw\.githubusercontent\.com\/nasa\/NASA-3D-Resources\/[0-9a-f]{40}\//
   );
+  for (const link of await provenance.locator('a').all())
+    await expect(link).toHaveAttribute('href', /^https:\/\//);
   await expect(provenance).toContainText('SHA-256');
 
   // Échap ferme ; la scène est celle d'avant (même adresse, même corps), le focus revient au déclencheur.
