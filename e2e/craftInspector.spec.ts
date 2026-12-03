@@ -73,7 +73,9 @@ test('une sonde à modèle : bouton, modèle chargé, clavier, fermeture, retour
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 
   // Provenance et échelle de présentation sont dites.
-  await expect(page.locator('#craft-scale')).toContainText('never enlarged');
+  await expect(page.locator('#craft-scale')).toContainText(
+    'neither size is its real size'
+  );
   const provenance = page.locator('#craft-provenance');
   await expect(provenance).toContainText('NASA');
   await expect(provenance.locator('a')).toHaveAttribute(

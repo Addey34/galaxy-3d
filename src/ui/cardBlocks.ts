@@ -17,7 +17,7 @@ import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import { setupAtmosphereBlock } from './atmosphereBlock';
 import { setupCitiesBlock } from './citiesBlock';
-import type { CraftOpener } from './craftAccess';
+import type { CraftApproach, CraftOpener } from './craftAccess';
 import { setupCraftBlock } from './craftBlock';
 import { setupDiscoveryBlock } from './discoveryBlock';
 import { setupInstrumentsBlock } from './instrumentsBlock';
@@ -32,14 +32,15 @@ export function setupCardBlocks(
   api: PublicAPI,
   bodyInfo: BodyInfoPanel,
   openCraft: CraftOpener,
-  observation: ObservationActions
+  observation: ObservationActions,
+  approachCraft: CraftApproach
 ): void {
   setupDiscoveryBlock(api, bodyInfo);
   setupAtmosphereBlock(api, bodyInfo);
   setupCitiesBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
-  setupCraftBlock(api, bodyInfo, openCraft);
+  setupCraftBlock(api, bodyInfo, openCraft, approachCraft);
   setupLabBlock(api, bodyInfo, observation);
   setupPlacesBlock(api, bodyInfo);
   setupObservationBlock(api, bodyInfo, openCraft, observation);

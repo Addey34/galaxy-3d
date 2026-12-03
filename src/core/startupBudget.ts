@@ -578,6 +578,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le lecteur des modèles de forme (GAL-ENGINE-CAPACITY-002) : les corps irréguliers gardent leur sphère tant qu'ils sont à plus de `MODEL_LOAD_DISTANCE` rayons, et leur maillage (donc ce lecteur) part quand la caméra franchit ce seuil ou qu'on cible le corps (`CelestialObject.prepareForApproach`, via `components/celestial/shapeModelLoader`). Un démarrage sur `/bennu/` ou `?body=` d'un de ces corps le charge : profil `body-link`. Il remplace le chargeur glTF complet (44 729 octets), qu'il égale fichier par fichier sur le sous-ensemble livré.",
   },
   {
+    chunk: 'craftLoader',
+    reason:
+      "le chargeur des modèles d'engins (GAL-SPACECRAFT-EXPLORATION-001) : lecture glTF, décodeur Draco JavaScript, libération, partagé par l'inspection 3D (`craftInspector`) et la présence dans la scène (`craftPresence`), donc extrait en morceau commun par le bundler. Importé seulement par ces deux morceaux, jamais par le démarrage.",
+  },
+  {
+    chunk: 'craftPresence',
+    reason:
+      "la présence d'un engin dans la scène astronomique (GAL-SPACECRAFT-EXPLORATION-001) : session, chargement annulable du modèle (le chargeur Draco partagé avec l'inspection), pose du modèle sur l'ancre, lumière, bandeau et feuille de style, importée par `MainSolarSystemApp` au premier engin ciblé (ou par le suivi de l'ISS). Le fichier du modèle, lui, ne part que sous 2 000 rayons de présentation ou sur la commande « Approcher ». Rien au démarrage.",
+  },
+  {
     chunk: 'craftInspector',
     reason:
       "l'inspection 3D d'un engin (GAL-OBJECT-IMMERSION-001) : interface, contrôles et scène Three.js (`CraftScene`, décodeur Draco JavaScript chargé à part comme fichier servi), importée par `MainSolarSystemApp` (`openCraft`) au premier clic sur « Inspecter en 3D » d'une fiche de sonde ou du bouton de l'ISS. Rien au démarrage.",

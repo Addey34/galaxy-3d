@@ -23,6 +23,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/citiesBlock.ts': 'cardBlocks',
   'ui/craftBlock.ts': 'cardBlocks',
   'ui/craftInspector.ts': 'craftInspector',
+  'ui/craftPresence.ts': 'craftPresence',
   'ui/satelliteLayer.ts': 'satelliteLayer',
   'ui/satelliteCard.ts': 'satelliteLayer',
   'ui/discoveryBlock.ts': 'cardBlocks',

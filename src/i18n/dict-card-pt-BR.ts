@@ -400,6 +400,20 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'inspect.meta.offset': '{h} h em relação à hora pedida',
   'inspect.meta.grid': 'Grade',
   'inspect.meta.gridValue': 'grade de {step}°, interpolada',
+  'craft.approach': 'Aproximar-se na cena',
+  'craft.presence.shown':
+    '{name}: modelo posicionado na posição real. Tamanho ampliado e orientação ilustrativos, não são medições.',
+  'craft.presence.loading': 'Carregando o modelo de {name}…',
+  'craft.presence.failed':
+    'Não foi possível carregar o modelo de {name}: só o marcador é exibido.',
+  'craft.presence.unavailable':
+    '{name} não tem posição nesta data: nenhum modelo é exibido.',
+  'craft.presence.hidden': 'Modelo de {name} oculto: só o marcador é exibido.',
+  'craft.presence.hide': 'Ocultar o modelo',
+  'craft.presence.show': 'Mostrar o modelo',
+  'craft.presence.fill': 'Luz de leitura (não física)',
+  'craft.presence.leave': 'Voltar à visão geral',
+  'craft.presence.announceShown': 'Modelo de {name} exibido na cena',
   'craft.button': 'Inspecionar em 3D',
   'craft.issButton': 'Inspecionar a ISS em 3D',
   'craft.noModel':
@@ -415,7 +429,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'craft.help':
     'Arraste ou use as setas para girar o modelo. Roda, pinça ou teclas + e - para ampliar. Home redefine a vista, Escape a fecha.',
   'craft.scale':
-    'Escala de apresentação: aqui a nave é mostrada ampliada para poder ser inspecionada. Na cena astronômica ela nunca é ampliada.',
+    'Escala de apresentação: aqui a nave é mostrada ampliada para poder ser inspecionada. Na cena astronômica ela também é mostrada em um tamanho ampliado fixo, na posição real; nenhum dos dois tamanhos é o tamanho real dela.',
   'craft.fidelity':
     'Modelo representativo da coleção 3D Resources da NASA. Suas proporções e detalhes são os do arquivo: este projeto não os conferiu com desenhos de engenharia.',
   'craft.rights':
@@ -457,7 +471,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'sat.outside':
     'Na data da cena estes elementos estão fora da validade: o objeto não é desenhado em vez de ser desenhado no lugar errado.',
   'sat.model.iss':
-    'A ISS tem um modelo 3D (NASA 3D Resources). Só é ampliada na inspeção; no espaço continua sendo um ponto.',
+    'A ISS tem um modelo 3D (NASA 3D Resources). Você pode inspecioná-lo ou aproximar-se na cena: ele é mostrado em um tamanho ampliado fixo, na posição calculada.',
   'sat.model.none':
     'Não há modelo 3D deste objeto: continua sendo um ponto em vez de uma forma inventada.',
   'sat.source':

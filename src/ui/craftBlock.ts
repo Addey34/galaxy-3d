@@ -10,7 +10,7 @@ import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
-import type { CraftOpener } from './craftAccess';
+import type { CraftApproach, CraftOpener } from './craftAccess';
 
 const PROBES: ReadonlySet<string> = new Set(
   SPACECRAFT_MISSIONS.map((m) => m.name)
@@ -19,7 +19,8 @@ const PROBES: ReadonlySet<string> = new Set(
 export function setupCraftBlock(
   api: PublicAPI,
   bodyInfo: BodyInfoPanel,
-  openCraft: CraftOpener
+  openCraft: CraftOpener,
+  approachCraft: CraftApproach
 ): void {
   const panel = document.getElementById('body-info');
   const anchor = panel?.querySelector('.bi-instruments');
@@ -31,9 +32,14 @@ export function setupCraftBlock(
   button.type = 'button';
   button.className = 'bi-craft-button';
   button.id = 'craft-inspect';
+  // « Approcher » : le modèle dans la scène astronomique, à la position réelle (GAL-SPACECRAFT-EXPLORATION-001).
+  const approach = document.createElement('button');
+  approach.type = 'button';
+  approach.className = 'bi-craft-button';
+  approach.id = 'craft-approach';
   const note = document.createElement('p');
   note.className = 'bi-craft-note';
-  box.append(button, note);
+  box.append(button, approach, note);
   anchor.before(box);
 
   let shown: string | null = null;
@@ -47,12 +53,17 @@ export function setupCraftBlock(
     model = craftModelFor(current);
     button.hidden = !model;
     button.textContent = t('craft.button');
+    approach.hidden = !model;
+    approach.textContent = t('craft.approach');
     note.hidden = !!model;
     note.textContent = model ? '' : t('craft.noModel');
     box.hidden = false;
   };
   button.addEventListener('click', () => {
     if (model) openCraft(model.id, button);
+  });
+  approach.addEventListener('click', () => {
+    if (model && shown) approachCraft(shown);
   });
 
   let last = 0;

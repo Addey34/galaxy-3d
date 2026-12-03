@@ -66,6 +66,8 @@ interface Options {
     active(): number | null;
     start(id: number): void;
     stop(): void;
+    /** Suit l'objet puis vole jusqu'à son modèle posé dans la scène (GAL-SPACECRAFT-EXPLORATION-001) ; absent : pas de bouton. */
+    approach?(id: number): void;
   };
 }
 
@@ -154,6 +156,10 @@ export async function setupSatelliteCard(
   inspect.type = 'button';
   inspect.className = 'settings-button';
   inspect.id = 'satellite-card-inspect';
+  const approach = document.createElement('button');
+  approach.type = 'button';
+  approach.className = 'settings-button';
+  approach.id = 'satellite-card-approach';
   const model = document.createElement('p');
   model.className = 'exo-source';
   const source = document.createElement('p');
@@ -165,6 +171,7 @@ export async function setupSatelliteCard(
     followButton,
     pathNote,
     inspect,
+    approach,
     model,
     source
   );
@@ -216,6 +223,8 @@ export async function setupSatelliteCard(
     const isIss = e.id === ISS_NORAD_ID && !!openCraft;
     inspect.hidden = !isIss;
     inspect.textContent = t('craft.button');
+    approach.hidden = !(isIss && follow.approach);
+    approach.textContent = t('craft.approach');
     model.textContent = isIss ? t('sat.model.iss') : t('sat.model.none');
     source.textContent = t('sat.source', { date: instant(data.fetchedAt) });
   }
@@ -323,6 +332,11 @@ export async function setupSatelliteCard(
   });
   inspect.addEventListener('click', () => {
     if (current === ISS_NORAD_ID) openCraft?.('iss-b', inspect);
+  });
+  approach.addEventListener('click', () => {
+    if (current === ISS_NORAD_ID) follow.approach?.(current);
+    const data = current === null ? null : info(current);
+    if (data) renderLive(data);
   });
   onLocaleChange(() => {
     void loadDeferredMessages().then(() => {

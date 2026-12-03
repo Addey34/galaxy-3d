@@ -7,7 +7,8 @@
  *
  * ÉCHELLE DE PRÉSENTATION : le modèle est recentré et ramené à une sphère englobante de rayon 1,
  * quelle que soit l'unité de son fichier (le Voyager mesure 0,3 unité, l'ISS 45). Cette échelle est
- * PROPRE à l'inspection ; la scène astronomique, elle, n'agrandit jamais un engin.
+ * PROPRE à l'inspection. La scène astronomique pose aussi le modèle (`ui/craftPresence`), à un autre
+ * rayon de présentation, constant et dit à l'écran ; aucune des deux tailles n'est la taille réelle.
  *
  * Le fichier de la NASA est compressé en Draco. Le décodeur est la version JavaScript de three
  * (`public/assets/draco/<empreinte>/draco_decoder.js`), pas la version WebAssembly : la politique de sécurité du
@@ -15,14 +16,16 @@
  * DÉMONTRÉE sous cette politique (`e2e/built-craftInspector.spec.ts`, avec témoin sans politique).
  */
 import * as THREE from 'three';
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { DRACO_DECODER_DIR } from '@/config/craftModels';
 import { fitDistance } from '@/core/craftFit';
+import {
+  countCraftGeometry,
+  disposeCraftObject,
+  loadCraftModel,
+  type CraftLoad,
+} from './craftLoader';
 
 export const CRAFT_FOV_DEG = 38;
-const DECODER_PATH = `${import.meta.env.BASE_URL}${DRACO_DECODER_DIR.replace(/^\//, '')}`;
 const HIGHLIGHT = new THREE.Color(0x3b82f6);
 
 interface Highlighted {
@@ -39,7 +42,7 @@ export class CraftScene {
   private model: THREE.Object3D | null = null;
   private environment: THREE.WebGLRenderTarget | null = null;
   private highlighted: Highlighted[] = [];
-  private decoder: DRACOLoader | null = null;
+  private pending: CraftLoad | null = null;
   private disposed = false;
 
   constructor(aspect: number) {
@@ -66,26 +69,21 @@ export class CraftScene {
 
   /** Charge le modèle ; rejette si le fichier est illisible ou vide (l'appelant le dit, rien n'est inventé). */
   async load(url: string, renderer: THREE.WebGLRenderer): Promise<void> {
-    const draco = new DRACOLoader();
-    draco.setDecoderPath(DECODER_PATH);
-    draco.setDecoderConfig({ type: 'js' });
-    this.decoder = draco;
-    const loader = new GLTFLoader();
-    loader.setDRACOLoader(draco);
-    // Les textures embarquées passent par un `blob:`. L'`ImageBitmapLoader` que three choisit dans Chromium le LIT par
-    // `fetch`, donc par `connect-src`, qui ne déclare pas `blob:` (mesuré sous la politique de production le
-    // 2026-11-24 : six violations pour New Horizons). Le `TextureLoader` le lit par une balise image, donc par
-    // `img-src`, qui l'autorise : c'est ce que three utilise déjà dans Safari et Firefox anciens.
-    loader.register((parser) => {
-      parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
-      return { name: 'GALAXY_blob_texture_loader' };
-    });
-    const gltf = await loader.loadAsync(url);
+    // Le chargement lui-même (décodeur Draco JavaScript, textures `blob:`) est le service partagé avec la
+    // présence dans la scène astronomique (`craftLoader`).
+    const load = loadCraftModel(url);
+    this.pending = load;
+    let object: THREE.Object3D;
+    try {
+      object = await load.promise;
+    } finally {
+      if (this.pending === load) this.pending = null;
+    }
     if (this.disposed) {
-      this.disposeObject(gltf.scene);
+      disposeCraftObject(object);
       return;
     }
-    this.useModel(gltf.scene);
+    this.useModel(object);
     // Les matériaux PBR de la NASA sont presque noirs sans environnement : une pièce de studio neutre.
     const pmrem = new THREE.PMREMGenerator(renderer);
     const target = pmrem.fromScene(new RoomEnvironment(), 0.04);
@@ -113,14 +111,7 @@ export class CraftScene {
 
   /** Nombre de triangles réellement présents dans la scène (garde contre un fichier substitué). */
   triangleCount(): number {
-    let n = 0;
-    this.model?.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      const g = mesh.geometry;
-      n += (g.index ? g.index.count : g.getAttribute('position').count) / 3;
-    });
-    return n;
+    return this.model ? countCraftGeometry(this.model).triangles : 0;
   }
 
   /** Les noms de noeuds présents dans le fichier (pour vérifier que les pièces déclarées existent). */
@@ -166,30 +157,6 @@ export class CraftScene {
     this.highlighted = [];
   }
 
-  private disposeObject(root: THREE.Object3D): void {
-    const textures = new Set<THREE.Texture>();
-    root.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      mesh.geometry.dispose();
-      const materials = Array.isArray(mesh.material)
-        ? mesh.material
-        : [mesh.material];
-      for (const m of materials) {
-        for (const value of Object.values(m))
-          if (value && (value as THREE.Texture).isTexture)
-            textures.add(value as THREE.Texture);
-        m.dispose();
-      }
-    });
-    for (const t of textures) {
-      // Une texture issue d'un `ImageBitmap` le garde ouvert : on le ferme avec elle.
-      const image = t.image as { close?: () => void } | undefined;
-      t.dispose();
-      image?.close?.();
-    }
-  }
-
   /** Libère tout ce que la scène a créé (GPU compris) ; sûre à appeler deux fois. */
   dispose(): void {
     if (this.disposed) return;
@@ -197,13 +164,13 @@ export class CraftScene {
     this.clearHighlight();
     if (this.model) {
       this.scene.remove(this.model);
-      this.disposeObject(this.model);
+      disposeCraftObject(this.model);
       this.model = null;
     }
     this.environment?.dispose();
     this.environment = null;
     this.scene.environment = null;
-    this.decoder?.dispose();
-    this.decoder = null;
+    this.pending?.abort();
+    this.pending = null;
   }
 }

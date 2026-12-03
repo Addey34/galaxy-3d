@@ -53,6 +53,13 @@ export interface CameraTarget {
    */
   getApproachFloorFactor?(): number | undefined;
   /**
+   * Distance MAXIMALE de zoom propre à cette cible, en unités de scène, ou rien : `targetMaxRadiusFactor`
+   * x son rayon s'applique. Pour une cible minuscule (un engin dont le modèle est posé dans la scène,
+   * GAL-SPACECRAFT-EXPLORATION-001) cette borne par le rayon interdirait de reculer vers son
+   * environnement : la cible déclare la portée qu'elle garde.
+   */
+  getMaxDistance?(mode: 'educ' | 'explo'): number | undefined;
+  /**
    * Orientation MONDIALE du repère qui tourne avec le corps (son spin compris), pour que la
    * caméra tourne avec lui près du sol. Sans réponse, la caméra ne co-tourne jamais.
    */
@@ -298,7 +305,8 @@ export class CameraSystem {
     this._applyTargetZoomBounds(
       clearance,
       this._target(bodyName)?.getApproachFloorFactor?.() ??
-        CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor
+        CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor,
+      this._target(bodyName)?.getMaxDistance?.(this._scaleMode)
     );
     const defaultDistance = this.getDefaultDistance(bodyName);
     const distance = Math.max(
@@ -529,6 +537,29 @@ export class CameraSystem {
     this._tiltHeldTarget = this.currentTarget;
     this._tiltShare = 0;
   }
+
+  /**
+   * Recolle la caméra à la cible suivie APRÈS une mise à jour tardive de sa position : les ancres des
+   * engins sont posées par les rappels de fin d'image, donc après `update`, et la caméra suivait leur
+   * position de l'image précédente. Invisible pour un repère, mais un engin à 14 km/s avance de 230 m par
+   * image, soit le quart d'un modèle d'un kilomètre qu'on regarde à quatre rayons : il tremblait
+   * (mesuré, GAL-SPACECRAFT-EXPLORATION-001). Caméra et cible bougent du MÊME écart, le décalage est gardé.
+   */
+  resyncTarget(): void {
+    if (
+      !this.controls ||
+      !this.currentTarget?.group ||
+      this.isAnimating ||
+      this.trackingPaused ||
+      this.renderer.xr.isPresenting
+    )
+      return;
+    this.currentTarget.group.getWorldPosition(this._resync);
+    this._resync.sub(this.controls.target);
+    this.camera.position.add(this._resync);
+    this.controls.target.add(this._resync);
+  }
+  private readonly _resync = new THREE.Vector3();
 
   update(_delta: number): void {
     if (!this.controls) return;
@@ -819,7 +850,8 @@ export class CameraSystem {
    */
   private _applyTargetZoomBounds(
     radius: number,
-    minFactor: number = CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor
+    minFactor: number = CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor,
+    ownMaxDistance?: number
   ): void {
     const explo = this._scaleMode === 'explo';
     const minFloor = explo
@@ -836,7 +868,7 @@ export class CameraSystem {
     // pour ne jamais permettre de sortir du système.
     this.controls.maxDistance = Math.min(
       modeMax,
-      radius * CAMERA_CONTROLS_SETTINGS.targetMaxRadiusFactor
+      ownMaxDistance ?? radius * CAMERA_CONTROLS_SETTINGS.targetMaxRadiusFactor
     );
   }
 
@@ -863,7 +895,8 @@ export class CameraSystem {
     this._applyTargetZoomBounds(
       clearance,
       target?.getApproachFloorFactor?.() ??
-        CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor
+        CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor,
+      target?.getMaxDistance?.(this._scaleMode)
     );
   }
 

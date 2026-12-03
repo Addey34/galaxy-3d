@@ -1,0 +1,279 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { blockExternalNetwork } from './netBlock';
+import { clickWhenCalm } from './mainThread';
+import { openSettingsTab } from './settingsTab';
+
+/**
+ * LA PRÉSENCE D'UN ENGIN DANS LA SCÈNE ASTRONOMIQUE (GAL-SPACECRAFT-EXPLORATION-001), dans Chromium :
+ * « Approcher dans la scène », modèle posé à la position réelle (bandeau `#craft-presence-chip`), gestes
+ * (masquer, éclairage de lecture, quitter), retour à la vue générale sans modèle fantôme, engin sans modèle,
+ * hors couverture (le modèle PART), un engin de chaque régime (orbite planétaire, héliocentrique, mission
+ * historique, point de Lagrange, satellite terrestre), quatre langues, 390 px. Les pixels du modèle ne se
+ * jugent pas ici (`scripts/measure-craft-presence.mjs`, rendu réel) : on lit l'ÉTAT que l'application publie.
+ */
+const FIXTURE_TEXT = readFileSync(
+  new URL('./satellites.fixture.json', import.meta.url),
+  'utf8'
+);
+
+test.beforeEach(async ({ page }) => {
+  await blockExternalNetwork(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
+  });
+});
+
+async function boot(
+  page: Page,
+  body: string,
+  date: string,
+  lang = 'en'
+): Promise<void> {
+  await page.addInitScript((l) => localStorage.setItem('ssv-locale', l), lang);
+  await page.goto(`/?mode=explo&body=${body}&date=${date}`);
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+}
+
+async function approach(page: Page): Promise<void> {
+  const button = page.locator('#craft-approach');
+  await expect(button).toBeVisible({ timeout: 60_000 });
+  await clickWhenCalm(page, button);
+  await expect(page.locator('#craft-presence-chip')).toHaveAttribute(
+    'data-state',
+    'shown',
+    { timeout: 90_000 }
+  );
+}
+
+/** Le temps qu'un saut de date peut mettre à s'appliquer : borne, jamais attente (cf. `satelliteTracking.spec.ts`). */
+const DATE_SETTLE_MS = 90_000;
+
+async function setDate(page: Page, day: string): Promise<void> {
+  const readout = page.locator('#time-readout');
+  if ((await readout.getAttribute('aria-expanded')) !== 'true')
+    await clickWhenCalm(page, readout);
+  const date = page.locator('#date-input');
+  await expect(date).toBeVisible({ timeout: 30_000 });
+  await date.fill(day);
+  await date.blur();
+  await expect(date).toHaveValue(day);
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get('date') ?? '', {
+      timeout: DATE_SETTLE_MS,
+      intervals: [250],
+    })
+    .toMatch(new RegExp(`^${day}`));
+}
+
+test('Juno : approcher, gestes, hors couverture, retour sans modèle fantôme', async ({
+  page,
+}) => {
+  test.setTimeout(360_000);
+  await boot(page, 'juno', '2024-07-01T12:00:00Z');
+  // Avant la commande : rien n'est chargé ni affiché, le repère seul (le modèle ne part pas au démarrage).
+  const glb: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('.glb')) glb.push(r.url());
+  });
+  await expect(page.locator('#craft-presence-chip')).toBeHidden();
+  expect(glb).toHaveLength(0);
+
+  await approach(page);
+  expect(glb.filter((u) => u.includes('juno-b'))).toHaveLength(1);
+  const chip = page.locator('#craft-presence-chip');
+  await expect(chip).toContainText('model placed at the real position');
+  await expect(chip).toContainText('not measurements');
+  // Le repère cède la place au modèle, qui le remplace (jamais les deux).
+  await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+    'data-suppressed',
+    'juno',
+    { timeout: 30_000 }
+  );
+
+  // Éclairage de lecture : nommé non physique, désactivé d'abord, bascule et se défait.
+  const fill = page.locator('#craft-presence-fill');
+  await expect(fill).toHaveAttribute('aria-pressed', 'false');
+  await expect(fill).toContainText('not physical');
+  await fill.click();
+  await expect(fill).toHaveAttribute('aria-pressed', 'true');
+  await fill.click();
+  await expect(fill).toHaveAttribute('aria-pressed', 'false');
+
+  // Accessibilité du bandeau.
+  const axe = await new AxeBuilder({ page })
+    .include('#craft-presence-chip')
+    .analyze();
+  expect(axe.violations).toEqual([]);
+
+  // Masquer le modèle (réversible) : le repère revient, le modèle est libéré ; le montrer le recharge.
+  await page.locator('#craft-presence-toggle').click();
+  await expect(chip).toHaveAttribute('data-state', 'pending');
+  await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+    'data-suppressed',
+    '',
+    { timeout: 30_000 }
+  );
+  await page.locator('#craft-presence-toggle').click();
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 60_000,
+  });
+
+  // Hors de la couverture de la mission : le modèle PART, aucune position périmée n'est montrée.
+  await setDate(page, '2005-01-01');
+  await expect(chip).toHaveAttribute('data-state', 'unavailable', {
+    timeout: 60_000,
+  });
+  await expect(chip).toContainText('has no position at this date');
+  await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+    'data-suppressed',
+    ''
+  );
+  // De retour dans la couverture : le modèle revient.
+  await setDate(page, '2024-07-01');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+
+  // Quitter au clavier : retour à la vue générale, plus de bandeau, plus de modèle, le repère revient.
+  await page.locator('#craft-presence-leave').focus();
+  await page.locator('#craft-presence-leave').press('Enter');
+  await expect(chip).toBeHidden();
+  await expect(chip).toHaveAttribute('data-state', 'idle');
+  await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+    'data-suppressed',
+    ''
+  );
+  // Recibler après un retour : une nouvelle session propre, sans résidu.
+  await page.locator('#orbit-juno').dispatchEvent('click');
+  await approach(page);
+});
+
+for (const [body, date, label] of [
+  ['voyager1', '2024-07-01T12:00:00Z', 'héliocentrique (Voyager 1)'],
+  ['cassini', '2012-03-01T12:00:00Z', 'mission historique (Cassini)'],
+  ['jwst', '2024-07-01T12:00:00Z', 'point de Lagrange (JWST)'],
+] as const) {
+  test(`régime ${label} : approcher, modèle posé, quitter`, async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    await boot(page, body, date);
+    await approach(page);
+    await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+      'data-suppressed',
+      body,
+      { timeout: 30_000 }
+    );
+    // Changer de cible PENDANT la session : le modèle part et la session finit.
+    await page.locator('#orbit-overview').dispatchEvent('click');
+    await expect(page.locator('#craft-presence-chip')).toBeHidden();
+    await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+      'data-suppressed',
+      ''
+    );
+  });
+}
+
+test('un engin sans modèle garde son repère : la fiche le dit, aucun bandeau', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  await boot(page, 'mars-express', '2024-07-01T12:00:00Z');
+  const note = page.locator('.bi-craft-note');
+  await expect(note).toBeVisible({ timeout: 60_000 });
+  await expect(note).toContainText('No reliable 3D model');
+  await expect(page.locator('#craft-approach')).toBeHidden();
+  await expect(page.locator('#craft-presence-chip')).toBeHidden();
+  // Laisser le suivi tourner quelques images : jamais de modèle ni de repère retiré.
+  await page.waitForTimeout(1500);
+  await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+    'data-suppressed',
+    ''
+  );
+});
+
+test('en français, le bandeau dit la même chose et tient dans 390 px', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await boot(page, 'juno', '2024-07-01T12:00:00Z', 'fr');
+  const button = page.locator('#craft-approach');
+  await expect(button).toBeVisible({ timeout: 60_000 });
+  await expect(button).toContainText('Approcher dans la scène');
+  await clickWhenCalm(page, button);
+  const chip = page.locator('#craft-presence-chip');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  await expect(chip).toContainText('modèle posé à la position réelle');
+  await expect(chip).toContainText('ne sont pas des mesures');
+  const box = await chip.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  // Élément par élément : aucun contrôle du bandeau ne déborde de lui.
+  const overflow = await chip.evaluate((el) => {
+    const right = el.getBoundingClientRect().right + 0.5;
+    return [...el.children].filter(
+      (c) => c.getBoundingClientRect().right > right
+    ).length;
+  });
+  expect(overflow).toBe(0);
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth
+    )
+  ).toBeLessThanOrEqual(0);
+});
+
+test('ISS : suivre, approcher, le modèle se pose sur le suivi, arrêter le retire', async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
+  await page.route('**/satellites/elements.json', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: FIXTURE_TEXT,
+    })
+  );
+  await page.goto(
+    '/?mode=explo&body=earth&date=2026-11-02T19:00:00Z&debug-satellites'
+  );
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  await expect(page.locator('#satellites-toggle')).toBeEnabled({
+    timeout: 40_000,
+  });
+  await page.locator('#settings-trigger').dispatchEvent('click');
+  await openSettingsTab(page, 'scene');
+  await page.locator('#satellites-toggle').check();
+  await expect
+    .poll(
+      async () =>
+        Number(
+          await page.locator('#satellite-overlay').getAttribute('data-markers')
+        ),
+      { timeout: 20_000 }
+    )
+    .toBeGreaterThan(0);
+  await page.locator('#satellite-search').fill('ISS');
+  await page.locator('#satellite-search').press('Enter');
+  await expect(page.locator('#satellite-card')).toBeVisible();
+  await expect(page.locator('#satellite-card-approach')).toBeVisible();
+  await page.locator('#satellite-card-approach').click();
+  const chip = page.locator('#craft-presence-chip');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  // Arrêter le suivi : le sujet disparaît, le modèle part.
+  await page.locator('#satellite-card-follow').click();
+  await expect(chip).toBeHidden({ timeout: 30_000 });
+  await expect(chip).toHaveAttribute('data-state', 'idle');
+});

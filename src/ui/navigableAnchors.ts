@@ -8,6 +8,12 @@
  * déguisée — rien ne la rend visible, et le marqueur affiché reste celui que la couche 2D
  * peint (`spacecraftOverlay`, `interstellarOverlay`).
  *
+ * UNE SEULE EXCEPTION, PRÉCISE ET DITE (GAL-SPACECRAFT-EXPLORATION-001) : quand la caméra s'approche d'un
+ * engin qui a un modèle 3D au registre `craft/`, `ui/craftPresence` pose ce modèle en ENFANT de l'ancre, à
+ * un rayon de présentation CONSTANT (un kilomètre, jamais fonction de la distance), avec un bandeau qui dit
+ * « taille agrandie, orientation illustrative », et le retire dès que la cible change, que la position
+ * manque ou que le visiteur le masque. L'ancre elle-même reste vide et ne bouge pas.
+ *
  * L'ancre est placée par le placeur que la couche des sondes reçoit aussi (cf.
  * `core/instrumentPlacement.ts`) : la caméra regarde donc précisément le point où le marqueur
  * est peint, dans les deux modes, pendant toute la transition Éduc↔Explo, et quand une sonde

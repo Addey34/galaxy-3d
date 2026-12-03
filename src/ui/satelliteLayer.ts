@@ -58,7 +58,8 @@ import type { CelestialBodyConfig } from '@/types';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { onLocaleChange, t } from '@/i18n';
 import { getAnnouncer } from './announcer';
-import type { CraftOpener } from './craftAccess';
+import type { CraftOpener, CraftPresence } from './craftAccess';
+import type { PresenceSubject } from './craftPresence';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import { setupSatelliteCard, type SatelliteInfo } from './satelliteCard';
 import { hasDebugFlag } from '@/utils/debugFlags';
@@ -77,6 +78,12 @@ export interface SatelliteLayerEnvironment {
   earthHelioAU(date: Date): THREE.Vector3 | null;
   /** Ouvre l'inspection 3D d'un modèle d'engin (ici l'ISS) ; absent : pas de bouton. */
   openCraft?: CraftOpener;
+  /**
+   * La présence d'un engin dans la scène (GAL-SPACECRAFT-EXPLORATION-001) : l'ISS suivie y reçoit son modèle,
+   * posé en enfant de l'ancre du suivi, par le même chemin que les sondes. Absente : le suivi cadre
+   * l'environnement seul, comme avant.
+   */
+  craftPresence?: () => Promise<CraftPresence>;
   /** La fiche d'un satellite se pose là où se posent les autres fiches contextuelles. */
   coordinator: OverlayCoordinator;
   /** La scène : l'ancre du suivi (un groupe vide, aucun pixel) s'y pose, comme celles des sondes. */
@@ -249,6 +256,26 @@ export async function setupSatelliteLayer(
   // ---- le suivi caméra et la trace de l'orbite (GAL-SATELLITE-TRACKING-001)
   let followId: number | null = null;
   let anchor: THREE.Group | null = null;
+  let followTarget: CameraTarget | null = null;
+  // Le modèle de l'ISS dans la scène (GAL-SPACECRAFT-EXPLORATION-001) : le sujet de présence est celui du suivi.
+  let presence: CraftPresence | null = null;
+  const issSubject = (): PresenceSubject | null =>
+    anchor && followTarget
+      ? {
+          key: FOLLOW_ANCHOR,
+          modelTarget: 'iss',
+          name: () =>
+            entries[byId.get(ISS_NORAD_ID) ?? 0]?.elements.name ?? 'ISS',
+          group: anchor,
+          target: followTarget,
+          available: () => {
+            const row = followId === null ? undefined : byId.get(followId);
+            return (
+              row !== undefined && withinValidity(entries[row]!.epoch, lastMs)
+            );
+          },
+        }
+      : null;
   let lastMorph = 0;
   let rotationMs = Number.NaN;
   let rotation: readonly (readonly number[])[] = [];
@@ -362,6 +389,23 @@ export async function setupSatelliteLayer(
       active: () => followId,
       start: (id) => startFollow(id),
       stop: () => stopFollow('stop-requested'),
+      approach: env.craftPresence
+        ? (id) => {
+            if (id !== ISS_NORAD_ID) return;
+            if (followId !== id) startFollow(id);
+            const subject = issSubject();
+            if (followId !== id || !subject) return;
+            void env
+              .craftPresence?.()
+              .then((loaded) => {
+                presence = loaded;
+                if (followId !== id) return;
+                loaded.registerSubject(subject);
+                loaded.approach(FOLLOW_ANCHOR);
+              })
+              .catch(() => undefined);
+          }
+        : undefined,
     },
   });
 
@@ -387,23 +431,34 @@ export async function setupSatelliteLayer(
           : env.earth.radius;
       anchor.userData['radius'] = earthRadius('educ') * FOLLOW_FRAME_RADII;
       env.scene.add(anchor);
-      env.camera.registerTargets({
-        [FOLLOW_ANCHOR]: {
-          group: anchor,
-          cameraDistance: {
-            educ: earthRadius('educ') * FOLLOW_VISIT_RADII,
-            explo: earthRadius('explo') * FOLLOW_VISIT_RADII,
-          },
-          getFrameRadius: (mode) => earthRadius(mode) * FOLLOW_FRAME_RADII,
-          getClearanceRadius: (mode) =>
-            earthRadius(mode) * FOLLOW_CLEARANCE_RADII,
-          getApproachFloorFactor: () => 1.15,
+      followTarget = {
+        group: anchor,
+        cameraDistance: {
+          educ: earthRadius('educ') * FOLLOW_VISIT_RADII,
+          explo: earthRadius('explo') * FOLLOW_VISIT_RADII,
         },
-      });
+        getFrameRadius: (mode) => earthRadius(mode) * FOLLOW_FRAME_RADII,
+        getClearanceRadius: (mode) =>
+          earthRadius(mode) * FOLLOW_CLEARANCE_RADII,
+        getApproachFloorFactor: () => 1.15,
+      };
+      env.camera.registerTargets({ [FOLLOW_ANCHOR]: followTarget });
     }
     anchor.position.copy(anchorAt);
     followId = id;
     env.camera.setTarget(FOLLOW_ANCHOR);
+    if (id === ISS_NORAD_ID && env.craftPresence) {
+      const subject = issSubject();
+      if (subject)
+        void env
+          .craftPresence()
+          .then((loaded) => {
+            presence = loaded;
+            // Le suivi a pu finir pendant le chargement du morceau : rien n'est inscrit pour un suivi terminé.
+            if (followId === ISS_NORAD_ID) loaded.registerSubject(subject);
+          })
+          .catch(() => undefined);
+    }
     syncChip();
     card.refresh();
     getAnnouncer().announce(t('sat.following', { name: entry.elements.name }));
@@ -414,6 +469,7 @@ export async function setupSatelliteLayer(
     if (followId === null) return;
     const name = nameOf(followId);
     followId = null;
+    presence?.unregisterSubject(FOLLOW_ANCHOR);
     syncChip();
     card.refresh();
     if (reason !== 'stop-retargeted' && env.camera.targetName === FOLLOW_ANCHOR)
@@ -656,9 +712,15 @@ export async function setupSatelliteLayer(
           continue;
         const x = (p.x * 0.5 + 0.5) * w;
         const y = (-p.y * 0.5 + 0.5) * h;
-        ctx.beginPath();
-        ctx.arc(x, y, 2, 0, Math.PI * 2);
-        ctx.fill();
+        // L'ISS dont le modèle est posé dans la scène n'a plus de point : son modèle le remplace.
+        if (!(
+          presence?.markerSuppressed === FOLLOW_ANCHOR &&
+          entry.elements.id === followId
+        )) {
+          ctx.beginPath();
+          ctx.arc(x, y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
         painted += 1;
         hitX[hits] = x;
         hitY[hits] = y;
