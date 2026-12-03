@@ -418,6 +418,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'craft.presence.announceShown': 'Modelo de {name} exibido na cena',
   'craft.button': 'Inspecionar em 3D',
   'craft.issButton': 'Inspecionar a ISS em 3D',
+  'craft.hubbleButton': 'Inspecionar o Hubble em 3D',
+  'craft.aquaButton': 'Inspecionar o satélite Aqua em 3D',
+  'craft.terraButton': 'Inspecionar o satélite Terra em 3D',
   'craft.noModel':
     'Não há aqui um modelo 3D confiável desta sonda: nada é desenhado em vez de uma forma inventada.',
   'craft.title': '{name}: inspeção em 3D',
@@ -446,6 +449,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'craft.source': 'Arquivo de origem',
   'craft.credit': 'Crédito: {credit}',
   'craft.file': '{kb} KB, {tris} triângulos, SHA-256 {hash}…',
+  'craft.dimensionsNote':
+    'Dimensões documentadas, lidas na fonte citada: não são medidas no modelo, que é mostrado em outra escala, ampliada.',
+  'craft.dimension': '{label}: {value} m, fonte:',
   'craft.opened': 'Inspecionando {name} em 3D.',
   'craft.closed': 'De volta à vista anterior.',
   'craft.partOn': '{part} destacada.',
@@ -474,6 +480,12 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Na data da cena estes elementos estão fora da validade: o objeto não é desenhado em vez de ser desenhado no lugar errado.',
   'sat.model.iss':
     'A ISS tem um modelo 3D (NASA 3D Resources). Você pode inspecioná-lo ou aproximar-se na cena: ele é mostrado em um tamanho ampliado fixo, na posição calculada.',
+  'sat.model.hubble':
+    'O Telescópio Espacial Hubble tem um modelo 3D (NASA 3D Resources). Você pode inspecioná-lo ou aproximar-se na cena: ele é mostrado em um tamanho ampliado fixo, na posição calculada.',
+  'sat.model.aqua':
+    'O satélite Aqua (sistema de observação da Terra da NASA) tem um modelo 3D (NASA 3D Resources). Você pode inspecioná-lo ou aproximar-se na cena: ele é mostrado em um tamanho ampliado fixo, na posição calculada.',
+  'sat.model.terra':
+    'O satélite Terra (sistema de observação da Terra da NASA) tem um modelo 3D (NASA 3D Resources). Você pode inspecioná-lo ou aproximar-se na cena: ele é mostrado em um tamanho ampliado fixo, na posição calculada.',
   'sat.model.none':
     'Não há modelo 3D deste objeto: continua sendo um ponto em vez de uma forma inventada.',
   'sat.source':

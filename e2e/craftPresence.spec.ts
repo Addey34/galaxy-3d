@@ -397,6 +397,63 @@ test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modè
   expect(glb.length).toBeGreaterThanOrEqual(2);
 });
 
+test('Hubble, Aqua, Terra : la fiche ouvre leur inspection et propose « Approcher », le modèle de Hubble ne représente jamais un autre satellite', async ({
+  page,
+}) => {
+  // GAL-OBJECT-COVERAGE-001 : la table `CRAFT_SATELLITES` donne un modèle à trois satellites de plus que l'ISS.
+  await page.setViewportSize(ISS_VIEWPORT);
+  test.setTimeout(300_000);
+  const glb: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('/craft/') && r.url().endsWith('.glb'))
+      glb.push(r.url());
+  });
+  await bootSatellites(page);
+  // Un bouton d'accès par satellite à modèle, dans les réglages (les points du canvas n'ont ni clic ni clavier).
+  for (const id of [
+    'satellites-craft',
+    'satellites-craft-hubble',
+    'satellites-craft-terra',
+    'satellites-craft-aqua',
+  ])
+    await expect(page.locator(`#${id}`), id).toBeAttached();
+  // La fiche de chacun : inspection et approche, la note nomme le bon satellite.
+  for (const [search, note] of [
+    ['HST', /Hubble/],
+    ['AQUA', /Aqua/],
+    ['TERRA', /Terra/],
+  ] as const) {
+    await openSatellite(page, search);
+    await expect(page.locator('#satellite-card-inspect'), search).toBeVisible();
+    await expect(
+      page.locator('#satellite-card-approach'),
+      search
+    ).toBeVisible();
+    await expect(page.locator('#satellite-card'), search).toContainText(note);
+  }
+  // Un satellite sans modèle n'a ni l'un ni l'autre.
+  await openSatellite(page, 'ATLAS CENTAUR 2');
+  await expect(page.locator('#satellite-card-inspect')).toBeHidden();
+  await expect(page.locator('#satellite-card-approach')).toBeHidden();
+
+  // Hubble : suivre, approcher, le modèle se pose ; passer à un autre satellite le retire sans le déplacer.
+  await openSatellite(page, 'HST');
+  await clickWhenInteractive(page, page.locator('#satellite-card-approach'));
+  const chip = page.locator('#craft-presence-chip');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  expect(glb.some((u) => u.includes('hubble-a'))).toBe(true);
+  await openSatellite(page, 'ATLAS CENTAUR 2');
+  await clickWhenInteractive(page, page.locator('#satellite-card-follow'));
+  await expect(page.locator('#satellite-overlay')).toHaveAttribute(
+    'data-following',
+    '694'
+  );
+  await expect(chip).toBeHidden({ timeout: 30_000 });
+  await expect(chip).toHaveAttribute('data-state', 'idle');
+});
+
 test('« Approcher » attend le morceau, le visiteur choisit autre chose : la commande périmée ne reprend pas la caméra', async ({
   page,
 }) => {

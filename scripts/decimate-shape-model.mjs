@@ -19,6 +19,11 @@
  * `--principal` : tourne le maillage dans ses axes principaux d'inertie (cf.
  * `alignToPrincipalAxes`), pour un corps dont le repère publié n'est pas celui de sa rotation.
  *
+ * `--metres-flagged` : table sommets/plaques « x y z drapeau » en MÈTRES, plaques « a b c drapeau »
+ * (Wild 2, SBN) ; `--planetocentric` : sommets « lat lon rayon drapeau » (degrés, km, Est) et
+ * plaques « a b c » (Hartley 2, SBN). Sans l'un des deux, un tel fichier serait lu en km comme
+ * « id x y z » : lire l'ÉTIQUETTE avant de choisir.
+ *
  * `--lon-lat` et `--west` (grilles seulement) : colonnes longitude puis latitude, et longitudes
  * comptées vers l'Ouest. Lire l'ÉTIQUETTE PDS avant de choisir : un sens de longitude inversé
  * donne un corps en miroir, que rien ne signale.
@@ -201,22 +206,54 @@ async function loadShape(path) {
     // PDS4 (petites lunes de Saturne, `hyperion_30k_plt.tab`) écrit x y z seuls et indexe à partir
     // de 0, ce que dit son étiquette XML (trois champs par enregistrement).
     const [vertices, plates] = first;
-    const numbered = lines[1].split(/\s+/).length === 4;
+    const numbered =
+      lines[1].split(/\s+/).length === 4 && !FLAGGED_METRES && !PLANETOCENTRIC;
     const pos = new Float32Array(vertices * 3);
+    let fillVertices = 0;
     for (let i = 0; i < vertices; i++) {
       const t = lines[1 + i].split(/\s+/).map(Number);
-      const o = numbered ? 1 : 0;
-      pos[i * 3] = t[o];
-      pos[i * 3 + 1] = t[o + 1];
-      pos[i * 3 + 2] = t[o + 2];
+      if (PLANETOCENTRIC) {
+        // « lat lon rayon drapeau » (Hartley 2, SBN) : degrés et km, longitude vers l'Est (étiquette
+        // PDS : repère planétocentrique, « pôles » sur le grand axe). Le pôle est UN point.
+        if (!(Math.abs(t[0]) <= 90) || !Number.isFinite(t[2]))
+          throw new Error(
+            `${path} : sommet planétocentrique illisible (ligne ${2 + i})`
+          );
+        const phi = (t[0] * Math.PI) / 180;
+        const lambda = (t[1] * Math.PI) / 180;
+        const c = Math.abs(t[0]) === 90 ? 0 : Math.cos(phi);
+        pos[i * 3] = t[2] * c * Math.cos(lambda);
+        pos[i * 3 + 1] = t[2] * c * Math.sin(lambda);
+        pos[i * 3 + 2] = t[2] * Math.sin(phi);
+      } else if (FLAGGED_METRES) {
+        // « x y z drapeau » en MÈTRES (Wild 2, SBN) ; drapeau 1 = point de l'ellipsoïde de
+        // remplissage (partie non vue), 0 = surface dérivée des images.
+        pos[i * 3] = t[0] / 1000;
+        pos[i * 3 + 1] = t[1] / 1000;
+        pos[i * 3 + 2] = t[2] / 1000;
+        if (t[3] === 1) fillVertices += 1;
+      } else {
+        const o = numbered ? 1 : 0;
+        pos[i * 3] = t[o];
+        pos[i * 3 + 1] = t[o + 1];
+        pos[i * 3 + 2] = t[o + 2];
+      }
     }
+    if (FLAGGED_METRES)
+      console.log(
+        `  ${fillVertices} sommets sur ${vertices} (${((100 * fillVertices) / vertices).toFixed(1)} %) viennent de l'ellipsoïde de remplissage, le reste est dérivé des images`
+      );
     // Base des indices LUE dans les données, jamais supposée d'après le nombre de colonnes :
     // PDS3 numérote les plaques depuis 1 (« id a b c »), les petites lunes de Saturne (PDS4)
     // depuis 0, et DAMIT depuis 1 SANS numéro de ligne (« a b c »). Plus petit indice 0 ou 1.
     const raw = new Array(plates * 3);
     for (let i = 0; i < plates; i++) {
       const t = lines[1 + vertices + i].split(/\s+/).map(Number);
-      const abc = t.length === 4 ? t.slice(1) : t;
+      const abc = FLAGGED_METRES
+        ? t.slice(0, 3)
+        : t.length === 4
+          ? t.slice(1)
+          : t;
       raw[i * 3] = abc[0];
       raw[i * 3 + 1] = abc[1];
       raw[i * 3 + 2] = abc[2];
@@ -344,6 +381,9 @@ function loadFirstMesh(path) {
 }
 
 const args = process.argv.slice(2);
+/** Variantes de tables sommets/plaques du SBN (étiquettes lues le 2026-12-03), à déclarer. */
+const FLAGGED_METRES = args.includes('--metres-flagged');
+const PLANETOCENTRIC = args.includes('--planetocentric');
 const zUp = args.includes('--z-up');
 const lonLat = args.includes('--lon-lat');
 const west = args.includes('--west');

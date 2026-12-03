@@ -5,7 +5,10 @@ import { describe, expect, it } from 'vitest';
 import {
   buildCraftModels,
   CRAFT_MODELS,
+  CRAFT_SATELLITES,
+  craftModelFor,
   DRACO_DECODER_DIR,
+  isCraftSatelliteTarget,
 } from '@/config/craftModels';
 import { SPACECRAFT_ORDER } from '@/registry/spacecraft';
 import filesFile from './files.json';
@@ -76,6 +79,39 @@ describe('registre des modèles d’engins', () => {
     }
   });
 
+  it('une dimension documentée a sa grandeur, ses quatre langues et une source lue à une date, jamais le volume du modèle', () => {
+    let seen = 0;
+    for (const model of modelsFile.models) {
+      const dimensions = (
+        model as {
+          dimensions?: {
+            id: string;
+            valueM: number;
+            label: Record<string, string>;
+            source: { name: string; url: string; asOf: string };
+          }[];
+        }
+      ).dimensions;
+      if (!dimensions) continue;
+      const ids = new Set<string>();
+      for (const d of dimensions) {
+        seen += 1;
+        expect(ids.has(d.id), `${model.id} : ${d.id} en double`).toBe(false);
+        ids.add(d.id);
+        expect(d.valueM, `${model.id}/${d.id}`).toBeGreaterThan(0);
+        for (const l of LOCALES)
+          expect(d.label[l], `${model.id}/${d.id} ${l}`).toBeTruthy();
+        expect(d.source.url, `${model.id}/${d.id}`).toMatch(/^https:\/\//);
+        expect(d.source.asOf, `${model.id}/${d.id}`).toMatch(
+          /^\d{4}-\d{2}-\d{2}$/
+        );
+        expect(d.source.name.trim().length).toBeGreaterThan(10);
+      }
+    }
+    // Sans cette borne, la boucle passerait sur un registre sans dimension.
+    expect(seen).toBeGreaterThanOrEqual(3);
+  });
+
   it('une pièce déclarée existe dans le fichier (le nom du noeud est celui de la NASA)', () => {
     for (const model of modelsFile.models) {
       const names = nodeNames(readFileSync(glbPath(model.id)));
@@ -90,12 +126,40 @@ describe('registre des modèles d’engins', () => {
     for (const model of CRAFT_MODELS)
       for (const target of model.targets) {
         expect(
-          target === 'iss' || SPACECRAFT_ORDER.includes(target),
+          isCraftSatelliteTarget(target) || SPACECRAFT_ORDER.includes(target),
           `cible inconnue : ${target}`
         ).toBe(true);
         expect(seen.has(target), `cible en double : ${target}`).toBe(false);
         seen.add(target);
       }
+  });
+
+  it('chaque satellite de la couche qui a un modèle a sa cible au registre, un numéro NORAD unique et ses deux phrases', () => {
+    // La table `CRAFT_SATELLITES` est la seule à dire quels objets de la couche des satellites ont un modèle :
+    // une ligne sans modèle servirait un bouton mort, un modèle de satellite sans ligne resterait inaccessible.
+    const norad = new Set<number>();
+    for (const craft of CRAFT_SATELLITES) {
+      expect(norad.has(craft.noradId), `NORAD en double ${craft.noradId}`).toBe(
+        false
+      );
+      norad.add(craft.noradId);
+      expect(craftModelFor(craft.target), craft.target).not.toBeNull();
+      expect(
+        SPACECRAFT_ORDER.includes(craft.target),
+        `${craft.target} est une sonde du registre : elle n'a pas de ligne ici`
+      ).toBe(false);
+    }
+    // Toute cible qui n'est pas une sonde du registre est un satellite de la table.
+    for (const model of CRAFT_MODELS)
+      for (const target of model.targets)
+        if (!SPACECRAFT_ORDER.includes(target))
+          expect(isCraftSatelliteTarget(target), target).toBe(true);
+    expect(CRAFT_SATELLITES.map((c) => c.target)).toEqual([
+      'iss',
+      'hubble',
+      'terra',
+      'aqua',
+    ]);
   });
 
   it('un modèle sans fichier, un fichier sans modèle ou un doublon sont refusés', () => {

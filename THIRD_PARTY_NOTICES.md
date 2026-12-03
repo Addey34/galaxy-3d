@@ -348,6 +348,21 @@ moon Dimorphos.
   shared by its three levels. It carries the OSIRIS texture of group 2b of the texture notices
   above (until 2026-10-06, a uniform colour at geometric albedo 0.065).
 
+`public/assets/models/wild-2/wild-2_shape_{1k,2k}.glb`: comet 81P/Wild 2.
+
+- **Source**: NASA PDS Small Bodies Node, `SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1`
+  (`WILD2_CART_FULL.TAB`, read on 2026-12-03 from `pdssbn.astro.umd.edu/holdings/`), the plate
+  model of the Stardust navigation-camera images (Kirk et al., LPSC 36, 2005, #2244).
+- **Data credit**: NASA Stardust. Distributed by NASA PDS without restriction.
+- **What is measured and what is not**: the table flags each vertex. 2 329 of its 8 761 vertices,
+  and 48.0 % of the surface by area, come from the best-fitting triaxial ellipsoid
+  (1.350 x 2.002 x 2.607 km) that fills the half of the nucleus that was not lit and seen; a
+  further 11.5 % of the area joins the two. The credit shown with the model says so.
+- **Modification**: coordinates read in metres and converted to kilometres by
+  `scripts/decimate-shape-model.mjs` (`--metres-flagged`), pole brought onto +Y, decimated.
+  Uniform colour at the geometric albedo 0.03 +/- 0.015 of Brownlee et al. (2004), *Science* 304,
+  1764 (the JPL SBDB publishes none).
+
 ### Moons, a comet and main-belt asteroids (parity pass, 2026-09-22)
 
 Same pipeline. Where a body already has a real surface texture, the model carries no baked colour:
@@ -602,7 +617,7 @@ redistribution bundle.
 ## Spacecraft 3D models and the Draco decoder
 
 - **Spacecraft models** under `public/assets/models/craft/` from the GitHub repository (ISS, James Webb Space Telescope, Juno, Voyager,
-  Cassini-Huygens, Parker Solar Probe, Rosetta, OSIRIS-REx): NASA 3D Resources, repository `nasa/NASA-3D-Resources`
+  Cassini-Huygens, Hubble Space Telescope (A), Terra, Aqua (B), Parker Solar Probe, Rosetta, OSIRIS-REx): NASA 3D Resources, repository `nasa/NASA-3D-Resources`
   at a pinned commit, copied byte for byte. The repository README states the assets are "free and without
   copyright", and NASA's Images and Media Usage Guidelines (read on 2026-11-23) say content used to render
   3D models is generally not subject to copyright in the United States. No endorsement by NASA is implied.

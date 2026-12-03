@@ -12,6 +12,23 @@
         "es": "Estación Espacial Internacional",
         "pt-BR": "Estação Espacial Internacional"
       },
+      "dimensions": [
+        {
+          "id": "length",
+          "valueM": 109,
+          "label": {
+            "en": "End-to-end length",
+            "fr": "Longueur de bout en bout",
+            "es": "Longitud de extremo a extremo",
+            "pt-BR": "Comprimento de ponta a ponta"
+          },
+          "source": {
+            "name": "NASA, space station facts and figures (356 ft)",
+            "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+            "asOf": "2026-12-03"
+          }
+        }
+      ],
       "parts": []
     },
     {
@@ -78,6 +95,77 @@
           }
         }
       ]
+    },
+    {
+      "id": "hubble-a",
+      "targets": [
+        "hubble"
+      ],
+      "name": {
+        "en": "Hubble Space Telescope",
+        "fr": "Télescope spatial Hubble",
+        "es": "Telescopio Espacial Hubble",
+        "pt-BR": "Telescópio Espacial Hubble"
+      },
+      "dimensions": [
+        {
+          "id": "length",
+          "valueM": 13.2,
+          "label": {
+            "en": "Length",
+            "fr": "Longueur",
+            "es": "Longitud",
+            "pt-BR": "Comprimento"
+          },
+          "source": {
+            "name": "NASA Hubble overview (43.5 ft)",
+            "url": "https://science.nasa.gov/mission/hubble/overview/",
+            "asOf": "2026-12-03"
+          }
+        },
+        {
+          "id": "diameter",
+          "valueM": 4.2,
+          "label": {
+            "en": "Diameter at the widest point",
+            "fr": "Diamètre au plus large",
+            "es": "Diámetro en el punto más ancho",
+            "pt-BR": "Diâmetro no ponto mais largo"
+          },
+          "source": {
+            "name": "NASA Hubble overview (14 ft)",
+            "url": "https://science.nasa.gov/mission/hubble/overview/",
+            "asOf": "2026-12-03"
+          }
+        }
+      ],
+      "parts": []
+    },
+    {
+      "id": "terra",
+      "targets": [
+        "terra"
+      ],
+      "name": {
+        "en": "Terra satellite",
+        "fr": "Satellite Terra",
+        "es": "Satélite Terra",
+        "pt-BR": "Satélite Terra"
+      },
+      "parts": []
+    },
+    {
+      "id": "aqua-b",
+      "targets": [
+        "aqua"
+      ],
+      "name": {
+        "en": "Aqua satellite",
+        "fr": "Satellite Aqua",
+        "es": "Satélite Aqua",
+        "pt-BR": "Satélite Aqua"
+      },
+      "parts": []
     },
     {
       "id": "parker-solar-probe",

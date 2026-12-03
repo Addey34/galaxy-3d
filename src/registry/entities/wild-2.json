@@ -21,6 +21,23 @@
     "kind": "comet",
     "color": "0x7fa0ff",
     "fallbackColor": "0x4e4e4e",
+    "model": {
+      "resolutions": [
+        "2k",
+        "1k"
+      ],
+      "extentRatio": 1.46,
+      "radiusMismatch": "Le rayon affiché, 2,0 km, vient du diamètre de 4,0 km que la SBDB publie (Lamy et al. 2004, avant le survol). Le modèle de Kirk et al. issu des images de Stardust a un rayon équivalent-volume de 1,90 km. Deux mesures publiées différentes ; la forme vient du modèle, la taille du catalogue.",
+      "albedo": 0.03,
+      "albedoSource": "Brownlee et al. 2004, Science 304, 1764 : albédo géométrique préliminaire 0.03 +/- 0.015 (relevé au PDF de l'article, la SBDB n'en publie pas)",
+      "colourSource": null,
+      "credit": {
+        "en": "NASA Stardust, plate shape model of Wild 2 (NASA PDS Small Bodies Node, SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1, from the Stardust navigation camera, Kirk et al. 2005), decimated for the web. Only about 48 % of the surface was lit and seen during the flyby; the rest of the model is the best-fitting ellipsoid (1.350 x 2.002 x 2.607 km), not a measurement.",
+        "fr": "NASA Stardust, modèle de forme en plaques de Wild 2 (NASA PDS Small Bodies Node, SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1, issu de la caméra de navigation de Stardust, Kirk et al. 2005), décimé pour le web. Environ 48 % seulement de la surface a été éclairée et vue lors du survol ; le reste du modèle est l’ellipsoïde le mieux ajusté (1,350 x 2,002 x 2,607 km), pas une mesure.",
+        "es": "NASA Stardust, modelo de forma en placas de Wild 2 (NASA PDS Small Bodies Node, SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1, de la cámara de navegación de Stardust, Kirk et al. 2005), diezmado para la web. Solo cerca del 48 % de la superficie estuvo iluminada y se vio durante el sobrevuelo; el resto del modelo es el elipsoide que mejor se ajusta (1,350 x 2,002 x 2,607 km), no una medición.",
+        "pt-BR": "NASA Stardust, modelo de forma em placas de Wild 2 (NASA PDS Small Bodies Node, SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1, da câmera de navegação da Stardust, Kirk et al. 2005), decimado para a web. Apenas cerca de 48 % da superfície foi iluminada e vista durante o sobrevoo; o resto do modelo é o elipsoide de melhor ajuste (1,350 x 2,002 x 2,607 km), não uma medição."
+      }
+    },
     "description": {
       "en": "A comet about 4 kilometres across. NASA’s Stardust flew past it in January 2004, collected particles of its dust and returned them to Earth in January 2006.",
       "fr": "Une comète d’environ 4 kilomètres. La sonde Stardust de la NASA l’a survolée en janvier 2004, a recueilli des particules de sa poussière et les a rapportées sur Terre en janvier 2006.",

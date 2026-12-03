@@ -22,6 +22,9 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/atmosphereBlock.ts': 'cardBlocks',
   'ui/citiesBlock.ts': 'cardBlocks',
   'ui/craftBlock.ts': 'cardBlocks',
+  // La table des satellites à modèle nomme les clés de leurs phrases ; ses lecteurs (couche et fiche des
+  // satellites) attendent `loadDeferredMessages()` avant de les lire.
+  'config/craftModels.ts': 'satelliteLayer',
   'ui/craftInspector.ts': 'craftInspector',
   'ui/craftPresence.ts': 'craftPresence',
   'ui/satelliteLayer.ts': 'satelliteLayer',

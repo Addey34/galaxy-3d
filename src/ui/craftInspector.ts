@@ -20,6 +20,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CraftScene } from '@/components/craft/CraftScene';
 import {
   craftModelById,
+  isCraftSatelliteTarget,
   type CraftModel,
   type CraftPart,
 } from '@/config/craftModels';
@@ -440,7 +441,7 @@ export async function setupCraftInspector(
 
     // Les instruments DÉCLARÉS par l'archive PDS, quand la sonde en a une (jamais déduits du modèle).
     const target = model.targets[0];
-    if (target && target !== 'iss')
+    if (target && !isCraftSatelliteTarget(target))
       void import('@/config/instruments')
         .then(async (m) => {
           const archive = await m.loadSpacecraftArchive(target);
@@ -492,4 +493,27 @@ function renderFacts(list: HTMLElement, model: CraftModel): void {
       hash: model.sha256.slice(0, 12),
     })
   );
+  // Les dimensions DOCUMENTÉES (source nommée), distinguées de la taille de présentation du modèle.
+  if (model.dimensions?.length) {
+    row(t('craft.dimensionsNote'));
+    const number = new Intl.NumberFormat(getLocale(), {
+      maximumFractionDigits: 1,
+    });
+    for (const dimension of model.dimensions) {
+      const li = el('li');
+      li.append(
+        t('craft.dimension', {
+          label: localized(dimension.label),
+          value: number.format(dimension.valueM),
+        }) + ' '
+      );
+      const link = el('a', 'cv-link');
+      link.href = dimension.source.url;
+      link.rel = 'noopener noreferrer';
+      link.target = '_blank';
+      link.textContent = `${dimension.source.name}, ${dimension.source.asOf}`;
+      li.append(link);
+      list.append(li);
+    }
+  }
 }

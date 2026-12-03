@@ -10,6 +10,7 @@
  */
 import filesFile from '@/registry/craft/files.json';
 import modelsFile from '@/registry/craft/models.json';
+import type { CardMessageKey } from '@/i18n/dict-card-en';
 import type { LocalizedText } from '@/types';
 import { heavyAssetUrl } from './assetOrigin';
 
@@ -19,12 +20,28 @@ export interface CraftPart {
   label: LocalizedText;
 }
 
+/**
+ * UNE DIMENSION DOCUMENTÉE de l'engin, lue chez une source nommée (GAL-OBJECT-COVERAGE-001). Jamais tirée du
+ * fichier glTF : le volume englobant d'un modèle n'est pas une source de dimension physique, et le modèle est
+ * montré à une échelle de présentation agrandie qui n'est pas celle-ci.
+ */
+export interface CraftDimension {
+  /** Identifiant stable de la grandeur (`length`, `diameter`…). */
+  id: string;
+  /** Valeur en mètres, telle que la source la publie (conversion d'unité comprise, dite dans le nom de la source). */
+  valueM: number;
+  label: LocalizedText;
+  source: { name: string; url: string; asOf: string };
+}
+
 export interface CraftModel {
   id: string;
   /** Les engins servis : ids du registre des sondes, ou `iss`. */
   targets: readonly string[];
   name: LocalizedText;
   parts: readonly CraftPart[];
+  /** Dimensions documentées (source nommée et lue à une date), absentes tant qu'aucune n'a été lue à la source. */
+  dimensions?: readonly CraftDimension[];
   /** Où le navigateur lit le fichier (origine des gros fichiers). */
   url: string;
   sourceUrl: string;
@@ -83,6 +100,9 @@ export function buildCraftModels(
       targets: model.targets,
       name: model.name as LocalizedText,
       parts: model.parts as CraftPart[],
+      ...('dimensions' in model && model.dimensions
+        ? { dimensions: model.dimensions as CraftDimension[] }
+        : {}),
       url: heavyAssetUrl(`${CRAFT_MODEL_DIR}/${model.id}.glb`),
       sourceUrl: file.sourceUrl,
       repository: file.repository ?? files.repository,
@@ -114,4 +134,56 @@ export function craftModelFor(target: string): CraftModel | null {
 
 export function craftModelById(id: string): CraftModel | null {
   return CRAFT_MODELS.find((m) => m.id === id) ?? null;
+}
+
+/**
+ * LES SATELLITES DE LA COUCHE (CelesTrak) DONT L'ENGIN A UN MODÈLE : le numéro NORAD qui relie un objet de
+ * la couche à la cible du registre, et les deux phrases (bouton, note de fiche) qui le nomment. L'ISS
+ * l'était seule, en dur, dans trois modules ; Hubble, Terra et Aqua le sont depuis GAL-OBJECT-COVERAGE-001. Ajouter un
+ * satellite à modèle = une ligne ici, sa cible dans `registry/craft/models.json` et ses deux phrases.
+ * `registry/craft/craft.test.ts` confronte chaque ligne au registre (cible, modèle, numéros uniques).
+ */
+export interface CraftSatellite {
+  /** Numéro NORAD de l'objet dans le fichier d'éléments de la couche. */
+  readonly noradId: number;
+  /** La cible du registre des modèles (`models.json`, `targets`) : jamais une sonde du registre. */
+  readonly target: string;
+  readonly buttonKey: CardMessageKey;
+  readonly noteKey: CardMessageKey;
+}
+
+export const CRAFT_SATELLITES: readonly CraftSatellite[] = [
+  {
+    noradId: 25544,
+    target: 'iss',
+    buttonKey: 'craft.issButton',
+    noteKey: 'sat.model.iss',
+  },
+  {
+    noradId: 20580,
+    target: 'hubble',
+    buttonKey: 'craft.hubbleButton',
+    noteKey: 'sat.model.hubble',
+  },
+  {
+    noradId: 25994,
+    target: 'terra',
+    buttonKey: 'craft.terraButton',
+    noteKey: 'sat.model.terra',
+  },
+  {
+    noradId: 27424,
+    target: 'aqua',
+    buttonKey: 'craft.aquaButton',
+    noteKey: 'sat.model.aqua',
+  },
+];
+
+export function craftSatelliteByNorad(noradId: number): CraftSatellite | null {
+  return CRAFT_SATELLITES.find((s) => s.noradId === noradId) ?? null;
+}
+
+/** Vrai pour une cible qui est un satellite de la couche (et non une sonde du registre des engins). */
+export function isCraftSatelliteTarget(target: string): boolean {
+  return CRAFT_SATELLITES.some((s) => s.target === target);
 }
