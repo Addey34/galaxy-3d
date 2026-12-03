@@ -2,7 +2,11 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { blockExternalNetwork } from './netBlock';
-import { clickWhenCalm } from './mainThread';
+import {
+  clickWhenCalm,
+  clickWhenInteractive,
+  waitForInteractiveMainThread,
+} from './mainThread';
 import { openSettingsTab } from './settingsTab';
 
 /**
@@ -67,6 +71,17 @@ async function setDate(page: Page, day: string): Promise<void> {
     })
     .toMatch(new RegExp(`^${day}`));
 }
+
+/**
+ * FENÊTRE RÉDUITE POUR LES SCÉNARIOS DE L'ISS (GAL-CI-CRAFT-STABILITY-001). En rendu logiciel (le rendu d'un runner de CI)
+ * le modèle de l'ISS (174 440 triangles) coûte un nombre de PIXELS : mesuré avec `scripts/measure-iss-presence-load.mjs`
+ * (SwiftShader, frein CPU x4, deux passages), la latence d'une action de Playwright avec le modèle posé est de 3,4 à 4,4 s
+ * en 1280 x 720 et de 0,46 à 0,49 s en 640 x 360, pour une image de 450 à 830 ms contre 50 à 67 ms. Le run `47178225311`
+ * (EPYC 7763) avait vu chaque geste durer plusieurs secondes puis un clic dépasser les 15 s de `actionTimeout`. Ces scénarios
+ * vérifient l'identité du satellite, le retrait du modèle, les marqueurs et les géométries, pas la mise en page : la taille
+ * de la fenêtre n'y change aucune assertion.
+ */
+const ISS_VIEWPORT = { width: 640, height: 360 } as const;
 
 test('Juno : approcher, gestes, hors couverture, retour sans modèle fantôme', async ({
   page,
@@ -235,6 +250,7 @@ test('en français, le bandeau dit la même chose et tient dans 390 px', async (
 test('ISS : suivre, approcher, le modèle se pose sur le suivi, arrêter le retire', async ({
   page,
 }) => {
+  await page.setViewportSize(ISS_VIEWPORT);
   test.setTimeout(300_000);
   await page.route('**/satellites/elements.json', (route) =>
     route.fulfill({
@@ -267,19 +283,21 @@ test('ISS : suivre, approcher, le modèle se pose sur le suivi, arrêter le reti
   await page.locator('#satellite-search').press('Enter');
   await expect(page.locator('#satellite-card')).toBeVisible();
   await expect(page.locator('#satellite-card-approach')).toBeVisible();
-  await page.locator('#satellite-card-approach').click();
+  await clickWhenInteractive(page, page.locator('#satellite-card-approach'));
   const chip = page.locator('#craft-presence-chip');
   await expect(chip).toHaveAttribute('data-state', 'shown', {
     timeout: 90_000,
   });
   // Arrêter le suivi : le sujet disparaît, le modèle part.
-  await page.locator('#satellite-card-follow').click();
+  await clickWhenInteractive(page, page.locator('#satellite-card-follow'));
   await expect(chip).toBeHidden({ timeout: 30_000 });
   await expect(chip).toHaveAttribute('data-state', 'idle');
 });
 
 /** Ouvre la fiche d'un satellite par son nom (même chemin que la recherche au clavier). */
 async function openSatellite(page: Page, name: string): Promise<void> {
+  // Le modèle de l'ISS (174 440 triangles) pèse en rendu logiciel : on attend que le fil réponde avant d'agir.
+  await waitForInteractiveMainThread(page);
   // Le champ vit dans les réglages (onglet scène) : une autre surface le masque, on le rouvre.
   if (!(await page.locator('#satellite-search').isVisible())) {
     await page.locator('#settings-trigger').dispatchEvent('click');
@@ -333,6 +351,7 @@ const geometries = (page: Page): Promise<number> =>
 test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modèle de l’ISS ne représente jamais l’autre', async ({
   page,
 }) => {
+  await page.setViewportSize(ISS_VIEWPORT);
   test.setTimeout(360_000);
   const glb: string[] = [];
   page.on('request', (r) => {
@@ -341,7 +360,7 @@ test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modè
   await bootSatellites(page);
   const before = await geometries(page);
   await openSatellite(page, 'ISS');
-  await page.locator('#satellite-card-approach').click();
+  await clickWhenInteractive(page, page.locator('#satellite-card-approach'));
   const chip = page.locator('#craft-presence-chip');
   await expect(chip).toHaveAttribute('data-state', 'shown', {
     timeout: 90_000,
@@ -354,7 +373,7 @@ test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modè
 
   // Passage DIRECT à un autre satellite, sans arrêter le suivi : le modèle part, le cadrage revient, rien de l'ISS.
   await openSatellite(page, 'ATLAS CENTAUR 2');
-  await page.locator('#satellite-card-follow').click();
+  await clickWhenInteractive(page, page.locator('#satellite-card-follow'));
   await expect(page.locator('#satellite-overlay')).toHaveAttribute(
     'data-following',
     '694'
@@ -371,7 +390,7 @@ test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modè
 
   // Retour à l'ISS : une session propre, un modèle, le bandeau.
   await openSatellite(page, 'ISS');
-  await page.locator('#satellite-card-approach').click();
+  await clickWhenInteractive(page, page.locator('#satellite-card-approach'));
   await expect(chip).toHaveAttribute('data-state', 'shown', {
     timeout: 90_000,
   });
@@ -381,6 +400,7 @@ test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modè
 test('« Approcher » attend le morceau, le visiteur choisit autre chose : la commande périmée ne reprend pas la caméra', async ({
   page,
 }) => {
+  await page.setViewportSize(ISS_VIEWPORT);
   test.setTimeout(240_000);
   let release: () => void = () => undefined;
   const gate = new Promise<void>((resolve) => (release = resolve));

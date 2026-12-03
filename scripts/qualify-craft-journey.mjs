@@ -66,7 +66,9 @@ const browser = await chromium.launch({
     ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
     : ['--use-angle=d3d11', '--ignore-gpu-blocklist'],
 });
+// Service worker bloqué : ses requêtes passeraient à côté de l'interception du fichier des satellites (build de production).
 const context = await browser.newContext({
+  serviceWorkers: 'block',
   viewport: { width: 1280, height: 800 },
 });
 await context.addInitScript(() => {
