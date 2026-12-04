@@ -1,0 +1,140 @@
+{
+  "id": "moon-lroc-nac-apollo16-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO16LOA/NAC_ROI_APOLLO16LOA_E090S0155_5M.IMG",
+    "bytes": 133063408,
+    "sha256": "d7de0462a7a8c09fb09cbca05f25dabc43ae6c9f1581e90099470a1bee1c072b",
+    "width": 3658,
+    "height": 9093,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_APOLLO16LOA_E090S0155_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2020-08-29T03:59:50",
+    "productWidth": 3658,
+    "productHeight": 9093,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 15.47,
+    "centerLongitude": -9.01,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.00007457613924444217,
+      "MINIMUM_LATITUDE": 0.00006207340775077341,
+      "WESTERNMOST_LONGITUDE": -0.00005936115576687939,
+      "EASTERNMOST_LONGITUDE": -0.00012357674874152735
+    }
+  },
+  "region": {
+    "bbox": [
+      15.171393208034429,
+      -9.760300094157591,
+      15.797232759432063,
+      -8.260960497310414
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      10,
+      11,
+      12
+    ],
+    "dnPerUnit": 1075.6,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 92.674,
+      "regionMean": 0.086161,
+      "samples": 119033,
+      "correlation": -0.214,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 32012329,
+      "nullSamples": 1249865,
+      "meanReflectance": 0.08618513299238699,
+      "maxReflectance": 1.1813737154006958,
+      "clippedHighFraction": 0.0016068184229894675,
+      "zeroFraction": 0.00012148444432143628
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 0,
+        "skipped": 10
+      },
+      "10": {
+        "written": 14,
+        "skipped": 26
+      },
+      "11": {
+        "written": 93,
+        "skipped": 59
+      },
+      "12": {
+        "written": 422,
+        "skipped": 118
+      }
+    },
+    "probes": [
+      {
+        "level": 10,
+        "row": 563,
+        "column": 1112
+      },
+      {
+        "level": 12,
+        "row": 2253,
+        "column": 4448
+      }
+    ],
+    "provenance": {
+      "site": "Apollo 16",
+      "incidence": "Low Sun",
+      "imageStart": "2012-05-28T12:06:48.215Z",
+      "imageStop": "2012-05-28T14:06:24.422Z",
+      "sigma0": 0.72,
+      "mapProjectionDtm": "GLD100 with LOLA 30M POLE [SCHOLTENETAL2012]",
+      "radiusSource": "GLD100 with LOLA 30M POLE [SCHOLTENETAL2012]",
+      "images": [
+        {
+          "id": "M192846075R",
+          "incidenceDeg": 71,
+          "pixelScaleM": 0.93
+        },
+        {
+          "id": "M192846075L",
+          "incidenceDeg": 71,
+          "pixelScaleM": 0.92
+        },
+        {
+          "id": "M192853222R",
+          "incidenceDeg": 71,
+          "pixelScaleM": 0.9
+        },
+        {
+          "id": "M192853222L",
+          "incidenceDeg": 71,
+          "pixelScaleM": 0.9
+        }
+      ],
+      "readme": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO16LOA/NAC_ROI_APOLLO16LOA_E090S0155_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 10,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "8d298d7d7c0a",
+  "tileCount": 529,
+  "totalBytes": 8431316
+}

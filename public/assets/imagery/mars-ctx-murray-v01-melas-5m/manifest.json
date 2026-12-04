@@ -1,0 +1,734 @@
+{
+  "id": "mars-ctx-murray-v01-melas-5m",
+  "body": "mars",
+  "source": {
+    "url": "https://murray-lab.caltech.edu/CTX/V01/tiles/MurrayLab_GlobalCTXMosaic_V01_E-076_N-12.zip",
+    "bytes": 1799470191,
+    "sha256": "430c957ba16d1748dcb3fac9aebbc4bd9c6919e1696e9d7b7ab144dc39e4dc5b",
+    "width": 37516,
+    "height": 20845,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits non compresse, dans un ZIP (Murray Lab)",
+    "productId": "MurrayLab_GlobalCTXMosaic_V01_E-076_N-12",
+    "productVersion": "V01",
+    "productCreated": "2023-02-27",
+    "window": {
+      "west": -75.9375,
+      "east": -72.7734375,
+      "south": -11.953125,
+      "north": -10.1953125
+    },
+    "quad": "E-076_N-12",
+    "pixelsPerDegree": 11854.999999999973,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "west": -1.4210854715202004e-14,
+      "north": -1.7763568394002505e-15,
+      "east": 0,
+      "south": -1.0658141036401503e-14
+    }
+  },
+  "region": {
+    "bbox": [
+      -75.93774778574442,
+      -11.95335301560524,
+      -72.77317587515817,
+      -10.195023196963314
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "dnPerUnit": 0.765,
+    "toneMatch": {
+      "reference": "Viking Colorized Global Mosaic 232 m (Trek), niveau 7, luminance de Rec. 709 sur les niveaux sRGB",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 89.179,
+      "regionMean": 116.559,
+      "samples": 184320,
+      "correlation": -0.236,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 782021020,
+      "nullSamples": 0,
+      "meanReflectance": 116.56113305880193,
+      "maxReflectance": 253,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 45,
+        "skipped": 32
+      },
+      "10": {
+        "written": 180,
+        "skipped": 60
+      },
+      "11": {
+        "written": 720,
+        "skipped": 116
+      },
+      "12": {
+        "written": 2880,
+        "skipped": 228
+      },
+      "13": {
+        "written": 11520,
+        "skipped": 452
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 287,
+        "column": 300
+      },
+      {
+        "level": 13,
+        "row": 4599,
+        "column": 4808
+      }
+    ],
+    "provenance": {
+      "source": "carte des raccords du quad (SeamMap.shp/.dbf), polygones à aire commune avec la fenêtre",
+      "imageCount": 66,
+      "imageStart": "2006-12-18T18:08:44Z",
+      "imageStop": "2018-06-06T19:16:56Z",
+      "incidenceDegRange": [
+        32.78,
+        60.63
+      ],
+      "localTimeHoursRange": [
+        14.16,
+        16.03
+      ],
+      "nativePixelWidthMRange": [
+        5.16,
+        7.9
+      ],
+      "images": [
+        {
+          "id": "P02_001852_1686_XI_11S073W_00",
+          "imageTime": "2006-12-18T18:08:44Z",
+          "incidenceDeg": 57.789,
+          "localTime": 15.57,
+          "pixelWidthM": 5.58,
+          "orbit": 1852,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P04_002630_1686_XI_11S073W_00",
+          "imageTime": "2007-02-17T09:06:03Z",
+          "incidenceDeg": 55.81,
+          "localTime": 15.71,
+          "pixelWidthM": 5.32,
+          "orbit": 2630,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P05_002907_1706_XN_09S075W_00",
+          "imageTime": "2007-03-10T23:08:01Z",
+          "incidenceDeg": 55.27,
+          "localTime": 15.73,
+          "pixelWidthM": 5.219998,
+          "orbit": 2907,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P05_003052_1696_XN_10S074W_00",
+          "imageTime": "2007-03-22T06:17:31Z",
+          "incidenceDeg": 54.64,
+          "localTime": 15.71,
+          "pixelWidthM": 5.219998,
+          "orbit": 3052,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P06_003329_1723_XI_07S076W_02",
+          "imageTime": "2007-04-12T20:18:16Z",
+          "incidenceDeg": 54.02,
+          "localTime": 15.65,
+          "pixelWidthM": 5.299998,
+          "orbit": 3329,
+          "quad": "E-080_N-12"
+        },
+        {
+          "id": "P08_004041_1696_XI_10S073W_00",
+          "imageTime": "2007-06-07T07:48:44Z",
+          "incidenceDeg": 48.07,
+          "localTime": 15.23,
+          "pixelWidthM": 5.49,
+          "orbit": 4041,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P09_004397_1697_XI_10S075W_00",
+          "imageTime": "2007-07-05T01:34:33Z",
+          "incidenceDeg": 41.789,
+          "localTime": 14.75,
+          "pixelWidthM": 5.94,
+          "orbit": 4397,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P10_005030_1688_XI_11S075W_00",
+          "imageTime": "2007-08-23T09:20:58Z",
+          "incidenceDeg": 35.658,
+          "localTime": 14.39,
+          "pixelWidthM": 5.219998,
+          "orbit": 5030,
+          "quad": "E-076_N-16"
+        },
+        {
+          "id": "P11_005320_1695_XI_10S073W_00",
+          "imageTime": "2007-09-14T23:41:54Z",
+          "incidenceDeg": 33.539,
+          "localTime": 14.25,
+          "pixelWidthM": 5.299998,
+          "orbit": 5320,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P12_005808_1684_XN_11S075W_00",
+          "imageTime": "2007-10-23T00:19:41Z",
+          "incidenceDeg": 33.25,
+          "localTime": 14.25,
+          "pixelWidthM": 5.19,
+          "orbit": 5808,
+          "quad": "E-076_N-16"
+        },
+        {
+          "id": "P17_007522_1692_XI_10S075W_00",
+          "imageTime": "2008-03-04T14:04:13Z",
+          "incidenceDeg": 51.009,
+          "localTime": 14.91,
+          "pixelWidthM": 5.219998,
+          "orbit": 7522,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P17_007601_1695_XN_10S072W_00",
+          "imageTime": "2008-03-10T17:50:04Z",
+          "incidenceDeg": 51.329,
+          "localTime": 14.91,
+          "pixelWidthM": 5.32,
+          "orbit": 7601,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "P17_007812_1688_XN_11S074W_00",
+          "imageTime": "2008-03-27T04:30:18Z",
+          "incidenceDeg": 54.048,
+          "localTime": 15,
+          "pixelWidthM": 5.309999,
+          "orbit": 7812,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B05_011504_1700_XN_10S075W_00",
+          "imageTime": "2009-01-08T21:37:06Z",
+          "incidenceDeg": 60.31,
+          "localTime": 16.03,
+          "pixelWidthM": 7.049998,
+          "orbit": 11504,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B06_011873_1678_XI_12S073W_00",
+          "imageTime": "2009-02-06T15:40:37Z",
+          "incidenceDeg": 55.189,
+          "localTime": 15.75,
+          "pixelWidthM": 5.69,
+          "orbit": 11873,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B07_012361_1687_XI_11S074W_00",
+          "imageTime": "2009-03-16T16:16:09Z",
+          "incidenceDeg": 53.189,
+          "localTime": 15.66,
+          "pixelWidthM": 5.2,
+          "orbit": 12361,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B07_012427_1687_XN_11S075W_00",
+          "imageTime": "2009-03-21T19:41:55Z",
+          "incidenceDeg": 53.649,
+          "localTime": 15.66,
+          "pixelWidthM": 5.65,
+          "orbit": 12427,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B08_012572_1687_XI_11S074W_00",
+          "imageTime": "2009-04-02T02:52:34Z",
+          "incidenceDeg": 52.039,
+          "localTime": 15.57,
+          "pixelWidthM": 5.5,
+          "orbit": 12572,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B08_012638_1702_XN_09S076W_00",
+          "imageTime": "2009-04-07T06:18:54Z",
+          "incidenceDeg": 52.469,
+          "localTime": 15.56,
+          "pixelWidthM": 6.04,
+          "orbit": 12638,
+          "quad": "E-080_N-12"
+        },
+        {
+          "id": "B08_012862_1684_XN_11S073W_00",
+          "imageTime": "2009-04-24T17:12:25Z",
+          "incidenceDeg": 47.89,
+          "localTime": 15.25,
+          "pixelWidthM": 5.2,
+          "orbit": 12862,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B09_012994_1700_XN_10S075W_00",
+          "imageTime": "2009-05-05T00:03:53Z",
+          "incidenceDeg": 48.009,
+          "localTime": 15.22,
+          "pixelWidthM": 5.509998,
+          "orbit": 12994,
+          "quad": "E-080_N-12"
+        },
+        {
+          "id": "B11_013930_1681_XN_11S073W_00",
+          "imageTime": "2009-07-16T22:29:39Z",
+          "incidenceDeg": 33.969,
+          "localTime": 14.25,
+          "pixelWidthM": 6.36,
+          "orbit": 13930,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B11_014062_1697_XN_10S075W_00",
+          "imageTime": "2009-07-27T05:21:33Z",
+          "incidenceDeg": 34.969,
+          "localTime": 14.33,
+          "pixelWidthM": 5.25,
+          "orbit": 14062,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B17_016106_1698_XN_10S075W_00",
+          "imageTime": "2010-01-02T11:41:55Z",
+          "incidenceDeg": 48.908,
+          "localTime": 14.88,
+          "pixelWidthM": 5.669997,
+          "orbit": 16106,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B19_016963_1655_XI_14S073W_00",
+          "imageTime": "2010-03-10T06:18:49Z",
+          "incidenceDeg": 59.02,
+          "localTime": 15.13,
+          "pixelWidthM": 5.179998,
+          "orbit": 16963,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B19_017029_1669_XI_13S074W_00",
+          "imageTime": "2010-03-15T09:45:33Z",
+          "incidenceDeg": 58.899,
+          "localTime": 15.16,
+          "pixelWidthM": 5.24,
+          "orbit": 17029,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "B21_017952_1701_XN_09S076W_00",
+          "imageTime": "2010-05-26T07:56:43Z",
+          "incidenceDeg": 59.798,
+          "localTime": 15.32,
+          "pixelWidthM": 5.25,
+          "orbit": 17952,
+          "quad": "E-080_N-12"
+        },
+        {
+          "id": "G01_018598_1675_XN_12S073W_00",
+          "imageTime": "2010-07-15T16:01:20Z",
+          "incidenceDeg": 60.298,
+          "localTime": 15.33,
+          "pixelWidthM": 5.69,
+          "orbit": 18598,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "G19_025666_1698_XN_10S075W_00",
+          "imageTime": "2012-01-17T09:58:47Z",
+          "incidenceDeg": 56.13,
+          "localTime": 15.15,
+          "pixelWidthM": 6.879997,
+          "orbit": 25666,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "G23_027367_1694_XI_10S073W_00",
+          "imageTime": "2012-05-28T22:55:13Z",
+          "incidenceDeg": 60.63,
+          "localTime": 15.41,
+          "pixelWidthM": 5.7,
+          "orbit": 27367,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D01_027512_1694_XI_10S073W_00",
+          "imageTime": "2012-06-09T06:03:26Z",
+          "incidenceDeg": 58.92,
+          "localTime": 15.33,
+          "pixelWidthM": 5.269999,
+          "orbit": 27512,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D02_028000_1694_XI_10S074W_02",
+          "imageTime": "2012-07-17T06:32:34Z",
+          "incidenceDeg": 58.42,
+          "localTime": 15.5,
+          "pixelWidthM": 5.23,
+          "orbit": 28000,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D02_028066_1694_XI_10S074W_00",
+          "imageTime": "2012-07-22T09:57:36Z",
+          "incidenceDeg": 59.81,
+          "localTime": 15.63,
+          "pixelWidthM": 6.32,
+          "orbit": 28066,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D04_028633_1687_XN_11S074W_00",
+          "imageTime": "2012-09-04T14:13:36Z",
+          "incidenceDeg": 56.399,
+          "localTime": 15.58,
+          "pixelWidthM": 5.259998,
+          "orbit": 28633,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D04_028778_1692_XN_10S073W_00",
+          "imageTime": "2012-09-15T21:24:21Z",
+          "incidenceDeg": 56.109,
+          "localTime": 15.63,
+          "pixelWidthM": 5.23,
+          "orbit": 28778,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D05_029345_1681_XI_11S072W_00",
+          "imageTime": "2012-10-30T01:46:04Z",
+          "incidenceDeg": 54.859,
+          "localTime": 15.66,
+          "pixelWidthM": 5.309999,
+          "orbit": 29345,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D06_029556_1687_XN_11S073W_00",
+          "imageTime": "2012-11-15T12:22:30Z",
+          "incidenceDeg": 53.259,
+          "localTime": 15.58,
+          "pixelWidthM": 7.9,
+          "orbit": 29556,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D06_029635_1693_XI_10S073W_02",
+          "imageTime": "2012-11-21T16:08:46Z",
+          "incidenceDeg": 50.7,
+          "localTime": 15.41,
+          "pixelWidthM": 6.73,
+          "orbit": 29635,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D07_030057_1681_XI_11S072W_01",
+          "imageTime": "2012-12-24T13:20:00Z",
+          "incidenceDeg": 49.46,
+          "localTime": 15.38,
+          "pixelWidthM": 5.24,
+          "orbit": 30057,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D07_030123_1687_XN_11S075W_00",
+          "imageTime": "2012-12-29T16:47:36Z",
+          "incidenceDeg": 48.74,
+          "localTime": 15.33,
+          "pixelWidthM": 5.36,
+          "orbit": 30123,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D08_030202_1681_XI_11S072W_00",
+          "imageTime": "2013-01-04T20:32:09Z",
+          "incidenceDeg": 47.45,
+          "localTime": 15.24,
+          "pixelWidthM": 5.639999,
+          "orbit": 30202,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D08_030545_1699_XI_10S075W_01",
+          "imageTime": "2013-01-31T14:01:30Z",
+          "incidenceDeg": 46.85,
+          "localTime": 15.08,
+          "pixelWidthM": 5.669997,
+          "orbit": 30545,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D09_030558_1681_XI_11S072W_00",
+          "imageTime": "2013-02-01T14:19:47Z",
+          "incidenceDeg": 43.56,
+          "localTime": 14.91,
+          "pixelWidthM": 5.929998,
+          "orbit": 30558,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D09_030756_1697_XN_10S075W_00",
+          "imageTime": "2013-02-17T00:37:47Z",
+          "incidenceDeg": 44.49,
+          "localTime": 14.91,
+          "pixelWidthM": 5.679998,
+          "orbit": 30756,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D10_031191_1697_XN_10S075W_00",
+          "imageTime": "2013-03-22T22:11:09Z",
+          "incidenceDeg": 36.6,
+          "localTime": 14.38,
+          "pixelWidthM": 6.37,
+          "orbit": 31191,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D12_032035_1687_XN_11S075W_00",
+          "imageTime": "2013-05-27T16:35:48Z",
+          "incidenceDeg": 33.009,
+          "localTime": 14.25,
+          "pixelWidthM": 5.469998,
+          "orbit": 32035,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D13_032180_1693_XI_10S073W_00",
+          "imageTime": "2013-06-07T23:43:59Z",
+          "incidenceDeg": 33.42,
+          "localTime": 14.25,
+          "pixelWidthM": 5.7,
+          "orbit": 32180,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D13_032391_1693_XN_10S075W_00",
+          "imageTime": "2013-06-24T10:23:16Z",
+          "incidenceDeg": 33.228,
+          "localTime": 14.24,
+          "pixelWidthM": 5.269999,
+          "orbit": 32391,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D13_032470_1693_XI_10S073W_02",
+          "imageTime": "2013-06-30T14:07:44Z",
+          "incidenceDeg": 32.78,
+          "localTime": 14.16,
+          "pixelWidthM": 5.309999,
+          "orbit": 32470,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D14_032747_1693_XI_10S075W_00",
+          "imageTime": "2013-07-22T04:10:13Z",
+          "incidenceDeg": 35.728,
+          "localTime": 14.32,
+          "pixelWidthM": 5.209997,
+          "orbit": 32747,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D15_032892_1686_XN_11S075W_00",
+          "imageTime": "2013-08-02T11:20:51Z",
+          "incidenceDeg": 35.978,
+          "localTime": 14.25,
+          "pixelWidthM": 5.709997,
+          "orbit": 32892,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D17_033815_1692_XI_10S074W_00",
+          "imageTime": "2013-10-13T09:33:08Z",
+          "incidenceDeg": 48.07,
+          "localTime": 14.75,
+          "pixelWidthM": 5.299998,
+          "orbit": 33815,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D17_033960_1692_XI_10S074W_00",
+          "imageTime": "2013-10-24T16:42:51Z",
+          "incidenceDeg": 48.63,
+          "localTime": 14.72,
+          "pixelWidthM": 6.37,
+          "orbit": 33960,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D18_034382_1693_XN_10S074W_00",
+          "imageTime": "2013-11-26T13:53:39Z",
+          "incidenceDeg": 53.368,
+          "localTime": 14.91,
+          "pixelWidthM": 5.889999,
+          "orbit": 34382,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "D20_035160_1694_XN_10S075W_00",
+          "imageTime": "2014-01-26T04:58:02Z",
+          "incidenceDeg": 59.75,
+          "localTime": 15.25,
+          "pixelWidthM": 5.209997,
+          "orbit": 35160,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "F03_037138_1674_XN_12S076W_00",
+          "imageTime": "2014-06-29T08:02:27Z",
+          "incidenceDeg": 60.17,
+          "localTime": 15.66,
+          "pixelWidthM": 5.16,
+          "orbit": 37138,
+          "quad": "E-076_N-16"
+        },
+        {
+          "id": "F04_037494_1684_XN_11S075W_00",
+          "imageTime": "2014-07-27T01:47:46Z",
+          "incidenceDeg": 58.759,
+          "localTime": 15.75,
+          "pixelWidthM": 5.2,
+          "orbit": 37494,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "F08_038813_1686_XN_11S074W_00",
+          "imageTime": "2014-11-06T19:44:37Z",
+          "incidenceDeg": 52.929,
+          "localTime": 15.63,
+          "pixelWidthM": 5.169997,
+          "orbit": 38813,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "F17_042571_1676_XN_12S073W_00",
+          "imageTime": "2015-08-26T15:29:16Z",
+          "incidenceDeg": 47.2,
+          "localTime": 14.65,
+          "pixelWidthM": 6.19,
+          "orbit": 42571,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "F23_044892_1697_XN_10S075W_00",
+          "imageTime": "2016-02-23T11:33:50Z",
+          "incidenceDeg": 56.929,
+          "localTime": 15.14,
+          "pixelWidthM": 5.309999,
+          "orbit": 44892,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "J04_046303_1708_XI_09S075W_00",
+          "imageTime": "2016-06-12T10:09:59Z",
+          "incidenceDeg": 52.359,
+          "localTime": 15.33,
+          "pixelWidthM": 5.36,
+          "orbit": 46303,
+          "quad": "E-080_N-12"
+        },
+        {
+          "id": "J04_046448_1677_XN_12S074W_00",
+          "imageTime": "2016-06-23T17:19:27Z",
+          "incidenceDeg": 52.158,
+          "localTime": 15.33,
+          "pixelWidthM": 5.74,
+          "orbit": 46448,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "J05_046725_1677_XN_12S074W_00",
+          "imageTime": "2016-07-15T07:20:35Z",
+          "incidenceDeg": 53.329,
+          "localTime": 15.5,
+          "pixelWidthM": 5.429998,
+          "orbit": 46725,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "J06_047015_1677_XN_12S075W_00",
+          "imageTime": "2016-08-06T21:42:02Z",
+          "incidenceDeg": 49.57,
+          "localTime": 15.33,
+          "pixelWidthM": 6.129997,
+          "orbit": 47015,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "J07_047437_1687_XN_11S075W_00",
+          "imageTime": "2016-09-08T18:57:53Z",
+          "incidenceDeg": 49.329,
+          "localTime": 15.33,
+          "pixelWidthM": 5.219998,
+          "orbit": 47437,
+          "quad": "E-076_N-12"
+        },
+        {
+          "id": "K06_055599_1693_XN_10S075W_00",
+          "imageTime": "2018-06-06T19:16:56Z",
+          "incidenceDeg": 51.079,
+          "localTime": 15.4,
+          "pixelWidthM": 6.469998,
+          "orbit": 55599,
+          "quad": "E-076_N-12"
+        }
+      ]
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 13,
+  "format": "image/jpeg",
+  "jpegQuality": 88,
+  "path": "default/galaxy-eq2x1",
+  "hash": "9906d0b39681",
+  "tileCount": 15345,
+  "totalBytes": 115774113
+}

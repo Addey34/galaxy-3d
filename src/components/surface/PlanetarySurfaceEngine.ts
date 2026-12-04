@@ -62,7 +62,7 @@ import { tileUrl } from '@/core/tileUrl';
 import {
   maxLevelFor,
   pickRegional,
-  regionalMaxLevel,
+  regionalServedLevel,
   baseCrop,
   servedByRegion,
   type RegionalSource,
@@ -797,9 +797,10 @@ export class PlanetarySurfaceEngine {
     const servedData = shown?.regional ? shown.dataLevel : tileset.maxLevel;
     let target = tileset.maxLevel;
     for (const entry of this._activeRegionals()) {
-      const regionalMax = regionalMaxLevel(
+      const regionalMax = regionalServedLevel(
         tileset.matrix,
-        entry.source.publishedPixelsPerDegree
+        entry.source.publishedPixelsPerDegree,
+        entry.tileset.maxLevel
       );
       if (
         servedByRegion(
@@ -973,7 +974,11 @@ export class PlanetarySurfaceEngine {
     const regionalLevels = new Map(
       regionals.map((entry) => [
         entry,
-        regionalMaxLevel(tileset.matrix, entry.source.publishedPixelsPerDegree),
+        regionalServedLevel(
+          tileset.matrix,
+          entry.source.publishedPixelsPerDegree,
+          entry.tileset.maxLevel
+        ),
       ])
     );
     const regionalMax = Math.max(tileset.maxLevel, ...regionalLevels.values());
@@ -1337,7 +1342,11 @@ export class PlanetarySurfaceEngine {
     for (const entry of this._activeRegionals())
       finest = Math.max(
         finest,
-        regionalMaxLevel(tileset.matrix, entry.source.publishedPixelsPerDegree)
+        regionalServedLevel(
+          tileset.matrix,
+          entry.source.publishedPixelsPerDegree,
+          entry.tileset.maxLevel
+        )
       );
     for (let level = finest; level >= tileset.minLevel; level -= 1) {
       const tile = this._tiles.get(

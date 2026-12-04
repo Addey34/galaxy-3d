@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "moon-lroc-nac-apollo15-5m",
+  "type": "tileset",
+  "body": "moon",
+  "title": "LROC NAC controlled mosaic, Apollo 15 low sun, 5 m (NAC_ROI_APOLLO15LOB_E259N0038_5M v1.3)",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      2.655105,
+      24.681969,
+      4.927115,
+      27.117056
+    ]
+  },
+  "mission": "Lunar Reconnaissance Orbiter",
+  "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo15-5m/3be4f40f1964/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 9,
+    "maxLevel": 12
+  },
+  "publishedPixelsPerDegree": 6064.67,
+  "acquired": {
+    "interval": [
+      [
+        "2012-11-22T15:57:06Z",
+        "2012-11-22T23:54:22Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://lroc.im-ldi.com/about/terms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo15-5m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_APOLLO15LOB_E259N0038_5M"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO15LOB/NAC_ROI_APOLLO15LOB_E259N0038_5M.IMG"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/2885.pdf"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-04"
+}

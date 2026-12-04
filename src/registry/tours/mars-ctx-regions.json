@@ -1,0 +1,85 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-ctx-regions",
+  "title": {
+    "en": "Mars in 5 m: four regions seen by CTX",
+    "fr": "Mars à 5 m : quatre régions vues par CTX",
+    "es": "Marte a 5 m: cuatro regiones vistas por CTX",
+    "pt-BR": "Marte a 5 m: quatro regiões vistas pelo CTX"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Four regions of Mars in the Murray Lab Global CTX Mosaic (V01), about 5 m per pixel, built from images of the Context Camera on Mars Reconnaissance Orbiter. Galaxy cuts one window of the mosaic per region into tiles and draws it only over the ground it covers; elsewhere the Viking mosaic stays, in processed colour, while the CTX windows are in grey. Each window mixes images taken between 2006 and 2018, so no pixel is contemporary with the scene date. Credit: NASA/JPL/MSSS/The Murray Lab. The tour switches to Exploration mode, at true scale.",
+        "fr": "Quatre régions de Mars dans la mosaïque mondiale CTX du Murray Lab (V01), à environ 5 m par pixel, construite à partir d’images de la Context Camera de Mars Reconnaissance Orbiter. Galaxy découpe en tuiles une fenêtre de la mosaïque par région et ne la dessine que sur le sol qu’elle couvre ; ailleurs, la mosaïque Viking reste, en couleur traitée, alors que les fenêtres CTX sont en gris. Chaque fenêtre mêle des images prises entre 2006 et 2018 : aucun pixel n’est contemporain de la date de la scène. Crédit : NASA/JPL/MSSS/The Murray Lab. La visite passe en mode Exploration, à l’échelle réelle.",
+        "es": "Cuatro regiones de Marte en el mosaico global CTX del Murray Lab (V01), de unos 5 m por píxel, construido con imágenes de la Context Camera de Mars Reconnaissance Orbiter. Galaxy corta en teselas una ventana del mosaico por región y la dibuja solo sobre el suelo que cubre; en el resto queda el mosaico Viking, en color procesado, mientras que las ventanas CTX son en gris. Cada ventana mezcla imágenes tomadas entre 2006 y 2018, así que ningún píxel es contemporáneo de la fecha de la escena. Crédito: NASA/JPL/MSSS/The Murray Lab. La visita pasa al modo Exploración, a escala real.",
+        "pt-BR": "Quatro regiões de Marte no mosaico global CTX do Murray Lab (V01), de cerca de 5 m por pixel, construído a partir de imagens da Context Camera da Mars Reconnaissance Orbiter. A Galaxy corta em blocos uma janela do mosaico por região e a desenha apenas sobre o solo que cobre; no resto, fica o mosaico Viking, em cor processada, enquanto as janelas CTX são em cinza. Cada janela mistura imagens obtidas entre 2006 e 2018, então nenhum pixel é contemporâneo da data da cena. Crédito: NASA/JPL/MSSS/The Murray Lab. A visita passa para o modo Exploração, em escala real."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Jezero",
+      "frameKm": 40
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Jezero, a crater of 47.5 km in the IAU gazetteer, named for a town in Bosnia and Herzegovina. The window frames the crater and two valleys the gazetteer lists, Neretva Vallis and Pliva Vallis. Only the global relief grid lies under it, several times coarser than at the other three regions; the rover and its tracks are not drawn.",
+        "fr": "Jezero, un cratère de 47,5 km dans le gazetteer de l’UAI, nommé d’après une ville de Bosnie-Herzégovine. La fenêtre cadre le cratère et deux vallées que le gazetteer liste, Neretva Vallis et Pliva Vallis. Seule la grille de relief mondiale se trouve dessous, plusieurs fois plus grossière que dans les trois autres régions ; le rover et ses traces ne sont pas dessinés.",
+        "es": "Jezero, un cráter de 47,5 km en el gazetteer de la UAI, nombrado por una ciudad de Bosnia y Herzegovina. La ventana encuadra el cráter y dos valles que el gazetteer lista, Neretva Vallis y Pliva Vallis. Debajo solo está la malla de relieve global, varias veces más gruesa que en las otras tres regiones; el róver y sus huellas no se dibujan.",
+        "pt-BR": "Jezero, uma cratera de 47,5 km no gazetteer da UAI, nomeada por uma cidade da Bósnia e Herzegovina. A janela enquadra a cratera e dois vales que o gazetteer lista, Neretva Vallis e Pliva Vallis. Sob ela há apenas a grade de relevo global, várias vezes mais grossa que nas outras três regiões; o rover e seus rastros não são desenhados."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Aeolis Mons",
+      "frameKm": 40
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Aeolis Mons, listed at 89 km by the IAU, a size on the map and not a height. It is the central mound of Gale, a crater of 154.1 km. The window covers part of the crater floor, Aeolis Palus, and the northern part of the mound; the crater’s listed centre lies just south of the window. Around Gale the app draws relief measured by the MOLA laser altimeter, finer than the global grid.",
+        "fr": "Aeolis Mons, listé à 89 km par l’UAI, une taille sur la carte et non une hauteur. C’est le mont central de Gale, un cratère de 154,1 km. La fenêtre couvre une partie du plancher du cratère, Aeolis Palus, et la partie nord du mont ; le centre listé du cratère se trouve juste au sud de la fenêtre. Autour de Gale, l’application dessine un relief mesuré par l’altimètre laser MOLA, plus fin que la grille mondiale.",
+        "es": "Aeolis Mons, con 89 km según la UAI, un tamaño sobre el mapa y no una altura. Es el monte central de Gale, un cráter de 154,1 km. La ventana cubre parte del suelo del cráter, Aeolis Palus, y la parte norte del monte; el centro listado del cráter queda justo al sur de la ventana. Alrededor de Gale, la aplicación dibuja un relieve medido por el altímetro láser MOLA, más fino que la malla global.",
+        "pt-BR": "Aeolis Mons, com 89 km segundo a UAI, um tamanho no mapa e não uma altura. É o monte central de Gale, uma cratera de 154,1 km. A janela cobre parte do piso da cratera, Aeolis Palus, e a parte norte do monte; o centro listado da cratera fica logo ao sul da janela. Ao redor de Gale, o aplicativo desenha um relevo medido pelo altímetro a laser MOLA, mais fino que a grade global."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Olympus Mons",
+      "frameKm": 100
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Olympus Mons, listed at 610.1 km, a size on the map and not a height. The window frames the summit: Olympus Paterae, listed at 85 km, and the features the IAU lists as Zeus Patera, Hera Patera and Hermes Patera. Around Olympus Mons the app draws relief measured by the MOLA laser altimeter, finer than the global grid.",
+        "fr": "Olympus Mons, listé à 610,1 km, une taille sur la carte et non une hauteur. La fenêtre cadre le sommet : Olympus Paterae, listée à 85 km, et les éléments que l’UAI liste comme Zeus Patera, Hera Patera et Hermes Patera. Autour d’Olympus Mons, l’application dessine un relief mesuré par l’altimètre laser MOLA, plus fin que la grille mondiale.",
+        "es": "Olympus Mons, con 610,1 km, un tamaño sobre el mapa y no una altura. La ventana encuadra la cima: Olympus Paterae, con 85 km, y los elementos que la UAI lista como Zeus Patera, Hera Patera y Hermes Patera. Alrededor de Olympus Mons, la aplicación dibuja un relieve medido por el altímetro láser MOLA, más fino que la malla global.",
+        "pt-BR": "Olympus Mons, com 610,1 km, um tamanho no mapa e não uma altura. A janela enquadra o cume: Olympus Paterae, com 85 km, e os elementos que a UAI lista como Zeus Patera, Hera Patera e Hermes Patera. Ao redor de Olympus Mons, o aplicativo desenha um relevo medido pelo altímetro a laser MOLA, mais fino que a grade global."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Melas Mensa",
+      "frameKm": 80
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Melas Mensa, a mensa in the IAU nomenclature, listed at 245 km, a size on the map and not a height. The window lies in Melas Chasma, part of Valles Marineris, and shows steep slopes and the long shadows they cast. Around Melas Chasma the app draws relief measured by the MOLA laser altimeter, finer than the global grid.",
+        "fr": "Melas Mensa, une mensa dans la nomenclature de l’UAI, listée à 245 km, une taille sur la carte et non une hauteur. La fenêtre se trouve dans Melas Chasma, une partie de Valles Marineris, et montre des pentes abruptes et les longues ombres qu’elles portent. Autour de Melas Chasma, l’application dessine un relief mesuré par l’altimètre laser MOLA, plus fin que la grille mondiale.",
+        "es": "Melas Mensa, una mensa en la nomenclatura de la UAI, con 245 km, un tamaño sobre el mapa y no una altura. La ventana está en Melas Chasma, parte de Valles Marineris, y muestra laderas abruptas y las largas sombras que proyectan. Alrededor de Melas Chasma, la aplicación dibuja un relieve medido por el altímetro láser MOLA, más fino que la malla global.",
+        "pt-BR": "Melas Mensa, uma mensa na nomenclatura da UAI, com 245 km, um tamanho no mapa e não uma altura. A janela fica em Melas Chasma, parte de Valles Marineris, e mostra encostas íngremes e as longas sombras que elas projetam. Ao redor de Melas Chasma, o aplicativo desenha um relevo medido pelo altímetro a laser MOLA, mais fino que a grade global."
+      }
+    }
+  ]
+}

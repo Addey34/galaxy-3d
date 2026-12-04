@@ -1,0 +1,356 @@
+{
+  "id": "mars-ctx-murray-v01-gale-5m",
+  "body": "mars",
+  "source": {
+    "url": "https://murray-lab.caltech.edu/CTX/V01/tiles/MurrayLab_GlobalCTXMosaic_V01_E136_N-08.zip",
+    "bytes": 1774557393,
+    "sha256": "e7021d4e3177664f9e1f2387ed6038cc84abff4c5fa049837f49797552fbffdb",
+    "width": 16677,
+    "height": 12510,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits non compresse, dans un ZIP (Murray Lab)",
+    "productId": "MurrayLab_GlobalCTXMosaic_V01_E136_N-08",
+    "productVersion": "V01",
+    "productCreated": "2023-02-27",
+    "window": {
+      "west": 136.7578125,
+      "east": 138.1640625,
+      "south": -5.2734375,
+      "north": -4.21875
+    },
+    "quad": "E136_N-08",
+    "pixelsPerDegree": 11855.00000000002,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "west": 2.842170943040401e-14,
+      "north": -8.881784197001252e-16,
+      "east": 2.842170943040401e-14,
+      "south": 5.329070518200751e-15
+    }
+  },
+  "region": {
+    "bbox": [
+      136.75757064529736,
+      -5.273724167018134,
+      138.16431885280474,
+      -4.218473218051456
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "dnPerUnit": 0.678,
+    "toneMatch": {
+      "reference": "Viking Colorized Global Mosaic 232 m (Trek), niveau 7, luminance de Rec. 709 sur les niveaux sRGB",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 100.715,
+      "regionMean": 148.525,
+      "samples": 49152,
+      "correlation": 0.187,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 208629270,
+      "nullSamples": 0,
+      "meanReflectance": 148.5226139745396,
+      "maxReflectance": 247,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 12,
+        "skipped": 18
+      },
+      "10": {
+        "written": 48,
+        "skipped": 32
+      },
+      "11": {
+        "written": 192,
+        "skipped": 60
+      },
+      "12": {
+        "written": 768,
+        "skipped": 116
+      },
+      "13": {
+        "written": 3072,
+        "skipped": 228
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 269,
+        "column": 903
+      },
+      {
+        "level": 13,
+        "row": 4312,
+        "column": 14448
+      }
+    ],
+    "provenance": {
+      "source": "carte des raccords du quad (SeamMap.shp/.dbf), polygones à aire commune avec la fenêtre",
+      "imageCount": 24,
+      "imageStart": "2007-11-18T02:53:24Z",
+      "imageStop": "2018-11-19T15:44:07Z",
+      "incidenceDegRange": [
+        33.07,
+        57.679
+      ],
+      "localTimeHoursRange": [
+        14.21,
+        15.83
+      ],
+      "nativePixelWidthMRange": [
+        5.24,
+        5.959997
+      ],
+      "images": [
+        {
+          "id": "P13_006143_1745_XN_05S223W_00",
+          "imageTime": "2007-11-18T02:53:24Z",
+          "incidenceDeg": 34.45,
+          "localTime": 14.31,
+          "pixelWidthM": 5.32,
+          "orbit": 6143,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "B05_011562_1756_XI_04S222W_00",
+          "imageTime": "2009-01-13T10:06:56Z",
+          "incidenceDeg": 57.399,
+          "localTime": 15.83,
+          "pixelWidthM": 5.299998,
+          "orbit": 11562,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "B10_013474_1750_XN_05S222W_00",
+          "imageTime": "2009-06-11T09:44:52Z",
+          "incidenceDeg": 43.429,
+          "localTime": 14.71,
+          "pixelWidthM": 5.32,
+          "orbit": 13474,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "B18_016586_1747_XN_05S221W_00",
+          "imageTime": "2010-02-08T21:21:06Z",
+          "incidenceDeg": 50.219,
+          "localTime": 14.97,
+          "pixelWidthM": 5.299998,
+          "orbit": 16586,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "B18_016731_1747_XN_05S221W_00",
+          "imageTime": "2010-02-20T04:30:25Z",
+          "incidenceDeg": 50.25,
+          "localTime": 14.91,
+          "pixelWidthM": 5.959997,
+          "orbit": 16731,
+          "quad": "E136_N-04"
+        },
+        {
+          "id": "G05_020265_1746_XI_05S223W_00",
+          "imageTime": "2010-11-22T13:30:40Z",
+          "incidenceDeg": 55.81,
+          "localTime": 15.72,
+          "pixelWidthM": 5.41,
+          "orbit": 20265,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "G09_021900_1756_XN_04S222W_00",
+          "imageTime": "2011-03-29T23:12:46Z",
+          "incidenceDeg": 46.158,
+          "localTime": 14.83,
+          "pixelWidthM": 5.299998,
+          "orbit": 21900,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "G14_023812_1751_XN_04S222W_00",
+          "imageTime": "2011-08-25T22:52:26Z",
+          "incidenceDeg": 33.07,
+          "localTime": 14.21,
+          "pixelWidthM": 5.28,
+          "orbit": 23812,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "G18_025157_1751_XN_04S222W_00",
+          "imageTime": "2011-12-08T18:10:03Z",
+          "incidenceDeg": 46.298,
+          "localTime": 14.75,
+          "pixelWidthM": 5.29,
+          "orbit": 25157,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "G20_026146_1752_XN_04S222W_00",
+          "imageTime": "2012-02-23T19:38:57Z",
+          "incidenceDeg": 54.06,
+          "localTime": 15.08,
+          "pixelWidthM": 5.309999,
+          "orbit": 26146,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "F03_036906_1745_XN_05S222W_00",
+          "imageTime": "2014-06-11T06:11:05Z",
+          "incidenceDeg": 57.679,
+          "localTime": 15.63,
+          "pixelWidthM": 5.29,
+          "orbit": 36906,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "F08_038858_1751_XN_04S222W_00",
+          "imageTime": "2014-11-10T07:52:16Z",
+          "incidenceDeg": 54.27,
+          "localTime": 15.58,
+          "pixelWidthM": 5.24,
+          "orbit": 38858,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "F16_042115_1747_XN_05S221W_00",
+          "imageTime": "2015-07-22T02:44:03Z",
+          "incidenceDeg": 40.63,
+          "localTime": 14.58,
+          "pixelWidthM": 5.28,
+          "orbit": 42115,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "J06_047205_1749_XN_05S222W_00",
+          "imageTime": "2016-08-21T17:06:07Z",
+          "incidenceDeg": 50.929,
+          "localTime": 15.41,
+          "pixelWidthM": 5.299998,
+          "orbit": 47205,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "J07_047416_1745_XN_05S222W_00",
+          "imageTime": "2016-09-07T03:42:58Z",
+          "incidenceDeg": 50.408,
+          "localTime": 15.33,
+          "pixelWidthM": 5.299998,
+          "orbit": 47416,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "J09_048273_1747_XN_05S222W_00",
+          "imageTime": "2016-11-12T22:38:05Z",
+          "incidenceDeg": 44.658,
+          "localTime": 14.75,
+          "pixelWidthM": 5.29,
+          "orbit": 48273,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "J09_048418_1758_XN_04S222W_00",
+          "imageTime": "2016-11-24T05:51:27Z",
+          "incidenceDeg": 43.728,
+          "localTime": 14.66,
+          "pixelWidthM": 5.299998,
+          "orbit": 48418,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "J10_048563_1747_XI_05S221W_00",
+          "imageTime": "2016-12-05T13:04:04Z",
+          "incidenceDeg": 41.32,
+          "localTime": 14.5,
+          "pixelWidthM": 5.33,
+          "orbit": 48563,
+          "quad": "E136_N-04"
+        },
+        {
+          "id": "J15_050686_1754_XN_04S222W_00",
+          "imageTime": "2017-05-19T23:24:48Z",
+          "incidenceDeg": 34.859,
+          "localTime": 14.25,
+          "pixelWidthM": 5.28,
+          "orbit": 50686,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "J19_052031_1751_XN_04S222W_00",
+          "imageTime": "2017-09-01T18:42:15Z",
+          "incidenceDeg": 49.07,
+          "localTime": 14.83,
+          "pixelWidthM": 5.28,
+          "orbit": 52031,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "J19_052242_1749_XI_05S222W_00",
+          "imageTime": "2017-09-18T05:17:40Z",
+          "incidenceDeg": 51,
+          "localTime": 14.91,
+          "pixelWidthM": 5.299998,
+          "orbit": 52242,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "K04_055011_1752_XN_04S222W_00",
+          "imageTime": "2018-04-21T23:47:40Z",
+          "incidenceDeg": 53.25,
+          "localTime": 15.46,
+          "pixelWidthM": 5.29,
+          "orbit": 55011,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "K10_057174_1746_XN_05S222W_00",
+          "imageTime": "2018-10-07T12:01:10Z",
+          "incidenceDeg": 44.09,
+          "localTime": 14.74,
+          "pixelWidthM": 5.259998,
+          "orbit": 57174,
+          "quad": "E136_N-08"
+        },
+        {
+          "id": "K11_057728_1747_XN_05S222W_00",
+          "imageTime": "2018-11-19T15:44:07Z",
+          "incidenceDeg": 37.649,
+          "localTime": 14.25,
+          "pixelWidthM": 5.269999,
+          "orbit": 57728,
+          "quad": "E136_N-08"
+        }
+      ]
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 13,
+  "format": "image/jpeg",
+  "jpegQuality": 88,
+  "path": "default/galaxy-eq2x1",
+  "hash": "43898da1fca1",
+  "tileCount": 4092,
+  "totalBytes": 23287858
+}

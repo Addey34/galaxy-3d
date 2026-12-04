@@ -86,6 +86,8 @@
     "e2e/precip-visual.spec.ts": 23,
     "e2e/privacy-page.spec.ts": 4,
     "e2e/readingLight.spec.ts": 32,
+    "e2e/regionalExplorationMars.spec.ts": 130,
+    "e2e/regionalExplorationMoon.spec.ts": 200,
     "e2e/regionalImagery.spec.ts": 278,
     "e2e/regionalImageryMoon.spec.ts": 172,
     "e2e/renderCost.spec.ts": 61,

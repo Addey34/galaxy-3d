@@ -223,13 +223,22 @@ export function bakedTileProbes({
       levels.length === 0
     )
       throw new Error(`${id} : région illisible dans le manifeste`);
+    // Le manifeste désigne ses tuiles-témoins (`region.probes`, choisies parmi les tuiles ÉCRITES) ;
+    // sans elles (Apollo 11, cuit avant), la tuile du centre de la région.
     const [west, south, east, north] = bbox;
     const latitude = (south + north) / 2;
     const longitude = (west + east) / 2;
-    const lowest = Math.min(...levels);
-    const highest = Math.max(...levels);
-    const first = tileAtPoint(lowest, latitude, longitude, matrix);
-    const last = tileAtPoint(highest, latitude, longitude, matrix);
+    const designated = Array.isArray(region.probes) ? region.probes : null;
+    if (designated && designated.length !== 2)
+      throw new Error(`${id} : region.probes doit nommer deux tuiles`);
+    const lowest = designated ? designated[0].level : Math.min(...levels);
+    const highest = designated ? designated[1].level : Math.max(...levels);
+    const first = designated
+      ? { row: designated[0].row, col: designated[0].column }
+      : tileAtPoint(lowest, latitude, longitude, matrix);
+    const last = designated
+      ? { row: designated[1].row, col: designated[1].column }
+      : tileAtPoint(highest, latitude, longitude, matrix);
     return [
       { id, kind: 'première', url: at(template, lowest, first.row, first.col) },
       { id, kind: 'dernière', url: at(template, highest, last.row, last.col) },
@@ -299,7 +308,7 @@ export function judgeStableAsset(response, origin) {
 }
 
 /** Les jeux cuits du dépôt : les fiches de tuiles qui ont un manifeste dans `public/assets/imagery/`. */
-function bakedTilesets() {
+export function bakedTilesets() {
   const imagery = resolve(ROOT, 'public/assets/imagery');
   if (!existsSync(imagery)) return [];
   return readdirSync(imagery)
@@ -318,7 +327,12 @@ function bakedTilesets() {
         readFileSync(resolve(imagery, id, 'manifest.json'), 'utf8')
       );
       const region = manifest.region
-        ? { bbox: manifest.region.bbox, levels: manifest.region.levels }
+        ? {
+            bbox: manifest.region.bbox,
+            levels: manifest.region.levels,
+            // Les tuiles-témoins que le cuiseur désigne (absentes d'Apollo 11, cuite avant).
+            probes: manifest.region.probes,
+          }
         : undefined;
       return { id, template, style, tileMatrixSet, matrix, maxLevel, region };
     });

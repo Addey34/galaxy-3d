@@ -30,6 +30,11 @@ export function parsePds3Header(buffer) {
   return { value, number: (key) => Number(value(key)) };
 }
 
+/** Une longitude est ramenée dans ]-180, 180] (la matrice du moteur) ; un produit ne franchit pas 180 °. */
+export function normalizeLongitude(lon) {
+  return lon > 180 ? lon - 360 : lon;
+}
+
 export function readRegionSource(file, source) {
   const buffer = readFileSync(file);
   const label = parsePds3Header(buffer);
@@ -89,19 +94,48 @@ export function readRegionSource(file, source) {
         `${key} : ${computed} calculé, ${label.number(key)} publié`
       );
   }
-  const data = new Float32Array(width * height);
-  for (let i = 0; i < data.length; i++)
-    data[i] = buffer.readFloatLE(offset + i * 4);
+  // FENÊTRE (GAL-REGIONAL-EXPLORATION-001) : une recette peut ne garder qu'une partie d'un produit
+  // (`source.window` = { west, east, south, north } en degrés ; le CENTRE des pixels décide). La lecture
+  // de l'étiquette, ses confrontations et le SHA-256 restent ceux du produit ENTIER.
+  let row0 = 0;
+  let col0 = 0;
+  let outWidth = width;
+  let outHeight = height;
+  if (source.window) {
+    const w = source.window;
+    row0 = Math.max(0, Math.ceil((latTop - w.north) * pixelsPerDegree));
+    const row1 = Math.min(
+      height - 1,
+      Math.floor((latTop - w.south) * pixelsPerDegree)
+    );
+    col0 = Math.max(0, Math.ceil((w.west - lonWest) * pixelsPerDegreeLon));
+    const col1 = Math.min(
+      width - 1,
+      Math.floor((w.east - lonWest) * pixelsPerDegreeLon)
+    );
+    if (row1 < row0 || col1 < col0) throw new Error('fenêtre hors du produit');
+    outWidth = col1 - col0 + 1;
+    outHeight = row1 - row0 + 1;
+  }
+  const data = new Float32Array(outWidth * outHeight);
+  for (let y = 0; y < outHeight; y++) {
+    const from = offset + ((row0 + y) * width + col0) * 4;
+    for (let x = 0; x < outWidth; x++)
+      data[y * outWidth + x] = buffer.readFloatLE(from + x * 4);
+  }
   return {
     sha256: createHash('sha256').update(buffer).digest('hex'),
     bytes: buffer.length,
-    width,
-    height,
+    width: outWidth,
+    height: outHeight,
+    productWidth: width,
+    productHeight: height,
     radiusKm,
     pixelsPerDegree,
     pixelsPerDegreeLon,
-    latTop,
-    lonWest,
+    latTop: latTop - row0 / pixelsPerDegree,
+    // Longitude EST de 0 à 360 dans le produit (Apollo 12 : 336,2 °E), de -180 à 180 dans la matrice du moteur.
+    lonWest: normalizeLongitude(lonWest + col0 / pixelsPerDegreeLon),
     data,
     deviations,
     label: {

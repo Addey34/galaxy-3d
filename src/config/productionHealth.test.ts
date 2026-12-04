@@ -151,7 +151,7 @@ describe('les tuiles cuites', () => {
   });
   describe('un jeu RÉGIONAL (GAL-PRODUCTION-PROBE-001, issue #554)', () => {
     // Le manifeste d'Apollo 11 : [ouest, sud, est, nord] et les niveaux publiés.
-    const regional = {
+    const regional: Parameters<typeof bakedTileProbes>[0] = {
       ...set,
       id: 'demo-regional',
       maxLevel: 13,
@@ -180,6 +180,28 @@ describe('les tuiles cuites', () => {
       const [first, , ghost] = bakedTileProbes(regional);
       expect(ghost.kind).toBe('témoin');
       expect(ghost.url.replace('000000000000', '0123456789ab')).toBe(first.url);
+    });
+
+    it('sonde les tuiles que le manifeste DÉSIGNE (écrites), pas celle du centre, quand il les nomme', () => {
+      // Apollo 14 et 16 : la tuile du centre manque aux niveaux 9 et 10 (elle déborde de l'image,
+      // ou une lacune de la source la fait omettre) ; le cuiseur nomme alors une tuile écrite.
+      const probes = [
+        { level: 10, row: 563, column: 1112 },
+        { level: 12, row: 2253, column: 4448 },
+      ];
+      const [first, last, ghost] = bakedTileProbes({
+        ...regional,
+        region: { ...regional.region!, probes },
+      });
+      expect(first.url).toMatch(/\/10\/563\/1112\.jpg$/);
+      expect(last.url).toMatch(/\/12\/2253\/4448\.jpg$/);
+      expect(ghost.url).toMatch(/\/000000000000\/.*\/10\/563\/1112\.jpg$/);
+      expect(() =>
+        bakedTileProbes({
+          ...regional,
+          region: { ...regional.region!, probes: probes.slice(0, 1) },
+        })
+      ).toThrow(/deux tuiles/);
     });
 
     it('un jeu global garde ses sondes : le niveau 0 et le dernier coin', () => {
@@ -222,8 +244,11 @@ describe('les tuiles cuites', () => {
         const tail = (url: string) => /\/(\d+)\/(\d+)\/(\d+)\.jpg$/.exec(url)!;
         const [, firstLevel] = tail(first!.url);
         const [, lastLevel] = tail(last!.url);
-        expect(Number(firstLevel)).toBe(Math.min(...manifest.region.levels));
-        expect(Number(lastLevel)).toBe(Math.max(...manifest.region.levels));
+        // Les niveaux sondés sont ceux où des tuiles sont ÉCRITES (un niveau demandé peut n'en avoir aucune).
+        const written: number[] =
+          manifest.region.writtenLevels ?? manifest.region.levels;
+        expect(Number(firstLevel)).toBe(Math.min(...written));
+        expect(Number(lastLevel)).toBe(Math.max(...written));
         // L'inventaire des objets écrits par le cuiseur, tant qu'il est gardé avec la publication.
         const inventory = resolve(
           __dirname,

@@ -22,7 +22,8 @@
   },
   "publishedPixelsPerDegree": 69.13,
   "acquired": {
-    "interval": [["2015-01-25T02:01:00Z", "2015-11-01T23:32:56Z"]]
+    "interval": [["2015-01-25T02:01:00Z", "2015-11-01T23:32:56Z"]],
+    "basis": "candidate-envelope"
   },
   "license": "other",
   "rights": "public-domain",

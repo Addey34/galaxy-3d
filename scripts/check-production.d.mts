@@ -45,9 +45,17 @@ export interface BakedTileset {
   tileMatrixSet: string;
   matrix: { columnsAtLevelZero: number; rowsAtLevelZero: number };
   maxLevel: number;
-  /** Présente pour un jeu RÉGIONAL : `bbox` = [ouest, sud, est, nord] en degrés, `levels` publiés. */
-  region?: { bbox: number[]; levels: number[] };
+  /**
+   * Présente pour un jeu RÉGIONAL : `bbox` = [ouest, sud, est, nord] en degrés, `levels` publiés ;
+   * `probes` (GAL-REGIONAL-EXPLORATION-001) : les deux tuiles-témoins ÉCRITES que le cuiseur désigne.
+   */
+  region?: {
+    bbox: number[];
+    levels: number[];
+    probes?: Array<{ level: number; row: number; column: number }>;
+  };
 }
+export function bakedTilesets(): BakedTileset[];
 export function bakedTileProbes(
   set: BakedTileset
 ): { id: string; kind: string; url: string }[];

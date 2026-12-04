@@ -141,6 +141,33 @@ export function regionalMaxLevel(
   return level;
 }
 
+/**
+ * Part minimale de la finesse publiée qu'une région peut ne pas atteindre en servant UN niveau de moins
+ * que le niveau dérivé (GAL-REGIONAL-EXPLORATION-001). Le niveau dérivé est le premier qui atteint la
+ * finesse de la source ; un niveau plus fin ne fait que doubler ses pixels. Quand le niveau
+ * immédiatement inférieur en porte déjà 95 % ou plus (CTX de Mars : 98,3 % au niveau 13 ; NAC de la Lune :
+ * 96,0 % au niveau 12, soit 5,2 m par pixel pour une source à 5,0 m), un jeu de tuiles peut DÉCLARER ce niveau
+ * comme le plus fin qu'il sert : le quart des tuiles à publier, à télécharger et à garder en mémoire, pour une
+ * perte de finesse sous le seuil de netteté d'un pixel sur vingt.
+ */
+export const REGIONAL_SHORTFALL_TOLERANCE = 0.95;
+
+/**
+ * Le niveau le plus fin que sert une région : le niveau dérivé de sa finesse publiée, sauf si la fiche
+ * déclare un niveau plus grossier (`service.maxLevel`). La garde de `surfaceTilesets.test.ts` borne ce
+ * choix : jamais au-delà du niveau dérivé, jamais sous {@link REGIONAL_SHORTFALL_TOLERANCE}.
+ */
+export function regionalServedLevel(
+  shape: TileMatrixShape,
+  publishedPixelsPerDegree: number,
+  declaredMaxLevel?: number
+): number {
+  const derived = regionalMaxLevel(shape, publishedPixelsPerDegree);
+  return declaredMaxLevel === undefined
+    ? derived
+    : Math.min(derived, declaredMaxLevel);
+}
+
 /** Le niveau maximal sélectionnable pour une tuile, base ou région selon la couverture. */
 export function maxLevelFor(
   index: TileIndex,
