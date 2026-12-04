@@ -28,7 +28,7 @@
     "sourcePage": "https://astrogeology.usgs.gov/search/map/io_galileo_ssi_voyager_color_merged_global_mosaic_1km",
     "projection": "equirectangular",
     "sourceResolution": "1 km/pixel",
-    "maxQuality": "2k",
+    "maxQuality": "8k",
     "outputBase": "io/ioSurface",
     "license": "public-domain",
     "credit": "USGS Astrogeology Science Center, Galileo SSI and Voyager"

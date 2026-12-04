@@ -41,7 +41,8 @@ const CYCLES = Number(flag('--cycles', '4'));
 const SOFTWARE = args.includes('--software');
 const JSON_OUT = flag('--json', null);
 const DATE = '2024-07-01T12:00:00Z';
-const RADIUS_KM = { earth: 6371, moon: 1737.4, mars: 3389.5 }[BODY] ?? 6371;
+const RADIUS_KM =
+  { earth: 6371, moon: 1737.4, mars: 3389.5, ganymede: 2631.2 }[BODY] ?? 6371;
 const ORIGIN_HOST = new URL(ORIGIN).host;
 
 // Distances en RAYONS depuis le centre ; l'altitude lue dans la sonde est en km au-dessus de la surface.

@@ -8,6 +8,7 @@
     "dione": 1.50124,
     "enceladus": 1.75829,
     "europa": 1.08266,
+    "ganymede": 2.91384,
     "mercury": 1.08819,
     "moon": 0.61723,
     "pluto": 1.61259,
@@ -86,6 +87,18 @@
       "tileMeanLuminance": 0.31404,
       "gain": 1.08266,
       "baseGain": 1.09858
+    },
+    {
+      "body": "ganymede",
+      "tileset": "ganymede-voyager-galileossi-global-1km",
+      "albedo": 0.44,
+      "level": 2,
+      "tiles": 32,
+      "missingTiles": 0,
+      "blackFraction": 0.0332,
+      "tileMeanLuminance": 0.0755,
+      "gain": 2.91384,
+      "baseGain": 2.93762
     },
     {
       "body": "mercury",

@@ -585,6 +585,11 @@ for (const { body, layer, extension, optIn, urlPart } of [
     extension: 'png',
   },
   {
+    body: 'ganymede',
+    layer: 'Ganymede_Voyager_GalileoSSI_global_mosaic_1km',
+    extension: 'png',
+  },
+  {
     body: 'vesta',
     layer: 'Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd',
     extension: 'jpg',
