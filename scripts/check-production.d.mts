@@ -55,6 +55,7 @@ export interface BakedTileset {
     probes?: Array<{ level: number; row: number; column: number }>;
   };
 }
+export function bakedTilesets(): BakedTileset[];
 export function bakedTileProbes(
   set: BakedTileset
 ): { id: string; kind: string; url: string }[];

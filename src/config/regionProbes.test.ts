@@ -2,6 +2,10 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import {
+  bakedTileProbes,
+  bakedTilesets,
+} from '../../scripts/check-production.mjs';
 import { regionProbes } from '../../scripts/region-probes.mjs';
 
 /**
@@ -101,6 +105,39 @@ describe('les manifestes régionaux livrés', () => {
       const written = manifest.region.writtenLevels as number[];
       expect(probes[0]!.level).toBe(Math.min(...written));
       expect(probes[1]!.level).toBe(Math.max(...written));
+    });
+  }
+});
+
+describe('le chemin RÉEL de check-production (bakedTilesets) sonde des tuiles écrites', () => {
+  // Le premier passage de ce lot passait `region` entier à bakedTileProbes dans un test, alors que
+  // l'appelant de production n'en recopiait que bbox et levels : Apollo 14 et 16 étaient sondées au
+  // centre, tuile absente, sur l'origine réelle (HTTP 404). Ce test passe par la même fonction.
+  const sets = bakedTilesets().filter((set) => set.region?.probes);
+  it('il y a des jeux à sondes désignées', () => {
+    expect(sets.length).toBeGreaterThanOrEqual(9);
+  });
+  for (const set of sets) {
+    it(`${set.id} : la première et la dernière sondes sont des objets de l'inventaire`, () => {
+      const inventory = resolve(
+        ROOT,
+        `scripts/pending-publication/${set.id}/objects.json`
+      );
+      if (!existsSync(inventory)) return;
+      const published = new Set(
+        (
+          JSON.parse(readFileSync(inventory, 'utf8')) as {
+            objects: Array<{ path: string }>;
+          }
+        ).objects.map((o) => o.path)
+      );
+      const [first, last] = bakedTileProbes(set);
+      for (const probe of [first!, last!]) {
+        const tail = /\/(default\/galaxy-eq2x1\/\d+\/\d+\/\d+\.jpg)$/.exec(
+          probe.url
+        )![1]!;
+        expect(published.has(tail), probe.url).toBe(true);
+      }
     });
   }
 });

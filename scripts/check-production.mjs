@@ -308,7 +308,7 @@ export function judgeStableAsset(response, origin) {
 }
 
 /** Les jeux cuits du dépôt : les fiches de tuiles qui ont un manifeste dans `public/assets/imagery/`. */
-function bakedTilesets() {
+export function bakedTilesets() {
   const imagery = resolve(ROOT, 'public/assets/imagery');
   if (!existsSync(imagery)) return [];
   return readdirSync(imagery)
@@ -327,7 +327,12 @@ function bakedTilesets() {
         readFileSync(resolve(imagery, id, 'manifest.json'), 'utf8')
       );
       const region = manifest.region
-        ? { bbox: manifest.region.bbox, levels: manifest.region.levels }
+        ? {
+            bbox: manifest.region.bbox,
+            levels: manifest.region.levels,
+            // Les tuiles-témoins que le cuiseur désigne (absentes d'Apollo 11, cuite avant).
+            probes: manifest.region.probes,
+          }
         : undefined;
       return { id, template, style, tileMatrixSet, matrix, maxLevel, region };
     });

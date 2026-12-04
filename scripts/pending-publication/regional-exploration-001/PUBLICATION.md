@@ -1,6 +1,6 @@
 # Publication de GAL-REGIONAL-EXPLORATION-001 (préparée, NON exécutée)
 
-Statut (2026-12-04) : **rien n'est publié.** Un seul paquet, additif : neuf répertoires hachés immuables sur la VM `galaxy-data`, décrits par `bundle.json` (dérivé par `scripts/regional-publication-bundle.mjs` des inventaires du cuiseur, des manifestes et des fiches ; `--check` échoue s'il a dérivé, un test le garde).
+Statut (2026-12-04, mis à jour après le GO du propriétaire) : **les neuf répertoires hachés sont TÉLÉVERSÉS et vérifiés sur l'origine réelle** (43 164 objets : HTTP 200, `image/jpeg`, taille et SHA-256 égaux aux inventaires, CORS de la page, `cache-control: public, max-age=31536000, immutable` ; témoin sous le hachage `000000000000` en 404 pour chaque région). Les 19 446 fichiers antérieurs de `assets/imagery/` sont identiques avant et après (même liste chemin et taille, empreinte `924f80834425`). Reste la fusion de la PR, qui active les fiches. (Avant le GO : rien n'était publié.) Un seul paquet, additif : neuf répertoires hachés immuables sur la VM `galaxy-data`, décrits par `bundle.json` (dérivé par `scripts/regional-publication-bundle.mjs` des inventaires du cuiseur, des manifestes et des fiches ; `--check` échoue s'il a dérivé, un test le garde).
 
 ## Contenu
 
@@ -11,7 +11,7 @@ Voir `bundle.json` pour la liste exhaustive (identifiant, hachage, destination, 
 
 ## Capacité de l'hébergement
 
-Le volume `galaxy-data_galaxy_data` de la VM Oracle (gratuite) avait environ 115 Go libres lors de la dernière lecture de ce lot ; le paquet pèse 0,35 Go. **À relire avant le téléversement** : `ssh ubuntu@82.70.233.45 'df -h /var/lib/docker'`. Aucun nouveau serveur, aucun coût.
+Le volume `galaxy-data_galaxy_data` de la VM Oracle (gratuite) avait 88 Go libres au moment du téléversement (194 Go, 55 % utilisés, 4 % des inodes ; lu le 2026-12-04, la lecture de 115 Go citée plus tôt était fausse) ; le paquet pèse 0,35 Go. **À relire avant le téléversement** : `ssh ubuntu@82.70.233.45 'df -h /var/lib/docker'`. Aucun nouveau serveur, aucun coût.
 
 ## Procédure (le propriétaire, une commande à la fois ; l'agent n'écrit pas à la VM sans GO)
 
