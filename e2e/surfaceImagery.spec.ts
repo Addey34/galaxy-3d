@@ -651,9 +651,9 @@ for (const { body, layer, extension, optIn, urlPart } of [
  *
  * L'intervalle de la fiche est l'enveloppe des images CANDIDATES des index du PDS, pas la liste des images de
  * la mosaïque ; la finesse affichée est celle de la grille, pas celle des observations. Le bandeau doit le
- * dire en toutes lettres, et Callisto (dont la fiche ne déclare rien de tel) garder sa phrase d'avant.
+ * dire en toutes lettres ; Callisto déclare l'enveloppe mais pas la résolution variable (GAL-REGIONAL-EXPLORATION-001).
  */
-test('Ganymede badge says candidate images and sampling, Callisto keeps its own wording', async ({
+test('Ganymede badge says candidate images and sampling, Callisto says candidate images only', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -704,9 +704,16 @@ test('Ganymede badge says candidate images and sampling, Callisto keeps its own 
   });
   await zoomIn(page);
   await expect(badge).toBeVisible({ timeout: 30_000 });
-  await expect(badge).not.toHaveAttribute('data-acquired-basis', /.+/);
-  await expect(detail).toContainText('images from');
-  await expect(detail).not.toContainText('candidate images');
+  // Callisto déclare aussi une enveloppe d'images candidates (GAL-REGIONAL-EXPLORATION-001, index PDS de
+  // Voyager et de Galileo SSI), mais PAS une résolution effective variable : aucune preuve écrite.
+  await expect(badge).toHaveAttribute(
+    'data-acquired-basis',
+    'candidate-envelope'
+  );
+  await expect(badge).not.toHaveAttribute('data-effective-resolution', /.+/);
+  await expect(detail).toContainText('candidate images in the PDS indexes');
+  await expect(detail).not.toContainText('sampling grid');
+  await expect(detail).not.toContainText('images from');
 });
 
 /**
@@ -876,11 +883,15 @@ for (const { body, id } of [
 }
 
 /**
- * Un jeu dont l'intervalle tient dans UN mois (Charon, juillet 2015) ne s'écrit pas « de juillet
- * 2015 à juillet 2015 » : le bandeau nomme le mois une fois. Falsifié en retirant la branche de
- * `surfacePanel.ts`, le texte redevient « from July 2015 to July 2015 ».
+ * Charon (enveloppe d'images candidates des index PDS de New Horizons, juillet 2015) : l'intervalle
+ * tient dans UN mois, mais ce n'est pas une période d'images démontrée : le bandeau le dit comme
+ * enveloppe et jamais « images from July 2015 » (GAL-REGIONAL-EXPLORATION-001). Le cas « un mois
+ * nommé une fois » d'une période démontrée est tenu par `regionalExplorationMoon.spec.ts` (Apollo 17,
+ * mai 2012) et par `imageryProvenance.test.ts` (choix pur de la phrase).
  */
-test('names a single month once in the imagery badge', async ({ page }) => {
+test('says a one-month candidate envelope as candidates, not as observed images', async ({
+  page,
+}) => {
   await serveTiles(page);
   await boot(
     page,
@@ -889,8 +900,13 @@ test('names a single month once in the imagery badge', async ({ page }) => {
   await zoomIn(page);
   const badge = page.locator('#surface-imagery');
   await expect(badge).toBeVisible({ timeout: 30_000 });
-  await expect(badge).toContainText('images from July 2015');
-  await expect(badge).not.toContainText('July 2015 to July 2015');
+  await expect(badge).toHaveAttribute(
+    'data-acquired-basis',
+    'candidate-envelope'
+  );
+  await expect(badge).toContainText('candidate images in the PDS indexes');
+  await expect(badge).toContainText('July 2015');
+  await expect(badge).not.toContainText('images from July 2015');
 });
 
 test('hides the imagery of one body only, and offers the choice only where a mosaic exists', async ({

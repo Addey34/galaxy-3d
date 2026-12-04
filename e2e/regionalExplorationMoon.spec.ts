@@ -75,7 +75,11 @@ test('Apollo 17: la NAC est servie sous la base, annoncée à la résolution pei
   expect(level).toBeLessThanOrEqual(maxLevel);
   expect(text).toMatch(/at (\d+|\d+[.,]\d+) m\/pixel/);
   // L'intervalle d'acquisition est dit (jamais la date de la scène).
-  expect((await detail()) ?? '').toContain(acquiredYears(fiche)[0]);
+  // Un intervalle d'un seul mois (Apollo 17 : mai 2012) est nommé UNE fois, jamais « May 2012 to May 2012 ».
+  const dates = (await detail()) ?? '';
+  expect(dates).toContain(acquiredYears(fiche)[0]);
+  expect(dates).toMatch(/^images from May 2012/);
+  expect(dates).not.toContain('May 2012 to May 2012');
   // Remonter : la NAC cesse d'être annoncée, la base reprend.
   const badge = page.locator('#surface-imagery');
   // Le bandeau est masqué au-dessus de la surface streamée (son texte reste alors celui d'avant) :
