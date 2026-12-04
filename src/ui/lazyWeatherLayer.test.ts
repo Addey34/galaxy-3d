@@ -139,6 +139,100 @@ describe('lazyWeatherLayer', () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
+  describe('destruction pendant un chargement', () => {
+    const settle = async (): Promise<void> => {
+      for (let i = 0; i < 4; i++) await Promise.resolve();
+    };
+
+    it('une résolution APRÈS dispose libère le handle tardif : jamais rattaché, aucun callback, jamais visible', async () => {
+      const real = fakeReal();
+      const realDispose = real.dispose as ReturnType<typeof vi.fn>;
+      const onLoadState = vi.fn();
+      real.onLoadStateChange = onLoadState;
+      let resolve!: (h: WeatherLayerHandle) => void;
+      const layer = lazyWeatherLayer(
+        SPEC,
+        () => new Promise<WeatherLayerHandle>((r) => (resolve = r))
+      );
+      const states: string[] = [];
+      const ready = vi.fn();
+      layer.onLoadStateChange!((s) => states.push(s));
+      layer.onReady!(ready);
+      layer.setVisible(true);
+      expect(states).toEqual(['loading']);
+      layer.dispose();
+      resolve(real);
+      await settle();
+      expect(realDispose).toHaveBeenCalledTimes(1);
+      expect(real.visible).toEqual([]);
+      expect(onLoadState).not.toHaveBeenCalled();
+      expect(ready).not.toHaveBeenCalled();
+      expect(states).toEqual(['loading']);
+      expect(layer.legendGradient).toBeUndefined();
+      expect(layer.diagnostics!()).toMatchObject({ visible: false });
+    });
+
+    it('un rejet APRÈS dispose ne prévient personne : ni état, ni annonce', async () => {
+      announceLoadFailure.mockClear();
+      let reject!: (e: Error) => void;
+      const layer = lazyWeatherLayer(
+        SPEC,
+        () => new Promise<WeatherLayerHandle>((_, r) => (reject = r))
+      );
+      const states: string[] = [];
+      layer.onLoadStateChange!((s) => states.push(s));
+      layer.setVisible(true);
+      layer.dispose();
+      reject(new Error('réseau'));
+      await settle();
+      expect(states).toEqual(['loading']);
+      expect(announceLoadFailure).not.toHaveBeenCalled();
+    });
+
+    it('après dispose rien ne redémarre ni ne s abonne, et dispose est idempotent', async () => {
+      const real = fakeReal();
+      const load = vi.fn(() => Promise.resolve(real));
+      const layer = lazyWeatherLayer(SPEC, load);
+      layer.setVisible(true);
+      await vi.waitFor(() => expect(real.visible).toEqual([true]));
+      layer.dispose();
+      layer.dispose();
+      expect(real.dispose).toHaveBeenCalledTimes(1);
+      layer.setVisible(true);
+      const cb = vi.fn();
+      layer.onLoadStateChange!(cb);
+      layer.onResolved!(cb);
+      layer.onReady!(cb);
+      await settle();
+      expect(real.visible).toEqual([true]);
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(cb).not.toHaveBeenCalled();
+    });
+
+    it('détruite avant tout chargement, setVisible(true) ne charge rien', () => {
+      const load = vi.fn(() => Promise.resolve(fakeReal()));
+      const layer = lazyWeatherLayer(SPEC, load);
+      layer.dispose();
+      layer.setVisible(true);
+      expect(load).not.toHaveBeenCalled();
+    });
+
+    it('un handle nul tardif (couche absente) ne déclenche rien non plus', async () => {
+      let resolve!: (h: null) => void;
+      const layer = lazyWeatherLayer(
+        SPEC,
+        () => new Promise<null>((r) => (resolve = r))
+      );
+      const states: string[] = [];
+      layer.onLoadStateChange!((s) => states.push(s));
+      layer.setVisible(true);
+      layer.dispose();
+      resolve(null);
+      await settle();
+      expect(states).toEqual(['loading']);
+    });
+  });
+
   it('le diagnostic dit « idle » avant le chargement', () => {
     const layer = lazyWeatherLayer(SPEC, () => Promise.resolve(null));
     expect(layer.diagnostics!()).toMatchObject({

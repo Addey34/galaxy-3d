@@ -12,7 +12,10 @@
  *  - `setVisible(true)` lance le chargement une seule fois (même appel répété, même promesse) ; la couche réelle
  *    reçoit alors l'état voulu AU MOMENT de l'arrivée (un clic annulé entre-temps ne la montre pas) ;
  *  - un chargement qui échoue est ANNONCÉ (`announceLoadFailure`) et se retente au prochain `setVisible(true)` ;
- *  - la légende n'existe qu'une fois la couche chargée (`onReady` dit au panneau de la dessiner).
+ *  - la légende n'existe qu'une fois la couche chargée (`onReady` dit au panneau de la dessiner) ;
+ *  - `dispose()` est DÉFINITIF et idempotent : un chargement en route qui se résout ensuite voit son handle libéré
+ *    aussitôt (jamais rattaché, aucun callback, jamais visible), un rejet tardif ne prévient personne, et plus rien
+ *    ne redémarre.
  */
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { MeteoLayerDiagnostics } from '@/core/meteoDiagnostics';
@@ -65,22 +68,30 @@ export function lazyWeatherLayer(
   let real: WeatherLayerHandle | null = null;
   let pending: Promise<void> | null = null;
   let wanted = false;
+  /** Destruction DÉFINITIVE : ni activation, ni callback, ni redémarrage, et tout handle tardif est libéré. */
+  let disposed = false;
   let phase: Phase = 'idle';
   let stateCb: ((state: Phase) => void) | undefined;
   let resolvedCb: ((candidate: SourceCandidate) => void) | undefined;
   let readyCb: (() => void) | undefined;
 
   const push = (next: Phase): void => {
+    if (disposed) return;
     phase = next;
     stateCb?.(next);
   };
 
   const start = (): void => {
-    if (real || pending) return;
+    if (disposed || real || pending) return;
     push('loading');
     pending = load()
       .then((handle) => {
         pending = null;
+        if (disposed) {
+          // Arrivé APRÈS la destruction : libéré tout de suite, jamais rattaché ni rendu visible.
+          handle?.dispose();
+          return;
+        }
         if (!handle) {
           push('idle');
           return;
@@ -94,6 +105,8 @@ export function lazyWeatherLayer(
       })
       .catch((error: unknown) => {
         pending = null;
+        // Un rejet après la destruction n'a plus personne à prévenir : ni état, ni annonce.
+        if (disposed) return;
         Logger.warn(
           `[Météo] couche ${spec.id} indisponible : ${String(error)}`
         );
@@ -111,19 +124,23 @@ export function lazyWeatherLayer(
       return real?.legendGradient;
     },
     setVisible: (visible) => {
+      if (disposed) return;
       wanted = visible;
       if (real) real.setVisible(visible);
       else if (visible) start();
     },
     onLoadStateChange: (cb) => {
+      if (disposed) return;
       stateCb = cb;
       if (real) real.onLoadStateChange?.(cb);
     },
     onResolved: (cb) => {
+      if (disposed) return;
       resolvedCb = cb;
       real?.onResolved?.(cb);
     },
     onReady: (cb) => {
+      if (disposed) return;
       readyCb = cb;
       if (real) cb();
     },
@@ -138,6 +155,13 @@ export function lazyWeatherLayer(
     inspect: (lat, lon) =>
       real?.inspect ? real.inspect(lat, lon) : inactiveReading(spec.reading),
     dispose: () => {
+      // Idempotent : le second appel ne refait rien (la couche réelle ne se libère qu'une fois).
+      if (disposed) return;
+      disposed = true;
+      wanted = false;
+      stateCb = undefined;
+      resolvedCb = undefined;
+      readyCb = undefined;
       real?.dispose();
       real = null;
     },
