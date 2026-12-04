@@ -23,6 +23,7 @@ import type { CameraTarget } from '@/components/systems/CameraSystem';
 import { craftModelFor, type CraftModel } from '@/config/craftModels';
 import {
   CRAFT_APPROACH_FLOOR_FACTOR,
+  CRAFT_LOAD_RADII,
   CRAFT_APPROACH_RADII,
   CRAFT_INTENT_MS,
   CRAFT_ZOOM_OUT_DISTANCE,
@@ -41,10 +42,17 @@ import {
   computeLightAttenuation,
   type SphericalOccluder,
 } from '@/core/eclipse';
+import {
+  CraftRetention,
+  craftBudgetFor,
+  loadRadiiFor,
+  type CraftBudget,
+} from '@/core/craftRetention';
 import Logger from '@/utils/Logger';
 import {
   AbortedCraftLoad,
   disposeCraftObject,
+  estimateCraftBytes,
   loadCraftModel,
   type CraftLoad,
 } from './craftLoader';
@@ -93,6 +101,11 @@ export interface PresenceHost {
   viewportHeight(): number;
   /** Recolle la caméra à l'ancre suivie, posée après le suivi de l'image : sans lui le modèle tremble. */
   resync(): void;
+  /**
+   * Le budget du profil matériel (`core/craftRetention.craftBudgetFor`), lu à chaque image : seuil de chargement par
+   * taille apparente et rétention des modèles quittés. Absent, le profil standard (un grand écran, un vrai GPU).
+   */
+  budget?(): CraftBudget;
 }
 
 /** Ce que le contrôleur dit au visiteur, et ce que celui-ci lui demande, sans savoir comment c'est dessiné. */
@@ -140,6 +153,10 @@ export interface PresenceDebug {
   radii: number;
   loaded: boolean;
   loading: boolean;
+  /** Les modèles QUITTÉS que la rétention garde pour un retour rapide, et leur estimation d'octets. */
+  retained: { ids: string[]; estimatedBytes: number };
+  /** La distance de chargement courante, en rayons de présentation (taille apparente, fenêtre, champ, profil). */
+  loadRadii: number;
   modelShown: boolean;
   markerSuppressed: boolean;
   intentActive: boolean;
@@ -217,6 +234,15 @@ export function createPresenceController(
   const craftPos = new THREE.Vector3();
   const cameraPos = new THREE.Vector3();
   let lastDistance = 0;
+  let lastLoadRadii = CRAFT_LOAD_RADII;
+  const standardBudget = craftBudgetFor({ mobile: false, software: false });
+  const budgetNow = (): CraftBudget => host.budget?.() ?? standardBudget;
+  // Les modèles QUITTÉS (changement de cible) restent un temps borné : un retour rapide ne retélécharge ni ne
+  // redécode. Ils ne sont JAMAIS dans la scène (le holder en est retiré) : aucun modèle résiduel visible.
+  const retention = new CraftRetention<THREE.Object3D>(standardBudget);
+  const freeAll = (objects: THREE.Object3D[]): void => {
+    for (const object of objects) disposeCraftObject(object);
+  };
   const occluders: SphericalOccluder[] = [];
   const slots: SphericalOccluder[] = [];
 
@@ -317,15 +343,36 @@ export function createPresenceController(
     s.object = object;
     s.holder = holder;
     if (readingFill) applyReadingFill();
+    // Un modèle repris de la rétention porte l'atténuation de son ancien emplacement : on la refait sans attendre.
+    applyEclipse(s);
   };
 
-  const detach = (s: Session): void => {
+  /**
+   * Retire le modèle de la scène. `keep` : la session se termine sur un changement de cible, le modèle est RANGÉ
+   * (rétention bornée) au lieu d'être libéré. Sinon (masqué par le visiteur, hors couverture, trop loin depuis
+   * trop longtemps) il est libéré tout de suite : ce sont des décisions de ne plus le montrer, pas un va-et-vient.
+   */
+  const detach = (s: Session, keep = false): void => {
     if (s.holder) {
       s.subject.group.remove(s.holder);
+      // L'objet sort de son porteur avant d'être rangé : un modèle retenu n'a plus de parent.
+      if (keep && s.object) s.holder.remove(s.object);
       s.holder = null;
     }
     if (s.object) {
-      disposeCraftObject(s.object);
+      if (keep && !s.failed) {
+        const object = s.object;
+        // Recentrage défait : le prochain attach le refait (il mesure la boîte de l'objet tel qu'il est rangé).
+        object.position.set(0, 0, 0);
+        freeAll(
+          retention.park(
+            s.model.id,
+            object,
+            estimateCraftBytes(object),
+            clock()
+          )
+        );
+      } else disposeCraftObject(s.object);
       s.object = null;
     }
   };
@@ -394,7 +441,8 @@ export function createPresenceController(
     session = null;
     s.load?.abort();
     s.load = null;
-    detach(s);
+    // Fin de session = changement de cible : le modèle est rangé pour un retour rapide, pas libéré.
+    detach(s, true);
     // Le cadrage d'avant, tel quel.
     frameTarget(s, false);
     s.subject.target.cameraDistance = s.saved.cameraDistance;
@@ -403,6 +451,12 @@ export function createPresenceController(
   };
 
   const startLoad = (s: Session): void => {
+    // Un modèle déjà décodé (rétention) se repose sans réseau ni décodage : la meilleure représentation disponible.
+    const kept = retention.take(s.model.id);
+    if (kept) {
+      attach(s, kept);
+      return;
+    }
     const current = load(s.model.url);
     s.load = current;
     void current.promise.then(
@@ -436,11 +490,17 @@ export function createPresenceController(
   const tick = (): void => {
     const targeted = host.targetName();
     const wanted = targeted ? subjects.get(targeted) : undefined;
+    // Le modèle que la cible annoncée reprendra de la rétention est protégé AVANT qu'on range celui qu'on quitte.
+    retention.protect(
+      wanted ? (craftModelFor(wanted.modelTarget)?.id ?? null) : null
+    );
     if (session && session.subject !== wanted) end();
     if (!session && wanted && craftModelFor(wanted.modelTarget)) begin(wanted);
     const s = session;
     if (!s) {
       setSuppressed(null);
+      // Sans session, les modèles rangés expirent quand même : rien ne reste au-delà de la durée de rétention.
+      if (retention.size > 0) freeAll(retention.sweep(clock()));
       return;
     }
     frames++;
@@ -455,8 +515,19 @@ export function createPresenceController(
     const radius = radiusOf(s.subject);
     const explo = host.isExplo();
     const intentActive = explo && s.intentUntil > now;
-    const wantLoad = explo && shouldLoadModel(distance, intentActive, radius);
-    s.farSince = nextFarSince(s.farSince, distance, now, radius);
+    // La distance de chargement suit la TAILLE APPARENTE : fenêtre, champ de vision et profil matériel.
+    const budget = budgetNow();
+    freeAll(retention.setBudget(budget, now));
+    const loadRadii = loadRadiiFor(
+      budget.minLoadPx,
+      host.camera.fov,
+      host.viewportHeight(),
+      CRAFT_LOAD_RADII
+    );
+    lastLoadRadii = loadRadii;
+    const wantLoad =
+      explo && shouldLoadModel(distance, intentActive, radius, loadRadii);
+    s.farSince = nextFarSince(s.farSince, distance, now, radius, loadRadii);
 
     // Une position périmée n'est jamais montrée : hors couverture le modèle part, tout de suite.
     if (!available) {
@@ -483,7 +554,7 @@ export function createPresenceController(
     s.modelShown =
       explo &&
       s.holder !== null &&
-      modelVisible(s.modelShown, distance, radius);
+      modelVisible(s.modelShown, distance, radius, loadRadii);
     if (s.holder) s.holder.visible = s.modelShown;
     const next = presenceState({
       targeted: true,
@@ -591,6 +662,12 @@ export function createPresenceController(
         radii: lastDistance / radius,
         loaded: s.object !== null,
         loading: s.load !== null,
+        retained: {
+          ids: retention.ids(),
+          estimatedBytes: retention.bytes,
+        },
+        loadRadii: lastLoadRadii,
+        budget: budgetNow(),
         modelShown: s.modelShown,
         markerSuppressed: suppressed !== null,
         intentActive: s.intentUntil > now,
@@ -599,6 +676,7 @@ export function createPresenceController(
     },
     dispose() {
       end();
+      freeAll(retention.clear());
       subjects.clear();
       view.dispose();
     },

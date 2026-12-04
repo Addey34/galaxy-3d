@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { blockExternalNetwork } from './netBlock';
+import { trackModelLoadFailures } from './modelLoadFailures';
 
 /**
  * L'INSPECTION 3D D'UN ENGIN (GAL-OBJECT-IMMERSION-001) dans Chromium : sélection d'une sonde, bouton
@@ -32,6 +33,7 @@ test('une sonde à modèle : bouton, modèle chargé, clavier, fermeture, retour
   page,
 }) => {
   test.setTimeout(240_000);
+  const failures = trackModelLoadFailures(page);
   await bootProbe(page, 'jwst');
   const before = page.url();
   const button = page.locator('#craft-inspect');
@@ -94,6 +96,7 @@ test('une sonde à modèle : bouton, modèle chargé, clavier, fermeture, retour
   await expect(page.locator('#orbit-overview')).toBeVisible();
   expect(page.url()).toBe(before);
   await expect(page.locator('#loader')).toBeHidden();
+  expect(failures.list()).toEqual([]);
 });
 
 test('Retour du navigateur ferme l’inspection et ne quitte pas la page', async ({

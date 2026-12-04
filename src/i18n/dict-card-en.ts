@@ -469,6 +469,8 @@ export const cardEn = {
   'craft.source': 'Source file',
   'craft.credit': 'Credit: {credit}',
   'craft.file': '{kb} KB, {tris} triangles, SHA-256 {hash}…',
+  'craft.derived':
+    'Served file derived from the NASA file (SHA-256 {hash}…): {count} texture references that NASA does not publish were removed. Nothing was added or invented.',
   'craft.dimensionsNote':
     'Documented dimensions, read from the source named: not measured on the model, which is shown at a different, enlarged scale.',
   'craft.dimension': '{label}: {value} m, source:',

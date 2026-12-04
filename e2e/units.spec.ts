@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { blockExternalNetwork } from './netBlock';
+import { mockOpenMeteo } from './openMeteoMock';
 import { openSettingsTab } from './settingsTab';
 
 /**
@@ -67,9 +68,15 @@ test('Jupiter’s card follows the unit switch, live', async ({ page }) => {
  * est lu dans le DOM (le détail d'une couche inactive est replié, donc non visible).
  */
 test('weather legends follow the unit switch, live', async ({ page }) => {
+  await mockOpenMeteo(page, 30);
   await page.goto('/?body=earth');
   await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
   await page.locator('#weather-trigger').click();
+  // GAL-ENGINE-ADAPTIVE-001 : le code des couches de modèle n'arrive qu'au premier clic, et leur légende avec lui.
+  // On les active donc d'abord (l'une après l'autre : température, pression et humidité s'excluent, mais la
+  // légende déjà posée reste dans le panneau), Open-Meteo simulé.
+  for (const id of ['wind', 'precip-model', 'thermal-model', 'pressure-model'])
+    await page.locator(`#weather-layers input[data-layer="${id}"]`).check();
   const legends = page.locator('#weather-layers .wl-legend-labels');
   await expect(legends.first()).toBeAttached({ timeout: 30_000 });
   const read = async (): Promise<string> =>
@@ -78,11 +85,9 @@ test('weather legends follow the unit switch, live', async ({ page }) => {
       .split(String.fromCharCode(160))
       .join(' ');
 
-  const metric = await read();
-  expect(metric).toContain('km/h');
-  expect(metric).toContain('hPa');
-  expect(metric).toContain('mm/h');
-  expect(metric).toContain('°C');
+  // Les quatre légendes arrivent avec le morceau de leur couche : on attend la dernière avant de lire.
+  for (const bound of ['km/h', 'hPa', 'mm/h', '°C'])
+    await expect.poll(read, { timeout: 30_000 }).toContain(bound);
 
   await page.locator('#settings-trigger').click();
   await openSettingsTab(page, 'reading');

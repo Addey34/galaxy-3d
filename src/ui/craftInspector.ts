@@ -493,6 +493,14 @@ function renderFacts(list: HTMLElement, model: CraftModel): void {
       hash: model.sha256.slice(0, 12),
     })
   );
+  // Un fichier DÉRIVÉ de celui de la NASA le dit, avec l'empreinte de l'original conservé (AC3 de GAL-ENGINE-ADAPTIVE-001).
+  if (model.derivedFrom)
+    row(
+      t('craft.derived', {
+        hash: model.derivedFrom.sha256.slice(0, 12),
+        count: String(model.derivedFrom.removedImages.length),
+      })
+    );
   // Les dimensions DOCUMENTÉES (source nommée), distinguées de la taille de présentation du modèle.
   if (model.dimensions?.length) {
     row(t('craft.dimensionsNote'));

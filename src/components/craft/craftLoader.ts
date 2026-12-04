@@ -65,6 +65,49 @@ export function disposeCraftObject(root: THREE.Object3D): void {
   }
 }
 
+/**
+ * ESTIMATION des octets qu'un modèle occupe : tampons de géométrie (attributs et indices) et textures décodées
+ * (largeur x hauteur x 4 octets, plus un tiers pour les niveaux de détail). C'est une ESTIMATION faite sans pilote
+ * (la rétention en a besoin pour son plafond, `core/craftRetention`), jamais une mesure de mémoire GPU : seule la
+ * sonde `?debug-perf` (`core/gpuLedger`) lit ce que le pilote a alloué. Chaque tampon et chaque texture partagés
+ * ne sont comptés qu'une fois.
+ */
+export function estimateCraftBytes(root: THREE.Object3D): number {
+  const seen = new Set<unknown>();
+  let total = 0;
+  const count = (key: unknown, bytes: number): void => {
+    if (seen.has(key)) return;
+    seen.add(key);
+    total += bytes;
+  };
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const geometry = mesh.geometry;
+    for (const attribute of Object.values(geometry.attributes)) {
+      const array = (attribute as THREE.BufferAttribute).array;
+      count(array, array.byteLength);
+    }
+    if (geometry.index)
+      count(geometry.index.array, geometry.index.array.byteLength);
+    const materials = Array.isArray(mesh.material)
+      ? mesh.material
+      : [mesh.material];
+    for (const m of materials)
+      for (const value of Object.values(m)) {
+        const texture = value as THREE.Texture | null;
+        if (!texture || !texture.isTexture) continue;
+        const image = texture.image as {
+          width?: number;
+          height?: number;
+        } | null;
+        if (image?.width && image?.height)
+          count(texture, Math.round(image.width * image.height * 4 * (4 / 3)));
+      }
+  });
+  return total;
+}
+
 /** Nombre de maillages et de triangles sous `root` (garde contre un fichier vide ou substitué). */
 export function countCraftGeometry(root: THREE.Object3D): {
   meshes: number;

@@ -11,7 +11,12 @@ import { blockExternalNetwork } from './netBlock';
  * Les service workers sont bloqués : un `sw.js` précache tous les morceaux et masquerait ce que ces
  * tests contrôlent (le chargement à la demande).
  */
-test.use({ serviceWorkers: 'block' });
+// GAL-ENGINE-ADAPTIVE-001 (AC5) : une fenêtre de 800 x 450 au lieu de 1280 x 720. En rendu logiciel (le runner de la CI)
+// le coût d'une image est celui de ses PIXELS, et ces scénarios éprouvent le CÂBLAGE (chargement à la demande,
+// annonces, hors ligne), pas la mise en page : mesuré en rendu logiciel local, tourOnDemand et lazyLaunchers passent
+// de 123 s à 73 s. 800 px reste au-dessus du point de rupture mobile de 768 px (à 640 px de large, un scénario ne
+// terminait plus : la mise en page change).
+test.use({ serviceWorkers: 'block', viewport: { width: 800, height: 450 } });
 
 const CHUNK = (name: string): RegExp =>
   new RegExp(`/assets/${name}-[^/]*\\.js(\\?.*)?$`);

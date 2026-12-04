@@ -54,9 +54,21 @@ export interface CraftModel {
   credit?: string;
   /** Date de lecture du fichier (`science.nasa.gov`), ISO 8601. */
   retrieved?: string;
+  /** Le fichier servi : `<file>.glb` dans `CRAFT_MODEL_DIR` (l'id du modèle, sauf fichier dérivé). */
+  file: string;
+  /** Empreinte et taille du fichier SERVI (ce que le navigateur télécharge et que les gardes confrontent). */
   sha256: string;
   bytes: number;
   triangles: number;
+  /**
+   * Présent quand le fichier servi est DÉRIVÉ de celui de la NASA (références externes introuvables retirées,
+   * `scripts/craft-standalone.mjs`) : l'empreinte de l'original, conservé tel quel, et ce qui a été retiré.
+   */
+  derivedFrom?: {
+    sha256: string;
+    bytes: number;
+    removedImages: readonly string[];
+  };
 }
 
 interface FileEntry {
@@ -68,6 +80,14 @@ interface FileEntry {
   bytes: number;
   sha256: string;
   triangles: number;
+  /** Fichier autonome dérivé de l'original (cf. `CraftModel.derivedFrom`), absent quand l'original l'est déjà. */
+  standalone?: {
+    file: string;
+    bytes: number;
+    sha256: string;
+    triangles: number;
+    removedImages: readonly string[];
+  };
 }
 
 export const CRAFT_MODEL_DIR = '/assets/models/craft';
@@ -103,7 +123,9 @@ export function buildCraftModels(
       ...('dimensions' in model && model.dimensions
         ? { dimensions: model.dimensions as CraftDimension[] }
         : {}),
-      url: heavyAssetUrl(`${CRAFT_MODEL_DIR}/${model.id}.glb`),
+      url: heavyAssetUrl(
+        `${CRAFT_MODEL_DIR}/${file.standalone?.file ?? model.id}.glb`
+      ),
       sourceUrl: file.sourceUrl,
       repository: file.repository ?? files.repository,
       // Un fichier qui a sa propre source (page de science.nasa.gov) n'a pas de commit : son empreinte le scelle.
@@ -111,9 +133,19 @@ export function buildCraftModels(
       ...(file.sourcePage ? { sourcePage: file.sourcePage } : {}),
       ...(file.credit ? { credit: file.credit } : {}),
       ...(file.retrieved ? { retrieved: file.retrieved } : {}),
-      sha256: file.sha256,
-      bytes: file.bytes,
-      triangles: file.triangles,
+      file: file.standalone?.file ?? model.id,
+      sha256: file.standalone?.sha256 ?? file.sha256,
+      bytes: file.standalone?.bytes ?? file.bytes,
+      triangles: file.standalone?.triangles ?? file.triangles,
+      ...(file.standalone
+        ? {
+            derivedFrom: {
+              sha256: file.sha256,
+              bytes: file.bytes,
+              removedImages: file.standalone.removedImages,
+            },
+          }
+        : {}),
     };
   });
   for (const id of Object.keys(files.files))

@@ -728,6 +728,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le chargeur des formations nommées et de leurs observations (`config/placeObservations`) est partagé par deux morceaux hors démarrage, les blocs de fiche (`cardBlocks`) et la recherche typée (`paletteSearch`, qui y lit la position d'une formation choisie) : Vite l'en a sorti en morceau commun au lot 47, et il n'est chargé qu'avec l'un d'eux.",
   },
   {
+    chunk: 'modelWeatherLayers',
+    reason:
+      "les six couches météo de modèle (nuages, pluie, vent, température, pression, humidité) et leur socle (grille, client Open-Meteo, palette, rendu) n'arrivent qu'au premier clic sur l'une d'elles (`ui/lazyWeatherLayer`, GAL-ENGINE-ADAPTIVE-001) : toutes sont éteintes au démarrage, le panneau n'a besoin que de leur identité (`ui/modelWeatherSpecs`).",
+  },
+  {
+    chunk: 'datedDataLayer',
+    reason:
+      "le socle des données datées par grille (`ui/datedDataLayer`) ne sert plus qu'aux couches de modèle, au client du service de données et aux événements de la Terre, tous hors démarrage depuis GAL-ENGINE-ADAPTIVE-001 : Vite l'a sorti en morceau commun, que seul l'un d'eux charge.",
+  },
+  {
+    chunk: 'providerNames',
+    reason:
+      "la table des noms de fournisseurs (`core/providerNames`, 133 o) est partagée par des morceaux hors démarrage (couches de modèle, service de données, bâtiments, événements, surfaces) : Vite l'a sortie en morceau commun, que seul l'un d'eux charge.",
+  },
+  {
     chunk: 'WindParticles',
     reason:
       "les particules du vent (lot 46) ne naissent qu'à la première activation de la couche de vent, éteinte au démarrage.",

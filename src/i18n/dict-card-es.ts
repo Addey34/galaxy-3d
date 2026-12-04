@@ -451,6 +451,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'craft.source': 'Archivo de origen',
   'craft.credit': 'Crédito: {credit}',
   'craft.file': '{kb} KB, {tris} triángulos, SHA-256 {hash}…',
+  'craft.derived':
+    'Archivo servido derivado del archivo de la NASA (SHA-256 {hash}…): se retiraron {count} referencias a texturas que la NASA no publica. No se añadió ni se inventó nada.',
   'craft.dimensionsNote':
     'Dimensiones documentadas, leídas en la fuente citada: no se miden en el modelo, que se muestra a otra escala, ampliada.',
   'craft.dimension': '{label}: {value} m, fuente:',
