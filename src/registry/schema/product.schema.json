@@ -837,12 +837,24 @@
                   ]
                 }
               }
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "candidate-envelope"
+              ]
             }
           },
           "required": [
             "interval"
           ],
           "additionalProperties": false
+        },
+        "effectiveResolution": {
+          "type": "string",
+          "enum": [
+            "varies-gap-filled"
+          ]
         },
         "license": {
           "type": "string",

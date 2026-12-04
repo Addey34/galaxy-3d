@@ -22,6 +22,7 @@ import { STORAGE_KEYS } from '@/config/storageKeys';
 import { BOOT_QUALITY_PROFILE } from '@/config/engine';
 import { classifyTemporal, temporalCategoryLabelKey } from '@/core/temporal';
 import { formatIsoDay } from '@/core/dateText';
+import { acquiredPhrase } from '@/core/imageryProvenance';
 import { convertHeightKm, onUnitSystemChange } from '@/core/units';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
@@ -309,6 +310,8 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       badge.removeAttribute('data-level');
       badge.removeAttribute('data-painted');
       badge.removeAttribute('data-attached');
+      badge.removeAttribute('data-acquired-basis');
+      badge.removeAttribute('data-effective-resolution');
       badge.removeAttribute('data-width');
       // Et le relief avec : ces attributs sont lus par `?debug-surface`, et les laisser
       // derrière annonçait un relief là où plus aucun carreau n'est posé (vu en mesurant, à
@@ -327,19 +330,25 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       title: state.title,
       resolution: formatResolution(state.groundResolutionM),
     });
+    const from = formatMonth(state.acquired.from);
+    const to = formatMonth(state.acquired.to);
+    const phrase = acquiredPhrase({
+      day: state.day,
+      acquiredBasis: state.acquiredBasis,
+      sameMonth: from === to,
+    });
     const parts = [
-      state.day
+      phrase === 'day'
         ? t('surface.imagery.day', {
-            day: formatIsoDay(state.day, getLocale(), intlLocale()),
+            day: formatIsoDay(state.day!, getLocale(), intlLocale()),
           })
-        : formatMonth(state.acquired.from) === formatMonth(state.acquired.to)
-          ? t('surface.imagery.acquiredOneMonth', {
-              month: formatMonth(state.acquired.from),
-            })
-          : t('surface.imagery.acquired', {
-              from: formatMonth(state.acquired.from),
-              to: formatMonth(state.acquired.to),
-            }),
+        : phrase === 'candidates'
+          ? // Enveloppe des images CANDIDATES des index d'archive : jamais présentée comme les dates
+            // des images de la mosaïque (GAL-SURFACE-COVERAGE-002).
+            t('surface.imagery.acquiredCandidates', { from, to })
+          : phrase === 'oneMonth'
+            ? t('surface.imagery.acquiredOneMonth', { month: from })
+            : t('surface.imagery.acquired', { from, to }),
       t(temporalCategoryLabelKey(stamp.category)),
     ];
     if (state.oversampling > 1) {
@@ -355,8 +364,17 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
         })
       );
     }
+    if (state.effectiveResolution === 'varies-gap-filled')
+      parts.push(t('surface.imagery.sampledNotObserved'));
     if (state.oceanMatched) parts.push(t('surface.imagery.oceanMatched'));
     detail.textContent = parts.join(' · ');
+    // Lus par les tests et `?debug-surface` : ce que le bandeau a dit de la nature des données.
+    if (state.acquiredBasis)
+      badge.dataset['acquiredBasis'] = state.acquiredBasis;
+    else delete badge.dataset['acquiredBasis'];
+    if (state.effectiveResolution)
+      badge.dataset['effectiveResolution'] = state.effectiveResolution;
+    else delete badge.dataset['effectiveResolution'];
 
     const reliefState = state.relief;
     relief.hidden = reliefState === null;

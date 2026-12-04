@@ -413,6 +413,10 @@ export const fr: Record<MessageKey, string> = {
   'surface.imagery.day': 'image du {day}',
   'surface.imagery.acquired': 'images de {from} à {to}',
   'surface.imagery.acquiredOneMonth': 'images de {month}',
+  'surface.imagery.acquiredCandidates':
+    'images candidates des index du PDS, de {from} à {to} (pas les dates exactes des images de cette mosaïque)',
+  'surface.imagery.sampledNotObserved':
+    'grille d’échantillonnage, pas le détail des observations : les lacunes sont comblées par des images plus grossières',
   'surface.imagery.oversampled':
     'affichée {factor} fois plus grande que la mosaïque publiée ({published} px/degré)',
   'surface.imagery.details': 'Détails',

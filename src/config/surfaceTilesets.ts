@@ -60,6 +60,10 @@ export interface SurfaceTileset {
   publishedPixelsPerDegree: number;
   /** Intervalle que la mosaïque décrit, prêt pour `core/temporal.ts`. */
   acquired: TimeInterval;
+  /** Nature de l'intervalle, si la fiche la déclare (cf. `acquired.basis` du schéma). */
+  acquiredBasis?: 'candidate-envelope';
+  /** Résolution effective, si la fiche la déclare (cf. `effectiveResolution` du schéma). */
+  effectiveResolution?: 'varies-gap-filled';
   /** Crédit à afficher, tiré des `providers[]` STAC de la fiche. */
   credit: string;
   /** Jour (`AAAA-MM-JJ`) où la fiche a été relue à sa source : ce que cite une fiche d'activité. */
@@ -110,6 +114,10 @@ function toTileset(fiche: ImageryTilesetProduct): SurfaceTileset {
       from: Date.parse(from!),
       to: to === null ? Number.POSITIVE_INFINITY : Date.parse(to!),
     },
+    ...(fiche.acquired.basis ? { acquiredBasis: fiche.acquired.basis } : {}),
+    ...(fiche.effectiveResolution
+      ? { effectiveResolution: fiche.effectiveResolution }
+      : {}),
     credit: fiche.providers.map((provider) => provider.name).join(' · '),
     verified: fiche.verified,
     ...(fiche.edition !== undefined ? { edition: fiche.edition } : {}),

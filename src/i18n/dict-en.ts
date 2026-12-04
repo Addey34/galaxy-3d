@@ -435,6 +435,10 @@ export const en = {
   'surface.imagery.day': 'image of {day}',
   'surface.imagery.acquired': 'images from {from} to {to}',
   'surface.imagery.acquiredOneMonth': 'images from {month}',
+  'surface.imagery.acquiredCandidates':
+    'candidate images in the PDS indexes, {from} to {to} (not the exact dates of the images in this mosaic)',
+  'surface.imagery.sampledNotObserved':
+    'sampling grid, not the detail of the observations: gaps are filled from coarser images',
   'surface.imagery.oversampled':
     'shown {factor}x larger than the published mosaic ({published} px/degree)',
   'surface.imagery.details': 'Details',
