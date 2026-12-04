@@ -35,7 +35,7 @@ describe('registre des modèles d’engins', () => {
   it('chaque fichier servi a l’empreinte, la taille et la source que le registre déclare', () => {
     expect(CRAFT_MODELS.length).toBeGreaterThanOrEqual(10);
     for (const model of CRAFT_MODELS) {
-      const bytes = readFileSync(glbPath(model.id));
+      const bytes = readFileSync(glbPath(model.file));
       expect(createHash('sha256').update(bytes).digest('hex'), model.id).toBe(
         model.sha256
       );

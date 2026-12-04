@@ -16,7 +16,11 @@ import {
   type PresenceSubject,
   type PresenceView,
 } from '@/components/craft/CraftPresenceController';
+import type * as THREE from 'three';
 import type { CameraTarget } from '@/components/systems/CameraSystem';
+import { isSoftwareRenderer } from '@/components/systems/rendererKind';
+import { IS_MOBILE } from '@/config/engine';
+import { craftBudgetFor } from '@/core/craftRetention';
 import { craftModelFor } from '@/config/craftModels';
 import { hasDebugFlag } from '@/utils/debugFlags';
 import { queuedLoadCount } from '@/core/loadGate';
@@ -128,11 +132,21 @@ function createChip(): PresenceView {
 }
 
 export async function setupCraftPresence(
-  host: PresenceHost
+  host: PresenceHost,
+  renderer?: THREE.WebGLRenderer
 ): Promise<CraftPresence> {
   // Les phrases du bandeau sont hors démarrage : `t()` rendrait les clés brutes sans elles.
   await loadDeferredMessages();
-  const presence = createPresenceController(host, createChip());
+  // Le profil matériel (mobile figé au démarrage, rendu logiciel reconnu à son nom) fixe le budget de la présence :
+  // seuil de chargement par taille apparente et rétention des modèles quittés (`core/craftRetention`). Lu une fois.
+  const budget = craftBudgetFor({
+    mobile: IS_MOBILE,
+    software: renderer ? isSoftwareRenderer(renderer) : false,
+  });
+  const presence = createPresenceController(
+    { ...host, budget: () => budget },
+    createChip()
+  );
   // Instantané pour les bancs de mesure, avec le paramètre seulement (jamais en usage normal).
   if (hasDebugFlag('debug-perf'))
     (window as unknown as Record<string, unknown>)['__craftPresence'] = {

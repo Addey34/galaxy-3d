@@ -85,7 +85,18 @@
       "meshes": 22,
       "materials": 11,
       "images": 2,
-      "extensions": []
+      "extensions": [],
+      "standalone": {
+        "file": "terra-standalone",
+        "bytes": 2150284,
+        "sha256": "35c73fda2c751995aefbd3dfb303524cdea3667128983009227e3874b164d04c",
+        "triangles": 117120,
+        "removedImages": [
+          "..\\Terra.fbm\\Side_Panels_TERRA.tga",
+          "..\\Terra.fbm\\solarpanels.tga"
+        ],
+        "transformation": "Références de textures externes introuvables retirées du bloc JSON (images, textures, renvois des matériaux) ; aucun octet de géométrie modifié, aucune texture ajoutée."
+      }
     },
     "aqua-b": {
       "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Aqua%20(B)/Aqua%20(B).glb",

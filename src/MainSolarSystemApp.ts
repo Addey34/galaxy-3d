@@ -92,15 +92,10 @@ import { setupSurfacePanelOnDemand } from './ui/surfacePanelOnDemand';
 import { setupUnitsToggle } from './ui/unitsToggle';
 import { setupOfflineDataOnDemand } from './ui/offlineDataLauncher';
 import { setupRealtimeClouds } from './ui/realtimeClouds';
-import { setupCloudModelLayer } from './ui/cloudModelLayer';
+import { lazyModelWeatherLayer } from './ui/lazyWeatherLayer';
 import { setupPrecipLayer } from './ui/precipLayer';
-import { setupPrecipModelLayer } from './ui/precipModelLayer';
-import { setupWindLayer } from './ui/windLayer';
 import { setupThermalLayer } from './ui/thermalLayer';
 import { setupSeaTemperatureLayer } from './ui/seaTemperatureLayer';
-import { setupThermalModelLayer } from './ui/thermalModelLayer';
-import { setupPressureModelLayer } from './ui/pressureModelLayer';
-import { setupHumidityModelLayer } from './ui/humidityModelLayer';
 import { setupWeatherLayers } from './ui/weatherLayers';
 import type { WeatherInspector } from './ui/weatherInspector';
 import type { WeatherLayerHandle } from './ui/earthLayer';
@@ -313,15 +308,15 @@ function wireChrome(): {
     // Le panneau météo construit ses toggles par simple itération sur ce tableau.
     const weatherLayers = [
       setupRealtimeClouds(api),
-      setupCloudModelLayer(api),
+      lazyModelWeatherLayer(api, 'clouds-model'),
       setupPrecipLayer(api),
-      setupPrecipModelLayer(api),
-      setupWindLayer(api),
+      lazyModelWeatherLayer(api, 'precip-model'),
+      lazyModelWeatherLayer(api, 'wind'),
       setupThermalLayer(api),
       setupSeaTemperatureLayer(api),
-      setupThermalModelLayer(api),
-      setupPressureModelLayer(api),
-      setupHumidityModelLayer(api),
+      lazyModelWeatherLayer(api, 'thermal-model'),
+      lazyModelWeatherLayer(api, 'pressure-model'),
+      lazyModelWeatherLayer(api, 'humidity-model'),
     ].filter((layer): layer is WeatherLayerHandle => layer !== null);
 
     // Chaque couche satellite/GIBS et son équivalent MODÈLE sont mutuellement exclusifs (ils
@@ -673,19 +668,22 @@ function wireChrome(): {
     craftPresence = () =>
       (presenceLoading ??= import('./ui/craftPresence')
         .then(async (module) => {
-          const presence = await module.setupCraftPresence({
-            camera: cameraSystem.camera,
-            targetName: () => cameraSystem.targetName,
-            setTarget: (name) => cameraSystem.setTarget(name),
-            leave: () => planetNav.selectBody('overview'),
-            setMarkerSuppressed: (key) =>
-              spacecraftOverlay.setSuppressedMarker(key),
-            bodies: () => sceneSystem.bodyEntries(),
-            onFrame: (callback) => animationSystem.onFrame(callback),
-            viewportHeight: () => window.innerHeight,
-            isExplo: () => orbitalMechanics.scaleMorph >= 1,
-            resync: () => cameraSystem.resyncTarget(),
-          });
+          const presence = await module.setupCraftPresence(
+            {
+              camera: cameraSystem.camera,
+              targetName: () => cameraSystem.targetName,
+              setTarget: (name) => cameraSystem.setTarget(name),
+              leave: () => planetNav.selectBody('overview'),
+              setMarkerSuppressed: (key) =>
+                spacecraftOverlay.setSuppressedMarker(key),
+              bodies: () => sceneSystem.bodyEntries(),
+              onFrame: (callback) => animationSystem.onFrame(callback),
+              viewportHeight: () => window.innerHeight,
+              isExplo: () => orbitalMechanics.scaleMorph >= 1,
+              resync: () => cameraSystem.resyncTarget(),
+            },
+            cameraSystem.renderer
+          );
           module.registerProbeSubjects(
             presence,
             navigableAnchors,

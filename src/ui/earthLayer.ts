@@ -70,6 +70,11 @@ export interface WeatherLayerHandle {
   onLoadStateChange?: (
     cb: (state: MeteoLayerDiagnostics['phase']) => void
   ) => void;
+  /**
+   * Dit au panneau que la légende (`legendGradient`) vient d'arriver : propre aux couches dont le code se charge au
+   * premier clic (`ui/lazyWeatherLayer`). Rappelé aussitôt si la couche est déjà prête. Absent des autres.
+   */
+  onReady?: (cb: () => void) => void;
   /** Arrête la couche et libère ses ressources (cleanup global). */
   dispose(): void;
   /** URL d'une légende image (SVG GIBS) affichée sous le toggle quand la couche est active. */

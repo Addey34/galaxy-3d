@@ -10,6 +10,7 @@ import {
   CRAFT_RETAIN_MS,
   presentationRadiusFor,
 } from '@/core/craftPresence';
+import { craftBudgetFor, type CraftBudget } from '@/core/craftRetention';
 import {
   createPresenceController,
   type CraftPresence,
@@ -43,6 +44,7 @@ interface Pending {
 }
 
 function setup() {
+  let budget: CraftBudget = craftBudgetFor({ mobile: false, software: false });
   const group = new THREE.Group();
   group.userData['radius'] = 0.5;
   const original = { educ: 8, explo: 8 };
@@ -79,6 +81,7 @@ function setup() {
     viewportHeight: () => 900,
     isExplo: () => explo,
     resync,
+    budget: () => budget,
   };
   const rendered: Parameters<PresenceView['render']>[0][] = [];
   const announced: string[] = [];
@@ -154,6 +157,24 @@ function setup() {
     toggleFill: () => toggleFill(),
     advance: (ms: number) => (nowMs += ms),
     setExplo: (v: boolean) => (explo = v),
+    setBudget: (b: CraftBudget) => (budget = b),
+    /** Un second sujet (autre modèle) pour les changements de cible : même ancre, autre fichier. */
+    addSubject: (key: string, modelTarget: string): PresenceSubject => {
+      const other: PresenceSubject = {
+        key,
+        modelTarget,
+        name: () => key,
+        group: new THREE.Group(),
+        target: {
+          group: new THREE.Group(),
+          cameraDistance: { educ: 8, explo: 8 },
+        },
+        available: () => available,
+      };
+      other.group.userData['radius'] = 0.5;
+      presence.registerSubject(other);
+      return other;
+    },
   };
 }
 
@@ -617,5 +638,206 @@ describe('présence : Éducatif (échelle comprimée)', () => {
     s.tick();
     expect(s.presence.state('juno')).toBe('shown');
     expect(s.pendings).toHaveLength(1);
+  });
+});
+
+/** Les trois formes d'un modèle quitté : rangé, repris, libéré. `retained` se lit sur `debug()`. */
+describe('présence : rétention des modèles quittés (GAL-ENGINE-ADAPTIVE-001, AC2)', () => {
+  /** Charge le modèle courant jusqu'à ce qu'il soit posé, rend la boîte posée. */
+  async function loadCurrent(
+    s: ReturnType<typeof setup>
+  ): Promise<THREE.Object3D> {
+    s.place(NEAR);
+    s.tick();
+    const pending = s.pendings.at(-1)!;
+    const model = makeModel();
+    pending.resolve(model);
+    await s.flush();
+    s.tick();
+    return model;
+  }
+
+  it('A, B, A : le retour reprend le modèle déjà décodé, SANS nouvelle requête, et rien ne reste dans la scène entre-temps', async () => {
+    const s = setup();
+    const b = s.addSubject('voyager1', 'voyager1');
+    const modelA = await loadCurrent(s);
+    expect(s.pendings).toHaveLength(1);
+    expect(s.group.children).toHaveLength(1);
+
+    // Cible B : A est RANGÉ (hors de la scène), B se charge.
+    s.setTargetName('voyager1');
+    s.tick();
+    expect(s.group.children, 'aucun modèle résiduel sur A').toHaveLength(0);
+    expect(modelA.parent, 'A rangé n a plus de parent').toBeNull();
+    expect(s.presence.debug()!.retained.ids).toEqual(['juno-b']);
+    expect(s.pendings).toHaveLength(2);
+    const modelB = makeModel();
+    s.pendings[1]!.resolve(modelB);
+    await s.flush();
+    s.tick();
+    expect(b.group.children).toHaveLength(1);
+
+    // Retour sur A : AUCUNE requête de plus, le même objet est reposé, B part en rétention.
+    s.setTargetName('juno');
+    s.tick();
+    expect(s.pendings, 'pas de nouvelle requête pour A').toHaveLength(2);
+    expect(s.group.children).toHaveLength(1);
+    expect(s.group.children[0]!.children[0]).toBe(modelA);
+    expect(b.group.children, 'aucun modèle résiduel sur B').toHaveLength(0);
+    expect(s.presence.debug()!.retained.ids).toEqual(['voyager-a']);
+  });
+
+  it('profil étroit, une seule place : A, B, A reprend A (celui vers lequel on va est protégé), B est libéré', async () => {
+    const s = setup();
+    s.setBudget(craftBudgetFor({ mobile: false, software: true }));
+    s.addSubject('voyager1', 'voyager1');
+    const modelA = await loadCurrent(s);
+    s.setTargetName('voyager1');
+    s.tick();
+    const modelB = makeModel();
+    const disposedB = vi.fn();
+    (modelB.children[0] as THREE.Mesh).geometry.addEventListener(
+      'dispose',
+      disposedB
+    );
+    s.pendings.at(-1)!.resolve(modelB);
+    await s.flush();
+    s.tick();
+    expect(s.pendings).toHaveLength(2);
+    s.setTargetName('juno');
+    s.tick();
+    // Aucune requête de plus : A est repris malgré l'unique place, et B, qui ne sert plus, est libéré.
+    expect(s.pendings).toHaveLength(2);
+    expect(s.group.children[0]!.children[0]).toBe(modelA);
+    expect(disposedB).toHaveBeenCalledTimes(1);
+    expect(s.presence.debug()!.retained.ids).toEqual([]);
+  });
+
+  it('un changement de cible rapide, répété, ne laisse jamais plus d un modèle posé et ne dépasse pas le budget', async () => {
+    const s = setup();
+    const groups = [
+      s.group,
+      s.addSubject('voyager1', 'voyager1').group,
+      s.addSubject('jwst', 'jwst').group,
+    ];
+    await loadCurrent(s);
+    for (const name of ['voyager1', 'jwst', 'juno', 'voyager1', 'jwst']) {
+      s.setTargetName(name);
+      s.tick();
+      s.pendings.at(-1)?.resolve(makeModel());
+      await s.flush();
+      s.tick();
+      const placed = groups.reduce((n, g) => n + g.children.length, 0);
+      expect(placed, `modèles posés après ${name}`).toBeLessThanOrEqual(1);
+      expect(s.presence.debug()!.retained.ids.length).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it('au-delà de la durée de rétention le modèle rangé est LIBÉRÉ (géométrie et matériau), même sans session', async () => {
+    const s = setup();
+    s.addSubject('voyager1', 'voyager1');
+    const modelA = await loadCurrent(s);
+    const geometry = (modelA.children[0] as THREE.Mesh).geometry;
+    const disposed = vi.fn();
+    geometry.addEventListener('dispose', disposed);
+    s.setTargetName('voyager1');
+    s.tick();
+    expect(disposed).not.toHaveBeenCalled();
+    // La caméra quitte tout sujet : plus de session, la rétention expire quand même.
+    s.setTargetName(null);
+    s.advance(craftBudgetFor({ mobile: false, software: false }).ttlMs - 1);
+    s.tick();
+    expect(disposed).not.toHaveBeenCalled();
+    s.advance(2);
+    s.tick();
+    expect(disposed).toHaveBeenCalledTimes(1);
+    expect(s.presence.debug()).toBeNull();
+  });
+
+  it('un profil étroit (mobile, rendu logiciel) ne garde qu un modèle : le plus ancien est libéré à l arrivée du suivant', async () => {
+    const s = setup();
+    s.setBudget(craftBudgetFor({ mobile: false, software: true }));
+    s.addSubject('voyager1', 'voyager1');
+    s.addSubject('jwst', 'jwst');
+    const modelA = await loadCurrent(s);
+    const disposedA = vi.fn();
+    (modelA.children[0] as THREE.Mesh).geometry.addEventListener(
+      'dispose',
+      disposedA
+    );
+    s.setTargetName('voyager1');
+    s.tick();
+    s.pendings.at(-1)!.resolve(makeModel());
+    await s.flush();
+    s.tick();
+    expect(disposedA).not.toHaveBeenCalled();
+    s.setTargetName('jwst');
+    s.tick();
+    // Voyager est rangé, ce qui dépasse l'unique place : Juno (le plus ancien) part.
+    expect(disposedA).toHaveBeenCalledTimes(1);
+    expect(s.presence.debug()!.retained.ids).toEqual(['voyager-a']);
+  });
+
+  it('dispose libère tout ce qui est retenu', async () => {
+    const s = setup();
+    s.addSubject('voyager1', 'voyager1');
+    const modelA = await loadCurrent(s);
+    const disposedA = vi.fn();
+    (modelA.children[0] as THREE.Mesh).geometry.addEventListener(
+      'dispose',
+      disposedA
+    );
+    s.setTargetName('voyager1');
+    s.tick();
+    expect(disposedA).not.toHaveBeenCalled();
+    s.presence.dispose();
+    expect(disposedA).toHaveBeenCalledTimes(1);
+  });
+
+  it('masquer le modèle (geste du visiteur) le libère tout de suite : ce n est pas un changement de cible', async () => {
+    const s = setup();
+    const modelA = await loadCurrent(s);
+    const disposedA = vi.fn();
+    (modelA.children[0] as THREE.Mesh).geometry.addEventListener(
+      'dispose',
+      disposedA
+    );
+    s.toggleModel();
+    expect(disposedA).toHaveBeenCalledTimes(1);
+    expect(s.presence.debug()!.retained.ids).toEqual([]);
+  });
+});
+
+describe('présence : distance de chargement selon la taille apparente et le profil', () => {
+  it('le profil standard garde la distance historique ; le rendu logiciel charge plus tard, en rayons', () => {
+    const standard = setup();
+    standard.place(CRAFT_PRESENTATION_RADIUS * 1500);
+    standard.tick();
+    expect(standard.pendings, 'standard : 1 500 rayons charge').toHaveLength(1);
+    expect(standard.presence.debug()!.loadRadii).toBe(CRAFT_LOAD_RADII);
+
+    const software = setup();
+    software.setBudget(craftBudgetFor({ mobile: false, software: true }));
+    software.place(CRAFT_PRESENTATION_RADIUS * 1500);
+    software.tick();
+    expect(
+      software.pendings,
+      'logiciel : 1 500 rayons, trop petit'
+    ).toHaveLength(0);
+    // 3 pixels à 900 px de haut et 45 degrés : 900 / (tan(22,5) x 3), soit environ 724 rayons.
+    expect(software.presence.debug()!.loadRadii).toBeCloseTo(724.2, 0);
+    software.place(CRAFT_PRESENTATION_RADIUS * 700);
+    software.tick();
+    expect(software.pendings, 'logiciel : 700 rayons charge').toHaveLength(1);
+  });
+
+  it('une fenêtre plus petite rapproche le chargement (le modèle y mesure moins de pixels)', () => {
+    const s = setup();
+    s.host.viewportHeight = () => 300;
+    s.place(CRAFT_PRESENTATION_RADIUS * 1500);
+    s.tick();
+    // 0,5 px à 300 px de haut : 300 / (0,4142 x 0,5) = 1 448 rayons, sous 1 500.
+    expect(s.pendings).toHaveLength(0);
+    expect(s.presence.debug()!.loadRadii).toBeCloseTo(1448.7, 0);
   });
 });

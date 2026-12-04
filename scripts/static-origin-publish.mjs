@@ -119,12 +119,25 @@ function retainedBytes(f) {
   return bytes;
 }
 
-const craftFiles = Object.entries(registry.files).map(([id, f]) => ({
-  id,
-  path: `${CRAFT}${id}.glb`,
-  bytes: f.bytes,
-  sha256: f.sha256,
-}));
+// Un fichier dérivé (GAL-ENGINE-ADAPTIVE-001, `craft-standalone.mjs`) s'AJOUTE à son original, qui reste en ligne.
+const craftFiles = Object.entries(registry.files).flatMap(([id, f]) => [
+  {
+    id,
+    path: `${CRAFT}${id}.glb`,
+    bytes: f.bytes,
+    sha256: f.sha256,
+  },
+  ...(f.standalone
+    ? [
+        {
+          id: f.standalone.file,
+          path: `${CRAFT}${f.standalone.file}.glb`,
+          bytes: f.standalone.bytes,
+          sha256: f.standalone.sha256,
+        },
+      ]
+    : []),
+]);
 
 /**
  * Lit le fichier EN ENTIER et rend son état, sa taille et son empreinte. Pas de HEAD : mesuré le

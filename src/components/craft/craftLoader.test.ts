@@ -286,3 +286,29 @@ describe('loadCraftModel : annulation pendant le décodage Draco', () => {
     }
   });
 });
+
+describe('estimation des octets d un modèle (rétention, AC2)', () => {
+  it('compte la géométrie, les indices et les textures décodées, chaque tampon partagé une seule fois', async () => {
+    const THREE = await import('three');
+    const { estimateCraftBytes } = await import('./craftLoader');
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+    const texture = new THREE.Texture({ width: 8, height: 8 } as never);
+    const material = new THREE.MeshStandardMaterial({ map: texture });
+    const root = new THREE.Group();
+    root.add(
+      new THREE.Mesh(geometry, material),
+      new THREE.Mesh(geometry, material)
+    );
+    const attributes = Object.values(geometry.attributes).reduce(
+      (n, a) => n + (a as { array: { byteLength: number } }).array.byteLength,
+      0
+    );
+    const expected =
+      attributes +
+      geometry.index!.array.byteLength +
+      Math.round(8 * 8 * 4 * (4 / 3));
+    // Deux maillages, UNE géométrie et UNE texture partagées : comptées une fois.
+    expect(estimateCraftBytes(root)).toBe(expected);
+    expect(estimateCraftBytes(new THREE.Group())).toBe(0);
+  });
+});

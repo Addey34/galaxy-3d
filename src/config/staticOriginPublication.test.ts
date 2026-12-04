@@ -94,6 +94,18 @@ describe('publication additive sur galaxy-static', () => {
       );
       expect(bytes.length, id).toBe(f.bytes);
       expect(sha256(bytes), id).toBe(f.sha256);
+      // Le fichier dérivé (GAL-ENGINE-ADAPTIVE-001) existe aussi à l'octet près, à côté de son original conservé.
+      const standalone = (
+        f as { standalone?: { file: string; bytes: number; sha256: string } }
+      ).standalone;
+      if (standalone) {
+        const derived = readFileSync(
+          join(PUBLIC, 'assets/models/craft', `${standalone.file}.glb`)
+        );
+        expect(derived.length, standalone.file).toBe(standalone.bytes);
+        expect(sha256(derived), standalone.file).toBe(standalone.sha256);
+        expect(standalone.sha256, standalone.file).not.toBe(f.sha256);
+      }
     }
   });
 

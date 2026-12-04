@@ -107,19 +107,21 @@ export function markerStaysVisible(
 export function shouldLoadModel(
   distance: number,
   intent: boolean,
-  radius = CRAFT_PRESENTATION_RADIUS
+  radius = CRAFT_PRESENTATION_RADIUS,
+  loadRadii = CRAFT_LOAD_RADII
 ): boolean {
   if (intent) return true;
-  return distance <= radius * CRAFT_LOAD_RADII;
+  return distance <= radius * loadRadii;
 }
 
 /** Le modèle (chargé) est-il dessiné ? Hystérésis : caché au-delà de 110 % de la distance de chargement. */
 export function modelVisible(
   wasVisible: boolean,
   distance: number,
-  radius = CRAFT_PRESENTATION_RADIUS
+  radius = CRAFT_PRESENTATION_RADIUS,
+  loadRadii = CRAFT_LOAD_RADII
 ): boolean {
-  const limit = radius * CRAFT_LOAD_RADII;
+  const limit = radius * loadRadii;
   return wasVisible ? distance <= limit * CRAFT_HIDE_MARGIN : distance <= limit;
 }
 
@@ -128,9 +130,14 @@ export function nextFarSince(
   previous: number | null,
   distance: number,
   now: number,
-  radius = CRAFT_PRESENTATION_RADIUS
+  radius = CRAFT_PRESENTATION_RADIUS,
+  loadRadii = CRAFT_LOAD_RADII
 ): number | null {
-  return distance > radius * CRAFT_RELEASE_RADII ? (previous ?? now) : null;
+  // La distance de libération est le DOUBLE de celle de chargement, quelle que soit celle-ci (profil, fenêtre).
+  return distance >
+    radius * loadRadii * (CRAFT_RELEASE_RADII / CRAFT_LOAD_RADII)
+    ? (previous ?? now)
+    : null;
 }
 
 /** Le fichier doit-il être libéré : loin depuis assez longtemps, et aucune commande « Approcher » récente. */

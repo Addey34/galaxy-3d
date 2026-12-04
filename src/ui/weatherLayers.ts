@@ -218,6 +218,28 @@ export function setupWeatherLayers(
   };
   applyThermalInteraction();
 
+  /** Barre de dégradé CSS (couche dont on maîtrise la palette) + libellés min/max, ou `null`. */
+  function buildLegend(layer: WeatherLayerHandle): HTMLElement | null {
+    const grad = layer.legendGradient;
+    if (!grad) return null;
+    const wrap = document.createElement('div');
+    wrap.className = 'wl-legend-grad';
+    const bar = document.createElement('div');
+    bar.className = 'wl-legend-bar';
+    bar.style.background = grad.css;
+    const labels = document.createElement('div');
+    labels.className = 'wl-legend-labels';
+    const lo = document.createElement('span');
+    // Une borne DÉRIVÉE d'une donnée (barème GIBS) arrive en texte déjà rendu ; une borne
+    // rédigée vit dans le dictionnaire. Jamais les deux pour la même légende.
+    lo.textContent = boundText(grad.loText, grad.loKey);
+    const hi = document.createElement('span');
+    hi.textContent = boundText(grad.hiText, grad.hiKey);
+    labels.append(lo, hi);
+    wrap.append(bar, labels);
+    return wrap;
+  }
+
   function buildRows(): void {
     controls.clear();
     bodyEl!.replaceChildren();
@@ -250,26 +272,8 @@ export function setupWeatherLayers(
       const detail = document.createElement('div');
       detail.className = 'wl-detail';
 
-      if (layer.legendGradient) {
-        // Barre de dégradé CSS (couche dont on maîtrise la palette) + libellés min/max.
-        const grad = layer.legendGradient;
-        const wrap = document.createElement('div');
-        wrap.className = 'wl-legend-grad';
-        const bar = document.createElement('div');
-        bar.className = 'wl-legend-bar';
-        bar.style.background = grad.css;
-        const labels = document.createElement('div');
-        labels.className = 'wl-legend-labels';
-        const lo = document.createElement('span');
-        // Une borne DÉRIVÉE d'une donnée (barème GIBS) arrive en texte déjà rendu ; une borne
-        // rédigée vit dans le dictionnaire. Jamais les deux pour la même légende.
-        lo.textContent = boundText(grad.loText, grad.loKey);
-        const hi = document.createElement('span');
-        hi.textContent = boundText(grad.hiText, grad.hiKey);
-        labels.append(lo, hi);
-        wrap.append(bar, labels);
-        detail.append(wrap);
-      }
+      const legend = buildLegend(layer);
+      if (legend) detail.append(legend);
       if (layer.noteKey) {
         const note = document.createElement('p');
         note.className = 'wl-note';
@@ -312,6 +316,14 @@ export function setupWeatherLayers(
         syncDetail();
         syncLoading(layer.id);
         for (const listener of changeListeners) listener();
+      });
+      // Une couche dont le code se charge au premier clic n'a pas de légende au dessin de la ligne :
+      // elle la pose quand la couche arrive (sans reconstruire les lignes, le focus resterait perdu).
+      layer.onReady?.(() => {
+        if (detail.querySelector('.wl-legend-grad')) return;
+        const late = buildLegend(layer);
+        if (late) detail.prepend(late);
+        syncDetail();
       });
       syncDetail();
       syncLoading(layer.id);

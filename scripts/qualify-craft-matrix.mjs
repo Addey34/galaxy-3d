@@ -67,7 +67,8 @@ function midpoint(id) {
 }
 
 async function production(model) {
-  const url = `${STATIC}/assets/models/craft/${model.id}.glb`;
+  const served = files[model.id].standalone ?? files[model.id];
+  const url = `${STATIC}/assets/models/craft/${served.file ?? model.id}.glb`;
   try {
     const response = await fetch(url);
     if (!response.ok) return { served: false, status: response.status };
@@ -75,8 +76,8 @@ async function production(model) {
     const sha = createHash('sha256').update(bytes).digest('hex');
     return {
       served: true,
-      bytesMatch: bytes.length === files[model.id].bytes,
-      shaMatch: sha === files[model.id].sha256,
+      bytesMatch: bytes.length === served.bytes,
+      shaMatch: sha === served.sha256,
     };
   } catch (error) {
     return { served: false, error: String(error.message ?? error) };
