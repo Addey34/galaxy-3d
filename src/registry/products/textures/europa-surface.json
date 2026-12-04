@@ -28,7 +28,7 @@
     "sourcePage": "https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m",
     "projection": "equirectangular",
     "sourceResolution": "500 m/pixel",
-    "maxQuality": "2k",
+    "maxQuality": "8k",
     "outputBase": "europa/europaSurface",
     "license": "public-domain",
     "credit": "USGS Astrogeology Science Center, Galileo SSI and Voyager"

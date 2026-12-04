@@ -420,6 +420,10 @@ export const ptBR: Record<MessageKey, string> = {
   'surface.imagery.day': 'imagem de {day}',
   'surface.imagery.acquired': 'imagens de {from} a {to}',
   'surface.imagery.acquiredOneMonth': 'imagens de {month}',
+  'surface.imagery.acquiredCandidates':
+    'imagens candidatas dos índices do PDS, de {from} a {to} (não são as datas exatas das imagens deste mosaico)',
+  'surface.imagery.sampledNotObserved':
+    'grade de amostragem, não o detalhe das observações: as lacunas são preenchidas com imagens mais grosseiras',
   'surface.imagery.oversampled':
     'exibida {factor} vezes maior que o mosaico publicado ({published} px/grau)',
   'surface.imagery.details': 'Detalhes',

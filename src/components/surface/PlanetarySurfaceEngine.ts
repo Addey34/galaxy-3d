@@ -193,6 +193,10 @@ export interface SurfaceImageryState {
   attached: number;
   /** Intervalle décrit par la mosaïque. */
   acquired: { from: number; to: number };
+  /** Nature de l'intervalle : `null` = celui que la source déclare (cas général). */
+  acquiredBasis: 'candidate-envelope' | null;
+  /** Résolution effective déclarée par la fiche, ou `null` (rien de plus que l'échantillonnage). */
+  effectiveResolution: 'varies-gap-filled' | null;
   /** Jour d'une couche datée (`AAAA-MM-JJ`), ou `null` pour une mosaïque. */
   day: string | null;
   publishedPixelsPerDegree: number;
@@ -1278,6 +1282,8 @@ export class PlanetarySurfaceEngine {
       painted,
       attached: this._tiles.size,
       acquired: tileset.acquired,
+      acquiredBasis: tileset.acquiredBasis ?? null,
+      effectiveResolution: tileset.effectiveResolution ?? null,
       day: tileset.day ?? null,
       publishedPixelsPerDegree: tileset.publishedPixelsPerDegree,
       relief: this._reliefState(level, centre),

@@ -464,8 +464,24 @@ const imageryTileset = z
               .length(2)
           )
           .min(1),
+        /**
+         * NATURE de l'intervalle (GAL-SURFACE-COVERAGE-002). Absent : l'intervalle est celui que la
+         * source déclare pour la mosaïque, lu comme tel (comportement de toutes les fiches
+         * existantes). `candidate-envelope` : enveloppe CONSERVATIVE des images CANDIDATES dérivée
+         * des index d'une archive (premier et dernier instant des images de la cible), PAS les
+         * dates des images qui composent la mosaïque, que la source ne publie pas. Le bandeau de
+         * provenance le dit.
+         */
+        basis: z.enum(['candidate-envelope']).optional(),
       })
       .strict(),
+    /**
+     * RÉSOLUTION EFFECTIVE (GAL-SURFACE-COVERAGE-002). Absent : rien n'est dit en plus de la
+     * finesse d'échantillonnage. `varies-gap-filled` : la finesse publiée est celle de la GRILLE,
+     * le détail réel dépend des images d'entrée, et des lacunes sont comblées par des images plus
+     * grossières. Le bandeau distingue l'échantillonnage de l'observation.
+     */
+    effectiveResolution: z.enum(['varies-gap-filled']).optional(),
     license: spdxOrOther,
     /**
      * Pourquoi `other` : domaine public, ou AUTORISATION D'USAGE EXPLICITE qui n'est pas le domaine

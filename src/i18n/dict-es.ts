@@ -424,6 +424,10 @@ export const es: Record<MessageKey, string> = {
   'surface.imagery.day': 'imagen del {day}',
   'surface.imagery.acquired': 'imágenes de {from} a {to}',
   'surface.imagery.acquiredOneMonth': 'imágenes de {month}',
+  'surface.imagery.acquiredCandidates':
+    'imágenes candidatas de los índices del PDS, de {from} a {to} (no son las fechas exactas de las imágenes de este mosaico)',
+  'surface.imagery.sampledNotObserved':
+    'cuadrícula de muestreo, no el detalle de las observaciones: las lagunas se rellenan con imágenes más gruesas',
   'surface.imagery.oversampled':
     'mostrada {factor} veces más grande que el mosaico publicado ({published} px/grado)',
   'surface.imagery.details': 'Detalles',

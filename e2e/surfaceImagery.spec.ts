@@ -585,6 +585,11 @@ for (const { body, layer, extension, optIn, urlPart } of [
     extension: 'png',
   },
   {
+    body: 'ganymede',
+    layer: 'Ganymede_Voyager_GalileoSSI_global_mosaic_1km',
+    extension: 'png',
+  },
+  {
     body: 'vesta',
     layer: 'Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd',
     extension: 'jpg',
@@ -640,6 +645,69 @@ for (const { body, layer, extension, optIn, urlPart } of [
     await expect(badge.locator('.si-credit')).toContainText('NASA');
     expect(errors, `Erreurs page : ${errors.join(' | ')}`).toEqual([]);
   });
+
+/**
+ * GANYMÈDE : LE BANDEAU DIT LA NATURE DES DATES ET DE LA RÉSOLUTION (GAL-SURFACE-COVERAGE-002).
+ *
+ * L'intervalle de la fiche est l'enveloppe des images CANDIDATES des index du PDS, pas la liste des images de
+ * la mosaïque ; la finesse affichée est celle de la grille, pas celle des observations. Le bandeau doit le
+ * dire en toutes lettres, et Callisto (dont la fiche ne déclare rien de tel) garder sa phrase d'avant.
+ */
+test('Ganymede badge says candidate images and sampling, Callisto keeps its own wording', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await serveTiles(page);
+
+  await boot(page, '?debug-surface&mode=explo&body=ganymede');
+  await expect(page.locator('#surface-probe')).toContainText('ganymede', {
+    timeout: 30_000,
+  });
+  await zoomIn(page);
+  const badge = page.locator('#surface-imagery');
+  await expect(badge).toBeVisible({ timeout: 30_000 });
+  await expect(badge).toHaveAttribute(
+    'data-acquired-basis',
+    'candidate-envelope'
+  );
+  await expect(badge).toHaveAttribute(
+    'data-effective-resolution',
+    'varies-gap-filled'
+  );
+  const detail = badge.locator('.si-detail');
+  await expect(detail).toContainText('candidate images in the PDS indexes');
+  await expect(detail).toContainText('not the exact dates');
+  await expect(detail).toContainText('sampling grid, not the detail');
+  await expect(detail).not.toContainText('images from');
+
+  // 390 px : la phrase est plus longue que les autres, elle ne doit rien faire déborder (élément par élément).
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(badge).toBeVisible();
+  const overflow = await badge.evaluate((root) =>
+    [root, ...root.querySelectorAll<HTMLElement>('*')]
+      .filter((el) => el.getBoundingClientRect().width > 0)
+      .map((el) => ({
+        tag: el.className || el.tagName,
+        over: (el as HTMLElement).scrollWidth - (el as HTMLElement).clientWidth,
+        right: el.getBoundingClientRect().right,
+      }))
+      .filter((m) => m.over > 1 || m.right > window.innerWidth + 1)
+  );
+  expect(overflow, 'débordement du bandeau à 390 px').toEqual([]);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  expect(errors, `Erreurs page : ${errors.join(' | ')}`).toEqual([]);
+
+  await boot(page, '?debug-surface&mode=explo&body=callisto');
+  await expect(page.locator('#surface-probe')).toContainText('callisto', {
+    timeout: 30_000,
+  });
+  await zoomIn(page);
+  await expect(badge).toBeVisible({ timeout: 30_000 });
+  await expect(badge).not.toHaveAttribute('data-acquired-basis', /.+/);
+  await expect(detail).toContainText('images from');
+  await expect(detail).not.toContainText('candidate images');
+});
 
 /**
  * MARS — le relief mesuré au-delà de la Lune, prouvé dans un navigateur.
