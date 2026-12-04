@@ -319,6 +319,14 @@ export const fr: Record<MessageKey, string> = {
     'L’observation du {date} n’a pas pu être chargée : la carte du {shown} reste affichée, et la légende décrit donc une observation qui n’est pas montrée.',
   'tours.edition.unavailableGeneric':
     'L’observation datée n’a pas pu être chargée : la carte affichée n’est pas celle que décrit la légende.',
+  'tours.event.unavailable':
+    'Cette visite a besoin d’un événement de mission que les données ne donnent pas sans ambiguïté : elle s’arrête ici plutôt que de montrer une autre date.',
+  'tours.event.loadFailed':
+    'Les données de mission n’ont pas pu être chargées : la visite s’arrête ici plutôt que de décrire une date qu’elle n’a pas montrée.',
+  'tours.event.notApplied':
+    'La date de l’événement n’a pas pu être appliquée (les données d’éphémérides ne sont pas arrivées à temps) : la visite s’arrête ici plutôt que de décrire une scène qu’elle ne montre pas.',
+  'tours.craft.notShown':
+    'Le modèle 3D de {name} n’est pas affiché ici (il ne s’est pas chargé, ou l’engin n’a pas de position calculée à cette date). La légende qui suit décrit ce que montre le modèle quand il est affiché.',
 
   // ── Nudge visite guidée (premier passage en Explo) ──
   'exploNudge.text':

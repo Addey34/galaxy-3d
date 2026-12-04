@@ -13,6 +13,10 @@
  */
 import { z } from 'zod';
 import { ASTRONOMICAL_EVENT_KINDS } from '@/core/astronomicalEvents';
+import {
+  MISSION_EVENT_KINDS,
+  missionSelectorIssues,
+} from '@/core/missionEvents';
 import { SURFACE_CHOICES } from '@/ui/surfaceChoices';
 
 /**
@@ -165,6 +169,31 @@ const step = z.discriminatedUnion('kind', [
       edition: z.string().regex(/^[a-z0-9]+(_[a-z0-9]+)*$/),
     })
     .strict(),
+  /**
+   * `jumpToMissionEvent` et `approachCraft` (GAL-MISSION-EXPLORATION-002).
+   *
+   * `jumpToMissionEvent` NOMME un événement de mission au lieu d'en recopier la date : survol, mise en
+   * orbite, contact de surface, périhélie ou périjove, dérivés des trajectoires Horizons
+   * (`core/missionEvents.ts`). `craft` est la sonde du registre des sondes ; `body` le corps survolé, orbité
+   * ou touché (requis pour les trois premières natures, interdit pour les deux autres) ; `occurrence` le rang
+   * chronologique quand plusieurs événements correspondent (trois survols de la Terre par Rosetta) ; `pj` le
+   * numéro de périjove de la NASA. Un sélecteur qui ne désigne pas UN événement des relevés fait échouer
+   * `missionTours.test.ts`, jamais un saut à côté.
+   *
+   * `approachCraft` rapproche la caméra d'un engin à modèle par la présence existante (« Approcher » de sa
+   * fiche). Il exige l'échelle vraie : la présence est suspendue en Éducatif (cf. `superRefine`).
+   */
+  z
+    .object({
+      kind: z.literal('jumpToMissionEvent'),
+      craft: targetName,
+      event: z.enum(MISSION_EVENT_KINDS),
+      body: targetName.optional(),
+      occurrence: z.number().int().min(1).optional(),
+      pj: z.number().int().min(1).optional(),
+    })
+    .strict(),
+  z.object({ kind: z.literal('approachCraft'), craft: targetName }).strict(),
 ]);
 
 /** Les deux formes d'événement qui dépendent d'un corps, cf. `AstronomicalEvent.body`. */
@@ -189,7 +218,38 @@ export const tourSchema = z
         path: ['steps'],
         message: 'une visite sans aucune légende n’explique rien',
       });
+    // L'état que la visite a posé AVANT chaque étape : le mode (la visite le fixe, ou le visiteur est en Éducatif
+    // par défaut, ce que la visite ne peut pas supposer) et la vitesse du temps.
+    let mode: 'educ' | 'explo' | 'unknown' = 'unknown';
+    let timeScale: number | null = null;
     record.steps.forEach((s, index) => {
+      if (s.kind === 'setMode') mode = s.mode;
+      if (s.kind === 'setTimeScale') timeScale = s.scale;
+      if (s.kind === 'approachCraft' && mode !== 'explo')
+        ctx.addIssue({
+          code: 'custom',
+          path: ['steps', index],
+          message:
+            'la présence d’un engin est suspendue en Éducatif : poser `setMode` « explo » avant `approachCraft`',
+        });
+      if (s.kind === 'jumpToMissionEvent') {
+        // L'hôte vérifie que la scène porte l'instant de l'événement à une tolérance qui suppose 1:1.
+        if (timeScale !== 1)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['steps', index],
+            message:
+              'un saut à un événement de mission suppose le temps à 1:1 : poser `setTimeScale` 1 avant',
+          });
+        for (const message of missionSelectorIssues({
+          craft: s.craft,
+          event: s.event,
+          ...(s.body !== undefined ? { body: s.body } : {}),
+          ...(s.occurrence !== undefined ? { occurrence: s.occurrence } : {}),
+          ...(s.pj !== undefined ? { pj: s.pj } : {}),
+        }))
+          ctx.addIssue({ code: 'custom', path: ['steps', index], message });
+      }
       if (s.kind === 'flyTo' && s.from !== undefined && s.side !== undefined)
         ctx.addIssue({
           code: 'custom',

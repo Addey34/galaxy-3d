@@ -1,9 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  CRAFT_PRESENCE_TIMEOUT_MS,
   DATE_SETTLE_TIMEOUT_MS,
   DIVE_ATTEMPTS,
   SURFACE_SETTLE_TIMEOUT_MS,
   runTour,
+  type CraftApproachOutcome,
+  type CraftApproachStart,
+  type CraftPresenceState,
+  type MissionEventFailure,
+  type MissionEventRequest,
   type TourRuntimeHost,
   type TourScript,
   type TourSignal,
@@ -31,6 +37,19 @@ function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
     inspectCraft: vi.fn(() => Promise.resolve(true)),
     isInspecting: vi.fn(() => false),
     setEdition: vi.fn(() => Promise.resolve(true)),
+    jumpToMissionEvent: vi.fn((): Promise<MissionEventRequest> =>
+      Promise.resolve({
+        status: 'requested',
+        date: new Date('2016-07-05T02:55:34Z'),
+      })
+    ),
+    sceneAt: vi.fn(() => true),
+    missionEventFailed: vi.fn(() => Promise.resolve()),
+    approachCraft: vi.fn((): Promise<CraftApproachStart> =>
+      Promise.resolve('started')
+    ),
+    craftPresenceState: vi.fn((): CraftPresenceState => 'shown'),
+    craftApproachEnded: vi.fn(),
     ...overrides,
   };
 }
@@ -897,6 +916,234 @@ describe('inspectCraft et setEdition (GAL-TOUR-EXCELLENCE-002)', () => {
     await vi.advanceTimersByTimeAsync(100);
     await run;
     reject(new Error('chargement refusé après la fermeture'));
+    await vi.advanceTimersByTimeAsync(100);
+    vi.useRealTimers();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    process.off('unhandledRejection', unhandled);
+    expect(unhandled).not.toHaveBeenCalled();
+  });
+});
+
+describe('runTour : jumpToMissionEvent', () => {
+  const step = {
+    kind: 'jumpToMissionEvent',
+    craft: 'juno',
+    event: 'orbit-insertion',
+    body: 'jupiter',
+  } as const;
+  const run = (host: TourRuntimeHost, signal = makeSignal()) =>
+    runTour(
+      {
+        id: 't',
+        title: text,
+        steps: [step, { kind: 'setTimeScale', scale: 1 }],
+      },
+      host,
+      () => {},
+      signal
+    );
+
+  it('passe le sélecteur à l’hôte SANS l’étiquette de l’étape, vérifie la scène, puis continue', async () => {
+    const host = makeHost();
+    await run(host);
+    expect(host.jumpToMissionEvent).toHaveBeenCalledWith({
+      craft: 'juno',
+      event: 'orbit-insertion',
+      body: 'jupiter',
+    });
+    expect(host.sceneAt).toHaveBeenCalledWith(new Date('2016-07-05T02:55:34Z'));
+    expect(host.missionEventFailed).not.toHaveBeenCalled();
+    expect(host.setTimeScale).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['absent', 'ambiguous', 'load-failed'] as const)(
+    'un événement « %s » arrête la visite : la carte le dit et rien ne suit',
+    async (status) => {
+      const host = makeHost({
+        jumpToMissionEvent: vi.fn(() => Promise.resolve({ status })),
+      });
+      await run(host);
+      expect(host.missionEventFailed).toHaveBeenCalledWith(status);
+      expect(host.jumpToDate).not.toHaveBeenCalled();
+      expect(host.setTimeScale).not.toHaveBeenCalled();
+    }
+  );
+
+  it('une date qui reste en attente de ses octets arrête la visite (not-applied) après le plafond', async () => {
+    vi.useFakeTimers();
+    const host = makeHost({ isDatePending: () => true });
+    const done = run(host);
+    await vi.advanceTimersByTimeAsync(DATE_SETTLE_TIMEOUT_MS + 500);
+    await done;
+    expect(host.missionEventFailed).toHaveBeenCalledWith(
+      'not-applied' satisfies MissionEventFailure
+    );
+    expect(host.setTimeScale).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it('une scène sur une AUTRE date que celle de l’événement arrête la visite', async () => {
+    const host = makeHost({ sceneAt: vi.fn(() => false) });
+    await run(host);
+    expect(host.missionEventFailed).toHaveBeenCalledWith('not-applied');
+    expect(host.setTimeScale).not.toHaveBeenCalled();
+  });
+
+  it('une visite fermée pendant le chargement des relevés ne saute ni n’annonce rien', async () => {
+    vi.useFakeTimers();
+    const signal = makeSignal();
+    let release: (value: MissionEventRequest) => void = () => {};
+    const host = makeHost({
+      jumpToMissionEvent: vi.fn(
+        () =>
+          new Promise<MissionEventRequest>((resolve) => {
+            release = resolve;
+          })
+      ),
+    });
+    const done = run(host, signal);
+    await vi.advanceTimersByTimeAsync(200);
+    signal.cancelled = true;
+    await vi.advanceTimersByTimeAsync(200);
+    await done;
+    // Le chargement tardif aboutit APRÈS la fermeture : l'hôte (qui connaît sa visite) n'applique rien, et le
+    // moteur n'a rien demandé de plus.
+    release({ status: 'requested', date: new Date('2016-07-05T02:55:34Z') });
+    await vi.advanceTimersByTimeAsync(200);
+    expect(host.sceneAt).not.toHaveBeenCalled();
+    expect(host.missionEventFailed).not.toHaveBeenCalled();
+    expect(host.setTimeScale).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+});
+
+describe('runTour : approachCraft', () => {
+  const steps = [
+    { kind: 'approachCraft', craft: 'rosetta' } as const,
+    { kind: 'setTimeScale', scale: 1 } as const,
+  ];
+  const run = (host: TourRuntimeHost, signal = makeSignal()) =>
+    runTour({ id: 't', title: text, steps }, host, () => {}, signal);
+
+  it('attend la caméra, puis le verdict de la présence, et dit « shown »', async () => {
+    vi.useFakeTimers();
+    let flying = true;
+    let state: CraftPresenceState = 'loading';
+    const host = makeHost({
+      isFlying: () => flying,
+      craftPresenceState: vi.fn(() => state),
+    });
+    const done = run(host);
+    await vi.advanceTimersByTimeAsync(500);
+    expect(host.craftApproachEnded).not.toHaveBeenCalled();
+    flying = false;
+    await vi.advanceTimersByTimeAsync(500);
+    expect(host.craftApproachEnded).not.toHaveBeenCalled();
+    state = 'shown';
+    await vi.advanceTimersByTimeAsync(200);
+    await done;
+    expect(host.craftApproachEnded).toHaveBeenCalledWith(
+      'rosetta',
+      'shown' satisfies CraftApproachOutcome
+    );
+    expect(host.setTimeScale).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it.each(['failed', 'unavailable'] as const)(
+    'un modèle « %s » ne bloque pas la visite : elle continue et le dit',
+    async (state) => {
+      const host = makeHost({ craftPresenceState: () => state });
+      await run(host);
+      expect(host.craftApproachEnded).toHaveBeenCalledWith('rosetta', state);
+      expect(host.setTimeScale).toHaveBeenCalledTimes(1);
+    }
+  );
+
+  it('un modèle qui n’arrive pas est borné : « timeout », la visite continue', async () => {
+    vi.useFakeTimers();
+    const host = makeHost({ craftPresenceState: () => 'loading' });
+    const done = run(host);
+    await vi.advanceTimersByTimeAsync(CRAFT_PRESENCE_TIMEOUT_MS + 500);
+    await done;
+    expect(host.craftApproachEnded).toHaveBeenCalledWith('rosetta', 'timeout');
+    expect(host.setTimeScale).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it.each(['suspended', 'no-model'] as const)(
+    'une approche « %s » ne lance pas la caméra et le dit tout de suite',
+    async (start) => {
+      const host = makeHost({
+        approachCraft: vi.fn(() => Promise.resolve(start)),
+      });
+      await run(host);
+      expect(host.isFlying).not.toHaveBeenCalled();
+      expect(host.craftPresenceState).not.toHaveBeenCalled();
+      expect(host.craftApproachEnded).toHaveBeenCalledWith('rosetta', start);
+      expect(host.setTimeScale).toHaveBeenCalledTimes(1);
+    }
+  );
+
+  it('fermer la visite pendant le chargement du morceau ne dit rien et ne reprend rien', async () => {
+    vi.useFakeTimers();
+    const signal = makeSignal();
+    let release: (value: CraftApproachStart) => void = () => {};
+    const host = makeHost({
+      approachCraft: vi.fn(
+        () =>
+          new Promise<CraftApproachStart>((resolve) => {
+            release = resolve;
+          })
+      ),
+    });
+    const done = run(host, signal);
+    await vi.advanceTimersByTimeAsync(200);
+    signal.cancelled = true;
+    await vi.advanceTimersByTimeAsync(200);
+    await done;
+    release('started');
+    await vi.advanceTimersByTimeAsync(200);
+    expect(host.craftApproachEnded).not.toHaveBeenCalled();
+    expect(host.craftPresenceState).not.toHaveBeenCalled();
+    expect(host.setTimeScale).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it('fermer la visite PENDANT l’attente du modèle rend la main sans verdict', async () => {
+    vi.useFakeTimers();
+    const signal = makeSignal();
+    const host = makeHost({ craftPresenceState: () => 'loading' });
+    const done = run(host, signal);
+    await vi.advanceTimersByTimeAsync(1000);
+    signal.cancelled = true;
+    await vi.advanceTimersByTimeAsync(200);
+    await done;
+    expect(host.craftApproachEnded).not.toHaveBeenCalled();
+    expect(host.setTimeScale).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it('un rejet tardif de l’hôte après la fermeture n’est jamais « non traité »', async () => {
+    vi.useFakeTimers();
+    const signal = makeSignal();
+    let reject: (error: Error) => void = () => {};
+    const host = makeHost({
+      approachCraft: vi.fn(
+        () =>
+          new Promise<CraftApproachStart>((_, r) => {
+            reject = r;
+          })
+      ),
+    });
+    const unhandled = vi.fn();
+    process.on('unhandledRejection', unhandled);
+    const done = run(host, signal);
+    await vi.advanceTimersByTimeAsync(100);
+    signal.cancelled = true;
+    await vi.advanceTimersByTimeAsync(100);
+    await done;
+    reject(new Error('morceau refusé après la fermeture'));
     await vi.advanceTimersByTimeAsync(100);
     vi.useRealTimers();
     await new Promise((resolve) => setTimeout(resolve, 0));

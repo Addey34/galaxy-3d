@@ -72,6 +72,7 @@ import type {
   CraftOpener,
   CraftPresence,
 } from './ui/craftAccess';
+import type { CraftApproachStart } from './core/tourEngine';
 import type { ObservationActions } from './ui/observationAccess';
 import { setupKeepAppearanceToggle } from './ui/keepAppearanceToggle';
 import gazetteerIndex from './config/gazetteerIndex.json';
@@ -370,18 +371,32 @@ function wireChrome(): {
     // au clic, invalidé à chaque changement de cible (`presenceSeen`, plus bas), et la cible doit encore être celle
     // de la commande à l'arrivée.
     const approachGuard = createStaleGuard();
+    // La session de présence une fois chargée : les visites en lisent l'état (`TourCraftHost.state`).
+    let presenceReady: CraftPresence | null = null;
+    // La commande « Approcher », partagée par la fiche et par les visites (GAL-MISSION-EXPLORATION-002) : une seule
+    // route vers le contrôleur de présence. `isCurrent` dit si celui qui demande l'est encore à l'arrivée du morceau ;
+    // la cible doit aussi être toujours celle de la commande, jamais une autre sélection entre-temps.
+    const startApproach = async (
+      name: string,
+      isCurrent: () => boolean
+    ): Promise<CraftApproachStart> => {
+      // En Éducatif la présence est suspendue (le contrôleur ne ferait rien) : le dire plutôt que se taire.
+      if (orbitalMechanics.scaleMorph < 1) return 'suspended';
+      let presence: CraftPresence;
+      try {
+        presence = await (craftPresence?.() ??
+          Promise.reject(new Error('presence')));
+      } catch {
+        return 'load-failed';
+      }
+      if (!isCurrent() || cameraSystem.targetName !== name) return 'cancelled';
+      if (!presence.hasModel(name)) return 'no-model';
+      presence.approach(name);
+      return 'started';
+    };
     const approachCraft: CraftApproach = (name) => {
       const token = approachGuard.issue();
-      void craftPresence?.()
-        .then((presence) => {
-          if (
-            !approachGuard.isCurrent(token) ||
-            cameraSystem.targetName !== name
-          )
-            return;
-          presence.approach(name);
-        })
-        .catch(() => undefined);
+      void startApproach(name, () => approachGuard.isCurrent(token));
     };
 
     // Fiche d'info par corps : s'ouvre pour toute sélection (barre, clic 3D, label Explo),
@@ -689,6 +704,7 @@ function wireChrome(): {
             navigableAnchors,
             SPACECRAFT_MISSIONS
           );
+          presenceReady = presence;
           return presence;
         })
         .catch((error: unknown) => {
@@ -1056,7 +1072,14 @@ function wireChrome(): {
       placeDive,
       overlayCoordinator,
       playback,
-      { openCraft, scene: sceneSystem }
+      {
+        openCraft,
+        scene: sceneSystem,
+        craft: {
+          approach: startApproach,
+          state: (name) => presenceReady?.state(name) ?? 'idle',
+        },
+      }
     );
     hideLoader();
     // La visite demandée remplace la découverte de premier passage, qui se superposerait à elle.

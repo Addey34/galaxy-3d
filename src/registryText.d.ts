@@ -57,6 +57,14 @@ declare module 'virtual:tour-catalogue' {
   export default catalogue;
 }
 
+// Les événements de mission, dérivés des relevés par le greffon (GAL-MISSION-EXPLORATION-002) : lus par le
+// lecteur de visites à la première étape `jumpToMissionEvent`.
+declare module 'virtual:mission-events' {
+  import type { MissionEventIndex } from '@/core/missionEvents';
+  const index: MissionEventIndex;
+  export default index;
+}
+
 // Les éditions datées des surfaces (GAL-ATMOSPHERES-001), dérivées des fiches par le greffon ; lues par
 // le bloc des observations de la fiche, chargé à la demande.
 declare module 'virtual:surface-edition-catalogue' {

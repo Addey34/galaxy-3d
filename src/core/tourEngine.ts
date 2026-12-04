@@ -1,5 +1,6 @@
 import type { LocalizedText } from '@/types';
 import type { AstronomicalEventKind } from './astronomicalEvents';
+import type { MissionEventKind, MissionEventSelector } from './missionEvents';
 
 /**
  * Une étape d'un tour scénarisé. Pur (aucun DOM, aucun Three.js) — orchestrée par un
@@ -65,7 +66,27 @@ export type TourStep =
    */
   | { kind: 'inspectCraft'; craft: string }
   /** Montre une observation datée de la surface d'un corps ; l'hôte rend l'édition par défaut à la fin. */
-  | { kind: 'setEdition'; body: string; edition: string };
+  | { kind: 'setEdition'; body: string; edition: string }
+  /**
+   * Saute à un événement de mission NOMMÉ par un sélecteur (GAL-MISSION-EXPLORATION-002) : survol, mise en
+   * orbite, contact de surface, périhélie ou périjove. La date n'est jamais écrite dans la visite : l'hôte la
+   * résout sur les relevés dérivés des trajectoires. Un événement absent, ambigu, non chargé ou une date non
+   * appliquée ARRÊTE la visite (`TourRuntimeHost.missionEventFailed`) : une légende qui décrirait une scène
+   * que l'écran ne montre pas serait pire qu'une visite courte.
+   */
+  | ({ kind: 'jumpToMissionEvent' } & MissionStepSelector)
+  /**
+   * Rapproche la caméra d'un engin à modèle et le montre dans la scène, par la présence existante (la commande
+   * « Approcher » de sa fiche), jamais par un second moteur. Exige l'échelle vraie (Explo) : en Éducatif la
+   * présence est suspendue. Un modèle qui ne vient pas n'arrête PAS la visite : la position reste la vraie, la
+   * carte de la visite le dit (`TourRuntimeHost.craftApproachEnded`).
+   */
+  | { kind: 'approachCraft'; craft: string };
+
+/** Le sélecteur d'une étape `jumpToMissionEvent`, sans l'étiquette de l'étape. */
+export type MissionStepSelector = Omit<MissionEventSelector, 'event'> & {
+  event: MissionEventKind;
+};
 
 export interface TourScript {
   id: string;
@@ -129,7 +150,68 @@ export interface TourRuntimeHost {
   isInspecting(): boolean;
   /** Pose l'édition ; résout quand la carte est posée (`false` si elle ne l'a pas été). */
   setEdition(body: string, edition: string): Promise<boolean>;
+  /**
+   * Résout l'événement de mission sur les relevés (chargés à la demande) et, s'il est UNIQUE, demande le saut à
+   * cette date. Ne saute JAMAIS une visite fermée entre-temps (`cancelled`). Les autres issues ne touchent pas
+   * à l'horloge.
+   */
+  jumpToMissionEvent(
+    selector: MissionEventSelector
+  ): Promise<MissionEventRequest>;
+  /** La scène porte-t-elle cet instant (à la tolérance près, cf. `sceneMatchesEvent`) ? */
+  sceneAt(date: Date): boolean;
+  /**
+   * L'événement n'a pas pu être montré : l'hôte DIT pourquoi dans la carte de la visite et résout quand le
+   * visiteur la ferme. Le moteur s'arrête ensuite : il ne raconte pas ce qu'il n'a pas montré.
+   */
+  missionEventFailed(failure: MissionEventFailure): Promise<void>;
+  /**
+   * Demande l'approche de l'engin par la présence existante. `started` : la caméra part ; `suspended` :
+   * l'échelle n'est pas la vraie ; `no-model` : aucun modèle au registre ; `unavailable` : l'engin n'a pas de
+   * position calculée à cette date, donc pas de cible ; `load-failed` : le morceau de la présence n'est pas
+   * arrivé ; `cancelled` : la visite a été fermée ou la cible remplacée pendant le chargement du morceau, rien
+   * n'a bougé. Ne reprend jamais la caméra d'une visite terminée.
+   */
+  approachCraft(craft: string): Promise<CraftApproachStart>;
+  /** L'état de la présence de cet engin : `idle` tant qu'il n'est pas la cible de la session. */
+  craftPresenceState(craft: string): CraftPresenceState;
+  /**
+   * L'approche est finie : l'hôte DIT dans la carte ce qui s'est passé quand le modèle n'est pas affiché
+   * (la légende suivante le décrit, la carte précise que l'écran ne le montre pas).
+   */
+  craftApproachEnded(craft: string, outcome: CraftApproachOutcome): void;
 }
+
+/** L'issue du saut demandé à l'hôte. `requested` : la date est celle de l'événement, le saut est lancé. */
+export type MissionEventRequest =
+  | { status: 'requested'; date: Date }
+  | { status: 'absent' | 'ambiguous' | 'load-failed' | 'cancelled' };
+
+/** Pourquoi une visite s'arrête sur un événement de mission. */
+export type MissionEventFailure =
+  'absent' | 'ambiguous' | 'load-failed' | 'not-applied';
+
+export type CraftApproachStart =
+  | 'started'
+  | 'suspended'
+  | 'no-model'
+  | 'unavailable'
+  | 'load-failed'
+  | 'cancelled';
+
+/** Les états de la session de présence d'un engin (miroir de `core/craftPresence.PresenceState`). */
+export type CraftPresenceState =
+  'idle' | 'pending' | 'loading' | 'shown' | 'failed' | 'unavailable';
+
+/** Comment s'est terminée l'approche d'un engin, du point de vue de la visite. */
+export type CraftApproachOutcome =
+  | 'shown'
+  | 'failed'
+  | 'unavailable'
+  | 'suspended'
+  | 'no-model'
+  | 'load-failed'
+  | 'timeout';
 
 export interface TourSignal {
   cancelled: boolean;
@@ -150,6 +232,21 @@ export const SURFACE_SETTLE_TIMEOUT_MS = 25_000;
  * suspendue au réseau (les octets d'un saut en coûtent moins d'une seconde à 10 Mbit/s).
  */
 export const DATE_SETTLE_TIMEOUT_MS = 25_000;
+
+/**
+ * Plafond de l'attente du modèle d'un engin approché : le téléchargement et le décodage sont bornés par
+ * `craftLoader` (filet de 20 s sur le décodage des textures), et la visite ne reste jamais suspendue au
+ * réseau. Passé ce délai le modèle peut encore arriver (il apparaîtra dans la scène), mais la visite
+ * continue et le dit.
+ */
+export const CRAFT_PRESENCE_TIMEOUT_MS = 30_000;
+
+/** Les états où la session de présence a fini de décider : montré, refusé ou hors couverture. */
+export const CRAFT_PRESENCE_TERMINAL: readonly CraftPresenceState[] = [
+  'shown',
+  'failed',
+  'unavailable',
+];
 
 /**
  * Délai laissé à la surface pour NOTICER un changement (date, fond, cible) avant qu'on lise son
@@ -338,6 +435,62 @@ export async function runTour(
           false
         );
         break;
+      case 'jumpToMissionEvent': {
+        const { kind: _kind, ...selector } = step;
+        const requested = await untilSettledOrCancelled<MissionEventRequest>(
+          host.jumpToMissionEvent(selector),
+          signal,
+          { status: 'cancelled' }
+        );
+        if (requested.status === 'cancelled' || signal.cancelled) return;
+        if (requested.status !== 'requested') {
+          await host.missionEventFailed(requested.status);
+          return;
+        }
+        await waitUntil(
+          () => !host.isDatePending(),
+          signal,
+          DATE_SETTLE_TIMEOUT_MS
+        );
+        if (signal.cancelled) return;
+        // La date appliquée DOIT être celle de l'événement choisi : un saut resté en attente (octets
+        // d'éphémérides absents) ou une scène sur une autre date arrête la visite.
+        if (host.isDatePending() || !host.sceneAt(requested.date)) {
+          await host.missionEventFailed('not-applied');
+          return;
+        }
+        if (surfaceInUse) await settleSurface();
+        break;
+      }
+      case 'approachCraft': {
+        const started = await untilSettledOrCancelled<CraftApproachStart>(
+          host.approachCraft(step.craft),
+          signal,
+          'cancelled'
+        );
+        if (started === 'cancelled' || signal.cancelled) break;
+        let outcome: CraftApproachOutcome;
+        if (started === 'started') {
+          // La caméra d'abord (elle part vers l'engin), puis le verdict de la présence, dans les deux cas borné.
+          await waitUntil(() => !host.isFlying(), signal);
+          await waitUntil(
+            () =>
+              CRAFT_PRESENCE_TERMINAL.includes(
+                host.craftPresenceState(step.craft)
+              ),
+            signal,
+            CRAFT_PRESENCE_TIMEOUT_MS
+          );
+          if (signal.cancelled) break;
+          const state = host.craftPresenceState(step.craft);
+          outcome =
+            state === 'shown' || state === 'failed' || state === 'unavailable'
+              ? state
+              : 'timeout';
+        } else outcome = started;
+        host.craftApproachEnded(step.craft, outcome);
+        break;
+      }
       case 'caption':
         if (step.durationMs != null) {
           await delay(step.durationMs, signal);
