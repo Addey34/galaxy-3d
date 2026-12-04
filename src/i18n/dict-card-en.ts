@@ -439,6 +439,9 @@ export const cardEn = {
   'craft.presence.announceShown': 'Model of {name} shown in the scene',
   'craft.button': 'Inspect in 3D',
   'craft.issButton': 'Inspect the ISS in 3D',
+  'craft.hubbleButton': 'Inspect Hubble in 3D',
+  'craft.aquaButton': 'Inspect the Aqua satellite in 3D',
+  'craft.terraButton': 'Inspect the Terra satellite in 3D',
   'craft.noModel':
     'No reliable 3D model of this probe is available here: nothing is drawn rather than an invented shape.',
   'craft.title': '{name}: 3D inspection',
@@ -466,6 +469,9 @@ export const cardEn = {
   'craft.source': 'Source file',
   'craft.credit': 'Credit: {credit}',
   'craft.file': '{kb} KB, {tris} triangles, SHA-256 {hash}…',
+  'craft.dimensionsNote':
+    'Documented dimensions, read from the source named: not measured on the model, which is shown at a different, enlarged scale.',
+  'craft.dimension': '{label}: {value} m, source:',
   'craft.opened': 'Inspecting {name} in 3D.',
   'craft.closed': 'Back to the previous view.',
   'craft.partOn': '{part} highlighted.',
@@ -494,6 +500,12 @@ export const cardEn = {
     'At the date of the scene these elements are out of validity: the object is not drawn rather than drawn in the wrong place.',
   'sat.model.iss':
     'The ISS has a 3D model (NASA 3D Resources). Inspect it, or approach it in the scene: it is shown at a fixed enlarged size, at its computed position.',
+  'sat.model.hubble':
+    'The Hubble Space Telescope has a 3D model (NASA 3D Resources). Inspect it, or approach it in the scene: it is shown at a fixed enlarged size, at its computed position.',
+  'sat.model.aqua':
+    'The Aqua satellite (NASA Earth Observing System) has a 3D model (NASA 3D Resources). Inspect it, or approach it in the scene: it is shown at a fixed enlarged size, at its computed position.',
+  'sat.model.terra':
+    'The Terra satellite (NASA Earth Observing System) has a 3D model (NASA 3D Resources). Inspect it, or approach it in the scene: it is shown at a fixed enlarged size, at its computed position.',
   'sat.model.none':
     'No 3D model for this object: it stays a point rather than an invented shape.',
   'sat.source':

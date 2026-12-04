@@ -147,6 +147,18 @@
       "cache": ".cache/shapes/vesta_dawn_05deg.tab",
       "dataset": "NASA PDS, DAWN-A-FC2-5-VESTADTMSPG-V1.0 (grille 0,5°, scripts/fetch-vesta-dtm-grid.mjs)",
       "flags": ["--z-up"]
+    },
+    "wild-2": {
+      "cache": ".cache/shapes/wild2_cart_full.tab",
+      "url": "https://pdssbn.astro.umd.edu/holdings/sdu-c-navcam-5-wild2-shape-model-v2.1/data/wild2_cart_full.tab",
+      "dataset": "NASA PDS SBN, SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1 (WILD2_CART_FULL.TAB, mètres, drapeau d'ellipsoïde de remplissage)",
+      "flags": ["--metres-flagged", "--z-up"]
+    },
+    "hartley-2": {
+      "cache": ".cache/shapes/hartley2_2012_plan.tab",
+      "url": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/data/hartley2_2012_plan.tab",
+      "dataset": "NASA PDS SBN, DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0 (hartley2_2012_plan.tab, latitude, longitude, rayon, drapeau de contrainte 1/2/3, pas de 2 degres)",
+      "flags": ["--planetocentric", "--principal"]
     }
   }
 }

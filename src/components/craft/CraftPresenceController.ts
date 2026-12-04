@@ -132,6 +132,8 @@ export interface CraftPresence {
 /** Ce que les bancs de mesure lisent de la session (jamais utilisé par l'interface). */
 export interface PresenceDebug {
   key: string;
+  /** La cible dont le MODÈLE est chargé pour cette session : jamais celle d'un autre sujet (identité du modèle). */
+  modelTarget: string;
   state: PresenceState;
   /** Distance caméra-engin en unités de scène, et en rayons de présentation. */
   distance: number;
@@ -583,6 +585,7 @@ export function createPresenceController(
           y: ((1 - ndc.y) / 2) * height,
         },
         key: s.subject.key,
+        modelTarget: s.subject.modelTarget,
         state: s.state,
         distance: lastDistance,
         radii: lastDistance / radius,

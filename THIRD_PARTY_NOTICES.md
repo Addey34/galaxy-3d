@@ -348,6 +348,46 @@ moon Dimorphos.
   shared by its three levels. It carries the OSIRIS texture of group 2b of the texture notices
   above (until 2026-10-06, a uniform colour at geometric albedo 0.065).
 
+`public/assets/models/wild-2/wild-2_shape_{1k,2k}.glb`: comet 81P/Wild 2.
+
+- **Source**: NASA PDS Small Bodies Node, `SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1`
+  (`WILD2_CART_FULL.TAB`, read on 2026-12-03 from `pdssbn.astro.umd.edu/holdings/`), the plate
+  model of the Stardust navigation-camera images (Kirk et al., LPSC 36, 2005, #2244).
+- **Data credit**: NASA Stardust. Distributed by NASA PDS without restriction.
+- **What is measured and what is not**: the table flags each vertex and each plate, and the
+  shares below are counts of the full table, before decimation, never to be read as one another.
+  Vertices: 6 432 of 8 761 (73.4 %) come from observations, 2 329 (26.6 %) from the best-fitting
+  triaxial ellipsoid (1.350 x 2.002 x 2.607 km) that fills the part of the nucleus that was not
+  lit and seen. Plates: 12 364 (70.6 %, 48.0 % of the surface area) are built wholly from observed
+  vertices, 4 338 (24.8 %, 40.5 % of the area) wholly from the ellipsoid, and 816 (4.7 %, 11.5 % of
+  the area) join the two. The PDS description states separately that about 50 % of the total
+  surface was illuminated and observed. The credit shown with the model says all of this.
+- **Modification**: coordinates read in metres and converted to kilometres by
+  `scripts/decimate-shape-model.mjs` (`--metres-flagged`), pole brought onto +Y, decimated.
+  Uniform colour at the geometric albedo 0.03 +/- 0.015 of Brownlee et al. (2004), *Science* 304,
+  1764 (the JPL SBDB publishes none).
+
+`public/assets/models/hartley-2/hartley-2_shape_{1k,2k}.glb`: comet 103P/Hartley 2.
+
+- **Source**: NASA PDS Small Bodies Node, `DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0`
+  (`hartley2_2012_plan.tab`, read on 2026-12-03 from `pdssbn.astro.umd.edu/holdings/`), the plate
+  model of the Deep Impact flyby images of 4 November 2010 (Farnham and Thomas, 2013; Thomas et al.,
+  *Icarus* 222, 550, 2013).
+- **Data credit**: NASA EPOXI. Distributed by NASA PDS without restriction.
+- **What is measured and what is not**: the table is a latitude-longitude grid every 2 degrees and
+  flags each vertex by its constraint: 7 431 of 16 022 vertices (46.4 %) lie in regions fixed by
+  stereo control points (about 10 m), 4 745 (29.6 %) are constrained by the limb only (about
+  30 m) and 3 846 (24.0 %) are not closely constrained (30 to 40 m). These are shares of
+  vertices, not of area, and none of them is an ellipsoid fill. The comet is in a complex,
+  non-principal-axis rotation (Belton et al., *Icarus* 222, 595, 2013): no orientation shown is
+  its attitude at a displayed date.
+- **Modification**: coordinates read as latitude, longitude (degrees, east) and radius (km) and
+  converted to Cartesian by `scripts/decimate-shape-model.mjs` (`--planetocentric`), brought onto
+  its principal axes of inertia with the greatest on +Y (`--principal`), decimated. The radius
+  of the volume-equivalent sphere, 0.58 +/- 0.018 km, is the PDS value the catalogue now cites.
+  Uniform colour at the geometric albedo 0.028 +/- 0.009 of Lisse et al. (2009), *PASP*
+  (arXiv:0906.4733), a Spitzer measurement made before the flyby (the JPL SBDB publishes none).
+
 ### Moons, a comet and main-belt asteroids (parity pass, 2026-09-22)
 
 Same pipeline. Where a body already has a real surface texture, the model carries no baked colour:
@@ -602,7 +642,7 @@ redistribution bundle.
 ## Spacecraft 3D models and the Draco decoder
 
 - **Spacecraft models** under `public/assets/models/craft/` from the GitHub repository (ISS, James Webb Space Telescope, Juno, Voyager,
-  Cassini-Huygens, Parker Solar Probe, Rosetta, OSIRIS-REx): NASA 3D Resources, repository `nasa/NASA-3D-Resources`
+  Cassini-Huygens, Hubble Space Telescope (A), Terra, Aqua (B), Parker Solar Probe, Rosetta, OSIRIS-REx): NASA 3D Resources, repository `nasa/NASA-3D-Resources`
   at a pinned commit, copied byte for byte. The repository README states the assets are "free and without
   copyright", and NASA's Images and Media Usage Guidelines (read on 2026-11-23) say content used to render
   3D models is generally not subject to copyright in the United States. No endorsement by NASA is implied.

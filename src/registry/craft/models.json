@@ -12,6 +12,23 @@
         "es": "Estación Espacial Internacional",
         "pt-BR": "Estação Espacial Internacional"
       },
+      "dimensions": [
+        {
+          "id": "length",
+          "valueM": 109,
+          "label": {
+            "en": "End-to-end length",
+            "fr": "Longueur de bout en bout",
+            "es": "Longitud de extremo a extremo",
+            "pt-BR": "Comprimento de ponta a ponta"
+          },
+          "source": {
+            "name": "NASA, space station facts and figures (356 ft)",
+            "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+            "asOf": "2026-12-03"
+          }
+        }
+      ],
       "parts": []
     },
     {
@@ -25,6 +42,53 @@
         "es": "Telescopio Espacial James Webb",
         "pt-BR": "Telescópio Espacial James Webb"
       },
+      "dimensions": [
+        {
+          "id": "primaryMirrorDiameter",
+          "valueM": 6.5,
+          "label": {
+            "en": "Primary mirror diameter (approximately)",
+            "fr": "Diamètre du miroir primaire (environ)",
+            "es": "Diámetro del espejo primario (aproximado)",
+            "pt-BR": "Diâmetro do espelho primário (aproximado)"
+          },
+          "source": {
+            "name": "NASA Webb fact sheet (6.5 m, 21.3 ft)",
+            "url": "https://science.nasa.gov/mission/webb/fact-sheet/",
+            "asOf": "2026-12-03"
+          }
+        },
+        {
+          "id": "sunshieldLargerSide",
+          "valueM": 21.197,
+          "label": {
+            "en": "Sunshield, larger dimension (deployed)",
+            "fr": "Bouclier thermique, plus grande dimension (déployé)",
+            "es": "Parasol solar, dimensión mayor (desplegado)",
+            "pt-BR": "Protetor solar, maior dimensão (desdobrado)"
+          },
+          "source": {
+            "name": "NASA Webb fact sheet (21.197 m x 14.162 m)",
+            "url": "https://science.nasa.gov/mission/webb/fact-sheet/",
+            "asOf": "2026-12-03"
+          }
+        },
+        {
+          "id": "sunshieldSmallerSide",
+          "valueM": 14.162,
+          "label": {
+            "en": "Sunshield, smaller dimension (deployed)",
+            "fr": "Bouclier thermique, plus petite dimension (déployé)",
+            "es": "Parasol solar, dimensión menor (desplegado)",
+            "pt-BR": "Protetor solar, menor dimensão (desdobrado)"
+          },
+          "source": {
+            "name": "NASA Webb fact sheet (21.197 m x 14.162 m)",
+            "url": "https://science.nasa.gov/mission/webb/fact-sheet/",
+            "asOf": "2026-12-03"
+          }
+        }
+      ],
       "parts": []
     },
     {
@@ -38,6 +102,38 @@
         "es": "Juno",
         "pt-BR": "Juno"
       },
+      "dimensions": [
+        {
+          "id": "bodyWidth",
+          "valueM": 3.5,
+          "label": {
+            "en": "Hexagonal main body, height and width",
+            "fr": "Corps hexagonal, hauteur et largeur",
+            "es": "Cuerpo hexagonal, altura y anchura",
+            "pt-BR": "Corpo hexagonal, altura e largura"
+          },
+          "source": {
+            "name": "NASA Juno mission page (11.5 ft)",
+            "url": "https://science.nasa.gov/mission/juno/",
+            "asOf": "2026-12-03"
+          }
+        },
+        {
+          "id": "overallWidthOver",
+          "valueM": 20,
+          "label": {
+            "en": "Overall width with the solar arrays (more than)",
+            "fr": "Largeur totale avec les panneaux solaires (plus de)",
+            "es": "Anchura total con los paneles solares (más de)",
+            "pt-BR": "Largura total com os painéis solares (mais de)"
+          },
+          "source": {
+            "name": "NASA Juno mission page (66 ft)",
+            "url": "https://science.nasa.gov/mission/juno/",
+            "asOf": "2026-12-03"
+          }
+        }
+      ],
       "parts": []
     },
     {
@@ -78,6 +174,109 @@
           }
         }
       ]
+    },
+    {
+      "id": "hubble-a",
+      "targets": [
+        "hubble"
+      ],
+      "name": {
+        "en": "Hubble Space Telescope",
+        "fr": "Télescope spatial Hubble",
+        "es": "Telescopio Espacial Hubble",
+        "pt-BR": "Telescópio Espacial Hubble"
+      },
+      "dimensions": [
+        {
+          "id": "length",
+          "valueM": 13.2,
+          "label": {
+            "en": "Length",
+            "fr": "Longueur",
+            "es": "Longitud",
+            "pt-BR": "Comprimento"
+          },
+          "source": {
+            "name": "NASA Hubble overview (43.5 ft)",
+            "url": "https://science.nasa.gov/mission/hubble/overview/",
+            "asOf": "2026-12-03"
+          }
+        },
+        {
+          "id": "diameter",
+          "valueM": 4.2,
+          "label": {
+            "en": "Diameter at the widest point",
+            "fr": "Diamètre au plus large",
+            "es": "Diámetro en el punto más ancho",
+            "pt-BR": "Diâmetro no ponto mais largo"
+          },
+          "source": {
+            "name": "NASA Hubble overview (14 ft)",
+            "url": "https://science.nasa.gov/mission/hubble/overview/",
+            "asOf": "2026-12-03"
+          }
+        }
+      ],
+      "parts": []
+    },
+    {
+      "id": "terra",
+      "targets": [
+        "terra"
+      ],
+      "name": {
+        "en": "Terra satellite",
+        "fr": "Satellite Terra",
+        "es": "Satélite Terra",
+        "pt-BR": "Satélite Terra"
+      },
+      "parts": []
+    },
+    {
+      "id": "aqua-b",
+      "targets": [
+        "aqua"
+      ],
+      "name": {
+        "en": "Aqua satellite",
+        "fr": "Satellite Aqua",
+        "es": "Satélite Aqua",
+        "pt-BR": "Satélite Aqua"
+      },
+      "dimensions": [
+        {
+          "id": "stowedLargest",
+          "valueM": 6.49,
+          "label": {
+            "en": "Largest dimension, stowed for launch",
+            "fr": "Plus grande dimension, replié pour le lancement",
+            "es": "Mayor dimensión, plegado para el lanzamiento",
+            "pt-BR": "Maior dimensão, recolhido para o lançamento"
+          },
+          "source": {
+            "name": "NASA Aqua fact sheet, archived copy (21.3 ft)",
+            "url": "https://web.archive.org/web/2023/https://aqua.nasa.gov/sites/default/files/references/Aqua_FactSheet.pdf",
+            "asOf": "2026-12-03"
+          }
+        },
+        {
+          "id": "deployedLargest",
+          "valueM": 16.7,
+          "label": {
+            "en": "Largest dimension, deployed",
+            "fr": "Plus grande dimension, déployé",
+            "es": "Mayor dimensión, desplegado",
+            "pt-BR": "Maior dimensão, desdobrado"
+          },
+          "source": {
+            "name": "NASA Aqua fact sheet, archived copy (54.8 ft)",
+            "url": "https://web.archive.org/web/2023/https://aqua.nasa.gov/sites/default/files/references/Aqua_FactSheet.pdf",
+            "asOf": "2026-12-03"
+          }
+        }
+      ],
+      "parts": []
     },
     {
       "id": "parker-solar-probe",

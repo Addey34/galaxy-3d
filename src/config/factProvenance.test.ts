@@ -408,6 +408,14 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'farnham-thomas-2013-hartley2': {
+    'hartley-2': {
+      radiusKm: {
+        value: 0.58,
+        quote: 'Radius of eq. volume sphere: 0.58 +/- 0.018 km',
+      },
+    },
+  },
   'richardson-2024-didymos': {
     dimorphos: {
       distanceAU: {

@@ -46,6 +46,12 @@ import {
 import type { SatelliteElements } from '@/core/satellites';
 import { nearestMarker, orbitSummary } from '@/core/satellites';
 import {
+  CRAFT_SATELLITES,
+  craftModelFor,
+  craftSatelliteByNorad,
+  type CraftSatellite,
+} from '@/config/craftModels';
+import {
   PATH_SAMPLES,
   followVerdict,
   pathIsStale,
@@ -188,27 +194,38 @@ export async function setupSatelliteLayer(
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  // L'ISS a un modèle 3D (GAL-OBJECT-IMMERSION-001) : un bouton, visible tant que la couche l'est, l'ouvre.
-  // Les points de la couche sont un décor de canvas sans clic ni clavier : l'accès se fait par ce bouton.
-  const ISS_NORAD_ID = 25544;
+  // Les satellites à modèle 3D (l'ISS, GAL-OBJECT-IMMERSION-001 ; Hubble, GAL-OBJECT-COVERAGE-001, table
+  // `CRAFT_SATELLITES`) : un bouton chacun, visible tant que la couche l'est, ouvre l'inspection.
+  // Les points de la couche sont un décor de canvas sans clic ni clavier : l'accès se fait par ces boutons.
   // La phrase du bouton est hors démarrage : `t()` rendrait la clé brute sans elle.
   if (env.openCraft) await loadDeferredMessages();
-  let craftButton: HTMLButtonElement | null = null;
-  if (env.openCraft && entries.some((e) => e.elements.id === ISS_NORAD_ID)) {
+  const craftButtons: HTMLButtonElement[] = [];
+  if (env.openCraft) {
     const open = env.openCraft;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'satellites-craft';
-    button.className = 'settings-hint satellites-craft';
-    button.hidden = true;
-    const label = (): void => {
-      button.textContent = t('craft.issButton');
-    };
-    label();
-    onLocaleChange(label);
-    button.addEventListener('click', () => open('iss-b', button));
-    (document.getElementById('satellites-status') ?? canvas).after(button);
-    craftButton = button;
+    let after: Element = document.getElementById('satellites-status') ?? canvas;
+    for (const craft of CRAFT_SATELLITES) {
+      const model = craftModelFor(craft.target);
+      if (!model || !entries.some((e) => e.elements.id === craft.noradId))
+        continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      // L'ISS garde l'identifiant qu'elle avait avant la table (tests, signets de l'interface).
+      button.id =
+        craft.target === 'iss'
+          ? 'satellites-craft'
+          : `satellites-craft-${craft.target}`;
+      button.className = 'settings-hint satellites-craft';
+      button.hidden = true;
+      const label = (): void => {
+        button.textContent = t(craft.buttonKey);
+      };
+      label();
+      onLocaleChange(label);
+      button.addEventListener('click', () => open(model.id, button));
+      after.after(button);
+      after = button;
+      craftButtons.push(button);
+    }
   }
 
   // ---- la sélection (GAL-SATELLITE-SELECTION-001) : les repères peints à la dernière image, la fiche, la recherche
@@ -260,28 +277,35 @@ export async function setupSatelliteLayer(
   let followId: number | null = null;
   let anchor: THREE.Group | null = null;
   let followTarget: CameraTarget | null = null;
-  // Le modèle de l'ISS dans la scène (GAL-SPACECRAFT-EXPLORATION-001) : le sujet de présence est celui du suivi.
+  // Le modèle d'un satellite à modèle dans la scène (GAL-SPACECRAFT-EXPLORATION-001) : le sujet de présence est celui du suivi.
   let presence: CraftPresence | null = null;
-  // L'ancre du suivi est PARTAGÉE par tous les satellites suivis : le modèle de l'ISS n'a le droit de la
-  // représenter que tant que le satellite suivi EST l'ISS. Le sujet est donc unique (même identité d'un suivi
-  // de l'ISS à l'autre), désinscrit dès que le suivi change de satellite, et sa disponibilité teste l'identité
-  // du satellite suivi, jamais seulement sa validité.
-  let issSubjectCache: PresenceSubject | null = null;
-  const issSubject = (): PresenceSubject | null => {
+  // L'ancre du suivi est PARTAGÉE par tous les satellites suivis : le modèle d'un satellite n'a le droit de la
+  // représenter que tant que le satellite suivi EST ce satellite. Le sujet est donc unique par satellite (même
+  // identité d'un suivi à l'autre), désinscrit dès que le suivi change de satellite, et sa disponibilité teste
+  // l'identité du satellite suivi, jamais seulement sa validité.
+  const craftSubjectCache = new Map<number, PresenceSubject>();
+  const craftSubject = (craft: CraftSatellite): PresenceSubject | null => {
     if (!anchor || !followTarget) return null;
-    issSubjectCache ??= {
-      key: FOLLOW_ANCHOR,
-      modelTarget: 'iss',
-      name: () => entries[byId.get(ISS_NORAD_ID) ?? 0]?.elements.name ?? 'ISS',
-      group: anchor,
-      target: followTarget,
-      available: () => {
-        if (followId !== ISS_NORAD_ID) return false;
-        const row = byId.get(ISS_NORAD_ID);
-        return row !== undefined && withinValidity(entries[row]!.epoch, lastMs);
-      },
-    };
-    return issSubjectCache;
+    let subject = craftSubjectCache.get(craft.noradId);
+    if (!subject) {
+      subject = {
+        key: FOLLOW_ANCHOR,
+        modelTarget: craft.target,
+        name: () =>
+          entries[byId.get(craft.noradId) ?? 0]?.elements.name ?? craft.target,
+        group: anchor,
+        target: followTarget,
+        available: () => {
+          if (followId !== craft.noradId) return false;
+          const row = byId.get(craft.noradId);
+          return (
+            row !== undefined && withinValidity(entries[row]!.epoch, lastMs)
+          );
+        },
+      };
+      craftSubjectCache.set(craft.noradId, subject);
+    }
+    return subject;
   };
   // Une commande « Approcher » qui attend le morceau ne reprend jamais la caméra après un autre suivi, un
   // arrêt ou le choix d'un autre corps : jeton invalidé à chaque changement du suivi.
@@ -402,11 +426,12 @@ export async function setupSatelliteLayer(
       explo: env.isExplo,
       approach: env.craftPresence
         ? (id) => {
-            if (id !== ISS_NORAD_ID) return;
+            const craft = craftSatelliteByNorad(id);
+            if (!craft) return;
             // À l'échelle comprimée, rien à approcher : le bouton est masqué, et la commande ne suit même pas.
             if (env.isExplo && !env.isExplo()) return;
             if (followId !== id) startFollow(id);
-            const subject = issSubject();
+            const subject = craftSubject(craft);
             if (followId !== id || !subject) return;
             const token = approachGuard.issue();
             void env
@@ -415,7 +440,7 @@ export async function setupSatelliteLayer(
                 presence = loaded;
                 if (
                   !approachGuard.isCurrent(token) ||
-                  followId !== ISS_NORAD_ID ||
+                  followId !== craft.noradId ||
                   env.camera.targetName !== FOLLOW_ANCHOR
                 )
                   return;
@@ -464,17 +489,18 @@ export async function setupSatelliteLayer(
       env.camera.registerTargets({ [FOLLOW_ANCHOR]: followTarget });
     }
     anchor.position.copy(anchorAt);
-    // Le suivi passe à un AUTRE satellite : l'ancre et la cible de caméra sont les mêmes, donc le sujet de l'ISS
-    // est désinscrit AVANT de recibler (sa session rend le cadrage et le repère d'origine). Sinon le modèle de
-    // l'ISS resterait posé sur l'autre satellite.
+    // Le suivi passe à un AUTRE satellite : l'ancre et la cible de caméra sont les mêmes, donc le sujet du
+    // satellite précédent est désinscrit AVANT de recibler (sa session rend le cadrage et le repère d'origine).
+    // Sinon son modèle resterait posé sur l'autre satellite.
     if (followId !== id) {
       presence?.unregisterSubject(FOLLOW_ANCHOR);
       approachGuard.invalidate();
     }
     followId = id;
     env.camera.setTarget(FOLLOW_ANCHOR);
-    if (id === ISS_NORAD_ID && env.craftPresence) {
-      const subject = issSubject();
+    const followed = craftSatelliteByNorad(id);
+    if (followed && env.craftPresence) {
+      const subject = craftSubject(followed);
       const token = approachGuard.issue();
       if (subject)
         void env
@@ -483,7 +509,7 @@ export async function setupSatelliteLayer(
             presence = loaded;
             // Le suivi a pu changer ou finir pendant le chargement du morceau : rien n'est inscrit pour un autre
             // satellite, ni pour un suivi terminé, ni après une nouvelle commande.
-            if (approachGuard.isCurrent(token) && followId === ISS_NORAD_ID)
+            if (approachGuard.isCurrent(token) && followId === followed.noradId)
               loaded.registerSubject(subject);
           })
           .catch(() => undefined);
@@ -537,9 +563,11 @@ export async function setupSatelliteLayer(
   const searchOptions = document.createElement('datalist');
   searchOptions.id = 'satellite-search-options';
   searchRow.append(searchLabel, search, searchOptions);
-  (craftButton ?? document.getElementById('satellites-status') ?? canvas).after(
-    searchRow
-  );
+  (
+    craftButtons.at(-1) ??
+    document.getElementById('satellites-status') ??
+    canvas
+  ).after(searchRow);
   const searchText = (): void => {
     searchLabel.textContent = t('sat.search.label');
     search.placeholder = t('sat.search.placeholder');
@@ -661,7 +689,7 @@ export async function setupSatelliteLayer(
         hits = 0;
         pathFor = null;
       }
-      if (craftButton) craftButton.hidden = !on;
+      for (const button of craftButtons) button.hidden = !on;
       if (!on) {
         clear();
         canvas.dataset['markers'] = '0';

@@ -196,6 +196,54 @@ for (const csp of [true, false]) {
       expect(violations).toEqual([]);
     });
 
+  // GAL-OBJECT-COVERAGE-001 : Hubble, Terra et Aqua, par la couche des satellites. Leurs fichiers sont des GLB à
+  // textures embarquées comme celui de l'ISS : l'inspection de CHACUN sous la CSP, sans violation, avec le BON
+  // modèle (jamais celui d'un autre satellite). Un SEUL démarrage de page, et seulement l'inspection : l'étape
+  // « pages générées » a un garde-fou de 15 minutes et un rendu logiciel coûte des minutes par modèle (trois
+  // tests complets, avec la présence dans la scène, l'avaient portée de 8,6 à 13,5 min sur `main` à 15 min,
+  // runs 47224500366, 47229012470 et 47233457549 : TROIS dépassements du garde-fou). Le témoin sans CSP ne
+  // rejoue que le premier satellite : il prouve que le test peut échouer, pas qu'il faut tout rejouer. La
+  // présence dans la scène sous la CSP est tenue par les tests de l'ISS et de JWST ci-dessus et ci-dessous ;
+  // les bascules et l'identité entre satellites sont jouées par `e2e/craftPresence.spec.ts`.
+  test(`Hubble, Terra, Aqua : inspection par la couche des satellites ${label}`, async ({
+    page,
+  }) => {
+    test.setTimeout(300_000);
+    const violations = await boot(page, {
+      csp,
+      url: `/?mode=explo&body=earth&date=${SATELLITES_DATE}&debug-perf`,
+    });
+    await page.locator('#settings-trigger').dispatchEvent('click');
+    await openSettingsTab(page, 'scene');
+    await page.locator('#satellites-toggle').check();
+    const targets = [
+      ['hubble', 'hubble-a', 'Hubble Space Telescope'],
+      ['terra', 'terra', 'Terra satellite'],
+      ['aqua', 'aqua-b', 'Aqua satellite'],
+    ] as const;
+    for (const [id, model, title] of csp ? targets : targets.slice(0, 1)) {
+      const button = page.locator(`#satellites-craft-${id}`);
+      await expect(button).toBeVisible({ timeout: 60_000 });
+      await button.click();
+      await expect(page.locator('#craft-view')).toHaveAttribute(
+        'data-craft-model',
+        model
+      );
+      await expect(page.locator('#craft-view')).toHaveAttribute(
+        'data-craft-state',
+        'ready',
+        { timeout: 120_000 }
+      );
+      await expect(page.locator('#craft-title')).toContainText(title);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#craft-view')).toHaveCount(0);
+      // L'inspection referme les réglages : on les rouvre pour le satellite suivant.
+      await page.locator('#settings-trigger').dispatchEvent('click');
+      await openSettingsTab(page, 'scene');
+    }
+    expect(violations).toEqual([]);
+  });
+
   test(`l’ISS, depuis la couche des satellites, s’affiche ${label}`, async ({
     page,
   }) => {

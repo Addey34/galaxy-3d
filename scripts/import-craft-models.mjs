@@ -36,6 +36,9 @@ const TARGETS = {
   'juno-b': 'Juno (B)',
   'voyager-a': 'Voyager Probe (A)',
   'cassini-huygens-a': 'Cassini-Huygens (A)',
+  'hubble-a': 'Hubble Space Telescope (A)',
+  terra: 'Terra',
+  'aqua-b': 'Aqua (B)',
   'parker-solar-probe': 'Parker Solar Probe',
   rosetta: 'Rosetta',
   'osiris-rex': [

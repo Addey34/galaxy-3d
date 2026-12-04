@@ -64,6 +64,42 @@
         "EXT_texture_webp"
       ]
     },
+    "hubble-a": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Hubble%20Space%20Telescope%20(A)/Hubble%20Space%20Telescope%20(A).glb",
+      "bytes": 1694988,
+      "sha256": "e5ba4de15c7d359ac8fa1ab7e286aff42dec09c0fadae3db99252587f39fa384",
+      "triangles": 7672,
+      "meshes": 1,
+      "materials": 5,
+      "images": 10,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    "terra": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Terra/Terra.glb",
+      "bytes": 2150600,
+      "sha256": "8794857595f7a7d416184fe926ecb50e11bf267dbe471d1cf2728a85e8d017fa",
+      "triangles": 117120,
+      "meshes": 22,
+      "materials": 11,
+      "images": 2,
+      "extensions": []
+    },
+    "aqua-b": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Aqua%20(B)/Aqua%20(B).glb",
+      "bytes": 1104016,
+      "sha256": "f0761181a1d378b6b3e270e8eee8bf20c241b7d577933630369b0cffd4b521e1",
+      "triangles": 49401,
+      "meshes": 6,
+      "materials": 5,
+      "images": 8,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
     "parker-solar-probe": {
       "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Parker%20Solar%20Probe/Parker%20Solar%20Probe.glb",
       "bytes": 443572,

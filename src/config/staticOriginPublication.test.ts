@@ -4,8 +4,9 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import publication from '../../scripts/static-origin-publication.json';
 import surfaceEditions from 'virtual:surface-edition-catalogue';
-import { allBodies, texturePath } from './catalog';
+import { allBodies, flattenBodies, modelPath, texturePath } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
+import craftFiles from '@/registry/craft/files.json';
 import type { TextureResolutions } from '@/types';
 
 /**
@@ -37,6 +38,22 @@ function catalogueTextureFiles(): Set<string> {
   return files;
 }
 
+/**
+ * Les niveaux de modèles de forme que le catalogue demande, en chemins publiés (GAL-OBJECT-COVERAGE-001) :
+ * même source que `CelestialObject` (`catalog.modelPath`), jamais un chemin saisi.
+ */
+function catalogueModelFiles(): Set<string> {
+  const files = new Set<string>();
+  for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG))
+    for (const tier of cfg.model?.resolutions ?? [])
+      files.add(modelPath(name, tier).replace(/^\//, ''));
+  return files;
+}
+
+/** Tout ce que le catalogue peut demander à l'origine des gros fichiers par `add` : textures et modèles de forme. */
+const catalogueFiles = (): Set<string> =>
+  new Set([...catalogueTextureFiles(), ...catalogueModelFiles()]);
+
 describe('publication additive sur galaxy-static', () => {
   it('chaque fichier neuf est dans le dépôt, à la taille et au SHA-256 déclarés', () => {
     expect(publication.add.length).toBeGreaterThan(0);
@@ -47,14 +64,41 @@ describe('publication additive sur galaxy-static', () => {
     }
   });
 
-  it('chaque fichier neuf est demandé par le catalogue ou les éditions du registre', () => {
-    const wanted = catalogueTextureFiles();
+  it('chaque fichier neuf est demandé par le catalogue (texture, édition du registre ou modèle de forme)', () => {
+    const wanted = catalogueFiles();
     for (const f of publication.add)
       expect(wanted.has(f.path), f.path).toBe(true);
   });
 
+  it('les modèles de forme neufs sont déclarés, et un modèle de forme ne se range pas hors de assets/models/<corps>/', () => {
+    const models = publication.add.filter((f) =>
+      f.path.startsWith('assets/models/')
+    );
+    // Sans cette borne, la boucle passerait sur un manifeste sans modèle.
+    expect(models.length).toBeGreaterThanOrEqual(4);
+    const wanted = catalogueModelFiles();
+    for (const f of models) {
+      expect(wanted.has(f.path), f.path).toBe(true);
+      expect(f.path, f.path).toMatch(
+        /^assets\/models\/([a-z0-9-]+)\/\1_shape_(1k|2k|4k|8k)\.glb$/
+      );
+    }
+  });
+
+  it('les modèles d’engins ne sont jamais dans `add` : le registre des engins est leur seule source, et chacun existe à l’octet près', () => {
+    for (const f of publication.add)
+      expect(f.path.startsWith('assets/models/craft/'), f.path).toBe(false);
+    for (const [id, f] of Object.entries(craftFiles.files)) {
+      const bytes = readFileSync(
+        join(PUBLIC, 'assets/models/craft', `${id}.glb`)
+      );
+      expect(bytes.length, id).toBe(f.bytes);
+      expect(sha256(bytes), id).toBe(f.sha256);
+    }
+  });
+
   it("un fichier gardé n'est plus dans l'arbre ni demandé par le catalogue", () => {
-    const wanted = catalogueTextureFiles();
+    const wanted = catalogueFiles();
     for (const f of publication.retain) {
       expect(existsSync(join(PUBLIC, f.path)), f.path).toBe(false);
       expect(wanted.has(f.path), f.path).toBe(false);

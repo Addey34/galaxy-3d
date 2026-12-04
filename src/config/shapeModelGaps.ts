@@ -75,7 +75,13 @@ type ShapeGapReason =
    * 67P : les archives de l'ESA déclarent CC BY-NC 3.0 IGO, l'utilisateur l'a acceptée, son modèle est
    * livré. La cause reste pour un prochain jeu servi sans licence.]
    */
-  | 'licence-not-stated';
+  | 'licence-not-stated'
+  /**
+   * Le jeu est servi et lisible, mais ce n'est PAS un maillage fermé (`source`) : des cartes
+   * d'élévation de la seule face imagée. Importer l'un ferait passer une moitié de corps pour un
+   * corps. Borrelly, relu le 2026-12-03 : l'hôte du PDS SBN répond de nouveau (200, témoin 404).
+   */
+  | 'partial-coverage-only';
 
 export interface ShapeModelGap {
   /** Nom du corps au catalogue. */
@@ -108,32 +114,22 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
     source:
       'DAMIT, modèles convexes 6692 (pôle 321°, 77°) et 6693 (152°, 51°), qualité 1, taille non étalonnée',
   },
-  {
-    body: 'wild-2',
-    radiusKm: 2,
-    reason: 'archive-refuses-access',
-    source: 'sdu-c-navcam-5-wild2-shape-model-v2.1',
-  },
-  {
-    body: 'hartley-2',
-    radiusKm: 0.8,
-    reason: 'archive-refuses-access',
-    source: 'dif-c-hriv_mri-5-hartley2-shape-v1.0',
-  },
+  // Wild 2 est sorti d'ici le 2026-12-03 : l'hôte du SBN sert de nouveau ses jeux (200, témoin 404).
+  // Hartley 2 est sorti d'ici le 2026-12-03 : son rayon équivalent-volume (0,58 ± 0,018 km, PDS) concorde avec le modèle.
   { body: 'annefrank', radiusKm: 2.4, reason: 'not-found-in-registries' },
   { body: 'masursky', radiusKm: 5.372, reason: 'not-found-in-registries' },
   { body: 'dinkinesh', radiusKm: 0.3595, reason: 'not-found-in-registries' },
   { body: 'eurybates', radiusKm: 31.9425, reason: 'not-found-in-registries' },
   { body: 'polymele', radiusKm: 10.5375, reason: 'not-found-in-registries' },
   { body: 'orus', radiusKm: 25.405, reason: 'not-found-in-registries' },
-  // Borrelly (corrigé le 2026-10-07) : la page des types de données comète du même hôte
-  // (`data_sb/comet_type.shtml`, § Shape Models) NOMME ce jeu, que la recherche du 2026-10-04
-  // n'avait pas vu. Ce sont des cartes d'élévation de la face vue par DS1, pas un maillage fermé :
-  // même servi, il ne donnerait pas seul une forme entière.
+  // Borrelly (corrigé le 2026-10-07, relu le 2026-12-03) : la page des types de données comète du
+  // même hôte (`data_sb/comet_type.shtml`, § Shape Models) NOMME ce jeu. L'hôte le sert désormais
+  // (dlrdem.tab, usgsdem.tab), mais ce sont des cartes d'élévation de la face vue par DS1, pas un
+  // maillage fermé : il ne donne pas une forme entière.
   {
     body: 'borrelly',
     radiusKm: 2.4,
-    reason: 'archive-refuses-access',
+    reason: 'partial-coverage-only',
     source:
       "ds1-c-micas-5-borrelly-dem-v1.0 (cartes d'elevation de la face vue, pas un maillage ferme)",
   },
@@ -172,6 +168,15 @@ export const SHAPE_COLLECTIONS_SEARCHED: readonly string[] = [
   'miroir du PSI, collections non_mission de formes : aucune comète',
   // 2026-10-07 : l'index des comètes par type de données, qui nomme le jeu de Borrelly.
   'pds-smallbodies.astro.umd.edu/data_sb/comet_type.shtml (§ Shape Models)',
+  // 2026-12-03 : l'hôte `pdssbn.astro.umd.edu/holdings/` répond de nouveau (200, témoin 404) ;
+  // Wild 2 (Stardust) et Hartley 2 (EPOXI) sont importés, Borrelly (DS1) en cartes seules.
+  'pdssbn.astro.umd.edu/holdings/ : jeux de formes de Wild 2, Hartley 2 et Borrelly',
+  // 2026-12-03 (GAL-OBJECT-COVERAGE-001) : l'index entier de `pdssbn.astro.umd.edu/holdings/` relu, noms de jeux
+  // contenant shape/dem/dtm/derived : Tempel 1, Hartley 2, Wild 2, Borrelly (cartes), DART, Arrokoth (Porter 2024,
+  // déjà importé), Lutetia, Šteins, 67P ; aucun autre. Les produits `dtm/`, `albedo/` et `mosaic/` de
+  // `pds4-nh_derived:plutosystem_geophysics` ne nomment que Pluton et Charon ; l'archive SPICE de Lucy chez NAIF
+  // (`spice_kernels/dsk/`) ne porte que Donaldjohanson, aucun fichier pour Dinkinesh.
+  'pdssbn.astro.umd.edu/holdings/ (index entier), NH plutosystem_geophysics (dtm, albedo, mosaic), NAIF Lucy dsk/',
 ];
 
 /** Ce qu'on dit d'un manque, en une ligne, pour l'inventaire. */
@@ -191,5 +196,7 @@ export function shapeGapLine(gap: ShapeModelGap): string {
       return `solutions publiees contradictoires, non importees : ${gap.source}`;
     case 'licence-not-stated':
       return `jeu servi sans licence declaree, non importe : ${gap.source}`;
+    case 'partial-coverage-only':
+      return `jeu servi, mais pas un maillage ferme : ${gap.source}`;
   }
 }

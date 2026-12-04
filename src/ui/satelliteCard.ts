@@ -5,9 +5,11 @@
  *
  * Honnêteté, dite sur la fiche : les éléments sont une orbite moyenne à UNE époque, propagée par SGP4,
  * valable sept jours de chaque côté (au-delà l'objet n'est pas dessiné) ; l'altitude, la vitesse et le
- * point survolé sont CALCULÉS par SGP4, pas mesurés. Un objet sans modèle 3D (tous, sauf l'ISS) n'en
- * reçoit pas d'inventé : la fiche le dit. Pour l'ISS, un bouton ouvre l'inspection 3D.
+ * point survolé sont CALCULÉS par SGP4, pas mesurés. Un objet sans modèle 3D (tous, sauf ceux de
+ * `CRAFT_SATELLITES` : l'ISS et Hubble) n'en reçoit pas d'inventé : la fiche le dit. Pour ceux-là, un
+ * bouton ouvre l'inspection 3D.
  */
+import { craftModelFor, craftSatelliteByNorad } from '@/config/craftModels';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import {
@@ -20,9 +22,6 @@ import { getAnnouncer } from './announcer';
 import type { CraftOpener } from './craftAccess';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import { syncSurfaceFocus } from './surfaceFocus';
-
-/** Le numéro NORAD de l'ISS : le seul objet de la couche qui a un modèle 3D. */
-export const ISS_NORAD_ID = 25544;
 
 /** Ce que la fiche sait d'un objet à une date : les éléments, et la propagation quand ils valent. */
 export interface SatelliteInfo {
@@ -184,10 +183,15 @@ export async function setupSatelliteCard(
   let approachWanted = false;
   let modelBase = '';
   let exploShown: boolean | null = null;
+  // La phrase PEINTE : sans elle, passer d'un satellite à un autre gardait la note du précédent (même régime, texte
+  // déjà posé). Défaut trouvé en jouant Hubble puis Aqua (GAL-OBJECT-COVERAGE-001), présent depuis l'ISS et « sans modèle ».
+  let paintedBase: string | null = null;
   function syncApproach(): void {
     const explo = follow.explo?.() ?? true;
-    if (explo === exploShown && model.textContent) return;
+    if (explo === exploShown && paintedBase === modelBase && model.textContent)
+      return;
     exploShown = explo;
+    paintedBase = modelBase;
     approach.hidden = !approachWanted || !explo;
     model.textContent =
       approachWanted && !explo
@@ -237,11 +241,11 @@ export async function setupSatelliteCard(
         })
       )
     );
-    const isIss = e.id === ISS_NORAD_ID && !!openCraft;
-    inspect.hidden = !isIss;
+    const craft = openCraft ? craftSatelliteByNorad(e.id) : null;
+    inspect.hidden = !craft;
     inspect.textContent = t('craft.button');
-    approachWanted = isIss && !!follow.approach;
-    modelBase = isIss ? t('sat.model.iss') : t('sat.model.none');
+    approachWanted = !!craft && !!follow.approach;
+    modelBase = craft ? t(craft.noteKey) : t('sat.model.none');
     approach.textContent = t('craft.approach');
     syncApproach();
     source.textContent = t('sat.source', { date: instant(data.fetchedAt) });
@@ -349,10 +353,13 @@ export async function setupSatelliteCard(
     if (data) renderLive(data);
   });
   inspect.addEventListener('click', () => {
-    if (current === ISS_NORAD_ID) openCraft?.('iss-b', inspect);
+    const model = current === null ? null : craftSatelliteByNorad(current);
+    const craft = model ? craftModelFor(model.target) : null;
+    if (craft) openCraft?.(craft.id, inspect);
   });
   approach.addEventListener('click', () => {
-    if (current === ISS_NORAD_ID) follow.approach?.(current);
+    if (current !== null && craftSatelliteByNorad(current))
+      follow.approach?.(current);
     const data = current === null ? null : info(current);
     if (data) renderLive(data);
   });
