@@ -380,8 +380,11 @@ test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modè
   );
   await expect(chip).toBeHidden({ timeout: 30_000 });
   await expect(chip).toHaveAttribute('data-state', 'idle');
+  // GAL-ENGINE-ADAPTIVE-001 : le modèle quitté est RETENU (borné en durée : 15 s en rendu logiciel, 30 s sinon) au
+  // lieu d'être libéré à l'instant. Il n'est plus dans la scène (le bandeau est caché, la présence n'a plus de session),
+  // et ses ressources partent à l'expiration : l'attente couvre la durée de rétention, jamais une libération immédiate.
   await expect
-    .poll(() => geometries(page), { timeout: 30_000 })
+    .poll(() => geometries(page), { timeout: 90_000 })
     .toBeLessThanOrEqual(before);
   // Laisser tourner : aucun modèle ne réapparaît sur l'autre satellite.
   await page.waitForTimeout(2500);
@@ -394,7 +397,18 @@ test('ISS puis un autre satellite sans arrêt, puis retour à l’ISS : le modè
   await expect(chip).toHaveAttribute('data-state', 'shown', {
     timeout: 90_000,
   });
-  expect(glb.length).toBeGreaterThanOrEqual(2);
+  // Le modèle posé est celui de l'ISS (jamais celui de l'autre satellite), qu'il vienne du réseau ou, si la rétention
+  // ne l'avait pas encore libéré, de la mémoire : le nombre de requêtes dépend de la durée de rétention, pas du produit.
+  const issTarget = await page.evaluate(
+    () =>
+      (
+        window as unknown as {
+          __craftPresence?: { snapshot: () => { modelTarget: string } | null };
+        }
+      ).__craftPresence?.snapshot()?.modelTarget ?? null
+  );
+  expect(issTarget).toBe('iss');
+  expect(glb.length).toBeGreaterThanOrEqual(1);
 });
 
 test('Hubble, Aqua, Terra : la fiche ouvre leur inspection et propose « Approcher », le modèle de Hubble ne représente jamais un autre satellite', async ({

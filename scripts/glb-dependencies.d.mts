@@ -15,7 +15,10 @@ export function readGlb(input: Uint8Array): {
   json: GlbJson;
   bin: Buffer;
 };
-export function writeGlb(json: Record<string, unknown>, bin: Uint8Array | null): Buffer;
+export function writeGlb(
+  json: Record<string, unknown>,
+  bin: Uint8Array | null
+): Buffer;
 export function glbDependencies(input: Uint8Array): {
   selfContained: boolean;
   external: GlbExternalDependency[];
