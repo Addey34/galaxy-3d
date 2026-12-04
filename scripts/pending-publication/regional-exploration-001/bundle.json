@@ -1,0 +1,226 @@
+{
+  "id": "regional-exploration-001",
+  "additive": true,
+  "note": "Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.",
+  "totals": {
+    "regions": 9,
+    "objects": 43164,
+    "bytes": 373352502
+  },
+  "regions": [
+    {
+      "id": "mars-ctx-murray-v01-gale-5m",
+      "body": "mars",
+      "hash": "43898da1fca1",
+      "destination": "assets/imagery/mars-ctx-murray-v01-gale-5m/43898da1fca1/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-ctx-murray-v01-gale-5m/43898da1fca1/",
+      "mime": "image/jpeg",
+      "count": 4092,
+      "totalBytes": 23287858,
+      "tilesPerLevel": {
+        "9": 12,
+        "10": 48,
+        "11": 192,
+        "12": 768,
+        "13": 3072
+      },
+      "license": "other",
+      "rights": "notice",
+      "credit": [
+        "NASA/JPL/Malin Space Science Systems (Mars Reconnaissance Orbiter CTX images, PDS)",
+        "NASA/JPL/MSSS/The Murray Lab (Caltech), free use of the V01 mosaic for all purposes, credit required"
+      ],
+      "inventory": "scripts/pending-publication/mars-ctx-murray-v01-gale-5m/objects.json",
+      "inventorySha256": "ef3d146849d2da1caab198faadfe0850fbc4545f49d949a930e04ffbb7d3e65b"
+    },
+    {
+      "id": "mars-ctx-murray-v01-jezero-5m",
+      "body": "mars",
+      "hash": "6607d1358f76",
+      "destination": "assets/imagery/mars-ctx-murray-v01-jezero-5m/6607d1358f76/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-ctx-murray-v01-jezero-5m/6607d1358f76/",
+      "mime": "image/jpeg",
+      "count": 4092,
+      "totalBytes": 31023434,
+      "tilesPerLevel": {
+        "9": 12,
+        "10": 48,
+        "11": 192,
+        "12": 768,
+        "13": 3072
+      },
+      "license": "other",
+      "rights": "notice",
+      "credit": [
+        "NASA/JPL/Malin Space Science Systems (Mars Reconnaissance Orbiter CTX images, PDS)",
+        "NASA/JPL/MSSS/The Murray Lab (Caltech), free use of the V01 mosaic for all purposes, credit required"
+      ],
+      "inventory": "scripts/pending-publication/mars-ctx-murray-v01-jezero-5m/objects.json",
+      "inventorySha256": "950440ef8a9d55bc88033152dee141759dc94eb6d2a8fb5dd00115cb2e7da72f"
+    },
+    {
+      "id": "mars-ctx-murray-v01-melas-5m",
+      "body": "mars",
+      "hash": "9906d0b39681",
+      "destination": "assets/imagery/mars-ctx-murray-v01-melas-5m/9906d0b39681/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-ctx-murray-v01-melas-5m/9906d0b39681/",
+      "mime": "image/jpeg",
+      "count": 15345,
+      "totalBytes": 115774113,
+      "tilesPerLevel": {
+        "9": 45,
+        "10": 180,
+        "11": 720,
+        "12": 2880,
+        "13": 11520
+      },
+      "license": "other",
+      "rights": "notice",
+      "credit": [
+        "NASA/JPL/Malin Space Science Systems (Mars Reconnaissance Orbiter CTX images, PDS)",
+        "NASA/JPL/MSSS/The Murray Lab (Caltech), free use of the V01 mosaic for all purposes, credit required"
+      ],
+      "inventory": "scripts/pending-publication/mars-ctx-murray-v01-melas-5m/objects.json",
+      "inventorySha256": "2530c15907a038cfe9a3d8f9201cfb2e470b93284058ac893a0062564217dc5e"
+    },
+    {
+      "id": "mars-ctx-murray-v01-olympus-5m",
+      "body": "mars",
+      "hash": "f46b4cb3521d",
+      "destination": "assets/imagery/mars-ctx-murray-v01-olympus-5m/f46b4cb3521d/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-ctx-murray-v01-olympus-5m/f46b4cb3521d/",
+      "mime": "image/jpeg",
+      "count": 12276,
+      "totalBytes": 124480433,
+      "tilesPerLevel": {
+        "9": 36,
+        "10": 144,
+        "11": 576,
+        "12": 2304,
+        "13": 9216
+      },
+      "license": "other",
+      "rights": "notice",
+      "credit": [
+        "NASA/JPL/Malin Space Science Systems (Mars Reconnaissance Orbiter CTX images, PDS)",
+        "NASA/JPL/MSSS/The Murray Lab (Caltech), free use of the V01 mosaic for all purposes, credit required"
+      ],
+      "inventory": "scripts/pending-publication/mars-ctx-murray-v01-olympus-5m/objects.json",
+      "inventorySha256": "7c7448bdef7afb91d832067d76b5ef12021753cec2dacbb7bdff0861199f6589"
+    },
+    {
+      "id": "moon-lroc-nac-apollo12-5m",
+      "body": "moon",
+      "hash": "6b4f93e261f8",
+      "destination": "assets/imagery/moon-lroc-nac-apollo12-5m/6b4f93e261f8/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo12-5m/6b4f93e261f8/",
+      "mime": "image/jpeg",
+      "count": 1181,
+      "totalBytes": 11121468,
+      "tilesPerLevel": {
+        "9": 8,
+        "10": 43,
+        "11": 214,
+        "12": 916
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo12-5m/objects.json",
+      "inventorySha256": "44a9cdb9cc21eb2d4d9de7d3b18f1b7465b6e9d3a8cbdbba8461c029765f0ba6"
+    },
+    {
+      "id": "moon-lroc-nac-apollo14-5m",
+      "body": "moon",
+      "hash": "ca3a059c2f93",
+      "destination": "assets/imagery/moon-lroc-nac-apollo14-5m/ca3a059c2f93/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo14-5m/ca3a059c2f93/",
+      "mime": "image/jpeg",
+      "count": 465,
+      "totalBytes": 5782858,
+      "tilesPerLevel": {
+        "9": 2,
+        "10": 14,
+        "11": 76,
+        "12": 373
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo14-5m/objects.json",
+      "inventorySha256": "51fcfb7b6774a2ff1e02800bf1b38ac871086a934fabe1c5bba4d8a1cb84c3d4"
+    },
+    {
+      "id": "moon-lroc-nac-apollo15-5m",
+      "body": "moon",
+      "hash": "3be4f40f1964",
+      "destination": "assets/imagery/moon-lroc-nac-apollo15-5m/3be4f40f1964/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo15-5m/3be4f40f1964/",
+      "mime": "image/jpeg",
+      "count": 3459,
+      "totalBytes": 35361047,
+      "tilesPerLevel": {
+        "9": 30,
+        "10": 143,
+        "11": 634,
+        "12": 2652
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo15-5m/objects.json",
+      "inventorySha256": "93a745d414e6d8d616a24f9f8b75e9b635748df4bfbf0299b4c372392cebda11"
+    },
+    {
+      "id": "moon-lroc-nac-apollo16-5m",
+      "body": "moon",
+      "hash": "8d298d7d7c0a",
+      "destination": "assets/imagery/moon-lroc-nac-apollo16-5m/8d298d7d7c0a/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo16-5m/8d298d7d7c0a/",
+      "mime": "image/jpeg",
+      "count": 529,
+      "totalBytes": 8431316,
+      "tilesPerLevel": {
+        "10": 14,
+        "11": 93,
+        "12": 422
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo16-5m/objects.json",
+      "inventorySha256": "02b01385662ca7b6cb7f15b5b165c142a9fc71d7c084d584e6788d45f5af19a9"
+    },
+    {
+      "id": "moon-lroc-nac-apollo17-5m",
+      "body": "moon",
+      "hash": "fbef1d84c0f9",
+      "destination": "assets/imagery/moon-lroc-nac-apollo17-5m/fbef1d84c0f9/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo17-5m/fbef1d84c0f9/",
+      "mime": "image/jpeg",
+      "count": 1725,
+      "totalBytes": 18089975,
+      "tilesPerLevel": {
+        "9": 15,
+        "10": 66,
+        "11": 312,
+        "12": 1332
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo17-5m/objects.json",
+      "inventorySha256": "3002f3a0f52f5e554b7d5829c2be078c343840a503376d907961c1610d721531"
+    }
+  ]
+}

@@ -35,11 +35,9 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { readTiffTags } from './geotiff-grid.mjs';
 import { cropPadding, readFloat32Strips } from './icy-sources.mjs';
-import {
-  photometryStats,
-  readRegionSource,
-  resampleTile,
-} from './pds-region.mjs';
+import { photometryStats, resampleTile } from './pds-region.mjs';
+import { regionProbes } from './region-probes.mjs';
+import { downloadSource, loadRegionSource } from './region-source.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RECIPE = join(ROOT, 'scripts', 'imagery-tile-targets.json');
@@ -317,8 +315,8 @@ async function bake(id, target) {
 
 async function bakeRegion(id, target) {
   const { source, tileSizePx, levels, jpegQuality, dnPerUnit } = target;
-  const file = await download(source.url, source.bytes);
-  const src = readRegionSource(file, source);
+  const file = await downloadSource(source.url, source.bytes, SOURCE_CACHE);
+  const src = await loadRegionSource(file, source);
   if (src.sha256 !== source.sha256)
     throw new Error(
       `${id} : SHA-256 ${src.sha256}, la recette attend ${source.sha256}`
@@ -379,6 +377,12 @@ async function bakeRegion(id, target) {
   const digest = hash.digest('hex').slice(0, 12);
   const halfLon = 0.5 / src.pixelsPerDegreeLon;
   const halfLat = 0.5 / src.pixelsPerDegree;
+  const bbox = [
+    src.lonWest - halfLon,
+    latSouth - halfLat,
+    lonEast + halfLon,
+    src.latTop + halfLat,
+  ];
   const manifest = {
     id,
     body: target.body,
@@ -386,13 +390,22 @@ async function bakeRegion(id, target) {
       url: source.url,
       bytes: src.bytes,
       sha256: src.sha256,
+      // Largeur et hauteur de la grille CUITE : le produit entier, ou la fenêtre de la recette.
       width: src.width,
       height: src.height,
       channels: 1,
-      format: 'PDS3 PC_REAL 32 bits',
+      format:
+        source.format === 'murray-ctx-zip'
+          ? 'GeoTIFF 8 bits non compresse, dans un ZIP (Murray Lab)'
+          : 'PDS3 PC_REAL 32 bits',
       productId: src.label.productId,
       productVersion: src.label.version,
       productCreated: src.label.created,
+      ...(src.productWidth
+        ? { productWidth: src.productWidth, productHeight: src.productHeight }
+        : {}),
+      ...(source.window ? { window: source.window } : {}),
+      ...(source.quad ? { quad: source.quad } : {}),
       pixelsPerDegree: src.pixelsPerDegree,
       standardParallel: src.label.standardParallel,
       centerLongitude: src.label.centerLongitude,
@@ -400,21 +413,21 @@ async function bakeRegion(id, target) {
       georeferenceDeviationDeg: src.deviations,
     },
     region: {
-      bbox: [
-        src.lonWest - halfLon,
-        latSouth - halfLat,
-        lonEast + halfLon,
-        src.latTop + halfLat,
-      ],
+      bbox,
+      // Les niveaux DEMANDÉS par la recette, puis ceux où au moins une tuile est écrite (une fenêtre
+      // plus petite que la tuile d'un niveau n'en écrit aucune à ce niveau).
       levels,
+      writtenLevels: levels.filter((l) => perLevel[l].written > 0),
       dnPerUnit,
       toneMatch: target.toneMatch,
       photometry: photometryStats(src, dnPerUnit),
       tilesPerLevel: perLevel,
+      probes: regionProbes(objects, bbox),
+      ...(target.provenance ? { provenance: target.provenance } : {}),
     },
     matrix: { columnsAtLevelZero: 2, rowsAtLevelZero: 1, tileSizePx },
-    minLevel: Math.min(...levels),
-    maxLevel: Math.max(...levels),
+    minLevel: Math.min(...levels.filter((l) => perLevel[l].written > 0)),
+    maxLevel: Math.max(...levels.filter((l) => perLevel[l].written > 0)),
     format: 'image/jpeg',
     jpegQuality,
     path: TILE_PATH,
@@ -440,12 +453,15 @@ async function bakeRegion(id, target) {
     `${JSON.stringify(manifest, null, 2)}
 `
   );
-  if (target.pending)
-    writeFileSync(
-      join(manifestDir, 'objects.json'),
-      `${JSON.stringify({ id, hash: digest, root: `assets/imagery/${id}/${digest}`, count: objects.length, totalBytes, objects }, null, 1)}
+  // L'inventaire des objets à publier (chemin, octets, SHA-256) est écrit pour TOUTE région, livrée ou en
+  // attente : c'est ce que lisent la vérification après téléversement et les scénarios navigateur.
+  const inventoryDir = join(ROOT, 'scripts', 'pending-publication', id);
+  mkdirSync(inventoryDir, { recursive: true });
+  writeFileSync(
+    join(inventoryDir, 'objects.json'),
+    `${JSON.stringify({ id, hash: digest, root: `assets/imagery/${id}/${digest}`, count: objects.length, totalBytes, objects }, null, 1)}
 `
-    );
+  );
   console.log(
     `${id} : ${tileCount} tuiles, ${totalBytes} octets, hachage ${digest} -> ${final}`
   );

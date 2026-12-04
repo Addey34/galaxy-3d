@@ -1,0 +1,79 @@
+/* global URL, console, fetch */
+import { createHash } from 'node:crypto';
+import { createWriteStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+
+import { readCtxWindow, sha256File } from './ctx-zip.mjs';
+import { readRegionSource } from './pds-region.mjs';
+
+/**
+ * LA SOURCE D'UNE RÉGION CUITE (GAL-REGIONAL-EXPLORATION-001) : un seul point d'entrée pour le
+ * cuiseur (`bake-imagery-tiles.mjs`) et pour les mesures qui lisent la même source
+ * (`region-tone-match.mjs`, `measure-region-relief.mjs`).
+ *
+ * Deux familles, une seule forme rendue (celle que lit `pds-region.resampleTile`) :
+ *   - `format` absent ou `pds3-float32` : un produit PDS3 ISIS flottant 32 bits (mosaïque ROI de LROC) ;
+ *   - `format: 'murray-ctx-zip'` : un quad ZIP du Murray Lab, fenêtre `source.window` lue dans le
+ *     GeoTIFF 8 bits sans l'extraire (`ctx-zip.mjs`).
+ *
+ * Le téléchargement est REPRENABLE (plage `Range` depuis la taille déjà reçue), en flux (un quad pèse
+ * 1,8 Go) et sa taille est CONFRONTÉE à la recette : un fichier remplacé chez l'éditeur ne se cuit pas
+ * en silence.
+ */
+export const SOURCE_FORMATS = ['pds3-float32', 'murray-ctx-zip'];
+
+export async function downloadSource(url, bytes, cacheDir) {
+  mkdirSync(cacheDir, { recursive: true });
+  const file = join(cacheDir, basename(new URL(url).pathname));
+  const have = existsSync(file) ? statSync(file).size : 0;
+  if (have === bytes) return file;
+  if (have > bytes)
+    throw new Error(`${file} : ${have} octets, la recette en attend ${bytes}`);
+  console.log(`telechargement ${url} (reprise a ${have})`);
+  const response = await fetch(url, {
+    headers: have > 0 ? { Range: `bytes=${have}-` } : {},
+  });
+  if (!(response.status === 200 || response.status === 206))
+    throw new Error(`${url} : HTTP ${response.status}`);
+  if (have > 0 && response.status !== 206)
+    throw new Error(`${url} : la reprise n'est pas servie (HTTP 200)`);
+  await pipeline(
+    Readable.fromWeb(response.body),
+    createWriteStream(file, { flags: have > 0 ? 'a' : 'w' })
+  );
+  const size = statSync(file).size;
+  if (size !== bytes)
+    throw new Error(`${url} : ${size} octets, la recette en attend ${bytes}`);
+  return file;
+}
+
+/** La source d'une cible, lue (fenêtre comprise) et son empreinte. */
+export async function loadRegionSource(file, source) {
+  if (source.format === 'murray-ctx-zip') {
+    const src = await readCtxWindow(file, {
+      quad: source.quad,
+      window: source.window,
+    });
+    const sha256 = await sha256File(file);
+    return {
+      ...src,
+      sha256,
+      bytes: statSync(file).size,
+      label: {
+        productId: `MurrayLab_GlobalCTXMosaic_V01_${source.quad}`,
+        version: 'V01',
+        created: source.productCreated ?? null,
+        standardParallel: 0,
+        centerLongitude: 0,
+      },
+      deviations: src.geometry.deviations,
+    };
+  }
+  const src = readRegionSource(file, source);
+  return src;
+}
+
+export const hashHex = (data) =>
+  createHash('sha256').update(data).digest('hex');

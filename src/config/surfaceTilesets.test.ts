@@ -20,7 +20,12 @@ import {
   type SurfaceTileset,
 } from './surfaceTilesets';
 import { CELESTIAL_CONFIG } from './bodies';
-import { coversBounds, regionalMaxLevel } from '@/core/regionalImagery';
+import {
+  coversBounds,
+  REGIONAL_SHORTFALL_TOLERANCE,
+  regionalMaxLevel,
+  regionalServedLevel,
+} from '@/core/regionalImagery';
 import { flattenBodies } from './catalog';
 import { TILESET_PRODUCTS } from '@/registry/products';
 import { TILE_PROVIDERS } from '@/registry/providers/runtimeServices';
@@ -31,6 +36,7 @@ import { tileServiceHost, tileUrl } from '@/core/tileUrl';
 import {
   groundResolutionKm,
   oversamplingFactor,
+  pixelsPerDegree,
   pyramidWidthPx,
   tileIndexAt,
 } from '@/core/tilePyramid';
@@ -937,9 +943,29 @@ describe('imageries régionales (lot 53, pas 4)', () => {
         // Les niveaux de la fiche sont ceux qu'elle prendrait sur sa propre matrice : jusqu'à sa
         // finesse publiée, et à partir du niveau suivant la base la plus fine de même grille
         // (la mosaïque par défaut du corps, ou l'un de ses fonds de rechange).
-        expect(tileset.maxLevel, tileset.id).toBe(
-          regionalMaxLevel(tileset.matrix, tileset.publishedPixelsPerDegree)
+        // Le niveau dérivé, ou UN niveau de moins quand celui-ci porte déjà 95 % de la finesse publiée
+        // (`regionalServedLevel`, GAL-REGIONAL-EXPLORATION-001) : jamais au-delà, jamais en deçà.
+        const derived = regionalMaxLevel(
+          tileset.matrix,
+          tileset.publishedPixelsPerDegree
         );
+        expect(tileset.maxLevel, tileset.id).toBeLessThanOrEqual(derived);
+        expect(tileset.maxLevel, tileset.id).toBeGreaterThanOrEqual(
+          derived - 1
+        );
+        expect(
+          pixelsPerDegree(tileset.maxLevel, tileset.matrix) /
+            tileset.publishedPixelsPerDegree,
+          tileset.id
+        ).toBeGreaterThanOrEqual(REGIONAL_SHORTFALL_TOLERANCE);
+        expect(
+          regionalServedLevel(
+            tileset.matrix,
+            tileset.publishedPixelsPerDegree,
+            tileset.maxLevel
+          ),
+          tileset.id
+        ).toBe(tileset.maxLevel);
         const sameGrid = [
           ...(SURFACE_TILESETS.has(body) ? [SURFACE_TILESETS.get(body)!] : []),
           ...[...(SURFACE_VARIANTS.get(body)?.values() ?? [])].flat(),

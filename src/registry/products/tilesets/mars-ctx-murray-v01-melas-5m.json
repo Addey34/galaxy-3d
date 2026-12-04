@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mars-ctx-murray-v01-melas-5m",
+  "type": "tileset",
+  "body": "mars",
+  "title": "Murray Lab Global CTX Mosaic V01, Melas Chasma, Valles Marineris, 5 m (quad E-076_N-12)",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      -75.937748,
+      -11.953353,
+      -72.773176,
+      -10.195023
+    ]
+  },
+  "mission": "Mars Reconnaissance Orbiter",
+  "instrument": "Context Camera (CTX)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-ctx-murray-v01-melas-5m/9906d0b39681/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 13
+  },
+  "publishedPixelsPerDegree": 11855,
+  "acquired": {
+    "interval": [
+      [
+        "2006-12-18T18:08:44Z",
+        "2018-06-06T19:16:56Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "notice",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://murray-lab.caltech.edu/CTX/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mars-ctx-murray-v01-melas-5m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://murray-lab.caltech.edu/CTX/V01/"
+    },
+    {
+      "rel": "via",
+      "href": "https://murray-lab.caltech.edu/CTX/V01/tiles/MurrayLab_GlobalCTXMosaic_V01_E-076_N-12.zip"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.1029/2024EA003555"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL/Malin Space Science Systems (Mars Reconnaissance Orbiter CTX images, PDS)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "NASA/JPL/MSSS/The Murray Lab (Caltech), free use of the V01 mosaic for all purposes, credit required",
+      "roles": [
+        "licensor",
+        "processor"
+      ],
+      "url": "https://murray-lab.caltech.edu/CTX/"
+    }
+  ],
+  "verified": "2026-12-04"
+}

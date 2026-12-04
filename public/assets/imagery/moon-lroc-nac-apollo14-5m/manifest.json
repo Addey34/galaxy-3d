@@ -1,0 +1,142 @@
+{
+  "id": "moon-lroc-nac-apollo14-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO14LOA/NAC_ROI_APOLLO14LOA_E038S3426_5M.IMG",
+    "bytes": 134956032,
+    "sha256": "1e10036d859cb891707158a8696edcbeaa618018ca0b42f9501d6f40bba29c5e",
+    "width": 2676,
+    "height": 12607,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_APOLLO14LOA_E038S3426_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2020-08-29T03:02:54",
+    "productWidth": 2676,
+    "productHeight": 12607,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": -3,
+    "centerLongitude": 342,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00003350318912342942,
+      "MINIMUM_LATITUDE": 0.00003702153586626622,
+      "WESTERNMOST_LONGITUDE": 0.00003008958583450294,
+      "EASTERNMOST_LONGITUDE": -0.00003793743087499024
+    }
+  },
+  "region": {
+    "bbox": [
+      -17.651605838322393,
+      -4.858137308029075,
+      -17.209756181142634,
+      -2.7793762503525814
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "dnPerUnit": 3096.9,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 63.817,
+      "regionMean": 0.0206068,
+      "samples": 108820,
+      "correlation": 0.546,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 30368872,
+      "nullSamples": 3367460,
+      "meanReflectance": 0.02060341492398511,
+      "maxReflectance": 0.17376674711704254,
+      "clippedHighFraction": 0.0016805365704725549,
+      "zeroFraction": 0.010221486000533705
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 2,
+        "skipped": 19
+      },
+      "10": {
+        "written": 14,
+        "skipped": 38
+      },
+      "11": {
+        "written": 76,
+        "skipped": 74
+      },
+      "12": {
+        "written": 373,
+        "skipped": 155
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 267,
+        "column": 462
+      },
+      {
+        "level": 12,
+        "row": 2134,
+        "column": 3699
+      }
+    ],
+    "provenance": {
+      "site": "Apollo 14",
+      "incidence": "Low Sun",
+      "imageStart": "2009-07-15T02:43:41.360Z",
+      "imageStop": "2012-07-11T01:14:24.823Z",
+      "sigma0": 1.18,
+      "sigma0Note": "Au-dessus de 1 : le producteur demande Sigma0 < 1 ; le produit LOB (88 degres d'incidence, Sigma0 0,28) est presque tout en ombre et n'a pas ete retenu.",
+      "mapProjectionDtm": "GLD100 with LOLA 30M POLE [SCHOLTENETAL2012]",
+      "radiusSource": "GLD100 with LOLA 30M POLE [SCHOLTENETAL2012]",
+      "images": [
+        {
+          "id": "M102265088L",
+          "incidenceDeg": 76,
+          "pixelScaleM": 1.07
+        },
+        {
+          "id": "M102265088R",
+          "incidenceDeg": 76,
+          "pixelScaleM": 1.07
+        },
+        {
+          "id": "M1096608496L",
+          "incidenceDeg": 68,
+          "pixelScaleM": 1.03
+        },
+        {
+          "id": "M1096608496R",
+          "incidenceDeg": 68,
+          "pixelScaleM": 1.03
+        }
+      ],
+      "readme": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO14LOA/NAC_ROI_APOLLO14LOA_E038S3426_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "ca3a059c2f93",
+  "tileCount": 465,
+  "totalBytes": 5782858
+}

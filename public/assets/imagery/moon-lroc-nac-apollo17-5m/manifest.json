@@ -1,0 +1,151 @@
+{
+  "id": "moon-lroc-nac-apollo17-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO17LOA/NAC_ROI_APOLLO17LOA_E201N0308_5M.IMG",
+    "bytes": 389618836,
+    "sha256": "2bc17654d98342115925e96fd65607fd63bb0be620ead87a34d9c584e5f058db",
+    "width": 7127,
+    "height": 13666,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_APOLLO17LOA_E201N0308_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2020-11-24T20:43:23",
+    "productWidth": 7127,
+    "productHeight": 13666,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 20,
+    "centerLongitude": 30.2,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.00004724280896084565,
+      "MINIMUM_LATITUDE": 0.000021890940551827498,
+      "WESTERNMOST_LONGITUDE": -0.000044569055933862955,
+      "EASTERNMOST_LONGITUDE": -0.00010739563913730876
+    }
+  },
+  "region": {
+    "bbox": [
+      30.15402642312133,
+      18.99443801372601,
+      31.4046129972216,
+      21.247816978920504
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "dnPerUnit": 1044.6,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 61.335,
+      "regionMean": 0.0587142,
+      "samples": 358510,
+      "correlation": -0.318,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 93775628,
+      "nullSamples": 3621954,
+      "meanReflectance": 0.058693724591090936,
+      "maxReflectance": 0.7653183341026306,
+      "clippedHighFraction": 0.0004489652684597324,
+      "zeroFraction": 0.00042602753883983586
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 15,
+        "skipped": 20
+      },
+      "10": {
+        "written": 66,
+        "skipped": 38
+      },
+      "11": {
+        "written": 312,
+        "skipped": 78
+      },
+      "12": {
+        "written": 1332,
+        "skipped": 176
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 198,
+        "column": 599
+      },
+      {
+        "level": 12,
+        "row": 1590,
+        "column": 4796
+      }
+    ],
+    "provenance": {
+      "site": "Apollo 17",
+      "incidence": "Low Sun",
+      "imageStart": "2012-05-27T08:28:29.495Z",
+      "imageStop": "2012-05-27T12:27:31.050Z",
+      "sigma0": 0.44,
+      "mapProjectionDtm": "GLD100 with LOLA 30M POLE [SCHOLTENETAL2012]",
+      "radiusSource": "NAC_DTM_APOLLO17_E200N0310 [HENRIKSENETAL2016]",
+      "images": [
+        {
+          "id": "M192746576L",
+          "incidenceDeg": 71,
+          "pixelScaleM": 1.33
+        },
+        {
+          "id": "M192746576R",
+          "incidenceDeg": 71,
+          "pixelScaleM": 1.34
+        },
+        {
+          "id": "M192753724L",
+          "incidenceDeg": 70,
+          "pixelScaleM": 1.31
+        },
+        {
+          "id": "M192753724R",
+          "incidenceDeg": 70,
+          "pixelScaleM": 1.31
+        },
+        {
+          "id": "M192760872L",
+          "incidenceDeg": 70,
+          "pixelScaleM": 1.31
+        },
+        {
+          "id": "M192760872R",
+          "incidenceDeg": 70,
+          "pixelScaleM": 1.31
+        }
+      ],
+      "readme": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO17LOA/NAC_ROI_APOLLO17LOA_E201N0308_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "fbef1d84c0f9",
+  "tileCount": 1725,
+  "totalBytes": 18089975
+}

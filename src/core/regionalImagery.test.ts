@@ -4,7 +4,9 @@ import {
   coversBounds,
   touchesCoverage,
   maxLevelFor,
+  REGIONAL_SHORTFALL_TOLERANCE,
   regionalMaxLevel,
+  regionalServedLevel,
   servedByRegion,
   type RegionalSource,
 } from './regionalImagery';
@@ -48,6 +50,29 @@ describe('imagerie régionale (lot 53, pas 4)', () => {
     expect(level).toBe(18);
     expect((2 * 256 * 2 ** level) / 360).toBeGreaterThanOrEqual(372_800);
     expect((2 * 256 * 2 ** (level - 1)) / 360).toBeLessThan(372_800);
+  });
+
+  it('une région peut déclarer UN niveau sous le niveau dérivé, jamais au-dessus (GAL-REGIONAL-EXPLORATION-001)', () => {
+    // CTX de Mars : 11 855,1 px/° (5 m par pixel) ; NAC de la Lune : 6 064,67 px/° (5 m par pixel).
+    const ctx = 11_855.1;
+    const nac = 6_064.67;
+    expect(regionalMaxLevel(shape, ctx)).toBe(14);
+    expect(regionalMaxLevel(shape, nac)).toBe(13);
+    // Sans déclaration : le niveau dérivé, comme avant.
+    expect(regionalServedLevel(shape, ctx)).toBe(14);
+    // Avec une déclaration plus grossière : celle de la fiche.
+    expect(regionalServedLevel(shape, ctx, 13)).toBe(13);
+    expect(regionalServedLevel(shape, nac, 12)).toBe(12);
+    // Une déclaration PLUS fine que le niveau dérivé n'ajoute que des pixels : le dérivé l'emporte.
+    expect(regionalServedLevel(shape, ctx, 16)).toBe(14);
+    // La finesse conservée par les deux régions livrées passe le seuil de 95 %, ce que la garde
+    // de `surfaceTilesets.test.ts` exige de toute fiche qui déclare un niveau plus grossier.
+    const kept = (published: number, level: number) =>
+      (2 * 256 * 2 ** level) / 360 / published;
+    expect(kept(ctx, 13)).toBeGreaterThanOrEqual(REGIONAL_SHORTFALL_TOLERANCE);
+    expect(kept(nac, 12)).toBeGreaterThanOrEqual(REGIONAL_SHORTFALL_TOLERANCE);
+    // Témoin négatif : deux niveaux plus bas, la perte dépasse le seuil.
+    expect(kept(ctx, 12)).toBeLessThan(REGIONAL_SHORTFALL_TOLERANCE);
   });
 
   it('au-delà de la base, seulement dans la couverture, et c’est la région qui sert', () => {

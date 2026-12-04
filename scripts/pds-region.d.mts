@@ -3,6 +3,9 @@ export interface RegionSource {
   bytes: number;
   width: number;
   height: number;
+  /** Taille du produit ENTIER quand une fenêtre n'en garde qu'une partie. */
+  productWidth?: number;
+  productHeight?: number;
   radiusKm: number;
   pixelsPerDegree: number;
   pixelsPerDegreeLon: number;
@@ -24,7 +27,11 @@ export function parsePds3Header(buffer: Buffer): {
 };
 export function readRegionSource(
   file: string,
-  source: { productId: string; productVersion: string }
+  source: {
+    productId: string;
+    productVersion: string;
+    window?: { west: number; east: number; south: number; north: number };
+  }
 ): RegionSource;
 export function sourceCoordinates(
   src: Pick<
@@ -54,3 +61,4 @@ export function photometryStats(
   zeroFraction: number;
 };
 export const isNull: (value: number) => boolean;
+export function normalizeLongitude(lon: number): number;

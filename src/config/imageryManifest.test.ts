@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { REGIONAL_SHORTFALL_TOLERANCE } from '@/core/regionalImagery';
 import { TILESET_PRODUCTS } from '@/registry/products';
 
 /**
@@ -185,7 +186,12 @@ describe('mosaïques cuites : recette, manifeste, fiche', () => {
             m.matrix.columnsAtLevelZero *
             2 ** m.maxLevel) /
           360;
-        expect(levelPpd, id).toBeGreaterThanOrEqual(m.source.pixelsPerDegree!);
+        // Une région peut déclarer UN niveau sous le niveau dérivé (quatre fois moins de tuiles)
+        // tant qu'elle garde 95 % de la finesse publiée (`regionalServedLevel`, GAL-REGIONAL-
+        // EXPLORATION-001) : NAC niveau 12 = 96,05 %, CTX niveau 13 = 98,3 %.
+        expect(levelPpd, id).toBeGreaterThanOrEqual(
+          m.source.pixelsPerDegree! * REGIONAL_SHORTFALL_TOLERANCE
+        );
         expect(levelPpd, id).toBeLessThan(m.source.pixelsPerDegree! * 2);
         continue;
       }

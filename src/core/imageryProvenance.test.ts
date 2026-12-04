@@ -26,6 +26,7 @@ const fiches = readdirSync(TILESETS)
       JSON.parse(readFileSync(join(TILESETS, f), 'utf8')) as {
         id: string;
         body: string;
+        regional?: boolean;
         acquired: { basis?: string };
         effectiveResolution?: string;
       }
@@ -73,16 +74,57 @@ describe('ce que les fiches déclarent', () => {
     expect(tileset.effectiveResolution).toBe('varies-gap-filled');
   });
 
-  it('aucune autre fiche ne change de phrase : le champ reste absent partout ailleurs', () => {
+  /**
+   * Les produits dont l'enveloppe de candidates est QUALIFIÉE (GAL-REGIONAL-EXPLORATION-001, AC4) :
+   * chacun l'est par une dérivation écrite, pas par une habitude. Callisto et Dione : bornes des
+   * images de cible dans les index PDS de Voyager et de Galileo SSI (lot 64, Callisto retrouvé
+   * EXACTEMENT par `derive-acquisition-envelope.mjs`, GAL-SURFACE-COVERAGE-002) ; Pluton, Charon :
+   * images de cible des index PDS de New Horizons (lots 66 et 67) ; Triton : index PDS de
+   * Voyager 2 (lot 67) ; Ganymède : dérivation de GAL-SURFACE-COVERAGE-002.
+   * Encelade n'y est PAS : sa fiche déclare la phase orbitale de Cassini (2004-07-01 à
+   * 2017-09-15, règle de Mercure et de MESSENGER), une borne de mission et non une enveloppe
+   * d'images candidates, et la dire « images candidates » serait inexact. Ajouter un corps à
+   * cette liste exige sa dérivation ; l'en retirer exige de dire pourquoi.
+   */
+  const QUALIFIED_ENVELOPE_BODIES = [
+    'callisto',
+    'charon',
+    'dione',
+    'ganymede',
+    'pluto',
+    'triton',
+  ];
+
+  it('seuls les produits à enveloppe qualifiée déclarent une nature de dates', () => {
     const declaring = fiches
-      .filter((f) => f.acquired.basis !== undefined || f.effectiveResolution)
+      .filter((f) => f.acquired.basis !== undefined)
+      .map((f) => f.body)
+      .sort();
+    expect(declaring).toEqual(QUALIFIED_ENVELOPE_BODIES);
+    for (const [body, tileset] of SURFACE_TILESETS) {
+      expect(tileset.acquiredBasis, body).toBe(
+        QUALIFIED_ENVELOPE_BODIES.includes(body)
+          ? 'candidate-envelope'
+          : undefined
+      );
+    }
+  });
+
+  it('seule Ganymède déclare une résolution effective variable : aucune autre preuve écrite', () => {
+    const declaring = fiches
+      .filter((f) => f.effectiveResolution)
       .map((f) => f.body);
     expect(declaring).toEqual(['ganymede']);
-    for (const [body, tileset] of SURFACE_TILESETS) {
-      if (body === 'ganymede') continue;
-      expect(tileset.acquiredBasis, body).toBeUndefined();
-      expect(tileset.effectiveResolution, body).toBeUndefined();
-    }
+    for (const [body, tileset] of SURFACE_TILESETS)
+      if (body !== 'ganymede')
+        expect(tileset.effectiveResolution, body).toBeUndefined();
+  });
+
+  it('une fiche régionale ne déclare pas une enveloppe : son intervalle est celui de ses images', () => {
+    // Moon et Mars regionaux ont une provenance image par image (README du produit, carte des
+    // raccords du mosaïque) : l'intervalle est DÉMONTRÉ, la nature « candidate » serait fausse.
+    for (const fiche of fiches.filter((f) => f.regional))
+      expect(fiche.acquired.basis, fiche.id).toBeUndefined();
   });
 });
 
