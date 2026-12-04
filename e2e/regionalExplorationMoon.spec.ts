@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import {
   acquiredYears,
+  ascendSettled,
   creditOf,
+  expectBaseResumed,
   setupRegion,
   type RegionSpec,
 } from './regionalRegion';
@@ -81,20 +83,13 @@ test('Apollo 17: la NAC est servie sous la base, annoncée à la résolution pei
   expect(dates).toMatch(/^images from May 2012/);
   expect(dates).not.toContain('May 2012 to May 2012');
   // Remonter : la NAC cesse d'être annoncée, la base reprend.
-  const badge = page.locator('#surface-imagery');
-  // Le bandeau est masqué au-dessus de la surface streamée (son texte reste alors celui d'avant) :
-  // on ne juge que lorsqu'il est VISIBLE. La base doit reprendre, sans le crédit de la région.
-  await expect
-    .poll(
-      async () => {
-        await page.mouse.wheel(0, 1500);
-        if (!(await badge.isVisible())) return false;
-        const text = (await credit.textContent().catch(() => '')) ?? '';
-        return text.length > 0 && !text.includes(wanted);
-      },
-      { timeout: 300_000, intervals: [2000] }
-    )
-    .toBe(true);
+  expectBaseResumed(
+    await ascendSettled(page, {
+      credit,
+      wanted,
+      regionRequests: () => requests.length,
+    })
+  );
   expect((await headline()) ?? '').toContain('LRO WAC');
 });
 

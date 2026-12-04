@@ -1,8 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { expect, type Page, type Route } from '@playwright/test';
+import { expect, type Locator, type Page, type Route } from '@playwright/test';
 import { MOON_SCENE_DATE } from './moonScene';
-import { waitForInteractiveMainThread } from './mainThread';
+import {
+  waitForCalmMainThread,
+  waitForInteractiveMainThread,
+} from './mainThread';
+import { judgeAscent, type AscentStep } from './ascentJudge';
 import { HERE, prepareSurfacePage, TILE_JPEG } from './surfaceTiles';
 
 /**
@@ -127,4 +131,54 @@ export async function setupRegion(
     headline: () => page.locator('#surface-imagery .si-headline').textContent(),
     detail: () => page.locator('#surface-imagery .si-detail').textContent(),
   };
+}
+
+/**
+ * REMONTER PAR CRANS, JUGER À L'ARRÊT (GAL-MISSION-EXPLORATION-002). Un cran de molette, puis l'arrêt de la scène
+ * (aucun vol de caméra, aucun carreau en vol, des images calmes), puis la lecture du bandeau : l'état lu est celui
+ * du niveau où la caméra s'est posée, pas une image prise pendant que le moteur rattrape la caméra. S'arrête quand le
+ * bandeau est caché (la surface streamée est quittée) ou au plafond de crans (un cran triple l'altitude).
+ */
+export async function ascendSettled(
+  page: Page,
+  options: {
+    credit: Locator;
+    wanted: string;
+    regionRequests: () => number;
+    maxSteps?: number;
+  }
+): Promise<AscentStep[]> {
+  const badge = page.locator('#surface-imagery');
+  const steps: AscentStep[] = [];
+  for (let i = 0; i < (options.maxSteps ?? 14); i += 1) {
+    await page.mouse.wheel(0, 1500);
+    // Budget d'image de 3 s : en rendu logiciel une image lente et régulière n'est pas un fil bloqué.
+    await waitForCalmMainThread(page, { budgetMs: 3000, timeoutMs: 180_000 });
+    const visible = await badge.isVisible();
+    const text = visible ? ((await options.credit.textContent()) ?? '') : '';
+    const level = visible
+      ? Number(await badge.getAttribute('data-level'))
+      : null;
+    steps.push({
+      visible,
+      regional: text.includes(options.wanted),
+      hasCredit: text.length > 0,
+      level: Number.isFinite(level) ? level : null,
+      regionRequests: options.regionRequests(),
+    });
+    if (!visible) break;
+  }
+  return steps;
+}
+
+/** La base a repris, sans retour de la région et sans nouvelle requête régionale (verdict de `ascentJudge.ts`). */
+export function expectBaseResumed(steps: readonly AscentStep[]): void {
+  const verdict = judgeAscent(steps);
+  const trail = JSON.stringify(steps);
+  expect(
+    verdict.baseResumedAt,
+    `la base n'a jamais repris : ${trail}`
+  ).not.toBeNull();
+  expect(verdict.regionalAfterBase, trail).toBe(false);
+  expect(verdict.requestsAfterBase, trail).toBe(0);
 }

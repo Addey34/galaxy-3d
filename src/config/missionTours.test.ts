@@ -1,0 +1,530 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { TOUR_SCRIPTS } from './tourScripts';
+import { CELESTIAL_CONFIG } from './bodies';
+import { flattenBodies } from './catalog';
+import { craftModelFor } from './craftModels';
+import type { TourStep } from '@/core/tourEngine';
+import { MISSION_DATE_TOLERANCE_MS } from '@/core/missionEvents';
+import {
+  EPHEMERIS_SEGMENTS,
+  MISSION_INDEX,
+  clock,
+  jdTdb,
+  missionEventOf,
+  numberPattern,
+  sceneDateAt,
+  segmentDistanceKm,
+  stepSceneDate,
+} from './missionTestSupport';
+
+/**
+ * LES VISITES DE MISSION (GAL-MISSION-EXPLORATION-002) : Rosetta, Parker Solar Probe, ExoMars TGO et Juno.
+ * Chaque événement qu'une visite NOMME se résout sur un événement unique des relevés (jamais une date
+ * recopiée dans la fiche), chaque nombre de ses légendes est confronté au fichier qui le porte dans les
+ * quatre langues, la NATURE de chaque événement est vérifiée (arrivée, mise en orbite, contact : trois
+ * choses différentes), et chaque approche d'un engin dit, après elle, que la taille est une échelle de
+ * présentation et l'orientation illustrative.
+ */
+const ROOT = resolve(import.meta.dirname, '../..');
+const readJson = <T>(path: string): T =>
+  JSON.parse(readFileSync(resolve(ROOT, path), 'utf-8')) as T;
+
+const LOCALES = ['en', 'fr', 'es', 'pt-BR'] as const;
+type Locale = (typeof LOCALES)[number];
+type Caption = Extract<TourStep, { kind: 'caption' }>;
+const isCaption = (step: TourStep): step is Caption => step.kind === 'caption';
+
+const MISSION_TOURS = [
+  'rosetta-67p',
+  'parker-venus-sun',
+  'exomars-tgo-mars',
+  'juno-jupiter',
+] as const;
+
+const script = (id: string) => {
+  const found = TOUR_SCRIPTS.find((s) => s.id === id);
+  if (!found) throw new Error(`visite absente : ${id}`);
+  return found;
+};
+const allText = (id: string, locale: Locale): string =>
+  script(id)
+    .steps.filter(isCaption)
+    .map((c) => c.text[locale])
+    .join(' ');
+function expectEverywhere(id: string, pattern: RegExp | string): void {
+  for (const locale of LOCALES) {
+    const text = allText(id, locale);
+    if (typeof pattern === 'string') expect(text, locale).toContain(pattern);
+    else expect(text, locale).toMatch(pattern);
+  }
+}
+function captionAfter(
+  steps: readonly TourStep[],
+  index: number,
+  locale: Locale
+): string {
+  const next = steps.slice(index + 1).find(isCaption);
+  if (!next) throw new Error(`aucune légende après l'étape ${index}`);
+  return next.text[locale];
+}
+const bodies = flattenBodies(CELESTIAL_CONFIG);
+const radiusOf = (name: string): number => {
+  const radius = bodies.get(name)?.realData?.radiusKm;
+  if (!radius) throw new Error(`rayon absent : ${name}`);
+  return radius;
+};
+
+type Mission = Extract<TourStep, { kind: 'jumpToMissionEvent' }>;
+const missionSteps = (id: string) =>
+  script(id).steps.filter((s): s is Mission => s.kind === 'jumpToMissionEvent');
+const eventOf = (
+  id: string,
+  craft: string,
+  event: string,
+  extra: Partial<Mission> = {}
+) => {
+  const step = missionSteps(id).find(
+    (s) =>
+      s.craft === craft &&
+      s.event === event &&
+      Object.entries(extra).every(
+        ([k, v]) => (s as unknown as Record<string, unknown>)[k] === v
+      )
+  );
+  if (!step) throw new Error(`étape absente : ${id} ${craft} ${event}`);
+  return missionEventOf(step);
+};
+
+const flybyFile = readJson<{
+  events: {
+    probe: string;
+    body: string;
+    closestAt: string;
+    closestKm: number;
+    speedKmS: number;
+  }[];
+}>('src/seo/flybyEvents.json').events;
+const insertionFile = readJson<{
+  insertions: {
+    probe: string;
+    body: string;
+    at: string;
+    distanceKm: number;
+    speedKmS: number;
+  }[];
+}>('src/seo/orbitInsertions.json').insertions;
+const contactFile = readJson<{
+  contacts: {
+    probe: string;
+    body: string;
+    kind: string;
+    at: string;
+    sceneAt: string;
+    distanceKm: number;
+    speedKmS: number;
+    rotationSpeedKmS: number;
+  }[];
+}>('src/seo/surfaceContacts.json').contacts;
+const perihelionFile = readJson<{
+  sunRadiusKm: number;
+  perihelia: {
+    probe: string;
+    at: string;
+    distanceKm: number;
+    altitudeKm: number;
+    speedKmS: number;
+  }[];
+}>('src/seo/perihelia.json');
+const perijoveFile = readJson<{
+  jupiterRadiusKm: number;
+  perijoves: {
+    pj: number;
+    at: string;
+    distanceKm: number;
+    altitudeKm: number;
+    speedKmS: number;
+  }[];
+}>('src/seo/perijoves.json');
+
+const flybyAt = (probe: string, body: string, at: string) => {
+  const found = flybyFile.find(
+    (e) => e.probe === probe && e.body === body && e.closestAt === at
+  );
+  if (!found) throw new Error(`survol absent : ${probe} ${body} ${at}`);
+  return found;
+};
+const insertionOf = (probe: string, body: string) =>
+  insertionFile.find((e) => e.probe === probe && e.body === body)!;
+const parkerPerihelia = perihelionFile.perihelia
+  .filter((e) => e.probe === 'parker-solar-probe')
+  .sort((a, b) => a.at.localeCompare(b.at));
+const parkerFlybys = flybyFile
+  .filter((e) => e.probe === 'parker-solar-probe' && e.body === 'venus')
+  .sort((a, b) => a.closestAt.localeCompare(b.closestAt));
+
+/** TT - UTC en secondes à une date donnée : 32,184 s + TAI - UTC (35 s en 2014). */
+const TT_MINUS_UTC_2014 = 32.184 + 35;
+const day = 86_400_000;
+
+describe('les visites de mission nomment leurs événements, elles ne les datent pas', () => {
+  it.each(MISSION_TOURS)(
+    '%s : chaque sélecteur désigne UN événement des relevés',
+    (id) => {
+      expect(missionSteps(id).length).toBeGreaterThan(0);
+      // `missionEventOf` lève si le sélecteur est absent ou ambigu : la visite s'arrêterait.
+      for (const step of missionSteps(id))
+        expect(() => missionEventOf(step), JSON.stringify(step)).not.toThrow();
+    }
+  );
+
+  it.each(MISSION_TOURS)(
+    '%s : aucune date écrite ne double l’instant d’un événement des relevés',
+    (id) => {
+      const events = MISSION_INDEX.map((e) => new Date(e.at).getTime());
+      for (const step of script(id).steps) {
+        if (step.kind !== 'jumpToDate') continue;
+        const near = events.find(
+          (t) => Math.abs(t - step.date.getTime()) <= MISSION_DATE_TOLERANCE_MS
+        );
+        expect(near, step.date.toISOString()).toBeUndefined();
+      }
+    }
+  );
+
+  it.each(MISSION_TOURS)(
+    '%s : une caméra « depuis la sonde » n’est posée que sur un segment centré sur le corps et couvrant la date',
+    (id) => {
+      const probes = new Set(
+        readJson<{ order: string[] }>('src/registry/spacecraft/order.json')
+          .order
+      );
+      const steps = script(id).steps;
+      steps.forEach((step, index) => {
+        if (step.kind !== 'flyTo' || step.from === undefined) return;
+        if (!probes.has(step.from)) return;
+        const at = sceneDateAt(steps, index);
+        expect(at, `étape ${index}`).not.toBeNull();
+        const jd = jdTdb(at!, 0);
+        const covering = Object.entries(EPHEMERIS_SEGMENTS).filter(
+          ([name, m]) =>
+            name.startsWith(`${step.from}--${step.body}-`) &&
+            m.center === step.body &&
+            jd >= m.startJdTdb &&
+            jd <= m.startJdTdb + m.stepDays * (m.sampleCount - 1)
+        );
+        expect(covering.length, `${id} étape ${index}`).toBeGreaterThan(0);
+      });
+    }
+  );
+
+  it.each(MISSION_TOURS)(
+    '%s : après chaque approche, la légende dit échelle de présentation ET orientation illustrative, dans les quatre langues',
+    (id) => {
+      const steps = script(id).steps;
+      const words: Record<Locale, RegExp[]> = {
+        en: [/presentation scale/, /illustrative orientation/],
+        fr: [/échelle de présentation/, /orientation illustrative/],
+        es: [/escala de presentación/, /orientación ilustrativa/],
+        'pt-BR': [/escala de apresentação/, /orientação ilustrativa/],
+      };
+      let approaches = 0;
+      steps.forEach((step, index) => {
+        if (step.kind !== 'approachCraft') return;
+        approaches++;
+        // Le modèle existe au registre : aucune forme n'est inventée.
+        expect(craftModelFor(step.craft), step.craft).not.toBeNull();
+        // La légende qui SUIT l'approche vient avant toute autre étape qui bouge la scène.
+        const next = steps[index + 1];
+        expect(next?.kind, `${id} étape ${index + 1}`).toBe('caption');
+        for (const locale of LOCALES)
+          for (const word of words[locale])
+            expect(captionAfter(steps, index, locale), locale).toMatch(word);
+        // L'engin approché est celui dont un événement vient d'être montré.
+        const lastEvent = steps
+          .slice(0, index)
+          .reverse()
+          .find((s): s is Mission => s.kind === 'jumpToMissionEvent');
+        expect(lastEvent?.craft, `${id} étape ${index}`).toBe(step.craft);
+      });
+      expect(approaches).toBeGreaterThan(0);
+    }
+  );
+
+  it.each(MISSION_TOURS)(
+    '%s : aucun tiret cadratin dans le texte publié',
+    (id) => {
+      for (const locale of LOCALES)
+        expect(allText(id, locale), locale).not.toMatch(/[—–]/);
+    }
+  );
+});
+
+describe('Rosetta : l’arrivée, la mise en orbite et le contact sont trois événements différents', () => {
+  const id = 'rosetta-67p';
+  const lutetia = eventOf(id, 'rosetta', 'flyby', { body: 'lutetia' });
+  const insertion = eventOf(id, 'rosetta', 'orbit-insertion');
+  const contact = eventOf(id, 'rosetta', 'surface-contact');
+  const dates = script(id).steps.flatMap((s) =>
+    s.kind === 'jumpToDate' ? [s.date] : []
+  );
+  const [arrival, release] = dates as [Date, Date];
+
+  it('Lutetia : instant, distance au centre, vitesse, diamètre du catalogue', () => {
+    const e = flybyAt('rosetta', 'lutetia', lutetia.at);
+    expectEverywhere(id, clock(e.closestAt));
+    expectEverywhere(id, numberPattern(e.closestKm, 0));
+    expectEverywhere(id, numberPattern(e.speedKmS, 0));
+    expectEverywhere(id, numberPattern(radiusOf('lutetia') * 2, 0));
+  });
+
+  it('« la Terre et Mars en chemin » : le relevé les porte, et la comète est à plus de quatre ans', () => {
+    expect(
+      flybyFile.filter((e) => e.probe === 'rosetta' && e.body === 'earth')
+        .length
+    ).toBeGreaterThan(0);
+    expect(
+      flybyFile.filter((e) => e.probe === 'rosetta' && e.body === 'mars').length
+    ).toBeGreaterThan(0);
+    expect(arrival.getTime() - new Date(lutetia.at).getTime()).toBeGreaterThan(
+      4 * 365 * day
+    );
+  });
+
+  it('l’arrivée est une arrivée par rendez-vous, pas une mise en orbite : le 6 août 2014, plus d’un mois avant l’instant calculé', () => {
+    expect(arrival.toISOString().slice(0, 10)).toBe('2014-08-06');
+    expect(
+      new Date(insertion.at).getTime() - arrival.getTime()
+    ).toBeGreaterThan(30 * day);
+    const words: Record<Locale, RegExp> = {
+      en: /not an orbit insertion/,
+      fr: /pas une mise en orbite/,
+      es: /no una inserción en órbita/,
+      'pt-BR': /não uma inserção em órbita/,
+    };
+    const steps = script(id).steps;
+    const index = steps.findIndex(
+      (s) => s.kind === 'jumpToDate' && s.date.getTime() === arrival.getTime()
+    );
+    for (const locale of LOCALES)
+      expect(captionAfter(steps, index, locale), locale).toMatch(words[locale]);
+  });
+
+  it('la distance au centre le jour de l’arrivée et au largage est celle du binaire servi', () => {
+    const arrivalKm = segmentDistanceKm(
+      'rosetta--churyumov-gerasimenko-2015-02-14',
+      arrival,
+      TT_MINUS_UTC_2014
+    );
+    expect(Math.round(arrivalKm)).toBe(102);
+    expectEverywhere(id, numberPattern(Math.round(arrivalKm), 0));
+    // ESA dit « about 100 km from its surface » : le rayon moyen du catalogue y ajoute à peine 2 km.
+    expect(arrivalKm - radiusOf('churyumov-gerasimenko')).toBeGreaterThan(95);
+    expect(arrivalKm - radiusOf('churyumov-gerasimenko')).toBeLessThan(105);
+    expectEverywhere(
+      id,
+      numberPattern(radiusOf('churyumov-gerasimenko') * 2, 1)
+    );
+    const releaseKm = segmentDistanceKm(
+      'rosetta--churyumov-gerasimenko-2015-02-14-2014-11-11-22h13',
+      release,
+      TT_MINUS_UTC_2014
+    );
+    expect(releaseKm).toBeCloseTo(22.6, 1);
+    expectEverywhere(id, numberPattern(Math.round(releaseKm * 10) / 10, 1));
+  });
+
+  it('la mise en orbite : instant, distance, vitesse en cm/s (relevé)', () => {
+    const e = insertionOf('rosetta', 'churyumov-gerasimenko');
+    expect(insertion.at).toBe(e.at);
+    expectEverywhere(id, clock(e.at));
+    expectEverywhere(id, numberPattern(e.distanceKm, 1));
+    expectEverywhere(id, numberPattern(e.speedKmS * 1e5, 1));
+  });
+
+  it('le largage de Philae : heure de l’ESA, impulsion de la trajectoire à moins d’une minute, heures et délai dits', () => {
+    expect(release.toISOString()).toBe('2014-11-12T08:35:00.000Z');
+    const segment =
+      EPHEMERIS_SEGMENTS[
+        'rosetta--churyumov-gerasimenko-2015-02-14-2014-11-11-22h13'
+      ]!;
+    const jd = jdTdb(release, TT_MINUS_UTC_2014);
+    const nearest = Math.min(
+      ...segment.impulses!.map((impulse) => Math.abs(impulse - jd) * 86_400)
+    );
+    expect(nearest).toBeLessThan(60);
+    for (const text of ['08:35', '09:03', '16:03']) expectEverywhere(id, text);
+    expectEverywhere(id, numberPattern(28, 0));
+    expectEverywhere(id, numberPattern(22.5, 1));
+  });
+
+  it('le contact est celui de l’orbiteur au repos, pas de Philae, et la légende le dit', () => {
+    const e = contactFile.find(
+      (c) => c.probe === 'rosetta' && c.body === 'churyumov-gerasimenko'
+    )!;
+    expect(e.kind).toBe('rest');
+    expect(contact.at).toBe(e.sceneAt);
+    expectEverywhere(id, clock(e.at));
+    expectEverywhere(id, numberPattern(e.distanceKm, 3));
+    expectEverywhere(id, numberPattern(e.speedKmS * 1e5, 1));
+    expectEverywhere(id, numberPattern(e.rotationSpeedKmS * 1e5, 1));
+    // Au repos SOUS la vitesse de la surface entraînée par la rotation : c'est le critère du relevé.
+    expect(e.speedKmS).toBeLessThan(e.rotationSpeedKmS);
+    // La distance au centre dépasse le rayon du catalogue : « le noyau n'est pas une sphère ».
+    expect(e.distanceKm).toBeGreaterThan(radiusOf('churyumov-gerasimenko'));
+    const words: Record<Locale, RegExp> = {
+      en: /the orbiter, at rest on the nucleus, not Philae/,
+      fr: /l’orbiteur, au repos sur le noyau, pas Philae/,
+      es: /el orbitador, en reposo sobre el núcleo, no Philae/,
+      'pt-BR': /o orbitador, em repouso sobre o núcleo, não a Philae/,
+    };
+    for (const locale of LOCALES)
+      expect(allText(id, locale), locale).toMatch(words[locale]);
+  });
+
+  it('Philae n’est jamais une cible : ni modèle, ni trajectoire ; le modèle de Rosetta n’en porte qu’une pièce nommée', () => {
+    expect(craftModelFor('philae')).toBeNull();
+    expect(Object.keys(EPHEMERIS_SEGMENTS).join(' ')).not.toMatch(/philae/i);
+    const models = readJson<{
+      models: { targets: string[]; parts?: { label: { en: string } }[] }[];
+    }>('src/registry/craft/models.json').models;
+    const rosetta = models.find((m) => m.targets.includes('rosetta'))!;
+    expect(rosetta.parts?.map((p) => p.label.en)).toContain('Lander (Philae)');
+    for (const step of script(id).steps) {
+      if (step.kind === 'flyTo') expect(step.body).not.toBe('philae');
+      if (step.kind === 'approachCraft' || step.kind === 'inspectCraft')
+        expect(step.craft).toBe('rosetta');
+    }
+  });
+});
+
+describe('Parker Solar Probe : chaque survol de Vénus abaisse le périhélie suivant', () => {
+  const id = 'parker-venus-sun';
+  const first = eventOf(id, 'parker-solar-probe', 'flyby', { occurrence: 1 });
+  const last = eventOf(id, 'parker-solar-probe', 'flyby', {
+    occurrence: parkerFlybys.length,
+  });
+  const p1 = eventOf(id, 'parker-solar-probe', 'perihelion', {
+    occurrence: 1,
+  });
+  const p22 = eventOf(id, 'parker-solar-probe', 'perihelion', {
+    occurrence: 22,
+  });
+  const peri = (at: string) => parkerPerihelia.find((e) => e.at === at)!;
+  const degrees = (distanceKm: number) =>
+    (2 * Math.asin(perihelionFile.sunRadiusKm / distanceKm) * 180) / Math.PI;
+
+  it('les survols nommés sont le premier et le dernier des survols de Vénus, et le compte dit est celui du relevé', () => {
+    expect(first.at).toBe(parkerFlybys[0]!.closestAt);
+    expect(last.at).toBe(parkerFlybys.at(-1)!.closestAt);
+    expectEverywhere(id, new RegExp(`(?<!\\d)${parkerFlybys.length}(?!\\d)`));
+    for (const e of [parkerFlybys[0]!, parkerFlybys.at(-1)!]) {
+      expectEverywhere(id, clock(e.closestAt));
+      expectEverywhere(id, numberPattern(e.closestKm, 0));
+      expectEverywhere(id, numberPattern(e.speedKmS, 2));
+      expectEverywhere(
+        id,
+        numberPattern(Math.round(e.closestKm - radiusOf('venus')), 0)
+      );
+    }
+  });
+
+  it('le périhélie qui suit chaque survol est plus proche du Soleil que celui qui suivait le précédent', () => {
+    const afterEach = parkerFlybys.map((f) =>
+      parkerPerihelia.find((p) => p.at > f.closestAt)!
+    );
+    for (let i = 1; i < afterEach.length; i++)
+      expect(afterEach[i]!.distanceKm, `survol ${i + 1}`).toBeLessThan(
+        afterEach[i - 1]!.distanceKm
+      );
+    // Le premier et le 22e périhélie sont bien « après le premier survol » et « après le dernier survol ».
+    expect(afterEach[0]!.at).toBe(p1.at);
+    expect(afterEach.at(-1)!.at).toBe(p22.at);
+  });
+
+  it('les deux périhélies : instant, distance, altitude, vitesse, rapport et angles du Soleil', () => {
+    const a = peri(p1.at);
+    const b = peri(p22.at);
+    for (const e of [a, b]) {
+      expectEverywhere(id, clock(e.at));
+      expectEverywhere(id, numberPattern(e.distanceKm, 0));
+      expectEverywhere(id, numberPattern(e.altitudeKm, 0));
+    }
+    expectEverywhere(id, numberPattern(a.speedKmS, 1));
+    expectEverywhere(id, numberPattern(b.speedKmS, 2));
+    expectEverywhere(id, numberPattern(perihelionFile.sunRadiusKm, 0));
+    expectEverywhere(id, numberPattern(a.distanceKm / b.distanceKm, 1));
+    expectEverywhere(id, numberPattern(degrees(a.distanceKm), 1));
+    expectEverywhere(id, numberPattern(degrees(b.distanceKm), 1));
+    expectEverywhere(id, numberPattern(degrees(149_597_870.7), 2));
+    // Le 22e se dit « 22 » dans les quatre langues.
+    expectEverywhere(id, /(?<!\d)22(?!\d)/);
+    expect(parkerPerihelia.indexOf(b)).toBe(21);
+    // Ces deux périhélies sont ANTÉRIEURS à la date de lecture : ce ne sont pas des prédictions.
+    const bounds = readJson<{
+      bounds: { probe: string; retrieved: string }[];
+    }>('src/seo/perihelia.json').bounds.find(
+      (x) => x.probe === 'parker-solar-probe'
+    )!;
+    expect(b.at.slice(0, 10) <= bounds.retrieved).toBe(true);
+  });
+});
+
+describe('ExoMars TGO : l’instant calculé tombe dans la combustion de l’ESA', () => {
+  const id = 'exomars-tgo-mars';
+  const event = eventOf(id, 'exomars-tgo', 'orbit-insertion', { body: 'mars' });
+
+  it('instant, distance au centre et vitesse du relevé', () => {
+    const e = insertionOf('exomars-tgo', 'mars');
+    expect(event.at).toBe(e.at);
+    expectEverywhere(id, clock(e.at));
+    expectEverywhere(id, numberPattern(e.distanceKm, 0));
+    expectEverywhere(id, numberPattern(e.speedKmS, 2));
+  });
+
+  it('la fenêtre de 13:05 à 15:24 GMT, 139 minutes, contient l’instant, avant sa fin', () => {
+    const start = Date.parse('2016-10-19T13:05:00Z');
+    const end = Date.parse('2016-10-19T15:24:00Z');
+    expect((end - start) / 60_000).toBe(139);
+    const at = Date.parse(event.at);
+    expect(at).toBeGreaterThan(start);
+    expect(at).toBeLessThan(end);
+    for (const text of ['13:05', '15:24', '139']) expectEverywhere(id, text);
+  });
+
+  it('Schiaparelli : jamais montré, ni modèle ni trajectoire, et le texte le dit', () => {
+    expect(craftModelFor('schiaparelli')).toBeNull();
+    expect(Object.keys(EPHEMERIS_SEGMENTS).join(' ')).not.toMatch(
+      /schiaparelli/i
+    );
+    // Trois jours avant la capture, le 16 octobre : la date écrite dans la légende est celle de l'ESA.
+    expect(
+      (Date.parse(event.at) - Date.parse('2016-10-16T14:42:00Z')) / day
+    ).toBeGreaterThan(2.5);
+    expect(
+      (Date.parse(event.at) - Date.parse('2016-10-16T14:42:00Z')) / day
+    ).toBeLessThan(3.5);
+    expectEverywhere(id, '14:42');
+  });
+});
+
+describe('Juno : le périjove 73 est le plus proche du centre de toute la liste', () => {
+  const id = 'juno-jupiter';
+  it('PJ73 est le minimum de la distance au centre, et la légende reprend ses valeurs', () => {
+    const smallest = [...perijoveFile.perijoves].sort(
+      (a, b) => a.distanceKm - b.distanceKm
+    )[0]!;
+    const step = missionSteps(id).find((s) => s.pj === 73)!;
+    expect(smallest.pj).toBe(73);
+    expect(step).toBeDefined();
+    expect(missionEventOf(step).at).toBe(smallest.at);
+    expectEverywhere(id, clock(smallest.at));
+    expectEverywhere(id, numberPattern(smallest.distanceKm, 1));
+    expectEverywhere(id, numberPattern(-smallest.altitudeKm, 1));
+    expectEverywhere(id, numberPattern(smallest.speedKmS, 1));
+    // Sous le rayon équatorial : la légende dit « à l'intérieur » et rappelle l'aplatissement.
+    expect(smallest.altitudeKm).toBeLessThan(0);
+    expect(radiusOf('jupiter')).toBe(perijoveFile.jupiterRadiusKm);
+  });
+});

@@ -1,0 +1,124 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "parker-venus-sun",
+  "title": {
+    "en": "Parker Solar Probe: Venus to get closer to the Sun",
+    "fr": "Parker Solar Probe, Vénus pour s’approcher du Soleil",
+    "es": "Parker Solar Probe, Venus para acercarse al Sol",
+    "pt-BR": "Parker Solar Probe, Vênus para chegar mais perto do Sol"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "parker-solar-probe",
+      "event": "flyby",
+      "body": "venus",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "parker-solar-probe",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 October 2018, 08:44:28 UTC. First of the 7 Venus flybys found on the Horizons trajectory of Parker Solar Probe: 8,481 km from the centre of Venus, 2,429 km above its radius, at 24.55 km/s relative to the planet. A gravity assist takes energy from the orbit around the Sun, so each flyby lets the next perihelia come closer: the list of perihelia shows it below. The camera looks at Venus from the direction of the probe.",
+        "fr": "3 octobre 2018, 08:44:28 UTC. Premier des 7 survols de Vénus relevés sur la trajectoire d’Horizons de Parker Solar Probe : 8 481 km du centre de Vénus, 2 429 km au-dessus de son rayon, à 24,55 km/s par rapport à la planète. Une assistance gravitationnelle prend de l’énergie à l’orbite autour du Soleil : chaque survol permet aux périhélies suivants de se rapprocher, la liste des périhélies le montre plus bas. La caméra regarde Vénus depuis la direction de la sonde.",
+        "es": "3 de octubre de 2018, 08:44:28 UTC. Primero de los 7 sobrevuelos de Venus que se encuentran en la trayectoria de Horizons de Parker Solar Probe: 8 481 km del centro de Venus, 2 429 km sobre su radio, a 24,55 km/s respecto al planeta. Una asistencia gravitatoria quita energía a la órbita alrededor del Sol, así que cada sobrevuelo permite que los perihelios siguientes se acerquen: la lista de perihelios lo muestra más abajo. La cámara mira Venus desde la dirección de la sonda.",
+        "pt-BR": "3 de outubro de 2018, 08:44:28 UTC. Primeiro dos 7 sobrevoos de Vênus encontrados na trajetória do Horizons da Parker Solar Probe: 8 481 km do centro de Vênus, 2 429 km acima do raio, a 24,55 km/s em relação ao planeta. Uma assistência gravitacional tira energia da órbita em torno do Sol, então cada sobrevoo permite que os periélios seguintes se aproximem: a lista de periélios mostra isso mais adiante. A câmera olha Vênus a partir da direção da sonda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "parker-solar-probe",
+      "event": "perihelion",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 November 2018, 03:27:51 UTC: the first perihelion of the list derived from Horizons. Parker Solar Probe is 24,818,594 km from the centre of the Sun, 24,122,894 km above its radius of 695,700 km, at 95.3 km/s. From there the Sun spans 3.2° in the sky, against 0.53° seen from Earth.",
+        "fr": "6 novembre 2018, 03:27:51 UTC : le premier périhélie de la liste dérivée d’Horizons. Parker Solar Probe est à 24 818 594 km du centre du Soleil, 24 122 894 km au-dessus de son rayon de 695 700 km, à 95,3 km/s. De là, le Soleil s’étend sur 3,2° dans le ciel, contre 0,53° vu de la Terre.",
+        "es": "6 de noviembre de 2018, 03:27:51 UTC: el primer perihelio de la lista derivada de Horizons. Parker Solar Probe está a 24 818 594 km del centro del Sol, 24 122 894 km sobre su radio de 695 700 km, a 95,3 km/s. Desde allí el Sol abarca 3,2° en el cielo, frente a 0,53° visto desde la Tierra.",
+        "pt-BR": "6 de novembro de 2018, 03:27:51 UTC: o primeiro periélio da lista derivada do Horizons. A Parker Solar Probe está a 24 818 594 km do centro do Sol, 24 122 894 km acima do raio de 695 700 km, a 95,3 km/s. De lá o Sol abrange 3,2° no céu, contra 0,53° visto da Terra."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "parker-solar-probe",
+      "event": "flyby",
+      "body": "venus",
+      "occurrence": 7
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "parker-solar-probe",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 November 2024, 18:43:40 UTC. The last of the 7 Venus flybys of the list: 6,428 km from the centre of Venus, 376 km above its radius, at 25.07 km/s relative to the planet. Between the first and this one the perihelion distance fell step by step, flyby after flyby.",
+        "fr": "6 novembre 2024, 18:43:40 UTC. Le dernier des 7 survols de Vénus de la liste : 6 428 km du centre de Vénus, 376 km au-dessus de son rayon, à 25,07 km/s par rapport à la planète. Entre le premier et celui-ci, la distance au périhélie a diminué palier après palier, survol après survol.",
+        "es": "6 de noviembre de 2024, 18:43:40 UTC. El último de los 7 sobrevuelos de Venus de la lista: 6 428 km del centro de Venus, 376 km sobre su radio, a 25,07 km/s respecto al planeta. Entre el primero y este, la distancia del perihelio bajó escalón tras escalón, sobrevuelo tras sobrevuelo.",
+        "pt-BR": "6 de novembro de 2024, 18:43:40 UTC. O último dos 7 sobrevoos de Vênus da lista: 6 428 km do centro de Vênus, 376 km acima do raio, a 25,07 km/s em relação ao planeta. Entre o primeiro e este, a distância do periélio diminuiu degrau após degrau, sobrevoo após sobrevoo."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "parker-solar-probe",
+      "event": "perihelion",
+      "occurrence": 22
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 December 2024, 11:40:57 UTC: the 22nd perihelion of the list. Parker Solar Probe is 6,862,560 km from the centre of the Sun, 6,166,860 km above its radius, at 190.77 km/s: 3.6 times closer than at the first perihelion. The Sun now spans 11.6° in the probe’s sky.",
+        "fr": "24 décembre 2024, 11:40:57 UTC : le 22e périhélie de la liste. Parker Solar Probe est à 6 862 560 km du centre du Soleil, 6 166 860 km au-dessus de son rayon, à 190,77 km/s : 3,6 fois plus près qu’au premier périhélie. Le Soleil s’étend maintenant sur 11,6° dans le ciel de la sonde.",
+        "es": "24 de diciembre de 2024, 11:40:57 UTC: el perihelio 22 de la lista. Parker Solar Probe está a 6 862 560 km del centro del Sol, 6 166 860 km sobre su radio, a 190,77 km/s: 3,6 veces más cerca que en el primer perihelio. El Sol abarca ahora 11,6° en el cielo de la sonda.",
+        "pt-BR": "24 de dezembro de 2024, 11:40:57 UTC: o periélio 22 da lista. A Parker Solar Probe está a 6 862 560 km do centro do Sol, 6 166 860 km acima do raio, a 190,77 km/s: 3,6 vezes mais perto do que no primeiro periélio. O Sol abrange agora 11,6° no céu da sonda."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "parker-solar-probe"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and from the flyby and perihelion lists derived from it; the angles are computed from the distance and the radius of the Sun in the catalogue. The 3D model is at a presentation scale. The scene never showed the probe’s own measurements.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes de survols et de périhélies qui en sont dérivées ; les angles sont calculés depuis la distance et le rayon du Soleil du catalogue. Le modèle 3D est à une échelle de présentation. La scène n’a jamais montré les mesures de la sonde elle-même.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas de sobrevuelos y de perihelios derivadas de ella; los ángulos se calculan a partir de la distancia y del radio del Sol del catálogo. El modelo 3D está a una escala de presentación. La escena nunca mostró las mediciones de la propia sonda.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas de sobrevoos e de periélios derivadas dela; os ângulos são calculados a partir da distância e do raio do Sol do catálogo. O modelo 3D está em uma escala de apresentação. A cena nunca mostrou as medições da própria sonda."
+      }
+    }
+  ]
+}

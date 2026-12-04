@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import {
   acquiredYears,
+  ascendSettled,
   creditOf,
+  expectBaseResumed,
   setupRegion,
   type RegionSpec,
 } from './regionalRegion';
@@ -64,20 +66,16 @@ test('Gale: la CTX est servie sous la base, annoncée avec son intervalle, puis 
   const [from, to] = acquiredYears(fiche);
   expect(dates).toContain(from);
   expect(dates).toContain(to);
-  const badge = page.locator('#surface-imagery');
-  // Le bandeau est masqué au-dessus de la surface streamée (son texte reste alors celui d'avant) :
-  // on ne juge que lorsqu'il est VISIBLE. La base doit reprendre, sans le crédit de la région.
-  await expect
-    .poll(
-      async () => {
-        await page.mouse.wheel(0, 1500);
-        if (!(await badge.isVisible())) return false;
-        const text = (await credit.textContent().catch(() => '')) ?? '';
-        return text.length > 0 && !text.includes(wanted);
-      },
-      { timeout: 300_000, intervals: [2000] }
-    )
-    .toBe(true);
+  // Remonter par crans, jugé À L'ARRÊT de la scène (`ascendSettled`) : la base a repris sans le crédit de la région,
+  // la région n'est plus annoncée ensuite et le moteur ne lui demande plus rien. Le sondage d'avant jugeait une image
+  // prise pendant que le moteur rattrapait la caméra, et pouvait ne jamais voir l'état de la base (run 47427079117).
+  expectBaseResumed(
+    await ascendSettled(page, {
+      credit,
+      wanted,
+      regionRequests: () => requests.length,
+    })
+  );
   expect((await headline()) ?? '').not.toContain('Murray Lab');
 });
 

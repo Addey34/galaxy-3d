@@ -505,6 +505,8 @@ export const REGIONAL_TILESETS: ReadonlyMap<string, readonly RegionalEntry[]> =
         source: {
           coverage,
           publishedPixelsPerDegree: fiche.publishedPixelsPerDegree,
+          // Le premier niveau ÉCRIT : dessous, la tuile montre la base, aucune requête ne part.
+          firstLevel: fiche.service.minLevel,
         },
       });
       byBody.set(fiche.body, entries);

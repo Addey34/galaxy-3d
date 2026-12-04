@@ -1,0 +1,145 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "rosetta-67p",
+  "title": {
+    "en": "Rosetta: from Lutetia to the comet",
+    "fr": "Rosetta, de Lutetia à la comète",
+    "es": "Rosetta, de Lutetia al cometa",
+    "pt-BR": "Rosetta, de Lutetia ao cometa"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "rosetta",
+      "event": "flyby",
+      "body": "lutetia"
+    },
+    {
+      "kind": "flyTo",
+      "body": "lutetia"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 July 2010, 15:44:54 UTC. On the Horizons trajectory Rosetta passes Lutetia at its closest: 3,174 km from the asteroid’s centre, at 15 km/s. Lutetia is about 98 km across in the catalogue. On its way Rosetta had also passed Earth and Mars, which the flyby list of the application holds; the comet is still more than four years ahead.",
+        "fr": "10 juillet 2010, 15:44:54 UTC. Sur la trajectoire d’Horizons, Rosetta passe au plus près de Lutetia : 3 174 km du centre de l’astéroïde, à 15 km/s. Lutetia mesure environ 98 km de large au catalogue. En chemin, Rosetta avait aussi frôlé la Terre et Mars, que la liste des survols de l’application porte ; la comète est encore à plus de quatre ans.",
+        "es": "10 de julio de 2010, 15:44:54 UTC. En la trayectoria de Horizons, Rosetta pasa lo más cerca de Lutetia: 3 174 km del centro del asteroide, a 15 km/s. Lutetia mide unos 98 km de ancho en el catálogo. En el camino, Rosetta también había rozado la Tierra y Marte, que la lista de sobrevuelos de la aplicación recoge; el cometa está todavía a más de cuatro años.",
+        "pt-BR": "10 de julho de 2010, 15:44:54 UTC. Na trajetória do Horizons, a Rosetta passa o mais perto de Lutetia: 3 174 km do centro do asteroide, a 15 km/s. Lutetia mede cerca de 98 km de largura no catálogo. No caminho, a Rosetta também havia passado perto da Terra e de Marte, que a lista de sobrevoos do aplicativo guarda; o cometa ainda está a mais de quatro anos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2014-08-06T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "churyumov-gerasimenko",
+      "from": "rosetta",
+      "distanceRadii": 50
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 August 2014. ESA announced that day that Rosetta had become the first spacecraft to rendezvous with a comet, about 100 km from its surface. This is an arrival by rendezvous manoeuvres, not an orbit insertion: on the Horizons trajectory Rosetta is 102 km from the centre of 67P, a nucleus about 3.4 km across in the catalogue. ESA gives the day and not the hour, so Galaxy sets the scene at 12:00 UTC. The camera looks at the comet from the direction of the probe.",
+        "fr": "6 août 2014. L’ESA annonce ce jour-là que Rosetta est devenue le premier engin à rejoindre une comète, à environ 100 km de sa surface. C’est une arrivée par manœuvres de rendez-vous, pas une mise en orbite : sur la trajectoire d’Horizons, Rosetta est à 102 km du centre de 67P, un noyau d’environ 3,4 km de large au catalogue. L’ESA donne le jour et pas l’heure : Galaxy place donc la scène à 12:00 UTC. La caméra regarde la comète depuis la direction de la sonde.",
+        "es": "6 de agosto de 2014. La ESA anunció ese día que Rosetta se había convertido en la primera nave en encontrarse con un cometa, a unos 100 km de su superficie. Es una llegada por maniobras de encuentro, no una inserción en órbita: en la trayectoria de Horizons, Rosetta está a 102 km del centro de 67P, un núcleo de unos 3,4 km de ancho en el catálogo. La ESA da el día y no la hora, así que Galaxy sitúa la escena a las 12:00 UTC. La cámara mira el cometa desde la dirección de la sonda.",
+        "pt-BR": "6 de agosto de 2014. A ESA anunciou nesse dia que a Rosetta se tornara a primeira nave a encontrar um cometa, a cerca de 100 km da superfície. É uma chegada por manobras de encontro, não uma inserção em órbita: na trajetória do Horizons, a Rosetta está a 102 km do centro de 67P, um núcleo de cerca de 3,4 km de largura no catálogo. A ESA dá o dia e não a hora, então o Galaxy coloca a cena às 12:00 UTC. A câmera olha o cometa a partir da direção da sonda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "rosetta",
+      "event": "orbit-insertion",
+      "body": "churyumov-gerasimenko"
+    },
+    {
+      "kind": "flyTo",
+      "body": "churyumov-gerasimenko",
+      "from": "rosetta",
+      "distanceRadii": 15
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 September 2014, 09:01:28 UTC. This is the orbit insertion, a different event from the arrival and more than a month after it: on the Horizons trajectory it is the second from which Rosetta no longer has enough energy to leave the comet, 29.3 km from its centre, at 15.6 cm/s. Galaxy computes the instant from the trajectory.",
+        "fr": "10 septembre 2014, 09:01:28 UTC. C’est la mise en orbite, un événement différent de l’arrivée et postérieur de plus d’un mois : sur la trajectoire d’Horizons, c’est la seconde à partir de laquelle Rosetta n’a plus assez d’énergie pour quitter la comète, à 29,3 km de son centre, à 15,6 cm/s. Galaxy calcule l’instant sur la trajectoire.",
+        "es": "10 de septiembre de 2014, 09:01:28 UTC. Es la inserción en órbita, un evento distinto de la llegada y posterior en más de un mes: en la trayectoria de Horizons, es el segundo a partir del cual Rosetta ya no tiene energía suficiente para dejar el cometa, a 29,3 km de su centro, a 15,6 cm/s. Galaxy calcula el instante sobre la trayectoria.",
+        "pt-BR": "10 de setembro de 2014, 09:01:28 UTC. É a inserção em órbita, um evento diferente da chegada e posterior em mais de um mês: na trajetória do Horizons, é o segundo a partir do qual a Rosetta já não tem energia suficiente para deixar o cometa, a 29,3 km do seu centro, a 15,6 cm/s. O Galaxy calcula o instante sobre a trajetória."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "rosetta"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory. The model includes a part labelled lander (Philae), attached to the orbiter: Philae has no trajectory and no model of its own in Galaxy, so it is never shown as a separate object.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire. Le modèle comporte une pièce étiquetée atterrisseur (Philae), attachée à l’orbiteur : Philae n’a ni trajectoire ni modèle propre dans Galaxy, elle n’est donc jamais montrée comme un objet séparé.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria. El modelo incluye una pieza etiquetada módulo de aterrizaje (Philae), unida al orbitador: Philae no tiene trayectoria ni modelo propio en Galaxy, así que nunca se muestra como objeto separado.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória. O modelo inclui uma peça rotulada módulo de pouso (Philae), presa ao orbitador: a Philae não tem trajetória nem modelo próprio no Galaxy, então nunca é mostrada como objeto separado."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2014-11-12T08:35:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "churyumov-gerasimenko",
+      "from": "rosetta",
+      "distanceRadii": 13
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 November 2014, 08:35 UTC: the time ESA gave for the release of the lander Philae. The Horizons trajectory of Rosetta has an impulse within a minute of this instant and puts Rosetta 22.6 km from the centre of the comet (ESA: about 22.5 km). ESA confirmed the release on Earth at 09:03 GMT, and the 28 minutes between the two are close to the signal travel time (ESA: 28 min 20 s). The touchdown was confirmed on Earth at 16:03 GMT, after a seven-hour descent. Galaxy shows only Rosetta: Philae has no trajectory in the data, so what it did after the release is told here, not shown.",
+        "fr": "12 novembre 2014, 08:35 UTC : l’heure que l’ESA donne pour le largage de l’atterrisseur Philae. La trajectoire d’Horizons de Rosetta porte une impulsion à moins d’une minute de cet instant et place Rosetta à 22,6 km du centre de la comète (ESA : environ 22,5 km). L’ESA a confirmé le largage sur Terre à 09:03 GMT, et les 28 minutes entre les deux sont proches du temps de trajet du signal (ESA : 28 min 20 s). L’atterrissage a été confirmé sur Terre à 16:03 GMT, après une descente de sept heures. Galaxy ne montre que Rosetta : Philae n’a pas de trajectoire dans les données, ce qu’elle a fait après le largage est donc raconté ici, pas montré.",
+        "es": "12 de noviembre de 2014, 08:35 UTC: la hora que la ESA da para la liberación del módulo Philae. La trayectoria de Horizons de Rosetta tiene un impulso a menos de un minuto de este instante y sitúa a Rosetta a 22,6 km del centro del cometa (ESA: unos 22,5 km). La ESA confirmó la liberación en la Tierra a las 09:03 GMT, y los 28 minutos entre ambas se acercan al tiempo de viaje de la señal (ESA: 28 min 20 s). El aterrizaje se confirmó en la Tierra a las 16:03 GMT, tras un descenso de siete horas. Galaxy muestra solo a Rosetta: Philae no tiene trayectoria en los datos, así que lo que hizo después de la liberación se cuenta aquí, no se muestra.",
+        "pt-BR": "12 de novembro de 2014, 08:35 UTC: a hora que a ESA dá para a liberação do módulo Philae. A trajetória do Horizons da Rosetta tem um impulso a menos de um minuto desse instante e coloca a Rosetta a 22,6 km do centro do cometa (ESA: cerca de 22,5 km). A ESA confirmou a liberação na Terra às 09:03 GMT, e os 28 minutos entre as duas ficam perto do tempo de viagem do sinal (ESA: 28 min 20 s). O pouso foi confirmado na Terra às 16:03 GMT, após uma descida de sete horas. O Galaxy mostra só a Rosetta: a Philae não tem trajetória nos dados, então o que ela fez depois da liberação é contado aqui, não mostrado."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "rosetta",
+      "event": "surface-contact",
+      "body": "churyumov-gerasimenko"
+    },
+    {
+      "kind": "flyTo",
+      "body": "churyumov-gerasimenko",
+      "from": "rosetta",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "30 September 2016, 10:39:34 UTC: the end of the mission. On the Horizons trajectory the distance from Rosetta to the comet’s centre stops changing at 2.025 km: this is Rosetta itself, the orbiter, at rest on the nucleus, not Philae. Its speed, 25.0 cm/s, is below that of a point of the surface carried by the comet’s rotation at this distance (27.7 cm/s), the test used to detect a contact. The distance is above the catalogue radius because the nucleus is not a sphere.",
+        "fr": "30 septembre 2016, 10:39:34 UTC : la fin de la mission. Sur la trajectoire d’Horizons, la distance de Rosetta au centre de la comète cesse de varier à 2,025 km : c’est Rosetta elle-même, l’orbiteur, au repos sur le noyau, pas Philae. Sa vitesse, 25,0 cm/s, est inférieure à celle d’un point de la surface emporté par la rotation de la comète à cette distance (27,7 cm/s), le test qui sert à détecter un contact. La distance dépasse le rayon du catalogue parce que le noyau n’est pas une sphère.",
+        "es": "30 de septiembre de 2016, 10:39:34 UTC: el final de la misión. En la trayectoria de Horizons, la distancia de Rosetta al centro del cometa deja de variar en 2,025 km: es la propia Rosetta, el orbitador, en reposo sobre el núcleo, no Philae. Su velocidad, 25,0 cm/s, es inferior a la de un punto de la superficie arrastrado por la rotación del cometa a esa distancia (27,7 cm/s), la prueba que sirve para detectar un contacto. La distancia supera el radio del catálogo porque el núcleo no es una esfera.",
+        "pt-BR": "30 de setembro de 2016, 10:39:34 UTC: o fim da missão. Na trajetória do Horizons, a distância da Rosetta ao centro do cometa deixa de variar em 2,025 km: é a própria Rosetta, o orbitador, em repouso sobre o núcleo, não a Philae. Sua velocidade, 25,0 cm/s, é inferior à de um ponto da superfície levado pela rotação do cometa a essa distância (27,7 cm/s), o teste usado para detectar um contato. A distância supera o raio do catálogo porque o núcleo não é uma esfera."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it; the arrival date, the release and touchdown times and the signal travel time are ESA’s, read on its pages. The 3D model is at a presentation scale. Philae and the images Rosetta took are not in the scene.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées ; la date d’arrivée, les heures de largage et d’atterrissage et le temps de trajet du signal sont ceux de l’ESA, lus sur ses pages. Le modèle 3D est à une échelle de présentation. Philae et les images prises par Rosetta ne sont pas dans la scène.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella; la fecha de llegada, las horas de liberación y de aterrizaje y el tiempo de viaje de la señal son los de la ESA, leídos en sus páginas. El modelo 3D está a una escala de presentación. Philae y las imágenes que tomó Rosetta no están en la escena.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela; a data de chegada, as horas de liberação e de pouso e o tempo de viagem do sinal são os da ESA, lidos em suas páginas. O modelo 3D está em uma escala de apresentação. A Philae e as imagens que a Rosetta fez não estão na cena."
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "exomars-tgo-mars",
+  "title": {
+    "en": "ExoMars TGO: captured by Mars",
+    "fr": "ExoMars TGO, capturée par Mars",
+    "es": "ExoMars TGO, capturada por Marte",
+    "pt-BR": "ExoMars TGO, capturada por Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "exomars-tgo",
+      "event": "orbit-insertion",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "exomars-tgo",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "19 October 2016, 15:16:29 UTC. On the Horizons trajectory the ExoMars Trace Gas Orbiter has just stopped having enough energy to leave Mars: 6,397 km from the centre of the planet, at 3.66 km/s. ESA says the engine burn that captured the orbiter lasted from 13:05 to 15:24 GMT, 139 minutes, and cut its speed by more than 1.5 km/s. The instant calculated here is not the end of the burn: it falls inside the window ESA gives, a few minutes before the end. The camera looks at Mars from the direction of the probe.",
+        "fr": "19 octobre 2016, 15:16:29 UTC. Sur la trajectoire d’Horizons, l’orbiteur ExoMars Trace Gas Orbiter vient de cesser d’avoir assez d’énergie pour quitter Mars : 6 397 km du centre de la planète, à 3,66 km/s. L’ESA dit que la combustion qui a capturé l’orbiteur a duré de 13:05 à 15:24 GMT, 139 minutes, et réduit sa vitesse de plus de 1,5 km/s. L’instant calculé ici n’est pas la fin de la combustion : il tombe dans la fenêtre que donne l’ESA, quelques minutes avant la fin. La caméra regarde Mars depuis la direction de la sonde.",
+        "es": "19 de octubre de 2016, 15:16:29 UTC. En la trayectoria de Horizons, el orbitador ExoMars Trace Gas Orbiter acaba de dejar de tener energía suficiente para abandonar Marte: 6 397 km del centro del planeta, a 3,66 km/s. La ESA dice que el encendido que capturó al orbitador duró de las 13:05 a las 15:24 GMT, 139 minutos, y redujo su velocidad en más de 1,5 km/s. El instante calculado aquí no es el final del encendido: cae dentro de la ventana que da la ESA, unos minutos antes del final. La cámara mira Marte desde la dirección de la sonda.",
+        "pt-BR": "19 de outubro de 2016, 15:16:29 UTC. Na trajetória do Horizons, o orbitador ExoMars Trace Gas Orbiter acaba de deixar de ter energia suficiente para sair de Marte: 6 397 km do centro do planeta, a 3,66 km/s. A ESA diz que a queima que capturou o orbitador durou das 13:05 às 15:24 GMT, 139 minutos, e reduziu sua velocidade em mais de 1,5 km/s. O instante calculado aqui não é o fim da queima: cai dentro da janela que a ESA dá, alguns minutos antes do fim. A câmera olha Marte a partir da direção da sonda."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "exomars-tgo"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory. Three days earlier, on 16 October, the orbiter had released the lander Schiaparelli (ESA: 14:42 GMT). Galaxy has neither a trajectory nor a model for it, so it is not shown.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire. Trois jours plus tôt, le 16 octobre, l’orbiteur avait largué l’atterrisseur Schiaparelli (ESA : 14:42 GMT). Galaxy n’a ni trajectoire ni modèle pour lui : il n’est pas montré.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria. Tres días antes, el 16 de octubre, el orbitador había liberado el módulo Schiaparelli (ESA: 14:42 GMT). Galaxy no tiene trayectoria ni modelo para él, así que no se muestra.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória. Três dias antes, em 16 de outubro, o orbitador havia liberado o módulo Schiaparelli (ESA: 14:42 GMT). O Galaxy não tem trajetória nem modelo para ele, então não é mostrado."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instant, the distance and the speed of the capture come from the Horizons trajectory; the burn window, its duration, the speed reduction and the Schiaparelli release are ESA’s, read on its page of 19 October 2016. The 3D model is at a presentation scale.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : l’instant, la distance et la vitesse de la capture viennent de la trajectoire d’Horizons ; la fenêtre de combustion, sa durée, la réduction de vitesse et le largage de Schiaparelli sont ceux de l’ESA, lus sur sa page du 19 octobre 2016. Le modèle 3D est à une échelle de présentation.",
+        "es": "Lo que esta visita midió y lo que representó: el instante, la distancia y la velocidad de la captura provienen de la trayectoria de Horizons; la ventana del encendido, su duración, la reducción de velocidad y la liberación de Schiaparelli son las de la ESA, leídas en su página del 19 de octubre de 2016. El modelo 3D está a una escala de presentación.",
+        "pt-BR": "O que esta visita mediu e o que representou: o instante, a distância e a velocidade da captura vêm da trajetória do Horizons; a janela da queima, sua duração, a redução de velocidade e a liberação da Schiaparelli são as da ESA, lidas em sua página de 19 de outubro de 2016. O modelo 3D está em uma escala de apresentação."
+      }
+    }
+  ]
+}

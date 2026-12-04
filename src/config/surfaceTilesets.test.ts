@@ -975,7 +975,9 @@ describe('imageries régionales (lot 53, pas 4)', () => {
             t.matrix.tileSizePx === tileset.matrix.tileSizePx
         );
         expect(sameGrid.length, tileset.id).toBeGreaterThan(0);
-        expect(tileset.minLevel, tileset.id).toBe(
+        // Jamais sous le niveau qui suit la base ; un jeu CUIT commence plus haut, à son premier niveau écrit
+        // (`region.levels` du manifeste, garde ci-dessous), sinon il demanderait des tuiles qui n'existent pas.
+        expect(tileset.minLevel, tileset.id).toBeGreaterThanOrEqual(
           Math.max(...sameGrid.map((t) => t.maxLevel)) + 1
         );
       }
