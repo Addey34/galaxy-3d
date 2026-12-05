@@ -40,6 +40,8 @@ const MODE = flag('--mode', 'boundary');
 const CYCLES = Number(flag('--cycles', '4'));
 const SOFTWARE = args.includes('--software');
 const JSON_OUT = flag('--json', null);
+// Palier de qualité forcé (`--quality low|medium|high`) : les budgets de carreaux et de rétention en dépendent.
+const QUALITY = flag('--quality', null);
 const DATE = '2024-07-01T12:00:00Z';
 const RADIUS_KM =
   { earth: 6371, moon: 1737.4, mars: 3389.5, ganymede: 2631.2 }[BODY] ?? 6371;
@@ -84,11 +86,12 @@ const browser = await chromium.launch({
 const context = await browser.newContext({
   viewport: { width: 1280, height: 800 },
 });
-await context.addInitScript(() => {
+await context.addInitScript((QUALITY) => {
   localStorage.setItem('ssv-guided-tour-v1', '1');
   localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
   localStorage.setItem('ssv-locale', 'en');
-});
+  if (QUALITY) localStorage.setItem('ssv-quality', QUALITY);
+}, QUALITY);
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
 await cdp.send('Network.enable');

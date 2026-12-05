@@ -36,6 +36,13 @@ const SOFTWARE = args.includes('--software');
 // Paliers retardés (`--slow 1k|2k`) : le premier palier demandé par le LOD dépend du tick, retarder les deux
 // légers rend l'ordre déterministe (GAL-ENGINE-ADAPTIVE-002).
 const SLOW_TIERS = flag('--slow', '1k');
+// Retard commun de toutes les textures NON lentes (`--lag 700`) : reproduit le démarrage plus lent de la production,
+// où le LOD voit des paliers intermédiaires pendant la descente (GAL-MOBILE-RESILIENCE-001, AC2).
+const LAG_MS = Number(flag('--lag', '0'));
+// Cadence de la descente (`--pace 700` : une molette toutes les 700 ms, par pas de 600 au plus) : une descente
+// lente traverse les paliers intermédiaires, comme en production (GAL-MOBILE-RESILIENCE-001, AC2).
+const PACE_MS = Number(flag('--pace', '120'));
+const MAX_STEP = Number(flag('--max-step', '2500'));
 const JSON_OUT = flag('--json', null);
 const DATE = '2024-07-01T12:00:00Z';
 const BODY = flag('--body', 'earth');
@@ -74,6 +81,8 @@ const browser = await chromium.launch({
 async function oneRun() {
   const context = await browser.newContext({
     viewport: { width: 1280, height: 800 },
+    // Le service worker servirait des textures sans passer par les routes : l'ordre des requêtes ne se contrôlerait plus.
+    serviceWorkers: 'block',
   });
   await context.addInitScript(() => {
     localStorage.setItem('ssv-guided-tour-v1', '1');
@@ -86,10 +95,23 @@ async function oneRun() {
   const mark = (what) => clock.push({ ms: Date.now() - t0, what });
 
   // Le chargement initial de la surface (1k) est retardé ; tout le reste passe.
+  if (LAG_MS > 0)
+    await page.route(/\/assets\/textures\//, async (route) => {
+      if (
+        new RegExp(`${BODY}_surface_(${SLOW_TIERS})[.]jpg`).test(
+          route.request().url()
+        )
+      )
+        return route.fallback();
+      await new Promise((r) => setTimeout(r, LAG_MS));
+      await route.continue().catch(() => undefined);
+    });
   await page.route(
     new RegExp(`${BODY}_surface_(${SLOW_TIERS})[.]jpg`),
     async (route) => {
-      mark('1k demandé (retenu)');
+      mark(
+        `${/_surface_([0-9]+k)/.exec(route.request().url())?.[1]} demandé (retenu)`
+      );
       await new Promise((r) => setTimeout(r, DELAY_MS));
       await route.continue().catch(() => undefined);
       mark('1k rendu au navigateur');
@@ -147,11 +169,11 @@ async function oneRun() {
     const ratio = (alt + RADIUS_KM) / (target + RADIUS_KM);
     if (Math.abs(ratio - 1) < 0.04) break;
     const amount = Math.min(
-      2500,
+      MAX_STEP,
       Math.max(60, Math.abs(Math.log(ratio)) * 1400)
     );
     await page.mouse.wheel(0, (ratio > 1 ? -1 : 1) * amount);
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(PACE_MS);
   }
   mark('caméra au sol');
   // Netteté 4 s après l'arrivée au sol, AVANT toute réponse retardée : ce que voit le visiteur pendant l'attente.

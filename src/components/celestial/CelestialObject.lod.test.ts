@@ -7,6 +7,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { APP_SETTINGS, TEXTURE_SETTINGS } from '@/config/engine';
 import { flattenBodies } from '@/config/catalog';
 import { TEXTURE_QUALITY_PIXELS } from '@/components/systems/TextureSystem';
+import { MAX_LOD_RUNS_IN_FLIGHT } from '@/core/lodTexturePolicy';
 
 /**
  * LA TEXTURE DE BASE NE RECULE PAS SANS RAISON (GAL-SURFACE-CONTINUITY-002).
@@ -319,7 +320,7 @@ describe('la texture de base ne recule pas sans raison', () => {
     expect(applied.get('surface')).toBe(fineWanted);
   });
 
-  it('une même intention n est pas redemandée, et trois intentions ne dépassent pas deux chargements', async () => {
+  it('une même intention n est pas redemandée, et la borne de chargements simultanés est tenue', async () => {
     const object = makeBody();
     await settle();
     for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
@@ -334,14 +335,107 @@ describe('la texture de base ne recule pas sans raison', () => {
     await settle();
     const second = requests.filter((r) => r.path === surfacePath()).length;
     expect(second).toBeGreaterThan(first);
-    void startTick(object, 6); // 3e intention : la borne de deux chargements l'attend
+    // Une intention de plus (4k) : une troisième requête part, la borne reste tenue.
+    void startTick(object, 4);
     await settle();
-    expect(requests.filter((r) => r.path === surfacePath()).length).toBe(
-      second
-    );
+    expect(
+      requests.filter((r) => r.path === surfacePath()).length
+    ).toBeGreaterThan(second);
+    const running = (object as unknown as { _lodRunsInFlight: number })
+      ._lodRunsInFlight;
+    expect(running).toBeLessThanOrEqual(MAX_LOD_RUNS_IN_FLIGHT);
     for (let i = 0; i < 16; i += 1) {
       for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
       await settle();
     }
+  });
+
+  it('plusieurs requêtes périmées lentes ne retiennent pas l intention courante (Pluton, 1k et 2k retardés)', async () => {
+    const object = makeBody();
+    await settle();
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    // Deux intentions successives, chacune dont la requête reste en vol (réseau lent) : deux périmées en attente.
+    const slow: Request[] = [];
+    for (const radii of [6, 4]) {
+      void startTick(object, radii);
+      await settle();
+      slow.push(...requests.filter((r) => r.path === surfacePath()));
+      requests = requests.filter((r) => r.path !== surfacePath());
+    }
+    expect(slow.length).toBeGreaterThanOrEqual(2);
+    // La caméra est au sol : le palier fin est DEMANDÉ sans attendre l'une des deux.
+    const fineWanted = system.resolveSurfaceQuality(EARTH, 1.5)!;
+    void startTick(object, 1.5);
+    await settle();
+    expect(
+      requests.filter((r) => r.path === surfacePath()).map((r) => r.quality)
+    ).toContain(fineWanted);
+    // Les périmées arrivent ensuite, dans le désordre : le palier fin n'est pas reculé.
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    for (const r of [...slow].reverse()) r.resolve(new THREE.Texture());
+    for (let i = 0; i < 16; i += 1) {
+      for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+      await settle();
+    }
+    const applied = (
+      object as unknown as { _appliedQuality: Map<string, string> }
+    )._appliedQuality;
+    expect(applied.get('surface')).toBe(fineWanted);
+    expect(
+      (object as unknown as { _lodRunsInFlight: number })._lodRunsInFlight
+    ).toBe(0);
+  });
+
+  it('quatre places saturées : aucun cinquième run, et l intention courante reprend quand une place se libère', async () => {
+    const object = makeBody();
+    await settle();
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    const inflight = (): number =>
+      (object as unknown as { _lodRunsInFlight: number })._lodRunsInFlight;
+    const asked = (): number =>
+      log.filter((r) => r.path === surfacePath()).length;
+    // Oscillation 2k / 4k / 2k / 4k : chaque changement d'intention part, aucune requête n'aboutit (réseau lent).
+    for (const radii of [6, 4, 6, 4]) {
+      void startTick(object, radii);
+      await settle();
+    }
+    expect(inflight()).toBe(MAX_LOD_RUNS_IN_FLIGHT);
+    const saturated = asked();
+    // Une cinquième intention (le palier fin, 8k) n'ouvre PAS de run : la borne tient, rien n'est demandé.
+    void startTick(object, 2.2);
+    await settle();
+    void startTick(object, 2.2);
+    await settle();
+    expect(inflight()).toBe(MAX_LOD_RUNS_IN_FLIGHT);
+    expect(asked()).toBe(saturated);
+    // Une place se libère (la plus ancienne arrive, périmée) : l'intention COURANTE reprend au tick suivant.
+    const first = requests.find((r) => r.path === surfacePath())!;
+    first.resolve(new THREE.Texture());
+    await settle();
+    expect(inflight()).toBeLessThan(MAX_LOD_RUNS_IN_FLIGHT);
+    void startTick(object, 2.2);
+    await settle();
+    expect(inflight()).toBe(MAX_LOD_RUNS_IN_FLIGHT);
+    expect(asked()).toBeGreaterThan(saturated);
+    // Tout finit par arriver : plus aucun run, le palier voulu est posé, rien n'est resté en vol.
+    for (let i = 0; i < 24; i += 1) {
+      for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+      await settle();
+    }
+    void startTick(object, 2.2);
+    for (let i = 0; i < 8; i += 1) {
+      for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+      await settle();
+    }
+    expect(inflight()).toBe(0);
+    const applied = (
+      object as unknown as { _appliedQuality: Map<string, string> }
+    )._appliedQuality;
+    expect(applied.get('surface')).toBe(
+      system.resolveSurfaceQuality(EARTH, 2.2)
+    );
   });
 });

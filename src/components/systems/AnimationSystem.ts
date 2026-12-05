@@ -58,6 +58,9 @@ export class AnimationSystem {
   // External systems (set via init)
   readonly tweenGroup = new TweenGroup();
   private readonly fpsCounter = new FPSCounter();
+  /** Observateur de la durée de chaque image (gouverneur de résolution). Muet en session XR. */
+  private frameObserver: ((frameMs: number, now: number) => void) | null = null;
+  private lastFrameAt = 0;
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
   private renderer!: THREE.WebGLRenderer;
@@ -195,6 +198,23 @@ export class AnimationSystem {
     if (override) override(rawDelta);
     else this._render();
     this.fpsCounter.update(now);
+    // L'observateur voit AUSSI les images de la session XR (il s'y suspend lui-même, `core/renderScale`).
+    if (this.frameObserver && this.lastFrameAt)
+      this.frameObserver(now - this.lastFrameAt, now);
+    this.lastFrameAt = now;
+  }
+
+  /** Fait passer une durée d'image à l'observateur (sondes `?debug-perf`, qualification déterministe). */
+  feedFrame(frameMs: number, now: number): void {
+    this.frameObserver?.(frameMs, now);
+  }
+
+  /** Branche (ou retire) l'observateur de durée d'image. */
+  setFrameObserver(
+    observer: ((frameMs: number, now: number) => void) | null
+  ): void {
+    this.frameObserver = observer;
+    this.lastFrameAt = 0;
   }
 
   private _update(delta: number, rawDelta: number = delta): void {

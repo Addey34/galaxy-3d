@@ -151,10 +151,7 @@ export class SceneSystem {
       powerPreference: RENDER_SETTINGS.powerPreference,
       preserveDrawingBuffer: RENDER_SETTINGS.preserveDrawingBuffer,
     });
-    const pixelRatio = Math.min(
-      window.devicePixelRatio,
-      currentMaxPixelRatio()
-    );
+    const pixelRatio = this.effectivePixelRatio();
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.shadowMap.enabled = RENDER_SETTINGS.shadowMap.enabled;
@@ -209,11 +206,32 @@ export class SceneSystem {
    * Antialiasing et anisotropie, figés à la création du renderer/des textures, ne changent
    * qu'au prochain chargement (l'UI le signale). Appelé par le sélecteur de qualité.
    */
-  applyQualityLive(): void {
-    const pixelRatio = Math.min(
-      window.devicePixelRatio,
-      currentMaxPixelRatio()
+  /** Échelle de résolution adaptative (`core/renderScale`) : 1 par défaut, jamais sous 0,5. */
+  private renderScale = 1;
+
+  /** Le rapport de pixels réellement appliqué : appareil, plafond du palier de qualité, échelle adaptative. */
+  private effectivePixelRatio(): number {
+    return (
+      Math.min(window.devicePixelRatio, currentMaxPixelRatio()) *
+      this.renderScale
     );
+  }
+
+  /** Change l'échelle de résolution du rendu (tampon seulement : la mise en page et la sélection n'y dépendent pas). */
+  setRenderScale(scale: number): void {
+    if (scale === this.renderScale) return;
+    this.renderScale = scale;
+    const pixelRatio = this.effectivePixelRatio();
+    this.renderer.setPixelRatio(pixelRatio);
+    if (this.composer) this.composer.setPixelRatio(pixelRatio);
+  }
+
+  getRenderScale(): number {
+    return this.renderScale;
+  }
+
+  applyQualityLive(): void {
+    const pixelRatio = this.effectivePixelRatio();
     this.renderer.setPixelRatio(pixelRatio);
     if (this.composer) this.composer.setPixelRatio(pixelRatio);
   }
@@ -265,10 +283,7 @@ export class SceneSystem {
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       // Ré-applique le plafond de pixel ratio : franchir le seuil mobile (768px)
       // par redimensionnement bascule 2 ↔ 1.5 sans recréer le renderer.
-      const pixelRatio = Math.min(
-        window.devicePixelRatio,
-        currentMaxPixelRatio()
-      );
+      const pixelRatio = this.effectivePixelRatio();
       this.renderer.setPixelRatio(pixelRatio);
       if (this.composer) {
         this.composer.setSize(window.innerWidth, window.innerHeight);

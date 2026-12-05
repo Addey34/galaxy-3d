@@ -20,11 +20,17 @@
 export const TIER_DOWNGRADE_MARGIN = 1.25;
 
 /**
- * Chargements de palier simultanés d'UN corps : le périmé qui attend encore ses octets et le courant. Deux, pas
- * plus : une intention plus récente ne doit pas attendre une requête lente (GAL-ENGINE-ADAPTIVE-002), mais la
- * concurrence et la mémoire restent bornées (un troisième changement d'intention attend la fin d'un des deux).
+ * Chargements de palier simultanés d'UN corps : l'intention COURANTE (une seule) et les périmées qui attendent encore
+ * leurs octets. Une requête réseau lancée ne s'annule pas (le chargeur de textures de three n'expose aucun
+ * `AbortController`) : une intention remplacée garde sa place jusqu'à ce que sa réponse arrive, mais elle n'émet plus
+ * aucune requête. Avec une borne de deux, DEUX requêtes lentes périmées (1k puis 2k retardés sur Pluton, relevé en
+ * production) tenaient les deux places et le palier fin n'était demandé qu'à leur arrivée (28,9 s). La borne compte
+ * donc l'intention courante PLUS ses périmées en attente : `MAX_STALE_LOD_RUNS` périmées au plus, après quoi un
+ * changement d'intention attend la fin de l'une d'elles. Le compteur reste exact (jamais décrémenté avant la fin
+ * réelle du travail) : la concurrence effective est bornée, pas contournée.
  */
-export const MAX_LOD_RUNS_IN_FLIGHT = 2;
+export const MAX_STALE_LOD_RUNS = 3;
+export const MAX_LOD_RUNS_IN_FLIGHT = 1 + MAX_STALE_LOD_RUNS;
 
 /** Qui apporte la texture : le chargement lancé à la création, ou le LOD qui suit la caméra. */
 export type TextureOrigin = 'initial' | 'lod';

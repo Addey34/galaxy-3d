@@ -112,6 +112,9 @@ function geometryBytes(geometry: THREE.BufferGeometry): number {
   return bytes;
 }
 
+/** Chaque injection part d'un instant neuf, bien au-delà de la fenêtre du gouverneur (pas de mélange avec la précédente). */
+let renderFeedEpoch = 0;
+
 export function setupPerfProbe(api: PublicAPI): () => void {
   if (!hasDebugFlag('debug-perf')) return () => undefined;
 
@@ -504,6 +507,28 @@ export function setupPerfProbe(api: PublicAPI): () => void {
         count++;
       });
       return count;
+    },
+    /**
+     * Qualification DÉTERMINISTE du gouverneur de résolution (`core/renderScale`) : injecte `count` images de `ms`
+     * (horloge synthétique, une image par `ms`) dans le MÊME observateur que la boucle de rendu, puis rend
+     * l'échelle posée et la largeur du tampon. Aucune dépendance à la vitesse réelle de la machine.
+     */
+    feedFrames(ms: number, count: number): { scale: number; width: number } {
+      let t = performance.now() + 60_000 * (renderFeedEpoch += 1);
+      for (let i = 0; i < count; i += 1) {
+        t += ms;
+        api.animationSystem.feedFrame(ms, t);
+      }
+      return {
+        scale: api.sceneSystem.getRenderScale(),
+        width: renderer.domElement.width,
+      };
+    },
+    renderScale(): { scale: number; width: number } {
+      return {
+        scale: api.sceneSystem.getRenderScale(),
+        width: renderer.domElement.width,
+      };
     },
     /** Repart de zéro : les durées d'image et les blocages d'une scène, pas des précédentes. */
     reset(): void {
