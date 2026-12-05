@@ -82,6 +82,7 @@
     "e2e/placeDive.spec.ts": 38,
     "e2e/placeDiveMobile.spec.ts": 11,
     "e2e/places.spec.ts": 351,
+    "e2e/notablePlaces.spec.ts": 60,
     "e2e/playbackCeiling.spec.ts": 48,
     "e2e/precip-visual.spec.ts": 21,
     "e2e/privacy-page.spec.ts": 4,
@@ -142,6 +143,7 @@
     "e2e/wind.spec.ts": 91
   },
   "estimated": [
+    "e2e/notablePlaces.spec.ts",
     "e2e/renderScale.spec.ts"
   ]
 }

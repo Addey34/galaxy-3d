@@ -1,0 +1,176 @@
+{
+  "$comment": "Lieux remarquables des lunes de Jupiter et de Saturne, offerts par le bloc de la fiche (ui/notablePlacesBlock). Un lieu est un NOM du gazetteer UAI : ses coordonnées, son type et sa taille sont lus dans public/assets/gazetteer/, jamais recopiés ici (src/config/notablePlaces.test.ts le vérifie). Ici ne vivent que la phrase, dans les quatre langues, et la ou les sources de cette phrase.",
+  "bodies": {
+    "io": [
+      {
+        "name": "Loki Patera",
+        "note": {
+          "en": "An active lava lake. JPL reports it has been active continuously, or at least every time astronomers looked, since the Voyager 1 flyby of March 1979; its heat can be seen through telescopes from Earth.",
+          "fr": "Un lac de lave actif. Le JPL indique qu’il est en activité continue, ou du moins chaque fois que les astronomes ont regardé, depuis le survol de Voyager 1 en mars 1979 ; sa chaleur se voit dans des télescopes depuis la Terre.",
+          "es": "Un lago de lava activo. El JPL indica que está en actividad continua, o al menos cada vez que los astrónomos han mirado, desde el sobrevuelo de la Voyager 1 en marzo de 1979; su calor se ve con telescopios desde la Tierra.",
+          "pt-BR": "Um lago de lava ativo. O JPL informa que está em atividade contínua, ou pelo menos sempre que os astrônomos olharam, desde o sobrevoo da Voyager 1 em março de 1979; seu calor é visto em telescópios na Terra."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA00320",
+            "url": "https://www.jpl.nasa.gov/images/pia00320-loki-patera/"
+          }
+        ]
+      }
+    ],
+    "europa": [
+      {
+        "name": "Conamara Chaos",
+        "note": {
+          "en": "A region of broken ice plates. NASA/JPL describes blocks shifted, rotated and tipped within a mobile material that later froze again, which suggests relatively recent resurfacing in Galileo images.",
+          "fr": "Une région de plaques de glace brisées. La NASA/JPL décrit des blocs déplacés, tournés et basculés dans un matériau mobile qui a ensuite regelé, ce qui suggère un remodelage relativement récent d’après les images de Galileo.",
+          "es": "Una región de placas de hielo rotas. La NASA/JPL describe bloques desplazados, girados e inclinados dentro de un material móvil que luego volvió a congelarse, lo que sugiere un remodelado relativamente reciente en las imágenes de Galileo.",
+          "pt-BR": "Uma região de placas de gelo quebradas. A NASA/JPL descreve blocos deslocados, girados e inclinados dentro de um material móvel que depois voltou a congelar, o que sugere um remodelamento relativamente recente nas imagens da Galileo."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA01403",
+            "url": "https://www.jpl.nasa.gov/images/pia01403-a-closer-look-at-chaos-on-europa/"
+          }
+        ]
+      }
+    ],
+    "ganymede": [
+      {
+        "name": "Galileo Regio",
+        "note": {
+          "en": "A dark region. In Galileo images, its ancient impact craters testify to the great age of the terrain; NASA says the ancient crust was highly deformed early in Ganymede’s history.",
+          "fr": "Une région sombre. Dans les images de Galileo, ses cratères d’impact anciens témoignent du grand âge du terrain ; la NASA indique que l’ancienne croûte a été très déformée tôt dans l’histoire de Ganymède.",
+          "es": "Una región oscura. En las imágenes de Galileo, sus antiguos cráteres de impacto atestiguan la gran edad del terreno; la NASA indica que la antigua corteza se deformó mucho al principio de la historia de Ganimedes.",
+          "pt-BR": "Uma região escura. Nas imagens da Galileo, suas antigas crateras de impacto atestam a grande idade do terreno; a NASA diz que a antiga crosta foi muito deformada no início da história de Ganimedes."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA00279",
+            "url": "https://www.jpl.nasa.gov/images/pia00279-ganymede-ancient-impact-craters-in-galileo-regio/"
+          }
+        ]
+      }
+    ],
+    "callisto": [
+      {
+        "name": "Valhalla",
+        "note": {
+          "en": "A multi-ring impact structure. A NASA/JPL caption gives it a diameter of 4,000 km counting the outer rings, one of the largest impact features in the solar system; the IAU size below is the catalogue value and differs.",
+          "fr": "Une structure d’impact à anneaux multiples. Une légende de la NASA/JPL lui donne 4 000 km de diamètre en comptant les anneaux externes, l’une des plus grandes structures d’impact du Système solaire ; la taille UAI ci-dessous est la valeur du catalogue et diffère.",
+          "es": "Una estructura de impacto de anillos múltiples. Un pie de imagen de la NASA/JPL le da 4 000 km de diámetro contando los anillos externos, una de las mayores estructuras de impacto del Sistema Solar; el tamaño de la UAI que figura abajo es el valor del catálogo y difiere.",
+          "pt-BR": "Uma estrutura de impacto de múltiplos anéis. Uma legenda da NASA/JPL lhe dá 4 000 km de diâmetro contando os anéis externos, uma das maiores estruturas de impacto do Sistema Solar; o tamanho da UAI abaixo é o valor do catálogo e difere."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA01649",
+            "url": "https://www.jpl.nasa.gov/images/pia01649-the-valhalla-multi-ring-structure-on-callisto/"
+          }
+        ]
+      }
+    ],
+    "enceladus": [
+      {
+        "name": "Alexandria Sulcus",
+        "note": {
+          "en": "One of the four tiger stripes near the south pole. Observation: of 101 geysers located in Cassini images, 100 lie on the stripes; NASA says the results strongly suggest they come from the sea under the ice.",
+          "fr": "L’une des quatre rayures de tigre près du pôle sud. Observation : sur 101 geysers localisés dans les images de Cassini, 100 sont sur les rayures ; la NASA indique que les résultats suggèrent fortement qu’ils viennent de la mer sous la glace.",
+          "es": "Una de las cuatro rayas de tigre cerca del polo sur. Observación: de 101 géiseres localizados en imágenes de Cassini, 100 están en las rayas; la NASA indica que los resultados sugieren con fuerza que proceden del mar bajo el hielo.",
+          "pt-BR": "Uma das quatro listras de tigre perto do polo sul. Observação: de 101 gêiseres localizados em imagens da Cassini, 100 estão nas listras; a NASA diz que os resultados sugerem fortemente que vêm do mar sob o gelo."
+        },
+        "sources": [
+          {
+            "label": "NASA, geyser basin of Enceladus",
+            "url": "https://science.nasa.gov/resource/bursting-at-the-seams-the-geyser-basin-of-enceladus/"
+          }
+        ]
+      },
+      {
+        "name": "Damascus Sulcus",
+        "note": {
+          "en": "Another of the four tiger stripes. NASA/JPL measures each stripe as a groove 150 to 300 m deep between two ridges 75 to 200 m high.",
+          "fr": "Une autre des quatre rayures de tigre. La NASA/JPL mesure chaque rayure comme un sillon de 150 à 300 m de profondeur entre deux crêtes de 75 à 200 m de haut.",
+          "es": "Otra de las cuatro rayas de tigre. La NASA/JPL mide cada raya como un surco de 150 a 300 m de profundidad entre dos crestas de 75 a 200 m de altura.",
+          "pt-BR": "Outra das quatro listras de tigre. A NASA/JPL mede cada listra como um sulco de 150 a 300 m de profundidade entre duas cristas de 75 a 200 m de altura."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA10352",
+            "url": "https://www.jpl.nasa.gov/images/pia10352-tiger-stripes-on-enceladus-fracture-zones-and-plumes-sources/"
+          }
+        ]
+      }
+    ],
+    "titan": [
+      {
+        "name": "Kraken Mare",
+        "note": {
+          "en": "A sea of liquid hydrocarbons near the north pole. NASA says Titan is the only world in the solar system other than Earth with stable liquid on its surface. Titan’s rotation is not dated in the scene: the place may appear on the night side.",
+          "fr": "Une mer d’hydrocarbures liquides près du pôle nord. La NASA indique que Titan est le seul monde du Système solaire, hors la Terre, à porter du liquide stable en surface. La rotation de Titan n’est pas datée dans la scène : le lieu peut apparaître côté nuit.",
+          "es": "Un mar de hidrocarburos líquidos cerca del polo norte. La NASA indica que Titán es el único mundo del Sistema Solar, aparte de la Tierra, con líquido estable en la superficie. La rotación de Titán no está fechada en la escena: el lugar puede aparecer en el lado nocturno.",
+          "pt-BR": "Um mar de hidrocarbonetos líquidos perto do polo norte. A NASA diz que Titã é o único mundo do Sistema Solar, além da Terra, com líquido estável na superfície. A rotação de Titã não é datada na cena: o local pode aparecer no lado noturno."
+        },
+        "sources": [
+          {
+            "label": "NASA, Cassini science highlights 2013",
+            "url": "https://science.nasa.gov/missions/cassini/cassini-top-10-science-highlights-2013/"
+          },
+          {
+            "label": "NASA Science, Titan",
+            "url": "https://science.nasa.gov/saturn/moons/titan/"
+          }
+        ]
+      },
+      {
+        "name": "Ligeia Mare",
+        "note": {
+          "en": "Titan’s second-largest sea. Measurement by Cassini radar: about 170 m deep, the first depth of an open body of liquid determined on another world. The place may appear on the night side: Titan’s rotation is not dated in the scene.",
+          "fr": "La deuxième plus grande mer de Titan. Mesure du radar de Cassini : environ 170 m de profondeur, la première profondeur d’une étendue de liquide à l’air libre déterminée sur un autre monde. Le lieu peut apparaître côté nuit : la rotation de Titan n’est pas datée dans la scène.",
+          "es": "El segundo mar más grande de Titán. Medición del radar de Cassini: unos 170 m de profundidad, la primera profundidad de una masa de líquido abierta determinada en otro mundo. El lugar puede aparecer en el lado nocturno: la rotación de Titán no está fechada en la escena.",
+          "pt-BR": "O segundo maior mar de Titã. Medição do radar da Cassini: cerca de 170 m de profundidade, a primeira profundidade de uma massa aberta de líquido determinada em outro mundo. O local pode aparecer no lado noturno: a rotação de Titã não é datada na cena."
+        },
+        "sources": [
+          {
+            "label": "NASA, Cassini science highlights 2013",
+            "url": "https://science.nasa.gov/missions/cassini/cassini-top-10-science-highlights-2013/"
+          }
+        ]
+      }
+    ],
+    "mimas": [
+      {
+        "name": "Herschel",
+        "note": {
+          "en": "An impact crater about 139 km across, almost one third of the diameter of Mimas itself, seen by Cassini.",
+          "fr": "Un cratère d’impact d’environ 139 km de large, presque un tiers du diamètre de Mimas lui-même, vu par Cassini.",
+          "es": "Un cráter de impacto de unos 139 km de ancho, casi un tercio del diámetro de la propia Mimas, visto por Cassini.",
+          "pt-BR": "Uma cratera de impacto com cerca de 139 km de largura, quase um terço do diâmetro da própria Mimas, vista pela Cassini."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA20515",
+            "url": "https://www.jpl.nasa.gov/images/pia20515-mimas-mountain/"
+          }
+        ]
+      }
+    ],
+    "iapetus": [
+      {
+        "name": "Cassini Regio",
+        "frameKm": 1200,
+        "note": {
+          "en": "A dark region covering about 40 percent of Iapetus, a layer of dark dusty material beside much brighter terrain. Why it is dark, and how the equatorial ridge that crosses it formed, are still debated.",
+          "fr": "Une région sombre couvrant environ 40 % de Japet, une couche de matériau sombre et poussiéreux à côté d’un terrain bien plus clair. Pourquoi elle est sombre, et comment s’est formée la crête équatoriale qui la traverse, reste débattu.",
+          "es": "Una región oscura que cubre cerca del 40 % de Jápeto, una capa de material oscuro y polvoriento junto a un terreno mucho más brillante. Por qué es oscura, y cómo se formó la cresta ecuatorial que la cruza, sigue en debate.",
+          "pt-BR": "Uma região escura que cobre cerca de 40 % de Jápeto, uma camada de material escuro e poeirento ao lado de um terreno muito mais claro. Por que é escura, e como se formou a crista equatorial que a atravessa, ainda é debatido."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA21332",
+            "url": "https://www.jpl.nasa.gov/images/pia21332-puzzled-iapetus"
+          }
+        ]
+      }
+    ]
+  }
+}

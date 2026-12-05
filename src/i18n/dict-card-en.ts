@@ -331,6 +331,13 @@ export const cardEn = {
     'Cities whose buildings are drawn in 3D when you come close. Pick one to fly down to it.',
   'bi.cities.go': 'Fly down to {city}',
   'bi.cities.diving': 'Flying down to {city}',
+  'bi.notable.label': 'Notable places',
+  'bi.notable.hint':
+    'Moons of Jupiter and Saturn: places named by the IAU that are worth the trip. Choose one to fly down; the note says why, and where it comes from.',
+  'bi.notable.go': 'Fly to {place}',
+  'bi.notable.diving': 'Flying to {place}',
+  'bi.notable.sources': 'Sources',
+  'bi.notable.iau': 'IAU record',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',
