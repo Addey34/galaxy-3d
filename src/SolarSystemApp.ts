@@ -276,7 +276,10 @@ export class SolarSystemApp {
       'render-scale'
     );
     if (forced === 'off') return;
-    if (forced !== null) {
+    // Un navigateur piloté (tests, bancs) rend à résolution constante : les mesures de pixels et les images de
+    // référence ne dépendent pas de la vitesse du processeur. `?render-scale=auto` l'y active (mesure du gouverneur).
+    if (forced === null && navigator.webdriver) return;
+    if (forced !== null && forced !== 'auto') {
       const fixed = Number(forced);
       if (fixed > 0 && fixed <= 1) scene.setRenderScale(fixed);
       return;

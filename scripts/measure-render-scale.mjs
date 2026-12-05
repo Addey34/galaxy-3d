@@ -45,10 +45,7 @@ for (const mode of MODES) {
   }, QUALITY);
   const page = await context.newPage();
   await page.goto(
-    `${ORIGIN}/?body=${BODY}&date=2024-07-01T12:00:00Z&render-scale=${mode}`.replace(
-      'render-scale=auto',
-      'x=1'
-    )
+    `${ORIGIN}/?body=${BODY}&date=2024-07-01T12:00:00Z&render-scale=${mode}`
   );
   await page.locator('#loader').waitFor({ state: 'hidden', timeout: 180000 });
   await page.waitForTimeout(3000);
