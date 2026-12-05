@@ -11,7 +11,7 @@
  *
  * Elle rejoue alors l'état reçu (source des positions, occultation, noms masqués, trajectoires, cible, activité)
  * dans l'ordre, retire le canevas de remplacement, et délègue tout ensuite. Un chargement qui échoue se retente au
- * prochain changement d'état ; la couche réelle n'est jamais créée deux fois.
+ * prochain changement d'intention (un objet de plus demandé), jamais à chaque image ; la couche réelle n'est jamais créée deux fois.
  */
 import type * as THREE from 'three';
 import type { LabelSpace } from '@/core/labelSpace';
@@ -51,6 +51,8 @@ const WINDOWS = INTERSTELLAR_OBJECTS.map(interstellarWindow);
 export function createLazyInterstellarOverlay(): InterstellarLayer {
   let real: InterstellarOverlay | null = null;
   let loading: Promise<void> | null = null;
+  /** Échec du chargement : pas de nouvelle tentative avant un changement d'état pertinent (pas de rafale par image). */
+  let failedAt: string | null = null;
   let parent: HTMLElement | null = null;
   let source: TrajectorySource | null = null;
   let occlusion: ScreenOcclusion | null = null;
@@ -80,8 +82,14 @@ export function createLazyInterstellarOverlay(): InterstellarLayer {
   const needed = (): boolean =>
     dormantInterstellarNames(NAMES, scene()).size < NAMES.length;
 
+  /** L'intention pertinente : les objets non dormants (montrés, sélectionnés ou tracés). */
+  const intention = (): string =>
+    [...dormantInterstellarNames(NAMES, scene())].sort().join('|');
+
   const load = (): void => {
     if (real || loading) return;
+    // Un échec n'est retenté que si l'intention a changé depuis (nouvel objet demandé).
+    if (failedAt !== null && failedAt === intention()) return;
     loading = import('./interstellarOverlay')
       .then(({ InterstellarOverlay: Overlay }) => {
         const layer = new Overlay();
@@ -99,6 +107,7 @@ export function createLazyInterstellarOverlay(): InterstellarLayer {
         real = layer;
       })
       .catch((error: unknown) => {
+        failedAt = intention();
         Logger.warn(`[Interstellaires] couche indisponible : ${String(error)}`);
       })
       .finally(() => {

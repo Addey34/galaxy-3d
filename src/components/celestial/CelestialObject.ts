@@ -226,6 +226,10 @@ export default class CelestialObject {
   // Dernière texture appliquée par clé — évite de re-uploader au GPU une résolution
   // identique (getLODTexture renvoie le même objet depuis le cache).
   private readonly _appliedTextures = new Map<string, THREE.Texture>();
+  /** Intention de l'anneau : seul le DERNIER appel de `_loadRingTexture` pose sa texture. */
+  private _ringRun = 0;
+  /** Textures d'anneau arrivées périmées : libérées par le dernier appel, sauf si c'est la sienne (cache partagé). */
+  private readonly _ringStale = new Set<THREE.Texture>();
   // Uniforms d'ombre nuageuse du matériau surface (si présent) : la cloud map y
   // est partagée pour projeter l'ombre des nuages, et l'offset suit leur dérive.
   private _cloudShadow?: CloudShadowUniforms;
@@ -1267,16 +1271,36 @@ export default class CelestialObject {
     }
   }
 
+  private _releaseRingStale(keep: THREE.Texture): void {
+    for (const stale of this._ringStale) {
+      if (stale !== keep) this.textureSystem.releaseCachedTexture(stale);
+    }
+    this._ringStale.clear();
+  }
+
   private async _loadRingTexture(normalizedDistance = 250): Promise<void> {
     const ring = this.config.ring;
     if (!ring) return;
+    const run = ++this._ringRun;
     try {
       const texture = await this.textureSystem.getRingLODTexture(
         ring.textures ?? ringTexturePath(this.name),
         ring.textureResolutions,
         normalizedDistance
       );
-      if (this._appliedTextures.get('ring') === texture) return;
+      // Une intention plus récente (chargement initial contre LOD, ou deux paliers) a pris le relais : cette
+      // texture ne se pose pas. Elle n'est pas libérée ici (le cache partage l'objet avec une requête de même
+      // palier encore en vol) : le dernier appel s'en charge.
+      if (run !== this._ringRun) {
+        if (this._appliedTextures.get('ring') !== texture)
+          this._ringStale.add(texture);
+        return;
+      }
+      if (this._appliedTextures.get('ring') === texture) {
+        this._ringStale.delete(texture);
+        this._releaseRingStale(texture);
+        return;
+      }
       const ringMesh = this.layers.get('ring');
       if (!ringMesh) return;
       texture.wrapS = THREE.ClampToEdgeWrapping;
@@ -1294,7 +1318,12 @@ export default class CelestialObject {
       material.emissiveMap = texture;
       material.emissiveIntensity = 0.6;
       material.needsUpdate = true;
+      const previous = this._appliedTextures.get('ring');
       this._appliedTextures.set('ring', texture);
+      if (previous && previous !== texture)
+        this.textureSystem.releaseCachedTexture(previous);
+      this._ringStale.delete(texture);
+      this._releaseRingStale(texture);
     } catch {
       Logger.warn(`[CelestialObject] Ring texture failed for ${this.name}`);
     }

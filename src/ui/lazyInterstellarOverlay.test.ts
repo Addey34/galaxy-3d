@@ -134,3 +134,34 @@ describe('createLazyInterstellarOverlay', () => {
     expect(calls.created).toBe(1);
   });
 });
+
+describe('reprise après un import rejeté', () => {
+  it('une seule tentative tant que l’intention ne change pas, une nouvelle si elle change', async () => {
+    stubDom();
+    vi.resetModules();
+    let imports = 0;
+    vi.doMock('./interstellarOverlay', () => {
+      imports += 1;
+      throw new Error('réseau');
+    });
+    const { createLazyInterstellarOverlay: make } =
+      await import('./lazyInterstellarOverlay');
+    const layer = make();
+    layer.mount();
+    layer.setPositionSource({ setDormant: vi.fn() } as never);
+    layer.setHiddenNames(new Set(names.slice(1)));
+    for (let i = 0; i < 5; i += 1) {
+      layer.update({} as never, new Date(), 0);
+      await flush();
+    }
+    expect(imports).toBe(1);
+    // Un autre objet devient pertinent : une nouvelle tentative, une seule.
+    layer.setHiddenNames(new Set(names.slice(2)));
+    for (let i = 0; i < 5; i += 1) {
+      layer.update({} as never, new Date(), 0);
+      await flush();
+    }
+    expect(imports).toBe(2);
+    vi.doUnmock('./interstellarOverlay');
+  });
+});
