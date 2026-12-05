@@ -33,6 +33,9 @@ const ORIGIN = flag('--origin', 'http://localhost:5273').replace(/\/$/, '');
 const DELAY_MS = Number(flag('--delay', '25000'));
 const REPEAT = Number(flag('--repeat', '1'));
 const SOFTWARE = args.includes('--software');
+// Paliers retardés (`--slow 1k|2k`) : le premier palier demandé par le LOD dépend du tick, retarder les deux
+// légers rend l'ordre déterministe (GAL-ENGINE-ADAPTIVE-002).
+const SLOW_TIERS = flag('--slow', '1k');
 const JSON_OUT = flag('--json', null);
 const DATE = '2024-07-01T12:00:00Z';
 const BODY = flag('--body', 'earth');
@@ -83,15 +86,23 @@ async function oneRun() {
   const mark = (what) => clock.push({ ms: Date.now() - t0, what });
 
   // Le chargement initial de la surface (1k) est retardé ; tout le reste passe.
-  await page.route(new RegExp(`${BODY}_surface_1k[.]jpg`), async (route) => {
-    mark('1k demandé (retenu)');
-    await new Promise((r) => setTimeout(r, DELAY_MS));
-    await route.continue().catch(() => undefined);
-    mark('1k rendu au navigateur');
-  });
+  await page.route(
+    new RegExp(`${BODY}_surface_(${SLOW_TIERS})[.]jpg`),
+    async (route) => {
+      mark('1k demandé (retenu)');
+      await new Promise((r) => setTimeout(r, DELAY_MS));
+      await route.continue().catch(() => undefined);
+      mark('1k rendu au navigateur');
+    }
+  );
   // Les carreaux d'imagerie streamée sont refusés : la base est ce qu'on voit.
+  // Hôtes EXTERNES seulement : `gibs` seul coupait aussi le morceau local `gibsColormap` et le chargeur ne
+  // se masquait jamais (constat de GAL-ENGINE-ADAPTIVE-002).
   await page.route(/WMTS|gibs|eox|trek|\/height-tiles\//i, (route) =>
-    route.abort()
+    route.request().url().startsWith(ORIGIN) &&
+    !/\/height-tiles\//i.test(route.request().url())
+      ? route.continue()
+      : route.abort()
   );
   page.on('response', (r) => {
     const m = SURFACE_RE.exec(r.url());
@@ -143,6 +154,10 @@ async function oneRun() {
     await page.waitForTimeout(120);
   }
   mark('caméra au sol');
+  // Netteté 4 s après l'arrivée au sol, AVANT toute réponse retardée : ce que voit le visiteur pendant l'attente.
+  await page.waitForTimeout(4000);
+  const early = await sharpness(await page.screenshot({ clip }));
+  mark(`netteté à 4 s au sol : ${Math.round(early)}`);
 
   // Attendre le palier fin posé par le LOD (sa réponse), puis un peu : il est appliqué au tick suivant.
   const fineSeen = () => clock.some((c) => /réponse (4|8)k/.test(c.what));
