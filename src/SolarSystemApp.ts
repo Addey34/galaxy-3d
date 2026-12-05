@@ -24,7 +24,10 @@ import { orbitLineShownByDefault } from './core/orbitLineDefaults';
 import type { CelestialBodyConfig } from './types';
 import { t } from './i18n';
 import Logger from './utils/Logger';
-import { createRenderScaleGovernor } from './core/renderScale';
+import {
+  createRenderScaleController,
+  resolveRenderScaleMode,
+} from './core/renderScale';
 import { readQualityMode } from './core/qualityTier';
 
 type ProgressCallback = (percent: number, message: string) => void;
@@ -272,28 +275,23 @@ export class SolarSystemApp {
    */
   private _startRenderScaleGovernor(): void {
     const scene = this.systems.scene!;
-    const forced = new URLSearchParams(window.location.search).get(
-      'render-scale'
+    const mode = resolveRenderScaleMode(
+      window.location.search,
+      navigator.webdriver === true
     );
-    if (forced === 'off') return;
-    // Un navigateur piloté (tests, bancs) rend à résolution constante : les mesures de pixels et les images de
-    // référence ne dépendent pas de la vitesse du processeur. `?render-scale=auto` l'y active (mesure du gouverneur).
-    if (forced === null && navigator.webdriver) return;
-    if (forced !== null && forced !== 'auto') {
-      const fixed = Number(forced);
-      if (fixed > 0 && fixed <= 1) scene.setRenderScale(fixed);
+    if (mode.kind === 'off') return;
+    if (mode.kind === 'fixed') {
+      scene.setRenderScale(mode.scale);
       return;
     }
-    const governor = createRenderScaleGovernor();
-    this.systems.animation.setFrameObserver((frameMs, now) => {
-      if (readQualityMode() !== 'auto') {
-        // Un choix explicite de qualité rend la pleine résolution et coupe le gouverneur.
-        if (scene.getRenderScale() !== 1) scene.setRenderScale(1);
-        return;
-      }
-      const next = governor.push(frameMs, now);
-      if (next !== null) scene.setRenderScale(next);
+    const renderer = scene.renderer;
+    const controller = createRenderScaleController({
+      isAuto: () => readQualityMode() === 'auto',
+      isXR: () => renderer.xr.isPresenting,
+      current: () => scene.getRenderScale(),
+      apply: (scale) => scene.setRenderScale(scale),
     });
+    this.systems.animation.setFrameObserver(controller.frame);
   }
 
   private async _getCelestialBodies(

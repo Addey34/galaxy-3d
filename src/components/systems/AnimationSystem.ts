@@ -198,13 +198,15 @@ export class AnimationSystem {
     if (override) override(rawDelta);
     else this._render();
     this.fpsCounter.update(now);
-    if (
-      this.frameObserver &&
-      !this.renderer.xr.isPresenting &&
-      this.lastFrameAt
-    )
+    // L'observateur voit AUSSI les images de la session XR (il s'y suspend lui-même, `core/renderScale`).
+    if (this.frameObserver && this.lastFrameAt)
       this.frameObserver(now - this.lastFrameAt, now);
     this.lastFrameAt = now;
+  }
+
+  /** Fait passer une durée d'image à l'observateur (sondes `?debug-perf`, qualification déterministe). */
+  feedFrame(frameMs: number, now: number): void {
+    this.frameObserver?.(frameMs, now);
   }
 
   /** Branche (ou retire) l'observateur de durée d'image. */

@@ -387,4 +387,55 @@ describe('la texture de base ne recule pas sans raison', () => {
       (object as unknown as { _lodRunsInFlight: number })._lodRunsInFlight
     ).toBe(0);
   });
+
+  it('quatre places saturées : aucun cinquième run, et l intention courante reprend quand une place se libère', async () => {
+    const object = makeBody();
+    await settle();
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    const inflight = (): number =>
+      (object as unknown as { _lodRunsInFlight: number })._lodRunsInFlight;
+    const asked = (): number =>
+      log.filter((r) => r.path === surfacePath()).length;
+    // Oscillation 2k / 4k / 2k / 4k : chaque changement d'intention part, aucune requête n'aboutit (réseau lent).
+    for (const radii of [6, 4, 6, 4]) {
+      void startTick(object, radii);
+      await settle();
+    }
+    expect(inflight()).toBe(MAX_LOD_RUNS_IN_FLIGHT);
+    const saturated = asked();
+    // Une cinquième intention (le palier fin, 8k) n'ouvre PAS de run : la borne tient, rien n'est demandé.
+    void startTick(object, 2.2);
+    await settle();
+    void startTick(object, 2.2);
+    await settle();
+    expect(inflight()).toBe(MAX_LOD_RUNS_IN_FLIGHT);
+    expect(asked()).toBe(saturated);
+    // Une place se libère (la plus ancienne arrive, périmée) : l'intention COURANTE reprend au tick suivant.
+    const first = requests.find((r) => r.path === surfacePath())!;
+    first.resolve(new THREE.Texture());
+    await settle();
+    expect(inflight()).toBeLessThan(MAX_LOD_RUNS_IN_FLIGHT);
+    void startTick(object, 2.2);
+    await settle();
+    expect(inflight()).toBe(MAX_LOD_RUNS_IN_FLIGHT);
+    expect(asked()).toBeGreaterThan(saturated);
+    // Tout finit par arriver : plus aucun run, le palier voulu est posé, rien n'est resté en vol.
+    for (let i = 0; i < 24; i += 1) {
+      for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+      await settle();
+    }
+    void startTick(object, 2.2);
+    for (let i = 0; i < 8; i += 1) {
+      for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+      await settle();
+    }
+    expect(inflight()).toBe(0);
+    const applied = (
+      object as unknown as { _appliedQuality: Map<string, string> }
+    )._appliedQuality;
+    expect(applied.get('surface')).toBe(
+      system.resolveSurfaceQuality(EARTH, 2.2)
+    );
+  });
 });

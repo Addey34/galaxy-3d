@@ -32,6 +32,8 @@ export interface RenderScaleGovernor {
   /** Une image de `frameMs` terminée à l'instant `now` (ms) ; rend la nouvelle échelle si elle change. */
   push(frameMs: number, now: number): RenderScale | null;
   readonly scale: RenderScale;
+  /** Repart de zéro à l'échelle donnée : fenêtre, délais, verrou de remontée. Rien de l'état passé ne survit. */
+  reset(scale?: RenderScale): void;
 }
 
 export function createRenderScaleGovernor(
@@ -59,6 +61,14 @@ export function createRenderScaleGovernor(
     get scale() {
       return RENDER_SCALE_LEVELS[level]!;
     },
+    reset(scale = 1) {
+      level = Math.max(0, RENDER_SCALE_LEVELS.indexOf(scale));
+      samples = [];
+      lastChange = -Infinity;
+      lastUp = -Infinity;
+      lockUntil = -Infinity;
+      lockMs = LOCK_BASE_MS;
+    },
     push(frameMs, now) {
       if (!(frameMs > 0) || frameMs > MAX_FRAME_MS) return null;
       samples.push({ t: now, ms: frameMs });
@@ -85,4 +95,85 @@ export function createRenderScaleGovernor(
       return null;
     },
   };
+}
+
+/** Le plus proche échelon de la grille (une échelle étrangère, fixée à la main, ne désynchronise pas le gouverneur). */
+function nearestScale(value: number): RenderScale {
+  return RENDER_SCALE_LEVELS.reduce((best, level) =>
+    Math.abs(level - value) < Math.abs(best - value) ? level : best
+  );
+}
+
+/** Ce que le contrôleur lit et applique : le mode de qualité, la session XR, l'échelle réellement posée. */
+export interface RenderScaleEnvironment {
+  /** Vrai en qualité `auto` ; un choix explicite de l'utilisateur le rend faux. */
+  isAuto(): boolean;
+  isXR(): boolean;
+  current(): number;
+  apply(scale: number): void;
+}
+
+/**
+ * LE GOUVERNEUR ET L'ÉCHELLE RÉELLEMENT APPLIQUÉE RESTENT D'ACCORD (GAL-MOBILE-RESILIENCE-001, finalisation). Le
+ * gouverneur ne sait rien de ce qui change l'échelle hors de lui : un choix de qualité explicite la rend à 1, la
+ * session XR interrompt les images, une échelle fixée à la main la déplace. Le contrôleur tient donc l'invariant :
+ * avant chaque décision, l'état du gouverneur est celui de l'échelle posée, et toute sortie d'un mode non automatique
+ * ou de la XR repart d'un état NEUF (aucune fenêtre, aucun délai, aucun verrou hérité d'avant).
+ */
+export function createRenderScaleController(env: RenderScaleEnvironment): {
+  frame(frameMs: number, now: number): void;
+  readonly governor: RenderScaleGovernor;
+} {
+  const governor = createRenderScaleGovernor();
+  let suspended = false;
+  return {
+    governor,
+    frame(frameMs, now) {
+      if (env.isXR()) {
+        suspended = true;
+        return;
+      }
+      if (!env.isAuto()) {
+        // Préférence explicite : pleine résolution, gouverneur remis à zéro, repris neuf au retour en auto.
+        if (env.current() !== 1) env.apply(1);
+        governor.reset(1);
+        suspended = true;
+        return;
+      }
+      const posed = nearestScale(env.current());
+      if (suspended || governor.scale !== posed) {
+        governor.reset(posed);
+        suspended = false;
+        // La première image après une interruption n'est pas une mesure de rendu (XR, bascule de mode).
+        return;
+      }
+      const next = governor.push(frameMs, now);
+      if (next !== null) env.apply(next);
+    },
+  };
+}
+
+export type RenderScaleMode =
+  { kind: 'off' } | { kind: 'fixed'; scale: number } | { kind: 'auto' };
+
+/**
+ * Le MODE de l'échelle de résolution, d'une seule règle (nommée, testée) :
+ *  - `?render-scale=off` : pleine résolution ; `=0.75`, `=0.5` : échelle fixée (A/B) ; `=auto` : le gouverneur ;
+ *  - sans paramètre : le gouverneur pour un visiteur, MAIS pleine résolution constante pour un navigateur piloté
+ *    (`navigator.webdriver`) : 18 spécifications e2e mesurent des pixels, et leur résultat ne doit pas dépendre de la
+ *    vitesse du processeur du runner (`terminator.spec.ts`, rougi sinon). Le chemin adaptatif se qualifie en
+ *    demandant `?render-scale=auto`.
+ */
+export function resolveRenderScaleMode(
+  search: string,
+  webdriver: boolean
+): RenderScaleMode {
+  const raw = new URLSearchParams(search).get('render-scale');
+  if (raw === 'off') return { kind: 'off' };
+  if (raw === 'auto') return { kind: 'auto' };
+  if (raw !== null) {
+    const scale = Number(raw);
+    return scale > 0 && scale <= 1 ? { kind: 'fixed', scale } : { kind: 'off' };
+  }
+  return webdriver ? { kind: 'off' } : { kind: 'auto' };
 }

@@ -72,3 +72,128 @@ describe('gouverneur de résolution', () => {
     expect(tail.out.length).toBeLessThanOrEqual(2);
   });
 });
+
+import {
+  createRenderScaleController,
+  resolveRenderScaleMode,
+} from './renderScale';
+
+describe('reset du gouverneur', () => {
+  it('efface fenêtre, délais et verrou : repart neuf à l’échelle donnée', () => {
+    const g = createRenderScaleGovernor();
+    play(g, 0, 60, 120);
+    expect(g.scale).toBe(0.5);
+    g.reset(1);
+    expect(g.scale).toBe(1);
+    // Neuf : pas de délai hérité, une nouvelle descente est possible tout de suite après 6 images lentes.
+    const out = play(g, 0, 2, 120).out;
+    expect(out[0]?.[1]).toBe(0.75);
+  });
+});
+
+/** Un environnement simulé : mode de qualité, XR, échelle posée. */
+function makeEnv() {
+  const state = { auto: true, xr: false, scale: 1, applied: [] as number[] };
+  return {
+    state,
+    env: {
+      isAuto: () => state.auto,
+      isXR: () => state.xr,
+      current: () => state.scale,
+      apply: (s: number) => {
+        state.scale = s;
+        state.applied.push(s);
+      },
+    },
+  };
+}
+function run(
+  c: ReturnType<typeof createRenderScaleController>,
+  from: number,
+  seconds: number,
+  ms: number
+): number {
+  let t = from;
+  while (t < from + seconds * 1000) {
+    t += ms;
+    c.frame(ms, t);
+  }
+  return t;
+}
+
+describe('contrôleur : le gouverneur suit l’échelle réellement posée', () => {
+  it('auto dégradé -> qualité explicite -> retour auto : pleine résolution, puis état neuf', () => {
+    const { state, env } = makeEnv();
+    const c = createRenderScaleController(env);
+    let t = run(c, 0, 40, 120);
+    expect(state.scale).toBe(0.5);
+    // Qualité explicite : 1 immédiatement, gouverneur remis à zéro, aucune descente pendant le choix.
+    state.auto = false;
+    t = run(c, t, 10, 120);
+    expect(state.scale).toBe(1);
+    expect(c.governor.scale).toBe(1);
+    // Retour en auto, appareil encore lent : descend de nouveau, sans verrou ni fenêtre hérités.
+    state.auto = true;
+    state.applied.length = 0;
+    run(c, t, 30, 120);
+    expect(state.applied[0]).toBe(0.75);
+    expect(state.scale).toBe(0.5);
+  });
+
+  it('retour en auto sur un appareil rapide : reste à 1 (rien d’hérité)', () => {
+    const { state, env } = makeEnv();
+    const c = createRenderScaleController(env);
+    let t = run(c, 0, 40, 120);
+    state.auto = false;
+    t = run(c, t, 5, 16);
+    state.auto = true;
+    state.applied.length = 0;
+    run(c, t, 60, 16);
+    expect(state.applied).toEqual([]);
+    expect(state.scale).toBe(1);
+  });
+
+  it('XR : les images sont ignorées, la reprise repart neuve', () => {
+    const { state, env } = makeEnv();
+    const c = createRenderScaleController(env);
+    let t = run(c, 0, 40, 120);
+    expect(state.scale).toBe(0.5);
+    state.xr = true;
+    state.applied.length = 0;
+    t = run(c, t, 30, 120);
+    expect(state.applied).toEqual([]);
+    state.xr = false;
+    // La première image après la session n'est pas une mesure ; l'état est resynchronisé sur l'échelle posée.
+    run(c, t, 0.2, 120);
+    expect(c.governor.scale).toBe(0.5);
+  });
+
+  it('une échelle changée hors du gouverneur le resynchronise', () => {
+    const { state, env } = makeEnv();
+    const c = createRenderScaleController(env);
+    run(c, 0, 3, 16);
+    state.scale = 0.75; // ?render-scale fixé à la main, ou autre code
+    c.frame(16, 3016);
+    expect(c.governor.scale).toBe(0.75);
+  });
+});
+
+describe('mode de l’échelle de résolution', () => {
+  it('visiteur : auto ; navigateur piloté : constant ; ?render-scale explicite l’emporte', () => {
+    expect(resolveRenderScaleMode('', false)).toEqual({ kind: 'auto' });
+    expect(resolveRenderScaleMode('', true)).toEqual({ kind: 'off' });
+    expect(resolveRenderScaleMode('?render-scale=auto', true)).toEqual({
+      kind: 'auto',
+    });
+    expect(resolveRenderScaleMode('?render-scale=off', false)).toEqual({
+      kind: 'off',
+    });
+    expect(resolveRenderScaleMode('?render-scale=0.5', true)).toEqual({
+      kind: 'fixed',
+      scale: 0.5,
+    });
+    expect(resolveRenderScaleMode('?render-scale=7', false)).toEqual({
+      kind: 'off',
+    });
+  });
+});

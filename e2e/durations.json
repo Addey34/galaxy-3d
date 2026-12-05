@@ -91,7 +91,7 @@
     "e2e/regionalImagery.spec.ts": 270,
     "e2e/regionalImageryMoon.spec.ts": 292,
     "e2e/renderCost.spec.ts": 55,
-    "e2e/renderScale.spec.ts": 60,
+    "e2e/renderScale.spec.ts": 40,
     "e2e/satelliteLayer.spec.ts": 106,
     "e2e/satelliteSelection.spec.ts": 185,
     "e2e/satelliteTracking.spec.ts": 368,
