@@ -81,6 +81,7 @@ import { textureLodDistance } from '@/core/textureLod';
 import {
   acceptLoadedTier,
   keepFinerTier,
+  MAX_LOD_RUNS_IN_FLIGHT,
   TIER_DOWNGRADE_MARGIN,
   type TextureOrigin,
 } from '@/core/lodTexturePolicy';
@@ -194,6 +195,12 @@ export default class CelestialObject {
   // l'état, et le tick suivant redemande (il était posé avant le chargement : un échec ne se rejouait jamais).
   private _lastLODQuality: string | null = null;
   private _lodPending = false;
+  /** Jeton de la DERNIÈRE intention de palier : un chargement plus ancien devient périmé quand il change. */
+  private _lodRun = 0;
+  /** Palier visé par le chargement le plus récent (déduplication d'une même intention). */
+  private _lodInflightQuality: string | null = null;
+  /** Chargements de palier en vol (au plus 2 : le périmé qui attend ses octets, et le courant). */
+  private _lodRunsInFlight = 0;
   /** Le palier posé PAR COUCHE : ce que la scène montre, que le LOD compare à ce qu'une arrivée apporte. */
   private readonly _appliedQuality = new Map<string, string>();
   /** La distance de texture du dernier tick, lue même quand un chargement est en vol : ce que la caméra veut MAINTENANT. */
@@ -219,6 +226,10 @@ export default class CelestialObject {
   // Dernière texture appliquée par clé — évite de re-uploader au GPU une résolution
   // identique (getLODTexture renvoie le même objet depuis le cache).
   private readonly _appliedTextures = new Map<string, THREE.Texture>();
+  /** Intention de l'anneau : seul le DERNIER appel de `_loadRingTexture` pose sa texture. */
+  private _ringRun = 0;
+  /** Textures d'anneau arrivées périmées : libérées par le dernier appel, sauf si c'est la sienne (cache partagé). */
+  private readonly _ringStale = new Set<THREE.Texture>();
   // Uniforms d'ombre nuageuse du matériau surface (si présent) : la cloud map y
   // est partagée pour projeter l'ombre des nuages, et l'offset suit leur dérive.
   private _cloudShadow?: CloudShadowUniforms;
@@ -1260,16 +1271,36 @@ export default class CelestialObject {
     }
   }
 
+  private _releaseRingStale(keep: THREE.Texture): void {
+    for (const stale of this._ringStale) {
+      if (stale !== keep) this.textureSystem.releaseCachedTexture(stale);
+    }
+    this._ringStale.clear();
+  }
+
   private async _loadRingTexture(normalizedDistance = 250): Promise<void> {
     const ring = this.config.ring;
     if (!ring) return;
+    const run = ++this._ringRun;
     try {
       const texture = await this.textureSystem.getRingLODTexture(
         ring.textures ?? ringTexturePath(this.name),
         ring.textureResolutions,
         normalizedDistance
       );
-      if (this._appliedTextures.get('ring') === texture) return;
+      // Une intention plus récente (chargement initial contre LOD, ou deux paliers) a pris le relais : cette
+      // texture ne se pose pas. Elle n'est pas libérée ici (le cache partage l'objet avec une requête de même
+      // palier encore en vol) : le dernier appel s'en charge.
+      if (run !== this._ringRun) {
+        if (this._appliedTextures.get('ring') !== texture)
+          this._ringStale.add(texture);
+        return;
+      }
+      if (this._appliedTextures.get('ring') === texture) {
+        this._ringStale.delete(texture);
+        this._releaseRingStale(texture);
+        return;
+      }
       const ringMesh = this.layers.get('ring');
       if (!ringMesh) return;
       texture.wrapS = THREE.ClampToEdgeWrapping;
@@ -1287,7 +1318,12 @@ export default class CelestialObject {
       material.emissiveMap = texture;
       material.emissiveIntensity = 0.6;
       material.needsUpdate = true;
+      const previous = this._appliedTextures.get('ring');
       this._appliedTextures.set('ring', texture);
+      if (previous && previous !== texture)
+        this.textureSystem.releaseCachedTexture(previous);
+      this._ringStale.delete(texture);
+      this._releaseRingStale(texture);
     } catch {
       Logger.warn(`[CelestialObject] Ring texture failed for ${this.name}`);
     }
@@ -1860,7 +1896,6 @@ export default class CelestialObject {
         ? textureLodDistance(normalizedDistance, camera.fov)
         : normalizedDistance;
     this._wantedTextureDistance = textureDistance;
-    if (this._lodPending) return;
 
     // On ne recharge que si le PALIER de qualité change réellement. Comparer la distance
     // brute (± threshold) relançait un chargement au moindre déplacement autour d'un seuil
@@ -1910,7 +1945,18 @@ export default class CelestialObject {
     )
       return;
 
+    // Un chargement est déjà en vol : la MÊME intention n'est pas redemandée, mais une intention PLUS RÉCENTE
+    // (autre palier) ne l'attend plus : une requête lente retenait toutes les suivantes (Pluton, 1k retardé de
+    // 25 s : le 8k n'était demandé qu'après). Au plus deux chargements : le périmé et le courant.
+    if (this._lodPending && (nextQuality ?? null) === this._lodInflightQuality)
+      return;
+    if (this._lodRunsInFlight >= MAX_LOD_RUNS_IN_FLIGHT) return;
+
+    const run = ++this._lodRun;
+    const superseded = (): boolean => run !== this._lodRun;
+    this._lodRunsInFlight += 1;
     this._lodPending = true;
+    this._lodInflightQuality = nextQuality ?? null;
     this.lastLODNormalizedDistance = textureDistance;
 
     const generation = this._editionGeneration;
@@ -1920,6 +1966,11 @@ export default class CelestialObject {
     let failed = false;
     try {
       for (const textureKey of Object.keys(this.config.textures ?? {})) {
+        // Une intention plus récente a pris le relais : plus aucune requête pour celle-ci.
+        if (superseded()) {
+          complete = false;
+          break;
+        }
         // Nuages réels actifs : le LOD ne remplace pas la couche `clouds` (l'image
         // satellite GIBS prime sur la texture statique versionnée).
         if (textureKey === 'clouds' && this._realCloudsActive) continue;
@@ -1954,11 +2005,16 @@ export default class CelestialObject {
           failed = true;
         }
       }
-      if (this.config.ring) await this._loadRingTexture(textureDistance);
+      if (this.config.ring && !superseded())
+        await this._loadRingTexture(textureDistance);
     } catch {
       failed = true;
     } finally {
-      if (failed) {
+      this._lodRunsInFlight -= 1;
+      // Un chargement périmé ne touche ni l'échec retenu ni le palier « courant » : ils sont à l'intention récente.
+      if (superseded()) {
+        // rien
+      } else if (failed) {
         this._lodFailure = {
           quality: nextQuality ?? null,
           at: performance.now(),
@@ -1971,7 +2027,7 @@ export default class CelestialObject {
         this._lodFailure = null;
         if (complete) this._lastLODQuality = nextQuality;
       }
-      this._lodPending = false;
+      if (!superseded()) this._lodPending = false;
     }
   }
 

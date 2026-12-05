@@ -60,7 +60,7 @@ import { setupLabOnDemand, type LabLauncher } from './ui/labLauncher';
 import type { OpticalZoomControl } from './ui/opticalZoom';
 import { ExploHud } from './ui/exploHud';
 import { SmallBodyOverlay } from './ui/smallBodyOverlay';
-import { InterstellarOverlay } from './ui/interstellarOverlay';
+import { createLazyInterstellarOverlay } from './ui/lazyInterstellarOverlay';
 import { setupSmallBodyFilters } from './ui/smallBodyFilters';
 import { GazetteerOverlay } from './ui/gazetteerOverlay';
 import { setupGazetteerToggle } from './ui/gazetteerToggle';
@@ -650,7 +650,7 @@ function wireChrome(): {
 
     // Objets interstellaires — couche instrument 2D active dans les DEUX modes : leur
     // trajectoire ouverte se lit justement dans la vue compressée (cf. interstellarOverlay.ts).
-    const interstellarOverlay = new InterstellarOverlay();
+    const interstellarOverlay = createLazyInterstellarOverlay();
     interstellarOverlay.setPositionSource(horizonsEphemeris);
     interstellarOverlay.mount();
     interstellarOverlay.setActive(true);

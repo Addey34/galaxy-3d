@@ -738,6 +738,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le chargeur des formations nommées et de leurs observations (`config/placeObservations`) est partagé par deux morceaux hors démarrage, les blocs de fiche (`cardBlocks`) et la recherche typée (`paletteSearch`, qui y lit la position d'une formation choisie) : Vite l'en a sorti en morceau commun au lot 47, et il n'est chargé qu'avec l'un d'eux.",
   },
   {
+    chunk: 'interstellarOverlay',
+    reason:
+      "la couche des objets interstellaires (marqueurs, noms, hyperboles) n'arrive que lorsqu'un objet est montré, sélectionné ou tracé (`ui/lazyInterstellarOverlay`, GAL-ENGINE-ADAPTIVE-002) : par défaut les trois sont masqués et rien n'est peint ; la façade du démarrage tient le canevas et le calcul des objets dormants.",
+  },
+  {
     chunk: 'modelWeatherLayers',
     reason:
       "les six couches météo de modèle (nuages, pluie, vent, température, pression, humidité) et leur socle (grille, client Open-Meteo, palette, rendu) n'arrivent qu'au premier clic sur l'une d'elles (`ui/lazyWeatherLayer`, GAL-ENGINE-ADAPTIVE-001) : toutes sont éteintes au démarrage, le panneau n'a besoin que de leur identité (`ui/modelWeatherSpecs`).",

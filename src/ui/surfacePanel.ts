@@ -36,7 +36,10 @@ import {
   type SurfaceChoiceId,
 } from './surfaceChoices';
 import EDITION_YEARS from '@/config/eoxEditionYears.json';
-import { SURFACE_PANEL_LOAD_RADII } from '@/core/layerDistances';
+import {
+  SURFACE_PANEL_LOAD_RADII,
+  SURFACE_PANEL_RELEASE_MS,
+} from '@/core/layerDistances';
 import { SKY_LOOK_SHOW_RAD } from '@/core/skyLook';
 import type {
   PlanetarySurfaceEngine,
@@ -535,7 +538,38 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     );
   };
 
+  /** Quand la caméra a dépassé la distance de chargement (ms), `null` tant qu'elle est en deçà. */
+  let farSince: number | null = null;
+  let parked = false;
+  /**
+   * Trop loin : le moteur SUSPEND (carreaux retenus, rien demandé, badge éteint) et ne se détache qu'après
+   * `SURFACE_PANEL_RELEASE_MS`, ou tout de suite s'il n'a rien à retenir. Les nuages et les bâtiments, eux, sont
+   * relâchés comme avant.
+   */
+  const releaseFar = (): void => {
+    const now = performance.now();
+    farSince ??= now;
+    if (
+      !engine ||
+      !engine.hasTiles ||
+      now - farSince >= SURFACE_PANEL_RELEASE_MS
+    ) {
+      disable();
+      return;
+    }
+    engine.suspend();
+    // Une seule fois par éloignement : ni les nuages ni les bâtiments ne se relâchent à chaque image.
+    if (parked) return;
+    parked = true;
+    cloudShell?.release();
+    buildings?.suspend();
+    state = null;
+    renderBadge();
+  };
+
   const disable = (): void => {
+    farSince = null;
+    parked = false;
     engine?.detach();
     cloudShell?.release();
     buildings?.suspend();
@@ -645,9 +679,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     // Rien n'est chargé, et surtout rien n'est DEMANDÉ, tant que le corps n'occupe pas
     // l'écran : survoler Jupiter de loin ne doit coûter aucune requête.
     if (distance / renderedRadius > SURFACE_PANEL_LOAD_RADII) {
-      if (engine?.attachedBody) disable();
+      if (engine?.attachedBody) releaseFar();
       return;
     }
+    farSince = null;
+    parked = false;
 
     if (!engine) {
       // Un seul essai de chargement : ce bloc tourne à chaque image, et un échec (hors ligne
