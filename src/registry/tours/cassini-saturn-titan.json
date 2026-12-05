@@ -17,10 +17,10 @@
       "scale": 1
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "2004-07-01T02:36:40Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "cassini",
+      "event": "orbit-insertion",
+      "body": "saturn"
     },
     {
       "kind": "flyTo",
@@ -85,10 +85,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "2017-09-15T10:44:33Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "cassini",
+      "event": "surface-contact",
+      "body": "saturn"
     },
     {
       "kind": "flyTo",
@@ -103,6 +103,19 @@
         "fr": "15 septembre 2017. Après 22 orbites glissées entre la planète et ses anneaux depuis avril, Cassini plonge dans Saturne. La NASA date la perte de contact vers 10:31 UTC à Saturne ; le dernier signal a atteint la Terre environ 83 minutes plus tard. La trajectoire d’Horizons, prolongée au-delà, franchit le niveau de 1 bar à 10:45:33 UTC : la scène s’ouvre une minute avant, en regardant Saturne depuis la direction de la sonde, à 1,5 rayon, bien plus loin qu’elle.",
         "es": "15 de septiembre de 2017. Tras 22 órbitas deslizadas entre el planeta y sus anillos desde abril, la Cassini se zambulle en Saturno. La NASA fecha la pérdida de contacto hacia las 10:31 UTC en Saturno; la última señal llegó a la Tierra unos 83 minutos después. La trayectoria de Horizons, prolongada más allá, cruza el nivel de 1 bar a las 10:45:33 UTC: la escena se abre un minuto antes, mirando Saturno desde la dirección de la sonda, a 1,5 radios, mucho más lejos que ella.",
         "pt-BR": "15 de setembro de 2017. Depois de 22 órbitas passadas entre o planeta e seus anéis desde abril, a Cassini mergulha em Saturno. A NASA data a perda de contato por volta das 10:31 UTC em Saturno; o último sinal chegou à Terra cerca de 83 minutos depois. A trajetória do Horizons, prolongada além, cruza o nível de 1 bar às 10:45:33 UTC: a cena abre um minuto antes, olhando Saturno a partir da direção da sonda, a 1,5 raio, bem mais longe do que ela."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "cassini"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória."
       }
     },
     {

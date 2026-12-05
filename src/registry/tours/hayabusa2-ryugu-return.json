@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "hayabusa2-ryugu-return",
+  "title": {
+    "en": "Hayabusa2: Earth, Ryugu and back",
+    "fr": "Hayabusa2, la Terre, Ryugu et le retour",
+    "es": "Hayabusa2, la Tierra, Ryugu y el regreso",
+    "pt-BR": "Hayabusa2, a Terra, Ryugu e a volta"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "hayabusa2",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "hayabusa2",
+      "distanceRadii": 1.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 December 2015, 10:07:53 UTC. Hayabusa2 was launched on 3 December 2014: one year to the day later it passes 9,521 km from the centre of the Earth, at 9.74 km/s, on the Horizons trajectory. The Earth’s gravity bends its path towards the asteroid Ryugu.",
+        "fr": "3 décembre 2015, 10:07:53 UTC. Hayabusa2 a été lancée le 3 décembre 2014 : un an jour pour jour plus tard, elle passe à 9 521 km du centre de la Terre, à 9,74 km/s, sur la trajectoire d’Horizons. La gravité de la Terre courbe sa route vers l’astéroïde Ryugu.",
+        "es": "3 de diciembre de 2015, 10:07:53 UTC. La Hayabusa2 se lanzó el 3 de diciembre de 2014: un año exacto después pasa a 9 521 km del centro de la Tierra, a 9,74 km/s, en la trayectoria de Horizons. La gravedad de la Tierra curva su ruta hacia el asteroide Ryugu.",
+        "pt-BR": "3 de dezembro de 2015, 10:07:53 UTC. A Hayabusa2 foi lançada em 3 de dezembro de 2014: um ano exato depois passa a 9 521 km do centro da Terra, a 9,74 km/s, na trajetória do Horizons. A gravidade da Terra curva seu caminho rumo ao asteroide Ryugu."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ryugu"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Ryugu, shown with the shape model published from the mission’s own images. Its credit is displayed with the model. Galaxy’s lists hold no encounter of Hayabusa2 with Ryugu (the detection is marked unresolved), so the arrival and the sampling are not played and no date is given for them here: this view shows the asteroid, not the probe beside it.",
+        "fr": "Ryugu, montré avec le modèle de forme publié à partir des images de la mission elle-même. Son crédit est affiché avec le modèle. Les listes de Galaxy ne portent aucune rencontre de Hayabusa2 avec Ryugu (la détection est marquée non résolue) : l’arrivée et le prélèvement ne sont donc pas joués et aucune date n’en est donnée ici. Cette vue montre l’astéroïde, pas la sonde à ses côtés.",
+        "es": "Ryugu, mostrado con el modelo de forma publicado a partir de las imágenes de la propia misión. Su crédito se muestra junto al modelo. Las listas de Galaxy no recogen ningún encuentro de la Hayabusa2 con Ryugu (la detección está marcada como no resuelta), así que la llegada y la toma de muestras no se reproducen y aquí no se da ninguna fecha para ellas. Esta vista muestra el asteroide, no la sonda a su lado.",
+        "pt-BR": "Ryugu, mostrado com o modelo de forma publicado a partir das imagens da própria missão. O crédito aparece junto ao modelo. As listas do Galaxy não trazem nenhum encontro da Hayabusa2 com Ryugu (a detecção está marcada como não resolvida), então a chegada e a coleta de amostras não são reproduzidas e nenhuma data é dada para elas aqui. Esta vista mostra o asteroide, não a sonda ao lado."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "hayabusa2",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 2
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "hayabusa2",
+      "distanceRadii": 1.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 December 2020, 17:32:00 UTC. The return to Earth: 6,712 km from the centre at 11.74 km/s, against 9.74 km/s on the way out. Hayabusa2 returned the capsule with its sample in 2020; the capsule has no trajectory of its own in Galaxy, so it is told here, not shown.",
+        "fr": "5 décembre 2020, 17:32:00 UTC. Le retour vers la Terre : 6 712 km du centre à 11,74 km/s, contre 9,74 km/s à l’aller. Hayabusa2 a rapporté la capsule avec son échantillon en 2020 ; la capsule n’a pas de trajectoire propre dans Galaxy, elle est donc racontée ici, pas montrée.",
+        "es": "5 de diciembre de 2020, 17:32:00 UTC. El regreso a la Tierra: 6 712 km del centro a 11,74 km/s, frente a 9,74 km/s a la ida. La Hayabusa2 devolvió la cápsula con su muestra en 2020; la cápsula no tiene trayectoria propia en Galaxy, así que se cuenta aquí, no se muestra.",
+        "pt-BR": "5 de dezembro de 2020, 17:32:00 UTC. A volta à Terra: 6 712 km do centro a 11,74 km/s, contra 9,74 km/s na ida. A Hayabusa2 devolveu a cápsula com a amostra em 2020; a cápsula não tem trajetória própria no Galaxy, então é contada aqui, não mostrada."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it; the launch date is the NSSDCA’s. Galaxy has no 3D model of Hayabusa2, so none is drawn: the cameras use only the probe’s position.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées ; la date de lancement est celle du NSSDCA. Galaxy n’a pas de modèle 3D de Hayabusa2, aucun n’est donc dessiné : les caméras n’utilisent que la position de la sonde.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella; la fecha de lanzamiento es la del NSSDCA. Galaxy no tiene un modelo 3D de Hayabusa2, así que no se dibuja ninguno: las cámaras solo usan la posición de la sonda.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela; a data de lançamento é a do NSSDCA. O Galaxy não tem modelo 3D de Hayabusa2, então nenhum é desenhado: as câmeras usam só a posição da sonda."
+      }
+    }
+  ]
+}

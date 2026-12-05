@@ -71,19 +71,25 @@ describe('new-horizons-pluto : la rencontre, confrontée au relevé des survols'
     expect(flyby).toBeDefined();
   });
 
-  it('saute à l’instant mesuré du plus près, et à deux autres instants proches', () => {
+  // GAL-MISSION-COVERAGE-003 : le plus près est NOMMÉ (événement de mission), plus recopié en date.
+  const isClosest = (step: TourStep) =>
+    step.kind === 'jumpToMissionEvent' &&
+    step.craft === 'new-horizons' &&
+    step.event === 'flyby' &&
+    step.body === 'pluto';
+
+  it('saute à l’instant mesuré du plus près (par son nom), et à deux autres instants proches', () => {
+    expect(steps.some(isClosest)).toBe(true);
     const jumps = steps.flatMap((step, index) =>
       step.kind === 'jumpToDate' ? [{ index, time: step.date.getTime() }] : []
     );
-    expect(jumps.map((jump) => jump.time)).toContain(closest);
+    expect(jumps).toHaveLength(2);
     for (const jump of jumps)
       expect(Math.abs(jump.time - closest)).toBeLessThanOrEqual(2 * 3600e3);
   });
 
   it('place la caméra à la distance MESURÉE au plus près, en rayons de Pluton', () => {
-    const at = steps.findIndex(
-      (step) => step.kind === 'jumpToDate' && step.date.getTime() === closest
-    );
+    const at = steps.findIndex(isClosest);
     const frame = steps
       .slice(at + 1)
       .find((step) => step.kind === 'flyTo' && step.from === 'new-horizons');
@@ -113,9 +119,7 @@ describe('new-horizons-pluto : la rencontre, confrontée au relevé des survols'
   it.each(LOCALES)(
     '%s : les chiffres des légendes sont ceux du relevé',
     (locale) => {
-      const at = steps.findIndex(
-        (step) => step.kind === 'jumpToDate' && step.date.getTime() === closest
-      );
+      const at = steps.findIndex(isClosest);
       const text = captionAfter(steps, at, locale);
       expect(text).toMatch(numberPattern(flyby.closestKm, 0));
       expect(text).toMatch(numberPattern(flyby.speedKmS, 2));

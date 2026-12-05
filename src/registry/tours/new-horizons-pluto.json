@@ -38,10 +38,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "2015-07-14T11:48:29Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "new-horizons",
+      "event": "flyby",
+      "body": "pluto"
     },
     {
       "kind": "flyTo",
@@ -65,6 +65,19 @@
         "fr": "La surface est une carte globale assemblée à partir d’images de New Horizons prises entre janvier et novembre 2015 et publiée en juillet 2017 : elle est identique à toutes les dates simulées, et ce n’est pas ce que la sonde a vu à cet instant.",
         "es": "La superficie es un mapa global construido con imágenes de New Horizons tomadas entre enero y noviembre de 2015 y publicado en julio de 2017: es el mismo en cualquier fecha simulada, y no es lo que la sonda vio en ese instante.",
         "pt-BR": "A superfície é um mapa global construído com imagens da New Horizons feitas entre janeiro e novembro de 2015 e publicado em julho de 2017: é o mesmo em qualquer data simulada, e não é o que a sonda viu nesse instante."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "new-horizons"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória."
       }
     },
     {

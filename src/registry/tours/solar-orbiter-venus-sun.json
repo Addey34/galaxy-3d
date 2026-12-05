@@ -1,0 +1,114 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "solar-orbiter-venus-sun",
+  "title": {
+    "en": "Solar Orbiter: Venus shapes the orbit",
+    "fr": "Solar Orbiter, Vénus façonne l’orbite",
+    "es": "Solar Orbiter, Venus da forma a la órbita",
+    "pt-BR": "Solar Orbiter, Vênus molda a órbita"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "solar-orbiter",
+      "event": "flyby",
+      "body": "venus",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "solar-orbiter",
+      "distanceRadii": 2.23
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "27 December 2020, 12:39:20 UTC. Solar Orbiter, launched on 10 February 2020, makes the first of the 8 Venus flybys of the list derived from Horizons (4 of them after 13 November 2026, the day the list was read): 13,489 km from the centre of Venus, at 13.50 km/s relative to the planet. Each pass reshapes the probe’s orbit around the Sun. The camera looks at Venus from the direction of the probe.",
+        "fr": "27 décembre 2020, 12:39:20 UTC. Solar Orbiter, lancée le 10 février 2020, réalise le premier des 8 survols de Vénus de la liste dérivée d’Horizons (4 d’entre eux après le 13 novembre 2026, jour où la liste a été lue) : 13 489 km du centre de Vénus, à 13,50 km/s par rapport à la planète. Chaque passage remodèle l’orbite de la sonde autour du Soleil. La caméra regarde Vénus depuis la direction de la sonde.",
+        "es": "27 de diciembre de 2020, 12:39:20 UTC. Solar Orbiter, lanzada el 10 de febrero de 2020, realiza el primero de los 8 sobrevuelos de Venus de la lista derivada de Horizons (4 de ellos después del 13 de noviembre de 2026, día en que se leyó la lista): 13 489 km del centro de Venus, a 13,50 km/s respecto al planeta. Cada paso remodela la órbita de la sonda alrededor del Sol. La cámara mira Venus desde la dirección de la sonda.",
+        "pt-BR": "27 de dezembro de 2020, 12:39:20 UTC. A Solar Orbiter, lançada em 10 de fevereiro de 2020, faz o primeiro dos 8 sobrevoos de Vênus da lista derivada do Horizons (4 deles depois de 13 de novembro de 2026, dia em que a lista foi lida): 13 489 km do centro de Vênus, a 13,50 km/s em relação ao planeta. Cada passagem remodela a órbita da sonda em torno do Sol. A câmera olha Vênus a partir da direção da sonda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "solar-orbiter",
+      "event": "perihelion",
+      "occurrence": 4
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "26 March 2022, 11:49:55 UTC. The 4th perihelion of the list: Solar Orbiter is 48,262,556 km from the centre of the Sun, at 64.60 km/s. From there the Sun spans 1.65° in the sky, against 0.53° seen from Earth. The camera looks at the Sun from the scene’s default distance, not from the probe.",
+        "fr": "26 mars 2022, 11:49:55 UTC. Le 4e périhélie de la liste : Solar Orbiter est à 48 262 556 km du centre du Soleil, à 64,60 km/s. De là, le Soleil s’étend sur 1,65° dans le ciel, contre 0,53° vu de la Terre. La caméra regarde le Soleil à la distance par défaut de la scène, pas depuis la sonde.",
+        "es": "26 de marzo de 2022, 11:49:55 UTC. El 4.º perihelio de la lista: Solar Orbiter está a 48 262 556 km del centro del Sol, a 64,60 km/s. Desde allí el Sol abarca 1,65° en el cielo, frente a 0,53° visto desde la Tierra. La cámara mira el Sol a la distancia predeterminada de la escena, no desde la sonda.",
+        "pt-BR": "26 de março de 2022, 11:49:55 UTC. O 4º periélio da lista: a Solar Orbiter está a 48 262 556 km do centro do Sol, a 64,60 km/s. De lá o Sol abrange 1,65° no céu, contra 0,53° visto da Terra. A câmera olha o Sol na distância padrão da cena, não a partir da sonda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "solar-orbiter",
+      "event": "flyby",
+      "body": "venus",
+      "occurrence": 4
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "solar-orbiter",
+      "distanceRadii": 1.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "18 February 2025, 20:48:46 UTC. The 4th Venus flyby of the list: 6,430 km from the centre of Venus, at 21.02 km/s, less than half the distance of the first (13,489 km).",
+        "fr": "18 février 2025, 20:48:46 UTC. Le 4e survol de Vénus de la liste : 6 430 km du centre de Vénus, à 21,02 km/s, moins de la moitié de la distance du premier (13 489 km).",
+        "es": "18 de febrero de 2025, 20:48:46 UTC. El 4.º sobrevuelo de Venus de la lista: 6 430 km del centro de Venus, a 21,02 km/s, menos de la mitad de la distancia del primero (13 489 km).",
+        "pt-BR": "18 de fevereiro de 2025, 20:48:46 UTC. O 4º sobrevoo de Vênus da lista: 6 430 km do centro de Vênus, a 21,02 km/s, menos da metade da distância do primeiro (13 489 km)."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "solar-orbiter",
+      "event": "flyby",
+      "body": "venus",
+      "occurrence": 5
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "solar-orbiter",
+      "distanceRadii": 1.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 December 2026, 22:57:48 UTC. Predicted, not observed: this pass was still ahead on 13 November 2026, the day the trajectory was read. The instant, 6,997 km from the centre of Venus at 20.82 km/s, is computed on a trajectory published by JPL ahead of time and will move with its revisions. Galaxy has not checked it against an ESA announcement.",
+        "fr": "24 décembre 2026, 22:57:48 UTC. Prédit, pas observé : ce passage était encore à venir le 13 novembre 2026, jour où la trajectoire a été lue. L’instant, à 6 997 km du centre de Vénus à 20,82 km/s, est calculé sur une trajectoire publiée d’avance par le JPL et bougera avec ses révisions. Galaxy ne l’a pas confronté à une annonce de l’ESA.",
+        "es": "24 de diciembre de 2026, 22:57:48 UTC. Previsto, no observado: este paso aún estaba por venir el 13 de noviembre de 2026, día en que se leyó la trayectoria. El instante, a 6 997 km del centro de Venus a 20,82 km/s, se calcula sobre una trayectoria publicada por adelantado por el JPL y cambiará con sus revisiones. Galaxy no lo ha confrontado con un anuncio de la ESA.",
+        "pt-BR": "24 de dezembro de 2026, 22:57:48 UTC. Previsto, não observado: esta passagem ainda estava por vir em 13 de novembro de 2026, dia em que a trajetória foi lida. O instante, a 6 997 km do centro de Vênus a 20,82 km/s, é calculado em uma trajetória publicada com antecedência pelo JPL e mudará com suas revisões. O Galaxy não o confrontou com um anúncio da ESA."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it; the launch date is the NSSDCA’s. Galaxy has no 3D model of Solar Orbiter, so none is drawn: the cameras use only the probe’s position.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées ; la date de lancement est celle du NSSDCA. Galaxy n’a pas de modèle 3D de Solar Orbiter, aucun n’est donc dessiné : les caméras n’utilisent que la position de la sonde.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella; la fecha de lanzamiento es la del NSSDCA. Galaxy no tiene un modelo 3D de Solar Orbiter, así que no se dibuja ninguno: las cámaras solo usan la posición de la sonda.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela; a data de lançamento é a do NSSDCA. O Galaxy não tem modelo 3D de Solar Orbiter, então nenhum é desenhado: as câmeras usam só a posição da sonda."
+      }
+    }
+  ]
+}
