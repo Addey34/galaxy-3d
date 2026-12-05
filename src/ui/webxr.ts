@@ -20,13 +20,24 @@ import {
 } from './webxrLocomotion';
 import {
   aimController,
-  computeTeleportTarget,
+  controllerRaycaster,
   createReticle,
   setupControllerSelection,
   type WebXRReticle,
   type WebXRSelectionHandle,
 } from './webxrSelection';
-import { createInfoPanel, type XRInfoPanel } from './webxrInfoPanel';
+import {
+  CAPTION_PANEL,
+  createInfoPanel,
+  type XRInfoPanel,
+} from './webxrInfoPanel';
+import { createComfortFade } from './webxrComfort';
+import { createDestinationMenu } from './webxrMenu';
+import { xrTourBridge, type TourXRView } from './xrTourBridge';
+import { TeleportHistory, planTeleport, samePlace } from '@/core/xrTeleport';
+import { wrapLines } from '@/core/xrPanelText';
+import { loadDeferredMessages } from '@/i18n/deferredMessages';
+import { hasDebugFlag } from '@/utils/debugFlags';
 import { CAMERA_SETTINGS } from '@/config/engine';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
@@ -54,20 +65,152 @@ export function attachWebXR(
     const infoPanel: XRInfoPanel = createInfoPanel();
     scene.scene.add(infoPanel.mesh);
 
+    const captionPanel: XRInfoPanel = createInfoPanel(CAPTION_PANEL);
+    scene.scene.add(captionPanel.mesh);
+    // Les destinations : étoile, planètes, Lune (liste du catalogue, jamais recopiée à la main).
+    const menu = createDestinationMenu(
+      [...catalog.entries()]
+        .filter(
+          ([name, c]) =>
+            c.kind === 'star' || c.kind === 'planet' || name === 'moon'
+        )
+        .map(([name]) => ({ name, label: bodyDisplayName(name) }))
+    );
+    scene.scene.add(menu.mesh);
+    let placeMenu = false;
+    const fade = createComfortFade();
+    scene.scene.add(fade.mesh);
+    const history = new TeleportHistory();
     const locomotion = new PlayerLocomotionController();
+    let pendingFocus: string | null = null;
+    let tourView: TourXRView | null = null;
+    let unsubTour: (() => void) | null = null;
+    let placeCaption = false;
+    let captionKey = '';
+    let captionLines: string[] = [];
     let controllers: THREE.XRTargetRaySpace[] = [];
     let reticles: WebXRReticle[] = [];
     let selectionHandles: WebXRSelectionHandle[] = [];
     let unsubFrame: (() => void) | null = null;
     let lastTime: number | null = null;
 
+    /** Place le joueur devant le corps (position lue maintenant) ; `record` garde la place quittée pour le retour. */
+    const moveNear = (name: string, record: boolean): void => {
+      const body = scene.getBody(name);
+      if (!body) return;
+      body.group.updateWorldMatrix(true, false);
+      const pos = body.group.getWorldPosition(new THREE.Vector3());
+      const mode = getMode();
+      const viewDistance =
+        body.cameraDistance?.[mode] ?? CAMERA_SETTINGS.defaultBodyDistance;
+      const from = locomotion.state.offset;
+      const to = planTeleport(
+        [pos.x, pos.y, pos.z],
+        viewDistance,
+        body.getFrameRadius(mode),
+        [from.x, from.y, from.z]
+      );
+      if (samePlace(to, [from.x, from.y, from.z])) return;
+      if (record) history.push([from.x, from.y, from.z]);
+      locomotion.state.offset.set(to[0], to[1], to[2]);
+      locomotion.applyOffset(camera.renderer);
+    };
+
+    /**
+     * Saut discret du joueur devant un corps : fondu court, arrivée à la distance de cadrage du corps (jamais
+     * sous `MIN_APPROACH_RADII` rayons), position quittée gardée pour le retour. La position du corps est lue
+     * AU PLUS NOIR, pas au départ : à grande vitesse du temps elle a bougé pendant le fondu.
+     */
+    const teleportTo = (name: string): boolean => {
+      if (!scene.getBody(name)) return false;
+      const started = fade.start(() => moveNear(name, true));
+      if (!started) pendingFocus = name; // un fondu court est en cours : le dernier ordre passe ensuite
+      return true;
+    };
+
+    const goBack = (): void => {
+      const place = history.pop();
+      if (!place) return;
+      fade.start(() => {
+        locomotion.state.offset.set(place[0], place[1], place[2]);
+        locomotion.applyOffset(camera.renderer);
+      });
+    };
+
+    const renderCaption = (): void => {
+      const view = tourView;
+      if (!view) {
+        captionPanel.hide();
+        captionKey = '';
+        return;
+      }
+      const body = wrapLines(view.caption, 50).slice(0, 8);
+      const foot = [
+        view.craftSkipped ? t('webxr.tour.craftSkipped') : '',
+        view.canAdvance ? t('webxr.tour.next') : '',
+      ].filter(Boolean);
+      const key = `${view.title}|${view.caption}`;
+      if (key !== captionKey) {
+        captionKey = key;
+        placeCaption = true; // posée devant le visiteur à la prochaine image : ancrée au monde, pas à la tête
+        captionPanel.hide();
+        return;
+      }
+      captionLines = foot.length ? [...body, ...foot] : body;
+      captionPanel.showAt(
+        `${view.title}  ${view.progress}`,
+        foot.length
+          ? [...body, '', ...foot.flatMap((f) => wrapLines(f, 50))]
+          : body,
+        captionPanel.mesh.position
+      );
+    };
+
+    // Instantané pour les bancs de qualification, avec le paramètre seulement (jamais en usage normal).
+    if (hasDebugFlag('debug-xr'))
+      (window as unknown as Record<string, unknown>)['__xr'] = {
+        snapshot: () => ({
+          offset: locomotion.state.offset.toArray(),
+          history: history.size,
+          fading: fade.active,
+          captionVisible: captionPanel.mesh.visible,
+          menuVisible: menu.visible,
+          captionKey,
+          captionLines,
+          presenting: camera.renderer.xr.isPresenting,
+        }),
+        bodyWorld: (name: string) => {
+          const body = scene.getBody(name);
+          if (!body) return null;
+          body.group.updateWorldMatrix(true, false);
+          return body.group.getWorldPosition(new THREE.Vector3()).toArray();
+        },
+        menuRow: (name: string) => menu.rowPosition(name)?.toArray() ?? null,
+        radius: (name: string) =>
+          scene.getBody(name)?.getFrameRadius(getMode()),
+      };
+
     camera.renderer.xr.addEventListener('sessionstart', () => {
+      void loadDeferredMessages(); // le menu et les légendes lisent des phrases hors démarrage
+      xrTourBridge.setPresenting(true);
+      xrTourBridge.onFocusRequest((body) => void teleportTo(body));
+      void loadDeferredMessages().then(() => {
+        unsubTour = xrTourBridge.subscribe((view) => {
+          tourView = view;
+          renderCaption();
+        });
+      });
+
       // Pendant la session, renderer.xr pilote seul la pose caméra (cf. CameraSystem.update) —
       // désactiver OrbitControls évite en plus que ses écouteurs pointeur/molette interfèrent.
       camera.controls.enabled = false;
 
       // En tout premier : avant tout setReferenceSpace, sinon on capturerait un espace déjà décalé.
       locomotion.captureBaseSpace(camera.renderer);
+      // L'entrée en VR est une coupure : le joueur arrive devant le corps que le bureau suivait (sinon, à
+      // l'origine de la scène, c'est-à-dire dans le Soleil en Explo), sans fondu et sans historique.
+      const startName = camera.targetName;
+      if (startName) moveNear(startName, false);
 
       controllers = [
         camera.renderer.xr.getController(0),
@@ -96,30 +239,44 @@ export function attachWebXR(
         }
 
         // Téléportation uniquement en Explo (vraie échelle = distances impraticables en vol
-        // libre) ; en Éduc la gâchette ne fait que sélectionner, le vol libre suffit à se
-        // déplacer. Réutilise cameraDistance.explo, la même distance de cadrage que le vol
-        // caméra desktop (cf. CameraSystem.getDefaultDistance).
+        // libre) ; en Éduc la gâchette ne fait que sélectionner, le vol libre suffit à se déplacer.
         if (getMode() !== 'explo' || !body) return;
-        body.group.updateWorldMatrix(true, false);
-        const bodyWorldPos = body.group.getWorldPosition(new THREE.Vector3());
-        const viewDistance =
-          body.cameraDistance?.explo ?? CAMERA_SETTINGS.defaultBodyDistance;
-        locomotion.state.offset.copy(
-          computeTeleportTarget(
-            bodyWorldPos,
-            viewDistance,
-            locomotion.state.offset
-          )
-        );
-        locomotion.applyOffset(camera.renderer);
+        teleportTo(name);
       };
+      for (const controller of controllers) {
+        // Prise (grip) : de la main gauche, ferme la visite ; sinon revient d'un cran en arrière.
+        controller.addEventListener('squeezestart', (event) => {
+          const hand = (event as unknown as { data?: XRInputSource }).data
+            ?.handedness;
+          if (hand === 'left') {
+            if (xrTourBridge.close()) return;
+            if (menu.visible) menu.hide();
+            else placeMenu = true;
+            return;
+          }
+          goBack();
+        });
+      }
       selectionHandles = controllers.map((controller) =>
         setupControllerSelection(
           controller,
           scene.scene,
           bodyNames,
           nav,
-          onSelect
+          onSelect,
+          // Visite en attente d'un geste : la gâchette gauche est « suivant », pas une sélection.
+          (c, hand) => {
+            if (menu.visible) {
+              const name = menu.pick(controllerRaycaster(c));
+              if (name) {
+                menu.hide();
+                nav.selectBody(name);
+                teleportTo(name);
+                return true;
+              }
+            }
+            return hand === 'left' && xrTourBridge.next();
+          }
         )
       );
 
@@ -148,7 +305,40 @@ export function attachWebXR(
             controller
           );
         });
+        const head = camera.renderer.xr.getCamera();
+        const headPos = head.getWorldPosition(new THREE.Vector3());
+        fade.update(headPos);
+        if (!fade.active && pendingFocus) {
+          const next = pendingFocus;
+          pendingFocus = null;
+          teleportTo(next);
+        }
+        if (placeCaption && tourView) {
+          placeCaption = false;
+          const dir = head.getWorldDirection(new THREE.Vector3());
+          captionPanel.mesh.position.copy(headPos).addScaledVector(dir, 1.3);
+          renderCaption();
+        }
+        if (placeMenu) {
+          placeMenu = false;
+          const dir = head.getWorldDirection(new THREE.Vector3());
+          menu.show(
+            headPos.clone().addScaledVector(dir, 1.1),
+            t('webxr.menu.title'),
+            t('webxr.menu.hint')
+          );
+        }
+        if (menu.visible) {
+          let aimed: string | null = null;
+          for (const c of controllers) {
+            aimed = menu.pick(controllerRaycaster(c));
+            if (aimed) break;
+          }
+          menu.highlight(aimed);
+          menu.updateBillboard(camera.camera);
+        }
         infoPanel.updateBillboard(camera.camera);
+        captionPanel.updateBillboard(camera.camera);
       });
     });
 
@@ -163,6 +353,17 @@ export function attachWebXR(
       controllers = [];
       reticles = [];
       infoPanel.hide();
+      captionPanel.hide();
+      menu.hide();
+      fade.cancel();
+      history.clear();
+      pendingFocus = null;
+      tourView = null;
+      captionKey = '';
+      unsubTour?.();
+      unsubTour = null;
+      xrTourBridge.onFocusRequest(null);
+      xrTourBridge.setPresenting(false);
       resetSnapTurnArming();
       locomotion.reset();
     });

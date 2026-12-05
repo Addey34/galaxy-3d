@@ -523,6 +523,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le cycle de vie d'une session VR (2026-11-15, GAL-PERF-001A) : contrôleurs, locomotion, sélection, panneau d'information, importé par `ui/webxrLauncher` SEULEMENT sur un appareil où `isSessionSupported('immersive-vr')` est vrai (jamais sur Safari/iOS ni sans casque). La demande de session reste synchrone dans le clic, pour garder le geste utilisateur.",
   },
   {
+    chunk: 'xrTourBridge',
+    reason:
+      "le pont entre le lecteur de visites et la session immersive (2026-12-05, GAL-IMMERSIVE-EXPLORATION-003) : un objet sans dépendance, partagé par `ui/tourPlayer` et `ui/webxr`, donc extrait en morceau à part ; il part avec l'un ou l'autre, jamais au démarrage.",
+  },
+  {
     chunk: 'guidedTour',
     reason:
       "la découverte de premier passage (2026-11-15, GAL-PERF-001A) : bulles ancrées et bouton de relance du popover d'aide, importée par `ui/tourLaunchers` tout de suite pour un premier passage, sinon à la première ouverture de l'aide.",
@@ -1002,14 +1007,14 @@ export const CONDITIONAL_START_PROFILES: readonly ConditionalStartProfile[] = [
     id: 'tour-link',
     label:
       'ouverture directe par `?tour=` : le lecteur de visites démarre la visite, et la fiche de la visite demandée (la plus lourde de la famille) est téléchargée',
-    chunks: ['tourPlayer'],
+    chunks: ['tourPlayer', 'xrTourBridge'],
     families: ['tour-'],
   },
   {
     id: 'immersive-vr',
     label:
       'navigateur compatible `immersive-vr` : le cycle de session est demandé dès la détection',
-    chunks: ['webxr'],
+    chunks: ['webxr', 'xrTourBridge'],
   },
   {
     id: 'body-link',
@@ -1021,19 +1026,19 @@ export const CONDITIONAL_START_PROFILES: readonly ConditionalStartProfile[] = [
     id: 'worst-case-body',
     label:
       "pire cas cumulé hors visite : premier passage sur l'adresse d'un corps modélisé, sur un appareil VR",
-    chunks: ['guidedTour', 'shapeGlb', 'webxr'],
+    chunks: ['guidedTour', 'shapeGlb', 'webxr', 'xrTourBridge'],
   },
   {
     id: 'worst-case',
     label:
       'pire cas cumulé : premier passage avec `?tour=` inconnu (repli sur la découverte) sur un appareil VR',
-    chunks: ['guidedTour', 'tourPlayer', 'webxr'],
+    chunks: ['guidedTour', 'tourPlayer', 'webxr', 'xrTourBridge'],
   },
   {
     id: 'worst-case-all',
     label:
       "TOUT cumulé, adresse artificielle comprise : `?tour=` inconnu ET un corps modélisé dans l'adresse (`?tour=…&body=bennu`), premier passage, appareil VR. Le chargeur glTF était dans le démarrage ordinaire avant GAL-ENGINE-HEADROOM-001 : cette ligne est celle que le gain ne réduit PAS (elle a même perdu le code ajouté pour différer les maillages). Depuis GAL-ENGINE-CAPACITY-002, le maillage de l'adresse passe par le lecteur des modèles de forme au lieu du chargeur glTF complet",
-    chunks: ['guidedTour', 'tourPlayer', 'webxr', 'shapeGlb'],
+    chunks: ['guidedTour', 'tourPlayer', 'webxr', 'shapeGlb', 'xrTourBridge'],
   },
 ];
 

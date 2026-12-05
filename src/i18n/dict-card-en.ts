@@ -436,6 +436,12 @@ export const cardEn = {
   'craft.presence.show': 'Show the model',
   'craft.presence.fill': 'Reading light (not physical)',
   'craft.presence.leave': 'Back to the overview',
+  'webxr.menu.title': 'Destinations',
+  'webxr.menu.hint': 'Point and pull the trigger · Left grip: close',
+  'webxr.tour.next': 'Left trigger: next · Left grip: close the tour',
+  'webxr.tour.wait': 'Wait for the tour to continue',
+  'webxr.tour.craftSkipped':
+    'Inspecting and approaching a spacecraft are not offered in VR: the tour goes on.',
   'craft.presence.announceShown': 'Model of {name} shown in the scene',
   'craft.button': 'Inspect in 3D',
   'craft.issButton': 'Inspect the ISS in 3D',

@@ -8,8 +8,34 @@ import * as THREE from 'three';
 
 const FONT_STACK =
   "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
-const CANVAS_W = 512;
-const CANVAS_H = 256;
+
+export interface InfoPanelSize {
+  /** Pixels du canvas. */
+  canvasW: number;
+  canvasH: number;
+  /** Taille du plan dans la scène (unités scène = mètres WebXR). */
+  planeW: number;
+  planeH: number;
+  /** Échelle des polices (1 = la fiche d'un corps). */
+  scale: number;
+}
+
+/** La fiche d'un corps : deux lignes courtes. */
+export const BODY_PANEL: InfoPanelSize = {
+  canvasW: 512,
+  canvasH: 256,
+  planeW: 0.6,
+  planeH: 0.3,
+  scale: 1,
+};
+/** La légende d'une visite : un paragraphe, lisible à 1,2 m. */
+export const CAPTION_PANEL: InfoPanelSize = {
+  canvasW: 1024,
+  canvasH: 640,
+  planeW: 1.0,
+  planeH: 0.625,
+  scale: 1.2,
+};
 
 export interface XRInfoPanel {
   mesh: THREE.Mesh;
@@ -20,19 +46,23 @@ export interface XRInfoPanel {
     worldPos: THREE.Vector3,
     bodyRadius: number
   ): void;
+  /** Pose le panneau à une position monde donnée (légende de visite posée devant le visiteur). */
+  showAt(title: string, lines: string[], worldPos: THREE.Vector3): void;
   hide(): void;
   /** À appeler chaque frame tant que le panneau est visible. */
   updateBillboard(camera: THREE.Camera): void;
 }
 
-export function createInfoPanel(): XRInfoPanel {
+export function createInfoPanel(size: InfoPanelSize = BODY_PANEL): XRInfoPanel {
+  const CANVAS_W = size.canvasW;
+  const CANVAS_H = size.canvasH;
   const canvas = document.createElement('canvas');
   canvas.width = CANVAS_W;
   canvas.height = CANVAS_H;
   const ctx = canvas.getContext('2d');
   const texture = new THREE.CanvasTexture(canvas);
   const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.6, 0.3),
+    new THREE.PlaneGeometry(size.planeW, size.planeH),
     new THREE.MeshBasicMaterial({
       map: texture,
       transparent: true,
@@ -47,16 +77,17 @@ export function createInfoPanel(): XRInfoPanel {
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
     ctx.fillStyle = 'rgba(10, 14, 22, 0.78)';
     ctx.beginPath();
-    ctx.roundRect(0, 0, CANVAS_W, CANVAS_H, 24);
+    ctx.roundRect(0, 0, CANVAS_W, CANVAS_H, 24 * size.scale);
     ctx.fill();
 
     ctx.fillStyle = 'rgba(240, 245, 255, 0.98)';
-    ctx.font = `700 40px ${FONT_STACK}`;
-    ctx.fillText(title, 28, 64);
+    const k = size.scale;
+    ctx.font = `700 ${40 * k}px ${FONT_STACK}`;
+    ctx.fillText(title, 28 * k, 64 * k);
 
     ctx.fillStyle = 'rgba(205, 220, 245, 0.88)';
-    ctx.font = `400 28px ${FONT_STACK}`;
-    lines.forEach((line, i) => ctx.fillText(line, 28, 116 + i * 40));
+    ctx.font = `400 ${28 * k}px ${FONT_STACK}`;
+    lines.forEach((line, i) => ctx.fillText(line, 28 * k, (116 + i * 40) * k));
 
     texture.needsUpdate = true;
   };
@@ -68,6 +99,11 @@ export function createInfoPanel(): XRInfoPanel {
       mesh.position
         .copy(worldPos)
         .add(new THREE.Vector3(0, bodyRadius * 2.5 + 0.05, 0));
+      mesh.visible = true;
+    },
+    showAt(title, lines, worldPos) {
+      draw(title, lines);
+      mesh.position.copy(worldPos);
       mesh.visible = true;
     },
     hide() {

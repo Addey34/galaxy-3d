@@ -47,6 +47,42 @@ async function waitCaption(page: Page, text: string | RegExp): Promise<void> {
   await expect(next(page)).toBeEnabled({ timeout: STEP_TIMEOUT });
 }
 
+/**
+ * Le bandeau de présence et la carte de visite ne se recouvrent à aucune largeur (GAL-IMMERSIVE-EXPLORATION-003) :
+ * constat de GAL-MISSION-COVERAGE-003 à 1280 px. Quatre fenêtres (dont un téléphone), dont celle où le défaut se voyait ; la fenêtre
+ * de départ est rendue ensuite. Un rectangle contre l'autre, jamais une capture.
+ */
+async function expectNoOverlap(page: Page): Promise<void> {
+  for (const size of [
+    { width: 1280, height: 720 },
+    { width: 1024, height: 640 },
+    { width: 390, height: 844 },
+    VIEWPORT,
+  ]) {
+    await page.setViewportSize(size);
+    const gap = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              const a = document
+                .querySelector('#craft-presence-chip')!
+                .getBoundingClientRect();
+              const b = document
+                .querySelector('.stour-card')!
+                .getBoundingClientRect();
+              // Négatif = recouvrement : la distance entre les deux rectangles, dans le sens le moins séparé.
+              const dx = Math.max(a.left - b.right, b.left - a.right);
+              const dy = Math.max(a.top - b.bottom, b.top - a.bottom);
+              resolve(Math.max(dx, dy));
+            })
+          )
+        )
+    );
+    expect(gap, `${size.width}x${size.height}`).toBeGreaterThanOrEqual(0);
+  }
+}
+
 test('la capture d’ExoMars TGO : la date de l’événement, le modèle posé, puis le contexte rendu', async ({
   page,
 }) => {
@@ -63,6 +99,7 @@ test('la capture d’ExoMars TGO : la date de l’événement, le modèle posé,
   await waitCaption(page, 'presentation scale');
   await expect(caption(page)).toContainText('illustrative orientation');
   await expect(caption(page)).toContainText('Schiaparelli');
+  await expectNoOverlap(page);
   // 3. La fin : la légende finale, puis la carte se retire.
   await next(page).click();
   await waitCaption(page, 'What this tour measured');

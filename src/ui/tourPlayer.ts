@@ -50,6 +50,7 @@ import type { CraftOpener } from './craftAccess';
 import type CelestialObject from '@/components/celestial/CelestialObject';
 import { texturePath } from '@/config/catalog';
 import { craftModelFor } from '@/config/craftModels';
+import { xrTourBridge } from './xrTourBridge';
 import type { TextureQuality } from '@/types';
 import type { BodySurfaceEditions } from '@/core/surfaceEditions';
 import { formatIsoDay } from '@/core/dateText';
@@ -301,6 +302,34 @@ export function setupTourPlayer(
   let stepIndex = 0;
   let currentStep: TourStep | null = null;
   let lastCaptionText = '';
+  /** Une étape d'engin a été passée parce qu'elle n'est pas proposée en immersion (dit par la session). */
+  let craftSkippedInXR = false;
+
+  /**
+   * Ce que la session immersive montre de la visite (GAL-IMMERSIVE-EXPLORATION-003) : la carte DOM est
+   * invisible dans un casque. Même texte que la carte, mêmes commandes ; aucune étape nouvelle.
+   */
+  const publishToXR = (): void => {
+    if (!active || !currentScript) {
+      xrTourBridge.publish(null, null);
+      return;
+    }
+    xrTourBridge.publish(
+      {
+        title: localizedText(currentScript.title),
+        progress: progress.textContent ?? '',
+        caption: caption.textContent ?? '',
+        canAdvance: !nextButton.disabled,
+        craftSkipped: craftSkippedInXR,
+      },
+      {
+        next: () => {
+          if (!nextButton.disabled) triggerAdvance();
+        },
+        close: () => close(),
+      }
+    );
+  };
 
   const editionDay = (iso: string): string =>
     formatIsoDay(iso.slice(0, 10), getLocale(), intlLocale());
@@ -332,7 +361,7 @@ export function setupTourPlayer(
           : 'tours.event.unavailable'
     );
 
-  const render = (index: number, step: TourStep): void => {
+  const renderCard = (index: number, step: TourStep): void => {
     if (!currentScript) return;
     renderNotice();
     progress.textContent = t('tours.progress', {
@@ -380,6 +409,11 @@ export function setupTourPlayer(
     }
   };
 
+  const render = (index: number, step: TourStep): void => {
+    renderCard(index, step);
+    publishToXR();
+  };
+
   /** Libère le piège à focus du dialogue modal ; `null` quand la carte est fermée. */
   let releaseTrap: (() => void) | null = null;
 
@@ -404,6 +438,7 @@ export function setupTourPlayer(
   const releaseClearance = (): void => {
     clearanceObserver?.disconnect();
     window.removeEventListener('resize', publishClearance);
+    window.removeEventListener('resize', publishClearance);
     root.style.removeProperty('--stour-clear');
     delete root.dataset['tour'];
     window.dispatchEvent(new Event(TOUR_CLEARANCE_CHANGED));
@@ -415,6 +450,8 @@ export function setupTourPlayer(
     root.dataset['tour'] = 'on';
     publishClearance();
     clearanceObserver?.observe(card);
+    // La carte est posée à 6 vh du bas : un changement de fenêtre déplace son bord sans changer sa taille.
+    window.addEventListener('resize', publishClearance);
     window.addEventListener('resize', publishClearance);
     pauseButton.focus();
     // `aria-modal="true"` déclare le reste de la page inerte : il faut le tenir (défaut D9).
@@ -487,6 +524,8 @@ export function setupTourPlayer(
     inspecting = false;
     stopFailure = null;
     craftNotShown = null;
+    craftSkippedInXR = false;
+    publishToXR();
     hideOverlay();
     restoreEditions();
     // La vitesse que le visiteur avait DEMANDÉE avant la visite, signe compris, plafond du lien
@@ -569,14 +608,17 @@ export function setupTourPlayer(
         // Le signalement d'une observation manquante vaut pour la légende qui la suivait, pas pour la suite.
         editionFailure = null;
         craftNotShown = null;
+        craftSkippedInXR = false;
         navigation.selectBody(body);
+        // En immersion le vol de caméra n'existe pas : la session place le joueur devant le corps.
+        xrTourBridge.requestFocus(body);
         // Sur téléphone la fiche que la sélection ouvre réduit la scène à une bande sous la carte
         // de visite (mesuré le 2026-11-19, 390 px : fiche y 52 à 224). La visite l'a ouverte
         // elle-même : la replier rend l'état d'avant ; le corps reste sélectionné et le
         // bouton ⓘ la rouvre. Hors téléphone, la fiche reste (la place ne manque pas).
         if (window.matchMedia(NARROW_QUERY).matches) overlays.closeAll();
       },
-      isFlying: () => camera.isFlying,
+      isFlying: () => camera.isFlying && !xrTourBridge.isPresenting(),
       viewFrom: (body) => camera.viewFromBody(body),
       viewBeside: (body) => camera.viewBesideBody(body),
       viewDistance: (body, radii) => camera.viewAtRadii(body, radii),
@@ -616,6 +658,12 @@ export function setupTourPlayer(
       },
       waitForAdvance,
       inspectCraft: async (craft) => {
+        // La vue d'inspection est du DOM : invisible et sans fin possible dans un casque. Non proposée en immersion.
+        if (xrTourBridge.isPresenting()) {
+          craftSkippedInXR = true;
+          publishToXR();
+          return false;
+        }
         // La carte se retire : l'inspection est une autre vue, plein écran, qui a son propre Échap.
         // La fiche nomme la SONDE ; l'inspection ouvre un MODÈLE (un modèle peut servir deux sondes).
         const model = craftModelFor(craft);
@@ -717,6 +765,12 @@ export function setupTourPlayer(
         return waitForAdvance();
       },
       approachCraft: async (craft) => {
+        // L'approche pilote la caméra de bureau, sans effet en stéréo : non qualifiée en immersion, donc non proposée.
+        if (xrTourBridge.isPresenting()) {
+          craftSkippedInXR = true;
+          publishToXR();
+          return 'unavailable';
+        }
         const run = signal;
         // La même sélection que le reste de la visite : la fiche, le permalien et la caméra restent d'accord.
         if (camera.targetName !== craft) {
