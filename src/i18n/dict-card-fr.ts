@@ -419,6 +419,17 @@ export const cardFr: Record<CardMessageKey, string> = {
   'craft.presence.show': 'Afficher le modèle',
   'craft.presence.fill': 'Éclairage de lecture (non physique)',
   'craft.presence.leave': 'Retour à la vue d’ensemble',
+  'webxr.menu.title': 'Destinations',
+  'webxr.menu.hint': 'Visez et appuyez sur la gâchette · Prise gauche : fermer',
+  'webxr.tour.next':
+    'Gâchette gauche : suivant · Prise gauche : fermer la visite',
+  'webxr.tour.wait': 'La visite continue d’elle-même',
+  'webxr.tour.craftSkipped': 'Approche et inspection d’un engin : pas en VR.',
+  'webxr.tour.viewSkipped': 'Point de vue demandé : non reproduit en VR.',
+  'webxr.tour.diveSkipped': 'Plongée sur un lieu : non montrée en VR.',
+  'webxr.tour.placeSkipped': 'Objet non atteignable en VR : vous restez ici.',
+  'webxr.tour.more':
+    'Gâchette gauche : la suite · Prise gauche : fermer la visite',
   'craft.presence.announceShown': 'Modèle de {name} affiché dans la scène',
   'craft.button': 'Inspecter en 3D',
   'craft.issButton': 'Inspecter l’ISS en 3D',

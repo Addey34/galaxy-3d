@@ -415,6 +415,17 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'craft.presence.show': 'Mostrar o modelo',
   'craft.presence.fill': 'Luz de leitura (não física)',
   'craft.presence.leave': 'Voltar à visão geral',
+  'webxr.menu.title': 'Destinos',
+  'webxr.menu.hint': 'Aponte e puxe o gatilho · Aperto esquerdo: fechar',
+  'webxr.tour.next':
+    'Gatilho esquerdo: próximo · Aperto esquerdo: fechar a visita',
+  'webxr.tour.wait': 'A visita continua sozinha',
+  'webxr.tour.craftSkipped': 'Aproximação e inspeção de naves: não em RV.',
+  'webxr.tour.viewSkipped': 'Ponto de vista pedido: não reproduzido em RV.',
+  'webxr.tour.diveSkipped': 'Mergulho em um lugar: não mostrado em RV.',
+  'webxr.tour.placeSkipped': 'Objeto inalcançável em RV: você fica aqui.',
+  'webxr.tour.more':
+    'Gatilho esquerdo: continuar · Aperto esquerdo: fechar a visita',
   'craft.presence.announceShown': 'Modelo de {name} exibido na cena',
   'craft.button': 'Inspecionar em 3D',
   'craft.issButton': 'Inspecionar a ISS em 3D',

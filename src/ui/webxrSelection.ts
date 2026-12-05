@@ -5,12 +5,13 @@
  * c'est juste pointer le contrôleur — comme le picker desktop utilise déjà le clic seul, pas
  * un survol puis confirmation.
  *
- * En Explo, une sélection déclenche aussi une téléportation (voir `teleportToBody` — câblé
- * par `ui/webxr.ts`, ce module ne fait que la sélection/le raycast).
+ * En Explo, une sélection déclenche aussi une téléportation : elle est dans `ui/webxr.ts`
+ * (`teleportTo`, plan pur dans `core/xrTeleport`), ce module ne fait que la sélection/le raycast.
  */
 import * as THREE from 'three';
 import { raycastTargets, resolveBodyName } from './bodyPicker';
 import type { PlanetNavigation } from './planetNav';
+import { planTeleport } from '@/core/xrTeleport';
 
 const raycaster = new THREE.Raycaster();
 const _controllerQuat = new THREE.Quaternion();
@@ -19,6 +20,14 @@ function aimRaycaster(controller: THREE.XRTargetRaySpace): void {
   raycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
   controller.getWorldQuaternion(_controllerQuat);
   raycaster.ray.direction.set(0, 0, -1).applyQuaternion(_controllerQuat);
+}
+
+/** Le rayon d'un contrôleur, pour viser autre chose que les corps (menu des destinations). */
+export function controllerRaycaster(
+  controller: THREE.XRTargetRaySpace
+): THREE.Raycaster {
+  aimRaycaster(controller);
+  return raycaster;
 }
 
 /** Distance de repli du réticule quand le rayon ne touche rien — évite qu'il file à l'infini. */
@@ -68,10 +77,13 @@ export function computeTeleportTarget(
   viewDistance: number,
   playerOffset: THREE.Vector3
 ): THREE.Vector3 {
-  const approach = playerOffset.clone().sub(bodyWorldPos);
-  if (approach.lengthSq() < 1e-6) approach.set(0, 0, 1); // déjà quasi sur place : direction arbitraire
-  approach.normalize();
-  return bodyWorldPos.clone().addScaledVector(approach, viewDistance);
+  const [x, y, z] = planTeleport(
+    [bodyWorldPos.x, bodyWorldPos.y, bodyWorldPos.z],
+    viewDistance,
+    0,
+    [playerOffset.x, playerOffset.y, playerOffset.z]
+  );
+  return new THREE.Vector3(x, y, z);
 }
 
 const RETICLE_VALID_COLOR = 0x6ecbff;
@@ -131,9 +143,16 @@ export function setupControllerSelection(
   scene: THREE.Scene,
   validNames: ReadonlySet<string>,
   nav: PlanetNavigation,
-  onSelect?: (name: string) => void
+  onSelect?: (name: string) => void,
+  /** Un geste que la session réserve ailleurs (« suivant » d'une visite) : vrai = consommé, pas de sélection. */
+  intercept?: (controller: THREE.XRTargetRaySpace, hand: string) => boolean
 ): WebXRSelectionHandle {
-  const onSelectStart = (): void => {
+  const onSelectStart = (event?: unknown): void => {
+    // La main vient de l'événement (`data` = XRInputSource) : fiable même si `connected` est passé avant l'écoute.
+    const hand =
+      (event as { data?: XRInputSource } | undefined)?.data?.handedness ??
+      'none';
+    if (intercept?.(controller, hand)) return;
     const name = pickBodyFromController(controller, scene, validNames);
     if (!name) return;
     nav.selectBody(name);

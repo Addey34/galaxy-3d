@@ -24,6 +24,14 @@
 .craft-presence-chip[hidden] {
   display: none;
 }
+/*
+ * Pendant une visite la carte (bas, centre) et le bandeau (bas, gauche) se recouvraient dès 1280 px
+ * (GAL-IMMERSIVE-EXPLORATION-003). La visite publie la hauteur que sa carte occupe (`--stour-clear`) : le
+ * bandeau se pose AU-DESSUS, à toute largeur, comme le bandeau de provenance de l'imagerie.
+ */
+:root[data-tour='on'] .craft-presence-chip {
+  bottom: calc(var(--stour-clear, 0px) + var(--sp-3));
+}
 body.is-capturing .craft-presence-chip {
   display: none;
 }
