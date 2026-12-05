@@ -41,6 +41,15 @@ export const GAZETTEER_LOAD_RADII = 8;
 export const SURFACE_PANEL_LOAD_RADII = 8;
 
 /**
+ * Combien de temps le moteur de surface, déjà en service, reste ATTACHÉ (suspendu, carreaux retenus) après que la
+ * caméra a dépassé `SURFACE_PANEL_LOAD_RADII` : au-delà il est détaché et tout est libéré. Avant (GAL-ENGINE-ADAPTIVE-002) le
+ * panneau détachait à l'instant même, donc la rétention de 45 s des carreaux ne jouait qu'entre 7,2 et 8 rayons et un
+ * va-et-vient jusqu'à 11 rayons redemandait toute la couverture. Alignée sur la durée de rétention des carreaux
+ * (`RETAIN_MS` du moteur) : garder le moteur plus longtemps ne garderait plus rien.
+ */
+export const SURFACE_PANEL_RELEASE_MS = 45_000;
+
+/**
  * Le relief géométrique (displacement) densifie la surface sous ENTER et la rend à la géométrie
  * standard au-dessus de EXIT : l'écart est une hystérésis, pour qu'un corps cadré à la limite ne
  * clignote pas.

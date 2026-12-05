@@ -19,6 +19,13 @@
 /** Rapport de distance au-delà du seuil d'un palier avant de le quitter vers un palier plus grossier. */
 export const TIER_DOWNGRADE_MARGIN = 1.25;
 
+/**
+ * Chargements de palier simultanés d'UN corps : le périmé qui attend encore ses octets et le courant. Deux, pas
+ * plus : une intention plus récente ne doit pas attendre une requête lente (GAL-ENGINE-ADAPTIVE-002), mais la
+ * concurrence et la mémoire restent bornées (un troisième changement d'intention attend la fin d'un des deux).
+ */
+export const MAX_LOD_RUNS_IN_FLIGHT = 2;
+
 /** Qui apporte la texture : le chargement lancé à la création, ou le LOD qui suit la caméra. */
 export type TextureOrigin = 'initial' | 'lod';
 

@@ -199,6 +199,38 @@ describe('la frontière du moteur de tuiles', () => {
   });
 });
 
+describe('la suspension demandée par le panneau (GAL-ENGINE-ADAPTIVE-002)', () => {
+  it('suspend() retient les carreaux sans détacher : le retour ne redemande rien', async () => {
+    installClock();
+    const { engine, host, fetchTile, home } = await settled();
+    const before = visible(host);
+    const requested = fetchTile.mock.calls.length;
+    expect(engine.hasTiles).toBe(true);
+
+    engine.suspend();
+    expect(engine.attachedBody, 'toujours attaché').not.toBeNull();
+    expect(engine.state, 'plus de couverture annoncée').toBeNull();
+    expect(visible(host), 'masqués').toEqual([]);
+    expect(engine.hasTiles, 'retenus').toBe(true);
+
+    engine.update(home, 800);
+    expect(fetchTile.mock.calls.length).toBe(requested);
+    expect(visible(host)).toEqual(before);
+    engine.dispose();
+  });
+
+  it('suspendu, le moteur finit vide : plus rien à retenir après la rétention (le panneau détache alors)', async () => {
+    installClock();
+    const { engine } = await settled();
+    engine.suspend();
+    expect(engine.hasTiles).toBe(true);
+    clockOffsetMs += 60_000;
+    engine.suspend();
+    expect(engine.hasTiles, 'libérés').toBe(false);
+    engine.dispose();
+  });
+});
+
 describe('les hauteurs en échec sont redemandées', () => {
   const heightTileBytes = (
     index: { level: number; row: number; column: number },

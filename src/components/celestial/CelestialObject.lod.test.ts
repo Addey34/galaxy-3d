@@ -228,7 +228,7 @@ describe('la texture de base ne recule pas sans raison', () => {
     expect(width(coarse.quality)).toBeLessThan(
       width(system.resolveSurfaceQuality(EARTH, 1.5)!)
     );
-    // …la caméra revient AVANT son arrivée (le tick suivant attend la fin du premier, `_lodPending`).
+    // …la caméra revient AVANT son arrivée (l'intention récente part sans attendre ; l'ancienne est périmée).
     const back = startTick(object, 1.5);
     coarse.resolve(new THREE.Texture());
     await settle();
@@ -279,13 +279,69 @@ describe('la texture de base ne recule pas sans raison', () => {
             quality !== system.resolveLayerQuality(EARTH, key, near)
         )
         .map(([key]) => key);
-    expect(
-      stale().length,
-      'la descente a bien été posée en partie : défaut reproduit'
-    ).toBeGreaterThan(0);
+    // Depuis GAL-ENGINE-ADAPTIVE-002 l'intention récente remplace l'ancienne sans attendre : la descente n'est
+    // plus forcément posée en partie. Seul compte l'état final ci-dessous.
 
     // Le tick suivant, caméra revenue au palier fin, doit remettre toutes les couches au palier voulu.
     await drain(startTick(object, near));
     expect(stale(), 'couches restées à un palier plus grossier').toEqual([]);
+  });
+
+  it('une requête lente ne retient pas une intention plus récente (Pluton, 1k retardé)', async () => {
+    const object = makeBody();
+    await settle();
+    // Le chargement initial est servi ; le LOD lointain demande le palier bas et RESTE en vol (réseau lent).
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    const far = startTick(object, 60);
+    await settle();
+    const slow = requests.filter((r) => r.path === surfacePath());
+    // La caméra descend tout de suite : le palier fin est DEMANDÉ sans attendre la requête lente.
+    const near = startTick(object, 1.5);
+    await settle();
+    const fineWanted = system.resolveSurfaceQuality(EARTH, 1.5)!;
+    const asked = requests
+      .filter((r) => r.path === surfacePath())
+      .map((r) => r.quality);
+    expect(asked).toContain(fineWanted);
+    // La lente arrive APRÈS : elle ne recule pas le palier posé.
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    void slow;
+    for (let i = 0; i < 16; i += 1) {
+      for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+      await settle();
+    }
+    await Promise.all([far, near]);
+    const applied = (
+      object as unknown as { _appliedQuality: Map<string, string> }
+    )._appliedQuality;
+    expect(applied.get('surface')).toBe(fineWanted);
+  });
+
+  it('une même intention n est pas redemandée, et trois intentions ne dépassent pas deux chargements', async () => {
+    const object = makeBody();
+    await settle();
+    for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+    await settle();
+    void startTick(object, 60);
+    await settle();
+    const first = requests.filter((r) => r.path === surfacePath()).length;
+    void startTick(object, 61); // même palier : dédupliqué
+    await settle();
+    expect(requests.filter((r) => r.path === surfacePath()).length).toBe(first);
+    void startTick(object, 1.5); // 2e chargement
+    await settle();
+    const second = requests.filter((r) => r.path === surfacePath()).length;
+    expect(second).toBeGreaterThan(first);
+    void startTick(object, 6); // 3e intention : la borne de deux chargements l'attend
+    await settle();
+    expect(requests.filter((r) => r.path === surfacePath()).length).toBe(
+      second
+    );
+    for (let i = 0; i < 16; i += 1) {
+      for (const r of requests.splice(0)) r.resolve(new THREE.Texture());
+      await settle();
+    }
   });
 });
