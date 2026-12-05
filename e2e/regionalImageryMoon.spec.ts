@@ -4,6 +4,7 @@ import { expect, test, type Page, type Route } from '@playwright/test';
 import { MOON_SCENE_DATE } from './moonScene';
 import { waitForInteractiveMainThread } from './mainThread';
 import { HERE, prepareSurfacePage, TILE_JPEG } from './surfaceTiles';
+import { ascendSettled, expectBaseResumed } from './regionalRegion';
 
 /**
  * LA NAC D'APOLLO 11 (PDS, 5 m) SOUS LA WAC, DANS UN VRAI NAVIGATEUR (GAL-IMMERSION-003B-PDS-005).
@@ -123,19 +124,15 @@ test('Statio Tranquillitatis: la NAC PDS est servie sous la WAC, annoncée à la
   );
   expect([11, 12, 13]).toContain(level);
   expect(text).toMatch(/at (10|5|2[.,]\d) m\/pixel/);
-  // Remonter par crans courts : le bandeau est masqué au-dessus de la surface streamée (son texte
-  // reste alors celui d'avant), on ne juge donc que lorsqu'il est VISIBLE. La base doit reprendre.
-  const badge = page.locator('#surface-imagery');
-  await expect
-    .poll(
-      async () => {
-        await page.mouse.wheel(0, 1500);
-        if (!(await badge.isVisible())) return 'hors surface';
-        return (await credit.textContent().catch(() => '')) ?? '';
-      },
-      { timeout: 300_000, intervals: [2000] }
-    )
-    .toMatch(/^(?!hors surface)(?![\s\S]*NASA\/GSFC\/Arizona)[\s\S]+/);
+  // Remonter par crans, jugé À L'ARRÊT de la scène (`ascendSettled`, GAL-MISSION-EXPLORATION-002) : la base a repris sans
+  // le crédit de la NAC, la NAC n'est plus annoncée ensuite et le moteur ne lui demande plus rien.
+  expectBaseResumed(
+    await ascendSettled(page, {
+      credit,
+      wanted: NAC_CREDIT,
+      regionRequests: () => nac.length,
+    })
+  );
   expect((await headline(page)) ?? '').toContain('LRO WAC');
 });
 

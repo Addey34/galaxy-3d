@@ -16,7 +16,6 @@ import {
   numberPattern,
   sceneDateAt,
   segmentDistanceKm,
-  stepSceneDate,
 } from './missionTestSupport';
 
 /**
