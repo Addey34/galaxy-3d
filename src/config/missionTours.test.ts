@@ -40,6 +40,23 @@ const MISSION_TOURS = [
   'parker-venus-sun',
   'exomars-tgo-mars',
   'juno-jupiter',
+  // GAL-MISSION-COVERAGE-003 : visites enrichies puis visites neuves
+  'cassini-saturn-titan',
+  'osiris-rex-bennu',
+  'new-horizons-pluto',
+  'voyager2-giants',
+  'voyager1-jupiter-saturn',
+  'solar-orbiter-venus-sun',
+  'bepicolombo-mercury',
+  'juice-jupiter-assists',
+  'hayabusa2-ryugu-return',
+] as const;
+/** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
+const MODELLESS_TOURS = [
+  'solar-orbiter-venus-sun',
+  'bepicolombo-mercury',
+  'juice-jupiter-assists',
+  'hayabusa2-ryugu-return',
 ] as const;
 
 const script = (id: string) => {
@@ -47,6 +64,9 @@ const script = (id: string) => {
   if (!found) throw new Error(`visite absente : ${id}`);
   return found;
 };
+const APPROACH_TOURS = MISSION_TOURS.filter((id) =>
+  script(id).steps.some((s) => s.kind === 'approachCraft')
+);
 const allText = (id: string, locale: Locale): string =>
   script(id)
     .steps.filter(isCaption)
@@ -218,7 +238,7 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
     }
   );
 
-  it.each(MISSION_TOURS)(
+  it.each(APPROACH_TOURS)(
     '%s : après chaque approche, la légende dit échelle de présentation ET orientation illustrative, dans les quatre langues',
     (id) => {
       const steps = script(id).steps;
@@ -525,5 +545,291 @@ describe('Juno : le périjove 73 est le plus proche du centre de toute la liste'
     // Sous le rayon équatorial : la légende dit « à l'intérieur » et rappelle l'aplatissement.
     expect(smallest.altitudeKm).toBeLessThan(0);
     expect(radiusOf('jupiter')).toBe(perijoveFile.jupiterRadiusKm);
+  });
+});
+
+/**
+ * GAL-MISSION-COVERAGE-003 : enrichissement de quatre visites (dates remplacées par des événements) et
+ * cinq visites neuves. Les mécanismes (sélecteur unique, pas de date doublée, caméra depuis la sonde,
+ * légende d'approche) sont déjà qualifiés plus haut sur `MISSION_TOURS` : ici seulement ce qui est propre
+ * à ces visites, confronté aux relevés.
+ */
+describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
+  const READ = '2026-11-13';
+  const sorted = <T>(rows: T[], at: (r: T) => string) =>
+    [...rows].sort((a, b) => at(a).localeCompare(at(b)));
+  const flybys = (probe: string, body?: string) =>
+    sorted(
+      flybyFile.filter(
+        (e) => e.probe === probe && (body === undefined || e.body === body)
+      ),
+      (e) => e.closestAt
+    );
+  const flybyOf = (id: string, craft: string, body: string, rank?: number) => {
+    const found = eventOf(id, craft, 'flyby', {
+      body,
+      ...(rank ? { occurrence: rank } : {}),
+    });
+    return flybyAt(craft, body, found.at);
+  };
+
+  it('les visites sans modèle ne montrent aucun engin et le disent, dans les quatre langues', () => {
+    const words: Record<Locale, RegExp> = {
+      en: /has no 3D model of .+, so none is drawn/,
+      fr: /n’a pas de modèle 3D de .+, aucun n’est donc dessiné/,
+      es: /no tiene un modelo 3D de .+, así que no se dibuja ninguno/,
+      'pt-BR': /não tem modelo 3D d[ea] .+, então nenhum é desenhado/,
+    };
+    for (const id of MODELLESS_TOURS) {
+      for (const step of script(id).steps)
+        expect(['approachCraft', 'inspectCraft'], id).not.toContain(step.kind);
+      for (const locale of LOCALES)
+        expect(allText(id, locale), `${id} ${locale}`).toMatch(words[locale]);
+      for (const step of missionSteps(id))
+        expect(craftModelFor(step.craft), step.craft).toBeNull();
+    }
+  });
+
+  it('les visites enrichies gardent leurs dates racontées et ne perdent aucune légende', () => {
+    // Les sauts à une date qui n'est pas un événement des relevés restent des dates (Huygens, la Terre vue en 2023 ...).
+    const kept: Record<string, string[]> = {
+      'cassini-saturn-titan': ['2005-01-14T12:00:00.000Z'],
+      'new-horizons-pluto': [
+        '2015-07-14T10:48:29.000Z',
+        '2015-07-14T12:08:29.000Z',
+      ],
+    };
+    for (const [id, dates] of Object.entries(kept))
+      expect(
+        script(id)
+          .steps.filter((s) => s.kind === 'jumpToDate')
+          .map((s) => (s.kind === 'jumpToDate' ? s.date.toISOString() : '')),
+        id
+      ).toEqual(dates);
+  });
+
+  it('les événements nommés par les visites enrichies sont ceux dont les légendes citent l’instant', () => {
+    const cassini = eventOf(
+      'cassini-saturn-titan',
+      'cassini',
+      'orbit-insertion'
+    );
+    expectEverywhere('cassini-saturn-titan', clock(cassini.at));
+    const entry = eventOf('cassini-saturn-titan', 'cassini', 'surface-contact');
+    expectEverywhere(
+      'cassini-saturn-titan',
+      clock(entry.at.replace(/:\d\d:\d\dZ$/, ':45:33Z'))
+    );
+    const bennuIn = eventOf(
+      'osiris-rex-bennu',
+      'osiris-rex',
+      'orbit-insertion'
+    );
+    expectEverywhere('osiris-rex-bennu', clock(bennuIn.at));
+    const touch = eventOf('osiris-rex-bennu', 'osiris-rex', 'surface-contact');
+    expectEverywhere('osiris-rex-bennu', clock(touch.at));
+    const earth = eventOf('osiris-rex-bennu', 'osiris-rex', 'flyby', {
+      body: 'earth',
+      occurrence: 2,
+    });
+    expectEverywhere('osiris-rex-bennu', clock(earth.at));
+    expect(earth.at.slice(0, 10)).toBe('2023-09-24');
+    const pluto = eventOf('new-horizons-pluto', 'new-horizons', 'flyby');
+    // La visite écrit l'heure à la française ou à l'anglaise : la distance du relevé est le témoin commun.
+    const plutoFlyby = flybyAt('new-horizons', 'pluto', pluto.at);
+    expectEverywhere(
+      'new-horizons-pluto',
+      numberPattern(plutoFlyby.closestKm, 0)
+    );
+    for (const [body, probe] of [
+      ['jupiter', 'voyager2'],
+      ['saturn', 'voyager2'],
+      ['uranus', 'voyager2'],
+      ['neptune', 'voyager2'],
+    ] as const) {
+      const e = flybyOf('voyager2-giants', probe, body);
+      expectEverywhere('voyager2-giants', clock(e.closestAt));
+      expectEverywhere('voyager2-giants', numberPattern(e.closestKm, 0));
+    }
+  });
+
+  it('Voyager 1 : deux survols, nombres et comparaison avec Voyager 2 lus des relevés', () => {
+    const id = 'voyager1-jupiter-saturn';
+    const j = flybyOf(id, 'voyager1', 'jupiter');
+    const s = flybyOf(id, 'voyager1', 'saturn');
+    const j2 = flybyAt(
+      'voyager2',
+      'jupiter',
+      flybys('voyager2', 'jupiter')[0]!.closestAt
+    );
+    const s2 = flybys('voyager2', 'saturn')[0]!;
+    for (const e of [j, s]) {
+      expectEverywhere(id, clock(e.closestAt));
+      expectEverywhere(id, numberPattern(e.closestKm, 0));
+      expectEverywhere(id, numberPattern(e.speedKmS, 2));
+    }
+    expectEverywhere(id, numberPattern(j2.closestKm, 0));
+    expectEverywhere(id, numberPattern(j.speedKmS - j2.speedKmS, 1));
+    expectEverywhere(id, numberPattern(s.closestKm - s2.closestKm, 0));
+    // « environ la moitié » et « environ quatre mois » : vrais sur les relevés
+    expect(j2.closestKm / j.closestKm).toBeGreaterThan(1.9);
+    expect(j2.closestKm / j.closestKm).toBeLessThan(2.2);
+    const months =
+      (new Date(j2.closestAt).getTime() - new Date(j.closestAt).getTime()) /
+      (30.44 * day);
+    expect(months).toBeGreaterThan(3.8);
+    expect(months).toBeLessThan(4.3);
+    // seize jours entre les deux lancements (5 septembre et 20 août 1977)
+    expect(Date.UTC(1977, 8, 5) - Date.UTC(1977, 7, 20)).toBe(16 * day);
+    expect(script(id).steps.map((x) => x.kind)).toContain('approachCraft');
+  });
+
+  it('Solar Orbiter : comptes, périhélie, diamètre apparent du Soleil, survol prédit déclaré', () => {
+    const id = 'solar-orbiter-venus-sun';
+    const venus = flybys('solar-orbiter', 'venus');
+    const after = venus.filter((e) => e.closestAt.slice(0, 10) > READ).length;
+    expectEverywhere(id, new RegExp(`(?<!\\d)${venus.length}(?!\\d)`));
+    expectEverywhere(id, new RegExp(`(?<!\\d)${after}(?!\\d)`));
+    const first = flybyOf(id, 'solar-orbiter', 'venus', 1);
+    const fourth = flybyOf(id, 'solar-orbiter', 'venus', 4);
+    const fifth = flybyOf(id, 'solar-orbiter', 'venus', 5);
+    for (const e of [first, fourth, fifth]) {
+      expectEverywhere(id, clock(e.closestAt));
+      expectEverywhere(id, numberPattern(e.closestKm, 0));
+      expectEverywhere(id, numberPattern(e.speedKmS, 2));
+    }
+    expect(fourth.closestKm).toBeLessThan(first.closestKm / 2);
+    // le cinquième survol est après la lecture du relevé : la légende dit « prédit », pas « observé »
+    expect(fifth.closestAt.slice(0, 10) > READ).toBe(true);
+    const predicted: Record<Locale, RegExp> = {
+      en: /Predicted, not observed/,
+      fr: /Prédit, pas observé/,
+      es: /Previsto, no observado/,
+      'pt-BR': /Previsto, não observado/,
+    };
+    for (const locale of LOCALES)
+      expect(allText(id, locale), locale).toMatch(predicted[locale]);
+    const peri = sorted(
+      perihelionFile.perihelia.filter((e) => e.probe === 'solar-orbiter'),
+      (e) => e.at
+    )[3]!;
+    expect(
+      eventOf(id, 'solar-orbiter', 'perihelion', { occurrence: 4 }).at
+    ).toBe(peri.at);
+    expectEverywhere(id, clock(peri.at));
+    expectEverywhere(id, numberPattern(peri.distanceKm, 0));
+    expectEverywhere(id, numberPattern(peri.speedKmS, 2));
+    const degrees =
+      (2 * Math.asin(perihelionFile.sunRadiusKm / peri.distanceKm) * 180) /
+      Math.PI;
+    expectEverywhere(id, numberPattern(degrees, 2));
+  });
+
+  it('BepiColombo : neuf survols, six de Mercure, aucune mise en orbite, trajectoire de l’orbiteur', () => {
+    const id = 'bepicolombo-mercury';
+    const all = flybys('bepicolombo');
+    const mercury = flybys('bepicolombo', 'mercury');
+    expect(all.length).toBe(9);
+    expect(mercury.length).toBe(6);
+    expect(all.filter((e) => e.body === 'venus').length).toBe(2);
+    expect(all.filter((e) => e.body === 'earth').length).toBe(1);
+    expect(
+      insertionFile.some((e) => e.probe === 'bepicolombo'),
+      'la liste ne porte aucune mise en orbite de BepiColombo'
+    ).toBe(false);
+    expectEverywhere(id, new RegExp(`(?<!\\d)${all.length}(?!\\d)`));
+    for (const e of [
+      flybyOf(id, 'bepicolombo', 'earth'),
+      flybyOf(id, 'bepicolombo', 'venus', 2),
+      flybyOf(id, 'bepicolombo', 'mercury', 1),
+      flybyOf(id, 'bepicolombo', 'mercury', 6),
+    ]) {
+      expectEverywhere(id, clock(e.closestAt));
+      expectEverywhere(id, numberPattern(e.closestKm, 0));
+      expectEverywhere(id, numberPattern(e.speedKmS, 2));
+    }
+    expectEverywhere(id, numberPattern(mercury[4]!.closestKm, 0));
+    expectEverywhere(id, 'MPO-BepiColombo');
+    expect(mercury[0]!.closestKm - radiusOf('mercury')).toBeGreaterThan(190);
+    expect(mercury[0]!.closestKm - radiusOf('mercury')).toBeLessThan(210);
+    expectEverywhere(id, numberPattern(radiusOf('mercury'), 1));
+  });
+
+  it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {
+    const id = 'juice-jupiter-assists';
+    const all = flybys('juice');
+    expectEverywhere(id, new RegExp(`(?<!\\d)${all.length}(?!\\d)`));
+    expect(
+      insertionFile.some((e) => e.probe === 'juice'),
+      'aucune insertion de JUICE à Jupiter dans le relevé'
+    ).toBe(false);
+    const third = flybyOf(id, 'juice', 'earth', 3);
+    expect(third.closestAt.slice(0, 10) > READ).toBe(true);
+    for (const e of [
+      flybyOf(id, 'juice', 'earth', 1),
+      flybyOf(id, 'juice', 'venus'),
+      flybyOf(id, 'juice', 'earth', 2),
+      third,
+    ]) {
+      expectEverywhere(id, clock(e.closestAt));
+      expectEverywhere(id, numberPattern(e.closestKm, 0));
+      expectEverywhere(id, numberPattern(e.speedKmS, 2));
+    }
+    const words: Record<Locale, RegExp> = {
+      en: /Predicted, not observed/,
+      fr: /Prédit, pas observé/,
+      es: /Previsto, no observado/,
+      'pt-BR': /Previsto, não observado/,
+    };
+    for (const locale of LOCALES)
+      expect(allText(id, locale), locale).toMatch(words[locale]);
+    // le deuxième survol est antérieur à la lecture mais « calculé, non confirmé » : la légende le dit
+    const notConfirmed: Record<Locale, RegExp> = {
+      en: /not confirmed here/,
+      fr: /pas confirmé ici/,
+      es: /no está confirmado/,
+      'pt-BR': /não está confirmado/,
+    };
+    for (const locale of LOCALES)
+      expect(allText(id, locale), locale).toMatch(notConfirmed[locale]);
+  });
+
+  it('Hayabusa2 : deux passages à la Terre, un an jour pour jour après le lancement ; la rencontre de Ryugu est dite absente', () => {
+    const id = 'hayabusa2-ryugu-return';
+    const first = flybyOf(id, 'hayabusa2', 'earth', 1);
+    const second = flybyOf(id, 'hayabusa2', 'earth', 2);
+    const launch = readJson<{ launchDate: string }>(
+      'src/registry/spacecraft/hayabusa2.json'
+    ).launchDate;
+    expect(launch).toBe('2014-12-03');
+    expect(first.closestAt.slice(0, 10)).toBe('2015-12-03');
+    for (const e of [first, second]) {
+      expectEverywhere(id, clock(e.closestAt));
+      expectEverywhere(id, numberPattern(e.closestKm, 0));
+      expectEverywhere(id, numberPattern(e.speedKmS, 2));
+    }
+    // Aucune rencontre de Ryugu n'existe dans les relevés : la visite ne date ni l'arrivée ni le prélèvement.
+    expect(
+      flybyFile.some((e) => e.probe === 'hayabusa2' && e.body === 'ryugu')
+    ).toBe(false);
+    expect(contactFile.some((e) => e.probe === 'hayabusa2')).toBe(false);
+    const words: Record<Locale, RegExp> = {
+      en: /no encounter of Hayabusa2 with Ryugu/,
+      fr: /aucune rencontre de Hayabusa2 avec Ryugu/,
+      es: /ningún encuentro de la Hayabusa2 con Ryugu/,
+      'pt-BR': /nenhum encontro da Hayabusa2 com Ryugu/,
+    };
+    for (const locale of LOCALES)
+      expect(allText(id, locale), locale).toMatch(words[locale]);
+  });
+
+  it('les dates de lancement citées sont celles des fiches de sondes', () => {
+    const launch = (name: string) =>
+      readJson<{ launchDate: string }>(`src/registry/spacecraft/${name}.json`)
+        .launchDate;
+    expect(launch('voyager1')).toBe('1977-09-05');
+    expect(launch('solar-orbiter')).toBe('2020-02-10');
+    expect(launch('bepicolombo')).toBe('2018-10-20');
+    expect(launch('juice')).toBe('2023-04-14');
   });
 });

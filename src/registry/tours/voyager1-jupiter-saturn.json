@@ -1,0 +1,84 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "voyager1-jupiter-saturn",
+  "title": {
+    "en": "Voyager 1: Jupiter and Saturn",
+    "fr": "Voyager 1, Jupiter et Saturne",
+    "es": "Voyager 1, Júpiter y Saturno",
+    "pt-BR": "Voyager 1, Júpiter e Saturno"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "voyager1",
+      "event": "flyby",
+      "body": "jupiter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "voyager1",
+      "distanceRadii": 4.87
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 March 1979, 12:04:35 UTC. Voyager 1 was launched on 5 September 1977, sixteen days after Voyager 2, on a faster trajectory: it reaches Jupiter about four months before its twin. On the Horizons trajectory it passes 348,435 km from the planet’s centre, at 29.04 km/s relative to Jupiter: about half the distance of Voyager 2 (721,375 km, 9 July 1979) and 8.8 km/s faster. The camera looks at Jupiter from the direction of the probe.",
+        "fr": "5 mars 1979, 12:04:35 UTC. Voyager 1 a été lancée le 5 septembre 1977, seize jours après Voyager 2, sur une trajectoire plus rapide : elle atteint Jupiter environ quatre mois avant sa jumelle. Sur la trajectoire d’Horizons, elle passe à 348 435 km du centre de la planète, à 29,04 km/s par rapport à Jupiter : environ la moitié de la distance de Voyager 2 (721 375 km, le 9 juillet 1979) et 8,8 km/s plus vite. La caméra regarde Jupiter depuis la direction de la sonde.",
+        "es": "5 de marzo de 1979, 12:04:35 UTC. La Voyager 1 se lanzó el 5 de septiembre de 1977, dieciséis días después de la Voyager 2, en una trayectoria más rápida: llega a Júpiter unos cuatro meses antes que su gemela. En la trayectoria de Horizons pasa a 348 435 km del centro del planeta, a 29,04 km/s respecto a Júpiter: cerca de la mitad de la distancia de la Voyager 2 (721 375 km, el 9 de julio de 1979) y 8,8 km/s más rápido. La cámara mira Júpiter desde la dirección de la sonda.",
+        "pt-BR": "5 de março de 1979, 12:04:35 UTC. A Voyager 1 foi lançada em 5 de setembro de 1977, dezesseis dias depois da Voyager 2, em uma trajetória mais rápida: chega a Júpiter cerca de quatro meses antes da gêmea. Na trajetória do Horizons, passa a 348 435 km do centro do planeta, a 29,04 km/s em relação a Júpiter: cerca da metade da distância da Voyager 2 (721 375 km, em 9 de julho de 1979) e 8,8 km/s mais rápida. A câmera olha Júpiter a partir da direção da sonda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "voyager1",
+      "event": "flyby",
+      "body": "saturn"
+    },
+    {
+      "kind": "flyTo",
+      "body": "saturn",
+      "from": "voyager1",
+      "distanceRadii": 3.05
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 November 1980, 23:45:38 UTC. Saturn, 184,030 km from its centre, at 25.31 km/s: 23,339 km farther than Voyager 2 will pass nine and a half months later (160,691 km, 26 August 1981). Two probes, two different distances from the same planet: both are read on the Horizons trajectories.",
+        "fr": "12 novembre 1980, 23:45:38 UTC. Saturne, à 184 030 km de son centre, à 25,31 km/s : 23 339 km plus loin que ne passera Voyager 2 neuf mois et demi plus tard (160 691 km, le 26 août 1981). Deux sondes, deux distances différentes de la même planète : toutes deux se lisent sur les trajectoires d’Horizons.",
+        "es": "12 de noviembre de 1980, 23:45:38 UTC. Saturno, a 184 030 km de su centro, a 25,31 km/s: 23 339 km más lejos de lo que pasará la Voyager 2 nueve meses y medio después (160 691 km, el 26 de agosto de 1981). Dos sondas, dos distancias distintas al mismo planeta: ambas se leen en las trayectorias de Horizons.",
+        "pt-BR": "12 de novembro de 1980, 23:45:38 UTC. Saturno, a 184 030 km do centro, a 25,31 km/s: 23 339 km mais longe do que a Voyager 2 passará nove meses e meio depois (160 691 km, em 26 de agosto de 1981). Duas sondas, duas distâncias diferentes do mesmo planeta: ambas se leem nas trajetórias do Horizons."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "voyager1"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory. The 3D model published by NASA is one model for both Voyager spacecraft: it is not specific to Voyager 1.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire. Le modèle 3D publié par la NASA est un seul modèle pour les deux Voyager : il n’est pas propre à Voyager 1.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria. El modelo 3D publicado por la NASA es uno solo para las dos Voyager: no es propio de la Voyager 1.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória. O modelo 3D publicado pela NASA é um só para as duas Voyager: não é próprio da Voyager 1."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it; the launch date is the NSSDCA’s. The 3D model is at a presentation scale.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées ; la date de lancement est celle du NSSDCA. Le modèle 3D est à une échelle de présentation.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella; la fecha de lanzamiento es la del NSSDCA. El modelo 3D está a una escala de presentación.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela; a data de lançamento é a do NSSDCA. O modelo 3D está em uma escala de apresentação."
+      }
+    }
+  ]
+}

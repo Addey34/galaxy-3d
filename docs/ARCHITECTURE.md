@@ -9257,3 +9257,22 @@ défilement imbriqué interceptait les clics à 390 px, mesuré).
 fiches sont des morceaux à la demande. Durées e2e rafraîchies du run 47433036655 (`regionalExploration` Mars 111 s, Lune 165 s) ; le
 spec `tourMissionEvents` est ESTIMÉ à 90 s (mesuré 15 s local). Non vérifié : téléphone réel, textes fr/es/pt-BR relus sur captures
 (débordement à 390 px mesuré sur les premières légendes des quatre visites en quatre langues), qualification mémoire prolongée.
+
+## L'extension des visites de mission (GAL-MISSION-COVERAGE-003, 2026-12-05)
+
+Données seules : aucun moteur, aucun schéma, aucune clé de dictionnaire touchés. Quatre visites existantes (Cassini, OSIRIS-REx, New Horizons,
+Voyager 2) NOMMENT leurs événements (`jumpToMissionEvent`) au lieu de dater : même instant, test qui interdit une date écrite à moins de
+`MISSION_DATE_TOLERANCE_MS` d'un événement des relevés ; une approche (`approachCraft`) suivie de la légende « échelle de présentation, orientation
+illustrative » a été ajoutée à chacune. Les dates racontées qui ne sont pas un événement (Huygens, les instants avant et après le plus près de
+New Horizons) restent des dates. Cinq visites neuves : Voyager 1 (modèle Voyager, un seul pour les deux sondes), Solar Orbiter, BepiColombo,
+JUICE, Hayabusa2 (aucun modèle publié : ni approche ni inspection, la légende finale le dit, `missionTours.test.ts` le garde).
+
+Provenance, lue dans les relevés (`src/seo/*.json`, lus le 2026-11-13) : un événement postérieur à cette date est dit « Prédit, pas observé » ; un
+événement antérieur mais non confronté à un compte rendu de l'agence (deuxième survol de la Terre par JUICE) est dit « calculé, non confirmé ici ».
+Aucune mise en orbite n'est montrée pour BepiColombo (Mercure) ni JUICE (Jupiter) : le relevé n'en porte pas. Hayabusa2 : le relevé exclut la
+rencontre de Ryugu (« unresolved »), la visite ne date ni l'arrivée ni le prélèvement. Les légendes sont GÉNÉRÉES par un script jetable à partir
+des relevés (nombres, instants), puis confrontées aux mêmes fichiers par les tests ; le rayon de Mercure cité est celui du catalogue (2 439,7 km).
+
+Mesures : e2e `tourExpeditions` + `tourPlayer` (46 tests) verts en local ; marge `worst-case-all` 45 024 o (la fiche de visite la plus lourde
+fixe la ligne `tour-link`). Durées e2e rafraîchies du run 47461576948, 14 shards conservés, aucun spec e2e ajouté. NON vérifié : téléphone réel,
+textes fr/es/pt-BR relus sur captures, rendu des approches (Cassini, OSIRIS-REx, New Horizons, Voyager) sur vrai GPU et en rendu logiciel.

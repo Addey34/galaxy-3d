@@ -26,10 +26,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "1979-07-09T22:29:01Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "voyager2",
+      "event": "flyby",
+      "body": "jupiter"
     },
     {
       "kind": "flyTo",
@@ -47,10 +47,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "1981-08-26T03:24:05Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "voyager2",
+      "event": "flyby",
+      "body": "saturn"
     },
     {
       "kind": "flyTo",
@@ -68,10 +68,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "1986-01-24T17:58:51Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "voyager2",
+      "event": "flyby",
+      "body": "uranus"
     },
     {
       "kind": "flyTo",
@@ -109,10 +109,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "1989-08-25T03:55:40Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "voyager2",
+      "event": "flyby",
+      "body": "neptune"
     },
     {
       "kind": "flyTo",
@@ -127,6 +127,19 @@
         "fr": "25 août 1989, 03:55:40 UTC : Neptune, à 29 236 km de son centre, à 27,3 km/s, le plus proche des quatre passages. La caméra reste plus loin, à 1,5 rayon, dans la direction de la sonde : de là, Neptune ne montre presque que sa face de nuit.",
         "es": "25 de agosto de 1989, 03:55:40 UTC: Neptuno, a 29 236 km de su centro, a 27,3 km/s, el más cercano de los cuatro pasos. La cámara se queda más lejos, a 1,5 radios, en la dirección de la sonda: desde allí Neptuno muestra casi solo su cara nocturna.",
         "pt-BR": "25 de agosto de 1989, 03:55:40 UTC: Netuno, a 29 236 km do seu centro, a 27,3 km/s, a mais próxima das quatro passagens. A câmera fica mais longe, a 1,5 raio, na direção da sonda: dali Netuno mostra quase só o seu lado noturno."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "voyager2"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória."
       }
     },
     {

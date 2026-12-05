@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "bepicolombo-mercury",
+  "title": {
+    "en": "BepiColombo: the long road to Mercury",
+    "fr": "BepiColombo, la longue route vers Mercure",
+    "es": "BepiColombo, el largo camino a Mercurio",
+    "pt-BR": "BepiColombo, a longa estrada até Mercúrio"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "bepicolombo",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "bepicolombo",
+      "distanceRadii": 2.99
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 April 2020, 04:24:57 UTC. BepiColombo, launched on 20 October 2018, passes 19,064 km from the centre of the Earth, at 7.60 km/s: the first of the 9 planetary flybys of the list derived from Horizons (one of Earth, two of Venus, six of Mercury). The trajectory is that of the Mercury Planetary Orbiter (solution MPO-BepiColombo).",
+        "fr": "10 avril 2020, 04:24:57 UTC. BepiColombo, lancée le 20 octobre 2018, passe à 19 064 km du centre de la Terre, à 7,60 km/s : le premier des 9 survols planétaires de la liste dérivée d’Horizons (un de la Terre, deux de Vénus, six de Mercure). La trajectoire est celle du Mercury Planetary Orbiter (solution MPO-BepiColombo).",
+        "es": "10 de abril de 2020, 04:24:57 UTC. BepiColombo, lanzada el 20 de octubre de 2018, pasa a 19 064 km del centro de la Tierra, a 7,60 km/s: el primero de los 9 sobrevuelos planetarios de la lista derivada de Horizons (uno de la Tierra, dos de Venus, seis de Mercurio). La trayectoria es la del Mercury Planetary Orbiter (solución MPO-BepiColombo).",
+        "pt-BR": "10 de abril de 2020, 04:24:57 UTC. A BepiColombo, lançada em 20 de outubro de 2018, passa a 19 064 km do centro da Terra, a 7,60 km/s: o primeiro dos 9 sobrevoos planetários da lista derivada do Horizons (um da Terra, dois de Vênus, seis de Mercúrio). A trajetória é a do Mercury Planetary Orbiter (solução MPO-BepiColombo)."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "bepicolombo",
+      "event": "flyby",
+      "body": "venus",
+      "occurrence": 2
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "bepicolombo",
+      "distanceRadii": 1.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 August 2021, 13:51:54 UTC. The second Venus flyby: 6,604 km from the centre of the planet, at 12.74 km/s relative to it, against 16,774 km for the first (15 October 2020). Venus is used to shed energy on the way to a planet nearer the Sun.",
+        "fr": "10 août 2021, 13:51:54 UTC. Le second survol de Vénus : 6 604 km du centre de la planète, à 12,74 km/s par rapport à elle, contre 16 774 km pour le premier (15 octobre 2020). Vénus sert à perdre de l’énergie sur la route d’une planète plus proche du Soleil.",
+        "es": "10 de agosto de 2021, 13:51:54 UTC. El segundo sobrevuelo de Venus: 6 604 km del centro del planeta, a 12,74 km/s respecto a él, frente a 16 774 km del primero (15 de octubre de 2020). Venus sirve para perder energía en el camino hacia un planeta más cercano al Sol.",
+        "pt-BR": "10 de agosto de 2021, 13:51:54 UTC. O segundo sobrevoo de Vênus: 6 604 km do centro do planeta, a 12,74 km/s em relação a ele, contra 16 774 km do primeiro (15 de outubro de 2020). Vênus serve para perder energia no caminho até um planeta mais próximo do Sol."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "bepicolombo",
+      "event": "flyby",
+      "body": "mercury",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "bepicolombo",
+      "distanceRadii": 1.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 October 2021, 23:34:42 UTC. The first of the 6 passes of Mercury in the list: 2,639 km from the centre, about 200 km above the planet’s radius of 2,439.7 km, at 7.78 km/s relative to Mercury. The camera looks at Mercury from the direction of the probe.",
+        "fr": "1er octobre 2021, 23:34:42 UTC. Le premier des 6 passages à Mercure de la liste : 2 639 km du centre, environ 200 km au-dessus du rayon de la planète, 2 439,7 km, à 7,78 km/s par rapport à Mercure. La caméra regarde Mercure depuis la direction de la sonde.",
+        "es": "1 de octubre de 2021, 23:34:42 UTC. El primero de los 6 pasos por Mercurio de la lista: 2 639 km del centro, unos 200 km sobre el radio del planeta, 2 439,7 km, a 7,78 km/s respecto a Mercurio. La cámara mira Mercurio desde la dirección de la sonda.",
+        "pt-BR": "1 de outubro de 2021, 23:34:42 UTC. A primeira das 6 passagens por Mercúrio da lista: 2 639 km do centro, cerca de 200 km acima do raio do planeta, 2 439,7 km, a 7,78 km/s em relação a Mercúrio. A câmera olha Mercúrio a partir da direção da sonda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "bepicolombo",
+      "event": "flyby",
+      "body": "mercury",
+      "occurrence": 6
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "bepicolombo",
+      "distanceRadii": 1.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 January 2025, 05:58:52 UTC. The sixth and last pass of the list: 2,736 km from the centre, at 4.43 km/s, against 7.78 km/s at the first. One pass of the list, 1 December 2024, stays much farther, 40,066 km from the centre. The list holds no orbit insertion at Mercury, and this tour shows none.",
+        "fr": "8 janvier 2025, 05:58:52 UTC. Le sixième et dernier passage de la liste : 2 736 km du centre, à 4,43 km/s, contre 7,78 km/s au premier. Un passage de la liste, 1er décembre 2024, reste bien plus loin, à 40 066 km du centre. La liste ne porte aucune mise en orbite à Mercure, et cette visite n’en montre aucune.",
+        "es": "8 de enero de 2025, 05:58:52 UTC. El sexto y último paso de la lista: 2 736 km del centro, a 4,43 km/s, frente a 7,78 km/s en el primero. Un paso de la lista, 1 de diciembre de 2024, queda mucho más lejos, a 40 066 km del centro. La lista no recoge ninguna inserción en órbita en Mercurio, y esta visita no muestra ninguna.",
+        "pt-BR": "8 de janeiro de 2025, 05:58:52 UTC. A sexta e última passagem da lista: 2 736 km do centro, a 4,43 km/s, contra 7,78 km/s na primeira. Uma passagem da lista, 1 de dezembro de 2024, fica bem mais longe, a 40 066 km do centro. A lista não traz nenhuma inserção em órbita em Mercúrio, e esta visita não mostra nenhuma."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it; the launch date is the NSSDCA’s. Galaxy has no 3D model of BepiColombo, so none is drawn: the cameras use only the probe’s position.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées ; la date de lancement est celle du NSSDCA. Galaxy n’a pas de modèle 3D de BepiColombo, aucun n’est donc dessiné : les caméras n’utilisent que la position de la sonde.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella; la fecha de lanzamiento es la del NSSDCA. Galaxy no tiene un modelo 3D de BepiColombo, así que no se dibuja ninguno: las cámaras solo usan la posición de la sonda.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela; a data de lançamento é a do NSSDCA. O Galaxy não tem modelo 3D de BepiColombo, então nenhum é desenhado: as câmeras usam só a posição da sonda."
+      }
+    }
+  ]
+}
