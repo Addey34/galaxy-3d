@@ -24,6 +24,8 @@ import { orbitLineShownByDefault } from './core/orbitLineDefaults';
 import type { CelestialBodyConfig } from './types';
 import { t } from './i18n';
 import Logger from './utils/Logger';
+import { createRenderScaleGovernor } from './core/renderScale';
+import { readQualityMode } from './core/qualityTier';
 
 type ProgressCallback = (percent: number, message: string) => void;
 
@@ -257,10 +259,38 @@ export class SolarSystemApp {
     // Le renderer existe désormais : le TextureSystem peut uploader les textures LOD au
     // GPU dès leur décodage (hors boucle de rendu), évitant les pics de frame-time.
     this.systems.texture!.setRenderer(this.systems.scene.renderer);
+    this._startRenderScaleGovernor();
 
     progressCallback(60, t('loader.lighting'));
     this.systems.lighting.setup(this.systems.scene.scene);
     progressCallback(65, t('loader.lighting'));
+  }
+
+  /**
+   * Résolution adaptative (`core/renderScale`, GAL-MOBILE-RESILIENCE-001). Seulement en mode de qualité `auto` :
+   * le choix explicite de l'utilisateur est respecté. `?render-scale=off|0.75|0.5` fixe le comportement (A/B).
+   */
+  private _startRenderScaleGovernor(): void {
+    const scene = this.systems.scene!;
+    const forced = new URLSearchParams(window.location.search).get(
+      'render-scale'
+    );
+    if (forced === 'off') return;
+    if (forced !== null) {
+      const fixed = Number(forced);
+      if (fixed > 0 && fixed <= 1) scene.setRenderScale(fixed);
+      return;
+    }
+    const governor = createRenderScaleGovernor();
+    this.systems.animation.setFrameObserver((frameMs, now) => {
+      if (readQualityMode() !== 'auto') {
+        // Un choix explicite de qualité rend la pleine résolution et coupe le gouverneur.
+        if (scene.getRenderScale() !== 1) scene.setRenderScale(1);
+        return;
+      }
+      const next = governor.push(frameMs, now);
+      if (next !== null) scene.setRenderScale(next);
+    });
   }
 
   private async _getCelestialBodies(
