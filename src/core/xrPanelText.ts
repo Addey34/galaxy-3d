@@ -30,3 +30,34 @@ export function wrapLines(text: string, maxChars: number): string[] {
   while (out.length > 1 && out[out.length - 1] === '') out.pop();
   return out;
 }
+
+/** Colonnes d'une ligne du panneau de légende (marge pour les lettres larges et les accents). */
+export const PANEL_WRAP_CHARS = 46;
+/** Lignes que le panneau de légende peut porter (titre à part), pied compris. */
+export const PANEL_CAPACITY_LINES = 12;
+/** Plancher du corps d'une page : au moins trois lignes de légende, quel que soit le pied. */
+export const MIN_BODY_LINES = 3;
+
+/** Les lignes d'un pied (notes de limites, indication de geste), coupées comme le corps. */
+export function footerLines(notes: readonly string[]): string[] {
+  return notes.flatMap((n) => wrapLines(n, PANEL_WRAP_CHARS));
+}
+
+/**
+ * Pages d'une légende : le corps est coupé en pages qui, avec la ligne vide et le pied, tiennent dans le
+ * panneau. RIEN n'est jamais tronqué : toutes les lignes du corps sont dans exactement une page.
+ */
+export function paginateCaption(
+  caption: string,
+  footer: readonly string[]
+): string[][] {
+  const lines = wrapLines(caption, PANEL_WRAP_CHARS);
+  const perPage = Math.max(
+    MIN_BODY_LINES,
+    PANEL_CAPACITY_LINES - footer.length - (footer.length ? 1 : 0)
+  );
+  const pages: string[][] = [];
+  for (let i = 0; i < lines.length; i += perPage)
+    pages.push(lines.slice(i, i + perPage));
+  return pages.length ? pages : [[]];
+}

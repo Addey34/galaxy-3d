@@ -56,6 +56,13 @@ describe('TeleportHistory', () => {
     expect(h.pop()).toEqual([1, 0, 0]);
     expect(h.pop()).toBeNull();
   });
+  it('peek lit sans retirer', () => {
+    const h = new TeleportHistory();
+    h.push([3, 0, 0]);
+    expect(h.peek()).toEqual([3, 0, 0]);
+    expect(h.size).toBe(1);
+    expect(new TeleportHistory().peek()).toBeNull();
+  });
   it('ignore un doublon consécutif et borne la profondeur', () => {
     const h = new TeleportHistory();
     h.push([1, 0, 0]);

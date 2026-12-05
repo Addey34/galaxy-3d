@@ -420,8 +420,12 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'webxr.tour.next':
     'Gatilho esquerdo: próximo · Aperto esquerdo: fechar a visita',
   'webxr.tour.wait': 'A visita continua sozinha',
-  'webxr.tour.craftSkipped':
-    'A inspeção e a aproximação de uma nave não são oferecidas em RV: a visita continua.',
+  'webxr.tour.craftSkipped': 'Aproximação e inspeção de naves: não em RV.',
+  'webxr.tour.viewSkipped': 'Ponto de vista pedido: não reproduzido em RV.',
+  'webxr.tour.diveSkipped': 'Mergulho em um lugar: não mostrado em RV.',
+  'webxr.tour.placeSkipped': 'Objeto inalcançável em RV: você fica aqui.',
+  'webxr.tour.more':
+    'Gatilho esquerdo: continuar · Aperto esquerdo: fechar a visita',
   'craft.presence.announceShown': 'Modelo de {name} exibido na cena',
   'craft.button': 'Inspecionar em 3D',
   'craft.issButton': 'Inspecionar a ISS em 3D',

@@ -31,9 +31,9 @@ export const BODY_PANEL: InfoPanelSize = {
 /** La légende d'une visite : un paragraphe, lisible à 1,2 m. */
 export const CAPTION_PANEL: InfoPanelSize = {
   canvasW: 1024,
-  canvasH: 640,
+  canvasH: 768,
   planeW: 1.0,
-  planeH: 0.625,
+  planeH: 0.75,
   scale: 1.2,
 };
 
@@ -83,7 +83,9 @@ export function createInfoPanel(size: InfoPanelSize = BODY_PANEL): XRInfoPanel {
     ctx.fillStyle = 'rgba(240, 245, 255, 0.98)';
     const k = size.scale;
     ctx.font = `700 ${40 * k}px ${FONT_STACK}`;
-    ctx.fillText(title, 28 * k, 64 * k);
+    // `maxWidth` comprime le texte au lieu de le laisser sortir du panneau : un titre long n'est jamais coupé.
+    const maxW = CANVAS_W - 56 * k;
+    ctx.fillText(title, 28 * k, 64 * k, maxW);
 
     ctx.fillStyle = 'rgba(205, 220, 245, 0.88)';
     ctx.font = `400 ${28 * k}px ${FONT_STACK}`;

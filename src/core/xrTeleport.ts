@@ -87,6 +87,11 @@ export class TeleportHistory {
     return this.stack.pop() ?? null;
   }
 
+  /** La dernière position quittée, SANS la retirer. */
+  peek(): Vec3 | null {
+    return this.stack[this.stack.length - 1] ?? null;
+  }
+
   get size(): number {
     return this.stack.length;
   }

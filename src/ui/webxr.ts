@@ -33,9 +33,15 @@ import {
 } from './webxrInfoPanel';
 import { createComfortFade } from './webxrComfort';
 import { createDestinationMenu } from './webxrMenu';
-import { xrTourBridge, type TourXRView } from './xrTourBridge';
+import {
+  xrTourBridge,
+  type FocusRequest,
+  type TourXRView,
+  type XRLimit,
+} from './xrTourBridge';
 import { TeleportHistory, planTeleport, samePlace } from '@/core/xrTeleport';
-import { wrapLines } from '@/core/xrPanelText';
+import { footerLines, paginateCaption } from '@/core/xrPanelText';
+import Logger from '@/utils/Logger';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { hasDebugFlag } from '@/utils/debugFlags';
 import { CAMERA_SETTINGS } from '@/config/engine';
@@ -77,93 +83,215 @@ export function attachWebXR(
         .map(([name]) => ({ name, label: bodyDisplayName(name) }))
     );
     scene.scene.add(menu.mesh);
-    let placeMenu = false;
     const fade = createComfortFade();
     scene.scene.add(fade.mesh);
     const history = new TeleportHistory();
     const locomotion = new PlayerLocomotionController();
-    let pendingFocus: string | null = null;
+    let pending: FocusRequest | null = null;
+    let inFlight = false;
     let tourView: TourXRView | null = null;
     let unsubTour: (() => void) | null = null;
     let placeCaption = false;
     let captionKey = '';
     let captionLines: string[] = [];
+    let captionPage = 0;
+    let captionPages = 1;
+    let messagesReady = false;
+    /** Identité de la session : un rappel tardif d'une session close ne fait plus rien (voir `sessionstart`). */
+    let sessionId = 0;
+    /** Ce que chaque geste a réellement produit (bancs : un geste, exactement une action). */
+    /** Ordre des événements, SOUS `?debug-xr` seulement : saut demandé, appliqué, légende montrée. */
+    const trace: string[] = [];
+    const debugXr = hasDebugFlag('debug-xr');
+    const note = (event: string): void => {
+      if (debugXr && trace.length < 500) trace.push(event);
+    };
+    const counters = {
+      teleports: 0,
+      backs: 0,
+      menuToggles: 0,
+      nexts: 0,
+      pages: 0,
+    };
     let controllers: THREE.XRTargetRaySpace[] = [];
     let reticles: WebXRReticle[] = [];
     let selectionHandles: WebXRSelectionHandle[] = [];
+    let squeezeHandles: (() => void)[] = [];
     let unsubFrame: (() => void) | null = null;
     let lastTime: number | null = null;
+    let placeMenu = false;
 
-    /** Place le joueur devant le corps (position lue maintenant) ; `record` garde la place quittée pour le retour. */
-    const moveNear = (name: string, record: boolean): void => {
+    /** Un saut demandé et pas encore appliqué : la légende attend, la visite aussi (`isFlying`). */
+    const syncSettling = (): void => {
+      const next = pending !== null || inFlight;
+      if (next !== xrTourBridge.isSettling())
+        note(next ? 'settle-start' : 'settle-end');
+      xrTourBridge.setSettling(next);
+    };
+
+    /**
+     * Place le joueur devant le corps (position lue maintenant) ; `record` garde la place quittée pour le retour.
+     * `radii` : distance d'arrivée en rayons du corps (étape de visite `distanceRadii`), sinon le cadrage du corps.
+     */
+    const moveNear = (name: string, record: boolean, radii?: number): void => {
       const body = scene.getBody(name);
       if (!body) return;
       body.group.updateWorldMatrix(true, false);
       const pos = body.group.getWorldPosition(new THREE.Vector3());
       const mode = getMode();
+      const radius = body.getFrameRadius(mode);
       const viewDistance =
-        body.cameraDistance?.[mode] ?? CAMERA_SETTINGS.defaultBodyDistance;
+        radii !== undefined && radii > 0
+          ? radii * radius
+          : (body.cameraDistance?.[mode] ??
+            CAMERA_SETTINGS.defaultBodyDistance);
       const from = locomotion.state.offset;
-      const to = planTeleport(
-        [pos.x, pos.y, pos.z],
-        viewDistance,
-        body.getFrameRadius(mode),
-        [from.x, from.y, from.z]
-      );
+      const to = planTeleport([pos.x, pos.y, pos.z], viewDistance, radius, [
+        from.x,
+        from.y,
+        from.z,
+      ]);
       if (samePlace(to, [from.x, from.y, from.z])) return;
       if (record) history.push([from.x, from.y, from.z]);
       locomotion.state.offset.set(to[0], to[1], to[2]);
       locomotion.applyOffset(camera.renderer);
+      counters.teleports++;
+      note('applied');
     };
+
+    /** Une demande de visite est périmée si la visite qui la fit est close ou remplacée. */
+    const stale = (request: FocusRequest): boolean =>
+      request.epoch !== undefined && request.epoch !== xrTourBridge.epoch();
 
     /**
      * Saut discret du joueur devant un corps : fondu court, arrivée à la distance de cadrage du corps (jamais
      * sous `MIN_APPROACH_RADII` rayons), position quittée gardée pour le retour. La position du corps est lue
-     * AU PLUS NOIR, pas au départ : à grande vitesse du temps elle a bougé pendant le fondu.
+     * AU PLUS NOIR, pas au départ : à grande vitesse du temps elle a bougé pendant le fondu. Un ordre reçu
+     * pendant un fondu passe ensuite (le dernier gagne) ; un ordre de visite périmé est jeté.
      */
-    const teleportTo = (name: string): boolean => {
-      if (!scene.getBody(name)) return false;
-      const started = fade.start(() => moveNear(name, true));
-      if (!started) pendingFocus = name; // un fondu court est en cours : le dernier ordre passe ensuite
+    const requestTeleport = (
+      request:
+        FocusRequest | { body: string; radii?: number; epoch?: undefined }
+    ): boolean => {
+      if (!scene.getBody(request.body)) return false;
+      const req = request as FocusRequest;
+      const started = fade.start(() => {
+        inFlight = false;
+        if (!stale(req)) moveNear(req.body, true, req.radii);
+        syncSettling();
+      });
+      if (started) inFlight = true;
+      else pending = req; // un fondu court est en cours : le dernier ordre passe ensuite
+      syncSettling();
       return true;
     };
 
     const goBack = (): void => {
-      const place = history.pop();
-      if (!place) return;
+      // Un retour n'est accepté que s'il y a une place à rejoindre ET qu'aucun fondu n'est en cours : l'historique
+      // n'est jamais dépilé pour un geste que le fondu refuse. Le dépilage a lieu AU PLUS NOIR, comme l'empilage.
+      if (!history.peek() || fade.active) return;
       fade.start(() => {
+        const place = history.pop();
+        if (!place) return;
         locomotion.state.offset.set(place[0], place[1], place[2]);
         locomotion.applyOffset(camera.renderer);
+        counters.backs++;
       });
     };
 
+    /** Page de légende affichée, ou `null` si aucune visite n'est montrée. */
     const renderCaption = (): void => {
       const view = tourView;
-      if (!view) {
+      // Pas de légende tant que le saut qui la précède n'est pas appliqué : elle décrirait un autre endroit.
+      if (!view || !messagesReady || xrTourBridge.isSettling()) {
         captionPanel.hide();
-        captionKey = '';
+        if (view && messagesReady) placeCaption = true;
+        if (!view) captionKey = '';
         return;
       }
-      const body = wrapLines(view.caption, 50).slice(0, 8);
-      const foot = [
-        view.craftSkipped ? t('webxr.tour.craftSkipped') : '',
-        view.canAdvance ? t('webxr.tour.next') : '',
-      ].filter(Boolean);
+      const limitKey: Record<XRLimit, string> = {
+        craft: 'webxr.tour.craftSkipped',
+        view: 'webxr.tour.viewSkipped',
+        dive: 'webxr.tour.diveSkipped',
+        place: 'webxr.tour.placeSkipped',
+      };
+      const notes = (view.limits ?? []).map((l) => t(limitKey[l]));
       const key = `${view.title}|${view.caption}`;
       if (key !== captionKey) {
         captionKey = key;
+        captionPage = 0;
         placeCaption = true; // posée devant le visiteur à la prochaine image : ancrée au monde, pas à la tête
         captionPanel.hide();
         return;
       }
-      captionLines = foot.length ? [...body, ...foot] : body;
+      // Le pied : limites puis geste. Le geste dit « la suite » tant qu'il reste des pages.
+      const gesture = (more: boolean): string[] =>
+        more
+          ? [t('webxr.tour.more')]
+          : view.canAdvance
+            ? [t('webxr.tour.next')]
+            : [];
+      let pages = paginateCaption(
+        view.caption,
+        footerLines([...notes, ...gesture(false)])
+      );
+      if (pages.length > 1)
+        pages = paginateCaption(
+          view.caption,
+          footerLines([...notes, ...gesture(true)])
+        );
+      captionPages = pages.length;
+      captionPage = Math.min(captionPage, pages.length - 1);
+      const foot = footerLines([
+        ...notes,
+        ...gesture(captionPage < pages.length - 1),
+      ]);
+      const body = pages[captionPage] ?? [];
+      captionLines = foot.length ? [...body, '', ...foot] : body;
+      const pageTag =
+        pages.length > 1 ? `  ${captionPage + 1}/${pages.length}` : '';
+      note(`shown:${view.title}|${captionPage}`);
       captionPanel.showAt(
-        `${view.title}  ${view.progress}`,
-        foot.length
-          ? [...body, '', ...foot.flatMap((f) => wrapLines(f, 50))]
-          : body,
+        `${view.title}  ${view.progress}${pageTag}`,
+        captionLines,
         captionPanel.mesh.position
       );
+    };
+
+    /** Tout ce qui est PROPRE à une session : remis à zéro à son début ET à sa fin. */
+    const resetSessionState = (): void => {
+      for (const dispose of squeezeHandles) dispose();
+      squeezeHandles = [];
+      for (const h of selectionHandles) h.dispose();
+      selectionHandles = [];
+      unsubFrame?.();
+      unsubFrame = null;
+      unsubTour?.();
+      unsubTour = null;
+      for (const controller of controllers) scene.scene.remove(controller);
+      for (const reticle of reticles) scene.scene.remove(reticle.mesh);
+      controllers = [];
+      reticles = [];
+      infoPanel.hide();
+      captionPanel.hide();
+      menu.hide();
+      fade.cancel();
+      history.clear();
+      pending = null;
+      inFlight = false;
+      tourView = null;
+      captionKey = '';
+      captionLines = [];
+      captionPage = 0;
+      captionPages = 1;
+      placeCaption = false;
+      placeMenu = false;
+      messagesReady = false;
+      xrTourBridge.onFocusRequest(null);
+      xrTourBridge.setSettling(false);
+      xrTourBridge.setPresenting(false);
+      resetSnapTurnArming();
+      locomotion.reset();
     };
 
     // Instantané pour les bancs de qualification, avec le paramètre seulement (jamais en usage normal).
@@ -177,6 +305,14 @@ export function attachWebXR(
           menuVisible: menu.visible,
           captionKey,
           captionLines,
+          trace: [...trace],
+          captionPage,
+          settling: xrTourBridge.isSettling(),
+          captionPages,
+          counters: { ...counters },
+          listeners: xrTourBridge.listenerCount(),
+          squeezeHandles: squeezeHandles.length,
+          sessionId,
           presenting: camera.renderer.xr.isPresenting,
         }),
         bodyWorld: (name: string) => {
@@ -185,20 +321,38 @@ export function attachWebXR(
           body.group.updateWorldMatrix(true, false);
           return body.group.getWorldPosition(new THREE.Vector3()).toArray();
         },
+        /** Simule une demande de visite d'un âge donné (`epochDelta` -1 : visite close ou remplacée). */
+        focus: (name: string, epochDelta: number) =>
+          requestTeleport({
+            body: name,
+            epoch: xrTourBridge.epoch() + epochDelta,
+          }),
         menuRow: (name: string) => menu.rowPosition(name)?.toArray() ?? null,
         radius: (name: string) =>
           scene.getBody(name)?.getFrameRadius(getMode()),
       };
 
     camera.renderer.xr.addEventListener('sessionstart', () => {
-      void loadDeferredMessages(); // le menu et les légendes lisent des phrases hors démarrage
+      // Une session neuve repart de zéro : rien de la précédente (écouteurs, intentions, abonnements) ne survit.
+      resetSessionState();
+      const mine = ++sessionId;
       xrTourBridge.setPresenting(true);
-      xrTourBridge.onFocusRequest((body) => void teleportTo(body));
-      void loadDeferredMessages().then(() => {
+      xrTourBridge.onFocusRequest((request) => requestTeleport(request));
+      // Les phrases du menu et des légendes sont hors démarrage : UN chargement, et l'abonnement à la visite
+      // n'a lieu que si CETTE session est encore la courante (sinon la session close en laisserait un).
+      const ready = (): void => {
+        if (mine !== sessionId) return;
+        messagesReady = true;
         unsubTour = xrTourBridge.subscribe((view) => {
           tourView = view;
           renderCaption();
         });
+      };
+      loadDeferredMessages().then(ready, (error: unknown) => {
+        // Sans les phrases hors démarrage, les légendes de visite gardent leur texte propre (celui de la
+        // visite) mais les pieds du panneau et le menu afficheraient des clés : dit, puis poursuivi.
+        Logger.warn('[webxr] phrases hors démarrage indisponibles', error);
+        ready();
       });
 
       // Pendant la session, renderer.xr pilote seul la pose caméra (cf. CameraSystem.update) —
@@ -241,21 +395,26 @@ export function attachWebXR(
         // Téléportation uniquement en Explo (vraie échelle = distances impraticables en vol
         // libre) ; en Éduc la gâchette ne fait que sélectionner, le vol libre suffit à se déplacer.
         if (getMode() !== 'explo' || !body) return;
-        teleportTo(name);
+        requestTeleport({ body: name });
       };
       for (const controller of controllers) {
-        // Prise (grip) : de la main gauche, ferme la visite ; sinon revient d'un cran en arrière.
-        controller.addEventListener('squeezestart', (event) => {
-          const hand = (event as unknown as { data?: XRInputSource }).data
-            ?.handedness;
+        // Prise (grip) : de la main gauche, ferme la visite ou ouvre/ferme le menu ; sinon revient d'un cran.
+        const onSqueeze = (event: unknown): void => {
+          const hand = (event as { data?: XRInputSource }).data?.handedness;
           if (hand === 'left') {
             if (xrTourBridge.close()) return;
+            counters.menuToggles++;
             if (menu.visible) menu.hide();
             else placeMenu = true;
             return;
           }
           goBack();
-        });
+        };
+        controller.addEventListener('squeezestart', onSqueeze);
+        // Retiré à la fin de la session (les contrôleurs de three sont les MÊMES objets d'une session à l'autre).
+        squeezeHandles.push(() =>
+          controller.removeEventListener('squeezestart', onSqueeze)
+        );
       }
       selectionHandles = controllers.map((controller) =>
         setupControllerSelection(
@@ -271,11 +430,21 @@ export function attachWebXR(
               if (name) {
                 menu.hide();
                 nav.selectBody(name);
-                teleportTo(name);
+                requestTeleport({ body: name });
                 return true;
               }
             }
-            return hand === 'left' && xrTourBridge.next();
+            if (hand !== 'left' || !tourView) return false;
+            // Une légende de plusieurs pages : la gâchette gauche tourne la page avant de passer à l'étape.
+            if (captionPage < captionPages - 1) {
+              captionPage++;
+              counters.pages++;
+              renderCaption();
+              return true;
+            }
+            const advanced = xrTourBridge.next();
+            if (advanced) counters.nexts++;
+            return advanced;
           }
         )
       );
@@ -308,18 +477,19 @@ export function attachWebXR(
         const head = camera.renderer.xr.getCamera();
         const headPos = head.getWorldPosition(new THREE.Vector3());
         fade.update(headPos);
-        if (!fade.active && pendingFocus) {
-          const next = pendingFocus;
-          pendingFocus = null;
-          teleportTo(next);
+        if (!fade.active && pending) {
+          const next = pending;
+          pending = null;
+          if (stale(next)) syncSettling();
+          else requestTeleport(next);
         }
-        if (placeCaption && tourView) {
+        if (placeCaption && tourView && !xrTourBridge.isSettling()) {
           placeCaption = false;
           const dir = head.getWorldDirection(new THREE.Vector3());
           captionPanel.mesh.position.copy(headPos).addScaledVector(dir, 1.3);
           renderCaption();
         }
-        if (placeMenu) {
+        if (placeMenu && messagesReady) {
           placeMenu = false;
           const dir = head.getWorldDirection(new THREE.Vector3());
           menu.show(
@@ -343,29 +513,9 @@ export function attachWebXR(
     });
 
     camera.renderer.xr.addEventListener('sessionend', () => {
+      sessionId++; // les rappels tardifs de cette session (chargement des phrases) ne feront plus rien
       camera.controls.enabled = true;
-      unsubFrame?.();
-      unsubFrame = null;
-      for (const h of selectionHandles) h.dispose();
-      selectionHandles = [];
-      for (const controller of controllers) scene.scene.remove(controller);
-      for (const reticle of reticles) scene.scene.remove(reticle.mesh);
-      controllers = [];
-      reticles = [];
-      infoPanel.hide();
-      captionPanel.hide();
-      menu.hide();
-      fade.cancel();
-      history.clear();
-      pendingFocus = null;
-      tourView = null;
-      captionKey = '';
-      unsubTour?.();
-      unsubTour = null;
-      xrTourBridge.onFocusRequest(null);
-      xrTourBridge.setPresenting(false);
-      resetSnapTurnArming();
-      locomotion.reset();
+      resetSessionState();
     });
   }
 }
