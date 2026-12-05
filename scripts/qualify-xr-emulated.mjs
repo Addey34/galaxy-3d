@@ -136,6 +136,95 @@ const press = async (page, hand, button) => {
   );
 };
 
+// --- 0. Légende réellement publiée, paginée dans le casque (`--real-caption <id>`, GAL-ENGINE-ADAPTIVE-002) :
+// aucune interception, aucun contenu modifié (ni de la production ni du banc) : la visite telle que servie.
+const realTour = opt('--real-caption', null);
+if (realTour) {
+  const tour = JSON.parse(
+    fs.readFileSync(
+      path.join(process.cwd(), `src/registry/tours/${realTour}.json`),
+      'utf8'
+    )
+  );
+  const expected = tour.steps
+    .filter((st) => st.kind === 'caption')
+    .map((st) => st.text.en);
+  const wc = (t) => t.split(/\s+/).filter(Boolean).length;
+  const { ctx, page, errors } = await open(`mode=educ&tour=${realTour}`);
+  await page
+    .locator('.stour-card')
+    .waitFor({ state: 'visible', timeout: 120_000 });
+  await enterXR(page);
+  const seen = [];
+  const readCaption = async () => {
+    const first = await snap(page);
+    const parts = [];
+    const read = (st) => {
+      const blank = st.captionLines.indexOf('');
+      parts.push(
+        (blank < 0 ? st.captionLines : st.captionLines.slice(0, blank)).join(
+          ' '
+        )
+      );
+    };
+    read(first);
+    for (let i = 1; i < first.captionPages; i++) {
+      await press(page, 'left', 'trigger');
+      await waitFor(page, (n) => window.__xr.snapshot().captionPage === n, i);
+      read(await snap(page));
+    }
+    return {
+      pages: first.captionPages,
+      text: parts.join(' '),
+      key: first.captionKey,
+    };
+  };
+  for (let step = 0; step < 3; step++) {
+    await waitFor(
+      page,
+      () => window.__xr.snapshot().captionVisible === true,
+      undefined,
+      120_000
+    );
+    await page.waitForTimeout(800);
+    const c = await readCaption();
+    seen.push(c);
+    const match = expected.find(
+      (e) =>
+        wc(e) === wc(c.text) &&
+        c.text.startsWith(e.split(/\s+/).slice(0, 4).join(' '))
+    );
+    check(
+      `étape ${step + 1} : ${c.pages} page(s), ${wc(c.text)} mots, texte identique à la fiche publiée`,
+      Boolean(match),
+      c.text.slice(0, 80)
+    );
+    // passer à l'étape suivante (dernière page : la gâchette avance)
+    await press(page, 'left', 'trigger');
+    await waitFor(
+      page,
+      (k) => window.__xr.snapshot().captionKey !== k,
+      c.key,
+      120_000
+    );
+  }
+  check(
+    'au moins une légende réelle tient sur plusieurs pages',
+    seen.some((c) => c.pages > 1),
+    seen.map((c) => c.pages).join(',')
+  );
+  check(
+    'aucune erreur de page (légende réelle)',
+    errors.length === 0,
+    errors.join(' | ')
+  );
+  await ctx.close();
+  await browser.close();
+  const bad = results.filter((r) => !r.ok).length;
+  console.log(`${results.length - bad}/${results.length} contrôles`);
+  process.exit(bad ? 1 : 0);
+}
+
 // --- 1. Téléportation en Explo : saut discret, plancher d'approche, retour
 if (!flag('--only-tour')) {
   const { ctx, page, errors } = await open('mode=explo');

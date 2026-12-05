@@ -623,6 +623,20 @@ export class PlanetarySurfaceEngine {
     return this._host?.name ?? null;
   }
 
+  /** Des carreaux sont retenus (ou posés) : un retour rapide les remontre sans requête. */
+  get hasTiles(): boolean {
+    return this._retained.size > 0 || this._tiles.size > 0;
+  }
+
+  /**
+   * La caméra est loin du corps : plus de couverture annoncée ni de chargement, les carreaux posés sont RETENUS
+   * (bornés en durée et en octets), le moteur reste attaché. Le panneau l'appelle au-delà de sa distance de
+   * chargement pendant `SURFACE_PANEL_RELEASE_MS`, puis détache.
+   */
+  suspend(): void {
+    this._suspend();
+  }
+
   attach(
     host: SurfaceHost,
     tileset: SurfaceTileset,
