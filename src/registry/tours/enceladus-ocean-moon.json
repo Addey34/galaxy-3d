@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "enceladus-ocean-moon",
+  "title": {
+    "en": "Enceladus: the ocean under the ice",
+    "fr": "Encelade, l’océan sous la glace",
+    "es": "Encélado, el océano bajo el hielo",
+    "pt-BR": "Encélado, o oceano sob o gelo"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "flyTo",
+      "body": "enceladus",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Enceladus, a small moon of Saturn, at its true scale. This visit follows what Cassini observed there, then what scientists infer from it, and says which is which. The surface is Cassini’s global map: it is the same at every simulated date.",
+        "fr": "Encelade, petite lune de Saturne, à sa vraie échelle. Cette visite suit ce que Cassini a observé, puis ce que les scientifiques en déduisent, et dit lequel est lequel. La surface est la carte globale de Cassini : elle est identique à toutes les dates simulées.",
+        "es": "Encélado, una pequeña luna de Saturno, a su escala real. Esta visita sigue lo que Cassini observó y luego lo que los científicos deducen de ello, y dice cuál es cuál. La superficie es el mapa global de Cassini: es la misma en todas las fechas simuladas.",
+        "pt-BR": "Encélado, uma pequena lua de Saturno, em sua escala real. Esta visita segue o que a Cassini observou e depois o que os cientistas deduzem disso, e diz qual é qual. A superfície é o mapa global da Cassini: é a mesma em todas as datas simuladas."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Damascus Sulcus",
+      "frameKm": 600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Near the south pole, four long fractures called the tiger stripes: Alexandria, Cairo, Baghdad and Damascus (IAU names). Observation, from Cassini images (NASA/JPL): each stripe is a groove 150 to 300 m deep between two ridges 75 to 200 m high.",
+        "fr": "Près du pôle sud, quatre longues fractures appelées rayures de tigre : Alexandria, Cairo, Baghdad et Damascus (noms UAI). Observation, à partir d’images de Cassini (NASA/JPL) : chaque rayure est un sillon de 150 à 300 m de profondeur entre deux crêtes hautes de 75 à 200 m.",
+        "es": "Cerca del polo sur, cuatro largas fracturas llamadas rayas de tigre: Alexandria, Cairo, Baghdad y Damascus (nombres de la UAI). Observación, a partir de imágenes de Cassini (NASA/JPL): cada raya es un surco de 150 a 300 m de profundidad entre dos crestas de 75 a 200 m de altura.",
+        "pt-BR": "Perto do polo sul, quatro longas fraturas chamadas listras de tigre: Alexandria, Cairo, Baghdad e Damascus (nomes da UAI). Observação, a partir de imagens da Cassini (NASA/JPL): cada listra é um sulco de 150 a 300 m de profundidade entre duas cristas de 75 a 200 m de altura."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Alexandria Sulcus",
+      "frameKm": 500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Jets of icy particles rise from these fractures. Observation: Cassini imaged the plumes in January 2005, and a 2014 survey of its images located 101 geysers, 100 of them on the stripes (NASA/JPL). Galaxy does not draw the plumes: only the surface and the names are shown.",
+        "fr": "Des jets de particules de glace jaillissent de ces fractures. Observation : Cassini a photographié les panaches en janvier 2005, et un relevé de ses images en 2014 a localisé 101 geysers, dont 100 sur les rayures (NASA/JPL). Galaxy ne dessine pas les panaches : seuls la surface et les noms sont montrés.",
+        "es": "Chorros de partículas de hielo salen de estas fracturas. Observación: Cassini fotografió las plumas en enero de 2005, y un estudio de sus imágenes en 2014 localizó 101 géiseres, 100 de ellos en las rayas (NASA/JPL). Galaxy no dibuja las plumas: solo se muestran la superficie y los nombres.",
+        "pt-BR": "Jatos de partículas de gelo saem dessas fraturas. Observação: a Cassini fotografou as plumas em janeiro de 2005, e um levantamento de suas imagens em 2014 localizou 101 gêiseres, 100 deles nas listras (NASA/JPL). O Galaxy não desenha as plumas: apenas a superfície e os nomes são mostrados."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "enceladus",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What lies below is inferred, not seen. Measurement: from seven years of Cassini images, Thomas and colleagues (Icarus, 2016) found the surface wobbles by 0.120 ± 0.014 degrees, too much for a shell rigidly joined to the core. Their conclusion is a global subsurface ocean. A related model puts the ice shell at 14 to 26 km and the ocean at 21 to 67 km thick (Van Hoolst et al., 2016): estimates, not drilled depths.",
+        "fr": "Ce qui se trouve dessous est déduit, pas vu. Mesure : sur sept ans d’images de Cassini, Thomas et ses collègues (Icarus, 2016) ont trouvé que la surface oscille de 0,120 ± 0,014 degré, trop pour une écorce rigidement liée au noyau. Leur conclusion est un océan global sous la surface. Un modèle voisin donne 14 à 26 km de glace et 21 à 67 km d’océan (Van Hoolst et coll., 2016) : des estimations, pas des profondeurs forées.",
+        "es": "Lo que hay debajo se deduce, no se ve. Medición: con siete años de imágenes de Cassini, Thomas y colegas (Icarus, 2016) hallaron que la superficie oscila 0,120 ± 0,014 grados, demasiado para una corteza unida rígidamente al núcleo. Su conclusión es un océano global subterráneo. Un modelo relacionado da 14 a 26 km de hielo y 21 a 67 km de océano (Van Hoolst et al., 2016): estimaciones, no profundidades perforadas.",
+        "pt-BR": "O que há embaixo é deduzido, não visto. Medição: com sete anos de imagens da Cassini, Thomas e colegas (Icarus, 2016) constataram que a superfície oscila 0,120 ± 0,014 grau, demais para uma crosta ligada rigidamente ao núcleo. A conclusão deles é um oceano global subterrâneo. Um modelo relacionado dá 14 a 26 km de gelo e 21 a 67 km de oceano (Van Hoolst et al., 2016): estimativas, não profundidades perfuradas."
+      }
+    }
+  ]
+}

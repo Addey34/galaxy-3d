@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "io-volcanic-world",
+  "title": {
+    "en": "Io: the volcanic world",
+    "fr": "Io, le monde volcanique",
+    "es": "Ío, el mundo volcánico",
+    "pt-BR": "Io, o mundo vulcânico"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "flyTo",
+      "body": "io",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Io, a moon of Jupiter. NASA calls it the most volcanically active world in the solar system, with hundreds of volcanoes; Voyager 1 spotted the first signs of its volcanism in 1979. The surface shown is a global map and does not change with the date.",
+        "fr": "Io, une lune de Jupiter. La NASA la décrit comme le monde le plus actif volcaniquement du Système solaire, avec des centaines de volcans ; Voyager 1 a repéré les premiers signes de son volcanisme en 1979. La surface montrée est une carte globale qui ne change pas avec la date.",
+        "es": "Ío, una luna de Júpiter. La NASA la describe como el mundo con mayor actividad volcánica del Sistema Solar, con cientos de volcanes; la Voyager 1 detectó los primeros indicios de su vulcanismo en 1979. La superficie mostrada es un mapa global que no cambia con la fecha.",
+        "pt-BR": "Io, uma lua de Júpiter. A NASA a descreve como o mundo vulcanicamente mais ativo do Sistema Solar, com centenas de vulcões; a Voyager 1 detectou os primeiros sinais de seu vulcanismo em 1979. A superfície mostrada é um mapa global que não muda com a data."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Loki Patera",
+      "frameKm": 600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Loki Patera, catalogued at 13° N and about 227 km across. JPL describes it as an active lava lake that has been active continuously, or at least every time astronomers looked, since the Voyager 1 flyby of March 1979; its heat can be seen through telescopes from Earth.",
+        "fr": "Loki Patera, cataloguée à 13° N et d’environ 227 km de large. Le JPL la décrit comme un lac de lave actif, en activité continue, ou du moins chaque fois que les astronomes ont regardé, depuis le survol de Voyager 1 en mars 1979 ; sa chaleur se voit dans des télescopes depuis la Terre.",
+        "es": "Loki Patera, catalogada a 13° N y de unos 227 km de ancho. El JPL la describe como un lago de lava activo, en actividad continua, o al menos cada vez que los astrónomos han mirado, desde el sobrevuelo de la Voyager 1 en marzo de 1979; su calor se ve con telescopios desde la Tierra.",
+        "pt-BR": "Loki Patera, catalogada a 13° N e com cerca de 227 km de largura. O JPL a descreve como um lago de lava ativo, em atividade contínua, ou pelo menos sempre que os astrônomos olharam, desde o sobrevoo da Voyager 1 em março de 1979; seu calor é visto em telescópios na Terra."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Pele",
+      "frameKm": 400
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Pele, an eruptive center named by the IAU in 1979, in the southern hemisphere. NASA says some eruptions throw lava fountains dozens of kilometres high, and that Io has lakes of molten silicate lava. Galaxy draws neither fountains nor lava: only the map and the names.",
+        "fr": "Pele, un centre éruptif nommé par l’UAI en 1979, dans l’hémisphère sud. La NASA indique que certaines éruptions projettent des fontaines de lave hautes de dizaines de kilomètres, et que Io a des lacs de lave silicatée en fusion. Galaxy ne dessine ni fontaines ni lave : seulement la carte et les noms.",
+        "es": "Pele, un centro eruptivo nombrado por la UAI en 1979, en el hemisferio sur. La NASA indica que algunas erupciones lanzan fuentes de lava de decenas de kilómetros de altura, y que Ío tiene lagos de lava silicatada fundida. Galaxy no dibuja ni fuentes ni lava: solo el mapa y los nombres.",
+        "pt-BR": "Pele, um centro eruptivo nomeado pela UAI em 1979, no hemisfério sul. A NASA informa que algumas erupções lançam fontes de lava de dezenas de quilômetros de altura, e que Io tem lagos de lava silicática fundida. O Galaxy não desenha fontes nem lava: apenas o mapa e os nomes."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "io",
+      "from": "jupiter",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Why is Io so hot? JPL gives the cause: tidal frictional heating, from the continual flexing of Io by the gravity of Jupiter and Europa. The camera now looks at Io from Jupiter’s direction, at real scale. The heating is an explanation supported by measurements, not something the scene shows.",
+        "fr": "Pourquoi Io est-elle si chaude ? Le JPL donne la cause : le chauffage par frottement de marée, dû à la flexion continuelle d’Io sous la gravité de Jupiter et d’Europe. La caméra regarde maintenant Io depuis la direction de Jupiter, à l’échelle réelle. Ce chauffage est une explication appuyée par des mesures, pas quelque chose que la scène montre.",
+        "es": "¿Por qué Ío es tan caliente? El JPL da la causa: el calentamiento por fricción de marea, debido a la flexión continua de Ío por la gravedad de Júpiter y Europa. La cámara mira ahora Ío desde la dirección de Júpiter, a escala real. El calentamiento es una explicación respaldada por mediciones, no algo que muestre la escena.",
+        "pt-BR": "Por que Io é tão quente? O JPL dá a causa: o aquecimento por atrito de maré, devido à flexão contínua de Io pela gravidade de Júpiter e Europa. A câmera agora olha Io da direção de Júpiter, em escala real. O aquecimento é uma explicação apoiada por medições, não algo que a cena mostre."
+      }
+    }
+  ]
+}

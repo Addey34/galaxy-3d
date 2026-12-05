@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "titan-seas",
+  "title": {
+    "en": "Titan: seas of methane",
+    "fr": "Titan, les mers de méthane",
+    "es": "Titán, mares de metano",
+    "pt-BR": "Titã, mares de metano"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "flyTo",
+      "body": "titan",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Titan, Saturn’s largest moon. According to NASA it is the only moon with a thick atmosphere, and the only place besides Earth known to have liquids on its surface: lakes and seas of liquid hydrocarbons such as methane and ethane. The map is Cassini’s infrared mosaic and does not change with the date.",
+        "fr": "Titan, la plus grande lune de Saturne. Selon la NASA, c’est la seule lune dotée d’une atmosphère épaisse, et le seul endroit hors de la Terre où l’on sait qu’il y a des liquides en surface : des lacs et des mers d’hydrocarbures liquides comme le méthane et l’éthane. La carte est la mosaïque infrarouge de Cassini et ne change pas avec la date.",
+        "es": "Titán, la luna más grande de Saturno. Según la NASA, es la única luna con una atmósfera espesa, y el único lugar aparte de la Tierra donde se sabe que hay líquidos en la superficie: lagos y mares de hidrocarburos líquidos como el metano y el etano. El mapa es el mosaico infrarrojo de Cassini y no cambia con la fecha.",
+        "pt-BR": "Titã, a maior lua de Saturno. Segundo a NASA, é a única lua com atmosfera espessa e o único lugar além da Terra onde se sabe haver líquidos na superfície: lagos e mares de hidrocarbonetos líquidos como metano e etano. O mapa é o mosaico infravermelho da Cassini e não muda com a data."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Kraken Mare",
+      "frameKm": 1500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Kraken Mare, a sea named by the IAU in 2008 and catalogued at 68° N, about 1,170 km across in the catalogue. Its outline comes from Cassini radar and infrared mapping near the north pole; the liquid itself is not drawn as a surface in Galaxy. Titan’s rotation is not dated in the scene: the place may appear on the night side.",
+        "fr": "Kraken Mare, une mer nommée par l’UAI en 2008 et cataloguée à 68° N, environ 1 170 km de large dans le catalogue. Son contour vient de la cartographie radar et infrarouge de Cassini près du pôle nord ; le liquide lui-même n’est pas dessiné comme une surface dans Galaxy. La rotation de Titan n’est pas datée dans la scène : le lieu peut apparaître côté nuit.",
+        "es": "Kraken Mare, un mar nombrado por la UAI en 2008 y catalogado a 68° N, de unos 1 170 km de ancho en el catálogo. Su contorno proviene de la cartografía por radar e infrarrojo de Cassini cerca del polo norte; el líquido en sí no se dibuja como superficie en Galaxy. La rotación de Titán no está fechada en la escena: el lugar puede aparecer en el lado nocturno.",
+        "pt-BR": "Kraken Mare, um mar nomeado pela UAI em 2008 e catalogado a 68° N, com cerca de 1 170 km de largura no catálogo. Seu contorno vem do mapeamento por radar e infravermelho da Cassini perto do polo norte; o líquido em si não é desenhado como superfície no Galaxy. A rotação de Titã não é datada na cena: o local pode aparecer no lado noturno."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Ligeia Mare",
+      "frameKm": 800
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Ligeia Mare, Titan’s second-largest sea. Measurement by Cassini radar (NASA/JPL): about 170 m deep, the first time the depth of an open body of liquid was determined on another world.",
+        "fr": "Ligeia Mare, la deuxième plus grande mer de Titan. Mesure du radar de Cassini (NASA/JPL) : environ 170 m de profondeur, la première fois qu’on déterminait la profondeur d’une étendue de liquide à l’air libre sur un autre monde.",
+        "es": "Ligeia Mare, el segundo mar más grande de Titán. Medición del radar de Cassini (NASA/JPL): unos 170 m de profundidad, la primera vez que se determinó la profundidad de una masa de líquido abierta en otro mundo.",
+        "pt-BR": "Ligeia Mare, o segundo maior mar de Titã. Medição do radar da Cassini (NASA/JPL): cerca de 170 m de profundidade, a primeira vez que se determinou a profundidade de uma massa aberta de líquido em outro mundo."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Xanadu",
+      "frameKm": 3400
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Xanadu, an albedo feature near the equator: a contrast of brightness in the map, catalogued by the IAU at 3,400 km across. The name describes how the region looks from orbit, not a boundary measured on the ground.",
+        "fr": "Xanadu, une région d’albédo près de l’équateur : un contraste de luminosité dans la carte, catalogué par l’UAI à 3 400 km de large. Le nom décrit l’aspect de la région depuis l’orbite, pas une limite mesurée au sol.",
+        "es": "Xanadu, una región de albedo cerca del ecuador: un contraste de brillo en el mapa, catalogado por la UAI con 3 400 km de ancho. El nombre describe el aspecto de la región desde la órbita, no un límite medido en el suelo.",
+        "pt-BR": "Xanadu, uma região de albedo perto do equador: um contraste de brilho no mapa, catalogado pela UAI com 3 400 km de largura. O nome descreve o aspecto da região vista da órbita, não um limite medido no solo."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "titan",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "One landing took place: ESA’s Huygens probe, on 14 January 2005. NASA describes the site as a frigid floodplain; two dark dunes were found about 30 km north of it. Galaxy does not draw Huygens. The Cassini visit shows the landing site on the map.",
+        "fr": "Un seul atterrissage a eu lieu : la sonde Huygens de l’ESA, le 14 janvier 2005. La NASA décrit le site comme une plaine d’inondation glaciale ; deux dunes sombres ont été trouvées à environ 30 km au nord. Galaxy ne dessine pas Huygens. La visite de Cassini montre le site d’atterrissage sur la carte.",
+        "es": "Hubo un aterrizaje: la sonda Huygens de la ESA, el 14 de enero de 2005. La NASA describe el lugar como una llanura aluvial helada; se hallaron dos dunas oscuras a unos 30 km al norte. Galaxy no dibuja la Huygens. La visita de Cassini muestra el lugar de aterrizaje en el mapa.",
+        "pt-BR": "Houve um pouso: a sonda Huygens da ESA, em 14 de janeiro de 2005. A NASA descreve o local como uma planície aluvial gelada; duas dunas escuras foram encontradas a cerca de 30 km ao norte. O Galaxy não desenha a Huygens. A visita da Cassini mostra o local de pouso no mapa."
+      }
+    }
+  ]
+}
