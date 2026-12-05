@@ -174,6 +174,26 @@ describe('mosaïques cuites : recette, manifeste, fiche', () => {
     }
   });
 
+  it('chaque fiche régionale cuite annonce les niveaux que son manifeste ÉCRIT, aucun de moins (GAL-MISSION-EXPLORATION-002)', () => {
+    // Un niveau annoncé et non écrit fait demander une tuile qui n'existe pas (Gale : un 404 au niveau 8, fiche à 8 et
+    // manifeste de 9 à 13). Le moteur ne sert la région qu'à partir de `service.minLevel` (`RegionalSource.firstLevel`).
+    const regional = OWN_TILESETS.filter((t) => t.regional);
+    expect(regional.length).toBeGreaterThanOrEqual(10);
+    for (const tileset of regional) {
+      const m = readManifest(tileset.id);
+      expect(m.region, tileset.id).toBeDefined();
+      expect(tileset.service.minLevel, tileset.id).toBe(
+        Math.min(...m.region!.levels!)
+      );
+      expect(tileset.service.maxLevel, tileset.id).toBe(
+        Math.max(...m.region!.levels!)
+      );
+      // Les niveaux écrits sont CONTIGUS : aucun niveau intermédiaire absent à demander.
+      const levels = m.region!.levels!;
+      expect(levels, tileset.id).toEqual(levels.map((_, i) => levels[0]! + i));
+    }
+  });
+
   it('la pyramide ne sous-échantillonne pas la source de plus d’un facteur 2', () => {
     // Un niveau maximal trop BAS jetterait du détail publié ; un niveau trop HAUT n'en ajoute pas.
     // La borne est celle que la fiche annonce : sa finesse en pixels par degré.

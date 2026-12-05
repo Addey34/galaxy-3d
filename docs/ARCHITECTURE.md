@@ -9206,3 +9206,54 @@ Six critères, un seul lot : la marge du démarrage, les modèles d'engins selon
 **Poids et publication.** 9 régions, 43 164 objets, 373 352 502 octets (356 Mio) : Apollo 12 11,1 Mo, 14 5,8, 15 35,4, 16 8,4, 17 18,1 ; Jezero 31,0, Gale 23,3, Olympus 124,5, Melas 115,8 (fenêtre élargie à 3,2 degrés pour couvrir Melas Mensa). Un seul paquet additif (`scripts/regional-publication-bundle.mjs`, `bundle.json`, `--check`, `--local` relit les 43 164 octets contre les SHA-256, `--origin` vérifie l'origine, `--tar` fabrique l'archive relative), répertoires hachés immuables, rien remplacé ni supprimé, retour arrière = revert de la PR. Rien ne change au démarrage (marge `worst-case-all` 51 318 o pour 51 569 o avant : le code ajouté est dans le moteur de surface déjà chargé à la demande).
 
 **Limites, dites.** Téléphone réel et mémoire prolongée NON vérifiés ; l'origine de production n'a servi aucun de ces octets (preuve par interception) ; aucun véhicule, équipement ni trace n'est dessiné (les sources ne les montrent pas à 5 m) ; la NAC à pleine résolution (0,5 à 1,5 m) et les autres régions de Mars ne sont pas intégrées (pas de GO, poids) ; le tas JS mesuré n'est pas la VRAM ; la comparaison avant/après de Jezero est sombre (éclairage à 12 h UTC, aucune heure du jour n'est brillante pour ce site dans le balayage) ; Apollo 16 écrête le très clair (0,16 % des échantillons), Apollo 14 a 1 % de zéros.
+
+## Les missions se visitent : événements de mission, approche d'un engin, trois visites (GAL-MISSION-EXPLORATION-002, 2026-12-05)
+
+**Deux étapes de plus dans le vocabulaire des visites** (`src/registry/schema/tour.ts`, moteur `core/tourEngine.ts`).
+`jumpToMissionEvent {craft, event, body?, occurrence?, pj?}` NOMME un événement des cinq relevés dérivés d'Horizons (survols, mises en
+orbite, contacts, périhélies, périjoves) ; la visite n'en recopie jamais la date. Le module pur `core/missionEvents.ts` construit l'index
+(trié par instant, rang par sonde, nature et corps ; un contact porte `sceneAt`, pas `at`) et le résout : `ok`, `absent` ou
+`ambiguous`, jamais « le plus proche ». Le greffon de `vite.config.ts` (`virtual:mission-events`) lit les relevés de `src/seo/` au build
+(le dossier reste hors du bundle) ; le lecteur importe l'index à la première étape de ce genre (morceau `_virtual_mission-events`, hors
+démarrage). Règles du schéma : un corps pour un survol, une mise en orbite et un contact, aucun pour un périhélie et un périjove, `pj`
+seulement pour un périjove, vitesse 1:1 posée avant un saut. Le moteur applique la date, attend qu'elle soit posée et VÉRIFIE que la scène
+la porte (tolérance `MISSION_DATE_TOLERANCE_MS`) ; sinon la visite s'arrête SUR l'étape : la carte dit pourquoi (`tours.event.*`), reste
+ouverte, annonce par `aria-live`, et sa fermeture rend le contexte. `approachCraft {craft}` (Éducatif refusé par le schéma : il faut
+`setMode explo` avant) passe par la commande « Approcher » de la fiche (`startApproach` de `MainSolarSystemApp`, UNE route vers
+`CraftPresenceController`, jeton `createStaleGuard`) et attend un état terminal borné de la présence ; une issue sans modèle affiché est
+DITE dans la carte (`tours.craft.notShown`), jamais une légende qui décrit un modèle absent. Une demande tardive d'une visite fermée ne
+reprend ni la caméra ni l'horloge. Chaque approche est suivie d'une légende qui dit « échelle de présentation » et « orientation
+illustrative » dans les quatre langues (garde `config/missionTours.test.ts`).
+
+**Les visites** : `rosetta-67p` (Lutetia ; arrivée du 6 août 2014, date de l'ESA, SANS heure, scène à 12:00 UTC et dit ; mise en orbite
+calculée du 10 septembre ; largage de Philae à 08:35 UTC avec l'impulsion de la trajectoire à moins d'une minute et 22,6 km relus dans le
+binaire ; contact final de l'ORBITEUR, pas de Philae), `parker-venus-sun` (premier et dernier survol de Vénus, 1er et 22e périhélie,
+chaque survol suivi d'un périhélie plus proche, angles du Soleil calculés), `exomars-tgo-mars` (l'instant calculé tombe dans la
+combustion de 13:05 à 15:24 GMT de l'ESA, avant sa fin), `juno-jupiter` enrichie (sauts par événement, PJ73 = minimum de distance au
+centre de toute la liste). Philae et Schiaparelli n'ont NI trajectoire NI modèle : jamais cibles, la fiche de Rosetta ne porte qu'une
+pièce étiquetée « Lander (Philae) ». Faits de l'ESA relus sur ses pages le 2026-12-04 (arrivée, déploiement, atterrissage confirmé à
+16:03 GMT, 28 min 20 s de délai de signal ; combustion de TGO et largage de Schiaparelli, page du 19 octobre 2016) ; les heures de
+l'ESA sur le largage sont des heures PRÉVUES (page de la science), le communiqué donne la confirmation à Terre.
+
+**Le premier niveau écrit d'une région cuite** (`RegionalSource.firstLevel`, `core/regionalImagery.servedByRegion`). Cause du 404 de Gale :
+la fiche annonçait `minLevel` 8 (niveau suivant la base) et le manifeste n'écrit que 9 à 13 ; une tuile du niveau 8 entièrement dans
+l'emprise était demandée et n'existait pas. `minLevel` des fiches cuites est désormais le premier niveau de `region.levels` du manifeste
+(`scripts/generate-regional-fiches.mjs`, le champ a quitté la recette ; Apollo 11, fiche à la main : 9 devient 11) et le moteur ne sert la
+région qu'à partir de ce niveau (dessous : la base, aucune requête). Identité des ressources inchangée (même répertoire haché, mêmes
+tuiles). Gardes : `imageryManifest.test.ts` (fiche = niveaux écrits, contigus), `regionalImagery.test.ts` (falsifiée), e2e Gale qui exige
+des niveaux d'au moins `minLevel`.
+
+**La remontée jugée à l'arrêt** (`e2e/regionalRegion.ts::ascendSettled`, verdict pur `e2e/ascentJudge.ts` testé par
+`config/e2eRegionalAscent.test.ts`). L'ancien sondage jugeait le bandeau après chaque cran sans attendre la scène ; sur processeur lent il
+pouvait ne jamais voir l'état de la base (run 47427079117, Gale, 300 s puis réussite au réessai). L'hypothèse n'est PAS prouvée sur ce run ;
+la remontée ne dépend plus d'elle : un cran, l'arrêt de la scène, la lecture. Verdict : la base a repris, la région n'est plus annoncée
+ensuite, aucune requête régionale après la reprise. Appliquée à Gale, Apollo 17 et Apollo 11.
+
+**Un défaut produit trouvé par la suite complète** : avec 17 visites la liste de l'aide dépasse une fenêtre de 720 px et les trois
+dernières étaient inatteignables (`.stour-picker` sans défilement) ; `max-height` et `overflow-y` à partir de 641 px (un second
+défilement imbriqué interceptait les clics à 390 px, mesuré).
+
+**Mesures et limites.** Marge `worst-case-all` : 51 318 puis 45 728 o (plancher 30 Kio) ; le lecteur et le moteur portent le coût, les trois
+fiches sont des morceaux à la demande. Durées e2e rafraîchies du run 47433036655 (`regionalExploration` Mars 111 s, Lune 165 s) ; le
+spec `tourMissionEvents` est ESTIMÉ à 90 s (mesuré 15 s local). Non vérifié : téléphone réel, textes fr/es/pt-BR relus sur captures
+(débordement à 390 px mesuré sur les premières légendes des quatre visites en quatre langues), qualification mémoire prolongée.

@@ -463,6 +463,10 @@ export function createDatedChooser(options: {
   };
 }
 
+/** L'origine des jeux de tuiles cuits par Galaxy (`scripts/bake-imagery-tiles.mjs`, service de données). */
+const BAKED_TILES_ORIGIN =
+  'https://galaxy-data.adrianguichard.dev/assets/imagery/';
+
 /** Une imagerie régionale branchée sur le corps : sa fiche de jeu de tuiles et sa couverture. */
 export interface RegionalEntry {
   readonly tileset: SurfaceTileset;
@@ -505,6 +509,12 @@ export const REGIONAL_TILESETS: ReadonlyMap<string, readonly RegionalEntry[]> =
         source: {
           coverage,
           publishedPixelsPerDegree: fiche.publishedPixelsPerDegree,
+          // Le premier niveau ÉCRIT d'un jeu CUIT par Galaxy : dessous, la tuile montre la base, aucune requête ne part.
+          // Une imagerie nationale en WMS (l'IGN) répond à toute emprise : son `minLevel` suit la base la plus fine
+          // de la grille (variantes comprises), pas ce que le service écrit, et ne limite pas la région.
+          ...(fiche.service.template.startsWith(BAKED_TILES_ORIGIN)
+            ? { firstLevel: fiche.service.minLevel }
+            : {}),
         },
       });
       byBody.set(fiche.body, entries);

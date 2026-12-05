@@ -50,7 +50,10 @@ export function buildFiche(id, target, manifest) {
       tileMatrixSet: 'galaxy-eq2x1',
       format: 'image/jpeg',
       matrix: manifest.matrix,
-      minLevel: fiche.minLevel,
+      // Le premier niveau que le cuiseur a ÉCRIT, jamais un nombre de la recette : une fiche qui annonçait un
+      // niveau absent faisait demander une tuile qui n'existe pas (Gale : un 404 au niveau 8, GAL-MISSION-
+      // EXPLORATION-002). Les niveaux écrits sont ceux du manifeste, `region.levels`.
+      minLevel: Math.min(...manifest.region.levels),
       maxLevel: manifest.maxLevel,
     },
     publishedPixelsPerDegree:

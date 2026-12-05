@@ -10,6 +10,7 @@ import {
 import { stripGlslComments as stripGlslSource } from './src/build/glslComments';
 import { buildTourCatalogue } from './src/registry/tours/catalogue';
 import { buildSurfaceEditions } from './src/core/surfaceEditions';
+import { buildMissionEventIndex } from './src/core/missionEvents';
 import { clientFactSnapshot as reduceFactSnapshot } from './src/build/clientFactSnapshot';
 import type {
   BuildingManifestSummary,
@@ -161,6 +162,13 @@ function stripRegistryNotes() {
 const TOUR_CATALOGUE_ID = 'virtual:tour-catalogue';
 /** Les éditions datées des surfaces (GAL-ATMOSPHERES-001), dérivées des fiches : lues par la fiche du corps. */
 const SURFACE_EDITIONS_ID = 'virtual:surface-edition-catalogue';
+/**
+ * Les événements de mission (GAL-MISSION-EXPLORATION-002) : l'index que les visites interrogent par un sélecteur,
+ * DÉRIVÉ des cinq relevés `src/seo/*.json` (survols, mises en orbite, contacts, périhélies, périjoves) à chaque
+ * build, jamais recopié. Les fichiers sont LUS par le greffon (Node) : `src/seo/` reste hors du bundle, seul
+ * l'index compact y entre, dans un morceau chargé à la première étape `jumpToMissionEvent`.
+ */
+const MISSION_EVENTS_ID = 'virtual:mission-events';
 
 function deriveRegistryText() {
   const PREFIX = 'virtual:registry-text/catalogue-';
@@ -224,7 +232,8 @@ function deriveRegistryText() {
       return id.startsWith(PREFIX) ||
         id.startsWith(CARD_PREFIX) ||
         id === TOUR_CATALOGUE_ID ||
-        id === SURFACE_EDITIONS_ID
+        id === SURFACE_EDITIONS_ID ||
+        id === MISSION_EVENTS_ID
         ? `\0${id}`
         : null;
     },
@@ -250,6 +259,22 @@ function deriveRegistryText() {
             defaults[entity.id] = entity.config.textureEditions;
         return `export default ${JSON.stringify(
           buildSurfaceEditions(read('src/registry/products/textures'), defaults)
+        )};`;
+      }
+      if (id === `\0${MISSION_EVENTS_ID}`) {
+        const { readFileSync } = await import('fs');
+        const read = (file: string) =>
+          JSON.parse(
+            readFileSync(resolve(__dirname, 'src/seo', file), 'utf-8')
+          );
+        return `export default ${JSON.stringify(
+          buildMissionEventIndex({
+            flybys: read('flybyEvents.json'),
+            insertions: read('orbitInsertions.json'),
+            contacts: read('surfaceContacts.json'),
+            perihelia: read('perihelia.json'),
+            perijoves: read('perijoves.json'),
+          })
         )};`;
       }
       if (id === `\0${TOUR_CATALOGUE_ID}`) {

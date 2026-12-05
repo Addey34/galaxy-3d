@@ -20,16 +20,26 @@ import type { PlanetNavigation } from './planetNav';
 import type { LocalizedText } from '@/types';
 import {
   runTour,
+  type CraftApproachOutcome,
+  type CraftApproachStart,
+  type CraftPresenceState,
+  type MissionEventFailure,
   type TourRuntimeHost,
   type TourScript,
   type TourSignal,
   type TourStep,
 } from '@/core/tourEngine';
+import {
+  resolveMissionEvent,
+  sceneMatchesEvent,
+  type MissionEventIndex,
+} from '@/core/missionEvents';
 import { resolveEventDate } from '@/config/tourEvents';
 import tourCatalogue from 'virtual:tour-catalogue';
 import { loadTourScript } from '@/registry/tours/lazy';
 import { createIntentLoader } from '@/core/intentLoader';
 import { announceLoadFailure } from './loadFailure';
+import { getAnnouncer } from './announcer';
 import { trapFocus } from './surfaceFocus';
 import type { SurfaceChoiceId } from './surfaceChoices';
 import type { SurfacePanelHandle } from './surfacePanel';
@@ -53,6 +63,23 @@ import Logger from '@/utils/Logger';
 export interface TourExpeditionHost {
   openCraft: CraftOpener;
   scene: { getBody(name: string): CelestialObject | undefined };
+  /** La présence d'un engin dans la scène (GAL-MISSION-EXPLORATION-002) : la même que le bouton « Approcher » de sa fiche. */
+  craft: TourCraftHost;
+}
+
+/**
+ * Ce que la visite emprunte de la présence existante (`ui/craftPresence`, `components/craft/CraftPresenceController`) :
+ * demander l'approche et lire l'état de la session. Aucun second moteur : le contrôleur reste seul à charger le
+ * modèle, le poser sur l'ancre, cadrer la caméra et le rendre à la fin.
+ */
+export interface TourCraftHost {
+  /**
+   * Demande l'approche de l'engin ; `isCurrent` dit si la visite qui demande est encore la visite en cours,
+   * relu à l'arrivée du morceau de la présence (une demande tardive ne reprend jamais la caméra).
+   */
+  approach(name: string, isCurrent: () => boolean): Promise<CraftApproachStart>;
+  /** L'état de la session de présence de cet engin (`idle` tant qu'il n'est pas la cible de la session). */
+  state(name: string): CraftPresenceState;
 }
 
 export interface TourPlayer {
@@ -218,6 +245,15 @@ export function setupTourPlayer(
   /** L'échec d'une observation datée, dit dans la carte ; `null` quand rien n'est à signaler. */
   let editionFailure: { date: string; shown: string } | 'generic' | null = null;
   let editionCatalogue: Record<string, BodySurfaceEditions> | null = null;
+  /**
+   * L'index des événements de mission, chargé à la première étape `jumpToMissionEvent` (jamais au démarrage ni
+   * pour une visite qui n'en a pas). Un échec n'est pas retenu : la visite suivante réessaie.
+   */
+  let missionIndex: MissionEventIndex | null = null;
+  /** Pourquoi la visite s'est ARRÊTÉE sur un événement de mission : la carte le dit jusqu'à sa fermeture. */
+  let stopFailure: MissionEventFailure | null = null;
+  /** L'engin approché dont le modèle n'est pas affiché : la carte le dit à côté de la légende qui le décrit. */
+  let craftNotShown: string | null = null;
 
   const waitForAdvance = (): Promise<void> =>
     new Promise((resolve) => {
@@ -269,17 +305,32 @@ export function setupTourPlayer(
   const editionDay = (iso: string): string =>
     formatIsoDay(iso.slice(0, 10), getLocale(), intlLocale());
   const renderNotice = (): void => {
-    notice.hidden = editionFailure === null;
-    notice.textContent =
-      editionFailure === null
-        ? ''
-        : editionFailure === 'generic'
+    const lines: string[] = [];
+    if (editionFailure !== null)
+      lines.push(
+        editionFailure === 'generic'
           ? t('tours.edition.unavailableGeneric')
           : t('tours.edition.unavailable', {
               date: editionDay(editionFailure.date),
               shown: editionDay(editionFailure.shown),
-            });
+            })
+      );
+    if (craftNotShown !== null)
+      lines.push(
+        t('tours.craft.notShown', { name: bodyDisplayName(craftNotShown) })
+      );
+    notice.hidden = lines.length === 0;
+    notice.textContent = lines.join(' ');
   };
+  /** La phrase qui explique l'arrêt de la visite sur un événement de mission, dans la langue courante. */
+  const stopText = (failure: MissionEventFailure): string =>
+    t(
+      failure === 'load-failed'
+        ? 'tours.event.loadFailed'
+        : failure === 'not-applied'
+          ? 'tours.event.notApplied'
+          : 'tours.event.unavailable'
+    );
 
   const render = (index: number, step: TourStep): void => {
     if (!currentScript) return;
@@ -288,6 +339,12 @@ export function setupTourPlayer(
       current: index + 1,
       total: currentScript.steps.length,
     });
+    // La visite s'est arrêtée sur un événement qu'elle n'a pas pu montrer : la carte le DIT, sans légende de scène.
+    if (stopFailure !== null) {
+      caption.textContent = stopText(stopFailure);
+      nextButton.disabled = true;
+      return;
+    }
     switch (step.kind) {
       case 'caption':
         lastCaptionText = localizedText(step.text);
@@ -302,6 +359,7 @@ export function setupTourPlayer(
         break;
       case 'jumpToDate':
       case 'jumpToEvent':
+      case 'jumpToMissionEvent':
         caption.textContent = t('tours.status.jumping');
         nextButton.disabled = true;
         break;
@@ -314,6 +372,7 @@ export function setupTourPlayer(
       case 'setSurface':
       case 'setEdition':
       case 'inspectCraft':
+      case 'approachCraft':
       case 'wait':
         caption.textContent = lastCaptionText;
         nextButton.disabled = true;
@@ -426,6 +485,8 @@ export function setupTourPlayer(
   const finish = (): void => {
     active = false;
     inspecting = false;
+    stopFailure = null;
+    craftNotShown = null;
     hideOverlay();
     restoreEditions();
     // La vitesse que le visiteur avait DEMANDÉE avant la visite, signe compris, plafond du lien
@@ -491,6 +552,8 @@ export function setupTourPlayer(
     signal = { cancelled: false, paused: false };
     modeBeforeTour = null;
     baseBeforeTour = null;
+    stopFailure = null;
+    craftNotShown = null;
     active = true;
     stepIndex = 0;
     currentStep = null;
@@ -505,6 +568,7 @@ export function setupTourPlayer(
       flyTo: (body) => {
         // Le signalement d'une observation manquante vaut pour la légende qui la suivait, pas pour la suite.
         editionFailure = null;
+        craftNotShown = null;
         navigation.selectBody(body);
         // Sur téléphone la fiche que la sélection ouvre réduit la scène à une bande sous la carte
         // de visite (mesuré le 2026-11-19, 390 px : fiche y 52 à 224). La visite l'a ouverte
@@ -623,6 +687,51 @@ export function setupTourPlayer(
         }
         renderNotice();
         return ok;
+      },
+      jumpToMissionEvent: async (selector) => {
+        // La visite qui demande : un chargement tardif n'agit jamais sur une visite fermée ou remplacée.
+        const run = signal;
+        let index = missionIndex;
+        if (index === null) {
+          try {
+            index = missionIndex = (await import('virtual:mission-events'))
+              .default;
+          } catch (error: unknown) {
+            Logger.warn('[tourPlayer] relevés de mission illisibles', error);
+            return { status: 'load-failed' };
+          }
+        }
+        if (run.cancelled) return { status: 'cancelled' };
+        const found = resolveMissionEvent(index, selector);
+        if (found.status !== 'ok') return { status: found.status };
+        om.jumpToDate(found.date);
+        return { status: 'requested', date: found.date };
+      },
+      sceneAt: (date) => sceneMatchesEvent(om.simulationDate, date),
+      missionEventFailed: (failure) => {
+        stopFailure = failure;
+        craftNotShown = null;
+        // La carte reste ouverte et DIT pourquoi : fermée d'elle-même, la visite aurait l'air de planter.
+        if (currentStep) render(stepIndex, currentStep);
+        getAnnouncer().announce(stopText(failure));
+        return waitForAdvance();
+      },
+      approachCraft: async (craft) => {
+        const run = signal;
+        // La même sélection que le reste de la visite : la fiche, le permalien et la caméra restent d'accord.
+        if (camera.targetName !== craft) {
+          editionFailure = null;
+          navigation.selectBody(craft);
+          if (window.matchMedia(NARROW_QUERY).matches) overlays.closeAll();
+        }
+        // Une sonde sans position à cette date n'est pas ciblable : pas de cible, pas d'approche.
+        if (camera.targetName !== craft) return 'unavailable';
+        return expedition.craft.approach(craft, () => !run.cancelled);
+      },
+      craftPresenceState: (craft) => expedition.craft.state(craft),
+      craftApproachEnded: (craft, outcome: CraftApproachOutcome) => {
+        craftNotShown = outcome === 'shown' ? null : craft;
+        renderNotice();
       },
     };
 

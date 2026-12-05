@@ -54,6 +54,13 @@ export interface RegionalSource {
   readonly coverage: RegionalCoverage;
   /** Finesse publiée de la source, en pixels par degré. */
   readonly publishedPixelsPerDegree: number;
+  /**
+   * Le PREMIER niveau que la source sert (GAL-MISSION-EXPLORATION-002) : un jeu de tuiles cuit n'écrit que les
+   * niveaux où l'emprise porte des tuiles (CTX de Mars : 9 à 13, NAC d'Apollo 11 : 11 à 13), un niveau plus
+   * grossier n'existe pas sur l'origine et le demander donnait un 404. Absent, la source sert dès le niveau qui
+   * suit la base (une imagerie nationale en WMS, qui répond à n'importe quelle emprise).
+   */
+  readonly firstLevel?: number;
 }
 
 const EPSILON = 1e-9;
@@ -202,6 +209,7 @@ export function servedByRegion(
   return (
     region !== null &&
     index.level > baseMaxLevel &&
+    index.level >= (region.firstLevel ?? 0) &&
     coversBounds(tileBounds(index, shape), region.coverage)
   );
 }

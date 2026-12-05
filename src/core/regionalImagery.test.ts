@@ -103,6 +103,29 @@ describe('imagerie régionale (lot 53, pas 4)', () => {
     expect(servedByRegion(deeper, shape, 13, null)).toBe(false);
   });
 
+  it('un premier niveau servi masque les niveaux que le jeu n’écrit pas : aucune tuile demandée dessous (GAL-MISSION-EXPLORATION-002)', () => {
+    // Même tuile, même couverture : au niveau 14 elle est servie. Si le jeu ne commence qu'au niveau 15, elle ne l'est
+    // pas (la tuile montre la base, aucune requête ne part), et son enfant du niveau 15 l'est.
+    const inside = {
+      level: 14,
+      row: Math.floor((90 - 49.5) / (360 / (2 * 2 ** 14))),
+      column: Math.floor((2.5 + 180) / (360 / (2 * 2 ** 14))),
+    };
+    const child = {
+      level: 15,
+      row: inside.row * 2,
+      column: inside.column * 2,
+    };
+    const from15: RegionalSource = { ...source, firstLevel: 15 };
+    expect(servedByRegion(inside, shape, 13, source)).toBe(true);
+    expect(servedByRegion(inside, shape, 13, from15)).toBe(false);
+    expect(servedByRegion(child, shape, 13, from15)).toBe(true);
+    // Une région qui commence juste après la base garde le comportement d'avant.
+    expect(
+      servedByRegion(inside, shape, 13, { ...source, firstLevel: 14 })
+    ).toBe(true);
+  });
+
   it('une tuile À CHEVAL se subdivise, et seuls ses enfants entièrement couverts sont régionaux', () => {
     // Niveau 8 de cette grille : 0,703° de côté. La tuile qui contient (49,5°N ; 3,9°E) va de
     // 3,52° à 4,22° est : elle touche la boîte couverte (3°-4°) ET la boîte voisine, non couverte.

@@ -975,10 +975,32 @@ describe('imageries régionales (lot 53, pas 4)', () => {
             t.matrix.tileSizePx === tileset.matrix.tileSizePx
         );
         expect(sameGrid.length, tileset.id).toBeGreaterThan(0);
-        expect(tileset.minLevel, tileset.id).toBe(
+        // Jamais sous le niveau qui suit la base ; un jeu CUIT commence plus haut, à son premier niveau écrit
+        // (`region.levels` du manifeste, garde ci-dessous), sinon il demanderait des tuiles qui n'existent pas.
+        expect(tileset.minLevel, tileset.id).toBeGreaterThanOrEqual(
           Math.max(...sameGrid.map((t) => t.maxLevel)) + 1
         );
       }
+  });
+
+  it('seuls les jeux CUITS par Galaxy ne servent la région qu’à partir de leur premier niveau écrit (l’IGN, en WMS, sert dès la base)', () => {
+    let baked = 0;
+    let wms = 0;
+    for (const entries of REGIONAL_TILESETS.values())
+      for (const { tileset, source } of entries) {
+        const own = tileset.service.template.startsWith(
+          'https://galaxy-data.adrianguichard.dev/assets/imagery/'
+        );
+        if (own) {
+          baked += 1;
+          expect(source.firstLevel, tileset.id).toBe(tileset.minLevel);
+        } else {
+          wms += 1;
+          expect(source.firstLevel, tileset.id).toBeUndefined();
+        }
+      }
+    expect(baked).toBeGreaterThanOrEqual(10);
+    expect(wms).toBeGreaterThan(0);
   });
 
   it('les couvertures d’un même corps ne se recouvrent pas (le choix d’une tuile n’en dépend pas)', () => {

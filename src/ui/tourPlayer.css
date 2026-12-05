@@ -25,6 +25,16 @@
   margin-top: 0.5rem;
 }
 
+/* Dix-sept visites (GAL-MISSION-EXPLORATION-002) ne tiennent plus dans une fenêtre de 720 px : sur grand écran la liste
+   défile dans l'aide au lieu de sortir de l'écran (les trois dernières visites étaient inatteignables). Sur petit écran
+   c'est l'aide elle-même qui défile : un second défilement imbriqué y interceptait les clics (mesuré à 390 px). */
+@media (min-width: 641px) {
+  .stour-picker {
+    max-height: min(45vh, 22rem);
+    overflow-y: auto;
+  }
+}
+
 .stour-picker-item {
   padding: 0.4rem 0.6rem;
   border: 1px solid rgba(150, 195, 255, 0.3);

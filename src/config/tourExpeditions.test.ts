@@ -7,6 +7,12 @@ import { flattenBodies } from './catalog';
 import { craftModelFor } from './craftModels';
 import type { TourStep } from '@/core/tourEngine';
 import { DATED_ROTATION_BODIES } from './datedRotation';
+import {
+  clock,
+  numberPattern,
+  sceneDateAt,
+  stepSceneDate,
+} from './missionTestSupport';
 
 /**
  * LES GRANDES EXPÉDITIONS (GAL-TOUR-EXCELLENCE-002) : chaque instant, chaque distance, chaque vitesse
@@ -42,20 +48,6 @@ const script = (id: string) => {
   return found;
 };
 
-/** Un nombre tel que les quatre langues l'écrivent : séparateur de milliers et décimale variables. */
-function numberPattern(value: number, decimals: number): RegExp {
-  const [whole, fraction] = value.toFixed(decimals).split('.');
-  const groups = whole!.replace(/\B(?=(\d{3})+(?!\d))/g, '#');
-  const body = groups
-    .split('#')
-    .join('[,.\\u00a0\\u202f ]')
-    .concat(fraction ? `[.,]${fraction}` : '');
-  return new RegExp(`(?<![\\d.,])${body}(?![\\d])`);
-}
-
-/** L'heure UTC d'un instant, telle que les légendes l'écrivent (`02:55:34`). */
-const clock = (iso: string): string => iso.slice(11, 19);
-
 function captionAfter(
   steps: readonly TourStep[],
   index: number,
@@ -64,15 +56,6 @@ function captionAfter(
   const next = steps.slice(index + 1).find(isCaption);
   if (!next) throw new Error(`aucune légende après l'étape ${index}`);
   return next.text[locale];
-}
-
-/** La date de la scène au moment de chaque étape (dernier `jumpToDate` rencontré). */
-function sceneDateAt(steps: readonly TourStep[], index: number): Date | null {
-  for (let i = index; i >= 0; i--) {
-    const step = steps[i]!;
-    if (step.kind === 'jumpToDate') return step.date;
-  }
-  return null;
 }
 
 /** Toutes les légendes d'une visite dans une langue, d'un seul tenant. */
@@ -158,11 +141,15 @@ const perijove = (pj: number) => {
   return found;
 };
 
-/** Les instants sautés par une visite, en millisecondes. */
+/**
+ * Les instants sautés par une visite, en millisecondes : une date écrite OU l'instant d'un événement de mission
+ * que la visite nomme (le relevé, jamais une copie de sa date dans la fiche).
+ */
 const jumps = (id: string): number[] =>
-  script(id).steps.flatMap((step) =>
-    step.kind === 'jumpToDate' ? [step.date.getTime()] : []
-  );
+  script(id).steps.flatMap((step) => {
+    const date = stepSceneDate(step);
+    return date ? [date.getTime()] : [];
+  });
 
 describe('les quatre expéditions sont au catalogue, déclaratives, et chacune raconte', () => {
   it.each(EXPEDITIONS)(

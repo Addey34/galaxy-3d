@@ -335,6 +335,67 @@
               "edition"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "jumpToMissionEvent"
+              },
+              "craft": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "event": {
+                "type": "string",
+                "enum": [
+                  "flyby",
+                  "orbit-insertion",
+                  "surface-contact",
+                  "perihelion",
+                  "perijove"
+                ]
+              },
+              "body": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "occurrence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "pj": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kind",
+              "craft",
+              "event"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "approachCraft"
+              },
+              "craft": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "kind",
+              "craft"
+            ],
+            "additionalProperties": false
           }
         ]
       }

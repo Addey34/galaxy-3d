@@ -155,7 +155,6 @@
         "title": "LROC NAC controlled mosaic, Apollo 12 low sun, 5 m (NAC_ROI_APOLLO12LOA_E024S3368_5M v1.3)",
         "mission": "Lunar Reconnaissance Orbiter",
         "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
-        "minLevel": 9,
         "publishedPixelsPerDegree": 6064.67,
         "acquired": [
           [
@@ -246,7 +245,6 @@
         "title": "LROC NAC controlled mosaic, Apollo 14 low sun, 5 m (NAC_ROI_APOLLO14LOA_E038S3426_5M v1.3)",
         "mission": "Lunar Reconnaissance Orbiter",
         "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
-        "minLevel": 9,
         "publishedPixelsPerDegree": 6064.67,
         "acquired": [
           [
@@ -881,7 +879,6 @@
         "title": "Murray Lab Global CTX Mosaic V01, Jezero crater region, 5 m (quad E076_N16)",
         "mission": "Mars Reconnaissance Orbiter",
         "instrument": "Context Camera (CTX)",
-        "minLevel": 8,
         "acquired": [
           [
             "2006-12-27T13:37:43Z",
@@ -1190,7 +1187,6 @@
         "title": "Murray Lab Global CTX Mosaic V01, Gale crater region, 5 m (quad E136_N-08)",
         "mission": "Mars Reconnaissance Orbiter",
         "instrument": "Context Camera (CTX)",
-        "minLevel": 8,
         "acquired": [
           [
             "2007-11-18T02:53:24Z",
@@ -1317,7 +1313,6 @@
         "title": "LROC NAC controlled mosaic, Apollo 15 low sun, 5 m (NAC_ROI_APOLLO15LOB_E259N0038_5M v1.3)",
         "mission": "Lunar Reconnaissance Orbiter",
         "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
-        "minLevel": 9,
         "publishedPixelsPerDegree": 6064.67,
         "acquired": [
           [
@@ -1407,7 +1402,6 @@
         "title": "LROC NAC controlled mosaic, Apollo 16 low sun, 5 m (NAC_ROI_APOLLO16LOA_E090S0155_5M v1.3)",
         "mission": "Lunar Reconnaissance Orbiter",
         "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
-        "minLevel": 9,
         "publishedPixelsPerDegree": 6064.67,
         "acquired": [
           [
@@ -1507,7 +1501,6 @@
         "title": "LROC NAC controlled mosaic, Apollo 17 low sun, 5 m (NAC_ROI_APOLLO17LOA_E201N0308_5M v1.3)",
         "mission": "Lunar Reconnaissance Orbiter",
         "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
-        "minLevel": 9,
         "publishedPixelsPerDegree": 6064.67,
         "acquired": [
           [
@@ -2106,7 +2099,6 @@
         "title": "Murray Lab Global CTX Mosaic V01, Olympus Mons western flank, 5 m (quad E-136_N16)",
         "mission": "Mars Reconnaissance Orbiter",
         "instrument": "Context Camera (CTX)",
-        "minLevel": 8,
         "acquired": [
           [
             "2006-12-02T11:40:01Z",
@@ -2793,7 +2785,6 @@
         "title": "Murray Lab Global CTX Mosaic V01, Melas Chasma, Valles Marineris, 5 m (quad E-076_N-12)",
         "mission": "Mars Reconnaissance Orbiter",
         "instrument": "Context Camera (CTX)",
-        "minLevel": 8,
         "acquired": [
           [
             "2006-12-18T18:08:44Z",

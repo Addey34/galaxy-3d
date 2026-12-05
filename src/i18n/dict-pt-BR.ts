@@ -326,6 +326,14 @@ export const ptBR: Record<MessageKey, string> = {
     'Não foi possível carregar a observação de {date}: o mapa de {shown} continua na tela, então a legenda descreve uma observação que não está sendo exibida.',
   'tours.edition.unavailableGeneric':
     'Não foi possível carregar a observação datada: o mapa na tela não é o que a legenda descreve.',
+  'tours.event.unavailable':
+    'Esta visita precisa de um evento de missão que os dados não fornecem sem ambiguidade: ela para aqui em vez de mostrar outra data.',
+  'tours.event.loadFailed':
+    'Não foi possível carregar os dados de missão: a visita para aqui em vez de descrever uma data que não mostrou.',
+  'tours.event.notApplied':
+    'Não foi possível aplicar a data do evento (os dados de efemérides não chegaram a tempo): a visita para aqui em vez de descrever uma cena que não mostra.',
+  'tours.craft.notShown':
+    'O modelo 3D de {name} não é exibido aqui (não carregou, ou a nave não tem posição calculada nesta data). A legenda a seguir descreve o que o modelo mostra quando é exibido.',
 
   // ── Nudge visite guidée (premier passage en Explo) ──
   'exploNudge.text':

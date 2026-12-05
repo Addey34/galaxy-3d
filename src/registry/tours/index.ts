@@ -65,6 +65,19 @@ function toStep(step: TourStepRecord, where: string): TourStep {
       return { kind: 'inspectCraft', craft: step.craft };
     case 'setEdition':
       return { kind: 'setEdition', body: step.body, edition: step.edition };
+    case 'jumpToMissionEvent':
+      return {
+        kind: 'jumpToMissionEvent',
+        craft: step.craft,
+        event: step.event,
+        ...(step.body !== undefined ? { body: step.body } : {}),
+        ...(step.occurrence !== undefined
+          ? { occurrence: step.occurrence }
+          : {}),
+        ...(step.pj !== undefined ? { pj: step.pj } : {}),
+      };
+    case 'approachCraft':
+      return { kind: 'approachCraft', craft: step.craft };
   }
 }
 

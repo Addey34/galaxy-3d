@@ -17,10 +17,10 @@
       "scale": 1
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "2016-07-05T02:55:34Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "juno",
+      "event": "orbit-insertion",
+      "body": "jupiter"
     },
     {
       "kind": "flyTo",
@@ -52,10 +52,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "2016-08-27T12:50:44Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "juno",
+      "event": "perijove",
+      "pj": 1
     },
     {
       "kind": "flyTo",
@@ -73,10 +73,10 @@
       }
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "2024-10-22T18:11:02Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "juno",
+      "event": "perijove",
+      "pj": 66
     },
     {
       "kind": "flyTo",
@@ -105,6 +105,40 @@
     {
       "kind": "inspectCraft",
       "craft": "juno"
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "juno",
+      "event": "perijove",
+      "pj": 73
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "juno",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 June 2025, 20:30:47 UTC, perijove 73: the smallest distance to the centre of the whole perijove list, predicted ones included. Juno is 71,351.8 km from the centre of Jupiter, 140.2 km inside the equatorial radius of 71,492 km, at 58.9 km/s. Jupiter is flattened, so this does not mean that Juno went below the clouds. The camera looks at Jupiter from the direction of the probe, 3 radii out.",
+        "fr": "8 juin 2025, 20:30:47 UTC, périjove 73 : la plus petite distance au centre de toute la liste des périjoves, prédits compris. Juno est à 71 351,8 km du centre de Jupiter, 140,2 km à l’intérieur du rayon équatorial de 71 492 km, à 58,9 km/s. Jupiter est aplatie : cela ne veut pas dire que Juno est passée sous les nuages. La caméra regarde Jupiter depuis la direction de la sonde, à 3 rayons.",
+        "es": "8 de junio de 2025, 20:30:47 UTC, perijovio 73: la menor distancia al centro de toda la lista de perijovios, incluidos los predichos. Juno está a 71 351,8 km del centro de Júpiter, 140,2 km dentro del radio ecuatorial de 71 492 km, a 58,9 km/s. Júpiter está achatado, así que esto no significa que Juno pasara por debajo de las nubes. La cámara mira Júpiter desde la dirección de la sonda, a 3 radios.",
+        "pt-BR": "8 de junho de 2025, 20:30:47 UTC, perijove 73: a menor distância ao centro de toda a lista de perijoves, os previstos incluídos. A Juno está a 71 351,8 km do centro de Júpiter, 140,2 km dentro do raio equatorial de 71 492 km, a 58,9 km/s. Júpiter é achatado, então isso não significa que a Juno passou abaixo das nuvens. A câmera olha Júpiter a partir da direção da sonda, a 3 raios."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "juno"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The model is shown at a presentation scale, not its real size, and in an illustrative orientation, not its real attitude: only its position comes from the trajectory.",
+        "fr": "Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, pas son attitude réelle : seule sa position vient de la trajectoire.",
+        "es": "El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, no su actitud real: solo su posición proviene de la trayectoria.",
+        "pt-BR": "O modelo é mostrado em uma escala de apresentação, não no tamanho real, e em uma orientação ilustrativa, não na atitude real: só a posição vem da trajetória."
+      }
     },
     {
       "kind": "caption",

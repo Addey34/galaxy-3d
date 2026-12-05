@@ -26,7 +26,7 @@
       "rowsAtLevelZero": 1,
       "tileSizePx": 256
     },
-    "minLevel": 8,
+    "minLevel": 9,
     "maxLevel": 13
   },
   "publishedPixelsPerDegree": 11855,

@@ -346,6 +346,14 @@ export const en = {
     'The observation of {date} could not be loaded: the map of {shown} stays on screen, so the caption describes an observation that is not displayed.',
   'tours.edition.unavailableGeneric':
     'The dated observation could not be loaded: the map on screen is not the one the caption describes.',
+  'tours.event.unavailable':
+    'This tour needs a mission event that the data does not give unambiguously, so it stops here rather than show another date.',
+  'tours.event.loadFailed':
+    'The mission data could not be loaded, so the tour stops here rather than describe a date it did not show.',
+  'tours.event.notApplied':
+    'The date of the event could not be applied (the ephemeris data did not arrive in time), so the tour stops here rather than describe a scene it does not show.',
+  'tours.craft.notShown':
+    'The 3D model of {name} is not shown here (it did not load, or the craft has no computed position at this date). The caption below describes what the model shows when it is displayed.',
 
   // ── Nudge visite guidée (premier passage en Explo) ──
   'exploNudge.text': 'Try a guided tour to see exploration mode’s best side.',
