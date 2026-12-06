@@ -72,6 +72,7 @@
     "e2e/modes.spec.ts": 235,
     "e2e/navigationHistory.spec.ts": 207,
     "e2e/neighbourStars.spec.ts": 349,
+    "e2e/notablePlaces.spec.ts": 60,
     "e2e/observation.spec.ts": 203,
     "e2e/opticalZoom.spec.ts": 47,
     "e2e/orbitLinesOnDemand.spec.ts": 26,
@@ -82,7 +83,6 @@
     "e2e/placeDive.spec.ts": 38,
     "e2e/placeDiveMobile.spec.ts": 11,
     "e2e/places.spec.ts": 351,
-    "e2e/notablePlaces.spec.ts": 60,
     "e2e/playbackCeiling.spec.ts": 48,
     "e2e/precip-visual.spec.ts": 21,
     "e2e/privacy-page.spec.ts": 4,
@@ -95,7 +95,7 @@
     "e2e/renderScale.spec.ts": 40,
     "e2e/satelliteLayer.spec.ts": 106,
     "e2e/satelliteSelection.spec.ts": 185,
-    "e2e/satelliteTracking.spec.ts": 368,
+    "e2e/satelliteTracking.spec.ts": 200,
     "e2e/scienceLab.spec.ts": 289,
     "e2e/search.spec.ts": 188,
     "e2e/seaTemperature.spec.ts": 17,
@@ -133,7 +133,9 @@
     "e2e/tourDateContract.spec.ts": 170,
     "e2e/tourExpeditions.spec.ts": 653,
     "e2e/tourMissionEvents.spec.ts": 33,
-    "e2e/tourPlayer.spec.ts": 1230,
+    "e2e/tourPlayer.spec.ts": 314,
+    "e2e/tourRegistryEven.spec.ts": 474,
+    "e2e/tourRegistryOdd.spec.ts": 441,
     "e2e/tourSpeed.spec.ts": 359,
     "e2e/units.spec.ts": 71,
     "e2e/weather-model.spec.ts": 55,
@@ -144,6 +146,10 @@
   },
   "estimated": [
     "e2e/notablePlaces.spec.ts",
-    "e2e/renderScale.spec.ts"
+    "e2e/renderScale.spec.ts",
+    "e2e/satelliteTracking.spec.ts",
+    "e2e/tourPlayer.spec.ts",
+    "e2e/tourRegistryEven.spec.ts",
+    "e2e/tourRegistryOdd.spec.ts"
   ]
 }

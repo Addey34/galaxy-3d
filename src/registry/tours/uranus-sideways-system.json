@@ -1,0 +1,115 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "uranus-sideways-system",
+  "title": {
+    "en": "Uranus: the sideways planet and its moons",
+    "fr": "Uranus, la planète couchée et ses lunes",
+    "es": "Urano, el planeta tumbado y sus lunas",
+    "pt-BR": "Urano, o planeta deitado e suas luas"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "uranus",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Uranus. NASA gives its axial tilt as 97.77 degrees: it rotates at nearly a right angle to the plane of its orbit, and in the opposite direction to most planets (only Venus is the other). Galaxy applies this tilt from the IAU pole. The disc is a Hubble map (OPAL programme), an observation of the planet’s appearance, not a live image. NASA also describes faint rings around Uranus: Galaxy does not draw them, nor its seasons or its weather.",
+        "fr": "Uranus. La NASA donne son inclinaison axiale à 97,77 degrés : elle tourne presque à angle droit du plan de son orbite, et dans le sens opposé à la plupart des planètes (seule Vénus est dans ce cas). Galaxy applique cette inclinaison d’après le pôle de l’UAI. Le disque est une carte de Hubble (programme OPAL), une observation de l’aspect de la planète, pas une image en direct. La NASA décrit aussi de faibles anneaux autour d’Uranus : Galaxy ne les dessine pas, ni ses saisons, ni sa météo.",
+        "es": "Urano. La NASA da su inclinación axial en 97,77 grados: gira casi en ángulo recto con el plano de su órbita, y en sentido opuesto al de la mayoría de los planetas (solo Venus es el otro). Galaxy aplica esta inclinación a partir del polo de la UAI. El disco es un mapa del Hubble (programa OPAL), una observación del aspecto del planeta, no una imagen en directo. La NASA también describe anillos tenues alrededor de Urano: Galaxy no los dibuja, ni sus estaciones ni su meteorología.",
+        "pt-BR": "Urano. A NASA dá sua inclinação axial como 97,77 graus: gira quase em ângulo reto com o plano de sua órbita, e em sentido oposto ao da maioria dos planetas (só Vênus é o outro). O Galaxy aplica essa inclinação a partir do polo da UAI. O disco é um mapa do Hubble (programa OPAL), uma observação do aspecto do planeta, não uma imagem ao vivo. A NASA também descreve anéis tênues ao redor de Urano: o Galaxy não os desenha, nem suas estações nem seu clima."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "voyager2",
+      "event": "flyby",
+      "body": "uranus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "miranda",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 January 1986: the date of Voyager 2’s closest approach to Uranus, still the only visit any spacecraft has paid to the planet. The scene is set to that instant and the positions are computed from the Horizons trajectories. Miranda, the smallest of the five large moons, is in view. The Voyager 2 flyby tour covers the pass itself; this visit looks at what it saw of the moons.",
+        "fr": "24 janvier 1986 : la date du plus près de Voyager 2 d’Uranus, qui reste la seule visite qu’une sonde ait rendue à la planète. La scène est réglée sur cet instant et les positions sont calculées d’après les trajectoires d’Horizons. Miranda, la plus petite des cinq grandes lunes, est dans le champ. La visite du survol de Voyager 2 couvre le passage lui-même ; celle-ci regarde ce qu’elle a vu des lunes.",
+        "es": "24 de enero de 1986: la fecha del máximo acercamiento de la Voyager 2 a Urano, que sigue siendo la única visita que una sonda ha hecho al planeta. La escena se fija en ese instante y las posiciones se calculan a partir de las trayectorias de Horizons. Miranda, la más pequeña de las cinco grandes lunas, está a la vista. La visita del sobrevuelo de la Voyager 2 cubre el paso en sí; esta mira lo que vio de las lunas.",
+        "pt-BR": "24 de janeiro de 1986: a data da maior aproximação da Voyager 2 a Urano, que continua sendo a única visita que uma sonda fez ao planeta. A cena é ajustada a esse instante e as posições são calculadas a partir das trajetórias do Horizons. Miranda, a menor das cinco grandes luas, está em vista. A visita do sobrevoo da Voyager 2 cobre a passagem em si; esta olha o que ela viu das luas."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Verona Rupes",
+      "frameKm": 300
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Verona Rupes, an IAU-named cliff on Miranda. NASA’s Astronomy Picture of the Day estimates it at about 20 km deep, from Voyager 2’s 1986 image: an estimate, not a surveyed height. JPL’s mosaic of Miranda, at 560 to 740 m per pixel, shows ridges and valleys of one province cut off by the next, with scarps 0.5 to 5 km high. Galaxy shows the name and the map, not the cliff’s relief.",
+        "fr": "Verona Rupes, une falaise de Miranda nommée par l’UAI. L’Astronomy Picture of the Day de la NASA l’estime à environ 20 km de haut, d’après l’image de Voyager 2 de 1986 : une estimation, pas une hauteur relevée. La mosaïque de Miranda du JPL, à 560 à 740 m par pixel, montre des crêtes et des vallées d’une province coupées par la suivante, avec des escarpements de 0,5 à 5 km. Galaxy montre le nom et la carte, pas le relief de la falaise.",
+        "es": "Verona Rupes, un acantilado de Miranda nombrado por la UAI. La Astronomy Picture of the Day de la NASA lo estima en unos 20 km de altura, a partir de la imagen de la Voyager 2 de 1986: una estimación, no una altura medida. El mosaico de Miranda del JPL, a 560 a 740 m por píxel, muestra crestas y valles de una provincia cortados por la siguiente, con escarpes de 0,5 a 5 km. Galaxy muestra el nombre y el mapa, no el relieve del acantilado.",
+        "pt-BR": "Verona Rupes, um penhasco de Miranda nomeado pela UAI. A Astronomy Picture of the Day da NASA o estima em cerca de 20 km de altura, a partir da imagem da Voyager 2 de 1986: uma estimativa, não uma altura medida. O mosaico de Miranda do JPL, a 560 a 740 m por pixel, mostra cristas e vales de uma província cortados pela seguinte, com escarpas de 0,5 a 5 km. O Galaxy mostra o nome e o mapa, não o relevo do penhasco."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ariel",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "diveTo",
+      "place": "Kachina Chasmata",
+      "frameKm": 700
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Ariel and Kachina Chasmata, a canyon system listed by the IAU at 622 km. JPL describes Ariel’s surface as densely pitted with craters 5 to 10 km across, crossed by numerous valleys and fault scarps; its best Voyager 2 picture, from about 130,000 km, resolves 2.4 km. That resolution is the limit of what is known of these canyons.",
+        "fr": "Ariel et Kachina Chasmata, un système de canyons que l’UAI liste à 622 km. Le JPL décrit la surface d’Ariel comme densément criblée de cratères de 5 à 10 km de large, traversée de nombreuses vallées et d’escarpements de faille ; sa meilleure image de Voyager 2, prise à environ 130 000 km, résout 2,4 km. Cette résolution est la limite de ce que l’on sait de ces canyons.",
+        "es": "Ariel y Kachina Chasmata, un sistema de cañones que la UAI cataloga con 622 km. El JPL describe la superficie de Ariel como densamente picada de cráteres de 5 a 10 km de ancho, cruzada por numerosos valles y escarpes de falla; su mejor imagen de la Voyager 2, tomada a unos 130 000 km, resuelve 2,4 km. Esa resolución es el límite de lo que se sabe de estos cañones.",
+        "pt-BR": "Ariel e Kachina Chasmata, um sistema de cânions que a UAI cataloga com 622 km. O JPL descreve a superfície de Ariel como densamente crivada de crateras de 5 a 10 km de largura, cruzada por numerosos vales e escarpas de falha; sua melhor imagem da Voyager 2, tirada a cerca de 130 000 km, resolve 2,4 km. Essa resolução é o limite do que se sabe desses cânions."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "titania",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "diveTo",
+      "place": "Messina Chasmata",
+      "frameKm": 1500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Titania and Messina Chasmata, the largest canyon system the IAU lists for this moon, 1,492 km in the catalogue. JPL says the most prominent features of Titania are fault valleys that stretch across it. Voyager 2’s single pass is again all there is.",
+        "fr": "Titania et Messina Chasmata, le plus grand système de canyons que l’UAI liste pour cette lune, 1 492 km dans le catalogue. Le JPL indique que les traits les plus marqués de Titania sont des vallées de faille qui la traversent. Le passage unique de Voyager 2 est là aussi tout ce que l’on a.",
+        "es": "Titania y Messina Chasmata, el mayor sistema de cañones que la UAI cataloga para esta luna, 1 492 km en el catálogo. El JPL dice que los rasgos más destacados de Titania son valles de falla que la atraviesan. El paso único de la Voyager 2 es de nuevo todo lo que hay.",
+        "pt-BR": "Titania e Messina Chasmata, o maior sistema de cânions que a UAI cataloga para esta lua, 1 492 km no catálogo. O JPL diz que os traços mais marcantes de Titania são vales de falha que a atravessam. A passagem única da Voyager 2 é de novo tudo o que existe."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "A limit worth knowing. Every one of the names the IAU gives on Miranda (18), Ariel (26), Titania (18), Umbriel (13) and Oberon (10) lies south of the equator, as the catalogue shows: the places on these moons are where a single flyby could see. Galaxy draws no relief on them and claims no complete map. The rings, seasons and weather of Uranus are not simulated.",
+        "fr": "Une limite à connaître. Tous les noms que l’UAI donne sur Miranda (18), Ariel (26), Titania (18), Umbriel (13) et Obéron (10) sont au sud de l’équateur, comme le montre le catalogue : les lieux de ces lunes sont ceux qu’un seul survol pouvait voir. Galaxy n’y dessine aucun relief et ne prétend à aucune carte complète. Les anneaux, les saisons et la météo d’Uranus ne sont pas simulés.",
+        "es": "Un límite que conviene conocer. Todos los nombres que la UAI da en Miranda (18), Ariel (26), Titania (18), Umbriel (13) y Oberón (10) están al sur del ecuador, como muestra el catálogo: los lugares de estas lunas son los que un solo sobrevuelo podía ver. Galaxy no dibuja relieve en ellas y no pretende un mapa completo. Los anillos, las estaciones y la meteorología de Urano no se simulan.",
+        "pt-BR": "Um limite que vale conhecer. Todos os nomes que a UAI dá em Miranda (18), Ariel (26), Titania (18), Umbriel (13) e Oberon (10) estão ao sul do equador, como mostra o catálogo: os lugares dessas luas são os que um único sobrevoo podia ver. O Galaxy não desenha relevo nelas e não pretende um mapa completo. Os anéis, as estações e o clima de Urano não são simulados."
+      }
+    }
+  ]
+}
