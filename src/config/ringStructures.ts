@@ -17,6 +17,14 @@
  */
 import type { RingBand, RingProfileSpan } from '@/core/ringProfile';
 
+/**
+ * Plus petite opacité qu'un écran 8 bits peut montrer (1/255). Une structure dont la bande la plus opaque reste au-dessous
+ * n'est PAS instanciée : un maillage qui ne peint aucun pixel coûterait un programme de nuanceur et de la mémoire pour rien
+ * (mesuré par la CI : un anneau sur Jupiter faisait passer `jupiter-educ` de 15 à 16 programmes, au-dessus de son plafond).
+ * Rien n'est éclairci pour franchir ce seuil : la donnée reste dans la structure, dite dans les légendes.
+ */
+export const DISPLAY_OPACITY_FLOOR = 1 / 255;
+
 export type TauKind =
   'published' | 'upper-bound' | 'range-midpoint' | 'range-low';
 
@@ -165,6 +173,16 @@ export const JUPITER_RINGS: RingStructure = {
   ],
   notDrawn: ['ring.thickness', 'ring.dust-forward'],
 };
+
+/** Opacité de la bande la plus opaque, en incidence normale (1 - exp(-tau)). */
+export function peakOpacity(structure: RingStructure): number {
+  return Math.max(...structure.bands.map((b) => 1 - Math.exp(-b.tau)));
+}
+
+/** La structure est-elle assez opaque pour qu'un écran la montre ? Sinon la fiche du corps ne déclare pas d'anneau. */
+export function isDrawable(structure: RingStructure): boolean {
+  return peakOpacity(structure) >= DISPLAY_OPACITY_FLOOR;
+}
 
 export const RING_STRUCTURES: Readonly<Record<string, RingStructure>> = {
   uranus: URANUS_RINGS,

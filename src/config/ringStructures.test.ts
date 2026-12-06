@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from './bodies';
 import { allBodies } from './catalog';
-import { RING_STRUCTURES } from './ringStructures';
+import { RING_STRUCTURES, isDrawable } from './ringStructures';
 
 /**
  * Les anneaux d'Uranus, Neptune et Jupiter sont GÉNÉRÉS depuis des lignes de tableaux publiés (PDS Ring-Moon Systems
@@ -13,21 +13,30 @@ const ringOf = (id: string) =>
     .ring;
 
 describe('structures d’anneaux publiées', () => {
-  it('chaque corps à anneau généré pointe sa structure, et ses rayons en sont dérivés', () => {
-    for (const id of ['uranus', 'neptune', 'jupiter']) {
+  it('une fiche déclare un anneau généré SI ET SEULEMENT SI la structure est assez opaque pour un écran', () => {
+    for (const [id, structure] of Object.entries(RING_STRUCTURES)) {
       const ring = ringOf(id);
-      const structure = RING_STRUCTURES[id]!;
-      expect(ring?.profile, id).toBe(id);
-      expect(ring?.textureResolutions, id).toEqual([]);
-      expect(ring!.innerRadius).toBeCloseTo(
-        structure.span.innerKm / structure.planetRadiusKm,
-        3
-      );
-      expect(ring!.outerRadius).toBeCloseTo(
-        structure.span.outerKm / structure.planetRadiusKm,
-        3
-      );
+      if (isDrawable(structure)) {
+        expect(ring?.profile, id).toBe(id);
+        expect(ring?.textureResolutions, id).toEqual([]);
+        expect(ring!.innerRadius).toBeCloseTo(
+          structure.span.innerKm / structure.planetRadiusKm,
+          3
+        );
+        expect(ring!.outerRadius).toBeCloseTo(
+          structure.span.outerKm / structure.planetRadiusKm,
+          3
+        );
+      } else {
+        expect(ring, `${id} : sous 1/255, non instancié`).toBeUndefined();
+      }
     }
+  });
+
+  it('Uranus est dessinée ; Neptune et Jupiter sont sous le seuil d’affichage', () => {
+    expect(isDrawable(RING_STRUCTURES['uranus']!)).toBe(true);
+    expect(isDrawable(RING_STRUCTURES['neptune']!)).toBe(false);
+    expect(isDrawable(RING_STRUCTURES['jupiter']!)).toBe(false);
   });
 
   it('chaque bande reste dans le disque dessiné, avec une profondeur optique positive', () => {
@@ -62,9 +71,6 @@ describe('structures d’anneaux publiées', () => {
   });
 
   it('les rayons de référence sont ceux du catalogue', () => {
-    for (const id of ['uranus', 'neptune', 'jupiter']) {
-      expect(ringOf(id), id).toBeDefined();
-    }
     expect(RING_STRUCTURES['uranus']!.planetRadiusKm).toBe(25559);
     expect(RING_STRUCTURES['neptune']!.planetRadiusKm).toBe(24764);
     expect(RING_STRUCTURES['jupiter']!.planetRadiusKm).toBe(71492);
