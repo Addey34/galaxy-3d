@@ -228,6 +228,9 @@ export default class CelestialObject {
   private readonly _appliedTextures = new Map<string, THREE.Texture>();
   /** Intention de l'anneau : seul le DERNIER appel de `_loadRingTexture` pose sa texture. */
   private _ringRun = 0;
+  /** Texture d'anneau procédurale, détenue par cet objet (voir `_applyProceduralRing`). */
+  private _proceduralRing?: THREE.DataTexture;
+  private _proceduralRingPending?: Promise<void>;
   /** Textures d'anneau arrivées périmées : libérées par le dernier appel, sauf si c'est la sienne (cache partagé). */
   private readonly _ringStale = new Set<THREE.Texture>();
   // Uniforms d'ombre nuageuse du matériau surface (si présent) : la cloud map y
@@ -1278,14 +1281,30 @@ export default class CelestialObject {
     this._ringStale.clear();
   }
 
-  /** Anneau généré depuis une structure publiée (chunk à la demande, voir `proceduralRing`). */
-  private async _applyProceduralRing(id: string, run: number): Promise<void> {
+  /**
+   * Anneau généré depuis une structure publiée (chunk à la demande, voir `proceduralRing`).
+   * PROPRIÉTAIRE de la texture : cet objet. Elle est créée UNE fois (`_proceduralRing`), les appels du LOD et du
+   * chargement initial la réutilisent, les appels simultanés partagent la même promesse, un résultat qui arrive
+   * après `dispose()` est jeté, et `dispose()` la libère (le `TextureSystem` ne la connaît pas).
+   */
+  private _applyProceduralRing(id: string): Promise<void> {
+    this._proceduralRingPending ??= this._buildProceduralRing(id).finally(
+      () => {
+        this._proceduralRingPending = undefined;
+      }
+    );
+    return this._proceduralRingPending;
+  }
+
+  private async _buildProceduralRing(id: string): Promise<void> {
+    if (this._proceduralRing) return;
     try {
       const { createProceduralRingTexture } = await import('./proceduralRing');
-      if (run !== this._ringRun) return;
+      if (this._disposed || this._proceduralRing) return;
       const ringMesh = this.layers.get('ring');
       if (!ringMesh) return;
       const { alphaMap, reflectance } = createProceduralRingTexture(id);
+      this._proceduralRing = alphaMap;
       const material = ringMesh.material as THREE.MeshStandardMaterial;
       material.alphaMap = alphaMap;
       material.color = new THREE.Color(reflectance, reflectance, reflectance);
@@ -1296,7 +1315,6 @@ export default class CelestialObject {
       );
       material.emissiveIntensity = 0.6;
       material.needsUpdate = true;
-      this._appliedTextures.set('ring', alphaMap);
     } catch {
       Logger.warn(`[CelestialObject] Procedural ring failed for ${this.name}`);
     }
@@ -1305,11 +1323,11 @@ export default class CelestialObject {
   private async _loadRingTexture(normalizedDistance = 250): Promise<void> {
     const ring = this.config.ring;
     if (!ring) return;
-    const run = ++this._ringRun;
     if (ring.profile) {
-      await this._applyProceduralRing(ring.profile, run);
+      await this._applyProceduralRing(ring.profile);
       return;
     }
+    const run = ++this._ringRun;
     try {
       const texture = await this.textureSystem.getRingLODTexture(
         ring.textures ?? ringTexturePath(this.name),
@@ -2356,6 +2374,8 @@ export default class CelestialObject {
     this._aerialPrecompile?.release();
     this._aerialPrecompile = null;
     this.animationSystem.removeUpdatable(this);
+    this._proceduralRing?.dispose();
+    this._proceduralRing = undefined;
     this.layers.forEach((mesh) => {
       mesh.geometry?.dispose();
       const materials = Array.isArray(mesh.material)
