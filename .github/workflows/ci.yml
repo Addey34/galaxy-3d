@@ -99,7 +99,7 @@ jobs:
       # etre verifiee A LA MAIN.
       #
       # ELLES TOURNENT ICI, ET PAS DANS LE JOB e2e, POUR UNE RAISON DE COUT MESUREE : le job
-      # e2e est shard sur QUATORZE machines qui ne construisent pas, donc il faudrait quatorze
+      # e2e est shard sur SEIZE machines qui ne construisent pas, donc il faudrait seize
       # `pnpm build`. Ce job-ci construit deja. (Lot 41 : 11 scenarios, 2,4 min du job. Mesure du
       # 2026-11-23 : 151 scenarios, 6 a 7,5 min sur un runner ordinaire, jusqu'a 10,6 sur un lent ;
       # c'est pourquoi l'enveloppe du job est de 25 min et l'etape porte son propre garde-fou.)
@@ -227,7 +227,7 @@ jobs:
   # (un echec signale une regression de cablage) mais ne bloque pas le deploiement, car
   # le rendu WebGL en GPU logiciel CI est lent et parfois capricieux sur les scenarios lourds.
   e2e-full:
-    name: Browser tests (e2e ${{ matrix.shard }}/14)
+    name: Browser tests (e2e ${{ matrix.shard }}/16)
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     # SHARDING. La suite entiere ne tenait PAS dans le budget : mesure du 2026-09-08, elle
@@ -315,6 +315,18 @@ jobs:
     # lu le 2026-11-25) ; un run push ou dispatch compte 16 jobs (14 e2e, verify, secret scan), sous
     # la limite de 20 jobs simultanes du plan Free (« Actions limits », meme date).
     #
+    # PASSE DE 14 A 16 le 2026-12-06 (GAL-ICE-GIANTS-001, decision du CTO sous conditions, toujours UN worker par
+    # machine). Mesure : les runs `47588368404` (main, sain) et `47600063880` (branche, aucun reessai), normalises au 7763,
+    # donnent 337,7 min de tests pour 131 fichiers (359 a 370 en gardant les durees d'avant le correctif de
+    # `satelliteTracking` et la scission de `tourPlayer`). Predit par `scripts/e2e-shard.mjs` : 14 machines -> pire 24,2 min
+    # sur un 7763, AU-DESSUS du seuil d'alerte de 24 ; 15 -> 22,6 ; 16 -> 21,3. Le plus gros fichier,
+    # `surfaceImageryEarth.spec.ts` (20,2 min), tient dans un shard de 21,3 : 16 est donc encore tenable par fichier.
+    # Cout : l'initialisation d'un job mesure 0,9 min (checkout 0,6, installation du navigateur 0,1, le reste moins), soit 1,8
+    # min de runner pour les deux machines ajoutees ; runners standard d'un depot PUBLIC (confirme par le CTO), gratuits et
+    # sans quota de minutes, aucun changement d'offre, de runner ni de facturation. Jobs simultanes : 16 e2e + verify + secret
+    # scan = 18, sous la limite de 20 du plan Free ; un second run en parallele (smoke de PR) se met en file, il n'echoue pas.
+    # Aucun seuil (24 et 30 min) ni aucune garde de repartition n'est touche.
+    #
     # Et la lecon de procedure, deja payee au lot 19 : ajouter des tests REDISTRIBUE les shards,
     # ce job ne tourne QUE sur main (`if: push`), et une suite locale ne sharde pas. Aucune CI de
     # branche ne peut donc montrer ce depassement avant la fusion : il se corrige a l'avance, en
@@ -336,7 +348,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     # Garde-fous PAR ETAPE depuis le 2026-10-01 (ligne 44.2). Il n'y en avait qu'un, de 30 min sur
     # le JOB entier, pose contre une install apt bloquee. Il mesurait donc aussi un miroir tiers :
     # ce jour-la, `playwright install --with-deps` a pris 68 s le matin, puis 363 s et 500 s
@@ -378,8 +390,8 @@ jobs:
       - name: Run e2e shard
         timeout-minutes: 30
         run: |
-          files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 14)"
-          echo "Shard ${{ matrix.shard }}/14 : $files"
+          files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 16)"
+          echo "Shard ${{ matrix.shard }}/16 : $files"
           pnpm exec playwright test $files
       - name: Upload Playwright diagnostics
         if: always()

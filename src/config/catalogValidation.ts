@@ -126,11 +126,22 @@ function validateBody(
   }
 
   if (body.ring) {
-    const ringPath = body.ring.textures ?? ringTexturePath(name);
-    if (!isSafeTexturePath(ringPath)) {
-      errors.push(`${name}:ring has an unsafe texture path "${ringPath}"`);
+    if (body.ring.profile) {
+      // Anneau GÉNÉRÉ depuis une structure publiée : aucune image, donc aucune résolution à déclarer.
+      if (body.ring.textureResolutions.length > 0) {
+        errors.push(`${name}:ring has a profile and must declare no texture`);
+      }
+    } else {
+      const ringPath = body.ring.textures ?? ringTexturePath(name);
+      if (!isSafeTexturePath(ringPath)) {
+        errors.push(`${name}:ring has an unsafe texture path "${ringPath}"`);
+      }
+      validateQualityChain(
+        errors,
+        `${name}:ring`,
+        body.ring.textureResolutions
+      );
     }
-    validateQualityChain(errors, `${name}:ring`, body.ring.textureResolutions);
   }
 }
 

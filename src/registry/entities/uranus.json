@@ -17,6 +17,13 @@
       "$rotationHours": 17.24
     },
     "orbitalColor": "0x69d6d3",
+    "ring": {
+      "bodyName": "uranus-ring",
+      "innerRadius": 1.0486,
+      "outerRadius": 2.0502,
+      "profile": "uranus",
+      "textureResolutions": []
+    },
     "textureResolutions": {
       "surface": [
         "1k"

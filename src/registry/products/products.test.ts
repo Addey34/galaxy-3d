@@ -37,7 +37,7 @@ describe('fiches de textures', () => {
     for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
       for (const layer of Object.keys(config.textures ?? {}))
         if (!known.has(`${name}/${layer}`)) missing.push(`${name}/${layer}`);
-      if (config.ring && !known.has(`${name}/ring`))
+      if (config.ring && !config.ring.profile && !known.has(`${name}/ring`))
         missing.push(`${name}/ring`);
     }
     expect(missing).toEqual([]);

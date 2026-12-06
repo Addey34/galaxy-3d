@@ -41,6 +41,24 @@ export const REFERENCE_CPU = 'AMD EPYC 7763';
 const TEST_LINE =
   /^\s*[✓✘]\s+\d+\s+\[chromium\]\s+›\s+(e2e\/[^:]+):\d+:\d+\s+›.*\((\d+(?:\.\d+)?)(ms|s|m)\)\s*$/;
 
+/**
+ * Des tests DÉFINIS dans un fichier d'aides mais LANCÉS par un spec : Playwright imprime le fichier qui les porte,
+ * pas celui qui les appelle (`tourPlayerSupport.ts` pour `tourRegistryEven.spec.ts` et `tourRegistryOdd.spec.ts`,
+ * GAL-ICE-GIANTS-001). Le titre dit lequel : sans cette table, leur durée resterait une estimation pour toujours.
+ */
+export const HOSTED_SPECS = [
+  {
+    host: 'e2e/tourPlayerSupport.ts',
+    marker: '(even positions)',
+    spec: 'e2e/tourRegistryEven.spec.ts',
+  },
+  {
+    host: 'e2e/tourPlayerSupport.ts',
+    marker: '(odd positions)',
+    spec: 'e2e/tourRegistryOdd.spec.ts',
+  },
+];
+
 /** Durée par fichier (s) dans les lignes d'un journal, réessais compris (ils coûtent aussi). */
 export function fileSeconds(lines) {
   const out = {};
@@ -50,7 +68,11 @@ export function fileSeconds(lines) {
     const value = Number(m[2]);
     const seconds =
       m[3] === 'm' ? value * 60 : m[3] === 'ms' ? value / 1000 : value;
-    out[m[1]] = (out[m[1]] ?? 0) + seconds;
+    const hosted = HOSTED_SPECS.find(
+      (h) => h.host === m[1] && line.includes(h.marker)
+    );
+    const file = hosted ? hosted.spec : m[1];
+    out[file] = (out[file] ?? 0) + seconds;
   }
   return out;
 }

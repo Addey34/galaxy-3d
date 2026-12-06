@@ -163,4 +163,14 @@ describe('e2e durations, read from CI logs', () => {
     // Ramené au 7763 : 32 s sur un 9V45 en valent 50.
     expect(normalisedSeconds(observations, factors).z).toBe(50);
   });
+
+  it('attribue les tests hébergés par un fichier d’aides au spec qui les lance', () => {
+    const seconds = fileSeconds([
+      '  ✓   5 [chromium] › e2e/tourPlayerSupport.ts:156:7 › every tour of the registry (even positions) › eclipse runs and can be closed (40.2s)',
+      '  ✓   6 [chromium] › e2e/tourPlayerSupport.ts:156:7 › every tour of the registry (odd positions) › seasons runs and can be closed (26.4s)',
+    ]);
+    expect(seconds['e2e/tourRegistryEven.spec.ts']).toBeCloseTo(40.2);
+    expect(seconds['e2e/tourRegistryOdd.spec.ts']).toBeCloseTo(26.4);
+    expect(seconds['e2e/tourPlayerSupport.ts']).toBeUndefined();
+  });
 });

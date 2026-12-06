@@ -62,7 +62,9 @@ describe('catalogue texture integrity', () => {
           true
         );
       }
-      if (config.ring) expect(REVIEW_KEYS.has(`${name}/ring`)).toBe(true);
+      // Un anneau GÉNÉRÉ (`profile`) n'a pas d'image à documenter : sa source est la structure publiée.
+      if (config.ring && !config.ring.profile)
+        expect(REVIEW_KEYS.has(`${name}/ring`)).toBe(true);
     }
   });
 
@@ -83,7 +85,7 @@ describe('catalogue texture integrity', () => {
       }
 
       const ring = config.ring;
-      if (ring) {
+      if (ring && !ring.profile) {
         assertQualityChain(
           name,
           'ring',

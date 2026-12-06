@@ -101,8 +101,22 @@ function textureBytes(texture: THREE.Texture): number {
     { width?: number; height?: number; depth?: number } | undefined;
   const width = image?.width ?? 0;
   const height = image?.height ?? 0;
-  const base = width * height * (image?.depth ?? 1) * bytesPerTexel(texture);
-  return texture.generateMipmaps ? Math.round((base * 4) / 3) : base;
+  const depth = image?.depth ?? 1;
+  const texel = bytesPerTexel(texture);
+  const base = width * height * depth * texel;
+  if (!texture.generateMipmaps) return base;
+  // La chaîne de niveaux EXACTE : un coefficient 4/3 suppose une image carrée et se trompe sur une bande d'une
+  // ligne (8192 x 1 : 65 532 o reçus par le pilote, 43 691 estimés ; carte de profil des anneaux, GAL-PLANETARY-RINGS-001).
+  let total = 0;
+  for (
+    let w = width, h = height;
+    ;
+    w = Math.max(1, w >> 1), h = Math.max(1, h >> 1)
+  ) {
+    total += w * h * depth * texel;
+    if (w === 1 && h === 1) break;
+  }
+  return total;
 }
 
 function geometryBytes(geometry: THREE.BufferGeometry): number {

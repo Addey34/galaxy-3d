@@ -174,6 +174,8 @@ interface RingConfig {
   textureResolutions: TextureQuality[];
   /** Chemin de base ; dérivé de la clé du corps si absent (`{body}/{body}_ring`). */
   textures?: string;
+  /** Identifiant d'une structure publiée (`config/ringStructures`) : l'anneau est généré, pas une image. */
+  profile?: string;
 }
 
 /**
