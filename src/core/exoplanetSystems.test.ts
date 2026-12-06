@@ -431,3 +431,86 @@ describe('un système choisi dans le CIEL (GAL-UNIVERSE-007)', () => {
     ).toBeNull();
   });
 });
+
+describe('les grandeurs de transit livrées (GAL-TRANSIT-PHASE-001)', () => {
+  const planets = buckets.flatMap((b) =>
+    b.systems.flatMap((s) =>
+      (s[s.length - 1] as readonly SystemPlanetRow[]).map((p) => ({
+        p,
+        refs: b.refs,
+      }))
+    )
+  );
+  const find = (name: string) => {
+    const hit = planets.find((x) => x.p[0] === name);
+    if (!hit) throw new Error(`planète absente : ${name}`);
+    return hit;
+  };
+
+  it('chaque paquet porte sa table de références, et chaque indice cité la résout', () => {
+    for (const b of buckets) {
+      expect(Array.isArray(b.refs)).toBe(true);
+      for (const s of b.systems)
+        for (const p of s[s.length - 1] as SystemPlanetRow[]) {
+          const t = p[18];
+          if (!t) continue;
+          const cited = [
+            t.pr,
+            t.t0?.[3],
+            t.du?.[3],
+            t.de?.[3],
+            t.rr?.[3],
+            t.b?.[3],
+            t.w?.[3],
+          ];
+          for (const i of cited)
+            if (i !== null && i !== undefined) {
+              expect(b.refs[i], `${p[0]} cite l'indice ${i}`).toBeDefined();
+              expect(b.refs[i]![0].length).toBeGreaterThan(0);
+            }
+        }
+    }
+  });
+
+  it('aucune étiquette de référence ne garde une entité HTML', () => {
+    for (const b of buckets)
+      for (const [label] of b.refs)
+        expect(label).not.toMatch(/&[A-Za-z#0-9]+;/);
+  });
+
+  it('une valeur absente est null, jamais 0 ; une incertitude absente aussi', () => {
+    for (const { p } of planets) {
+      const t = p[18];
+      if (!t) continue;
+      for (const q of [t.t0, t.du, t.de, t.rr, t.b, t.w]) {
+        if (!q) continue;
+        expect(Number.isFinite(q[0])).toBe(true);
+        for (const e of [q[1], q[2]]) if (e !== null) expect(e).not.toBe(0);
+      }
+      if (t.t0) expect(t.fr === null || t.fr.length > 0).toBe(true);
+    }
+  });
+
+  it('la couverture mesurée ne recule pas : les planètes avec milieu de transit, durée, profondeur', () => {
+    const count = (f: (p: SystemPlanetRow) => boolean) =>
+      planets.filter((x) => f(x.p)).length;
+    expect(count((p) => !!p[18]?.t0)).toBeGreaterThan(5000);
+    expect(count((p) => !!p[18]?.du)).toBeGreaterThan(4500);
+    expect(count((p) => !!p[18]?.de)).toBeGreaterThan(4400);
+    expect(count((p) => !!p[18]?.tr)).toBeGreaterThan(4700);
+  });
+
+  it('TRAPPIST-1 b : T0 de Ducrot 2020, période d’une AUTRE publication : le mélange est visible dans les données', () => {
+    const { p, refs } = find('TRAPPIST-1 b');
+    const t = p[18]!;
+    expect(t.fr).toBe('BJD-TDB');
+    expect(refs[t.t0![3]!]![0]).toContain('Ducrot');
+    expect(t.pr).not.toBe(t.t0![3]);
+  });
+
+  it('Proxima b : le « milieu de transit » de l’archive est un temps de conjonction, la planète n’est PAS détectée en transit', () => {
+    const { p } = find('Proxima Cen b');
+    expect(p[18]?.tr).toBe(0);
+    expect(p[18]?.t0).not.toBeNull();
+  });
+});

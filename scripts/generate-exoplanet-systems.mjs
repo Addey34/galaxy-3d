@@ -46,6 +46,34 @@ const COLUMNS = [
   'pl_controv_flag',
   'pl_orbper',
   'pl_orbper_reflink',
+  'pl_orbpererr1',
+  'pl_orbpererr2',
+  'pl_tranmid',
+  'pl_tranmiderr1',
+  'pl_tranmiderr2',
+  'pl_tranmid_systemref',
+  'pl_tranmid_reflink',
+  'pl_trandur',
+  'pl_trandurerr1',
+  'pl_trandurerr2',
+  'pl_trandur_reflink',
+  'pl_trandep',
+  'pl_trandeperr1',
+  'pl_trandeperr2',
+  'pl_trandep_reflink',
+  'pl_ratror',
+  'pl_ratrorerr1',
+  'pl_ratrorerr2',
+  'pl_ratror_reflink',
+  'pl_imppar',
+  'pl_impparerr1',
+  'pl_impparerr2',
+  'pl_imppar_reflink',
+  'pl_orblper',
+  'pl_orblpererr1',
+  'pl_orblpererr2',
+  'pl_orblper_reflink',
+  'tran_flag',
   'pl_orbsmax',
   'pl_orbsmax_reflink',
   'pl_orbeccen',
@@ -141,6 +169,12 @@ function readRetrieved() {
   return readFileSync(f, 'utf8').trim();
 }
 
+/** Une incertitude : 3 chiffres significatifs (jamais arrondie à zéro, une incertitude de 3e-7 n'est pas nulle). */
+const sig = (s) => {
+  if (s === '' || s === undefined) return null;
+  const v = Number(s);
+  return Number.isFinite(v) && v !== 0 ? Number(v.toPrecision(3)) : null;
+};
 const num = (s, d) => {
   if (s === '' || s === undefined) return null;
   const v = Number(s);
@@ -149,6 +183,105 @@ const num = (s, d) => {
 /** 1 quand l'archive a CALCULÉ la valeur, 0 quand elle vient d'une publication, null sans valeur. */
 const calc = (value, reflink) =>
   value === null ? null : /Calculated Value/i.test(reflink ?? '') ? 1 : 0;
+
+/**
+ * Références : `<a refstr=X href=URL target=ref>Étiquette</a>` (ou « Calculated Value » sans lien). Une référence est
+ * rangée UNE fois par paquet (`refs`, [étiquette, url]) et les valeurs la citent par indice ; deux paramètres qui citent
+ * le même indice viennent de la MÊME publication (c'est ce que la phase de transit exige de la période et de T0).
+ */
+const refKey = (reflink) => {
+  const m = /<a [^>]*href=([^ >]+)[^>]*>([^<]*)<\/a>/i.exec(reflink ?? '');
+  return m ? [decodeEntities(m[2]).trim(), m[1]] : null;
+};
+/** Les étiquettes de l'archive portent des entités HTML (`&iacute;`, `&amp;`, `&Scaron;`) : rendues en caractères. */
+const ACCENTS = {
+  acute: '́',
+  grave: '̀',
+  uml: '̈',
+  circ: '̂',
+  tilde: '̃',
+  cedil: '̧',
+  ring: '̊',
+  caron: '̌',
+};
+function decodeEntities(text) {
+  return text
+    .replace(
+      /&([A-Za-z])(acute|grave|uml|circ|tilde|cedil|ring|caron);/g,
+      (_, c, a) => (c + ACCENTS[a]).normalize('NFC')
+    )
+    .replace(/&([A-Za-z])aron;/g, (_, c) =>
+      (c + ACCENTS.caron).normalize('NFC')
+    )
+    .replace(/&oslash;/g, 'ø')
+    .replace(/&Oslash;/g, 'Ø')
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, n) =>
+      String.fromCodePoint(parseInt(n, 16))
+    )
+    .replace(/&plusmn;/g, '±')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+}
+/**
+ * Une grandeur de transit : [valeur, incertitude haute, incertitude basse, indice de référence, calculée par l'archive].
+ * Incertitudes absentes = null (jamais 0). Pas de valeur = pas de grandeur (null).
+ */
+const quantity = (v, name, d, refs) => {
+  const value = num(v(name), d);
+  if (value === null) return null;
+  const ref = refKey(v(`${name}_reflink`));
+  let idx = null;
+  if (ref) {
+    idx = refs.findIndex((r) => r[0] === ref[0] && r[1] === ref[1]);
+    if (idx === -1) idx = refs.push(ref) - 1;
+  }
+  return [
+    value,
+    sig(v(`${name}err1`)),
+    sig(v(`${name}err2`)),
+    idx,
+    calc(value, v(`${name}_reflink`)),
+  ];
+};
+
+/** Table GLOBALE des références (indices globaux) ; chaque paquet la restreint à ce qu'il cite (voir `bucketRefs`). */
+const globalRefs = [];
+/**
+ * Le bloc de transit d'une planète, ou null sans AUCUNE grandeur de transit. Clés : `t0` milieu de transit (JD, dans le
+ * référentiel `fr` tel que l'archive le DIT, jamais corrigé ici), `pe` incertitudes [haute, basse] de la période et `pr`
+ * sa référence, `du` durée (heures, premier au dernier contact), `de` profondeur (%), `rr` rapport des rayons,
+ * `b` paramètre d'impact, `w` argument du périastre (deg), `tr` 1 si l'archive classe la planète « détectée en transit ».
+ */
+function transitBlock(v, period, periodCalc) {
+  const t0 = quantity(v, 'pl_tranmid', 7, globalRefs);
+  const du = quantity(v, 'pl_trandur', 4, globalRefs);
+  const de = quantity(v, 'pl_trandep', 5, globalRefs);
+  const rr = quantity(v, 'pl_ratror', 5, globalRefs);
+  const b = quantity(v, 'pl_imppar', 4, globalRefs);
+  const w = quantity(v, 'pl_orblper', 3, globalRefs);
+  if (!t0 && !du && !de && !rr && !b && !w && v('tran_flag') !== '1')
+    return null;
+  const pr = refKey(v('pl_orbper_reflink'));
+  let prIdx = null;
+  if (pr && period !== null) {
+    prIdx = globalRefs.findIndex((r) => r[0] === pr[0] && r[1] === pr[1]);
+    if (prIdx === -1) prIdx = globalRefs.push(pr) - 1;
+  }
+  return {
+    t0,
+    fr: t0 ? v('pl_tranmid_systemref') || null : null,
+    pe: [sig(v('pl_orbpererr1')), sig(v('pl_orbpererr2'))],
+    pr: prIdx,
+    pc: periodCalc,
+    du,
+    de,
+    rr,
+    b,
+    w,
+    tr: v('tran_flag') === '1' ? 1 : 0,
+  };
+}
 
 const { text, retrieved } = await load();
 const rows = parseCsv(text);
@@ -220,6 +353,7 @@ for (const r of body) {
     v('discoverymethod') || null,
     v('pl_controv_flag') === '1' ? 1 : 0,
     v('cb_flag') === '1' ? 1 : 0,
+    transitBlock(v, period, calc(period, v('pl_orbper_reflink'))),
   ]);
 }
 if (hosts.size < MIN_SYSTEMS)
@@ -286,23 +420,47 @@ const planetFields = [
   'method',
   'controversial',
   'circumbinary',
+  'transit',
 ];
 const buckets = Array.from({ length: BUCKETS }, () => []);
 for (const h of hosts.values())
   buckets[bucketOf(h.row[0])].push([...h.row, h.planets]);
-const files = buckets.map((systems, i) => ({
-  name: `${String(i).padStart(2, '0')}.json`,
-  json:
-    JSON.stringify({
-      source,
-      bucket: i,
-      buckets: BUCKETS,
-      fields: [...fields, 'planets'],
-      planetFields,
-      count: systems.length,
-      systems,
-    }) + '\n',
-}));
+/** Restreint les références au paquet : réécrit les indices globaux en indices locaux, rend la table locale. */
+function bucketRefs(systems) {
+  const local = [];
+  const map = new Map();
+  const remap = (i) => {
+    if (i === null || i === undefined) return null;
+    if (!map.has(i)) map.set(i, local.push(globalRefs[i]) - 1);
+    return map.get(i);
+  };
+  for (const sys of systems)
+    for (const p of sys[sys.length - 1]) {
+      const t = p[p.length - 1];
+      if (!t) continue;
+      t.pr = remap(t.pr);
+      for (const k of ['t0', 'du', 'de', 'rr', 'b', 'w'])
+        if (t[k]) t[k][3] = remap(t[k][3]);
+    }
+  return local;
+}
+const files = buckets.map((systems, i) => {
+  const refs = bucketRefs(systems);
+  return {
+    name: `${String(i).padStart(2, '0')}.json`,
+    json:
+      JSON.stringify({
+        source,
+        bucket: i,
+        buckets: BUCKETS,
+        fields: [...fields, 'planets'],
+        planetFields,
+        refs,
+        count: systems.length,
+        systems,
+      }) + '\n',
+  };
+});
 
 if (process.argv.includes('--check')) {
   const stale = files.filter(
