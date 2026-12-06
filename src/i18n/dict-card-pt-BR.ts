@@ -310,6 +310,13 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Cidades cujos edifícios são desenhados em 3D quando você se aproxima. Escolha uma para mergulhar nela.',
   'bi.cities.go': 'Mergulhar em {city}',
   'bi.cities.diving': 'Mergulhando em {city}',
+  'bi.notable.label': 'Lugares notáveis',
+  'bi.notable.hint':
+    'Luas de Júpiter e de Saturno: lugares nomeados pela UAI que valem a viagem. Escolha um para mergulhar; a nota diz por quê e de onde vem.',
+  'bi.notable.go': 'Mergulhar em {place}',
+  'bi.notable.diving': 'Mergulhando em {place}',
+  'bi.notable.sources': 'Fontes',
+  'bi.notable.iau': 'Ficha da UAI',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marselha',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

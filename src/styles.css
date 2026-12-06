@@ -4067,6 +4067,55 @@ body.is-capturing #loader {
   background: rgba(255, 255, 255, 0.14);
 }
 
+/* Lieux remarquables d'une lune : même gabarit que les villes en 3D (boutons d'action), plus la
+   phrase sourcée du lieu choisi. Les liens se coupent n'importe où : une URL ne doit pas déborder. */
+.bi-notable {
+  margin: var(--sp-2) 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ink-dim);
+}
+.bi-notable[hidden] {
+  display: none;
+}
+.bi-notable summary {
+  cursor: pointer;
+  color: var(--ink);
+}
+.bi-notable-hint {
+  margin: var(--sp-1) 0;
+  color: var(--ink-faint);
+}
+.bi-notable-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bi-notable-place {
+  min-height: 2.5rem;
+  padding: 0 var(--sp-3);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.bi-notable-place:hover,
+.bi-notable-place:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+.bi-notable-detail p {
+  margin: var(--sp-1) 0;
+  overflow-wrap: anywhere;
+}
+.bi-notable-title {
+  color: var(--ink);
+}
+
 /* ─── Fiche d'un système d'exoplanètes (surface contextuelle, chargée à la demande) ─── */
 .surface--exoplanet {
   overflow: hidden;

@@ -32,6 +32,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/discoveryBlock.ts': 'cardBlocks',
   'ui/instrumentsBlock.ts': 'cardBlocks',
   'ui/missionsBlock.ts': 'cardBlocks',
+  'ui/notablePlacesBlock.ts': 'cardBlocks',
   'ui/observationBlock.ts': 'cardBlocks',
   'ui/surfaceEditionsBlock.ts': 'cardBlocks',
   // Le laboratoire scientifique (GAL-SCIENCE-LAB-001) : le bloc de la fiche part avec les blocs, la coque, ses

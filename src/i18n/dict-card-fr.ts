@@ -313,6 +313,13 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Villes dont les bâtiments sont dessinés en 3D quand on s’approche. Choisissez-en une pour y plonger.',
   'bi.cities.go': 'Plonger sur {city}',
   'bi.cities.diving': 'Plongée sur {city}',
+  'bi.notable.label': 'Lieux remarquables',
+  'bi.notable.hint':
+    'Lunes de Jupiter et de Saturne : des lieux nommés par l’UAI qui valent le détour. Choisissez-en un pour y plonger ; la note dit pourquoi, et d’où elle vient.',
+  'bi.notable.go': 'Plonger sur {place}',
+  'bi.notable.diving': 'Plongée sur {place}',
+  'bi.notable.sources': 'Références',
+  'bi.notable.iau': 'Fiche UAI',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

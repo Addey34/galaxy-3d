@@ -312,6 +312,13 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Ciudades cuyos edificios se dibujan en 3D al acercarse. Elija una para sumergirse en ella.',
   'bi.cities.go': 'Sumergirse en {city}',
   'bi.cities.diving': 'Descendiendo a {city}',
+  'bi.notable.label': 'Lugares notables',
+  'bi.notable.hint':
+    'Lunas de Júpiter y de Saturno: lugares nombrados por la UAI que merecen el viaje. Elija uno para descender; la nota dice por qué y de dónde viene.',
+  'bi.notable.go': 'Descender a {place}',
+  'bi.notable.diving': 'Descendiendo a {place}',
+  'bi.notable.sources': 'Fuentes',
+  'bi.notable.iau': 'Ficha de la UAI',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marsella',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

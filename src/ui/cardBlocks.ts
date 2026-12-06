@@ -23,6 +23,7 @@ import { setupDiscoveryBlock } from './discoveryBlock';
 import { setupInstrumentsBlock } from './instrumentsBlock';
 import { setupLabBlock } from './labBlock';
 import { setupMissionsBlock } from './missionsBlock';
+import { setupNotablePlacesBlock } from './notablePlacesBlock';
 import type { ObservationActions } from './observationAccess';
 import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
@@ -38,6 +39,7 @@ export function setupCardBlocks(
   setupDiscoveryBlock(api, bodyInfo);
   setupAtmosphereBlock(api, bodyInfo);
   setupCitiesBlock(api, bodyInfo);
+  setupNotablePlacesBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);
