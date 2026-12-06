@@ -97,11 +97,15 @@ const MAX_CACHE_ENTRIES = 64;
  * logiciel le laisse inactif (`e2e/textureDecode.spec.ts`).
  */
 export async function decodeTextureOffThread(
-  path: string
+  path: string,
+  signal?: AbortSignal
 ): Promise<THREE.Texture> {
-  const response = await fetch(path);
+  const response = await fetch(path, signal ? { signal } : undefined);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const bitmap = await createImageBitmap(await response.blob(), {
+  const blob = await response.blob();
+  // Annulé pendant la lecture du corps : on ne décode pas (GAL-TEXTURE-CANCELLATION-001).
+  if (signal?.aborted) throw abortError();
+  const bitmap = await createImageBitmap(blob, {
     imageOrientation: 'flipY',
     premultiplyAlpha: 'none',
     colorSpaceConversion: 'default',
@@ -111,6 +115,48 @@ export async function decodeTextureOffThread(
   // Une ImageBitmap tient sa mémoire hors du tas JavaScript : elle se ferme avec la texture.
   texture.addEventListener('dispose', () => bitmap.close());
   return texture;
+}
+
+/** Erreur d'une lecture annulée : jamais comptée comme un échec réseau. */
+export function abortError(): Error {
+  const error = new Error('Texture request aborted');
+  error.name = 'AbortError';
+  return error;
+}
+
+export function isAbortError(error: unknown): boolean {
+  return error instanceof Error && error.name === 'AbortError';
+}
+
+/**
+ * Lecture ANNULABLE d'une texture pour le chemin sans décodage hors fil (rendu logiciel, Safari < 17) :
+ * `fetch` (annulable) puis `TextureLoader` sur une URL d'objet. Même décodeur que l'ancien chemin, donc mêmes
+ * octets (flipY, espace de couleur, mipmaps posés par l'appelant).
+ */
+async function loadViaBlobUrl(
+  loader: THREE.TextureLoader,
+  path: string,
+  signal: AbortSignal
+): Promise<THREE.Texture> {
+  const response = await fetch(path, { signal });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const blob = await response.blob();
+  if (signal.aborted) throw abortError();
+  const url = URL.createObjectURL(blob);
+  try {
+    return await loader.loadAsync(url);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** Un chargement partagé : son annulation n'a lieu que lorsque TOUS ses demandeurs ont renoncé. */
+interface SharedLoad {
+  controller: AbortController | null;
+  /** Demandeurs sans signal : ils ne renoncent jamais, le chargement va donc à son terme. */
+  permanent: number;
+  /** Demandeurs avec signal encore intéressés. */
+  signalled: number;
 }
 
 export class TextureSystem {
@@ -164,14 +210,40 @@ export class TextureSystem {
   private _load(
     path: string,
     onLoad: (texture: THREE.Texture) => void,
-    onError: (error: unknown) => void
+    onError: (error: unknown) => void,
+    signal?: AbortSignal
   ): void {
+    if (signal) {
+      // Transport annulable : le chargeur de textures de three n'expose aucun `AbortController`.
+      if (this._decodesOffThread()) {
+        decodeTextureOffThread(path, signal).then(onLoad, onError);
+      } else {
+        loadViaBlobUrl(this.textureLoader, path, signal).then(onLoad, onError);
+      }
+      return;
+    }
     if (!this._decodesOffThread()) {
       this.textureLoader.load(path, onLoad, undefined, onError);
       return;
     }
     decodeTextureOffThread(path).then(onLoad, onError);
   }
+
+  /**
+   * Transport annulable disponible ? `AbortController` + `fetch` + `URL.createObjectURL`. Éteint par
+   * `?texture-cancel-off` (A/B sur le MÊME build) ; sans lui, l'ancien comportement (requête non annulable).
+   */
+  private readonly cancellable = ((): boolean => {
+    if (
+      typeof AbortController === 'undefined' ||
+      typeof fetch !== 'function' ||
+      typeof URL === 'undefined' ||
+      typeof URL.createObjectURL !== 'function'
+    )
+      return false;
+    return !hasDebugFlag('texture-cancel-off');
+  })();
+  private readonly sharedLoads = new Map<string, SharedLoad>();
   private readonly config: TextureSystemConfig;
   private readonly cache = new Map<string, THREE.Texture>();
 
@@ -258,12 +330,19 @@ export class TextureSystem {
     /** L'espace de couleur à téléverser : `NoColorSpace` pour une carte de données. */
     colorSpace: THREE.ColorSpace = THREE.SRGBColorSpace,
     /** Un seul canal (R8) : cf. `core/textureColorSpace.ts`. */
-    singleChannel = false
+    singleChannel = false,
+    /**
+     * Renoncer à ce chargement (GAL-TEXTURE-CANCELLATION-001). La requête n'est réellement annulée que si
+     * TOUS ses demandeurs ont renoncé (déduplication) et qu'aucun n'est sans signal ; ce demandeur-ci
+     * reçoit alors une `AbortError`, jamais une texture.
+     */
+    signal?: AbortSignal
   ): Promise<THREE.Texture> {
     assertSafeTexturePath(relativePath, 'TextureSystem asset path');
     assertSafeTextureQuality(String(quality), 'TextureSystem quality');
     const fullPath = `${this.config.basePath}${relativePath}_${quality}.jpg`;
 
+    if (signal?.aborted) throw abortError();
     const cached = this.cache.get(fullPath);
     if (cached) {
       Logger.debug(`[TextureSystem] Cache hit: ${fullPath}`);
@@ -276,10 +355,17 @@ export class TextureSystem {
     // Si un chargement est déjà en cours pour ce chemin, on retourne la même promesse
     // plutôt que de démarrer un second fetch parallèle vers le même fichier.
     const existing = this.loadingPromises.get(fullPath);
-    if (existing) return existing;
+    if (existing) return this._joinShared(fullPath, existing, signal);
 
     Logger.debug(`[TextureSystem] Loading: ${fullPath}`);
 
+    const shared: SharedLoad = {
+      controller:
+        signal !== undefined && this.cancellable ? new AbortController() : null,
+      permanent: signal === undefined ? 1 : 0,
+      signalled: 0,
+    };
+    this.sharedLoads.set(fullPath, shared);
     const promise = new Promise<THREE.Texture>((resolve, reject) => {
       this._load(
         fullPath,
@@ -305,6 +391,13 @@ export class TextureSystem {
           } catch {
             // Contexte WebGL indisponible/perdu : on laisse le rendu faire l'upload.
           }
+          // Annulé pendant le décodage : la texture n'entre pas au cache, elle est libérée.
+          if (this.sharedLoads.get(fullPath) !== shared) {
+            texture.dispose();
+            reject(abortError());
+            return;
+          }
+          this.sharedLoads.delete(fullPath);
           this.cache.set(fullPath, texture);
           this._evictLeastRecentlyUsed();
           this.loadingPromises.delete(fullPath);
@@ -312,17 +405,79 @@ export class TextureSystem {
           resolve(texture);
         },
         (err) => {
+          if (isAbortError(err)) {
+            reject(err);
+            return;
+          }
           Logger.warn(`[TextureSystem] Failed: ${fullPath}`, err);
-          this.loadingPromises.delete(fullPath);
+          if (this.sharedLoads.get(fullPath) === shared)
+            this.sharedLoads.delete(fullPath);
+          if (this.loadingPromises.get(fullPath) === promise)
+            this.loadingPromises.delete(fullPath);
           this._notifyPending();
           reject(err);
-        }
+        },
+        shared.controller?.signal
       );
     });
 
     this.loadingPromises.set(fullPath, promise);
     this._notifyPending();
-    return promise;
+    return signal ? this._joinShared(fullPath, promise, signal) : promise;
+  }
+
+  /**
+   * Un demandeur de plus sur un chargement partagé. Sans signal : permanent (le chargement ira à son terme).
+   * Avec signal : il peut renoncer ; quand le dernier demandeur a renoncé et qu'aucun n'est permanent, la
+   * requête est RÉELLEMENT annulée et son entrée retirée (un demandeur suivant relance une requête neuve).
+   */
+  private _joinShared(
+    fullPath: string,
+    promise: Promise<THREE.Texture>,
+    signal: AbortSignal | undefined
+  ): Promise<THREE.Texture> {
+    const shared = this.sharedLoads.get(fullPath);
+    if (!shared) return promise;
+    if (!signal) {
+      shared.permanent += 1;
+      return promise;
+    }
+    if (signal.aborted) return Promise.reject(abortError());
+    shared.signalled += 1;
+    return new Promise<THREE.Texture>((resolve, reject) => {
+      let settled = false;
+      const onAbort = (): void => {
+        if (settled) return;
+        settled = true;
+        shared.signalled -= 1;
+        reject(abortError());
+        if (
+          shared.signalled <= 0 &&
+          shared.permanent <= 0 &&
+          this.sharedLoads.get(fullPath) === shared
+        ) {
+          this.sharedLoads.delete(fullPath);
+          this.loadingPromises.delete(fullPath);
+          shared.controller?.abort();
+          this._notifyPending();
+        }
+      };
+      signal.addEventListener('abort', onAbort, { once: true });
+      promise.then(
+        (texture) => {
+          if (settled) return;
+          settled = true;
+          signal.removeEventListener('abort', onAbort);
+          resolve(texture);
+        },
+        (error) => {
+          if (settled) return;
+          settled = true;
+          signal.removeEventListener('abort', onAbort);
+          reject(error);
+        }
+      );
+    });
   }
 
   /**
@@ -423,7 +578,8 @@ export class TextureSystem {
   async getLODTexture(
     bodyName: string,
     textureKey: string,
-    distance: number
+    distance: number,
+    signal?: AbortSignal
   ): Promise<THREE.Texture> {
     const bodyConfig = this._resolveBodyConfig(bodyName);
     if (!bodyConfig) throw new Error(`Unknown body: ${bodyName}`);
@@ -449,7 +605,8 @@ export class TextureSystem {
       textureBasePath,
       chosenQuality,
       isDataTexture(textureKey) ? THREE.NoColorSpace : THREE.SRGBColorSpace,
-      isSingleChannel(textureKey)
+      isSingleChannel(textureKey),
+      signal
     );
   }
 
@@ -495,6 +652,8 @@ export class TextureSystem {
     this.cache.forEach((texture) => texture.dispose());
     this.cache.clear();
     this.loadingPromises.clear();
+    for (const shared of this.sharedLoads.values()) shared.controller?.abort();
+    this.sharedLoads.clear();
     // Réinitialise le singleton pour autoriser une nouvelle instance après dispose
     TextureSystem.#instance = undefined;
     Logger.success('[TextureSystem] Cleanup complete');
