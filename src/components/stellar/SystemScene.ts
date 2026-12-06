@@ -23,11 +23,14 @@ import {
   starRadiusAu,
   type SystemModel,
 } from '@/core/exoplanetSystems';
+import type { HabitableZone } from '@/core/habitableZone';
 import { spectralColour } from './spectralColour';
 
 /** Taille écran du point d'une étoile (pixels) : symbolique, il ne dit pas sa taille. */
 const STAR_POINT_PX = 12;
 const RING_SEGMENTS = 192;
+/** Vert d'eau : la zone habitable calculée (jamais une couleur de planète). */
+const HABITABLE_COLOUR = 0x3ddc97;
 
 /** Couleurs des orbites, dans l'ordre des planètes d'une étoile : distinctes, lisibles sur fond noir. */
 const ORBIT_COLOURS = [
@@ -86,6 +89,7 @@ export class SystemScene {
   private readonly pixelRatioUniforms: THREE.IUniform<number>[] = [];
   private readonly comparison = new THREE.Group();
   private comparisonRings: ComparisonRing[] = [];
+  private readonly habitable = new THREE.Group();
   private selectedPlanet = -1;
   private framing = { width: 0, height: 0, dx: 0, dy: 0 };
 
@@ -97,6 +101,8 @@ export class SystemScene {
     );
     this.scene.add(this.comparison);
     this.comparison.visible = false;
+    this.scene.add(this.habitable);
+    this.habitable.visible = false;
 
     model.components.forEach((component, i) => {
       const colour = new THREE.Color(...spectralColour(component.spectral));
@@ -259,6 +265,53 @@ export class SystemScene {
       loop.computeLineDistances();
       this.comparison.add(loop);
     }
+  }
+
+  /**
+   * Les zones habitables CALCULÉES (une par composante, null si non calculable) : deux anneaux pleins
+   * translucides, l'optimiste (large, pâle) sous la conservatrice (étroite). Aucune planète n'y est placée.
+   */
+  setHabitableZones(zones: readonly (HabitableZone | null)[]): void {
+    for (const child of [...this.habitable.children]) {
+      (child as THREE.Mesh).geometry.dispose();
+      this.habitable.remove(child);
+    }
+    zones.forEach((zone, i) => {
+      const centre = this.centres[i];
+      if (!zone || !centre) return;
+      const band = (inner: number, outer: number, opacity: number): void => {
+        const material = this.track(
+          new THREE.MeshBasicMaterial({
+            color: HABITABLE_COLOUR,
+            transparent: true,
+            opacity,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          })
+        );
+        const mesh = new THREE.Mesh(
+          new THREE.RingGeometry(inner, outer, RING_SEGMENTS),
+          material
+        );
+        mesh.position.copy(centre);
+        mesh.renderOrder = -1;
+        this.habitable.add(mesh);
+      };
+      band(zone.optimistic.innerAu, zone.optimistic.outerAu, 0.1);
+      band(zone.conservative.innerAu, zone.conservative.outerAu, 0.22);
+    });
+  }
+
+  setHabitableVisible(visible: boolean): void {
+    this.habitable.visible = visible;
+  }
+
+  get habitableVisible(): boolean {
+    return this.habitable.visible;
+  }
+
+  get habitableCount(): number {
+    return this.habitable.children.length;
   }
 
   /** Montre ou cache la comparaison, centrée sur la composante `component`. */

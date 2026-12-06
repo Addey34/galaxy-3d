@@ -26,6 +26,9 @@ export const cardEn = {
   'deep.card.dec': 'Declination (J2000)',
   'deep.card.vmag': 'Visual magnitude',
   'deep.card.size': 'Apparent size',
+  'deep.card.sizeCompare': 'Compared with the Moon',
+  'deep.card.sizeMoons':
+    'About {v} times the mean apparent diameter of the Moon (31.1 arcminutes)',
   'deep.card.unknown': 'not published',
   'deep.card.source':
     'OpenNGC, read on {date}, licence {license}. Only the direction of the object is placed on the sky: the catalogue gives no usable distance, so none is drawn or shown.',
@@ -618,6 +621,24 @@ export const cardEn = {
   'sx.compare.note':
     'Grey dashed circles: the orbits of the Solar System planets at the same scale (semi-major axes, NSSDCA), centred on {name}.',
   'sx.compare.ring': '{name} (Solar System)',
+  'sx.hz': 'Habitable zone (computed)',
+  'sx.hz.note':
+    'Green bands: the habitable zone computed here (Kopparapu et al. 2014, climate model for an Earth-like planet), centred on {name}. Pale: optimistic limits (early Mars to recent Venus); strong: conservative limits. It is a model range, not a measurement and not a verdict of habitability. The luminosity itself is derived from the star radius and temperature.',
+  'sx.hz.zone': 'Habitable zone (computed)',
+  'sx.hz.zoneValue': '{a} to {b} AU conservative; {c} to {d} AU optimistic',
+  'sx.hz.unavailable':
+    'Not computed: the archive does not publish the radius and temperature of this star, or the temperature is outside 2600 to 7200 K (validity of the model).',
+  'sx.hz.insolation': 'Starlight received (computed)',
+  'sx.hz.insolationValue':
+    '{v} times Earth, at the semi-major axis; mean over an orbit {m} times',
+  'sx.hz.place': 'Against the habitable zone',
+  'sx.hz.place.tooHot': 'closer than the optimistic inner limit',
+  'sx.hz.place.optimisticInner':
+    'in the optimistic zone, inside the conservative one',
+  'sx.hz.place.conservative': 'in the conservative zone',
+  'sx.hz.place.optimisticOuter':
+    'in the optimistic zone, beyond the conservative one',
+  'sx.hz.place.tooCold': 'farther than the optimistic outer limit',
   'sx.read.title': 'How to read this view',
   'sx.read.measured':
     'Measured: star positions, distances and motion (Gaia DR3 or HYG), and the projected separation between two stars of the system.',
