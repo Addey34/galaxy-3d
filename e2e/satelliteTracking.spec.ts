@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { blockExternalNetwork } from './netBlock';
-import { clickWhenCalm } from './mainThread';
+import { clickWhenCalm, clickWhenInteractive } from './mainThread';
 import { openSettingsTab } from './settingsTab';
 
 /**
@@ -17,8 +17,16 @@ const FIXTURE_TEXT = readFileSync(
 );
 const INSIDE = '2026-11-02T19:00:00Z';
 const ISS = 25544;
+/**
+ * Fenêtre réduite (GAL-ICE-GIANTS-001, durcissement) : en rendu logiciel le coût d'une image est un nombre de PIXELS. Mesuré par
+ * `scripts/measure-satellite-close-click.mjs` (SwiftShader, frein CPU x8, suivi de l'ISS) : images de 420 à 770 ms en 1280 x 720,
+ * de 29 à 47 ms (médiane) en 800 x 450 ; 640 x 360 est trop étroit : la mise en page change et `#time-readout` n'y devient jamais stable. Le run `47591798628` (EPYC 7763) avait vu le clic de fermeture de la fiche expirer deux fois à 15 s.
+ * Ces scénarios jugent le suivi (marqueur, centrage, arrêt), pas la mise en page : la taille ne change aucune assertion.
+ */
+const TRACKING_VIEWPORT = { width: 800, height: 450 } as const;
 
 async function boot(page: Page): Promise<void> {
+  await page.setViewportSize(TRACKING_VIEWPORT);
   await blockExternalNetwork(page);
   await page.route('**/satellites/elements.json', (route) =>
     route.fulfill({
@@ -149,7 +157,11 @@ test('suivi : la trace de l’orbite est dessinée, la caméra garde l’ISS au 
   await setDate(page, '2026-11-05');
   await expect(canvas).toHaveAttribute('data-following', String(ISS));
   await expect.poll(centered, { timeout: 20_000 }).toBeLessThan(40);
-  await page.locator('#satellite-card .surface-close').click(); // ferme la fiche : le suivi continue
+  // ferme la fiche : le suivi continue
+  await clickWhenInteractive(
+    page,
+    page.locator('#satellite-card .surface-close')
+  );
   await expect(card).toBeHidden();
   await expect(canvas).toHaveAttribute('data-following', String(ISS));
   await expect(page.locator('#satellite-follow-stop')).toBeVisible();
@@ -186,7 +198,10 @@ test('suivi : sortir de la validité des éléments arrête le suivi sans garder
   // Le suivi d'UN objet dont les éléments s'arrêtent avant ceux des autres : à minuit du 9 novembre, les éléments
   // de SPACEMOBILE-003 (époque du 1er) ne valent plus, ceux de l'ISS et de presque tous les autres valent encore.
   // La couche reste dessinée, mais ce suivi-là s'arrête et le dit : aucune position périmée n'est gardée.
-  await page.locator('#satellite-card .surface-close').click();
+  await clickWhenInteractive(
+    page,
+    page.locator('#satellite-card .surface-close')
+  );
   await page.locator('#settings-trigger').dispatchEvent('click');
   await openSettingsTab(page, 'scene');
   await page.locator('#satellite-search').fill('SPACEMOBILE-003');
