@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { SystemModel, SystemPlanetRow } from '@/core/exoplanetSystems';
 import type { NeighbourRow } from '@/core/neighbours';
+import { habitableZone } from '@/core/habitableZone';
 import { SystemScene } from './SystemScene';
 
 /** Un système écrit à la main : une étoile au rayon publié, une bande, un cercle, un cercle en tirets, une sans orbite. */
@@ -186,5 +187,26 @@ describe('SystemScene, circumbinaire (GAL-UNIVERSE-007)', () => {
       if ((o as THREE.Points).isPoints) points += 1;
     });
     expect(points).toBe(1);
+  });
+});
+
+describe('SystemScene, zone habitable calculée (GAL-PARALLEL-ACCELERATION-001)', () => {
+  it('dessine deux anneaux par zone, cachés par défaut, et les libère', () => {
+    const scene = new SystemScene(model());
+    scene.setHabitableZones([habitableZone(1, 5772), null]);
+    expect(scene.habitableCount).toBe(2);
+    expect(scene.habitableVisible).toBe(false);
+    scene.setHabitableVisible(true);
+    expect(scene.habitableVisible).toBe(true);
+    scene.setHabitableZones([null]);
+    expect(scene.habitableCount).toBe(0);
+    scene.setHabitableZones([habitableZone(1, 5772)]);
+    let freed = 0;
+    scene.scene.traverse((o) => {
+      const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+      g?.addEventListener('dispose', () => (freed += 1));
+    });
+    scene.dispose();
+    expect(freed).toBeGreaterThan(0);
   });
 });

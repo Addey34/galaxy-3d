@@ -18,6 +18,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'deep.card.dec': 'Declinação (J2000)',
   'deep.card.vmag': 'Magnitude visual',
   'deep.card.size': 'Tamanho aparente',
+  'deep.card.sizeCompare': 'Comparado com a Lua',
+  'deep.card.sizeMoons':
+    'Cerca de {v} vezes o diâmetro aparente médio da Lua (31,1 minutos de arco)',
   'deep.card.unknown': 'não publicado',
   'deep.card.source':
     'OpenNGC, lido em {date}, licença {license}. Só a direção do objeto é colocada no céu: o catálogo não dá nenhuma distância utilizável, então nenhuma é desenhada nem exibida.',
@@ -601,6 +604,22 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'sx.compare.note':
     'Círculos cinza tracejados: as órbitas dos planetas do Sistema Solar na mesma escala (semieixos maiores, NSSDCA), centradas em {name}.',
   'sx.compare.ring': '{name} (Sistema Solar)',
+  'sx.hz': 'Zona habitável (calculada)',
+  'sx.hz.note':
+    'Faixas verdes: a zona habitável calculada aqui (Kopparapu et al. 2014, modelo climático de um planeta semelhante à Terra), centrada em {name}. Pálida: limites otimistas (Marte primitivo a Vênus recente); marcada: limites conservadores. É uma faixa de modelo, não uma medição nem um veredito de habitabilidade. A luminosidade é derivada do raio e da temperatura da estrela.',
+  'sx.hz.zone': 'Zona habitável (calculada)',
+  'sx.hz.zoneValue': '{a} a {b} UA conservadora; {c} a {d} UA otimista',
+  'sx.hz.unavailable':
+    'Não calculada: o arquivo não publica o raio e a temperatura desta estrela, ou a temperatura está fora de 2600 a 7200 K (validade do modelo).',
+  'sx.hz.insolation': 'Luz recebida (calculada)',
+  'sx.hz.insolationValue':
+    '{v} vezes a da Terra, no semieixo maior; média em uma órbita {m} vezes',
+  'sx.hz.place': 'Em relação à zona habitável',
+  'sx.hz.place.tooHot': 'mais perto que o limite interno otimista',
+  'sx.hz.place.optimisticInner': 'na zona otimista, dentro da conservadora',
+  'sx.hz.place.conservative': 'na zona conservadora',
+  'sx.hz.place.optimisticOuter': 'na zona otimista, além da conservadora',
+  'sx.hz.place.tooCold': 'mais longe que o limite externo otimista',
   'sx.read.title': 'Como ler esta vista',
   'sx.read.measured':
     'Medido: a posição, a distância e o movimento das estrelas (Gaia DR3 ou HYG), e a separação projetada entre duas estrelas do sistema.',

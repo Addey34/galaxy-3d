@@ -9,6 +9,7 @@
  * (`core/deepsky.ts`) : ni distance ni taille de scène, une valeur absente se dit « non publiée ».
  * Une surface contextuelle parmi les autres : le coordinateur n'en garde qu'une ouverte.
  */
+import { moonsAcross } from '@/core/deepSkyScale';
 import type { SkyCenteringHost } from '@/components/systems/SkyCenteringView';
 import { createCardCentering } from './cardCentering';
 import { Vector3, type PerspectiveCamera } from 'three';
@@ -182,6 +183,7 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
       size,
     ] = current;
     const unknown = t('deep.card.unknown');
+    const moons = moonsAcross(size);
     name.textContent = common ?? designation;
     subtitle.textContent = [typeLabel(type), constellation]
       .filter(Boolean)
@@ -196,7 +198,13 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
       ...fact(
         t('deep.card.size'),
         size === null ? unknown : t('deep.unit.arcmin', { v: number(size, 3) })
-      )
+      ),
+      ...(moons === null
+        ? []
+        : fact(
+            t('deep.card.sizeCompare'),
+            t('deep.card.sizeMoons', { v: number(moons, 2) })
+          ))
     );
     source.textContent = t('deep.card.source', {
       date: file.source.retrieved,

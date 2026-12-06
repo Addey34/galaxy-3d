@@ -38,6 +38,12 @@ import {
   type SystemsFile,
   type Valued,
 } from '@/core/exoplanetSystems';
+import {
+  habitableZone,
+  placement,
+  planetInsolation,
+  type HabitableZone,
+} from '@/core/habitableZone';
 import { distanceFacts, type NeighbourSystem } from '@/core/neighbours';
 import { starSlug } from '@/core/stellarPermalink';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -223,6 +229,13 @@ export async function openSystemExplorer(
   );
   const rings = comparisonRings();
   scene.setComparisonRings(rings);
+  // La zone habitable CALCULÉE de chaque composante (null : non calculable, circumbinaire compris).
+  const zones: (HabitableZone | null)[] = model.components.map((c) =>
+    c.circumbinary || !c.host
+      ? null
+      : habitableZone(c.host[9], c.host[7], c.host[8] === 1 || c.host[10] === 1)
+  );
+  scene.setHabitableZones(zones);
 
   // ---- le DOM, posé dans la vue du voisinage (dont le reste est masqué tant que l'exploration est ouverte)
   const root = el('section', 'system-explorer', 'system-explorer');
@@ -237,7 +250,10 @@ export async function openSystemExplorer(
   const compare = el('button', 'sv-button', 'system-compare');
   compare.type = 'button';
   compare.setAttribute('aria-pressed', 'false');
-  top.append(title, back, reset, compare);
+  const hz = el('button', 'sv-button', 'system-hz');
+  hz.type = 'button';
+  hz.setAttribute('aria-pressed', 'false');
+  top.append(title, back, reset, compare, hz);
   const field = el('p', 'sv-scale sv-field', 'system-field');
   const scaleNote = el('p', 'sv-scale', 'system-scale');
   head.append(top, scaleNote, field);
@@ -270,6 +286,8 @@ export async function openSystemExplorer(
   read.append(readSummary, readList);
   const compareNote = el('p', 'sv-note', 'system-compare-note');
   compareNote.hidden = true;
+  const hzNote = el('p', 'sv-note', 'system-hz-note');
+  hzNote.hidden = true;
   const sources = el('div', 'sx-sources', 'system-sources');
   side.append(
     status,
@@ -278,6 +296,7 @@ export async function openSystemExplorer(
     card,
     tableBox,
     compareNote,
+    hzNote,
     read,
     sources
   );
@@ -472,6 +491,22 @@ export async function openSystemExplorer(
           )),
       ...distanceItems(),
     ];
+    {
+      const zone = zones[index] ?? null;
+      items.push(
+        ...fact(
+          t('sx.hz.zone'),
+          zone
+            ? t('sx.hz.zoneValue', {
+                a: number(zone.conservative.innerAu, 3),
+                b: number(zone.conservative.outerAu, 3),
+                c: number(zone.optimistic.innerAu, 3),
+                d: number(zone.optimistic.outerAu, 3),
+              })
+            : t('sx.hz.unavailable')
+        )
+      );
+    }
     if (index > 0)
       items.push(
         ...fact(
@@ -646,6 +681,28 @@ export async function openSystemExplorer(
           : (row[15] ?? t('exo.card.unknown'))
       )
     );
+    const zone = zones[planet.component] ?? null;
+    if (zone && planet.shape.kind !== 'none') {
+      const axisAu = planet.shape.axis.value;
+      const ins = planetInsolation(
+        zone.luminositySun,
+        axisAu,
+        planet.shape.kind === 'band' ? planet.shape.eccentricity.value : null
+      );
+      facts.append(
+        ...fact(
+          t('sx.hz.insolation'),
+          t('sx.hz.insolationValue', {
+            v: number(ins.atAxis, 3),
+            m: number(ins.mean, 3),
+          })
+        ),
+        ...fact(
+          t('sx.hz.place'),
+          t(`sx.hz.place.${placement(zone, axisAu)}` as Parameters<typeof t>[0])
+        )
+      );
+    }
     const lines: string[] = [];
     if (planet.shape.kind === 'none') lines.push(t('sx.planet.noOrbit'));
     else lines.push(t('sx.planet.position'));
@@ -877,6 +934,8 @@ export async function openSystemExplorer(
     back.textContent = t(host.returnTo === 'sky' ? 'sx.backSky' : 'sx.back');
     reset.textContent = t('sx.reset');
     compare.textContent = t('sx.compare');
+    hz.textContent = t('sx.hz');
+    hz.hidden = model.planets.length === 0;
     scaleNote.textContent = t('sx.scale');
     help.textContent = t(host.returnTo === 'sky' ? 'sx.helpSky' : 'sx.help');
     surface.setAttribute('aria-label', t('sx.title', { name: model.name }));
@@ -898,6 +957,9 @@ export async function openSystemExplorer(
         return li;
       })
     );
+    hzNote.textContent = zones.some((z) => z !== null)
+      ? t('sx.hz.note', { name: model.components[0]!.name })
+      : t('sx.hz.unavailable');
     compareNote.textContent = t('sx.compare.note', {
       name: model.components[0]!.name,
     });
@@ -1070,6 +1132,24 @@ export async function openSystemExplorer(
   cleanups.push(() => root.removeEventListener('keydown', keydown));
   back.addEventListener('click', () => explorer.close());
   reset.addEventListener('click', home);
+  hz.addEventListener('click', () => {
+    const on = !scene.habitableVisible;
+    scene.setHabitableVisible(on);
+    hz.setAttribute('aria-pressed', String(on));
+    hzNote.hidden = !on;
+    if (on) {
+      const centre =
+        selected.kind === 'planet'
+          ? model.planets[selected.index]!.component
+          : selected.index;
+      const own = zones[centre] ?? zones.find((z) => z !== null) ?? null;
+      if (own)
+        frameOn(
+          scene.centres[centre]!.clone(),
+          Math.max(scene.extentAu(centre), own.optimistic.outerAu * 1.2)
+        );
+    }
+  });
   compare.addEventListener('click', () => {
     const on = !scene.comparisonVisible;
     scene.setComparison(
