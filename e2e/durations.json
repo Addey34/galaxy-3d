@@ -33,6 +33,7 @@
     "e2e/deepSkyLayer.spec.ts": 25,
     "e2e/deepUniverse.spec.ts": 180,
     "e2e/discovery.spec.ts": 233,
+    "e2e/dustRing.spec.ts": 60,
     "e2e/displayPresets.spec.ts": 109,
     "e2e/diveMarker.spec.ts": 213,
     "e2e/earth-visual.spec.ts": 79,
@@ -143,5 +144,9 @@
     "e2e/webxr.spec.ts": 35,
     "e2e/wind.spec.ts": 78
   },
-  "estimated": ["e2e/deepUniverse.spec.ts", "e2e/transitPhase.spec.ts"]
+  "estimated": [
+    "e2e/deepUniverse.spec.ts",
+    "e2e/dustRing.spec.ts",
+    "e2e/transitPhase.spec.ts"
+  ]
 }

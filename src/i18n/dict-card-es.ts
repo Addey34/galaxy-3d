@@ -1006,4 +1006,23 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Sin curva de luz: la duración, o a la vez la profundidad y el cociente de radios, no están publicadas.',
   'tr.lc.axisX': 'horas desde la mitad del tránsito',
   'tr.lc.axisY': 'flujo relativo',
+  // ── anneau de poussière (GAL-DUST-RINGS-001) ──
+  'bi.ring.label': 'Anillo principal: cómo se dibuja',
+  'bi.ring.hint':
+    'El anillo principal es una capa de granos de polvo. Galaxy lo dibuja como la luz que esos granos dispersan hacia ti, según un modelo publicado ajustado a imágenes de Voyager y Galileo (Brooks et al. 2004). El polvo envía casi toda su luz hacia delante, así que el anillo solo se ve cuando miras hacia el Sol a través de él, y siempre es muy tenue.',
+  'bi.ring.now':
+    'Ahora: ángulo de difusión {theta}° (0° es directo hacia el Sol), anillo visto a {open}° sobre su plano, brillo I/F de unos {iof} (1 es una superficie blanca al sol). {regime}.',
+  'bi.ring.nowOutside':
+    'Ahora: ángulo de difusión {theta}°. {regime}: el anillo no se dibuja.',
+  'bi.ring.regime.constrained':
+    'Dentro de los ángulos medidos por Voyager y Galileo (1,4 a 6,2°)',
+  'bi.ring.regime.model':
+    'Dentro de la tabla del modelo (0,3 a 30°) pero fuera de los ángulos medidos',
+  'bi.ring.regime.outside': 'Fuera de la tabla del modelo (0,3 a 30°)',
+  'bi.ring.missing':
+    'No se dibujan: el halo, los anillos gossamer y la extensión de Tebe (no se ha ajustado ninguna distribución de tamaños para ellos, y la del anillo principal no les sería aplicable), la estructura radial del anillo principal y su grosor. El modelo solo contiene el polvo, y su tabla se detiene a 30° de difusión.',
+  'bi.ring.assisted': 'Vista asistida (brillo ×{gain})',
+  'bi.ring.assistedNote':
+    'Una ayuda de instrumento, no lo que mostraría un ojo o una cámara con exposición normal: multiplica el brillo del anillo para que pueda verse. La dependencia del ángulo de visión sigue siendo la medida. Se desactiva cada vez que abres esta ficha.',
+  'bi.ring.sources': 'Fuentes',
 };

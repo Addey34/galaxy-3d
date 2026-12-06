@@ -94,6 +94,7 @@ import type {
 import * as NightLightsShader from '@/shaders/NightLightsShader';
 import { loadShapeGltf } from './shapeModelLoader';
 import Logger from '@/utils/Logger';
+import type { DustRing } from './dustRing';
 import type { AnimationSystem } from '@/components/systems/AnimationSystem';
 import { TEXTURE_QUALITY_PIXELS } from '@/components/systems/TextureSystem';
 import type { TextureSystem } from '@/components/systems/TextureSystem';
@@ -230,6 +231,8 @@ export default class CelestialObject {
   private _ringRun = 0;
   /** Texture d'anneau procédurale, détenue par cet objet (voir `_applyProceduralRing`). */
   private _proceduralRing?: THREE.DataTexture;
+  /** Anneau de poussière rendu par diffusion (`dustRing`) : détenu et libéré par cet objet. */
+  private _dustRing?: DustRing;
   private _proceduralRingPending?: Promise<void>;
   /** Textures d'anneau arrivées périmées : libérées par le dernier appel, sauf si c'est la sienne (cache partagé). */
   private readonly _ringStale = new Set<THREE.Texture>();
@@ -394,6 +397,11 @@ export default class CelestialObject {
   }
 
   /** Distance de visite caméra par mode (source : catalogue). */
+  /** L'anneau de poussière rendu par diffusion, s'il y en a un (`ui/ringBlock` en lit le relevé). */
+  get dustRing(): DustRing | undefined {
+    return this._dustRing;
+  }
+
   get cameraDistance(): CameraDistance | undefined {
     const configured = this.config.cameraDistance;
     if (!configured) return undefined;
@@ -1301,12 +1309,25 @@ export default class CelestialObject {
   }
 
   private async _buildProceduralRing(id: string): Promise<void> {
-    if (this._proceduralRing) return;
+    if (this._proceduralRing || this._dustRing) return;
     try {
-      const { createProceduralRingTexture } = await import('./proceduralRing');
-      if (this._disposed || this._proceduralRing) return;
+      const { createProceduralRingTexture, ringStructureOf } =
+        await import('./proceduralRing');
+      if (this._disposed || this._proceduralRing || this._dustRing) return;
       const ringMesh = this.layers.get('ring');
       if (!ringMesh) return;
+      const scattering = ringStructureOf(id).scattering;
+      if (scattering) {
+        // Poussière : la lumière diffusée (fonction de phase publiée), pas une carte d'opacité.
+        const { applyDustRing } = await import('./dustRing');
+        if (this._disposed || this._dustRing) return;
+        this._dustRing = applyDustRing(
+          ringMesh as THREE.Mesh,
+          scattering.table
+        );
+        ringMesh.visible = true;
+        return;
+      }
       const { alphaMap, reflectance } = createProceduralRingTexture(id);
       this._proceduralRing = alphaMap;
       const material = ringMesh.material as THREE.MeshStandardMaterial;
@@ -1461,6 +1482,11 @@ export default class CelestialObject {
       this._ringShadow.sunDirection.value
         .subVectors(sunWorldPosition, this._ringWorldPos)
         .normalize();
+      this._dustRing?.update(
+        _cameraPosition,
+        this._ringShadow.sunDirection.value,
+        this._ringWorldPos
+      );
     }
 
     // Position monde du Soleil : alimente uMoonSunPos, dont dépendent TROIS masques — le
@@ -2381,6 +2407,8 @@ export default class CelestialObject {
     this.animationSystem.removeUpdatable(this);
     this._proceduralRing?.dispose();
     this._proceduralRing = undefined;
+    this._dustRing?.dispose();
+    this._dustRing = undefined;
     this.layers.forEach((mesh) => {
       mesh.geometry?.dispose();
       const materials = Array.isArray(mesh.material)
