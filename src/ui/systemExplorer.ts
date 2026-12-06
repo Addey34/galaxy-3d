@@ -35,6 +35,7 @@ import {
   type Provenance,
   type SystemHostRow,
   type SystemModel,
+  type SystemPlanetRow,
   type SystemsFile,
   type Valued,
 } from '@/core/exoplanetSystems';
@@ -159,6 +160,8 @@ async function readHosts(
   fetchImpl: typeof fetch
 ): Promise<{
   details: Map<string, SystemHostRow>;
+  /** Les références du paquet qui porte chaque hôte (les valeurs de transit les citent par indice). */
+  refs: Map<string, SystemsFile['refs']>;
   source: SystemsFile['source'] | null;
 }> {
   const urls = [...new Set(hosts.map(bucketUrl))];
@@ -170,10 +173,14 @@ async function readHosts(
     })
   );
   const details = new Map<string, SystemHostRow>();
+  const refs = new Map<string, SystemsFile['refs']>();
   for (const file of files)
     for (const row of file.systems)
-      if (hosts.includes(row[0])) details.set(row[0], row);
-  return { details, source: files[0]?.source ?? null };
+      if (hosts.includes(row[0])) {
+        details.set(row[0], row);
+        refs.set(row[0], file.refs ?? []);
+      }
+  return { details, refs, source: files[0]?.source ?? null };
 }
 
 export async function openSystemExplorer(
@@ -189,6 +196,9 @@ export async function openSystemExplorer(
   // La date de l'instantané qui a servi à la CORRESPONDANCE (couche du ciel) : c'est elle qui dit « aucune planète ».
   let matchDate: string | null = null;
   let model: SystemModel;
+  // Les hôtes lus et les références de leur paquet : le panneau de transit en a besoin (GAL-TRANSIT-PHASE-001).
+  let readDetails = new Map<string, SystemHostRow>();
+  let readRefs = new Map<string, SystemsFile['refs']>();
   try {
     const archive = await host.exoplanets();
     if (!archive) throw new Error('archive des exoplanètes illisible');
@@ -198,13 +208,21 @@ export async function openSystemExplorer(
       const flat = hosts.flat();
       const read = flat.length
         ? await readHosts(flat, host.fetchImpl)
-        : { details: new Map<string, SystemHostRow>(), source: null };
+        : {
+            details: new Map<string, SystemHostRow>(),
+            refs: new Map<string, SystemsFile['refs']>(),
+            source: null,
+          };
       source = read.source;
+      readDetails = read.details;
+      readRefs = read.refs;
       model = buildSystemModel(host.system, host.name, hosts, read.details);
     } else if (host.skyHost) {
       // L'identifiant de l'hôte EFFECTIVEMENT choisi dans le ciel : un seul paquet, celui de son nom.
       const read = await readHosts([host.skyHost[0]], host.fetchImpl);
       source = read.source;
+      readDetails = read.details;
+      readRefs = read.refs;
       model = buildHostModel(
         host.skyHost,
         read.details.get(host.skyHost[0]) ?? null
@@ -277,7 +295,12 @@ export async function openSystemExplorer(
   const cardTitle = el('h3', 'sv-heading', 'system-card-title');
   const facts = el('dl', 'exo-facts');
   const notes = el('div', 'sv-notes');
-  card.append(cardTitle, facts, notes);
+  // Le panneau de transit et de phase (morceau `transitPanel`), monté sous les notes d'une planète qui porte un bloc de transit.
+  const transitHost = el('div', 'sx-transit');
+  let transitToken = 0;
+  let transitDispose: (() => void) | null = null;
+  let transitMs: number | undefined;
+  card.append(cardTitle, facts, notes, transitHost);
   const tableBox = el('details', 'sx-table-box', 'system-table-box');
   const tableSummary = el('summary', 'sx-summary');
   const table = el('table', 'sx-table', 'system-table');
@@ -450,6 +473,10 @@ export async function openSystemExplorer(
     );
 
   function renderStarCard(index: number): void {
+    transitToken++;
+    transitDispose?.();
+    transitDispose = null;
+    transitHost.replaceChildren();
     const component = model.components[index]!;
     const row = component.row;
     const archive = component.host;
@@ -762,7 +789,46 @@ export async function openSystemExplorer(
     if (row[16] === 1) lines.push(t('sx.planet.controversial'));
     if (row[17] === 1) lines.push(t('sx.planet.circumbinary'));
     notes.replaceChildren(...lines.map(note));
+    mountTransit(row);
   }
+
+  // ---- transit et phase : chargé à la première fiche qui en porte un bloc, jamais avant
+  function mountTransit(row: SystemPlanetRow): void {
+    transitToken++;
+    const token = transitToken;
+    transitDispose?.();
+    transitDispose = null;
+    transitHost.replaceChildren();
+    if (!row[18]) return;
+    const hostRow =
+      [...readDetails.values()].find((h) =>
+        (h[13] as readonly SystemPlanetRow[]).includes(row)
+      ) ?? null;
+    const refs = hostRow ? (readRefs.get(hostRow[0]) ?? []) : [];
+    void import('./transitPanel')
+      .then(({ createTransitPanel }) => {
+        // Une autre planète a été choisie pendant le chargement : ce panneau est périmé.
+        if (token !== transitToken) return;
+        const panel = createTransitPanel({
+          row,
+          host: hostRow,
+          refs,
+          initialMs: transitMs,
+          onTime: (ms) => {
+            transitMs = ms;
+          },
+        });
+        transitHost.append(panel.element);
+        transitDispose = panel.dispose;
+      })
+      .catch((error: unknown) =>
+        Logger.warn('[systemExplorer] panneau de transit illisible', error)
+      );
+  }
+  cleanups.push(() => {
+    transitToken++;
+    transitDispose?.();
+  });
 
   function renderCard(): void {
     if (selected.kind === 'star') renderStarCard(selected.index);

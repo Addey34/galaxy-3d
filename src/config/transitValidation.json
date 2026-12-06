@@ -1,0 +1,27 @@
+{
+  "source": "NASA Exoplanet Archive, table ps (TAP)",
+  "retrieved": "2026-12-06",
+  "query": "select pl_name,default_flag,pl_refname,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_tranmid,pl_tranmiderr1,pl_tranmiderr2 from ps where pl_tranmid is not null and pl_orbper is not null and pl_orbpererr1 is not null and pl_tranmiderr1 is not null",
+  "pairs": 7554,
+  "planets": 5143,
+  "independent": {
+    "within1": 61.3,
+    "within2": 82.5,
+    "within3": 90.2
+  },
+  "bound": {
+    "within1": 72.5,
+    "within2": 88.9,
+    "within3": 93.2
+  },
+  "beyond3Sigma": {
+    "independentPercent": 9.8,
+    "boundPercent": 6.8
+  },
+  "assumptions": [
+    "ps does not give the time reference of T0: all assumed BJD_TDB (false for part of the rows, widens the tails)",
+    "asymmetric uncertainties reduced to the larger one",
+    "pairs of different publications of one planet, 5 to 20000 periods apart, 2 to 6 publications per planet",
+    "the target measurement uncertainty is added in quadrature (linearly for the bound)"
+  ]
+}

@@ -77,7 +77,40 @@ export type SystemPlanetRow = readonly [
   method: string | null,
   controversial: 0 | 1,
   circumbinary: 0 | 1,
+  transit: TransitBlock | null,
 ];
+
+/**
+ * Une grandeur de transit publiée : [valeur, incertitude haute, incertitude basse, indice dans `refs` du paquet, calculée
+ * par l'archive (1) ou tirée d'une publication (0)]. Une incertitude absente est null, jamais 0.
+ */
+export type TransitQuantity = readonly [
+  value: number,
+  errUpper: number | null,
+  errLower: number | null,
+  ref: number | null,
+  calc: Calc,
+];
+
+/**
+ * Le bloc de transit d'une planète (GAL-TRANSIT-PHASE-001). `t0` : milieu de transit en jours juliens, dans le référentiel
+ * `fr` que l'archive DIT (jamais corrigé à la génération) ; `pe` : incertitudes [haute, basse] de la période, `pr` : la
+ * référence de la période (la même indice que `t0[3]` = mêmes publications) ; `du` heures, `de` pour cent, `rr` rapport des
+ * rayons, `b` paramètre d'impact, `w` argument du périastre en degrés ; `tr` : détectée en transit selon l'archive.
+ */
+export interface TransitBlock {
+  t0: TransitQuantity | null;
+  fr: string | null;
+  pe: readonly [number | null, number | null];
+  pr: number | null;
+  pc: Calc;
+  du: TransitQuantity | null;
+  de: TransitQuantity | null;
+  rr: TransitQuantity | null;
+  b: TransitQuantity | null;
+  w: TransitQuantity | null;
+  tr: 0 | 1;
+}
 
 export type SystemHostRow = readonly [
   host: string,
@@ -112,6 +145,8 @@ export interface SystemsFile {
   buckets: number;
   fields: string[];
   planetFields: string[];
+  /** Références citées par ce paquet : [étiquette, adresse]. */
+  refs: [string, string][];
   count: number;
   systems: SystemHostRow[];
 }

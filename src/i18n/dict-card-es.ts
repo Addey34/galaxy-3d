@@ -890,4 +890,120 @@ export const cardEs: Record<CardMessageKey, string> = {
   'lab.o.assume3':
     'Para posiciones en una fecha real, use la propia escena: sus efemérides cubren las fechas que la escena indica.',
   // ── fin du laboratoire ──
+  // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.nominal':
+    'Cálculo nominal: falta una incertidumbre en el archivo, así que los tiempos de abajo no tienen ninguna y no deben leerse como predicciones.',
+  'tr.frameOrigin':
+    'El tiempo no es baricéntrico («{frame}»): no se lleva al baricentro. Esa diferencia la cubre el suelo sistemático, una aproximación, no una conversión exacta.',
+  'tr.consistencyCircular':
+    'órbita supuesta circular, excentricidad no publicada',
+  'tr.geo.unknown':
+    'La fase no se conoce en esta fecha: el planeta no se dibuja.',
+  'tr.geo.conj':
+    'Este planeta no se detecta en tránsito: no se dibuja ninguna geometría de tránsito.',
+  'tr.geo.impossible':
+    'El parámetro de impacto publicado es al menos 1 más el cociente de radios: con estos valores el planeta nunca cruza la estrella, así que contradicen un tránsito detectado. No se dibuja nada.',
+  'tr.lc.conj':
+    'Sin curva de luz: no se detecta ningún tránsito para este planeta.',
+  'tr.lc.impossible':
+    'Sin curva de luz: la geometría publicada no da ningún tránsito.',
+  'tr.lc.grazing':
+    'Tránsito rasante: solo parte del planeta cruza la estrella, así que el cuadrado del cociente de radios sobrestimaría la profundidad. Aquí es una cota superior; se prefiere una profundidad publicada cuando existe.',
+  'tr.geoMixed':
+    'Los parámetros geométricos proceden de publicaciones distintas ({names}): sus valores pueden no ser coherentes entre sí.',
+  'tr.src': 'fuente',
+  'tr.btn.prev.conj': 'Conjunción anterior',
+  'tr.btn.ref.conj': 'Conjunción de referencia',
+  'tr.btn.next.conj': 'Conjunción siguiente',
+  'tr.nearest.conj': 'Conjunciones más cercanas (vistas desde la Tierra)',
+  'tr.kind.reference.conj': 'Conjunción de referencia (T0)',
+  'tr.kind.calculated.conj': 'Conjunción calculada, pasada',
+  'tr.kind.predicted.conj': 'Conjunción predicha, futura',
+  'tr.phaseKnown.conj':
+    '{v} (0 = conjunción), ±{i} si T0 y el período son independientes, como máximo ±{b}',
+  'tr.t0.conj': 'Tiempo de conjunción de referencia (T0)',
+  'tr.title': 'Tránsito y fase (calculados)',
+  'tr.intro':
+    'Calculado a partir de la efeméride publicada en la NASA Exoplanet Archive. Galaxy no guarda observaciones individuales de tránsitos. La fase sitúa el planeta en el TIEMPO a lo largo de su órbita; la orientación de la órbita en el cielo no está publicada, así que no se muestra ninguna posición 3D.',
+  'tr.t0': 'Tiempo central de tránsito de referencia (T0)',
+  'tr.t0Value': 'JD {jd} ({frame}), ±{s}',
+  'tr.t0NoErr': 'JD {jd} ({frame}), incertidumbre no publicada',
+  'tr.period': 'Período usado',
+  'tr.periodValue': '{p} días, ±{s}',
+  'tr.periodNoErr': '{p} días, incertidumbre no publicada',
+  'tr.source': 'Fuente de T0 y del período',
+  'tr.frameAssumed':
+    'El archivo solo indica «{frame}»: la escala de tiempo o el origen se supone, y se añade un suelo sistemático de {s} a la incertidumbre.',
+  'tr.conjunction':
+    'El archivo no clasifica este planeta como detectado en tránsito: el tiempo de arriba es un tiempo de conjunción inferido de un ajuste, y el planeta puede no transitar en absoluto.',
+  'tr.duration': 'Duración del tránsito (primer a último contacto)',
+  'tr.durationValue': '{v} horas',
+  'tr.depth': 'Profundidad del tránsito',
+  'tr.depthValue': '{v} % de la luz de la estrella',
+  'tr.ratio': 'Cociente de radios planeta / estrella',
+  'tr.impact': 'Parámetro de impacto',
+  'tr.calc': '(calculado por el archivo)',
+  'tr.consistency': 'Duración implícita en la geometría publicada',
+  'tr.consistencyValue':
+    '{v} horas ({d} % de diferencia con la duración publicada)',
+  'tr.consistencyWarn':
+    'La duración publicada y la geometría publicada difieren en más de un 25 %: probablemente proceden de publicaciones distintas, o la órbita está mal acotada. El modelo de abajo usa la duración publicada.',
+  'tr.refuse.noT0':
+    'No se publica ningún tiempo de tránsito de referencia para este planeta: no se puede calcular ninguna fase.',
+  'tr.refuse.noPeriod':
+    'No se publica ningún período orbital: no se puede calcular ninguna fase.',
+  'tr.refuse.noFrame':
+    'El archivo no dice en qué referencia de tiempo se da este tiempo (BJD, JD, UTC, TDB): la fase no se calcula.',
+  'tr.refuse.mixed':
+    'El tiempo de referencia procede de {a} y el período de {b}, dos publicaciones distintas. Mezclarlos ignora cómo se correlacionan sus errores y puede desplazar un tránsito lejano muchas veces su incertidumbre declarada: no se calcula.',
+  'tr.unknownRef': 'una publicación no identificada',
+  'tr.when': 'Fecha y hora (UTC)',
+  'tr.btn.ref': 'Tránsito de referencia',
+  'tr.btn.prev': 'Tránsito anterior',
+  'tr.btn.next': 'Tránsito siguiente',
+  'tr.btn.now': 'Ahora',
+  'tr.phase': 'Fase',
+  'tr.phaseKnown':
+    '{v} (0 = mitad del tránsito), ±{i} si T0 y el período son independientes, como máximo ±{b}',
+  'tr.phaseUnknown':
+    'No conocida en esta fecha: la incertidumbre puede alcanzar el {b} % de la órbita, por encima del umbral del 5 % ({n} períodos desde T0). El planeta no se dibuja.',
+  'tr.phaseNoSigma':
+    'Fase nominal {v}, incertidumbre desconocida: el archivo no publica incertidumbre para T0 o el período, así que no se puede propagar ninguna. No es una predicción y no se dibuja.',
+  'tr.nearest': 'Tránsitos más cercanos (vistos desde la Tierra)',
+  'tr.kind.reference': 'Referencia (T0)',
+  'tr.kind.calculated': 'Calculado, pasado',
+  'tr.kind.predicted': 'Predicho, futuro',
+  'tr.eventKnown': '{kind}: {date} UTC, ±{i} a ±{b}',
+  'tr.eventRef': '{kind}: {date} UTC, ±{i}',
+  'tr.eventNoSigma': '{kind}: {date} UTC, incertidumbre no calculable',
+  'tr.uncNote':
+    'La incertidumbre crece con el número de períodos desde T0. La primera cifra supone T0 y el período independientes; la segunda supone la peor correlación. El archivo no publica su covarianza. Las incertidumbres publicadas suelen ser optimistas: en una muestra de 7 554 pares de publicaciones de 5 143 planetas, suponiendo todos los tiempos en BJD_TDB, del 7 al 10 % de las predicciones cayeron más allá de tres veces la incertidumbre combinada. Eso describe esta muestra y estas hipótesis, no una garantía para un planeta concreto.',
+  'tr.unit.sec': '{v} s',
+  'tr.unit.min': '{v} min',
+  'tr.unit.hour': '{v} h',
+  'tr.unit.day': '{v} d',
+  'tr.geo.title': 'Geometría del tránsito (modelo)',
+  'tr.geo.alt':
+    'Vista frontal de la estrella con la trayectoria del planeta por delante',
+  'tr.geo.note':
+    'Visto desde la Tierra. El planeta está a escala (cociente de radios {k}). El lado de la estrella que cruza es arbitrario: el signo del parámetro de impacto no está publicado. Velocidad constante sobre el disco.',
+  'tr.geo.tiny':
+    'El planeta mide menos de 2 píxeles aquí: está rodeado para poder verlo, no agrandado.',
+  'tr.geo.out': 'En esta fecha el planeta no está delante de la estrella.',
+  'tr.geo.in': 'El planeta cruza la estrella.',
+  'tr.geo.none':
+    'Parámetro de impacto no publicado: la trayectoria sobre la estrella no se dibuja.',
+  'tr.lc.title': 'Curva de luz simplificada (modelo, no una medida)',
+  'tr.lc.alt':
+    'Curva de luz modelo: la estrella se atenúa un {d} % durante {h} horas alrededor de la mitad del tránsito',
+  'tr.lc.note':
+    'Trapecio construido con la profundidad, la duración, el cociente de radios y el parámetro de impacto publicados. Sin oscurecimiento del limbo, sin ruido, sin variabilidad estelar.',
+  'tr.lc.box':
+    'Parámetro de impacto o cociente de radios no publicado: la caída se dibuja como una caja, sin entrada ni salida.',
+  'tr.lc.depthMismatch':
+    'La profundidad publicada y el cuadrado del cociente de radios difieren en más de un factor 2; se dibuja la profundidad publicada.',
+  'tr.lc.none':
+    'Sin curva de luz: la duración, o a la vez la profundidad y el cociente de radios, no están publicadas.',
+  'tr.lc.axisX': 'horas desde la mitad del tránsito',
+  'tr.lc.axisY': 'flujo relativo',
 };

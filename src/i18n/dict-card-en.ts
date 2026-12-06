@@ -903,6 +903,120 @@ export const cardEn = {
   'lab.o.assume3':
     'For positions on a real date, use the scene itself: its ephemerides cover the dates the scene states.',
   // ── fin du laboratoire ──
+  // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.nominal':
+    'Nominal calculation: an uncertainty is missing in the archive, so the times below carry none and must not be read as predictions.',
+  'tr.frameOrigin':
+    'The time is not barycentric (“{frame}”): it is not moved to the barycentre. That difference is covered by the systematic floor, an approximation, not an exact conversion.',
+  'tr.consistencyCircular':
+    'circular orbit assumed, eccentricity not published',
+  'tr.geo.unknown':
+    'The phase is not known at this date: the planet is not drawn.',
+  'tr.geo.conj':
+    'This planet is not detected in transit: no transit geometry is drawn.',
+  'tr.geo.impossible':
+    'The published impact parameter is at least 1 plus the radius ratio: with these values the planet never crosses the star, so they contradict a detected transit. Nothing is drawn.',
+  'tr.lc.conj': 'No light curve: no transit is detected for this planet.',
+  'tr.lc.impossible':
+    'No light curve: the published geometry gives no transit.',
+  'tr.lc.grazing':
+    'Grazing transit: only part of the planet crosses the star, so the squared radius ratio would overestimate the depth. It is an upper bound here; a published depth is preferred when there is one.',
+  'tr.geoMixed':
+    'The geometric parameters come from different publications ({names}): their values may not be consistent with each other.',
+  'tr.src': 'source',
+  'tr.btn.prev.conj': 'Previous conjunction',
+  'tr.btn.ref.conj': 'Reference conjunction',
+  'tr.btn.next.conj': 'Next conjunction',
+  'tr.nearest.conj': 'Nearest conjunctions (as seen from Earth)',
+  'tr.kind.reference.conj': 'Reference conjunction (T0)',
+  'tr.kind.calculated.conj': 'Calculated conjunction, past',
+  'tr.kind.predicted.conj': 'Predicted conjunction, future',
+  'tr.phaseKnown.conj':
+    '{v} (0 = conjunction), ±{i} if T0 and period are independent, at most ±{b}',
+  'tr.t0.conj': 'Reference time of conjunction (T0)',
+  'tr.title': 'Transit and phase (computed)',
+  'tr.intro':
+    'Calculated from the ephemeris published in the NASA Exoplanet Archive. Galaxy holds no individual transit observations. The phase places the planet in TIME along its orbit; the orientation of the orbit in the sky is not published, so no 3D position is shown.',
+  'tr.t0': 'Reference mid-transit time (T0)',
+  'tr.t0Value': 'JD {jd} ({frame}), ±{s}',
+  'tr.t0NoErr': 'JD {jd} ({frame}), uncertainty not published',
+  'tr.period': 'Period used',
+  'tr.periodValue': '{p} days, ±{s}',
+  'tr.periodNoErr': '{p} days, uncertainty not published',
+  'tr.source': 'Source of T0 and period',
+  'tr.frameAssumed':
+    'The archive gives only “{frame}”: the time scale or origin is assumed, and a systematic floor of {s} is added to the uncertainty.',
+  'tr.conjunction':
+    'The archive does not class this planet as detected in transit: the time above is a time of conjunction inferred from a fit, and the planet may not transit at all.',
+  'tr.duration': 'Transit duration (first to last contact)',
+  'tr.durationValue': '{v} hours',
+  'tr.depth': 'Transit depth',
+  'tr.depthValue': '{v} % of the starlight',
+  'tr.ratio': 'Planet to star radius ratio',
+  'tr.impact': 'Impact parameter',
+  'tr.calc': '(calculated by the archive)',
+  'tr.consistency': 'Duration implied by the published geometry',
+  'tr.consistencyValue': '{v} hours ({d} % from the published duration)',
+  'tr.consistencyWarn':
+    'The published duration and geometry disagree by more than 25 %: they probably come from different publications, or the orbit is poorly constrained. The model below uses the published duration.',
+  'tr.refuse.noT0':
+    'No reference transit time is published for this planet: no phase can be computed.',
+  'tr.refuse.noPeriod':
+    'No orbital period is published: no phase can be computed.',
+  'tr.refuse.noFrame':
+    'The archive does not say in which time reference this time is given (BJD, JD, UTC, TDB): the phase is not computed.',
+  'tr.refuse.mixed':
+    'The reference time comes from {a} and the period from {b}, two different publications. Mixing them ignores how their errors are correlated and can shift a distant transit by many times its stated uncertainty: not computed.',
+  'tr.unknownRef': 'an unidentified publication',
+  'tr.when': 'Date and time (UTC)',
+  'tr.btn.ref': 'Reference transit',
+  'tr.btn.prev': 'Previous transit',
+  'tr.btn.next': 'Next transit',
+  'tr.btn.now': 'Now',
+  'tr.phase': 'Phase',
+  'tr.phaseKnown':
+    '{v} (0 = mid-transit), ±{i} if T0 and period are independent, at most ±{b}',
+  'tr.phaseUnknown':
+    'Not known at this date: the uncertainty can reach {b} % of the orbit, above the 5 % threshold ({n} periods from T0). The planet is not drawn.',
+  'tr.phaseNoSigma':
+    'Nominal phase {v}, uncertainty unknown: the archive publishes no uncertainty for T0 or the period, so none can be propagated. It is not a prediction and is not drawn.',
+  'tr.nearest': 'Nearest transits (as seen from Earth)',
+  'tr.kind.reference': 'Reference (T0)',
+  'tr.kind.calculated': 'Calculated, past',
+  'tr.kind.predicted': 'Predicted, future',
+  'tr.eventKnown': '{kind}: {date} UTC, ±{i} to ±{b}',
+  'tr.eventRef': '{kind}: {date} UTC, ±{i}',
+  'tr.eventNoSigma': '{kind}: {date} UTC, uncertainty cannot be computed',
+  'tr.uncNote':
+    'The uncertainty grows with the number of periods since T0. The first figure assumes T0 and the period are independent; the second assumes the worst correlation. The archive does not publish their covariance. Published uncertainties are often optimistic: in a sample of 7,554 pairs of publications of 5,143 planets, assuming every time is BJD_TDB, 7 to 10 % of predictions fell beyond three times the combined uncertainty. That describes this sample and these assumptions, not a guarantee for any planet.',
+  'tr.unit.sec': '{v} s',
+  'tr.unit.min': '{v} min',
+  'tr.unit.hour': '{v} h',
+  'tr.unit.day': '{v} d',
+  'tr.geo.title': 'Transit geometry (model)',
+  'tr.geo.alt':
+    'Face-on view of the star with the path of the planet across it',
+  'tr.geo.note':
+    'Seen from Earth. The planet is drawn to scale (radius ratio {k}). The side of the star it crosses is arbitrary: the sign of the impact parameter is not published. Constant speed across the disc.',
+  'tr.geo.tiny':
+    'The planet is smaller than 2 pixels here: it is ringed so it can be found, not enlarged.',
+  'tr.geo.out': 'At this date the planet is not in front of the star.',
+  'tr.geo.in': 'The planet is crossing the star.',
+  'tr.geo.none':
+    'Impact parameter not published: the path across the star is not drawn.',
+  'tr.lc.title': 'Simplified light curve (model, not a measurement)',
+  'tr.lc.alt':
+    'Model light curve: the star dims by {d} % for {h} hours around mid-transit',
+  'tr.lc.note':
+    'Trapezoid built from the published depth, duration, radius ratio and impact parameter. No limb darkening, no noise, no stellar variability.',
+  'tr.lc.box':
+    'Impact parameter or radius ratio not published: the dip is drawn as a box without ingress and egress.',
+  'tr.lc.depthMismatch':
+    'The published depth and the squared radius ratio differ by more than a factor 2; the published depth is drawn.',
+  'tr.lc.none':
+    'No light curve: the duration, or both the depth and the radius ratio, are not published.',
+  'tr.lc.axisX': 'hours from mid-transit',
+  'tr.lc.axisY': 'relative flux',
 };
 
 export type CardMessageKey = keyof typeof cardEn;
