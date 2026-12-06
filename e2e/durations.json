@@ -135,6 +135,7 @@
     "e2e/tourRegistryEven.spec.ts": 565,
     "e2e/tourRegistryOdd.spec.ts": 475,
     "e2e/tourSpeed.spec.ts": 379,
+    "e2e/transitPhase.spec.ts": 240,
     "e2e/units.spec.ts": 63,
     "e2e/weather-model.spec.ts": 55,
     "e2e/weather.spec.ts": 146,
@@ -142,5 +143,5 @@
     "e2e/webxr.spec.ts": 35,
     "e2e/wind.spec.ts": 78
   },
-  "estimated": ["e2e/deepUniverse.spec.ts"]
+  "estimated": ["e2e/deepUniverse.spec.ts", "e2e/transitPhase.spec.ts"]
 }

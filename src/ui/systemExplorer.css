@@ -119,3 +119,112 @@
 .sx-ack {
   color: var(--ink-faint);
 }
+
+/* ---- transit et phase (`ui/transitPanel`, GAL-TRANSIT-PHASE-001) ---- */
+.tp {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--hairline);
+}
+.tp-heading,
+.tp-subheading {
+  margin: var(--sp-2) 0 var(--sp-1);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.tp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: end;
+  margin: var(--sp-2) 0;
+}
+.tp-when {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 100%;
+  font-size: 0.85em;
+}
+.tp-when input {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.tp-btn {
+  min-height: 44px;
+  flex: 1 1 auto;
+}
+.tp-events {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+.tp-readout dd,
+.tp .exo-facts dd {
+  overflow-wrap: anywhere;
+}
+.tp-figure {
+  margin-top: var(--sp-2);
+}
+.tp-svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+.tp-star {
+  fill: #f3c15a;
+  fill-opacity: 0.35;
+  stroke: #f3c15a;
+}
+.tp-chord {
+  stroke: currentColor;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 2 2;
+}
+.tp-planet {
+  fill: #101820;
+  stroke: currentColor;
+  stroke-width: 0.6;
+}
+.tp-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+.tp-axis {
+  stroke: currentColor;
+  stroke-opacity: 0.4;
+}
+.tp-curve {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.tp-cursor {
+  stroke: #e0605a;
+  stroke-width: 1;
+}
+.tp-label {
+  fill: currentColor;
+  font-size: 8px;
+}
+.tp-axis-note {
+  margin-top: 0;
+}
+
+/* Le volet est étroit : dans le panneau, le libellé passe AU-DESSUS de sa valeur (la grille à deux colonnes écrasait les valeurs). */
+.tp .exo-facts {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.tp .exo-facts dt {
+  margin-top: var(--sp-2);
+}
+.tp .exo-facts dd {
+  margin: 0;
+  text-align: left;
+}

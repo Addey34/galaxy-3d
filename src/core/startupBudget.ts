@@ -473,6 +473,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'exploration d'un système stellaire (GAL-UNIVERSE-006) : la scène du système (`components/stellar/SystemScene`), le modèle (`core/exoplanetSystems`), la fiche, la liste, le tableau de comparaison et les contrôles, importés par `ui/stellarView` au premier clic sur « Explorer ce système » ou à l'ouverture d'une adresse `explore=1`. Ni le démarrage ni la vue du voisinage sans exploration ne le chargent ; les paquets `public/assets/sky/systems/NN.json` (~32 Ko chacun) ne sont lus qu'alors.",
   },
   {
+    chunk: 'transitPanel',
+    reason:
+      "le panneau « transit et phase » de la fiche d'une planète (2026-12-06, GAL-TRANSIT-PHASE-001) : l'éphéméride (`core/transitEphemeris`), la phase, les transits les plus proches vus de la Terre, la géométrie et la courbe de lumière MODÈLE, importé par `ui/systemExplorer` à la première fiche d'une planète qui porte un bloc de transit. Ni le démarrage ni l'exploration d'un système sans planète à transit ne le chargent.",
+  },
+  {
     chunk: 'systemView',
     reason:
       "l'enveloppe de l'exploration d'un système choisi dans le CIEL (GAL-UNIVERSE-007) : rendu prêté, masque, adresse `view=system&host=`, historique ; importée par `ui/skyLayerToggles` au premier « Explorer ce système » de la fiche d'un système, ou pour une adresse `view=system`. Jamais au démarrage.",
