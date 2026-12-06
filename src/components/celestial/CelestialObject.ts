@@ -226,6 +226,8 @@ export default class CelestialObject {
   // Dernière texture appliquée par clé — évite de re-uploader au GPU une résolution
   // identique (getLODTexture renvoie le même objet depuis le cache).
   private readonly _appliedTextures = new Map<string, THREE.Texture>();
+  /** Texel blanc de l'anneau procédural (voir `_applyProceduralRing`), libéré avec lui. */
+  private _ringWhite?: THREE.Texture;
   /** Intention de l'anneau : seul le DERNIER appel de `_loadRingTexture` pose sa texture. */
   private _ringRun = 0;
   /** Textures d'anneau arrivées périmées : libérées par le dernier appel, sauf si c'est la sienne (cache partagé). */
@@ -1288,6 +1290,17 @@ export default class CelestialObject {
       const { alphaMap, reflectance } = createProceduralRingTexture(id);
       const material = ringMesh.material as THREE.MeshStandardMaterial;
       material.alphaMap = alphaMap;
+      // Un texel blanc en `map` et en `emissiveMap` : le matériau compile le MÊME programme que l'anneau de Saturne
+      // (cartes diffuse, émissive et alpha déclarées), au lieu d'un programme de plus que la CI plafonne (`renderCost`).
+      const white = new THREE.DataTexture(
+        new Uint8Array([255, 255, 255, 255]),
+        1,
+        1,
+        THREE.RGBAFormat
+      );
+      white.needsUpdate = true;
+      material.map = white;
+      material.emissiveMap = white;
       material.color = new THREE.Color(reflectance, reflectance, reflectance);
       material.emissive = new THREE.Color(
         reflectance,
@@ -1296,6 +1309,7 @@ export default class CelestialObject {
       );
       material.emissiveIntensity = 0.6;
       material.needsUpdate = true;
+      this._ringWhite = white;
       this._appliedTextures.set('ring', alphaMap);
     } catch {
       Logger.warn(`[CelestialObject] Procedural ring failed for ${this.name}`);
@@ -2356,6 +2370,8 @@ export default class CelestialObject {
     this._aerialPrecompile?.release();
     this._aerialPrecompile = null;
     this.animationSystem.removeUpdatable(this);
+    this._ringWhite?.dispose();
+    this._ringWhite = undefined;
     this.layers.forEach((mesh) => {
       mesh.geometry?.dispose();
       const materials = Array.isArray(mesh.material)
