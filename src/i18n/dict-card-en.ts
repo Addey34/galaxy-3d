@@ -28,7 +28,7 @@ export const cardEn = {
   'deep.card.size': 'Apparent size',
   'deep.card.sizeCompare': 'Compared with the Moon',
   'deep.card.sizeMoons':
-    'About {v} times the mean apparent diameter of the Moon (31.1 arcminutes)',
+    'About {v} times the mean apparent diameter of the Moon (31.1 arcminutes) Angular comparison only: the catalogue gives no distance, so no physical size is shown.',
   'deep.card.unknown': 'not published',
   'deep.card.source':
     'OpenNGC, read on {date}, licence {license}. Only the direction of the object is placed on the sky: the catalogue gives no usable distance, so none is drawn or shown.',
@@ -623,7 +623,7 @@ export const cardEn = {
   'sx.compare.ring': '{name} (Solar System)',
   'sx.hz': 'Habitable zone (computed)',
   'sx.hz.note':
-    'Green bands: the habitable zone computed here (Kopparapu et al. 2014, climate model for an Earth-like planet), centred on {name}. Pale: optimistic limits (early Mars to recent Venus); strong: conservative limits. It is a model range, not a measurement and not a verdict of habitability. The luminosity itself is derived from the star radius and temperature.',
+    'Green bands: the habitable zone computed here (Kopparapu et al. 2014, climate model for an Earth-like planet), centred on {name}. Pale: optimistic limits (early Mars to recent Venus); strong: conservative limits. It is a model range, not a measurement and not a verdict of habitability. The luminosity itself is derived from the star radius and temperature. Only the host star is counted: the light of a companion star is ignored. A planet inside the zone is not thereby habitable.',
   'sx.hz.zone': 'Habitable zone (computed)',
   'sx.hz.zoneValue': '{a} to {b} AU conservative; {c} to {d} AU optimistic',
   'sx.hz.unavailable':
@@ -639,6 +639,11 @@ export const cardEn = {
   'sx.hz.place.optimisticOuter':
     'in the optimistic zone, beyond the conservative one',
   'sx.hz.place.tooCold': 'farther than the optimistic outer limit',
+  'sx.res.near': 'close to {p}:{q} (off by {d} %)',
+  'sx.res.next': 'Period ratio to the next planet out ({name})',
+  'sx.res.prev': 'Period ratio to the next planet in ({name})',
+  'sx.res.note':
+    'Period ratios use only published orbital periods. “Close to” means within 1 % of a ratio of small whole numbers, which is not a resonance: it would take the resonant angle, which needs orbital longitudes this archive does not give here. A ratio picked at random falls this close to one of these fractions in about {v} % of cases.',
   'sx.read.title': 'How to read this view',
   'sx.read.measured':
     'Measured: star positions, distances and motion (Gaia DR3 or HYG), and the projected separation between two stars of the system.',

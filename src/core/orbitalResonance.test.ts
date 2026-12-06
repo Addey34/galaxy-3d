@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { bucketOf } from './exoplanetSystems';
-import { nearestResonance, resonanceChain } from './orbitalResonance';
+import {
+  chanceOfCloseMatch,
+  nearestResonance,
+  resonanceChain,
+} from './orbitalResonance';
 
 function planetsOf(host: string) {
   const file = JSON.parse(
@@ -24,26 +28,36 @@ describe('orbitalResonance', () => {
     expect(nearestResonance(NaN).p).toBeNull();
   });
 
-  it('TRAPPIST-1 : la chaîne publiée 8:5, 5:3, 3:2, 3:2, 4:3, 3:2 (Luger et al. 2017)', () => {
+  it('TRAPPIST-1 : cinq des six rapports sont signalés à 1 %, le sixième (h/g, 1,3 % de 3:2) montre son rapport sans fraction', () => {
     const chain = resonanceChain(planetsOf('TRAPPIST-1'));
-    expect(chain.map((c) => `${c.p}:${c.q}`)).toEqual([
+    expect(chain.map((c) => (c.p === null ? '-' : `${c.p}:${c.q}`))).toEqual([
       '8:5',
       '5:3',
       '3:2',
       '3:2',
       '4:3',
-      '3:2',
+      '-',
     ]);
+    expect(chain[5]!.ratio).toBeGreaterThan(1.5);
     expect(chain[0]!.inner).toBe('TRAPPIST-1 b');
   });
 
-  it('ignore une période absente sans relier ses voisines comme si elles se touchaient', () => {
-    const chain = resonanceChain([
-      { name: 'a', periodDays: 1 },
-      { name: 'x', periodDays: null },
-      { name: 'b', periodDays: 1.5 },
-    ]);
-    expect(chain).toHaveLength(1);
-    expect(chain[0]).toMatchObject({ inner: 'a', outer: 'b', p: 3, q: 2 });
+  it('une période absente : aucune chaîne (on ne sait pas qui est voisin de qui)', () => {
+    expect(
+      resonanceChain([
+        { name: 'a', periodDays: 1 },
+        { name: 'x', periodDays: null },
+        { name: 'b', periodDays: 1.5 },
+      ])
+    ).toEqual([]);
+    expect(resonanceChain([{ name: 'a', periodDays: 1 }])).toEqual([]);
+  });
+
+  it('le taux de fausses alarmes est calculé : 2 % (p <= 8) donne environ 41 %, 1 % environ 21 %', () => {
+    expect(chanceOfCloseMatch(0.02)).toBeGreaterThan(0.38);
+    expect(chanceOfCloseMatch(0.02)).toBeLessThan(0.44);
+    expect(chanceOfCloseMatch(0.01)).toBeGreaterThan(0.19);
+    expect(chanceOfCloseMatch(0.01)).toBeLessThan(0.24);
+    expect(chanceOfCloseMatch(0.01)).toBeLessThan(chanceOfCloseMatch(0.02));
   });
 });

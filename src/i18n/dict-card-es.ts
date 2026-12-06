@@ -20,7 +20,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'deep.card.size': 'Tamaño aparente',
   'deep.card.sizeCompare': 'Comparado con la Luna',
   'deep.card.sizeMoons':
-    'Unas {v} veces el diámetro aparente medio de la Luna (31,1 minutos de arco)',
+    'Unas {v} veces el diámetro aparente medio de la Luna (31,1 minutos de arco) Comparación angular solamente: el catálogo no da distancia, así que no se muestra ningún tamaño físico.',
   'deep.card.unknown': 'no publicado',
   'deep.card.source':
     'OpenNGC, leído el {date}, licencia {license}. Solo se sitúa en el cielo la dirección del objeto: el catálogo no da ninguna distancia utilizable, así que no se dibuja ni se muestra ninguna.',
@@ -609,7 +609,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'sx.compare.ring': '{name} (Sistema Solar)',
   'sx.hz': 'Zona habitable (calculada)',
   'sx.hz.note':
-    'Bandas verdes: la zona habitable calculada aquí (Kopparapu et al. 2014, modelo climático de un planeta similar a la Tierra), centrada en {name}. Pálida: límites optimistas (Marte primitivo a Venus reciente); marcada: límites conservadores. Es un rango de modelo, no una medición ni un veredicto de habitabilidad. La luminosidad se deriva del radio y la temperatura de la estrella.',
+    'Bandas verdes: la zona habitable calculada aquí (Kopparapu et al. 2014, modelo climático de un planeta similar a la Tierra), centrada en {name}. Pálida: límites optimistas (Marte primitivo a Venus reciente); marcada: límites conservadores. Es un rango de modelo, no una medición ni un veredicto de habitabilidad. La luminosidad se deriva del radio y la temperatura de la estrella. Solo se cuenta la estrella anfitriona: se ignora la luz de una estrella compañera. Un planeta dentro de la zona no es por ello habitable.',
   'sx.hz.zone': 'Zona habitable (calculada)',
   'sx.hz.zoneValue': '{a} a {b} UA conservadora; {c} a {d} UA optimista',
   'sx.hz.unavailable':
@@ -625,6 +625,13 @@ export const cardEs: Record<CardMessageKey, string> = {
   'sx.hz.place.optimisticOuter':
     'en la zona optimista, más allá de la conservadora',
   'sx.hz.place.tooCold': 'más lejos que el límite exterior optimista',
+  'sx.res.near': 'cerca de {p}:{q} (diferencia de {d} %)',
+  'sx.res.next':
+    'Cociente de períodos con el siguiente planeta hacia fuera ({name})',
+  'sx.res.prev':
+    'Cociente de períodos con el siguiente planeta hacia dentro ({name})',
+  'sx.res.note':
+    'Los cocientes de períodos usan solo períodos orbitales publicados. «Cerca de» significa a menos del 1 % de un cociente de números enteros pequeños, lo que no es una resonancia: haría falta el ángulo resonante, que exige longitudes orbitales que este archivo no da aquí. Un cociente elegido al azar cae así de cerca de una de estas fracciones en alrededor del {v} % de los casos.',
   'sx.read.title': 'Cómo leer esta vista',
   'sx.read.measured':
     'Medido: la posición, la distancia y el movimiento de las estrellas (Gaia DR3 o HYG), y la separación proyectada entre dos estrellas del sistema.',

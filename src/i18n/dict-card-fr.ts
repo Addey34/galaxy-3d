@@ -20,7 +20,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'deep.card.size': 'Taille apparente',
   'deep.card.sizeCompare': 'Comparé à la Lune',
   'deep.card.sizeMoons':
-    'Environ {v} fois le diamètre apparent moyen de la Lune (31,1 minutes d’arc)',
+    'Environ {v} fois le diamètre apparent moyen de la Lune (31,1 minutes d’arc) Comparaison angulaire seulement : le catalogue ne donne pas de distance, aucune taille physique n’est donc montrée.',
   'deep.card.unknown': 'non publiée',
   'deep.card.source':
     'OpenNGC, lu le {date}, licence {license}. Seule la direction de l’objet est placée sur le ciel : le catalogue ne donne aucune distance exploitable, donc aucune n’est dessinée ni affichée.',
@@ -611,7 +611,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'sx.compare.ring': '{name} (Système solaire)',
   'sx.hz': 'Zone habitable (calculée)',
   'sx.hz.note':
-    'Bandes vertes : la zone habitable calculée ici (Kopparapu et al. 2014, modèle climatique d’une planète semblable à la Terre), centrée sur {name}. Pâle : limites optimistes (Mars ancienne à Vénus récente) ; marquée : limites conservatrices. C’est une plage de modèle, pas une mesure ni un verdict d’habitabilité. La luminosité est elle-même dérivée du rayon et de la température de l’étoile.',
+    'Bandes vertes : la zone habitable calculée ici (Kopparapu et al. 2014, modèle climatique d’une planète semblable à la Terre), centrée sur {name}. Pâle : limites optimistes (Mars ancienne à Vénus récente) ; marquée : limites conservatrices. C’est une plage de modèle, pas une mesure ni un verdict d’habitabilité. La luminosité est elle-même dérivée du rayon et de la température de l’étoile. Seule l’étoile hôte est comptée : la lumière d’une étoile compagne est ignorée. Une planète dans la zone n’est pas pour autant habitable.',
   'sx.hz.zone': 'Zone habitable (calculée)',
   'sx.hz.zoneValue': '{a} à {b} UA conservatrice ; {c} à {d} UA optimiste',
   'sx.hz.unavailable':
@@ -627,6 +627,13 @@ export const cardFr: Record<CardMessageKey, string> = {
   'sx.hz.place.optimisticOuter':
     'dans la zone optimiste, au-delà de la conservatrice',
   'sx.hz.place.tooCold': 'plus loin que la limite externe optimiste',
+  'sx.res.near': 'proche de {p}:{q} (écart de {d} %)',
+  'sx.res.next':
+    'Rapport de période avec la planète suivante vers l’extérieur ({name})',
+  'sx.res.prev':
+    'Rapport de période avec la planète suivante vers l’intérieur ({name})',
+  'sx.res.note':
+    'Les rapports de périodes n’utilisent que des périodes orbitales publiées. « Proche de » veut dire à moins de 1 % d’un rapport de petits entiers, ce qui n’est pas une résonance : il faudrait l’angle résonant, qui exige des longitudes orbitales que cette archive ne donne pas ici. Un rapport tiré au hasard tombe aussi près d’une de ces fractions dans environ {v} % des cas.',
   'sx.read.title': 'Comment lire cette vue',
   'sx.read.measured':
     'Mesuré : la position, la distance et le mouvement des étoiles (Gaia DR3 ou HYG), et la séparation projetée entre deux étoiles du système.',

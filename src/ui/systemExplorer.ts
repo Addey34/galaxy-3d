@@ -44,6 +44,7 @@ import {
   planetInsolation,
   type HabitableZone,
 } from '@/core/habitableZone';
+import { chanceOfCloseMatch, resonanceChain } from '@/core/orbitalResonance';
 import { distanceFacts, type NeighbourSystem } from '@/core/neighbours';
 import { starSlug } from '@/core/stellarPermalink';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -703,7 +704,41 @@ export async function openSystemExplorer(
         )
       );
     }
+    // Rapports de périodes avec les planètes VOISINES de la même étoile (par période), seulement si toutes les périodes
+    // de cette étoile sont publiées. Un rapport proche d'une fraction se dit « proche de », jamais « en résonance ».
+    const ratioLines: string[] = [];
+    {
+      const siblings = model.planets
+        .filter((p) => p.component === planet.component)
+        .map((p) => ({ name: p.row[0], periodDays: p.row[1] }));
+      for (const link of resonanceChain(siblings)) {
+        if (link.inner !== row[0] && link.outer !== row[0]) continue;
+        const other = link.inner === row[0] ? link.outer : link.inner;
+        const text = `${number(link.ratio, 3)}${
+          link.p === null || link.delta === null
+            ? ''
+            : ` ${t('sx.res.near', {
+                p: String(link.p),
+                q: String(link.q),
+                d: number(Math.abs(link.delta) * 100, 2),
+              })}`
+        }`;
+        ratioLines.push(link.inner === row[0] ? 'out' : 'in');
+        facts.append(
+          ...fact(
+            t(link.inner === row[0] ? 'sx.res.next' : 'sx.res.prev', {
+              name: other,
+            }),
+            text
+          )
+        );
+      }
+    }
     const lines: string[] = [];
+    if (ratioLines.length > 0)
+      lines.push(
+        t('sx.res.note', { v: number(chanceOfCloseMatch() * 100, 2) })
+      );
     if (planet.shape.kind === 'none') lines.push(t('sx.planet.noOrbit'));
     else lines.push(t('sx.planet.position'));
     if (row[10] === 1) lines.push(t('sx.planet.radiusCalculated'));
