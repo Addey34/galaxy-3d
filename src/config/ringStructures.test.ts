@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from './bodies';
 import { allBodies } from './catalog';
-import { RING_STRUCTURES, isDrawable } from './ringStructures';
+import { RING_STRUCTURES, isDrawable, peakOpacity } from './ringStructures';
 
 /**
  * Les anneaux d'Uranus, Neptune et Jupiter sont GÉNÉRÉS depuis des lignes de tableaux publiés (PDS Ring-Moon Systems
@@ -33,10 +33,15 @@ describe('structures d’anneaux publiées', () => {
     }
   });
 
-  it('Uranus est dessinée ; Neptune et Jupiter sont sous le seuil d’affichage', () => {
+  it('Uranus est dessinée par opacité, Jupiter par diffusion ; Neptune reste sous le seuil', () => {
     expect(isDrawable(RING_STRUCTURES['uranus']!)).toBe(true);
     expect(isDrawable(RING_STRUCTURES['neptune']!)).toBe(false);
-    expect(isDrawable(RING_STRUCTURES['jupiter']!)).toBe(false);
+    expect(isDrawable(RING_STRUCTURES['jupiter']!)).toBe(true);
+    expect(RING_STRUCTURES['jupiter']!.scattering).toEqual({
+      table: 'jupiterMain',
+    });
+    // Aucune opacité ne peut porter ce rendu : 1 - exp(-tau) est sous 1/255.
+    expect(peakOpacity(RING_STRUCTURES['jupiter']!)).toBeLessThan(1 / 255);
   });
 
   it('chaque bande reste dans le disque dessiné, avec une profondeur optique positive', () => {
@@ -67,7 +72,16 @@ describe('structures d’anneaux publiées', () => {
       outerKm: 129100,
       tauKind: 'upper-bound',
     });
-    expect(row('jupiter', 'Halo').innerKm).toBe(100000);
+    // Les composantes publiées non dessinées sont gardées AVEC leur raison, jamais perdues.
+    const undrawn = RING_STRUCTURES['jupiter']!.undrawn!;
+    expect(undrawn.map((b) => b.feature)).toEqual([
+      'Halo',
+      'Amalthea Gossamer Ring',
+      'Thebe Gossamer Ring',
+      'Thebe Extension',
+    ]);
+    expect(undrawn.find((b) => b.feature === 'Halo')!.innerKm).toBe(100000);
+    for (const b of undrawn) expect(b.reason).toBe('no-size-distribution');
   });
 
   it('les rayons de référence sont ceux du catalogue', () => {

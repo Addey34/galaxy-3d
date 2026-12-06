@@ -1000,4 +1000,25 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Sem curva de luz: a duração, ou a profundidade e a razão de raios juntas, não são publicadas.',
   'tr.lc.axisX': 'horas desde o meio do trânsito',
   'tr.lc.axisY': 'fluxo relativo',
+  // ── anneau de poussière (GAL-DUST-RINGS-001) ──
+  'bi.ring.label': 'Anel principal: como é desenhado',
+  'bi.ring.hint':
+    'O anel principal é uma camada de grãos de poeira. A Galaxy o desenha como a luz que esses grãos espalham em sua direção, a partir de um modelo publicado ajustado a imagens da Voyager e da Galileo (Brooks et al. 2004). A poeira envia quase toda a luz para a frente, então o anel só é visível quando se olha de volta para o Sol através dele, e é sempre muito fraco.',
+  'bi.ring.now':
+    'Agora: ângulo de difusão {theta}° (0° é direto para o Sol), anel visto a {open}° acima do seu plano, brilho I/F de cerca de {iof} (1 é uma superfície branca ao sol). {regime}.',
+  'bi.ring.nowOutside':
+    'Agora: ângulo de difusão {theta}°. {regime}: o anel não é desenhado.',
+  'bi.ring.regime.constrained':
+    'Dentro dos ângulos medidos pela Voyager e pela Galileo (1,4 a 6,2°)',
+  'bi.ring.regime.model':
+    'Dentro da tabela do modelo (0,3 a 30°) mas fora dos ângulos medidos',
+  'bi.ring.regime.outside': 'Fora da tabela do modelo (0,3 a 30°)',
+  'bi.ring.missing':
+    'Não desenhados: o halo, os anéis gossamer e a extensão de Tebe (nenhuma distribuição de tamanhos foi ajustada para eles, e a do anel principal não se aplicaria), a estrutura radial do anel principal e sua espessura. O modelo contém apenas a poeira, e sua tabela termina em 30° de difusão.',
+  'bi.ring.assisted': 'Vista assistida (brilho ×{gain})',
+  'bi.ring.assistedNote':
+    'Uma ajuda de instrumento, não o que mostraria um olho ou uma câmera com exposição normal: ela multiplica o brilho do anel para que possa ser visto. A dependência do ângulo de visão continua sendo a medida. Ela é desligada a cada vez que você abre esta ficha.',
+  'bi.ring.centre':
+    'A leitura acima é feita na direção do centro do planeta; a imagem, por sua vez, é calculada em cada ponto do anel, com o ângulo real nesse ponto.',
+  'bi.ring.sources': 'Fontes',
 };

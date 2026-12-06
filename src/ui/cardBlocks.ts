@@ -27,6 +27,7 @@ import { setupNotablePlacesBlock } from './notablePlacesBlock';
 import type { ObservationActions } from './observationAccess';
 import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
+import { setupRingBlock } from './ringBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
 
 export function setupCardBlocks(
@@ -40,6 +41,7 @@ export function setupCardBlocks(
   setupAtmosphereBlock(api, bodyInfo);
   setupCitiesBlock(api, bodyInfo);
   setupNotablePlacesBlock(api, bodyInfo);
+  setupRingBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

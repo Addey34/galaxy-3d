@@ -434,7 +434,8 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
       phaseText = t('tr.phaseNoSigma', { v: fmtFixed(ph.phase, 4) });
     else if (!ph.known)
       phaseText = t('tr.phaseUnknown', {
-        b: fmt(ph.sigmaBound * 100, 2),
+        // Au-delà de l'orbite entière, la phase ne veut plus rien dire : plafonné à 100 %.
+        b: fmt(Math.min(ph.sigmaBound * 100, 100), 2),
         n: fmt(Math.abs(Math.round(ph.epoch)), 3),
       });
     else
@@ -554,7 +555,7 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     const note = el('p', 'sv-note');
     note.textContent = t('tr.geo.note', { k: fmt(k, 3) });
     geoBox.append(note);
-    if (k * STAR_R < 2) {
+    if (onDiagram && k * STAR_R < 2) {
       const tiny = el('p', 'sv-note');
       tiny.textContent = t('tr.geo.tiny');
       geoBox.append(tiny);

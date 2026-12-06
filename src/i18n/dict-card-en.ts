@@ -1017,6 +1017,27 @@ export const cardEn = {
     'No light curve: the duration, or both the depth and the radius ratio, are not published.',
   'tr.lc.axisX': 'hours from mid-transit',
   'tr.lc.axisY': 'relative flux',
+  // ── anneau de poussière (GAL-DUST-RINGS-001) ──
+  'bi.ring.label': 'Main ring: how it is drawn',
+  'bi.ring.hint':
+    'The main ring is a sheet of dust grains. Galaxy draws it as the light those grains scatter toward you, from a published model fitted to Voyager and Galileo images (Brooks et al. 2004). Dust sends most of its light forward, so the ring is visible almost only when you look back toward the Sun through it, and it is always very faint.',
+  'bi.ring.now':
+    'Now: angle of diffusion {theta}° (0° is straight toward the Sun), ring seen {open}° above its plane, brightness I/F about {iof} (1 is a white surface in sunlight). {regime}.',
+  'bi.ring.nowOutside':
+    'Now: angle of diffusion {theta}°. {regime}: the ring is not drawn.',
+  'bi.ring.regime.constrained':
+    'Inside the angles measured by Voyager and Galileo (1.4 to 6.2°)',
+  'bi.ring.regime.model':
+    'Inside the model table (0.3 to 30°) but outside the measured angles',
+  'bi.ring.regime.outside': 'Outside the model table (0.3 to 30°)',
+  'bi.ring.missing':
+    'Not drawn: the halo, the gossamer rings and the extension of Thebe (no particle size distribution has been fitted for them, and the one of the main ring would not apply), the radial structure of the main ring and its thickness. The model holds the dust only, and its table stops at 30° of diffusion.',
+  'bi.ring.assisted': 'Assisted view (brightness ×{gain})',
+  'bi.ring.assistedNote':
+    'An instrument aid, not what an eye or a camera at normal exposure would show: it multiplies the ring’s brightness so that it can be seen. The dependence on the viewing angle stays the measured one. It is off each time you open this card.',
+  'bi.ring.centre':
+    'The reading above is taken toward the centre of the planet; the image itself is computed at every point of the ring, from the real angle at that point.',
+  'bi.ring.sources': 'Sources',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

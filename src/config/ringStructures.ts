@@ -50,6 +50,16 @@ export interface RingStructure {
   readonly bands: readonly PublishedRingBand[];
   /** Ce que le disque ne dessine PAS, dit tel quel (clés de phrases `ring.*`). */
   readonly notDrawn: readonly string[];
+  /**
+   * Anneau de POUSSIÈRE rendu par diffusion angulaire (GAL-DUST-RINGS-001) au lieu d'une opacité : la lumière diffusée
+   * vient d'une table publiée de la fonction de phase (`core/ringScattering`), `table` est son identifiant. Une telle
+   * structure est dessinable même si 1 - exp(-tau) est sous le seuil de 1/255 : ce n'est pas une opacité.
+   */
+  readonly scattering?: { readonly table: string };
+  /** Composantes publiées que le disque ne dessine pas faute de modèle de diffusion justifié (bande + raison). */
+  readonly undrawn?: readonly (PublishedRingBand & {
+    readonly reason: string;
+  })[];
 }
 
 /** Ligne « frontière médiane + largeur » du PDS. */
@@ -147,13 +157,20 @@ export const NEPTUNE_RINGS: RingStructure = {
   notDrawn: ['ring.arcs', 'ring.neptune-unnamed', 'ring.dust-forward'],
 };
 
+/**
+ * Jupiter : seul l'anneau PRINCIPAL est dessiné, par diffusion de la poussière (Brooks et al. 2004). Le halo, les anneaux
+ * gossamer et l'extension de Thébé sont publiés dans le même tableau mais ne sont PAS dessinés : aucune distribution de
+ * tailles ni fonction de phase n'a été ajustée pour eux dans les sources lues (Brooks 2004 : « main ring » seulement ;
+ * Throop et al. 2004 : halo et gossamer non détectés au-dessus de la lumière parasite de la planète par Cassini ISS), et
+ * leur transposer celle de l'anneau principal serait une hypothèse non justifiée (tailles et épaisseurs différentes).
+ */
 export const JUPITER_RINGS: RingStructure = {
   id: 'jupiter',
   planetRadiusKm: 71492,
-  span: { innerKm: 100000, outerKm: 270000 },
+  span: { innerKm: 122400, outerKm: 129100 },
   reflectance: 0.05,
   reflectanceNote:
-    'poussière rougeâtre (de Pater et al. 2018) ; valeur de représentation, non reprise d’une mesure',
+    'inutilisée : l’anneau est rendu par diffusion (table de Mie de Brooks et al. 2004), pas par une réflectance',
   sources: [
     {
       label:
@@ -161,19 +178,37 @@ export const JUPITER_RINGS: RingStructure = {
       url: 'https://pds-rings.seti.org/jupiter/jupiter_rings_table.html',
     },
     {
+      label:
+        'Brooks, Esposito, Showalter et Throop 2004, Icarus 170, 35 (fonction de phase)',
+      url: 'https://doi.org/10.1016/j.icarus.2004.03.003',
+    },
+    {
       label: 'Burns et al. 1999, Science 284, 1146',
       url: 'https://doi.org/10.1126/science.284.5417.1146',
     },
   ],
-  bands: [
-    bounded('Halo', 100000, 122400, 1e-6),
-    // « < 8 x 10^-6 » : borne supérieure.
-    bounded('Main Ring', 122400, 129100, 8e-6, 'upper-bound'),
-    bounded('Amalthea Gossamer Ring', 122400, 181350, 5e-7),
-    bounded('Thebe Gossamer Ring', 122400, 221900, 1e-7),
-    bounded('Thebe Extension', 221900, 270000, 1e-9),
+  // « < 8 x 10^-6 » : borne supérieure ; le rendu utilise tau = 7,2e-6 de l'ajustement de Brooks et al. (compatible).
+  bands: [bounded('Main Ring', 122400, 129100, 8e-6, 'upper-bound')],
+  scattering: { table: 'jupiterMain' },
+  undrawn: [
+    {
+      ...bounded('Halo', 100000, 122400, 1e-6),
+      reason: 'no-size-distribution',
+    },
+    {
+      ...bounded('Amalthea Gossamer Ring', 122400, 181350, 5e-7),
+      reason: 'no-size-distribution',
+    },
+    {
+      ...bounded('Thebe Gossamer Ring', 122400, 221900, 1e-7),
+      reason: 'no-size-distribution',
+    },
+    {
+      ...bounded('Thebe Extension', 221900, 270000, 1e-9),
+      reason: 'no-size-distribution',
+    },
   ],
-  notDrawn: ['ring.thickness', 'ring.dust-forward'],
+  notDrawn: ['ring.thickness', 'ring.radial-structure', 'ring.halo-gossamer'],
 };
 
 /** Opacité de la bande la plus opaque, en incidence normale (1 - exp(-tau)). */
@@ -183,7 +218,10 @@ export function peakOpacity(structure: RingStructure): number {
 
 /** La structure est-elle assez opaque pour qu'un écran la montre ? Sinon la fiche du corps ne déclare pas d'anneau. */
 export function isDrawable(structure: RingStructure): boolean {
-  return peakOpacity(structure) >= DISPLAY_OPACITY_FLOOR;
+  return (
+    structure.scattering !== undefined ||
+    peakOpacity(structure) >= DISPLAY_OPACITY_FLOOR
+  );
 }
 
 export const RING_STRUCTURES: Readonly<Record<string, RingStructure>> = {
