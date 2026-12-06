@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "neptune-triton-system",
+  "title": {
+    "en": "Neptune and Triton: a captured moon",
+    "fr": "Neptune et Triton, une lune capturée",
+    "es": "Neptuno y Tritón, una luna capturada",
+    "pt-BR": "Netuno e Tritão, uma lua capturada"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "neptune",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Neptune. NASA reports winds that can be three times stronger than Jupiter’s, at more than 2,000 km/h, and at least five main rings and four prominent ring arcs. Galaxy shows the disc as a texture map: it simulates neither the winds nor the rings, and the clouds do not move.",
+        "fr": "Neptune. La NASA signale des vents qui peuvent être trois fois plus forts que ceux de Jupiter, à plus de 2 000 km/h, et au moins cinq anneaux principaux et quatre arcs d’anneau marqués. Galaxy montre le disque comme une carte de texture : il ne simule ni les vents ni les anneaux, et les nuages ne bougent pas.",
+        "es": "Neptuno. La NASA informa de vientos que pueden ser tres veces más fuertes que los de Júpiter, a más de 2 000 km/h, y de al menos cinco anillos principales y cuatro arcos de anillo destacados. Galaxy muestra el disco como un mapa de textura: no simula ni los vientos ni los anillos, y las nubes no se mueven.",
+        "pt-BR": "Netuno. A NASA informa ventos que podem ser três vezes mais fortes que os de Júpiter, a mais de 2 000 km/h, e pelo menos cinco anéis principais e quatro arcos de anel proeminentes. O Galaxy mostra o disco como um mapa de textura: não simula nem os ventos nem os anéis, e as nuvens não se movem."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "triton",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Triton, Neptune’s largest moon. NASA calls it the only large moon in the solar system on a retrograde orbit, opposite to its planet’s rotation. At this real scale Triton is a tiny disc next to Neptune: the camera is now beside it. Positions come from the Horizons trajectories.",
+        "fr": "Triton, la plus grande lune de Neptune. La NASA la décrit comme la seule grande lune du Système solaire sur une orbite rétrograde, opposée à la rotation de sa planète. À cette échelle réelle, Triton n’est qu’un minuscule disque près de Neptune : la caméra est maintenant à côté d’elle. Les positions viennent des trajectoires d’Horizons.",
+        "es": "Tritón, la mayor luna de Neptuno. La NASA la describe como la única luna grande del Sistema Solar con órbita retrógrada, opuesta a la rotación de su planeta. A esta escala real, Tritón es un diminuto disco junto a Neptuno: la cámara está ahora a su lado. Las posiciones proceden de las trayectorias de Horizons.",
+        "pt-BR": "Tritão, a maior lua de Netuno. A NASA a descreve como a única grande lua do Sistema Solar em órbita retrógrada, oposta à rotação de seu planeta. Nesta escala real, Tritão é um minúsculo disco ao lado de Netuno: a câmera está agora ao lado dela. As posições vêm das trajetórias do Horizons."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Why such an orbit? Scientists think Triton is a Kuiper Belt object captured by Neptune’s gravity millions of years ago (NASA). That is a hypothesis; NASA notes the capture mechanism is not established. Voyager 2 measured a surface temperature of about minus 235 °C.",
+        "fr": "Pourquoi une telle orbite ? Les scientifiques pensent que Triton est un objet de la ceinture de Kuiper capturé par la gravité de Neptune il y a des millions d’années (NASA). C’est une hypothèse ; la NASA note que le mécanisme de capture n’est pas établi. Voyager 2 a mesuré une température de surface d’environ moins 235 °C.",
+        "es": "¿Por qué una órbita así? Los científicos piensan que Tritón es un objeto del cinturón de Kuiper capturado por la gravedad de Neptuno hace millones de años (NASA). Es una hipótesis; la NASA señala que el mecanismo de captura no está establecido. La Voyager 2 midió una temperatura superficial de unos menos 235 °C.",
+        "pt-BR": "Por que uma órbita assim? Os cientistas acham que Tritão é um objeto do cinturão de Kuiper capturado pela gravidade de Netuno há milhões de anos (NASA). É uma hipótese; a NASA observa que o mecanismo de captura não está estabelecido. A Voyager 2 mediu uma temperatura de superfície de cerca de menos 235 °C."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Hili",
+      "frameKm": 900
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hili, listed by the IAU as a plume at 57° S. Observation: Voyager 2 found active geysers on Triton in 1989, and NASA says they spew icy material more than 8 km upward. A JPL image shows about 50 dark plumes or wind streaks on the south polar surface, thought to come from geysers. Galaxy does not draw plumes or streaks: only the Voyager 2 map and the names are shown. The Voyager 2 flyby tour shows the pass itself.",
+        "fr": "Hili, listée par l’UAI comme un panache à 57° S. Observation : Voyager 2 a trouvé des geysers actifs sur Triton en 1989, et la NASA indique qu’ils projettent de la matière glacée à plus de 8 km de haut. Une image du JPL montre une cinquantaine de panaches sombres ou de traînées de vent sur la surface polaire sud, que l’on pense issues de geysers. Galaxy ne dessine ni panaches ni traînées : seuls la carte de Voyager 2 et les noms sont montrés. La visite du survol de Voyager 2 montre le passage lui-même.",
+        "es": "Hili, catalogada por la UAI como una pluma a 57° S. Observación: la Voyager 2 encontró géiseres activos en Tritón en 1989, y la NASA indica que lanzan material helado a más de 8 km de altura. Una imagen del JPL muestra unas 50 plumas oscuras o estelas de viento en la superficie polar sur, que se cree proceden de géiseres. Galaxy no dibuja plumas ni estelas: solo se muestran el mapa de la Voyager 2 y los nombres. La visita del sobrevuelo de la Voyager 2 muestra el paso en sí.",
+        "pt-BR": "Hili, catalogada pela UAI como uma pluma a 57° S. Observação: a Voyager 2 encontrou gêiseres ativos em Tritão em 1989, e a NASA diz que lançam material gelado a mais de 8 km de altura. Uma imagem do JPL mostra cerca de 50 plumas escuras ou rastros de vento na superfície polar sul, que se acredita virem de gêiseres. O Galaxy não desenha plumas nem rastros: apenas o mapa da Voyager 2 e os nomes são mostrados. A visita do sobrevoo da Voyager 2 mostra a passagem em si."
+      }
+    }
+  ]
+}

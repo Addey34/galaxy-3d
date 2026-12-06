@@ -9377,3 +9377,11 @@ Quatre points, chacun avec sa mesure ; ce qui n'a pas été démontré n'a pas �
 
 **Visibilité côté nuit** : le repère de formation se pose et se lit même sur la face non éclairée (vérifié sur Titan) ; la scène n'est PAS éclairée artificiellement (éclairage astronomique et date simulée respectés), donc le terrain d'une mer de Titan peut rester noir à la date courante. La prévenance (« la rotation de Titan n'est pas datée dans la scène ») reste dans les légendes et les notes ; faire avancer le temps éclaire le lieu.
 
+## Les géantes de glace (GAL-ICE-GIANTS-001)
+
+**Deux visites** (`uranus-sideways-system`, `neptune-triton-system`) complètent `voyager2-giants` sans la dupliquer : celle-ci raconte le passage, celles-là regardent ce qu'il a laissé. Uranus : inclinaison de 97,77 degrés et rotation rétrograde (NASA), disque = carte Hubble OPAL (observation, pas image en direct), scène réglée sur l'instant du plus près de Voyager 2 (`jumpToMissionEvent`), Miranda (Verona Rupes), Ariel (Kachina Chasmata), Titania (Messina Chasmata), puis la limite : TOUS les noms de l'UAI de Miranda (18), Ariel (26), Titania (18), Umbriel (13) et Obéron (10) sont au sud de l'équateur (dérivé du gazetteer, vérifié par script), donc aucune carte complète n'est prétendue. Neptune : vents, anneaux (NASA), Triton rétrograde, hypothèse de capture dite hypothèse, Hili.
+
+**Ce que la scène ne simule pas, dit dans les légendes** : les anneaux d'Uranus et de Neptune (seul Saturne en porte un dans `registry/entities`, vérifié), les saisons, la météo, les panaches de Triton. Aucun anneau ni trajectoire n'a été inventé. Le décompte des lunes n'est PAS cité : les pages NASA se contredisent (28/29 pour Uranus, 13/16 pour Neptune) ; la fiche de la planète porte déjà le sien, daté. La hauteur de Verona Rupes est une estimation (APOD, environ 20 km), dite telle. Une page NASA sur Uranus attribue une Grande Tache sombre à Voyager 2 : non reprise (cette tache est neptunienne).
+
+**Lieux remarquables** (`config/notablePlaces.json`, bloc de GAL-MOONS-DEPTH-001, aucun code) : Verona Rupes (Miranda), Kachina Chasmata (Ariel), Messina Chasmata (Titania), Hili (Triton) : 15 lieux sur 12 lunes. Un temps-lapse de Triton a été essayé puis retiré : à l'échelle vraie Triton est sous le pixel à 14 rayons, la scène ne montrait rien.
+

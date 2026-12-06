@@ -171,6 +171,79 @@
           }
         ]
       }
+    ],
+    "miranda": [
+      {
+        "name": "Verona Rupes",
+        "note": {
+          "en": "An IAU-named cliff. NASA’s Astronomy Picture of the Day estimates it at about 20 km deep from Voyager 2’s 1986 image, the only spacecraft view: an estimate, not a surveyed height.",
+          "fr": "Une falaise nommée par l’UAI. L’Astronomy Picture of the Day de la NASA l’estime à environ 20 km de haut d’après l’image de Voyager 2 de 1986, la seule vue d’une sonde : une estimation, pas une hauteur relevée.",
+          "es": "Un acantilado nombrado por la UAI. La Astronomy Picture of the Day de la NASA lo estima en unos 20 km de altura a partir de la imagen de la Voyager 2 de 1986, la única vista de una sonda: una estimación, no una altura medida.",
+          "pt-BR": "Um penhasco nomeado pela UAI. A Astronomy Picture of the Day da NASA o estima em cerca de 20 km de altura a partir da imagem da Voyager 2 de 1986, a única vista de uma sonda: uma estimativa, não uma altura medida."
+        },
+        "sources": [
+          {
+            "label": "NASA APOD 2020-11-29",
+            "url": "https://science.nasa.gov/image-article/apod-2020-november-29-verona-rupes-tallest-known-cliff-in-the-solar-system"
+          }
+        ]
+      }
+    ],
+    "ariel": [
+      {
+        "name": "Kachina Chasmata",
+        "note": {
+          "en": "A canyon system listed by the IAU at 622 km. JPL describes Ariel’s surface as crossed by numerous valleys and fault scarps; the best Voyager 2 picture resolves 2.4 km.",
+          "fr": "Un système de canyons que l’UAI liste à 622 km. Le JPL décrit la surface d’Ariel comme traversée de nombreuses vallées et d’escarpements de faille ; la meilleure image de Voyager 2 résout 2,4 km.",
+          "es": "Un sistema de cañones que la UAI cataloga con 622 km. El JPL describe la superficie de Ariel como cruzada por numerosos valles y escarpes de falla; la mejor imagen de la Voyager 2 resuelve 2,4 km.",
+          "pt-BR": "Um sistema de cânions que a UAI cataloga com 622 km. O JPL descreve a superfície de Ariel como cruzada por numerosos vales e escarpas de falha; a melhor imagem da Voyager 2 resolve 2,4 km."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA01534",
+            "url": "https://www.jpl.nasa.gov/images/pia01534-ariels-densely-pitted-surface/"
+          }
+        ]
+      }
+    ],
+    "titania": [
+      {
+        "name": "Messina Chasmata",
+        "note": {
+          "en": "The largest canyon system the IAU lists for Titania, 1,492 km in the catalogue. JPL says the most prominent features of Titania are fault valleys that stretch across it.",
+          "fr": "Le plus grand système de canyons que l’UAI liste pour Titania, 1 492 km dans le catalogue. Le JPL indique que les traits les plus marqués de Titania sont des vallées de faille qui la traversent.",
+          "es": "El mayor sistema de cañones que la UAI cataloga para Titania, 1 492 km en el catálogo. El JPL dice que los rasgos más destacados de Titania son valles de falla que la atraviesan.",
+          "pt-BR": "O maior sistema de cânions que a UAI cataloga para Titania, 1 492 km no catálogo. O JPL diz que os traços mais marcantes de Titania são vales de falha que a atravessam."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA01979",
+            "url": "https://www.jpl.nasa.gov/images/pia01979-full-disk-view-of-titania"
+          }
+        ]
+      }
+    ],
+    "triton": [
+      {
+        "name": "Hili",
+        "frameKm": 900,
+        "note": {
+          "en": "Listed by the IAU as a plume. Voyager 2 found active geysers on Triton in 1989; a JPL image shows about 50 dark plumes or wind streaks on the south polar surface, thought to come from geysers.",
+          "fr": "Listée par l’UAI comme un panache. Voyager 2 a trouvé des geysers actifs sur Triton en 1989 ; une image du JPL montre une cinquantaine de panaches sombres ou de traînées de vent sur la surface polaire sud, que l’on pense issues de geysers.",
+          "es": "Catalogada por la UAI como una pluma. La Voyager 2 encontró géiseres activos en Tritón en 1989; una imagen del JPL muestra unas 50 plumas oscuras o estelas de viento en la superficie polar sur, que se cree proceden de géiseres.",
+          "pt-BR": "Catalogada pela UAI como uma pluma. A Voyager 2 encontrou gêiseres ativos em Tritão em 1989; uma imagem do JPL mostra cerca de 50 plumas escuras ou rastros de vento na superfície polar sul, que se acredita virem de gêiseres."
+        },
+        "sources": [
+          {
+            "label": "NASA/JPL PIA00060",
+            "url": "https://www.jpl.nasa.gov/images/pia00060-triton-false-color-of-cantaloupe-terrain/"
+          },
+          {
+            "label": "NASA Science, Triton",
+            "url": "https://science.nasa.gov/neptune/moons/triton/"
+          }
+        ]
+      }
     ]
   }
 }
