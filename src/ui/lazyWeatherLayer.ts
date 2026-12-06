@@ -28,14 +28,21 @@ import {
   MODEL_WEATHER_SPECS,
   type ModelWeatherSpec,
 } from './modelWeatherSpecs';
+import { OBSERVED_WEATHER_SPECS } from './observedWeatherSpecs';
 
-type LazyLayerSpec = Pick<
-  ModelWeatherSpec,
-  'id' | 'labelKey' | 'noteKey' | 'reading' | 'family'
->;
+/**
+ * `reading` absent : couche sans grille échantillonnable (satellite), le mandataire n'a pas d'`inspect`, comme la
+ * couche réelle. `family` suit le diagnostic de la couche réelle.
+ */
+type LazyLayerSpec = Pick<ModelWeatherSpec, 'id' | 'labelKey' | 'noteKey'> & {
+  readonly reading?: ModelWeatherSpec['reading'];
+  readonly family: ModelWeatherSpec['family'] | 'observed';
+};
 
 /** La lecture d'une couche masquée : même forme que `readScalar` / `readWind` (`core/meteoInspect`) pour `inactive`. */
-function inactiveReading(reading: LazyLayerSpec['reading']): FieldReading {
+function inactiveReading(
+  reading: NonNullable<LazyLayerSpec['reading']>
+): FieldReading {
   const base = {
     availability: 'inactive' as const,
     provenance: null,
@@ -81,6 +88,7 @@ export function lazyWeatherLayer(
     stateCb?.(next);
   };
 
+  const reading = spec.reading;
   const start = (): void => {
     if (disposed || real || pending) return;
     push('loading');
@@ -152,8 +160,10 @@ export function lazyWeatherLayer(
         phase,
         updatedAt: Date.now(),
       },
-    inspect: (lat, lon) =>
-      real?.inspect ? real.inspect(lat, lon) : inactiveReading(spec.reading),
+    inspect: reading
+      ? (lat, lon) =>
+          real?.inspect ? real.inspect(lat, lon) : inactiveReading(reading)
+      : undefined,
     dispose: () => {
       // Idempotent : le second appel ne refait rien (la couche réelle ne se libère qu'une fois).
       if (disposed) return;
@@ -182,6 +192,26 @@ export function lazyModelWeatherLayer(
   return lazyWeatherLayer(spec, () =>
     import('./modelWeatherLayers').then((m) =>
       m.setupModelWeatherLayer(id, api)
+    )
+  );
+}
+
+/**
+ * La couche satellite `id` (pluie, température de l'air ou de la mer), chargée à la demande ; `null` quand son
+ * réglage la désactive. Refuse une couche allumée au démarrage : le panneau l'activerait avant l'arrivée du code.
+ */
+export function lazyObservedWeatherLayer(
+  api: PublicAPI,
+  id: string
+): WeatherLayerHandle | null {
+  const spec = OBSERVED_WEATHER_SPECS.find((s) => s.id === id);
+  if (!spec) throw new Error(`couche météo satellite inconnue : ${id}`);
+  if (!spec.enabled) return null;
+  if (spec.initial)
+    throw new Error(`couche météo ${id} allumée au départ : non différable`);
+  return lazyWeatherLayer(spec, () =>
+    import('./observedWeatherLayers').then((m) =>
+      m.setupObservedWeatherLayer(id, api)
     )
   );
 }
