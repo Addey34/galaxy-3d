@@ -1027,4 +1027,12 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.ring.centre':
     'La lectura de arriba se toma hacia el centro del planeta; la imagen, en cambio, se calcula en cada punto del anillo, con el ángulo real en ese punto.',
   'bi.ring.sources': 'Fuentes',
+  // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.menu.tours': 'Visitas guiadas ›',
+  'webxr.menu.toursTitle': 'Visitas guiadas',
+  'webxr.menu.toursHint': 'Gatillo: iniciar · (parcial): pasos omitidos',
+  'webxr.menu.next': 'Más visitas ›',
+  'webxr.menu.prev': '‹ Visitas anteriores',
+  'webxr.menu.back': 'Volver a los destinos',
+  'webxr.menu.partial': '(parcial)',
 };

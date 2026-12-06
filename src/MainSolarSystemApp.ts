@@ -984,7 +984,9 @@ function wireChrome(): {
       sceneSystem,
       animationSystem,
       planetNav,
-      bodyNames
+      bodyNames,
+      // Le lecteur est créé plus bas ; l'appel n'a lieu qu'à un geste dans un casque, bien après.
+      (id) => tourPlayer.start(id)
     );
     const exploTourNudge = setupExploTourNudge();
     const modeSwitcher = setupModeSwitcher(

@@ -32,7 +32,7 @@ import {
   type XRInfoPanel,
 } from './webxrInfoPanel';
 import { createComfortFade } from './webxrComfort';
-import { createDestinationMenu } from './webxrMenu';
+import { createDestinationMenu, type MenuEntry } from './webxrMenu';
 import {
   xrTourBridge,
   type FocusRequest,
@@ -48,7 +48,17 @@ import { CAMERA_SETTINGS } from '@/config/engine';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import { bodyDisplayName } from '@/i18n/bodyText';
-import { t } from '@/i18n';
+import { getLocale, t } from '@/i18n';
+import tourCatalogue from 'virtual:tour-catalogue';
+import {
+  BACK_ROW,
+  NEXT_ROW,
+  PREV_ROW,
+  TOURS_ROW,
+  clampPage,
+  tourIdOfRow,
+  tourMenuRows,
+} from '@/core/xrTourMenu';
 import * as THREE from 'three';
 import { formatFixed } from './localNumber';
 
@@ -64,7 +74,9 @@ export function attachWebXR(
   animationSystem: AnimationSystem,
   nav: PlanetNavigation,
   bodyNames: ReadonlySet<string>,
-  getMode: () => 'educ' | 'explo'
+  getMode: () => 'educ' | 'explo',
+  /** Lance une visite guidée (GAL-XR-TOUR-ENTRY-001) ; absent : le menu ne propose pas les visites. */
+  startTour?: (id: string) => Promise<boolean>
 ): void {
   const catalog = flattenBodies(CELESTIAL_CONFIG);
   {
@@ -74,14 +86,13 @@ export function attachWebXR(
     const captionPanel: XRInfoPanel = createInfoPanel(CAPTION_PANEL);
     scene.scene.add(captionPanel.mesh);
     // Les destinations : étoile, planètes, Lune (liste du catalogue, jamais recopiée à la main).
-    const menu = createDestinationMenu(
-      [...catalog.entries()]
-        .filter(
-          ([name, c]) =>
-            c.kind === 'star' || c.kind === 'planet' || name === 'moon'
-        )
-        .map(([name]) => ({ name, label: bodyDisplayName(name) }))
-    );
+    const menuEntries: MenuEntry[] = [...catalog.entries()]
+      .filter(
+        ([name, c]) =>
+          c.kind === 'star' || c.kind === 'planet' || name === 'moon'
+      )
+      .map(([name]) => ({ name, label: bodyDisplayName(name) }));
+    const menu = createDestinationMenu(menuEntries);
     scene.scene.add(menu.mesh);
     const fade = createComfortFade();
     scene.scene.add(fade.mesh);
@@ -120,6 +131,99 @@ export function attachWebXR(
     let unsubFrame: (() => void) | null = null;
     let lastTime: number | null = null;
     let placeMenu = false;
+    /** Page du menu : les destinations, ou une page de visites guidées. */
+    let menuPage: 'destinations' | number = 'destinations';
+    /** Désabonnement d'une visite à lancer dès que la précédente est refermée (« changer de visite »). */
+    let cancelPendingStart: (() => void) | null = null;
+
+    const baseDestinations = menuEntries;
+    const showsTours = (): boolean =>
+      startTour !== undefined && tourCatalogue.length > 0;
+    const destinationRows = (): MenuEntry[] =>
+      showsTours()
+        ? [
+            ...baseDestinations,
+            { name: TOURS_ROW, label: t('webxr.menu.tours') },
+          ]
+        : [...baseDestinations];
+    const tourSources = (): {
+      id: string;
+      title: string;
+      xrLimits: readonly string[];
+    }[] =>
+      tourCatalogue.map((entry) => ({
+        id: entry.id,
+        title: entry.title[getLocale()] ?? entry.title.en,
+        xrLimits: entry.xrLimits,
+      }));
+    /** Affiche les destinations (page 0 du menu) ou une page de visites ; la place du panneau ne change pas. */
+    const showMenuPage = (page: 'destinations' | number): void => {
+      if (page === 'destinations') {
+        menuPage = 'destinations';
+        menu.setEntries(destinationRows());
+        menu.setTexts(t('webxr.menu.title'), t('webxr.menu.hint'));
+        return;
+      }
+      const sources = tourSources();
+      menuPage = clampPage(page, sources.length);
+      menu.setEntries(
+        tourMenuRows(sources, menuPage, {
+          next: t('webxr.menu.next'),
+          prev: t('webxr.menu.prev'),
+          back: t('webxr.menu.back'),
+          partial: t('webxr.menu.partial'),
+        })
+      );
+      menu.setTexts(t('webxr.menu.toursTitle'), t('webxr.menu.toursHint'));
+    };
+    /**
+     * Démarre la visite choisie. Une visite déjà en cours est d'abord refermée (même commande que la prise
+     * gauche) et la nouvelle part quand le pont dit qu'elle est close : le lecteur refuse un second départ.
+     */
+    const launchTour = (id: string): void => {
+      if (!startTour) return;
+      cancelPendingStart?.();
+      cancelPendingStart = null;
+      const mine = sessionId;
+      const go = (): void => {
+        if (mine !== sessionId) return;
+        void startTour(id).catch((error: unknown) =>
+          Logger.warn('[webxr] visite non démarrée', error)
+        );
+      };
+      if (!xrTourBridge.current()) return go();
+      let unsub: (() => void) | null = null;
+      let done = false;
+      const stop = (): void => {
+        done = true;
+        unsub?.();
+      };
+      cancelPendingStart = stop;
+      unsub = xrTourBridge.subscribe((view) => {
+        if (view !== null || done) return;
+        stop();
+        cancelPendingStart = null;
+        go();
+      });
+      if (!done) xrTourBridge.close();
+    };
+    const onMenuPick = (name: string): void => {
+      if (name === TOURS_ROW) return showMenuPage(0);
+      if (name === BACK_ROW) return showMenuPage('destinations');
+      if (name === NEXT_ROW && typeof menuPage === 'number')
+        return showMenuPage(menuPage + 1);
+      if (name === PREV_ROW && typeof menuPage === 'number')
+        return showMenuPage(menuPage - 1);
+      const tourId = tourIdOfRow(name);
+      if (tourId) {
+        menu.hide();
+        launchTour(tourId);
+        return;
+      }
+      menu.hide();
+      nav.selectBody(name);
+      requestTeleport({ body: name });
+    };
 
     /** Un saut demandé et pas encore appliqué : la légende attend, la visite aussi (`isFlying`). */
     const syncSettling = (): void => {
@@ -286,6 +390,9 @@ export function attachWebXR(
       captionPages = 1;
       placeCaption = false;
       placeMenu = false;
+      menuPage = 'destinations';
+      cancelPendingStart?.();
+      cancelPendingStart = null;
       messagesReady = false;
       xrTourBridge.onFocusRequest(null);
       xrTourBridge.setSettling(false);
@@ -303,6 +410,8 @@ export function attachWebXR(
           fading: fade.active,
           captionVisible: captionPanel.mesh.visible,
           menuVisible: menu.visible,
+          menuPage,
+          menuRows: menu.rowNames(),
           captionKey,
           captionLines,
           trace: [...trace],
@@ -428,9 +537,7 @@ export function attachWebXR(
             if (menu.visible) {
               const name = menu.pick(controllerRaycaster(c));
               if (name) {
-                menu.hide();
-                nav.selectBody(name);
-                requestTeleport({ body: name });
+                onMenuPick(name);
                 return true;
               }
             }
@@ -492,6 +599,7 @@ export function attachWebXR(
         if (placeMenu && messagesReady) {
           placeMenu = false;
           const dir = head.getWorldDirection(new THREE.Vector3());
+          showMenuPage('destinations');
           menu.show(
             headPos.clone().addScaledVector(dir, 1.1),
             t('webxr.menu.title'),

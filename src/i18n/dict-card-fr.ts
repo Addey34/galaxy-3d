@@ -1028,4 +1028,12 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.ring.centre':
     'Le relevé ci-dessus est pris en direction du centre de la planète ; l’image, elle, est calculée en chaque point de l’anneau, avec l’angle réel en ce point.',
   'bi.ring.sources': 'Sources',
+  // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.menu.tours': 'Visites guidées ›',
+  'webxr.menu.toursTitle': 'Visites guidées',
+  'webxr.menu.toursHint': 'Gâchette : lancer · (partiel) : étapes omises',
+  'webxr.menu.next': 'Autres visites ›',
+  'webxr.menu.prev': '‹ Visites précédentes',
+  'webxr.menu.back': 'Retour aux destinations',
+  'webxr.menu.partial': '(partiel)',
 };

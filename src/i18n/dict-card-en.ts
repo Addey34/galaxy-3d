@@ -1038,6 +1038,14 @@ export const cardEn = {
   'bi.ring.centre':
     'The reading above is taken toward the centre of the planet; the image itself is computed at every point of the ring, from the real angle at that point.',
   'bi.ring.sources': 'Sources',
+  // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.menu.tours': 'Guided tours ›',
+  'webxr.menu.toursTitle': 'Guided tours',
+  'webxr.menu.toursHint': 'Trigger: start · (partial): some steps skipped',
+  'webxr.menu.next': 'More tours ›',
+  'webxr.menu.prev': '‹ Previous tours',
+  'webxr.menu.back': 'Back to destinations',
+  'webxr.menu.partial': '(partial)',
 };
 
 export type CardMessageKey = keyof typeof cardEn;
