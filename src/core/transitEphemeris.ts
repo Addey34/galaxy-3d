@@ -40,6 +40,12 @@ export interface FrameClass {
   origin: 'barycentric' | 'heliocentric' | 'unstated';
   /** L'échelle ou l'origine est SUPPOSÉE (l'archive ne la dit pas en entier). */
   assumed: boolean;
+  /**
+   * Vrai : le temps est BARYCENTRIQUE (`BJD*`), l'origine est exacte et seule l'échelle (UTC ou TDB) se convertit. Faux :
+   * l'origine (Soleil, Terre, inconnue) n'est PAS corrigée vers le barycentre, elle est couverte par le plancher
+   * systématique : une approximation prudente, jamais une conversion exacte.
+   */
+  originExact: boolean;
   /** Erreur systématique résiduelle, en jours, ajoutée à l'incertitude de T0. */
   systematicDays: number;
 }
@@ -62,6 +68,7 @@ export function classifyFrame(label: string | null): FrameClass | null {
     scale,
     origin,
     assumed,
+    originExact: origin === 'barycentric',
     systematicDays: floorS / DAY_S,
   });
   switch (label) {
@@ -151,6 +158,22 @@ export interface TransitEphemeris {
   transiting: boolean;
   /** Erreur systématique du référentiel, en jours. */
   systematicDays: number;
+}
+
+/**
+ * Trois états, jamais confondus :
+ *  - `propagable` : T0 et période ont chacun une incertitude publiée, on propage ;
+ *  - `nominal` : l'éphéméride se calcule mais une incertitude manque : la phase est NOMINALE, aucune borne, rien à dessiner
+ *    comme une prédiction ;
+ *  - `refused` : pas d'éphéméride (voir `EphemerisRefusal`).
+ */
+export type EphemerisStatus = 'propagable' | 'nominal' | 'refused';
+export function ephemerisStatus(r: EphemerisResult): EphemerisStatus {
+  if (!r.ok) return 'refused';
+  return r.ephemeris.sigmaT0Days !== null &&
+    r.ephemeris.sigmaPeriodDays !== null
+    ? 'propagable'
+    : 'nominal';
 }
 
 export type EphemerisResult =
@@ -276,7 +299,8 @@ export interface Phase {
 export function phaseAt(e: TransitEphemeris, jdTdb: number): Phase {
   const epoch = epochAt(e, jdTdb);
   const phase = epoch - Math.floor(epoch);
-  const s = sigmas(e, Math.abs(Math.round(epoch)));
+  // L'incertitude se propage avec l'époque FRACTIONNAIRE (la distance réelle à T0), pas avec l'entier le plus proche.
+  const s = sigmas(e, Math.abs(epoch));
   const frac = (d: number | null) => (d === null ? null : d / e.periodDays);
   const sigmaBound = frac(s.sigmaBoundDays);
   return {
@@ -325,6 +349,30 @@ export function earthArrivalShiftDays(
   return (-along * LIGHT_SECONDS_PER_AU) / DAY_S;
 }
 
+/**
+ * Les deux sens de la conversion « instant à la Terre (ms UTC) » <-> « jours TDB au barycentre » ; `shiftDays(jdUtc)` donne
+ * le décalage de lumière `earthArrivalShiftDays` à ce jour (la Terre bouge, il dépend de la date). Deux corrections
+ * DISTINCTES : l'échelle de temps (TDB - UTC, ~69 s) et l'origine spatiale (Terre -> barycentre, jusqu'à 499 s). Le sens
+ * retour itère une fois : le décalage varie de moins d'une milliseconde sur la correction elle-même.
+ */
+export function barycentricJdFromEarthMs(
+  ms: number,
+  shiftDays: (jdUtc: number) => number
+): number {
+  const jdUtc = jdUtcFromDate(new Date(ms));
+  return jdUtc + tdbMinusUtcDays(jdUtc) - shiftDays(jdUtc);
+}
+export function earthMsFromBarycentricJd(
+  jdTdb: number,
+  shiftDays: (jdUtc: number) => number
+): number {
+  let jdUtc = jdTdb - tdbMinusUtcDays(jdTdb);
+  jdUtc = jdTdb - tdbMinusUtcDays(jdUtc);
+  // jdUtc approche l'instant à la Terre ; son décalage de lumière s'ajoute.
+  jdUtc += shiftDays(jdUtc);
+  return dateFromJdUtc(jdUtc).getTime();
+}
+
 /* ------------------------------------------------------------------ forme d'un transit */
 
 export interface ShapeInput {
@@ -351,6 +399,11 @@ export interface TransitModel {
   contacts: Contacts;
   /** Profondeur publiée et k² publiés mutuellement compatibles (à un facteur 2 près) ? null si l'un manque. */
   depthConsistent: boolean | null;
+  /**
+   * Transit rasant (b > 1 - k) : le disque de la planète n'est qu'en partie devant l'étoile ; k² SURESTIME alors la
+   * profondeur. Une profondeur tirée de k² est une BORNE HAUTE (`depthSource` = `ratioSquared`), la publiée reste la valeur.
+   */
+  grazing: boolean;
   /** Ce que le modèle ne contient pas : toujours dit à l'écran. */
   limbDarkening: false;
 }
@@ -362,18 +415,30 @@ export interface TransitModel {
  * sans profondeur NI rapport des rayons, il n'y a pas de modèle (null) : rien n'est inventé.
  */
 export function transitModel(input: ShapeInput): TransitModel | null {
-  const { ratio, depthPercent, durationHours, impact } = input;
+  const finite = (v: number | null): v is number =>
+    v !== null && Number.isFinite(v);
+  const durationHours = finite(input.durationHours)
+    ? input.durationHours
+    : null;
   if (durationHours === null || !(durationHours > 0)) return null;
+  const ratio = finite(input.ratio) && input.ratio > 0 ? input.ratio : null;
+  const impact =
+    finite(input.impact) && input.impact >= 0 ? input.impact : null;
+  // Pas de transit possible : le disque de la planète ne touche jamais celui de l'étoile.
+  if (ratio !== null && impact !== null && impact >= 1 + ratio) return null;
+  // Une profondeur physique est dans ]0, 1[ (une étoile entièrement masquée n'est pas un transit).
+  const depthPct = finite(input.depthPercent) ? input.depthPercent : null;
   const published =
-    depthPercent !== null && depthPercent > 0 ? depthPercent / 100 : null;
-  const fromRatio = ratio !== null && ratio > 0 ? ratio * ratio : null;
+    depthPct !== null && depthPct > 0 && depthPct < 100 ? depthPct / 100 : null;
+  const fromRatio = ratio !== null && ratio < 1 ? ratio * ratio : null;
   const depth = published ?? fromRatio;
   if (depth === null) return null;
   const durationDays = durationHours / 24;
+  const grazing = ratio !== null && impact !== null && impact > 1 - ratio;
   let contacts: Contacts = 'boxNoIngress';
   let ingressDays: number | null = null;
   if (ratio !== null && ratio > 0 && impact !== null && impact >= 0) {
-    if (impact >= 1 - ratio) {
+    if (grazing) {
       contacts = 'vShaped';
       ingressDays = durationDays / 2;
     } else {
@@ -394,8 +459,27 @@ export function transitModel(input: ShapeInput): TransitModel | null {
       published !== null && fromRatio !== null
         ? published / fromRatio > 0.5 && published / fromRatio < 2
         : null,
+    grazing,
     limbDarkening: false,
   };
+}
+
+/**
+ * Le transit est-il GÉOMÉTRIQUEMENT impossible avec ces paramètres publiés (b >= 1 + k) ? Distinct d'un modèle absent
+ * faute de données : ici les données existent et se contredisent avec un transit détecté.
+ */
+export function transitImpossible(
+  ratio: number | null,
+  impact: number | null
+): boolean {
+  return (
+    ratio !== null &&
+    impact !== null &&
+    Number.isFinite(ratio) &&
+    Number.isFinite(impact) &&
+    ratio > 0 &&
+    impact >= 1 + ratio
+  );
 }
 
 /** Flux relatif (1 = hors transit) à `dtDays` du milieu du transit. */
@@ -442,17 +526,23 @@ export function axisOverStarRadius(
  * heures, ou null si une donnée manque ou si le transit n'a pas lieu (b > 1 + k). Un contrôle de COHÉRENCE avec la durée
  * publiée, pas une source de durée : l'archive mêle parfois des publications.
  */
-export function impliedDuration(g: GeometryInput): number | null {
+export interface ImpliedDuration {
+  hours: number;
+  /** Vrai : l'excentricité n'est pas publiée, l'orbite est SUPPOSÉE circulaire (dit à l'écran). */
+  assumedCircular: boolean;
+}
+export function impliedDuration(g: GeometryInput): ImpliedDuration | null {
   const ar = axisOverStarRadius(g);
   if (ar === null || g.ratio === null || g.impact === null) return null;
-  // b = (a/R*) cos i (1 - e²) / (1 + e sin ω) (Winn 2010, éq. 7) ; circulaire sans e ni ω.
-  const ecc = g.eccentricity !== null && g.omegaDeg !== null;
-  const shape = ecc
-    ? (1 - (g.eccentricity as number) ** 2) /
-      (1 +
-        (g.eccentricity as number) *
-          Math.sin(((g.omegaDeg as number) * Math.PI) / 180))
-    : 1;
+  if (![g.periodDays, g.ratio, g.impact].every(Number.isFinite)) return null;
+  // Excentricité publiée non nulle sans argument du périastre : la durée ne se calcule pas, on ne suppose rien.
+  if (g.eccentricity !== null && g.eccentricity > 0 && g.omegaDeg === null)
+    return null;
+  const eccentric = g.eccentricity !== null && g.omegaDeg !== null;
+  // b = (a/R*) cos i (1 - e²) / (1 + e sin ω) (Winn 2010, éq. 7) ; circulaire sans e.
+  const e = eccentric ? (g.eccentricity as number) : 0;
+  const w = eccentric ? ((g.omegaDeg as number) * Math.PI) / 180 : 0;
+  const shape = (1 - e * e) / (1 + e * Math.sin(w));
   const cosI = g.impact / (ar * shape);
   if (!(cosI >= 0 && cosI < 1)) return null;
   const sinI = Math.sqrt(1 - cosI * cosI);
@@ -461,10 +551,6 @@ export function impliedDuration(g: GeometryInput): number | null {
   const arg = chord / (ar * sinI);
   if (!(arg < 1)) return null;
   let t = (g.periodDays / Math.PI) * Math.asin(arg);
-  if (g.eccentricity !== null && g.omegaDeg !== null) {
-    const e = g.eccentricity;
-    t *=
-      Math.sqrt(1 - e * e) / (1 + e * Math.sin((g.omegaDeg * Math.PI) / 180));
-  }
-  return t * 24;
+  if (eccentric) t *= Math.sqrt(1 - e * e) / (1 + e * Math.sin(w));
+  return { hours: t * 24, assumedCircular: g.eccentricity === null };
 }

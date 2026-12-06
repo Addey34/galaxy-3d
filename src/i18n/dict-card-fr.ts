@@ -893,6 +893,37 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Pour les positions à une date réelle, utilisez la scène elle-même : ses éphémérides couvrent les dates que la scène indique.',
   // ── fin du laboratoire ──
   // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.nominal':
+    'Calcul nominal : une incertitude manque dans l’archive, les temps ci-dessous n’en portent donc aucune et ne se lisent pas comme des prédictions.',
+  'tr.frameOrigin':
+    'Le temps n’est pas barycentrique (« {frame} ») : il n’est pas ramené au barycentre. Cet écart est couvert par le plancher systématique, une approximation, pas une conversion exacte.',
+  'tr.consistencyCircular':
+    'orbite supposée circulaire, excentricité non publiée',
+  'tr.geo.unknown':
+    'La phase n’est pas connue à cette date : la planète n’est pas dessinée.',
+  'tr.geo.conj':
+    'Cette planète n’est pas détectée en transit : aucune géométrie de transit n’est dessinée.',
+  'tr.geo.impossible':
+    'Le paramètre d’impact publié vaut au moins 1 plus le rapport des rayons : avec ces valeurs la planète ne passe jamais devant l’étoile, elles contredisent donc un transit détecté. Rien n’est dessiné.',
+  'tr.lc.conj':
+    'Pas de courbe de lumière : aucun transit n’est détecté pour cette planète.',
+  'tr.lc.impossible':
+    'Pas de courbe de lumière : la géométrie publiée ne donne aucun transit.',
+  'tr.lc.grazing':
+    'Transit rasant : une partie seulement de la planète passe devant l’étoile, le carré du rapport des rayons surestimerait donc la profondeur. C’est ici une borne haute ; une profondeur publiée est préférée quand il y en a une.',
+  'tr.geoMixed':
+    'Les paramètres géométriques viennent de publications différentes ({names}) : leurs valeurs peuvent ne pas être cohérentes entre elles.',
+  'tr.src': 'source',
+  'tr.btn.prev.conj': 'Conjonction précédente',
+  'tr.btn.ref.conj': 'Conjonction de référence',
+  'tr.btn.next.conj': 'Conjonction suivante',
+  'tr.nearest.conj': 'Conjonctions les plus proches (vues de la Terre)',
+  'tr.kind.reference.conj': 'Conjonction de référence (T0)',
+  'tr.kind.calculated.conj': 'Conjonction calculée, passée',
+  'tr.kind.predicted.conj': 'Conjonction prédite, future',
+  'tr.phaseKnown.conj':
+    '{v} (0 = conjonction), ±{i} si T0 et la période sont indépendants, au plus ±{b}',
+  'tr.t0.conj': 'Temps de conjonction de référence (T0)',
   'tr.title': 'Transit et phase (calculés)',
   'tr.intro':
     'Calculé à partir de l’éphéméride publiée dans la NASA Exoplanet Archive. Galaxy ne détient aucune observation de transit individuelle. La phase place la planète dans le TEMPS le long de son orbite ; l’orientation de l’orbite dans le ciel n’est pas publiée, aucune position 3D n’est donc montrée.',
@@ -904,7 +935,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'tr.periodNoErr': '{p} jours, incertitude non publiée',
   'tr.source': 'Source de T0 et de la période',
   'tr.frameAssumed':
-    'L’archive ne donne que « {frame} » : l’échelle de temps ou l’origine est supposée, et un plancher systématique de {s} s’ajoute à l’incertitude.',
+    'L’archive ne donne que « {frame} » : l’échelle de temps ou l’origine est supposée, et un plancher systématique de {s} est ajouté à l’incertitude.',
   'tr.conjunction':
     'L’archive ne classe pas cette planète comme détectée en transit : le temps ci-dessus est un temps de conjonction déduit d’un ajustement, et la planète peut ne pas transiter du tout.',
   'tr.duration': 'Durée du transit (premier au dernier contact)',
@@ -936,9 +967,9 @@ export const cardFr: Record<CardMessageKey, string> = {
   'tr.phaseKnown':
     '{v} (0 = milieu du transit), ±{i} si T0 et la période sont indépendants, au plus ±{b}',
   'tr.phaseUnknown':
-    'Non connue à cette date : l’incertitude peut atteindre {b} % de l’orbite, au-dessus du seuil de 5 % ({n} périodes depuis T0).',
+    'Non connue à cette date : l’incertitude peut atteindre {b} % de l’orbite, au-dessus du seuil de 5 % ({n} périodes depuis T0). La planète n’est pas dessinée.',
   'tr.phaseNoSigma':
-    'Non connue : l’archive ne publie pas d’incertitude pour T0 ou la période, aucune ne peut donc être propagée.',
+    'Phase nominale {v}, incertitude inconnue : l’archive ne publie pas d’incertitude pour T0 ou la période, aucune ne peut donc être propagée. Ce n’est pas une prédiction et elle n’est pas dessinée.',
   'tr.nearest': 'Transits les plus proches (vus de la Terre)',
   'tr.kind.reference': 'Référence (T0)',
   'tr.kind.calculated': 'Calculé, passé',
@@ -947,7 +978,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'tr.eventRef': '{kind} : {date} UTC, ±{i}',
   'tr.eventNoSigma': '{kind} : {date} UTC, incertitude non calculable',
   'tr.uncNote':
-    'L’incertitude croît avec le nombre de périodes depuis T0. Le premier chiffre suppose T0 et la période indépendants ; le second suppose la pire corrélation. L’archive ne publie pas leur covariance. Les incertitudes publiées sont souvent optimistes : face aux éphémérides d’autres équipes, 7 à 10 % des prédictions tombent au-delà de trois fois l’incertitude combinée.',
+    'L’incertitude croît avec le nombre de périodes depuis T0. Le premier chiffre suppose T0 et la période indépendants ; le second suppose la pire corrélation. L’archive ne publie pas leur covariance. Les incertitudes publiées sont souvent optimistes : dans un échantillon de 7 554 paires de publications de 5 143 planètes, en supposant tous les temps en BJD_TDB, 7 à 10 % des prédictions tombaient au-delà de trois fois l’incertitude combinée. Cela décrit cet échantillon et ces hypothèses, pas une garantie pour une planète donnée.',
   'tr.unit.sec': '{v} s',
   'tr.unit.min': '{v} min',
   'tr.unit.hour': '{v} h',

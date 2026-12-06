@@ -3,6 +3,10 @@ import {
   LIGHT_SECONDS_PER_AU,
   PHASE_KNOWN_FRACTION,
   axisOverStarRadius,
+  barycentricJdFromEarthMs,
+  earthMsFromBarycentricJd,
+  ephemerisStatus,
+  transitImpossible,
   buildEphemeris,
   classifyFrame,
   earthArrivalShiftDays,
@@ -414,8 +418,8 @@ describe('cohérence géométrique : la durée que la géométrie publiée impli
       eccentricity: null,
       omegaDeg: null,
     })!;
-    expect(t).toBeGreaterThan(12.8);
-    expect(t).toBeLessThan(13.3);
+    expect(t.hours).toBeGreaterThan(12.8);
+    expect(t.hours).toBeLessThan(13.3);
   });
   it('HD 209458 b : T14 = 3,07 h publié (Knutson 2007), à 3 % près, a/R* = 8,76 b = 0,5 k = 0,1207', () => {
     const star = 1.155; // rayons solaires
@@ -429,7 +433,8 @@ describe('cohérence géométrique : la durée que la géométrie publiée impli
       eccentricity: null,
       omegaDeg: null,
     })!;
-    expect(Math.abs(t - 3.07) / 3.07).toBeLessThan(0.03);
+    expect(Math.abs(t.hours - 3.07) / 3.07).toBeLessThan(0.03);
+    expect(t.assumedCircular).toBe(true);
     expect(
       axisOverStarRadius({ semiMajorAxisAu: aAu, starRadiusSun: star })
     ).toBeCloseTo(8.76, 9);
@@ -457,8 +462,9 @@ describe('cohérence géométrique : la durée que la géométrie publiée impli
       eccentricity: 0.3,
       omegaDeg: 270,
     })!;
-    expect(short).toBeLessThan(circ);
-    expect(long).toBeGreaterThan(circ);
+    expect(short.hours).toBeLessThan(circ.hours);
+    expect(long.hours).toBeGreaterThan(circ.hours);
+    expect(short.assumedCircular).toBe(false);
   });
   it('donnée manquante ou transit impossible : null', () => {
     const ok = {
@@ -475,5 +481,174 @@ describe('cohérence géométrique : la durée que la géométrie publiée impli
     expect(impliedDuration({ ...ok, impact: null })).toBeNull();
     expect(impliedDuration({ ...ok, ratio: null })).toBeNull();
     expect(impliedDuration({ ...ok, impact: 99 })).toBeNull();
+  });
+});
+
+describe('finalisation : époque fractionnaire, états, conversions, validité', () => {
+  const e = eph();
+  it('l’incertitude de phase suit l’époque FRACTIONNAIRE, pas l’entier le plus proche', () => {
+    // À 0,4 période de T0 : n = 0,4 (et non 0) : σ_bound = σ_T0 + 0,4 σ_P.
+    const ph = phaseAt(e, e.t0Jd + 0.4 * 2);
+    expect(ph.sigmaBound).toBeCloseTo((1e-4 + 0.4 * 1e-5) / 2, 12);
+    // À 100,4 périodes : 100,4 et non 100.
+    const far = phaseAt(e, e.t0Jd + 100.4 * 2);
+    expect(far.sigmaBound).toBeCloseTo((1e-4 + 100.4 * 1e-5) / 2, 12);
+    // Les instants de transit restent aux époques ENTIÈRES.
+    expect(transitTime(e, 100).sigmaBoundDays).toBeCloseTo(
+      1e-4 + 100 * 1e-5,
+      12
+    );
+  });
+  it('sans σ de période, tout instant hors T0 exact est sans borne, même à 0,01 période', () => {
+    const noP = eph({ period: m(2) });
+    expect(phaseAt(noP, noP.t0Jd + 0.02).sigmaBound).toBeNull();
+    expect(phaseAt(noP, noP.t0Jd + 0.02).known).toBe(false);
+    expect(phaseAt(noP, noP.t0Jd).sigmaBound).not.toBeNull();
+  });
+  it('trois états : propagable, nominal (calculable sans incertitude), refusé', () => {
+    const ok = buildEphemeris({
+      t0: m(2_460_000.5, 1e-4),
+      t0Ref: 3,
+      frame: 'BJD-TDB',
+      period: m(2, 1e-5),
+      periodRef: 3,
+    });
+    const nominal = buildEphemeris({
+      t0: m(2_460_000.5),
+      t0Ref: 3,
+      frame: 'BJD-TDB',
+      period: m(2, 1e-5),
+      periodRef: 3,
+    });
+    const refused = buildEphemeris({
+      t0: m(2_460_000.5, 1e-4),
+      t0Ref: 3,
+      frame: 'BJD-TDB',
+      period: m(2, 1e-5),
+      periodRef: 4,
+    });
+    expect(ephemerisStatus(ok)).toBe('propagable');
+    expect(ephemerisStatus(nominal)).toBe('nominal');
+    expect(ephemerisStatus(refused)).toBe('refused');
+  });
+  it('origine : seul le BJD est une origine exacte ; JD, HJD sont approchés par un plancher, pas convertis', () => {
+    expect(classifyFrame('BJD-TDB')!.originExact).toBe(true);
+    expect(classifyFrame('BJD-UTC')!.originExact).toBe(true);
+    for (const l of ['JD', 'HJD', 'HJD-UTC', 'HJD-TDB'])
+      expect(classifyFrame(l)!.originExact).toBe(false);
+    // Un JD n'est PAS déplacé vers le barycentre : seul l'échelle (UTC -> TDB) l'est.
+    const jd = eph({ frame: 'JD' });
+    expect((jd.t0Jd - 2_460_000.5) * 86_400).toBeCloseTo(69.184, 2);
+  });
+  it('les deux sens de la conversion Terre <-> barycentre s’annulent (échelle de temps ET décalage de lumière)', () => {
+    const shift = (jdUtc: number) => 0.0035 * Math.sin(jdUtc / 58); // un décalage qui varie avec la date
+    for (const ms of [
+      Date.UTC(2020, 0, 1),
+      Date.UTC(2026, 11, 6, 13, 7),
+      Date.UTC(2000, 5, 30),
+    ]) {
+      const jd = barycentricJdFromEarthMs(ms, shift);
+      const back = earthMsFromBarycentricJd(jd, shift);
+      expect(Math.abs(back - ms)).toBeLessThan(50); // moins de 50 ms
+    }
+    // Sans décalage, l'écart est exactement TDB - UTC.
+    const jd = barycentricJdFromEarthMs(Date.UTC(2018, 0, 1), () => 0);
+    expect((jd - 2_458_119.5) * 86_400).toBeCloseTo(69.184, 2);
+  });
+  it('un modèle invalide n’existe pas : non fini, durée nulle, profondeur non physique', () => {
+    const ok = { ratio: 0.1, depthPercent: 1, durationHours: 3, impact: 0.3 };
+    expect(transitModel({ ...ok, durationHours: NaN })).toBeNull();
+    expect(transitModel({ ...ok, durationHours: -1 })).toBeNull();
+    expect(transitModel({ ...ok, depthPercent: 100, ratio: null })).toBeNull();
+    expect(transitModel({ ...ok, depthPercent: 150, ratio: null })).toBeNull();
+    expect(transitModel({ ...ok, depthPercent: NaN, ratio: 1.2 })).toBeNull();
+    expect(transitModel({ ...ok, ratio: NaN, depthPercent: null })).toBeNull();
+  });
+  it('b >= 1 + k : aucun transit possible, pas de modèle, et la raison se dit', () => {
+    expect(
+      transitModel({
+        ratio: 0.1,
+        depthPercent: 1,
+        durationHours: 3,
+        impact: 1.1,
+      })
+    ).toBeNull();
+    expect(
+      transitModel({
+        ratio: 0.1,
+        depthPercent: 1,
+        durationHours: 3,
+        impact: 1.5,
+      })
+    ).toBeNull();
+    expect(transitImpossible(0.1, 1.1)).toBe(true);
+    expect(transitImpossible(0.1, 1.09)).toBe(false);
+    expect(transitImpossible(null, 1.5)).toBe(false);
+    expect(
+      transitModel({
+        ratio: 0.1,
+        depthPercent: 1,
+        durationHours: 3,
+        impact: 1.09,
+      })
+    ).not.toBeNull();
+  });
+  it('transit rasant : k² est une borne haute dite, la profondeur publiée reste la valeur', () => {
+    const g = transitModel({
+      ratio: 0.1,
+      depthPercent: null,
+      durationHours: 1,
+      impact: 1.0,
+    })!;
+    expect(g.grazing).toBe(true);
+    expect(g.depthSource).toBe('ratioSquared');
+    const p = transitModel({
+      ratio: 0.1,
+      depthPercent: 0.3,
+      durationHours: 1,
+      impact: 1.0,
+    })!;
+    expect(p.depthSource).toBe('published');
+    expect(p.depth).toBeCloseTo(0.003, 12);
+    expect(
+      transitModel({
+        ratio: 0.1,
+        depthPercent: 1,
+        durationHours: 3,
+        impact: 0.3,
+      })!.grazing
+    ).toBe(false);
+  });
+  it('durée impliquée : e publiée non nulle sans ω = refus ; e absente = hypothèse circulaire dite ; e = 0 est une vraie circulaire', () => {
+    const base = {
+      periodDays: 10,
+      semiMajorAxisAu: 0.09,
+      starRadiusSun: 1,
+      ratio: 0.1,
+      impact: 0.3,
+    };
+    expect(
+      impliedDuration({ ...base, eccentricity: 0.2, omegaDeg: null })
+    ).toBeNull();
+    expect(
+      impliedDuration({ ...base, eccentricity: null, omegaDeg: 90 })!
+        .assumedCircular
+    ).toBe(true);
+    expect(
+      impliedDuration({ ...base, eccentricity: 0, omegaDeg: null })!
+        .assumedCircular
+    ).toBe(false);
+    expect(
+      impliedDuration({ ...base, eccentricity: 0.2, omegaDeg: 30 })!
+        .assumedCircular
+    ).toBe(false);
+    expect(
+      impliedDuration({
+        ...base,
+        ratio: NaN,
+        eccentricity: null,
+        omegaDeg: null,
+      })
+    ).toBeNull();
   });
 });

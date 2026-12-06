@@ -134,9 +134,23 @@ test.describe('GAL-TRANSIT-PHASE-001', () => {
     await expect(p).toContainText(
       'does not class this planet as detected in transit'
     );
-    await p.getByRole('button', { name: 'Reference transit' }).click();
-    await expect(p.locator('.tp-events')).toContainText('Reference (T0)');
-    await expect(p).toContainText('No light curve');
+    // Conjonction : intitulés, événements, phase et figures disent « conjonction », jamais « transit ».
+    await expect(
+      p.getByRole('button', { name: 'Previous conjunction' })
+    ).toBeVisible();
+    await expect(
+      p.getByRole('button', { name: 'Next conjunction' })
+    ).toBeVisible();
+    await expect(
+      p.getByRole('button', { name: 'Reference transit' })
+    ).toHaveCount(0);
+    await p.getByRole('button', { name: 'Reference conjunction' }).click();
+    await expect(p.locator('.tp-events')).toContainText(
+      'Reference conjunction (T0)'
+    );
+    await expect(p.locator('.tp-readout')).toContainText('0 = conjunction');
+    await expect(p).toContainText('No light curve: no transit is detected');
+    await expect(p).toContainText('no transit geometry is drawn');
   });
 
   test('HD 80606 b : excentricité 0,93, référentiel « BJD » supposé et son plancher dits', async ({
@@ -151,6 +165,22 @@ test.describe('GAL-TRANSIT-PHASE-001', () => {
     // Quatre-vingt-dix ans plus tard (290 périodes de 111 jours) : l'incertitude croît, la borne est affichée.
     await setUtc(page, '2050-01-01T00:00');
     await expect(p.locator('.tp-readout')).toContainText(/at most ±|Not known/);
+    await expect(p).toContainText(
+      'geometric parameters come from different publications'
+    );
+  });
+  test('phase non connue : ni planète ni curseur dessinés, le modèle statique reste', async ({
+    page,
+  }) => {
+    await quiet(page);
+    await open(page, 'HD 715', 'HD 715 b');
+    const p = panel(page);
+    await setUtc(page, '2900-01-01T00:00');
+    await expect(p.locator('.tp-readout')).toContainText('Not known');
+    await expect(p.locator('.tp-planet')).toHaveCount(0);
+    await expect(p.locator('.tp-cursor')).toHaveCount(0);
+    await expect(p).toContainText('the planet is not drawn');
+    await expect(p.locator('.tp-curve')).toHaveCount(1);
   });
 
   test('Teegarden b : aucun temps de transit publié, aucune phase', async ({

@@ -904,6 +904,36 @@ export const cardEn = {
     'For positions on a real date, use the scene itself: its ephemerides cover the dates the scene states.',
   // ── fin du laboratoire ──
   // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.nominal':
+    'Nominal calculation: an uncertainty is missing in the archive, so the times below carry none and must not be read as predictions.',
+  'tr.frameOrigin':
+    'The time is not barycentric (“{frame}”): it is not moved to the barycentre. That difference is covered by the systematic floor, an approximation, not an exact conversion.',
+  'tr.consistencyCircular':
+    'circular orbit assumed, eccentricity not published',
+  'tr.geo.unknown':
+    'The phase is not known at this date: the planet is not drawn.',
+  'tr.geo.conj':
+    'This planet is not detected in transit: no transit geometry is drawn.',
+  'tr.geo.impossible':
+    'The published impact parameter is at least 1 plus the radius ratio: with these values the planet never crosses the star, so they contradict a detected transit. Nothing is drawn.',
+  'tr.lc.conj': 'No light curve: no transit is detected for this planet.',
+  'tr.lc.impossible':
+    'No light curve: the published geometry gives no transit.',
+  'tr.lc.grazing':
+    'Grazing transit: only part of the planet crosses the star, so the squared radius ratio would overestimate the depth. It is an upper bound here; a published depth is preferred when there is one.',
+  'tr.geoMixed':
+    'The geometric parameters come from different publications ({names}): their values may not be consistent with each other.',
+  'tr.src': 'source',
+  'tr.btn.prev.conj': 'Previous conjunction',
+  'tr.btn.ref.conj': 'Reference conjunction',
+  'tr.btn.next.conj': 'Next conjunction',
+  'tr.nearest.conj': 'Nearest conjunctions (as seen from Earth)',
+  'tr.kind.reference.conj': 'Reference conjunction (T0)',
+  'tr.kind.calculated.conj': 'Calculated conjunction, past',
+  'tr.kind.predicted.conj': 'Predicted conjunction, future',
+  'tr.phaseKnown.conj':
+    '{v} (0 = conjunction), ±{i} if T0 and period are independent, at most ±{b}',
+  'tr.t0.conj': 'Reference time of conjunction (T0)',
   'tr.title': 'Transit and phase (computed)',
   'tr.intro':
     'Calculated from the ephemeris published in the NASA Exoplanet Archive. Galaxy holds no individual transit observations. The phase places the planet in TIME along its orbit; the orientation of the orbit in the sky is not published, so no 3D position is shown.',
@@ -947,9 +977,9 @@ export const cardEn = {
   'tr.phaseKnown':
     '{v} (0 = mid-transit), ±{i} if T0 and period are independent, at most ±{b}',
   'tr.phaseUnknown':
-    'Not known at this date: the uncertainty can reach {b} % of the orbit, above the 5 % threshold ({n} periods from T0).',
+    'Not known at this date: the uncertainty can reach {b} % of the orbit, above the 5 % threshold ({n} periods from T0). The planet is not drawn.',
   'tr.phaseNoSigma':
-    'Not known: the archive publishes no uncertainty for T0 or the period, so none can be propagated.',
+    'Nominal phase {v}, uncertainty unknown: the archive publishes no uncertainty for T0 or the period, so none can be propagated. It is not a prediction and is not drawn.',
   'tr.nearest': 'Nearest transits (as seen from Earth)',
   'tr.kind.reference': 'Reference (T0)',
   'tr.kind.calculated': 'Calculated, past',
@@ -958,7 +988,7 @@ export const cardEn = {
   'tr.eventRef': '{kind}: {date} UTC, ±{i}',
   'tr.eventNoSigma': '{kind}: {date} UTC, uncertainty cannot be computed',
   'tr.uncNote':
-    'The uncertainty grows with the number of periods since T0. The first figure assumes T0 and the period are independent; the second assumes the worst correlation. The archive does not publish their covariance. Published uncertainties are often optimistic: against other teams’ ephemerides, 7 to 10 % of predictions fall beyond three times the combined uncertainty.',
+    'The uncertainty grows with the number of periods since T0. The first figure assumes T0 and the period are independent; the second assumes the worst correlation. The archive does not publish their covariance. Published uncertainties are often optimistic: in a sample of 7,554 pairs of publications of 5,143 planets, assuming every time is BJD_TDB, 7 to 10 % of predictions fell beyond three times the combined uncertainty. That describes this sample and these assumptions, not a guarantee for any planet.',
   'tr.unit.sec': '{v} s',
   'tr.unit.min': '{v} min',
   'tr.unit.hour': '{v} h',

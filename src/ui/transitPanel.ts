@@ -21,6 +21,8 @@ import {
   phaseAt,
   sigmaOf,
   tdbMinusUtcDays,
+  ephemerisStatus,
+  transitImpossible,
   transitKind,
   transitModel,
   transitTime,
@@ -185,6 +187,15 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     periodRefLabel: refLabel(block.pr),
   });
 
+  // Une planète non détectée en transit : ses temps sont des CONJONCTIONS, aucune géométrie ni courbe de transit.
+  const conj = block.tr !== 1;
+  const impossible = transitImpossible(
+    block.rr ? block.rr[0] : null,
+    block.b ? block.b[0] : null
+  );
+  const kc = (key: string): Parameters<typeof t>[0] =>
+    (conj ? `${key}.conj` : key) as Parameters<typeof t>[0];
+
   const facts = el('dl', 'exo-facts');
   const notes = el('div', 'sv-notes');
   const withCalc = (text: string, q: TransitQuantity | null): string =>
@@ -195,7 +206,7 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     const s = sigmaOf({ errUpper: block.t0[1], errLower: block.t0[2] });
     facts.append(
       ...fact(
-        t('tr.t0'),
+        t(kc('tr.t0')),
         s === null
           ? t('tr.t0NoErr', {
               jd: fmtFixed(block.t0[0], 6),
@@ -233,28 +244,54 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
           : refLink(block.t0 ? block.t0[3] : block.pr)
       )
     );
+  /** Une grandeur du modèle, avec sa nature (publiée ou calculée par l'archive) et sa SOURCE consultable. */
+  const sourced = (text: string, q: TransitQuantity): HTMLElement => {
+    const wrap = el('span');
+    wrap.append(`${text} · ${t('tr.src')} : `, refLink(q[3]));
+    return wrap;
+  };
   if (block.du)
     facts.append(
       ...fact(
         t('tr.duration'),
-        withCalc(t('tr.durationValue', { v: fmt(block.du[0], 4) }), block.du)
+        sourced(
+          withCalc(t('tr.durationValue', { v: fmt(block.du[0], 4) }), block.du),
+          block.du
+        )
       )
     );
   if (block.de)
     facts.append(
       ...fact(
         t('tr.depth'),
-        withCalc(t('tr.depthValue', { v: fmt(block.de[0], 3) }), block.de)
+        sourced(
+          withCalc(t('tr.depthValue', { v: fmt(block.de[0], 3) }), block.de),
+          block.de
+        )
       )
     );
   if (block.rr)
     facts.append(
-      ...fact(t('tr.ratio'), withCalc(fmt(block.rr[0], 4), block.rr))
+      ...fact(
+        t('tr.ratio'),
+        sourced(withCalc(fmt(block.rr[0], 4), block.rr), block.rr)
+      )
     );
   if (block.b)
     facts.append(
-      ...fact(t('tr.impact'), withCalc(fmt(block.b[0], 3), block.b))
+      ...fact(
+        t('tr.impact'),
+        sourced(withCalc(fmt(block.b[0], 3), block.b), block.b)
+      )
     );
+  // Les paramètres qui fixent la géométrie viennent-ils de publications différentes ?
+  const geoRefs = [block.du, block.rr, block.b]
+    .filter((q): q is TransitQuantity => q !== null)
+    .map((q) => q[3]);
+  const geoMixedNames =
+    new Set(geoRefs).size > 1
+      ? [...new Set(geoRefs)].map((i) => refLabel(i) ?? t('tr.unknownRef'))
+      : null;
 
   // Cohérence géométrique : la durée que la géométrie publiée implique contre la durée publiée.
   const model: TransitModel | null = transitModel({
@@ -274,14 +311,15 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
       omegaDeg: block.w ? block.w[0] : null,
     });
     if (implied !== null && block.du) {
-      const d = ((implied - block.du[0]) / block.du[0]) * 100;
+      const d = ((implied.hours - block.du[0]) / block.du[0]) * 100;
       facts.append(
         ...fact(
           t('tr.consistency'),
           t('tr.consistencyValue', {
-            v: fmt(implied, 3),
+            v: fmt(implied.hours, 3),
             d: fmtFixed(Math.abs(d), 0),
-          })
+          }) +
+            (implied.assumedCircular ? ` (${t('tr.consistencyCircular')})` : '')
         )
       );
       if (Math.abs(d) > 25) {
@@ -381,7 +419,7 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
   }
 
   function kindLabel(kind: TransitKind): string {
-    return t(`tr.kind.${kind}` as Parameters<typeof t>[0]);
+    return t(kc(`tr.kind.${kind}`));
   }
 
   function update(): void {
@@ -392,14 +430,15 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     const ph = phaseAt(e, jd);
     // ---- la phase
     let phaseText: string;
-    if (ph.sigmaBound === null) phaseText = t('tr.phaseNoSigma');
+    if (ph.sigmaBound === null)
+      phaseText = t('tr.phaseNoSigma', { v: fmtFixed(ph.phase, 4) });
     else if (!ph.known)
       phaseText = t('tr.phaseUnknown', {
         b: fmt(ph.sigmaBound * 100, 2),
         n: fmt(Math.abs(Math.round(ph.epoch)), 3),
       });
     else
-      phaseText = t('tr.phaseKnown', {
+      phaseText = t(kc('tr.phaseKnown'), {
         v: fmtFixed(ph.phase, 4),
         i: fmt(ph.sigmaIndependent!, 2),
         b: fmt(ph.sigmaBound, 2),
@@ -441,17 +480,24 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     );
 
     // ---- la géométrie et la courbe, à l'écart au milieu du transit le plus proche (vu du barycentre)
+    // Phase non connue : ni planète ni curseur temporel (le modèle statique reste, sans repère de date).
     const nearest = Math.round(ph.epoch);
-    const dtDays = jd - transitTime(e, nearest).jdTdb;
-    drawGeometry(dtDays);
+    const dtDays = ph.known ? jd - transitTime(e, nearest).jdTdb : null;
+    drawGeometry(dtDays, ph.known);
     drawCurve(dtDays);
   }
 
-  function drawGeometry(dtDays: number | null): void {
+  function drawGeometry(dtDays: number | null, phaseKnown = true): void {
     geoBox.replaceChildren();
     const title = el('h5', 'tp-subheading');
     title.textContent = t('tr.geo.title');
     geoBox.append(title);
+    if (conj || impossible) {
+      const p = el('p', 'sv-note');
+      p.textContent = conj ? t('tr.geo.conj') : t('tr.geo.impossible');
+      geoBox.append(p);
+      return;
+    }
     if (!block.b || !block.rr || !block.du) {
       const p = el('p', 'sv-note');
       p.textContent = t('tr.geo.none');
@@ -495,6 +541,11 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
         s.append(svg('circle', { cx: px, cy: py, r: 4, class: 'tp-ring' }));
     }
     geoBox.append(s);
+    if (!phaseKnown) {
+      const unknown = el('p', 'sv-note');
+      unknown.textContent = t('tr.geo.unknown');
+      geoBox.append(unknown);
+    }
     if (dtDays !== null) {
       const caption = el('p', 'sv-note');
       caption.textContent = inTransit ? t('tr.geo.in') : t('tr.geo.out');
@@ -515,6 +566,12 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     const title = el('h5', 'tp-subheading');
     title.textContent = t('tr.lc.title');
     lcBox.append(title);
+    if (conj || impossible) {
+      const p = el('p', 'sv-note');
+      p.textContent = conj ? t('tr.lc.conj') : t('tr.lc.impossible');
+      lcBox.append(p);
+      return;
+    }
     if (!model) {
       const p = el('p', 'sv-note');
       p.textContent = t('tr.lc.none');
@@ -600,6 +657,7 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     const lines = [t('tr.lc.note')];
     if (model.contacts === 'boxNoIngress') lines.push(t('tr.lc.box'));
     if (model.depthConsistent === false) lines.push(t('tr.lc.depthMismatch'));
+    if (model.grazing) lines.push(t('tr.lc.grazing'));
     for (const text of lines) {
       const p = el('p', 'sv-note');
       p.textContent = text;
@@ -610,12 +668,17 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
 
   // ---- l'assemblage
   // Le temps de l'archive d'une planète non détectée en transit est une conjonction inférée, pas un transit.
-  if (block.t0 && block.tr !== 1) addNote(t('tr.conjunction'));
+  if (block.t0 && conj) addNote(t('tr.conjunction'));
+  if (geoMixedNames && !conj)
+    addNote(t('tr.geoMixed', { names: geoMixedNames.join(', ') }));
   if (!built.ok) {
     addNote(refusalText(built.reason));
   } else {
     ephemeris = built.ephemeris;
     const e = ephemeris;
+    if (ephemerisStatus(built) === 'nominal') addNote(t('tr.nominal'));
+    if (!e.frame.originExact)
+      addNote(t('tr.frameOrigin', { frame: e.frame.label }));
     if (e.frame.assumed)
       addNote(
         t('tr.frameAssumed', {
@@ -630,13 +693,13 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     });
     controls.append(
       whenLabel,
-      mkBtn('tr.btn.prev', () => stepTransit(-1)),
-      mkBtn('tr.btn.ref', () => jumpTo(0)),
-      mkBtn('tr.btn.next', () => stepTransit(1)),
+      mkBtn(kc('tr.btn.prev'), () => stepTransit(-1)),
+      mkBtn(kc('tr.btn.ref'), () => jumpTo(0)),
+      mkBtn(kc('tr.btn.next'), () => stepTransit(1)),
       mkBtn('tr.btn.now', () => setTime(Date.now()))
     );
     const nearestTitle = el('h5', 'tp-subheading');
-    nearestTitle.textContent = t('tr.nearest');
+    nearestTitle.textContent = t(kc('tr.nearest'));
     const unc = el('p', 'sv-note');
     unc.textContent = t('tr.uncNote');
     root.append(controls, readout, nearestTitle, eventList, unc, geoBox, lcBox);

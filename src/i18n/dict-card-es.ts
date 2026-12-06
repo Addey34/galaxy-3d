@@ -891,6 +891,37 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Para posiciones en una fecha real, use la propia escena: sus efemérides cubren las fechas que la escena indica.',
   // ── fin du laboratoire ──
   // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.nominal':
+    'Cálculo nominal: falta una incertidumbre en el archivo, así que los tiempos de abajo no tienen ninguna y no deben leerse como predicciones.',
+  'tr.frameOrigin':
+    'El tiempo no es baricéntrico («{frame}»): no se lleva al baricentro. Esa diferencia la cubre el suelo sistemático, una aproximación, no una conversión exacta.',
+  'tr.consistencyCircular':
+    'órbita supuesta circular, excentricidad no publicada',
+  'tr.geo.unknown':
+    'La fase no se conoce en esta fecha: el planeta no se dibuja.',
+  'tr.geo.conj':
+    'Este planeta no se detecta en tránsito: no se dibuja ninguna geometría de tránsito.',
+  'tr.geo.impossible':
+    'El parámetro de impacto publicado es al menos 1 más el cociente de radios: con estos valores el planeta nunca cruza la estrella, así que contradicen un tránsito detectado. No se dibuja nada.',
+  'tr.lc.conj':
+    'Sin curva de luz: no se detecta ningún tránsito para este planeta.',
+  'tr.lc.impossible':
+    'Sin curva de luz: la geometría publicada no da ningún tránsito.',
+  'tr.lc.grazing':
+    'Tránsito rasante: solo parte del planeta cruza la estrella, así que el cuadrado del cociente de radios sobrestimaría la profundidad. Aquí es una cota superior; se prefiere una profundidad publicada cuando existe.',
+  'tr.geoMixed':
+    'Los parámetros geométricos proceden de publicaciones distintas ({names}): sus valores pueden no ser coherentes entre sí.',
+  'tr.src': 'fuente',
+  'tr.btn.prev.conj': 'Conjunción anterior',
+  'tr.btn.ref.conj': 'Conjunción de referencia',
+  'tr.btn.next.conj': 'Conjunción siguiente',
+  'tr.nearest.conj': 'Conjunciones más cercanas (vistas desde la Tierra)',
+  'tr.kind.reference.conj': 'Conjunción de referencia (T0)',
+  'tr.kind.calculated.conj': 'Conjunción calculada, pasada',
+  'tr.kind.predicted.conj': 'Conjunción predicha, futura',
+  'tr.phaseKnown.conj':
+    '{v} (0 = conjunción), ±{i} si T0 y el período son independientes, como máximo ±{b}',
+  'tr.t0.conj': 'Tiempo de conjunción de referencia (T0)',
   'tr.title': 'Tránsito y fase (calculados)',
   'tr.intro':
     'Calculado a partir de la efeméride publicada en la NASA Exoplanet Archive. Galaxy no guarda observaciones individuales de tránsitos. La fase sitúa el planeta en el TIEMPO a lo largo de su órbita; la orientación de la órbita en el cielo no está publicada, así que no se muestra ninguna posición 3D.',
@@ -935,9 +966,9 @@ export const cardEs: Record<CardMessageKey, string> = {
   'tr.phaseKnown':
     '{v} (0 = mitad del tránsito), ±{i} si T0 y el período son independientes, como máximo ±{b}',
   'tr.phaseUnknown':
-    'No conocida en esta fecha: la incertidumbre puede alcanzar el {b} % de la órbita, por encima del umbral del 5 % ({n} períodos desde T0).',
+    'No conocida en esta fecha: la incertidumbre puede alcanzar el {b} % de la órbita, por encima del umbral del 5 % ({n} períodos desde T0). El planeta no se dibuja.',
   'tr.phaseNoSigma':
-    'No conocida: el archivo no publica incertidumbre para T0 o el período, así que no se puede propagar ninguna.',
+    'Fase nominal {v}, incertidumbre desconocida: el archivo no publica incertidumbre para T0 o el período, así que no se puede propagar ninguna. No es una predicción y no se dibuja.',
   'tr.nearest': 'Tránsitos más cercanos (vistos desde la Tierra)',
   'tr.kind.reference': 'Referencia (T0)',
   'tr.kind.calculated': 'Calculado, pasado',
@@ -946,7 +977,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'tr.eventRef': '{kind}: {date} UTC, ±{i}',
   'tr.eventNoSigma': '{kind}: {date} UTC, incertidumbre no calculable',
   'tr.uncNote':
-    'La incertidumbre crece con el número de períodos desde T0. La primera cifra supone T0 y el período independientes; la segunda supone la peor correlación. El archivo no publica su covarianza. Las incertidumbres publicadas suelen ser optimistas: frente a las efemérides de otros equipos, del 7 al 10 % de las predicciones caen más allá de tres veces la incertidumbre combinada.',
+    'La incertidumbre crece con el número de períodos desde T0. La primera cifra supone T0 y el período independientes; la segunda supone la peor correlación. El archivo no publica su covarianza. Las incertidumbres publicadas suelen ser optimistas: en una muestra de 7 554 pares de publicaciones de 5 143 planetas, suponiendo todos los tiempos en BJD_TDB, del 7 al 10 % de las predicciones cayeron más allá de tres veces la incertidumbre combinada. Eso describe esta muestra y estas hipótesis, no una garantía para un planeta concreto.',
   'tr.unit.sec': '{v} s',
   'tr.unit.min': '{v} min',
   'tr.unit.hour': '{v} h',

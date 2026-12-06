@@ -886,6 +886,37 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Para posições em uma data real, use a própria cena: suas efemérides cobrem as datas que a cena indica.',
   // ── fin du laboratoire ──
   // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.nominal':
+    'Cálculo nominal: falta uma incerteza no arquivo, então os tempos abaixo não têm nenhuma e não devem ser lidos como previsões.',
+  'tr.frameOrigin':
+    'O tempo não é baricêntrico (“{frame}”): não é levado ao baricentro. Essa diferença é coberta pelo piso sistemático, uma aproximação, não uma conversão exata.',
+  'tr.consistencyCircular':
+    'órbita suposta circular, excentricidade não publicada',
+  'tr.geo.unknown':
+    'A fase não é conhecida nesta data: o planeta não é desenhado.',
+  'tr.geo.conj':
+    'Este planeta não é detectado em trânsito: nenhuma geometria de trânsito é desenhada.',
+  'tr.geo.impossible':
+    'O parâmetro de impacto publicado é pelo menos 1 mais a razão de raios: com esses valores o planeta nunca cruza a estrela, então eles contradizem um trânsito detectado. Nada é desenhado.',
+  'tr.lc.conj':
+    'Sem curva de luz: nenhum trânsito é detectado para este planeta.',
+  'tr.lc.impossible':
+    'Sem curva de luz: a geometria publicada não dá nenhum trânsito.',
+  'tr.lc.grazing':
+    'Trânsito rasante: apenas parte do planeta cruza a estrela, então o quadrado da razão de raios superestimaria a profundidade. Aqui é um limite superior; uma profundidade publicada é preferida quando existe.',
+  'tr.geoMixed':
+    'Os parâmetros geométricos vêm de publicações diferentes ({names}): seus valores podem não ser coerentes entre si.',
+  'tr.src': 'fonte',
+  'tr.btn.prev.conj': 'Conjunção anterior',
+  'tr.btn.ref.conj': 'Conjunção de referência',
+  'tr.btn.next.conj': 'Próxima conjunção',
+  'tr.nearest.conj': 'Conjunções mais próximas (vistas da Terra)',
+  'tr.kind.reference.conj': 'Conjunção de referência (T0)',
+  'tr.kind.calculated.conj': 'Conjunção calculada, passada',
+  'tr.kind.predicted.conj': 'Conjunção prevista, futura',
+  'tr.phaseKnown.conj':
+    '{v} (0 = conjunção), ±{i} se T0 e o período são independentes, no máximo ±{b}',
+  'tr.t0.conj': 'Tempo de conjunção de referência (T0)',
   'tr.title': 'Trânsito e fase (calculados)',
   'tr.intro':
     'Calculado a partir da efeméride publicada no NASA Exoplanet Archive. A Galaxy não guarda observações individuais de trânsitos. A fase situa o planeta no TEMPO ao longo da órbita; a orientação da órbita no céu não é publicada, então nenhuma posição 3D é mostrada.',
@@ -929,9 +960,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'tr.phaseKnown':
     '{v} (0 = meio do trânsito), ±{i} se T0 e o período são independentes, no máximo ±{b}',
   'tr.phaseUnknown':
-    'Não conhecida nesta data: a incerteza pode chegar a {b} % da órbita, acima do limiar de 5 % ({n} períodos desde T0).',
+    'Não conhecida nesta data: a incerteza pode chegar a {b} % da órbita, acima do limiar de 5 % ({n} períodos desde T0). O planeta não é desenhado.',
   'tr.phaseNoSigma':
-    'Não conhecida: o arquivo não publica incerteza para T0 ou o período, então nenhuma pode ser propagada.',
+    'Fase nominal {v}, incerteza desconhecida: o arquivo não publica incerteza para T0 ou o período, então nenhuma pode ser propagada. Não é uma previsão e não é desenhada.',
   'tr.nearest': 'Trânsitos mais próximos (vistos da Terra)',
   'tr.kind.reference': 'Referência (T0)',
   'tr.kind.calculated': 'Calculado, passado',
@@ -940,7 +971,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'tr.eventRef': '{kind}: {date} UTC, ±{i}',
   'tr.eventNoSigma': '{kind}: {date} UTC, incerteza não calculável',
   'tr.uncNote':
-    'A incerteza cresce com o número de períodos desde T0. O primeiro valor supõe T0 e o período independentes; o segundo supõe a pior correlação. O arquivo não publica sua covariância. As incertezas publicadas costumam ser otimistas: frente às efemérides de outras equipes, de 7 a 10 % das previsões caem além de três vezes a incerteza combinada.',
+    'A incerteza cresce com o número de períodos desde T0. O primeiro valor supõe T0 e o período independentes; o segundo supõe a pior correlação. O arquivo não publica sua covariância. As incertezas publicadas costumam ser otimistas: em uma amostra de 7 554 pares de publicações de 5 143 planetas, supondo todos os tempos em BJD_TDB, de 7 a 10 % das previsões caíram além de três vezes a incerteza combinada. Isso descreve esta amostra e estas hipóteses, não uma garantia para um planeta qualquer.',
   'tr.unit.sec': '{v} s',
   'tr.unit.min': '{v} min',
   'tr.unit.hour': '{v} h',

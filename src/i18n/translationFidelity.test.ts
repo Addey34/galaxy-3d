@@ -78,6 +78,7 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   // Une valeur et l'unité du SI (le kelvin, le degré) : rien à traduire.
   // Transit et phase (GAL-TRANSIT-PHASE-001) : « phase » s'écrit pareil en anglais, français, espagnol (« fase » ailleurs).
   'tr.phase': '« phase » s’écrit pareil en anglais et en français',
+  'tr.src': '« source » s’écrit pareil en anglais et en français',
   // Un nombre et une unité (s, min, h, d), identiques dans les langues où l'abréviation l'est.
   'tr.unit.sec': 'nombre + symbole de la seconde',
   'tr.unit.min': 'nombre + symbole de la minute',
