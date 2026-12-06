@@ -18,7 +18,9 @@
 import type { RingBand, RingProfileSpan } from '@/core/ringProfile';
 
 /**
- * Plus petite opacité qu'un écran 8 bits peut montrer (1/255). Une structure dont la bande la plus opaque reste au-dessous
+ * Plus petite opacité que la représentation ACTUELLE (carte d'alpha 8 bits) peut porter (1/255). C'est une limite de
+ * quantification et de représentation, PAS une limite physique de visibilité : ces anneaux ont été vus par des
+ * instruments (longues poses, contre-jour, diffusion vers l'avant), que cette carte ne modélise pas. Une structure dont la bande la plus opaque reste au-dessous
  * n'est PAS instanciée : un maillage qui ne peint aucun pixel coûterait un programme de nuanceur et de la mémoire pour rien
  * (mesuré par la CI : un anneau sur Jupiter faisait passer `jupiter-educ` de 15 à 16 programmes, au-dessus de son plafond).
  * Rien n'est éclairci pour franchir ce seuil : la donnée reste dans la structure, dite dans les légendes.
