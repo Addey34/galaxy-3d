@@ -28,6 +28,11 @@
  * identiques), et refuse tout autre fichier absent ou différent. L'assemblage écrit les `retain` dans le
  * surensemble : rien de ce qui est servi n'en sort.
  *
+ * REMPLACEMENT DÉCLARÉ (GAL-SURFACE-DEPTH-001) : le bloc facultatif `replace` de `static-origin-publication.json` liste des
+ * fichiers déjà en ligne dont l'octet CHANGE (`old`, `new`, octets et SHA-256 ; `commit` de la sauvegarde). Décision pure :
+ * `scripts/lib/replace-state.mjs`. L'origine doit servir EXACTEMENT `old` (à remplacer) ou EXACTEMENT `new` (déjà publié) ;
+ * tout autre contenu est refusé. L'arbre porte `new` ; `--verify` exige `new` en ligne.
+ *
  * Sortie : 0 conforme, 1 écart, 2 origine illisible.
  */
 import { createHash } from 'node:crypto';
@@ -43,6 +48,7 @@ import {
 } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { classifyReplace, replaceEntryProblems } from './lib/replace-state.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
@@ -101,6 +107,21 @@ const publication = JSON.parse(
   readFileSync(join(ROOT, 'scripts/static-origin-publication.json'), 'utf8')
 );
 const ADDED = new Map(publication.add.map((f) => [f.path, f]));
+/** Les remplacements déclarés (GAL-SURFACE-DEPTH-001) : `replace` est facultatif, absent = aucun. */
+const REPLACES = publication.replace ?? [];
+const REPLACED = new Map(REPLACES.map((f) => [f.path, f]));
+
+/** Les octets de l'ANCIENNE version d'un remplacement, lus au commit de retour arrière (la sauvegarde est dans git). */
+function oldBytes(f) {
+  const commit = f.commit ?? publication.rollback.commit;
+  const out = spawnSync('git', ['show', `${commit}:public/${f.path}`], {
+    cwd: ROOT,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (out.status !== 0)
+    throw new Error(`${f.path} : illisible au commit ${commit}`);
+  return out.stdout;
+}
 
 /** Les octets d'un fichier gardé, lus au commit de retour arrière ; refusés s'ils ne sont pas ceux du manifeste. */
 function retainedBytes(f) {
@@ -210,7 +231,7 @@ async function preflight() {
   }
   // 2. Le Worker sert déjà tout le reste, à la même taille.
   const paths = [...inventory.keys()].filter(
-    (p) => !p.startsWith(CRAFT) && !ADDED.has(p)
+    (p) => !p.startsWith(CRAFT) && !ADDED.has(p) && !REPLACED.has(p)
   );
   const seen = await pool(paths, head, 6);
   let unreadable = 0;
@@ -260,6 +281,38 @@ async function preflight() {
       );
     else if (r.status !== 200) addPending.push(f);
   });
+  // 2 quater. Les REMPLACEMENTS déclarés : l'arbre porte la nouvelle version, l'origine sert EXACTEMENT l'ancienne
+  // (à remplacer) ou EXACTEMENT la nouvelle (déjà publié) ; tout autre contenu est refusé. L'ancienne version doit
+  // aussi se relire au commit de retour arrière (sauvegarde opérationnelle).
+  const repSeen = await pool(REPLACES, (f) => head(f.path), 6);
+  const repState = { pending: 0, published: 0 };
+  const pathsSeen = new Set();
+  REPLACES.forEach((f, i) => {
+    if (pathsSeen.has(f.path))
+      problems.push(`remplacement en double : ${f.path}`);
+    pathsSeen.add(f.path);
+    if (ADDED.has(f.path) || publication.retain.some((r) => r.path === f.path))
+      problems.push(`remplacement aussi déclaré add ou retain : ${f.path}`);
+    const file = join(PUBLIC, f.path);
+    const local = existsSync(file)
+      ? (() => {
+          const b = readFileSync(file);
+          return { bytes: b.length, sha256: sha256(b) };
+        })()
+      : null;
+    const verdict = classifyReplace(f, local, repSeen[i]);
+    problems.push(...verdict.problems);
+    if (verdict.state !== 'refused') repState[verdict.state]++;
+    try {
+      const old = oldBytes(f);
+      if (old.length !== f.old.bytes || sha256(old) !== f.old.sha256)
+        problems.push(
+          `remplacement : sauvegarde (git) différente de l'ancienne version : ${f.path}`
+        );
+    } catch (error) {
+      problems.push(String(error.message));
+    }
+  });
   // 3. Les fichiers craft ne sont pas encore (ou sont déjà) en ligne : on le dit. PUBLICATION ADDITIVE
   // (GAL-OBJECT-IMMERSION-002) : un fichier craft DÉJÀ en ligne doit y être octet pour octet (même taille, même
   // SHA-256), sinon le surensemble le REMPLACERAIT, ce que ce protocole interdit.
@@ -297,6 +350,9 @@ async function preflight() {
     `Fichiers neufs déclarés : ${publication.add.length}, à AJOUTER : ${addPending.length}${addPending.length ? ` : ${addPending.map((f) => `${f.path} (${f.bytes} o, ${f.sha256.slice(0, 12)}…)`).join(', ')}` : ''}.`
   );
   console.log(
+    `Remplacements déclarés : ${REPLACES.length} (à remplacer : ${repState.pending}, déjà publiés : ${repState.published}).`
+  );
+  console.log(
     `Gardés en ligne (retour arrière ${publication.rollback.commit.slice(0, 8)}) : ${publication.retain.length - problems.filter((p) => p.startsWith('gardé')).length} sur ${publication.retain.length} identiques.`
   );
   if (problems.length) {
@@ -304,7 +360,7 @@ async function preflight() {
     process.exit(1);
   }
   console.log(
-    'PRÉFLIGHT CONFORME : le surensemble ne retire ni ne modifie aucun fichier en ligne.'
+    'PRÉFLIGHT CONFORME : le surensemble ne retire aucun fichier en ligne et ne modifie que les remplacements déclarés.'
   );
   console.log(
     'Pour assembler le dossier : node scripts/static-origin-publish.mjs --stage <dossier>'
@@ -367,7 +423,18 @@ function stage(target) {
 
 async function verify() {
   const problems = [];
-  for (const f of [...craftFiles, ...publication.add, ...publication.retain]) {
+  // Après publication, un remplacement doit servir sa NOUVELLE version (même forme que `add`).
+  const replaced = REPLACES.map((f) => ({
+    path: f.path,
+    bytes: f.new.bytes,
+    sha256: f.new.sha256,
+  }));
+  for (const f of [
+    ...craftFiles,
+    ...publication.add,
+    ...publication.retain,
+    ...replaced,
+  ]) {
     const url = `${origin}/${f.path}`;
     let res;
     try {
@@ -451,6 +518,13 @@ async function verify() {
   process.exit(check.status ?? 2);
 }
 
+for (const f of REPLACES) {
+  const bad = replaceEntryProblems(f);
+  if (bad.length) {
+    console.error(bad.join('\n'));
+    process.exit(1);
+  }
+}
 const target = value('--stage');
 if (flag('--verify')) await verify();
 else if (target) stage(target);

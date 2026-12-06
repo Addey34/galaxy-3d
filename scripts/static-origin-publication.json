@@ -1,5 +1,5 @@
 {
-  "$comment": "Publication ADDITIVE sur galaxy-static (GAL-CATALOG-EXCELLENCE-001). `add` : les fichiers NEUFS attendus, textures de catalogue ET niveaux de modèles de forme (GAL-OBJECT-COVERAGE-001 : Wild 2 et Hartley 2), et seulement eux (chemin, octets, SHA-256 du dépôt) ; `retain` : les fichiers déjà en ligne qui ne sont plus dans l'arbre de travail parce qu'une ÉDITION les remplace dans le catalogue, gardés en ligne pour les anciennes versions du client et le retour arrière, lus octet pour octet à leur commit (`commit`, sinon `rollback.commit`). Lu par scripts/static-origin-publish.mjs (préflight, assemblage, vérification) et par src/config/staticOriginPublication.test.ts. Ne pas éditer à la main sans recalculer les empreintes. Les modèles d'ENGINS (assets/models/craft/) n'y figurent pas : leur source de vérité est src/registry/craft/files.json, lue par le même script.",
+  "$comment": "Publication ADDITIVE sur galaxy-static (GAL-CATALOG-EXCELLENCE-001). `add` : les fichiers NEUFS attendus, textures de catalogue ET niveaux de modèles de forme (GAL-OBJECT-COVERAGE-001 : Wild 2 et Hartley 2), et seulement eux (chemin, octets, SHA-256 du dépôt) ; `retain` : les fichiers déjà en ligne qui ne sont plus dans l'arbre de travail parce qu'une ÉDITION les remplace dans le catalogue, gardés en ligne pour les anciennes versions du client et le retour arrière, lus octet pour octet à leur commit (`commit`, sinon `rollback.commit`). Lu par scripts/static-origin-publish.mjs (préflight, assemblage, vérification) et par src/config/staticOriginPublication.test.ts. Ne pas éditer à la main sans recalculer les empreintes. Les modèles d'ENGINS (assets/models/craft/) n'y figurent pas : leur source de vérité est src/registry/craft/files.json, lue par le même script. REMPLACEMENT (GAL-SURFACE-DEPTH-001) : `replace` liste les fichiers déjà en ligne dont l'octet change (`old` en ligne, `new` dans l'arbre, `commit` où relire `old`) ; décision dans `scripts/lib/replace-state.mjs`, paquet d'origine dans `scripts/pending-publication/tethys-base-001/bundle.json`.",
   "rollback": {
     "commit": "dd9e54928e0ac6198fedb3ac9b6b02fa52f4c3a0",
     "description": "main après #586 : le client de ce commit lit jupiter_surface__opal_2025a_*, saturn_surface__opal_2025a_1k, uranus_surface_1k et neptune_surface_1k (Solar System Scope). Les clients antérieurs (ebd08ac5) lisent jupiter_surface_{1k,2k,4k} et saturn_surface_1k : tous restent servis."
@@ -122,6 +122,56 @@
       "bytes": 21991,
       "sha256": "e4e378e58cc964198d38b377f626c28692466b5dd7beebc4b68a2b308f7880d7",
       "commit": "dd9e54928e0ac6198fedb3ac9b6b02fa52f4c3a0"
+    }
+  ],
+  "replace": [
+    {
+      "path": "assets/textures/tethys/tethys_surface_1k.jpg",
+      "old": {
+        "bytes": 200625,
+        "sha256": "c251b5faa127e841dc0024ed4cc2accf38dc66321f4859942e7a649d1e0a83e6"
+      },
+      "new": {
+        "bytes": 200626,
+        "sha256": "4658b1c87f78a60a2d970eefbeff93f9eba3b799a2acea937c718ced8046de49"
+      },
+      "commit": "44852a5daae087308515da9a1535edb7383aef2c"
+    },
+    {
+      "path": "assets/textures/tethys/tethys_surface_2k.jpg",
+      "old": {
+        "bytes": 692661,
+        "sha256": "3d1298a9ec3677b98dbc83b8e473c38bd75d3ce38979ba0da9a7e772d5f1345d"
+      },
+      "new": {
+        "bytes": 691733,
+        "sha256": "b0625d60ec1fbfe11afa770ba8868338a0425a8ae3ca1a90cf85f17e00bbab81"
+      },
+      "commit": "44852a5daae087308515da9a1535edb7383aef2c"
+    },
+    {
+      "path": "assets/textures/tethys/tethys_surface_4k.jpg",
+      "old": {
+        "bytes": 2017609,
+        "sha256": "ca6a0d349710bb8c109aec0bcc58c6512ca5837a81fb9e94ba527251f53bde7b"
+      },
+      "new": {
+        "bytes": 2010663,
+        "sha256": "b2b6901729e7d23b9093cd34b50135c71308fef113640e4ab5e7bdf74dac3184"
+      },
+      "commit": "44852a5daae087308515da9a1535edb7383aef2c"
+    },
+    {
+      "path": "assets/textures/tethys/tethys_surface_8k.jpg",
+      "old": {
+        "bytes": 5598287,
+        "sha256": "077109068380bf91ae86992e1b52fd77cd46d3902db8f35845859d74316616f9"
+      },
+      "new": {
+        "bytes": 5553009,
+        "sha256": "d1fecfda5a19867c8a072c7682f5d7cb8f5b1653bbfc764f999a0131df8e5b14"
+      },
+      "commit": "44852a5daae087308515da9a1535edb7383aef2c"
     }
   ]
 }

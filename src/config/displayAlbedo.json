@@ -14,7 +14,7 @@
     "enceladus": 3.48807,
     "rhea": 2.19463,
     "mimas": 1.60765,
-    "tethys": 2.02513,
+    "tethys": 2.02549,
     "dione": 1.57308,
     "hyperion": 0.44157,
     "miranda": 0.193,
@@ -339,8 +339,8 @@
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
       },
       "texture": "public/assets/textures/tethys/tethys_surface_1k.jpg",
-      "textureMeanLuminance": 0.19752,
-      "gain": 2.02513
+      "textureMeanLuminance": 0.19748,
+      "gain": 2.02549
     },
     {
       "body": "dione",
