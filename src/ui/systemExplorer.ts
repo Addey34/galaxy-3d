@@ -42,6 +42,7 @@ import {
   habitableZone,
   placement,
   planetInsolation,
+  zoneFocus,
   type HabitableZone,
 } from '@/core/habitableZone';
 import { chanceOfCloseMatch, resonanceChain } from '@/core/orbitalResonance';
@@ -504,7 +505,11 @@ export async function openSystemExplorer(
                 c: number(zone.optimistic.innerAu, 3),
                 d: number(zone.optimistic.outerAu, 3),
               })
-            : t('sx.hz.unavailable')
+            : t(
+                model.components[index]?.circumbinary
+                  ? 'sx.hz.circumbinary'
+                  : 'sx.hz.unavailable'
+              )
         )
       );
     }
@@ -685,22 +690,34 @@ export async function openSystemExplorer(
     const zone = zones[planet.component] ?? null;
     if (zone && planet.shape.kind !== 'none') {
       const axisAu = planet.shape.axis.value;
-      const ins = planetInsolation(
-        zone.luminositySun,
-        axisAu,
-        planet.shape.kind === 'band' ? planet.shape.eccentricity.value : null
-      );
+      // Trois formes distinctes : `band` (e publiée > 0), `circle` (e publiée = 0 : la moyenne vaut le flux au
+      // demi-grand axe) et `axisOnly` (e non publiée : AUCUNE moyenne, on ne suppose pas un cercle).
+      const eccentricity =
+        planet.shape.kind === 'band'
+          ? planet.shape.eccentricity.value
+          : planet.shape.kind === 'circle'
+            ? 0
+            : null;
+      const ins = planetInsolation(zone.luminositySun, axisAu, eccentricity);
       facts.append(
         ...fact(
           t('sx.hz.insolation'),
-          t('sx.hz.insolationValue', {
-            v: number(ins.atAxis, 3),
-            m: number(ins.mean, 3),
-          })
+          ins.mean === null
+            ? t('sx.hz.insolationAxis', { v: number(ins.atAxis, 3) })
+            : t('sx.hz.insolationValue', {
+                v: number(ins.atAxis, 3),
+                m: number(ins.mean, 3),
+              })
         ),
         ...fact(
           t('sx.hz.place'),
-          t(`sx.hz.place.${placement(zone, axisAu)}` as Parameters<typeof t>[0])
+          t('sx.hz.placeValue', {
+            p: t(
+              `sx.hz.place.${placement(zone, axisAu)}` as Parameters<
+                typeof t
+              >[0]
+            ),
+          })
         )
       );
     }
@@ -992,9 +1009,17 @@ export async function openSystemExplorer(
         return li;
       })
     );
-    hzNote.textContent = zones.some((z) => z !== null)
-      ? t('sx.hz.note', { name: model.components[0]!.name })
-      : t('sx.hz.unavailable');
+    const zoneNames = model.components
+      .filter((_, i) => zones[i] !== null)
+      .map((c) => c.name);
+    hzNote.textContent =
+      zoneNames.length > 0
+        ? t('sx.hz.note', { name: zoneNames.join(', ') })
+        : t(
+            model.components.some((c) => c.circumbinary)
+              ? 'sx.hz.circumbinary'
+              : 'sx.hz.unavailable'
+          );
     compareNote.textContent = t('sx.compare.note', {
       name: model.components[0]!.name,
     });
@@ -1177,11 +1202,13 @@ export async function openSystemExplorer(
         selected.kind === 'planet'
           ? model.planets[selected.index]!.component
           : selected.index;
-      const own = zones[centre] ?? zones.find((z) => z !== null) ?? null;
-      if (own)
+      // La zone ET le cadrage partent du MÊME indice (`zoneFocus`) : jamais le centre d'une étoile avec la zone d'une autre.
+      const focus = zoneFocus(zones, centre);
+      const own = focus === null ? null : zones[focus]!;
+      if (focus !== null && own)
         frameOn(
-          scene.centres[centre]!.clone(),
-          Math.max(scene.extentAu(centre), own.optimistic.outerAu * 1.2)
+          scene.centres[focus]!.clone(),
+          Math.max(scene.extentAu(focus), own.optimistic.outerAu * 1.2)
         );
     }
   });

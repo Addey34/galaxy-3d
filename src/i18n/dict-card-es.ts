@@ -609,7 +609,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'sx.compare.ring': '{name} (Sistema Solar)',
   'sx.hz': 'Zona habitable (calculada)',
   'sx.hz.note':
-    'Bandas verdes: la zona habitable calculada aquí (Kopparapu et al. 2014, modelo climático de un planeta similar a la Tierra), centrada en {name}. Pálida: límites optimistas (Marte primitivo a Venus reciente); marcada: límites conservadores. Es un rango de modelo, no una medición ni un veredicto de habitabilidad. La luminosidad se deriva del radio y la temperatura de la estrella. Solo se cuenta la estrella anfitriona: se ignora la luz de una estrella compañera. Un planeta dentro de la zona no es por ello habitable.',
+    'Bandas verdes: la zona habitable calculada aquí (Kopparapu et al. 2014, modelo climático de un planeta similar a la Tierra), dibujada alrededor de {name}. Pálida: límites optimistas (Marte primitivo a Venus reciente); marcada: límites conservadores. Es un rango de modelo, no una medición ni un veredicto de habitabilidad. La luminosidad se deriva del radio y la temperatura de la estrella. Solo se cuenta la estrella anfitriona: se ignora la luz de una estrella compañera. Un planeta dentro de la zona no es por ello habitable.',
   'sx.hz.zone': 'Zona habitable (calculada)',
   'sx.hz.zoneValue': '{a} a {b} UA conservadora; {c} a {d} UA optimista',
   'sx.hz.unavailable':
@@ -618,6 +618,12 @@ export const cardEs: Record<CardMessageKey, string> = {
   'sx.hz.insolationValue':
     '{v} veces la de la Tierra, en el semieje mayor; media en una órbita {m} veces',
   'sx.hz.place': 'Respecto a la zona habitable',
+  'sx.hz.insolationAxis':
+    '{v} veces la de la Tierra, en el semieje mayor (excentricidad no publicada: sin media sobre la órbita)',
+  'sx.hz.placeValue':
+    '{p}; juzgado en el semieje mayor, una órbita excéntrica puede salir de la zona',
+  'sx.hz.circumbinary':
+    'No calculada: estos planetas giran alrededor de un par de estrellas, lo que este modelo de una sola estrella no cubre.',
   'sx.hz.place.tooHot': 'más cerca que el límite interior optimista',
   'sx.hz.place.optimisticInner':
     'en la zona optimista, dentro de la conservadora',
@@ -630,7 +636,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'sx.res.in': '{r} con el siguiente planeta interior ({name})',
   'sx.res.out': '{r} con el siguiente planeta exterior ({name})',
   'sx.res.note':
-    'Los cocientes de períodos usan solo períodos orbitales publicados. «Cerca de» significa a menos del 1 % de un cociente de números enteros pequeños, lo que no es una resonancia: haría falta el ángulo resonante, que exige longitudes orbitales que este archivo no da aquí. Un cociente elegido al azar cae así de cerca de una de estas fracciones en alrededor del {v} % de los casos.',
+    'Los cocientes de períodos usan solo períodos orbitales publicados. «Cerca de» significa a menos del 1 % de un cociente de números enteros pequeños, lo que no es una resonancia: haría falta el ángulo resonante, que exige longitudes orbitales que este archivo no da aquí. Un cociente elegido al azar cae así de cerca de una de estas fracciones en alrededor del {v} % de los casos, si los cocientes se eligieran log-uniformemente entre 1,05 y 6. Ilustra la proximidad bajo esa hipótesis; no es una probabilidad astrofísica ni una probabilidad de resonancia.',
   'sx.read.title': 'Cómo leer esta vista',
   'sx.read.measured':
     'Medido: la posición, la distancia y el movimiento de las estrellas (Gaia DR3 o HYG), y la separación proyectada entre dos estrellas del sistema.',

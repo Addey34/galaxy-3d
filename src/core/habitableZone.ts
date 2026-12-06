@@ -114,7 +114,9 @@ export function placement(zone: HabitableZone, au: number): HzPlacement {
 
 /**
  * Le flux reçu par une planète sur son orbite (S⊕) : au demi-grand axe, au périastre et à l'apoastre.
- * Le flux moyen sur une période vaut S(a) / √(1 − e²) (propriété képlérienne de la moyenne temporelle).
+ * Le flux moyen sur une période vaut S(a) / √(1 − e²) (propriété képlérienne de la moyenne temporelle). Une excentricité
+ * inconnue ou invalide rend `mean`, `periastron` et `apoastron` à null (pas de cercle supposé) ; une excentricité PUBLIÉE
+ * égale à zéro, elle, donne `mean = atAxis`.
  */
 export function planetInsolation(
   lum: number,
@@ -122,17 +124,37 @@ export function planetInsolation(
   eccentricity: number | null
 ): {
   atAxis: number;
-  mean: number;
+  /** Flux moyen sur une période, ou null quand l'excentricité est inconnue ou invalide : on ne suppose JAMAIS un cercle. */
+  mean: number | null;
   periastron: number | null;
   apoastron: number | null;
 } {
   const atAxis = fluxAtDistance(lum, axisAu);
-  if (eccentricity === null || eccentricity < 0 || eccentricity >= 1)
-    return { atAxis, mean: atAxis, periastron: null, apoastron: null };
+  if (
+    eccentricity === null ||
+    !Number.isFinite(eccentricity) ||
+    eccentricity < 0 ||
+    eccentricity >= 1
+  )
+    return { atAxis, mean: null, periastron: null, apoastron: null };
   return {
     atAxis,
     mean: atAxis / Math.sqrt(1 - eccentricity * eccentricity),
     periastron: fluxAtDistance(lum, axisAu * (1 - eccentricity)),
     apoastron: fluxAtDistance(lum, axisAu * (1 + eccentricity)),
   };
+}
+
+/**
+ * L'étoile dont on montre la zone : la composante `preferred` si sa zone est calculable, sinon la PREMIÈRE composante qui
+ * en a une ; null si aucune. Le cadrage et la zone partent de CE MÊME indice (le cadrage ne reste jamais sur l'étoile
+ * sélectionnée quand la zone montrée est celle d'une autre).
+ */
+export function zoneFocus(
+  zones: readonly (HabitableZone | null)[],
+  preferred: number
+): number | null {
+  if (zones[preferred]) return preferred;
+  const first = zones.findIndex((z) => z !== null);
+  return first === -1 ? null : first;
 }

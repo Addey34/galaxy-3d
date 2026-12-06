@@ -5,6 +5,7 @@ import {
   luminositySun,
   placement,
   planetInsolation,
+  zoneFocus,
 } from './habitableZone';
 
 describe('habitableZone (Kopparapu 2014)', () => {
@@ -55,8 +56,31 @@ describe('habitableZone (Kopparapu 2014)', () => {
     const s = planetInsolation(1, 1, 0.5);
     expect(s.atAxis).toBe(1);
     expect(s.mean).toBeCloseTo(1 / Math.sqrt(0.75), 12);
-    expect(s.apoastron!).toBeLessThan(s.mean);
-    expect(s.periastron!).toBeGreaterThan(s.mean);
+    expect(s.apoastron!).toBeLessThan(s.mean!);
+    expect(s.periastron!).toBeGreaterThan(s.mean!);
     expect(planetInsolation(1, 1, null).periastron).toBeNull();
+  });
+
+  it('planetInsolation : excentricité inconnue ou invalide = pas de moyenne ; zéro publié = cercle', () => {
+    const unknown = planetInsolation(1, 1, null);
+    expect(unknown.atAxis).toBe(1);
+    expect(unknown.mean).toBeNull();
+    expect(unknown.periastron).toBeNull();
+    for (const bad of [-0.1, 1, 1.5, NaN])
+      expect(planetInsolation(1, 1, bad).mean).toBeNull();
+    expect(planetInsolation(1, 1, 0).mean).toBe(1);
+    const e = planetInsolation(1, 1, 0.5);
+    expect(e.mean).toBeCloseTo(1 / Math.sqrt(0.75), 12);
+    expect(e.periastron).toBeCloseTo(4, 12);
+    expect(e.apoastron).toBeCloseTo(1 / 2.25, 12);
+  });
+
+  it('zoneFocus : la composante choisie si elle a une zone, sinon la première qui en a, sinon rien', () => {
+    const some = habitableZone(1, 5772, false)!;
+    expect(zoneFocus([null, some, some], 1)).toBe(1);
+    expect(zoneFocus([null, some, some], 0)).toBe(1);
+    expect(zoneFocus([some, null], 1)).toBe(0);
+    expect(zoneFocus([null, null], 0)).toBeNull();
+    expect(zoneFocus([], 0)).toBeNull();
   });
 });

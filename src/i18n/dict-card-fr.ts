@@ -611,7 +611,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'sx.compare.ring': '{name} (Système solaire)',
   'sx.hz': 'Zone habitable (calculée)',
   'sx.hz.note':
-    'Bandes vertes : la zone habitable calculée ici (Kopparapu et al. 2014, modèle climatique d’une planète semblable à la Terre), centrée sur {name}. Pâle : limites optimistes (Mars ancienne à Vénus récente) ; marquée : limites conservatrices. C’est une plage de modèle, pas une mesure ni un verdict d’habitabilité. La luminosité est elle-même dérivée du rayon et de la température de l’étoile. Seule l’étoile hôte est comptée : la lumière d’une étoile compagne est ignorée. Une planète dans la zone n’est pas pour autant habitable.',
+    'Bandes vertes : la zone habitable calculée ici (Kopparapu et al. 2014, modèle climatique d’une planète semblable à la Terre), dessinée autour de {name}. Pâle : limites optimistes (Mars ancienne à Vénus récente) ; marquée : limites conservatrices. C’est une plage de modèle, pas une mesure ni un verdict d’habitabilité. La luminosité est elle-même dérivée du rayon et de la température de l’étoile. Seule l’étoile hôte est comptée : la lumière d’une étoile compagne est ignorée. Une planète dans la zone n’est pas pour autant habitable.',
   'sx.hz.zone': 'Zone habitable (calculée)',
   'sx.hz.zoneValue': '{a} à {b} UA conservatrice ; {c} à {d} UA optimiste',
   'sx.hz.unavailable':
@@ -620,6 +620,12 @@ export const cardFr: Record<CardMessageKey, string> = {
   'sx.hz.insolationValue':
     '{v} fois celle de la Terre, au demi-grand axe ; moyenne sur une orbite {m} fois',
   'sx.hz.place': 'Par rapport à la zone habitable',
+  'sx.hz.insolationAxis':
+    '{v} fois celle de la Terre, au demi-grand axe (excentricité non publiée : pas de moyenne sur l’orbite)',
+  'sx.hz.placeValue':
+    '{p} ; jugé au demi-grand axe, une orbite excentrique peut sortir de la zone',
+  'sx.hz.circumbinary':
+    'Non calculée : ces planètes tournent autour d’un couple d’étoiles, ce que ce modèle à une étoile ne couvre pas.',
   'sx.hz.place.tooHot': 'plus près que la limite interne optimiste',
   'sx.hz.place.optimisticInner':
     'dans la zone optimiste, en deçà de la conservatrice',
@@ -632,7 +638,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'sx.res.in': '{r} avec la planète intérieure suivante ({name})',
   'sx.res.out': '{r} avec la planète extérieure suivante ({name})',
   'sx.res.note':
-    'Les rapports de périodes n’utilisent que des périodes orbitales publiées. « Proche de » veut dire à moins de 1 % d’un rapport de petits entiers, ce qui n’est pas une résonance : il faudrait l’angle résonant, qui exige des longitudes orbitales que cette archive ne donne pas ici. Un rapport tiré au hasard tombe aussi près d’une de ces fractions dans environ {v} % des cas.',
+    'Les rapports de périodes n’utilisent que des périodes orbitales publiées. « Proche de » veut dire à moins de 1 % d’un rapport de petits entiers, ce qui n’est pas une résonance : il faudrait l’angle résonant, qui exige des longitudes orbitales que cette archive ne donne pas ici. Un rapport tiré au hasard tombe aussi près d’une de ces fractions dans environ {v} % des cas, si les rapports étaient tirés log-uniformément entre 1,05 et 6. Cela illustre la proximité sous cette hypothèse ; ce n’est ni une probabilité astrophysique ni une probabilité de résonance.',
   'sx.read.title': 'Comment lire cette vue',
   'sx.read.measured':
     'Mesuré : la position, la distance et le mouvement des étoiles (Gaia DR3 ou HYG), et la séparation projetée entre deux étoiles du système.',

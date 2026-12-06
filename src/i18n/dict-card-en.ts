@@ -619,7 +619,7 @@ export const cardEn = {
   'sx.table.caption':
     "Period in days, semi-major axis in AU, mass in Earth masses, radius in Earth radii. † calculated by the archive; ‡ derived here (Kepler's third law); ≥ minimum mass (m sin i); a dash: not published.",
   'sx.compare.note':
-    'Grey dashed circles: the orbits of the Solar System planets at the same scale (semi-major axes, NSSDCA), centred on {name}.',
+    'Grey dashed circles: the orbits of the Solar System planets at the same scale (semi-major axes, NSSDCA), drawn around {name}.',
   'sx.compare.ring': '{name} (Solar System)',
   'sx.hz': 'Habitable zone (computed)',
   'sx.hz.note':
@@ -632,6 +632,12 @@ export const cardEn = {
   'sx.hz.insolationValue':
     '{v} times Earth, at the semi-major axis; mean over an orbit {m} times',
   'sx.hz.place': 'Against the habitable zone',
+  'sx.hz.insolationAxis':
+    '{v} times Earth, at the semi-major axis (eccentricity not published: no orbital mean)',
+  'sx.hz.placeValue':
+    '{p}; judged at the semi-major axis, an eccentric orbit may leave the zone',
+  'sx.hz.circumbinary':
+    'Not computed: these planets orbit a pair of stars, which this one-star model does not cover.',
   'sx.hz.place.tooHot': 'closer than the optimistic inner limit',
   'sx.hz.place.optimisticInner':
     'in the optimistic zone, inside the conservative one',
@@ -644,7 +650,7 @@ export const cardEn = {
   'sx.res.in': '{r} with the next planet in ({name})',
   'sx.res.out': '{r} with the next planet out ({name})',
   'sx.res.note':
-    'Period ratios use only published orbital periods. “Close to” means within 1 % of a ratio of small whole numbers, which is not a resonance: it would take the resonant angle, which needs orbital longitudes this archive does not give here. A ratio picked at random falls this close to one of these fractions in about {v} % of cases.',
+    'Period ratios use only published orbital periods. “Close to” means within 1 % of a ratio of small whole numbers, which is not a resonance: it would take the resonant angle, which needs orbital longitudes this archive does not give here. A ratio picked at random falls this close to one of these fractions in about {v} % of cases, if ratios were drawn log-uniformly between 1.05 and 6. It illustrates the proximity under that assumption; it is neither an astrophysical probability nor a probability of resonance.',
   'sx.read.title': 'How to read this view',
   'sx.read.measured':
     'Measured: star positions, distances and motion (Gaia DR3 or HYG), and the projected separation between two stars of the system.',
