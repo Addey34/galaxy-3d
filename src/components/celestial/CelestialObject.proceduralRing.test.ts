@@ -51,6 +51,17 @@ afterEach(() => {
 });
 
 describe('texture d’anneau procédurale', () => {
+  it('le maillage reste caché tant que sa carte manque, puis se montre', async () => {
+    const obj = make();
+    const mesh = (
+      obj as unknown as { layers: Map<string, THREE.Mesh> }
+    ).layers.get('ring')!;
+    expect(mesh.visible).toBe(false);
+    await load(obj);
+    expect(mesh.visible).toBe(true);
+    obj.dispose();
+  });
+
   it('une seule texture pour tous les appels, simultanés ou répétés (LOD)', async () => {
     const obj = make();
     await Promise.all([load(obj), load(obj, 3), load(obj, 1)]);

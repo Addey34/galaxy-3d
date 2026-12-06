@@ -356,6 +356,10 @@ export default class CelestialObject {
     const ring = this.layers.get('ring');
     if (ring && !Array.isArray(ring.material))
       this._ringShadow = getRingShadowUniforms(ring.material);
+    // Un anneau généré n'a pas de carte avant l'import de son morceau : tant qu'elle manque, le maillage reste caché et
+    // ne compile aucune variante de matériau « nue » que la carte d'alpha remplacerait aussitôt (mesuré en CI :
+    // 4 programmes d'anneau compilés tôt dans `jupiter-educ`, dont 2 sans carte, absents de `main`).
+    if (ring && this.config.ring?.profile) ring.visible = false;
     if (this.layers.has('ring')) void this._loadRingTexture();
     // Le LOD (updateLODTextures) monte le niveau des textures quand la caméra approche.
     // Un corps à ATLAS : sa texture n'a de sens que sur son modèle. La sphère qui le précède (ou
@@ -1307,6 +1311,7 @@ export default class CelestialObject {
       this._proceduralRing = alphaMap;
       const material = ringMesh.material as THREE.MeshStandardMaterial;
       material.alphaMap = alphaMap;
+      ringMesh.visible = true;
       material.color = new THREE.Color(reflectance, reflectance, reflectance);
       material.emissive = new THREE.Color(
         reflectance,
