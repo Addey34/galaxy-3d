@@ -80,9 +80,12 @@ export const RENDER_COST_CEILINGS: readonly RenderCostCeiling[] = [
   {
     id: 'jupiter-educ',
     query: `?debug-perf&body=jupiter&date=${GPU_SCENE_DATE}`,
-    measured: { drawCalls: 57, triangles: 225_681, programs: 12 },
+    // Programmes : 16 lus par la CI le 2026-12-06 (run 47611561045, rendu logiciel, réseau bloqué, un tirage) depuis
+    // que l'anneau d'Uranus (GAL-PLANETARY-RINGS-001) ajoute la variante de matériau à carte d'alpha ; le plafond
+    // passe de 15 à 17. Appels de dessin et triangles : mesure du 2026-10-28 inchangée, l'anneau ne les relève pas.
+    measured: { drawCalls: 57, triangles: 225_681, programs: 16 },
     measuredOn: '2026-10-28',
-    ceiling: { drawCalls: 66, triangles: 260_000, programs: 15 },
+    ceiling: { drawCalls: 66, triangles: 260_000, programs: 17 },
   },
   {
     id: 'saturn-explo',
