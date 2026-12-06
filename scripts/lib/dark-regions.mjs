@@ -18,7 +18,7 @@
 
 /**
  * Seuils par défaut (mesurés sur Téthys, 8k après rééchantillonnage) : `threshold` 3 ne retient que les NOYAUX nuls
- * (une valeur de 1 à 8 est de la DONNÉE sombre, pas une lacune : l'ancien seuil de 8 en comblait 44 696 px, le nouveau
+ * (une valeur de 4 à 8 est de la DONNÉE sombre, pas une lacune, et 1 à 3 n'est comblée que dans une composante à voisinage clair : l'ancien seuil de 8 en comblait 44 696 px, le nouveau
  * en comble 6 143 et en laisse 19 541 aux ombres) ; `ringMax` 40 sépare un voisinage d'ombre (anneau médian 7 à 13)
  * d'un voisinage de terrain éclairé. C'est une HEURISTIQUE : aucune valeur « sans donnée » n'est déclarée par la source,
  * et un test falsifié la garde.
