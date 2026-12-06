@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import publication from '../../scripts/static-origin-publication.json';
 import bundle from '../../scripts/pending-publication/tethys-base-001/bundle.json';
+// @ts-expect-error module .mjs sans déclaration de types
+import { readAtCommit } from '../../scripts/lib/git-history.mjs';
 import {
   classifyReplace,
   replaceEntryProblems,
@@ -108,13 +109,7 @@ describe('le bloc replace du dépôt', () => {
 
   it("l'ancienne version se relit au commit de sauvegarde (retour arrière opérationnel)", () => {
     for (const f of rep) {
-      const old = execFileSync(
-        'git',
-        ['show', `${f.commit}:public/${f.path}`],
-        {
-          maxBuffer: 64 * 1024 * 1024,
-        }
-      );
+      const old = readAtCommit(process.cwd(), f.commit!, `public/${f.path}`);
       expect(old.length, f.path).toBe(f.old.bytes);
       expect(sha(old), f.path).toBe(f.old.sha256);
     }

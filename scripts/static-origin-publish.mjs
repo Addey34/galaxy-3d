@@ -48,6 +48,7 @@ import {
 } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readAtCommit } from './lib/git-history.mjs';
 import { classifyReplace, replaceEntryProblems } from './lib/replace-state.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -113,14 +114,11 @@ const REPLACED = new Map(REPLACES.map((f) => [f.path, f]));
 
 /** Les octets de l'ANCIENNE version d'un remplacement, lus au commit de retour arrière (la sauvegarde est dans git). */
 function oldBytes(f) {
-  const commit = f.commit ?? publication.rollback.commit;
-  const out = spawnSync('git', ['show', `${commit}:public/${f.path}`], {
-    cwd: ROOT,
-    maxBuffer: 64 * 1024 * 1024,
-  });
-  if (out.status !== 0)
-    throw new Error(`${f.path} : illisible au commit ${commit}`);
-  return out.stdout;
+  return readAtCommit(
+    ROOT,
+    f.commit ?? publication.rollback.commit,
+    f.path.startsWith('public/') ? f.path : `public/${f.path}`
+  );
 }
 
 /** Les octets d'un fichier gardé, lus au commit de retour arrière ; refusés s'ils ne sont pas ceux du manifeste. */
