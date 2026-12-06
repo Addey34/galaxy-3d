@@ -892,4 +892,88 @@ export const cardFr: Record<CardMessageKey, string> = {
   'lab.o.assume3':
     'Pour les positions à une date réelle, utilisez la scène elle-même : ses éphémérides couvrent les dates que la scène indique.',
   // ── fin du laboratoire ──
+  // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.title': 'Transit et phase (calculés)',
+  'tr.intro':
+    'Calculé à partir de l’éphéméride publiée dans la NASA Exoplanet Archive. Galaxy ne détient aucune observation de transit individuelle. La phase place la planète dans le TEMPS le long de son orbite ; l’orientation de l’orbite dans le ciel n’est pas publiée, aucune position 3D n’est donc montrée.',
+  'tr.t0': 'Milieu de transit de référence (T0)',
+  'tr.t0Value': 'JJ {jd} ({frame}), ±{s}',
+  'tr.t0NoErr': 'JJ {jd} ({frame}), incertitude non publiée',
+  'tr.period': 'Période utilisée',
+  'tr.periodValue': '{p} jours, ±{s}',
+  'tr.periodNoErr': '{p} jours, incertitude non publiée',
+  'tr.source': 'Source de T0 et de la période',
+  'tr.frameAssumed':
+    'L’archive ne donne que « {frame} » : l’échelle de temps ou l’origine est supposée, et un plancher systématique de {s} s’ajoute à l’incertitude.',
+  'tr.conjunction':
+    'L’archive ne classe pas cette planète comme détectée en transit : le temps ci-dessus est un temps de conjonction déduit d’un ajustement, et la planète peut ne pas transiter du tout.',
+  'tr.duration': 'Durée du transit (premier au dernier contact)',
+  'tr.durationValue': '{v} heures',
+  'tr.depth': 'Profondeur du transit',
+  'tr.depthValue': '{v} % de la lumière de l’étoile',
+  'tr.ratio': 'Rapport des rayons planète / étoile',
+  'tr.impact': 'Paramètre d’impact',
+  'tr.calc': '(calculé par l’archive)',
+  'tr.consistency': 'Durée impliquée par la géométrie publiée',
+  'tr.consistencyValue': '{v} heures ({d} % d’écart avec la durée publiée)',
+  'tr.consistencyWarn':
+    'La durée publiée et la géométrie publiée diffèrent de plus de 25 % : elles viennent probablement de publications différentes, ou l’orbite est mal contrainte. Le modèle ci-dessous utilise la durée publiée.',
+  'tr.refuse.noT0':
+    'Aucun temps de transit de référence n’est publié pour cette planète : aucune phase ne peut être calculée.',
+  'tr.refuse.noPeriod':
+    'Aucune période orbitale n’est publiée : aucune phase ne peut être calculée.',
+  'tr.refuse.noFrame':
+    'L’archive ne dit pas dans quel référentiel de temps ce temps est donné (BJD, JD, UTC, TDB) : la phase n’est pas calculée.',
+  'tr.refuse.mixed':
+    'Le temps de référence vient de {a} et la période de {b}, deux publications différentes. Les mêler ignore la corrélation de leurs erreurs et peut décaler un transit lointain de plusieurs fois son incertitude annoncée : non calculé.',
+  'tr.unknownRef': 'une publication non identifiée',
+  'tr.when': 'Date et heure (UTC)',
+  'tr.btn.ref': 'Transit de référence',
+  'tr.btn.prev': 'Transit précédent',
+  'tr.btn.next': 'Transit suivant',
+  'tr.btn.now': 'Maintenant',
+  'tr.phase': 'Phase',
+  'tr.phaseKnown':
+    '{v} (0 = milieu du transit), ±{i} si T0 et la période sont indépendants, au plus ±{b}',
+  'tr.phaseUnknown':
+    'Non connue à cette date : l’incertitude peut atteindre {b} % de l’orbite, au-dessus du seuil de 5 % ({n} périodes depuis T0).',
+  'tr.phaseNoSigma':
+    'Non connue : l’archive ne publie pas d’incertitude pour T0 ou la période, aucune ne peut donc être propagée.',
+  'tr.nearest': 'Transits les plus proches (vus de la Terre)',
+  'tr.kind.reference': 'Référence (T0)',
+  'tr.kind.calculated': 'Calculé, passé',
+  'tr.kind.predicted': 'Prédit, futur',
+  'tr.eventKnown': '{kind} : {date} UTC, ±{i} à ±{b}',
+  'tr.eventRef': '{kind} : {date} UTC, ±{i}',
+  'tr.eventNoSigma': '{kind} : {date} UTC, incertitude non calculable',
+  'tr.uncNote':
+    'L’incertitude croît avec le nombre de périodes depuis T0. Le premier chiffre suppose T0 et la période indépendants ; le second suppose la pire corrélation. L’archive ne publie pas leur covariance. Les incertitudes publiées sont souvent optimistes : face aux éphémérides d’autres équipes, 7 à 10 % des prédictions tombent au-delà de trois fois l’incertitude combinée.',
+  'tr.unit.sec': '{v} s',
+  'tr.unit.min': '{v} min',
+  'tr.unit.hour': '{v} h',
+  'tr.unit.day': '{v} j',
+  'tr.geo.title': 'Géométrie du transit (modèle)',
+  'tr.geo.alt':
+    'Vue de face de l’étoile avec la trajectoire de la planète devant elle',
+  'tr.geo.note':
+    'Vu de la Terre. La planète est à l’échelle (rapport des rayons {k}). Le côté de l’étoile qu’elle traverse est arbitraire : le signe du paramètre d’impact n’est pas publié. Vitesse constante devant le disque.',
+  'tr.geo.tiny':
+    'La planète fait moins de 2 pixels ici : elle est cerclée pour être repérée, pas agrandie.',
+  'tr.geo.out': 'À cette date la planète n’est pas devant l’étoile.',
+  'tr.geo.in': 'La planète traverse l’étoile.',
+  'tr.geo.none':
+    'Paramètre d’impact non publié : la trajectoire devant l’étoile n’est pas tracée.',
+  'tr.lc.title': 'Courbe de lumière simplifiée (modèle, pas une mesure)',
+  'tr.lc.alt':
+    'Courbe de lumière modèle : l’étoile s’assombrit de {d} % pendant {h} heures autour du milieu du transit',
+  'tr.lc.note':
+    'Trapèze construit à partir de la profondeur, de la durée, du rapport des rayons et du paramètre d’impact publiés. Sans assombrissement centre-bord, sans bruit, sans variabilité de l’étoile.',
+  'tr.lc.box':
+    'Paramètre d’impact ou rapport des rayons non publié : le creux est tracé en boîte, sans entrée ni sortie.',
+  'tr.lc.depthMismatch':
+    'La profondeur publiée et le carré du rapport des rayons diffèrent de plus d’un facteur 2 ; la profondeur publiée est tracée.',
+  'tr.lc.none':
+    'Pas de courbe de lumière : la durée, ou à la fois la profondeur et le rapport des rayons, ne sont pas publiées.',
+  'tr.lc.axisX': 'heures depuis le milieu du transit',
+  'tr.lc.axisY': 'flux relatif',
 };

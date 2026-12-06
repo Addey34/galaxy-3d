@@ -885,4 +885,88 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'lab.o.assume3':
     'Para posições em uma data real, use a própria cena: suas efemérides cobrem as datas que a cena indica.',
   // ── fin du laboratoire ──
+  // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
+  'tr.title': 'Trânsito e fase (calculados)',
+  'tr.intro':
+    'Calculado a partir da efeméride publicada no NASA Exoplanet Archive. A Galaxy não guarda observações individuais de trânsitos. A fase situa o planeta no TEMPO ao longo da órbita; a orientação da órbita no céu não é publicada, então nenhuma posição 3D é mostrada.',
+  'tr.t0': 'Meio do trânsito de referência (T0)',
+  'tr.t0Value': 'JD {jd} ({frame}), ±{s}',
+  'tr.t0NoErr': 'JD {jd} ({frame}), incerteza não publicada',
+  'tr.period': 'Período usado',
+  'tr.periodValue': '{p} dias, ±{s}',
+  'tr.periodNoErr': '{p} dias, incerteza não publicada',
+  'tr.source': 'Fonte de T0 e do período',
+  'tr.frameAssumed':
+    'O arquivo informa apenas “{frame}”: a escala de tempo ou a origem é suposta, e um piso sistemático de {s} é somado à incerteza.',
+  'tr.conjunction':
+    'O arquivo não classifica este planeta como detectado em trânsito: o tempo acima é um tempo de conjunção inferido de um ajuste, e o planeta pode não transitar de modo algum.',
+  'tr.duration': 'Duração do trânsito (do primeiro ao último contato)',
+  'tr.durationValue': '{v} horas',
+  'tr.depth': 'Profundidade do trânsito',
+  'tr.depthValue': '{v} % da luz da estrela',
+  'tr.ratio': 'Razão de raios planeta / estrela',
+  'tr.impact': 'Parâmetro de impacto',
+  'tr.calc': '(calculado pelo arquivo)',
+  'tr.consistency': 'Duração implícita na geometria publicada',
+  'tr.consistencyValue': '{v} horas ({d} % de diferença da duração publicada)',
+  'tr.consistencyWarn':
+    'A duração publicada e a geometria publicada diferem em mais de 25 %: provavelmente vêm de publicações distintas, ou a órbita está mal restringida. O modelo abaixo usa a duração publicada.',
+  'tr.refuse.noT0':
+    'Nenhum tempo de trânsito de referência é publicado para este planeta: nenhuma fase pode ser calculada.',
+  'tr.refuse.noPeriod':
+    'Nenhum período orbital é publicado: nenhuma fase pode ser calculada.',
+  'tr.refuse.noFrame':
+    'O arquivo não diz em qual referência de tempo este tempo é dado (BJD, JD, UTC, TDB): a fase não é calculada.',
+  'tr.refuse.mixed':
+    'O tempo de referência vem de {a} e o período de {b}, duas publicações distintas. Misturá-los ignora a correlação de seus erros e pode deslocar um trânsito distante muitas vezes sua incerteza declarada: não calculado.',
+  'tr.unknownRef': 'uma publicação não identificada',
+  'tr.when': 'Data e hora (UTC)',
+  'tr.btn.ref': 'Trânsito de referência',
+  'tr.btn.prev': 'Trânsito anterior',
+  'tr.btn.next': 'Próximo trânsito',
+  'tr.btn.now': 'Agora',
+  'tr.phase': 'Fase',
+  'tr.phaseKnown':
+    '{v} (0 = meio do trânsito), ±{i} se T0 e o período são independentes, no máximo ±{b}',
+  'tr.phaseUnknown':
+    'Não conhecida nesta data: a incerteza pode chegar a {b} % da órbita, acima do limiar de 5 % ({n} períodos desde T0).',
+  'tr.phaseNoSigma':
+    'Não conhecida: o arquivo não publica incerteza para T0 ou o período, então nenhuma pode ser propagada.',
+  'tr.nearest': 'Trânsitos mais próximos (vistos da Terra)',
+  'tr.kind.reference': 'Referência (T0)',
+  'tr.kind.calculated': 'Calculado, passado',
+  'tr.kind.predicted': 'Previsto, futuro',
+  'tr.eventKnown': '{kind}: {date} UTC, ±{i} a ±{b}',
+  'tr.eventRef': '{kind}: {date} UTC, ±{i}',
+  'tr.eventNoSigma': '{kind}: {date} UTC, incerteza não calculável',
+  'tr.uncNote':
+    'A incerteza cresce com o número de períodos desde T0. O primeiro valor supõe T0 e o período independentes; o segundo supõe a pior correlação. O arquivo não publica sua covariância. As incertezas publicadas costumam ser otimistas: frente às efemérides de outras equipes, de 7 a 10 % das previsões caem além de três vezes a incerteza combinada.',
+  'tr.unit.sec': '{v} s',
+  'tr.unit.min': '{v} min',
+  'tr.unit.hour': '{v} h',
+  'tr.unit.day': '{v} d',
+  'tr.geo.title': 'Geometria do trânsito (modelo)',
+  'tr.geo.alt':
+    'Vista frontal da estrela com a trajetória do planeta à frente dela',
+  'tr.geo.note':
+    'Visto da Terra. O planeta está em escala (razão de raios {k}). O lado da estrela que ele cruza é arbitrário: o sinal do parâmetro de impacto não é publicado. Velocidade constante sobre o disco.',
+  'tr.geo.tiny':
+    'O planeta tem menos de 2 pixels aqui: está circulado para ser encontrado, não ampliado.',
+  'tr.geo.out': 'Nesta data o planeta não está na frente da estrela.',
+  'tr.geo.in': 'O planeta cruza a estrela.',
+  'tr.geo.none':
+    'Parâmetro de impacto não publicado: a trajetória sobre a estrela não é desenhada.',
+  'tr.lc.title': 'Curva de luz simplificada (modelo, não uma medida)',
+  'tr.lc.alt':
+    'Curva de luz modelo: a estrela escurece {d} % por {h} horas em torno do meio do trânsito',
+  'tr.lc.note':
+    'Trapézio construído com a profundidade, a duração, a razão de raios e o parâmetro de impacto publicados. Sem escurecimento do limbo, sem ruído, sem variabilidade estelar.',
+  'tr.lc.box':
+    'Parâmetro de impacto ou razão de raios não publicado: a queda é desenhada como uma caixa, sem entrada nem saída.',
+  'tr.lc.depthMismatch':
+    'A profundidade publicada e o quadrado da razão de raios diferem em mais de um fator 2; a profundidade publicada é desenhada.',
+  'tr.lc.none':
+    'Sem curva de luz: a duração, ou a profundidade e a razão de raios juntas, não são publicadas.',
+  'tr.lc.axisX': 'horas desde o meio do trânsito',
+  'tr.lc.axisY': 'fluxo relativo',
 };

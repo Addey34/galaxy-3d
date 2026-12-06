@@ -76,6 +76,18 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   // « Horizon » s'écrit pareil en anglais et en français (le bouton qui rend le cadrage initial).
   'sky.look.reset': '« horizon » est le même mot en français',
   // Une valeur et l'unité du SI (le kelvin, le degré) : rien à traduire.
+  // Transit et phase (GAL-TRANSIT-PHASE-001) : « phase » s'écrit pareil en anglais, français, espagnol (« fase » ailleurs).
+  'tr.phase': '« phase » s’écrit pareil en anglais et en français',
+  // Un nombre et une unité (s, min, h, d), identiques dans les langues où l'abréviation l'est.
+  'tr.unit.sec': 'nombre + symbole de la seconde',
+  'tr.unit.min': 'nombre + symbole de la minute',
+  'tr.unit.hour': 'nombre + symbole de l’heure',
+  'tr.unit.day': 'nombre + symbole du jour (d en anglais, espagnol, portugais)',
+  // Un jour julien, un référentiel et une incertitude : la phrase n'a pas de mot à traduire.
+  'tr.t0Value':
+    'JD + référentiel + incertitude, sans mot à traduire en es et pt-BR',
+  'tr.eventRef':
+    'étiquette + date UTC + incertitude, sans mot à traduire en es et pt-BR',
   'sx.unit.kelvin': 'symbole du kelvin, unité du SI',
   'sx.unit.degrees': 'symbole du degré, identique partout',
   // « Constellation » s’écrit pareil en anglais et en français.
