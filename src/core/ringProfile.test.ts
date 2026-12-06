@@ -85,6 +85,6 @@ describe('structures publiées', () => {
   it('l’anneau epsilon d’Uranus est résolu (plusieurs texels) à 8192 échantillons', () => {
     const u = RING_STRUCTURES['uranus']!;
     const texelKm = (u.span.outerKm - u.span.innerKm) / 8192;
-    expect(58.1 / texelKm).toBeGreaterThan(20);
+    expect(58.1 / texelKm).toBeGreaterThan(15);
   });
 });

@@ -17,6 +17,13 @@
       "$rotationHours": 9.925
     },
     "orbitalColor": "0xd89a5b",
+    "ring": {
+      "bodyName": "jupiter-ring",
+      "innerRadius": 1.3988,
+      "outerRadius": 3.7766,
+      "profile": "jupiter",
+      "textureResolutions": []
+    },
     "textureResolutions": {
       "surface": [
         "2k",
