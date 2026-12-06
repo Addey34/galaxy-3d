@@ -22,6 +22,7 @@ import { createRequire } from 'node:module';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { classifyDarkRegions } from './lib/dark-regions.mjs';
 
 const require = createRequire(import.meta.url);
 let sharp;
@@ -67,6 +68,8 @@ function baseName(body, layer, edition) {
  *  - src        : fichier source brut (chemin absolu).
  *  - resolutions: paliers à générer (jamais > largeur source ; les trop grands sont ignorés).
  *  - fillHoles  : true = comble les zones noires (zones non imagées) par extension des bords.
+ *  - keepShadows: true = avec `fillHoles`, ne comble que les LACUNES (voisinage clair) et garde les OMBRES (zéros entourés
+ *                 de pixels sombres) : `scripts/lib/dark-regions.mjs`. Opt-in : à n'activer qu'après mesure sur la source du corps.
  *  - tint       : [r,g,b] optionnel pour teinter une source N&B (ex. Callisto brun-gris).
  *  - centerLongitude : 180 quand la source est centrée sur 180° Est (0 au bord gauche), cadrage
  *                 courant des produits OSIRIS-REx et des cartes de Stooke. L'application attend 0 au
@@ -262,6 +265,8 @@ const IMPORTS = [
     src: `${V1}/tethys/Tethys_Cassini_mosaic_global_293m.tif`,
     resolutions: ['8k', '4k', '2k', '1k'],
     fillHoles: true,
+    // Les zéros de la mosaïque sont des ombres de cratères (voisinage sombre), pas des lacunes : mesuré (AC2).
+    keepShadows: true,
     ...USGS,
   },
   {
@@ -990,7 +995,7 @@ async function rollHalfTurn(pipeline, width, height) {
   return sharp(out, { raw: { width, height, channels: ch } });
 }
 
-async function fillBlackHoles(pipeline, width, height) {
+async function fillBlackHoles(pipeline, width, height, keepShadows = false) {
   // RGB pur, sans alpha : ensureAlpha(0) rendrait tout transparent → noir au ré-encodage JPEG.
   const base = await pipeline
     .clone()
@@ -1004,10 +1009,25 @@ async function fillBlackHoles(pipeline, width, height) {
     .blur(Math.max(8, Math.round(width / 128)))
     .raw()
     .toBuffer();
+  // `keepShadows` : seules les LACUNES (voisinage clair) sont comblées, les OMBRES (voisinage sombre) restent telles
+  // quelles (GAL-SURFACE-DEPTH-001, `scripts/lib/dark-regions.mjs`). Sans lui, tout pixel <= 8 est comblé (historique).
+  let gapMask = null;
+  if (keepShadows) {
+    const lumOf = new Uint8Array(width * height);
+    for (let i = 0; i < width * height; i++) {
+      const o = i * ch;
+      lumOf[i] = ((data[o] + data[o + 1] + data[o + 2]) / 3) | 0;
+    }
+    const classified = classifyDarkRegions(lumOf, width, height);
+    gapMask = classified.gap;
+    console.log(
+      `  zones sombres : ${classified.gapComponents} lacunes (${classified.gapPixels} px comblés), ${classified.shadowComponents} ombres (${classified.shadowPixels} px conservés)`
+    );
+  }
   for (let i = 0; i < width * height; i++) {
     const o = i * ch;
     const lum = (data[o] + data[o + 1] + data[o + 2]) / 3;
-    if (lum <= 8) {
+    if (gapMask ? gapMask[i] === 1 : lum <= 8) {
       data[o] = blurred[o];
       data[o + 1] = blurred[o + 1];
       data[o + 2] = blurred[o + 2];
@@ -1404,7 +1424,12 @@ async function importOne(entry) {
       });
     }
     if (entry.fillHoles) {
-      pipe = await fillBlackHoles(pipe, width, height);
+      pipe = await fillBlackHoles(
+        pipe,
+        width,
+        height,
+        entry.keepShadows === true
+      );
     }
     if (entry.centerLongitude === 180) {
       pipe = await rollHalfTurn(pipe, width, height);
