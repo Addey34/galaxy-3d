@@ -1038,6 +1038,10 @@ export const cardEn = {
   'bi.ring.centre':
     'The reading above is taken toward the centre of the planet; the image itself is computed at every point of the ring, from the real angle at that point.',
   'bi.ring.sources': 'Sources',
+
+  // ---- GAL-EXOPLANET-PERMALINK-001 : l'instant du panneau de transit dans l'adresse
+  'tr.addr.refused':
+    'The date and time in the link were not applied: this planet has no ephemeris that can be propagated, so no instant is kept for it.',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

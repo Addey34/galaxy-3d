@@ -209,6 +209,7 @@ export async function setupStellarView(
       step?: number;
       explore?: boolean;
       planet?: string | null;
+      transit?: number | null;
     } | null,
     how: 'push' | 'replace'
   ): void => {
@@ -681,6 +682,8 @@ export async function setupStellarView(
     // L'exploration en cours, la planète qu'elle a choisie, et le rendu qu'elle emprunte à la vue.
     let exploring: { close(viaHistory?: boolean): void } | null = null;
     let exploredPlanet: string | null = null;
+    // L'instant du panneau de transit de la planète explorée (GAL-EXOPLANET-PERMALINK-001), propre à elle.
+    let exploredTransit: number | null = null;
     let exploreRender: (() => void) | null = null;
     const syncAddress = (): void => {
       if (!addressLive) return;
@@ -691,7 +694,13 @@ export async function setupStellarView(
           ...(visitAddress
             ? { visit: visitAddress.id, step: visitAddress.step }
             : {}),
-          ...(exploring ? { explore: true, planet: exploredPlanet } : {}),
+          ...(exploring
+            ? {
+                explore: true,
+                planet: exploredPlanet,
+                transit: exploredTransit,
+              }
+            : {}),
         },
         'replace'
       );
@@ -1094,10 +1103,15 @@ export async function setupStellarView(
     const beginExplore = (
       fromAddress: boolean,
       planet: string | null = null,
-      historyEntry = false
+      historyEntry = false,
+      transit: number | null = null
     ): void => {
       if (current < 0 || exploring || exploreRequested) return;
       exploreRequested = true;
+      // La planète de l'adresse est aussi celle que l'adresse réécrite doit garder (elle la perdait avant que
+      // l'exploration ne la redise : un lien rechargé n'avait plus `planet=`).
+      exploredPlanet = planet;
+      exploredTransit = planet ? transit : null;
       endTransition();
       glide = null;
       const index = current;
@@ -1119,8 +1133,15 @@ export async function setupStellarView(
             exoplanets: controller.exoplanets,
             fetchImpl,
             initialPlanet: planet,
+            initialTransit: exploredTransit,
             onPlanet: (slug) => {
               exploredPlanet = slug;
+              // L'instant est celui d'UNE planète : en changer l'efface (le panneau d'arrivée le redira).
+              exploredTransit = null;
+              syncAddress();
+            },
+            onTransit: (ms) => {
+              exploredTransit = ms;
               syncAddress();
             },
             onClose: () => {
@@ -1128,6 +1149,7 @@ export async function setupStellarView(
               closingViaHistory = false;
               exploring = null;
               exploredPlanet = null;
+              exploredTransit = null;
               if (opened !== session) return;
               layout();
               explore.focus();
@@ -1193,7 +1215,12 @@ export async function setupStellarView(
         if (!address) return;
         if (exploring && !address.explore) exploring.close(true);
         else if (!exploring && address.explore && current >= 0)
-          beginExplore(true, address.planet ?? null, true);
+          beginExplore(
+            true,
+            address.planet ?? null,
+            true,
+            address.transit ?? null
+          );
       },
       close(viaHistory = false) {
         if (opened !== session) return;
@@ -1289,7 +1316,12 @@ export async function setupStellarView(
     if (unknownStar) getAnnouncer().announce(t('st.unknownStar'));
     // L'exploration demandée par l'adresse (`explore=1`, `planet=`) : seulement pour une étoile reconnue.
     if (requested?.explore && current >= 0 && requested.visit === undefined)
-      beginExplore(true, requested.planet ?? null);
+      beginExplore(
+        true,
+        requested.planet ?? null,
+        false,
+        requested.transit ?? null
+      );
     if (transition) getAnnouncer().announce(t('st.transitionStart'));
     renderField(true);
     back.focus();

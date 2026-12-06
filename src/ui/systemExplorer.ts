@@ -106,6 +106,17 @@ export interface ExplorerHost {
   initialPlanet?: string | null;
   /** L'objet choisi change : l'adresse le suit (`null` : aucune planète choisie). */
   onPlanet(slug: string | null): void;
+  /**
+   * L'instant (ms UTC) demandé par l'adresse pour le panneau de transit de `initialPlanet`
+   * (GAL-EXOPLANET-PERMALINK-001) : appliqué à CETTE planète seulement, et seulement si son
+   * éphéméride est propagable.
+   */
+  initialTransit?: number | null;
+  /**
+   * L'instant du panneau de transit de la planète choisie change, ou `null` : aucun (planète sans
+   * éphéméride propagable, instant refusé ou jamais choisi). L'adresse le suit ; il est propre à la planète.
+   */
+  onTransit?(ms: number | null): void;
   /** L'exploration se ferme (bouton, Échap) : la vue du voisinage reprend la main. */
   onClose(): void;
 }
@@ -299,7 +310,13 @@ export async function openSystemExplorer(
   const transitHost = el('div', 'sx-transit');
   let transitToken = 0;
   let transitDispose: (() => void) | null = null;
-  let transitMs: number | undefined;
+  // L'instant du panneau, PAR PLANÈTE (identifiant `starSlug`) : un instant choisi pour l'une ne vaut rien pour l'autre.
+  const transitByPlanet = new Map<string, number>();
+  // L'instant de l'adresse : consommé une fois, par la planète que l'adresse nomme.
+  let addressTransit =
+    host.initialPlanet && typeof host.initialTransit === 'number'
+      ? host.initialTransit
+      : null;
   card.append(cardTitle, facts, notes, transitHost);
   const tableBox = el('details', 'sx-table-box', 'system-table-box');
   const tableSummary = el('summary', 'sx-summary');
@@ -805,6 +822,13 @@ export async function openSystemExplorer(
         (h[13] as readonly SystemPlanetRow[]).includes(row)
       ) ?? null;
     const refs = hostRow ? (readRefs.get(hostRow[0]) ?? []) : [];
+    const slug = starSlug(row[0]);
+    let fromAddress = false;
+    if (addressTransit !== null && slug === host.initialPlanet) {
+      transitByPlanet.set(slug, addressTransit);
+      fromAddress = true;
+    }
+    addressTransit = null;
     void import('./transitPanel')
       .then(({ createTransitPanel }) => {
         // Une autre planète a été choisie pendant le chargement : ce panneau est périmé.
@@ -813,11 +837,18 @@ export async function openSystemExplorer(
           row,
           host: hostRow,
           refs,
-          initialMs: transitMs,
+          initialMs: transitByPlanet.get(slug),
+          fromAddress,
           onTime: (ms) => {
-            transitMs = ms;
+            transitByPlanet.set(slug, ms);
+            host.onTransit?.(ms);
           },
         });
+        // Sans éphéméride propagable aucun instant n'est retenu ni écrit : l'adresse reste propre.
+        if (!panel.propagable) transitByPlanet.delete(slug);
+        host.onTransit?.(
+          panel.propagable ? (transitByPlanet.get(slug) ?? null) : null
+        );
         transitHost.append(panel.element);
         transitDispose = panel.dispose;
       })
