@@ -626,10 +626,9 @@ export const cardEs: Record<CardMessageKey, string> = {
     'en la zona optimista, más allá de la conservadora',
   'sx.hz.place.tooCold': 'más lejos que el límite exterior optimista',
   'sx.res.near': 'cerca de {p}:{q} (diferencia de {d} %)',
-  'sx.res.next':
-    'Cociente de períodos con el siguiente planeta hacia fuera ({name})',
-  'sx.res.prev':
-    'Cociente de períodos con el siguiente planeta hacia dentro ({name})',
+  'sx.res.label': 'Cociente de períodos',
+  'sx.res.in': '{r} con el siguiente planeta interior ({name})',
+  'sx.res.out': '{r} con el siguiente planeta exterior ({name})',
   'sx.res.note':
     'Los cocientes de períodos usan solo períodos orbitales publicados. «Cerca de» significa a menos del 1 % de un cociente de números enteros pequeños, lo que no es una resonancia: haría falta el ángulo resonante, que exige longitudes orbitales que este archivo no da aquí. Un cociente elegido al azar cae así de cerca de una de estas fracciones en alrededor del {v} % de los casos.',
   'sx.read.title': 'Cómo leer esta vista',

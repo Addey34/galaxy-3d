@@ -640,8 +640,9 @@ export const cardEn = {
     'in the optimistic zone, beyond the conservative one',
   'sx.hz.place.tooCold': 'farther than the optimistic outer limit',
   'sx.res.near': 'close to {p}:{q} (off by {d} %)',
-  'sx.res.next': 'Period ratio to the next planet out ({name})',
-  'sx.res.prev': 'Period ratio to the next planet in ({name})',
+  'sx.res.label': 'Period ratio',
+  'sx.res.in': '{r} with the next planet in ({name})',
+  'sx.res.out': '{r} with the next planet out ({name})',
   'sx.res.note':
     'Period ratios use only published orbital periods. “Close to” means within 1 % of a ratio of small whole numbers, which is not a resonance: it would take the resonant angle, which needs orbital longitudes this archive does not give here. A ratio picked at random falls this close to one of these fractions in about {v} % of cases.',
   'sx.read.title': 'How to read this view',

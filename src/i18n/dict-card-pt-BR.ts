@@ -621,8 +621,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'sx.hz.place.optimisticOuter': 'na zona otimista, além da conservadora',
   'sx.hz.place.tooCold': 'mais longe que o limite externo otimista',
   'sx.res.near': 'perto de {p}:{q} (diferença de {d} %)',
-  'sx.res.next': 'Razão de períodos com o próximo planeta para fora ({name})',
-  'sx.res.prev': 'Razão de períodos com o próximo planeta para dentro ({name})',
+  'sx.res.label': 'Razão de períodos',
+  'sx.res.in': '{r} com o próximo planeta interior ({name})',
+  'sx.res.out': '{r} com o próximo planeta exterior ({name})',
   'sx.res.note':
     'As razões de períodos usam apenas períodos orbitais publicados. “Perto de” significa a menos de 1 % de uma razão de números inteiros pequenos, o que não é uma ressonância: seria preciso o ângulo ressonante, que exige longitudes orbitais que este arquivo não dá aqui. Uma razão escolhida ao acaso cai tão perto de uma dessas frações em cerca de {v} % dos casos.',
   'sx.read.title': 'Como ler esta vista',

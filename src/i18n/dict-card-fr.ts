@@ -628,10 +628,9 @@ export const cardFr: Record<CardMessageKey, string> = {
     'dans la zone optimiste, au-delà de la conservatrice',
   'sx.hz.place.tooCold': 'plus loin que la limite externe optimiste',
   'sx.res.near': 'proche de {p}:{q} (écart de {d} %)',
-  'sx.res.next':
-    'Rapport de période avec la planète suivante vers l’extérieur ({name})',
-  'sx.res.prev':
-    'Rapport de période avec la planète suivante vers l’intérieur ({name})',
+  'sx.res.label': 'Rapport de période',
+  'sx.res.in': '{r} avec la planète intérieure suivante ({name})',
+  'sx.res.out': '{r} avec la planète extérieure suivante ({name})',
   'sx.res.note':
     'Les rapports de périodes n’utilisent que des périodes orbitales publiées. « Proche de » veut dire à moins de 1 % d’un rapport de petits entiers, ce qui n’est pas une résonance : il faudrait l’angle résonant, qui exige des longitudes orbitales que cette archive ne donne pas ici. Un rapport tiré au hasard tombe aussi près d’une de ces fractions dans environ {v} % des cas.',
   'sx.read.title': 'Comment lire cette vue',

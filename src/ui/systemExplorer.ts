@@ -714,22 +714,22 @@ export async function openSystemExplorer(
       for (const link of resonanceChain(siblings)) {
         if (link.inner !== row[0] && link.outer !== row[0]) continue;
         const other = link.inner === row[0] ? link.outer : link.inner;
-        const text = `${number(link.ratio, 3)}${
+        const near =
           link.p === null || link.delta === null
             ? ''
-            : ` ${t('sx.res.near', {
+            : `, ${t('sx.res.near', {
                 p: String(link.p),
                 q: String(link.q),
                 d: number(Math.abs(link.delta) * 100, 2),
-              })}`
-        }`;
-        ratioLines.push(link.inner === row[0] ? 'out' : 'in');
+              })}`;
+        ratioLines.push(other);
         facts.append(
           ...fact(
-            t(link.inner === row[0] ? 'sx.res.next' : 'sx.res.prev', {
+            t('sx.res.label'),
+            `${t(link.inner === row[0] ? 'sx.res.out' : 'sx.res.in', {
+              r: number(link.ratio, 3),
               name: other,
-            }),
-            text
+            })}${near}`
           )
         );
       }
