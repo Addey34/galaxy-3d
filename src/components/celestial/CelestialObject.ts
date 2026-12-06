@@ -1278,10 +1278,38 @@ export default class CelestialObject {
     this._ringStale.clear();
   }
 
+  /** Anneau généré depuis une structure publiée (chunk à la demande, voir `proceduralRing`). */
+  private async _applyProceduralRing(id: string, run: number): Promise<void> {
+    try {
+      const { createProceduralRingTexture } = await import('./proceduralRing');
+      if (run !== this._ringRun) return;
+      const ringMesh = this.layers.get('ring');
+      if (!ringMesh) return;
+      const { alphaMap, reflectance } = createProceduralRingTexture(id);
+      const material = ringMesh.material as THREE.MeshStandardMaterial;
+      material.alphaMap = alphaMap;
+      material.color = new THREE.Color(reflectance, reflectance, reflectance);
+      material.emissive = new THREE.Color(
+        reflectance,
+        reflectance,
+        reflectance
+      );
+      material.emissiveIntensity = 0.6;
+      material.needsUpdate = true;
+      this._appliedTextures.set('ring', alphaMap);
+    } catch {
+      Logger.warn(`[CelestialObject] Procedural ring failed for ${this.name}`);
+    }
+  }
+
   private async _loadRingTexture(normalizedDistance = 250): Promise<void> {
     const ring = this.config.ring;
     if (!ring) return;
     const run = ++this._ringRun;
+    if (ring.profile) {
+      await this._applyProceduralRing(ring.profile, run);
+      return;
+    }
     try {
       const texture = await this.textureSystem.getRingLODTexture(
         ring.textures ?? ringTexturePath(this.name),

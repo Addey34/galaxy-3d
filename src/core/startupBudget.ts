@@ -413,6 +413,11 @@ export interface BootDynamicChunk {
  */
 export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
+    chunk: 'proceduralRing',
+    reason:
+      "le profil radial d'un anneau GÉNÉRÉ depuis une structure publiée (prototype GAL-PLANETARY-RINGS-001) : calcul pur `core/ringProfile`, données `config/ringStructures` et texture, importés par `CelestialObject._loadRingTexture` seulement pour un corps dont `ring.profile` est déclaré. Jamais au démarrage.",
+  },
+  {
     chunk: 'labPanel',
     reason:
       "le laboratoire scientifique (2026-12-02, GAL-SCIENCE-LAB-001) : la coque (panneau, onglets, choix des mondes), le registre des expériences, les composants partagés et la feuille de style, importés par `ui/labLauncher` au premier clic sur `#lab-trigger` ou sur le bouton d'une fiche. Ni le démarrage ni une fiche ouverte ne le chargent.",
