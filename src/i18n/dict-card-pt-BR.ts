@@ -18,6 +18,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'deep.card.dec': 'Declinação (J2000)',
   'deep.card.vmag': 'Magnitude visual',
   'deep.card.size': 'Tamanho aparente',
+  'deep.card.sizeCompare': 'Comparado com a Lua',
+  'deep.card.sizeMoons':
+    'Cerca de {v} vezes o diâmetro aparente médio da Lua (31,1 minutos de arco) Comparação apenas angular: o catálogo não dá distância, então nenhum tamanho físico é mostrado.',
   'deep.card.unknown': 'não publicado',
   'deep.card.source':
     'OpenNGC, lido em {date}, licença {license}. Só a direção do objeto é colocada no céu: o catálogo não dá nenhuma distância utilizável, então nenhuma é desenhada nem exibida.',
@@ -601,6 +604,34 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'sx.compare.note':
     'Círculos cinza tracejados: as órbitas dos planetas do Sistema Solar na mesma escala (semieixos maiores, NSSDCA), centradas em {name}.',
   'sx.compare.ring': '{name} (Sistema Solar)',
+  'sx.hz': 'Zona habitável (calculada)',
+  'sx.hz.note':
+    'Faixas verdes: a zona habitável calculada aqui (Kopparapu et al. 2014, modelo climático de um planeta semelhante à Terra), desenhada em torno de {name}. Pálida: limites otimistas (Marte primitivo a Vênus recente); marcada: limites conservadores. É uma faixa de modelo, não uma medição nem um veredito de habitabilidade. A luminosidade é derivada do raio e da temperatura da estrela. Apenas a estrela hospedeira é contada: a luz de uma estrela companheira é ignorada. Um planeta dentro da zona não é por isso habitável.',
+  'sx.hz.zone': 'Zona habitável (calculada)',
+  'sx.hz.zoneValue': '{a} a {b} UA conservadora; {c} a {d} UA otimista',
+  'sx.hz.unavailable':
+    'Não calculada: o arquivo não publica o raio e a temperatura desta estrela, ou a temperatura está fora de 2600 a 7200 K (validade do modelo).',
+  'sx.hz.insolation': 'Luz recebida (calculada)',
+  'sx.hz.insolationValue':
+    '{v} vezes a da Terra, no semieixo maior; média em uma órbita {m} vezes',
+  'sx.hz.place': 'Em relação à zona habitável',
+  'sx.hz.insolationAxis':
+    '{v} vezes a da Terra, no semieixo maior (excentricidade não publicada: sem média na órbita)',
+  'sx.hz.placeValue':
+    '{p}; julgado no semieixo maior, uma órbita excêntrica pode sair da zona',
+  'sx.hz.circumbinary':
+    'Não calculada: estes planetas orbitam um par de estrelas, o que este modelo de uma só estrela não cobre.',
+  'sx.hz.place.tooHot': 'mais perto que o limite interno otimista',
+  'sx.hz.place.optimisticInner': 'na zona otimista, dentro da conservadora',
+  'sx.hz.place.conservative': 'na zona conservadora',
+  'sx.hz.place.optimisticOuter': 'na zona otimista, além da conservadora',
+  'sx.hz.place.tooCold': 'mais longe que o limite externo otimista',
+  'sx.res.near': 'perto de {p}:{q} (diferença de {d} %)',
+  'sx.res.label': 'Razão de períodos',
+  'sx.res.in': '{r} com o próximo planeta interior ({name})',
+  'sx.res.out': '{r} com o próximo planeta exterior ({name})',
+  'sx.res.note':
+    'As razões de períodos usam apenas períodos orbitais publicados. “Perto de” significa a menos de 1 % de uma razão de números inteiros pequenos, o que não é uma ressonância: seria preciso o ângulo ressonante, que exige longitudes orbitais que este arquivo não dá aqui. Uma razão escolhida ao acaso cai tão perto de uma dessas frações em cerca de {v} % dos casos, se as razões fossem sorteadas log-uniformemente entre 1,05 e 6. Ilustra a proximidade sob essa hipótese; não é uma probabilidade astrofísica nem uma probabilidade de ressonância.',
   'sx.read.title': 'Como ler esta vista',
   'sx.read.measured':
     'Medido: a posição, a distância e o movimento das estrelas (Gaia DR3 ou HYG), e a separação projetada entre duas estrelas do sistema.',

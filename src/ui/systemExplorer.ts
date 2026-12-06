@@ -38,6 +38,14 @@ import {
   type SystemsFile,
   type Valued,
 } from '@/core/exoplanetSystems';
+import {
+  habitableZone,
+  placement,
+  planetInsolation,
+  zoneFocus,
+  type HabitableZone,
+} from '@/core/habitableZone';
+import { chanceOfCloseMatch, resonanceChain } from '@/core/orbitalResonance';
 import { distanceFacts, type NeighbourSystem } from '@/core/neighbours';
 import { starSlug } from '@/core/stellarPermalink';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -223,6 +231,13 @@ export async function openSystemExplorer(
   );
   const rings = comparisonRings();
   scene.setComparisonRings(rings);
+  // La zone habitable CALCULÉE de chaque composante (null : non calculable, circumbinaire compris).
+  const zones: (HabitableZone | null)[] = model.components.map((c) =>
+    c.circumbinary || !c.host
+      ? null
+      : habitableZone(c.host[9], c.host[7], c.host[8] === 1 || c.host[10] === 1)
+  );
+  scene.setHabitableZones(zones);
 
   // ---- le DOM, posé dans la vue du voisinage (dont le reste est masqué tant que l'exploration est ouverte)
   const root = el('section', 'system-explorer', 'system-explorer');
@@ -237,7 +252,10 @@ export async function openSystemExplorer(
   const compare = el('button', 'sv-button', 'system-compare');
   compare.type = 'button';
   compare.setAttribute('aria-pressed', 'false');
-  top.append(title, back, reset, compare);
+  const hz = el('button', 'sv-button', 'system-hz');
+  hz.type = 'button';
+  hz.setAttribute('aria-pressed', 'false');
+  top.append(title, back, reset, compare, hz);
   const field = el('p', 'sv-scale sv-field', 'system-field');
   const scaleNote = el('p', 'sv-scale', 'system-scale');
   head.append(top, scaleNote, field);
@@ -270,6 +288,8 @@ export async function openSystemExplorer(
   read.append(readSummary, readList);
   const compareNote = el('p', 'sv-note', 'system-compare-note');
   compareNote.hidden = true;
+  const hzNote = el('p', 'sv-note', 'system-hz-note');
+  hzNote.hidden = true;
   const sources = el('div', 'sx-sources', 'system-sources');
   side.append(
     status,
@@ -278,6 +298,7 @@ export async function openSystemExplorer(
     card,
     tableBox,
     compareNote,
+    hzNote,
     read,
     sources
   );
@@ -472,6 +493,26 @@ export async function openSystemExplorer(
           )),
       ...distanceItems(),
     ];
+    {
+      const zone = zones[index] ?? null;
+      items.push(
+        ...fact(
+          t('sx.hz.zone'),
+          zone
+            ? t('sx.hz.zoneValue', {
+                a: number(zone.conservative.innerAu, 3),
+                b: number(zone.conservative.outerAu, 3),
+                c: number(zone.optimistic.innerAu, 3),
+                d: number(zone.optimistic.outerAu, 3),
+              })
+            : t(
+                model.components[index]?.circumbinary
+                  ? 'sx.hz.circumbinary'
+                  : 'sx.hz.unavailable'
+              )
+        )
+      );
+    }
     if (index > 0)
       items.push(
         ...fact(
@@ -646,7 +687,75 @@ export async function openSystemExplorer(
           : (row[15] ?? t('exo.card.unknown'))
       )
     );
+    const zone = zones[planet.component] ?? null;
+    if (zone && planet.shape.kind !== 'none') {
+      const axisAu = planet.shape.axis.value;
+      // Trois formes distinctes : `band` (e publiée > 0), `circle` (e publiée = 0 : la moyenne vaut le flux au
+      // demi-grand axe) et `axisOnly` (e non publiée : AUCUNE moyenne, on ne suppose pas un cercle).
+      const eccentricity =
+        planet.shape.kind === 'band'
+          ? planet.shape.eccentricity.value
+          : planet.shape.kind === 'circle'
+            ? 0
+            : null;
+      const ins = planetInsolation(zone.luminositySun, axisAu, eccentricity);
+      facts.append(
+        ...fact(
+          t('sx.hz.insolation'),
+          ins.mean === null
+            ? t('sx.hz.insolationAxis', { v: number(ins.atAxis, 3) })
+            : t('sx.hz.insolationValue', {
+                v: number(ins.atAxis, 3),
+                m: number(ins.mean, 3),
+              })
+        ),
+        ...fact(
+          t('sx.hz.place'),
+          t('sx.hz.placeValue', {
+            p: t(
+              `sx.hz.place.${placement(zone, axisAu)}` as Parameters<
+                typeof t
+              >[0]
+            ),
+          })
+        )
+      );
+    }
+    // Rapports de périodes avec les planètes VOISINES de la même étoile (par période), seulement si toutes les périodes
+    // de cette étoile sont publiées. Un rapport proche d'une fraction se dit « proche de », jamais « en résonance ».
+    const ratioLines: string[] = [];
+    {
+      const siblings = model.planets
+        .filter((p) => p.component === planet.component)
+        .map((p) => ({ name: p.row[0], periodDays: p.row[1] }));
+      for (const link of resonanceChain(siblings)) {
+        if (link.inner !== row[0] && link.outer !== row[0]) continue;
+        const other = link.inner === row[0] ? link.outer : link.inner;
+        const near =
+          link.p === null || link.delta === null
+            ? ''
+            : `, ${t('sx.res.near', {
+                p: String(link.p),
+                q: String(link.q),
+                d: number(Math.abs(link.delta) * 100, 2),
+              })}`;
+        ratioLines.push(other);
+        facts.append(
+          ...fact(
+            t('sx.res.label'),
+            `${t(link.inner === row[0] ? 'sx.res.out' : 'sx.res.in', {
+              r: number(link.ratio, 3),
+              name: other,
+            })}${near}`
+          )
+        );
+      }
+    }
     const lines: string[] = [];
+    if (ratioLines.length > 0)
+      lines.push(
+        t('sx.res.note', { v: number(chanceOfCloseMatch() * 100, 2) })
+      );
     if (planet.shape.kind === 'none') lines.push(t('sx.planet.noOrbit'));
     else lines.push(t('sx.planet.position'));
     if (row[10] === 1) lines.push(t('sx.planet.radiusCalculated'));
@@ -877,6 +986,8 @@ export async function openSystemExplorer(
     back.textContent = t(host.returnTo === 'sky' ? 'sx.backSky' : 'sx.back');
     reset.textContent = t('sx.reset');
     compare.textContent = t('sx.compare');
+    hz.textContent = t('sx.hz');
+    hz.hidden = model.planets.length === 0;
     scaleNote.textContent = t('sx.scale');
     help.textContent = t(host.returnTo === 'sky' ? 'sx.helpSky' : 'sx.help');
     surface.setAttribute('aria-label', t('sx.title', { name: model.name }));
@@ -898,6 +1009,17 @@ export async function openSystemExplorer(
         return li;
       })
     );
+    const zoneNames = model.components
+      .filter((_, i) => zones[i] !== null)
+      .map((c) => c.name);
+    hzNote.textContent =
+      zoneNames.length > 0
+        ? t('sx.hz.note', { name: zoneNames.join(', ') })
+        : t(
+            model.components.some((c) => c.circumbinary)
+              ? 'sx.hz.circumbinary'
+              : 'sx.hz.unavailable'
+          );
     compareNote.textContent = t('sx.compare.note', {
       name: model.components[0]!.name,
     });
@@ -1070,6 +1192,26 @@ export async function openSystemExplorer(
   cleanups.push(() => root.removeEventListener('keydown', keydown));
   back.addEventListener('click', () => explorer.close());
   reset.addEventListener('click', home);
+  hz.addEventListener('click', () => {
+    const on = !scene.habitableVisible;
+    scene.setHabitableVisible(on);
+    hz.setAttribute('aria-pressed', String(on));
+    hzNote.hidden = !on;
+    if (on) {
+      const centre =
+        selected.kind === 'planet'
+          ? model.planets[selected.index]!.component
+          : selected.index;
+      // La zone ET le cadrage partent du MÊME indice (`zoneFocus`) : jamais le centre d'une étoile avec la zone d'une autre.
+      const focus = zoneFocus(zones, centre);
+      const own = focus === null ? null : zones[focus]!;
+      if (focus !== null && own)
+        frameOn(
+          scene.centres[focus]!.clone(),
+          Math.max(scene.extentAu(focus), own.optimistic.outerAu * 1.2)
+        );
+    }
+  });
   compare.addEventListener('click', () => {
     const on = !scene.comparisonVisible;
     scene.setComparison(

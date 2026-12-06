@@ -26,6 +26,9 @@ export const cardEn = {
   'deep.card.dec': 'Declination (J2000)',
   'deep.card.vmag': 'Visual magnitude',
   'deep.card.size': 'Apparent size',
+  'deep.card.sizeCompare': 'Compared with the Moon',
+  'deep.card.sizeMoons':
+    'About {v} times the mean apparent diameter of the Moon (31.1 arcminutes) Angular comparison only: the catalogue gives no distance, so no physical size is shown.',
   'deep.card.unknown': 'not published',
   'deep.card.source':
     'OpenNGC, read on {date}, licence {license}. Only the direction of the object is placed on the sky: the catalogue gives no usable distance, so none is drawn or shown.',
@@ -616,8 +619,38 @@ export const cardEn = {
   'sx.table.caption':
     "Period in days, semi-major axis in AU, mass in Earth masses, radius in Earth radii. † calculated by the archive; ‡ derived here (Kepler's third law); ≥ minimum mass (m sin i); a dash: not published.",
   'sx.compare.note':
-    'Grey dashed circles: the orbits of the Solar System planets at the same scale (semi-major axes, NSSDCA), centred on {name}.',
+    'Grey dashed circles: the orbits of the Solar System planets at the same scale (semi-major axes, NSSDCA), drawn around {name}.',
   'sx.compare.ring': '{name} (Solar System)',
+  'sx.hz': 'Habitable zone (computed)',
+  'sx.hz.note':
+    'Green bands: the habitable zone computed here (Kopparapu et al. 2014, climate model for an Earth-like planet), centred on {name}. Pale: optimistic limits (early Mars to recent Venus); strong: conservative limits. It is a model range, not a measurement and not a verdict of habitability. The luminosity itself is derived from the star radius and temperature. Only the host star is counted: the light of a companion star is ignored. A planet inside the zone is not thereby habitable.',
+  'sx.hz.zone': 'Habitable zone (computed)',
+  'sx.hz.zoneValue': '{a} to {b} AU conservative; {c} to {d} AU optimistic',
+  'sx.hz.unavailable':
+    'Not computed: the archive does not publish the radius and temperature of this star, or the temperature is outside 2600 to 7200 K (validity of the model).',
+  'sx.hz.insolation': 'Starlight received (computed)',
+  'sx.hz.insolationValue':
+    '{v} times Earth, at the semi-major axis; mean over an orbit {m} times',
+  'sx.hz.place': 'Against the habitable zone',
+  'sx.hz.insolationAxis':
+    '{v} times Earth, at the semi-major axis (eccentricity not published: no orbital mean)',
+  'sx.hz.placeValue':
+    '{p}; judged at the semi-major axis, an eccentric orbit may leave the zone',
+  'sx.hz.circumbinary':
+    'Not computed: these planets orbit a pair of stars, which this one-star model does not cover.',
+  'sx.hz.place.tooHot': 'closer than the optimistic inner limit',
+  'sx.hz.place.optimisticInner':
+    'in the optimistic zone, inside the conservative one',
+  'sx.hz.place.conservative': 'in the conservative zone',
+  'sx.hz.place.optimisticOuter':
+    'in the optimistic zone, beyond the conservative one',
+  'sx.hz.place.tooCold': 'farther than the optimistic outer limit',
+  'sx.res.near': 'close to {p}:{q} (off by {d} %)',
+  'sx.res.label': 'Period ratio',
+  'sx.res.in': '{r} with the next planet in ({name})',
+  'sx.res.out': '{r} with the next planet out ({name})',
+  'sx.res.note':
+    'Period ratios use only published orbital periods. “Close to” means within 1 % of a ratio of small whole numbers, which is not a resonance: it would take the resonant angle, which needs orbital longitudes this archive does not give here. A ratio picked at random falls this close to one of these fractions in about {v} % of cases, if ratios were drawn log-uniformly between 1.05 and 6. It illustrates the proximity under that assumption; it is neither an astrophysical probability nor a probability of resonance.',
   'sx.read.title': 'How to read this view',
   'sx.read.measured':
     'Measured: star positions, distances and motion (Gaia DR3 or HYG), and the projected separation between two stars of the system.',
