@@ -48,7 +48,12 @@ test('Jupiter : le bloc de l’anneau dit le modèle, le relevé et la vue assis
   await expect(assisted).not.toBeChecked();
   await assisted.check();
   await expect(block).toContainText('not what an eye or a camera');
-  await assisted.uncheck();
+  // Fermer puis rouvrir la fiche SANS changer de corps : l'aide est coupée.
+  await page.locator('#info-trigger').dispatchEvent('click');
+  await expect(page.locator('#body-info')).toBeHidden();
+  await page.locator('#info-trigger').dispatchEvent('click');
+  await expect(page.locator('#body-info')).toBeVisible();
+  await expect(assisted).not.toBeChecked();
   const results = await new AxeBuilder({ page }).include('.bi-ring').analyze();
   expect(results.violations).toEqual([]);
   expect(errors).toEqual([]);

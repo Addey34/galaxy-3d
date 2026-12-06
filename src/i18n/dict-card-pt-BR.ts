@@ -1018,5 +1018,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.ring.assisted': 'Vista assistida (brilho ×{gain})',
   'bi.ring.assistedNote':
     'Uma ajuda de instrumento, não o que mostraria um olho ou uma câmera com exposição normal: ela multiplica o brilho do anel para que possa ser visto. A dependência do ângulo de visão continua sendo a medida. Ela é desligada a cada vez que você abre esta ficha.',
+  'bi.ring.centre':
+    'A leitura acima é feita na direção do centro do planeta; a imagem, por sua vez, é calculada em cada ponto do anel, com o ângulo real nesse ponto.',
   'bi.ring.sources': 'Fontes',
 };

@@ -7,7 +7,7 @@
  * Chargé avec `cardBlocks` (hors démarrage). Le DOM est construit ici et inséré après le bloc « lieux remarquables » :
  * aucune ligne de `index.html`. La vue assistée ne persiste pas (le contenu de la scène ne se mémorise jamais).
  */
-import { intlLocale, onLocaleChange, t } from '@/i18n';
+import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import { ASSISTED_GAIN, type DustRing } from '@/components/celestial/dustRing';
 import type { BodyInfoPanel } from './bodyInfo';
@@ -28,23 +28,24 @@ const SOURCES: { label: string; url: string }[] = [
 ];
 
 export function setupRingBlock(api: PublicAPI, bodyInfo: BodyInfoPanel): void {
-  const anchor = document
-    .getElementById('body-info')
-    ?.querySelector<HTMLElement>('.bi-notable');
+  const panel = document.getElementById('body-info');
+  const anchor = panel?.querySelector<HTMLElement>('.bi-notable');
   if (!anchor) return;
   const block = document.createElement('details');
-  block.className = 'bi-notable bi-ring';
+  block.className = 'bi-ring';
   block.hidden = true;
   const summary = document.createElement('summary');
   const label = document.createElement('span');
-  label.className = 'bi-notable-label';
+  label.className = 'bi-ring-label';
   summary.append(label);
   const hint = document.createElement('p');
-  hint.className = 'bi-notable-hint';
+  hint.className = 'bi-ring-hint';
   const now = document.createElement('p');
-  now.className = 'bi-notable-note bi-ring-now';
+  now.className = 'bi-ring-note bi-ring-now';
+  const centre = document.createElement('p');
+  centre.className = 'bi-ring-note';
   const missing = document.createElement('p');
-  missing.className = 'bi-notable-note';
+  missing.className = 'bi-ring-note';
   const assistedLabel = document.createElement('label');
   assistedLabel.className = 'bi-ring-assisted';
   const assisted = document.createElement('input');
@@ -53,13 +54,14 @@ export function setupRingBlock(api: PublicAPI, bodyInfo: BodyInfoPanel): void {
   const assistedText = document.createElement('span');
   assistedLabel.append(assisted, assistedText);
   const assistedNote = document.createElement('p');
-  assistedNote.className = 'bi-notable-note';
+  assistedNote.className = 'bi-ring-note';
   const sources = document.createElement('p');
-  sources.className = 'bi-notable-sources';
+  sources.className = 'bi-ring-sources';
   block.append(
     summary,
     hint,
     now,
+    centre,
     missing,
     assistedLabel,
     assistedNote,
@@ -74,16 +76,31 @@ export function setupRingBlock(api: PublicAPI, bodyInfo: BodyInfoPanel): void {
       maximumSignificantDigits: digits,
     }).format(value);
 
+  /** 3,0 × 10⁻³ : mantisse localisée, exposant en caractères supérieurs (pas de « 10^-3 » ni de point décimal en français). */
+  const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sci = (v: number): string => {
+    const exp = Math.floor(Math.log10(v));
+    const mant = v / 10 ** exp;
+    const digits = String(Math.abs(exp))
+      .split('')
+      .map((d) => sup[Number(d)])
+      .join('');
+    return `${fmt(mant, 2)} × 10${exp < 0 ? '⁻' : ''}${digits}`;
+  };
+
   const text = (): void => {
     label.textContent = t('bi.ring.label');
     hint.textContent = t('bi.ring.hint');
+    centre.textContent = t('bi.ring.centre');
     missing.textContent = t('bi.ring.missing');
     assistedText.textContent = t('bi.ring.assisted', {
       gain: String(ASSISTED_GAIN),
     });
     assistedNote.textContent = t('bi.ring.assistedNote');
     sources.replaceChildren(
-      document.createTextNode(`${t('bi.ring.sources')} : `)
+      document.createTextNode(
+        `${t('bi.ring.sources')}${getLocale() === 'fr' ? ' : ' : ': '}`
+      )
     );
     SOURCES.forEach((s, i) => {
       if (i > 0) sources.append(document.createTextNode(' · '));
@@ -113,7 +130,7 @@ export function setupRingBlock(api: PublicAPI, bodyInfo: BodyInfoPanel): void {
         : t('bi.ring.now', {
             theta: fmt(r.thetaDeg, 3),
             open: fmt(r.openingDeg, 2),
-            iof: r.ioverF.toExponential(1).replace('e-', ' × 10^-'),
+            iof: sci(r.ioverF),
             regime,
           });
   };
@@ -138,6 +155,15 @@ export function setupRingBlock(api: PublicAPI, bodyInfo: BodyInfoPanel): void {
   onLocaleChange(() => {
     if (current) text();
   });
+  // Fiche fermée (sans changer de corps : `currentBody` reste) : la vue assistée est coupée, comme la phrase le dit.
+  // Un observateur de l'attribut, pas la cadence de `sync` : la fermeture peut durer moins d'un intervalle.
+  if (panel)
+    new MutationObserver(() => {
+      if (!panel.hidden || !assisted.checked) return;
+      current?.setAssisted(false);
+      assisted.checked = false;
+    }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+
   let lastCheck = 0;
   api.animationSystem.onFrame(() => {
     const at = performance.now();

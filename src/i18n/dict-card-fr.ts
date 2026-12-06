@@ -1010,7 +1010,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   // ── anneau de poussière (GAL-DUST-RINGS-001) ──
   'bi.ring.label': 'Anneau principal : comment il est dessiné',
   'bi.ring.hint':
-    'L’anneau principal est un voile de grains de poussière. Galaxy le dessine comme la lumière que ces grains diffusent vers vous, d’après un modèle publié ajusté sur des images de Voyager et de Galileo (Brooks et al. 2004). La poussière renvoie l’essentiel de sa lumière vers l’avant : l’anneau n’est donc visible presque que lorsqu’on regarde vers le Soleil à travers lui, et il reste toujours très faible.',
+    'L’anneau principal est un voile de grains de poussière. Galaxy le dessine comme la lumière que ces grains diffusent vers vous, d’après un modèle publié ajusté sur des images de Voyager et de Galileo (Brooks et al. 2004). La poussière renvoie l’essentiel de sa lumière vers l’avant : l’anneau n’est donc visible, ou presque, que lorsqu’on regarde vers le Soleil à travers lui, et il reste toujours très faible.',
   'bi.ring.now':
     'Maintenant : angle de diffusion {theta}° (0° = droit vers le Soleil), anneau vu à {open}° au-dessus de son plan, luminosité I/F d’environ {iof} (1 = une surface blanche au Soleil). {regime}.',
   'bi.ring.nowOutside':
@@ -1024,6 +1024,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Non dessinés : le halo, les anneaux gossamer et l’extension de Thébé (aucune distribution de tailles n’a été ajustée pour eux, et celle de l’anneau principal ne s’y appliquerait pas), la structure radiale de l’anneau principal et son épaisseur. Le modèle ne contient que la poussière, et sa table s’arrête à 30° de diffusion.',
   'bi.ring.assisted': 'Vue assistée (luminosité ×{gain})',
   'bi.ring.assistedNote':
-    'Une aide d’instrument, pas ce que montreraient un oeil ou une caméra à l’exposition normale : elle multiplie la luminosité de l’anneau pour qu’on puisse le voir. La dépendance à l’angle de visée reste celle qui est mesurée. Elle est coupée à chaque ouverture de cette fiche.',
+    'Une aide d’instrument, pas ce que montreraient un œil ou une caméra à l’exposition normale : elle multiplie la luminosité de l’anneau pour qu’on puisse le voir. La dépendance à l’angle de visée reste celle qui est mesurée. Elle est coupée à chaque ouverture de cette fiche.',
+  'bi.ring.centre':
+    'Le relevé ci-dessus est pris en direction du centre de la planète ; l’image, elle, est calculée en chaque point de l’anneau, avec l’angle réel en ce point.',
   'bi.ring.sources': 'Sources',
 };

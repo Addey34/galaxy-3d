@@ -1035,6 +1035,8 @@ export const cardEn = {
   'bi.ring.assisted': 'Assisted view (brightness ×{gain})',
   'bi.ring.assistedNote':
     'An instrument aid, not what an eye or a camera at normal exposure would show: it multiplies the ring’s brightness so that it can be seen. The dependence on the viewing angle stays the measured one. It is off each time you open this card.',
+  'bi.ring.centre':
+    'The reading above is taken toward the centre of the planet; the image itself is computed at every point of the ring, from the real angle at that point.',
   'bi.ring.sources': 'Sources',
 };
 
