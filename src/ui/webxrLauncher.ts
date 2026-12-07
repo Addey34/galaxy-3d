@@ -27,7 +27,9 @@ export function setupWebXR(
   scene: SceneSystem,
   animationSystem: AnimationSystem,
   nav: PlanetNavigation,
-  bodyNames: ReadonlySet<string>
+  bodyNames: ReadonlySet<string>,
+  /** Lance une visite guidée par son identifiant (`ui/tourLaunchers`) : le menu immersif la propose (GAL-XR-TOUR-ENTRY-001). */
+  startTour?: (id: string) => Promise<boolean>
 ): WebXRHandle {
   let mode: 'educ' | 'explo' = 'educ';
   const handle: WebXRHandle = {
@@ -54,7 +56,8 @@ export function setupWebXR(
             animationSystem,
             nav,
             bodyNames,
-            () => mode
+            () => mode,
+            startTour
           )
         )
         .catch((err: unknown) => {

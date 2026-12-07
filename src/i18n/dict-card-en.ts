@@ -1042,6 +1042,14 @@ export const cardEn = {
   // ---- GAL-EXOPLANET-PERMALINK-001 : l'instant du panneau de transit dans l'adresse
   'tr.addr.refused':
     'The date and time in the link were not applied: this planet has no ephemeris that can be propagated, so no instant is kept for it.',
+  // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.menu.tours': 'Guided tours ›',
+  'webxr.menu.toursTitle': 'Guided tours',
+  'webxr.menu.toursHint': 'Trigger: start · (partial): some steps skipped',
+  'webxr.menu.next': 'More tours ›',
+  'webxr.menu.prev': '‹ Previous tours',
+  'webxr.menu.back': 'Back to destinations',
+  'webxr.menu.partial': '(partial)',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

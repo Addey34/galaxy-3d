@@ -13,6 +13,27 @@
  */
 import type { LocalizedText } from '../../types';
 
+/**
+ * Ce qu'une visite demande et qu'un casque ne reproduit pas, LU dans ses étapes (GAL-XR-TOUR-ENTRY-001) :
+ * `craft` approche/inspection d'un engin, `view` point de vue `from`/`side`, `dive` plongée sur un lieu.
+ * Même vocabulaire que le pont immersif (`ui/xrTourBridge`), qui y ajoute `place` (objet sans corps dans la
+ * scène : se constate à l'exécution, pas dans la fiche).
+ */
+export type StaticXRLimit = 'craft' | 'view' | 'dive';
+
+export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
+  const found = new Set<StaticXRLimit>();
+  for (const raw of steps) {
+    const step = raw as { kind?: string; from?: unknown; side?: unknown };
+    if (step.kind === 'approachCraft' || step.kind === 'inspectCraft')
+      found.add('craft');
+    else if (step.kind === 'flyTo' && (step.from || step.side))
+      found.add('view');
+    else if (step.kind === 'diveTo') found.add('dive');
+  }
+  return [...found];
+}
+
 export interface TourCatalogueEntry {
   readonly id: string;
   readonly title: LocalizedText;
@@ -24,6 +45,8 @@ export interface TourCatalogueEntry {
    */
   readonly bodies: readonly string[];
   readonly places: readonly { readonly body: string; readonly name: string }[];
+  /** Ce que la visite demande et que l'immersion ne reproduit pas (vide : elle se joue entière dans un casque). */
+  readonly xrLimits: readonly StaticXRLimit[];
 }
 
 /** Les corps rejoints et les lieux visités par une fiche, lus dans ses étapes. */
@@ -82,5 +105,6 @@ export function buildTourCatalogue(
     id,
     title,
     ...tourReach(steps ?? []),
+    xrLimits: tourXRLimits(steps ?? []),
   }));
 }

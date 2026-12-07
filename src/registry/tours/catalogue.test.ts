@@ -3,7 +3,11 @@ import tourCatalogue from 'virtual:tour-catalogue';
 import { TOUR_SCRIPTS } from '@/config/tourScripts';
 import { TOUR_ORDER, toTourScript } from './index';
 import { TOUR_RECORDS } from './all';
-import { buildTourCatalogue, orderTourRecords } from './catalogue';
+import {
+  buildTourCatalogue,
+  orderTourRecords,
+  tourXRLimits,
+} from './catalogue';
 import { lazyTourIds, loadTourScript } from './lazy';
 
 const title = (en: string) => ({ en, fr: en, es: en, 'pt-BR': en });
@@ -47,10 +51,21 @@ describe('le catalogue livré au lecteur (module virtuel du greffon)', () => {
         'id',
         'places',
         'title',
+        'xrLimits',
       ]);
       for (const locale of ['en', 'fr', 'es', 'pt-BR'] as const)
         expect(entry.title[locale].length).toBeGreaterThan(3);
     }
+  });
+
+  it('porte, par visite, ce qu’un casque ne reproduit pas, lu dans ses étapes (GAL-XR-TOUR-ENTRY-001)', () => {
+    for (const entry of tourCatalogue) {
+      const record = TOUR_RECORDS.find((r) => r.id === entry.id)!;
+      expect(entry.xrLimits, entry.id).toEqual(tourXRLimits(record.steps));
+    }
+    // Le jeu livré contient les deux cas : des visites complètes et des visites partielles.
+    expect(tourCatalogue.some((e) => e.xrLimits.length === 0)).toBe(true);
+    expect(tourCatalogue.some((e) => e.xrLimits.length > 0)).toBe(true);
   });
 });
 

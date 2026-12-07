@@ -1031,4 +1031,12 @@ export const cardEs: Record<CardMessageKey, string> = {
   // ---- GAL-EXOPLANET-PERMALINK-001 : l'instant du panneau de transit dans l'adresse
   'tr.addr.refused':
     'No se aplicaron la fecha y la hora del enlace: este planeta no tiene una efeméride que se pueda propagar, así que no se conserva ningún instante para él.',
+  // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.menu.tours': 'Visitas guiadas ›',
+  'webxr.menu.toursTitle': 'Visitas guiadas',
+  'webxr.menu.toursHint': 'Gatillo: iniciar · (parcial): pasos omitidos',
+  'webxr.menu.next': 'Más visitas ›',
+  'webxr.menu.prev': '‹ Visitas anteriores',
+  'webxr.menu.back': 'Volver a los destinos',
+  'webxr.menu.partial': '(parcial)',
 };

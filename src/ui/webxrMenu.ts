@@ -29,6 +29,12 @@ export interface DestinationMenu {
   pick(raycaster: THREE.Raycaster): string | null;
   /** Met une ligne en évidence (`null` : aucune). Ne redessine que si cela change. */
   highlight(name: string | null): void;
+  /** Remplace les lignes (page de visites, retour aux destinations) : le panneau change de hauteur, jamais de place. */
+  setEntries(next: readonly MenuEntry[]): void;
+  /** Noms des lignes affichées (bancs de qualification). */
+  rowNames(): string[];
+  /** Change titre et pied sans déplacer le panneau. */
+  setTexts(nextTitle: string, nextHint: string): void;
   /** Centre monde d'une ligne (bancs de qualification). */
   rowPosition(name: string): THREE.Vector3 | null;
   /** À appeler chaque image : le panneau fait face à la tête. */
@@ -36,9 +42,10 @@ export interface DestinationMenu {
 }
 
 export function createDestinationMenu(
-  entries: readonly MenuEntry[]
+  initialEntries: readonly MenuEntry[]
 ): DestinationMenu {
-  const H = HEADER + ROW * entries.length + FOOT;
+  let entries = initialEntries;
+  let H = HEADER + ROW * entries.length + FOOT;
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -113,6 +120,21 @@ export function createDestinationMenu(
     hide() {
       mesh.visible = false;
       hovered = -1;
+    },
+    setEntries(next) {
+      entries = next;
+      H = HEADER + ROW * entries.length + FOOT;
+      canvas.height = H; // redimensionner efface le canevas : draw() le repeint
+      mesh.geometry.dispose();
+      mesh.geometry = new THREE.PlaneGeometry(PLANE_W, (PLANE_W * H) / W);
+      hovered = -1;
+      if (mesh.visible) draw();
+    },
+    rowNames: () => entries.map((e) => e.name),
+    setTexts(nextTitle, nextHint) {
+      title = nextTitle;
+      hint = nextHint;
+      if (mesh.visible) draw();
     },
     highlight(name) {
       const i = name === null ? -1 : entries.findIndex((e) => e.name === name);
