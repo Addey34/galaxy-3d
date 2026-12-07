@@ -763,6 +763,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "les six couches météo de modèle (nuages, pluie, vent, température, pression, humidité) et leur socle (grille, client Open-Meteo, palette, rendu) n'arrivent qu'au premier clic sur l'une d'elles (`ui/lazyWeatherLayer`, GAL-ENGINE-ADAPTIVE-001) : toutes sont éteintes au démarrage, le panneau n'a besoin que de leur identité (`ui/modelWeatherSpecs`).",
   },
   {
+    chunk: 'observedWeatherLayers',
+    reason:
+      "les trois couches météo satellite éteintes au démarrage (pluie IMERG, température de l'air MERRA-2, température de la mer GHRSST), leur fabrique commune et le barème GIBS (`core/gibsLegend`, `gibsColormap.json`) n'arrivent qu'au premier clic sur l'une d'elles (`ui/lazyWeatherLayer`, GAL-STARTUP-HARDENING-001) : le panneau n'a besoin que de leur identité (`ui/observedWeatherSpecs`). Les nuages satellite, allumés par défaut sur ordinateur, restent dans le démarrage.",
+  },
+  {
+    chunk: 'legendBounds',
+    reason:
+      "les bornes de légende des couches météo (`core/legendBounds`) sont partagées par les couches de modèle et les couches satellite éteintes, toutes hors démarrage : Vite l'en a sorti en morceau commun, que seul l'un d'eux charge.",
+  },
+  {
     chunk: 'datedDataLayer',
     reason:
       "le socle des données datées par grille (`ui/datedDataLayer`) ne sert plus qu'aux couches de modèle, au client du service de données et aux événements de la Terre, tous hors démarrage depuis GAL-ENGINE-ADAPTIVE-001 : Vite l'a sorti en morceau commun, que seul l'un d'eux charge.",
