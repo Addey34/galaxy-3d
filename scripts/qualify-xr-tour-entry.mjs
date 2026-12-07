@@ -68,6 +68,9 @@ const browser = await chromium.launch({
 });
 
 async function open(query, withXR = true) {
+  return open_at('', query, withXR);
+}
+async function open_at(pathPrefix, query, withXR = true) {
   const ctx = await browser.newContext({
     viewport: { width: 800, height: 450 },
     locale: 'en-US',
@@ -87,7 +90,7 @@ async function open(query, withXR = true) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`${origin}/?debug-xr&${query}`);
+  await page.goto(`${origin}/${pathPrefix}?debug-xr&${query}`);
   await page.locator('#loader').waitFor({ state: 'hidden', timeout: 120_000 });
   return { ctx, page, errors };
 }
@@ -467,6 +470,240 @@ const cardTitleKey = (page) =>
     errors.join(' | ')
   );
   await ctx.close();
+}
+
+// --- F. Pages de hauteurs différentes : texture recréée, ressources GPU stables, aucune erreur WebGL
+{
+  const { ctx, page, errors } = await open('mode=educ&debug-perf');
+  const gl = [];
+  page.on('console', (m) => {
+    if (
+      (m.type() === 'error' || m.type() === 'warning') &&
+      /webgl|gl_invalid|invalid_|texture/i.test(m.text())
+    )
+      gl.push(m.text().slice(0, 160));
+  });
+  const gpu = () =>
+    page.evaluate(() => {
+      const s = window.perfProbe?.snapshot?.();
+      return s ? `${s.textures.count}/${s.geometries.count}` : null;
+    });
+  await enterXR(page);
+  await openMenu(page);
+  const sizes = new Set([(await snap(page)).menuRows.length]);
+  let interactions = true;
+  const cycle = async () => {
+    await pickRow(page, 'xr:tours');
+    if (!(await waitFor(page, () => window.__xr.snapshot().menuPage === 0)))
+      interactions = false;
+    let s = await snap(page);
+    sizes.add(s.menuRows.length);
+    while (s.menuRows.includes('xr:next')) {
+      const b = s.menuPage;
+      await pickRow(page, 'xr:next');
+      if (
+        !(await waitFor(page, (n) => window.__xr.snapshot().menuPage !== n, b))
+      )
+        interactions = false;
+      s = await snap(page);
+      sizes.add(s.menuRows.length);
+    }
+    await pickRow(page, 'xr:back');
+    if (
+      !(await waitFor(
+        page,
+        () => window.__xr.snapshot().menuPage === 'destinations'
+      ))
+    )
+      interactions = false;
+    sizes.add((await snap(page)).menuRows.length);
+  };
+  await cycle();
+  await page.waitForTimeout(800);
+  const afterOne = await gpu();
+  await cycle();
+  await cycle();
+  await page.waitForTimeout(800);
+  const afterThree = await gpu();
+  check(
+    'pages de tailles différentes (destinations, pages pleines, dernière page)',
+    sizes.size >= 3,
+    JSON.stringify([...sizes])
+  );
+  check(
+    'chaque changement de page reste visée et cliquable (3 allers-retours)',
+    interactions
+  );
+  check(
+    'le retour aux destinations garde le menu visible et ses lignes visables',
+    (await snap(page)).menuVisible === true &&
+      Array.isArray(await page.evaluate(() => window.__xr.menuRow('xr:tours')))
+  );
+  check(
+    'ressources GPU stables (textures/géométries) après 1 puis 3 cycles',
+    afterOne !== null && afterOne === afterThree,
+    `${afterOne} -> ${afterThree}`
+  );
+  check(
+    'aucune erreur ni avertissement WebGL',
+    gl.length === 0,
+    gl.join(' | ')
+  );
+  check(
+    'aucune erreur de page (tailles de pages)',
+    errors.length === 0,
+    errors.join(' | ')
+  );
+  await ctx.close();
+}
+
+// --- G. Remise à zéro du menu entre deux sessions ; module des visites indisponible
+{
+  const { ctx, page, errors } = await open('mode=educ');
+  await enterXR(page);
+  await openMenu(page);
+  await pickRow(page, 'xr:tours');
+  await waitFor(page, () => window.__xr.snapshot().menuPage === 0);
+  const onTours = (await snap(page)).menuRows.some((r) =>
+    r.startsWith('tour:')
+  );
+  await page.evaluate(() => window.__xrdev.activeSession?.end());
+  await waitFor(page, () => window.__xr.snapshot().presenting === false);
+  const ended = await snap(page);
+  check(
+    'session close sur une page de visites : le menu revient aux destinations, sans ligne de visite',
+    onTours &&
+      ended.menuPage === 'destinations' &&
+      !ended.menuRows.some((r) => r.startsWith('tour:') || r.startsWith('xr:')),
+    JSON.stringify(ended.menuRows)
+  );
+  check(
+    'aucune erreur de page (retombée)',
+    errors.length === 0,
+    errors.join(' | ')
+  );
+  await ctx.close();
+}
+{
+  // Le morceau des visites est refusé dès le départ : le menu reste celui des destinations, sans erreur.
+  const ctx = await browser.newContext({
+    viewport: { width: 800, height: 450 },
+    locale: 'en-US',
+  });
+  await ctx.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
+  });
+  await ctx.addInitScript(iwerSrc);
+  await ctx.addInitScript(() => {
+    const d = new IWER.XRDevice(IWER.metaQuest3);
+    d.installRuntime({ forceInstall: true });
+    window.__xrdev = d;
+  });
+  await ctx.route(/webxrTourMenu/, (route) => route.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`${origin}/?debug-xr&mode=educ`);
+  await page.locator('#loader').waitFor({ state: 'hidden', timeout: 120_000 });
+  let ok = true;
+  const detail = [];
+  for (let i = 1; i <= 2; i++) {
+    await enterXR(page);
+    await openMenu(page);
+    const s = await snap(page);
+    const dest =
+      s.menuPage === 'destinations' && !s.menuRows.some((r) => r.includes(':'));
+    detail.push(`s${i}: ${s.menuRows.length} lignes`);
+    if (!dest || s.menuRows.length < 9) ok = false;
+    await page.evaluate(() => window.__xrdev.activeSession?.end());
+    await waitFor(page, () => window.__xr.snapshot().presenting === false);
+  }
+  check(
+    'module des visites indisponible : deux sessions, menu des destinations seul, retombée propre',
+    ok,
+    detail.join(' ; ')
+  );
+  check(
+    'aucune erreur de page (module refusé)',
+    errors.length === 0,
+    errors.join(' | ')
+  );
+  await ctx.close();
+}
+
+// --- H. Le panneau dans les quatre langues : phrases traduites, tenant dans la largeur du panneau
+{
+  const fontStack = fs
+    .readFileSync(path.join(process.cwd(), 'src/ui/webxrMenu.ts'), 'utf8')
+    .match(/const FONT_STACK =\s*("[^"]+"|'[^']+')/)?.[1]
+    .slice(1, -1);
+  const ROOM = 640 - 72;
+  const prefix = { en: '', fr: 'fr/', es: 'es/', 'pt-BR': 'pt-br/' };
+  const seenTitles = {};
+  for (const locale of ['en', 'fr', 'es', 'pt-BR']) {
+    const { ctx, page, errors } = await open_at(
+      `${prefix[locale]}`,
+      'mode=educ'
+    );
+    await enterXR(page);
+    await openMenu(page);
+    await waitFor(
+      page,
+      () => window.__xr.snapshot().menuRows.includes('xr:tours'),
+      undefined,
+      30_000
+    );
+    const dest = (await snap(page)).menuLabels;
+    await pickRow(page, 'xr:tours');
+    await waitFor(page, () => window.__xr.snapshot().menuPage === 0);
+    const tours = (await snap(page)).menuLabels;
+    seenTitles[locale] = tours.title;
+    const widths = await page.evaluate(
+      ([stack, texts]) => {
+        const c = document.createElement('canvas').getContext('2d');
+        c.font = `400 32px ${stack}`;
+        return texts.map((t) => c.measureText(t).width);
+      },
+      [fontStack, [...dest.labels, ...tours.labels]]
+    );
+    const keyLike = [
+      dest.title,
+      dest.hint,
+      tours.title,
+      tours.hint,
+      ...dest.labels,
+      ...tours.labels,
+    ].filter((t) => /^webxr\./.test(t) || t === '');
+    const fiches = JSON.parse(
+      fs.readFileSync(path.join(tourDir, `${order[0]}.json`), 'utf8')
+    ).title[locale];
+    // Le libellé est le titre rogné (30 caractères avec la marque « partiel ») : on compare ce qui reste du titre.
+    const first = (tours.labels[0] ?? '')
+      .replace(/\s\([^)]*\)$/u, '')
+      .replace(/…$/u, '');
+    check(
+      `${locale} : panneau lisible (pas de clé brute, tout tient dans ${ROOM}px, 1re visite = titre de la fiche)`,
+      keyLike.length === 0 &&
+        widths.every((w) => w <= ROOM) &&
+        first.length > 8 &&
+        fiches.startsWith(first),
+      `${tours.title} | ${tours.labels[0]} | max ${Math.round(Math.max(...widths))}px | ${keyLike.join(',')}`
+    );
+    check(
+      `${locale} : aucune erreur de page (panneau)`,
+      errors.length === 0,
+      errors.join(' | ')
+    );
+    await ctx.close();
+  }
+  check(
+    'les titres du panneau en fr, es et pt-BR diffèrent de l’anglais (es et pt-BR peuvent coïncider)',
+    seenTitles.fr !== seenTitles.en &&
+      seenTitles.es !== seenTitles.en &&
+      seenTitles['pt-BR'] !== seenTitles.en,
+    JSON.stringify(seenTitles)
+  );
 }
 
 // --- E. Bureau inchangé : sans session, le lecteur démarre par ?tour= et par le sélecteur, comme avant

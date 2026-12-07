@@ -33,6 +33,8 @@ export interface DestinationMenu {
   setEntries(next: readonly MenuEntry[]): void;
   /** Noms des lignes affichées (bancs de qualification). */
   rowNames(): string[];
+  /** Libellés affichés, titre et pied compris (bancs de qualification). */
+  rowLabels(): { title: string; hint: string; labels: string[] };
   /** Change titre et pied sans déplacer le panneau. */
   setTexts(nextTitle: string, nextHint: string): void;
   /** Centre monde d'une ligne (bancs de qualification). */
@@ -50,14 +52,15 @@ export function createDestinationMenu(
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
-  const texture = new THREE.CanvasTexture(canvas);
+  let texture = new THREE.CanvasTexture(canvas);
+  const material = new THREE.MeshBasicMaterial({
+    map: texture,
+    transparent: true,
+    depthTest: false,
+  });
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(PLANE_W, (PLANE_W * H) / W),
-    new THREE.MeshBasicMaterial({
-      map: texture,
-      transparent: true,
-      depthTest: false,
-    })
+    material
   );
   mesh.visible = false;
   mesh.renderOrder = 999;
@@ -123,14 +126,25 @@ export function createDestinationMenu(
     },
     setEntries(next) {
       entries = next;
-      H = HEADER + ROW * entries.length + FOOT;
-      canvas.height = H; // redimensionner efface le canevas : draw() le repeint
-      mesh.geometry.dispose();
-      mesh.geometry = new THREE.PlaneGeometry(PLANE_W, (PLANE_W * H) / W);
+      const nextH = HEADER + ROW * entries.length + FOOT;
       hovered = -1;
+      if (nextH !== H) {
+        H = nextH;
+        // Contrat de Three.js : la taille d'une image déjà téléversée ne change pas. Une page de hauteur
+        // différente reçoit donc un canevas redimensionné ET une texture neuve ; l'ancienne est libérée
+        // (sinon sa mémoire GPU reste prise et le stockage garde l'ancienne taille).
+        canvas.height = H; // redimensionner efface le canevas : draw() le repeint
+        const previous = texture;
+        texture = new THREE.CanvasTexture(canvas);
+        material.map = texture;
+        previous.dispose();
+        mesh.geometry.dispose();
+        mesh.geometry = new THREE.PlaneGeometry(PLANE_W, (PLANE_W * H) / W);
+      }
       if (mesh.visible) draw();
     },
     rowNames: () => entries.map((e) => e.name),
+    rowLabels: () => ({ title, hint, labels: entries.map((e) => e.label) }),
     setTexts(nextTitle, nextHint) {
       title = nextTitle;
       hint = nextHint;

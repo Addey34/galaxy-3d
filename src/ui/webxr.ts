@@ -295,6 +295,9 @@ export function attachWebXR(
       placeMenu = false;
       tours?.dispose();
       tours = null;
+      // Le menu repart des destinations : une session close sur une page de visites ne doit pas laisser ses
+      // lignes à la suivante, surtout tant que le morceau des visites n'est pas encore chargé.
+      menu.setEntries(menuEntries);
       messagesReady = false;
       xrTourBridge.onFocusRequest(null);
       xrTourBridge.setSettling(false);
@@ -314,6 +317,7 @@ export function attachWebXR(
           menuVisible: menu.visible,
           menuPage: tours?.page() ?? 'destinations',
           menuRows: menu.rowNames(),
+          menuLabels: menu.rowLabels(),
           captionKey,
           captionLines,
           trace: [...trace],
