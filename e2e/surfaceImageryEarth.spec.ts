@@ -455,7 +455,11 @@ test('paints Sentinel-2 on the Trek grid, with the relief baked on that grid', a
 test('follows the scene’s year from one Sentinel-2 edition to the next', async ({
   page,
 }) => {
-  test.setTimeout(180_000);
+  // BUDGETS (GAL-RELEASE-RELIABILITY-001) : démarrage 60 s + descente et 1re attribution 30 s + saisie de la date
+  // 60 s + 2e attribution CREDIT_FOLLOW_MS + fin 30 s ; la somme, pas un nombre posé à côté (campagne 47944109057,
+  // EPYC 7763 : l'attribution de 2023 n'arrivait pas en 30 s, trois fois, le test finissait à son délai de 180 s).
+  const CREDIT_FOLLOW_MS = 90_000;
+  test.setTimeout(60_000 + 30_000 + 60_000 + CREDIT_FOLLOW_MS + 30_000);
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(err.message));
   const eox: string[] = [];
@@ -496,7 +500,7 @@ test('follows the scene’s year from one Sentinel-2 edition to the next', async
   await input.dispatchEvent('change');
   await expect(credit).toHaveText(
     'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023)',
-    { timeout: 30_000 }
+    { timeout: CREDIT_FOLLOW_MS }
   );
   // Des tuiles de 2022 peuvent encore partir juste après le saut : la date n'est relue qu'à sa
   // cadence (`DATED_RECHECK_MS`) et l'ancienne génération reste peinte jusqu'à la relève. Une
