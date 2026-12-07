@@ -97,9 +97,10 @@ const MAX_CACHE_ENTRIES = 64;
  * logiciel le laisse inactif (`e2e/textureDecode.spec.ts`).
  */
 export async function decodeTextureOffThread(
-  path: string
+  path: string,
+  signal?: AbortSignal
 ): Promise<THREE.Texture> {
-  const response = await fetch(path);
+  const response = await fetch(path, { signal });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const bitmap = await createImageBitmap(await response.blob(), {
     imageOrientation: 'flipY',
@@ -172,6 +173,9 @@ export class TextureSystem {
     }
     decodeTextureOffThread(path).then(onLoad, onError);
   }
+  /** Posé par `textureCancellation` (chargé à la première requête de LOD à signal) : GAL-TEXTURE-CANCELLATION-001. */
+  private cancelHooks: { join(path: string): void; abortAll(): void } | null =
+    null;
   private readonly config: TextureSystemConfig;
   private readonly cache = new Map<string, THREE.Texture>();
 
@@ -276,7 +280,10 @@ export class TextureSystem {
     // Si un chargement est déjà en cours pour ce chemin, on retourne la même promesse
     // plutôt que de démarrer un second fetch parallèle vers le même fichier.
     const existing = this.loadingPromises.get(fullPath);
-    if (existing) return existing;
+    if (existing) {
+      this.cancelHooks?.join(fullPath);
+      return existing;
+    }
 
     Logger.debug(`[TextureSystem] Loading: ${fullPath}`);
 
@@ -423,7 +430,9 @@ export class TextureSystem {
   async getLODTexture(
     bodyName: string,
     textureKey: string,
-    distance: number
+    distance: number,
+    /** Renoncer à la requête (voir `textureCancellation`) : `AbortError` au lieu de la texture. */
+    signal?: AbortSignal
   ): Promise<THREE.Texture> {
     const bodyConfig = this._resolveBodyConfig(bodyName);
     if (!bodyConfig) throw new Error(`Unknown body: ${bodyName}`);
@@ -445,10 +454,24 @@ export class TextureSystem {
     Logger.debug(
       `[TextureSystem] LOD ${bodyName}:${textureKey} -> ${chosenQuality} (dist: ${distance.toFixed(1)})`
     );
+    const colorSpace = isDataTexture(textureKey)
+      ? THREE.NoColorSpace
+      : THREE.SRGBColorSpace;
+    if (signal && !hasDebugFlag('texture-cancel-off'))
+      return import('./textureCancellation').then((m) =>
+        m.loadCancellable(
+          this,
+          textureBasePath,
+          chosenQuality,
+          colorSpace,
+          isSingleChannel(textureKey),
+          signal
+        )
+      );
     return this.loadTexture(
       textureBasePath,
       chosenQuality,
-      isDataTexture(textureKey) ? THREE.NoColorSpace : THREE.SRGBColorSpace,
+      colorSpace,
       isSingleChannel(textureKey)
     );
   }
@@ -495,6 +518,7 @@ export class TextureSystem {
     this.cache.forEach((texture) => texture.dispose());
     this.cache.clear();
     this.loadingPromises.clear();
+    this.cancelHooks?.abortAll();
     // Réinitialise le singleton pour autoriser une nouvelle instance après dispose
     TextureSystem.#instance = undefined;
     Logger.success('[TextureSystem] Cleanup complete');

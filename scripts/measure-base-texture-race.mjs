@@ -44,6 +44,8 @@ const LAG_MS = Number(flag('--lag', '0'));
 const PACE_MS = Number(flag('--pace', '120'));
 const MAX_STEP = Number(flag('--max-step', '2500'));
 const JSON_OUT = flag('--json', null);
+// Paramètres d'URL en plus (`--extra texture-cancel-off`) : A/B sur le MÊME build (GAL-TEXTURE-CANCELLATION-001).
+const EXTRA = flag('--extra', '');
 const DATE = '2024-07-01T12:00:00Z';
 const BODY = flag('--body', 'earth');
 const RADIUS_KM = { earth: 6371, pluto: 1188.3, vesta: 262.7 }[BODY] ?? 6371;
@@ -132,7 +134,7 @@ async function oneRun() {
   });
 
   await page.goto(
-    `${ORIGIN}/?debug-surface&mode=explo&body=${BODY}&date=${DATE}`,
+    `${ORIGIN}/?debug-surface&mode=explo&body=${BODY}&date=${DATE}${EXTRA ? `&${EXTRA}` : ''}`,
     { timeout: 180_000 }
   );
   await page.locator('#loader').waitFor({ state: 'hidden', timeout: 180_000 });

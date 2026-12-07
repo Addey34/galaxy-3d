@@ -202,6 +202,8 @@ export default class CelestialObject {
   private _lodInflightQuality: string | null = null;
   /** Chargements de palier en vol (au plus 2 : le périmé qui attend ses octets, et le courant). */
   private _lodRunsInFlight = 0;
+  /** Annule la requête du chargement le plus récent quand une intention neuve le périme (GAL-TEXTURE-CANCELLATION-001). */
+  private _lodAbort: AbortController | null = null;
   /** Le palier posé PAR COUCHE : ce que la scène montre, que le LOD compare à ce qu'une arrivée apporte. */
   private readonly _appliedQuality = new Map<string, string>();
   /** La distance de texture du dernier tick, lue même quand un chargement est en vol : ce que la caméra veut MAINTENANT. */
@@ -2030,6 +2032,9 @@ export default class CelestialObject {
     if (this._lodRunsInFlight >= MAX_LOD_RUNS_IN_FLIGHT) return;
 
     const run = ++this._lodRun;
+    // L'intention précédente est périmée : sa requête (si plus personne ne l'attend) est annulée et sa place rendue.
+    this._lodAbort?.abort();
+    const abort = (this._lodAbort = new AbortController());
     const superseded = (): boolean => run !== this._lodRun;
     this._lodRunsInFlight += 1;
     this._lodPending = true;
@@ -2063,7 +2068,8 @@ export default class CelestialObject {
           const texture = await this.textureSystem.getLODTexture(
             this.name,
             textureKey,
-            textureDistance
+            textureDistance,
+            abort.signal
           );
           // Une autre édition a été choisie pendant le chargement : cette carte décrit l'ancienne.
           if (generation !== this._editionGeneration) {
@@ -2402,6 +2408,7 @@ export default class CelestialObject {
   dispose(): void {
     if (this._disposed) return;
     this._disposed = true;
+    this._lodAbort?.abort();
     this._aerialPrecompile?.release();
     this._aerialPrecompile = null;
     this.animationSystem.removeUpdatable(this);
