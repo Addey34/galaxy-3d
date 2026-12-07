@@ -90,6 +90,10 @@ export interface TextureSystemConfig {
 // tout le catalogue en zoom max) contre une croissance mémoire sans borne du cache.
 const MAX_CACHE_ENTRIES = 64;
 
+type CancellationModule = typeof import('./textureCancellation');
+/** Gardé une fois chargé : les requêtes suivantes l'appellent sans `import()` (voir `getLODTexture`). */
+let cancellationModule: CancellationModule | null = null;
+
 /**
  * Une texture décodée HORS du fil principal (`createImageBitmap`), retournée au décodage pour
  * donner au GPU les mêmes octets que `TextureLoader` (cf. `TextureSystem.decodeOffThread`).
@@ -97,9 +101,10 @@ const MAX_CACHE_ENTRIES = 64;
  * logiciel le laisse inactif (`e2e/textureDecode.spec.ts`).
  */
 export async function decodeTextureOffThread(
-  path: string
+  path: string,
+  signal?: AbortSignal
 ): Promise<THREE.Texture> {
-  const response = await fetch(path);
+  const response = await fetch(path, { signal });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const bitmap = await createImageBitmap(await response.blob(), {
     imageOrientation: 'flipY',
@@ -172,6 +177,16 @@ export class TextureSystem {
     }
     decodeTextureOffThread(path).then(onLoad, onError);
   }
+  /** Posé par `textureCancellation` (chargé à la première requête de LOD à signal) : GAL-TEXTURE-CANCELLATION-001. */
+  private cancelHooks: { join(path: string): void; abortAll(): void } | null =
+    null;
+  /**
+   * Requêtes de LOD à signal dont le morceau `textureCancellation` n'a pas fini de se charger : leur
+   * promesse n'est pas encore dans `loadingPromises`, mais le chargement EST dû. Sans ce compte,
+   * `pendingLoads` valait 0 pendant l'import différé, le calme se déclarait, puis le compte
+   * remontait à 2 puis 1 (`e2e/textureLoadState.spec.ts`, shard 16, trois échecs).
+   */
+  private _importing = 0;
   private readonly config: TextureSystemConfig;
   private readonly cache = new Map<string, THREE.Texture>();
 
@@ -235,7 +250,7 @@ export class TextureSystem {
    * e2e attend qu'il retombe à zéro avant de déclarer le thread calme.
    */
   get pendingLoads(): number {
-    return this.loadingPromises.size;
+    return this.loadingPromises.size + this._importing;
   }
 
   /** Abonne `listener` aux changements de `pendingLoads` ; rend la fonction de désabonnement. */
@@ -276,7 +291,10 @@ export class TextureSystem {
     // Si un chargement est déjà en cours pour ce chemin, on retourne la même promesse
     // plutôt que de démarrer un second fetch parallèle vers le même fichier.
     const existing = this.loadingPromises.get(fullPath);
-    if (existing) return existing;
+    if (existing) {
+      this.cancelHooks?.join(fullPath);
+      return existing;
+    }
 
     Logger.debug(`[TextureSystem] Loading: ${fullPath}`);
 
@@ -423,7 +441,9 @@ export class TextureSystem {
   async getLODTexture(
     bodyName: string,
     textureKey: string,
-    distance: number
+    distance: number,
+    /** Renoncer à la requête (voir `textureCancellation`) : `AbortError` au lieu de la texture. */
+    signal?: AbortSignal
   ): Promise<THREE.Texture> {
     const bodyConfig = this._resolveBodyConfig(bodyName);
     if (!bodyConfig) throw new Error(`Unknown body: ${bodyName}`);
@@ -445,10 +465,50 @@ export class TextureSystem {
     Logger.debug(
       `[TextureSystem] LOD ${bodyName}:${textureKey} -> ${chosenQuality} (dist: ${distance.toFixed(1)})`
     );
+    const colorSpace = isDataTexture(textureKey)
+      ? THREE.NoColorSpace
+      : THREE.SRGBColorSpace;
+    if (signal && !hasDebugFlag('texture-cancel-off')) {
+      const run = (m: CancellationModule): Promise<THREE.Texture> =>
+        m.loadCancellable(
+          this,
+          textureBasePath,
+          chosenQuality,
+          colorSpace,
+          isSingleChannel(textureKey),
+          signal
+        );
+      // Module déjà chargé : appel SYNCHRONE. Un `import()` même résolu rend la main un tour de boucle plus tard,
+      // et une scène calme redemande son palier inchangé toutes les quelques images : chaque redemande
+      // aurait compté comme un chargement en vol (`data-textures-loading` collé à 1, calme jamais déclaré).
+      if (cancellationModule) return run(cancellationModule);
+      // Première requête seulement : le morceau se télécharge, le chargement est DÛ avant que sa promesse existe.
+      this._importing++;
+      this._notifyPending();
+      const settled = (): void => {
+        this._importing--;
+        this._notifyPending();
+      };
+      return import('./textureCancellation').then(
+        (m) => {
+          cancellationModule = m;
+          // `loadCancellable` inscrit sa promesse de façon synchrone : le compte ne passe jamais par 0.
+          try {
+            return run(m);
+          } finally {
+            settled();
+          }
+        },
+        (error: unknown) => {
+          settled();
+          throw error;
+        }
+      );
+    }
     return this.loadTexture(
       textureBasePath,
       chosenQuality,
-      isDataTexture(textureKey) ? THREE.NoColorSpace : THREE.SRGBColorSpace,
+      colorSpace,
       isSingleChannel(textureKey)
     );
   }
@@ -495,6 +555,7 @@ export class TextureSystem {
     this.cache.forEach((texture) => texture.dispose());
     this.cache.clear();
     this.loadingPromises.clear();
+    this.cancelHooks?.abortAll();
     // Réinitialise le singleton pour autoriser une nouvelle instance après dispose
     TextureSystem.#instance = undefined;
     Logger.success('[TextureSystem] Cleanup complete');

@@ -94,12 +94,16 @@ beforeEach(() => {
   requests = [];
   log = [];
   now = 0;
+  // Ce harnais simule le réseau à la hauteur de `loadTexture` : le transport annulable (`textureCancellation`,
+  // GAL-TEXTURE-CANCELLATION-001) a son propre banc, `CelestialObject.cancel.test.ts`.
+  vi.stubGlobal('window', { location: { search: '?texture-cancel-off' } });
   vi.spyOn(performance, 'now').mockImplementation(() => now);
   system = makeSystem();
 });
 afterEach(() => {
   system.dispose();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 /** Lance un tick sans l'attendre : il reste en vol tant que le test ne résout pas sa requête. */

@@ -413,6 +413,11 @@ export interface BootDynamicChunk {
  */
 export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
+    chunk: 'textureCancellation',
+    reason:
+      "le transport ANNULABLE d'une texture (prototype GAL-TEXTURE-CANCELLATION-001) : suivi des demandeurs d'une requête partagée et lecture `fetch` + URL d'objet, importés par `TextureSystem.loadTexture` à la première requête de LOD portant un signal. Jamais au démarrage.",
+  },
+  {
     chunk: 'proceduralRing',
     reason:
       "le profil radial d'un anneau GÉNÉRÉ depuis une structure publiée (prototype GAL-PLANETARY-RINGS-001) : calcul pur `core/ringProfile`, données `config/ringStructures` et texture, importés par `CelestialObject._loadRingTexture` seulement pour un corps dont `ring.profile` est déclaré. Jamais au démarrage.",
@@ -761,6 +766,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
     chunk: 'modelWeatherLayers',
     reason:
       "les six couches météo de modèle (nuages, pluie, vent, température, pression, humidité) et leur socle (grille, client Open-Meteo, palette, rendu) n'arrivent qu'au premier clic sur l'une d'elles (`ui/lazyWeatherLayer`, GAL-ENGINE-ADAPTIVE-001) : toutes sont éteintes au démarrage, le panneau n'a besoin que de leur identité (`ui/modelWeatherSpecs`).",
+  },
+  {
+    chunk: 'observedWeatherLayers',
+    reason:
+      "les trois couches météo satellite éteintes au démarrage (pluie IMERG, température de l'air MERRA-2, température de la mer GHRSST), leur fabrique commune et le barème GIBS (`core/gibsLegend`, `gibsColormap.json`) n'arrivent qu'au premier clic sur l'une d'elles (`ui/lazyWeatherLayer`, GAL-STARTUP-HARDENING-001) : le panneau n'a besoin que de leur identité (`ui/observedWeatherSpecs`). Les nuages satellite, allumés par défaut sur ordinateur, restent dans le démarrage.",
+  },
+  {
+    chunk: 'legendBounds',
+    reason:
+      "les bornes de légende des couches météo (`core/legendBounds`) sont partagées par les couches de modèle et les couches satellite éteintes, toutes hors démarrage : Vite l'en a sorti en morceau commun, que seul l'un d'eux charge.",
   },
   {
     chunk: 'datedDataLayer',

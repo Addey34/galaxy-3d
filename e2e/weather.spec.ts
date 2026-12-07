@@ -275,3 +275,35 @@ test('the weather dock button shows a dot while an active layer loads', async ({
   await expect(trigger).toHaveAttribute('data-loading', 'false');
   await expect(canvas).toHaveAttribute('data-weather-loading', '0');
 });
+
+test('a refused satellite layer chunk is announced, then the next click retries', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  let asked = 0;
+  let refuse = true;
+  // Le morceau des couches satellite éteintes (GAL-STARTUP-HARDENING-001) : refusé une fois, puis servi.
+  await page.route('**/observedWeatherLayers*', (route) => {
+    asked += 1;
+    if (refuse) return route.abort();
+    return route.continue();
+  });
+  await openWeatherPanel(page);
+  expect(asked).toBe(0);
+
+  const rain = weatherRow(page, 'Rain (NASA IMERG)').locator('input');
+  await rain.check();
+  await expect.poll(() => asked).toBeGreaterThan(0);
+  await expect(page.locator('body > p[role="status"]')).toContainText(
+    /could not be loaded/,
+    { timeout: 10_000 }
+  );
+
+  refuse = false;
+  await rain.uncheck();
+  await rain.check();
+  await expect(rain).toBeChecked();
+  await expect.poll(() => asked).toBeGreaterThan(1);
+  expect(errors).toEqual([]);
+});

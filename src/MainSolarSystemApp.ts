@@ -93,10 +93,10 @@ import { setupSurfacePanelOnDemand } from './ui/surfacePanelOnDemand';
 import { setupUnitsToggle } from './ui/unitsToggle';
 import { setupOfflineDataOnDemand } from './ui/offlineDataLauncher';
 import { setupRealtimeClouds } from './ui/realtimeClouds';
-import { lazyModelWeatherLayer } from './ui/lazyWeatherLayer';
-import { setupPrecipLayer } from './ui/precipLayer';
-import { setupThermalLayer } from './ui/thermalLayer';
-import { setupSeaTemperatureLayer } from './ui/seaTemperatureLayer';
+import {
+  lazyModelWeatherLayer,
+  lazyObservedWeatherLayer,
+} from './ui/lazyWeatherLayer';
 import { setupWeatherLayers } from './ui/weatherLayers';
 import type { WeatherInspector } from './ui/weatherInspector';
 import type { WeatherLayerHandle } from './ui/earthLayer';
@@ -310,11 +310,11 @@ function wireChrome(): {
     const weatherLayers = [
       setupRealtimeClouds(api),
       lazyModelWeatherLayer(api, 'clouds-model'),
-      setupPrecipLayer(api),
+      lazyObservedWeatherLayer(api, 'precip'),
       lazyModelWeatherLayer(api, 'precip-model'),
       lazyModelWeatherLayer(api, 'wind'),
-      setupThermalLayer(api),
-      setupSeaTemperatureLayer(api),
+      lazyObservedWeatherLayer(api, 'thermal'),
+      lazyObservedWeatherLayer(api, 'sea-temperature'),
       lazyModelWeatherLayer(api, 'thermal-model'),
       lazyModelWeatherLayer(api, 'pressure-model'),
       lazyModelWeatherLayer(api, 'humidity-model'),

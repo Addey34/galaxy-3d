@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { WeatherLayerHandle } from './earthLayer';
-import { lazyWeatherLayer } from './lazyWeatherLayer';
+import { lazyObservedWeatherLayer, lazyWeatherLayer } from './lazyWeatherLayer';
 import { MODEL_WEATHER_SPECS } from './modelWeatherSpecs';
 import { setupModelWeatherLayer } from './modelWeatherLayers';
+import { OBSERVED_WEATHER_SPECS } from './observedWeatherSpecs';
+import { setupObservedWeatherLayer } from './observedWeatherLayers';
 
 const announceLoadFailure = vi.hoisted(() => vi.fn());
 vi.mock('./loadFailure', () => ({ announceLoadFailure }));
@@ -67,6 +69,27 @@ describe('la table des couches modèle confrontée aux couches réelles', () => 
       });
       if (a.kind === 'scalar' && b.kind === 'scalar')
         expect(b.unit).toBe(a.unit);
+      real!.dispose();
+    });
+});
+
+describe('la table des couches satellite confrontée aux couches réelles', () => {
+  for (const spec of OBSERVED_WEATHER_SPECS)
+    it(`${spec.id} : identité, éteinte au départ, sans inspection`, () => {
+      const real = setupObservedWeatherLayer(spec.id, fakeApi());
+      expect(real).not.toBeNull();
+      expect(real!.id).toBe(spec.id);
+      expect(real!.labelKey).toBe(spec.labelKey);
+      expect(real!.noteKey).toBe(spec.noteKey);
+      expect(real!.initial).toBe(spec.initial);
+      expect(spec.initial).toBe(false);
+      expect(real!.inspect).toBeUndefined();
+      expect(real!.diagnostics!().family).toBe(spec.family);
+      const lazy = lazyObservedWeatherLayer(fakeApi(), spec.id);
+      expect(lazy).not.toBeNull();
+      expect(lazy!.inspect).toBeUndefined();
+      expect(lazy!.initial).toBe(false);
+      expect(lazy!.diagnostics!().family).toBe(spec.family);
       real!.dispose();
     });
 });
