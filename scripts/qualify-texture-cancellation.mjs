@@ -154,8 +154,12 @@ async function capture(extra) {
     );
     await page.waitForTimeout(500);
   }
-  // Le palier fin posé : attendre une réponse 8k puis laisser le LOD l'appliquer.
-  for (let i = 0; i < 120 && !surface.includes('8k'); i += 1)
+  // Le palier fin posé (8k, ou 2k sur mobile : plafond du profil) : attendre sa réponse puis laisser le LOD l'appliquer.
+  for (
+    let i = 0;
+    i < 120 && !surface.includes(PROFILE === 'pixel7' ? '2k' : '8k');
+    i += 1
+  )
     await page.waitForTimeout(250);
   await page.waitForTimeout(6000);
   const clip = {
@@ -201,7 +205,8 @@ const ok =
   result.correlation - result.correlationFlippedControl > 0.1 &&
   result.maxMeanDiff < 3 &&
   result.pageErrors.length === 0 &&
-  on.surface.includes('8k') &&
+  on.surface.length >= 2 &&
+  [...on.surface].sort().join() === [...off.surface].sort().join() &&
   on.chunk > 0;
 console.log(ok ? 'QUALIFIÉ' : 'ÉCHEC');
 process.exit(ok ? 0 : 1);
