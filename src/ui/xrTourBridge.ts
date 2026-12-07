@@ -9,6 +9,7 @@
  * - La session PUBLIE qu'elle est en cours, demande à être placée devant un corps (`flyTo` en XR est un saut
  *   discret du joueur, le vol de caméra n'existe pas en stéréo) et envoie les gestes de la manette.
  */
+import type { StaticXRLimit } from '@/registry/tours/catalogue';
 
 export interface TourXRView {
   title: string;
@@ -22,7 +23,7 @@ export interface TourXRView {
 }
 
 /** `craft` : approche ou inspection d'un engin ; `view` : point de vue `from`/`side` ; `dive` : plongée sur un lieu ; `place` : objet sans corps dans la scène (une sonde), le joueur ne peut pas s'y rendre. */
-export type XRLimit = 'craft' | 'view' | 'dive' | 'place';
+export type XRLimit = StaticXRLimit | 'place';
 
 export interface TourXRCommands {
   next(): void;

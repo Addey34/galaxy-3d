@@ -32,7 +32,7 @@ import {
   type XRInfoPanel,
 } from './webxrInfoPanel';
 import { createComfortFade } from './webxrComfort';
-import { createDestinationMenu } from './webxrMenu';
+import { createDestinationMenu, type MenuEntry } from './webxrMenu';
 import {
   xrTourBridge,
   type FocusRequest,
@@ -49,6 +49,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { t } from '@/i18n';
+import type { XRTourMenu } from './webxrTourMenu';
 import * as THREE from 'three';
 import { formatFixed } from './localNumber';
 
@@ -64,7 +65,9 @@ export function attachWebXR(
   animationSystem: AnimationSystem,
   nav: PlanetNavigation,
   bodyNames: ReadonlySet<string>,
-  getMode: () => 'educ' | 'explo'
+  getMode: () => 'educ' | 'explo',
+  /** Lance une visite guidée (GAL-XR-TOUR-ENTRY-001) ; absent : le menu ne propose pas les visites. */
+  startTour?: (id: string) => Promise<boolean>
 ): void {
   const catalog = flattenBodies(CELESTIAL_CONFIG);
   {
@@ -74,14 +77,13 @@ export function attachWebXR(
     const captionPanel: XRInfoPanel = createInfoPanel(CAPTION_PANEL);
     scene.scene.add(captionPanel.mesh);
     // Les destinations : étoile, planètes, Lune (liste du catalogue, jamais recopiée à la main).
-    const menu = createDestinationMenu(
-      [...catalog.entries()]
-        .filter(
-          ([name, c]) =>
-            c.kind === 'star' || c.kind === 'planet' || name === 'moon'
-        )
-        .map(([name]) => ({ name, label: bodyDisplayName(name) }))
-    );
+    const menuEntries: MenuEntry[] = [...catalog.entries()]
+      .filter(
+        ([name, c]) =>
+          c.kind === 'star' || c.kind === 'planet' || name === 'moon'
+      )
+      .map(([name]) => ({ name, label: bodyDisplayName(name) }));
+    const menu = createDestinationMenu(menuEntries);
     scene.scene.add(menu.mesh);
     const fade = createComfortFade();
     scene.scene.add(fade.mesh);
@@ -120,6 +122,11 @@ export function attachWebXR(
     let unsubFrame: (() => void) | null = null;
     let lastTime: number | null = null;
     let placeMenu = false;
+    /**
+     * Les visites dans le menu (GAL-XR-TOUR-ENTRY-001) : module et catalogue chargés à l'ENTRÉE en session, hors du
+     * démarrage d'un appareil VR. Tant qu'il n'est pas là, le menu ne montre que les destinations.
+     */
+    let tours: XRTourMenu | null = null;
 
     /** Un saut demandé et pas encore appliqué : la légende attend, la visite aussi (`isFlying`). */
     const syncSettling = (): void => {
@@ -286,6 +293,11 @@ export function attachWebXR(
       captionPages = 1;
       placeCaption = false;
       placeMenu = false;
+      tours?.dispose();
+      tours = null;
+      // Le menu repart des destinations : une session close sur une page de visites ne doit pas laisser ses
+      // lignes à la suivante, surtout tant que le morceau des visites n'est pas encore chargé.
+      menu.setEntries(menuEntries);
       messagesReady = false;
       xrTourBridge.onFocusRequest(null);
       xrTourBridge.setSettling(false);
@@ -303,6 +315,9 @@ export function attachWebXR(
           fading: fade.active,
           captionVisible: captionPanel.mesh.visible,
           menuVisible: menu.visible,
+          menuPage: tours?.page() ?? 'destinations',
+          menuRows: menu.rowNames(),
+          menuLabels: menu.rowLabels(),
           captionKey,
           captionLines,
           trace: [...trace],
@@ -348,6 +363,20 @@ export function attachWebXR(
           renderCaption();
         });
       };
+      if (startTour)
+        void import('./webxrTourMenu').then(
+          (m) => {
+            if (mine !== sessionId) return;
+            tours = m.createTourMenu({
+              menu,
+              destinations: menuEntries,
+              startTour,
+              isCurrent: () => mine === sessionId,
+            });
+          },
+          (error: unknown) =>
+            Logger.warn('[webxr] visites du menu indisponibles', error)
+        );
       loadDeferredMessages().then(ready, (error: unknown) => {
         // Sans les phrases hors démarrage, les légendes de visite gardent leur texte propre (celui de la
         // visite) mais les pieds du panneau et le menu afficheraient des clés : dit, puis poursuivi.
@@ -428,6 +457,7 @@ export function attachWebXR(
             if (menu.visible) {
               const name = menu.pick(controllerRaycaster(c));
               if (name) {
+                if (tours?.handle(name)) return true;
                 menu.hide();
                 nav.selectBody(name);
                 requestTeleport({ body: name });
@@ -492,6 +522,7 @@ export function attachWebXR(
         if (placeMenu && messagesReady) {
           placeMenu = false;
           const dir = head.getWorldDirection(new THREE.Vector3());
+          tours?.showDestinations();
           menu.show(
             headPos.clone().addScaledVector(dir, 1.1),
             t('webxr.menu.title'),

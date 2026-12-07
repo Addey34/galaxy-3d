@@ -45,6 +45,7 @@
     "e2e/ephemerisDegraded.spec.ts": 98,
     "e2e/ephemerisOffline.spec.ts": 151,
     "e2e/ephemerisWindow.spec.ts": 40,
+    "e2e/exoplanetPermalink.spec.ts": 59,
     "e2e/events.spec.ts": 22,
     "e2e/exoplanetCard.spec.ts": 133,
     "e2e/explo.spec.ts": 148,

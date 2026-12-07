@@ -20,7 +20,11 @@
  *   - `explore=1` : le système de l'étoile choisie est exploré (`ui/systemExplorer`) ; sans `star`, il
  *     ne signifie rien et n'est pas écrit ;
  *   - `planet=<identifiant>` : la planète choisie dans l'exploration (nom normalisé par `starSlug`) ;
- *     sans `explore`, elle ne signifie rien.
+ *     sans `explore`, elle ne signifie rien ;
+ *   - `tt=<AAAA-MM-JJThh:mmZ>` : l'instant (UTC, à la minute) choisi dans le panneau de transit de la
+ *     planète choisie (GAL-EXOPLANET-PERMALINK-001). Ce n'est PAS `date=` : `date` est l'horloge du
+ *     Système solaire, `tt` celle du panneau, et chacune garde son sens. Sans `planet`, il ne signifie
+ *     rien ; il est propre à la planète nommée (changer de planète l'efface).
  *
  * CE QUI N'Y EST PAS, volontairement : la caméra (azimut, distance), la transition d'ouverture, la
  * langue, la liste filtrée. La caméra est un état transitoire que rien ne décrit comme une
@@ -44,6 +48,7 @@ export const STELLAR_KEYS = [
   'explore',
   'planet',
   'host',
+  'tt',
 ] as const;
 
 /** La valeur de `view` pour un système choisi dans le CIEL (GAL-UNIVERSE-007). */
@@ -81,6 +86,50 @@ export interface StellarAddress {
    * d'un identifiant (l'appelant le dit). Lue seulement avec `explore`.
    */
   planet?: string | null;
+  /** L'instant du panneau de transit (ms UTC), ou `undefined` : absent ou invalide, ignoré sans erreur. */
+  transit?: number;
+}
+
+/** Les années que l'adresse peut demander pour `tt` : hors de cette fenêtre, l'instant est ignoré. */
+const TRANSIT_YEARS = { min: 1000, max: 3000 };
+
+const TRANSIT_SHAPE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})Z$/;
+
+/**
+ * L'instant de `tt` en millisecondes UTC, ou `undefined` : forme stricte `AAAA-MM-JJThh:mmZ`, jour et
+ * heure qui EXISTENT (le 31 février est refusé, il ne glisse pas au 3 mars), année dans la fenêtre.
+ */
+export function parseTransitInstant(raw: string | null): number | undefined {
+  if (raw === null) return undefined;
+  const m = TRANSIT_SHAPE.exec(raw.trim());
+  if (!m) return undefined;
+  const [y, mo, d, h, mi] = m.slice(1).map(Number) as [
+    number,
+    number,
+    number,
+    number,
+    number,
+  ];
+  if (y < TRANSIT_YEARS.min || y > TRANSIT_YEARS.max) return undefined;
+  const ms = Date.UTC(y, mo - 1, d, h, mi);
+  const back = new Date(ms);
+  return back.getUTCFullYear() === y &&
+    back.getUTCMonth() === mo - 1 &&
+    back.getUTCDate() === d &&
+    back.getUTCHours() === h &&
+    back.getUTCMinutes() === mi
+    ? ms
+    : undefined;
+}
+
+/** L'écriture de `tt` pour un instant (ms UTC), tronquée à la minute ; `undefined` hors fenêtre. */
+export function formatTransitInstant(ms: number): string | undefined {
+  if (!Number.isFinite(ms)) return undefined;
+  const d = new Date(Math.floor(ms / 60_000) * 60_000);
+  const y = d.getUTCFullYear();
+  if (y < TRANSIT_YEARS.min || y > TRANSIT_YEARS.max) return undefined;
+  const p = (n: number): string => String(n).padStart(2, '0');
+  return `${String(y).padStart(4, '0')}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}T${p(d.getUTCHours())}:${p(d.getUTCMinutes())}Z`;
 }
 
 /**
@@ -150,6 +199,10 @@ export function parseStellarAddress(search: string): StellarAddress | null {
         SLUG_SHAPE.test(wanted)
           ? wanted
           : null;
+      if (address.planet) {
+        const transit = parseTransitInstant(params.get('tt'));
+        if (transit !== undefined) address.transit = transit;
+      }
     }
   }
   return address;
@@ -169,6 +222,7 @@ export function serializeStellarAddress(
     step?: number;
     explore?: boolean;
     planet?: string | null;
+    transit?: number | null;
   } | null
 ): string {
   const params = new URLSearchParams(search);
@@ -186,11 +240,26 @@ export function serializeStellarAddress(
     // L'exploration désigne le système de l'étoile choisie : sans étoile, elle n'est pas écrite.
     if (address.explore && address.star) {
       params.set('explore', '1');
-      if (address.planet) params.set('planet', address.planet);
+      if (address.planet) {
+        params.set('planet', address.planet);
+        setTransit(params, address.transit);
+      }
     }
   }
   const query = params.toString();
   return query ? `?${query}` : '';
+}
+
+/** `tt` n'est écrit que pour une planète nommée et un instant valide. */
+function setTransit(
+  params: URLSearchParams,
+  transit: number | null | undefined
+): void {
+  const text =
+    transit === null || transit === undefined
+      ? undefined
+      : formatTransitInstant(transit);
+  if (text) params.set('tt', text);
 }
 
 /**
@@ -242,6 +311,8 @@ export function snapYears(
 export interface SystemAddress {
   host: string | null;
   planet?: string | null;
+  /** L'instant du panneau de transit (ms UTC), lu seulement avec une planète bien formée. */
+  transit?: number;
 }
 
 const slugOrNull = (raw: string): string | null => {
@@ -262,20 +333,31 @@ export function parseSystemAddress(search: string): SystemAddress | null {
   };
   const planet = params.get('planet');
   if (planet !== null) address.planet = slugOrNull(planet);
+  if (address.planet) {
+    const transit = parseTransitInstant(params.get('tt'));
+    if (transit !== undefined) address.transit = transit;
+  }
   return address;
 }
 
 /** La requête qui décrit le système (`address`), ou la requête sans lui (`null`) ; les autres clés restent. */
 export function serializeSystemAddress(
   search: string,
-  address: { host: string; planet?: string | null } | null
+  address: {
+    host: string;
+    planet?: string | null;
+    transit?: number | null;
+  } | null
 ): string {
   const params = new URLSearchParams(search);
   for (const key of STELLAR_KEYS) params.delete(key);
   if (address) {
     params.set('view', SYSTEM_VIEW_VALUE);
     params.set('host', address.host);
-    if (address.planet) params.set('planet', address.planet);
+    if (address.planet) {
+      params.set('planet', address.planet);
+      setTransit(params, address.transit);
+    }
   }
   const query = params.toString();
   return query ? `?${query}` : '';

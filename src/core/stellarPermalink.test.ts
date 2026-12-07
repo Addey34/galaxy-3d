@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  formatTransitInstant,
   parseStellarAddress,
+  parseTransitInstant,
   parseSystemAddress,
   resolveStar,
   serializeStellarAddress,
@@ -364,6 +366,105 @@ describe('l’adresse d’un système choisi dans le ciel (GAL-UNIVERSE-007)', (
     );
     expect(solarIdentity('/neptune/', query)).toBe(
       solarIdentity('/neptune/', '?mode=educ')
+    );
+  });
+});
+
+describe('tt : l’instant du panneau de transit (GAL-EXOPLANET-PERMALINK-001)', () => {
+  const T = Date.UTC(2030, 0, 1, 12, 30);
+
+  it('se lit et s’écrit à la minute, en UTC, et fait l’aller-retour', () => {
+    expect(formatTransitInstant(T)).toBe('2030-01-01T12:30Z');
+    expect(formatTransitInstant(T + 59_999)).toBe('2030-01-01T12:30Z');
+    expect(parseTransitInstant('2030-01-01T12:30Z')).toBe(T);
+  });
+
+  it('refuse toute forme ou date qui n’existe pas, sans erreur', () => {
+    for (const bad of [
+      '',
+      'abc',
+      '2030-01-01',
+      '2030-01-01T12:30',
+      '2030-01-01T12:30:15Z',
+      '2030-02-31T12:30Z',
+      '2030-13-01T12:30Z',
+      '2030-01-01T25:00Z',
+      '0999-01-01T00:00Z',
+      '3001-01-01T00:00Z',
+      '1e9',
+    ])
+      expect(parseTransitInstant(bad), bad).toBeUndefined();
+    expect(parseTransitInstant(null)).toBeUndefined();
+    expect(formatTransitInstant(Number.NaN)).toBeUndefined();
+    expect(formatTransitInstant(Date.UTC(5000, 0, 1))).toBeUndefined();
+  });
+
+  it('voisinage : lu seulement avec explore et une planète bien formée, écrit seulement avec elles', () => {
+    const base = '?view=neighbourhood&star=gj-1214&explore=1&planet=gj-1214-b';
+    const q = serializeStellarAddress('', {
+      star: 'gj-1214',
+      explore: true,
+      planet: 'gj-1214-b',
+      transit: T,
+    });
+    expect(q).toBe(`${base}&tt=2030-01-01T12%3A30Z`);
+    expect(parseStellarAddress(q)?.transit).toBe(T);
+    expect(
+      serializeStellarAddress('', {
+        star: 'gj-1214',
+        explore: true,
+        planet: null,
+        transit: T,
+      })
+    ).not.toContain('tt=');
+    expect(
+      serializeStellarAddress('', {
+        star: 'gj-1214',
+        planet: 'gj-1214-b',
+        transit: T,
+      })
+    ).not.toContain('tt=');
+    expect(
+      parseStellarAddress('?view=neighbourhood&star=a&tt=2030-01-01T12:30Z')
+        ?.transit
+    ).toBeUndefined();
+    expect(parseStellarAddress(`${base}&tt=nope`)).toEqual({
+      star: 'gj-1214',
+      explore: true,
+      planet: 'gj-1214-b',
+    });
+    expect(
+      serializeStellarAddress('', {
+        star: 'a',
+        explore: true,
+        planet: 'p',
+        transit: null,
+      })
+    ).not.toContain('tt=');
+    // fermer la vue efface `tt` avec le reste ; la date solaire reste
+    expect(serializeStellarAddress(`${q}&date=2026-01-01`, null)).toBe(
+      '?date=2026-01-01'
+    );
+  });
+
+  it('ciel : même contrat, et `date=` garde son sens propre', () => {
+    const q = serializeSystemAddress('?date=2026-01-01T00:00:00Z', {
+      host: 'gj-1214',
+      planet: 'gj-1214-b',
+      transit: T,
+    });
+    expect(new URLSearchParams(q).get('date')).toBe('2026-01-01T00:00:00Z');
+    expect(new URLSearchParams(q).get('tt')).toBe('2030-01-01T12:30Z');
+    expect(parseSystemAddress(q)).toEqual({
+      host: 'gj-1214',
+      planet: 'gj-1214-b',
+      transit: T,
+    });
+    expect(
+      parseSystemAddress('?view=system&host=a&tt=2030-01-01T12:30Z')?.transit
+    ).toBeUndefined();
+    expect(solarIdentity('/x/', q)).toBe(
+      solarIdentity('/x/', '?date=2020-01-01T00:00:00Z')
     );
   });
 });
