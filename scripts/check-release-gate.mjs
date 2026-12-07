@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+/* global console, process */
+/**
+ * Le job `release-gate` : lit les résumés de shards déposés en artefacts, applique `decide`, écrit le verdict
+ * (journal + `GITHUB_STEP_SUMMARY`) et sort en code 1 si la publication est refusée. Aucun appel réseau ni à
+ * `ci:health` : voir `scripts/lib/release-gate.mjs`.
+ *
+ *   node scripts/check-release-gate.mjs --dir summaries --total 16 --sha <sha> --verify success --e2e success
+ */
+import {
+  appendFileSync,
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+} from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { nominalPlan } from './e2e-shard.mjs';
+import { decide, requiredJobs } from './lib/release-gate.mjs';
+
+function arg(name) {
+  const at = process.argv.indexOf(`--${name}`);
+  return at >= 0 ? process.argv[at + 1] : undefined;
+}
+
+/** Tous les `shard-summary.json` sous `dir`, un niveau de sous-dossier compris (`download-artifact`). */
+export function readSummaries(dir) {
+  if (!existsSync(dir)) return [];
+  const out = [];
+  const walk = (d, depth) => {
+    for (const name of readdirSync(d)) {
+      const p = join(d, name);
+      if (statSync(p).isDirectory()) {
+        if (depth < 2) walk(p, depth + 1);
+      } else if (name.endsWith('.json'))
+        out.push(JSON.parse(readFileSync(p, 'utf8')));
+    }
+  };
+  walk(dir, 0);
+  return out;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const total = Number(arg('total'));
+  const sha = arg('sha');
+  if (!(total >= 1) || !sha) {
+    console.error(
+      'usage : --dir <d> --total <N> --sha <sha> --verify <r> --e2e <r>'
+    );
+    process.exit(2);
+  }
+  const plan = nominalPlan(total).map((s) => s.files);
+  const jobBlockers = requiredJobs({ verify: arg('verify'), e2e: arg('e2e') });
+  const verdict = decide(readSummaries(arg('dir') ?? 'summaries'), {
+    sha,
+    total,
+    plan,
+  });
+  verdict.blockers.unshift(...jobBlockers);
+  verdict.publish = verdict.blockers.length === 0;
+
+  const lines = [
+    `## Décision de publication : ${verdict.publish ? 'AUTORISÉE' : 'REFUSÉE'}`,
+    `Commit ${sha}, ${total} shards.`,
+    ...verdict.blockers.map((b) => `- BLOQUANT : ${b}`),
+    ...verdict.warnings.map((w) => `- Alerte : ${w}`),
+  ];
+  console.log(lines.join('\n'));
+  if (process.env['GITHUB_STEP_SUMMARY'])
+    appendFileSync(process.env['GITHUB_STEP_SUMMARY'], lines.join('\n') + '\n');
+  process.exit(verdict.publish ? 0 : 1);
+}

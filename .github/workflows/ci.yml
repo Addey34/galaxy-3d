@@ -130,52 +130,51 @@ jobs:
       - name: Report deploy payload size
         run: node scripts/check-deploy-size.mjs
 
-      # Deploiement sur Cloudflare Pages a chaque push sur main une fois verify+build verts, sans
-      # attendre l'E2E. Pas de plafond de transfert contrairement a Firebase Hosting, dont le
-      # quota gratuit a coupe le site le 2026-10-24 (voir `docs/ARCHITECTURE.md`). Demande le
-      # secret CLOUDFLARE_API_TOKEN (permission Pages : Edit) ; l'identifiant de compte n'est
-      # pas un secret.
+      # Cloudflare Pages n'a pas de plafond de transfert, contrairement a Firebase Hosting dont le quota gratuit
+      # a coupe le site le 2026-10-24 (voir `docs/ARCHITECTURE.md`). Le deploiement (secret Cloudflare, permission
+      # Pages : Edit ; l'identifiant de compte n'est pas un secret) vit dans le job `publish`.
+      # La PUBLICATION n'est plus ici (GAL-RELEASE-RELIABILITY-001, axe D). Ce job verifie, construit et PREPARE le
+      # dossier a publier ; il le depose en artefact, avec sa provenance. Le job `release-gate` decide, depuis le
+      # resultat de CE job et des seize shards e2e ; le job `publish` deploie CE dossier-la, jamais un autre.
+      # Auparavant le deploiement partait d'ici sans attendre l'e2e : une version dont un shard etait rouge ou
+      # n'avait pas tourne etait deja en ligne.
+      #
       # Un site qui lit ses gros fichiers ailleurs ne se deploie pas si l'un manque ou a change de
-      # taille (`scripts/check-asset-origin.mjs`) : il rendrait des 404 sans CORS.
+      # taille (`scripts/check-asset-origin.mjs`) : il rendrait des 404 sans CORS. Controle de LECTURE seule, donc
+      # rejoue aussi sur un `workflow_dispatch` (repetition du chemin de publication, sans deploiement).
       - name: Check heavy files are on their origin
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         env:
           VITE_ASSET_ORIGIN: https://galaxy-data.adrianguichard.dev
           VITE_STATIC_ORIGIN: https://galaxy-static.galaxy-3d.workers.dev
         run: node scripts/check-asset-origin.mjs
 
       - name: Prepare the Cloudflare Pages output
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         env:
           VITE_ASSET_ORIGIN: https://galaxy-data.adrianguichard.dev
           VITE_STATIC_ORIGIN: https://galaxy-static.galaxy-3d.workers.dev
         run: node scripts/prepare-pages.mjs
 
-      - name: Deploy to Cloudflare Pages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: 4ba5628462722ad3cf78ec3ecba74d51
-        run: pnpm dlx wrangler@4.152.0 pages deploy dist-pages --project-name galaxy-3d --branch main --force
+      # Le commit, l'empreinte de `index.html` et l'entree applicative du dossier qualifie. `publish` les relit
+      # apres le telechargement et refuse tout ecart.
+      - name: Record the build provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        run: node scripts/verify-build-provenance.mjs write --dir dist-pages --sha "$GITHUB_SHA" --out build-provenance.json
 
-      # « CI verte » ne dit rien de ce qui est EN LIGNE. Cette etape recupere l'index servi et
-      # compare le nom hache de l'entree applicative a celle qu'on vient de construire.
-      #
-      # Elle ne bloque rien : elle tourne APRES le deploiement, donc elle ne peut rien
-      # empecher. Elle transforme seulement une question qu'il fallait penser a se poser en
-      # une reponse qui s'affiche toute seule. Le 2026-09-11, faute de cette ligne, l'etat de
-      # la production a ete affirme faux deux fois de suite.
-      #
-      # `timeout-minutes: 4` borne cette seule etape (le job garde ses 15 minutes). Le pire cumul
-      # du script est de 185 s (6 tentatives x 15 s + 5 pauses x 10 s + 3 controles x 15 s,
-      # `scripts/deployed-bundle-limits.mjs`), lu par `src/config/checkDeployedBundle.test.ts`.
-      # Le 2026-11-16 le processus n'est pas sorti apres ses quatre « OK » et a consomme les 6
-      # minutes restantes du job avant d'etre annule : une coupure doit maintenant tomber sur CETTE
-      # etape, qui reste bloquante pour le statut du job.
-      - name: Verify production serves this build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        timeout-minutes: 4
-        run: node scripts/check-deployed-bundle.mjs
+      # Mesure du transfert (taille et duree) dans le journal : voir docs/ARCHITECTURE.md, « La publication ».
+      - name: Upload the qualified Pages build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, resolved 2026-10-23
+        with:
+          name: pages-build-${{ github.sha }}
+          path: |
+            dist-pages/
+            build-provenance.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1
+
 
   secret-scan:
     name: Secret scan
@@ -389,10 +388,27 @@ jobs:
       # de la matrice ci-dessus. Une assignation qui echoue fait echouer l'etape (bash -e).
       - name: Run e2e shard
         timeout-minutes: 30
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: shard-report.json
         run: |
           files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 16)"
           echo "Shard ${{ matrix.shard }}/16 : $files"
-          pnpm exec playwright test $files
+          pnpm exec playwright test --reporter=list,json $files
+      # Le resume que `release-gate` lit : un fichier par shard, ecrit meme si le shard est rouge (un resume absent
+      # est lui-meme un motif de refus). Les fichiers sont ceux du plan nominal, recalcules (deterministe).
+      - name: Summarize the shard for the release gate
+        if: always()
+        run: |
+          files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 16)"
+          node scripts/summarize-e2e-shard.mjs --report shard-report.json --shard ${{ matrix.shard }} --total 16 --sha "$GITHUB_SHA" --files "$files" --cpu "$(lscpu | grep -m1 'Model name' | cut -d: -f2 | xargs)" --out shard-summary.json
+      - name: Upload the shard summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, resolved 2026-10-23
+        with:
+          name: shard-summary-${{ github.sha }}-${{ matrix.shard }}
+          path: shard-summary.json
+          if-no-files-found: ignore
+          retention-days: 1
       - name: Upload Playwright diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, resolved 2026-10-23
@@ -403,3 +419,108 @@ jobs:
             test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # LA DECISION DE PUBLICATION (GAL-RELEASE-RELIABILITY-001, axe D). Elle attend le build ET les seize shards (un
+  # seul `needs`, donc aucune publication tant qu'un shard court), tourne MEME si l'un d'eux a echoue (`always()`),
+  # et lit les resumes que chaque shard depose lui-meme : jamais `ci:health` ni « Main CI Watch », qui observent un
+  # run termine et feraient attendre la decision la fin d'un run qui attend la decision (cycle). Regles et seuils :
+  # `scripts/lib/release-gate.mjs`, testees dans `src/config/releaseGate.test.ts`.
+  release-gate:
+    name: Release gate
+    needs: [verify, e2e-full]
+    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, resolved 2026-09-19
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0, resolved 2026-10-23
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, resolved 2026-12-07
+        continue-on-error: true
+        with:
+          pattern: shard-summary-${{ github.sha }}-*
+          path: summaries
+      - name: Decide whether this exact commit may be published
+        run: node scripts/check-release-gate.mjs --dir summaries --total 16 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --e2e "${{ needs.e2e-full.result }}"
+
+  # LA PUBLICATION : le dossier EXACT qualifie par `verify`, apres `release-gate`, et rien d'autre. Permissions
+  # minimales (lecture du contenu) ; le secret Cloudflare n'existe que dans l'etape de deploiement, et seulement
+  # sur un push de `main`. Sur un `workflow_dispatch` d'une branche, tout le chemin est REJOUE (telechargement,
+  # provenance, fraicheur) SAUF le deploiement : c'est la repetition qui qualifie les chemins sans publier.
+  publish:
+    name: Publish to Cloudflare Pages
+    needs: [verify, release-gate]
+    if: needs.release-gate.result == 'success' && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    # Jamais deux publications a la fois, et jamais interrompue en cours de route par une autre.
+    concurrency:
+      group: production-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, resolved 2026-09-19
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0, resolved 2026-10-23
+        with:
+          version: 10.34.5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0, resolved 2026-10-23
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, resolved 2026-12-07
+        with:
+          name: pages-build-${{ github.sha }}
+          path: .
+      # Les octets telecharges sont ceux qui ont ete qualifies (meme commit, meme index, meme entree).
+      - name: Verify the build is the qualified one
+        run: node scripts/verify-build-provenance.mjs verify --dir dist-pages --sha "$GITHUB_SHA" --file build-provenance.json
+      # Un commit n'est plus la tete de `main` : un autre run publiera la tete, celui-ci ne publie pas du perime.
+      - name: Refuse an obsolete commit
+        id: fresh
+        run: |
+          head="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)"
+          if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::notice::Commit obsolete : la tete de main est $head, rien n'est publie."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rehearsal, nothing is deployed
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo "Repetition de publication : $(find dist-pages -type f | wc -l) fichiers, $(du -sm dist-pages | cut -f1) Mio, entree $(ls dist-pages/assets | grep -m1 SolarSystemApp-). Aucun deploiement."
+
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.fresh.outputs.current == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 4ba5628462722ad3cf78ec3ecba74d51
+        run: pnpm dlx wrangler@4.152.0 pages deploy dist-pages --project-name galaxy-3d --branch main --force
+
+
+      # « CI verte » ne dit rien de ce qui est EN LIGNE. Cette etape recupere l'index servi et
+      # compare le nom hache de l'entree applicative a celle qu'on vient de construire.
+      #
+      # Elle ne bloque rien : elle tourne APRES le deploiement, donc elle ne peut rien
+      # empecher. Elle transforme seulement une question qu'il fallait penser a se poser en
+      # une reponse qui s'affiche toute seule. Le 2026-09-11, faute de cette ligne, l'etat de
+      # la production a ete affirme faux deux fois de suite.
+      #
+      # `timeout-minutes: 4` borne cette seule etape (le job garde ses 15 minutes). Le pire cumul
+      # du script est de 185 s (6 tentatives x 15 s + 5 pauses x 10 s + 3 controles x 15 s,
+      # `scripts/deployed-bundle-limits.mjs`), lu par `src/config/checkDeployedBundle.test.ts`.
+      # Le 2026-11-16 le processus n'est pas sorti apres ses quatre « OK » et a consomme les 6
+      # minutes restantes du job avant d'etre annule : une coupure doit maintenant tomber sur CETTE
+      # etape, qui reste bloquante pour le statut du job.
+      - name: Verify production serves this build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.fresh.outputs.current == 'true'
+        timeout-minutes: 4
+        env:
+          DEPLOYED_BUNDLE_DIR: dist-pages/assets
+        run: node scripts/check-deployed-bundle.mjs
+
