@@ -52,6 +52,8 @@ export interface TransitPanelInput {
   initialMs?: number;
   /** L'instant choisi change (pour le retrouver après un changement de langue). */
   onTime?(ms: number): void;
+  /** L'instant initial vient de l'adresse (`tt=`) : s'il ne peut pas s'appliquer, le panneau le dit. */
+  fromAddress?: boolean;
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -135,6 +137,8 @@ function earthShiftDays(jdUtc: number, raDeg: number, decDeg: number): number {
 
 export interface TransitPanel {
   element: HTMLElement;
+  /** Vrai quand l'éphéméride de la planète est propagable : seul cas où un instant a un sens. */
+  propagable: boolean;
   dispose(): void;
 }
 
@@ -674,6 +678,7 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     addNote(t('tr.geoMixed', { names: geoMixedNames.join(', ') }));
   if (!built.ok) {
     addNote(refusalText(built.reason));
+    if (input.fromAddress) addNote(t('tr.addr.refused'));
   } else {
     ephemeris = built.ephemeris;
     const e = ephemeris;
@@ -713,5 +718,9 @@ export function createTransitPanel(input: TransitPanelInput): TransitPanel {
     drawCurve(null);
     root.append(geoBox, lcBox);
   }
-  return { element: root, dispose: () => root.remove() };
+  return {
+    element: root,
+    propagable: built.ok,
+    dispose: () => root.remove(),
+  };
 }

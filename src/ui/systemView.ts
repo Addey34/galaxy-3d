@@ -126,7 +126,11 @@ export async function setupSystemView(
   const here = (search = window.location.search): string =>
     `${window.location.pathname}${search}${window.location.hash}`;
   const write = (
-    address: { host: string; planet?: string | null } | null,
+    address: {
+      host: string;
+      planet?: string | null;
+      transit?: number | null;
+    } | null,
     how: 'push' | 'replace'
   ): void => {
     const next = here(serializeSystemAddress(window.location.search, address));
@@ -229,6 +233,10 @@ export async function setupSystemView(
         ? parseSystemAddress(window.location.search)
         : null;
       let closingViaHistory = false;
+      // La planète et son instant de transit tels que l'exploration les dit (GAL-EXOPLANET-PERMALINK-001) :
+      // tenus ici même avant l'ouverture, pour que l'adresse écrite à l'arrivée soit celle de l'exploration.
+      let planetNow: string | null = requested?.planet ?? null;
+      let transitNow: number | null = requested?.transit ?? null;
       const session: Session = {
         host: system[0],
         explorer: null,
@@ -266,9 +274,25 @@ export async function setupSystemView(
           exoplanets,
           fetchImpl,
           initialPlanet: requested?.planet ?? null,
+          initialTransit: transitNow,
           onPlanet: (planet) => {
+            planetNow = planet;
+            // L'instant est celui d'UNE planète : en changer l'efface (le panneau d'arrivée le redira).
+            transitNow = null;
             if (opened === session)
               write({ host: starSlug(system[0]), planet }, 'replace');
+          },
+          onTransit: (ms) => {
+            transitNow = ms;
+            if (opened === session)
+              write(
+                {
+                  host: starSlug(system[0]),
+                  planet: planetNow,
+                  transit: transitNow,
+                },
+                'replace'
+              );
           },
           onClose: () => {
             // D'abord rendre la boucle à la scène solaire, puis le DOM et le focus, puis l'adresse.
@@ -305,7 +329,8 @@ export async function setupSystemView(
       baseAddress = solarNow();
       const address = {
         host: starSlug(system[0]),
-        planet: requested?.planet ?? null,
+        planet: planetNow,
+        transit: transitNow,
       };
       if (fromAddress) {
         pushed = historyEntry;

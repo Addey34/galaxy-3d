@@ -1027,4 +1027,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.ring.centre':
     'La lectura de arriba se toma hacia el centro del planeta; la imagen, en cambio, se calcula en cada punto del anillo, con el ángulo real en ese punto.',
   'bi.ring.sources': 'Fuentes',
+
+  // ---- GAL-EXOPLANET-PERMALINK-001 : l'instant du panneau de transit dans l'adresse
+  'tr.addr.refused':
+    'No se aplicaron la fecha y la hora del enlace: este planeta no tiene una efeméride que se pueda propagar, así que no se conserva ningún instante para él.',
 };
