@@ -538,6 +538,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le cycle de vie d'une session VR (2026-11-15, GAL-PERF-001A) : contrôleurs, locomotion, sélection, panneau d'information, importé par `ui/webxrLauncher` SEULEMENT sur un appareil où `isSessionSupported('immersive-vr')` est vrai (jamais sur Safari/iOS ni sans casque). La demande de session reste synchrone dans le clic, pour garder le geste utilisateur.",
   },
   {
+    chunk: 'webxrTourMenu',
+    reason:
+      "les visites guidées dans le menu du casque (2026-12-07, GAL-XR-TOUR-ENTRY-001) : logique de pages, démarrage par le lecteur existant, importée par `ui/webxr` au DÉBUT d'une session immersive seulement (jamais à la détection de la VR, jamais au démarrage).",
+  },
+  {
     chunk: 'xrTourBridge',
     reason:
       "le pont entre le lecteur de visites et la session immersive (2026-12-05, GAL-IMMERSIVE-EXPLORATION-003) : un objet sans dépendance, partagé par `ui/tourPlayer` et `ui/webxr`, donc extrait en morceau à part ; il part avec l'un ou l'autre, jamais au démarrage.",

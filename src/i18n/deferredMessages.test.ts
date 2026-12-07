@@ -63,6 +63,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/skyLook.ts': 'skyLook',
   // La navigation immersive (GAL-IMMERSIVE-EXPLORATION-003) : menu des destinations et légendes de visite.
   'ui/webxr.ts': 'webxr',
+  'ui/webxrTourMenu.ts': 'webxr',
   'ui/weatherInspector.ts': 'weatherInspector',
   'core/inspectDisplay.ts': 'weatherInspector',
 };
