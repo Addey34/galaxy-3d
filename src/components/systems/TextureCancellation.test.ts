@@ -27,8 +27,14 @@ async function makeSystem(): Promise<TextureSystem> {
       textureLoader: { loadAsync: () => Promise<THREE.Texture> };
     }
   ).textureLoader.loadAsync = () => Promise.resolve(new THREE.Texture());
+  // Le transport se charge à la première requête portant un signal : l'amorcer avec un signal déjà annulé.
+  const warm = new AbortController();
+  warm.abort();
+  await system.getLODTexture('pluto', 'surface', 5, warm.signal).catch(() => 0);
   return system;
 }
+
+const tick = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 describe('transport de texture annulable', () => {
   let fetches: FakeFetch[];
@@ -68,6 +74,7 @@ describe('transport de texture annulable', () => {
       5,
       controller.signal
     );
+    await tick();
     expect(system.pendingLoads).toBe(1);
     controller.abort();
     await expect(promise).rejects.toMatchObject({ name: 'AbortError' });
@@ -80,7 +87,9 @@ describe('transport de texture annulable', () => {
     const a = new AbortController();
     const b = new AbortController();
     const pa = system.getLODTexture('pluto', 'surface', 5, a.signal);
+    await tick();
     const pb = system.getLODTexture('pluto', 'surface', 5, b.signal);
+    await tick();
     expect(fetches).toHaveLength(1);
     a.abort();
     await expect(pa).rejects.toMatchObject({ name: 'AbortError' });
@@ -94,6 +103,7 @@ describe('transport de texture annulable', () => {
     const system = await makeSystem();
     const a = new AbortController();
     const pa = system.getLODTexture('pluto', 'surface', 5, a.signal);
+    await tick();
     const permanent = system.getLODTexture('pluto', 'surface', 5);
     a.abort();
     await expect(pa).rejects.toMatchObject({ name: 'AbortError' });
@@ -107,10 +117,12 @@ describe('transport de texture annulable', () => {
     const system = await makeSystem();
     const a = new AbortController();
     const pa = system.getLODTexture('pluto', 'surface', 5, a.signal);
+    await tick();
     a.abort();
     await expect(pa).rejects.toMatchObject({ name: 'AbortError' });
     const b = new AbortController();
     const pb = system.getLODTexture('pluto', 'surface', 5, b.signal);
+    await tick();
     expect(fetches).toHaveLength(2);
     expect(fetches[1].signal?.aborted).toBe(false);
     fetches[1].finish();
@@ -131,6 +143,7 @@ describe('transport de texture annulable', () => {
     const system = await makeSystem();
     const a = new AbortController();
     const pa = system.getLODTexture('pluto', 'surface', 5, a.signal);
+    await tick();
     fetches[0].finish();
     await expect(pa).resolves.toBeInstanceOf(THREE.Texture);
     a.abort();

@@ -2034,9 +2034,7 @@ export default class CelestialObject {
     const run = ++this._lodRun;
     // L'intention précédente est périmée : sa requête (si plus personne ne l'attend) est annulée et sa place rendue.
     this._lodAbort?.abort();
-    const abort =
-      typeof AbortController === 'undefined' ? null : new AbortController();
-    this._lodAbort = abort;
+    const abort = (this._lodAbort = new AbortController());
     const superseded = (): boolean => run !== this._lodRun;
     this._lodRunsInFlight += 1;
     this._lodPending = true;
@@ -2071,7 +2069,7 @@ export default class CelestialObject {
             this.name,
             textureKey,
             textureDistance,
-            abort?.signal
+            abort.signal
           );
           // Une autre édition a été choisie pendant le chargement : cette carte décrit l'ancienne.
           if (generation !== this._editionGeneration) {
