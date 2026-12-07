@@ -457,7 +457,7 @@ export class TextureSystem {
     const colorSpace = isDataTexture(textureKey)
       ? THREE.NoColorSpace
       : THREE.SRGBColorSpace;
-    if (signal)
+    if (signal && !hasDebugFlag('texture-cancel-off'))
       return import('./textureCancellation').then((m) =>
         m.loadCancellable(
           this,
