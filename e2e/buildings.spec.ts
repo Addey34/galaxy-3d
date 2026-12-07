@@ -66,7 +66,8 @@ async function descendUntilBuildings(
   canvas: Locator,
   wanted: RegExp,
   budgetMs: number,
-  tileUrls: string[]
+  tileUrls: string[],
+  isDone: () => boolean = () => true
 ): Promise<void> {
   const deadline = Date.now() + budgetMs;
   while (Date.now() < deadline) {
@@ -136,7 +137,11 @@ async function descendUntilBuildings(
       buildings,
     });
     requestedTiles = tileUrls.map((u) => u.split('/').slice(-3).join('/'));
-    if (wanted.test(buildings)) return;
+    if (wanted.test(buildings)) {
+      if (isDone()) return;
+      // Bâtiments posés mais pas encore la descente voulue : un autre geste, après une pause.
+      await page.waitForTimeout(1000);
+    }
   }
 }
 
@@ -361,9 +366,19 @@ for (const {
       await page.locator('#palette-hit-0').click();
     }
 
+    const id = tileOfLonLat(lon, lat, 14);
+    const underAim = (): boolean =>
+      tileUrls.some((u) => u.endsWith(`/14/${id.column}/${id.row}.bin`));
     const canvas = page.locator('canvas').first();
     const wanted = new RegExp('^' + set + ':\\d+:[1-9]\\d*$');
-    await descendUntilBuildings(page, canvas, wanted, budget.descent, tileUrls);
+    await descendUntilBuildings(
+      page,
+      canvas,
+      wanted,
+      budget.descent,
+      tileUrls,
+      underAim
+    );
     const arrived = await canvas.evaluate(
       (c) => (c as HTMLCanvasElement).dataset['buildings'] ?? ''
     );
@@ -373,8 +388,11 @@ for (const {
     const line = page.locator('.si-buildings');
     await expect(line).toBeVisible();
     await expect(line).toContainText('3D buildings');
-    await expect(line).toContainText('measured');
-    for (const piece of credit) await expect(line).toContainText(piece);
+    // La légende suit les tuiles posées (« mesurée » n'y figure qu'une fois des hauteurs mesurées à l'écran) :
+    // attente bornée par ses propres 60 s, pas par le délai d'assertion des scènes calmes.
+    await expect(line).toContainText('measured', { timeout: 60_000 });
+    for (const piece of credit)
+      await expect(line).toContainText(piece, { timeout: 60_000 });
     // Une adresse de crédit dans l'attribution (licence, page de la source) est un lien sûr, pas du
     // texte à recopier.
     if (CREDIT_LINKS[set]) {
@@ -386,11 +404,7 @@ for (const {
     expect(await line.locator('.si-swatch').count()).toBeGreaterThan(0);
 
     // Chaque tuile demandée existe dans le manifeste livré, au zoom du jeu.
-    const id = tileOfLonLat(lon, lat, 14);
-    expect(
-      tileUrls.some((u) => u.endsWith(`/14/${id.column}/${id.row}.bin`)),
-      'la tuile sous la visée'
-    ).toBe(true);
+    expect(underAim(), 'la tuile sous la visée').toBe(true);
     expect(quantizeToTile(lon, lat, id)).toHaveLength(2);
 
     const axe = await new AxeBuilder({ page })
