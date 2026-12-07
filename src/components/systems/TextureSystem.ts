@@ -176,6 +176,13 @@ export class TextureSystem {
   /** Posé par `textureCancellation` (chargé à la première requête de LOD à signal) : GAL-TEXTURE-CANCELLATION-001. */
   private cancelHooks: { join(path: string): void; abortAll(): void } | null =
     null;
+  /**
+   * Requêtes de LOD à signal dont le morceau `textureCancellation` n'a pas fini de se charger : leur
+   * promesse n'est pas encore dans `loadingPromises`, mais le chargement EST dû. Sans ce compte,
+   * `pendingLoads` valait 0 pendant l'import différé, le calme se déclarait, puis le compte
+   * remontait à 2 puis 1 (`e2e/textureLoadState.spec.ts`, shard 16, trois échecs).
+   */
+  private _importing = 0;
   private readonly config: TextureSystemConfig;
   private readonly cache = new Map<string, THREE.Texture>();
 
@@ -239,7 +246,7 @@ export class TextureSystem {
    * e2e attend qu'il retombe à zéro avant de déclarer le thread calme.
    */
   get pendingLoads(): number {
-    return this.loadingPromises.size;
+    return this.loadingPromises.size + this._importing;
   }
 
   /** Abonne `listener` aux changements de `pendingLoads` ; rend la fonction de désabonnement. */
@@ -457,17 +464,35 @@ export class TextureSystem {
     const colorSpace = isDataTexture(textureKey)
       ? THREE.NoColorSpace
       : THREE.SRGBColorSpace;
-    if (signal && !hasDebugFlag('texture-cancel-off'))
-      return import('./textureCancellation').then((m) =>
-        m.loadCancellable(
-          this,
-          textureBasePath,
-          chosenQuality,
-          colorSpace,
-          isSingleChannel(textureKey),
-          signal
-        )
+    if (signal && !hasDebugFlag('texture-cancel-off')) {
+      this._importing++;
+      this._notifyPending();
+      const settled = (): void => {
+        this._importing--;
+        this._notifyPending();
+      };
+      return import('./textureCancellation').then(
+        (m) => {
+          // `loadCancellable` inscrit sa promesse de façon synchrone : le compte ne passe jamais par 0.
+          try {
+            return m.loadCancellable(
+              this,
+              textureBasePath,
+              chosenQuality,
+              colorSpace,
+              isSingleChannel(textureKey),
+              signal
+            );
+          } finally {
+            settled();
+          }
+        },
+        (error: unknown) => {
+          settled();
+          throw error;
+        }
       );
+    }
     return this.loadTexture(
       textureBasePath,
       chosenQuality,

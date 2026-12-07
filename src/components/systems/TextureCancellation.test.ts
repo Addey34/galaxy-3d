@@ -65,6 +65,35 @@ describe('transport de texture annulable', () => {
     vi.unstubAllGlobals();
   });
 
+  it('compte la requête comme en vol dès son appel, jamais 0 pendant la charge différée', async () => {
+    const system = await makeSystem();
+    const seen: number[] = [];
+    system.onPendingLoadsChange((n) => seen.push(n));
+    const controller = new AbortController();
+    const promise = system.getLODTexture(
+      'pluto',
+      'surface',
+      5,
+      controller.signal
+    );
+    // Avant que l'import ne se règle : le chargement est déjà dû.
+    expect(system.pendingLoads).toBeGreaterThan(0);
+    await tick();
+    expect(fetches).toHaveLength(1);
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.every((n) => n > 0)).toBe(true);
+    fetches[0]!.finish();
+    await promise;
+    expect(system.pendingLoads).toBe(0);
+    // Un import qui échoue ne laisse pas le compte à 1.
+    const aborted = new AbortController();
+    aborted.abort();
+    await system
+      .getLODTexture('pluto', 'surface', 5, aborted.signal)
+      .catch(() => 0);
+    expect(system.pendingLoads).toBe(0);
+  });
+
   it('annule la requête quand son seul demandeur renonce, et libère la place', async () => {
     const system = await makeSystem();
     const controller = new AbortController();
