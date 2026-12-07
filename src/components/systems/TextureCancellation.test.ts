@@ -65,18 +65,54 @@ describe('transport de texture annulable', () => {
     vi.unstubAllGlobals();
   });
 
-  it('compte la requête comme en vol dès son appel, jamais 0 pendant la charge différée', async () => {
+  it('une redemande servie par le cache ne compte jamais comme chargement en vol', async () => {
     const system = await makeSystem();
+    const first = new AbortController();
+    const p1 = system.getLODTexture('pluto', 'surface', 5, first.signal);
+    await tick();
+    fetches[0]!.finish();
+    await p1;
+    expect(system.pendingLoads).toBe(0);
+    // Une scène calme redemande son palier inchangé toutes les quelques images : le compte reste à 0.
     const seen: number[] = [];
     system.onPendingLoadsChange((n) => seen.push(n));
-    const controller = new AbortController();
+    for (let i = 0; i < 3; i++) {
+      const again = system.getLODTexture(
+        'pluto',
+        'surface',
+        5,
+        new AbortController().signal
+      );
+      expect(system.pendingLoads).toBe(0);
+      await again;
+    }
+    expect(seen.every((n) => n === 0)).toBe(true);
+  });
+
+  it('la première requête compte comme en vol pendant le téléchargement du morceau, jamais 0', async () => {
+    vi.resetModules();
+    const { TextureSystem: Fresh } = await import('./TextureSystem');
+    const { TEXTURE_SETTINGS, APP_SETTINGS } = await import('@/config/engine');
+    const { CELESTIAL_CONFIG } = await import('@/config/bodies');
+    const system = Fresh.getInstance({
+      basePath: TEXTURE_SETTINGS.basePath,
+      defaultSettings: TEXTURE_SETTINGS.defaultSettings,
+      bodies: CELESTIAL_CONFIG.bodies,
+      performance: APP_SETTINGS.performance,
+    });
+    (
+      system as unknown as {
+        textureLoader: { loadAsync: () => Promise<THREE.Texture> };
+      }
+    ).textureLoader.loadAsync = () => Promise.resolve(new THREE.Texture());
+    const seen: number[] = [];
+    system.onPendingLoadsChange((n) => seen.push(n));
     const promise = system.getLODTexture(
       'pluto',
       'surface',
       5,
-      controller.signal
+      new AbortController().signal
     );
-    // Avant que l'import ne se règle : le chargement est déjà dû.
     expect(system.pendingLoads).toBeGreaterThan(0);
     await tick();
     expect(fetches).toHaveLength(1);
@@ -85,13 +121,9 @@ describe('transport de texture annulable', () => {
     fetches[0]!.finish();
     await promise;
     expect(system.pendingLoads).toBe(0);
-    // Un import qui échoue ne laisse pas le compte à 1.
-    const aborted = new AbortController();
-    aborted.abort();
-    await system
-      .getLODTexture('pluto', 'surface', 5, aborted.signal)
-      .catch(() => 0);
-    expect(system.pendingLoads).toBe(0);
+    Fresh.getInstance({} as never).dispose();
+    // `afterEach` libère l'instance de la classe d'origine : lui en donner une.
+    await makeSystem();
   });
 
   it('annule la requête quand son seul demandeur renonce, et libère la place', async () => {

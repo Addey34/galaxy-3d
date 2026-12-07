@@ -90,6 +90,10 @@ export interface TextureSystemConfig {
 // tout le catalogue en zoom max) contre une croissance mémoire sans borne du cache.
 const MAX_CACHE_ENTRIES = 64;
 
+type CancellationModule = typeof import('./textureCancellation');
+/** Gardé une fois chargé : les requêtes suivantes l'appellent sans `import()` (voir `getLODTexture`). */
+let cancellationModule: CancellationModule | null = null;
+
 /**
  * Une texture décodée HORS du fil principal (`createImageBitmap`), retournée au décodage pour
  * donner au GPU les mêmes octets que `TextureLoader` (cf. `TextureSystem.decodeOffThread`).
@@ -465,6 +469,20 @@ export class TextureSystem {
       ? THREE.NoColorSpace
       : THREE.SRGBColorSpace;
     if (signal && !hasDebugFlag('texture-cancel-off')) {
+      const run = (m: CancellationModule): Promise<THREE.Texture> =>
+        m.loadCancellable(
+          this,
+          textureBasePath,
+          chosenQuality,
+          colorSpace,
+          isSingleChannel(textureKey),
+          signal
+        );
+      // Module déjà chargé : appel SYNCHRONE. Un `import()` même résolu rend la main un tour de boucle plus tard,
+      // et une scène calme redemande son palier inchangé toutes les quelques images : chaque redemande
+      // aurait compté comme un chargement en vol (`data-textures-loading` collé à 1, calme jamais déclaré).
+      if (cancellationModule) return run(cancellationModule);
+      // Première requête seulement : le morceau se télécharge, le chargement est DÛ avant que sa promesse existe.
       this._importing++;
       this._notifyPending();
       const settled = (): void => {
@@ -473,16 +491,10 @@ export class TextureSystem {
       };
       return import('./textureCancellation').then(
         (m) => {
+          cancellationModule = m;
           // `loadCancellable` inscrit sa promesse de façon synchrone : le compte ne passe jamais par 0.
           try {
-            return m.loadCancellable(
-              this,
-              textureBasePath,
-              chosenQuality,
-              colorSpace,
-              isSingleChannel(textureKey),
-              signal
-            );
+            return run(m);
           } finally {
             settled();
           }
