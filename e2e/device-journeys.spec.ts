@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { clipped, pageOverflow, smallTargets } from './deviceChecks';
 import { mkdirSync } from 'node:fs';
 import { blockExternalNetwork } from './netBlock';
 import { MOON_SCENE_DATE } from './moonScene';
@@ -41,83 +42,6 @@ async function shot(page: Page, label: string): Promise<void> {
   const device = test.info().project.name;
   mkdirSync(`${OUT}/${device}`, { recursive: true });
   await page.screenshot({ path: `${OUT}/${device}/journeys-${label}.png` });
-}
-
-/** Débordement de page, en pixels. */
-const pageOverflow = (page: Page): Promise<number> =>
-  page.evaluate(() =>
-    Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
-  );
-
-/**
- * Descendants visibles d'une surface dont le contenu dépasse leur boîte (texte rogné) ou sort de
- * l'écran, `.sr-only` exclus (leur texte dépasse toujours). Mesure ÉLÉMENT PAR ÉLÉMENT : un
- * conteneur en `overflow: hidden` rapporte `scrollWidth === clientWidth`.
- */
-async function clipped(page: Page, selector: string): Promise<string[]> {
-  return page
-    .locator(selector)
-    .first()
-    .evaluate((root) => {
-      const out: string[] = [];
-      const vw = window.innerWidth;
-      for (const el of Array.from(root.querySelectorAll<HTMLElement>('*'))) {
-        if (el.closest('.sr-only')) continue;
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) continue;
-        const style = getComputedStyle(el);
-        if (style.visibility === 'hidden' || style.display === 'none') continue;
-        const tag = `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${
-          el.className && typeof el.className === 'string'
-            ? `.${el.className.split(' ')[0]}`
-            : ''
-        }`;
-        if (
-          el.scrollWidth - el.clientWidth > 1 &&
-          style.overflowX !== 'auto' &&
-          style.overflowX !== 'scroll'
-        )
-          out.push(`${tag} rogné de ${el.scrollWidth - el.clientWidth}px`);
-        if (r.right > vw + 1 && !el.closest('[data-scrolls]'))
-          out.push(`${tag} sort de l'écran (${Math.round(r.right)} > ${vw})`);
-      }
-      return out;
-    });
-}
-
-/**
- * Boutons et champs visibles d'une surface dont la cible tactile est sous 24 px (WCAG 2.5.8).
- * Exemptés comme le critère les exempte : un lien DANS une phrase, un curseur (sa poignée est la
- * cible) et une case dont l'étiquette, qui la déclenche, atteint 24 px.
- */
-async function smallTargets(page: Page, selector: string): Promise<string[]> {
-  return page
-    .locator(selector)
-    .first()
-    .evaluate((root) => {
-      const out: string[] = [];
-      const sel =
-        'button, [role="button"], input, select, a[href], [role="tab"]';
-      for (const el of Array.from(root.querySelectorAll<HTMLElement>(sel))) {
-        if (el.closest('.sr-only')) continue;
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) continue;
-        if (getComputedStyle(el).visibility === 'hidden') continue;
-        if (el instanceof HTMLInputElement && el.type === 'range') continue;
-        if (el.tagName === 'A' && getComputedStyle(el).display === 'inline')
-          continue;
-        const label =
-          el instanceof HTMLInputElement
-            ? (el.closest('label') ?? el.labels?.[0])
-            : null;
-        const box = label ? label.getBoundingClientRect() : r;
-        if (box.width < 24 || box.height < 24)
-          out.push(
-            `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''} ${Math.round(box.width)}x${Math.round(box.height)}`
-          );
-      }
-      return out;
-    });
 }
 
 const own = (errors: string[]): string[] =>

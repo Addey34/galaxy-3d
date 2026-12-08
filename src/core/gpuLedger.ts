@@ -198,6 +198,21 @@ export class GpuLedger<K extends object = object> {
     else this.bound.delete(key);
   }
 
+  /**
+   * Oublie tout objet du contexte : à la PERTE du contexte les objets du pilote n'existent plus et ne recevront
+   * jamais de `delete*`, tandis que l'application recrée les siens à la restauration. Sans ce vidage le registre
+   * cumulait l'ancien et le nouveau (+962 Mio par perte avec la Terre au niveau des tuiles,
+   * GAL-DEVICE-QUALIFICATION-001) : un défaut de l'instrument, pas de mémoire.
+   */
+  reset(): void {
+    this.textures.clear();
+    this.renderbuffers.clear();
+    this.buffers.clear();
+    this.bound.clear();
+    this.boundRenderbuffer = null;
+    this.boundBuffers.clear();
+  }
+
   private current(target: number): TextureRecord | null {
     const texture = this.bound.get(`${this.unit}:${bindTarget(target)}`);
     if (!texture) return null;

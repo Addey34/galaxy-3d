@@ -117,7 +117,7 @@ export async function setupNeighbourCard(
   let opener: HTMLElement | null = null;
 
   // ---- la fiche
-  const card = document.createElement('aside');
+  const card = document.createElement('div');
   card.id = 'neighbour-card';
   card.className = 'surface surface--info surface--exoplanet';
   card.setAttribute('role', 'dialog');

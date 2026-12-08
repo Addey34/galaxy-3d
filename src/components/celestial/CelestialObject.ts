@@ -487,6 +487,12 @@ export default class CelestialObject {
     else this._appliedQuality.delete(textureKey);
     if (textureKey === 'clouds') this._staticCloudTexture = texture;
     applyTexture(this.layers, textureKey, texture);
+    // Les carreaux déjà posés lisent le masque d'eau par cette référence : le palier de `spec` change, ils suivent.
+    if (
+      this._oceanMask.value &&
+      (textureKey === 'spec' || textureKey === 'specularMap')
+    )
+      this._oceanMask.value = texture;
     if (textureKey === 'clouds') this._refreshRealCloudStaticFallback();
     this._refreshRealCloudOceanMask();
     this._bindCloudShadow(textureKey, texture);
@@ -844,6 +850,11 @@ export default class CelestialObject {
     );
   }
 
+  /** Le masque d'eau lu par les carreaux de surface : suit la carte `spec` de la sphère (cf. `installOceanMatch`). */
+  private readonly _oceanMask: { value: THREE.Texture | null } = {
+    value: null,
+  };
+
   hasOceanMask(): boolean {
     const surface = this.layers.get('surface');
     return !!(
@@ -893,7 +904,10 @@ export default class CelestialObject {
       surface && !Array.isArray(surface.material)
         ? (surface.material as THREE.MeshStandardMaterial).roughnessMap
         : null;
-    if (oceanMatch && mask) installOceanMatch(material, oceanMatch, mask);
+    if (oceanMatch && mask) {
+      this._oceanMask.value = mask;
+      installOceanMatch(material, oceanMatch, this._oceanMask);
+    }
     this._overlayMaterials.add(material);
     // Un carreau qui arrive ENTRE deux passes d'éclairage (une image sur six) prend tout de suite
     // l'état de la sphère : sinon il restait plein jour, sans teinte, jusqu'à la passe suivante.

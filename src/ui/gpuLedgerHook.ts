@@ -27,8 +27,11 @@ export function isGpuLedgerInstalled(): boolean {
 function of(gl: WebGL2RenderingContext): GpuLedger {
   let ledger = ledgers.get(gl);
   if (!ledger) {
-    ledger = new GpuLedger();
+    const created = new GpuLedger();
+    ledger = created;
     ledgers.set(gl, ledger);
+    // Contexte perdu : ses objets ont disparu sans `delete*` (voir `GpuLedger.reset`).
+    gl.canvas?.addEventListener('webglcontextlost', () => created.reset());
   }
   return ledger;
 }
