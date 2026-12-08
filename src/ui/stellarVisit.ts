@@ -125,8 +125,14 @@ function start(
   const leave = el('button', 'sv-button', 'stellar-visit-leave');
   for (const b of [prev, next, leave]) b.type = 'button';
   nav.append(prev, next, leave);
+  // Approfondir l'arrêt (GAL-PRODUCT-COHERENCE-001) : l'exploration du système de l'étoile montrée, la même que
+  // le bouton de sa fiche, seulement quand l'archive lui connaît des planètes. La visite se met en pause (comme
+  // « Quitter la visite ») : à la fermeture de l'exploration, « Reprendre » revient à CET arrêt.
+  const exploreStop = el('button', 'sv-button', 'stellar-visit-explore');
+  exploreStop.type = 'button';
+  exploreStop.hidden = true;
   const running$ = el('div', 'sv-visit-running');
-  running$.append(progress, title, body, data, reading, nav);
+  running$.append(progress, title, body, data, exploreStop, reading, nav);
   // L'état « en pause » : la visite attend, la vue est libre.
   const paused = el('div', 'sv-visit-paused');
   const pausedText = el('p', 'sv-visit-body');
@@ -235,6 +241,12 @@ function start(
     }
     facts.replaceChildren(...rows);
     data.hidden = rows.length === 0;
+    exploreStop.textContent = t('sx.open');
+    exploreStop.hidden = !(
+      index >= 0 &&
+      archive &&
+      (archiveCount(systems[index]!, archive) ?? 0) > 0
+    );
 
     // La NATURE de chaque information : seules les lignes qui valent pour cet arrêt s'affichent.
     const lines = [t('sv.visit.reading.measured')];
@@ -319,12 +331,19 @@ function start(
   next.addEventListener('click', () =>
     current === steps.length - 1 ? finish() : go(current + 1)
   );
-  leave.addEventListener('click', () => {
+  const pause = (): void => {
     running = false;
     controller.setAddress(null);
     render();
+  };
+  leave.addEventListener('click', () => {
+    pause();
     getAnnouncer().announce(t('sv.visit.left'));
     resume.focus();
+  });
+  exploreStop.addEventListener('click', () => {
+    pause();
+    controller.explore();
   });
   resume.addEventListener('click', () => {
     go(current);

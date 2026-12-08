@@ -72,7 +72,7 @@ test('a flyby: the scene jumps to closest approach, in Explo, on the probe', asy
   // Au clavier, comme un visiteur : les flèches traversent corps et résultats typés.
   const items = page.locator('#palette-results .palette-item:visible');
   const index = await items.evaluateAll((els) =>
-    els.findIndex((el) => el.classList.contains('palette-hit'))
+    els.findIndex((el) => (el as HTMLElement).dataset['kind'] === 'flyby')
   );
   await page.keyboard.press('ArrowDown', { delay: 0 });
   for (let i = 0; i < index; i++) await page.keyboard.press('ArrowDown');

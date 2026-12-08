@@ -1070,6 +1070,7 @@ function wireChrome(): {
       om: orbitalMechanics,
       coordinator: overlayCoordinator,
       showBody: (name) => planetNav.selectBody(name),
+      startTour: (id) => void tourPlayer.start(id),
     });
     const tourPlayer = setupTourPlayerOnDemand(
       cameraSystem,

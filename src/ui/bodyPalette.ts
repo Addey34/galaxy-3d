@@ -136,7 +136,8 @@ function fillButton(entry: PaletteEntry): void {
     kindEl.textContent = tag;
     entry.button.append(kindEl);
   }
-  entry.button.setAttribute('aria-label', entry.label);
+  // Pas d'`aria-label` : le nom accessible est le texte VISIBLE (nom puis type), comme l'exige WCAG 2.5.3.
+  entry.button.removeAttribute('aria-label');
 }
 
 export function setupBodyPalette(

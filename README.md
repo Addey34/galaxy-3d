@@ -1,10 +1,10 @@
-# Galaxy : système solaire 3D
+# Galaxy : plateforme scientifique 3D, de la Terre aux étoiles proches
 
 **🌍 [Démo en ligne → galaxy.adrianguichard.dev](https://galaxy.adrianguichard.dev/)**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22985614.svg)](https://doi.org/10.5281/zenodo.22985614)
 
-Visualisateur interactif du système solaire en temps réel, développé en TypeScript avec Three.js. Deux modes d'affichage : **Éducatif** (distances compressées en √, tout visible d'un coup) et **Exploration** (vraie échelle astronomique). Les positions viennent de fichiers NASA/JPL Horizons, d'astronomy-engine et d'éléments képlériens, chacune mesurée contre Horizons : méthode et précision sur [/methodology](https://galaxy.adrianguichard.dev/methodology/). Le mode Exploration est actif avec l'expérience « Voyage spatial » : suivi caméra, distances réelles, temps-lumière et marqueurs projetés.
+Plateforme scientifique interactive en temps réel, développée en TypeScript avec Three.js : la Terre et ses phénomènes, le système solaire et ses missions, les surfaces, le voisinage des étoiles proches et les exoplanètes, avec des visites scénarisées et un laboratoire (tableau « Ce que Galaxy couvre aujourd'hui » plus bas). Le cœur reste le système solaire, en deux modes d'affichage : **Éducatif** (distances compressées en √, tout visible d'un coup) et **Exploration** (vraie échelle astronomique). Les positions viennent de fichiers NASA/JPL Horizons, d'astronomy-engine et d'éléments képlériens, chacune mesurée contre Horizons : méthode et précision sur [/methodology](https://galaxy.adrianguichard.dev/methodology/). Le mode Exploration est actif avec l'expérience « Voyage spatial » : suivi caméra, distances réelles, temps-lumière et marqueurs projetés.
 
 ## Ce que Galaxy couvre aujourd'hui
 

@@ -18,8 +18,10 @@
 import './lab.css';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import tourCatalogue from 'virtual:tour-catalogue';
+import { toursForWorlds } from '@/core/labLinks';
 import { onUnitSystemChange } from '@/core/units';
-import { onLocaleChange, t } from '@/i18n';
+import { getLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { getAnnouncer } from './announcer';
 import {
@@ -54,10 +56,12 @@ export interface LabDeps {
   om: LabContext['om'];
   coordinator: OverlayCoordinator;
   showBody(name: string): void;
+  /** Lance une visite guidée par le lecteur de visites (chargé à la demande). */
+  startTour(id: string): void;
 }
 
 export function setupLab(deps: LabDeps): LabPanel {
-  const { om, coordinator, showBody } = deps;
+  const { om, coordinator, showBody, startTour } = deps;
   const configs = flattenBodies(CELESTIAL_CONFIG);
   const parents = new Map<string, string>();
   for (const [parent, cfg] of Object.entries(CELESTIAL_CONFIG.bodies))
@@ -98,7 +102,9 @@ export function setupLab(deps: LabDeps): LabPanel {
   experimentHost.id = 'lab-experiment';
   experimentHost.setAttribute('role', 'tabpanel');
   const sceneNote = el('p', 'lab-scene-note');
-  body.append(blurb, pickerHost, experimentHost, sceneNote);
+  // Poursuivre : les visites qui rejoignent les mondes montrés (GAL-PRODUCT-COHERENCE-001).
+  const followHost = el('div', 'lab-follow');
+  body.append(blurb, pickerHost, experimentHost, followHost, sceneNote);
   panel.append(header, tabs, body);
   document.body.append(panel);
 
@@ -165,7 +171,33 @@ export function setupLab(deps: LabDeps): LabPanel {
     blurb.textContent = t(definition(current).blurbKey);
     experimentHost.setAttribute('aria-labelledby', `lab-tab-${current}`);
     panel.dataset['labExperiment'] = current;
+    renderFollow();
   };
+
+  /** Les visites qui rejoignent les mondes montrés : dérivées du catalogue des visites, jamais d'une liste à part. */
+  function renderFollow(): void {
+    const def = definition(current);
+    const worlds = def.picker ? bodies : (def.fixedWorlds ?? []);
+    const ids = toursForWorlds(tourCatalogue, worlds);
+    followHost.hidden = ids.length === 0;
+    if (ids.length === 0) {
+      followHost.replaceChildren();
+      return;
+    }
+    const heading = el('h3', 'lab-heading');
+    heading.textContent = t('lab.follow');
+    const list = el('div', 'lab-follow-list');
+    for (const id of ids) {
+      const entry = tourCatalogue.find((tour) => tour.id === id);
+      if (!entry) continue;
+      const button = el('button', 'settings-button lab-follow-tour');
+      button.type = 'button';
+      button.textContent = entry.title[getLocale()];
+      button.addEventListener('click', () => startTour(id));
+      list.append(button);
+    }
+    followHost.replaceChildren(heading, list);
+  }
 
   /** Prépare le choix de mondes de l'expérience (un seul sélecteur par expérience qui en a un). */
   const preparePicker = (def: ExperimentDef): void => {
@@ -199,6 +231,7 @@ export function setupLab(deps: LabDeps): LabPanel {
       onChange: (names) => {
         bodies = [...names];
         instance?.setBodies(bodies);
+        renderFollow();
         getAnnouncer().announce(
           names.map((n) => bodyDisplayName(n)).join(', '),
           'lab-bodies'

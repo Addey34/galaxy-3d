@@ -177,6 +177,8 @@ export const cardEn = {
     'Changing scale: from the Solar System, in astronomical units, to the neighbourhood, in light-years.',
   'exo.card.unknown': 'not published',
   'exo.card.period': 'Orbital period',
+  'exo.card.viewPlanet': 'View {name} in its system',
+  'lab.follow': 'Continue with a guided tour',
   'exo.card.radius': 'Radius',
   'exo.card.axis': 'Semi-major axis',
   'exo.card.year': 'Discovered',

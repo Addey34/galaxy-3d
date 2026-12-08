@@ -172,6 +172,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Changement d’échelle : du Système solaire, en unités astronomiques, au voisinage, en années-lumière.',
   'exo.card.unknown': 'non publiée',
   'exo.card.period': 'Période orbitale',
+  'exo.card.viewPlanet': 'Voir {name} dans son système',
+  'lab.follow': 'Poursuivre avec une visite guidée',
   'exo.card.radius': 'Rayon',
   'exo.card.axis': 'Demi-grand axe',
   'exo.card.year': 'Découverte',

@@ -169,6 +169,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cambio de escala: del Sistema Solar, en unidades astronómicas, al vecindario, en años luz.',
   'exo.card.unknown': 'no publicado',
   'exo.card.period': 'Período orbital',
+  'exo.card.viewPlanet': 'Ver {name} en su sistema',
+  'lab.follow': 'Continuar con una visita guiada',
   'exo.card.radius': 'Radio',
   'exo.card.axis': 'Semieje mayor',
   'exo.card.year': 'Descubrimiento',

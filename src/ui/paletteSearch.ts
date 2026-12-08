@@ -193,10 +193,7 @@ export function renderHits(
       kindEl.textContent = detail;
       button.append(kindEl);
     }
-    button.setAttribute(
-      'aria-label',
-      detail ? `${hit.label}, ${detail}` : hit.label
-    );
+    // Le nom accessible est le texte visible (libellé puis détail) : pas d'`aria-label` qui le contredirait.
     const probe = hitProbe(hit);
     const off = probe !== null && unavailable.has(probe);
     button.classList.toggle('is-unavailable', off);

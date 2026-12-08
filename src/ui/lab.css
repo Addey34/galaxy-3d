@@ -586,3 +586,20 @@
     font-size: 17px;
   }
 }
+
+/* ── poursuivre : visites qui rejoignent les mondes montrés ── */
+.lab-follow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.lab-follow-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.lab-follow-tour {
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+}
