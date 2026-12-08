@@ -7,6 +7,19 @@ Un lot = un objectif produit ou technique vérifiable.
 Le CTO définit QUOI et les critères avant exécution.
 L'agent choisit COMMENT, les commits et les tests internes.
 
+## Configuration d'une mission
+Chaque ordre de mission déclare, en tête, une ligne de configuration que l'agent applique sans la recopier ailleurs :
+
+`<modèle> — <effort> — AutoCompact <seuil> — CONTINUE | CLEAR — <n> agent(s) — <FAST | STANDARD | STRICT>`
+
+- Modèle et effort : le modèle et le niveau de raisonnement demandés (ex. Sonnet 5.5, Medium).
+- AutoCompact : seuil de contexte (en jetons) avant compactage automatique.
+- CONTINUE : poursuivre la conversation et ses acquis ; CLEAR : repartir d'un contexte neuf, l'ordre devant alors se suffire.
+- Nombre d'agents : 1 par défaut ; plusieurs seulement si l'ordre le dit.
+- Niveau de qualification : FAST, STANDARD ou STRICT (voir Risques). L'agent le relève, jamais ne l'abaisse.
+
+Une ligne absente ne vaut pas autorisation d'élargir : l'agent applique le défaut le plus prudent (1 agent, CONTINUE, niveau STANDARD) et le signale dans le rapport.
+
 ## Exécution
 - Lire ce fichier au début de chaque lot.
 - `git fetch` puis lecture de `origin/main` avant chaque mission ; consigner le SHA de base. Ne jamais déduire l'état distant de la branche locale.

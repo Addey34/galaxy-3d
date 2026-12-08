@@ -37,6 +37,8 @@ jobs:
     # pages (15 min, au-dela du pire mesure x2) et celui de l'etape de verification de la production
     # (4 min). `src/config/verifyGate.test.ts` garde l'ordre et la nature bloquante des etapes.
     timeout-minutes: 25
+    outputs:
+      tree: ${{ steps.provenance.outputs.tree }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, resolved 2026-09-19
         with:
@@ -156,11 +158,13 @@ jobs:
           VITE_STATIC_ORIGIN: https://galaxy-static.galaxy-3d.workers.dev
         run: node scripts/prepare-pages.mjs
 
-      # Le commit, l'empreinte de `index.html` et l'entree applicative du dossier qualifie. `publish` les relit
-      # apres le telechargement et refuse tout ecart.
+      # Le commit et l'empreinte de TOUT le dossier qualifie (chemins et contenus, un hachage par fichier). `publish`
+      # les relit apres le telechargement et refuse tout ecart ; la racine passe aussi par `outputs` du job, canal
+      # independant de l'artefact.
       - name: Record the build provenance
+        id: provenance
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
-        run: node scripts/verify-build-provenance.mjs write --dir dist-pages --sha "$GITHUB_SHA" --out build-provenance.json
+        run: node scripts/verify-build-provenance.mjs write --dir dist-pages --sha "$GITHUB_SHA" --out build-provenance.json --github-output
 
       # Mesure du transfert (taille et duree) dans le journal : voir docs/ARCHITECTURE.md, « La publication ».
       - name: Upload the qualified Pages build
@@ -391,16 +395,19 @@ jobs:
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: shard-report.json
         run: |
+          # La duree de CETTE etape est l'enveloppe lue par `ci:health` ET par la porte de publication
+          # (`scripts/lib/envelope.mjs`) ; le piege la note meme si le shard est rouge.
+          start="$(date +%s)"
+          trap 'echo $(( $(date +%s) - start )) > shard-step-seconds.txt' EXIT
           files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 16)"
           echo "Shard ${{ matrix.shard }}/16 : $files"
           pnpm exec playwright test --reporter=list,json $files
       # Le resume que `release-gate` lit : un fichier par shard, ecrit meme si le shard est rouge (un resume absent
-      # est lui-meme un motif de refus). Les fichiers sont ceux du plan nominal, recalcules (deterministe).
+      # ou illisible est lui-meme un motif de refus). La couverture vient du RAPPORT Playwright, pas du plan.
       - name: Summarize the shard for the release gate
         if: always()
         run: |
-          files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 16)"
-          node scripts/summarize-e2e-shard.mjs --report shard-report.json --shard ${{ matrix.shard }} --total 16 --sha "$GITHUB_SHA" --files "$files" --cpu "$(lscpu | grep -m1 'Model name' | cut -d: -f2 | xargs)" --out shard-summary.json
+          node scripts/summarize-e2e-shard.mjs --report shard-report.json --shard ${{ matrix.shard }} --total 16 --sha "$GITHUB_SHA" --step-seconds "$(cat shard-step-seconds.txt 2>/dev/null)" --cpu "$(lscpu | grep -m1 'Model name' | cut -d: -f2 | xargs)" --out shard-summary.json
       - name: Upload the shard summary
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, resolved 2026-10-23
@@ -427,7 +434,7 @@ jobs:
   # `scripts/lib/release-gate.mjs`, testees dans `src/config/releaseGate.test.ts`.
   release-gate:
     name: Release gate
-    needs: [verify, e2e-full]
+    needs: [verify, secret-scan, e2e-full]
     if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -444,7 +451,7 @@ jobs:
           pattern: shard-summary-${{ github.sha }}-*
           path: summaries
       - name: Decide whether this exact commit may be published
-        run: node scripts/check-release-gate.mjs --dir summaries --total 16 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --e2e "${{ needs.e2e-full.result }}"
+        run: node scripts/check-release-gate.mjs --dir summaries --total 16 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --secrets "${{ needs.secret-scan.result }}" --e2e "${{ needs.e2e-full.result }}"
 
   # LA PUBLICATION : le dossier EXACT qualifie par `verify`, apres `release-gate`, et rien d'autre. Permissions
   # minimales (lecture du contenu) ; le secret Cloudflare n'existe que dans l'etape de deploiement, et seulement
@@ -458,7 +465,13 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-    # Jamais deux publications a la fois, et jamais interrompue en cours de route par une autre.
+    # Jamais deux publications a la fois : un autre `publish` ATTEND celui-ci (`cancel-in-progress: false`, GitHub ne
+    # garde alors qu'un seul en attente, le plus recent). LIMITE DEMONTREE : cette concurrence ne protege que contre
+    # un autre job `publish`. Le workflow entier a `cancel-in-progress: true` (groupe `ci-<ref>`) : un nouveau push sur
+    # `main` annule le run parent, donc aussi ce job, meme en plein envoi. L'envoi n'est alors pas « non
+    # interruptible » ; ce que l'on garantit est borne : Cloudflare Pages ne promeut un deploiement qu'une fois tous
+    # ses fichiers recus (pas de version a moitie en ligne : attendu du service, NON demontre ici), et le
+    # run plus recent qui annule celui-ci publie la tete de `main`. Un run annule avant l'envoi ne publie rien.
     concurrency:
       group: production-publish
       cancel-in-progress: false
@@ -478,7 +491,7 @@ jobs:
           path: .
       # Les octets telecharges sont ceux qui ont ete qualifies (meme commit, meme index, meme entree).
       - name: Verify the build is the qualified one
-        run: node scripts/verify-build-provenance.mjs verify --dir dist-pages --sha "$GITHUB_SHA" --file build-provenance.json
+        run: node scripts/verify-build-provenance.mjs verify --dir dist-pages --sha "$GITHUB_SHA" --file build-provenance.json --expect-tree "${{ needs.verify.outputs.tree }}"
       # Un commit n'est plus la tete de `main` : un autre run publiera la tete, celui-ci ne publie pas du perime.
       - name: Refuse an obsolete commit
         id: fresh
@@ -496,11 +509,21 @@ jobs:
           echo "Repetition de publication : $(find dist-pages -type f | wc -l) fichiers, $(du -sm dist-pages | cut -f1) Mio, entree $(ls dist-pages/assets | grep -m1 SolarSystemApp-). Aucun deploiement."
 
       - name: Deploy to Cloudflare Pages
+        id: deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.fresh.outputs.current == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 4ba5628462722ad3cf78ec3ecba74d51
-        run: pnpm dlx wrangler@4.152.0 pages deploy dist-pages --project-name galaxy-3d --branch main --force
+        run: |
+          # Derniere verification de fraicheur JUSTE avant l'envoi (la premiere date du debut du job).
+          head="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)"
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::notice::Commit devenu obsolete avant l'envoi : la tete de main est $head, rien n'est publie."
+            echo "deployed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          pnpm dlx wrangler@4.152.0 pages deploy dist-pages --project-name galaxy-3d --branch main --force
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
 
 
       # « CI verte » ne dit rien de ce qui est EN LIGNE. Cette etape recupere l'index servi et
@@ -518,7 +541,7 @@ jobs:
       # minutes restantes du job avant d'etre annule : une coupure doit maintenant tomber sur CETTE
       # etape, qui reste bloquante pour le statut du job.
       - name: Verify production serves this build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.fresh.outputs.current == 'true'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.deploy.outputs.deployed == 'true'
         timeout-minutes: 4
         env:
           DEPLOYED_BUNDLE_DIR: dist-pages/assets
