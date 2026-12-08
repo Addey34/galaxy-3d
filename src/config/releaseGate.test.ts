@@ -20,7 +20,7 @@ import {
 import * as envelope from '../../scripts/lib/envelope.mjs';
 import {
   INTENTIONAL_SKIP_FILES,
-  PROPOSED_BLOCK_MINUTES,
+  ENVELOPE_BLOCK_MINUTES,
 } from '../../scripts/lib/release-policy.mjs';
 import {
   describeBuild,
@@ -248,11 +248,11 @@ describe('release gate: the decision', () => {
     expect(warned.publish).toBe(true);
     expect(warned.warnings.join()).toContain("seuil d'alerte");
     expect(warned.warnings.join()).toContain('pas une autorisation permanente');
-    const proposed = at(PROPOSED_BLOCK_MINUTES + 0.1);
+    const proposed = at(ENVELOPE_BLOCK_MINUTES + 0.1);
     expect(proposed.publish).toBe(false);
-    expect(proposed.blockers.join()).toContain('PROPOSÉE');
+    expect(proposed.blockers.join()).toContain('APPROUVÉE');
     expect(at(ENVELOPE_MINUTES).blockers.join()).toContain('garde-fou');
-    expect(at(PROPOSED_BLOCK_MINUTES - 0.5).publish).toBe(true);
+    expect(at(ENVELOPE_BLOCK_MINUTES - 0.5).publish).toBe(true);
   });
 
   it('refuses unless EVERY required job succeeded (failure, cancelled, skipped, absent)', () => {
@@ -274,10 +274,10 @@ describe('release gate: the decision', () => {
     expect(WARN_FRACTION).toBe(E2E_WARN_FRACTION);
     expect(E2E_ENVELOPE_MINUTES).toBe(envelope.E2E_ENVELOPE_MINUTES);
     expect(E2E_TEST_STEP).toBe(envelope.E2E_TEST_STEP);
-    expect(PROPOSED_BLOCK_MINUTES).toBeGreaterThan(
+    expect(ENVELOPE_BLOCK_MINUTES).toBeGreaterThan(
       ENVELOPE_MINUTES * WARN_FRACTION
     );
-    expect(PROPOSED_BLOCK_MINUTES).toBeLessThan(ENVELOPE_MINUTES);
+    expect(ENVELOPE_BLOCK_MINUTES).toBeLessThan(ENVELOPE_MINUTES);
     // Aucun des deux lecteurs ne lit l'autre : pas de cycle.
     const root = resolve(import.meta.dirname, '../../scripts');
     const lib = readFileSync(join(root, 'lib/release-gate.mjs'), 'utf8');

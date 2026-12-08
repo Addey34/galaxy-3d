@@ -216,3 +216,53 @@ describe('l’index livré', () => {
     ).toMatchObject({ probe: 'voyager2', body: 'neptune' });
   });
 });
+
+describe('les expériences de l’application dans la recherche (GAL-PRODUCT-COHERENCE-001)', () => {
+  const guides = [
+    {
+      kind: 'tour' as const,
+      id: 'cassini-saturn',
+      label: 'Cassini at Saturn',
+      context: 'Saturn Titan',
+    },
+    {
+      kind: 'lab' as const,
+      experiment: 'gravity',
+      label: 'Gravity',
+      context: 'Science lab weight',
+    },
+    {
+      kind: 'view' as const,
+      id: 'neighbourhood' as const,
+      label: 'Solar neighbourhood',
+      context: 'nearby stars',
+    },
+  ];
+  const index = prepareSearchIndex(file, nameOf, [], guides);
+
+  it('trouve une visite par un corps qu’elle rejoint, sans en connaître le titre', () => {
+    const hits = searchPrepared(index, 'titan');
+    expect(hits).toContainEqual({
+      kind: 'tour',
+      id: 'cassini-saturn',
+      label: 'Cassini at Saturn',
+    });
+  });
+
+  it('trouve une expérience du laboratoire et la vue du voisinage, placées avant les corps typés', () => {
+    expect(searchPrepared(index, 'gravity')[0]).toEqual({
+      kind: 'lab',
+      experiment: 'gravity',
+      label: 'Gravity',
+    });
+    expect(searchPrepared(index, 'nearby')[0]).toMatchObject({
+      kind: 'view',
+      id: 'neighbourhood',
+    });
+  });
+
+  it('ne rend rien sans guides : l’ancien appel est inchangé', () => {
+    const plain = prepareSearchIndex(file, nameOf);
+    expect(searchPrepared(plain, 'gravity')).toEqual([]);
+  });
+});

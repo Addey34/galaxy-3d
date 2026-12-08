@@ -206,6 +206,15 @@ export const cardEn = {
   'exo.method.diskKinematics': 'Disk kinematics',
   'search.group.contact': 'Contacts',
   'search.missionPage': 'mission page',
+  'search.group.tour': 'Guided tours',
+  'search.group.lab': 'Lab experiments',
+  'search.group.view': 'Views',
+  'search.detail.tour': 'guided tour',
+  'search.detail.lab': 'lab experiment',
+  'search.detail.view': 'view',
+  'search.view.neighbourhood': 'Solar neighbourhood',
+  'search.view.neighbourhood.words':
+    'nearby stars exoplanets systems stellar neighbours',
   'surface.compare.slider': 'Before and after curtain',
   'surface.compare.valuetext':
     '{before} left of the line, {after} right of it, line at {percent} % of the width',

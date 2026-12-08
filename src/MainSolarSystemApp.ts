@@ -57,6 +57,7 @@ import { LANDING_PAGE_BODIES } from './config/navigable';
 import { setupAstronomicalEventsOnDemand } from './ui/astronomicalEventsLauncher';
 import { setupEarthEventsOnDemand } from './ui/earthEventsLauncher';
 import { setupLabOnDemand, type LabLauncher } from './ui/labLauncher';
+import type { LabRequest } from './ui/labPanel';
 import type { OpticalZoomControl } from './ui/opticalZoom';
 import { ExploHud } from './ui/exploHud';
 import { SmallBodyOverlay } from './ui/smallBodyOverlay';
@@ -1046,6 +1047,12 @@ function wireChrome(): {
           body: 'earth',
         })),
       showDataset: (id) => weatherPanel.show(id),
+      // Visites, expériences et voisinage : les MÊMES commandes que l'aide, la fiche et la vue.
+      startTour: (id) => void tourPlayer.start(id),
+      // L'identifiant vient du registre des expériences (`buildGuides`) : valide par construction.
+      openLab: (experiment) =>
+        lab?.open({ experiment: experiment as LabRequest['experiment'] }),
+      openNeighbourhood: () => stellarAddress.openNeighbourhood(),
     });
     setupShare(cameraSystem, permalink, () => ({
       scene: sceneTable.changes(),

@@ -198,6 +198,15 @@ export const cardEs: Record<CardMessageKey, string> = {
   'exo.method.diskKinematics': 'Cinemática del disco',
   'search.group.contact': 'Contactos',
   'search.missionPage': 'página de la misión',
+  'search.group.tour': 'Visitas guiadas',
+  'search.group.lab': 'Experimentos del laboratorio',
+  'search.group.view': 'Vistas',
+  'search.detail.tour': 'visita guiada',
+  'search.detail.lab': 'experimento del laboratorio',
+  'search.detail.view': 'vista',
+  'search.view.neighbourhood': 'Vecindad solar',
+  'search.view.neighbourhood.words':
+    'estrellas cercanas exoplanetas sistemas vecindad estelar',
   'surface.compare.slider': 'Cortina antes y después',
   'surface.compare.valuetext':
     '{before} a la izquierda de la línea, {after} a la derecha, línea al {percent} % del ancho',

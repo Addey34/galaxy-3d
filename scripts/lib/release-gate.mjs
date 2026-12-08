@@ -18,8 +18,8 @@
  * Ce qui BLOQUE : un résumé manquant, illisible, invalide (structure, compteurs, durées), en double ou d'un autre
  * commit ; un fichier du plan non joué, ou un fichier joué hors plan ; un test rouge, non joué ou vert seulement au
  * réessai ; un job obligatoire (`verify`, `secret-scan`, `e2e-full`) qui n'est pas `success` (échec, annulation,
- * ignoré, absent) ; un shard au-delà du garde-fou de 30 min ; et, par la politique PROPOSÉE de
- * `scripts/lib/release-policy.mjs` (non approuvée), un shard au-delà de 27 min. Ce qui AVERTIT : un shard au-delà
+ * ignoré, absent) ; un shard au-delà du garde-fou de 30 min ; et, par la politique APPROUVÉE de
+ * `scripts/lib/release-policy.mjs`, un shard au-delà de 27 min. Ce qui AVERTIT : un shard au-delà
  * du seuil d'alerte de 24 min.
  */
 import {
@@ -29,9 +29,9 @@ import {
 } from './envelope.mjs';
 import {
   INTENTIONAL_SKIP_FILES,
-  PROPOSED_BLOCK_ENABLED,
-  PROPOSED_BLOCK_MINUTES,
-  PROPOSED_POLICY_STATUS,
+  ENVELOPE_BLOCK_ENABLED,
+  ENVELOPE_BLOCK_MINUTES,
+  ENVELOPE_BLOCK_STATUS,
 } from './release-policy.mjs';
 
 export const ENVELOPE_MINUTES = E2E_ENVELOPE_MINUTES;
@@ -276,9 +276,9 @@ export function decide(summaries, { sha, total, plan }) {
       blockers.push(
         `${at} : ${minutes} min, garde-fou de ${ENVELOPE_MINUTES} min atteint`
       );
-    else if (PROPOSED_BLOCK_ENABLED && minutes >= PROPOSED_BLOCK_MINUTES)
+    else if (ENVELOPE_BLOCK_ENABLED && minutes >= ENVELOPE_BLOCK_MINUTES)
       blockers.push(
-        `${at} : ${minutes} min au-delà de ${PROPOSED_BLOCK_MINUTES} min (${PROPOSED_POLICY_STATUS})`
+        `${at} : ${minutes} min au-delà de ${ENVELOPE_BLOCK_MINUTES} min (${ENVELOPE_BLOCK_STATUS})`
       );
     else if (minutes >= ENVELOPE_MINUTES * WARN_FRACTION)
       warnings.push(

@@ -6,6 +6,23 @@
 
 Visualisateur interactif du système solaire en temps réel, développé en TypeScript avec Three.js. Deux modes d'affichage : **Éducatif** (distances compressées en √, tout visible d'un coup) et **Exploration** (vraie échelle astronomique). Les positions viennent de fichiers NASA/JPL Horizons, d'astronomy-engine et d'éléments képlériens, chacune mesurée contre Horizons : méthode et précision sur [/methodology](https://galaxy.adrianguichard.dev/methodology/). Le mode Exploration est actif avec l'expérience « Voyage spatial » : suivi caméra, distances réelles, temps-lumière et marqueurs projetés.
 
+## Ce que Galaxy couvre aujourd'hui
+
+Galaxy est une plateforme scientifique interactive qui couvre plusieurs échelles, de la Terre au voisinage des étoiles proches. Ce tableau dit où en est chaque famille. Aucun nombre n'y est recopié : les inventaires vivent dans le catalogue (`src/registry/`), dans la page [/sources](https://galaxy.adrianguichard.dev/sources/) générée au build et dans `pnpm inventory:gaps`, qui dérive les manques corps par corps.
+
+| Famille | Ce qui est livré | Réserves dites |
+| --- | --- | --- |
+| Terre et phénomènes terrestres | Couches météo datées (nuages, précipitations, vent, température, pression, humidité), séismes USGS et événements EONET en option, relief et imagerie à l'approche | Les couches de modèle ne sont pas des mesures : chaque couche affiche sa source, sa date réelle et son statut |
+| Système solaire et missions | Planètes, lunes, planètes naines et petits corps positionnés par NASA/JPL Horizons, sondes et trajectoires, objets interstellaires | Une sonde absente du registre PDS le dit au lieu de masquer le bloc ; la précision mesurée de chaque corps est sur [/methodology](https://galaxy.adrianguichard.dev/methodology/) |
+| Surfaces et objets scientifiques | Imagerie streamée, relief mesuré, régions à haute résolution, modèles de forme, noms de l'UAI, fiches sourcées | Tous les corps n'ont pas tout : le manque est écrit avec sa raison |
+| Voisinage stellaire | Étoiles proches du catalogue HYG v4.4 en vue 3D, avec une visite guidée du voisinage | Le voisinage livré ne s'appuie pas sur Gaia : une version séparée par licence est préparée mais n'est pas active, et le volume stellaire à 100 pc n'est pas livré |
+| Exoplanètes | Systèmes de l'archive NASA Exoplanet Archive (instantané daté), zone habitable, rapports de périodes, transits et phases | Rien n'est dessiné d'après une image : ce sont des entrées de catalogue ; un rayon calculé n'est jamais dit mesuré |
+| Visites scénarisées | Des visites de données (corps, missions, lunes, géantes de glace) qui pilotent caméra et temps, dans les quatre langues ; la liste est dans `src/registry/tours/order.json` | Les visites de mission sans modèle 3D ne proposent ni approche ni inspection |
+| Laboratoire et activités | Trois expériences (gravité, échelles, orbites de Laplace) et des activités pour la classe liées à une visite | Les textes en français, espagnol et portugais du Brésil n'ont pas tous été relus sur captures |
+| Immersion (WebXR) | Navigation, menu des destinations et visites en session immersive | Qualifié seulement dans un casque ÉMULÉ ; casque, manettes, mains et confort réels non vérifiés |
+
+Tout se trouve par la recherche (`/`) : corps, lieux, missions, survols, mais aussi les visites, les expériences du laboratoire et la vue du voisinage solaire.
+
 ## Aperçu
 
 - Positions réelles : fichiers NASA/JPL Horizons embarqués (planètes, planètes naines, lunes, astéroïdes, comète de Halley et sondes), astronomy-engine et éléments képlériens ; la source et l'erreur mesurée de chaque corps sont publiées sur [/methodology](https://galaxy.adrianguichard.dev/methodology/)
@@ -19,7 +36,7 @@ Visualisateur interactif du système solaire en temps réel, développé en Type
 - Modèles de forme scientifiques de Bennu, Éros, Itokawa, Ryugu et Ida, à leur vraie couleur de surface, en niveaux de détail chargés selon la distance, approchables à la vraie échelle en Exploration
 - Imagerie de surface streamée à l'approche de la Lune et de Mars (mosaïques publiées par NASA Trek), et relief mesuré sur la Lune : le sol est déplacé par les altitudes du modèle LOLA, avec trois lieux cuits plus finement (Tycho, Rima Hadley, Statio Tranquillitatis)
 - Objets interstellaires 1I/ʻOumuamua, 2I/Borisov et 3I/ATLAS sur leur vraie trajectoire hyperbolique (affichage en option)
-- Onze missions spatiales positionnées par NASA/JPL Horizons (Voyager, New Horizons, Juno, Parker Solar Probe…) ; en mode Éducatif, une sonde en orbite autour d'un corps est écartée de lui comme le sont ses lunes
+- Missions spatiales positionnées par NASA/JPL Horizons (Voyager, New Horizons, Juno, Parker Solar Probe…, liste dans `src/config/spacecraft.ts`) ; en mode Éducatif, une sonde en orbite autour d'un corps est écartée de lui comme le sont ses lunes
 - Événements terrestres en option : séismes du catalogue USGS et événements naturels rapportés par NASA EONET, posés sur la Terre à la date de la scène ; chaque événement porte sa nature (mesure ou rapport), et un événement sans fin déclarée est dit « en cours »
 - HUD Exploration avec cible suivie, distance UA/km, temps-lumière et labels de corps
 - Responsive mobile avec qualité adaptative
