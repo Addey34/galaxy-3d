@@ -74,11 +74,17 @@ export function chainOnBeforeCompile(
 export function installOceanMatch(
   material: THREE.Material,
   match: OceanMatch,
-  mask: THREE.Texture
+  /**
+   * Le masque d'eau, par RÉFÉRENCE : l'objet `{ value }` est le même que l'uniforme du shader. Celui qui le tient
+   * (la sphère) change sa valeur quand la carte `spec` change de palier ; un carreau déjà posé lit alors la
+   * nouvelle carte. Passer la texture elle-même la figeait : l'ancien palier, libéré (son image fermée), était
+   * re-téléversé vide à chaque image d'un carreau existant (GAL-DEVICE-QUALIFICATION-001).
+   */
+  mask: { value: THREE.Texture | null }
 ): void {
   const lift = new THREE.Vector3(...oceanLiftLinear(match));
   chainOnBeforeCompile(material, (shader) => {
-    shader.uniforms['uOceanMask'] = { value: mask };
+    shader.uniforms['uOceanMask'] = mask;
     shader.uniforms['uOceanLift'] = { value: lift };
     shader.uniforms['uOceanTile'] = {
       value: new THREE.Vector3(...oceanTileLinear(match)),

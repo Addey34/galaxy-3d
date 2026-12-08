@@ -98,7 +98,7 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
   let opener: HTMLElement | null = null;
 
   // ---- la fiche
-  const card = document.createElement('aside');
+  const card = document.createElement('div');
   card.id = 'deepsky-card';
   card.className = 'surface surface--info surface--exoplanet';
   card.setAttribute('role', 'dialog');

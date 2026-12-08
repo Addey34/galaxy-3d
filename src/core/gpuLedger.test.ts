@@ -35,6 +35,25 @@ describe('GpuLedger', () => {
     expect(ledger.totals().textures).toMatchObject({ live: 0, bytes: 0 });
   });
 
+  it('forgets every object on reset (context lost) so the restored context is not double counted', () => {
+    const ledger = new GpuLedger();
+    const before = {};
+    ledger.bindTexture(GL.TEXTURE_2D, before);
+    ledger.texImage(GL.TEXTURE_2D, 0, RGBA8, 1024, 512);
+    ledger.bindBuffer(ARRAY_BUFFER, {});
+    ledger.bufferData(ARRAY_BUFFER, 4096);
+    ledger.reset();
+    expect(ledger.totals().total).toBe(0);
+    // Après la restauration l'application recrée ses objets : compte neuf, pas cumulé.
+    const after = {};
+    ledger.bindTexture(GL.TEXTURE_2D, after);
+    ledger.texImage(GL.TEXTURE_2D, 0, RGBA8, 1024, 512);
+    expect(ledger.totals().textures).toMatchObject({
+      live: 1,
+      bytes: 1024 * 512 * 4,
+    });
+  });
+
   it('adds the whole mip chain on generateMipmap', () => {
     const ledger = new GpuLedger();
     const tex = {};

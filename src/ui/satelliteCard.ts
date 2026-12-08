@@ -110,7 +110,7 @@ export async function setupSatelliteCard(
   let opener: HTMLElement | null = null;
   let renderedKey = '';
 
-  const card = document.createElement('aside');
+  const card = document.createElement('div');
   card.id = 'satellite-card';
   card.className = 'surface surface--info surface--exoplanet';
   card.setAttribute('role', 'dialog');

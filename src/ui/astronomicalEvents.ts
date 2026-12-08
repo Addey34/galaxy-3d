@@ -94,7 +94,7 @@ export function setupAstronomicalEvents(
     'events-trigger'
   ) as HTMLButtonElement | null;
 
-  const panel = document.createElement('aside');
+  const panel = document.createElement('div');
   panel.id = 'astronomical-events';
   panel.className = 'surface surface--events';
   panel.hidden = true;

@@ -886,6 +886,14 @@ button {
 .palette-input::placeholder {
   color: var(--ink-faint);
 }
+/* Écran tactile : le champ de recherche mesurait 23 px de haut (cible WCAG 2.2, 2.5.8 : 24 px), mesuré le
+   2026-12-08 sur Pixel 7 et iPhone 15 émulés (GAL-DEVICE-QUALIFICATION-001). Le bureau ne change pas. */
+@media (pointer: coarse) {
+  .palette-input {
+    min-height: 24px;
+    box-sizing: border-box;
+  }
+}
 .palette-results {
   overflow-y: auto;
   scrollbar-width: thin;
@@ -4187,6 +4195,16 @@ body.is-capturing #loader {
 }
 .exo-explore[hidden] {
   display: none;
+}
+/* `.settings-button` : les boutons d'action des fiches (système d'une exoplanète, laboratoire, étoile voisine,
+   satellite). La classe n'a pas de règle propre : ce sont des boutons natifs de 23 px de haut. Sur écran tactile,
+   une cible de 24 px au moins (WCAG 2.2, 2.5.8), mesurée le 2026-12-08 (GAL-DEVICE-QUALIFICATION-001). */
+@media (pointer: coarse) {
+  .settings-button {
+    min-height: 24px;
+    box-sizing: border-box;
+    padding-block: 3px;
+  }
 }
 .exo-source {
   margin: var(--sp-3) 0 0;

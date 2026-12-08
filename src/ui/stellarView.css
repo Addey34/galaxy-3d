@@ -244,6 +244,10 @@
 }
 .sv-time-input {
   width: 100%;
+  /* La marge native d'un curseur (2 px de chaque côté) le faisait déborder de son conteneur de 2 px, mesuré
+     le 2026-12-08 (GAL-DEVICE-QUALIFICATION-001, rognage de `.sv-time`). */
+  margin-inline: 0;
+  box-sizing: border-box;
 }
 /* Écran tactile : le curseur du temps mesurait 16 à 20 px de haut (cible WCAG 2.2 : 24 px). */
 @media (pointer: coarse) {
@@ -272,6 +276,38 @@
   }
   .sv-scale {
     font-size: 0.72rem;
+  }
+}
+/* Paysage de téléphone (641 à 900 px) : le volet latéral laisse moins de place à la tête et à l'aide, qui passaient
+   SOUS lui (boutons « Zone habitable » et « Comparer » recouverts, phrase d'aide coupée), mesuré le 2026-12-08
+   sur iPhone 15 émulé en paysage, 659 x 393 px (GAL-DEVICE-QUALIFICATION-001). Elles s'arrêtent à gauche du volet
+   et se replient. Recouvrement nul mesuré de 659 à 1280 px en anglais et en français ; en dessous de 641 px le
+   volet est en bas. */
+@media (min-width: 641px) and (max-width: 900px) {
+  /* Le volet mesurait 21 rem PLUS son remplissage et sa bordure (boîte de contenu) : 362 px, pas 336. */
+  .sv-side {
+    box-sizing: border-box;
+  }
+  .sv-head {
+    right: calc(
+      var(--edge-x) + min(21rem, calc(100vw - 2 * var(--edge))) + var(--sp-3)
+    );
+  }
+  .sv-head > *,
+  .sv-help {
+    box-sizing: border-box;
+  }
+  .sv-head > * {
+    max-width: 100%;
+  }
+  .sv-help {
+    max-width: min(
+      34rem,
+      calc(
+        100vw - 2 * var(--edge) - min(21rem, calc(100vw - 2 * var(--edge))) -
+          var(--sp-3)
+      )
+    );
   }
 }
 @media (prefers-reduced-motion: reduce) {
