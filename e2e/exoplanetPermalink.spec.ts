@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { blockExternalNetwork } from './netBlock';
+import { injectCss } from './injectCss';
 import { SOLAR, load, quiet } from './stellarAddressScenarios';
 
 /**
@@ -163,9 +164,10 @@ test.describe('GAL-EXOPLANET-PERMALINK-001', () => {
     await expect(panel(page)).toContainText('n’ont pas été appliquées', {
       timeout: 60_000,
     });
-    await page.addStyleTag({
-      content: '#system-explorer * { letter-spacing: 1px !important; }',
-    });
+    await injectCss(
+      page,
+      '#system-explorer * { letter-spacing: 1px !important; }'
+    );
     const overflow = await page.evaluate(() =>
       Array.from(document.querySelectorAll<HTMLElement>('#system-transit *'))
         .filter((e) => !e.classList.contains('sr-only'))

@@ -68,6 +68,12 @@ export function assignShards(files, seconds, total) {
 }
 
 /** Les specs sans durée enregistrée (mesurée ou estimée) : la garde de `e2eShards.test.ts` n'en tolère aucun. */
+/** LE plan nominal : même appel pour le shard, la porte de publication et les tests (une seule lecture des durées). */
+export function nominalPlan(total, root = ROOT) {
+  const doc = readDurations(resolve(root, 'e2e/durations.json'));
+  return assignShards(e2eSpecFiles(root), doc.seconds, total);
+}
+
 export function unmeasuredFiles(files, seconds) {
   return files.filter((f) => !(seconds[f] > 0));
 }
@@ -83,7 +89,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     console.error('usage : node scripts/e2e-shard.mjs <i> <N>   (1 ≤ i ≤ N)');
     process.exit(2);
   }
-  const shards = assignShards(e2eSpecFiles(), readDurations().seconds, total);
+  const shards = nominalPlan(total);
   const shard = shards[current - 1];
   if (shard.files.length === 0) {
     console.error(

@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {
   encodeBuildingTile,
@@ -35,6 +35,115 @@ let trace: {
   buildings: string;
 }[] = [];
 let requestedTiles: string[] = [];
+
+/**
+ * LES BUDGETS DE TEMPS, DÉRIVÉS (GAL-RELEASE-RELIABILITY-001). Le délai du test contient le démarrage, la
+ * recherche, la descente et les assertions finales : il est la SOMME des réserves et de la descente, jamais
+ * un nombre posé à côté. Avant ce lot la descente (120 s) égalait le délai du test (120 s) : elle ne pouvait
+ * donc jamais expirer proprement, et la moindre lenteur du démarrage la privait de son temps. Éduc : la
+ * descente mesurée dure 0,6 à 1,6 min sur les campagnes vertes (jusqu'à 1,9 min de test entier), 180 s lui
+ * laissent un facteur 1,6 au pire observé. Explo (rendu logiciel, thread bloqué) garde ses 300 s.
+ */
+const BOOT_RESERVE_MS = 90_000;
+const ASSERT_RESERVE_MS = 60_000;
+export function buildingsBudget(mode: 'educ' | 'explo'): {
+  descent: number;
+  test: number;
+} {
+  const descent = mode === 'explo' ? 300_000 : 180_000;
+  return { descent, test: BOOT_RESERVE_MS + descent + ASSERT_RESERVE_MS };
+}
+
+/**
+ * La descente jusqu'aux bâtiments, par un SIGNAL et non par une boucle de gestes. L'ancien sondage envoyait
+ * une molette de -12 000 toutes les 2 s, avec des actions imbriquées de 15 et 20 s : sur un thread saturé
+ * chaque tour pouvait durer plus que le pas, et les gestes répétés ajoutaient du travail à la scène qu'ils
+ * attendaient. Ici : un geste, puis l'attente de `data-buildings` (`waitForFunction`, un tour par seconde,
+ * sans action), au plus 10 s ; sans signal, un nouveau geste une fois la scène au repos. Le budget total est celui de l'appelant.
+ */
+async function descendUntilBuildings(
+  page: Page,
+  canvas: Locator,
+  wanted: RegExp,
+  budgetMs: number,
+  tileUrls: string[],
+  isDone: () => boolean = () => true
+): Promise<void> {
+  const deadline = Date.now() + budgetMs;
+  while (Date.now() < deadline) {
+    // La molette n'agit pas pendant un vol de caméra : on attend d'abord que la scène soit au repos
+    // (`data-scene-moving`, publié sur le canvas), puis un seul geste par tour.
+    await page
+      .waitForFunction(
+        () => document.querySelector('canvas')?.dataset['sceneMoving'] !== '1',
+        undefined,
+        {
+          timeout: Math.max(1000, Math.min(20_000, deadline - Date.now())),
+          polling: 500,
+        }
+      )
+      .catch(() => undefined);
+    const t0 = Date.now();
+    let probe = '';
+    try {
+      await zoomIn(page);
+    } catch (error) {
+      if (!(error instanceof Error) || error.name !== 'TimeoutError')
+        throw error;
+      probe = 'page occupée (délai de la molette)';
+    }
+    const zoomMs = Date.now() - t0;
+    try {
+      await page.waitForFunction(
+        (source) =>
+          new RegExp(source).test(
+            document.querySelector('canvas')?.dataset['buildings'] ?? ''
+          ),
+        wanted.source,
+        {
+          timeout: Math.max(1000, Math.min(10_000, deadline - Date.now())),
+          polling: 1000,
+        }
+      );
+    } catch (error) {
+      if (!(error instanceof Error) || error.name !== 'TimeoutError')
+        throw error;
+    }
+    const buildings = await canvas
+      .evaluate((c) => (c as HTMLCanvasElement).dataset['buildings'] ?? '')
+      .catch(() => '');
+    const t1 = Date.now();
+    if (!probe)
+      probe = await page
+        .locator('#surface-probe')
+        .innerText({ timeout: 10_000 })
+        .catch(() => 'sonde absente');
+    const main = await page
+      .evaluate(() => {
+        const w = window as unknown as Record<string, number>;
+        return {
+          longTasks: w['__lt'] ?? 0,
+          longTaskMs: Math.round(w['__ltMs'] ?? 0),
+          frames: w['__frames'] ?? 0,
+        };
+      })
+      .catch(() => ({ longTasks: -1, longTaskMs: -1, frames: -1 }));
+    trace.push({
+      at: Date.now(),
+      zoomMs,
+      probeMs: Date.now() - t1,
+      ...main,
+      probe: probe.split(/\s+/).join(' ').slice(0, 400),
+      buildings,
+    });
+    requestedTiles = tileUrls.map((u) => u.split('/').slice(-3).join('/'));
+    if (wanted.test(buildings)) {
+      if (isDone()) return;
+      // Bâtiments posés mais pas encore la descente voulue : un autre geste, après une pause.
+      await page.waitForTimeout(1000);
+    }
+  }
+}
 
 test.beforeEach(async ({ page }) => {
   trace = [];
@@ -193,11 +302,13 @@ for (const {
   test(`draws the buildings of ${city} in ${mode} mode, says where their heights come from, and asks for nothing from afar`, async ({
     page,
   }) => {
-    // Explo, rendu logiciel d'un petit runner : la descente finale bloque le fil principal bien
-    // au-delà des ~10 s de l'Éduc (traces des runs 40463167127 et 40465715865 : un seul échantillon
-    // en 120 s). Le sondage et le test reçoivent le temps que la mesure demande, rien de plus.
-    const slow = mode === 'explo';
-    if (slow) test.setTimeout(480_000);
+    // BUDGETS : un seul tableau, DÉRIVÉ, pour qu'aucun ne puisse devenir plus grand que celui qui le
+    // contient. Avant GAL-RELEASE-RELIABILITY-001 le sondage valait 120 s en Éduc, comme le délai du test
+    // (config Playwright), alors qu'il ne démarre qu'après le démarrage, la recherche et le clic : le
+    // test expirait TOUJOURS avant le sondage (échecs à 2,0 min de Paris et de New York, run 47806054717,
+    // EPYC 7763), et les réussites sur machine lente (1,7 à 1,9 min) ne laissaient aucune marge.
+    const budget = buildingsBudget(mode);
+    test.setTimeout(budget.test);
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     await page.route(
@@ -255,76 +366,33 @@ for (const {
       await page.locator('#palette-hit-0').click();
     }
 
+    const id = tileOfLonLat(lon, lat, 14);
+    const underAim = (): boolean =>
+      tileUrls.some((u) => u.endsWith(`/14/${id.column}/${id.row}.bin`));
     const canvas = page.locator('canvas').first();
-    await expect
-      .poll(
-        async () => {
-          const t0 = Date.now();
-          // La descente bloque parfois le fil principal de la page plus longtemps que le délai
-          // d'une action (15 s : `locator.boundingBox`, run 40467972055, premier essai). Une
-          // exception levée ICI termine le sondage ; un délai n'est que « pas encore ».
-          let buildings: string;
-          let zoomMs: number;
-          try {
-            await zoomIn(page);
-            zoomMs = Date.now() - t0;
-            buildings = await canvas.evaluate(
-              (c) => (c as HTMLCanvasElement).dataset['buildings'] ?? ''
-            );
-          } catch (error) {
-            if (!(error instanceof Error) || error.name !== 'TimeoutError')
-              throw error;
-            trace.push({
-              at: Date.now(),
-              zoomMs: Date.now() - t0,
-              probeMs: 0,
-              longTasks: -1,
-              longTaskMs: -1,
-              frames: -1,
-              probe: 'page occupée (délai de la molette)',
-              buildings: '',
-            });
-            return '';
-          }
-          const t1 = Date.now();
-          const probe = await page
-            .locator('#surface-probe')
-            .innerText({ timeout: 20_000 })
-            .catch(() => 'sonde absente');
-          const probeMs = Date.now() - t1;
-          const main = await page
-            .evaluate(() => {
-              const w = window as unknown as Record<string, number>;
-              return {
-                longTasks: w['__lt'] ?? 0,
-                longTaskMs: Math.round(w['__ltMs'] ?? 0),
-                frames: w['__frames'] ?? 0,
-              };
-            })
-            .catch(() => ({ longTasks: -1, longTaskMs: -1, frames: -1 }));
-          trace.push({
-            at: Date.now(),
-            zoomMs,
-            probeMs,
-            ...main,
-            probe: probe.split(/\s+/).join(' ').slice(0, 400),
-            buildings,
-          });
-          requestedTiles = tileUrls.map((u) =>
-            u.split('/').slice(-3).join('/')
-          );
-          return buildings;
-        },
-        { timeout: slow ? 300_000 : 120_000, intervals: [2_000] }
-      )
-      .toMatch(new RegExp(`^${set}:\\d+:[1-9]\\d*$`));
+    const wanted = new RegExp('^' + set + ':\\d+:[1-9]\\d*$');
+    await descendUntilBuildings(
+      page,
+      canvas,
+      wanted,
+      budget.descent,
+      tileUrls,
+      underAim
+    );
+    const arrived = await canvas.evaluate(
+      (c) => (c as HTMLCanvasElement).dataset['buildings'] ?? ''
+    );
+    expect(arrived, 'bâtiments posés à la fin de la descente').toMatch(wanted);
 
     // L'écran dit d'où viennent les hauteurs et à qui appartiennent les données.
     const line = page.locator('.si-buildings');
     await expect(line).toBeVisible();
     await expect(line).toContainText('3D buildings');
-    await expect(line).toContainText('measured');
-    for (const piece of credit) await expect(line).toContainText(piece);
+    // La légende suit les tuiles posées (« mesurée » n'y figure qu'une fois des hauteurs mesurées à l'écran) :
+    // attente bornée par ses propres 60 s, pas par le délai d'assertion des scènes calmes.
+    await expect(line).toContainText('measured', { timeout: 60_000 });
+    for (const piece of credit)
+      await expect(line).toContainText(piece, { timeout: 60_000 });
     // Une adresse de crédit dans l'attribution (licence, page de la source) est un lien sûr, pas du
     // texte à recopier.
     if (CREDIT_LINKS[set]) {
@@ -336,11 +404,7 @@ for (const {
     expect(await line.locator('.si-swatch').count()).toBeGreaterThan(0);
 
     // Chaque tuile demandée existe dans le manifeste livré, au zoom du jeu.
-    const id = tileOfLonLat(lon, lat, 14);
-    expect(
-      tileUrls.some((u) => u.endsWith(`/14/${id.column}/${id.row}.bin`)),
-      'la tuile sous la visée'
-    ).toBe(true);
+    expect(underAim(), 'la tuile sous la visée').toBe(true);
     expect(quantizeToTile(lon, lat, id)).toHaveLength(2);
 
     const axe = await new AxeBuilder({ page })
@@ -368,7 +432,8 @@ for (const {
 test('recovers from a transient 503 on its tiles without a reload, never asking before Retry-After', async ({
   page,
 }) => {
-  test.setTimeout(240_000);
+  const budget = buildingsBudget('educ');
+  test.setTimeout(budget.test);
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(err.message));
   // Le navigateur journalise lui-même chaque 503 attendu. Les autres ressources de la scène
@@ -441,23 +506,14 @@ test('recovers from a transient 503 on its tiles without a reload, never asking 
   await page.locator('#palette-hit-0').click();
 
   const canvas = page.locator('canvas').first();
-  await expect
-    .poll(
-      async () => {
-        try {
-          await zoomIn(page);
-          return await canvas.evaluate(
-            (c) => (c as HTMLCanvasElement).dataset['buildings'] ?? ''
-          );
-        } catch (error) {
-          if (!(error instanceof Error) || error.name !== 'TimeoutError')
-            throw error;
-          return '';
-        }
-      },
-      { timeout: 150_000, intervals: [2_000] }
-    )
-    .toMatch(/^paris-bdtopo:\d+:[1-9]\d*$/);
+  const wanted = /^paris-bdtopo:\d+:[1-9]\d*$/;
+  await descendUntilBuildings(page, canvas, wanted, budget.descent, []);
+  expect(
+    await canvas.evaluate(
+      (c) => (c as HTMLCanvasElement).dataset['buildings'] ?? ''
+    ),
+    'bâtiments posés à la fin de la descente'
+  ).toMatch(wanted);
   await expect(page.locator('.si-buildings')).toBeVisible();
 
   const entries = [...asked.entries()];

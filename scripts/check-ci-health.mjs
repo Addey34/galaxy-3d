@@ -36,6 +36,11 @@
 
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import {
+  E2E_ENVELOPE_MINUTES,
+  E2E_TEST_STEP,
+  E2E_WARN_FRACTION,
+} from './lib/envelope.mjs';
 
 /**
  * Le dépôt. GitHub Actions pose toujours `GITHUB_REPOSITORY`, donc le workflow n'a rien à
@@ -51,24 +56,10 @@ const WORKFLOW = 'CI';
  * tests sains. Elle se mesure désormais sur l'étape des tests, et sur le job seulement quand
  * l'API ne rend pas les étapes (un vieux run).
  */
-export const E2E_TEST_STEP = 'Run e2e shard';
-
-/**
- * Le garde-fou `timeout-minutes` de l'étape des tests du job `e2e-full`, recopié ici EXPRÈS et croisé avec
- * `.github/workflows/ci.yml` par `src/config/ciHealth.test.ts` : un script qui lit le YAML pour
- * un seul nombre serait plus fragile que le test qui les compare.
- */
-export const E2E_ENVELOPE_MINUTES = 30;
-
-/**
- * Part de l'enveloppe au-delà de laquelle un shard est SIGNALÉ, même vert.
- *
- * 0,8 n'est pas un chiffre rond choisi pour faire joli : le 2026-09-09, le shard 1 occupait
- * 70 % de son enveloppe et c'est l'état qui a précédé la série de runs coupés ; le 2026-09-28,
- * un shard a été CUT à 30m23. Un seuil à 24 min laisse donc le temps d'ajouter une machine
- * avant qu'un run ne se fasse couper, ce qui est exactement ce qu'on veut voir venir.
- */
-export const E2E_WARN_FRACTION = 0.8;
+// Les trois valeurs vivent dans `scripts/lib/envelope.mjs`, lues AUSSI par la porte de publication (une seule
+// grandeur, deux lecteurs, aucun cycle). Raison mesurée du seuil à 24 min : 2026-09-09, le shard 1 occupait 70 % de
+// son enveloppe, état qui a précédé la série de runs coupés ; 2026-09-28, un shard a été coupé à 30m23.
+export { E2E_ENVELOPE_MINUTES, E2E_TEST_STEP, E2E_WARN_FRACTION };
 
 /** Un job de la matrice e2e, quel que soit son numéro de shard. */
 const E2E_JOB = /^Browser tests \(e2e (\d+)\/(\d+)\)$/;

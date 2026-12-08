@@ -10,6 +10,10 @@ import { describe, expect, it } from 'vitest';
  * de `main`, donc un déploiement perdu. Élargir une enveloppe ne doit jamais élargir ce qui peut être
  * publié. Ce fichier garde donc ce qui fait la sûreté de la porte, lu dans le workflow :
  * l'ordre des étapes, leur nature bloquante, et le fait que seul un `push` sur `main` déploie.
+ *
+ * GAL-RELEASE-RELIABILITY-001 (axe D) : le déploiement n'est plus dans ce job. Il vit dans le job `publish`, derrière
+ * `release-gate` (build ET seize shards). Ce job garde sa place de PORTE : tout ce qu'il contrôle est joué avant
+ * l'étape qui prépare et dépose le dossier à publier, et il ne touche jamais à Cloudflare.
  */
 const CI_YML = readFileSync(
   resolve(import.meta.dirname, '../../.github/workflows/ci.yml'),
@@ -34,12 +38,28 @@ function stepBlock(needle: string): string {
 
 const PUSH_MAIN =
   "github.event_name == 'push' && github.ref == 'refs/heads/main'";
-const DEPLOY_STEPS = [
+const PUBLISH_START = CI_YML.indexOf('\n  publish:');
+const PUBLISH = CI_YML.slice(PUBLISH_START);
+/** Les étapes de `verify` qui préparent le dossier à publier (lecture et écriture locale, aucun déploiement). */
+const PREPARE_STEPS = [
   '- name: Check heavy files are on their origin',
   '- name: Prepare the Cloudflare Pages output',
+  '- name: Record the build provenance',
+  '- name: Upload the qualified Pages build',
+];
+/** Les étapes de `publish` qui touchent la production : push sur `main` seulement. */
+const DEPLOY_STEPS = [
   '- name: Deploy to Cloudflare Pages',
   '- name: Verify production serves this build',
 ];
+
+function publishBlock(needle: string): string {
+  const from = PUBLISH.indexOf(needle);
+  expect(from, `étape introuvable : ${needle}`).toBeGreaterThan(0);
+  const rest = PUBLISH.slice(from + needle.length);
+  const next = rest.search(/\n {6}- (name|run|uses):/);
+  return next < 0 ? rest : rest.slice(0, next);
+}
 
 describe('le job Verify and build, porte du déploiement', () => {
   it('le job est bien repéré dans le workflow', () => {
@@ -64,8 +84,7 @@ describe('le job Verify and build, porte du déploiement', () => {
     expect(pages).toBeLessThan(job);
   });
 
-  it('les pages générées, le budget et l’empreinte sont joués AVANT toute étape de déploiement', () => {
-    const deploy = at('- name: Deploy to Cloudflare Pages');
+  it('les pages générées, le budget et l’empreinte sont joués AVANT toute préparation du dossier à publier', () => {
     const order = [
       '- run: pnpm verify',
       '- run: pnpm build',
@@ -75,9 +94,11 @@ describe('le job Verify and build, porte du déploiement', () => {
     ].map(at);
     for (const position of order) expect(position).toBeGreaterThan(0);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(deploy).toBeGreaterThan(Math.max(...order));
-    // Le déploiement est dans CE job : aucun `needs` ne peut le séparer de ces contrôles.
-    expect(VERIFY).not.toMatch(/\n {4}needs:/);
+    for (const step of PREPARE_STEPS)
+      expect(at(step), step).toBeGreaterThan(Math.max(...order));
+    // Rien ne se publie depuis CE job : le déploiement dépend de lui ET de la porte de publication.
+    expect(VERIFY).not.toContain('Deploy to Cloudflare Pages');
+    expect(PUBLISH).toMatch(/needs: \[verify, release-gate\]/);
   });
 
   it('aucune de ces étapes ne peut échouer sans arrêter le job', () => {
@@ -88,25 +109,27 @@ describe('le job Verify and build, porte du déploiement', () => {
   });
 
   it('seul un push sur main déploie : jamais un workflow_dispatch ni une pull request', () => {
-    for (const step of DEPLOY_STEPS) {
+    // La préparation peut se répéter sur un `workflow_dispatch` (répétition sans déploiement) : elle ne touche
+    // ni à Cloudflare ni au jeton.
+    for (const step of PREPARE_STEPS) {
       const block = stepBlock(step);
+      expect(block, step).not.toMatch(/wrangler|CLOUDFLARE_API_TOKEN/);
+      expect(block, step).toMatch(/if: .*push/);
+    }
+    for (const step of DEPLOY_STEPS) {
+      const block = publishBlock(step);
       expect(block, step).toContain(`if: ${PUSH_MAIN}`);
       expect(block, step).not.toContain('workflow_dispatch');
     }
-    // Aucune autre étape du job ne touche à Cloudflare ni au jeton.
-    const code = VERIFY.replace(/^\s*#.*$/gm, '');
-    const others = code
-      .split(/\n {6}- (?=name|run|uses)/)
-      .filter(
-        (block) =>
-          /wrangler|CLOUDFLARE_API_TOKEN/.test(block) &&
-          !DEPLOY_STEPS.some((s) => block.startsWith(s.replace('- ', '')))
-      );
-    expect(others).toEqual([]);
-    // Le jeton n'existe qu'à l'étape de déploiement.
-    expect(stepBlock('- name: Deploy to Cloudflare Pages')).toContain(
+    // Aucune étape de `verify` ne touche à Cloudflare ni au jeton.
+    expect(VERIFY.replace(/^\s*#.*$/gm, '')).not.toMatch(
+      /wrangler|CLOUDFLARE_API_TOKEN/
+    );
+    // Le jeton n'existe qu'à l'étape de déploiement du job `publish`.
+    expect(publishBlock('- name: Deploy to Cloudflare Pages')).toContain(
       'secrets.CLOUDFLARE_API_TOKEN'
     );
+    expect(CI_YML.split('secrets.CLOUDFLARE_API_TOKEN')).toHaveLength(2);
     expect(CI_YML).toMatch(/\npermissions:\n {2}contents: read\n/);
   });
 });

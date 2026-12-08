@@ -76,7 +76,11 @@ async function call(label, url, init, read) {
 
 /** Le nom haché de l'entrée applicative dans le build local. */
 async function localEntryName() {
-  const dir = resolve(process.cwd(), 'dist/assets');
+  // `DEPLOYED_BUNDLE_DIR` : le job `publish` n'a que le dossier qualifié téléchargé (`dist-pages/assets`), pas `dist/`.
+  const dir = resolve(
+    process.cwd(),
+    process.env['DEPLOYED_BUNDLE_DIR'] ?? 'dist/assets'
+  );
   const files = await readdir(dir);
   const entry = files.find(
     (f) => f.startsWith('SolarSystemApp-') && f.endsWith('.js')
