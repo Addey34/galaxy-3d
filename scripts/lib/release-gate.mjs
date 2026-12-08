@@ -47,13 +47,18 @@ export function normalizeSpecPath(file) {
   return f;
 }
 
-function walkSpecs(suites, inherited, visit) {
-  for (const suite of suites ?? []) {
-    const file = suite.file ?? inherited;
-    for (const spec of suite.specs ?? [])
-      visit(spec, spec.file ?? file ?? inherited);
-    walkSpecs(suite.suites, file, visit);
-  }
+/**
+ * Un test est attribué au FICHIER DE TÊTE de sa suite (le fichier que Playwright a chargé), jamais à `spec.file` :
+ * des tests déclarés par une fonction d'aide partagée (`tourPlayerSupport.ts` pour `tourRegistryEven/Odd`) portent le
+ * fichier de l'aide, et la campagne 47979854561 a montré qu'on prenait alors la couverture d'un fichier du plan pour
+ * absente.
+ */
+function walkSpecs(suites, visit) {
+  const inside = (suite, top) => {
+    for (const spec of suite.specs ?? []) visit(spec, top);
+    for (const child of suite.suites ?? []) inside(child, top);
+  };
+  for (const suite of suites ?? []) inside(suite, suite.file);
 }
 
 const isCount = (n) => Number.isInteger(n) && n >= 0;
@@ -74,7 +79,7 @@ export function summarizeShard(
     throw new Error('rapport Playwright illisible : pas de `suites`');
   const perFile = {};
   const totals = { expected: 0, unexpected: 0, flaky: 0, skipped: 0, unrun: 0 };
-  walkSpecs(report.suites, undefined, (spec, file) => {
+  walkSpecs(report.suites, (spec, file) => {
     if (!file) throw new Error(`test sans fichier : « ${spec.title} »`);
     const key = normalizeSpecPath(file);
     const row = (perFile[key] ??= {

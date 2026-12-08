@@ -314,6 +314,39 @@ describe('release gate: the decision', () => {
     expect(normalizeSpecPath('sub\\b.spec.ts')).toBe('e2e/sub/b.spec.ts');
   });
 
+  it('attributes tests declared by a shared helper to the spec file that loaded them', () => {
+    const t = test('expected');
+    const s = summarizeShard(
+      {
+        errors: [],
+        stats: {
+          duration: 1000,
+          expected: 2,
+          unexpected: 0,
+          flaky: 0,
+          skipped: 0,
+        },
+        suites: [
+          {
+            file: 'tourRegistryEven.spec.ts',
+            specs: [],
+            suites: [
+              {
+                file: 'tourPlayerSupport.ts',
+                specs: [
+                  { title: 'a', file: 'tourPlayerSupport.ts', tests: [t, t] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      ctxRun
+    );
+    expect(s.covered).toEqual(['e2e/tourRegistryEven.spec.ts']);
+    expect(Object.keys(s.perFile)).toEqual(['e2e/tourRegistryEven.spec.ts']);
+  });
+
   it('counts a test that has no result and was not declared skipped as NOT RUN', () => {
     const interrupted = test('skipped', {
       expectedStatus: 'passed',
