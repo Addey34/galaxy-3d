@@ -78,7 +78,7 @@ export function setupLab(deps: LabDeps): LabPanel {
 
   const trigger = document.getElementById('lab-trigger');
 
-  const panel = el('aside', 'surface surface--lab');
+  const panel = el('div', 'surface surface--lab');
   panel.id = 'science-lab';
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
