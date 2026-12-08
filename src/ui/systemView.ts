@@ -62,7 +62,7 @@ export interface SystemViewHost {
 
 export interface SystemView {
   /** Ouvre l'exploration d'un hôte du ciel ; `fromAddress` : l'adresse la demande (lien, Suivant). */
-  open(host: string, fromAddress?: boolean): void;
+  open(host: string, fromAddress?: boolean, planet?: string): void;
   readonly isOpen: boolean;
 }
 
@@ -168,7 +168,8 @@ export async function setupSystemView(
   function open(
     wanted: string,
     fromAddress = false,
-    historyEntry = false
+    historyEntry = false,
+    planetName: string | null = null
   ): void {
     if (opened || opening) return;
     const refuse = (announce: string | null): void => {
@@ -235,7 +236,10 @@ export async function setupSystemView(
       let closingViaHistory = false;
       // La planète et son instant de transit tels que l'exploration les dit (GAL-EXOPLANET-PERMALINK-001) :
       // tenus ici même avant l'ouverture, pour que l'adresse écrite à l'arrivée soit celle de l'exploration.
-      let planetNow: string | null = requested?.planet ?? null;
+      // Une planète choisie sur la fiche du ciel (GAL-PRODUCT-COHERENCE-001) ouvre l'exploration SUR elle ; l'adresse prime.
+      const startPlanet =
+        requested?.planet ?? (planetName ? starSlug(planetName) : null);
+      let planetNow: string | null = startPlanet;
       let transitNow: number | null = requested?.transit ?? null;
       const session: Session = {
         host: system[0],
@@ -273,7 +277,7 @@ export async function setupSystemView(
           returnTo: 'sky',
           exoplanets,
           fetchImpl,
-          initialPlanet: requested?.planet ?? null,
+          initialPlanet: startPlanet,
           initialTransit: transitNow,
           onPlanet: (planet) => {
             planetNow = planet;
@@ -348,7 +352,8 @@ export async function setupSystemView(
   }
 
   return {
-    open,
+    open: (name, fromAddress, planet) =>
+      open(name, fromAddress, false, planet ?? null),
     get isOpen() {
       return opened !== null;
     },

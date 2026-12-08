@@ -122,6 +122,8 @@ export interface VisitController {
   frameOn(index: number, distancePc: number): void;
   /** La date de lecture de l'archive d'exoplanètes et ses systèmes, lus à la demande (`null` : illisible). */
   exoplanets(): Promise<ExoplanetFile | null>;
+  /** Ouvre l'exploration du système choisi, comme le bouton de sa fiche (sans effet si aucun système n'est choisi). */
+  explore(): void;
   /** Écrit (ou retire, avec `null`) la visite et son étape dans l'adresse. */
   setAddress(visit: { id: string; step: number } | null): void;
   /** Appelée une fois, quand la vue se ferme : la visite se défait avec elle. */
@@ -1062,6 +1064,7 @@ export async function setupStellarView(
         syncAddress();
       },
       onClose: (callback) => closers.push(callback),
+      explore: () => beginExplore(false),
     };
     let visitModule: Promise<typeof import('./stellarVisit')> | null = null;
     const beginVisit = (id: string | null, step = 0): void => {

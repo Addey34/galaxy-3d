@@ -21,10 +21,16 @@ export type SearchKind =
   | 'perihelion'
   | 'perijove'
   | 'contact'
-  | 'discovery';
+  | 'discovery'
+  | 'tour'
+  | 'lab'
+  | 'view';
 
 /** L'ordre d'affichage des types, sous les corps. */
 const SEARCH_KINDS: readonly SearchKind[] = [
+  'tour',
+  'lab',
+  'view',
   'dataset',
   'place',
   'mission',
@@ -57,6 +63,9 @@ export interface SearchIndexFile {
 }
 
 export type SearchHit =
+  | { kind: 'tour'; label: string; id: string }
+  | { kind: 'lab'; label: string; experiment: string }
+  | { kind: 'view'; label: string; id: 'neighbourhood' }
   | { kind: 'dataset'; label: string; id: string; body: string }
   | { kind: 'place'; label: string; body: string }
   | {
@@ -131,6 +140,16 @@ export interface SearchDataset {
 }
 
 /**
+ * Une EXPÉRIENCE de l'application qu'une recherche ouvre : une visite scénarisée, une expérience du laboratoire,
+ * une vue. Comme les couches, elles ne sont pas dans le fichier livré : l'application les donne, dans la langue
+ * courante, avec les mots (corps rejoints) qui permettent de les trouver sans en connaître le titre.
+ */
+export type SearchGuide =
+  | { kind: 'tour'; id: string; label: string; context: string }
+  | { kind: 'lab'; experiment: string; label: string; context: string }
+  | { kind: 'view'; id: 'neighbourhood'; label: string; context: string };
+
+/**
  * Prépare l'index une fois : les noms des corps et des sondes viennent de l'appelant, dans la
  * langue courante, pour que « Lune » et « Moon » trouvent les formations lunaires. Les couches
  * de données ne sont pas dans le fichier : elles sont dans l'application, qui les donne.
@@ -138,7 +157,8 @@ export interface SearchDataset {
 export function prepareSearchIndex(
   file: SearchIndexFile,
   nameOf: (id: string) => string,
-  datasets: readonly SearchDataset[] = []
+  datasets: readonly SearchDataset[] = [],
+  guides: readonly SearchGuide[] = []
 ): PreparedIndex {
   const prepared: PreparedIndex = {
     dataset: [],
@@ -151,6 +171,9 @@ export function prepareSearchIndex(
     perijove: [],
     contact: [],
     discovery: [],
+    tour: [],
+    lab: [],
+    view: [],
   };
   const add = (hit: SearchHit, context: string): void => {
     const label = fold(hit.label);
@@ -160,6 +183,10 @@ export function prepareSearchIndex(
       haystack: context ? `${label} ${fold(context)}` : label,
     });
   };
+  for (const guide of guides) {
+    const { context, ...rest } = guide;
+    add(rest, context);
+  }
   for (const { id, label, body } of datasets)
     add({ kind: 'dataset', label, id, body }, nameOf(body));
   for (const [body, names] of Object.entries(file.places)) {

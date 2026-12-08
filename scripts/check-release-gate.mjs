@@ -24,8 +24,8 @@ import {
   requiredJobs,
 } from './lib/release-gate.mjs';
 import {
-  PROPOSED_BLOCK_MINUTES,
-  PROPOSED_POLICY_STATUS,
+  ENVELOPE_BLOCK_MINUTES,
+  ENVELOPE_BLOCK_STATUS,
 } from './lib/release-policy.mjs';
 
 function arg(name) {
@@ -80,7 +80,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
 
   const lines = [
     `## Décision de publication : ${verdict.publish ? 'AUTORISÉE' : 'REFUSÉE'}`,
-    `Commit ${sha}, ${total} shards. Alerte à ${ENVELOPE_MINUTES * WARN_FRACTION} min et garde-fou à ${ENVELOPE_MINUTES} min : acquis. Blocage à ${PROPOSED_BLOCK_MINUTES} min : ${PROPOSED_POLICY_STATUS}.`,
+    `Commit ${sha}, ${total} shards. Alerte à ${ENVELOPE_MINUTES * WARN_FRACTION} min et garde-fou à ${ENVELOPE_MINUTES} min : acquis. Blocage à ${ENVELOPE_BLOCK_MINUTES} min : ${ENVELOPE_BLOCK_STATUS}.`,
     ...verdict.blockers.map((b) => `- BLOQUANT : ${b}`),
     ...verdict.warnings.map((w) => `- Alerte : ${w}`),
   ];

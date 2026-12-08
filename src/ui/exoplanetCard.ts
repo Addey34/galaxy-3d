@@ -51,7 +51,7 @@ interface Options {
    * « Explorer ce système » (GAL-UNIVERSE-007) : l'exploration de l'hôte affiché, par l'enveloppe du ciel
    * (`ui/systemView`). Absent : pas de bouton (le renderer n'est pas disponible).
    */
-  onExplore?: (system: ExoplanetSystem) => void;
+  onExplore?: (system: ExoplanetSystem, planet?: string) => void;
   /** La caméra, pour centrer l'écran sur le système ouvert (`SkyCenteringView`, chargé à la première ouverture). */
   centering?: SkyCenteringHost;
 }
@@ -70,7 +70,7 @@ function fact(label: string, value: string): HTMLElement[] {
   return [dt, dd];
 }
 
-function planetItem(row: ExoplanetRow): HTMLElement {
+function planetItem(row: ExoplanetRow, onView?: () => void): HTMLElement {
   const [name, period, radius, axis, year, method] = row;
   const unknown = t('exo.card.unknown');
   const item = document.createElement('li');
@@ -102,6 +102,16 @@ function planetItem(row: ExoplanetRow): HTMLElement {
     )
   );
   item.append(title, list);
+  // La planète EXACTE dans son système (GAL-PRODUCT-COHERENCE-001) : l'exploration s'ouvre sur elle, et son
+  // panneau de transit et de phase s'y trouve quand les données le permettent.
+  if (onView) {
+    const view = document.createElement('button');
+    view.type = 'button';
+    view.className = 'settings-button exo-view-planet';
+    view.textContent = t('exo.card.viewPlanet', { name });
+    view.addEventListener('click', onView);
+    item.append(view);
+  }
   return item;
 }
 
@@ -131,7 +141,7 @@ export async function setupExoplanetCard(
   let opener: HTMLElement | null = null;
 
   // ---- la fiche
-  const card = document.createElement('aside');
+  const card = document.createElement('div');
   card.id = 'exoplanet-card';
   card.className = 'surface surface--info surface--exoplanet';
   card.setAttribute('role', 'dialog');
@@ -210,7 +220,17 @@ export async function setupExoplanetCard(
         : 'exo.card.planets.other',
       { count: current[7].length }
     )} · ${distanceText(current)}`;
-    planets.replaceChildren(...current[7].map(planetItem));
+    const system = current;
+    planets.replaceChildren(
+      ...system[7].map((row) =>
+        planetItem(
+          row,
+          options.onExplore
+            ? () => options.onExplore?.(system, row[0])
+            : undefined
+        )
+      )
+    );
     source.textContent = t('exo.card.source', {
       date: starfield.exoplanetHosts?.retrieved ?? '',
     });

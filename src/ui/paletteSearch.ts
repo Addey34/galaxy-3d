@@ -21,10 +21,13 @@ import {
   searchPrepared,
   type PreparedIndex,
   type SearchDataset,
+  type SearchGuide,
   type SearchHit,
   type SearchKind,
 } from '@/core/search';
+import tourCatalogue from 'virtual:tour-catalogue';
 import { lookAtFormation } from './lookAtFormation';
+import { EXPERIMENTS } from './labExperiments';
 import { getLocale, t } from '@/i18n';
 import { LOCALE_PATH } from '@/i18n/locales';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -42,6 +45,41 @@ export interface SearchContext {
   datasets(): SearchDataset[];
   /** Active une couche comme un clic sur sa case, et montre son panneau. */
   showDataset(id: string): void;
+  /** Lance une visite scénarisée, par le lecteur de visites (chargé à la demande). */
+  startTour(id: string): void;
+  /** Ouvre le laboratoire sur une expérience, comme son bouton. */
+  openLab(experiment: string): void;
+  /** Ouvre la vue du voisinage solaire, comme son bouton. */
+  openNeighbourhood(): void;
+}
+
+/**
+ * Les expériences de l'application qu'une frappe peut ouvrir, DÉRIVÉES des registres : le catalogue des visites
+ * (titre dans la langue courante, corps rejoints comme mots de recherche) et celui des expériences du laboratoire.
+ * Aucune liste à part : ajouter une visite ou une expérience la rend trouvable.
+ */
+export function buildGuides(): SearchGuide[] {
+  const locale = getLocale();
+  const guides: SearchGuide[] = tourCatalogue.map((entry) => ({
+    kind: 'tour',
+    id: entry.id,
+    label: entry.title[locale],
+    context: entry.bodies.map((body) => bodyDisplayName(body)).join(' '),
+  }));
+  for (const experiment of EXPERIMENTS)
+    guides.push({
+      kind: 'lab',
+      experiment: experiment.id,
+      label: t(experiment.titleKey),
+      context: `${t('lab.open')} ${t(experiment.blurbKey)}`,
+    });
+  guides.push({
+    kind: 'view',
+    id: 'neighbourhood',
+    label: t('search.view.neighbourhood'),
+    context: t('search.view.neighbourhood.words'),
+  });
+  return guides;
 }
 
 export { SEARCH_INDEX_URL } from './searchIndexLoader';
@@ -67,7 +105,8 @@ export async function searchTyped(
       index: prepareSearchIndex(
         data,
         (id) => bodyDisplayName(id),
-        context.datasets()
+        context.datasets(),
+        buildGuides()
       ),
     };
   return searchPrepared(prepared.index, query);
@@ -93,6 +132,12 @@ export function hitDetail(hit: SearchHit): string {
           : t('search.missionPage');
     case 'instrument':
       return bodyDisplayName(hit.probe);
+    case 'tour':
+      return t('search.detail.tour');
+    case 'lab':
+      return t('search.detail.lab');
+    case 'view':
+      return t('search.detail.view');
     case 'flyby':
     case 'orbitInsertion':
     case 'perihelion':
@@ -148,10 +193,7 @@ export function renderHits(
       kindEl.textContent = detail;
       button.append(kindEl);
     }
-    button.setAttribute(
-      'aria-label',
-      detail ? `${hit.label}, ${detail}` : hit.label
-    );
+    // Le nom accessible est le texte visible (libellé puis détail) : pas d'`aria-label` qui le contredirait.
     const probe = hitProbe(hit);
     const off = probe !== null && unavailable.has(probe);
     button.classList.toggle('is-unavailable', off);
@@ -177,6 +219,15 @@ export function runHit(
 ): void {
   const { api } = context;
   switch (hit.kind) {
+    case 'tour':
+      context.startTour(hit.id);
+      return;
+    case 'lab':
+      context.openLab(hit.experiment);
+      return;
+    case 'view':
+      context.openNeighbourhood();
+      return;
     case 'dataset':
       context.selectBody(hit.body);
       context.showDataset(hit.id);

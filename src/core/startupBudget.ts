@@ -433,6 +433,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le laboratoire scientifique (2026-12-02, GAL-SCIENCE-LAB-001) : la coque (panneau, onglets, choix des mondes), le registre des expériences, les composants partagés et la feuille de style, importés par `ui/labLauncher` au premier clic sur `#lab-trigger` ou sur le bouton d'une fiche. Ni le démarrage ni une fiche ouverte ne le chargent.",
   },
   {
+    chunk: 'labExperiments',
+    reason:
+      "le registre des expériences du laboratoire (GAL-PRODUCT-COHERENCE-001) : il sert aussi la recherche (`ui/paletteSearch`, morceau chargé à la première frappe utile), donc le bundler l'a séparé du panneau. Jamais au démarrage.",
+  },
+  {
+    chunk: 'labShared',
+    reason:
+      'les composants partagés des expériences du laboratoire (GAL-PRODUCT-COHERENCE-001), séparés du panneau pour la même raison que le registre. Jamais au démarrage.',
+  },
+  {
     chunk: 'labGravityView',
     reason:
       "l'expérience « Gravité » du laboratoire (GAL-SCIENCE-LAB-001) : la vue (commandes, scène de chute, cartes), importée par le registre `ui/labExperiments` quand l'onglet est montré. Jamais au démarrage.",

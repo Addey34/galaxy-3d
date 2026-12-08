@@ -72,7 +72,7 @@ test('a flyby: the scene jumps to closest approach, in Explo, on the probe', asy
   // Au clavier, comme un visiteur : les flèches traversent corps et résultats typés.
   const items = page.locator('#palette-results .palette-item:visible');
   const index = await items.evaluateAll((els) =>
-    els.findIndex((el) => el.classList.contains('palette-hit'))
+    els.findIndex((el) => (el as HTMLElement).dataset['kind'] === 'flyby')
   );
   await page.keyboard.press('ArrowDown', { delay: 0 });
   for (let i = 0; i < index; i++) await page.keyboard.press('ArrowDown');
@@ -161,4 +161,45 @@ test('a discovery: found by its discoverer, it shows the body', async ({
   await expect(hit).toContainText('1787');
   await hit.click();
   await expect(page).toHaveURL(/\/titania\//, { timeout: 30_000 });
+});
+
+/**
+ * GAL-PRODUCT-COHERENCE-001 : la recherche trouve aussi les EXPÉRIENCES de l'application (visites, laboratoire,
+ * voisinage solaire), par les commandes qui existent déjà. Avant : une visite n'était atteignable que par l'aide.
+ */
+test('a tour found by a body it reaches starts from the search', async ({
+  page,
+}) => {
+  await openPalette(page);
+  await page.locator('#palette-input').pressSequentially('Titan');
+  const hit = page.locator('.palette-hit[data-kind="tour"]').first();
+  await expect(hit).toContainText('Titan');
+  await hit.click();
+  await expect(page.locator('.stour-card')).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('#body-palette')).toBeHidden();
+});
+
+test('a lab experiment found by name opens the lab on it', async ({ page }) => {
+  await openPalette(page);
+  await page.locator('#palette-input').pressSequentially('gravity');
+  const hit = page.locator('.palette-hit[data-kind="lab"]').first();
+  await expect(hit).toContainText('Gravity');
+  await hit.click();
+  await expect(page.locator('#lab-experiment > *').first()).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.locator('#lab-trigger')).toHaveAttribute(
+    'aria-expanded',
+    'true'
+  );
+});
+
+test('the solar neighbourhood is reachable from the search', async ({
+  page,
+}) => {
+  await openPalette(page);
+  await page.locator('#palette-input').pressSequentially('neighbourhood');
+  const hit = page.locator('.palette-hit[data-kind="view"]').first();
+  await hit.click();
+  await expect(page.locator('#stellar-view')).toBeVisible({ timeout: 30_000 });
 });

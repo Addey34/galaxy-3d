@@ -38,6 +38,8 @@ export interface ExperimentDef {
   readonly blurbKey: MessageKey;
   /** `null` : l'expérience a ses propres corps (le trio de Jupiter) et n'a pas de sélecteur. */
   readonly picker: PickerSpec | null;
+  /** Les mondes d'une expérience sans sélecteur (les siens), pour relier le laboratoire aux visites. */
+  readonly fixedWorlds?: readonly string[];
   readonly load: () => Promise<LabExperimentModule>;
 }
 
@@ -71,6 +73,7 @@ export const EXPERIMENTS: readonly ExperimentDef[] = [
     titleKey: 'lab.exp.orbit',
     blurbKey: 'lab.exp.orbit.blurb',
     picker: null,
+    fixedWorlds: ['jupiter', 'io', 'europa', 'ganymede'],
     load: () => import('./labOrbitView'),
   },
 ];

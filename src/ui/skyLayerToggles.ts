@@ -137,7 +137,11 @@ export function setupSkyLayerToggles(
   // L'exploration d'un système choisi dans le CIEL (GAL-UNIVERSE-007) : l'enveloppe se charge au premier
   // « Explorer ce système » ou pour une adresse `view=system`, jamais au démarrage.
   let systemView: Promise<import('./systemView').SystemView> | null = null;
-  const openSystem = (host: string, fromAddress = false): void => {
+  const openSystem = (
+    host: string,
+    fromAddress = false,
+    planet?: string
+  ): void => {
     const stellarHost = environment.stellar;
     if (!stellarHost) return;
     void (systemView ??= import('./systemView').then((m) =>
@@ -163,7 +167,7 @@ export function setupSkyLayerToggles(
         },
       })
     ))
-      .then((view) => view.open(host, fromAddress))
+      .then((view) => view.open(host, fromAddress, planet))
       .catch(() => {
         systemView = null;
       });
@@ -194,7 +198,7 @@ export function setupSkyLayerToggles(
             starfield,
             ...environment,
             onExplore: environment.stellar
-              ? (system) => openSystem(system[0])
+              ? (system, planet) => openSystem(system[0], false, planet)
               : undefined,
           })
         );

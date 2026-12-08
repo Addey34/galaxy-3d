@@ -89,6 +89,7 @@
     "e2e/playbackCeiling.spec.ts": 53,
     "e2e/precip-visual.spec.ts": 34,
     "e2e/privacy-page.spec.ts": 3,
+    "e2e/productCoherence.spec.ts": 180,
     "e2e/readingLight.spec.ts": 29,
     "e2e/regionalExplorationMars.spec.ts": 221,
     "e2e/regionalExplorationMoon.spec.ts": 249,
@@ -100,7 +101,7 @@
     "e2e/satelliteSelection.spec.ts": 192,
     "e2e/satelliteTracking.spec.ts": 128,
     "e2e/scienceLab.spec.ts": 294,
-    "e2e/search.spec.ts": 197,
+    "e2e/search.spec.ts": 260,
     "e2e/seaTemperature.spec.ts": 21,
     "e2e/settingsMobileLayout.spec.ts": 57,
     "e2e/settingsTabs.spec.ts": 92,
@@ -147,5 +148,9 @@
     "e2e/weatherInspector.spec.ts": 538,
     "e2e/webxr.spec.ts": 33,
     "e2e/wind.spec.ts": 81
-  }
+  },
+  "estimated": [
+    "e2e/productCoherence.spec.ts",
+    "e2e/search.spec.ts"
+  ]
 }
