@@ -149,6 +149,16 @@ function withProvenance(text: string, provenance: Provenance): string {
   return text;
 }
 
+/**
+ * La zone habitable et l'éclairement viennent de la température et du rayon de l'étoile : quand l'un des deux est une valeur
+ * que l'archive a CALCULÉE (et non tirée d'une publication), le résultat le dit à côté de lui (GAL-UNIVERSE-EXPANSION-001).
+ */
+function withZoneInputs(text: string, zone: HabitableZone): string {
+  return zone.inputsCalculatedByArchive
+    ? `${text} (${t('sx.tag.zoneInput')})`
+    : text;
+}
+
 function provenanceOf(calc: 0 | 1 | null): Provenance {
   return calc === 1 ? 'archiveCalculated' : 'published';
 }
@@ -543,12 +553,15 @@ export async function openSystemExplorer(
         ...fact(
           t('sx.hz.zone'),
           zone
-            ? t('sx.hz.zoneValue', {
-                a: number(zone.conservative.innerAu, 3),
-                b: number(zone.conservative.outerAu, 3),
-                c: number(zone.optimistic.innerAu, 3),
-                d: number(zone.optimistic.outerAu, 3),
-              })
+            ? withZoneInputs(
+                t('sx.hz.zoneValue', {
+                  a: number(zone.conservative.innerAu, 3),
+                  b: number(zone.conservative.outerAu, 3),
+                  c: number(zone.optimistic.innerAu, 3),
+                  d: number(zone.optimistic.outerAu, 3),
+                }),
+                zone
+              )
             : t(
                 model.components[index]?.circumbinary
                   ? 'sx.hz.circumbinary'
@@ -746,12 +759,15 @@ export async function openSystemExplorer(
       facts.append(
         ...fact(
           t('sx.hz.insolation'),
-          ins.mean === null
-            ? t('sx.hz.insolationAxis', { v: number(ins.atAxis, 3) })
-            : t('sx.hz.insolationValue', {
-                v: number(ins.atAxis, 3),
-                m: number(ins.mean, 3),
-              })
+          withZoneInputs(
+            ins.mean === null
+              ? t('sx.hz.insolationAxis', { v: number(ins.atAxis, 3) })
+              : t('sx.hz.insolationValue', {
+                  v: number(ins.atAxis, 3),
+                  m: number(ins.mean, 3),
+                }),
+            zone
+          )
         ),
         ...fact(
           t('sx.hz.place'),

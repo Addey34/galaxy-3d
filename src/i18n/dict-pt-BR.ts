@@ -402,6 +402,7 @@ export const ptBR: Record<MessageKey, string> = {
   'settings.neighbours': 'Estrelas próximas',
   'settings.stellar': 'Vizinhança solar em 3D',
   'settings.stellarVisit': 'Visita guiada da vizinhança',
+  'settings.deepSpace': 'Espaço profundo: distâncias de aglomerados e galáxias',
   'settings.meteors': 'Chuvas de meteoros',
   'settings.meteors.active':
     '{count} chuva(s) de meteoros ativa(s) nesta data, radiantes do IAU Meteor Data Center.',

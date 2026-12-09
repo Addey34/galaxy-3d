@@ -468,3 +468,58 @@ describe('tt : l’instant du panneau de transit (GAL-EXOPLANET-PERMALINK-001)',
     );
   });
 });
+
+import {
+  parseDeepSpaceAddress,
+  serializeDeepSpaceAddress,
+  solarIdentity as solarIdentityDeep,
+} from './stellarPermalink';
+
+describe("l'adresse de l'espace profond", () => {
+  it('ne lit rien sans view=deepspace', () => {
+    expect(parseDeepSpaceAddress('?obj=ngc-5139&level=galaxy')).toBeNull();
+    expect(
+      parseDeepSpaceAddress('?view=neighbourhood&obj=ngc-5139')
+    ).toBeNull();
+  });
+  it('lit objet, niveau, visite et étape ; un identifiant mal formé vaut null', () => {
+    expect(
+      parseDeepSpaceAddress('?view=deepspace&obj=ngc-5139&level=galaxy')
+    ).toEqual({ obj: 'ngc-5139', level: 'galaxy' });
+    expect(
+      parseDeepSpaceAddress('?view=deepspace&obj=M%2013&level=far')
+    ).toEqual({ obj: null, level: null });
+    expect(
+      parseDeepSpaceAddress('?view=deepspace&visit=direction-to-length&step=3')
+    ).toEqual({ visit: 'direction-to-length', step: 3 });
+    expect(parseDeepSpaceAddress('?view=deepspace&visit=x&step=abc')).toEqual({
+      visit: 'x',
+    });
+  });
+  it('écrit puis relit sans perte, et garde les clés qui ne sont pas les siennes', () => {
+    const written = serializeDeepSpaceAddress('?date=2026-01-01&body=earth', {
+      obj: 'ngc-224',
+      level: 'group',
+      visit: 'direction-to-length',
+      step: 4,
+    });
+    expect(written).toContain('date=2026-01-01');
+    expect(parseDeepSpaceAddress(written)).toEqual({
+      obj: 'ngc-224',
+      level: 'group',
+      visit: 'direction-to-length',
+      step: 4,
+    });
+    expect(serializeDeepSpaceAddress(written, null)).toBe(
+      '?date=2026-01-01&body=earth'
+    );
+  });
+  it("l'identité solaire ignore la vue, l'objet et le niveau", () => {
+    expect(
+      solarIdentityDeep(
+        '/',
+        '?body=earth&view=deepspace&obj=ngc-5139&level=galaxy&date=2026-01-01'
+      )
+    ).toBe('/?body=earth');
+  });
+});

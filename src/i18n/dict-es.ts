@@ -406,6 +406,7 @@ export const es: Record<MessageKey, string> = {
   'settings.neighbours': 'Estrellas cercanas',
   'settings.stellar': 'Vecindad solar en 3D',
   'settings.stellarVisit': 'Visita guiada de la vecindad',
+  'settings.deepSpace': 'Espacio profundo: distancias a cúmulos y galaxias',
   'settings.meteors': 'Lluvias de meteoros',
   'settings.meteors.active':
     '{count} lluvia(s) de meteoros activa(s) en esta fecha, radiantes del IAU Meteor Data Center.',

@@ -77,6 +77,8 @@ export function setupOpticalZoom(camera: CameraSystem): OpticalZoomControl {
     refresh();
   });
   onLocaleChange(refresh);
+  // Un cadrage fait ailleurs (la fiche d'un objet du ciel profond) pose le champ sans passer par le curseur : il le relit.
+  window.addEventListener('galaxy:optical-fov', refresh);
   camera.setOpticalFov(camera.opticalFov);
   refresh();
 
@@ -89,6 +91,9 @@ export function setupOpticalZoom(camera: CameraSystem): OpticalZoomControl {
       camera.setOpticalFov(camera.opticalFov);
       refresh();
     },
-    dispose: () => group.remove(),
+    dispose: () => {
+      window.removeEventListener('galaxy:optical-fov', refresh);
+      group.remove();
+    },
   };
 }

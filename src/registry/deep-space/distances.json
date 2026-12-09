@@ -1,0 +1,156 @@
+{
+  "readOn": "2026-12-09",
+  "note": "Chaque valeur est lue dans l'article cité (PDF d'arXiv, relu le jour indiqué), jamais recopiée d'un autre catalogue. Aucun catalogue n'est redistribué : une valeur, son incertitude, sa méthode, sa référence. Les droits de lecture du résultat d'une publication sont ceux d'une citation ; aucune table complète n'est reproduite.",
+  "references": {
+    "kounkel2017": {
+      "authors": "Kounkel et al.",
+      "year": 2017,
+      "doi": "10.3847/1538-4357/834/2/142",
+      "arxiv": "1609.04041",
+      "where": "résumé et § 4.1 : 388 ± 5 pc vers l'amas de la nébuleuse d'Orion"
+    },
+    "lodieu2019": {
+      "authors": "Lodieu et al.",
+      "year": 2019,
+      "doi": "10.1051/0004-6361/201935533",
+      "arxiv": "1906.03924",
+      "where": "§ 4.3 et tableau 1 : 187,35 ± 3,89 pc pour Praesepe (Gaia DR2)"
+    },
+    "baumgardt2021": {
+      "authors": "Baumgardt & Vasiliev",
+      "year": 2021,
+      "doi": "10.1093/mnras/stab1474",
+      "arxiv": "2105.09526",
+      "where": "tableau 2, colonne « Mean distance »"
+    },
+    "graczyk2020": {
+      "authors": "Graczyk et al.",
+      "year": 2020,
+      "doi": "10.3847/1538-4357/abbb2b",
+      "arxiv": "2010.08754",
+      "where": "résumé : 62,44 ± 0,47 (stat.) ± 0,81 (syst.) kpc, centre du Petit Nuage"
+    },
+    "li2021": {
+      "authors": "Li et al.",
+      "year": 2021,
+      "doi": "10.3847/1538-4357/ac1597",
+      "arxiv": "2107.08029",
+      "where": "résumé : module de distance 24,407 ± 0,032, soit 761 ± 11 kpc (échantillon or + argent)"
+    },
+    "breuval2023": {
+      "authors": "Breuval et al.",
+      "year": 2023,
+      "doi": "10.3847/1538-4357/acd3f4",
+      "arxiv": "2304.00037",
+      "where": "résumé : module de distance 24,622 ± 0,030, soit 840 ± 11 kpc"
+    },
+    "gravity2021": {
+      "authors": "GRAVITY Collaboration",
+      "year": 2021,
+      "doi": "10.1051/0004-6361/202040208",
+      "arxiv": "2101.12098",
+      "where": "équation 38 : R0 = 8275 ± 9 (stat.) ± 33 (syst.) pc"
+    }
+  },
+  "galacticCentre": {
+    "pc": 8275,
+    "errStatPc": 9,
+    "errSystPc": 33,
+    "nature": "geometric",
+    "method": "stellar-orbit",
+    "of": "sgra",
+    "ref": "gravity2021"
+  },
+  "objects": [
+    {
+      "designation": "NGC 1976",
+      "pc": 388,
+      "errStatPc": 5,
+      "nature": "geometric",
+      "method": "vlba-parallax",
+      "of": "young-stars",
+      "ref": "kounkel2017"
+    },
+    {
+      "designation": "NGC 2632",
+      "pc": 187.35,
+      "errStatPc": 3.89,
+      "errMeaning": "unspecified",
+      "nature": "geometric",
+      "method": "gaia-mean-parallax",
+      "of": "members",
+      "ref": "lodieu2019"
+    },
+    {
+      "designation": "NGC 6121",
+      "pc": 1851,
+      "errPlusPc": 15,
+      "errMinusPc": 16,
+      "nature": "combined",
+      "method": "multi-method-mean",
+      "of": "cluster",
+      "ref": "baumgardt2021"
+    },
+    {
+      "designation": "NGC 104",
+      "pc": 4521,
+      "errPlusPc": 31,
+      "errMinusPc": 31,
+      "nature": "combined",
+      "method": "multi-method-mean",
+      "of": "cluster",
+      "ref": "baumgardt2021"
+    },
+    {
+      "designation": "NGC 5139",
+      "pc": 5426,
+      "errPlusPc": 47,
+      "errMinusPc": 47,
+      "nature": "combined",
+      "method": "multi-method-mean",
+      "of": "cluster",
+      "ref": "baumgardt2021"
+    },
+    {
+      "designation": "NGC 6205",
+      "pc": 7419,
+      "errPlusPc": 76,
+      "errMinusPc": 75,
+      "nature": "combined",
+      "method": "multi-method-mean",
+      "of": "cluster",
+      "ref": "baumgardt2021"
+    },
+    {
+      "designation": "NGC 292",
+      "pc": 62440,
+      "errStatPc": 470,
+      "errSystPc": 810,
+      "lineOfSightDepthPc": 7000,
+      "nature": "geometric",
+      "method": "eclipsing-binaries",
+      "of": "galaxy-centre",
+      "ref": "graczyk2020"
+    },
+    {
+      "designation": "NGC 224",
+      "pc": 761000,
+      "errPlusPc": 11000,
+      "errMinusPc": 11000,
+      "nature": "standard-candle",
+      "method": "cepheids",
+      "of": "galaxy",
+      "ref": "li2021"
+    },
+    {
+      "designation": "NGC 598",
+      "pc": 840000,
+      "errPlusPc": 11000,
+      "errMinusPc": 11000,
+      "nature": "standard-candle",
+      "method": "cepheids",
+      "of": "galaxy",
+      "ref": "breuval2023"
+    }
+  ]
+}

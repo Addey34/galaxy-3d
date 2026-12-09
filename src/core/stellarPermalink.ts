@@ -49,7 +49,12 @@ export const STELLAR_KEYS = [
   'planet',
   'host',
   'tt',
+  'obj',
+  'level',
 ] as const;
+
+/** La valeur de `view` pour l'espace profond (GAL-UNIVERSE-EXPANSION-001). */
+export const DEEP_SPACE_VIEW_VALUE = 'deepspace';
 
 /** La valeur de `view` pour un système choisi dans le CIEL (GAL-UNIVERSE-007). */
 export const SYSTEM_VIEW_VALUE = 'system';
@@ -357,6 +362,68 @@ export function serializeSystemAddress(
     if (address.planet) {
       params.set('planet', address.planet);
       setTransit(params, address.transit);
+    }
+  }
+  const query = params.toString();
+  return query ? `?${query}` : '';
+}
+
+/**
+ * L'ADRESSE DE L'ESPACE PROFOND (GAL-UNIVERSE-EXPANSION-001) :
+ * `?view=deepspace[&obj=<id>][&level=near|galaxy|group][&visit=<id>&step=<n>]`.
+ * `obj` est la désignation normalisée (`ngc-5139`) ou un numéro de Messier (`m-13`). Sans `view=deepspace`,
+ * rien n'est lu. Un identifiant ou un niveau MAL FORMÉ vaut `null` : l'appelant le dit au lieu de l'ignorer.
+ * Ni la caméra ni la langue n'y figurent (le cadrage dépend de l'écran).
+ */
+export interface DeepSpaceAddress {
+  obj?: string | null;
+  level?: 'near' | 'galaxy' | 'group' | null;
+  visit?: string | null;
+  step?: number;
+}
+
+const DEEP_LEVELS: readonly string[] = ['near', 'galaxy', 'group'];
+
+export function parseDeepSpaceAddress(search: string): DeepSpaceAddress | null {
+  const params = new URLSearchParams(search);
+  if (params.get('view') !== DEEP_SPACE_VIEW_VALUE) return null;
+  const address: DeepSpaceAddress = {};
+  const obj = params.get('obj');
+  if (obj !== null) address.obj = slugOrNull(obj);
+  const level = params.get('level');
+  if (level !== null)
+    address.level = DEEP_LEVELS.includes(level)
+      ? (level as DeepSpaceAddress['level'])
+      : null;
+  const visit = params.get('visit');
+  if (visit !== null) {
+    address.visit = slugOrNull(visit);
+    const raw = params.get('step');
+    const step = raw !== null && /^\d{1,2}$/.test(raw) ? Number(raw) : NaN;
+    if (Number.isInteger(step) && step <= MAX_STEP) address.step = step;
+  }
+  return address;
+}
+
+/** La requête qui décrit l'espace profond (`address`), ou la requête sans lui (`null`) ; les autres clés restent. */
+export function serializeDeepSpaceAddress(
+  search: string,
+  address: {
+    obj?: string | null;
+    level?: string | null;
+    visit?: string | null;
+    step?: number;
+  } | null
+): string {
+  const params = new URLSearchParams(search);
+  for (const key of STELLAR_KEYS) params.delete(key);
+  if (address) {
+    params.set('view', DEEP_SPACE_VIEW_VALUE);
+    if (address.obj) params.set('obj', address.obj);
+    if (address.level) params.set('level', address.level);
+    if (address.visit) {
+      params.set('visit', address.visit);
+      params.set('step', String(address.step ?? 0));
     }
   }
   const query = params.toString();

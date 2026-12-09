@@ -743,6 +743,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "la fiche d'un objet du ciel profond et sa recherche (2026-11-03) : importées par `ui/skyLayerToggles` à la première activation de la case « Objets du ciel profond », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",
   },
   {
+    chunk: 'deepSpaceView',
+    reason:
+      "l'espace profond (2026-12-09, GAL-UNIVERSE-EXPANSION-001) : la scène (`components/stellar/DeepSpaceScene`), le calcul (`core/deepSpace`, `core/deepSpaceVisit`), le registre des distances et le parcours guidé, importés par `ui/skyLayerToggles` au premier clic sur « Espace profond », au bouton « Voir dans l'espace » d'une fiche du ciel profond ou à l'ouverture d'une adresse `view=deepspace`. Ni le démarrage ni la fiche du ciel profond ne le chargent (la fiche ne lit que le registre, un petit JSON).",
+  },
+  {
+    chunk: 'deepSkyTypes',
+    reason:
+      "la table des types OpenNGC (`ui/deepSkyTypes`, 2026-12-09), partagée par la fiche du ciel profond et l'espace profond, deux morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
+  },
+  {
+    chunk: 'deepsky',
+    reason:
+      "les noms et les maths du catalogue du ciel profond (`core/deepsky`, 2026-12-09), lus par la couche (`DeepSkyMarkers`), la fiche et l'espace profond, tous hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
+  },
+  {
     chunk: 'weatherInspector',
     reason:
       "l'inspecteur météo d'un point du globe (GAL-METEO-INSPECT-003) : importé par `MainSolarSystemApp` au premier clic sur « Inspecter un point » du panneau météo, jamais au démarrage. Il porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()` ; `core/surfacePick` et `core/inspectDisplay` n'y sont tirés que par lui.",

@@ -9,13 +9,22 @@
  * (`core/deepsky.ts`) : ni distance ni taille de scène, une valeur absente se dit « non publiée ».
  * Une surface contextuelle parmi les autres : le coordinateur n'en garde qu'une ouverte.
  */
-import { moonsAcross } from '@/core/deepSkyScale';
+import { fovToFrameDeg, moonsAcross } from '@/core/deepSkyScale';
+import distancesRaw from '@/registry/deep-space/distances.json';
+import {
+  distanceUncertainty,
+  lightYears,
+  parseDeepSpaceData,
+  physicalExtentPc,
+} from '@/core/deepSpace';
+import { distanceText, errorText } from '@/core/deepSpaceVisit';
 import type { SkyCenteringHost } from '@/components/systems/SkyCenteringView';
 import { createCardCentering } from './cardCentering';
 import { Vector3, type PerspectiveCamera } from 'three';
 import type { DeepSkyMarkers } from '@/components/celestial/DeepSkyMarkers';
 import type { DeepSkyFile, DeepSkyObject } from '@/core/deepsky';
 import { angularToleranceRad, searchNames } from '@/core/skyPick';
+import { TYPE_KEYS } from './deepSkyTypes';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import { getAnnouncer } from './announcer';
@@ -28,18 +37,7 @@ const PICK_RADIUS_PX = 14;
 const CLICK_MOVE_TOLERANCE = 5;
 const MAX_SUGGESTIONS = 12;
 
-/** Le type OpenNGC → la clé de sa phrase ; un type que le fichier ajouterait reste en son code. */
-export const TYPE_KEYS: Readonly<Record<string, string>> = {
-  G: 'deep.type.G',
-  OCl: 'deep.type.OCl',
-  'Cl+N': 'deep.type.ClN',
-  GCl: 'deep.type.GCl',
-  Neb: 'deep.type.Neb',
-  HII: 'deep.type.HII',
-  PN: 'deep.type.PN',
-  RfN: 'deep.type.RfN',
-  SNR: 'deep.type.SNR',
-};
+export { TYPE_KEYS } from './deepSkyTypes';
 
 export interface DeepSkyCard {
   /** La couche est allumée ou éteinte : les clics, la recherche et la fiche suivent. */
@@ -56,6 +54,16 @@ interface Options {
   /** La caméra, pour centrer l'écran sur l'objet ouvert (`SkyCenteringView`, chargé à la première ouverture). */
   centering?: SkyCenteringHost;
   coordinator: OverlayCoordinator;
+  /**
+   * Ouvre la vue de l'espace profond sur cet objet (GAL-UNIVERSE-EXPANSION-001). Absent : le bouton n'existe pas.
+   * Il n'existe de toute façon que pour un objet dont une distance est PUBLIÉE (`registry/deep-space`).
+   */
+  onOpenSpace?: (designation: string) => void;
+  /**
+   * Le champ de vue optique de la caméra (degrés) : le cadrage d'un objet par son grand axe apparent
+   * (`fovToFrameDeg`) ne touche que lui, jamais une taille de scène.
+   */
+  optics?: { fov(): number; setFov(deg: number): void };
 }
 
 function number(value: number, digits = 4): string {
@@ -89,6 +97,27 @@ function fact(label: string, value: string): HTMLElement[] {
 
 export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
   const { markers, file, camera, canvas, coordinator, centering } = options;
+  // Les distances publiées : un registre à part, jamais le catalogue du ciel (qui n'en porte aucune).
+  const deepData = parseDeepSpaceData(distancesRaw);
+  const distanceOf = (designation: string) =>
+    deepData.objects.find((d) => d.designation === designation) ?? null;
+  const fmt = {
+    number: (v: number, digits: number) => number(v, digits),
+    fixed: (v: number, digits: number) =>
+      new Intl.NumberFormat(getLocale(), {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      }).format(v),
+  };
+  // Le champ de vue d'avant le cadrage : rendu à la fermeture (retour à l'expérience précédente).
+  let framedFrom: number | null = null;
+  const restoreFov = (announce = false): void => {
+    if (framedFrom === null) return;
+    options.optics?.setFov(framedFrom);
+    framedFrom = null;
+    window.dispatchEvent(new CustomEvent('galaxy:optical-fov'));
+    if (announce) getAnnouncer().announce(t('deep.card.unframed'));
+  };
   const centerOn = createCardCentering(centering);
   // Les phrases de la fiche sont hors démarrage : `t()` rendrait les clés brutes sans elles.
   await loadDeferredMessages();
@@ -132,7 +161,18 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
   facts.className = 'exo-facts';
   const source = document.createElement('p');
   source.className = 'exo-source';
-  body.append(facts, source);
+  const actions = document.createElement('div');
+  actions.className = 'exo-actions';
+  const openSpace = document.createElement('button');
+  openSpace.type = 'button';
+  openSpace.id = 'deepsky-open-space';
+  openSpace.className = 'settings-button';
+  const frame = document.createElement('button');
+  frame.type = 'button';
+  frame.id = 'deepsky-frame';
+  frame.className = 'settings-button';
+  actions.append(openSpace, frame);
+  body.append(facts, actions, source);
   card.append(header, body);
   document.body.append(card);
 
@@ -184,6 +224,8 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
     ] = current;
     const unknown = t('deep.card.unknown');
     const moons = moonsAcross(size);
+    const published = distanceOf(designation);
+    const extent = published ? physicalExtentPc(size, published.pc) : null;
     name.textContent = common ?? designation;
     subtitle.textContent = [typeLabel(type), constellation]
       .filter(Boolean)
@@ -204,16 +246,53 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
         : fact(
             t('deep.card.sizeCompare'),
             t('deep.card.sizeMoons', { v: number(moons, 2) })
-          ))
+          )),
+      ...(published
+        ? [
+            ...fact(
+              t('ds.card.distance'),
+              t('ds.card.distanceValue', {
+                distance: distanceText(
+                  published.pc,
+                  fmt,
+                  Math.min(
+                    distanceUncertainty(published).plusPc,
+                    distanceUncertainty(published).minusPc
+                  )
+                ),
+                err: errorText(published, fmt),
+                ly: number(lightYears(published.pc), 3),
+              })
+            ),
+            ...fact(t('ds.card.nature'), t(`ds.nature.${published.nature}`)),
+            ...fact(t('ds.card.method'), t(`ds.method.${published.method}`)),
+            ...(extent === null
+              ? []
+              : fact(t('ds.card.extent'), distanceText(extent, fmt))),
+          ]
+        : [])
     );
-    source.textContent = t('deep.card.source', {
-      date: file.source.retrieved,
-      license: file.source.license,
-    });
+    openSpace.hidden = !published || !options.onOpenSpace;
+    openSpace.textContent = t('deep.card.openSpace');
+    frame.hidden = size === null || !options.optics;
+    frame.textContent = t(
+      framedFrom === null ? 'deep.card.frame' : 'deep.card.unframe'
+    );
+    source.textContent = published
+      ? t('deep.card.distanceSource', {
+          ref: `${deepData.references[published.ref]!.authors} (${deepData.references[published.ref]!.year})`,
+          date: deepData.readOn,
+        })
+      : t('deep.card.source', {
+          date: file.source.retrieved,
+          license: file.source.license,
+        });
   }
 
   function close(): void {
     if (card.hidden) return;
+    // Retour à l'expérience précédente : le champ de vue d'avant le cadrage est rendu avec la fermeture.
+    restoreFov();
     card.hidden = true;
     current = null;
     syncSurfaceFocus(false, card, opener);
@@ -223,6 +302,7 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
   function open(object: DeepSkyObject): void {
     // Entrée puis la perte de focus du champ (`change`) demandent deux fois la même fiche.
     if (!card.hidden && current === object) return;
+    restoreFov();
     opener =
       document.activeElement instanceof HTMLElement &&
       document.activeElement !== document.body
@@ -245,6 +325,7 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
 
   coordinator.register('deepsky-card', () => {
     if (!card.hidden) {
+      restoreFov();
       card.hidden = true;
       current = null;
       opener = null;
@@ -252,6 +333,24 @@ export async function setupDeepSkyCard(options: Options): Promise<DeepSkyCard> {
   });
 
   closeButton.addEventListener('click', close);
+  openSpace.addEventListener('click', () => {
+    if (current) options.onOpenSpace?.(current[0]);
+  });
+  frame.addEventListener('click', () => {
+    if (!current || current[8] === null || !options.optics) return;
+    if (framedFrom !== null) {
+      restoreFov(true);
+    } else {
+      const rect = canvas.getBoundingClientRect();
+      const aspect = rect.height > 0 ? rect.width / rect.height : 1;
+      framedFrom = options.optics.fov();
+      const fov = fovToFrameDeg(current[8], aspect);
+      options.optics.setFov(fov);
+      window.dispatchEvent(new CustomEvent('galaxy:optical-fov'));
+      getAnnouncer().announce(t('deep.card.framed', { fov: number(fov, 3) }));
+    }
+    render();
+  });
   card.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       event.stopPropagation();
