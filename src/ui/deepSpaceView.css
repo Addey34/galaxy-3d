@@ -1,0 +1,27 @@
+/*
+ * L'espace profond (`ui/deepSpaceView.ts`). Feuille EXTERNE (CSP `style-src 'self'`). Elle ne
+ * redéfinit rien de `stellarView.css` : elle ajoute seulement le sélecteur d'échelle et la mise en évidence
+ * de l'objet comparé par le parcours guidé.
+ */
+.ds-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.ds-level[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.ds-label--compare {
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+}
+.ds-visit {
+  margin-bottom: var(--sp-2);
+}
+/* Un attribut `hidden` doit gagner contre l'affichage en grille des deux sous-boîtes du parcours. */
+.ds-visit[hidden],
+.ds-visit .sv-visit-running[hidden],
+.ds-visit .sv-visit-paused[hidden] {
+  display: none;
+}

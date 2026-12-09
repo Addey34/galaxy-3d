@@ -202,13 +202,23 @@ export function figure(options: FigureOptions): HTMLElement {
 }
 
 /** Le bloc dépliable « Hypothèses et limites » d'une expérience, chaque phrase une clé. */
-export function assumptions(
-  keys: readonly Parameters<typeof t>[0][]
-): HTMLElement {
+/** Une hypothèse : sa clé, ou sa clé et les valeurs qui remplissent ses emplacements (calculées, jamais écrites dans la phrase). */
+export type Assumption =
+  | Parameters<typeof t>[0]
+  | { key: Parameters<typeof t>[0]; vars: Record<string, string | number> };
+
+export function assumptions(items: readonly Assumption[]): HTMLElement {
   const details = el('details', 'lab-assume');
   details.append(el('summary', undefined, t('lab.assumptions')));
   const list = el('ul');
-  for (const key of keys) list.append(el('li', undefined, t(key)));
+  for (const item of items)
+    list.append(
+      el(
+        'li',
+        undefined,
+        typeof item === 'string' ? t(item) : t(item.key, item.vars)
+      )
+    );
   details.append(list);
   return details;
 }

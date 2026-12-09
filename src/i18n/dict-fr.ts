@@ -396,6 +396,7 @@ export const fr: Record<MessageKey, string> = {
   'settings.neighbours': 'Étoiles voisines',
   'settings.stellar': 'Voisinage solaire en 3D',
   'settings.stellarVisit': 'Visite guidée du voisinage',
+  'settings.deepSpace': 'Espace profond : distances des amas et galaxies',
   'settings.meteors': 'Pluies de météores',
   'settings.meteors.active':
     '{count} pluie(s) de météores active(s) à cette date, radiants de l’IAU Meteor Data Center.',

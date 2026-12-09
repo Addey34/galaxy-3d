@@ -38,6 +38,7 @@
     "e2e/craftPresence.spec.ts": 311,
     "e2e/deepSkyCard.spec.ts": 161,
     "e2e/deepSkyLayer.spec.ts": 33,
+    "e2e/deepSpaceView.spec.ts": 200,
     "e2e/deepUniverse.spec.ts": 159,
     "e2e/dialogSurfacesAria.spec.ts": 51,
     "e2e/discovery.spec.ts": 373,

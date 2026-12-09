@@ -617,6 +617,7 @@ export const cardEn = {
   'sx.planet.circumbinary':
     'The archive lists it as circumbinary (orbiting two stars).',
   'sx.tag.calculated': 'calculated by the archive',
+  'sx.tag.zoneInput': 'input calculated by the archive',
   'sx.tag.derived': "derived here, Kepler's third law",
   'sx.tag.minimum': 'minimum mass, m sin i',
   'sx.tag.trueMass': 'mass',
@@ -1175,7 +1176,9 @@ export const cardEn = {
   'lab.e.assume1':
     'Equilibrium temperature: the planet absorbs (1 − A) of the flux on its cross-section and radiates as a grey body over the radiating area, with no atmosphere and no greenhouse effect.',
   'lab.e.assume2':
-    'It is not a surface temperature: the Earth is about 255 K at equilibrium and 288 K measured.',
+    'It is not a surface temperature: by this same calculation the Earth is at {teq} K at equilibrium and {measured} K measured.',
+  'lab.e.assume2b':
+    'It is not a surface temperature: by this same calculation the Earth is at {teq} K at equilibrium; its measured surface temperature is not available here.',
   'lab.e.assume3':
     'The habitable zone is the range where an Earth-mass planet with an N₂, CO₂ and H₂O atmosphere could keep liquid water (Kopparapu et al. 2014, valid from 2600 to 7200 K). A planet in it is not declared habitable.',
   'lab.e.assume4':
@@ -1332,6 +1335,120 @@ export const cardEn = {
   'webxr.menu.prev': '‹ Previous tours',
   'webxr.menu.back': 'Back to destinations',
   'webxr.menu.partial': '(partial)',
+  'ds.title': 'Deep space: from the sky to distances',
+  'ds.back': 'Back to the solar system',
+  'ds.backSky': 'See in the sky',
+  'ds.reset': 'Reset the view',
+  'ds.level.label': 'Scale',
+  'ds.level.near': 'Nearby clusters (0.5 kpc)',
+  'ds.level.galaxy': 'The Milky Way (10 kpc)',
+  'ds.level.group': 'The Local Group (1 Mpc)',
+  'ds.level.announce': 'Scale: {name}',
+  'ds.list': 'Objects with a published distance',
+  'ds.listItem': '{name} · {distance}',
+  'ds.selected': 'Selected object',
+  'ds.noSelection': 'Choose an object in the list or on the scene.',
+  'ds.field': 'Field width at the Sun: {value} ({ly} light-years)',
+  'ds.symbolic':
+    'Symbols: points have a constant screen size, never a real size. The blue circles are distance scales in the galactic plane. The pale circle around an object is its catalogue major axis converted into a length at its distance, seen face-on from the Sun. It converts an angle: it is neither the shape nor the true size of the object. The golden segment along the line of sight is the published uncertainty on the distance.',
+  'ds.frame':
+    'Frame: the Sun at the origin, galactic axes (x toward the Galactic centre), one scene unit is one kiloparsec. The solar system scene is not scaled into this view.',
+  'ds.help':
+    'Drag to rotate, wheel or + and - to zoom, arrows to rotate, Escape to go back.',
+  'ds.sun': 'Sun',
+  'ds.centre': 'Galactic centre · {distance}',
+  'ds.ring': '{value} {unit}',
+  'ds.card.direction': 'Galactic direction',
+  'ds.card.directionValue': 'l = {l}°, b = {b}°',
+  'ds.card.apparent': 'Apparent size (catalogue)',
+  'ds.card.apparentValue': '{arcmin} arcminutes, about {moons} Moons',
+  'ds.card.distance': 'Distance',
+  'ds.card.distanceValue': '{distance} {err} ({ly} light-years)',
+  'ds.card.nature': 'Nature of the distance',
+  'ds.card.method': 'Method',
+  'ds.card.applies': 'Applies to',
+  'ds.card.extent': 'Converted extent',
+  'ds.card.extentNote':
+    'Catalogue major axis × distance. A conversion of an angle, not the true size of the system.',
+  'ds.card.depth': 'Depth along the line of sight',
+  'ds.card.depthValue':
+    'up to {value} {unit}; the distance given is that of the centre',
+  'ds.card.errUnspecified':
+    'The source gives this ± without saying whether it is an error or a spread.',
+  'ds.card.reference': 'Reference',
+  'ds.card.referenceValue': '{authors} ({year}), doi:{doi}',
+  'ds.card.read':
+    'Value read in the cited article on {date}. No catalogue is redistributed.',
+  'ds.card.skyOnly':
+    'The sky catalogue gives a direction and an angle only. This object has a published distance, so it is placed in space.',
+  'ds.nature.geometric':
+    'Geometric (a direct measurement, no luminosity assumed)',
+  'ds.nature.standard-candle':
+    'Standard candle (luminosity calibrated on a geometric distance)',
+  'ds.nature.combined': 'Combination of several methods',
+  'ds.method.vlba-parallax': 'Parallax measured with a radio telescope network',
+  'ds.method.gaia-mean-parallax':
+    'Mean parallax of the cluster members (Gaia DR2)',
+  'ds.method.multi-method-mean':
+    'Mean of parallaxes, kinematics, subdwarfs, star counts and literature',
+  'ds.method.eclipsing-binaries': 'Eclipsing binary stars',
+  'ds.method.cepheids': 'Cepheid variable stars',
+  'ds.method.stellar-orbit': 'Orbit of a star around the central black hole',
+  'ds.of.young-stars': 'the young stars of the cluster',
+  'ds.of.members': 'the members of the cluster',
+  'ds.of.cluster': 'the cluster',
+  'ds.of.galaxy': 'the galaxy',
+  'ds.of.galaxy-centre': 'the centre of the galaxy',
+  'ds.of.sgra': 'the central black hole',
+  'ds.opened': 'Deep space view opened',
+  'ds.selectedAnnounce': '{name}, {distance}',
+  'ds.unknownObject':
+    'This object has no published distance here: the view opens without a selection.',
+  'ds.dataUnavailable':
+    'The deep sky catalogue could not be read: the view stays closed.',
+  'ds.unavailable':
+    'The deep space view cannot open: the graphics context was lost.',
+  'ds.visit.start': 'Guided tour: from the sky to a length',
+  'ds.visit.progress': 'Step {n} of {total}',
+  'ds.visit.prev': 'Previous',
+  'ds.visit.next': 'Next',
+  'ds.visit.leave': 'Leave the tour',
+  'ds.visit.resume': 'Resume the tour',
+  'ds.visit.paused': 'The tour is paused: the view is free.',
+  'ds.visit.kinds': 'What each piece of information is',
+  'ds.visit.kind.catalogued':
+    'Catalogued: the direction and the apparent size (OpenNGC).',
+  'ds.visit.kind.measured':
+    'Measured: the distance and its uncertainty, from the cited article.',
+  'ds.visit.kind.computed':
+    'Computed: the length an angle covers at that distance.',
+  'ds.visit.kind.illustrative':
+    'Illustrative: the points, circles and lines of the scene.',
+  'ds.visit.s.direction.title': 'Start from the sky: a direction and an angle',
+  'ds.visit.s.direction.body':
+    'In the sky, {name} spans {arcmin} arcminutes, about {moons} Moons. That is an angle and nothing more: the same angle can be a small object nearby or a large one far away. The white line is its direction seen from the Sun.',
+  'ds.visit.s.distance.title': 'Add a distance',
+  'ds.visit.s.distance.body':
+    'The published distance of {name} is {distance} {err}, or {ly} light-years. The golden segment is that uncertainty. A direction and a distance together place the object in space.',
+  'ds.visit.s.length.title': 'Turn the angle into a length',
+  'ds.visit.s.length.body':
+    '{arcmin} arcminutes at {distance} cover {extent}. This is the catalogue major axis converted into a length, drawn as the pale circle seen face-on. It is not the true size of the object, whose edge depends on how it is measured.',
+  'ds.visit.s.clusters.title': 'Two globular clusters',
+  'ds.visit.s.clusters.body':
+    '{name} appears {arcmin} arcminutes wide, {name2} {arcmin2}. Their distances, {distance} and {distance2}, change the comparison: converted, that is {extent} against {extent2}. The distance of a cluster here is a combination of several methods.',
+  'ds.visit.s.galaxies.title': 'Bigger in the sky is not bigger in space',
+  'ds.visit.s.galaxies.body':
+    '{name} looks larger in the sky ({arcmin} arcminutes against {arcmin2} for {name2}) but is {nearerBy} times nearer. Converted, that is {extent} against {extent2}: the apparent size is an angle, and the angle depends on the distance.',
+  'ds.visit.s.recap.title': 'Four kinds of information',
+  'ds.visit.s.recap.body':
+    'A direction and an angle come from a catalogue of the sky. A distance comes from a measurement, with its uncertainty and its nature: here {name} is at {distance}. A length is computed from the two. The points and circles are only drawn to help you read them.',
+  'deep.card.openSpace': 'See in space',
+  'deep.card.frame': 'Frame in the field of view',
+  'deep.card.unframe': 'Restore the field of view',
+  'deep.card.framed': 'Field of view set to {fov} degrees to frame the object',
+  'deep.card.unframed': 'Field of view restored',
+  'deep.card.distanceSource':
+    'Distance: {ref}, read on {date}. The catalogue itself has none.',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

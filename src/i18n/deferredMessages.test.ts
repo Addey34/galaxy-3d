@@ -54,6 +54,9 @@ const DEFERRED_READERS: Record<string, string> = {
   // Table des méthodes, partagée par la fiche du ciel et l'exploration d'un système : elle part avec eux.
   'ui/exoplanetMethods.ts': 'exoplanetCard, systemExplorer',
   'ui/deepSkyCard.ts': 'deepSkyCard',
+  // La table des types OpenNGC, partagée par la fiche du ciel profond et l'espace profond (GAL-UNIVERSE-EXPANSION-001).
+  'ui/deepSkyTypes.ts': 'deepSkyCard, deepSpaceView',
+  'ui/deepSpaceView.ts': 'deepSpaceView',
   'ui/neighbourCard.ts': 'neighbourCard',
   'ui/neighbourLayer.ts': 'neighbourLayer',
   'ui/stellarView.ts': 'stellarView',

@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { cardEn } from '../i18n/dict-card-en';
+import { cardFr } from '../i18n/dict-card-fr';
+import { cardEs } from '../i18n/dict-card-es';
+import { cardPtBR } from '../i18n/dict-card-pt-BR';
 import {
   EARTH_NASA,
   bondAlbedoForTemperature,
@@ -241,5 +245,29 @@ describe("l'albédo qui correspond à la température imprimée par la NASA", ()
     expect(Math.abs(a - EARTH_NASA.bondAlbedo)).toBeGreaterThan(0.01);
     // Aller-retour avec la température d'équilibre.
     expect(equilibriumTemperatureK(1361, uniform(a))).toBeCloseTo(254, 8);
+  });
+});
+
+describe('la note « pas une température de surface » (GAL-UNIVERSE-EXPANSION-001)', () => {
+  const dicts = { en: cardEn, fr: cardFr, es: cardEs, 'pt-BR': cardPtBR };
+
+  it("n'écrit aucun nombre : l'équilibre de la Terre est calculé, la valeur mesurée est lue", () => {
+    for (const [lang, dict] of Object.entries(dicts))
+      for (const key of ['lab.e.assume2', 'lab.e.assume2b'] as const) {
+        const text = dict[key].replace(/\{[a-zA-Z]+\}/g, '');
+        expect(text, `${lang} ${key}`).not.toMatch(/\d/);
+      }
+    expect(cardEn['lab.e.assume2']).toContain('{teq}');
+    expect(cardEn['lab.e.assume2']).toContain('{measured}');
+    expect(cardEn['lab.e.assume2b']).not.toContain('{measured}');
+  });
+
+  it('le nombre que la vue y met est celui du modèle, à 3 chiffres (255 K, mesuré par le calcul et non recopié)', () => {
+    const teq = equilibriumTemperatureK(SOLAR_IRRADIANCE_W_M2, {
+      bondAlbedo: EARTH_NASA.bondAlbedo,
+      redistribution: 'uniform',
+      emissivity: 1,
+    });
+    expect(Number(teq.toPrecision(3))).toBe(255);
   });
 });

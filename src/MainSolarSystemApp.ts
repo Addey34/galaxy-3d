@@ -608,6 +608,10 @@ function wireChrome(): {
       coordinator: overlayCoordinator,
       simulationDate: () => orbitalMechanics.simulationDate,
       centering: cameraSystem,
+      optics: {
+        fov: () => cameraSystem.opticalFov,
+        setFov: (deg) => cameraSystem.setOpticalFov(deg),
+      },
       stellar: {
         animation: animationSystem,
         renderer: cameraSystem.renderer,
@@ -1106,7 +1110,9 @@ function wireChrome(): {
       'view'
     );
     const requestedStellar =
-      requestedView === 'neighbourhood' || requestedView === 'system';
+      requestedView === 'neighbourhood' ||
+      requestedView === 'system' ||
+      requestedView === 'deepspace';
     if (requestedStellar) {
       if (orbitalMechanics.pendingJumpDate === null)
         stellarAddress.openFromAddress();

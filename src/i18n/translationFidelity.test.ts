@@ -259,6 +259,14 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'lab.e.lsun': 'un nombre et « L☉ », le symbole de la luminosité solaire',
   'lab.e.rsun': 'un nombre et « R☉ », le symbole du rayon solaire',
   'lab.e.wm2': 'un nombre et « W/m² », l’unité du SI',
+  // L'espace profond (GAL-UNIVERSE-EXPANSION-001) : des gabarits sans mot à traduire, ou un mot identique.
+  'ds.listItem': 'deux emplacements et un point médian, sans mot à traduire',
+  'ds.ring': 'un nombre et une unité du SI, sans mot à traduire',
+  'ds.card.directionValue':
+    'deux angles galactiques l et b, sans mot à traduire',
+  'ds.card.referenceValue': 'auteurs, année et DOI, sans mot à traduire',
+  'ds.selectedAnnounce': 'un nom et une distance, sans mot à traduire',
+  'ds.card.distance': '« distance » s’écrit pareil en anglais et en français',
 };
 
 const OTHER_LOCALES = LOCALES.filter(

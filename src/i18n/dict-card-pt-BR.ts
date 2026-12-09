@@ -600,6 +600,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'sx.planet.circumbinary':
     'O arquivo o classifica como circumbinário (em órbita de duas estrelas).',
   'sx.tag.calculated': 'valor calculado pelo arquivo',
+  'sx.tag.zoneInput': 'dado de entrada calculado pelo arquivo',
   'sx.tag.derived': 'valor derivado aqui, terceira lei de Kepler',
   'sx.tag.minimum': 'massa mínima, m sin i',
   'sx.tag.trueMass': 'massa',
@@ -1158,7 +1159,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'lab.e.assume1':
     'Temperatura de equilíbrio: o planeta absorve (1 − A) do fluxo em sua seção e irradia como um corpo cinza sobre a área que irradia, sem atmosfera nem efeito estufa.',
   'lab.e.assume2':
-    'Não é uma temperatura de superfície: a Terra está a cerca de 255 K em equilíbrio e a 288 K medidos.',
+    'Não é uma temperatura de superfície: pelo mesmo cálculo a Terra está a {teq} K em equilíbrio e a {measured} K medidos.',
+  'lab.e.assume2b':
+    'Não é uma temperatura de superfície: pelo mesmo cálculo a Terra está a {teq} K em equilíbrio; sua temperatura de superfície medida não está disponível aqui.',
   'lab.e.assume3':
     'A zona habitável é o intervalo em que um planeta de massa terrestre com uma atmosfera de N₂, CO₂ e H₂O poderia manter água líquida (Kopparapu et al. 2014, válido de 2600 a 7200 K). Um planeta dentro dela não é declarado habitável.',
   'lab.e.assume4':
@@ -1316,4 +1319,120 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'webxr.menu.prev': '‹ Visitas anteriores',
   'webxr.menu.back': 'Voltar aos destinos',
   'webxr.menu.partial': '(parcial)',
+  'ds.title': 'Espaço profundo: do céu às distâncias',
+  'ds.back': 'Voltar ao sistema solar',
+  'ds.backSky': 'Ver no céu',
+  'ds.reset': 'Recentrar a vista',
+  'ds.level.label': 'Escala',
+  'ds.level.near': 'Aglomerados próximos (0,5 kpc)',
+  'ds.level.galaxy': 'A Via Láctea (10 kpc)',
+  'ds.level.group': 'O Grupo Local (1 Mpc)',
+  'ds.level.announce': 'Escala: {name}',
+  'ds.list': 'Objetos com distância publicada',
+  'ds.listItem': '{name} · {distance}',
+  'ds.selected': 'Objeto escolhido',
+  'ds.noSelection': 'Escolha um objeto na lista ou na cena.',
+  'ds.field': 'Largura do campo na altura do Sol: {value} ({ly} anos-luz)',
+  'ds.symbolic':
+    'Símbolos: os pontos têm tamanho de tela constante, nunca um tamanho real. Os círculos azuis são escalas de distância no plano galáctico. O círculo pálido em volta de um objeto é o eixo maior do catálogo convertido em comprimento na sua distância, visto de frente a partir do Sol. Ele converte um ângulo: não é a forma nem o tamanho real do objeto. O segmento dourado ao longo da linha de visada é a incerteza publicada da distância.',
+  'ds.frame':
+    'Referencial: o Sol na origem, eixos galácticos (x em direção ao centro galáctico), uma unidade de cena é um quiloparsec. A cena do sistema solar não é colocada em escala nesta vista.',
+  'ds.help':
+    'Arraste para girar, roda ou + e - para aproximar, setas para girar, Esc para voltar.',
+  'ds.sun': 'Sol',
+  'ds.centre': 'Centro galáctico · {distance}',
+  'ds.ring': '{value} {unit}',
+  'ds.card.direction': 'Direção galáctica',
+  'ds.card.directionValue': 'l = {l}°, b = {b}°',
+  'ds.card.apparent': 'Tamanho aparente (catálogo)',
+  'ds.card.apparentValue': '{arcmin} minutos de arco, cerca de {moons} Luas',
+  'ds.card.distance': 'Distância',
+  'ds.card.distanceValue': '{distance} {err} ({ly} anos-luz)',
+  'ds.card.nature': 'Natureza da distância',
+  'ds.card.method': 'Método',
+  'ds.card.applies': 'Aplica-se a',
+  'ds.card.extent': 'Extensão convertida',
+  'ds.card.extentNote':
+    'Eixo maior do catálogo × distância. Uma conversão de ângulo, não o tamanho real do sistema.',
+  'ds.card.depth': 'Profundidade ao longo da linha de visada',
+  'ds.card.depthValue':
+    'até {value} {unit}; a distância indicada é a do centro',
+  'ds.card.errUnspecified':
+    'A fonte dá este ± sem dizer se é um erro ou uma dispersão.',
+  'ds.card.reference': 'Referência',
+  'ds.card.referenceValue': '{authors} ({year}), doi:{doi}',
+  'ds.card.read':
+    'Valor lido no artigo citado em {date}. Nenhum catálogo é redistribuído.',
+  'ds.card.skyOnly':
+    'O catálogo do céu só dá uma direção e um ângulo. Este objeto tem uma distância publicada, por isso é colocado no espaço.',
+  'ds.nature.geometric':
+    'Geométrica (uma medida direta, sem supor luminosidade)',
+  'ds.nature.standard-candle':
+    'Vela padrão (luminosidade calibrada em uma distância geométrica)',
+  'ds.nature.combined': 'Combinação de vários métodos',
+  'ds.method.vlba-parallax': 'Paralaxe medida com uma rede de radiotelescópios',
+  'ds.method.gaia-mean-parallax':
+    'Paralaxe média dos membros do aglomerado (Gaia DR2)',
+  'ds.method.multi-method-mean':
+    'Média de paralaxes, cinemática, subanãs, contagens de estrelas e literatura',
+  'ds.method.eclipsing-binaries': 'Estrelas binárias eclipsantes',
+  'ds.method.cepheids': 'Estrelas variáveis cefeidas',
+  'ds.method.stellar-orbit':
+    'Órbita de uma estrela ao redor do buraco negro central',
+  'ds.of.young-stars': 'as estrelas jovens do aglomerado',
+  'ds.of.members': 'os membros do aglomerado',
+  'ds.of.cluster': 'o aglomerado',
+  'ds.of.galaxy': 'a galáxia',
+  'ds.of.galaxy-centre': 'o centro da galáxia',
+  'ds.of.sgra': 'o buraco negro central',
+  'ds.opened': 'Vista do espaço profundo aberta',
+  'ds.selectedAnnounce': '{name}, {distance}',
+  'ds.unknownObject':
+    'Este objeto não tem distância publicada aqui: a vista abre sem seleção.',
+  'ds.dataUnavailable':
+    'Não foi possível ler o catálogo do céu profundo: a vista continua fechada.',
+  'ds.unavailable':
+    'A vista do espaço profundo não pode abrir: o contexto gráfico foi perdido.',
+  'ds.visit.start': 'Percurso guiado: do céu a um comprimento',
+  'ds.visit.progress': 'Etapa {n} de {total}',
+  'ds.visit.prev': 'Anterior',
+  'ds.visit.next': 'Seguinte',
+  'ds.visit.leave': 'Sair do percurso',
+  'ds.visit.resume': 'Retomar o percurso',
+  'ds.visit.paused': 'O percurso está em pausa: a vista é livre.',
+  'ds.visit.kinds': 'O que é cada informação',
+  'ds.visit.kind.catalogued':
+    'Catalogado: a direção e o tamanho aparente (OpenNGC).',
+  'ds.visit.kind.measured':
+    'Medido: a distância e a sua incerteza, segundo o artigo citado.',
+  'ds.visit.kind.computed':
+    'Calculado: o comprimento que um ângulo cobre nessa distância.',
+  'ds.visit.kind.illustrative':
+    'Ilustrativo: os pontos, círculos e linhas da cena.',
+  'ds.visit.s.direction.title': 'Partir do céu: uma direção e um ângulo',
+  'ds.visit.s.direction.body':
+    'No céu, {name} abrange {arcmin} minutos de arco, cerca de {moons} Luas. É um ângulo e nada mais: o mesmo ângulo pode ser o de um objeto pequeno e próximo ou o de um grande e distante. A linha branca é a sua direção vista do Sol.',
+  'ds.visit.s.distance.title': 'Acrescentar uma distância',
+  'ds.visit.s.distance.body':
+    'A distância publicada de {name} é {distance} {err}, ou seja {ly} anos-luz. O segmento dourado é essa incerteza. Uma direção e uma distância colocam juntas o objeto no espaço.',
+  'ds.visit.s.length.title': 'Transformar o ângulo em comprimento',
+  'ds.visit.s.length.body':
+    '{arcmin} minutos de arco a {distance} cobrem {extent}. É o eixo maior do catálogo convertido em comprimento, desenhado como o círculo pálido visto de frente. Não é o tamanho real do objeto, cujo limite depende de como é medido.',
+  'ds.visit.s.clusters.title': 'Dois aglomerados globulares',
+  'ds.visit.s.clusters.body':
+    '{name} parece medir {arcmin} minutos de arco, {name2} {arcmin2}. As suas distâncias, {distance} e {distance2}, mudam a comparação: convertidas, são {extent} contra {extent2}. A distância de um aglomerado é aqui uma combinação de vários métodos.',
+  'ds.visit.s.galaxies.title': 'Maior no céu não é maior no espaço',
+  'ds.visit.s.galaxies.body':
+    '{name} parece maior no céu ({arcmin} minutos de arco contra {arcmin2} de {name2}) mas está {nearerBy} vezes mais perto. Convertido, são {extent} contra {extent2}: o tamanho aparente é um ângulo, e o ângulo depende da distância.',
+  'ds.visit.s.recap.title': 'Quatro tipos de informação',
+  'ds.visit.s.recap.body':
+    'Uma direção e um ângulo vêm de um catálogo do céu. Uma distância vem de uma medida, com a sua incerteza e a sua natureza: aqui {name} está a {distance}. Um comprimento calcula-se com os dois. Os pontos e os círculos só são desenhados para ajudar a lê-los.',
+  'deep.card.openSpace': 'Ver no espaço',
+  'deep.card.frame': 'Enquadrar no campo de visão',
+  'deep.card.unframe': 'Restaurar o campo de visão',
+  'deep.card.framed':
+    'Campo de visão ajustado para {fov} graus para enquadrar o objeto',
+  'deep.card.unframed': 'Campo de visão restaurado',
+  'deep.card.distanceSource':
+    'Distância: {ref}, lida em {date}. O próprio catálogo não tem nenhuma.',
 };

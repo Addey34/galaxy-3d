@@ -420,6 +420,7 @@ export const en = {
   'settings.neighbours': 'Nearby stars',
   'settings.stellar': 'Solar neighbourhood in 3D',
   'settings.stellarVisit': 'Guided visit of the neighbourhood',
+  'settings.deepSpace': 'Deep space: distances to clusters and galaxies',
   'settings.meteors': 'Meteor showers',
   'settings.meteors.active':
     '{count} meteor shower(s) active on this date, radiants from the IAU Meteor Data Center.',

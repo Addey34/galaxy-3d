@@ -52,6 +52,7 @@ import { bodyDisplayName } from '@/i18n/bodyText';
 import { getAnnouncer } from './announcer';
 import {
   assumptions,
+  type Assumption,
   createSlider,
   el,
   figure,
@@ -147,6 +148,31 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
   const earthTempFact: LabResult = earthCfg
     ? labFact(earthCfg, 'meanTempC')
     : { ok: false, why: { reason: 'absent' } };
+  /**
+   * La Terre de la note « pas une température de surface » : l'équilibre est CALCULÉ ici (même formule, même
+   * éclairement, albédo de la fiche de la NASA), la valeur mesurée est LUE dans la fiche de la Terre. Aucun nombre
+   * n'est écrit dans la phrase.
+   */
+  const earthAssumption = (): Assumption => {
+    const teq = equilibriumTemperatureK(SOLAR_IRRADIANCE_W_M2, {
+      bondAlbedo: EARTH_NASA.bondAlbedo,
+      redistribution: 'uniform',
+      emissivity: 1,
+    });
+    const teqText = formatSignificant(teq, 3);
+    if (!earthTempFact.ok)
+      return { key: 'lab.e.assume2b', vars: { teq: teqText } };
+    return {
+      key: 'lab.e.assume2',
+      vars: {
+        teq: teqText,
+        measured: formatSignificant(
+          earthTempFact.quantity.value + KELVIN_OFFSET,
+          3
+        ),
+      },
+    };
+  };
   const absentFact = !sunRadiusFact.ok ? sunRadiusFact : sunTempFact;
   if (!sunRadiusFact.ok || !sunTempFact.ok) {
     if (!absentFact.ok)
@@ -1179,7 +1205,7 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
     notes.replaceChildren(
       assumptions([
         'lab.e.assume1',
-        'lab.e.assume2',
+        earthAssumption(),
         'lab.e.assume3',
         'lab.e.assume4',
         'lab.e.assume5',

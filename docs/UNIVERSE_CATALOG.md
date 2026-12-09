@@ -249,6 +249,8 @@ Cette vague necessite un nouveau referentiel stellarSystem ou interstellar, une 
 - trous noirs et disques d'accretion comme shaders ou volumes ;
 - filaments, amas de galaxies et fond diffus cosmologique comme vues de contexte.
 
+**Livre en partie (GAL-UNIVERSE-EXPANSION-001, 2026-12-09)** : neuf objets du catalogue du ciel profond (amas ouverts et globulaires, nebuleuse d'Orion, Petit Nuage de Magellan, galaxies d'Andromede et du Triangle) sont places dans l'espace a trois echelles par la vue « Espace profond », a partir d'une distance PUBLIEE par un article cite (registre `src/registry/deep-space/distances.json`, nature, methode et incertitude dites). Les Pleiades, le Grand Nuage, Carina et la nebuleuse de l'Helice ne sont pas livres : absents du catalogue du ciel profond ou sans distance lue a la source. Contrat : ARCHITECTURE § « L'espace profond : du ciel aux distances ».
+
 Ces objets seront principalement des billboards, volumes, skyboxes ou cartes de densite. Ils ne peuvent pas respecter simultanement une echelle metrique unique avec les planetes : le produit devra introduire des niveaux de reference et l'indiquer clairement dans l'interface.
 
 ## 4. Contrat d'ajout d'un objet
