@@ -130,7 +130,7 @@
     "e2e/surfaceEditions.spec.ts": 214,
     "e2e/surfaceImagery.spec.ts": 880,
     "e2e/surfaceImageryEarth.spec.ts": 1358,
-    "e2e/surfaceMeasure.spec.ts": 110,
+    "e2e/surfaceMeasure.spec.ts": 45,
     "e2e/surfacePanelOnDemand.spec.ts": 31,
     "e2e/surfaceStaysOpen.spec.ts": 74,
     "e2e/systemExplorer.spec.ts": 35,
@@ -157,7 +157,5 @@
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
   },
-  "estimated": [
-    "e2e/surfaceMeasure.spec.ts"
-  ]
+  "estimated": []
 }
