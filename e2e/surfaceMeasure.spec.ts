@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { clickWhenInteractive } from './mainThread';
 import {
   boot,
   HERE,
@@ -98,7 +99,7 @@ async function enterPoints(
   await card.locator('#surface-measure-A-lon').fill(String(a[1]));
   await card.locator('#surface-measure-B-lat').fill(String(b[0]));
   await card.locator('#surface-measure-B-lon').fill(String(b[1]));
-  await card.locator('.sm-apply').click();
+  await clickWhenInteractive(page, card.locator('.sm-apply'));
 }
 
 test('the measure card: loads on demand, reads the attached relief, never invents a height, and cleans up', async ({
@@ -106,6 +107,10 @@ test('the measure card: loads on demand, reads the attached relief, never invent
 }) => {
   // UN SEUL plongeon pour tout le fichier : démarrer, trouver Pluton et descendre coûte l'essentiel du temps, et
   // le répéter par scénario ferait payer trois fois la même préparation à la CI (voir `e2e/durations.json`).
+  // Fenêtre réduite AVANT le démarrage : en rendu logiciel le coût d'image est un nombre de PIXELS (une action
+  // dure 2 à 8 s à 1280 x 720 sur un Xeon 8370C de la CI et le test épuisait ses 120 s trois fois, run 48274562676).
+  // 800 x 450 reste au-dessus du seuil mobile de 640 px (la fiche ne se replie pas) ; les assertions sont inchangées.
+  await page.setViewportSize({ width: 800, height: 450 });
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(err.message));
   const chunks: string[] = [];
@@ -119,7 +124,7 @@ test('the measure card: loads on demand, reads the attached relief, never invent
   await test.step('nothing exists before the request, then the button loads the card', async () => {
     expect(chunks).toEqual([]);
     await expect(card).toHaveCount(0);
-    await page.locator('#measure-open').click();
+    await clickWhenInteractive(page, page.locator('#measure-open'));
     await expect(card).toBeVisible({ timeout: 30_000 });
     expect(chunks.length).toBeGreaterThan(0);
     await expect(card.locator('.sm-hint')).toContainText('place point A');
@@ -147,18 +152,24 @@ test('the measure card: loads on demand, reads the attached relief, never invent
     await expect(card.locator('.sm-readout')).toContainText('from A');
     await page.keyboard.press('Home');
     await expect(card.locator('.sm-readout')).toContainText('0 m from A');
-    await card.locator('.sm-table > summary').click();
+    await clickWhenInteractive(page, card.locator('.sm-table > summary'));
     await expect(card.locator('.sm-table tbody tr').first()).toBeVisible();
   });
 
   await test.step('undo and clear leave nothing behind', async () => {
-    await card.locator('button', { hasText: 'Remove the last point' }).click();
+    await clickWhenInteractive(
+      page,
+      card.locator('button', { hasText: 'Remove the last point' })
+    );
     await expect(card.locator('.sm-results')).toBeHidden();
     await expect(card.locator('.sm-point[data-point="B"]')).toHaveAttribute(
       'data-set',
       'false'
     );
-    await card.locator('button', { hasText: 'Clear' }).click();
+    await clickWhenInteractive(
+      page,
+      card.locator('button', { hasText: 'Clear' })
+    );
     await expect(card.locator('.sm-point[data-point="A"]')).toHaveAttribute(
       'data-set',
       'false'
