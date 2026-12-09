@@ -26,6 +26,7 @@ import {
   type ExoplanetSystem,
 } from '@/core/exoplanets';
 import {
+  ARCHIVE_ACKNOWLEDGEMENT,
   bucketUrl,
   buildHostModel,
   buildSystemModel,
@@ -58,9 +59,8 @@ import { getAnnouncer } from './announcer';
 import { METHOD_KEYS } from './exoplanetMethods';
 import './systemExplorer.css';
 
-/** Remerciement EXIGÉ par la NASA Exoplanet Archive, verbatim et en anglais (page lue le 2026-11-03). */
-export const ARCHIVE_ACKNOWLEDGEMENT =
-  'This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.';
+// Le remerciement EXIGÉ par la NASA Exoplanet Archive vit dans `core/exoplanetSystems` (le laboratoire le lit aussi).
+export { ARCHIVE_ACKNOWLEDGEMENT };
 
 /** Les planètes du Système solaire montrées pour comparaison (leurs demi-grands axes sont lus dans le registre). */
 const COMPARISON_BODIES = [

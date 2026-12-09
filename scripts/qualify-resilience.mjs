@@ -1,4 +1,4 @@
-/* global console, process, window, document, localStorage, setTimeout */
+/* global console, process, window, document, localStorage, setTimeout, URL */
 /**
  * RÉSILIENCE : RÉSEAU, ORDONNANCEMENT DES TEXTURES, PERTE DE CONTEXTE (GAL-DEVICE-QUALIFICATION-001, axe C).
  * Hors `verify`, hors CI.
@@ -28,6 +28,22 @@ import sharp from 'sharp';
 const args = process.argv.slice(2);
 const flag = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const ORIGIN = flag('--origin', 'http://localhost:5273').replace(/\/$/, '');
+
+// Hôtes hors périmètre de la session, coupés comme `netBlock`. Le service de données de Galaxy
+// (`galaxy-data.adrianguichard.dev`) n'en fait partie que pour une cible LOCALE : en production c'est l'origine des
+// éphémérides et des tuiles cuites, la couper empêche l'inspection 3D et la surface de s'exercer (qualification
+// du 2026-12-09 : l'inspection de Parker expirait, la surface n'était pas exercée).
+const PRODUCTION_TARGET = /(^|\.)adrianguichard\.dev$/.test(
+  new URL(ORIGIN).hostname
+);
+const OUT_OF_SCOPE_HOSTS = [
+  '**open-meteo.com/**',
+  '**earthquake.usgs.gov/**',
+  '**eonet.gsfc.nasa.gov/**',
+  ...(PRODUCTION_TARGET ? [] : ['**galaxy-data.adrianguichard.dev/**']),
+  '**gibs.earthdata.nasa.gov/**',
+  '**earthdata.nasa.gov/**',
+];
 const ONLY = flag('--only', 'S1,S2,S3,S4').split(',');
 const SOFTWARE = args.includes('--software');
 const JSON_OUT = flag('--json', null);
@@ -77,14 +93,7 @@ async function open(url, { throttle = false } = {}) {
     )
       errors.push(`console: ${m.text()}`);
   });
-  for (const pattern of [
-    '**open-meteo.com/**',
-    '**earthquake.usgs.gov/**',
-    '**eonet.gsfc.nasa.gov/**',
-    '**galaxy-data.adrianguichard.dev/**',
-    '**gibs.earthdata.nasa.gov/**',
-    '**earthdata.nasa.gov/**',
-  ])
+  for (const pattern of OUT_OF_SCOPE_HOSTS)
     await page.route(pattern, (route) => route.abort());
   const cdp = await context.newCDPSession(page);
   await cdp.send('Network.enable');

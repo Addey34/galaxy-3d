@@ -37,6 +37,13 @@ import {
 import { UNKNOWN_DISTANCE_PC, type ExoplanetSystem } from './exoplanets';
 import { archiveMatches } from './stellarVisit';
 
+/**
+ * Remerciement EXIGÉ par la NASA Exoplanet Archive, verbatim et en anglais (page lue le 2026-11-03). Il est ici, et non dans
+ * une vue, parce que deux surfaces le montrent (l'exploration d'un système et le laboratoire) sans se charger l'une l'autre.
+ */
+export const ARCHIVE_ACKNOWLEDGEMENT =
+  'This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.';
+
 /** Nombre de paquets : le même que `scripts/generate-exoplanet-systems.mjs` (un test lit les fichiers). */
 export const SYSTEM_BUCKETS = 32;
 

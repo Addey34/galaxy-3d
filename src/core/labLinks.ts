@@ -3,6 +3,8 @@
  * visites guidées qui les REJOIGNENT réellement. La relation est lue dans les étapes des visites (`bodies` du
  * catalogue, cibles de leurs `flyTo`), jamais écrite à part : une visite ajoutée à `order.json` apparaît d'elle-même.
  */
+import { LOCALE_PATH, type Locale } from '@/i18n/locales';
+
 export interface TourReach {
   readonly id: string;
   readonly bodies: readonly string[];
@@ -28,4 +30,15 @@ export function toursForWorlds(
     .sort((a, b) => b.overlap - a.overlap || a.order - b.order)
     .slice(0, max)
     .map((entry) => entry.id);
+}
+
+/**
+ * L'adresse de la fiche imprimable d'une activité, dans la langue active : `/activities/eclipse/` ou `/fr/activities/eclipse/`.
+ * La même règle que les pages générées (`seo/documentPage.docPath`, qui n'entre pas dans le bundle) ; un test les confronte.
+ */
+export function activityPath(id: string, locale: Locale): string {
+  const segment = LOCALE_PATH[locale];
+  return segment === ''
+    ? `/activities/${id}/`
+    : `/${segment}/activities/${id}/`;
 }

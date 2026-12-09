@@ -19,7 +19,7 @@ import './lab.css';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import tourCatalogue from 'virtual:tour-catalogue';
-import { toursForWorlds } from '@/core/labLinks';
+import { activityPath, toursForWorlds } from '@/core/labLinks';
 import { onUnitSystemChange } from '@/core/units';
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -179,8 +179,8 @@ export function setupLab(deps: LabDeps): LabPanel {
     const def = definition(current);
     const worlds = def.picker ? bodies : (def.fixedWorlds ?? []);
     const ids = toursForWorlds(tourCatalogue, worlds);
-    followHost.hidden = ids.length === 0;
-    if (ids.length === 0) {
+    followHost.hidden = ids.length === 0 && !def.activity;
+    if (followHost.hidden) {
       followHost.replaceChildren();
       return;
     }
@@ -195,6 +195,15 @@ export function setupLab(deps: LabDeps): LabPanel {
       button.textContent = entry.title[getLocale()];
       button.addEventListener('click', () => startTour(id));
       list.append(button);
+    }
+    // La fiche imprimable de classe qui prolonge l'expérience (page générée, ouverte dans un nouvel onglet).
+    if (def.activity) {
+      const link = el('a', 'settings-button lab-follow-activity');
+      link.href = activityPath(def.activity, getLocale());
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = t('lab.follow.activity');
+      list.append(link);
     }
     followHost.replaceChildren(heading, list);
   }

@@ -902,6 +902,278 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Les phases de départ sont didactiques (Io et Europe en conjonction, Ganymède à 90 degrés, donc φ part de 180 degrés). Ce ne sont pas les positions des lunes un jour réel.',
   'lab.o.assume3':
     'Pour les positions à une date réelle, utilisez la scène elle-même : ses éphémérides couvrent les dates que la scène indique.',
+  // ── lumière, énergie stellaire (GAL-SCIENCE-LAB-002) ──
+  'lab.exp.light': 'Lumière et éclipses',
+  'lab.exp.light.blurb':
+    'Déplacez la Lune autour de la Terre et regardez la phase, l’alignement et l’ombre changer ensemble. Écartez l’orbite de l’écliptique et voyez pourquoi les éclipses sont rares.',
+  'lab.exp.energy': 'Énergie stellaire et habitabilité',
+  'lab.exp.energy.blurb':
+    'Changez d’étoile, la distance d’une planète et son albédo, et voyez le flux qu’elle reçoit, sa température d’équilibre et sa place par rapport à la zone habitable.',
+  'lab.nature.reference': 'Constante de référence publiée',
+  'lab.nature.scenario': 'Scénario hypothétique',
+  'lab.follow.activity': 'Fiche de classe (imprimable)',
+  'lab.l.intro':
+    'Trois sphères et deux angles : où se trouve la Lune sur son orbite autour de la Terre (son élongation par rapport au Soleil), et à quelle distance elle est du nœud où son orbite coupe l’écliptique. La phase, l’alignement et l’ombre découlent de ces deux angles et de deux distances.',
+  'lab.l.model':
+    'Un modèle géométrique vu du centre de la Terre. Ce n’est pas une éphéméride : il ne prédit aucune éclipse à aucune date. Les deux angles sont libres ici ; dans le ciel réel ils avancent avec le temps.',
+  'lab.l.presets': 'Partir de',
+  'lab.l.preset.solarAtNode': 'Nouvelle Lune sur le nœud',
+  'lab.l.preset.solarOffNode': 'Nouvelle Lune loin du nœud',
+  'lab.l.preset.lunarAtNode': 'Pleine Lune sur le nœud',
+  'lab.l.preset.lunarOffNode': 'Pleine Lune loin du nœud',
+  'lab.l.preset.firstQuarter': 'Premier quartier',
+  'lab.l.controlsNote':
+    'Le curseur fin déplace la Lune de quelques degrés de part et d’autre de l’élongation réglée plus haut : c’est l’échelle où se jouent les éclipses.',
+  'lab.l.ctl.phase': 'Élongation de la Lune par rapport au Soleil : {v} °',
+  'lab.l.ctl.fine': 'Réglage fin : {v} °',
+  'lab.l.ctl.node': 'Distance au nœud le long de l’orbite : {v} °',
+  'lab.l.ctl.moonDistance': 'Distance Terre-Lune : {v}',
+  'lab.l.ctl.sunDistance': 'Distance Terre-Soleil : {v}',
+  'lab.l.sun': 'Soleil',
+  'lab.l.earth': 'Terre',
+  'lab.l.moon': 'Lune',
+  'lab.l.sunSide': 'Soleil, très loin à gauche',
+  'lab.l.ecliptic': 'Écliptique',
+  'lab.l.umbra': 'Ombre',
+  'lab.l.penumbra': 'Pénombre',
+  'lab.l.topAlt':
+    'Vue de dessus de l’écliptique : le Soleil loin à gauche, la Terre au centre et la Lune sur son orbite.',
+  'lab.l.topCap':
+    'Vue de dessus de l’écliptique. Les angles sont vrais ; les distances ne sont pas à l’échelle (le Soleil est presque 400 fois plus loin que la Lune).',
+  'lab.l.sideAlt':
+    'Vue par la tranche de l’écliptique : l’orbite inclinée de la Lune coupe la ligne de l’écliptique en deux nœuds.',
+  'lab.l.sideCap':
+    'Vue par la tranche, l’inclinaison de l’orbite est à l’échelle. Les losanges sont les deux nœuds.',
+  'lab.l.phaseAlt': 'La Lune vue de la Terre : {phase}, éclairée à {v} %.',
+  'lab.l.phaseCap': '{phase} : {v} % du disque est éclairé.',
+  'lab.l.skySunAlt':
+    'Le ciel autour du Soleil, vu du centre de la Terre : le disque du Soleil et celui de la Lune à leurs tailles relatives réelles.',
+  'lab.l.skySunCap':
+    'Le Soleil et la Lune à leurs tailles relatives réelles. Résultat : {kind}, {v} % de la surface du Soleil cachée.',
+  'lab.l.skyFar':
+    'La Lune est à {v} ° du Soleil, hors de ce cadre : la flèche indique sa direction.',
+  'lab.l.skyShadowAlt':
+    'La Lune traversant l’ombre de la Terre : l’ombre (cœur sombre) et la pénombre (frange extérieure).',
+  'lab.l.skyShadowCap':
+    'La Lune et l’ombre de la Terre à leurs tailles relatives réelles. Résultat : {kind}, {v} % de la surface de la Lune dans l’ombre.',
+  'lab.l.nodeBarAlt':
+    'Bandes de distance au nœud dans lesquelles une éclipse peut avoir lieu, avec un repère à la distance actuelle de la Lune.',
+  'lab.l.rare.row.solarGeo': 'Soleil, du centre de la Terre',
+  'lab.l.rare.row.solarEarth': 'Soleil, partielle quelque part sur Terre',
+  'lab.l.rare.row.lunar': 'Lune, ombre atteinte',
+  'lab.l.h.phase': 'Phase',
+  'lab.l.h.geometry': 'Géométrie',
+  'lab.l.h.solar': 'Éclipse de Soleil',
+  'lab.l.h.lunar': 'Éclipse de Lune',
+  'lab.l.h.catalogue': 'Du catalogue',
+  'lab.l.h.reference': 'Constantes publiées',
+  'lab.l.h.rarity': 'Pourquoi les éclipses sont rares',
+  'lab.l.f.illuminated': 'Part du disque éclairée',
+  'lab.l.f.illuminatedNote':
+    'La partie éclairée du disque vue de la Terre. Ce n’est pas la partie cachée par une éclipse : ce sont deux grandeurs différentes.',
+  'lab.l.f.phaseName': 'Phase',
+  'lab.l.f.phaseAngle': 'Angle de phase',
+  'lab.l.f.phaseAngleNote':
+    'L’angle Soleil-Lune-Terre, au sommet de la Lune. Ce n’est pas exactement 180 ° moins l’élongation, parce que le Soleil n’est pas infiniment loin.',
+  'lab.l.f.separation': 'Séparation Soleil-Lune dans le ciel',
+  'lab.l.f.separationNote':
+    'L’angle entre les centres des deux disques : cos séparation = cos latitude × cos élongation.',
+  'lab.l.f.latitude': 'Hauteur de la Lune au-dessus de l’écliptique',
+  'lab.l.f.latitudeNote':
+    'sin latitude = sin i × sin (distance au nœud), avec i = {i} °, l’inclinaison de l’orbite.',
+  'lab.l.f.sunDiameter': 'Diamètre apparent du Soleil',
+  'lab.l.f.moonDiameter': 'Diamètre apparent de la Lune',
+  'lab.l.f.sizeRatio':
+    'Rapport des diamètres Lune / Soleil : {v}. Au-dessus de 1, la Lune peut cacher entièrement le Soleil.',
+  'lab.l.f.solarKind': 'Type',
+  'lab.l.f.obscuration': 'Part de la surface du Soleil cachée',
+  'lab.l.f.obscurationNote':
+    'Un disque uniforme, sans assombrissement du bord ni couronne : c’est une surface, pas une mesure de la lumière qui arrive au sol.',
+  'lab.l.f.magnitude': 'Magnitude',
+  'lab.l.f.magnitudeNote':
+    'Part du diamètre du Soleil couverte : le nombre que donnent les tables d’éclipses. Pour une éclipse centrale, c’est le rapport des diamètres Lune / Soleil.',
+  'lab.l.f.lunarKind': 'Type',
+  'lab.l.f.axis': 'Distance à l’axe de l’ombre',
+  'lab.l.f.axisNote':
+    'L’angle entre le centre de la Lune et le point opposé au Soleil.',
+  'lab.l.f.umbralCoverage': 'Part de la surface de la Lune dans l’ombre',
+  'lab.l.f.umbralMagnitude': 'Magnitude de l’ombre',
+  'lab.l.f.umbralMagnitudeNote':
+    'Part du diamètre de la Lune dans l’ombre, négative avant que la Lune y entre. La Terre est une sphère parfaite sans atmosphère : l’ombre réelle paraît un peu plus large.',
+  'lab.l.f.sunRadius': 'Rayon du Soleil',
+  'lab.l.f.earthRadius': 'Rayon de la Terre',
+  'lab.l.f.moonRadius': 'Rayon de la Lune',
+  'lab.l.f.moonMean': 'Distance Terre-Lune moyenne',
+  'lab.l.f.inclination': 'Inclinaison de l’orbite lunaire sur l’écliptique',
+  'lab.l.f.moonRange': 'Périgée et apogée moyens',
+  'lab.l.f.sunRange': 'Périhélie et aphélie de la Terre',
+  'lab.l.f.rangeValue': '{p} à {a}',
+  'lab.l.f.referenceNote':
+    'Fiche de la NASA (NSSDCA) ; cette valeur n’est pas dans le catalogue.',
+  'lab.l.rare.intro':
+    'Une éclipse exige que la Lune soit près d’un nœud à la nouvelle ou à la pleine Lune. Les bandes montrent à quelle distance d’un nœud la Lune doit être pour chaque sorte d’éclipse ; le repère est l’endroit où vous l’avez placée.',
+  'lab.l.rare.line':
+    '{label} : la latitude de la Lune doit rester sous {limit} °, donc à moins de {window} ° d’un nœud. Si la position de la Lune sur son orbite était tirée au hasard, {share} % des alignements donneraient une éclipse (environ {year} par an).',
+  'lab.l.rare.flat':
+    'Avec un mois de {synodic} jours, il y a {n} alignements de chaque sorte par an. Si l’orbite était dans l’écliptique, sans inclinaison, chacun donnerait une éclipse.',
+  'lab.l.rare.model':
+    'C’est une proportion sous une hypothèse de modèle (une position tirée au hasard sur l’orbite), pas un décompte d’éclipses réelles ni un calendrier.',
+  'lab.l.pct': '{v} %',
+  'lab.l.announce':
+    'Phase : {phase}. Éclipse de Soleil : {solar}. Éclipse de Lune : {lunar}.',
+  'lab.l.kind.solar.none': 'pas d’éclipse',
+  'lab.l.kind.solar.partial': 'partielle',
+  'lab.l.kind.solar.annular': 'annulaire',
+  'lab.l.kind.solar.total': 'totale',
+  'lab.l.kind.lunar.none': 'pas d’éclipse',
+  'lab.l.kind.lunar.penumbral': 'pénombrale seulement',
+  'lab.l.kind.lunar.partial': 'partielle',
+  'lab.l.kind.lunar.total': 'totale',
+  'lab.l.phase.new': 'Nouvelle Lune',
+  'lab.l.phase.waxingCrescent': 'Premier croissant',
+  'lab.l.phase.firstQuarter': 'Premier quartier',
+  'lab.l.phase.waxingGibbous': 'Gibbeuse croissante',
+  'lab.l.phase.full': 'Pleine Lune',
+  'lab.l.phase.waningGibbous': 'Gibbeuse décroissante',
+  'lab.l.phase.lastQuarter': 'Dernier quartier',
+  'lab.l.phase.waningCrescent': 'Dernier croissant',
+  'lab.l.assume1':
+    'L’observateur est au centre de la Terre : la parallaxe d’un lieu de la surface est ignorée, sauf dans la limite « éclipse partielle quelque part sur Terre ».',
+  'lab.l.assume2':
+    'Des sphères et des disques de luminosité uniforme : ni assombrissement du bord, ni couronne, ni atmosphère ou aplatissement de la Terre. L’ombre est le cône géométrique.',
+  'lab.l.assume3':
+    'Les deux angles sont libres. Dans le ciel réel ils avancent avec le temps et le nœud lui-même dérive : le modèle ne dit jamais quand une éclipse a lieu.',
+  'lab.l.assume4':
+    'La phase suit la seule géométrie (la part éclairée du disque). La courbe qui assombrit la scène pendant une éclipse est un choix perceptuel du rendu, pas une mesure de lumière.',
+  'lab.l.assume5':
+    'L’inclinaison de l’orbite et le périgée et l’apogée moyens viennent de la fiche de la Lune de la NASA (NSSDCA) ; les rayons et les distances moyennes viennent du catalogue.',
+  'lab.l.assume6':
+    'Rien ici n’est une mesure publiée d’éclipse : les résultats sont calculés par le laboratoire à partir des réglages ci-dessus.',
+  'lab.e.intro':
+    'Une étoile envoie la même puissance à travers des sphères toujours plus grandes : le flux baisse comme le carré de la distance. Une planète en réfléchit une part (son albédo de Bond) et rayonne le reste : le bilan donne une température d’équilibre.',
+  'lab.e.model':
+    'Un bilan radiatif sans atmosphère, sans effet de serre et sans météo. La planète que vous réglez est un scénario hypothétique, dessiné en losange pointillé ; les objets publiés sont des disques pleins.',
+  'lab.e.star': 'Étoile',
+  'lab.e.star.sun': 'Soleil (catalogue)',
+  'lab.e.star.custom': 'Étoile libre (scénario hypothétique)',
+  'lab.e.star.archive': 'Étoiles réelles (NASA Exoplanet Archive)',
+  'lab.e.archiveLoading':
+    'Lecture de l’étoile dans l’instantané de la NASA Exoplanet Archive…',
+  'lab.e.archiveFailed':
+    'L’instantané de la NASA Exoplanet Archive n’a pas pu être lu : cette étoile est indisponible et rien n’est supposé à sa place.',
+  'lab.e.starMissing':
+    'Cette étoile n’a ni température ni rayon publiés : aucune luminosité n’est calculée.',
+  'lab.e.ctl.teff': 'Température effective : {v} K',
+  'lab.e.ctl.radius': 'Rayon : {v} rayons solaires',
+  'lab.e.ctl.distance': 'Distance de la planète : {v}',
+  'lab.e.ctl.albedo': 'Albédo de Bond : {v}',
+  'lab.e.ctl.emissivity': 'Émissivité infrarouge : {v}',
+  'lab.e.redist': 'Répartition de la chaleur',
+  'lab.e.redist.uniform': 'Uniforme sur toute la sphère',
+  'lab.e.redist.dayside': 'Face éclairée seule (aucun transport vers la nuit)',
+  'lab.e.redist.substellar':
+    'Point sub-stellaire (Soleil au zénith, point le plus chaud)',
+  'lab.e.albedoNote':
+    'L’albédo de Bond est la part de toute la puissance reçue, sur toutes les longueurs d’onde et tous les angles de phase, que la planète renvoie. Ce n’est pas l’albédo géométrique (l’éclat à pleine phase par rapport à un disque blanc plat), un autre nombre qui n’a pas sa place dans ce bilan.',
+  'lab.e.axisAlt':
+    'Axe des distances de 0,01 à 50 unités astronomiques avec les bandes de la zone habitable, les planètes publiées et le repère du scénario.',
+  'lab.e.axisCap':
+    'Échelle logarithmique. Bandes vertes : zone habitable, conservatrice (trait plein) et optimiste (pointillé). Disques pleins : planètes publiées. Losange pointillé : votre planète hypothétique. Ligne bleue en pointillé : là où la température d’équilibre vaut 273 K (point de congélation de l’eau) pour votre albédo.',
+  'lab.e.hz': 'zone habitable',
+  'lab.e.scenarioMark': 'scénario',
+  'lab.e.auUnit': 'UA',
+  'lab.e.au': '{v} UA',
+  'lab.e.fluxAlt':
+    'Flux reçu en fonction de la distance, les deux en échelle logarithmique, avec les bandes de la zone habitable et le flux de la Terre comme ligne de référence.',
+  'lab.e.fluxCap':
+    'Flux en unités du flux que reçoit la Terre, selon la distance, les deux en échelle logarithmique : une droite de pente −2, la loi en inverse du carré.',
+  'lab.e.earthRef': 'Terre = 1',
+  'lab.e.spreadAlt':
+    'La même lumière à travers une fenêtre à la distance d, 2d et 3d couvre 1, 4 et 9 fenêtres.',
+  'lab.e.spread.d': '{k} × la distance',
+  'lab.e.spread.f': '{a} × la surface, flux × {f}',
+  'lab.e.spreadCap':
+    'Doublez la distance et la même énergie se répartit sur quatre fois la surface : le flux tombe au quart.',
+  'lab.e.h.star': 'Étoile',
+  'lab.e.h.planet': 'Planète hypothétique',
+  'lab.e.h.zone': 'Zone habitable',
+  'lab.e.h.earth': 'La Terre, comme vérification',
+  'lab.e.h.bodies': 'Planètes',
+  'lab.e.f.teff': 'Température effective',
+  'lab.e.f.radius': 'Rayon',
+  'lab.e.f.luminosity': 'Luminosité',
+  'lab.e.f.luminosityNote':
+    'Stefan-Boltzmann : L = R² (T / T☉)⁴, avec les valeurs solaires nominales.',
+  'lab.e.f.flux': 'Flux reçu',
+  'lab.e.f.fluxNote':
+    'Soit {v} fois le flux de la Terre, avec {s0} W/m² pour référence.',
+  'lab.e.f.fluxEarth': 'Flux relatif à la Terre',
+  'lab.e.earthFlux': '{v} × Terre',
+  'lab.e.f.teq': 'Température d’équilibre',
+  'lab.e.f.teqNote':
+    'La surface qui rayonne vaut {r} fois la section qui absorbe. Ce n’est pas une température de surface.',
+  'lab.e.f.place': 'Position par rapport à la zone habitable',
+  'lab.e.f.placeNote':
+    'Être dans la zone n’est pas un verdict d’habitabilité : la zone suppose une planète de masse terrestre avec une atmosphère semblable à celle de la Terre.',
+  'lab.e.place.tooHot': 'Plus près que le bord interne optimiste',
+  'lab.e.place.optimisticInner':
+    'Entre les bords internes optimiste et conservateur',
+  'lab.e.place.conservative': 'Dans la zone conservatrice',
+  'lab.e.place.optimisticOuter':
+    'Entre les bords externes conservateur et optimiste',
+  'lab.e.place.tooCold': 'Au-delà du bord externe optimiste',
+  'lab.e.place.unknown': 'Aucune zone calculée pour cette étoile',
+  'lab.e.f.conservative': 'Zone conservatrice',
+  'lab.e.f.optimistic': 'Zone optimiste',
+  'lab.e.range': '{a} à {b}',
+  'lab.e.f.edgeTemps': 'Température d’équilibre aux bords : {a} et {b}.',
+  'lab.e.zoneNote':
+    'Bords d’après Kopparapu et al. (2014). La température d’équilibre diffère d’un bord à l’autre et d’une étoile à l’autre : la zone n’est pas une bande entre deux températures.',
+  'lab.e.zoneOutOfDomain':
+    'La zone habitable n’est pas calculée : la température {teff} K est hors de l’intervalle {min} à {max} K où Kopparapu et al. (2014) est valable.',
+  'lab.e.zoneMissing':
+    'La zone habitable ne peut pas être calculée pour cette étoile.',
+  'lab.e.kelvin': '{v} K',
+  'lab.e.kelvinPlus': '{k} K ({c} {unit})',
+  'lab.e.lsun': '{v} L☉',
+  'lab.e.rsun': '{v} R☉',
+  'lab.e.wm2': '{v} W/m²',
+  'lab.e.f.earthTeq': 'Température d’équilibre de la Terre',
+  'lab.e.f.earthTeqNote':
+    'Albédo de Bond {a} (fiche de la NASA), répartition uniforme. La même fiche imprime {nasa} K pour la température de corps noir, une valeur qui correspond à un albédo de {b}, pas à celui imprimé à côté.',
+  'lab.e.f.earthMeasured': 'Température moyenne de surface de la Terre',
+  'lab.e.f.earthMeasuredNote':
+    'Mesurée (catalogue). L’écart avec la température d’équilibre n’est pas un calcul de l’effet de serre : il montre seulement qu’une température d’équilibre n’est pas une température de surface.',
+  'lab.e.bodiesSunNote':
+    'Le même albédo et la même répartition de la chaleur que plus haut sont appliqués à chaque planète. Leurs vrais albédos de Bond ne sont pas dans le catalogue : ces températures d’équilibre sont des scénarios, pas des prévisions pour chaque planète.',
+  'lab.e.f.distance': 'Distance à l’étoile',
+  'lab.e.f.measuredMean': 'Température moyenne mesurée',
+  'lab.e.f.teqScenario': 'Température d’équilibre (scénario)',
+  'lab.e.f.teqScenarioNote':
+    'Avec votre albédo et votre répartition, pas ceux de la planète.',
+  'lab.e.f.meanFlux': 'Flux moyen sur l’orbite',
+  'lab.e.eccUnknown':
+    'L’excentricité n’est pas publiée : aucune orbite circulaire n’est supposée, donc aucun flux moyen n’est donné.',
+  'lab.e.noAxis': 'Le demi-grand axe n’est pas publié pour cette planète.',
+  'lab.e.archiveCalc': 'Calculée par l’archive',
+  'lab.e.archivePublished': 'Valeur publiée',
+  'lab.e.multiStar':
+    'Le système compte {n} étoiles ; le flux ne compte que l’étoile hôte.',
+  'lab.e.source': 'NASA Exoplanet Archive, instantané lu le {date}. {citation}',
+  'lab.e.announce':
+    'Flux {flux} fois celui de la Terre, température d’équilibre {teq} K, {place}.',
+  'lab.e.assume1':
+    'Température d’équilibre : la planète absorbe (1 − A) du flux sur sa section et rayonne comme un corps gris sur la surface qui rayonne, sans atmosphère ni effet de serre.',
+  'lab.e.assume2':
+    'Ce n’est pas une température de surface : la Terre est à environ 255 K à l’équilibre et à 288 K mesurés.',
+  'lab.e.assume3':
+    'La zone habitable est l’intervalle où une planète de masse terrestre à atmosphère de N₂, CO₂ et H₂O pourrait garder de l’eau liquide (Kopparapu et al. 2014, valable de 2600 à 7200 K). Une planète qui s’y trouve n’est pas déclarée habitable.',
+  'lab.e.assume4':
+    'La loi en inverse du carré vaut pour une source ponctuelle vue de loin. L’orbite de la planète est prise circulaire à sa distance, sauf si une excentricité est publiée.',
+  'lab.e.assume5':
+    'Une étoile libre prend n’importe quelle température et n’importe quel rayon, même des combinaisons qu’aucune étoile réelle n’a : c’est un scénario hypothétique, dessiné avec un trait pointillé. Les étoiles réelles viennent de l’instantané de la NASA Exoplanet Archive, lu seulement quand vous en choisissez une.',
+  'lab.e.assume6':
+    'Constantes de référence : l’irradiance solaire nominale (résolution B3 de l’UAI 2015) et la constante de Stefan-Boltzmann (CODATA 2018). Elles ne sont pas dans le catalogue.',
   // ── fin du laboratoire ──
   // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
   'tr.nominal':

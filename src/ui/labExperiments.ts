@@ -10,8 +10,8 @@
  *   - l'ÉTAT INTERACTIF, dans la vue de l'expérience (valeurs saisies, horloge de l'expérience) ;
  *   - la PRÉSENTATION, dans la même vue, bâtie avec les composants de `ui/labShared`.
  *
- * Les expériences prévues ensuite (topographie comparée, climatologie, mécanique orbitale approfondie,
- * habitabilité, phénomènes lumineux) s'inscrivent ici de la même façon ; aucune n'est écrite dans ce lot.
+ * Les expériences prévues ensuite (topographie comparée, climatologie, mécanique orbitale approfondie) s'inscrivent ici de
+ * la même façon ; « Lumière et éclipses » et « Énergie stellaire et habitabilité » l'ont fait au lot GAL-SCIENCE-LAB-002.
  * Ce module est un morceau différé : rien de tout ça n'est chargé avant le premier clic sur le laboratoire.
  */
 import { CELESTIAL_CONFIG } from '@/config/bodies';
@@ -22,7 +22,7 @@ import type { MessageKey } from '@/i18n/locales';
 import type { CelestialBodyConfig } from '@/types';
 import type { LabExperimentModule } from './labShared';
 
-export type ExperimentId = 'gravity' | 'scale' | 'orbit';
+export type ExperimentId = 'gravity' | 'scale' | 'orbit' | 'light' | 'energy';
 
 export interface PickerSpec {
   readonly min: number;
@@ -40,6 +40,8 @@ export interface ExperimentDef {
   readonly picker: PickerSpec | null;
   /** Les mondes d'une expérience sans sélecteur (les siens), pour relier le laboratoire aux visites. */
   readonly fixedWorlds?: readonly string[];
+  /** Une activité de classe imprimable (`registry/activities`) qui prolonge l'expérience, si elle existe. */
+  readonly activity?: string;
   readonly load: () => Promise<LabExperimentModule>;
 }
 
@@ -75,6 +77,23 @@ export const EXPERIMENTS: readonly ExperimentDef[] = [
     picker: null,
     fixedWorlds: ['jupiter', 'io', 'europa', 'ganymede'],
     load: () => import('./labOrbitView'),
+  },
+  {
+    id: 'light',
+    titleKey: 'lab.exp.light',
+    blurbKey: 'lab.exp.light.blurb',
+    picker: null,
+    fixedWorlds: ['sun', 'earth', 'moon'],
+    activity: 'eclipse',
+    load: () => import('./labLightView'),
+  },
+  {
+    id: 'energy',
+    titleKey: 'lab.exp.energy',
+    blurbKey: 'lab.exp.energy.blurb',
+    picker: null,
+    fixedWorlds: ['sun', 'venus', 'earth', 'mars'],
+    load: () => import('./labEnergyView'),
   },
 ];
 

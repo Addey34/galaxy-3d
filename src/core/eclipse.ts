@@ -1,4 +1,13 @@
 import * as THREE from 'three';
+import {
+  angularRadius,
+  occultationFraction,
+  umbralDepth,
+} from './discGeometry';
+
+// La géométrie de deux disques vit dans `discGeometry` (pure, sans Three.js : le laboratoire s'en sert).
+// `umbralDepth` reste exportée d'ici pour ses lecteurs d'avant l'extraction.
+export { umbralDepth };
 
 // Exportées : le shader d'ombrage par fragment (config/layerConfig.ts,
 // createShadowAwareStandardMaterial option eclipseShadow) reproduit exactement cette
@@ -18,52 +27,6 @@ export const SHADOW_GAMMA = 3.2;
 export interface SphericalOccluder {
   position: THREE.Vector3;
   radius: number;
-}
-
-function angularRadius(radius: number, distance: number): number {
-  if (radius <= 0 || distance <= EPSILON) return 0;
-  return Math.asin(Math.min(1, radius / distance));
-}
-
-function occultationFraction(
-  sunAngularRadius: number,
-  occluderAngularRadius: number,
-  separation: number
-): number {
-  const sun = sunAngularRadius;
-  const occ = occluderAngularRadius;
-  if (sun <= 0 || occ <= 0 || separation >= sun + occ) return 0;
-  if (separation <= Math.abs(sun - occ)) {
-    return occ >= sun ? 1 : (occ * occ) / (sun * sun);
-  }
-
-  const sunTerm = Math.acos(
-    THREE.MathUtils.clamp(
-      (separation * separation + sun * sun - occ * occ) /
-        (2 * separation * sun),
-      -1,
-      1
-    )
-  );
-  const occTerm = Math.acos(
-    THREE.MathUtils.clamp(
-      (separation * separation + occ * occ - sun * sun) /
-        (2 * separation * occ),
-      -1,
-      1
-    )
-  );
-  const lens = Math.sqrt(
-    Math.max(
-      0,
-      (-separation + sun + occ) *
-        (separation + sun - occ) *
-        (separation - sun + occ) *
-        (separation + sun + occ)
-    )
-  );
-  const overlapArea = sun * sun * sunTerm + occ * occ * occTerm - lens / 2;
-  return THREE.MathUtils.clamp(overlapArea / (Math.PI * sun * sun), 0, 1);
 }
 
 /**
@@ -259,23 +222,6 @@ export function umbralTint(depth: number): [number, number, number] {
     UMBRA_TINT_FIT.blueBase + UMBRA_TINT_FIT.blueEdge * rest * rest * rest;
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return [r / luminance, g / luminance, b / luminance];
-}
-
-/**
- * Profondeur dans l'ombre (0 au bord de l'ombre, 1 sur l'axe). La fraction occultée sature à 1
- * dès que le Soleil est entièrement caché : elle ne distingue plus le bord du cœur, alors que
- * c'est exactement là que la couleur change. On la reprend donc de la géométrie : l'ombre
- * proprement dite existe tant que la séparation reste sous `occulteur − Soleil` (en rayons
- * angulaires), et la profondeur est la part parcourue vers l'axe.
- */
-export function umbralDepth(
-  sunAngularRadius: number,
-  occluderAngularRadius: number,
-  separation: number
-): number {
-  const umbra = occluderAngularRadius - sunAngularRadius;
-  if (umbra <= EPSILON) return 0;
-  return THREE.MathUtils.clamp(1 - separation / umbra, 0, 1);
 }
 
 /** Intensité solaire relative à la Terre, bornée pour conserver une image exploitable. */

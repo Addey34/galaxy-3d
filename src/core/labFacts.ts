@@ -26,7 +26,13 @@ import type {
   UnknownReason,
 } from '@/types';
 
-export type LabNature = 'measured' | 'derived' | 'calculated';
+/**
+ * Cinq natures, jamais confondues (GAL-SCIENCE-LAB-002 en ajoute deux) : `reference` est une constante PUBLIÉE par
+ * une source citée mais absente du catalogue (une inclinaison d'orbite, une constante physique) ; `scenario` est le
+ * résultat d'un calcul sur des paramètres HYPOTHÉTIQUES choisis par la personne, jamais un objet publié.
+ */
+export type LabNature =
+  'measured' | 'derived' | 'calculated' | 'reference' | 'scenario';
 
 export interface LabQuantity {
   readonly value: number;
