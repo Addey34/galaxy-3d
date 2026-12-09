@@ -21,6 +21,8 @@ const ALLOWED = new Set([
   'placeDive.ts', // attribut data-*
   'surfacePanel.ts', // attributs data-*
   'surfaceProbe.ts', // sonde de mesure
+  'labLightView.ts', // coordonnées de tracé SVG et attributs data-* de test, jamais du texte lu
+  'labEnergyView.ts', // idem : tracé SVG et attributs data-*
 ]);
 
 function toFixedCalls(file: string): number {

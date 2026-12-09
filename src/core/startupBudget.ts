@@ -468,6 +468,31 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le calcul de l'expérience « Échelles » (`core/labScaleModel`, GAL-SCIENCE-LAB-001), partagé par la vue des échelles et par la vue orbitale (UA en km) : il part avec l'une ou l'autre, jamais au démarrage.",
   },
   {
+    chunk: 'labLightView',
+    reason:
+      "l'expérience « Lumière et éclipses » du laboratoire (GAL-SCIENCE-LAB-002) : la vue (quatre schémas synchronisés, cartes, bande de rareté), importée par le registre quand l'onglet est montré. Jamais au démarrage.",
+  },
+  {
+    chunk: 'labEnergyView',
+    reason:
+      "l'expérience « Énergie stellaire et habitabilité » du laboratoire (GAL-SCIENCE-LAB-002) : la vue (axe des distances, flux, cartes, planètes d'une étoile de l'archive lue à la demande), importée par le registre quand l'onglet est montré. Jamais au démarrage.",
+  },
+  {
+    chunk: 'habitableZone',
+    reason:
+      "la zone habitable de Kopparapu et al. 2014 (`core/habitableZone`, GAL-UNIVERSE-009) : partagée par l'exploration d'un système (`ui/systemExplorer`) et par l'expérience « Énergie stellaire » du laboratoire (GAL-SCIENCE-LAB-002), donc séparée de l'un et de l'autre par le bundler. Jamais au démarrage.",
+  },
+  {
+    chunk: 'labUnits',
+    reason:
+      "la conversion des distances et des durées du laboratoire en unités de l'interface (`core/labUnits`, GAL-SCIENCE-LAB-001), partagée par les expériences « Gravité » et « Lumière et éclipses » (GAL-SCIENCE-LAB-002) : séparée des deux par le bundler. Jamais au démarrage.",
+  },
+  {
+    chunk: 'stellarPermalink',
+    reason:
+      "l'adresse d'une vue stellaire (`ui/stellarPermalink`) : partagée par la vue du voisinage, l'exploration d'un système, son enveloppe du ciel et la visite guidée, donc séparée de chacune par le bundler. Jamais au démarrage.",
+  },
+  {
     chunk: 'labOrbitModel',
     reason:
       "le calcul de l'expérience « Orbites » (`core/labOrbitModel`, GAL-SCIENCE-LAB-001), partagé par sa vue et par le bloc « Laboratoire » de la fiche (liste des corps de la résonance) : il part avec l'un ou l'autre, jamais au démarrage.",

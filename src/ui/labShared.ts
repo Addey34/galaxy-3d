@@ -8,7 +8,7 @@
  * chaque expérience ; ici il n'y a que de la présentation.
  */
 import { factSource } from '@/config/factSources';
-import type { LabResult, Unavailable } from '@/core/labFacts';
+import type { LabNature, LabResult, Unavailable } from '@/core/labFacts';
 import type { OrbitalMechanics } from '@/core/OrbitalMechanics';
 import { intlLocale, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -160,9 +160,7 @@ export function unavailableText(why: Unavailable): string {
   }
 }
 
-export function natureLabel(
-  nature: 'measured' | 'derived' | 'calculated'
-): string {
+export function natureLabel(nature: LabNature): string {
   return t(`lab.nature.${nature}`);
 }
 
@@ -352,4 +350,63 @@ export function formatLightTime(seconds: number): string {
     h: formatWhole(Math.floor(totalMinutes / 60)),
     m: formatWhole(totalMinutes % 60),
   });
+}
+
+/** Une grandeur que le laboratoire calcule (ou cite) lui-même, sous la forme que `figure` sait écrire. */
+export function quantityResult(
+  value: number,
+  nature: LabNature = 'calculated'
+): LabResult {
+  return Number.isFinite(value)
+    ? { ok: true, quantity: { value, nature } }
+    : { ok: false, why: { reason: 'absent' } };
+}
+
+export interface SliderOptions {
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  /** À chaque déplacement. */
+  onInput(value: number): void;
+  /** Quand la personne relâche le curseur (annonce pour les lecteurs d'écran). */
+  onChange?(value: number): void;
+}
+
+export interface Slider {
+  readonly root: HTMLElement;
+  readonly input: HTMLInputElement;
+  /** Réécrit le libellé et la valeur lue par le lecteur d'écran. */
+  setText(caption: string, valueText: string): void;
+  set(value: number): void;
+  get(): number;
+}
+
+/** Un curseur natif étiqueté : le clavier, le lecteur d'écran et le tactile sont ceux du navigateur. */
+export function createSlider(options: SliderOptions): Slider {
+  const root = el('label', 'lab-control');
+  const caption = el('span', 'lab-control-label');
+  const input = el('input', 'lab-range');
+  input.type = 'range';
+  input.min = String(options.min);
+  input.max = String(options.max);
+  input.step = String(options.step);
+  input.value = String(options.value);
+  root.append(caption, input);
+  input.addEventListener('input', () => options.onInput(Number(input.value)));
+  input.addEventListener('change', () =>
+    options.onChange?.(Number(input.value))
+  );
+  return {
+    root,
+    input,
+    setText(text, valueText) {
+      caption.textContent = text;
+      input.setAttribute('aria-valuetext', valueText);
+    },
+    set(value) {
+      input.value = String(value);
+    },
+    get: () => Number(input.value),
+  };
 }

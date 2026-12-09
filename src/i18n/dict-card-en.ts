@@ -913,6 +913,277 @@ export const cardEn = {
     'The starting phases are didactic (Io and Europa in conjunction, Ganymede 90 degrees away, so φ starts at 180 degrees). They are not the moons’ positions on a real day.',
   'lab.o.assume3':
     'For positions on a real date, use the scene itself: its ephemerides cover the dates the scene states.',
+  // ── lumière, énergie stellaire (GAL-SCIENCE-LAB-002) ──
+  'lab.exp.light': 'Light and eclipses',
+  'lab.exp.light.blurb':
+    'Move the Moon around the Earth and watch the phase, the alignment and the shadow change together. Tilt the orbit away from the ecliptic and see why eclipses are rare.',
+  'lab.exp.energy': 'Stellar energy and habitability',
+  'lab.exp.energy.blurb':
+    'Change a star, a planet’s distance and its albedo, and see the flux it receives, its equilibrium temperature and where it falls relative to the habitable zone.',
+  'lab.nature.reference': 'Published reference constant',
+  'lab.nature.scenario': 'Hypothetical scenario',
+  'lab.follow.activity': 'Classroom sheet (printable)',
+  'lab.l.intro':
+    'Three spheres and two angles: where the Moon is on its orbit around the Earth (its elongation from the Sun), and how far it is from the node where its orbit crosses the ecliptic. The phase, the alignment and the shadow all follow from these two angles and two distances.',
+  'lab.l.model':
+    'A geometric model seen from the centre of the Earth. It is not an ephemeris: it predicts no eclipse on any date. The two angles are free here; in the real sky they advance with time.',
+  'lab.l.presets': 'Start from',
+  'lab.l.preset.solarAtNode': 'New Moon on the node',
+  'lab.l.preset.solarOffNode': 'New Moon far from the node',
+  'lab.l.preset.lunarAtNode': 'Full Moon on the node',
+  'lab.l.preset.lunarOffNode': 'Full Moon far from the node',
+  'lab.l.preset.firstQuarter': 'First quarter',
+  'lab.l.controlsNote':
+    'The fine slider moves the Moon a few degrees either side of the elongation set above: that is the scale on which eclipses happen.',
+  'lab.l.ctl.phase': 'Moon’s elongation from the Sun: {v}°',
+  'lab.l.ctl.fine': 'Fine adjustment: {v}°',
+  'lab.l.ctl.node': 'Distance from the node along the orbit: {v}°',
+  'lab.l.ctl.moonDistance': 'Earth-Moon distance: {v}',
+  'lab.l.ctl.sunDistance': 'Earth-Sun distance: {v}',
+  'lab.l.sun': 'Sun',
+  'lab.l.earth': 'Earth',
+  'lab.l.moon': 'Moon',
+  'lab.l.sunSide': 'Sun, very far to the left',
+  'lab.l.ecliptic': 'Ecliptic',
+  'lab.l.umbra': 'Umbra',
+  'lab.l.penumbra': 'Penumbra',
+  'lab.l.topAlt':
+    'View from above the ecliptic: the Sun far to the left, the Earth at the centre and the Moon on its orbit.',
+  'lab.l.topCap':
+    'From above the ecliptic. Angles are true; distances are not to scale (the Sun is nearly 400 times farther than the Moon).',
+  'lab.l.sideAlt':
+    'Edge-on view of the ecliptic: the Moon’s tilted orbit crosses the ecliptic line at two nodes.',
+  'lab.l.sideCap':
+    'Seen edge-on, the tilt of the orbit is to scale. The diamonds are the two nodes.',
+  'lab.l.phaseAlt':
+    'The Moon as seen from the Earth: {phase}, {v} percent lit.',
+  'lab.l.phaseCap': '{phase}: {v}% of the disc is lit.',
+  'lab.l.skySunAlt':
+    'The sky around the Sun, seen from the centre of the Earth: the Sun’s disc and the Moon’s disc at their true relative sizes.',
+  'lab.l.skySunCap':
+    'The Sun and the Moon at their true relative sizes. Result: {kind}, {v}% of the Sun’s area hidden.',
+  'lab.l.skyFar':
+    'The Moon is {v}° from the Sun, outside this frame: the arrow points toward it.',
+  'lab.l.skyShadowAlt':
+    'The Moon crossing the shadow of the Earth: the umbra (dark core) and the penumbra (outer fringe).',
+  'lab.l.skyShadowCap':
+    'The Moon and the Earth’s shadow at their true relative sizes. Result: {kind}, {v}% of the Moon’s area in the umbra.',
+  'lab.l.nodeBarAlt':
+    'Bands of distance to the node inside which an eclipse can happen, with a marker at the Moon’s current distance.',
+  'lab.l.rare.row.solarGeo': 'Sun, from the centre of the Earth',
+  'lab.l.rare.row.solarEarth': 'Sun, partial somewhere on Earth',
+  'lab.l.rare.row.lunar': 'Moon, umbra reached',
+  'lab.l.h.phase': 'Phase',
+  'lab.l.h.geometry': 'Geometry',
+  'lab.l.h.solar': 'Eclipse of the Sun',
+  'lab.l.h.lunar': 'Eclipse of the Moon',
+  'lab.l.h.catalogue': 'From the catalogue',
+  'lab.l.h.reference': 'Published constants',
+  'lab.l.h.rarity': 'Why eclipses are rare',
+  'lab.l.f.illuminated': 'Share of the disc lit',
+  'lab.l.f.illuminatedNote':
+    'The lit part of the disc as seen from the Earth. It is not the part hidden by an eclipse: those are two different quantities.',
+  'lab.l.f.phaseName': 'Phase',
+  'lab.l.f.phaseAngle': 'Phase angle',
+  'lab.l.f.phaseAngleNote':
+    'The angle Sun-Moon-Earth, at the Moon. It is not exactly 180° minus the elongation, because the Sun is not infinitely far.',
+  'lab.l.f.separation': 'Sun-Moon separation in the sky',
+  'lab.l.f.separationNote':
+    'The angle between the centres of the two discs: cos separation = cos latitude × cos elongation.',
+  'lab.l.f.latitude': 'Moon’s height above the ecliptic',
+  'lab.l.f.latitudeNote':
+    'sin latitude = sin i × sin (distance from the node), with i = {i}°, the tilt of the orbit.',
+  'lab.l.f.sunDiameter': 'Apparent diameter of the Sun',
+  'lab.l.f.moonDiameter': 'Apparent diameter of the Moon',
+  'lab.l.f.sizeRatio':
+    'Moon to Sun diameter ratio: {v}. Above 1, the Moon can cover the Sun entirely.',
+  'lab.l.f.solarKind': 'Type',
+  'lab.l.f.obscuration': 'Share of the Sun’s area hidden',
+  'lab.l.f.obscurationNote':
+    'A uniform disc, with no limb darkening and no corona: this is an area, not a measure of the light that reaches the ground.',
+  'lab.l.f.magnitude': 'Magnitude',
+  'lab.l.f.magnitudeNote':
+    'Share of the Sun’s diameter covered: the number eclipse tables print. For a central eclipse it is the Moon-to-Sun diameter ratio.',
+  'lab.l.f.lunarKind': 'Type',
+  'lab.l.f.axis': 'Distance from the shadow axis',
+  'lab.l.f.axisNote':
+    'The angle between the centre of the Moon and the point opposite the Sun.',
+  'lab.l.f.umbralCoverage': 'Share of the Moon’s area in the umbra',
+  'lab.l.f.umbralMagnitude': 'Umbral magnitude',
+  'lab.l.f.umbralMagnitudeNote':
+    'Share of the Moon’s diameter inside the umbra, negative before the Moon enters it. The Earth is a perfect sphere without atmosphere: the real shadow looks somewhat wider.',
+  'lab.l.f.sunRadius': 'Radius of the Sun',
+  'lab.l.f.earthRadius': 'Radius of the Earth',
+  'lab.l.f.moonRadius': 'Radius of the Moon',
+  'lab.l.f.moonMean': 'Mean Earth-Moon distance',
+  'lab.l.f.inclination': 'Tilt of the Moon’s orbit to the ecliptic',
+  'lab.l.f.moonRange': 'Mean perigee and apogee',
+  'lab.l.f.sunRange': 'Earth’s perihelion and aphelion',
+  'lab.l.f.rangeValue': '{p} to {a}',
+  'lab.l.f.referenceNote':
+    'NASA NSSDCA fact sheet; this value is not in the catalogue.',
+  'lab.l.rare.intro':
+    'An eclipse needs the Moon to be near a node at new or full Moon. The bands show how close to a node the Moon must be for each kind of eclipse; the marker is where you put it.',
+  'lab.l.rare.line':
+    '{label}: the Moon’s latitude must stay under {limit}°, so within {window}° of a node. If the Moon’s position along its orbit were random, {share}% of alignments would give an eclipse (about {year} per year).',
+  'lab.l.rare.flat':
+    'With a month of {synodic} days there are {n} alignments of each kind per year. If the orbit lay in the ecliptic, with no tilt, every one of them would give an eclipse.',
+  'lab.l.rare.model':
+    'This is a share under a model assumption (a random position along the orbit), not a count of real eclipses and not a calendar.',
+  'lab.l.pct': '{v}%',
+  'lab.l.announce':
+    'Phase: {phase}. Eclipse of the Sun: {solar}. Eclipse of the Moon: {lunar}.',
+  'lab.l.kind.solar.none': 'no eclipse',
+  'lab.l.kind.solar.partial': 'partial',
+  'lab.l.kind.solar.annular': 'annular',
+  'lab.l.kind.solar.total': 'total',
+  'lab.l.kind.lunar.none': 'no eclipse',
+  'lab.l.kind.lunar.penumbral': 'penumbral only',
+  'lab.l.kind.lunar.partial': 'partial',
+  'lab.l.kind.lunar.total': 'total',
+  'lab.l.phase.new': 'New Moon',
+  'lab.l.phase.waxingCrescent': 'Waxing crescent',
+  'lab.l.phase.firstQuarter': 'First quarter',
+  'lab.l.phase.waxingGibbous': 'Waxing gibbous',
+  'lab.l.phase.full': 'Full Moon',
+  'lab.l.phase.waningGibbous': 'Waning gibbous',
+  'lab.l.phase.lastQuarter': 'Last quarter',
+  'lab.l.phase.waningCrescent': 'Waning crescent',
+  'lab.l.assume1':
+    'The observer is at the centre of the Earth: the parallax of a place on the surface is ignored, except in the limit “partial eclipse somewhere on Earth”.',
+  'lab.l.assume2':
+    'Spheres and discs of uniform brightness: no limb darkening, no corona, no atmosphere or flattening of the Earth. The umbra is the geometric cone.',
+  'lab.l.assume3':
+    'The two angles are free. In the real sky they advance with time and the node itself drifts: the model never says when an eclipse happens.',
+  'lab.l.assume4':
+    'The phase follows the geometry alone (the lit share of the disc). The curve that darkens the scene during an eclipse is a perceptual choice of the renderer, not a measure of light.',
+  'lab.l.assume5':
+    'The tilt of the orbit and the mean perigee and apogee come from the NASA NSSDCA Moon fact sheet; radii and mean distances come from the catalogue.',
+  'lab.l.assume6':
+    'Nothing here is a published measurement of an eclipse: the results are calculated by the laboratory from the settings above.',
+  'lab.e.intro':
+    'A star sends the same power through ever larger spheres, so the flux falls with the square of the distance. A planet reflects part of it (its Bond albedo) and radiates the rest: the balance gives an equilibrium temperature.',
+  'lab.e.model':
+    'A radiative balance with no atmosphere, no greenhouse effect and no weather. The planet you set is a hypothetical scenario, drawn as a dashed diamond; published objects are filled dots.',
+  'lab.e.star': 'Star',
+  'lab.e.star.sun': 'Sun (catalogue)',
+  'lab.e.star.custom': 'Free star (hypothetical scenario)',
+  'lab.e.star.archive': 'Real stars (NASA Exoplanet Archive)',
+  'lab.e.archiveLoading':
+    'Reading the star in the NASA Exoplanet Archive snapshot…',
+  'lab.e.archiveFailed':
+    'The NASA Exoplanet Archive snapshot could not be read: this star is unavailable and nothing is assumed in its place.',
+  'lab.e.starMissing':
+    'This star has no published temperature or radius: no luminosity is calculated.',
+  'lab.e.ctl.teff': 'Effective temperature: {v} K',
+  'lab.e.ctl.radius': 'Radius: {v} solar radii',
+  'lab.e.ctl.distance': 'Distance of the planet: {v}',
+  'lab.e.ctl.albedo': 'Bond albedo: {v}',
+  'lab.e.ctl.emissivity': 'Infrared emissivity: {v}',
+  'lab.e.redist': 'Heat redistribution',
+  'lab.e.redist.uniform': 'Uniform over the whole sphere',
+  'lab.e.redist.dayside': 'Day side only (no transport to the night)',
+  'lab.e.redist.substellar': 'Sub-stellar point (Sun overhead, hottest spot)',
+  'lab.e.albedoNote':
+    'The Bond albedo is the share of all the incoming power, over every wavelength and phase angle, that the planet sends back. It is not the geometric albedo (brightness at full phase relative to a flat white disc), another number that does not belong in this balance.',
+  'lab.e.axisAlt':
+    'Distance axis from 0.01 to 50 astronomical units with the habitable zone bands, the published planets and the scenario marker.',
+  'lab.e.axisCap':
+    'Log scale. Green bands: habitable zone, conservative (solid) and optimistic (dashed). Filled dots: published planets. Dashed diamond: your hypothetical planet. Blue dotted line: where the equilibrium temperature equals 273 K (freezing point of water) for your albedo.',
+  'lab.e.hz': 'habitable zone',
+  'lab.e.scenarioMark': 'scenario',
+  'lab.e.auUnit': 'AU',
+  'lab.e.au': '{v} AU',
+  'lab.e.fluxAlt':
+    'Flux received against distance, both logarithmic, with the habitable zone bands and the Earth’s flux as a reference line.',
+  'lab.e.fluxCap':
+    'Flux in units of the flux the Earth receives, against distance, both logarithmic: a straight line of slope −2, the inverse-square law.',
+  'lab.e.earthRef': 'Earth = 1',
+  'lab.e.spreadAlt':
+    'The same light through a window at distance d, 2d and 3d covers 1, 4 and 9 windows.',
+  'lab.e.spread.d': '{k}× the distance',
+  'lab.e.spread.f': '{a}× the area, flux ×{f}',
+  'lab.e.spreadCap':
+    'Double the distance and the same energy spreads over four times the area: the flux falls to a quarter.',
+  'lab.e.h.star': 'Star',
+  'lab.e.h.planet': 'Hypothetical planet',
+  'lab.e.h.zone': 'Habitable zone',
+  'lab.e.h.earth': 'The Earth, as a check',
+  'lab.e.h.bodies': 'Planets',
+  'lab.e.f.teff': 'Effective temperature',
+  'lab.e.f.radius': 'Radius',
+  'lab.e.f.luminosity': 'Luminosity',
+  'lab.e.f.luminosityNote':
+    'Stefan-Boltzmann: L = R² (T / T☉)⁴, with the nominal solar values.',
+  'lab.e.f.flux': 'Flux received',
+  'lab.e.f.fluxNote':
+    'Equal to {v} times the Earth’s flux, with {s0} W/m² as the reference.',
+  'lab.e.f.fluxEarth': 'Flux relative to the Earth',
+  'lab.e.earthFlux': '{v} × Earth',
+  'lab.e.f.teq': 'Equilibrium temperature',
+  'lab.e.f.teqNote':
+    'The radiating area is {r} times the absorbing cross-section. This is not a surface temperature.',
+  'lab.e.f.place': 'Position relative to the habitable zone',
+  'lab.e.f.placeNote':
+    'Being inside the zone is not a verdict of habitability: the zone assumes an Earth-mass planet with an Earth-like atmosphere.',
+  'lab.e.place.tooHot': 'Closer than the optimistic inner edge',
+  'lab.e.place.optimisticInner':
+    'Between the optimistic and conservative inner edges',
+  'lab.e.place.conservative': 'Inside the conservative zone',
+  'lab.e.place.optimisticOuter':
+    'Between the conservative and optimistic outer edges',
+  'lab.e.place.tooCold': 'Beyond the optimistic outer edge',
+  'lab.e.place.unknown': 'No zone calculated for this star',
+  'lab.e.f.conservative': 'Conservative zone',
+  'lab.e.f.optimistic': 'Optimistic zone',
+  'lab.e.range': '{a} to {b}',
+  'lab.e.f.edgeTemps': 'Equilibrium temperature at the edges: {a} and {b}.',
+  'lab.e.zoneNote':
+    'Edges from Kopparapu et al. (2014). The equilibrium temperature differs from one edge to the other and from one star to another: the zone is not a band between two temperatures.',
+  'lab.e.zoneOutOfDomain':
+    'The habitable zone is not calculated: the temperature {teff} K is outside the {min} to {max} K range where Kopparapu et al. (2014) is valid.',
+  'lab.e.zoneMissing': 'The habitable zone cannot be calculated for this star.',
+  'lab.e.kelvin': '{v} K',
+  'lab.e.kelvinPlus': '{k} K ({c} {unit})',
+  'lab.e.lsun': '{v} L☉',
+  'lab.e.rsun': '{v} R☉',
+  'lab.e.wm2': '{v} W/m²',
+  'lab.e.f.earthTeq': 'Equilibrium temperature of the Earth',
+  'lab.e.f.earthTeqNote':
+    'Bond albedo {a} (NASA fact sheet), uniform redistribution. The same sheet prints {nasa} K for the black-body temperature, a value that matches an albedo of {b}, not the one printed beside it.',
+  'lab.e.f.earthMeasured': 'Mean surface temperature of the Earth',
+  'lab.e.f.earthMeasuredNote':
+    'Measured (catalogue). The gap with the equilibrium temperature is not a calculation of the greenhouse effect: it only shows that an equilibrium temperature is not a surface temperature.',
+  'lab.e.bodiesSunNote':
+    'The same albedo and heat redistribution as above are applied to every planet. Their real Bond albedos are not in the catalogue, so these equilibrium temperatures are scenarios, not predictions for each planet.',
+  'lab.e.f.distance': 'Distance from the star',
+  'lab.e.f.measuredMean': 'Measured mean temperature',
+  'lab.e.f.teqScenario': 'Equilibrium temperature (scenario)',
+  'lab.e.f.teqScenarioNote':
+    'With your albedo and redistribution, not the planet’s own.',
+  'lab.e.f.meanFlux': 'Mean flux over the orbit',
+  'lab.e.eccUnknown':
+    'The eccentricity is not published: no circular orbit is assumed, so no mean flux is given.',
+  'lab.e.noAxis': 'The semi-major axis is not published for this planet.',
+  'lab.e.archiveCalc': 'Calculated by the archive',
+  'lab.e.archivePublished': 'Published value',
+  'lab.e.multiStar':
+    'The system has {n} stars; the flux counts the host star alone.',
+  'lab.e.source': 'NASA Exoplanet Archive, snapshot read on {date}. {citation}',
+  'lab.e.announce':
+    'Flux {flux} times the Earth’s, equilibrium temperature {teq} K, {place}.',
+  'lab.e.assume1':
+    'Equilibrium temperature: the planet absorbs (1 − A) of the flux on its cross-section and radiates as a grey body over the radiating area, with no atmosphere and no greenhouse effect.',
+  'lab.e.assume2':
+    'It is not a surface temperature: the Earth is about 255 K at equilibrium and 288 K measured.',
+  'lab.e.assume3':
+    'The habitable zone is the range where an Earth-mass planet with an N₂, CO₂ and H₂O atmosphere could keep liquid water (Kopparapu et al. 2014, valid from 2600 to 7200 K). A planet in it is not declared habitable.',
+  'lab.e.assume4':
+    'The inverse-square law holds for a point source seen from far away. The planet’s orbit is taken as a circle at its distance unless an eccentricity is published.',
+  'lab.e.assume5':
+    'A free star takes any temperature and radius, even combinations no real star has: it is a hypothetical scenario, drawn with a dashed mark. Real stars come from the NASA Exoplanet Archive snapshot, read only when you pick one.',
+  'lab.e.assume6':
+    'Reference constants: the nominal solar irradiance (IAU 2015 Resolution B3) and the Stefan-Boltzmann constant (CODATA 2018). They are not in the catalogue.',
   // ── fin du laboratoire ──
   // ── transit et phase (GAL-TRANSIT-PHASE-001) ──
   'tr.nominal':

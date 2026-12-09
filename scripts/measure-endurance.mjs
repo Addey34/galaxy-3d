@@ -1,4 +1,4 @@
-/* global console, process, window, document, localStorage, performance */
+/* global console, process, window, document, localStorage, performance, URL */
 /**
  * ENDURANCE : UNE SESSION PROLONGÉE, CYCLE APRÈS CYCLE (GAL-DEVICE-QUALIFICATION-001, axe B). Hors `verify`, hors CI.
  *
@@ -33,6 +33,21 @@ const SOFTWARE = args.includes('--software');
 const JSON_OUT = flag('--json', null);
 // `--families A,B,C,D,E` : ne rejouer que certaines familles (dichotomie d'une croissance, cf. la doc d'architecture).
 const FAMILIES = flag('--families', 'A,B,C,D,E').split(',');
+// Hôtes hors périmètre de la session, coupés comme `netBlock`. Le service de données de Galaxy
+// (`galaxy-data.adrianguichard.dev`) n'en fait partie que pour une cible LOCALE : en production c'est l'origine des
+// éphémérides et des tuiles cuites, la couper empêche l'inspection 3D et la surface de s'exercer (qualification
+// du 2026-12-09 : l'inspection de Parker expirait, la surface n'était pas exercée).
+const PRODUCTION_TARGET = /(^|\.)adrianguichard\.dev$/.test(
+  new URL(ORIGIN).hostname
+);
+const OUT_OF_SCOPE_HOSTS = [
+  '**open-meteo.com/**',
+  '**earthquake.usgs.gov/**',
+  '**eonet.gsfc.nasa.gov/**',
+  ...(PRODUCTION_TARGET ? [] : ['**galaxy-data.adrianguichard.dev/**']),
+  '**gibs.earthdata.nasa.gov/**',
+  '**earthdata.nasa.gov/**',
+];
 const DATE = '2026-09-15T11:00:00Z';
 const RADIUS_KM = 6371;
 const STATIONS = { near: 1.15, mid: 3, beyond: 10 };
@@ -61,15 +76,7 @@ await context.addInitScript(() => {
   );
 });
 const page = await context.newPage();
-// Hôtes hors périmètre de la session (météo, événements de la Terre, service de données) : coupés, comme `netBlock`.
-for (const pattern of [
-  '**open-meteo.com/**',
-  '**earthquake.usgs.gov/**',
-  '**eonet.gsfc.nasa.gov/**',
-  '**galaxy-data.adrianguichard.dev/**',
-  '**gibs.earthdata.nasa.gov/**',
-  '**earthdata.nasa.gov/**',
-])
+for (const pattern of OUT_OF_SCOPE_HOSTS)
   await page.route(pattern, (route) => route.abort());
 const errors = [];
 page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));

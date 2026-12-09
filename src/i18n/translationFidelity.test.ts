@@ -237,6 +237,28 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'lab.s.axis.linear': '« Linear » s’écrit pareil en anglais et en portugais',
   'lab.o.ratio21':
     'Europa / Io : les deux noms s’écrivent pareil en anglais et en portugais',
+  // Lumière et éclipses, énergie stellaire (GAL-SCIENCE-LAB-002).
+  'lab.l.h.phase': '« Phase » s’écrit pareil en anglais et en français',
+  'lab.l.f.phaseName': '« Phase » s’écrit pareil en anglais et en français',
+  'lab.l.f.solarKind': '« Type » s’écrit pareil en anglais et en français',
+  'lab.l.f.lunarKind': '« Type » s’écrit pareil en anglais et en français',
+  'lab.l.f.magnitude':
+    '« Magnitude » s’écrit pareil en anglais, en français et en portugais',
+  'lab.l.umbra':
+    '« Umbra » s’écrit pareil en anglais et en espagnol et portugais',
+  'lab.l.penumbra':
+    '« Penumbra » s’écrit pareil en anglais, en espagnol et en portugais',
+  'lab.l.kind.solar.total':
+    '« total » s’écrit pareil en anglais, espagnol et portugais',
+  'lab.l.kind.lunar.total':
+    '« total » s’écrit pareil en anglais, espagnol et portugais',
+  'lab.l.pct':
+    'un nombre et « % » collé : même écriture en anglais et en portugais',
+  'lab.e.kelvin': 'un nombre et « K », l’unité du SI',
+  'lab.e.kelvinPlus': 'des kelvins et des degrés : unités du SI',
+  'lab.e.lsun': 'un nombre et « L☉ », le symbole de la luminosité solaire',
+  'lab.e.rsun': 'un nombre et « R☉ », le symbole du rayon solaire',
+  'lab.e.wm2': 'un nombre et « W/m² », l’unité du SI',
 };
 
 const OTHER_LOCALES = LOCALES.filter(

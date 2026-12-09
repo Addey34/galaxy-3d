@@ -25,6 +25,8 @@
   flex: 0 0 auto;
   padding: 4px var(--sp-3) var(--sp-2);
   overflow-x: auto;
+  /* Cinq onglets : sur un petit écran ils passent à la ligne au lieu de se cacher derrière un défilement. */
+  flex-wrap: wrap;
 }
 .lab-tab {
   flex: 1 1 auto;
@@ -585,6 +587,16 @@
   .lab-axis .lab-stage-sub {
     font-size: 17px;
   }
+  /* Les schémas de la lumière et de l'énergie se réduisent avec leur boîte : leur texte se regrossit. */
+  .lab-nodebar .lab-svg-text,
+  .lab-energy-axis .lab-svg-text,
+  .lab-energy-flux .lab-svg-text,
+  .lab-energy-spread .lab-svg-text {
+    font-size: 9.5px;
+  }
+  .lab-light-svg .lab-svg-text {
+    font-size: 9px;
+  }
 }
 
 /* ── poursuivre : visites qui rejoignent les mondes montrés ── */
@@ -601,5 +613,216 @@
 .lab-follow-tour {
   max-width: 100%;
   text-align: left;
+  white-space: normal;
+}
+
+/* ── lumière et éclipses, énergie stellaire (GAL-SCIENCE-LAB-002) ──
+   Les teintes ne portent jamais seules l'information : chaque bande, chaque marque a un mot, une forme ou un trait
+   (plein, pointillé) qui la distingue. Un scénario hypothétique est un losange à contour pointillé ; un objet publié, un
+   disque plein. */
+.lab-light-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--sp-3);
+}
+.lab-light-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  min-width: 0;
+}
+.lab-light-svg {
+  max-height: 16rem;
+}
+.lab-svg-text {
+  fill: var(--ink-dim);
+  font-size: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.lab-nodebar .lab-svg-text,
+.lab-energy-axis .lab-svg-text,
+.lab-energy-flux .lab-svg-text,
+.lab-energy-spread .lab-svg-text {
+  font-size: 7.5px;
+}
+.lab-controls[hidden] {
+  display: none;
+}
+.lab-svg-text--mid {
+  text-anchor: middle;
+}
+.lab-svg-text--end {
+  text-anchor: end;
+}
+.lab-light-svg .lab-ground,
+.lab-energy-axis .lab-ground {
+  stroke: var(--ink-dim);
+  stroke-width: 1.4;
+}
+.lab-earth.lab-dark {
+  fill: #0f2036;
+  stroke: #9fc3ff;
+  stroke-width: 0.8;
+}
+.lab-earth.lab-lit {
+  fill: #6da6f2;
+}
+.lab-moon-disc.lab-dark {
+  fill: #252a35;
+  stroke: #cfd6e4;
+  stroke-width: 0.8;
+}
+.lab-moon-disc.lab-lit {
+  fill: #e9e4d4;
+}
+.lab-ray {
+  stroke: #ffcf5a;
+  stroke-width: 1.4;
+}
+.lab-node-mark {
+  fill: #ffc857;
+  stroke: #0b0e16;
+  stroke-width: 0.6;
+}
+.lab-phase-dark {
+  fill: #171c28;
+  stroke: #cfd6e4;
+  stroke-width: 1.2;
+}
+.lab-phase-lit {
+  fill: #efe9d6;
+}
+.lab-sun-disc {
+  fill: #ffc94a;
+}
+.lab-sun-outline {
+  fill: none;
+  stroke: #fff3c4;
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+.lab-moon-sky {
+  fill: #0a0d16;
+  stroke: #cfd6e4;
+  stroke-width: 1.6;
+}
+.lab-moon-sky--lit {
+  fill: #d9d4c4;
+  stroke: #ffffff;
+}
+.lab-penumbra {
+  fill: rgba(0, 0, 0, 0.28);
+  stroke: #9fb4d9;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.lab-umbra {
+  fill: rgba(0, 0, 0, 0.5);
+  stroke: #9fb4d9;
+  stroke-width: 1.5;
+}
+.lab-arrow {
+  fill: none;
+  stroke: #9fb4d9;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.lab-band-track {
+  fill: rgba(255, 255, 255, 0.07);
+}
+.lab-band--solarEarth {
+  fill: rgba(255, 200, 87, 0.35);
+}
+.lab-band--lunar {
+  fill: rgba(120, 170, 255, 0.55);
+}
+.lab-band--solarGeo {
+  fill: rgba(255, 200, 87, 0.95);
+}
+.lab-marker-head {
+  fill: var(--ink);
+}
+.lab-rarity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.lab-rarity-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.lab-rarity-line {
+  margin: 0;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.lab-hz {
+  stroke: #5dd68c;
+  stroke-width: 1;
+}
+.lab-hz--conservative {
+  fill: rgba(93, 214, 140, 0.45);
+}
+.lab-hz--optimistic {
+  fill: rgba(93, 214, 140, 0.16);
+  stroke-dasharray: 3 2;
+}
+.lab-pub-mark {
+  fill: #e0ecff;
+  stroke: #0b0e16;
+  stroke-width: 0.8;
+}
+.lab-scn-mark {
+  fill: rgba(255, 200, 87, 0.25);
+  stroke: #ffc857;
+  stroke-width: 1.6;
+  stroke-dasharray: 2 1.5;
+}
+.lab-freeze {
+  stroke: #7fd7ff;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}
+.lab-earth-line {
+  stroke: #6da6f2;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.lab-spread-cell {
+  fill: rgba(255, 200, 87, 0.18);
+  stroke: rgba(255, 200, 87, 0.7);
+  stroke-width: 0.8;
+}
+.lab-spread-cell--lit {
+  fill: rgba(255, 200, 87, 0.8);
+}
+.lab-tag--reference {
+  color: #b79cff;
+}
+.lab-tag--scenario {
+  color: #ffa36b;
+  border-style: dashed;
+}
+.lab-energy-bodies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.lab-energy-source {
+  overflow-wrap: anywhere;
+}
+.lab-presets button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.lab-follow-activity {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  text-align: left;
+  text-decoration: none;
   white-space: normal;
 }
