@@ -218,13 +218,10 @@ test('the measure card: loads on demand, reads the attached relief, never invent
       'pt-BR': 'Medir o relevo',
     };
     for (const [locale, title] of Object.entries(titles)) {
-      await page.evaluate(
-        (code) =>
-          import('/src/i18n/index.ts').then((module) =>
-            module.setLocale(code as 'fr')
-          ),
-        locale
-      );
+      // Le sélecteur vit dans le popover d'aide : l'événement est envoyé à l'élément, sans l'ouvrir.
+      await page
+        .locator(`#lang-switch .lang-btn[data-locale="${locale}"]`)
+        .dispatchEvent('click');
       await expect(card.locator('.bi-name')).toHaveText(title, {
         timeout: 15_000,
       });
