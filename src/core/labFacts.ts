@@ -32,7 +32,21 @@ import type {
  * résultat d'un calcul sur des paramètres HYPOTHÉTIQUES choisis par la personne, jamais un objet publié.
  */
 export type LabNature =
-  'measured' | 'derived' | 'calculated' | 'reference' | 'scenario';
+  | 'measured'
+  | 'derived'
+  | 'calculated'
+  | 'reference'
+  | 'scenario'
+  | 'archiveCalculated';
+
+/**
+ * La nature d'une valeur lue dans l'instantané de l'archive des exoplanètes (GAL-SURFACE-SCIENCE-001, annexe) : l'archive
+ * marque PAR VALEUR celles qu'elle a calculées elle-même à partir d'autres paramètres publiés. Une telle valeur n'est
+ * ni une mesure ni un calcul du laboratoire : elle a sa nature, et l'écran ne l'appelle pas « mesurée ».
+ */
+export function archiveNature(computedByArchive: boolean): LabNature {
+  return computedByArchive ? 'archiveCalculated' : 'measured';
+}
 
 export interface LabQuantity {
   readonly value: number;

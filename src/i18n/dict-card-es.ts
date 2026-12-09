@@ -910,6 +910,7 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Cambia la estrella, la distancia de un planeta y su albedo, y observa el flujo que recibe, su temperatura de equilibrio y su posición respecto de la zona habitable.',
   'lab.nature.reference': 'Constante de referencia publicada',
   'lab.nature.scenario': 'Escenario hipotético',
+  'lab.nature.archiveCalculated': 'Calculado por el archivo',
   'lab.follow.activity': 'Ficha de clase (imprimible)',
   'lab.l.intro':
     'Tres esferas y dos ángulos: dónde está la Luna en su órbita alrededor de la Tierra (su elongación respecto del Sol) y a qué distancia está del nodo donde su órbita cruza la eclíptica. La fase, la alineación y la sombra se derivan de estos dos ángulos y de dos distancias.',
@@ -1444,4 +1445,92 @@ export const cardEs: Record<CardMessageKey, string> = {
   'deep.card.unframed': 'Campo de visión restablecido',
   'deep.card.distanceSource':
     'Distancia: {ref}, leída el {date}. El catálogo en sí no tiene ninguna.',
+  'measure.title': 'Medir el relieve',
+  'measure.trigger': 'Medir el relieve',
+  'measure.trigger.note':
+    'Elige dos puntos de la superficie y lee la distancia, el perfil de altitud y las pendientes, a partir de los datos de elevación publicados.',
+  'measure.hint.pickA':
+    'Haz clic en la superficie para colocar el punto A, o introduce coordenadas más abajo.',
+  'measure.hint.pickB': 'Ahora haz clic en el punto B.',
+  'measure.hint.restart':
+    'Un nuevo clic empieza de nuevo desde un nuevo punto A.',
+  'measure.noSource':
+    'El relieve de este cuerpo no está cargado. Acércate a su superficie (a unos ocho radios) con las imágenes de superficie activadas.',
+  'measure.approach': 'Acercarse',
+  'measure.pointA': 'Punto A',
+  'measure.pointB': 'Punto B',
+  'measure.coords': 'Introducir coordenadas',
+  'measure.apply': 'Medir entre estos puntos',
+  'measure.undo': 'Quitar el último punto',
+  'measure.clear': 'Borrar',
+  'measure.busy': 'Leyendo los datos de elevación…',
+  'measure.error.samePoint': 'Los dos puntos coinciden.',
+  'measure.error.antipodal':
+    'Los dos puntos son opuestos: el camino más corto no está definido. Mueve uno de ellos.',
+  'measure.error.noRelief': 'Ningún dato de elevación cubre estos puntos.',
+  'measure.error.read':
+    'No se pudieron leer los datos de elevación. Inténtalo de nuevo.',
+  'measure.row.distance': 'Distancia sobre la superficie de referencia',
+  'measure.row.distance.form':
+    'El cuerpo está achatado un {pct} %: se usa la figura del cuerpo, a lo largo del círculo máximo entre los puntos.',
+  'measure.row.straight': 'Línea recta a través del espacio',
+  'measure.row.profile': 'Longitud a lo largo del relieve',
+  'measure.row.delta': 'Diferencia de altitud (B menos A)',
+  'measure.row.delta.detail': 'A: {a}, B: {b}',
+  'measure.row.min': 'Punto más bajo',
+  'measure.row.max': 'Punto más alto',
+  'measure.row.at': 'a {distance} de A',
+  'measure.row.slopeNet': 'Pendiente media, de A a B',
+  'measure.row.slopeMax': 'Pendiente más pronunciada',
+  'measure.row.slopeMax.detail': 'entre muestras separadas {baseline}',
+  'measure.unavailable': 'no disponible',
+  'measure.why.gaps': 'Una parte del perfil no tiene medición.',
+  'measure.why.endpoint': 'Uno de los dos puntos no tiene medición.',
+  'measure.why.none': 'Ningún punto del perfil tiene medición.',
+  'measure.why.underResolved': 'Los puntos están más cerca que la resolución.',
+  'measure.res.native': 'Datos de origen: un valor cada {value}',
+  'measure.res.nativeUnknown': 'Datos de origen: resolución no declarada',
+  'measure.res.served': 'Cuadrícula servida: un nodo cada {value}',
+  'measure.res.quantum': 'Paso de los valores almacenados: {value}',
+  'measure.res.effective':
+    'Resolución efectiva: {value} (muestras del perfil cada {step})',
+  'measure.ref.sphere':
+    'Las alturas se cuentan sobre una esfera de referencia de radio {radius}, aquella respecto a la cual se publican los datos. No es un nivel del mar.',
+  'measure.ref.ellipsoid':
+    'Las alturas se cuentan sobre el elipsoide de referencia del cuerpo ({axes} km). No es ni un nivel del mar ni un geoide.',
+  'measure.ref.geoid':
+    'Los datos también contienen la ondulación del geoide ({low} a {high}): al nivel del mar una altura lee ese valor, no cero.',
+  'measure.cov.transition':
+    '{count} muestras están en una transición hacia la esfera de referencia: interpoladas, no medidas.',
+  'measure.cov.none':
+    '{count} muestras no tienen ninguna medición: no se da altura para ellas.',
+  'measure.cov.unavailable': '{count} muestras no se pudieron leer.',
+  'measure.limit.underResolved':
+    'Los dos puntos están más cerca que la resolución: se dan sus alturas, sin pendiente.',
+  'measure.limit.levelReduced':
+    'Un perfil largo: no se leyó el nivel de detalle más fino, para limitar el número de solicitudes, así que la resolución es más gruesa que la mejor disponible.',
+  'measure.limit.filled':
+    'Alrededor del {pct} % de este producto está rellenado donde no se midió nada. Las celdas rellenadas no están localizadas: un punto puede ser una de ellas.',
+  'measure.exaggeration': 'Escala vertical exagerada {factor} veces',
+  'measure.section.resolution': 'Resolución',
+  'measure.section.reference': 'Referencia de las alturas',
+  'measure.section.limits': 'Conviene saber',
+  'measure.chart.label':
+    'Perfil de altitud, de {distance} de largo, del punto A al punto B. Usa las flechas izquierda y derecha para recorrerlo.',
+  'measure.chart.cursor': '{distance} desde A: {height} ({coords})',
+  'measure.chart.cursor.none': '{distance} desde A: sin medición ({coords})',
+  'measure.table.summary': 'Valores a lo largo del perfil',
+  'measure.table.distance': 'Distancia desde A',
+  'measure.table.height': 'Altura',
+  'measure.table.nature': 'Naturaleza',
+  'measure.nature.measured': 'medida',
+  'measure.nature.transition': 'transición',
+  'measure.nature.none': 'sin medición',
+  'measure.nature.unavailable': 'no disponible',
+  'measure.source': 'Datos de elevación: {title}',
+  'measure.credit': 'Crédito: {credit}',
+  'measure.announce.point': 'Punto {which} colocado en {coords}.',
+  'measure.announce.result':
+    'Distancia {distance}, diferencia de altitud {delta}.',
+  'measure.announce.cleared': 'Medición borrada.',
 };

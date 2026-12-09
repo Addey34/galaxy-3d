@@ -21,4 +21,6 @@ export interface ObservationActions {
   openNeighbourhood(): void;
   /** Ouvre le laboratoire scientifique (GAL-SCIENCE-LAB-001), au besoin sur un monde ou une expérience. */
   openLab(request?: LabRequest): void;
+  /** Ouvre la mesure du relief (GAL-SURFACE-SCIENCE-001) sur ce corps ; la caméra s'approche si son relief manque. */
+  openMeasure(body: string): void;
 }

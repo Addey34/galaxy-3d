@@ -16,7 +16,7 @@
  * du laboratoire ni au démarrage ; aucun second catalogue. Pas d'animation : rien à arrêter à la fermeture, sauf la
  * lecture réseau en cours, que `dispose` abandonne (jeton).
  */
-import { labFact, type LabResult } from '@/core/labFacts';
+import { archiveNature, labFact, type LabResult } from '@/core/labFacts';
 import {
   ARCHIVE_STAR_PRESETS,
   bondAlbedoForTemperature,
@@ -799,7 +799,12 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
                   quantity: { ...sunTempFact.quantity, value: s.teffK },
                 }
               : sunTempFact
-            : quantityResult(s.teffK, starNature),
+            : quantityResult(
+                s.teffK,
+                state.starId === 'custom'
+                  ? starNature
+                  : archiveNature(archive?.teffCalc ?? false)
+              ),
         format: (v) => t('lab.e.kelvin', { v: formatDecimals(v, 0) }),
         note:
           archive && state.starId !== 'sun' && state.starId !== 'custom'
@@ -818,7 +823,12 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
                   quantity: { ...sunRadiusFact.quantity, value: s.radiusSun },
                 }
               : sunRadiusFact
-            : quantityResult(s.radiusSun, starNature),
+            : quantityResult(
+                s.radiusSun,
+                state.starId === 'custom'
+                  ? starNature
+                  : archiveNature(archive?.radiusCalc ?? false)
+              ),
         format: (v) => t('lab.e.rsun', { v: formatSignificant(v, 3) }),
         note:
           archive && state.starId !== 'sun' && state.starId !== 'custom'
@@ -930,7 +940,8 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
       t('lab.e.h.earth'),
       figure({
         label: t('lab.e.f.earthTeq'),
-        result: quantityResult(earthTeq, 'reference'),
+        // Calculée ICI à partir de l'éclairement solaire et de l'albédo de Bond publié : pas une constante publiée.
+        result: quantityResult(earthTeq, 'calculated'),
         format: kelvin,
         note: t('lab.e.f.earthTeqNote', {
           b: formatDecimals(
@@ -1043,7 +1054,7 @@ function mount(host: HTMLElement, ctx: LabContext): LabInstance {
       article.append(
         figure({
           label: t('lab.e.f.distance'),
-          result: quantityResult(planet.axisAu, 'measured'),
+          result: quantityResult(planet.axisAu, archiveNature(planet.axisCalc)),
           format: au,
           note: planet.axisCalc
             ? t('lab.e.archiveCalc')

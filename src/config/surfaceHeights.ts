@@ -87,6 +87,13 @@ export interface HeightManifest {
     renderRadiusKm: number;
     radiiKm: readonly [number, number, number] | null;
   };
+  /** Ellipsoïde de référence propre au produit (Encelade : triaxial), `null` quand il n'en déclare pas. */
+  elevationReference?: {
+    kind: string;
+    radiiKm: readonly [number, number, number];
+  } | null;
+  /** Ondulation du géoïde que le cuiseur a ajoutée aux hauteurs (la Terre), `null` ailleurs. */
+  geoid?: { minimumMetres: number; maximumMetres: number } | null;
 }
 
 function toSet(fiche: HeightfieldSetProduct): SurfaceHeightSet {
@@ -195,6 +202,8 @@ interface RawManifest {
   elevationMetres?: { minimum?: unknown; maximum?: unknown };
   figureFloorRatio?: unknown;
   figure?: { source?: unknown; renderRadiusKm?: unknown; radiiKm?: unknown };
+  elevationReference?: { kind?: unknown; radiiKm?: unknown };
+  geoid?: { minimumMetres?: unknown; maximumMetres?: unknown };
 }
 
 /**
@@ -259,6 +268,7 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
       levels?: unknown;
       global?: unknown;
       bounds?: unknown;
+      sourcePixelsPerDegree?: unknown;
       filled?: { fraction?: unknown };
       measurement?: {
         measuredFraction?: unknown;
@@ -273,6 +283,12 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
           number(level, `couverture ${rank} : niveau`, 0)
         )
       : [number(record.level, `couverture ${rank} : niveau`, 0)];
+    // Finesse de la SOURCE, déclarée par le cuiseur : la mesure native que la grille servie peut sur-échantillonner.
+    const native =
+      typeof record.sourcePixelsPerDegree === 'number' &&
+      record.sourcePixelsPerDegree > 0
+        ? { sourcePixelsPerDegree: record.sourcePixelsPerDegree }
+        : {};
     const fraction = record.filled?.fraction;
     const filled =
       typeof fraction === 'number' && fraction > 0 && fraction < 1
@@ -304,7 +320,8 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
           },
         }
       : {};
-    if (record.global === true) return { levels, ...filled, ...measurement };
+    if (record.global === true)
+      return { levels, ...native, ...filled, ...measurement };
     const bounds = record.bounds as
       | { west?: unknown; east?: unknown; south?: unknown; north?: unknown }
       | undefined;
@@ -337,6 +354,7 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
         : {};
     return {
       levels,
+      ...native,
       ...(typeof name === 'string' ? { areaName: name, ...disk } : {}),
       bounds: {
         west: number(bounds.west, `couverture ${rank} : ouest`, -180),
@@ -390,6 +408,24 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
           ) as unknown as [number, number, number])
         : null,
     },
+    elevationReference:
+      Array.isArray(data.elevationReference?.radiiKm) &&
+      data.elevationReference.radiiKm.length === 3
+        ? {
+            kind: String(data.elevationReference.kind ?? ''),
+            radiiKm: (data.elevationReference.radiiKm as unknown[]).map((r) =>
+              number(r, 'demi-axe de référence', Number.MIN_VALUE)
+            ) as unknown as [number, number, number],
+          }
+        : null,
+    geoid:
+      typeof data.geoid?.minimumMetres === 'number' &&
+      typeof data.geoid.maximumMetres === 'number'
+        ? {
+            minimumMetres: data.geoid.minimumMetres,
+            maximumMetres: data.geoid.maximumMetres,
+          }
+        : null,
   };
 }
 

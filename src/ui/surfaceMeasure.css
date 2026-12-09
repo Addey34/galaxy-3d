@@ -1,0 +1,269 @@
+/* Mesure du relief (GAL-SURFACE-SCIENCE-001) : la carte réutilise le gabarit de l'inspecteur (`.surface--inspector`,
+   `.wi-*`, dans le CSS du démarrage) ; ici seulement ce qui lui est propre. Chargée avec le morceau. */
+body.sm-armed canvas {
+  cursor: crosshair;
+}
+.surface--measure {
+  display: flex;
+  flex-direction: column;
+}
+.surface--measure[hidden] {
+  display: none;
+}
+.sm-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: var(--sp-2);
+}
+.sm-hint,
+.sm-problem,
+.sm-busy {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.sm-problem {
+  color: var(--warn, #ffb38a);
+}
+.sm-hint[hidden],
+.sm-problem[hidden],
+.sm-busy[hidden],
+.sm-approach[hidden],
+.sm-points[hidden],
+.sm-actions[hidden],
+.sm-coords[hidden],
+.sm-results[hidden] {
+  display: none;
+}
+.sm-points {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sm-point {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: 0.8125rem;
+}
+.sm-point[data-set='false'] {
+  opacity: 0.6;
+}
+.sm-point-name {
+  font-weight: 600;
+}
+.sm-point-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.sm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.sm-coords > summary {
+  cursor: pointer;
+  min-height: var(--control-h);
+  display: flex;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.sm-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.sm-apply {
+  grid-column: 1 / -1;
+}
+.sm-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.sm-chart {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm, 6px);
+  background: rgba(255, 255, 255, 0.03);
+  touch-action: pan-y;
+}
+.sm-chart:focus-visible {
+  outline: 2px solid var(--focus, #fff);
+  outline-offset: 2px;
+}
+.sm-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sm-grid {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 0.5;
+}
+.sm-tick {
+  fill: currentColor;
+  font-size: 7px;
+  opacity: 0.75;
+}
+.sm-tick--end {
+  font-weight: 700;
+  opacity: 1;
+}
+.sm-profile {
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* Ce qui n'est pas une mesure ne se dessine jamais comme un trait : des bandes hachurées et nommées. */
+.sm-band {
+  fill: rgba(255, 255, 255, 0.1);
+}
+.sm-band--transition {
+  fill: rgba(255, 200, 120, 0.2);
+}
+.sm-band--unavailable {
+  fill: rgba(255, 90, 90, 0.2);
+}
+.sm-cursor-line {
+  stroke: #fff;
+  stroke-width: 0.75;
+  stroke-dasharray: 2 2;
+}
+.sm-cursor-dot {
+  fill: #fff;
+  stroke: rgba(0, 0, 0, 0.6);
+}
+.sm-readout {
+  margin: 0;
+  min-height: 2.6em;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.sm-exaggeration {
+  margin: 0;
+}
+.sm-exaggeration[hidden] {
+  display: none;
+}
+.sm-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+}
+.sm-rows dt {
+  margin-top: var(--sp-2);
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+.sm-rows dd {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sm-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sm-detail {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+.sm-rows dd[data-available='false'] .sm-value {
+  font-weight: 400;
+  font-style: italic;
+  opacity: 0.8;
+}
+.sm-section h3 {
+  margin: 0 0 var(--sp-1);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.sm-section p {
+  margin: 0 0 var(--sp-1);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.sm-table > summary {
+  cursor: pointer;
+  min-height: var(--control-h);
+  display: flex;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.sm-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.sm-table th,
+.sm-table td {
+  padding: 2px var(--sp-2);
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  overflow-wrap: anywhere;
+}
+/* Le tracé dans la scène : un seul <svg> plein écran, sans aucun geste volé. */
+.sm-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 22;
+  pointer-events: none;
+  overflow: visible;
+}
+.sm-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
+}
+.sm-line--gap {
+  stroke-dasharray: 3 5;
+  stroke-width: 1.5;
+  stroke: rgba(255, 200, 120, 0.95);
+}
+.sm-pin circle {
+  fill: rgb(var(--accent));
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.sm-pin text {
+  fill: #000;
+  font:
+    700 9px/1 system-ui,
+    sans-serif;
+}
+.sm-cursor {
+  fill: #fff;
+  stroke: rgba(0, 0, 0, 0.7);
+  stroke-width: 1.5;
+}
+@media (max-width: 768px) {
+  .surface--measure .sm-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .sm-line,
+  .sm-profile {
+    stroke: CanvasText;
+  }
+}
