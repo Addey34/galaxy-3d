@@ -185,11 +185,17 @@ test('énergie : la loi en inverse du carré, l’albédo et la zone habitable',
     .poll(async () => Number(await root.getAttribute('data-teq')))
     .toBeLessThan(teqBefore - 20);
 
-  // Les natures sont dites : scénario, référence, et la température n'est pas une température de surface.
+  // Les natures sont dites : scénario, et la température d'équilibre de la Terre est CALCULÉE par le laboratoire
+  // (éclairement solaire et albédo de Bond publié), non une constante publiée : GAL-SURFACE-SCIENCE-001.
   await expect(root.locator('.lab-tag--scenario').first()).toHaveText(
     'Hypothetical scenario'
   );
-  await expect(root.locator('.lab-tag--reference').first()).toBeVisible();
+  await expect(
+    root
+      .locator('.lab-fig')
+      .filter({ hasText: 'Equilibrium temperature of the Earth' })
+      .locator('.lab-tag--calculated')
+  ).toHaveText('Calculated by the lab');
   await expect(root).toContainText('This is not a surface temperature');
   // La Terre sert de vérification : 255,1 K calculé et la valeur imprimée par la NASA, nommée à part.
   await expect(root).toContainText('254.0 K');
