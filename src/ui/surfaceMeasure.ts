@@ -43,11 +43,8 @@ import {
   lengthText,
   type DisplayContext,
 } from '@/core/measureDisplay';
-import {
-  MeasureAborted,
-  measureProfile,
-  type MeasureOk,
-} from '@/core/surfaceMeasure';
+import { createMeasureLifecycle } from '@/core/measureLifecycle';
+import type { MeasureOk } from '@/core/surfaceMeasure';
 import { referenceRadiusKm, type GeoPoint } from '@/core/surfaceGeodesy';
 import {
   bodyCenter,
@@ -140,11 +137,14 @@ export async function setupSurfaceMeasure(
   let points: GeoPoint[] = [];
   let result: MeasureOk | null = null;
   let chart: ChartModel | null = null;
-  let busy = false;
   let errorText: string | null = null;
   let cursor: number | null = null;
-  let run = 0;
-  let controller: AbortController | null = null;
+  // Mesure en vol, identité du relief auquel elle appartient : `core/measureLifecycle` (testé) en est propriétaire.
+  const life = createMeasureLifecycle();
+  // Le titre et le crédit du relief qui a PRODUIT le résultat affiché, jamais ceux du relief courant.
+  let provenance: { title: string; credit: string } | null = null;
+  // L'attachement dont on écoute l'abandon : le moteur l'abandonne à chaque changement de relief.
+  let watched: AbortSignal | null = null;
   let opener: HTMLElement | null = null;
   let lastPoll = 0;
   let sourceSeen = false;
@@ -576,15 +576,14 @@ export async function setupSurfaceMeasure(
     );
 
     renderTable(result, ctx);
-    const source = currentSource();
-    sourceLine.textContent = source
-      ? t('measure.source', { title: source.title })
+    sourceLine.textContent = provenance
+      ? t('measure.source', { title: provenance.title })
       : '';
-    creditLine.textContent = source
-      ? t('measure.credit', { credit: source.credit })
+    creditLine.textContent = provenance
+      ? t('measure.credit', { credit: provenance.credit })
       : '';
-    sourceLine.hidden = !source;
-    creditLine.hidden = !source;
+    sourceLine.hidden = !provenance;
+    creditLine.hidden = !provenance;
   }
 
   function renderTable(measure: MeasureOk, ctx: DisplayContext): void {
@@ -624,8 +623,8 @@ export async function setupSurfaceMeasure(
   function render(): void {
     renderStatic();
     renderHint();
-    busyLine.hidden = !busy;
-    busyLine.textContent = busy ? t('measure.busy') : '';
+    busyLine.hidden = !life.busy;
+    busyLine.textContent = life.busy ? t('measure.busy') : '';
     problem.hidden = errorText === null;
     problem.textContent = errorText ?? '';
     renderResults();
@@ -633,10 +632,7 @@ export async function setupSurfaceMeasure(
 
   // ---- la mesure
   function invalidate(): void {
-    run += 1;
-    controller?.abort();
-    controller = null;
-    busy = false;
+    life.invalidate();
   }
 
   function resetResult(): void {
@@ -644,43 +640,66 @@ export async function setupSurfaceMeasure(
     chart = null;
     cursor = null;
     errorText = null;
+    provenance = null;
+  }
+
+  /** Le relief a changé : rien de ce qui venait de l'ancien ne reste (résultat, mesure en vol, provenance). */
+  function dropForeignState(): void {
+    resetResult();
+    render();
+  }
+
+  /** Le moteur abandonne l'attachement à chaque changement de relief : on le sait AU MOMENT où il change. */
+  const onAttachmentAborted = (): void => {
+    // Au moment de l'abandon le moteur n'a pas encore posé le nouveau relief : relire à la fin de la pile.
+    queueMicrotask(() => {
+      if (disposed) return;
+      if (life.sync(currentSource()?.attachment ?? null)) dropForeignState();
+    });
+  };
+
+  function watch(signal: AbortSignal): void {
+    if (watched === signal) return;
+    watched?.removeEventListener('abort', onAttachmentAborted);
+    watched = signal;
+    signal.addEventListener('abort', onAttachmentAborted, { once: true });
   }
 
   async function measure(): Promise<void> {
     const source = currentSource();
     if (!source || points.length < 2) return;
-    invalidate();
     resetResult();
-    const mine = run;
-    const abort = new AbortController();
-    controller = abort;
-    busy = true;
+    watch(source.attachment);
+    const pending = life.start(
+      source,
+      points[0]!,
+      points[1]!,
+      () => currentSource()?.attachment ?? null
+    );
     render();
-    try {
-      const outcome = await measureProfile(source, points[0]!, points[1]!, {
-        signal: abort.signal,
-      });
-      if (mine !== run || disposed) return;
-      busy = false;
-      if (outcome.status === 'error') {
-        errorText = t(`measure.error.${outcome.reason}`);
-      } else {
-        result = outcome;
-        const ctx = context();
-        getAnnouncer().announce(
-          t('measure.announce.result', {
-            distance: lengthText(outcome.distance.referenceKm, ctx),
-            delta:
-              outcome.elevation.deltaM === null
-                ? t('measure.unavailable')
-                : heightText(outcome.elevation.deltaM, ctx),
-          })
-        );
-      }
-    } catch (error) {
-      if (error instanceof MeasureAborted || mine !== run || disposed) return;
-      busy = false;
+    const outcome = await pending;
+    if (disposed || outcome.kind === 'superseded') return;
+    if (outcome.kind === 'detached') {
+      dropForeignState();
+      return;
+    }
+    if (outcome.kind === 'failed') {
       errorText = t('measure.error.read');
+    } else if (outcome.result.status === 'error') {
+      errorText = t(`measure.error.${outcome.result.reason}`);
+    } else {
+      result = outcome.result;
+      provenance = { title: source.title, credit: source.credit };
+      const ctx = context();
+      getAnnouncer().announce(
+        t('measure.announce.result', {
+          distance: lengthText(result.distance.referenceKm, ctx),
+          delta:
+            result.elevation.deltaM === null
+              ? t('measure.unavailable')
+              : heightText(result.elevation.deltaM, ctx),
+        })
+      );
     }
     render();
   }
@@ -920,8 +939,12 @@ export async function setupSurfaceMeasure(
       close();
       return;
     }
+    // Un relief REMPLACÉ par un autre (sans jamais être absent) change l'identité d'attachement : ce que la carte
+    // tient de l'ancien est abandonné, même si la présence, elle, n'a pas changé.
+    const attachment = currentSource()?.attachment ?? null;
+    if (life.sync(attachment)) dropForeignState();
     // Le relief est arrivé (ou reparti) depuis le dernier passage : le texte d'attente suit.
-    const has = currentSource() !== null;
+    const has = attachment !== null;
     if (has !== sourceSeen) {
       sourceSeen = has;
       if (!has) {
@@ -1079,7 +1102,7 @@ export async function setupSurfaceMeasure(
       open: isOpen,
       body,
       points: points.map((point) => ({ ...point })),
-      busy,
+      busy: life.busy,
       result,
       cursor,
     }),
@@ -1091,6 +1114,8 @@ export async function setupSurfaceMeasure(
       close();
       disposed = true;
       invalidate();
+      watched?.removeEventListener('abort', onAttachmentAborted);
+      watched = null;
       stopFrame();
       stopLocale();
       stopUnits();

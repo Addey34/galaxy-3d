@@ -210,3 +210,28 @@ describe('ce que la mesure a le droit de dire', () => {
     }
   });
 });
+
+describe('la limite du budget de lectures', () => {
+  it('dit combien de points n’ont pas été lus, sur combien, et le plafond, dans chaque langue', () => {
+    const base = build([sample(0, 100), sample(5, null), sample(10, 350)], 10);
+    const limited = {
+      ...base,
+      limits: [...base.limits, 'budget' as const],
+      tiles: { requested: 16, max: 16, deniedPoints: 1 },
+    };
+    const en = describeMeasure(limited, metric).limits.join(' ');
+    expect(en).toContain('Points not read: 1 of 3');
+    expect(en).toContain('16 data requests');
+    const fr = describeMeasure(limited, {
+      t: tFr,
+      locale: 'fr-FR',
+      units: 'metric' as const,
+    }).limits.join(' ');
+    expect(fr).toContain('Points non lus : 1 sur 3');
+    expect(fr).toContain('16 requêtes');
+    // Sans la limite, rien n'est dit.
+    expect(describeMeasure(base, metric).limits.join(' ')).not.toContain(
+      'Points not read'
+    );
+  });
+});

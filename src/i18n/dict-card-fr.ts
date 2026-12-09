@@ -1508,6 +1508,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Les deux points sont plus proches que la résolution : leurs hauteurs sont données, pas de pente.',
   'measure.limit.levelReduced':
     'Un long profil : le niveau de détail le plus fin n’a pas été lu, pour borner le nombre de requêtes, donc la résolution est plus grossière que la meilleure disponible.',
+  'measure.limit.budget':
+    'Points non lus : {count} sur {total}. Les {max} requêtes de données qu’une mesure peut faire étaient déjà dépensées, aucune hauteur n’est donnée pour eux.',
   'measure.limit.filled':
     'Environ {pct} % de ce produit est comblé là où rien n’a été mesuré. Les cellules comblées ne sont pas localisées : un point peut en faire partie.',
   'measure.exaggeration': 'Échelle verticale exagérée {factor} fois',

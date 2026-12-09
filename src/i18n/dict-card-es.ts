@@ -1509,6 +1509,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Los dos puntos están más cerca que la resolución: se dan sus alturas, sin pendiente.',
   'measure.limit.levelReduced':
     'Un perfil largo: no se leyó el nivel de detalle más fino, para limitar el número de solicitudes, así que la resolución es más gruesa que la mejor disponible.',
+  'measure.limit.budget':
+    'Puntos sin leer: {count} de {total}. Las {max} solicitudes de datos que puede hacer una medición ya estaban gastadas, y no se da altura para ellos.',
   'measure.limit.filled':
     'Alrededor del {pct} % de este producto está rellenado donde no se midió nada. Las celdas rellenadas no están localizadas: un punto puede ser una de ellas.',
   'measure.exaggeration': 'Escala vertical exagerada {factor} veces',

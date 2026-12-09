@@ -282,6 +282,14 @@ export function describeMeasure(
   const notes: string[] = [];
   if (limits.has('underResolved')) notes.push(t('measure.limit.underResolved'));
   if (limits.has('levelReduced')) notes.push(t('measure.limit.levelReduced'));
+  if (limits.has('budget'))
+    notes.push(
+      t('measure.limit.budget', {
+        count: number(ctx.locale, result.tiles.deniedPoints, 0),
+        total: number(ctx.locale, result.coverage.total, 0),
+        max: number(ctx.locale, result.tiles.max, 0),
+      })
+    );
   if (limits.has('filled') && result.filledFraction !== null)
     notes.push(
       t('measure.limit.filled', {

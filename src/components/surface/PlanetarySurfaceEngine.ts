@@ -172,6 +172,13 @@ export interface HeightMeasureSource {
   tile(index: TileIndex): Promise<HeightTile | null>;
   peek(index: TileIndex): HeightTile | undefined;
   isCurrent(): boolean;
+  /**
+   * L'IDENTITÉ de cet attachement de relief : le signal du jeton d'annulation que le moteur remplace à chaque
+   * changement de relief et au détachement (et abandonne alors). Le même objet tant que le relief est le même ;
+   * `heightSource()` construit une façade neuve à chaque appel, donc ce sont ces identités qu'on compare, jamais
+   * les façades. Il s'abandonne au moment du changement : on peut s'en faire prévenir.
+   */
+  attachment: AbortSignal;
 }
 
 /** Budget d'un profil de qualité : « ne pas charger » vaut mieux que « charger puis optimiser ». */
@@ -2026,6 +2033,7 @@ export class PlanetarySurfaceEngine {
       tile: (index) => this._heightTile(index),
       peek: (index) => this._heightTiles.get(tileKey(index)),
       isCurrent: () => this._heights === heights && this._heightAbort === token,
+      attachment: token.signal,
     };
   }
 

@@ -1500,6 +1500,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Os dois pontos estão mais próximos que a resolução: as alturas deles são dadas, sem inclinação.',
   'measure.limit.levelReduced':
     'Um perfil longo: o nível de detalhe mais fino não foi lido, para limitar o número de requisições, então a resolução é mais grossa que a melhor disponível.',
+  'measure.limit.budget':
+    'Pontos não lidos: {count} de {total}. As {max} requisições de dados que uma medição pode fazer já tinham sido gastas, e nenhuma altura é dada para eles.',
   'measure.limit.filled':
     'Cerca de {pct} % deste produto é preenchido onde nada foi medido. As células preenchidas não são localizadas: um ponto pode ser uma delas.',
   'measure.exaggeration': 'Escala vertical exagerada {factor} vezes',

@@ -1512,6 +1512,8 @@ export const cardEn = {
     'The two points are closer than the resolution: their heights are given, no slope.',
   'measure.limit.levelReduced':
     'A long profile: the finest level of data was not read, to bound the number of requests, so the resolution is coarser than the best available.',
+  'measure.limit.budget':
+    'Points not read: {count} of {total}. The {max} data requests that one measure is allowed were already spent, so no height is given for them.',
   'measure.limit.filled':
     'About {pct} % of this product is filled where nothing was measured. The filled cells are not located, so a point may be one of them.',
   'measure.exaggeration': 'Vertical scale exaggerated {factor} times',

@@ -13,8 +13,12 @@
  *  - il ne rend jamais la valeur de repli d'un point sans mesure comme une altitude : un échantillon
  *    `none`, `transition` ou `unavailable` n'a pas de hauteur, et les grandeurs qui en dépendent sont
  *    `null` ou limitées aux échantillons mesurés, avec la limite DITE (`limits`) ;
- *  - il est borné : au plus `MAX_SAMPLES` échantillons, `MAX_TILES` tuiles demandées (le niveau est abaissé
- *    pour y tenir, et le résultat le dit), `MAX_PARALLEL_TILES` lectures simultanées.
+ *  - il est borné : au plus `MAX_SAMPLES` échantillons, `MAX_TILES` tuiles DISTINCTES demandées pour TOUTE la mesure
+ *    (premières lectures ET replis : le niveau est abaissé pour y tenir, et si même le niveau le plus grossier
+ *    n'y tient pas, les points non servis sont « indisponibles » et le résultat le dit), `MAX_PARALLEL_TILES`
+ *    lectures simultanées ;
+ *  - il n'annonce une pente locale que sur une base d'au moins la finesse des données EFFECTIVEMENT lues sous
+ *    ses deux extrémités et sur tout ce qui les sépare, et dit la base réellement employée.
  */
 import type { HeightTile } from './heightTile';
 import {
@@ -73,10 +77,17 @@ export interface ProfileSample {
   radiusKm: number | null;
   /** Hauteur au-dessus de la surface de référence, en mètres, `null` sans mesure. */
   heightM: number | null;
+  /**
+   * Finesse effective (m) de la tuile EFFECTIVEMENT lue sous cet échantillon (la plus grossière de la grille
+   * servie et de la source), `null` sans tuile. Absente d'un profil écrit à la main : la finesse globale tient lieu.
+   */
+  pitchM?: number | null;
+  /** Pourquoi un échantillon `unavailable` l'est : budget de tuiles épuisé, ou lecture en échec. */
+  why?: 'budget' | 'read';
 }
 
 export type MeasureLimit =
-  'underResolved' | 'levelReduced' | 'gaps' | 'filled' | 'noPitch';
+  'underResolved' | 'levelReduced' | 'gaps' | 'filled' | 'noPitch' | 'budget';
 
 export interface MeasureOk {
   status: 'ok';
@@ -103,10 +114,17 @@ export interface MeasureOk {
   slope: {
     /** Pente nette de A vers B (angle), ou `null`. */
     netDeg: number | null;
-    /** Pente maximale entre deux échantillons voisins mesurés, ou `null` (profil sous la résolution, aucune paire). */
+    /**
+     * Pente locale maximale, ou `null` (profil sous la résolution, aucune fenêtre mesurée assez longue). Prise entre
+     * deux échantillons mesurés DONT TOUS LES INTERMÉDIAIRES le sont, sur une base d'au moins la finesse des
+     * données lues dessous : un échantillon dont la finesse dépasse l'espacement élargit la fenêtre.
+     */
     maxDeg: number | null;
+    /** Premier échantillon de la fenêtre de la pente maximale. */
     maxIndex: number | null;
-    /** Base de la pente maximale, en mètres : l'espacement des échantillons. */
+    /** Dernier échantillon de la fenêtre (`maxIndex + 1` quand l'espacement suffit). */
+    maxEndIndex: number | null;
+    /** Base RÉELLEMENT employée par la pente maximale, en mètres : la distance entre les deux bouts de la fenêtre. */
     baselineM: number | null;
   };
   resolution: {
@@ -118,6 +136,8 @@ export interface MeasureOk {
     levelMax: number | null;
   };
   coverage: Record<SampleKind, number> & { total: number };
+  /** Les tuiles DISTINCTES demandées pour cette mesure, le plafond, et les points refusés faute de budget. */
+  tiles: { requested: number; max: number; deniedPoints: number };
   /** Part comblée faute de mesure déclarée par le produit pour les entrées lues (non localisée), ou `null`. */
   filledFraction: number | null;
   limits: MeasureLimit[];
@@ -142,8 +162,12 @@ const keyOf = (index: TileIndex): string =>
   `${index.level}/${index.row}/${index.column}`;
 
 /** Finesse effective (m) au point visé, à la tuile la plus fine qui le couvre. */
-function pitchAt(point: GeoPoint, model: ReliefModel): number | null {
-  const source = sourcesAt(point, model)[0];
+function pitchAt(
+  point: GeoPoint,
+  model: ReliefModel,
+  ceiling?: number
+): number | null {
+  const source = sourcesAt(point, model, ceiling)[0];
   if (!source) return null;
   return effectivePitchM(
     servedPitchM(source.index.level, model),
@@ -164,7 +188,9 @@ export interface ProfilePlan {
 
 /**
  * Où échantillonner. L'espacement est d'AU MOINS la finesse effective (la plus grossière de A, du milieu et de
- * B) : un échantillon de plus ne serait pas une mesure de plus. Sous cette distance, A et B seuls.
+ * B) : un échantillon de plus ne serait pas une mesure de plus. Sous cette distance, A et B seuls. `ceiling` :
+ * le niveau le plus fin lu, quand il a été abaissé pour tenir dans le budget de tuiles : la finesse est alors celle
+ * de CE niveau, plus grossière, et le profil compte moins d'échantillons.
  * `null` : points confondus ou antipodaux (le grand cercle n'est pas défini).
  */
 export function planProfile(
@@ -172,7 +198,8 @@ export function planProfile(
   b: GeoPoint,
   model: ReliefModel,
   reference: VerticalReference,
-  maxSamples: number = MAX_SAMPLES
+  maxSamples: number = MAX_SAMPLES,
+  ceiling?: number
 ): ProfilePlan | MeasureFailure {
   const angle = centralAngle(a, b);
   if (angle < 1e-9) return 'samePoint';
@@ -186,7 +213,7 @@ export function planProfile(
   const middle = pointAlong(a, b, 0.5);
   if (!middle) return 'antipodal';
   const pitches = [a, middle, b]
-    .map((point) => pitchAt(point, model))
+    .map((point) => pitchAt(point, model, ceiling))
     .filter((pitch): pitch is number => pitch !== null);
   if (pitches.length === 0) return 'noRelief';
   const pitchM = Math.max(...pitches);
@@ -283,44 +310,80 @@ export async function measureProfile(
   const reference = verticalReferenceOf(model);
   const alive = (): boolean =>
     source.isCurrent() && !(options.signal?.aborted ?? false);
-  const plan = planProfile(a, b, model, reference, options.maxSamples);
-  if (typeof plan === 'string') return { status: 'error', reason: plan };
+  const first = planProfile(a, b, model, reference, options.maxSamples);
+  if (typeof first === 'string') return { status: 'error', reason: first };
   const maxTiles = options.maxTiles ?? MAX_TILES;
-  const { ceiling, reduced } = chooseCeiling(plan.points, model, maxTiles);
+  let plan = first;
+  let { ceiling, reduced } = chooseCeiling(plan.points, model, maxTiles);
+  // Un niveau abaissé est plus GROSSIER : le profil planifié à la finesse du niveau le plus fin aurait des
+  // échantillons plus serrés que ce qu'on lit. On replanifie à la finesse du niveau retenu (au plus trois fois :
+  // moins d'échantillons, donc possiblement moins de tuiles, mais ce ne sont plus les mêmes points).
+  for (let attempt = 0; reduced && attempt < 3; attempt += 1) {
+    const replanned = planProfile(
+      a,
+      b,
+      model,
+      reference,
+      options.maxSamples,
+      ceiling
+    );
+    if (typeof replanned === 'string') break;
+    plan = replanned;
+    const check = chooseCeiling(plan.points, model, maxTiles);
+    if (check.ceiling >= ceiling) break;
+    ceiling = check.ceiling;
+    reduced = check.reduced;
+  }
 
-  // Première passe : la tuile la plus fine de chaque point. Seconde passe : le REPLI (la suivante, plus
-  // grossière) des seuls points dont la première a échoué, avec le même plafond de tuiles.
+  // LE BUDGET DE TUILES EST UNIQUE : toute tuile demandée, première lecture ou repli, y compte, qu'elle réussisse
+  // ou non. Les tuiles les plus PARTAGÉES passent d'abord (ce qui sert le plus de points), les deux extrémités
+  // avant tout ; un point dont aucune tuile ne tient dans le budget est « indisponible » et le dit.
   const candidates = plan.points.map((point) =>
     sourcesAt(point, model, ceiling)
   );
+  const lastRank = plan.points.length - 1;
   const tiles = new Map<string, HeightTile | null>();
-  const wanted = new Map<string, TileIndex>();
-  for (const list of candidates)
-    if (list[0]) wanted.set(keyOf(list[0].index), list[0].index);
-  for (const [key, tile] of await readTiles(
-    [...wanted.values()],
-    source,
-    MAX_PARALLEL_TILES,
-    alive
-  ))
-    tiles.set(key, tile);
-  const fallback = new Map<string, TileIndex>();
-  for (const list of candidates) {
-    const first = list[0];
-    if (first && tiles.get(keyOf(first.index)) === null) {
-      const next = list[1];
-      if (next && fallback.size < maxTiles)
-        fallback.set(keyOf(next.index), next.index);
+  const readOf = (rank: number) => {
+    for (const candidate of candidates[rank]!) {
+      const tile = tiles.get(keyOf(candidate.index));
+      if (tile) return { tile, source: candidate };
     }
+    return null;
+  };
+  /** La première tuile candidate du point qui n'a pas encore été demandée (celles qui ont échoué sont sautées). */
+  const nextWanted = (rank: number) =>
+    candidates[rank]!.find((candidate) => !tiles.has(keyOf(candidate.index))) ??
+    null;
+  for (;;) {
+    if (!alive()) throw new MeasureAborted();
+    const wants = new Map<string, { index: TileIndex; ranks: number[] }>();
+    for (let rank = 0; rank <= lastRank; rank += 1) {
+      if (readOf(rank)) continue;
+      const next = nextWanted(rank);
+      if (!next) continue;
+      const key = keyOf(next.index);
+      const want = wants.get(key) ?? { index: next.index, ranks: [] };
+      want.ranks.push(rank);
+      wants.set(key, want);
+    }
+    const room = maxTiles - tiles.size;
+    if (wants.size === 0 || room <= 0) break;
+    const weight = (ranks: number[]): number =>
+      ranks.length + (ranks.includes(0) || ranks.includes(lastRank) ? 1e6 : 0);
+    const chosen = [...wants.values()]
+      .sort((p, q) => weight(q.ranks) - weight(p.ranks))
+      .slice(0, room)
+      .map((want) => want.index);
+    for (const [key, tile] of await readTiles(
+      chosen,
+      source,
+      MAX_PARALLEL_TILES,
+      alive
+    ))
+      tiles.set(key, tile);
   }
-  for (const [key, tile] of await readTiles(
-    [...fallback.values()].filter((index) => !tiles.has(keyOf(index))),
-    source,
-    MAX_PARALLEL_TILES,
-    alive
-  ))
-    tiles.set(key, tile);
   if (!alive()) throw new MeasureAborted();
+  let deniedPoints = 0;
 
   const samples: ProfileSample[] = [];
   const usedLevels: number[] = [];
@@ -342,16 +405,11 @@ export async function measureProfile(
         ) ?? 0;
     cumulativeKm.push(cumulative);
     previous = point;
-    const list = candidates[rank]!;
-    let read: { tile: HeightTile; source: (typeof list)[number] } | null = null;
-    for (const candidate of list.slice(0, 2)) {
-      const tile = tiles.get(keyOf(candidate.index));
-      if (tile) {
-        read = { tile, source: candidate };
-        break;
-      }
-    }
+    const read = readOf(rank);
     if (!read) {
+      // Aucune tuile ne l'a servi : le budget s'est épuisé avant sa tuile, ou toutes les siennes ont échoué.
+      const denied = nextWanted(rank) !== null;
+      if (denied) deniedPoints += 1;
       samples.push({
         distanceKm: 0,
         latitudeDeg: point.latitudeDeg,
@@ -360,6 +418,8 @@ export async function measureProfile(
         level: null,
         radiusKm: null,
         heightM: null,
+        pitchM: null,
+        why: denied ? 'budget' : 'read',
       });
       continue;
     }
@@ -369,6 +429,7 @@ export async function measureProfile(
     servedM = Math.max(servedM, servedPitchM(level, model));
     const native = nativePitchM(hit.entry, model);
     if (native !== null) nativeM = Math.max(nativeM ?? 0, native);
+    const pitchM = effectivePitchM(servedPitchM(level, model), native);
     if (hit.entry.filledFraction)
       filledFraction = Math.max(filledFraction ?? 0, hit.entry.filledFraction);
     const state = measurementAt(model, point);
@@ -383,6 +444,7 @@ export async function measureProfile(
       // Un point sans mesure n'a PAS de rayon : la valeur de repli (la sphère de référence) n'est pas une altitude.
       radiusKm: measured ? groundRadiusKm(reference, value) : null,
       heightM: measured ? heightAboveReferenceM(reference, point, value) : null,
+      pitchM,
     });
   }
   // Distances cumulées remises à l'échelle de la distance A-B annoncée : l'axe du profil finit EXACTEMENT où
@@ -407,6 +469,7 @@ export async function measureProfile(
     levels: usedLevels,
     filledFraction,
     reduced,
+    tiles: { requested: tiles.size, max: maxTiles, deniedPoints },
   });
 }
 
@@ -422,6 +485,8 @@ interface SummaryInput {
   levels: number[];
   filledFraction: number | null;
   reduced: boolean;
+  /** Absent d'un profil écrit à la main : aucune tuile demandée, aucun point refusé. */
+  tiles?: { requested: number; max: number; deniedPoints: number };
 }
 
 /** Les grandeurs d'un profil déjà lu. Pure : testée sur des profils écrits à la main. */
@@ -430,6 +495,11 @@ export function summarize(
   input: SummaryInput
 ): MeasureOk {
   const { reference, plan } = input;
+  const tiles = input.tiles ?? {
+    requested: 0,
+    max: MAX_TILES,
+    deniedPoints: 0,
+  };
   const first = samples[0]!;
   const last = samples[samples.length - 1]!;
   const coverage = {
@@ -445,6 +515,7 @@ export function summarize(
   const underResolved = plan.distanceKm * 1000 < input.effectiveM;
   if (underResolved) limits.push('underResolved');
   if (input.reduced) limits.push('levelReduced');
+  if (tiles.deniedPoints > 0) limits.push('budget');
   if (coverage.measured < coverage.total) limits.push('gaps');
   if (input.filledFraction !== null) limits.push('filled');
 
@@ -463,21 +534,58 @@ export function summarize(
   const bM = last.heightM;
   const deltaM = aM !== null && bM !== null ? bM - aM : null;
 
-  // Pentes : entre deux échantillons voisins MESURÉS, sur une base d'au moins la finesse effective. Un profil
-  // plus court que la finesse n'a pas de pente à dire.
+  // Pentes LOCALES. Chaque portion du profil (l'intervalle entre deux échantillons voisins) reçoit la PLUS PETITE
+  // fenêtre légitime qui la contient : des échantillons mesurés de bout en bout, sur une base d'au moins la finesse
+  // effective des données lues sous CHACUN des échantillons de la fenêtre (un repli vers une tuile plus grossière, un
+  // niveau abaissé ou un profil de résolution mixte élargissent la fenêtre jusqu'à ce que la base suffise). La pente
+  // maximale est la plus raide de ces fenêtres, et la base annoncée est la sienne, pas l'espacement théorique.
+  // Un profil plus court que la finesse n'a pas de pente à dire. La pente NETTE A-B reste à part, plus bas.
   let maxDeg: number | null = null;
   let maxIndex: number | null = null;
+  let maxEndIndex: number | null = null;
+  let maxBaselineM: number | null = null;
   if (!underResolved) {
-    for (let i = 0; i + 1 < samples.length; i += 1) {
+    const count = samples.length;
+    // valid[i][j] : la fenêtre [i, j] est mesurée de bout en bout et sa base atteint la finesse de ce qu'elle lit.
+    const valid: boolean[][] = Array.from({ length: count }, () =>
+      new Array<boolean>(count).fill(false)
+    );
+    for (let i = 0; i + 1 < count; i += 1) {
       const p = samples[i]!;
-      const q = samples[i + 1]!;
-      if (p.heightM === null || q.heightM === null) continue;
-      const run = (q.distanceKm - p.distanceKm) * 1000;
-      if (!(run > 0)) continue;
-      const deg = (Math.atan2(q.heightM - p.heightM, run) * 180) / Math.PI;
-      if (maxDeg === null || Math.abs(deg) > Math.abs(maxDeg)) {
-        maxDeg = deg;
-        maxIndex = i;
+      if (p.heightM === null) continue;
+      let needed = p.pitchM ?? input.effectiveM;
+      for (let j = i + 1; j < count; j += 1) {
+        const q = samples[j]!;
+        if (q.heightM === null) break;
+        needed = Math.max(needed, q.pitchM ?? input.effectiveM);
+        valid[i]![j] =
+          (q.distanceKm - p.distanceKm) * 1000 >= needed * (1 - 1e-9);
+      }
+    }
+    for (let k = 0; k + 1 < count; k += 1) {
+      for (let size = 1; size < count; size += 1) {
+        let found = false;
+        for (
+          let i = Math.max(0, k + 1 - size);
+          i <= Math.min(k, count - 1 - size);
+          i += 1
+        ) {
+          const j = i + size;
+          if (!valid[i]![j]) continue;
+          found = true;
+          const p = samples[i]!;
+          const q = samples[j]!;
+          const run = (q.distanceKm - p.distanceKm) * 1000;
+          const deg =
+            (Math.atan2(q.heightM! - p.heightM!, run) * 180) / Math.PI;
+          if (maxDeg === null || Math.abs(deg) > Math.abs(maxDeg)) {
+            maxDeg = deg;
+            maxIndex = i;
+            maxEndIndex = j;
+            maxBaselineM = run;
+          }
+        }
+        if (found) break;
       }
     }
   }
@@ -532,7 +640,8 @@ export function summarize(
       netDeg,
       maxDeg,
       maxIndex,
-      baselineM: maxDeg === null ? null : plan.stepKm * 1000,
+      maxEndIndex,
+      baselineM: maxBaselineM,
     },
     resolution: {
       nativeM: input.nativeM,
@@ -543,6 +652,7 @@ export function summarize(
       levelMax: input.levels.length ? Math.max(...input.levels) : null,
     },
     coverage,
+    tiles,
     filledFraction: input.filledFraction,
     limits,
   };
