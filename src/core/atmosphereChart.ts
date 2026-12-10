@@ -14,6 +14,15 @@ export interface Scale {
   fromPx(px: number): number;
 }
 
+/**
+ * Dix puissance un exposant entier, EXACT : `10 ** -5` rend 0,000009999999999999999 sur certaines plateformes (Linux, CI de
+ * GAL-ATMOSPHERE-SCIENCE-002), la lecture de « 1e-5 » rend toujours la valeur la plus proche. Un exposant non entier (le
+ * retour d'un pixel vers une pression, `fromPx`) garde la puissance.
+ */
+function pow10(exponent: number): number {
+  return Number.isInteger(exponent) ? Number(`1e${exponent}`) : 10 ** exponent;
+}
+
 /** Une échelle affine (`log` faux) ou logarithmique décimale (`log` vrai : le domaine et les valeurs sont des pressions). */
 export function makeScale(
   domain: readonly [number, number],
@@ -35,7 +44,7 @@ export function makeScale(
     },
     fromPx: (px) => {
       const v = d0 + ((px - r0) / (r1 - r0 || 1)) * span;
-      return log ? 10 ** v : v;
+      return log ? pow10(v) : v;
     },
   };
 }
@@ -51,7 +60,7 @@ export function niceLinearTicks(
   const span = high - low;
   if (!(span > 0)) return [low];
   const rough = span / target;
-  const magnitude = 10 ** Math.floor(Math.log10(rough));
+  const magnitude = pow10(Math.floor(Math.log10(rough)));
   const residual = rough / magnitude;
   // Les seuils de d3 (racines de 2, 10 et 50) : le pas le plus proche du pas voulu, pas toujours le plus petit.
   const step =
@@ -80,7 +89,7 @@ export function logDecadeTicks(
   const last = Math.floor(Math.log10(high) + 1e-9);
   const out: number[] = [];
   const stride = Math.max(1, Math.ceil((last - first + 1) / maxTicks));
-  for (let e = first; e <= last; e += stride) out.push(10 ** e);
+  for (let e = first; e <= last; e += stride) out.push(pow10(e));
   return out;
 }
 
@@ -95,7 +104,7 @@ export function logSubTicks(min: number, max: number): number[] {
     e++
   )
     for (const m of [1, 2, 5]) {
-      const v = m * 10 ** e;
+      const v = m * pow10(e);
       if (v >= low * (1 - 1e-9) && v <= high * (1 + 1e-9)) out.push(v);
     }
   return out;
