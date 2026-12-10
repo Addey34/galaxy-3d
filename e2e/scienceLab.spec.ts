@@ -95,7 +95,7 @@ test('ouvre la gravité, compare des mondes, laisse la scène intacte et se ferm
   ).toBeGreaterThan(0);
   const panel = page.locator(PANEL);
   await expect(page.locator(TRIGGER)).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel.getByRole('tab')).toHaveCount(5);
+  await expect(panel.getByRole('tab')).toHaveCount(6);
   await expect(panel.getByRole('tab', { name: 'Gravity' })).toHaveAttribute(
     'aria-selected',
     'true'
@@ -370,7 +370,7 @@ test('la chute s’anime sans le mouvement réduit, et sa boucle s’arrête à 
  * donc une mesure globale ne verrait pas un nom rogné.
  */
 for (const locale of ['en', 'fr', 'es', 'pt-BR'] as const) {
-  test(`axe et débordement à 390 px en ${locale}, sur les cinq expériences`, async ({
+  test(`axe et débordement à 390 px en ${locale}, sur les six expériences`, async ({
     page,
   }) => {
     test.setTimeout(240_000);
@@ -386,7 +386,7 @@ for (const locale of ['en', 'fr', 'es', 'pt-BR'] as const) {
     await openLab(page);
     const panel = page.locator(PANEL);
     const tabs = panel.getByRole('tab');
-    for (let index = 0; index < 5; index++) {
+    for (let index = 0; index < 6; index++) {
       await tabs.nth(index).click();
       await expect(tabs.nth(index)).toHaveAttribute('aria-selected', 'true');
       await expect(
