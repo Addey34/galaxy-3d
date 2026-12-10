@@ -478,6 +478,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'expérience « Énergie stellaire et habitabilité » du laboratoire (GAL-SCIENCE-LAB-002) : la vue (axe des distances, flux, cartes, planètes d'une étoile de l'archive lue à la demande), importée par le registre quand l'onglet est montré. Jamais au démarrage.",
   },
   {
+    chunk: 'labAtmosphereView',
+    reason:
+      "l'expérience « Profils atmosphériques » du laboratoire (GAL-ATMOSPHERE-SCIENCE-002) : la vue, son dessin SVG et ses formats, importée par le registre quand l'onglet est montré. Jamais au démarrage.",
+  },
+  {
+    chunk: 'citationLinks',
+    reason:
+      "la mise en forme des références cliquables (`ui/citationLinks`) : partagée par la fiche (`cardBlocks`) et par l'expérience « Profils atmosphériques » du laboratoire (GAL-ATMOSPHERE-SCIENCE-002), donc séparée des deux par le bundler. Jamais au démarrage.",
+  },
+  {
     chunk: 'habitableZone',
     reason:
       "la zone habitable de Kopparapu et al. 2014 (`core/habitableZone`, GAL-UNIVERSE-009) : partagée par l'exploration d'un système (`ui/systemExplorer`) et par l'expérience « Énergie stellaire » du laboratoire (GAL-SCIENCE-LAB-002), donc séparée de l'un et de l'autre par le bundler. Jamais au démarrage.",

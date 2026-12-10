@@ -14,6 +14,7 @@
  * la même façon ; « Lumière et éclipses » et « Énergie stellaire et habitabilité » l'ont fait au lot GAL-SCIENCE-LAB-002.
  * Ce module est un morceau différé : rien de tout ça n'est chargé avant le premier clic sur le laboratoire.
  */
+import { ATMOSPHERE_WORLDS } from '@/config/atmosphereProfiles';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { forEachBody } from '@/config/catalog';
 import { isGravityEligible } from '@/core/labGravityModel';
@@ -22,7 +23,8 @@ import type { MessageKey } from '@/i18n/locales';
 import type { CelestialBodyConfig } from '@/types';
 import type { LabExperimentModule } from './labShared';
 
-export type ExperimentId = 'gravity' | 'scale' | 'orbit' | 'light' | 'energy';
+export type ExperimentId =
+  'gravity' | 'scale' | 'orbit' | 'light' | 'energy' | 'atmosphere';
 
 export interface PickerSpec {
   readonly min: number;
@@ -94,6 +96,16 @@ export const EXPERIMENTS: readonly ExperimentDef[] = [
     picker: null,
     fixedWorlds: ['sun', 'venus', 'earth', 'mars'],
     load: () => import('./labEnergyView'),
+  },
+  {
+    // Les deux seuls profils de basse atmosphère livrés (Galileo sur Jupiter, Huygens sur Titan) : l'expérience a ses
+    // propres mondes, lus dans l'index des profils au montage, jamais dans un sélecteur.
+    id: 'atmosphere',
+    titleKey: 'lab.exp.atmosphere',
+    blurbKey: 'lab.exp.atmosphere.blurb',
+    picker: null,
+    fixedWorlds: ATMOSPHERE_WORLDS,
+    load: () => import('./labAtmosphereView'),
   },
 ];
 

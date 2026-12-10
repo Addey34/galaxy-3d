@@ -25,6 +25,7 @@ export interface SurfaceMeasureLauncherDeps {
   surface: () => { body: string; source: HeightMeasureSource } | null;
   getSelectedBody: () => string | null;
   approach: (body: string) => void;
+  coordinator?: import('./overlayCoordinator').OverlayCoordinator;
 }
 
 export function setupSurfaceMeasureOnDemand(

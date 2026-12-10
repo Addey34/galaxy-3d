@@ -9,6 +9,7 @@ import {
   type AtmosphereProfile,
 } from '@/core/atmosphereProfile';
 import { formatPressure } from '@/ui/atmosphereBlock';
+import { ATMOSPHERE_WORLDS, hasAtmosphereProfile } from './atmosphereProfiles';
 
 /**
  * LE PROFIL MESURÉ DE JUPITER, tel qu'il est LIVRÉ (lot 51, pas 3), écrit par
@@ -209,5 +210,24 @@ describe('la pression affichée, sur neuf ordres de grandeur', () => {
     expect(formatPressure(9.665e-10)).toMatch(
       /^9[.,]7\u00a0×\u00a010⁻¹⁰\u00a0bar$/
     );
+  });
+});
+
+describe("les mondes de l'explorateur (GAL-ATMOSPHERE-SCIENCE-002)", () => {
+  it("sont exactement les mondes dont l'index livre un profil mesuré", () => {
+    // Deux sources qui décrivent la même chose se recoupent : la liste des onglets et l'index.
+    const measured = Object.entries(
+      index.profiles as Record<string, { kind?: string }>
+    )
+      .filter(([, entry]) => entry.kind !== 'absent')
+      .map(([name]) => name)
+      .sort();
+    expect([...ATMOSPHERE_WORLDS].sort()).toEqual(measured);
+  });
+
+  it("répond pour un monde sans profil par l'absence, sans charger de profil", async () => {
+    expect(await hasAtmosphereProfile('jupiter')).toBe(true);
+    expect(await hasAtmosphereProfile('titan')).toBe(true);
+    expect(await hasAtmosphereProfile('mars')).toBe(false);
   });
 });

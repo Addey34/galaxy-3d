@@ -15,7 +15,7 @@ const UI = resolve(dirname(fileURLToPath(import.meta.url)));
  * décimal en français, en espagnol et en portugais (audit des panneaux, A4).
  */
 const ALLOWED = new Set([
-  'atmosphereBlock.ts', // `Number(mantissa.toFixed(1)) >= 10` : test de report, jamais affiché
+  'atmosphereFormat.ts', // `Number(mantissa.toFixed(1)) >= 10` : test de report, jamais affiché (extrait de atmosphereBlock au lot GAL-ATMOSPHERE-SCIENCE-002)
   'loader.ts', // largeur CSS en %
   'lookAtFormation.ts', // clé de cache
   'placeDive.ts', // attribut data-*

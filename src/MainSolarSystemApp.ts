@@ -802,6 +802,7 @@ function wireChrome(): {
       surface: () => surfacePanel.heightSource(),
       getSelectedBody: () => planetNav.getSelectedBody(),
       approach: (name) => planetNav.selectBody(name),
+      coordinator: overlayCoordinator,
     });
     setupBodyPicker(
       sceneSystem.scene,

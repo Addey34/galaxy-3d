@@ -1535,4 +1535,108 @@ export const cardEs: Record<CardMessageKey, string> = {
   'measure.announce.result':
     'Distancia {distance}, diferencia de altitud {delta}.',
   'measure.announce.cleared': 'Medición borrada.',
+  // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.atmosphere': 'Perfiles atmosféricos',
+  'lab.exp.atmosphere.blurb':
+    'Siga la presión y la temperatura medidas por la sonda Galileo en Júpiter y por la sonda Huygens en Titán, una muestra publicada tras otra, y compare después las dos a igual presión.',
+  'lab.a.worlds': 'Mundo mostrado',
+  'lab.a.compare': 'Comparar a igual presión',
+  'lab.a.loading': 'Leyendo el perfil…',
+  'lab.a.unavailable':
+    'No hay ningún perfil medido disponible para este mundo.',
+  'lab.a.loadFailed':
+    'No se pudo leer el perfil. Elija de nuevo el mundo para reintentarlo.',
+  'lab.a.chartLabel':
+    'Esquema del perfil de {body}: la temperatura a la izquierda, {other} a la derecha y una columna esquemática a lo largo del eje vertical. Está seleccionada la muestra {n} de {total}.',
+  'lab.a.word.pressure': 'la presión',
+  'lab.a.word.altitude': 'la altitud',
+  'lab.a.axis': 'Eje vertical',
+  'lab.a.axis.altitude': 'Altitud',
+  'lab.a.axis.pressure': 'Presión (logarítmica)',
+  'lab.a.view': 'Parte mostrada',
+  'lab.a.view.all': 'Perfil completo',
+  'lab.a.view.lower': 'Parte baja',
+  'lab.a.columnNote':
+    'La columna es un esquema. Su altura sigue el eje vertical y su color sigue la temperatura medida, de la muestra más fría a la más caliente en una escala logarítmica. Su anchura no significa nada y nada está a escala.',
+  'lab.a.legend.range':
+    'Color: de {cold} (muestra más fría) a {hot} (la más caliente)',
+  'lab.a.legend.solid': 'Línea continua: muestras publicadas',
+  'lab.a.legend.dashed':
+    'Línea discontinua: ajustada a un modelo, no medida punto a punto',
+  'lab.a.legend.gap': 'Banda rayada: ninguna muestra publicada',
+  'lab.a.refLine.bar1': 'Nivel de 1 bar',
+  'lab.a.refLine.ground': 'Suelo',
+  'lab.a.sampleOf': 'Muestra {n} de {total}',
+  'lab.a.position': 'Posición en el perfil',
+  'lab.a.positionValue': 'Muestra {n} de {total}, {altitude}, {pressure}',
+  'lab.a.step.prev': 'Muestra superior',
+  'lab.a.step.next': 'Muestra inferior',
+  'lab.a.play': 'Reproducir el descenso',
+  'lab.a.pause': 'Pausa',
+  'lab.a.replay': 'Reproducir de nuevo desde arriba',
+  'lab.a.playNote':
+    'La reproducción baja por el esquema a velocidad de pantalla constante, {seconds} s de arriba abajo. No dice nada del tiempo que tardó la sonda: aquí no se publica ningún instante para cada muestra.',
+  'lab.a.noMotion':
+    'La reproducción está desactivada porque su sistema pide menos movimiento. El control deslizante, las flechas del teclado y las referencias hacen lo mismo.',
+  'lab.a.altitude.bar1': 'Altitud desde el nivel de 1 bar',
+  'lab.a.altitude.ground': 'Altura sobre el suelo',
+  'lab.a.nature': 'Naturaleza del valor',
+  'lab.a.nature.entry':
+    'Perfil de la entrada, reducido por el equipo del instrumento',
+  'lab.a.nature.fitted': 'Ajustado a la adiabática seca, no es un punto medido',
+  'lab.a.nature.descent': 'Medido durante el descenso',
+  'lab.a.nature.surface': 'Medido en el suelo',
+  'lab.a.published': 'Una muestra publicada, nunca una interpolación.',
+  'lab.a.gapNote':
+    'No se publica ninguna muestra entre {upper} y {lower}: el perfil de la entrada termina y el del descenso empieza. Las curvas se interrumpen ahí.',
+  'lab.a.landmarks': 'Referencias',
+  'lab.a.mark.top': 'Parte alta del perfil',
+  'lab.a.mark.pressure': 'Lo más cerca de {pressure}',
+  'lab.a.mark.coldest': 'Muestra más fría',
+  'lab.a.mark.bottom': 'Parte baja del perfil',
+  'lab.a.mark.surface': 'Suelo',
+  'lab.a.markNote':
+    'La muestra más fría es un punto de este único perfil. No se le da el nombre de una capa de la atmósfera.',
+  'lab.a.table': 'Muestras alrededor de la selección',
+  'lab.a.tableCaption':
+    'Muestras publicadas alrededor de la seleccionada. Elija una fila para seleccionarla.',
+  'lab.a.col.n': 'N.º',
+  'lab.a.col.nature': 'Naturaleza',
+  'lab.a.row.select': 'Seleccionar la muestra {n}',
+  'lab.a.assume.local':
+    'Un perfil es una sonda, en un lugar, un día: no es un promedio de su mundo.',
+  'lab.a.assume.refs':
+    'Júpiter no tiene superficie sólida: sus altitudes se cuentan desde el nivel donde la presión vale 1 bar. Las de Titán se cuentan desde el suelo. Los dos ceros no son el mismo lugar.',
+  'lab.a.assume.fitted':
+    'En Júpiter, por debajo de {altitude}, las filas están ajustadas a la adiabática seca por el equipo: la fuente dice que no son una lista de puntos medidos.',
+  'lab.a.assume.titan':
+    'En Titán el descenso es medido: nada en él está ajustado.',
+  'lab.a.assume.colour':
+    'Los colores muestran la temperatura de las muestras en una escala logarítmica, de la más fría a la más caliente del perfil. La columna es un esquema.',
+  'lab.a.assume.time':
+    'La posición vertical y la reproducción no llevan ningún instante ni trayectoria de la sonda.',
+  'lab.a.assume.layers':
+    'Aquí no se nombra ninguna capa de la atmósfera: el límite de una capa es un resultado del análisis del equipo del instrumento, que estas muestras no enseñan por sí solas.',
+  'lab.a.sourceTitle': 'De dónde vienen las muestras',
+  'lab.a.src.segment': '{kind}: {product}',
+  'lab.a.src.surface': 'Lectura en el suelo: {product}',
+  'lab.a.cmp.intro':
+    'Los dos perfiles se leen a la misma presión. La presión significa lo mismo en los dos mundos; la altitud, no.',
+  'lab.a.cmp.range': 'Los dos perfiles cubren las presiones de {low} a {high}.',
+  'lab.a.cmp.slider': 'Presión',
+  'lab.a.cmp.go': 'Ir a {pressure}',
+  'lab.a.cmp.offset': 'Muestra publicada más cercana, a {offset} en presión',
+  'lab.a.cmp.gap':
+    'Ninguna muestra publicada a esta presión: el perfil no tiene ninguna entre {upper} y {lower}.',
+  'lab.a.cmp.outside': 'Esta presión está fuera del perfil.',
+  'lab.a.cmp.altNote':
+    'Las altitudes no se comparan: las de Júpiter se cuentan desde el nivel de 1 bar, las de Titán desde el suelo.',
+  'lab.a.cmp.chartLabel':
+    'Temperatura en función de la presión para Júpiter y para Titán, en un mismo eje de presión.',
+  'lab.a.announce':
+    'Muestra {n} de {total}: {altitude}, {pressure}, {temperature}.',
+  'lab.a.announce.cmp': 'A {pressure}: {first}; {second}.',
+  'lab.a.announce.cmpSample': '{name}, {altitude}, {temperature}',
+  'lab.a.announce.cmpNone': '{name}, ninguna muestra publicada',
+  'lab.card.atmosphere': 'Explorar el perfil atmosférico',
 };

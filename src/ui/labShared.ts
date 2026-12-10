@@ -29,6 +29,8 @@ export interface LabContext {
   parentOf(name: string): string | null;
   /** La sélection partagée de l'application (`planetNav.selectBody`) : ferme le laboratoire. */
   showBody(name: string): void;
+  /** L'expérience a changé de mondes (`LabInstance.worlds`) : le panneau relit ses visites. */
+  refreshFollow?(): void;
 }
 
 export interface LabInstance {
@@ -36,6 +38,11 @@ export interface LabInstance {
   setBodies(names: readonly string[]): void;
   /** La langue ou le système d'unités a changé : tout se réécrit. */
   refresh(): void;
+  /**
+   * Les mondes que l'expérience montre à cet instant, quand ce ne sont pas ceux de son sélecteur ni `fixedWorlds` : le
+   * panneau en tire les visites à proposer (`LabContext.refreshFollow` le prévient d'un changement).
+   */
+  worlds?(): readonly string[];
   /** Libère les boucles d'animation et les écouteurs. */
   dispose(): void;
 }

@@ -1538,6 +1538,108 @@ export const cardEn = {
   'measure.announce.result':
     'Distance {distance}, elevation difference {delta}.',
   'measure.announce.cleared': 'Measurement cleared.',
+  // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.atmosphere': 'Atmospheric profiles',
+  'lab.exp.atmosphere.blurb':
+    'Follow the pressure and temperature measured by the Galileo probe in Jupiter and by the Huygens probe in Titan, one published sample at a time, then compare the two at the same pressure.',
+  'lab.a.worlds': 'World shown',
+  'lab.a.compare': 'Compare at equal pressure',
+  'lab.a.loading': 'Reading the profile…',
+  'lab.a.unavailable': 'No measured profile is available for this world.',
+  'lab.a.loadFailed':
+    'The profile could not be read. Choose the world again to retry.',
+  'lab.a.chartLabel':
+    'Diagram of the {body} profile: temperature on the left, {other} on the right, and a schematic column along the vertical axis. Sample {n} of {total} is selected.',
+  'lab.a.word.pressure': 'pressure',
+  'lab.a.word.altitude': 'altitude',
+  'lab.a.axis': 'Vertical axis',
+  'lab.a.axis.altitude': 'Altitude',
+  'lab.a.axis.pressure': 'Pressure (logarithmic)',
+  'lab.a.view': 'Part shown',
+  'lab.a.view.all': 'Whole profile',
+  'lab.a.view.lower': 'Lower part',
+  'lab.a.columnNote':
+    'The column is a diagram. Its height follows the vertical axis and its colour follows the measured temperature, from the coldest to the hottest sample on a logarithmic scale. Its width means nothing and nothing in it is to scale.',
+  'lab.a.legend.range':
+    'Colour: {cold} (coldest sample) to {hot} (hottest sample)',
+  'lab.a.legend.solid': 'Solid line: published samples',
+  'lab.a.legend.dashed':
+    'Dashed line: fitted to a model, not measured point by point',
+  'lab.a.legend.gap': 'Hatched band: no published sample',
+  'lab.a.refLine.bar1': 'Level of 1 bar',
+  'lab.a.refLine.ground': 'Ground',
+  'lab.a.sampleOf': 'Sample {n} of {total}',
+  'lab.a.position': 'Position in the profile',
+  'lab.a.positionValue': 'Sample {n} of {total}, {altitude}, {pressure}',
+  'lab.a.step.prev': 'Sample above',
+  'lab.a.step.next': 'Sample below',
+  'lab.a.play': 'Play the descent',
+  'lab.a.pause': 'Pause',
+  'lab.a.replay': 'Play again from the top',
+  'lab.a.playNote':
+    'The playback moves down the diagram at a constant display speed, {seconds} s from top to bottom. It says nothing about the time the probe took: no time is published here for each sample.',
+  'lab.a.noMotion':
+    'Playback is off because your system asks for reduced motion. The slider, the arrow keys and the landmarks do the same job.',
+  'lab.a.altitude.bar1': 'Altitude from the 1-bar level',
+  'lab.a.altitude.ground': 'Height above the ground',
+  'lab.a.nature': 'Nature of the value',
+  'lab.a.nature.entry': 'Entry profile, reduced by the instrument team',
+  'lab.a.nature.fitted': 'Fitted to the dry adiabat, not a measured point',
+  'lab.a.nature.descent': 'Measured during the descent',
+  'lab.a.nature.surface': 'Measured on the ground',
+  'lab.a.published': 'A published sample, never an interpolation.',
+  'lab.a.gapNote':
+    'No sample is published between {upper} and {lower}: the entry profile ends and the descent profile starts. The curves are broken there.',
+  'lab.a.landmarks': 'Landmarks',
+  'lab.a.mark.top': 'Top of the profile',
+  'lab.a.mark.pressure': 'Nearest to {pressure}',
+  'lab.a.mark.coldest': 'Coldest sample',
+  'lab.a.mark.bottom': 'Bottom of the profile',
+  'lab.a.mark.surface': 'Ground',
+  'lab.a.markNote':
+    'The coldest sample is a point of this one profile. It is not given the name of an atmospheric layer.',
+  'lab.a.table': 'Samples around the selection',
+  'lab.a.tableCaption':
+    'Published samples around the selected one. Choose a row to select it.',
+  'lab.a.col.n': 'No.',
+  'lab.a.col.nature': 'Nature',
+  'lab.a.row.select': 'Select sample {n}',
+  'lab.a.assume.local':
+    'A profile is one probe, in one place, on one day: it is not an average of its world.',
+  'lab.a.assume.refs':
+    'Jupiter has no solid surface, so its altitudes are counted from the level where the pressure is 1 bar. Titan’s are counted from the ground. The two zeros are not the same place.',
+  'lab.a.assume.fitted':
+    'On Jupiter, below {altitude} the rows are fitted to the dry adiabat by the team: the source says they are not a list of measured points.',
+  'lab.a.assume.titan':
+    'On Titan the descent is measured: nothing in it is fitted.',
+  'lab.a.assume.colour':
+    'The colours show the temperature of the samples on a logarithmic scale, from the coldest to the hottest of the profile. The column is a diagram.',
+  'lab.a.assume.time':
+    'The vertical position and the playback carry no time and no path of the probe.',
+  'lab.a.assume.layers':
+    'No atmospheric layer is named here: a layer boundary is a result of the instrument team’s analysis, not something these samples show by themselves.',
+  'lab.a.sourceTitle': 'Where the samples come from',
+  'lab.a.src.segment': '{kind}: {product}',
+  'lab.a.src.surface': 'Ground reading: {product}',
+  'lab.a.cmp.intro':
+    'Both profiles are read at the same pressure. Pressure means the same thing on both worlds; altitude does not.',
+  'lab.a.cmp.range': 'Both profiles cover the pressures from {low} to {high}.',
+  'lab.a.cmp.slider': 'Pressure',
+  'lab.a.cmp.go': 'Go to {pressure}',
+  'lab.a.cmp.offset': 'Nearest published sample, {offset} away in pressure',
+  'lab.a.cmp.gap':
+    'No published sample at this pressure: the profile has none between {upper} and {lower}.',
+  'lab.a.cmp.outside': 'This pressure is outside the profile.',
+  'lab.a.cmp.altNote':
+    'Altitudes are not compared: Jupiter’s are counted from the 1-bar level, Titan’s from the ground.',
+  'lab.a.cmp.chartLabel':
+    'Temperature against pressure for Jupiter and for Titan, on one shared pressure axis.',
+  'lab.a.announce':
+    'Sample {n} of {total}: {altitude}, {pressure}, {temperature}.',
+  'lab.a.announce.cmp': 'At {pressure}: {first}; {second}.',
+  'lab.a.announce.cmpSample': '{name}, {altitude}, {temperature}',
+  'lab.a.announce.cmpNone': '{name}, no published sample',
+  'lab.card.atmosphere': 'Explore the atmospheric profile',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

@@ -25,84 +25,25 @@ import {
   profileRows,
   type AtmosphereProfile,
 } from '@/core/atmosphereProfile';
-import {
-  convertDistanceKm,
-  convertHeightKm,
-  convertPressureBar,
-  getUnitSystem,
-  onUnitSystemChange,
-} from '@/core/units';
-import { surfacePressureDisplay } from '@/core/bodyFacts';
+import { onUnitSystemChange } from '@/core/units';
 import { formatIsoDay } from '@/core/dateText';
-import { kelvinWithConversion, superscript } from '@/core/numberText';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
+import {
+  formatAltitude,
+  formatHeight,
+  formatKelvin,
+  formatPressure,
+  num,
+} from './atmosphereFormat';
 import { setCitationText } from './citationLinks';
+
+// La mise en forme est partagée avec l'explorateur du laboratoire ; ce module la garde exportée pour ses lecteurs.
+export { formatPressure };
 
 const formatDay = (iso: string): string =>
   formatIsoDay(iso.slice(0, 10), getLocale(), intlLocale());
-
-const num = (value: number, digits = 0): string =>
-  new Intl.NumberFormat(intlLocale(), { maximumFractionDigits: digits }).format(
-    value
-  );
-
-/** Une valeur positive en notation scientifique : « 1,2 × 10⁻³ unité ». */
-function formatScientific(value: number, unit: string): string {
-  let exponent = Math.floor(Math.log10(value));
-  let mantissa = value / 10 ** exponent;
-  // Une mantisse qui s'arrondit à 10 (9,97 × 10⁻⁴) passe à l'exposant suivant : « 1 × 10⁻³ ».
-  if (Number(mantissa.toFixed(1)) >= 10) {
-    exponent += 1;
-    mantissa /= 10;
-  }
-  const sup = superscript(exponent);
-  return `${num(mantissa, 1)}\u00a0×\u00a010${sup}\u00a0${unit}`;
-}
-
-/**
- * Une pression sur neuf ordres de grandeur. Métrique : bar, millibar, puis notation scientifique.
- * Impérial : psi, puis trois chiffres significatifs, puis notation scientifique (le millibar n'a
- * pas d'équivalent usuel).
- */
-export function formatPressure(bar: number): string {
-  if (getUnitSystem() === 'imperial') {
-    const psi = convertPressureBar(bar);
-    if (psi.value >= 1)
-      return `${num(psi.value, psi.value < 10 ? 2 : 1)}\u00a0${psi.unit}`;
-    if (psi.value >= 1e-3) {
-      const decimals = Math.min(
-        8,
-        Math.max(0, 2 - Math.floor(Math.log10(psi.value)))
-      );
-      return `${num(psi.value, decimals)}\u00a0${psi.unit}`;
-    }
-    return formatScientific(psi.value, psi.unit);
-  }
-  if (bar >= 1e-3) {
-    const shown = surfacePressureDisplay(bar);
-    const decimals = bar >= 1 && bar < 10 ? 2 : 1;
-    return `${num(shown.value, decimals)}\u00a0${shown.unit}`;
-  }
-  return formatScientific(bar, convertPressureBar(bar).unit);
-}
-
-/** Une altitude signée par rapport au niveau de 1 bar (« +1 029 km », « −132 km »). */
-function formatAltitude(km: number): string {
-  const distance = convertDistanceKm(Math.abs(km));
-  const text = `${num(distance.value)}\u00a0${distance.unit}`;
-  return km > 0 ? `+${text}` : km < 0 ? `−${text}` : text;
-}
-
-/** Une altitude au-dessus du sol : en km, et en mètres sous le kilomètre. */
-function formatHeight(km: number): string {
-  const height = convertHeightKm(km);
-  return `${num(height.value)}\u00a0${height.unit}`;
-}
-
-const formatKelvin = (kelvin: number): string =>
-  kelvinWithConversion(kelvin, num);
 
 export function setupAtmosphereBlock(
   api: PublicAPI,
