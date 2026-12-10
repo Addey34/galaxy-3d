@@ -1526,4 +1526,106 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'measure.announce.result':
     'Distância {distance}, diferença de altitude {delta}.',
   'measure.announce.cleared': 'Medição apagada.',
+  // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.atmosphere': 'Perfis atmosféricos',
+  'lab.exp.atmosphere.blurb':
+    'Acompanhe a pressão e a temperatura medidas pela sonda Galileo em Júpiter e pela sonda Huygens em Titã, uma amostra publicada após a outra, e depois compare as duas à mesma pressão.',
+  'lab.a.worlds': 'Mundo mostrado',
+  'lab.a.compare': 'Comparar à mesma pressão',
+  'lab.a.loading': 'Lendo o perfil…',
+  'lab.a.unavailable': 'Nenhum perfil medido está disponível para este mundo.',
+  'lab.a.loadFailed':
+    'Não foi possível ler o perfil. Escolha o mundo novamente para tentar de novo.',
+  'lab.a.chartLabel':
+    'Esquema do perfil de {body}: a temperatura à esquerda, {other} à direita e uma coluna esquemática ao longo do eixo vertical. A amostra {n} de {total} está selecionada.',
+  'lab.a.word.pressure': 'a pressão',
+  'lab.a.word.altitude': 'a altitude',
+  'lab.a.axis': 'Eixo vertical',
+  'lab.a.axis.altitude': 'Altitude',
+  'lab.a.axis.pressure': 'Pressão (logarítmica)',
+  'lab.a.view': 'Parte mostrada',
+  'lab.a.view.all': 'Perfil inteiro',
+  'lab.a.view.lower': 'Parte baixa',
+  'lab.a.columnNote':
+    'A coluna é um esquema. Sua altura segue o eixo vertical e sua cor segue a temperatura medida, da amostra mais fria à mais quente em escala logarítmica. Sua largura não significa nada e nada nela está em escala.',
+  'lab.a.legend.range':
+    'Cor: de {cold} (amostra mais fria) a {hot} (a mais quente)',
+  'lab.a.legend.solid': 'Linha contínua: amostras publicadas',
+  'lab.a.legend.dashed':
+    'Linha tracejada: ajustada a um modelo, não medida ponto a ponto',
+  'lab.a.legend.gap': 'Faixa hachurada: nenhuma amostra publicada',
+  'lab.a.refLine.bar1': 'Nível de 1 bar',
+  'lab.a.refLine.ground': 'Solo',
+  'lab.a.sampleOf': 'Amostra {n} de {total}',
+  'lab.a.position': 'Posição no perfil',
+  'lab.a.positionValue': 'Amostra {n} de {total}, {altitude}, {pressure}',
+  'lab.a.step.prev': 'Amostra acima',
+  'lab.a.step.next': 'Amostra abaixo',
+  'lab.a.play': 'Reproduzir a descida',
+  'lab.a.pause': 'Pausar',
+  'lab.a.replay': 'Reproduzir novamente desde o topo',
+  'lab.a.playNote':
+    'A reprodução desce pelo esquema a velocidade de exibição constante, {seconds} s de cima a baixo. Ela não diz nada sobre o tempo que a sonda levou: nenhum instante é publicado aqui para cada amostra.',
+  'lab.a.noMotion':
+    'A reprodução está desativada porque seu sistema pede menos movimento. O controle deslizante, as setas do teclado e os pontos de referência fazem o mesmo trabalho.',
+  'lab.a.altitude.bar1': 'Altitude a partir do nível de 1 bar',
+  'lab.a.altitude.ground': 'Altura acima do solo',
+  'lab.a.nature': 'Natureza do valor',
+  'lab.a.nature.entry':
+    'Perfil da entrada, reduzido pela equipe do instrumento',
+  'lab.a.nature.fitted': 'Ajustado à adiabática seca, não é um ponto medido',
+  'lab.a.nature.descent': 'Medido durante a descida',
+  'lab.a.nature.surface': 'Medido no solo',
+  'lab.a.published': 'Uma amostra publicada, nunca uma interpolação.',
+  'lab.a.gapNote':
+    'Nenhuma amostra é publicada entre {upper} e {lower}: o perfil da entrada termina e o da descida começa. As curvas são interrompidas ali.',
+  'lab.a.landmarks': 'Pontos de referência',
+  'lab.a.mark.top': 'Topo do perfil',
+  'lab.a.mark.pressure': 'Mais próximo de {pressure}',
+  'lab.a.mark.coldest': 'Amostra mais fria',
+  'lab.a.mark.bottom': 'Base do perfil',
+  'lab.a.mark.surface': 'Solo',
+  'lab.a.markNote':
+    'A amostra mais fria é um ponto deste único perfil. Não se lhe dá o nome de uma camada da atmosfera.',
+  'lab.a.table': 'Amostras ao redor da seleção',
+  'lab.a.tableCaption':
+    'Amostras publicadas ao redor da selecionada. Escolha uma linha para selecioná-la.',
+  'lab.a.col.n': 'N.º',
+  'lab.a.col.nature': 'Natureza',
+  'lab.a.row.select': 'Selecionar a amostra {n}',
+  'lab.a.assume.local':
+    'Um perfil é uma sonda, em um lugar, em um dia: não é uma média do seu mundo.',
+  'lab.a.assume.refs':
+    'Júpiter não tem superfície sólida: suas altitudes são contadas a partir do nível em que a pressão vale 1 bar. As de Titã são contadas a partir do solo. Os dois zeros não são o mesmo lugar.',
+  'lab.a.assume.fitted':
+    'Em Júpiter, abaixo de {altitude}, as linhas são ajustadas à adiabática seca pela equipe: a fonte diz que não são uma lista de pontos medidos.',
+  'lab.a.assume.titan': 'Em Titã a descida é medida: nada nela é ajustado.',
+  'lab.a.assume.colour':
+    'As cores mostram a temperatura das amostras em escala logarítmica, da mais fria à mais quente do perfil. A coluna é um esquema.',
+  'lab.a.assume.time':
+    'A posição vertical e a reprodução não carregam instante nem trajetória da sonda.',
+  'lab.a.assume.layers':
+    'Nenhuma camada da atmosfera é nomeada aqui: o limite de uma camada é um resultado da análise da equipe do instrumento, que estas amostras não mostram por si sós.',
+  'lab.a.sourceTitle': 'De onde vêm as amostras',
+  'lab.a.src.segment': '{kind}: {product}',
+  'lab.a.src.surface': 'Leitura no solo: {product}',
+  'lab.a.cmp.intro':
+    'Os dois perfis são lidos à mesma pressão. A pressão significa a mesma coisa nos dois mundos; a altitude, não.',
+  'lab.a.cmp.range': 'Os dois perfis cobrem as pressões de {low} a {high}.',
+  'lab.a.cmp.slider': 'Pressão',
+  'lab.a.cmp.go': 'Ir para {pressure}',
+  'lab.a.cmp.offset': 'Amostra publicada mais próxima, a {offset} em pressão',
+  'lab.a.cmp.gap':
+    'Nenhuma amostra publicada a esta pressão: o perfil não tem nenhuma entre {upper} e {lower}.',
+  'lab.a.cmp.outside': 'Esta pressão está fora do perfil.',
+  'lab.a.cmp.altNote':
+    'As altitudes não são comparadas: as de Júpiter são contadas a partir do nível de 1 bar, as de Titã a partir do solo.',
+  'lab.a.cmp.chartLabel':
+    'Temperatura em função da pressão para Júpiter e para Titã, em um mesmo eixo de pressão.',
+  'lab.a.announce':
+    'Amostra {n} de {total}: {altitude}, {pressure}, {temperature}.',
+  'lab.a.announce.cmp': 'A {pressure}: {first}; {second}.',
+  'lab.a.announce.cmpSample': '{name}, {altitude}, {temperature}',
+  'lab.a.announce.cmpNone': '{name}, nenhuma amostra publicada',
+  'lab.card.atmosphere': 'Explorar o perfil atmosférico',
 };

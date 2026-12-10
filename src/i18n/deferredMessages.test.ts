@@ -41,12 +41,15 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/labPanel.ts': 'labPanel',
   'ui/labExperiments.ts': 'labPanel',
   'ui/labShared.ts':
-    'labPanel, labGravityView, labScaleView, labOrbitView, labLightView, labEnergyView',
+    'labPanel, labGravityView, labScaleView, labOrbitView, labLightView, labEnergyView, labAtmosphereView',
   'ui/labGravityView.ts': 'labGravityView',
   'ui/labScaleView.ts': 'labScaleView',
   'ui/labOrbitView.ts': 'labOrbitView',
   'ui/labLightView.ts': 'labLightView',
   'ui/labEnergyView.ts': 'labEnergyView',
+  // L'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) : la vue et son dessin partent avec leur expérience.
+  'ui/labAtmosphereView.ts': 'labAtmosphereView',
+  'ui/labAtmosphereChart.ts': 'labAtmosphereView',
   'ui/placesBlock.ts': 'cardBlocks',
   'ui/ringBlock.ts': 'cardBlocks',
   'ui/paletteSearch.ts': 'paletteSearch',

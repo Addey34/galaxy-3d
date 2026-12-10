@@ -85,6 +85,15 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
     '« transition » s’écrit pareil en anglais et en français',
   'measure.row.delta.detail':
     'deux lettres de point et leurs valeurs : « A: … B: … », rien à traduire',
+  // L'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002).
+  'lab.a.axis.altitude':
+    '« altitude » s’écrit pareil en anglais, en français et en portugais',
+  'lab.a.pause': '« pause » s’écrit pareil en anglais et en français',
+  'lab.a.col.nature': '« nature » s’écrit pareil en anglais et en français',
+  'lab.a.announce.cmpSample':
+    'trois valeurs mises en forme : « nom, altitude, température », sans mot à traduire',
+  'lab.a.src.segment':
+    'deux valeurs mises en forme : « nature : produit », sans mot à traduire en espagnol et portugais',
   'tr.phase': '« phase » s’écrit pareil en anglais et en français',
   'tr.src': '« source » s’écrit pareil en anglais et en français',
   // Un nombre et une unité (s, min, h, d), identiques dans les langues où l'abréviation l'est.

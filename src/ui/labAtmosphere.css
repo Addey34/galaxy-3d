@@ -1,0 +1,417 @@
+/* Explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002). Chargé avec l'expérience, jamais au démarrage.
+   Une colonne sur téléphone, le schéma et la lecture côte à côte à partir de 36 rem. Rien ici ne porte l'information par la
+   seule couleur : les natures, les mondes et les intervalles absents ont leur mot, leur forme ou leur trait. */
+
+.lab-atmo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.lab-atmo-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.lab-atmo-toolbar {
+  min-width: 0;
+}
+.lab-atmo-segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.lab-atmo-toggle {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  background: var(--control-bg);
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lab-atmo-toggle:hover:not(:disabled) {
+  background: var(--control-bg-hover);
+  color: var(--ink);
+}
+.lab-atmo-toggle[aria-pressed='true'] {
+  border-color: rgba(var(--accent), 0.7);
+  background: rgba(var(--accent), 0.18);
+  color: var(--ink);
+}
+.lab-atmo-toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lab-atmo-toggle:focus-visible,
+.lab-atmo-mark-button:focus-visible,
+.lab-atmo-row-button:focus-visible {
+  outline: 2px solid rgba(var(--accent), 0.95);
+  outline-offset: 2px;
+}
+
+.lab-atmo-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  min-width: 0;
+}
+@media (min-width: 36rem) {
+  .lab-atmo-main {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.lab-atmo-figure {
+  margin: 0;
+  min-width: 0;
+}
+.lab-atmo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Le toucher sur le schéma choisit un échantillon ; un défilement vertical du panneau passe encore. */
+  touch-action: pan-y;
+  user-select: none;
+}
+.lab-atmo-plot {
+  fill: rgba(255, 255, 255, 0.03);
+  stroke: var(--hairline);
+}
+.lab-atmo-gridline {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+.lab-atmo-text {
+  fill: var(--ink-dim);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.lab-atmo-text--title {
+  fill: var(--ink);
+  font-weight: 700;
+}
+.lab-atmo-text--ref {
+  fill: var(--ink);
+  font-size: 8.5px;
+}
+.lab-atmo-text--name {
+  font-size: 10px;
+  font-weight: 700;
+}
+.lab-atmo-text--a {
+  fill: rgb(255, 196, 92);
+}
+.lab-atmo-text--b {
+  fill: rgb(130, 214, 255);
+}
+.lab-atmo-column-frame {
+  fill: none;
+  stroke: var(--hairline-strong);
+}
+.lab-atmo-ground {
+  fill: rgba(190, 160, 120, 0.55);
+}
+.lab-atmo-ref {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.lab-atmo-hatch-line {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.2;
+}
+.lab-atmo-gap {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.6;
+}
+.lab-atmo-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.lab-atmo-line--fitted {
+  stroke-dasharray: 5 3;
+}
+.lab-atmo-line--a {
+  stroke: rgb(255, 196, 92);
+}
+.lab-atmo-line--b {
+  stroke: rgb(130, 214, 255);
+}
+.lab-atmo-surface-mark {
+  fill: rgb(190, 160, 120);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.lab-atmo-sel-line {
+  stroke: rgba(var(--accent), 0.95);
+  stroke-width: 1.2;
+}
+.lab-atmo-sel-column {
+  fill: none;
+  stroke: rgba(var(--accent), 0.95);
+  stroke-width: 1.4;
+}
+.lab-atmo-sel-dot {
+  fill: rgb(var(--accent));
+  stroke: #000;
+  stroke-width: 1;
+}
+.lab-atmo-mark {
+  stroke: #000;
+  stroke-width: 1;
+}
+.lab-atmo-mark--a {
+  fill: rgb(255, 196, 92);
+}
+.lab-atmo-mark--b {
+  fill: rgb(130, 214, 255);
+}
+.lab-atmo-hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.lab-atmo-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+.lab-atmo-schematic {
+  margin: 0;
+  padding: var(--sp-2);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+}
+.lab-atmo-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+}
+.lab-atmo-ramp {
+  flex: 0 0 4.5rem;
+  height: 0.6rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+}
+.lab-atmo-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-atmo-keys li::before {
+  content: '';
+  display: inline-block;
+  width: 1.4rem;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  border-top: 2px solid var(--ink);
+}
+.lab-atmo-key--dashed::before {
+  border-top-style: dashed !important;
+}
+.lab-atmo-key--gap::before {
+  height: 0.55rem;
+  border-top: 0 !important;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.6) 0 1px,
+    transparent 1px 4px
+  );
+}
+.lab-atmo-key--a::before,
+.lab-atmo-key--b::before {
+  display: none;
+}
+.lab-atmo-key--a {
+  color: rgb(255, 196, 92);
+}
+.lab-atmo-key--b {
+  color: rgb(130, 214, 255);
+}
+
+.lab-atmo-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.lab-atmo-readout {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+}
+.lab-atmo-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--sp-3);
+  padding: 2px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.82rem;
+}
+.lab-atmo-row dt {
+  color: var(--ink-dim);
+}
+.lab-atmo-row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.lab-atmo-row dd[data-nature='fitted'] {
+  font-style: italic;
+}
+.lab-atmo-published {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}
+.lab-atmo-steps,
+.lab-atmo-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.lab-atmo-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.lab-atmo-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.lab-atmo-option-label,
+.lab-atmo-subhead {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.lab-atmo-mark-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: var(--sp-1) 0;
+}
+.lab-atmo-mark-button {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  background: var(--control-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.lab-atmo-mark-button.is-active {
+  border-color: rgba(var(--accent), 0.8);
+  background: rgba(var(--accent), 0.18);
+}
+.lab-atmo-gapnote {
+  border-left: 3px solid rgba(255, 255, 255, 0.5);
+  padding-left: var(--sp-2);
+}
+.lab-atmo-table > summary,
+.lab-atmo-sources > summary {
+  min-height: var(--control-h);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.lab-atmo-table > summary:focus-visible,
+.lab-atmo-sources > summary:focus-visible {
+  outline: 2px solid rgba(var(--accent), 0.95);
+  outline-offset: 2px;
+}
+.lab-atmo-table-wrap {
+  overflow-x: auto;
+}
+.lab-atmo-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+.lab-atmo-grid-table caption {
+  padding: 0 0 var(--sp-1);
+  text-align: left;
+  color: var(--ink-dim);
+}
+.lab-atmo-grid-table th,
+.lab-atmo-grid-table td {
+  padding: 3px var(--sp-2);
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  font-weight: 400;
+}
+.lab-atmo-grid-table thead th {
+  color: var(--ink-dim);
+  font-weight: 700;
+}
+.lab-atmo-grid-table tr.is-selected {
+  background: rgba(var(--accent), 0.16);
+}
+.lab-atmo-row-button {
+  min-width: 2.75rem;
+  min-height: 2rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  background: var(--control-bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.lab-atmo-citation,
+.lab-atmo-products {
+  margin: var(--sp-1) 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  overflow-wrap: anywhere;
+}
+.lab-atmo-products {
+  padding-left: var(--sp-4);
+}
+.lab-atmo-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+.lab-atmo-card {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+}
+.lab-atmo-absent {
+  margin: var(--sp-1) 0 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-atmo * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -20,6 +20,13 @@ interface AtmosphereProfileIndex {
   >;
 }
 
+/**
+ * Les mondes dont un profil est livré, dans l'ordre où l'explorateur les propose. Le même ensemble que `profiles` de
+ * l'index (un test les confronte) : l'index, importé à la demande, reste l'autorité de ce que la fiche montre ; cette
+ * liste ne sert qu'à nommer les onglets du laboratoire sans charger l'index.
+ */
+export const ATMOSPHERE_WORLDS = ['jupiter', 'titan'] as const;
+
 let index: AtmosphereProfileIndex | null = null;
 let indexPromise: Promise<AtmosphereProfileIndex | null> | null = null;
 
@@ -37,6 +44,15 @@ function loadIndex(): Promise<AtmosphereProfileIndex | null> {
       return null;
     });
   return indexPromise;
+}
+
+/**
+ * Ce corps a-t-il un profil livré ? Lit l'INDEX seulement (jamais le profil) : le bouton de la fiche décide de se montrer
+ * sans payer les 36 ou 154 ko d'un profil qui n'est peut-être jamais ouvert.
+ */
+export async function hasAtmosphereProfile(body: string): Promise<boolean> {
+  const loaded = await loadIndex();
+  return loaded !== null && body in loaded.profiles;
 }
 
 /** Un profil, ou la mesure de son absence, ou rien (ce corps n'est pas une géante). */

@@ -40,7 +40,7 @@
     "e2e/deepSkyLayer.spec.ts": 33,
     "e2e/deepSpaceView.spec.ts": 158,
     "e2e/deepUniverse.spec.ts": 159,
-    "e2e/dialogSurfacesAria.spec.ts": 51,
+    "e2e/dialogSurfacesAria.spec.ts": 56,
     "e2e/discovery.spec.ts": 373,
     "e2e/displayPresets.spec.ts": 133,
     "e2e/diveMarker.spec.ts": 266,
@@ -70,6 +70,7 @@
     "e2e/instrumentFacts.spec.ts": 43,
     "e2e/instruments.spec.ts": 167,
     "e2e/interstellar.spec.ts": 60,
+    "e2e/labAtmosphere.spec.ts": 60,
     "e2e/lazyFeatures.spec.ts": 98,
     "e2e/meteorLayer.spec.ts": 59,
     "e2e/missions.spec.ts": 151,
@@ -129,8 +130,9 @@
     "e2e/surfaceApproach.spec.ts": 41,
     "e2e/surfaceEditions.spec.ts": 214,
     "e2e/surfaceImagery.spec.ts": 880,
-    "e2e/surfaceImageryEarth.spec.ts": 1358,
-    "e2e/surfaceMeasure.spec.ts": 45,
+    "e2e/surfaceImageryEarth.spec.ts": 1312,
+    "e2e/surfaceMeasure.spec.ts": 42,
+    "e2e/surfaceMeasureSearch.spec.ts": 50,
     "e2e/surfacePanelOnDemand.spec.ts": 31,
     "e2e/surfaceStaysOpen.spec.ts": 74,
     "e2e/systemExplorer.spec.ts": 35,
@@ -157,5 +159,8 @@
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
   },
-  "estimated": []
+  "estimated": [
+    "e2e/labAtmosphere.spec.ts",
+    "e2e/surfaceMeasureSearch.spec.ts"
+  ]
 }

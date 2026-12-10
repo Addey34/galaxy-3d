@@ -40,6 +40,12 @@ export interface SurfacePoint {
   readonly temperatureK: number;
   readonly temperatureSigmaK: number;
   readonly temperatureRangeK: readonly [number, number];
+  /** Les produits du PDS dont le point est lu (la pression, la température), avec leur adresse. */
+  readonly products?: readonly {
+    readonly product: string;
+    readonly url: string;
+    readonly retrieved: string;
+  }[];
 }
 
 export interface AtmosphereProfile {
@@ -76,7 +82,7 @@ export interface ProfileRow {
 }
 
 /** Les pressions repères, en bar : une ligne par décade utile, de la stratosphère au fond. */
-const REFERENCE_PRESSURES_BAR: readonly number[] = [1e-3, 0.1, 1, 10];
+export const REFERENCE_PRESSURES_BAR: readonly number[] = [1e-3, 0.1, 1, 10];
 
 /**
  * Les lignes affichées : le plus haut échantillon, celui dont la pression est la plus proche

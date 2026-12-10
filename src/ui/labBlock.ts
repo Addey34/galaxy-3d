@@ -9,6 +9,7 @@
  * l'expérience orbitale. Le bouton passe par la commande que la racine prête (`ObservationActions.openLab`).
  */
 import './labBlock.css';
+import { hasAtmosphereProfile } from '@/config/atmosphereProfiles';
 import { labFact } from '@/core/labFacts';
 import { isGravityEligible } from '@/core/labGravityModel';
 import { LAPLACE_SYSTEM } from '@/core/labOrbitModel';
@@ -44,9 +45,15 @@ export function setupLabBlock(
   orbit.type = 'button';
   orbit.className = 'bi-lab-button';
   orbit.id = 'lab-orbit';
+  // Le profil atmosphérique mesuré (Galileo, Huygens) : le bouton n'existe que pour un monde dont l'index livre un profil.
+  const atmosphere = document.createElement('button');
+  atmosphere.type = 'button';
+  atmosphere.className = 'bi-lab-button';
+  atmosphere.id = 'lab-atmosphere';
+  atmosphere.hidden = true;
   const note = document.createElement('p');
   note.className = 'bi-lab-note';
-  buttons.append(compare, orbit);
+  buttons.append(compare, orbit, atmosphere);
   box.append(buttons, note);
   anchor.before(box);
 
@@ -75,6 +82,12 @@ export function setupLabBlock(
       gravity || scale ? t('lab.card.note') : t('lab.card.unavailable');
     compare.dataset['experiment'] = gravity ? 'gravity' : 'scale';
     box.hidden = false;
+    atmosphere.hidden = true;
+    atmosphere.textContent = t('lab.card.atmosphere');
+    void hasAtmosphereProfile(current).then((has) => {
+      // Une réponse tardive d'un autre corps ne montre pas le bouton sur celui-ci.
+      if (shown === current) atmosphere.hidden = !has;
+    });
   };
   compare.addEventListener('click', () => {
     if (!shown) return;
@@ -87,6 +100,9 @@ export function setupLabBlock(
   orbit.addEventListener('click', () =>
     observation.openLab({ experiment: 'orbit' })
   );
+  atmosphere.addEventListener('click', () => {
+    if (shown) observation.openLab({ experiment: 'atmosphere', body: shown });
+  });
 
   let last = 0;
   api.animationSystem.onFrame(() => {

@@ -56,6 +56,7 @@ import { getUnitSystem, onUnitSystemChange } from '@/core/units';
 import { intlLocale, onLocaleChange, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getAnnouncer } from './announcer';
+import type { OverlayCoordinator } from './overlayCoordinator';
 import { syncSurfaceFocus } from './surfaceFocus';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -78,6 +79,13 @@ export interface SurfaceMeasureDeps {
   getSelectedBody: () => string | null;
   /** Emmène la caméra près du corps (la sélection partagée), pour charger son relief. */
   approach: (body: string) => void;
+  /**
+   * Le coordinateur des surfaces contextuelles. La carte n'a pas de place exclusive (elle s'ouvre à côté de la fiche
+   * dont elle est l'enfant), mais elle cède quand une AUTRE s'ouvre : la palette de recherche, de 34 rem, passait
+   * dessous (même couche, la carte est plus récente dans le document) et ses derniers résultats n'étaient plus
+   * cliquables à 1280 x 720.
+   */
+  coordinator?: OverlayCoordinator;
 }
 
 export interface SurfaceMeasure {
@@ -927,6 +935,13 @@ export async function setupSurfaceMeasure(
     if (lineGap.getAttribute('d') !== gaps) lineGap.setAttribute('d', gaps);
   }
 
+  // Une autre surface s'ouvre, ou tout se referme (Échap global, début d'une visite) : la carte cède. La fiche, elle,
+  // reste compagne de la carte (c'est d'elle qu'on l'ouvre) : sa (ré)ouverture ne la ferme pas.
+  const stopCoordinator =
+    deps.coordinator?.onOpen((id) => {
+      if (id !== 'body-info') close();
+    }) ?? null;
+
   const stopFrame = api.animationSystem.onFrame(() => {
     if (disposed || !isOpen) return;
     drawOverlay();
@@ -1117,6 +1132,7 @@ export async function setupSurfaceMeasure(
       watched?.removeEventListener('abort', onAttachmentAborted);
       watched = null;
       stopFrame();
+      stopCoordinator?.();
       stopLocale();
       stopUnits();
       classWatcher.disconnect();

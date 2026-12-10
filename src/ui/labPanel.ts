@@ -74,6 +74,7 @@ export function setupLab(deps: LabDeps): LabPanel {
     config: (name) => configs.get(name),
     parentOf: (name) => parents.get(name) ?? null,
     showBody,
+    refreshFollow: () => renderFollow(),
   };
 
   const trigger = document.getElementById('lab-trigger');
@@ -177,7 +178,8 @@ export function setupLab(deps: LabDeps): LabPanel {
   /** Les visites qui rejoignent les mondes montrés : dérivées du catalogue des visites, jamais d'une liste à part. */
   function renderFollow(): void {
     const def = definition(current);
-    const worlds = def.picker ? bodies : (def.fixedWorlds ?? []);
+    const worlds =
+      instance?.worlds?.() ?? (def.picker ? bodies : (def.fixedWorlds ?? []));
     const ids = toursForWorlds(tourCatalogue, worlds);
     followHost.hidden = ids.length === 0 && !def.activity;
     if (followHost.hidden) {
@@ -269,6 +271,8 @@ export function setupLab(deps: LabDeps): LabPanel {
         experimentHost.replaceChildren();
         experimentHost.removeAttribute('aria-busy');
         instance = module.mount(experimentHost, ctx, bodies);
+        // L'expérience peut montrer d'autres mondes que ceux du panneau : les visites proposées les suivent.
+        renderFollow();
       })
       .catch(() => {
         if (token !== loadToken) return;
