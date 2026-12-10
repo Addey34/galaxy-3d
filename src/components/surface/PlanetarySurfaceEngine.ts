@@ -162,6 +162,25 @@ export interface AttachedHeights {
   manifest: HeightManifest;
 }
 
+/** Ce que la mesure du relief lit du moteur (`heightSource`) : le jeu attaché et la lecture de ses tuiles. */
+export interface HeightMeasureSource {
+  setId: string;
+  title: string;
+  credit: string;
+  acquired: { from: number; to: number };
+  model: HeightManifest;
+  tile(index: TileIndex): Promise<HeightTile | null>;
+  peek(index: TileIndex): HeightTile | undefined;
+  isCurrent(): boolean;
+  /**
+   * L'IDENTITÉ de cet attachement de relief : le signal du jeton d'annulation que le moteur remplace à chaque
+   * changement de relief et au détachement (et abandonne alors). Le même objet tant que le relief est le même ;
+   * `heightSource()` construit une façade neuve à chaque appel, donc ce sont ces identités qu'on compare, jamais
+   * les façades. Il s'abandonne au moment du changement : on peut s'en faire prévenir.
+   */
+  attachment: AbortSignal;
+}
+
 /** Budget d'un profil de qualité : « ne pas charger » vaut mieux que « charger puis optimiser ». */
 export interface TileBudget {
   /** Carreaux du niveau courant affichés au plus. */
@@ -1993,6 +2012,29 @@ export class PlanetarySurfaceEngine {
       ((bounds.north - centre.latitudeDeg) / (bounds.north - bounds.south)) *
       (tile.samples - 1);
     return heightMetresAt(tile, Math.round(x), Math.round(y));
+  }
+
+  /**
+   * LE RELIEF ATTACHÉ, OFFERT À LA MESURE (GAL-SURFACE-SCIENCE-001). Rien de nouveau : la mesure lit les tuiles
+   * par `_heightTile`, donc par le CACHE BORNÉ (32 tuiles), le dédoublonnage des requêtes en vol, le retard des
+   * échecs et l'annulation à l'attachement que le rendu emploie déjà. `isCurrent` devient faux dès que le relief
+   * attaché change ou se détache : une mesure en vol sait alors qu'elle est périmée. `null` sans relief.
+   */
+  heightSource(): HeightMeasureSource | null {
+    const heights = this._heights;
+    const token = this._heightAbort;
+    if (!heights || !token) return null;
+    return {
+      setId: heights.set.id,
+      title: heights.set.title,
+      credit: heights.set.credit,
+      acquired: heights.set.acquired,
+      model: heights.manifest,
+      tile: (index) => this._heightTile(index),
+      peek: (index) => this._heightTiles.get(tileKey(index)),
+      isCurrent: () => this._heights === heights && this._heightAbort === token,
+      attachment: token.signal,
+    };
   }
 
   /** Une tuile de hauteurs, du cache ou du réseau. `null` si elle a échoué. */

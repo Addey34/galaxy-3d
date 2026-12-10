@@ -64,6 +64,7 @@ export function setupSurfacePanelOnDemand(api: PublicAPI): SurfacePanelHandle {
   settings?.addEventListener('click', load);
 
   return {
+    heightSource: () => loaded?.heightSource() ?? null,
     dispose: () => {
       disposed = true;
       unsubscribe();

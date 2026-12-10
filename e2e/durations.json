@@ -38,7 +38,7 @@
     "e2e/craftPresence.spec.ts": 311,
     "e2e/deepSkyCard.spec.ts": 161,
     "e2e/deepSkyLayer.spec.ts": 33,
-    "e2e/deepSpaceView.spec.ts": 200,
+    "e2e/deepSpaceView.spec.ts": 158,
     "e2e/deepUniverse.spec.ts": 159,
     "e2e/dialogSurfacesAria.spec.ts": 51,
     "e2e/discovery.spec.ts": 373,
@@ -107,7 +107,7 @@
     "e2e/satelliteSelection.spec.ts": 174,
     "e2e/satelliteTracking.spec.ts": 130,
     "e2e/scienceLab.spec.ts": 310,
-    "e2e/scienceLabLightEnergy.spec.ts": 180,
+    "e2e/scienceLabLightEnergy.spec.ts": 112,
     "e2e/search.spec.ts": 306,
     "e2e/seaTemperature.spec.ts": 22,
     "e2e/settingsMobileLayout.spec.ts": 63,
@@ -130,6 +130,7 @@
     "e2e/surfaceEditions.spec.ts": 214,
     "e2e/surfaceImagery.spec.ts": 880,
     "e2e/surfaceImageryEarth.spec.ts": 1358,
+    "e2e/surfaceMeasure.spec.ts": 45,
     "e2e/surfacePanelOnDemand.spec.ts": 31,
     "e2e/surfaceStaysOpen.spec.ts": 74,
     "e2e/systemExplorer.spec.ts": 35,
@@ -156,7 +157,5 @@
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
   },
-  "estimated": [
-    "e2e/scienceLabLightEnergy.spec.ts"
-  ]
+  "estimated": []
 }

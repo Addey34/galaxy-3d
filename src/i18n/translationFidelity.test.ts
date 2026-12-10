@@ -77,6 +77,14 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'sky.look.reset': '« horizon » est le même mot en français',
   // Une valeur et l'unité du SI (le kelvin, le degré) : rien à traduire.
   // Transit et phase (GAL-TRANSIT-PHASE-001) : « phase » s'écrit pareil en anglais, français, espagnol (« fase » ailleurs).
+  // Mesure du relief (GAL-SURFACE-SCIENCE-001) : « Point A » et « Point B » s'écrivent pareil en anglais et en français.
+  'measure.pointA': '« Point A » s’écrit pareil en anglais et en français',
+  'measure.pointB': '« Point B » s’écrit pareil en anglais et en français',
+  'measure.table.nature': '« Nature » s’écrit pareil en anglais et en français',
+  'measure.nature.transition':
+    '« transition » s’écrit pareil en anglais et en français',
+  'measure.row.delta.detail':
+    'deux lettres de point et leurs valeurs : « A: … B: … », rien à traduire',
   'tr.phase': '« phase » s’écrit pareil en anglais et en français',
   'tr.src': '« source » s’écrit pareil en anglais et en français',
   // Un nombre et une unité (s, min, h, d), identiques dans les langues où l'abréviation l'est.

@@ -42,6 +42,7 @@ import {
 } from '@/core/layerDistances';
 import { SKY_LOOK_SHOW_RAD } from '@/core/skyLook';
 import type {
+  HeightMeasureSource,
   PlanetarySurfaceEngine,
   SurfaceImageryState,
 } from '@/components/surface/PlanetarySurfaceEngine';
@@ -115,6 +116,14 @@ export interface SurfacePanelHandle {
   base: () => SurfaceChoiceId;
   /** Choisit un fond comme le ferait le réglage ; `false` si le panneau ne le propose pas. */
   setBase: (id: SurfaceChoiceId) => boolean;
+  /**
+   * Le relief que le moteur a attaché (corps et lecture de ses tuiles), `null` sans moteur ou sans relief :
+   * c'est ce que lit la mesure du relief (GAL-SURFACE-SCIENCE-001), sans second cache.
+   */
+  heightSource: () => {
+    body: string;
+    source: HeightMeasureSource;
+  } | null;
 }
 
 export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
@@ -947,6 +956,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   const unsubscribe = api.animationSystem.onFrame(tick);
 
   return {
+    heightSource: () => {
+      const body = engine?.attachedBody;
+      const source = engine?.heightSource() ?? null;
+      return body && source ? { body, source } : null;
+    },
     dispose: () => {
       unsubscribe();
       disposed = true;

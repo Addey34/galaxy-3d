@@ -91,6 +91,7 @@ import { setupColorblindToggle } from './ui/colorblindToggle';
 import { setupReadingLightToggle } from './ui/readingLightToggle';
 import { setupSettingsTabs } from './ui/settingsTabs';
 import { setupSurfacePanelOnDemand } from './ui/surfacePanelOnDemand';
+import { setupSurfaceMeasureOnDemand } from './ui/surfaceMeasureOnDemand';
 import { setupUnitsToggle } from './ui/unitsToggle';
 import { setupOfflineDataOnDemand } from './ui/offlineDataLauncher';
 import { setupRealtimeClouds } from './ui/realtimeClouds';
@@ -423,6 +424,7 @@ function wireChrome(): {
       showSatellites: () => satellites?.show(),
       openNeighbourhood: () => stellarAddress.openNeighbourhood(),
       openLab: (request) => lab?.open(request),
+      openMeasure: (body) => surfaceMeasure.open(body),
     };
     let cardBlocks: 'idle' | 'loading' | 'ready' = 'idle';
     let cardBlocksRetryAt = 0;
@@ -792,6 +794,15 @@ function wireChrome(): {
           announceLoadFailure('weather-inspector');
         });
     });
+    // Mesure du relief (GAL-SURFACE-SCIENCE-001) : lit le relief que le moteur de surface a déjà attaché.
+    const surfaceMeasure = setupSurfaceMeasureOnDemand({
+      api,
+      camera: cameraSystem.camera,
+      canvas: cameraSystem.renderer.domElement,
+      surface: () => surfacePanel.heightSource(),
+      getSelectedBody: () => planetNav.getSelectedBody(),
+      approach: (name) => planetNav.selectBody(name),
+    });
     setupBodyPicker(
       sceneSystem.scene,
       cameraSystem.camera,
@@ -806,6 +817,8 @@ function wireChrome(): {
         // Un satellite peint par-dessus la Terre prend le clic avant elle ; puis le mode d'inspection,
         // qui prend le clic qui touche la Terre ; sinon le lieu nommé, puis le corps.
         if (satellites?.claim(x, y)) return true;
+        // La mesure du relief, quand sa carte est ouverte, prend le clic qui touche le corps mesuré.
+        if (surfaceMeasure.claim(x, y)) return true;
         if (inspector?.claim(x, y)) return true;
         const place = gazetteerOverlay.placeAt(x, y);
         return place ? placeDive.dive(place) : false;

@@ -923,6 +923,7 @@ export const cardEn = {
     'Change a star, a planet’s distance and its albedo, and see the flux it receives, its equilibrium temperature and where it falls relative to the habitable zone.',
   'lab.nature.reference': 'Published reference constant',
   'lab.nature.scenario': 'Hypothetical scenario',
+  'lab.nature.archiveCalculated': 'Calculated by the archive',
   'lab.follow.activity': 'Classroom sheet (printable)',
   'lab.l.intro':
     'Three spheres and two angles: where the Moon is on its orbit around the Earth (its elongation from the Sun), and how far it is from the node where its orbit crosses the ecliptic. The phase, the alignment and the shadow all follow from these two angles and two distances.',
@@ -1449,6 +1450,94 @@ export const cardEn = {
   'deep.card.unframed': 'Field of view restored',
   'deep.card.distanceSource':
     'Distance: {ref}, read on {date}. The catalogue itself has none.',
+  'measure.title': 'Measure the relief',
+  'measure.trigger': 'Measure the relief',
+  'measure.trigger.note':
+    'Pick two points on the surface and read the distance, the elevation profile and the slopes, from the published elevation data.',
+  'measure.hint.pickA':
+    'Click the surface to place point A, or enter coordinates below.',
+  'measure.hint.pickB': 'Now click point B.',
+  'measure.hint.restart': 'A new click starts again from a new point A.',
+  'measure.noSource':
+    'The relief of this body is not loaded. Move closer to its surface (within about eight radii) with the surface imagery switched on.',
+  'measure.approach': 'Move closer',
+  'measure.pointA': 'Point A',
+  'measure.pointB': 'Point B',
+  'measure.coords': 'Enter coordinates',
+  'measure.apply': 'Measure between these points',
+  'measure.undo': 'Remove the last point',
+  'measure.clear': 'Clear',
+  'measure.busy': 'Reading the elevation data…',
+  'measure.error.samePoint': 'The two points are the same.',
+  'measure.error.antipodal':
+    'The two points are opposite each other: the shortest path is not defined. Move one of them.',
+  'measure.error.noRelief': 'No elevation data covers these points.',
+  'measure.error.read': 'The elevation data could not be read. Try again.',
+  'measure.row.distance': 'Distance on the reference surface',
+  'measure.row.distance.form':
+    'The body is flattened by {pct} %: the figure of the body is used, along the great circle between the points.',
+  'measure.row.straight': 'Straight line through space',
+  'measure.row.profile': 'Length along the relief',
+  'measure.row.delta': 'Elevation difference (B minus A)',
+  'measure.row.delta.detail': 'A: {a}, B: {b}',
+  'measure.row.min': 'Lowest point',
+  'measure.row.max': 'Highest point',
+  'measure.row.at': 'at {distance} from A',
+  'measure.row.slopeNet': 'Average slope, A to B',
+  'measure.row.slopeMax': 'Steepest slope',
+  'measure.row.slopeMax.detail': 'between samples {baseline} apart',
+  'measure.unavailable': 'unavailable',
+  'measure.why.gaps': 'Part of the profile has no measurement.',
+  'measure.why.endpoint': 'One of the two points has no measurement.',
+  'measure.why.none': 'No point of the profile has a measurement.',
+  'measure.why.underResolved': 'The points are closer than the resolution.',
+  'measure.res.native': 'Source data: one value every {value}',
+  'measure.res.nativeUnknown': 'Source data: resolution not declared',
+  'measure.res.served': 'Served grid: one node every {value}',
+  'measure.res.quantum': 'Stored value step: {value}',
+  'measure.res.effective':
+    'Effective resolution: {value} (profile samples every {step})',
+  'measure.ref.sphere':
+    'Heights are counted above a reference sphere of radius {radius}, the one the data are published against. It is not a sea level.',
+  'measure.ref.ellipsoid':
+    'Heights are counted above the reference ellipsoid of the body ({axes} km). It is neither a sea level nor a geoid.',
+  'measure.ref.geoid':
+    'The data also contain the geoid undulation ({low} to {high}): at sea level a height reads that value, not zero.',
+  'measure.cov.transition':
+    '{count} samples lie in a transition toward the reference sphere: interpolated, not measured.',
+  'measure.cov.none':
+    '{count} samples have no measurement: no height is given for them.',
+  'measure.cov.unavailable': '{count} samples could not be read.',
+  'measure.limit.underResolved':
+    'The two points are closer than the resolution: their heights are given, no slope.',
+  'measure.limit.levelReduced':
+    'A long profile: the finest level of data was not read, to bound the number of requests, so the resolution is coarser than the best available.',
+  'measure.limit.budget':
+    'Points not read: {count} of {total}. The {max} data requests that one measure is allowed were already spent, so no height is given for them.',
+  'measure.limit.filled':
+    'About {pct} % of this product is filled where nothing was measured. The filled cells are not located, so a point may be one of them.',
+  'measure.exaggeration': 'Vertical scale exaggerated {factor} times',
+  'measure.section.resolution': 'Resolution',
+  'measure.section.reference': 'Reference of the heights',
+  'measure.section.limits': 'Good to know',
+  'measure.chart.label':
+    'Elevation profile, {distance} long, from point A to point B. Use the left and right arrow keys to move along it.',
+  'measure.chart.cursor': '{distance} from A: {height} ({coords})',
+  'measure.chart.cursor.none': '{distance} from A: no measurement ({coords})',
+  'measure.table.summary': 'Values along the profile',
+  'measure.table.distance': 'Distance from A',
+  'measure.table.height': 'Height',
+  'measure.table.nature': 'Nature',
+  'measure.nature.measured': 'measured',
+  'measure.nature.transition': 'transition',
+  'measure.nature.none': 'no measurement',
+  'measure.nature.unavailable': 'unavailable',
+  'measure.source': 'Elevation data: {title}',
+  'measure.credit': 'Credit: {credit}',
+  'measure.announce.point': 'Point {which} placed at {coords}.',
+  'measure.announce.result':
+    'Distance {distance}, elevation difference {delta}.',
+  'measure.announce.cleared': 'Measurement cleared.',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

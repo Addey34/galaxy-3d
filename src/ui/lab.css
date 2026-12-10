@@ -801,6 +801,10 @@
 .lab-tag--reference {
   color: #b79cff;
 }
+.lab-tag--archiveCalculated {
+  color: #7fd6c8;
+  border-style: dotted;
+}
 .lab-tag--scenario {
   color: #ffa36b;
   border-style: dashed;

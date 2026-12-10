@@ -29,6 +29,7 @@ import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
 import { setupRingBlock } from './ringBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
+import { setupSurfaceMeasureBlock } from './surfaceMeasureBlock';
 
 export function setupCardBlocks(
   api: PublicAPI,
@@ -49,4 +50,5 @@ export function setupCardBlocks(
   setupPlacesBlock(api, bodyInfo);
   setupObservationBlock(api, bodyInfo, openCraft, observation);
   setupSurfaceEditionsBlock(api, bodyInfo);
+  setupSurfaceMeasureBlock(api, bodyInfo, observation);
 }

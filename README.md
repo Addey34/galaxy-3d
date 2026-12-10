@@ -1,4 +1,4 @@
-# Galaxy : plateforme scientifique 3D, de la Terre aux étoiles proches
+# Galaxy : plateforme scientifique 3D, de la Terre à l'espace profond
 
 **🌍 [Démo en ligne → galaxy.adrianguichard.dev](https://galaxy.adrianguichard.dev/)**
 
@@ -8,7 +8,7 @@ Plateforme scientifique interactive en temps réel, développée en TypeScript a
 
 ## Ce que Galaxy couvre aujourd'hui
 
-Galaxy est une plateforme scientifique interactive qui couvre plusieurs échelles, de la Terre au voisinage des étoiles proches. Ce tableau dit où en est chaque famille. Aucun nombre n'y est recopié : les inventaires vivent dans le catalogue (`src/registry/`), dans la page [/sources](https://galaxy.adrianguichard.dev/sources/) générée au build et dans `pnpm inventory:gaps`, qui dérive les manques corps par corps.
+Galaxy est une plateforme scientifique interactive qui couvre plusieurs échelles, de la Terre au voisinage des étoiles proches, puis à l'espace profond (amas, nébuleuses, galaxies proches). Ce tableau dit où en est chaque famille. Aucun nombre n'y est recopié : les inventaires vivent dans le catalogue (`src/registry/`), dans la page [/sources](https://galaxy.adrianguichard.dev/sources/) générée au build et dans `pnpm inventory:gaps`, qui dérive les manques corps par corps.
 
 | Famille | Ce qui est livré | Réserves dites |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Galaxy est une plateforme scientifique interactive qui couvre plusieurs échelle
 | Système solaire et missions | Planètes, lunes, planètes naines et petits corps positionnés par NASA/JPL Horizons, sondes et trajectoires, objets interstellaires | Une sonde absente du registre PDS le dit au lieu de masquer le bloc ; la précision mesurée de chaque corps est sur [/methodology](https://galaxy.adrianguichard.dev/methodology/) |
 | Surfaces et objets scientifiques | Imagerie streamée, relief mesuré, régions à haute résolution, modèles de forme, noms de l'UAI, fiches sourcées | Tous les corps n'ont pas tout : le manque est écrit avec sa raison |
 | Voisinage stellaire | Étoiles proches du catalogue HYG v4.4 en vue 3D, avec une visite guidée du voisinage | Le voisinage livré ne s'appuie pas sur Gaia : une version séparée par licence est préparée mais n'est pas active, et le volume stellaire à 100 pc n'est pas livré |
-| Espace profond | Neuf objets du ciel profond (amas ouverts et globulaires, nébuleuse, Nuage de Magellan, galaxies proches) placés dans l'espace à trois échelles (0,5 kpc, 10 kpc, 1 Mpc), à partir d'une distance PUBLIÉE par un article cité, avec son incertitude, sa nature et sa méthode ; un parcours guidé du ciel à la longueur | Un objet sans distance publiée reste une direction ; la longueur affichée est la conversion d'un angle, jamais la forme ni la vraie taille ; aucune morphologie n'est inventée d'après une photographie ; aucune distance de Gaia |
+| Espace profond | Neuf objets du ciel profond (amas ouverts et globulaires, nébuleuse, Nuage de Magellan, galaxies proches) placés dans l'espace à trois échelles (0,5 kpc, 10 kpc, 1 Mpc), à partir d'une distance PUBLIÉE par un article cité, avec son incertitude, sa nature et sa méthode ; un parcours guidé du ciel à la longueur | Un objet sans distance publiée reste une direction ; la longueur affichée est la conversion d'un angle, jamais la forme ni la vraie taille ; aucune morphologie n'est inventée d'après une photographie ; Galaxy n'importe aucune donnée de Gaia dans cet espace : les distances viennent d'articles cités, et certains de ces articles s'appuient eux-mêmes sur Gaia (la méthode et la référence de chaque distance sont dites) |
 | Exoplanètes | Systèmes de l'archive NASA Exoplanet Archive (instantané daté), zone habitable, rapports de périodes, transits et phases | Rien n'est dessiné d'après une image : ce sont des entrées de catalogue ; un rayon calculé n'est jamais dit mesuré |
 | Visites scénarisées | Des visites de données (corps, missions, lunes, géantes de glace) qui pilotent caméra et temps, dans les quatre langues ; la liste est dans `src/registry/tours/order.json` | Les visites de mission sans modèle 3D ne proposent ni approche ni inspection |
 | Laboratoire et activités | Cinq expériences (gravité, échelles, orbites de Laplace, lumière et éclipses, énergie stellaire et habitabilité) et des activités pour la classe liées à une visite | Les textes en français, espagnol et portugais du Brésil n'ont pas tous été relus sur captures |

@@ -763,6 +763,26 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'inspecteur météo d'un point du globe (GAL-METEO-INSPECT-003) : importé par `MainSolarSystemApp` au premier clic sur « Inspecter un point » du panneau météo, jamais au démarrage. Il porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()` ; `core/surfacePick` et `core/inspectDisplay` n'y sont tirés que par lui.",
   },
   {
+    chunk: 'surfaceMeasure',
+    reason:
+      "la mesure du relief d'une surface (GAL-SURFACE-SCIENCE-001) : importée par `ui/surfaceMeasureOnDemand` au premier clic sur « Mesurer le relief » de la fiche, jamais au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()` ; `core/surfaceMeasure`, `core/heightSample`, `core/surfaceGeodesy`, `core/measureChart` et `core/measureDisplay` n'y sont tirés que par elle.",
+  },
+  {
+    chunk: 'heightPyramid',
+    reason:
+      "la pyramide des tuiles de hauteurs (`core/heightPyramid`, GAL-SURFACE-SCIENCE-001) : lue par le moteur de tuiles de surface et par la mesure du relief, deux morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
+  },
+  {
+    chunk: 'heightTile',
+    reason:
+      "le décodage des tuiles de hauteurs (`core/heightTile`, GAL-SURFACE-SCIENCE-001) : lu par le moteur de tuiles de surface et par la mesure du relief, deux morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
+  },
+  {
+    chunk: 'surfacePick',
+    reason:
+      "la visée d'un point de surface (`core/surfacePick`, GAL-SURFACE-SCIENCE-001) : lue par l'inspecteur météo et par la mesure du relief, deux morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
+  },
+  {
     chunk: 'exoplanetCard',
     reason:
       "la fiche d'un système d'exoplanètes et sa recherche (2026-11-03) : importées par `ui/skyLayerToggles` à la première activation de la couche « Étoiles à exoplanètes », éteinte au démarrage. Elle porte ses phrases dans `dict-card-*` et attend `loadDeferredMessages()`.",

@@ -70,6 +70,10 @@ const DEFERRED_READERS: Record<string, string> = {
   // La navigation immersive (GAL-IMMERSIVE-EXPLORATION-003) : menu des destinations et légendes de visite.
   'ui/webxr.ts': 'webxr',
   'ui/webxrTourMenu.ts': 'webxr',
+  // La mesure du relief (GAL-SURFACE-SCIENCE-001) : le bloc de la fiche part avec les blocs, la carte avec son morceau.
+  'ui/surfaceMeasureBlock.ts': 'cardBlocks',
+  'ui/surfaceMeasure.ts': 'surfaceMeasure',
+  'core/measureDisplay.ts': 'surfaceMeasure',
   'ui/weatherInspector.ts': 'weatherInspector',
   'core/inspectDisplay.ts': 'weatherInspector',
 };

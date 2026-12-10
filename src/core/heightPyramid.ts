@@ -35,6 +35,11 @@ export interface HeightCoverageEntry {
   /** Nom publié de l'aire, quand c'en est une (répertoire de nomenclature de l'UAI). */
   areaName?: string;
   /**
+   * Finesse de la SOURCE de cette entrée, en pixels par degré, déclarée par le cuiseur (GAL-SURFACE-SCIENCE-001) :
+   * la mesure native, que la grille servie peut sur-échantillonner sans rien ajouter. Absente d'un ancien manifeste.
+   */
+  sourcePixelsPerDegree?: number;
+  /**
    * Le disque publié de la formation (centre et rayon du répertoire de l'UAI), à ne pas confondre avec l'emprise
    * cuite, un rectangle qui la déborde largement (celle de Sputnik Planitia couvre 95° de large). Le bandeau ne
    * nomme l'aire que sous la visée qui est dans ce disque, élargi de 25 % comme l'emprise.

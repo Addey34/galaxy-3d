@@ -529,6 +529,18 @@ test('compares two Sentinel-2 editions across a curtain, with both attributions'
   page,
 }) => {
   test.setTimeout(180_000);
+  // FENÊTRE 800 x 450 (GAL-SURFACE-SCIENCE-001, finalisation de la CI) : en rendu logiciel le coût
+  // d'une image est un nombre de PIXELS, et ce scénario durait ~3,0 min sur un EPYC 7763 pour un
+  // plafond de 180 s (run 48302239017 : deux expirations puis vert au 3e essai, shard arrêté à
+  // 30 min ; run 48308318833 : vert à 2,9 min ; avant eux run 47997283484, enveloppe dépassée).
+  // La trace de l'expiration montre chaque action à 4-20 s. Mesuré en rendu logiciel (SwiftShader)
+  // sur 4 coeurs, quatre passages alternés, démarrage chaud : 18-19 s à 1280 x 720 contre 8-10 s
+  // à 800 x 450 (et à 960 x 540, indiscernable), 90e centile d'une image 1,2-1,6 s contre
+  // 0,13-0,18 s ; sur un seul coeur 1,1-3,0 s contre 0,17-0,47 s. La disposition du rideau ne
+  // change pas : poignée centrée à 0,500 de la largeur, 117 x 29 px, rideau plein cadre, ligne à
+  // 0,250 de la hauteur, mêmes valeurs aux trois tailles. Les assertions sont inchangées ; la
+  // poignée entière aux deux bouts se juge contre la largeur de CETTE fenêtre.
+  await page.setViewportSize({ width: 800, height: 450 });
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(err.message));
   const eox: string[] = [];
