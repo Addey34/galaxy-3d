@@ -9399,7 +9399,7 @@ Quatre points, chacun avec sa mesure ; ce qui n'a pas été démontré n'a pas �
 
 **Les enveloppes de 27 minutes** : `e2e/tourPlayer.spec.ts` pesait 1 470 s mesurées sur EPYC 7763 (24,5 min, plus qu'un shard sain) parce qu'une visite ajoutée = un test de plus dans le même fichier, et la répartition se fait par fichier. Il est scindé, sans perte (40 tests avant et après, `--list`) : `tourPlayer.spec.ts` (le reste), `tourRegistryEven.spec.ts` et `tourRegistryOdd.spec.ts` (une visite sur deux chacun, `e2e/tourPlayerSupport.ts` porte les aides communes). Durées : estimations proportionnelles aux mesures du run 47591798628 (314, 474, 441 s ; `satelliteTracking` 200 s, estimé, à remesurer).
 
-**Mesure à lire** : refaites sur les runs 47588368404 (sain, sans réessai), 47591798628 et 47552549920, les durées normalisées sur EPYC 7763 donnent 359 à 370 minutes de travail pour l'ensemble (contre 326,8 écrites ici), soit 25,7 à 26,4 minutes par shard pour 14 shards sur la référence, au-dessus du seuil de 24 (la garde de `e2eShards.test.ts` échouerait). Les écritures honnêtes sont conservées hors dépôt ; ne pas les écrire sans décision : 15 shards donneraient 23,4 min, 16 shards 22,0 (somme 349,9 min avec `satelliteTracking` à 200 s). Coût d'un shard de plus : un runner de ~23 min par push sur `main`, soit environ +7 % de minutes de CI. Décision du propriétaire (modification du workflow), non prise ici.
+**Mesure à lire** : refaites sur les runs 47588368404 (sain, sans réessai), 47591798628 et 47552549920, les durées normalisées sur EPYC 7763 donnent 359 à 370 minutes de travail pour l'ensemble (contre 326,8 écrites ici), soit 25,7 à 26,4 minutes par shard pour 14 shards sur la référence, au-dessus du seuil de 24 (la garde de `e2eShards.test.ts` échouerait). Les écritures honnêtes sont conservées hors dépôt ; ne pas les écrire sans décision : 15 shards donneraient 23,4 min, 16 shards 22,0 (somme 349,9 min avec `satelliteTracking` à 200 s). Coût d'un shard de plus : un runner de ~23 min par push sur `main`, soit environ +7 % de minutes de CI. (SUPERSEDED 2026-12-11 pour ce coût : les minutes de tests sont réparties entre les machines, pas ajoutées ; voir § « La capacité de la CI ».) Décision du propriétaire (modification du workflow), non prise ici.
 
 ## Les anneaux d'Uranus, de Neptune et de Jupiter (GAL-PLANETARY-RINGS-001)
 
@@ -9659,3 +9659,43 @@ Les deux runs ont été lus avec le mécanisme existant (`scripts/e2e-durations.
 - Deux specs neufs, inscrits en ESTIMATION (marqués `estimated`, à remplacer par `pnpm e2e:durations --run` après le premier run de la branche) : `labAtmosphere.spec.ts` 60 s (cinq scénarios de lecture sur un laboratoire déjà monté, le voisin `scienceLabLightEnergy` en coûte ~13 s chacun) et `surfaceMeasureSearch.spec.ts` 50 s (quatre scénarios ; local 26,7 s).
 
 **Ce qui ne rentre pas.** Le réajustement COMPLET (les sept runs, nouveaux facteurs de processeur : 8370C 1,09, 8573C 0,95, 9V74 0,83, un 6973P à 0,69) pousse la répartition à 24,5 min pour un seuil de 24 : le plan de `main` est à 23,92 min, soit 5 secondes sous le seuil, et il est saturé (380,9 min de travail pour 16 machines, 23,8 en moyenne). Le tableau entier n'a donc PAS été réécrit ; seules les trois valeurs ci-dessus ont bougé, plus les deux estimations (23,98 min avec elles). Constat à arbitrer par le CTO, sans que ni le seuil ni le nombre de machines aient été touchés : `scienceLab.spec.ts` est enregistré à 310 s alors que le 7763 l'a mesuré à 327 s (361 s normalisées sur un 9V45), et tout ajout de spec dépasse le seuil ; une 17e machine, ou la scission de `surfaceImageryEarth` (21,9 min à lui seul), sont les deux leviers.
+
+## La capacité de la CI : diagnostic, granularité, arbitrage (GAL-UNIVERSE-CONTINUITY-001)
+
+**Verdict.** Seize machines sont pleines. La borne théorique (travail total divisé par seize) laisse quelques secondes sous le seuil de 24 min : aucune répartition ni aucun découpage de fichier ne donne de marge réelle. Aucun seuil, délai, nombre de machines, scénario ni assertion n'a changé.
+
+**Mesures.** Journaux et métadonnées des runs 48348374350, 48476741558, 48496539174 et 48501347492, plus ceux déjà listés dans `e2e/durations.json`. Toutes les durées sont ramenées à l'EPYC 7763 par `scripts/e2e-durations.mjs`.
+
+- **Travail total enregistré avant le lot** : 22 923 s (382,05 min) pour 141 specs. Borne à 16 machines : 23,878 min. Plus gros fichier : `surfaceImageryEarth.spec.ts`, 1 312 s (21,87 min), sous la borne.
+- **Répartition ou saturation** : « le plus long d'abord » donnait un pire shard à 23,983 min, soit 6,3 s au-dessus de la moyenne et 1 s sous le seuil. La saturation est un problème de capacité, pas de répartition.
+- **Travail réel d'un run** (facteurs ajustés sur neuf runs) : 357,0, 362,1, 355,3 et 357,8 min sur les quatre runs ci-dessus. La somme des MAXIMA par fichier, que la répartition utilise, est plus haute et monte avec le nombre de runs relus (une durée de fichier est la plus longue observée) : sur neuf runs (avant la scission), 392,3 min en maxima contre 360,5 min en médiane.
+- **Étape des tests réellement observée**, pire shard de chacun des quatre runs : 22,8, 24,4, 23,5 et 24,3 min, chaque fois sur un EPYC 7763. `buildings.spec.ts` y est sous-évalué : 1 048 s enregistrées, 1 086 et 1 104 s mesurées directement sur un 7763 (runs 48501347492 et 48476741558).
+- **Coûts fixes par job de shard** (64 jobs des quatre runs) : hors étape des tests, médiane 65 s (moyenne 70, maximum 101), dont le checkout (médiane 39 s) et l'installation du navigateur (médiane 8 s, maximum 48). Dans l'étape, hors durée des tests (serveur Vite, lancement de Playwright) : médiane 6 s, maximum 16.
+- **Coût d'un fichier de plus** dans un shard : intervalle entre deux résultats moins la durée du test, médiane 0,04 s quand le fichier change contre 0,02 s dans le même fichier (journaux horodatés de treize runs, 1 455 et 8 323 intervalles, tests de moins d'une minute). Négligeable.
+
+**La Terre coupée en trois.** Aucun des onze scénarios ne dépendait d'un autre (pas de mode série, une page et des routes par scénario). `surfaceImageryEarth.spec.ts` garde les fonds statiques et le relief (4 scénarios), `surfaceImageryEarthSentinel.spec.ts` prend Sentinel-2 (3), `surfaceImageryEarthViirs.spec.ts` l'image du jour (4) ; les deux aides communes sont dans `surfaceImageryEarthSupport.ts`. Les corps des scénarios, leurs titres, leurs fenêtres et leurs routes sont inchangés ; `playwright test --list` donne 823 tests avant et après, titres identiques. Durées écrites, lues test par test dans les quatre runs ci-dessus (mêmes corps de tests, après le correctif du rideau) : **486, 472 et 360 s**, soit 1 318 s contre 1 312 pour le fichier entier, parce que chaque morceau prend son propre maximum. `HOSTED_SPECS` rend aux nouveaux fichiers les tests qu'un run antérieur imprimait sous l'ancien (garde sur les titres réels).
+
+**Ce que la scission apporte, et ce qu'elle n'apporte pas.** Rien à 16 ni à 17 machines : le fichier entier tenait sous la borne. Elle retire le seul fichier qui occupait à lui seul 91 % du seuil (21,9 min sur 24) et qu'aucun nombre de machines ne pouvait diviser ; à 18 machines la borne passe de 21,87 à 21,27 min.
+
+**La répartition.** `scripts/e2e-shard.mjs` rééquilibre après le placement glouton : tant que la machine la plus chargée peut céder un fichier ou l'échanger contre un plus court sans qu'une autre la dépasse, elle le fait (déterministe, mêmes fichiers joués une fois, même fonction lue par la porte de publication). Test unitaire falsifié (sans l'appel, il échoue).
+
+**Les durées relues.** `pnpm e2e:durations --only <spec> --run <id>` relit les seuls fichiers nommés avec les facteurs de processeur déjà écrits et garde les autres entrées (la relecture ciblée se faisait à la main). Runs 48348374350, 48476741558, 48496539174 et 48501347492 : `labAtmosphere` 60 (estimé) devient 36, `surfaceMeasureSearch` 50 (estimé) devient 65, `scienceLab` 310 devient 361, plus les trois fichiers de la Terre. Total écrit : 22 971 s (382,85 min). Plus aucune estimation.
+
+**Les plans** (pire shard nominal, en minutes ; calculés par `assignShards`) :
+
+| Durées | Machines | Borne | Glouton seul | Rééquilibré |
+|---|---|---|---|---|
+| avant le lot | 16 | 23,878 | 23,983 | 23,883 |
+| écrites par ce lot | 16 | 23,928 | 24,050 | **23,933** |
+| écrites par ce lot | 17 | 22,521 | 22,600 | 22,533 |
+| écrites par ce lot | 18 | 21,269 | 21,433 | 21,283 |
+| relecture complète, non écrite | 16 | 24,602 | 24,700 | 24,633 |
+| relecture complète, non écrite | 17 | 23,155 | 23,250 | 23,167 |
+
+**La marge est de 4 secondes : ce n'est pas une marge.** La garde de `e2eShards.test.ts` passe, et elle passe parce que seuls les fichiers nommés ont été relus. Deux relevés le disent :
+- relire AUSSI `buildings.spec.ts` (1 104 s) met le pire shard à exactement 24,000 min, et la garde (strictement sous 24) échoue. Il n'est donc pas réécrit, et un shard qui le porte sur un 7763 peut mesurer environ 24,9 min, au-dessus de l'alerte de `ci:health`, sous le garde-fou de 30 ;
+- la relecture de TOUS les fichiers sur les neuf runs donne 393,6 min, borne 24,60 : aucune répartition à seize ne passe. Elle reprend deux mesures périmées (le rideau d'avant sa fenêtre de 800 x 450, `dialogSurfacesAria` d'avant son correctif) ; sans leur excès (104 et 56 s) la borne reste à 24,4 min.
+
+**La dix-septième machine, non ajoutée.** Bénéfice : pire shard nominal 22,533 min (marge 88 s) avec les durées écrites, 23,167 (50 s) avec la relecture complète. Coût marginal : les minutes de tests sont réparties, pas ajoutées ; s'ajoute l'initialisation d'un job, environ 71 à 76 s de runner par run (65 s médianes hors étape, plus 6 s de lancement). Jobs simultanés : 17 e2e + verify + secret scan = 19, sous la limite de 20 relevée le 2026-11-25 dans le commentaire de `ci.yml` (non relue ici). La matrice, l'appel du répartiteur et le total lu par la porte changent ensemble dans `ci.yml`. L'autre levier est de réduire le travail lui-même (la fenêtre de rendu des specs lourds, déjà faite pour le rideau et les satellites) : il change les conditions de démarrage de scénarios et n'est pas fait ici.
+
+**Pièges.** Une relecture complète qui relit des runs antérieurs à un correctif de test réécrit l'ancienne durée (le maximum la garde) : regarder la date du correctif avant de lister un run. Le test « runs every spec file exactly once » et la garde de durée sont les deux seuls à voir un spec neuf avant la CI.
