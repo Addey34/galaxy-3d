@@ -27,6 +27,10 @@
  *   pnpm e2e:durations --check --run <id> [--run <id> …]   compare un run à `durations.json` (avec les
  *       facteurs de processeur déjà écrits) et liste les specs sans mesure, ceux qui ne tiennent que sur
  *       une estimation, et ceux dont la durée a bougé de plus de 50 % et de 60 s.
+ *   pnpm e2e:durations --only e2e/x.spec.ts [--only …] --run <id> [--run <id> …]   relit les SEULS fichiers
+ *       nommés (la plus longue durée normalisée des runs lus, avec les facteurs déjà écrits) et garde toutes
+ *       les autres entrées ; refuse un fichier sans observation et un processeur sans facteur écrit
+ *       (GAL-UNIVERSE-CONTINUITY-001 : la relecture ciblée se faisait à la main).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -167,6 +171,37 @@ export function staleEntries(measured, recorded, estimated = []) {
   return out;
 }
 
+/**
+ * La relecture CIBLÉE (`--only`) : les fichiers nommés prennent la plus longue durée normalisée de ces
+ * observations, avec les facteurs DÉJÀ écrits (sinon ils ne seraient pas comparables aux entrées gardées) ;
+ * tout le reste du document est conservé. Pur : lève au lieu d'écrire une valeur fausse.
+ */
+export function refreshOnly(recorded, observations, files, runs) {
+  const factors = recorded.cpuFactors ?? {};
+  const wanted = observations.filter((o) => files.includes(o.file));
+  const unknown = [...new Set(wanted.map((o) => o.cpu))].filter(
+    (cpu) => !(factors[cpu] > 0)
+  );
+  if (unknown.length)
+    throw new Error(
+      `processeur sans facteur écrit : ${unknown.join(', ')} (relire la suite entière)`
+    );
+  const measured = normalisedSeconds(wanted, factors);
+  const missing = files.filter((file) => !(file in measured));
+  if (missing.length)
+    throw new Error(`aucune observation dans ces runs : ${missing.join(', ')}`);
+  const estimated = (recorded.estimated ?? []).filter(
+    (file) => !files.includes(file)
+  );
+  const doc = {
+    ...recorded,
+    runs: [...new Set([...(recorded.runs ?? []), ...runs.map(Number)])],
+    seconds: sorted({ ...recorded.seconds, ...measured }),
+  };
+  delete doc.estimated;
+  return estimated.length ? { ...doc, estimated } : doc;
+}
+
 const COMMENT =
   'Écrit par `pnpm e2e:durations`. Durée de chaque fichier e2e en secondes ramenées à un EPYC 7763, lue par scripts/e2e-shard.mjs pour répartir les machines. Ne pas éditer à la main.';
 
@@ -293,8 +328,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const args = process.argv.slice(2);
   const runs = [];
   const estimates = [];
+  const only = [];
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--run') runs.push(args[(i += 1)]);
+    if (args[i] === '--only') only.push(args[(i += 1)]);
     if (args[i] === '--estimate') estimates.push(args[(i += 1)]);
   }
   const recorded = readRecorded();
@@ -302,12 +339,15 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     estimate(estimates, recorded);
   } else if (runs.length === 0) {
     console.error(
-      'usage : pnpm e2e:durations --run <id> [--run <id> …]\n        pnpm e2e:durations --check --run <id> [--run <id> …]\n        pnpm e2e:durations --estimate e2e/x.spec.ts=300'
+      'usage : pnpm e2e:durations --run <id> [--run <id> …]\n        pnpm e2e:durations --only e2e/x.spec.ts --run <id> [--run <id> …]\n        pnpm e2e:durations --check --run <id> [--run <id> …]\n        pnpm e2e:durations --estimate e2e/x.spec.ts=300'
     );
     process.exit(2);
   } else {
     const observations = observe(runs);
     if (args.includes('--check')) check(runs, observations, recorded);
-    else refresh(runs, observations, recorded);
+    else if (only.length > 0) {
+      writeDurations(refreshOnly(recorded, observations, only, runs));
+      console.log(`${only.length} fichier(s) relu(s) → ${DURATIONS_PATH}`);
+    } else refresh(runs, observations, recorded);
   }
 }

@@ -12,6 +12,7 @@ import {
   fileSeconds,
   isMeasurableJob,
   normalisedSeconds,
+  refreshOnly,
   staleEntries,
 } from '../../scripts/e2e-durations.mjs';
 import {
@@ -132,6 +133,44 @@ describe('stale distribution, read from a CI run', () => {
     expect(stale.estimated.map((e) => e.file)).toEqual(['est']);
     // Une petite dérive, ou un petit fichier qui triple de quelques secondes, n'est pas une alerte.
     expect(stale.moved.map((e) => e.file)).toEqual(['slow']);
+  });
+});
+
+describe('a targeted re-read (--only)', () => {
+  const recorded = {
+    runs: [1],
+    cpuFactors: { 'AMD EPYC 7763': 1, 'AMD EPYC 9V45': 0.5 },
+    seconds: { a: 100, b: 200, c: 300 },
+    estimated: ['b', 'c'],
+  };
+
+  it('takes the longest normalised value of the named files and keeps everything else', () => {
+    const doc = refreshOnly(
+      recorded,
+      [
+        { file: 'b', cpu: 'AMD EPYC 7763', seconds: 150 },
+        { file: 'b', cpu: 'AMD EPYC 9V45', seconds: 90 },
+        { file: 'a', cpu: 'AMD EPYC 7763', seconds: 999 },
+      ],
+      ['b'],
+      ['2']
+    );
+    expect(doc.seconds).toEqual({ a: 100, b: 180, c: 300 });
+    expect(doc.estimated).toEqual(['c']);
+    expect(doc.runs).toEqual([1, 2]);
+    expect(doc.cpuFactors).toEqual(recorded.cpuFactors);
+  });
+
+  it('refuses a file the runs never saw, and a processor without a recorded factor', () => {
+    expect(() => refreshOnly(recorded, [], ['a'], ['2'])).toThrow(/a/);
+    expect(() =>
+      refreshOnly(
+        recorded,
+        [{ file: 'a', cpu: 'Xeon(R) 6973P-C', seconds: 10 }],
+        ['a'],
+        ['2']
+      )
+    ).toThrow(/6973P/);
   });
 });
 

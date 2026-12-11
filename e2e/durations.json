@@ -6,7 +6,11 @@
     48165698231,
     48008459783,
     47989642862,
-    48196702618
+    48196702618,
+    48348374350,
+    48476741558,
+    48496539174,
+    48501347492
   ],
   "cpuFactors": {
     "AMD EPYC 7763": 1,
@@ -70,7 +74,7 @@
     "e2e/instrumentFacts.spec.ts": 43,
     "e2e/instruments.spec.ts": 167,
     "e2e/interstellar.spec.ts": 60,
-    "e2e/labAtmosphere.spec.ts": 60,
+    "e2e/labAtmosphere.spec.ts": 36,
     "e2e/lazyFeatures.spec.ts": 98,
     "e2e/meteorLayer.spec.ts": 59,
     "e2e/missions.spec.ts": 151,
@@ -107,7 +111,7 @@
     "e2e/satelliteLayer.spec.ts": 146,
     "e2e/satelliteSelection.spec.ts": 174,
     "e2e/satelliteTracking.spec.ts": 130,
-    "e2e/scienceLab.spec.ts": 310,
+    "e2e/scienceLab.spec.ts": 361,
     "e2e/scienceLabLightEnergy.spec.ts": 112,
     "e2e/search.spec.ts": 306,
     "e2e/seaTemperature.spec.ts": 22,
@@ -132,7 +136,7 @@
     "e2e/surfaceImagery.spec.ts": 880,
     "e2e/surfaceImageryEarth.spec.ts": 1312,
     "e2e/surfaceMeasure.spec.ts": 42,
-    "e2e/surfaceMeasureSearch.spec.ts": 50,
+    "e2e/surfaceMeasureSearch.spec.ts": 65,
     "e2e/surfacePanelOnDemand.spec.ts": 31,
     "e2e/surfaceStaysOpen.spec.ts": 74,
     "e2e/systemExplorer.spec.ts": 35,
@@ -158,9 +162,5 @@
     "e2e/weatherInspector.spec.ts": 552,
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
-  },
-  "estimated": [
-    "e2e/labAtmosphere.spec.ts",
-    "e2e/surfaceMeasureSearch.spec.ts"
-  ]
+  }
 }
