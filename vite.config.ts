@@ -10,7 +10,15 @@ import {
 import { stripGlslComments as stripGlslSource } from './src/build/glslComments';
 import { buildTourCatalogue } from './src/registry/tours/catalogue';
 import { buildSurfaceEditions } from './src/core/surfaceEditions';
-import { buildMissionEventIndex } from './src/core/missionEvents';
+import {
+  buildMissionEventIndex,
+  undatedMissionEvents,
+} from './src/core/missionEvents';
+import { buildObservationRecords } from './src/core/observationRecords';
+import {
+  INSTRUMENT_OBSERVATIONS,
+  PROBE_OBSERVATIONS,
+} from './src/config/instrumentObservations';
 import { clientFactSnapshot as reduceFactSnapshot } from './src/build/clientFactSnapshot';
 import type {
   BuildingManifestSummary,
@@ -169,6 +177,11 @@ const SURFACE_EDITIONS_ID = 'virtual:surface-edition-catalogue';
  * l'index compact y entre, dans un morceau chargé à la première étape `jumpToMissionEvent`.
  */
 const MISSION_EVENTS_ID = 'virtual:mission-events';
+/**
+ * Les observations reliées à un instrument (GAL-INSTRUMENTAL-EXPLORATION-001) : DÉRIVÉES des fiches produits et des
+ * profils atmosphériques nommés par `config/instrumentObservations`, lues par le journal de mission.
+ */
+const OBSERVATION_RECORDS_ID = 'virtual:observation-records';
 
 function deriveRegistryText() {
   const PREFIX = 'virtual:registry-text/catalogue-';
@@ -233,7 +246,8 @@ function deriveRegistryText() {
         id.startsWith(CARD_PREFIX) ||
         id === TOUR_CATALOGUE_ID ||
         id === SURFACE_EDITIONS_ID ||
-        id === MISSION_EVENTS_ID
+        id === MISSION_EVENTS_ID ||
+        id === OBSERVATION_RECORDS_ID
         ? `\0${id}`
         : null;
     },
@@ -267,14 +281,38 @@ function deriveRegistryText() {
           JSON.parse(
             readFileSync(resolve(__dirname, 'src/seo', file), 'utf-8')
           );
+        const sources = {
+          flybys: read('flybyEvents.json'),
+          insertions: read('orbitInsertions.json'),
+          contacts: read('surfaceContacts.json'),
+          perihelia: read('perihelia.json'),
+          perijoves: read('perijoves.json'),
+        };
+        return (
+          `export default ${JSON.stringify(buildMissionEventIndex(sources))};\n` +
+          `export const undated = ${JSON.stringify(undatedMissionEvents(sources))};`
+        );
+      }
+      if (id === `\0${OBSERVATION_RECORDS_ID}`) {
+        const { readdirSync, readFileSync } = await import('fs');
+        const json = (file: string) =>
+          JSON.parse(readFileSync(resolve(__dirname, file), 'utf-8'));
+        const products = ['tilesets', 'heightfields', 'textures'].flatMap(
+          (dir) =>
+            readdirSync(resolve(__dirname, 'src/registry/products', dir))
+              .filter((name) => name.endsWith('.json'))
+              .map((name) => json(`src/registry/products/${dir}/${name}`))
+        );
+        const bodies = PROBE_OBSERVATIONS.map((p) => p.body);
         return `export default ${JSON.stringify(
-          buildMissionEventIndex({
-            flybys: read('flybyEvents.json'),
-            insertions: read('orbitInsertions.json'),
-            contacts: read('surfaceContacts.json'),
-            perihelia: read('perihelia.json'),
-            perijoves: read('perijoves.json'),
-          })
+          buildObservationRecords(
+            products,
+            bodies.map((body) =>
+              json(`public/assets/atmosphere-profiles/${body}.json`)
+            ),
+            INSTRUMENT_OBSERVATIONS.map((l) => l.product),
+            bodies
+          )
         )};`;
       }
       if (id === `\0${TOUR_CATALOGUE_ID}`) {

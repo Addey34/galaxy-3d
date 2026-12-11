@@ -124,6 +124,8 @@ export interface SurfacePanelHandle {
     body: string;
     source: HeightMeasureSource;
   } | null;
+  /** Rallume l'imagerie d'un corps (le réglage « automatique » de ce corps), comme le ferait le visiteur. */
+  showBodyImagery: (body: string) => void;
 }
 
 export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
@@ -982,6 +984,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       weatherLink.remove();
       baseWrapper.remove();
       compareWrapper.remove();
+    },
+    showBodyImagery: (name) => {
+      chosenBodies.add(name);
+      hiddenBodies.delete(name);
+      if (controlsFor === name) bodySelect.value = 'auto';
     },
     base: () => choice,
     setBase: (id) => {

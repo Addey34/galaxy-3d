@@ -66,6 +66,11 @@ const UNTRANSLATABLE = [
  * d'exceptions qui couvre autre chose que ce qu'elle dit.
  */
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
+  // Journal de mission : mots communs à l'anglais et au français, et le symbole d'unité « min ».
+  'journal.kind.surface-contact': '« contact » est le même mot en français',
+  'journal.kind.observation': '« observation » est le même mot en français',
+  'journal.fact.instrument': '« instrument » est le même mot en français',
+  'journal.minutes': 'un nombre et le symbole d’unité « min », rien à traduire',
   // « Destinations » s’écrit pareil en anglais et en français (le menu des destinations de la VR).
   'webxr.menu.title': '« destinations » est le même mot en français',
   // Bornes de légende : un nombre et une unité du SI, rien à traduire.

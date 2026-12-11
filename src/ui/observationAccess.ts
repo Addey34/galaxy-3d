@@ -1,4 +1,5 @@
 import type { LabRequest } from './labPanel';
+import type { MissionJournalRequest } from './missionJournal';
 
 /**
  * Ce que la racine de composition prête au bloc « Poursuivre l'observation » (GAL-OBSERVATION-001) : les
@@ -23,4 +24,12 @@ export interface ObservationActions {
   openLab(request?: LabRequest): void;
   /** Ouvre la mesure du relief (GAL-SURFACE-SCIENCE-001) sur ce corps ; la caméra s'approche si son relief manque. */
   openMeasure(body: string): void;
+  /** Ouvre le journal de mission (GAL-INSTRUMENTAL-EXPLORATION-001), sur une sonde ou un monde. */
+  openJournal(request?: MissionJournalRequest): void;
+  /** Le corps sélectionné (`overview` en vue globale), pour y revenir. */
+  getSelectedBody(): string | null;
+  isPaused(): boolean;
+  resume(): void;
+  /** Rallume l'imagerie de surface d'un corps (réglage par corps) ; le choix global reste au visiteur. */
+  showImagery(body: string): void;
 }

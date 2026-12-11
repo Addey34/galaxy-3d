@@ -738,6 +738,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'index des événements de mission (GAL-MISSION-EXPLORATION-002, `virtual:mission-events`), dérivé au build des relevés de survols, mises en orbite, contacts, périhélies et périjoves, lu par le lecteur de visites à la première étape `jumpToMissionEvent` (import dynamique). Rien au démarrage.",
   },
   {
+    chunk: 'missionJournal',
+    reason:
+      "le journal de mission (GAL-INSTRUMENTAL-EXPLORATION-001) : la surface (`ui/missionJournal`) et son modèle pur (`core/missionJournal`, même nom de morceau), chargés au premier clic sur « Journal de mission » d'une fiche (`ui/missionJournalOnDemand`) ; le modèle seul aussi à la première fiche d'un monde, qui doit savoir s'il en a un. Rien au démarrage.",
+  },
+  {
+    chunk: 'missionsBlock',
+    reason:
+      "le bloc « Missions » de la fiche, séparé de `cardBlocks` depuis que le journal de mission (différé lui aussi) lui prend la mise en forme d'un intervalle d'investigation. Chargé avec les blocs de fiche, jamais au démarrage.",
+  },
+  {
+    chunk: '_virtual_observation-records',
+    reason:
+      'les observations datées et reliées à un instrument (`virtual:observation-records`, dérivées au build des fiches produits et des profils), lues par le journal de mission et son bouton de fiche. Rien au démarrage.',
+  },
+  {
     chunk: '_virtual_tour-catalogue',
     reason:
       "le catalogue léger des visites (identifiant, titre, corps et lieux rejoints), lu par le lecteur de visites et le bloc « Poursuivre l'observation » (GAL-OBSERVATION-001), tous deux chargés à la demande.",

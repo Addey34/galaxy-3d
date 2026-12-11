@@ -1,0 +1,405 @@
+/* LE JOURNAL DE MISSION (GAL-INSTRUMENTAL-EXPLORATION-001). Dans le morceau différé du journal : rien au
+   démarrage. Panneau à gauche sur grand écran (la scène reste visible à droite) ; la règle `.surface` de
+   `styles.css` en fait une feuille ancrée en bas sur petit écran. */
+.surface--journal {
+  top: calc(var(--edge) + var(--control-h) + var(--sp-2));
+  left: var(--edge-x);
+  width: min(30rem, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100vh - var(--control-h) - 4 * var(--edge) - 5rem);
+}
+.journal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.journal-body > * {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.journal-body > [hidden],
+.journal-nav[hidden],
+.journal-detail[hidden],
+.journal-instruments[hidden],
+.journal-filters[hidden],
+.journal-rail[hidden] {
+  display: none;
+}
+.journal-subject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+.journal-select {
+  flex: 1 1 12rem;
+  min-height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font: inherit;
+}
+.journal-summary,
+.journal-honest,
+.journal-source,
+.journal-note,
+.journal-gap,
+.journal-discs-caption {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.journal-summary {
+  color: var(--ink-dim);
+}
+.journal-honest {
+  color: var(--ink-dim);
+}
+.journal-source,
+.journal-note,
+.journal-discs-caption {
+  color: var(--ink-faint);
+}
+.journal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.journal-filter,
+.journal-action,
+.journal-link,
+.journal-step {
+  min-height: var(--control-h);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: var(--control-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.journal-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+}
+.journal-filter[aria-pressed='false'] {
+  border-style: dashed;
+  color: var(--ink-faint);
+}
+.journal-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+.journal-filter:hover,
+.journal-action:hover,
+.journal-link:hover,
+.journal-step:hover:enabled {
+  background: var(--control-bg-hover);
+}
+.journal-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ── la frise ── */
+.journal-rail {
+  position: relative;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md, 0.75rem);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.journal-rail svg {
+  display: block;
+}
+.journal-axis {
+  stroke: var(--hairline-strong);
+  stroke-width: 2;
+}
+.journal-tick {
+  stroke: var(--hairline-strong);
+}
+.journal-year {
+  fill: var(--ink-faint);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.journal-span {
+  fill: #c4a1ff;
+  opacity: 0.65;
+}
+.journal-selected {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.journal-mark {
+  fill: #8ab4ff;
+}
+.journal-mark--launch {
+  fill: #ffd166;
+}
+.journal-mark--orbit-insertion {
+  fill: #6ee7b7;
+}
+.journal-mark--surface-contact {
+  fill: none;
+  stroke: #ff9d6c;
+  stroke-width: 2.5;
+}
+.journal-mark--perihelion {
+  fill: #ffb86b;
+}
+.journal-mark--perijove {
+  fill: #f0a6c8;
+}
+.journal-mark--observation {
+  fill: none;
+  stroke: #c4a1ff;
+  stroke-width: 2;
+}
+
+.journal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.journal-step {
+  min-width: var(--control-h);
+  font-size: 1.1rem;
+}
+.journal-position {
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── la fiche de l'entrée ── */
+.journal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  background: var(--control-bg);
+}
+.journal-kind {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.journal-heading {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.journal-when {
+  margin: 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.journal-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  font-size: 0.76rem;
+}
+.journal-facts:empty {
+  display: none;
+}
+.journal-facts dt {
+  color: var(--ink-dim);
+  overflow-wrap: anywhere;
+}
+.journal-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.journal-computed {
+  display: block;
+  font-size: 0.64rem;
+  color: var(--ink-faint);
+}
+.journal-discs {
+  width: 100%;
+  max-width: 16rem;
+  align-self: center;
+}
+.journal-disc {
+  fill: rgba(var(--accent), 0.55);
+  stroke: var(--ink);
+  stroke-width: 0.75;
+}
+.journal-disc-name {
+  fill: var(--ink-dim);
+  font-size: 10px;
+}
+.journal-disc--moon {
+  fill: rgba(255, 255, 255, 0.18);
+  stroke-dasharray: 2 2;
+}
+.journal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.journal-action {
+  padding: var(--sp-1) var(--sp-3);
+  text-align: left;
+}
+.journal-action[data-kind='scene'] {
+  border-color: rgba(var(--accent), 0.7);
+  background: rgba(var(--accent), 0.18);
+}
+
+/* ── la liste ── */
+.journal-caption,
+.journal-host {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.journal-list,
+.journal-gaps,
+.journal-instruments ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.journal-list {
+  display: grid;
+  gap: 2px;
+}
+.journal-gaps:empty {
+  display: none;
+}
+.journal-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-2);
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+.journal-item:hover {
+  background: var(--control-bg-hover);
+}
+.journal-item[aria-current='true'] {
+  border-color: rgba(var(--accent), 0.7);
+  background: rgba(var(--accent), 0.15);
+}
+.journal-item-date {
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.journal-instruments summary {
+  min-height: var(--control-h);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.journal-instruments li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-2);
+  padding: var(--sp-1) 0;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+.journal-link {
+  padding: 0 var(--sp-3);
+}
+
+.journal-filter:focus-visible,
+.journal-action:focus-visible,
+.journal-link:focus-visible,
+.journal-step:focus-visible,
+.journal-item:focus-visible,
+.journal-select:focus-visible,
+.journal-rail:focus-visible,
+.journal-instruments summary:focus-visible,
+.journal-return button:focus-visible {
+  outline: 2px solid rgba(var(--accent), 0.95);
+  outline-offset: 2px;
+}
+
+/* ── la puce de retour : hors du panneau, au-dessus du dock, retirée pendant une visite ── */
+.journal-return {
+  position: fixed;
+  z-index: var(--z-surface);
+  left: var(--edge-x);
+  bottom: calc(var(--edge-b) + 6rem);
+  display: flex;
+  gap: 2px;
+  border: 1px solid rgba(var(--accent), 0.7);
+  border-radius: var(--r-pill);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+}
+.journal-return[hidden],
+:root[data-tour='on'] .journal-return {
+  display: none;
+}
+.journal-return button {
+  min-height: var(--control-h);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.journal-return-back {
+  padding: 0 var(--sp-3);
+}
+.journal-return-dismiss {
+  min-width: var(--control-h);
+}
+
+@media (max-width: 640px) {
+  .journal-return {
+    bottom: calc(var(--edge-b) + 10rem);
+  }
+}
+@media (max-height: 460px) {
+  .surface--journal {
+    max-height: calc(100vh - 2 * var(--edge)) !important;
+  }
+  .journal-return {
+    bottom: calc(var(--edge-b) + 4rem);
+  }
+}

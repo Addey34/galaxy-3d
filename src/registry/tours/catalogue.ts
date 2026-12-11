@@ -45,6 +45,8 @@ export interface TourCatalogueEntry {
    */
   readonly bodies: readonly string[];
   readonly places: readonly { readonly body: string; readonly name: string }[];
+  /** Les sondes que la visite met en scène (approche, inspection, événement de mission), lues dans ses étapes. */
+  readonly crafts: readonly string[];
   /** Ce que la visite demande et que l'immersion ne reproduit pas (vide : elle se joue entière dans un casque). */
   readonly xrLimits: readonly StaticXRLimit[];
 }
@@ -71,6 +73,25 @@ export function tourReach(steps: readonly unknown[]): {
       places.push({ body: current, name: step.place });
   }
   return { bodies, places };
+}
+
+/**
+ * Les sondes qu'une visite met en scène : `approachCraft`, `inspectCraft` (par `craft`) et
+ * `jumpToMissionEvent` (par `craft`). Lues dans les étapes, jamais écrites à part.
+ */
+export function tourCrafts(steps: readonly unknown[]): string[] {
+  const crafts = new Set<string>();
+  for (const raw of steps) {
+    const step = raw as { kind?: string; craft?: unknown };
+    if (
+      (step.kind === 'approachCraft' ||
+        step.kind === 'inspectCraft' ||
+        step.kind === 'jumpToMissionEvent') &&
+      typeof step.craft === 'string'
+    )
+      crafts.add(step.craft);
+  }
+  return [...crafts];
 }
 
 /**
@@ -105,6 +126,7 @@ export function buildTourCatalogue(
     id,
     title,
     ...tourReach(steps ?? []),
+    crafts: tourCrafts(steps ?? []),
     xrLimits: tourXRLimits(steps ?? []),
   }));
 }

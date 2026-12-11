@@ -44,10 +44,19 @@ describe('le catalogue livré au lecteur (module virtuel du greffon)', () => {
     );
   });
 
+  it('nomme les sondes qu’une visite met en scène, lues dans ses étapes', () => {
+    const crafts = (id: string) =>
+      tourCatalogue.find((e) => e.id === id)!.crafts;
+    expect(crafts('juno-jupiter')).toEqual(['juno']);
+    expect(crafts('cassini-saturn-titan')).toEqual(['cassini']);
+    expect(crafts('seasons')).toEqual([]);
+  });
+
   it('porte les titres dans les quatre langues, sans aucune étape ni légende (seulement les corps et lieux rejoints)', () => {
     for (const entry of tourCatalogue) {
       expect(Object.keys(entry).sort()).toEqual([
         'bodies',
+        'crafts',
         'id',
         'places',
         'title',

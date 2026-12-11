@@ -1,0 +1,22 @@
+/* Le bouton « Journal de mission » de la fiche : même gabarit que le bloc Laboratoire, dans le morceau des blocs
+   de fiche, donc hors du CSS du démarrage. */
+.bi-journal {
+  margin-top: var(--sp-2);
+}
+.bi-journal[hidden] {
+  display: none;
+}
+.bi-journal-button {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.bi-journal-button:hover,
+.bi-journal-button:focus-visible {
+  background: var(--control-bg-hover);
+}

@@ -60,9 +60,21 @@ declare module 'virtual:tour-catalogue' {
 // Les événements de mission, dérivés des relevés par le greffon (GAL-MISSION-EXPLORATION-002) : lus par le
 // lecteur de visites à la première étape `jumpToMissionEvent`.
 declare module 'virtual:mission-events' {
-  import type { MissionEventIndex } from '@/core/missionEvents';
+  import type {
+    MissionEventIndex,
+    UndatedMissionEvent,
+  } from '@/core/missionEvents';
   const index: MissionEventIndex;
   export default index;
+  export const undated: readonly UndatedMissionEvent[];
+}
+
+// Les observations reliées à un instrument (GAL-INSTRUMENTAL-EXPLORATION-001), dérivées des fiches produits et
+// des profils par le greffon ; lues par le journal de mission.
+declare module 'virtual:observation-records' {
+  import type { ObservationRecord } from '@/core/observationRecords';
+  const records: readonly ObservationRecord[];
+  export default records;
 }
 
 // Les éditions datées des surfaces (GAL-ATMOSPHERES-001), dérivées des fiches par le greffon ; lues par
