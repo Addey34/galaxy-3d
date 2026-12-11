@@ -76,6 +76,15 @@ export const cardEn = {
   'nb.search.label': 'Find a nearby star',
   'nb.search.placeholder': 'Proxima, Sirius, Barnard',
   'st.title': 'Solar neighbourhood in 3D',
+  'ladder.label': 'Scales of the Universe',
+  'ladder.neighbourhood': 'Solar neighbourhood (5 pc)',
+  'ladder.reading.neighbourhood':
+    'Shown here: {radius} around the Sun. Light takes {years} years to cross that radius: a propagation time, not a journey. About {ratio} times the radius of the outermost planet’s orbit.',
+  'ladder.reading':
+    'Radius shown: {radius}. Light takes {years} years to cross it: a propagation time, not a journey. {ratio} times the radius of the previous scale.',
+  'ladder.continue': 'Continue: nearby deep space',
+  'sx.branch':
+    'A side branch of the scales: one planetary system, drawn at its own scale.',
   'st.back': 'Back to the Solar System',
   'st.reset': 'Reset the view',
   'st.open': 'See in the solar neighbourhood',
@@ -1340,7 +1349,6 @@ export const cardEn = {
   'ds.back': 'Back to the solar system',
   'ds.backSky': 'See in the sky',
   'ds.reset': 'Reset the view',
-  'ds.level.label': 'Scale',
   'ds.level.near': 'Nearby clusters (0.5 kpc)',
   'ds.level.galaxy': 'The Milky Way (10 kpc)',
   'ds.level.group': 'The Local Group (1 Mpc)',

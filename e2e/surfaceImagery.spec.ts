@@ -31,8 +31,8 @@ import { openSettingsTab } from './settingsTab';
  * Un seul démarrage par test : chacun coûte de trente à soixante secondes sur le GPU logiciel
  * de la CI (leçon du shard 4 de la phase 9B).
  *
- * La Terre a son propre fichier, `surfaceImageryEarth.spec.ts` (aides communes dans
- * `surfaceTiles.ts`).
+ * La Terre a ses propres fichiers, `surfaceImageryEarth*.spec.ts` (aides communes dans
+ * `surfaceTiles.ts` et `surfaceImageryEarthSupport.ts`).
  */
 
 test.beforeEach(async ({ page }) => {

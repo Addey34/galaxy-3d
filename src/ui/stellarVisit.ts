@@ -132,7 +132,22 @@ function start(
   exploreStop.type = 'button';
   exploreStop.hidden = true;
   const running$ = el('div', 'sv-visit-running');
-  running$.append(progress, title, body, data, exploreStop, reading, nav);
+  // Le dernier arrêt peut se poursuivre à l'échelle suivante : le parcours à travers les échelles ne
+  // s'arrête pas au voisinage (GAL-UNIVERSE-CONTINUITY-001).
+  const continueScale = el('button', 'sv-button', 'stellar-visit-continue');
+  continueScale.type = 'button';
+  continueScale.hidden = true;
+  continueScale.addEventListener('click', () => controller.continueTo?.());
+  running$.append(
+    progress,
+    title,
+    body,
+    data,
+    exploreStop,
+    continueScale,
+    reading,
+    nav
+  );
   // L'état « en pause » : la visite attend, la vue est libre.
   const paused = el('div', 'sv-visit-paused');
   const pausedText = el('p', 'sv-visit-body');
@@ -200,6 +215,8 @@ function start(
     const last = current === steps.length - 1;
     next.textContent = last ? t('sv.visit.finish') : t('sv.visit.next');
     leave.textContent = t('sv.visit.leave');
+    continueScale.textContent = t('ladder.continue');
+    continueScale.hidden = !last || !controller.continueTo;
     readingTitle.textContent = t('sv.visit.reading');
 
     // Ce que les données disent de CETTE étoile (rien pour l'arrêt du Soleil).

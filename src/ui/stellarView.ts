@@ -58,13 +58,22 @@ import {
   snapYears,
   solarIdentity,
   starSlug,
+  serializeDeepSpaceAddress,
 } from '@/core/stellarPermalink';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
+import { DEEP_VISIT_ID } from '@/core/deepSpaceVisit';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
 import Logger from '@/utils/Logger';
 import { getAnnouncer } from './announcer';
 import { claimHistory } from './permalink';
+import { createScaleLadder, placeScaleLadder } from './scaleLadder';
+import {
+  leaveByHistory,
+  stateDeeper,
+  stateFromSolar,
+  switchView,
+} from './viewHistory';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import {
   maskElements,
@@ -96,6 +105,8 @@ export interface StellarHost {
    * à l'arrivée. Absent ou nul : la direction d'ouverture.
    */
   gaze?: () => readonly [number, number, number] | null;
+  /** Bascule vers l'espace profond : l'adresse est déjà écrite, il reste à l'ouvrir. */
+  switchTo?(target: 'deepspace'): void;
 }
 
 /**
@@ -128,6 +139,8 @@ export interface VisitController {
   setAddress(visit: { id: string; step: number } | null): void;
   /** Appelée une fois, quand la vue se ferme : la visite se défait avec elle. */
   onClose(callback: () => void): void;
+  /** Poursuit le parcours à l'échelle suivante (l'espace profond, à son premier arrêt). Absent hors application. */
+  continueTo?(): void;
 }
 
 export interface StellarView {
@@ -136,8 +149,14 @@ export interface StellarView {
    * `fromAddress` : l'ADRESSE demande la vue (lien partagé, Suivant du navigateur) ; l'étoile et le
    * décalage de temps s'y lisent, et aucune entrée d'historique n'est ajoutée (l'adresse est déjà
    * la bonne). `visit` : commence la visite guidée du voisinage à son premier arrêt (GAL-UNIVERSE-005).
+   * `direct` : on arrive d'une autre échelle, la transition depuis le Système solaire n'a pas lieu d'être.
    */
-  open(focus?: string, fromAddress?: boolean, visit?: boolean): void;
+  open(
+    focus?: string,
+    fromAddress?: boolean,
+    visit?: boolean,
+    direct?: boolean
+  ): void;
   close(): void;
   readonly isOpen: boolean;
 }
@@ -213,12 +232,13 @@ export async function setupStellarView(
       planet?: string | null;
       transit?: number | null;
     } | null,
-    how: 'push' | 'replace'
+    how: 'push' | 'replace',
+    state: unknown = how === 'push' ? stateDeeper() : window.history.state
   ): void => {
     const next = here(serializeStellarAddress(window.location.search, address));
     if (next === here()) return;
     window.history[how === 'push' ? 'pushState' : 'replaceState'](
-      null,
+      state,
       '',
       next
     );
@@ -237,11 +257,15 @@ export async function setupStellarView(
     if (opened && address) opened.followExplore(address);
     if (opened && !address) opened.close(true);
     else if (!opened && address) {
-      open(undefined, true);
-      // Suivant ramène l'entrée que l'ouverture avait ajoutée : elle a un prédécesseur solaire, que
-      // fermer par le bouton doit retrouver par un « Retour » (sinon un doublon de l'adresse
-      // solaire resterait dans l'historique, et le Retour suivant rappellerait le permalien solaire).
-      if (viewOnly && opened) pushed = true;
+      // Ouvrir APRÈS que les autres vues ont répondu au même mouvement : elles rendent d'abord la boucle.
+      queueMicrotask(() => {
+        if (opened || !parseStellarAddress(window.location.search)) return;
+        open(undefined, true);
+        // Suivant ramène l'entrée que l'ouverture avait ajoutée : elle a un prédécesseur solaire, que
+        // fermer par le bouton doit retrouver par un « Retour » (sinon un doublon de l'adresse
+        // solaire resterait dans l'historique, et le Retour suivant rappellerait le permalien solaire).
+        if (viewOnly && opened) pushed = true;
+      });
     }
     return viewOnly;
   });
@@ -254,13 +278,23 @@ export async function setupStellarView(
     cleanups: Array<() => void>;
     inert: MaskedElement[];
     opener: HTMLElement | null;
-    close(viaHistory?: boolean): void;
+    /** `silent` : la vue est remplacée par une autre, rien ne l'annonce. */
+    close(viaHistory?: boolean, silent?: boolean): void;
     /** Ouvre ou ferme l'exploration selon l'adresse ramenée par un Retour ou un Suivant. */
     followExplore(address: ReturnType<typeof parseStellarAddress>): void;
   }
 
-  function open(focus?: string, fromAddress = false, visit = false): void {
+  function open(
+    focus?: string,
+    fromAddress = false,
+    visit = false,
+    direct = false
+  ): void {
     if (opened) return;
+    // Une ouverture demandée par l'adresse arrive après le chargement du module et des données : le
+    // visiteur a pu repartir (Retour pendant ce temps). Elle ne vaut que si l'adresse la demande ENCORE,
+    // sinon deux vues se partagent le rendu (GAL-UNIVERSE-CONTINUITY-001).
+    if (fromAddress && !parseStellarAddress(window.location.search)) return;
     // Une adresse qui demande la vue sans pouvoir l'obtenir la perd : sinon un rechargement la rejouerait.
     const refuse = (): void => {
       if (fromAddress && parseStellarAddress(window.location.search))
@@ -338,6 +372,25 @@ export async function setupStellarView(
     const stageText = el('p');
     const stageNote = el('p');
     stage.append(stageText, stageNote);
+    // Quitter cette vue pour une autre échelle : l'adresse cible est écrite, puis la vue cible l'ouvre.
+    const goDeepSpace = (
+      address: Parameters<typeof serializeDeepSpaceAddress>[1]
+    ): void => {
+      const search = serializeDeepSpaceAddress(window.location.search, address);
+      switchView(
+        search,
+        () => session.close(true, true),
+        () => host.switchTo?.('deepspace')
+      );
+    };
+    // Le Système solaire est le bouton « Retour » ; le voisinage est ici ; les autres barreaux basculent.
+    const ladder = createScaleLadder({
+      current: () => 'neighbourhood',
+      go: (rung) => {
+        if (rung !== 'neighbourhood') goDeepSpace({ level: rung });
+      },
+    });
+    ladder.element.id = 'stellar-ladder';
     head.append(top, scale, field, stage);
     const surface = el('div', 'sv-surface', 'stellar-surface');
     surface.tabIndex = 0;
@@ -460,6 +513,7 @@ export async function setupStellarView(
       const sun = t('st.sun');
       title.textContent = t('st.title');
       back.textContent = t('st.back');
+      ladder.render();
       reset.textContent = t('st.reset');
       scale.textContent = t('st.scale');
       skip.textContent = t('st.skip');
@@ -960,6 +1014,9 @@ export async function setupStellarView(
     window.addEventListener('resize', onResize);
     cleanups.push(() => window.removeEventListener('resize', onResize));
     cleanups.push(
+      placeScaleLadder(ladder.element, head, scale, side, () => layout())
+    );
+    cleanups.push(
       onLocaleChange(() => {
         void loadDeferredMessages().then(() => {
           if (opened === session) pointerRender();
@@ -1065,6 +1122,14 @@ export async function setupStellarView(
       },
       onClose: (callback) => closers.push(callback),
       explore: () => beginExplore(false),
+      continueTo: host.switchTo
+        ? () =>
+            goDeepSpace({
+              level: 'near',
+              visit: DEEP_VISIT_ID,
+              step: 0,
+            })
+        : undefined,
     };
     let visitModule: Promise<typeof import('./stellarVisit')> | null = null;
     const beginVisit = (id: string | null, step = 0): void => {
@@ -1225,7 +1290,7 @@ export async function setupStellarView(
             address.transit ?? null
           );
       },
-      close(viaHistory = false) {
+      close(viaHistory = false, silent = false) {
         if (opened !== session) return;
         opened = null;
         addressLive = false;
@@ -1238,23 +1303,22 @@ export async function setupStellarView(
         root.remove();
         document.body.classList.remove('stellar-view-active');
         restoreElements(inert);
-        getAnnouncer().announce(t('st.closed'));
+        if (!silent) getAnnouncer().announce(t('st.closed'));
         // Le focus revient où il était ; à défaut, au canevas de la scène solaire.
         (opener && document.contains(opener) ? opener : canvas).focus?.();
         // L'adresse revient au Système solaire. Fermée PAR l'historique (Retour du navigateur), elle y
         // est déjà. Sinon : l'entrée que l'ouverture avait ajoutée est retirée par un « Retour » (le
         // Suivant du navigateur rouvre la vue) ; une adresse arrivée par un lien, qui n'a pas d'entrée
         // à elle, est simplement réécrite.
-        if (viaHistory) pushed = false;
-        else if (pushed) {
-          pushed = false;
-          window.history.back();
-        } else writeAddress(null, 'replace');
+        const wasPushed = pushed;
+        pushed = false;
+        if (!viaHistory)
+          leaveByHistory(wasPushed, () => writeAddress(null, 'replace'));
       },
     };
     opened = session;
     // Mouvement réduit : arrivée directe, sans animation (le champ affiché dit la même chose).
-    if (!reduced) {
+    if (!reduced && !direct) {
       transition = { t0: performance.now() };
       controls.enabled = false;
       controls.minDistance = 1e-7;
@@ -1304,7 +1368,7 @@ export async function setupStellarView(
       writeAddress(observation, 'replace');
     } else {
       pushed = true;
-      writeAddress(observation, 'push');
+      writeAddress(observation, 'push', stateFromSolar());
     }
     addressLive = true;
     getAnnouncer().announce(t('st.opened', { n: String(systems.length) }));
@@ -1328,6 +1392,7 @@ export async function setupStellarView(
     if (transition) getAnnouncer().announce(t('st.transitionStart'));
     renderField(true);
     back.focus();
+    ladder.takeFocus();
   }
 
   return {

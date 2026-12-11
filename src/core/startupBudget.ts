@@ -758,6 +758,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'espace profond (2026-12-09, GAL-UNIVERSE-EXPANSION-001) : la scène (`components/stellar/DeepSpaceScene`), le calcul (`core/deepSpace`, `core/deepSpaceVisit`), le registre des distances et le parcours guidé, importés par `ui/skyLayerToggles` au premier clic sur « Espace profond », au bouton « Voir dans l'espace » d'une fiche du ciel profond ou à l'ouverture d'une adresse `view=deepspace`. Ni le démarrage ni la fiche du ciel profond ne le chargent (la fiche ne lit que le registre, un petit JSON).",
   },
   {
+    chunk: 'viewHistory',
+    reason:
+      "la barre des échelles (`ui/scaleLadder`) et la profondeur d'historique des vues (`ui/viewHistory`), partagées par le voisinage solaire et l'espace profond (GAL-UNIVERSE-CONTINUITY-001), deux morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
+  },
+  {
+    chunk: 'deepSpaceVisit',
+    reason:
+      "le parcours de l'espace profond (`core/deepSpaceVisit`), lu par la vue de l'espace profond et par la visite du voisinage qui peut s'y poursuivre (GAL-UNIVERSE-CONTINUITY-001), tous deux hors démarrage : Rollup en fait un morceau commun.",
+  },
+  {
     chunk: 'deepSkyTypes',
     reason:
       "la table des types OpenNGC (`ui/deepSkyTypes`, 2026-12-09), partagée par la fiche du ciel profond et l'espace profond, deux morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",

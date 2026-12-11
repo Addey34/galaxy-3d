@@ -49,6 +49,7 @@ import {
   parseDeepSpaceAddress,
   serializeDeepSpaceAddress,
   solarIdentity,
+  serializeStellarAddress,
 } from '@/core/stellarPermalink';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
@@ -56,6 +57,8 @@ import { prefersReducedMotion } from '@/utils/reducedMotion';
 import Logger from '@/utils/Logger';
 import { getAnnouncer } from './announcer';
 import { claimHistory } from './permalink';
+import { createScaleLadder, placeScaleLadder } from './scaleLadder';
+import { leaveByHistory, stateFromSolar, switchView } from './viewHistory';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import {
   maskElements,
@@ -94,6 +97,8 @@ export interface DeepSpaceHost {
   deepSky?: () => DeepSkyFile | null;
   /** La vue se ferme par « Voir dans le ciel » : l'observation d'origine reprend sur cet objet. */
   onReturnToSky?(designation: string): void;
+  /** Bascule vers le voisinage solaire : l'adresse est déjà écrite, il reste à l'ouvrir. */
+  switchTo?(target: 'neighbourhood'): void;
 }
 
 export interface DeepSpaceView {
@@ -172,7 +177,8 @@ export async function setupDeepSpaceView(
   const centre = galacticCentreScene(data.galacticCentre.pc);
 
   interface Session {
-    close(viaHistory?: boolean): void;
+    /** `silent` : la vue est remplacée par une autre, rien ne l'annonce. */
+    close(viaHistory?: boolean, silent?: boolean): void;
     followAddress(address: ReturnType<typeof parseDeepSpaceAddress>): void;
   }
   let opened: Session | null = null;
@@ -190,11 +196,8 @@ export async function setupDeepSpaceView(
       serializeDeepSpaceAddress(window.location.search, address)
     );
     if (next === here()) return;
-    window.history[how === 'push' ? 'pushState' : 'replaceState'](
-      null,
-      '',
-      next
-    );
+    if (how === 'push') window.history.pushState(stateFromSolar(), '', next);
+    else window.history.replaceState(window.history.state, '', next);
   };
 
   // Retour et Suivant : la vue suit l'adresse ; le permalien solaire n'y touche pas quand seule la vue a changé.
@@ -204,14 +207,20 @@ export async function setupDeepSpaceView(
     if (opened && !address) opened.close(true);
     else if (opened && address) opened.followAddress(address);
     else if (!opened && address) {
-      open(undefined, true);
-      if (viewOnly && opened) pushed = true;
+      // Ouvrir APRÈS que les autres vues ont répondu au même mouvement : elles rendent d'abord la boucle.
+      queueMicrotask(() => {
+        if (opened || !parseDeepSpaceAddress(window.location.search)) return;
+        open(undefined, true);
+        if (viewOnly && opened) pushed = true;
+      });
     }
     return viewOnly;
   });
 
   function open(focus?: string, fromAddress = false, visit = false): void {
     if (opened) return;
+    // Même garde que la vue du voisinage : l'adresse doit encore demander la vue à l'arrivée du module.
+    if (fromAddress && !parseDeepSpaceAddress(window.location.search)) return;
     const refuse = (announce: string | null): void => {
       if (announce) getAnnouncer().announce(t(announce));
       if (fromAddress && parseDeepSpaceAddress(window.location.search))
@@ -264,18 +273,30 @@ export async function setupDeepSpaceView(
     const visitStart = el('button', 'sv-button', 'deep-space-visit-start');
     for (const b of [back, reset, visitStart]) b.type = 'button';
     top.append(title, back, reset, visitStart);
-    const levels = el('div', 'ds-levels', 'deep-space-levels');
-    levels.setAttribute('role', 'group');
     const levelButtons = LEVELS.map((level) => {
       const b = el('button', 'sv-button ds-level');
       b.type = 'button';
       b.dataset['level'] = level.id;
-      levels.append(b);
       return b;
     });
+    // Les niveaux sont des barreaux de la barre des échelles ; le Système solaire est le bouton « Retour ».
+    const ladder = createScaleLadder({
+      current: () => levelId,
+      own: new Map(levelButtons.map((b) => [b.dataset['level'] as LevelId, b])),
+      go: (rung) => {
+        if (rung !== 'neighbourhood') return;
+        const search = serializeStellarAddress(window.location.search, {});
+        switchView(
+          search,
+          () => session.close(true, true),
+          () => host.switchTo?.('neighbourhood')
+        );
+      },
+    });
+    ladder.element.id = 'deep-space-levels';
     const field = el('p', 'sv-scale sv-field', 'deep-space-field');
     const head = el('div', 'sv-head');
-    head.append(top, levels, field);
+    head.append(top, field);
     const surface = el('div', 'sv-surface', 'deep-space-surface');
     surface.tabIndex = 0;
     surface.setAttribute('role', 'group');
@@ -368,6 +389,7 @@ export async function setupDeepSpaceView(
       levelButtons.forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset['level'] === id))
       );
+      ladder.render();
       // Un écran étroit (téléphone, portrait) voit moins de largeur : on recule d'autant pour que le dernier cercle reste dans le champ.
       const target =
         levelCameraKpc(level) * Math.max(1, 1 / (scene.camera.aspect * 1.1));
@@ -408,7 +430,7 @@ export async function setupDeepSpaceView(
       back.textContent = t('ds.back');
       reset.textContent = t('ds.reset');
       visitStart.textContent = t('ds.visit.start');
-      levels.setAttribute('aria-label', t('ds.level.label'));
+      ladder.render();
       levelButtons.forEach((b) => {
         b.textContent = t(`ds.level.${b.dataset['level'] as LevelId}`);
       });
@@ -958,18 +980,26 @@ export async function setupDeepSpaceView(
       updateLabels();
       renderField();
     });
+    const unplaceLadder = placeScaleLadder(
+      ladder.element,
+      head,
+      field,
+      side,
+      () => layout()
+    );
     const unlocale = onLocaleChange(() => {
       void loadDeferredMessages().then(render);
     });
 
     let closed = false;
     const session: Session = {
-      close(viaHistory = false) {
+      close(viaHistory = false, silent = false) {
         if (closed) return;
         closed = true;
         // D'abord rendre la boucle à la scène solaire, puis libérer la scène et les contrôles, le DOM, le focus.
         host.animation.setRenderOverride(null);
         window.removeEventListener('resize', resize);
+        unplaceLadder();
         unlocale?.();
         controls.dispose();
         scene.dispose();
@@ -977,13 +1007,12 @@ export async function setupDeepSpaceView(
         document.body.classList.remove('stellar-view-active');
         restoreElements(inert);
         opened = null;
-        if (viaHistory) pushed = false;
-        else if (pushed) {
-          pushed = false;
-          window.history.back();
-        } else write(null, 'replace');
+        const wasPushed = pushed;
+        pushed = false;
+        if (!viaHistory)
+          leaveByHistory(wasPushed, () => write(null, 'replace'));
         (opener && document.contains(opener) ? opener : canvas).focus?.();
-        getAnnouncer().announce(t('st.closed'));
+        if (!silent) getAnnouncer().announce(t('st.closed'));
       },
       followAddress(address) {
         if (!address) return;
@@ -1029,6 +1058,7 @@ export async function setupDeepSpaceView(
     }
     getAnnouncer().announce(t('ds.opened'));
     (visitStep !== null ? next : back).focus();
+    ladder.takeFocus();
   }
 
   return {

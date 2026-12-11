@@ -6,7 +6,12 @@
     48165698231,
     48008459783,
     47989642862,
-    48196702618
+    48196702618,
+    48348374350,
+    48476741558,
+    48496539174,
+    48501347492,
+    48691122486
   ],
   "cpuFactors": {
     "AMD EPYC 7763": 1,
@@ -26,7 +31,7 @@
     "e2e/bodyInfoCompact.spec.ts": 27,
     "e2e/bodyInfoUnknown.spec.ts": 22,
     "e2e/bodyLanding.spec.ts": 57,
-    "e2e/buildings.spec.ts": 1048,
+    "e2e/buildings.spec.ts": 1104,
     "e2e/capture.spec.ts": 16,
     "e2e/cardText.spec.ts": 33,
     "e2e/citiesBlock.spec.ts": 159,
@@ -70,7 +75,7 @@
     "e2e/instrumentFacts.spec.ts": 43,
     "e2e/instruments.spec.ts": 167,
     "e2e/interstellar.spec.ts": 60,
-    "e2e/labAtmosphere.spec.ts": 60,
+    "e2e/labAtmosphere.spec.ts": 36,
     "e2e/lazyFeatures.spec.ts": 98,
     "e2e/meteorLayer.spec.ts": 59,
     "e2e/missions.spec.ts": 151,
@@ -107,7 +112,8 @@
     "e2e/satelliteLayer.spec.ts": 146,
     "e2e/satelliteSelection.spec.ts": 174,
     "e2e/satelliteTracking.spec.ts": 130,
-    "e2e/scienceLab.spec.ts": 310,
+    "e2e/scaleLadder.spec.ts": 60,
+    "e2e/scienceLab.spec.ts": 361,
     "e2e/scienceLabLightEnergy.spec.ts": 112,
     "e2e/search.spec.ts": 306,
     "e2e/seaTemperature.spec.ts": 22,
@@ -130,9 +136,11 @@
     "e2e/surfaceApproach.spec.ts": 41,
     "e2e/surfaceEditions.spec.ts": 214,
     "e2e/surfaceImagery.spec.ts": 880,
-    "e2e/surfaceImageryEarth.spec.ts": 1312,
+    "e2e/surfaceImageryEarth.spec.ts": 486,
+    "e2e/surfaceImageryEarthSentinel.spec.ts": 472,
+    "e2e/surfaceImageryEarthViirs.spec.ts": 360,
     "e2e/surfaceMeasure.spec.ts": 42,
-    "e2e/surfaceMeasureSearch.spec.ts": 50,
+    "e2e/surfaceMeasureSearch.spec.ts": 65,
     "e2e/surfacePanelOnDemand.spec.ts": 31,
     "e2e/surfaceStaysOpen.spec.ts": 74,
     "e2e/systemExplorer.spec.ts": 35,
@@ -155,12 +163,11 @@
     "e2e/units.spec.ts": 67,
     "e2e/weather-model.spec.ts": 44,
     "e2e/weather.spec.ts": 168,
-    "e2e/weatherInspector.spec.ts": 552,
+    "e2e/weatherInspector.spec.ts": 165,
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
   },
   "estimated": [
-    "e2e/labAtmosphere.spec.ts",
-    "e2e/surfaceMeasureSearch.spec.ts"
+    "e2e/scaleLadder.spec.ts"
   ]
 }

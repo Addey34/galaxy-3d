@@ -68,6 +68,15 @@ export const cardFr: Record<CardMessageKey, string> = {
   'nb.search.label': 'Trouver une étoile voisine',
   'nb.search.placeholder': 'Proxima, Sirius, étoile de Barnard',
   'st.title': 'Voisinage solaire en 3D',
+  'ladder.label': 'Échelles de l’Univers',
+  'ladder.neighbourhood': 'Voisinage solaire (5 pc)',
+  'ladder.reading.neighbourhood':
+    'Montré ici : {radius} autour du Soleil. La lumière met {years} ans à traverser ce rayon : un temps de propagation, pas un voyage. Environ {ratio} fois le rayon de l’orbite de la planète la plus lointaine.',
+  'ladder.reading':
+    'Rayon montré : {radius}. La lumière met {years} ans à le traverser : un temps de propagation, pas un voyage. {ratio} fois le rayon de l’échelle précédente.',
+  'ladder.continue': 'Continuer : espace profond proche',
+  'sx.branch':
+    'Une branche des échelles : un seul système planétaire, dessiné à sa propre échelle.',
   'st.back': 'Retour au Système solaire',
   'st.reset': 'Recentrer la vue',
   'st.open': 'Voir dans le voisinage solaire',
@@ -1331,7 +1340,6 @@ export const cardFr: Record<CardMessageKey, string> = {
   'ds.back': 'Retour au Système solaire',
   'ds.backSky': 'Voir dans le ciel',
   'ds.reset': 'Recentrer la vue',
-  'ds.level.label': 'Échelle',
   'ds.level.near': 'Amas proches (0,5 kpc)',
   'ds.level.galaxy': 'La Voie lactée (10 kpc)',
   'ds.level.group': 'Le Groupe local (1 Mpc)',

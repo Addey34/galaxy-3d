@@ -5,8 +5,8 @@ import { waitForCalmMainThread } from './mainThread';
 import { blockExternalNetwork } from './netBlock';
 
 /**
- * CE QUE PARTAGENT LES DEUX FICHIERS DE L'IMAGERIE DE SURFACE (`surfaceImagery.spec.ts` et
- * `surfaceImageryEarth.spec.ts`). Le fichier unique pesait 21,7 min mesurées sur un EPYC 7763
+ * CE QUE PARTAGENT LES SPECS DE L'IMAGERIE DE SURFACE (`surfaceImagery.spec.ts`,
+ * `surfaceImageryEarth*.spec.ts` et d'autres). Le fichier unique pesait 21,7 min mesurées sur un EPYC 7763
  * (`e2e/durations.json`, 2026-10-15), soit une machine entière de la CI à lui seul, et la
  * répartition se fait par FICHIER : il a fallu le couper pour descendre sous 20 min.
  */

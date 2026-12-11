@@ -12,6 +12,7 @@ import {
   fileSeconds,
   isMeasurableJob,
   normalisedSeconds,
+  refreshOnly,
   staleEntries,
 } from '../../scripts/e2e-durations.mjs';
 import {
@@ -90,6 +91,21 @@ describe('assignShards', () => {
     expect(shards.map((s) => s.seconds)).toEqual([11, 11]);
   });
 
+  it('takes back from the busiest machine what the greedy placement left on it', () => {
+    // Le plus long d'abord donne 5+3+3 = 11 contre 4+3 = 7 ; le meilleur partage est 9 contre 9.
+    const seconds = { a: 5, b: 4, c: 3, d: 3, e: 3 };
+    const shards = assignShards(Object.keys(seconds), seconds, 2);
+    expect(Math.max(...shards.map((s) => s.seconds))).toBe(9);
+    expect(shards.flatMap((s) => s.files).sort()).toEqual(Object.keys(seconds));
+    for (const shard of shards)
+      expect(shard.seconds).toBe(
+        shard.files.reduce(
+          (sum, f) => sum + seconds[f as keyof typeof seconds],
+          0
+        )
+      );
+  });
+
   it('weighs an unmeasured file at the median, so a new spec breaks nothing', () => {
     const shards = assignShards(
       ['a', 'b', 'c', 'new'],
@@ -117,6 +133,44 @@ describe('stale distribution, read from a CI run', () => {
     expect(stale.estimated.map((e) => e.file)).toEqual(['est']);
     // Une petite dérive, ou un petit fichier qui triple de quelques secondes, n'est pas une alerte.
     expect(stale.moved.map((e) => e.file)).toEqual(['slow']);
+  });
+});
+
+describe('a targeted re-read (--only)', () => {
+  const recorded = {
+    runs: [1],
+    cpuFactors: { 'AMD EPYC 7763': 1, 'AMD EPYC 9V45': 0.5 },
+    seconds: { a: 100, b: 200, c: 300 },
+    estimated: ['b', 'c'],
+  };
+
+  it('takes the longest normalised value of the named files and keeps everything else', () => {
+    const doc = refreshOnly(
+      recorded,
+      [
+        { file: 'b', cpu: 'AMD EPYC 7763', seconds: 150 },
+        { file: 'b', cpu: 'AMD EPYC 9V45', seconds: 90 },
+        { file: 'a', cpu: 'AMD EPYC 7763', seconds: 999 },
+      ],
+      ['b'],
+      ['2']
+    );
+    expect(doc.seconds).toEqual({ a: 100, b: 180, c: 300 });
+    expect(doc.estimated).toEqual(['c']);
+    expect(doc.runs).toEqual([1, 2]);
+    expect(doc.cpuFactors).toEqual(recorded.cpuFactors);
+  });
+
+  it('refuses a file the runs never saw, and a processor without a recorded factor', () => {
+    expect(() => refreshOnly(recorded, [], ['a'], ['2'])).toThrow(/a/);
+    expect(() =>
+      refreshOnly(
+        recorded,
+        [{ file: 'a', cpu: 'Xeon(R) 6973P-C', seconds: 10 }],
+        ['a'],
+        ['2']
+      )
+    ).toThrow(/6973P/);
   });
 });
 
@@ -172,5 +226,29 @@ describe('e2e durations, read from CI logs', () => {
     expect(seconds['e2e/tourRegistryEven.spec.ts']).toBeCloseTo(40.2);
     expect(seconds['e2e/tourRegistryOdd.spec.ts']).toBeCloseTo(26.4);
     expect(seconds['e2e/tourPlayerSupport.ts']).toBeUndefined();
+  });
+
+  it('rend à chaque fichier les tests de la Terre qu’un run antérieur à la scission imprimait ensemble', () => {
+    // Les titres des specs d'aujourd'hui, imprimés sous l'ANCIEN fichier comme le faisait la CI d'avant.
+    const parts = [
+      'e2e/surfaceImageryEarth.spec.ts',
+      'e2e/surfaceImageryEarthSentinel.spec.ts',
+      'e2e/surfaceImageryEarthViirs.spec.ts',
+    ];
+    for (const part of parts) {
+      const titles = [
+        ...readFileSync(resolve(ROOT, part), 'utf-8').matchAll(
+          /^test\((?:\r?\n)?\s*'([^']+)'/gm
+        ),
+      ].map((m) => m[1]!);
+      expect(titles.length, part).toBeGreaterThan(0);
+      for (const title of titles)
+        expect(
+          fileSeconds([
+            `  ✓   1 [chromium] › ${parts[0]}:1:1 › ${title} (1.0s)`,
+          ]),
+          title
+        ).toEqual({ [part]: 1 });
+    }
   });
 });

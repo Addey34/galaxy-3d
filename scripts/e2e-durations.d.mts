@@ -27,6 +27,23 @@ export function normalisedSeconds(
   factors: Readonly<Record<string, number>>
 ): Record<string, number>;
 
+export interface DurationsDoc {
+  $comment?: string;
+  unit?: string;
+  runs?: number[];
+  cpuFactors?: Record<string, number>;
+  seconds: Record<string, number>;
+  estimated?: string[];
+}
+
+/** La relecture ciblée (`--only`) : les fichiers nommés seulement, avec les facteurs déjà écrits. */
+export function refreshOnly(
+  recorded: Readonly<DurationsDoc>,
+  observations: readonly Observation[],
+  files: readonly string[],
+  runs: readonly (string | number)[]
+): DurationsDoc;
+
 export interface StaleEntry {
   file: string;
   seconds: number;

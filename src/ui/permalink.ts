@@ -99,8 +99,10 @@ export function setupPermalinks(
   let entryBody = 'overview';
   const writeUrl = (url: string, body: string | null): void => {
     const next = body ?? 'overview';
-    window.history[next === entryBody ? 'replaceState' : 'pushState'](
-      null,
+    const same = next === entryBody;
+    // Une réécriture garde l'état de l'entrée : les vues secondaires y tiennent leur profondeur.
+    window.history[same ? 'replaceState' : 'pushState'](
+      same ? window.history.state : null,
       '',
       url
     );
@@ -267,7 +269,7 @@ export function setupPermalinks(
     if (segments.length === 0 || prefix === wanted) return;
     const next = withLocalePrefix(wanted, `/${segments.join('/')}/`);
     window.history.replaceState(
-      null,
+      window.history.state,
       '',
       `${next}${window.location.search}${window.location.hash}`
     );

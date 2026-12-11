@@ -17,6 +17,11 @@ import { waitForCalmMainThread } from './mainThread';
  *  - unités et langue suivent les préférences existantes.
  */
 
+// En rendu logiciel (CI), le coût d'une image est un nombre de PIXELS : la même interface de bureau
+// (au-delà de 768 px de large) coûtait 70 s en 1280 x 720 contre 43 s en 800 x 450 pour le fichier,
+// mesuré en SwiftShader le 2026-12-11 (GAL-UNIVERSE-CONTINUITY-001).
+test.use({ viewport: { width: 800, height: 450 } });
+
 const SHOTS = process.env['INSPECT_SHOTS'];
 async function shot(page: Page, name: string): Promise<void> {
   if (!SHOTS) return;
@@ -213,10 +218,15 @@ test('a click picks the point, a drag and the void do not, the marker follows an
   const cy = box.y + box.height / 2;
   const subtitle = card(page).locator('#weather-inspector-point');
   const marker = page.locator('.wi-marker');
-  const markerCenter = async () => {
-    const m = (await marker.boundingBox())!;
-    return { x: m.x + m.width / 2, y: m.y + m.height / 2 };
-  };
+  // Le repère n'est replacé qu'à l'image SUIVANTE : on attend son arrivée au lieu de le lire une fois
+  // (en rendu logiciel la lecture unique rendait l'ancienne place, à 43 px, la distance des deux clics).
+  const markerReaches = (x: number, y: number) =>
+    expect
+      .poll(async () => {
+        const m = (await marker.boundingBox())!;
+        return Math.hypot(m.x + m.width / 2 - x, m.y + m.height / 2 - y);
+      })
+      .toBeLessThan(3);
 
   // Rien n'est choisi : un glisser (rotation) ne choisit rien.
   await page.mouse.move(cx, cy);
@@ -252,16 +262,14 @@ test('a click picks the point, a drag and the void do not, the marker follows an
     })
     .toBeLessThan(0.05);
   await expect(marker).toBeVisible();
-  const m1 = await markerCenter();
-  expect(Math.hypot(m1.x - cx, m1.y - cy)).toBeLessThan(3);
+  await markerReaches(cx, cy);
   await shot(page, 'desktop-5-click');
 
   // Un autre clic : le marqueur retombe là où l'on a cliqué (aller-retour par la rotation).
   const target = { x: cx + 35, y: cy - 25 };
   await page.mouse.click(target.x, target.y);
   await expect(subtitle).not.toHaveText(first!);
-  const m2 = await markerCenter();
-  expect(Math.hypot(m2.x - target.x, m2.y - target.y)).toBeLessThan(3);
+  await markerReaches(target.x, target.y);
 
   // Cliquer dans le vide (hors du disque) ne change pas le point.
   const kept = await subtitle.textContent();
@@ -281,7 +289,9 @@ test('a click picks the point, a drag and the void do not, the marker follows an
       ),
     }))
     .then((v) => [v.lat, v.lon] as const);
-  await typePoint(page, -lat, lon + 180);
+  // L'antipode, ramené dans [-180, 180] : `lon + 180` sortait de la plage dès que la face visible était à
+  // l'est de Greenwich, et la saisie, refusée à juste titre, laissait le point visible.
+  await typePoint(page, -lat, lon > 0 ? lon - 180 : lon + 180);
   await expect(marker).toBeHidden();
   await expect(row(page, 'temperature').locator('.wi-value')).toBeVisible();
 
@@ -364,7 +374,9 @@ test('units and language follow the existing preferences', async ({ page }) => {
   await shot(page, 'desktop-7-fr-imperial');
 });
 
-test('choosing another body closes the inspector', async ({ page }) => {
+test('choosing another body or opening the search closes the inspector', async ({
+  page,
+}) => {
   await boot(page);
   await openPanel(page);
   await page.locator('#weather-inspect-toggle').click();
@@ -377,6 +389,29 @@ test('choosing another body closes the inspector', async ({ page }) => {
     'aria-pressed',
     'false'
   );
+
+  // La recherche non plus ne passe pas SOUS la carte (même couche) : de VRAIS clics. Le panneau d'où on
+  // l'allume, lui, ne l'éteint pas, ni quand il se ferme ni quand il se rouvre.
+  await page
+    .locator('#orbit-earth')
+    .evaluate((el) => (el as HTMLElement).click());
+  const trigger = page.locator('#weather-trigger');
+  if (!(await page.locator('#weather-layers').isVisible()))
+    await trigger.click();
+  await page.locator('#weather-inspect-toggle').click();
+  await expect(card(page)).toBeVisible();
+  await trigger.click();
+  await trigger.click();
+  await expect(page.locator('#weather-layers')).toBeVisible();
+  await expect(card(page)).toBeVisible();
+  await page.locator('#body-search-trigger').click();
+  await page.locator('#palette-input').fill('Pluto');
+  await page.locator('#palette-hit-0').waitFor();
+  await expect(card(page)).toBeHidden();
+  await expect(page.locator('body')).not.toHaveClass(/wi-armed/);
+  // Le résultat qui tombait sous la carte à 1280 x 720 reçoit un vrai clic.
+  await page.locator('#palette-hit-6').click();
+  await expect(page.locator('#body-palette')).toBeHidden();
 });
 
 test('opening and closing repeatedly leaves one card, one marker and no DOM churn at rest', async ({
