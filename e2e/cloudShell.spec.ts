@@ -57,7 +57,7 @@ async function approach(page: Page): Promise<void> {
   const box = (await page.locator('canvas').first().boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   // Zoom par altitude depuis l'arrivée à 9 rayons : -3300 donne ~1,6 rayon, puis -800 ~1,3 (mesures de
-  // `surfaceImageryEarth.spec.ts`), là où la couche mondiale s'efface et où la régionale sert.
+  // `surfaceImageryEarthViirs.spec.ts`), là où la couche mondiale s'efface et où la régionale sert.
   await page.mouse.wheel(0, -3300);
   await page.waitForTimeout(1500);
   await page.mouse.wheel(0, -800);

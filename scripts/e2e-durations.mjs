@@ -49,8 +49,26 @@ const TEST_LINE =
  * Des tests DÉFINIS dans un fichier d'aides mais LANCÉS par un spec : Playwright imprime le fichier qui les porte,
  * pas celui qui les appelle (`tourPlayerSupport.ts` pour `tourRegistryEven.spec.ts` et `tourRegistryOdd.spec.ts`,
  * GAL-ICE-GIANTS-001). Le titre dit lequel : sans cette table, leur durée resterait une estimation pour toujours.
+ *
+ * Même règle pour un test DÉPLACÉ d'un spec vers un autre (GAL-UNIVERSE-CONTINUITY-001, la Terre coupée en trois) :
+ * un run ANTÉRIEUR imprime son ancien fichier, sa durée revient au fichier qui le porte aujourd'hui.
  */
+const EARTH = 'e2e/surfaceImageryEarth.spec.ts';
+const SENTINEL = 'e2e/surfaceImageryEarthSentinel.spec.ts';
+const VIIRS = 'e2e/surfaceImageryEarthViirs.spec.ts';
+
 export const HOSTED_SPECS = [
+  { host: EARTH, marker: 'Sentinel-2 on the Trek grid', spec: SENTINEL },
+  { host: EARTH, marker: 'Sentinel-2 edition to the next', spec: SENTINEL },
+  {
+    host: EARTH,
+    marker: 'Sentinel-2 editions across a curtain',
+    spec: SENTINEL,
+  },
+  { host: EARTH, marker: 'VIIRS from afar', spec: VIIRS },
+  { host: EARTH, marker: 'from VIIRS, and names that day', spec: VIIRS },
+  { host: EARTH, marker: 'NOAA-21 paints', spec: VIIRS },
+  { host: EARTH, marker: 'never asks VIIRS', spec: VIIRS },
   {
     host: 'e2e/tourPlayerSupport.ts',
     marker: '(even positions)',

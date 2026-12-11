@@ -227,4 +227,28 @@ describe('e2e durations, read from CI logs', () => {
     expect(seconds['e2e/tourRegistryOdd.spec.ts']).toBeCloseTo(26.4);
     expect(seconds['e2e/tourPlayerSupport.ts']).toBeUndefined();
   });
+
+  it('rend à chaque fichier les tests de la Terre qu’un run antérieur à la scission imprimait ensemble', () => {
+    // Les titres des specs d'aujourd'hui, imprimés sous l'ANCIEN fichier comme le faisait la CI d'avant.
+    const parts = [
+      'e2e/surfaceImageryEarth.spec.ts',
+      'e2e/surfaceImageryEarthSentinel.spec.ts',
+      'e2e/surfaceImageryEarthViirs.spec.ts',
+    ];
+    for (const part of parts) {
+      const titles = [
+        ...readFileSync(resolve(ROOT, part), 'utf-8').matchAll(
+          /^test\((?:\r?\n)?\s*'([^']+)'/gm
+        ),
+      ].map((m) => m[1]!);
+      expect(titles.length, part).toBeGreaterThan(0);
+      for (const title of titles)
+        expect(
+          fileSeconds([
+            `  ✓   1 [chromium] › ${parts[0]}:1:1 › ${title} (1.0s)`,
+          ]),
+          title
+        ).toEqual({ [part]: 1 });
+    }
+  });
 });
