@@ -25,6 +25,9 @@ const DEFERRED_READERS: Record<string, string> = {
   // La table des satellites à modèle nomme les clés de leurs phrases ; ses lecteurs (couche et fiche des
   // satellites) attendent `loadDeferredMessages()` avant de les lire.
   'config/craftModels.ts': 'satelliteLayer',
+  // Le choix de la phrase des dates (GAL-PRODUCT-MATURITY-002) : il NOMME les clés. Ses lecteurs les ont :
+  // le journal et le moteur du bandeau de surface (`loadEngine`) attendent `loadDeferredMessages()`.
+  'core/imageryProvenance.ts': 'imageryProvenance',
   'ui/craftInspector.ts': 'craftInspector',
   'ui/craftPresence.ts': 'craftPresence',
   'ui/satelliteLayer.ts': 'satelliteLayer',

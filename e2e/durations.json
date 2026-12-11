@@ -26,6 +26,7 @@
     "Xeon(R) Platinum 8370C": 1.11,
     "Xeon(R) Platinum 8573C": 0.98
   },
+  "estimated": ["e2e/missionJournalContext.spec.ts"],
   "seconds": {
     "e2e/a11y-audit.spec.ts": 697,
     "e2e/a11y-screenreader.spec.ts": 212,
@@ -84,7 +85,7 @@
     "e2e/lazyFeatures.spec.ts": 98,
     "e2e/meteorLayer.spec.ts": 59,
     "e2e/missionJournal.spec.ts": 63,
-    "e2e/missionJournalContext.spec.ts": 53,
+    "e2e/missionJournalContext.spec.ts": 150,
     "e2e/missions.spec.ts": 151,
     "e2e/mobileControls.spec.ts": 58,
     "e2e/mobileSurfaces.spec.ts": 7,
