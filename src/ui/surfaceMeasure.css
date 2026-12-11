@@ -10,6 +10,16 @@ body.sm-armed canvas {
 .surface--measure[hidden] {
   display: none;
 }
+/* Écran bas et large : la carte est ancrée en BAS, la borne générale des petites hauteurs (100vh moins deux
+   marges) la laissait sortir par le haut et couvrir la vue globale et la recherche (800x450). */
+@media (max-height: 460px) and (min-width: 769px) {
+  .surface--measure {
+    max-height: calc(
+      100vh - var(--edge) - var(--control-h) - var(--sp-2) - var(--edge-b) -
+        4.75rem
+    ) !important;
+  }
+}
 .sm-body {
   display: flex;
   flex-direction: column;
