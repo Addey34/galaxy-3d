@@ -10,6 +10,145 @@
  */
 
 export const cardEn = {
+  // ── Reçues du dictionnaire du démarrage (GAL-PRODUCT-MATURITY-002) ──
+  // Libellés et précisions de la provenance (la fiche ne les affiche qu'avec les faits), puis les
+  // phrases des bâtiments 3D, des éclipses des pages statiques et deux unités.
+  'stat.radius': 'Radius',
+  'stat.meanDistanceSun': 'Mean distance (Sun)',
+  'stat.meanDistanceFrom': 'Mean distance ({parent})',
+  'stat.mass': 'Mass',
+  'stat.gravity': 'Gravity',
+  'stat.meanTemperature': 'Mean temperature',
+  'stat.siderealRotation': 'Sidereal rotation',
+  'stat.meanTemperature1Bar': 'Mean temperature at 1 bar',
+  'stat.effectiveTemperature': 'Effective temperature',
+  'stat.surfaceTemperature': 'Surface temperature',
+  'stat.siderealRotationAt16': 'Sidereal rotation (latitude 16°)',
+  'stat.synodicRotation': 'Synodic rotation',
+  'stat.rotationPeriod': 'Rotation period',
+  'stat.year': 'Year',
+  'stat.orbit': 'Orbit',
+  'stat.knownMoons': 'Known moons',
+  'stat.axialTilt': 'Axial tilt',
+  'stat.radius1Bar': 'Equatorial radius at 1 bar',
+  'stat.gravity1Bar': 'Gravity at 1 bar',
+  'stat.temperature1Bar': 'Temperature at 1 bar',
+  'stat.temperature01Bar': 'Temperature at 0.1 bar',
+  'stat.density1Bar': 'Density at 1 bar',
+  'stat.surfacePressure': 'Surface pressure',
+  'stat.surfaceDensity': 'Surface density',
+  'stat.scaleHeight': 'Scale height',
+  'stat.meanMolecularWeight': 'Mean molecular weight',
+  'stat.winds': 'Winds',
+  'stat.windBands': 'up to {below} below {lat}° latitude, {above} beyond',
+  'stat.range': '{min} to {max}',
+  'stat.temperature1BarGap':
+    'the main table of the same catalogue gives {value}, {gap} K apart',
+  'stat.launchDate': 'Launch date',
+  'stat.launchVehicle': 'Launch vehicle',
+  'stat.launchSite': 'Launch site',
+  'stat.absoluteMagnitude': 'Absolute magnitude',
+  'stat.eccentricity': 'Eccentricity',
+  'stat.perihelion': 'Perihelion distance',
+  'stat.firstObservation': 'First observation',
+  'stat.unknown': 'No published value',
+  'stat.unsourced': 'Not yet sourced',
+  'stat.unknown.value': 'n/a',
+  'fact.method.measured': 'measured value',
+  'fact.method.derived': 'derived value',
+  'fact.method.illustrative': 'illustrative value',
+  'fact.asOf': 'as of {date}',
+  'fact.methods.measured': 'Measured values',
+  'fact.methods.derived': 'Derived values',
+  'fact.methods.illustrative': 'Illustrative values',
+  'fact.accessed': 'read {date}',
+  'fact.kind.preprint': 'preprint',
+  // ── Précisions de provenance (lot 35) ──
+  // Ce que la source mesure exactement quand le libellé de la fiche est plus large, et la
+  // raison d'une valeur non sourcée. Ces textes vivaient inlinés en QUATRE langues dans
+  // `config/factSources.ts`, donc dans la clôture statique : 6 676 octets de source, 2 828
+  // octets gzippés, payés par un visiteur qui n'en lit qu'un quart. Ici, chaque langue ne
+  // voyage qu'avec son propre dictionnaire.
+  'detail.equatorialRadius1Bar':
+    'equatorial radius at the 1-bar pressure level',
+  'detail.meanGravity1Bar': 'mean gravity at the 1-bar pressure level',
+  'detail.equatorialGravity': 'gravity at the equator',
+  'detail.hemisphereAverage':
+    'average over the sunlit and dark hemispheres, which represents no region of the surface',
+  'detail.temperature1Bar': 'mean temperature at the 1-bar pressure level',
+  'detail.effectiveTemperature':
+    'effective temperature, 5772 K, converted to °C',
+  'detail.solarRotationAt16Degrees':
+    'adopted period at 16° latitude: the Sun rotates faster at its equator than near its poles',
+  'detail.obliquityToEcliptic': 'obliquity to the ecliptic',
+  'detail.synchronousRotation':
+    'synchronous rotation: equal to the orbital period',
+  'detail.surfaceTemperature':
+    'surface temperature as the source states it, not an average',
+  'detail.massFromGM': 'mass = GM / G, with G from CODATA 2018',
+  'detail.gravityFromGM': 'g = GM / R², for a sphere without rotation',
+  'detail.radiusFromDiameter': 'half the published diameter',
+  'detail.radiusFromVolumeDiameter':
+    'half the published volume-equivalent diameter (the pre-impact value, assumed unchanged by the impact)',
+  'detail.equatorialRadiusFromDiameter':
+    'half the published equatorial diameter',
+  'detail.volumetricRadiusFromDiameter':
+    'half the published volume-equivalent diameter',
+  'detail.itokawaPublishedMass':
+    'published mass quoted in the database notes; the database GM of 2.1e-9 km³/s² does not match it',
+  'detail.gravityFromSystemMass':
+    'g = G·M / R² with the system mass, for a sphere without rotation',
+  'detail.massFromDensity':
+    'mass = published density × volume of the published radius',
+  'detail.gravityFromMass': 'g = G·M / R², for a sphere without rotation',
+  'detail.systemMass': 'mass of the whole system, satellite included',
+  'detail.obliquityFromPole':
+    'angle between the published spin pole and the orbit normal',
+  'detail.osculatingSemiMajorAxis':
+    'osculating semi-major axis at the epoch of the elements',
+  'detail.keplerPeriod':
+    'Kepler’s third law applied to the osculating semi-major axis',
+  'detail.partialLightcurve':
+    'lightcurve period that the source flags as based on less than full coverage',
+  'detail.confirmedSatellites':
+    'number of confirmed satellites listed by the database',
+  'detail.nssdcaFactsInBrief':
+    'mass as listed in the catalogue’s “Facts in Brief” for this spacecraft',
+  'detail.firstObservationUsed':
+    'first observation used by the published orbit solution',
+  'detail.osculatingEccentricity':
+    'osculating eccentricity of the published orbit solution; above 1, the orbit is open and the object leaves the Solar System',
+  'detail.absoluteMagnitudeH':
+    'absolute magnitude H: the brightness the object would have 1 AU from both the Sun and the observer, at zero phase angle',
+  'detail.perihelionFromElements':
+    'q = a (1 − e), from the published osculating elements',
+  'detail.afterDartImpact':
+    'the period after the DART impact of 26 September 2022 (11 h 55 min before)',
+  'detail.separationAfterDartImpact':
+    'the mean distance between the two centres just after the DART impact (1.189 km before)',
+  'fact.notYetSourced':
+    'Galaxy has not yet traced this value to a primary source (space agency, IAU, peer-reviewed article), so it is not shown.',
+  // Le NOM d'une éclipse sans sa date : les pages statiques par langue en ont besoin
+  // (`seo/eclipseLandingPage`), et le déduire du titre en coupant « of … » ne marchait
+  // qu'en anglais.
+  'eclipse.name.solar.total': 'Total solar eclipse',
+  'eclipse.name.solar.annular': 'Annular solar eclipse',
+  'eclipse.name.solar.partial': 'Partial solar eclipse',
+  'eclipse.name.lunar.total': 'Total lunar eclipse',
+  'eclipse.name.lunar.partial': 'Partial lunar eclipse',
+  'eclipse.name.lunar.penumbral': 'Penumbral lunar eclipse',
+  'surface.buildings.headline':
+    '3D buildings: {count}. Height colour shows where it comes from. Roofs are drawn flat.',
+  'surface.buildings.origin.measured': 'measured',
+  'surface.buildings.origin.interpolated': 'interpolated',
+  'surface.buildings.origin.derivedFromFloors': 'derived from floors',
+  'surface.buildings.origin.unspecified': 'not specified',
+  'surface.buildings.origin.absent': 'absent: flat slab',
+  // Unites en toutes lettres : les pages statiques par corps les emploient depuis le lot 20,
+  // ou elles etaient ecrites en dur en anglais.
+  'unit.hours': 'hours',
+  'unit.days': 'days',
+
   'search.group.dataset': 'Data layers',
   'search.group.place': 'Places',
   'search.group.mission': 'Missions',

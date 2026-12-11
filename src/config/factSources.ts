@@ -25,7 +25,7 @@
  *     qu'aucune source ne porte se déclare `unknown` avec `NOT_YET_SOURCED`.
  */
 import type { FactProvenance, UnknownReason } from '@/types';
-import type { MessageKey } from '@/i18n/dict-en';
+import type { CardMessageKey } from '@/i18n/dict-card-en';
 import { KM_PER_AU } from '@/core/ScaleService';
 import { FACT_SOURCE_PROVIDERS } from '@/registry/providers';
 
@@ -119,9 +119,10 @@ export const derived = (
  * dans les QUATRE langues, au milieu de la clôture statique du démarrage : 6 676 octets de
  * source, 2 828 gzippés, payés par un visiteur qui n'en lit qu'un quart. C'est exactement ce que
  * le contrat du lot 20 interdit (« un visiteur charge le dictionnaire de SA langue et d'aucune
- * autre »), et rien ne le gardait. Le texte vit maintenant dans les dictionnaires, dont seul
- * l'anglais est statique parce qu'il est le repli de `t()` ; une clé absente de `dict-en` est
- * une erreur de COMPILATION. Garde : `src/i18n/localizedProse.test.ts`.
+ * autre »), et rien ne le gardait. Le texte vit maintenant dans les dictionnaires des fiches
+ * (`i18n/dict-card-*`, chargés avec la provenance par `config/cardFacts.ts` depuis
+ * GAL-PRODUCT-MATURITY-002 : rien ne l'affiche avant) ; une clé absente de `dict-card-en` est une
+ * erreur de COMPILATION. Garde : `src/i18n/localizedProse.test.ts`.
  */
 export const DETAIL = {
   equatorialRadius1Bar: { message: 'detail.equatorialRadius1Bar' },
@@ -161,7 +162,7 @@ export const DETAIL = {
   perihelionFromElements: { message: 'detail.perihelionFromElements' },
   afterDartImpact: { message: 'detail.afterDartImpact' },
   separationAfterDartImpact: { message: 'detail.separationAfterDartImpact' },
-} as const satisfies Record<string, { message: MessageKey }>;
+} as const satisfies Record<string, { message: CardMessageKey }>;
 
 /**
  * Raison affichée pour une valeur que la simulation porte mais qu'aucune source primaire ne

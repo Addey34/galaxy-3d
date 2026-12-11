@@ -3,6 +3,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
 import { setLocale } from '@/i18n';
+import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { bodyFacts as pageFacts } from '@/seo/bodyLandingPage';
 import { bodySources, bodyStats, formatPositionProvenance } from './bodyInfo';
 
@@ -28,6 +29,8 @@ describe('fiche d’information — libellés', () => {
     vi.stubGlobal('document', { documentElement: {} });
     await setLocale('en');
     await setLocale('fr');
+    // Les libellés des faits arrivent avec la provenance (GAL-PRODUCT-MATURITY-002).
+    await loadDeferredMessages('fr');
   });
 
   it('mesure la distance d’un satellite depuis son parent réel', () => {

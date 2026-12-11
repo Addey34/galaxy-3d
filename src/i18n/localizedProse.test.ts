@@ -122,9 +122,13 @@ describe('une langue inactive ne part pas avec le démarrage', () => {
           /'(detail\.[A-Za-z0-9]+)':/g
         ),
       ].map((m) => m[1]);
-    const reference = keys('dict-en.ts');
+    const reference = keys('dict-card-en.ts');
     expect(reference.length).toBeGreaterThanOrEqual(28);
-    for (const file of ['dict-fr.ts', 'dict-es.ts', 'dict-pt-BR.ts'])
+    for (const file of [
+      'dict-card-fr.ts',
+      'dict-card-es.ts',
+      'dict-card-pt-BR.ts',
+    ])
       expect(keys(file), file).toEqual(reference);
   });
 });
