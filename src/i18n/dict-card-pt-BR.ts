@@ -1799,6 +1799,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.obsType.heightfield': 'Relevo: {body}',
   'journal.obsType.texture': 'Mapa de superfície: {body}',
   'journal.obsType.profile': 'Atmosfera: {body}',
+  'surface.relief.acquiredCandidates':
+    'alturas obtidas de imagens: imagens candidatas dos índices do PDS, de {from} a {to} (não são as datas exatas das imagens usadas)',
   'journal.period.mission':
     'limites da fase da missão, de {from} a {to} (não são as datas das imagens deste produto)',
   'journal.periodShort.candidate-envelope': 'Imagens candidatas, {from} a {to}',

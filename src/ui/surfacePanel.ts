@@ -22,7 +22,7 @@ import { STORAGE_KEYS } from '@/config/storageKeys';
 import { BOOT_QUALITY_PROFILE } from '@/config/engine';
 import { classifyTemporal, temporalCategoryLabelKey } from '@/core/temporal';
 import { formatIsoDay } from '@/core/dateText';
-import { acquiredPhrase } from '@/core/imageryProvenance';
+import { acquiredPhrase, periodKey } from '@/core/imageryProvenance';
 import { convertHeightKm, onUnitSystemChange } from '@/core/units';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
@@ -331,6 +331,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       // derrière annonçait un relief là où plus aucun carreau n'est posé (vu en mesurant, à
       // 10 000 km d'altitude, où le bandeau était pourtant caché).
       badge.removeAttribute('data-relief');
+      badge.removeAttribute('data-relief-basis');
       badge.removeAttribute('data-relief-m');
       badge.removeAttribute('data-ground');
       return;
@@ -351,18 +352,17 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       acquiredBasis: state.acquiredBasis,
       sameMonth: from === to,
     });
+    // Une enveloppe d'images candidates ou une phase de mission ne sont jamais des dates d'images
+    // (`core/imageryProvenance`).
     const parts = [
-      phrase === 'day'
-        ? t('surface.imagery.day', {
-            day: formatIsoDay(state.day!, getLocale(), intlLocale()),
-          })
-        : phrase === 'candidates'
-          ? // Enveloppe des images CANDIDATES des index d'archive : jamais présentée comme les dates
-            // des images de la mosaïque (GAL-SURFACE-COVERAGE-002).
-            t('surface.imagery.acquiredCandidates', { from, to })
-          : phrase === 'oneMonth'
-            ? t('surface.imagery.acquiredOneMonth', { month: from })
-            : t('surface.imagery.acquired', { from, to }),
+      t(periodKey('imagery', phrase), {
+        from,
+        to,
+        month: from,
+        day: state.day
+          ? formatIsoDay(state.day, getLocale(), intlLocale())
+          : '',
+      }),
       t(temporalCategoryLabelKey(stamp.category)),
     ];
     if (state.oversampling > 1) {
@@ -403,11 +403,22 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
         reliefParts.push(
           t('surface.relief.area', { name: reliefState.areaName })
         );
+      const reliefFrom = formatMonth(reliefState.acquired.from);
+      const reliefTo = formatMonth(reliefState.acquired.to);
+      // La même question que pour l'imagerie : des bornes de mission ou d'images candidates ne sont pas
+      // des « hauteurs mesurées entre » deux dates.
       reliefParts.push(
-        t('surface.relief.acquired', {
-          from: formatMonth(reliefState.acquired.from),
-          to: formatMonth(reliefState.acquired.to),
-        })
+        t(
+          periodKey(
+            'relief',
+            acquiredPhrase({
+              day: null,
+              acquiredBasis: reliefState.acquiredBasis,
+              sameMonth: reliefFrom === reliefTo,
+            })
+          ),
+          { from: reliefFrom, to: reliefTo }
+        )
       );
       // Les trous de la source, comblés et DITS (GAL-PLANETARY-RELIEF-001) : jamais une mesure.
       if (reliefState.filledFraction !== null)
@@ -435,6 +446,9 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       if (partial) badge.dataset['coverage'] = partial.here;
       else delete badge.dataset['coverage'];
       badge.dataset['relief'] = String(reliefState.level);
+      if (reliefState.acquiredBasis)
+        badge.dataset['reliefBasis'] = reliefState.acquiredBasis;
+      else delete badge.dataset['reliefBasis'];
       badge.dataset['reliefM'] = reliefState.groundResolutionM.toFixed(1);
       // Lu par `?debug-surface` : l'altitude du sol, qui n'est pas celle du rayon de référence.
       if (reliefState.groundElevationM !== null)
@@ -443,6 +457,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     } else {
       delete badge.dataset['coverage'];
       delete badge.dataset['relief'];
+      delete badge.dataset['reliefBasis'];
       delete badge.dataset['reliefM'];
       delete badge.dataset['ground'];
     }

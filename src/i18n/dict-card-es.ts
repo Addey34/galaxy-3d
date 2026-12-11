@@ -1810,6 +1810,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.obsType.heightfield': 'Relieve: {body}',
   'journal.obsType.texture': 'Mapa de superficie: {body}',
   'journal.obsType.profile': 'Atmósfera: {body}',
+  'surface.relief.acquiredCandidates':
+    'alturas obtenidas de imágenes: imágenes candidatas de los índices del PDS, de {from} a {to} (no son las fechas exactas de las imágenes usadas)',
   'journal.period.mission':
     'límites de la fase de la misión, de {from} a {to} (no son las fechas de las imágenes de este producto)',
   'journal.periodShort.candidate-envelope':

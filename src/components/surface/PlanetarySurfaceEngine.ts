@@ -266,8 +266,9 @@ export interface SurfaceReliefState {
     transitionKm: number;
     here: CoverageState;
   } | null;
-  /** Intervalle d'acquisition du modèle d'élévation. */
+  /** Intervalle d'acquisition du modèle d'élévation, et sa nature quand la fiche la déclare. */
   acquired: { from: number; to: number };
+  acquiredBasis: AcquiredBasis | null;
   /**
    * Altitude MESURÉE du sol sous la caméra, en mètres au-dessus du rayon de référence, ou
    * `null` si la tuile qui la porte n'est pas encore là.
@@ -1469,6 +1470,7 @@ export class PlanetarySurfaceEngine {
           }
         : null,
       acquired: heights.set.acquired,
+      acquiredBasis: heights.set.acquiredBasis ?? null,
     };
   }
 

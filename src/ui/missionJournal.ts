@@ -32,7 +32,7 @@ import {
 } from '@/config/instrumentObservations';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { formatDateText, formatIsoDay, LONG_DAY } from '@/core/dateText';
-import { acquiredPhrase } from '@/core/imageryProvenance';
+import { acquiredPhrase, periodKey } from '@/core/imageryProvenance';
 import type { ObservationRecord } from '@/core/observationRecords';
 import { EphemerisService } from '@/core/EphemerisService';
 import { groupByHost, type SpacecraftArchive } from '@/core/instruments';
@@ -371,9 +371,11 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
       acquiredBasis: record.basis ?? null,
       sameMonth: from === to,
     });
-    if (phrase === 'candidates')
-      return t('surface.imagery.acquiredCandidates', { from, to });
-    if (phrase === 'mission') return t('journal.period.mission', { from, to });
+    if (phrase === 'candidates' || phrase === 'mission')
+      return t(
+        periodKey(record.type === 'heightfield' ? 'relief' : 'imagery', phrase),
+        { from, to }
+      );
     return from === to ? from : t('journal.range', { from, to });
   };
 

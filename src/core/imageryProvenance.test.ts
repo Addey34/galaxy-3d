@@ -2,8 +2,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { acquiredPhrase } from './imageryProvenance';
+import { acquiredPhrase, periodKey } from './imageryProvenance';
+import { SURFACE_HEIGHT_SETS } from '@/config/surfaceHeights';
 import { SURFACE_TILESETS } from '@/config/surfaceTilesets';
+import { cardEn } from '@/i18n/dict-card-en';
+import { cardEs } from '@/i18n/dict-card-es';
+import { cardFr } from '@/i18n/dict-card-fr';
+import { cardPtBR } from '@/i18n/dict-card-pt-BR';
 import { en } from '@/i18n/dict-en';
 import { es } from '@/i18n/dict-es';
 import { fr } from '@/i18n/dict-fr';
@@ -141,6 +146,88 @@ describe('ce que les fiches déclarent', () => {
     // raccords du mosaïque) : l'intervalle est DÉMONTRÉ, la nature « candidate » serait fausse.
     for (const fiche of fiches.filter((f) => f.regional))
       expect(fiche.acquired.basis, fiche.id).toBeUndefined();
+  });
+});
+
+/**
+ * UNE SEULE LECTURE DE `acquired.basis` (GAL-PRODUCT-MATURITY-002) : le bandeau (imagerie et relief) et le
+ * journal passent par `periodKey`. Témoins positifs (Encelade, Pluton, Charon) et négatifs (la Lune, Mars,
+ * Cérès, dont la période d'acquisition est établie).
+ */
+describe('la phrase d’un produit, mosaïque ou relief', () => {
+  const phraseOf = (
+    basis: 'candidate-envelope' | 'mission-phase' | undefined
+  ) =>
+    acquiredPhrase({
+      day: null,
+      acquiredBasis: basis ?? null,
+      sameMonth: false,
+    });
+  const relief = (body: string) =>
+    periodKey(
+      'relief',
+      phraseOf(SURFACE_HEIGHT_SETS.get(body)![0]!.acquiredBasis)
+    );
+  const imagery = (body: string) =>
+    periodKey('imagery', phraseOf(SURFACE_TILESETS.get(body)!.acquiredBasis));
+
+  it('Encelade : des bornes de phase de mission, mosaïque comme relief', () => {
+    expect(imagery('enceladus')).toBe('journal.period.mission');
+    expect(relief('enceladus')).toBe('journal.period.mission');
+  });
+
+  it('Pluton et Charon : des images candidates, jamais des hauteurs « mesurées entre » deux dates', () => {
+    for (const body of ['pluto', 'charon']) {
+      expect(relief(body), body).toBe('surface.relief.acquiredCandidates');
+      expect(imagery(body), body).toBe('surface.imagery.acquiredCandidates');
+    }
+  });
+
+  it('une période établie garde sa phrase', () => {
+    for (const body of ['moon', 'mars', 'ceres', 'mercury', 'venus'])
+      expect(relief(body), body).toBe('surface.relief.acquired');
+    for (const body of ['moon', 'mars', 'mercury', 'europa', 'titan'])
+      expect(imagery(body), body).toBe('surface.imagery.acquired');
+  });
+
+  it('chaque jeu de hauteurs reprend la nature que sa fiche déclare, ni plus ni moins', () => {
+    const folder = join(ROOT, 'src/registry/products/heightfields');
+    for (const file of readdirSync(folder).filter((f) => f.endsWith('.json'))) {
+      const fiche = JSON.parse(readFileSync(join(folder, file), 'utf8')) as {
+        id: string;
+        body: string;
+        acquired: { basis?: string };
+      };
+      const set = SURFACE_HEIGHT_SETS.get(fiche.body)!.find(
+        (s) => s.id === fiche.id
+      )!;
+      expect(set.acquiredBasis, fiche.id).toBe(fiche.acquired.basis);
+    }
+  });
+
+  it('le jour et le mois seul restent à l’imagerie', () => {
+    expect(periodKey('imagery', 'day')).toBe('surface.imagery.day');
+    expect(periodKey('imagery', 'oneMonth')).toBe(
+      'surface.imagery.acquiredOneMonth'
+    );
+    expect(periodKey('relief', 'oneMonth')).toBe('surface.relief.acquired');
+  });
+
+  it('les deux phrases du relief disent ce que les bornes sont, dans les quatre langues', () => {
+    const notExact: [Record<string, string>, RegExp, RegExp][] = [
+      [cardEn, /not the exact dates/, /bounds of the mission phase/],
+      [cardFr, /pas les dates exactes/, /bornes de la phase de mission/],
+      [cardEs, /no son las fechas exactas/, /límites de la fase/],
+      [cardPtBR, /não são as datas exatas/, /limites da fase/],
+    ] as never;
+    for (const [dict, candidates, mission] of notExact) {
+      const text = dict['surface.relief.acquiredCandidates']!;
+      expect(text).toMatch(candidates);
+      expect(text).toContain('{from}');
+      expect(text).toContain('{to}');
+      expect(text).not.toMatch(/[—–]/);
+      expect(dict['journal.period.mission']).toMatch(mission);
+    }
   });
 });
 

@@ -1816,6 +1816,8 @@ export const cardEn = {
   'journal.obsType.heightfield': 'Relief: {body}',
   'journal.obsType.texture': 'Surface map: {body}',
   'journal.obsType.profile': 'Atmosphere: {body}',
+  'surface.relief.acquiredCandidates':
+    'heights from candidate images in the PDS indexes, {from} to {to} (not the exact dates of the images used)',
   'journal.period.mission':
     'bounds of the mission phase, {from} to {to} (not the dates of the images behind this product)',
   'journal.periodShort.candidate-envelope': 'Candidate images, {from} to {to}',
