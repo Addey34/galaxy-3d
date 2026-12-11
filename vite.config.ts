@@ -7,7 +7,10 @@ import {
   LANDING_PAGE_GLOB_IGNORES,
   NAVIGATE_FALLBACK_DENYLIST,
 } from './src/seo/pwaRouting';
-import { stripGlslComments as stripGlslSource } from './src/build/glslComments';
+import {
+  stripGlslComments as stripGlslSource,
+  stripThreeShaderIndent,
+} from './src/build/glslComments';
 import { buildTourCatalogue } from './src/registry/tours/catalogue';
 import { buildSurfaceEditions } from './src/core/surfaceEditions';
 import {
@@ -99,6 +102,26 @@ function stripGlslComments() {
       if (!/[\\/]src[\\/].+\.ts$/.test(id) || /\.test\.ts$/.test(id))
         return null;
       const out = stripGlslSource(code, id);
+      return out === null ? null : { code: out, map: null };
+    },
+  };
+}
+
+/** L'indentation des chunks GLSL de three, au build seulement (`src/build/glslComments.ts`). */
+function stripThreeIndent() {
+  return {
+    name: 'strip-three-shader-indent',
+    apply: 'build' as const,
+    enforce: 'pre' as const,
+    transform(code: string, id: string): { code: string; map: null } | null {
+      if (
+        !/[\\/]node_modules[\\/].*three[\\/]build[\\/]three\.(module|core)\.js$/.test(
+          id
+        )
+      )
+        return null;
+      const out = stripThreeShaderIndent(code);
+      // Les lignes ne bougent pas : la carte source reste valable.
       return out === null ? null : { code: out, map: null };
     },
   };
@@ -1711,6 +1734,7 @@ export default defineConfig({
   server: { watch: { ignored: ['**/.cache/**', '**/reports/**'] } },
   plugins: [
     stripGlslComments(),
+    stripThreeIndent(),
     stripRegistryNotes(),
     clientFactSnapshot(),
     deriveRegistryText(),
