@@ -17,12 +17,6 @@ export const fr: Record<MessageKey, string> = {
   'title.eclipse.lunar.partial': 'Éclipse partielle de Lune du {date} en 3D',
   'title.eclipse.lunar.penumbral':
     'Éclipse de Lune par la pénombre du {date} en 3D',
-  'eclipse.name.solar.total': 'Éclipse totale de Soleil',
-  'eclipse.name.solar.annular': 'Éclipse annulaire de Soleil',
-  'eclipse.name.solar.partial': 'Éclipse partielle de Soleil',
-  'eclipse.name.lunar.total': 'Éclipse totale de Lune',
-  'eclipse.name.lunar.partial': 'Éclipse partielle de Lune',
-  'eclipse.name.lunar.penumbral': 'Éclipse de Lune par la pénombre',
   'title.overview': 'Galaxy : système solaire 3D interactif en temps réel',
   'loader.init': 'Initialisation…',
   'loader.core': 'Chargement des composants…',
@@ -443,13 +437,6 @@ export const fr: Record<MessageKey, string> = {
     'aucune mesure sous la visée : le sol dessiné est la sphère de référence, pas une surface mesurée',
   'surface.relief.here.edge':
     'bord de la zone mesurée : relief interpolé vers la sphère de référence',
-  'surface.buildings.headline':
-    "Bâtiments 3D : {count}. La couleur de la hauteur dit d'où elle vient. Les toits sont dessinés plats.",
-  'surface.buildings.origin.measured': 'mesurée',
-  'surface.buildings.origin.interpolated': 'interpolée',
-  'surface.buildings.origin.derivedFromFloors': 'déduite des étages',
-  'surface.buildings.origin.unspecified': 'non précisée',
-  'surface.buildings.origin.absent': 'absente : dalle plate',
   'settings.surfaceCompare': 'Comparer avec l’année',
   'settings.surfaceCompare.none': 'Aucune comparaison',
   'settings.weatherLink': 'Couches météo de la Terre…',
@@ -611,58 +598,8 @@ export const fr: Record<MessageKey, string> = {
   // Cf. dict-en pour la raison du mot « investigations ».
   'bi.instruments.label': 'Instruments',
   'bi.places.label': 'Formations observées',
-  'stat.radius': 'Rayon',
-  'stat.meanDistanceSun': 'Distance moyenne (Soleil)',
-  'stat.meanDistanceFrom': 'Distance moyenne ({parent})',
-  'stat.mass': 'Masse',
-  'stat.gravity': 'Gravité',
-  'stat.meanTemperature': 'Température moyenne',
-  'stat.siderealRotation': 'Rotation sidérale',
-  'stat.meanTemperature1Bar': 'Température moyenne à 1 bar',
-  'stat.effectiveTemperature': 'Température effective',
-  'stat.surfaceTemperature': 'Température de surface',
-  'stat.siderealRotationAt16': 'Rotation sidérale (latitude 16°)',
-  'stat.synodicRotation': 'Rotation synodique',
-  'stat.rotationPeriod': 'Période de rotation',
-  'stat.year': 'Année',
-  'stat.orbit': 'Orbite',
-  'stat.knownMoons': 'Lunes connues',
-  'stat.axialTilt': 'Inclinaison axiale',
-  'stat.radius1Bar': 'Rayon équatorial à 1 bar',
-  'stat.gravity1Bar': 'Gravité à 1 bar',
-  'stat.temperature1Bar': 'Température à 1 bar',
-  'stat.temperature01Bar': 'Température à 0,1 bar',
-  'stat.density1Bar': 'Masse volumique à 1 bar',
-  'stat.surfacePressure': 'Pression à la surface',
-  'stat.surfaceDensity': 'Masse volumique à la surface',
-  'stat.scaleHeight': 'Hauteur d’échelle',
-  'stat.meanMolecularWeight': 'Masse molaire moyenne',
-  'stat.winds': 'Vents',
-  'stat.windBands': 'jusqu’à {below} sous {lat}° de latitude, {above} au-delà',
-  'stat.range': '{min} à {max}',
-  'stat.temperature1BarGap':
-    'la table principale du même catalogue donne {value}, à {gap} K d’écart',
-  'stat.launchDate': 'Date de lancement',
-  'stat.launchVehicle': 'Lanceur',
-  'stat.launchSite': 'Site de lancement',
-  'stat.absoluteMagnitude': 'Magnitude absolue',
-  'stat.eccentricity': 'Excentricité',
-  'stat.perihelion': 'Distance de périhélie',
-  'stat.firstObservation': 'Première observation',
-  'stat.unknown': 'Donnée non publiée',
-  'stat.unsourced': 'Pas encore sourcée',
-  'stat.unknown.value': 'n.d.',
   'bi.sources': 'Sources',
   'bi.source': 'source',
-  'fact.method.measured': 'valeur mesurée',
-  'fact.method.derived': 'valeur dérivée',
-  'fact.method.illustrative': 'valeur illustrative',
-  'fact.asOf': 'en {date}',
-  'fact.methods.measured': 'Valeurs mesurées',
-  'fact.methods.derived': 'Valeurs dérivées',
-  'fact.methods.illustrative': 'Valeurs illustratives',
-  'fact.accessed': 'consultée le {date}',
-  'fact.kind.preprint': 'prépublication',
   'subtitle.star': 'Étoile du Système solaire',
   'subtitle.moon': 'Satellite naturel',
   'subtitle.dwarf': 'Planète naine',
@@ -679,77 +616,10 @@ export const fr: Record<MessageKey, string> = {
   'unit.hour.short': 'h',
   'unit.minute.short': 'min',
   'unit.second.short': 's',
-  'unit.hours': 'heures',
-  'unit.days': 'jours',
   'unit.year.short': 'ans',
   'unit.au': 'UA',
   'unit.million': 'M',
   'unit.billion': 'Md',
-
-  // ── Précisions de provenance (lot 35) ──
-  // Ce que la source mesure exactement quand le libellé de la fiche est plus large, et la
-  // raison d'une valeur non sourcée. Ces textes vivaient inlinés en QUATRE langues dans
-  // `config/factSources.ts`, donc dans la clôture statique : 6 676 octets de source, 2 828
-  // octets gzippés, payés par un visiteur qui n'en lit qu'un quart. Ici, chaque langue ne
-  // voyage qu'avec son propre dictionnaire.
-  'detail.equatorialRadius1Bar':
-    'rayon équatorial au niveau de pression de 1 bar',
-  'detail.meanGravity1Bar': 'gravité moyenne au niveau de pression de 1 bar',
-  'detail.equatorialGravity': 'gravité à l’équateur',
-  'detail.hemisphereAverage':
-    'moyenne entre l’hémisphère éclairé et l’hémisphère obscur, qui ne représente aucune région de la surface',
-  'detail.temperature1Bar':
-    'température moyenne au niveau de pression de 1 bar',
-  'detail.effectiveTemperature':
-    'température effective, 5772 K, convertie en °C',
-  'detail.solarRotationAt16Degrees':
-    'période adoptée à 16° de latitude : le Soleil tourne plus vite à l’équateur qu’aux pôles',
-  'detail.obliquityToEcliptic': 'obliquité par rapport à l’écliptique',
-  'detail.synchronousRotation':
-    'rotation synchrone : égale à la période orbitale',
-  'detail.surfaceTemperature':
-    'température de surface telle que la source l’écrit, pas une moyenne',
-  'detail.massFromGM': 'masse = GM / G, avec G de CODATA 2018',
-  'detail.gravityFromGM': 'g = GM / R², pour une sphère sans rotation',
-  'detail.radiusFromDiameter': 'moitié du diamètre publié',
-  'detail.radiusFromVolumeDiameter':
-    'moitié du diamètre équivalent en volume publié (valeur d’avant l’impact, donnée comme inchangée par l’impact)',
-  'detail.equatorialRadiusFromDiameter': 'moitié du diamètre équatorial publié',
-  'detail.volumetricRadiusFromDiameter':
-    'moitié du diamètre équivalent en volume publié',
-  'detail.itokawaPublishedMass':
-    'masse publiée citée dans les notes de la base ; le GM de 2,1e-9 km³/s² de la base ne lui correspond pas',
-  'detail.gravityFromSystemMass':
-    'g = G·M / R² avec la masse du système, pour une sphère sans rotation',
-  'detail.massFromDensity': 'masse = densité publiée × volume du rayon publié',
-  'detail.gravityFromMass': 'g = G·M / R², pour une sphère sans rotation',
-  'detail.systemMass': 'masse du système entier, satellite compris',
-  'detail.obliquityFromPole':
-    'angle entre le pôle de rotation publié et la normale à l’orbite',
-  'detail.osculatingSemiMajorAxis':
-    'demi-grand axe osculateur à l’époque des éléments',
-  'detail.keplerPeriod':
-    'troisième loi de Kepler appliquée au demi-grand axe osculateur',
-  'detail.partialLightcurve':
-    'période de courbe de lumière que la source signale comme fondée sur une couverture incomplète',
-  'detail.confirmedSatellites':
-    'nombre de satellites confirmés listés par la base',
-  'detail.nssdcaFactsInBrief':
-    'masse telle que listée dans les « Facts in Brief » du catalogue pour cette sonde',
-  'detail.firstObservationUsed':
-    'première observation retenue par la solution d’orbite publiée',
-  'detail.osculatingEccentricity':
-    'excentricité osculatrice de la solution d’orbite publiée ; au-dessus de 1 l’orbite est ouverte et l’objet quitte le Système solaire',
-  'detail.absoluteMagnitudeH':
-    'magnitude absolue H : l’éclat qu’aurait l’objet à 1 UA du Soleil et de l’observateur, sous un angle de phase nul',
-  'detail.perihelionFromElements':
-    'q = a (1 − e), d’après les éléments osculateurs publiés',
-  'detail.afterDartImpact':
-    'la période après l’impact de DART du 26 septembre 2022 (11 h 55 min avant)',
-  'detail.separationAfterDartImpact':
-    'la distance moyenne des deux centres juste après l’impact de DART (1,189 km avant)',
-  'fact.notYetSourced':
-    'Galaxy n’a pas encore rattaché cette valeur à une source primaire (agence spatiale, UAI, article publié) : elle n’est donc pas affichée.',
   'help.shortcut.space.key': 'Espace',
   'help.shortcut.space.text': 'lecture / pause du temps',
   'help.shortcut.search.key': '/',

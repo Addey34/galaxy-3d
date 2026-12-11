@@ -356,7 +356,8 @@
   outline-offset: 2px;
 }
 
-/* ── la puce de retour : hors du panneau, au-dessus du dock, retirée pendant une visite ── */
+/* ── la puce de retour : hors du panneau, au-dessus du dock, retirée pendant une visite ; sous l'en-tête
+   d'une carte de visée quand l'une occupe son coin (`.is-docked`) ── */
 .journal-return {
   position: fixed;
   z-index: var(--z-surface);
@@ -372,6 +373,13 @@
 .journal-return[hidden],
 :root[data-tour='on'] .journal-return {
   display: none;
+}
+.journal-return.is-docked {
+  position: static;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: 0 var(--sp-3) var(--sp-2);
+  box-shadow: none;
 }
 .journal-return button {
   min-height: var(--control-h);

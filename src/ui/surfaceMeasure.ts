@@ -67,6 +67,8 @@ const CHART_FRAME = {
   pad: { left: 44, right: 8, top: 8, bottom: 16 },
 } as const;
 const POLL_MS = 400;
+/** Où « Se rapprocher » pose la caméra, en rayons du corps : sous le seuil d'imagerie, assez près pour des tuiles. */
+const APPROACH_RADII = 2.2;
 /** Lignes du tableau de valeurs : réparties sur le profil, extrémités comprises. */
 const TABLE_ROWS = 12;
 
@@ -1012,6 +1014,8 @@ export async function setupSurfaceMeasure(
 
   function open(name: string): void {
     if (disposed) return;
+    // Demandée depuis le journal, arrivée après le retour au journal : la carte ne passe pas par-dessus.
+    if (document.querySelector('#mission-journal:not([hidden])')) return;
     if (isOpen && body !== name) {
       // Un autre corps : on repart de zéro.
       invalidate();
@@ -1038,7 +1042,11 @@ export async function setupSurfaceMeasure(
   undoButton.addEventListener('click', undo);
   clearButton.addEventListener('click', () => clear());
   approachButton.addEventListener('click', () => {
-    if (body) deps.approach(body);
+    if (!body) return;
+    // Re-sélectionner le corps déjà choisi ne rapproche pas la caméra : le bouton restait sans effet.
+    if (deps.getSelectedBody() === body)
+      api.cameraSystem.viewAtRadii(body, APPROACH_RADII);
+    else deps.approach(body);
   });
   centerButton.addEventListener('click', () => {
     const hit = pickAt(0, 0);

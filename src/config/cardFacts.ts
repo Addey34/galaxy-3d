@@ -6,6 +6,11 @@
  * reçoit plus que les valeurs, et ce module repose le reste depuis
  * `virtual:registry-text/card-facts` (règle dans `core/registryText.ts::deferFactProvenance`).
  *
+ * Les LIBELLÉS de ces faits et de leur provenance (`stat.*`, `fact.*`, `detail.*`) suivent la même
+ * règle (GAL-PRODUCT-MATURITY-002) : ils vivent dans `i18n/dict-card-*`, que la fiche chargeait déjà
+ * avec ses blocs, et la provenance n'est dite arrivée qu'une fois les deux là. Sans cela, la liste
+ * pourrait afficher des clés brutes.
+ *
  * Tant qu'elle n'est pas là, la fiche n'affiche AUCUN fait, et c'est voulu : `bodyFact` rendrait
  * chaque valeur « pas encore sourcée », une affirmation fausse à l'écran. `ui/bodyInfo.ts` lit
  * donc `factProvenancePending()` et marque sa liste occupée.
@@ -19,6 +24,7 @@ import { SPACECRAFT_RECORDS } from '@/registry/spacecraft';
 import { INTERSTELLAR_RECORDS } from '@/registry/interstellar';
 import { hydrateFactProvenance } from '@/registry/load';
 import { FACTS_DEFERRED_FLAG } from '@/core/registryText';
+import { loadDeferredMessages } from '@/i18n/deferredMessages';
 
 const deferred = [
   ...ENTITY_RECORDS,
@@ -41,7 +47,10 @@ export function factProvenancePending(): boolean {
 export function loadCardFacts(): Promise<number> {
   if (!factProvenancePending()) return Promise.resolve(0);
   if (pending) return pending;
-  const run = import('virtual:registry-text/card-facts').then((module) => {
+  const run = Promise.all([
+    import('virtual:registry-text/card-facts'),
+    loadDeferredMessages(),
+  ]).then(([module]) => {
     const count = hydrateFactProvenance(
       NAVIGABLE_BODIES as ReadonlyMap<
         string,

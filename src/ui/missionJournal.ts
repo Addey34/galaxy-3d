@@ -12,6 +12,9 @@
  *     sur la même entrée ;
  *   - UNE RÉPONSE TARDIVE NE RÉACTIVE RIEN : un saut de date qui attend ses octets est abandonné si l'on
  *     choisit autre chose, rouvre le journal ou revient ;
+ *   - LA PUCE NE PASSE SOUS AUCUNE CARTE : la mesure du relief et l'inspecteur météo, ancrés au même coin,
+ *     la logent sous leur en-tête (`placeChip`) ;
+ *   - UNE VISITE LANCÉE ICI CHANGE LA DATE : le retour la restitue (GAL-PRODUCT-MATURITY-002) ;
  *   - ce qui manque se dit : pas de trajectoire, pas de date, mesure exclue, archive absente.
  */
 import './missionJournal.css';
@@ -32,7 +35,7 @@ import {
 } from '@/config/instrumentObservations';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { formatDateText, formatIsoDay, LONG_DAY } from '@/core/dateText';
-import { acquiredPhrase } from '@/core/imageryProvenance';
+import { acquiredPhrase, periodKey } from '@/core/imageryProvenance';
 import type { ObservationRecord } from '@/core/observationRecords';
 import { EphemerisService } from '@/core/EphemerisService';
 import { groupByHost, type SpacecraftArchive } from '@/core/instruments';
@@ -101,7 +104,7 @@ interface Return {
   atMs: number;
   mode: 'educ' | 'explo';
   playing: boolean;
-  /** La date a été changée par le journal : seul ce qu'il a changé est restitué. */
+  /** La date a été changée par le journal ou sa visite : seul ce qu'il a changé est restitué. */
   moved: boolean;
 }
 
@@ -292,6 +295,26 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
   chip.append(chipBack, chipDismiss);
   document.body.append(chip);
 
+  /**
+   * La puce est ancrée en bas à gauche, le coin des cartes de visée (`.surface--inspector`) qui la couvraient
+   * aux trois tailles mesurées. Quand l'une est ouverte, la puce devient sa première ligne : plus aucune
+   * géométrie à deviner, et la carte garde toutes ses commandes. Les cartes s'ouvrent et se ferment en
+   * changeant une classe du `<body>` (`sm-armed`, `wi-armed`) : c'est ce fait qu'on observe.
+   */
+  const placeChip = (): void => {
+    const header = document.querySelector(
+      '.surface--inspector:not([hidden]) > .bi-header'
+    );
+    if (header) {
+      if (header.nextElementSibling !== chip) header.after(chip);
+    } else if (chip.parentElement !== document.body) document.body.append(chip);
+    chip.classList.toggle('is-docked', header !== null);
+  };
+  new MutationObserver(placeChip).observe(document.body, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+
   // ── Lectures de la scène ─────────────────────────────────────────────────────────────
   const coverage = (craft: string): { fromMs: number; toMs: number } | null =>
     api.horizonsEphemeris.trajectoryCoverage(craft);
@@ -371,9 +394,11 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
       acquiredBasis: record.basis ?? null,
       sameMonth: from === to,
     });
-    if (phrase === 'candidates')
-      return t('surface.imagery.acquiredCandidates', { from, to });
-    if (phrase === 'mission') return t('journal.period.mission', { from, to });
+    if (phrase === 'candidates' || phrase === 'mission')
+      return t(
+        periodKey(record.type === 'heightfield' ? 'relief' : 'imagery', phrase),
+        { from, to }
+      );
     return from === to ? from : t('journal.range', { from, to });
   };
 
@@ -756,6 +781,23 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
     run();
   };
 
+  /**
+   * Une visite lancée depuis le journal change la date (et la restitution de fin de visite ne la rend pas) :
+   * le retour au journal la rend, elle, une fois la visite réellement démarrée. La puce attend ce démarrage,
+   * pour qu'un retour cliqué pendant le téléchargement ne laisse pas la visite arriver par-dessus le journal.
+   */
+  const leaveToTour = (id: string): void => {
+    remember(false);
+    const mine = returnTo!;
+    close();
+    chip.hidden = true;
+    void actions.startTour(id).then((started) => {
+      if (returnTo !== mine) return;
+      mine.moved = started;
+      chip.hidden = isOpen();
+    });
+  };
+
   const actionButton = (
     into: HTMLElement,
     text: string,
@@ -833,7 +875,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
         box,
         t('journal.action.tour', { title: tour.title[getLocale()] }),
         'tour',
-        () => leaveTo(() => void actions.startTour(tour.id))
+        () => leaveToTour(tour.id)
       );
     if (box.childElementCount) into.append(box);
     if (can === 'outside-trajectory')
@@ -1175,6 +1217,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
     panel.hidden = true;
     renderToken++;
     chip.hidden = returnTo === null;
+    placeChip();
     if (inside) {
       const back =
         opener instanceof HTMLElement && opener.offsetParent !== null
@@ -1284,7 +1327,10 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
   });
   chipDismiss.addEventListener('click', () => {
     returnTo = null;
+    // Dans une carte, le bouton disparaît sous le focus : la croix de la carte le reprend.
+    const card = chip.closest('.surface--inspector');
     chip.hidden = true;
+    card?.querySelector<HTMLElement>('.bi-close')?.focus();
   });
 
   const rewrite = (): void => {

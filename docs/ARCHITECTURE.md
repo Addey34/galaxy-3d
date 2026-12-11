@@ -9749,7 +9749,7 @@ Les deux runs ont été lus avec le mécanisme existant (`scripts/e2e-durations.
 
 **Grandeurs calculées**, marquées « calculé ici » : rayons du monde, lumière du Soleil rapportée à une unité astronomique, temps de trajet de la lumière vers la Terre (`EphemerisService`), diamètre apparent à côté de celui de la Lune vue de la Terre le même jour, à la même échelle.
 
-**La nature des bornes d'un produit** n'est jamais effacée. `acquired.basis` de la fiche (la seule source) dit `candidate-envelope` (enveloppe des images candidates des index d'archive ; les MNT de Pluton et de Charon reprennent celle des mosaïques d'imagerie de même grille) ou `mission-phase` (Encelade, mosaïque et relief : la phase orbitale de Cassini, la source ne datant pas ses images) ; absente, c'est la période d'acquisition de la source. Le journal pose la même question que le bandeau de surface (`core/imageryProvenance`), réutilise sa phrase d'enveloppe, écrit les mosaïques et les reliefs au MOIS (un jour y serait inventé : Titan VIMS n'est borné qu'au mois), le dit dans la liste (« Phase de mission, 2004 à 2017 ») et dessine ces bornes en pointillés sur la frise. Aucune date n'a changé. **Écart connu, non corrigé** : le bandeau de surface écrit encore « images de juillet 2004 à septembre 2017 » pour Encelade, et ses lignes de relief « hauteurs mesurées entre » pour Encelade, Pluton et Charon.
+**La nature des bornes d'un produit** n'est jamais effacée. `acquired.basis` de la fiche (la seule source) dit `candidate-envelope` (enveloppe des images candidates des index d'archive ; les MNT de Pluton et de Charon reprennent celle des mosaïques d'imagerie de même grille) ou `mission-phase` (Encelade, mosaïque et relief : la phase orbitale de Cassini, la source ne datant pas ses images) ; absente, c'est la période d'acquisition de la source. Le journal pose la même question que le bandeau de surface (`core/imageryProvenance`), réutilise sa phrase d'enveloppe, écrit les mosaïques et les reliefs au MOIS (un jour y serait inventé : Titan VIMS n'est borné qu'au mois), le dit dans la liste (« Phase de mission, 2004 à 2017 ») et dessine ces bornes en pointillés sur la frise. Aucune date n'a changé. SUPERSEDED (GAL-PRODUCT-MATURITY-002) : le bandeau de surface suit désormais la même lecture, voir la section de ce lot.
 
 **La scène, puis le retour.** Rien ne bouge sans un geste. Une action garde corps, date, mode et lecture ; la puce « Revenir au journal » les restitue (la date seulement si le journal l'a changée, la vitesse n'est jamais touchée), lecture ou pause comprise dans les deux sens (le retour ne remettait pas la pause quand la lecture avait été relancée entre-temps : défaut reproduit puis corrigé), et rouvre la même entrée. Elle est masquée pendant une visite. « Regarder » sur une mosaïque rallume l'imagerie de ce corps (la mosaïque en fausses couleurs de Titan est éteinte par défaut) et s'approche à 2,2 rayons : à 4 rayons aucune tuile n'était demandée (mesuré). Ce réglage par corps reste allumé après le retour ; il se coupe dans les Réglages. Sous mouvement réduit, montrer un instant dans la scène ne fait ni vol de caméra ni glissement d'échelle (observé image par image, avec un témoin sans réduction qui, lui, bouge) ; la frise se touche (toucher émulé).
 
@@ -9760,3 +9760,38 @@ Les deux runs ont été lus avec le mécanisme existant (`scripts/e2e-durations.
 **Capacité de la CI.** `missionJournal.spec.ts` est inscrit à sa mesure (56 s ramenées à l'EPYC 7763, run 48723350364), les scénarios ajoutés ensuite vivent dans `missionJournalContext.spec.ts` (estimé 70 s, aides dans `missionJournalSupport.ts`), `scaleLadder` à 54 s mesurées. Pire shard nominal à 16 machines : 23,78 min pour un seuil de 24 : une dizaine de secondes, le prochain spec lourd demandera un arbitrage.
 
 **Limites.** Le journal n'existe pas en réalité virtuelle. Il ne dit pas quelle image couvre un point d'une mosaïque. Aucun champ de vue, aucune orientation, aucune mesure d'instrument simulée. Téléphones réels, lecteur d'écran réel et relecture des textes par un locuteur : non faits.
+
+## Retours, provenances et marge du démarrage (GAL-PRODUCT-MATURITY-002)
+
+### La puce de retour et les cartes de visée
+
+La carte de mesure du relief et l'inspecteur météo (`.surface--inspector`) occupent le coin de la puce « Revenir au journal », qui passait entièrement dessous. `ui/missionJournal` (`placeChip`) loge la puce sous l'en-tête de la carte ouverte (`.is-docked`, flux normal) et la rend à son coin sinon, en suivant les classes `sm-armed` et `wi-armed` du `body`. Aucun `z-index` n'est relevé. Au passage : « Se rapprocher » agit quand le corps mesuré est déjà sélectionné, la carte ne sort plus par le haut sur un écran bas et large, et une carte arrivée après le retour ne s'ouvre plus.
+
+### Journal, visite, retour
+
+Une visite rend à sa fin vitesse, mode, fond et permalien, pas la date. Ce contrat ne change pas. Le journal, lui, promet un retour au contexte : `leaveToTour` mémorise corps, date, mode et lecture, et marque la date comme déplacée si la visite a démarré. Garde des deux paragraphes : `e2e/missionJournalContext.spec.ts`.
+
+### Une seule lecture de `acquired.basis`
+
+`core/imageryProvenance.periodKey(produit, phrase)` choisit la phrase d'une mosaïque ou d'un relief, pour le bandeau de surface comme pour le journal. Encelade (phase de mission) ne dit plus « images de » ni « hauteurs mesurées entre » ; les reliefs de Pluton et de Charon se disent tirés d'images candidates. Aucune date ni donnée n'a changé.
+
+### La marge du démarrage
+
+Quatre gains sur le profil `worst-case-all`, poste Windows, build avec les origines de production :
+
+| Piste | Octets |
+|---|---|
+| Les libellés de la provenance (`stat.*`, `fact.*`, `detail.*`) passent au palier de la fiche (`dict-card-*`) | 10 662 |
+| Le retrait des commentaires GLSL reconnaît enfin les injections `#include` (`\b` devant `#` ne correspondait jamais) | 4 661 |
+| L'indentation des chunks GLSL de `three`, au build | 3 709 |
+| Les phrases des bâtiments 3D, des éclipses des pages statiques et deux unités | 1 562 |
+
+Marge : 31 781 o avant, 52 375 o après. Aucun plafond, aucune donnée ni la cible de build (Safari 14) n'ont changé. La fiche n'affiche aucun chiffre avant que ses libellés soient arrivés (`loadCardFacts` les attend). Sur une adresse de corps ces octets sont toujours téléchargés : le gain porte sur ce qui bloque le démarrage.
+
+### La CI reste saturée
+
+Pire shard nominal à 16 machines : 23,87 min pour une moyenne de 23,86 et un seuil de 24. La cible de 23 min n'est pas atteinte, et la durée de `missionJournalContext.spec.ts` est une estimation.
+
+### Non fait
+
+La présentation publique des expériences (porte d'entrée, README) n'est pas dans ce lot.

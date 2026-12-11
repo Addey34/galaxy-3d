@@ -16,6 +16,7 @@
  * peut rendre une forme d'hier.
  */
 import type { HeightfieldSetProduct } from '@/registry/schema/product';
+import type { AcquiredBasis } from '@/core/imageryProvenance';
 import type { HeightCoverageEntry } from '@/core/heightPyramid';
 import type { TimeInterval } from '@/core/temporal';
 import type { TileMatrixShape } from '@/core/tilePyramid';
@@ -43,6 +44,8 @@ export interface SurfaceHeightSet {
   manifestPath: string;
   /** Intervalle d'acquisition déclaré par l'étiquette de la source. */
   acquired: TimeInterval;
+  /** Nature de l'intervalle, si la fiche la déclare (`acquired.basis`). */
+  acquiredBasis?: AcquiredBasis;
   /** Crédit à afficher, tiré des `providers[]` STAC de la fiche. */
   credit: string;
 }
@@ -106,6 +109,7 @@ function toSet(fiche: HeightfieldSetProduct): SurfaceHeightSet {
     instrument: fiche.instrument,
     manifestPath: fiche.manifest,
     acquired: { from: Date.parse(from!), to: Date.parse(to!) },
+    ...(fiche.acquired.basis ? { acquiredBasis: fiche.acquired.basis } : {}),
     credit: fiche.providers.map((provider) => provider.name).join(' · '),
   };
 }

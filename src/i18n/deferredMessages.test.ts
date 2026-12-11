@@ -25,6 +25,9 @@ const DEFERRED_READERS: Record<string, string> = {
   // La table des satellites à modèle nomme les clés de leurs phrases ; ses lecteurs (couche et fiche des
   // satellites) attendent `loadDeferredMessages()` avant de les lire.
   'config/craftModels.ts': 'satelliteLayer',
+  // Le choix de la phrase des dates (GAL-PRODUCT-MATURITY-002) : il NOMME les clés. Ses lecteurs les ont :
+  // le journal et le moteur du bandeau de surface (`loadEngine`) attendent `loadDeferredMessages()`.
+  'core/imageryProvenance.ts': 'imageryProvenance',
   'ui/craftInspector.ts': 'craftInspector',
   'ui/craftPresence.ts': 'craftPresence',
   'ui/satelliteLayer.ts': 'satelliteLayer',
@@ -82,9 +85,32 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/surfaceMeasureBlock.ts': 'cardBlocks',
   'ui/surfaceMeasure.ts': 'surfaceMeasure',
   'core/measureDisplay.ts': 'surfaceMeasure',
+  // La couche des bâtiments 3D n'est importée par `surfacePanel` qu'une fois son moteur chargé, et
+  // `loadEngine` attend les phrases (GAL-PRODUCT-MATURITY-002).
+  'ui/buildingsOverlay.ts': 'buildingsOverlay',
   'ui/weatherInspector.ts': 'weatherInspector',
   'core/inspectDisplay.ts': 'weatherInspector',
 };
+
+/**
+ * LES LIBELLÉS DES FAITS (GAL-PRODUCT-MATURITY-002). `stat.*`, `fact.*` et `detail.*` sont dans les
+ * dictionnaires des fiches, et des modules du DÉMARRAGE les nomment : c'est permis pour ces seuls
+ * préfixes, parce que rien n'en traduit avant `config/cardFacts.ts`, qui attend leur arrivée avec la
+ * provenance (`factProvenancePending`). Un module de cette table qui lirait une autre clé des fiches
+ * rougit ; un témoin vérifie que chacun en nomme bien une.
+ */
+const GATED_BY_FACT_PROVENANCE: Record<string, string> = {
+  'config/factSources.ts':
+    'nomme les précisions et la raison « pas encore sourcée »',
+  'core/bodyFacts.ts': 'compare une clé de libellé',
+  'core/factQuantity.ts': 'choisit la clé du libellé d’une grandeur',
+  'core/labFacts.ts':
+    'choisit des précisions pour le laboratoire (hors démarrage)',
+  'ui/bodyInfo.ts':
+    'traduit les faits et leurs sources, listes vides tant que la provenance est attendue',
+};
+
+const FACT_PREFIXES = /^(stat|fact|detail)\./;
 
 const SRC = join(__dirname, '..');
 
@@ -106,14 +132,26 @@ describe('phrases des blocs hors démarrage (lot 52, piste C)', () => {
   it('aucun module du démarrage ne lit une de ces clés', () => {
     const keys = Object.keys(cardEn);
     const readers = new Set<string>();
+    const gated = new Set<string>();
     for (const rel of shippedModules()) {
       if (/^i18n\/dict-/.test(rel)) continue;
       const code = readFileSync(join(SRC, rel), 'utf8');
-      if (keys.some((k) => code.includes(`'${k}'`) || code.includes(`"${k}"`)))
-        readers.add(rel);
+      const read = keys.filter(
+        (k) => code.includes(`'${k}'`) || code.includes(`"${k}"`)
+      );
+      if (rel in GATED_BY_FACT_PROVENANCE) {
+        expect(
+          read.filter((k) => !FACT_PREFIXES.test(k)),
+          `${rel} lit une clé des fiches que la provenance ne garde pas`
+        ).toEqual([]);
+        if (read.length > 0) gated.add(rel);
+      } else if (read.length > 0) readers.add(rel);
     }
     // LE TÉMOIN : chaque lecteur autorisé lit bien au moins une clé.
     expect([...readers].sort()).toEqual(Object.keys(DEFERRED_READERS).sort());
+    expect([...gated].sort()).toEqual(
+      Object.keys(GATED_BY_FACT_PROVENANCE).sort()
+    );
   });
 
   it('aucune clé n’est dans les deux dictionnaires d’une langue', () => {

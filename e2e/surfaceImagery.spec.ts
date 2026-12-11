@@ -11,6 +11,7 @@ import {
   serveTiles,
   zoomIn,
 } from './surfaceTiles';
+import { serveHeights } from './surfaceMeasureSupport';
 import { openSettingsTab } from './settingsTab';
 
 /**
@@ -893,6 +894,7 @@ test('says a one-month candidate envelope as candidates, not as observed images'
   page,
 }) => {
   await serveTiles(page);
+  await serveHeights(page);
   await boot(
     page,
     '?debug-surface&mode=explo&body=charon&date=2015-07-14T12:00:00Z'
@@ -907,6 +909,37 @@ test('says a one-month candidate envelope as candidates, not as observed images'
   await expect(badge).toContainText('candidate images in the PDS indexes');
   await expect(badge).toContainText('July 2015');
   await expect(badge).not.toContainText('images from July 2015');
+  // Le relief de Charon porte la même nature (GAL-PRODUCT-MATURITY-002) : jamais « hauteurs mesurées ».
+  await expect(badge).toHaveAttribute(
+    'data-relief-basis',
+    'candidate-envelope',
+    { timeout: 60_000 }
+  );
+  await expect(badge.locator('.si-relief')).toContainText(
+    'heights from candidate images'
+  );
+  await expect(badge).not.toContainText('heights measured');
+});
+
+/**
+ * Encelade : la source ne date pas ses images. Les bornes sont la phase orbitale de Cassini, pour la
+ * mosaïque comme pour le relief, et le bandeau le dit au lieu d'« images de » et « hauteurs mesurées ».
+ */
+test('says the bounds of a mission phase as such, for the mosaic and the relief', async ({
+  page,
+}) => {
+  await serveTiles(page);
+  await serveHeights(page);
+  await boot(page, '?debug-surface&mode=explo&body=enceladus');
+  await zoomIn(page);
+  const badge = page.locator('#surface-imagery');
+  await expect(badge).toHaveAttribute('data-relief-basis', 'mission-phase', {
+    timeout: 60_000,
+  });
+  await expect(badge).toHaveAttribute('data-acquired-basis', 'mission-phase');
+  await expect(badge.getByText(/bounds of the mission phase/)).toHaveCount(2);
+  await expect(badge).not.toContainText('images from');
+  await expect(badge).not.toContainText('heights measured');
 });
 
 test('hides the imagery of one body only, and offers the choice only where a mosaic exists', async ({

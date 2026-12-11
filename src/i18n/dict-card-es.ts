@@ -2,6 +2,140 @@
 import type { CardMessageKey } from './dict-card-en';
 
 export const cardEs: Record<CardMessageKey, string> = {
+  // ── Reçues du dictionnaire du démarrage (GAL-PRODUCT-MATURITY-002) ──
+  // Libellés et précisions de la provenance (la fiche ne les affiche qu'avec les faits), puis les
+  // phrases des bâtiments 3D, des éclipses des pages statiques et deux unités.
+  'stat.radius': 'Radio',
+  'stat.meanDistanceSun': 'Distancia media (Sol)',
+  'stat.meanDistanceFrom': 'Distancia media ({parent})',
+  'stat.mass': 'Masa',
+  'stat.gravity': 'Gravedad',
+  'stat.meanTemperature': 'Temperatura media',
+  'stat.siderealRotation': 'Rotación sidérea',
+  'stat.meanTemperature1Bar': 'Temperatura media a 1 bar',
+  'stat.effectiveTemperature': 'Temperatura efectiva',
+  'stat.surfaceTemperature': 'Temperatura superficial',
+  'stat.siderealRotationAt16': 'Rotación sidérea (latitud 16°)',
+  'stat.synodicRotation': 'Rotación sinódica',
+  'stat.rotationPeriod': 'Periodo de rotación',
+  'stat.year': 'Año',
+  'stat.orbit': 'Órbita',
+  'stat.knownMoons': 'Lunas conocidas',
+  'stat.axialTilt': 'Inclinación axial',
+  'stat.radius1Bar': 'Radio ecuatorial a 1 bar',
+  'stat.gravity1Bar': 'Gravedad a 1 bar',
+  'stat.temperature1Bar': 'Temperatura a 1 bar',
+  'stat.temperature01Bar': 'Temperatura a 0,1 bar',
+  'stat.density1Bar': 'Densidad a 1 bar',
+  'stat.surfacePressure': 'Presión en la superficie',
+  'stat.surfaceDensity': 'Densidad en la superficie',
+  'stat.scaleHeight': 'Altura de escala',
+  'stat.meanMolecularWeight': 'Masa molecular media',
+  'stat.winds': 'Vientos',
+  'stat.windBands':
+    'hasta {below} por debajo de {lat}° de latitud, {above} más allá',
+  'stat.range': '{min} a {max}',
+  'stat.temperature1BarGap':
+    'la tabla principal del mismo catálogo da {value}, a {gap} K de diferencia',
+  'stat.launchDate': 'Fecha de lanzamiento',
+  'stat.launchVehicle': 'Lanzador',
+  'stat.launchSite': 'Base de lanzamiento',
+  'stat.absoluteMagnitude': 'Magnitud absoluta',
+  'stat.eccentricity': 'Excentricidad',
+  'stat.perihelion': 'Distancia del perihelio',
+  'stat.firstObservation': 'Primera observación',
+  'stat.unknown': 'Dato no publicado',
+  'stat.unsourced': 'Aún sin fuente',
+  'stat.unknown.value': 's. d.',
+  'fact.method.measured': 'valor medido',
+  'fact.method.derived': 'valor derivado',
+  'fact.method.illustrative': 'valor ilustrativo',
+  'fact.asOf': 'en {date}',
+  'fact.methods.measured': 'Valores medidos',
+  'fact.methods.derived': 'Valores derivados',
+  'fact.methods.illustrative': 'Valores ilustrativos',
+  'fact.accessed': 'consultada el {date}',
+  'fact.kind.preprint': 'prepublicación',
+  // ── Précisions de provenance (lot 35) ──
+  // Ce que la source mesure exactement quand le libellé de la fiche est plus large, et la
+  // raison d'une valeur non sourcée. Ces textes vivaient inlinés en QUATRE langues dans
+  // `config/factSources.ts`, donc dans la clôture statique : 6 676 octets de source, 2 828
+  // octets gzippés, payés par un visiteur qui n'en lit qu'un quart. Ici, chaque langue ne
+  // voyage qu'avec son propre dictionnaire.
+  'detail.equatorialRadius1Bar':
+    'radio ecuatorial en el nivel de presión de 1 bar',
+  'detail.meanGravity1Bar': 'gravedad media en el nivel de presión de 1 bar',
+  'detail.equatorialGravity': 'gravedad en el ecuador',
+  'detail.hemisphereAverage':
+    'promedio entre el hemisferio iluminado y el oscuro, que no representa ninguna región de la superficie',
+  'detail.temperature1Bar': 'temperatura media en el nivel de presión de 1 bar',
+  'detail.effectiveTemperature':
+    'temperatura efectiva, 5772 K, convertida a °C',
+  'detail.solarRotationAt16Degrees':
+    'periodo adoptado a 16° de latitud: el Sol gira más rápido en el ecuador que en los polos',
+  'detail.obliquityToEcliptic': 'oblicuidad respecto a la eclíptica',
+  'detail.synchronousRotation': 'rotación sincrónica: igual al periodo orbital',
+  'detail.surfaceTemperature':
+    'temperatura superficial tal como la indica la fuente, no una media',
+  'detail.massFromGM': 'masa = GM / G, con G de CODATA 2018',
+  'detail.gravityFromGM': 'g = GM / R², para una esfera sin rotación',
+  'detail.radiusFromDiameter': 'la mitad del diámetro publicado',
+  'detail.radiusFromVolumeDiameter':
+    'la mitad del diámetro equivalente en volumen publicado (el valor previo al impacto, que se da por inalterado por el impacto)',
+  'detail.equatorialRadiusFromDiameter':
+    'la mitad del diámetro ecuatorial publicado',
+  'detail.volumetricRadiusFromDiameter':
+    'la mitad del diámetro equivalente en volumen publicado',
+  'detail.itokawaPublishedMass':
+    'masa publicada citada en las notas de la base; el GM de 2,1e-9 km³/s² de la base no le corresponde',
+  'detail.gravityFromSystemMass':
+    'g = G·M / R² con la masa del sistema, para una esfera sin rotación',
+  'detail.massFromDensity':
+    'masa = densidad publicada × volumen del radio publicado',
+  'detail.gravityFromMass': 'g = G·M / R², para una esfera sin rotación',
+  'detail.systemMass': 'masa del sistema entero, satélite incluido',
+  'detail.obliquityFromPole':
+    'ángulo entre el polo de rotación publicado y la normal a la órbita',
+  'detail.osculatingSemiMajorAxis':
+    'semieje mayor osculador en la época de los elementos',
+  'detail.keplerPeriod':
+    'tercera ley de Kepler aplicada al semieje mayor osculador',
+  'detail.partialLightcurve':
+    'periodo de curva de luz que la fuente señala como basado en una cobertura incompleta',
+  'detail.confirmedSatellites':
+    'número de satélites confirmados listados por la base',
+  'detail.nssdcaFactsInBrief':
+    'masa tal como figura en los «Facts in Brief» del catálogo para esta sonda',
+  'detail.firstObservationUsed':
+    'primera observación utilizada por la solución de órbita publicada',
+  'detail.osculatingEccentricity':
+    'excentricidad osculadora de la solución de órbita publicada; por encima de 1 la órbita es abierta y el objeto abandona el Sistema Solar',
+  'detail.absoluteMagnitudeH':
+    'magnitud absoluta H: el brillo que tendría el objeto a 1 UA del Sol y del observador, con un ángulo de fase nulo',
+  'detail.perihelionFromElements':
+    'q = a (1 − e), según los elementos osculadores publicados',
+  'detail.afterDartImpact':
+    'el periodo tras el impacto de DART del 26 de septiembre de 2022 (11 h 55 min antes)',
+  'detail.separationAfterDartImpact':
+    'la distancia media entre los dos centros justo después del impacto de DART (1,189 km antes)',
+  'fact.notYetSourced':
+    'Galaxy aún no ha vinculado este valor a una fuente primaria (agencia espacial, UAI, artículo publicado): por eso no se muestra.',
+  'eclipse.name.solar.total': 'Eclipse solar total',
+  'eclipse.name.solar.annular': 'Eclipse solar anular',
+  'eclipse.name.solar.partial': 'Eclipse solar parcial',
+  'eclipse.name.lunar.total': 'Eclipse lunar total',
+  'eclipse.name.lunar.partial': 'Eclipse lunar parcial',
+  'eclipse.name.lunar.penumbral': 'Eclipse lunar penumbral',
+  'surface.buildings.headline':
+    'Edificios 3D: {count}. El color de la altura indica su origen. Los tejados se dibujan planos.',
+  'surface.buildings.origin.measured': 'medida',
+  'surface.buildings.origin.interpolated': 'interpolada',
+  'surface.buildings.origin.derivedFromFloors': 'deducida de las plantas',
+  'surface.buildings.origin.unspecified': 'no especificada',
+  'surface.buildings.origin.absent': 'ausente: losa plana',
+  'unit.hours': 'horas',
+  'unit.days': 'días',
+
   'search.group.dataset': 'Capas de datos',
   'search.group.place': 'Lugares',
   'search.group.mission': 'Misiones',
@@ -1676,6 +1810,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.obsType.heightfield': 'Relieve: {body}',
   'journal.obsType.texture': 'Mapa de superficie: {body}',
   'journal.obsType.profile': 'Atmósfera: {body}',
+  'surface.relief.acquiredCandidates':
+    'alturas obtenidas de imágenes: imágenes candidatas de los índices del PDS, de {from} a {to} (no son las fechas exactas de las imágenes usadas)',
   'journal.period.mission':
     'límites de la fase de la misión, de {from} a {to} (no son las fechas de las imágenes de este producto)',
   'journal.periodShort.candidate-envelope':

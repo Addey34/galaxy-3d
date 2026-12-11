@@ -2,6 +2,140 @@
 import type { CardMessageKey } from './dict-card-en';
 
 export const cardPtBR: Record<CardMessageKey, string> = {
+  // ── Reçues du dictionnaire du démarrage (GAL-PRODUCT-MATURITY-002) ──
+  // Libellés et précisions de la provenance (la fiche ne les affiche qu'avec les faits), puis les
+  // phrases des bâtiments 3D, des éclipses des pages statiques et deux unités.
+  'stat.radius': 'Raio',
+  'stat.meanDistanceSun': 'Distância média (Sol)',
+  'stat.meanDistanceFrom': 'Distância média ({parent})',
+  'stat.mass': 'Massa',
+  'stat.gravity': 'Gravidade',
+  'stat.meanTemperature': 'Temperatura média',
+  'stat.siderealRotation': 'Rotação sideral',
+  'stat.meanTemperature1Bar': 'Temperatura média a 1 bar',
+  'stat.effectiveTemperature': 'Temperatura efetiva',
+  'stat.surfaceTemperature': 'Temperatura da superfície',
+  'stat.siderealRotationAt16': 'Rotação sideral (latitude 16°)',
+  'stat.synodicRotation': 'Rotação sinódica',
+  'stat.rotationPeriod': 'Período de rotação',
+  'stat.year': 'Ano',
+  'stat.orbit': 'Órbita',
+  'stat.knownMoons': 'Luas conhecidas',
+  'stat.axialTilt': 'Inclinação axial',
+  'stat.radius1Bar': 'Raio equatorial a 1 bar',
+  'stat.gravity1Bar': 'Gravidade a 1 bar',
+  'stat.temperature1Bar': 'Temperatura a 1 bar',
+  'stat.temperature01Bar': 'Temperatura a 0,1 bar',
+  'stat.density1Bar': 'Densidade a 1 bar',
+  'stat.surfacePressure': 'Pressão na superfície',
+  'stat.surfaceDensity': 'Densidade na superfície',
+  'stat.scaleHeight': 'Altura de escala',
+  'stat.meanMolecularWeight': 'Massa molecular média',
+  'stat.winds': 'Ventos',
+  'stat.windBands':
+    'até {below} abaixo de {lat}° de latitude, {above} além disso',
+  'stat.range': '{min} a {max}',
+  'stat.temperature1BarGap':
+    'a tabela principal do mesmo catálogo dá {value}, a {gap} K de diferença',
+  'stat.launchDate': 'Data de lançamento',
+  'stat.launchVehicle': 'Veículo lançador',
+  'stat.launchSite': 'Base de lançamento',
+  'stat.absoluteMagnitude': 'Magnitude absoluta',
+  'stat.eccentricity': 'Excentricidade',
+  'stat.perihelion': 'Distância do periélio',
+  'stat.firstObservation': 'Primeira observação',
+  'stat.unknown': 'Dado não publicado',
+  'stat.unsourced': 'Ainda sem fonte',
+  'stat.unknown.value': 'n/d',
+  'fact.method.measured': 'valor medido',
+  'fact.method.derived': 'valor derivado',
+  'fact.method.illustrative': 'valor ilustrativo',
+  'fact.asOf': 'em {date}',
+  'fact.methods.measured': 'Valores medidos',
+  'fact.methods.derived': 'Valores derivados',
+  'fact.methods.illustrative': 'Valores ilustrativos',
+  'fact.accessed': 'consultada em {date}',
+  'fact.kind.preprint': 'pré-publicação',
+  // ── Précisions de provenance (lot 35) ──
+  // Ce que la source mesure exactement quand le libellé de la fiche est plus large, et la
+  // raison d'une valeur non sourcée. Ces textes vivaient inlinés en QUATRE langues dans
+  // `config/factSources.ts`, donc dans la clôture statique : 6 676 octets de source, 2 828
+  // octets gzippés, payés par un visiteur qui n'en lit qu'un quart. Ici, chaque langue ne
+  // voyage qu'avec son propre dictionnaire.
+  'detail.equatorialRadius1Bar': 'raio equatorial no nível de pressão de 1 bar',
+  'detail.meanGravity1Bar': 'gravidade média no nível de pressão de 1 bar',
+  'detail.equatorialGravity': 'gravidade no equador',
+  'detail.hemisphereAverage':
+    'média entre o hemisfério iluminado e o escuro, que não representa nenhuma região da superfície',
+  'detail.temperature1Bar': 'temperatura média no nível de pressão de 1 bar',
+  'detail.effectiveTemperature':
+    'temperatura efetiva, 5772 K, convertida para °C',
+  'detail.solarRotationAt16Degrees':
+    'período adotado a 16° de latitude: o Sol gira mais rápido no equador que nos polos',
+  'detail.obliquityToEcliptic': 'obliquidade em relação à eclíptica',
+  'detail.synchronousRotation':
+    'rotação sincronizada: igual ao período orbital',
+  'detail.surfaceTemperature':
+    'temperatura da superfície tal como a fonte a indica, não uma média',
+  'detail.massFromGM': 'massa = GM / G, com G de CODATA 2018',
+  'detail.gravityFromGM': 'g = GM / R², para uma esfera sem rotação',
+  'detail.radiusFromDiameter': 'metade do diâmetro publicado',
+  'detail.radiusFromVolumeDiameter':
+    'metade do diâmetro equivalente em volume publicado (o valor anterior ao impacto, dado como inalterado pelo impacto)',
+  'detail.equatorialRadiusFromDiameter':
+    'metade do diâmetro equatorial publicado',
+  'detail.volumetricRadiusFromDiameter':
+    'metade do diâmetro equivalente em volume publicado',
+  'detail.itokawaPublishedMass':
+    'massa publicada citada nas notas da base; o GM de 2,1e-9 km³/s² da base não corresponde a ela',
+  'detail.gravityFromSystemMass':
+    'g = G·M / R² com a massa do sistema, para uma esfera sem rotação',
+  'detail.massFromDensity':
+    'massa = densidade publicada × volume do raio publicado',
+  'detail.gravityFromMass': 'g = G·M / R², para uma esfera sem rotação',
+  'detail.systemMass': 'massa do sistema inteiro, satélite incluído',
+  'detail.obliquityFromPole':
+    'ângulo entre o polo de rotação publicado e a normal à órbita',
+  'detail.osculatingSemiMajorAxis':
+    'semieixo maior osculador na época dos elementos',
+  'detail.keplerPeriod':
+    'terceira lei de Kepler aplicada ao semieixo maior osculador',
+  'detail.partialLightcurve':
+    'período de curva de luz que a fonte indica como baseado em uma cobertura incompleta',
+  'detail.confirmedSatellites':
+    'número de satélites confirmados listados pela base',
+  'detail.nssdcaFactsInBrief':
+    'massa tal como consta nos “Facts in Brief” do catálogo para esta sonda',
+  'detail.firstObservationUsed':
+    'primeira observação usada pela solução de órbita publicada',
+  'detail.osculatingEccentricity':
+    'excentricidade osculadora da solução de órbita publicada; acima de 1 a órbita é aberta e o objeto deixa o Sistema Solar',
+  'detail.absoluteMagnitudeH':
+    'magnitude absoluta H: o brilho que o objeto teria a 1 UA do Sol e do observador, com ângulo de fase nulo',
+  'detail.perihelionFromElements':
+    'q = a (1 − e), conforme os elementos osculadores publicados',
+  'detail.afterDartImpact':
+    'o período após o impacto da DART em 26 de setembro de 2022 (11 h 55 min antes)',
+  'detail.separationAfterDartImpact':
+    'a distância média entre os dois centros logo após o impacto da DART (1,189 km antes)',
+  'fact.notYetSourced':
+    'A Galaxy ainda não vinculou este valor a uma fonte primária (agência espacial, UAI, artigo publicado): por isso ele não é exibido.',
+  'eclipse.name.solar.total': 'Eclipse solar total',
+  'eclipse.name.solar.annular': 'Eclipse solar anular',
+  'eclipse.name.solar.partial': 'Eclipse solar parcial',
+  'eclipse.name.lunar.total': 'Eclipse lunar total',
+  'eclipse.name.lunar.partial': 'Eclipse lunar parcial',
+  'eclipse.name.lunar.penumbral': 'Eclipse lunar penumbral',
+  'surface.buildings.headline':
+    'Edifícios 3D: {count}. A cor da altura indica sua origem. Os telhados são desenhados planos.',
+  'surface.buildings.origin.measured': 'medida',
+  'surface.buildings.origin.interpolated': 'interpolada',
+  'surface.buildings.origin.derivedFromFloors': 'deduzida dos andares',
+  'surface.buildings.origin.unspecified': 'não especificada',
+  'surface.buildings.origin.absent': 'ausente: laje plana',
+  'unit.hours': 'horas',
+  'unit.days': 'dias',
+
   'search.group.dataset': 'Camadas de dados',
   'search.group.place': 'Lugares',
   'search.group.mission': 'Missões',
@@ -1665,6 +1799,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.obsType.heightfield': 'Relevo: {body}',
   'journal.obsType.texture': 'Mapa de superfície: {body}',
   'journal.obsType.profile': 'Atmosfera: {body}',
+  'surface.relief.acquiredCandidates':
+    'alturas obtidas de imagens: imagens candidatas dos índices do PDS, de {from} a {to} (não são as datas exatas das imagens usadas)',
   'journal.period.mission':
     'limites da fase da missão, de {from} a {to} (não são as datas das imagens deste produto)',
   'journal.periodShort.candidate-envelope': 'Imagens candidatas, {from} a {to}',

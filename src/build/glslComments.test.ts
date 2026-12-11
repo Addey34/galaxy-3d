@@ -2,7 +2,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { stripGlslComments, stripPiece } from './glslComments';
+import {
+  stripGlslComments,
+  stripPiece,
+  stripThreeShaderIndent,
+} from './glslComments';
 
 /**
  * LE RETRAIT DES COMMENTAIRES GLSL (2026-10-11) : sur des cas écrits, puis sur TOUS les shaders
@@ -37,6 +41,24 @@ describe('stripGlslComments', () => {
     expect(out).toContain('${value /* garde-moi */}');
     expect(out).not.toContain('à retirer');
     expect(out.split('\n')).toHaveLength(code.split('\n').length);
+  });
+
+  it('reconnaît une injection par `#include` et une déclaration typée', () => {
+    // SUPERSEDED : le marqueur précédent exigeait une frontière de mot devant `#`, impossible.
+    const code = [
+      'const a = `#include <map_fragment>\n  // à retirer\n  x *= 2.0;`;',
+      'const b = `\n  // à retirer aussi\n  float night = 1.0;`;',
+    ].join('\n');
+    const out = stripGlslComments(code)!;
+    expect(out).not.toContain('à retirer');
+    expect(out).toContain('#include <map_fragment>');
+    expect(out).toContain('float night = 1.0;');
+  });
+
+  it('ne prend jamais `://` pour un commentaire', () => {
+    expect(stripPiece('\n  float a = 1.0; https://example.org/x\n')).toBe(
+      '\nfloat a = 1.0; https://example.org/x\n'
+    );
   });
 
   it('rend null quand il n’y a rien à faire', () => {
@@ -131,5 +153,39 @@ describe('les shaders du dépôt', () => {
       const once = stripGlslComments(readFileSync(path, 'utf8'), path)!;
       expect(stripGlslComments(once, path) ?? once).toBe(once);
     }
+  });
+});
+
+describe('stripThreeShaderIndent', () => {
+  const three = (file: string): string =>
+    readFileSync(join(process.cwd(), 'node_modules/three/build', file), 'utf8');
+
+  /** Le GLSL d'une ligne de constante, en jetons : les `\n` et `\t` écrits valent des blancs. */
+  const tokens = (code: string): string[] =>
+    code
+      .replace(/\\[nt]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+  it('ne retire que les tabulations après une fin de ligne, sur le three livré', () => {
+    for (const file of ['three.module.js', 'three.core.js']) {
+      const code = three(file);
+      const out = stripThreeShaderIndent(code) ?? code;
+      expect(tokens(out), file).toEqual(tokens(code));
+      expect(out.split('\n').length, file).toBe(code.split('\n').length);
+    }
+  });
+
+  it('agit vraiment : le three livré porte des milliers de tabulations GLSL', () => {
+    const code = three('three.module.js');
+    const out = stripThreeShaderIndent(code)!;
+    expect(code.length - out.length).toBeGreaterThan(2000);
+    expect(out).toContain(
+      'float dotNL = saturate( dot( geometryNormal, directLight.direction ) );'
+    );
+  });
+
+  it('laisse une chaîne sans GLSL', () => {
+    expect(stripThreeShaderIndent('var s = "a\\n\\tb";')).toBeNull();
   });
 });

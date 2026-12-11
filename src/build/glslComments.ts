@@ -20,9 +20,17 @@
  */
 import ts from 'typescript';
 
-/** Ce qui fait d'un gabarit un shader : un mot que seul le GLSL emploie. */
+/**
+ * Ce qui fait d'un gabarit un shader : un mot que seul le GLSL emploie, une directive de
+ * préprocesseur, ou une déclaration typée GLSL.
+ *
+ * SUPERSEDED (GAL-PRODUCT-MATURITY-002) : `#include`, `#ifdef` et `#define` étaient dans le
+ * groupe précédé de `\b`, qui ne peut jamais se trouver devant un `#` : ces gabarits
+ * d'injection (`.replace('#include <…>', …)`) gardaient donc tous leurs commentaires, environ
+ * 4 Ko du démarrage.
+ */
 const GLSL_MARKER =
-  /\b(uniform|varying|gl_FragColor|gl_Position|precision\s+(high|medium|low)p|#include|#ifdef|#define|vec[234]\s*\()/;
+  /\b(uniform|varying|gl_FragColor|gl_Position|precision\s+(high|medium|low)p|vec[234]\s*\()|#(include|ifdef|ifndef|define)\b|\b(float|vec[234]|mat[34])\s+\w+\s*=/;
 
 /** Le texte brut d'une pièce de gabarit, et sa position dans le fichier. */
 interface Piece {
@@ -50,7 +58,9 @@ export function stripPiece(raw: string): string {
   let out = '';
   let i = 0;
   while (i < raw.length) {
-    if (raw.startsWith('//', i)) {
+    // `://` est une adresse, pas un commentaire : ce garde-fou protège un gabarit non GLSL
+    // que le marqueur prendrait pour un shader.
+    if (raw.startsWith('//', i) && raw[i - 1] !== ':') {
       const end = raw.indexOf('\n', i);
       // Le commentaire court jusqu'à l'expression suivante : on le laisse entier.
       if (end === -1) {
@@ -103,4 +113,29 @@ export function stripGlslComments(
   for (const e of edits.sort((a, b) => b.start - a.start))
     out = out.slice(0, e.start) + e.text + out.slice(e.end);
   return out;
+}
+
+/**
+ * L'INDENTATION DES SHADERS DE THREE ne voyage pas non plus (GAL-PRODUCT-MATURITY-002).
+ *
+ * Le build de three publie chaque chunk GLSL sur UNE ligne, `var nom = "…\n\t…";` : le minifieur
+ * ne touche pas au contenu, et les tabulations partaient telles quelles (environ 4 Ko du morceau
+ * `three`). Seules les tabulations qui SUIVENT une fin de ligne sont retirées, dans ces seules
+ * constantes quand elles portent du GLSL : aucun jeton, aucune ligne ne change, et les
+ * remplacements de chaîne de l'application visent tous des instructions en milieu de ligne.
+ * Appliqué au build seul (le serveur de dev sert three prébundlé).
+ */
+export function stripThreeShaderIndent(code: string): string | null {
+  let changed = false;
+  const out = code.replace(
+    /^((?:var|const) [\w$]+ = ")((?:[^"\\\n]|\\.)*)(";)$/gm,
+    (line, head: string, body: string, tail: string) => {
+      if (!GLSL_MARKER.test(body)) return line;
+      const next = body.replace(/\\n(?:\\t)+/g, '\\n');
+      if (next === body) return line;
+      changed = true;
+      return head + next + tail;
+    }
+  );
+  return changed ? out : null;
 }
