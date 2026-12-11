@@ -90,6 +90,21 @@ describe('assignShards', () => {
     expect(shards.map((s) => s.seconds)).toEqual([11, 11]);
   });
 
+  it('takes back from the busiest machine what the greedy placement left on it', () => {
+    // Le plus long d'abord donne 5+3+3 = 11 contre 4+3 = 7 ; le meilleur partage est 9 contre 9.
+    const seconds = { a: 5, b: 4, c: 3, d: 3, e: 3 };
+    const shards = assignShards(Object.keys(seconds), seconds, 2);
+    expect(Math.max(...shards.map((s) => s.seconds))).toBe(9);
+    expect(shards.flatMap((s) => s.files).sort()).toEqual(Object.keys(seconds));
+    for (const shard of shards)
+      expect(shard.seconds).toBe(
+        shard.files.reduce(
+          (sum, f) => sum + seconds[f as keyof typeof seconds],
+          0
+        )
+      );
+  });
+
   it('weighs an unmeasured file at the median, so a new spec breaks nothing', () => {
     const shards = assignShards(
       ['a', 'b', 'c', 'new'],
