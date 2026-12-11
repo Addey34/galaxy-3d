@@ -95,6 +95,15 @@ test.describe('desktop', () => {
     await expect(deep(page)).toBeVisible({ timeout: 60_000 });
     await expectRung(page, 'group');
 
+    // La barre bascule aussi dans l'autre sens, sans rejouer le recul depuis le Système solaire.
+    await page.locator('.scale-ladder [data-rung="neighbourhood"]').click();
+    await expect(stellar(page)).toBeVisible({ timeout: 60_000 });
+    await expectRung(page, 'neighbourhood');
+    await expect(page.locator('#stellar-skip')).toBeHidden();
+    await page.goBack();
+    await expectRung(page, 'group');
+    await expect(page.locator('#stellar-view')).toHaveCount(0);
+
     // Le bouton « Système solaire » : d'un coup, quel que soit le chemin parcouru.
     await page.locator('#deep-space-back').click();
     await expect(page.locator('.stellar-view')).toHaveCount(0);
@@ -103,23 +112,6 @@ test.describe('desktop', () => {
     expect(await sceneClock(page)).toBe(day);
     // L'entrée précédente n'est pas une vue : un second Retour ne rouvre rien.
     await expect(page.locator('#settings-trigger')).toBeVisible();
-  });
-
-  test('une adresse partagée : la barre bascule sans rejouer le recul depuis le Système solaire', async ({
-    page,
-  }) => {
-    test.setTimeout(180_000);
-    await quiet(page);
-    await load(page, '/?view=deepspace&level=near');
-    await expect(deep(page)).toBeVisible({ timeout: 60_000 });
-    await expectRung(page, 'near');
-    await page.locator('.scale-ladder [data-rung="neighbourhood"]').click();
-    await expect(stellar(page)).toBeVisible({ timeout: 60_000 });
-    await expectRung(page, 'neighbourhood');
-    await expect(page.locator('#stellar-skip')).toBeHidden();
-    await page.goBack();
-    await expectRung(page, 'near');
-    await expect(page.locator('#stellar-view')).toHaveCount(0);
   });
 
   test('la visite du voisinage se poursuit dans l’espace profond, et Retour la retrouve', async ({
@@ -195,7 +187,7 @@ test.describe('phone', () => {
     expect(widths.reading).toBe(0);
     // Deux colonnes : deux rangées pour quatre échelles.
     expect(widths.rows).toBe(2);
-    // Le dernier barreau est atteignable au doigt : le défilement horizontal l'amène à l'écran.
+    // Le dernier barreau se touche directement.
     await page.locator('.scale-ladder [data-rung="group"]').tap();
     await expect(deep(page)).toBeVisible({ timeout: 60_000 });
     await expectRung(page, 'group');

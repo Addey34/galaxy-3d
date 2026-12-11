@@ -111,6 +111,7 @@
     "e2e/satelliteLayer.spec.ts": 146,
     "e2e/satelliteSelection.spec.ts": 174,
     "e2e/satelliteTracking.spec.ts": 130,
+    "e2e/scaleLadder.spec.ts": 30,
     "e2e/scienceLab.spec.ts": 361,
     "e2e/scienceLabLightEnergy.spec.ts": 112,
     "e2e/search.spec.ts": 306,
@@ -161,8 +162,12 @@
     "e2e/units.spec.ts": 67,
     "e2e/weather-model.spec.ts": 44,
     "e2e/weather.spec.ts": 168,
-    "e2e/weatherInspector.spec.ts": 552,
+    "e2e/weatherInspector.spec.ts": 420,
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
-  }
+  },
+  "estimated": [
+    "e2e/scaleLadder.spec.ts",
+    "e2e/weatherInspector.spec.ts"
+  ]
 }
