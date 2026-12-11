@@ -11,7 +11,9 @@
     48476741558,
     48496539174,
     48501347492,
-    48691122486
+    48691122486,
+    48698397801,
+    48703238151
   ],
   "cpuFactors": {
     "AMD EPYC 7763": 1,
@@ -78,6 +80,7 @@
     "e2e/labAtmosphere.spec.ts": 36,
     "e2e/lazyFeatures.spec.ts": 98,
     "e2e/meteorLayer.spec.ts": 59,
+    "e2e/missionJournal.spec.ts": 180,
     "e2e/missions.spec.ts": 151,
     "e2e/mobileControls.spec.ts": 58,
     "e2e/mobileSurfaces.spec.ts": 7,
@@ -112,7 +115,7 @@
     "e2e/satelliteLayer.spec.ts": 146,
     "e2e/satelliteSelection.spec.ts": 174,
     "e2e/satelliteTracking.spec.ts": 130,
-    "e2e/scaleLadder.spec.ts": 60,
+    "e2e/scaleLadder.spec.ts": 54,
     "e2e/scienceLab.spec.ts": 361,
     "e2e/scienceLabLightEnergy.spec.ts": 112,
     "e2e/search.spec.ts": 306,
@@ -168,6 +171,6 @@
     "e2e/wind.spec.ts": 114
   },
   "estimated": [
-    "e2e/scaleLadder.spec.ts"
+    "e2e/missionJournal.spec.ts"
   ]
 }
