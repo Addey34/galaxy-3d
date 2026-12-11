@@ -69,9 +69,14 @@ test.describe('desktop', () => {
       '34,000 times the radius of the outermost planet'
     );
 
-    await ladder.locator('[data-rung="galaxy"]').click();
+    // Au CLAVIER, et le focus reste dans la barre de la vue ouverte : on monte sans retabuler.
+    await ladder.locator('[data-rung="galaxy"]').focus();
+    await page.keyboard.press('Enter');
     await expect(deep(page)).toBeVisible({ timeout: 60_000 });
     await expectRung(page, 'galaxy');
+    await expect(
+      page.locator('.scale-ladder [data-rung="galaxy"]')
+    ).toBeFocused();
     await expect(page.locator('#stellar-view')).toHaveCount(0);
     expect(param(page, 'view')).toBe('deepspace');
     expect(param(page, 'level')).toBe('galaxy');
@@ -144,7 +149,11 @@ test.describe('desktop', () => {
 });
 
 test.describe('phone', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    contextOptions: { reducedMotion: 'reduce' },
+  });
 
   test('la barre passe dans la feuille, sur deux colonnes, sans déborder, lecture en français, axe', async ({
     page,

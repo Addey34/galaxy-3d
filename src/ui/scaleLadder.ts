@@ -41,7 +41,15 @@ export interface ScaleLadder {
   element: HTMLElement;
   /** Réécrit les textes et le barreau courant (changement d'échelle ou de langue). */
   render(): void;
+  /**
+   * Après l'ouverture d'une vue : si c'est la barre qui l'a demandée, le focus revient sur le barreau
+   * courant au lieu du bouton « Retour » (au clavier, monter d'échelle en échelle sans retabuler).
+   */
+  takeFocus(): void;
 }
+
+/** La dernière bascule vient-elle d'un barreau ? Partagé par les deux vues, consommé à l'ouverture. */
+let focusAsked = false;
 
 /**
  * Sous ces tailles (téléphone en portrait ou en paysage), l'en-tête n'a pas la hauteur d'une barre et
@@ -88,7 +96,9 @@ export function createScaleLadder(options: ScaleLadderOptions): ScaleLadder {
       button.type = 'button';
       button.className = 'sv-button';
       button.addEventListener('click', () => {
-        if (options.current() !== id) options.go(id);
+        if (options.current() === id) return;
+        focusAsked = true;
+        options.go(id);
       });
     }
     button.dataset['rung'] = id;
@@ -124,5 +134,10 @@ export function createScaleLadder(options: ScaleLadderOptions): ScaleLadder {
     );
     if (reading.textContent !== text) reading.textContent = text;
   };
-  return { element, render };
+  const takeFocus = (): void => {
+    if (!focusAsked) return;
+    focusAsked = false;
+    rungs.find(({ id }) => id === options.current())?.button.focus();
+  };
+  return { element, render, takeFocus };
 }

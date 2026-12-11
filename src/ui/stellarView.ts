@@ -1388,6 +1388,7 @@ export async function setupStellarView(
     if (transition) getAnnouncer().announce(t('st.transitionStart'));
     renderField(true);
     back.focus();
+    ladder.takeFocus();
   }
 
   return {

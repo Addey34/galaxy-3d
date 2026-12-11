@@ -1056,6 +1056,7 @@ export async function setupDeepSpaceView(
     }
     getAnnouncer().announce(t('ds.opened'));
     (visitStep !== null ? next : back).focus();
+    ladder.takeFocus();
   }
 
   return {
