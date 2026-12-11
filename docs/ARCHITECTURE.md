@@ -9699,3 +9699,27 @@ Les deux runs ont été lus avec le mécanisme existant (`scripts/e2e-durations.
 **La dix-septième machine, non ajoutée.** Bénéfice : pire shard nominal 22,533 min (marge 88 s) avec les durées écrites, 23,167 (50 s) avec la relecture complète. Coût marginal : les minutes de tests sont réparties, pas ajoutées ; s'ajoute l'initialisation d'un job, environ 71 à 76 s de runner par run (65 s médianes hors étape, plus 6 s de lancement). Jobs simultanés : 17 e2e + verify + secret scan = 19, sous la limite de 20 relevée le 2026-11-25 dans le commentaire de `ci.yml` (non relue ici). La matrice, l'appel du répartiteur et le total lu par la porte changent ensemble dans `ci.yml`. L'autre levier est de réduire le travail lui-même (la fenêtre de rendu des specs lourds, déjà faite pour le rideau et les satellites) : il change les conditions de démarrage de scénarios et n'est pas fait ici.
 
 **Pièges.** Une relecture complète qui relit des runs antérieurs à un correctif de test réécrit l'ancienne durée (le maximum la garde) : regarder la date du correctif avant de lister un run. Le test « runs every spec file exactly once » et la garde de durée sont les deux seuls à voir un spec neuf avant la CI.
+
+**Après intégration des deux axes (2026-12-11).** Le spec neuf `scaleLadder.spec.ts` (30 s, estimé) et le test ajouté à l'inspecteur météo dépassaient la marge : la moyenne par machine arrivait à 23,983 min. Le coût a été réduit, pas le seuil : `weatherInspector.spec.ts` passe en 800 x 450 (en rendu logiciel local, 70 s devient 44 s ; 552 s mesurées en CI à 1280 x 720, 420 s inscrites en ESTIMATION). Pire shard nominal : 23,833 min pour une moyenne de 23,822. Au même passage, deux défauts de `weatherInspector.spec.ts` ont été corrigés (le repère lu avant l'image qui le place ; un antipode saisi hors de [-180, 180]), qui le rendaient rouge en rendu logiciel local. La campagne de CI mesure ces deux durées.
+
+## Le parcours à travers les échelles (GAL-UNIVERSE-CONTINUITY-001)
+
+**Ce qui manquait.** Les vues du voisinage solaire et de l'espace profond s'ouvraient chacune depuis les Réglages ou une fiche, sans chemin de l'une à l'autre : monter d'une échelle voulait dire revenir au Système solaire et rouvrir un menu.
+
+**La barre des échelles** (`ui/scaleLadder`, nombres dans `core/scaleLadder`) est la même dans les deux vues. Quatre barreaux : voisinage solaire (5 pc), amas proches (500 pc), Voie lactée (10 kpc), Groupe local (1 Mpc). Le Système solaire reste le bouton « Retour » de la vue, sans entrée en double. L'exploration d'un système exoplanétaire est une branche, pas un barreau, et le dit (`sx.branch`).
+
+**La lecture** sous la barre donne le rayon montré, le temps que la lumière met à le traverser (en années, égal au rayon en années-lumière, dit « temps de propagation, pas un voyage ») et le rapport au barreau précédent. Pour le voisinage, le précédent est le Système solaire, mesuré par le demi-grand axe de la planète la plus lointaine du catalogue. Aucun nombre n'est écrit dans un texte ; `NEIGHBOURHOOD_RADIUS_PC` est confronté à `neighbours.json` par un test, et cinq mutations du module le font échouer.
+
+**Une bascule n'est pas un voyage.** Chaque vue garde sa scène et sa référence : on ferme l'une, on ouvre l'autre (un seul propriétaire de `AnimationSystem.setRenderOverride`, aucune interpolation). Une vue ouverte par la barre ne rejoue pas le recul depuis le Système solaire (`direct`). La date de la scène n'est pas touchée.
+
+**Historique** (`ui/viewHistory`). Chaque bascule pousse une entrée dont `history.state` porte la profondeur depuis la scène solaire. Le bouton « Retour » remonte d'autant (`history.go(-profondeur)`) ; sans profondeur connue (lien direct), l'adresse est remplacée comme avant. Les deux vues s'inscrivent à `claimHistory` et n'ouvrent qu'en micro-tâche, après que celle qui se ferme a répondu. `ui/permalink` conserve désormais `history.state` lorsqu'il réécrit l'adresse.
+
+**Parcours guidé.** Aucune troisième infrastructure et aucun nouveau texte d'étape : la dernière étape de la visite du voisinage propose « Continuer : espace profond proche », qui ouvre la visite existante `direction-to-length` à sa première étape (amas proches, puis Voie lactée, puis Groupe local). Retour retrouve la visite où elle était.
+
+**Petits écrans** (`max-width: 900px` ou `max-height: 500px`). La barre et sa lecture passent dans la feuille du bas, en deux colonnes : placées dans l'en-tête (premier essai), elles ne laissaient que 4 étiquettes d'étoiles visibles à 390 px (le test en exige plus de 8), et une ligne défilante cachait deux barreaux sans le dire.
+
+**Clavier.** Après une bascule demandée par la barre, le focus revient sur le barreau courant.
+
+**La recherche et l'inspecteur météo.** La carte de l'inspecteur couvrait six résultats de la palette à 1280 x 720 (même couche). Il s'abonne maintenant au coordinateur des surfaces et s'éteint quand une autre s'ouvre, hors fiche et panneau météo.
+
+**Limites.** Du Système solaire, les vues s'ouvrent toujours par les Réglages ou une fiche : la barre n'existe que dans les vues secondaires. L'exploration d'un système et la vue « système depuis le ciel » n'ont pas la barre. Aucun téléphone réel ni lecteur d'écran réel.
