@@ -841,7 +841,8 @@
             "basis": {
               "type": "string",
               "enum": [
-                "candidate-envelope"
+                "candidate-envelope",
+                "mission-phase"
               ]
             }
           },
@@ -1002,6 +1003,13 @@
                   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
                 }
               }
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "candidate-envelope",
+                "mission-phase"
+              ]
             }
           },
           "required": [

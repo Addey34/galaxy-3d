@@ -356,7 +356,7 @@ export const cardEn = {
   'bi.cities.diving': 'Flying down to {city}',
   'bi.notable.label': 'Notable places',
   'bi.notable.hint':
-    'Moons of Jupiter and Saturn: places named by the IAU that are worth the trip. Choose one to fly down; the note says why, and where it comes from.',
+    'Places named by the IAU that are worth the trip. Choose one to fly down; the note says why, and where it comes from.',
   'bi.notable.go': 'Fly to {place}',
   'bi.notable.diving': 'Flying to {place}',
   'bi.notable.sources': 'Sources',
@@ -1648,6 +1648,114 @@ export const cardEn = {
   'lab.a.announce.cmpSample': '{name}, {altitude}, {temperature}',
   'lab.a.announce.cmpNone': '{name}, no published sample',
   'lab.card.atmosphere': 'Explore the atmospheric profile',
+  'journal.title': 'Mission journal',
+  'journal.openButton': 'Mission journal',
+  'journal.close': 'Close the mission journal',
+  'journal.subject': 'Craft or world',
+  'journal.group.crafts': 'Spacecraft',
+  'journal.group.worlds': 'Worlds',
+  'journal.filters': 'Kinds of events shown',
+  'journal.kind.launch': 'Launch',
+  'journal.kind.flyby': 'Flyby',
+  'journal.kind.orbit-insertion': 'Orbit insertion',
+  'journal.kind.surface-contact': 'Contact',
+  'journal.kind.perihelion': 'Perihelion',
+  'journal.kind.perijove': 'Perijove',
+  'journal.kind.observation': 'Observation',
+  'journal.title.launch': '{craft}: launch',
+  'journal.title.flyby': '{craft}: {body} flyby',
+  'journal.title.orbit': '{craft}: {body} orbit insertion',
+  'journal.title.contact.rest': '{craft}: comes to rest ({body})',
+  'journal.title.contact.entry': '{craft}: 1-bar level ({body})',
+  'journal.title.contact.touch': '{craft}: brief touch ({body})',
+  'journal.title.perihelion': '{craft}: closest to the Sun',
+  'journal.title.perijove': '{craft}: perijove PJ{pj}',
+  'journal.title.probe': '{probe}: atmosphere ({body})',
+  'journal.probe.galileo-probe': 'The Galileo atmospheric probe',
+  'journal.probe.huygens': 'The Huygens probe',
+  'journal.obsType.tileset': 'Imagery: {body}',
+  'journal.obsType.heightfield': 'Relief: {body}',
+  'journal.obsType.texture': 'Surface map: {body}',
+  'journal.obsType.profile': 'Atmosphere: {body}',
+  'journal.period.mission':
+    'bounds of the mission phase, {from} to {to} (not the dates of the images behind this product)',
+  'journal.periodShort.candidate-envelope': 'Candidate images, {from} to {to}',
+  'journal.periodShort.mission-phase': 'Mission phase, {from} to {to}',
+  'journal.boundsNotScene':
+    'These bounds are neither the date of one observation nor the date of the scene.',
+  'journal.mixedShort': 'Dates cover several missions',
+  'journal.obsMixed':
+    'This product mixes several missions, so its dates are not this craft’s alone: {period}.',
+  'journal.undatedShort': 'Date not published',
+  'journal.since': 'Since {from}',
+  'journal.range': '{from} to {to}',
+  'journal.computed': 'computed here',
+  'journal.minutes': '{n} min',
+  'journal.fact.distance': 'Distance to centre ({body})',
+  'journal.fact.radii': 'In body radii ({body})',
+  'journal.fact.altitudeEquator': 'Altitude above the equatorial radius',
+  'journal.fact.altitudeSun': 'Altitude above the Sun’s radius',
+  'journal.fact.speed': 'Relative speed ({body})',
+  'journal.fact.sunlight': 'Sunlight, compared with Earth’s distance',
+  'journal.fact.light': 'Light travel time to Earth',
+  'journal.fact.instrument': 'Instrument',
+  'journal.fact.measured': 'Measured',
+  'journal.fact.recordInstrument': 'Instrument named by the product',
+  'journal.fact.archive': 'Matching archive instruments',
+  'journal.discs':
+    'Apparent diameter from the craft ({body}): {angle}°. The Moon from Earth that day: {moon}°. Both discs share one scale.',
+  'journal.action.scene': 'Show this moment in the scene',
+  'journal.action.card': 'Card: {body}',
+  'journal.action.profile': 'Open the atmospheric profile',
+  'journal.action.measure': 'Measure the relief: {body}',
+  'journal.action.imagery': 'Look at: {body}',
+  'journal.action.tour': 'Guided tour: {title}',
+  'journal.scene.outside':
+    'This instant is outside the trajectory Galaxy has: the scene cannot show it.',
+  'journal.probeCarried':
+    '{probe} was carried by {craft} and measured with its own instrument. These values are not from the orbiter’s instruments.',
+  'journal.probeGalileo':
+    '{probe} measured on its own while falling into the atmosphere. Galaxy shows no Galileo orbiter, and these values are not an orbiter’s.',
+  'journal.doi': 'Data: doi:{doi}',
+  'journal.archiveUnavailable':
+    'The archive record of this craft is not available here.',
+  'journal.obsUndated': 'The published record gives no observation date.',
+  'journal.obsNotScene':
+    'These are the dates of the observation, not the date of the scene.',
+  'journal.attribution':
+    'The link comes from the product record, which names this mission and this instrument. It does not say which frame covers a given point.',
+  'journal.sceneInstant':
+    'In the scene, the clock is set to {instant}, not to the instant above.',
+  'journal.predicted':
+    'Predicted: computed from the trajectory solution “{solution}” read on {date}. Not observed.',
+  'journal.derived':
+    'Computed from the trajectory solution “{solution}” read on {date}.',
+  'journal.entryNote':
+    'This is the instant at which the served trajectory crosses the 1-bar level. The trajectory goes on below it, which is not a measurement.',
+  'journal.launchSource': 'Launch date from Galaxy’s craft catalogue.',
+  'journal.list': 'All entries',
+  'journal.excluded': '{craft}, {kind} ({body}): no date given, {reason}.',
+  'journal.reason.boundAtEntry':
+    'the craft is already bound when it enters the sphere of influence',
+  'journal.reason.coverage': 'the published trajectory stops before',
+  'journal.reason.unresolved': 'the served trajectory does not resolve it',
+  'journal.instruments': 'Instruments and investigations',
+  'journal.noObservations':
+    'Galaxy holds no observation product linked to one of these instruments.',
+  'journal.position': '{index} of {count}',
+  'journal.timeline': 'Timeline of the entries',
+  'journal.prev': 'Previous entry',
+  'journal.next': 'Next entry',
+  'journal.summary.craft': '{count} entries, oldest first.',
+  'journal.summary.body': '{count} entries about this world, oldest first.',
+  'journal.noEvents':
+    'Galaxy’s records hold no documented event for this craft.',
+  'journal.noTrajectory':
+    'Galaxy has no usable trajectory for this craft: this is a documentary reading.',
+  'journal.sources':
+    'Events come from Galaxy’s derived records (flybys, orbit insertions, contacts, perihelia, perijoves); observations come from its product records and atmosphere profiles.',
+  'journal.back': 'Back to the journal',
+  'journal.back.dismiss': 'Forget the way back',
 };
 
 export type CardMessageKey = keyof typeof cardEn;

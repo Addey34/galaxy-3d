@@ -31,6 +31,8 @@ export function setupSurfacePanelOnDemand(api: PublicAPI): SurfacePanelHandle {
   let retryAt = 0;
   let disposed = false;
   let chosen: SurfaceChoiceId | null = null;
+  // Les corps rallumés avant l'arrivée du panneau, rejoués à sa mise en place.
+  const shownBodies: string[] = [];
 
   const load = (): void => {
     if (loaded || loading || disposed || performance.now() < retryAt) return;
@@ -40,6 +42,7 @@ export function setupSurfacePanelOnDemand(api: PublicAPI): SurfacePanelHandle {
         if (disposed) return;
         loaded = module.setupSurfacePanel(api);
         if (chosen !== null) loaded.setBase(chosen);
+        shownBodies.splice(0).forEach(loaded.showBodyImagery);
       })
       .catch((error: unknown) => {
         Logger.warn(`[Surface] panneau indisponible : ${String(error)}`);
@@ -71,6 +74,11 @@ export function setupSurfacePanelOnDemand(api: PublicAPI): SurfacePanelHandle {
       settings?.removeEventListener('click', load);
       loaded?.dispose();
       loaded = null;
+    },
+    showBodyImagery: (body) => {
+      if (loaded) return loaded.showBodyImagery(body);
+      shownBodies.push(body);
+      load();
     },
     base: () => loaded?.base() ?? chosen ?? DEFAULT_SURFACE_CHOICE,
     setBase: (id) => {

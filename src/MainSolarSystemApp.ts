@@ -92,6 +92,7 @@ import { setupReadingLightToggle } from './ui/readingLightToggle';
 import { setupSettingsTabs } from './ui/settingsTabs';
 import { setupSurfacePanelOnDemand } from './ui/surfacePanelOnDemand';
 import { setupSurfaceMeasureOnDemand } from './ui/surfaceMeasureOnDemand';
+import { setupMissionJournalOnDemand } from './ui/missionJournalOnDemand';
 import { setupUnitsToggle } from './ui/unitsToggle';
 import { setupOfflineDataOnDemand } from './ui/offlineDataLauncher';
 import { setupRealtimeClouds } from './ui/realtimeClouds';
@@ -414,6 +415,8 @@ function wireChrome(): {
     // ne se charge qu'à la première fiche, après le démarrage complet).
     // Le laboratoire scientifique (GAL-SCIENCE-LAB-001) : son lanceur est créé plus bas, la fiche l'ouvre AU CLIC.
     let lab: LabLauncher | null = null;
+    // Le journal de mission (GAL-INSTRUMENTAL-EXPLORATION-001) : créé à la première demande.
+    let journal: ReturnType<typeof setupMissionJournalOnDemand> | null = null;
     const observation: ObservationActions = {
       selectBody: (name) => planetNav.selectBody(name),
       setMode: (mode) => modeSwitcher.setMode(mode),
@@ -425,6 +428,16 @@ function wireChrome(): {
       openNeighbourhood: () => stellarAddress.openNeighbourhood(),
       openLab: (request) => lab?.open(request),
       openMeasure: (body) => surfaceMeasure.open(body),
+      openJournal: (request) =>
+        (journal ??= setupMissionJournalOnDemand({
+          api,
+          actions: observation,
+          coordinator: overlayCoordinator,
+        })).open(request),
+      getSelectedBody: () => planetNav.getSelectedBody(),
+      isPaused: () => playback.isPaused(),
+      resume: () => playback.resume(),
+      showImagery: (body) => surfacePanel.showBodyImagery(body),
     };
     let cardBlocks: 'idle' | 'loading' | 'ready' = 'idle';
     let cardBlocksRetryAt = 0;

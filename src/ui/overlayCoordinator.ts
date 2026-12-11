@@ -10,6 +10,7 @@ export type SecondaryOverlayId =
   | 'neighbour-card'
   | 'satellite-card'
   | 'lab'
+  | 'journal'
   | 'help';
 
 export interface OverlayCoordinator {

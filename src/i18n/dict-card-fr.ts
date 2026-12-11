@@ -338,7 +338,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.cities.diving': 'Plongée sur {city}',
   'bi.notable.label': 'Lieux remarquables',
   'bi.notable.hint':
-    'Lunes de Jupiter et de Saturne : des lieux nommés par l’UAI qui valent le détour. Choisissez-en un pour y plonger ; la note dit pourquoi, et d’où elle vient.',
+    'Des lieux nommés par l’UAI qui valent le détour. Choisissez-en un pour y plonger ; la note dit pourquoi, et d’où elle vient.',
   'bi.notable.go': 'Plonger sur {place}',
   'bi.notable.diving': 'Plongée sur {place}',
   'bi.notable.sources': 'Références',
@@ -1647,4 +1647,117 @@ export const cardFr: Record<CardMessageKey, string> = {
   'lab.a.announce.cmpSample': '{name}, {altitude}, {temperature}',
   'lab.a.announce.cmpNone': '{name}, aucun échantillon publié',
   'lab.card.atmosphere': 'Explorer le profil atmosphérique',
+  'journal.title': 'Journal de mission',
+  'journal.openButton': 'Journal de mission',
+  'journal.close': 'Fermer le journal de mission',
+  'journal.subject': 'Sonde ou monde',
+  'journal.group.crafts': 'Sondes',
+  'journal.group.worlds': 'Mondes',
+  'journal.filters': "Natures d'événements affichées",
+  'journal.kind.launch': 'Lancement',
+  'journal.kind.flyby': 'Survol',
+  'journal.kind.orbit-insertion': 'Mise en orbite',
+  'journal.kind.surface-contact': 'Contact',
+  'journal.kind.perihelion': 'Périhélie',
+  'journal.kind.perijove': 'Périjove',
+  'journal.kind.observation': 'Observation',
+  'journal.title.launch': '{craft} : lancement',
+  'journal.title.flyby': '{craft} : survol ({body})',
+  'journal.title.orbit': '{craft} : mise en orbite ({body})',
+  'journal.title.contact.rest': '{craft} : repos à la surface ({body})',
+  'journal.title.contact.entry': '{craft} : niveau 1 bar ({body})',
+  'journal.title.contact.touch': '{craft} : contact bref ({body})',
+  'journal.title.perihelion': '{craft} : au plus près du Soleil',
+  'journal.title.perijove': '{craft} : périjove PJ{pj}',
+  'journal.title.probe': '{probe} : atmosphère ({body})',
+  'journal.probe.galileo-probe': 'La sonde atmosphérique Galileo',
+  'journal.probe.huygens': 'La sonde Huygens',
+  'journal.obsType.tileset': 'Imagerie : {body}',
+  'journal.obsType.heightfield': 'Relief : {body}',
+  'journal.obsType.texture': 'Carte de surface : {body}',
+  'journal.obsType.profile': 'Atmosphère : {body}',
+  'journal.period.mission':
+    'bornes de la phase de mission, de {from} à {to} (pas les dates des images de ce produit)',
+  'journal.periodShort.candidate-envelope': 'Images candidates, {from} à {to}',
+  'journal.periodShort.mission-phase': 'Phase de mission, {from} à {to}',
+  'journal.boundsNotScene':
+    'Ces bornes ne sont ni la date d’une observation ni celle de la scène.',
+  'journal.mixedShort': 'Dates couvrant plusieurs missions',
+  'journal.obsMixed':
+    'Ce produit mêle plusieurs missions, ses dates ne sont donc pas celles de cette seule sonde : {period}.',
+  'journal.undatedShort': 'Date non publiée',
+  'journal.since': 'Depuis le {from}',
+  'journal.range': 'Du {from} au {to}',
+  'journal.computed': 'calculé ici',
+  'journal.minutes': '{n} min',
+  'journal.fact.distance': 'Distance au centre ({body})',
+  'journal.fact.radii': 'En rayons du monde ({body})',
+  'journal.fact.altitudeEquator': 'Altitude au-dessus du rayon équatorial',
+  'journal.fact.altitudeSun': 'Altitude au-dessus du rayon solaire',
+  'journal.fact.speed': 'Vitesse relative ({body})',
+  'journal.fact.sunlight':
+    'Lumière du Soleil, comparée à la distance de la Terre',
+  'journal.fact.light': "Temps de trajet de la lumière jusqu'à la Terre",
+  'journal.fact.instrument': 'Instrument',
+  'journal.fact.measured': 'Mesuré',
+  'journal.fact.recordInstrument': 'Instrument nommé par le produit',
+  'journal.fact.archive': "Instruments correspondants de l'archive",
+  'journal.discs':
+    'Diamètre apparent depuis la sonde ({body}) : {angle}°. La Lune depuis la Terre ce jour-là : {moon}°. Les deux disques sont à la même échelle.',
+  'journal.action.scene': 'Voir ce moment dans la scène',
+  'journal.action.card': 'Fiche : {body}',
+  'journal.action.profile': 'Ouvrir le profil atmosphérique',
+  'journal.action.measure': 'Mesurer le relief : {body}',
+  'journal.action.imagery': 'Regarder : {body}',
+  'journal.action.tour': 'Visite guidée : {title}',
+  'journal.scene.outside':
+    'Cet instant sort de la trajectoire dont Galaxy dispose : la scène ne peut pas le montrer.',
+  'journal.probeCarried':
+    '{probe} voyageait avec {craft} et a mesuré avec son propre instrument. Ces valeurs ne viennent pas des instruments de l’orbiteur.',
+  'journal.probeGalileo':
+    '{probe} a mesuré seule en tombant dans l’atmosphère. Galaxy ne montre aucun orbiteur Galileo, et ces valeurs ne sont pas celles d’un orbiteur.',
+  'journal.doi': 'Données : doi:{doi}',
+  'journal.archiveUnavailable':
+    'Le relevé d’archive de cette sonde n’est pas disponible ici.',
+  'journal.obsUndated': 'La fiche publiée ne donne aucune date d’observation.',
+  'journal.obsNotScene':
+    'Ce sont les dates de l’observation, pas la date de la scène.',
+  'journal.attribution':
+    'Le lien vient de la fiche du produit, qui nomme cette mission et cet instrument. Il ne dit pas quelle image couvre un point donné.',
+  'journal.sceneInstant':
+    'Dans la scène, l’horloge est réglée sur {instant}, et non sur l’instant ci-dessus.',
+  'journal.predicted':
+    'Prédit : calculé d’après la solution de trajectoire « {solution} » lue le {date}. Non observé.',
+  'journal.derived':
+    'Calculé d’après la solution de trajectoire « {solution} » lue le {date}.',
+  'journal.entryNote':
+    'C’est l’instant où la trajectoire servie franchit le niveau 1 bar. Elle continue en dessous, et ce n’est pas une mesure.',
+  'journal.launchSource':
+    'Date de lancement du catalogue des sondes de Galaxy.',
+  'journal.list': 'Toutes les entrées',
+  'journal.excluded':
+    '{craft}, {kind} ({body}) : aucune date donnée, {reason}.',
+  'journal.reason.boundAtEntry':
+    'la sonde est déjà liée en entrant dans la sphère d’influence',
+  'journal.reason.coverage': 'la trajectoire publiée s’arrête avant',
+  'journal.reason.unresolved': 'la trajectoire servie ne le résout pas',
+  'journal.instruments': 'Instruments et investigations',
+  'journal.noObservations':
+    'Galaxy ne détient aucun produit d’observation relié à l’un de ces instruments.',
+  'journal.position': '{index} sur {count}',
+  'journal.timeline': 'Frise des entrées',
+  'journal.prev': 'Entrée précédente',
+  'journal.next': 'Entrée suivante',
+  'journal.summary.craft':
+    '{count} entrées, de la plus ancienne à la plus récente.',
+  'journal.summary.body':
+    '{count} entrées sur ce monde, de la plus ancienne à la plus récente.',
+  'journal.noEvents':
+    'Les relevés de Galaxy ne contiennent aucun événement documenté pour cette sonde.',
+  'journal.noTrajectory':
+    'Galaxy n’a pas de trajectoire utilisable pour cette sonde : c’est une lecture documentaire.',
+  'journal.sources':
+    'Les événements viennent des relevés dérivés de Galaxy (survols, mises en orbite, contacts, périhélies, périjoves) ; les observations, de ses fiches de produits et profils atmosphériques.',
+  'journal.back': 'Revenir au journal',
+  'journal.back.dismiss': 'Oublier le retour',
 };

@@ -470,9 +470,10 @@ const imageryTileset = z
          * existantes). `candidate-envelope` : enveloppe CONSERVATIVE des images CANDIDATES dérivée
          * des index d'une archive (premier et dernier instant des images de la cible), PAS les
          * dates des images qui composent la mosaïque, que la source ne publie pas. Le bandeau de
-         * provenance le dit.
+         * provenance le dit. `mission-phase` (GAL-INSTRUMENTAL-EXPLORATION-001) : les bornes sont
+         * celles de la phase de la mission, la source ne datant pas ses images ; le journal le dit.
          */
-        basis: z.enum(['candidate-envelope']).optional(),
+        basis: z.enum(['candidate-envelope', 'mission-phase']).optional(),
       })
       .strict(),
     /**
@@ -614,6 +615,8 @@ const heightfieldSet = z
               .length(2)
           )
           .min(1),
+        /** Nature de l'intervalle quand les étiquettes n'en portent pas (même sens que pour les tuiles). */
+        basis: z.enum(['candidate-envelope', 'mission-phase']).optional(),
       })
       .strict(),
     license: spdxOrOther,

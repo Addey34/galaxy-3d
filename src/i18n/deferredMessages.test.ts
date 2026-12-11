@@ -38,6 +38,10 @@ const DEFERRED_READERS: Record<string, string> = {
   // Le laboratoire scientifique (GAL-SCIENCE-LAB-001) : le bloc de la fiche part avec les blocs, la coque, ses
   // composants partagés et les trois expériences avec le laboratoire.
   'ui/labBlock.ts': 'cardBlocks',
+  // Le journal de mission (GAL-INSTRUMENTAL-EXPLORATION-001) : son bouton part avec les blocs de fiche, sa
+  // surface est un morceau à part, dont le lanceur attend `loadDeferredMessages()`.
+  'ui/missionJournalBlock.ts': 'cardBlocks',
+  'ui/missionJournal.ts': 'missionJournal',
   'ui/labPanel.ts': 'labPanel',
   'ui/labExperiments.ts': 'labPanel',
   'ui/labShared.ts':

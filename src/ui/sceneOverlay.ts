@@ -14,6 +14,7 @@ const SCENE_OVERLAY_SELECTORS = [
   '#orbit-options:not([hidden])',
   '#astronomical-events:not([hidden])',
   '#help-popover:not([hidden])',
+  '#mission-journal:not([hidden])',
 ] as const;
 
 /** Rectangles (avec marge) des surfaces overlay visibles, en coordonnées viewport. */

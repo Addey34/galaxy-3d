@@ -58,24 +58,126 @@ export interface MissionEvent {
   rank: number;
   /** Numéro de périjove (NASA), pour `perijove` seulement. */
   pj?: number;
+  /** Ce que le relevé publie à côté de la date (GAL-INSTRUMENTAL-EXPLORATION-001), pour le journal. */
+  detail?: MissionEventDetail;
+}
+
+/** La façon dont une sonde a touché un corps, telle que le relevé des contacts la nomme. */
+export type ContactKind = 'rest' | 'touch' | 'entry';
+
+/**
+ * Les grandeurs et la provenance d'un événement, LUES dans le relevé (aucune n'est recalculée ici). Les
+ * distances sont au CENTRE du corps ; `altitudeKm` n'existe que là où le relevé la publie (périhélie : au-dessus
+ * du rayon solaire ; périjove : au-dessus du rayon équatorial de Jupiter).
+ */
+export interface MissionEventDetail {
+  /** L'instant lu sur la trajectoire, SEULEMENT quand la scène en prend un autre (contact). */
+  observedAt?: string;
+  distanceKm?: number;
+  altitudeKm?: number;
+  speedKmS?: number;
+  contact?: ContactKind;
+  /** La solution de trajectoire Horizons dont l'événement est tiré. */
+  solution: string;
+  /** Le jour où le relevé a été lu : un événement postérieur est une prédiction. */
+  retrieved: string;
+}
+
+/** Un événement que la mesure n'a PAS daté, avec la raison écrite dans le relevé. */
+export interface UndatedMissionEvent {
+  craft: string;
+  kind: 'orbit-insertion' | 'surface-contact';
+  body: string;
+  reason: string;
 }
 
 export type MissionEventIndex = readonly MissionEvent[];
 
+/** Les champs publiés à côté de la date ; absents d'un relevé réduit à ses dates (tests). */
+interface PublishedFields {
+  distanceKm?: number;
+  altitudeKm?: number;
+  speedKmS?: number;
+  solution?: string;
+  retrieved?: string;
+}
+
+type Exclusion = { probe: string; body: string; reason: string };
+
 /** Les cinq relevés tels que `src/seo/*.json` les porte : seuls les champs lus ici sont déclarés. */
 export interface MissionEventSources {
-  flybys: { events: { probe: string; body: string; closestAt: string }[] };
-  insertions: { insertions: { probe: string; body: string; at: string }[] };
+  flybys: {
+    events: (PublishedFields & {
+      probe: string;
+      body: string;
+      closestAt: string;
+      closestKm?: number;
+    })[];
+  };
+  insertions: {
+    insertions: (PublishedFields & {
+      probe: string;
+      body: string;
+      at: string;
+    })[];
+    excluded?: Exclusion[];
+  };
   contacts: {
-    contacts: {
+    contacts: (PublishedFields & {
       probe: string;
       body: string;
       at: string;
       sceneAt?: string;
-    }[];
+      kind?: string;
+      relativeSpeedKmS?: number;
+    })[];
+    excluded?: Exclusion[];
   };
-  perihelia: { perihelia: { probe: string; at: string }[] };
-  perijoves: { perijoves: { probe: string; pj: number; at: string }[] };
+  perihelia: { perihelia: (PublishedFields & { probe: string; at: string })[] };
+  perijoves: {
+    perijoves: (PublishedFields & { probe: string; pj: number; at: string })[];
+  };
+}
+
+/** Le détail d'une ligne de relevé ; `undefined` si elle ne porte pas sa provenance. */
+function detailOf(
+  row: PublishedFields,
+  extra: Partial<MissionEventDetail> = {}
+): MissionEventDetail | undefined {
+  if (row.solution === undefined || row.retrieved === undefined)
+    return undefined;
+  const detail: MissionEventDetail = {
+    solution: row.solution,
+    retrieved: row.retrieved,
+    ...extra,
+  };
+  if (row.distanceKm !== undefined) detail.distanceKm = row.distanceKm;
+  if (row.altitudeKm !== undefined) detail.altitudeKm = row.altitudeKm;
+  if (row.speedKmS !== undefined) detail.speedKmS = row.speedKmS;
+  return detail;
+}
+
+/**
+ * Les événements que les relevés EXCLUENT faute de mesure (mise en orbite ou contact), avec leur raison : une
+ * absence qui se dit, jamais un événement sans date glissé dans la chronologie.
+ */
+export function undatedMissionEvents(
+  sources: MissionEventSources
+): UndatedMissionEvent[] {
+  const read = (
+    kind: UndatedMissionEvent['kind'],
+    rows: Exclusion[] = []
+  ): UndatedMissionEvent[] =>
+    rows.map((r) => ({
+      craft: r.probe,
+      kind,
+      body: r.body,
+      reason: r.reason,
+    }));
+  return [
+    ...read('orbit-insertion', sources.insertions.excluded),
+    ...read('surface-contact', sources.contacts.excluded),
+  ];
 }
 
 /** Un identifiant de sonde ou de corps : kebab-case, comme `targetName` du schéma des visites. */
@@ -99,36 +201,66 @@ function assertEvent(event: Omit<MissionEvent, 'rank'>, where: string): void {
 export function buildMissionEventIndex(
   sources: MissionEventSources
 ): MissionEventIndex {
+  const withDetail = (
+    event: Omit<MissionEvent, 'rank'>,
+    detail: MissionEventDetail | undefined
+  ): Omit<MissionEvent, 'rank'> => (detail ? { ...event, detail } : event);
   const raw: Omit<MissionEvent, 'rank'>[] = [
-    ...sources.flybys.events.map((e) => ({
-      craft: e.probe,
-      kind: 'flyby' as const,
-      body: e.body,
-      at: e.closestAt,
-    })),
-    ...sources.insertions.insertions.map((e) => ({
-      craft: e.probe,
-      kind: 'orbit-insertion' as const,
-      body: e.body,
-      at: e.at,
-    })),
-    ...sources.contacts.contacts.map((e) => ({
-      craft: e.probe,
-      kind: 'surface-contact' as const,
-      body: e.body,
-      at: e.sceneAt ?? e.at,
-    })),
-    ...sources.perihelia.perihelia.map((e) => ({
-      craft: e.probe,
-      kind: 'perihelion' as const,
-      at: e.at,
-    })),
-    ...sources.perijoves.perijoves.map((e) => ({
-      craft: e.probe,
-      kind: 'perijove' as const,
-      at: e.at,
-      pj: e.pj,
-    })),
+    ...sources.flybys.events.map((e) =>
+      withDetail(
+        {
+          craft: e.probe,
+          kind: 'flyby' as const,
+          body: e.body,
+          at: e.closestAt,
+        },
+        detailOf(
+          e,
+          e.closestKm === undefined ? {} : { distanceKm: e.closestKm }
+        )
+      )
+    ),
+    ...sources.insertions.insertions.map((e) =>
+      withDetail(
+        {
+          craft: e.probe,
+          kind: 'orbit-insertion' as const,
+          body: e.body,
+          at: e.at,
+        },
+        detailOf(e)
+      )
+    ),
+    ...sources.contacts.contacts.map((e) => {
+      const scene = e.sceneAt ?? e.at;
+      const extra: Partial<MissionEventDetail> = {};
+      if (scene !== e.at) extra.observedAt = e.at;
+      if (e.kind === 'rest' || e.kind === 'touch' || e.kind === 'entry')
+        extra.contact = e.kind;
+      // Une entrée atmosphérique publie la vitesse RELATIVE à la planète en rotation, pas `speedKmS`.
+      if (e.relativeSpeedKmS !== undefined) extra.speedKmS = e.relativeSpeedKmS;
+      return withDetail(
+        {
+          craft: e.probe,
+          kind: 'surface-contact' as const,
+          body: e.body,
+          at: scene,
+        },
+        detailOf(e, extra)
+      );
+    }),
+    ...sources.perihelia.perihelia.map((e) =>
+      withDetail(
+        { craft: e.probe, kind: 'perihelion' as const, at: e.at },
+        detailOf(e)
+      )
+    ),
+    ...sources.perijoves.perijoves.map((e) =>
+      withDetail(
+        { craft: e.probe, kind: 'perijove' as const, at: e.at, pj: e.pj },
+        detailOf(e)
+      )
+    ),
   ];
   raw.forEach((event, i) => assertEvent(event, `événement ${i}`));
   raw.sort(

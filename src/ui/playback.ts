@@ -56,6 +56,10 @@ export interface PlaybackControls {
   selectRealtime(): void;
   /** Met la simulation en pause et synchronise le bouton lecture/pause. */
   pause(): void;
+  /** La lecture est-elle en pause ? */
+  isPaused(): boolean;
+  /** Reprend la lecture, à la vitesse inchangée, et synchronise le bouton. */
+  resume(): void;
   /**
    * Relit le plafond de vitesse mesuré et réapplique la vitesse s'il a bougé.
    *
@@ -180,6 +184,11 @@ export function setupPlayback(
     pause: () => {
       anim.setPaused(true);
       syncPauseButton(true);
+    },
+    isPaused: () => playPauseBtn.classList.contains('is-paused'),
+    resume: () => {
+      anim.setPaused(false);
+      syncPauseButton(false);
     },
     syncCeiling: () => {
       const next = ceiling();
