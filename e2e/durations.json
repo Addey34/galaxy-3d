@@ -10,7 +10,8 @@
     48348374350,
     48476741558,
     48496539174,
-    48501347492
+    48501347492,
+    48691122486
   ],
   "cpuFactors": {
     "AMD EPYC 7763": 1,
@@ -30,7 +31,7 @@
     "e2e/bodyInfoCompact.spec.ts": 27,
     "e2e/bodyInfoUnknown.spec.ts": 22,
     "e2e/bodyLanding.spec.ts": 57,
-    "e2e/buildings.spec.ts": 1048,
+    "e2e/buildings.spec.ts": 1104,
     "e2e/capture.spec.ts": 16,
     "e2e/cardText.spec.ts": 33,
     "e2e/citiesBlock.spec.ts": 159,
@@ -111,7 +112,7 @@
     "e2e/satelliteLayer.spec.ts": 146,
     "e2e/satelliteSelection.spec.ts": 174,
     "e2e/satelliteTracking.spec.ts": 130,
-    "e2e/scaleLadder.spec.ts": 30,
+    "e2e/scaleLadder.spec.ts": 60,
     "e2e/scienceLab.spec.ts": 361,
     "e2e/scienceLabLightEnergy.spec.ts": 112,
     "e2e/search.spec.ts": 306,
@@ -162,12 +163,11 @@
     "e2e/units.spec.ts": 67,
     "e2e/weather-model.spec.ts": 44,
     "e2e/weather.spec.ts": 168,
-    "e2e/weatherInspector.spec.ts": 420,
+    "e2e/weatherInspector.spec.ts": 165,
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
   },
   "estimated": [
-    "e2e/scaleLadder.spec.ts",
-    "e2e/weatherInspector.spec.ts"
+    "e2e/scaleLadder.spec.ts"
   ]
 }

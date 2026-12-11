@@ -291,6 +291,10 @@ export async function setupStellarView(
     direct = false
   ): void {
     if (opened) return;
+    // Une ouverture demandée par l'adresse arrive après le chargement du module et des données : le
+    // visiteur a pu repartir (Retour pendant ce temps). Elle ne vaut que si l'adresse la demande ENCORE,
+    // sinon deux vues se partagent le rendu (GAL-UNIVERSE-CONTINUITY-001).
+    if (fromAddress && !parseStellarAddress(window.location.search)) return;
     // Une adresse qui demande la vue sans pouvoir l'obtenir la perd : sinon un rechargement la rejouerait.
     const refuse = (): void => {
       if (fromAddress && parseStellarAddress(window.location.search))

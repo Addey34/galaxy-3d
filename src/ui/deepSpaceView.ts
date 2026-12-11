@@ -219,6 +219,8 @@ export async function setupDeepSpaceView(
 
   function open(focus?: string, fromAddress = false, visit = false): void {
     if (opened) return;
+    // Même garde que la vue du voisinage : l'adresse doit encore demander la vue à l'arrivée du module.
+    if (fromAddress && !parseDeepSpaceAddress(window.location.search)) return;
     const refuse = (announce: string | null): void => {
       if (announce) getAnnouncer().announce(t(announce));
       if (fromAddress && parseDeepSpaceAddress(window.location.search))

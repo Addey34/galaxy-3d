@@ -148,6 +148,96 @@ test.describe('desktop', () => {
   });
 });
 
+/** Retient le morceau d'une vue tant que `release` n'a pas été appelé : la vue cible tarde à venir. */
+async function holdChunk(page: Page, name: 'stellarView' | 'deepSpaceView') {
+  let release = (): void => undefined;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  const asked = page.waitForRequest(
+    new RegExp(`/${name}(\\.ts|-[^/]*\\.js)(\\?|$)`)
+  );
+  await page.route(
+    new RegExp(`/${name}(\\.ts|-[^/]*\\.js)(\\?|$)`),
+    async (route) => {
+      await gate;
+      await route.continue();
+    }
+  );
+  return { asked, release };
+}
+
+test.describe('bascule pendant un chargement', () => {
+  test.use({ viewport: { width: 800, height: 450 } });
+
+  // La vue cible peut arriver APRÈS un Retour : elle ne doit alors ni s'ouvrir, ni réécrire l'adresse.
+  for (const way of [
+    {
+      title: 'voisinage vers espace profond, Retour avant l’arrivée',
+      from: '/?view=neighbourhood',
+      here: 'neighbourhood',
+      view: '#stellar-view',
+      rung: 'galaxy',
+      chunk: 'deepSpaceView' as const,
+      data: '**/assets/sky/deepsky.json',
+    },
+    {
+      title: 'espace profond vers voisinage, Retour avant l’arrivée',
+      from: '/?view=deepspace&level=near',
+      here: 'deepspace',
+      view: '#deep-space-view',
+      rung: 'neighbourhood',
+      chunk: 'stellarView' as const,
+      data: '**/assets/sky/neighbours.json',
+    },
+  ]) {
+    test(way.title, async ({ page }) => {
+      test.setTimeout(180_000);
+      await quiet(page);
+      await load(page, way.from);
+      await expect(page.locator(way.view)).toBeVisible({ timeout: 60_000 });
+      const held = await holdChunk(page, way.chunk);
+      await page.locator(`.scale-ladder [data-rung="${way.rung}"]`).click();
+      await held.asked;
+      await page.goBack();
+      await expect(page.locator(way.view)).toBeVisible({ timeout: 60_000 });
+      const arrived = page.waitForResponse(way.data);
+      held.release();
+      await arrived;
+      // Le temps que la préparation de la vue en retard se termine : elle n'a plus rien à ouvrir.
+      await page.waitForTimeout(1500);
+      await expect(page.locator('.stellar-view')).toHaveCount(1);
+      await expect(page.locator(way.view)).toBeVisible();
+      expect(param(page, 'view')).toBe(way.here);
+      // Le module est là : Suivant ouvre la cible, seule, et le Système solaire revient entier.
+      await page.goForward();
+      await expectRung(page, way.rung);
+      await page.locator('.sv-back').click();
+      await expect(page.locator('.stellar-view')).toHaveCount(0);
+      await expect(page.locator('body')).not.toHaveClass(/stellar-view-active/);
+      await expect.poll(() => param(page, 'view')).toBeNull();
+    });
+  }
+
+  test('changer d’échelle au milieu d’une visite, puis Retour, la retrouve au même arrêt', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await quiet(page);
+    await load(page, '/?view=neighbourhood&visit=neighbours&step=2');
+    const stop = page.locator('#stellar-visit-title');
+    await expect(stop).toBeVisible({ timeout: 60_000 });
+    const title = await stop.textContent();
+    await page.locator('.scale-ladder [data-rung="galaxy"]').click();
+    await expectRung(page, 'galaxy');
+    // La barre quitte la visite : la vue d'arrivée est libre.
+    await expect(page.locator('#deep-space-visit')).toBeHidden();
+    expect(param(page, 'visit')).toBeNull();
+    await page.goBack();
+    await expect(stop).toHaveText(title!, { timeout: 60_000 });
+    expect(param(page, 'step')).toBe('2');
+    await expectRung(page, 'neighbourhood');
+  });
+});
+
 test.describe('phone', () => {
   test.use({
     viewport: { width: 390, height: 844 },
