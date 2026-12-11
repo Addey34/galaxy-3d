@@ -356,7 +356,7 @@ export const cardEn = {
   'bi.cities.diving': 'Flying down to {city}',
   'bi.notable.label': 'Notable places',
   'bi.notable.hint':
-    'Moons of Jupiter and Saturn: places named by the IAU that are worth the trip. Choose one to fly down; the note says why, and where it comes from.',
+    'Places named by the IAU that are worth the trip. Choose one to fly down; the note says why, and where it comes from.',
   'bi.notable.go': 'Fly to {place}',
   'bi.notable.diving': 'Flying to {place}',
   'bi.notable.sources': 'Sources',
@@ -1677,9 +1677,15 @@ export const cardEn = {
   'journal.obsType.heightfield': 'Relief: {body}',
   'journal.obsType.texture': 'Surface map: {body}',
   'journal.obsType.profile': 'Atmosphere: {body}',
+  'journal.period.mission':
+    'bounds of the mission phase, {from} to {to} (not the dates of the images behind this product)',
+  'journal.periodShort.candidate-envelope': 'Candidate images, {from} to {to}',
+  'journal.periodShort.mission-phase': 'Mission phase, {from} to {to}',
+  'journal.boundsNotScene':
+    'These bounds are neither the date of one observation nor the date of the scene.',
   'journal.mixedShort': 'Dates cover several missions',
   'journal.obsMixed':
-    'This product mixes several missions: its period, {from} to {to}, is not this craft’s alone.',
+    'This product mixes several missions, so its dates are not this craft’s alone: {period}.',
   'journal.undatedShort': 'Date not published',
   'journal.since': 'Since {from}',
   'journal.range': '{from} to {to}',

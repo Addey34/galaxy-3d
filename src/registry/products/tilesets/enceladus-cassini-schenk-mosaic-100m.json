@@ -22,6 +22,7 @@
   },
   "publishedPixelsPerDegree": 44.72,
   "acquired": {
+    "basis": "mission-phase",
     "interval": [
       [
         "2004-07-01T00:00:00Z",

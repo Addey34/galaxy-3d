@@ -9,6 +9,7 @@
   "manifest": "assets/height-tiles/charon/manifest.json",
   "generatedBy": "scripts/bake-surface-height-tiles.mjs",
   "acquired": {
+    "basis": "candidate-envelope",
     "interval": [
       [
         "2015-07-07T22:46:05Z",

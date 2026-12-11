@@ -9,6 +9,7 @@
   "manifest": "assets/height-tiles/pluto/manifest.json",
   "generatedBy": "scripts/bake-surface-height-tiles.mjs",
   "acquired": {
+    "basis": "candidate-envelope",
     "interval": [
       [
         "2015-01-25T02:01:00Z",

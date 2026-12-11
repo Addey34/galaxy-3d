@@ -338,7 +338,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.cities.diving': 'Plongée sur {city}',
   'bi.notable.label': 'Lieux remarquables',
   'bi.notable.hint':
-    'Lunes de Jupiter et de Saturne : des lieux nommés par l’UAI qui valent le détour. Choisissez-en un pour y plonger ; la note dit pourquoi, et d’où elle vient.',
+    'Des lieux nommés par l’UAI qui valent le détour. Choisissez-en un pour y plonger ; la note dit pourquoi, et d’où elle vient.',
   'bi.notable.go': 'Plonger sur {place}',
   'bi.notable.diving': 'Plongée sur {place}',
   'bi.notable.sources': 'Références',
@@ -1676,9 +1676,15 @@ export const cardFr: Record<CardMessageKey, string> = {
   'journal.obsType.heightfield': 'Relief : {body}',
   'journal.obsType.texture': 'Carte de surface : {body}',
   'journal.obsType.profile': 'Atmosphère : {body}',
+  'journal.period.mission':
+    'bornes de la phase de mission, de {from} à {to} (pas les dates des images de ce produit)',
+  'journal.periodShort.candidate-envelope': 'Images candidates, {from} à {to}',
+  'journal.periodShort.mission-phase': 'Phase de mission, {from} à {to}',
+  'journal.boundsNotScene':
+    'Ces bornes ne sont ni la date d’une observation ni celle de la scène.',
   'journal.mixedShort': 'Dates couvrant plusieurs missions',
   'journal.obsMixed':
-    'Ce produit mêle plusieurs missions : sa période, du {from} au {to}, n’est pas celle de cette seule sonde.',
+    'Ce produit mêle plusieurs missions, ses dates ne sont donc pas celles de cette seule sonde : {period}.',
   'journal.undatedShort': 'Date non publiée',
   'journal.since': 'Depuis le {from}',
   'journal.range': 'Du {from} au {to}',

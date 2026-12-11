@@ -54,6 +54,17 @@ describe('choix de la phrase des dates', () => {
       ).toBe('candidates');
   });
 
+  it('des bornes de phase de mission ne sont jamais une période d’observation', () => {
+    for (const sameMonth of [true, false])
+      expect(
+        acquiredPhrase({
+          day: null,
+          acquiredBasis: 'mission-phase',
+          sameMonth,
+        })
+      ).toBe('mission');
+  });
+
   it('sans nature déclarée : le comportement d’avant (un mois, ou un intervalle)', () => {
     expect(
       acquiredPhrase({ day: null, acquiredBasis: null, sameMonth: true })
@@ -95,17 +106,22 @@ describe('ce que les fiches déclarent', () => {
     'triton',
   ];
 
-  it('seuls les produits à enveloppe qualifiée déclarent une nature de dates', () => {
-    const declaring = fiches
-      .filter((f) => f.acquired.basis !== undefined)
-      .map((f) => f.body)
-      .sort();
-    expect(declaring).toEqual(QUALIFIED_ENVELOPE_BODIES);
+  it('seuls les produits qualifiés déclarent une nature de dates, et la bonne', () => {
+    const declaring = (basis: string): string[] =>
+      fiches
+        .filter((f) => f.acquired.basis === basis)
+        .map((f) => f.body)
+        .sort();
+    expect(declaring('candidate-envelope')).toEqual(QUALIFIED_ENVELOPE_BODIES);
+    // Encelade : la phase orbitale de Cassini, la source ne datant pas ses images.
+    expect(declaring('mission-phase')).toEqual(['enceladus']);
     for (const [body, tileset] of SURFACE_TILESETS) {
       expect(tileset.acquiredBasis, body).toBe(
         QUALIFIED_ENVELOPE_BODIES.includes(body)
           ? 'candidate-envelope'
-          : undefined
+          : body === 'enceladus'
+            ? 'mission-phase'
+            : undefined
       );
     }
   });

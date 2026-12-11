@@ -9,6 +9,7 @@
   "manifest": "assets/height-tiles/enceladus/manifest.json",
   "generatedBy": "scripts/bake-surface-height-tiles.mjs",
   "acquired": {
+    "basis": "mission-phase",
     "interval": [
       [
         "2004-07-01T00:00:00Z",

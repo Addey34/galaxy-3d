@@ -337,7 +337,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.cities.diving': 'Descendiendo a {city}',
   'bi.notable.label': 'Lugares notables',
   'bi.notable.hint':
-    'Lunas de Júpiter y de Saturno: lugares nombrados por la UAI que merecen el viaje. Elija uno para descender; la nota dice por qué y de dónde viene.',
+    'Lugares nombrados por la UAI que merecen el viaje. Elija uno para descender; la nota dice por qué y de dónde viene.',
   'bi.notable.go': 'Descender a {place}',
   'bi.notable.diving': 'Descendiendo a {place}',
   'bi.notable.sources': 'Fuentes',
@@ -1676,9 +1676,16 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.obsType.heightfield': 'Relieve: {body}',
   'journal.obsType.texture': 'Mapa de superficie: {body}',
   'journal.obsType.profile': 'Atmósfera: {body}',
+  'journal.period.mission':
+    'límites de la fase de la misión, de {from} a {to} (no son las fechas de las imágenes de este producto)',
+  'journal.periodShort.candidate-envelope':
+    'Imágenes candidatas, {from} a {to}',
+  'journal.periodShort.mission-phase': 'Fase de la misión, {from} a {to}',
+  'journal.boundsNotScene':
+    'Estos límites no son la fecha de una observación ni la de la escena.',
   'journal.mixedShort': 'Fechas de varias misiones',
   'journal.obsMixed':
-    'Este producto combina varias misiones: su periodo, del {from} al {to}, no es solo el de esta sonda.',
+    'Este producto mezcla varias misiones, así que sus fechas no son solo las de esta sonda: {period}.',
   'journal.undatedShort': 'Fecha no publicada',
   'journal.since': 'Desde el {from}',
   'journal.range': 'Del {from} al {to}',

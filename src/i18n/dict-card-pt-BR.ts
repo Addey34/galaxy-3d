@@ -335,7 +335,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.cities.diving': 'Mergulhando em {city}',
   'bi.notable.label': 'Lugares notáveis',
   'bi.notable.hint':
-    'Luas de Júpiter e de Saturno: lugares nomeados pela UAI que valem a viagem. Escolha um para mergulhar; a nota diz por quê e de onde vem.',
+    'Lugares nomeados pela UAI que valem a viagem. Escolha um para mergulhar; a nota diz por quê e de onde vem.',
   'bi.notable.go': 'Mergulhar em {place}',
   'bi.notable.diving': 'Mergulhando em {place}',
   'bi.notable.sources': 'Fontes',
@@ -1665,9 +1665,15 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.obsType.heightfield': 'Relevo: {body}',
   'journal.obsType.texture': 'Mapa de superfície: {body}',
   'journal.obsType.profile': 'Atmosfera: {body}',
+  'journal.period.mission':
+    'limites da fase da missão, de {from} a {to} (não são as datas das imagens deste produto)',
+  'journal.periodShort.candidate-envelope': 'Imagens candidatas, {from} a {to}',
+  'journal.periodShort.mission-phase': 'Fase da missão, {from} a {to}',
+  'journal.boundsNotScene':
+    'Estes limites não são a data de uma observação nem a da cena.',
   'journal.mixedShort': 'Datas de várias missões',
   'journal.obsMixed':
-    'Este produto combina várias missões: seu período, de {from} a {to}, não é só o desta sonda.',
+    'Este produto mistura várias missões, por isso as datas não são só desta sonda: {period}.',
   'journal.undatedShort': 'Data não publicada',
   'journal.since': 'Desde {from}',
   'journal.range': 'De {from} a {to}',

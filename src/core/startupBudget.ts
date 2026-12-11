@@ -748,6 +748,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le bloc « Missions » de la fiche, séparé de `cardBlocks` depuis que le journal de mission (différé lui aussi) lui prend la mise en forme d'un intervalle d'investigation. Chargé avec les blocs de fiche, jamais au démarrage.",
   },
   {
+    chunk: 'imageryProvenance',
+    reason:
+      'le choix de la phrase des dates d’une mosaïque (`core/imageryProvenance`), partagé entre le bandeau de surface (`ui/surfacePanel`) et le journal de mission, deux morceaux différés : le bundler en fait un morceau à part. Rien au démarrage.',
+  },
+  {
     chunk: '_virtual_observation-records',
     reason:
       'les observations datées et reliées à un instrument (`virtual:observation-records`, dérivées au build des fiches produits et des profils), lues par le journal de mission et son bouton de fiche. Rien au démarrage.',

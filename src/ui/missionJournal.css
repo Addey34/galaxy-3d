@@ -403,3 +403,15 @@
     bottom: calc(var(--edge-b) + 4rem);
   }
 }
+
+/* Des bornes (enveloppe, phase de mission) ne se dessinent pas comme une période observée. */
+.journal-span.journal-span--bounds {
+  fill: none;
+  stroke: #c4a1ff;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.journal-when::first-letter {
+  text-transform: uppercase;
+}

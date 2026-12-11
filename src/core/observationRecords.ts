@@ -8,6 +8,8 @@
  * profil. Une fiche sans date rend `null` : une observation « non datée », qui se dit.
  */
 
+import type { AcquiredBasis } from './imageryProvenance';
+
 export type ObservationType = 'tileset' | 'heightfield' | 'texture' | 'profile';
 
 export interface ObservationRecord {
@@ -21,6 +23,8 @@ export interface ObservationRecord {
   readonly to: string | null;
   /** Mosaïque que le visiteur active lui-même (`optIn`). */
   readonly optIn?: true;
+  /** Nature de l'intervalle, si la fiche la déclare ; absente : la période d'acquisition de la source. */
+  readonly basis?: AcquiredBasis;
   /** La fiche cite PLUSIEURS missions : son intervalle les couvre toutes, il n'est celui d'aucune. */
   readonly mixed?: true;
   /** DOI du jeu de données, pour un profil. */
@@ -35,7 +39,7 @@ export interface ProductSource {
   instrument?: string;
   mission?: string;
   optIn?: boolean;
-  acquired?: { interval: (string | null)[][] };
+  acquired?: { interval: (string | null)[][]; basis?: AcquiredBasis };
   providers?: { name: string }[];
   review?: { sourceResolution?: string };
 }
@@ -86,6 +90,7 @@ export function productRecord(product: ProductSource): ObservationRecord {
       : days.length
         ? `${days[days.length - 1]}T00:00:00Z`
         : null,
+    ...(product.acquired?.basis ? { basis: product.acquired.basis } : {}),
     ...(product.optIn ? { optIn: true as const } : {}),
     ...(product.mission?.includes(',') ? { mixed: true as const } : {}),
   };

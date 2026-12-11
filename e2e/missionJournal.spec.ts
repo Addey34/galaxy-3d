@@ -2,7 +2,13 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { unfoldBodyCard } from './bodyCard';
 import { clickWhenInteractive } from './mainThread';
-import { blockExternalNetwork } from './netBlock';
+import {
+  boot,
+  detail,
+  openJournal,
+  prepareJournalPage,
+  rail,
+} from './missionJournalSupport';
 import { serveTiles } from './surfaceTiles';
 
 /**
@@ -16,32 +22,7 @@ import { serveTiles } from './surfaceTiles';
  */
 test.use({ viewport: { width: 800, height: 450 } });
 
-test.beforeEach(async ({ page }) => {
-  await blockExternalNetwork(page);
-  await page.addInitScript(() => {
-    localStorage.setItem('ssv-guided-tour-v1', '1');
-    localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
-  });
-});
-
-async function boot(page: Page, query: string, lang = 'en'): Promise<void> {
-  await page.addInitScript((l) => localStorage.setItem('ssv-locale', l), lang);
-  await page.goto(`/?${query}`);
-  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
-}
-
-async function openJournal(page: Page): Promise<void> {
-  await unfoldBodyCard(page);
-  const button = page.locator('#journal-open');
-  await expect(button).toBeVisible({ timeout: 60_000 });
-  await clickWhenInteractive(page, button);
-  await expect(page.locator('#mission-journal')).toBeVisible({
-    timeout: 60_000,
-  });
-}
-
-const detail = (page: Page) => page.locator('#journal-detail');
-const rail = (page: Page) => page.locator('#mission-journal .journal-rail');
+test.beforeEach(({ page }) => prepareJournalPage(page));
 
 async function axe(page: Page): Promise<string[]> {
   const result = await new AxeBuilder({ page })

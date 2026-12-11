@@ -33,6 +33,7 @@
  *     carreaux d'un autre niveau sont maintenant retirés SEULEMENT quand le nouveau niveau est
  *     complet.
  */
+import type { AcquiredBasis } from '@/core/imageryProvenance';
 import { tileToneRatio } from '@/config/tileGain';
 import { shouldReveal } from '@/core/tileReveal';
 import type { Figure } from '@/core/ellipsoid';
@@ -213,7 +214,7 @@ export interface SurfaceImageryState {
   /** Intervalle décrit par la mosaïque. */
   acquired: { from: number; to: number };
   /** Nature de l'intervalle : `null` = celui que la source déclare (cas général). */
-  acquiredBasis: 'candidate-envelope' | null;
+  acquiredBasis: AcquiredBasis | null;
   /** Résolution effective déclarée par la fiche, ou `null` (rien de plus que l'échantillonnage). */
   effectiveResolution: 'varies-gap-filled' | null;
   /** Jour d'une couche datée (`AAAA-MM-JJ`), ou `null` pour une mosaïque. */

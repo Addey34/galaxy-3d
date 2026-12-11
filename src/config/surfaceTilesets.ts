@@ -13,6 +13,7 @@
  * quatre langues n'a rien à faire dans un navigateur (le défaut mesuré au lot 8). Aucun nombre
  * ici : il bouge à chaque fiche ajoutée, et il annonçait 63 pour 64 au 2026-09-28.
  */
+import type { AcquiredBasis } from '@/core/imageryProvenance';
 import type { ImageryTilesetProduct } from '@/registry/schema/product';
 import type { TileMatrixShape } from '@/core/tilePyramid';
 import type { TileService } from '@/core/tileUrl';
@@ -61,7 +62,7 @@ export interface SurfaceTileset {
   /** Intervalle que la mosaïque décrit, prêt pour `core/temporal.ts`. */
   acquired: TimeInterval;
   /** Nature de l'intervalle, si la fiche la déclare (cf. `acquired.basis` du schéma). */
-  acquiredBasis?: 'candidate-envelope';
+  acquiredBasis?: AcquiredBasis;
   /** Résolution effective, si la fiche la déclare (cf. `effectiveResolution` du schéma). */
   effectiveResolution?: 'varies-gap-filled';
   /** Crédit à afficher, tiré des `providers[]` STAC de la fiche. */

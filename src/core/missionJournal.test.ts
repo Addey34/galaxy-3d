@@ -101,10 +101,55 @@ describe('clés de traduction construites à l’exécution', () => {
     ).toEqual([]);
     expect(
       missing(
+        'journal.periodShort',
+        records.flatMap((r) => r.basis ?? [])
+      )
+    ).toEqual([]);
+    expect(
+      missing(
         'journal.probe',
         PROBE_OBSERVATIONS.map((p) => p.probe)
       )
     ).toEqual([]);
+  });
+});
+
+describe('la nature des bornes d’un produit, jusqu’au journal', () => {
+  const basis = (id: string): string | undefined => {
+    const record = records.find((r) => r.id === id);
+    expect(record, id).toBeDefined();
+    return record!.basis;
+  };
+
+  it('une enveloppe d’images candidates le reste', () => {
+    for (const id of [
+      'ganymede-voyager-galileossi-global-1km',
+      'callisto-voyager-galileossi-global-1km',
+      'dione-cassini-voyager-global-154m',
+      'triton-voyager2-global-600m',
+      // Les MNT de Pluton et de Charon reprennent l'intervalle des mosaïques d'imagerie de même grille.
+      'pluto-newhorizons-dtm',
+      'charon-newhorizons-dtm',
+    ])
+      expect(basis(id), id).toBe('candidate-envelope');
+  });
+
+  it('des bornes de phase de mission le restent (Encelade : mosaïque et relief)', () => {
+    for (const id of [
+      'enceladus-cassini-schenk-mosaic-100m',
+      'enceladus-cassini-schenk-dem',
+    ])
+      expect(basis(id), id).toBe('mission-phase');
+  });
+
+  it('une période d’acquisition démontrée n’en déclare aucune', () => {
+    // Europe : lue image par image ; Titan VIMS : bornée par l'article de la mosaïque ; Ariel : ses vues.
+    for (const id of [
+      'europa-voyager-galileossi-global-500m',
+      'titan-cassini-vims-colorratio-global-32ppd',
+      'ariel-surface',
+    ])
+      expect(basis(id), id).toBeUndefined();
   });
 });
 

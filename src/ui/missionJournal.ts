@@ -32,6 +32,8 @@ import {
 } from '@/config/instrumentObservations';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { formatDateText, formatIsoDay, LONG_DAY } from '@/core/dateText';
+import { acquiredPhrase } from '@/core/imageryProvenance';
+import type { ObservationRecord } from '@/core/observationRecords';
 import { EphemerisService } from '@/core/EphemerisService';
 import { groupByHost, type SpacecraftArchive } from '@/core/instruments';
 import {
@@ -345,6 +347,36 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
     }
   };
 
+  /** Une mosaïque ou un relief se datent au MOIS (ce que leurs sources donnent), une texture à ses jours. */
+  const productDate = (record: ObservationRecord, ms: number): string =>
+    record.type === 'texture'
+      ? day(ms)
+      : new Intl.DateTimeFormat(intlLocale(), {
+          year: 'numeric',
+          month: 'long',
+          timeZone: 'UTC',
+        }).format(ms);
+
+  /**
+   * La période d'un produit, avec la NATURE de ses bornes (`core/imageryProvenance`, la question que le
+   * bandeau de surface pose) : une enveloppe d'images candidates ou une phase de mission ne sont jamais
+   * écrites comme des dates d'acquisition.
+   */
+  const periodText = (record: ObservationRecord): string => {
+    const from = productDate(record, Date.parse(record.from!));
+    if (record.to === null) return t('journal.since', { from });
+    const to = productDate(record, Date.parse(record.to));
+    const phrase = acquiredPhrase({
+      day: null,
+      acquiredBasis: record.basis ?? null,
+      sameMonth: from === to,
+    });
+    if (phrase === 'candidates')
+      return t('surface.imagery.acquiredCandidates', { from, to });
+    if (phrase === 'mission') return t('journal.period.mission', { from, to });
+    return from === to ? from : t('journal.range', { from, to });
+  };
+
   const entryDate = (entry: JournalEntry): string => {
     if (entry.atMs === null)
       return t(
@@ -352,15 +384,24 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
           ? 'journal.mixedShort'
           : 'journal.undatedShort'
       );
-    if (entry.observation && !entry.observation.probe) {
-      const to = entry.endMs;
-      if (entry.observation.record.to === null)
-        return t('journal.since', { from: day(entry.atMs) });
-      return to !== null && day(to) !== day(entry.atMs)
-        ? t('journal.range', { from: day(entry.atMs), to: day(to) })
-        : day(entry.atMs);
-    }
+    if (entry.observation && !entry.observation.probe)
+      return periodText(entry.observation.record);
     return entry.precision === 'day' ? day(entry.atMs) : instant(entry.atMs);
+  };
+
+  /** La date d'une ligne de la liste : courte, mais qui ne fait jamais d'une borne un jour d'observation. */
+  const listDate = (entry: JournalEntry): string => {
+    if (entry.atMs === null) return entryDate(entry);
+    const record = entry.observation?.probe
+      ? undefined
+      : entry.observation?.record;
+    if (!record) return day(entry.atMs);
+    if (record.basis && record.to !== null)
+      return t(`journal.periodShort.${record.basis}` as MessageKey, {
+        from: String(new Date(entry.atMs).getUTCFullYear()),
+        to: String(new Date(record.to).getUTCFullYear()),
+      });
+    return productDate(record, entry.atMs);
   };
 
   // ── Rendu ────────────────────────────────────────────────────────────────────────────
@@ -466,7 +507,9 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
           width: `${Math.max(x(entry.endMs) - from, 0.4)}%`,
           y: 6 + (lane++ % 3) * 4,
           height: 3,
-          class: 'journal-span',
+          class: entry.observation?.record.basis
+            ? 'journal-span journal-span--bounds'
+            : 'journal-span',
         })
       );
     }
@@ -859,12 +902,13 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
         'p',
         'journal-honest',
         entry.atMs !== null
-          ? t('journal.obsNotScene')
+          ? t(
+              obs.record.basis
+                ? 'journal.boundsNotScene'
+                : 'journal.obsNotScene'
+            )
           : obs.record.mixed && obs.record.from && obs.record.to
-            ? t('journal.obsMixed', {
-                from: day(Date.parse(obs.record.from)),
-                to: day(Date.parse(obs.record.to)),
-              })
+            ? t('journal.obsMixed', { period: periodText(obs.record) })
             : t('journal.obsUndated')
       ),
       el('p', 'journal-honest', t('journal.attribution'))
@@ -926,11 +970,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
           button.setAttribute('aria-current', 'true');
         button.append(
           el('span', 'journal-item-title', entryTitle(entry)),
-          el(
-            'span',
-            'journal-item-date',
-            entry.atMs === null ? entryDate(entry) : day(entry.atMs)
-          )
+          el('span', 'journal-item-date', listDate(entry))
         );
         button.addEventListener('click', () => {
           choose(entry.id);
@@ -1236,7 +1276,9 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
     whenDated(() => {
       actions.selectBody(was.body);
       actions.sync();
+      // L'état d'où l'on venait, dans les deux sens : la lecture a pu être relancée ou arrêtée entre-temps.
       if (was.playing) actions.resume();
+      else actions.pause();
       open();
     });
   });
