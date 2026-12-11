@@ -60,6 +60,7 @@ const DEFERRED_READERS: Record<string, string> = {
   // La table des types OpenNGC, partagée par la fiche du ciel profond et l'espace profond (GAL-UNIVERSE-EXPANSION-001).
   'ui/deepSkyTypes.ts': 'deepSkyCard, deepSpaceView',
   'ui/deepSpaceView.ts': 'deepSpaceView',
+  'ui/scaleLadder.ts': 'deepSpaceView, stellarView',
   'ui/neighbourCard.ts': 'neighbourCard',
   'ui/neighbourLayer.ts': 'neighbourLayer',
   'ui/stellarView.ts': 'stellarView',

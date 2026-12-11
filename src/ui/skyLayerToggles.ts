@@ -118,18 +118,21 @@ export function setupSkyLayerToggles(
   const openStellar = (
     focus?: string,
     fromAddress = false,
-    visit = false
+    visit = false,
+    direct = false
   ): void => {
     const host = environment.stellar;
     if (!host) return;
     void (stellar ??= import('./stellarView').then((m) =>
       m.setupStellarView({
         ...host,
+        // Bascule d'échelle (GAL-UNIVERSE-CONTINUITY-001) : l'adresse est écrite, la vue cible la lit.
+        switchTo: () => openDeepSpace(undefined, true),
         coordinator: environment.coordinator,
         simulationDate: environment.simulationDate,
       })
     )).then((view) => {
-      if (view) view.open(focus, fromAddress, visit);
+      if (view) view.open(focus, fromAddress, visit, direct);
       else {
         stellar = null;
         // Une adresse qui demandait la vue : on dit pourquoi elle ne s'ouvre pas et on la retire.
@@ -156,6 +159,7 @@ export function setupSkyLayerToggles(
         animation: host.animation,
         renderer: host.renderer,
         coordinator: environment.coordinator,
+        switchTo: () => openStellar(undefined, true, false, true),
         deepSky: () => deepSkyFile,
         onReturnToSky: (designation) => {
           if (!deepSkyWanted) return;

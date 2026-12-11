@@ -3,15 +3,6 @@
  * redéfinit rien de `stellarView.css` : elle ajoute seulement le sélecteur d'échelle et la mise en évidence
  * de l'objet comparé par le parcours guidé.
  */
-.ds-levels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-}
-.ds-level[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-}
 .ds-label--compare {
   outline: 1px dashed currentColor;
   outline-offset: 2px;

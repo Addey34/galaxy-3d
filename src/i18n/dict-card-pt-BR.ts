@@ -68,6 +68,15 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'nb.search.label': 'Encontrar uma estrela próxima',
   'nb.search.placeholder': 'Próxima, Sirius, Barnard',
   'st.title': 'Vizinhança solar em 3D',
+  'ladder.label': 'Escalas do Universo',
+  'ladder.neighbourhood': 'Vizinhança solar (5 pc)',
+  'ladder.reading.neighbourhood':
+    'Mostrado aqui: {radius} ao redor do Sol. A luz leva {years} anos para atravessar esse raio: um tempo de propagação, não uma viagem. Cerca de {ratio} vezes o raio da órbita do planeta mais distante.',
+  'ladder.reading':
+    'Raio mostrado: {radius}. A luz leva {years} anos para atravessá-lo: um tempo de propagação, não uma viagem. {ratio} vezes o raio da escala anterior.',
+  'ladder.continue': 'Continuar: espaço profundo próximo',
+  'sx.branch':
+    'Um ramo das escalas: um único sistema planetário, desenhado na própria escala.',
   'st.back': 'Voltar ao Sistema Solar',
   'st.reset': 'Recentralizar a vista',
   'st.open': 'Ver na vizinhança solar',
@@ -1324,7 +1333,6 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'ds.back': 'Voltar ao sistema solar',
   'ds.backSky': 'Ver no céu',
   'ds.reset': 'Recentrar a vista',
-  'ds.level.label': 'Escala',
   'ds.level.near': 'Aglomerados próximos (0,5 kpc)',
   'ds.level.galaxy': 'A Via Láctea (10 kpc)',
   'ds.level.group': 'O Grupo Local (1 Mpc)',

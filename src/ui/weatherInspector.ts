@@ -32,6 +32,7 @@ import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getAnnouncer } from './announcer';
 import { inspectWeatherPoint, type WeatherLayerHandle } from './earthLayer';
 import { syncSurfaceFocus } from './surfaceFocus';
+import type { OverlayCoordinator } from './overlayCoordinator';
 
 /** Période de relecture des grilles (ms) : assez court pour suivre une date, assez long pour ne rien coûter. */
 const POLL_MS = 250;
@@ -66,6 +67,8 @@ export interface WeatherInspectorOptions {
   canvas: HTMLElement;
   /** Le corps suivi : le mode s'éteint quand on quitte la Terre pour un autre corps. */
   getSelectedBody: () => string | null;
+  /** Les surfaces contextuelles : en ouvrir une (recherche, réglages…) éteint l'inspecteur. */
+  coordinator?: OverlayCoordinator;
 }
 
 const ICONS: Record<string, string> = {
@@ -545,6 +548,13 @@ export async function setupWeatherInspector(
   expandButton.addEventListener('click', () => setCompact(!compact));
   aboutButton.addEventListener('click', () => setCompact(false, true));
   closeButton.addEventListener('click', () => setArmed(false));
+  // La carte est de la même couche que la recherche et la couvrait (mesuré à 1280 x 720 : six résultats
+  // sous elle). Elle cède la place comme la carte de mesure du relief ; le panneau météo, d'où on
+  // l'allume, et la fiche restent ses compagnons.
+  const stopCoordinator = options.coordinator?.onOpen((id) => {
+    if (id !== null && id !== 'body-info' && id !== 'weather-layers')
+      setArmed(false);
+  });
   card.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       event.stopPropagation();
@@ -586,6 +596,7 @@ export async function setupWeatherInspector(
       if (disposed) return;
       setArmed(false);
       disposed = true;
+      stopCoordinator?.();
       stopFrame();
       stopLocale();
       stopUnits();

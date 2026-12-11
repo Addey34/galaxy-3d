@@ -754,6 +754,7 @@ function wireChrome(): {
             camera: cameraSystem.camera,
             canvas: cameraSystem.renderer.domElement,
             getSelectedBody: () => planetNav.getSelectedBody(),
+            coordinator: overlayCoordinator,
           })
         )
         .then((loaded) => {

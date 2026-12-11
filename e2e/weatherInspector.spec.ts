@@ -576,3 +576,31 @@ test('a module that resolves after the body changed does not arm the inspector e
   await expect(card(page)).toBeHidden();
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 });
+
+// La recherche ne passe plus SOUS la carte de l'inspecteur (même couche), avec de VRAIS clics.
+test('opening the search closes the inspector, so no result sits under its card', async ({
+  page,
+}) => {
+  await boot(page);
+  await openPanel(page);
+  await page.locator('#weather-inspect-toggle').click();
+  await expect(card(page)).toBeVisible({ timeout: 30_000 });
+  // Le panneau d'où on l'allume ne l'éteint pas, ni quand il se ferme ni quand il se rouvre.
+  await page.locator('#weather-trigger').click();
+  await page.locator('#weather-trigger').click();
+  await expect(page.locator('#weather-layers')).toBeVisible();
+  await expect(card(page)).toBeVisible();
+
+  await page.locator('#body-search-trigger').click();
+  await page.locator('#palette-input').fill('Pluto');
+  await page.locator('#palette-hit-0').waitFor();
+  await expect(card(page)).toBeHidden();
+  await expect(page.locator('body')).not.toHaveClass(/wi-armed/);
+  await expect(page.locator('#weather-inspect-toggle')).toHaveAttribute(
+    'aria-pressed',
+    'false'
+  );
+  // Le résultat qui tombait sous la carte à 1280 x 720 reçoit un vrai clic.
+  await page.locator('#palette-hit-6').click();
+  await expect(page.locator('#body-palette')).toBeHidden();
+});

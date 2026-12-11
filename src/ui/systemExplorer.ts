@@ -297,7 +297,9 @@ export async function openSystemExplorer(
   top.append(title, back, reset, compare, hz);
   const field = el('p', 'sv-scale sv-field', 'system-field');
   const scaleNote = el('p', 'sv-scale', 'system-scale');
-  head.append(top, scaleNote, field);
+  // Une BRANCHE du parcours des échelles, pas un barreau : un seul système, à sa propre échelle.
+  const branch = el('p', 'sv-scale', 'system-branch');
+  head.append(top, branch, scaleNote, field);
   const surface = el('div', 'sv-surface', 'system-surface');
   surface.tabIndex = 0;
   surface.setAttribute('role', 'group');
@@ -1096,6 +1098,7 @@ export async function openSystemExplorer(
   // ---- les textes, réécrits au changement de langue
   const renderTexts = (): void => {
     title.textContent = t('sx.title', { name: model.name });
+    branch.textContent = t('sx.branch');
     back.textContent = t(host.returnTo === 'sky' ? 'sx.backSky' : 'sx.back');
     reset.textContent = t('sx.reset');
     compare.textContent = t('sx.compare');
