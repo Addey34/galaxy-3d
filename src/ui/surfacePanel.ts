@@ -250,7 +250,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   relief.hidden = true;
   // Les autres jeux visibles en même temps que celui du titre (cf. `SurfaceImageryState.others`).
   const otherLine = document.createElement('span');
-  otherLine.className = 'si-compare si-others';
+  otherLine.className = 'si-others';
   otherLine.hidden = true;
   // Ligne du RIDEAU : l'édition peinte à gauche de la ligne, et son intervalle.
   const compareLine = document.createElement('span');
