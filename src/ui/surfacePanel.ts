@@ -248,6 +248,10 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   const relief = document.createElement('span');
   relief.className = 'si-relief';
   relief.hidden = true;
+  // Les autres jeux visibles en même temps que celui du titre (cf. `SurfaceImageryState.others`).
+  const otherLine = document.createElement('span');
+  otherLine.className = 'si-compare si-others';
+  otherLine.hidden = true;
   // Ligne du RIDEAU : l'édition peinte à gauche de la ligne, et son intervalle.
   const compareLine = document.createElement('span');
   compareLine.className = 'si-compare';
@@ -283,6 +287,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     headline,
     detailToggle,
     detail,
+    otherLine,
     compareLine,
     relief,
     buildingsLine,
@@ -327,6 +332,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       badge.removeAttribute('data-acquired-basis');
       badge.removeAttribute('data-effective-resolution');
       badge.removeAttribute('data-width');
+      badge.removeAttribute('data-others');
       // Et le relief avec : ces attributs sont lus par `?debug-surface`, et les laisser
       // derrière annonçait un relief là où plus aucun carreau n'est posé (vu en mesurant, à
       // 10 000 km d'altitude, où le bandeau était pourtant caché).
@@ -461,6 +467,30 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       delete badge.dataset['reliefM'];
       delete badge.dataset['ground'];
     }
+    // Plusieurs jeux à l'écran : chacun est nommé avec sa période, au lieu de laisser le titre parler pour tous.
+    otherLine.hidden = state.others.length === 0;
+    otherLine.textContent = state.others
+      .map((other) => {
+        const from = formatMonth(other.acquired.from);
+        const to = formatMonth(other.acquired.to);
+        const phrase = acquiredPhrase({
+          day: other.day,
+          acquiredBasis: other.acquiredBasis,
+          sameMonth: from === to,
+        });
+        return t('surface.imagery.also', {
+          title: other.title,
+          period: t(periodKey('imagery', phrase), {
+            from,
+            to,
+            month: from,
+            day: other.day
+              ? formatIsoDay(other.day, getLocale(), intlLocale())
+              : '',
+          }),
+        });
+      })
+      .join(' · ');
     const compared = state.compare;
     compareLine.hidden = compared === null;
     if (compared)
@@ -473,11 +503,12 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     // que l'imagerie, les DEUX crédits sont affichés. Avec le rideau, l'attribution de CHAQUE
     // édition est exigée (lot 50) : les deux années paraissent.
     credit.textContent = [
-      state.credit,
-      ...(compared ? [compared.credit] : []),
-      ...(reliefState && reliefState.credit !== state.credit
-        ? [reliefState.credit]
-        : []),
+      ...new Set([
+        state.credit,
+        ...state.others.map((other) => other.credit),
+        ...(compared ? [compared.credit] : []),
+        ...(reliefState ? [reliefState.credit] : []),
+      ]),
     ].join(' · ');
     badge.dataset['level'] = String(state.level);
     if (state.day) badge.dataset['day'] = state.day;
@@ -486,6 +517,10 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     // d'état que l'e2e lit au lieu d'un silence de deux secondes, qui ne prouve rien sur un
     // coureur où chaque envoi au GPU fige plusieurs secondes (CI du 2026-10-12).
     badge.dataset['requested'] = String(state.requested);
+    // Les jeux visibles à côté de celui du titre, lus par les tests.
+    if (state.others.length > 0)
+      badge.dataset['others'] = state.others.map((o) => o.tilesetId).join(' ');
+    else delete badge.dataset['others'];
     badge.dataset['painted'] = String(state.painted);
     badge.dataset['attached'] = String(state.attached);
     // Lu par `?debug-surface` et par l'e2e : la finesse SERVIE, en pixels sur 360°.
@@ -1044,8 +1079,16 @@ function formatResolution(metres: number): string {
   if (!Number.isFinite(metres)) return 'n/a';
   const length = convertHeightKm(metres / 1000);
   const small = length.unit === 'm' || length.unit === 'ft';
-  const text = small
-    ? String(Math.round(length.value))
-    : decimals(length.value, length.value >= 10 ? 0 : 1);
+  // Sous l'unité, des décimales : une orthophoto à 0,3 m s'affichait « 0 m/pixel ».
+  const digits = small
+    ? length.value >= 10
+      ? 0
+      : length.value >= 1
+        ? 1
+        : 2
+    : length.value >= 10
+      ? 0
+      : 1;
+  const text = decimals(length.value, digits);
   return `${text} ${length.unit}`;
 }

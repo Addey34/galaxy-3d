@@ -431,6 +431,7 @@ export const ptBR: Record<MessageKey, string> = {
     'exibida {factor} vezes maior que o mosaico publicado ({published} px/grau)',
   'surface.imagery.details': 'Detalhes',
   'surface.imagery.hideDetails': 'Ocultar detalhes',
+  'surface.imagery.also': 'Também na tela: {title} · {period}',
   'surface.imagery.oceanMatched': 'cor do oceano levada à da textura de base',
   'surface.relief.headline': 'Relevo {title} a {resolution}/pixel',
   'surface.relief.area': 'área nomeada {name}',

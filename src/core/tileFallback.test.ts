@@ -98,3 +98,31 @@ describe("l'index de couverture (sans produit des listes)", () => {
     }
   });
 });
+
+describe('la couverture d’une autre source', () => {
+  it('se demande AVANT l’ancêtre ordinaire, et seulement sous une feuille découverte', () => {
+    const leaf = t(16, 800, 1600);
+    const coverLevelAt = () => 13;
+    expect(
+      fallbackAncestors({ ...base, leaves: [leaf], coverLevelAt })
+    ).toEqual([t(13, 100, 200)]);
+    expect(
+      fallbackAncestors({ ...base, leaves: [t(17, 1600, 3200)], coverLevelAt })
+    ).toEqual([t(13, 100, 200), t(14, 200, 400)]);
+    expect(
+      fallbackAncestors({
+        ...base,
+        leaves: [leaf],
+        coverLevelAt,
+        solid: [t(13, 100, 200)],
+      })
+    ).toEqual([]);
+    expect(
+      fallbackAncestors({
+        ...base,
+        leaves: [leaf],
+        coverLevelAt: () => null,
+      })
+    ).toEqual([t(13, 100, 200)]);
+  });
+});

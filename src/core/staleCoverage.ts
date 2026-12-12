@@ -33,6 +33,11 @@ export interface TileFailure {
   failures: number;
   /** Le service a dit que la tuile n'existe pas (404, 410). */
   confirmed: boolean;
+  /**
+   * Parmi les échecs, ceux où le service n'a RIEN répondu (échéance, `core/loadDeadline`). Un silence n'a rien
+   * dit de la tuile : il ne prouve jamais son absence, si souvent qu'il se répète.
+   */
+  silences?: number;
 }
 
 export type MissingLeafWait = 'latency' | 'transient' | 'absent';
@@ -42,7 +47,10 @@ export function classifyMissingLeaf(
   failure: TileFailure | undefined
 ): MissingLeafWait {
   if (!failure) return 'latency';
-  if (failure.confirmed || failure.failures >= STALE_CONFIRMED_FAILURES)
+  if (
+    failure.confirmed ||
+    failure.failures - (failure.silences ?? 0) >= STALE_CONFIRMED_FAILURES
+  )
     return 'absent';
   return 'transient';
 }

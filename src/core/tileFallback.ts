@@ -93,6 +93,12 @@ export interface FallbackOptions {
   /** Niveaux au-dessus de la feuille (0 : aucun repli). */
   levels: number;
   max: number;
+  /**
+   * Niveau d'une SECONDE couverture, d'une autre source, à demander d'abord sous cette feuille, ou `null`
+   * (GAL-SURFACE-STREAMING-RESILIENCE-001) : une feuille d'imagerie régionale a ses ancêtres chez le MÊME
+   * fournisseur ; si lui se tait, seule la mosaïque de base peut couvrir ce sol.
+   */
+  coverLevelAt?(leaf: TileIndex): number | null;
 }
 
 export function fallbackAncestors(options: FallbackOptions): TileIndex[] {
@@ -102,18 +108,27 @@ export function fallbackAncestors(options: FallbackOptions): TileIndex[] {
   const covered = coverageIndex(solid, firstDrawableLevel);
   const out: TileIndex[] = [];
   const seen = new Set<string>();
-  for (const leaf of leaves) {
-    if (painted(leaf)) continue;
-    if (covered.coarserOrSelf(leaf) !== null || covered.hasFiner(leaf))
-      continue;
-    const level = Math.max(firstDrawableLevel, leaf.level - levels);
-    if (level >= leaf.level) continue;
+  const uncovered = leaves.filter(
+    (leaf) =>
+      !painted(leaf) &&
+      covered.coarserOrSelf(leaf) === null &&
+      !covered.hasFiner(leaf)
+  );
+  const push = (leaf: TileIndex, level: number): void => {
+    if (level < firstDrawableLevel || level >= leaf.level) return;
     const ancestor = ancestorAt(leaf, level);
     const key = keyOf(ancestor);
-    if (seen.has(key) || leafKeys.has(key)) continue;
+    if (seen.has(key) || leafKeys.has(key) || out.length >= max) return;
     seen.add(key);
     out.push(ancestor);
-    if (out.length >= max) break;
-  }
+  };
+  // Les couvertures d'une autre source d'abord : ce sont elles qui tiennent si la source des feuilles se tait.
+  if (options.coverLevelAt)
+    for (const leaf of uncovered) {
+      const level = options.coverLevelAt(leaf);
+      if (level !== null) push(leaf, level);
+    }
+  for (const leaf of uncovered)
+    push(leaf, Math.max(firstDrawableLevel, leaf.level - levels));
   return out;
 }

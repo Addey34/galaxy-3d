@@ -435,6 +435,7 @@ export const es: Record<MessageKey, string> = {
     'mostrada {factor} veces más grande que el mosaico publicado ({published} px/grado)',
   'surface.imagery.details': 'Detalles',
   'surface.imagery.hideDetails': 'Ocultar detalles',
+  'surface.imagery.also': 'También en pantalla: {title} · {period}',
   'surface.imagery.oceanMatched':
     'color del océano llevado al de la textura de base',
   'surface.relief.headline': 'Relieve {title} a {resolution}/píxel',

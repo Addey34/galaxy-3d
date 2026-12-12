@@ -1023,6 +1023,16 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'injection GLSL de la perspective aérienne (`aerialPerspective.ts`), partagée par `skyLayer` et `aerialPrecompile`, deux morceaux hors démarrage : Rollup en fait un morceau commun. Même condition de chargement que `skyLayer`.",
   },
   {
+    chunk: 'fetchRetry',
+    reason:
+      'lecture de `Retry-After`, partagée par les moteurs de surfaces et les bâtiments, tous chargés à l’approche (GAL-SURFACE-STREAMING-RESILIENCE-001).',
+  },
+  {
+    chunk: 'loadDeadline',
+    reason:
+      'durée bornée des chargements de surfaces (tuiles, relief, manifestes, jours publiés), demandée avec eux, jamais au démarrage (GAL-SURFACE-STREAMING-RESILIENCE-001).',
+  },
+  {
     chunk: 'PlanetarySurfaceEngine',
     reason:
       "l'imagerie de surface n'est demandée qu'à l'approche d'un corps qui déclare un jeu de tuiles, jamais au démarrage ni au-dessus de 6 rayons apparents (lot 9, phase 9C).",

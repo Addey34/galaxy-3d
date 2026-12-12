@@ -31,6 +31,7 @@ import { setCompareMap } from './compareMaterial';
 import { tileFadeOpacity } from '@/core/tileFade';
 
 import { buildTilePatch, type PatchHeights } from '@/core/tilePatch';
+import { clipTriangles, uncoveredBuckets } from '@/core/tileClip';
 import {
   tileBounds,
   type TileBounds,
@@ -67,6 +68,10 @@ export class SurfaceTile {
     target: EdgeFade;
   } | null = null;
   private readonly _geometry: THREE.BufferGeometry;
+  /** Tous les triangles du carreau : l'index dessiné en est un extrait (`setCover`). */
+  private readonly _triangles: Uint32Array;
+  private _coverKey = '';
+  private _clippedAway = false;
   private readonly _material: THREE.Material;
   private readonly _baseTransparent: boolean;
   private _texture: THREE.Texture | null = null;
@@ -139,6 +144,7 @@ export class SurfaceTile {
       new THREE.BufferAttribute(patch.normals, 3)
     );
     this._geometry.setAttribute('uv', new THREE.BufferAttribute(patch.uvs, 2));
+    this._triangles = patch.indices.slice();
     this._geometry.setIndex(new THREE.BufferAttribute(patch.indices, 1));
     this._geometry.computeBoundingSphere();
     this._material = params.material;
@@ -288,6 +294,31 @@ export class SurfaceTile {
     );
     this._syncTransparency();
     return before !== f.side.toArray().join() + f.corner.toArray().join();
+  }
+
+  /**
+   * Ne plus dessiner ce que des carreaux plus fins recouvrent (`core/tileClip`) ; une liste vide rend le carreau
+   * entier. `key` nomme cet ensemble de recouvrement : le même ne refait aucun travail. L'index est réécrit dans
+   * son tampon, sans allocation GPU.
+   */
+  setCover(key: string, covers: readonly TileBounds[]): void {
+    if (key === this._coverKey) return;
+    this._coverKey = key;
+    const index = this._geometry.getIndex()!;
+    const kept = clipTriangles(
+      this._triangles,
+      this._geometry.getAttribute('uv').array,
+      uncoveredBuckets(this.bounds, covers),
+      index.array as Uint32Array
+    );
+    index.needsUpdate = true;
+    this._clippedAway = kept === 0;
+    this._geometry.setDrawRange(0, kept);
+  }
+
+  /** Entièrement recouvert : le carreau ne dessine plus rien. */
+  get clippedAway(): boolean {
+    return this._clippedAway;
   }
 
   /** Lève la rétention : le fondu commence à `nowMs`, le même instant pour tout le groupe. */

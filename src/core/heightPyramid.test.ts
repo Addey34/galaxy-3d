@@ -84,15 +84,14 @@ describe('fenêtre d’échantillons', () => {
     });
   });
 
-  it('refuse un carreau trop fin pour la tuile de hauteurs', () => {
-    // 2^9 = 512 découpes pour 256 intervalles : il faudrait interpoler, donc inventer.
-    expect(
-      heightWindow(
-        { level: 13, row: 0, column: 0 },
-        { level: 4, row: 0, column: 0 },
-        257
-      )
-    ).toBeNull();
+  it('place un carreau plus fin qu’un intervalle ENTRE deux échantillons, sans le rendre plat', () => {
+    // 2^9 = 512 découpes pour 256 intervalles : un carreau en couvre la moitié d'un.
+    const height = { level: 4, row: 0, column: 0 };
+    const a = heightWindow({ level: 13, row: 0, column: 0 }, height, 257);
+    const b = heightWindow({ level: 13, row: 0, column: 1 }, height, 257);
+    expect(a).toEqual({ x0: 0, y0: 0, span: 0.5 });
+    expect(b?.x0).toBe(a!.x0 + a!.span);
+    expect(patchSegments(a!.span, 32)).toBe(1);
   });
 });
 

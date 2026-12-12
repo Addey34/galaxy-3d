@@ -43,6 +43,13 @@ import {
   STALE_CROSS_GRID_MAX_MS,
   keepStaleUnderMissing,
 } from '@/core/staleCoverage';
+import { parseRetryAfter, RATE_LIMIT_FLOOR_MS } from '@/core/fetchRetry';
+import {
+  loadDeadline,
+  LoadTimeoutError,
+  withDeadline,
+} from '@/core/loadDeadline';
+import { ProviderHealth, providerOf } from '@/core/providerHealth';
 import {
   ancestorAt,
   coverageIndex,
@@ -239,6 +246,21 @@ export interface SurfaceImageryState {
    * attribution est exigée au même titre que celle de l'édition principale.
    */
   compare: SurfaceCompareState | null;
+  /**
+   * Les AUTRES jeux visibles en même temps que celui que le titre nomme (l'ancien jour encore à l'écran sous la
+   * mosaïque, la base autour d'une orthophoto) : leur nom, leur date et leur crédit sont dus comme les siens.
+   */
+  others: readonly SurfaceSourceState[];
+}
+
+/** Un jeu visible à côté de celui du titre. */
+export interface SurfaceSourceState {
+  tilesetId: string;
+  title: string;
+  credit: string;
+  acquired: { from: number; to: number };
+  acquiredBasis: AcquiredBasis | null;
+  day: string | null;
 }
 
 /** Ce que le bandeau et le rideau disent de l'édition comparée. */
@@ -312,13 +334,16 @@ export interface RegionalBinding {
 
 export type TileFetcher = (
   url: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  /** À appeler quand la réponse commence à arriver : le délai du corps et du décodage part de là. */
+  onHeaders?: () => void
 ) => Promise<ImageBitmap>;
 
 /** Récupération d'une tuile de hauteurs : isolée pour la même raison. */
 export type HeightFetcher = (
   url: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  onHeaders?: () => void
 ) => Promise<ArrayBuffer>;
 
 /**
@@ -329,7 +354,9 @@ export type HeightFetcher = (
 export class TileHttpError extends Error {
   constructor(
     readonly status: number,
-    url: string
+    url: string,
+    /** Le `Retry-After` de la réponse, quand il est lisible (`core/fetchRetry`). */
+    readonly retryAfterMs: number | null = null
   ) {
     super(`tuile ${status} : ${url}`);
     this.name = 'TileHttpError';
@@ -391,14 +418,23 @@ export const defaultHoleDetector: TileHoleDetector = (bitmap) => {
 /** Un manque d'imagerie régionale : la tuile se montre avec l'image de la base. */
 class RegionalMiss extends Error {}
 
-export const defaultFetcher: TileFetcher = async (url, signal) => {
+function httpError(response: Response, url: string): TileHttpError {
+  return new TileHttpError(
+    response.status,
+    url,
+    parseRetryAfter(response.headers?.get?.('retry-after'), Date.now())
+  );
+}
+
+export const defaultFetcher: TileFetcher = async (url, signal, onHeaders) => {
   const response = await fetch(url, {
     signal,
     mode: 'cors',
     credentials: 'omit',
   });
+  onHeaders?.();
   if (!response.ok) {
-    throw new TileHttpError(response.status, url);
+    throw httpError(response, url);
   }
   // `imageOrientation: 'flipY'` n'est PAS cosmétique : Three.js ignore `Texture.flipY` pour un
   // ImageBitmap (l'orientation doit être décidée à la création, pas à l'envoi au GPU). Sans
@@ -409,10 +445,11 @@ export const defaultFetcher: TileFetcher = async (url, signal) => {
   });
 };
 
-const defaultHeightFetcher: HeightFetcher = async (url, signal) => {
+const defaultHeightFetcher: HeightFetcher = async (url, signal, onHeaders) => {
   const response = await fetch(url, { signal, credentials: 'omit' });
+  onHeaders?.();
   if (!response.ok) {
-    throw new Error(`hauteurs ${response.status} : ${url}`);
+    throw httpError(response, url);
   }
   return response.arrayBuffer();
 };
@@ -455,8 +492,19 @@ export class PlanetarySurfaceEngine {
    */
   private readonly _served = new WeakMap<
     SurfaceTile,
-    { regional: RegionalBinding | null; dataLevel: number }
+    {
+      regional: RegionalBinding | null;
+      dataLevel: number;
+      /** Le jeu dont l'image est posée sur le carreau (une région : sa fiche, sur la grille de la base). */
+      tileset: SurfaceTileset;
+    }
   >();
+  /** Silences et `Retry-After` de chaque hôte de tuiles : survit aux changements de corps et de jeu. */
+  private readonly _health = new ProviderHealth();
+  /** L'hôte de chaque chargement en vol, pour compter ses places. */
+  private readonly _providerOfLoad = new WeakMap<AbortController, string>();
+  /** Ce qui était visible au dernier calcul des recouvrements : rien à refaire tant que c'est pareil. */
+  private _coverSignature = '';
   /** Niveau de finesse que le plancher d'approche a déclaré au corps (jamais subi à la baisse d'un coup). */
   private _floorLevel = 0;
   private _floorDecayAtMs = 0;
@@ -507,7 +555,15 @@ export class PlanetarySurfaceEngine {
    */
   private readonly _failed = new Map<
     string,
-    { at: number; failures: number; confirmed: boolean }
+    {
+      at: number;
+      failures: number;
+      confirmed: boolean;
+      /** Parmi les échecs, les échéances sans réponse. */
+      silences: number;
+      /** Jamais avant cet instant (`Retry-After`). */
+      holdUntil: number;
+    }
   >();
 
   private _state: SurfaceImageryState | null = null;
@@ -528,7 +584,7 @@ export class PlanetarySurfaceEngine {
   /** Les tuiles de hauteurs en échec : l'instant et le compte, pour un retard qui double (`core/tileRetry`). */
   private readonly _heightFailed = new Map<
     string,
-    { at: number; failures: number }
+    { at: number; failures: number; silences: number; holdUntil: number }
   >();
   /** Vrai une fois la caméra entrée : la frontière de SORTIE est alors plus lointaine (hystérésis). */
   private _engaged = false;
@@ -551,6 +607,7 @@ export class PlanetarySurfaceEngine {
   private readonly _fetchTile: TileFetcher;
   private readonly _hasHoles: TileHoleDetector;
   private readonly _fetchHeights: HeightFetcher;
+  private readonly _onTimeout: () => void;
   private readonly _onState: (state: SurfaceImageryState | null) => void;
   private readonly _onImageryWidthChanged: () => void;
 
@@ -588,6 +645,8 @@ export class PlanetarySurfaceEngine {
     fetchTile?: TileFetcher;
     hasHoles?: TileHoleDetector;
     fetchHeights?: HeightFetcher;
+    /** Une tuile d'imagerie a expiré sans réponse (`core/loadDeadline`). */
+    onTimeout?: () => void;
     /**
      * Niveaux au-dessus d'une feuille découverte où chercher son ancêtre de repli (0 : aucun) ; défaut
      * `FALLBACK_LEVELS` (3, ou `?surface-fallback=` dans l'adresse). Les essais d'un AUTRE mécanisme
@@ -601,6 +660,7 @@ export class PlanetarySurfaceEngine {
     this._fetchTile = options.fetchTile ?? defaultFetcher;
     this._hasHoles = options.hasHoles ?? defaultHoleDetector;
     this._fetchHeights = options.fetchHeights ?? defaultHeightFetcher;
+    this._onTimeout = options.onTimeout ?? (() => undefined);
     this._onState = options.onState ?? (() => undefined);
     this._onImageryWidthChanged =
       options.onImageryWidthChanged ?? (() => undefined);
@@ -1239,7 +1299,8 @@ export class PlanetarySurfaceEngine {
       if (
         this._tiles.has(key) ||
         this._pending.has(key) ||
-        this._isFailedRecently(key)
+        this._isFailedRecently(key) ||
+        this._health.held(this._providerFor(index), nowMs)
       )
         continue;
       this._queue.push(index);
@@ -1261,6 +1322,7 @@ export class PlanetarySurfaceEngine {
     }
     this._pump();
 
+    this._updateClipping();
     this._declareImageryWidth(centre, level);
     this._publishState(tileset, level, tiles.length, centre);
     this._updateCoverageFeather(tileset);
@@ -1319,6 +1381,74 @@ export class PlanetarySurfaceEngine {
     return material;
   }
 
+  /**
+   * La finesse de ce qu'un carreau MONTRE, en degrés par pixel : son échantillonnage, borné par la finesse que la
+   * source publie (un niveau qui agrandit la mosaïque n'ajoute aucun détail).
+   */
+  private _shownDegPerPx(tile: SurfaceTile): number {
+    const served = this._served.get(tile);
+    if (!served) return Number.POSITIVE_INFINITY;
+    return Math.max(
+      360 / pyramidWidthPx(served.dataLevel, served.tileset.matrix),
+      1 / served.tileset.publishedPixelsPerDegree
+    );
+  }
+
+  /**
+   * LE PLUS FIN GAGNE (`core/tileClip`) : chaque carreau cesse de dessiner ce que des carreaux visibles, opaques et
+   * plus fins recouvrent. À finesse égale, le jeu courant l'emporte sur l'ancien, puis le niveau le plus profond.
+   */
+  private _updateClipping(): void {
+    // Ne recouvre que ce qui cache : visible et fondu fini. Un bord qui s'efface (`core/coverageFeather`) compte
+    // aussi : il ne s'efface que là où aucune tuile visible ne prolonge la couverture, et l'écarter laissait les
+    // deux reliefs se disputer la profondeur en plaques dentelées (mesuré à l'écran, Rome, 300 à 1 200 km).
+    const hides = (tile: SurfaceTile): boolean =>
+      !tile.fading && tile.mesh.visible;
+    let signature = this._prefix();
+    for (const tile of this._tiles.values())
+      signature += `${tile.mesh.id}${hides(tile) ? '+' : '-'}`;
+    if (signature === this._coverSignature) return;
+    this._coverSignature = signature;
+    const current = this._prefix();
+    const entries = [...this._tiles].map(([key, tile]) => ({
+      tile,
+      degPerPx: this._shownDegPerPx(tile),
+      current: key.startsWith(current),
+    }));
+    const solid = entries
+      .filter((e) => hides(e.tile))
+      .sort((a, b) => a.degPerPx - b.degPerPx);
+    for (const target of entries) {
+      const covers: SurfaceTile[] = [];
+      const own = target.tile.bounds;
+      for (const cover of solid) {
+        if (cover.degPerPx > target.degPerPx * (1 + 1e-9)) break;
+        if (cover === target) continue;
+        // Un carreau PLAT est à l'altitude de référence, à des kilomètres du sol mesuré : il ne découpe jamais
+        // un carreau qui porte le relief.
+        if (target.tile.hasHeights && !cover.tile.hasHeights) continue;
+        const wins =
+          cover.degPerPx < target.degPerPx * (1 - 1e-9) ||
+          (cover.current !== target.current
+            ? cover.current
+            : cover.tile.level > target.tile.level);
+        const b = cover.tile.bounds;
+        if (
+          wins &&
+          b.west < own.east - 1e-9 &&
+          b.east > own.west + 1e-9 &&
+          b.south < own.north - 1e-9 &&
+          b.north > own.south + 1e-9
+        )
+          covers.push(cover.tile);
+      }
+      target.tile.setCover(
+        covers.map((tile) => tile.mesh.id).join(','),
+        covers.map((tile) => tile.bounds)
+      );
+    }
+  }
+
   private _publishState(
     tileset: SurfaceTileset,
     level: number,
@@ -1335,33 +1465,81 @@ export class PlanetarySurfaceEngine {
         ? null
         : this._heights.manifest.datumRadiusKm + ground / 1000;
     this._host?.setMeasuredGroundRadiusKm?.(this._measuredGroundKm);
-    // Le bandeau dit ce qui est PEINT : tant qu'aucun carreau du jeu courant ne l'est, ce sont
-    // ceux de la génération précédente qu'on voit, et c'est elle qu'il décrit.
     // Les carreaux VOULUS déjà peints (plusieurs niveaux depuis le quadtree) ; à défaut, ceux
     // de la génération précédente encore en place.
     let painted = 0;
-    let compare = this._compare;
     for (const key of this._wanted) if (this._tiles.has(key)) painted += 1;
     painted += this._leavesUnderAncestor;
-    if (painted === 0 && this._staleTileset) {
-      tileset = this._staleTileset;
-      compare = this._staleCompare;
+    if (painted === 0 && this._staleTileset)
       for (const key of this._tiles.keys())
         if (!key.startsWith(this._prefix())) painted += 1;
-    }
 
-    // Le bandeau nomme la source qui sert le carreau sous la caméra : au-delà de la base, la
-    // source régionale (lot 53, pas 4), avec sa grille de base pour la finesse affichée ; un
-    // carreau au-delà de la base qu'elle ne sert pas montre l'image de la base à son niveau
-    // maximal, et c'est ce niveau que le bandeau annonce.
-    const shown = painted > 0 ? this._shownUnder(centre, level) : null;
-    if (shown?.regional) {
-      tileset = { ...shown.regional.tileset, matrix: tileset.matrix };
-      level = shown.dataLevel;
+    // Le bandeau dit ce qui se VOIT : les carreaux francs (visibles, opaques, pas entièrement recouverts), des
+    // deux générations. Un carreau retenu à l'opacité 0 ou en fondu ne montre pas encore sa source : la nommer
+    // annonçait la mosaïque nette quand tout l'écran portait encore l'ancienne image.
+    const current = this._prefix();
+    const visible = [...this._tiles].flatMap(([key, tile]) => {
+      const served = this._served.get(tile);
+      return served && !tile.fading && tile.mesh.visible && !tile.clippedAway
+        ? [
+            {
+              tile,
+              served,
+              current: key.startsWith(current),
+              degPerPx: this._shownDegPerPx(tile),
+            },
+          ]
+        : [];
+    });
+    // Le titre : le plus fin sous la visée ; à défaut, le plus GROSSIER de ceux qui se voient, pour ne jamais
+    // annoncer plus fin que l'image.
+    const under = visible
+      .filter((e) => boundsContain(e.tile.bounds, centre))
+      .sort(
+        (a, b) =>
+          a.degPerPx - b.degPerPx || Number(b.current) - Number(a.current)
+      );
+    const shown =
+      under[0] ?? [...visible].sort((a, b) => b.degPerPx - a.degPerPx)[0];
+    let compare = this._compare;
+    let regional = false;
+    if (shown) {
+      if (!shown.current) compare = this._staleCompare;
+      tileset = shown.served.tileset;
+      level = shown.served.dataLevel;
+      regional = shown.served.regional !== null;
     } else {
-      // Ni région peinte ni carreau lisible : la base, à son niveau maximal au plus. Un carreau qui
-      // montre un morceau de l'ancêtre de la base annonce le niveau de CET ancêtre.
-      level = Math.min(shown ? shown.dataLevel : level, tileset.maxLevel);
+      // Rien n'est encore FRANC (le tout premier fondu, où l'on ne voit que la sphère livrée) : le jeu et le niveau
+      // des carreaux posés, qui sont en train d'apparaître.
+      if (
+        ![...this._wanted].some((key) => this._tiles.has(key)) &&
+        this._staleTileset
+      ) {
+        tileset = this._staleTileset;
+        compare = this._staleCompare;
+      }
+      const posed = painted > 0 ? this._shownUnder(centre, level) : null;
+      if (posed?.regional) {
+        tileset = posed.tileset;
+        regional = true;
+      }
+      level = posed ? posed.dataLevel : level;
+    }
+    // Une région sert au-delà de la base ; une mosaïque jamais au-delà de son niveau maximal.
+    if (!regional) level = Math.min(level, tileset.maxLevel);
+    const others = new Map<string, SurfaceSourceState>();
+    for (const { served } of visible) {
+      const set = served.tileset;
+      const id = `${set.id}|${set.day ?? ''}`;
+      if (set.id === tileset.id && set.day === tileset.day) continue;
+      others.set(id, {
+        tilesetId: set.id,
+        title: set.title,
+        credit: set.credit,
+        acquired: set.acquired,
+        acquiredBasis: set.acquiredBasis ?? null,
+        day: set.day ?? null,
+      });
     }
     const next: SurfaceImageryState = {
       body: tileset.body,
@@ -1401,10 +1579,15 @@ export class PlanetarySurfaceEngine {
             edition: compare.edition ?? null,
           }
         : null,
+      others: [...others.keys()].sort().map((id) => others.get(id)!),
     };
+    const sourcesOf = (state: SurfaceImageryState): string =>
+      state.others.map((o) => `${o.tilesetId}|${o.day ?? ''}`).join(';');
     if (
       this._state &&
       this._state.tilesetId === next.tilesetId &&
+      this._state.day === next.day &&
+      sourcesOf(this._state) === sourcesOf(next) &&
       this._state.level === next.level &&
       this._state.painted === next.painted &&
       this._state.requested === next.requested &&
@@ -1431,7 +1614,11 @@ export class PlanetarySurfaceEngine {
   private _shownUnder(
     centre: { latitudeDeg: number; longitudeDeg: number },
     fromLevel: number
-  ): { regional: RegionalBinding | null; dataLevel: number } | null {
+  ): {
+    regional: RegionalBinding | null;
+    dataLevel: number;
+    tileset: SurfaceTileset;
+  } | null {
     const tileset = this._tileset;
     if (!tileset) return null;
     let finest = Math.max(fromLevel, tileset.maxLevel);
@@ -1722,7 +1909,15 @@ export class PlanetarySurfaceEngine {
       if (level !== null && level < leaf.level) this._leavesUnderAncestor += 1;
     }
     if (this._fallbackLevels <= 0) return [];
+    const tileset = this._tileset;
     return fallbackAncestors({
+      // Sous une feuille régionale, la mosaïque de BASE d'abord : elle couvre même si la région se tait.
+      ...(tileset && this._activeRegionals().length > 0
+        ? {
+            coverLevelAt: (leaf: TileIndex) =>
+              this._servingRegional(leaf, tileset) ? tileset.maxLevel : null,
+          }
+        : {}),
       leaves: tiles,
       painted: (index) => this._tiles.has(this._key(index)),
       solid,
@@ -1896,7 +2091,7 @@ export class PlanetarySurfaceEngine {
       heights.manifest.samples
     );
     if (!window) return null;
-    const tile = await this._heightTile(source.index);
+    const tile = await this._heightUnlessSilent(source.index);
     if (!tile) return null;
 
     const segments = patchSegments(window.span, MAX_TILE_SEGMENTS);
@@ -1916,7 +2111,7 @@ export class PlanetarySurfaceEngine {
     let highest = Number.NEGATIVE_INFINITY;
     for (let j = -1; j <= segments + 1; j += 1) {
       for (let i = -1; i <= segments + 1; i += 1) {
-        const metres = this._sampleAcrossTiles(
+        const metres = this._sampleBetween(
           source.index,
           tile,
           window.x0 + i * step,
@@ -1984,7 +2179,31 @@ export class PlanetarySurfaceEngine {
           continue;
         wanted.push(neighbour);
       }
-    await Promise.all(wanted.map((neighbour) => this._heightTile(neighbour)));
+    await Promise.all(
+      wanted.map((neighbour) => this._heightUnlessSilent(neighbour))
+    );
+  }
+
+  /**
+   * L'altitude à une position quelconque de la tuile : entre deux échantillons (un carreau plus fin qu'eux),
+   * l'interpolation des quatre voisins.
+   */
+  private _sampleBetween(
+    index: TileIndex,
+    tile: HeightTile,
+    x: number,
+    y: number
+  ): number {
+    const left = Math.floor(x);
+    const top = Math.floor(y);
+    const fx = x - left;
+    const fy = y - top;
+    if (fx === 0 && fy === 0) return this._sampleAcrossTiles(index, tile, x, y);
+    const at = (column: number, row: number): number =>
+      this._sampleAcrossTiles(index, tile, column, row);
+    const upper = at(left, top) * (1 - fx) + at(left + 1, top) * fx;
+    const lower = at(left, top + 1) * (1 - fx) + at(left + 1, top + 1) * fx;
+    return upper * (1 - fy) + lower * fy;
   }
 
   /**
@@ -2101,6 +2320,18 @@ export class PlanetarySurfaceEngine {
     };
   }
 
+  /**
+   * La hauteur qu'un carreau d'IMAGERIE attend. Une tuile de hauteurs qui s'est déjà tue est redemandée sans
+   * qu'il l'attende : sinon chaque reprise gardait toutes les places d'imagerie jusqu'à l'échéance.
+   */
+  private _heightUnlessSilent(index: TileIndex): Promise<HeightTile | null> {
+    const key = tileKey(index);
+    if ((this._heightFailed.get(key)?.silences ?? 0) === 0)
+      return this._heightTile(index);
+    void this._heightTile(index);
+    return Promise.resolve(this._heightTiles.get(key) ?? null);
+  }
+
   /** Une tuile de hauteurs, du cache ou du réseau. `null` si elle a échoué. */
   private async _heightTile(index: TileIndex): Promise<HeightTile | null> {
     const heights = this._heights;
@@ -2115,16 +2346,19 @@ export class PlanetarySurfaceEngine {
     const failure = this._heightFailed.get(key);
     if (
       failure &&
-      isTileRetryPending(failure.at, failure.failures, performance.now())
+      (performance.now() < failure.holdUntil ||
+        isTileRetryPending(failure.at, failure.failures, performance.now()))
     )
       return null;
     let pending = this._heightPending.get(key);
     if (!pending) {
       const signal = token!.signal;
       const url = heightTilePath(heights.manifest, index);
-      pending = this._fetchHeights(url, signal).then((bytes) =>
-        decodeHeightTile(bytes, index)
-      );
+      pending = withDeadline(
+        signal,
+        loadDeadline(failure?.silences ?? 0),
+        (child, onHeaders) => this._fetchHeights(url, child, onHeaders)
+      ).then((bytes) => decodeHeightTile(bytes, index));
       // Un échec est celui de la REQUÊTE, compté ici UNE fois, quel que soit le nombre de
       // consommateurs qui attendent la même promesse (sinon trois attentes triplaient le
       // décompte : le retard de 8 s passait à 32 s dès le premier échec).
@@ -2134,9 +2368,18 @@ export class PlanetarySurfaceEngine {
           this._heightAbort !== token
         )
           return;
+        const previous = this._heightFailed.get(key);
+        const now = performance.now();
         this._heightFailed.set(key, {
-          at: performance.now(),
-          failures: (this._heightFailed.get(key)?.failures ?? 0) + 1,
+          at: now,
+          failures: (previous?.failures ?? 0) + 1,
+          silences:
+            (previous?.silences ?? 0) +
+            (error instanceof LoadTimeoutError ? 1 : 0),
+          holdUntil:
+            error instanceof TileHttpError && error.retryAfterMs !== null
+              ? now + error.retryAfterMs
+              : -Infinity,
         });
         Logger.warn(
           `[Surface] hauteurs non chargées : ${(error as Error)?.message}`
@@ -2234,16 +2477,81 @@ export class PlanetarySurfaceEngine {
   private _isFailedRecently(key: string): boolean {
     const entry = this._failed.get(key);
     if (entry === undefined) return false;
-    return isTileRetryPending(entry.at, entry.failures, performance.now());
+    const now = performance.now();
+    return (
+      now < entry.holdUntil || isTileRetryPending(entry.at, entry.failures, now)
+    );
   }
 
+  /** L'hôte qui sert cette tuile : la région qui la couvre, sinon le jeu de base. */
+  private _providerFor(index: TileIndex): string {
+    const tileset = this._tileset;
+    if (!tileset) return '';
+    const serving = this._servingRegional(index, tileset);
+    return providerOf((serving?.tileset ?? tileset).service.template);
+  }
+
+  /**
+   * Remplit les places libres, dans l'ordre de la file, en sautant les tuiles d'un hôte qui occupe déjà sa part
+   * (un hôte muet n'en garde qu'un tiers, `core/providerHealth`) ou qui a demandé d'attendre.
+   */
   private _pump(): void {
-    while (
-      this._pending.size < this._budget.maxConcurrentLoads &&
-      this._queue.length > 0
-    ) {
-      void this._load(this._queue.shift()!);
+    const max = this._budget.maxConcurrentLoads;
+    const now = performance.now();
+    while (this._pending.size < max && this._queue.length > 0) {
+      const busy = new Map<string, number>();
+      for (const controller of this._pending.values()) {
+        const provider = this._providerOfLoad.get(controller) ?? '';
+        busy.set(provider, (busy.get(provider) ?? 0) + 1);
+      }
+      const at = this._queue.findIndex((index) => {
+        const provider = this._providerFor(index);
+        return (
+          !this._health.held(provider, now) &&
+          (busy.get(provider) ?? 0) < this._health.slots(provider, max)
+        );
+      });
+      if (at < 0) return;
+      void this._load(this._queue.splice(at, 1)[0]!);
     }
+  }
+
+  /**
+   * Une tuile d'imagerie sous échéance : réseau, corps et décodage. Ce que l'hôte a fait (répondu, rien dit,
+   * demandé d'attendre) est retenu pour les suivantes.
+   */
+  private _fetchBounded(
+    url: string,
+    signal: AbortSignal,
+    silences: number
+  ): Promise<ImageBitmap> {
+    const provider = providerOf(url);
+    const startedAt = performance.now();
+    return withDeadline(
+      signal,
+      loadDeadline(Math.max(silences, this._health.silences(provider))),
+      (child, onHeaders) => this._fetchTile(url, child, onHeaders),
+      (late) => late.close?.()
+    ).then(
+      (image) => {
+        this._health.answered(provider);
+        return image;
+      },
+      (error: unknown) => {
+        const now = performance.now();
+        if (error instanceof LoadTimeoutError) {
+          this._health.silent(provider, startedAt, now);
+          this._onTimeout();
+        } else if (error instanceof TileHttpError) {
+          this._health.answered(provider);
+          const wait =
+            error.retryAfterMs ??
+            (error.status === 429 ? RATE_LIMIT_FLOOR_MS : null);
+          if (wait !== null) this._health.hold(provider, now + wait);
+        }
+        throw error;
+      }
+    );
   }
 
   private async _load(index: TileIndex): Promise<void> {
@@ -2253,7 +2561,9 @@ export class PlanetarySurfaceEngine {
     if (!tileset || !host) return;
     const key = this._key(index);
     const controller = new AbortController();
+    this._providerOfLoad.set(controller, this._providerFor(index));
     this._pending.set(key, controller);
+    const silences = this._failed.get(key)?.silences ?? 0;
     const bitmaps: ImageBitmap[] = [];
     const release = () => {
       for (const image of bitmaps) image.close?.();
@@ -2277,9 +2587,10 @@ export class PlanetarySurfaceEngine {
         const asked = crop?.ancestor ?? index;
         const [image, compareImage] = await Promise.all(
           [primary, ...(compareSet ? [compareSet] : [])].map((set) =>
-            this._fetchTile(
+            this._fetchBounded(
               tileUrl(set.service, asked),
-              controller.signal
+              controller.signal,
+              silences
             ).then((loaded) => {
               bitmaps.push(loaded);
               return loaded;
@@ -2385,6 +2696,7 @@ export class PlanetarySurfaceEngine {
         regional: usedRegional,
         // Le niveau de la donnée : celui de l'ancêtre de la base quand la tuile en montre un morceau.
         dataLevel: usedRegional || !crop ? index.level : tileset.maxLevel,
+        tileset: primary,
       });
       host.attachSpinningChild(tile.mesh);
       if (!stillWanted) {
@@ -2418,13 +2730,24 @@ export class PlanetarySurfaceEngine {
       if ((error as Error)?.name === 'AbortError') return;
       // Un échec se RETIENT : sans cela la même tuile serait redemandée à chaque frame, et
       // un service en panne recevrait soixante requêtes par seconde.
-      const failures = (this._failed.get(key)?.failures ?? 0) + 1;
+      const previous = this._failed.get(key);
+      const failures = (previous?.failures ?? 0) + 1;
+      const now = performance.now();
+      const wait = error instanceof TileHttpError ? error.retryAfterMs : null;
       // 404 et 410 : le service dit que la tuile n'existe pas, ce n'est plus une latence (`core/staleCoverage.ts`).
       const confirmed =
         error instanceof TileHttpError &&
         (error.status === 404 || error.status === 410);
       this._failed.delete(key);
-      this._failed.set(key, { at: performance.now(), failures, confirmed });
+      this._failed.set(key, {
+        at: now,
+        failures,
+        confirmed,
+        silences:
+          (previous?.silences ?? 0) +
+          (error instanceof LoadTimeoutError ? 1 : 0),
+        holdUntil: wait === null ? -Infinity : now + wait,
+      });
       if (this._failed.size > MAX_TRACKED_FAILURES) {
         const oldest = this._failed.keys().next().value;
         if (oldest !== undefined) this._failed.delete(oldest);

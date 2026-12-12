@@ -424,6 +424,7 @@ export const fr: Record<MessageKey, string> = {
     'affichée {factor} fois plus grande que la mosaïque publiée ({published} px/degré)',
   'surface.imagery.details': 'Détails',
   'surface.imagery.hideDetails': 'Masquer les détails',
+  'surface.imagery.also': 'Aussi à l’écran : {title} · {period}',
   'surface.imagery.oceanMatched':
     "couleur de l'océan ramenée à celle de la texture de base",
   'surface.relief.headline': 'Relief {title} à {resolution}/pixel',
