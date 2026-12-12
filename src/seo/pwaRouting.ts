@@ -119,6 +119,7 @@ export const LANDING_PAGE_GLOB_IGNORES: string[] = [
 const DOCUMENT_ONLY_FAMILIES = [
   { segment: 'places', depth: 2 }, // /places/moon/tycho/
   { segment: 'activities', depth: 1 }, // /activities/eclipse/
+  { segment: 'explore', depth: 0 }, // /explore/ (GAL-PUBLIC-DISCOVERY-001)
 ] as const;
 
 /** Navigations à NE PAS remplacer par l'app shell en cache. */
