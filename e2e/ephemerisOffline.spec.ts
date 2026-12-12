@@ -73,6 +73,19 @@ test('la visite de RETOUR ne demande plus un seul octet d’éphéméride', asyn
   await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
   expect(first.requests).toBeGreaterThan(0);
 
+  // Le chargement ne dépend PAS des écritures du magasin (`HorizonsEphemerisService._store`,
+  // volontairement hors de son chemin) : le chargeur disparaît AVANT qu'elles soient rangées, et
+  // un rechargement immédiat redemande les fenêtres que la file n'a pas encore atteintes. Mesuré :
+  // 94 requêtes sur 97 avec un magasin ralenti, 12 sur un EPYC 7763 de la CI (run 48901862986,
+  // vert seulement au réessai). `offlineState()` attend `whenStored()` : la section hors ligne
+  // n'écrit « holds N of M files » qu'une fois tout rangé. C'est le signal du produit, pas un
+  // délai ; l'assertion de zéro requête reste stricte.
+  await openOfflineSection(page);
+  await expect(page.locator('#offline-status')).toContainText(
+    /holds \d+ of \d+ files/,
+    { timeout: 60_000 }
+  );
+
   // Deuxième visite, même navigateur, même origine : c'est exactement ce qui coûtait
   // 987 168 octets avant cette phase.
   const second = countBinaries(page);

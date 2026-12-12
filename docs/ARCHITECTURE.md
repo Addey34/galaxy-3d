@@ -9792,6 +9792,14 @@ Marge : 31 781 o avant, 52 375 o après. Aucun plafond, aucune donnée ni la cib
 
 Pire shard nominal à 16 machines : 23,87 min pour une moyenne de 23,86 et un seuil de 24. La cible de 23 min n'est pas atteinte, et la durée de `missionJournalContext.spec.ts` est une estimation.
 
+### La publication bloquée par un rechargement trop tôt (reprise du 2026-12-12)
+
+Le run 48901862986 de `main` a refusé la publication : `e2e/ephemerisOffline.spec.ts` « la visite de RETOUR ne demande plus un seul octet d'éphéméride » n'était vert qu'au réessai (12 requêtes à la seconde visite, EPYC 7763). Cause : une course dans le test, pas dans le produit. Le chargement range ses fenêtres hors de son chemin critique (`HorizonsEphemerisService._store`, contrat des écritures chaînées), donc le chargeur disparaît avant que la file d'écritures soit vidée, et un rechargement immédiat redemande les fenêtres que la file n'a pas atteintes.
+
+Reproduit à la demande en retardant les seules écritures du magasin (enrobage de `Cache.prototype.put`, hors dépôt) : écritures de 400 ms, rechargement immédiat, 3 fenêtres rangées, 1 interrompue, 93 jamais démarrées ; la seconde visite redemande exactement les 94 absentes (97 moins 3), aucune partielle, scène juste (source JPL Horizons, aucun avis). Rechargé après la fin réelle de la persistance, le même scénario redemande 0 fenêtre. Le test ancien échoue à chaque fois avec un cache ralenti (93 requêtes reçues, 0 attendues), le test corrigé passe.
+
+Correction : le scénario attend le signal que le produit expose déjà, la section hors ligne, dont l'état (`offlineState()`) attend `whenStored()` avant d'écrire « holds N of M files ». Aucun délai, aucun changement de seuil, de délai d'attente ou de réessai ; l'assertion de zéro requête reste stricte. Garde unitaire ajoutée (`ephemerisOffline.test.ts`) : après une file interrompue, la visite suivante ne redemande que les fenêtres absentes et place les corps au même endroit, falsifiée en cassant la relecture du magasin.
+
 ### Non fait
 
 La présentation publique des expériences (porte d'entrée, README) n'est pas dans ce lot.
