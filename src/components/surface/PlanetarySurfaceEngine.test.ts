@@ -994,8 +994,12 @@ describe('changement de jour d’une couche datée', () => {
       expect(engine.state?.tilesetId).toBe('essai@2026-10-11');
       expect(engine.state?.painted).toBe(25);
     });
-    // Le 10 est parti une fois le 11 complet : pas de double couverture.
-    expect(meshes(host).length).toBe(children);
+    // Le 10 part une fois le 11 complet ET VISIBLE (son fondu fini, GAL-SURFACE-MONOTONIC-LOD-001) : pas de
+    // double couverture, mais jamais de trou pendant le fondu.
+    await vi.waitFor(() => {
+      engine.update(camera, 800);
+      expect(meshes(host).length).toBe(children);
+    });
     expect(states.every((s) => s !== null)).toBe(true);
     engine.dispose();
   });
@@ -1158,10 +1162,12 @@ describe('le rideau avant/après', () => {
     expect(engine.state?.compare?.edition).toBe(2022);
     expect(host.declared, 'aucun détachement').toEqual(declared);
     pending.splice(0).forEach((done) => done());
+    // Le rideau part avec la génération précédente, une fois la nouvelle visible (fondu fini).
     await vi.waitFor(() => {
       engine.update(camera, 800);
       expect(engine.state?.compare).toBeNull();
       expect(engine.state?.painted).toBe(25);
+      expect(meshes(host)).toHaveLength(25);
     });
     for (const mesh of meshes(host))
       expect(compareMapOf(mesh.material as THREE.Material)).toBeNull();
