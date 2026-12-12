@@ -176,6 +176,52 @@ describe('la visite de retour', () => {
     );
   });
 
+  it('après une écriture interrompue, ne redemande que les fenêtres absentes et place les corps pareil', async () => {
+    // Un rechargement avant la fin de la file d'écritures (le chargement ne les attend pas) laisse
+    // un magasin INCOMPLET : seules les premières écritures sont rangées. La visite suivante ne
+    // doit ni redemander ce qui est là, ni oublier ce qui manque, ni placer un corps ailleurs.
+    const KEPT = 5;
+    const base = fakeCache();
+    let puts = 0;
+    const interrupted: EphemerisCacheLike = {
+      ...base,
+      // Les écritures au-delà ne finissent jamais : la page est morte avant elles.
+      put: (request, response) =>
+        puts++ < KEPT
+          ? base.put(request, response)
+          : new Promise<void>(() => {}),
+    };
+    const firstLog: Served[] = [];
+    stubBrowser(serveRealEphemerides(firstLog));
+    const first = await HorizonsEphemerisService.load(
+      MANIFEST_URL,
+      bodyDynamics(CELESTIAL_CONFIG),
+      {
+        scene: sceneRequest(SCENE_DATE),
+        retryDelaysMs: [],
+        store: new EphemerisStore(interrupted),
+      }
+    );
+
+    const held = [...(await new EphemerisStore(base).inventory()).spans.keys()];
+    expect(held.length, 'quelques fenêtres rangées').toBeGreaterThan(0);
+    expect(held.length, 'pas toutes').toBeLessThan(firstLog.length);
+
+    const second = await visit(new EphemerisStore(base));
+    const asked = second.log.map((served) => served.body);
+    // Rien de ce qui est rangé n'est redemandé ; tout ce qui ne l'est pas l'est, une fois.
+    for (const file of held)
+      expect(asked.join('\n'), `${file} est rangé`).not.toContain(file);
+    expect(second.log.length).toBe(firstLog.length - held.length);
+
+    for (const name of ['mercury', 'uranus', 'mimas', 'bennu']) {
+      const before = first.getHeliocentricAU(name, SCENE_DATE);
+      const after = second.service.getHeliocentricAU(name, SCENE_DATE);
+      expect(after).not.toBeNull();
+      expect(after!.distanceTo(before!)).toBe(0);
+    }
+  });
+
   it('ne fait PAS passer une lecture du magasin pour un débit du lien', async () => {
     // Défaut vu en écrivant cette phase : des octets relus localement gonflent le débit
     // observé, donc le plafond de vitesse de lecture (lot 17D) devient plus haut que ce que
