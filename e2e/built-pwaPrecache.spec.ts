@@ -84,6 +84,7 @@ test('le parcours du build voit toutes les familles, dans les quatre langues', (
     for (const family of [
       'places/',
       'activities/',
+      'explore/',
       'missions/',
       'eclipse/',
       'flybys/',
@@ -137,6 +138,27 @@ test('les pages de formations et d’activités tolèrent paramètres, slash fin
     open.slice(0, 5),
     `${open.length} variantes recevraient l'app shell`
   ).toEqual([]);
+});
+
+test('la porte /explore/ tolère paramètres, slash final et index.html dans les quatre langues', () => {
+  // GAL-PUBLIC-DISCOVERY-001 : une page à UN niveau, que les motifs ancrés par `$` ne couvraient pas
+  // avec des paramètres (`?utm_source=`).
+  const pages = LANGS.map((lang) => `${lang}explore/index.html`);
+  for (const page of pages)
+    expect(generated, `${page} absente du build`).toContain(page);
+  const open: string[] = [];
+  for (const file of pages) {
+    const route = routeOf(file);
+    for (const variant of [
+      route,
+      route.replace(/\/$/, ''),
+      `${route}index.html`,
+      `${route}?utm_source=x&utm_medium=y`,
+      `${route.replace(/\/$/, '')}?foo=1&bar=2`,
+    ])
+      if (!denied(variant)) open.push(variant);
+  }
+  expect(open, `${open.length} variantes recevraient l'app shell`).toEqual([]);
 });
 
 test('les permaliens interactifs d’un corps avec paramètres retombent toujours sur l’app shell', () => {

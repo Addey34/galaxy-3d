@@ -54,6 +54,7 @@ function generatedDocuments(): string[] {
   const docs: string[] = [];
   for (const prefix of prefixes)
     for (const name of [
+      'explore',
       'methodology',
       'sources',
       'missions',
@@ -257,9 +258,10 @@ async function expectSeparatedLanguages(page: Page, path: string) {
 test.describe('pages générées, à 390 px', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('la dérivation trouve les sept documents dans les quatre langues', () => {
+  test('la dérivation trouve chaque famille dans les quatre langues', () => {
     // Un compte, pour qu'une langue perdue se voie ici plutôt que par l'absence d'un scénario.
-    expect(DOCUMENTS.length).toBe(44);
+    expect(DOCUMENTS.length).toBe(48);
+    expect(DOCUMENTS).toContain('fr/explore');
     expect(PLACE_PAGES.length).toBe(4);
     expect(ACTIVITY_PAGES.length).toBe(20);
     expect(DOCUMENTS).toContain('pt-br/activities');

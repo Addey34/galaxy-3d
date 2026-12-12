@@ -1651,6 +1651,29 @@ function bodyLandingPages() {
             )
           )
         );
+        /**
+         * LA PORTE D'ENTRÉE (GAL-PRODUCT-MATURITY-002) : `/explore/`. Les visites et les expériences du
+         * laboratoire viennent de leurs registres, lus ici comme l'application les lit.
+         */
+        const exploreSeo = (await loader.ssrLoadModule(
+          '/src/seo/explorePages.ts'
+        )) as typeof import('./src/seo/explorePages');
+        const labRegistry = (await loader.ssrLoadModule(
+          '/src/ui/labExperiments.ts'
+        )) as typeof import('./src/ui/labExperiments');
+        docPages.push(
+          ...[undefined, ...OTHER_LOCALES].map((locale) =>
+            exploreSeo.explorePage(
+              {
+                origin: SITE_ORIGIN,
+                updated: sourcesUpdated,
+                tours: tourScripts.TOUR_SCRIPTS,
+                experiments: labRegistry.EXPERIMENTS,
+              },
+              locale ?? 'en'
+            )
+          )
+        );
         for (const page of docPages) {
           const dir = resolve(dist, new URL(page.canonical).pathname.slice(1));
           await mkdir(dir, { recursive: true });

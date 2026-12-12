@@ -115,6 +115,8 @@ describe('routage du service worker pour les pages d’atterrissage', () => {
       'pt-br/places/moon/tycho/index.html',
       'activities/eclipse/index.html',
       'fr/activities/seasons/index.html',
+      'explore/index.html',
+      'pt-br/explore/index.html',
       'une-famille-inventee/a/b/c/index.html',
       'jupiter/index.html',
     ];
@@ -140,6 +142,12 @@ describe('routage du service worker pour les pages d’atterrissage', () => {
       '/activities/eclipse/',
       '/activities/eclipse/index.html',
       '/activities/eclipse/?utm_campaign=y',
+      // La porte d'entrée (GAL-PUBLIC-DISCOVERY-001) : un seul niveau, donc `$` ne voyait pas ses paramètres.
+      '/explore/',
+      '/explore',
+      '/explore/index.html',
+      '/explore/?utm_source=x&utm_medium=y',
+      '/explore?foo=1&bar=2',
     ];
     for (const lang of ['', '/fr', '/es', '/pt-br'])
       for (const path of paths)
