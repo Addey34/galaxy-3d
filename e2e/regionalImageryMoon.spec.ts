@@ -99,15 +99,18 @@ test('Statio Tranquillitatis: la NAC PDS est servie sous la WAC, annoncée à la
 }) => {
   test.setTimeout(480_000);
   const { nac, credit } = await setup(page, 'serve');
+  // Le TITRE, pas le crédit : le crédit nomme toute source à l'écran, donc la région dès son premier carreau,
+  // quand le titre ne la dit que sous la visée.
   await expect
     .poll(
       async () => {
         await page.mouse.wheel(0, -12_000);
-        return (await credit.textContent().catch(() => '')) ?? '';
+        return (await headline(page).catch(() => '')) ?? '';
       },
       { timeout: 300_000, intervals: [2000] }
     )
-    .toContain(NAC_CREDIT);
+    .toContain('LROC NAC');
+  await expect(credit).toContainText(NAC_CREDIT);
   const served = nac.filter((r) => r.status === 200);
   expect(served.length).toBeGreaterThan(0);
   for (const { path } of nac) {

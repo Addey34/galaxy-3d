@@ -55,3 +55,13 @@ describe('l’ancien sol sous une feuille absente', () => {
     ).toBe(false);
   });
 });
+
+describe('un silence répété n’est pas une absence', () => {
+  it('reste un échec passager, quel que soit son nombre ; un refus net compte toujours', () => {
+    const silent = { failures: 5, confirmed: false, silences: 5 };
+    expect(classifyMissingLeaf(silent)).toBe('transient');
+    expect(classifyMissingLeaf({ ...silent, failures: 6 })).toBe('transient');
+    expect(classifyMissingLeaf({ ...silent, failures: 7 })).toBe('absent');
+    expect(classifyMissingLeaf({ ...silent, confirmed: true })).toBe('absent');
+  });
+});

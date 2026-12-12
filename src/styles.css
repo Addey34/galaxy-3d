@@ -2835,6 +2835,7 @@ body.is-capturing .sky-look {
 }
 .surface-imagery-badge.is-folded .si-detail,
 .surface-imagery-badge.is-folded .si-compare,
+.surface-imagery-badge.is-folded .si-others,
 .surface-imagery-badge.is-folded .si-relief {
   display: none;
 }
@@ -2890,7 +2891,8 @@ body.is-capturing .sky-look {
   max-width: calc(100vw - 2 * var(--edge-x) - 4.25rem);
 }
 :root[data-tour='on'] .surface-imagery-badge .si-relief,
-:root[data-tour='on'] .surface-imagery-badge .si-compare {
+:root[data-tour='on'] .surface-imagery-badge .si-compare,
+:root[data-tour='on'] .surface-imagery-badge .si-others {
   display: none;
 }
 /* RIDEAU AVANT/APRÈS (lot 50, pas 2) : la ligne n'est qu'un repère, le shader des carreaux

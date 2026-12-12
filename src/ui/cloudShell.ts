@@ -116,9 +116,11 @@ export function createCloudShell(options: {
     options.engine ??
     new PlanetarySurfaceEngine({
       budget: options.budget,
-      fetchTile: async (url, signal) => {
+      // Une tuile qui expire est une panne de la source, au même titre qu'un refus.
+      onTimeout: () => recordFetch(false),
+      fetchTile: async (url, signal, onHeaders) => {
         try {
-          const image = await defaultFetcher(url, signal);
+          const image = await defaultFetcher(url, signal, onHeaders);
           recordFetch(true);
           return image;
         } catch (error) {

@@ -13,6 +13,7 @@
  * quatre langues n'a rien à faire dans un navigateur (le défaut mesuré au lot 8). Aucun nombre
  * ici : il bouge à chaque fiche ajoutée, et il annonçait 63 pour 64 au 2026-09-28.
  */
+import { loadDeadline, withDeadline } from '@/core/loadDeadline';
 import type { AcquiredBasis } from '@/core/imageryProvenance';
 import type { ImageryTilesetProduct } from '@/registry/schema/product';
 import type { TileMatrixShape } from '@/core/tilePyramid';
@@ -373,11 +374,18 @@ export function createDatedChooser(options: {
   const now = options.now ?? (() => performance.now());
   const fetchText =
     options.fetchText ??
-    (async (url: string) => {
-      const response = await fetch(url, { credentials: 'omit' });
-      if (!response.ok) throw new Error(`jours publiés ${response.status}`);
-      return response.text();
-    });
+    // Sous échéance : tant que la liste se lit, le choix du jour attend ; muette, elle l'attendait pour toujours.
+    ((url: string) =>
+      withDeadline(
+        new AbortController().signal,
+        loadDeadline(0),
+        async (signal, onHeaders) => {
+          const response = await fetch(url, { credentials: 'omit', signal });
+          onHeaders();
+          if (!response.ok) throw new Error(`jours publiés ${response.status}`);
+          return response.text();
+        }
+      ));
   const warn = options.warn ?? ((message: string) => Logger.warn(message));
   const mosaics = options.mosaics ?? SURFACE_TILESETS;
   const chains: ReadonlyMap<string, readonly SurfaceTileset[]> =

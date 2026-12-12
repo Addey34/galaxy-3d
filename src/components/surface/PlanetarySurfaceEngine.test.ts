@@ -1047,7 +1047,9 @@ describe('changement de jour d’une couche datée', () => {
     // Les 25 carreaux du 1er, plus les 3 du jour courant : jamais l'accumulation (55 sinon).
     expect(meshes(host).length).toBe(28);
     engine.update(camera, 800);
-    expect(engine.state?.tilesetId).toBe('essai@2026-10-11');
+    // Les trois carreaux du dernier jour sont posés mais pas encore visibles : c'est le 1er qu'on voit, et
+    // c'est lui que le bandeau nomme (GAL-SURFACE-STREAMING-RESILIENCE-001).
+    expect(engine.state?.tilesetId).toBe('essai@2026-10-01');
     engine.dispose();
   });
 });

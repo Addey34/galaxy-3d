@@ -443,6 +443,7 @@ export const en = {
     'shown {factor}x larger than the published mosaic ({published} px/degree)',
   'surface.imagery.details': 'Details',
   'surface.imagery.hideDetails': 'Hide details',
+  'surface.imagery.also': 'Also on screen: {title} · {period}',
   'surface.imagery.oceanMatched':
     'ocean colour brought back to that of the base texture',
   'surface.relief.headline': 'Relief {title} at {resolution}/pixel',
