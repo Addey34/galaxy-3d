@@ -1,4 +1,4 @@
-/* global console, process, window, document, localStorage, URL  */
+/* global console, process, window, document, localStorage, URL, setTimeout, performance */
 /**
  * LA CONTINUITÉ DU SOL PENDANT UN PARCOURS (GAL-SURFACE-MULTILOD-001, 2026-11-26).
  *
@@ -47,7 +47,23 @@ const ENGINE = flag('--engine', null);
 // `--shots dossier` : une image du canevas à chaque prise de netteté de la phase DESCENTE, nommée par le nombre
 // de cellules en recul au même instant (`descente-007-r12.jpg`), pour le comparatif visuel avant/après.
 const SHOTS = flag('--shots', null);
+// `--delay-host eox.at --delay-ms 4000` : chaque requête vers cet hôte est RETARDÉE (une latence, pas un échec),
+// pour qualifier la bascule automatique de jeu. `--perf` : mémoire d'allocations du pilote (`?debug-perf`) toutes
+// les 500 ms (`rawPhases[phase + '_perf']`), octets demandés à WebGL et non libérés, PAS la mémoire vidéo physique.
+const DELAY_HOST = flag('--delay-host', null);
+const DELAY_MS = Number(flag('--delay-ms', '0'));
+const PERF = args.includes('--perf');
+// `--pre-wait ms` : attendre avant la descente (le fond du jour a le temps de se poser avant la bascule de jeu).
+// `--clouds off` : décoche les nuages réels. Avec eux le sol reste la mosaïque fine à toute distance ; sans eux, le fond
+// du jour (VIIRS) sert de loin et la bascule vers Sentinel-2 (AUTRE grille) a lieu à 1,3 rayon, en descendant.
+const CLOUDS_OFF = flag('--clouds', 'on') === 'off';
+// `--hold-km N` : à la première image sous N km de distance (lue sur le HUD `?debug-surface`), la descente fait une
+// pause de `--hold-ms` (défaut 9 s) : le fond du jour y est POSÉ avant que la bascule de jeu ait lieu.
+const HOLD_KM = Number(flag('--hold-km', '0'));
+const HOLD_MS = Number(flag('--hold-ms', '9000'));
+const PRE_WAIT = Number(flag('--pre-wait', '0'));
 const rawPhases = {};
+const perfSeries = {};
 const DATE = flag('--date', '2026-11-20T12:00:00Z');
 const SOFTWARE = args.includes('--software');
 const ORIGIN_HOST = new URL(ORIGIN).host;
@@ -167,6 +183,14 @@ async function oneRun(browser) {
     localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
     localStorage.setItem('ssv-locale', 'en');
   });
+  if (DELAY_HOST && DELAY_MS > 0)
+    await context.route(
+      (url) => url.host.endsWith(DELAY_HOST),
+      async (route) => {
+        await new Promise((done) => setTimeout(done, DELAY_MS));
+        await route.continue().catch(() => undefined);
+      }
+    );
   const page = await context.newPage();
   if (THROTTLE > 0) {
     const cdp = await context.newCDPSession(page);
@@ -194,7 +218,7 @@ async function oneRun(browser) {
   });
   const extra = QUERY ? `&${QUERY}` : '';
   await page.goto(
-    `${ORIGIN}/?debug-surface&mode=explo&body=${BODY}&date=${DATE}${extra}`,
+    `${ORIGIN}/?debug-surface${PERF ? '&debug-perf' : ''}&mode=explo&body=${BODY}&date=${DATE}${extra}`,
     { timeout: 180_000 }
   );
   await page.locator('#loader').waitFor({ state: 'hidden', timeout: 180_000 });
@@ -205,6 +229,15 @@ async function oneRun(browser) {
       { timeout: 120_000 }
     );
   await calm();
+  if (CLOUDS_OFF) {
+    await page.locator('#weather-trigger').click();
+    const box = page.locator('#weather-layers input[data-layer="clouds"]');
+    await box.waitFor({ timeout: 20_000 });
+    if (await box.isChecked()) await box.uncheck();
+    await page.waitForTimeout(3000);
+    await page.locator('#weather-trigger').click();
+    await calm();
+  }
   if (PLACE) {
     await page.locator('#body-search-trigger').click();
     await page.locator('#palette-input').fill(PLACE);
@@ -239,6 +272,18 @@ async function oneRun(browser) {
     const sampler = (async () => {
       while (sampling) {
         samples.push(await sharpness(await page.screenshot({ clip })));
+        if (PERF)
+          (perfSeries[name] ??= []).push(
+            await page.evaluate(() => {
+              const snap = window.perfProbe?.snapshot?.();
+              return {
+                t: Math.round(performance.now()),
+                driverTotal: snap?.driver?.total ?? null,
+                driverTextures: snap?.driver?.textures ?? null,
+                sceneTextures: snap?.textures ?? null,
+              };
+            })
+          );
         if (SHOTS && name === 'descente') {
           const regressed = await page.evaluate(() => {
             const log = window.__surfaceCoverage ?? [];
@@ -294,9 +339,22 @@ async function oneRun(browser) {
   };
 
   await phase('descente', async () => {
+    if (PRE_WAIT > 0) await page.waitForTimeout(PRE_WAIT);
+    let held = HOLD_KM <= 0;
     for (let i = 0; i < STEPS; i += 1) {
       await page.mouse.wheel(0, -WHEEL);
       await page.waitForTimeout(INTERVAL);
+      if (!held) {
+        const km = await page.evaluate(() => {
+          const m = document.body.innerText.match(/distance\s+([\d.]+) km/);
+          return m ? Number(m[1]) : Infinity;
+        });
+        if (km <= HOLD_KM) {
+          held = true;
+          console.log(`pause à ${km} km`);
+          await page.waitForTimeout(HOLD_MS);
+        }
+      }
     }
   });
   await phase('deplacement-proche', async () => {
@@ -333,7 +391,10 @@ for (let r = 0; r < REPEAT; r += 1) {
 await browser.close();
 if (RAW_OUT) {
   mkdirSync(dirname(resolve(RAW_OUT)), { recursive: true });
-  writeFileSync(resolve(RAW_OUT), JSON.stringify(rawPhases));
+  writeFileSync(
+    resolve(RAW_OUT),
+    JSON.stringify({ ...rawPhases, perf: perfSeries })
+  );
 }
 if (JSON_OUT) {
   mkdirSync(dirname(resolve(JSON_OUT)), { recursive: true });

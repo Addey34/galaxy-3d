@@ -40,6 +40,10 @@ import type { Figure } from '@/core/ellipsoid';
 import type { OceanMatch } from '@/core/oceanMatch';
 import { coverageEdges } from '@/core/coverageFeather';
 import {
+  STALE_CROSS_GRID_MAX_MS,
+  keepStaleUnderMissing,
+} from '@/core/staleCoverage';
+import {
   ancestorAt,
   coverageIndex,
   fallbackAncestors,
@@ -417,14 +421,12 @@ const defaultHeightFetcher: HeightFetcher = async (url, signal) => {
 const FLOOR_DECAY_MS = 600;
 
 /**
- * Durée maximale pendant laquelle les carreaux d'une AUTRE GRILLE restent sous la nouvelle génération
- * (GAL-EARTH-CLOUD-IMMERSION-001). Pour un changement de jour sur la même grille, l'ancienne image
- * ressemble à la nouvelle et peut attendre aussi longtemps qu'il faut. Entre deux sources (l'image du
- * jour VIIRS, puis la mosaïque annuelle Sentinel-2), elle ne lui ressemble pas : quelques carreaux
- * lointains qui ne se posent jamais (un échec du service) la laissaient en grandes plaques blanches de
- * nuages sur le sol net, mesuré à 19 et 11,7 km au-dessus du Brésil.
+ * Borne dure de la couverture de secours d'une AUTRE grille (`core/staleCoverage.ts`) : pour un changement de jour
+ * sur la même grille l'ancienne image ressemble à la nouvelle et peut attendre aussi longtemps qu'il faut ; entre
+ * deux sources elle ne lui ressemble pas. Elle ne part plus au bout de 2,5 s sous une feuille qui TARDE (une
+ * latence n'est pas une absence) : seulement sous une feuille dont l'absence est AVÉRÉE, ou à cette borne.
  */
-const STALE_CROSS_GRID_MS = 2500;
+const STALE_CROSS_GRID_MS = STALE_CROSS_GRID_MAX_MS;
 
 /** Carreaux en échec gardés en mémoire (le plus ancien est oublié au-delà) : borne la Map. */
 const MAX_TRACKED_FAILURES = 2048;
@@ -505,7 +507,7 @@ export class PlanetarySurfaceEngine {
    */
   private readonly _failed = new Map<
     string,
-    { at: number; failures: number }
+    { at: number; failures: number; confirmed: boolean }
   >();
 
   private _state: SurfaceImageryState | null = null;
@@ -1121,6 +1123,17 @@ export class PlanetarySurfaceEngine {
       return !painted || painted.fading;
     });
     const settled = unshown.length === 0;
+    // Mesure seulement : les emprises (degrés) des carreaux francs d'une AUTRE génération, pour compter la
+    // couverture visible INDÉPENDAMMENT de la génération et de la grille.
+    const staleSolidBounds: TileBounds[] = [];
+    if (DEBUG_SURFACE_COVERAGE && this._staleTileset) {
+      const staleShape = this._staleTileset.matrix;
+      for (const [key, tile] of this._tiles) {
+        if (key.startsWith(this._prefix()) || tile.fading) continue;
+        const index = indexOfKey(key);
+        if (index) staleSolidBounds.push(tileBounds(index, staleShape));
+      }
+    }
     debugCoverage(
       this._tiles,
       tiles,
@@ -1137,7 +1150,8 @@ export class PlanetarySurfaceEngine {
       this._bestShown,
       this._bestShownPrefix !== this._prefix()
         ? (this._bestShownPrefix = this._prefix())
-        : null
+        : null,
+      staleSolidBounds
     );
     const current = this._prefix();
     // Une tuile d'une génération PRÉCÉDENTE ne reste que là où une tuile voulue n'est pas encore
@@ -1148,10 +1162,21 @@ export class PlanetarySurfaceEngine {
     // emprises se comparent en degrés : les deux générations n'ont pas la même grille.
     let uncoveredBounds: TileBounds[] | null = null;
     const staleMatrix = this._staleTileset?.matrix ?? this._tileset?.matrix;
-    // Passé le délai inter-grilles, l'ancienne image ne reste que sous les feuilles ARRIVÉES et encore
-    // invisibles (leur retard est borné par la révélation et le fondu) ; plus sous celles qui ne sont pas
-    // arrivées du tout (service en échec : les plaques d'une autre source ne doivent pas rester).
-    const pastDeadline = performance.now() >= this._staleDeadlineMs;
+    // L'ancienne image reste sous les feuilles ARRIVÉES et encore invisibles (leur retard est borné par la
+    // révélation et le fondu), et sous celles qui TARDENT ou ont échoué une fois (latence, échec transitoire).
+    // Elle part sous celles dont l'absence est AVÉRÉE (404, 410, échec répété), et partout à la borne dure
+    // (`core/staleCoverage.ts`) : les plaques d'une autre source ne restent pas sur un sol net.
+    const nowMs = performance.now();
+    const pastDeadline = nowMs >= this._staleDeadlineMs;
+    const awaited = (key: string): boolean =>
+      keepStaleUnderMissing({
+        failure: this._failed.get(key),
+        sinceSwapMs: pastDeadline
+          ? STALE_CROSS_GRID_MAX_MS
+          : Number.isFinite(this._staleDeadlineMs)
+            ? STALE_CROSS_GRID_MAX_MS - (this._staleDeadlineMs - nowMs)
+            : 0,
+      });
     const staleStillCovers = (key: string): boolean => {
       const staleIndex = indexOfKey(key);
       if (staleIndex === null || !staleMatrix || !this._tileset)
@@ -1159,7 +1184,7 @@ export class PlanetarySurfaceEngine {
       uncoveredBounds ??= tiles
         .filter((index) => {
           const painted = this._tiles.get(this._key(index));
-          return painted ? painted.fading : !pastDeadline;
+          return painted ? painted.fading : awaited(this._key(index));
         })
         .map((index) => tileBounds(index, this._tileset!.matrix));
       const own = tileBounds(staleIndex, staleMatrix);
@@ -2394,8 +2419,12 @@ export class PlanetarySurfaceEngine {
       // Un échec se RETIENT : sans cela la même tuile serait redemandée à chaque frame, et
       // un service en panne recevrait soixante requêtes par seconde.
       const failures = (this._failed.get(key)?.failures ?? 0) + 1;
+      // 404 et 410 : le service dit que la tuile n'existe pas, ce n'est plus une latence (`core/staleCoverage.ts`).
+      const confirmed =
+        error instanceof TileHttpError &&
+        (error.status === 404 || error.status === 410);
       this._failed.delete(key);
-      this._failed.set(key, { at: performance.now(), failures });
+      this._failed.set(key, { at: performance.now(), failures, confirmed });
       if (this._failed.size > MAX_TRACKED_FAILURES) {
         const oldest = this._failed.keys().next().value;
         if (oldest !== undefined) this._failed.delete(oldest);
@@ -2431,7 +2460,8 @@ function debugCoverage(
   engine: string,
   tilesetId: string,
   bestShown: Map<string, number>,
-  newGeneration: string | null
+  newGeneration: string | null,
+  staleSolidBounds: readonly TileBounds[]
 ): void {
   if (!DEBUG_SURFACE_COVERAGE) return;
   // Une nouvelle génération (autre jeu) repart de zéro : l'ancienne se voyait encore dessous, ce n'est pas un recul.
@@ -2493,12 +2523,30 @@ function debugCoverage(
     } else bestShown.set(key, shown);
   }
   if (bestShown.size > 4096) bestShown.clear();
+  // La couverture VISIBLE, toutes générations et toutes grilles confondues : une feuille voulue n'est découverte
+  // que si ni un carreau franc de la génération courante (le sien, un ancêtre, un descendant) ni un carreau
+  // franc de l'ancienne ne la recouvre. Le suivi par cellule ci-dessus repart de zéro à chaque génération ; celui-ci non.
+  let uncoveredAnyGen = 0;
+  for (const leaf of wanted) {
+    if (covered.coarserOrSelf(leaf) !== null || covered.hasFiner(leaf))
+      continue;
+    const own = tileBounds(leaf, matrix);
+    const underStale = staleSolidBounds.some(
+      (b) =>
+        b.west < own.east - 1e-9 &&
+        b.east > own.west + 1e-9 &&
+        b.south < own.north - 1e-9 &&
+        b.north > own.south + 1e-9
+    );
+    if (!underStale) uncoveredAnyGen += 1;
+  }
   const w = window as unknown as {
     __surfaceCoverage?: {
       t: number;
       wanted: number;
       regressedCells: number;
       regressedDepth: number;
+      uncoveredAnyGen: number;
       engine: string;
       tileset: string;
       missing: number;
@@ -2521,6 +2569,7 @@ function debugCoverage(
     tileset: tilesetId,
     regressedCells,
     regressedDepth,
+    uncoveredAnyGen,
     missing: missing.length,
     unshown: unshown.length,
     shownLevel,

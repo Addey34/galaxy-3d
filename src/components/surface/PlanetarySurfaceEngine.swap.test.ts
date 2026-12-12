@@ -5,8 +5,10 @@ import {
   PlanetarySurfaceEngine,
   type AttachedHeights,
   type SurfaceHost,
+  TileHttpError,
   type TileFetcher,
 } from './PlanetarySurfaceEngine';
+import { STALE_CROSS_GRID_MAX_MS } from '@/core/staleCoverage';
 import { WMTS_EQUIRECTANGULAR_2x1 } from '@/core/tilePyramid';
 import {
   geographicToLocalDirection,
@@ -214,52 +216,102 @@ describe('changer de jeu en changeant de relief', () => {
     engine.dispose();
   });
 
-  it('jette l’ancienne image d’une AUTRE grille après un délai, même s’il manque une tuile', async () => {
-    const fetchTile = vi.fn<TileFetcher>(async (url) => {
-      // Le nouveau jeu : une tuile en échec, qui ne se posera jamais.
-      if (
-        url.includes('//annuel.test') &&
-        fetchTile.mock.calls.length % 7 === 0
-      )
-        throw new Error('tuile en échec');
-      return bitmap();
-    });
-    const engine = new PlanetarySurfaceEngine({
-      // Ce fichier essaie un autre mécanisme et compte les requêtes : sans ancêtres de repli.
-      fallbackLevels: 0,
-      budget: { maxTiles: 25, maxConcurrentLoads: 25 },
-      fetchTile,
-    });
-    const host = makeHost();
-    const camera = cameraAt(300);
-    engine.attach(host, tileset('jour'), RADIUS_KM);
-    await vi.waitFor(() => {
-      engine.update(camera, 800);
-      expect(host.declared.at(-1) ?? 0).toBeGreaterThan(0);
-    });
-    // Une AUTRE grille : celle de GIBS (10 × 5 tuiles de 512 px au niveau 3).
-    const autre = tileset('annuel');
-    const grille = {
-      columnsAtLevelZero: 10,
-      rowsAtLevelZero: 5,
-      tileSizePx: 512,
-      referenceLevel: 3,
-    };
-    autre.matrix = grille;
-    autre.service = { ...autre.service, matrix: grille };
-    engine.attach(host, autre, RADIUS_KM);
-    const tiles = (engine as unknown as { _tiles: Map<string, unknown> })
-      ._tiles;
-    const stale = (): number =>
-      [...tiles.keys()].filter((key) => !key.startsWith('1|')).length;
-    expect(stale()).toBeGreaterThan(0);
+  /**
+   * L'ANCIEN SOL SOUS UNE AUTRE GRILLE (GAL-SURFACE-MONOTONIC-LOD-001, contrôle final) : une feuille du nouveau jeu
+   * qui manque n'a pas la même cause selon la réponse du service (`core/staleCoverage.ts`).
+   */
+  describe('l’ancienne image d’une AUTRE grille sous une feuille absente', () => {
+    async function bascule(failure: () => Error) {
+      const fetchTile = vi.fn<TileFetcher>(async (url) => {
+        // Le nouveau jeu : une tuile sur sept échoue.
+        if (
+          url.includes('//annuel.test') &&
+          fetchTile.mock.calls.length % 7 === 0
+        )
+          throw failure();
+        return bitmap();
+      });
+      const engine = new PlanetarySurfaceEngine({
+        // Ce fichier essaie un autre mécanisme et compte les requêtes : sans ancêtres de repli.
+        fallbackLevels: 0,
+        budget: { maxTiles: 25, maxConcurrentLoads: 25 },
+        fetchTile,
+      });
+      const host = makeHost();
+      const camera = cameraAt(300);
+      engine.attach(host, tileset('jour'), RADIUS_KM);
+      await vi.waitFor(() => {
+        engine.update(camera, 800);
+        expect(host.declared.at(-1) ?? 0).toBeGreaterThan(0);
+      });
+      // Une AUTRE grille : celle de GIBS (10 × 5 tuiles de 512 px au niveau 3).
+      const autre = tileset('annuel');
+      const grille = {
+        columnsAtLevelZero: 10,
+        rowsAtLevelZero: 5,
+        tileSizePx: 512,
+        referenceLevel: 3,
+      };
+      autre.matrix = grille;
+      autre.service = { ...autre.service, matrix: grille };
+      engine.attach(host, autre, RADIUS_KM);
+      const tiles = (engine as unknown as { _tiles: Map<string, unknown> })
+        ._tiles;
+      const stale = (): number =>
+        [...tiles.keys()].filter((key) => !key.startsWith('1|')).length;
+      expect(stale()).toBeGreaterThan(0);
+      return { engine, camera, stale };
+    }
 
-    const now = performance.now();
-    const spy = vi.spyOn(performance, 'now').mockReturnValue(now + 10_000);
-    engine.update(camera, 800);
-    spy.mockRestore();
-    expect(stale()).toBe(0);
-    engine.dispose();
+    it('une absence AVÉRÉE (404) la jette tout de suite, sans attendre le délai', async () => {
+      const { engine, camera, stale } = await bascule(
+        () => new TileHttpError(404, 'https://annuel.test/x')
+      );
+      await vi.waitFor(() => {
+        engine.update(camera, 800);
+        expect(stale()).toBe(0);
+      });
+      engine.dispose();
+    });
+
+    it('un échec TRANSITOIRE la garde : 10 s plus tard elle est encore là, la reprise peut réussir', async () => {
+      const { engine, camera, stale } = await bascule(
+        () => new Error('tuile en échec')
+      );
+      // Laisser les premières réponses (et l'échec) arriver.
+      await vi.waitFor(() => {
+        engine.update(camera, 800);
+        expect(
+          (engine as unknown as { _failed: Map<string, unknown> })._failed.size
+        ).toBeGreaterThan(0);
+      });
+      const now = performance.now();
+      const spy = vi.spyOn(performance, 'now').mockReturnValue(now + 10_000);
+      engine.update(camera, 800);
+      spy.mockRestore();
+      expect(stale()).toBeGreaterThan(0);
+      engine.dispose();
+    });
+
+    it('à la borne dure elle part, quoi qu’il arrive', async () => {
+      const { engine, camera, stale } = await bascule(
+        () => new Error('tuile en échec')
+      );
+      await vi.waitFor(() => {
+        engine.update(camera, 800);
+        expect(
+          (engine as unknown as { _failed: Map<string, unknown> })._failed.size
+        ).toBeGreaterThan(0);
+      });
+      const now = performance.now();
+      const spy = vi
+        .spyOn(performance, 'now')
+        .mockReturnValue(now + STALE_CROSS_GRID_MAX_MS + 1000);
+      engine.update(camera, 800);
+      spy.mockRestore();
+      expect(stale()).toBe(0);
+      engine.dispose();
+    });
   });
 
   describe('délai de l’ancienne génération, jeux successifs', () => {

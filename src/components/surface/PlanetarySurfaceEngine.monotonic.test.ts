@@ -450,4 +450,14 @@ describe('la bascule de jeu garde un sol visible', () => {
       JSON.stringify(covered)
     ).toBe(true);
   });
+
+  it('autre grille, TOUTES les réponses du nouveau jeu en retard de plus de 2,5 s : une latence n’est pas une absence', async () => {
+    // Aucune réponse pendant 4 s (de quoi dépasser le délai inter-grilles de 2,5 s), puis tout arrive. L'ancien sol
+    // doit rester sous les feuilles qu'on attend encore, sans quoi la sphère livrée reparaît pendant l'attente.
+    const covered = await swapScenario(variant('D', GRID_B), 0, 4000);
+    expect(
+      covered.every((n) => n > 0),
+      JSON.stringify(covered)
+    ).toBe(true);
+  });
 });
