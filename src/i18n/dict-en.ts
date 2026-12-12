@@ -660,6 +660,8 @@ export const en = {
   'help.shortcut.mode.text': 'switch Educ / Explo',
   'help.shortcut.help.key': '?',
   'help.shortcut.help.text': 'show this help',
+  'help.explore': 'Explore Galaxy',
+  'help.explore.href': '/explore/',
 };
 
 /** Toutes les clés d'interface de l'application. Dérivé, jamais listé à la main. */

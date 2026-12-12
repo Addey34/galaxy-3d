@@ -638,4 +638,6 @@ export const ptBR: Record<MessageKey, string> = {
   'help.shortcut.mode.text': 'alternar entre Educ e Explo',
   'help.shortcut.help.key': '?',
   'help.shortcut.help.text': 'mostrar esta ajuda',
+  'help.explore': 'Conhecer a Galaxy',
+  'help.explore.href': '/pt-br/explore/',
 };

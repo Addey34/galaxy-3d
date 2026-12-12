@@ -632,4 +632,6 @@ export const fr: Record<MessageKey, string> = {
   'help.shortcut.mode.text': 'passer d’Educ à Explo',
   'help.shortcut.help.key': '?',
   'help.shortcut.help.text': 'afficher cette aide',
+  'help.explore': 'Découvrir Galaxy',
+  'help.explore.href': '/fr/explore/',
 };

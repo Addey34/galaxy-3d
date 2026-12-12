@@ -2512,6 +2512,15 @@ button {
    HELP — astuces + langue + crédits
    ============================================================================ */
 
+/* La porte d'entrée `/explore/` : en tête de l'aide, là où un nouveau visiteur la cherche. */
+.help-explore {
+  margin: 0 0 var(--sp-3);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.help-explore a {
+  color: rgba(var(--accent), 0.95);
+}
 .help-tips {
   margin: 0 0 var(--sp-3);
   padding: 0;
