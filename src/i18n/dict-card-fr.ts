@@ -578,6 +578,14 @@ export const cardFr: Record<CardMessageKey, string> = {
     '{name} n’a pas de position à cette date : aucun modèle n’est affiché.',
   'craft.presence.hidden':
     'Modèle de {name} masqué : seul son repère est affiché.',
+  'craft.presence.pending':
+    '{name} : un modèle 3D existe mais il est trop petit pour être vu d’ici.',
+  'craft.presence.retry': 'Réessayer',
+  'craft.presence.suspended':
+    '{name} : le modèle 3D n’existe qu’à l’échelle vraie. Passez en mode Exploration pour le voir.',
+  'craft.presence.goExplo': 'Passer en Exploration',
+  'craft.presence.noModel':
+    '{name} : position réelle, repère seul. Aucun modèle 3D fiable n’existe, donc aucun n’est dessiné.',
   'craft.presence.hide': 'Masquer le modèle',
   'craft.presence.show': 'Afficher le modèle',
   'craft.presence.fill': 'Éclairage de lecture (non physique)',

@@ -201,7 +201,14 @@ export type CraftApproachStart =
 
 /** Les états de la session de présence d'un engin (miroir de `core/craftPresence.PresenceState`). */
 export type CraftPresenceState =
-  'idle' | 'pending' | 'loading' | 'shown' | 'failed' | 'unavailable';
+  | 'idle'
+  | 'pending'
+  | 'loading'
+  | 'shown'
+  | 'failed'
+  | 'unavailable'
+  | 'suspended'
+  | 'no-model';
 
 /** Comment s'est terminée l'approche d'un engin, du point de vue de la visite. */
 export type CraftApproachOutcome =

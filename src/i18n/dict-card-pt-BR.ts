@@ -575,6 +575,14 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'craft.presence.unavailable':
     '{name} não tem posição nesta data: nenhum modelo é exibido.',
   'craft.presence.hidden': 'Modelo de {name} oculto: só o marcador é exibido.',
+  'craft.presence.pending':
+    '{name}: há um modelo 3D, mas ele é pequeno demais para ser visto daqui.',
+  'craft.presence.retry': 'Tentar de novo',
+  'craft.presence.suspended':
+    '{name}: o modelo 3D só existe na escala real. Passe ao modo Exploração para vê-lo.',
+  'craft.presence.goExplo': 'Passar para Exploração',
+  'craft.presence.noModel':
+    '{name}: posição real, só o marcador. Não existe modelo 3D confiável, então nenhum é desenhado.',
   'craft.presence.hide': 'Ocultar o modelo',
   'craft.presence.show': 'Mostrar o modelo',
   'craft.presence.fill': 'Luz de leitura (não física)',

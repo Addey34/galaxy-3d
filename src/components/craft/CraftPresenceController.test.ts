@@ -1,13 +1,16 @@
 import * as THREE from 'three';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CameraTarget } from '@/components/systems/CameraSystem';
+import { craftModelFor } from '@/config/craftModels';
 import {
+  CRAFT_APPROACH_FLOOR_FACTOR,
   CRAFT_APPROACH_RADII,
   CRAFT_INTENT_MS,
   CRAFT_LOAD_RADII,
   CRAFT_PRESENTATION_RADIUS,
   CRAFT_RELEASE_RADII,
   CRAFT_RETAIN_MS,
+  craftApproachRadii,
   presentationRadiusFor,
 } from '@/core/craftPresence';
 import { craftBudgetFor, type CraftBudget } from '@/core/craftRetention';
@@ -70,6 +73,7 @@ function setup() {
   const suppressedCalls: (string | null)[] = [];
   const resync = vi.fn();
   let explo = true;
+  const requestExplo = vi.fn();
   const host: PresenceHost = {
     camera,
     targetName: () => targetName,
@@ -81,18 +85,23 @@ function setup() {
     viewportHeight: () => 900,
     isExplo: () => explo,
     resync,
+    requestExplo,
     budget: () => budget,
   };
   const rendered: Parameters<PresenceView['render']>[0][] = [];
   const announced: string[] = [];
   let toggleModel = (): void => undefined;
   let toggleFill = (): void => undefined;
+  let approachGesture = (): void => undefined;
+  let exploGesture = (): void => undefined;
   const view: PresenceView = {
     render: (i) => rendered.push(i),
     announce: (s) => announced.push(s),
     clear: vi.fn(),
     onToggleModel: (cb) => (toggleModel = cb),
     onToggleFill: (cb) => (toggleFill = cb),
+    onApproach: (cb) => (approachGesture = cb),
+    onExplo: (cb) => (exploGesture = cb),
     onLeave: () => undefined,
     dispose: vi.fn(),
   };
@@ -155,6 +164,9 @@ function setup() {
     flush,
     toggleModel: () => toggleModel(),
     toggleFill: () => toggleFill(),
+    approachGesture: () => approachGesture(),
+    exploGesture: () => exploGesture(),
+    requestExplo,
     advance: (ms: number) => (nowMs += ms),
     setExplo: (v: boolean) => (explo = v),
     setBudget: (b: CraftBudget) => (budget = b),
@@ -365,10 +377,9 @@ describe('présence : commande Approcher', () => {
     s.place(FAR);
     s.presence.approach('juno');
     expect(s.seenDistance).toHaveLength(1);
-    expect(s.seenDistance[0]).toEqual({
-      educ: CRAFT_PRESENTATION_RADIUS * CRAFT_APPROACH_RADII,
-      explo: CRAFT_PRESENTATION_RADIUS * CRAFT_APPROACH_RADII,
-    });
+    // La caméra du test est carrée (45 degrés, format 1) : la distance est celle de `craftApproachRadii`.
+    const arrival = CRAFT_PRESENTATION_RADIUS * craftApproachRadii(45, 1);
+    expect(s.seenDistance[0]).toEqual({ educ: arrival, explo: arrival });
     expect(s.target.cameraDistance).toBe(s.original);
     s.tick();
     expect(s.pendings).toHaveLength(1);
@@ -629,7 +640,7 @@ describe('présence : Éducatif (échelle comprimée)', () => {
     // le cadrage d'origine est rendu, le bandeau se tait.
     s.setExplo(false);
     s.tick();
-    expect(s.presence.state('juno')).toBe('pending');
+    expect(s.presence.state('juno')).toBe('suspended');
     expect(s.group.children[0]!.visible).toBe(false);
     expect(s.target.getFrameRadius).toBeUndefined();
     expect(s.suppressedCalls.at(-1) ?? null).toBeNull();
@@ -839,5 +850,100 @@ describe('présence : distance de chargement selon la taille apparente et le pro
     // 0,5 px à 300 px de haut : 300 / (0,4142 x 0,5) = 1 448 rayons, sous 1 500.
     expect(s.pendings).toHaveLength(0);
     expect(s.presence.debug()!.loadRadii).toBeCloseTo(1448.7, 0);
+  });
+});
+
+describe('présence : la cible dit toujours ce qu elle est (GAL-SPACECRAFT-TARGET-EXCELLENCE-001)', () => {
+  it('modèle disponible mais loin : le bandeau le dit (pending) et le geste « Approcher » y mène', () => {
+    const s = setup();
+    s.place(FAR);
+    s.tick();
+    expect(s.presence.state('juno')).toBe('pending');
+    expect(s.rendered.at(-1)).toMatchObject({
+      state: 'pending',
+      hiddenByVisitor: false,
+    });
+    s.approachGesture();
+    expect(s.seenDistance).toHaveLength(1);
+    s.tick();
+    expect(s.pendings).toHaveLength(1);
+  });
+
+  it('Éducatif : la présence est suspendue, dit pourquoi, et le visiteur peut demander l échelle vraie', () => {
+    const s = setup();
+    s.setExplo(false);
+    s.place(NEAR);
+    s.tick();
+    expect(s.presence.state('juno')).toBe('suspended');
+    expect(s.rendered.at(-1)).toMatchObject({
+      state: 'suspended',
+      canRequestExplo: true,
+    });
+    // Rien ne se charge, aucun cadrage n'est prêté, et le mode n'a PAS été changé en silence.
+    expect(s.pendings).toHaveLength(0);
+    expect(s.group.userData['radius']).toBe(0.5);
+    expect(s.requestExplo).not.toHaveBeenCalled();
+    // Le geste du visiteur demande l'échelle vraie ; l'approche part quand elle est établie.
+    s.exploGesture();
+    expect(s.requestExplo).toHaveBeenCalledTimes(1);
+    expect(s.host.setTarget).not.toHaveBeenCalled();
+    s.tick();
+    expect(s.host.setTarget).not.toHaveBeenCalled();
+    s.setExplo(true);
+    s.tick();
+    expect(s.host.setTarget).toHaveBeenCalledTimes(1);
+    s.tick();
+    expect(s.pendings).toHaveLength(1);
+  });
+
+  it('sans modèle fiable : état no-model, repère seul, aucun cadrage prêté, aucun fichier', () => {
+    const s = setup();
+    expect(craftModelFor('bepicolombo')).toBeNull();
+    const probe = s.addSubject('bepicolombo', 'bepicolombo');
+    s.setTargetName('bepicolombo');
+    s.place(NEAR);
+    s.tick();
+    expect(s.presence.hasModel('bepicolombo')).toBe(false);
+    expect(s.presence.state('bepicolombo')).toBe('no-model');
+    expect(s.rendered.at(-1)).toMatchObject({ state: 'no-model' });
+    expect(s.pendings).toHaveLength(0);
+    // Le cadrage de la présence n'est PAS prêté : le repère garde le sien.
+    expect(probe.group.userData['radius']).toBe(0.5);
+    // La commande d'approche ne fait rien.
+    s.presence.approach('bepicolombo');
+    expect(s.host.setTarget).not.toHaveBeenCalled();
+  });
+
+  it('un échec n est plus définitif : « Réessayer » repart avec un nouveau chargement', async () => {
+    const s = setup();
+    s.place(NEAR);
+    s.tick();
+    s.pendings[0]!.reject(new Error('réseau'));
+    await s.flush();
+    s.tick();
+    expect(s.presence.state('juno')).toBe('failed');
+    s.approachGesture();
+    s.tick();
+    expect(s.pendings).toHaveLength(2);
+    expect(s.presence.state('juno')).toBe('loading');
+  });
+});
+
+describe('présence : la distance d arrivée cadre le modèle selon le champ et le format', () => {
+  it('un écran en portrait arrive plus loin qu un écran large (la largeur borne), jamais sous le plancher', () => {
+    const wide = craftApproachRadii(45, 16 / 9);
+    const square = craftApproachRadii(45, 1);
+    const portrait = craftApproachRadii(45, 9 / 19.5);
+    expect(portrait).toBeGreaterThan(square);
+    expect(square).toBeGreaterThanOrEqual(wide);
+    // La sphère tient dans le champ le plus étroit : sa silhouette occupe 90 % du demi-champ.
+    expect(square).toBeCloseTo(1 / Math.sin(0.9 * ((22.5 * Math.PI) / 180)), 6);
+    for (const radii of [wide, square, portrait])
+      expect(radii).toBeGreaterThan(CRAFT_APPROACH_FLOOR_FACTOR);
+    // Un champ étroit (zoom optique) éloigne la caméra pour garder le même cadrage.
+    expect(craftApproachRadii(10, 16 / 9)).toBeGreaterThan(wide);
+    // Une fenêtre inconnue retombe sur la valeur historique, jamais sur une distance dégénérée.
+    expect(craftApproachRadii(45, 0)).toBe(CRAFT_APPROACH_RADII);
+    expect(craftApproachRadii(Number.NaN, 1)).toBe(CRAFT_APPROACH_RADII);
   });
 });

@@ -14,22 +14,29 @@ import { SpacecraftOverlay } from './spacecraftOverlay';
  */
 let clears = 0;
 let texts: string[] = [];
+/** Les rayons de chaque arc peint (le point : 2,5 px ; l'anneau de la cible : plus grand). */
+let arcRadii: number[] = [];
 const dataset: Record<string, string> = {};
 
 beforeEach(() => {
   clears = 0;
   texts = [];
+  arcRadii = [];
   for (const k of Object.keys(dataset)) delete dataset[k];
   const ctx = {
     clearRect: () => clears++,
     fillText: (t: string) => texts.push(t),
     measureText: () => ({ width: 40 }),
     beginPath: () => undefined,
-    arc: () => undefined,
+    arc: (_x: number, _y: number, r: number) => arcRadii.push(r),
     fill: () => undefined,
+    stroke: () => undefined,
     setTransform: () => undefined,
     font: '',
     fillStyle: '',
+    strokeStyle: '',
+    lineWidth: 1,
+    globalAlpha: 1,
   };
   vi.stubGlobal('window', {
     innerWidth: 1280,
@@ -124,5 +131,33 @@ describe('couche des sondes : pas de repeinture sans changement', () => {
     // La sonde est la cible : son nom reste. Un autre réglage, lui, doit repeindre.
     o.update(cam, DATE, horizons, place, 1, null);
     expect(clears).toBeGreaterThan(painted);
+  });
+});
+
+describe('couche des sondes : l engin cible porte un anneau (GAL-SPACECRAFT-TARGET-EXCELLENCE-001)', () => {
+  it('le marqueur de la cible est entouré, un autre non, et le point de la cible retiré par la présence n est pas remplacé', () => {
+    const other = {
+      name: 'Juno',
+      displayName: { en: 'Juno', fr: 'Juno' },
+      color: 0xffcc00,
+    } as unknown as SpacecraftMission;
+    probe = new THREE.Vector3(0, 0, 0);
+    const o = new SpacecraftOverlay([mission, other]);
+    o.setActive(true);
+    o.setTarget('Voyager 1');
+    o.update(camera(), DATE, horizons, place, 1, null);
+    // Les deux marqueurs au même point : deux points de 2,5 px, un seul anneau (la cible).
+    expect(arcRadii.filter((r) => r === 2.5)).toHaveLength(2);
+    expect(arcRadii.filter((r) => r > 2.5)).toHaveLength(1);
+
+    // Le modèle remplace le point de la cible : plus de point, plus d'anneau autour d'un vide.
+    arcRadii = [];
+    texts = [];
+    o.setSuppressedMarker('Voyager 1');
+    o.update(camera(), DATE, horizons, place, 1, null);
+    expect(arcRadii.filter((r) => r > 2.5)).toHaveLength(0);
+    // Son nom ne s'écrit pas non plus en travers du modèle (l'autre sonde garde le sien).
+    expect(texts).not.toContain('Voyager 1');
+    expect(texts).toContain('Juno');
   });
 });

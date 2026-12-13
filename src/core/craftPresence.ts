@@ -40,8 +40,74 @@ export const CRAFT_PRESENTATION_RADIUS_KM = 1;
 export const CRAFT_PRESENTATION_RADIUS =
   (CRAFT_PRESENTATION_RADIUS_KM / AU_KM) * SQRT_K;
 
-/** Distance d'arrivée de la commande « Approcher », en rayons de présentation. */
+/**
+ * Distance d'arrivée de l'approche quand la fenêtre n'est pas connue, en rayons de présentation (valeur historique).
+ * `craftApproachRadii` la remplace dès que le champ de vision et le format de la fenêtre sont connus.
+ */
 export const CRAFT_APPROACH_RADII = 4;
+
+/**
+ * Part du champ le plus étroit que la sphère englobante du modèle occupe à l'arrivée (angle de la silhouette, 90 %
+ * du demi-champ) : la sphère tient ENTIÈRE, sans que l'engin soit coupé par un bord. Mesuré en navigateur le
+ * 2026-12-13 : à 2,1 rayons (l'ancien « marge 0,8 » de l'inspection, qui laisse la sphère déborder) Voyager 1 arrivait
+ * décentré et coupé en bas ; la sphère est celle de la boîte (demi-diagonale), plus grande que l'engin.
+ */
+const ARRIVAL_FILL = 0.9;
+
+/**
+ * La distance d'arrivée, en rayons de présentation, qui cadre LISIBLEMENT le modèle : la sphère englobante tient
+ * dans le champ le plus étroit de la zone LIBRE de la fenêtre (un téléphone en portrait est limité par sa largeur ;
+ * `aspect` est celui de la zone que la fiche ne recouvre pas), quels que soient le champ de vision (zoom optique) et
+ * le format. Un cadrage de PRÉSENTATION : il ne dit rien de la taille réelle. Jamais sous le plancher d'approche
+ * (1,15 rayon) : on n'arrive pas dans le modèle.
+ */
+export function craftApproachRadii(fovDeg: number, aspect: number): number {
+  if (!(fovDeg > 0) || !(aspect > 0)) return CRAFT_APPROACH_RADII;
+  const vertical = (fovDeg * Math.PI) / 360;
+  const horizontal = Math.atan(Math.tan(vertical) * aspect);
+  const radii = 1 / Math.sin(ARRIVAL_FILL * Math.min(vertical, horizontal));
+  return Math.max(radii, CRAFT_APPROACH_FLOOR_FACTOR * 1.05);
+}
+
+/** Un rectangle d'écran (pixels CSS, repère de la fenêtre). */
+export interface ScreenRect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/**
+ * Le plus grand rectangle CENTRÉ sur la visée (le centre de la fenêtre : la caméra regarde l'engin au centre) que
+ * AUCUN obstacle ne recouvre, en pixels. La fiche d'un corps (à droite en bureau, en feuille basse sur un téléphone)
+ * mange une part de la fenêtre : cadrer sur la fenêtre entière laissait l'engin dessous. Pour chaque obstacle qui
+ * mord ce rectangle, on rogne le côté qui coûte le moins de surface ; un obstacle qui couvre le centre, ou qui ne
+ * laisserait que moins de 30 % d'un côté, est ignoré (le cadrage ne se plie pas à lui).
+ */
+export function centeredFreeSize(
+  viewportWidth: number,
+  viewportHeight: number,
+  obstacles: readonly ScreenRect[]
+): { width: number; height: number } {
+  const cx = viewportWidth / 2;
+  const cy = viewportHeight / 2;
+  let halfW = cx;
+  let halfH = cy;
+  for (const r of obstacles) {
+    if (!(r.right > r.left) || !(r.bottom > r.top)) continue;
+    const biteX = r.right > cx - halfW && r.left < cx + halfW;
+    const biteY = r.bottom > cy - halfH && r.top < cy + halfH;
+    if (!biteX || !biteY) continue;
+    const cutW = r.left >= cx ? r.left - cx : r.right <= cx ? cx - r.right : -1;
+    const cutH = r.top >= cy ? r.top - cy : r.bottom <= cy ? cy - r.bottom : -1;
+    const byW = cutW >= 0 && cutW >= 0.3 * cx ? cutW * halfH : -1;
+    const byH = cutH >= 0 && cutH >= 0.3 * cy ? halfW * cutH : -1;
+    if (byW < 0 && byH < 0) continue;
+    if (byW >= byH) halfW = Math.min(halfW, cutW);
+    else halfH = Math.min(halfH, cutH);
+  }
+  return { width: 2 * halfW, height: 2 * halfH };
+}
 
 /**
  * En deçà de cette distance (en rayons de présentation) le fichier se charge. Au-delà, le modèle
@@ -207,7 +273,14 @@ export function scaleStatement(
  * n'a pas de position à cette date (hors couverture) : AUCUN modèle, jamais une position périmée.
  */
 export type PresenceState =
-  'idle' | 'pending' | 'loading' | 'shown' | 'failed' | 'unavailable';
+  | 'idle'
+  | 'pending'
+  | 'loading'
+  | 'shown'
+  | 'failed'
+  | 'unavailable'
+  | 'suspended'
+  | 'no-model';
 
 export interface PresenceInputs {
   targeted: boolean;
@@ -217,12 +290,24 @@ export interface PresenceInputs {
   failed: boolean;
   /** Le visiteur a choisi de ne pas voir le modèle (réversible). */
   hiddenByVisitor: boolean;
+  /**
+   * L'engin a un modèle fiable au registre (défaut : oui). Sans modèle, la cible garde son repère et le DIT
+   * (`no-model`) : on ne laisse jamais le visiteur chercher ce qui n'existe pas.
+   */
+  hasModel?: boolean;
+  /**
+   * L'échelle vraie est établie (défaut : oui). Éducatif : le modèle d'un kilomètre ne peut pas être approché à
+   * distances comprimées, la présence est `suspended` et dit pourquoi et comment la lever.
+   */
+  explo?: boolean;
 }
 
 /** L'état voulu pour ces entrées : une fonction pure, comparée à l'état courant par l'appelant. */
 export function presenceState(input: PresenceInputs): PresenceState {
   if (!input.targeted) return 'idle';
   if (!input.available) return 'unavailable';
+  if (input.hasModel === false) return 'no-model';
+  if (input.explo === false) return 'suspended';
   if (input.failed) return 'failed';
   if (input.loaded && !input.hiddenByVisitor) return 'shown';
   if (input.hiddenByVisitor) return 'pending';

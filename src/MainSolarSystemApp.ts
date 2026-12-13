@@ -474,9 +474,13 @@ function wireChrome(): {
     // Ce que l'application DIT quand elle change d'état (lot 19, D4, D6 et D11).
     const announcer = getAnnouncer();
     let readingLight: { setTarget: (body: string) => void } | null = null;
+    // L'engin que le visiteur vient de choisir : la caméra ira au modèle (voir `focusPendingCraft`, plus bas).
+    let focusedCraft: string | null = null;
     const planetNav = setupPlanetControls(
       cameraSystem,
       (name) => {
+        focusedCraft =
+          NAVIGABLE_TARGETS.get(name)?.kind === 'spacecraft' ? name : null;
         readingLight?.setTarget(name);
         if (name === 'overview') bodyInfo.hide();
         else bodyInfo.show(name);
@@ -716,6 +720,8 @@ function wireChrome(): {
               viewportHeight: () => window.innerHeight,
               isExplo: () => orbitalMechanics.scaleMorph >= 1,
               resync: () => cameraSystem.resyncTarget(),
+              // Le seul changement de mode que la présence demande : celui du visiteur, par le bouton du bandeau.
+              requestExplo: () => modeSwitcher.setMode('explo'),
             },
             cameraSystem.renderer
           );
@@ -936,6 +942,28 @@ function wireChrome(): {
         approachGuard.invalidate();
         if (targeted && NAVIGABLE_TARGETS.get(targeted)?.kind === 'spacecraft')
           void craftPresence?.().catch(() => undefined);
+      }
+      // CHOISIR UN ENGIN, C'EST VOULOIR LE VOIR (GAL-SPACECRAFT-TARGET-EXCELLENCE-001). Depuis la palette, une
+      // recherche, un clic dans la scène, une fiche ou un lien, la caméra qui arrivait à 8 unités laissait un point
+      // dans le vide, modèle non chargé, sans un mot. Si l'engin a un modèle et que l'échelle vraie est établie, la
+      // caméra continue jusqu'à lui (la même commande que le bouton « Approcher »). En Éducatif rien ne bouge : le
+      // bandeau dit pourquoi et propose le passage en Exploration, jamais fait en silence. Une visite guidée garde
+      // son cadrage : elle a ses propres étapes `flyTo` et `approachCraft`.
+      if (focusedCraft) {
+        const craft = focusedCraft;
+        if (
+          craft !== targeted ||
+          document.documentElement.dataset['tour'] === 'on'
+        )
+          focusedCraft = null;
+        else if (orbitalMechanics.scaleMorph >= 1) {
+          focusedCraft = null;
+          approachCraft(craft);
+        } else if (orbitalMechanics.scaleMode !== 'explo')
+          // Éducatif : le bandeau dit pourquoi le modèle ne se voit pas, la sélection ne bouge pas.
+          focusedCraft = null;
+        // Sinon l'échelle vraie est demandée mais pas encore établie (adresse `?body=…&mode=explo` au démarrage,
+        // bascule en cours) : la demande attend la fin de la transition, au lieu de se perdre.
       }
       refreshOcclusion();
       exploHud.update(cameraSystem.camera, cameraSystem, sceneSystem);

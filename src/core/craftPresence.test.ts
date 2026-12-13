@@ -8,6 +8,7 @@ import {
   CRAFT_ZOOM_OUT_DISTANCE,
   MARKER_HANDOVER_PX,
   apparentDiameterPx,
+  centeredFreeSize,
   markerStaysVisible,
   presentationScale,
   presenceState,
@@ -144,5 +145,51 @@ describe('craftPresence : cadrage', () => {
     expect(CRAFT_FRAMING.maxDistance).toBe(CRAFT_ZOOM_OUT_DISTANCE);
     expect(CRAFT_FRAMING.frameRadius).toBe(CRAFT_PRESENTATION_RADIUS);
     expect(CRAFT_FRAMING.clearanceRadius).toBe(CRAFT_PRESENTATION_RADIUS);
+  });
+});
+
+describe('la zone libre autour de la visée (la fiche recouvre une part de la fenêtre)', () => {
+  it('sans obstacle : la fenêtre entière', () => {
+    expect(centeredFreeSize(1280, 720, [])).toEqual({
+      width: 1280,
+      height: 720,
+    });
+  });
+
+  it('la fiche à droite en bureau rogne la largeur, centrée sur la visée', () => {
+    const free = centeredFreeSize(1280, 720, [
+      { left: 960, top: 0, right: 1280, bottom: 720 },
+    ]);
+    // De la visée (640) au bord de la fiche (960) : 320 px de chaque côté.
+    expect(free).toEqual({ width: 640, height: 720 });
+  });
+
+  it('la feuille basse d un téléphone rogne la hauteur', () => {
+    const free = centeredFreeSize(390, 844, [
+      { left: 0, top: 600, right: 390, bottom: 844 },
+    ]);
+    expect(free).toEqual({ width: 390, height: 356 });
+  });
+
+  it('un obstacle qui couvre la visée, ou qui ne laisserait presque rien, est ignoré', () => {
+    expect(
+      centeredFreeSize(1280, 720, [
+        { left: 500, top: 200, right: 800, bottom: 500 },
+      ])
+    ).toEqual({ width: 1280, height: 720 });
+    expect(
+      centeredFreeSize(1280, 720, [
+        { left: 700, top: 0, right: 1280, bottom: 720 },
+      ])
+    ).toEqual({ width: 1280, height: 720 });
+  });
+
+  it('un rectangle vide ou hors fenêtre ne change rien', () => {
+    expect(
+      centeredFreeSize(1280, 720, [
+        { left: 0, top: 0, right: 0, bottom: 0 },
+        { left: 2000, top: 0, right: 2400, bottom: 720 },
+      ])
+    ).toEqual({ width: 1280, height: 720 });
   });
 });

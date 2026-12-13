@@ -24,10 +24,10 @@ import { craftModelFor, type CraftModel } from '@/config/craftModels';
 import {
   CRAFT_APPROACH_FLOOR_FACTOR,
   CRAFT_LOAD_RADII,
-  CRAFT_APPROACH_RADII,
   CRAFT_INTENT_MS,
   CRAFT_ZOOM_OUT_DISTANCE,
   apparentDiameterPx,
+  craftApproachRadii,
   markerStaysVisible,
   modelVisible,
   nextFarSince,
@@ -102,6 +102,16 @@ export interface PresenceHost {
   /** Recolle la caméra à l'ancre suivie, posée après le suivi de l'image : sans lui le modèle tremble. */
   resync(): void;
   /**
+   * Passe à l'échelle vraie (Explo) À LA DEMANDE du visiteur (le bouton du bandeau en Éducatif) : le mode n'est jamais
+   * changé en silence, seulement sur ce geste. Absent, le bandeau ne propose pas le bouton.
+   */
+  requestExplo?(): void;
+  /**
+   * Le format (largeur / hauteur) de la zone de la fenêtre que RIEN ne recouvre autour de la visée (la fiche du
+   * corps mange une part de l'écran) : le cadrage d'arrivée y tient le modèle. Absent : le format de la caméra.
+   */
+  framingAspect?(): number;
+  /**
    * Le budget du profil matériel (`core/craftRetention.craftBudgetFor`), lu à chaque image : seuil de chargement par
    * taille apparente et rétention des modèles quittés. Absent, le profil standard (un grand écran, un vrai GPU).
    */
@@ -115,6 +125,8 @@ export interface PresenceView {
     name: string;
     hiddenByVisitor: boolean;
     readingFill: boolean;
+    /** L'hôte sait passer en Explo (le bouton du bandeau n'est proposé que si c'est vrai). */
+    canRequestExplo: boolean;
   }): void;
   /** Un état qui mérite d'être DIT (annonceur) : modèle posé, échec, hors couverture. */
   announce(state: 'shown' | 'failed' | 'unavailable', name: string): void;
@@ -122,6 +134,10 @@ export interface PresenceView {
   clear(): void;
   onToggleModel(callback: () => void): void;
   onToggleFill(callback: () => void): void;
+  /** « Approcher » (ou « Réessayer » après un échec) : le geste de la voie rapide, proposé dans le bandeau. */
+  onApproach(callback: () => void): void;
+  /** « Passer en Exploration » : le visiteur demande l'échelle vraie, sans quoi le modèle ne se voit pas. */
+  onExplo(callback: () => void): void;
   onLeave(callback: () => void): void;
   dispose(): void;
 }
@@ -163,6 +179,18 @@ export interface PresenceDebug {
   farForMs: number | null;
   /** Où l'engin est tombé à l'écran à la dernière image dessinée (pixels) : sa gigue dit si la caméra le suit exactement. */
   screen: { x: number; y: number };
+  /**
+   * La TAILLE PROJETÉE du modèle posé (boîte englobante de ce qui est dessiné, en pixels CSS) et sa part de la fenêtre :
+   * la mesure qui dit si l'engin se LIT, au lieu d'une assertion sur le DOM. `null` sans modèle posé.
+   */
+  projected: {
+    widthPx: number;
+    heightPx: number;
+    fractionOfHeight: number;
+    fractionOfWidth: number;
+    /** Tout ce qui est dessiné tient dans la fenêtre. */
+    inView: boolean;
+  } | null;
 }
 
 const LIGHT_EVERY_N_FRAMES = 6;
@@ -171,7 +199,8 @@ const READING_FILL = 0.14;
 
 interface Session {
   subject: PresenceSubject;
-  model: CraftModel;
+  /** `null` : l'engin n'a pas de modèle fiable, la session existe pour le DIRE (repère seul). */
+  model: CraftModel | null;
   load: CraftLoad | null;
   object: THREE.Object3D | null;
   holder: THREE.Group | null;
@@ -197,6 +226,8 @@ interface Session {
     getMaxDistance: CameraTarget['getMaxDistance'];
   };
   framed: boolean;
+  /** Le visiteur a demandé l'échelle vraie depuis le bandeau : l'approche part dès qu'elle est établie. */
+  approachOnExplo: boolean;
 }
 
 interface MaterialBase {
@@ -213,6 +244,52 @@ function assign<K extends keyof CameraTarget>(
 ): void {
   if (value === undefined) delete target[key];
   else target[key] = value;
+}
+
+/**
+ * La boîte, en pixels, de ce que le modèle dessine (mesure, jamais utilisée par l'interface) : chaque sommet est
+ * projeté par la caméra, un sur `stride` pour borner le coût d'un modèle de plusieurs dizaines de milliers de
+ * triangles. Les sommets derrière la caméra sont ignorés.
+ */
+function projectedBounds(
+  holder: THREE.Object3D,
+  camera: THREE.PerspectiveCamera,
+  width: number,
+  height: number
+): PresenceDebug['projected'] {
+  holder.updateWorldMatrix(true, true);
+  camera.updateMatrixWorld();
+  const point = new THREE.Vector3();
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  holder.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || !o.visible) return;
+    const position = mesh.geometry.getAttribute('position');
+    if (!position) return;
+    const stride = Math.max(1, Math.floor(position.count / 6000));
+    for (let i = 0; i < position.count; i += stride) {
+      point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+      point.project(camera);
+      if (!(point.z > -1 && point.z < 1)) continue;
+      const x = ((point.x + 1) / 2) * width;
+      const y = ((1 - point.y) / 2) * height;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  });
+  if (!(maxX >= minX)) return null;
+  return {
+    widthPx: maxX - minX,
+    heightPx: maxY - minY,
+    fractionOfHeight: (maxY - minY) / height,
+    fractionOfWidth: (maxX - minX) / width,
+    inView: minX >= 0 && minY >= 0 && maxX <= width && maxY <= height,
+  };
 }
 
 /** Le lecteur de fichier est injectable : les tests lui donnent une promesse qu'ils tiennent. */
@@ -329,6 +406,7 @@ export function createPresenceController(
     presentationRadiusFor(subject.presentationRadiusKm);
 
   const attach = (s: Session, object: THREE.Object3D): void => {
+    if (!s.model) return;
     const box = new THREE.Box3().setFromObject(object);
     const sphere = box.getBoundingSphere(new THREE.Sphere());
     const holder = new THREE.Group();
@@ -360,7 +438,7 @@ export function createPresenceController(
       s.holder = null;
     }
     if (s.object) {
-      if (keep && !s.failed) {
+      if (keep && !s.failed && s.model) {
         const object = s.object;
         // Recentrage défait : le prochain attach le refait (il mesure la boîte de l'objet tel qu'il est rangé).
         object.position.set(0, 0, 0);
@@ -406,8 +484,8 @@ export function createPresenceController(
 
   // ---- la session
   const begin = (subject: PresenceSubject): void => {
+    // Sans modèle la session existe quand même : le bandeau dit que seul le repère est dessiné.
     const model = craftModelFor(subject.modelTarget);
-    if (!model) return;
     const target = subject.target;
     session = {
       subject,
@@ -432,6 +510,7 @@ export function createPresenceController(
         getMaxDistance: target.getMaxDistance,
       },
       framed: false,
+      approachOnExplo: false,
     };
   };
 
@@ -451,13 +530,15 @@ export function createPresenceController(
   };
 
   const startLoad = (s: Session): void => {
+    const model = s.model;
+    if (!model) return;
     // Un modèle déjà décodé (rétention) se repose sans réseau ni décodage : la meilleure représentation disponible.
-    const kept = retention.take(s.model.id);
+    const kept = retention.take(model.id);
     if (kept) {
       attach(s, kept);
       return;
     }
-    const current = load(s.model.url);
+    const current = load(model.url);
     s.load = current;
     void current.promise.then(
       (object) => {
@@ -474,7 +555,7 @@ export function createPresenceController(
         if (session !== s || s.load !== current) return;
         s.load = null;
         s.failed = true;
-        Logger.warn(`[craftPresence] modèle ${s.model.id} indisponible`, error);
+        Logger.warn(`[craftPresence] modèle ${model.id} indisponible`, error);
       }
     );
   };
@@ -485,7 +566,39 @@ export function createPresenceController(
       name: s.subject.name(),
       hiddenByVisitor: s.hiddenByVisitor,
       readingFill,
+      canRequestExplo: host.requestExplo !== undefined,
     });
+
+  /**
+   * La commande d'approche, UNE seule : la fiche, les visites, le bandeau et la sélection directe passent par elle.
+   * Un échec précédent est oublié (c'est ce qui rend « Réessayer » possible : il fallait changer de cible avant).
+   */
+  const runApproach = (subject: PresenceSubject): void => {
+    if (!craftModelFor(subject.modelTarget)) return;
+    // Éducatif : rien à approcher à cette échelle (le bandeau le dit), la commande ne fait rien.
+    if (!host.isExplo()) return;
+    if (!session || session.subject !== subject) {
+      if (session) end();
+      begin(subject);
+    }
+    const s = session!;
+    s.intentUntil = clock() + CRAFT_INTENT_MS;
+    s.hiddenByVisitor = false;
+    s.failed = false;
+    s.approachOnExplo = false;
+    frameTarget(s, true);
+    // La distance d'arrivée cadre la sphère du modèle dans le champ le plus étroit (champ de vision et format de
+    // la fenêtre) : un cadrage de présentation, jamais une taille réelle. Prêtée le temps de l'appel, puis rendue.
+    const arrival =
+      radiusOf(subject) *
+      craftApproachRadii(
+        host.camera.fov,
+        host.framingAspect?.() ?? host.camera.aspect
+      );
+    s.subject.target.cameraDistance = { educ: arrival, explo: arrival };
+    host.setTarget(subject.key);
+    s.subject.target.cameraDistance = s.saved.cameraDistance;
+  };
 
   const tick = (): void => {
     const targeted = host.targetName();
@@ -495,7 +608,7 @@ export function createPresenceController(
       wanted ? (craftModelFor(wanted.modelTarget)?.id ?? null) : null
     );
     if (session && session.subject !== wanted) end();
-    if (!session && wanted && craftModelFor(wanted.modelTarget)) begin(wanted);
+    if (!session && wanted) begin(wanted);
     const s = session;
     if (!s) {
       setSuppressed(null);
@@ -514,6 +627,12 @@ export function createPresenceController(
     const now = clock();
     const radius = radiusOf(s.subject);
     const explo = host.isExplo();
+    // Le visiteur a demandé l'échelle vraie depuis le bandeau : la caméra part vers l'engin dès qu'elle est établie.
+    if (s.approachOnExplo && explo) {
+      runApproach(s.subject);
+      return;
+    }
+    const hasModel = s.model !== null;
     const intentActive = explo && s.intentUntil > now;
     // La distance de chargement suit la TAILLE APPARENTE : fenêtre, champ de vision et profil matériel.
     const budget = budgetNow();
@@ -526,7 +645,9 @@ export function createPresenceController(
     );
     lastLoadRadii = loadRadii;
     const wantLoad =
-      explo && shouldLoadModel(distance, intentActive, radius, loadRadii);
+      hasModel &&
+      explo &&
+      shouldLoadModel(distance, intentActive, radius, loadRadii);
     s.farSince = nextFarSince(s.farSince, distance, now, radius, loadRadii);
 
     // Une position périmée n'est jamais montrée : hors couverture le modèle part, tout de suite.
@@ -563,6 +684,8 @@ export function createPresenceController(
       loaded: s.object !== null && (s.modelShown || intentActive),
       failed: s.failed,
       hiddenByVisitor: s.hiddenByVisitor,
+      hasModel,
+      explo,
     });
     if (next !== s.state) {
       s.state = next;
@@ -574,7 +697,10 @@ export function createPresenceController(
         view.announce(next, s.subject.name());
     }
     // Le cadrage de présence tient tant que le modèle peut se montrer ; sinon le repère reprend le sien.
-    frameTarget(s, explo && next !== 'failed' && next !== 'unavailable');
+    frameTarget(
+      s,
+      hasModel && explo && next !== 'failed' && next !== 'unavailable'
+    );
     if (s.holder && frames % LIGHT_EVERY_N_FRAMES === 0) applyEclipse(s);
 
     // Repère ↔ modèle : le point se retire quand le modèle le remplace (hystérésis), jamais les deux, jamais aucun.
@@ -604,6 +730,16 @@ export function createPresenceController(
     applyReadingFill();
     if (session) renderView(session);
   });
+  view.onApproach(() => {
+    if (session) runApproach(session.subject);
+  });
+  view.onExplo(() => {
+    const s = session;
+    if (!s || !host.requestExplo) return;
+    // Le geste du visiteur : l'approche partira d'elle-même quand l'échelle vraie sera établie.
+    s.approachOnExplo = true;
+    host.requestExplo();
+  });
   view.onLeave(() => host.leave());
 
   host.onFrame(tick);
@@ -622,22 +758,8 @@ export function createPresenceController(
     },
     approach(key) {
       const subject = subjects.get(key);
-      if (!subject || !craftModelFor(subject.modelTarget)) return;
-      // Éducatif : rien à approcher à cette échelle (l'interface le dit), la commande ne fait rien.
-      if (!host.isExplo()) return;
-      if (!session || session.subject !== subject) {
-        if (session) end();
-        begin(subject);
-      }
-      const s = session!;
-      s.intentUntil = clock() + CRAFT_INTENT_MS;
-      s.hiddenByVisitor = false;
-      frameTarget(s, true);
-      // La distance d'arrivée est lue par `setTarget` : prêtée le temps de l'appel, puis rendue.
-      const arrival = radiusOf(subject) * CRAFT_APPROACH_RADII;
-      s.subject.target.cameraDistance = { educ: arrival, explo: arrival };
-      host.setTarget(key);
-      s.subject.target.cameraDistance = s.saved.cameraDistance;
+      if (!subject) return;
+      runApproach(subject);
     },
     state: (key) => (session?.subject.key === key ? session.state : 'idle'),
     get markerSuppressed() {
@@ -650,7 +772,11 @@ export function createPresenceController(
       const now = clock();
       const ndc = craftPos.clone().project(host.camera);
       const height = host.viewportHeight();
+      const width = height * host.camera.aspect;
       return {
+        projected: s.holder
+          ? projectedBounds(s.holder, host.camera, width, height)
+          : null,
         screen: {
           x: ((ndc.x + 1) / 2) * height * host.camera.aspect,
           y: ((1 - ndc.y) / 2) * height,
