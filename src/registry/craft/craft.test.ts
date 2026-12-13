@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import {
   buildCraftModels,
@@ -29,6 +30,84 @@ function nodeNames(bytes: Buffer): Set<string> {
     bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8')
   ) as { nodes?: { name?: string }[] };
   return new Set((json.nodes ?? []).map((n) => n.name ?? ''));
+}
+
+interface GlbJson {
+  nodes?: {
+    name?: string;
+    mesh?: number;
+    children?: number[];
+    matrix?: number[];
+    translation?: number[];
+    rotation?: number[];
+    scale?: number[];
+  }[];
+  scenes: { nodes: number[] }[];
+  scene?: number;
+  meshes: {
+    primitives: { attributes: { POSITION: number }; indices?: number }[];
+  }[];
+  accessors: { count: number; min?: number[]; max?: number[] }[];
+}
+
+function glbJson(id: string): GlbJson {
+  const bytes = readFileSync(glbPath(id));
+  return JSON.parse(
+    bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8')
+  ) as GlbJson;
+}
+
+/** Boîtes MONDE et triangles de chaque noeud à maillage, lus dans le JSON du fichier (les accesseurs Draco portent min/max). */
+function meshNodes(id: string): {
+  name: string;
+  box: THREE.Box3;
+  triangles: number;
+}[] {
+  const json = glbJson(id);
+  const out: { name: string; box: THREE.Box3; triangles: number }[] = [];
+  const walk = (index: number, parent: THREE.Matrix4): void => {
+    const node = json.nodes![index]!;
+    const local = new THREE.Matrix4();
+    if (node.matrix) local.fromArray(node.matrix);
+    else
+      local.compose(
+        new THREE.Vector3(
+          ...((node.translation ?? [0, 0, 0]) as [number, number, number])
+        ),
+        new THREE.Quaternion(
+          ...((node.rotation ?? [0, 0, 0, 1]) as [
+            number,
+            number,
+            number,
+            number,
+          ])
+        ),
+        new THREE.Vector3(
+          ...((node.scale ?? [1, 1, 1]) as [number, number, number])
+        )
+      );
+    const world = parent.clone().multiply(local);
+    if (node.mesh !== undefined) {
+      const box = new THREE.Box3();
+      let triangles = 0;
+      for (const primitive of json.meshes[node.mesh]!.primitives) {
+        const position = json.accessors[primitive.attributes.POSITION]!;
+        box.union(
+          new THREE.Box3(
+            new THREE.Vector3(...(position.min as [number, number, number])),
+            new THREE.Vector3(...(position.max as [number, number, number]))
+          ).applyMatrix4(world)
+        );
+        if (primitive.indices !== undefined)
+          triangles += json.accessors[primitive.indices]!.count / 3;
+      }
+      out.push({ name: node.name ?? '', box, triangles });
+    }
+    for (const child of node.children ?? []) walk(child, world);
+  };
+  for (const root of json.scenes[json.scene ?? 0]!.nodes)
+    walk(root, new THREE.Matrix4());
+  return out;
 }
 
 describe('registre des modèles d’engins', () => {
@@ -119,6 +198,53 @@ describe('registre des modèles d’engins', () => {
         for (const node of part.nodes)
           expect(names.has(node), `${model.id} : noeud « ${node} »`).toBe(true);
     }
+  });
+
+  it('une pièce écartée de la présentation existe, est DÉTACHÉE du reste de l’engin (mesure sur les boîtes du fichier) et son compte de triangles est celui du fichier', () => {
+    let seen = 0;
+    for (const model of CRAFT_MODELS) {
+      if (!model.presentation) continue;
+      seen += 1;
+      const nodes = meshNodes(model.id);
+      const omit = new Set(model.presentation.omitNodes);
+      const dropped = nodes.filter((n) => omit.has(n.name));
+      expect(dropped.length, `${model.id} : noeuds écartés trouvés`).toBe(
+        omit.size
+      );
+      expect(
+        dropped.reduce((sum, n) => sum + n.triangles, 0),
+        `${model.id} : triangles écartés`
+      ).toBe(model.presentation.omittedTriangles);
+      const kept = nodes.filter((n) => !omit.has(n.name));
+      expect(kept.length, `${model.id} : il reste un engin`).toBeGreaterThan(0);
+      const boxOf = (list: typeof nodes): THREE.Box3 =>
+        list.reduce((b, n) => b.union(n.box), new THREE.Box3());
+      const strayBox = boxOf(dropped);
+      const keptBox = boxOf(kept);
+      const extent = Math.max(
+        ...keptBox.getSize(new THREE.Vector3()).toArray()
+      );
+      // Écart entre les deux boîtes : zéro si elles se touchent ou se recouvrent.
+      const gap = Math.sqrt(
+        (['x', 'y', 'z'] as const).reduce((sum, axis) => {
+          const d = Math.max(
+            keptBox.min[axis] - strayBox.max[axis],
+            strayBox.min[axis] - keptBox.max[axis],
+            0
+          );
+          return sum + d * d;
+        }, 0)
+      );
+      // « Détachée » veut dire : loin de tout le reste (le quart de la plus grande dimension de l'engin), et petite.
+      expect(gap / extent, `${model.id} : écart relatif`).toBeGreaterThan(0.25);
+      expect(
+        Math.max(...strayBox.getSize(new THREE.Vector3()).toArray()) / extent,
+        `${model.id} : taille relative de la grappe`
+      ).toBeLessThan(0.25);
+      // Et le fichier servi n'a pas été retouché : l'empreinte du registre est celle du fichier de la NASA.
+      expect(model.derivedFrom, model.id).toBeUndefined();
+    }
+    expect(seen).toBeGreaterThanOrEqual(1);
   });
 
   it('chaque cible est une sonde du registre (ou l’ISS) et n’a qu’un modèle', () => {

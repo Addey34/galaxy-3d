@@ -637,6 +637,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'craft.file': '{kb} ko, {tris} triangles, SHA-256 {hash}…',
   'craft.derived':
     'Fichier servi dérivé du fichier de la NASA (SHA-256 {hash}…) : {count} références de textures que la NASA ne publie pas ont été retirées. Rien n’a été ajouté ni inventé.',
+  'craft.omitted':
+    'Présentation : {count} pièces du fichier de la NASA, flottant à l’écart de l’engin ({tris} triangles), ne sont pas affichées. Le fichier servi n’est pas modifié.',
   'craft.dimensionsNote':
     'Dimensions documentées, lues à la source nommée : elles ne sont pas mesurées sur le modèle, qui est montré à une autre échelle, agrandie.',
   'craft.dimension': '{label} : {value} m, source :',

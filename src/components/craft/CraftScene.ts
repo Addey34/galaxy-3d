@@ -21,8 +21,11 @@ import { fitDistance } from '@/core/craftFit';
 import {
   countCraftGeometry,
   disposeCraftObject,
+  craftOmitted,
   loadCraftModel,
+  restorePhysicalMaterials,
   type CraftLoad,
+  type CraftOmitted,
 } from './craftLoader';
 
 export const CRAFT_FOV_DEG = 38;
@@ -83,6 +86,8 @@ export class CraftScene {
       disposeCraftObject(object);
       return;
     }
+    // Le chargeur a plafonné la `metalness` pour la lumière du Soleil seule : ici il y a un environnement, le fichier fait foi.
+    restorePhysicalMaterials(object);
     this.useModel(object);
     // Les matériaux PBR de la NASA sont presque noirs sans environnement : une pièce de studio neutre.
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -112,6 +117,12 @@ export class CraftScene {
   /** Nombre de triangles réellement présents dans la scène (garde contre un fichier substitué). */
   triangleCount(): number {
     return this.model ? countCraftGeometry(this.model).triangles : 0;
+  }
+
+  /** Ce que le chargement a écarté du fichier (`CraftPresentation`), ou `null` : la scène ne montre que le reste. */
+  omitted(): CraftOmitted | null {
+    const root = this.model?.children[0];
+    return root ? craftOmitted(root) : null;
   }
 
   /** Les noms de noeuds présents dans le fichier (pour vérifier que les pièces déclarées existent). */

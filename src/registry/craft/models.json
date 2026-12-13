@@ -29,6 +29,18 @@
           }
         }
       ],
+      "presentation": {
+        "omitNodes": [
+          "bendedtru1",
+          "bendedtru2",
+          "bendedtru3",
+          "bendedtrus",
+          "pCylinder1",
+          "pCylinder2",
+          "pCylinder8"
+        ],
+        "omittedTriangles": 2240
+      },
       "parts": []
     },
     {

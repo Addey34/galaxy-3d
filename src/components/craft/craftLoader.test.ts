@@ -1,12 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { queuedLoadCount, MAX_CONCURRENT_LOADS } from '@/core/loadGate';
+import * as THREE from 'three';
 import {
   AbortedCraftLoad,
   activeCraftLoads,
+  applySunOnlyMaterials,
   countCraftGeometry,
+  craftOmitted,
   disposeCraftObject,
   loadCraftModel,
+  omitCraftNodes,
+  restorePhysicalMaterials,
 } from './craftLoader';
+import { SUN_ONLY_METALNESS_CAP } from '@/core/craftPresentation';
 
 /**
  * INTÉGRATION DU CHARGEUR (GAL-SPACECRAFT-EXPLORATION-001, garde finale d'annulation).
@@ -310,5 +316,67 @@ describe('estimation des octets d un modèle (rétention, AC2)', () => {
     // Deux maillages, UNE géométrie et UNE texture partagées : comptées une fois.
     expect(estimateCraftBytes(root)).toBe(expected);
     expect(estimateCraftBytes(new THREE.Group())).toBe(0);
+  });
+});
+
+describe('la présentation des modèles (GAL-SPACECRAFT-TARGET-EXCELLENCE-001)', () => {
+  function craftWithStray(): {
+    root: THREE.Group;
+    stray: THREE.Mesh;
+    strayGeometry: THREE.BufferGeometry;
+    gold: THREE.MeshStandardMaterial;
+  } {
+    const gold = new THREE.MeshStandardMaterial({ metalness: 1 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), gold);
+    body.name = 'body';
+    const strayGeometry = new THREE.BoxGeometry(1, 1, 1);
+    const stray = new THREE.Mesh(strayGeometry, gold);
+    stray.name = 'stray';
+    stray.position.set(0, 40, 0);
+    const root = new THREE.Group();
+    root.add(body, stray);
+    return { root, stray, strayGeometry, gold };
+  }
+
+  it('un noeud écarté sort du graphe, de la boîte englobante et des comptes, et est libéré', () => {
+    const { root, strayGeometry } = craftWithStray();
+    expect(new THREE.Box3().setFromObject(root).max.y).toBeGreaterThan(40);
+    const dispose = vi.fn();
+    strayGeometry.addEventListener('dispose', dispose);
+    const omitted = omitCraftNodes(root, ['stray', 'absent']);
+    expect(omitted).toEqual({ nodes: ['stray'], triangles: 12 });
+    expect(craftOmitted(root)).toEqual(omitted);
+    expect(root.getObjectByName('stray')).toBeUndefined();
+    expect(new THREE.Box3().setFromObject(root).max.y).toBeLessThan(2);
+    expect(countCraftGeometry(root).triangles).toBe(12);
+    expect(dispose).toHaveBeenCalledTimes(1);
+  });
+
+  it('rien n’est écarté sans déclaration : le registre est le seul à décider', () => {
+    const { root } = craftWithStray();
+    expect(omitCraftNodes(root, [])).toEqual({ nodes: [], triangles: 0 });
+    expect(root.getObjectByName('stray')).toBeDefined();
+  });
+
+  it('sous le Soleil seul le métal est plafonné, l’inspection rend la valeur du fichier, et deux applications valent une', () => {
+    const { root, gold } = craftWithStray();
+    applySunOnlyMaterials(root);
+    expect(gold.metalness).toBe(SUN_ONLY_METALNESS_CAP);
+    applySunOnlyMaterials(root);
+    expect(gold.metalness).toBe(SUN_ONLY_METALNESS_CAP);
+    restorePhysicalMaterials(root);
+    expect(gold.metalness).toBe(1);
+    expect(gold.userData['craftPhysicalMetalness']).toBeUndefined();
+    // Une restitution sans application préalable ne change rien.
+    restorePhysicalMaterials(root);
+    expect(gold.metalness).toBe(1);
+  });
+
+  it('un matériau déjà mat n’est pas touché', () => {
+    const matte = new THREE.MeshStandardMaterial({ metalness: 0.1 });
+    const root = new THREE.Group();
+    root.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), matte));
+    applySunOnlyMaterials(root);
+    expect(matte.metalness).toBe(0.1);
   });
 });

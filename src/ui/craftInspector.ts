@@ -425,10 +425,13 @@ export async function setupCraftInspector(
         status.hidden = true;
         root.dataset['craftState'] = 'ready';
         home();
+        // Le fichier déclare `model.triangles` ; la scène en montre autant moins ceux des noeuds que le registre écarte.
         const lit = scene.triangleCount();
-        if (Math.round(lit) !== model.triangles)
+        const expected =
+          model.triangles - (model.presentation?.omittedTriangles ?? 0);
+        if (Math.round(lit) !== expected)
           Logger.warn(
-            `[craftInspector] ${model.id} : ${lit} triangles lus, ${model.triangles} déclarés`
+            `[craftInspector] ${model.id} : ${lit} triangles lus, ${expected} attendus (${model.triangles} au fichier)`
           );
       })
       .catch((error: unknown) => {
@@ -499,6 +502,16 @@ function renderFacts(list: HTMLElement, model: CraftModel): void {
       t('craft.derived', {
         hash: model.derivedFrom.sha256.slice(0, 12),
         count: String(model.derivedFrom.removedImages.length),
+      })
+    );
+  // Des noeuds écartés de la présentation sont DITS (le fichier servi, lui, est celui de la NASA).
+  if (model.presentation)
+    row(
+      t('craft.omitted', {
+        count: String(model.presentation.omitNodes.length),
+        tris: new Intl.NumberFormat(getLocale()).format(
+          model.presentation.omittedTriangles
+        ),
       })
     );
   // Les dimensions DOCUMENTÉES (source nommée), distinguées de la taille de présentation du modèle.

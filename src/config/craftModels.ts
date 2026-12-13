@@ -34,6 +34,19 @@ export interface CraftDimension {
   source: { name: string; url: string; asOf: string };
 }
 
+/**
+ * UNE CORRECTION DE PRÉSENTATION, déclarée et vérifiable (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) : des noeuds du fichier
+ * de la NASA qui ne font pas partie de l'engin (une grappe détachée, mesurée par `registry/craft/craft.test.ts` sur les
+ * boîtes déclarées par le fichier) ne sont PAS posés dans la scène. Le fichier servi reste celui de la NASA, octet pour
+ * octet ; le retrait se fait au chargement (`components/craft/craftLoader`), pour l'inspection comme pour la présence.
+ */
+export interface CraftPresentation {
+  /** Noms de noeuds du fichier (un noeud écarté emporte ses descendants). */
+  omitNodes: readonly string[];
+  /** Triangles de ces noeuds dans le fichier : le compte du fichier moins celui-ci est le compte de la scène. */
+  omittedTriangles: number;
+}
+
 export interface CraftModel {
   id: string;
   /** Les engins servis : ids du registre des sondes, ou `iss`. */
@@ -42,6 +55,8 @@ export interface CraftModel {
   parts: readonly CraftPart[];
   /** Dimensions documentées (source nommée et lue à une date), absentes tant qu'aucune n'a été lue à la source. */
   dimensions?: readonly CraftDimension[];
+  /** Noeuds du fichier qui ne sont pas posés (absent quand tout le fichier est l'engin). */
+  presentation?: CraftPresentation;
   /** Où le navigateur lit le fichier (origine des gros fichiers). */
   url: string;
   sourceUrl: string;
@@ -123,6 +138,9 @@ export function buildCraftModels(
       ...('dimensions' in model && model.dimensions
         ? { dimensions: model.dimensions as CraftDimension[] }
         : {}),
+      ...('presentation' in model && model.presentation
+        ? { presentation: model.presentation as CraftPresentation }
+        : {}),
       url: heavyAssetUrl(
         `${CRAFT_MODEL_DIR}/${file.standalone?.file ?? model.id}.glb`
       ),
@@ -162,6 +180,11 @@ export const CRAFT_MODELS: readonly CraftModel[] = buildCraftModels(
 /** Le modèle de cet engin (id de sonde ou `iss`), ou `null` : l'appelant dit alors qu'il n'y en a pas. */
 export function craftModelFor(target: string): CraftModel | null {
   return CRAFT_MODELS.find((m) => m.targets.includes(target)) ?? null;
+}
+
+/** Le modèle servi à cette adresse (celle que `loadCraftModel` reçoit), ou `null` pour un fichier hors registre. */
+export function craftModelByUrl(url: string): CraftModel | null {
+  return CRAFT_MODELS.find((m) => m.url === url) ?? null;
 }
 
 export function craftModelById(id: string): CraftModel | null {
