@@ -57,14 +57,23 @@ const ARRIVAL_FILL = 0.9;
 /**
  * La distance d'arrivée, en rayons de présentation, qui cadre LISIBLEMENT le modèle : la sphère englobante tient
  * dans le champ le plus étroit de la zone LIBRE de la fenêtre (un téléphone en portrait est limité par sa largeur ;
- * `aspect` est celui de la zone que la fiche ne recouvre pas), quels que soient le champ de vision (zoom optique) et
+ * `aspect` est la largeur libre rapportée à la hauteur de la fenêtre, `heightRatio` la hauteur libre rapportée à celle de la
+ * fenêtre), quels que soient le champ de vision (zoom optique) et
  * le format. Un cadrage de PRÉSENTATION : il ne dit rien de la taille réelle. Jamais sous le plancher d'approche
  * (1,15 rayon) : on n'arrive pas dans le modèle.
  */
-export function craftApproachRadii(fovDeg: number, aspect: number): number {
-  if (!(fovDeg > 0) || !(aspect > 0)) return CRAFT_APPROACH_RADII;
-  const vertical = (fovDeg * Math.PI) / 360;
-  const horizontal = Math.atan(Math.tan(vertical) * aspect);
+export function craftApproachRadii(
+  fovDeg: number,
+  aspect: number,
+  heightRatio = 1
+): number {
+  if (!(fovDeg > 0) || !(aspect > 0) || !(heightRatio > 0))
+    return CRAFT_APPROACH_RADII;
+  // Le champ vertical est celui de la FENÊTRE ENTIÈRE ; une zone libre plus basse n'en garde que la part `heightRatio`
+  // (hauteur libre / hauteur de la fenêtre), et sa largeur est `aspect` fois la hauteur de la fenêtre.
+  const half = Math.tan((fovDeg * Math.PI) / 360);
+  const vertical = Math.atan(half * heightRatio);
+  const horizontal = Math.atan(half * aspect);
   const radii = 1 / Math.sin(ARRIVAL_FILL * Math.min(vertical, horizontal));
   return Math.max(radii, CRAFT_APPROACH_FLOOR_FACTOR * 1.05);
 }

@@ -152,15 +152,22 @@ function createChip(): PresenceView {
  * bureau, en feuille basse sur un téléphone). Les gabarits sont ceux du DOM au moment de l'arrivée ; sans fiche
  * ouverte, c'est le format de la caméra.
  */
-function freeAspect(cameraAspect: number): number {
+function freeExtent(cameraAspect: number): {
+  widthRatio: number;
+  heightRatio: number;
+} {
+  const whole = { widthRatio: cameraAspect, heightRatio: 1 };
   const panel = document.getElementById('body-info');
-  if (!panel || panel.hidden) return cameraAspect;
+  if (!panel || panel.hidden) return whole;
   const box = panel.getBoundingClientRect();
-  if (!(box.width > 0) || !(box.height > 0)) return cameraAspect;
+  if (!(box.width > 0) || !(box.height > 0)) return whole;
   const free = centeredFreeSize(window.innerWidth, window.innerHeight, [
     { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
   ]);
-  return free.width / free.height;
+  return {
+    widthRatio: free.width / window.innerHeight,
+    heightRatio: free.height / window.innerHeight,
+  };
 }
 
 export async function setupCraftPresence(
@@ -179,7 +186,7 @@ export async function setupCraftPresence(
     {
       ...host,
       budget: () => budget,
-      framingAspect: () => freeAspect(host.camera.aspect),
+      framingExtent: () => freeExtent(host.camera.aspect),
     },
     createChip()
   );

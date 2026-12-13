@@ -107,10 +107,10 @@ export interface PresenceHost {
    */
   requestExplo?(): void;
   /**
-   * Le format (largeur / hauteur) de la zone de la fenêtre que RIEN ne recouvre autour de la visée (la fiche du
-   * corps mange une part de l'écran) : le cadrage d'arrivée y tient le modèle. Absent : le format de la caméra.
+   * La zone de la fenêtre que RIEN ne recouvre autour de la visée (la fiche du corps mange une part de l'écran), en
+   * rapports de la HAUTEUR de la fenêtre : le cadrage d'arrivée y tient le modèle. Absent : la fenêtre entière.
    */
-  framingAspect?(): number;
+  framingExtent?(): { widthRatio: number; heightRatio: number };
   /**
    * Le budget du profil matériel (`core/craftRetention.craftBudgetFor`), lu à chaque image : seuil de chargement par
    * taille apparente et rétention des modèles quittés. Absent, le profil standard (un grand écran, un vrai GPU).
@@ -355,7 +355,10 @@ export function createPresenceController(
       const emissiveMap = readingFill ? m.map : base.emissiveMap;
       const changed = m.emissiveMap !== emissiveMap;
       if (readingFill) {
-        m.emissive.set(0xffffff);
+        // Avec une texture, l'émission est cette texture (blanc x carte) ; SANS texture (feuilles d'or, aplats), la
+        // couleur de base : un blanc uniforme grisait l'or de New Horizons et d'ExoMars (mesuré par l'agent B).
+        if (m.map) m.emissive.set(0xffffff);
+        else m.emissive.copy(base.color);
         m.emissiveIntensity = READING_FILL;
       } else {
         m.emissive.copy(base.emissive);
@@ -589,11 +592,13 @@ export function createPresenceController(
     frameTarget(s, true);
     // La distance d'arrivée cadre la sphère du modèle dans le champ le plus étroit (champ de vision et format de
     // la fenêtre) : un cadrage de présentation, jamais une taille réelle. Prêtée le temps de l'appel, puis rendue.
+    const extent = host.framingExtent?.();
     const arrival =
       radiusOf(subject) *
       craftApproachRadii(
         host.camera.fov,
-        host.framingAspect?.() ?? host.camera.aspect
+        extent?.widthRatio ?? host.camera.aspect,
+        extent?.heightRatio ?? 1
       );
     s.subject.target.cameraDistance = { educ: arrival, explo: arrival };
     host.setTarget(subject.key);

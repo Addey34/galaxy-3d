@@ -940,10 +940,36 @@ describe('présence : la distance d arrivée cadre le modèle selon le champ et 
     expect(square).toBeCloseTo(1 / Math.sin(0.9 * ((22.5 * Math.PI) / 180)), 6);
     for (const radii of [wide, square, portrait])
       expect(radii).toBeGreaterThan(CRAFT_APPROACH_FLOOR_FACTOR);
+    // Une zone libre plus BASSE (feuille de la fiche sur un téléphone) garde le champ vertical de la fenêtre entière :
+    // la moitié de la hauteur libre éloigne la caméra, jamais l'inverse (bug mesuré : modèle à 141 % de la largeur).
+    expect(craftApproachRadii(45, 1, 0.5)).toBeGreaterThan(square);
+    expect(craftApproachRadii(45, 1, 0.5)).toBeCloseTo(
+      1 / Math.sin(0.9 * Math.atan(Math.tan((22.5 * Math.PI) / 180) * 0.5)),
+      6
+    );
     // Un champ étroit (zoom optique) éloigne la caméra pour garder le même cadrage.
     expect(craftApproachRadii(10, 16 / 9)).toBeGreaterThan(wide);
     // Une fenêtre inconnue retombe sur la valeur historique, jamais sur une distance dégénérée.
     expect(craftApproachRadii(45, 0)).toBe(CRAFT_APPROACH_RADII);
     expect(craftApproachRadii(Number.NaN, 1)).toBe(CRAFT_APPROACH_RADII);
+  });
+});
+
+describe('présence : l éclairage de lecture garde la couleur d un matériau sans texture', () => {
+  it('un aplat dore reste dore (emission = couleur de base), un materiau texture emet sa carte', async () => {
+    const s = setup();
+    s.place(NEAR);
+    s.tick();
+    const model = makeModel();
+    const material = (model.children[0] as THREE.Mesh)
+      .material as THREE.MeshStandardMaterial;
+    material.color.set(0xc6aa56);
+    s.pendings[0]!.resolve(model);
+    await s.flush();
+    s.tick();
+    s.toggleFill();
+    expect(material.emissive.getHex()).toBe(0xc6aa56);
+    s.toggleFill();
+    expect(material.emissive.getHex()).toBe(0x000000);
   });
 });

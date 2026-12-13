@@ -48,6 +48,7 @@
     "e2e/context-recovery.spec.ts": 21,
     "e2e/craftInspector.spec.ts": 136,
     "e2e/craftPresence.spec.ts": 311,
+    "e2e/craftTargeting.spec.ts": 90,
     "e2e/deepSkyCard.spec.ts": 161,
     "e2e/deepSkyLayer.spec.ts": 33,
     "e2e/deepSpaceView.spec.ts": 158,
@@ -175,5 +176,8 @@
     "e2e/weatherInspector.spec.ts": 165,
     "e2e/webxr.spec.ts": 34,
     "e2e/wind.spec.ts": 114
-  }
+  },
+  "estimated": [
+    "e2e/craftTargeting.spec.ts"
+  ]
 }
