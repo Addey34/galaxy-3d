@@ -168,3 +168,40 @@ test('un fichier qui échoue ne ferme pas la porte : « Réessayer » recharge',
   });
   expect(attempts).toBeGreaterThanOrEqual(2);
 });
+
+test('des changements de cible rapides ne laissent ni modèle, ni repère retiré, ni fichier en trop', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  const glb: string[] = [];
+  page.on('request', (r) => {
+    if (/craft\/.*\.glb$/.test(r.url())) glb.push(r.url());
+  });
+  await boot(page, 'explo');
+  // Juno, puis Voyager 1, puis une sonde sans modèle, sans attendre : la dernière cible fait foi.
+  await pick(page, 'juno');
+  await pick(page, 'voyager1');
+  await pick(page, 'bepicolombo');
+  await expect(chip(page)).toHaveAttribute('data-state', 'no-model', {
+    timeout: 60_000,
+  });
+  // Plus de modèle posé ni de repère retiré : le repère de la cible est peint.
+  await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
+    'data-suppressed',
+    ''
+  );
+  await page.waitForTimeout(1500);
+  expect((await snapshot(page))!.projected).toBeNull();
+  // Jamais plus de deux fichiers demandés (la porte de chargement), et aucun n'est celui de la dernière cible.
+  expect(glb.length).toBeLessThanOrEqual(2);
+  // Retour à la vue d'ensemble : plus de bandeau, plus de session.
+  await page.locator('#orbit-overview').dispatchEvent('click');
+  await expect(chip(page)).toBeHidden();
+  // La sonde ne décrit plus aucune session (seuls les compteurs de chargement restent) : rien n'est en cours.
+  const idle = (await snapshot(page)) as unknown as {
+    state?: string;
+    activeLoads: number;
+  };
+  expect(idle.state).toBeUndefined();
+  expect(idle.activeLoads).toBe(0);
+});
