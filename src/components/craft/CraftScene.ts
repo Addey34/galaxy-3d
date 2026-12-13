@@ -17,7 +17,14 @@
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { fitDistance } from '@/core/craftFit';
+import {
+  fitDistance,
+  fitDistanceToPoints,
+  FULL_WINDOW,
+  HOME_DIRECTION,
+  lensShift,
+  type FreeWindow,
+} from '@/core/craftFit';
 import {
   countCraftGeometry,
   disposeCraftObject,
@@ -37,6 +44,36 @@ interface Highlighted {
   clones: THREE.Material[];
 }
 
+/** Les sommets de tous les maillages sous `root`, dans le repère de la scène (matrices monde appliquées), à plat. */
+function collectPoints(root: THREE.Object3D): Float32Array {
+  root.updateMatrixWorld(true);
+  const chunks: Float32Array[] = [];
+  let total = 0;
+  const v = new THREE.Vector3();
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const position = mesh.geometry.getAttribute('position');
+    if (!position) return;
+    const out = new Float32Array(position.count * 3);
+    for (let i = 0; i < position.count; i += 1) {
+      v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+      out[i * 3] = v.x;
+      out[i * 3 + 1] = v.y;
+      out[i * 3 + 2] = v.z;
+    }
+    chunks.push(out);
+    total += out.length;
+  });
+  const all = new Float32Array(total);
+  let at = 0;
+  for (const c of chunks) {
+    all.set(c, at);
+    at += c.length;
+  }
+  return all;
+}
+
 export class CraftScene {
   readonly scene = new THREE.Scene();
   readonly camera: THREE.PerspectiveCamera;
@@ -46,6 +83,11 @@ export class CraftScene {
   private environment: THREE.WebGLRenderTarget | null = null;
   private highlighted: Highlighted[] = [];
   private pending: CraftLoad | null = null;
+  /** Sommets du modèle dans le repère normalisé (x, y, z à plat), pour le cadrage serré ; `null` avant le modèle. */
+  private points: Float32Array | null = null;
+  private fitCache: { aspect: number; distance: number } | null = null;
+  /** La part de l'écran que rien ne recouvre : l'engin y est centré et cadré (le volet d'informations en couvre une). */
+  private free: FreeWindow = FULL_WINDOW;
   private disposed = false;
 
   constructor(aspect: number) {
@@ -60,13 +102,57 @@ export class CraftScene {
     this.scene.add(sun, new THREE.AmbientLight(0x8899bb, 0.35));
   }
 
-  /** Distance de cadrage pour l'allure courante de la caméra. */
+  /**
+   * Distance de cadrage pour l'allure courante de la caméra : la plus petite à laquelle TOUS les sommets tiennent dans le
+   * champ depuis la vue de départ (`fitDistanceToPoints`), ou, avant le modèle, la sphère englobante. Mise en cache par allure.
+   */
   homeDistance(): number {
-    return fitDistance(this.radius, CRAFT_FOV_DEG, this.camera.aspect);
+    const aspect = this.camera.aspect;
+    if (!this.points) return fitDistance(this.radius, CRAFT_FOV_DEG, aspect);
+    if (this.fitCache?.aspect !== aspect)
+      this.fitCache = {
+        aspect,
+        distance: fitDistanceToPoints(
+          this.points,
+          HOME_DIRECTION,
+          CRAFT_FOV_DEG,
+          aspect,
+          this.radius,
+          this.free
+        ),
+      };
+    return this.fitCache.distance;
   }
 
   setAspect(aspect: number): void {
     this.camera.aspect = Math.max(aspect, 0.05);
+    this.applyLens();
+  }
+
+  /** Pose la fenêtre libre (`core/craftFit.freeWindow`) : l'engin y est centré et `homeDistance` la prend pour champ. */
+  setFreeWindow(free: FreeWindow): void {
+    this.free = free;
+    this.fitCache = null;
+    this.applyLens();
+  }
+
+  /** Décale le centre de l'image vers celui de la fenêtre libre (objectif décentré), sans toucher au champ ni à la cible. */
+  private applyLens(): void {
+    const shift = lensShift(this.free);
+    if (shift.x === 0 && shift.y === 0) this.camera.clearViewOffset();
+    else {
+      // Seuls les rapports comptent : une image virtuelle de 1000 de large, de la hauteur de l'allure courante.
+      const width = 1000;
+      const height = width / this.camera.aspect;
+      this.camera.setViewOffset(
+        width,
+        height,
+        -shift.x * width,
+        -shift.y * height,
+        width,
+        height
+      );
+    }
     this.camera.updateProjectionMatrix();
   }
 
@@ -112,6 +198,8 @@ export class CraftScene {
     holder.scale.setScalar(this.radius / Math.max(sphere.radius, 1e-9));
     this.scene.add(holder);
     this.model = holder;
+    this.points = collectPoints(holder);
+    this.fitCache = null;
   }
 
   /** Nombre de triangles réellement présents dans la scène (garde contre un fichier substitué). */
@@ -178,6 +266,8 @@ export class CraftScene {
       disposeCraftObject(this.model);
       this.model = null;
     }
+    this.points = null;
+    this.fitCache = null;
     this.environment?.dispose();
     this.environment = null;
     this.scene.environment = null;

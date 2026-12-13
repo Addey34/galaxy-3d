@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
+import { HOME_DIRECTION, TIGHT_FIT_PAD } from '@/core/craftFit';
 import { CraftScene } from './CraftScene';
 
 /**
@@ -80,5 +81,37 @@ describe('CraftScene', () => {
     const scene = new CraftScene(1);
     scene.useModel(craft().root);
     expect(scene.triangleCount()).toBe(12);
+  });
+
+  it('le cadrage de départ montre TOUT le modèle : avant le modèle la sphère, ensuite le plus serré qui tient, jamais au-delà du bord', () => {
+    const scene = new CraftScene(1.6);
+    const sphere = scene.homeDistance();
+    scene.useModel(craft().root);
+    const tight = scene.homeDistance();
+    expect(tight).not.toBe(sphere);
+    // La caméra réelle, posée à cette distance par le même chemin que l'inspection, voit tous les sommets.
+    scene.camera.position
+      .set(...HOME_DIRECTION)
+      .normalize()
+      .multiplyScalar(tight);
+    scene.camera.lookAt(0, 0, 0);
+    scene.camera.updateMatrixWorld(true);
+    const v = new THREE.Vector3();
+    let extent = 0;
+    scene.scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const position = mesh.geometry.getAttribute('position');
+      for (let i = 0; i < position.count; i += 1) {
+        v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+        v.project(scene.camera);
+        extent = Math.max(extent, Math.abs(v.x), Math.abs(v.y));
+      }
+    });
+    expect(extent).toBeLessThanOrEqual(1 - TIGHT_FIT_PAD + 1e-4);
+    expect(extent).toBeGreaterThan(0.9);
+    // Une autre allure (écran étroit) donne une autre distance, et le cache ne fige pas la première.
+    scene.setAspect(0.6);
+    expect(scene.homeDistance()).toBeGreaterThan(tight);
   });
 });

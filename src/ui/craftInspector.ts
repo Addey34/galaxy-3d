@@ -24,7 +24,13 @@ import {
   type CraftModel,
   type CraftPart,
 } from '@/config/craftModels';
-import { turn, zoom, type Pose } from '@/core/craftFit';
+import {
+  freeWindow,
+  HOME_DIRECTION,
+  turn,
+  zoom,
+  type Pose,
+} from '@/core/craftFit';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
@@ -214,12 +220,34 @@ export async function setupCraftInspector(
     controls.maxDistance = scene.homeDistance() * MAX_FACTOR;
     const placeCamera = (distance: number): void => {
       scene.camera.position
-        .set(0.55, 0.32, 1)
+        .set(...HOME_DIRECTION)
         .normalize()
         .multiplyScalar(distance);
       scene.camera.lookAt(0, 0, 0);
       controls.update();
     };
+    /**
+     * La part de l'écran que le volet d'informations laisse libre : l'engin y est centré et cadré. Le volet est un
+     * panneau à droite sur grand écran, une feuille en bas sur téléphone (`craftView.css`). Les bandes du haut (titre,
+     * boutons) et du bas (aide) sont mesurées, pas supposées.
+     */
+    const layoutFreeWindow = (): void => {
+      const viewport = { width: window.innerWidth, height: window.innerHeight };
+      const sideBox = side.getBoundingClientRect();
+      const helpBox = help.getBoundingClientRect();
+      const topBar = head.getBoundingClientRect();
+      scene.setFreeWindow(
+        freeWindow(
+          viewport,
+          sideBox.width > 0 ? sideBox : null,
+          topBar.bottom + 4,
+          help.offsetParent && helpBox.height > 0
+            ? viewport.height - helpBox.top + 4
+            : 0
+        )
+      );
+    };
+    layoutFreeWindow();
     placeCamera(scene.homeDistance());
 
     const readPose = (): Pose => {
@@ -242,6 +270,7 @@ export async function setupCraftInspector(
       controls.update();
     };
     const home = (): void => {
+      layoutFreeWindow();
       controls.maxDistance = scene.homeDistance() * MAX_FACTOR;
       placeCamera(scene.homeDistance());
     };
@@ -293,6 +322,7 @@ export async function setupCraftInspector(
 
     const onResize = (): void => {
       scene.setAspect(window.innerWidth / Math.max(1, window.innerHeight));
+      layoutFreeWindow();
       controls.maxDistance = scene.homeDistance() * MAX_FACTOR;
     };
     window.addEventListener('resize', onResize);
