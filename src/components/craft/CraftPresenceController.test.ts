@@ -74,6 +74,10 @@ function setup() {
   const resync = vi.fn();
   let explo = true;
   const requestExplo = vi.fn();
+  const setLensShift = vi.fn();
+  const setViewDirection = vi.fn();
+  let freeWindowRect:
+    { left: number; top: number; right: number; bottom: number } | undefined;
   const host: PresenceHost = {
     camera,
     targetName: () => targetName,
@@ -86,6 +90,9 @@ function setup() {
     isExplo: () => explo,
     resync,
     requestExplo,
+    setLensShift,
+    setViewDirection,
+    freeWindow: () => freeWindowRect ?? null,
     budget: () => budget,
   };
   const rendered: Parameters<PresenceView['render']>[0][] = [];
@@ -167,6 +174,9 @@ function setup() {
     approachGesture: () => approachGesture(),
     exploGesture: () => exploGesture(),
     requestExplo,
+    setLensShift,
+    setViewDirection,
+    setFreeWindow: (r: typeof freeWindowRect) => (freeWindowRect = r),
     advance: (ms: number) => (nowMs += ms),
     setExplo: (v: boolean) => (explo = v),
     setBudget: (b: CraftBudget) => (budget = b),
@@ -971,5 +981,91 @@ describe('présence : l éclairage de lecture garde la couleur d un matériau sa
     expect(material.emissive.getHex()).toBe(0xc6aa56);
     s.toggleFill();
     expect(material.emissive.getHex()).toBe(0x000000);
+  });
+});
+
+describe('présence : l objectif décentré pose l engin au centre de la zone libre', () => {
+  it('décale l objectif au départ, le recale quand le modèle est posé, le rend à la fin et en Éducatif', async () => {
+    const s = setup();
+    // Fenêtre 900 de haut, caméra carrée : 900 x 900 ; la fiche prend la droite, la zone libre va de 0 à 600.
+    s.setFreeWindow({ left: 0, top: 0, right: 600, bottom: 900 });
+    s.place(FAR);
+    s.presence.approach('juno');
+    expect(s.setLensShift).toHaveBeenLastCalledWith(-150, 0);
+    // La distance d'arrivée est calculée sur la zone libre (600 x 900), pas sur la fenêtre : plus loin qu'en carré.
+    const arrival = s.seenDistance[0] as { explo: number };
+    expect(arrival.explo).toBeGreaterThan(
+      CRAFT_PRESENTATION_RADIUS * craftApproachRadii(45, 1)
+    );
+    s.tick();
+    s.place(NEAR);
+    s.tick();
+    s.pendings[0]!.resolve(makeModel());
+    await s.flush();
+    // Le bandeau est affiché : la zone libre est remesurée une fois.
+    s.setFreeWindow({ left: 0, top: 0, right: 600, bottom: 700 });
+    s.tick();
+    expect(s.setLensShift).toHaveBeenLastCalledWith(-150, -100);
+    // Éducatif : le cadrage est rendu, l'objectif aussi.
+    s.setExplo(false);
+    s.tick();
+    expect(s.setLensShift).toHaveBeenLastCalledWith(0, 0);
+  });
+
+  it('rend l objectif centré quand la cible change', () => {
+    const s = setup();
+    s.setFreeWindow({ left: 0, top: 0, right: 600, bottom: 900 });
+    s.place(FAR);
+    s.presence.approach('juno');
+    s.tick();
+    s.setTargetName('earth');
+    s.tick();
+    expect(s.setLensShift).toHaveBeenLastCalledWith(0, 0);
+  });
+
+  it('sans zone libre déclarée (hôte minimal) aucun décalage n est demandé', () => {
+    const s = setup();
+    s.place(FAR);
+    s.presence.approach('juno');
+    expect(s.setLensShift).not.toHaveBeenCalled();
+  });
+});
+
+describe('présence : l angle d observation initial', () => {
+  /** Un mât le long de Y : vu du haut ce n'est qu'un point, la vue doit pivoter vers le côté. */
+  function mast(): THREE.Group {
+    const g = new THREE.Group();
+    g.add(
+      new THREE.Mesh(
+        new THREE.BoxGeometry(0.05, 4, 0.05),
+        new THREE.MeshStandardMaterial()
+      )
+    );
+    return g;
+  }
+
+  it('après une approche, une silhouette de profil est tournée vers sa face large (une fois, à la pose)', async () => {
+    const s = setup();
+    s.place(FAR);
+    // La caméra arrive du dessus : le mât n'est qu'un point.
+    s.presence.approach('juno');
+    s.place(NEAR);
+    s.tick();
+    s.pendings[0]!.resolve(mast());
+    await s.flush();
+    s.tick();
+    expect(s.setViewDirection).toHaveBeenCalledTimes(1);
+    const d = s.setViewDirection.mock.calls[0]![0] as { y: number };
+    expect(Math.abs(d.y)).toBeLessThan(0.9);
+  });
+
+  it('sans commande d approche (modèle chargé par la seule proximité) la caméra n est pas tournée', async () => {
+    const s = setup();
+    s.place(NEAR);
+    s.tick();
+    s.pendings[0]!.resolve(mast());
+    await s.flush();
+    s.tick();
+    expect(s.setViewDirection).not.toHaveBeenCalled();
   });
 });

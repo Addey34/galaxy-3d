@@ -69,6 +69,11 @@ interface Options {
     approach?(id: number): void;
     /** Le mode Explo est établi : « Approcher » n'existe qu'à l'échelle vraie, le bouton le dit en Éducatif. */
     explo?(): boolean;
+    /**
+     * Passe à l'échelle vraie À LA DEMANDE du visiteur (le bouton de la fiche en Éducatif) : le mode n'est jamais
+     * changé en silence. L'approche part d'elle-même quand l'échelle vraie est établie.
+     */
+    requestExplo?(): void;
   };
 }
 
@@ -186,13 +191,25 @@ export async function setupSatelliteCard(
   // La phrase PEINTE : sans elle, passer d'un satellite à un autre gardait la note du précédent (même régime, texte
   // déjà posé). Défaut trouvé en jouant Hubble puis Aqua (GAL-OBJECT-COVERAGE-001), présent depuis l'ISS et « sans modèle ».
   let paintedBase: string | null = null;
+  /** Le visiteur a demandé l'échelle vraie depuis la fiche : l'approche de CE satellite part quand elle est établie. */
+  let approachAfterExplo: number | null = null;
   function syncApproach(): void {
     const explo = follow.explo?.() ?? true;
+    if (approachAfterExplo !== null && explo) {
+      const id = approachAfterExplo;
+      approachAfterExplo = null;
+      if (current === id) follow.approach?.(id);
+    }
+    // Éducatif : le bouton propose le passage en Exploration (geste du visiteur) au lieu de disparaître.
+    const canAskExplo = !explo && !!follow.requestExplo;
+    approach.textContent = t(
+      canAskExplo ? 'craft.presence.goExplo' : 'craft.approach'
+    );
     if (explo === exploShown && paintedBase === modelBase && model.textContent)
       return;
     exploShown = explo;
     paintedBase = modelBase;
-    approach.hidden = !approachWanted || !explo;
+    approach.hidden = !approachWanted || (!explo && !canAskExplo);
     model.textContent =
       approachWanted && !explo
         ? `${modelBase} ${t('craft.approachNeedsExplo')}`
@@ -327,6 +344,17 @@ export async function setupSatelliteCard(
     const data = info(id);
     if (data)
       getAnnouncer().announce(t('sat.opened', { name: data.elements.name }));
+    // CHOISIR UN SATELLITE À MODÈLE, C'EST VOULOIR LE VOIR (GAL-SPACECRAFT-TARGET-EXCELLENCE-001, comme pour une
+    // sonde) : en Explo, la caméra suit l'objet puis vole jusqu'à son modèle. Un seul satellite à la fois (celui
+    // qu'on vient de choisir : les autres ne chargent rien) ; en Éducatif la fiche garde sa phrase, et une visite
+    // guidée garde son cadrage.
+    if (
+      craftSatelliteByNorad(id) &&
+      follow.approach &&
+      (follow.explo?.() ?? true) &&
+      document.documentElement.dataset['tour'] !== 'on'
+    )
+      follow.approach(id);
   }
 
   coordinator.register('satellite-card', () => {
@@ -358,8 +386,12 @@ export async function setupSatelliteCard(
     if (craft) openCraft?.(craft.id, inspect);
   });
   approach.addEventListener('click', () => {
-    if (current !== null && craftSatelliteByNorad(current))
-      follow.approach?.(current);
+    if (current !== null && craftSatelliteByNorad(current)) {
+      if (!(follow.explo?.() ?? true) && follow.requestExplo) {
+        approachAfterExplo = current;
+        follow.requestExplo();
+      } else follow.approach?.(current);
+    }
     const data = current === null ? null : info(current);
     if (data) renderLive(data);
   });

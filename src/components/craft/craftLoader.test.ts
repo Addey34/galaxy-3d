@@ -399,7 +399,7 @@ describe('omitCraftNodes : les ressources partagées avec une partie conservée 
     root.add(kept, stray);
     return { root, geometry, sharedMaterial, texture, ownMaterial, keptOwn };
   }
-  const watch = (target: { addEventListener: Function }) => {
+  const watch = (target: THREE.EventDispatcher<{ dispose: object }>) => {
     const fn = vi.fn();
     target.addEventListener('dispose', fn);
     return fn;

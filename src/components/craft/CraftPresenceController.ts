@@ -28,6 +28,7 @@ import {
   CRAFT_ZOOM_OUT_DISTANCE,
   apparentDiameterPx,
   craftApproachRadii,
+  lensShiftFor,
   markerStaysVisible,
   modelVisible,
   nextFarSince,
@@ -42,6 +43,7 @@ import {
   computeLightAttenuation,
   type SphericalOccluder,
 } from '@/core/eclipse';
+import { bestViewDirection } from '@/core/craftView';
 import {
   CraftRetention,
   craftBudgetFor,
@@ -107,10 +109,22 @@ export interface PresenceHost {
    */
   requestExplo?(): void;
   /**
-   * La zone de la fenêtre que RIEN ne recouvre autour de la visée (la fiche du corps mange une part de l'écran), en
-   * rapports de la HAUTEUR de la fenêtre : le cadrage d'arrivée y tient le modèle. Absent : la fenêtre entière.
+   * La zone libre de la fenêtre (rien ne la recouvre), en pixels. Le cadrage y CENTRE l'engin par un objectif décentré
+   * (`setLensShift`) et en tire la distance d'arrivée. Absent : la fenêtre entière, aucun décalage.
    */
-  framingExtent?(): { widthRatio: number; heightRatio: number };
+  freeWindow?(): {
+    left: number;
+    top: number;
+    right: number;
+    bottom: number;
+  } | null;
+  /** Décale l'objectif de la caméra (pixels) : l'engin visé apparaît au centre de la zone libre. `(0, 0)` : l'objectif centré. */
+  setLensShift?(x: number, y: number): void;
+  /**
+   * Tourne la caméra autour de l'engin pour le regarder depuis `direction` (de l'engin vers la caméra), à la même
+   * distance, une fois le vol fini. Un choix de LISIBILITÉ (`core/craftView`) : la caméra reste libre ensuite.
+   */
+  setViewDirection?(direction: { x: number; y: number; z: number }): void;
   /**
    * Le budget du profil matériel (`core/craftRetention.craftBudgetFor`), lu à chaque image : seuil de chargement par
    * taille apparente et rétention des modèles quittés. Absent, le profil standard (un grand écran, un vrai GPU).
@@ -228,6 +242,8 @@ interface Session {
   framed: boolean;
   /** Le visiteur a demandé l'échelle vraie depuis le bandeau : l'approche part dès qu'elle est établie. */
   approachOnExplo: boolean;
+  /** La zone libre a été remesurée avec le bandeau visible (une fois par session). */
+  lensSettled: boolean;
 }
 
 interface MaterialBase {
@@ -408,6 +424,50 @@ export function createPresenceController(
   const radiusOf = (subject: PresenceSubject): number =>
     presentationRadiusFor(subject.presentationRadiusKm);
 
+  /**
+   * Choisit, d'après la géométrie posée, l'angle qui montre la silhouette la plus large du côté éclairé
+   * (`core/craftView`) et demande à la caméra de s'y placer. Orientation illustrative, jamais une attitude.
+   */
+  const chooseView = (s: Session): void => {
+    const holder = s.holder;
+    if (!holder || !host.setViewDirection) return;
+    holder.updateWorldMatrix(true, true);
+    s.subject.group.getWorldPosition(craftPos);
+    const points: number[] = [];
+    const p = new THREE.Vector3();
+    holder.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const position = mesh.geometry.getAttribute('position');
+      if (!position) return;
+      const stride = Math.max(1, Math.floor(position.count / 1500));
+      for (let i = 0; i < position.count; i += stride) {
+        p.fromBufferAttribute(position, i)
+          .applyMatrix4(mesh.matrixWorld)
+          .sub(craftPos);
+        points.push(p.x, p.y, p.z);
+      }
+    });
+    // Le Soleil est à l'origine de la scène : la face éclairée regarde vers lui (sa position réelle si on la trouve).
+    const toward = new THREE.Vector3().copy(craftPos).negate();
+    for (const [name, body] of host.bodies())
+      if (name === 'sun') {
+        body.group.getWorldPosition(sunPos);
+        toward.subVectors(sunPos, craftPos);
+      }
+    toward.normalize();
+    host.camera.getWorldPosition(cameraPos);
+    const arrival = new THREE.Vector3()
+      .subVectors(cameraPos, craftPos)
+      .normalize();
+    const best = bestViewDirection(
+      points,
+      [toward.x, toward.y, toward.z],
+      [arrival.x, arrival.y, arrival.z]
+    );
+    host.setViewDirection({ x: best[0], y: best[1], z: best[2] });
+  };
+
   const attach = (s: Session, object: THREE.Object3D): void => {
     if (!s.model) return;
     const box = new THREE.Box3().setFromObject(object);
@@ -424,6 +484,8 @@ export function createPresenceController(
     s.object = object;
     s.holder = holder;
     if (readingFill) applyReadingFill();
+    // L'angle d'observation LISIBLE : seulement quand le visiteur vient d'aller voir l'engin (commande d'approche).
+    if (host.setViewDirection && s.intentUntil > clock()) chooseView(s);
     // Un modèle repris de la rétention porte l'atténuation de son ancien emplacement : on la refait sans attendre.
     applyEclipse(s);
   };
@@ -479,6 +541,22 @@ export function createPresenceController(
     s.framed = on;
   };
 
+  // ---- l'objectif décentré : l'engin au centre de la zone que rien ne recouvre
+  let lensActive = false;
+  const clearLens = (): void => {
+    if (!lensActive) return;
+    lensActive = false;
+    host.setLensShift?.(0, 0);
+  };
+  const applyLens = (s: Session): void => {
+    const free = host.freeWindow?.();
+    if (!free || !host.setLensShift || !s.model) return;
+    const height = host.viewportHeight();
+    const shift = lensShiftFor(free, height * host.camera.aspect, height);
+    host.setLensShift(shift.x, shift.y);
+    lensActive = true;
+  };
+
   const setSuppressed = (key: string | null): void => {
     if (suppressed === key) return;
     suppressed = key;
@@ -514,6 +592,7 @@ export function createPresenceController(
       },
       framed: false,
       approachOnExplo: false,
+      lensSettled: false,
     };
   };
 
@@ -526,6 +605,7 @@ export function createPresenceController(
     // Fin de session = changement de cible : le modèle est rangé pour un retour rapide, pas libéré.
     detach(s, true);
     // Le cadrage d'avant, tel quel.
+    clearLens();
     frameTarget(s, false);
     s.subject.target.cameraDistance = s.saved.cameraDistance;
     setSuppressed(null);
@@ -589,17 +669,20 @@ export function createPresenceController(
     s.hiddenByVisitor = false;
     s.failed = false;
     s.approachOnExplo = false;
+    s.lensSettled = false;
     frameTarget(s, true);
     // La distance d'arrivée cadre la sphère du modèle dans le champ le plus étroit (champ de vision et format de
     // la fenêtre) : un cadrage de présentation, jamais une taille réelle. Prêtée le temps de l'appel, puis rendue.
-    const extent = host.framingExtent?.();
+    const free = host.freeWindow?.();
+    const height = host.viewportHeight();
     const arrival =
       radiusOf(subject) *
       craftApproachRadii(
         host.camera.fov,
-        extent?.widthRatio ?? host.camera.aspect,
-        extent?.heightRatio ?? 1
+        free ? (free.right - free.left) / height : host.camera.aspect,
+        free ? (free.bottom - free.top) / height : 1
       );
+    applyLens(s);
     s.subject.target.cameraDistance = { educ: arrival, explo: arrival };
     host.setTarget(subject.key);
     s.subject.target.cameraDistance = s.saved.cameraDistance;
@@ -702,10 +785,15 @@ export function createPresenceController(
         view.announce(next, s.subject.name());
     }
     // Le cadrage de présence tient tant que le modèle peut se montrer ; sinon le repère reprend le sien.
-    frameTarget(
-      s,
-      hasModel && explo && next !== 'failed' && next !== 'unavailable'
-    );
+    const framed =
+      hasModel && explo && next !== 'failed' && next !== 'unavailable';
+    frameTarget(s, framed);
+    if (!framed) clearLens();
+    // Le bandeau est maintenant visible : la zone libre est remesurée une fois, l'engin se recentre dans ce qui reste.
+    else if (next === 'shown' && !s.lensSettled) {
+      s.lensSettled = true;
+      applyLens(s);
+    }
     if (s.holder && frames % LIGHT_EVERY_N_FRAMES === 0) applyEclipse(s);
 
     // Repère ↔ modèle : le point se retire quand le modèle le remplace (hystérésis), jamais les deux, jamais aucun.

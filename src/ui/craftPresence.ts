@@ -24,7 +24,11 @@ import { craftBudgetFor } from '@/core/craftRetention';
 import { hasDebugFlag } from '@/utils/debugFlags';
 import { queuedLoadCount } from '@/core/loadGate';
 import { activeCraftLoads } from '@/components/craft/craftLoader';
-import { centeredFreeSize, type PresenceState } from '@/core/craftPresence';
+import {
+  freeWindow,
+  type PresenceState,
+  type ScreenRect,
+} from '@/core/craftPresence';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import type { LocalizedText } from '@/types';
@@ -147,27 +151,51 @@ function createChip(): PresenceView {
   };
 }
 
+/** Un obstacle à l'écran : le rectangle du DOM s'il est affiché. */
+function shownRect(element: HTMLElement | null): ScreenRect | null {
+  if (!element || element.hidden || element.getClientRects().length === 0)
+    return null;
+  const box = element.getBoundingClientRect();
+  return box.width > 0 && box.height > 0
+    ? { left: box.left, top: box.top, right: box.right, bottom: box.bottom }
+    : null;
+}
+
 /**
- * Le format de la zone libre autour de la visée : la fenêtre moins ce que la fiche du corps recouvre (à droite en
- * bureau, en feuille basse sur un téléphone). Les gabarits sont ceux du DOM au moment de l'arrivée ; sans fiche
- * ouverte, c'est le format de la caméra.
+ * Le rectangle estimé du bandeau de présence tant qu'il n'est pas affiché (il apparaît dès que le modèle se pose) :
+ * ses mesures sont celles de `craftPresence.css`. Téléphone : bas à 212 px, 190 px de haut (trois lignes de texte et trois
+ * rangées de boutons, mesuré), jusqu'à la colonne des boutons de la fenêtre. Bureau : bas à 144 px, 74 px de haut, à
+ * gauche de la fiche (22 rem) et d'au plus 46 rem.
  */
-function freeExtent(cameraAspect: number): {
-  widthRatio: number;
-  heightRatio: number;
-} {
-  const whole = { widthRatio: cameraAspect, heightRatio: 1 };
-  const panel = document.getElementById('body-info');
-  if (!panel || panel.hidden) return whole;
-  const box = panel.getBoundingClientRect();
-  if (!(box.width > 0) || !(box.height > 0)) return whole;
-  const free = centeredFreeSize(window.innerWidth, window.innerHeight, [
-    { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
-  ]);
+function nominalChip(width: number, height: number): ScreenRect {
+  if (width <= 900) {
+    const bottom = height - 212;
+    return { left: 0, top: bottom - 190, right: width - 72, bottom };
+  }
+  const bottom = height - 144;
   return {
-    widthRatio: free.width / window.innerHeight,
-    heightRatio: free.height / window.innerHeight,
+    left: 16,
+    top: bottom - 74,
+    right: 16 + Math.min(736, width - 32 - 352),
+    bottom,
   };
+}
+
+/**
+ * La zone de la fenêtre que RIEN ne recouvre : la fenêtre moins la fiche du corps (à droite en bureau, carte en haut
+ * sur un téléphone) et le bandeau de présence (affiché, ou estimé tant qu'il ne l'est pas).
+ */
+function measureFreeWindow(): ScreenRect {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const obstacles: ScreenRect[] = [];
+  const panel = shownRect(document.getElementById('body-info'));
+  if (panel) obstacles.push(panel);
+  obstacles.push(
+    shownRect(document.getElementById('craft-presence-chip')) ??
+      nominalChip(width, height)
+  );
+  return freeWindow(width, height, obstacles);
 }
 
 export async function setupCraftPresence(
@@ -186,7 +214,9 @@ export async function setupCraftPresence(
     {
       ...host,
       budget: () => budget,
-      framingExtent: () => freeExtent(host.camera.aspect),
+      freeWindow: measureFreeWindow,
+      setLensShift: (x, y) => host.setLensShift?.(x, y),
+      setViewDirection: (d) => host.setViewDirection?.(d),
     },
     createChip()
   );

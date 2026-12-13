@@ -26,7 +26,7 @@
  * Écrit `matrix.json` et une capture PNG par ligne dans `--out`. Navigateur HEADLESS, rien d'ouvert sur le bureau.
  * Sert un BUILD (`vite preview`), pas un serveur de développement (qui surveille les worktrees).
  */
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 import { chromium } from 'playwright';
 
@@ -44,7 +44,18 @@ const ROUTES = flag('--routes', 'list').split(',');
 const [VW, VH] = flag('--viewport', '1280x720').split('x').map(Number);
 const MOBILE = flag('--device', '') === 'mobile';
 const DATE_OVERRIDE = flag('--date', null);
+/** `--satellites` : les quatre satellites à modèle de la couche (ISS, Hubble, Terra, Aqua), éléments de la fixture e2e. */
+const SATELLITES = args.includes('--satellites');
+const FIXTURE = flag('--fixture', 'e2e/satellites.fixture.json');
+
 const ONLY = flag('--crafts', '') ? flag('--crafts', '').split(',') : null;
+
+const SATELLITE_TARGETS = [
+  ['iss', 'ISS (ZARYA)'],
+  ['hubble', 'HST'],
+  ['terra', 'TERRA'],
+  ['aqua', 'AQUA'],
+].filter(([name]) => !ONLY || ONLY.includes(name));
 
 /** Engin, date où il a une position, nom cherché. */
 const PROBES = [
@@ -207,7 +218,114 @@ function verdict(row) {
   return snap === null ? 'DEFECT:no-session' : `DEFECT:${state}`;
 }
 
-for (const [name, date, label] of PROBES) {
+if (SATELLITES) {
+  const fixture = readFileSync(resolve(FIXTURE), 'utf8');
+  const SAT_DATE = DATE_OVERRIDE ?? '2026-11-02T19:00:00Z';
+  for (const mode of MODES) {
+    for (const [name, label] of SATELLITE_TARGETS) {
+      const { context, page, errors, glb } = await openScene();
+      await page.route('**/satellites/elements.json', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*' },
+          body: fixture,
+        })
+      );
+      const row = {
+        craft: name,
+        mode,
+        route: 'satellite-search',
+        date: SAT_DATE,
+        viewport: `${VW}x${VH}`,
+      };
+      try {
+        await page.goto(
+          `${ORIGIN}/?mode=${mode}&body=earth&date=${SAT_DATE}&debug-satellites&debug-perf`,
+          { waitUntil: 'domcontentloaded' }
+        );
+        await waitBooted(page);
+        await page.locator('#settings-trigger').dispatchEvent('click');
+        await page.locator('#settings-tab-scene').click();
+        await page.locator('#satellites-toggle').check();
+        await page.waitForFunction(
+          () =>
+            Number(
+              document.getElementById('satellite-overlay')?.dataset.markers
+            ) > 0,
+          null,
+          { timeout: 30_000 }
+        );
+        await page.fill('#satellite-search', label);
+        await page.keyboard.press('Enter');
+        row.timing = await settle(page);
+        row.after = await read(page, name);
+        row.after.card = await page.evaluate(() => ({
+          open: !document.getElementById('satellite-card')?.hidden,
+          name: document.getElementById('satellite-card-name')?.textContent,
+          following:
+            document.getElementById('satellite-overlay')?.dataset.following ??
+            '',
+        }));
+        await page.screenshot({
+          path: resolve(OUT, `sat-${name}-${mode}.png`),
+        });
+        // Éducatif : la fiche du satellite propose le passage en Exploration (geste du visiteur) ; le chemin d'un
+        // satellite est la fiche, pas le bandeau (la présence n'existe qu'une fois suivi).
+        row.after.card.approachLabel = await page.evaluate(() => {
+          const b = document.getElementById('satellite-card-approach');
+          return b && !b.hidden && b.getClientRects().length > 0
+            ? b.textContent
+            : null;
+        });
+        row.verdict =
+          mode === 'educ' && !row.after.snap
+            ? /Explor/i.test(row.after.card.approachLabel ?? '')
+              ? 'marker-only-honest'
+              : 'DEFECT:educ-without-way-out'
+            : verdict(row);
+        if (mode === 'educ' && row.verdict === 'marker-only-honest') {
+          await page.click('#satellite-card-approach');
+          row.timing = await settle(page);
+          row.afterExplo = await read(page, name);
+          await page.screenshot({
+            path: resolve(OUT, `sat-${name}-${mode}-explo.png`),
+          });
+          row.verdictAfterExplo = verdict({ after: row.afterExplo });
+        }
+      } catch (e) {
+        row.error = String(e.message ?? e);
+        row.verdict = 'DEFECT:script-error';
+      }
+      row.glb = glb;
+      row.errors = errors;
+      rows.push(row);
+      const p = row.after?.snap?.projected;
+      console.log(
+        JSON.stringify({
+          craft: name,
+          mode,
+          verdict: row.verdict,
+          state: row.after?.snap?.state ?? row.after?.chip?.state ?? null,
+          modelTarget: row.after?.snap?.modelTarget ?? null,
+          radii: row.after?.snap
+            ? Math.round(row.after.snap.radii * 10) / 10
+            : null,
+          h: p ? Math.round(p.fractionOfHeight * 100) : null,
+          w: p ? Math.round(p.fractionOfWidth * 100) : null,
+          afterExplo: row.verdictAfterExplo ?? null,
+          following: row.after?.card?.following ?? null,
+          glb: glb.length,
+          errors: errors.length,
+          err: row.error ?? null,
+        })
+      );
+      await context.close();
+    }
+  }
+}
+
+for (const [name, date, label] of SATELLITES ? [] : PROBES) {
   for (const mode of MODES) {
     for (const route of ROUTES) {
       const { context, page, errors, glb } = await openScene();

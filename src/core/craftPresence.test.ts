@@ -8,7 +8,8 @@ import {
   CRAFT_ZOOM_OUT_DISTANCE,
   MARKER_HANDOVER_PX,
   apparentDiameterPx,
-  centeredFreeSize,
+  freeWindow,
+  lensShiftFor,
   markerStaysVisible,
   presentationScale,
   presenceState,
@@ -148,48 +149,56 @@ describe('craftPresence : cadrage', () => {
   });
 });
 
-describe('la zone libre autour de la visée (la fiche recouvre une part de la fenêtre)', () => {
+describe('la zone libre : ce que ni la fiche ni le bandeau ne recouvrent', () => {
+  const rect = (left: number, top: number, right: number, bottom: number) => ({
+    left,
+    top,
+    right,
+    bottom,
+  });
+
   it('sans obstacle : la fenêtre entière', () => {
-    expect(centeredFreeSize(1280, 720, [])).toEqual({
-      width: 1280,
-      height: 720,
+    expect(freeWindow(1280, 720, [])).toEqual(rect(0, 0, 1280, 720));
+  });
+
+  it('la fiche à droite en bureau : tout ce qui est à sa gauche', () => {
+    expect(freeWindow(1280, 720, [rect(960, 0, 1280, 720)])).toEqual(
+      rect(0, 0, 960, 720)
+    );
+  });
+
+  it('la carte en haut et le bandeau en bas d un téléphone : la bande la plus grande entre ou autour', () => {
+    const free = freeWindow(412, 915, [
+      rect(0, 52, 412, 306),
+      rect(0, 513, 340, 703),
+    ]);
+    // Sous le bandeau (212 px) ou entre les deux (207 px) : le plus grand morceau, jamais un recouvrement.
+    expect(free.bottom - free.top).toBeGreaterThanOrEqual(207);
+    for (const o of [rect(0, 52, 412, 306), rect(0, 513, 340, 703)])
+      expect(free.top >= o.bottom || free.bottom <= o.top).toBe(true);
+  });
+
+  it('un obstacle qui ne laisserait presque rien est ignoré, un rectangle vide ou hors fenêtre ne change rien', () => {
+    expect(freeWindow(1280, 720, [rect(100, 0, 1280, 720)])).toEqual(
+      rect(0, 0, 1280, 720)
+    );
+    expect(
+      freeWindow(1280, 720, [rect(0, 0, 0, 0), rect(2000, 0, 2400, 720)])
+    ).toEqual(rect(0, 0, 1280, 720));
+  });
+
+  it('l objectif décentré ramène le centre de la fenêtre au centre de la zone libre', () => {
+    expect(lensShiftFor(rect(0, 0, 960, 720), 1280, 720)).toEqual({
+      x: -160,
+      y: 0,
     });
-  });
-
-  it('la fiche à droite en bureau rogne la largeur, centrée sur la visée', () => {
-    const free = centeredFreeSize(1280, 720, [
-      { left: 960, top: 0, right: 1280, bottom: 720 },
-    ]);
-    // De la visée (640) au bord de la fiche (960) : 320 px de chaque côté.
-    expect(free).toEqual({ width: 640, height: 720 });
-  });
-
-  it('la feuille basse d un téléphone rogne la hauteur', () => {
-    const free = centeredFreeSize(390, 844, [
-      { left: 0, top: 600, right: 390, bottom: 844 },
-    ]);
-    expect(free).toEqual({ width: 390, height: 356 });
-  });
-
-  it('un obstacle qui couvre la visée, ou qui ne laisserait presque rien, est ignoré', () => {
-    expect(
-      centeredFreeSize(1280, 720, [
-        { left: 500, top: 200, right: 800, bottom: 500 },
-      ])
-    ).toEqual({ width: 1280, height: 720 });
-    expect(
-      centeredFreeSize(1280, 720, [
-        { left: 700, top: 0, right: 1280, bottom: 720 },
-      ])
-    ).toEqual({ width: 1280, height: 720 });
-  });
-
-  it('un rectangle vide ou hors fenêtre ne change rien', () => {
-    expect(
-      centeredFreeSize(1280, 720, [
-        { left: 0, top: 0, right: 0, bottom: 0 },
-        { left: 2000, top: 0, right: 2400, bottom: 720 },
-      ])
-    ).toEqual({ width: 1280, height: 720 });
+    expect(lensShiftFor(rect(0, 0, 1280, 720), 1280, 720)).toEqual({
+      x: 0,
+      y: 0,
+    });
+    expect(lensShiftFor(rect(0, 703, 412, 915), 412, 915)).toEqual({
+      x: 0,
+      y: 351.5,
+    });
   });
 });

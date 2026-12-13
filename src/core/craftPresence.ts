@@ -87,35 +87,51 @@ export interface ScreenRect {
 }
 
 /**
- * Le plus grand rectangle CENTRÉ sur la visée (le centre de la fenêtre : la caméra regarde l'engin au centre) que
- * AUCUN obstacle ne recouvre, en pixels. La fiche d'un corps (à droite en bureau, en feuille basse sur un téléphone)
- * mange une part de la fenêtre : cadrer sur la fenêtre entière laissait l'engin dessous. Pour chaque obstacle qui
- * mord ce rectangle, on rogne le côté qui coûte le moins de surface ; un obstacle qui couvre le centre, ou qui ne
- * laisserait que moins de 30 % d'un côté, est ignoré (le cadrage ne se plie pas à lui).
+ * Le plus grand rectangle de la fenêtre qu'AUCUN obstacle ne recouvre (la fiche du corps à droite en bureau, en carte
+ * en haut sur un téléphone, le bandeau de présence en bas) : la ZONE LIBRE où l'engin doit se lire. Pour chaque
+ * obstacle qui mord le rectangle courant, on garde le plus grand des quatre morceaux qu'il laisse (à gauche, à droite,
+ * au-dessus, au-dessous) ; un obstacle qui ne laisserait que moins du quart de la surface est ignoré (le cadrage ne se
+ * plie pas à lui). Le cadrage centre l'engin dans ce rectangle (`lensShift`) et en mesure la taille.
  */
-export function centeredFreeSize(
+export function freeWindow(
   viewportWidth: number,
   viewportHeight: number,
   obstacles: readonly ScreenRect[]
-): { width: number; height: number } {
-  const cx = viewportWidth / 2;
-  const cy = viewportHeight / 2;
-  let halfW = cx;
-  let halfH = cy;
-  for (const r of obstacles) {
-    if (!(r.right > r.left) || !(r.bottom > r.top)) continue;
-    const biteX = r.right > cx - halfW && r.left < cx + halfW;
-    const biteY = r.bottom > cy - halfH && r.top < cy + halfH;
-    if (!biteX || !biteY) continue;
-    const cutW = r.left >= cx ? r.left - cx : r.right <= cx ? cx - r.right : -1;
-    const cutH = r.top >= cy ? r.top - cy : r.bottom <= cy ? cy - r.bottom : -1;
-    const byW = cutW >= 0 && cutW >= 0.3 * cx ? cutW * halfH : -1;
-    const byH = cutH >= 0 && cutH >= 0.3 * cy ? halfW * cutH : -1;
-    if (byW < 0 && byH < 0) continue;
-    if (byW >= byH) halfW = Math.min(halfW, cutW);
-    else halfH = Math.min(halfH, cutH);
+): ScreenRect {
+  let free: ScreenRect = {
+    left: 0,
+    top: 0,
+    right: viewportWidth,
+    bottom: viewportHeight,
+  };
+  const area = (r: ScreenRect): number =>
+    Math.max(r.right - r.left, 0) * Math.max(r.bottom - r.top, 0);
+  for (const o of obstacles) {
+    if (!(o.right > o.left) || !(o.bottom > o.top)) continue;
+    if (!(o.right > free.left && o.left < free.right)) continue;
+    if (!(o.bottom > free.top && o.top < free.bottom)) continue;
+    const pieces: ScreenRect[] = [
+      { ...free, right: Math.min(free.right, o.left) },
+      { ...free, left: Math.max(free.left, o.right) },
+      { ...free, bottom: Math.min(free.bottom, o.top) },
+      { ...free, top: Math.max(free.top, o.bottom) },
+    ];
+    const best = pieces.reduce((a, b) => (area(b) > area(a) ? b : a));
+    if (area(best) >= 0.25 * area(free)) free = best;
   }
-  return { width: 2 * halfW, height: 2 * halfH };
+  return free;
+}
+
+/** Le décalage (pixels) qui ramène le centre de la fenêtre au centre de la zone libre : l'objectif décentré. */
+export function lensShiftFor(
+  free: ScreenRect,
+  viewportWidth: number,
+  viewportHeight: number
+): { x: number; y: number } {
+  return {
+    x: (free.left + free.right) / 2 - viewportWidth / 2,
+    y: (free.top + free.bottom) / 2 - viewportHeight / 2,
+  };
 }
 
 /**

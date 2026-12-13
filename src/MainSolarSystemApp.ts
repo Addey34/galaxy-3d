@@ -661,6 +661,7 @@ function wireChrome(): {
           craftPresence: () =>
             craftPresence?.() ?? Promise.reject(new Error('presence')),
           isExplo: () => orbitalMechanics.scaleMorph >= 1,
+          requestExplo: () => modeSwitcher.setMode('explo'),
           coordinator: overlayCoordinator,
           scene: sceneSystem.scene,
           camera: cameraSystem,
@@ -726,6 +727,8 @@ function wireChrome(): {
               viewportHeight: () => window.innerHeight,
               isExplo: () => orbitalMechanics.scaleMorph >= 1,
               resync: () => cameraSystem.resyncTarget(),
+              setLensShift: (x, y) => cameraSystem.setLensShift(x, y),
+              setViewDirection: (d) => cameraSystem.setViewDirection(d),
               // Le seul changement de mode que la présence demande : celui du visiteur, par le bouton du bandeau.
               requestExplo: () => modeSwitcher.setMode('explo'),
             },
