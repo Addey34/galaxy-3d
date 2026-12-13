@@ -247,6 +247,57 @@ describe('registre des modèles d’engins', () => {
     expect(seen).toBeGreaterThanOrEqual(1);
   });
 
+  it('les noeuds écartés ne partagent ni maillage, ni matériau, ni texture avec ce qui est gardé (leur libération ne touche à rien d’en service)', () => {
+    type Raw = {
+      nodes: { name?: string; children?: number[]; mesh?: number }[];
+      meshes: { primitives: { material?: number }[] }[];
+      materials?: Record<string, { index?: number } | unknown>[];
+    };
+    for (const model of CRAFT_MODELS) {
+      if (!model.presentation) continue;
+      const json = glbJson(model.id) as unknown as Raw;
+      const omit = new Set(model.presentation.omitNodes);
+      const below = (i: number, acc: number[] = []): number[] => {
+        acc.push(i);
+        for (const c of json.nodes[i]!.children ?? []) below(c, acc);
+        return acc;
+      };
+      const dropped = new Set(
+        json.nodes.flatMap((n, i) => (omit.has(n.name ?? '') ? below(i) : []))
+      );
+      const used = (
+        indices: number[]
+      ): { meshes: Set<number>; materials: Set<number> } => {
+        const meshes = new Set<number>();
+        const materials = new Set<number>();
+        for (const i of indices) {
+          const mesh = json.nodes[i]!.mesh;
+          if (mesh === undefined) continue;
+          meshes.add(mesh);
+          for (const p of json.meshes[mesh]!.primitives)
+            if (p.material !== undefined) materials.add(p.material);
+        }
+        return { meshes, materials };
+      };
+      const all = json.nodes.map((_, i) => i);
+      const droppedUse = used([...dropped]);
+      const keptUse = used(all.filter((i) => !dropped.has(i)));
+      expect(
+        [...droppedUse.meshes].filter((m) => keptUse.meshes.has(m)),
+        `${model.id} : maillages communs`
+      ).toEqual([]);
+      expect(
+        [...droppedUse.materials].filter((m) => keptUse.materials.has(m)),
+        `${model.id} : matériaux communs`
+      ).toEqual([]);
+      // Aucune texture ne peut être partagée si ni les uns ni les autres n'en portent : le fichier de l'ISS n'en a pas.
+      expect(
+        (json as unknown as { textures?: unknown[] }).textures ?? [],
+        `${model.id} : textures (à confronter ligne à ligne si un jour le fichier en a)`
+      ).toEqual([]);
+    }
+  });
+
   it('chaque cible est une sonde du registre (ou l’ISS) et n’a qu’un modèle', () => {
     const seen = new Set<string>();
     for (const model of CRAFT_MODELS)

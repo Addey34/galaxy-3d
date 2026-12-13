@@ -42,27 +42,76 @@ export const TEXTURE_SETTLE_CAP_MS = 20_000;
 
 const DECODER_PATH = `${import.meta.env.BASE_URL}${DRACO_DECODER_DIR.replace(/^\//, '')}`;
 
-/** Libère géométries, matériaux et textures sous `root` (un `ImageBitmap` est fermé avec sa texture). */
-export function disposeCraftObject(root: THREE.Object3D): void {
+/** Ce que les parties CONSERVÉES d'un modèle référencent encore : on n'y touche pas en libérant une partie retirée. */
+interface CraftResources {
+  geometries: Set<THREE.BufferGeometry>;
+  materials: Set<THREE.Material>;
+  textures: Set<THREE.Texture>;
+  /** Les sources d'image : deux textures distinctes peuvent partager le même `ImageBitmap`. */
+  sources: Set<unknown>;
+}
+
+function craftResourcesOf(root: THREE.Object3D): CraftResources {
+  const out: CraftResources = {
+    geometries: new Set(),
+    materials: new Set(),
+    textures: new Set(),
+    sources: new Set(),
+  };
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    out.geometries.add(mesh.geometry);
+    const materials = Array.isArray(mesh.material)
+      ? mesh.material
+      : [mesh.material];
+    for (const m of materials) {
+      out.materials.add(m);
+      for (const value of Object.values(m))
+        if (value && (value as THREE.Texture).isTexture) {
+          const texture = value as THREE.Texture;
+          out.textures.add(texture);
+          out.sources.add(texture.source);
+        }
+    }
+  });
+  return out;
+}
+
+/**
+ * Libère géométries, matériaux et textures sous `root` (un `ImageBitmap` est fermé avec sa texture).
+ * `keep` : la racine de ce qui RESTE en service (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) ; une géométrie, un matériau,
+ * une texture ou une image que cette racine référence encore n'est PAS libéré (glTF partage les ressources entre
+ * nœuds : libérer celles d'un nœud retiré libérait celles d'une partie gardée, fermait son `ImageBitmap` et la laissait
+ * sans image).
+ */
+export function disposeCraftObject(
+  root: THREE.Object3D,
+  keep?: THREE.Object3D
+): void {
+  const kept = keep ? craftResourcesOf(keep) : null;
   const textures = new Set<THREE.Texture>();
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.geometry.dispose();
+    if (!kept?.geometries.has(mesh.geometry)) mesh.geometry.dispose();
     const materials = Array.isArray(mesh.material)
       ? mesh.material
       : [mesh.material];
     for (const m of materials) {
       for (const value of Object.values(m))
-        if (value && (value as THREE.Texture).isTexture)
-          textures.add(value as THREE.Texture);
-      m.dispose();
+        if (value && (value as THREE.Texture).isTexture) {
+          const texture = value as THREE.Texture;
+          if (!kept?.textures.has(texture)) textures.add(texture);
+        }
+      if (!kept?.materials.has(m)) m.dispose();
     }
   });
   for (const t of textures) {
     const image = t.image as { close?: () => void } | undefined;
     t.dispose();
-    image?.close?.();
+    // L'image n'est fermée que si aucune texture conservée ne partage sa source.
+    if (!kept?.sources.has(t.source)) image?.close?.();
   }
 }
 
@@ -95,7 +144,8 @@ export function omitCraftNodes(
     omitted.triangles += countCraftGeometry(node).triangles;
     omitted.nodes.push(name);
     node.parent.remove(node);
-    disposeCraftObject(node);
+    // Ce que les parties gardées référencent encore (géométrie, matériau, texture, image) n'est pas libéré.
+    disposeCraftObject(node, root);
   }
   root.userData[OMITTED_KEY] = omitted;
   return omitted;

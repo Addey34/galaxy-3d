@@ -380,3 +380,88 @@ describe('la présentation des modèles (GAL-SPACECRAFT-TARGET-EXCELLENCE-001)',
     expect(matte.metalness).toBe(0.1);
   });
 });
+
+describe('omitCraftNodes : les ressources partagées avec une partie conservée ne sont pas libérées (GAL-SPACECRAFT-TARGET-EXCELLENCE-001)', () => {
+  function sharing() {
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+    const sharedMaterial = new THREE.MeshStandardMaterial();
+    const texture = new THREE.Texture();
+    const ownMaterial = new THREE.MeshStandardMaterial({ map: texture });
+    const keptOwn = new THREE.MeshStandardMaterial({ map: texture });
+    const root = new THREE.Group();
+    const kept = new THREE.Mesh(geometry, [sharedMaterial, keptOwn]);
+    kept.name = 'kept';
+    const stray = new THREE.Group();
+    stray.name = 'stray';
+    // Le nœud retiré réutilise la géométrie, un matériau ET une texture de la partie conservée (comme un glTF).
+    stray.add(new THREE.Mesh(geometry, [sharedMaterial, ownMaterial]));
+    stray.add(new THREE.Mesh(new THREE.SphereGeometry(1, 4, 4), ownMaterial));
+    root.add(kept, stray);
+    return { root, geometry, sharedMaterial, texture, ownMaterial, keptOwn };
+  }
+  const watch = (target: { addEventListener: Function }) => {
+    const fn = vi.fn();
+    target.addEventListener('dispose', fn);
+    return fn;
+  };
+
+  it('garde géométrie, matériau et texture communs, libère ce qui n’appartient qu’au nœud retiré', () => {
+    const r = sharing();
+    const geometry = watch(r.geometry);
+    const shared = watch(r.sharedMaterial);
+    const texture = watch(r.texture);
+    const own = watch(r.ownMaterial);
+    const close = vi.fn();
+    (r.texture as unknown as { image: unknown }).image = { close };
+    omitCraftNodes(r.root, ['stray']);
+    expect(geometry).not.toHaveBeenCalled();
+    expect(shared).not.toHaveBeenCalled();
+    expect(texture).not.toHaveBeenCalled();
+    expect(close).not.toHaveBeenCalled();
+    expect(own).toHaveBeenCalled();
+  });
+
+  it('sans partage, tout ce que portait le nœud est libéré, image fermée comprise', () => {
+    const texture = new THREE.Texture();
+    const close = vi.fn();
+    (texture as unknown as { image: unknown }).image = { close };
+    const material = new THREE.MeshStandardMaterial({ map: texture });
+    const root = new THREE.Group();
+    root.add(
+      new THREE.Mesh(
+        new THREE.BoxGeometry(1, 1, 1),
+        new THREE.MeshStandardMaterial()
+      )
+    );
+    const stray = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
+    stray.name = 'stray';
+    root.add(stray);
+    const dispose = watch(texture);
+    omitCraftNodes(root, ['stray']);
+    expect(dispose).toHaveBeenCalledTimes(1);
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it('l’image est gardée quand une autre texture conservée en partage la source', () => {
+    const image = { close: vi.fn() };
+    const dropped = new THREE.Texture();
+    (dropped as unknown as { image: unknown }).image = image;
+    const keptTexture = new THREE.Texture();
+    keptTexture.source = dropped.source;
+    const root = new THREE.Group();
+    root.add(
+      new THREE.Mesh(
+        new THREE.BoxGeometry(1, 1, 1),
+        new THREE.MeshStandardMaterial({ map: keptTexture })
+      )
+    );
+    const stray = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial({ map: dropped })
+    );
+    stray.name = 'stray';
+    root.add(stray);
+    omitCraftNodes(root, ['stray']);
+    expect(image.close).not.toHaveBeenCalled();
+  });
+});
