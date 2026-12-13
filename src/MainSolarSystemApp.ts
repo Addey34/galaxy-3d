@@ -498,7 +498,13 @@ function wireChrome(): {
           );
         }
       },
-      overlayCoordinator
+      overlayCoordinator,
+      // Un engin survolé dans la palette : le morceau de la présence part avant le clic, la caméra ne fait pas un
+      // premier vol vers le point avant de repartir vers le modèle.
+      (name) => {
+        if (name && NAVIGABLE_TARGETS.get(name)?.kind === 'spacecraft')
+          void craftPresence?.().catch(() => undefined);
+      }
     );
     /**
      * Ce que la connexion soutient comme vitesse de lecture (§ 9b du plan du lot 17, option (c)

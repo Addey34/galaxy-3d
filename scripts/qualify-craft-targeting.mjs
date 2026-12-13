@@ -20,7 +20,7 @@
  * (hors couverture, dit), `DEFECT:<raison>` (le visiteur ne voit rien et rien ne le lui explique).
  *
  *   node scripts/qualify-craft-targeting.mjs --origin http://127.0.0.1:5290 --out reports/craft-targeting \
- *        [--crafts voyager1,juno] [--modes educ,explo] [--routes list,search,url] [--viewport 1280x720] \
+ *        [--crafts voyager1,juno] [--modes educ,explo] [--routes list,search,url,path] [--viewport 1280x720] \
  *        [--device mobile] [--software] [--locale en]
  *
  * Écrit `matrix.json` et une capture PNG par ligne dans `--out`. Navigateur HEADLESS, rien d'ouvert sur le bureau.
@@ -222,9 +222,14 @@ for (const [name, date, label] of PROBES) {
       const t0 = Date.now();
       try {
         const base = `${ORIGIN}/?mode=${mode}&date=${sceneDate}&debug-perf`;
-        await page.goto(route === 'url' ? `${base}&body=${name}` : base, {
-          waitUntil: 'domcontentloaded',
-        });
+        // `url` : le paramètre `?body=` ; `path` : la page de la sonde, qui porte l'engin dans son CHEMIN (`/juno/`).
+        const target =
+          route === 'url'
+            ? `${base}&body=${name}`
+            : route === 'path'
+              ? `${ORIGIN}/${name}/?mode=${mode}&date=${sceneDate}&debug-perf`
+              : base;
+        await page.goto(target, { waitUntil: 'domcontentloaded' });
         await waitBooted(page);
         if (route === 'list') {
           await page.evaluate(() =>

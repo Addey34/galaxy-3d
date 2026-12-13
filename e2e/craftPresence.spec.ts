@@ -87,18 +87,18 @@ test('Juno : approcher, gestes, hors couverture, retour sans modèle fantôme', 
   page,
 }) => {
   test.setTimeout(360_000);
-  await boot(page, 'juno', '2024-07-01T12:00:00Z');
-  // Avant la commande : rien n'est chargé ni affiché, le repère seul (le modèle ne part pas au démarrage).
   const glb: string[] = [];
   page.on('request', (r) => {
     if (r.url().endsWith('.glb')) glb.push(r.url());
   });
-  await expect(page.locator('#craft-presence-chip')).toBeHidden();
-  expect(glb).toHaveLength(0);
-
-  await approach(page);
-  expect(glb.filter((u) => u.includes('juno-b'))).toHaveLength(1);
+  await boot(page, 'juno', '2024-07-01T12:00:00Z');
+  // CHOISIR l'engin suffit (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) : sans la commande « Approcher », la caméra
+  // continue jusqu'au modèle, qui se pose. Avant ce lot le bandeau restait caché et rien ne se chargeait.
   const chip = page.locator('#craft-presence-chip');
+  await expect(chip).toHaveAttribute('data-state', 'shown', {
+    timeout: 90_000,
+  });
+  expect(glb.filter((u) => u.includes('juno-b'))).toHaveLength(1);
   await expect(chip).toContainText('model placed at the real position');
   await expect(chip).toContainText('not measurements');
   // Le repère cède la place au modèle, qui le remplace (jamais les deux).
@@ -201,7 +201,14 @@ test('un engin sans modèle garde son repère : la fiche le dit, aucun bandeau',
   await expect(note).toBeVisible({ timeout: 60_000 });
   await expect(note).toContainText('No reliable 3D model');
   await expect(page.locator('#craft-approach')).toBeHidden();
-  await expect(page.locator('#craft-presence-chip')).toBeHidden();
+  // Le bandeau le DIT aussi (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) : la fiche peut être repliée, le visiteur ne
+  // doit pas chercher un modèle qui n'existe pas.
+  const chip = page.locator('#craft-presence-chip');
+  await expect(chip).toHaveAttribute('data-state', 'no-model', {
+    timeout: 30_000,
+  });
+  await expect(chip).toContainText('No reliable 3D model');
+  await expect(page.locator('#craft-presence-approach')).toBeHidden();
   // Laisser le suivi tourner quelques images : jamais de modèle ni de repère retiré.
   await page.waitForTimeout(1500);
   await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(
