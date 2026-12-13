@@ -431,6 +431,7 @@ export const ptBR: Record<MessageKey, string> = {
     'exibida {factor} vezes maior que o mosaico publicado ({published} px/grau)',
   'surface.imagery.details': 'Detalhes',
   'surface.imagery.hideDetails': 'Ocultar detalhes',
+  'surface.imagery.also': 'Também na tela: {title} · {period}',
   'surface.imagery.oceanMatched': 'cor do oceano levada à da textura de base',
   'surface.relief.headline': 'Relevo {title} a {resolution}/pixel',
   'surface.relief.area': 'área nomeada {name}',
@@ -638,4 +639,6 @@ export const ptBR: Record<MessageKey, string> = {
   'help.shortcut.mode.text': 'alternar entre Educ e Explo',
   'help.shortcut.help.key': '?',
   'help.shortcut.help.text': 'mostrar esta ajuda',
+  'help.explore': 'Conhecer a Galaxy',
+  'help.explore.href': '/pt-br/explore/',
 };

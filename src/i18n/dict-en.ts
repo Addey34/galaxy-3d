@@ -443,6 +443,7 @@ export const en = {
     'shown {factor}x larger than the published mosaic ({published} px/degree)',
   'surface.imagery.details': 'Details',
   'surface.imagery.hideDetails': 'Hide details',
+  'surface.imagery.also': 'Also on screen: {title} · {period}',
   'surface.imagery.oceanMatched':
     'ocean colour brought back to that of the base texture',
   'surface.relief.headline': 'Relief {title} at {resolution}/pixel',
@@ -660,6 +661,8 @@ export const en = {
   'help.shortcut.mode.text': 'switch Educ / Explo',
   'help.shortcut.help.key': '?',
   'help.shortcut.help.text': 'show this help',
+  'help.explore': 'Explore Galaxy',
+  'help.explore.href': '/explore/',
 };
 
 /** Toutes les clés d'interface de l'application. Dérivé, jamais listé à la main. */

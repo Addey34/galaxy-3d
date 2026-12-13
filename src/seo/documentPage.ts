@@ -63,7 +63,10 @@ export const PLACES_SLUG = 'places';
 export const ACTIVITIES_SLUG = 'activities';
 /** La porte « recherche » (lot 63, pas 3), une page d'entrée : `/research/`. */
 export const RESEARCH_SLUG = 'research';
+/** La porte d'entrée d'un nouveau visiteur (GAL-PRODUCT-MATURITY-002), première de la navigation : `/explore/`. */
+export const EXPLORE_SLUG = 'explore';
 const NAV_SLUGS: readonly string[] = [
+  EXPLORE_SLUG,
   ...DOC_SLUGS,
   MISSIONS_SLUG,
   FLYBYS_SLUG,
@@ -113,6 +116,12 @@ export interface DocPage {
 }
 
 const NAV: Record<string, DocText> = {
+  explore: {
+    en: 'Explore',
+    fr: 'Découvrir',
+    es: 'Descubrir',
+    'pt-BR': 'Conhecer',
+  },
   methodology: {
     en: 'Methodology',
     fr: 'Méthodologie',

@@ -15,6 +15,7 @@
  * fichier absent revient en HTTP 200 avec une page HTML, et un cache de service worker périmé
  * peut rendre une forme d'hier.
  */
+import { loadDeadline, withDeadline } from '@/core/loadDeadline';
 import type { HeightfieldSetProduct } from '@/registry/schema/product';
 import type { AcquiredBasis } from '@/core/imageryProvenance';
 import type { HeightCoverageEntry } from '@/core/heightPyramid';
@@ -146,11 +147,18 @@ export interface LoadedHeights {
 export async function loadBodyHeights(
   body: string,
   warn: (message: string) => void,
-  fetchJson: (path: string) => Promise<unknown> = async (path) => {
-    const response = await fetch(path, { credentials: 'omit' });
-    if (!response.ok) throw new Error(`manifeste ${response.status}`);
-    return response.json();
-  }
+  // Sous échéance : le moteur n'attache rien avant cette lecture, un manifeste muet retenait toute l'imagerie.
+  fetchJson: (path: string) => Promise<unknown> = (path) =>
+    withDeadline(
+      new AbortController().signal,
+      loadDeadline(0),
+      async (signal, onHeaders) => {
+        const response = await fetch(path, { credentials: 'omit', signal });
+        onHeaders();
+        if (!response.ok) throw new Error(`manifeste ${response.status}`);
+        return response.json() as Promise<unknown>;
+      }
+    )
 ): Promise<LoadedHeights[]> {
   const loaded = await Promise.all(
     (SURFACE_HEIGHT_SETS.get(body) ?? []).map(async (set) => {

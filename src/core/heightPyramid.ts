@@ -145,16 +145,22 @@ export interface HeightWindow {
   /** Colonne et ligne du premier échantillon, dans la tuile de hauteurs. */
   x0: number;
   y0: number;
-  /** Intervalles couverts : le rectangle compte donc `span + 1` échantillons par côté. */
+  /**
+   * Intervalles couverts : le rectangle compte donc `span + 1` échantillons par côté. Sous 1, le carreau tient
+   * ENTRE deux échantillons et ses bornes sont fractionnaires : l'appelant interpole.
+   */
   span: number;
 }
 
 /**
  * Place d'une tuile d'imagerie dans sa tuile de hauteurs, en échantillons.
  *
- * `null` quand la tuile d'imagerie est plus fine que ce que la tuile de hauteurs peut découper
- * (moins d'un intervalle par carreau) : mieux vaut un carreau plat qu'un relief interpolé qui
- * prétendrait une finesse absente de la source.
+ * Une tuile d'imagerie plus fine qu'un intervalle reçoit une fenêtre FRACTIONNAIRE : son sol est la facette
+ * que son parent dessine déjà entre les deux mêmes échantillons, aucune finesse n'est ajoutée. La rendre PLATE
+ * la posait à l'altitude de référence, à des kilomètres du sol mesuré : à Montpellier, les tuiles les plus
+ * proches passaient 2,9 km au-dessus de la caméra et le sol se trouait (GAL-SURFACE-STREAMING-RESILIENCE-001).
+ *
+ * `null` quand la tuile est plus grossière que celle de hauteurs, ou que le découpage ne tombe pas juste.
  */
 export function heightWindow(
   imagery: TileIndex,
@@ -165,7 +171,7 @@ export function heightWindow(
   if (shift < 0) return null;
   const factor = 2 ** shift;
   const span = (samples - 1) / factor;
-  if (!Number.isInteger(span) || span < 1) return null;
+  if (span >= 1 && !Number.isInteger(span)) return null;
   return {
     x0: (imagery.column - height.column * factor) * span,
     y0: (imagery.row - height.row * factor) * span,

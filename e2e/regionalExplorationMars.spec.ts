@@ -39,15 +39,18 @@ test('Gale: la CTX est servie sous la base, annoncée avec son intervalle, puis 
     'serve'
   );
   const wanted = creditOf(fiche);
+  // Le TITRE, pas le crédit : le crédit nomme toute source à l'écran, donc la région dès son premier carreau,
+  // quand le titre ne la dit que sous la visée.
   await expect
     .poll(
       async () => {
         await page.mouse.wheel(0, -12_000);
-        return (await credit.textContent().catch(() => '')) ?? '';
+        return (await headline().catch(() => '')) ?? '';
       },
       { timeout: 300_000, intervals: [2000] }
     )
-    .toContain(wanted);
+    .toContain('Murray Lab Global CTX Mosaic');
+  await expect(credit).toContainText(wanted);
   expect(requests.filter((r) => r.status === 200).length).toBeGreaterThan(0);
   const { minLevel, maxLevel } = fiche.service;
   for (const { path } of requests) {
