@@ -33,7 +33,12 @@ export interface PlanetNavigation {
 export function setupPlanetControls(
   camera: CameraSystem,
   onSelect?: (name: string) => void,
-  coordinator?: OverlayCoordinator
+  coordinator?: OverlayCoordinator,
+  /**
+   * Le visiteur s'intéresse à un corps (survol, focus, flèches de la palette) sans l'avoir choisi : de quoi préparer
+   * son arrivée (le morceau de la présence d'un engin part avant le clic). `null` : la palette s'ouvre.
+   */
+  onHint?: (name: string | null) => void
 ): PlanetNavigation {
   let selectedBody: string | null = 'overview';
 
@@ -56,7 +61,10 @@ export function setupPlanetControls(
     (name) => selectBody(name),
     coordinator,
     // Survol, focus ou ouverture de la palette : le maillage du corps pressenti part avant le clic.
-    (name) => camera.anticipate(name)
+    (name) => {
+      camera.anticipate(name);
+      onHint?.(name);
+    }
   );
   palette.setActive('overview');
 

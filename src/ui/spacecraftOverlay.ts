@@ -29,6 +29,9 @@ import { getLocale } from '@/i18n';
 import type { SpacecraftMission } from '@/config/spacecraft';
 import type { SpacecraftTrajectories } from './spacecraftTrajectories';
 
+/** Rayon (pixels) de l'anneau qui entoure le marqueur de l'engin ciblé. */
+const TARGET_RING_RADIUS = 8;
+
 export class SpacecraftOverlay {
   /** Les corps qui masquent un repère passé derrière eux (ligne 45.8), ou rien. */
   private _occlusion: ScreenOcclusion | null = null;
@@ -292,8 +295,22 @@ export class SpacecraftOverlay {
         this.ctx.beginPath();
         this.ctx.arc(x, y, 2.5, 0, Math.PI * 2);
         this.ctx.fill();
+        // L'engin CIBLÉ porte un anneau (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) : un point de 2,5 px au centre d'un
+        // ciel vide se perdait, et le visiteur ne savait pas si la cible était là. Dessin 2D de la couche
+        // d'instruments, jamais un mesh : l'invariant d'exploration est intact.
+        if (isTarget) {
+          this.ctx.strokeStyle = color;
+          this.ctx.globalAlpha = 0.75;
+          this.ctx.lineWidth = 1.25;
+          this.ctx.beginPath();
+          this.ctx.arc(x, y, TARGET_RING_RADIUS, 0, Math.PI * 2);
+          this.ctx.stroke();
+          this.ctx.globalAlpha = 1;
+        }
       }
       this._markers.push({ name: mission.name, x, y });
+      // Le modèle 3D remplace le point : son nom s'écrivait en travers de l'engin (la fiche et le bandeau le nomment).
+      if (mission.name === this.suppressed) continue;
 
       if (!isTarget && this.hiddenLabels.has(mission.name)) continue;
       this.ctx.font = '11px sans-serif';
@@ -311,7 +328,13 @@ export class SpacecraftOverlay {
             overlayLabelBounds(w, h)
           )
         : { dx: 8 + textWidth / 2, dy: 0, rect: null };
-      claim({ left: x - 4, right: x + 4, top: y - 4, bottom: y + 4 });
+      const reach = isTarget ? TARGET_RING_RADIUS + 2 : 4;
+      claim({
+        left: x - reach,
+        right: x + reach,
+        top: y - reach,
+        bottom: y + reach,
+      });
       if (!placed) continue;
       if (placed.rect) claim(placed.rect);
       this.ctx.fillStyle = 'rgba(225, 238, 255, 0.9)';

@@ -578,6 +578,14 @@ export const cardEs: Record<CardMessageKey, string> = {
     '{name} no tiene posición en esta fecha: no se muestra ningún modelo.',
   'craft.presence.hidden':
     'Modelo de {name} oculto: solo se muestra su marcador.',
+  'craft.presence.pending':
+    '{name}: hay un modelo 3D, pero es demasiado pequeño para verlo desde aquí.',
+  'craft.presence.retry': 'Reintentar',
+  'craft.presence.suspended':
+    '{name}: el modelo 3D solo existe a escala real. Pasa al modo Exploración para verlo.',
+  'craft.presence.goExplo': 'Pasar a Exploración',
+  'craft.presence.noModel':
+    '{name}: posición real, solo marcador. No existe un modelo 3D fiable, así que no se dibuja ninguno.',
   'craft.presence.hide': 'Ocultar el modelo',
   'craft.presence.show': 'Mostrar el modelo',
   'craft.presence.fill': 'Luz de lectura (no física)',
@@ -628,6 +636,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'craft.file': '{kb} KB, {tris} triángulos, SHA-256 {hash}…',
   'craft.derived':
     'Archivo servido derivado del archivo de la NASA (SHA-256 {hash}…): se retiraron {count} referencias a texturas que la NASA no publica. No se añadió ni se inventó nada.',
+  'craft.omitted':
+    'Presentación: {count} piezas del archivo de la NASA, flotando separadas de la nave ({tris} triángulos), no se muestran. El archivo servido no se modifica.',
   'craft.dimensionsNote':
     'Dimensiones documentadas, leídas en la fuente citada: no se miden en el modelo, que se muestra a otra escala, ampliada.',
   'craft.dimension': '{label}: {value} m, fuente:',

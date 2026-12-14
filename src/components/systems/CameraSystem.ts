@@ -775,6 +775,40 @@ export class CameraSystem {
     this._applyClipPlanes(educNear, educFar);
   }
 
+  /**
+   * Regarde la cible DEPUIS `direction` (de la cible vers la caméra), à la distance courante, dès que le vol en cours
+   * est fini (`whenSettled`) : un angle de lisibilité choisi par l'appelant, la caméra reste libre ensuite.
+   */
+  setViewDirection(direction: { x: number; y: number; z: number }): void {
+    if (this.renderer.xr.isPresenting) return;
+    this.whenSettled(() => {
+      const angles = viewAnglesFromDirection(
+        new THREE.Vector3(direction.x, direction.y, direction.z)
+      );
+      if (!angles) return;
+      this.applyViewAngles(
+        angles.azimuthDeg,
+        angles.polarDeg,
+        this.controls.getDistance()
+      );
+    });
+  }
+
+  /**
+   * L'OBJECTIF DÉCENTRÉ (pixels) : la cible, au centre de la visée, apparaît décalée de `(x, y)` à l'écran. Sert à
+   * poser un engin au centre de la zone que la fiche et les bandeaux ne recouvrent pas
+   * (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) ; `(0, 0)` rend l'objectif centré. Même geste que l'inspection 3D
+   * (`CraftScene`) : rien d'autre ne change (positions, distances, projection des marqueurs sont celles de la caméra).
+   */
+  setLensShift(x: number, y: number): void {
+    if (this.renderer.xr.isPresenting) return;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    if (x === 0 && y === 0) this.camera.clearViewOffset();
+    else this.camera.setViewOffset(width, height, -x, -y, width, height);
+    this.camera.updateProjectionMatrix();
+  }
+
   /** Applique near/far seulement sur variation significative (évite un updateProjectionMatrix/frame). */
   private _applyClipPlanes(near: number, far: number): void {
     if (

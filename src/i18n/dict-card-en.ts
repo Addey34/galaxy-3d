@@ -601,6 +601,14 @@ export const cardEn = {
   'craft.presence.unavailable':
     '{name} has no position at this date: no model is shown.',
   'craft.presence.hidden': 'Model of {name} hidden: only its marker is shown.',
+  'craft.presence.pending':
+    '{name}: a 3D model is available but too small to see from here.',
+  'craft.presence.retry': 'Try again',
+  'craft.presence.suspended':
+    '{name}: the 3D model only exists at true scale. Switch to Exploration mode to see it.',
+  'craft.presence.goExplo': 'Switch to Exploration',
+  'craft.presence.noModel':
+    '{name}: real position, marker only. No reliable 3D model exists, so none is drawn.',
   'craft.presence.hide': 'Hide the model',
   'craft.presence.show': 'Show the model',
   'craft.presence.fill': 'Reading light (not physical)',
@@ -649,6 +657,8 @@ export const cardEn = {
   'craft.file': '{kb} KB, {tris} triangles, SHA-256 {hash}…',
   'craft.derived':
     'Served file derived from the NASA file (SHA-256 {hash}…): {count} texture references that NASA does not publish were removed. Nothing was added or invented.',
+  'craft.omitted':
+    'Presentation: {count} pieces of the NASA file, floating apart from the craft ({tris} triangles), are not shown. The served file itself is unchanged.',
   'craft.dimensionsNote':
     'Documented dimensions, read from the source named: not measured on the model, which is shown at a different, enlarged scale.',
   'craft.dimension': '{label}: {value} m, source:',

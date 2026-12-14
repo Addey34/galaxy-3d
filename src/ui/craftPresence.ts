@@ -21,11 +21,14 @@ import type { CameraTarget } from '@/components/systems/CameraSystem';
 import { isSoftwareRenderer } from '@/components/systems/rendererKind';
 import { IS_MOBILE } from '@/config/engine';
 import { craftBudgetFor } from '@/core/craftRetention';
-import { craftModelFor } from '@/config/craftModels';
 import { hasDebugFlag } from '@/utils/debugFlags';
 import { queuedLoadCount } from '@/core/loadGate';
 import { activeCraftLoads } from '@/components/craft/craftLoader';
-import type { PresenceState } from '@/core/craftPresence';
+import {
+  freeWindow,
+  type PresenceState,
+  type ScreenRect,
+} from '@/core/craftPresence';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import type { LocalizedText } from '@/types';
@@ -40,11 +43,13 @@ export type {
 
 const TEXT_KEY: Record<PresenceState, string | null> = {
   idle: null,
-  pending: null,
+  pending: 'craft.presence.pending',
   loading: 'craft.presence.loading',
   shown: 'craft.presence.shown',
   failed: 'craft.presence.failed',
   unavailable: 'craft.presence.unavailable',
+  suspended: 'craft.presence.suspended',
+  'no-model': 'craft.presence.noModel',
 };
 
 /** Le bandeau : un groupe de contrôles au bas de l'écran, caché tant qu'il n'a rien à dire. */
@@ -65,10 +70,12 @@ function createChip(): PresenceView {
     b.className = 'craft-presence-button';
     return b;
   };
+  const approach = button('craft-presence-approach');
+  const explo = button('craft-presence-explo');
   const toggleModel = button('craft-presence-toggle');
   const fill = button('craft-presence-fill');
   const leave = button('craft-presence-leave');
-  chip.append(text, toggleModel, fill, leave);
+  chip.append(text, approach, explo, toggleModel, fill, leave);
   document.body.append(chip);
 
   let last: Parameters<PresenceView['render']>[0] | null = null;
@@ -76,13 +83,24 @@ function createChip(): PresenceView {
     const info = last;
     if (!info) return;
     chip.dataset['state'] = info.state;
-    const key =
-      TEXT_KEY[info.state] ??
-      (info.hiddenByVisitor ? 'craft.presence.hidden' : null);
+    // Masqué par le visiteur : `pending` porte alors SA phrase (le modèle existe, c'est lui qui l'a retiré).
+    const hidden = info.state === 'pending' && info.hiddenByVisitor;
+    const key = hidden ? 'craft.presence.hidden' : TEXT_KEY[info.state];
     const message = key ? t(key, { name: info.name }) : '';
     if (text.textContent !== message) text.textContent = message;
     chip.hidden = key === null;
-    toggleModel.hidden = !(info.state === 'shown' || info.hiddenByVisitor);
+    // Le geste qui répond à ce que dit la phrase : approcher (modèle trop petit d'ici), réessayer (échec), ou
+    // demander l'échelle vraie (Éducatif). Jamais un bouton sans objet.
+    approach.hidden = !(
+      (info.state === 'pending' && !info.hiddenByVisitor) ||
+      info.state === 'failed'
+    );
+    approach.textContent = t(
+      info.state === 'failed' ? 'craft.presence.retry' : 'craft.approach'
+    );
+    explo.hidden = !(info.state === 'suspended' && info.canRequestExplo);
+    explo.textContent = t('craft.presence.goExplo');
+    toggleModel.hidden = !(info.state === 'shown' || hidden);
     fill.hidden = info.state !== 'shown';
     toggleModel.textContent = t(
       info.hiddenByVisitor ? 'craft.presence.show' : 'craft.presence.hide'
@@ -126,9 +144,58 @@ function createChip(): PresenceView {
     onToggleModel: (callback) =>
       toggleModel.addEventListener('click', callback),
     onToggleFill: (callback) => fill.addEventListener('click', callback),
+    onApproach: (callback) => approach.addEventListener('click', callback),
+    onExplo: (callback) => explo.addEventListener('click', callback),
     onLeave: (callback) => leave.addEventListener('click', callback),
     dispose: () => chip.remove(),
   };
+}
+
+/** Un obstacle à l'écran : le rectangle du DOM s'il est affiché. */
+function shownRect(element: HTMLElement | null): ScreenRect | null {
+  if (!element || element.hidden || element.getClientRects().length === 0)
+    return null;
+  const box = element.getBoundingClientRect();
+  return box.width > 0 && box.height > 0
+    ? { left: box.left, top: box.top, right: box.right, bottom: box.bottom }
+    : null;
+}
+
+/**
+ * Le rectangle estimé du bandeau de présence tant qu'il n'est pas affiché (il apparaît dès que le modèle se pose) :
+ * ses mesures sont celles de `craftPresence.css`. Téléphone : bas à 212 px, 190 px de haut (trois lignes de texte et trois
+ * rangées de boutons, mesuré), jusqu'à la colonne des boutons de la fenêtre. Bureau : bas à 144 px, 74 px de haut, à
+ * gauche de la fiche (22 rem) et d'au plus 46 rem.
+ */
+function nominalChip(width: number, height: number): ScreenRect {
+  if (width <= 900) {
+    const bottom = height - 212;
+    return { left: 0, top: bottom - 190, right: width - 72, bottom };
+  }
+  const bottom = height - 144;
+  return {
+    left: 16,
+    top: bottom - 74,
+    right: 16 + Math.min(736, width - 32 - 352),
+    bottom,
+  };
+}
+
+/**
+ * La zone de la fenêtre que RIEN ne recouvre : la fenêtre moins la fiche du corps (à droite en bureau, carte en haut
+ * sur un téléphone) et le bandeau de présence (affiché, ou estimé tant qu'il ne l'est pas).
+ */
+function measureFreeWindow(): ScreenRect {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const obstacles: ScreenRect[] = [];
+  const panel = shownRect(document.getElementById('body-info'));
+  if (panel) obstacles.push(panel);
+  obstacles.push(
+    shownRect(document.getElementById('craft-presence-chip')) ??
+      nominalChip(width, height)
+  );
+  return freeWindow(width, height, obstacles);
 }
 
 export async function setupCraftPresence(
@@ -144,7 +211,13 @@ export async function setupCraftPresence(
     software: renderer ? isSoftwareRenderer(renderer) : false,
   });
   const presence = createPresenceController(
-    { ...host, budget: () => budget },
+    {
+      ...host,
+      budget: () => budget,
+      freeWindow: measureFreeWindow,
+      setLensShift: (x, y) => host.setLensShift?.(x, y),
+      setViewDirection: (d) => host.setViewDirection?.(d),
+    },
     createChip()
   );
   // Instantané pour les bancs de mesure, avec le paramètre seulement (jamais en usage normal).
@@ -166,9 +239,10 @@ export interface ProbeAnchors {
 }
 
 /**
- * Inscrit les sondes qui ont un modèle (jointure par `craftModelFor`, jamais par le nom) : leur ancre est
- * celle de `ui/navigableAnchors`, leur disponibilité celle que cette ancre MESURE (la source a répondu à la
- * date de la scène). Une sonde sans modèle n'est pas inscrite : elle garde son repère et sa fiche le dit.
+ * Inscrit TOUTES les sondes (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) : leur ancre est celle de `ui/navigableAnchors`,
+ * leur disponibilité celle que cette ancre MESURE (la source a répondu à la date de la scène). Le modèle se joint
+ * par `craftModelFor`, jamais par le nom. Une sonde SANS modèle fiable garde son repère, sans cadrage prêté, et le
+ * bandeau le DIT (état `no-model`) au lieu de laisser le visiteur chercher ce qui n'existe pas.
  */
 export function registerProbeSubjects(
   presence: CraftPresence,
@@ -177,7 +251,7 @@ export function registerProbeSubjects(
 ): void {
   for (const mission of missions) {
     const target = anchors.targets[mission.name];
-    if (!target || !craftModelFor(mission.name)) continue;
+    if (!target) continue;
     const subject: PresenceSubject = {
       key: mission.name,
       modelTarget: mission.name,

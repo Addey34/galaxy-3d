@@ -28,7 +28,8 @@
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { DRACO_DECODER_DIR } from '@/config/craftModels';
+import { craftModelByUrl, DRACO_DECODER_DIR } from '@/config/craftModels';
+import { sunOnlyMetalness } from '@/core/craftPresentation';
 import {
   acquireLoadSlot,
   activeLoadCount,
@@ -41,28 +42,154 @@ export const TEXTURE_SETTLE_CAP_MS = 20_000;
 
 const DECODER_PATH = `${import.meta.env.BASE_URL}${DRACO_DECODER_DIR.replace(/^\//, '')}`;
 
-/** Libère géométries, matériaux et textures sous `root` (un `ImageBitmap` est fermé avec sa texture). */
-export function disposeCraftObject(root: THREE.Object3D): void {
+/** Ce que les parties CONSERVÉES d'un modèle référencent encore : on n'y touche pas en libérant une partie retirée. */
+interface CraftResources {
+  geometries: Set<THREE.BufferGeometry>;
+  materials: Set<THREE.Material>;
+  textures: Set<THREE.Texture>;
+  /** Les sources d'image : deux textures distinctes peuvent partager le même `ImageBitmap`. */
+  sources: Set<unknown>;
+}
+
+function craftResourcesOf(root: THREE.Object3D): CraftResources {
+  const out: CraftResources = {
+    geometries: new Set(),
+    materials: new Set(),
+    textures: new Set(),
+    sources: new Set(),
+  };
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    out.geometries.add(mesh.geometry);
+    const materials = Array.isArray(mesh.material)
+      ? mesh.material
+      : [mesh.material];
+    for (const m of materials) {
+      out.materials.add(m);
+      for (const value of Object.values(m))
+        if (value && (value as THREE.Texture).isTexture) {
+          const texture = value as THREE.Texture;
+          out.textures.add(texture);
+          out.sources.add(texture.source);
+        }
+    }
+  });
+  return out;
+}
+
+/**
+ * Libère géométries, matériaux et textures sous `root` (un `ImageBitmap` est fermé avec sa texture).
+ * `keep` : la racine de ce qui RESTE en service (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) ; une géométrie, un matériau,
+ * une texture ou une image que cette racine référence encore n'est PAS libéré (glTF partage les ressources entre
+ * nœuds : libérer celles d'un nœud retiré libérait celles d'une partie gardée, fermait son `ImageBitmap` et la laissait
+ * sans image).
+ */
+export function disposeCraftObject(
+  root: THREE.Object3D,
+  keep?: THREE.Object3D
+): void {
+  const kept = keep ? craftResourcesOf(keep) : null;
   const textures = new Set<THREE.Texture>();
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.geometry.dispose();
+    if (!kept?.geometries.has(mesh.geometry)) mesh.geometry.dispose();
     const materials = Array.isArray(mesh.material)
       ? mesh.material
       : [mesh.material];
     for (const m of materials) {
       for (const value of Object.values(m))
-        if (value && (value as THREE.Texture).isTexture)
-          textures.add(value as THREE.Texture);
-      m.dispose();
+        if (value && (value as THREE.Texture).isTexture) {
+          const texture = value as THREE.Texture;
+          if (!kept?.textures.has(texture)) textures.add(texture);
+        }
+      if (!kept?.materials.has(m)) m.dispose();
     }
   });
   for (const t of textures) {
     const image = t.image as { close?: () => void } | undefined;
     t.dispose();
-    image?.close?.();
+    // L'image n'est fermée que si aucune texture conservée ne partage sa source.
+    if (!kept?.sources.has(t.source)) image?.close?.();
   }
+}
+
+/** Ce que `omitCraftNodes` a écarté, rangé sur la racine (`userData`) : l'inspection le lit pour confronter ses comptes. */
+export interface CraftOmitted {
+  nodes: string[];
+  triangles: number;
+}
+
+const OMITTED_KEY = 'craftOmitted';
+
+/** Les noeuds écartés de ce modèle au chargement, ou `null` quand rien ne l'a été. */
+export function craftOmitted(root: THREE.Object3D): CraftOmitted | null {
+  return (root.userData[OMITTED_KEY] as CraftOmitted | undefined) ?? null;
+}
+
+/**
+ * Retire de la scène les noeuds que le registre déclare étrangers à l'engin (`CraftPresentation`) : ils sortent du
+ * graphe (donc de la boîte englobante, du cadrage, des comptes et du rendu) et sont libérés. Un nom absent du fichier
+ * est ignoré : c'est `registry/craft/craft.test.ts` qui confronte les noms au fichier, pas le navigateur d'un visiteur.
+ */
+export function omitCraftNodes(
+  root: THREE.Object3D,
+  names: readonly string[]
+): CraftOmitted {
+  const omitted: CraftOmitted = { nodes: [], triangles: 0 };
+  for (const name of names) {
+    const node = root.getObjectByName(name);
+    if (!node || !node.parent) continue;
+    omitted.triangles += countCraftGeometry(node).triangles;
+    omitted.nodes.push(name);
+    node.parent.remove(node);
+    // Ce que les parties gardées référencent encore (géométrie, matériau, texture, image) n'est pas libéré.
+    disposeCraftObject(node, root);
+  }
+  root.userData[OMITTED_KEY] = omitted;
+  return omitted;
+}
+
+const PHYSICAL_METALNESS_KEY = 'craftPhysicalMetalness';
+
+function eachStandardMaterial(
+  root: THREE.Object3D,
+  fn: (m: THREE.MeshStandardMaterial) => void
+): void {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const m of list)
+      if ((m as THREE.MeshStandardMaterial).isMeshStandardMaterial)
+        fn(m as THREE.MeshStandardMaterial);
+  });
+}
+
+/**
+ * Sous la seule lumière du Soleil (scène astronomique, pas d'environnement), plafonne la `metalness` de chaque matériau
+ * (`core/craftPresentation`, aide à la lecture NON physique, mesurée). La valeur du fichier est gardée sur le matériau
+ * pour que `restorePhysicalMaterials` la rende ; appliquer deux fois est sans effet de plus.
+ */
+export function applySunOnlyMaterials(root: THREE.Object3D): void {
+  eachStandardMaterial(root, (m) => {
+    if (m.userData[PHYSICAL_METALNESS_KEY] === undefined)
+      m.userData[PHYSICAL_METALNESS_KEY] = m.metalness;
+    m.metalness = sunOnlyMetalness(
+      m.userData[PHYSICAL_METALNESS_KEY] as number
+    );
+  });
+}
+
+/** Rend aux matériaux la `metalness` du fichier (l'inspection a son environnement : un métal y est un métal). */
+export function restorePhysicalMaterials(root: THREE.Object3D): void {
+  eachStandardMaterial(root, (m) => {
+    const physical = m.userData[PHYSICAL_METALNESS_KEY] as number | undefined;
+    if (physical === undefined) return;
+    m.metalness = physical;
+    delete m.userData[PHYSICAL_METALNESS_KEY];
+  });
 }
 
 /**
@@ -281,6 +408,11 @@ export function loadCraftModel(url: string): CraftLoad {
         disposeCraftObject(gltf.scene);
         throw new Error('glTF sans maillage');
       }
+      // La présentation que le registre déclare pour CE fichier (noeuds étrangers à l'engin), puis les matériaux pour la
+      // lumière du Soleil seule : l'inspection, qui a son environnement, rend les valeurs du fichier.
+      const presentation = craftModelByUrl(url)?.presentation;
+      if (presentation) omitCraftNodes(gltf.scene, presentation.omitNodes);
+      applySunOnlyMaterials(gltf.scene);
       return gltf.scene;
     } finally {
       draco?.dispose();

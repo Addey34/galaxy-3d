@@ -139,7 +139,14 @@ test('suivi : la trace de l’orbite est dessinée, la caméra garde l’ISS au 
 
   // Suivre : le bouton bascule, le bandeau d'arrêt apparaît, la caméra vient.
   const follow = page.locator('#satellite-card-follow');
+  // Choisir l'ISS (satellite à modèle) la SUIT déjà et mène à son modèle (GAL-SPACECRAFT-TARGET-EXCELLENCE-001) : le
+  // bouton le montre. Il bascule toujours : un clic arrête le suivi, le suivant le reprend.
+  await expect(follow).toHaveAttribute('aria-pressed', 'true');
+  await expect(canvas).toHaveAttribute('data-following', String(ISS));
+  await follow.click();
   await expect(follow).toHaveAttribute('aria-pressed', 'false');
+  await expect(canvas).toHaveAttribute('data-following', '');
+  await expect(page.locator('#satellite-follow-chip')).toBeHidden();
   await follow.click();
   await expect(follow).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#satellite-follow-chip')).toBeVisible();
@@ -230,7 +237,7 @@ test('suivi : sortir de la validité des éléments arrête le suivi sans garder
   await page.locator('#satellite-search').fill('ISS');
   await page.locator('#satellite-search').press('Enter');
   await expect(page.locator('#satellite-card-name')).toHaveText('ISS (ZARYA)');
-  await page.locator('#satellite-card-follow').click();
+  // Choisir l'ISS la suit déjà (satellite à modèle, GAL-SPACECRAFT-TARGET-EXCELLENCE-001).
   await expect(canvas).toHaveAttribute('data-following', String(ISS));
   await arrived(page);
   await setDate(page, '2026-12-20');

@@ -24,7 +24,13 @@ import {
   type CraftModel,
   type CraftPart,
 } from '@/config/craftModels';
-import { turn, zoom, type Pose } from '@/core/craftFit';
+import {
+  freeWindow,
+  HOME_DIRECTION,
+  turn,
+  zoom,
+  type Pose,
+} from '@/core/craftFit';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
@@ -214,12 +220,34 @@ export async function setupCraftInspector(
     controls.maxDistance = scene.homeDistance() * MAX_FACTOR;
     const placeCamera = (distance: number): void => {
       scene.camera.position
-        .set(0.55, 0.32, 1)
+        .set(...HOME_DIRECTION)
         .normalize()
         .multiplyScalar(distance);
       scene.camera.lookAt(0, 0, 0);
       controls.update();
     };
+    /**
+     * La part de l'écran que le volet d'informations laisse libre : l'engin y est centré et cadré. Le volet est un
+     * panneau à droite sur grand écran, une feuille en bas sur téléphone (`craftView.css`). Les bandes du haut (titre,
+     * boutons) et du bas (aide) sont mesurées, pas supposées.
+     */
+    const layoutFreeWindow = (): void => {
+      const viewport = { width: window.innerWidth, height: window.innerHeight };
+      const sideBox = side.getBoundingClientRect();
+      const helpBox = help.getBoundingClientRect();
+      const topBar = head.getBoundingClientRect();
+      scene.setFreeWindow(
+        freeWindow(
+          viewport,
+          sideBox.width > 0 ? sideBox : null,
+          topBar.bottom + 4,
+          help.offsetParent && helpBox.height > 0
+            ? viewport.height - helpBox.top + 4
+            : 0
+        )
+      );
+    };
+    layoutFreeWindow();
     placeCamera(scene.homeDistance());
 
     const readPose = (): Pose => {
@@ -242,6 +270,7 @@ export async function setupCraftInspector(
       controls.update();
     };
     const home = (): void => {
+      layoutFreeWindow();
       controls.maxDistance = scene.homeDistance() * MAX_FACTOR;
       placeCamera(scene.homeDistance());
     };
@@ -293,6 +322,7 @@ export async function setupCraftInspector(
 
     const onResize = (): void => {
       scene.setAspect(window.innerWidth / Math.max(1, window.innerHeight));
+      layoutFreeWindow();
       controls.maxDistance = scene.homeDistance() * MAX_FACTOR;
     };
     window.addEventListener('resize', onResize);
@@ -425,10 +455,13 @@ export async function setupCraftInspector(
         status.hidden = true;
         root.dataset['craftState'] = 'ready';
         home();
+        // Le fichier déclare `model.triangles` ; la scène en montre autant moins ceux des noeuds que le registre écarte.
         const lit = scene.triangleCount();
-        if (Math.round(lit) !== model.triangles)
+        const expected =
+          model.triangles - (model.presentation?.omittedTriangles ?? 0);
+        if (Math.round(lit) !== expected)
           Logger.warn(
-            `[craftInspector] ${model.id} : ${lit} triangles lus, ${model.triangles} déclarés`
+            `[craftInspector] ${model.id} : ${lit} triangles lus, ${expected} attendus (${model.triangles} au fichier)`
           );
       })
       .catch((error: unknown) => {
@@ -499,6 +532,16 @@ function renderFacts(list: HTMLElement, model: CraftModel): void {
       t('craft.derived', {
         hash: model.derivedFrom.sha256.slice(0, 12),
         count: String(model.derivedFrom.removedImages.length),
+      })
+    );
+  // Des noeuds écartés de la présentation sont DITS (le fichier servi, lui, est celui de la NASA).
+  if (model.presentation)
+    row(
+      t('craft.omitted', {
+        count: String(model.presentation.omitNodes.length),
+        tris: new Intl.NumberFormat(getLocale()).format(
+          model.presentation.omittedTriangles
+        ),
       })
     );
   // Les dimensions DOCUMENTÉES (source nommée), distinguées de la taille de présentation du modèle.

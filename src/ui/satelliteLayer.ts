@@ -93,6 +93,8 @@ export interface SatelliteLayerEnvironment {
   craftPresence?: () => Promise<CraftPresence>;
   /** Le mode Explo est établi (« Approcher » n'existe qu'à l'échelle vraie). */
   isExplo?: () => boolean;
+  /** Passe à l'échelle vraie sur le geste du visiteur (bouton de la fiche en Éducatif), jamais en silence. */
+  requestExplo?: () => void;
   /** La fiche d'un satellite se pose là où se posent les autres fiches contextuelles. */
   coordinator: OverlayCoordinator;
   /** La scène : l'ancre du suivi (un groupe vide, aucun pixel) s'y pose, comme celles des sondes. */
@@ -424,6 +426,7 @@ export async function setupSatelliteLayer(
       start: (id) => startFollow(id),
       stop: () => stopFollow('stop-requested'),
       explo: env.isExplo,
+      requestExplo: env.requestExplo,
       approach: env.craftPresence
         ? (id) => {
             const craft = craftSatelliteByNorad(id);

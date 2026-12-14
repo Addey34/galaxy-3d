@@ -8,6 +8,8 @@ import {
   CRAFT_ZOOM_OUT_DISTANCE,
   MARKER_HANDOVER_PX,
   apparentDiameterPx,
+  freeWindow,
+  lensShiftFor,
   markerStaysVisible,
   presentationScale,
   presenceState,
@@ -144,5 +146,59 @@ describe('craftPresence : cadrage', () => {
     expect(CRAFT_FRAMING.maxDistance).toBe(CRAFT_ZOOM_OUT_DISTANCE);
     expect(CRAFT_FRAMING.frameRadius).toBe(CRAFT_PRESENTATION_RADIUS);
     expect(CRAFT_FRAMING.clearanceRadius).toBe(CRAFT_PRESENTATION_RADIUS);
+  });
+});
+
+describe('la zone libre : ce que ni la fiche ni le bandeau ne recouvrent', () => {
+  const rect = (left: number, top: number, right: number, bottom: number) => ({
+    left,
+    top,
+    right,
+    bottom,
+  });
+
+  it('sans obstacle : la fenêtre entière', () => {
+    expect(freeWindow(1280, 720, [])).toEqual(rect(0, 0, 1280, 720));
+  });
+
+  it('la fiche à droite en bureau : tout ce qui est à sa gauche', () => {
+    expect(freeWindow(1280, 720, [rect(960, 0, 1280, 720)])).toEqual(
+      rect(0, 0, 960, 720)
+    );
+  });
+
+  it('la carte en haut et le bandeau en bas d un téléphone : la bande la plus grande entre ou autour', () => {
+    const free = freeWindow(412, 915, [
+      rect(0, 52, 412, 306),
+      rect(0, 513, 340, 703),
+    ]);
+    // Sous le bandeau (212 px) ou entre les deux (207 px) : le plus grand morceau, jamais un recouvrement.
+    expect(free.bottom - free.top).toBeGreaterThanOrEqual(207);
+    for (const o of [rect(0, 52, 412, 306), rect(0, 513, 340, 703)])
+      expect(free.top >= o.bottom || free.bottom <= o.top).toBe(true);
+  });
+
+  it('un obstacle qui ne laisserait presque rien est ignoré, un rectangle vide ou hors fenêtre ne change rien', () => {
+    expect(freeWindow(1280, 720, [rect(100, 0, 1280, 720)])).toEqual(
+      rect(0, 0, 1280, 720)
+    );
+    expect(
+      freeWindow(1280, 720, [rect(0, 0, 0, 0), rect(2000, 0, 2400, 720)])
+    ).toEqual(rect(0, 0, 1280, 720));
+  });
+
+  it('l objectif décentré ramène le centre de la fenêtre au centre de la zone libre', () => {
+    expect(lensShiftFor(rect(0, 0, 960, 720), 1280, 720)).toEqual({
+      x: -160,
+      y: 0,
+    });
+    expect(lensShiftFor(rect(0, 0, 1280, 720), 1280, 720)).toEqual({
+      x: 0,
+      y: 0,
+    });
+    expect(lensShiftFor(rect(0, 703, 412, 915), 412, 915)).toEqual({
+      x: 0,
+      y: 351.5,
+    });
   });
 });

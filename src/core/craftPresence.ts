@@ -40,8 +40,99 @@ export const CRAFT_PRESENTATION_RADIUS_KM = 1;
 export const CRAFT_PRESENTATION_RADIUS =
   (CRAFT_PRESENTATION_RADIUS_KM / AU_KM) * SQRT_K;
 
-/** Distance d'arrivée de la commande « Approcher », en rayons de présentation. */
+/**
+ * Distance d'arrivée de l'approche quand la fenêtre n'est pas connue, en rayons de présentation (valeur historique).
+ * `craftApproachRadii` la remplace dès que le champ de vision et le format de la fenêtre sont connus.
+ */
 export const CRAFT_APPROACH_RADII = 4;
+
+/**
+ * Part du champ le plus étroit que la sphère englobante du modèle occupe à l'arrivée (angle de la silhouette, 90 %
+ * du demi-champ) : la sphère tient ENTIÈRE, sans que l'engin soit coupé par un bord. Mesuré en navigateur le
+ * 2026-12-13 : à 2,1 rayons (l'ancien « marge 0,8 » de l'inspection, qui laisse la sphère déborder) Voyager 1 arrivait
+ * décentré et coupé en bas ; la sphère est celle de la boîte (demi-diagonale), plus grande que l'engin.
+ */
+const ARRIVAL_FILL = 0.9;
+
+/**
+ * La distance d'arrivée, en rayons de présentation, qui cadre LISIBLEMENT le modèle : la sphère englobante tient
+ * dans le champ le plus étroit de la zone LIBRE de la fenêtre (un téléphone en portrait est limité par sa largeur ;
+ * `aspect` est la largeur libre rapportée à la hauteur de la fenêtre, `heightRatio` la hauteur libre rapportée à celle de la
+ * fenêtre), quels que soient le champ de vision (zoom optique) et
+ * le format. Un cadrage de PRÉSENTATION : il ne dit rien de la taille réelle. Jamais sous le plancher d'approche
+ * (1,15 rayon) : on n'arrive pas dans le modèle.
+ */
+export function craftApproachRadii(
+  fovDeg: number,
+  aspect: number,
+  heightRatio = 1
+): number {
+  if (!(fovDeg > 0) || !(aspect > 0) || !(heightRatio > 0))
+    return CRAFT_APPROACH_RADII;
+  // Le champ vertical est celui de la FENÊTRE ENTIÈRE ; une zone libre plus basse n'en garde que la part `heightRatio`
+  // (hauteur libre / hauteur de la fenêtre), et sa largeur est `aspect` fois la hauteur de la fenêtre.
+  const half = Math.tan((fovDeg * Math.PI) / 360);
+  const vertical = Math.atan(half * heightRatio);
+  const horizontal = Math.atan(half * aspect);
+  const radii = 1 / Math.sin(ARRIVAL_FILL * Math.min(vertical, horizontal));
+  return Math.max(radii, CRAFT_APPROACH_FLOOR_FACTOR * 1.05);
+}
+
+/** Un rectangle d'écran (pixels CSS, repère de la fenêtre). */
+export interface ScreenRect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/**
+ * Le plus grand rectangle de la fenêtre qu'AUCUN obstacle ne recouvre (la fiche du corps à droite en bureau, en carte
+ * en haut sur un téléphone, le bandeau de présence en bas) : la ZONE LIBRE où l'engin doit se lire. Pour chaque
+ * obstacle qui mord le rectangle courant, on garde le plus grand des quatre morceaux qu'il laisse (à gauche, à droite,
+ * au-dessus, au-dessous) ; un obstacle qui ne laisserait que moins du quart de la surface est ignoré (le cadrage ne se
+ * plie pas à lui). Le cadrage centre l'engin dans ce rectangle (`lensShift`) et en mesure la taille.
+ */
+export function freeWindow(
+  viewportWidth: number,
+  viewportHeight: number,
+  obstacles: readonly ScreenRect[]
+): ScreenRect {
+  let free: ScreenRect = {
+    left: 0,
+    top: 0,
+    right: viewportWidth,
+    bottom: viewportHeight,
+  };
+  const area = (r: ScreenRect): number =>
+    Math.max(r.right - r.left, 0) * Math.max(r.bottom - r.top, 0);
+  for (const o of obstacles) {
+    if (!(o.right > o.left) || !(o.bottom > o.top)) continue;
+    if (!(o.right > free.left && o.left < free.right)) continue;
+    if (!(o.bottom > free.top && o.top < free.bottom)) continue;
+    const pieces: ScreenRect[] = [
+      { ...free, right: Math.min(free.right, o.left) },
+      { ...free, left: Math.max(free.left, o.right) },
+      { ...free, bottom: Math.min(free.bottom, o.top) },
+      { ...free, top: Math.max(free.top, o.bottom) },
+    ];
+    const best = pieces.reduce((a, b) => (area(b) > area(a) ? b : a));
+    if (area(best) >= 0.25 * area(free)) free = best;
+  }
+  return free;
+}
+
+/** Le décalage (pixels) qui ramène le centre de la fenêtre au centre de la zone libre : l'objectif décentré. */
+export function lensShiftFor(
+  free: ScreenRect,
+  viewportWidth: number,
+  viewportHeight: number
+): { x: number; y: number } {
+  return {
+    x: (free.left + free.right) / 2 - viewportWidth / 2,
+    y: (free.top + free.bottom) / 2 - viewportHeight / 2,
+  };
+}
 
 /**
  * En deçà de cette distance (en rayons de présentation) le fichier se charge. Au-delà, le modèle
@@ -207,7 +298,14 @@ export function scaleStatement(
  * n'a pas de position à cette date (hors couverture) : AUCUN modèle, jamais une position périmée.
  */
 export type PresenceState =
-  'idle' | 'pending' | 'loading' | 'shown' | 'failed' | 'unavailable';
+  | 'idle'
+  | 'pending'
+  | 'loading'
+  | 'shown'
+  | 'failed'
+  | 'unavailable'
+  | 'suspended'
+  | 'no-model';
 
 export interface PresenceInputs {
   targeted: boolean;
@@ -217,12 +315,24 @@ export interface PresenceInputs {
   failed: boolean;
   /** Le visiteur a choisi de ne pas voir le modèle (réversible). */
   hiddenByVisitor: boolean;
+  /**
+   * L'engin a un modèle fiable au registre (défaut : oui). Sans modèle, la cible garde son repère et le DIT
+   * (`no-model`) : on ne laisse jamais le visiteur chercher ce qui n'existe pas.
+   */
+  hasModel?: boolean;
+  /**
+   * L'échelle vraie est établie (défaut : oui). Éducatif : le modèle d'un kilomètre ne peut pas être approché à
+   * distances comprimées, la présence est `suspended` et dit pourquoi et comment la lever.
+   */
+  explo?: boolean;
 }
 
 /** L'état voulu pour ces entrées : une fonction pure, comparée à l'état courant par l'appelant. */
 export function presenceState(input: PresenceInputs): PresenceState {
   if (!input.targeted) return 'idle';
   if (!input.available) return 'unavailable';
+  if (input.hasModel === false) return 'no-model';
+  if (input.explo === false) return 'suspended';
   if (input.failed) return 'failed';
   if (input.loaded && !input.hiddenByVisitor) return 'shown';
   if (input.hiddenByVisitor) return 'pending';
