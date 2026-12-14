@@ -53,6 +53,10 @@ import { classifyReplace, replaceEntryProblems } from './lib/replace-state.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
+// Les variantes légères (GAL-SPACECRAFT-ASSET-EXCELLENCE-002) attendent ici leur publication : hors de `public/`, donc hors de la
+// build, tant que l'origine ne les sert pas (sinon `check-asset-origin` refuserait la build). Après publication, elles se
+// déplacent dans `public/assets/models/craft/` (`git mv`) et ce dossier disparaît.
+const PENDING_LEAN = join(ROOT, 'scripts/pending-publication/craft-lean-002');
 const DIRS = ['assets/textures', 'assets/models'];
 const CRAFT = 'assets/models/craft/';
 const DEFAULT_ORIGIN = 'https://galaxy-static.galaxy-3d.workers.dev';
@@ -156,6 +160,19 @@ const craftFiles = Object.entries(registry.files).flatMap(([id, f]) => [
         },
       ]
     : []),
+  // Une variante légère (GAL-SPACECRAFT-ASSET-EXCELLENCE-002, `craft-lean.mjs`) s'AJOUTE de même : l'original reste en ligne,
+  // c'est le fichier des navigateurs sans WebP et le repli d'un échec de la variante.
+  ...(f.lean
+    ? [
+        {
+          id: f.lean.file,
+          path: `${CRAFT}${f.lean.file}.glb`,
+          pending: join(PENDING_LEAN, `${f.lean.file}.glb`),
+          bytes: f.lean.bytes,
+          sha256: f.lean.sha256,
+        },
+      ]
+    : []),
 ]);
 
 /**
@@ -199,7 +216,11 @@ async function preflight() {
   const problems = [];
   // 1. Les fichiers craft du dépôt sont ceux du registre (taille et empreinte).
   for (const f of craftFiles) {
-    const file = join(PUBLIC, f.path);
+    const inTree = join(PUBLIC, f.path);
+    const file =
+      !existsSync(inTree) && f.pending && existsSync(f.pending)
+        ? f.pending
+        : inTree;
     if (!existsSync(file)) {
       problems.push(`craft absent du dépôt : ${f.path}`);
       continue;
@@ -376,6 +397,12 @@ function stage(target) {
   mkdirSync(join(dir, 'assets'), { recursive: true });
   for (const d of DIRS)
     cpSync(join(PUBLIC, d), join(dir, d), { recursive: true });
+  // Les variantes légères encore en attente (hors de `public/`) entrent dans le surensemble, à côté de leur original.
+  for (const f of craftFiles)
+    if (f.pending && !existsSync(join(PUBLIC, f.path))) {
+      mkdirSync(dirname(join(dir, f.path)), { recursive: true });
+      cpSync(f.pending, join(dir, f.path));
+    }
   // Les gardés, relus au commit de retour arrière et vérifiés : le surensemble ne retire rien.
   for (const f of publication.retain) {
     const target = join(dir, f.path);

@@ -47,6 +47,25 @@ export interface CraftPresentation {
   omittedTriangles: number;
 }
 
+/**
+ * LA VARIANTE LÉGÈRE d'un modèle (GAL-SPACECRAFT-ASSET-EXCELLENCE-002) : dérivée de l'original par `scripts/craft-lean.mjs`
+ * (images dédoublonnées, PNG de repli retirés, PNG retranscodés en WebP SANS PERTE, pixels identiques vérifiés), servie
+ * seulement aux navigateurs qui décodent le WebP (`core/webpSupport`). L'original reste le fichier de référence et le repli.
+ */
+export interface CraftLean {
+  /** Où le navigateur lit la variante (origine des gros fichiers). */
+  url: string;
+  file: string;
+  sha256: string;
+  bytes: number;
+  triangles: number;
+  /** Extension glTF que la variante exige. */
+  requires: string;
+  /** Empreinte et taille de l'original dont elle dérive. */
+  derivedFrom: { sha256: string; bytes: number };
+  transformation: string;
+}
+
 export interface CraftModel {
   id: string;
   /** Les engins servis : ids du registre des sondes, ou `iss`. */
@@ -57,8 +76,10 @@ export interface CraftModel {
   dimensions?: readonly CraftDimension[];
   /** Noeuds du fichier qui ne sont pas posés (absent quand tout le fichier est l'engin). */
   presentation?: CraftPresentation;
-  /** Où le navigateur lit le fichier (origine des gros fichiers). */
+  /** Où le navigateur lit le fichier de RÉFÉRENCE, lisible partout (origine des gros fichiers). */
   url: string;
+  /** La variante légère, absente tant qu'aucune n'a été démontrée sans perte pour ce modèle. */
+  lean?: CraftLean;
   sourceUrl: string;
   repository: string;
   /** Le commit épinglé (dépôt GitHub de la NASA), ou `''` pour un fichier de `science.nasa.gov` scellé par son empreinte. */
@@ -95,6 +116,18 @@ interface FileEntry {
   bytes: number;
   sha256: string;
   triangles: number;
+  /** Variante légère (cf. `CraftLean`), absente pour un modèle sans texture ou sans gain démontré. */
+  lean?: {
+    file: string;
+    bytes: number;
+    sha256: string;
+    triangles: number;
+    requires: string;
+    /** Vrai seulement quand le Worker sert le fichier ET qu'il est dans `public/` : le chargeur ne la demande pas avant. */
+    published: boolean;
+    derivedFrom: { sha256: string; bytes: number };
+    transformation: string;
+  };
   /** Fichier autonome dérivé de l'original (cf. `CraftModel.derivedFrom`), absent quand l'original l'est déjà. */
   standalone?: {
     file: string;
@@ -144,6 +177,22 @@ export function buildCraftModels(
       url: heavyAssetUrl(
         `${CRAFT_MODEL_DIR}/${file.standalone?.file ?? model.id}.glb`
       ),
+      // La variante n'existe pour le navigateur que SCELLÉE `published` : tant que le Worker ne la sert pas, le registre la
+      // déclare (fichier, empreinte) sans que le chargeur la demande (un 404 par chargement). `craft-lean.mjs --publish` la lève.
+      ...(file.lean?.published
+        ? {
+            lean: {
+              url: heavyAssetUrl(`${CRAFT_MODEL_DIR}/${file.lean.file}.glb`),
+              file: file.lean.file,
+              sha256: file.lean.sha256,
+              bytes: file.lean.bytes,
+              triangles: file.lean.triangles,
+              requires: file.lean.requires,
+              derivedFrom: file.lean.derivedFrom,
+              transformation: file.lean.transformation,
+            },
+          }
+        : {}),
       sourceUrl: file.sourceUrl,
       repository: file.repository ?? files.repository,
       // Un fichier qui a sa propre source (page de science.nasa.gov) n'a pas de commit : son empreinte le scelle.

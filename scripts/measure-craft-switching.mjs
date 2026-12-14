@@ -1,4 +1,4 @@
-/* global console, process, document, localStorage, window */
+/* global console, process, document, localStorage, window, setTimeout, Event */
 /**
  * LE CHANGEMENT RAPIDE DE CIBLE ENTRE ENGINS, A/B/A/B (GAL-ENGINE-ADAPTIVE-001, AC2 et AC4).
  *
@@ -50,6 +50,24 @@ const context = await browser.newContext({
   viewport: { width: 1000, height: 700 },
   serviceWorkers: 'block',
 });
+if (args.includes('--no-webp'))
+  // Un navigateur sans WebP, ÉMULÉ (GAL-SPACECRAFT-ASSET-EXCELLENCE-002) : toute image `data:image/webp` échoue, donc le sondage
+  // de l'application refuse la variante légère et lit le fichier de référence (repli PNG). Même séquence, autre fichier.
+  await context.addInitScript(() => {
+    const Native = globalThis.Image;
+    globalThis.Image = class extends Native {
+      set src(v) {
+        if (typeof v === 'string' && v.startsWith('data:image/webp')) {
+          setTimeout(() => this.onerror?.(new Event('error')), 0);
+          return;
+        }
+        super.src = v;
+      }
+      get src() {
+        return super.src;
+      }
+    };
+  });
 await context.addInitScript(() => {
   localStorage.setItem('ssv-guided-tour-v1', '1');
   localStorage.setItem('ssv-explo-tour-nudge-v1', '1');

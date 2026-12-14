@@ -29,6 +29,9 @@ import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { craftModelByUrl, DRACO_DECODER_DIR } from '@/config/craftModels';
+import { webpSupport } from '@/core/webpSupport';
+import { webpTexturePlugin } from './webpTexturePlugin';
+import Logger from '@/utils/Logger';
 import { sunOnlyMetalness } from '@/core/craftPresentation';
 import {
   acquireLoadSlot,
@@ -357,6 +360,32 @@ export class AbortedCraftLoad extends Error {
 /** Chargements de modèles d'engins en cours (téléchargement ou décodage), pour les mesures et les tests. */
 export const activeCraftLoads = activeLoadCount;
 
+/** Les modèles dont la variante légère a échoué dans cette session : ils ne la retentent plus (repli borné à un essai). */
+const leanBroken = new Set<string>();
+
+/** Quel fichier a servi chaque chargement (les 40 derniers) : lu par les bancs et les tests, jamais par l'interface. */
+export interface CraftVariantEvent {
+  model: string;
+  variant: 'lean' | 'compat';
+  reason: string;
+}
+const variantEvents: CraftVariantEvent[] = [];
+function recordVariant(
+  model: string,
+  variant: 'lean' | 'compat',
+  reason: string
+): void {
+  variantEvents.push({ model, variant, reason });
+  if (variantEvents.length > 40) variantEvents.shift();
+}
+export const craftVariantEvents = (): readonly CraftVariantEvent[] =>
+  variantEvents;
+/** Remet à zéro l'état de session (tests). */
+export function resetCraftVariants(): void {
+  leanBroken.clear();
+  variantEvents.length = 0;
+}
+
 /** Lit un modèle d'engin. Le décodeur est créé pour ce chargement et terminé à son terme ou à son abandon. */
 export function loadCraftModel(url: string): CraftLoad {
   const controller = new AbortController();
@@ -371,12 +400,14 @@ export function loadCraftModel(url: string): CraftLoad {
   // Évite un « unhandled rejection » si personne n'attend plus la promesse.
   abortion.catch(() => undefined);
 
-  const work = async (): Promise<THREE.Object3D> => {
-    const release = await acquireLoadSlot(() => aborted);
+  /** Lit, décode et prépare UN fichier. Le décodeur Draco est créé pour cette lecture et terminé à son terme. */
+  const read = async (
+    sourceUrl: string,
+    webpDecodes: boolean
+  ): Promise<THREE.Object3D> => {
     try {
-      if (aborted) throw new AbortedCraftLoad();
-      const response = await fetch(url, { signal: controller.signal });
-      if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`);
+      const response = await fetch(sourceUrl, { signal: controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status} ${sourceUrl}`);
       const data = await response.arrayBuffer();
       if (aborted) throw new AbortedCraftLoad();
       draco = new CancellableDracoLoader();
@@ -395,9 +426,11 @@ export function loadCraftModel(url: string): CraftLoad {
         );
         return { name: 'GALAXY_blob_texture_loader' };
       });
+      // Remplace l'extension WebP de three, qui ignore le repli PNG (voir `webpTexturePlugin`).
+      loader.register(webpTexturePlugin(webpDecodes));
       const gltf = await loader.parseAsync(
         data,
-        THREE.LoaderUtils.extractUrlBase(url)
+        THREE.LoaderUtils.extractUrlBase(sourceUrl)
       );
       if (aborted) {
         disposeCraftObject(gltf.scene);
@@ -409,7 +442,8 @@ export function loadCraftModel(url: string): CraftLoad {
         throw new Error('glTF sans maillage');
       }
       // La présentation que le registre déclare pour CE fichier (noeuds étrangers à l'engin), puis les matériaux pour la
-      // lumière du Soleil seule : l'inspection, qui a son environnement, rend les valeurs du fichier.
+      // lumière du Soleil seule : l'inspection, qui a son environnement, rend les valeurs du fichier. La variante légère
+      // garde les noeuds de l'original : la présentation se cherche par l'adresse de RÉFÉRENCE.
       const presentation = craftModelByUrl(url)?.presentation;
       if (presentation) omitCraftNodes(gltf.scene, presentation.omitNodes);
       applySunOnlyMaterials(gltf.scene);
@@ -417,6 +451,57 @@ export function loadCraftModel(url: string): CraftLoad {
     } finally {
       draco?.dispose();
       draco = null;
+    }
+  };
+
+  const work = async (): Promise<THREE.Object3D> => {
+    const release = await acquireLoadSlot(() => aborted);
+    try {
+      if (aborted) throw new AbortedCraftLoad();
+      // UN seul fichier est demandé en fonctionnement normal : la variante légère si le navigateur décode réellement le
+      // WebP et qu'elle n'a pas déjà échoué dans cette session, sinon le fichier de référence. Le sondage n'a lieu qu'ici,
+      // au premier chargement d'un modèle (jamais au démarrage).
+      const model = craftModelByUrl(url);
+      // Seuls les modèles à variante portent des textures WebP : le sondage (mémorisé) ne se fait que pour eux.
+      const webpDecodes = model?.lean ? (await webpSupport()).supported : true;
+      const lean =
+        model?.lean && webpDecodes && !leanBroken.has(model.id)
+          ? model.lean
+          : null;
+      if (aborted) throw new AbortedCraftLoad();
+      if (!lean) {
+        recordVariant(
+          model?.id ?? url,
+          'compat',
+          !model?.lean
+            ? 'sans-variante'
+            : webpDecodes
+              ? 'variante-déjà-échouée'
+              : 'webp-absent'
+        );
+        return await read(url, webpDecodes);
+      }
+      try {
+        const object = await read(lean.url, true);
+        recordVariant(model!.id, 'lean', 'ok');
+        return object;
+      } catch (error) {
+        if (aborted || error instanceof AbortedCraftLoad) throw error;
+        // Échec de la variante (fichier absent de l'origine, décodage, texture) : UN repli, sur le fichier de référence, puis la
+        // variante n'est plus tentée dans cette session. Si le repli échoue aussi, son erreur est celle que l'appelant voit.
+        leanBroken.add(model!.id);
+        recordVariant(
+          model!.id,
+          'compat',
+          `repli : ${String(error).slice(0, 120)}`
+        );
+        Logger.warn(
+          `[craftLoader] variante légère de ${model!.id} refusée, repli sur le fichier de référence`,
+          error
+        );
+        return await read(url, true);
+      }
+    } finally {
       settled = true;
       // La place ne se rend qu'une fois les décodages de textures, non interruptibles, réellement terminés.
       void textures.whenIdle(TEXTURE_SETTLE_CAP_MS).then(release);
