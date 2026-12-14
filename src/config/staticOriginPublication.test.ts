@@ -106,6 +106,30 @@ describe('publication additive sur galaxy-static', () => {
         expect(sha256(derived), standalone.file).toBe(standalone.sha256);
         expect(standalone.sha256, standalone.file).not.toBe(f.sha256);
       }
+      // La variante légère (GAL-SPACECRAFT-ASSET-EXCELLENCE-002) s'ajoute de même à son original conservé.
+      const lean = (
+        f as { lean?: { file: string; bytes: number; sha256: string } }
+      ).lean;
+      if (lean) {
+        // En attente de publication hors de `public/` (donc hors de la build), ou déplacée dans `public/` après.
+        const published = join(
+          PUBLIC,
+          'assets/models/craft',
+          `${lean.file}.glb`
+        );
+        const derived = readFileSync(
+          existsSync(published)
+            ? published
+            : join(
+                process.cwd(),
+                'scripts/pending-publication/craft-lean-002',
+                `${lean.file}.glb`
+              )
+        );
+        expect(derived.length, lean.file).toBe(lean.bytes);
+        expect(sha256(derived), lean.file).toBe(lean.sha256);
+        expect(lean.sha256, lean.file).not.toBe(f.sha256);
+      }
     }
   });
 

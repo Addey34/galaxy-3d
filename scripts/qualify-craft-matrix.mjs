@@ -74,10 +74,30 @@ async function production(model) {
     if (!response.ok) return { served: false, status: response.status };
     const bytes = Buffer.from(await response.arrayBuffer());
     const sha = createHash('sha256').update(bytes).digest('hex');
+    // La variante légère (GAL-SPACECRAFT-ASSET-EXCELLENCE-002), quand le registre en déclare une : lue à part, jamais mêlée
+    // à la colonne du fichier de référence (un navigateur sans WebP ne lit que celui-ci).
+    const lean = files[model.id].lean;
+    let leanResult;
+    if (lean) {
+      try {
+        const r = await fetch(`${STATIC}/assets/models/craft/${lean.file}.glb`);
+        const b = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+        leanResult = {
+          served: r.ok,
+          status: r.status,
+          shaMatch: b
+            ? createHash('sha256').update(b).digest('hex') === lean.sha256
+            : false,
+        };
+      } catch (error) {
+        leanResult = { served: false, error: String(error.message ?? error) };
+      }
+    }
     return {
       served: true,
       bytesMatch: bytes.length === served.bytes,
       shaMatch: sha === served.sha256,
+      ...(leanResult ? { lean: leanResult } : {}),
     };
   } catch (error) {
     return { served: false, error: String(error.message ?? error) };
