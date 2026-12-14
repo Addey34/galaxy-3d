@@ -9,7 +9,8 @@ import {
 /**
  * LA COMPATIBILITÉ DE L'ORIGINAL NE DÉPEND PAS DE LA VARIANTE (GAL-SPACECRAFT-ASSET-EXCELLENCE-002, consolidation, AC2).
  *
- * Le registre RÉEL, où les sept variantes sont scellées `published: false` : le chargeur n'en voit aucune. Le choix entre
+ * Le registre RÉEL ramené à l'état « variantes non publiées » (`published: false`, copie du registre : c'est l'état de retour arrière,
+ * et celui de tout frontend dont le registre ne les déclare pas) : le chargeur n'en voit aucune. Le choix entre
  * l'image WebP et le repli PNG de l'ORIGINAL (three 0.176 ne le fait pas seul) se joue pourtant, par le sondage du WebP, pour
  * tout modèle dont l'original porte des textures WebP.
  */
@@ -20,6 +21,16 @@ vi.mock('@/core/webpSupport', () => ({
     return { supported: support.supported, features: {} };
   },
 }));
+
+vi.mock('@/registry/craft/files.json', async (importOriginal) => {
+  const original = (await importOriginal()) as {
+    default: { files: Record<string, { lean?: { published: boolean } }> };
+  };
+  const copy = structuredClone(original.default);
+  for (const entry of Object.values(copy.files))
+    if (entry.lean) entry.lean.published = false;
+  return { default: copy };
+});
 
 const { disposeCraftObject, loadCraftModel, resetCraftVariants } =
   await import('./craftLoader');
