@@ -27,7 +27,18 @@ const NAMES = new Map(
 const INSIDE = '2026-11-02T19:00:00Z';
 const ISS = 25544;
 
+/**
+ * FENÊTRE RÉDUITE (GAL-SPACECRAFT-TARGET-EXCELLENCE-001, correctif de CI). Choisir l'ISS mène désormais à son modèle de
+ * 174 440 triangles : en rendu logiciel (runner de CI) le coût d'une image est un nombre de PIXELS. Sur un EPYC 7763
+ * (run 49197422838, shard 2) le scénario du clavier a échoué deux fois (2,1 et 3 min) avant de passer au troisième essai,
+ * et le shard a débordé (30,2 min). Même remède que `satelliteTracking.spec.ts` (800 x 450) : ces scénarios lisent la
+ * fiche, l'identité de l'objet et l'inspection, pas la mise en page. 640 x 360 (`craftPresence.spec.ts`) est trop petit
+ * ici : la fiche recouvre la lecture de l'heure que le troisième scénario clique.
+ */
+const ISS_VIEWPORT = { width: 800, height: 450 } as const;
+
 async function boot(page: Page): Promise<void> {
+  await page.setViewportSize(ISS_VIEWPORT);
   await blockExternalNetwork(page);
   await page.route('**/satellites/elements.json', (route) =>
     route.fulfill({
