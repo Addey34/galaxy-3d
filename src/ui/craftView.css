@@ -61,8 +61,17 @@
   gap: var(--sp-2);
   width: 100%;
 }
+/*
+ * Le titre garde le fond des notes (`.cv-scale`) : sur un modèle clair vu de près (OSIRIS-REx, JWST, Hubble, Rosetta), le texte
+ * clair posé directement sur l'image tombait à un contraste de 1,01 à 2,2 contre 3 exigé (mesuré par
+ * `scripts/capture-craft-inspector.mjs`, `docs/ARCHITECTURE.md` § « Les modèles d'engins : fidélité, présentation et allègement des textures »).
+ */
 .cv-title {
   margin: 0 auto 0 0;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.02em;

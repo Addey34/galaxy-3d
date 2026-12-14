@@ -9914,3 +9914,55 @@ La mémoire de pointe du pilote est à 2 % près la même (un peu plus basse sur
 
 Temps de pose du modèle (en local, sans réseau) : indiscernable (138 à 235 ms). **Variante proposée : `half`** (images identiques mises en commun, toute image de plus de 512 px réduite de moitié, même format et mêmes géométries) pour les trois : gain réel de transfert et d'allocations sans écart visible aux distances testées (arrivée, trois pas de molette, rotation). `palette` gagne des octets mais ni mémoire ni fidélité : écartée. Provenance et droits : dérivé des fichiers de la NASA (mêmes conditions que les originaux), à inscrire comme `derivedFrom` à la manière de `terra-standalone.glb` avec l'empreinte de l'original ; **sa publication remplace des fichiers publiés : GO spécifique requis, non fait.** Non mesuré : réseau lent, téléphone réel, plus près que le plancher d'approche (1,15 rayon).
 - **Limites.** Téléphone réel, Safari 14, lecteur d'écran réel non vérifiés. L'angle lisible n'est pas une attitude. Sur un téléphone la zone libre est une bande étroite (carte en haut, bandeau en bas) : le modèle y est entier mais petit (12 à 16 % de la hauteur). Aucune comparaison pixel à pixel aux photographies officielles (le rapport de l'agent B le dit) : seuls des défauts de présentation mesurables ont été corrigés. Les six engins ESA/JAXA restent sans modèle fiable.
+
+## Les modèles d'engins : fidélité, présentation et allègement des textures (GAL-SPACECRAFT-ASSET-EXCELLENCE-001, 2026-12-14)
+
+Deux volets, mesurés dans un navigateur réel (Chromium headless, GPU réel, service worker bloqué). Aucun fichier de `public/` n'est modifié ; les variantes binaires sont PRIVÉES (`.cache/asset-001/variants/`, rapport `REPORT.md`) et leur publication est un GO du propriétaire.
+
+### Inventaire : treize fichiers pour quatorze engins
+
+Provenance et droits : tous viennent de la NASA, soit le dépôt `nasa/NASA-3D-Resources` à un commit épinglé, soit `science.nasa.gov` scellé par son empreinte (`registry/craft/files.json`). La NASA indique que ce contenu n'est en général pas soumis au droit d'auteur aux États-Unis (lecture du 2026-11-23, citée dans la fiche) ; aucune autre licence n'est déclarée. Voyager 1 et 2 partagent un fichier ; Terra en a deux (l'original aux références externes, `terra-standalone` servi).
+
+| Fichier | Octets | Images | Coût et opportunité (mesurés) | Fidélité vérifiable (`scripts/audit-craft-fidelity.mjs`) |
+|---|---|---|---|---|
+| `iss-b`, `jwst-b`, `juno-b`, `voyager-a`, `osiris-rex` | 0,26 à 1,28 Mo | aucune | Draco, sans texture : rien à gagner | ISS, JWST, Juno : dimensions documentées au registre. JWST : rapport des côtés du pare-soleil 1,497 documenté contre 1,631 pour la boîte du fichier (qui contient aussi le télescope : écarte une erreur d'échelle d'axe, ne mesure pas la fidélité). Juno : envergure 23,3 contre « plus de 20 m » documenté (cohérent en mètres). |
+| `cassini-huygens-a`, `hubble-a`, `aqua-b`, `parker-solar-probe`, `rosetta` | 0,44 à 2,26 Mo | WebP avec perte de la NASA ET PNG de repli | le repli PNG pèse 77 à 86 % du fichier et n'est jamais décodé par un navigateur qui lit le WebP | Aqua : boîte 17,8 contre 16,7 m documenté « déployé » (6,49 m plié) : le modèle est la configuration déployée. Hubble : boîte 525 unités pour 13,2 m documenté, compatible avec des pouces. |
+| `new-horizons` | 3,29 Mo | 6 PNG sans doublon | WebP sans perte : -41 % | non documentée au registre |
+| `exomars-tgo` | 5,91 Mo | 12 dont 5 en double (2,91 Mo) | `dedupe` -49 %, WebP sans perte -70 % | non documentée au registre |
+| `terra` / `terra-standalone` | 2,15 Mo | aucune (les deux `.tga` externes sont retirées) | géométrie brute de 2,13 Mo : Draco la réduirait, avec perte par quantification, NON évalué | non documentée ; panneaux sans motif (limite connue) |
+
+Incertitudes nommées : la lettre « A » ou « B » de certains fichiers (`voyager-a`, `juno-b`...) n'est expliquée par aucune source lue ; la configuration et l'époque représentées ne sont vérifiables que pour Aqua (déployé) ; aucune comparaison pixel à pixel aux photographies ou plans officiels (la fiche dit que le projet n'a pas confronté les proportions à des dessins d'ingénierie) ; les six engins ESA/JAXA restent sans modèle.
+
+### Correction de présentation démontrée : le titre de l'inspection
+
+Le titre `.cv-title` était posé directement sur l'image. Vue de près, un modèle clair le rendait illisible : contraste mesuré (médiane des pixels réellement dessinés derrière sa boîte, formule WCAG) de 1,01 à 2,22 sur bureau pour OSIRIS-REx (1,05), Rosetta (1,01), JWST (1,28), New Horizons (1,51), Hubble (1,58) et Aqua (2,22), contre 3 exigé ; sur Pixel 7 émulé de 1,05 à 1,9 (OSIRIS-REx, JWST, ISS, Hubble, New Horizons, Terra, Parker, Aqua). Correction : le fond des notes voisines (`var(--surface)`), réversible, une règle CSS. Après : au moins 9,99 pour les treize modèles, bureau et Pixel 7, mise en page mobile inchangée. Banc : `scripts/capture-craft-inspector.mjs` (mêmes pose, fenêtre, lumière, avant et après), garde `src/ui/craftViewTitle.test.ts` (falsifiée : sans le fond elle échoue).
+
+### Mesuré et NON corrigé
+
+- **Éclairage de l'inspection.** Les modèles clairs approchent la saturation (part des pixels d'objet à 235 ou plus : JWST 58 %, OSIRIS-REx 44 %, Voyager 31 %). Réduire la lumière écrase Rosetta (30 à 73 % de pixels sous 24 selon le réglage) ; un mappage de tons AgX supprime la saturation sans écraser les sombres mais ne rend pas visiblement les faces plates plus lisibles (OSIRIS-REx : les trois faces vues restent à la même valeur). Pas de gain visible démontré : aucune modification (`scripts/measure-craft-shading.mjs`).
+- **Lisibilité mobile des engins dans la scène.** Après l'arrivée, le modèle occupe 14 à 64 % de la largeur d'un écran de 412 px (matrice du lot précédent) : pas de dégradation établie. Un modèle de Juno ou de Parker très sombre s'explique par l'éclairage honnête à 5 AU ; le bouton « lumière de lecture » existe pour cela.
+
+### La visite `juno-jupiter` : limite du banc, pas défaut du produit
+
+Le banc de fumée du lot précédent ne refermait jamais l'inspection ouverte par l'étape `inspectCraft`, qui attend sa fermeture par conception. `scripts/qualify-tour-journey.mjs` joue la visite comme un visiteur (Suivant, inspection fermée par Échap) : en production elle finit en 9 étapes avec 1 inspection, mode et adresse restitués, 0 erreur, sur bureau, Pixel 7 et en français en rendu logiciel. Avec `--no-inspect` elle s'arrête à l'inspection, comme le banc. Le parcours est déjà tenu par `e2e/tourExpeditions.spec.ts` (`playToEnd`) : aucune garde nouvelle.
+
+### Allègement des textures : variantes mesurées (SUPERSEDED : la proposition « `half` » du lot GAL-SPACECRAFT-TARGET-EXCELLENCE-001)
+
+La demi-résolution perd du détail aux vues rapprochées (New Horizons : netteté 0,45 ; ExoMars : SSIM 0,88 ; Rosetta : erreur alpha jusqu'à 234/255 ; Hubble : dérive de teinte) : elle n'est proposée pour aucun modèle. Les variantes retenues sont sans perte :
+
+- `dedupe` fusionne les images aux octets identiques (ExoMars : 5 sur 12).
+- `webp-lossless` retire les PNG de repli que doublent les WebP de la NASA (octets WebP décodés identiques, `EXT_texture_webp` devient requise) et retranscode en WebP SANS PERTE chaque PNG sans jumeau, vérifié image par image (pixels RGBA identiques, sinon l'image reste PNG). Les WebP d'origine, déjà avec perte, ne sont pas retouchés.
+
+| Fichier | Octets (original vers variante) | Perte mesurée |
+|---|---|---|
+| `exomars-tgo` | 5 911 208 vers 1 758 848 (-70 %) | nulle (textures décodées et toutes les vues identiques) |
+| `new-horizons` | 3 293 532 vers 1 935 112 (-41 %) | nulle |
+| `aqua-b` | 1 104 016 vers 261 660 | nulle (banc déterministe seul) |
+| `cassini-huygens-a` | 1 660 492 vers 290 188 | nulle (banc seul) |
+| `hubble-a` | 1 694 988 vers 240 468 | nulle (banc seul) |
+| `rosetta` | 2 262 728 vers 322 248 | nulle (banc seul) |
+| `parker-solar-probe` | 443 572 vers 270 796 | 0,0007/255 sur une vue, le bruit du GPU |
+
+Total des sept : 16,37 Mo vers 5,08 Mo. ExoMars : 51,8 vers 36,4 Mo alloués dans l'inspecteur (le dédoublonnage), transfert à 1,5 Mbit/s de 31,5 s à 9,4 s (calculé, pas rejoué). Première apparition inchangée (15 à 105 ms entre la réponse et le modèle posé, écarts dans le bruit). Empreintes complètes dans `REPORT.md` § 4. **Condition : `EXT_texture_webp` requise, donc un navigateur sans WebP n'afficherait plus ces modèles** : décision de plancher de navigateur (le projet déclare Safari 14, dont la prise en charge du WebP n'a pas été relue ici). Repli sans changement de plancher : `exomars-tgo.dedupe.glb` seul (3 001 192 o, -49 %). Parker en demi-résolution de haute qualité (-16,8 Mo de mémoire GL, écart maximal 0,34/255) reste hors liste faute de GO explicite. **Rien n'est publié ; le remplacement d'un fichier publié (`files.json`, `derivedFrom`, Worker `galaxy-static`) exige un GO.**
+
+Limites : Aqua, Cassini, Hubble et Rosetta ne sont vérifiés que par le banc déterministe (`scripts/qualify-craft-glb-harness.mjs`), pas dans l'application ; GPU réel seulement (ni rendu logiciel, ni mobile, ni navigateur sans WebP) ; réseau calculé et non rejoué ; mémoire GL du pilote, pas VRAM.
