@@ -16,4 +16,4 @@ Fusionner AVANT la publication est inoffensif : le registre scelle `published: f
 
 ## Retour arrière
 
-Remettre `published: false` (le chargeur cesse de demander les variantes, sans rien déployer), puis retirer les sept fichiers de `public/` et du Worker au besoin : les originaux n'ont jamais changé.
+Remettre `published: false` dans `src/registry/craft/files.json` n'agit QUE dans un NOUVEAU BUILD du frontend, effectivement déployé : tant qu'un visiteur a un ancien frontend ouvert ou en cache (service worker), il continue de demander les variantes. Les sept fichiers restent donc sur le Worker aussi longtemps qu'un frontend antérieur peut les demander. **Aucun retrait automatique du Worker**, aucun retrait sans décision du propriétaire (un déploiement qui les omettrait les retirerait pour tous). Les originaux n'ont jamais changé : un visiteur qui ne trouve pas une variante retombe sur l'original (un seul repli, puis plus d'essai dans la session).

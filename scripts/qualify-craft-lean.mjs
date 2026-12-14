@@ -1,4 +1,4 @@
-/* global console, process, document, localStorage, getComputedStyle, setTimeout, Buffer, Event */
+/* global console, process, document, localStorage, getComputedStyle, setTimeout, Buffer, Event, window */
 /**
  * LES VARIANTES LÉGÈRES DANS L'APPLICATION RÉELLE (GAL-SPACECRAFT-ASSET-EXCELLENCE-002, AC2 à AC5).
  *
@@ -9,7 +9,11 @@
  *             l'application ET celui de three) : le fichier de référence doit être le seul demandé. Émulation, pas un vrai
  *             navigateur sans WebP ;
  *   corrupt   la variante est servie illisible : repli unique sur la référence ;
- *   missing   la variante est absente de l'origine (404) : repli unique sur la référence.
+ *   missing   la variante est absente de l'origine (404) : repli unique sur la référence ;
+ *   bad-texture  la variante est STRUCTURELLEMENT valide mais une de ses images WebP est illisible (three avale l'erreur) :
+ *             le garde de `craftLoader` doit la refuser, repli unique sur la référence, modèle complet.
+ * `--scenarios cycles --cycles N [--abort-ms M]` : N ouvertures/fermetures de l'inspection, le registre du pilote (`?debug-perf`)
+ * relevé avant et après chacune ; `--abort-ms` ferme M ms après le clic (pendant le chargement ou le décodage).
  * Rend, par modèle : fichiers demandés (ordre, octets, durée), délai jusqu'à `ready` / `shown`, captures `home` et `close`
  * de l'inspection (comparables d'une branche à l'autre), erreurs de page. `--engine webkit` : le WebKit de Playwright, qui
  * n'est PAS un Safari 14.
@@ -36,6 +40,8 @@ const ENGINE = flag('--engine', 'chromium');
 const DEVICE = flag('--device', '');
 const SOFTWARE = args.includes('--software');
 const POISON = args.includes('--poison-webp');
+const CYCLES = Number(flag('--cycles', '0'));
+const ABORT_MS = Number(flag('--abort-ms', '0'));
 const KBPS = Number(flag('--kbps', '0'));
 const SCENARIOS = flag('--scenarios', 'scene,inspector').split(',');
 const FIXTURE = resolve('e2e/satellites.fixture.json');
@@ -125,6 +131,27 @@ for (const id of ids) {
       })
     );
   }
+  if (BRANCH === 'bad-texture') {
+    // Une variante STRUCTURELLEMENT VALIDE dont une image WebP est illisible (octets remplacés, même taille) : three avale l'erreur,
+    // c'est le garde de `craftLoader` qui doit la refuser et déclencher le repli unique sur l'original.
+    const lean = readFileSync(`public/assets/models/craft/${id}-lean.glb`);
+    const glb = readGlb(lean);
+    const bin = Buffer.from(glb.bin);
+    const imageIndex = glb.json.images.findIndex(
+      (i) => i.mimeType === 'image/webp'
+    );
+    const view = glb.json.bufferViews[glb.json.images[imageIndex].bufferView];
+    for (let i = 8; i < view.byteLength; i += 1)
+      bin[(view.byteOffset ?? 0) + i] = 0xa5;
+    const body = writeGlb(glb.json, bin);
+    await context.route(/-lean\.glb(\?.*)?$/, (route) =>
+      route.fulfill({
+        status: 200,
+        body,
+        headers: { 'content-type': 'model/gltf-binary' },
+      })
+    );
+  }
   if (BRANCH === 'corrupt')
     await context.route(/-lean\.glb(\?.*)?$/, (route) =>
       route.fulfill({
@@ -189,6 +216,49 @@ for (const id of ids) {
     await page.locator('#satellites-toggle').check({ timeout: 40000 });
   };
   try {
+    if (SCENARIOS.includes('cycles')) {
+      // Ressources : un registre du pilote (`?debug-perf`) avant, puis après CHAQUE ouverture/fermeture de l'inspection ; avec
+      // `--abort-ms N` la fermeture a lieu N ms après le clic, pendant le chargement ou le décodage.
+      const ledger = () =>
+        page.evaluate(() => {
+          const snap = window.perfProbe?.snapshot?.();
+          const d = snap?.driver;
+          return d
+            ? {
+                driverMiB: Number((d.total / 1048576).toFixed(1)),
+                textures: d.textures?.live ?? null,
+                geometries: snap.geometries?.count ?? null,
+              }
+            : null;
+        });
+      await page.goto(
+        `${ORIGIN}/?body=${spec.probe ?? 'earth'}&mode=explo&debug-perf`,
+        {
+          waitUntil: 'domcontentloaded',
+          timeout: 180000,
+        }
+      );
+      await waitLoader();
+      await sleep(4000);
+      row.ledger = { before: await ledger(), cycles: [] };
+      for (let c = 0; c < CYCLES; c += 1) {
+        await page.locator('#craft-inspect').dispatchEvent('click');
+        if (ABORT_MS > 0) await sleep(ABORT_MS);
+        else
+          await page.waitForFunction(
+            () =>
+              document
+                .querySelector('#craft-view')
+                ?.getAttribute('data-craft-state') === 'ready',
+            null,
+            { timeout: 180000 }
+          );
+        await page.keyboard.press('Escape');
+        await sleep(2500);
+        row.ledger.cycles.push(await ledger());
+      }
+      row.ledger.requests = requests.map((r) => `${r.file} ${r.status ?? '?'}`);
+    }
     if (SCENARIOS.includes('inspector')) {
       const before = requests.length;
       if (spec.satellite) {
@@ -297,6 +367,7 @@ for (const id of ids) {
       branch: BRANCH,
       inspector: row.inspector,
       scene: row.scene,
+      ledger: row.ledger,
       error: row.error ?? null,
       errors: errors.length,
     })

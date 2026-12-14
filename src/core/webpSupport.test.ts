@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import sharp from 'sharp';
 import {
   probeWebp,
+  resetWebpSupport,
+  webpSupport,
   WEBP_SAMPLES,
   type ProbeEnvironment,
   type ProbeImage,
@@ -128,5 +130,37 @@ describe('échantillons WebP', () => {
     expect(chunk('lossless')).toContain('VP8L');
     expect(chunk('alpha')).toContain('ALPH');
     expect(chunk('alpha')).toContain('VP8X');
+  });
+});
+
+describe('webpSupport (verdict de session)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    resetWebpSupport();
+  });
+
+  it('est mémorisé : le sondage (trois images) n’a lieu qu’une fois par session, même appelé plusieurs fois', async () => {
+    let created = 0;
+    vi.stubGlobal(
+      'Image',
+      class {
+        onload: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        width = 1;
+        height = 1;
+        set src(_value: string) {
+          queueMicrotask(() => this.onload?.());
+        }
+        constructor() {
+          created += 1;
+        }
+      }
+    );
+    resetWebpSupport();
+    const [a, b] = await Promise.all([webpSupport(), webpSupport()]);
+    await webpSupport();
+    expect(a.supported).toBe(true);
+    expect(b).toBe(a);
+    expect(created).toBe(3);
   });
 });

@@ -78,6 +78,12 @@ export interface CraftModel {
   presentation?: CraftPresentation;
   /** Où le navigateur lit le fichier de RÉFÉRENCE, lisible partout (origine des gros fichiers). */
   url: string;
+  /**
+   * Vrai quand l'original porte des textures `EXT_texture_webp` (avec leur repli PNG) : le chargeur sonde alors le décodage du
+   * WebP pour choisir l'image, QUE la variante légère soit publiée ou non (la compatibilité de l'original ne dépend pas de
+   * l'activation d'une optimisation).
+   */
+  webp: boolean;
   /** La variante légère, absente tant qu'aucune n'a été démontrée sans perte pour ce modèle. */
   lean?: CraftLean;
   sourceUrl: string;
@@ -116,6 +122,8 @@ interface FileEntry {
   bytes: number;
   sha256: string;
   triangles: number;
+  /** Extensions glTF que le fichier déclare (`import-craft-models.mjs`). */
+  extensions?: readonly string[];
   /** Variante légère (cf. `CraftLean`), absente pour un modèle sans texture ou sans gain démontré. */
   lean?: {
     file: string;
@@ -177,6 +185,7 @@ export function buildCraftModels(
       url: heavyAssetUrl(
         `${CRAFT_MODEL_DIR}/${file.standalone?.file ?? model.id}.glb`
       ),
+      webp: (file.extensions ?? []).includes('EXT_texture_webp'),
       // La variante n'existe pour le navigateur que SCELLÉE `published` : tant que le Worker ne la sert pas, le registre la
       // déclare (fichier, empreinte) sans que le chargeur la demande (un 404 par chargement). `craft-lean.mjs --publish` la lève.
       ...(file.lean?.published

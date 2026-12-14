@@ -31,6 +31,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { craftModelByUrl, DRACO_DECODER_DIR } from '@/config/craftModels';
 import { webpSupport } from '@/core/webpSupport';
 import { webpTexturePlugin } from './webpTexturePlugin';
+import { createTextureGuard, MissingTexturesError } from './textureGuard';
 import Logger from '@/utils/Logger';
 import { sunOnlyMetalness } from '@/core/craftPresentation';
 import {
@@ -428,6 +429,9 @@ export function loadCraftModel(url: string): CraftLoad {
       });
       // Remplace l'extension WebP de three, qui ignore le repli PNG (voir `webpTexturePlugin`).
       loader.register(webpTexturePlugin(webpDecodes));
+      // three AVALE les erreurs de texture (`loadTextureImage` rend `null`) : sans ce garde, un modèle sans sa texture serait accepté.
+      const guard = createTextureGuard();
+      loader.register(guard.plugin);
       const gltf = await loader.parseAsync(
         data,
         THREE.LoaderUtils.extractUrlBase(sourceUrl)
@@ -435,6 +439,13 @@ export function loadCraftModel(url: string): CraftLoad {
       if (aborted) {
         disposeCraftObject(gltf.scene);
         throw new AbortedCraftLoad();
+      }
+      const missing = guard.missing();
+      if (missing.length > 0) {
+        // Rien n'est posé : ce que cette lecture a créé (géométries, matériaux, textures déjà décodées) est libéré, et seulement
+        // cela, car chaque lecture a son parseur, sa scène et ses ressources ; l'erreur déclenche le repli, ou devient l'erreur finale.
+        disposeCraftObject(gltf.scene);
+        throw new MissingTexturesError(missing);
       }
       const { meshes } = countCraftGeometry(gltf.scene);
       if (meshes === 0) {
@@ -462,8 +473,12 @@ export function loadCraftModel(url: string): CraftLoad {
       // WebP et qu'elle n'a pas déjà échoué dans cette session, sinon le fichier de référence. Le sondage n'a lieu qu'ici,
       // au premier chargement d'un modèle (jamais au démarrage).
       const model = craftModelByUrl(url);
-      // Seuls les modèles à variante portent des textures WebP : le sondage (mémorisé) ne se fait que pour eux.
-      const webpDecodes = model?.lean ? (await webpSupport()).supported : true;
+      // Deux questions SÉPARÉES. (1) Ce navigateur décode-t-il le WebP ? Elle se pose pour tout modèle dont l'original porte des
+      // textures WebP (`model.webp`), que la variante légère soit publiée ou non : c'est elle qui choisit entre l'image WebP et
+      // le repli PNG de l'original. Sondage paresseux et mémorisé, jamais pour un modèle sans texture WebP. (2) La variante
+      // légère est-elle disponible (`model.lean`, scellée publiée) et permise (WebP décodé, pas déjà échouée) ?
+      const webpDecodes =
+        model?.webp || model?.lean ? (await webpSupport()).supported : true;
       const lean =
         model?.lean && webpDecodes && !leanBroken.has(model.id)
           ? model.lean

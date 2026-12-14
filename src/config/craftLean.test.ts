@@ -88,13 +88,28 @@ describe('variantes légères des modèles d’engins', () => {
     }
   });
 
-  it('un modèle sans variante ne porte aucune texture WebP : le chargeur ne le sonde pas, et ne le pourrait pas', () => {
-    for (const [id, entry] of entries)
-      if (!entry.lean)
-        expect(
-          (entry as { extensions?: string[] }).extensions ?? [],
-          id
-        ).not.toContain('EXT_texture_webp');
+  it('le chargeur sonde le WebP selon l’ORIGINAL (`webp`), pas selon la variante : cinq modèles, quelle que soit la publication', () => {
+    for (const model of CRAFT_MODELS) {
+      const entry = (craftFiles.files as Record<string, Entry>)[model.id]!;
+      const declares = (
+        (entry as { extensions?: string[] }).extensions ?? []
+      ).includes('EXT_texture_webp');
+      expect(model.webp, model.id).toBe(declares);
+    }
+    expect(
+      CRAFT_MODELS.filter((m) => m.webp)
+        .map((m) => m.id)
+        .sort()
+    ).toEqual([
+      'aqua-b',
+      'cassini-huygens-a',
+      'hubble-a',
+      'parker-solar-probe',
+      'rosetta',
+    ]);
+    // Un modèle à variante sans WebP d'origine (ExoMars, New Horizons : PNG seuls) ne se sonde que s'il a une variante PUBLIÉE.
+    for (const id of ['exomars-tgo', 'new-horizons'])
+      expect(CRAFT_MODELS.find((m) => m.id === id)!.webp, id).toBe(false);
   });
 
   it('un modèle sans texture n’a pas de variante, et le registre des engins la porte jusqu’au modèle servi', () => {
