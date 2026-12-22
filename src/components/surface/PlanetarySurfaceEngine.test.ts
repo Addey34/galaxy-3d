@@ -1194,3 +1194,40 @@ describe('le rideau avant/après', () => {
     engine.dispose();
   });
 });
+
+describe('la révélation groupée se coupe pour une couche sans rien dessous (2026-12-22)', () => {
+  // Une tuile arrive, les autres restent en vol : la situation d'une descente, où le groupe n'est jamais complet.
+  async function firstTileOpacity(groupReveal?: boolean): Promise<number> {
+    let served = 0;
+    const engine = new PlanetarySurfaceEngine({
+      fallbackLevels: 0,
+      budget: { maxTiles: 25, maxConcurrentLoads: 25 },
+      fetchTile: async () => {
+        served += 1;
+        return served === 1 ? bitmap() : new Promise<ImageBitmap>(() => {});
+      },
+      ...(groupReveal === undefined ? {} : { groupReveal }),
+    });
+    const host = makeHost();
+    engine.attach(host, TILESET, RADIUS_KM);
+    const now = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    engine.update(cameraAt(8), 800);
+    await vi.waitFor(() => expect(meshes(host)).toHaveLength(1));
+    // Passé le fondu d'entrée, mais bien avant le plafond de rétention (8 s).
+    now.mockReturnValue(3000);
+    engine.update(cameraAt(8), 800);
+    const material = meshes(host)[0].material as THREE.MeshBasicMaterial;
+    const opacity = material.opacity;
+    now.mockRestore();
+    engine.dispose();
+    return opacity;
+  }
+
+  it('le sol attend son groupe : la première tuile reste invisible', async () => {
+    expect(await firstTileOpacity()).toBe(0);
+  });
+
+  it('sans rétention, la première tuile se montre dès son arrivée', async () => {
+    expect(await firstTileOpacity(false)).toBe(1);
+  });
+});

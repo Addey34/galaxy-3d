@@ -116,6 +116,10 @@ export function createCloudShell(options: {
     options.engine ??
     new PlanetarySurfaceEngine({
       budget: options.budget,
+      // Chaque tuile de nuages se montre dès son arrivée : sous ~2 500 km la couche mondiale s'efface, et un
+      // groupe retenu n'est jamais complet pendant une descente (mesuré le 2026-12-22 sur Rome : 56 tuiles
+      // chargées et invisibles, ciel vide jusqu'à l'arrêt).
+      groupReveal: false,
       // Une tuile qui expire est une panne de la source, au même titre qu'un refus.
       onTimeout: () => recordFetch(false),
       fetchTile: async (url, signal, onHeaders) => {
