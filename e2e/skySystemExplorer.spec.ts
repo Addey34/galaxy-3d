@@ -151,12 +151,22 @@ test.describe('desktop', () => {
       'Spectral type (neighbourhood catalogue)'
     );
 
-    // Gliese 48 : dans le ciel, absent de l'instantané détaillé : vue documentaire, et la raison est dite.
-    await load(page, `${SOLAR}&view=system&host=gliese-48`);
+    // Un hôte du ciel absent de l'instantané détaillé : vue documentaire, et la raison est dite. Aucun hôte livré
+    // n'est dans ce cas depuis que l'archive a retiré Gliese 48 (2026-12-22) : TRAPPIST-1 est ôté de son paquet.
+    await page.route(/\/assets\/sky\/systems\/\d\d\.json$/, async (route) => {
+      const response = await route.fetch();
+      const pack = (await response.json()) as { systems: unknown[] };
+      pack.systems = pack.systems.filter(
+        (system) => !JSON.stringify(system).includes('"TRAPPIST-1"')
+      );
+      await route.fulfill({ response, json: pack });
+    });
+    await load(page, `${SOLAR}&view=system&host=trappist-1`);
     await expect(explorer(page)).toBeVisible({ timeout: 60_000 });
     await expect(page.locator('#system-status')).toContainText(
-      'absent from the detailed snapshot: Gliese 48'
+      'absent from the detailed snapshot: TRAPPIST-1'
     );
+    await page.unroute(/\/assets\/sky\/systems\/\d\d\.json$/);
 
     // Un hôte inconnu : rien ne s'ouvre, l'adresse est nettoyée.
     await load(page, `${SOLAR}&view=system&host=no-such-star`);
