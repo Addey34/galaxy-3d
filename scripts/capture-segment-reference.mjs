@@ -68,7 +68,8 @@ async function vectors(start, stop, step) {
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const { result } = await response.json();
-  if (!/Target body name: BepiColombo/.test(result))
+  // Renommée « MPO-BepiColombo » par la révision du 2026-12-15 (Mio séparé le 9).
+  if (!/Target body name: (MPO-)?BepiColombo\b/.test(result))
     throw new Error('Horizons n’a pas résolu BepiColombo');
   if (!/Reference frame : Ecliptic of J2000/.test(result))
     throw new Error('repère inattendu');
