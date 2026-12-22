@@ -230,7 +230,7 @@ jobs:
   # (un echec signale une regression de cablage) mais ne bloque pas le deploiement, car
   # le rendu WebGL en GPU logiciel CI est lent et parfois capricieux sur les scenarios lourds.
   e2e-full:
-    name: Browser tests (e2e ${{ matrix.shard }}/16)
+    name: Browser tests (e2e ${{ matrix.shard }}/17)
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     # SHARDING. La suite entiere ne tenait PAS dans le budget : mesure du 2026-09-08, elle
@@ -330,6 +330,14 @@ jobs:
     # scan = 18, sous la limite de 20 du plan Free ; un second run en parallele (smoke de PR) se met en file, il n'echoue pas.
     # Aucun seuil (24 et 30 min) ni aucune garde de repartition n'est touche.
     #
+    # PASSE DE 16 A 17 le 2026-12-22 (issue #656). Le run `49359815509` de main, tout vert a la
+    # premiere tentative, a donne 25,2 min au shard 15/16 sur un Xeon 8370C (facteur 1,11), les
+    # quinze autres entre 12,9 et 20,5 min ; les durees reelles de ce run, ramenees au 7763, font
+    # 22,0 min par shard a seize, donc 24,4 sur ce processeur, et 20,7 a dix-sept (23,0). Le plan
+    # nominal (`e2e/durations.json`, maxima conserves) passait a 23,9 min pour un seuil de 24.
+    # Jobs simultanes : 17 e2e + verify + secret scan = 19, sous la limite de 20 : un 18e shard
+    # n'aurait plus de place. Seuils et garde-fous inchanges.
+    #
     # Et la lecon de procedure, deja payee au lot 19 : ajouter des tests REDISTRIBUE les shards,
     # ce job ne tourne QUE sur main (`if: push`), et une suite locale ne sharde pas. Aucune CI de
     # branche ne peut donc montrer ce depassement avant la fusion : il se corrige a l'avance, en
@@ -351,7 +359,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     # Garde-fous PAR ETAPE depuis le 2026-10-01 (ligne 44.2). Il n'y en avait qu'un, de 30 min sur
     # le JOB entier, pose contre une install apt bloquee. Il mesurait donc aussi un miroir tiers :
     # ce jour-la, `playwright install --with-deps` a pris 68 s le matin, puis 363 s et 500 s
@@ -399,15 +407,15 @@ jobs:
           # (`scripts/lib/envelope.mjs`) ; le piege la note meme si le shard est rouge.
           start="$(date +%s)"
           trap 'echo $(( $(date +%s) - start )) > shard-step-seconds.txt' EXIT
-          files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 16)"
-          echo "Shard ${{ matrix.shard }}/16 : $files"
+          files="$(node scripts/e2e-shard.mjs ${{ matrix.shard }} 17)"
+          echo "Shard ${{ matrix.shard }}/17 : $files"
           pnpm exec playwright test --reporter=list,json $files
       # Le resume que `release-gate` lit : un fichier par shard, ecrit meme si le shard est rouge (un resume absent
       # ou illisible est lui-meme un motif de refus). La couverture vient du RAPPORT Playwright, pas du plan.
       - name: Summarize the shard for the release gate
         if: always()
         run: |
-          node scripts/summarize-e2e-shard.mjs --report shard-report.json --shard ${{ matrix.shard }} --total 16 --sha "$GITHUB_SHA" --step-seconds "$(cat shard-step-seconds.txt 2>/dev/null)" --cpu "$(lscpu | grep -m1 'Model name' | cut -d: -f2 | xargs)" --out shard-summary.json
+          node scripts/summarize-e2e-shard.mjs --report shard-report.json --shard ${{ matrix.shard }} --total 17 --sha "$GITHUB_SHA" --step-seconds "$(cat shard-step-seconds.txt 2>/dev/null)" --cpu "$(lscpu | grep -m1 'Model name' | cut -d: -f2 | xargs)" --out shard-summary.json
       - name: Upload the shard summary
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, resolved 2026-10-23
@@ -451,7 +459,7 @@ jobs:
           pattern: shard-summary-${{ github.sha }}-*
           path: summaries
       - name: Decide whether this exact commit may be published
-        run: node scripts/check-release-gate.mjs --dir summaries --total 16 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --secrets "${{ needs.secret-scan.result }}" --e2e "${{ needs.e2e-full.result }}"
+        run: node scripts/check-release-gate.mjs --dir summaries --total 17 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --secrets "${{ needs.secret-scan.result }}" --e2e "${{ needs.e2e-full.result }}"
 
   # LA PUBLICATION : le dossier EXACT qualifie par `verify`, apres `release-gate`, et rien d'autre. Permissions
   # minimales (lecture du contenu) ; le secret Cloudflare n'existe que dans l'etape de deploiement, et seulement
