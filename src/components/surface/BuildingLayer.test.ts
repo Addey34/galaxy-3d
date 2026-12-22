@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { LOAD_HEADERS_MS } from '@/core/loadDeadline';
 
 import {
   HEIGHT_ORIGIN,
@@ -219,6 +220,64 @@ describe('BuildingLayer', () => {
     (status: number, retryAfterMs: number | null = null) =>
     () =>
       Promise.reject(new HttpStatusError(status, retryAfterMs));
+
+  it('un service muet : la requête est abandonnée à l’échéance, puis redemandée', async () => {
+    vi.useFakeTimers();
+    try {
+      const s = scripted([
+        () => new Promise<ArrayBuffer>(() => undefined),
+        async () => tileBytes(),
+      ]);
+      const pass = async (): Promise<void> => {
+        s.l.update({ latitudeDeg: LAT, longitudeDeg: LON });
+        await vi.advanceTimersByTimeAsync(0);
+      };
+      await pass();
+      await vi.advanceTimersByTimeAsync(LOAD_HEADERS_MS - 1);
+      expect(s.l.state.pending).toBe(1);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(s.l.state.pending).toBe(0);
+      expect(s.l.state.retrying).toBe(1);
+      expect(s.l.state.failed).toBe(0);
+      expect(s.signals[0]!.aborted).toBe(true);
+      s.clock.t = 2000;
+      await pass();
+      expect(s.calls()).toBe(2);
+      expect(s.l.state.loaded).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('une réponse commencée garde un délai neuf pour son corps', async () => {
+    vi.useFakeTimers();
+    try {
+      let finish: (bytes: ArrayBuffer) => void = () => undefined;
+      const l = new BuildingLayer({
+        host: makeHost(),
+        radiusKm: RADIUS_KM,
+        set: SET,
+        origin: 'https://exemple.test',
+        budget: { maxTiles: 9, rings: 0 },
+        fetchTile: (_url, _signal, onHeaders) => {
+          onHeaders?.();
+          return new Promise<ArrayBuffer>((resolve) => {
+            finish = resolve;
+          });
+        },
+        now: () => 0,
+      });
+      l.update({ latitudeDeg: LAT, longitudeDeg: LON });
+      await vi.advanceTimersByTimeAsync(LOAD_HEADERS_MS * 2);
+      expect(l.state.pending).toBe(1);
+      finish(tileBytes());
+      await vi.advanceTimersByTimeAsync(0);
+      expect(l.state.loaded).toBe(1);
+      expect(l.state.retrying).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it('un 404 est définitif : une seule requête', async () => {
     const s = scripted([http(404)]);

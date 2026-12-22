@@ -324,6 +324,8 @@ const MAX_TILE_SEGMENTS = 32;
  * environ 4 Mo tout en couvrant largement les allers-retours d'une descente.
  */
 const MAX_CACHED_HEIGHT_TILES = 32;
+/** Cadence à laquelle les carreaux posés plats redemandent leurs hauteurs (le retard par tuile reste le sien). */
+const FLAT_RETRY_CHECK_MS = 1000;
 
 /** Récupération d'une tuile : isolée pour que les tests puissent la remplacer. */
 /** Une imagerie régionale branchée sur le corps : sa fiche et sa couverture. */
@@ -595,6 +597,10 @@ export class PlanetarySurfaceEngine {
    */
   private _heightAbort: AbortController | null = null;
   private _shellScaled = false;
+  /** Carreaux posés PLATS alors que le relief les couvre : leurs hauteurs sont encore dues. */
+  private readonly _flat = new Map<string, TileIndex>();
+  private readonly _upgrading = new Set<string>();
+  private _flatCheckedAt = -Infinity;
   /** Relief effectivement posé, par carreau peint : ce que le bandeau publie. */
   private readonly _relief = new Map<
     string,
@@ -780,6 +786,7 @@ export class PlanetarySurfaceEngine {
         this._heightTiles.clear();
         this._heightPending.clear();
         this._heightFailed.clear();
+        this._flat.clear();
         this._measuredGroundKm = null;
       }
       this._swapTileset(tileset, compare);
@@ -1009,6 +1016,7 @@ export class PlanetarySurfaceEngine {
   update(camera: THREE.PerspectiveCamera, viewportHeightPx: number): void {
     this._advanceFades();
     this._advanceFeather();
+    this._upgradeFlatTiles();
     const host = this._host;
     const tileset = this._tileset;
     if (!host || !tileset || this._radiusKm <= 0) return;
@@ -2027,7 +2035,51 @@ export class PlanetarySurfaceEngine {
     }
   }
 
+  /**
+   * UN CARREAU PLAT REPREND SON RELIEF quand le fournisseur de hauteurs répond de nouveau : sans
+   * cela il restait à l'altitude de référence tant qu'il n'était pas détruit puis redemandé, c'est-à-dire
+   * aussi longtemps que la vue ne le quittait pas.
+   */
+  private _upgradeFlatTiles(): void {
+    if (!this._heights || this._flat.size === 0) return;
+    const now = performance.now();
+    if (now - this._flatCheckedAt < FLAT_RETRY_CHECK_MS) return;
+    this._flatCheckedAt = now;
+    for (const [key, index] of this._flat) {
+      const tile = this._tiles.get(key);
+      if (!tile) {
+        // Gardé pour le retour de la vue : repris à ce moment-là. Parti pour de bon : oublié.
+        if (!this._retained.has(key) && !this._pending.has(key))
+          this._flat.delete(key);
+        continue;
+      }
+      if (!this._upgrading.has(key)) void this._upgradeTile(key, index, tile);
+    }
+  }
+
+  private async _upgradeTile(
+    key: string,
+    index: TileIndex,
+    tile: SurfaceTile
+  ): Promise<void> {
+    this._upgrading.add(key);
+    const token = this._heightAbort;
+    const relief = await this._reliefFor(index);
+    this._upgrading.delete(key);
+    // Le relief a changé, ou le carreau n'est plus celui-là : la réponse ne le concerne plus.
+    if (!relief || this._heightAbort !== token || this._tiles.get(key) !== tile)
+      return;
+    tile.applyHeights(relief.heights, relief.skirtDepth);
+    this._flat.delete(key);
+    this._relief.set(key, { level: relief.level, entry: relief.entry });
+    // Un carreau qui porte le relief n'est plus découpé par un plat : la découpe est à refaire.
+    this._coverSignature = '';
+    this._applyShellScale();
+  }
+
   private _dropEverything(): void {
+    this._flat.clear();
+    this._upgrading.clear();
     for (const controller of this._pending.values()) controller.abort();
     this._pending.clear();
     this._queue.length = 0;
@@ -2699,6 +2751,17 @@ export class PlanetarySurfaceEngine {
         tileset: primary,
       });
       host.attachSpinningChild(tile.mesh);
+      // Plat faute de réponse, et non faute de couverture : les hauteurs seront redemandées.
+      const heightsDue =
+        !relief &&
+        this._heights !== null &&
+        heightTileFor(
+          index,
+          this._heights.manifest.coverage,
+          this._heights.manifest.matrix
+        ) !== null;
+      if (heightsDue) this._flat.set(key, index);
+      else this._flat.delete(key);
       if (!stillWanted) {
         this._retain(
           key,

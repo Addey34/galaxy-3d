@@ -145,6 +145,63 @@ const make = (fetchTile: TileFetcher, fetchHeights?: HeightFetcher) =>
     ...(fetchHeights ? { fetchHeights } : {}),
   });
 
+/** Une tuile de hauteurs au format du cuiseur, à l'altitude donnée. */
+function heightTileBytes(url: string): ArrayBuffer {
+  const [level, row, column] = /(\d+)\/(\d+)\/(\d+)\.hgt$/
+    .exec(url)!
+    .slice(1)
+    .map(Number) as [number, number, number];
+  const buffer = new ArrayBuffer(32 + 257 * 257 * 2);
+  const view = new DataView(buffer);
+  for (let i = 0; i < 4; i += 1) view.setUint8(i, 'GXHT'.charCodeAt(i));
+  for (const [at, value] of [
+    [4, 1],
+    [6, 32],
+    [8, level],
+    [10, row],
+    [12, column],
+    [14, 257],
+  ] as const)
+    view.setUint16(at, value, true);
+  view.setFloat64(16, 0.5, true);
+  view.setFloat64(24, 0, true);
+  new Int16Array(buffer, 32).fill(-4000);
+  return buffer;
+}
+
+const flatThenReliefHeights: AttachedHeights = {
+  set: {
+    id: 'relief',
+    body: 'essai',
+    title: 'Relief',
+    mission: 'Essai',
+    instrument: 'Essai',
+    manifestPath: 'assets/height-tiles/essai/manifest.json',
+    acquired: { from: 0, to: 1 },
+    credit: 'Essai',
+  },
+  manifest: {
+    directory: 'assets/height-tiles/essai',
+    tileOrigin: '',
+    matrix: {
+      columnsAtLevelZero: 2,
+      rowsAtLevelZero: 1,
+      tileSizePx: 256,
+      referenceLevel: 0,
+    },
+    samples: 257,
+    quantumMetres: 0.5,
+    offsetMetres: 0,
+    datumRadiusKm: RADIUS_KM,
+    coverage: [{ levels: [4] }],
+    minElevationMetres: -9000,
+    maxElevationMetres: 9000,
+    baseLevel: 4,
+    figureFloorRatio: 0.99,
+    figure: { source: 'sphere', renderRadiusKm: RADIUS_KM, radiusKm: null },
+  } as unknown as AttachedHeights['manifest'],
+};
+
 describe('toutes les places tenues par des requêtes muettes', () => {
   it('expirent, libèrent les places, et la reprise réussit à caméra immobile', async () => {
     let speaking = false;
@@ -300,6 +357,45 @@ describe('un relief muet', () => {
   });
 });
 
+describe('un carreau posé plat reprend son relief', () => {
+  it('au retour du fournisseur de hauteurs, sans redemander son image', async () => {
+    let speaking = false;
+    const net = network(() => 'answer');
+    const fetchHeights = vi.fn<HeightFetcher>((url) =>
+      speaking
+        ? Promise.resolve(heightTileBytes(url))
+        : Promise.reject(new TileHttpError(503, url))
+    );
+    const engine = make(net.fetchTile, fetchHeights);
+    const host = makeHost();
+    const camera = cameraAt(8);
+    engine.attach(host, tileset('reprise'), RADIUS_KM, flatThenReliefHeights);
+    await run(engine, camera, 3000);
+    const before = meshes(host);
+    expect(before.length).toBeGreaterThan(0);
+    expect(engine.state?.relief).toBeNull();
+    const geometries = before.map((m) => m.geometry);
+    const disposed = geometries.map((g) => vi.spyOn(g, 'dispose'));
+    const asked = net.calls.length;
+
+    speaking = true;
+    await run(engine, camera, 60_000, 500);
+    expect(engine.state?.relief?.level).toBe(4);
+    expect(net.calls, 'aucune image redemandée').toHaveLength(asked);
+    expect(meshes(host), 'les mêmes carreaux').toEqual(before);
+    for (const [i, mesh] of before.entries()) {
+      expect(mesh.geometry).not.toBe(geometries[i]);
+      expect(disposed[i]).toHaveBeenCalled();
+      // -4000 × 0,5 m = -2 km : le sol est passé SOUS la sphère de référence.
+      const p = mesh.geometry.getAttribute('position');
+      expect(Math.hypot(p.getX(0), p.getY(0), p.getZ(0))).toBeLessThan(
+        1 - 1 / RADIUS_KM
+      );
+    }
+    engine.dispose();
+  });
+});
+
 describe('une imagerie régionale muette ou absente', () => {
   const region: RegionalBinding = {
     tileset: { ...tileset('region', 13), minLevel: 9 },
@@ -437,63 +533,6 @@ describe('l’ancienne image sous la nouvelle', () => {
 });
 
 describe('un carreau plat ne découpe pas le relief', () => {
-  /** Une tuile de hauteurs au format du cuiseur, à l'altitude donnée. */
-  const heightBytes = (url: string): ArrayBuffer => {
-    const [level, row, column] = /(\d+)\/(\d+)\/(\d+)\.hgt$/
-      .exec(url)!
-      .slice(1)
-      .map(Number) as [number, number, number];
-    const buffer = new ArrayBuffer(32 + 257 * 257 * 2);
-    const view = new DataView(buffer);
-    for (let i = 0; i < 4; i += 1) view.setUint8(i, 'GXHT'.charCodeAt(i));
-    for (const [at, value] of [
-      [4, 1],
-      [6, 32],
-      [8, level],
-      [10, row],
-      [12, column],
-      [14, 257],
-    ] as const)
-      view.setUint16(at, value, true);
-    view.setFloat64(16, 0.5, true);
-    view.setFloat64(24, 0, true);
-    new Int16Array(buffer, 32).fill(-4000);
-    return buffer;
-  };
-
-  const heights: AttachedHeights = {
-    set: {
-      id: 'relief',
-      body: 'essai',
-      title: 'Relief',
-      mission: 'Essai',
-      instrument: 'Essai',
-      manifestPath: 'assets/height-tiles/essai/manifest.json',
-      acquired: { from: 0, to: 1 },
-      credit: 'Essai',
-    },
-    manifest: {
-      directory: 'assets/height-tiles/essai',
-      tileOrigin: '',
-      matrix: {
-        columnsAtLevelZero: 2,
-        rowsAtLevelZero: 1,
-        tileSizePx: 256,
-        referenceLevel: 0,
-      },
-      samples: 257,
-      quantumMetres: 0.5,
-      offsetMetres: 0,
-      datumRadiusKm: RADIUS_KM,
-      coverage: [{ levels: [4] }],
-      minElevationMetres: -9000,
-      maxElevationMetres: 9000,
-      baseLevel: 4,
-      figureFloorRatio: 0.99,
-      figure: { source: 'sphere', renderRadiusKm: RADIUS_KM, radiusKm: null },
-    } as unknown as AttachedHeights['manifest'],
-  };
-
   it('l’ancien sol en relief reste entier sous des carreaux plats plus fins', async () => {
     let relief = true;
     // Le nouveau jeu n'arrive qu'en partie : l'ancien reste dessous.
@@ -503,13 +542,13 @@ describe('un carreau plat ne découpe pas le relief', () => {
     );
     const fetchHeights = vi.fn<HeightFetcher>((url) =>
       relief
-        ? Promise.resolve(heightBytes(url))
+        ? Promise.resolve(heightTileBytes(url))
         : Promise.reject(new TileHttpError(503, url))
     );
     const engine = make(net.fetchTile, fetchHeights);
     const host = makeHost();
     const camera = cameraAt(40);
-    engine.attach(host, tileset('ancien', 5), RADIUS_KM, heights);
+    engine.attach(host, tileset('ancien', 5), RADIUS_KM, flatThenReliefHeights);
     await run(engine, camera, 3000);
     const old = meshes(host);
     expect(old.length).toBeGreaterThan(0);
@@ -518,8 +557,8 @@ describe('un carreau plat ne découpe pas le relief', () => {
     // Le même sol, plus fin, mais sans hauteurs : un autre relief vide le cache et ne répond plus.
     relief = false;
     engine.attach(host, tileset('neuf', 8), RADIUS_KM, {
-      ...heights,
-      set: { ...heights.set, id: 'relief-muet' },
+      ...flatThenReliefHeights,
+      set: { ...flatThenReliefHeights.set, id: 'relief-muet' },
     });
     await run(engine, camera, 10_000);
     const flat = meshes(host).filter((m) => !old.includes(m));
@@ -539,14 +578,14 @@ describe('un carreau plat ne découpe pas le relief', () => {
 
   it('un carreau bien plus fin que les hauteurs suit leur sol au lieu de sauter à l’altitude de référence', async () => {
     const net = network(() => 'answer');
-    const engine = make(net.fetchTile, async (url) => heightBytes(url));
+    const engine = make(net.fetchTile, async (url) => heightTileBytes(url));
     const host = makeHost();
     // Des hauteurs au seul niveau 0 : tout carreau de niveau 9 ou plus en est à neuf niveaux, comme l'IGN
     // au niveau 18 sur des hauteurs de niveau 9.
     engine.attach(host, tileset('fin', 14), RADIUS_KM, {
-      ...heights,
+      ...flatThenReliefHeights,
       manifest: {
-        ...heights.manifest,
+        ...flatThenReliefHeights.manifest,
         coverage: [{ levels: [0] }],
         baseLevel: 0,
       },
