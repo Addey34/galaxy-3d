@@ -69,10 +69,10 @@ function coverage() {
 }
 
 describe('couverture réelle des éphémérides de transit', () => {
-  it('compte ce que buildEphemeris fait de chaque planète livrée (instantané du 2026-12-06)', () => {
+  it('compte ce que buildEphemeris fait de chaque planète livrée (instantané du 2026-12-22)', () => {
     const c = coverage();
-    expect(c.planets).toBe(6476);
-    expect(c.withT0).toBe(5169);
+    expect(c.planets).toBe(6488);
+    expect(c.withT0).toBe(5172);
     // Chaque planète à T0 est dans UN état : propagable, nominal ou refusée.
     expect(
       c.propagable +
@@ -82,7 +82,7 @@ describe('couverture réelle des éphémérides de transit', () => {
         c.refused.mixedReferences +
         c.refused.noT0
     ).toBe(c.withT0);
-    expect(c.propagable).toBe(4270);
+    expect(c.propagable).toBe(4273);
     expect(c.nominal).toBe(71);
     expect(c.refused).toEqual({
       noPeriod: 0,
@@ -90,8 +90,8 @@ describe('couverture réelle des éphémérides de transit', () => {
       mixedReferences: 779,
       noT0: 0,
     });
-    expect(c.conjunction).toBe(176);
-    expect(c.transiting).toBe(4831);
-    expect(c.model).toBe(4723);
+    expect(c.conjunction).toBe(177);
+    expect(c.transiting).toBe(4833);
+    expect(c.model).toBe(4725);
   });
 });

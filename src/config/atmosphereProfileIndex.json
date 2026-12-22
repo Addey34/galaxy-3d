@@ -14,7 +14,7 @@
       "doi": "10.17189/23e7-zw13"
     }
   },
-  "retrieved": "2026-11-03",
+  "retrieved": "2026-12-22",
   "profiles": {
     "jupiter": {
       "samples": 686
@@ -24,26 +24,26 @@
     }
   },
   "titanRegistry": {
-    "collections": 176,
-    "retrieved": "2026-11-03"
+    "collections": 192,
+    "retrieved": "2026-12-22"
   },
   "witness": {
     "jupiter": "urn:nasa:pds:gp:data_asi",
-    "collections": 505,
-    "retrieved": "2026-11-03"
+    "collections": 522,
+    "retrieved": "2026-12-22"
   },
   "absent": {
     "neptune": {
-      "collections": 79,
-      "retrieved": "2026-11-03"
+      "collections": 81,
+      "retrieved": "2026-12-22"
     },
     "saturn": {
-      "collections": 293,
-      "retrieved": "2026-11-03"
+      "collections": 295,
+      "retrieved": "2026-12-22"
     },
     "uranus": {
-      "collections": 110,
-      "retrieved": "2026-11-03"
+      "collections": 112,
+      "retrieved": "2026-12-22"
     }
   }
 }

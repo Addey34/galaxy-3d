@@ -1,6 +1,6 @@
 {
- "retrieved": "2026-11-03",
- "descriptionsRetrieved": "2026-11-03",
+ "retrieved": "2026-12-22",
+ "descriptionsRetrieved": "2026-12-22",
  "missions": [
   {
    "slug": "bc",
@@ -8,7 +8,7 @@
    "lid": "urn:esa:psa:context:investigation:mission.bc",
    "start": "2018-10-20",
    "end": null,
-   "description": "BEPICOLOMBO Mission Overview ============================ BepiColombo is Europe's first mission to Mercury. It has been defined as a collaboration between ESA and the Japan Aerospace Exploration Agency (JAXA), executed under ESA leadership. The mission comprises two spacecraft: the Mercury Planetary Orbiter (MPO), built by ESA, and the Mercury Magnetospheric Orbiter (MMO), built by JAXA, which are dedicated to the detailed study of the planet and its magnetosphere respectively. Their orbits have therefore been optimised accordingly. The ESA-built Mercury Transfer Module (MTM) is carrying both MMO and MPO. The MPO is a three-axis-stabilized and nadir-pointing spacecraft designed for an operational lifetime of one Earth year (with a possible extension of one year). The MPO will be placed in an inertially fixed polar orbit; the spacecraft has one axis aligned with the nadir direction to allow continuous nadir observation of the planet. The MPO’s 2.3-hour low-eccentricity orbit will provide excellent spatial resolution over the entire planet’s surface. The MPO science payload will investigate Mercury’s interior, surface composition and morphology, intrinsic magnetic field, the composition of the exosphere and the coupling between all of these aspects. The MMO is a spin-stabilized spacecraft after it is separated from the MPO following the Mercury orbit insertion. The MMO is optimized for in-situ plasma and electromagnetic fields and waves measurements in Mercury orbit. The MTM provides the acceleration and braking required during Cruise to reach the eventual capture by Mercury and the large amount of power required by the solar electric propulsion system. BepiColombo was launched on 20 October 2018 on an Ariane 5 from Kourou, with arrival to Mercury in November 2026 after several Venus and Mercury flybys. The nominal mission is 1 year with a possible 1-year extension. See instrument context products for more information on the instruments in the PSA bundle, and the BepiColombo bundle for information on the mission phases",
+   "description": "BepiColombo Mission Overview ============================ BepiColombo is Europe's first mission to Mercury. It has been defined as a collaboration between ESA and the Japan Aerospace Exploration Agency (JAXA), executed under ESA leadership. The mission comprises two spacecrafts: the Mercury Planetary Orbiter (MPO), built by ESA, and the Mercury Magnetospheric Orbiter (MMO), built by JAXA, which are dedicated to the detailed study of the planet and its magnetosphere respectively. Their orbits have therefore been optimised accordingly. The ESA-built Mercury Transfer Module (MTM) is the carrier for both MMO and MPO. The MPO is a three-axis-stabilized and nadir-pointing spacecraft designed for an operational lifetime of one Earth year (with a possible extension of one year). The MPO, placed in an inertially fixed polar orbit, has one axis aligned with the nadir direction to allow continuous nadir observation of the planet. The MPO’s 2.3-hour low-eccentricity orbit provides excellent spatial resolution over the entire planet’s surface. The MPO science payload investigates Mercury’s interior, surface composition and morphology, intrinsic magnetic field, the composition of the exosphere and the coupling between all of these aspects. The MMO is a spin-stabilized spacecraft separated from the MPO following the Mercury orbit insertion. The MMO is optimized for in-situ plasma and electromagnetic fields and waves measurements in Mercury orbit. The MTM provides the acceleration and braking required during Cruise to reach the eventual capture by Mercury and the large amount of power required by the solar electric propulsion system. BepiColombo was launched on 20 October 2018 on an Ariane 5 from Kourou, with arrival to Mercury in March 2027 after several Venus and Mercury flybys. See instrument context products for more information on the instruments in the PSA bundle, and the BepiColombo bundle for information on the mission phases",
    "targets": [
     {
      "lid": "urn:nasa:pds:context:target:planet.earth",
@@ -27,6 +27,22 @@
      "name": "Venus",
      "type": "Planet",
      "body": "venus"
+    }
+   ]
+  },
+  {
+   "slug": "ce6",
+   "name": "Chang'E-6",
+   "lid": "urn:esa:psa:context:investigation:mission.ce6",
+   "start": "2024-05-02",
+   "end": "2024-06-03",
+   "description": "Chang'E-6 Mission Overview ============================ Chang'E-6 is CNSA's 6th mission to the Moon. Chang'E-6 was a sample return mission targeting the Apollo Basin on the lunar farside. It landed at 153.978°W, 41.638°S based on Chang'E-2 derived coordinates or 153.986°W, 41,638°S based on Lunar Reconnaissance Orbiter derived coordinates. The lander carried the Negative Ions at the Lunar Surface (NILS) instrument built to investigate the presence of negative ions in the plasma on the lunar surface.",
+   "targets": [
+    {
+     "lid": "urn:nasa:pds:context:target:satellite.earth.moon",
+     "name": "Moon",
+     "type": "Satellite",
+     "body": "moon"
     }
    ]
   },

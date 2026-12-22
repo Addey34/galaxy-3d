@@ -356,12 +356,13 @@ describe('un système choisi dans le CIEL (GAL-UNIVERSE-007)', () => {
     return found;
   };
 
-  it('les deux instantanés partagent leurs identifiants : un seul hôte du ciel manque au détaillé, et il est nommé', () => {
+  it('les deux instantanés partagent leurs identifiants : aucun hôte du ciel ne manque au détaillé', () => {
     const missing = archive.systems
       .map((s) => s[0])
       .filter((name) => !details.has(name));
-    // Lus à des dates différentes (couche du ciel, puis instantané détaillé) : l'écart est CONNU et borné.
-    expect(missing).toEqual(['Gliese 48']);
+    // Lus à des dates différentes (couche du ciel, puis instantané détaillé), un écart reste possible :
+    // il a valu un hôte (Gliese 48, retiré de l'archive au relevé du 2026-12-22).
+    expect(missing).toEqual([]);
     let same = 0;
     for (const s of archive.systems) {
       const d = details.get(s[0]);
@@ -400,10 +401,10 @@ describe('un système choisi dans le CIEL (GAL-UNIVERSE-007)', () => {
   });
 
   it('absent de l’instantané détaillé : vue documentaire, la raison est portée par le modèle', () => {
-    const m = buildHostModel(skyOf('Gliese 48'), null);
+    const m = buildHostModel(skyOf('TRAPPIST-1'), null);
     expect(m.planets).toEqual([]);
     expect(m.spatial).toBe(false);
-    expect(m.missingHosts).toEqual(['Gliese 48']);
+    expect(m.missingHosts).toEqual(['TRAPPIST-1']);
   });
 
   it('une microlentille sans demi-grand axe ni masse d’étoile : la planète reste, sans orbite', () => {
