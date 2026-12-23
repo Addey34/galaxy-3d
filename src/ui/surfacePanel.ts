@@ -765,7 +765,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       return;
     }
 
-    // De loin, l'image du jour plutôt que l'édition annuelle (`core/farBase.ts`) ; le choix
+    // De loin, la dernière journée finie plutôt que l'édition annuelle (`core/farBase.ts`) ; le choix
     // du visiteur reste celui qu'affiche le réglage.
     // Quand les nuages régionaux servent, le sol reste la mosaïque fine à toute distance : le fond du jour porte
     // ses nuages CUITS, qui doublaient ceux de la coque (mesuré : 49 % puis 31 % de pixels nuageux au passage de
@@ -776,7 +776,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       choice === 'sentinel-2' &&
       !regionalClouds &&
       showsFarBase(distance / renderedRadius, farBase, cloudsOnScreen.value);
-    const effective: SurfaceChoiceId = farBase ? 'daily' : choice;
+    const effective = farBase ? 'latest' : choice;
     const tileset = chooseTileset?.(name, effective);
     if (!tileset) {
       if (engine.attachedBody) disable();

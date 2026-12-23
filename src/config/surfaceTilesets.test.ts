@@ -20,6 +20,7 @@ import {
   type SurfaceTileset,
 } from './surfaceTilesets';
 import { CELESTIAL_CONFIG } from './bodies';
+import { REALTIME_CLOUDS_SETTINGS } from './engine';
 import {
   coversBounds,
   REGIONAL_SHORTFALL_TOLERANCE,
@@ -41,6 +42,7 @@ import {
   tileIndexAt,
 } from '@/core/tilePyramid';
 import { classifyTemporal } from '@/core/temporal';
+import { resolveCloudSources } from '@/core/layerSource';
 import { approachFloorRadiusFactor } from '@/core/surfaceApproach';
 import { TEXTURE_QUALITY_PIXELS } from '@/components/systems/TextureSystem';
 
@@ -785,6 +787,57 @@ describe('la chaîne VIIRS du jour de la Terre', () => {
         )![0]
       );
     }
+  });
+});
+
+describe('le fond de loin : la dernière journée finie', () => {
+  const NOW = new Date('2026-12-23T10:15:00Z');
+
+  /** Chaque couche publie le jour en cours, comme GIBS le fait dès la première orbite. */
+  async function chooserAt(scene: Date) {
+    let t = 0;
+    const choose = createDatedChooser({
+      date: () => scene,
+      today: () => NOW,
+      now: () => t,
+      fetchText: async () => '<Domain>2023-02-10/2026-12-23/P1D</Domain>',
+    });
+    choose('earth', 'latest');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    t += DATED_RECHECK_MS + 1;
+    return choose;
+  }
+
+  it('ne peint pas le jour en cours, que la couche publie pourtant ; le choix du visiteur, lui, le garde', async () => {
+    const choose = await chooserAt(NOW);
+    expect(choose('earth', 'latest')?.day).toBe('2026-12-21');
+    // Sans attendre la prochaine relecture : les deux choix ne partagent pas leur réponse.
+    expect(choose('earth', 'daily')?.day).toBe('2026-12-23');
+    expect(choose('earth', 'latest')?.day).toBe('2026-12-21');
+  });
+
+  it('montre la journée ET le satellite des nuages à l’écran', async () => {
+    const clouds = resolveCloudSources(NOW, NOW, {
+      latencyDays: REALTIME_CLOUDS_SETTINGS.latencyDays,
+    })[0]!;
+    const ground = (await chooserAt(NOW))('earth', 'latest')!;
+    expect(ground.id).toBe(cloudTilesetForSource('earth', clouds.id)!.id);
+  });
+
+  it('une journée finie est la même pour les deux choix, et le MÊME objet', async () => {
+    const choose = await chooserAt(new Date('2026-11-20T12:00:00Z'));
+    const far = choose('earth', 'latest')!;
+    expect(far.day).toBe('2026-11-20');
+    // Le moteur compare par identité : passer de l'un à l'autre ne recharge rien.
+    expect(choose('earth', 'daily')).toBe(far);
+  });
+
+  it('n’a pas de rideau, et retombe sur la mosaïque d’un corps sans couche datée', async () => {
+    const choose = await chooserAt(NOW);
+    expect(choose('moon', 'latest')).toBe(SURFACE_TILESETS.get('moon'));
+    expect(
+      compareEdition('earth', 'latest', 2022, choose('earth', 'latest'))
+    ).toBeNull();
   });
 });
 
