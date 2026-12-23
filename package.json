@@ -23,6 +23,7 @@
     "ephemeris:reflex": "node scripts/compute-reflex-factor.mjs",
     "ephemeris:propagation": "node scripts/measure-propagation-error.mjs",
     "ephemeris:step": "node scripts/measure-ephemeris-step.mjs",
+    "ephemeris:coverage": "node scripts/check-trajectory-coverage.mjs",
     "ephemeris:interstellar": "node scripts/derive-interstellar-elements.mjs",
     "ephemeris:small-body": "node scripts/derive-small-body-elements.mjs",
     "ephemeris:validate": "node scripts/validate-against-horizons.mjs",

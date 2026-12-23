@@ -56,6 +56,11 @@ export const DRIFT_GENERATORS = [
     script: 'discovery:generate',
     about: 'découvertes (JPL, SBDB, NSSDCA)',
   },
+  {
+    id: 'trajectories',
+    script: 'ephemeris:coverage',
+    about: 'trajectoires des sondes : fin et révisions (Horizons)',
+  },
   { id: 'flybys', script: 'flybys:generate', about: 'survols (Horizons)' },
   {
     id: 'orbits',
