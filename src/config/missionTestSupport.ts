@@ -165,6 +165,35 @@ export function segmentOrbitAt(
   };
 }
 
+/** Pôle nord du Soleil dans l'écliptique J2000 (éléments de Carrington : inclinaison 7,25°, nœud 75,76°). */
+const SUN_POLE = ((i: number, node: number) => [
+  Math.sin(i) * Math.sin(node),
+  -Math.sin(i) * Math.cos(node),
+  Math.cos(i),
+])((7.25 * Math.PI) / 180, (75.76 * Math.PI) / 180);
+
+/** Inclinaison (degrés) de l'orbite solaire d'une sonde sur l'ÉQUATEUR DU SOLEIL, à l'échantillon qui précède la date. */
+export function solarInclinationDeg(craft: string, date: Date): number {
+  const entry = EPHEMERIS_SEGMENTS[craft];
+  if (!entry) throw new Error(`trajectoire absente : ${craft}`);
+  const k = Math.floor(
+    (jdTdb(date, 69.184) - entry.startJdTdb) / entry.stepDays
+  );
+  if (k < 0 || k >= entry.sampleCount) throw new Error('date hors trajectoire');
+  const [x, y, z, vx, vy, vz] = segmentSampleKm(entry, k) as [
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+  ];
+  const h = [y * vz - z * vy, z * vx - x * vz, x * vy - y * vx];
+  const cos =
+    h.reduce((sum, c, i) => sum + c * SUN_POLE[i]!, 0) / Math.hypot(...h);
+  return (Math.acos(cos) * 180) / Math.PI;
+}
+
 /**
  * La distance (km) de la sonde au CENTRE de son segment à cet instant, relue dans le binaire servi
  * (interpolation de Hermite cubique entre deux échantillons [x, y, z, vx, vy, vz], UA et UA/jour).
