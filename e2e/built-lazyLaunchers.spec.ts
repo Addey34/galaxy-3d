@@ -137,6 +137,40 @@ test('un import dynamique qui échoue est annoncé, puis le clic suivant le réu
   expect((await download).suggestedFilename()).toMatch(/^galaxy-earth-/);
 });
 
+test('un onglet resté ouvert pendant une publication : l’échec se voit, et recharger remet tout en place', async ({
+  page,
+}) => {
+  await boot(page);
+  // Le morceau a changé de nom : le repli de l'hébergeur rend l'accueil, en HTML et en 200.
+  await page.route(CHUNK('capture'), (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<!doctype html>' })
+  );
+  const notice = page.locator('#load-failure-notice');
+  await page.locator('#capture-btn').click();
+  await expect(notice).toContainText('could not be loaded', {
+    timeout: 15_000,
+  });
+  await expect(notice.getByRole('button', { name: 'Reload' })).toHaveCount(0);
+  // L'annonceur l'a déjà dit : le bandeau n'est pas une seconde région live.
+  await expect(notice).not.toHaveAttribute('role', /.*/);
+  await expect(notice).not.toHaveAttribute('aria-live', /.*/);
+
+  await page.locator('#capture-btn').click();
+  await expect(notice).toContainText('Reload the page', { timeout: 15_000 });
+  await page.unroute(CHUNK('capture'));
+  const address = page.url();
+  await Promise.all([
+    page.waitForEvent('load', { timeout: 60_000 }),
+    notice.getByRole('button', { name: 'Reload' }).click(),
+  ]);
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  expect(new URL(page.url()).pathname).toBe(new URL(address).pathname);
+  await expect(notice).toHaveCount(0);
+  const download = page.waitForEvent('download', { timeout: 40_000 });
+  await page.locator('#capture-btn').click();
+  expect((await download).suggestedFilename()).toMatch(/^galaxy-earth-/);
+});
+
 test('sous réseau lent, un seul clic suffit et un double clic ne capture qu’une fois', async ({
   page,
 }) => {
