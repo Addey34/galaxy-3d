@@ -92,6 +92,79 @@ const AU_KM = 149_597_870.7;
 export const jdTdb = (date: Date, ttMinusUtcSeconds: number): number =>
   date.getTime() / 86_400_000 + 2_440_587.5 + ttMinusUtcSeconds / 86_400;
 
+/** Les six nombres [x, y, z, vx, vy, vz] (km, km/s) d'un échantillon du binaire servi. */
+function segmentSampleKm(entry: SegmentEntry, k: number): number[] {
+  const bytes = readFileSync(
+    resolve(ROOT, 'public/assets/ephemerides', entry.file)
+  );
+  return Array.from({ length: 6 }, (_, c) => {
+    const value = bytes.readDoubleLE((k * 6 + c) * 8) * AU_KM;
+    return c < 3 ? value : value / 86_400;
+  });
+}
+
+/** Constante de gravitation (CODATA 2018), en km³ kg⁻¹ s⁻². */
+const G_KM3 = 6.6743e-20;
+
+/**
+ * L'orbite à deux corps que suit la sonde à cet instant, et sa distance au centre. Lue sur le dernier échantillon
+ * AVANT la date, sans manœuvre entre les deux (lève sinon) : un pas d'une demi-journée dépasse la période d'une
+ * sonde en orbite basse, une cubique entre deux échantillons n'y voudrait rien dire.
+ */
+export function segmentOrbitAt(
+  segment: string,
+  date: Date,
+  ttMinusUtcSeconds: number,
+  centralMassKg: number
+): {
+  periapsisKm: number;
+  apoapsisKm: number;
+  periodHours: number;
+  distanceKm: number;
+} {
+  const entry = EPHEMERIS_SEGMENTS[segment];
+  if (!entry) throw new Error(`segment absent : ${segment}`);
+  const jd = jdTdb(date, ttMinusUtcSeconds);
+  const k = Math.floor((jd - entry.startJdTdb) / entry.stepDays);
+  if (k < 0 || k >= entry.sampleCount) throw new Error('date hors du segment');
+  const sampleJd = entry.startJdTdb + k * entry.stepDays;
+  if (entry.impulses?.some((t) => t > sampleJd && t <= jd))
+    throw new Error(`manœuvre entre l'échantillon et ${date.toISOString()}`);
+  const mu = G_KM3 * centralMassKg;
+  const state = segmentSampleKm(entry, k);
+  let position = state.slice(0, 3);
+  let velocity = state.slice(3);
+  const dot = (a: number[], b: number[]) =>
+    a.reduce((sum, x, i) => sum + x * b[i]!, 0);
+  const radius = Math.sqrt(dot(position, position));
+  const semiMajor = -mu / 2 / (dot(velocity, velocity) / 2 - mu / radius);
+  const h2 =
+    dot(position, position) * dot(velocity, velocity) -
+    dot(position, velocity) ** 2;
+  const eccentricity = Math.sqrt(1 - h2 / mu / semiMajor);
+  // Propagation numérique (saute-mouton) jusqu'à la date, à pas d'au plus 5 s.
+  const seconds = (jd - sampleJd) * 86_400;
+  const count = Math.max(1, Math.ceil(seconds / 5));
+  const dt = seconds / count;
+  const pull = (p: number[]) => {
+    const r3 = dot(p, p) ** 1.5;
+    return p.map((x) => (-mu * x) / r3);
+  };
+  let g = pull(position);
+  for (let i = 0; i < count; i++) {
+    velocity = velocity.map((v, c) => v + (g[c]! * dt) / 2);
+    position = position.map((p, c) => p + velocity[c]! * dt);
+    g = pull(position);
+    velocity = velocity.map((v, c) => v + (g[c]! * dt) / 2);
+  }
+  return {
+    periapsisKm: semiMajor * (1 - eccentricity),
+    apoapsisKm: semiMajor * (1 + eccentricity),
+    periodHours: (2 * Math.PI * Math.sqrt(semiMajor ** 3 / mu)) / 3600,
+    distanceKm: Math.sqrt(dot(position, position)),
+  };
+}
+
 /**
  * La distance (km) de la sonde au CENTRE de son segment à cet instant, relue dans le binaire servi
  * (interpolation de Hermite cubique entre deux échantillons [x, y, z, vx, vy, vz], UA et UA/jour).

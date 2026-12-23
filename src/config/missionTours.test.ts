@@ -16,6 +16,7 @@ import {
   numberPattern,
   sceneDateAt,
   segmentDistanceKm,
+  segmentOrbitAt,
 } from './missionTestSupport';
 
 /**
@@ -228,7 +229,9 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
         const jd = jdTdb(at!, 0);
         const covering = Object.entries(EPHEMERIS_SEGMENTS).filter(
           ([name, m]) =>
-            name.startsWith(`${step.from}--${step.body}-`) &&
+            // Un segment de survol (`sonde--corps-date`) ou de phase en orbite (`sonde-corps`).
+            (name.startsWith(`${step.from}--${step.body}-`) ||
+              name === `${step.from}-${step.body}`) &&
             m.center === step.body &&
             jd >= m.startJdTdb &&
             jd <= m.startJdTdb + m.stepDays * (m.sampleCount - 1)
@@ -753,6 +756,89 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     expect(mercury[0]!.closestKm - radiusOf('mercury')).toBeGreaterThan(190);
     expect(mercury[0]!.closestKm - radiusOf('mercury')).toBeLessThan(210);
     expectEverywhere(id, numberPattern(radiusOf('mercury'), 1));
+  });
+
+  it('BepiColombo à Mercure : chaque nombre de l’arrivée est relu dans la trajectoire servie', () => {
+    const id = 'bepicolombo-mercury';
+    const steps = script(id).steps;
+    const radius = radiusOf('mercury');
+    const massKg = bodies.get('mercury')!.realData!.massKg!;
+    const TT_MINUS_UTC_2026 = 32.184 + 37;
+    const orbit = (iso: string) => {
+      const o = segmentOrbitAt(
+        'bepicolombo-mercury',
+        new Date(iso),
+        TT_MINUS_UTC_2026,
+        massKg
+      );
+      return {
+        low: o.periapsisKm - radius,
+        high: o.apoapsisKm - radius,
+        hours: o.periodHours,
+        distanceKm: o.distanceKm,
+      };
+    };
+    const jumps = steps.flatMap((s, index) =>
+      s.kind === 'jumpToDate' ? [{ index, iso: s.date.toISOString() }] : []
+    );
+    expect(jumps.map((j) => j.iso)).toEqual([
+      '2026-11-21T18:24:00.000Z',
+      '2026-12-09T20:15:00.000Z',
+    ]);
+    const [arrival, separation] = jumps as [
+      (typeof jumps)[number],
+      (typeof jumps)[number],
+    ];
+
+    // À la séparation la caméra est à la distance RÉELLE de la sonde ; à l'arrivée elle est plus loin, et la
+    // légende le dit (de si près, au-dessus de la face nuit, l'écran d'un téléphone était entièrement noir).
+    const cameraKm = (index: number) => {
+      const fly = steps[index + 1]!;
+      if (fly.kind !== 'flyTo') throw new Error(`étape ${index + 1}`);
+      expect(fly.from).toBe('bepicolombo');
+      return fly.distanceRadii! * radius;
+    };
+    expect(cameraKm(separation.index)).toBeCloseTo(
+      orbit(separation.iso).distanceKm,
+      -2
+    );
+    expect(cameraKm(arrival.index)).toBeGreaterThan(
+      orbit(arrival.iso).distanceKm
+    );
+    const rounded = (value: number, step: number) =>
+      numberPattern(Math.round(value / step) * step, 0);
+    const before = orbit(arrival.iso);
+    const after = orbit('2026-11-22T06:00:00Z');
+    expectEverywhere(id, rounded(before.distanceKm - radius, 100));
+    expectEverywhere(id, rounded(before.high, 1000));
+    expectEverywhere(id, rounded(after.high, 1000));
+    expectEverywhere(id, new RegExp(`(?<!\\d)${Math.round(after.hours)} h`));
+
+    const mio = orbit(separation.iso);
+    expect(mio.distanceKm - radius).toBeCloseTo(mio.high, -1); // au point le plus haut
+    expectEverywhere(id, numberPattern(mio.low, 0));
+    expectEverywhere(id, numberPattern(mio.high, 0));
+    expectEverywhere(id, numberPattern(mio.hours, 1));
+    // « Quatre manœuvres plus tard » : celles que le manifeste a détectées entre les deux dates.
+    const jd = (iso: string) => jdTdb(new Date(iso), TT_MINUS_UTC_2026);
+    const burns = EPHEMERIS_SEGMENTS['bepicolombo-mercury']!.impulses!.filter(
+      (t) => t > jd('2026-11-22T06:00:00Z') && t < jd(separation.iso)
+    );
+    expect(burns).toHaveLength(4);
+
+    // Le futur est dit prédit, et ses nombres sont ceux de la même trajectoire.
+    const future = orbit('2027-03-20T12:00:00Z');
+    expectEverywhere(id, rounded(future.low, 10));
+    expectEverywhere(id, rounded(future.high, 10));
+    expectEverywhere(id, numberPattern(future.hours, 1));
+    const words: Record<Locale, RegExp> = {
+      en: /Predicted, not observed/,
+      fr: /Prédit, pas observé/,
+      es: /Previsto, no observado/,
+      'pt-BR': /Previsto, não observado/,
+    };
+    for (const locale of LOCALES)
+      expect(allText(id, locale), locale).toMatch(words[locale]);
   });
 
   it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {

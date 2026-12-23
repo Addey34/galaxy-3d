@@ -98,19 +98,79 @@
     {
       "kind": "caption",
       "text": {
-        "en": "8 January 2025, 05:58:52 UTC. The sixth and last pass of the list: 2,736 km from the centre, at 4.43 km/s, against 7.78 km/s at the first. One pass of the list, 1 December 2024, stays much farther, 40,066 km from the centre. The list holds no orbit insertion at Mercury, and this tour shows none.",
-        "fr": "8 janvier 2025, 05:58:52 UTC. Le sixième et dernier passage de la liste : 2 736 km du centre, à 4,43 km/s, contre 7,78 km/s au premier. Un passage de la liste, 1er décembre 2024, reste bien plus loin, à 40 066 km du centre. La liste ne porte aucune mise en orbite à Mercure, et cette visite n’en montre aucune.",
-        "es": "8 de enero de 2025, 05:58:52 UTC. El sexto y último paso de la lista: 2 736 km del centro, a 4,43 km/s, frente a 7,78 km/s en el primero. Un paso de la lista, 1 de diciembre de 2024, queda mucho más lejos, a 40 066 km del centro. La lista no recoge ninguna inserción en órbita en Mercurio, y esta visita no muestra ninguna.",
-        "pt-BR": "8 de janeiro de 2025, 05:58:52 UTC. A sexta e última passagem da lista: 2 736 km do centro, a 4,43 km/s, contra 7,78 km/s na primeira. Uma passagem da lista, 1 de dezembro de 2024, fica bem mais longe, a 40 066 km do centro. A lista não traz nenhuma inserção em órbita em Mercúrio, e esta visita não mostra nenhuma."
+        "en": "8 January 2025, 05:58:52 UTC. The sixth and last pass of the list: 2,736 km from the centre, at 4.43 km/s, against 7.78 km/s at the first. One pass of the list, 1 December 2024, stays much farther, 40,066 km from the centre.",
+        "fr": "8 janvier 2025, 05:58:52 UTC. Le sixième et dernier passage de la liste : 2 736 km du centre, à 4,43 km/s, contre 7,78 km/s au premier. Un passage de la liste, 1er décembre 2024, reste bien plus loin, à 40 066 km du centre.",
+        "es": "8 de enero de 2025, 05:58:52 UTC. El sexto y último paso de la lista: 2 736 km del centro, a 4,43 km/s, frente a 7,78 km/s en el primero. Un paso de la lista, 1 de diciembre de 2024, queda mucho más lejos, a 40 066 km del centro.",
+        "pt-BR": "8 de janeiro de 2025, 05:58:52 UTC. A sexta e última passagem da lista: 2 736 km do centro, a 4,43 km/s, contra 7,78 km/s na primeira. Uma passagem da lista, 1 de dezembro de 2024, fica bem mais longe, a 40 066 km do centro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-11-21T18:24:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "bepicolombo",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21 November 2026, 18:24 UTC: the start of orbit insertion, as ESA dates it. The camera looks from the probe’s direction but from farther away: the probe is then only about 1,800 km above the ground. In the trajectory the arrival is a gentle one: Mercury already held the probe on a loop climbing to about 176,000 km, which is why the list gives no instant of orbit insertion. ESA calls it a weak stability capture, a first around another planet.",
+        "fr": "21 novembre 2026, 18:24 UTC : le début de la mise en orbite, tel que l’ESA le date. La caméra regarde depuis la direction de la sonde, mais de plus loin : la sonde n’est alors qu’à environ 1 800 km du sol. Dans la trajectoire, l’arrivée se fait en douceur : Mercure retenait déjà la sonde sur une boucle montant à environ 176 000 km, et c’est pourquoi la liste ne donne aucun instant de mise en orbite. L’ESA parle de capture à faible stabilité, une première autour d’une autre planète.",
+        "es": "21 de noviembre de 2026, 18:24 UTC: el comienzo de la inserción en órbita, según la fecha de la ESA. La cámara mira desde la dirección de la sonda, pero desde más lejos: la sonda está entonces a solo unos 1 800 km del suelo. En la trayectoria, la llegada es suave: Mercurio ya retenía la sonda en un bucle que subía hasta unos 176 000 km, y por eso la lista no da ningún instante de inserción en órbita. La ESA habla de captura de estabilidad débil, la primera alrededor de otro planeta.",
+        "pt-BR": "21 de novembro de 2026, 18:24 UTC: o início da inserção em órbita, segundo a data da ESA. A câmera olha a partir da direção da sonda, mas de mais longe: a sonda está então a apenas cerca de 1 800 km do solo. Na trajetória, a chegada é suave: Mercúrio já retinha a sonda em um laço que subia até cerca de 176 000 km, e é por isso que a lista não dá nenhum instante de inserção em órbita. A ESA fala em captura de estabilidade fraca, a primeira ao redor de outro planeta."
       }
     },
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it; the launch date is the NSSDCA’s. Galaxy has no 3D model of BepiColombo, so none is drawn: the cameras use only the probe’s position.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées ; la date de lancement est celle du NSSDCA. Galaxy n’a pas de modèle 3D de BepiColombo, aucun n’est donc dessiné : les caméras n’utilisent que la position de la sonde.",
-        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella; la fecha de lanzamiento es la del NSSDCA. Galaxy no tiene un modelo 3D de BepiColombo, así que no se dibuja ninguno: las cámaras solo usan la posición de la sonda.",
-        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela; a data de lançamento é a do NSSDCA. O Galaxy não tem modelo 3D de BepiColombo, então nenhum é desenhado: as câmeras usam só a posição da sonda."
+        "en": "After the burn the loop climbs only to about 63,000 km and takes 75 hours. ESA was aiming for 58: the burn ended earlier than expected, because of a software glitch, and the later manoeuvres were adapted to the new trajectory without putting the rest of the mission in question.",
+        "fr": "Après la manœuvre, la boucle ne monte plus qu’à environ 63 000 km et se parcourt en 75 heures. L’ESA en visait 58 : la poussée s’est arrêtée plus tôt que prévu, à cause d’un défaut logiciel, et les manœuvres suivantes ont été adaptées à la nouvelle trajectoire sans remettre en cause la suite de la mission.",
+        "es": "Tras la maniobra, el bucle solo sube hasta unos 63 000 km y se recorre en 75 horas. La ESA buscaba 58: el encendido terminó antes de lo previsto, por un fallo de software, y las maniobras siguientes se adaptaron a la nueva trayectoria sin comprometer el resto de la misión.",
+        "pt-BR": "Depois da manobra, o laço só sobe até cerca de 63 000 km e é percorrido em 75 horas. A ESA visava 58: a queima terminou antes do previsto, por causa de uma falha de software, e as manobras seguintes foram adaptadas à nova trajetória sem comprometer o restante da missão."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-09T20:15:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "bepicolombo",
+      "distanceRadii": 5.77
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "9 December 2026. Four manoeuvres later, the orbit runs from 590 to 11,638 km above the ground and takes 9.3 hours. That night, ESA’s MPO and JAXA’s Mio part ways. DLR puts the separation at about 11,640 km from the surface, the height of the highest point of this orbit, where the camera stands. Galaxy follows MPO, not Mio.",
+        "fr": "9 décembre 2026. Quatre manœuvres plus tard, l’orbite va de 590 à 11 638 km au-dessus du sol et se parcourt en 9,3 heures. Cette nuit-là, le MPO de l’ESA et Mio de la JAXA se séparent. Le DLR situe la séparation à environ 11 640 km de la surface, la hauteur du point le plus haut de cette orbite, où se trouve la caméra. Galaxy suit le MPO, pas Mio.",
+        "es": "9 de diciembre de 2026. Cuatro maniobras después, la órbita va de 590 a 11 638 km sobre el suelo y se recorre en 9,3 horas. Esa noche, el MPO de la ESA y Mio de la JAXA se separan. El DLR sitúa la separación a unos 11 640 km de la superficie, la altura del punto más alto de esta órbita, donde está la cámara. Galaxy sigue al MPO, no a Mio.",
+        "pt-BR": "9 de dezembro de 2026. Quatro manobras depois, a órbita vai de 590 a 11 638 km acima do solo e é percorrida em 9,3 horas. Nessa noite, o MPO da ESA e o Mio da JAXA se separam. O DLR situa a separação a cerca de 11 640 km da superfície, a altura do ponto mais alto desta órbita, onde está a câmera. O Galaxy segue o MPO, não o Mio."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Predicted, not observed: the same trajectory then lowers the orbit step by step, to between about 470 and 1,510 km and one lap in 2.4 hours by 20 March 2027. ESA expects the science phase to begin in April 2027.",
+        "fr": "Prédit, pas observé : la même trajectoire abaisse ensuite l’orbite par étapes, jusqu’à passer entre environ 470 et 1 510 km, un tour en 2,4 heures, au 20 mars 2027. L’ESA prévoit le début de la phase scientifique en avril 2027.",
+        "es": "Previsto, no observado: la misma trayectoria baja después la órbita por etapas, hasta quedar entre unos 470 y 1 510 km, una vuelta en 2,4 horas, el 20 de marzo de 2027. La ESA prevé que la fase científica comience en abril de 2027.",
+        "pt-BR": "Previsto, não observado: a mesma trajetória abaixa depois a órbita por etapas, até ficar entre cerca de 470 e 1 510 km, uma volta em 2,4 horas, em 20 de março de 2027. A ESA prevê que a fase científica comece em abril de 2027."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it; the launch date is the NSSDCA’s. ESA’s and DLR’s own statements about the arrival were read on their pages on 23 December 2026. Galaxy has no 3D model of BepiColombo, so none is drawn: the cameras use only the probe’s position.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées ; la date de lancement est celle du NSSDCA. Ce que l’ESA et le DLR disent de l’arrivée a été lu sur leurs pages le 23 décembre 2026. Galaxy n’a pas de modèle 3D de BepiColombo, aucun n’est donc dessiné : les caméras n’utilisent que la position de la sonde.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella; la fecha de lanzamiento es la del NSSDCA. Lo que la ESA y el DLR dicen de la llegada se leyó en sus páginas el 23 de diciembre de 2026. Galaxy no tiene un modelo 3D de BepiColombo, así que no se dibuja ninguno: las cámaras solo usan la posición de la sonda.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela; a data de lançamento é a do NSSDCA. O que a ESA e o DLR dizem da chegada foi lido em suas páginas em 23 de dezembro de 2026. O Galaxy não tem modelo 3D de BepiColombo, então nenhum é desenhado: as câmeras usam só a posição da sonda."
       }
     }
   ]
