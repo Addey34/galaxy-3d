@@ -108,6 +108,8 @@ const GLOB_ANY_DEPTH_INDEX = '*/**/index.html';
 export const LANDING_PAGE_GLOB_IGNORES: string[] = [
   GLOB_ANY_DEPTH_INDEX,
   VALIDATION_SUMMARY_GLOB,
+  // Chargé par le service worker lui-même (`importScripts`), que le navigateur garde avec lui.
+  'sw-guard.js',
 ];
 
 /**
