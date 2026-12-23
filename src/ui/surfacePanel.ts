@@ -263,8 +263,8 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   const buildingsLine = document.createElement('span');
   buildingsLine.className = 'si-buildings';
   buildingsLine.hidden = true;
-  // Les lignes DESCRIPTIVES (dates, relief, édition comparée) se replient ; l'en-tête, les bâtiments
-  // et la ligne de CRÉDIT, que les licences exigent d'afficher, restent toujours visibles. Replié
+  // Les lignes DESCRIPTIVES (dates, relief, édition comparée, légende des bâtiments) se replient ; l'en-tête et les
+  // lignes de CRÉDIT, bâtiments compris, que les licences exigent d'afficher, restent toujours visibles. Replié
   // d'office sur un téléphone (mesuré le 2026-10-31 : le bandeau couvrait 28 % de l'écran à 390 x
   // 844), ouvert ailleurs. Non persistant, comme le reste du contenu de la scène.
   const detailToggle = document.createElement('button');

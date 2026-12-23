@@ -16,6 +16,10 @@ import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { onLocaleChange, t } from '@/i18n';
 import { SKY_LOOK_MAX_DEG, skyLookShown, skyTiltFromDeg } from '@/core/skyLook';
 import type { PublicAPI } from '@/SolarSystemApp';
+import { NEAR_GROUND_EVENT } from './nearGroundEvent';
+
+/** Jeu laissé entre la commande et le bandeau d'imagerie. */
+const GAP_PX = 4;
 
 export interface SkyLookHandle {
   dispose(): void;
@@ -72,6 +76,36 @@ export async function setupSkyLook(api: PublicAPI): Promise<SkyLookHandle> {
   render();
   const stopLocale = onLocaleChange(render);
 
+  /**
+   * Au milieu de la hauteur (feuille de style), sauf si le bandeau d'imagerie y monte : sur un petit téléphone
+   * (360 x 640) la commande recouvrait ses crédits. Elle se pose alors contre lui, à sa place MESURÉE : au-dessus,
+   * ou au-dessous quand une visite l'a mis en haut.
+   */
+  const badge = document.getElementById('surface-imagery');
+  const place = (): void => {
+    root.style.top = '';
+    if (root.hidden || !badge || badge.hidden) return;
+    const own = root.getBoundingClientRect();
+    const other = badge.getBoundingClientRect();
+    if (own.right <= other.left || own.left >= other.right) return;
+    if (own.bottom + GAP_PX <= other.top || own.top >= other.bottom + GAP_PX)
+      return;
+    const above = other.top + other.height / 2 > own.top + own.height / 2;
+    const centre = above
+      ? other.top - GAP_PX - own.height / 2
+      : other.bottom + GAP_PX + own.height / 2;
+    root.style.top = `${centre}px`;
+  };
+  // Le bandeau change de hauteur (crédits, détails) et de place (visite, rotation de l'écran) sans prévenir.
+  const resized = new ResizeObserver(place);
+  resized.observe(root);
+  const moved = new MutationObserver(place);
+  if (badge) {
+    resized.observe(badge);
+    moved.observe(badge, { attributeFilter: ['style', 'hidden'] });
+  }
+  window.addEventListener('resize', place);
+
   let shown = false;
   let target = camera.targetName;
   const stopFrame = api.animationSystem.onFrame(() => {
@@ -84,6 +118,8 @@ export async function setupSkyLook(api: PublicAPI): Promise<SkyLookHandle> {
     if (next === shown) return;
     shown = next;
     root.hidden = !shown;
+    place();
+    if (shown) window.dispatchEvent(new Event(NEAR_GROUND_EVENT));
     // Retirée : le cadrage initial, et le focus ne reste pas sur une commande masquée.
     if (!shown) {
       if (root.contains(document.activeElement))
@@ -96,6 +132,9 @@ export async function setupSkyLook(api: PublicAPI): Promise<SkyLookHandle> {
     dispose(): void {
       stopFrame();
       stopLocale();
+      resized.disconnect();
+      moved.disconnect();
+      window.removeEventListener('resize', place);
       camera.skyTiltRad = 0;
       root.remove();
     },

@@ -72,6 +72,7 @@ import {
   type TemporalStamp,
 } from '@/core/temporal';
 import type { OverlayCoordinator } from './overlayCoordinator';
+import { NEAR_GROUND_EVENT } from './nearGroundEvent';
 
 const C_KM_PER_S = 299_792.458; // vitesse de la lumière
 
@@ -954,6 +955,15 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
       collapse();
       triggerBtn?.focus();
     }
+  });
+  // AU SOL, SUR UN TÉLÉPHONE, la fiche se range : à Paris (390 x 844) l'interface couvrait 59 % de l'écran, dont 15 %
+  // pour elle, et repliée elle n'y donne plus que la distance au centre de la planète. Une fois par approche : qui la
+  // rouvre par ⓘ la garde. Le corps reste sélectionné.
+  window.addEventListener(NEAR_GROUND_EVENT, () => {
+    if (!visible || !narrowQuery.matches) return;
+    const heldFocus = panel.contains(document.activeElement);
+    collapse();
+    if (heldFocus) triggerBtn?.focus();
   });
   triggerBtn?.addEventListener('click', () => {
     if (visible) collapse();
