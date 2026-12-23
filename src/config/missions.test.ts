@@ -186,11 +186,11 @@ describe('missions livrées', () => {
     // 48 au lot 40, 71 depuis le 2026-10-04 : les 23 cibles de missions entrées au catalogue,
     // puis 73 avec leurs deux satellites (Dimorphos, Menoetius).
     expect(covered).toBe(73);
-    // 112 investigations DISTINCTES, pour 113 lignes rendues : le registre sert deux fois
+    // 113 investigations DISTINCTES, pour 114 lignes rendues : le registre sert deux fois
     // `mission.venus_express` sous le même `lidvid`, et le générateur les fusionne parce
     // qu'elles sont identiques une fois la sentinelle réécrite. Le chiffre publié est celui
     // des missions, pas celui des lignes.
-    expect(index.missions).toBe(112);
+    expect(index.missions).toBe(113);
     // Les dix corps sans mission ne sont pas un trou : aucune mission n'a été jusque-là, et
     // l'application le DIT. Les nommer ici fait qu'un ajout de couverture se remarque.
     const none = Object.entries(index.bodies)
@@ -236,8 +236,8 @@ describe('missions livrées', () => {
     for (const body of files)
       for (const m of missionsOf(body)) distinct.set(m.lid, m);
     const noEnd = [...distinct.values()].filter((m) => m.end === null);
-    // 92 et 31 au lot 40 ; 104 et 36 depuis l'entrée des 23 cibles de missions (2026-10-04).
-    expect(distinct.size).toBe(104);
+    // 92 et 31 au lot 40 ; 104 et 36 depuis l'entrée des 23 cibles de missions (2026-10-04). 105 depuis Chang'E-6 (relevé du 2026-12-22).
+    expect(distinct.size).toBe(105);
     expect(noEnd.length).toBe(36);
     // Et le témoin qui donne son sens à l'état : Venera 4 s'est tue en 1967, et l'archive ne
     // déclare pas sa fin. La dire « en cours » afficherait une sonde soviétique encore active.

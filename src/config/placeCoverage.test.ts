@@ -249,7 +249,7 @@ describe('la donnée publiée, lue sans être modifiée', () => {
   // Les formations que l'UAI a adoptées APRÈS le gel du tirage ODE (GAL-SCIENCE-024) : exactement
   // celles-ci, jamais davantage. Une liste exacte, pour qu'un identifiant de plus ne passe pas.
   const ADOPTED_AFTER_FREEZE: Record<string, number[]> = {
-    mercury: [16508, 16509, 16510, 16511, 16512, 16513, 16514],
+    mercury: [16508, 16509, 16510, 16511, 16512, 16513, 16514, 16519, 16520],
     mars: [16515, 16516, 16517],
   };
 

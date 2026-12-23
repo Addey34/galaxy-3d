@@ -175,7 +175,7 @@ test.describe('au toucher', () => {
     const tapAt = (ratio: number) =>
       page.touchscreen.tap(box.x + box.width * ratio, box.y + box.height / 2);
     await tapAt(0.97);
-    await expect.poll(value).toBe('103');
+    await expect.poll(value).toBe('104');
     await tapAt(0.03);
     await expect.poll(value).toBe('1');
     await tapAt(0.97);
@@ -185,7 +185,7 @@ test.describe('au toucher', () => {
     await expect(page.locator('#mission-journal')).toBeVisible({
       timeout: 90_000,
     });
-    await expect(rail(page)).toHaveAttribute('aria-valuenow', '103');
+    await expect(rail(page)).toHaveAttribute('aria-valuenow', '104');
   });
 });
 

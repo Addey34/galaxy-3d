@@ -55,7 +55,7 @@ export class SurfaceTile {
   /** Niveau de la pyramide : le moteur s'en sert pour retirer un niveau une fois le suivant complet. */
   readonly level: number;
   /** Le carreau porte-t-il des hauteurs mesurées ? Lu par le bandeau et par l'e2e. */
-  readonly hasHeights: boolean;
+  private _hasHeights: boolean;
   /** Son emprise en degrés : la couverture du moteur se lit sur ces emprises (`core/coverageFeather`). */
   readonly bounds: TileBounds;
   /**
@@ -67,11 +67,15 @@ export class SurfaceTile {
     corner: THREE.Vector4;
     target: EdgeFade;
   } | null = null;
-  private readonly _geometry: THREE.BufferGeometry;
+  private _geometry: THREE.BufferGeometry;
   /** Tous les triangles du carreau : l'index dessiné en est un extrait (`setCover`). */
-  private readonly _triangles: Uint32Array;
+  private _triangles: Uint32Array;
   private _coverKey = '';
   private _clippedAway = false;
+  private _covers: readonly TileBounds[] = [];
+  /** Ce qu'il faut pour rebâtir la géométrie quand les hauteurs arrivent après coup. */
+  private readonly _radius: number;
+  private readonly _figure: Figure | null;
   private readonly _material: THREE.Material;
   private readonly _baseTransparent: boolean;
   private _texture: THREE.Texture | null = null;
@@ -114,39 +118,15 @@ export class SurfaceTile {
     // opaque, où le sol dessiné après les recouvrait par bandes de niveaux (GAL-EARTH-CLOUD-REGIONAL-001).
     this._baseTransparent = params.material.transparent;
     this.level = params.index.level;
-    this.hasHeights = params.heights !== undefined;
+    this._hasHeights = params.heights !== undefined;
     const bounds = tileBounds(params.index, params.shape);
     this.bounds = bounds;
 
-    const patch = buildTilePatch({
-      bounds,
-      radius: params.radius,
-      segments: params.heights?.segments ?? TILE_SEGMENTS,
-      ...(params.heights ? { heights: params.heights } : {}),
-      ...(params.heights && params.skirtDepth
-        ? { skirtDepth: params.skirtDepth }
-        : {}),
-    });
-    if (!params.heights && params.figure && !isSphere(params.figure))
-      deformToFigure(
-        patch.positions,
-        patch.normals,
-        params.radius,
-        params.figure
-      );
-    this._geometry = new THREE.BufferGeometry();
-    this._geometry.setAttribute(
-      'position',
-      new THREE.BufferAttribute(patch.positions, 3)
-    );
-    this._geometry.setAttribute(
-      'normal',
-      new THREE.BufferAttribute(patch.normals, 3)
-    );
-    this._geometry.setAttribute('uv', new THREE.BufferAttribute(patch.uvs, 2));
-    this._triangles = patch.indices.slice();
-    this._geometry.setIndex(new THREE.BufferAttribute(patch.indices, 1));
-    this._geometry.computeBoundingSphere();
+    this._radius = params.radius;
+    this._figure = params.figure ?? null;
+    const built = this._buildGeometry(params.heights, params.skirtDepth);
+    this._geometry = built.geometry;
+    this._triangles = built.triangles;
     this._material = params.material;
     // Le carreau et la sphère qu'il recouvre occupent la MÊME surface : on décale la
     // profondeur écrite, jamais la géométrie — un décalage radial serait une altitude
@@ -163,7 +143,7 @@ export class SurfaceTile {
     // jupe, qui pend sous le bord du carreau, et la tirer vers la caméra dessinait une ligne
     // sombre le long de CHAQUE carreau — un carrelage sur toute la vue, vu à l'écran le
     // 2026-09-21 et invisible autrement.
-    this._material.polygonOffset = !this.hasHeights;
+    this._material.polygonOffset = !this._hasHeights;
     this._material.polygonOffsetFactor = -1 - this.level;
     this._material.polygonOffsetUnits = -1 - this.level;
     if (params.coverageFeather) {
@@ -205,6 +185,62 @@ export class SurfaceTile {
     // rectangles (mesuré : Lisbonne, 502 km). Le sol se dessine avant toute couche posée au-dessus de lui ;
     // entre carreaux de sol, le plus fin reste devant.
     if (params.coverageFeather) this.mesh.renderOrder = this.level - 100;
+  }
+
+  get hasHeights(): boolean {
+    return this._hasHeights;
+  }
+
+  private _buildGeometry(
+    heights: PatchHeights | undefined,
+    skirtDepth: number | undefined
+  ): { geometry: THREE.BufferGeometry; triangles: Uint32Array } {
+    const patch = buildTilePatch({
+      bounds: this.bounds,
+      radius: this._radius,
+      segments: heights?.segments ?? TILE_SEGMENTS,
+      ...(heights ? { heights } : {}),
+      ...(heights && skirtDepth ? { skirtDepth } : {}),
+    });
+    if (!heights && this._figure && !isSphere(this._figure))
+      deformToFigure(
+        patch.positions,
+        patch.normals,
+        this._radius,
+        this._figure
+      );
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(patch.positions, 3)
+    );
+    geometry.setAttribute(
+      'normal',
+      new THREE.BufferAttribute(patch.normals, 3)
+    );
+    geometry.setAttribute('uv', new THREE.BufferAttribute(patch.uvs, 2));
+    const triangles = patch.indices.slice();
+    geometry.setIndex(new THREE.BufferAttribute(patch.indices, 1));
+    geometry.computeBoundingSphere();
+    return { geometry, triangles };
+  }
+
+  /**
+   * Un carreau posé PLAT (le fournisseur de hauteurs se taisait) reçoit son relief sans être
+   * remplacé : même maillage, même image, même découpe, seule la géométrie change. L'ancienne est
+   * libérée.
+   */
+  applyHeights(heights: PatchHeights, skirtDepth: number): void {
+    const built = this._buildGeometry(heights, skirtDepth);
+    this._geometry.dispose();
+    this._geometry = built.geometry;
+    this._triangles = built.triangles;
+    this.mesh.geometry = built.geometry;
+    this._hasHeights = true;
+    this._material.polygonOffset = false;
+    this._coverKey = '';
+    this._clippedAway = false;
+    if (this._covers.length > 0) this._clip(this._covers);
   }
 
   /**
@@ -304,6 +340,11 @@ export class SurfaceTile {
   setCover(key: string, covers: readonly TileBounds[]): void {
     if (key === this._coverKey) return;
     this._coverKey = key;
+    this._covers = covers;
+    this._clip(covers);
+  }
+
+  private _clip(covers: readonly TileBounds[]): void {
     const index = this._geometry.getIndex()!;
     const kept = clipTriangles(
       this._triangles,

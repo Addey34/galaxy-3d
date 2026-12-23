@@ -12,7 +12,7 @@
   "rightsStatedAt": "https://planetarynames.wr.usgs.gov/Page/FAQ",
   "rightsQuote": "Everything in the Gazetteer of Planetary Nomenclature is in the public domain.",
   "citation": "International Astronomical Union Working Group for Planetary System Nomenclature. \"Gazetteer of Planetary Nomenclature.\" https://planetarynames.wr.usgs.gov/",
-  "accessed": "2026-11-03"
+  "accessed": "2026-12-22"
  },
  "bodies": {
   "amalthea": {
@@ -116,8 +116,8 @@
    "bytes": 3759
   },
   "mercury": {
-   "count": 613,
-   "bytes": 123734
+   "count": 615,
+   "bytes": 124100
   },
   "mimas": {
    "count": 42,

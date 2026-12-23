@@ -225,7 +225,7 @@ describe('journal d’une sonde', () => {
 
   it('Juno : ses périjoves, et aucune observation attribuée', () => {
     const entries = journal('juno');
-    expect(entries.filter((e) => e.kind === 'perijove')).toHaveLength(100);
+    expect(entries.filter((e) => e.kind === 'perijove')).toHaveLength(101);
     expect(entries.some((e) => e.kind === 'observation')).toBe(false);
   });
 

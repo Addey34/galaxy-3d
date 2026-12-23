@@ -11,6 +11,8 @@
  *    encore posé reste INVISIBLE, elle n'est pas posée au hasard ;
  *  - **il demande peu et ne redemande pas** : un plafond de tuiles (palier d'appareil), une requête
  *    annulable par tuile, un échec retenu, rien du tout tant que `update` n'est pas appelé ;
+ *  - **il n'attend pas un service muet** : chaque requête a l'échéance des tuiles de surface
+ *    (`core/loadDeadline`), et un silence compte comme une panne passagère, redemandée plus tard ;
  *  - **il est enfant du groupe du corps** (`attachSpinningChild`), comme les carreaux de surface :
  *    il hérite de la translation, du pôle et de la rotation au lieu d'en recalculer une parallèle.
  *
@@ -43,6 +45,7 @@ import {
   type FailureRecord,
 } from '@/core/fetchRetry';
 import { geographicToLocalDirection } from '@/core/frames';
+import { loadDeadline, withDeadline } from '@/core/loadDeadline';
 import Logger from '@/utils/Logger';
 import type { BuildingSetManifest } from '@/config/buildingSets';
 import type { SurfaceHost } from './PlanetarySurfaceEngine';
@@ -55,7 +58,9 @@ export type BuildingHost = Pick<
 
 export type BuildingTileFetcher = (
   url: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  /** À appeler quand la réponse commence à arriver : le corps a alors son propre délai. */
+  onHeaders?: () => void
 ) => Promise<ArrayBuffer>;
 
 export interface BuildingBudget {
@@ -111,8 +116,9 @@ const REGROUND_INTERVAL_MS = 1500;
 const key = (t: BuildingTileIdentity): string =>
   `${t.zoom}/${t.column}/${t.row}`;
 
-const defaultFetcher: BuildingTileFetcher = async (url, signal) => {
+const defaultFetcher: BuildingTileFetcher = async (url, signal, onHeaders) => {
   const response = await fetch(url, { signal });
+  onHeaders?.();
   // `Retry-After` n'est lisible ici (service de données = autre origine) que si le serveur le
   // liste dans `Access-Control-Expose-Headers` ; sinon `null` et la reprise suit le seul retard
   // exponentiel. Voir `parseRetryAfter`.
@@ -284,7 +290,12 @@ export class BuildingLayer {
       !this._disposed &&
       !controller.signal.aborted &&
       this._pending.get(k) === controller;
-    this._fetch(this._url(id), controller.signal)
+    // L'échéance s'allonge à chaque échec de la tuile : un réseau lent n'est pas condamné.
+    withDeadline(
+      controller.signal,
+      loadDeadline(this._failures.get(this._failureKey(k))?.attempts ?? 0),
+      (child, onHeaders) => this._fetch(this._url(id), child, onHeaders)
+    )
       .then(
         (bytes) => {
           if (!live()) return;

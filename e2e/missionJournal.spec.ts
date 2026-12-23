@@ -48,12 +48,12 @@ test('Juno : fiche, frise au clavier, filtres, scène puis retour au contexte', 
   await boot(page, 'body=juno&mode=explo&date=2026-01-01');
   await openJournal(page);
   const panel = page.locator('#mission-journal');
-  await expect(panel.locator('.journal-item')).toHaveCount(103);
+  await expect(panel.locator('.journal-item')).toHaveCount(104);
   // La première entrée est le lancement.
   await expect(detail(page)).toHaveAttribute('data-entry', 'launch:juno');
   await rail(page).focus();
   await page.keyboard.press('End');
-  await expect(rail(page)).toHaveAttribute('aria-valuenow', '103');
+  await expect(rail(page)).toHaveAttribute('aria-valuenow', '104');
   await page.keyboard.press('Home');
   await expect(rail(page)).toHaveAttribute('aria-valuenow', '1');
   await page.keyboard.press('ArrowRight');
@@ -62,7 +62,7 @@ test('Juno : fiche, frise au clavier, filtres, scène puis retour au contexte', 
   // Les périjoves seuls.
   for (const kind of ['launch', 'flyby', 'orbit-insertion'])
     await panel.locator(`.journal-filter--${kind}`).click();
-  await expect(panel.locator('.journal-item')).toHaveCount(100);
+  await expect(panel.locator('.journal-item')).toHaveCount(101);
   await expect(detail(page)).toHaveAttribute('data-entry', /^perijove:juno:/);
   // Un passage postérieur à la lecture du relevé est dit prédit ; le premier ne l'est pas.
   await panel.locator('.journal-item').last().click();

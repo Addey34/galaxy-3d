@@ -14,8 +14,8 @@
   "citingGuidance": "https://pds.nasa.gov/datastandards/citing/",
   "citation": "NASA Planetary Data System. \"PDS Registry, investigation context products.\" https://pds.nasa.gov/"
  },
- "retrieved": "2026-11-03",
- "missions": 112,
+ "retrieved": "2026-12-22",
+ "missions": 113,
  "bodies": {
   "amalthea": {
    "count": 2,
@@ -218,8 +218,8 @@
    "bytes": 111
   },
   "moon": {
-   "count": 30,
-   "bytes": 4188
+   "count": 31,
+   "bytes": 4303
   },
   "neptune": {
    "count": 2,
