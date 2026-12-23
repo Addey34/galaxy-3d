@@ -16,6 +16,8 @@ import {
   numberPattern,
   sceneDateAt,
   segmentDistanceKm,
+  segmentOrbitAt,
+  solarInclinationDeg,
 } from './missionTestSupport';
 
 /**
@@ -123,6 +125,7 @@ const flybyFile = readJson<{
     closestAt: string;
     closestKm: number;
     speedKmS: number;
+    retrieved: string;
   }[];
 }>('src/seo/flybyEvents.json').events;
 const insertionFile = readJson<{
@@ -228,7 +231,9 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
         const jd = jdTdb(at!, 0);
         const covering = Object.entries(EPHEMERIS_SEGMENTS).filter(
           ([name, m]) =>
-            name.startsWith(`${step.from}--${step.body}-`) &&
+            // Un segment de survol (`sonde--corps-date`) ou de phase en orbite (`sonde-corps`).
+            (name.startsWith(`${step.from}--${step.body}-`) ||
+              name === `${step.from}-${step.body}`) &&
             m.center === step.body &&
             jd >= m.startJdTdb &&
             jd <= m.startJdTdb + m.stepDays * (m.sampleCount - 1)
@@ -555,7 +560,25 @@ describe('Juno : le périjove 73 est le plus proche du centre de toute la liste'
  * à ces visites, confronté aux relevés.
  */
 describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
-  const READ = '2026-11-13';
+  /** Le jour où les survols d'une sonde ont été lus : dans le relevé, jamais recopié (la constante a vieilli). */
+  const readOn = (probe: string): string => {
+    const days = new Set(flybys(probe).map((e) => e.retrieved));
+    expect(days.size, `${probe} : une seule date de lecture`).toBe(1);
+    return [...days][0]!;
+  };
+  const longDate = (iso: string, locale: Locale): string =>
+    new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(iso));
+  const expectReadDate = (id: string, day: string): void => {
+    for (const locale of LOCALES)
+      expect(allText(id, locale), `${id} ${locale}`).toContain(
+        longDate(day, locale)
+      );
+  };
   const sorted = <T>(rows: T[], at: (r: T) => string) =>
     [...rows].sort((a, b) => at(a).localeCompare(at(b)));
   const flybys = (probe: string, body?: string) =>
@@ -687,7 +710,9 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
   it('Solar Orbiter : comptes, périhélie, diamètre apparent du Soleil, survol prédit déclaré', () => {
     const id = 'solar-orbiter-venus-sun';
     const venus = flybys('solar-orbiter', 'venus');
-    const after = venus.filter((e) => e.closestAt.slice(0, 10) > READ).length;
+    const read = readOn('solar-orbiter');
+    expectReadDate(id, read);
+    const after = venus.filter((e) => e.closestAt.slice(0, 10) > read).length;
     expectEverywhere(id, new RegExp(`(?<!\\d)${venus.length}(?!\\d)`));
     expectEverywhere(id, new RegExp(`(?<!\\d)${after}(?!\\d)`));
     const first = flybyOf(id, 'solar-orbiter', 'venus', 1);
@@ -700,7 +725,18 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     }
     expect(fourth.closestKm).toBeLessThan(first.closestKm / 2);
     // le cinquième survol est après la lecture du relevé : la légende dit « prédit », pas « observé »
-    expect(fifth.closestAt.slice(0, 10) > READ).toBe(true);
+    expect(fifth.closestAt.slice(0, 10) > read).toBe(true);
+    // L'ESA annonce l'inclinaison (équateur du Soleil) : « around 17 degrees », puis « 24 degrees » après ce survol.
+    // La trajectoire servie, relue un mois avant et un mois après, doit dire la même chose.
+    const month = 30 * day;
+    const at = new Date(fifth.closestAt).getTime();
+    const tilt = (t: number) =>
+      Math.round(solarInclinationDeg('solar-orbiter', new Date(t)));
+    expect([tilt(at - month), tilt(at + month)]).toEqual([17, 24]);
+    expectEverywhere(
+      id,
+      /(?<!\d)17 (?:to|à|a|para) 24 (?:degrees|degrés|grados|graus)/
+    );
     const predicted: Record<Locale, RegExp> = {
       en: /Predicted, not observed/,
       fr: /Prédit, pas observé/,
@@ -755,6 +791,102 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     expectEverywhere(id, numberPattern(radiusOf('mercury'), 1));
   });
 
+  it('BepiColombo à Mercure : chaque nombre de l’arrivée est relu dans la trajectoire servie', () => {
+    const id = 'bepicolombo-mercury';
+    const steps = script(id).steps;
+    const radius = radiusOf('mercury');
+    const massKg = bodies.get('mercury')!.realData!.massKg!;
+    const TT_MINUS_UTC_2026 = 32.184 + 37;
+    const orbit = (iso: string) => {
+      const o = segmentOrbitAt(
+        'bepicolombo-mercury',
+        new Date(iso),
+        TT_MINUS_UTC_2026,
+        massKg
+      );
+      return {
+        low: o.periapsisKm - radius,
+        high: o.apoapsisKm - radius,
+        hours: o.periodHours,
+        distanceKm: o.distanceKm,
+      };
+    };
+    const jumps = steps.flatMap((s, index) =>
+      s.kind === 'jumpToDate' ? [{ index, iso: s.date.toISOString() }] : []
+    );
+    expect(jumps.map((j) => j.iso)).toEqual([
+      '2026-11-21T18:24:00.000Z',
+      '2026-12-09T20:15:00.000Z',
+    ]);
+    const [arrival, separation] = jumps as [
+      (typeof jumps)[number],
+      (typeof jumps)[number],
+    ];
+
+    // À la séparation la caméra est à la distance RÉELLE de la sonde ; à l'arrivée elle est plus loin, et la
+    // légende le dit (de si près, au-dessus de la face nuit, l'écran d'un téléphone était entièrement noir).
+    const cameraKm = (index: number) => {
+      const fly = steps[index + 1]!;
+      if (fly.kind !== 'flyTo') throw new Error(`étape ${index + 1}`);
+      expect(fly.from).toBe('bepicolombo');
+      return fly.distanceRadii! * radius;
+    };
+    expect(cameraKm(separation.index)).toBeCloseTo(
+      orbit(separation.iso).distanceKm,
+      -2
+    );
+    expect(cameraKm(arrival.index)).toBeGreaterThan(
+      orbit(arrival.iso).distanceKm
+    );
+    const rounded = (value: number, step: number) =>
+      numberPattern(Math.round(value / step) * step, 0);
+    const before = orbit(arrival.iso);
+    const after = orbit('2026-11-22T06:00:00Z');
+    expectEverywhere(id, rounded(before.distanceKm - radius, 100));
+    expectEverywhere(id, rounded(before.high, 1000));
+    expectEverywhere(id, rounded(after.high, 1000));
+    expectEverywhere(id, new RegExp(`(?<!\\d)${Math.round(after.hours)} h`));
+
+    const mio = orbit(separation.iso);
+    expect(mio.distanceKm - radius).toBeCloseTo(mio.high, -1); // au point le plus haut
+    expectEverywhere(id, numberPattern(mio.low, 0));
+    expectEverywhere(id, numberPattern(mio.high, 0));
+    expectEverywhere(id, numberPattern(mio.hours, 1));
+    // « Quatre manœuvres plus tard » : celles que le manifeste a détectées entre les deux dates.
+    const jd = (iso: string) => jdTdb(new Date(iso), TT_MINUS_UTC_2026);
+    const burns = EPHEMERIS_SEGMENTS['bepicolombo-mercury']!.impulses!.filter(
+      (t) => t > jd('2026-11-22T06:00:00Z') && t < jd(separation.iso)
+    );
+    expect(burns).toHaveLength(4);
+
+    // Le futur est dit prédit, et ses nombres sont ceux de la même trajectoire.
+    const future = orbit('2027-03-20T12:00:00Z');
+    expectEverywhere(id, rounded(future.low, 10));
+    expectEverywhere(id, rounded(future.high, 10));
+    expectEverywhere(id, numberPattern(future.hours, 1));
+    const words: Record<Locale, RegExp> = {
+      en: /Predicted, not observed/,
+      fr: /Prédit, pas observé/,
+      es: /Previsto, no observado/,
+      'pt-BR': /Previsto, não observado/,
+    };
+    for (const locale of LOCALES)
+      expect(allText(id, locale), locale).toMatch(words[locale]);
+  });
+
+  it('Hayabusa2 : le survol de Torifune est attribué à la JAXA, et raconté tant que l’astéroïde n’est pas au catalogue', () => {
+    const id = 'hayabusa2-ryugu-return';
+    // Communiqué du 30 juillet 2026 : « approximately 744 m » du centre, « approximately 400 m » de la surface.
+    expectEverywhere(id, /(?<!\d)744 m(?!\w)/);
+    expectEverywhere(id, /(?<!\d)400 m(?!\w)/);
+    expectEverywhere(id, /JAXA/);
+    // Le jour où Torifune entre au catalogue, la phrase « pas au catalogue » devient fausse : ce test le dira.
+    expect([bodies.has('ryugu'), bodies.has('torifune')]).toEqual([
+      true,
+      false,
+    ]);
+  });
+
   it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {
     const id = 'juice-jupiter-assists';
     const all = flybys('juice');
@@ -764,7 +896,9 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
       'aucune insertion de JUICE à Jupiter dans le relevé'
     ).toBe(false);
     const third = flybyOf(id, 'juice', 'earth', 3);
-    expect(third.closestAt.slice(0, 10) > READ).toBe(true);
+    const read = readOn('juice');
+    expectReadDate(id, read);
+    expect(third.closestAt.slice(0, 10) > read).toBe(true);
     for (const e of [
       flybyOf(id, 'juice', 'earth', 1),
       flybyOf(id, 'juice', 'venus'),
@@ -783,15 +917,14 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     };
     for (const locale of LOCALES)
       expect(allText(id, locale), locale).toMatch(words[locale]);
-    // le deuxième survol est antérieur à la lecture mais « calculé, non confirmé » : la légende le dit
-    const notConfirmed: Record<Locale, RegExp> = {
-      en: /not confirmed here/,
-      fr: /pas confirmé ici/,
-      es: /no está confirmado/,
-      'pt-BR': /não está confirmado/,
-    };
-    for (const locale of LOCALES)
-      expect(allText(id, locale), locale).toMatch(notConfirmed[locale]);
+    // Le deuxième survol est confirmé par l'ESA (compte rendu du 28 septembre 2026 : « 8640 km above the Indian Ocean »,
+    // au plus près à 11:45 UTC) : la trajectoire servie donne la même minute, et la même altitude à 10 km près.
+    const second = flybyOf(id, 'juice', 'earth', 2);
+    expect(second.closestAt.slice(0, 16)).toBe('2026-09-28T11:45');
+    expect(Math.abs(second.closestKm - radiusOf('earth') - 8640)).toBeLessThan(
+      10
+    );
+    expectEverywhere(id, numberPattern(8640, 0));
   });
 
   it('Hayabusa2 : deux passages à la Terre, un an jour pour jour après le lancement ; la rencontre de Ryugu est dite absente', () => {

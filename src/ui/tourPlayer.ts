@@ -14,6 +14,7 @@ import './tourPlayer.css';
 import type { ModeSwitcher } from './modeSwitcher';
 import { onLocaleChange, t, getLocale, intlLocale } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
+import { keepNumbersWhole } from '@/core/numberText';
 import type { CameraSystem } from '@/components/systems/CameraSystem';
 import type { OrbitalMechanics } from '@/core/OrbitalMechanics';
 import type { PlanetNavigation } from './planetNav';
@@ -380,7 +381,7 @@ export function setupTourPlayer(
     }
     switch (step.kind) {
       case 'caption':
-        lastCaptionText = localizedText(step.text);
+        lastCaptionText = keepNumbersWhole(localizedText(step.text));
         caption.textContent = lastCaptionText;
         nextButton.disabled = step.durationMs != null;
         break;

@@ -75,10 +75,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "28 September 2026, 11:45:11 UTC. The second Earth flyby: 15,017 km from the centre, at 13.12 km/s. This instant lies before 13 November 2026, the day the trajectory was read, but it is a computed instant: Galaxy has not checked it against an ESA report, so it is not confirmed here.",
-        "fr": "28 septembre 2026, 11:45:11 UTC. Le deuxième survol de la Terre : 15 017 km du centre, à 13,12 km/s. Cet instant précède le 13 novembre 2026, jour où la trajectoire a été lue, mais c’est un instant calculé : Galaxy ne l’a pas confronté à un compte rendu de l’ESA, il n’est donc pas confirmé ici.",
-        "es": "28 de septiembre de 2026, 11:45:11 UTC. El segundo sobrevuelo de la Tierra: 15 017 km del centro, a 13,12 km/s. Este instante es anterior al 13 de noviembre de 2026, día en que se leyó la trayectoria, pero es un instante calculado: Galaxy no lo ha confrontado con un informe de la ESA, así que aquí no está confirmado.",
-        "pt-BR": "28 de setembro de 2026, 11:45:11 UTC. O segundo sobrevoo da Terra: 15 017 km do centro, a 13,12 km/s. Este instante é anterior a 13 de novembro de 2026, dia em que a trajetória foi lida, mas é um instante calculado: o Galaxy não o confrontou com um relatório da ESA, então não está confirmado aqui."
+        "en": "28 September 2026, 11:45:11 UTC. The second Earth flyby: 15,017 km from the centre, at 13.12 km/s. ESA has confirmed this flyby (report read on 23 December 2026): closest approach at 11:45 UTC, 8,640 km above the Indian Ocean. The trajectory shown here gives the same altitude, to within 10 km.",
+        "fr": "28 septembre 2026, 11:45:11 UTC. Le deuxième survol de la Terre : 15 017 km du centre, à 13,12 km/s. L’ESA a confirmé ce survol (compte rendu lu le 23 décembre 2026) : au plus près à 11:45 UTC, à 8 640 km au-dessus de l’océan Indien. La trajectoire montrée ici donne la même altitude, à moins de 10 km près.",
+        "es": "28 de septiembre de 2026, 11:45:11 UTC. El segundo sobrevuelo de la Tierra: 15 017 km del centro, a 13,12 km/s. La ESA ha confirmado este sobrevuelo (informe leído el 23 de diciembre de 2026): máxima aproximación a las 11:45 UTC, a 8 640 km sobre el océano Índico. La trayectoria que se muestra aquí da la misma altitud, con menos de 10 km de diferencia.",
+        "pt-BR": "28 de setembro de 2026, 11:45:11 UTC. O segundo sobrevoo da Terra: 15 017 km do centro, a 13,12 km/s. A ESA confirmou este sobrevoo (relatório lido em 23 de dezembro de 2026): maior aproximação às 11:45 UTC, a 8 640 km acima do oceano Índico. A trajetória mostrada aqui dá a mesma altitude, com menos de 10 km de diferença."
       }
     },
     {
@@ -97,10 +97,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "17 January 2029, 18:32:26 UTC. Predicted, not observed: the third Earth flyby, 11,011 km from the centre at 13.83 km/s, lies well after the reading of the trajectory (13 November 2026). It is computed on a trajectory published ahead of time and will move with its revisions. The list holds no orbit insertion at Jupiter: the trajectory data does not reach it.",
-        "fr": "17 janvier 2029, 18:32:26 UTC. Prédit, pas observé : le troisième survol de la Terre, à 11 011 km du centre à 13,83 km/s, est bien postérieur à la lecture de la trajectoire (13 novembre 2026). Il est calculé sur une trajectoire publiée d’avance et bougera avec ses révisions. La liste ne porte aucune mise en orbite à Jupiter : les données de trajectoire n’y arrivent pas.",
-        "es": "17 de enero de 2029, 18:32:26 UTC. Previsto, no observado: el tercer sobrevuelo de la Tierra, a 11 011 km del centro a 13,83 km/s, es muy posterior a la lectura de la trayectoria (13 de noviembre de 2026). Se calcula sobre una trayectoria publicada por adelantado y cambiará con sus revisiones. La lista no recoge ninguna inserción en órbita en Júpiter: los datos de trayectoria no llegan hasta allí.",
-        "pt-BR": "17 de janeiro de 2029, 18:32:26 UTC. Previsto, não observado: o terceiro sobrevoo da Terra, a 11 011 km do centro a 13,83 km/s, é bem posterior à leitura da trajetória (13 de novembro de 2026). É calculado em uma trajetória publicada com antecedência e mudará com suas revisões. A lista não traz nenhuma inserção em órbita em Júpiter: os dados de trajetória não chegam até lá."
+        "en": "17 January 2029, 18:32:26 UTC. Predicted, not observed: the third Earth flyby, 11,011 km from the centre at 13.83 km/s, lies well after the reading of the trajectory (22 December 2026). It is computed on a trajectory published ahead of time and will move with its revisions. The list holds no orbit insertion at Jupiter: the trajectory data does not reach it.",
+        "fr": "17 janvier 2029, 18:32:26 UTC. Prédit, pas observé : le troisième survol de la Terre, à 11 011 km du centre à 13,83 km/s, est bien postérieur à la lecture de la trajectoire (22 décembre 2026). Il est calculé sur une trajectoire publiée d’avance et bougera avec ses révisions. La liste ne porte aucune mise en orbite à Jupiter : les données de trajectoire n’y arrivent pas.",
+        "es": "17 de enero de 2029, 18:32:26 UTC. Previsto, no observado: el tercer sobrevuelo de la Tierra, a 11 011 km del centro a 13,83 km/s, es muy posterior a la lectura de la trayectoria (22 de diciembre de 2026). Se calcula sobre una trayectoria publicada por adelantado y cambiará con sus revisiones. La lista no recoge ninguna inserción en órbita en Júpiter: los datos de trayectoria no llegan hasta allí.",
+        "pt-BR": "17 de janeiro de 2029, 18:32:26 UTC. Previsto, não observado: o terceiro sobrevoo da Terra, a 11 011 km do centro a 13,83 km/s, é bem posterior à leitura da trajetória (22 de dezembro de 2026). É calculado em uma trajetória publicada com antecedência e mudará com suas revisões. A lista não traz nenhuma inserção em órbita em Júpiter: os dados de trajetória não chegam até lá."
       }
     },
     {

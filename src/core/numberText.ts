@@ -38,3 +38,14 @@ export function kelvinWithConversion(
   const temp = convertTemperatureC(kelvin - 273.15);
   return `${format(kelvin)}\u00a0K (${format(temp.value)}\u00a0${temp.unit})`;
 }
+
+/**
+ * Un texte rédigé dont les nombres ne se coupent plus en fin de ligne : espaces insécables entre les groupes de
+ * trois chiffres et avant une unité de longueur. Les légendes des visites sont écrites avec des espaces simples,
+ * et une carte étroite affichait « 11 » puis « 638 km » à la ligne (vu à 1 280 et à 390 px le 2026-12-23).
+ */
+export function keepNumbersWhole(text: string): string {
+  return text
+    .replace(/\b\d{1,3}(?: \d{3})+\b/g, (n) => n.replace(/ /g, '\u00a0'))
+    .replace(/(\d) (?=(?:km|m|UA|AU)\b)/g, '$1\u00a0');
+}
