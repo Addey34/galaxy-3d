@@ -1803,6 +1803,9 @@ export default defineConfig({
         // Non, mais on relève la borne par sécurité pour ne jamais exclure un chunk.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
+        // Avant Workbox : une page HTML reçue ou gardée à l'adresse d'un fichier vaut une absence. Sans elle, un
+        // visiteur passé pendant une publication gardait un site cassé (raison et mesure en tête du fichier).
+        importScripts: ['/sw-guard.js'],
         // Les pages d'atterrissage (corps ET éclipses) sont des quasi-copies de `index.html` :
         // les précacher triplait le poids de l'installation pour du contenu que l'app shell
         // couvre déjà. Règles et raisons dans `src/seo/pwaRouting.ts`, testées contre toutes
