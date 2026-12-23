@@ -4,8 +4,12 @@ import {
   MAGNIFICATION_FADE_GLSL,
   MAGNIFICATION_FADE_START_PX,
   MAGNIFICATION_FLOOR_PARS_GLSL,
+  HOLD_EASE_MS,
+  MAGNIFICATION_HELD_END_PX,
+  MAGNIFICATION_HELD_START_PX,
   MAGNIFICATION_KEPT_FLOOR,
   magnificationFloorUniform,
+  nextMagnificationHold,
   setKeepAppearanceLayers,
   magnificationFade,
   pxPerTexel,
@@ -40,8 +44,15 @@ describe('magnificationFade', () => {
 
   it('writes the same thresholds into the shader as the mirror uses', () => {
     expect(MAGNIFICATION_FADE_GLSL).toContain(
-      `smoothstep( ${MAGNIFICATION_FADE_START_PX}.0, ${MAGNIFICATION_FADE_END_PX}.0, pxPerTexel )`
+      'magnificationWeight( pxPerTexel )'
     );
+    for (const [start, end] of [
+      [MAGNIFICATION_FADE_START_PX, MAGNIFICATION_FADE_END_PX],
+      [MAGNIFICATION_HELD_START_PX, MAGNIFICATION_HELD_END_PX],
+    ])
+      expect(MAGNIFICATION_FLOOR_PARS_GLSL).toContain(
+        `smoothstep( ${start}.0, ${end}.0, pxPerTexel )`
+      );
   });
 });
 
@@ -61,6 +72,27 @@ describe('keeping the layer (floor)', () => {
     setKeepAppearanceLayers(false);
     expect(magnificationFloorUniform.value).toBe(0);
     expect(MAGNIFICATION_FADE_GLSL).toContain('mix( uMagFloor, 1.0,');
+  });
+});
+
+describe('holding the layer until its relay is there', () => {
+  it('keeps it whole over the band where the sky used to empty, then lets it go anyway', () => {
+    // 2 010 km sur Rome : ~7 px par texel, déjà effacée par la règle ordinaire.
+    expect(magnificationFade(7)).toBe(0);
+    expect(magnificationFade(7, 0, 1)).toBe(1);
+    // 467 km, ~35 px : encore entière. Au-delà de la seconde borne, retenue ou pas, plus rien.
+    expect(magnificationFade(35, 0, 1)).toBe(1);
+    expect(magnificationFade(MAGNIFICATION_HELD_END_PX, 0, 1)).toBe(0);
+  });
+
+  it('crossfades instead of jumping, both ways', () => {
+    // À 7 px les deux règles s'opposent (0 et 1) : le poids suit exactement la retenue.
+    expect(magnificationFade(7, 0, 0.3)).toBeCloseTo(0.3, 12);
+    expect(nextMagnificationHold(1, false, HOLD_EASE_MS / 4)).toBeCloseTo(0.75);
+    expect(nextMagnificationHold(0, true, HOLD_EASE_MS / 4)).toBeCloseTo(0.25);
+    expect(nextMagnificationHold(0.4, true, 0)).toBe(0.4);
+    expect(nextMagnificationHold(0.9, true, 10 * HOLD_EASE_MS)).toBe(1);
+    expect(nextMagnificationHold(0.1, false, 10 * HOLD_EASE_MS)).toBe(0);
   });
 });
 

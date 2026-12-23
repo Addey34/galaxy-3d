@@ -16,6 +16,11 @@ import {
 } from '@/config/surfaceTilesets';
 import { cloudsOnScreen } from '@/core/cloudsOnScreen';
 import { cloudShellScale } from '@/core/cloudShellAltitude';
+import {
+  HOLD_RELEASED_SHARE,
+  magnificationHoldUniform,
+  nextMagnificationHold,
+} from '@/core/dataMagnification';
 import { cloudNearUniforms } from '@/components/surface/cloudShellMaterial';
 
 // Les nuages de près (GAL-EARTH-ATMOSPHERE-002) : `?cloud-near=0` rend la règle d'effacement (mesure A/B).
@@ -24,6 +29,11 @@ cloudNearUniforms.uCloudNear.value =
   new URLSearchParams(location.search).get('cloud-near') === '0'
     ? 0
     : 1;
+
+// La couche mondiale attend son relais (2026-12-23) : `?cloud-hold=0` rend l'effacement sans attendre (mesure A/B).
+const CLOUD_HOLD =
+  typeof location === 'undefined' ||
+  new URLSearchParams(location.search).get('cloud-hold') !== '0';
 
 // Le plafond vu d'en dessous (GAL-EARTH-ATMOSPHERE-003) : `?cloud-interior=0` le retire (mesure A/B sur le même build).
 const CLOUD_INTERIOR =
@@ -39,7 +49,7 @@ const CLOUD_INTERIOR =
  *
  * Ce qu'elle ne fait JAMAIS : poser une image d'un autre jour ou d'un autre instrument (une couche sans fiche
  * à 250 m, MODIS, la laisse éteinte), compléter un trou de fauchée, ajouter un détail. Une zone sans tuile
- * reste la couche mondiale.
+ * reste la couche mondiale, qui ne s'efface qu'une fois ces tuiles là (`magnificationHoldUniform`).
  */
 
 /** Au-delà, rien n'est demandé : la couche mondiale est encore pleine (son texel fait moins de 3 pixels). */
@@ -104,6 +114,8 @@ export function createCloudShell(options: {
    * y doublait le temps d'image (412 → 1 017 ms vers le ciel, Kerguelen, mesuré), sur un repli déjà à ~1 image/s.
    */
   interior?: boolean;
+  /** La couche mondiale attend-elle son relais ? Faux en RENDU LOGICIEL : la donnée retenue est lissée, au prix fort. */
+  hold?: boolean;
 }): CloudShell {
   const now = options.now ?? (() => performance.now());
   // Succès et échecs des requêtes de tuiles de la source COURANTE : c'est le signal d'une panne.
@@ -138,6 +150,20 @@ export function createCloudShell(options: {
   let hostFor: CloudShellEarth | null = null;
   let inBand = false;
 
+  // La couche mondiale est retenue tant que son relais ne couvre pas l'essentiel du champ. Relâchée UNE fois par
+  // source : à chaque niveau franchi la part couverte retombe, et la couche aurait clignoté.
+  const holds = CLOUD_HOLD && options.hold !== false;
+  let heldAt: number | null = null;
+  const holdGlobalLayer = (waiting: boolean): void => {
+    const t = now();
+    magnificationHoldUniform.value = nextMagnificationHold(
+      magnificationHoldUniform.value,
+      holds && waiting,
+      heldAt === null ? 0 : t - heldAt
+    );
+    heldAt = t;
+  };
+
   // Le MÊME objet tant que la source ne change pas : `attach` compare les jeux par identité, et un jeu
   // neuf à chaque image relancerait toute la génération (mesuré : 37 tuiles redemandées ~370 fois en 18 s).
   // L'état de la source y est attaché : depuis quand on attend, si une tuile a été peinte, si elle a échoué.
@@ -146,6 +172,7 @@ export function createCloudShell(options: {
     tileset: SurfaceTileset | undefined;
     waitingSince: number | null;
     painted: boolean;
+    relayed: boolean;
     unavailable: boolean;
   } | null = null;
   const sourceNow = () => {
@@ -165,6 +192,7 @@ export function createCloudShell(options: {
         tileset: cloudTilesetForSource('earth', id),
         waitingSince: null,
         painted: false,
+        relayed: false,
         unavailable: false,
       };
     }
@@ -172,7 +200,10 @@ export function createCloudShell(options: {
   };
   const withdraw = (): void => {
     inBand = false;
-    if (memo) memo.waitingSince = null;
+    if (memo) {
+      memo.waitingSince = null;
+      memo.relayed = false;
+    }
     engine.detach();
     // La coque mondiale retrouve son altitude d'orbite dès que la couche régionale se retire.
     host?.setShellScale(1);
@@ -196,6 +227,8 @@ export function createCloudShell(options: {
         source && !source.unavailable ? source.tileset : undefined;
       if (!source || !tileset || distanceInRadii >= ceiling) {
         withdraw();
+        // Pas de relais à attendre (hors de la bande, ou source en panne) : la règle ordinaire, en douceur.
+        holdGlobalLayer(false);
         return;
       }
       inBand = true;
@@ -213,7 +246,15 @@ export function createCloudShell(options: {
       host.setShellScale(cloudShellScale(cameraAltitudeKm, radiusKm, scale));
       engine.attach(host, tileset, radiusKm * scale, null);
       engine.update(camera, viewportHeightPx);
-      if ((engine.state?.painted ?? 0) > 0) source.painted = true;
+      const state = engine.state;
+      if (
+        state &&
+        state.requested > 0 &&
+        state.painted >= state.requested * HOLD_RELEASED_SHARE
+      )
+        source.relayed = true;
+      holdGlobalLayer(!source.relayed);
+      if ((state?.painted ?? 0) > 0) source.painted = true;
       if (source.painted) return;
       if (
         fetches.ok === 0 &&
@@ -252,8 +293,13 @@ export function createCloudShell(options: {
     },
     busy: () => engine.busyCount,
     recordFetch,
-    release: withdraw,
+    release: () => {
+      withdraw();
+      magnificationHoldUniform.value = 0;
+      heldAt = null;
+    },
     dispose: () => {
+      magnificationHoldUniform.value = 0;
       engine.dispose();
       host?.dispose();
       host = null;

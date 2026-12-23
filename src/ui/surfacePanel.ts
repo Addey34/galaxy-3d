@@ -943,6 +943,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
         maxConcurrentLoads: software ? 2 : 4,
       },
       interior: !software,
+      hold: !software,
     });
     chooseTileset = createDatedChooser({
       date: () => api.orbitalMechanics.simulationDate,
