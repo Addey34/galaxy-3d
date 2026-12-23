@@ -592,14 +592,16 @@ describe('ce que la première vue coûte réellement', () => {
     // 2026-10-15 : grille calée sur 10:46 TDB le 2017-09-15, et son segment autour de Saturne tient
     // alors au pas de 12 h au lieu de 6 h, 462 192 octets de moins en tout) ;
     // 63 930 816 quand Dimorphos est ramené à la fenêtre qu'Horizons sert (2026-11-03 : fin au
-    // 2027-06-29 au lieu du 2030-12-29, 61 392 octets de moins).
-    expect(shipped).toBe(63_930_816);
+    // 2027-06-29 au lieu du 2030-12-29, 61 392 octets de moins) ; 64 811 808 avec Torifune (2026-12-23, pas de 4 jours, 880 992 octets) ;
+    // 64 823 088 quand Hera va jusqu'au 2027-01-12 auprès de Didymos et Hayabusa2 jusqu'au 2027-03-04 (même jour).
+    expect(shipped).toBe(64_823_088);
     // 62 au lot 17, plus les 23 cibles de missions du 2026-10-04 et leurs deux satellites : une
     // requête par corps ; 90 avec les trois objets interstellaires (2026-10-08), couverts à
     // cette date ; 93 avec les trois sondes de l'ESA (2026-10-09), couvertes elles aussi.
     // 94 avec le segment de Juno autour de Jupiter (2026-10-11), qui couvre cette date. 98 avec
-    // Mars Express et ExoMars TGO (même jour) : chacun son fichier et sa phase autour de Mars.
-    expect(requests).toBe(98);
+    // Mars Express et ExoMars TGO (même jour) : chacun son fichier et sa phase autour de Mars. 99 avec
+    // Torifune (2026-12-23).
+    expect(requests).toBe(99);
     // Moins de 2 % de ce qui est livré aujourd'hui : c'est tout l'objet du lot.
     expect(bytes).toBeLessThan(shipped * 0.02);
     expect(bytes).toBeGreaterThan(500_000);

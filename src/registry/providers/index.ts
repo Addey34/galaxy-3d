@@ -58,6 +58,8 @@ import brown2010Orcus from './brown-2010-orcus.json';
 import grundy2018Patroclus from './grundy-2018-patroclus.json';
 import richardson2024Didymos from './richardson-2024-didymos.json';
 import farnhamThomas2013Hartley2 from './farnham-thomas-2013-hartley2.json';
+import jaxa2026Torifune from './jaxa-2026-torifune.json';
+import popescu2025Torifune from './popescu-2025-torifune.json';
 
 import horizonsBinary from './horizons-binary.json';
 import spkKernel from './spk.json';
@@ -127,6 +129,8 @@ export const FACT_SOURCE_PROVIDERS = {
   'grundy-2018-patroclus': asFactSource(grundy2018Patroclus),
   'richardson-2024-didymos': asFactSource(richardson2024Didymos),
   'farnham-thomas-2013-hartley2': asFactSource(farnhamThomas2013Hartley2),
+  'jaxa-2026-torifune': asFactSource(jaxa2026Torifune),
+  'popescu-2025-torifune': asFactSource(popescu2025Torifune),
 };
 
 /**

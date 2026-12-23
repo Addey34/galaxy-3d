@@ -102,6 +102,19 @@ describe('le relevé des survols contre le plan des rencontres', () => {
     }
   });
 
+  it('un rendez-vous n’est pas un survol : Hera accompagne Didymos, et tout survol publié passe à plus d’un km/s', () => {
+    // Sans sa phase auprès de Didymos (`core/satellitePhases.ts`), Hera le « survolait » à 0 km/s (2026-12-23).
+    expect(record.excluded).toContainEqual(
+      expect.objectContaining({
+        probe: 'hera',
+        body: 'didymos',
+        reason: 'phase',
+      })
+    );
+    for (const event of record.events)
+      expect(event.speedKmS, flybySlug(event)).toBeGreaterThan(1);
+  });
+
   it('refuse un relevé hors d’ordre, à chemin double ou sans méthode', () => {
     const [a, b] = record.events;
     expect(() => checkFlybyRecord({ ...record, events: [b!, a!] })).toThrow(

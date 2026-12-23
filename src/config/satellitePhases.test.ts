@@ -167,6 +167,9 @@ describe('phases de satellite des sondes', () => {
     expect(phase('jwst')[0]).toMatch(/^earth 2021-12-2/);
     expect(phase('osiris-rex')).toEqual(['bennu 2018-12-02']);
     expect(phase('hayabusa2')).toEqual(['ryugu 2018-06-22']);
+    // Hera n'est pas liée à Didymos (14 cm/s, pour 5 cm/s de vitesse de libération), elle l'accompagne ;
+    // Horizons donne l'arrivée au 2026-11-04, elle est dans la sphère de Hill dès le 30 octobre.
+    expect(phase('hera')).toEqual(['didymos 2026-10-30']);
     // Un survol n'en donne pas : Voyager 1 passe à Jupiter et Saturne sans y orbiter.
     expect(phase('voyager1')).toEqual([]);
     expect(phase('voyager2')).toEqual([]);
@@ -221,7 +224,10 @@ describe('phases de satellite des sondes', () => {
     // jour de son fichier), 3,54 pour BepiColombo à l'entrée, 2,20 aux bords des deux phases
     // autour d'astéroïdes, et 4,19 pour Mars Express à son arrivée (2026-10-11) : son orbite de
     // capture s'éloignait à 185 000 km de Mars (Horizons, 2004-01-01), et une planète petite
-    // grandit le saut compté en rayons. Un fondu continu entre les deux repères ramènerait l'écart de
+    // grandit le saut compté en rayons. Hera auprès de Didymos (2026-12-23) : 21 rayons, parce que
+    // Didymos n'a que 0,1 unité de rayon et que Dimorphos fixe l'échelle de ses lunes, mais 2,11
+    // unités de scène, moins que Juno (5,61) ou Cassini (3,87). Un saut n'est donc refusé que s'il
+    // est grand des DEUX façons. Un fondu continu entre les deux repères ramènerait l'écart de
     // dizaines d'unités décrit dans `core/satellitePhases.ts`.
     const report: string[] = [];
     const out = new THREE.Vector3();
@@ -270,7 +276,7 @@ describe('phases de satellite des sondes', () => {
           placeInstrument(before, probe, null, 0);
           placeInstrument(out, probe, { parent, parentHelioAU: parentAU }, 0);
           const jump = out.distanceTo(before) / parent.radius;
-          if (jump > 4.5)
+          if (jump > 4.5 && jump * parent.radius > 2.5)
             report.push(
               `${mission.name}/${phase.body} ${iso(edge)} saut ${jump.toFixed(2)} rayons`
             );

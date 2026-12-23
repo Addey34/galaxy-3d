@@ -56,7 +56,8 @@ export interface OrbitInsertion {
   retrieved: string;
 }
 
-type OrbitInsertionExclusion = 'boundAtEntry' | 'coverage' | 'unresolved';
+type OrbitInsertionExclusion =
+  'boundAtEntry' | 'companion' | 'coverage' | 'unresolved';
 
 export interface OrbitInsertionRecord {
   source: string;
@@ -104,6 +105,13 @@ const TEXT = {
     es: '{probe} en {body}: en la trayectoria publicada, ya está ligada cuando entra en la esfera de influencia, una captura balística sin instante de cruce que publicar.',
     'pt-BR':
       '{probe} em {body}: na trajetória publicada, ela já está ligada quando entra na esfera de influência, uma captura balística sem instante de passagem a publicar.',
+  },
+  companion: {
+    en: '{probe} at {body}: it flies alongside without being bound, on a trajectory its thrusters keep closing, because the gravity there is too weak to hold it.',
+    fr: '{probe} à {body} : elle l’accompagne sans être liée, sur une trajectoire que ses propulseurs referment, parce que la gravité y est trop faible pour la retenir.',
+    es: '{probe} en {body}: lo acompaña sin estar ligada, en una trayectoria que sus propulsores van cerrando, porque la gravedad allí es demasiado débil para retenerla.',
+    'pt-BR':
+      '{probe} em {body}: ela o acompanha sem estar ligada, em uma trajetória que seus propulsores vão fechando, porque a gravidade ali é fraca demais para retê-la.',
   },
   coverage: {
     en: '{probe} at {body}: the published trajectory ends before it is bound.',
@@ -549,7 +557,11 @@ export function checkOrbitInsertionRecord(
       throw new Error(`mise en orbite sans distance ou sans vitesse : ${slug}`);
   }
   for (const e of record.excluded)
-    if (!['boundAtEntry', 'coverage', 'unresolved'].includes(e.reason))
+    if (
+      !['boundAtEntry', 'companion', 'coverage', 'unresolved'].includes(
+        e.reason
+      )
+    )
       throw new Error(`écart sans raison connue : ${e.probe} / ${e.body}`);
   return record;
 }

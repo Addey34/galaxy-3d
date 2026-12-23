@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T16:05:50.411Z",
+ "generatedAt": "2026-12-23T21:52:30.577Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -16368,6 +16368,143 @@
    }
   },
   {
+   "body": "torifune",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "98943;",
+   "relative": false,
+   "radiusKm": 0.27,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.474,
+    "median": 1.775,
+    "p95": 19.02,
+    "max": 32.32
+   },
+   "radii": {
+    "mean": 16.57,
+    "median": 6.576,
+    "p95": 70.46,
+    "max": 119.7
+   }
+  },
+  {
+   "body": "torifune",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "98943;",
+   "relative": false,
+   "radiusKm": 0.27,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 963500,
+    "median": 767400,
+    "p95": 2375000,
+    "max": 2992000
+   },
+   "radii": {
+    "mean": 3569000,
+    "median": 2842000,
+    "p95": 8797000,
+    "max": 11080000
+   }
+  },
+  {
+   "body": "torifune",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "98943;",
+   "relative": false,
+   "radiusKm": 0.27,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 17410000,
+    "median": 16410000,
+    "p95": 34970000,
+    "max": 51960000
+   },
+   "radii": {
+    "mean": 64490000,
+    "median": 60790000,
+    "p95": 129500000,
+    "max": 192400000
+   }
+  },
+  {
+   "body": "torifune",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "98943;",
+   "relative": false,
+   "radiusKm": 0.27,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 100600000,
+    "median": 73220000,
+    "p95": 280900000,
+    "max": 298400000
+   },
+   "radii": {
+    "mean": 372600000,
+    "median": 271200000,
+    "p95": 1040000000,
+    "max": 1105000000
+   }
+  },
+  {
+   "body": "torifune",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "98943;",
+   "relative": false,
+   "radiusKm": 0.27,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.657,
+    "median": 0.7265,
+    "p95": 19.23,
+    "max": 34.88
+   },
+   "radii": {
+    "mean": 13.54,
+    "median": 2.691,
+    "p95": 71.22,
+    "max": 129.2
+   }
+  },
+  {
    "body": "arrokoth",
    "provider": "horizons-binary",
    "windowKind": "binary",
@@ -17522,9 +17659,9 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 2132,
-    "median": 0.2275,
-    "p95": 1461,
+    "mean": 1942,
+    "median": 0.2236,
+    "p95": 506.7,
     "max": 90500
    },
    "radii": null
@@ -17688,7 +17825,7 @@
    "provider": "horizons-binary",
    "windowKind": "binary",
    "windowFrom": "2014-12-06",
-   "windowTo": "2026-11-23",
+   "windowTo": "2027-03-03",
    "windowClipped": false,
    "target": "-37",
    "relative": false,
@@ -17698,10 +17835,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 169.6,
-    "median": 3.862,
-    "p95": 1727,
-    "max": 2630
+    "mean": 124.6,
+    "median": 5.732,
+    "p95": 172.2,
+    "max": 4918
    },
    "radii": null
   },
@@ -17789,7 +17926,7 @@
     "mean": 1.499,
     "median": 0.3101,
     "p95": 5.878,
-    "max": 19.35
+    "max": 19.34
    },
    "radii": null
   },
@@ -17808,7 +17945,7 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 0.01731,
+    "mean": 0.01733,
     "median": 0.003289,
     "p95": 0.06251,
     "max": 0.1743
@@ -17820,7 +17957,7 @@
    "provider": "horizons-binary",
    "windowKind": "binary",
    "windowFrom": "2024-10-09",
-   "windowTo": "2026-11-02",
+   "windowTo": "2027-01-11",
    "windowClipped": false,
    "target": "-91",
    "relative": false,
@@ -17830,10 +17967,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 1.812,
-    "median": 0.001392,
-    "p95": 0.07306,
-    "max": 86.51
+    "mean": 7.327,
+    "median": 0.001339,
+    "p95": 0.1468,
+    "max": 350.2
    },
    "radii": null
   },

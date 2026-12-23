@@ -28,6 +28,14 @@
  * Éducatif, sans l'écart décrit plus bas. Aucune planète ne remplit cette condition (Terre :
  * surface jusqu'à 153 000 km pour 1,5 million de km de sphère de Hill) ; Bennu et Ryugu, oui.
  *
+ * Une sonde peut aussi ACCOMPAGNER un corps sans y être liée : à 30 km de Didymos la vitesse de
+ * libération est de 5 cm/s, et Hera y avance à 14 cm/s, sur des arcs que ses propulseurs referment
+ * tous les trois ou quatre jours. Un jour passé dans la sphère de Hill à moins de
+ * `COMPANION_MAX_KM_S` du corps compte donc comme un jour lié. Sans cela (2026-12-23), Hera était
+ * cachée au centre de la sphère Éducatif de Didymos et passait pour le « survoler » à 0 km/s. Le
+ * plus lent des survols publiés (`src/seo/flybyEvents.json`) passe à plus d'un kilomètre par
+ * seconde, et le halo de JWST n'est pas concerné : il est lié par l'énergie.
+ *
  * Un survol reste donc héliocentrique, et peut traverser la sphère agrandie d'une planète
  * pendant quelques semaines : c'est la conséquence des tailles Éducatif, pas un repère faux.
  * L'étendre à un survol ferait jaillir l'objet à des dizaines d'unités de sa planète dès qu'il
@@ -39,6 +47,10 @@ import { MU_SUN_AU3_PER_DAY2 } from './twoBodyPropagation';
 
 /** Durée liée cumulée en deçà de laquelle un corps ne devient pas le repère d'une sonde. */
 const SATELLITE_MIN_BOUND_DAYS = 30;
+
+/** Vitesse relative (km/s) sous laquelle une sonde accompagne un corps au lieu de le survoler. */
+const COMPANION_MAX_KM_S = 0.01;
+const COMPANION_MAX_AU_PER_DAY = (COMPANION_MAX_KM_S * 86_400) / 149_597_870.7;
 
 /** Une phase : la sonde est le satellite de `body` de `fromMs` à `toMs` inclus. */
 export interface SatellitePhase {
@@ -120,7 +132,8 @@ export function deriveSatellitePhases(
         .sub(pm)
         .sub(bp.sub(bm))
         .divideScalar(2 * VELOCITY_HALF_STEP_DAYS);
-      if (v.lengthSq() / 2 - candidate.mu / d >= 0) continue;
+      const bound = v.lengthSq() / 2 - candidate.mu / d < 0;
+      if (!bound && v.length() >= COMPANION_MAX_AU_PER_DAY) continue;
       first ??= t;
       last = t;
       boundDays++;

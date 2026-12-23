@@ -6,6 +6,12 @@ import {
   DRIFT_GENERATORS,
   excerpt,
 } from '../../scripts/check-data-drift.mjs';
+import {
+  isLonger,
+  nodesToCompare,
+  parsePositions,
+  servedEndMs,
+} from '../../scripts/check-trajectory-coverage.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8')) as {
@@ -128,5 +134,53 @@ describe('guetteur de dérive des données : sa liste', () => {
     expect(workflow).toContain('scripts/check-data-drift.mjs');
     expect(workflow).toContain('data-drift');
     expect(workflow).toContain('schedule:');
+  });
+});
+
+describe('guetteur des trajectoires de sondes', () => {
+  // Refus RÉEL d'Horizons à une date lointaine, relevé le 2026-12-23 pour Hera.
+  const REFUSAL =
+    'No ephemeris for target "Hera (spacecraft)" after A.D. 2027-JAN-13 00:01:09.1843 TDB';
+  const at = (iso: string) => Date.parse(iso);
+
+  it('lit la fin servie dans le refus, et ne prend pas une panne pour une fin', () => {
+    expect(servedEndMs(REFUSAL)).toBe(at('2027-01-13T00:01:00Z'));
+    expect(servedEndMs('$$SOE\n$$EOE')).toBe(Infinity);
+    expect(() => servedEndMs('API ERROR: HTTP code 500')).toThrow(/sans fin/);
+  });
+
+  it('aurait signalé Hera et Hayabusa2, et laisse tranquille ce qui ne presse pas', () => {
+    const served = servedEndMs(REFUSAL);
+    // Hera s'arrêtait le 3 novembre : signalée dès qu'Horizons a servi la suite.
+    expect(isLonger(at('2026-11-03'), served, at('2026-12-21'))).toBe(true);
+    expect(isLonger(at('2027-01-12'), served, at('2026-12-23'))).toBe(false);
+    // Parker : Horizons va jusqu'en 2033, notre fichier jusqu'à fin 2029. Rien ne presse en 2026.
+    const parker = [at('2029-12-31'), at('2033-01-01')] as const;
+    expect(isLonger(...parker, at('2026-12-23'))).toBe(false);
+    expect(isLonger(...parker, at('2029-02-01'))).toBe(true);
+  });
+
+  it('ne compare que des nœuds que le fichier et Horizons couvrent tous les deux', () => {
+    const entry = { startJdTdb: 2461041.5, stepDays: 1, sampleCount: 400 }; // dès le 2026-01-01
+    const now = at('2026-12-23');
+    expect(nodesToCompare(entry, Infinity, now)).toEqual([356]);
+    expect(
+      nodesToCompare({ ...entry, sampleCount: 1000 }, Infinity, now)
+    ).toEqual([356, 446, 536, 721]);
+    expect(
+      nodesToCompare({ ...entry, sampleCount: 1000 }, at('2027-01-12'), now)
+    ).toEqual([356]);
+    expect(
+      nodesToCompare({ ...entry, sampleCount: 10 }, Infinity, now)
+    ).toEqual([]);
+  });
+
+  it('lit les positions d’une table CSV et refuse une réponse sans table', () => {
+    const row =
+      '2461397.5, A.D. 2026-Dec-23 00:00:00.0000, 1.5E+00, -2.0E-01, 3.0E-02,';
+    expect(parsePositions(`x\n$$SOE\n${row}\n$$EOE`)).toEqual([
+      [1.5, -0.2, 0.03],
+    ]);
+    expect(() => parsePositions('Too many requests')).toThrow(/sans table/);
   });
 });

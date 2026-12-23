@@ -81,7 +81,12 @@ type ShapeGapReason =
    * d'élévation de la seule face imagée. Importer l'un ferait passer une moitié de corps pour un
    * corps. Borrelly, relu le 2026-12-03 : l'hôte du PDS SBN répond de nouveau (200, témoin 404).
    */
-  | 'partial-coverage-only';
+  | 'partial-coverage-only'
+  /**
+   * L'agence de la mission a une forme, mais ne l'a pas publiée (`source`) : Torifune, survolé le 5 juillet 2026.
+   * Distinct de l'absence cherchée, parce que celui-ci se refermera de lui-même : relire l'archive nommée.
+   */
+  | 'mission-model-not-released';
 
 export interface ShapeModelGap {
   /** Nom du corps au catalogue. */
@@ -146,6 +151,17 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   // ajusté sur des occultations (Buie et al. 2015), ce qui n'est pas un maillage. Didymos et
   // Dimorphos sont sortis d'ici à la vague 4, lus en DSK chez NAIF.
   { body: 'menoetius', radiusKm: 54, reason: 'not-found-in-registries' },
+  // Torifune (2026-12-23) : le communiqué de la JAXA parle du « shape model » de son équipe, susceptible d'être révisé,
+  // et aucun fichier n'est servi. Ni le registre du PDS (témoin : Ryugu, trouvé) ni la table des astéroïdes de DAMIT
+  // (témoin : Apophis, trouvé) ne connaissent ce corps. Fatka et al. 2026 (arXiv 2607.03276) ont calculé un modèle convexe
+  // d'AVANT le survol ; ils n'en déposent que les paramètres, au CDS, et le disent aveugle aux creux.
+  {
+    body: 'torifune',
+    radiusKm: 0.27,
+    reason: 'mission-model-not-released',
+    source:
+      "JAXA, modele cite par le communique du 30 juillet 2026, absent de l'archive DARTS de Hayabusa2",
+  },
 ];
 
 /** Les collections interrogées, pour que la prochaine recherche parte d'où celle-ci s'arrête. */
@@ -177,6 +193,8 @@ export const SHAPE_COLLECTIONS_SEARCHED: readonly string[] = [
   // `pds4-nh_derived:plutosystem_geophysics` ne nomment que Pluton et Charon ; l'archive SPICE de Lucy chez NAIF
   // (`spice_kernels/dsk/`) ne porte que Donaldjohanson, aucun fichier pour Dinkinesh.
   'pdssbn.astro.umd.edu/holdings/ (index entier), NH plutosystem_geophysics (dtm, albedo, mosaic), NAIF Lucy dsk/',
+  // 2026-12-23, pour Torifune : /pub/hayabusa2/ de DARTS (shape/ et paper/), Ryugu seul ; DAMIT, table `asteroids` relue.
+  'data.darts.isas.jaxa.jp/pub/hayabusa2/ (shape/, paper/)',
 ];
 
 /** Ce qu'on dit d'un manque, en une ligne, pour l'inventaire. */
@@ -198,5 +216,7 @@ export function shapeGapLine(gap: ShapeModelGap): string {
       return `jeu servi sans licence declaree, non importe : ${gap.source}`;
     case 'partial-coverage-only':
       return `jeu servi, mais pas un maillage ferme : ${gap.source}`;
+    case 'mission-model-not-released':
+      return `modele de la mission, pas encore publie : ${gap.source}`;
   }
 }

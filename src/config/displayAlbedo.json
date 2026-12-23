@@ -59,6 +59,8 @@
     "apophis": 0.19231,
     "arrokoth": 0.19231,
     "tempel-1": 0.19231,
+    "wild-2": 0.19231,
+    "hartley-2": 0.19231,
     "churyumov-gerasimenko": 0.19291
   },
   "albedos": {
@@ -119,6 +121,8 @@
     "apophis": 0.35,
     "arrokoth": 0.21,
     "tempel-1": 0.05,
+    "wild-2": 0.03,
+    "hartley-2": 0.028,
     "churyumov-gerasimenko": 0.065
   },
   "rows": [
@@ -871,6 +875,12 @@
       "gain": 0.19231
     },
     {
+      "body": "torifune",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture ni couleur cuite : la teinte de repli de la fiche"
+    },
+    {
       "body": "arrokoth",
       "rule": "baked",
       "albedo": 0.21,
@@ -890,15 +900,15 @@
     },
     {
       "body": "wild-2",
-      "rule": "excluded",
-      "exclusion": "noColour",
-      "reason": "ni texture ni couleur cuite : la teinte de repli de la fiche"
+      "rule": "baked",
+      "albedo": 0.03,
+      "gain": 0.19231
     },
     {
       "body": "hartley-2",
-      "rule": "excluded",
-      "exclusion": "noColour",
-      "reason": "ni texture ni couleur cuite : la teinte de repli de la fiche"
+      "rule": "baked",
+      "albedo": 0.028,
+      "gain": 0.19231
     },
     {
       "body": "churyumov-gerasimenko",

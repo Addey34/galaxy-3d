@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-22T16:03:28.484Z",
+  "generatedAt": "2026-12-23T21:29:34.437Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -308,7 +308,7 @@
       "sampleCount": 11174
     },
     "parker-solar-probe": {
-      "file": "parker-solar-probe.c5228796e86c.bin",
+      "file": "parker-solar-probe.5419a7f9b882.bin",
       "target": "-96",
       "center": "sun",
       "startJdTdb": 2458343.5,
@@ -372,12 +372,12 @@
       "sampleCount": 1235
     },
     "hayabusa2": {
-      "file": "hayabusa2.dff56b2da46d.bin",
+      "file": "hayabusa2.fb3d67a3c81e.bin",
       "target": "-37",
       "center": "sun",
       "startJdTdb": 2456996.5,
       "stepDays": 4,
-      "sampleCount": 1094
+      "sampleCount": 1119
     },
     "jupiter": {
       "file": "jupiter.45491bed4d65.bin",
@@ -851,7 +851,7 @@
       "sampleCount": 3654
     },
     "solar-orbiter": {
-      "file": "solar-orbiter.2f1b39e08cd2.bin",
+      "file": "solar-orbiter.0b005e3d038d.bin",
       "target": "-144",
       "center": "sun",
       "startJdTdb": 2458890.5,
@@ -859,7 +859,7 @@
       "sampleCount": 3935
     },
     "juice": {
-      "file": "juice.f9d5ee8a2496.bin",
+      "file": "juice.ef5f89d2f4a0.bin",
       "target": "-28",
       "center": "sun",
       "startJdTdb": 2460049.5,
@@ -867,12 +867,12 @@
       "sampleCount": 3019
     },
     "hera": {
-      "file": "hera.02ba1219670f.bin",
+      "file": "hera.2cd19d0254fd.bin",
       "target": "-91",
       "center": "sun",
       "startJdTdb": 2460591.5,
       "stepDays": 1,
-      "sampleCount": 757
+      "sampleCount": 827
     },
     "bepicolombo--earth-2018-10-22": {
       "file": "bepicolombo--earth-2018-10-22.4a9c417ba99b.bin",
@@ -1045,7 +1045,7 @@
       "flyby": true
     },
     "hera--earth-2024-10-08": {
-      "file": "hera--earth-2024-10-08.2a107e671b8a.bin",
+      "file": "hera--earth-2024-10-08.b4c8dc39ee35.bin",
       "target": "-91",
       "center": "earth",
       "startJdTdb": 2460591.5,
@@ -1055,7 +1055,7 @@
       "flyby": true
     },
     "hera--mars-2025-03-12": {
-      "file": "hera--mars-2025-03-12.b66a447e7f77.bin",
+      "file": "hera--mars-2025-03-12.8bfe045e7ae7.bin",
       "target": "-91",
       "center": "mars",
       "startJdTdb": 2460746.458333333,
@@ -1098,7 +1098,7 @@
       "flyby": true
     },
     "juice--earth-2026-09-28": {
-      "file": "juice--earth-2026-09-28.13df3e0a8910.bin",
+      "file": "juice--earth-2026-09-28.4b256342f981.bin",
       "target": "-28",
       "center": "earth",
       "startJdTdb": 2461310.833333333,
@@ -1108,7 +1108,7 @@
       "flyby": true
     },
     "juice--earth-2029-01-17": {
-      "file": "juice--earth-2029-01-17.5c1942cf5398.bin",
+      "file": "juice--earth-2029-01-17.358389c30949.bin",
       "target": "-28",
       "center": "earth",
       "startJdTdb": 2462153.041666667,
@@ -1408,7 +1408,7 @@
       "flyby": true
     },
     "solar-orbiter--venus-2026-12-24": {
-      "file": "solar-orbiter--venus-2026-12-24.2cdb9c168675.bin",
+      "file": "solar-orbiter--venus-2026-12-24.8f334742ad1a.bin",
       "target": "-144",
       "center": "venus",
       "startJdTdb": 2461398.416666667,
@@ -1418,7 +1418,7 @@
       "flyby": true
     },
     "solar-orbiter--venus-2028-03-18": {
-      "file": "solar-orbiter--venus-2028-03-18.6d9ad1c30e67.bin",
+      "file": "solar-orbiter--venus-2028-03-18.2d43ca05be13.bin",
       "target": "-144",
       "center": "venus",
       "startJdTdb": 2461848.333333333,
@@ -1428,7 +1428,7 @@
       "flyby": true
     },
     "solar-orbiter--venus-2029-06-10": {
-      "file": "solar-orbiter--venus-2029-06-10.6170d7d98344.bin",
+      "file": "solar-orbiter--venus-2029-06-10.c6bf80fb3a85.bin",
       "target": "-144",
       "center": "venus",
       "startJdTdb": 2462297.625,
@@ -1438,7 +1438,7 @@
       "flyby": true
     },
     "solar-orbiter--venus-2030-09-03": {
-      "file": "solar-orbiter--venus-2030-09-03.52c588fbf382.bin",
+      "file": "solar-orbiter--venus-2030-09-03.7f798720385a.bin",
       "target": "-144",
       "center": "venus",
       "startJdTdb": 2462747.291666667,
@@ -1518,7 +1518,7 @@
       "flyby": true
     },
     "juno--jupiter-2024-10-22": {
-      "file": "juno--jupiter-2024-10-22.5e49c89aa777.bin",
+      "file": "juno--jupiter-2024-10-22.b62a99a19457.bin",
       "target": "-61",
       "center": "jupiter",
       "startJdTdb": 2457573.416666667,
@@ -1538,19 +1538,6 @@
       "sampleCount": 17,
       "segmentOf": "voyager1",
       "flyby": true
-    },
-    "hera--didymos-2026-11-02": {
-      "file": "hera--didymos-2026-11-02.1a8ef03c44ea.bin",
-      "target": "-91",
-      "center": "didymos",
-      "startJdTdb": 2461344.416666667,
-      "stepDays": 0.5,
-      "sampleCount": 4,
-      "impulses": [
-        2461344.586806,
-        2461345.663677
-      ],
-      "segmentOf": "hera"
     },
     "new-horizons--pluto-2015-07-14": {
       "file": "new-horizons--pluto-2015-07-14.6186c43a5357.bin",
@@ -2751,7 +2738,7 @@
       "flyby": true
     },
     "mars-express--mars-2004-06-28": {
-      "file": "mars-express--mars-2004-06-28.9a36d31441fe.bin",
+      "file": "mars-express--mars-2004-06-28.15b5173f2cdc.bin",
       "target": "-41",
       "center": "mars",
       "startJdTdb": 2452997.5,
@@ -3060,6 +3047,48 @@
         2458011.944442
       ],
       "segmentOf": "cassini"
+    },
+    "torifune": {
+      "file": "torifune.698369af843e.bin",
+      "target": "98943;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "hera--didymos-2026-12-07": {
+      "file": "hera--didymos-2026-12-07.eeb7a120959d.bin",
+      "target": "-91",
+      "center": "didymos",
+      "startJdTdb": 2461344.416666667,
+      "stepDays": 0.5,
+      "sampleCount": 144,
+      "impulses": [
+        2461344.586806,
+        2461345.663677,
+        2461346.205083,
+        2461348.545142,
+        2461351.545139,
+        2461355.545137,
+        2461358.54514,
+        2461362.54514,
+        2461365.545137,
+        2461369.545135,
+        2461372.545143,
+        2461376.54514,
+        2461379.54514,
+        2461383.545139,
+        2461386.545139,
+        2461390.545139,
+        2461393.545137,
+        2461397.545141,
+        2461400.545142,
+        2461404.545138,
+        2461407.545138,
+        2461411.545141,
+        2461414.545139
+      ],
+      "segmentOf": "hera"
     }
   }
 }

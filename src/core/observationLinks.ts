@@ -65,10 +65,13 @@ export interface ObservationData {
   neighbourhoodBody?: string;
   /**
    * Les phases où une sonde est le satellite d'un corps (`SpacecraftMission.satelliteOf`, dérivées des
-   * binaires) : elles DATENT une relation « mission » que l'index ne date pas (Hayabusa2 à Ryugu).
+   * binaires) : elles DATENT une relation « mission » que l'index ne date pas (Hayabusa2 à Ryugu). `proof` :
+   * la phase PROUVE à elle seule la relation. C'est le cas autour d'un petit corps, où une sonde ne passe pas
+   * des semaines par hasard (Hera auprès de Didymos, absente du registre du PDS) ; pas autour d'une planète,
+   * où la preuve est une mise en orbite (JWST, à L2, a une phase autour de la Terre sans être à la Terre).
    */
   phases?: Readonly<
-    Record<string, readonly { body: string; fromMs: number }[]>
+    Record<string, readonly { body: string; fromMs: number; proof?: boolean }[]>
   >;
 }
 
@@ -105,6 +108,15 @@ function probeBodyPairs(
         at: phase ? new Date(phase.fromMs).toISOString() : null,
       });
     }
+  for (const [probe, list] of Object.entries(phases))
+    for (const phase of list)
+      if (phase.proof)
+        out.push({
+          probe,
+          body: phase.body,
+          relation: 'mission',
+          at: new Date(phase.fromMs).toISOString(),
+        });
   // Une seule ligne par couple, la plus forte ; à force égale, la plus ancienne.
   const best = new Map<string, (typeof out)[number]>();
   for (const pair of out) {

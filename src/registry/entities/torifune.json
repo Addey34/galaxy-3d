@@ -1,0 +1,99 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "torifune",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "elements": {
+    "displayName": {
+      "en": "Torifune",
+      "fr": "Torifune",
+      "es": "Torifune",
+      "pt-BR": "Torifune"
+    },
+    "a": 1.032174072381107,
+    "e": 0.2192062975699047,
+    "iDeg": 4.808513749575127,
+    "omDeg": 75.3575764089098,
+    "wDeg": 179.4032253371853,
+    "maDeg": 179.2768795823728,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd98ca6",
+    "fallbackColor": "0x808080",
+    "description": {
+      "en": "A near-Earth asteroid about 540 metres across on average, longer than it is wide: about 840 metres by 340. Japan’s Hayabusa2 flew past it on 5 July 2026, about 400 metres from its surface.",
+      "fr": "Un astéroïde proche de la Terre d’environ 540 mètres en moyenne, plus long que large : environ 840 mètres sur 340. La sonde japonaise Hayabusa2 l’a survolé le 5 juillet 2026, à environ 400 mètres de sa surface.",
+      "es": "Un asteroide cercano a la Tierra de unos 540 metros de media, más largo que ancho: unos 840 metros por 340. La sonda japonesa Hayabusa2 lo sobrevoló el 5 de julio de 2026, a unos 400 metros de su superficie.",
+      "pt-BR": "Um asteroide próximo da Terra com cerca de 540 metros em média, mais comprido do que largo: cerca de 840 metros por 340. A sonda japonesa Hayabusa2 passou por ele em 5 de julho de 2026, a cerca de 400 metros da sua superfície."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/98943_Torifune",
+      "fr": "https://fr.wikipedia.org/wiki/(98943)_Torifune"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 0.54
+      },
+      "source": "jaxa-2026-torifune",
+      "method": "derived",
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-23",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 5,
+      "source": "popescu-2025-torifune",
+      "method": "measured",
+      "uncertainty": {
+        "$deg": 3
+      }
+    },
+    "rotationPeriod": {
+      "value": 5.021516,
+      "source": "popescu-2025-torifune",
+      "method": "measured",
+      "uncertainty": 0.000106
+    }
+  },
+  "notes": {
+    "": "Premier astéroïde de la mission prolongée de Hayabusa2, ajouté au catalogue le 2026-12-23. Taille, grand axe, petit axe et distance du survol : communiqué de la JAXA du 30 juillet 2026, qui prévient que ces nombres peuvent changer si le modèle de forme est révisé.",
+    "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '98943;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10), solution JPL#322 du 30 mars 2026, donc d'AVANT le survol.",
+    "radiusKm": "La SBDB ne publie ni diamètre ni albédo (relu le 2026-12-23). Les tailles d'avant le survol vont de 337 m (NEOWISE, arXiv 2512.08181) à 465 m (Spitzer, arXiv 2407.13017) ; la JAXA a mesuré 540 m de diamètre moyen sur place.",
+    "rotationPeriod": "La SBDB recopie encore 5,0159 h (LCDB 2023). Trois études depuis 2024 s'accordent sur 5,0212 à 5,0215 h : on cite celle qui publie aussi l'obliquité.",
+    "fallbackColor": "Gris de l'albédo géométrique 0,216 ± 0,016 de Fornasier et al. 2024 (arXiv 2407.13017), même règle que les autres cibles de missions (réflectance en sRGB). Ce n'est pas une mesure de couleur."
+  }
+}

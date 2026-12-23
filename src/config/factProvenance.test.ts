@@ -20,6 +20,7 @@ import {
   NAME_FACTS,
   TIME_VARYING_FACTS,
   bodyFact,
+  displayedUncertainty,
   factValue,
 } from '@/core/bodyFacts';
 import { NAVIGABLE_TARGETS } from './navigable';
@@ -95,6 +96,19 @@ describe('faits affichés : provenance obligatoire', () => {
       unsourced,
       'valeurs affichables sans provenance : citer la source (realData.sources) ou déclarer NOT_YET_SOURCED'
     ).toEqual([]);
+  });
+
+  it('une incertitude affichée est dans l’unité de sa valeur : jamais plus grande qu’elle', () => {
+    // L'obliquité vit en radians et se publie en degrés : « 5 ± 3 » recopié tel quel aurait affiché
+    // « 5° (± 3 438 %) » sur la fiche de Torifune, sans qu'aucune autre garde ne le voie (2026-12-23).
+    const wrong: string[] = [];
+    for (const { name, cfg } of bodies)
+      for (const field of FIELDS) {
+        const relative = displayedUncertainty(bodyFact(cfg, field));
+        if (relative !== null && relative > 1)
+          wrong.push(`${name}.${field} : ± ${Math.round(relative * 100)} %`);
+      }
+    expect(wrong).toEqual([]);
   });
 
   it('ne cite qu’une source du registre, jamais Wikipédia', () => {
@@ -405,6 +419,28 @@ const ARTICLE_VALUES: Record<
       massKg: {
         value: 6.32e20,
         quote: 'system mass of 6.32+- 0.01 X 10^20 kg',
+      },
+    },
+  },
+  'jaxa-2026-torifune': {
+    torifune: {
+      radiusKm: {
+        value: 540 / 2 / 1000,
+        quote:
+          'Torifune is estimated to have a major axis of approximately 840 m, a minor axis of approximately 340 m, and an average diameter of 540 m.',
+      },
+    },
+  },
+  'popescu-2025-torifune': {
+    torifune: {
+      rotationPeriod: {
+        value: 5.021516,
+        quote: 'rotation period $P~=~5.021516\\pm0.000106$ h',
+      },
+      axialTilt: {
+        value: 5 * D2R,
+        quote:
+          '$ε= 5^{\\circ} \\pm 3^{\\circ}$ which indicate a prograde rotation',
       },
     },
   },

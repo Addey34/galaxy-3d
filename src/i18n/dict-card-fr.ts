@@ -1884,6 +1884,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     '{craft}, {kind} ({body}) : aucune date donnée, {reason}.',
   'journal.reason.boundAtEntry':
     'la sonde est déjà liée en entrant dans la sphère d’influence',
+  'journal.reason.companion':
+    'la sonde accompagne ce corps sans être liée par sa gravité',
   'journal.reason.coverage': 'la trajectoire publiée s’arrête avant',
   'journal.reason.unresolved': 'la trajectoire servie ne le résout pas',
   'journal.instruments': 'Instruments et investigations',

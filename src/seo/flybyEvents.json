@@ -617,8 +617,8 @@
     {
       "probe": "hera",
       "body": "didymos",
-      "planAt": "2026-11-02T23:43:00.000Z",
-      "reason": "edge"
+      "planAt": "2026-12-07T04:13:00.000Z",
+      "reason": "phase"
     },
     {
       "probe": "juice",

@@ -9,10 +9,10 @@
     "pt-BR": "Hera"
   },
   "description": {
-    "en": "Launched in 2024, on its way to the asteroid Didymos and its moon Dimorphos, to study what NASA’s DART impact left behind.",
-    "fr": "Lancée en 2024, en route vers l’astéroïde Didymos et sa lune Dimorphos, pour étudier ce qu’a laissé l’impact de DART, la sonde de la NASA.",
-    "es": "Lanzada en 2024, camino del asteroide Didymos y de su luna Dimorphos, para estudiar lo que dejó el impacto de DART, la sonda de la NASA.",
-    "pt-BR": "Lançada em 2024, a caminho do asteroide Didymos e de sua lua Dimorphos, para estudar o que deixou o impacto da DART, a sonda da NASA."
+    "en": "Launched in 2024, at the asteroid Didymos and its moon Dimorphos since November 2026, to study what NASA’s DART impact left behind. After 1 November 2026 the trajectory shown is a prediction: since mid-December, ESA has flown the probe closer than it says.",
+    "fr": "Lancée en 2024, auprès de l’astéroïde Didymos et de sa lune Dimorphos depuis novembre 2026, pour étudier ce qu’a laissé l’impact de DART, la sonde de la NASA. Après le 1er novembre 2026, la trajectoire montrée est une prédiction : depuis la mi-décembre, l’ESA fait voler la sonde plus près qu’elle ne le dit.",
+    "es": "Lanzada en 2024, junto al asteroide Didymos y su luna Dimorphos desde noviembre de 2026, para estudiar lo que dejó el impacto de DART, la sonda de la NASA. Después del 1 de noviembre de 2026 la trayectoria mostrada es una predicción: desde mediados de diciembre, la ESA hace volar la sonda más cerca de lo que esta indica.",
+    "pt-BR": "Lançada em 2024, junto ao asteroide Didymos e à sua lua Dimorphos desde novembro de 2026, para estudar o que deixou o impacto da DART, a sonda da NASA. Depois de 1 de novembro de 2026 a trajetória mostrada é uma previsão: desde meados de dezembro, a ESA faz a sonda voar mais perto do que ela indica."
   },
   "launchDate": "2024-10-07",
   "color": "0xff7ab0",
@@ -44,12 +44,19 @@
       "citation": "Horizons -91: \"1801 kg fully fueled\""
     }
   },
+  "satelliteOf": [
+    {
+      "body": "didymos",
+      "from": "2026-10-30T00:00:00Z",
+      "to": "2027-01-12T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [
         [
           "2024-10-08T00:00:00Z",
-          "2026-11-03T00:00:00Z"
+          "2027-01-12T00:00:00Z"
         ]
       ]
     }

@@ -7,6 +7,8 @@ import { flattenBodies } from './catalog';
 import { craftModelFor } from './craftModels';
 import type { TourStep } from '@/core/tourEngine';
 import { MISSION_DATE_TOLERANCE_MS } from '@/core/missionEvents';
+import { KM_PER_AU } from '@/core/scaleTransition';
+import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import {
   EPHEMERIS_SEGMENTS,
   MISSION_INDEX,
@@ -52,6 +54,7 @@ const MISSION_TOURS = [
   'bepicolombo-mercury',
   'juice-jupiter-assists',
   'hayabusa2-ryugu-return',
+  'hera-didymos',
 ] as const;
 /** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
 const MODELLESS_TOURS = [
@@ -59,6 +62,7 @@ const MODELLESS_TOURS = [
   'bepicolombo-mercury',
   'juice-jupiter-assists',
   'hayabusa2-ryugu-return',
+  'hera-didymos',
 ] as const;
 
 const script = (id: string) => {
@@ -874,17 +878,120 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
       expect(allText(id, locale), locale).toMatch(words[locale]);
   });
 
-  it('Hayabusa2 : le survol de Torifune est attribué à la JAXA, et raconté tant que l’astéroïde n’est pas au catalogue', () => {
+  it('Hayabusa2 : le survol de Torifune cite la JAXA, et la visite dit ce que Galaxy ne montre pas', () => {
     const id = 'hayabusa2-ryugu-return';
-    // Communiqué du 30 juillet 2026 : « approximately 744 m » du centre, « approximately 400 m » de la surface.
-    expectEverywhere(id, /(?<!\d)744 m(?!\w)/);
-    expectEverywhere(id, /(?<!\d)400 m(?!\w)/);
+    const steps = script(id).steps;
+    const pass = steps.findIndex(
+      (s) => s.kind === 'flyTo' && s.body === 'torifune'
+    );
+    const before = steps[pass - 1];
+    if (before?.kind !== 'jumpToDate')
+      throw new Error('date du survol absente');
+
+    // Les nombres de la JAXA sont ceux du communiqué que le relevé de faits a retrouvé mot pour mot.
+    const quotes = readJson<{
+      articles: Record<string, { verifiedQuotes: string[] }>;
+    }>('src/config/factSources.snapshot.json').articles['jaxa-2026-torifune']!
+      .verifiedQuotes;
+    for (const meters of [744, 400, 840, 540]) {
+      expect(quotes.join(' ')).toMatch(
+        new RegExp(`(?<!\\d)${meters} m(?!\\w)`)
+      );
+      expectEverywhere(id, new RegExp(`(?<!\\d)${meters} m(?!\\w)`));
+    }
+    expect(radiusOf('torifune')).toBe(540 / 2 / 1000);
     expectEverywhere(id, /JAXA/);
-    // Le jour où Torifune entre au catalogue, la phrase « pas au catalogue » devient fausse : ce test le dira.
-    expect([bodies.has('ryugu'), bodies.has('torifune')]).toEqual([
-      true,
-      false,
+    expectEverywhere(id, clock(before.date.toISOString()));
+
+    // « Environ 30 km » est ce que la scène place vraiment, et l'instant est bien celui du passage au plus près.
+    const service = horizonsServiceFromDisk();
+    const distanceKm = (minutes: number) => {
+      const at = new Date(before.date.getTime() + minutes * 60_000);
+      const probe = service.getHeliocentricAU('hayabusa2', at);
+      const asteroid = service.getHeliocentricAU('torifune', at);
+      if (!probe || !asteroid) throw new Error('position absente');
+      return probe.distanceTo(asteroid) * KM_PER_AU;
+    };
+    const served = distanceKm(0);
+    expect(Math.round(served / 10) * 10).toBe(30);
+    expectEverywhere(id, /(?<!\d)30 km(?!\w)/);
+    for (const minutes of [-60, -1, 1, 60])
+      expect(distanceKm(minutes)).toBeGreaterThan(served);
+    // Le jour où un modèle de forme est livré, « aucun modèle de forme n'est encore publié » devient faux.
+    expect(bodies.get('torifune')?.model).toBeUndefined();
+  });
+
+  it('Hera : impact, survol de Mars, arrivée et limite de la trajectoire sont relus dans ce qui est livré', () => {
+    const id = 'hera-didymos';
+    const steps = script(id).steps;
+    const TT_MINUS_UTC = 32.184 + 37;
+    const segment = 'hera--didymos-2026-12-07';
+    const jumps = steps.flatMap((s) =>
+      s.kind === 'jumpToDate' ? [s.date.toISOString()] : []
+    );
+    expect(jumps).toEqual([
+      '2022-09-26T23:14:24.000Z',
+      '2026-11-04T00:00:00.000Z',
+      '2026-12-07T04:22:00.000Z',
     ]);
+
+    // DART : l'instant est l'impulsion du fichier de Dimorphos, les deux périodes celles de Richardson et al. 2024.
+    const impact = EPHEMERIS_SEGMENTS['dimorphos']!.impulses![0]!;
+    expect(
+      Math.abs(jdTdb(new Date(jumps[0]!), TT_MINUS_UTC) - impact) * 86_400
+    ).toBeLessThan(1);
+    const snapshot = readJson<{
+      articles: Record<string, { verifiedQuotes: string[] }>;
+      horizonsObjectData: Record<string, { text: string }>;
+    }>('src/config/factSources.snapshot.json');
+    const periods = snapshot.articles[
+      'richardson-2024-didymos'
+    ]!.verifiedQuotes.find((q) => q.startsWith('Mutual Orbital Period'))!
+      .match(/\d+\.\d+(?= ±)/g)!
+      .map(Number);
+    const hm = (hours: number) =>
+      `${Math.floor(hours)} h ${Math.round((hours % 1) * 60)} min`;
+    expectEverywhere(id, hm(periods.at(-2)!));
+    expectEverywhere(id, hm(periods.at(-1)!));
+    expect(Math.round((periods.at(-2)! - periods.at(-1)!) * 60)).toBe(33);
+    for (const locale of LOCALES)
+      expect(
+        bodies.get('dimorphos')!.realData!.description![locale],
+        locale
+      ).toMatch(/(?<!\d)33 min/);
+
+    const mars = flybyOf(id, 'hera', 'mars');
+    expectEverywhere(id, clock(mars.closestAt));
+    expectEverywhere(id, numberPattern(mars.closestKm, 0));
+    expectEverywhere(id, numberPattern(mars.speedKmS, 2));
+
+    // Arrivée : le jour est celui de la page d'Horizons, la distance et la vitesse celles du fichier servi.
+    const page = snapshot.horizonsObjectData['hera']!.text;
+    expect(page).toContain('2026-Nov-04 : Didymos/Dimorphos system arrival');
+    const km = (iso: string) =>
+      segmentDistanceKm(segment, new Date(iso), TT_MINUS_UTC);
+    expect(Math.round(km(jumps[1]!))).toBe(32);
+    expectEverywhere(id, /(?<!\d)32 km/);
+    expectEverywhere(id, /(?<!\d)14 cm\/s/);
+    // « Tous les trois, puis quatre jours » (ESA) : c'est aussi le rythme des manœuvres du fichier.
+    const burns = EPHEMERIS_SEGMENTS[segment]!.impulses!.slice(3);
+    const gaps = burns.slice(1).map((t, i) => Math.round(t - burns[i]!));
+    expect(gaps.length).toBeGreaterThan(15);
+    for (const [i, gap] of gaps.entries())
+      expect(gap + (gaps[i + 1] ?? 7 - gap), `écart ${i}`).toBe(7);
+
+    // La limite : le jour où Horizons sert une solution postérieure au 1er novembre, ou la vraie distance du
+    // 13 décembre (environ 17 km pour l'ESA), cette légende et la fiche de Hera sont à réécrire.
+    expect(page).toContain('trajectory through 2026-Nov-01. Prediction');
+    expect(Math.round(km(jumps[2]!))).toBe(26);
+    expectEverywhere(id, /(?<!\d)26 km/);
+    for (const iso of ['2026-12-13T12:00:00Z', '2026-12-14T00:25:00Z'])
+      expect(Math.abs(km(iso) - 28), iso).toBeLessThan(1.5);
+    expectEverywhere(id, /(?<!\d)28 km/);
+    expectEverywhere(id, /(?<!\d)17 km/);
+    expectEverywhere(id, numberPattern(13.8, 1));
+    // Le modèle de Dimorphos est celui de DART, donc d'avant l'impact : sans cela, le cratère serait à montrer.
+    expect(bodies.get('dimorphos')!.model!.credit!.en).toContain('DART DRACO');
   });
 
   it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {
@@ -964,5 +1071,6 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     expect(launch('solar-orbiter')).toBe('2020-02-10');
     expect(launch('bepicolombo')).toBe('2018-10-20');
     expect(launch('juice')).toBe('2023-04-14');
+    expect(launch('hera')).toBe('2024-10-07');
   });
 });

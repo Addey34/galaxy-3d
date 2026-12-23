@@ -137,6 +137,13 @@ const MARKERS = [
     what: 'page NASA Science',
   },
   {
+    prefix: 'https://global.jaxa.jp/press/',
+    // Lu le 2026-12-23 : un communiqué porte sa date de publication, « July 30, 2026 (JST) ». Témoin : une adresse
+    // qui n'existe pas rend 404 sans elle.
+    marker: () => '(JST)',
+    what: 'communiqué de la JAXA',
+  },
+  {
     prefix: 'https://arxiv.org/abs/',
     // DÉRIVÉ : l'identifiant de l'article, que la page affiche en toutes lettres.
     marker: (url) => `arXiv:${new URL(url).pathname.split('/').pop()}`,

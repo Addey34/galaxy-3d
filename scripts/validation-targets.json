@@ -326,6 +326,10 @@
       "command": "99942;",
       "expect": "apophis"
     },
+    "torifune": {
+      "command": "98943;",
+      "expect": "torifune"
+    },
     "arrokoth": {
       "command": "486958;",
       "expect": "arrokoth"

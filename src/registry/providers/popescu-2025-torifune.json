@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "popescu-2025-torifune",
+  "role": "fact-source",
+  "publisher": "Popescu et al.",
+  "title": "Ground-based Characterization of (98943) Torifune 2001 CC21, the Target of the Hayabusa2# Space Mission",
+  "url": "https://arxiv.org/abs/2501.15644",
+  "kind": "article",
+  "journal": "The Planetary Science Journal",
+  "published": "2025",
+  "doi": "10.3847/PSJ/ada560",
+  "accessed": "2026-12-23"
+}
