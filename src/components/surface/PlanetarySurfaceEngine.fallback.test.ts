@@ -141,6 +141,51 @@ describe('les ancêtres de repli dans le moteur', () => {
     engine.dispose();
   });
 
+  it('le sol grossier se montre sans attendre les feuilles, qui ne viennent pas', async () => {
+    const now = vi.spyOn(performance, 'now');
+    let t = 1000;
+    now.mockImplementation(() => t);
+    const opacities = async (fallbackLevels: number): Promise<number[]> => {
+      // Les ancêtres arrivent ; une feuille sur deux, et le reste jamais : le groupe des feuilles est incomplet.
+      // À cette altitude la sélection mêle les niveaux 7 et 8 ; leurs ancêtres sont au plus au niveau 5.
+      let leaves = 0;
+      const fetchTile = vi.fn<TileFetcher>(async (url, signal) => {
+        if (levelOf(url) >= 7 && leaves++ % 2)
+          return new Promise<ImageBitmap>((_, reject) =>
+            signal?.addEventListener('abort', () => reject(new Error('abort')))
+          );
+        return bitmap();
+      });
+      const engine = new PlanetarySurfaceEngine({
+        budget: { maxTiles: 25, maxConcurrentLoads: 32 },
+        fetchTile,
+        fallbackLevels,
+      });
+      const host = makeHost();
+      engine.attach(host, TILESET, RADIUS_KM);
+      const camera = cameraAt(8);
+      // Une seconde en tout, loin des 8 s de la révélation groupée.
+      for (let i = 0; i < 20; i += 1) {
+        engine.update(camera, 800);
+        await new Promise((resolve) => setTimeout(resolve, 2));
+        t += 50;
+      }
+      const read = meshes(host).map(
+        (mesh) => (mesh.material as THREE.Material).opacity
+      );
+      engine.dispose();
+      return read;
+    };
+    expect((await opacities(3)).filter((o) => o === 1).length).toBeGreaterThan(
+      0
+    );
+    // Témoin : sans repli, tout ce qui est arrivé attend encore, invisible.
+    const without = await opacities(0);
+    expect(without.length).toBeGreaterThan(0);
+    expect(without.every((o) => o === 0)).toBe(true);
+    now.mockRestore();
+  });
+
   it('coupé (0), le moteur ne demande que les feuilles de la sélection', async () => {
     const levels: number[] = [];
     const fetchTile = vi.fn<TileFetcher>(async (url) => {

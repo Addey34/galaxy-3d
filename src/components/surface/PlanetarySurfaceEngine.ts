@@ -53,6 +53,7 @@ import { ProviderHealth, providerOf } from '@/core/providerHealth';
 import {
   ancestorAt,
   coverageIndex,
+  coarseGroup,
   fallbackAncestors,
 } from '@/core/tileFallback';
 import * as THREE from 'three';
@@ -1165,6 +1166,7 @@ export class PlanetarySurfaceEngine {
     // que ses voisins : il est demandé AVANT les feuilles, ou rendu tout de suite s'il est retenu. Il ne
     // reste voulu que tant qu'une feuille qu'il couvre manque ; borné par `MAX_FALLBACK_TILES`.
     const fallback = this._fallbackFor(tiles, firstDrawableLevel);
+    this._revealCoarse(tiles, firstDrawableLevel);
     const wanted = new Set(
       [...tiles, ...fallback].map((index) => this._key(index))
     );
@@ -1189,6 +1191,7 @@ export class PlanetarySurfaceEngine {
     if (this._relief.size > 0) this._applyShellScale();
     const missing = tiles.filter((index) => !this._tiles.has(this._key(index)));
     this._missing = missing.length;
+    if (missing.length === 0 && this._held.size === 0) this._heldSinceMs = null;
     // CE QUI EST POSÉ N'EST PAS CE QUI EST VISIBLE (GAL-SURFACE-MONOTONIC-LOD-001). Un carreau qui vient
     // d'arriver est d'abord RETENU à l'opacité 0 (révélation groupée, jusqu'à `REVEAL_MAX_WAIT_MS`) puis
     // fond sur `TILE_FADE_MS` : il est dans `_tiles` sans rien montrer. Tout ce qui décide de RETIRER un
@@ -1915,10 +1918,16 @@ export class PlanetarySurfaceEngine {
   ): TileIndex[] {
     const solid: TileIndex[] = [];
     const prefix = this._prefix();
+    // Ce qui est posé sans être franc (retenu, en fondu) ou en vol : un ancêtre qui s'y trouve est gardé.
+    const standing: TileIndex[] = [];
     for (const [key, tile] of this._tiles) {
-      if (tile.fading || !key.startsWith(prefix)) continue;
+      if (!key.startsWith(prefix)) continue;
       const index = indexOfKey(key);
-      if (index) solid.push(index);
+      if (index) (tile.fading ? standing : solid).push(index);
+    }
+    for (const key of this._pending.keys()) {
+      const index = key.startsWith(prefix) ? indexOfKey(key) : null;
+      if (index) standing.push(index);
     }
     const covered = coverageIndex(solid, firstDrawableLevel);
     this._leavesUnderAncestor = 0;
@@ -1942,6 +1951,8 @@ export class PlanetarySurfaceEngine {
       solid,
       firstDrawableLevel,
       levels: this._fallbackLevels,
+      standing,
+      relayGap: this._fallbackLevels + RELAY_MARGIN,
       max: MAX_FALLBACK_TILES,
     });
   }
@@ -2504,6 +2515,36 @@ export class PlanetarySurfaceEngine {
     this._fadingTiles = fading;
   }
 
+  /** Montre ensemble les ancêtres déjà décodés, sans attendre les feuilles (`core/tileFallback.coarseGroup`). */
+  private _revealCoarse(
+    leaves: readonly TileIndex[],
+    firstDrawableLevel: number
+  ): void {
+    if (this._fallbackLevels <= 0 || this._held.size === 0) return;
+    const prefix = this._prefix();
+    const shown: TileIndex[] = [];
+    const held: TileIndex[] = [];
+    for (const [key, tile] of this._tiles) {
+      if (!key.startsWith(prefix)) continue;
+      const index = indexOfKey(key);
+      if (index) (tile.held ? held : shown).push(index);
+    }
+    const now = performance.now();
+    for (const index of coarseGroup({
+      leaves,
+      shown,
+      held,
+      firstDrawableLevel,
+      relayGap: this._fallbackLevels + RELAY_MARGIN,
+    })) {
+      const tile = this._tiles.get(this._key(index));
+      if (!tile?.held) continue;
+      tile.startFade(now);
+      this._held.delete(tile);
+    }
+    // L'horloge des feuilles continue : montrer le sol grossier ne doit pas retarder la netteté d'autant.
+  }
+
   /**
    * Montre d'un coup les carreaux retenus quand `shouldReveal` le décide : le même instant de
    * départ pour tous, donc un fondu commun et non une surface qui pousse carreau par carreau.
@@ -2994,6 +3035,11 @@ const SURFACE_PARAMS =
     ? new URLSearchParams()
     : new URLSearchParams(location.search);
 const FALLBACK_LEVELS = Number(SURFACE_PARAMS.get('surface-fallback') ?? '3');
+/**
+ * Le relais (`core/tileFallback`, `relayGap`) : une feuille redemande un ancêtre plus proche quand ce qui la couvre est
+ * plus grossier qu'elle de plus de tant de niveaux EN PLUS du repli. À 1, chaque relais gagne au moins deux niveaux.
+ */
+const RELAY_MARGIN = 1;
 /** Au plus tant d'ancêtres de repli à la fois : la mémoire graphique reste bornée. */
 const MAX_FALLBACK_TILES = 24;
 /** La mesure de couverture (`?debug-surface`), lue une fois : un essai peut remplacer `window` sans `location`. */
