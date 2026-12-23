@@ -34,6 +34,7 @@ interface Row {
   texture?: string;
   textureMeanLuminance?: number;
   gain?: number;
+  exclusion?: string;
   reason?: string;
   albedos?: number[];
   textureFaceContrast?: number;
@@ -112,6 +113,28 @@ describe('luminosité affichée : la table des gains', () => {
     expect(baked.length).toBeGreaterThan(0);
     for (const r of baked)
       expect(r.gain).toBeCloseTo(bakedGain(0.312 / 0.12), 4);
+  });
+
+  // Wild 2 et Hartley 2 ont reçu leur modèle le 2026-12-04 sans que la table soit refaite : elle les disait encore
+  // « sans couleur », donc sans gain (matériau 5,2 fois trop clair) ni exposition adaptée : 1,4 fois trop clair à l'écran,
+  // mesuré le 2026-12-23. La table se confronte donc aussi aux FICHES.
+  it('un corps sans texture suit l’albédo de son modèle, et n’est « sans couleur » que s’il n’en a pas', () => {
+    let models = 0;
+    for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
+      const row = byBody.get(name);
+      if (row?.exclusion === 'notLit' || row?.exclusion === 'atmosphere')
+        continue;
+      if (config.textureResolutions?.surface?.length) continue;
+      const albedo = config.model?.albedo;
+      if (albedo === undefined) {
+        expect(row?.exclusion, name).toBe('noColour');
+        continue;
+      }
+      models++;
+      expect(row?.rule, name).toBe('baked');
+      expect(row?.albedo, name).toBe(albedo);
+    }
+    expect(models).toBeGreaterThanOrEqual(11);
   });
 
   it('toute fiche du NSSDCA à pression de surface d’au moins 1 mbar est écartée', () => {
