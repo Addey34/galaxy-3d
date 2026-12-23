@@ -874,6 +874,19 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
       expect(allText(id, locale), locale).toMatch(words[locale]);
   });
 
+  it('Hayabusa2 : le survol de Torifune est attribué à la JAXA, et raconté tant que l’astéroïde n’est pas au catalogue', () => {
+    const id = 'hayabusa2-ryugu-return';
+    // Communiqué du 30 juillet 2026 : « approximately 744 m » du centre, « approximately 400 m » de la surface.
+    expectEverywhere(id, /(?<!\d)744 m(?!\w)/);
+    expectEverywhere(id, /(?<!\d)400 m(?!\w)/);
+    expectEverywhere(id, /JAXA/);
+    // Le jour où Torifune entre au catalogue, la phrase « pas au catalogue » devient fausse : ce test le dira.
+    expect([bodies.has('ryugu'), bodies.has('torifune')]).toEqual([
+      true,
+      false,
+    ]);
+  });
+
   it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {
     const id = 'juice-jupiter-assists';
     const all = flybys('juice');
