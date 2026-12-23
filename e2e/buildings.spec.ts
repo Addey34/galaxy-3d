@@ -411,6 +411,16 @@ for (const {
       .include('#surface-imagery')
       .analyze();
     expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual([]);
+
+    // Bandeau replié (l'état de départ d'un téléphone) : la légende se range, le crédit JAMAIS.
+    const fold = page.locator('#surface-imagery .si-toggle');
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    await fold.dispatchEvent('click');
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect(line.locator('.si-swatch').first()).toBeHidden();
+    await expect(line.locator('.si-buildings-credit')).toBeVisible();
+    for (const piece of credit)
+      await expect(line.locator('.si-buildings-credit')).toContainText(piece);
     expect(errors, `Erreurs page : ${errors.join(' | ')}`).toEqual([]);
   });
 }

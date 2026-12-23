@@ -2752,8 +2752,9 @@ button {
   flex-direction: column;
   align-items: center;
   gap: var(--sp-2);
-  padding: 0.5rem 0.4rem;
-  border-radius: var(--r-pill);
+  padding: 0.6rem 0.5rem;
+  /* Pas une pastille : ses bouts ronds rognaient le libellé, plus large que le curseur. */
+  border-radius: var(--r-lg, 1rem);
   background: var(--surface);
   backdrop-filter: var(--blur);
   border: 1px solid var(--hairline);
@@ -2830,6 +2831,7 @@ body.is-capturing .sky-look {
 }
 .surface-imagery-badge .si-toggle {
   align-self: flex-start;
+  min-height: 24px;
   pointer-events: auto;
   margin: 0.1rem 0;
   padding: 0.1rem 0.5rem;
@@ -2843,7 +2845,8 @@ body.is-capturing .sky-look {
 .surface-imagery-badge.is-folded .si-detail,
 .surface-imagery-badge.is-folded .si-compare,
 .surface-imagery-badge.is-folded .si-others,
-.surface-imagery-badge.is-folded .si-relief {
+.surface-imagery-badge.is-folded .si-relief,
+.surface-imagery-badge.is-folded .si-buildings > :not(.si-buildings-credit) {
   display: none;
 }
 @media (max-width: 640px) {
