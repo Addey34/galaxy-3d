@@ -9305,11 +9305,18 @@ illustrative » a été ajoutée à chacune. Les dates racontées qui ne sont pa
 New Horizons) restent des dates. Cinq visites neuves : Voyager 1 (modèle Voyager, un seul pour les deux sondes), Solar Orbiter, BepiColombo,
 JUICE, Hayabusa2 (aucun modèle publié : ni approche ni inspection, la légende finale le dit, `missionTours.test.ts` le garde).
 
-Provenance, lue dans les relevés (`src/seo/*.json`, lus le 2026-11-13) : un événement postérieur à cette date est dit « Prédit, pas observé » ; un
-événement antérieur mais non confronté à un compte rendu de l'agence (deuxième survol de la Terre par JUICE) est dit « calculé, non confirmé ici ».
-Aucune mise en orbite n'est montrée pour BepiColombo (Mercure) ni JUICE (Jupiter) : le relevé n'en porte pas. Hayabusa2 : le relevé exclut la
+Provenance, lue dans les relevés (`src/seo/*.json`) : un événement postérieur à leur date de lecture (`retrieved`, que le test lit dans le
+fichier) est dit « Prédit, pas observé » ; un événement antérieur se confronte au compte rendu de l'agence, ou la légende dit qu'il ne l'a pas été.
+Aucune mise en orbite n'est montrée pour JUICE (Jupiter) : le relevé n'en porte pas. Hayabusa2 : le relevé exclut la
 rencontre de Ryugu (« unresolved »), la visite ne date ni l'arrivée ni le prélèvement. Les légendes sont GÉNÉRÉES par un script jetable à partir
 des relevés (nombres, instants), puis confrontées aux mêmes fichiers par les tests ; le rayon de Mercure cité est celui du catalogue (2 439,7 km).
+
+**Mis à jour le 2026-12-23.** La visite de BepiColombo va jusqu'à l'arrivée du 21 novembre 2026 et à la séparation du 9 décembre. Le relevé ne porte
+toujours aucun instant de mise en orbite pour elle (la capture est progressive) : les deux scènes sont des DATES, données par l'ESA et le DLR, et
+chaque nombre est relu dans le segment `bepicolombo-mercury` (`missionTestSupport.segmentOrbitAt`, orbite à deux corps depuis le dernier échantillon,
+qui refuse une manœuvre entre les deux). Le deuxième survol de la Terre par JUICE est confirmé par l'ESA (même minute, même altitude à 10 km près).
+Pour le survol de Vénus du 24 décembre 2026 par Solar Orbiter, l'inclinaison annoncée par l'ESA (17 puis 24°) est relue dans la trajectoire servie
+(`solarInclinationDeg`, équateur du Soleil). Une légende ne coupe plus un nombre en fin de ligne (`core/numberText.keepNumbersWhole`, à l'affichage).
 
 Mesures : e2e `tourExpeditions` + `tourPlayer` (46 tests) verts en local ; marge `worst-case-all` 45 024 o (la fiche de visite la plus lourde
 fixe la ligne `tour-link`). Durées e2e rafraîchies du run 47461576948, 14 shards conservés, aucun spec e2e ajouté. NON vérifié : téléphone réel,
