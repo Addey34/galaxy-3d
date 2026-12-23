@@ -90,7 +90,7 @@
       "value": 0,
       "source": "jpl-sbdb",
       "method": "measured",
-      "asOf": "2026-10-22",
+      "asOf": "2026-12-23",
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
