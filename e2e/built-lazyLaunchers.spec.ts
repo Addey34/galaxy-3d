@@ -137,6 +137,67 @@ test('un import dynamique qui échoue est annoncé, puis le clic suivant le réu
   expect((await download).suggestedFilename()).toMatch(/^galaxy-earth-/);
 });
 
+/**
+ * PUBLIE une nouvelle version sous les pieds de l'onglet ouvert : chaque morceau prend un autre nom, et l'hébergeur
+ * répond aux anciens par l'accueil, en HTML et en 200. Garder les noms simulerait un autre cas, où recharger ne
+ * répare pas WebKit : il garde en mémoire la première réponse d'une adresse (mesuré le 2026-12-23).
+ */
+async function publishNewVersion(page: Page): Promise<void> {
+  const { origin } = new URL(page.url());
+  await page.route(
+    (url) =>
+      url.origin === origin && /(\.(js|css|html)|\/[^/.]*)$/.test(url.pathname),
+    async (route) => {
+      const { pathname } = new URL(route.request().url());
+      if (/^\/assets\/[^/]*-[\w-]{8}\.(js|css)$/.test(pathname)) {
+        await route.fulfill({
+          contentType: 'text/html',
+          body: '<!doctype html>',
+        });
+        return;
+      }
+      const response = await route.fetch({
+        url: origin + pathname.replace('~2.', '.'),
+      });
+      const body = (await response.text()).replace(
+        /-([\w-]{8})\.(js|css)\b/g,
+        '-$1~2.$2'
+      );
+      await route.fulfill({ response, body });
+    }
+  );
+}
+
+test('un onglet resté ouvert pendant une publication : l’échec se voit, et recharger remet tout en place', async ({
+  page,
+}) => {
+  await boot(page);
+  await publishNewVersion(page);
+  const notice = page.locator('#load-failure-notice');
+  await page.locator('#capture-btn').click();
+  await expect(notice).toContainText('could not be loaded', {
+    timeout: 15_000,
+  });
+  await expect(notice.getByRole('button', { name: 'Reload' })).toHaveCount(0);
+  // L'annonceur l'a déjà dit : le bandeau n'est pas une seconde région live.
+  await expect(notice).not.toHaveAttribute('role', /.*/);
+  await expect(notice).not.toHaveAttribute('aria-live', /.*/);
+
+  await page.locator('#capture-btn').click();
+  await expect(notice).toContainText('Reload the page', { timeout: 15_000 });
+  const { pathname } = new URL(page.url());
+  await Promise.all([
+    page.waitForEvent('load', { timeout: 60_000 }),
+    notice.getByRole('button', { name: 'Reload' }).click(),
+  ]);
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 90_000 });
+  expect(new URL(page.url()).pathname).toBe(pathname);
+  await expect(notice).toHaveCount(0);
+  const download = page.waitForEvent('download', { timeout: 40_000 });
+  await page.locator('#capture-btn').click();
+  expect((await download).suggestedFilename()).toMatch(/^galaxy-earth-/);
+});
+
 test('sous réseau lent, un seul clic suffit et un double clic ne capture qu’une fois', async ({
   page,
 }) => {

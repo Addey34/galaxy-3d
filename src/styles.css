@@ -2639,7 +2639,8 @@ button {
   transform: translate(-50%, 0);
 }
 
-/* Nudge « Essayer une visite guidée », premier passage en Explo uniquement (ui/exploTourNudge.ts).
+/* Nudge « Essayer une visite guidée », premier passage en Explo uniquement (ui/exploTourNudge.ts), et bandeau d'une
+   fonction qui n'a pas pu être chargée (ui/loadFailure.ts).
    Même ancrage que .share-toast, mais interactif (bouton d'action + fermeture) donc pas
    pointer-events: none. */
 .explo-tour-nudge {
@@ -2651,7 +2652,10 @@ button {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  max-width: min(24rem, calc(100vw - 2rem));
+  /* `left: 50%` borne la largeur automatique à la moitié de l'écran : 195 px sur un téléphone de 390 px. */
+  width: max-content;
+  box-sizing: border-box;
+  max-width: min(26rem, calc(100vw - 2rem));
   padding: 0.5rem 0.5rem 0.5rem 0.85rem;
   border-radius: var(--r-lg, 1rem);
   background: var(--surface-solid);
@@ -2689,13 +2693,16 @@ button {
 }
 .explo-tour-nudge-close {
   flex: 0 0 auto;
-  width: 1.3rem;
-  height: 1.3rem;
+  /* Sans ces deux lignes, le navigateur peint sa pastille grise : la croix y était presque illisible. */
+  border: 0;
+  background: none;
+  width: 1.5rem;
+  height: 1.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
   font-size: 1rem;
   line-height: 1;
 }
