@@ -10,6 +10,7 @@ import {
   logLines,
   parsePlaywrightSummary,
   parseRunnerCpu,
+  RELEASE_GATE_JOB,
 } from '../../scripts/check-ci-health.mjs';
 
 /**
@@ -257,6 +258,43 @@ describe('un run REMPLACÉ n’est pas un run malade', () => {
     });
     expect(verdict.superseded).toBe(true);
     expect(verdict.healthy).toBe(true);
+  });
+
+  it('un run remplacé dont le garde de publication a refusé des machines annulées reste un run remplacé', () => {
+    const gate = (conclusion: string) => ({
+      ...cancelledShard(1),
+      name: RELEASE_GATE_JOB,
+      shard: null,
+      conclusion,
+    });
+    const run = { supersededBy: superseded };
+    expect(
+      judge({ ...run, jobs: [cancelledShard(1), gate('failure')] }).healthy
+    ).toBe(true);
+    // Un refus alors qu'AUCUNE machine n'a été annulée est un vrai refus, même si le run est coupé ensuite.
+    expect(
+      judge({
+        ...run,
+        jobs: [
+          { ...cancelledShard(1), conclusion: 'success' },
+          gate('failure'),
+        ],
+      }).healthy
+    ).toBe(false);
+    // Et un vrai échec ailleurs reste un défaut.
+    expect(
+      judge({
+        ...run,
+        jobs: [
+          cancelledShard(1),
+          { ...cancelledShard(2), conclusion: 'failure' },
+          gate('failure'),
+        ],
+      }).healthy
+    ).toBe(false);
+    expect(CI_YML).toMatch(
+      new RegExp(`^    name: ${RELEASE_GATE_JOB}\\r?$`, 'm')
+    );
   });
 
   it('reste NON SAIN si un job a vraiment échoué avant l’annulation', () => {
