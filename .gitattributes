@@ -13,3 +13,7 @@
 *.ttf binary
 *.mp4 binary
 *.webm binary
+# Éphémérides et tuiles : les plus petits fichiers passaient pour du texte (2026-12-23), et une paire
+# d’octets 0D 0A y aurait été réécrite en 0A à l’ajout.
+*.bin binary
+*.glb binary
