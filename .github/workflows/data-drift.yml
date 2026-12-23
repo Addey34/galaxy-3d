@@ -120,8 +120,9 @@ jobs:
             echo "clean=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # Le ticket parle de `main` : lancé sur une branche, le contrôle est une répétition et n'y écrit rien.
       - name: Open or update the tracking issue
-        if: steps.verdict.outputs.clean != 'true'
+        if: steps.verdict.outputs.clean != 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -139,7 +140,7 @@ jobs:
           fi
 
       - name: Close the tracking issue when everything is up to date again
-        if: steps.verdict.outputs.clean == 'true'
+        if: steps.verdict.outputs.clean == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

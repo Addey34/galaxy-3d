@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* global console, process, fetch, Buffer */
+/* global console, process, Buffer */
 /**
  * LES NOMS DE LA SURFACE, LUS AU SEUL ORGANISME QUI LES DONNE.
  *
@@ -43,6 +43,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sameIgnoringReadDates } from './drift-compare.mjs';
 import { inflateRawSync } from 'node:zlib';
+import { fetchPatiently } from './lib/patient-fetch.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, '.cache', 'gaz');
@@ -81,7 +82,7 @@ const check = args.includes('--check');
 
 /** Les cibles que l'IAU publie, LUES sur sa page plutot que recopiees. */
 async function iauTargets() {
-  const page = await (await fetch(GIS_PAGE)).text();
+  const { body: page } = await fetchPatiently(GIS_PAGE);
   const found = new Set();
   for (const m of page.matchAll(
     /asc-planetarynames-data[^"]*\/([A-Z_0-9]+)_nomenclature/g
@@ -113,15 +114,17 @@ function catalogueBodies() {
  */
 const readDays = [];
 
+const bytesOf = async (response) => Buffer.from(await response.arrayBuffer());
+
 async function kmzFor(target) {
   mkdirSync(CACHE, { recursive: true });
   const path = join(CACHE, `${target}.kmz`);
   if (!existsSync(path)) {
     if (offline)
       throw new Error(`${target} absent du cache et --offline demande`);
-    const res = await fetch(KMZ(target));
+    const res = await fetchPatiently(KMZ(target), {}, { read: bytesOf });
     if (!res.ok) throw new Error(`${target} : HTTP ${res.status}`);
-    writeFileSync(path, Buffer.from(await res.arrayBuffer()));
+    writeFileSync(path, res.body);
   }
   readDays.push(statSync(path).mtime.toISOString().slice(0, 10));
   return readFileSync(path);
@@ -271,9 +274,11 @@ async function featurePage(id) {
   if (!existsSync(path)) {
     if (offline)
       throw new Error(`fiche UAI ${id} absente du cache et --offline demande`);
-    const res = await fetch(`https://planetarynames.wr.usgs.gov/Feature/${id}`);
+    const res = await fetchPatiently(
+      `https://planetarynames.wr.usgs.gov/Feature/${id}`
+    );
     if (!res.ok) throw new Error(`fiche UAI ${id} : HTTP ${res.status}`);
-    writeFileSync(path, await res.text());
+    writeFileSync(path, res.body);
   }
   return readFileSync(path, 'utf8');
 }
