@@ -1720,7 +1720,9 @@ et le morph interpole les deux comme pour un corps.
 et `src/config/satellitePhases.test.ts` les confronte aux fichiers livrés. Critère, jour par
 jour : énergie à deux corps négative et dans la sphère de Hill ; pour un corps dont toute la
 sphère de Hill tombe sur la surface agrandie (`educationalSurfaceClampAU`, Bennu et Ryugu, aucune
-planète), la présence dans la sphère suffit, puisque l'énergie d'un astéroïde est sous le bruit.
+planète), la présence dans la sphère suffit, puisque l'énergie d'un astéroïde est sous le bruit ;
+et depuis le 2026-12-23, une sonde qui avance à moins de 10 m/s du corps dans sa sphère de Hill
+l'ACCOMPAGNE, liée ou non (Hera auprès de Didymos : 14 cm/s, pour 5 cm/s de vitesse de libération).
 Une phase va du premier au dernier jour retenu, s'il y en a au moins 30. Résultat : JWST et la
 Terre dès le 2021-12-27, lendemain du début de son fichier, jusqu'à sa fin, Juno et Jupiter depuis le 2016-07-05, jour où s'achève son
 insertion en orbite (la NASA la publie au 4 juillet, heure de Californie : la combustion s'est
@@ -6610,10 +6612,10 @@ qui importe de `flybyPages.ts` les noms, les nombres et l'heure au lieu de les r
   seconde, ce qui justifie la seconde, et la page le dit.
 - **Ce qui n'a pas de page, avec sa raison, NOMMÉ sur l'index** : `boundAtEntry` (BepiColombo,
   déjà liée en entrant dans la sphère sur la trajectoire publiée : capture balistique),
-  `coverage` (Hera, JUICE : la trajectoire publiée s'arrête pendant l'approche, critère r·v < 0
-  au dernier échantillon) et `unresolved` (Hayabusa2 à Ryugu, comme pour les survols).
+  `coverage` (JUICE : la trajectoire publiée s'arrête pendant l'approche, critère r·v < 0 au
+  dernier échantillon), `companion` (Hera, qui accompagne Didymos sans y être liée, depuis le 2026-12-23) et `unresolved` (Hayabusa2 à Ryugu, comme pour les survols).
 - **Horizons ne sert pas toujours le CENTRE** : Didymos (920065803) rend « Insufficient ephemeris
-  data » fin octobre 2026 quand Hera est servie jusqu'au 4 novembre. `horizons-relative.mjs`, le
+  data » fin octobre 2026 quand Hera était servie jusqu'au 4 novembre (relevé d'octobre). `horizons-relative.mjs`, le
   module d'accès à Horizons partagé avec les survols, retombe alors sur la différence de deux
   héliocentriques (`fallbackToDifference`, désactivé pour les survols, dont le relevé a été écrit
   sans lui ; `pnpm flybys:generate --offline --check` est resté vert après l'extraction).
@@ -6992,6 +6994,31 @@ Les deux satellites sont entrés à la vague 2.
 
 Une incertitude s'écrit dans l'unité INTERNE de sa valeur : l'obliquité vit en radians, « ± 3 » se déclare donc
 `{"$deg": 3}`. `factProvenance.test.ts` refuse désormais une incertitude affichée plus grande que sa valeur.
+
+### Quand une trajectoire de sonde change (2026-12-23)
+
+Le fichier d'une sonde s'arrête où Horizons s'arrêtait le jour de la lecture. Hera est arrivée à Didymos le 4 novembre
+2026 et Galaxy la faisait disparaître le 3 ; Hayabusa2 disparaissait depuis le 24 novembre. Horizons servait la suite des
+deux, et a révisé les prédictions de Solar Orbiter, JUICE et Parker Solar Probe de plusieurs milliers de kilomètres pour
+les années à venir. Rien ne le signalait, seule la trajectoire de BepiColombo était relue.
+
+- **Le guetteur** : `scripts/check-trajectory-coverage.mjs` (`pnpm ephemeris:coverage`), joué chaque semaine par
+  `check-data-drift.mjs`. Il compare la fin de chaque fichier à celle qu'Horizons annonce, et les positions aux nœuds
+  mêmes du fichier jusqu'à un an d'ici. Ses seuils sont dans le script. Il a trouvé Parker à sa première exécution.
+- **Ce qu'il faut rejouer, dans cet ordre** : mettre de côté les réponses en cache de la sonde (`.cache/flyby-accuracy`,
+  `.cache/flyby-events`, `.cache/orbit-insertions`, `.cache/surface-contacts`, `.cache/horizons-validation`, elles sont
+  rangées par adresse et répondraient l'ancienne trajectoire : la validation a d'abord rendu 22 000 km pour Parker) ; la borne `stopTime` du générateur et la `coverage` de la fiche ; puis
+  `ephemeris:generate --only`, `ephemeris:flybys --write`, `ephemeris:generate --flybys`, `spacecraft:phases`, les cinq
+  relevés d'événements, `ephemeris:validate`, `search:generate`, le build et son empreinte. Les `.bin` vont sur l'origine
+  des données AVANT le manifeste, et le manifeste avant la fusion.
+- **Hera n'est pas en orbite, elle accompagne Didymos.** L'ESA le dit et la trajectoire le montre : des arcs que les
+  propulseurs referment tous les trois ou quatre jours, au-dessus de la vitesse de libération. Sans phase, la règle
+  héliocentrique la cachait au centre de la sphère Éducatif de Didymos, et le relevé des survols lui en prêtait un à
+  0 km/s. D'où le critère de compagnie de `core/satellitePhases.ts` ; il ne change la phase d'aucune autre sonde.
+- **La trajectoire servie est une prédiction après le 1er novembre 2026**, et l'ESA vole plus près qu'elle ne le dit
+  depuis la mi-décembre (environ 17 km le 13 décembre, 13,8 km le 14, contre 28 km). La fiche de Hera et la visite
+  « Hera à Didymos » l'écrivent, et `missionTours.test.ts` rougit le jour où Horizons sert une autre solution : ces textes
+  seront alors à réécrire. Le modèle de Dimorphos reste celui d'avant l'impact, le cratère n'y est pas.
 
 ### Vague 2 : Dimorphos et Menoetius, deux satellites de petits corps (2026-10-04)
 

@@ -1,0 +1,136 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "hera-didymos",
+  "title": {
+    "en": "Hera at Didymos: what DART left behind",
+    "fr": "Hera à Didymos : ce que DART a laissé",
+    "es": "Hera en Didymos: lo que dejó la DART",
+    "pt-BR": "Hera em Didymos: o que a DART deixou"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-09-26T23:14:24Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "dimorphos",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "26 September 2022, 23:14:24 UTC. NASA’s DART spacecraft strikes Dimorphos, the small moon of the asteroid Didymos, on purpose. The moon went around in 11 h 55 min before the impact, and in 11 h 22 min after it (Richardson et al. 2024). DART has no trajectory in Galaxy, so it is not shown. The shape you see was built from the images it took on arrival: this is Dimorphos just before the impact.",
+        "fr": "26 septembre 2022, 23:14:24 UTC. La sonde DART de la NASA percute volontairement Dimorphos, la petite lune de l’astéroïde Didymos. La lune faisait son tour en 11 h 55 min avant l’impact, en 11 h 22 min après (Richardson et al. 2024). DART n’a pas de trajectoire dans Galaxy, elle n’est donc pas montrée. La forme que vous voyez a été construite avec les images prises à son arrivée : c’est Dimorphos juste avant l’impact.",
+        "es": "26 de septiembre de 2022, 23:14:24 UTC. La sonda DART de la NASA choca a propósito contra Dimorphos, la pequeña luna del asteroide Didymos. La luna daba su vuelta en 11 h 55 min antes del impacto, y en 11 h 22 min después (Richardson et al. 2024). La DART no tiene trayectoria en Galaxy, así que no se muestra. La forma que ve se construyó con las imágenes que tomó al llegar: es Dimorphos justo antes del impacto.",
+        "pt-BR": "26 de setembro de 2022, 23:14:24 UTC. A sonda DART da NASA colide de propósito com Dimorphos, a pequena lua do asteroide Didymos. A lua dava sua volta em 11 h 55 min antes do impacto, e em 11 h 22 min depois (Richardson et al. 2024). A DART não tem trajetória no Galaxy, então não é mostrada. A forma que você vê foi construída com as imagens que ela fez ao chegar: é Dimorphos logo antes do impacto."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "hera",
+      "event": "flyby",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "hera",
+      "distanceRadii": 2.7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 March 2025, 12:50:47 UTC. Hera, the European probe sent to see the result, was launched on 7 October 2024. It passes 9,060 km from the centre of Mars, at 9.28 km/s, and the planet’s gravity bends its path towards Didymos.",
+        "fr": "12 mars 2025, 12:50:47 UTC. Hera, la sonde européenne envoyée voir le résultat, a été lancée le 7 octobre 2024. Elle passe à 9 060 km du centre de Mars, à 9,28 km/s, et la gravité de la planète courbe sa route vers Didymos.",
+        "es": "12 de marzo de 2025, 12:50:47 UTC. Hera, la sonda europea enviada a ver el resultado, se lanzó el 7 de octubre de 2024. Pasa a 9 060 km del centro de Marte, a 9,28 km/s, y la gravedad del planeta curva su camino hacia Didymos.",
+        "pt-BR": "12 de março de 2025, 12:50:47 UTC. A Hera, a sonda europeia enviada para ver o resultado, foi lançada em 7 de outubro de 2024. Ela passa a 9 060 km do centro de Marte, a 9,28 km/s, e a gravidade do planeta curva seu caminho rumo a Didymos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-11-04T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "didymos",
+      "from": "hera",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 November 2026: the day Horizons gives for the arrival at Didymos. In its trajectory the probe is then 32 km from the centre of the asteroid and moves at about 14 cm/s relative to it, slower than a walk. The camera looks from the probe’s direction, but from much closer. ESA explains that gravity here is too weak for an ordinary orbit: Hera flies along arcs, and fires its thrusters every three, then four days.",
+        "fr": "4 novembre 2026 : le jour qu’Horizons donne pour l’arrivée à Didymos. Dans sa trajectoire, la sonde est alors à 32 km du centre de l’astéroïde et avance à environ 14 cm/s par rapport à lui, moins vite qu’un marcheur. La caméra regarde depuis la direction de la sonde, mais de bien plus près. L’ESA explique que la gravité est ici trop faible pour une orbite ordinaire : Hera suit des arcs, et allume ses propulseurs tous les trois, puis quatre jours.",
+        "es": "4 de noviembre de 2026: el día que Horizons da para la llegada a Didymos. En su trayectoria, la sonda está entonces a 32 km del centro del asteroide y avanza a unos 14 cm/s respecto a él, más despacio que una persona caminando. La cámara mira desde la dirección de la sonda, pero desde mucho más cerca. La ESA explica que la gravedad aquí es demasiado débil para una órbita ordinaria: Hera sigue arcos, y enciende sus propulsores cada tres y luego cuatro días.",
+        "pt-BR": "4 de novembro de 2026: o dia que o Horizons dá para a chegada a Didymos. Na sua trajetória, a sonda está então a 32 km do centro do asteroide e avança a cerca de 14 cm/s em relação a ele, mais devagar que uma pessoa andando. A câmera olha a partir da direção da sonda, mas de muito mais perto. A ESA explica que a gravidade aqui é fraca demais para uma órbita comum: a Hera segue arcos, e aciona seus propulsores a cada três, depois quatro dias."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "dimorphos",
+      "from": "didymos",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "On 25 November 2026, ESA showed the close-up images of Dimorphos. One whole side is no longer rounded: the impact flattened it into a crater that seems as wide as that side, with an elongated shape at its centre that is still unexplained. Galaxy cannot show it: its model of Dimorphos predates the impact, so the crater is not on it.",
+        "fr": "Le 25 novembre 2026, l’ESA a montré les images rapprochées de Dimorphos. Tout un côté n’est plus arrondi : l’impact l’a aplati en un cratère qui semble aussi large que ce côté, avec en son centre une forme allongée encore inexpliquée. Galaxy ne peut pas le montrer : son modèle de Dimorphos date d’avant l’impact, le cratère n’y est donc pas.",
+        "es": "El 25 de noviembre de 2026, la ESA mostró las imágenes cercanas de Dimorphos. Todo un lado ya no es redondeado: el impacto lo aplanó en un cráter que parece tan ancho como ese lado, con una forma alargada en el centro que aún no tiene explicación. Galaxy no puede mostrarlo: su modelo de Dimorphos es anterior al impacto, así que el cráter no está en él.",
+        "pt-BR": "Em 25 de novembro de 2026, a ESA mostrou as imagens de perto de Dimorphos. Um lado inteiro já não é arredondado: o impacto o achatou em uma cratera que parece tão larga quanto esse lado, com uma forma alongada no centro ainda sem explicação. O Galaxy não pode mostrá-la: seu modelo de Dimorphos é anterior ao impacto, então a cratera não está nele."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-07T04:22:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "didymos",
+      "from": "hera",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 December 2026. How far can this trajectory be trusted? Horizons says it is built on tracking data up to 1 November; after that, it is a prediction. On 7 December it still held: 26 km from Didymos, against 27 km for the images ESA took that day. It no longer did a week later: on 13 December ESA photographed the asteroids from about 17 km, and then from 13.8 km, while the prediction keeps the probe near 28 km. Around Didymos, the position of Hera is therefore no longer exact from mid-December.",
+        "fr": "7 décembre 2026. Jusqu’où se fier à cette trajectoire ? Horizons la dit construite sur le suivi de la sonde jusqu’au 1er novembre ; ensuite, c’est une prédiction. Le 7 décembre elle tenait encore : 26 km de Didymos, contre 27 km pour les images prises ce jour-là par l’ESA. Une semaine plus tard, non : le 13 décembre l’ESA photographiait les astéroïdes à environ 17 km, puis à 13,8 km, quand la prédiction garde la sonde vers 28 km. Autour de Didymos, la position de Hera n’est donc plus exacte à partir de la mi-décembre.",
+        "es": "7 de diciembre de 2026. ¿Hasta dónde fiarse de esta trayectoria? Horizons dice que se basa en el seguimiento de la sonda hasta el 1 de noviembre; después es una predicción. El 7 de diciembre aún valía: 26 km de Didymos, frente a 27 km para las imágenes que la ESA tomó ese día. Una semana después, ya no: el 13 de diciembre la ESA fotografiaba los asteroides a unos 17 km, y luego a 13,8 km, mientras la predicción mantiene la sonda cerca de 28 km. Alrededor de Didymos, la posición de Hera deja de ser exacta desde mediados de diciembre.",
+        "pt-BR": "7 de dezembro de 2026. Até onde confiar nesta trajetória? O Horizons diz que ela se baseia no rastreamento da sonda até 1 de novembro; depois disso, é uma previsão. Em 7 de dezembro ela ainda valia: 26 km de Didymos, contra 27 km para as imagens que a ESA fez nesse dia. Uma semana depois, não mais: em 13 de dezembro a ESA fotografava os asteroides a cerca de 17 km, e depois a 13,8 km, enquanto a previsão mantém a sonda perto de 28 km. Em torno de Didymos, a posição da Hera deixa de ser exata a partir de meados de dezembro."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Planned, not observed: in January 2027 Hera is due to release two shoebox-sized CubeSats, Milani and Juventas, which will fly closer still. ESA has also extended the mission: a flyby of the asteroid Benguella on 8 May 2028, then a return to Didymos at the end of that year.",
+        "fr": "Prévu, pas observé : en janvier 2027, Hera doit libérer deux CubeSats de la taille d’une boîte à chaussures, Milani et Juventas, qui voleront encore plus près. L’ESA a aussi prolongé la mission : un survol de l’astéroïde Benguella le 8 mai 2028, puis un retour à Didymos à la fin de cette année-là.",
+        "es": "Previsto, no observado: en enero de 2027, Hera debe soltar dos CubeSats del tamaño de una caja de zapatos, Milani y Juventas, que volarán aún más cerca. La ESA también ha ampliado la misión: un sobrevuelo del asteroide Benguella el 8 de mayo de 2028 y, a finales de ese año, el regreso a Didymos.",
+        "pt-BR": "Previsto, não observado: em janeiro de 2027, a Hera deve soltar dois CubeSats do tamanho de uma caixa de sapatos, Milani e Juventas, que voarão ainda mais perto. A ESA também estendeu a missão: um sobrevoo do asteroide Benguella em 8 de maio de 2028 e, no fim daquele ano, a volta a Didymos."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory and the lists derived from it. What ESA says of the arrival, the crater and the next steps was read on its pages on 23 December 2026. Galaxy has no 3D model of Hera, so none is drawn: the cameras use only the probe’s position.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons et des listes qui en sont dérivées. Ce que l’ESA dit de l’arrivée, du cratère et de la suite a été lu sur ses pages le 23 décembre 2026. Galaxy n’a pas de modèle 3D de Hera, aucun n’est donc dessiné : les caméras n’utilisent que la position de la sonde.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades provienen de la trayectoria de Horizons y de las listas derivadas de ella. Lo que la ESA dice de la llegada, del cráter y de lo que sigue se leyó en sus páginas el 23 de diciembre de 2026. Galaxy no tiene un modelo 3D de Hera, así que no se dibuja ninguno: las cámaras solo usan la posición de la sonda.",
+        "pt-BR": "O que esta visita mediu e o que representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons e das listas derivadas dela. O que a ESA diz da chegada, da cratera e dos próximos passos foi lido em suas páginas em 23 de dezembro de 2026. O Galaxy não tem modelo 3D da Hera, então nenhum é desenhado: as câmeras usam só a posição da sonda."
+      }
+    }
+  ]
+}

@@ -85,6 +85,28 @@ describe('les relations, lues dans les fichiers livrés', () => {
     expect(bodies).toEqual(['jupiter', 'saturn', 'uranus', 'neptune']);
   });
 
+  it('Hera ↔ Didymos : la phase prouve la relation que l’index ne porte pas, et JWST n’est pas « à la Terre »', () => {
+    const phases = {
+      hera: [{ body: 'didymos', fromMs: Date.UTC(2026, 9, 30), proof: true }],
+      jwst: [{ body: 'earth', fromMs: Date.UTC(2021, 11, 27), proof: false }],
+    };
+    expect(probeLinks('hera', { ...data, phases })).toEqual([
+      expect.objectContaining({ body: 'mars', relation: 'flyby' }),
+      {
+        kind: 'body',
+        body: 'didymos',
+        relation: 'mission',
+        at: '2026-10-30T00:00:00.000Z',
+      },
+    ]);
+    expect(
+      bodyLinks('didymos', { ...data, phases }).some(
+        (l) => l.kind === 'probe' && l.probe === 'hera'
+      )
+    ).toBe(true);
+    expect(probeLinks('jwst', { ...data, phases })).toEqual([]);
+  });
+
   it('aucune relation sans preuve : un corps sans ligne nulle part n’a ni sonde ni visite', () => {
     const links = bodyLinks('sedna', { ...data, tours: [] });
     expect(links.filter((l) => l.kind === 'probe')).toEqual([]);

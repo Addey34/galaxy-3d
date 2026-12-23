@@ -826,13 +826,14 @@ const BODIES = [
     expectedName: 'hayabusa 2',
     center: 'sun',
     startTime: '2014-12-05',
-    stopTime: '2026-11-25',
+    // Prolongée le 2026-12-23 (solution révisée le 2026-12-08, servie jusqu'au 2027-03-05) : la sonde quittait la
+    // scène un mois avant ce jour.
+    stopTime: '2027-03-05',
   },
   // SONDES DE L'ESA (2026-10-09). Bornes LUES dans Horizons ce jour (« No ephemeris for target
   // … prior to / after »), resserrées au jour plein : Solar Orbiter 2020-02-10 04:56 au
-  // 2030-11-20 04:41 TDB, JUICE 2023-04-14 12:43 au 2031-07-21 06:30, Hera 2024-10-07 16:08 au
-  // 2026-11-04 01:01 (Horizons ne publie pas encore l'arrivée à Didymos). Pas d'un jour : les
-  // trois enchaînent des survols (Vénus et la Terre, Mars pour Hera) que 4 jours ne résolvent pas.
+  // 2030-11-20 04:41 TDB, JUICE 2023-04-14 12:43 au 2031-07-21 06:30, Hera depuis le 2024-10-07
+  // 16:08 (sa fin est à son entrée). Pas d'un jour : les trois enchaînent des survols (Vénus et la Terre, Mars pour Hera) que 4 jours ne résolvent pas.
   {
     name: 'solar-orbiter',
     target: '-144',
@@ -857,7 +858,9 @@ const BODIES = [
     expectedName: 'hera',
     center: 'sun',
     startTime: '2024-10-08',
-    stopTime: '2026-11-03',
+    // Prolongée le 2026-12-23 : arrivée à Didymos le 2026-11-04, Horizons la sert jusqu'au 2027-01-13 00:00 TDB
+    // (reconstruite jusqu'au 2026-11-01, PRÉDITE ensuite). À repousser à chaque nouvelle solution.
+    stopTime: '2027-01-12',
     stepDays: PROBE_EVENT_STEP_DAYS,
   },
   // ORBITEURS DE MARS DE L'ESA (ligne 45.11, pas 2, 2026-10-11). Bornes LUES dans Horizons ce

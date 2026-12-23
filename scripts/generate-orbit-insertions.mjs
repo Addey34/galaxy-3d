@@ -35,6 +35,8 @@
  *   - `boundAtEntry` : la sonde entre DÉJÀ liée dans la sphère (capture balistique, aucun instant
  *     de passage à publier) ;
  *   - `coverage` : la trajectoire publiée s'arrête avant que la sonde soit liée ;
+ *   - `companion` : jamais liée, mais la fiche de la sonde déclare une phase `satelliteOf` auprès du
+ *     corps : elle l'accompagne (Hera auprès de Didymos, `core/satellitePhases.ts`) ;
  *   - `unresolved` : le plan déclare la trajectoire servie non résolue (Hayabusa2 à Ryugu).
  * Un départ de la Terre n'est pas examiné (même règle que les survols). Une paire qui n'est
  * jamais liée est un survol et n'est pas listée ici.
@@ -150,6 +152,14 @@ const iso = (ms) => new Date(ms).toISOString().replace('.000Z', 'Z');
 
 // ─────────────────────────── la mesure ───────────────────────────
 
+/** La fiche de la sonde déclare-t-elle une phase auprès de ce corps ? (`pnpm spacecraft:phases`) */
+const accompanies = (probe, body) =>
+  (
+    JSON.parse(
+      readFileSync(join(ROOT, `src/registry/spacecraft/${probe}.json`), 'utf8')
+    ).satelliteOf ?? []
+  ).some((phase) => phase.body === body);
+
 /** Les rencontres par paire sonde/corps, dans l'ordre du temps. */
 const pairs = new Map();
 for (const enc of plan.encounters) {
@@ -167,6 +177,7 @@ for (const encounters of pairs.values()) {
   if (!(massKg > 0)) throw new Error(`aucune masse au catalogue pour ${body}`);
   let found = null;
   let reason = null;
+  let examined = false;
   for (const enc of encounters) {
     if (enc.unresolved) {
       reason ??= 'unresolved';
@@ -174,6 +185,7 @@ for (const encounters of pairs.values()) {
     }
     if (Date.parse(enc.closestAt) - Date.parse(enc.from) < FIRST_SAMPLE_MS)
       continue;
+    examined = true;
     const fromMs = Date.parse(enc.from);
     const toMs = Date.parse(enc.to);
     let previous = null;
@@ -202,6 +214,12 @@ for (const encounters of pairs.values()) {
       reason ??= 'coverage';
   }
   if (!found) {
+    if (
+      examined &&
+      (!reason || reason === 'coverage') &&
+      accompanies(probe, body)
+    )
+      reason = 'companion';
     if (reason) excluded.push({ probe, body, reason });
     continue;
   }

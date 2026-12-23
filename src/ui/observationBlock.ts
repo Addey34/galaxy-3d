@@ -27,11 +27,13 @@ import {
   type ObservationData,
   type ObservationLink,
 } from '@/core/observationLinks';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { craftModelById, CRAFT_MODELS } from '@/config/craftModels';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import type { PublicAPI } from '@/SolarSystemApp';
+import { SMALL_BODY_KINDS } from '@/types';
 import type { BodyInfoPanel } from './bodyInfo';
 import type { CraftOpener } from './craftAccess';
 import { getAnnouncer } from './announcer';
@@ -44,7 +46,13 @@ const PROBES: ReadonlySet<string> = new Set(
   SPACECRAFT_MISSIONS.map((m) => m.name)
 );
 const PHASES = Object.fromEntries(
-  SPACECRAFT_MISSIONS.map((m) => [m.name, m.satelliteOf])
+  SPACECRAFT_MISSIONS.map((m) => [
+    m.name,
+    m.satelliteOf.map((phase) => ({
+      ...phase,
+      proof: SMALL_BODY_KINDS.has(CELESTIAL_CONFIG.bodies[phase.body]!.kind),
+    })),
+  ])
 );
 const CRAFT = CRAFT_MODELS.map((m) => ({ id: m.id, targets: m.targets }));
 

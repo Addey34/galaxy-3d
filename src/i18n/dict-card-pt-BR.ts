@@ -1872,6 +1872,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.excluded': '{craft}, {kind} ({body}): sem data, {reason}.',
   'journal.reason.boundAtEntry':
     'a sonda já está ligada ao entrar na esfera de influência',
+  'journal.reason.companion':
+    'a sonda acompanha este corpo sem estar ligada pela gravidade dele',
   'journal.reason.coverage': 'a trajetória publicada termina antes',
   'journal.reason.unresolved': 'a trajetória disponível não o resolve',
   'journal.instruments': 'Instrumentos e investigações',

@@ -1888,6 +1888,8 @@ export const cardEn = {
   'journal.excluded': '{craft}, {kind} ({body}): no date given, {reason}.',
   'journal.reason.boundAtEntry':
     'the craft is already bound when it enters the sphere of influence',
+  'journal.reason.companion':
+    'the craft flies alongside this body without being bound by its gravity',
   'journal.reason.coverage': 'the published trajectory stops before',
   'journal.reason.unresolved': 'the served trajectory does not resolve it',
   'journal.instruments': 'Instruments and investigations',

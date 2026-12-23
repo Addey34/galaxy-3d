@@ -16,7 +16,7 @@
       "massSensitivitySeconds": null,
       "solution": "MEX_merged",
       "measuredFrom": "centre",
-      "retrieved": "2026-11-03"
+      "retrieved": "2026-12-23"
     },
     {
       "probe": "cassini",
@@ -32,7 +32,7 @@
       "massSensitivitySeconds": null,
       "solution": "cassini_merge",
       "measuredFrom": "centre",
-      "retrieved": "2026-11-03"
+      "retrieved": "2026-12-22"
     },
     {
       "probe": "rosetta",
@@ -48,7 +48,7 @@
       "massSensitivitySeconds": 0,
       "solution": "rosetta_merged",
       "measuredFrom": "centre",
-      "retrieved": "2026-11-03"
+      "retrieved": "2026-12-22"
     },
     {
       "probe": "juno",
@@ -64,7 +64,7 @@
       "massSensitivitySeconds": null,
       "solution": "Juno_merged",
       "measuredFrom": "centre",
-      "retrieved": "2026-11-03"
+      "retrieved": "2026-12-23"
     },
     {
       "probe": "exomars-tgo",
@@ -80,7 +80,7 @@
       "massSensitivitySeconds": null,
       "solution": "ExoMars16_merged",
       "measuredFrom": "centre",
-      "retrieved": "2026-11-03"
+      "retrieved": "2026-12-22"
     },
     {
       "probe": "osiris-rex",
@@ -96,7 +96,7 @@
       "massSensitivitySeconds": 0,
       "solution": "ORX_merged",
       "measuredFrom": "centre",
-      "retrieved": "2026-11-03"
+      "retrieved": "2026-12-22"
     }
   ],
   "excluded": [
@@ -113,7 +113,7 @@
     {
       "probe": "hera",
       "body": "didymos",
-      "reason": "coverage"
+      "reason": "companion"
     },
     {
       "probe": "juice",

@@ -131,8 +131,9 @@ describe('le service charge des fenêtres (lot 17C)', () => {
     // 2026-10-15 : grille calée sur 10:46 TDB le 2017-09-15, et son segment autour de Saturne tient
     // alors au pas de 12 h au lieu de 6 h, 462 192 octets de moins en tout) ;
     // 63 930 816 quand Dimorphos est ramené à la fenêtre qu'Horizons sert (2026-11-03 : fin au
-    // 2027-06-29 au lieu du 2030-12-29, 61 392 octets de moins) ; 64 811 808 avec Torifune (2026-12-23, pas de 4 jours, 880 992 octets).
-    expect(shipped).toBe(64_811_808);
+    // 2027-06-29 au lieu du 2030-12-29, 61 392 octets de moins) ; 64 811 808 avec Torifune (2026-12-23, pas de 4 jours, 880 992 octets) ;
+    // 64 823 088 quand Hera va jusqu'au 2027-01-12 auprès de Didymos et Hayabusa2 jusqu'au 2027-03-04 (même jour).
+    expect(shipped).toBe(64_823_088);
     // MESURÉ ici avec TOUTES les lignes d'orbite allumées, le pire cas qu'un visiteur obtient en
     // allumant la colonne entière : Halley en demande 333 Ko à elle seule (76 ans de révolution,
     // pas de 4 jours), Uranus 368 Ko. Le démarrage, lui, ne demande depuis le 2026-10-04 que les
