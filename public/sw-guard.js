@@ -1,3 +1,4 @@
+/* global self, URL, Response */
 /*
  * Chargé par le service worker avant Workbox (`workbox.importScripts`, vite.config.ts).
  *
