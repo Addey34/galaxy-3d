@@ -98,7 +98,15 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      // En rendu logiciel le coût d'une image est un nombre de PIXELS : 1024 x 576 au lieu des 1280 x 720 de
+      // « Desktop Chrome », soit 36 % de moins à format égal (issue #656). PAS plus petit : sous 1 024 px de
+      // grand côté l'application se croit sur un petit appareil (`config/engine.ts::isLowPowerDevice`), donc
+      // rendu allégé et nuages à la demande, et ces scénarios ne jugeraient plus le bureau. Un scénario qui
+      // vérifie une mise en page impose sa propre taille.
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1024, height: 576 },
+      },
     },
   ],
   // Port dédié aux tests (5273) + strictPort : évite toute collision avec un autre
