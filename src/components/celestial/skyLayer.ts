@@ -31,7 +31,10 @@ import {
 } from '@/core/multipleScattering';
 import { LIGHTING_SETTINGS } from '@/config/engine';
 import { ATTACHED_SKIES } from './skyApproach';
-import { addAerialPerspective } from './aerialPerspective';
+import {
+  addAerialPerspective,
+  hasAerialPerspective,
+} from './aerialPerspective';
 import {
   ADAPTATION_REFERENCE_SUN_DEG,
   altitudeWeight,
@@ -118,10 +121,17 @@ export function attachSky(
   const toCamera = new THREE.Vector3();
   const toSun = new THREE.Vector3();
 
-  // La géométrie du ciel, posée par la PREMIÈRE des deux surfaces dessinées à chaque image : le sol
-  // (opaque, dessiné avant) pour sa perspective aérienne, puis la voûte, qui retrouve les mêmes
-  // valeurs. Sans le sol, le voile aurait lu la position de l'image précédente.
-  const place = (camera: THREE.Camera) => {
+  // La géométrie du ciel, posée par la PREMIÈRE surface voilée dessinée à chaque image, quelle qu'elle soit :
+  // toutes portent ce crochet, sans quoi celle qui passe la première lirait la position de l'image précédente.
+  // Une fois par image ET par caméra (les deux yeux d'une session XR en ont chacun une) : cent carreaux posés,
+  // un seul calcul.
+  let placedFrame = Number.NaN;
+  let placedFor: THREE.Camera | null = null;
+  const place = (renderer: THREE.WebGLRenderer, camera: THREE.Camera) => {
+    const { frame } = renderer.info.render;
+    if (frame === placedFrame && camera === placedFor) return;
+    placedFrame = frame;
+    placedFor = camera;
     const u = sky.uniforms;
     body.group.getWorldPosition(centre);
     u.uKmPerUnit.value = radiusKm / body.renderedRadius();
@@ -135,7 +145,22 @@ export function attachSky(
     u.uSunIntensity.value = sunIntensity * airGain;
   };
   const previousHook = mesh.onBeforeRender;
-  mesh.onBeforeRender = (_renderer, _scene, camera) => place(camera);
+  mesh.onBeforeRender = (renderer, _scene, camera) => place(renderer, camera);
+
+  // Un matériau voilé pose LUI-MÊME la géométrie. S'en remettre à la sphère du sol supposait qu'elle se
+  // dessine avant ses carreaux ; un carreau au bord fondu passe avant elle (`SurfaceTile` : ordre
+  // `niveau - 100`), et à chaque cran de molette le voile quittait le sol le temps d'une image (mesuré le
+  // 2026-12-23 sur Rome : luminance 53 puis 1). Seulement à la première pose : un matériau déjà voilé garde
+  // les uniforms de son ciel, donc le crochet qui les tient à jour.
+  const veil = (
+    target: THREE.Material,
+    endpoint: 'vertex' | 'below' = 'vertex'
+  ) => {
+    if (hasAerialPerspective(target)) return;
+    addAerialPerspective(target, sky.uniforms, endpoint);
+    target.onBeforeRender = (renderer, _scene, camera) =>
+      place(renderer, camera);
+  };
 
   // LE SOL : la sphère du corps et ses carreaux, voisins de la coque dans le groupe en rotation.
   const ground = (child: THREE.Object3D): child is THREE.Mesh =>
@@ -144,11 +169,11 @@ export function attachSky(
   const hooked: { mesh: THREE.Mesh; hook: THREE.Mesh['onBeforeRender'] }[] = [];
   for (const child of mesh.parent?.children ?? []) {
     if (!ground(child)) continue;
-    for (const m of [child.material].flat())
-      addAerialPerspective(m, sky.uniforms);
+    for (const m of [child.material].flat()) veil(m);
     if (child.name.endsWith('_surface')) {
       hooked.push({ mesh: child, hook: child.onBeforeRender });
-      child.onBeforeRender = (_renderer, _scene, camera) => place(camera);
+      child.onBeforeRender = (renderer, _scene, camera) =>
+        place(renderer, camera);
     }
   }
   // LES NUAGES : le voile du sol sous eux (`AERIAL_VERTEX_MAIN_BELOW`). En mélange alpha
@@ -164,17 +189,17 @@ export function attachSky(
       continue;
     const clouds = child;
     hooked.push({ mesh: clouds, hook: clouds.onBeforeRender });
-    clouds.onBeforeRender = (_renderer, _scene, camera) => {
-      place(camera);
+    clouds.onBeforeRender = (renderer, _scene, camera) => {
+      place(renderer, camera);
       for (const m of [clouds.material].flat())
-        if (m.toneMapped) addAerialPerspective(m, sky.uniforms, 'below');
+        if (m.toneMapped) veil(m, 'below');
     };
   }
   const createTileMaterial = body.createSurfaceOverlayMaterial;
   if (createTileMaterial)
     body.createSurfaceOverlayMaterial = (oceanMatch?: OceanMatch) => {
       const tile = createTileMaterial.call(body, oceanMatch);
-      addAerialPerspective(tile, sky.uniforms);
+      veil(tile);
       return tile;
     };
 
@@ -185,8 +210,7 @@ export function attachSky(
   const adoptOverlay = body.adoptOverlayMaterial;
   if (adoptOverlay)
     body.adoptOverlayMaterial = (overlay: THREE.Material) => {
-      if (overlay.userData['__regionalClouds'] === true)
-        addAerialPerspective(overlay, sky.uniforms, 'vertex');
+      if (overlay.userData['__regionalClouds'] === true) veil(overlay);
       adoptOverlay.call(body, overlay);
     };
 

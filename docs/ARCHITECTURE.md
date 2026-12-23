@@ -3004,8 +3004,15 @@ ciel de nuit.
   ciel (`SCATTER_GLSL`, partagée), arrêtée au point du sol. Par SOMMET (huit échantillons le long
   de la visée, quatre vers le Soleil), sur la radiance linéaire avant la courbe de tons, pour la
   sphère du corps et ses carreaux (ceux posés ensuite aussi : la fabrique du corps est enveloppée
-  au chargement du ciel). La géométrie est posée par le SOL, dessiné avant la voûte, sinon le voile
-  lirait l'image précédente. Vu au-dessus du Mont-Blanc à 50 km : Léman, Jura et Alpes bleuissant
+  au chargement du ciel). La géométrie (centre du corps, Soleil, niveau de la mer dans le repère de la
+  vue) est posée par CHAQUE matériau voilé, une fois par image et par caméra, sinon le premier dessiné
+  lirait celle de l'image précédente. SUPERSEDED 2026-12-23 : « posée par le SOL, dessiné avant la
+  voûte ». Seule la sphère la posait, et un carreau au bord fondu (Sentinel-2, VIIRS) se dessine avant
+  elle (ordre `niveau - 100`, `SurfaceTile`) : à un cran de molette, sol affiché, le voile quittait le sol
+  le temps d'UNE image. Mesuré sur Rome (descente à la molette jusqu'à 200 km, GPU réel, tuiles de nuages
+  retardées de 5 s pour que le sol se montre pendant les crans, luminance du centre de chaque image, deux
+  passages) : 2 images isolées par passage avant (96 puis 56 puis 87 ; 87 puis 47 puis 81), aucune
+  après. En production, sol noir dessous : 53 puis 1 puis 54. Vu au-dessus du Mont-Blanc à 50 km : Léman, Jura et Alpes bleuissant
   avec la distance jusqu'à un horizon fondu dans le ciel ; à 10 km, les crêtes lointaines en plans
   bleus ; à 8 000 km, un voile léger au bord du globe.
 
