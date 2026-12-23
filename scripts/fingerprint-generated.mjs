@@ -141,7 +141,10 @@ async function bundleSizes(files) {
     const rel = relative(DIST, full).split(sep).join('/');
     const match = /^assets\/(.+?)-[A-Za-z0-9_-]{8}\.(js|css)$/.exec(rel);
     if (!match) continue;
-    sizes[`${match[1]}.${match[2]}`] = (await readFile(full)).byteLength;
+    // Deux morceaux peuvent porter le même nom (`stellarVisit` au 2026-12-23) : leurs poids s'ajoutent. Garder le
+    // dernier lu faisait dépendre le relevé de l'ordre des hachages (18 055 ou 3 001 o pour un contenu inchangé).
+    const name = `${match[1]}.${match[2]}`;
+    sizes[name] = (sizes[name] ?? 0) + (await readFile(full)).byteLength;
   }
   const sorted = {};
   for (const name of Object.keys(sizes).sort()) sorted[name] = sizes[name];
