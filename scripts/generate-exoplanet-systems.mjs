@@ -23,7 +23,6 @@
  * DÉCOUPAGE. Les systèmes sont répartis en `BUCKETS` fichiers par le hachage FNV-1a du nom d'hôte
  * (`core/exoplanetSystems.bucketOf`, le même calcul) : explorer un système ne télécharge que son paquet.
  */
-import { Buffer } from 'node:buffer';
 import {
   existsSync,
   mkdirSync,
