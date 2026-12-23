@@ -9,6 +9,10 @@ import * as THREE from 'three';
 
 import { cloudTilesetForSource } from '@/config/surfaceTilesets';
 import { cloudsOnScreen } from '@/core/cloudsOnScreen';
+import {
+  HOLD_EASE_MS,
+  magnificationHoldUniform,
+} from '@/core/dataMagnification';
 import { createCloudShellHost } from '@/components/surface/CloudShellHost';
 import {
   REGIONAL_CLOUDS_GLSL,
@@ -24,6 +28,7 @@ import type { CloudShellEarth } from '@/components/surface/CloudShellHost';
 afterEach(() => {
   cloudsOnScreen.value = false;
   cloudsOnScreen.source = null;
+  magnificationHoldUniform.value = 0;
 });
 
 describe('le jeu de tuiles des nuages régionaux', () => {
@@ -330,7 +335,7 @@ describe('disponibilité réelle et cycle de vie des nuages régionaux', () => {
     id: `VIIRS_NOAA21_CorrectedReflectance_TrueColor:${day}`,
     day,
   });
-  function setup() {
+  function setup(options: { hold?: boolean } = {}) {
     const calls: string[] = [];
     let painted = 0;
     let busy = 0;
@@ -369,6 +374,7 @@ describe('disponibilité réelle et cycle de vie des nuages régionaux', () => {
       budget: { maxTiles: 8, maxConcurrentLoads: 2 },
       engine,
       now: () => clock,
+      ...options,
     });
     const camera = new THREE.PerspectiveCamera();
     // Une caméra à 500 km d'altitude : dans la bande, coque abaissée.
@@ -383,6 +389,55 @@ describe('disponibilité réelle et cycle de vie des nuages régionaux', () => {
       advance: (ms: number) => (clock += ms),
     };
   }
+
+  describe('la couche mondiale attend son relais', () => {
+    const settle = (t: ReturnType<typeof setup>): number => {
+      t.drive();
+      t.advance(HOLD_EASE_MS);
+      t.drive();
+      return magnificationHoldUniform.value;
+    };
+    const start = () => {
+      const t = setup();
+      cloudsOnScreen.value = true;
+      cloudsOnScreen.source = SOURCE('2026-11-20');
+      t.inFlight(4);
+      return t;
+    };
+
+    it('retenue tant que les tuiles manquent, relâchée quand elles couvrent l’essentiel, une seule fois', () => {
+      const t = start();
+      expect(settle(t)).toBe(1);
+      t.paint(2); // 2 sur 4 : pas encore l'essentiel
+      expect(settle(t)).toBe(1);
+      t.paint(3);
+      expect(settle(t)).toBe(0);
+      t.paint(1); // un niveau plus fin : la part retombe, la couche mondiale ne revient pas clignoter
+      expect(settle(t)).toBe(0);
+      // Un autre jour : ses tuiles ne sont pas là, la couche mondiale tient de nouveau.
+      cloudsOnScreen.source = SOURCE('2026-11-21');
+      t.paint(0);
+      expect(settle(t)).toBe(1);
+      t.shell.release();
+      expect(magnificationHoldUniform.value).toBe(0);
+    });
+
+    it('une source en panne la relâche : pas de relais à attendre', () => {
+      const t = start();
+      expect(settle(t)).toBe(1);
+      for (let i = 0; i < CLOUD_SHELL_FAILURES_BEFORE_UNAVAILABLE; i += 1)
+        t.shell.recordFetch(false);
+      expect(settle(t)).toBe(0);
+      expect(t.shell.serves()).toBe(false);
+    });
+
+    it('jamais en rendu logiciel', () => {
+      const t = setup({ hold: false });
+      cloudsOnScreen.value = true;
+      cloudsOnScreen.source = SOURCE('2026-11-20');
+      expect(settle(t)).toBe(0);
+    });
+  });
 
   it('n’est PRÊTE qu’une fois une tuile peinte, puis le reste pour cette source', () => {
     const t = setup();

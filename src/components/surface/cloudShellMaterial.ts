@@ -17,6 +17,7 @@ import {
   MAGNIFICATION_VERTEX_GLSL,
   MAGNIFICATION_VERTEX_PARS_GLSL,
   magnificationFloorUniform,
+  magnificationHoldUniform,
 } from '@/core/dataMagnification';
 import {
   CLOUD_NEAR_GLSL,
@@ -103,7 +104,8 @@ export const REGIONAL_CLOUDS_GLSL = `
           float fadeTile = mix( uMagFloor, 1.0, 1.0 - smoothstep( ${MAGNIFICATION_FADE_START_PX}.0, ${MAGNIFICATION_FADE_END_PX}.0, pxTile / rcNearStep ) );
           // Ce que la couche mondiale montre encore : 1 loin, 0 une fois son texel trop grossi. Le carreau prend le
           // relais en deux fois plus court, pour que deux alphas d'un MÊME nuage ne creusent pas une bande pâle.
-          float fadeGlobal = 1.0 - smoothstep( ${MAGNIFICATION_FADE_START_PX}.0, ${MAGNIFICATION_FADE_END_PX}.0, pxGlobal );
+          // Retenue (uMagHold), elle est encore pleine : le carreau attend, au lieu de s'ajouter à elle.
+          float fadeGlobal = magnificationWeight( pxGlobal );
           float regionalWeight = clamp( 2.0 * ( 1.0 - fadeGlobal ), 0.0, 1.0 );
           rcAlpha *= fadeTile * regionalWeight * uCloudOpacity;
           float cloudSunFacing = dot( normalize( vMoonWorldNormal ), fragmentSunDir() );
@@ -196,6 +198,7 @@ export function createRegionalCloudMaterial(
     // Les MÊMES objets que la couche mondiale : seuils, masque d'eau, masques MODIS jour et nuit déjà chargés.
     bindRealCloudsUniforms(shader, realClouds);
     shader.uniforms['uMagFloor'] = magnificationFloorUniform;
+    shader.uniforms['uMagHold'] = magnificationHoldUniform;
     shader.uniforms['uCloudOpacity'] = cloudOpacity;
     shader.uniforms['uCloudTile'] = tileUniform;
     shader.uniforms['uCloudTileSpan'] = spanUniform;

@@ -46,13 +46,55 @@ export function setKeepAppearanceLayers(keep: boolean): void {
   magnificationFloorUniform.value = keep ? MAGNIFICATION_KEPT_FLOOR : 0;
 }
 
+/**
+ * LE RELAIS DES NUAGES (2026-12-23). Sous ~2 500 km la couche mondiale s'efface parce que les nuages régionaux
+ * la remplacent ; quand leurs tuiles tardaient, elle s'effaçait quand même et le ciel se vidait (mesuré sur Rome,
+ * tuiles retardées de 5 s : luminance 59 puis 42). Tant que le relais n'est pas là, ses deux seuils sont donc
+ * REPORTÉS à ceux-ci, sa donnée lissée (reconstruction cubique : la grille du lot 48 ne se voit pas).
+ *
+ * Lus sur captures (Rome, 1 280 x 800, tuiles régionales bloquées) : de 2 010 à 467 km (~35 px) la couche retenue
+ * montre les mêmes nuages que ses tuiles régionales, plus flous. Une première borne à 14 px ne faisait que
+ * déplacer le creux vers 1 000 km. Au-delà de la seconde (vers 270 km) la couche s'efface, relais ou pas.
+ */
+export const MAGNIFICATION_HELD_START_PX = 40;
+export const MAGNIFICATION_HELD_END_PX = 60;
+
+/** 1 : la couche mondiale de nuages attend son relais ; 0 : règle ordinaire. Écrit par `ui/cloudShell`. */
+export const magnificationHoldUniform = { value: 0 };
+/** Pour les couches sans relais (pluie, nuages modèle) : jamais retenues. */
+export const NO_MAGNIFICATION_HOLD = Object.freeze({ value: 0 });
+
+/** Durée du passage de la couche mondiale à son relais, et retour. */
+export const HOLD_EASE_MS = 600;
+/**
+ * Part du champ que les tuiles régionales doivent couvrir pour prendre le relais. Pas tout : pendant une descente
+ * il en manque toujours au bord (21 sur 25 à 2 534 km, 30 sur 39 à 1 596 km, mesuré le 2026-12-22).
+ */
+export const HOLD_RELEASED_SHARE = 0.6;
+
+/** La retenue suivante, `elapsedMs` après `current`, selon que la couche attend encore son relais. */
+export function nextMagnificationHold(
+  current: number,
+  waiting: boolean,
+  elapsedMs: number
+): number {
+  const step = Math.max(0, elapsedMs) / HOLD_EASE_MS;
+  return waiting ? Math.min(1, current + step) : Math.max(0, current - step);
+}
+
 /** Miroir JS du facteur appliqué à l'alpha final (cf. {@link MAGNIFICATION_FADE_GLSL}). */
-export function magnificationFade(pxPerTexel: number, floor = 0): number {
-  const t =
-    (pxPerTexel - MAGNIFICATION_FADE_START_PX) /
-    (MAGNIFICATION_FADE_END_PX - MAGNIFICATION_FADE_START_PX);
-  const x = Math.max(0, Math.min(1, t));
-  const fade = 1 - x * x * (3 - 2 * x);
+export function magnificationFade(
+  pxPerTexel: number,
+  floor = 0,
+  hold = 0
+): number {
+  const kept = (start: number, end: number): number => {
+    const x = Math.max(0, Math.min(1, (pxPerTexel - start) / (end - start)));
+    return 1 - x * x * (3 - 2 * x);
+  };
+  const fade =
+    (1 - hold) * kept(MAGNIFICATION_FADE_START_PX, MAGNIFICATION_FADE_END_PX) +
+    hold * kept(MAGNIFICATION_HELD_START_PX, MAGNIFICATION_HELD_END_PX);
   return floor + (1 - floor) * fade;
 }
 
@@ -102,19 +144,27 @@ export const MAGNIFICATION_VERTEX_GLSL = `
 	vMagShell = length( modelMatrix * vec4( transformed, 0.0 ) );`;
 
 /**
- * Côté fragment : l'uniform de plancher, et le grossissement en pixels d'écran par texel d'une
- * carte de `mapSize` texels. Une FONCTION, pour que le fondu et la reconstruction lisse des
- * nuages lisent la même valeur ; à appeler hors de toute branche (elle prend des dérivées).
+ * Côté fragment : les uniforms de plancher et de retenue, le poids que garde la couche MONDIALE, et le
+ * grossissement en pixels d'écran par texel d'une carte de `mapSize` texels. Des FONCTIONS, pour que le
+ * fondu, la reconstruction lisse des nuages et leur relais régional lisent la même valeur ; à appeler hors de toute branche (elle prend des dérivées).
  * L'angle d'un pixel est la variation du RAYON de vue normalisé d'un pixel au suivant : il ne
  * dépend que de la caméra, jamais du triangle touché.
  */
 export const MAGNIFICATION_FLOOR_PARS_GLSL = `
 	uniform float uMagFloor;
+	uniform float uMagHold;
 	float magnificationPxPerTexel( vec2 mapSize ) {
 		vec3 magRay = normalize( vMagView );
 		float magPixel = max( length( dFdx( magRay ) ), length( dFdy( magRay ) ) );
 		float magTexel = 3.14159265 * vMagShell * max( 2.0 / mapSize.x, 1.0 / mapSize.y );
 		return magTexel / max( length( vMagView ) * magPixel, 1e-30 );
+	}
+	float magnificationWeight( float pxPerTexel ) {
+		return mix(
+			1.0 - smoothstep( ${glslFloat(MAGNIFICATION_FADE_START_PX)}, ${glslFloat(MAGNIFICATION_FADE_END_PX)}, pxPerTexel ),
+			1.0 - smoothstep( ${glslFloat(MAGNIFICATION_HELD_START_PX)}, ${glslFloat(MAGNIFICATION_HELD_END_PX)}, pxPerTexel ),
+			uMagHold
+		);
 	}`;
 
 /**
@@ -125,6 +175,6 @@ export const MAGNIFICATION_FADE_GLSL = `
 	#ifdef USE_MAP
 	{
 		float pxPerTexel = magnificationPxPerTexel( vec2( textureSize( map, 0 ) ) );
-		gl_FragColor.a *= mix( uMagFloor, 1.0, 1.0 - smoothstep( ${glslFloat(MAGNIFICATION_FADE_START_PX)}, ${glslFloat(MAGNIFICATION_FADE_END_PX)}, pxPerTexel ) );
+		gl_FragColor.a *= mix( uMagFloor, 1.0, magnificationWeight( pxPerTexel ) );
 	}
 	#endif`;

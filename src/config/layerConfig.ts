@@ -7,6 +7,8 @@ import {
   MAGNIFICATION_FADE_GLSL,
   MAGNIFICATION_FLOOR_PARS_GLSL,
   magnificationFloorUniform,
+  magnificationHoldUniform,
+  NO_MAGNIFICATION_HOLD,
   MAGNIFICATION_VERTEX_GLSL,
   MAGNIFICATION_VERTEX_PARS_GLSL,
 } from '@/core/dataMagnification';
@@ -127,11 +129,17 @@ export function hasMagnificationFade(material: THREE.Material): boolean {
  * satellite, pluie, et overlays modèle qui portent un terminateur. Les couches d'instrument
  * (température, pression, humidité) n'en ont pas : un champ de données colorié ne prétend pas
  * être une image, et sa grille y est une information.
+ *
+ * `hold` : la retenue du relais (`core/dataMagnification`). Seuls les nuages satellite en ont un.
  */
-function installMagnificationFade(material: THREE.Material): void {
+function installMagnificationFade(
+  material: THREE.Material,
+  hold: { readonly value: number } = NO_MAGNIFICATION_HOLD
+): void {
   material.userData[MAGNIFICATION_FADE_KEY] = true;
   chainOnBeforeCompile(material, (shader) => {
     shader.uniforms['uMagFloor'] = magnificationFloorUniform;
+    shader.uniforms['uMagHold'] = hold;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
@@ -749,12 +757,13 @@ const REAL_CLOUDS_GLSL = `
         if ( uRealClouds > 0.5 ) {
           // Extraite AUX TEXELS puis interpolée (cf. bilinearCloudAlpha), jamais l'inverse.
           float rcAlpha = bilinearCloudAlpha( vMapUv );
-          // Gardée de près : reconstruction lisse dès que le texel passe quelques pixels. Mesure
-          // et dérivées HORS de la branche, qui n'est pas uniforme.
+          // Gardée de près, ou retenue le temps que son relais arrive : reconstruction lisse dès que le
+          // texel passe quelques pixels. Mesure et dérivées HORS de la branche, qui n'est pas uniforme.
           vec2 rcGx = dFdx( vMapUv );
           vec2 rcGy = dFdy( vMapUv );
-          float rcSmooth = uMagFloor > 0.0
-            ? smoothstep( 1.5, 3.5, magnificationPxPerTexel( vec2( textureSize( map, 0 ) ) ) )
+          float rcKept = max( step( 1e-4, uMagFloor ), uMagHold );
+          float rcSmooth = rcKept > 0.0
+            ? rcKept * smoothstep( 1.5, 3.5, magnificationPxPerTexel( vec2( textureSize( map, 0 ) ) ) )
             : 0.0;
           if ( rcSmooth > 0.0 ) {
             rcAlpha = mix( rcAlpha, cubicCloudAlpha( vMapUv, rcGx, rcGy ), rcSmooth );
@@ -910,7 +919,7 @@ export function createCloudsMaterial(): THREE.MeshStandardMaterial {
     },
   };
   material.userData[REAL_CLOUDS_UNIFORM_KEY] = realClouds;
-  installMagnificationFade(material);
+  installMagnificationFade(material, magnificationHoldUniform);
   chainOnBeforeCompile(material, (shader, renderer) => {
     bindRealCloudsUniforms(shader, realClouds);
     shader.fragmentShader = shader.fragmentShader
