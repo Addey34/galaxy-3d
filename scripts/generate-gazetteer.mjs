@@ -370,14 +370,15 @@ manifest.provider = {
     'International Astronomical Union Working Group for Planetary System Nomenclature. "Gazetteer of Planetary Nomenclature." https://planetarynames.wr.usgs.gov/',
   accessed: [...readDays].sort()[0],
 };
+// Ces deux fichiers portent la date de lecture (`accessed`) : comparés octet pour octet, ils « dérivaient » à chaque
+// contrôle fait un autre jour que la génération, et le ticket de dérive ne pouvait plus se fermer (2026-12-23).
+const shipped = (path) =>
+  existsSync(path) ? readFileSync(path, 'utf8') : null;
 if (!only) {
   // La provenance voyage avec la donnée, comme dans l'index : la même.
   const aJson = `${JSON.stringify({ provider: manifest.provider, ...adoptions })}\n`;
   if (check) {
-    if (
-      !existsSync(ADOPTION_INDEX) ||
-      readFileSync(ADOPTION_INDEX, 'utf8') !== aJson
-    )
+    if (!sameIgnoringReadDates(shipped(ADOPTION_INDEX), aJson))
       drifted.push('adoptions');
   } else writeFileSync(ADOPTION_INDEX, aJson);
 }
@@ -385,8 +386,7 @@ if (!only) {
   const mPath = INDEX;
   const mJson = JSON.stringify(manifest, null, 1);
   if (check) {
-    if (!existsSync(mPath) || readFileSync(mPath, 'utf8') !== mJson)
-      drifted.push('manifest');
+    if (!sameIgnoringReadDates(shipped(mPath), mJson)) drifted.push('manifest');
   } else writeFileSync(mPath, mJson);
 }
 
