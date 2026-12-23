@@ -11,6 +11,12 @@ import { noisy } from './cloudComplementScenarios';
 
 const DAY = '2026-11-20';
 
+// La Terre remplit l'écran et le coût d'une image est un nombre de pixels : en 1280 x 720, un runner lent (EPYC 7763)
+// rendait 0,2 image/s et la première tuile tombait au-delà des 120 s attendues (run 51328924099). À processeur égal
+// (EPYC 9V45), 1024 x 576 ramène ce scénario de 1,5-1,8 min à 1,0 min. Pas moins : sous 1 024 px l'application passe
+// en profil allégé, sans nuages régionaux (vérifié en 800 x 450 : aucune tuile en 120 s).
+test.use({ viewport: { width: 1024, height: 576 } });
+
 async function serve(page: Page): Promise<{ wmts: string[] }> {
   const seen = { wmts: [] as string[] };
   const image = await noisy(null, 7);

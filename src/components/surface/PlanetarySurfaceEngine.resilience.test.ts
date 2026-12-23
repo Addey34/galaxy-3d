@@ -12,6 +12,7 @@ import {
 } from './PlanetarySurfaceEngine';
 import type { SurfaceTile } from './SurfaceTile';
 import { LOAD_BODY_MS, LOAD_HEADERS_MS } from '@/core/loadDeadline';
+import { MISSING_BLACK_LINEAR, NOTHING_MISSING } from '@/core/missingData';
 import { WMTS_EQUIRECTANGULAR_2x1 } from '@/core/tilePyramid';
 import {
   geographicToLocalDirection,
@@ -529,6 +530,43 @@ describe('l’ancienne image sous la nouvelle', () => {
     engine.update(camera, 800);
     expect(old.map(drawn)).toEqual(clipped);
     engine.dispose();
+  });
+});
+
+describe('l’absence de mesure d’un jeu quotidien (`noData`)', () => {
+  it('arrive jusqu’au shader de ses carreaux, jamais à ceux d’une mosaïque annuelle', async () => {
+    const thresholds = async (noData?: 'black'): Promise<unknown[]> => {
+      const engine = make(network(() => 'answer').fetchTile);
+      const host = makeHost();
+      engine.attach(
+        host,
+        {
+          ...tileset('jeu', 6),
+          coverageFeather: true,
+          ...(noData ? { noData } : {}),
+        },
+        RADIUS_KM
+      );
+      await run(engine, cameraAt(8), 3000);
+      const read = meshes(host).map((mesh) => {
+        const shader = {
+          uniforms: {} as Record<string, { value: unknown }>,
+          vertexShader: '',
+          fragmentShader: '#include <common>#include <map_fragment>',
+        };
+        (mesh.material as THREE.Material).onBeforeCompile(
+          shader as unknown as THREE.WebGLProgramParametersWithUniforms,
+          undefined as unknown as THREE.WebGLRenderer
+        );
+        return shader.uniforms['uMissingBlack']?.value;
+      });
+      engine.dispose();
+      return read;
+    };
+    const daily = await thresholds('black');
+    expect(daily.length).toBeGreaterThan(0);
+    expect(new Set(daily)).toEqual(new Set([MISSING_BLACK_LINEAR]));
+    expect(new Set(await thresholds())).toEqual(new Set([NOTHING_MISSING]));
   });
 });
 

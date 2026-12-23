@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 
 import { SurfaceTile } from './SurfaceTile';
+import { chainOnBeforeCompile } from '@/config/layerConfig';
 import { NO_FADE } from '@/core/coverageFeather';
+import { MISSING_BLACK_LINEAR, NOTHING_MISSING } from '@/core/missingData';
 import { TEXTURE_SETTINGS } from '@/config/engine';
 import { geographicToLocalDirection } from '@/core/frames';
 import { tileBounds, WMTS_EQUIRECTANGULAR_2x1 } from '@/core/tilePyramid';
@@ -365,6 +367,66 @@ describe('SurfaceTile, fondu de la frontière de couverture (GAL-EARTH-VISUAL-CO
     const tile = make(true);
     expect(tile.bounds.east).toBeGreaterThan(tile.bounds.west);
     expect(tile.bounds.north).toBeGreaterThan(tile.bounds.south);
+  });
+});
+
+describe('SurfaceTile, absence de mesure (`noData`)', () => {
+  const compile = (
+    noData: 'black' | undefined,
+    coverageFeather = true
+  ): { fragment: string; missing: unknown; key: string } => {
+    const material = new THREE.MeshBasicMaterial();
+    // Une retouche du corps posée avant, comme le recalage de l'océan : l'absence doit la précéder.
+    chainOnBeforeCompile(material, (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        '#include <map_fragment>\n/* océan */'
+      );
+    });
+    const tile = new SurfaceTile({
+      index: { level: 2, row: 1, column: 3 },
+      radius: 0.27,
+      shape: WMTS_EQUIRECTANGULAR_2x1,
+      material,
+      coverageFeather,
+      ...(noData ? { noData } : {}),
+    });
+    const shader = {
+      uniforms: {} as Record<string, { value: unknown }>,
+      vertexShader: '',
+      fragmentShader: '#include <common>\n#include <map_fragment>',
+    };
+    const built = tile.mesh.material as THREE.Material;
+    built.onBeforeCompile(
+      shader as unknown as THREE.WebGLProgramParametersWithUniforms,
+      undefined as unknown as THREE.WebGLRenderer
+    );
+    return {
+      fragment: shader.fragmentShader,
+      missing: shader.uniforms['uMissingBlack']?.value,
+      key: built.customProgramCacheKey(),
+    };
+  };
+
+  it('abandonne le noir de la couleur PUBLIÉE, avant que l’océan ne la teinte', () => {
+    const { fragment, missing } = compile('black');
+    expect(missing).toBe(MISSING_BLACK_LINEAR);
+    expect(fragment.indexOf('discard;')).toBeGreaterThan(0);
+    expect(fragment.indexOf('discard;')).toBeLessThan(
+      fragment.indexOf('/* océan */')
+    );
+  });
+
+  it('une mosaïque annuelle partage le programme sans rien abandonner', () => {
+    const daily = compile('black');
+    const yearly = compile(undefined);
+    expect(yearly.missing).toBe(NOTHING_MISSING);
+    expect(yearly.fragment).toBe(daily.fragment);
+    expect(yearly.key).toBe(daily.key);
+  });
+
+  it('un jeu qui ne demande rien garde son shader', () => {
+    expect(compile(undefined, false).fragment).not.toContain('discard;');
   });
 });
 

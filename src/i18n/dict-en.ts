@@ -446,6 +446,8 @@ export const en = {
   'surface.imagery.also': 'Also on screen: {title} · {period}',
   'surface.imagery.oceanMatched':
     'ocean colour brought back to that of the base texture',
+  'surface.imagery.gapsShowBase':
+    'where the image has no data, the base texture shows',
   'surface.relief.headline': 'Relief {title} at {resolution}/pixel',
   'surface.relief.area': 'named area {name}',
   'surface.relief.acquired': 'heights measured from {from} to {to}',

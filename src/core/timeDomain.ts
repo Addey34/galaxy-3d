@@ -69,6 +69,25 @@ export function parseDayDomain(xml: string): DayRange[] {
 }
 
 /**
+ * Le dernier jour FINI à la date de la scène : le sien, reculé quand il est l'un des `latencyDays` derniers.
+ *
+ * Une couche publie le jour EN COURS dès sa première orbite, en noir partout où le satellite n'est pas encore
+ * passé (mesuré le 2026-12-23 à 10 h 15 UTC, VIIRS NOAA-21 : 98 à 100 % de noir de 180° O à 72° E). Ce jour est
+ * publié, `publishedDay` a raison de le rendre ; il n'est pas fini. Une scène au-delà d'aujourd'hui n'est pas
+ * reculée : aucune image ne la décrit, et l'appelant garde son repli.
+ */
+export function lastCompleteDay(
+  scene: Date,
+  now: Date,
+  latencyDays: number
+): Date {
+  const day = Math.floor(scene.getTime() / DAY_MS);
+  const today = Math.floor(now.getTime() / DAY_MS);
+  const complete = today - latencyDays;
+  return day > complete && day <= today ? new Date(complete * DAY_MS) : scene;
+}
+
+/**
  * Le jour UTC de `date`, au format de la dimension (`AAAA-MM-JJ`), s'il est publié ; sinon
  * `null`. Un jour HORS des intervalles n'est jamais arrondi au plus proche : montrer le sol
  * d'un autre jour sous la date d'aujourd'hui serait exactement le mensonge que la catégorie

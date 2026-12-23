@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   addAerialPerspective,
   AERIAL_FRAGMENT_APPLY,
@@ -57,7 +57,8 @@ describe('aerial perspective', () => {
 });
 
 describe('the sky veils the ground it is attached to', () => {
-  it('patches the body’s sphere, its tiles, and every tile created afterwards', () => {
+  /** Un corps à l'origine : sa sphère, un carreau déjà posé, ses nuages et sa coque d'air. */
+  const planet = () => {
     const group = new THREE.Group();
     const atmosphere = new THREE.Mesh(
       new THREE.SphereGeometry(1.02),
@@ -88,6 +89,14 @@ describe('the sky veils the ground it is attached to', () => {
       createSurfaceOverlayMaterial: (): THREE.Material =>
         new THREE.MeshStandardMaterial(),
     };
+    return { surface, tile, clouds, atmosphere, body };
+  };
+  /** Le rendu, réduit à ce que lit la géométrie du ciel : le numéro de l'image en cours. */
+  const rendererAt = (frame: number) =>
+    ({ info: { render: { frame } } }) as unknown as THREE.WebGLRenderer;
+
+  it('patches the body’s sphere, its tiles, and every tile created afterwards', () => {
+    const { surface, tile, clouds, atmosphere, body } = planet();
     const original = body.createSurfaceOverlayMaterial;
     const binding = attachSky(body, 'bruneton-2017', 6371, atmosphere);
 
@@ -97,7 +106,7 @@ describe('the sky veils the ground it is attached to', () => {
     // remplace ensuite (la couche du modèle bascule le maillage sur son propre matériau).
     const render = () =>
       clouds.onBeforeRender(
-        {} as THREE.WebGLRenderer,
+        rendererAt(1),
         new THREE.Scene(),
         new THREE.PerspectiveCamera(),
         clouds.geometry,
@@ -132,5 +141,50 @@ describe('the sky veils the ground it is attached to', () => {
     expect(hasAerialPerspective(body.createSurfaceOverlayMaterial())).toBe(
       false
     );
+  });
+
+  it('places the air for the camera that draws, on a tile drawn before the sphere', () => {
+    // Un carreau au bord fondu se dessine AVANT la sphère (`SurfaceTile`, ordre `niveau - 100`) : son matériau
+    // est le premier à demander la géométrie du ciel, et aucun autre crochet n'a encore tourné. Sans le sien, il
+    // lisait la caméra de l'image précédente, et le voile clignotait à chaque cran de molette.
+    const { tile, atmosphere, body } = planet();
+    const placed = vi.spyOn(body, 'renderedRadius');
+    attachSky(body, 'bruneton-2017', 6371, atmosphere);
+    const cameraAt = (z: number) => {
+      const camera = new THREE.PerspectiveCamera();
+      camera.position.z = z;
+      camera.updateMatrixWorld();
+      return camera;
+    };
+    const draw = (
+      material: THREE.Material,
+      frame: number,
+      camera: THREE.Camera
+    ) => {
+      material.onBeforeRender(
+        rendererAt(frame),
+        new THREE.Scene(),
+        camera,
+        tile.geometry,
+        tile,
+        new THREE.Group()
+      );
+      return (compile(material).uniforms['uCenterView']!.value as THREE.Vector3)
+        .z;
+    };
+    const arrived = body.createSurfaceOverlayMaterial();
+    for (const material of [tile.material, arrived]) {
+      expect(draw(material, 1, cameraAt(3))).toBeCloseTo(-3, 9);
+      expect(draw(material, 2, cameraAt(2))).toBeCloseTo(-2, 9);
+    }
+
+    // Une seule fois par image et par caméra : cent carreaux ne refont pas cent fois le calcul, mais le second
+    // œil d'une session XR, dessiné dans la même image, a sa propre géométrie.
+    placed.mockClear();
+    const left = cameraAt(4);
+    draw(tile.material, 3, left);
+    draw(arrived, 3, left);
+    expect(placed).toHaveBeenCalledTimes(1);
+    expect(draw(arrived, 3, cameraAt(5))).toBeCloseTo(-5, 9);
   });
 });

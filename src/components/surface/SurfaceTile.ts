@@ -45,6 +45,12 @@ import {
   NO_FADE,
   type EdgeFade,
 } from '@/core/coverageFeather';
+import {
+  MISSING_BLACK_LINEAR,
+  MISSING_DATA_GLSL,
+  MISSING_DATA_PARS_GLSL,
+  NOTHING_MISSING,
+} from '@/core/missingData';
 import { chainOnBeforeCompile } from '@/config/layerConfig';
 
 /** Segments par carreau SANS relief : la courbure d'un carreau est faible, 8 suffisent. */
@@ -111,6 +117,8 @@ export class SurfaceTile {
     skirtDepth?: number;
     /** Fondre la frontière extérieure de la couverture (`core/coverageFeather`) : jeux qui le demandent. */
     coverageFeather?: boolean;
+    /** Le noir du jeu est une absence de mesure (`core/missingData`) : le globe paraît dessous. */
+    noData?: 'black';
   }) {
     this._releaseMaterial = params.releaseMaterial;
     // La transparence PROPRE du matériau, rendue à la fin du fondu : un carreau de sol est opaque, un carreau
@@ -146,24 +154,33 @@ export class SurfaceTile {
     this._material.polygonOffset = !this._hasHeights;
     this._material.polygonOffsetFactor = -1 - this.level;
     this._material.polygonOffsetUnits = -1 - this.level;
-    if (params.coverageFeather) {
+    // Une seule variante de programme pour les deux retouches de bord, l'absence étant un PARAMÈTRE : l'image du
+    // jour et la mosaïque annuelle se relaient pendant une descente, et une variante de plus se compilerait là.
+    if (params.coverageFeather || params.noData) {
+      const missingBlack =
+        params.noData === 'black' ? MISSING_BLACK_LINEAR : NOTHING_MISSING;
       const feather = {
         side: new THREE.Vector4(0, 0, 0, 0),
         corner: new THREE.Vector4(0, 0, 0, 0),
         target: { ...NO_FADE },
       };
-      this._feather = feather;
+      if (params.coverageFeather) this._feather = feather;
       chainOnBeforeCompile(this._material, (shader) => {
         shader.uniforms['uEdgeSide'] = { value: feather.side };
         shader.uniforms['uEdgeCorner'] = { value: feather.corner };
+        shader.uniforms['uMissingBlack'] = { value: missingBlack };
         shader.fragmentShader = shader.fragmentShader
           .replace(
             '#include <common>',
-            '#include <common>' + COVERAGE_FEATHER_PARS_GLSL
+            '#include <common>' +
+              COVERAGE_FEATHER_PARS_GLSL +
+              MISSING_DATA_PARS_GLSL
           )
           .replace(
             '#include <map_fragment>',
-            '#include <map_fragment>' + COVERAGE_FEATHER_GLSL
+            '#include <map_fragment>' +
+              MISSING_DATA_GLSL +
+              COVERAGE_FEATHER_GLSL
           );
       });
       const previousKey = this._material.customProgramCacheKey?.bind(

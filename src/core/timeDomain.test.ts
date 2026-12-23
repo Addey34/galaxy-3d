@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseDayDomain, publishedDay } from './timeDomain';
+import { lastCompleteDay, parseDayDomain, publishedDay } from './timeDomain';
 
 /**
  * Réponse RÉELLE de DescribeDomains pour VIIRS SNPP True Color, lue le 2026-10-12
@@ -66,5 +66,29 @@ describe('jours publiés par une couche datée', () => {
     expect(() =>
       parseDayDomain('<Domain>2020-03-05/2020-03-01/P1D</Domain>')
     ).toThrow(/illisible/);
+  });
+});
+
+describe('la dernière journée finie', () => {
+  /** 10 h 15 UTC : NOAA-21 n'avait encore rien photographié à l'ouest de 72° E ce jour-là (mesuré). */
+  const complete = (scene: string) =>
+    lastCompleteDay(at(scene), at('2026-12-23T10:15:00Z'), 2)
+      .toISOString()
+      .slice(0, 10);
+
+  it('recule une scène d’aujourd’hui ou d’hier, dont l’image se remplit encore', () => {
+    expect(complete('2026-12-23T00:00:00Z')).toBe('2026-12-21');
+    expect(complete('2026-12-23T23:59:59Z')).toBe('2026-12-21');
+    expect(complete('2026-12-22T12:00:00Z')).toBe('2026-12-21');
+  });
+
+  it('garde le jour d’une scène dont l’image est finie', () => {
+    expect(complete('2026-12-21T12:00:00Z')).toBe('2026-12-21');
+    expect(complete('2019-07-01T12:00:00Z')).toBe('2019-07-01');
+  });
+
+  it('ne recule pas une scène à venir : aucune image ne la décrit, l’appelant garde son repli', () => {
+    expect(complete('2026-12-24T00:00:00Z')).toBe('2026-12-24');
+    expect(complete('2050-01-01T00:00:00Z')).toBe('2050-01-01');
   });
 });

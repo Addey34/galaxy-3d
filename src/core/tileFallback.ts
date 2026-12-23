@@ -16,8 +16,13 @@
  */
 import type { TileIndex } from './tilePyramid';
 
-const keyOf = (index: TileIndex): string =>
-  `${index.level}/${index.row}/${index.column}`;
+/**
+ * La clé d'un carreau en UN nombre : ce module tourne à chaque image sur des centaines de carreaux et tous leurs
+ * ancêtres, et une clé en texte y coûtait l'essentiel du temps. 22 bits par axe (niveau 20 compris), exact sous 2^53.
+ */
+const AXIS = 2 ** 22;
+const keyOf = (index: TileIndex): number =>
+  (index.level * AXIS + index.row) * AXIS + index.column;
 
 /** Le carreau `coarse` contient-il `fine` (ou l'inverse) ? */
 export function tilesOverlap(a: TileIndex, b: TileIndex): boolean {
@@ -61,8 +66,8 @@ export function coverageIndex(
   solid: readonly TileIndex[],
   floorLevel = 0
 ): CoverageIndex {
-  const own = new Set<string>();
-  const inside = new Set<string>();
+  const own = new Set<number>();
+  const inside = new Set<number>();
   let lowest = Number.POSITIVE_INFINITY;
   for (const p of solid) {
     own.add(keyOf(p));
@@ -92,6 +97,17 @@ export interface FallbackOptions {
   firstDrawableLevel: number;
   /** Niveaux au-dessus de la feuille (0 : aucun repli). */
   levels: number;
+  /**
+   * Carreaux déjà posés mais retenus, ou en vol. Un ancêtre assez grossier parmi eux est GARDÉ au lieu d'en
+   * demander un autre : pendant un zoom continu le niveau des feuilles monte à chaque cran, donc `leaf.level −
+   * levels` aussi, et l'ancêtre de repli changeait avant d'être arrivé.
+   */
+  standing?: readonly TileIndex[];
+  /**
+   * LE RELAIS : une feuille déjà couverte, mais par un carreau plus grossier qu'elle de plus de `relayGap`
+   * niveaux, redemande un ancêtre plus proche. Absent : jamais.
+   */
+  relayGap?: number;
   max: number;
   /**
    * Niveau d'une SECONDE couverture, d'une autre source, à demander d'abord sous cette feuille, ou `null`
@@ -107,7 +123,7 @@ export function fallbackAncestors(options: FallbackOptions): TileIndex[] {
   const leafKeys = new Set(leaves.map(keyOf));
   const covered = coverageIndex(solid, firstDrawableLevel);
   const out: TileIndex[] = [];
-  const seen = new Set<string>();
+  const seen = new Set<number>();
   const uncovered = leaves.filter(
     (leaf) =>
       !painted(leaf) &&
@@ -128,7 +144,105 @@ export function fallbackAncestors(options: FallbackOptions): TileIndex[] {
       const level = options.coverLevelAt(leaf);
       if (level !== null) push(leaf, level);
     }
-  for (const leaf of uncovered)
-    push(leaf, Math.max(firstDrawableLevel, leaf.level - levels));
+  const standing = coverageIndex(options.standing ?? [], firstDrawableLevel);
+  const levelAbove = (leaf: TileIndex, up: number): number =>
+    Math.max(firstDrawableLevel, leaf.level - up);
+  // Sous une vue large, les ancêtres à `levels` niveaux peuvent dépasser `max` : un cran plus grossier en demande
+  // quatre fois moins et couvre TOUT, là où le plafond laissait des feuilles sans repli.
+  const lowerable = uncovered.filter((leaf) => leaf.level > firstDrawableLevel);
+  const count = (up: number): number =>
+    new Set(
+      lowerable.map((leaf) => keyOf(ancestorAt(leaf, levelAbove(leaf, up))))
+    ).size;
+  let lift = levels;
+  while (
+    count(lift) > max &&
+    lowerable.some((leaf) => leaf.level - lift > firstDrawableLevel)
+  )
+    lift += 1;
+  /** Demande un ancêtre `up` niveaux plus haut, ou garde celui, aussi grossier, qui est déjà en route. */
+  const ask = (leaf: TileIndex, up: number, cover: number | null): void => {
+    const level = levelAbove(leaf, up);
+    if (level >= leaf.level) return;
+    const kept = standing.coarserOrSelf(ancestorAt(leaf, level));
+    push(
+      leaf,
+      kept !== null && (cover === null || kept > cover) ? kept : level
+    );
+  };
+  for (const leaf of uncovered) ask(leaf, lift, null);
+  if (options.relayGap !== undefined)
+    for (const leaf of leaves) {
+      const cover = covered.coarserOrSelf(leaf);
+      if (cover === null || leaf.level - cover <= options.relayGap) continue;
+      if (!painted(leaf) && !covered.hasFiner(leaf)) ask(leaf, levels, cover);
+    }
   return out;
+}
+
+/**
+ * Part des feuilles en attente qu'un groupe grossier doit couvrir pour paraître. Pas 1 : pendant un zoom continu
+ * de nouvelles feuilles entrent au bord du champ à chaque cran, et un seul ancêtre encore en vol là-bas laissait
+ * nu tout le sol sous la caméra (mesuré au-dessus de Rome : 7,8 s au lieu de 4,7 s).
+ */
+export const COARSE_READY_SHARE = 0.9;
+
+/**
+ * LE SOL GROSSIER D'ABORD (2026-12-23) : quels carreaux RETENUS montrer sans attendre les feuilles.
+ *
+ * Les feuilles se révèlent en groupe (`core/tileReveal`), et pendant un zoom continu ce groupe n'est jamais
+ * complet : la texture globale restait seule à l'écran jusqu'à 8 s, alors que des ancêtres déjà décodés
+ * auraient couvert le sol. Ils se montrent donc ensemble dès qu'ils couvrent `COARSE_READY_SHARE` des feuilles
+ * découvertes, jamais un par un : un îlot net au milieu du flou est ce que la révélation groupée évite. Même
+ * règle, à part, pour le relais : des ancêtres plus proches sous les feuilles trop en avance sur leur couverture.
+ *
+ * Rend les carreaux à montrer, aucun tant qu'il faut attendre.
+ */
+export function coarseGroup(options: {
+  leaves: readonly TileIndex[];
+  /** Carreaux francs, ou dont le fondu a commencé. */
+  shown: readonly TileIndex[];
+  /** Carreaux posés, décodés, encore retenus. */
+  held: readonly TileIndex[];
+  firstDrawableLevel: number;
+  relayGap?: number;
+}): TileIndex[] {
+  const { leaves, firstDrawableLevel, relayGap } = options;
+  const shown = coverageIndex(options.shown, firstDrawableLevel);
+  const held = coverageIndex(options.held, firstDrawableLevel);
+  const bare = { waiting: 0, covered: 0, tiles: new Map<number, TileIndex>() };
+  const relay = { waiting: 0, covered: 0, tiles: new Map<number, TileIndex>() };
+  const horizon: TileIndex[] = [];
+  for (const leaf of leaves) {
+    if (shown.hasFiner(leaf)) continue;
+    const cover = shown.coarserOrSelf(leaf);
+    // Une feuille déjà au niveau le plus grossier (l'horizon) n'a pas d'ancêtre et se charge en dernier : on ne
+    // l'attend pas, mais elle paraît avec le groupe si elle est là.
+    if (leaf.level <= firstDrawableLevel) {
+      if (cover === null && held.coarserOrSelf(leaf) !== null)
+        horizon.push(leaf);
+      continue;
+    }
+    if (
+      cover !== null &&
+      (relayGap === undefined || leaf.level - cover <= relayGap)
+    )
+      continue;
+    const group = cover === null ? bare : relay;
+    group.waiting += 1;
+    // Un ancêtre d'abord : montrer la feuille seule ferait un îlot net. À défaut, elle-même.
+    const level =
+      held.coarserOrSelf(ancestorAt(leaf, leaf.level - 1)) ??
+      held.coarserOrSelf(leaf);
+    if (level === null || (cover !== null && level <= cover)) continue;
+    group.covered += 1;
+    const tile = ancestorAt(leaf, level);
+    group.tiles.set(keyOf(tile), tile);
+  }
+  const ready = (group: typeof bare): TileIndex[] =>
+    group.covered > 0 && group.covered >= group.waiting * COARSE_READY_SHARE
+      ? [...group.tiles.values()]
+      : [];
+  const ground = ready(bare);
+  return [...ground, ...(ground.length > 0 ? horizon : []), ...ready(relay)];
 }

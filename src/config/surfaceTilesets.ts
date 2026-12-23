@@ -22,7 +22,13 @@ import type { OceanMatch } from '@/core/oceanMatch';
 import type { DatedProduct, TimeInterval } from '@/core/temporal';
 
 import { GIBS_SNPP_LAST_HEALTHY_DATE } from '@/core/gibsClouds';
-import { parseDayDomain, publishedDay, type DayRange } from '@/core/timeDomain';
+import {
+  lastCompleteDay,
+  parseDayDomain,
+  publishedDay,
+  type DayRange,
+} from '@/core/timeDomain';
+import { REALTIME_CLOUDS_SETTINGS } from './engine';
 import Logger from '@/utils/Logger';
 import regionalCoverage from './regionalCoverage.json';
 import type {
@@ -84,6 +90,8 @@ export interface SurfaceTileset {
   oceanMatch?: OceanMatch;
   /** Fondre la frontière extérieure de la couverture (`core/coverageFeather`). */
   coverageFeather?: boolean;
+  /** Le noir de l'image est une absence de mesure (`core/missingData`), pas du sol sombre. */
+  noData?: 'black';
   /** Mosaïque posée seulement si on la choisit (cf. fiche, `optIn`). */
   optIn?: true;
 }
@@ -125,6 +133,7 @@ function toTileset(fiche: ImageryTilesetProduct): SurfaceTileset {
     ...(fiche.edition !== undefined ? { edition: fiche.edition } : {}),
     ...(fiche.oceanMatch ? { oceanMatch: fiche.oceanMatch } : {}),
     ...(fiche.coverageFeather ? { coverageFeather: true } : {}),
+    ...(fiche.noData ? { noData: fiche.noData } : {}),
     ...(fiche.optIn ? { optIn: true as const } : {}),
     ...(time
       ? {
@@ -195,8 +204,15 @@ export type SurfaceVariant = NonNullable<ImageryTilesetProduct['variant']>;
  * Ce que le visiteur choisit pour le sol d'un corps : la mosaïque par défaut, la couche du jour
  * de la scène, ou un fond de rechange. Un choix que le corps ne propose pas retombe sur la
  * mosaïque : la Lune n'a pas de « lumières nocturnes », et le réglage vaut pour la Terre.
+ *
+ * `latest` n'est pas un réglage : c'est le fond de loin (`core/farBase`), que personne n'a demandé pour un
+ * jour précis. La même couche que `daily`, à sa dernière journée FINIE (`core/timeDomain::lastCompleteDay`).
  */
-export type SurfaceChoice = 'mosaic' | 'daily' | SurfaceVariant;
+export type SurfaceChoice = 'mosaic' | 'daily' | 'latest' | SurfaceVariant;
+
+/** Les choix qui ne sont pas un fond de rechange : la mosaïque, et la couche datée sous ses deux formes. */
+const isVariant = (choice: SurfaceChoice): choice is SurfaceVariant =>
+  choice !== 'mosaic' && choice !== 'daily' && choice !== 'latest';
 
 /**
  * Les fonds de rechange, par corps puis par variante : ses ÉDITIONS, dans l'ordre des années
@@ -291,8 +307,13 @@ export function cloudTilesetForSource(
   // Le fondu de la frontière de couverture (`coverageFeather`) est celui du SOL : la couche régionale des
   // nuages ne le prend pas. Mesuré (GAL-EARTH-VISUAL-COHERENCE-001, Lisbonne, 502 km) : hérité de la fiche
   // VIIRS, il effaçait des carreaux de nuages au MILIEU de la couverture (voisins d'un autre niveau ou
-  // encore invisibles), découpant le voile nuageux en rectangles.
-  const { coverageFeather: _ground, ...clouds } = tilesetForDay(dated, day);
+  // encore invisibles), découpant le voile nuageux en rectangles. L'absence (`noData`) est aussi celle du sol :
+  // les nuages s'extraient de la luminance, le noir n'y est déjà pas un nuage.
+  const {
+    coverageFeather: _ground,
+    noData: _black,
+    ...clouds
+  } = tilesetForDay(dated, day);
   return clouds;
 }
 
@@ -311,7 +332,7 @@ export function compareEdition(
     ReadonlyMap<SurfaceVariant, readonly SurfaceTileset[]>
   > = SURFACE_VARIANTS
 ): SurfaceTileset | null {
-  if (year === null || choice === 'mosaic' || choice === 'daily') return null;
+  if (year === null || !isVariant(choice)) return null;
   const found = variants
     .get(body)
     ?.get(choice)
@@ -347,7 +368,7 @@ export const DOMAIN_MAX_AGE_MS = 3_600_000;
 
 /**
  * LE JEU À ATTACHER, image après image : la MOSAÏQUE du corps, ou, couche datée demandée, cette
- * couche figée sur le jour de la scène quand ce jour est publié.
+ * couche figée sur le jour de la scène quand ce jour est publié (`latest` : sur la dernière journée finie).
  *
  * Tout autre cas retombe sur la mosaïque, y compris tant que les jours publiés ne sont pas
  * lus : on ne demande jamais un jour qu'on n'a pas vu dans la réponse (404 sans CORS sinon).
@@ -359,6 +380,8 @@ export const DOMAIN_MAX_AGE_MS = 3_600_000;
  */
 export function createDatedChooser(options: {
   date: () => Date;
+  /** Maintenant, au calendrier : ce qui dit si une journée est finie. */
+  today?: () => Date;
   now?: () => number;
   fetchText?: (url: string) => Promise<string>;
   warn?: (message: string) => void;
@@ -372,6 +395,7 @@ export function createDatedChooser(options: {
   >;
 }): (body: string, choice: SurfaceChoice) => SurfaceTileset | undefined {
   const now = options.now ?? (() => performance.now());
+  const today = options.today ?? (() => new Date());
   const fetchText =
     options.fetchText ??
     // Sous échéance : tant que la liste se lit, le choix du jour attend ; muette, elle l'attendait pour toujours.
@@ -402,6 +426,7 @@ export function createDatedChooser(options: {
   >();
   let chosen: {
     body: string;
+    choice: SurfaceChoice;
     id: string | null;
     day: string | null;
     at: number;
@@ -410,12 +435,12 @@ export function createDatedChooser(options: {
 
   return (body, choice) => {
     const base = mosaics.get(body);
-    if (choice !== 'mosaic' && choice !== 'daily') {
+    if (isVariant(choice)) {
       const editions = variantSets.get(body)?.get(choice);
       return (editions && editionFor(editions, options.date())) ?? base;
     }
     const chain = (chains.get(body) ?? []).filter((c) => c.domainsUrl);
-    if (choice !== 'daily' || !base || chain.length === 0) return base;
+    if (choice === 'mosaic' || !base || chain.length === 0) return base;
     const t = now();
     for (const dated of chain) {
       const known = domains.get(dated.id);
@@ -435,8 +460,21 @@ export function createDatedChooser(options: {
           });
       }
     }
-    if (chosen?.body === body && t - chosen.at < DATED_RECHECK_MS)
+    if (
+      chosen?.body === body &&
+      chosen.choice === choice &&
+      t - chosen.at < DATED_RECHECK_MS
+    )
       return chosen.tileset;
+    // Le fond de loin suit la latence des nuages : le même satellite, donc la même journée qu'eux à l'écran.
+    const asked =
+      choice === 'latest'
+        ? lastCompleteDay(
+            options.date(),
+            today(),
+            REALTIME_CLOUDS_SETTINGS.latencyDays
+          )
+        : options.date();
     // Le jour de la scène : la première couche de la chaîne qui le publie (et dont ce jour n'est pas au-delà de
     // sa dernière journée saine). Une couche encore EN LECTURE arrête le choix : descendre à une couche moins
     // prioritaire ferait changer d'image à l'arrivée de la meilleure. Une lecture ratée est sautée.
@@ -451,7 +489,7 @@ export function createDatedChooser(options: {
         }
         continue;
       }
-      const day = publishedDay(entry.ranges, options.date());
+      const day = publishedDay(entry.ranges, asked);
       const last = DATED_RANK[dated.id]?.lastDay;
       if (day && !(last && day > last)) {
         pick = { dated, day };
@@ -467,7 +505,7 @@ export function createDatedChooser(options: {
         : pick
           ? tilesetForDay(pick.dated, pick.day)
           : base;
-    chosen = { body, id, day, at: t, tileset };
+    chosen = { body, choice, id, day, at: t, tileset };
     return tileset;
   };
 }

@@ -706,6 +706,10 @@
         "coverageFeather": {
           "type": "boolean"
         },
+        "noData": {
+          "type": "string",
+          "const": "black"
+        },
         "mission": {
           "type": "string",
           "minLength": 1

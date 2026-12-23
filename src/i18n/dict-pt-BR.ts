@@ -433,6 +433,8 @@ export const ptBR: Record<MessageKey, string> = {
   'surface.imagery.hideDetails': 'Ocultar detalhes',
   'surface.imagery.also': 'Também na tela: {title} · {period}',
   'surface.imagery.oceanMatched': 'cor do oceano levada à da textura de base',
+  'surface.imagery.gapsShowBase':
+    'onde a imagem não tem dados, aparece a textura de base',
   'surface.relief.headline': 'Relevo {title} a {resolution}/pixel',
   'surface.relief.area': 'área nomeada {name}',
   'surface.relief.acquired': 'alturas medidas entre {from} e {to}',

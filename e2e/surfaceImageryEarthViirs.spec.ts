@@ -100,10 +100,14 @@ const enableDailyEarth = (page: Page) => chooseEarthBase(page, 'daily');
 
 /**
  * LE FOND DE LOIN (2026-10-23) : sans rien toucher au réglage, la Terre vue de loin se peint dans
- * l'image du JOUR de la scène, et le réglage continue d'afficher Sentinel-2. Le scénario compte
+ * la dernière journée FINIE de VIIRS, et le réglage continue d'afficher Sentinel-2. Le scénario compte
  * aussi qu'aucune tuile Sentinel-2 ne parte de si loin.
+ *
+ * L'horloge du visiteur est au jour de la scène : la couche publie déjà ce jour-là, qui se remplit encore,
+ * noir partout où le satellite n'est pas encore passé (mesuré le 2026-12-23). Le fond de loin prend la journée
+ * des nuages (`core/timeDomain::lastCompleteDay`), et ne demande jamais celle en cours.
  */
-test('shows the day’s VIIRS from afar while the setting still says Sentinel-2', async ({
+test('shows the last finished day of VIIRS from afar while the setting still says Sentinel-2', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -136,6 +140,7 @@ test('shows the day’s VIIRS from afar while the setting still says Sentinel-2'
       heavyTextures.push(url.split('/').pop()!);
   });
 
+  await page.clock.setFixedTime(new Date('2026-09-20T10:00:00Z'));
   await boot(
     page,
     '?debug-surface&mode=explo&body=earth&date=2026-09-20T12:00:00Z'
@@ -175,7 +180,7 @@ test('shows the day’s VIIRS from afar while the setting still says Sentinel-2'
   await expect
     .poll(() => seen.viirs.length, { timeout: 60_000 })
     .toBeGreaterThan(0);
-  await expect(badge).toHaveAttribute('data-day', '2026-09-20', {
+  await expect(badge).toHaveAttribute('data-day', '2026-09-18', {
     timeout: 60_000,
   });
   await expect
@@ -190,7 +195,7 @@ test('shows the day’s VIIRS from afar while the setting still says Sentinel-2'
     { timeout: 60_000 }
   );
   await zoomIn(page, -250);
-  await expect(badge).toHaveAttribute('data-day', '2026-09-20', {
+  await expect(badge).toHaveAttribute('data-day', '2026-09-18', {
     timeout: 60_000,
   });
   // Au rayon final aussi, le fond du jour est PEINT, pas seulement nommé : le bandeau publie le
@@ -202,6 +207,10 @@ test('shows the day’s VIIRS from afar while the setting still says Sentinel-2'
     })
     .toBeGreaterThan(0);
   expect(seen.viirs.length, 'aucune tuile VIIRS demandée').toBeGreaterThan(0);
+  expect(
+    seen.viirs.filter((url) => url.includes('/2026-09-20/')),
+    'le jour en cours a été demandé'
+  ).toEqual([]);
   expect(eox, 'Sentinel-2 demandé de trop loin').toEqual([]);
   expect(heavyTextures, 'le palier medium n’est pas appliqué').toEqual([]);
   // Le clic final tombait dans le travail de la scène sur un runner lent (Xeon 8370C, run
@@ -248,6 +257,10 @@ test('paints the Earth of the scene’s day from VIIRS, and names that day', asy
       /\/VIIRS_SNPP_CorrectedReflectance_TrueColor\/default\/2026-09-20\/250m\/\d+\/\d+\/\d+\.jpeg$/
     );
   await expect(badge).toContainText('September 20, 2026');
+  // Là où le satellite n'a rien vu, c'est le globe qui paraît : le bandeau ne le fait pas passer pour l'image du jour.
+  await expect(badge).toContainText(
+    'where the image has no data, the base texture shows'
+  );
   await expect(badge.locator('.si-credit')).toContainText('Suomi NPP VIIRS');
   expect(errors, `Erreurs page : ${errors.join(' | ')}`).toEqual([]);
 });

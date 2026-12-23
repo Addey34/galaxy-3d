@@ -7,6 +7,11 @@
  * Sentinel-2 n'y gagne rien et son âge (jusqu'à un an) s'y voit. Sous le seuil, c'est l'inverse :
  * 250 m s'agrandit en bouillie, 10 m tient.
  *
+ * LA PLUS RÉCENTE QUI SOIT FINIE (2026-12-23) : le jour en cours est publié dès sa première orbite, noir
+ * partout où le satellite n'est pas encore passé. Personne n'a choisi ce fond pour un jour précis, il prend
+ * donc la dernière journée finie (`core/timeDomain::lastCompleteDay`), celle des nuages à l'écran, et le
+ * bandeau nomme ce jour-là.
+ *
  * LE SEUIL DE SORTIE DOIT RESTER AU-DESSUS DU PLANCHER DE LA TEXTURE LIVRÉE. Le plancher
  * d'approche suit la finesse de ce qui est PEINT : si le jeu du jour n'arrive pas (réseau en
  * échec), il reste celui de la texture livrée, mesuré à 1,073 rayon sur un écran de 800 px et
@@ -52,7 +57,7 @@ export const FAR_BASE_CLOUDS_LEAVE_RADII = 1.02;
 export const FAR_BASE_CEILING_EXIT_RADII = 1.9;
 
 /**
- * Faut-il montrer l'image du jour ? `wasFar` est la réponse précédente, qui donne sa mémoire à
+ * Faut-il montrer la dernière journée finie ? `wasFar` est la réponse précédente, qui donne sa mémoire à
  * l'hystérésis.
  */
 export function showsFarBase(

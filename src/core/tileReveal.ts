@@ -14,6 +14,8 @@
  * Il vaut 8 s depuis le 2026-10-31 (immersion d'abord) ; une panne totale libère déjà le groupe
  * sans attendre (`inFlight === 0`). NON réglé sur téléphone ni GPU réel. Piloté par le TEMPS,
  * comme le fondu (`core/tileFade.ts`) : en rendu logiciel une image dure plusieurs secondes.
+ *
+ * Les ancêtres de repli n'attendent pas ce groupe : ils ont le leur (`core/tileFallback.ts::coarseGroup`).
  */
 
 /** Attente maximale d'un groupe de carreaux retenus, en millisecondes. */

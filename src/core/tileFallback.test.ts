@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   ancestorAt,
+  coarseGroup,
+  COARSE_READY_SHARE,
   coverageIndex,
   fallbackAncestors,
   tilesOverlap,
@@ -55,6 +57,50 @@ describe('les ancêtres de repli', () => {
     expect(fallbackAncestors({ ...base, leaves: many, max: 5 })).toHaveLength(
       5
     );
+  });
+
+  it('garde l’ancêtre déjà en route quand le zoom fait monter le niveau des feuilles', () => {
+    const asked = fallbackAncestors({ ...base, leaves: [t(10, 80, 160)] });
+    expect(asked).toEqual([t(7, 10, 20)]);
+    // Un cran plus près : sans `standing`, l'ancêtre changerait (niveau 8) avant d'être arrivé.
+    const closer = [t(11, 160, 320)];
+    expect(fallbackAncestors({ ...base, leaves: closer })).toEqual([
+      t(8, 20, 40),
+    ]);
+    expect(
+      fallbackAncestors({ ...base, leaves: closer, standing: asked })
+    ).toEqual(asked);
+  });
+
+  it('au-delà du plafond, demande plus grossier plutôt que de laisser des feuilles sans repli', () => {
+    const leaves = Array.from({ length: 32 }, (_, i) => t(10, i * 8, 0));
+    const asked = fallbackAncestors({ ...base, leaves, max: 10 });
+    expect(asked.length).toBeLessThanOrEqual(10);
+    for (const leaf of leaves)
+      expect(asked.some((a) => tilesOverlap(a, leaf))).toBe(true);
+  });
+
+  it('relais : une feuille trop en avance sur sa couverture demande un ancêtre plus proche, sinon rien', () => {
+    const leaves = [t(10, 80, 160)];
+    const under = (level: number) =>
+      fallbackAncestors({
+        ...base,
+        leaves,
+        solid: [ancestorAt(leaves[0]!, level)],
+        relayGap: 4,
+      });
+    expect(under(6)).toEqual([]);
+    expect(under(5)).toEqual([t(7, 10, 20)]);
+    // Celui qui est déjà en route ne sert de relais que s'il fait mieux que ce qui se voit.
+    expect(
+      fallbackAncestors({
+        ...base,
+        leaves,
+        solid: [ancestorAt(leaves[0]!, 5)],
+        standing: [ancestorAt(leaves[0]!, 5)],
+        relayGap: 4,
+      })
+    ).toEqual([t(7, 10, 20)]);
   });
 
   it('aucun repli quand il est coupé (levels 0)', () => {
@@ -124,5 +170,63 @@ describe('la couverture d’une autre source', () => {
         coverLevelAt: () => null,
       })
     ).toEqual([t(13, 100, 200)]);
+  });
+});
+
+describe('le sol grossier d’abord (`coarseGroup`)', () => {
+  /** Dix feuilles de niveau 10, chacune sous un ancêtre de niveau 7 différent. */
+  const leaves = Array.from({ length: 10 }, (_, i) => t(10, 80, 160 + i * 8));
+  const parents = leaves.map((leaf) => ancestorAt(leaf, 7));
+  const keys = (tiles: TileIndex[]): string[] =>
+    tiles.map((i) => `${i.level}/${i.row}/${i.column}`).sort();
+  const group = (
+    held: TileIndex[],
+    more: Partial<Parameters<typeof coarseGroup>[0]> = {}
+  ): string[] =>
+    keys(
+      coarseGroup({
+        leaves,
+        shown: [],
+        held,
+        firstDrawableLevel: 4,
+        ...more,
+      })
+    );
+
+  it('montre les ancêtres ensemble, sans attendre une seule feuille', () => {
+    expect(group(parents)).toEqual(keys(parents));
+  });
+
+  it('attend tant que trop de sol resterait nu, jamais un îlot seul', () => {
+    const enough = Math.ceil(leaves.length * COARSE_READY_SHARE);
+    expect(group(parents.slice(0, enough - 1))).toEqual([]);
+    expect(group(parents.slice(0, enough))).toEqual(
+      keys(parents.slice(0, enough))
+    );
+    expect(group([])).toEqual([]);
+  });
+
+  it('préfère l’ancêtre à la feuille retenue : une feuille montrée seule ferait un îlot net', () => {
+    expect(group([...parents, leaves[0]!])).toEqual(keys(parents));
+  });
+
+  it('n’attend pas l’horizon (déjà au niveau le plus grossier), mais le montre avec le groupe', () => {
+    const far = [t(4, 0, 0), t(4, 0, 1)];
+    const wide = { leaves: [...leaves, ...far] };
+    expect(group(parents, wide)).toEqual(keys(parents));
+    expect(group([...parents, far[0]!], wide)).toEqual(
+      keys([...parents, far[0]!])
+    );
+    // Seul, l'horizon attend la révélation groupée ordinaire.
+    expect(group([far[0]!], { leaves: far })).toEqual([]);
+  });
+
+  it('le relais remplace une couverture trop grossière, et laisse les feuilles proches tranquilles', () => {
+    const shown = leaves.map((leaf) => ancestorAt(leaf, 5));
+    expect(group(parents, { shown, relayGap: 4 })).toEqual(keys(parents));
+    expect(group(parents, { shown, relayGap: 5 })).toEqual([]);
+    expect(group(parents, { shown })).toEqual([]);
+    // Ce qui est retenu ne fait pas mieux que ce qui se voit : rien à montrer.
+    expect(group(shown, { shown, relayGap: 4 })).toEqual([]);
   });
 });
