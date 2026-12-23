@@ -1132,6 +1132,21 @@ describe('fondu de la frontière de couverture (GAL-EARTH-VISUAL-COHERENCE-001)'
     expect(clouds!.coverageFeather).toBeUndefined();
   });
 
+  it('le noir des trois VIIRS du jour est une absence, pour le sol seulement, et pour aucun autre jeu', () => {
+    const dated = DATED_SURFACE_CHAIN.get('earth') ?? [];
+    expect(dated.length).toBe(3);
+    for (const t of dated) expect(t.noData, t.id).toBe('black');
+    expect(
+      cloudTilesetForSource(
+        'earth',
+        'VIIRS_NOAA21_CorrectedReflectance_TrueColor:2026-11-20'
+      )!.noData
+    ).toBeUndefined();
+    for (const [body, variants] of SURFACE_VARIANTS)
+      for (const t of [...variants.values()].flat())
+        expect(t.noData, `${body} ${t.id}`).toBeUndefined();
+  });
+
   it('les neuf éditions Sentinel-2 le demandent', () => {
     const editions = [...(SURFACE_VARIANTS.get('earth')?.values() ?? [])]
       .flat()

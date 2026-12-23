@@ -241,6 +241,8 @@ export interface SurfaceImageryState {
   edition: number | null;
   /** L'océan de la mosaïque est-il ramené à celui de la base ? Le bandeau le dit (retouche). */
   oceanMatched: boolean;
+  /** L'absence de mesure laisse-t-elle voir le globe (`core/missingData`) ? Le bandeau le dit : ce n'est pas l'image du jour. */
+  gapsShowBase: boolean;
   /**
    * L'édition COMPARÉE, peinte à gauche du rideau (lot 50, pas 2), ou `null` sans rideau. Son
    * attribution est exigée au même titre que celle de l'édition principale.
@@ -1586,6 +1588,7 @@ export class PlanetarySurfaceEngine {
       oceanMatched:
         tileset.oceanMatch !== undefined &&
         (this._host?.hasOceanMask?.() ?? false),
+      gapsShowBase: tileset.noData !== undefined,
       compare: compare
         ? {
             tilesetId: compare.id,
@@ -2744,6 +2747,7 @@ export class PlanetarySurfaceEngine {
           ? { heights: relief.heights, skirtDepth: relief.skirtDepth }
           : {}),
         ...(tileset.coverageFeather ? { coverageFeather: true } : {}),
+        ...(primary.noData ? { noData: primary.noData } : {}),
       });
       // Arrivé après que la vue l'a quitté : posé SANS fondu, masqué, gardé pour le retour.
       const stillWanted = this._wanted.has(key);

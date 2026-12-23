@@ -427,6 +427,8 @@ export const fr: Record<MessageKey, string> = {
   'surface.imagery.also': 'Aussi à l’écran : {title} · {period}',
   'surface.imagery.oceanMatched':
     "couleur de l'océan ramenée à celle de la texture de base",
+  'surface.imagery.gapsShowBase':
+    "là où l'image est sans donnée, la texture de base apparaît",
   'surface.relief.headline': 'Relief {title} à {resolution}/pixel',
   'surface.relief.area': 'aire nommée {name}',
   'surface.relief.acquired': 'hauteurs mesurées entre {from} et {to}',

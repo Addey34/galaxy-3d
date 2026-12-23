@@ -257,6 +257,10 @@ test('paints the Earth of the scene’s day from VIIRS, and names that day', asy
       /\/VIIRS_SNPP_CorrectedReflectance_TrueColor\/default\/2026-09-20\/250m\/\d+\/\d+\/\d+\.jpeg$/
     );
   await expect(badge).toContainText('September 20, 2026');
+  // Là où le satellite n'a rien vu, c'est le globe qui paraît : le bandeau ne le fait pas passer pour l'image du jour.
+  await expect(badge).toContainText(
+    'where the image has no data, the base texture shows'
+  );
   await expect(badge.locator('.si-credit')).toContainText('Suomi NPP VIIRS');
   expect(errors, `Erreurs page : ${errors.join(' | ')}`).toEqual([]);
 });

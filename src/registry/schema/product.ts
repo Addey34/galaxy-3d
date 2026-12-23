@@ -389,6 +389,11 @@ const imageryTileset = z
      * visiblement de la texture livrée. Absent : la couverture garde son bord net (autres corps, nuages).
      */
     coverageFeather: z.boolean().optional(),
+    /**
+     * L'absence de mesure, telle que ce jeu l'écrit dans ses images (`core/missingData`). `black` : une image
+     * JPEG quotidienne, noire là où le satellite n'est pas passé. Absent : le noir du jeu est du sol.
+     */
+    noData: z.literal('black').optional(),
     mission: z.string().min(1),
     instrument: z.string().min(1),
     service: z

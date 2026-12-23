@@ -4,6 +4,7 @@
  *
  * Le catalogue des corps célestes vit à part dans `bodies.ts` (il grossit indépendamment).
  */
+import { MISSING_BLACK_SRGB } from '@/core/missingData';
 import { heavyAssetUrl } from './assetOrigin';
 import * as THREE from 'three';
 import {
@@ -507,7 +508,7 @@ export const REALTIME_CLOUDS_SETTINGS = {
   // presque pas, ne publie plus depuis le 2026-11-03 : la chaîne retombe sur MODIS.
   complementEnabled: true,
   // Plus grand octet sRGB d'un pixel SANS donnée (l'absence tient à 0-3, l'océan observé commence vers 24).
-  complementNoDataMax: 8,
+  complementNoDataMax: MISSING_BLACK_SRGB,
   // Marge (pixels) autour d'un trou et du bord du complément : la frange sombre d'une fauchée.
   complementGrowPx: 2,
   // Rayon (pixels) du fondu du raccord.
