@@ -2849,6 +2849,8 @@ body.is-capturing .sky-look {
 .surface-imagery-badge .si-headline {
   color: var(--ink);
   font-weight: 600;
+  /* Le nom d'un produit de mission est un identifiant sans espace : il sortait du bandeau à 390 px (Mercure). */
+  overflow-wrap: anywhere;
 }
 .surface-imagery-badge .si-credit {
   opacity: 0.8;
