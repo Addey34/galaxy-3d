@@ -531,6 +531,7 @@ export class PlanetarySurfaceEngine {
 
   private readonly _tiles = new Map<string, SurfaceTile>();
   private readonly _fallbackLevels: number;
+  private readonly _groupReveal: boolean;
   /**
    * Feuilles voulues ABSENTES mais couvertes par un carreau plus grossier du jeu courant, posé et franc : ce
    * sol est PEINT et le bandeau le compte. Sans cela un ancêtre de repli, qui cesse d'être voulu dès qu'il
@@ -659,7 +660,14 @@ export class PlanetarySurfaceEngine {
      * (reprises, générations, couronnes) qui comptent les requêtes à l'unité le coupent.
      */
     fallbackLevels?: number;
+    /**
+     * Retenir les carreaux jusqu'à ce que le groupe voulu soit là (`core/tileReveal`) ; vrai par défaut.
+     * Faux pour une couche sans rien dessous pendant qu'elle attend (les nuages régionaux, quand la couche
+     * mondiale s'est effacée) : la retenir laisserait un ciel vide pendant toute une descente.
+     */
+    groupReveal?: boolean;
   }) {
+    this._groupReveal = options.groupReveal ?? true;
     this._budget = options.budget;
     this._fallbackLevels = options.fallbackLevels ?? FALLBACK_LEVELS;
     this._scaleBudgetToTileSize = options.scaleBudgetToTileSize ?? false;
@@ -2742,7 +2750,11 @@ export class PlanetarySurfaceEngine {
       tile.setTexture(
         texture,
         compareBitmap ? textureOf(compareBitmap) : undefined,
-        stillWanted && !prefersReducedMotion() ? 'hold' : undefined
+        stillWanted && !prefersReducedMotion()
+          ? this._groupReveal
+            ? 'hold'
+            : performance.now()
+          : undefined
       );
       this._served.set(tile, {
         regional: usedRegional,
