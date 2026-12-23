@@ -4,7 +4,7 @@
   "title": {
     "en": "Hera at Didymos: what DART left behind",
     "fr": "Hera à Didymos : ce que DART a laissé",
-    "es": "Hera en Didymos: lo que dejó la DART",
+    "es": "Hera en Didymos: lo que dejó DART",
     "pt-BR": "Hera em Didymos: o que a DART deixou"
   },
   "steps": [
@@ -32,7 +32,7 @@
       "text": {
         "en": "26 September 2022, 23:14:24 UTC. NASA’s DART spacecraft strikes Dimorphos, the small moon of the asteroid Didymos, on purpose. The moon went around in 11 h 55 min before the impact, and in 11 h 22 min after it (Richardson et al. 2024). DART has no trajectory in Galaxy, so it is not shown. The shape you see was built from the images it took on arrival: this is Dimorphos just before the impact.",
         "fr": "26 septembre 2022, 23:14:24 UTC. La sonde DART de la NASA percute volontairement Dimorphos, la petite lune de l’astéroïde Didymos. La lune faisait son tour en 11 h 55 min avant l’impact, en 11 h 22 min après (Richardson et al. 2024). DART n’a pas de trajectoire dans Galaxy, elle n’est donc pas montrée. La forme que vous voyez a été construite avec les images prises à son arrivée : c’est Dimorphos juste avant l’impact.",
-        "es": "26 de septiembre de 2022, 23:14:24 UTC. La sonda DART de la NASA choca a propósito contra Dimorphos, la pequeña luna del asteroide Didymos. La luna daba su vuelta en 11 h 55 min antes del impacto, y en 11 h 22 min después (Richardson et al. 2024). La DART no tiene trayectoria en Galaxy, así que no se muestra. La forma que ve se construyó con las imágenes que tomó al llegar: es Dimorphos justo antes del impacto.",
+        "es": "26 de septiembre de 2022, 23:14:24 UTC. La sonda DART de la NASA choca a propósito contra Dimorphos, la pequeña luna del asteroide Didymos. La luna daba su vuelta en 11 h 55 min antes del impacto, y en 11 h 22 min después (Richardson et al. 2024). DART no tiene trayectoria en Galaxy, así que no se muestra. La forma que ve se construyó con las imágenes que tomó al llegar: es Dimorphos justo antes del impacto.",
         "pt-BR": "26 de setembro de 2022, 23:14:24 UTC. A sonda DART da NASA colide de propósito com Dimorphos, a pequena lua do asteroide Didymos. A lua dava sua volta em 11 h 55 min antes do impacto, e em 11 h 22 min depois (Richardson et al. 2024). A DART não tem trajetória no Galaxy, então não é mostrada. A forma que você vê foi construída com as imagens que ela fez ao chegar: é Dimorphos logo antes do impacto."
       }
     },
