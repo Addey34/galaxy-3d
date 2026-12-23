@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* global console, fetch, process, URLSearchParams */
+/* global console, process, URLSearchParams */
 /**
  * L'ARCHITECTURE DES SYSTÈMES D'EXOPLANÈTES (GAL-UNIVERSE-006) : instantané daté de la NASA Exoplanet
  * Archive, avec ce que la vue d'un système doit pouvoir dire et la PROVENANCE de chaque valeur.
@@ -32,6 +32,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { sameIgnoringReadDates } from './drift-compare.mjs';
+import { fetchPatiently } from './lib/patient-fetch.mjs';
 
 const TAP = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync';
 const COLUMNS = [
@@ -150,9 +151,9 @@ async function load() {
   if (existsSync(CACHE) && !process.argv.includes('--refresh'))
     return { text: readFileSync(CACHE, 'utf8'), retrieved: readRetrieved() };
   const url = `${TAP}?${new URLSearchParams({ query: QUERY, format: 'csv' })}`;
-  const res = await fetch(url);
+  const res = await fetchPatiently(url);
   if (!res.ok) throw new Error(`NASA Exoplanet Archive: HTTP ${res.status}`);
-  const text = Buffer.from(await res.arrayBuffer()).toString('utf8');
+  const text = res.body;
   if (!text.startsWith('pl_name,'))
     throw new Error(
       `NASA Exoplanet Archive: réponse qui n'est pas du CSV attendu (${text.slice(0, 80)})`

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* global console, process, fetch */
+/* global console, process */
 /**
  * QUELLES MISSIONS ONT ÉTUDIÉ CE CORPS, LU AU REGISTRE QUI ARCHIVE LEURS DONNÉES (lot 40).
  *
@@ -64,6 +64,7 @@ import {
   stampNow,
   stampOf,
 } from './fact-source-cache.mjs';
+import { fetchPatiently } from './lib/patient-fetch.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, CACHE_DIR);
@@ -140,8 +141,8 @@ async function get(url, valid) {
     return { body, retrieved: stampOf(path) };
   }
   if (offline) throw new Error(`absent du cache et --offline demandé : ${url}`);
-  const res = await fetch(url);
-  const body = await res.text();
+  const res = await fetchPatiently(url);
+  const { body } = res;
   if (!res.ok)
     throw new Error(`HTTP ${res.status} sur ${url} : ${body.slice(0, 200)}`);
   const why = valid?.(body);
