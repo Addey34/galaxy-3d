@@ -103,17 +103,22 @@ export function classify(code, output) {
   return 'unmeasured';
 }
 
-/** Les dernières lignes utiles d'une sortie, sans la ligne de bruit du gestionnaire de paquets. */
+/** Une ligne qui DIT la cause : le verdict du générateur, ou l'erreur qui l'a arrêté. */
+const REASON = /d[ée]riv|^\s*\w*Error(?: \[\w+\])?:/i;
+
+/**
+ * L'extrait utile d'une sortie, sans le bruit du gestionnaire de paquets : à partir de la CAUSE quand une ligne la
+ * dit, du début sinon. Garder le début montrait « amalthea 4 formations » et jamais « A DERIVE : manifest », ce qui a
+ * caché une fausse alarme pendant des semaines (ticket #316).
+ */
 export function excerpt(output, lines = 6) {
-  return output
+  const useful = output
     .split(/\r?\n/)
     .map((line) => line.trimEnd())
-    .filter(
-      (line) =>
-        line && !line.startsWith('[ELIFECYCLE]') && !line.startsWith('$ ')
-    )
-    .slice(0, lines)
-    .join('\n');
+    .filter((line) => line && !/ELIFECYCLE|^\$ |^> /.test(line));
+  const reason = useful.findIndex((line) => REASON.test(line));
+  const from = Math.max(0, reason);
+  return useful.slice(from, from + lines).join('\n');
 }
 
 function runGenerator({ script }) {

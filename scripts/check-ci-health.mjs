@@ -292,6 +292,9 @@ function supersedingRun(run) {
   return null;
 }
 
+/** Le nom du garde de publication dans `ci.yml` (tenu par `ciHealth.test.ts`). */
+export const RELEASE_GATE_JOB = 'Release gate';
+
 /**
  * Le jugement, séparé de la lecture : trois natures de défaut, nommées, jamais confondues.
  *
@@ -337,14 +340,22 @@ export function judge(run) {
    * SUIVANT. Le condition est stricte — il faut qu'un run plus récent existe ET qu'AUCUN job
    * n'ait réellement échoué : un vrai échec survenu avant l'annulation reste un défaut, et il
    * serait scandaleux de le taire sous prétexte que le run a été coupé ensuite.
+   *
+   * Une seule exception, le garde de publication : il tourne `always()`, donc aussi sur un run annulé, et REFUSE de
+   * publier des machines annulées. Son échec n'est alors que la conséquence de l'annulation, à condition qu'un des
+   * jobs qu'il juge ait bien été annulé (issue #666, quatre fusions rapprochées le 2026-12-23).
    */
+  const someCancelled = run.jobs.some(
+    (job) => job.name !== RELEASE_GATE_JOB && job.conclusion === 'cancelled'
+  );
   const onlyCancelled =
     run.supersededBy != null &&
     run.jobs.every(
       (job) =>
         job.conclusion === 'success' ||
         job.conclusion === 'skipped' ||
-        job.conclusion === 'cancelled'
+        job.conclusion === 'cancelled' ||
+        (job.name === RELEASE_GATE_JOB && someCancelled)
     );
 
   return {

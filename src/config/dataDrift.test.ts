@@ -67,15 +67,37 @@ describe('guetteur de dérive des données : le verdict', () => {
     );
   });
 
-  it("l'extrait garde les premières lignes utiles et écarte le bruit du gestionnaire", () => {
+  it("l'extrait garde les lignes utiles et écarte le bruit du gestionnaire", () => {
     const out = excerpt(REAL.contactsDrift);
     expect(out).toContain('a dérivé');
     expect(out).not.toContain('ELIFECYCLE');
     expect(out).not.toContain('$ node');
   });
+
+  it("l'extrait montre la CAUSE, même loin dans une longue sortie", () => {
+    const bodies = Array.from(
+      { length: 44 },
+      (_, i) => `corps${i} 4 formations`
+    );
+    const long = `> galaxy-3d@0.10.0 gazetteer:generate /home/runner\n${bodies.join('\n')}${REAL.gazetteerDrift}`;
+    expect(excerpt(long)).toMatch(/^A DERIVE de la source : donaldjohanson/);
+    const crash =
+      'node:internal/deps/undici/undici:15456\n      Error.captureStackTrace(err);\n            ^\n\nTypeError: fetch failed\n    at node:internal\n';
+    expect(excerpt(crash)).toMatch(/^TypeError: fetch failed/);
+  });
 });
 
 describe('guetteur de dérive des données : sa liste', () => {
+  it('aucun générateur sondé ne compare un fichier livré octet pour octet', () => {
+    // Les fichiers portent leur date de lecture : la comparaison passe par `drift-compare`, sinon tout relevé fait un
+    // autre jour est une dérive.
+    for (const { id, script } of DRIFT_GENERATORS) {
+      const file = /scripts\/[\w.-]+\.mjs/.exec(pkg.scripts[script]!)![0];
+      const source = readFileSync(resolve(ROOT, file), 'utf8');
+      expect(source, id).not.toMatch(/readFileSync\([^)]*\)\s*!==/);
+    }
+  });
+
   it('chaque générateur sondé existe dans package.json et accepte --check', () => {
     for (const { id, script } of DRIFT_GENERATORS) {
       const command = pkg.scripts[script];

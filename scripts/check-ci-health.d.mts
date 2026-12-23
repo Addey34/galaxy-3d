@@ -15,6 +15,8 @@
 export const E2E_TEST_STEP: string;
 export const E2E_ENVELOPE_MINUTES: number;
 export const E2E_WARN_FRACTION: number;
+/** Le garde de publication, dont l'échec sur un run annulé n'est que la conséquence de l'annulation. */
+export const RELEASE_GATE_JOB: string;
 
 /** Le résumé d'une suite Playwright, lu dans le bloc final du rapporteur `list`. */
 export interface PlaywrightSummary {
