@@ -74,12 +74,22 @@
       }
     },
     {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-07-05T09:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "torifune"
+    },
+    {
       "kind": "caption",
       "text": {
-        "en": "The probe did not stop there. JAXA reports (statement read on 23 December 2026) that on 5 July 2026 it passed about 744 m from the centre of the asteroid Torifune, about 400 m from its surface: the closest pass ever made during a flyby of a Solar System body. Torifune is not in Galaxy’s catalogue, so this pass is told here, not shown.",
-        "fr": "La sonde ne s’est pas arrêtée là. La JAXA rapporte (communiqué lu le 23 décembre 2026) que le 5 juillet 2026 elle est passée à environ 744 m du centre de l’astéroïde Torifune, à environ 400 m de sa surface : le passage le plus proche jamais réalisé lors du survol d’un corps du Système solaire. Torifune n’est pas au catalogue de Galaxy, ce passage est donc raconté ici, pas montré.",
-        "es": "La sonda no se detuvo ahí. La JAXA informa (comunicado leído el 23 de diciembre de 2026) de que el 5 de julio de 2026 pasó a unos 744 m del centro del asteroide Torifune, a unos 400 m de su superficie: el paso más cercano jamás logrado en el sobrevuelo de un cuerpo del Sistema Solar. Torifune no está en el catálogo de Galaxy, así que este paso se cuenta aquí, no se muestra.",
-        "pt-BR": "A sonda não parou por aí. A JAXA informa (comunicado lido em 23 de dezembro de 2026) que em 5 de julho de 2026 ela passou a cerca de 744 m do centro do asteroide Torifune, a cerca de 400 m da sua superfície: a passagem mais próxima já feita no sobrevoo de um corpo do Sistema Solar. Torifune não está no catálogo do Galaxy, então esta passagem é contada aqui, não mostrada."
+        "en": "5 July 2026, 09:30:00 UTC. The probe did not stop there: it flies past the asteroid Torifune. JAXA measured (statement of 30 July 2026) a pass about 744 m from its centre and about 400 m from its surface, the closest ever made during a flyby of a Solar System body. Galaxy’s trajectories are not that fine: they put the probe about 30 km away, so it is not shown beside the asteroid. No shape model is published yet: this grey sphere has the right average size, 540 m, not the right shape, about 840 m long.",
+        "fr": "5 juillet 2026, 09:30:00 UTC. La sonde ne s’est pas arrêtée là : elle survole l’astéroïde Torifune. La JAXA a mesuré (communiqué du 30 juillet 2026) un passage à environ 744 m de son centre et à environ 400 m de sa surface, le plus proche jamais réalisé lors du survol d’un corps du Système solaire. Les trajectoires de Galaxy ne sont pas aussi fines : elles placent la sonde à environ 30 km, elle n’est donc pas montrée à côté de l’astéroïde. Aucun modèle de forme n’est encore publié : cette sphère grise a la bonne taille moyenne, 540 m, pas la bonne forme, longue d’environ 840 m.",
+        "es": "5 de julio de 2026, 09:30:00 UTC. La sonda no se detuvo ahí: sobrevuela el asteroide Torifune. La JAXA midió (comunicado del 30 de julio de 2026) un paso a unos 744 m de su centro y a unos 400 m de su superficie, el más cercano jamás logrado en el sobrevuelo de un cuerpo del Sistema Solar. Las trayectorias de Galaxy no son tan finas: sitúan la sonda a unos 30 km, así que no se muestra junto al asteroide. Aún no se ha publicado ningún modelo de forma: esta esfera gris tiene el tamaño medio correcto, 540 m, no la forma correcta, de unos 840 m de largo.",
+        "pt-BR": "5 de julho de 2026, 09:30:00 UTC. A sonda não parou por aí: ela sobrevoa o asteroide Torifune. A JAXA mediu (comunicado de 30 de julho de 2026) uma passagem a cerca de 744 m do centro e a cerca de 400 m da superfície, a mais próxima já feita no sobrevoo de um corpo do Sistema Solar. As trajetórias do Galaxy não são tão finas: colocam a sonda a cerca de 30 km, então ela não é mostrada ao lado do asteroide. Nenhum modelo de forma foi publicado ainda: esta esfera cinza tem o tamanho médio certo, 540 m, não a forma certa, com cerca de 840 m de comprimento."
       }
     },
     {

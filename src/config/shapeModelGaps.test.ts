@@ -86,7 +86,8 @@ describe('corps sans modèle de forme : la recherche est écrite', () => {
         gap.reason === 'archive-refuses-access' ||
         gap.reason === 'ambiguous-solutions' ||
         gap.reason === 'licence-not-stated' ||
-        gap.reason === 'partial-coverage-only';
+        gap.reason === 'partial-coverage-only' ||
+        gap.reason === 'mission-model-not-released';
       expect(Boolean(gap.source?.trim()), gap.body).toBe(named);
     }
   });

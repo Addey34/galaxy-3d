@@ -1058,6 +1058,19 @@
     }
    ]
   },
+  "torifune": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2001-02-03",
+     "who": "LINEAR",
+     "where": "Socorro",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=98943",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "triton": {
    "claims": [
     {

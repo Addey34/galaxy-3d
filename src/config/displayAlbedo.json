@@ -871,6 +871,12 @@
       "gain": 0.19231
     },
     {
+      "body": "torifune",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture ni couleur cuite : la teinte de repli de la fiche"
+    },
+    {
       "body": "arrokoth",
       "rule": "baked",
       "albedo": 0.21,

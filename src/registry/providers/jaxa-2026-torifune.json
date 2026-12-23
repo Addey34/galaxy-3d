@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "jaxa-2026-torifune",
+  "role": "fact-source",
+  "publisher": "JAXA",
+  "title": "Asteroid Explorer Hayabusa2 sets a new record for closest approach during a Solar System body flyby mission",
+  "url": "https://global.jaxa.jp/press/2026/07/20260730-1_e.html",
+  "kind": "agency",
+  "published": "2026-07-30",
+  "accessed": "2026-12-23"
+}

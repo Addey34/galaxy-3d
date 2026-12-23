@@ -20,7 +20,8 @@
       "2026-10-22"
     ],
     "sbdb": [
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-23"
     ],
     "sbdbInterstellar": [
       "2026-09-28",
@@ -34,7 +35,8 @@
     ],
     "articles": [
       "2026-10-22",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-23"
     ],
     "nssdcaDefinitions": [
       "2026-10-22"
@@ -4500,6 +4502,29 @@
         "spec_B"
       ]
     },
+    "torifune": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=98943",
+      "retrieved": "2026-12-23",
+      "fullname": "98943 Torifune (2001 CC21)",
+      "diameterKm": null,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 5.0159,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "REFERENCE LIST:[Pravec, P.; Wolf, M.; Sarounova, L. (2002) http://www.asu.cas.cz/~ppravec/neo.htm], [Pravec, P.; Wolf, M.; Sarounova, L. (2022) http://www.asu.cas.cz/~ppravec/neo.htm], [Warner, B.D. (2023) Minor Planet Bull. 50, 217-221.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": null,
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "H",
+        "rot_per",
+        "spec_B"
+      ]
+    },
     "arrokoth": {
       "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=486958",
       "retrieved": "2026-10-22",
@@ -5033,6 +5058,23 @@
       "retrieved": "2026-12-03",
       "verifiedQuotes": [
         "Radius of eq. volume sphere: 0.58 +/- 0.018 km"
+      ]
+    },
+    "jaxa-2026-torifune": {
+      "url": "https://global.jaxa.jp/press/2026/07/20260730-1_e.html",
+      "retrieved": "2026-12-23",
+      "verifiedQuotes": [
+        "Torifune is estimated to have a major axis of approximately 840 m, a minor axis of approximately 340 m, and an average diameter of 540 m.",
+        "the minimum distance between the spacecraft and asteroid centre was approximately 744 m",
+        "The minimum distance to the surface of Torifune was approximately 400 m."
+      ]
+    },
+    "popescu-2025-torifune": {
+      "url": "https://arxiv.org/abs/2501.15644",
+      "retrieved": "2026-12-23",
+      "verifiedQuotes": [
+        "rotation period $P~=~5.021516\\pm0.000106$ h",
+        "$ε= 5^{\\circ} \\pm 3^{\\circ}$ which indicate a prograde rotation"
       ]
     },
     "sicardy-2011-eris": {

@@ -1930,7 +1930,7 @@ manœuvre toutes les quelques heures.
   date. `playbackBudget.test.ts` compte désormais ce que l'application compte
   (`budgetGrids(date)`), à la date la plus chère : 92 fichiers le 2016-09-10, 1 578 octets par
   jour simulé, 4,61 Mbit/s à la vitesse maximale [SUPERSEDED le même jour : 2 238 octets et
-  6,54 Mbit/s au 2020-08-16 depuis Mars Express et ExoMars TGO, cf. le paragraphe suivant]. Les
+  6,54 Mbit/s au 2020-08-16 depuis Mars Express et ExoMars TGO, cf. le paragraphe suivant ; 6,57 depuis Torifune, 2026-12-23]. Les
   détails suivent la règle des survols.
 - **L'outil** : `pnpm ephemeris:flybys --write`, puis `pnpm ephemeris:generate --flybys`. Garde :
   `src/config/flybyAccuracy.test.ts` (toutes les références de chaque phase, et deux
@@ -6972,6 +6972,26 @@ de l'UAI quand ils existent, page et vignette.
 **Ce qui reste, écrit** : les modèles de forme, que la vague 3 a soldés autant que les sources le
 permettaient (ci-dessous) ; chaque manque restant porte sa cause dans `config/shapeModelGaps.ts`.
 Les deux satellites sont entrés à la vague 2.
+
+### Torifune, survolé par Hayabusa2 (2026-12-23)
+
+(98943) Torifune entre au catalogue par la même recette, avec trois différences qui viennent de ses sources :
+
+- **La SBDB ne publie ni diamètre, ni albédo, ni pôle.** La taille est celle que la JAXA a mesurée sur place, pendant le
+  survol du 5 juillet 2026 (540 m de diamètre moyen, communiqué du 30 juillet 2026) ; la rotation et l'obliquité viennent
+  de Popescu et al. 2025. La période que la SBDB recopie encore (5,0159 h) est contredite par trois études plus récentes,
+  qui s'accordent autour de 5,0215 h. Le communiqué prévient que ses nombres peuvent changer avec le modèle de forme.
+- **Le survol n'est pas dans la liste des rencontres.** Elle se détecte dans la sphère de Hill du corps, donc avec sa
+  masse, que personne ne publie. La visite « Hayabusa2, la Terre, Ryugu et le retour » s'y arrête par une date, tenue par
+  `src/config/missionTours.test.ts` : à 09:30:00 UTC la scène place la sonde à 29 km de l'astéroïde, et c'est bien le
+  minimum. La JAXA a mesuré 744 m : les deux trajectoires d'Horizons donnent elles-mêmes 4,8 km ce jour-là (la solution
+  d'orbite de l'astéroïde date d'avant le survol), le reste vient du pas de 4 jours des deux fichiers. La légende le dit.
+- **Aucun modèle de forme n'est publié** : la JAXA cite le sien sans le servir, et ni le PDS ni DAMIT ne connaissent le
+  corps (relu le 2026-12-23, avec un témoin pour chacun). `config/shapeModelGaps.ts` porte la raison,
+  `mission-model-not-released` : l'archive DARTS est ce qu'il faudra relire.
+
+Une incertitude s'écrit dans l'unité INTERNE de sa valeur : l'obliquité vit en radians, « ± 3 » se déclare donc
+`{"$deg": 3}`. `factProvenance.test.ts` refuse désormais une incertitude affichée plus grande que sa valeur.
 
 ### Vague 2 : Dimorphos et Menoetius, deux satellites de petits corps (2026-10-04)
 

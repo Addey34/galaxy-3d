@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-22T16:03:28.484Z",
+  "generatedAt": "2026-12-23T20:23:19.219Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -3060,6 +3060,14 @@
         2458011.944442
       ],
       "segmentOf": "cassini"
+    },
+    "torifune": {
+      "file": "torifune.698369af843e.bin",
+      "target": "98943;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
     }
   }
 }

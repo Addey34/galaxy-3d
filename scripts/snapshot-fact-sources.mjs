@@ -1102,6 +1102,23 @@ const ARTICLES = {
     url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0',
     quotes: ['Radius of eq. volume sphere: 0.58 +/- 0.018 km'],
   },
+  // TORIFUNE (2026-12-23) : la SBDB ne publie ni diamètre ni pôle. La JAXA a mesuré la taille sur place, pendant le
+  // survol du 5 juillet 2026 ; la rotation et l'obliquité viennent des courbes de lumière de Popescu et al. 2025.
+  'jaxa-2026-torifune': {
+    url: 'https://global.jaxa.jp/press/2026/07/20260730-1_e.html',
+    quotes: [
+      'Torifune is estimated to have a major axis of approximately 840 m, a minor axis of approximately 340 m, and an average diameter of 540 m.',
+      'the minimum distance between the spacecraft and asteroid centre was approximately 744 m',
+      'The minimum distance to the surface of Torifune was approximately 400 m.',
+    ],
+  },
+  'popescu-2025-torifune': {
+    arxiv: '2501.15644',
+    quotes: [
+      'rotation period $P~=~5.021516\\pm0.000106$ h',
+      '$ε= 5^{\\circ} \\pm 3^{\\circ}$ which indicate a prograde rotation',
+    ],
+  },
   'sicardy-2011-eris': {
     url: 'https://www.nature.com/articles/nature10550',
     quotes: [

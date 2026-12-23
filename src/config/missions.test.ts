@@ -191,8 +191,9 @@ describe('missions livrées', () => {
     // qu'elles sont identiques une fois la sentinelle réécrite. Le chiffre publié est celui
     // des missions, pas celui des lignes.
     expect(index.missions).toBe(113);
-    // Les dix corps sans mission ne sont pas un trou : aucune mission n'a été jusque-là, et
-    // l'application le DIT. Les nommer ici fait qu'un ajout de couverture se remarque.
+    // Les corps sans mission ne sont pas un trou : le registre du PDS n'en déclare aucune, et
+    // l'application le DIT. Torifune (2026-12-23) en est, bien qu'Hayabusa2 l'ait survolé : la JAXA n'y a
+    // encore rien déposé, le jour où elle le fera cette liste rougira. Les nommer ici fait qu'un ajout de couverture se remarque.
     const none = Object.entries(index.bodies)
       .filter(([, e]) => e.count === 0)
       .map(([body]) => body)
@@ -208,6 +209,7 @@ describe('missions livrées', () => {
       'quaoar',
       'sedna',
       'stars',
+      'torifune',
     ]);
   });
 

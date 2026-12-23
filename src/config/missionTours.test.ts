@@ -7,6 +7,8 @@ import { flattenBodies } from './catalog';
 import { craftModelFor } from './craftModels';
 import type { TourStep } from '@/core/tourEngine';
 import { MISSION_DATE_TOLERANCE_MS } from '@/core/missionEvents';
+import { KM_PER_AU } from '@/core/scaleTransition';
+import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import {
   EPHEMERIS_SEGMENTS,
   MISSION_INDEX,
@@ -874,17 +876,47 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
       expect(allText(id, locale), locale).toMatch(words[locale]);
   });
 
-  it('Hayabusa2 : le survol de Torifune est attribué à la JAXA, et raconté tant que l’astéroïde n’est pas au catalogue', () => {
+  it('Hayabusa2 : le survol de Torifune cite la JAXA, et la visite dit ce que Galaxy ne montre pas', () => {
     const id = 'hayabusa2-ryugu-return';
-    // Communiqué du 30 juillet 2026 : « approximately 744 m » du centre, « approximately 400 m » de la surface.
-    expectEverywhere(id, /(?<!\d)744 m(?!\w)/);
-    expectEverywhere(id, /(?<!\d)400 m(?!\w)/);
+    const steps = script(id).steps;
+    const pass = steps.findIndex(
+      (s) => s.kind === 'flyTo' && s.body === 'torifune'
+    );
+    const before = steps[pass - 1];
+    if (before?.kind !== 'jumpToDate')
+      throw new Error('date du survol absente');
+
+    // Les nombres de la JAXA sont ceux du communiqué que le relevé de faits a retrouvé mot pour mot.
+    const quotes = readJson<{
+      articles: Record<string, { verifiedQuotes: string[] }>;
+    }>('src/config/factSources.snapshot.json').articles['jaxa-2026-torifune']!
+      .verifiedQuotes;
+    for (const meters of [744, 400, 840, 540]) {
+      expect(quotes.join(' ')).toMatch(
+        new RegExp(`(?<!\\d)${meters} m(?!\\w)`)
+      );
+      expectEverywhere(id, new RegExp(`(?<!\\d)${meters} m(?!\\w)`));
+    }
+    expect(radiusOf('torifune')).toBe(540 / 2 / 1000);
     expectEverywhere(id, /JAXA/);
-    // Le jour où Torifune entre au catalogue, la phrase « pas au catalogue » devient fausse : ce test le dira.
-    expect([bodies.has('ryugu'), bodies.has('torifune')]).toEqual([
-      true,
-      false,
-    ]);
+    expectEverywhere(id, clock(before.date.toISOString()));
+
+    // « Environ 30 km » est ce que la scène place vraiment, et l'instant est bien celui du passage au plus près.
+    const service = horizonsServiceFromDisk();
+    const distanceKm = (minutes: number) => {
+      const at = new Date(before.date.getTime() + minutes * 60_000);
+      const probe = service.getHeliocentricAU('hayabusa2', at);
+      const asteroid = service.getHeliocentricAU('torifune', at);
+      if (!probe || !asteroid) throw new Error('position absente');
+      return probe.distanceTo(asteroid) * KM_PER_AU;
+    };
+    const served = distanceKm(0);
+    expect(Math.round(served / 10) * 10).toBe(30);
+    expectEverywhere(id, /(?<!\d)30 km(?!\w)/);
+    for (const minutes of [-60, -1, 1, 60])
+      expect(distanceKm(minutes)).toBeGreaterThan(served);
+    // Le jour où un modèle de forme est livré, « aucun modèle de forme n'est encore publié » devient faux.
+    expect(bodies.get('torifune')?.model).toBeUndefined();
   });
 
   it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {

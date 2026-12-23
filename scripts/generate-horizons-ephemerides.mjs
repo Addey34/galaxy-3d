@@ -365,6 +365,14 @@ const BODIES = [
     stepDays: 4,
   },
   {
+    name: 'torifune',
+    target: '98943;',
+    expectedName: 'torifune',
+    center: 'sun',
+    splitAtSolutionEpoch: true,
+    stepDays: 4,
+  },
+  {
     name: 'arrokoth',
     target: '486958;',
     expectedName: 'arrokoth',

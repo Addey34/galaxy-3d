@@ -79,7 +79,7 @@ const peak = (() => {
 })();
 
 describe('bytesPerSimulatedDay', () => {
-  it('compte la demande au pic : 6,54 Mbit/s à la vitesse maximale', () => {
+  it('compte la demande au pic : 6,57 Mbit/s à la vitesse maximale', () => {
     const perDay = peak.perDay;
     // 64 corps au 2026-09-24 (800,2 o par jour simulé, 2,34 Mbit/s, la mesure du plan) ; 87
     // depuis les 23 cibles de missions du 2026-10-04, 89 avec leurs deux satellites le même
@@ -101,17 +101,18 @@ describe('bytesPerSimulatedDay', () => {
     // 2020-08-16, 96 fichiers ensemble (la phase d'OSIRIS-REx au pas de 3 h y croise Mars Express
     // au pas de 6 h et TGO au pas de 3 h, 48 × 4 + 48 × 8 octets par jour), 2 238 octets par
     // jour simulé, 6,54 Mbit/s à la vitesse maximale.
-    expect(grids.length).toBe(114);
-    expect(peak.grids.length).toBe(96);
+    // Torifune (2026-12-23) : 115 fichiers, 97 au pic, 48 / 4 = 12 octets de plus, 2 250 par jour simulé, 6,57 Mbit/s.
+    expect(grids.length).toBe(115);
+    expect(peak.grids.length).toBe(97);
     expect(
       new Date((peak.startJdTdb - 2_440_587.5) * 86_400_000)
         .toISOString()
         .slice(0, 10)
     ).toBe('2020-08-16');
-    expect(perDay).toBeCloseTo(2238.0, 1);
+    expect(perDay).toBeCloseTo(2250.0, 1);
     const atMaxSpeed = (perDay * MAX_SIMULATION_SCALE) / SECONDS_PER_DAY;
-    expect(atMaxSpeed).toBeCloseTo(817_429.5, 0);
-    expect((atMaxSpeed * 8) / 1e6).toBeCloseTo(6.54, 2);
+    expect(atMaxSpeed).toBeCloseTo(821_812.5, 0);
+    expect((atMaxSpeed * 8) / 1e6).toBeCloseTo(6.57, 2);
   });
 
   /**
