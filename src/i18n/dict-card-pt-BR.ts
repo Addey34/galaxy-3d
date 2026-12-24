@@ -1800,6 +1800,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.title.contact.rest': '{craft}: repouso na superfície ({body})',
   'journal.title.contact.entry': '{craft}: nível de 1 bar ({body})',
   'journal.title.contact.touch': '{craft}: toque breve ({body})',
+  'journal.title.contact.impact': '{craft}: impacto ({body})',
   'journal.title.perihelion': '{craft}: maior aproximação do Sol',
   'journal.title.perijove': '{craft}: perijovo PJ{pj}',
   'journal.title.probe': '{probe}: atmosfera ({body})',

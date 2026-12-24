@@ -3,6 +3,7 @@
  * confronte sous types (même raison que `check-ci-health.d.mts`).
  */
 export function servedEndMs(text: string): number;
+export const ENDED: Readonly<Record<string, string>>;
 export function isLonger(
   fileEndMs: number,
   servedMs: number,

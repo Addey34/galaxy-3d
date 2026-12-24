@@ -55,6 +55,7 @@ const MISSION_TOURS = [
   'juice-jupiter-assists',
   'hayabusa2-ryugu-return',
   'hera-didymos',
+  'lucy-trojans',
 ] as const;
 /** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
 const MODELLESS_TOURS = [
@@ -63,6 +64,7 @@ const MODELLESS_TOURS = [
   'juice-jupiter-assists',
   'hayabusa2-ryugu-return',
   'hera-didymos',
+  'lucy-trojans',
 ] as const;
 
 const script = (id: string) => {
@@ -129,6 +131,7 @@ const flybyFile = readJson<{
     closestAt: string;
     closestKm: number;
     speedKmS: number;
+    measuredFrom: string;
     retrieved: string;
   }[];
 }>('src/seo/flybyEvents.json').events;
@@ -232,6 +235,17 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
         if (!probes.has(step.from)) return;
         const at = sceneDateAt(steps, index);
         expect(at, `étape ${index}`).not.toBeNull();
+        // Les cibles astéroïdes de Lucy passent hors de tout segment : `flybyPages.test.ts` tient la
+        // scène à 12 km près de la distance mesurée. L'arrivée de DART a son propre test plus bas.
+        const measured = flybyFile.some(
+          (e) =>
+            e.probe === step.from &&
+            e.body === step.body &&
+            (e.measuredFrom === 'mission' || e.body === 'patroclus') &&
+            Date.parse(e.closestAt) === at!.getTime()
+        );
+        if (measured || (step.from === 'dart' && step.body === 'dimorphos'))
+          return;
         const jd = jdTdb(at!, 0);
         const covering = Object.entries(EPHEMERIS_SEGMENTS).filter(
           ([name, m]) =>
@@ -926,20 +940,48 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     const steps = script(id).steps;
     const TT_MINUS_UTC = 32.184 + 37;
     const segment = 'hera--didymos-2026-12-07';
-    const jumps = steps.flatMap((s) =>
-      s.kind === 'jumpToDate' ? [s.date.toISOString()] : []
-    );
+    // L'impact est un événement des relevés, que la visite NOMME ; les deux autres instants sont écrits.
+    const strike = eventOf(id, 'dart', 'surface-contact', {
+      body: 'dimorphos',
+    });
+    const jumps = [
+      new Date(strike.at).toISOString(),
+      ...steps.flatMap((s) =>
+        s.kind === 'jumpToDate' ? [s.date.toISOString()] : []
+      ),
+    ];
     expect(jumps).toEqual([
-      '2022-09-26T23:14:24.000Z',
+      '2022-09-26T23:13:24.000Z',
       '2026-11-04T00:00:00.000Z',
       '2026-12-07T04:22:00.000Z',
     ]);
 
-    // DART : l'instant est l'impulsion du fichier de Dimorphos, les deux périodes celles de Richardson et al. 2024.
+    // DART : une minute avant l'impulsion du fichier de Dimorphos ; les deux périodes sont celles de Richardson et al. 2024.
     const impact = EPHEMERIS_SEGMENTS['dimorphos']!.impulses![0]!;
     expect(
       Math.abs(jdTdb(new Date(jumps[0]!), TT_MINUS_UTC) - impact) * 86_400
-    ).toBeLessThan(1);
+    ).toBeCloseTo(60, 0);
+    // La sonde dessinée arrive bien sur la lune dessinée : Horizons donne 62,656 km à 23:14:14 UTC (lu le 2026-12-24),
+    // et la trajectoire s'arrête dans la dernière seconde, à moins de 5 km.
+    const service = horizonsServiceFromDisk();
+    const toDimorphosKm = (iso: string) => {
+      const at = new Date(iso);
+      const dart = service.getHeliocentricAU('dart', at);
+      return dart
+        ? dart
+            .sub(service.getHeliocentricAU('didymos', at)!)
+            .sub(service.getHeliocentricAU('dimorphos', at)!)
+            .length() * KM_PER_AU
+        : null;
+    };
+    expect(toDimorphosKm('2022-09-26T23:14:14Z')).toBeCloseTo(62.656, 0);
+    expect(toDimorphosKm('2022-09-26T23:14:23.700Z')).toBeLessThan(5);
+    expect(toDimorphosKm('2022-09-26T23:14:25Z')).toBeNull();
+    const oneMinute = toDimorphosKm(jumps[0]!)!;
+    expect(Math.round(oneMinute / 10) * 10).toBe(370);
+    expectEverywhere(id, /(?<!\d)370 km/);
+    expectEverywhere(id, '23:14:24');
+    expectEverywhere(id, numberPattern(oneMinute / 60.2, 1));
     const snapshot = readJson<{
       articles: Record<string, { verifiedQuotes: string[] }>;
       horizonsObjectData: Record<string, { text: string }>;
@@ -992,6 +1034,65 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     expectEverywhere(id, numberPattern(13.8, 1));
     // Le modèle de Dimorphos est celui de DART, donc d'avant l'impact : sans cela, le cratère serait à montrer.
     expect(bodies.get('dimorphos')!.model!.credit!.en).toContain('DART DRACO');
+  });
+
+  it('Lucy : chaque passage du relevé dans l’ordre, le futur dit prédit, et les deux dates de Patrocle', () => {
+    const id = 'lucy-trojans';
+    const steps = script(id).steps;
+    const all = flybys('lucy');
+    // Le deuxième passage à la Terre est le seul que la visite ne joue pas.
+    const played = missionSteps(id).map((s) => missionEventOf(s).at);
+    expect(played).toEqual(
+      all.map((e) => e.closestAt).filter((at) => !at.startsWith('2024-12-13'))
+    );
+    const launch = readJson<{ launchDate: string }>(
+      'src/registry/spacecraft/lucy.json'
+    ).launchDate;
+    expect(launch).toBe('2021-10-16');
+    expect(all[0]!.closestAt.slice(0, 10)).toBe('2022-10-16');
+    const read = readOn('lucy');
+    expectReadDate(id, read);
+    const words: Record<Locale, RegExp> = {
+      en: /^Predicted/,
+      fr: /^Prédit/,
+      es: /^Previsto/,
+      'pt-BR': /^Previsto/,
+    };
+    steps.forEach((step, index) => {
+      if (step.kind !== 'jumpToMissionEvent') return;
+      const e = flybyAt('lucy', step.body!, missionEventOf(step).at);
+      const predicted = e.closestAt.slice(0, 10) > read;
+      for (const locale of LOCALES) {
+        const text = captionAfter(steps, index, locale);
+        const label = `${e.body} ${locale}`;
+        expect(words[locale].test(text), label).toBe(predicted);
+        // À la seconde pour ce qui a eu lieu, à la minute pour ce qui est prédit.
+        expect(text, label).toContain(
+          e.closestAt.slice(11, predicted ? 16 : 19)
+        );
+        if (!predicted)
+          expect(text, label).toMatch(numberPattern(e.speedKmS, 2));
+        if (e.body !== 'patroclus')
+          expect(text, label).toMatch(numberPattern(e.closestKm, 0));
+        const radius = bodies.get(e.body)!.realData!.radiusKm!;
+        if (predicted && !['earth', 'patroclus'].includes(e.body))
+          expect(text, label).toMatch(numberPattern(radius * 2, 0));
+      }
+    });
+    // La NASA annonce le 3 mars 2033, la trajectoire servie passe quatre jours plus tôt.
+    const last = all.at(-1)!;
+    expect(last.body).toBe('patroclus');
+    expect(
+      Math.floor(
+        (Date.parse('2033-03-03T23:59:59Z') - Date.parse(last.closestAt)) / day
+      )
+    ).toBe(4);
+    for (const locale of LOCALES)
+      for (const name of ['patroclus', 'polymele'])
+        expect(
+          bodies.get(name)!.realData!.description![locale],
+          `${name} ${locale}`
+        ).toMatch(name === 'patroclus' ? /(?<!\d)27\D/ : /(?<!\d)15\D/);
   });
 
   it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {
@@ -1072,5 +1173,6 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     expect(launch('bepicolombo')).toBe('2018-10-20');
     expect(launch('juice')).toBe('2023-04-14');
     expect(launch('hera')).toBe('2024-10-07');
+    expect(launch('lucy')).toBe('2021-10-16');
   });
 });

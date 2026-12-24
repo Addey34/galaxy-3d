@@ -71,6 +71,20 @@
     "exomars-tgo": {
       "instrumentHosts": ["urn:esa:psa:context:instrument_host:spacecraft.tgo"]
     },
+    "lucy": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.lucy"]
+    },
+    "dart": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.dart"]
+    },
+    "psyche-spacecraft": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.psyche"],
+      "hostNaifId": -255000,
+      "hostNaifIdReason": "Le PDS publie -255000 comme `naif_host_id` de ce porteur, et la fiche déclare -255. Les deux désignent la MÊME sonde : le noyau de repères de la mission (https://naif.jpl.nasa.gov/pub/naif/PSYCHE/kernels/fk/psyche_fk_v10.tf, lu le 2026-12-24) associe -255 à « PSYC » et -255000 à « PSYC_SPACECRAFT », la structure de la sonde (repère centré sur -255). Horizons résout -255 en « Psyche (spacecraft) » et ne connaît pas -255000 (« No such record »)."
+    },
+    "europa-clipper": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.clipper"]
+    },
     "solar-orbiter": {
       "absent": "Le registre de contexte du PDS ne déclare NI investigation NI porteur d'instruments pour cette mission. Mesuré le 2026-10-09 avec un témoin : aucune des 113 investigations de type « Mission » (réponse lue le 2026-09-30) ne la nomme, ni sur le nom ni sur l'identifiant, et les identifiants plausibles `spacecraft.solo`, `spacecraft.so`, `spacecraft.solarorbiter` et `spacecraft.solar_orbiter` de l'espace `urn:esa:psa` rendent HTTP 404 alors que `spacecraft.juice`, du même espace, rend 200. Comme Parker Solar Probe, c'est une mission d'héliophysique, que le PDS planétaire n'archive pas."
     },

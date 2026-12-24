@@ -1429,12 +1429,21 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
               'pt-BR': `substituída por <code>${escapeHtml(e.primary.target)}</code> de ${escapeHtml(isoFromJd(e.primary.fromJdTdb))} a ${escapeHtml(isoFromJd(e.primary.toJdTdb))}`,
             })}`
           : '') +
-        (e.segmentOf
+        (e.segmentOf && !e.impulses?.length
+          ? // Aucune poussée déclarée : le pas tient la borne sans elles (Europa Clipper, 2026-12-24).
+            `<br>${L({
+              en: 'segment, manoeuvres not separated',
+              fr: 'segment, manœuvres non séparées',
+              es: 'segmento, maniobras no separadas',
+              'pt-BR': 'segmento, manobras não separadas',
+            })}`
+          : '') +
+        (e.segmentOf && e.impulses?.length
           ? `<br>${L({
-              en: `segment, ${e.impulses?.length ?? 0} manoeuvre${e.impulses?.length === 1 ? '' : 's'} read in the trajectory`,
-              fr: `segment, ${e.impulses?.length ?? 0} manœuvre${e.impulses?.length === 1 ? ' lue' : 's lues'} dans la trajectoire`,
-              es: `segmento, ${e.impulses?.length ?? 0} maniobra${e.impulses?.length === 1 ? ' leída' : 's leídas'} en la trayectoria`,
-              'pt-BR': `segmento, ${e.impulses?.length ?? 0} manobra${e.impulses?.length === 1 ? ' lida' : 's lidas'} na trajetória`,
+              en: `segment, ${e.impulses.length} manoeuvre${e.impulses.length === 1 ? '' : 's'} read in the trajectory`,
+              fr: `segment, ${e.impulses.length} manœuvre${e.impulses.length === 1 ? ' lue' : 's lues'} dans la trajectoire`,
+              es: `segmento, ${e.impulses.length} maniobra${e.impulses.length === 1 ? ' leída' : 's leídas'} en la trayectoria`,
+              'pt-BR': `segmento, ${e.impulses.length} manobra${e.impulses.length === 1 ? ' lida' : 's lidas'} na trajetória`,
             })}`
           : ''),
       escapeHtml(

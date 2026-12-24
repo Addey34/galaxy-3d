@@ -1932,7 +1932,7 @@ manœuvre toutes les quelques heures.
   date. `playbackBudget.test.ts` compte désormais ce que l'application compte
   (`budgetGrids(date)`), à la date la plus chère : 92 fichiers le 2016-09-10, 1 578 octets par
   jour simulé, 4,61 Mbit/s à la vitesse maximale [SUPERSEDED le même jour : 2 238 octets et
-  6,54 Mbit/s au 2020-08-16 depuis Mars Express et ExoMars TGO, cf. le paragraphe suivant ; 6,57 depuis Torifune, 2026-12-23]. Les
+  6,54 Mbit/s au 2020-08-16 depuis Mars Express et ExoMars TGO, cf. le paragraphe suivant ; 6,57 depuis Torifune, 2026-12-23 ; 2 346 octets et 6,86 Mbit/s au 2026-10-30 depuis Lucy, Psyche et Europa Clipper, 2026-12-24]. Les
   détails suivent la règle des survols.
 - **L'outil** : `pnpm ephemeris:flybys --write`, puis `pnpm ephemeris:generate --flybys`. Garde :
   `src/config/flybyAccuracy.test.ts` (toutes les références de chaque phase, et deux
@@ -7019,6 +7019,37 @@ les années à venir. Rien ne le signalait, seule la trajectoire de BepiColombo 
   depuis la mi-décembre (environ 17 km le 13 décembre, 13,8 km le 14, contre 28 km). La fiche de Hera et la visite
   « Hera à Didymos » l'écrivent, et `missionTours.test.ts` rougit le jour où Horizons sert une autre solution : ces textes
   seront alors à réécrire. Le modèle de Dimorphos reste celui d'avant l'impact, le cratère n'y est pas.
+
+### Lucy, DART, Psyche et Europa Clipper : quatre sondes dont les cibles étaient déjà là (2026-12-24)
+
+Horizons les servait, leurs cibles avaient une fiche, et Galaxy écrivait « DART n'a pas de trajectoire dans Galaxy ». La
+procédure du paragraphe précédent suffit pour une sonde neuve ; ce qui suit est ce qu'elle ne couvrait pas.
+
+- **La solution de la MISSION, et celle qui est dessinée.** Un survol d'astéroïde publié se mesure depuis l'orbite que
+  la mission a donnée à sa cible (`missionSolutions` de `scripts/validation-targets.json` : Horizons la sert comme centre,
+  sous un autre numéro). Galaxy dessine la solution au sol du JPL. Pour Lucy les deux diffèrent de 0,2 à 10 km selon la
+  cible, pour 431 à 961 km de distance : la page donne le nombre de la mission et dit que la scène peut différer.
+  `flybyPages.test.ts` tient l'écart sous 12 km. **Laissés de côté, avec la raison** : Arrokoth (3 537 km par la solution
+  de New Horizons, 5 474 km dessinés : il faudrait superposer la solution de la mission, comme pour 67P) et Šteins
+  (la solution servie donne 580 km quand l'ESA publie 800).
+- **DART finit à son impact, pas où Horizons s'arrête.** Horizons garde la sonde posée sur Dimorphos jusqu'en 2099. Le
+  fichier est calé pour que son dernier nœud soit la seconde de l'impact, et `ENDED` de `check-trajectory-coverage.mjs`
+  l'exempte de l'alarme « plus long ailleurs ». Le générateur accepte pour cela une date à la seconde.
+- **L'impact est une quatrième forme de contact** (`impact`, `generate-surface-contacts.mjs`) : 6,14478 km/s à
+  23:14:24 UT, puis 1 cm/s à 82 m du centre une seconde plus tard. Témoin d'une autre nature : le saut de vitesse lu
+  dans la trajectoire de Dimorphos tombe dans la même seconde. La paire est déclarée, parce que la lune d'un petit corps
+  n'est pas au plan des rencontres.
+- **Une poussée longue n'est pas une impulsion.** Europa Clipper freine environ six heures à Jupiter. Aucun intervalle ne
+  s'écarte brusquement, le plan tient sa borne sans déclarer de manœuvre, et la page concluait « capturée par la seule
+  gravité ». `longBurn` lit l'énergie relative minute par minute et publie `thrust` ; sans impulsion ni poussée, la
+  phrase d'origine reste, et le test exige l'un des deux. Même piège dans `/methodology` et `/sources`, qui auraient dit
+  « les 0 manœuvres » : elles disent que les manœuvres ne sont pas séparées.
+- **`psyche-spacecraft`**, parce que l'astéroïde porte `psyche`. Son archive PDS déclare des identifiants NAIF d'une autre
+  forme (-255000, prouvé par le noyau de repères de la mission).
+- **Trois dates à relire** : Lucy à Patrocle (la NASA annonce le 3 mars 2033, la trajectoire servie passe le 27 février),
+  Psyche à l'astéroïde (le fichier s'arrête le 27 février 2029, avant la capture) et tout ce qui est prédit.
+- **L'élision française** (`core/frenchElision.ts`) : « Survol de Uranus », « Mise en orbite de ExoMars » étaient en ligne.
+  La règle s'applique au gabarit rempli, une fois pour toutes les pages (`renderDocPage`) et pour `t()`.
 
 ### Vague 2 : Dimorphos et Menoetius, deux satellites de petits corps (2026-10-04)
 

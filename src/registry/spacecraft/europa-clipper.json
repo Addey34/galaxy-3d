@@ -1,0 +1,64 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "europa-clipper",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "Europa Clipper",
+    "fr": "Europa Clipper",
+    "es": "Europa Clipper",
+    "pt-BR": "Europa Clipper"
+  },
+  "description": {
+    "en": "Launched in 2024, it used the gravity of Mars in March 2025 and of the Earth in December 2026 to head for Jupiter, where it is due in April 2030. It should then fly past the icy moon Europa 49 times, to find out whether its hidden ocean could support life. From 17 April 2027 the trajectory shown is the mission’s reference one.",
+    "fr": "Lancée en 2024, elle s’est aidée de la gravité de Mars en mars 2025 et de la Terre en décembre 2026 pour gagner Jupiter, où elle est attendue en avril 2030. Elle doit ensuite survoler 49 fois la lune glacée Europe, pour savoir si son océan caché pourrait abriter la vie. À partir du 17 avril 2027, la trajectoire montrée est celle de référence de la mission.",
+    "es": "Lanzada en 2024, aprovechó la gravedad de Marte en marzo de 2025 y de la Tierra en diciembre de 2026 para dirigirse a Júpiter, donde se la espera en abril de 2030. Después debe sobrevolar 49 veces la luna helada Europa, para saber si su océano oculto podría albergar vida. A partir del 17 de abril de 2027, la trayectoria mostrada es la de referencia de la misión.",
+    "pt-BR": "Lançada em 2024, usou a gravidade de Marte em março de 2025 e da Terra em dezembro de 2026 para seguir rumo a Júpiter, onde é esperada em abril de 2030. Depois deve passar 49 vezes pela lua gelada Europa, para saber se seu oceano oculto poderia abrigar vida. A partir de 17 de abril de 2027, a trajetória mostrada é a de referência da missão."
+  },
+  "launchDate": "2024-10-14",
+  "color": "0xa8e6ff",
+  "identifiers": {
+    "naif": -159
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -159: \"2024-Oct-14 16:06 UTC\""
+    },
+    "launchVehicle": {
+      "value": "SpaceX Falcon Heavy",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -159: \"SpaceX Falcon Heavy, KSC LC-39A\""
+    },
+    "launchSite": {
+      "value": "KSC LC-39A",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -159: \"SpaceX Falcon Heavy, KSC LC-39A\""
+    },
+    "massKg": {
+      "value": 3241,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -159: \"Dry mass (no propellant): 3241 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "jupiter",
+      "from": "2030-04-12T00:00:00Z",
+      "to": "2034-09-03T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2024-10-15T00:00:00Z",
+          "2034-09-03T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

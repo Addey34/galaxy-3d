@@ -887,6 +887,49 @@ const BODIES = [
     stopTime: '2039-01-03',
     stepDays: PROBE_EVENT_STEP_DAYS,
   },
+  // SONDES DE LA NASA VERS DES CORPS DU CATALOGUE (2026-12-24). Bornes LUES dans Horizons ce jour : Lucy
+  // 2021-10-16 10:33 au 2033-03-13 16:42 TDB, DART 2021-11-24 07:17:53 à l'impact, Psyche
+  // 2023-10-13 15:22 au 2029-02-27 12:19 (avant son arrivée), Europa Clipper 2024-10-14 16:15 au
+  // 2034-09-03 04:46 (trajectoire de référence après le 2027-04-17).
+  {
+    name: 'lucy',
+    target: '-49',
+    expectedName: 'lucy',
+    center: 'sun',
+    startTime: '2021-10-17',
+    stopTime: '2033-03-13',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
+  {
+    name: 'dart',
+    target: '-135',
+    expectedName: 'dart',
+    center: 'sun',
+    // Horizons prolonge DART jusqu'en 2099 en la posant sur Dimorphos. La grille est calée à la SECONDE pour que
+    // son dernier échantillon tombe sur l'impact (en-tête d'Horizons : 23:14:24,183 UTC, soit 23:15:33,4 TDB).
+    startTime: '2021-11-24 23:15:33',
+    stopTime: '2022-09-26 23:15:33',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
+  {
+    // L'astéroïde porte déjà la clé « psyche ».
+    name: 'psyche-spacecraft',
+    target: '-255',
+    expectedName: 'psyche (spacecraft)',
+    center: 'sun',
+    startTime: '2023-10-14',
+    stopTime: '2029-02-27',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
+  {
+    name: 'europa-clipper',
+    target: '-159',
+    expectedName: 'europa clipper',
+    center: 'sun',
+    startTime: '2024-10-15',
+    stopTime: '2034-09-03',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
   // OBJETS INTERSTELLAIRES (2026-10-08) : la solution d'Horizons, accélérations non
   // gravitationnelles comprises, au lieu du seul modèle à deux corps des éléments (122 919 km
   // d'écart au périhélie de 1I, 0,3 % de sa distance au Soleil). Bornes = la fenêtre affichée,
@@ -1164,13 +1207,15 @@ async function requestSplitAtSolutionEpoch(body, startTime, stopTime) {
 const MAX_ROWS_PER_REQUEST = 45_000;
 
 // Un jour seul (« 2024-08-17 ») ou un jour et une heure (« 2024-08-17 18:00 », segments de
-// survol). Ne sert qu'à COMPTER les lignes : la requête garde la chaîne telle quelle.
-const jdOfIso = (iso) =>
-  Date.parse(
-    iso.includes(' ') ? `${iso.replace(' ', 'T')}:00Z` : `${iso}T00:00:00Z`
-  ) /
-    86_400_000 +
-  2440587.5;
+// survol), secondes comprises (« 2022-09-26 23:15:33 », l'impact de DART). Ne sert qu'à COMPTER
+// les lignes : la requête garde la chaîne telle quelle. Une date illisible rendait `NaN`, donc
+// zéro ligne et un fichier VIDE écrit sur le disque (2026-12-24) : elle est refusée.
+const jdOfIso = (iso) => {
+  const [day, time = '00:00'] = iso.split(' ');
+  const ms = Date.parse(`${day}T${time.length === 5 ? `${time}:00` : time}Z`);
+  if (!Number.isFinite(ms)) throw new Error(`date illisible : « ${iso} »`);
+  return ms / 86_400_000 + 2440587.5;
+};
 const jdOfBound = (bound) =>
   typeof bound === 'string' && bound.startsWith('JD ')
     ? Number(bound.slice(3))

@@ -16,6 +16,13 @@
  * Un petit corps qu'Horizons ne sert pas comme centre (Lutetia) se mesure par DIFFÉRENCE des
  * deux vecteurs héliocentriques, comme `measure-flybys.mjs` le fait déjà.
  *
+ * LES ASTÉROÏDES QU'UNE MISSION A POUR CIBLES (2026-12-24, Lucy). Le plan ne voit que les passages dans une
+ * sphère d'influence, ou de Hill quand la masse est connue : Lucy passe à 431 km de Dinkinesh, dont la sphère
+ * fait 144 km, et la masse des troyens n'est pas publiée. Pour les corps de `missionSolutions`
+ * (`scripts/validation-targets.json`), un passage à moins de `MISSION_PASS_KM` est donc cherché sur les
+ * fichiers livrés, puis mesuré contre la trajectoire de l'astéroïde que la MISSION a établie. Une orbite
+ * calculée depuis la Terre ne redonne pas toujours la distance publiée, d'où cette liste fermée.
+ *
  * CE QUI N'EST PAS UN SURVOL, DÉRIVÉ ET NON LISTÉ :
  *   - `departure` : le plan trouve le plus proche au PREMIER instant de la rencontre, c'est-à-dire
  *     que la rencontre commence avec la trajectoire elle-même. C'est le départ de la Terre, et
@@ -71,7 +78,7 @@ const phasesOf = (probe) =>
   JSON.parse(
     readFileSync(join(ROOT, `src/registry/spacecraft/${probe}.json`), 'utf8')
   ).satelliteOf ?? [];
-const { targets, centers } = JSON.parse(
+const { targets, centers, missionSolutions } = JSON.parse(
   readFileSync(join(ROOT, 'scripts/validation-targets.json'), 'utf8')
 );
 
@@ -91,6 +98,9 @@ const { CELESTIAL_CONFIG } = await loader.ssrLoadModule(
   '/src/config/bodies.ts'
 );
 const { flattenBodies } = await loader.ssrLoadModule('/src/config/catalog.ts');
+const { horizonsServiceFromDisk } = await loader.ssrLoadModule(
+  '/src/core/horizonsTestFixture.ts'
+);
 await loader.close();
 const catalogue = new Map(flattenBodies(CELESTIAL_CONFIG));
 
@@ -190,13 +200,97 @@ for (const enc of plan.encounters) {
   });
 }
 
+// ─────────────────────────── les cibles astéroïdes d'une mission ───────────────────────────
+
+const MISSION_PASS_KM = 20_000;
+const KM_PER_AU = 149_597_870.7;
+const DAY_MS = 86_400_000;
+const service = horizonsServiceFromDisk();
+const { bodies: files } = JSON.parse(
+  readFileSync(join(ROOT, 'public/assets/ephemerides/manifest.json'), 'utf8')
+);
+const missionBodies = Object.keys(missionSolutions).filter(
+  (id) => !id.startsWith('$')
+);
+const { relative: relativeToMission } = horizonsRelative({
+  cacheDir: CACHE_DIR,
+  offline: OFFLINE,
+  targets,
+  centers: missionSolutions,
+});
+
+/** Les passages d'une sonde à moins de `MISSION_PASS_KM` d'un corps, sur les fichiers livrés, jour par jour. */
+function passesOf(probe, body) {
+  const file = files[probe];
+  const from = (file.startJdTdb - 2440587.5) * DAY_MS + 120_000;
+  const to = from + (file.sampleCount - 1) * file.stepDays * DAY_MS - 240_000;
+  const found = [];
+  let previous = null;
+  for (let ms = from; ms <= to; ms += DAY_MS) {
+    const at = new Date(ms);
+    const p = service.getHeliocentricAU(probe, at);
+    const b = service.getHeliocentricAU(body, at);
+    const rel = p && b ? p.sub(b).multiplyScalar(KM_PER_AU) : null;
+    if (previous && rel) {
+      const step = rel.clone().sub(previous);
+      const u = Math.min(
+        1,
+        Math.max(0, -previous.dot(step) / (step.lengthSq() || 1))
+      );
+      if (previous.clone().addScaledVector(step, u).length() < MISSION_PASS_KM)
+        found.push(Math.round((ms - DAY_MS + u * DAY_MS) / 60_000) * 60_000);
+    }
+    previous = rel;
+  }
+  return found;
+}
+
+for (const probe of Object.keys(targets).filter((id) =>
+  /^-\d+$/.test(targets[id].command)
+))
+  for (const body of missionBodies)
+    for (const near of passesOf(probe, body)) {
+      const coarse = await relativeToMission(
+        probe,
+        body,
+        near - COARSE_HALF_MINUTES * 60_000,
+        near + COARSE_HALF_MINUTES * 60_000,
+        '1m'
+      );
+      const at = coarse.rows[nearest(coarse.rows)].at;
+      const fine = await relativeToMission(
+        probe,
+        body,
+        at - FINE_HALF_SECONDS * 1000,
+        at + FINE_HALF_SECONDS * 1000,
+        String(2 * FINE_HALF_SECONDS)
+      );
+      const j = nearest(fine.rows);
+      if (j === 0 || j === fine.rows.length - 1)
+        throw new Error(
+          `${probe} / ${body} : minimum fin au bord de sa fenêtre`
+        );
+      const best = fine.rows[j];
+      events.push({
+        probe,
+        body,
+        closestAt: new Date(best.at).toISOString().replace('.000Z', 'Z'),
+        closestKm: Math.round(norm(best.p)),
+        speedKmS: Math.round(norm(best.v) * 100) / 100,
+        solution: fine.solution ?? null,
+        measuredFrom: 'mission',
+        retrieved: [coarse.retrieved, fine.retrieved].sort().at(-1),
+      });
+    }
+
 events.sort((a, b) => a.closestAt.localeCompare(b.closestAt));
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée).',
+      'Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée). `measuredFrom: mission` : cible astéroïde d’une mission, passage à moins de `missionPassKm`, mesuré contre la trajectoire de l’astéroïde établie par la mission.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT',
+    missionPassKm: MISSION_PASS_KM,
     events,
     excluded,
   },

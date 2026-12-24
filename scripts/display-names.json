@@ -81,6 +81,10 @@
     "es": "Jupiter Icy Moons Explorer",
     "pt-BR": "Jupiter Icy Moons Explorer"
   },
+  "lucy": { "en": "Lucy", "fr": "Lucy", "es": "Lucy", "pt-BR": "Lucy" },
+  "dart": { "en": "DART", "fr": "DART", "es": "DART", "pt-BR": "DART" },
+  "psyche-spacecraft": { "en": "Psyche spacecraft", "fr": "Sonde Psyche", "es": "Sonda Psyche", "pt-BR": "Sonda Psyche" },
+  "europa-clipper": { "en": "Europa Clipper", "fr": "Europa Clipper", "es": "Europa Clipper", "pt-BR": "Europa Clipper" },
   "hera": { "en": "Hera", "fr": "Hera", "es": "Hera", "pt-BR": "Hera" },
   "mars-express": { "en": "Mars Express", "fr": "Mars Express", "es": "Mars Express", "pt-BR": "Mars Express" },
   "exomars-tgo": {

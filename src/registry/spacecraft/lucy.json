@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "lucy",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "Lucy",
+    "fr": "Lucy",
+    "es": "Lucy",
+    "pt-BR": "Lucy"
+  },
+  "description": {
+    "en": "Launched in 2021, it flew past the asteroids Dinkinesh in 2023 and Donaldjohanson in 2025. Its route then leads it to Jupiter’s Trojan asteroids, from Eurybates in August 2027 to the pair Patroclus and Menoetius in early 2033.",
+    "fr": "Lancée en 2021, elle a survolé les astéroïdes Dinkinesh en 2023 et Donaldjohanson en 2025. Sa route la mène ensuite aux astéroïdes troyens de Jupiter, d’Eurybate en août 2027 au couple Patrocle et Menoetius début 2033.",
+    "es": "Lanzada en 2021, sobrevoló los asteroides Dinkinesh en 2023 y Donaldjohanson en 2025. Su ruta la lleva después a los asteroides troyanos de Júpiter, desde Euríbates en agosto de 2027 hasta la pareja Patroclo y Menoetius a principios de 2033.",
+    "pt-BR": "Lançada em 2021, passou pelos asteroides Dinkinesh em 2023 e Donaldjohanson em 2025. Sua rota a leva depois aos asteroides troianos de Júpiter, de Eurybates em agosto de 2027 ao par Pátroclo e Menoetius no início de 2033."
+  },
+  "launchDate": "2021-10-16",
+  "color": "0xffd0e8",
+  "identifiers": {
+    "naif": -49
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-093A"
+    },
+    "launchVehicle": {
+      "value": "Atlas V 401",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-093A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-093A"
+    },
+    "massKg": {
+      "value": 821,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-093A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2021-10-17T00:00:00Z",
+          "2033-03-13T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

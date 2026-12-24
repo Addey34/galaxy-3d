@@ -40,9 +40,9 @@ interface ContactBase {
   /** Instant UTC du contact, à la seconde. */
   at: string;
   /**
-   * Instant où la scène s'ouvre : celui du contact, sauf au niveau de 1 bar, où la sonde n'est
-   * plus dessinée (la trajectoire servie traverse la planète, le fichier livré s'arrête juste
-   * avant) : une minute plus tôt, ce que le lien DIT.
+   * Instant où la scène s'ouvre : celui du contact, sauf au niveau de 1 bar et à l'impact, où la
+   * sonde n'est plus dessinée (le fichier livré s'arrête juste avant) : une minute plus tôt, ce que
+   * le lien DIT.
    */
   sceneAt: string;
   /** Distance au CENTRE du corps à cet instant, km. */
@@ -74,7 +74,14 @@ interface EntryContact extends ContactBase {
   peak: { at: string; relativeSpeedKmS: number; altitudeKm: number };
 }
 
-export type SurfaceContact = RestContact | EntryContact;
+/** L'arrêt sur le corps en moins d'une seconde, depuis plusieurs km/s (DART sur Dimorphos). */
+interface ImpactContact extends ContactBase {
+  kind: 'impact';
+  /** Vitesse relative au corps à la dernière seconde de l'approche, km/s. */
+  speedKmS: number;
+}
+
+export type SurfaceContact = RestContact | EntryContact | ImpactContact;
 
 type SurfaceContactExclusion = 'unresolved';
 
@@ -99,18 +106,18 @@ const TEXT = {
     'pt-BR': 'Os contatos das sondas com um corpo',
   },
   indexDescription: {
-    en: '{count} contacts of a spacecraft with a comet, an asteroid or a giant planet, each measured to the second on its NASA/JPL Horizons trajectory.',
-    fr: '{count} contacts d’une sonde avec une comète, un astéroïde ou une planète géante, chacun mesuré à la seconde sur sa trajectoire Horizons de la NASA/JPL.',
-    es: '{count} contactos de una sonda con un cometa, un asteroide o un planeta gigante, cada uno medido al segundo sobre su trayectoria Horizons de la NASA/JPL.',
+    en: '{count} contacts of a spacecraft with a comet, an asteroid, its moon or a giant planet, each measured to the second on its NASA/JPL Horizons trajectory.',
+    fr: '{count} contacts d’une sonde avec une comète, un astéroïde, sa lune ou une planète géante, chacun mesuré à la seconde sur sa trajectoire Horizons de la NASA/JPL.',
+    es: '{count} contactos de una sonda con un cometa, un asteroide, su luna o un planeta gigante, cada uno medido al segundo sobre su trayectoria Horizons de la NASA/JPL.',
     'pt-BR':
-      '{count} contatos de uma sonda com um cometa, um asteroide ou um planeta gigante, cada um medido ao segundo sobre sua trajetória Horizons da NASA/JPL.',
+      '{count} contatos de uma sonda com um cometa, um asteroide, sua lua ou um planeta gigante, cada um medido ao segundo sobre sua trajetória Horizons da NASA/JPL.',
   },
   indexIntro: {
-    en: 'A trajectory meets a body in three ways: it comes to rest on a small body and stays there until it ends; it rests on it for a few seconds, then leaves; or it passes below the 1-bar level of a giant planet, which has no solid surface. Each instant is read to the second on the true trajectory of the spacecraft Galaxy follows.',
-    fr: 'Une trajectoire rencontre un corps de trois façons : elle s’immobilise sur un petit corps et y reste jusqu’à sa fin ; elle s’y immobilise quelques secondes, puis repart ; ou elle passe sous le niveau de 1 bar d’une planète géante, qui n’a pas de surface solide. Chaque instant est lu à la seconde sur la vraie trajectoire des sondes que Galaxy suit.',
-    es: 'Una trayectoria encuentra un cuerpo de tres maneras: queda inmóvil sobre un cuerpo menor y permanece allí hasta su final; queda inmóvil unos segundos y luego se aleja; o pasa por debajo del nivel de 1 bar de un planeta gigante, que no tiene superficie sólida. Cada instante se lee al segundo sobre la trayectoria real de las sondas que Galaxy sigue.',
+    en: 'A trajectory meets a body in four ways: it comes to rest on a small body and stays there until it ends; it rests on it for a few seconds, then leaves; it strikes it at several kilometres per second; or it passes below the 1-bar level of a giant planet, which has no solid surface. Each instant is read to the second on the true trajectory of the spacecraft Galaxy follows.',
+    fr: 'Une trajectoire rencontre un corps de quatre façons : elle s’immobilise sur un petit corps et y reste jusqu’à sa fin ; elle s’y immobilise quelques secondes, puis repart ; elle le percute à plusieurs kilomètres par seconde ; ou elle passe sous le niveau de 1 bar d’une planète géante, qui n’a pas de surface solide. Chaque instant est lu à la seconde sur la vraie trajectoire des sondes que Galaxy suit.',
+    es: 'Una trayectoria encuentra un cuerpo de cuatro maneras: queda inmóvil sobre un cuerpo menor y permanece allí hasta su final; queda inmóvil unos segundos y luego se aleja; choca contra él a varios kilómetros por segundo; o pasa por debajo del nivel de 1 bar de un planeta gigante, que no tiene superficie sólida. Cada instante se lee al segundo sobre la trayectoria real de las sondas que Galaxy sigue.',
     'pt-BR':
-      'Uma trajetória encontra um corpo de três maneiras: fica imóvel sobre um corpo menor e permanece ali até o seu fim; fica imóvel alguns segundos e depois se afasta; ou passa abaixo do nível de 1 bar de um planeta gigante, que não tem superfície sólida. Cada instante é lido ao segundo sobre a trajetória real das sondas que a Galaxy acompanha.',
+      'Uma trajetória encontra um corpo de quatro maneiras: fica imóvel sobre um corpo menor e permanece ali até o seu fim; fica imóvel alguns segundos e depois se afasta; colide com ele a vários quilômetros por segundo; ou passa abaixo do nível de 1 bar de um planeta gigante, que não tem superfície sólida. Cada instante é lido ao segundo sobre a trajetória real das sondas que a Galaxy acompanha.',
   },
   excludedLead: {
     en: 'These stays have no page:',
@@ -153,6 +160,18 @@ const TEXT = {
     es: 'bajo el nivel de 1 bar',
     'pt-BR': 'abaixo do nível de 1 bar',
   },
+  kindImpact: {
+    en: 'impact at {speed}',
+    fr: 'impact à {speed}',
+    es: 'impacto a {speed}',
+    'pt-BR': 'impacto a {speed}',
+  },
+  titleImpact: {
+    en: '{probe} strikes {body}, {date}',
+    fr: '{probe} percute {body}, {date}',
+    es: '{probe} choca contra {body}, {date}',
+    'pt-BR': '{probe} colide com {body}, {date}',
+  },
   titleRest: {
     en: '{probe} comes to rest on {body}, {date}',
     fr: '{probe} s’immobilise sur {body}, {date}',
@@ -177,6 +196,13 @@ const TEXT = {
     es: 'El {date}, la trayectoria de {probe} deja de moverse respecto a {body}, a {distance} km de su centro, y la mantiene allí hasta su final: instante medido al segundo sobre Horizons de la NASA/JPL.',
     'pt-BR':
       'Em {date}, a trajetória de {probe} para de se mover em relação a {body}, a {distance} km do seu centro, e a mantém ali até o seu fim: instante medido ao segundo sobre o Horizons da NASA/JPL.',
+  },
+  descriptionImpact: {
+    en: 'On {date}, the trajectory of {probe} meets {body} at {speed} and stops there: instant measured to the second on NASA/JPL Horizons.',
+    fr: 'Le {date}, la trajectoire de {probe} rencontre {body} à {speed} et s’arrête là : instant mesuré à la seconde sur Horizons de la NASA/JPL.',
+    es: 'El {date}, la trayectoria de {probe} encuentra {body} a {speed} y se detiene allí: instante medido al segundo sobre Horizons de la NASA/JPL.',
+    'pt-BR':
+      'Em {date}, a trajetória de {probe} encontra {body} a {speed} e para ali: instante medido ao segundo sobre o Horizons da NASA/JPL.',
   },
   descriptionTouch: {
     en: 'On {date}, the trajectory of {probe} rests on {body} for {seconds} s, {distance} km from its centre, then leaves: instant measured to the second on NASA/JPL Horizons.',
@@ -228,6 +254,39 @@ const TEXT = {
     es: 'A partir de este segundo, la distancia entre {probe} y el centro de {body} ya no cambia: la trayectoria mantiene la sonda sobre el cuerpo, arrastrada por su rotación, hasta el final de la trayectoria.',
     'pt-BR':
       'A partir deste segundo, a distância entre {probe} e o centro de {body} não muda mais: a trajetória mantém a sonda sobre o corpo, levada pela sua rotação, até o fim da trajetória.',
+  },
+  stopDistance: {
+    en: 'Distance from the centre of {body}, once stopped',
+    fr: 'Distance au centre de {body}, une fois arrêtée',
+    es: 'Distancia al centro de {body}, una vez detenida',
+    'pt-BR': 'Distância ao centro de {body}, depois de parar',
+  },
+  approachSpeed: {
+    en: 'Approach speed relative to {body}',
+    fr: 'Vitesse d’approche par rapport à {body}',
+    es: 'Velocidad de aproximación respecto a {body}',
+    'pt-BR': 'Velocidade de aproximação em relação a {body}',
+  },
+  meaningImpact: {
+    en: 'This is the last second of the approach. One second later, the trajectory of {probe} no longer moves relative to {body}: it has gone from {speed} to rest on the body, at the distance given above.',
+    fr: 'C’est la dernière seconde de l’approche. Une seconde plus tard, la trajectoire de {probe} ne bouge plus par rapport à {body} : elle est passée de {speed} à l’immobilité sur le corps, à la distance donnée ci-dessus.',
+    es: 'Es el último segundo de la aproximación. Un segundo después, la trayectoria de {probe} ya no se mueve respecto a {body}: ha pasado de {speed} a la inmovilidad sobre el cuerpo, a la distancia indicada arriba.',
+    'pt-BR':
+      'É o último segundo da aproximação. Um segundo depois, a trajetória de {probe} não se move mais em relação a {body}: ela passou de {speed} à imobilidade sobre o corpo, à distância indicada acima.',
+  },
+  witnessImpact: {
+    en: 'The trajectory of {body}, read separately, changes speed within the same second: the impact shifted its orbit.',
+    fr: 'La trajectoire de {body}, lue à part, change de vitesse dans la même seconde : l’impact a déplacé son orbite.',
+    es: 'La trayectoria de {body}, leída por separado, cambia de velocidad en el mismo segundo: el impacto desplazó su órbita.',
+    'pt-BR':
+      'A trajetória de {body}, lida à parte, muda de velocidade no mesmo segundo: o impacto deslocou a sua órbita.',
+  },
+  beyondImpact: {
+    en: 'Horizons then keeps the spacecraft on the body; Galaxy stops drawing it at the impact.',
+    fr: 'Horizons garde ensuite la sonde sur le corps ; Galaxy cesse de la dessiner à l’impact.',
+    es: 'Horizons mantiene después la sonda sobre el cuerpo; Galaxy deja de dibujarla en el impacto.',
+    'pt-BR':
+      'O Horizons mantém depois a sonda sobre o corpo; a Galaxy deixa de desenhá-la no impacto.',
   },
   meaningTouch: {
     en: 'For {seconds} s from this second, the distance between {probe} and the centre of {body} no longer changes: the trajectory holds the spacecraft on the body, carried along by its rotation. Then the spacecraft moves away again.',
@@ -300,6 +359,13 @@ const TEXT = {
     es: 'La posición y la velocidad de la sonda respecto al cuerpo se leen en Horizons cada minuto alrededor de su máximo acercamiento, y luego cada segundo. El contacto es la primera serie de al menos tres segundos durante la cual la sonda no se acerca al centro del cuerpo ni se aleja de él a más de 2 mm/s.',
     'pt-BR':
       'A posição e a velocidade da sonda em relação ao corpo são lidas no Horizons a cada minuto em torno da sua maior aproximação, e depois a cada segundo. O contato é a primeira sequência de pelo menos três segundos durante a qual a sonda não se aproxima do centro do corpo nem se afasta dele a mais de 2 mm/s.',
+  },
+  methodImpact: {
+    en: 'The position and velocity of the spacecraft relative to the body are read from Horizons every second during the last minutes of its trajectory. The impact is the second after which it neither approaches the centre of the body nor recedes from it by more than 2 mm/s, while it was still flying at several kilometres per second.',
+    fr: 'La position et la vitesse de la sonde par rapport au corps sont lues dans Horizons chaque seconde pendant les dernières minutes de sa trajectoire. L’impact est la seconde après laquelle elle ne s’approche ni ne s’éloigne plus du centre du corps de plus de 2 mm/s, alors qu’elle volait encore à plusieurs kilomètres par seconde.',
+    es: 'La posición y la velocidad de la sonda respecto al cuerpo se leen en Horizons cada segundo durante los últimos minutos de su trayectoria. El impacto es el segundo tras el cual ya no se acerca al centro del cuerpo ni se aleja de él a más de 2 mm/s, cuando aún volaba a varios kilómetros por segundo.',
+    'pt-BR':
+      'A posição e a velocidade da sonda em relação ao corpo são lidas no Horizons a cada segundo durante os últimos minutos da sua trajetória. O impacto é o segundo após o qual ela não se aproxima mais do centro do corpo nem se afasta dele a mais de 2 mm/s, quando ainda voava a vários quilômetros por segundo.',
   },
   methodEntry: {
     en: 'The position and velocity of the spacecraft relative to the planet are read from Horizons every minute in the hours before the 1-bar level, then every second. The level is the ellipsoid of the equatorial and polar radii of the IAU rotation model that NASA NAIF distributes; the speed relative to the planet subtracts the rotation of a rigid body at the period of that model.',
@@ -382,6 +448,10 @@ const number = (value: number, digits: number, locale: Locale): string =>
 
 function kindLabel(contact: SurfaceContact, locale: Locale): string {
   if (contact.kind === 'entry') return TEXT.kindEntry[locale];
+  if (contact.kind === 'impact')
+    return fill(TEXT.kindImpact[locale], {
+      speed: speed(contact.speedKmS, locale),
+    });
   if (contact.restSeconds === null) return TEXT.kindRest[locale];
   return fill(TEXT.kindTouch[locale], { seconds: contact.restSeconds });
 }
@@ -396,9 +466,11 @@ function title(
   const template =
     contact.kind === 'entry'
       ? TEXT.titleEntry
-      : contact.restSeconds === null
-        ? TEXT.titleRest
-        : TEXT.titleTouch;
+      : contact.kind === 'impact'
+        ? TEXT.titleImpact
+        : contact.restSeconds === null
+          ? TEXT.titleRest
+          : TEXT.titleTouch;
   return fill(template[locale], { probe, body, date });
 }
 
@@ -418,7 +490,7 @@ function contactPage(
 
   let facts =
     `<dt>${escapeHtml(TEXT.instant[locale])}</dt><dd>${escapeHtml(`${day}, ${clock(contact.at)}`)}</dd>` +
-    `<dt>${escapeHtml(fill(TEXT.distance[locale], { body }))}</dt><dd>${escapeHtml(shownDistance)} km</dd>`;
+    `<dt>${escapeHtml(fill((contact.kind === 'impact' ? TEXT.stopDistance : TEXT.distance)[locale], { body }))}</dt><dd>${escapeHtml(shownDistance)} km</dd>`;
   let meaning: string;
   let description: string;
   if (contact.kind === 'entry') {
@@ -438,6 +510,19 @@ function contactPage(
       probe,
       body,
       date: day,
+    });
+  } else if (contact.kind === 'impact') {
+    const approach = speed(contact.speedKmS, locale);
+    facts += `<dt>${escapeHtml(fill(TEXT.approachSpeed[locale], { body }))}</dt><dd>${escapeHtml(approach)}</dd>`;
+    meaning =
+      `<p>${escapeHtml(fill(TEXT.meaningImpact[locale], { probe, body, speed: approach }))}</p>` +
+      `<p>${escapeHtml(fill(TEXT.witnessImpact[locale], { body }))}</p>` +
+      `<p>${escapeHtml(TEXT.beyondImpact[locale])}</p>`;
+    description = fill(TEXT.descriptionImpact[locale], {
+      probe,
+      body,
+      date: day,
+      speed: approach,
     });
   } else {
     const seconds = contact.restSeconds;
@@ -468,16 +553,16 @@ function contactPage(
   const inGalaxy =
     `<p><a href="${escapeHtml(surfaceContactSceneHref(contact, locale))}">${escapeHtml(
       fill(
-        (contact.kind === 'entry' ? TEXT.openSceneBefore : TEXT.openScene)[
-          locale
-        ],
+        (contact.sceneAt === contact.at
+          ? TEXT.openScene
+          : TEXT.openSceneBefore)[locale],
         { probe }
       )
     )}</a></p>` +
     `<p>${escapeHtml(TEXT.pagesLead[locale])}</p><ul><li>${link(contact.probe, probe)}</li><li>${link(contact.body, body)}</li></ul>`;
 
   const method =
-    `<p>${escapeHtml((contact.kind === 'entry' ? TEXT.methodEntry : TEXT.methodRest)[locale])}</p>` +
+    `<p>${escapeHtml({ entry: TEXT.methodEntry, impact: TEXT.methodImpact, rest: TEXT.methodRest, touch: TEXT.methodRest }[contact.kind][locale])}</p>` +
     (contact.measuredFrom === 'centre'
       ? ''
       : `<p>${escapeHtml(TEXT.differenceText[locale])}</p>`);
@@ -579,10 +664,10 @@ export function checkSurfaceContactRecord(
     if (slugs.has(slug))
       throw new Error(`deux contacts au même chemin : ${slug}`);
     slugs.add(slug);
-    if (!['rest', 'touch', 'entry'].includes(contact.kind))
+    if (!['rest', 'touch', 'entry', 'impact'].includes(contact.kind))
       throw new Error(`contact de forme inconnue : ${slug}`);
     if (
-      contact.kind !== 'entry' &&
+      (contact.kind === 'rest' || contact.kind === 'touch') &&
       (contact.kind === 'rest') !== (contact.restSeconds === null)
     )
       throw new Error(`durée de repos incohérente avec la forme : ${slug}`);

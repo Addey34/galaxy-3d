@@ -89,6 +89,18 @@
     "hayabusa2": {
       "id": "2014-076A",
       "expect": "Hayabusa2"
+    },
+    "lucy": {
+      "id": "2021-093A",
+      "expect": "Lucy"
+    },
+    "dart": {
+      "id": "2021-110A",
+      "expect": "Double Asteroid Redirection Test"
+    },
+    "psyche-spacecraft": {
+      "id": "2023-157A",
+      "expect": "Psyche"
     }
   },
   "horizonsObjectData": {
@@ -97,7 +109,11 @@
     "juice": { "command": "-28", "expect": "JUICE" },
     "hera": { "command": "-91", "expect": "Hera" },
     "mars-express": { "command": "-41", "expect": "Mars Express" },
-    "exomars-tgo": { "command": "-143", "expect": "ExoMars16 TGO" }
+    "exomars-tgo": { "command": "-143", "expect": "ExoMars16 TGO" },
+    "lucy": { "command": "-49", "expect": "Lucy Spacecraft" },
+    "dart": { "command": "-135", "expect": "DART Spacecraft" },
+    "psyche-spacecraft": { "command": "-255", "expect": "Psyche Spacecraft" },
+    "europa-clipper": { "command": "-159", "expect": "Europa Clipper" }
   },
   "sbdbInterstellar": {
     "oumuamua": {

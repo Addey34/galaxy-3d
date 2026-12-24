@@ -31,6 +31,7 @@ import {
   type Locale,
 } from './locales';
 import { STORAGE_KEYS } from '@/config/storageKeys';
+import { elideFrench } from '@/core/frenchElision';
 
 export type { Locale } from './locales';
 export {
@@ -179,6 +180,7 @@ export function t(key: string, vars?: Record<string, string | number>): string {
     for (const [k, v] of Object.entries(vars)) {
       s = s.replace(`{${k}}`, String(v));
     }
+    if (current === 'fr') s = elideFrench(s);
   }
   return s;
 }

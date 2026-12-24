@@ -1,5 +1,5 @@
 {
-  "$comment": "Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.",
+  "$comment": "Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.",
   "source": "NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; masses du catalogue de Galaxy",
   "insertions": [
     {
@@ -97,6 +97,23 @@
       "solution": "ORX_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "europa-clipper",
+      "body": "jupiter",
+      "at": "2030-04-11T09:17:00Z",
+      "distanceKm": 802903.689,
+      "speedKmS": 17.76432044,
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2030-04-11T05:25:00Z",
+        "to": "2030-04-11T11:33:00Z"
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "Europa_Clipper_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
     }
   ],
   "excluded": [
@@ -118,6 +135,11 @@
     {
       "probe": "juice",
       "body": "jupiter",
+      "reason": "coverage"
+    },
+    {
+      "probe": "psyche-spacecraft",
+      "body": "psyche",
       "reason": "coverage"
     }
   ]

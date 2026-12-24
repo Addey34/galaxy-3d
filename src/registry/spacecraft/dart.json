@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "dart",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "DART",
+    "fr": "DART",
+    "es": "DART",
+    "pt-BR": "DART"
+  },
+  "description": {
+    "en": "Launched in 2021, it struck Dimorphos, the small moon of the asteroid Didymos, on purpose on 26 September 2022: the first test of deflecting an asteroid. Its trajectory ends at the impact.",
+    "fr": "Lancée en 2021, elle a percuté volontairement Dimorphos, la petite lune de l’astéroïde Didymos, le 26 septembre 2022 : le premier essai de déviation d’un astéroïde. Sa trajectoire s’arrête à l’impact.",
+    "es": "Lanzada en 2021, chocó a propósito contra Dimorphos, la pequeña luna del asteroide Didymos, el 26 de septiembre de 2022: el primer ensayo de desvío de un asteroide. Su trayectoria termina en el impacto.",
+    "pt-BR": "Lançada em 2021, atingiu de propósito Dimorphos, a pequena lua do asteroide Didymos, em 26 de setembro de 2022: o primeiro teste de desvio de um asteroide. Sua trajetória termina no impacto."
+  },
+  "launchDate": "2021-11-24",
+  "color": "0xff6f91",
+  "identifiers": {
+    "naif": -135
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-110A"
+    },
+    "launchVehicle": {
+      "value": "Falcon 9",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-110A"
+    },
+    "launchSite": {
+      "value": "Vandenberg AFB, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-110A"
+    },
+    "massKg": {
+      "value": 670,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2021-110A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2021-11-24T23:15:33Z",
+          "2022-09-26T23:15:33Z"
+        ]
+      ]
+    }
+  }
+}

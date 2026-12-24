@@ -472,6 +472,17 @@ const gridEnd = (e) => e.startJdTdb + (e.sampleCount - 1) * e.stepDays;
 const segmentName = (enc, closestIso) =>
   `${enc.probe}--${enc.planet}-${closestIso.slice(0, 10)}`;
 
+/**
+ * Un instant au format qu'Horizons et le générateur lisent, et sa lecture. Les secondes ne sont
+ * écrites que quand il y en a : seul DART en porte, dont la grille est calée sur l'impact.
+ */
+const isoOfMs = (ms) => {
+  const iso = new Date(ms).toISOString().replace('T', ' ');
+  return iso.slice(17, 19) === '00' ? iso.slice(0, 16) : iso.slice(0, 19);
+};
+const msOfIso = (iso) =>
+  Date.parse(`${iso.replace(' ', 'T')}${iso.length === 16 ? ':00' : ''}Z`);
+
 /** Une date UT arrondie à l'heure, au format qu'Horizons et le générateur lisent. */
 const hourIso = (jd, round) => {
   // Un JD ne tient pas une heure exacte en binaire : sans la tolérance, 22:00 sortait 21:59.
@@ -504,7 +515,7 @@ async function segmentStatesAt(
   const isoJd = (iso) =>
     iso.startsWith('JD ')
       ? Number(iso.slice(3))
-      : Date.parse(`${iso.replace(' ', 'T')}:00Z`) / MS_PER_DAY + UNIX_EPOCH_JD;
+      : msOfIso(iso) / MS_PER_DAY + UNIX_EPOCH_JD;
   const stepDays = stepMinutes / 1440;
   const rowsWanted = (isoJd(stopIso) - isoJd(startIso)) / stepDays;
   if (rowsWanted <= MAX_ROWS)
@@ -1424,23 +1435,33 @@ for (const enc of encounters) {
       note = `couverte par le segment livré ${covering[0]}`;
     } else {
       const orbital = needTo - needFrom > ORBITAL_PHASE_DAYS;
-      const startIso = hourIso(Math.max(needFrom, entry.startJdTdb), Math.ceil);
+      // Le début s'arrondit à l'heure SUIVANTE, jamais avant le fichier ; quand cet arrondi
+      // laisserait dehors plus de deux minutes hors borne (DART, dont le fichier commence à
+      // 23:15:33), le segment commence avec le fichier, à la seconde.
+      const roundedStart = hourIso(
+        Math.max(needFrom, entry.startJdTdb),
+        Math.ceil
+      );
+      const startIso =
+        msOfIso(roundedStart) / MS_PER_DAY + UNIX_EPOCH_JD >
+        failing[0].jd + 2 / 1440
+          ? isoOfMs(
+              Math.round((entry.startJdTdb - UNIX_EPOCH_JD) * 86_400) * 1000
+            )
+          : roundedStart;
       // La fin se pose sur la GRILLE du segment, arrondie vers le haut : arrondie à l'heure
       // seulement, le dernier nœud tombait jusqu'à un pas AVANT la fin voulue, et ces heures
       // retombaient sur le fichier héliocentrique (Juno le 2028-08-28 : 21 000 km au pas de 12 h).
       // Les deux chaînes sont lues par Horizons dans la même échelle, donc leur écart en est un.
       const lastJd = Math.min(needTo, gridEnd(entry));
-      const startMs = Date.parse(`${startIso.replace(' ', 'T')}:00Z`);
+      const startMs = msOfIso(startIso);
       const stopOnGrid = (stepMinutes) => {
         const step = stepMinutes * 60_000;
         const wanted = (lastJd - UNIX_EPOCH_JD) * MS_PER_DAY;
         const limit = (gridEnd(entry) - UNIX_EPOCH_JD) * MS_PER_DAY;
         let n = Math.ceil((wanted - startMs) / step);
         while (n > 0 && startMs + n * step > limit) n--;
-        return new Date(startMs + n * step)
-          .toISOString()
-          .slice(0, 16)
-          .replace('T', ' ');
+        return isoOfMs(startMs + n * step);
       };
       // Le segment d'un petit corps se lit sur la paire dessinée (cf. `segmentStates`).
       const segmentCenter = smallBody ? { minus: bodyCommand(enc) } : center.id;

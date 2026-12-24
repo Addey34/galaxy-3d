@@ -585,6 +585,22 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
           )
           .map(([, d]) => Math.round(d.stepDays * 1440));
         const k = own.length;
+        // Aucune poussée déclarée ne veut pas dire aucune poussée : le pas tient la borne du plan
+        // sans les séparer (Europa Clipper freine six heures à Jupiter, 2026-12-24).
+        const burns = (l: DocLocale): string =>
+          n === 0
+            ? {
+                en: `without separating its manoeuvres: that step keeps the gap under ${exact(FLYBY_PLAN.segmentShare * 100, l)} % of the distance even across them`,
+                fr: `sans séparer ses manœuvres : ce pas garde l’écart sous ${exact(FLYBY_PLAN.segmentShare * 100, l)} % de la distance même quand elles ont lieu`,
+                es: `sin separar sus maniobras: ese paso mantiene la diferencia por debajo del ${exact(FLYBY_PLAN.segmentShare * 100, l)} % de la distancia incluso durante ellas`,
+                'pt-BR': `sem separar as suas manobras: esse passo mantém a diferença abaixo de ${exact(FLYBY_PLAN.segmentShare * 100, l)} % da distância mesmo durante elas`,
+              }[l]
+            : {
+                en: `with the ${n} manoeuvre${n === 1 ? '' : 's'} of that period read in a finer sampling of the trajectory and propagated from one side only`,
+                fr: `avec ${n === 1 ? 'la manœuvre' : `les ${n} manœuvres`} de cette période, lue${n === 1 ? '' : 's'} dans un échantillonnage plus fin de la trajectoire et propagée${n === 1 ? '' : 's'} d’un seul côté`,
+                es: `con ${n === 1 ? 'la maniobra' : `las ${n} maniobras`} de ese periodo, leída${n === 1 ? '' : 's'} en un muestreo más fino de la trayectoria y propagada${n === 1 ? '' : 's'} desde un solo lado`,
+                'pt-BR': `com ${n === 1 ? 'a manobra' : `as ${n} manobras`} desse período, lida${n === 1 ? '' : 's'} numa amostragem mais fina da trajetória e propagada${n === 1 ? '' : 's'} de um só lado`,
+              }[l];
         const range =
           k === 0
             ? ''
@@ -602,10 +618,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
               });
         return (
           L({
-            en: ` While ${who} orbits ${around}, a second file takes over: its position relative to ${around}, every ${step('en')}, propagated around ${around}${flat ? ' (its gravity and its flattening, the J2 term)' : ''} between samples, with the ${n} manoeuvre${n === 1 ? '' : 's'} of that period read in a finer sampling of the trajectory and propagated from one side only.`,
-            fr: ` Pendant ${/^[AEIOUÉaeiouéh]/.test(who) ? 'qu’' : 'que '}${who} tourne autour de ${around}, un second fichier prend la main : sa position relative à ${around}, toutes les ${step('fr')}, propagée autour de ${around}${flat ? ' (sa gravité et son aplatissement, le terme J2)' : ''} entre deux échantillons, avec ${n === 1 ? 'la manœuvre' : `les ${n} manœuvres`} de cette période, lue${n === 1 ? '' : 's'} dans un échantillonnage plus fin de la trajectoire et propagée${n === 1 ? '' : 's'} d’un seul côté.`,
-            es: ` Mientras ${who} orbita ${around}, toma el relevo un segundo archivo: su posición relativa a ${around}, cada ${step('es')}, propagada alrededor de ${around}${flat ? ' (su gravedad y su achatamiento, el término J2)' : ''} entre dos muestras, con ${n === 1 ? 'la maniobra' : `las ${n} maniobras`} de ese periodo, leída${n === 1 ? '' : 's'} en un muestreo más fino de la trayectoria y propagada${n === 1 ? '' : 's'} desde un solo lado.`,
-            'pt-BR': ` Enquanto ${who} orbita ${around}, um segundo arquivo assume: a sua posição relativa a ${around}, a cada ${step('pt-BR')}, propagada ao redor de ${around}${flat ? ' (a sua gravidade e o seu achatamento, o termo J2)' : ''} entre duas amostras, com ${n === 1 ? 'a manobra' : `as ${n} manobras`} desse período, lida${n === 1 ? '' : 's'} numa amostragem mais fina da trajetória e propagada${n === 1 ? '' : 's'} de um só lado.`,
+            en: ` While ${who} orbits ${around}, a second file takes over: its position relative to ${around}, every ${step('en')}, propagated around ${around}${flat ? ' (its gravity and its flattening, the J2 term)' : ''} between samples, ${burns('en')}.`,
+            fr: ` Pendant ${/^[AEIOUÉaeiouéh]/.test(who) ? 'qu’' : 'que '}${who} tourne autour de ${around}, un second fichier prend la main : sa position relative à ${around}, toutes les ${step('fr')}, propagée autour de ${around}${flat ? ' (sa gravité et son aplatissement, le terme J2)' : ''} entre deux échantillons, ${burns('fr')}.`,
+            es: ` Mientras ${who} orbita ${around}, toma el relevo un segundo archivo: su posición relativa a ${around}, cada ${step('es')}, propagada alrededor de ${around}${flat ? ' (su gravedad y su achatamiento, el término J2)' : ''} entre dos muestras, ${burns('es')}.`,
+            'pt-BR': ` Enquanto ${who} orbita ${around}, um segundo arquivo assume: a sua posição relativa a ${around}, a cada ${step('pt-BR')}, propagada ao redor de ${around}${flat ? ' (a sua gravidade e o seu achatamento, o termo J2)' : ''} entre duas amostras, ${burns('pt-BR')}.`,
           }) + detail
         );
       })

@@ -18,6 +18,7 @@
  *      module de chaque page. Le texte, lui, explique ; il n'affirme aucun nombre.
  *   4. **Module PUR.** Les lectures de fichiers vivent dans le plugin Vite (`vite.config.ts`).
  */
+import { elideFrench } from '@/core/frenchElision';
 import { escapeHtml } from './bodyLandingPage';
 import {
   HTML_LANG,
@@ -268,10 +269,21 @@ export function socialImageFromHtml(html: string): SocialImage {
 
 /** Document HTML complet d'une page documentaire. */
 export function renderDocPage(
-  page: DocPage,
+  source: DocPage,
   origin: string,
   image: SocialImage
 ): string {
+  // Les gabarits français insèrent des noms propres (« Survol de {body} ») : l'élision se fait ici,
+  // une fois, pour le titre, la description et le corps de toutes les pages.
+  const page: DocPage =
+    source.locale === 'fr'
+      ? {
+          ...source,
+          title: elideFrench(source.title),
+          description: elideFrench(source.description),
+          body: elideFrench(source.body),
+        }
+      : source;
   const { locale, slug } = page;
   const url = (s: string, l: DocLocale): string => `${origin}${docPath(s, l)}`;
   // Une page de mission est DANS la rubrique « Missions » sans être sa page : la rubrique est

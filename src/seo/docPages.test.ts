@@ -543,13 +543,22 @@ describe('page /sources', () => {
     expect(segments.length).toBeGreaterThanOrEqual(1);
     // Une seule manœuvre (la mise en orbite de Juno, 2026-10-11) s'écrit au singulier.
     const words = ['manoeuvre', 'manœuvre', 'maniobra', 'manobra'];
+    const unseparated = [
+      'not separated',
+      'non séparées',
+      'no separadas',
+      'não separadas',
+    ];
     const counted = (n: number, i: number) =>
       `${n} ${words[i]}${n === 1 ? '' : 's'}`;
     sources.forEach((page, i) => {
       for (const [key, entry] of segments) {
         expect(page.body).not.toMatch(new RegExp(`>${key}<`, 'i'));
+        // Sans poussée déclarée (Europa Clipper), « 0 manœuvre » serait faux : elles ne sont pas séparées.
         expect(page.body).toContain(
-          `segment${i < 2 ? '' : 'o'}, ${counted(entry.impulses!.length, i)}`
+          entry.impulses
+            ? `segment${i < 2 ? '' : 'o'}, ${counted(entry.impulses.length, i)}`
+            : `segment${i < 2 ? '' : 'o'}, ${words[i]}s ${unseparated[i]}`
         );
       }
     });
@@ -558,6 +567,12 @@ describe('page /sources', () => {
       (n: number) => (n === 1 ? 'la manœuvre' : `les ${n} manœuvres`),
       (n: number) => (n === 1 ? 'la maniobra' : `las ${n} maniobras`),
       (n: number) => (n === 1 ? 'a manobra' : `as ${n} manobras`),
+    ];
+    const unseparatedMethod = [
+      'without separating its manoeuvres',
+      'sans séparer ses manœuvres',
+      'sin separar sus maniobras',
+      'sem separar as suas manobras',
     ];
     // Autour d'un PETIT CORPS, les phases sont dites en une phrase, avec le TOTAL de leurs
     // manœuvres (lues à 10 min ; les détails ont les leurs) : une phrase par phase en aurait
@@ -577,7 +592,11 @@ describe('page /sources', () => {
     methodology.forEach((page, i) => {
       for (const [, entry] of segments)
         if (!aroundSmallBody(entry.center))
-          expect(page.body).toContain(methodWords[i]!(entry.impulses!.length));
+          expect(page.body).toContain(
+            entry.impulses
+              ? methodWords[i]!(entry.impulses.length)
+              : unseparatedMethod[i]!
+          );
       expect(page.body).toContain(methodWords[i]!(total));
     });
   });
