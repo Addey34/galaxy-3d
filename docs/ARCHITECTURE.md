@@ -8047,7 +8047,7 @@ Une plongée sur un lieu nommé (`ui/placeDive`, au clic sur un nom du gazetteer
 La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation`. Trois voies seulement :
 
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
-- **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et Mercure depuis le 2026-12-24) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
+- **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Pluton, Charon et vingt et une
   lunes, 2026-12-24) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
@@ -8061,18 +8061,20 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
   bas, et ce que Voyager 2 a photographié en 1986 était dans le noir. `textureOrientation.test.ts` le garde : la zone
   détaillée d'Ariel, de Titania et de Miranda doit être au soleil le 24 janvier 1986.
 - **L'axe et le SENS sont deux choses.** `setAxisDirection(nord, signe)` pose le haut de la carte sur le pôle nord de l'UAI et
-  porte à part le sens de rotation (−1 pour Uranus, ses lunes et Triton). Uranus elle-même avait sa carte à l'envers : le
+  porte à part le sens de rotation (−1 pour Vénus, Uranus, ses lunes et Triton). Uranus elle-même avait sa carte à l'envers : le
   Soleil éclairait la moitié que Hubble n'a pas vue.
-- **Vénus reste l'exception** (`SOUTH_UP_MAPS`) : ses images de base sont stockées sud en haut (les monts Maxwell, à 65° Nord,
-  y sont à 65° Sud) et l'axe inversé le compense. Le globe est juste, mais les noms de lieux et les carreaux
-  streamés tombent à l'opposé. **Reste à faire** : retourner ses quatre images, puis retirer l'exception.
+- **Vénus : une image livrée tournée d'un demi-tour** (`config/mapOrientation.HALF_TURN_SURFACE_MAPS`). Comparée à la mosaïque
+  Magellan de la NASA dans les quatre orientations, elle corrèle à 0,61 au demi-tour, sans décalage, contre 0,20 au plus
+  ailleurs. L'axe inversé de Vénus le compensait : le globe était juste, mais les noms de lieux et les carreaux
+  streamés, posés dans le repère de l'UAI, tombaient à l'opposé. La scène (`CelestialObject`) et les vignettes de partage
+  tournent désormais l'image en la posant, son fichier est inchangé, et Vénus est datée comme les autres.
 - **Les visites.** `tourLight.test.ts` exige le Soleil à plus de 10° au-dessus de chaque lieu où une visite datée descend, et
   recalcule les hauteurs que les légendes donnent.
 - **Est et Ouest.** Le gazetteer est en longitudes EST, l'ESA donne le site de Huygens en longitude OUEST. La visite de Cassini
   les confondait : elle plaçait le site à 120 km du centre de Shangri La, il en est à 1 207. Elle descend désormais à
   Antilia Faculae, à 240 km du site.
 
-Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Un corps en rotation rétrograde (main gauche autour du pôle IAU) est refusé par `getPrimeMeridianDirection`.
+Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
 Conventions : date UTC passée à astronomy-engine avec la convention d'échelle de temps de `core/timeScale` ; longitude Est positive, 0 au centre de la carte ; repère de la scène = écliptique J2000 (`frames.ts`) ; le point subsolaire se mesure en repère local du maillage de surface (`worldPointToGeographic`).
 

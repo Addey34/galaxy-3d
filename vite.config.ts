@@ -684,13 +684,15 @@ function bodyLandingPages() {
         const loadRaw = async (
           path: string,
           width?: number,
-          height?: number
+          height?: number,
+          halfTurn = false
         ): Promise<import('./src/seo/socialCard').RawImage> => {
           let pipeline = sharp(resolve(__dirname, path));
           if (width && height)
             pipeline = pipeline.resize(width, height, {
               fit: 'fill',
             });
+          if (halfTurn) pipeline = pipeline.rotate(180);
           const { data, info } = await pipeline
             .removeAlpha()
             .raw()
@@ -833,7 +835,8 @@ function bodyLandingPages() {
                 await loadRaw(
                   visual.surface,
                   CARD_TEXTURE_WIDTH,
-                  CARD_TEXTURE_HEIGHT
+                  CARD_TEXTURE_HEIGHT,
+                  visual.surfaceHalfTurn
                 ),
                 visual.displayGain
               )

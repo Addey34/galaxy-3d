@@ -40,7 +40,7 @@ function frameOf(body: string, date: Date): [Vector3, Vector3] | null {
   if (!astroBody || !DATED_ROTATION_BODIES.has(astroBody)) return null;
   return [
     ephemeris.getNorthPoleDirection(astroBody, date),
-    ephemeris.getPrimeMeridianDirection(astroBody, date)!,
+    ephemeris.getPrimeMeridianDirection(astroBody, date),
   ];
 }
 

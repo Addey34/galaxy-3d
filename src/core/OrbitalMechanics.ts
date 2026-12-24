@@ -34,7 +34,6 @@ import { flattenBodies, forEachBody } from '@/config/catalog';
 import {
   DATED_ROTATION_BODIES,
   PUBLISHED_ROTATIONS,
-  SOUTH_UP_MAPS,
 } from '@/config/datedRotation';
 import type { PositionSource } from './positionProvenance';
 import { READ_AHEAD_SECONDS, readAheadDays } from './ephemerisWindow';
@@ -699,20 +698,14 @@ export class OrbitalMechanics {
       // Le haut de la carte se pose sur le pôle NORD de l'UAI, et le SENS de `+rotationSpeed` se lit à part, sur la dérivée
       // du méridien W (`spinsRightHanded`) : Uranus tourne en main gauche autour de son nord. Jusqu'au 2026-12-24 l'axe
       // était le moment cinétique, donc l'opposé de ce nord : le sens était juste, mais la carte d'Uranus était posée
-      // tête en bas, et le Soleil éclairait sa moitié que Hubble n'a pas vue. Seule une carte livrée sud en haut
-      // garde cette règle-là (`SOUTH_UP_MAPS`).
+      // tête en bas, et le Soleil éclairait sa moitié que Hubble n'a pas vue.
       //
       // Le sens ne se déduit PAS d'une obliquité « > 90° » : elle vaut pour les planètes, pas pour les planètes naines,
       // qui ne suivent pas la même convention de pôle dans WGCCRE 2015 (cf. `getSpinAxisDirection`).
-      if (SOUTH_UP_MAPS.has(rotationBody))
-        body.setAxisDirection(
-          this.ephemeris.getSpinAxisDirection(rotationBody, date)
-        );
-      else
-        body.setAxisDirection(
-          this.ephemeris.getNorthPoleDirection(rotationBody, date),
-          this.ephemeris.spinsRightHanded(rotationBody) ? 1 : -1
-        );
+      body.setAxisDirection(
+        this.ephemeris.getNorthPoleDirection(rotationBody, date),
+        this.ephemeris.spinsRightHanded(rotationBody) ? 1 : -1
+      );
     });
   }
 
@@ -768,7 +761,7 @@ export class OrbitalMechanics {
   }
 
   /**
-   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Lune, Mars, Mercure) et de
+   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Lune, Mars, Mercure, Vénus) et de
    * `PUBLISHED_ROTATIONS` (les lunes, Pluton, Cérès, Vesta) depuis la DATE :
    * le méridien origine du modèle IAU (pôle, angle de méridien W, libration comprise) est amené
    * sur sa vraie direction. Même principe que la Terre, autre grandeur de référence : la phase
@@ -798,7 +791,6 @@ export class OrbitalMechanics {
       const meridian = published
         ? this.ephemeris.getPublishedMeridian(published, date)
         : this.ephemeris.getPrimeMeridianDirection(dated!, date);
-      if (!meridian) return;
       // Dans le repère où le corps TOURNE (le `_tiltGroup`, aligné sur le pôle IAU), comme la Terre.
       meridian.applyQuaternion(
         body.getTiltQuaternion(_tmpTiltQuaternion).invert()

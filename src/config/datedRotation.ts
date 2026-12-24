@@ -12,25 +12,18 @@ import { PUBLISHED_ROTATION_BODIES } from './publishedRotationBodies';
  * rotation). Cela se MESURE par corps (`textureOrientation.test.ts` : témoins nommés lus au
  * gazetteer) ; l'activer pour un corps non vérifié le ferait pivoter d'un angle inconnu. La Lune
  * (Mare Crisium, Tycho) et Mars (Syrtis Major) ont leur témoin ; la Terre a sa propre voie, par
- * le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`). Mercure est entrée le
- * 2026-12-24 (ses cratères nommés se calent à 0°).
+ * le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`). Mercure (ses cratères nommés se calent à 0°)
+ * et Vénus (Maxwell, Hecate Chasma) sont entrées le 2026-12-24.
  *
- * Les manques sont écrits, pas oubliés : la carte de Vénus est stockée sud en haut (`SOUTH_UP_MAPS`), et
- * les nuages des quatre géantes dérivent, leurs cartes n'ont donc pas de méridien à dater.
+ * Les manques sont écrits, pas oubliés : les nuages des quatre géantes dérivent, leurs cartes n'ont donc pas de méridien à dater.
  * Le critère est la classification (`astroBody`), jamais un nom.
  */
 export const DATED_ROTATION_BODIES: ReadonlySet<Body> = new Set([
   Body.Moon,
   Body.Mars,
   Body.Mercury,
+  Body.Venus,
 ]);
-
-/**
- * Les corps dont la carte livrée a le SUD en haut : Vénus seule (mesuré le 2026-12-24 : les monts Maxwell, à 65° Nord,
- * y sont à 65° Sud). Le haut de leur carte se pose donc sur l'opposé du pôle nord de l'UAI. Pour tous les autres il se pose
- * sur ce pôle, y compris Uranus, qui tourne en main gauche autour de lui.
- */
-export const SOUTH_UP_MAPS: ReadonlySet<Body> = new Set([Body.Venus]);
 
 /** Le modèle de rotation publié d'un corps que astronomy-engine ne connaît pas, et les arguments de son système. */
 export interface PublishedRotation {

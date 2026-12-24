@@ -66,6 +66,7 @@ import {
 } from '@/config/engine';
 import { approachFloorRadiusFactor } from '@/core/surfaceApproach';
 import { modelPath, ringTexturePath } from '@/config/catalog';
+import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 import {
   geographicToLocalDirection,
   localDirectionToGeographic,
@@ -488,6 +489,10 @@ export default class CelestialObject {
     if (quality) this._appliedQuality.set(textureKey, quality);
     else this._appliedQuality.delete(textureKey);
     if (textureKey === 'clouds') this._staticCloudTexture = texture;
+    if (textureKey === 'surface' && HALF_TURN_SURFACE_MAPS.has(this.name)) {
+      texture.center.set(0.5, 0.5);
+      texture.rotation = Math.PI;
+    }
     applyTexture(this.layers, textureKey, texture);
     // Les carreaux déjà posés lisent le masque d'eau par cette référence : le palier de `spec` change, ils suivent.
     if (

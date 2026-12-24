@@ -182,8 +182,54 @@ describe('OrbitalMechanics.syncDatedSurfaceRotations', () => {
       if (config.astroBody && DATED_ROTATION_BODIES.has(config.astroBody))
         listed.push(name);
     });
-    expect(listed.sort()).toEqual(['mars', 'mercury', 'moon']);
+    expect(listed.sort()).toEqual(['mars', 'mercury', 'moon', 'venus']);
   });
+
+  // Point subsolaire d'Horizons (quantité 15), relevé le 2026-12-24. Longitudes EST : Horizons donne Mercure en Ouest.
+  it.each([
+    [
+      'mercury',
+      Body.Mercury,
+      '1989-08-25T04:00:00Z',
+      360 - 90.098194,
+      -0.025935,
+    ],
+    [
+      'mercury',
+      Body.Mercury,
+      '2005-01-14T09:00:00Z',
+      360 - 60.622283,
+      -0.01427,
+    ],
+    [
+      'mercury',
+      Body.Mercury,
+      '2026-12-24T00:00:00Z',
+      360 - 268.734479,
+      -0.025492,
+    ],
+    ['venus', Body.Venus, '1989-08-25T04:00:00Z', 60.214936, 0.305216],
+    ['venus', Body.Venus, '2005-01-14T09:00:00Z', 113.160391, 0.574158],
+    ['venus', Body.Venus, '2026-12-24T00:00:00Z', 342.44855, -2.492066],
+  ] as const)(
+    '%s : le point subsolaire rendu est celui d’Horizons, %s %s',
+    (name, astroBody, iso, lonEast, lat) => {
+      const date = new Date(iso);
+      const { mechanics } = harness();
+      const body = new FakeSurfaceBody();
+      (mechanics as unknown as { bodies: Record<string, unknown> }).bodies[
+        name
+      ] = body;
+      body.group.position.copy(ephemeris.getHeliocentricAU(astroBody, date));
+      mechanics.syncAxesFromEphemeris(date);
+      mechanics.syncDatedSurfaceRotations(date);
+      const seen = body.geographicOf(
+        body.group.position.clone().negate().normalize()
+      );
+      expect(Math.abs(wrap180(seen.longitudeDeg - lonEast))).toBeLessThan(0.1);
+      expect(Math.abs(seen.latitudeDeg - lat)).toBeLessThan(0.1);
+    }
+  );
 
   it.each([
     '1969-07-20T20:17:40Z',

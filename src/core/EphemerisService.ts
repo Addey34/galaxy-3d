@@ -111,12 +111,10 @@ export class EphemerisService {
    * vecteur unité, à partir du même modèle IAU 2015 que le pôle (`RotationAxis` : α0, δ0 et
    * l'angle de méridien W, libration comprise pour la Lune).
    *
-   * `null` pour un corps qui tourne en main GAUCHE autour de son pôle nord IAU : son axe de spin
-   * rendu est l'opposé de ce pôle, et la longitude Est n'y a pas le sens du repère de la carte
-   * (aucun corps de cette catégorie n'est concerné aujourd'hui, cf. `config/datedRotation`).
+   * Le sens de rotation n'y joue pas : W décroît pour un corps rétrograde (Vénus), et le repère de l'UAI reste
+   * direct, l'Est positif.
    */
-  getPrimeMeridianDirection(body: Body, date: Date): THREE.Vector3 | null {
-    if (!this.spinsRightHanded(body)) return null;
+  getPrimeMeridianDirection(body: Body, date: Date): THREE.Vector3 {
     const axis = RotationAxis(body, date);
     const p = primeMeridianEquatorial(axis.ra * 15, axis.dec, axis.spin);
     return equatorialToScene(p.x, p.y, p.z).normalize();

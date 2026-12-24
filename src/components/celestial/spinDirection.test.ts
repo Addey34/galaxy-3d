@@ -217,13 +217,14 @@ describe('sens de rotation propre du catalogue', () => {
   /**
    * Couche 2 — la rotation se fait autour de l'AXE DÉCLARÉ par le corps, qui porte le haut de sa carte (le nord de
    * l'UAI) : en main droite, sauf pour les corps que l'UAI dit rétrogrades autour de ce nord. Table de faits publiés,
-   * écrite à la main (Vénus en est, mais sa carte livrée a le sud en haut : `SOUTH_UP_MAPS`).
+   * écrite à la main.
    * Un repère miroité (déterminant −1, cf. le `-ey` d'`equatorialToScene`) ou un signe
    * inversé dans `setAxisDirection` ferait basculer ce produit scalaire à −1 sans changer
    * ni la norme ni la symétrie temporelle : les deux couches précédentes passeraient.
    */
-  it('tourne autour de son axe déclaré, en main gauche pour Uranus, ses lunes et Triton', () => {
+  it('tourne autour de son axe déclaré, en main gauche pour Vénus, Uranus, ses lunes et Triton', () => {
     const LEFT_HANDED = new Set([
+      'venus',
       'uranus',
       'miranda',
       'ariel',

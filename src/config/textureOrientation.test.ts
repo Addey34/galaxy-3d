@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { Body } from 'astronomy-engine';
 import { PUBLISHED_ROTATIONS } from '@/config/datedRotation';
+import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 import { EphemerisService } from '@/core/EphemerisService';
 import snapshot from './factSources.snapshot.json';
 
@@ -68,6 +69,8 @@ const WITNESSES: readonly {
   { body: 'charon', feature: 'Nasreddin', tone: 'bright' },
   { body: 'deimos', feature: 'Swift', tone: 'dark' },
   { body: 'titania', feature: 'Jessica', tone: 'bright' },
+  { body: 'venus', feature: 'Maxwell Montes', tone: 'bright' },
+  { body: 'venus', feature: 'Hecate Chasma', tone: 'bright' },
 ];
 
 /** Corps drapés dont le recalage pente/variance donne un pic net (mesuré le 2026-10-04). */
@@ -101,6 +104,8 @@ describe('orientation des textures : témoins nommés', () => {
       const W = 360;
       const H = 180;
       const img = await greyMap(smallestSurface(body), W, H);
+      // Un demi-tour de l'image, c'est la même suite de pixels lue à l'envers.
+      if (HALF_TURN_SURFACE_MAPS.has(body)) img.reverse();
       // Moyenne 5 × 5 pixels (5°), longitude Est ramenée au cadrage de l'application.
       const mean = (lonEast: number): number => {
         const centred = ((((lonEast % 360) + 540) % 360) - 180 + 180) / 360;
