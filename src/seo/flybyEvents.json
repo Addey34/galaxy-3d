@@ -214,6 +214,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "new-horizons",
+      "body": "arrokoth",
+      "closestAt": "2019-01-01T05:33:22Z",
+      "closestKm": 3537,
+      "speedKmS": 14.44,
+      "solution": "NH_merged",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "parker-solar-probe",
       "body": "venus",
       "closestAt": "2019-12-26T18:14:46Z",

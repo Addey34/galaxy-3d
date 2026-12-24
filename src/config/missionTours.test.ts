@@ -236,7 +236,7 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
         const at = sceneDateAt(steps, index);
         expect(at, `étape ${index}`).not.toBeNull();
         // Les cibles astéroïdes de Lucy passent hors de tout segment : `flybyPages.test.ts` tient la
-        // scène à 12 km près de la distance mesurée. L'arrivée de DART a son propre test plus bas.
+        // scène à 4 km près de la distance mesurée. L'arrivée de DART a son propre test plus bas.
         const measured = flybyFile.some(
           (e) =>
             e.probe === step.from &&

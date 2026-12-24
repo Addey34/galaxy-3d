@@ -312,27 +312,33 @@
     },
     "dinkinesh": {
       "command": "152830;",
-      "expect": "dinkinesh"
+      "expect": "dinkinesh",
+      "primaryExpect": "(20152830)"
     },
     "donaldjohanson": {
       "command": "52246;",
-      "expect": "donaldjohanson"
+      "expect": "donaldjohanson",
+      "primaryExpect": "(20052246)"
     },
     "eurybates": {
       "command": "3548;",
-      "expect": "eurybates"
+      "expect": "eurybates",
+      "primaryExpect": "(920003548)"
     },
     "polymele": {
       "command": "15094;",
-      "expect": "polymele"
+      "expect": "polymele",
+      "primaryExpect": "(920015094)"
     },
     "leucus": {
       "command": "11351;",
-      "expect": "leucus"
+      "expect": "leucus",
+      "primaryExpect": "(20011351)"
     },
     "orus": {
       "command": "21900;",
-      "expect": "orus"
+      "expect": "orus",
+      "primaryExpect": "(20021900)"
     },
     "patroclus": {
       "command": "617;",
@@ -451,7 +457,8 @@
     }
   },
   "missionSolutions": {
-    "$comment": "Petits corps dont Horizons sert, comme CENTRE, la trajectoire établie par la mission qui les survole (page de l'objet -49, « Nominal asteroid trajectories consistent with flight-project planning »). `flybys:generate` y mesure la distance publiée. Lus le 2026-12-24 et laissés dehors : Arrokoth (2486958, 3 537 km comme la mission l'annonce, mais Galaxy dessine l'astéroïde sur la solution au sol, 25 min plus loin sur la route de New Horizons) et Šteins (2002867, 580 km quand la mission annonce 800).",
+    "$comment": "Petits corps dont Horizons sert, comme CENTRE, la trajectoire établie par la mission qui les survole (page de l'objet -49, « Nominal asteroid trajectories consistent with flight-project planning »). `flybys:generate` y mesure la distance publiée, et le fichier livré de chacun porte cette même solution là où elle est servie (`primary` de generate-horizons-ephemerides.mjs) : la scène dessine donc le passage que la mission publie. Lu le 2026-12-24 et laissé dehors : Šteins (2002867, 580 km quand la mission annonce 800).",
+    "arrokoth": { "id": "2486958" },
     "dinkinesh": { "id": "20152830" },
     "donaldjohanson": { "id": "20052246" },
     "eurybates": { "id": "920003548" },
