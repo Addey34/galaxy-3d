@@ -134,7 +134,7 @@ test('une sonde sans modèle fiable : le bandeau le dit, le repère est entouré
   await expect(chip(page)).toHaveAttribute('data-state', 'no-model', {
     timeout: 60_000,
   });
-  await expect(chip(page)).toContainText('No reliable 3D model');
+  await expect(chip(page)).toContainText('Galaxy has no reliable 3D model');
   await expect(page.locator('#craft-presence-approach')).toBeHidden();
   await expect(page.locator('#craft-presence-explo')).toBeHidden();
   await expect(page.locator('#spacecraft-overlay')).toHaveAttribute(

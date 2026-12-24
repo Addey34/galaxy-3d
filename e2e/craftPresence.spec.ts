@@ -207,7 +207,7 @@ test('un engin sans modèle garde son repère : la fiche le dit, aucun bandeau',
   await expect(chip).toHaveAttribute('data-state', 'no-model', {
     timeout: 30_000,
   });
-  await expect(chip).toContainText('No reliable 3D model');
+  await expect(chip).toContainText('Galaxy has no reliable 3D model');
   await expect(page.locator('#craft-presence-approach')).toBeHidden();
   // Laisser le suivi tourner quelques images : jamais de modèle ni de repère retiré.
   await page.waitForTimeout(1500);
