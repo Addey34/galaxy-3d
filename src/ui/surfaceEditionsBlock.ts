@@ -20,7 +20,7 @@ import surfaceEditions from 'virtual:surface-edition-catalogue';
 import { texturePath } from '@/config/catalog';
 import { formatIsoDay } from '@/core/dateText';
 import type { SurfaceEdition } from '@/core/surfaceEditions';
-import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
+import { getLocale, intlLocale, onLocaleChange, t, withLabel } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { TextureQuality } from '@/types';
 import { getAnnouncer } from './announcer';
@@ -102,7 +102,10 @@ export function setupSurfaceEditionsBlock(
         date: day(e.from),
       });
       badge.title = `${t(`bi.color.${e.colorNature}.hint`)} ${t('bi.color.observedHint', { date: day(e.from) })}`;
-      badge.setAttribute('aria-label', `${badge.textContent} : ${badge.title}`);
+      badge.setAttribute(
+        'aria-label',
+        withLabel(badge.textContent ?? '', badge.title)
+      );
     }
     if (note) {
       note.textContent = [

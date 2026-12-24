@@ -318,6 +318,29 @@ test.describe('the path declares the language', () => {
       await page.evaluate(() => localStorage.getItem('ssv-locale'))
     ).toBeNull();
 
+    // Les espaces insécables du français (`src/build/frenchSpacing.ts`) arrivent au navigateur : dictionnaire,
+    // fiche de la Lune et texte fixe d'`index.html`. Vitest lit les sources, il ne peut pas le voir.
+    await expect(page.locator('#body-info .bi-desc')).not.toBeEmpty();
+    const spacing = await page.evaluate(() => {
+      const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+      );
+      let held = 0;
+      const loose: string[] = [];
+      while (walker.nextNode()) {
+        const parent = walker.currentNode.parentElement;
+        if (parent?.closest('script, style, noscript, code')) continue;
+        const text = walker.currentNode.nodeValue ?? '';
+        held += (text.match(/\u00a0[;:!?»%]|«\u00a0/g) ?? []).length;
+        const found = /[^\s]* [;:!?»%]|« [^\s]*/.exec(text)?.[0];
+        if (found) loose.push(found);
+      }
+      return { held, loose };
+    });
+    expect(spacing.loose).toEqual([]);
+    expect(spacing.held).toBeGreaterThan(30);
+
     await waitForCalmMainThread(page);
     await clickWhenCalm(page, page.locator('#help-btn'));
     await page.locator('#lang-switch .lang-btn[data-locale="en"]').click();

@@ -24,6 +24,7 @@ import {
   onLocaleChange,
   LOCALES,
   type Locale,
+  withLabel,
 } from '@/i18n';
 import { bodyDisplayName, bodyDescription } from '@/i18n/bodyText';
 import { NAVIGABLE_BODIES } from '@/config/navigable';
@@ -632,7 +633,7 @@ export function bodyStats(name: string, cfg: CelestialBodyConfig): Stat[] {
       stats.push({
         label,
         value: unknownMark(),
-        note: `${prefix} : ${localizedOrKey(entry.reason)}`,
+        note: withLabel(prefix, localizedOrKey(entry.reason)),
       });
       continue;
     }
@@ -714,9 +715,8 @@ export function bodySources(
         byMethod.set(e.provenance.method, labels);
       }
     const supports = [...byMethod]
-      .map(
-        ([method, labels]) =>
-          `${t(`fact.methods.${method}`)} : ${labels.join(', ')}`
+      .map(([method, labels]) =>
+        withLabel(t(`fact.methods.${method}`), labels.join(', '))
       )
       .join(' · ');
     items.push({
@@ -1024,7 +1024,7 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
         : t(`bi.color.${nature}.hint`);
       colorNatureEl.setAttribute(
         'aria-label',
-        `${colorNatureEl.textContent} : ${colorNatureEl.title}`
+        withLabel(colorNatureEl.textContent ?? '', colorNatureEl.title)
       );
     }
 
@@ -1067,7 +1067,7 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
             : stat.value;
           dd.setAttribute(
             'aria-label',
-            `${spoken} (${t('bi.source')} ${stat.sourceIndex} : ${stat.provenance})`
+            `${spoken} (${withLabel(`${t('bi.source')} ${stat.sourceIndex}`, stat.provenance)})`
           );
         }
       }

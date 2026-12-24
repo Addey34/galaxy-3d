@@ -23,6 +23,7 @@ import {
   PROBE_OBSERVATIONS,
 } from './src/config/instrumentObservations';
 import { clientFactSnapshot as reduceFactSnapshot } from './src/build/clientFactSnapshot';
+import { frenchSpacingModule } from './src/build/frenchSpacing';
 import type {
   BuildingManifestSummary,
   HeightManifestSummary,
@@ -168,6 +169,24 @@ function stripRegistryNotes() {
       const data = JSON.parse(code) as Record<string, unknown>;
       for (const key of DEV_ONLY) delete data[key];
       return JSON.stringify(data);
+    },
+  };
+}
+
+/**
+ * Les espaces insécables du français, posées sur ce que reçoit le navigateur : règle et portée dans
+ * `src/build/frenchSpacing.ts`. Actif en dev aussi, pour que la suite e2e lise les textes livrés.
+ */
+function frenchSpacingPlugin() {
+  return {
+    name: 'french-spacing',
+    enforce: 'pre' as const,
+    transform(
+      code: string,
+      id: string,
+      options?: { ssr?: boolean }
+    ): string | null {
+      return options?.ssr ? null : frenchSpacingModule(code, id);
     },
   };
 }
@@ -1764,6 +1783,8 @@ export default defineConfig({
     stripRegistryNotes(),
     clientFactSnapshot(),
     deriveRegistryText(),
+    // Après `deriveRegistryText` : la règle passe sur les textes français déjà séparés des fiches.
+    frenchSpacingPlugin(),
     stripProductionHtmlComments(),
     analyticsBeacon(),
     bodyLandingPages(),

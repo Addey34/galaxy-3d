@@ -283,6 +283,29 @@ test.describe('pages générées, à 390 px', () => {
     expect(DOCUMENTS).toContain('pt-br/methodology');
   });
 
+  test('aucune page française ne peut commencer une ligne par « : » ou « ; »', () => {
+    // Lu dans TOUTES les pages construites, sans les ouvrir : la règle est `src/build/frenchSpacing.ts`. Un code
+    // cité devient « x » : le supprimer laisserait deux morceaux de phrase se toucher.
+    const pages = readdirSync(join(DIST, 'fr'), { recursive: true })
+      .map(String)
+      .filter((file) => file.endsWith('index.html'));
+    expect(pages.length).toBeGreaterThan(500);
+    let held = 0;
+    const loose: string[] = [];
+    for (const file of pages) {
+      const body = readFileSync(join(DIST, 'fr', file), 'utf-8')
+        .replace(/^[\s\S]*?<body/, '<body')
+        .replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>/g, 'x');
+      for (const [text] of body.matchAll(/>[^<]+/g)) {
+        held += (text.match(/\u00a0[;:!?»%]|«\u00a0/g) ?? []).length;
+        const found = /[^\s]* [;:!?»%]|« [^\s]*/.exec(text)?.[0];
+        if (found) loose.push(`${file} : ${found}`);
+      }
+    }
+    expect(held).toBeGreaterThan(5_000);
+    expect(loose.slice(0, 10)).toEqual([]);
+  });
+
   for (const path of DOCUMENTS) {
     test(`/${path} se charge, passe axe et ne déborde pas`, async ({
       page,

@@ -185,6 +185,14 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   return s;
 }
 
+/**
+ * « Libellé : texte », avec le deux-points de la langue : le français met une espace insécable devant, les trois
+ * autres n'en mettent pas. Pour les phrases que le code compose ; un gabarit du dictionnaire porte sa ponctuation.
+ */
+export function withLabel(label: string, text: string): string {
+  return `${label}${current === 'fr' ? '\u00a0' : ''}: ${text}`;
+}
+
 /** Locale BCP 47 pour `Number.toLocaleString` / `Intl` (fr-FR, en-US, es, pt-BR). */
 export function intlLocale(): string {
   return INTL_LOCALE[current];
