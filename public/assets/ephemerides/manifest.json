@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-24T04:58:22.236Z",
+  "generatedAt": "2026-12-24T15:46:53.435Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -458,12 +458,17 @@
       "sampleCount": 4589
     },
     "eros": {
-      "file": "eros.969720ab7cb9.bin",
+      "file": "eros.8f526f382ef8.bin",
       "target": "433;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "primary": {
+        "target": "2000433",
+        "fromJdTdb": 2450136.5,
+        "toJdTdb": 2451968.5
+      }
     },
     "itokawa": {
       "file": "itokawa.006ad33f83db.bin",
@@ -604,12 +609,17 @@
       "sampleCount": 9177
     },
     "mathilde": {
-      "file": "mathilde.207cf47b3d5f.bin",
+      "file": "mathilde.f6d7b8942e23.bin",
       "target": "253;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 8,
-      "sampleCount": 9177
+      "sampleCount": 9177,
+      "primary": {
+        "target": "2000253",
+        "fromJdTdb": 2450148.5,
+        "toJdTdb": 2451940.5
+      }
     },
     "steins": {
       "file": "steins.24ea9eff9b4a.bin",
@@ -781,12 +791,17 @@
       "sampleCount": 18354
     },
     "wild-2": {
-      "file": "wild-2.c3de64c286c4.bin",
+      "file": "wild-2.9967560d3462.bin",
       "target": "90000863;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "primary": {
+        "target": "90000861;",
+        "fromJdTdb": 2415020.5,
+        "toJdTdb": 2456944.5
+      }
     },
     "hartley-2": {
       "file": "hartley-2.c3964406e0bf.bin",
@@ -3341,6 +3356,617 @@
       "sampleCount": 11,
       "segmentOf": "dawn",
       "detail": true
+    },
+    "galileo": {
+      "file": "galileo.24e22b682f1a.bin",
+      "target": "-77",
+      "center": "sun",
+      "startJdTdb": 2447819.290277778,
+      "stepDays": 1,
+      "sampleCount": 5086
+    },
+    "messenger": {
+      "file": "messenger.054761d148d5.bin",
+      "target": "-236",
+      "center": "sun",
+      "startJdTdb": 2453221.311111111,
+      "stepDays": 1,
+      "sampleCount": 3923
+    },
+    "near-shoemaker": {
+      "file": "near-shoemaker.f1cb1eab797d.bin",
+      "target": "-93",
+      "center": "sun",
+      "startJdTdb": 2450133.5,
+      "stepDays": 1,
+      "sampleCount": 1823
+    },
+    "stardust": {
+      "file": "stardust.2b0d1bdd2f9e.bin",
+      "target": "-29",
+      "center": "sun",
+      "startJdTdb": 2451217.5,
+      "stepDays": 1,
+      "sampleCount": 4416
+    },
+    "galileo--earth-1989-10-19": {
+      "file": "galileo--earth-1989-10-19.3334babf6f7a.bin",
+      "target": "-77",
+      "center": "earth",
+      "startJdTdb": 2447819.291666667,
+      "stepDays": 0.5,
+      "sampleCount": 5,
+      "segmentOf": "galileo",
+      "flyby": true
+    },
+    "galileo--venus-1990-02-10": {
+      "file": "galileo--venus-1990-02-10.dcb90909e8b3.bin",
+      "target": "-77",
+      "center": "venus",
+      "startJdTdb": 2447932.125,
+      "stepDays": 0.5,
+      "sampleCount": 4,
+      "segmentOf": "galileo",
+      "flyby": true
+    },
+    "galileo--earth-1990-12-08": {
+      "file": "galileo--earth-1990-12-08.bc8fe417ed43.bin",
+      "target": "-77",
+      "center": "earth",
+      "startJdTdb": 2448232.958333333,
+      "stepDays": 0.5,
+      "sampleCount": 7,
+      "segmentOf": "galileo",
+      "flyby": true
+    },
+    "galileo--earth-1992-12-08": {
+      "file": "galileo--earth-1992-12-08.4b1ea3295cda.bin",
+      "target": "-77",
+      "center": "earth",
+      "startJdTdb": 2448963.708333333,
+      "stepDays": 0.5,
+      "sampleCount": 7,
+      "segmentOf": "galileo",
+      "flyby": true
+    },
+    "galileo--jupiter-2003-09-21": {
+      "file": "galileo--jupiter-2003-09-21.0187e3915cda.bin",
+      "target": "-77",
+      "center": "jupiter",
+      "startJdTdb": 2450057.790277778,
+      "stepDays": 0.5,
+      "sampleCount": 5694,
+      "impulses": [
+        2450059.242363,
+        2450059.537635,
+        2450063.502083,
+        2450157.312607,
+        2450252.210417,
+        2450261.772177,
+        2450316.502083,
+        2450328.002083,
+        2450333.293287,
+        2450376.502083,
+        2450392.067239,
+        2450420.04375,
+        2450436.788754,
+        2450486.502083,
+        2450500.214513,
+        2450524.91875,
+        2450543.8005,
+        2450570.502083,
+        2450576.165857,
+        2450621.502083,
+        2450625.076968,
+        2450683.377083,
+        2450708.515138,
+        2450742.502083,
+        2450759.357572,
+        2450780.120139,
+        2450797.917903,
+        2450799.00395,
+        2450839.502083,
+        2450855.250515,
+        2450886.502083,
+        2450902.058137,
+        2450937.335417,
+        2450965.385598,
+        2451014.710417,
+        2451015.712535,
+        2451057.502083,
+        2451082.664108,
+        2451139.987094,
+        2451179.502083,
+        2451210.599042,
+        2451291.502083,
+        2451304.082665,
+        2451359.826073,
+        2451384.502083,
+        2451404.857007,
+        2451420.002083,
+        2451438.228988,
+        2451448.54375,
+        2451462.691495,
+        2451494.54375,
+        2451508.187743,
+        2451508.672355,
+        2451537.002083,
+        2451547.251817,
+        2451581.002083,
+        2451597.076305,
+        2451683.002083,
+        2451684.925607,
+        2451850.002083,
+        2451906.852921,
+        2452031.002083,
+        2452054.976624,
+        2452121.002083,
+        2452127.709876,
+        2452193.002083,
+        2452198.559707,
+        2452278.002083,
+        2452292.091423,
+        2452529.002083,
+        2452539.002083,
+        2452667.54375,
+        2452904.285251
+      ],
+      "segmentOf": "galileo"
+    },
+    "messenger--earth-2004-08-03": {
+      "file": "messenger--earth-2004-08-03.3c55485278dc.bin",
+      "target": "-236",
+      "center": "earth",
+      "startJdTdb": 2453221.311111111,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "messenger",
+      "flyby": true
+    },
+    "messenger--earth-2005-08-02": {
+      "file": "messenger--earth-2005-08-02.8d5c1c24959d.bin",
+      "target": "-236",
+      "center": "earth",
+      "startJdTdb": 2453582.541666667,
+      "stepDays": 0.5,
+      "sampleCount": 13,
+      "segmentOf": "messenger",
+      "flyby": true
+    },
+    "messenger--venus-2006-10-24": {
+      "file": "messenger--venus-2006-10-24.fb10952ce33b.bin",
+      "target": "-236",
+      "center": "venus",
+      "startJdTdb": 2454032.166666667,
+      "stepDays": 0.5,
+      "sampleCount": 4,
+      "segmentOf": "messenger",
+      "flyby": true
+    },
+    "messenger--venus-2007-06-05": {
+      "file": "messenger--venus-2007-06-05.479939aff903.bin",
+      "target": "-236",
+      "center": "venus",
+      "startJdTdb": 2454257.125,
+      "stepDays": 0.5,
+      "sampleCount": 4,
+      "segmentOf": "messenger",
+      "flyby": true
+    },
+    "messenger--mercury-2008-01-14": {
+      "file": "messenger--mercury-2008-01-14.b3d73c932cba.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2454479.208333333,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "messenger",
+      "flyby": true
+    },
+    "messenger--mercury-2008-10-06": {
+      "file": "messenger--mercury-2008-10-06.36e37e9283fd.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2454745.208333333,
+      "stepDays": 0.5,
+      "sampleCount": 4,
+      "segmentOf": "messenger",
+      "flyby": true
+    },
+    "messenger--mercury-2009-09-29": {
+      "file": "messenger--mercury-2009-09-29.41390a1783e5.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2455103.625,
+      "stepDays": 0.5,
+      "sampleCount": 5,
+      "segmentOf": "messenger",
+      "flyby": true
+    },
+    "messenger--mercury-2015-04-29": {
+      "file": "messenger--mercury-2015-04-29.12b607f735ae.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2455637.811111111,
+      "stepDays": 0.5,
+      "sampleCount": 3012,
+      "impulses": [
+        2455638.539215,
+        2455728.321528,
+        2455812.134028,
+        2455812.585417,
+        2455889.66875,
+        2455901.175694,
+        2456034.300725,
+        2456038.46734,
+        2456155.627084,
+        2456176.627083,
+        2456246.627084,
+        2456526.377083,
+        2456652.377083,
+        2456813.41875,
+        2456883.335416,
+        2456955.29375,
+        2456988.502083,
+        2457044.272917
+      ],
+      "segmentOf": "messenger"
+    },
+    "messenger--mercury-2015-04-29-2011-07-26-22h11": {
+      "file": "messenger--mercury-2015-04-29-2011-07-26-22h11.dcc9ff366686.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2455769.424305555,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 40,
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "messenger--mercury-2015-04-29-2012-04-16-18h10": {
+      "file": "messenger--mercury-2015-04-29-2012-04-16-18h10.a46b5b3d77f7.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2456034.256944444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "impulses": [
+        2456034.303125
+      ],
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "messenger--mercury-2015-04-29-2014-06-17-09h41": {
+      "file": "messenger--mercury-2015-04-29-2014-06-17-09h41.7e4af69ac2f0.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2456825.903472222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "messenger--mercury-2015-04-29-2014-09-12-09h41": {
+      "file": "messenger--mercury-2015-04-29-2014-09-12-09h41.8421f18731b5.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2456912.903472222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 25,
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "messenger--mercury-2015-04-29-2015-03-18-09h41": {
+      "file": "messenger--mercury-2015-04-29-2015-03-18-09h41.f7ea30d71fce.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2457099.903472222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "messenger--mercury-2015-04-29-2015-04-02-23h11": {
+      "file": "messenger--mercury-2015-04-29-2015-04-02-23h11.93882cc2508d.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2457115.465972222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 19,
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "messenger--mercury-2015-04-29-2015-04-06-09h41": {
+      "file": "messenger--mercury-2015-04-29-2015-04-06-09h41.6c4f1e9c0d08.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2457118.903472222,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 19,
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "messenger--mercury-2015-04-29-2015-04-24-11h41": {
+      "file": "messenger--mercury-2015-04-29-2015-04-24-11h41.33bf7bdf9a8c.bin",
+      "target": "-236",
+      "center": "mercury",
+      "startJdTdb": 2457136.986805555,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "messenger",
+      "detail": true
+    },
+    "near-shoemaker--earth-1998-01-23": {
+      "file": "near-shoemaker--earth-1998-01-23.8cbc35f9c6ab.bin",
+      "target": "-93",
+      "center": "earth",
+      "startJdTdb": 2450835,
+      "stepDays": 0.5,
+      "sampleCount": 9,
+      "segmentOf": "near-shoemaker",
+      "flyby": true
+    },
+    "near-shoemaker--eros-2001-02-12": {
+      "file": "near-shoemaker--eros-2001-02-12.8de4828701ed.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451588.416666667,
+      "stepDays": 0.041666666666666664,
+      "sampleCount": 8809,
+      "segmentOf": "near-shoemaker"
+    },
+    "near-shoemaker--eros-2001-02-12-2000-02-14-14h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-02-14-14h13.a16419b389a1.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451589.092361111,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-04-30-15h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-04-30-15h43.ba54f572540a.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451665.154861111,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "impulses": [
+        2451665.20868056
+      ],
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-07-24-16h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-07-24-16h13.6f692e467bb4.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451750.175694444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-07-31-19h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-07-31-19h13.c4d4a1d8eee1.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451757.300694444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "impulses": [
+        2451757.334375,
+        2451757.37534722
+      ],
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-08-26-22h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-08-26-22h43.3c5ad314a975.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451783.446527778,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 13,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-09-05-22h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-09-05-22h13.44b49ef4218e.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451793.425694444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-10-25-21h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-10-25-21h43.336b9e5f5955.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451843.404861111,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "impulses": [
+        2451843.42465278
+      ],
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-10-26-05h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-10-26-05h13.713daeb4e8c2.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451843.717361111,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-10-26-16h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-10-26-16h13.b47bc4c90504.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451844.175694444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "impulses": [
+        2451844.23854167,
+        2451844.25034722
+      ],
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2000-12-13-19h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2000-12-13-19h43.43458dd50431.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451892.321527778,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 13,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-24-15h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-24-15h13.10ce863634c5.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451934.134027778,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 17,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-24-22h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-24-22h13.8f641fb5d64a.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451934.425694444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 29,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-25-13h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-25-13h43.c547a9bde167.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451935.071527778,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 13,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-26-02h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-26-02h13.7a6c3f3f6c2a.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451935.592361111,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-26-15h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-26-15h43.a533c105c530.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451936.154861111,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-27-04h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-27-04h13.cde6d3fa1e8b.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451936.675694444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-27-17h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-27-17h43.05db0d57266a.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451937.238194444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-28-08h43": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-28-08h43.a46aee7aeb59.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451937.863194444,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 20,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-01-28-17h13": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-01-28-17h13.c8b690f6c448.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451938.217361111,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 16,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "near-shoemaker--eros-2001-02-12-2001-02-12-14h40": {
+      "file": "near-shoemaker--eros-2001-02-12-2001-02-12-14h40.35cbdd348aea.bin",
+      "target": "-93",
+      "center": "eros",
+      "startJdTdb": 2451953.111111111,
+      "stepDays": 0.0006944444444444445,
+      "sampleCount": 3441,
+      "segmentOf": "near-shoemaker",
+      "detail": true
+    },
+    "stardust--earth-1999-02-08": {
+      "file": "stardust--earth-1999-02-08.c266d9b07bcd.bin",
+      "target": "-29",
+      "center": "earth",
+      "startJdTdb": 2451217.5,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "stardust",
+      "flyby": true
+    },
+    "stardust--earth-2001-01-15": {
+      "file": "stardust--earth-2001-01-15.7c321d24d807.bin",
+      "target": "-29",
+      "center": "earth",
+      "startJdTdb": 2451923.208333333,
+      "stepDays": 0.5,
+      "sampleCount": 9,
+      "segmentOf": "stardust",
+      "flyby": true
+    },
+    "stardust--earth-2006-01-15": {
+      "file": "stardust--earth-2006-01-15.2ea7bc58ad0c.bin",
+      "target": "-29",
+      "center": "earth",
+      "startJdTdb": 2453749,
+      "stepDays": 0.5,
+      "sampleCount": 9,
+      "segmentOf": "stardust",
+      "flyby": true
+    },
+    "stardust--earth-2009-01-14": {
+      "file": "stardust--earth-2009-01-14.eb17cfdc0a6d.bin",
+      "target": "-29",
+      "center": "earth",
+      "startJdTdb": 2454844.541666667,
+      "stepDays": 0.5,
+      "sampleCount": 9,
+      "segmentOf": "stardust",
+      "flyby": true
     }
   }
 }

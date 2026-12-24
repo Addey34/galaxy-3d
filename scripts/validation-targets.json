@@ -154,7 +154,9 @@
       "command": "243;"
     },
     "eros": {
-      "command": "433;"
+      "command": "433;",
+      "expect": "eros",
+      "primaryExpect": "(2000433)"
     },
     "itokawa": {
       "command": "25143;"
@@ -254,6 +256,22 @@
       "command": "-143",
       "expect": "exomars16 tgo"
     },
+    "galileo": {
+      "command": "-77",
+      "expect": "galileo"
+    },
+    "near-shoemaker": {
+      "command": "-93",
+      "expect": "near shoemaker"
+    },
+    "stardust": {
+      "command": "-29",
+      "expect": "stardust (bus)"
+    },
+    "messenger": {
+      "command": "-236",
+      "expect": "messenger"
+    },
     "dawn": {
       "command": "-203",
       "expect": "dawn"
@@ -300,7 +318,8 @@
     },
     "mathilde": {
       "command": "253;",
-      "expect": "mathilde"
+      "expect": "mathilde",
+      "primaryExpect": "(2000253)"
     },
     "steins": {
       "command": "2867;",
@@ -403,6 +422,14 @@
       "id": "2000001",
       "expect": "ceres"
     },
+    "eros": {
+      "id": "2000433",
+      "expect": "2000433"
+    },
+    "mathilde": {
+      "id": "2000253",
+      "expect": "2000253"
+    },
     "bennu": {
       "id": "2101955",
       "expect": "bennu"
@@ -480,6 +507,70 @@
     "eurybates": { "id": "920003548" },
     "polymele": { "id": "920015094" },
     "leucus": { "id": "20011351" },
-    "orus": { "id": "20021900" }
+    "orus": { "id": "20021900" },
+    "mathilde": { "id": "2000253" },
+    "eros": { "id": "2000433" }
+  },
+  "visitedBodies": {
+    "$comment": "Petits corps qu'une sonde est allée voir, sans masse publiée ni solution de mission servie par Horizons (lu le 2026-12-24 : aucune pour Gaspra, Annefrank ; 1000093 pour Tempel 1 est à 97 000 km de la sonde ; Wild 2 a l'orbite de son apparition de 2004 dans son fichier). Le plan des rencontres ne les voit donc pas : `flybys:generate` y cherche les passages comme pour `missionSolutions`, et mesure par différence avec l'orbite que le fichier livré porte. `published` : la distance que la NASA annonce, témoin de la mesure, affichée sur la page quand l'écart dépasse 1 %.",
+    "bodies": ["gaspra", "annefrank", "wild-2", "tempel-1"],
+    "published": [
+      {
+        "probe": "galileo",
+        "body": "gaspra",
+        "km": 1601,
+        "name": "NASA Science, Galileo",
+        "url": "https://science.nasa.gov/mission/galileo/",
+        "asOf": "2026-12-24"
+      },
+      {
+        "probe": "galileo",
+        "body": "ida",
+        "km": 2400,
+        "name": "NASA Science, Galileo",
+        "url": "https://science.nasa.gov/mission/galileo/",
+        "asOf": "2026-12-24"
+      },
+      {
+        "probe": "near-shoemaker",
+        "body": "mathilde",
+        "km": 1200,
+        "name": "NASA Science, NEAR Shoemaker",
+        "url": "https://science.nasa.gov/mission/near-shoemaker/",
+        "asOf": "2026-12-24"
+      },
+      {
+        "probe": "near-shoemaker",
+        "body": "eros",
+        "km": 3827,
+        "name": "NASA Science, NEAR Shoemaker",
+        "url": "https://science.nasa.gov/mission/near-shoemaker/",
+        "asOf": "2026-12-24"
+      },
+      {
+        "probe": "stardust",
+        "body": "annefrank",
+        "km": 3078,
+        "name": "NASA Science, Stardust",
+        "url": "https://science.nasa.gov/mission/stardust/",
+        "asOf": "2026-12-24"
+      },
+      {
+        "probe": "stardust",
+        "body": "wild-2",
+        "km": 236,
+        "name": "NASA Science, 81P/Wild",
+        "url": "https://science.nasa.gov/solar-system/comets/81p-wild/",
+        "asOf": "2026-12-24"
+      },
+      {
+        "probe": "stardust",
+        "body": "tempel-1",
+        "km": 181,
+        "name": "NASA Science, Stardust",
+        "url": "https://science.nasa.gov/mission/stardust/",
+        "asOf": "2026-12-24"
+      }
+    ]
   }
 }

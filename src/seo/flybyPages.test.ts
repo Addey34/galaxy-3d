@@ -52,9 +52,15 @@ const planned = (probe: string, body: string, at: string) =>
       Math.abs(Date.parse(e.closestAt) - Date.parse(at)) < 86_400_000
   );
 
-/** Les survols que le plan détecte, et ceux des cibles astéroïdes d'une mission (Lucy). */
-const fromPlan = record.events.filter((e) => e.measuredFrom !== 'mission');
-const fromMission = record.events.filter((e) => e.measuredFrom === 'mission');
+/** Les survols que le plan détecte, et ceux des corps qu'une mission est allée voir (Lucy, Stardust). */
+const fromPlan = record.events.filter((e) =>
+  planned(e.probe, e.body, e.closestAt)
+);
+const beyondPlan = record.events.filter((e) => !fromPlan.includes(e));
+/** Lucy et New Horizons : les seules dont la page d'Horizons publie les passages. */
+const fromMission = beyondPlan.filter((e) =>
+  ['lucy', 'new-horizons'].includes(e.probe)
+);
 
 describe('le relevé des survols contre le plan des rencontres', () => {
   it('chaque rencontre du plan est un survol ou une exclusion nommée, jamais rien', () => {
@@ -89,7 +95,7 @@ describe('le relevé des survols contre le plan des rencontres', () => {
     }
   });
 
-  it('les cibles astéroïdes de New Horizons et de Lucy : la distance de la page d’Horizons, et une scène qui la montre', () => {
+  it('les corps qu’une mission est allée voir : la distance de la page d’Horizons, et une scène qui la montre', () => {
     const snapshot = JSON.parse(
       readFileSync(
         resolve(ROOT, 'src/config/factSources.snapshot.json'),
@@ -120,7 +126,7 @@ describe('le relevé des survols contre le plan des rencontres', () => {
     expect(fromMission[1]!.closestKm).toBe(431);
     expect(fromMission[2]!.closestKm).toBe(961);
     expect(fromMission[2]!.closestAt).toBe('2025-04-20T17:51:16Z');
-    for (const event of fromMission) {
+    for (const event of beyondPlan) {
       const slug = flybySlug(event);
       expect(event.closestKm, slug).toBeLessThan(record.missionPassKm);
       const at = new Date(event.closestAt);
@@ -130,11 +136,71 @@ describe('le relevé des survols contre le plan des rencontres', () => {
           .distanceTo(service.getHeliocentricAU(event.body, at)!) *
         149_597_870.7;
       // Mesuré le 2026-12-24 : 0,03 à 3,4 km, l'interpolation des deux fichiers (jusqu'à 10 km sur l'orbite au sol).
-      expect(Math.abs(drawnKm - event.closestKm), slug).toBeLessThan(4);
+      // Tempel 1 : 7,2 km, son fichier au pas de 4 jours un mois après le périhélie.
+      expect(Math.abs(drawnKm - event.closestKm), slug).toBeLessThan(
+        event.body === 'tempel-1' ? 8 : 4
+      );
       const body = page0(slug);
-      expect(body, slug).toContain('established by the mission');
-      expect(body, slug).toContain('on that same orbit');
+      const byMission = event.measuredFrom === 'mission';
+      expect(body.includes('established by the mission'), slug).toBe(byMission);
+      expect(body.includes('on that same orbit'), slug).toBe(byMission);
+      expect(body.includes('does not serve this body as a centre'), slug).toBe(
+        !byMission
+      );
     }
+  });
+
+  it('Galileo, NEAR, Stardust et MESSENGER : les distances que la NASA publie, retrouvées ou affichées à côté', () => {
+    expect(
+      beyondPlan
+        .filter((e) => !fromMission.includes(e))
+        .map((e) => `${e.probe} ${e.body}`)
+    ).toEqual([
+      'galileo gaspra',
+      'near-shoemaker eros',
+      'stardust annefrank',
+      'stardust wild-2',
+      'stardust tempel-1',
+    ]);
+    const passes = (probe: string, body: string) =>
+      record.events.filter((e) => e.probe === probe && e.body === body);
+    // Altitudes publiées (NASA Science et NSSDCA, lues le 2026-12-24), comptées de la surface.
+    const altitudes: [string, string, number, number[]][] = [
+      ['galileo', 'venus', 6051.8, [16_000]],
+      ['galileo', 'earth', 6378.1, [960, 303]],
+      ['near-shoemaker', 'earth', 6371, [540]],
+      ['stardust', 'earth', 6371, [6008]],
+      ['messenger', 'earth', 6371, [2347]],
+      ['messenger', 'venus', 6051.8, [2990, 338]],
+    ];
+    for (const [probe, body, radiusKm, published] of altitudes) {
+      const events = passes(probe, body);
+      published.forEach((altitudeKm, i) => {
+        const gap = Math.abs(events[i]!.closestKm - radiusKm - altitudeKm);
+        // Vénus : la NASA arrondit au millier.
+        expect(gap, `${probe} ${body} ${i}`).toBeLessThan(
+          altitudeKm === 16_000 ? 500 : 10
+        );
+      });
+    }
+    // Les trois distances qui s'écartent de plus de 1 % sont écrites sur leur page, avec leur source.
+    const shown = record.events.filter((e) => e.published);
+    expect(shown.map((e) => `${e.body} ${e.published!.km}`)).toEqual([
+      'gaspra 1601',
+      'ida 2400',
+      'tempel-1 181',
+    ]);
+    for (const event of shown)
+      for (const locale of LOCALES) {
+        const html = page(flybySlug(event).replace('flybys/', ''), locale).body;
+        expect(html, locale).toContain(event.published!.url);
+        expect(html.replace(/[.,\s\u00a0\u202f]/g, ''), locale).toContain(
+          `${event.published!.km}km`
+        );
+      }
+    expect(page0('flybys/stardust-wild-2-2004-01-02')).not.toContain(
+      'NASA announces'
+    );
   });
 
   it('une phase en orbite déclarée par la fiche de la sonde n’a pas de page', () => {
@@ -158,7 +224,7 @@ describe('le relevé des survols contre le plan des rencontres', () => {
     }
   });
 
-  it('un rendez-vous n’est pas un survol : Hera accompagne Didymos, et tout survol publié passe à plus d’un km/s', () => {
+  it('un rendez-vous n’est pas un survol : Hera accompagne Didymos, et tout survol publié passe bien plus vite', () => {
     // Sans sa phase auprès de Didymos (`core/satellitePhases.ts`), Hera le « survolait » à 0 km/s (2026-12-23).
     expect(record.excluded).toContainEqual(
       expect.objectContaining({
@@ -167,8 +233,9 @@ describe('le relevé des survols contre le plan des rencontres', () => {
         reason: 'phase',
       })
     );
+    // Le plus lent : NEAR devant Éros le 1998-12-23, à 0,96 km/s, après sa mise à feu manquée.
     for (const event of record.events)
-      expect(event.speedKmS, flybySlug(event)).toBeGreaterThan(1);
+      expect(event.speedKmS, flybySlug(event)).toBeGreaterThan(0.9);
   });
 
   it('refuse un relevé hors d’ordre, à chemin double ou sans méthode', () => {

@@ -44,9 +44,9 @@ const entries = Object.entries(craftFiles.files) as [string, Entry][];
 const leans = entries.filter(([, e]) => e.lean);
 
 describe('variantes légères des modèles d’engins', () => {
-  it('le registre en déclare exactement la liste du générateur, huit', () => {
+  it('le registre en déclare exactement la liste du générateur, onze', () => {
     expect(leans.map(([id]) => id).sort()).toEqual([...LEAN_IDS].sort());
-    expect(leans).toHaveLength(8);
+    expect(leans).toHaveLength(11);
   });
 
   it('chaque variante est dans l’arbre, à l’octet près, distincte de son original, qui reste en place et inchangé', () => {
@@ -88,7 +88,7 @@ describe('variantes légères des modèles d’engins', () => {
     }
   });
 
-  it('le chargeur sonde le WebP selon l’ORIGINAL (`webp`), pas selon la variante : six modèles, quelle que soit la publication', () => {
+  it('le chargeur sonde le WebP selon l’ORIGINAL (`webp`), pas selon la variante : neuf modèles, quelle que soit la publication', () => {
     for (const model of CRAFT_MODELS) {
       const entry = (craftFiles.files as Record<string, Entry>)[model.id]!;
       const declares = (
@@ -105,8 +105,11 @@ describe('variantes légères des modèles d’engins', () => {
       'cassini-huygens-a',
       'dawn',
       'hubble-a',
+      'messenger',
+      'near-shoemaker',
       'parker-solar-probe',
       'rosetta',
+      'stardust',
     ]);
     // Un modèle à variante sans WebP d'origine (ExoMars, New Horizons : PNG seuls) ne se sonde que s'il a une variante PUBLIÉE.
     for (const id of ['exomars-tgo', 'new-horizons'])

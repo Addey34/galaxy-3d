@@ -19,6 +19,7 @@ function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
   return {
     flyTo: vi.fn(),
     isFlying: vi.fn(() => false),
+    sceneRedrawn: vi.fn(() => Promise.resolve()),
     viewFrom: vi.fn(),
     viewBeside: vi.fn(),
     viewDistance: vi.fn(),
@@ -217,6 +218,39 @@ describe('runTour', () => {
     expect(host.viewDistance).toHaveBeenCalledWith('earth', 4);
     expect(order).toEqual(['from', 'distance']);
     vi.useRealTimers();
+  });
+
+  it('attend que la scène soit redessinée avant de poser une vue, même si le vol est instantané', async () => {
+    // « Mouvement réduit » : `isFlying` est faux tout de suite, la sonde n'est pas encore replacée.
+    for (const step of [
+      { kind: 'flyTo', body: 'mathilde', from: 'near-shoemaker' },
+      { kind: 'flyTo', body: 'mathilde', side: 'sun' },
+    ] as const) {
+      vi.useFakeTimers();
+      let redraw = (): void => {};
+      const host = makeHost({
+        sceneRedrawn: vi.fn(
+          () => new Promise<void>((resolve) => void (redraw = resolve))
+        ),
+      });
+      const promise = runTour(
+        { id: 'demo', title: text, steps: [step] },
+        host,
+        () => {},
+        makeSignal()
+      );
+      await vi.advanceTimersByTimeAsync(300);
+      expect(host.viewFrom).not.toHaveBeenCalled();
+      expect(host.viewBeside).not.toHaveBeenCalled();
+      redraw();
+      await vi.advanceTimersByTimeAsync(300);
+      await promise;
+      expect(
+        vi.mocked(host.viewFrom).mock.calls.length +
+          vi.mocked(host.viewBeside).mock.calls.length
+      ).toBe(1);
+      vi.useRealTimers();
+    }
   });
 
   it('un flyTo sans `from` garde la vue du vol', async () => {

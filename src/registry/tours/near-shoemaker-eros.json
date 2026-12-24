@@ -1,0 +1,167 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "near-shoemaker-eros",
+  "title": {
+    "en": "NEAR Shoemaker: landing on Eros",
+    "fr": "NEAR Shoemaker : se poser sur Éros",
+    "es": "NEAR Shoemaker: posarse en Eros",
+    "pt-BR": "NEAR Shoemaker: pousar em Eros"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "near-shoemaker",
+      "event": "flyby",
+      "body": "mathilde"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mathilde",
+      "from": "near-shoemaker",
+      "distanceRadii": 6.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "27 June 1997, 12:55:55 UTC. Launched on 17 February 1996, NASA’s NEAR passes the asteroid Mathilde, 1,211 km from its centre, at 9.93 km/s. It reflects only 4% of the light it receives and turns once in 17.4 days, says NASA. NEAR photographed about 60% of it. In this model, about half of the surface comes from those pictures; the rest is a sphere, and the walls where they meet are not real relief.",
+        "fr": "27 juin 1997, 12:55:55 UTC. Lancée le 17 février 1996, la sonde NEAR de la NASA croise l’astéroïde Mathilde, à 1 211 km de son centre, à 9,93 km/s. Il ne renvoie que 4 % de la lumière reçue et tourne en 17,4 jours, d’après la NASA. NEAR en a photographié environ 60 %. Dans ce modèle, environ la moitié de la surface vient de ces images ; le reste est une sphère, et les parois à leur jonction ne sont pas du relief.",
+        "es": "27 de junio de 1997, 12:55:55 UTC. Lanzada el 17 de febrero de 1996, la sonda NEAR de la NASA cruza el asteroide Mathilde, a 1 211 km de su centro, a 9,93 km/s. Solo refleja el 4 % de la luz que recibe y gira en 17,4 días, según la NASA. Sus imágenes cubren cerca del 60 %. En este modelo, cerca de la mitad de la superficie viene de ellas; el resto es una esfera, y las paredes donde se unen no son relieve.",
+        "pt-BR": "27 de junho de 1997, 12:55:55 UTC. Lançada em 17 de fevereiro de 1996, a sonda NEAR da NASA cruza o asteroide Mathilde, a 1 211 km do seu centro, a 9,93 km/s. Ele reflete só 4% da luz que recebe e gira em 17,4 dias, segundo a NASA. A NEAR fotografou cerca de 60% dele. Neste modelo, cerca de metade da superfície vem dessas imagens; o resto é uma esfera, e as paredes na junção não são relevo real."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "near-shoemaker",
+      "event": "flyby",
+      "body": "earth"
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "near-shoemaker",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "23 January 1998, 07:22:56 UTC. NEAR comes back past the Earth, 6,911 km from its centre, at 12.74 km/s. The Earth’s gravity tilts its path from 0.5° to 10.1°. That is what it needed: the orbit of the asteroid Eros, its goal, is tilted by 10.8°.",
+        "fr": "23 janvier 1998, 07:22:56 UTC. NEAR repasse près de la Terre, à 6 911 km de son centre, à 12,74 km/s. La gravité de la Terre incline sa route de 0,5° à 10,1°. C’est ce qu’il lui fallait : l’orbite de l’astéroïde Éros, son but, est inclinée de 10,8°.",
+        "es": "23 de enero de 1998, 07:22:56 UTC. NEAR vuelve a pasar junto a la Tierra, a 6 911 km de su centro, a 12,74 km/s. La gravedad de la Tierra inclina su ruta de 0,5° a 10,1°. Es lo que necesitaba: la órbita del asteroide Eros, su meta, está inclinada 10,8°.",
+        "pt-BR": "23 de janeiro de 1998, 07:22:56 UTC. A NEAR volta a passar pela Terra, a 6 911 km do seu centro, a 12,74 km/s. A gravidade da Terra inclina sua rota de 0,5° para 10,1°. Era do que ela precisava: a órbita do asteroide Eros, seu objetivo, é inclinada em 10,8°."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "near-shoemaker",
+      "event": "flyby",
+      "body": "eros"
+    },
+    {
+      "kind": "flyTo",
+      "body": "eros",
+      "from": "near-shoemaker",
+      "distanceRadii": 7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "23 December 1998, 18:40:28 UTC. A missed appointment. Three days earlier, the engine burn that was to bring NEAR to Eros was cut short. The spacecraft passes 3,828 km from the asteroid’s centre, at 0.96 km/s, without stopping. It will have to catch up with Eros again, more than a year later. The camera is much closer than the spacecraft.",
+        "fr": "23 décembre 1998, 18:40:28 UTC. Un rendez-vous manqué. Trois jours plus tôt, la mise à feu qui devait amener NEAR à Éros a été interrompue. La sonde passe à 3 828 km du centre de l’astéroïde, à 0,96 km/s, sans s’arrêter. Il lui faudra rattraper Éros, plus d’un an plus tard. La caméra est bien plus près que la sonde.",
+        "es": "23 de diciembre de 1998, 18:40:28 UTC. Una cita fallida. Tres días antes, el encendido que debía llevar a NEAR hasta Eros se interrumpió. La sonda pasa a 3 828 km del centro del asteroide, a 0,96 km/s, sin detenerse. Tendrá que alcanzar a Eros más de un año después. La cámara está mucho más cerca que la sonda.",
+        "pt-BR": "23 de dezembro de 1998, 18:40:28 UTC. Um encontro perdido. Três dias antes, a queima que deveria levar a NEAR até Eros foi interrompida. A sonda passa a 3 828 km do centro do asteroide, a 0,96 km/s, sem parar. Ela terá de alcançar Eros mais de um ano depois. A câmera está muito mais perto que a sonda."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "near-shoemaker",
+      "event": "orbit-insertion",
+      "body": "eros"
+    },
+    {
+      "kind": "flyTo",
+      "body": "eros",
+      "from": "near-shoemaker",
+      "distanceRadii": 7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 February 2000, 15:33:55 UTC. This time, it works. In one minute, the engine brings NEAR down from 10.0 to 1.2 m/s, walking pace. Eros’s gravity is tiny, but at that speed it is enough: 324 km from its centre, NEAR becomes the first spacecraft to orbit an asteroid.",
+        "fr": "14 février 2000, 15:33:55 UTC. Cette fois, c’est réussi. En une minute, le moteur fait passer NEAR de 10,0 à 1,2 m/s, la vitesse d’un marcheur. La gravité d’Éros est minuscule, mais à cette vitesse elle suffit : à 324 km de son centre, NEAR devient la première sonde en orbite autour d’un astéroïde.",
+        "es": "14 de febrero de 2000, 15:33:55 UTC. Esta vez sale bien. En un minuto, el motor hace pasar a NEAR de 10,0 a 1,2 m/s, la velocidad de una persona que camina. La gravedad de Eros es minúscula, pero a esa velocidad basta: a 324 km de su centro, NEAR se convierte en la primera sonda en órbita alrededor de un asteroide.",
+        "pt-BR": "14 de fevereiro de 2000, 15:33:55 UTC. Desta vez, dá certo. Em um minuto, o motor faz a NEAR passar de 10,0 para 1,2 m/s, a velocidade de uma pessoa caminhando. A gravidade de Eros é minúscula, mas nessa velocidade ela basta: a 324 km do seu centro, a NEAR se torna a primeira sonda em órbita de um asteroide."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2000-03-01T05:15:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Himeros",
+      "frameKm": 24
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 March 2000, 05:15 UTC. Himeros, a hollow 10 km wide (IAU) in the side of Eros. For a year, NEAR circles the asteroid, lower and lower, and maps it. On 26 October 2000 it comes down to about 5 km above the ground, says NASA. This relief was built from its pictures.",
+        "fr": "1er mars 2000, 05:15 UTC. Himeros, un creux de 10 km de large (UAI) dans le flanc d’Éros. Pendant un an, NEAR tourne autour de l’astéroïde, de plus en plus bas, et le cartographie. Le 26 octobre 2000, elle descend à environ 5 km du sol, d’après la NASA. Ce relief a été construit avec ses images.",
+        "es": "1 de marzo de 2000, 05:15 UTC. Himeros, una hondonada de 10 km de ancho (UAI) en el costado de Eros. Durante un año, NEAR gira alrededor del asteroide, cada vez más abajo, y lo cartografía. El 26 de octubre de 2000 baja a unos 5 km del suelo, según la NASA. Este relieve se construyó con sus imágenes.",
+        "pt-BR": "1 de março de 2000, 05:15 UTC. Himeros, uma depressão com 10 km de largura (UAI) no flanco de Eros. Durante um ano, a NEAR gira ao redor do asteroide, cada vez mais baixo, e o mapeia. Em 26 de outubro de 2000, ela desce a cerca de 5 km do solo, segundo a NASA. Este relevo foi construído com suas imagens."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "near-shoemaker"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "NEAR, the same day, in orbit around Eros. NASA’s model is shown at a presentation scale, not at its real size, and in an illustrative orientation. In reality its dish antenna is 1.5 m across. No legs, no airbag: it was not built to land.",
+        "fr": "NEAR, le même jour, en orbite autour d’Éros. Le modèle de la NASA est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative. En vrai, son antenne parabolique mesure 1,5 m. Ni pieds ni coussins : elle n’a pas été conçue pour se poser.",
+        "es": "NEAR, el mismo día, en órbita alrededor de Eros. El modelo de la NASA se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa. En realidad, su antena parabólica mide 1,5 m. Ni patas ni cojines: no fue diseñada para posarse.",
+        "pt-BR": "A NEAR, no mesmo dia, em órbita de Eros. O modelo da NASA é mostrado em uma escala de apresentação, não em seu tamanho real, e em uma orientação ilustrativa. Na realidade, sua antena parabólica mede 1,5 m. Nem pernas nem almofadas: ela não foi projetada para pousar."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "near-shoemaker",
+      "event": "surface-contact",
+      "body": "eros"
+    },
+    {
+      "kind": "flyTo",
+      "body": "eros",
+      "from": "near-shoemaker",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 February 2001, 19:44:16 UTC. The first landing on an asteroid. NEAR took 69 pictures on the way down and touched the ground at 6.4 km/h, says NASA. On the Horizons trajectory it stops 6.4 km from the centre of Eros and never moves again: it turns with the asteroid. Galaxy turns Eros as it was turning that day, so the spacecraft rests where it really is, to within about 100 m.",
+        "fr": "12 février 2001, 19:44:16 UTC. Le premier atterrissage sur un astéroïde. NEAR a pris 69 images pendant la descente et touché le sol à 6,4 km/h, d’après la NASA. Sur la trajectoire d’Horizons, elle s’arrête à 6,4 km du centre d’Éros et ne bouge plus : elle tourne avec lui. Galaxy fait tourner Éros comme il tournait ce jour-là, la sonde est donc posée là où elle est vraiment, à environ 100 m près.",
+        "es": "12 de febrero de 2001, 19:44:16 UTC. El primer aterrizaje en un asteroide. NEAR tomó 69 imágenes durante el descenso y tocó el suelo a 6,4 km/h, según la NASA. En la trayectoria de Horizons se detiene a 6,4 km del centro de Eros y ya no se mueve: gira con él. Galaxy hace girar Eros como giraba ese día, así que la sonda está posada donde está de verdad, con unos 100 m de margen.",
+        "pt-BR": "12 de fevereiro de 2001, 19:44:16 UTC. O primeiro pouso em um asteroide. A NEAR tirou 69 imagens durante a descida e tocou o solo a 6,4 km/h, segundo a NASA. Na trajetória do Horizons, ela para a 6,4 km do centro de Eros e não se move mais: gira com ele. A Galaxy faz Eros girar como girava naquele dia, então a sonda está pousada onde realmente está, com margem de cerca de 100 m."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances and speeds come from the JPL Horizons trajectory and from the lists derived from it, counted from the centre of each body. NEAR survived its landing and kept sending data for about two weeks: last contact on 28 February 2001. Galaxy stops its path on 15 February, because it no longer moves on Eros. It is still there.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire de JPL Horizons et des listes qui en sont dérivées, comptés depuis le centre de chaque corps. NEAR a survécu à son atterrissage et envoyé des données pendant environ deux semaines : dernier contact le 28 février 2001. Galaxy arrête sa route le 15 février, parce qu’elle ne bouge plus sur Éros. Elle y est toujours.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los instantes, las distancias y las velocidades vienen de la trayectoria de JPL Horizons y de las listas derivadas de ella, contados desde el centro de cada cuerpo. NEAR sobrevivió a su aterrizaje y envió datos durante unas dos semanas: último contacto el 28 de febrero de 2001. Galaxy detiene su ruta el 15 de febrero, porque ya no se mueve sobre Eros. Sigue allí.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm da trajetória do JPL Horizons e das listas derivadas dela, contados a partir do centro de cada corpo. A NEAR sobreviveu ao pouso e enviou dados durante cerca de duas semanas: último contato em 28 de fevereiro de 2001. A Galaxy interrompe sua rota em 15 de fevereiro, porque ela não se move mais sobre Eros. Ela continua lá."
+      }
+    }
+  ]
+}

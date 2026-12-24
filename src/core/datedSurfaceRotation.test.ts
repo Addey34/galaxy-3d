@@ -395,7 +395,7 @@ describe('phase datée de Mars et sauts temporels (intégration)', () => {
  * de la Terre), qui ne doit rien à ce code. Horizons l'écrit à l'instant où la lumière QUITTE le corps, donc une
  * durée de trajet avant l'heure de la ligne, et en latitude planétographique de son ellipsoïde.
  */
-describe('rotation publiée : Cérès, Vesta et les lunes', () => {
+describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
   const service = horizonsServiceFromDisk();
   const ephemeris = new EphemerisService();
   const published = snapshot.naifRotation.bodies as unknown as Record<
@@ -447,11 +447,18 @@ describe('rotation publiée : Cérès, Vesta et les lunes', () => {
     ['vesta', '2011-07-16T04:00:00Z', 73.681262, -38.187224, 10.46606303],
     ['vesta', '2011-10-14T00:00:00Z', 257.904563, -38.709831, 14.88650272],
     ['vesta', '2012-06-10T00:00:00Z', 254.656581, -11.819055, 27.59200396],
+    ['eros', '2000-02-14T15:33:00Z', 58.572107, 86.065464, 14.35687084],
+    ['eros', '2000-07-24T00:00:00Z', 331.829068, -60.210129, 6.4032727],
+    ['eros', '2001-02-12T19:44:00Z', 91.206308, -89.358327, 17.58630478],
   ])(
     '%s, %s : le point subsolaire est celui d’Horizons',
     (name, iso, lon, latGraphic, lightMinutes) => {
       // Horizons convertit sur son rayon équatorial `a` et son rayon polaire, même pour Vesta et ses trois axes.
-      const [a, c] = name === 'ceres' ? [482.1, 445.94] : [284.62, 226.33];
+      const [a, c] = {
+        ceres: [482.1, 445.94],
+        vesta: [284.62, 226.33],
+        eros: [17, 5.5],
+      }[name]!;
       const latitude = Math.atan(Math.tan(latGraphic * D) * (c! / a!) ** 2) / D;
       const date = new Date(Date.parse(iso) - lightMinutes * 60_000);
       const seen = sceneSubsolar(

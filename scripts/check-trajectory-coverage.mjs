@@ -65,11 +65,15 @@ export function servedEndMs(text) {
  * Les missions finies qu'Horizons PROLONGE au-delà de leur fin réelle : la suite servie n'est pas
  * un vol. DART, détruite à l'impact du 2022-09-26 23:14:24 UTC, y reste posée sur Dimorphos
  * jusqu'en 2099 ; Dawn, muette depuis le 2018-10-31, y tourne autour de Cérès jusqu'en 2043 sur une
- * prédiction dont l'en-tête dit qu'elle ignore les événements de la fin de mission. Une sonde n'entre ici que si son fichier s'arrête exprès à la fin de la mission.
+ * prédiction dont l'en-tête dit qu'elle ignore les événements de la fin de mission ; Galileo traverse
+ * Jupiter, MESSENGER passe sous le sol de Mercure et continue, NEAR reste posée sur Éros. Une sonde n'entre ici que si son fichier s'arrête exprès à la fin de la mission.
  */
 export const ENDED = {
   dart: 'impact sur Dimorphos',
   dawn: 'plus de carburant, dernier contact manqué',
+  galileo: 'détruite dans l’atmosphère de Jupiter',
+  messenger: 'impact sur Mercure',
+  'near-shoemaker': 'posée sur Éros, dernier contact le 2001-02-28',
 };
 
 /** Horizons sert-il une suite dont Galaxy a besoin maintenant ? */

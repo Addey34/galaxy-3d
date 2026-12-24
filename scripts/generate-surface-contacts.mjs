@@ -19,14 +19,20 @@
  *     l'événement, le passage du niveau l'est ;
  *   - L'IMPACT (`impact`, 2026-12-24) : la sonde s'approche à plusieurs km/s, et une seconde plus
  *     tard elle est immobile sous le plus grand rayon du corps. Mesuré : DART sur Dimorphos,
- *     1,209 km du centre à 6,14478 km/s à 23:14:24 UT le 2022-09-26, puis 82 m et 1 cm/s à 23:14:25.
+ *     1,209 km du centre à 6,14478 km/s à 23:14:24 UT le 2022-09-26, puis 82 m et 1 cm/s à 23:14:25 ;
+ *   - LE SOL D'UNE PLANÈTE ROCHEUSE (`ground`, 2026-12-24) : la sonde passe sous l'ellipsoïde de
+ *     référence à pleine vitesse, et Horizons PROLONGE l'arc sous la surface puis tour après tour.
+ *     MESSENGER sur Mercure : la trajectoire servie a été livrée le 2015-04-02, sa fin est donc une
+ *     PRÉVISION, et l'écart avec l'impact que la mission a établi ensuite (`published`) est publié.
  *
  * LES TÉMOINS, d'une autre nature que le critère :
  *   - au repos, la vitesse de la sonde est celle d'un point de la surface : elle ne dépasse pas
  *     ω·r, ω étant la période de rotation de la FICHE du corps (`rotationSpeedKmS` publié) ;
  *   - au niveau de 1 bar, la vitesse relative à la planète en rotation (période et pôle du PCK)
  *     est petite devant la vitesse maximale atteinte juste avant (`peak`) : la trajectoire a
- *     RALENTI dans l'atmosphère, ce n'est pas une chute libre qui traverse une sphère ;
+ *     RALENTI dans l'atmosphère, ce n'est pas une chute libre qui traverse une sphère. Quand elle ne
+ *     ralentit pas (Galileo dans Jupiter), `peak` vaut `null` et la page dit que l'arc ignore
+ *     l'atmosphère : l'instant reste celui du niveau, la vitesse n'est plus un témoin ;
  *   - à l'impact, le corps frappé CHANGE d'orbite : le saut de vitesse lu dans la trajectoire de
  *     Dimorphos (`impulses` du manifeste) tombe dans la même seconde (tenu par le test des pages).
  *
@@ -64,6 +70,22 @@ const REST_SECONDS = 3;
  * les planètes et les petits corps), et le fichier de la sonde s'arrête sur l'événement cherché.
  */
 const IMPACTS = [{ probe: 'dart', body: 'dimorphos' }];
+
+/** Les chutes sur une planète rocheuse, DÉCLARÉES avec l'impact que la mission a publié après coup. */
+const GROUND = [
+  {
+    probe: 'messenger',
+    body: 'mercury',
+    published: {
+      at: '2015-04-30T19:26:01Z',
+      latitudeDeg: 54.4398,
+      longitudeDeg: 210.1205,
+      name: 'NASA Photojournal PIA19497',
+      url: 'https://science.nasa.gov/photojournal/best-determination-of-messengers-impact-location/',
+      asOf: '2026-12-24',
+    },
+  },
+];
 
 const argv = process.argv.slice(2);
 const OFFLINE = argv.includes('--offline');
@@ -256,21 +278,14 @@ async function restOn(probe, body, enc, largest) {
   return null;
 }
 
-// ─────────────────────────── le niveau de 1 bar d'une géante ───────────────────────────
+// ─────────────────────────── l'ellipsoïde de référence d'une planète ───────────────────────────
 
-async function entryInto(probe, body, enc) {
+/** Altitude, latitude et vitesse relative à la planète en rotation, par le modèle de l'UAI (noyau PCK). */
+function geometryAbove(body) {
   const [a, , c] = naif.bodies[body].radiiKm;
   const rotation = naif.bodies[body].rotation;
   const angles = naif.systems[naif.bodies[body].system] ?? [];
-  const closest = Date.parse(enc.closestAt);
-  const minutes = await readUntilCovered(
-    probe,
-    body,
-    closest - 3 * HOUR,
-    closest + HOUR,
-    '1m'
-  );
-  const geometry = (row) => {
+  return (row) => {
     const t = centuriesFromJ2000(new Date(row.at));
     const spin = equatorialToEcliptic(spinAngularMomentum(rotation, angles, t));
     const r = norm(row.p);
@@ -288,6 +303,20 @@ async function entryInto(probe, body, enc) {
       relativeKmS: norm(row.v.map((x, i) => x - carried[i])),
     };
   };
+}
+
+// ─────────────────────────── le niveau de 1 bar d'une géante ───────────────────────────
+
+async function entryInto(probe, body, enc) {
+  const geometry = geometryAbove(body);
+  const closest = Date.parse(enc.closestAt);
+  const minutes = await readUntilCovered(
+    probe,
+    body,
+    closest - 3 * HOUR,
+    closest + HOUR,
+    '1m'
+  );
   const k = minutes.rows.findIndex((row) => geometry(row).altitudeKm <= 0);
   if (k <= 0) return null;
   const table = await seconds(
@@ -300,9 +329,14 @@ async function entryInto(probe, body, enc) {
   const crossing = table.rows[s];
   const at = geometry(crossing);
   const before = minutes.rows.slice(0, k);
-  const peak = before.reduce((best, row) =>
-    geometry(row).relativeKmS > geometry(best).relativeKmS ? row : best
-  );
+  // À moins d'un rayon de la surface seulement : loin de la planète, le repère tournant donne à toute sonde une grande
+  // vitesse (Galileo, 63,5 km/s à 322 000 km de Jupiter), qui ne dit rien d'un freinage.
+  const radius = norm(crossing.p);
+  const peak = before
+    .filter((row) => geometry(row).altitudeKm < radius)
+    .reduce((best, row) =>
+      geometry(row).relativeKmS > geometry(best).relativeKmS ? row : best
+    );
   return {
     probe,
     body,
@@ -313,11 +347,15 @@ async function entryInto(probe, body, enc) {
     distanceKm: round(norm(crossing.p), 3),
     latitudeDeg: round(at.latitudeDeg, 3),
     relativeSpeedKmS: round(at.relativeKmS, 5),
-    peak: {
-      at: iso(peak.at),
-      relativeSpeedKmS: round(geometry(peak).relativeKmS, 5),
-      altitudeKm: round(geometry(peak).altitudeKm, 1),
-    },
+    // Encore en train d'accélérer à la dernière minute : l'arc servi n'a pas d'atmosphère.
+    peak:
+      peak === before.at(-1)
+        ? null
+        : {
+            at: iso(peak.at),
+            relativeSpeedKmS: round(geometry(peak).relativeKmS, 5),
+            altitudeKm: round(geometry(peak).altitudeKm, 1),
+          },
     solution: table.solution ?? null,
     measuredFrom: table.measuredFrom,
     retrieved: [minutes.retrieved, table.retrieved].sort().at(-1),
@@ -331,12 +369,17 @@ const manifest = JSON.parse(
   readFileSync(join(ROOT, 'public/assets/ephemerides/manifest.json'), 'utf8')
 ).bodies;
 
-async function impactOn(probe, body, largest) {
+function fileEndMs(probe) {
   const { startJdTdb, stepDays, sampleCount } = manifest[probe];
-  const endMs =
+  return (
     Math.round(
       (startJdTdb + stepDays * (sampleCount - 1) - 2_440_587.5) * 86_400
-    ) * 1000;
+    ) * 1000
+  );
+}
+
+async function impactOn(probe, body, largest) {
+  const endMs = fileEndMs(probe);
   const table = await seconds(probe, body, endMs - 5 * MINUTE, endMs + MINUTE);
   const k = firstRest(table.rows);
   if (k <= 0) throw new Error(`${probe} / ${body} : aucun arrêt lisible`);
@@ -357,6 +400,51 @@ async function impactOn(probe, body, largest) {
     sceneAt: iso(before.at - MINUTE),
     distanceKm: round(norm(after.p), 5),
     speedKmS: round(norm(before.v), 5),
+    solution: table.solution ?? null,
+    measuredFrom: table.measuredFrom,
+    retrieved: table.retrieved,
+  };
+}
+
+// ─────────────────────────── le sol d'une planète rocheuse ───────────────────────────
+
+const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+
+/** Le jour où la trajectoire servie a été LIVRÉE, lu dans l'en-tête d'Horizons (relevé des faits). */
+function providedOn(probe) {
+  const text = snapshot.horizonsObjectData[probe]?.text ?? '';
+  const found =
+    /Trajectory provided by [^.]*? on ([A-Z][a-z]{2}) (\d{2}), (\d{4})/.exec(
+      text
+    );
+  if (!found)
+    throw new Error(
+      `${probe} : date de livraison absente de l'en-tête Horizons`
+    );
+  const month = MONTHS.indexOf(found[1]) / 3 + 1;
+  return `${found[3]}-${String(month).padStart(2, '0')}-${found[2]}`;
+}
+
+async function groundOn({ probe, body, published }) {
+  const geometry = geometryAbove(body);
+  const endMs = fileEndMs(probe);
+  const table = await seconds(probe, body, endMs - 5 * MINUTE, endMs + MINUTE);
+  const k = table.rows.findIndex((row) => geometry(row).altitudeKm <= 0);
+  if (k <= 0) throw new Error(`${probe} / ${body} : aucun passage sous le sol`);
+  const crossing = table.rows[k];
+  const at = geometry(crossing);
+  return {
+    probe,
+    body,
+    kind: 'ground',
+    at: iso(crossing.at),
+    // La sonde n'est plus dessinée sous le sol : la scène s'ouvre une minute avant.
+    sceneAt: iso(crossing.at - MINUTE),
+    distanceKm: round(norm(crossing.p), 3),
+    latitudeDeg: round(at.latitudeDeg, 3),
+    speedKmS: round(at.relativeKmS, 5),
+    predictedOn: providedOn(probe),
+    published,
     solution: table.solution ?? null,
     measuredFrom: table.measuredFrom,
     retrieved: table.retrieved,
@@ -386,6 +474,7 @@ for (const enc of plan.encounters) {
 
 for (const { probe, body } of IMPACTS)
   contacts.push(await impactOn(probe, body, largestRadiusKm(body)));
+for (const fall of GROUND) contacts.push(await groundOn(fall));
 
 contacts.sort((a, b) => a.at.localeCompare(b.at));
 excluded.sort((a, b) =>
@@ -394,7 +483,7 @@ excluded.sort((a, b) =>
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI) ; `impact`, la sonde passe en une seconde de sa vitesse d’approche (`speedKmS`) à l’immobilité sur le corps (`distanceKm`). Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage. `excluded` : unresolved, trajectoire servie non résolue près du corps.',
+      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI) ; `impact`, la sonde passe en une seconde de sa vitesse d’approche (`speedKmS`) à l’immobilité sur le corps (`distanceKm`) ; `ground`, la sonde passe à pleine vitesse sous l’ellipsoïde de référence d’une planète rocheuse, sur une trajectoire livrée AVANT l’événement (`predictedOn`), en regard de l’impact publié ensuite (`published`). Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage, `null` quand l’arc servi ne ralentit pas dans l’atmosphère. `excluded` : unresolved, trajectoire servie non résolue près du corps.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; rayons et pôles du noyau PCK de l’UAI (relevé des faits) ; périodes de rotation des fiches de Galaxy',
     contacts,
@@ -415,7 +504,7 @@ if (CHECK) {
   writeFileSync(OUT, output);
   for (const c of contacts)
     console.log(
-      `${c.at}  ${c.kind}  ${c.probe} / ${c.body}  ${c.distanceKm} km  ${c.kind === 'impact' ? `${c.speedKmS} km/s à l'approche` : c.kind === 'entry' ? `${c.relativeSpeedKmS} km/s relatif, pic ${c.peak.relativeSpeedKmS} à ${c.peak.at}` : `${c.speedKmS} km/s ≤ ${c.rotationSpeedKmS} ; repos ${c.restSeconds ?? '∞'} s`}`
+      `${c.at}  ${c.kind}  ${c.probe} / ${c.body}  ${c.distanceKm} km  ${c.kind === 'impact' ? `${c.speedKmS} km/s à l'approche` : c.kind === 'ground' ? `${c.speedKmS} km/s à ${c.latitudeDeg}°, publié ${c.published.at}` : c.kind === 'entry' ? `${c.relativeSpeedKmS} km/s relatif, ${c.peak ? `pic ${c.peak.relativeSpeedKmS} à ${c.peak.at}` : 'sans freinage'}` : `${c.speedKmS} km/s ≤ ${c.rotationSpeedKmS} ; repos ${c.restSeconds ?? '∞'} s`}`
     );
   for (const e of excluded)
     console.log(`écarté  ${e.probe} / ${e.body}  ${e.reason}`);

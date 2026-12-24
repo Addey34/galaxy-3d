@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "messenger",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "MESSENGER",
+    "fr": "MESSENGER",
+    "es": "MESSENGER",
+    "pt-BR": "MESSENGER"
+  },
+  "description": {
+    "en": "Launched in 2004, it flew past Earth once, Venus twice and Mercury three times before entering orbit around Mercury in March 2011. Out of fuel, it fell onto the planet on 30 April 2015.",
+    "fr": "Lancée en 2004, elle est passée une fois près de la Terre, deux fois près de Vénus et trois fois près de Mercure avant de se mettre en orbite autour de Mercure en mars 2011. À court de carburant, elle est tombée sur la planète le 30 avril 2015.",
+    "es": "Lanzada en 2004, pasó una vez cerca de la Tierra, dos cerca de Venus y tres cerca de Mercurio antes de entrar en órbita alrededor de Mercurio en marzo de 2011. Sin combustible, cayó sobre el planeta el 30 de abril de 2015.",
+    "pt-BR": "Lançada em 2004, passou uma vez perto da Terra, duas perto de Vênus e três perto de Mercúrio antes de entrar em órbita de Mercúrio em março de 2011. Sem combustível, caiu no planeta em 30 de abril de 2015."
+  },
+  "launchDate": "2004-08-03",
+  "color": "0xa7b8c9",
+  "identifiers": {
+    "naif": -236
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2004-030A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2004-030A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2004-030A"
+    },
+    "massKg": {
+      "value": 485.2,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2004-030A"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "mercury",
+      "from": "2011-03-18T00:00:00Z",
+      "to": "2015-04-30T19:28:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2004-08-03T19:28:00Z",
+          "2015-04-30T19:28:00Z"
+        ]
+      ]
+    }
+  }
+}

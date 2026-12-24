@@ -240,6 +240,96 @@
         "transformation": "Images dédoublonnées ; PNG de repli des textures WebP retirés (octets WebP de la NASA conservés) ; PNG sans équivalent WebP retranscodés en WebP sans perte, pixels RGBA identiques vérifiés image par image ; EXT_texture_webp requise ; aucun octet de géométrie, aucun noeud, aucun matériau modifié."
       }
     },
+    "galileo": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Galileo/Galileo.glb",
+      "bytes": 248532,
+      "sha256": "d192caaa4973c99187aadf9d4758ac286c564e7edb4d15305787579476eba2f7",
+      "triangles": 13414,
+      "meshes": 58,
+      "materials": 4,
+      "images": 0,
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ]
+    },
+    "messenger": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER)/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER).glb",
+      "bytes": 2673396,
+      "sha256": "c0268bfed0910e68a54c45925aea8edfc6e479d8131a849de7949252e01b9875",
+      "triangles": 11572,
+      "meshes": 11,
+      "materials": 10,
+      "images": 18,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "lean": {
+        "file": "messenger-lean",
+        "bytes": 225492,
+        "sha256": "fb8003626520834311fec27b7e911fc8093876bd680bbd8af5689e7abd467492",
+        "triangles": 11572,
+        "requires": "EXT_texture_webp",
+        "published": true,
+        "derivedFrom": {
+          "sha256": "c0268bfed0910e68a54c45925aea8edfc6e479d8131a849de7949252e01b9875",
+          "bytes": 2673396
+        },
+        "transformation": "Images dédoublonnées ; PNG de repli des textures WebP retirés (octets WebP de la NASA conservés) ; PNG sans équivalent WebP retranscodés en WebP sans perte, pixels RGBA identiques vérifiés image par image ; EXT_texture_webp requise ; aucun octet de géométrie, aucun noeud, aucun matériau modifié."
+      }
+    },
+    "near-shoemaker": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/NEAR%20Shoemaker/NEAR%20Shoemaker.glb",
+      "bytes": 701808,
+      "sha256": "f3de2f87c97685b207be97e80d7cdca37d1567dd68204e1feb2d85f90e3adb0c",
+      "triangles": 9312,
+      "meshes": 4,
+      "materials": 4,
+      "images": 6,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "lean": {
+        "file": "near-shoemaker-lean",
+        "bytes": 82828,
+        "sha256": "e1474491a09dd842f01049df0a484bf9b0e775e3c14bff351744766eee4c33d3",
+        "triangles": 9312,
+        "requires": "EXT_texture_webp",
+        "published": true,
+        "derivedFrom": {
+          "sha256": "f3de2f87c97685b207be97e80d7cdca37d1567dd68204e1feb2d85f90e3adb0c",
+          "bytes": 701808
+        },
+        "transformation": "Images dédoublonnées ; PNG de repli des textures WebP retirés (octets WebP de la NASA conservés) ; PNG sans équivalent WebP retranscodés en WebP sans perte, pixels RGBA identiques vérifiés image par image ; EXT_texture_webp requise ; aucun octet de géométrie, aucun noeud, aucun matériau modifié."
+      }
+    },
+    "stardust": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Stardust/Stardust.glb",
+      "bytes": 3800544,
+      "sha256": "1293ce064d66ae0ae288a4278ec2801b22a1a8e4858fe881382c6b1451ab9741",
+      "triangles": 14456,
+      "meshes": 14,
+      "materials": 7,
+      "images": 10,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "lean": {
+        "file": "stardust-lean",
+        "bytes": 350888,
+        "sha256": "dbe63694576d52efe1707003c41ad4f252a86d3ddb62eb1cda724ef08971ba8f",
+        "triangles": 14456,
+        "requires": "EXT_texture_webp",
+        "published": true,
+        "derivedFrom": {
+          "sha256": "1293ce064d66ae0ae288a4278ec2801b22a1a8e4858fe881382c6b1451ab9741",
+          "bytes": 3800544
+        },
+        "transformation": "Images dédoublonnées ; PNG de repli des textures WebP retirés (octets WebP de la NASA conservés) ; PNG sans équivalent WebP retranscodés en WebP sans perte, pixels RGBA identiques vérifiés image par image ; EXT_texture_webp requise ; aucun octet de géométrie, aucun noeud, aucun matériau modifié."
+      }
+    },
     "new-horizons": {
       "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/n/New_Horizons.glb",
       "repository": "science.nasa.gov/3d-resources",

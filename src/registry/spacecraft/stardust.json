@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "stardust",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "Stardust",
+    "fr": "Stardust",
+    "es": "Stardust",
+    "pt-BR": "Stardust"
+  },
+  "description": {
+    "en": "Launched in 1999, it collected dust from the comet Wild 2 in January 2004. Its capsule brought the grains back to Earth in January 2006, and the spacecraft flew on to the comet Tempel 1, passed in February 2011.",
+    "fr": "Lancée en 1999, elle a recueilli des poussières de la comète Wild 2 en janvier 2004. Sa capsule a rapporté ces grains sur Terre en janvier 2006, et la sonde a continué jusqu’à la comète Tempel 1, survolée en février 2011.",
+    "es": "Lanzada en 1999, recogió polvo del cometa Wild 2 en enero de 2004. Su cápsula trajo los granos a la Tierra en enero de 2006, y la sonda siguió hasta el cometa Tempel 1, que sobrevoló en febrero de 2011.",
+    "pt-BR": "Lançada em 1999, coletou poeira do cometa Wild 2 em janeiro de 2004. Sua cápsula trouxe os grãos à Terra em janeiro de 2006, e a sonda seguiu até o cometa Tempel 1, visitado em fevereiro de 2011."
+  },
+  "launchDate": "1999-02-07",
+  "color": "0xe6b3ff",
+  "identifiers": {
+    "naif": -29
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-003A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7426",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-003A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-003A"
+    },
+    "massKg": {
+      "value": 300,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1999-003A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1999-02-08T00:00:00Z",
+          "2011-03-12T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -112,7 +112,10 @@ describe('le relevé des mises en orbite', () => {
         expect(insertion.manoeuvre).toBeNull();
         expect(at).toBeGreaterThan(from);
         expect(at).toBeLessThan(to);
-        expect(to - from).toBeGreaterThan(3_600_000);
+        // NEAR à Éros : 9,97 puis 1,20 m/s d'une minute à la suivante. Les autres poussent des heures ou des jours.
+        const brief = insertion.probe === 'near-shoemaker';
+        if (brief) expect(to - from).toBe(60_000);
+        else expect(to - from).toBeGreaterThan(3_600_000);
         for (const locale of LOCALES) {
           const page = pagesOf[locale]!.find(
             (p) => p.slug === orbitInsertionSlug(insertion)
@@ -123,6 +126,12 @@ describe('le relevé des mises en orbite', () => {
           expect(page.body, locale).toContain(
             insertion.thrust.to.slice(11, 16)
           );
+          expect(
+            /freine d’un coup|brakes sharply|frena de golpe|freia de uma vez/.test(
+              page.body
+            ),
+            locale
+          ).toBe(brief);
           expect(page.body, locale).not.toMatch(
             /gravity alone\.|seule gravité\.|sola gravedad\.|apenas pela gravidade/
           );

@@ -150,7 +150,8 @@ describe('pas des satellites : ce qui est refusé, et pourquoi', () => {
     // jour de Didymos et de Dimorphos (2026-10-05, des octets PAYÉS sur décision de
     // l'utilisateur) à 54,9 Mo, rapport mesuré 7,61. Les phases en orbite de Mars Express et
     // d'ExoMars TGO (2026-10-11, 5,2 Mo) portent le livré à 64,45 Mo, rapport 6,48 ; celles de
-    // Dawn autour de Vesta et de Cérès (2026-12-24, 3,8 Mo) à 69,76 Mo, rapport 5,99. Le refus
+    // Dawn autour de Vesta et de Cérès (2026-12-24, 3,8 Mo) à 69,76 Mo, rapport 5,99 ; quatre
+    // sondes finies le même jour, à 71,53 Mo, rapport 5,84. Le refus
     // tient toujours.
     let shipped = 0;
     for (const entry of Object.values(manifest.bodies))

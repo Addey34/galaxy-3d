@@ -242,6 +242,13 @@ const TEXT = {
     'pt-BR':
       'A sonda freia por muito tempo: de {from} a {to}, ou seja, {duration}, sua energia em relação a {body} cai sem interrupção, muito mais rápido do que no resto do dia. A gravidade sozinha não faz isso: é uma queima, e este instante cai dentro dela.',
   },
+  shortBurn: {
+    en: 'The spacecraft brakes sharply: between {from} and {to}, its energy relative to {body} falls all at once, while it hardly changes during the rest of the day. Gravity alone does not do that: it is a burn, and this instant falls within it.',
+    fr: 'La sonde freine d’un coup : entre le {from} et le {to}, son énergie par rapport à {body} chute, alors qu’elle ne change presque pas pendant le reste de la journée. La seule gravité ne fait pas cela : c’est une poussée, et cet instant tombe pendant elle.',
+    es: 'La sonda frena de golpe: entre el {from} y el {to}, su energía respecto a {body} cae, mientras que apenas cambia durante el resto del día. La sola gravedad no hace eso: es un encendido, y este instante cae dentro de él.',
+    'pt-BR':
+      'A sonda freia de uma vez: entre {from} e {to}, sua energia em relação a {body} cai, enquanto quase não muda no resto do dia. A gravidade sozinha não faz isso: é uma queima, e este instante cai dentro dela.',
+  },
   steadyBurn: {
     en: 'The spacecraft pushes for days, with an engine that is weak but hardly ever stops: from {from} to {to}, {duration}, its energy relative to {body} falls hour after hour, far faster than during the pauses just before and just after. Gravity alone does not do that: it is a burn, and this instant falls within it.',
     fr: 'La sonde pousse pendant des jours, avec un moteur faible mais qui ne s’arrête presque pas : du {from} au {to}, soit {duration}, son énergie par rapport à {body} baisse heure après heure, bien plus vite que pendant les pauses juste avant et juste après. La seule gravité ne fait pas cela : c’est une poussée, et cet instant tombe pendant elle.',
@@ -446,9 +453,16 @@ function insertionPage(
   const lasted = thrust
     ? Math.round((Date.parse(thrust.to) - Date.parse(thrust.from)) / 60_000)
     : 0;
+  // NEAR à Éros freine en moins d'une minute : « longtemps » serait faux.
+  const burnText =
+    lasted < 60
+      ? TEXT.shortBurn
+      : lasted < 1440
+        ? TEXT.longBurn
+        : TEXT.steadyBurn;
   const noImpulse = thrust
     ? // Au-delà d'une journée, la poussée est lue à l'heure, entre deux pauses (`burnAround` du générateur).
-      fill((lasted < 1440 ? TEXT.longBurn : TEXT.steadyBurn)[locale], {
+      fill(burnText[locale], {
         from: edge(thrust.from),
         to: edge(thrust.to),
         duration:

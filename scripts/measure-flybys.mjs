@@ -850,7 +850,7 @@ async function planAroundManoeuvres(args) {
   try {
     return await planPhase(args);
   } finally {
-    for (const [key, value] of shipped) service.bodies.set(key, value);
+    for (const [key, value] of shipped) enlist(key, value);
   }
 }
 
@@ -928,7 +928,7 @@ async function planPhase({
     if (anchors.length < 3) return null;
     const samplesOut = new Float64Array(anchors.length * 6);
     anchors.forEach((row, i) => samplesOut.set(row.state, i * 6));
-    service.bodies.set(name, {
+    enlist(name, {
       manifest: {
         file: 'simulation',
         target: target.command,
@@ -1092,27 +1092,48 @@ async function planPhase({
    * l'appelant), `null` sinon. Même méthode que la phase, une échelle plus bas : tirage à la
    * minute, manœuvres lues dedans (le contact du prélèvement est une poussée de quelques
    * secondes), puis le pas le plus grossier qui les sépare et tient la borne.
+   *
+   * Un détail que la FIN DU FICHIER coupe est d'abord cherché sur sa grille ordinaire, puis sur
+   * celle qui aboutit à cette fin : sa dernière ancre tombait jusqu'à dix minutes avant, et ces
+   * minutes-là retombaient sur le fichier au pas d'un jour (NEAR posée sur Éros, dont un point
+   * de la surface file à 1,6 m/s : 1,2 km, soit 19 % de sa distance ; 2026-12-24).
    */
   async function planDetail(cluster, served) {
-    const fromIso = minuteIso(cluster.from - DETAIL_MARGIN_DAYS, Math.floor);
+    const wantedJd = cluster.from - DETAIL_MARGIN_DAYS;
+    const free = await planDetailFrom(
+      cluster,
+      served,
+      minuteIso(wantedJd, Math.floor)
+    );
+    if (free || cluster.to + DETAIL_MARGIN_DAYS < fileEndJd) return free;
+    const span = DETAIL_STEPS_MINUTES[0] / 1440;
+    const aligned = fileEndJd - Math.ceil((fileEndJd - wantedJd) / span) * span;
+    return planDetailFrom(cluster, served, minuteIso(aligned, Math.round));
+  }
+
+  async function planDetailFrom(cluster, served, fromIso) {
     // La fin tombe sur la grille du plus grand pas candidat, que tous les autres divisent.
     const span = DETAIL_STEPS_MINUTES[0] / 1440;
     // Et jamais au-delà du fichier de la sonde : rien n'y sert plus de position (Rosetta, dont
     // le fichier s'arrête trois jours après l'impact).
     const startJd = jdOfMinuteIso(fromIso);
     let n = Math.ceil((cluster.to + DETAIL_MARGIN_DAYS - startJd) / span);
-    while (n > 1 && startJd + n * span > fileEndJd) n--;
+    while (n > 1 && startJd + n * span > fileEndJd + 1e-6) n--;
     const toJd = startJd + n * span;
     const toIso = minuteIso(toJd, Math.round);
     const detailName = `${name}-${fromIso.slice(0, 10)}-${fromIso.slice(11, 13)}h${fromIso.slice(14, 16)}`;
     const cached = detailCache.get(detailName + toIso);
     if (cached === null) return null;
-    const dense = await relativeTruth(
-      target,
-      segmentCenter,
-      jdOfMinuteIso(fromIso),
-      jdOfMinuteIso(toIso)
-    );
+    // La vérité se lit en UT et les ancres en TDB : sa dernière minute tombe 64 à 69 s après la
+    // dernière ancre, donc hors du fichier quand le détail finit avec lui.
+    const dense = (
+      await relativeTruth(
+        target,
+        segmentCenter,
+        jdOfMinuteIso(fromIso),
+        jdOfMinuteIso(toIso)
+      )
+    ).filter((row) => jdTdbFromDate(dateOfUtJd(row.jd)) <= fileEndJd);
     const probe = await segmentStates(
       target.command,
       target.expect,
@@ -1153,12 +1174,16 @@ async function planPhase({
       : [];
     for (const detailMinutes of DETAIL_STEPS_MINUTES) {
       const every = detailMinutes / DETAIL_PROBE_MINUTES;
-      const kept = impulsesAlone(fineRows, every, jumps);
+      const alone = impulsesAlone(fineRows, every, jumps);
+      // Une sonde POSÉE suit la rotation du corps, pas une orbite : chaque minute y dépasse le
+      // seuil, et 3 200 « poussées » entreraient au manifeste, que tout le monde télécharge. Le
+      // pas seul doit alors tenir.
+      const kept = alone.length > MAX_DETAIL_IMPULSES ? [] : alone;
       const anchors = decimateAroundImpulses(fineRows, every, kept);
       if (anchors.length < 3) continue;
       const out = new Float64Array(anchors.length * 6);
       anchors.forEach((row, i) => out.set(row.state, i * 6));
-      service.bodies.set(detailName, {
+      enlist(detailName, {
         manifest: {
           file: 'simulation',
           target: target.command,
@@ -1177,7 +1202,7 @@ async function planPhase({
       console.log(
         `    détail ${detailName} au pas de ${detailMinutes} min, ${kept.length} poussée(s) ` +
           `(fond ${(found.backgroundP99Km * 1e6).toFixed(1)} mm au 99e centile) : ` +
-          `pire ${(local.errKm * 1000).toFixed(1)} m (${(local.share * 100).toFixed(2)} %)`
+          `pire ${(local.errKm * 1000).toFixed(1)} m (${(local.share * 100).toFixed(2)} %) le ${dateOfUtJd(local.jd).toISOString().slice(0, 16)}`
       );
       if (local.share <= detailTarget)
         return {
@@ -1193,6 +1218,16 @@ async function planPhase({
     detailCache.set(detailName + toIso, null);
     return null;
   }
+}
+
+/**
+ * Inscrit un segment simulé. Le service indexe ses segments et ne refait son index que quand leur
+ * NOMBRE change : un segment remplacé par un autre (une fenêtre refusée puis recalée) n'était
+ * jamais lu, et la mesure jugeait le fichier au pas d'un jour à sa place (2026-12-24).
+ */
+function enlist(name, body) {
+  service.bodies.set(name, body);
+  service._segmentIndex = null;
 }
 
 /** Les détails qui ne tiennent à aucun pas, pour ne pas les rejouer d'un pas grossier à l'autre. */
@@ -1221,6 +1256,8 @@ const DETAIL_MARGIN_DAYS = 1 / 24;
 const DETAIL_GAP_DAYS = 0.25;
 const DETAIL_MAX_DAYS = 3;
 const MAX_DETAILS = 30;
+/** Au-delà, ce ne sont plus des manœuvres (ExoMars TGO à son arrivée : 141). */
+const MAX_DETAIL_IMPULSES = 200;
 /** Pas de la vérité tirée dans la fenêtre d'un détail, et du tirage où s'y lisent les poussées. */
 const DETAIL_TRUTH_MINUTES = 1;
 const DETAIL_PROBE_MINUTES = 1;
@@ -1528,7 +1565,7 @@ for (const enc of encounters) {
         );
         const sampleCount = states.samples.length / 6;
         if (sampleCount < 3) continue;
-        service.bodies.set(name, {
+        enlist(name, {
           manifest: {
             file: 'simulation',
             target: target.command,

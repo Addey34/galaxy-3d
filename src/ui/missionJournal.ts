@@ -901,12 +901,10 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
         el(
           'p',
           'journal-honest',
-          obs.probe.carrier
-            ? t('journal.probeCarried', {
-                probe,
-                craft: bodyDisplayName(obs.probe.carrier.craft),
-              })
-            : t('journal.probeGalileo', { probe })
+          t('journal.probeCarried', {
+            probe,
+            craft: bodyDisplayName(obs.probe.carrier.craft),
+          })
         )
       );
       if (obs.record.doi)

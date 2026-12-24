@@ -387,11 +387,21 @@ for (const id of order) {
   const investigationList = [];
   for (const lid of [...investigationLids].sort()) {
     const record = byLid.get(lid);
-    if (!record)
-      throw new Error(
-        `${id} cite l'investigation ${lid}, absente de la requête « type eq Mission ». ` +
-          `Soit elle n'est pas une mission, soit la requête a changé de portée.`
+    if (!record) {
+      // Une investigation citée qui n'est pas une mission : son type SE LIT avant qu'on l'écarte. Premier cas,
+      // Galileo et une collection de diapositives de 35 mm (« Individual Investigation », lu le 2026-12-24).
+      const type = one(
+        (await product(lid, 'Investigation'))['pds:Investigation.pds:type']
       );
+      if (type && type !== 'Mission') {
+        console.log(`écartée : ${id} cite ${lid}, publiée comme « ${type} »`);
+        continue;
+      }
+      throw new Error(
+        `${id} cite l'investigation ${lid}, absente de la requête « type eq Mission » alors qu'elle porte ` +
+          `le type « ${String(type)} » : la requête a changé de portée.`
+      );
+    }
     investigationList.push({
       lid: record.lid,
       name: record.name,

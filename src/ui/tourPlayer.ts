@@ -642,6 +642,16 @@ export function setupTourPlayer(
         xrTourBridge.isPresenting()
           ? xrTourBridge.isSettling()
           : camera.isFlying,
+      // Deux images : la première replace les corps, la seconde est sûrement venue après elle. En immersion
+      // la fenêtre n'en dessine aucune, et aucun point de vue n'y est posé : rien à attendre.
+      sceneRedrawn: () =>
+        xrTourBridge.isPresenting()
+          ? Promise.resolve()
+          : new Promise((resolve) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve())
+              )
+            ),
       // Le point de vue `from`/`side` oriente la caméra de bureau : sans objet en stéréo, la tête commande. DIT.
       viewFrom: (body) =>
         xrTourBridge.isPresenting() ? limit('view') : camera.viewFromBody(body),

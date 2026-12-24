@@ -45,6 +45,9 @@ const MISSION_OF: Record<string, string> = {
   voyager1: 'Voyager 1',
   voyager2: 'Voyager 2',
   'new-horizons': 'New Horizons',
+  galileo: 'Galileo',
+  messenger: 'MESSENGER',
+  dawn: 'Dawn',
 };
 
 /** Ce qui est faux dans des relations : produit, preuve, sonde, instrument, mission. */
@@ -114,7 +117,7 @@ describe('relations instrument → observation (données livrées)', () => {
 
   it('aucune texture nommant un instrument de Galaxy ne reste sans relation', () => {
     const named =
-      /Cassini ISS|Voyager 2 Imaging Science|Voyager 2 narrow-angle|OSINAC|OCAMS|Hayabusa2 ONC|LORRI\/MVIC/;
+      /Cassini ISS|Voyager 2 Imaging Science|Voyager 2 narrow-angle|OSINAC|OCAMS|Hayabusa2 ONC|LORRI\/MVIC|Galileo SSI|NEAR MSI/;
     const missing = PRODUCTS.filter(
       (p) =>
         p.type === 'texture' &&
@@ -130,8 +133,7 @@ describe('relations instrument → observation (données livrées)', () => {
       expect(byId.has(id)).toBe(true);
       expect(linked.has(id)).toBe(false);
     }
-    // Aucune sonde Galileo au catalogue, donc aucune relation vers elle ; Juno n'a pas d'observation reliée.
-    expect(CRAFTS.has('galileo')).toBe(false);
+    // Juno n'a pas d'observation reliée.
     expect(INSTRUMENT_OBSERVATIONS.some((l) => l.craft === 'juno')).toBe(false);
   });
 });
@@ -146,19 +148,16 @@ describe('sondes atmosphériques', () => {
     expect(PROBE_OBSERVATIONS.map((p) => p.body)).toEqual(['jupiter', 'titan']);
   });
 
-  it('Huygens est portée par Cassini selon l’archive ; la sonde Galileo n’a pas de porteur', () => {
-    const titan = PROBE_OBSERVATIONS.find((p) => p.body === 'titan')!;
-    expect(
-      archive(titan.carrier!.craft)!.investigations.some(
-        (i) => i.lid === titan.carrier!.investigation
-      )
-    ).toBe(true);
-    // L'archive de Cassini ne liste que l'orbiteur : Huygens n'est pas un de ses hôtes.
-    expect(archive('cassini')!.hosts.map((h) => h.name)).toEqual([
-      'Cassini Orbiter',
-    ]);
-    expect(
-      PROBE_OBSERVATIONS.find((p) => p.body === 'jupiter')!.carrier
-    ).toBeNull();
+  it('Huygens est portée par Cassini et la sonde Galileo par l’orbiteur, selon l’archive', () => {
+    for (const { probe, carrier } of PROBE_OBSERVATIONS) {
+      const { investigations, hosts } = archive(carrier.craft)!;
+      expect(
+        investigations.some((i) => i.lid === carrier.investigation),
+        probe
+      ).toBe(true);
+      // L'archive ne liste que l'orbiteur : la sonde atmosphérique n'est pas un de ses hôtes.
+      expect(hosts, probe).toHaveLength(1);
+      expect(hosts[0]!.name, probe).toMatch(/orbiter/i);
+    }
   });
 });

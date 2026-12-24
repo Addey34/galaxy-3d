@@ -56,6 +56,8 @@ export interface FlybyEvent {
    * aussi que son fichier livré porte (`primary` du manifeste).
    */
   measuredFrom: 'centre' | 'difference' | 'mission';
+  /** La distance que la NASA annonce, quand elle s'écarte de plus de 1 % de la mesure. */
+  published?: { km: number; name: string; url: string; asOf: string };
 }
 
 type FlybyExclusion = 'departure' | 'edge' | 'bound' | 'phase' | 'unresolved';
@@ -96,11 +98,11 @@ const TEXT = {
       '{count} sobrevoos de planetas e corpos menores pelas sondas que a Galaxy acompanha, cada máxima aproximação medida ao segundo com o Horizons da NASA/JPL.',
   },
   indexIntro: {
-    en: 'These flybys are detected on the true trajectory of each spacecraft Galaxy follows: a pass through the sphere of influence of a planet, or the Hill sphere of a small body. An asteroid whose trajectory was established by the mission that visits it also counts when the spacecraft passes closer than {passKm} km. The closest approach of each is then measured at a one-second step, from the centre of the body. {excluded} other encounters have no page: a launch from Earth is not a flyby, an arrival that the published trajectory does not yet reach has no closest approach, and a spacecraft that stays near a body, in orbit or hovering, is not flying by it.',
-    fr: 'Ces survols sont détectés sur la vraie trajectoire de chaque sonde que Galaxy suit : un passage dans la sphère d’influence d’une planète, ou dans la sphère de Hill d’un petit corps. Un astéroïde dont la trajectoire a été établie par la mission qui le visite compte aussi quand la sonde passe à moins de {passKm} km. Le point le plus proche de chacun est ensuite mesuré au pas d’une seconde, depuis le centre du corps. {excluded} autres rencontres n’ont pas de page : un lancement depuis la Terre n’est pas un survol, une arrivée que la trajectoire publiée n’atteint pas encore n’a pas de point le plus proche, et une sonde qui reste près d’un corps, en orbite ou en vol stationnaire, ne le survole pas.',
-    es: 'Estos sobrevuelos se detectan en la trayectoria real de cada sonda que Galaxy sigue: un paso por la esfera de influencia de un planeta, o por la esfera de Hill de un cuerpo menor. Un asteroide cuya trayectoria fue establecida por la misión que lo visita también cuenta cuando la sonda pasa a menos de {passKm} km. La máxima aproximación de cada uno se mide luego con un paso de un segundo, desde el centro del cuerpo. Otros {excluded} encuentros no tienen página: un lanzamiento desde la Tierra no es un sobrevuelo, una llegada que la trayectoria publicada aún no alcanza no tiene máxima aproximación, y una sonda que permanece cerca de un cuerpo, en órbita o suspendida sobre él, no lo sobrevuela.',
+    en: 'These flybys are detected on the true trajectory of each spacecraft Galaxy follows: a pass through the sphere of influence of a planet, or the Hill sphere of a small body. An asteroid or a comet that a mission went to see also counts, even without a published mass, when the spacecraft passes closer than {passKm} km. The closest approach of each is then measured at a one-second step, from the centre of the body. {excluded} other encounters have no page: a launch from Earth is not a flyby, an arrival that the published trajectory does not yet reach has no closest approach, and a spacecraft that stays near a body, in orbit or hovering, is not flying by it.',
+    fr: 'Ces survols sont détectés sur la vraie trajectoire de chaque sonde que Galaxy suit : un passage dans la sphère d’influence d’une planète, ou dans la sphère de Hill d’un petit corps. Un astéroïde ou une comète qu’une mission est allée voir compte aussi, même sans masse publiée, quand la sonde passe à moins de {passKm} km. Le point le plus proche de chacun est ensuite mesuré au pas d’une seconde, depuis le centre du corps. {excluded} autres rencontres n’ont pas de page : un lancement depuis la Terre n’est pas un survol, une arrivée que la trajectoire publiée n’atteint pas encore n’a pas de point le plus proche, et une sonde qui reste près d’un corps, en orbite ou en vol stationnaire, ne le survole pas.',
+    es: 'Estos sobrevuelos se detectan en la trayectoria real de cada sonda que Galaxy sigue: un paso por la esfera de influencia de un planeta, o por la esfera de Hill de un cuerpo menor. Un asteroide o un cometa que una misión fue a ver también cuenta, incluso sin masa publicada, cuando la sonda pasa a menos de {passKm} km. La máxima aproximación de cada uno se mide luego con un paso de un segundo, desde el centro del cuerpo. Otros {excluded} encuentros no tienen página: un lanzamiento desde la Tierra no es un sobrevuelo, una llegada que la trayectoria publicada aún no alcanza no tiene máxima aproximación, y una sonda que permanece cerca de un cuerpo, en órbita o suspendida sobre él, no lo sobrevuela.',
     'pt-BR':
-      'Estes sobrevoos são detectados na trajetória real de cada sonda que a Galaxy acompanha: uma passagem pela esfera de influência de um planeta, ou pela esfera de Hill de um corpo menor. Um asteroide cuja trajetória foi estabelecida pela missão que o visita também conta quando a sonda passa a menos de {passKm} km. A máxima aproximação de cada um é então medida com passo de um segundo, a partir do centro do corpo. Outros {excluded} encontros não têm página: um lançamento a partir da Terra não é um sobrevoo, uma chegada que a trajetória publicada ainda não alcança não tem máxima aproximação, e uma sonda que permanece perto de um corpo, em órbita ou pairando sobre ele, não o sobrevoa.',
+      'Estes sobrevoos são detectados na trajetória real de cada sonda que a Galaxy acompanha: uma passagem pela esfera de influência de um planeta, ou pela esfera de Hill de um corpo menor. Um asteroide ou um cometa que uma missão foi ver também conta, mesmo sem massa publicada, quando a sonda passa a menos de {passKm} km. A máxima aproximação de cada um é então medida com passo de um segundo, a partir do centro do corpo. Outros {excluded} encontros não têm página: um lançamento a partir da Terra não é um sobrevoo, uma chegada que a trajetória publicada ainda não alcança não tem máxima aproximação, e uma sonda que permanece perto de um corpo, em órbita ou pairando sobre ele, não o sobrevoa.',
   },
   tableCaption: {
     en: 'Flybys, by date',
@@ -231,6 +233,13 @@ const TEXT = {
     'pt-BR':
       'A posição deste asteroide é a que a missão estabeleceu e o Horizons fornece. A Galaxy desenha o asteroide nessa mesma órbita.',
   },
+  publishedNote: {
+    en: 'NASA announces {published} km for this flyby. The distance measured here comes from the two trajectories Horizons serves, and for {body} it does not serve the position the mission established during the encounter:',
+    fr: 'La NASA annonce {published} km pour ce survol. La distance mesurée ici vient des deux trajectoires que sert Horizons, et pour {body} il ne sert pas la position que la mission a établie pendant la rencontre :',
+    es: 'La NASA anuncia {published} km para este sobrevuelo. La distancia medida aquí viene de las dos trayectorias que sirve Horizons, y para {body} no sirve la posición que la misión estableció durante el encuentro:',
+    'pt-BR':
+      'A NASA anuncia {published} km para este sobrevoo. A distância medida aqui vem das duas trajetórias que o Horizons fornece, e para {body} ele não fornece a posição que a missão estabeleceu durante o encontro:',
+  },
   sectionSource: {
     en: 'Source',
     fr: 'Source',
@@ -342,6 +351,14 @@ function flybyPage(
     `<dt>${escapeHtml(fill(TEXT.distance[locale], { body }))}</dt><dd>${escapeHtml(distance)} km</dd>` +
     `<dt>${escapeHtml(fill(TEXT.speed[locale], { body }))}</dt><dd>${escapeHtml(kmPerSecond(event.speedKmS, locale))}</dd></dl>` +
     `<p>${escapeHtml(TEXT.centreNote[locale])}</p>` +
+    (event.published
+      ? `<p>${escapeHtml(
+          fill(TEXT.publishedNote[locale], {
+            published: km(event.published.km, locale),
+            body,
+          })
+        )} <a href="${escapeHtml(event.published.url)}" rel="noopener noreferrer">${escapeHtml(event.published.name)}</a></p>`
+      : '') +
     (predicted
       ? `<p><strong>${escapeHtml(fill(TEXT.predictedNote[locale], { date: longDay(event.retrieved, locale) }))}</strong></p>`
       : '');

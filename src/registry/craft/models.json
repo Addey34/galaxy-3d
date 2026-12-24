@@ -548,6 +548,186 @@
           }
         }
       ]
+    },
+    {
+      "id": "galileo",
+      "targets": [
+        "galileo"
+      ],
+      "name": {
+        "en": "Galileo",
+        "fr": "Galileo",
+        "es": "Galileo",
+        "pt-BR": "Galileo"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "height",
+          "valueM": 5.3,
+          "label": {
+            "en": "Height, from the low-gain antenna to the bottom of the probe",
+            "fr": "Hauteur, de l’antenne à faible gain au bas de la sonde atmosphérique",
+            "es": "Altura, de la antena de baja ganancia a la base de la sonda atmosférica",
+            "pt-BR": "Altura, da antena de baixo ganho à base da sonda atmosférica"
+          },
+          "source": {
+            "name": "NASA Science, Galileo (5.3 meters (17 feet))",
+            "url": "https://science.nasa.gov/mission/galileo/",
+            "asOf": "2026-12-24"
+          }
+        },
+        {
+          "id": "highGainAntennaDiameter",
+          "valueM": 4.8,
+          "label": {
+            "en": "High-gain antenna diameter, had it opened fully",
+            "fr": "Diamètre de l’antenne à grand gain, si elle s’était ouverte",
+            "es": "Diámetro de la antena de alta ganancia, si se hubiera abierto",
+            "pt-BR": "Diâmetro da antena de alto ganho, se tivesse aberto"
+          },
+          "source": {
+            "name": "NASA Science, Galileo (4.8-meter-diameter antenna, failed to deploy fully)",
+            "url": "https://science.nasa.gov/mission/galileo/",
+            "asOf": "2026-12-24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "messenger",
+      "targets": [
+        "messenger"
+      ],
+      "name": {
+        "en": "MESSENGER",
+        "fr": "MESSENGER",
+        "es": "MESSENGER",
+        "pt-BR": "MESSENGER"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "solarArraySpan",
+          "valueM": 6,
+          "label": {
+            "en": "Solar array span, tip to tip (about)",
+            "fr": "Envergure des panneaux solaires (environ)",
+            "es": "Envergadura de los paneles solares (aproximada)",
+            "pt-BR": "Envergadura dos painéis solares (aproximada)"
+          },
+          "source": {
+            "name": "NASA NSSDCA, MESSENGER (about 6 meters from tip to tip)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2004-030A",
+            "asOf": "2026-12-24"
+          }
+        },
+        {
+          "id": "sunshadeHeight",
+          "valueM": 2.5,
+          "label": {
+            "en": "Sunshade height (roughly)",
+            "fr": "Hauteur du bouclier thermique (environ)",
+            "es": "Altura del escudo térmico (aproximada)",
+            "pt-BR": "Altura do escudo térmico (aproximada)"
+          },
+          "source": {
+            "name": "NASA NSSDCA, MESSENGER (thermal shade roughly 2.5 meters tall)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2004-030A",
+            "asOf": "2026-12-24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "near-shoemaker",
+      "targets": [
+        "near-shoemaker"
+      ],
+      "name": {
+        "en": "NEAR Shoemaker",
+        "fr": "NEAR Shoemaker",
+        "es": "NEAR Shoemaker",
+        "pt-BR": "NEAR Shoemaker"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "highGainAntennaDiameter",
+          "valueM": 1.5,
+          "label": {
+            "en": "High-gain antenna diameter",
+            "fr": "Diamètre de l’antenne à grand gain",
+            "es": "Diámetro de la antena de alta ganancia",
+            "pt-BR": "Diâmetro da antena de alto ganho"
+          },
+          "source": {
+            "name": "NASA NSSDCA, NEAR Shoemaker (fixed 1.5 m X-band high-gain radio antenna)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A",
+            "asOf": "2026-12-24"
+          }
+        },
+        {
+          "id": "bodySide",
+          "valueM": 1.7,
+          "label": {
+            "en": "Side of the octagonal body (about)",
+            "fr": "Côté du corps octogonal (environ)",
+            "es": "Lado del cuerpo octogonal (aproximado)",
+            "pt-BR": "Lado do corpo octogonal (aproximado)"
+          },
+          "source": {
+            "name": "NASA NSSDCA, NEAR Shoemaker (octagonal prism, approximately 1.7 m on a side)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A",
+            "asOf": "2026-12-24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stardust",
+      "targets": [
+        "stardust"
+      ],
+      "name": {
+        "en": "Stardust",
+        "fr": "Stardust",
+        "es": "Stardust",
+        "pt-BR": "Stardust"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "solarArraySpan",
+          "valueM": 4.8,
+          "label": {
+            "en": "Solar array length, tip to tip",
+            "fr": "Longueur des panneaux solaires",
+            "es": "Longitud de los paneles solares",
+            "pt-BR": "Comprimento dos painéis solares"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Stardust (4.8 m tip-to-tip)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-003A",
+            "asOf": "2026-12-24"
+          }
+        },
+        {
+          "id": "capsuleDiameter",
+          "valueM": 0.8,
+          "label": {
+            "en": "Return capsule diameter",
+            "fr": "Diamètre de la capsule de retour",
+            "es": "Diámetro de la cápsula de retorno",
+            "pt-BR": "Diâmetro da cápsula de retorno"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Stardust (cone-shaped 0.8 m diameter capsule)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-003A",
+            "asOf": "2026-12-24"
+          }
+        }
+      ]
     }
   ]
 }

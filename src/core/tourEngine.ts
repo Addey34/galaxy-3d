@@ -100,6 +100,12 @@ export interface TourRuntimeHost {
   flyTo(body: string): void;
   isFlying(): boolean;
   /**
+   * Résout quand la scène a été redessinée : les corps et les ancres des sondes sont alors à la date
+   * courante. Avec « mouvement réduit » le vol est instantané, et une vue prise aussitôt après un saut de
+   * date regardait la sonde à son ANCIENNE place (Mathilde vue depuis le Soleil, mesuré le 2026-12-24).
+   */
+  sceneRedrawn(): Promise<void>;
+  /**
    * Replace la caméra, sans l'animer, du côté de `body` en gardant la cible. Appelé seulement
    * APRÈS le vol : plus tôt, l'arrivée du vol écraserait la pose.
    */
@@ -376,6 +382,10 @@ export async function runTour(
         host.flyTo(step.body);
         await waitUntil(() => !host.isFlying(), signal);
         if (signal.cancelled) break;
+        if (step.from !== undefined || step.side !== undefined) {
+          await untilSettledOrCancelled(host.sceneRedrawn(), signal, undefined);
+          if (signal.cancelled) break;
+        }
         if (step.from !== undefined) host.viewFrom(step.from);
         else if (step.side !== undefined) host.viewBeside(step.side);
         if (step.distanceRadii !== undefined)

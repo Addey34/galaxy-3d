@@ -71,6 +71,18 @@
     "exomars-tgo": {
       "instrumentHosts": ["urn:esa:psa:context:instrument_host:spacecraft.tgo"]
     },
+    "galileo": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.go"]
+    },
+    "near-shoemaker": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.near"]
+    },
+    "stardust": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.sdu"]
+    },
+    "messenger": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.mess"]
+    },
     "dawn": {
       "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.dawn"]
     },

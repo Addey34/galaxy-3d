@@ -35,6 +35,8 @@ const CASSINI_ISS = ['issna.co', 'isswa.co'];
 const VOYAGER1_ISS = ['vg1.issn', 'vg1.issw'];
 const VOYAGER2_ISS = ['vg2.issn', 'vg2.issw'];
 const NH_CAMERAS = ['nh.lorri', 'nh.mvic'];
+const GALILEO_SSI = ['go.ssi'];
+const MESSENGER_MDIS = ['mdis-nac.mess', 'mdis-wac.mess'];
 
 export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
   // Mosaïques et reliefs : la fiche porte `mission` et `instrument`.
@@ -140,6 +142,50 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
     NH_CAMERAS,
     '(LORRI) and Multispectral Visible Imaging Camera (MVIC)'
   ),
+  link(
+    'callisto-voyager-galileossi-global-1km',
+    'galileo',
+    GALILEO_SSI,
+    'Solid State Imaging (Galileo)'
+  ),
+  link(
+    'europa-voyager-galileossi-global-500m',
+    'galileo',
+    GALILEO_SSI,
+    'Solid State Imaging (Galileo)'
+  ),
+  link(
+    'ganymede-voyager-galileossi-global-1km',
+    'galileo',
+    GALILEO_SSI,
+    'Solid State Imaging (Galileo)'
+  ),
+  link(
+    'mercury-messenger-mdis-bdr-global-166m',
+    'messenger',
+    MESSENGER_MDIS,
+    'Mercury Dual Imaging System'
+  ),
+  link(
+    'mercury-messenger-usgs-dem',
+    'messenger',
+    MESSENGER_MDIS,
+    'Mercury Dual Imaging System'
+  ),
+  link(
+    'ceres-dawn-fc-lamo-clear-global-234ppd',
+    'dawn',
+    ['dawn.fc2'],
+    'Framing Camera 2'
+  ),
+  link('ceres-dawn-hamo-dtm', 'dawn', ['dawn.fc2'], 'Framing Camera 2'),
+  // La fiche de Vesta dit « Framing Camera (FC) » sans numéro : les deux exemplaires de l'archive.
+  link(
+    'vesta-dawn-fc-hamo-global-74ppd',
+    'dawn',
+    ['dawn.fc1', 'dawn.fc2'],
+    'Framing Camera (FC)'
+  ),
   // Textures de base : la preuve est dans le nom du fournisseur ou la résolution de la source.
   link(
     'ariel-surface',
@@ -166,23 +212,35 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
   link('churyumov-gerasimenko-surface', 'rosetta', ['ro.osinac'], 'OSINAC'),
   link('bennu-surface', 'osiris-rex', ['ocams.orex'], 'OCAMS'),
   link('ryugu-surface', 'hayabusa2', ['hyb2.onc'], 'Hayabusa2 ONC'),
+  link('eros-surface', 'near-shoemaker', ['msi.near'], 'NEAR MSI'),
+  link('gaspra-surface', 'galileo', GALILEO_SSI, 'Galileo SSI'),
+  link('ida-surface', 'galileo', GALILEO_SSI, 'Galileo SSI'),
+  link('io-surface', 'galileo', GALILEO_SSI, 'Galileo SSI'),
+  link('callisto-surface', 'galileo', GALILEO_SSI, 'Galileo SSI'),
 ];
 
 /**
  * LES SONDES ATMOSPHÉRIQUES, qui ne sont PAS des engins de Galaxy : ni l'orbiteur Cassini ni l'orbiteur Galileo.
  * `id` désigne le profil livré (`public/assets/atmosphere-profiles/{corps}.json`), dont le champ `instrument` et
  * les instants des segments donnent l'instrument et les dates. `carrier` : la sonde de Galaxy qui a TRANSPORTÉ
- * la sonde atmosphérique, avec l'investigation de son archive qui le dit ; la sonde Galileo n'a pas de porteur
- * dans le catalogue (l'orbiteur Galileo n'y est pas).
+ * la sonde atmosphérique, avec l'investigation de son archive qui le dit (l'orbiteur Galileo depuis le
+ * 2026-12-24).
  */
 export interface ProbeObservationLink {
   readonly body: string;
   readonly probe: 'galileo-probe' | 'huygens';
-  readonly carrier: { craft: string; investigation: string } | null;
+  readonly carrier: { craft: string; investigation: string };
 }
 
 export const PROBE_OBSERVATIONS: readonly ProbeObservationLink[] = [
-  { body: 'jupiter', probe: 'galileo-probe', carrier: null },
+  {
+    body: 'jupiter',
+    probe: 'galileo-probe',
+    carrier: {
+      craft: 'galileo',
+      investigation: 'urn:nasa:pds:context:investigation:mission.galileo',
+    },
+  },
   {
     body: 'titan',
     probe: 'huygens',

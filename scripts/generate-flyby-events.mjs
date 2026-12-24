@@ -23,6 +23,11 @@
  * fichiers livrés, puis mesuré contre la trajectoire de l'astéroïde que la MISSION a établie. Une orbite
  * calculée depuis la Terre ne redonne pas toujours la distance publiée, d'où cette liste fermée.
  *
+ * LES CORPS VISITÉS SANS MASSE NI SOLUTION DE MISSION (`visitedBodies`, 2026-12-24 : Galileo à Gaspra,
+ * Stardust à Annefrank, Wild 2 et Tempel 1). Même recherche, mesurée par différence avec l'orbite que
+ * porte le fichier livré, `primary` comprise. La distance que la NASA publie est le témoin : au-delà de
+ * `WITNESS_SHARE` la mesure s'arrête, au-delà de `SHOWN_SHARE` l'écart part au relevé et sur la page.
+ *
  * CE QUI N'EST PAS UN SURVOL, DÉRIVÉ ET NON LISTÉ :
  *   - `departure` : le plan trouve le plus proche au PREMIER instant de la rencontre, c'est-à-dire
  *     que la rencontre commence avec la trajectoire elle-même. C'est le départ de la Terre, et
@@ -78,7 +83,7 @@ const phasesOf = (probe) =>
   JSON.parse(
     readFileSync(join(ROOT, `src/registry/spacecraft/${probe}.json`), 'utf8')
   ).satelliteOf ?? [];
-const { targets, centers, missionSolutions } = JSON.parse(
+const { targets, centers, missionSolutions, visitedBodies } = JSON.parse(
   readFileSync(join(ROOT, 'scripts/validation-targets.json'), 'utf8')
 );
 
@@ -112,8 +117,22 @@ const { relative: relativeOf } = horizonsRelative({
   targets,
   centers,
 });
+const { relative: relativeToMission } = horizonsRelative({
+  cacheDir: CACHE_DIR,
+  offline: OFFLINE,
+  targets,
+  centers: missionSolutions,
+});
+/** Une cible que la mission a localisée elle-même se mesure contre CETTE position, plan ou pas. */
+const byMission = (id) => id in missionSolutions;
 const relative = (enc, fromMs, toMs, step) =>
-  relativeOf(enc.probe, enc.planet, fromMs, toMs, step);
+  (byMission(enc.planet) ? relativeToMission : relativeOf)(
+    enc.probe,
+    enc.planet,
+    fromMs,
+    toMs,
+    step
+  );
 
 const nearest = (rows) =>
   rows.reduce((best, r, k) => (norm(r.p) < norm(rows[best].p) ? k : best), 0);
@@ -195,12 +214,12 @@ for (const enc of plan.encounters) {
     closestKm: Math.round(r),
     speedKmS: Math.round(speed * 100) / 100,
     solution: fine.solution ?? null,
-    measuredFrom: fine.measuredFrom,
+    measuredFrom: byMission(enc.planet) ? 'mission' : fine.measuredFrom,
     retrieved: [coarse.retrieved, fine.retrieved].sort().at(-1),
   });
 }
 
-// ─────────────────────────── les cibles astéroïdes d'une mission ───────────────────────────
+// ─────────────────────────── les cibles d'une mission, sans masse publiée ───────────────────────────
 
 const MISSION_PASS_KM = 20_000;
 const KM_PER_AU = 149_597_870.7;
@@ -212,12 +231,39 @@ const { bodies: files } = JSON.parse(
 const missionBodies = Object.keys(missionSolutions).filter(
   (id) => !id.startsWith('$')
 );
-const { relative: relativeToMission } = horizonsRelative({
+/**
+ * L'orbite que le fichier livré d'un corps visité porte à cette date (Wild 2 : celle de 2004) ; elle
+ * doit être la même des deux côtés, sans quoi la page et la scène donneraient deux distances.
+ */
+const { relative: relativeToDrawn } = horizonsRelative({
   cacheDir: CACHE_DIR,
   offline: OFFLINE,
-  targets,
-  centers: missionSolutions,
+  targets: {
+    ...targets,
+    ...Object.fromEntries(
+      visitedBodies.bodies.flatMap((id) =>
+        files[id].primary
+          ? [[id, { ...targets[id], command: files[id].primary.target }]]
+          : []
+      )
+    ),
+  },
+  centers: {},
 });
+const inPrimary = (id, ms) => {
+  const { fromJdTdb, toJdTdb } = files[id].primary ?? {};
+  const jd = ms / DAY_MS + 2440587.5;
+  return !files[id].primary || (fromJdTdb < jd && jd < toJdTdb);
+};
+/** Un passage que le plan des rencontres porte déjà (Mathilde), ou une phase en orbite (Éros). */
+const alreadyKnown = (probe, body, ms) =>
+  plan.encounters.some(
+    (enc) =>
+      enc.probe === probe &&
+      enc.planet === body &&
+      Date.parse(enc.from) - DAY_MS <= ms &&
+      ms <= Date.parse(enc.to) + DAY_MS
+  );
 
 /** Les passages d'une sonde à moins de `MISSION_PASS_KM` d'un corps, sur les fichiers livrés, jour par jour. */
 function passesOf(probe, body) {
@@ -237,7 +283,12 @@ function passesOf(probe, body) {
         1,
         Math.max(0, -previous.dot(step) / (step.lengthSq() || 1))
       );
-      if (previous.clone().addScaledVector(step, u).length() < MISSION_PASS_KM)
+      // Un vrai minimum, à l'intérieur du jour : NEAR en approche d'Éros est chaque jour plus près.
+      if (
+        u > 0 &&
+        u < 1 &&
+        previous.clone().addScaledVector(step, u).length() < MISSION_PASS_KM
+      )
         found.push(Math.round((ms - DAY_MS + u * DAY_MS) / 60_000) * 60_000);
     }
     previous = rel;
@@ -248,9 +299,13 @@ function passesOf(probe, body) {
 for (const probe of Object.keys(targets).filter((id) =>
   /^-\d+$/.test(targets[id].command)
 ))
-  for (const body of missionBodies)
+  for (const body of [...missionBodies, ...visitedBodies.bodies])
     for (const near of passesOf(probe, body)) {
-      const coarse = await relativeToMission(
+      if (alreadyKnown(probe, body, near)) continue;
+      const measured = byMission(body) ? relativeToMission : relativeToDrawn;
+      if (!byMission(body) && !inPrimary(body, near))
+        throw new Error(`${probe} / ${body} : passage hors de l'orbite servie`);
+      const coarse = await measured(
         probe,
         body,
         near - COARSE_HALF_MINUTES * 60_000,
@@ -258,7 +313,7 @@ for (const probe of Object.keys(targets).filter((id) =>
         '1m'
       );
       const at = coarse.rows[nearest(coarse.rows)].at;
-      const fine = await relativeToMission(
+      const fine = await measured(
         probe,
         body,
         at - FINE_HALF_SECONDS * 1000,
@@ -278,16 +333,34 @@ for (const probe of Object.keys(targets).filter((id) =>
         closestKm: Math.round(norm(best.p)),
         speedKmS: Math.round(norm(best.v) * 100) / 100,
         solution: fine.solution ?? null,
-        measuredFrom: 'mission',
+        measuredFrom: byMission(body) ? 'mission' : fine.measuredFrom,
         retrieved: [coarse.retrieved, fine.retrieved].sort().at(-1),
       });
     }
+
+// ─────────────────────────── la distance que la mission a publiée ───────────────────────────
+
+const WITNESS_SHARE = 0.2;
+const SHOWN_SHARE = 0.01;
+for (const { probe, body, km, ...source } of visitedBodies.published) {
+  const measured = events.filter((e) => e.probe === probe && e.body === body);
+  if (measured.length !== 1)
+    throw new Error(`${probe} / ${body} : ${measured.length} survols mesurés`);
+  const [event] = measured;
+  const share = Math.abs(event.closestKm - km) / km;
+  console.log(
+    `${probe} / ${body} : ${event.closestKm} km mesurés, ${km} km publiés (${(share * 100).toFixed(1)} %)`
+  );
+  if (share > WITNESS_SHARE)
+    throw new Error(`${probe} / ${body} : trop loin de la distance publiée`);
+  if (share > SHOWN_SHARE) event.published = { km, ...source };
+}
 
 events.sort((a, b) => a.closestAt.localeCompare(b.closestAt));
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée). `measuredFrom: mission` : cible astéroïde d’une mission, passage à moins de `missionPassKm`, mesuré contre la trajectoire de l’astéroïde établie par la mission.',
+      'Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée). `measuredFrom: mission` : cible astéroïde d’une mission, passage à moins de `missionPassKm`, mesuré contre la trajectoire de l’astéroïde établie par la mission. `published` : la distance que la NASA annonce, portée quand elle s’écarte de plus de 1 % de la mesure.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT',
     missionPassKm: MISSION_PASS_KM,

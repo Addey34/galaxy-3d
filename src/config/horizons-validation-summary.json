@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T05:03:02.071Z",
+ "generatedAt": "2026-12-24T16:14:03.419Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -13505,15 +13505,15 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 3.731,
-    "median": 1.369,
-    "p95": 21.87,
-    "max": 24.23
+    "mean": 3.72,
+    "median": 1.297,
+    "p95": 21.88,
+    "max": 24.24
    },
    "radii": {
-    "mean": 0.4431,
-    "median": 0.1626,
-    "p95": 2.597,
+    "mean": 0.4418,
+    "median": 0.154,
+    "p95": 2.598,
     "max": 2.878
    }
   },
@@ -13615,13 +13615,13 @@
     "binaire": 48
    },
    "km": {
-    "mean": 3.711,
+    "mean": 3.716,
     "median": 1.336,
     "p95": 18.07,
     "max": 30.75
    },
    "radii": {
-    "mean": 0.4408,
+    "mean": 0.4413,
     "median": 0.1587,
     "p95": 2.146,
     "max": 3.652
@@ -14327,16 +14327,16 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 3.237,
+    "mean": 3.235,
     "median": 0.9172,
-    "p95": 11.68,
-    "max": 23.45
+    "p95": 11.71,
+    "max": 23.46
    },
    "radii": {
-    "mean": 0.1226,
+    "mean": 0.1225,
     "median": 0.03474,
-    "p95": 0.4425,
-    "max": 0.8881
+    "p95": 0.4435,
+    "max": 0.8884
    }
   },
   {
@@ -14437,16 +14437,16 @@
     "binaire": 48
    },
    "km": {
-    "mean": 2.956,
-    "median": 1.042,
-    "p95": 12.97,
+    "mean": 2.945,
+    "median": 1.127,
+    "p95": 12.98,
     "max": 17.44
    },
    "radii": {
-    "mean": 0.112,
-    "median": 0.03948,
-    "p95": 0.4914,
-    "max": 0.6604
+    "mean": 0.1116,
+    "median": 0.04269,
+    "p95": 0.4917,
+    "max": 0.6607
    }
   },
   {
@@ -16930,16 +16930,16 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 14.25,
-    "median": 1.225,
-    "p95": 81.04,
-    "max": 97.02
+    "mean": 0.7287,
+    "median": 0.159,
+    "p95": 3.704,
+    "max": 4.038
    },
    "radii": {
-    "mean": 7.126,
-    "median": 0.6123,
-    "p95": 40.52,
-    "max": 48.51
+    "mean": 0.3643,
+    "median": 0.07948,
+    "p95": 1.852,
+    "max": 2.019
    }
   },
   {
@@ -16984,16 +16984,16 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 1057000000,
-    "median": 183200000,
-    "p95": 3686000000,
-    "max": 4031000000
+    "mean": 1101000000,
+    "median": 183800000,
+    "p95": 3798000000,
+    "max": 4041000000
    },
    "radii": {
-    "mean": 528500000,
-    "median": 91610000,
-    "p95": 1843000000,
-    "max": 2015000000
+    "mean": 550700000,
+    "median": 91890000,
+    "p95": 1899000000,
+    "max": 2021000000
    }
   },
   {
@@ -17011,16 +17011,16 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 1613000000,
-    "median": 962300000,
+    "mean": 1633000000,
+    "median": 1105000000,
     "p95": 3853000000,
-    "max": 4972000000
+    "max": 4974000000
    },
    "radii": {
-    "mean": 806600000,
-    "median": 481100000,
+    "mean": 816700000,
+    "median": 552300000,
     "p95": 1926000000,
-    "max": 2486000000
+    "max": 2487000000
    }
   },
   {
@@ -17040,16 +17040,16 @@
     "binaire": 48
    },
    "km": {
-    "mean": 41.91,
-    "median": 1.152,
-    "p95": 217.5,
-    "max": 400.4
+    "mean": 0.5587,
+    "median": 0.06636,
+    "p95": 3.704,
+    "max": 4.895
    },
    "radii": {
-    "mean": 20.95,
-    "median": 0.5761,
-    "p95": 108.8,
-    "max": 200.2
+    "mean": 0.2793,
+    "median": 0.03318,
+    "p95": 1.852,
+    "max": 2.447
    }
   },
   {
@@ -18125,6 +18125,94 @@
     "median": 0.01968,
     "p95": 16.93,
     "max": 24.3
+   },
+   "radii": null
+  },
+  {
+   "body": "galileo",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1989-10-20",
+   "windowTo": "2003-09-20",
+   "windowClipped": false,
+   "target": "-77",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 92.75,
+    "median": 51.49,
+    "p95": 256,
+    "max": 284.3
+   },
+   "radii": null
+  },
+  {
+   "body": "messenger",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2004-08-04",
+   "windowTo": "2015-04-29",
+   "windowClipped": false,
+   "target": "-236",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.449,
+    "median": 0.6679,
+    "p95": 12.5,
+    "max": 22.75
+   },
+   "radii": null
+  },
+  {
+   "body": "near-shoemaker",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1996-02-21",
+   "windowTo": "2001-02-14",
+   "windowClipped": false,
+   "target": "-93",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.06983,
+    "median": 0.003376,
+    "p95": 0.5608,
+    "max": 0.8069
+   },
+   "radii": null
+  },
+  {
+   "body": "stardust",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1999-02-09",
+   "windowTo": "2011-03-11",
+   "windowClipped": false,
+   "target": "-29",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.052,
+    "median": 0.004846,
+    "p95": 0.08247,
+    "max": 189.2
    },
    "radii": null
   },

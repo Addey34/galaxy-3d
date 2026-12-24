@@ -1818,6 +1818,7 @@ export const cardEn = {
   'journal.title.contact.entry': '{craft}: 1-bar level ({body})',
   'journal.title.contact.touch': '{craft}: brief touch ({body})',
   'journal.title.contact.impact': '{craft}: impact ({body})',
+  'journal.title.contact.ground': '{craft}: falls to the ground ({body})',
   'journal.title.perihelion': '{craft}: closest to the Sun',
   'journal.title.perijove': '{craft}: perijove PJ{pj}',
   'journal.title.probe': '{probe}: atmosphere ({body})',
@@ -1866,8 +1867,6 @@ export const cardEn = {
     'This instant is outside the trajectory Galaxy has: the scene cannot show it.',
   'journal.probeCarried':
     '{probe} was carried by {craft} and measured with its own instrument. These values are not from the orbiter’s instruments.',
-  'journal.probeGalileo':
-    '{probe} measured on its own while falling into the atmosphere. Galaxy shows no Galileo orbiter, and these values are not an orbiter’s.',
   'journal.doi': 'Data: doi:{doi}',
   'journal.archiveUnavailable':
     'The archive record of this craft is not available here.',

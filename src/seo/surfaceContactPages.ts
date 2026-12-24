@@ -2,14 +2,17 @@
  * PAGES DES CONTACTS (lot 49, pas 3, 2026-10-15) : l'index `/contacts/` et une page par contact
  * d'une sonde avec un corps, dans les quatre langues.
  *
- * `pnpm contacts:generate` lit, sur la trajectoire que sert Horizons, trois formes de contact
+ * `pnpm contacts:generate` lit, sur la trajectoire que sert Horizons, cinq formes de contact
  * (`src/seo/surfaceContacts.json`) :
  *   - `rest` : la distance au centre d'un petit corps cesse de varier jusqu'à la fin de la
  *     trajectoire (Rosetta sur 67P) ;
  *   - `touch` : elle cesse de varier quelques secondes, puis la sonde repart (OSIRIS-REx sur
  *     Bennu) ;
  *   - `entry` : la sonde passe sous le niveau de 1 bar d'une planète géante, qui n'a pas de
- *     surface solide (Cassini dans Saturne).
+ *     surface solide (Cassini dans Saturne) ;
+ *   - `impact` : elle s'arrête sur le corps en moins d'une seconde (DART sur Dimorphos) ;
+ *   - `ground` : elle passe à pleine vitesse sous le sol d'une planète rocheuse (MESSENGER sur
+ *     Mercure), sur une trajectoire livrée AVANT l'événement : la page donne aussi l'impact publié.
  *
  * CE QUE LA PAGE AFFIRME : l'instant, la distance au centre, et le témoin qui dit que la mesure
  * décrit bien un contact (au repos, une vitesse qu'explique la rotation du corps ; au niveau de
@@ -70,8 +73,11 @@ interface EntryContact extends ContactBase {
   latitudeDeg: number;
   /** Vitesse relative à la planète en rotation au passage, km/s. */
   relativeSpeedKmS: number;
-  /** La plus grande vitesse relative atteinte avant le passage, et où. */
-  peak: { at: string; relativeSpeedKmS: number; altitudeKm: number };
+  /**
+   * La plus grande vitesse relative atteinte avant le passage, et où ; `null` quand la trajectoire
+   * servie accélère jusqu'au bout, c'est-à-dire qu'elle ignore l'atmosphère (Galileo).
+   */
+  peak: { at: string; relativeSpeedKmS: number; altitudeKm: number } | null;
 }
 
 /** L'arrêt sur le corps en moins d'une seconde, depuis plusieurs km/s (DART sur Dimorphos). */
@@ -81,7 +87,28 @@ interface ImpactContact extends ContactBase {
   speedKmS: number;
 }
 
-export type SurfaceContact = RestContact | EntryContact | ImpactContact;
+/** Le passage sous le sol d'une planète rocheuse, sur une fin de trajectoire prédite. */
+interface GroundContact extends ContactBase {
+  kind: 'ground';
+  /** Latitude planétocentrique au pôle de l'UAI, degrés. */
+  latitudeDeg: number;
+  /** Vitesse relative à la planète en rotation, km/s. */
+  speedKmS: number;
+  /** Jour où la trajectoire servie a été livrée, lu dans l'en-tête d'Horizons. */
+  predictedOn: string;
+  /** L'impact que la mission a établi après coup. */
+  published: {
+    at: string;
+    latitudeDeg: number;
+    longitudeDeg: number;
+    name: string;
+    url: string;
+    asOf: string;
+  };
+}
+
+export type SurfaceContact =
+  RestContact | EntryContact | ImpactContact | GroundContact;
 
 type SurfaceContactExclusion = 'unresolved';
 
@@ -106,18 +133,18 @@ const TEXT = {
     'pt-BR': 'Os contatos das sondas com um corpo',
   },
   indexDescription: {
-    en: '{count} contacts of a spacecraft with a comet, an asteroid, its moon or a giant planet, each measured to the second on its NASA/JPL Horizons trajectory.',
-    fr: '{count} contacts d’une sonde avec une comète, un astéroïde, sa lune ou une planète géante, chacun mesuré à la seconde sur sa trajectoire Horizons de la NASA/JPL.',
-    es: '{count} contactos de una sonda con un cometa, un asteroide, su luna o un planeta gigante, cada uno medido al segundo sobre su trayectoria Horizons de la NASA/JPL.',
+    en: '{count} contacts of a spacecraft with a planet, a comet, an asteroid or its moon, each measured to the second on its NASA/JPL Horizons trajectory.',
+    fr: '{count} contacts d’une sonde avec une planète, une comète, un astéroïde ou sa lune, chacun mesuré à la seconde sur sa trajectoire Horizons de la NASA/JPL.',
+    es: '{count} contactos de una sonda con un planeta, un cometa, un asteroide o su luna, cada uno medido al segundo sobre su trayectoria Horizons de la NASA/JPL.',
     'pt-BR':
-      '{count} contatos de uma sonda com um cometa, um asteroide, sua lua ou um planeta gigante, cada um medido ao segundo sobre sua trajetória Horizons da NASA/JPL.',
+      '{count} contatos de uma sonda com um planeta, um cometa, um asteroide ou sua lua, cada um medido ao segundo sobre sua trajetória Horizons da NASA/JPL.',
   },
   indexIntro: {
-    en: 'A trajectory meets a body in four ways: it comes to rest on a small body and stays there until it ends; it rests on it for a few seconds, then leaves; it strikes it at several kilometres per second; or it passes below the 1-bar level of a giant planet, which has no solid surface. Each instant is read to the second on the true trajectory of the spacecraft Galaxy follows.',
-    fr: 'Une trajectoire rencontre un corps de quatre façons : elle s’immobilise sur un petit corps et y reste jusqu’à sa fin ; elle s’y immobilise quelques secondes, puis repart ; elle le percute à plusieurs kilomètres par seconde ; ou elle passe sous le niveau de 1 bar d’une planète géante, qui n’a pas de surface solide. Chaque instant est lu à la seconde sur la vraie trajectoire des sondes que Galaxy suit.',
-    es: 'Una trayectoria encuentra un cuerpo de cuatro maneras: queda inmóvil sobre un cuerpo menor y permanece allí hasta su final; queda inmóvil unos segundos y luego se aleja; choca contra él a varios kilómetros por segundo; o pasa por debajo del nivel de 1 bar de un planeta gigante, que no tiene superficie sólida. Cada instante se lee al segundo sobre la trayectoria real de las sondas que Galaxy sigue.',
+    en: 'A trajectory meets a body in five ways: it comes to rest on a small body and stays there until it ends; it rests on it for a few seconds, then leaves; it strikes it at several kilometres per second; it falls onto a rocky planet at full speed; or it passes below the 1-bar level of a giant planet, which has no solid surface. Each instant is read to the second on the true trajectory of the spacecraft Galaxy follows.',
+    fr: 'Une trajectoire rencontre un corps de cinq façons : elle s’immobilise sur un petit corps et y reste jusqu’à sa fin ; elle s’y immobilise quelques secondes, puis repart ; elle le percute à plusieurs kilomètres par seconde ; elle tombe à pleine vitesse sur une planète rocheuse ; ou elle passe sous le niveau de 1 bar d’une planète géante, qui n’a pas de surface solide. Chaque instant est lu à la seconde sur la vraie trajectoire des sondes que Galaxy suit.',
+    es: 'Una trayectoria encuentra un cuerpo de cinco maneras: queda inmóvil sobre un cuerpo menor y permanece allí hasta su final; queda inmóvil unos segundos y luego se aleja; choca contra él a varios kilómetros por segundo; cae a toda velocidad sobre un planeta rocoso; o pasa por debajo del nivel de 1 bar de un planeta gigante, que no tiene superficie sólida. Cada instante se lee al segundo sobre la trayectoria real de las sondas que Galaxy sigue.',
     'pt-BR':
-      'Uma trajetória encontra um corpo de quatro maneiras: fica imóvel sobre um corpo menor e permanece ali até o seu fim; fica imóvel alguns segundos e depois se afasta; colide com ele a vários quilômetros por segundo; ou passa abaixo do nível de 1 bar de um planeta gigante, que não tem superfície sólida. Cada instante é lido ao segundo sobre a trajetória real das sondas que a Galaxy acompanha.',
+      'Uma trajetória encontra um corpo de cinco maneiras: fica imóvel sobre um corpo menor e permanece ali até o seu fim; fica imóvel alguns segundos e depois se afasta; colide com ele a vários quilômetros por segundo; cai em alta velocidade sobre um planeta rochoso; ou passa abaixo do nível de 1 bar de um planeta gigante, que não tem superfície sólida. Cada instante é lido ao segundo sobre a trajetória real das sondas que a Galaxy acompanha.',
   },
   excludedLead: {
     en: 'These stays have no page:',
@@ -165,6 +192,53 @@ const TEXT = {
     fr: 'impact à {speed}',
     es: 'impacto a {speed}',
     'pt-BR': 'impacto a {speed}',
+  },
+  kindGround: {
+    en: 'falls to the ground at {speed}',
+    fr: 'tombe au sol à {speed}',
+    es: 'cae al suelo a {speed}',
+    'pt-BR': 'cai no solo a {speed}',
+  },
+  titleGround: {
+    en: '{probe} falls onto {body}, {date}',
+    fr: '{probe} tombe sur {body}, {date}',
+    es: '{probe} cae sobre {body}, {date}',
+    'pt-BR': '{probe} cai sobre {body}, {date}',
+  },
+  descriptionGround: {
+    en: 'On {date}, the trajectory of {probe} reaches the ground of {body} at {speed}: instant measured to the second on NASA/JPL Horizons, next to the impact NASA published.',
+    fr: 'Le {date}, la trajectoire de {probe} atteint le sol de {body} à {speed} : instant mesuré à la seconde sur Horizons de la NASA/JPL, en regard de l’impact publié par la NASA.',
+    es: 'El {date}, la trayectoria de {probe} alcanza el suelo de {body} a {speed}: instante medido al segundo sobre Horizons de la NASA/JPL, junto al impacto que publicó la NASA.',
+    'pt-BR':
+      'Em {date}, a trajetória de {probe} atinge o solo de {body} a {speed}: instante medido ao segundo sobre o Horizons da NASA/JPL, ao lado do impacto publicado pela NASA.',
+  },
+  meaningGround: {
+    en: 'This is the second at which the trajectory of {probe} passes below the reference surface of {body}, the ellipsoid of the radii the International Astronomical Union publishes. The relief is not counted: a mountain is met earlier, a plain later.',
+    fr: 'C’est la seconde où la trajectoire de {probe} passe sous la surface de référence de {body}, l’ellipsoïde des rayons que publie l’Union astronomique internationale. Le relief n’est pas compté : une montagne se rencontre plus tôt, une plaine plus tard.',
+    es: 'Es el segundo en que la trayectoria de {probe} pasa por debajo de la superficie de referencia de {body}, el elipsoide de los radios que publica la Unión Astronómica Internacional. El relieve no se cuenta: una montaña se encuentra antes, una llanura después.',
+    'pt-BR':
+      'É o segundo em que a trajetória de {probe} passa abaixo da superfície de referência de {body}, o elipsoide dos raios que a União Astronômica Internacional publica. O relevo não é contado: uma montanha é encontrada antes, uma planície depois.',
+  },
+  publishedGround: {
+    en: 'NASA places the real impact at {time}, at {latitude}° of latitude. The trajectory Horizons serves was delivered on {predicted}, before the fall: its end is a forecast, and it reaches the ground {seconds} s later, at {servedLatitude}°.',
+    fr: 'La NASA situe l’impact réel à {time}, à {latitude}° de latitude. La trajectoire que sert Horizons a été livrée le {predicted}, avant la chute : sa fin est une prévision, et elle atteint le sol {seconds} s plus tard, à {servedLatitude}°.',
+    es: 'La NASA sitúa el impacto real a las {time}, a {latitude}° de latitud. La trayectoria que sirve Horizons se entregó el {predicted}, antes de la caída: su final es una previsión, y alcanza el suelo {seconds} s más tarde, a {servedLatitude}°.',
+    'pt-BR':
+      'A NASA situa o impacto real às {time}, a {latitude}° de latitude. A trajetória que o Horizons serve foi entregue em {predicted}, antes da queda: seu fim é uma previsão, e ela atinge o solo {seconds} s depois, a {servedLatitude}°.',
+  },
+  beyondGround: {
+    en: 'Horizons then continues this trajectory below the ground and around the planet; Galaxy stops drawing the spacecraft a few seconds before the ground.',
+    fr: 'Horizons prolonge ensuite cette trajectoire sous le sol et autour de la planète ; Galaxy cesse de dessiner la sonde quelques secondes avant le sol.',
+    es: 'Horizons prolonga después esta trayectoria bajo el suelo y alrededor del planeta; Galaxy deja de dibujar la sonda unos segundos antes del suelo.',
+    'pt-BR':
+      'O Horizons prolonga depois esta trajetória abaixo do solo e ao redor do planeta; a Galaxy deixa de desenhar a sonda alguns segundos antes do solo.',
+  },
+  methodGround: {
+    en: 'The position and velocity of the spacecraft relative to the planet are read from Horizons every second during the last minutes of the trajectory Galaxy draws. The surface is the ellipsoid of the equatorial and polar radii of the IAU rotation model that NASA NAIF distributes; the speed subtracts the rotation of the planet.',
+    fr: 'La position et la vitesse de la sonde par rapport à la planète sont lues dans Horizons chaque seconde pendant les dernières minutes de la trajectoire que dessine Galaxy. La surface est l’ellipsoïde des rayons équatorial et polaire du modèle de rotation de l’UAI que diffuse le NAIF de la NASA ; la vitesse retranche la rotation de la planète.',
+    es: 'La posición y la velocidad de la sonda respecto al planeta se leen en Horizons cada segundo durante los últimos minutos de la trayectoria que dibuja Galaxy. La superficie es el elipsoide de los radios ecuatorial y polar del modelo de rotación de la UAI que distribuye el NAIF de la NASA; la velocidad resta la rotación del planeta.',
+    'pt-BR':
+      'A posição e a velocidade da sonda em relação ao planeta são lidas no Horizons a cada segundo durante os últimos minutos da trajetória que a Galaxy desenha. A superfície é o elipsoide dos raios equatorial e polar do modelo de rotação da UAI que o NAIF da NASA distribui; a velocidade subtrai a rotação do planeta.',
   },
   titleImpact: {
     en: '{probe} strikes {body}, {date}',
@@ -316,6 +390,13 @@ const TEXT = {
     'pt-BR':
       'Sua velocidade em relação ao planeta em rotação é então {speed}. Às {peakTime}, {peakAltitude} km mais acima, era {peak}: a trajetória desacelerou na atmosfera, não é uma queda livre que atravessa uma esfera.',
   },
+  witnessNoSlowdown: {
+    en: 'Its speed relative to the rotating planet is then {speed}, and it is still accelerating: the trajectory Horizons serves here ignores the atmosphere. The real spacecraft was slowed down and destroyed by it.',
+    fr: 'Sa vitesse par rapport à la planète en rotation vaut alors {speed}, et elle accélère encore : la trajectoire que sert Horizons ignore ici l’atmosphère. La vraie sonde, elle, y a été freinée et détruite.',
+    es: 'Su velocidad respecto al planeta en rotación es entonces {speed}, y sigue acelerando: la trayectoria que sirve Horizons ignora aquí la atmósfera. La sonda real fue frenada y destruida por ella.',
+    'pt-BR':
+      'Sua velocidade em relação ao planeta em rotação é então {speed}, e ela ainda acelera: a trajetória que o Horizons serve ignora aqui a atmosfera. A sonda real foi freada e destruída por ela.',
+  },
   beyondEntry: {
     en: 'Horizons continues this trajectory below the 1-bar level, through the planet; Galaxy stops drawing the spacecraft just before it.',
     fr: 'Horizons prolonge cette trajectoire sous le niveau de 1 bar, à travers la planète ; Galaxy cesse de dessiner la sonde juste avant.',
@@ -448,6 +529,10 @@ const number = (value: number, digits: number, locale: Locale): string =>
 
 function kindLabel(contact: SurfaceContact, locale: Locale): string {
   if (contact.kind === 'entry') return TEXT.kindEntry[locale];
+  if (contact.kind === 'ground')
+    return fill(TEXT.kindGround[locale], {
+      speed: speed(contact.speedKmS, locale),
+    });
   if (contact.kind === 'impact')
     return fill(TEXT.kindImpact[locale], {
       speed: speed(contact.speedKmS, locale),
@@ -466,11 +551,13 @@ function title(
   const template =
     contact.kind === 'entry'
       ? TEXT.titleEntry
-      : contact.kind === 'impact'
-        ? TEXT.titleImpact
-        : contact.restSeconds === null
-          ? TEXT.titleRest
-          : TEXT.titleTouch;
+      : contact.kind === 'ground'
+        ? TEXT.titleGround
+        : contact.kind === 'impact'
+          ? TEXT.titleImpact
+          : contact.restSeconds === null
+            ? TEXT.titleRest
+            : TEXT.titleTouch;
   return fill(template[locale], { probe, body, date });
 }
 
@@ -498,18 +585,46 @@ function contactPage(
     meaning =
       `<p>${escapeHtml(fill(TEXT.meaningEntry[locale], { probe, body }))}</p>` +
       `<p>${escapeHtml(
-        fill(TEXT.witnessSlowdown[locale], {
-          speed: speed(contact.relativeSpeedKmS, locale),
-          peakTime: clock(contact.peak.at),
-          peakAltitude: km(contact.peak.altitudeKm, locale),
-          peak: speed(contact.peak.relativeSpeedKmS, locale),
-        })
+        contact.peak
+          ? fill(TEXT.witnessSlowdown[locale], {
+              speed: speed(contact.relativeSpeedKmS, locale),
+              peakTime: clock(contact.peak.at),
+              peakAltitude: km(contact.peak.altitudeKm, locale),
+              peak: speed(contact.peak.relativeSpeedKmS, locale),
+            })
+          : fill(TEXT.witnessNoSlowdown[locale], {
+              speed: speed(contact.relativeSpeedKmS, locale),
+            })
       )}</p>` +
       `<p>${escapeHtml(TEXT.beyondEntry[locale])}</p>`;
     description = fill(TEXT.descriptionEntry[locale], {
       probe,
       body,
       date: day,
+    });
+  } else if (contact.kind === 'ground') {
+    const approach = speed(contact.speedKmS, locale);
+    const { published } = contact;
+    facts +=
+      `<dt>${escapeHtml(TEXT.latitude[locale])}</dt><dd>${escapeHtml(number(contact.latitudeDeg, 1, locale))}°</dd>` +
+      `<dt>${escapeHtml(fill(TEXT.approachSpeed[locale], { body }))}</dt><dd>${escapeHtml(approach)}</dd>`;
+    meaning =
+      `<p>${escapeHtml(fill(TEXT.meaningGround[locale], { probe, body }))}</p>` +
+      `<p>${escapeHtml(
+        fill(TEXT.publishedGround[locale], {
+          time: clock(published.at),
+          latitude: number(published.latitudeDeg, 1, locale),
+          predicted: longDay(contact.predictedOn, locale),
+          seconds: (Date.parse(contact.at) - Date.parse(published.at)) / 1000,
+          servedLatitude: number(contact.latitudeDeg, 1, locale),
+        })
+      )} <a href="${escapeHtml(published.url)}" rel="noopener noreferrer">${escapeHtml(published.name)}</a></p>` +
+      `<p>${escapeHtml(TEXT.beyondGround[locale])}</p>`;
+    description = fill(TEXT.descriptionGround[locale], {
+      probe,
+      body,
+      date: day,
+      speed: approach,
     });
   } else if (contact.kind === 'impact') {
     const approach = speed(contact.speedKmS, locale);
@@ -562,7 +677,7 @@ function contactPage(
     `<p>${escapeHtml(TEXT.pagesLead[locale])}</p><ul><li>${link(contact.probe, probe)}</li><li>${link(contact.body, body)}</li></ul>`;
 
   const method =
-    `<p>${escapeHtml({ entry: TEXT.methodEntry, impact: TEXT.methodImpact, rest: TEXT.methodRest, touch: TEXT.methodRest }[contact.kind][locale])}</p>` +
+    `<p>${escapeHtml({ entry: TEXT.methodEntry, ground: TEXT.methodGround, impact: TEXT.methodImpact, rest: TEXT.methodRest, touch: TEXT.methodRest }[contact.kind][locale])}</p>` +
     (contact.measuredFrom === 'centre'
       ? ''
       : `<p>${escapeHtml(TEXT.differenceText[locale])}</p>`);
@@ -664,7 +779,7 @@ export function checkSurfaceContactRecord(
     if (slugs.has(slug))
       throw new Error(`deux contacts au même chemin : ${slug}`);
     slugs.add(slug);
-    if (!['rest', 'touch', 'entry', 'impact'].includes(contact.kind))
+    if (!['rest', 'touch', 'entry', 'impact', 'ground'].includes(contact.kind))
       throw new Error(`contact de forme inconnue : ${slug}`);
     if (
       (contact.kind === 'rest' || contact.kind === 'touch') &&
@@ -676,6 +791,17 @@ export function checkSurfaceContactRecord(
       contact.measuredFrom !== 'difference'
     )
       throw new Error(`contact sans méthode de mesure : ${slug}`);
+    // La phrase dit « plus tard » : un relevé où la trajectoire tomberait AVANT l'impact publié l'écrirait à l'envers.
+    if (
+      contact.kind === 'ground' &&
+      !(
+        contact.predictedOn < contact.published.at &&
+        contact.published.at < contact.at
+      )
+    )
+      throw new Error(
+        `chute au sol incohérente avec l'impact publié : ${slug}`
+      );
     if (!(contact.distanceKm > 0))
       throw new Error(`contact sans distance : ${slug}`);
   }
