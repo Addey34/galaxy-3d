@@ -23,6 +23,7 @@
  * le plugin Vite (`vite.config.ts`), pour que tout ce qui décide quelque chose soit testable
  * sans build.
  */
+import { frenchSpacing, frenchSpacingHtml } from '@/build/frenchSpacing';
 import { bodyFigure } from '@/config/bodyFigure';
 import type { Figure } from '@/core/ellipsoid';
 import { flattenBodies, modelPath, ringTexturePath } from '@/config/catalog';
@@ -1174,9 +1175,10 @@ export function renderLandingPage(
     html,
     '<h1 class="sr-only">',
     '</h1>',
-    escapeHtml(page.heading)
+    escapeHtml(locale === 'fr' ? frenchSpacing(page.heading) : page.heading)
   );
-  html = replaceBetween(html, '<noscript>', '</noscript>', block);
+  const text = locale === 'fr' ? frenchSpacingHtml(block) : block;
+  html = replaceBetween(html, '<noscript>', '</noscript>', text);
   // Le même contenu, cette fois hors de `<noscript>` : une page rendue par un crawler moderne
   // (qui exécute donc le script) ne verrait sinon qu'un canevas WebGL et aucun mot à indexer.
   //
@@ -1188,7 +1190,7 @@ export function renderLandingPage(
   // quelqu'un, donc légitime pour un moteur.
   html = html.replace(
     '</noscript>',
-    `</noscript><section class="sr-only">${block}</section>`
+    `</noscript><section class="sr-only">${text}</section>`
   );
   return html;
 }

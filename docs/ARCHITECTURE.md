@@ -5299,6 +5299,27 @@ ce jour, `/fr/moon/` démarrait en anglais pour un navigateur anglais : trouvé 
 du guetteur de la production (issue #247). Garde : `e2e/i18n-locales.spec.ts` (« the path declares
 the language »), dont les deux moitiés sont falsifiées.
 
+### Les espaces insécables du français sont posées à la construction (2026-12-24)
+
+Le français met une espace devant « ; », « : », « ! », « ? » et « % », et à l'intérieur des guillemets. Les textes du
+dépôt sont écrits avec des espaces ordinaires : une ligne pouvait commencer par « : » sur un téléphone, et un nombre se
+séparer de son unité. La règle a un seul propriétaire, `src/build/frenchSpacing.ts`, et trois points d'application :
+
+- le greffon `french-spacing` de `vite.config.ts` réécrit ce que reçoit le navigateur : les deux dictionnaires français,
+  les cartes de texte du registre et toute clé `fr` d'une fiche ou d'un module virtuel. Actif en dev aussi, donc lu par la
+  suite e2e ; la voie SSR (Vitest, pages générées) garde les textes tels qu'ils sont écrits ;
+- `renderDocPage` et `renderLandingPage` passent le corps des pages françaises par `frenchSpacingHtml`, qui ne touche ni
+  balise, ni attribut, ni code cité. Le `<title>` et les descriptions restent en espaces ordinaires ;
+- `withLabel` (`src/i18n/index.ts`) compose « Libellé : texte » dans le code. Avant, cinq phrases de la fiche mettaient
+  l'espace française devant le deux-points dans les quatre langues.
+
+On écrit donc une espace ORDINAIRE dans un texte français, jamais le caractère U+00A0 à la main : il serait invisible à la
+relecture. L'exception est `public/privacy.html`, page statique hors du générateur, qui porte `&nbsp;`. Une citation mot
+pour mot (les commentaires de Horizons) est montrée telle quelle. Rien n'est ajouté au démarrage : le module ne part pas au
+navigateur. Gardes : `src/build/frenchSpacing.test.ts` (sur les vrais dictionnaires, seules les phrases changent),
+`e2e/i18n-locales.spec.ts` (aucune espace ordinaire dans l'application ouverte en français) et `e2e/built-pages.spec.ts`
+(aucune dans toutes les pages françaises construites).
+
 ### Ce que ces règles ne couvrent pas
 
 `public/privacy.html` est une page statique du dossier `public/`, hors du générateur, et reste en

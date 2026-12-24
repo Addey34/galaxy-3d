@@ -365,6 +365,8 @@ projet autant qu'un calcul. Avant de la proposer :
 - **Relisez le rendu dans chacune des quatre langues**, sans tiret cadratin (« — ») ni demi-cadratin
   entouré d'espaces : deux-points, virgule, parenthèses ou point. `src/seo/publishedText.test.ts`
   le vérifie sur les chaînes de l'application, les pages HTML et les fichiers publics du dépôt.
+- **En français, tapez une espace ordinaire** devant « : ; ! ? % » et dans les guillemets : la
+  construction la rend insécable (`src/build/frenchSpacing.ts`).
 - **Un chemin cité doit exister** : `src/config/docReferences.test.ts` vérifie chaque chemin
   complet (`src/…`, `scripts/…`, `e2e/…`) cité dans `docs/ARCHITECTURE.md`, `docs/TESTING.md`,
   `README.md` et ce fichier. Un module retiré se cite sous sa forme courte (`core/x.ts`), comme

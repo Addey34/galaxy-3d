@@ -18,6 +18,7 @@
  *      module de chaque page. Le texte, lui, explique ; il n'affirme aucun nombre.
  *   4. **Module PUR.** Les lectures de fichiers vivent dans le plugin Vite (`vite.config.ts`).
  */
+import { frenchSpacing, frenchSpacingHtml } from '@/build/frenchSpacing';
 import { elideFrench } from '@/core/frenchElision';
 import { escapeHtml } from './bodyLandingPage';
 import {
@@ -281,7 +282,7 @@ export function renderDocPage(
           ...source,
           title: elideFrench(source.title),
           description: elideFrench(source.description),
-          body: elideFrench(source.body),
+          body: frenchSpacingHtml(elideFrench(source.body)),
         }
       : source;
   const { locale, slug } = page;
@@ -368,7 +369,7 @@ ${DOC_LOCALES.map(
       </div>
     </header>
     <main>
-      <h1>${escapeHtml(page.title)}</h1>
+      <h1>${escapeHtml(locale === 'fr' ? frenchSpacing(page.title) : page.title)}</h1>
       <p class="updated">${CHROME.updated[locale]} ${escapeHtml(page.updated)}</p>
 ${page.body}
     </main>

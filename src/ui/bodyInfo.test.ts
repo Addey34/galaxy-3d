@@ -122,7 +122,7 @@ describe('fiche d’information : faits sourcés', () => {
     // règle 4) et dans sa propre garde ; ce qu'il ne doit plus faire, c'est apparaître.
     const temperature = stat('titan', 'Température moyenne');
     expect(temperature?.value).toBe('n.d.');
-    expect(temperature?.note).toMatch(/^Donnée non publiée : /);
+    expect(temperature?.note).toMatch(/^Donnée non publiée\u00a0: /);
     expect(temperature?.sourceIndex).toBeUndefined();
     const left: string[] = [];
     for (const [name, cfg] of CONFIGS)
@@ -138,7 +138,7 @@ describe('fiche d’information : faits sourcés', () => {
 
   it('distingue une donnée non publiée d’une donnée pas encore sourcée', () => {
     expect(stat('ganymede', 'Température moyenne')?.note).toMatch(
-      /^Donnée non publiée : /
+      /^Donnée non publiée\u00a0: /
     );
   });
 
