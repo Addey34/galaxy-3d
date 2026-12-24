@@ -16,7 +16,6 @@
  */
 import { t } from '@/i18n';
 import { STORAGE_KEYS } from '@/config/storageKeys';
-import { TOUR_CLEARANCE_CHANGED } from './tourClearance';
 
 const STORAGE_KEY = STORAGE_KEYS.exploTourNudge;
 
@@ -48,10 +47,15 @@ const tourOnScreen = (): boolean =>
 export function setupExploTourNudge(): ExploTourNudge {
   let shown = false;
   let toast: HTMLDivElement | null = null;
+  // L'attribut lui-même, et non l'événement de `tourClearance` : ce module part avec le lecteur de
+  // visites, et l'importer ici le ferait entrer dans le démarrage.
+  const tourWatch = new MutationObserver(() => {
+    if (tourOnScreen()) dismiss();
+  });
 
   const dismiss = (): void => {
     if (!toast) return;
-    window.removeEventListener(TOUR_CLEARANCE_CHANGED, dismiss);
+    tourWatch.disconnect();
     const el = toast;
     toast = null;
     el.classList.remove('is-visible');
@@ -60,7 +64,9 @@ export function setupExploTourNudge(): ExploTourNudge {
 
   const show = (): void => {
     if (tourOnScreen()) return;
-    window.addEventListener(TOUR_CLEARANCE_CHANGED, dismiss);
+    tourWatch.observe(document.documentElement, {
+      attributeFilter: ['data-tour'],
+    });
     toast = document.createElement('div');
     toast.id = 'explo-tour-nudge';
     toast.className = 'explo-tour-nudge';
