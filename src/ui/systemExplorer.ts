@@ -57,6 +57,7 @@ import { prefersReducedMotion } from '@/utils/reducedMotion';
 import Logger from '@/utils/Logger';
 import { getAnnouncer } from './announcer';
 import { METHOD_KEYS } from './exoplanetMethods';
+import { SHEET_BELOW } from './stellarScreen';
 import './systemExplorer.css';
 
 // Le remerciement EXIGÉ par la NASA Exoplanet Archive vit dans `core/exoplanetSystems` (le laboratoire le lit aussi).
@@ -1371,8 +1372,7 @@ export async function openSystemExplorer(
   const layout = (): void => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    // Le volet est EN BAS sous 640 px, à droite au-delà ; un téléphone couché est large mais tout aussi court.
-    const sheetBelow = window.matchMedia('(max-width: 640px)').matches;
+    const sheetBelow = window.matchMedia(SHEET_BELOW).matches;
     const compact = window.matchMedia(COMPACT_SCREEN).matches;
     // Petit écran : les deux notes de lecture quittent l'en-tête pour le volet, elles couvraient le système.
     if (compact && branch.parentElement !== side)

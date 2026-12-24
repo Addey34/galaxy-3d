@@ -263,7 +263,8 @@
     display: none;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 640px) and (orientation: portrait),
+  (max-width: 640px) and (min-height: 481px) {
   .system-explorer .sv-side {
     box-sizing: border-box;
     max-height: 36vh;

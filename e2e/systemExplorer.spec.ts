@@ -294,6 +294,8 @@ for (const [label, viewport, wideText] of [
   // système plus petit, et « Barnard e » n'avait plus de place. On élargit le texte pour le voir sur tout poste.
   ['debout, texte large', { width: 393, height: 659 }, true],
   ['couché, 667 x 375', { width: 667, height: 375 }, true],
+  // Couché ET étroit : le volet y restait en bas, sur toute la hauteur utile.
+  ['couché, 640 x 360', { width: 640, height: 360 }, false],
 ] as const)
   test.describe(`écran court ${label}`, () => {
     test.use({ viewport, hasTouch: true });

@@ -58,6 +58,7 @@ import Logger from '@/utils/Logger';
 import { getAnnouncer } from './announcer';
 import { claimHistory } from './permalink';
 import { createScaleLadder, placeScaleLadder } from './scaleLadder';
+import { SHEET_BELOW, SHORT_SCREEN } from './stellarScreen';
 import { leaveByHistory, stateFromSolar, switchView } from './viewHistory';
 import type { OverlayCoordinator } from './overlayCoordinator';
 import {
@@ -955,9 +956,9 @@ export async function setupDeepSpaceView(
       scene.resize(w, h);
       const sheet = side.getBoundingClientRect();
       const bar = head.getBoundingClientRect();
-      const phone = window.matchMedia('(max-width: 640px)').matches;
+      const phone = window.matchMedia(SHEET_BELOW).matches;
       // Téléphone couché : comme le voisinage (`ui/stellarView.ts`), la scène se centre sous l'en-tête.
-      const short = !phone && window.matchMedia('(max-height: 480px)').matches;
+      const short = window.matchMedia(SHORT_SCREEN).matches;
       const free = phone
         ? { x0: 0, x1: w, y0: bar.bottom + 8, y1: sheet.top - 8 }
         : { x0: 0, x1: sheet.left - 8, y0: short ? bar.bottom : 0, y1: h };
