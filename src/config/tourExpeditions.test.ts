@@ -6,7 +6,7 @@ import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies } from './catalog';
 import { craftModelFor } from './craftModels';
 import type { TourStep } from '@/core/tourEngine';
-import { DATED_ROTATION_BODIES } from './datedRotation';
+import { DATED_ROTATION_BODIES, PUBLISHED_ROTATIONS } from './datedRotation';
 import {
   clock,
   numberPattern,
@@ -209,12 +209,16 @@ describe('Cassini : la mise en orbite et le niveau de 1 bar', () => {
     expect(jumps(id)).toContain(new Date(e.sceneAt).getTime());
     expectEverywhere(id, clock(e.at));
   });
-  it('la distance entre Shangri La (gazetteer) et le site de Huygens (ESA) est celle que la légende dit', () => {
+  it('la distance entre Antilia Faculae (gazetteer) et le site de Huygens (ESA) est celle que la légende dit', () => {
     const titan = readJson<{ name: string; lat: number; lon: number }[]>(
       'public/assets/gazetteer/titan.json'
     );
-    const place = titan.find((f) => f.name === 'Shangri La')!;
-    const site = { lat: -10.3, lon: 192.3 };
+    const place = titan.find((f) => f.name === 'Antilia Faculae')!;
+    // L'ESA écrit 192,3° OUEST ; le gazetteer est en longitudes EST. Une première version les confondait, et la
+    // légende publiée donnait 120 km de Shangri La (165° O) au lieu de 1 207.
+    const site = { lat: -10.3, lon: 360 - 192.3 };
+    expectEverywhere(id, numberPattern(360 - place.lon, 0));
+    expect(site.lon).toBeLessThan(place.lon);
     const rad = Math.PI / 180;
     const angle = Math.acos(
       Math.sin(place.lat * rad) * Math.sin(site.lat * rad) +
@@ -223,8 +227,8 @@ describe('Cassini : la mise en orbite et le niveau de 1 bar', () => {
           Math.cos((place.lon - site.lon) * rad)
     );
     const km = angle * radiusOf('titan');
-    expect(Math.round(km / 10) * 10).toBe(120);
-    expectEverywhere(id, numberPattern(120, 0));
+    expect(Math.round(km / 10) * 10).toBe(240);
+    expectEverywhere(id, numberPattern(240, 0));
   });
 });
 
@@ -414,14 +418,15 @@ describe('les règles communes des expéditions', () => {
   /**
    * Une plongée sur un corps dont la phase de rotation n'est PAS datée (`config/datedRotation`) montre
    * le lieu sous une lumière sans rapport avec la date de la scène : la légende qui suit doit le dire.
-   * Mesuré sur les captures : Shangri La et Hokioi tombaient côté nuit.
+   * Mesuré sur les captures : Hokioi tombait côté nuit. Depuis le 2026-12-24, Titan et Triton sont datés.
    */
   it.each(EXPEDITIONS)(
     '%s : une plongée sur un corps à rotation non datée le dit dans les quatre langues',
     (id) => {
-      const dated = new Set(
-        [...DATED_ROTATION_BODIES].map((body) => String(body).toLowerCase())
-      );
+      const dated = new Set<string>([
+        ...[...DATED_ROTATION_BODIES].map((body) => body.toLowerCase()),
+        ...PUBLISHED_ROTATIONS.keys(),
+      ]);
       const steps = script(id).steps;
       let target: string | null = null;
       steps.forEach((step, index) => {

@@ -34,6 +34,7 @@ import { flattenBodies, forEachBody } from '@/config/catalog';
 import {
   DATED_ROTATION_BODIES,
   PUBLISHED_ROTATIONS,
+  SOUTH_UP_MAPS,
 } from '@/config/datedRotation';
 import type { PositionSource } from './positionProvenance';
 import { READ_AHEAD_SECONDS, readAheadDays } from './ephemerisWindow';
@@ -308,7 +309,7 @@ export class OrbitalMechanics {
     // faisait tourner toutes les planètes vers l'avant pendant que le temps reculait — le
     // sens de rotation restait celui du futur, seule la Terre (phase dérivée de la date,
     // cf. syncEarthSurfaceRotation) repartait à l'envers. Le sens PROPRE d'un corps reste,
-    // lui, porté par l'orientation de son axe (rétrogrades retournés, cf. setAxisDirection) :
+    // lui, porté par son axe et le signe que `setAxisDirection` lui donne :
     // les deux se composent. Un consommateur qui veut une durée (fondu, minuterie) doit
     // prendre |delta| explicitement.
     // Les sauts temporels sont déjà appliqués avant l'échantillon de prevMs ci-dessus.
@@ -679,29 +680,39 @@ export class OrbitalMechanics {
       const body = this.bodies[name];
       const rotationBody = cfg.rotationBody ?? cfg.astroBody;
       if (!body) return;
-      if (rotationBody === undefined) {
-        // Un corps que astronomy-engine ne connaît pas, mais dont l'UAI publie le pôle (Cérès, Vesta).
-        const published = PUBLISHED_ROTATIONS.get(name);
-        if (published)
-          body.setAxisDirection(this.ephemeris.getPublishedPole(published));
+      // Un corps que astronomy-engine ne connaît pas, mais dont l'UAI publie le pôle (les lunes, Cérès, Vesta) : son
+      // pôle à LUI, pas celui de sa planète, et le pôle NORD, celui du haut de sa carte. Sa phase vient de la date
+      // (`syncDatedSurfaceRotations`).
+      const published = PUBLISHED_ROTATIONS.get(name);
+      if (published) {
+        // Le sens publié (signe de dW/dt), rapporté à celui que porte déjà la vitesse du catalogue (Triton : négative).
+        const sense =
+          published.model.pmRateDegPerDay * (cfg.rotationSpeed ?? 1);
+        body.setAxisDirection(
+          this.ephemeris.getPublishedPole(published, date),
+          sense < 0 ? -1 : 1
+        );
         return;
       }
+      if (rotationBody === undefined) return;
 
-      // Axe = moment cinétique de SPIN du corps qui fournit le pôle, pas son pôle nord
-      // cartographique : c'est autour de lui que `+rotationSpeed` tourne dans le bon sens.
+      // Le haut de la carte se pose sur le pôle NORD de l'UAI, et le SENS de `+rotationSpeed` se lit à part, sur la dérivée
+      // du méridien W (`spinsRightHanded`) : Uranus tourne en main gauche autour de son nord. Jusqu'au 2026-12-24 l'axe
+      // était le moment cinétique, donc l'opposé de ce nord : le sens était juste, mais la carte d'Uranus était posée
+      // tête en bas, et le Soleil éclairait sa moitié que Hubble n'a pas vue. Seule une carte livrée sud en haut
+      // garde cette règle-là (`SOUTH_UP_MAPS`).
       //
-      // La règle précédente déduisait le retournement rétrograde de l'obliquité DU CORPS
-      // ORIENTÉ (> 90°). Elle se trompait doublement. D'abord pour un satellite, qui
-      // emprunte le pôle de sa planète (`rotationBody`) mais dont l'obliquité catalogue est
-      // mesurée sur SON orbite, donc ≈ 0 : les cinq lunes d'Uranus recevaient le pôle nord
-      // IAU d'Uranus sans le retournement qu'Uranus, lui, recevait — elles tournaient donc à
-      // l'inverse de leur planète alors qu'elles lui sont verrouillées par effet de marée.
-      // Ensuite parce que « obliquité > 90° » n'est pas le critère du sens : il vaut pour
-      // les planètes, pas pour les planètes naines, qui ne suivent pas la même convention de
-      // pôle dans WGCCRE 2015 (cf. `getSpinAxisDirection`, qui lit le sens à sa source).
-      body.setAxisDirection(
-        this.ephemeris.getSpinAxisDirection(rotationBody, date)
-      );
+      // Le sens ne se déduit PAS d'une obliquité « > 90° » : elle vaut pour les planètes, pas pour les planètes naines,
+      // qui ne suivent pas la même convention de pôle dans WGCCRE 2015 (cf. `getSpinAxisDirection`).
+      if (SOUTH_UP_MAPS.has(rotationBody))
+        body.setAxisDirection(
+          this.ephemeris.getSpinAxisDirection(rotationBody, date)
+        );
+      else
+        body.setAxisDirection(
+          this.ephemeris.getNorthPoleDirection(rotationBody, date),
+          this.ephemeris.spinsRightHanded(rotationBody) ? 1 : -1
+        );
     });
   }
 
@@ -757,8 +768,8 @@ export class OrbitalMechanics {
   }
 
   /**
-   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Lune, Mars) et de
-   * `PUBLISHED_ROTATIONS` (Cérès, Vesta) depuis la DATE :
+   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Lune, Mars, Mercure) et de
+   * `PUBLISHED_ROTATIONS` (les lunes, Pluton, Cérès, Vesta) depuis la DATE :
    * le méridien origine du modèle IAU (pôle, angle de méridien W, libration comprise) est amené
    * sur sa vraie direction. Même principe que la Terre, autre grandeur de référence : la phase
    * est DÉRIVÉE de la date, jamais cumulée.

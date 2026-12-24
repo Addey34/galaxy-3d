@@ -673,7 +673,7 @@ describe('Dawn : deux mondes l’un après l’autre, au moteur ionique', () => 
         `public/assets/gazetteer/${body}.json`
       ).find((n) => n.name === step.place)!;
       const [lat, lon] = [place.lat, place.lon].map((x) => (x * Math.PI) / 180);
-      const north = ephemeris.getPublishedPole(model);
+      const north = ephemeris.getPublishedPole(model, date);
       const meridian = ephemeris.getPublishedMeridian(model, date);
       const east = north.clone().cross(meridian);
       const up = meridian

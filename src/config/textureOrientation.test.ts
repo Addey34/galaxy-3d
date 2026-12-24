@@ -3,6 +3,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { Body } from 'astronomy-engine';
+import { PUBLISHED_ROTATIONS } from '@/config/datedRotation';
+import { EphemerisService } from '@/core/EphemerisService';
+import snapshot from './factSources.snapshot.json';
 
 /**
  * L'ORIENTATION EN LONGITUDE DES TEXTURES (2026-10-04).
@@ -59,6 +63,11 @@ const WITNESSES: readonly {
   { body: 'mars', feature: 'Syrtis Major Planum', tone: 'dark' },
   { body: 'rhea', feature: 'Inktomi', tone: 'bright' },
   { body: 'iapetus', feature: 'Cassini Regio', tone: 'dark' },
+  { body: 'tethys', feature: 'Demodocus', tone: 'bright' },
+  { body: 'dione', feature: 'Lucagus', tone: 'bright' },
+  { body: 'charon', feature: 'Nasreddin', tone: 'bright' },
+  { body: 'deimos', feature: 'Swift', tone: 'dark' },
+  { body: 'titania', feature: 'Jessica', tone: 'bright' },
 ];
 
 /** Corps drapés dont le recalage pente/variance donne un pic net (mesuré le 2026-10-04). */
@@ -532,4 +541,139 @@ describe("orientation des textures : recalage par l'ombrage", () => {
     },
     120_000
   );
+});
+
+describe('orientation des textures : recalage sur le catalogue de cratères', () => {
+  /**
+   * Un cratère porte à son BORD un contraste radial plus fort qu'à l'intérieur ou au-dehors. La moyenne de ce contraste sur
+   * tous les cratères nommés d'un corps, quand on fait glisser le catalogue entier en longitude, doit culminer à 0° et
+   * sans miroir : la carte et les noms de l'UAI partagent alors un méridien, à un demi-degré près.
+   *
+   * Mesuré le 2026-12-24 (écarts-types au-dessus de la moyenne des décalages) : Encelade 15,5, Mercure 15,3, Rhéa 14,8, Dioné 12,1,
+   * Téthys 10,8, Japet 6,1, Mimas 5,9 ; la meilleure famille fausse (miroir, pôle retourné) ne dépasse pas 3,5.
+   */
+  const CRATERED = [
+    'enceladus',
+    'rhea',
+    'dione',
+    'tethys',
+    'iapetus',
+    'mimas',
+    'mercury',
+  ] as const;
+  const RAD = Math.PI / 180;
+  const W = 1440;
+  const H = 720;
+  const PX = W / 360;
+
+  it.each(CRATERED)(
+    '%s : le catalogue se cale à 0°, sans miroir',
+    async (body) => {
+      const radiusKm = snapshot.naifRotation.bodies[body].radiiKm[0]!;
+      const img = await greyMap(
+        join(TEXTURES, body, `${body}_surface_2k.jpg`),
+        W,
+        H
+      );
+      const craters = (
+        JSON.parse(readFileSync(join(GAZETTEER, `${body}.json`), 'utf8')) as {
+          type: string;
+          lat: number;
+          lon: number;
+          diameterKm: number;
+        }[]
+      )
+        .filter((n) => /Crater/.test(n.type) && Math.abs(n.lat) < 60)
+        .map((n) => ({ ...n, r: n.diameterKm / 2 / radiusKm / RAD }))
+        .filter((n) => n.r * PX >= 3 && n.r < 25);
+      expect(craters.length).toBeGreaterThan(20);
+      const at = (lat: number, lon: number): number =>
+        img[
+          Math.min(H - 1, Math.max(0, Math.floor((90 - lat) * PX))) * W +
+            (((Math.floor((lon + 180) * PX) % W) + W) % W)
+        ]!;
+      const score = (shift: number, mirror: boolean): number => {
+        let total = 0;
+        for (const n of craters) {
+          const lon = (mirror ? -n.lon : n.lon) + shift;
+          for (let k = 0; k < 24; k++) {
+            const x = Math.cos(k * 15 * RAD) / Math.cos(n.lat * RAD);
+            const y = Math.sin(k * 15 * RAD);
+            const v = (q: number) => at(n.lat + n.r * q * y, lon + n.r * q * x);
+            total +=
+              Math.abs(v(0.8) - v(1.1)) -
+              0.5 * Math.abs(v(0.2) - v(0.5)) -
+              0.5 * Math.abs(v(1.5) - v(1.8));
+          }
+        }
+        return total;
+      };
+      const slide = (mirror: boolean) => {
+        const scores = Array.from({ length: 360 }, (_, i) => score(i, mirror));
+        const mean = scores.reduce((a, b) => a + b, 0) / 360;
+        const sd = Math.sqrt(
+          scores.reduce((a, b) => a + (b - mean) ** 2, 0) / 360
+        );
+        const peak = Math.max(...scores);
+        const shift = scores.indexOf(peak);
+        return {
+          shift: Math.min(shift, 360 - shift),
+          sigmas: (peak - mean) / sd,
+        };
+      };
+      const straight = slide(false);
+      expect(straight.shift, `${body} : pic décalé`).toBeLessThanOrEqual(1);
+      expect(straight.sigmas).toBeGreaterThan(4.5);
+      expect(slide(true).sigmas).toBeLessThan(straight.sigmas);
+    }
+  );
+});
+
+describe('les lunes d’Uranus : la zone photographiée est celle que le Soleil éclairait', () => {
+  /**
+   * Voyager 2 n'a vu qu'une moitié de ces lunes, celle que le Soleil éclairait le 24 janvier 1986. Leur carte n'a donc de
+   * détail que là, et ce détail doit tomber au JOUR dans la scène à cette date. Avant le 2026-12-24 elles empruntaient l'axe
+   * de rotation d'Uranus, opposé à son pôle nord : leur carte était posée tête en bas, et ce qu'a vu la sonde était
+   * dans le noir.
+   */
+  it.each(['ariel', 'titania', 'miranda'])('%s', async (body) => {
+    const W = 360;
+    const H = 180;
+    const img = await greyMap(smallestSurface(body), W, H);
+    const date = new Date('1986-01-24T17:00:00Z');
+    const ephemeris = new EphemerisService();
+    const rotation = PUBLISHED_ROTATIONS.get(body)!;
+    const north = ephemeris.getPublishedPole(rotation, date);
+    const meridian = ephemeris.getPublishedMeridian(rotation, date);
+    const east = north.clone().cross(meridian);
+    const sun = ephemeris
+      .getHeliocentricAU(Body.Uranus, date)
+      .negate()
+      .normalize();
+    let seen = 0;
+    let lit = 0;
+    for (let y = 2; y < H - 2; y++)
+      for (let x = 0; x < W; x++) {
+        let low = 255;
+        let high = 0;
+        for (let dy = -2; dy <= 2; dy++)
+          for (let dx = -2; dx <= 2; dx++) {
+            const v = img[(y + dy) * W + ((x + dx + W) % W)]!;
+            low = Math.min(low, v);
+            high = Math.max(high, v);
+          }
+        // Le reste de la carte est un aplat de l'albédo moyen.
+        if (high - low < 12) continue;
+        const lat = ((90 - (y + 0.5)) * Math.PI) / 180;
+        const lon = ((x + 0.5 - 180) * Math.PI) / 180;
+        const up =
+          Math.sin(lat) * north.dot(sun) +
+          Math.cos(lat) * Math.cos(lon) * meridian.dot(sun) +
+          Math.cos(lat) * Math.sin(lon) * east.dot(sun);
+        seen += Math.cos(lat);
+        if (up > 0) lit += Math.cos(lat);
+      }
+    expect(seen).toBeGreaterThan(1000);
+    expect(lit / seen).toBeGreaterThan(0.95);
+  });
 });

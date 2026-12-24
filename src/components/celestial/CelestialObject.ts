@@ -297,6 +297,8 @@ export default class CelestialObject {
   // frame par frame (cf. setSurfaceRotation) — la Terre (temps sidéral) et les corps de
   // `config/datedRotation` (Lune, Mars : méridien origine IAU).
   private _surfaceRotationDriven = false;
+  /** Sens de `+rotationSpeed` autour du +Y local : −1 pour un corps qui tourne en main gauche autour de son nord. */
+  private _spinSign: 1 | -1 = 1;
   // Vrai dès qu'une couverture nuageuse réelle (GIBS) est appliquée : le LOD de
   // textures ne doit alors PLUS toucher la couche `clouds` (sinon il réécrit la
   // cloud map statique par-dessus l'image satellite à chaque changement de distance
@@ -1552,11 +1554,12 @@ export default class CelestialObject {
    */
   private _advanceSpin(delta: number): void {
     if (!this._surfaceRotationDriven)
-      this._meshGroup.rotation.y += this.rotationSpeed * delta;
+      this._meshGroup.rotation.y += this._spinSign * this.rotationSpeed * delta;
 
     const clouds = this.layers.get('clouds');
     if (clouds && this._realCloudDrift) {
-      clouds.rotation.y += this.rotationSpeed * delta * CLOUDS_ROTATION_FACTOR;
+      clouds.rotation.y +=
+        this._spinSign * this.rotationSpeed * delta * CLOUDS_ROTATION_FACTOR;
       // Suit la dérive des nuages pour aligner l'ombre portée sur la surface :
       // une rotation Y = décalage de longitude = décalage d'UV.x (÷ 2π).
       if (this._cloudShadow)
@@ -1660,12 +1663,12 @@ export default class CelestialObject {
    * fixe obliquité ET azimut. Le _tiltGroup n'étant porté que par la translation du group,
    * l'axe reste fixe dans l'espace le long de l'orbite → saisons correctes.
    *
-   * Pour les corps rétrogrades (obliquité > 90°), l'appelant passe l'opposé du pôle nord IAU
-   * (= moment cinétique de spin), de sorte que la rotation +rotationSpeed (anti-horaire vue
-   * du +Y) reproduise bien le sens rétrograde réel.
+   * +Y porte aussi le HAUT de la carte : l'appelant passe donc le pôle nord de l'UAI, et `spinSign` = −1 pour un corps
+   * qui tourne en main gauche autour de ce pôle (Uranus), sans quoi sa carte serait posée tête en bas.
    */
-  setAxisDirection(sceneNorth: THREE.Vector3): void {
+  setAxisDirection(sceneNorth: THREE.Vector3, spinSign: 1 | -1 = 1): void {
     this._tiltGroup.quaternion.setFromUnitVectors(LOCAL_UP, sceneNorth);
+    this._spinSign = spinSign;
   }
 
   /**

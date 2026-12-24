@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { BUILD_ONLY_DIRS } from '@/buildOnly';
 import snapshot from '@/config/factSources.snapshot.json';
 import { publishedRadiiKm } from '@/config/bodyFigure';
+import { PUBLISHED_ROTATION_BODIES } from '@/config/publishedRotationBodies';
 import { clientFactSnapshot } from './clientFactSnapshot';
 
 const SRC = join(__dirname, '..');
@@ -30,10 +31,11 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
   it('chaque corps garde exactement ses rayons publiés', () => {
     const names = Object.keys(full.naifRotation.bodies);
     // LE TÉMOIN : des corps avec rayons, et d'autres sans, existent bien dans le relevé.
-    expect(Object.keys(reduced.naifRotation.bodies).length).toBeGreaterThan(30);
-    expect(Object.keys(reduced.naifRotation.bodies).length).toBeLessThan(
-      names.length
+    const withRadii = Object.values(reduced.naifRotation.bodies).filter(
+      (entry) => entry.radiiKm
     );
+    expect(withRadii.length).toBeGreaterThan(30);
+    expect(withRadii.length).toBeLessThan(names.length);
     for (const name of names) {
       const radii = reduced.naifRotation.bodies[name]?.radiiKm;
       const published = publishedRadiiKm(name);
@@ -46,13 +48,29 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
     }
   });
 
-  it('ne garde que les rayons, et pèse une fraction de la section', () => {
+  it('ne garde que les rayons, et les modèles de rotation que la scène applique', () => {
     expect(Object.keys(reduced)).toEqual(['naifRotation']);
-    for (const entry of Object.values(reduced.naifRotation.bodies))
-      expect(Object.keys(entry)).toEqual(['radiiKm']);
-    expect(JSON.stringify(reduced).length).toBeLessThan(
-      JSON.stringify(full.naifRotation).length / 5
-    );
+    const applied = new Set<string>(PUBLISHED_ROTATION_BODIES);
+    for (const [name, entry] of Object.entries(reduced.naifRotation.bodies))
+      expect(
+        Object.keys(entry).filter((key) => key !== 'radiiKm'),
+        name
+      ).toEqual(applied.has(name) ? ['system', 'rotation'] : []);
+    // Mars, Jupiter, Saturne, Uranus, Neptune : les seuls systèmes à arguments, ni celui de la Lune ni celui de Mercure.
+    expect(Object.keys(reduced.naifRotation.systems)).toEqual([
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+    ]);
+  });
+
+  it('le modèle livré est celui du relevé, à ses champs absents près', () => {
+    for (const name of PUBLISHED_ROTATION_BODIES)
+      expect(full.naifRotation.bodies[name]!.rotation, name).toMatchObject(
+        reduced.naifRotation.bodies[name]!.rotation!
+      );
   });
 
   it('aucun autre module livré n’importe le relevé, il recevrait un objet amputé', () => {
@@ -61,6 +79,9 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
         readFileSync(join(SRC, rel), 'utf8')
       )
     );
-    expect(readers).toEqual(['config/bodyFigure.ts']);
+    expect(readers.sort()).toEqual([
+      'config/bodyFigure.ts',
+      'config/datedRotation.ts',
+    ]);
   });
 });

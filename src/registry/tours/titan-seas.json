@@ -13,6 +13,16 @@
       "mode": "explo"
     },
     {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2017-05-26T12:00:00Z"
+      }
+    },
+    {
       "kind": "flyTo",
       "body": "titan",
       "distanceRadii": 6
@@ -20,10 +30,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Titan, Saturn’s largest moon. According to NASA it is the only moon with a thick atmosphere, and the only world in the solar system other than Earth with stable liquid on its surface: lakes and seas of liquid hydrocarbons such as methane and ethane. The map is Cassini’s infrared mosaic and does not change with the date.",
-        "fr": "Titan, la plus grande lune de Saturne. Selon la NASA, c’est la seule lune dotée d’une atmosphère épaisse, et le seul monde du Système solaire, hors la Terre, à porter du liquide stable en surface : des lacs et des mers d’hydrocarbures liquides comme le méthane et l’éthane. La carte est la mosaïque infrarouge de Cassini et ne change pas avec la date.",
-        "es": "Titán, la luna más grande de Saturno. Según la NASA, es la única luna con una atmósfera espesa, y el único mundo del Sistema Solar, aparte de la Tierra, con líquido estable en la superficie: lagos y mares de hidrocarburos líquidos como el metano y el etano. El mapa es el mosaico infrarrojo de Cassini y no cambia con la fecha.",
-        "pt-BR": "Titã, a maior lua de Saturno. Segundo a NASA, é a única lua com atmosfera espessa e o único mundo do Sistema Solar, além da Terra, com líquido estável na superfície: lagos e mares de hidrocarbonetos líquidos como metano e etano. O mapa é o mosaico infravermelho da Cassini e não muda com a data."
+        "en": "Titan, Saturn’s largest moon. According to NASA it is the only moon with a thick atmosphere, and the only world in the solar system other than Earth with stable liquid on its surface: lakes and seas of liquid hydrocarbons such as methane and ethane. The map is Cassini’s infrared mosaic and does not change with the date. The scene is set to 26 May 2017, within a few days of the northern summer solstice: the northern seas are in sunlight.",
+        "fr": "Titan, la plus grande lune de Saturne. Selon la NASA, c’est la seule lune dotée d’une atmosphère épaisse, et le seul monde du Système solaire, hors la Terre, à porter du liquide stable en surface : des lacs et des mers d’hydrocarbures liquides comme le méthane et l’éthane. La carte est la mosaïque infrarouge de Cassini et ne change pas avec la date. La scène est réglée au 26 mai 2017, à quelques jours du solstice d’été de l’hémisphère nord : les mers du nord sont au soleil.",
+        "es": "Titán, la luna más grande de Saturno. Según la NASA, es la única luna con una atmósfera espesa, y el único mundo del Sistema Solar, aparte de la Tierra, con líquido estable en la superficie: lagos y mares de hidrocarburos líquidos como el metano y el etano. El mapa es el mosaico infrarrojo de Cassini y no cambia con la fecha. La escena está fijada en el 26 de mayo de 2017, a pocos días del solsticio de verano del hemisferio norte: los mares del norte están al sol.",
+        "pt-BR": "Titã, a maior lua de Saturno. Segundo a NASA, é a única lua com atmosfera espessa e o único mundo do Sistema Solar, além da Terra, com líquido estável na superfície: lagos e mares de hidrocarbonetos líquidos como metano e etano. O mapa é o mosaico infravermelho da Cassini e não muda com a data. A cena está ajustada para 26 de maio de 2017, a poucos dias do solstício de verão do hemisfério norte: os mares do norte estão ao sol."
       }
     },
     {
@@ -34,10 +44,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Kraken Mare, a sea named by the IAU in 2008 and catalogued at 68° N, about 1,170 km across in the catalogue. Its outline comes from Cassini radar and infrared mapping near the north pole; the liquid itself is not drawn as a surface in Galaxy. Titan’s rotation is not dated in the scene: the place may appear on the night side.",
-        "fr": "Kraken Mare, une mer nommée par l’UAI en 2008 et cataloguée à 68° N, environ 1 170 km de large dans le catalogue. Son contour vient de la cartographie radar et infrarouge de Cassini près du pôle nord ; le liquide lui-même n’est pas dessiné comme une surface dans Galaxy. La rotation de Titan n’est pas datée dans la scène : le lieu peut apparaître côté nuit.",
-        "es": "Kraken Mare, un mar nombrado por la UAI en 2008 y catalogado a 68° N, de unos 1 170 km de ancho en el catálogo. Su contorno proviene de la cartografía por radar e infrarrojo de Cassini cerca del polo norte; el líquido en sí no se dibuja como superficie en Galaxy. La rotación de Titán no está fechada en la escena: el lugar puede aparecer en el lado nocturno.",
-        "pt-BR": "Kraken Mare, um mar nomeado pela UAI em 2008 e catalogado a 68° N, com cerca de 1 170 km de largura no catálogo. Seu contorno vem do mapeamento por radar e infravermelho da Cassini perto do polo norte; o líquido em si não é desenhado como superfície no Galaxy. A rotação de Titã não é datada na cena: o local pode aparecer no lado noturno."
+        "en": "Kraken Mare, a sea named by the IAU in 2008 and catalogued at 68° N, about 1,170 km across in the catalogue. Its outline comes from Cassini radar and infrared mapping near the north pole; the liquid itself is not drawn as a surface in Galaxy. At this latitude the Sun no longer rises in the depth of winter.",
+        "fr": "Kraken Mare, une mer nommée par l’UAI en 2008 et cataloguée à 68° N, environ 1 170 km de large dans le catalogue. Son contour vient de la cartographie radar et infrarouge de Cassini près du pôle nord ; le liquide lui-même n’est pas dessiné comme une surface dans Galaxy. À cette latitude, le Soleil ne se lève plus au cœur de l’hiver.",
+        "es": "Kraken Mare, un mar nombrado por la UAI en 2008 y catalogado a 68° N, de unos 1 170 km de ancho en el catálogo. Su contorno proviene de la cartografía por radar e infrarrojo de Cassini cerca del polo norte; el líquido en sí no se dibuja como superficie en Galaxy. A esta latitud, el Sol deja de salir en pleno invierno.",
+        "pt-BR": "Kraken Mare, um mar nomeado pela UAI em 2008 e catalogado a 68° N, com cerca de 1 170 km de largura no catálogo. Seu contorno vem do mapeamento por radar e infravermelho da Cassini perto do polo norte; o líquido em si não é desenhado como superfície no Galaxy. Nesta latitude, o Sol deixa de nascer no auge do inverno."
       }
     },
     {
@@ -48,10 +58,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Ligeia Mare, Titan’s second-largest sea. Measurement by Cassini radar, reported by NASA in its 2013 Cassini science highlights: about 170 m (560 feet) deep, the first time the depth of an open body of liquid was determined on another world. Titan’s rotation is not dated in the scene: the place may appear on the night side.",
-        "fr": "Ligeia Mare, la deuxième plus grande mer de Titan. Mesure du radar de Cassini, rapportée par la NASA dans ses faits saillants scientifiques de Cassini de 2013 : environ 170 m (560 pieds) de profondeur, la première fois qu’on déterminait la profondeur d’une étendue de liquide à l’air libre sur un autre monde. La rotation de Titan n’est pas datée dans la scène : le lieu peut apparaître côté nuit.",
-        "es": "Ligeia Mare, el segundo mar más grande de Titán. Medición del radar de Cassini, publicada por la NASA en sus resultados científicos destacados de Cassini de 2013: unos 170 m (560 pies) de profundidad, la primera vez que se determinó la profundidad de una masa de líquido abierta en otro mundo. La rotación de Titán no está fechada en la escena: el lugar puede aparecer en el lado nocturno.",
-        "pt-BR": "Ligeia Mare, o segundo maior mar de Titã. Medição do radar da Cassini, divulgada pela NASA em seus destaques científicos da Cassini de 2013: cerca de 170 m (560 pés) de profundidade, a primeira vez que se determinou a profundidade de uma massa aberta de líquido em outro mundo. A rotação de Titã não é datada na cena: o local pode aparecer no lado noturno."
+        "en": "Ligeia Mare, Titan’s second-largest sea. Measurement by Cassini radar, reported by NASA in its 2013 Cassini science highlights: about 170 m (560 feet) deep, the first time the depth of an open body of liquid was determined on another world.",
+        "fr": "Ligeia Mare, la deuxième plus grande mer de Titan. Mesure du radar de Cassini, rapportée par la NASA dans ses faits saillants scientifiques de Cassini de 2013 : environ 170 m (560 pieds) de profondeur, la première fois qu’on déterminait la profondeur d’une étendue de liquide à l’air libre sur un autre monde.",
+        "es": "Ligeia Mare, el segundo mar más grande de Titán. Medición del radar de Cassini, publicada por la NASA en sus resultados científicos destacados de Cassini de 2013: unos 170 m (560 pies) de profundidad, la primera vez que se determinó la profundidad de una masa de líquido abierta en otro mundo.",
+        "pt-BR": "Ligeia Mare, o segundo maior mar de Titã. Medição do radar da Cassini, divulgada pela NASA em seus destaques científicos da Cassini de 2013: cerca de 170 m (560 pés) de profundidade, a primeira vez que se determinou a profundidade de uma massa aberta de líquido em outro mundo."
       }
     },
     {

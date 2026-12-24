@@ -938,8 +938,10 @@ async function naifRotation() {
         poleDecDeg: scalars[`BODY${target.id}_POLE_DEC`],
         nutPrecRa: scalars[`BODY${target.id}_NUT_PREC_RA`] ?? null,
         nutPrecDec: scalars[`BODY${target.id}_NUT_PREC_DEC`] ?? null,
+        nutPrecPm: scalars[`BODY${target.id}_NUT_PREC_PM`] ?? null,
         pmDeg: pm[0],
         pmRateDegPerDay: pm[1],
+        pmQuadDegPerDay2: pm[2] ?? 0,
       },
       radiiKm,
     };

@@ -7,6 +7,7 @@ import type { TextureSystem } from '@/components/systems/TextureSystem';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { forEachBody } from '@/config/catalog';
 import { EphemerisService } from '@/core/EphemerisService';
+import { PUBLISHED_ROTATIONS } from '@/config/datedRotation';
 import { OrbitalMechanics } from '@/core/OrbitalMechanics';
 import type { CelestialBodies } from '@/components/systems/SceneSystem';
 import type { CelestialBodyConfig } from '@/types';
@@ -214,17 +215,30 @@ describe('sens de rotation propre du catalogue', () => {
   });
 
   /**
-   * Couche 2 — la rotation se fait autour de l'AXE DÉCLARÉ par le corps, en main droite.
+   * Couche 2 — la rotation se fait autour de l'AXE DÉCLARÉ par le corps, qui porte le haut de sa carte (le nord de
+   * l'UAI) : en main droite, sauf pour les corps que l'UAI dit rétrogrades autour de ce nord. Table de faits publiés,
+   * écrite à la main (Vénus en est, mais sa carte livrée a le sud en haut : `SOUTH_UP_MAPS`).
    * Un repère miroité (déterminant −1, cf. le `-ey` d'`equatorialToScene`) ou un signe
    * inversé dans `setAxisDirection` ferait basculer ce produit scalaire à −1 sans changer
    * ni la norme ni la symétrie temporelle : les deux couches précédentes passeraient.
    */
-  it('tourne autour de son axe déclaré, en main droite', () => {
+  it('tourne autour de son axe déclaré, en main gauche pour Uranus, ses lunes et Triton', () => {
+    const LEFT_HANDED = new Set([
+      'uranus',
+      'miranda',
+      'ariel',
+      'umbriel',
+      'titania',
+      'oberon',
+      'triton',
+    ]);
     const bodies = buildScene();
     for (const [name, cfg] of spinning) {
       const axis = bodies[name].getAxisDirection();
       const w = angularVelocity(bodies[name], name, STEP_S);
-      const expected = Math.sign(cfg.rotationSpeed ?? 0);
+      const expected = LEFT_HANDED.has(name)
+        ? -1
+        : Math.sign(cfg.rotationSpeed ?? 0);
       expect(
         w.normalize().dot(axis),
         `${name} ne tourne pas autour de son axe`
@@ -389,17 +403,18 @@ describe('sens de rotation des satellites vs leur planète', () => {
     // catalogue — n'a aucune raison d'être colinéaire à sa planète : son axe fait 22° avec
     // celui de la Terre (obliquité terrestre 23,4°, obliquité lunaire sur l'écliptique
     // 1,5°), et c'est correct. Sur elle, seul le SENS est une assertion légitime.
-    const borrowsParentPole = cfg.rotationBody !== undefined;
+    // Depuis le 2026-12-24 les lunes dont l'UAI publie le pôle portent le leur (`config/datedRotation.ts`), à
+    // quelques dixièmes de degré du pôle de leur planète pour la plupart, à 16° pour Japet : seules les autres l'empruntent.
+    const publishedPole = PUBLISHED_ROTATIONS.has(name);
+    const borrowsParentPole = cfg.rotationBody !== undefined && !publishedPole;
 
     const retrograde = RETROGRADE_MOONS.has(name);
     const chaotic = CHAOTIC_MOONS.has(name);
     const expectation = chaotic
       ? `partage l’axe de ${parent} (rotation chaotique : convention, pas un fait)`
       : !borrowsParentPole
-        ? `tourne dans le sens de ${parent} (pôle publié propre)`
-        : retrograde
-          ? `tourne à l’inverse du spin de ${parent}`
-          : `tourne dans le sens du spin de ${parent}`;
+        ? `tourne ${retrograde ? 'à l’inverse' : 'dans le sens'} de ${parent} (pôle publié propre)`
+        : `tourne dans le sens du spin de ${parent}`;
 
     it(`${name} ${expectation}`, () => {
       const moon = angularVelocity(bodies[name], name, STEP_S).normalize();
