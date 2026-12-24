@@ -64,9 +64,9 @@ describe('les pages des objets d’instrument', () => {
         locale
       );
       expect(pages.length).toBe(NAVIGABLE_TARGETS.size);
-      // Vingt sondes (onze, puis les trois de l'ESA le 2026-10-09, ses deux orbiteurs de Mars le
-      // 2026-10-11, et Lucy, DART, Psyche et Europa Clipper le 2026-12-24) et trois interstellaires.
-      expect(pages.length).toBe(23);
+      // Vingt et une sondes (onze, puis les trois de l'ESA le 2026-10-09, ses deux orbiteurs de Mars le
+      // 2026-10-11, et Lucy, DART, Psyche, Europa Clipper et Dawn le 2026-12-24) et trois interstellaires.
+      expect(pages.length).toBe(24);
       for (const page of pages) {
         expect(page.title).toBe(
           messages[locale]['title.instrument'].replace(

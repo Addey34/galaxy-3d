@@ -121,12 +121,14 @@ test('Statio Tranquillitatis: la NAC PDS est servie sous la WAC, annoncée à la
   const text = (await headline(page)) ?? '';
   expect(text).toContain('LROC NAC');
   expect(text).toContain('NAC_ROI_APOLLO11LOA_E004N0235_5M');
-  // La résolution annoncée est celle du niveau peint (11 : ~10 m, 12 : ~5 m), pas celle de la source.
+  // La résolution annoncée est celle du niveau peint (11 : 10 m, 12 : 5,2 m, 13 : 2,6 m), pas celle de la source.
+  // Les trois valeurs sont celles que l'application écrit : « 5 » seul refusait le niveau 12, et le scénario ne
+  // passait que si la descente finissait sur un autre (run 51510479166, publication refusée).
   const level = Number(
     await page.locator('#surface-imagery').getAttribute('data-level')
   );
   expect([11, 12, 13]).toContain(level);
-  expect(text).toMatch(/at (10|5|2[.,]\d) m\/pixel/);
+  expect(text).toMatch(/at (10|5[.,]2|2[.,]6) m\/pixel/);
   // Remonter par crans, jugé À L'ARRÊT de la scène (`ascendSettled`, GAL-MISSION-EXPLORATION-002) : la base a repris sans
   // le crédit de la NAC, la NAC n'est plus annoncée ensuite et le moteur ne lui demande plus rien.
   expectBaseResumed(

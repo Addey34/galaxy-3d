@@ -432,6 +432,51 @@
       "parts": []
     },
     {
+      "id": "dawn",
+      "targets": [
+        "dawn"
+      ],
+      "name": {
+        "en": "Dawn",
+        "fr": "Dawn",
+        "es": "Dawn",
+        "pt-BR": "Dawn"
+      },
+      "parts": [],
+      "dimensions": [
+        {
+          "id": "solarArraySpan",
+          "valueM": 19.7,
+          "label": {
+            "en": "Solar array span, tip to tip",
+            "fr": "Envergure des panneaux solaires",
+            "es": "Envergadura de los paneles solares",
+            "pt-BR": "Envergadura dos painéis solares"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Dawn (19.7 m tip-to-tip)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A",
+            "asOf": "2026-12-24"
+          }
+        },
+        {
+          "id": "highGainAntennaDiameter",
+          "valueM": 1.52,
+          "label": {
+            "en": "High-gain antenna diameter",
+            "fr": "Diamètre de l’antenne à grand gain",
+            "es": "Diámetro de la antena de alta ganancia",
+            "pt-BR": "Diâmetro da antena de alto ganho"
+          },
+          "source": {
+            "name": "NASA NSSDCA, Dawn (1.52 m high gain dish)",
+            "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A",
+            "asOf": "2026-12-24"
+          }
+        }
+      ]
+    },
+    {
       "id": "new-horizons",
       "targets": [
         "new-horizons"

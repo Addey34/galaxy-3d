@@ -7057,6 +7057,35 @@ procédure du paragraphe précédent suffit pour une sonde neuve ; ce qui suit e
 - **L'élision française** (`core/frenchElision.ts`) : « Survol de Uranus », « Mise en orbite de ExoMars » étaient en ligne.
   La règle s'applique au gabarit rempli, une fois pour toutes les pages (`renderDocPage`) et pour `t()`.
 
+### Dawn : deux mondes au moteur ionique (2026-12-24)
+
+Vesta et Cérès portaient déjà les cartes de Dawn, sans la sonde. Sa trajectoire est close : reconstruite du 28 septembre
+2007 au 31 octobre 2018, puis Horizons la prolonge sans mesure. Le fichier s'arrête donc là, et `ENDED` de
+`check-trajectory-coverage.mjs` l'exempte de l'alarme « plus long ailleurs ».
+
+- **`primary` peut porter un intervalle** (`between`). Horizons sert l'orbite que la mission a donnée à Vesta et à Cérès
+  sous un autre numéro (2000004, 2000001), bien au-delà des années où elle vaut mieux que la solution au sol. Le générateur
+  la pose de 2010 à début 2018 pour Vesta, de 2012 à début 2067 pour Cérès. Les deux mondes étaient dessinés 1 à 6 km à
+  côté de l'orbite suivie par la sonde ; ils y sont maintenant.
+- **Une poussée de plusieurs jours.** `longBurn` cherchait un freinage de quelques heures. Il essaie d'abord la minute sur
+  12 h de chaque côté, puis l'heure sur 30 jours : 78 h à Vesta, 248 h à Cérès, entre deux pauses. Le relevé d'Europa
+  Clipper n'en est pas changé. La page le dit par un texte à part (`steadyBurn`), parce que rien n'y freine brusquement.
+- **Liée d'un cheveu.** L'énergie glisse sous zéro au lieu d'y sauter : à la première seconde liée, la vitesse est celle de
+  la libération à l'arrondi près, et `orbitInsertionPages.test.ts` compte cet arrondi. L'instant dépend donc de la masse
+  retenue (67 s à Cérès, publié dans `massSensitivitySeconds`).
+- **Un pas de 30 min, et son prix.** Les deux phases tiennent leur borne à ce pas seulement : 3,8 Mo sur l'origine des
+  données, demandés par fenêtres. C'est le nouveau pic de `playbackBudget.test.ts`, qui en tient le chiffre : un lien à
+  10 Mbit/s ne lit plus un an par seconde pendant ces deux périodes, et n'est pas ralenti ailleurs.
+- **Le relevé des rencontres se complète sonde par sonde.** `measure-flybys.mjs --write --only <sonde>` reprend les autres
+  du relevé en place, et refuse si le fichier de l'une d'elles a changé depuis.
+- **La période se lit entre deux passages au plus bas.** Si près de Cérès, l'orbite calculée sur un seul instant donne 20 h
+  au lieu de 27 : `missionTours.test.ts` mesure le tour réel.
+- **La lumière des deux descentes est la vraie.** Occator tombait en pleine nuit et Rheasilvia à demi : les deux mondes ont
+  reçu leur axe et leur rotation publiés (§ « La phase de rotation des corps à modèle IAU »), et `missionTours.test.ts` exige
+  un Soleil entre 20 et 60° de hauteur aux deux lieux.
+- **Le modèle 3D** vient du dépôt de la NASA, au commit épinglé des autres. La variante allégée est dérivée une fois et
+  scellée : `craft-lean.mjs` ne redérive plus une variante déjà publiée, et `import-craft-models.mjs` garde son bloc.
+
 ### Vague 2 : Dimorphos et Menoetius, deux satellites de petits corps (2026-10-04)
 
 Les deux premières lunes du catalogue dont le parent est un petit corps. Mêmes règles que les
@@ -8015,12 +8044,37 @@ Une plongée sur un lieu nommé (`ui/placeDive`, au clic sur un nom du gazetteer
 
 ## La phase de rotation des corps à modèle IAU (GAL-IMMERSION-001)
 
-La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation`. Deux voies seulement :
+La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation`. Trois voies seulement :
 
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
-- **Corps de `config/datedRotation.ts`** (Lune, Mars) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
+- **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
+- **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Pluton, Charon et vingt et une
+  lunes, 2026-12-24) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
+  l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
+  `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
+  d'Horizons à trois dates (1989, 2005, 2026), en temps TDB. Coût mesuré : 0,03 ms par image pour l'ensemble.
 
-Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Un corps en rotation rétrograde (main gauche autour du pôle IAU) est refusé par `getPrimeMeridianDirection`.
+**Ce que la vraie rotation a corrigé (2026-12-24).**
+- Les lunes empruntaient l'axe de leur planète et une phase arbitraire. Pour celles d'Uranus, cet axe était le moment
+  cinétique, donc l'opposé du pôle nord de l'UAI, que porte pourtant le haut de leur carte : elles étaient dessinées tête en
+  bas, et ce que Voyager 2 a photographié en 1986 était dans le noir. `textureOrientation.test.ts` le garde : la zone
+  détaillée d'Ariel, de Titania et de Miranda doit être au soleil le 24 janvier 1986.
+- **L'axe et le SENS sont deux choses.** `setAxisDirection(nord, signe)` pose le haut de la carte sur le pôle nord de l'UAI et
+  porte à part le sens de rotation (−1 pour Vénus, Uranus, ses lunes et Triton). Uranus elle-même avait sa carte à l'envers : le
+  Soleil éclairait la moitié que Hubble n'a pas vue.
+- **Vénus : une image livrée tournée d'un demi-tour** (`config/mapOrientation.HALF_TURN_SURFACE_MAPS`). Comparée à la mosaïque
+  Magellan de la NASA dans les quatre orientations, elle corrèle à 0,61 au demi-tour, sans décalage, contre 0,20 au plus
+  ailleurs. L'axe inversé de Vénus le compensait : le globe était juste, mais les noms de lieux et les carreaux
+  streamés, posés dans le repère de l'UAI, tombaient à l'opposé. La scène (`CelestialObject`) et les vignettes de partage
+  tournent désormais l'image en la posant, son fichier est inchangé, et Vénus est datée comme les autres.
+- **Les visites.** `tourLight.test.ts` exige le Soleil à plus de 10° au-dessus de chaque lieu où une visite datée descend, et
+  recalcule les hauteurs que les légendes donnent.
+- **Est et Ouest.** Le gazetteer est en longitudes EST, l'ESA donne le site de Huygens en longitude OUEST. La visite de Cassini
+  les confondait : elle plaçait le site à 120 km du centre de Shangri La, il en est à 1 207. Elle descend désormais à
+  Antilia Faculae, à 240 km du site.
+
+Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
 Conventions : date UTC passée à astronomy-engine avec la convention d'échelle de temps de `core/timeScale` ; longitude Est positive, 0 au centre de la carte ; repère de la scène = écliptique J2000 (`frames.ts`) ; le point subsolaire se mesure en repère local du maillage de surface (`worldPointToGeographic`).
 
@@ -8994,10 +9048,10 @@ Quatre visites nouvelles, des fiches de `src/registry/tours/` chargées à la de
 **Correction du lecteur, petite et générique** : `render()` ne traitait pas `setMode` ; pendant le glissement d'échelle animé, « Suivant » restait actif sur une légende vide (vu par l'e2e en mouvement non réduit, sur toute visite qui commence par `setMode`).
 
 **L'exactitude (AC4).**
-- Chaque instant, distance et vitesse des légendes est lu dans le relevé qui le porte et confronté par `src/config/tourExpeditions.test.ts` dans les quatre langues (motif numérique tolérant aux séparateurs) : survols de Voyager 1 et 2, mises en orbite de Cassini, Juno, OSIRIS-REx, contacts de Cassini (niveau de 1 bar, scène une minute avant comme la page du contact) et d'OSIRIS-REx (224 m du centre, six secondes), périjoves 1 et 66 et les intervalles 53,2 et 32,7 jours calculés sur la liste, diamètre de Bennu, latitude de Hokioi, distance de 120 km entre Shangri La (gazetteer) et le site de Huygens (ESA), recalculée.
+- Chaque instant, distance et vitesse des légendes est lu dans le relevé qui le porte et confronté par `src/config/tourExpeditions.test.ts` dans les quatre langues (motif numérique tolérant aux séparateurs) : survols de Voyager 1 et 2, mises en orbite de Cassini, Juno, OSIRIS-REx, contacts de Cassini (niveau de 1 bar, scène une minute avant comme la page du contact) et d'OSIRIS-REx (224 m du centre, six secondes), périjoves 1 et 66 et les intervalles 53,2 et 32,7 jours calculés sur la liste, diamètre de Bennu, latitude de Hokioi, distance de 240 km entre Antilia Faculae (gazetteer) et le site de Huygens (ESA), recalculée (SUPERSEDED 2026-12-24 : 120 km de Shangri La, une longitude Est lue comme Ouest).
 - **Une caméra « depuis la sonde » n'est posée que sur un segment du manifeste CENTRÉ sur le corps et couvrant l'instant** (le service y propage à deux corps autour du corps entre deux états Horizons). La mise en orbite de Cassini n'en a pas : elle tombe pendant la combustion de 96 minutes, et la visite cadre Saturne sans prétendre à la place de la sonde. Quand la sonde était plus près que la borne de 1,5 rayon, la légende le dit (test).
 - Les faits d'opération ne viennent pas de la trajectoire et sont NOMMÉS comme tels, lus aux sources le 2026-11-27 : NASA (Juno : combustion de 35 min, fin confirmée sur Terre à 03:53 UTC, PJ0 = mise en orbite ; Cassini : passage entre les anneaux F et G et combustion de 96 min, 22 orbites du Grand Final, perte de contact vers 10:31 UTC à Saturne, dernier signal 83 min plus tard ; OSIRIS-REx : poussée de huit secondes, record du plus petit objet mis en orbite, site Nightingale dans le cratère Hokioi, capsule larguée à environ 102 000 km et posée dans l'Utah à 14:52 UTC ; Voyager 2 : lancement le 20 août 1977, alignement tous les 175 ans environ, seul engin à Uranus et Neptune, Grande Tache sombre disparue des images de Hubble en 1994) et ESA (Huygens : descente de 2 h 28, site à 10,3° S, 192,3° O, premier atterrissage dans le Système solaire extérieur, sol comparé à du sable humide semé de galets de glace). Une heure de contact d'OSIRIS-REx avancée par la presse (18:08 EDT) n'a pas été confirmée à la source : elle n'est pas citée.
-- **Vu sur les captures, corrigé** : au plus près, Uranus et Neptune ne montraient presque que leur face de nuit (Voyager 2 y passait au-dessus), et la carte dont parlait la légende ne se voyait pas. Chaque arrêt est désormais en deux temps : le plus près depuis la direction de la sonde, puis la planète vue depuis la direction de la Terre, d'où Hubble l'observe (`from: "earth"`, un corps nommé, pas un angle), avec la carte datée. Et Shangri La (Titan) et Hokioi (Bennu) tombaient côté nuit : la phase de rotation de Titan, Bennu et Triton n'est pas datée (`config/datedRotation` ne porte que la Lune et Mars), donc la lumière sur le lieu n'est pas celle de la date. La légende qui suit chaque plongée sur un tel corps le dit, dans les quatre langues (règle de `tourExpeditions.test.ts`, falsifiée). La règle « depuis la sonde » ne vise que les SONDES du registre : la Terre a son propre fichier héliocentrique.
+- **Vu sur les captures, corrigé** : au plus près, Uranus et Neptune ne montraient presque que leur face de nuit (Voyager 2 y passait au-dessus), et la carte dont parlait la légende ne se voyait pas. Chaque arrêt est désormais en deux temps : le plus près depuis la direction de la sonde, puis la planète vue depuis la direction de la Terre, d'où Hubble l'observe (`from: "earth"`, un corps nommé, pas un angle), avec la carte datée. Et Hokioi (Bennu) tombait côté nuit : la phase de rotation de Bennu n'est pas datée (`config/datedRotation`), donc la lumière sur le lieu n'est pas celle de la date (Titan et Triton le sont depuis le 2026-12-24). La légende qui suit chaque plongée sur un tel corps le dit, dans les quatre langues (règle de `tourExpeditions.test.ts`, falsifiée). La règle « depuis la sonde » ne vise que les SONDES du registre : la Terre a son propre fichier héliocentrique.
 - Ce qui est représenté est dit : les nuages des géantes sont des cartes de Hubble datées (jamais de l'époque de Voyager ni de Juno), Titan, Bennu et Triton portent des surfaces de la mission elle-même (Cassini ISS infrarouge 702 m, OCAMS en niveaux de gris, mosaïque Voyager 2 en fausses couleurs), et le modèle 3D est représentatif, à une échelle de présentation.
 
 **Qualifié** : `e2e/tourExpeditions.spec.ts`, chaque expédition jouée en entier au bureau (inspection ouverte, fermée par Échap sans fermer la visite, carte rendue avec le focus sur « Pause », mode de départ rendu, adresse sans `tour`), Juno avec pause, reprise et Échap en pleine visite (mode et édition rendus), OSIRIS-REx et Juno à 390 px, Voyager en mouvement non réduit. Falsifiés : sans le garde du clavier pendant l'inspection, Échap ferme aussi la visite et la carte ne revient pas ; un chiffre, une édition ou un segment changé dans une fiche font échouer `tourExpeditions.test.ts`.
@@ -10031,7 +10085,7 @@ La mémoire de pointe du pilote est à 2 % près la même (un peu plus basse sur
 ### Intégration finale (2026-12-13, #651)
 
 - **Satellites à modèle : parité avec les sondes.** Choisir l'ISS, Hubble, Terra ou Aqua dans la couche (recherche, clic) les suit et mène à leur modèle en Explo (`ui/satelliteCard.open`, par la commande « Approcher » existante) ; en Éducatif le bouton de la fiche devient « Passer en Exploration » (geste du visiteur, l'approche part quand l'échelle vraie est établie). Un seul modèle est chargé à la fois (celui du satellite choisi ; le sujet de la présence est celui de l'ancre de suivi). Positions SGP4, trajectoires, validité des éléments et arrêt du suivi inchangés. Les scénarios de suivi gardent leurs assertions : l'ISS est DÉJÀ suivie à l'ouverture de sa fiche, et le bouton continue de basculer (`e2e/satelliteTracking.spec.ts`). 14 engins modélisés sur 14 ont l'approche automatique.
-- **Zone libre et objectif décentré.** Le cadrage ne suppose plus la fenêtre entière : `core/craftPresence.freeWindow` retire la fiche (carte en haut sur un téléphone, colonne à droite en bureau) et le bandeau de présence (affiché, ou ESTIMÉ tant qu'il ne l'est pas : constantes de `craftPresence.css`) ; l'engin est centré dans cette zone par `CameraSystem.setLensShift` (`camera.setViewOffset`, comme l'inspection) et la distance d'arrivée se calcule sur ses dimensions. Le bandeau, une fois posé, déclenche une seule remesure. L'objectif est rendu centré à la fin de la session, en Éducatif et en XR (ignoré). Falsifié : inverser le signe du décalage fait échouer deux tests.
+- **Zone libre et objectif décentré.** Le cadrage ne suppose plus la fenêtre entière : `core/craftPresence.freeWindow` retire la fiche (carte en haut sur un téléphone, colonne à droite en bureau), la carte de la visite en cours (depuis le 2026-12-24 : sans elle, à 360 x 640, Rosetta et Dawn étaient centrées derrière cette carte) et le bandeau de présence (affiché, ou ESTIMÉ tant qu'il ne l'est pas : constantes de `craftPresence.css`) ; l'engin est centré dans cette zone par `CameraSystem.setLensShift` (`camera.setViewOffset`, comme l'inspection) et la distance d'arrivée se calcule sur ses dimensions. Le bandeau, une fois posé, déclenche une seule remesure. L'objectif est rendu centré à la fin de la session, en Éducatif et en XR (ignoré). Falsifié : inverser le signe du décalage fait échouer deux tests.
 - **Angle d'observation lisible** (`core/craftView`) : parmi des directions réparties, ni par en dessous ni tout droit d'en haut, du côté du Soleil, celle qui donne la silhouette la plus large (grille 40 x 40 sur les sommets) ; la direction d'arrivée est gardée si le gain est inférieur à 10 %. Appliqué une fois, à la pose du modèle après une commande d'approche (`CameraSystem.setViewDirection`, après le vol), jamais présenté comme une attitude : la caméra reste libre. Voyager 2 : 11 % de la largeur de la fenêtre avant, 38 % après.
 - **Ressources partagées** : `disposeCraftObject(root, keep)`. glTF partage géométries, matériaux, textures et images entre noeuds ; libérer un noeud retiré (`omitCraftNodes`) libérait aussi ce qu'une partie gardée référence encore et fermait son `ImageBitmap`. Les ressources de la racine gardée sont épargnées, y compris deux textures qui partagent une `Source`. Gardes : trois tests falsifiés (`craftLoader.test.ts`) et une mesure du fichier de l'ISS (`registry/craft/craft.test.ts`). **Pourquoi l'exclusion des sept noeuds de l'ISS est justifiée** : ils flottent à y = 40,8 à 41,3 alors que le reste de la station finit à 25,8 (écart de 15 unités sur 45), pèsent 1,3 % des triangles, forment une grappe de moins du quart de la plus grande dimension, et ne partagent AUCUN maillage, matériau ni texture avec le reste (le fichier n'a aucune texture) : mesuré sur le JSON du fichier. Ce qu'on n'affirme pas : que la NASA l'ait voulu ainsi ; le registre dit « pièces flottant à l'écart ».
 - **Expérience privée sur les textures lourdes** (`scripts/experiment-craft-textures.mjs`, n'écrit que sous `.cache/`, rien de publié, aucun registre modifié ; mesures par `.cache/target-001/textures/measure.mjs`, Chromium GPU réel, trois chargements médians) :

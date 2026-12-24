@@ -27,7 +27,8 @@
       "2026-12-23"
     ],
     "nssdcaMasterCatalog": [
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-24"
     ],
     "horizonsObjectData": [
       "2026-12-23",
@@ -1562,7 +1563,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 14.1844
+          "nutPrecPm": null,
+          "pmDeg": 84.176,
+          "pmRateDegPerDay": 14.1844,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           695700,
@@ -1598,7 +1602,16 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 6.1385108
+          "nutPrecPm": [
+            0.01067257,
+            -0.00112309,
+            -0.0001104,
+            -0.00002539,
+            -0.00000571
+          ],
+          "pmDeg": 329.5988,
+          "pmRateDegPerDay": 6.1385108,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2440.53,
@@ -1622,7 +1635,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": -1.4813688
+          "nutPrecPm": null,
+          "pmDeg": 160.2,
+          "pmRateDegPerDay": -1.4813688,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           6051.8,
@@ -1646,7 +1662,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 360.9856235
+          "nutPrecPm": null,
+          "pmDeg": 190.147,
+          "pmRateDegPerDay": 360.9856235,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           6378.1366,
@@ -1707,7 +1726,37 @@
             0.000005,
             1.591274
           ],
-          "pmRateDegPerDay": 350.891982443297
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000145,
+            0.000157,
+            0.00004,
+            0.000001,
+            0.000001,
+            0.584542
+          ],
+          "pmDeg": 176.049863,
+          "pmRateDegPerDay": 350.891982443297,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           3396.19,
@@ -1763,7 +1812,26 @@
             -0.000013,
             0.000926
           ],
-          "pmRateDegPerDay": 870.536
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 284.95,
+          "pmRateDegPerDay": 870.536,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           71492,
@@ -1787,7 +1855,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 810.7939024
+          "nutPrecPm": null,
+          "pmDeg": 38.9,
+          "pmRateDegPerDay": 810.7939024,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           60268,
@@ -1811,7 +1882,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": -501.1600928
+          "nutPrecPm": null,
+          "pmDeg": 203.81,
+          "pmRateDegPerDay": -501.1600928,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           25559,
@@ -1853,7 +1927,19 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 541.1397757
+          "nutPrecPm": [
+            -0.48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 249.978,
+          "pmRateDegPerDay": 541.1397757,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           24764,
@@ -1877,7 +1963,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 56.3625225
+          "nutPrecPm": null,
+          "pmDeg": 302.695,
+          "pmRateDegPerDay": 56.3625225,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1188.3,
@@ -1929,7 +2018,24 @@
             0,
             -0.0009
           ],
-          "pmRateDegPerDay": 13.17635815
+          "nutPrecPm": [
+            3.561,
+            0.1208,
+            -0.0642,
+            0.0158,
+            0.0252,
+            -0.0066,
+            -0.0047,
+            -0.0046,
+            0.0028,
+            0.0052,
+            0.004,
+            0.0019,
+            -0.0044
+          ],
+          "pmDeg": 38.3213,
+          "pmRateDegPerDay": 13.17635815,
+          "pmQuadDegPerDay2": -1.4e-12
         },
         "radiiKm": [
           1737.4,
@@ -1963,7 +2069,16 @@
             -0.0064874,
             0.00281576
           ],
-          "pmRateDegPerDay": 1128.84475928
+          "nutPrecPm": [
+            1.42421769,
+            -0.02273783,
+            0.00410711,
+            0.00631964,
+            -1.143
+          ],
+          "pmDeg": 35.1877444,
+          "pmRateDegPerDay": 1128.84475928,
+          "pmQuadDegPerDay2": 9.536137031212154e-9
         },
         "radiiKm": [
           13,
@@ -2009,7 +2124,21 @@
             -0.0148259,
             0.0019243
           ],
-          "pmRateDegPerDay": 285.16188899
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -2.73954829,
+            -0.39968606,
+            -0.06563259,
+            -0.0291294,
+            0.0169916
+          ],
+          "pmDeg": 79.39932954,
+          "pmRateDegPerDay": 285.16188899,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           7.8,
@@ -2043,7 +2172,15 @@
             0.04,
             0.011
           ],
-          "pmRateDegPerDay": 203.4889538
+          "nutPrecPm": [
+            0,
+            0,
+            -0.085,
+            -0.022
+          ],
+          "pmDeg": 200.39,
+          "pmRateDegPerDay": 203.4889538,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1829.4,
@@ -2083,7 +2220,18 @@
             0.007,
             0.002
           ],
-          "pmRateDegPerDay": 101.3747235
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            -0.98,
+            -0.054,
+            -0.014,
+            -0.008
+          ],
+          "pmDeg": 36.022,
+          "pmRateDegPerDay": 101.3747235,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1562.6,
@@ -2121,7 +2269,17 @@
             0.186,
             0.039
           ],
-          "pmRateDegPerDay": 50.3176081
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0.033,
+            -0.389,
+            -0.082
+          ],
+          "pmDeg": 44.064,
+          "pmRateDegPerDay": 50.3176081,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2631.2,
@@ -2163,7 +2321,19 @@
             0,
             -0.004
           ],
-          "pmRateDegPerDay": 21.5710715
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0.061,
+            -0.533,
+            0,
+            -0.009
+          ],
+          "pmDeg": 259.51,
+          "pmRateDegPerDay": 21.5710715,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2410.3,
@@ -2209,7 +2379,21 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 722.631456
+          "nutPrecPm": [
+            0.76,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.01,
+            0
+          ],
+          "pmDeg": 231.67,
+          "pmRateDegPerDay": 722.631456,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           125,
@@ -2251,7 +2435,19 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 381.994555
+          "nutPrecPm": [
+            0,
+            0,
+            -13.48,
+            0,
+            -44.85,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 333.46,
+          "pmRateDegPerDay": 381.994555,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           207.8,
@@ -2275,7 +2471,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 262.7318996
+          "nutPrecPm": null,
+          "pmDeg": 6.32,
+          "pmRateDegPerDay": 262.7318996,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           256.6,
@@ -2317,7 +2516,19 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 190.6979085
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            -9.6,
+            2.23,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 8.95,
+          "pmRateDegPerDay": 190.6979085,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           538.4,
@@ -2341,7 +2552,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 131.5349316
+          "nutPrecPm": null,
+          "pmDeg": 357.6,
+          "pmRateDegPerDay": 131.5349316,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           563.4,
@@ -2383,7 +2597,19 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 79.6900478
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -3.08,
+            0,
+            0
+          ],
+          "pmDeg": 235.16,
+          "pmRateDegPerDay": 79.6900478,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           765,
@@ -2425,7 +2651,19 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 22.5769768
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 186.5855,
+          "pmRateDegPerDay": 22.5769768,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2575.15,
@@ -2459,7 +2697,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 4.5379572
+          "nutPrecPm": null,
+          "pmDeg": 355.2,
+          "pmRateDegPerDay": 4.5379572,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           745.7,
@@ -2511,7 +2752,24 @@
             0,
             0.28
           ],
-          "pmRateDegPerDay": -142.8356681
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.05,
+            0.08
+          ],
+          "pmDeg": 156.22,
+          "pmRateDegPerDay": -142.8356681,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           581.1,
@@ -2565,7 +2823,25 @@
             0,
             0.2
           ],
-          "pmRateDegPerDay": -86.8688923
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.09,
+            0,
+            0.06
+          ],
+          "pmDeg": 108.05,
+          "pmRateDegPerDay": -86.8688923,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           584.7,
@@ -2621,7 +2897,26 @@
             0,
             0.28
           ],
-          "pmRateDegPerDay": -41.3514316
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.08
+          ],
+          "pmDeg": 77.74,
+          "pmRateDegPerDay": -41.3514316,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           788.9,
@@ -2679,7 +2974,27 @@
             0,
             0.16
           ],
-          "pmRateDegPerDay": -26.7394932
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.04
+          ],
+          "pmDeg": 6.77,
+          "pmRateDegPerDay": -26.7394932,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           761.4,
@@ -2741,7 +3056,29 @@
             -0.02,
             0
           ],
-          "pmRateDegPerDay": -254.6906892
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.15,
+            -1.27,
+            0,
+            0,
+            0,
+            0,
+            -0.09,
+            0.15
+          ],
+          "pmDeg": 30.7,
+          "pmRateDegPerDay": -254.6906892,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           240.4,
@@ -2801,7 +3138,28 @@
             0,
             0
           ],
-          "pmRateDegPerDay": -61.2572637
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22.25,
+            0,
+            6.73,
+            2.05,
+            0.74,
+            0.28,
+            0.11,
+            0.05,
+            0.02,
+            0.01
+          ],
+          "pmDeg": 296.53,
+          "pmRateDegPerDay": -61.2572637,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1352.6,
@@ -2871,7 +3229,28 @@
             0,
             0
           ],
-          "pmRateDegPerDay": 320.7654228
+          "nutPrecPm": [
+            -0.48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 93.38,
+          "pmRateDegPerDay": 320.7654228,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           218,
@@ -2895,7 +3274,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 56.3625225
+          "nutPrecPm": null,
+          "pmDeg": 122.695,
+          "pmRateDegPerDay": 56.3625225,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           606,
@@ -2955,13 +3337,62 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
-          "pmRateDegPerDay": 1864.628007
+          "nutPrecPm": null,
+          "pmDeg": 274.05,
+          "pmRateDegPerDay": 1864.628007,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           26.8,
           12,
           7.6
         ]
+      },
+      "ceres": {
+        "naifId": 2000001,
+        "system": null,
+        "rotation": {
+          "poleRaDeg": [
+            291.418,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            66.764,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 170.65,
+          "pmRateDegPerDay": 952.1532,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "vesta": {
+        "naifId": 2000004,
+        "system": null,
+        "rotation": {
+          "poleRaDeg": [
+            309.031,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            42.235,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 285.39,
+          "pmRateDegPerDay": 1617.3329428,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
       }
     }
   },
@@ -5012,6 +5443,20 @@
       "nominalPowerW": null,
       "launchMassMentions": []
     },
+    "dawn": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A",
+      "retrieved": "2026-12-24",
+      "cosparId": "2007-043A",
+      "name": "Dawn",
+      "launchDate": "2007-09-27",
+      "launchVehicle": "Delta II 7925",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 725,
+      "nominalPowerW": null,
+      "launchMassMentions": [
+        "1 kg and a fueled launch mass of 1217."
+      ]
+    },
     "lucy": {
       "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2021-093A",
       "retrieved": "2026-12-23",
@@ -5091,6 +5536,13 @@
       "command": "-49",
       "name": "Lucy Spacecraft",
       "text": "Revised: Dec 01, 2026 Lucy Spacecraft / Sun -49 https://www.nasa.gov/mission_pages/lucy/main/index https://blogs.nasa.gov/lucy/ http://lucy.swri.edu/ Lucy launched 2021-Oct-16 @ 09:34 UTC from Cape Canaveral, Florida (SLC-41) on an Atlas V 401 launch vehicle. BACKGROUND: The 12-year mission will fly past seven different asteroid systems; two main belt objects and five Jupiter Trojans, two of which are known to have satellites (so at least nine objects in total). Flybys (UTC): * 2022-Oct-16 Earth gravity assist #1 (@11:04:30.75 UTC, 359.727 km altitude from surface) * 2023-Nov-01 152830 Dinkinesh (1999 VD57) 700 m diameter target-of-opportunity added Jan 24, 2023 (@16:54:41.3 UTC; 430.608 km flyby) * 2024-Dec-13 Earth gravity assist #2 (356.425 km alt. @ 04:15:45.7 UTC) * 2025-Apr-20 52246 Donaldjohanson (4 km diameter; inner main belt) 961.429 km flyby @ 17:51:16 UTC 2027-Aug-11 3548 Eurybates (64 km diameter; 1 km diameter satellite Queta; binary C-type Jupiter L4) 2027-Sep-15 15094 Polymele (21 km diameter; binary P-type; Jupiter L4) 2028-Apr-18 11351 Leucus (34 km diameter; D-type; slow rotator (466 hrs); Jupiter L4) 2028-Nov-11 21900 Orus (51 km diameter; D or C-type; possible binary; Jupiter L4) 2030-Dec-26 Earth gravity assist #3 (614.858 km altitude) 2033-Feb-27 617 Patroclus (113 km diameter; 104 km satellite (Menoetius) at 680 km separation; Jupiter L5) 2033 End-of-mission. Lucy will continue to orbit the Sun, passing through the alternating Trojan swarms for hundreds of thousands, or perhaps millions, of years. SPACECRAFT PHYSICAL CHARACTERISTICS: Width : 14.25 m (46.75 ft) Height : 7.2 m (23.6 ft), or 3.8 m w/solar panels stored Depth : 2.78 m (9.12 ft) Solar Panel diameter: 7.3 m (23.9 ft) Dry Mass (unfueled) : 821 kg (1810 lbs) Wet Mass (fueled) : 1550 kg (3417 lbs) Power : 504 watts (at furthest encounter) SCIENCE INSTRUMENTS: L'Ralph - Color visible imager (the Multi-spectral Visible Imaging Camera, MVIC, 0.4-0.85 microns) and infrared imaging spectrometer (Linear Etalon Imaging Spectral Array, LEISA, 1-3.6 microns). L'LORRI - LOng Range Reconnaissance Imager; high spatial resolution visible imager. Panchromatic, covering the wavelengths 0.35-0.85 microns L'TES - Thermal Emission Spectrometer (6-75 microns). Similar to instruments flying on OSIRIS-REx and Mars Global Surveyor. High gain antenna - Mass determination via Doppler shift tracking. TRAJECTORY: Nominal asteroid trajectories consistent with flight-project planning are available for use as observing center (with '@' prefix ) or target (drop '@'): @ 20152830 (152830 Dinkinesh (1999 VD57)) @ 20052246 (52246 Donaldjohanson) @ 20000617 (617 Patroclus) @ 20011351 (11351 Leucus) @ 920015094 (15094 Polymele, body center) @ 20021900 (21900 Orus) @ 920003548 (3548 Eurybates, body center) Maneuver plan: (m/s) TCM Name (DSM #) Date Delta-V Thrust Start Target Event/Object *TCM-02a 2-MAR-2022 1.252 17:00:00.000 DSM-1 *TCM-03 7-JUN-2022 4.205 17:00:00.000 Biased EGA-1 *TCM-04 21-JUN-2022 1.531 17:00:00.000 Biased EGA-1 *TCM-04a 3-AUG-2022 0.415 17:00:00.000 EGA-1 *TCM-08a 9-MAY-2023 3.441 17:00:00.000 Dinkinesh Encounter *TCM-08c 29-SEP-2023 0.061 17:00:00.000 Dinkinesh Encounter *DSM-2A/TCM-09A 31-JAN-2024 100.012 17:00:00.000 DSM-2B *DSM-2B/TCM-09B 3-FEB-2024 799.325 22:00:00.000 EGA-2 biased *TCM-10 24-FEB-2024 17.189 17:00:00.000 EGA-2 biased *TCM-10a 19-MAR-2024 0.838 16:00:00.000 EGA-2 *TCM-10b 14-MAY-2024 0.247 17:00:00.000 EGA-2 *TCM-11 13-NOV-2024 0.089 17:00:00.000 EGA-2 *MEF-1 24-JAN-2025 2.315 17:00:00.000 Dj Encounter *TCM-16 13-APR-2025 0.068 17:00:00.000 Dj Encounter *MEF-2 2-MAR-2026 2.293 17:00:00.000 Eurybates (w/DSM-3) DSM-3/TCM-18 3-APR-2027 313.104 23:30:00.000 Eurybates Encounter TCM-22 19-AUG-2027 0.014 17:00:00.000 Polymele Encounter DSM-4/TCM-24 28-SEP-2027 123.065 17:00:00.000 Leucus Encounter DSM-5/TCM-29 01-JUL-2028 278.607 17:00:00.000 Orus Encounter TCM-33 25-Nov-2028 65.113 21:00:00.000 EGA-3 TCM-37a 26-JUN-2031 1.425 17:00:00.000 PM Encounter (* above denotes a completed event as of this trajectory update) Post-launch trajectory from navigation (begins after booster separation). Data fit through 2026-Nov-22, prediction thereafter: NOTE: Only the reference trajectory through 2033 will be updated when revised instead of presenting more-frequent but short-term local OD reconstructions. Name Start (TDB) Stop (TDB) --------------------------------------------------- ----------- ----------- lcy_211016_330313_260731_OD100-R-DSM3-P-TCM37a-P_v3 2021-Oct-16 2033-Mar-13"
+    },
+    "dawn": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-203'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-24",
+      "command": "-203",
+      "name": "Dawn Spacecraft",
+      "text": "Revised: Jan 03, 2019 Dawn Spacecraft (interplanetary) / (Sun) -203 http://dawn.jpl.nasa.gov/ END OF MISSION: The Dawn mission was completed when scheduled communication with the DSN did not occur on Oct 31 and Nov 01 of 2018. It is believed that after 11 years and 6.9 billion km, the spacecraft ran out of hydrazine fuel as expected and is no longer able to control pointing of the solar panels toward the Sun or antenna toward the Earth. It is expected to remain in orbit around Ceres for the next 20 years, with a 99% chance of remaining for 50 years, but no further tracking from Earth is possible. The trajectory here includes a prediction for Dawn's orbit extending 25 years after End-of-Mission (EOM). However, this prediction does not reflect delta-V perturbations caused by any EOM safing events. No credible models of thruster firings were recovered, nor was sufficient tracking data available to reconstruct the EOM event. NOTE: To obtain an ephemeris of Dawn with respect to Vesta or Ceres, set the coordinate center to @2000004 or @2000001 respectively. MISSION DESCRIPTION: Dawn's goal is to characterize the conditions and processes of the solar system's earliest epoch by investigating in detail Ceres and Vesta, two of the largest protoplanets remaining intact since formation. KEY EVENTS (nominal pre-launch plan): Launch: Sep 27, 2007 7:34 a.m. EDT (14 min. into window) Mars gravity assist: Feb 18, 2009 00:28:00 UTC (3945.4 km from center) Vesta arrival: Jul 16, 2011 (Earth->Vesta= 2.8 billion km) Vesta departure: Sep 5, 2012 Ceres arrival: Mar 5, 2015 (Vesta->Ceres= 1.6 billion km) (Earth->Ceres= 4.9 billion km) End of primary mission: ~Jul 2015 End of Mission : Oct 31, 2018 Launch: Delta II Heavy 2925H-9.5, including Star 48 upper stage Cape Canaveral Air Force Station, Florida Launch Complex 17-B Launch window: One per day, 19 to 44 minutes each. SPACECRAFT Dimensions : 1.64 m long, 1.27 m wide, 1.77 m high Weight : 1217.7 kg (total for launch). Breakdown: 747.1 kg (spacecraft), 425 kg (xenon propellant), 45.6 kg (hydrazine propellant), Solar array : Two 8.3 x 2.3 m panels (63 kg each) 10 kw combined output (depending on distance from Sun) 20 m long, tip-to-tip when deployed Power storage: 35 amp-hour nickel hydrogen battery SPACECRAFT INSTRUMENTS: 1. Framing Camera : visual imaging 2. Visual and Infrared Spectrometer : spectral imaging 3. Gamma Ray and Neutron Spectrometer: measure surface elemental abundances PROPULSION Dawn uses 3 ion thrusters to reach Vesta once separated from the Delta II. It will use the thrusters to spiral to lower altitudes on Vesta, leave Vesta, cruise to Ceres, and spiral to a low altitude orbit at Ceres. Weight : 8.9 kg each Dimensions : 33 cm long, 41 cm diameter Specific impulse : 3100 s Thrust : 19-91 mN Acceleration : 0-60 mph in 4 days Operational time : 2000 days of thrust (entire mission) SPACECRAFT TRAJECTORY (begins ~4 minutes after 3rd stage separation): Trajectories from JPL Navigation Team: Start End ----------------------------------------- ----------- ----------- Final reconstruction from tracking data 2007-Sep-27 2018-Oct-31 Prediction 2018-Oct-31 2043-Oct-29"
     },
     "dart": {
       "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-135'&OBJ_DATA=YES&MAKE_EPHEM=NO",

@@ -60,6 +60,13 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 16,
+    // La trajectoire que Dawn a mesurée (2026-12-24), et seulement là où l'en-tête d'Horizons la dit tirée de
+    // ses données : ailleurs `2000001` sert une ancienne solution au sol, 76 km à côté de la nôtre en 2008.
+    primary: {
+      target: '2000001',
+      insideJdTdb: 2457388.5,
+      between: ['2012-01-01', '2067-01-08'],
+    },
   },
   {
     name: 'eris',
@@ -125,6 +132,12 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 8,
+    // Même règle que Cérès : 6 km d'écart en 2012, quand Dawn volait à 480 km du centre.
+    primary: {
+      target: '2000004',
+      insideJdTdb: 2455927.5,
+      between: ['2010-01-01', '2018-01-23'],
+    },
   },
   {
     name: 'pallas',
@@ -967,6 +980,17 @@ const BODIES = [
     stopTime: '2034-09-03',
     stepDays: PROBE_EVENT_STEP_DAYS,
   },
+  {
+    // Horizons la sert dès le 2007-09-27 et la PRÉDIT jusqu'en 2043 en orbite de Cérès, en prévenant que les
+    // événements de la fin de mission n'y sont pas. Le fichier s'arrête où finit la reconstruction.
+    name: 'dawn',
+    target: '-203',
+    expectedName: 'dawn',
+    center: 'sun',
+    startTime: '2007-09-28',
+    stopTime: '2018-10-31',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
   // OBJETS INTERSTELLAIRES (2026-10-08) : la solution d'Horizons, accélérations non
   // gravitationnelles comprises, au lieu du seul modèle à deux corps des éléments (122 919 km
   // d'écart au périhélie de 1I, 0,3 % de sa distance au Soleil). Bornes = la fenêtre affichée,
@@ -1407,8 +1431,16 @@ async function overlayPrimary(body, rows, stepDays) {
     throw new Error(
       `${body.name}: le primaire ${target} n'est pas servi au JD ${inside}`
     );
-  const low = await coverageEdge(body, target, inside, first);
-  const high = await coverageEdge(body, target, inside, last);
+  // `between` : l'intervalle où l'en-tête d'Horizons dit la trajectoire tirée des données de la mission. Sans lui,
+  // les bords sont ceux que le service couvre.
+  const [low, high] = body.primary.between
+    ? body.primary.between.map(
+        (day) => Date.parse(day) / 86_400_000 + 2440587.5
+      )
+    : [
+        await coverageEdge(body, target, inside, first),
+        await coverageEdge(body, target, inside, last),
+      ];
   const from = first + Math.ceil((low - first) / stepDays) * stepDays;
   const to = first + Math.floor((high - first) / stepDays) * stepDays;
   const primary = parseVectors(

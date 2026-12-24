@@ -913,7 +913,8 @@ async function naifRotation() {
     const radii = scalars[`BODY${target.id}_RADII`] ?? null;
     if (radii !== null && (radii.length !== 3 || radii.some((r) => !(r > 0))))
       throw new Error(`noyau PCK : rayons illisibles pour ${body}`);
-    const radiiKm = radii;
+    // `rotationOnly` : la raison pour laquelle ces rayons-là ne dessinent pas le corps.
+    const radiiKm = target.rotationOnly ? null : radii;
     if (!pole) {
       bodies[body] = {
         naifId: target.id,
@@ -937,7 +938,10 @@ async function naifRotation() {
         poleDecDeg: scalars[`BODY${target.id}_POLE_DEC`],
         nutPrecRa: scalars[`BODY${target.id}_NUT_PREC_RA`] ?? null,
         nutPrecDec: scalars[`BODY${target.id}_NUT_PREC_DEC`] ?? null,
+        nutPrecPm: scalars[`BODY${target.id}_NUT_PREC_PM`] ?? null,
+        pmDeg: pm[0],
         pmRateDegPerDay: pm[1],
+        pmQuadDegPerDay2: pm[2] ?? 0,
       },
       radiiKm,
     };

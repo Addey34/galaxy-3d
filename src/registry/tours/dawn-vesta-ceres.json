@@ -1,0 +1,154 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "dawn-vesta-ceres",
+  "title": {
+    "en": "Dawn: Vesta, then Ceres",
+    "fr": "Dawn : Vesta, puis Cérès",
+    "es": "Dawn: Vesta y después Ceres",
+    "pt-BR": "Dawn: Vesta e depois Ceres"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "dawn",
+      "event": "flyby",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "dawn",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "18 February 2009, 00:27:58 UTC. Launched on 27 September 2007, NASA’s Dawn passes 3,939 km from the centre of Mars, at 5.31 km/s. On the way, the planet’s gravity tilts its path from 1.8° to 6.2°: the orbit of the asteroid Vesta, its goal, is tilted by 7.1°. Its ion engine, weak but tireless, does the rest of the journey.",
+        "fr": "18 février 2009, 00:27:58 UTC. Lancée le 27 septembre 2007, la sonde Dawn de la NASA passe à 3 939 km du centre de Mars, à 5,31 km/s. Au passage, la gravité de la planète incline sa route de 1,8° à 6,2° : l’orbite de l’astéroïde Vesta, son but, est inclinée de 7,1°. Son moteur ionique, faible mais infatigable, fait le reste du chemin.",
+        "es": "18 de febrero de 2009, 00:27:58 UTC. Lanzada el 27 de septiembre de 2007, la sonda Dawn de la NASA pasa a 3 939 km del centro de Marte, a 5,31 km/s. De paso, la gravedad del planeta inclina su ruta de 1,8° a 6,2°: la órbita del asteroide Vesta, su meta, está inclinada 7,1°. Su motor iónico, débil pero incansable, hace el resto del camino.",
+        "pt-BR": "18 de fevereiro de 2009, 00:27:58 UTC. Lançada em 27 de setembro de 2007, a sonda Dawn da NASA passa a 3 939 km do centro de Marte, a 5,31 km/s. De passagem, a gravidade do planeta inclina sua rota de 1,8° para 6,2°: a órbita do asteroide Vesta, seu objetivo, é inclinada em 7,1°. Seu motor iônico, fraco mas incansável, faz o resto do caminho."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "dawn",
+      "event": "orbit-insertion",
+      "body": "vesta"
+    },
+    {
+      "kind": "flyTo",
+      "body": "vesta",
+      "from": "dawn",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 July 2011, 04:51:01 UTC. Vesta captures Dawn, 16,292 km from its centre, at 46 m/s. There is no big braking burn: the ion engine pushes without a break from 13 to 17 July, and at this second Dawn no longer has enough energy to leave. It is the first spacecraft to orbit a body of the main asteroid belt. The camera is much closer than the spacecraft.",
+        "fr": "16 juillet 2011, 04:51:01 UTC. Vesta retient Dawn, à 16 292 km de son centre, à 46 m/s. Pas de grand coup de frein : le moteur ionique pousse sans s’arrêter du 13 au 17 juillet, et à cette seconde Dawn n’a plus assez d’énergie pour repartir. C’est la première sonde en orbite autour d’un corps de la ceinture principale d’astéroïdes. La caméra est bien plus près que la sonde.",
+        "es": "16 de julio de 2011, 04:51:01 UTC. Vesta retiene a Dawn, a 16 292 km de su centro, a 46 m/s. No hay un gran frenazo: el motor iónico empuja sin detenerse del 13 al 17 de julio, y en este segundo Dawn ya no tiene energía suficiente para marcharse. Es la primera sonda en órbita alrededor de un cuerpo del cinturón principal de asteroides. La cámara está mucho más cerca que la sonda.",
+        "pt-BR": "16 de julho de 2011, 04:51:01 UTC. Vesta retém a Dawn, a 16 292 km do seu centro, a 46 m/s. Não há uma grande freada: o motor iônico empurra sem parar de 13 a 17 de julho, e neste segundo a Dawn já não tem energia suficiente para ir embora. É a primeira sonda em órbita de um corpo do cinturão principal de asteroides. A câmera está muito mais perto que a sonda."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Rheasilvia",
+      "frameKm": 600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Rheasilvia, an impact basin 450 km wide (IAU) on a body 523 km wide. NASA says the peak at its centre rises 19 to 26 km. The shape and the surface you see were made from Dawn’s own pictures. Dawn stayed for more than a year, then set off again for another world.",
+        "fr": "Rheasilvia, un bassin d’impact large de 450 km (UAI) sur un corps large de 523 km. D’après la NASA, le pic en son centre monte de 19 à 26 km. La forme et la surface que vous voyez ont été faites avec les images de Dawn elle-même. Elle est restée plus d’un an, puis est repartie vers un autre monde.",
+        "es": "Rheasilvia, una cuenca de impacto de 450 km de ancho (UAI) en un cuerpo de 523 km de ancho. Según la NASA, el pico de su centro se eleva de 19 a 26 km. La forma y la superficie que ve se hicieron con las imágenes de la propia Dawn. Se quedó más de un año y luego partió de nuevo hacia otro mundo.",
+        "pt-BR": "Rheasilvia, uma bacia de impacto com 450 km de largura (UAI) em um corpo com 523 km de largura. Segundo a NASA, o pico no seu centro se eleva de 19 a 26 km. A forma e a superfície que você vê foram feitas com as imagens da própria Dawn. Ela ficou mais de um ano e depois partiu de novo rumo a outro mundo."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "dawn",
+      "event": "orbit-insertion",
+      "body": "ceres"
+    },
+    {
+      "kind": "flyTo",
+      "body": "ceres",
+      "from": "dawn",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 March 2015, 12:46:53 UTC. Ceres captures Dawn in its turn, 61,104 km from its centre, at 45 m/s. NASA announced the capture at about 12:39 UTC, some 61,000 km away. Dawn is the first spacecraft to orbit a dwarf planet, and the first to have orbited two worlds beyond the Earth. The camera is much closer than the spacecraft.",
+        "fr": "6 mars 2015, 12:46:53 UTC. Cérès retient Dawn à son tour, à 61 104 km de son centre, à 45 m/s. La NASA a annoncé la capture vers 12:39 UTC, à environ 61 000 km. Dawn est la première sonde en orbite autour d’une planète naine, et la première à avoir tourné autour de deux mondes au-delà de la Terre. La caméra est bien plus près que la sonde.",
+        "es": "6 de marzo de 2015, 12:46:53 UTC. Ceres retiene a su vez a Dawn, a 61 104 km de su centro, a 45 m/s. La NASA anunció la captura hacia las 12:39 UTC, a unos 61 000 km. Dawn es la primera sonda en órbita alrededor de un planeta enano, y la primera que ha orbitado dos mundos más allá de la Tierra. La cámara está mucho más cerca que la sonda.",
+        "pt-BR": "6 de março de 2015, 12:46:53 UTC. Ceres, por sua vez, retém a Dawn, a 61 104 km do seu centro, a 45 m/s. A NASA anunciou a captura por volta das 12:39 UTC, a cerca de 61 000 km. A Dawn é a primeira sonda em órbita de um planeta anão, e a primeira a ter orbitado dois mundos além da Terra. A câmera está muito mais perto que a sonda."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2016-06-28T04:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Occator",
+      "frameKm": 150
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "28 June 2016, 04:00 UTC. Occator, a crater 92 km wide (IAU), holds the brightest area on Ceres: deposits of carbonates and other salts, says NASA. Dawn took these pictures between December 2015 and September 2016, from about 375 km up.",
+        "fr": "28 juin 2016, 04:00 UTC. Occator, un cratère large de 92 km (UAI), porte la zone la plus brillante de Cérès : des dépôts de carbonates et d’autres sels, d’après la NASA. Dawn a pris ces images entre décembre 2015 et septembre 2016, à environ 375 km d’altitude.",
+        "es": "28 de junio de 2016, 04:00 UTC. Occator, un cráter de 92 km de ancho (UAI), contiene la zona más brillante de Ceres: depósitos de carbonatos y otras sales, según la NASA. Dawn tomó estas imágenes entre diciembre de 2015 y septiembre de 2016, a unos 375 km de altitud.",
+        "pt-BR": "28 de junho de 2016, 04:00 UTC. Occator, uma cratera com 92 km de largura (UAI), abriga a área mais brilhante de Ceres: depósitos de carbonatos e outros sais, segundo a NASA. A Dawn tirou estas imagens entre dezembro de 2015 e setembro de 2016, a cerca de 375 km de altitude."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-06-15T05:30:00Z"
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "dawn"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 June 2018, 05:30 UTC. Dawn above Ceres. NASA’s model is shown at a presentation scale, not at its real size, and in an illustrative orientation. In reality its solar arrays span 19.7 m.",
+        "fr": "15 juin 2018, 05:30 UTC. Dawn au-dessus de Cérès. Le modèle de la NASA est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative. En vrai, ses panneaux solaires mesurent 19,7 m d’un bout à l’autre.",
+        "es": "15 de junio de 2018, 05:30 UTC. Dawn sobre Ceres. El modelo de la NASA se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa. En realidad, sus paneles solares miden 19,7 m de punta a punta.",
+        "pt-BR": "15 de junho de 2018, 05:30 UTC. A Dawn acima de Ceres. O modelo da NASA é mostrado em uma escala de apresentação, não em seu tamanho real, e em uma orientação ilustrativa. Na realidade, seus painéis solares medem 19,7 m de ponta a ponta."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "In its last months, Dawn skims Ceres every 27 hours: here 510 km from its centre, 40 km above its average radius.",
+        "fr": "Dans ses derniers mois, Dawn frôle Cérès toutes les 27 heures : ici à 510 km de son centre, soit 40 km au-dessus de son rayon moyen.",
+        "es": "En sus últimos meses, Dawn roza Ceres cada 27 horas: aquí a 510 km de su centro, es decir, 40 km por encima de su radio medio.",
+        "pt-BR": "Em seus últimos meses, a Dawn passa rente a Ceres a cada 27 horas: aqui a 510 km do seu centro, ou seja, 40 km acima do seu raio médio."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "On 31 October 2018, Dawn misses its radio appointment: it has no fuel left to point itself. It is still circling Ceres in silence, and NASA gives it a 99% chance of staying there for 50 years. Galaxy stops its path on that day, because what follows is only a prediction. The times, distances and speeds come from the JPL Horizons trajectory; the pictures of both worlds come from the mission itself.",
+        "fr": "Le 31 octobre 2018, Dawn manque son rendez-vous radio : elle n’a plus de carburant pour s’orienter. Elle tourne toujours autour de Cérès, en silence, et la NASA lui donne 99 % de chances d’y rester 50 ans. Galaxy arrête sa route ce jour-là, parce que la suite n’est qu’une prédiction. Les instants, les distances et les vitesses viennent de la trajectoire de JPL Horizons ; les images des deux mondes viennent de la mission elle-même.",
+        "es": "El 31 de octubre de 2018, Dawn falta a su cita por radio: ya no tiene combustible para orientarse. Sigue girando en silencio alrededor de Ceres, y la NASA le da un 99 % de probabilidades de quedarse allí 50 años. Galaxy detiene su ruta ese día, porque lo que sigue es solo una predicción. Los instantes, las distancias y las velocidades vienen de la trayectoria de JPL Horizons; las imágenes de los dos mundos vienen de la propia misión.",
+        "pt-BR": "Em 31 de outubro de 2018, a Dawn falta ao seu encontro por rádio: não tem mais combustível para se orientar. Ela continua girando em silêncio ao redor de Ceres, e a NASA lhe dá 99% de chance de ficar lá por 50 anos. A Galaxy interrompe sua rota nesse dia, porque o que vem depois é só uma previsão. Os instantes, as distâncias e as velocidades vêm da trajetória do JPL Horizons; as imagens dos dois mundos vêm da própria missão."
+      }
+    }
+  ]
+}

@@ -642,7 +642,7 @@ redistribution bundle.
 ## Spacecraft 3D models and the Draco decoder
 
 - **Spacecraft models** under `public/assets/models/craft/` from the GitHub repository (ISS, James Webb Space Telescope, Juno, Voyager,
-  Cassini-Huygens, Hubble Space Telescope (A), Terra, Aqua (B), Parker Solar Probe, Rosetta, OSIRIS-REx): NASA 3D Resources, repository `nasa/NASA-3D-Resources`
+  Cassini-Huygens, Hubble Space Telescope (A), Terra, Aqua (B), Parker Solar Probe, Rosetta, OSIRIS-REx, Dawn): NASA 3D Resources, repository `nasa/NASA-3D-Resources`
   at a pinned commit, copied byte for byte. The repository README states the assets are "free and without
   copyright", and NASA's Images and Media Usage Guidelines (read on 2026-11-23) say content used to render
   3D models is generally not subject to copyright in the United States. No endorsement by NASA is implied.

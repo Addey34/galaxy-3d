@@ -144,6 +144,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "dawn",
+      "body": "mars",
+      "closestAt": "2009-02-18T00:27:58Z",
+      "closestKm": 3939,
+      "speedKmS": 5.31,
+      "solution": "dawn_final",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "rosetta",
       "body": "earth",
       "closestAt": "2009-11-13T07:45:40Z",
@@ -730,6 +740,24 @@
       "body": "earth",
       "planAt": "2021-11-24T23:29:00.000Z",
       "reason": "departure"
+    },
+    {
+      "probe": "dawn",
+      "body": "earth",
+      "planAt": "2007-09-28T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "dawn",
+      "body": "vesta",
+      "planAt": "2011-12-18T16:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "dawn",
+      "body": "ceres",
+      "planAt": "2018-08-30T04:44:00.000Z",
+      "reason": "phase"
     },
     {
       "probe": "europa-clipper",

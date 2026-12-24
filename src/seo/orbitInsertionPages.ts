@@ -242,6 +242,13 @@ const TEXT = {
     'pt-BR':
       'A sonda freia por muito tempo: de {from} a {to}, ou seja, {duration}, sua energia em relação a {body} cai sem interrupção, muito mais rápido do que no resto do dia. A gravidade sozinha não faz isso: é uma queima, e este instante cai dentro dela.',
   },
+  steadyBurn: {
+    en: 'The spacecraft pushes for days, with an engine that is weak but hardly ever stops: from {from} to {to}, {duration}, its energy relative to {body} falls hour after hour, far faster than during the pauses just before and just after. Gravity alone does not do that: it is a burn, and this instant falls within it.',
+    fr: 'La sonde pousse pendant des jours, avec un moteur faible mais qui ne s’arrête presque pas : du {from} au {to}, soit {duration}, son énergie par rapport à {body} baisse heure après heure, bien plus vite que pendant les pauses juste avant et juste après. La seule gravité ne fait pas cela : c’est une poussée, et cet instant tombe pendant elle.',
+    es: 'La sonda empuja durante días, con un motor débil pero que casi nunca se detiene: del {from} al {to}, es decir, {duration}, su energía respecto a {body} baja hora tras hora, mucho más rápido que durante las pausas justo antes y justo después. La sola gravedad no hace eso: es un encendido, y este instante cae dentro de él.',
+    'pt-BR':
+      'A sonda empurra durante dias, com um motor fraco mas que quase não para: de {from} a {to}, ou seja, {duration}, sua energia em relação a {body} cai hora após hora, muito mais rápido do que nas pausas logo antes e logo depois. A gravidade sozinha não faz isso: é uma queima, e este instante cai dentro dela.',
+  },
   noManoeuvre: {
     en: 'No manoeuvre is detected on this trajectory: the spacecraft is captured by gravity alone.',
     fr: 'Aucune manœuvre n’est détectée sur cette trajectoire : la sonde est capturée par la seule gravité.',
@@ -366,8 +373,9 @@ function distance(value: number, locale: Locale): string {
 }
 
 /**
- * Une vitesse : en km/s au centième, ou en cm/s quand elle passe sous le mètre par seconde, où
- * « 0,00 km/s » se lirait comme un arrêt (Bennu : 6 cm/s, 67P : 16 cm/s). Partagée avec
+ * Une vitesse : en km/s au centième, en m/s sous 100 m/s, où ce centième ne garde qu'un chiffre (Dawn à
+ * Vesta : 46 m/s), et en cm/s sous le mètre par seconde, où « 0,00 km/s » se lirait comme un arrêt
+ * (Bennu : 6 cm/s, 67P : 16 cm/s). Partagée avec
  * `surfaceContactPages.ts`.
  */
 export function speed(valueKmS: number, locale: Locale): string {
@@ -376,8 +384,9 @@ export function speed(valueKmS: number, locale: Locale): string {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     }).format(value);
+  if (valueKmS >= 0.1) return `${format(valueKmS, 2)} km/s`;
   return valueKmS >= 0.001
-    ? `${format(valueKmS, 2)} km/s`
+    ? `${format(valueKmS * 1000, 0)} m/s`
     : `${format(valueKmS * 100_000, 0)} cm/s`;
 }
 
@@ -438,10 +447,14 @@ function insertionPage(
     ? Math.round((Date.parse(thrust.to) - Date.parse(thrust.from)) / 60_000)
     : 0;
   const noImpulse = thrust
-    ? fill(TEXT.longBurn[locale], {
+    ? // Au-delà d'une journée, la poussée est lue à l'heure, entre deux pauses (`burnAround` du générateur).
+      fill((lasted < 1440 ? TEXT.longBurn : TEXT.steadyBurn)[locale], {
         from: edge(thrust.from),
         to: edge(thrust.to),
-        duration: `${Math.floor(lasted / 60)} h ${lasted % 60} min`,
+        duration:
+          lasted < 1440
+            ? `${Math.floor(lasted / 60)} h ${lasted % 60} min`
+            : `${lasted / 60} h`,
         body,
       })
     : TEXT.noManoeuvre[locale];

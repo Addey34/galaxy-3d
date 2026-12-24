@@ -105,10 +105,10 @@
       {
         "name": "Kraken Mare",
         "note": {
-          "en": "A sea of liquid hydrocarbons near the north pole. NASA says Titan is the only world in the solar system other than Earth with stable liquid on its surface. Titan’s rotation is not dated in the scene: the place may appear on the night side.",
-          "fr": "Une mer d’hydrocarbures liquides près du pôle nord. La NASA indique que Titan est le seul monde du Système solaire, hors la Terre, à porter du liquide stable en surface. La rotation de Titan n’est pas datée dans la scène : le lieu peut apparaître côté nuit.",
-          "es": "Un mar de hidrocarburos líquidos cerca del polo norte. La NASA indica que Titán es el único mundo del Sistema Solar, aparte de la Tierra, con líquido estable en la superficie. La rotación de Titán no está fechada en la escena: el lugar puede aparecer en el lado nocturno.",
-          "pt-BR": "Um mar de hidrocarbonetos líquidos perto do polo norte. A NASA diz que Titã é o único mundo do Sistema Solar, além da Terra, com líquido estável na superfície. A rotação de Titã não é datada na cena: o local pode aparecer no lado noturno."
+          "en": "A sea of liquid hydrocarbons near the north pole. NASA says Titan is the only world in the solar system other than Earth with stable liquid on its surface. In the depth of the northern winter the Sun no longer rises here.",
+          "fr": "Une mer d’hydrocarbures liquides près du pôle nord. La NASA indique que Titan est le seul monde du Système solaire, hors la Terre, à porter du liquide stable en surface. Au cœur de l’hiver du nord, le Soleil ne s’y lève plus.",
+          "es": "Un mar de hidrocarburos líquidos cerca del polo norte. La NASA indica que Titán es el único mundo del Sistema Solar, aparte de la Tierra, con líquido estable en la superficie. En pleno invierno del norte, el Sol deja de salir aquí.",
+          "pt-BR": "Um mar de hidrocarbonetos líquidos perto do polo norte. A NASA diz que Titã é o único mundo do Sistema Solar, além da Terra, com líquido estável na superfície. No auge do inverno do norte, o Sol deixa de nascer aqui."
         },
         "sources": [
           {
@@ -124,10 +124,10 @@
       {
         "name": "Ligeia Mare",
         "note": {
-          "en": "Titan’s second-largest sea. Measurement by Cassini radar: about 170 m deep, the first depth of an open body of liquid determined on another world. The place may appear on the night side: Titan’s rotation is not dated in the scene.",
-          "fr": "La deuxième plus grande mer de Titan. Mesure du radar de Cassini : environ 170 m de profondeur, la première profondeur d’une étendue de liquide à l’air libre déterminée sur un autre monde. Le lieu peut apparaître côté nuit : la rotation de Titan n’est pas datée dans la scène.",
-          "es": "El segundo mar más grande de Titán. Medición del radar de Cassini: unos 170 m de profundidad, la primera profundidad de una masa de líquido abierta determinada en otro mundo. El lugar puede aparecer en el lado nocturno: la rotación de Titán no está fechada en la escena.",
-          "pt-BR": "O segundo maior mar de Titã. Medição do radar da Cassini: cerca de 170 m de profundidade, a primeira profundidade de uma massa aberta de líquido determinada em outro mundo. O local pode aparecer no lado noturno: a rotação de Titã não é datada na cena."
+          "en": "Titan’s second-largest sea. Measurement by Cassini radar: about 170 m deep, the first depth of an open body of liquid determined on another world. In the depth of the northern winter the Sun no longer rises here.",
+          "fr": "La deuxième plus grande mer de Titan. Mesure du radar de Cassini : environ 170 m de profondeur, la première profondeur d’une étendue de liquide à l’air libre déterminée sur un autre monde. Au cœur de l’hiver du nord, le Soleil ne s’y lève plus.",
+          "es": "El segundo mar más grande de Titán. Medición del radar de Cassini: unos 170 m de profundidad, la primera profundidad de una masa de líquido abierta determinada en otro mundo. En pleno invierno del norte, el Sol deja de salir aquí.",
+          "pt-BR": "O segundo maior mar de Titã. Medição do radar da Cassini: cerca de 170 m de profundidade, a primeira profundidade de uma massa aberta de líquido determinada em outro mundo. No auge do inverno do norte, o Sol deixa de nascer aqui."
         },
         "sources": [
           {

@@ -161,7 +161,7 @@ describe('guetteur des trajectoires de sondes', () => {
     expect(isLonger(...parker, at('2029-02-01'))).toBe(true);
   });
 
-  it('une mission finie n’alerte plus, et son fichier s’arrête à sa vraie fin : DART à l’impact', () => {
+  it('une mission finie n’alerte plus, et son fichier s’arrête à sa vraie fin : DART à l’impact, Dawn à la fin de la reconstruction', () => {
     // Horizons laisse DART posée sur Dimorphos jusqu'en 2099 : sans cette liste, une fausse alarme par semaine.
     const { bodies } = JSON.parse(
       readFileSync(
@@ -179,11 +179,15 @@ describe('guetteur des trajectoires de sondes', () => {
         }
       >;
     };
-    expect(Object.keys(ENDED)).toEqual(['dart']);
+    expect(Object.keys(ENDED)).toEqual(['dart', 'dawn']);
     const { startJdTdb, stepDays, sampleCount } = bodies['dart']!;
     const end = startJdTdb + stepDays * (sampleCount - 1);
     const impact = bodies['dimorphos']!.impulses![0]!;
     expect(Math.abs(end - impact) * 86_400).toBeLessThan(1);
+    // Dawn : l'en-tête d'Horizons (« Final reconstruction from tracking data … 2018-Oct-31 »), au jour près.
+    const dawn = bodies['dawn']!;
+    const dawnEnd = dawn.startJdTdb + dawn.stepDays * (dawn.sampleCount - 1);
+    expect((dawnEnd - 2440587.5) * 86_400_000).toBe(Date.UTC(2018, 9, 31));
   });
 
   it('ne compare que des nœuds que le fichier et Horizons couvrent tous les deux', () => {
