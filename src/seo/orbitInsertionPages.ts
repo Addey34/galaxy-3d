@@ -373,8 +373,9 @@ function distance(value: number, locale: Locale): string {
 }
 
 /**
- * Une vitesse : en km/s au centième, ou en cm/s quand elle passe sous le mètre par seconde, où
- * « 0,00 km/s » se lirait comme un arrêt (Bennu : 6 cm/s, 67P : 16 cm/s). Partagée avec
+ * Une vitesse : en km/s au centième, en m/s sous 100 m/s, où ce centième ne garde qu'un chiffre (Dawn à
+ * Vesta : 46 m/s), et en cm/s sous le mètre par seconde, où « 0,00 km/s » se lirait comme un arrêt
+ * (Bennu : 6 cm/s, 67P : 16 cm/s). Partagée avec
  * `surfaceContactPages.ts`.
  */
 export function speed(valueKmS: number, locale: Locale): string {
@@ -383,8 +384,9 @@ export function speed(valueKmS: number, locale: Locale): string {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     }).format(value);
+  if (valueKmS >= 0.1) return `${format(valueKmS, 2)} km/s`;
   return valueKmS >= 0.001
-    ? `${format(valueKmS, 2)} km/s`
+    ? `${format(valueKmS * 1000, 0)} m/s`
     : `${format(valueKmS * 100_000, 0)} cm/s`;
 }
 

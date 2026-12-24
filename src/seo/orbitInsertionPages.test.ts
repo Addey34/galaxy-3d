@@ -17,6 +17,7 @@ import {
   orbitInsertionSlug,
   type OrbitInsertionPageInputs,
   type OrbitInsertionRecord,
+  speed,
 } from './orbitInsertionPages';
 
 /**
@@ -134,6 +135,13 @@ describe('le relevé des mises en orbite', () => {
         orbitInsertionSlug(insertion)
       ).toBeLessThanOrEqual(60);
     }
+  });
+
+  it('écrit chaque vitesse dans l’unité qui la garde lisible', () => {
+    expect(speed(17.756, 'fr')).toBe('17,76 km/s');
+    expect(speed(0.58243, 'en')).toBe('0.58 km/s');
+    expect(speed(0.0460683, 'fr')).toBe('46 m/s');
+    expect(speed(0.00006, 'es')).toBe('6 cm/s');
   });
 
   it('la sonde est liée : sa vitesse est sous la libération à sa distance', () => {
