@@ -1,5 +1,5 @@
 {
-  "$comment": "Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.",
+  "$comment": "Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute, ou à l’heure quand elle dépasse la journée : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.",
   "source": "NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; masses du catalogue de Galaxy",
   "insertions": [
     {
@@ -35,6 +35,23 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "dawn",
+      "body": "vesta",
+      "at": "2011-07-16T04:51:01Z",
+      "distanceKm": 16292.093,
+      "speedKmS": 0.0460683,
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2011-07-13T21:00:00Z",
+        "to": "2011-07-17T03:00:00Z"
+      },
+      "massRelativeUncertainty": 1.7352791813165686e-7,
+      "massSensitivitySeconds": 0,
+      "solution": "dawn_final",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "rosetta",
       "body": "churyumov-gerasimenko",
       "at": "2014-09-10T09:01:28Z",
@@ -49,6 +66,23 @@
       "solution": "rosetta_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "dawn",
+      "body": "ceres",
+      "at": "2015-03-06T12:46:53Z",
+      "distanceKm": 61104.3,
+      "speedKmS": 0.04527566,
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2015-03-02T18:00:00Z",
+        "to": "2015-03-13T02:00:00Z"
+      },
+      "massRelativeUncertainty": 0.00001437047729145244,
+      "massSensitivitySeconds": 67,
+      "solution": "dawn_final",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "juno",

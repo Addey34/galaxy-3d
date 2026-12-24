@@ -81,6 +81,7 @@
     "es": "Jupiter Icy Moons Explorer",
     "pt-BR": "Jupiter Icy Moons Explorer"
   },
+  "dawn": { "en": "Dawn", "fr": "Dawn", "es": "Dawn", "pt-BR": "Dawn" },
   "lucy": { "en": "Lucy", "fr": "Lucy", "es": "Lucy", "pt-BR": "Lucy" },
   "dart": { "en": "DART", "fr": "DART", "es": "DART", "pt-BR": "DART" },
   "psyche-spacecraft": { "en": "Psyche spacecraft", "fr": "Sonde Psyche", "es": "Sonda Psyche", "pt-BR": "Sonda Psyche" },

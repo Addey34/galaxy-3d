@@ -71,6 +71,9 @@
     "exomars-tgo": {
       "instrumentHosts": ["urn:esa:psa:context:instrument_host:spacecraft.tgo"]
     },
+    "dawn": {
+      "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.dawn"]
+    },
     "lucy": {
       "instrumentHosts": ["urn:nasa:pds:context:instrument_host:spacecraft.lucy"]
     },

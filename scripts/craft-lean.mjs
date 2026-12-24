@@ -2,8 +2,8 @@
 /**
  * LES VARIANTES « LÉGÈRES » DES MODÈLES D'ENGINS (GAL-SPACECRAFT-ASSET-EXCELLENCE-002).
  *
- * Sept fichiers de la NASA portent des textures dont le poids est dominé par des PNG de repli (Cassini, Hubble, Aqua, Parker,
- * Rosetta : 77 à 86 % du fichier, jamais décodés par un navigateur qui lit le WebP) ou par des PNG sans équivalent WebP
+ * Huit fichiers de la NASA portent des textures dont le poids est dominé par des PNG de repli (Cassini, Hubble, Aqua, Parker,
+ * Rosetta, Dawn : 77 à 86 % du fichier, jamais décodés par un navigateur qui lit le WebP) ou par des PNG sans équivalent WebP
  * (New Horizons, ExoMars). `<id>-lean.glb` est dérivé de l'ORIGINAL, qui reste en place, inchangé, servi aux navigateurs qui ne
  * décodent pas le WebP (`core/webpSupport`) :
  *   - les PNG de repli des textures `EXT_texture_webp` sont retirés (octets WebP d'origine conservés tels quels, avec perte
@@ -63,6 +63,7 @@ export const LEAN_IDS = [
   'hubble-a',
   'rosetta',
   'parker-solar-probe',
+  'dawn',
 ];
 
 export const TRANSFORMATION =
@@ -221,6 +222,14 @@ if (process.argv[1]?.endsWith('craft-lean.mjs')) {
       }
       continue;
     }
+    // Une variante PUBLIÉE est scellée : la redériver avec une autre version de `sharp` changerait des octets déjà en ligne.
+    if (
+      entry.lean?.published &&
+      entry.lean.derivedFrom.sha256 === entry.sha256 &&
+      fs.existsSync(leanLocation(file)) &&
+      sha256(fs.readFileSync(leanLocation(file))) === entry.lean.sha256
+    )
+      continue;
     const bytes = await rewrite(original, VARIANTS['webp-lossless']);
     const problems = await leanProblems(original, bytes);
     if (problems.length) {

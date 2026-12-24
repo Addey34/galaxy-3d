@@ -214,6 +214,32 @@
         "KHR_draco_mesh_compression"
       ]
     },
+    "dawn": {
+      "sourceUrl": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Dawn/Dawn.glb",
+      "bytes": 927020,
+      "sha256": "411249aed791994b6a2014894ad6bd7ca0445dbcf6d5342af9edc5df988f04b7",
+      "triangles": 32096,
+      "meshes": 8,
+      "materials": 6,
+      "images": 6,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "lean": {
+        "file": "dawn-lean",
+        "bytes": 192840,
+        "sha256": "8351b44a59924849e8b3f428867cb269ae5f6c6c5a0e920572d499cc6e8c3230",
+        "triangles": 32096,
+        "requires": "EXT_texture_webp",
+        "published": true,
+        "derivedFrom": {
+          "sha256": "411249aed791994b6a2014894ad6bd7ca0445dbcf6d5342af9edc5df988f04b7",
+          "bytes": 927020
+        },
+        "transformation": "Images dédoublonnées ; PNG de repli des textures WebP retirés (octets WebP de la NASA conservés) ; PNG sans équivalent WebP retranscodés en WebP sans perte, pixels RGBA identiques vérifiés image par image ; EXT_texture_webp requise ; aucun octet de géométrie, aucun noeud, aucun matériau modifié."
+      }
+    },
     "new-horizons": {
       "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/n/New_Horizons.glb",
       "repository": "science.nasa.gov/3d-resources",

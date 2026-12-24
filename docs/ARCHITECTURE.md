@@ -7057,6 +7057,35 @@ procédure du paragraphe précédent suffit pour une sonde neuve ; ce qui suit e
 - **L'élision française** (`core/frenchElision.ts`) : « Survol de Uranus », « Mise en orbite de ExoMars » étaient en ligne.
   La règle s'applique au gabarit rempli, une fois pour toutes les pages (`renderDocPage`) et pour `t()`.
 
+### Dawn : deux mondes au moteur ionique (2026-12-24)
+
+Vesta et Cérès portaient déjà les cartes de Dawn, sans la sonde. Sa trajectoire est close : reconstruite du 28 septembre
+2007 au 31 octobre 2018, puis Horizons la prolonge sans mesure. Le fichier s'arrête donc là, et `ENDED` de
+`check-trajectory-coverage.mjs` l'exempte de l'alarme « plus long ailleurs ».
+
+- **`primary` peut porter un intervalle** (`between`). Horizons sert l'orbite que la mission a donnée à Vesta et à Cérès
+  sous un autre numéro (2000004, 2000001), bien au-delà des années où elle vaut mieux que la solution au sol. Le générateur
+  la pose de 2010 à début 2018 pour Vesta, de 2012 à début 2067 pour Cérès. Les deux mondes étaient dessinés 1 à 6 km à
+  côté de l'orbite suivie par la sonde ; ils y sont maintenant.
+- **Une poussée de plusieurs jours.** `longBurn` cherchait un freinage de quelques heures. Il essaie d'abord la minute sur
+  12 h de chaque côté, puis l'heure sur 30 jours : 78 h à Vesta, 248 h à Cérès, entre deux pauses. Le relevé d'Europa
+  Clipper n'en est pas changé. La page le dit par un texte à part (`steadyBurn`), parce que rien n'y freine brusquement.
+- **Liée d'un cheveu.** L'énergie glisse sous zéro au lieu d'y sauter : à la première seconde liée, la vitesse est celle de
+  la libération à l'arrondi près, et `orbitInsertionPages.test.ts` compte cet arrondi. L'instant dépend donc de la masse
+  retenue (67 s à Cérès, publié dans `massSensitivitySeconds`).
+- **Un pas de 30 min, et son prix.** Les deux phases tiennent leur borne à ce pas seulement : 3,8 Mo sur l'origine des
+  données, demandés par fenêtres. C'est le nouveau pic de `playbackBudget.test.ts`, qui en tient le chiffre : un lien à
+  10 Mbit/s ne lit plus un an par seconde pendant ces deux périodes, et n'est pas ralenti ailleurs.
+- **Le relevé des rencontres se complète sonde par sonde.** `measure-flybys.mjs --write --only <sonde>` reprend les autres
+  du relevé en place, et refuse si le fichier de l'une d'elles a changé depuis.
+- **La période se lit entre deux passages au plus bas.** Si près de Cérès, l'orbite calculée sur un seul instant donne 20 h
+  au lieu de 27 : `missionTours.test.ts` mesure le tour réel.
+- **La lumière des deux descentes est la vraie.** Occator tombait en pleine nuit et Rheasilvia à demi : les deux mondes ont
+  reçu leur axe et leur rotation publiés (§ « La phase de rotation des corps à modèle IAU »), et `missionTours.test.ts` exige
+  un Soleil entre 20 et 60° de hauteur aux deux lieux.
+- **Le modèle 3D** vient du dépôt de la NASA, au commit épinglé des autres. La variante allégée est dérivée une fois et
+  scellée : `craft-lean.mjs` ne redérive plus une variante déjà publiée, et `import-craft-models.mjs` garde son bloc.
+
 ### Vague 2 : Dimorphos et Menoetius, deux satellites de petits corps (2026-10-04)
 
 Les deux premières lunes du catalogue dont le parent est un petit corps. Mêmes règles que les
@@ -8015,10 +8044,16 @@ Une plongée sur un lieu nommé (`ui/placeDive`, au clic sur un nom du gazetteer
 
 ## La phase de rotation des corps à modèle IAU (GAL-IMMERSION-001)
 
-La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation`. Deux voies seulement :
+La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation`. Trois voies seulement :
 
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
 - **Corps de `config/datedRotation.ts`** (Lune, Mars) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
+- **Cérès et Vesta** (`PUBLISHED_ROTATIONS` du même fichier, 2026-12-24) : astronomy-engine ne les connaît pas, leur modèle
+  vient du noyau NAIF. Il donne l'axe ET la phase. Sans lui, un petit corps penche de la bonne obliquité dans une direction
+  arbitraire : le pôle sud de Vesta était en hiver en juillet 2011, quand Dawn l'a photographié en plein été, et aucune heure
+  n'éclairait Rheasilvia. `datedSurfaceRotation.test.ts` tient les deux à moins de 1° en longitude et 0,1° en latitude du point
+  subsolaire d'Horizons, en temps TDB (Vesta tourne de 1,3° en 69 s). **Reste à faire** : les lunes dont le même noyau
+  publie un modèle (Io, Titan, Encelade, Triton…) ont l'axe de leur planète et une phase arbitraire.
 
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Un corps en rotation rétrograde (main gauche autour du pôle IAU) est refusé par `getPrimeMeridianDirection`.
 

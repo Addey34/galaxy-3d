@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-24T02:43:36.344Z",
+  "generatedAt": "2026-12-24T04:58:22.236Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -11,12 +11,17 @@
   },
   "bodies": {
     "ceres": {
-      "file": "ceres.765cf11d98c0.bin",
+      "file": "ceres.d2741ab89138.bin",
       "target": "1;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 16,
-      "sampleCount": 4589
+      "sampleCount": 4589,
+      "primary": {
+        "target": "2000001",
+        "fromJdTdb": 2455932.5,
+        "toJdTdb": 2476012.5
+      }
     },
     "eris": {
       "file": "eris.33a6e623b447.bin",
@@ -408,12 +413,17 @@
       }
     },
     "vesta": {
-      "file": "vesta.92479d3cb61c.bin",
+      "file": "vesta.cbecfeffd9e0.bin",
       "target": "4;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 8,
-      "sampleCount": 9177
+      "sampleCount": 9177,
+      "primary": {
+        "target": "2000004",
+        "fromJdTdb": 2455204.5,
+        "toJdTdb": 2458140.5
+      }
     },
     "pallas": {
       "file": "pallas.92fd794974cb.bin",
@@ -3265,6 +3275,72 @@
       "sampleCount": 4,
       "segmentOf": "psyche-spacecraft",
       "flyby": true
+    },
+    "dawn": {
+      "file": "dawn.51805e803457.bin",
+      "target": "-203",
+      "center": "sun",
+      "startJdTdb": 2454371.5,
+      "stepDays": 1,
+      "sampleCount": 4052
+    },
+    "dawn--earth-2007-09-28": {
+      "file": "dawn--earth-2007-09-28.b568fb8a919b.bin",
+      "target": "-203",
+      "center": "earth",
+      "startJdTdb": 2454371.5,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "dawn",
+      "flyby": true
+    },
+    "dawn--mars-2009-02-18": {
+      "file": "dawn--mars-2009-02-18.8e2a5af5b7a5.bin",
+      "target": "-203",
+      "center": "mars",
+      "startJdTdb": 2454879.375,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "dawn",
+      "flyby": true
+    },
+    "dawn--vesta-2011-12-18": {
+      "file": "dawn--vesta-2011-12-18.9d8d2ad1dd1f.bin",
+      "target": "-203",
+      "center": "vesta",
+      "startJdTdb": 2455773.5,
+      "stepDays": 0.020833333333333332,
+      "sampleCount": 18721,
+      "segmentOf": "dawn"
+    },
+    "dawn--ceres-2018-08-30": {
+      "file": "dawn--ceres-2018-08-30.01b451119e38.bin",
+      "target": "-203",
+      "center": "ceres",
+      "startJdTdb": 2457164.458333333,
+      "stepDays": 0.020833333333333332,
+      "sampleCount": 60385,
+      "segmentOf": "dawn"
+    },
+    "dawn--ceres-2018-08-30-2018-08-19-22h14": {
+      "file": "dawn--ceres-2018-08-30-2018-08-19-22h14.145a458dacec.bin",
+      "target": "-203",
+      "center": "ceres",
+      "startJdTdb": 2458350.426388889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 14,
+      "segmentOf": "dawn",
+      "detail": true
+    },
+    "dawn--ceres-2018-08-30-2018-10-30-22h14": {
+      "file": "dawn--ceres-2018-08-30-2018-10-30-22h14.a849a818335f.bin",
+      "target": "-203",
+      "center": "ceres",
+      "startJdTdb": 2458422.426388889,
+      "stepDays": 0.006944444444444444,
+      "sampleCount": 11,
+      "segmentOf": "dawn",
+      "detail": true
     }
   }
 }

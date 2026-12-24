@@ -153,12 +153,30 @@ const firstBound = (rows, massKg) =>
  * lit l'énergie relative minute par minute, douze heures de part et d'autre : la poussée est la suite
  * de minutes, autour de la mise en orbite, où l'énergie baisse à plus du quart de son rythme à cet
  * instant (la convention des épisodes de `measure-flybys.mjs`). Si ce rythme n'est pas dix fois celui
- * du reste de la journée, ou si la baisse touche un bord, il n'y a pas de poussée à dire.
+ * de ce qui l'encadre, ou si la baisse touche un bord, il n'y a pas de poussée à dire.
+ *
+ * UN MOTEUR IONIQUE POUSSE DES JOURS ENTIERS : la baisse de Dawn touche les deux bords de la journée,
+ * et la page aurait dit d'elle aussi « capturée par la seule gravité ». On relit alors l'énergie heure
+ * par heure, trente jours de part et d'autre. Mesuré le 2026-12-24 : 78 h de poussée autour de la
+ * capture par Vesta, 248 h autour de celle par Cérès, entre deux pauses où l'énergie bouge plus de
+ * cent fois moins vite.
  */
 async function longBurn(probe, body, atMs, massKg) {
-  const half = 12 * 3_600_000;
-  const mid = Math.round(atMs / 60_000) * 60_000;
-  const { rows } = await relative(probe, body, mid - half, mid + half, '1440');
+  return (
+    (await burnAround(probe, body, atMs, massKg, 12 * HOUR, 60_000)) ??
+    (await burnAround(probe, body, atMs, massKg, 30 * DAY, HOUR))
+  );
+}
+
+async function burnAround(probe, body, atMs, massKg, half, stepMs) {
+  const mid = Math.round(atMs / stepMs) * stepMs;
+  const { rows } = await relative(
+    probe,
+    body,
+    mid - half,
+    mid + half,
+    String((2 * half) / stepMs)
+  );
   const drops = rows
     .slice(1)
     .map(
@@ -172,8 +190,12 @@ async function longBurn(probe, body, atMs, massKg) {
   while (a > 0 && drops[a - 1] > floor) a--;
   while (b + 1 < drops.length && drops[b + 1] > floor) b++;
   if (a === 0 || b === drops.length - 1) return null;
-  const outside = drops
-    .filter((_, i) => i < a || i > b)
+  // Ce qui encadre : les deux calmes, jusqu'à la poussée d'avant et à celle d'après.
+  let before = a - 1;
+  let after = b + 1;
+  while (before > 0 && drops[before - 1] <= floor) before--;
+  while (after + 1 < drops.length && drops[after + 1] <= floor) after++;
+  const outside = [...drops.slice(before, a), ...drops.slice(b + 1, after + 1)]
     .map(Math.abs)
     .sort((x, y) => x - y);
   if (drops[k] < 10 * outside[outside.length >> 1]) return null;
@@ -343,7 +365,7 @@ excluded.sort((a, b) =>
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.',
+      'Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute, ou à l’heure quand elle dépasse la journée : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; masses du catalogue de Galaxy',
     insertions,

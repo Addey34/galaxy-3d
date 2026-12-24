@@ -8,7 +8,9 @@ import { craftModelFor } from './craftModels';
 import type { TourStep } from '@/core/tourEngine';
 import { MISSION_DATE_TOLERANCE_MS } from '@/core/missionEvents';
 import { KM_PER_AU } from '@/core/scaleTransition';
+import { EphemerisService } from '@/core/EphemerisService';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
+import { PUBLISHED_ROTATIONS } from './datedRotation';
 import {
   EPHEMERIS_SEGMENTS,
   MISSION_INDEX,
@@ -56,6 +58,7 @@ const MISSION_TOURS = [
   'hayabusa2-ryugu-return',
   'hera-didymos',
   'lucy-trojans',
+  'dawn-vesta-ceres',
 ] as const;
 /** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
 const MODELLESS_TOURS = [
@@ -142,6 +145,7 @@ const insertionFile = readJson<{
     at: string;
     distanceKm: number;
     speedKmS: number;
+    thrust?: { from: string; to: string };
   }[];
 }>('src/seo/orbitInsertions.json').insertions;
 const contactFile = readJson<{
@@ -244,7 +248,20 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
             (e.measuredFrom === 'mission' || e.body === 'patroclus') &&
             Date.parse(e.closestAt) === at!.getTime()
         );
-        if (measured || (step.from === 'dart' && step.body === 'dimorphos'))
+        // Les captures de Dawn au moteur ionique tombent avant ses segments : leur test, plus bas, tient la
+        // distance de la scène à celle du relevé.
+        const capture = insertionFile.some(
+          (e) =>
+            e.probe === 'dawn' &&
+            e.probe === step.from &&
+            e.body === step.body &&
+            Date.parse(e.at) === at!.getTime()
+        );
+        if (
+          measured ||
+          capture ||
+          (step.from === 'dart' && step.body === 'dimorphos')
+        )
           return;
         const jd = jdTdb(at!, 0);
         const covering = Object.entries(EPHEMERIS_SEGMENTS).filter(
@@ -548,6 +565,168 @@ describe('ExoMars TGO : l’instant calculé tombe dans la combustion de l’ESA
       (Date.parse(event.at) - Date.parse('2016-10-16T14:42:00Z')) / day
     ).toBeLessThan(3.5);
     expectEverywhere(id, '14:42');
+  });
+});
+
+describe('Dawn : deux mondes l’un après l’autre, au moteur ionique', () => {
+  const id = 'dawn-vesta-ceres';
+  const service = horizonsServiceFromDisk();
+  const mars = flybyFile.find((e) => e.probe === 'dawn' && e.body === 'mars')!;
+
+  /** Inclinaison sur l'écliptique (le plan XZ de la scène) de l'orbite suivie, lue sur deux positions à un jour d'écart. */
+  const inclinationDeg = (name: string, iso: string): number => {
+    const a = service.getHeliocentricAU(name, new Date(iso))!;
+    const b = service.getHeliocentricAU(name, new Date(Date.parse(iso) + day))!;
+    const normal = a.clone().cross(b).normalize();
+    return (Math.acos(Math.abs(normal.y)) * 180) / Math.PI;
+  };
+
+  it('Mars : l’instant, la distance, la vitesse, et ce que le passage change à la route', () => {
+    expectEverywhere(id, clock(mars.closestAt));
+    expectEverywhere(id, numberPattern(mars.closestKm, 0));
+    expectEverywhere(id, numberPattern(mars.speedKmS, 2));
+    // Témoin d'une autre source : le catalogue de la NASA (NSSDCA) écrit 00:27:58 UT, à 542 km de la surface.
+    expect(clock(mars.closestAt)).toBe('00:27:58');
+    expect(Math.abs(mars.closestKm - 3396.2 - 542)).toBeLessThan(1);
+    expect(mars.closestAt.slice(0, 10)).toBe('2009-02-18');
+    for (const [name, at] of [
+      ['dawn', '2009-02-10T00:00:00Z'],
+      ['dawn', '2009-02-26T00:00:00Z'],
+      ['vesta', '2009-02-18T00:00:00Z'],
+    ] as const)
+      expectEverywhere(
+        id,
+        new RegExp(`${numberPattern(inclinationDeg(name, at), 1).source}°`)
+      );
+  });
+
+  it('les deux captures : instant, distance, vitesse du relevé, et la poussée qui les porte', () => {
+    for (const body of ['vesta', 'ceres']) {
+      const e = insertionOf('dawn', body);
+      expect(eventOf(id, 'dawn', 'orbit-insertion', { body }).at).toBe(e.at);
+      expectEverywhere(id, clock(e.at));
+      expectEverywhere(id, numberPattern(e.distanceKm, 0));
+      expectEverywhere(
+        id,
+        new RegExp(`(?<!\\d)${(e.speedKmS * 1000).toFixed(0)}[\\u00a0 ]m/s`)
+      );
+      // La scène dessine la sonde là où le relevé la mesure : la caméra peut regarder depuis elle.
+      const at = new Date(e.at);
+      const servedKm =
+        service
+          .getHeliocentricAU('dawn', at)!
+          .distanceTo(service.getHeliocentricAU(body, at)!) * KM_PER_AU;
+      expect(Math.abs(servedKm / e.distanceKm - 1), body).toBeLessThan(0.005);
+      // Un moteur ionique : la poussée dure plus d'un jour de chaque côté, jamais une impulsion.
+      const [from, to] = [e.thrust!.from, e.thrust!.to].map(Date.parse);
+      expect(Date.parse(e.at) - from!).toBeGreaterThan(20 * 3_600_000);
+      expect(to! - Date.parse(e.at)).toBeGreaterThan(20 * 3_600_000);
+    }
+    const vesta = insertionOf('dawn', 'vesta').thrust!;
+    expect([vesta.from.slice(0, 10), vesta.to.slice(0, 10)]).toEqual([
+      '2011-07-13',
+      '2011-07-17',
+    ]);
+    // L'annonce de la NASA : 4 h 39 du matin, heure du Pacifique (UTC-8), à environ 61 000 km.
+    const ceres = insertionOf('dawn', 'ceres');
+    expect(
+      Math.abs(Date.parse(ceres.at) - Date.parse('2015-03-06T12:39:00Z'))
+    ).toBeLessThan(10 * 60_000);
+    expect(Math.abs(ceres.distanceKm / 61_000 - 1)).toBeLessThan(0.01);
+    expectEverywhere(id, '12:39');
+  });
+
+  it('les tailles des deux lieux et des deux mondes, et les dates des images de Cérès', () => {
+    for (const [body, place] of [
+      ['vesta', 'Rheasilvia'],
+      ['ceres', 'Occator'],
+    ] as const) {
+      const named = readJson<{ name: string; diameterKm: number }[]>(
+        `public/assets/gazetteer/${body}.json`
+      ).find((n) => n.name === place)!;
+      expectEverywhere(id, numberPattern(named.diameterKm, 0));
+    }
+    expectEverywhere(id, numberPattern(radiusOf('vesta') * 2, 0));
+    const { acquired } = readJson<{ acquired: { interval: string[][] } }>(
+      'src/registry/products/tilesets/ceres-dawn-fc-lamo-clear-global-234ppd.json'
+    );
+    expect(acquired.interval[0]!.map((d) => d.slice(0, 7))).toEqual([
+      '2015-12',
+      '2016-09',
+    ]);
+  });
+
+  it('les deux lieux où la visite descend sont au soleil à l’heure de la scène', () => {
+    // Occator était en pleine nuit à la première version, et Rheasilvia à demi. L'axe et la phase des deux mondes
+    // sont tenus contre Horizons par `datedSurfaceRotation.test.ts`.
+    const ephemeris = new EphemerisService();
+    const steps = script(id).steps;
+    let body = '';
+    let dives = 0;
+    steps.forEach((step, index) => {
+      if (step.kind === 'flyTo') body = step.body;
+      if (step.kind !== 'diveTo') return;
+      dives += 1;
+      const date = sceneDateAt(steps, index)!;
+      const model = PUBLISHED_ROTATIONS.get(body)!;
+      const place = readJson<{ name: string; lat: number; lon: number }[]>(
+        `public/assets/gazetteer/${body}.json`
+      ).find((n) => n.name === step.place)!;
+      const [lat, lon] = [place.lat, place.lon].map((x) => (x * Math.PI) / 180);
+      const north = ephemeris.getPublishedPole(model);
+      const meridian = ephemeris.getPublishedMeridian(model, date);
+      const east = north.clone().cross(meridian);
+      const up = meridian
+        .multiplyScalar(Math.cos(lat!) * Math.cos(lon!))
+        .addScaledVector(east, Math.cos(lat!) * Math.sin(lon!))
+        .addScaledVector(north, Math.sin(lat!));
+      const sun = service.getHeliocentricAU(body, date)!.clone().negate();
+      const heightDeg = (Math.asin(up.dot(sun.normalize())) * 180) / Math.PI;
+      expect(heightDeg, step.place).toBeGreaterThan(20);
+      expect(heightDeg, step.place).toBeLessThan(60);
+    });
+    expect(dives).toBe(2);
+  });
+
+  it('les derniers passages rasants, la taille réelle et la fin de la trajectoire', () => {
+    const at = script(id).steps.findLast((s) => s.kind === 'jumpToDate')!;
+    const date = (at as Extract<TourStep, { kind: 'jumpToDate' }>).date;
+    const segment = Object.keys(EPHEMERIS_SEGMENTS).find((name) =>
+      /^dawn--ceres-\d{4}-\d\d-\d\d$/.test(name)
+    )!;
+    const distanceKm = (minutes: number): number =>
+      segmentOrbitAt(
+        segment,
+        new Date(date.getTime() + minutes * 60_000),
+        32.184 + 37,
+        bodies.get('ceres')!.realData!.massKg!
+      ).distanceKm;
+    const lowest = distanceKm(0);
+    expectEverywhere(id, numberPattern(lowest, 0));
+    expectEverywhere(id, numberPattern(lowest - radiusOf('ceres'), 0));
+    // La durée d'un tour se lit entre deux passages au plus bas : si près de Cérès, dont le champ n'est pas
+    // celui d'une sphère, l'orbite calculée sur un seul instant donnerait 20 h.
+    let next = 20 * 60;
+    for (let m = next; m <= 34 * 60; m += 5)
+      if (distanceKm(m) < distanceKm(next)) next = m;
+    expectEverywhere(id, numberPattern(next / 60, 0));
+    // C'est bien le bas de l'orbite, à la minute près.
+    for (const minutes of [-30, 30])
+      expect(distanceKm(minutes)).toBeGreaterThan(lowest);
+    const span = craftModelFor('dawn')!.dimensions!.find(
+      (d) => d.id === 'solarArraySpan'
+    )!;
+    expectEverywhere(id, numberPattern(span.valueM, 1));
+    const { startJdTdb, stepDays, sampleCount } = EPHEMERIS_SEGMENTS['dawn']!;
+    expect(startJdTdb + stepDays * (sampleCount - 1)).toBe(
+      jdTdb(new Date('2018-10-31T00:00:00Z'), 0)
+    );
+    // L'en-tête d'Horizons, relu par `pnpm facts:snapshot`.
+    const header = readJson<{
+      horizonsObjectData: Record<string, { text: string }>;
+    }>('src/config/factSources.snapshot.json').horizonsObjectData['dawn']!.text;
+    expect(header).toContain('99% chance of remaining for 50 years');
+    expect(header).toContain('Oct 31 and Nov 01 of 2018');
   });
 });
 

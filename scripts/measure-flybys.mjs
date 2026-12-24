@@ -37,7 +37,12 @@
  * (`pnpm ephemeris:generate`) y LIT les rencontres pour lesquelles il écrit un segment.
  *
  * Réponses Horizons en cache dans `.cache/flyby-accuracy/` ; `--offline` refuse le réseau.
- * `--only <sonde,…>` limite la mesure (et interdit `--write`, qui écrirait une liste partielle).
+ * `--only <sonde,…>` limite la mesure. Avec `--write`, les rencontres des AUTRES sondes sont reprises du
+ * relevé en place, à condition que leur fichier n'ait pas changé depuis (`files` du relevé, sinon refus) :
+ * ajouter une sonde ne remesure plus les vingt autres (7 s au lieu de dix minutes). Témoin, le relevé
+ * complet du 2026-12-24 : mêmes 102 rencontres, même plan. Seule différence, il ajoute aux sondes dont les
+ * segments sont livrés depuis leur dernier relevé le vecteur de contrôle du pire écart servi. Quand c'est le
+ * fichier d'un CORPS rencontré qui change, nommer les sondes qui l'approchent.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -103,10 +108,6 @@ const option = (flag) => {
 const ONLY = option('--only')?.split(',').filter(Boolean) ?? null;
 const OFFLINE = argv.includes('--offline');
 const WRITE = argv.includes('--write');
-if (WRITE && ONLY)
-  throw new Error(
-    '--write avec --only écrirait une liste partielle des rencontres'
-  );
 
 const manifest = JSON.parse(
   readFileSync(join(ROOT, 'public/assets/ephemerides/manifest.json'), 'utf8')
@@ -117,6 +118,18 @@ const order = JSON.parse(
 const { targets, centers } = JSON.parse(
   readFileSync(join(ROOT, 'scripts/validation-targets.json'), 'utf8')
 );
+
+/** Le relevé en place, dont `--write --only` reprend les autres sondes ; `null` pour un relevé complet. */
+const carried = WRITE && ONLY ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+if (carried)
+  for (const probe of order)
+    if (
+      !ONLY.includes(probe) &&
+      carried.files[probe] !== manifest.bodies[probe]?.file
+    )
+      throw new Error(
+        `--write --only : le relevé en place ne couvre pas le fichier actuel de ${probe}, à nommer aussi`
+      );
 
 // ─────────────────────────── Horizons, avec cache disque ───────────────────────────
 
@@ -1697,6 +1710,48 @@ console.log(
 );
 
 if (WRITE) {
+  const measured = encounters.map((e) => ({
+    probe: e.probe,
+    planet: e.planet,
+    from: dateOfUtJd(e.fromJd).toISOString(),
+    to: dateOfUtJd(e.toJd).toISOString(),
+    closestKm: e.closestKm,
+    closestAt: e.closestAt,
+    ...(e.plan
+      ? {
+          segment: {
+            name: e.plan.name,
+            kind: e.plan.kind,
+            from: e.plan.from,
+            to: e.plan.to,
+            stepMinutes: e.plan.stepMinutes,
+            ...(e.plan.impulses ? { impulses: e.plan.impulses } : {}),
+            ...(e.plan.relativeTo ? { relativeTo: e.plan.relativeTo } : {}),
+            ...(e.plan.withoutMargin ? { withoutMargin: true } : {}),
+            ...(e.plan.details
+              ? {
+                  details: e.plan.details.map((d) => ({
+                    name: d.name,
+                    from: d.from,
+                    to: d.to,
+                    stepMinutes: d.stepMinutes,
+                    ...(d.impulses ? { impulses: d.impulses } : {}),
+                  })),
+                }
+              : {}),
+          },
+        }
+      : {}),
+    ...(e.note ? { note: e.note } : {}),
+    ...(e.unresolved ? { unresolved: e.unresolved } : {}),
+    reference: e.reference,
+  }));
+  const records = carried
+    ? [
+        ...carried.encounters.filter((e) => !ONLY.includes(e.probe)),
+        ...measured,
+      ].sort((a, b) => a.probe.localeCompare(b.probe))
+    : measured;
   const document = {
     $comment:
       'Écrit par `pnpm ephemeris:flybys --write` (scripts/measure-flybys.mjs), jamais à la main. ' +
@@ -1708,47 +1763,12 @@ if (WRITE) {
     maxShare: MAX_SHARE,
     segmentShare: SEGMENT_SHARE,
     files: Object.fromEntries(
-      [...new Set(encounters.map((e) => e.probe))].map((p) => [
+      [...new Set(records.map((e) => e.probe))].map((p) => [
         p,
         manifest.bodies[p].file,
       ])
     ),
-    encounters: encounters.map((e) => ({
-      probe: e.probe,
-      planet: e.planet,
-      from: dateOfUtJd(e.fromJd).toISOString(),
-      to: dateOfUtJd(e.toJd).toISOString(),
-      closestKm: e.closestKm,
-      closestAt: e.closestAt,
-      ...(e.plan
-        ? {
-            segment: {
-              name: e.plan.name,
-              kind: e.plan.kind,
-              from: e.plan.from,
-              to: e.plan.to,
-              stepMinutes: e.plan.stepMinutes,
-              ...(e.plan.impulses ? { impulses: e.plan.impulses } : {}),
-              ...(e.plan.relativeTo ? { relativeTo: e.plan.relativeTo } : {}),
-              ...(e.plan.withoutMargin ? { withoutMargin: true } : {}),
-              ...(e.plan.details
-                ? {
-                    details: e.plan.details.map((d) => ({
-                      name: d.name,
-                      from: d.from,
-                      to: d.to,
-                      stepMinutes: d.stepMinutes,
-                      ...(d.impulses ? { impulses: d.impulses } : {}),
-                    })),
-                  }
-                : {}),
-            },
-          }
-        : {}),
-      ...(e.note ? { note: e.note } : {}),
-      ...(e.unresolved ? { unresolved: e.unresolved } : {}),
-      reference: e.reference,
-    })),
+    encounters: records,
   };
   // Un vecteur par ligne : le fichier se relit, et un diff de régénération reste lisible.
   const text = JSON.stringify(document, null, 1).replace(
