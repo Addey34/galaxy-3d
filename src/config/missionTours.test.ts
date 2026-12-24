@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Raycaster, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { TOUR_SCRIPTS } from './tourScripts';
 import { CELESTIAL_CONFIG } from './bodies';
@@ -11,6 +12,7 @@ import { KM_PER_AU } from '@/core/scaleTransition';
 import { EphemerisService } from '@/core/EphemerisService';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
+import { shapeMesh } from './shapeMeshFixture';
 import {
   EPHEMERIS_SEGMENTS,
   MISSION_INDEX,
@@ -59,6 +61,10 @@ const MISSION_TOURS = [
   'hera-didymos',
   'lucy-trojans',
   'dawn-vesta-ceres',
+  'galileo-jupiter',
+  'messenger-mercury',
+  'near-shoemaker-eros',
+  'stardust-wild-2',
 ] as const;
 /** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
 const MODELLESS_TOURS = [
@@ -239,13 +245,13 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
         if (!probes.has(step.from)) return;
         const at = sceneDateAt(steps, index);
         expect(at, `étape ${index}`).not.toBeNull();
-        // Les cibles astéroïdes de Lucy passent hors de tout segment : `flybyPages.test.ts` tient la
-        // scène à 4 km près de la distance mesurée. L'arrivée de DART a son propre test plus bas.
+        // Les corps qu'une mission est allée voir passent hors de tout segment : `flybyPages.test.ts`
+        // tient la scène à 4 km près de la distance mesurée (8 km pour Tempel 1). L'arrivée de DART a son propre test plus bas.
         const measured = flybyFile.some(
           (e) =>
             e.probe === step.from &&
             e.body === step.body &&
-            (e.measuredFrom === 'mission' || e.body === 'patroclus') &&
+            (e.measuredFrom !== 'centre' || e.body === 'patroclus') &&
             Date.parse(e.closestAt) === at!.getTime()
         );
         // Les captures de Dawn au moteur ionique tombent avant ses segments : leur test, plus bas, tient la
@@ -727,6 +733,309 @@ describe('Dawn : deux mondes l’un après l’autre, au moteur ionique', () => 
     }>('src/config/factSources.snapshot.json').horizonsObjectData['dawn']!.text;
     expect(header).toContain('99% chance of remaining for 50 years');
     expect(header).toContain('Oct 31 and Nov 01 of 2018');
+  });
+});
+
+/**
+ * QUATRE MISSIONS FINIES (2026-12-24). Chaque nombre d'une légende est relu dans le relevé, le fichier servi ou le
+ * modèle ; les chiffres de la NASA (lus sur ses pages le 2026-12-24) sont confrontés à la trajectoire quand ils la touchent.
+ */
+describe('Galileo, MESSENGER, NEAR Shoemaker et Stardust', () => {
+  const service = horizonsServiceFromDisk();
+  const KM3_S2_SUN = 132_712_440_041.939;
+
+  /** Orbite solaire suivie ce jour-là, lue sur la position et la vitesse du fichier servi. */
+  const solarOrbit = (name: string, iso: string) => {
+    const t = Date.parse(iso);
+    const km = (ms: number) =>
+      service
+        .getHeliocentricAU(name, new Date(ms))!
+        .clone()
+        .multiplyScalar(KM_PER_AU);
+    const r = km(t);
+    const v = km(t + 60_000)
+      .sub(km(t - 60_000))
+      .divideScalar(120);
+    const a = 1 / (2 / r.length() - v.lengthSq() / KM3_S2_SUN);
+    const h = r.clone().cross(v);
+    const e = Math.sqrt(1 - h.lengthSq() / (KM3_S2_SUN * a));
+    return {
+      nearestAU: (a * (1 - e)) / KM_PER_AU,
+      farthestAU: (a * (1 + e)) / KM_PER_AU,
+      inclinationDeg: (Math.acos(Math.abs(h.y) / h.length()) * 180) / Math.PI,
+    };
+  };
+  const passes = (probe: string, body: string) =>
+    flybyFile.filter((e) => e.probe === probe && e.body === body);
+  const says = (
+    id: string,
+    e: { closestAt: string; closestKm: number; speedKmS: number }
+  ) => {
+    expectEverywhere(id, clock(e.closestAt));
+    expectEverywhere(id, numberPattern(e.closestKm, 0));
+    expectEverywhere(id, numberPattern(e.speedKmS, 2));
+  };
+  const place = (body: string, name: string) =>
+    readJson<{ name: string; diameterKm: number }[]>(
+      `public/assets/gazetteer/${body}.json`
+    ).find((n) => n.name === name)!;
+  const dimension = (craft: string, id: string): number =>
+    craftModelFor(craft)!.dimensions!.find((d) => d.id === id)!.valueM;
+  const contactOf = (probe: string) =>
+    contactFile.find((c) => c.probe === probe)!;
+
+  it('chaque survol que ces visites montrent est dit avec son instant, sa distance et sa vitesse', () => {
+    for (const id of [
+      'galileo-jupiter',
+      'messenger-mercury',
+      'near-shoemaker-eros',
+      'stardust-wild-2',
+    ])
+      for (const step of missionSteps(id))
+        if (step.event === 'flyby') {
+          const at = missionEventOf(step).at;
+          says(id, flybyAt(step.craft, step.body!, at));
+          // Et la date, en toutes lettres : au moins l'année et le jour.
+          expectEverywhere(id, at.slice(0, 4));
+          expectEverywhere(
+            id,
+            new RegExp(`(?<!\\d)${Number(at.slice(8, 10))}(?!\\d)`)
+          );
+        }
+  });
+
+  it('un modèle dont la moitié n’a jamais été vue est dit pour ce qu’il est', () => {
+    const half = /\bhalf\b|moitié|mitad|metade/;
+    for (const [id, body] of [
+      ['near-shoemaker-eros', 'mathilde'],
+      ['stardust-wild-2', 'wild-2'],
+    ] as const) {
+      expect(bodies.get(body)!.model!.credit.en).toMatch(/[Aa]bout half of/);
+      expectEverywhere(id, half);
+    }
+  });
+
+  it('Galileo : trois passages étirent son orbite jusqu’à Jupiter', () => {
+    const id = 'galileo-jupiter';
+    const farthest = [
+      '1989-12-01T00:00:00Z',
+      '1990-02-25T00:00:00Z',
+      '1990-12-25T00:00:00Z',
+      '1992-12-25T00:00:00Z',
+    ].map((iso) => solarOrbit('galileo', iso).farthestAU);
+    expect(farthest[0]).toBeCloseTo(1, 1);
+    for (const au of farthest.slice(1))
+      expectEverywhere(id, numberPattern(au, 1));
+    expect(farthest[3]).toBeGreaterThan(4.95);
+    // 303 km, le chiffre de la NASA : au-dessus du rayon équatorial, à 10 km près.
+    expect(
+      Math.abs(passes('galileo', 'earth')[1]!.closestKm - 6378.1 - 303)
+    ).toBeLessThan(10);
+    for (const [body, km] of [
+      ['gaspra', 1601],
+      ['ida', 2400],
+    ] as const) {
+      expectEverywhere(id, numberPattern(km, 0));
+      expect(
+        (
+          passes('galileo', body)[0]! as unknown as {
+            published: { km: number };
+          }
+        ).published.km
+      ).toBe(km);
+    }
+  });
+
+  it('Galileo : la capture par Jupiter, Europe, l’antenne et la fin', () => {
+    const id = 'galileo-jupiter';
+    const e = insertionOf('galileo', 'jupiter');
+    expectEverywhere(id, clock(e.at));
+    expectEverywhere(id, numberPattern(e.distanceKm, 0));
+    expectEverywhere(id, numberPattern(e.speedKmS, 1));
+    expectEverywhere(
+      id,
+      numberPattern(place('europa', 'Conamara Chaos').diameterKm, 0)
+    );
+    expectEverywhere(
+      id,
+      numberPattern(dimension('galileo', 'highGainAntennaDiameter'), 1)
+    );
+    const end = contactOf('galileo') as ReturnType<typeof contactOf> & {
+      relativeSpeedKmS: number;
+    };
+    expectEverywhere(id, clock(end.at));
+    expectEverywhere(id, clock(end.sceneAt));
+    expectEverywhere(id, numberPattern(end.relativeSpeedKmS, 0));
+    // La NASA : 48,2 km/s, 18:57 UTC (11:57 heure du Pacifique).
+    expect(Math.abs(end.relativeSpeedKmS - 48.2)).toBeLessThan(0.1);
+    expect(end.at.slice(11, 16)).toBe('18:57');
+  });
+
+  it('MESSENGER : freiner, encore freiner, puis tomber', () => {
+    const id = 'messenger-mercury';
+    const nearest = ['2007-05-20T00:00:00Z', '2007-06-20T00:00:00Z'].map(
+      (iso) => solarOrbit('messenger', iso).nearestAU
+    );
+    for (const au of nearest) expectEverywhere(id, numberPattern(au, 2));
+    // Sous l'aphélie de Mercure : la route croise bien l'orbite de la planète.
+    expect(nearest[0]).toBeGreaterThan(0.467);
+    expect(nearest[1]).toBeLessThan(0.467);
+    const venus = passes('messenger', 'venus')[1]!;
+    expectEverywhere(id, numberPattern(338, 0));
+    expect(Math.abs(venus.closestKm - radiusOf('venus') - 338)).toBeLessThan(1);
+    const speeds = passes('messenger', 'mercury').map((e) => e.speedKmS);
+    expect(speeds).toHaveLength(3);
+    for (const v of speeds) expectEverywhere(id, numberPattern(v, 2));
+    expect(speeds[1]).toBeLessThan(speeds[0]!);
+    expect(speeds[2]).toBeLessThan(speeds[1]!);
+    const e = insertionOf('messenger', 'mercury');
+    expectEverywhere(id, clock(e.at));
+    expectEverywhere(id, numberPattern(e.distanceKm, 0));
+    expectEverywhere(id, numberPattern(e.speedKmS, 2));
+    expectEverywhere(
+      id,
+      numberPattern(place('mercury', 'Caloris Planitia').diameterKm, 0)
+    );
+    expectEverywhere(
+      id,
+      numberPattern(dimension('messenger', 'solarArraySpan'), 0)
+    );
+    expectEverywhere(
+      id,
+      numberPattern(dimension('messenger', 'sunshadeHeight'), 1)
+    );
+    const end = contactOf('messenger') as ReturnType<typeof contactOf> & {
+      predictedOn: string;
+      published: { at: string };
+    };
+    expectEverywhere(id, clock(end.at));
+    expectEverywhere(id, clock(end.sceneAt));
+    expectEverywhere(id, clock(end.published.at));
+    expectEverywhere(id, numberPattern(end.speedKmS, 2));
+    expect(end.predictedOn).toBe('2015-04-02');
+  });
+
+  it('NEAR : la Terre incline sa route comme celle d’Éros, puis une minute de freinage suffit', () => {
+    const id = 'near-shoemaker-eros';
+    for (const [name, iso] of [
+      ['near-shoemaker', '1998-01-10T00:00:00Z'],
+      ['near-shoemaker', '1998-02-05T00:00:00Z'],
+      ['eros', '1998-02-05T00:00:00Z'],
+    ] as const)
+      expectEverywhere(
+        id,
+        new RegExp(
+          `${numberPattern(solarOrbit(name, iso).inclinationDeg, 1).source}°`
+        )
+      );
+    const e = insertionOf('near-shoemaker', 'eros');
+    expectEverywhere(id, clock(e.at));
+    expectEverywhere(id, numberPattern(e.distanceKm, 0));
+    const metresPerSecond = (iso: string): number => {
+      const at = (ms: number) =>
+        service
+          .getHeliocentricAU('near-shoemaker', new Date(ms))!
+          .clone()
+          .sub(service.getHeliocentricAU('eros', new Date(ms))!);
+      const t = Date.parse(iso);
+      return (
+        at(t + 30_000).distanceTo(at(t - 30_000)) * KM_PER_AU * (1000 / 60)
+      );
+    };
+    for (const iso of ['2000-02-14T15:20:00Z', '2000-02-14T15:50:00Z'])
+      expectEverywhere(
+        id,
+        new RegExp(`${numberPattern(metresPerSecond(iso), 1).source}`)
+      );
+    expect(Date.parse(e.thrust!.to) - Date.parse(e.thrust!.from)).toBe(60_000);
+    expectEverywhere(id, numberPattern(place('eros', 'Himeros').diameterKm, 0));
+    expectEverywhere(
+      id,
+      numberPattern(dimension('near-shoemaker', 'highGainAntennaDiameter'), 1)
+    );
+    // « à environ 5 km du sol » le 26 octobre 2000 (NASA) : 19,2 km du centre d'un corps long de 34 km.
+    const low = Math.min(
+      ...Array.from({ length: 24 * 12 }, (_, i) => {
+        const at = new Date(Date.parse('2000-10-26T00:00:00Z') + i * 300_000);
+        return (
+          service
+            .getHeliocentricAU('near-shoemaker', at)!
+            .distanceTo(service.getHeliocentricAU('eros', at)!) * KM_PER_AU
+        );
+      })
+    );
+    expect(low).toBeGreaterThan(19);
+    expect(low).toBeLessThan(20);
+  });
+
+  it('NEAR posée : immobile sur Éros qui tourne, et à la surface du modèle à 100 m près', () => {
+    const id = 'near-shoemaker-eros';
+    const rest = contactOf('near-shoemaker');
+    expect(rest.kind).toBe('rest');
+    expectEverywhere(id, clock(rest.at));
+    expectEverywhere(id, numberPattern(rest.distanceKm, 1));
+    const ephemeris = new EphemerisService();
+    const model = PUBLISHED_ROTATIONS.get('eros')!;
+    /** La sonde dans le repère du modèle : X au méridien origine, Y au pôle nord, l'Est vers −Z. */
+    const landed = (iso: string) => {
+      const date = new Date(iso);
+      const v = service
+        .getHeliocentricAU('near-shoemaker', date)!
+        .clone()
+        .sub(service.getHeliocentricAU('eros', date)!)
+        .multiplyScalar(KM_PER_AU);
+      const north = ephemeris.getPublishedPole(model, date);
+      const meridian = ephemeris.getPublishedMeridian(model, date);
+      const east = north.clone().cross(meridian);
+      return new Vector3(v.dot(meridian), v.dot(north), -v.dot(east));
+    };
+    const first = landed('2001-02-12T20:00:00Z');
+    for (const iso of ['2001-02-13T06:00:00Z', '2001-02-14T12:00:00Z'])
+      expect(landed(iso).distanceTo(first), iso).toBeLessThan(0.05);
+    const shape = shapeMesh('public/assets/models/eros/eros_shape_4k.glb');
+    const surfaceKm = (turnDeg: number): number => {
+      const out = first
+        .clone()
+        .normalize()
+        .applyAxisAngle(new Vector3(0, 1, 0), (turnDeg * Math.PI) / 180);
+      const hit = new Raycaster(
+        out.clone().multiplyScalar(100),
+        out.clone().negate()
+      ).intersectObject(shape);
+      return hit[0]!.point.length();
+    };
+    // Mesuré le 2026-12-24 : 6,528 km contre 6,448. Une phase quelconque manque le sol de deux kilomètres.
+    expect(Math.abs(surfaceKm(0) - rest.distanceKm)).toBeLessThan(0.1);
+    for (const turn of [90, 180, 270])
+      expect(Math.abs(surfaceKm(turn) - rest.distanceKm)).toBeGreaterThan(1.5);
+  });
+
+  it('Stardust : l’orbite étirée, la capsule quatre heures avant, et la seconde visite d’une comète', () => {
+    const id = 'stardust-wild-2';
+    for (const iso of ['2001-01-01T00:00:00Z', '2001-02-01T00:00:00Z'])
+      expectEverywhere(
+        id,
+        numberPattern(solarOrbit('stardust', iso).farthestAU, 1)
+      );
+    const home = passes('stardust', 'earth')[1]!;
+    // Largage à 05:57 UTC, atterrissage à 10:10 UTC (NASA).
+    expect(
+      (Date.parse(home.closestAt) - Date.parse('2006-01-15T05:57:00Z')) /
+        3_600_000
+    ).toBeCloseTo(4, 1);
+    expectEverywhere(id, '10:10');
+    expectEverywhere(id, numberPattern(181, 0));
+    expectEverywhere(
+      id,
+      numberPattern(dimension('stardust', 'solarArraySpan'), 1)
+    );
+    expect(bodies.get('annefrank')!.model).toBeUndefined();
+    expect(bodies.get('wild-2')!.model).toBeDefined();
+    const { startJdTdb, stepDays, sampleCount } =
+      EPHEMERIS_SEGMENTS['stardust']!;
+    expect(startJdTdb + stepDays * (sampleCount - 1)).toBe(
+      jdTdb(new Date('2011-03-12T00:00:00Z'), 0)
+    );
   });
 });
 

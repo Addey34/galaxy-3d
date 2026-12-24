@@ -1,5 +1,5 @@
 {
-  "$comment": "Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée). `measuredFrom: mission` : cible astéroïde d’une mission, passage à moins de `missionPassKm`, mesuré contre la trajectoire de l’astéroïde établie par la mission.",
+  "$comment": "Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée). `measuredFrom: mission` : cible astéroïde d’une mission, passage à moins de `missionPassKm`, mesuré contre la trajectoire de l’astéroïde établie par la mission. `published` : la distance que la NASA annonce, portée quand elle s’écarte de plus de 1 % de la mesure.",
   "source": "NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT",
   "missionPassKm": 20000,
   "events": [
@@ -64,6 +64,88 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "galileo",
+      "body": "venus",
+      "closestAt": "1990-02-10T05:58:48Z",
+      "closestKm": 22175,
+      "speedKmS": 8.2,
+      "solution": "galileo_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "galileo",
+      "body": "earth",
+      "closestAt": "1990-12-08T20:34:34Z",
+      "closestKm": 7334,
+      "speedKmS": 13.74,
+      "solution": "galileo_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "galileo",
+      "body": "gaspra",
+      "closestAt": "1991-10-29T22:36:32Z",
+      "closestKm": 1652,
+      "speedKmS": 7.99,
+      "solution": "galileo_merged",
+      "measuredFrom": "difference",
+      "retrieved": "2026-12-24",
+      "published": {
+        "km": 1601,
+        "name": "NASA Science, Galileo",
+        "url": "https://science.nasa.gov/mission/galileo/",
+        "asOf": "2026-12-24"
+      }
+    },
+    {
+      "probe": "galileo",
+      "body": "earth",
+      "closestAt": "1992-12-08T15:09:25Z",
+      "closestKm": 6675,
+      "speedKmS": 14.08,
+      "solution": "galileo_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "galileo",
+      "body": "ida",
+      "closestAt": "1993-08-28T16:52:05Z",
+      "closestKm": 2596,
+      "speedKmS": 12.38,
+      "solution": "galileo_merged",
+      "measuredFrom": "difference",
+      "retrieved": "2026-12-24",
+      "published": {
+        "km": 2400,
+        "name": "NASA Science, Galileo",
+        "url": "https://science.nasa.gov/mission/galileo/",
+        "asOf": "2026-12-24"
+      }
+    },
+    {
+      "probe": "near-shoemaker",
+      "body": "mathilde",
+      "closestAt": "1997-06-27T12:55:55Z",
+      "closestKm": 1211,
+      "speedKmS": 9.93,
+      "solution": "NEAR_merged",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "near-shoemaker",
+      "body": "earth",
+      "closestAt": "1998-01-23T07:22:56Z",
+      "closestKm": 6911,
+      "speedKmS": 12.74,
+      "solution": "NEAR_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "cassini",
       "body": "venus",
       "closestAt": "1998-04-26T13:44:41Z",
@@ -72,6 +154,16 @@
       "solution": "cassini_merge",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "near-shoemaker",
+      "body": "eros",
+      "closestAt": "1998-12-23T18:40:28Z",
+      "closestKm": 3828,
+      "speedKmS": 0.96,
+      "solution": "NEAR_merged",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "cassini",
@@ -104,6 +196,36 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "stardust",
+      "body": "earth",
+      "closestAt": "2001-01-15T11:14:28Z",
+      "closestKm": 12377,
+      "speedKmS": 10.32,
+      "solution": "stardust",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "stardust",
+      "body": "annefrank",
+      "closestAt": "2002-11-02T04:50:14Z",
+      "closestKm": 3084,
+      "speedKmS": 7.23,
+      "solution": "stardust",
+      "measuredFrom": "difference",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "stardust",
+      "body": "wild-2",
+      "closestAt": "2004-01-02T19:23:33Z",
+      "closestKm": 236,
+      "speedKmS": 6.12,
+      "solution": "stardust",
+      "measuredFrom": "difference",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "rosetta",
       "body": "earth",
       "closestAt": "2005-03-04T22:09:14Z",
@@ -112,6 +234,36 @@
       "solution": "rosetta_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "messenger",
+      "body": "earth",
+      "closestAt": "2005-08-02T19:13:08Z",
+      "closestKm": 8714,
+      "speedKmS": 10.39,
+      "solution": "MESSENGER_MERGED_2",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "stardust",
+      "body": "earth",
+      "closestAt": "2006-01-15T09:58:58Z",
+      "closestKm": 6629,
+      "speedKmS": 12.71,
+      "solution": "stardust",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "messenger",
+      "body": "venus",
+      "closestAt": "2006-10-24T08:34:00Z",
+      "closestKm": 9039,
+      "speedKmS": 12.39,
+      "solution": "MESSENGER_MERGED_2",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "rosetta",
@@ -134,6 +286,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "messenger",
+      "body": "venus",
+      "closestAt": "2007-06-05T23:08:19Z",
+      "closestKm": 6390,
+      "speedKmS": 13.53,
+      "solution": "MESSENGER_MERGED_2",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "rosetta",
       "body": "earth",
       "closestAt": "2007-11-13T20:57:23Z",
@@ -144,12 +306,52 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "messenger",
+      "body": "mercury",
+      "closestAt": "2008-01-14T19:04:39Z",
+      "closestKm": 2641,
+      "speedKmS": 7.1,
+      "solution": "MESSENGER_MERGED_2",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "messenger",
+      "body": "mercury",
+      "closestAt": "2008-10-06T08:40:22Z",
+      "closestKm": 2639,
+      "speedKmS": 6.62,
+      "solution": "MESSENGER_MERGED_2",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "stardust",
+      "body": "earth",
+      "closestAt": "2009-01-14T19:32:38Z",
+      "closestKm": 15505,
+      "speedKmS": 9.64,
+      "solution": "stardust",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "dawn",
       "body": "mars",
       "closestAt": "2009-02-18T00:27:58Z",
       "closestKm": 3939,
       "speedKmS": 5.31,
       "solution": "dawn_final",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "messenger",
+      "body": "mercury",
+      "closestAt": "2009-09-29T21:54:56Z",
+      "closestKm": 2667,
+      "speedKmS": 5.29,
+      "solution": "MESSENGER_MERGED_2",
       "measuredFrom": "centre",
       "retrieved": "2026-12-24"
     },
@@ -172,6 +374,22 @@
       "solution": "rosetta_merged",
       "measuredFrom": "difference",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "stardust",
+      "body": "tempel-1",
+      "closestAt": "2011-02-15T04:39:02Z",
+      "closestKm": 214,
+      "speedKmS": 10.92,
+      "solution": "stardust",
+      "measuredFrom": "difference",
+      "retrieved": "2026-12-24",
+      "published": {
+        "km": 181,
+        "name": "NASA Science, Stardust",
+        "url": "https://science.nasa.gov/mission/stardust/",
+        "asOf": "2026-12-24"
+      }
     },
     {
       "probe": "juno",
@@ -784,6 +1002,18 @@
       "reason": "phase"
     },
     {
+      "probe": "galileo",
+      "body": "earth",
+      "planAt": "1989-10-19T19:12:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "galileo",
+      "body": "jupiter",
+      "planAt": "2003-09-21T18:42:00.000Z",
+      "reason": "phase"
+    },
+    {
       "probe": "hayabusa2",
       "body": "earth",
       "planAt": "2014-12-05T00:14:00.000Z",
@@ -853,6 +1083,24 @@
       "probe": "mars-express",
       "body": "mars",
       "planAt": "2004-06-28T20:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "messenger",
+      "body": "earth",
+      "planAt": "2004-08-03T19:42:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "messenger",
+      "body": "mercury",
+      "planAt": "2015-04-29T01:41:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "near-shoemaker",
+      "body": "eros",
+      "planAt": "2001-02-12T19:43:00.000Z",
       "reason": "phase"
     },
     {
@@ -949,6 +1197,12 @@
       "probe": "solar-orbiter",
       "body": "earth",
       "planAt": "2020-02-11T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "stardust",
+      "body": "earth",
+      "planAt": "1999-02-08T00:14:00.000Z",
       "reason": "departure"
     },
     {

@@ -177,6 +177,14 @@ const BODIES = [
     expectedName: 'eros',
     center: 'sun',
     splitAtSolutionEpoch: true,
+    // L'orbite établie par NEAR (page de l'objet -93), pendant son vol seulement : elle tient à 10 km de la
+    // solution au sol de 1996 à 2001, puis s'en écarte de 110 km d'un coup (mesuré le 2026-12-24).
+    primary: {
+      target: '2000433',
+      expectedName: '(2000433)',
+      insideJdTdb: 2451545.5,
+      between: ['1996-02-20', '2001-03-01'],
+    },
   },
   {
     name: 'itokawa',
@@ -271,6 +279,13 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 8,
+    // Même mission, même règle : 1 210,7 km au survol du 1997-06-27 (1 212 publiés), 1 165 sur la solution au sol.
+    primary: {
+      target: '2000253',
+      expectedName: '(2000253)',
+      insideJdTdb: 2450626.5,
+      between: ['1996-02-28', '2001-02-01'],
+    },
   },
   {
     name: 'steins',
@@ -453,6 +468,15 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 4,
+    // La solution courante est ajustée sur 2014-2024. En 2004 elle passe à 97 000 km de Stardust ; celle-ci (JPL
+    // K103/10, observations de 1995 à 2012) à 236 km, la distance publiée. Avant 1995 elle reste la moins fausse :
+    // 127 000 km de la solution de l'apparition de 1984, contre 1 056 000. Elles se rejoignent en octobre 2014, à
+    // 3 600 km près : le raccord est là (mesuré le 2026-12-24).
+    primary: {
+      target: '90000861;',
+      insideJdTdb: 2453006.5,
+      between: ['1900-01-01', '2014-10-17'],
+    },
   },
   {
     name: 'hartley-2',
@@ -989,6 +1013,51 @@ const BODIES = [
     center: 'sun',
     startTime: '2007-09-28',
     stopTime: '2018-10-31',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
+  // QUATRE MISSIONS FINIES dont les cibles étaient au catalogue (2026-12-24). Bornes LUES dans Horizons ce jour :
+  // Galileo 1989-10-19 01:29 au 2003-09-30, MESSENGER 2004-08-03 07:14 au 2015-05-01 18:49, NEAR
+  // 1996-02-19 02:00 au 2010-01-01, Stardust 1999-02-07 21:32 au 2011-03-13 (TDB).
+  {
+    // Horizons lui fait TRAVERSER Jupiter et repartir : la grille est calée pour finir sur la dernière minute avant
+    // le niveau de 1 bar, comme Cassini à Saturne.
+    name: 'galileo',
+    target: '-77',
+    expectedName: 'galileo',
+    center: 'sun',
+    startTime: '1989-10-19 18:58',
+    stopTime: '2003-09-21 18:58',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
+  {
+    // Même piège à Mercure : l'arc passe sous la surface puis continue. Le dernier nœud tombe cinq secondes avant
+    // le sol (`pnpm contacts:generate`), sur une fin de trajectoire PRÉDITE le 2015-04-02.
+    name: 'messenger',
+    target: '-236',
+    expectedName: 'messenger',
+    center: 'sun',
+    startTime: '2004-08-03 19:28:00',
+    stopTime: '2015-04-30 19:28:00',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
+  {
+    // Posée sur Éros le 2001-02-12, Horizons l'y garde jusqu'en 2010. Le fichier finit trois jours après, comme
+    // celui de Rosetta : une sonde posée demande une ancre toutes les deux minutes, pour un point immobile.
+    name: 'near-shoemaker',
+    target: '-93',
+    expectedName: 'near shoemaker',
+    center: 'sun',
+    startTime: '1996-02-20',
+    stopTime: '2001-02-15',
+    stepDays: PROBE_EVENT_STEP_DAYS,
+  },
+  {
+    name: 'stardust',
+    target: '-29',
+    expectedName: 'stardust (bus)',
+    center: 'sun',
+    startTime: '1999-02-08',
+    stopTime: '2011-03-12',
     stepDays: PROBE_EVENT_STEP_DAYS,
   },
   // OBJETS INTERSTELLAIRES (2026-10-08) : la solution d'Horizons, accélérations non

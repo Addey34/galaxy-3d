@@ -3,6 +3,39 @@
   "source": "NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; masses du catalogue de Galaxy",
   "insertions": [
     {
+      "probe": "galileo",
+      "body": "jupiter",
+      "at": "1995-12-08T00:59:03Z",
+      "distanceKm": 369337.772,
+      "speedKmS": 26.1918176,
+      "manoeuvre": {
+        "at": "1995-12-08T00:53:10Z",
+        "minutesFromInsertion": -6
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "galileo_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "near-shoemaker",
+      "body": "eros",
+      "at": "2000-02-14T15:33:55Z",
+      "distanceKm": 324.078,
+      "speedKmS": 0.00162579,
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2000-02-14T15:33:00Z",
+        "to": "2000-02-14T15:34:00Z"
+      },
+      "massRelativeUncertainty": 0.0002240645305848084,
+      "massSensitivitySeconds": 0,
+      "solution": "NEAR_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "mars-express",
       "body": "mars",
       "at": "2003-12-25T03:17:32Z",
@@ -33,6 +66,22 @@
       "solution": "cassini_merge",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "messenger",
+      "body": "mercury",
+      "at": "2011-03-18T00:55:17Z",
+      "distanceKm": 2851.757,
+      "speedKmS": 3.93076302,
+      "manoeuvre": {
+        "at": "2011-03-18T00:55:22Z",
+        "minutesFromInsertion": 0
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "MESSENGER_MERGED_2",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "dawn",

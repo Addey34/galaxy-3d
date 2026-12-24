@@ -2,8 +2,8 @@
 /**
  * LES VARIANTES « LÉGÈRES » DES MODÈLES D'ENGINS (GAL-SPACECRAFT-ASSET-EXCELLENCE-002).
  *
- * Huit fichiers de la NASA portent des textures dont le poids est dominé par des PNG de repli (Cassini, Hubble, Aqua, Parker,
- * Rosetta, Dawn : 77 à 86 % du fichier, jamais décodés par un navigateur qui lit le WebP) ou par des PNG sans équivalent WebP
+ * Onze fichiers de la NASA portent des textures dont le poids est dominé par des PNG de repli (Cassini, Hubble, Aqua, Parker,
+ * Rosetta, Dawn, MESSENGER, NEAR, Stardust : 77 à 86 % du fichier, jamais décodés par un navigateur qui lit le WebP) ou par des PNG sans équivalent WebP
  * (New Horizons, ExoMars). `<id>-lean.glb` est dérivé de l'ORIGINAL, qui reste en place, inchangé, servi aux navigateurs qui ne
  * décodent pas le WebP (`core/webpSupport`) :
  *   - les PNG de repli des textures `EXT_texture_webp` sont retirés (octets WebP d'origine conservés tels quels, avec perte
@@ -64,6 +64,9 @@ export const LEAN_IDS = [
   'rosetta',
   'parker-solar-probe',
   'dawn',
+  'messenger',
+  'near-shoemaker',
+  'stardust',
 ];
 
 export const TRANSFORMATION =

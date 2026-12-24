@@ -98,10 +98,13 @@ const dives: Dive[] = TOUR_SCRIPTS.flatMap(({ id, steps }) => {
 });
 
 describe('la lumière des visites qui fixent leur date', () => {
-  it('retient les plongées sur la Lune, Titan, Triton, les lunes d’Uranus, Vesta et Cérès', () => {
+  it('retient les plongées sur chaque corps dont la rotation est datée', () => {
     expect([...new Set(dives.map((d) => d.body))].sort()).toEqual([
       'ariel',
       'ceres',
+      'eros',
+      'europa',
+      'mercury',
       'miranda',
       'moon',
       'titan',

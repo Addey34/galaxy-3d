@@ -57,9 +57,9 @@ const segmentEnd = (e: { segment?: { to?: string } }) =>
   e.segment?.to ? Date.parse(`${e.segment.to.replace(' ', 'T')}Z`) : 0;
 
 describe('le relevé des contacts', () => {
-  it('porte les quatre formes, pour que chaque règle soit exercée', () => {
+  it('porte les cinq formes, pour que chaque règle soit exercée', () => {
     expect(new Set(record.contacts.map((c) => c.kind))).toEqual(
-      new Set(['rest', 'touch', 'entry', 'impact'])
+      new Set(['rest', 'touch', 'entry', 'impact', 'ground'])
     );
   });
 
@@ -90,7 +90,7 @@ describe('le relevé des contacts', () => {
 
   it('au repos, la vitesse est celle d’un point de la surface (témoin : la période de la fiche)', () => {
     for (const contact of record.contacts) {
-      if (contact.kind === 'entry' || contact.kind === 'impact') continue;
+      if (contact.kind !== 'rest' && contact.kind !== 'touch') continue;
       expect(contact.at, surfaceContactSlug(contact)).toBe(contact.sceneAt);
       expect(contact.rotationSpeedKmS, contact.body).not.toBeNull();
       expect(contact.speedKmS).toBeGreaterThan(0);
@@ -134,16 +134,62 @@ describe('le relevé des contacts', () => {
     }
   });
 
-  it('au niveau de 1 bar, la trajectoire a ralenti, et la scène s’arrête juste avant', () => {
+  it('au sol de Mercure, la trajectoire prédite suit de près l’impact que la NASA a publié', () => {
+    const falls = record.contacts.filter((c) => c.kind === 'ground');
+    expect(falls.map((c) => c.probe)).toEqual(['messenger']);
+    for (const contact of falls) {
+      // Moins de deux minutes et de deux degrés : une fin prédite quatre semaines plus tôt.
+      const late =
+        (Date.parse(contact.at) - Date.parse(contact.published.at)) / 1000;
+      expect(late).toBeGreaterThan(0);
+      expect(late).toBeLessThan(120);
+      expect(
+        Math.abs(contact.latitudeDeg - contact.published.latitudeDeg)
+      ).toBeLessThan(2);
+      // Témoin d'une autre nature : la vitesse que la NASA a publiée, 3,912 km/s.
+      expect(contact.speedKmS).toBeCloseTo(3.912, 1);
+      expect(contact.predictedOn).toBe('2015-04-02');
+      expect(gridEnd(grids[contact.probe]!)).toBeLessThan(jd(contact.at));
+      for (const locale of LOCALES) {
+        const page = pagesOf[locale]!.find(
+          (p) => p.slug === surfaceContactSlug(contact)
+        )!;
+        expect(page.body, locale).toContain('19:26:01');
+        expect(page.body, locale).toContain(contact.published.url);
+        expect(page.body, locale).toContain(` ${late} s `);
+      }
+      expect(() =>
+        checkSurfaceContactRecord({
+          ...record,
+          contacts: [
+            {
+              ...contact,
+              published: { ...contact.published, at: '2015-04-30T19:30:00Z' },
+            },
+          ],
+        })
+      ).toThrow(/incohérente avec l'impact publié/);
+    }
+  });
+
+  it('au niveau de 1 bar, la trajectoire a ralenti ou le dit, et la scène s’arrête juste avant', () => {
     for (const contact of record.contacts) {
       if (contact.kind !== 'entry') continue;
       // Témoin : une chute libre traverserait le niveau à sa vitesse de pointe. Mesuré pour
-      // Cassini : 0,55 km/s contre 31 km/s, onze minutes plus tôt et 665 km plus haut.
-      expect(contact.relativeSpeedKmS).toBeLessThan(
-        contact.peak.relativeSpeedKmS / 10
-      );
-      expect(contact.peak.at < contact.at).toBe(true);
-      expect(contact.peak.altitudeKm).toBeGreaterThan(0);
+      // Cassini : 0,55 km/s contre 31 km/s, onze minutes plus tôt et 665 km plus haut. Galileo ne
+      // ralentit pas (`peak: null`) : son témoin est l'instant que le JPL a publié, 18:57 UTC.
+      if (contact.peak) {
+        expect(contact.probe).toBe('cassini');
+        expect(contact.relativeSpeedKmS).toBeLessThan(
+          contact.peak.relativeSpeedKmS / 10
+        );
+        expect(contact.peak.at < contact.at).toBe(true);
+        expect(contact.peak.altitudeKm).toBeGreaterThan(0);
+      } else {
+        expect(contact.probe).toBe('galileo');
+        expect(contact.at.slice(0, 16)).toBe('2003-09-21T18:57');
+        expect(contact.relativeSpeedKmS).toBeGreaterThan(40);
+      }
       expect(Date.parse(contact.at) - Date.parse(contact.sceneAt)).toBe(60_000);
       // La trajectoire servie traverse la planète : le fichier livré s'arrête AVANT le niveau.
       expect(gridEnd(grids[contact.probe]!)).toBeLessThan(jd(contact.at));
@@ -206,7 +252,10 @@ describe('les pages', () => {
       expect(
         page.body.includes('has slowed down in the atmosphere'),
         page.slug
-      ).toBe(contact.kind === 'entry');
+      ).toBe(contact.kind === 'entry' && contact.peak !== null);
+      expect(page.body.includes('ignores the atmosphere'), page.slug).toBe(
+        contact.kind === 'entry' && contact.peak === null
+      );
       expect(page.body.includes('one minute before'), page.slug).toBe(
         contact.sceneAt !== contact.at
       );

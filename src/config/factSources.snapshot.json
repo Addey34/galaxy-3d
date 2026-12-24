@@ -3393,6 +3393,29 @@
           "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
+      },
+      "eros": {
+        "naifId": 2000433,
+        "system": null,
+        "rotation": {
+          "poleRaDeg": [
+            11.35,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            17.22,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 326.07,
+          "pmRateDegPerDay": 1639.38864745,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
       }
     }
   },
@@ -5443,6 +5466,54 @@
       "nominalPowerW": null,
       "launchMassMentions": []
     },
+    "galileo": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1989-084A",
+      "retrieved": "2026-12-24",
+      "cosparId": "1989-084A",
+      "name": "STS 34",
+      "launchDate": "1989-10-18",
+      "launchVehicle": "Shuttle",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 22064,
+      "nominalPowerW": null,
+      "launchMassMentions": []
+    },
+    "messenger": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2004-030A",
+      "retrieved": "2026-12-24",
+      "cosparId": "2004-030A",
+      "name": "MESSENGER",
+      "launchDate": "2004-08-03",
+      "launchVehicle": "Delta II 7925",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 485.2,
+      "nominalPowerW": 450,
+      "launchMassMentions": []
+    },
+    "near-shoemaker": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A",
+      "retrieved": "2026-12-24",
+      "cosparId": "1996-008A",
+      "name": "NEAR Shoemaker",
+      "launchDate": "1996-02-17",
+      "launchVehicle": "Delta II 7925",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 487,
+      "nominalPowerW": 1800,
+      "launchMassMentions": []
+    },
+    "stardust": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-003A",
+      "retrieved": "2026-12-24",
+      "cosparId": "1999-003A",
+      "name": "Stardust/NExT",
+      "launchDate": "1999-02-07",
+      "launchVehicle": "Delta II 7426",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 300,
+      "nominalPowerW": 330,
+      "launchMassMentions": []
+    },
     "dawn": {
       "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A",
       "retrieved": "2026-12-24",
@@ -5529,6 +5600,34 @@
       "command": "-143",
       "name": "ExoMars16 TGO",
       "text": "Revised: Jan 13, 2026 ExoMars16 TGO Spacecraft / (Sun & Mars) -143 http://exploration.esa.int/mars/46475-trace-gas-orbiter/ http://gizmodo.com/the-exomars-launch-was-a-resounding-success-1764722159 ExoMars was successfully launched March 14, 2016 @ 09:31 UTC from the Baikonur Cosmodrome in Kazakhstan. BACKGROUND Mission objective is to search for evidence of methane and other trace atmospheric gases that could be signatures of active biological or geological processes, and to test technologies for future ESA contributions to Mars missions. The Trace Gas Orbiter (TGO) and Schiaparelli lander will be launched together in March 2016 on a Roscosmos Proton rocket. Cruise phase will be 7 months, with arrival at Mars on 2016-Oct-19. Three days before reaching the atmosphere of Mars, Schiaparelli will be ejected from TGO. Schiaparelli will then coast towards Mars, enter the Martian atmosphere at 21,000 km/h, decelerate using atmospheric drag and a parachute, then brake with a thruster system before landing. Schiaparelli surface communications will be supported by Mars Express (ESA) and relay through NASA's MRO, Maven, and Odyssey spacecraft. NOTE: 2016-Oct-19 The Schiaparelli lander was destroyed on impact due to malfunction during the landing phase and is not functional. The ExoMars-2016 orbiter was inserted into an elliptical Martian orbit and will later aerobrake to a circular ~400-km altitude, 74 degree inclination orbit during Jan-Dec 2017, from which it will conduct its science mission from December 2017-2022. PHYSICAL CHARACTERISTICS Orbiter 3.2 x 2 x 2 meters, with solar panels 17.5 m tip-to-tip Launch mass 4332 kg (includes 112 kg science payload, 600 kg Schiaparelli lander) Propulsion Bipropellant, 424 N main engine Power * 2000 Watts from solar panels * Two lithium-ion batteries for eclipses * 5100 Wh total capacity. Communications * 65 W X-band 2.2-m high-gain antenna, * 3 low-gain antennas * Electra UHF band transceivers (NASA) * One helix antenna for Mars surface communications SCIENCE INSTRUMENTS * Atmospheric Chemistry Suite (ACS); * Colour and Stereo Surface Imaging System (CaSSIS); * Fine Resolution Epithermal Neutron Detector (FREND); * Nadir and Occultation for Mars Discovery (NOMAD) TRAJECTORY From ESA (data-fit through 2025-Jun-21, short-term predicts, then reference trajectory after 2025-Oct-21): Name Start (TDB) Stop (TDB) ------------------------------------ ----------------- ----------------- fsp_048_01_20160314_20181231_v02 2016-Mar-14 08:14 2018-Nov-20 23:38 fsp_065_01_20181120_20190429_v02 2018-Nov-20 23:38 2019-Mar-18 18:41 fsp_082_01_20190318_20190903_v02 2019-Mar-18 18:41 2019-Jul-16 23:51 fsp_099_01_20190716_20191228_v01 2019-Jul-16 23:51 2019-Nov-11 23:53 fsp_116_01_20191111_20200425_v01 2019-Nov-11 23:53 2020-Mar-09 23:48 fsp_133_01_20200309_20200822_v01 2020-Mar-09 23:48 2020-Jul-06 23:33 fsp_150_01_20200706_20201219_v01 2020-Jul-06 23:33 2020-Nov-02 22:29 fsp_167_01_20201102_20210417_v01 2020-Nov-02 22:29 2021-Mar-01 23:55 fsp_184_01_20210301_20211002_v01 2021-Mar-01 23:55 2021-Apr-27 23:52 fsp_201_01_20210628_20211211_v01 2021-Jun-28 23:59 2021-Oct-25 23:54 fsp_218_01_20211025_20220409_v01 2021-Oct-25 23:54 2022-Feb-21 23:50 fsp_235_01_20220221_20220806_v01 2022-Feb-21 23:50 2022-May-28 00:00 fsp_252_01_20220620_20221203_v01 2022-Jun-20 23:59 2022-Sep-26 22:57 fsp_267_01_20221004_20230318_v01 2022-Oct-04 21:48 2023-Jan-24 12:26 fsp_284_01_20230124_20230805_v01 2023-Jan-24 12:26 2023-May-27 00:00 fsp_301_01_20230527_20231111_v01 2023-May-27 00:00 2023-Sep-25 12:37 fsp_318_01_20230925_20240309_v01 2023-Sep-25 12:37 2023-Jan-13 00:00 fsp_335_01_20240113_20240706_v01 2024-Jan-13 00:00 2024-May-20 22:46 fsp_352_01_20240520_20241102_v01 2024-May-20 22:46 2024-Sep-16 22:51 fsp_369_01_20240916_20250301_v01 2024-Sep-16 22:51 2024-Dec-30 23:36 fsp_384_01_20241230_20250621_v01 2024-Dec-30 23:36 2025-Jun-21 16:14 long-term predicts: flp_011_01_20250203_20390104_v01 2025-Jun-21 16:14 2039-Jan-04 06:29"
+    },
+    "galileo": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-77'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-24",
+      "command": "-77",
+      "name": "Galileo Spacecraft (Orbiter)",
+      "text": "Revised: Feb 23, 2008 Galileo Spacecraft (Orbiter) / (Sun, Jupiter) -77 http://solarsystem.nasa.gov/galileo/ LAUNCHED : Oct 18, 1989 (STS-34, Atlantis) LAUNCH MASS: 2223 kg END OF MISSION: Sep 21, 2003 Galileo plunged into Jupiter's crushing atmosphere on Sept. 21, 2003. The spacecraft was deliberately destroyed at the end of the mission to protect one of its own discoveries - a possible ocean beneath the icy crust of the moon Europa. 34 Jupiter orbits completed; 4,631,778,000 km traveled. Interplanetary phase main events: Venus flyby : Feb 10, 1990 Earth-1 flyby: Dec 8, 1990 951 Gaspra flyby: Oct 29, 1991 Earth-2 flyby: Dec 8, 1992 243 Ida flyby : Aug 28, 1993 SL-9 impacts : Jul 16-22, 1994 Probe separation: Jul 13, 1995 ARRIVAL : Dec 7, 1995 (Jupiter) SPACECRAFT PHYSICAL CHARACTERISTICS: Overall height = 5.3 m Science instrument mass= 118 kg Fuel mass = 925 kg (launch) Magnetometer boom = 11 m High-gain antenna diam = 4.8 m Dual RTG power output = 570 watts RTG power decay rate = -0.6 watts/mnth Total power at arrival = 493 watts TELECOMMUNICATIONS: Inoperative HGA = 134 kb/sec Actual (using low-gain)= 160 bits/s PROPULSION: One 400-newton main engine, twelve 10-newton thrusters. SPACECRAFT TRAJECTORY: Trajectory provided by Navigation Team (JPL). Data fit: 1989 to Aug 12, 2002, baseline predicts thereafter. Merged trajectories: Interplanetary Mission: S970311A (19-OCT-1989 to 02-JUL-1995) Primary Mission: S980326B (30-JUN-1995 to 01-DEC-1997) Galileo Extended Mission (GEM) S000131A (01-DEC-1997 to 01-FEB-2000) Galileo Millennium Mission (GMM) S030916A (01-FEB-2000 to 30-SEP-2003)"
+    },
+    "messenger": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-236'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-24",
+      "command": "-236",
+      "name": "MESSENGER Spacecraft",
+      "text": "Revised: Apr 03, 2015 MESSENGER Spacecraft -236 http://messenger.jhuapl.edu/ BACKGROUND: MESSENGER was launched from Cape Canaveral Air Force Station, Fla., on August 3, 2004. It returned to Earth for a gravity boost 2005-Aug-2, (2,347 kilometers over central Mongolia at 3:13 p.m. EDT), then flew past Venus twice, on October 24, 2006 and June 2007. Mercury orbit insertion occurred March 18, 2011. Three Mercury flybys, each followed about two months later by a course correction maneuver, put MESSENGER in position to enter Mercury orbit in March 2011. During the flybys - set for January 14, 2008 (19:05 UTC, 200.6 km altitude), October 2008, and September 29, 2009 (21:56 UTC, 228 km altitude) - MESSENGER will map nearly the entire planet in color, image most of the areas unseen by Mariner 10, and measure the composition of the surface, atmosphere and magnetosphere. MESSENGER's 12-month orbit covers two Mercury solar days; one Mercury solar day, from sunrise to sunrise, is equal to 176 Earth days. The first solar day is focused on obtaining global map products from the different instruments, and the second focuses on targeted science investigations. MESSENGER SPACECRAFT: http://messenger.jhuapl.edu/the_mission/spacecraft_design.html SPACECRAFT TRAJECTORY: A switch from DE405 to DE423 occurs at 2009-Dec-07 23:59:00 UTC CAUTION: Osculating elements (only) may not be suitable for high precision applications like reduction of spacecraft measurements because Horizons uses mass parameters (GM) from DE431 to determine osculating elements. This issue does NOT affect Horizons vector or observer tables over the spacecraft mission interval. Trajectory provided by JHU/APL on Apr 02, 2015: File/Model Start Stop -------------------------------- ----------- ----------- msgr_20040803_20150501_od423sc_0 2004 AUG 03 2015 May 01"
+    },
+    "near-shoemaker": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-93'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-24",
+      "command": "-93",
+      "name": "NEAR Spacecraft",
+      "text": "Revised : May 05, 2020 NEAR Spacecraft / (Sun) -93 Web-site: Feb 10, 2013 http://near.jhuapl.edu/sci-eng.html BACKGROUND The NEAR-Shoemaker spacecraft studied the near-Earth asteroid 433 Eros from orbit over one year. 230 orbits were completed before the spacecraft was set down in the north pole saddle region. Mission objectives at Eros were to assess bulk properties: shape, composition, mineralogy, internal mass distribution (gravity field), and magnetic field. Other studies included regolith properties, interactions with solar wind, spin state, and any ongoing processes indicated by dust or gas. While en-route to Eros, the spacecraft flew past the asteroid 253 Mathilde at a distance of 1211 km, imaging 60% of its surface and determining the mass parameter (GM). The first attempt at Eros orbit insertion failed, requiring the spacecraft orbit the Sun for another year before making a second, successful attempt. Upon completion of this first in NASA's Discovery-class series, NEAR-Shoemaker became the first spacecraft to land on an asteroid, where it was left. DATES Launched : 1996-Feb-17 20:43:17 UTC Delta II 7925-8, Cape Canaveral Mathilde flyby : 1997-Jun-27 12:55:55 UTC @ 1210.7 km from center Earth flyby : 1998-Jan-23 07:22:57 UTC @ 6910.7 km from center, 533 km alt (over 47.1856 E, 33.0926 N; Iran, ~280 km east of Baghdad) Eros orbit insertion First attempt : 1998-Dec-20 22:00 UTC (aborted) Rendevous burn: 2000-Feb-03 17:00 UTC Eros insertion: 2000-Feb-14 15:33 UTC Touchdown : 2001-Feb-12 19:44:16 UTC (bounced) Landing : 2001-Feb-12 20:01:52 UTC Last radio comm: 2001-Feb-28~00:00 UTC SPACECRAFT Size : octagonal, 1.7 m per side Launch mass : 800 kg Dry mass : 487 kg Power : 400 watts @ 2.2 au (max. distance from Sun) 1800 watts @ 1 au Communications : 1.5 m X-band antenna Propulsion : 450 Newton main thruster Four 21 N & seven 3.5 N hyradizne thrusters 1450 m/s total delta-V (209 kg hydrazine 109 kg NTO oxidizer) TRAJECTORY Concatenation of JPL navigation solutions. Includes all modeling of the time; solar pressure, maneuver reconstruction, and Eros gravity w/spin-state soln. Merged solutions from JPL navigation: File Start Stop ----------------------------------- ----------------- ----------------- p_tcm2_n0a 1996-Feb-19 02:00 1996-Apr-02 00:00 p_tcm2_n1d 1996-Apr-02 00:00 1996-May-31 00:00 near_cruise_nav_v1 1996-May-31 00:00 2000-Jan-01 01:00 near_erosorbit_nav_v1 2000-Jan-01 00:00 2001-Feb-12 19:45 Usage notes: To produce output relative to 433 Eros or 253 Mathilde flight-project target trajectories, specify coordinate center \"@2000433\" or \"@2000253\". The mission-consistent DE403 target-body trajectory solutions used are \"eros80\" (which includes 75 30-m 1-sigma delay measurements of Eros synthesized from spacecraft tracking) and \"math9749\"."
+    },
+    "stardust": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-29'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-24",
+      "command": "-29",
+      "name": "Stardust Spacecraft Bus",
+      "text": "Revised: Jan 31, 2011 Stardust Spacecraft Bus & NExT / (Sun) -29 http://stardust.jpl.nasa.gov/ NOTE: Updated with Tempel 1 pre-encounter trajectory, including nominal (NOT reconstructed) TCM-31, which targets 200 km flyby on 2011-Feb-15 04:39:16 UTC. To obtain an ephemeris relative to the comet Tempel 1 navigation solution (s11025p_s89g), set center as \"@1000093\". Conversely, to obtain an ephemeris of the comet relative to NExT s/c, set target \"1000093\" and set center \"@next\". BACKGROUND Launched: Feb 7, 1999. Primary goal: collect comet dust and sample other volatiles during a close-encounter with comet Wild 2 in Jan 2004. Captured particles were parachuted to Earth (Utah) 2006-Jan-15. See the web-page above for extensive information on the Stardust Mission. Nominal 0.00374 AU Earth flyby 2009-Jan-14, but the spacecraft has been retasked as the NExT mission to revisit comet Tempel 1 on 2011-Feb-14. SPACECRAFT TRAJECTORY: The spacecraft has two components. This specific trajectory is for the main spacecraft bus (ID= -29). After release of the Sample Return Capsule (SRC, ID= -29900), to occur on 2006-Jan-15 05:57:05.519 UTC, thrusters will divert the bus so it misses the Earth. The SRC, whose trajectory is available separately, will parachute back to Earth. Mission trajectory based on merged set (further details on request): Trajectory name Start End --------------------- ----------- ----------- SDU_L_1999 1999-Feb-07 1999-Dec-31 SDU_L_2000 1999-Dec-31 2000-Dec-31 SDU_L_2001 2000-Dec-31 2001-Dec-31 SDU_L_2002 2001-Dec-31 2002-Dec-31 SDU_L_2003_W2 2002-Dec-31 2004-Jan-15 SDU_L_2004 2004-Jan-15 2005-Jan-01 SDU_L_2005_RETURN 2005-Jan-01 2005-Dec-28 sdu_bus_060111_NOMAP 2005-Dec-28 2006-Jan-15 sdu_bus_060111 2006-Jan-15 2006-Jan-16 pfile_long_prop 2006-Jan-16 2007-Aug-13 29_s07274a_TCM21 2007-Aug-13 2008-Nov-18 SDU_L_090107_081118_110313_TCM-25 2008-Nov-18 2011-Jan-14 SDU_L_090123_090114_110313_TCM28_initial 2009-Jan-14 2010-Nov-21 SDU_L_101121_110126_110313_tcm31_final 2010-Nov-21 2011-Mar-13 Data-fit: 2005-Dec-28 to 2006-Jan-11 (incl. post TCM-18 trckng (pre TCM-19) Predicts: 2006-Jan-11 to 2006-Jan-16 Data-fit: 2006-Jan-16 to 2006-Jan-30 Predicts: 2006-Jan-31 to 2007-Aug-13 Data-fit: 2007-Aug-13 to 2008-Feb Predicts: 2009-Jan-23 to 2010-Nov-21 Data-fit: 2010-Nov-21 to 2011-Jan-26 Predicts: 2011-Jan-26 to 2011-Mar-13"
     },
     "lucy": {
       "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-49'&OBJ_DATA=YES&MAKE_EPHEM=NO",

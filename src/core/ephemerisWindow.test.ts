@@ -597,7 +597,9 @@ describe('ce que la première vue coûte réellement', () => {
     // 65 768 208 avec Lucy, DART, Psyche et Europa Clipper (2026-12-24 : quatre fichiers au pas d'un jour, dix
     // segments, et Europa Clipper autour de Jupiter au pas de 4 h, 945 120 octets en tout, dont 460 032 pour elle).
     // 69 761 568 avec Dawn (même jour : un fichier au pas d'un jour, Vesta et Cérès au pas de 30 min, 3 993 360 octets).
-    expect(shipped).toBe(69_761_568);
+    // 71 526 576 avec Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour : quatre fichiers au pas d'un jour et
+    // quarante-sept segments, dont NEAR un an autour d'Éros au pas d'une heure, 1 765 008 octets).
+    expect(shipped).toBe(71_526_576);
     // 62 au lot 17, plus les 23 cibles de missions du 2026-10-04 et leurs deux satellites : une
     // requête par corps ; 90 avec les trois objets interstellaires (2026-10-08), couverts à
     // cette date ; 93 avec les trois sondes de l'ESA (2026-10-09), couvertes elles aussi.

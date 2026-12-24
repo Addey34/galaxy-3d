@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "near-shoemaker",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "NEAR Shoemaker",
+    "fr": "NEAR Shoemaker",
+    "es": "NEAR Shoemaker",
+    "pt-BR": "NEAR Shoemaker"
+  },
+  "description": {
+    "en": "Launched in 1996, it flew past the asteroid Mathilde in 1997, then orbited the asteroid Eros for a year from February 2000. On 12 February 2001 it became the first spacecraft to land on an asteroid.",
+    "fr": "Lancée en 1996, elle a survolé l’astéroïde Mathilde en 1997, puis tourné pendant un an autour de l’astéroïde Éros à partir de février 2000. Le 12 février 2001, elle est devenue la première sonde à se poser sur un astéroïde.",
+    "es": "Lanzada en 1996, sobrevoló el asteroide Mathilde en 1997 y después orbitó durante un año el asteroide Eros desde febrero de 2000. El 12 de febrero de 2001 se convirtió en la primera sonda en posarse en un asteroide.",
+    "pt-BR": "Lançada em 1996, passou pelo asteroide Mathilde em 1997 e depois orbitou por um ano o asteroide Eros a partir de fevereiro de 2000. Em 12 de fevereiro de 2001, tornou-se a primeira sonda a pousar em um asteroide."
+  },
+  "launchDate": "1996-02-17",
+  "color": "0x8fd18f",
+  "identifiers": {
+    "naif": -93
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1996-008A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1996-008A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1996-008A"
+    },
+    "massKg": {
+      "value": 487,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1996-008A"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "eros",
+      "from": "2000-02-12T00:00:00Z",
+      "to": "2001-02-15T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1996-02-20T00:00:00Z",
+          "2001-02-15T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

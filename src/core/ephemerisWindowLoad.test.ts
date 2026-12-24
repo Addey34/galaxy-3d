@@ -136,7 +136,9 @@ describe('le service charge des fenêtres (lot 17C)', () => {
     // 65 768 208 avec Lucy, DART, Psyche et Europa Clipper (2026-12-24 : quatre fichiers au pas d'un jour, dix
     // segments, et Europa Clipper autour de Jupiter au pas de 4 h, 945 120 octets en tout, dont 460 032 pour elle).
     // 69 761 568 avec Dawn (même jour : un fichier au pas d'un jour, Vesta et Cérès au pas de 30 min, 3 993 360 octets).
-    expect(shipped).toBe(69_761_568);
+    // 71 526 576 avec Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour : quatre fichiers au pas d'un jour et
+    // quarante-sept segments, dont NEAR un an autour d'Éros au pas d'une heure, 1 765 008 octets).
+    expect(shipped).toBe(71_526_576);
     // MESURÉ ici avec TOUTES les lignes d'orbite allumées, le pire cas qu'un visiteur obtient en
     // allumant la colonne entière : Halley en demande 333 Ko à elle seule (76 ans de révolution,
     // pas de 4 jours), Uranus 368 Ko. Le démarrage, lui, ne demande depuis le 2026-10-04 que les

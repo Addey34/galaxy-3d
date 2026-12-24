@@ -1,0 +1,182 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "messenger-mercury",
+  "title": {
+    "en": "MESSENGER: the first around Mercury",
+    "fr": "MESSENGER, la première autour de Mercure",
+    "es": "MESSENGER: la primera alrededor de Mercurio",
+    "pt-BR": "MESSENGER: a primeira ao redor de Mercúrio"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "messenger",
+      "event": "flyby",
+      "body": "earth"
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "messenger",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2 August 2005, 19:13:08 UTC. Launched on 3 August 2004, NASA’s MESSENGER comes back past the Earth, 8,714 km from its centre, at 10.39 km/s. To go down towards Mercury, a spacecraft has to lose speed, not gain it. One pass by the Earth, two by Venus and three by Mercury will act as brakes.",
+        "fr": "2 août 2005, 19:13:08 UTC. Lancée le 3 août 2004, la sonde MESSENGER de la NASA repasse près de la Terre, à 8 714 km de son centre, à 10,39 km/s. Pour descendre vers Mercure, une sonde doit perdre de la vitesse, pas en gagner. Un passage près de la Terre, deux près de Vénus et trois près de Mercure vont lui servir de freins.",
+        "es": "2 de agosto de 2005, 19:13:08 UTC. Lanzada el 3 de agosto de 2004, la sonda MESSENGER de la NASA vuelve a pasar junto a la Tierra, a 8 714 km de su centro, a 10,39 km/s. Para bajar hacia Mercurio, una sonda tiene que perder velocidad, no ganarla. Un paso junto a la Tierra, dos junto a Venus y tres junto a Mercurio le servirán de frenos.",
+        "pt-BR": "2 de agosto de 2005, 19:13:08 UTC. Lançada em 3 de agosto de 2004, a sonda MESSENGER da NASA volta a passar pela Terra, a 8 714 km do seu centro, a 10,39 km/s. Para descer em direção a Mercúrio, uma sonda precisa perder velocidade, não ganhar. Uma passagem pela Terra, duas por Vênus e três por Mercúrio vão lhe servir de freios."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "messenger",
+      "event": "flyby",
+      "body": "venus",
+      "occurrence": 2
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "messenger",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 June 2007, 23:08:19 UTC. The second pass by Venus: 6,390 km from its centre, at 13.53 km/s, about 338 km above the ground. The point of its orbit nearest to the Sun drops from 0.55 to 0.33 times the Earth-Sun distance. It now crosses the orbit of Mercury.",
+        "fr": "5 juin 2007, 23:08:19 UTC. Le second passage près de Vénus : à 6 390 km de son centre, à 13,53 km/s, à environ 338 km au-dessus du sol. Le point de son orbite le plus proche du Soleil descend de 0,55 à 0,33 fois la distance de la Terre au Soleil. Elle croise maintenant l’orbite de Mercure.",
+        "es": "5 de junio de 2007, 23:08:19 UTC. El segundo paso junto a Venus: a 6 390 km de su centro, a 13,53 km/s, a unos 338 km sobre el suelo. El punto de su órbita más cercano al Sol baja de 0,55 a 0,33 veces la distancia de la Tierra al Sol. Ahora cruza la órbita de Mercurio.",
+        "pt-BR": "5 de junho de 2007, 23:08:19 UTC. A segunda passagem por Vênus: a 6 390 km do seu centro, a 13,53 km/s, a cerca de 338 km acima do solo. O ponto de sua órbita mais próximo do Sol desce de 0,55 para 0,33 vez a distância da Terra ao Sol. Agora ela cruza a órbita de Mercúrio."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "messenger",
+      "event": "flyby",
+      "body": "mercury",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "messenger",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 January 2008, 19:04:39 UTC. Mercury at last, 2,641 km from its centre, at 7.10 km/s. Nobody had come back since Mariner 10, more than 30 years earlier. But MESSENGER is still going too fast to stay. It comes back in October 2008, at 6.62 km/s, then in September 2009, at 5.29 km/s: a little slower each time.",
+        "fr": "14 janvier 2008, 19:04:39 UTC. Mercure enfin, à 2 641 km de son centre, à 7,10 km/s. Personne n’était revenu depuis Mariner 10, plus de 30 ans plus tôt. Mais MESSENGER va encore trop vite pour rester. Elle revient en octobre 2008, à 6,62 km/s, puis en septembre 2009, à 5,29 km/s : un peu plus lentement à chaque fois.",
+        "es": "14 de enero de 2008, 19:04:39 UTC. Mercurio por fin, a 2 641 km de su centro, a 7,10 km/s. Nadie había vuelto desde Mariner 10, más de 30 años antes. Pero MESSENGER todavía va demasiado deprisa para quedarse. Vuelve en octubre de 2008, a 6,62 km/s, y en septiembre de 2009, a 5,29 km/s: un poco más despacio cada vez.",
+        "pt-BR": "14 de janeiro de 2008, 19:04:39 UTC. Mercúrio enfim, a 2 641 km do seu centro, a 7,10 km/s. Ninguém havia voltado desde a Mariner 10, mais de 30 anos antes. Mas a MESSENGER ainda está rápida demais para ficar. Ela volta em outubro de 2008, a 6,62 km/s, e em setembro de 2009, a 5,29 km/s: um pouco mais devagar a cada vez."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "messenger",
+      "event": "orbit-insertion",
+      "body": "mercury"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "messenger",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "18 March 2011, 00:55:17 UTC. Nearly seven years after launch, the engine fires and Mercury captures MESSENGER, 2,852 km from its centre, at 3.93 km/s. It is the first spacecraft to orbit the planet closest to the Sun. NASA gives its first orbit: from about 200 to 9,300 km above the ground, in 12 hours.",
+        "fr": "18 mars 2011, 00:55:17 UTC. Près de sept ans après le lancement, le moteur s’allume et Mercure retient MESSENGER, à 2 852 km de son centre, à 3,93 km/s. C’est la première sonde en orbite autour de la planète la plus proche du Soleil. La NASA donne sa première orbite : d’environ 200 à 9 300 km au-dessus du sol, en 12 heures.",
+        "es": "18 de marzo de 2011, 00:55:17 UTC. Casi siete años después del lanzamiento, el motor se enciende y Mercurio retiene a MESSENGER, a 2 852 km de su centro, a 3,93 km/s. Es la primera sonda en órbita alrededor del planeta más cercano al Sol. La NASA da su primera órbita: de unos 200 a 9 300 km sobre el suelo, en 12 horas.",
+        "pt-BR": "18 de março de 2011, 00:55:17 UTC. Quase sete anos após o lançamento, o motor é ligado e Mercúrio retém a MESSENGER, a 2 852 km do seu centro, a 3,93 km/s. É a primeira sonda em órbita do planeta mais próximo do Sol. A NASA informa sua primeira órbita: de cerca de 200 a 9 300 km acima do solo, em 12 horas."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2011-06-18T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Caloris Planitia",
+      "frameKm": 2200
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "18 June 2011, 12:00 UTC. Caloris Planitia, 1,500 km wide (IAU): the floor of a very large basin, dug by the impact of an asteroid. The map you see comes from MESSENGER’s own cameras, which photographed the whole planet.",
+        "fr": "18 juin 2011, 12:00 UTC. Caloris Planitia, large de 1 500 km (UAI) : le fond d’un très grand bassin, creusé par l’impact d’un astéroïde. La carte que vous voyez vient des caméras de MESSENGER elle-même, qui ont photographié toute la planète.",
+        "es": "18 de junio de 2011, 12:00 UTC. Caloris Planitia, de 1 500 km de ancho (UAI): el fondo de una cuenca muy grande, excavada por el impacto de un asteroide. El mapa que ve viene de las cámaras de la propia MESSENGER, que fotografiaron todo el planeta.",
+        "pt-BR": "18 de junho de 2011, 12:00 UTC. Caloris Planitia, com 1 500 km de largura (UAI): o fundo de uma bacia muito grande, escavada pelo impacto de um asteroide. O mapa que você vê vem das câmeras da própria MESSENGER, que fotografaram o planeta inteiro."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The best surprise is at the poles. At the bottom of craters where the Sun never shines, MESSENGER confirmed deposits made mostly of water ice, on the planet closest to the Sun.",
+        "fr": "La plus belle surprise est aux pôles. Au fond de cratères où le Soleil n’entre jamais, MESSENGER a confirmé des dépôts faits surtout de glace d’eau, sur la planète la plus proche du Soleil.",
+        "es": "La mayor sorpresa está en los polos. En el fondo de cráteres donde el Sol nunca entra, MESSENGER confirmó depósitos hechos sobre todo de hielo de agua, en el planeta más cercano al Sol.",
+        "pt-BR": "A maior surpresa está nos polos. No fundo de crateras onde o Sol nunca entra, a MESSENGER confirmou depósitos feitos sobretudo de gelo de água, no planeta mais próximo do Sol."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "messenger"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "MESSENGER above Mercury, the same day. NASA’s model is shown at a presentation scale, not at its real size, and in an illustrative orientation. In reality it is about 6 m from the tip of one solar panel to the other, and the light shield that protects it from the Sun is 2.5 m high.",
+        "fr": "MESSENGER au-dessus de Mercure, le même jour. Le modèle de la NASA est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative. En vrai, elle mesure environ 6 m d’un bout à l’autre de ses panneaux solaires, et l’écran clair qui la protège du Soleil est haut de 2,5 m.",
+        "es": "MESSENGER sobre Mercurio, el mismo día. El modelo de la NASA se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa. En realidad mide unos 6 m de punta a punta de sus paneles solares, y la pantalla clara que la protege del Sol tiene 2,5 m de alto.",
+        "pt-BR": "A MESSENGER acima de Mercúrio, no mesmo dia. O modelo da NASA é mostrado em uma escala de apresentação, não em seu tamanho real, e em uma orientação ilustrativa. Na realidade, ela mede cerca de 6 m de ponta a ponta dos painéis solares, e a tela clara que a protege do Sol tem 2,5 m de altura."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "messenger",
+      "event": "surface-contact",
+      "body": "mercury"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mercury",
+      "from": "messenger",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "30 April 2015, 19:25:58 UTC. The tanks are empty and MESSENGER is falling. The trajectory JPL serves was delivered on 2 April, so this end is a prediction: the ground is reached at 19:26:58 UTC, at 3.91 km/s. The mission later worked out the real instant, 19:26:01 UTC, and estimated a new crater about 16 m wide.",
+        "fr": "30 avril 2015, 19:25:58 UTC. Les réservoirs sont vides et MESSENGER tombe. La trajectoire que sert le JPL a été livrée le 2 avril, cette fin est donc une prédiction : le sol est atteint à 19:26:58 UTC, à 3,91 km/s. La mission a établi ensuite l’instant réel, 19:26:01 UTC, et estimé un nouveau cratère d’environ 16 m de large.",
+        "es": "30 de abril de 2015, 19:25:58 UTC. Los depósitos están vacíos y MESSENGER cae. La trayectoria que sirve el JPL se entregó el 2 de abril, así que este final es una predicción: llega al suelo a las 19:26:58 UTC, a 3,91 km/s. La misión estableció después el instante real, 19:26:01 UTC, y estimó un nuevo cráter de unos 16 m de ancho.",
+        "pt-BR": "30 de abril de 2015, 19:25:58 UTC. Os tanques estão vazios e a MESSENGER cai. A trajetória servida pelo JPL foi entregue em 2 de abril, então este fim é uma previsão: o solo é atingido às 19:26:58 UTC, a 3,91 km/s. A missão estabeleceu depois o instante real, 19:26:01 UTC, e estimou uma nova cratera com cerca de 16 m de largura."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances and speeds come from the JPL Horizons trajectory and from the lists derived from it, counted from the centre of each planet. The first orbit, the ice at the poles and the real instant of the impact are NASA’s. The map and the relief of Mercury come from the mission itself.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire de JPL Horizons et des listes qui en sont dérivées, comptés depuis le centre de chaque planète. La première orbite, la glace des pôles et l’instant réel de l’impact sont ceux de la NASA. La carte et le relief de Mercure viennent de la mission elle-même.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los instantes, las distancias y las velocidades vienen de la trayectoria de JPL Horizons y de las listas derivadas de ella, contados desde el centro de cada planeta. La primera órbita, el hielo de los polos y el instante real del impacto son de la NASA. El mapa y el relieve de Mercurio vienen de la propia misión.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm da trajetória do JPL Horizons e das listas derivadas dela, contados a partir do centro de cada planeta. A primeira órbita, o gelo dos polos e o instante real do impacto são da NASA. O mapa e o relevo de Mercúrio vêm da própria missão."
+      }
+    }
+  ]
+}

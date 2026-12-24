@@ -228,7 +228,8 @@ describe('le débit mesuré par le service (phase 17D)', () => {
     // 244 avec Lucy, DART, Psyche et Europa Clipper (2026-12-24 : quatre fichiers et onze segments),
     // dont trois couvrent cette date : 102 demandés (DART s'arrête à son impact, en 2022).
     // 251 avec Dawn (même jour : un fichier, deux passages, deux phases et deux détails), finie en 2018.
-    expect(Object.keys(horizonsManifest.bodies).length).toBe(251);
+    // 302 avec Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour), finies entre 2001 et 2015.
+    expect(Object.keys(horizonsManifest.bodies).length).toBe(302);
     expect(today.length).toBe(102);
     expect(then.length).toBeLessThan(today.length);
     expect(bytesPerSimulatedDay(then)).toBeLessThan(

@@ -7086,6 +7086,40 @@ Vesta et Cérès portaient déjà les cartes de Dawn, sans la sonde. Sa trajecto
 - **Le modèle 3D** vient du dépôt de la NASA, au commit épinglé des autres. La variante allégée est dérivée une fois et
   scellée : `craft-lean.mjs` ne redérive plus une variante déjà publiée, et `import-craft-models.mjs` garde son bloc.
 
+### Galileo, MESSENGER, NEAR Shoemaker et Stardust : quatre missions finies (2026-12-24)
+
+Leurs cibles étaient au catalogue, souvent avec les cartes et les formes que ces sondes ont produites, sans elles.
+
+- **Une fin de mission n'est pas une fin de fichier.** Horizons fait traverser Jupiter à Galileo, fait passer MESSENGER sous
+  le sol de Mercure puis continuer, et garde NEAR posée sur Éros jusqu'en 2010. Les quatre fichiers finissent là où la
+  mission finit, à la minute près pour les deux premières, et `ENDED` de `check-trajectory-coverage.mjs` le sait.
+- **L'orbite d'une petite cible est celle de sa mission** (`primary`) : Éros et Mathilde sur la solution de NEAR, Wild 2 sur
+  celle de 1995 à 2012. La solution courante de Wild 2 passait à 97 000 km de Stardust, celle-ci à 236 km, la distance publiée.
+- **Un passé qui s'allonge.** Avant sa rencontre avec Jupiter de 1974, Wild 2 n'a pas la même orbite dans les deux solutions :
+  la distance maximale déclarée dans sa fiche a suivi (`measuredMaxDistanceAU`, tenue par `ephemerisPlausibility.test.ts`).
+  Sans elle, trois dates sur 48 retombaient sur les éléments, faux de milliards de kilomètres.
+- **Une référence en cache vieillit.** JPL a changé la solution de Wild 2 le 2026-12-02 : `ephemeris:validate` comparait le
+  fichier neuf à des réponses de novembre et annonçait 84 km d'écart. Quand une cible change de solution, ses réponses de
+  `.cache/horizons-validation` se relisent ; l'écart réel est inférieur au kilomètre.
+- **Les survols sans masse ni solution de mission** (`visitedBodies` de `validation-targets.json` : Gaspra, Annefrank, Wild 2,
+  Tempel 1) se mesurent contre l'orbite que porte le fichier livré, donc contre ce que la scène dessine. La distance publiée
+  par la NASA est un témoin : au-delà de 20 % le générateur s'arrête, au-delà de 1 % la page et la visite donnent les deux.
+- **Une cinquième fin, `ground`** : l'arc servi coupe l'ellipsoïde d'une planète rocheuse. Celui de MESSENGER a été livré le
+  2015-04-02, sa fin est donc une prédiction ; la page publie aussi l'instant que la mission a établi après coup.
+- **Un freinage se cherche près de la planète.** Loin d'elle, le repère tournant donne à toute sonde une grande vitesse
+  relative : le « maximum » de Galileo tombait trois heures trop tôt. Il est cherché à moins d'un rayon de la surface, et
+  vaut `null` quand l'arc n'a pas d'atmosphère.
+- **La capture par Éros** dure une minute. Le plan ne déclare pas cette poussée, et la manœuvre la plus proche tombait 76 jours
+  plus tard : elle n'est retenue qu'à moins d'une heure, sinon l'énergie de l'orbite la date.
+- **Éros a son axe et sa rotation publiés**, avec un témoin que rien d'autre n'a : NEAR, immobile sur elle pendant trois jours.
+  `missionTours.test.ts` la pose sur la forme livrée, à 80 m du sol ; un quart de tour la met à plus de 1,5 km. Ida, Gaspra
+  et Tempel 1 ont aussi un modèle de rotation au noyau NAIF, mais aucun témoin : ils attendent.
+- **Une investigation du PDS n'est pas toujours une mission.** Galileo cite une collection de diapositives : son type est lu,
+  puis elle est écartée. Une « Mission » absente de la requête reste une erreur.
+- **Une vue prise depuis une sonde attend l'image suivante** (`TourRuntimeHost.sceneRedrawn`). Avec « mouvement réduit » le vol
+  est instantané, et la caméra se plaçait parfois avant que la sonde soit à la nouvelle date : Mathilde était alors vue
+  depuis le Soleil. Toutes les visites avec `from` ou `side` en profitent.
+
 ### Vague 2 : Dimorphos et Menoetius, deux satellites de petits corps (2026-10-04)
 
 Les deux premières lunes du catalogue dont le parent est un petit corps. Mêmes règles que les
@@ -8048,7 +8082,7 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
-- **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Pluton, Charon et vingt et une
+- **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
   lunes, 2026-12-24) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
@@ -9986,7 +10020,7 @@ Les deux runs ont été lus avec le mécanisme existant (`scripts/e2e-durations.
 
 **Les relations instrument → observation** (`config/instrumentObservations`) sont DÉCLARÉES, chacune avec sa preuve : un fragment qui doit se lire dans la fiche du produit, des identifiants d'instruments qui doivent exister dans l'archive PDS de la sonde. L'appartenance à une mission ne suffit pas : une mosaïque qui cite la mission sans nommer l'instrument reste sans relation. `instrumentObservations.test.ts` confronte chaque ligne aux fiches et aux archives, exige qu'aucune fiche nommant un instrument d'une sonde de Galaxy ne reste sans ligne, et est falsifié (preuve, instrument, sonde, fiche, mission).
 
-**Une sonde atmosphérique n'est pas son orbiteur.** Huygens (instrument HASI) apparaît sur Titan et dans le journal de Cassini, qui l'a transportée selon l'investigation de son archive, avec `craft: null` et la phrase qui le dit. La sonde Galileo (ASI) n'apparaît que sur Jupiter : aucun orbiteur Galileo au catalogue.
+**Une sonde atmosphérique n'est pas son orbiteur.** Huygens (instrument HASI) apparaît sur Titan et dans le journal de Cassini, qui l'a transportée selon l'investigation de son archive, avec `craft: null` et la phrase qui le dit. La sonde Galileo (ASI) apparaît de même sur Jupiter et, depuis le 2026-12-24, dans le journal de l'orbiteur Galileo.
 
 **Trois dates à ne pas confondre.**
 - L'instant de la SOURCE et celui de la SCÈNE diffèrent pour un contact (`sceneAt`) : les deux sont écrits.

@@ -46,6 +46,11 @@ const TARGETS = {
     'OSIRIS-REx',
   ],
   dawn: 'Dawn',
+  galileo: 'Galileo',
+  messenger:
+    'MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER)',
+  'near-shoemaker': 'NEAR Shoemaker',
+  stardust: 'Stardust',
 };
 
 /**

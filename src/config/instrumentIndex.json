@@ -86,6 +86,30 @@
    "instruments": 4,
    "bytes": 747
   },
+  "galileo": {
+   "hosts": 1,
+   "investigations": 3,
+   "instruments": 12,
+   "bytes": 2413
+  },
+  "near-shoemaker": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 7,
+   "bytes": 1589
+  },
+  "stardust": {
+   "hosts": 1,
+   "investigations": 2,
+   "instruments": 5,
+   "bytes": 1249
+  },
+  "messenger": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 11,
+   "bytes": 2211
+  },
   "dawn": {
    "hosts": 1,
    "investigations": 1,

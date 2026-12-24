@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "galileo",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "Galileo",
+    "fr": "Galileo",
+    "es": "Galileo",
+    "pt-BR": "Galileo"
+  },
+  "description": {
+    "en": "Released by the space shuttle Atlantis in 1989, it flew past the asteroids Gaspra and Ida, then circled Jupiter and its large moons from December 1995. It was sent into the planet’s atmosphere on 21 September 2003.",
+    "fr": "Larguée par la navette Atlantis en 1989, elle a survolé les astéroïdes Gaspra et Ida, puis tourné autour de Jupiter et de ses grandes lunes à partir de décembre 1995. Elle a été précipitée dans l’atmosphère de la planète le 21 septembre 2003.",
+    "es": "Liberada por el transbordador Atlantis en 1989, sobrevoló los asteroides Gaspra e Ida y después giró alrededor de Júpiter y de sus grandes lunas desde diciembre de 1995. Fue precipitada en la atmósfera del planeta el 21 de septiembre de 2003.",
+    "pt-BR": "Liberada pelo ônibus espacial Atlantis em 1989, passou pelos asteroides Gaspra e Ida e depois orbitou Júpiter e suas grandes luas a partir de dezembro de 1995. Foi lançada na atmosfera do planeta em 21 de setembro de 2003."
+  },
+  "launchDate": "1989-10-18",
+  "color": "0xf2b872",
+  "identifiers": {
+    "naif": -77
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -77: \"LAUNCHED : Oct 18, 1989 (STS-34, Atlantis) LAUNCH MASS: 2223 kg\""
+    },
+    "launchVehicle": {
+      "value": "STS-34, Atlantis",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -77: \"LAUNCHED : Oct 18, 1989 (STS-34, Atlantis) LAUNCH MASS: 2223 kg\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1989-084A"
+    },
+    "massKg": {
+      "value": 2223,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -77: \"LAUNCHED : Oct 18, 1989 (STS-34, Atlantis) LAUNCH MASS: 2223 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "jupiter",
+      "from": "1995-12-08T00:00:00Z",
+      "to": "2003-09-21T18:58:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [["1989-10-19T18:58:00Z", "2003-09-21T18:58:00Z"]]
+    }
+  }
+}

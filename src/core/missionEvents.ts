@@ -63,7 +63,7 @@ export interface MissionEvent {
 }
 
 /** La façon dont une sonde a touché un corps, telle que le relevé des contacts la nomme. */
-export type ContactKind = 'rest' | 'touch' | 'entry' | 'impact';
+export type ContactKind = 'rest' | 'touch' | 'entry' | 'impact' | 'ground';
 
 /**
  * Les grandeurs et la provenance d'un événement, LUES dans le relevé (aucune n'est recalculée ici). Les
@@ -239,7 +239,8 @@ export function buildMissionEventIndex(
         e.kind === 'rest' ||
         e.kind === 'touch' ||
         e.kind === 'entry' ||
-        e.kind === 'impact'
+        e.kind === 'impact' ||
+        e.kind === 'ground'
       )
         extra.contact = e.kind;
       // Une entrée atmosphérique publie la vitesse RELATIVE à la planète en rotation, pas `speedKmS`.

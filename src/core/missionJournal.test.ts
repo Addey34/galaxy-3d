@@ -211,7 +211,7 @@ describe('journal d’une sonde', () => {
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
 
-  it('la sonde Galileo n’apparaît que sur Jupiter, sans orbiteur ni engin', () => {
+  it('la sonde Galileo apparaît sur Jupiter et chez l’orbiteur qui l’a portée, nulle part ailleurs', () => {
     const probe = world('jupiter').find((e) => e.observation?.probe)!;
     expect(probe.observation!.probe!.probe).toBe('galileo-probe');
     expect(probe.craft).toBeNull();
@@ -219,8 +219,9 @@ describe('journal d’une sonde', () => {
       expect(
         journal(mission.name).some(
           (e) => e.observation?.probe?.probe === 'galileo-probe'
-        )
-      ).toBe(false);
+        ),
+        mission.name
+      ).toBe(mission.name === 'galileo');
   });
 
   it('Juno : ses périjoves, et aucune observation attribuée', () => {

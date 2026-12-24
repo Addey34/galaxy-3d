@@ -1801,6 +1801,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.title.contact.entry': '{craft}: nível de 1 bar ({body})',
   'journal.title.contact.touch': '{craft}: toque breve ({body})',
   'journal.title.contact.impact': '{craft}: impacto ({body})',
+  'journal.title.contact.ground': '{craft}: queda no solo ({body})',
   'journal.title.perihelion': '{craft}: maior aproximação do Sol',
   'journal.title.perijove': '{craft}: perijovo PJ{pj}',
   'journal.title.probe': '{probe}: atmosfera ({body})',
@@ -1849,8 +1850,6 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Este instante fica fora da trajetória disponível no Galaxy: a cena não pode mostrá-lo.',
   'journal.probeCarried':
     '{probe} viajava com {craft} e mediu com o próprio instrumento. Estes valores não vêm dos instrumentos do orbitador.',
-  'journal.probeGalileo':
-    '{probe} mediu sozinha ao cair na atmosfera. O Galaxy não mostra nenhum orbitador Galileo, e estes valores não são de um orbitador.',
   'journal.doi': 'Dados: doi:{doi}',
   'journal.archiveUnavailable':
     'O registro de arquivo desta sonda não está disponível aqui.',

@@ -109,7 +109,9 @@ describe('bytesPerSimulatedDay', () => {
     // tiennent leur borne au pas de 30 min, 48 × 48 = 2 304 octets par jour simulé chacune : le pic passe au
     // 2016-10-18, 97 fichiers ensemble, 4 218 octets. Partout ailleurs qu'en ces deux périodes, il reste celui
     // du 2026-10-30.
-    expect(grids.length).toBe(123);
+    // Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour) : 130 fichiers. NEAR autour d'Éros au pas d'une heure
+    // demande 1 152 octets par jour simulé, en 2000, loin des autres : le pic ne bouge pas.
+    expect(grids.length).toBe(130);
     expect(peak.grids.length).toBe(97);
     expect(
       new Date((peak.startJdTdb - 2_440_587.5) * 86_400_000)

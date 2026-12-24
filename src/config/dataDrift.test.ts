@@ -179,7 +179,13 @@ describe('guetteur des trajectoires de sondes', () => {
         }
       >;
     };
-    expect(Object.keys(ENDED)).toEqual(['dart', 'dawn']);
+    expect(Object.keys(ENDED)).toEqual([
+      'dart',
+      'dawn',
+      'galileo',
+      'messenger',
+      'near-shoemaker',
+    ]);
     const { startJdTdb, stepDays, sampleCount } = bodies['dart']!;
     const end = startJdTdb + stepDays * (sampleCount - 1);
     const impact = bodies['dimorphos']!.impulses![0]!;

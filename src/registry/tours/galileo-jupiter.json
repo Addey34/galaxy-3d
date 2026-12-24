@@ -1,0 +1,193 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "galileo-jupiter",
+  "title": {
+    "en": "Galileo: two asteroids, then Jupiter",
+    "fr": "Galileo : deux astéroïdes, puis Jupiter",
+    "es": "Galileo: dos asteroides y después Júpiter",
+    "pt-BR": "Galileo: dois asteroides e depois Júpiter"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "galileo",
+      "event": "flyby",
+      "body": "venus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "galileo",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 February 1990, 05:58:48 UTC. Released by the space shuttle Atlantis on 18 October 1989, NASA’s Galileo passes 22,175 km from the centre of Venus, at 8.20 km/s. Its goal is Jupiter, but it left too slowly to get there. One pass by Venus, then two by the Earth, will give it the speed it lacks.",
+        "fr": "10 février 1990, 05:58:48 UTC. Larguée par la navette Atlantis le 18 octobre 1989, la sonde Galileo de la NASA passe à 22 175 km du centre de Vénus, à 8,20 km/s. Son but est Jupiter, mais elle est partie trop lentement pour l’atteindre. Un passage près de Vénus, puis deux près de la Terre, vont lui donner la vitesse qui lui manque.",
+        "es": "10 de febrero de 1990, 05:58:48 UTC. Liberada por el transbordador Atlantis el 18 de octubre de 1989, la sonda Galileo de la NASA pasa a 22 175 km del centro de Venus, a 8,20 km/s. Su meta es Júpiter, pero partió demasiado despacio para llegar. Un paso junto a Venus y después dos junto a la Tierra le darán la velocidad que le falta.",
+        "pt-BR": "10 de fevereiro de 1990, 05:58:48 UTC. Liberada pelo ônibus espacial Atlantis em 18 de outubro de 1989, a sonda Galileo da NASA passa a 22 175 km do centro de Vênus, a 8,20 km/s. Seu objetivo é Júpiter, mas ela partiu devagar demais para chegar lá. Uma passagem por Vênus e depois duas pela Terra vão lhe dar a velocidade que falta."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "galileo",
+      "event": "flyby",
+      "body": "gaspra"
+    },
+    {
+      "kind": "flyTo",
+      "body": "gaspra",
+      "from": "galileo",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "29 October 1991, 22:36:32 UTC. Gaspra, passed at 7.99 km/s: the first asteroid ever photographed by a passing spacecraft. The shape and the surface you see were made from Galileo’s pictures. On the path drawn here, Galileo is 1,652 km from its centre; NASA publishes 1,601 km. The probe’s path and the asteroid’s come from two separate calculations.",
+        "fr": "29 octobre 1991, 22:36:32 UTC. Gaspra, croisé à 7,99 km/s : le premier astéroïde jamais photographié par une sonde de passage. La forme et la surface que vous voyez ont été faites avec les images de Galileo. Sur la route dessinée ici, Galileo est à 1 652 km de son centre ; la NASA publie 1 601 km. La route de la sonde et celle de l’astéroïde viennent de deux calculs séparés.",
+        "es": "29 de octubre de 1991, 22:36:32 UTC. Gaspra, cruzado a 7,99 km/s: el primer asteroide fotografiado por una sonda de paso. La forma y la superficie que ve se hicieron con las imágenes de Galileo. En la ruta dibujada aquí, Galileo está a 1 652 km de su centro; la NASA publica 1 601 km. La ruta de la sonda y la del asteroide vienen de dos cálculos separados.",
+        "pt-BR": "29 de outubro de 1991, 22:36:32 UTC. Gaspra, cruzado a 7,99 km/s: o primeiro asteroide fotografado por uma sonda de passagem. A forma e a superfície que você vê foram feitas com as imagens da Galileo. Na rota desenhada aqui, a Galileo está a 1 652 km do seu centro; a NASA publica 1 601 km. A rota da sonda e a do asteroide vêm de dois cálculos separados."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "galileo",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 2
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "galileo",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 December 1992, 15:09:25 UTC. The second and last pass by the Earth: 6,675 km from its centre, at 14.08 km/s. NASA gives 303 km above the ground. Each pass has stretched the orbit. Its farthest point from the Sun was as far as the Earth at launch; it moved out to 1.3 times that distance after Venus, 2.3 times after the first pass by the Earth, and 5.3 times now. Jupiter is within reach.",
+        "fr": "8 décembre 1992, 15:09:25 UTC. Second et dernier passage près de la Terre : à 6 675 km de son centre, à 14,08 km/s. La NASA donne 303 km au-dessus du sol. Chaque passage a étiré l’orbite. Son point le plus éloigné du Soleil était à la distance de la Terre au départ ; il est passé à 1,3 fois cette distance après Vénus, 2,3 fois après le premier passage près de la Terre, et 5,3 fois maintenant. Jupiter est à portée.",
+        "es": "8 de diciembre de 1992, 15:09:25 UTC. Segundo y último paso junto a la Tierra: a 6 675 km de su centro, a 14,08 km/s. La NASA da 303 km sobre el suelo. Cada paso ha estirado la órbita. Su punto más alejado del Sol estaba a la distancia de la Tierra al partir; pasó a 1,3 veces esa distancia después de Venus, 2,3 veces después del primer paso junto a la Tierra y 5,3 veces ahora. Júpiter está al alcance.",
+        "pt-BR": "8 de dezembro de 1992, 15:09:25 UTC. Segunda e última passagem pela Terra: a 6 675 km do seu centro, a 14,08 km/s. A NASA informa 303 km acima do solo. Cada passagem esticou a órbita. Seu ponto mais distante do Sol estava à distância da Terra na partida; passou a 1,3 vez essa distância depois de Vênus, 2,3 vezes depois da primeira passagem pela Terra e 5,3 vezes agora. Júpiter está ao alcance."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "galileo",
+      "event": "flyby",
+      "body": "ida"
+    },
+    {
+      "kind": "flyTo",
+      "body": "ida",
+      "from": "galileo",
+      "distanceRadii": 7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "28 August 1993, 16:52:05 UTC. The asteroid Ida, passed at 12.38 km/s: 2,596 km from its centre on this path, 2,400 km according to NASA. In the pictures, scientists found a tiny moon, Dactyl, about 1.5 km across. It was the first natural satellite known around an asteroid. Galaxy does not draw it.",
+        "fr": "28 août 1993, 16:52:05 UTC. L’astéroïde Ida, croisé à 12,38 km/s : à 2 596 km de son centre sur cette route, 2 400 km d’après la NASA. Sur les images, les scientifiques ont trouvé une minuscule lune, Dactyl, large d’environ 1,5 km. C’était le premier satellite naturel connu autour d’un astéroïde. Galaxy ne la dessine pas.",
+        "es": "28 de agosto de 1993, 16:52:05 UTC. El asteroide Ida, cruzado a 12,38 km/s: a 2 596 km de su centro en esta ruta, 2 400 km según la NASA. En las imágenes, los científicos encontraron una luna diminuta, Dactyl, de alrededor de 1,5 km. Era el primer satélite natural conocido alrededor de un asteroide. Galaxy no la dibuja.",
+        "pt-BR": "28 de agosto de 1993, 16:52:05 UTC. O asteroide Ida, cruzado a 12,38 km/s: a 2 596 km do seu centro nesta rota, 2 400 km segundo a NASA. Nas imagens, os cientistas encontraram uma lua minúscula, Dactyl, com cerca de 1,5 km. Era o primeiro satélite natural conhecido ao redor de um asteroide. A Galaxy não a desenha."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "galileo",
+      "event": "orbit-insertion",
+      "body": "jupiter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "galileo",
+      "distanceRadii": 5.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 December 1995, 00:59:03 UTC. Jupiter captures Galileo, 369,338 km from its centre, at 26.2 km/s. It is the first spacecraft to orbit one of the outer planets. On 7 December, the small probe it had released in July entered the clouds at 47.6 km/s, according to NASA, and measured them on the way down: its readings are on Jupiter’s card.",
+        "fr": "8 décembre 1995, 00:59:03 UTC. Jupiter retient Galileo, à 369 338 km de son centre, à 26,2 km/s. C’est la première sonde en orbite autour d’une des planètes extérieures. Le 7 décembre, la petite sonde qu’elle avait larguée en juillet est entrée dans les nuages à 47,6 km/s, d’après la NASA, et les a mesurés en descendant : ses relevés sont sur la fiche de Jupiter.",
+        "es": "8 de diciembre de 1995, 00:59:03 UTC. Júpiter retiene a Galileo, a 369 338 km de su centro, a 26,2 km/s. Es la primera sonda en órbita alrededor de uno de los planetas exteriores. El 7 de diciembre, la pequeña sonda que había soltado en julio entró en las nubes a 47,6 km/s, según la NASA, y las midió mientras bajaba: sus lecturas están en la ficha de Júpiter.",
+        "pt-BR": "8 de dezembro de 1995, 00:59:03 UTC. Júpiter retém a Galileo, a 369 338 km do seu centro, a 26,2 km/s. É a primeira sonda em órbita de um dos planetas exteriores. Em 7 de dezembro, a pequena sonda que ela havia solto em julho entrou nas nuvens a 47,6 km/s, segundo a NASA, e as mediu enquanto descia: suas leituras estão na ficha de Júpiter."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1997-12-16T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "europa"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Conamara Chaos",
+      "frameKm": 300
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 December 1997, 12:00 UTC. Conamara Chaos, 144 km across (IAU), on the moon Europa. NASA describes these regions as crust broken into blocks that drifted to new places. Galileo flew past Europa 11 times, and its measurements support the idea of an ocean of salt water under the ice. This map was made from pictures by Voyager and Galileo.",
+        "fr": "16 décembre 1997, 12:00 UTC. Conamara Chaos, 144 km de large (UAI), sur la lune Europe. La NASA décrit ces régions comme une croûte brisée en blocs qui ont dérivé. Galileo a survolé Europe 11 fois, et ses mesures appuient l’idée d’un océan d’eau salée sous la glace. Cette carte a été faite avec des images de Voyager et de Galileo.",
+        "es": "16 de diciembre de 1997, 12:00 UTC. Conamara Chaos, de 144 km de ancho (UAI), en la luna Europa. La NASA describe estas regiones como una corteza rota en bloques que se desplazaron. Galileo sobrevoló Europa 11 veces, y sus medidas apoyan la idea de un océano de agua salada bajo el hielo. Este mapa se hizo con imágenes de Voyager y de Galileo.",
+        "pt-BR": "16 de dezembro de 1997, 12:00 UTC. Conamara Chaos, com 144 km de largura (UAI), na lua Europa. A NASA descreve essas regiões como uma crosta quebrada em blocos que se deslocaram. A Galileo sobrevoou Europa 11 vezes, e suas medições apoiam a ideia de um oceano de água salgada sob o gelo. Este mapa foi feito com imagens da Voyager e da Galileo."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "galileo"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Galileo, the same day. NASA’s model is shown at a presentation scale, not at its real size, and in an illustrative orientation. It shows the main antenna wide open. In reality this umbrella, 4.8 m across, never opened fully: the whole mission had to go through a small antenna, much slower.",
+        "fr": "Galileo, le même jour. Le modèle de la NASA est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative. Il montre la grande antenne ouverte. En vrai, ce parapluie de 4,8 m ne s’est jamais ouvert complètement : toute la mission a dû passer par une petite antenne, bien plus lente.",
+        "es": "Galileo, el mismo día. El modelo de la NASA se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa. Muestra la antena principal abierta. En realidad, este paraguas de 4,8 m nunca se abrió del todo: toda la misión tuvo que pasar por una antena pequeña, mucho más lenta.",
+        "pt-BR": "A Galileo, no mesmo dia. O modelo da NASA é mostrado em uma escala de apresentação, não em seu tamanho real, e em uma orientação ilustrativa. Ele mostra a antena principal aberta. Na realidade, esse guarda-chuva de 4,8 m nunca se abriu por completo: toda a missão teve de passar por uma antena pequena, muito mais lenta."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "galileo",
+      "event": "surface-contact",
+      "body": "jupiter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "galileo",
+      "distanceRadii": 5.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21 September 2003, 18:56:20 UTC, one minute before the end. After 34 orbits, Galileo dives into Jupiter at about 48 km/s. It is deliberate: its tanks are empty, it could no longer be steered, and NASA did not want it to hit Europa and its possible ocean one day. On this path it crosses the 1-bar level, among the clouds, at 18:57:20 UTC; NASA also puts the impact at 18:57 UTC.",
+        "fr": "21 septembre 2003, 18:56:20 UTC, une minute avant la fin. Après 34 orbites, Galileo plonge dans Jupiter à environ 48 km/s. C’est voulu : ses réservoirs sont vides, on ne pourrait plus la diriger, et la NASA ne voulait pas qu’elle heurte un jour Europe et son océan possible. Sur cette route, elle franchit le niveau de 1 bar, parmi les nuages, à 18:57:20 UTC ; la NASA place aussi l’impact à 18:57 UTC.",
+        "es": "21 de septiembre de 2003, 18:56:20 UTC, un minuto antes del final. Tras 34 órbitas, Galileo se lanza contra Júpiter a unos 48 km/s. Es deliberado: sus depósitos están vacíos, ya no se podría dirigir, y la NASA no quería que chocara un día con Europa y su posible océano. En esta ruta cruza el nivel de 1 bar, entre las nubes, a las 18:57:20 UTC; la NASA también sitúa el impacto a las 18:57 UTC.",
+        "pt-BR": "21 de setembro de 2003, 18:56:20 UTC, um minuto antes do fim. Depois de 34 órbitas, a Galileo mergulha em Júpiter a cerca de 48 km/s. É proposital: seus tanques estão vazios, não seria mais possível dirigi-la, e a NASA não queria que ela atingisse um dia Europa e seu possível oceano. Nesta rota, ela cruza o nível de 1 bar, entre as nuvens, às 18:57:20 UTC; a NASA também situa o impacto às 18:57 UTC."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances and speeds come from the JPL Horizons trajectory and from the lists derived from it, counted from the centre of each body. The figures published by NASA are named as such. Jupiter’s clouds change all the time: the map shown here is not a picture of those days.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire de JPL Horizons et des listes qui en sont dérivées, comptés depuis le centre de chaque corps. Les chiffres publiés par la NASA sont nommés comme tels. Les nuages de Jupiter changent sans cesse : la carte montrée ici n’est pas une image de ces jours-là.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los instantes, las distancias y las velocidades vienen de la trayectoria de JPL Horizons y de las listas derivadas de ella, contados desde el centro de cada cuerpo. Las cifras publicadas por la NASA se nombran como tales. Las nubes de Júpiter cambian sin cesar: el mapa que se muestra aquí no es una imagen de aquellos días.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm da trajetória do JPL Horizons e das listas derivadas dela, contados a partir do centro de cada corpo. Os números publicados pela NASA são nomeados como tais. As nuvens de Júpiter mudam o tempo todo: o mapa mostrado aqui não é uma imagem daqueles dias."
+      }
+    }
+  ]
+}

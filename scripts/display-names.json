@@ -81,6 +81,10 @@
     "es": "Jupiter Icy Moons Explorer",
     "pt-BR": "Jupiter Icy Moons Explorer"
   },
+  "galileo": { "en": "Galileo", "fr": "Galileo", "es": "Galileo", "pt-BR": "Galileo" },
+  "near-shoemaker": { "en": "NEAR Shoemaker", "fr": "NEAR Shoemaker", "es": "NEAR Shoemaker", "pt-BR": "NEAR Shoemaker" },
+  "stardust": { "en": "Stardust", "fr": "Stardust", "es": "Stardust", "pt-BR": "Stardust" },
+  "messenger": { "en": "MESSENGER", "fr": "MESSENGER", "es": "MESSENGER", "pt-BR": "MESSENGER" },
   "dawn": { "en": "Dawn", "fr": "Dawn", "es": "Dawn", "pt-BR": "Dawn" },
   "lucy": { "en": "Lucy", "fr": "Lucy", "es": "Lucy", "pt-BR": "Lucy" },
   "dart": { "en": "DART", "fr": "DART", "es": "DART", "pt-BR": "DART" },

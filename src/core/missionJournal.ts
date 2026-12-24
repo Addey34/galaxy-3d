@@ -216,7 +216,7 @@ export function buildJournal(
     const shown =
       subject.type === 'body'
         ? subject.name === probe.body
-        : probe.carrier?.craft === subject.name;
+        : probe.carrier.craft === subject.name;
     if (shown) out.push(fromProbe(record, probe));
   }
 

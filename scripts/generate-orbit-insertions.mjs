@@ -326,7 +326,11 @@ for (const encounters of pairs.values()) {
     massSensitivitySeconds = Math.max(...shifts);
   }
 
-  const manoeuvres = impulsesOf(encounters);
+  // Une manœuvre à plus d'une heure n'est pas celle de la capture (34 min au plus ailleurs, Cassini) : le plan ne
+  // déclare pas les poussées de NEAR à son arrivée, et la plus proche tombait 76 jours plus tard.
+  const manoeuvres = impulsesOf(encounters).filter(
+    (t) => Math.abs(t - at.at) <= HOUR
+  );
   const nearest = manoeuvres.length
     ? manoeuvres.reduce((best, t) =>
         Math.abs(t - at.at) < Math.abs(best - at.at) ? t : best

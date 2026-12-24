@@ -1,0 +1,149 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "stardust-wild-2",
+  "title": {
+    "en": "Stardust: comet dust brought home",
+    "fr": "Stardust : rapporter de la poussière de comète",
+    "es": "Stardust: traer polvo de cometa",
+    "pt-BR": "Stardust: trazer poeira de cometa"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "stardust",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "stardust",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 January 2001, 11:14:28 UTC. Launched on 7 February 1999, NASA’s Stardust comes back past the Earth, 12,377 km from its centre, at 10.32 km/s. The Earth’s gravity stretches its orbit: its farthest point from the Sun goes from 2.2 to 2.7 times the Earth-Sun distance. Its goal: catch dust around a comet and bring it home.",
+        "fr": "15 janvier 2001, 11:14:28 UTC. Lancée le 7 février 1999, la sonde Stardust de la NASA repasse près de la Terre, à 12 377 km de son centre, à 10,32 km/s. La gravité de la Terre étire son orbite : son point le plus éloigné du Soleil passe de 2,2 à 2,7 fois la distance de la Terre au Soleil. Son but : attraper de la poussière autour d’une comète et la rapporter.",
+        "es": "15 de enero de 2001, 11:14:28 UTC. Lanzada el 7 de febrero de 1999, la sonda Stardust de la NASA vuelve a pasar junto a la Tierra, a 12 377 km de su centro, a 10,32 km/s. La gravedad de la Tierra estira su órbita: su punto más alejado del Sol pasa de 2,2 a 2,7 veces la distancia de la Tierra al Sol. Su meta: atrapar polvo alrededor de un cometa y traerlo.",
+        "pt-BR": "15 de janeiro de 2001, 11:14:28 UTC. Lançada em 7 de fevereiro de 1999, a sonda Stardust da NASA volta a passar pela Terra, a 12 377 km do seu centro, a 10,32 km/s. A gravidade da Terra estica sua órbita: seu ponto mais distante do Sol passa de 2,2 para 2,7 vezes a distância da Terra ao Sol. Seu objetivo: apanhar poeira ao redor de um cometa e trazê-la."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "stardust",
+      "event": "flyby",
+      "body": "annefrank"
+    },
+    {
+      "kind": "flyTo",
+      "body": "annefrank",
+      "from": "stardust",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2 November 2002, 04:50:14 UTC. A rehearsal on the way: the asteroid Annefrank, 3,084 km from its centre, at 7.23 km/s. Stardust took 72 pictures of it. Galaxy has no shape model of Annefrank: this grey sphere has the right average size, not the right shape.",
+        "fr": "2 novembre 2002, 04:50:14 UTC. Une étape sur le chemin : l’astéroïde Annefrank, à 3 084 km de son centre, à 7,23 km/s. Stardust en a pris 72 images. Galaxy n’a pas de modèle de forme d’Annefrank : cette sphère grise a la bonne taille moyenne, pas la bonne forme.",
+        "es": "2 de noviembre de 2002, 04:50:14 UTC. Una etapa en el camino: el asteroide Annefrank, a 3 084 km de su centro, a 7,23 km/s. Stardust le tomó 72 imágenes. Galaxy no tiene un modelo de forma de Annefrank: esta esfera gris tiene el tamaño medio correcto, no la forma correcta.",
+        "pt-BR": "2 de novembro de 2002, 04:50:14 UTC. Uma etapa no caminho: o asteroide Annefrank, a 3 084 km do seu centro, a 7,23 km/s. A Stardust tirou 72 imagens dele. A Galaxy não tem um modelo de forma de Annefrank: esta esfera cinza tem o tamanho médio certo, não a forma certa."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "stardust",
+      "event": "flyby",
+      "body": "wild-2"
+    },
+    {
+      "kind": "flyTo",
+      "body": "wild-2",
+      "from": "stardust",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2 January 2004, 19:23:33 UTC. The comet Wild 2, 236 km from its centre, at 6.12 km/s. Stardust goes through the dust that surrounds the nucleus, holding out a collector filled with aerogel, a very light material that stops the grains gently. Its pictures show about half of the nucleus: the rest of the shape you see is a smooth ellipsoid. Galaxy does not draw the dust.",
+        "fr": "2 janvier 2004, 19:23:33 UTC. La comète Wild 2, à 236 km de son centre, à 6,12 km/s. Stardust traverse la poussière qui entoure le noyau, en tendant un collecteur garni d’aérogel, une matière très légère qui arrête les grains en douceur. Ses images montrent environ la moitié du noyau : le reste de la forme que vous voyez est un ellipsoïde lisse. Galaxy ne dessine pas la poussière.",
+        "es": "2 de enero de 2004, 19:23:33 UTC. El cometa Wild 2, a 236 km de su centro, a 6,12 km/s. Stardust atraviesa el polvo que rodea el núcleo, con un colector lleno de aerogel, un material muy ligero que detiene los granos con suavidad. Sus imágenes muestran cerca de la mitad del núcleo: el resto de la forma que ve es un elipsoide liso. Galaxy no dibuja el polvo.",
+        "pt-BR": "2 de janeiro de 2004, 19:23:33 UTC. O cometa Wild 2, a 236 km do seu centro, a 6,12 km/s. A Stardust atravessa a poeira que envolve o núcleo, estendendo um coletor cheio de aerogel, um material muito leve que detém os grãos com suavidade. Suas imagens mostram cerca de metade do núcleo: o resto da forma que você vê é um elipsoide liso. A Galaxy não desenha a poeira."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "stardust",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 2
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "stardust",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 January 2006, 09:58:58 UTC. Special delivery. Four hours earlier, Stardust released a capsule. While the spacecraft passes 6,629 km from the Earth’s centre, at 12.71 km/s, the capsule enters the atmosphere; it lands in Utah at 10:10 UTC, says NASA, with more than 10,000 grains of the comet. These are the first samples of a comet ever brought back. Galaxy draws the spacecraft, not the capsule.",
+        "fr": "15 janvier 2006, 09:58:58 UTC. Livraison spéciale. Quatre heures plus tôt, Stardust a largué une capsule. Pendant que la sonde passe à 6 629 km du centre de la Terre, à 12,71 km/s, la capsule entre dans l’atmosphère ; elle se pose dans l’Utah à 10:10 UTC, d’après la NASA, avec plus de 10 000 grains de la comète. Ce sont les premiers échantillons de comète jamais rapportés. Galaxy dessine la sonde, pas la capsule.",
+        "es": "15 de enero de 2006, 09:58:58 UTC. Entrega especial. Cuatro horas antes, Stardust soltó una cápsula. Mientras la sonda pasa a 6 629 km del centro de la Tierra, a 12,71 km/s, la cápsula entra en la atmósfera; se posa en Utah a las 10:10 UTC, según la NASA, con más de 10 000 granos del cometa. Son las primeras muestras de un cometa que se han traído. Galaxy dibuja la sonda, no la cápsula.",
+        "pt-BR": "15 de janeiro de 2006, 09:58:58 UTC. Entrega especial. Quatro horas antes, a Stardust soltou uma cápsula. Enquanto a sonda passa a 6 629 km do centro da Terra, a 12,71 km/s, a cápsula entra na atmosfera; ela pousa em Utah às 10:10 UTC, segundo a NASA, com mais de 10 000 grãos do cometa. São as primeiras amostras de um cometa já trazidas. A Galaxy desenha a sonda, não a cápsula."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "stardust",
+      "event": "flyby",
+      "body": "tempel-1"
+    },
+    {
+      "kind": "flyTo",
+      "body": "tempel-1",
+      "from": "stardust",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 February 2011, 04:39:02 UTC. A second life. Stardust flies past the comet Tempel 1, which another probe, Deep Impact, had struck in July 2005: it is the first time a comet is visited twice. On the path drawn here, it passes 214 km from the centre, at 10.92 km/s; NASA publishes 181 km. The shape comes from the pictures of both missions.",
+        "fr": "15 février 2011, 04:39:02 UTC. Une seconde vie. Stardust survole la comète Tempel 1, qu’une autre sonde, Deep Impact, avait percutée en juillet 2005 : c’est la première fois qu’une comète est visitée deux fois. Sur la route dessinée ici, elle passe à 214 km du centre, à 10,92 km/s ; la NASA publie 181 km. La forme vient des images des deux missions.",
+        "es": "15 de febrero de 2011, 04:39:02 UTC. Una segunda vida. Stardust sobrevuela el cometa Tempel 1, que otra sonda, Deep Impact, había golpeado en julio de 2005: es la primera vez que un cometa se visita dos veces. En la ruta dibujada aquí pasa a 214 km del centro, a 10,92 km/s; la NASA publica 181 km. La forma viene de las imágenes de las dos misiones.",
+        "pt-BR": "15 de fevereiro de 2011, 04:39:02 UTC. Uma segunda vida. A Stardust sobrevoa o cometa Tempel 1, que outra sonda, a Deep Impact, havia atingido em julho de 2005: é a primeira vez que um cometa é visitado duas vezes. Na rota desenhada aqui, ela passa a 214 km do centro, a 10,92 km/s; a NASA publica 181 km. A forma vem das imagens das duas missões."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "stardust"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Stardust, at the same instant. NASA’s model is shown at a presentation scale, not at its real size, and in an illustrative orientation. In reality its solar panels span 4.8 m. The capsule is still on the model: the real one had been on the Earth for five years.",
+        "fr": "Stardust, au même instant. Le modèle de la NASA est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative. En vrai, ses panneaux solaires mesurent 4,8 m d’un bout à l’autre. La capsule est encore sur le modèle : la vraie était sur Terre depuis cinq ans.",
+        "es": "Stardust, en el mismo instante. El modelo de la NASA se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa. En realidad, sus paneles solares miden 4,8 m de punta a punta. La cápsula sigue en el modelo: la verdadera llevaba cinco años en la Tierra.",
+        "pt-BR": "A Stardust, no mesmo instante. O modelo da NASA é mostrado em uma escala de apresentação, não em seu tamanho real, e em uma orientação ilustrativa. Na realidade, seus painéis solares medem 4,8 m de ponta a ponta. A cápsula ainda está no modelo: a verdadeira estava na Terra havia cinco anos."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances and speeds come from the JPL Horizons trajectory and from the lists derived from it, counted from the centre of each body. The story of the capsule is NASA’s. On 24 March 2011, Stardust burned its last fuel and sent its last signal. The trajectory Horizons serves stops on 12 March, and so does its path in Galaxy.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire de JPL Horizons et des listes qui en sont dérivées, comptés depuis le centre de chaque corps. L’histoire de la capsule est celle de la NASA. Le 24 mars 2011, Stardust a brûlé son dernier carburant et envoyé son dernier signal. La trajectoire que sert Horizons s’arrête le 12 mars, et sa route dans Galaxy aussi.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los instantes, las distancias y las velocidades vienen de la trayectoria de JPL Horizons y de las listas derivadas de ella, contados desde el centro de cada cuerpo. La historia de la cápsula es la de la NASA. El 24 de marzo de 2011, Stardust quemó su último combustible y envió su última señal. La trayectoria que sirve Horizons termina el 12 de marzo, y su ruta en Galaxy también.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm da trajetória do JPL Horizons e das listas derivadas dela, contados a partir do centro de cada corpo. A história da cápsula é a da NASA. Em 24 de março de 2011, a Stardust queimou seu último combustível e enviou seu último sinal. A trajetória servida pelo Horizons termina em 12 de março, e sua rota na Galaxy também."
+      }
+    }
+  ]
+}
