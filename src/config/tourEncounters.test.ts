@@ -5,6 +5,7 @@ import { TOUR_SCRIPTS } from './tourScripts';
 import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies } from './catalog';
 import type { TourStep } from '@/core/tourEngine';
+import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 
 /**
  * LES DEUX VISITES DE GAL-TOUR-004 : chaque chiffre que leurs légendes disent est confronté à la
@@ -166,6 +167,99 @@ describe('new-horizons-pluto : la rencontre, confrontée au relevé des survols'
     expect(first.text.es).toMatch(/no fotografías/);
     expect(first.text['pt-BR']).toMatch(/não fotografias/);
   });
+});
+
+/** Arrokoth (2026-12-24) : la seconde cible, trois ans et demi plus tard, sur l'orbite que la mission a établie. */
+describe('new-horizons-pluto : Arrokoth, confronté au relevé, au catalogue et aux découvertes', () => {
+  const event = readJson<{
+    events: {
+      probe: string;
+      body: string;
+      closestAt: string;
+      closestKm: number;
+      speedKmS: number;
+    }[];
+  }>('src/seo/flybyEvents.json').events.find(
+    (e) => e.probe === 'new-horizons' && e.body === 'arrokoth'
+  )!;
+  const steps = script('new-horizons-pluto').steps;
+  const at = steps.findIndex(
+    (step) =>
+      step.kind === 'jumpToMissionEvent' &&
+      step.craft === 'new-horizons' &&
+      step.body === 'arrokoth'
+  );
+  const radiusKm =
+    flattenBodies(CELESTIAL_CONFIG).get('arrokoth')!.realData!.radiusKm!;
+  const captions = steps.slice(at).filter(isCaption);
+
+  it('le dernier tableau de la visite nomme l’événement et regarde Arrokoth depuis la sonde', () => {
+    expect(at).toBeGreaterThan(-1);
+    expect(steps[at + 1]).toMatchObject({
+      kind: 'flyTo',
+      body: 'arrokoth',
+      from: 'new-horizons',
+    });
+    expect(captions).toHaveLength(2);
+    expect(steps).toHaveLength(at + 4);
+  });
+
+  it.each(LOCALES)(
+    '%s : instant, distance, vitesse, éloignement du Soleil et recul de la caméra',
+    (locale) => {
+      const text = captions[0]!.text[locale];
+      expect(text).toContain(event.closestAt.slice(11, 19));
+      expect(text).toContain('2019');
+      expect(text).toMatch(numberPattern(event.closestKm, 0));
+      expect(text).toMatch(numberPattern(event.speedKmS, 2));
+      const sunKm =
+        horizonsServiceFromDisk()
+          .getHeliocentricAU('arrokoth', new Date(event.closestAt))!
+          .length() * 149_597_870.7;
+      expect(text).toMatch(
+        locale === 'es'
+          ? numberPattern(Math.round(sunKm / 1e8) * 100, 0)
+          : numberPattern(sunKm / 1e9, 1)
+      );
+      const radii = (steps[at + 1] as Extract<TourStep, { kind: 'flyTo' }>)
+        .distanceRadii!;
+      expect(text).toContain(`${Math.round((radii * radiusKm) / 5) * 5} km`);
+    }
+  );
+
+  it.each(LOCALES)(
+    '%s : ce qui n’est pas connu est dit (orientation, couleur), et la découverte suit le lancement',
+    (locale) => {
+      const text = captions[1]!.text[locale];
+      const fiche = readJson<{
+        elements: { model: { colourSource: string | null } };
+        facts: { axialTilt: { published?: boolean } };
+      }>('src/registry/entities/arrokoth.json');
+      // Le jour où un pôle ou une couleur sont livrés, cette légende devient fausse.
+      expect(fiche.facts.axialTilt.published).toBe(false);
+      expect(fiche.elements.model.colourSource).toBeNull();
+      expect(text).toMatch(
+        {
+          en: /does not know which way/,
+          fr: /ne connaît pas son orientation/,
+          es: /no conoce su orientación/,
+          'pt-BR': /não conhece sua orientação/,
+        }[locale]
+      );
+      const found = readJson<{
+        bodies: Record<string, { claims: { day: string; who: string }[] }>;
+      }>('src/config/discoveryIndex.json').bodies['arrokoth']!.claims[0]!;
+      expect(found.who).toContain('Hubble');
+      expect(text).toContain(found.day.slice(0, 4));
+      const { launchDate } = readJson<{ launchDate: string }>(
+        'src/registry/spacecraft/new-horizons.json'
+      );
+      const years =
+        (Date.parse(found.day) - Date.parse(launchDate)) /
+        (365.25 * 86_400_000);
+      expect(Math.floor(years)).toBe(8);
+    }
+  );
 });
 
 describe('mars-valles-olympus : les tailles sont celles du répertoire de l’UAI', () => {
