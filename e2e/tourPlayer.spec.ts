@@ -386,6 +386,51 @@ test.describe('une visite ouverte par son adresse', () => {
     expect(new URL(page.url()).searchParams.has('tour')).toBe(false);
   });
 
+  /**
+   * L'ASTUCE « ESSAYEZ UNE VISITE GUIDÉE » N'A RIEN À DIRE À QUI EN REGARDE UNE (2026-12-24). Une
+   * visite passe l'application en Exploration, et ce premier passage posait l'astuce PAR-DESSUS la
+   * légende. Aucun banc ne l'a vu : tous posent son témoin avant de démarrer. On le retire donc ici.
+   */
+  test.describe('l’astuce d’Exploration, au premier passage', () => {
+    const SEEN = 'ssv-explo-tour-nudge-v1';
+    const hint = '#explo-tour-nudge';
+    test.beforeEach(({ page }) =>
+      page.addInitScript((key) => localStorage.removeItem(key), SEEN)
+    );
+
+    test('ne couvre pas la visite que l’adresse demande', async ({ page }) => {
+      await page.goto('/?tour=cassini-saturn-titan');
+      await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+      await expect(page.locator('.stour-card')).toBeVisible({
+        timeout: 30_000,
+      });
+      // Le témoin dit que le passage en Exploration a eu lieu ; l'astuce suit 1,4 s plus tard.
+      await expect
+        .poll(() => page.evaluate((key) => localStorage.getItem(key), SEEN), {
+          timeout: 30_000,
+        })
+        .toBe('1');
+      await page.waitForTimeout(2_500);
+      await expect(page.locator('.stour-card')).toBeVisible();
+      await expect(page.locator(hint)).toHaveCount(0);
+    });
+
+    test('se retire quand une visite s’ouvre', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+      await waitForCalmMainThread(page);
+      await clickWhenCalm(page, page.locator('.mode-btn[data-mode="explo"]'));
+      await expect(page.locator(hint)).toBeVisible({ timeout: 15_000 });
+      await clickWhenCalm(page, page.locator('#help-btn'));
+      await clickWhenCalm(page, page.locator('.stour-start'));
+      await clickWhenCalm(page, page.locator('.stour-picker-item').first());
+      await expect(page.locator('.stour-card')).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(page.locator(hint)).toHaveCount(0);
+    });
+  });
+
   test('une visite inconnue ne lance rien', async ({ page }) => {
     await page.goto('/?tour=nope');
     await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });

@@ -9,6 +9,10 @@
  * Ne duplique pas la logique d'ouverture du popover d'aide ni du picker de tours : redéclenche
  * les vrais boutons (#help-btn puis .stour-start) pour rester cohérent avec eux plutôt que de
  * dupliquer leur état.
+ *
+ * Jamais pendant une visite : un lien `?tour=` passe lui-même en Exploration, et l'astuce couvrait
+ * alors la légende de la visite qu'elle propose. Elle ne paraît pas si une visite est à l'écran, et
+ * se retire quand il s'en ouvre une.
  */
 import { t } from '@/i18n';
 import { STORAGE_KEYS } from '@/config/storageKeys';
@@ -36,12 +40,22 @@ function markSeen(): void {
   }
 }
 
+/** Le lecteur de visites le dit sur la racine du document (`ui/tourPlayer`). */
+const tourOnScreen = (): boolean =>
+  document.documentElement.dataset['tour'] === 'on';
+
 export function setupExploTourNudge(): ExploTourNudge {
   let shown = false;
   let toast: HTMLDivElement | null = null;
+  // L'attribut lui-même, et non l'événement de `tourClearance` : ce module part avec le lecteur de
+  // visites, et l'importer ici le ferait entrer dans le démarrage.
+  const tourWatch = new MutationObserver(() => {
+    if (tourOnScreen()) dismiss();
+  });
 
   const dismiss = (): void => {
     if (!toast) return;
+    tourWatch.disconnect();
     const el = toast;
     toast = null;
     el.classList.remove('is-visible');
@@ -49,6 +63,10 @@ export function setupExploTourNudge(): ExploTourNudge {
   };
 
   const show = (): void => {
+    if (tourOnScreen()) return;
+    tourWatch.observe(document.documentElement, {
+      attributeFilter: ['data-tour'],
+    });
     toast = document.createElement('div');
     toast.id = 'explo-tour-nudge';
     toast.className = 'explo-tour-nudge';
