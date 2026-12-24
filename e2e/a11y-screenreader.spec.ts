@@ -64,8 +64,9 @@ test.describe('langue de ce qui est annoncé en premier', () => {
     page,
   }) => {
     await boot(page, { locale: 'fr' });
+    // L'espace devant le deux-points est insécable (`src/build/frenchSpacing.ts`).
     expect(await page.title()).toBe(
-      'Galaxy : système solaire 3D interactif en temps réel'
+      'Galaxy\u00a0: système solaire 3D interactif en temps réel'
     );
   });
 
