@@ -26,15 +26,15 @@
       "kind": "flyTo",
       "body": "mathilde",
       "from": "near-shoemaker",
-      "distanceRadii": 5
+      "distanceRadii": 6.5
     },
     {
       "kind": "caption",
       "text": {
-        "en": "27 June 1997, 12:55:55 UTC. Launched on 17 February 1996, NASA’s NEAR passes the asteroid Mathilde, 1,211 km from its centre, at 9.93 km/s. Mathilde reflects only 4% of the light it receives and takes 17.4 days to turn once, says NASA. NEAR photographed about 60% of it. In the model you see, about half of the surface comes from those pictures; the rest is a plain sphere.",
-        "fr": "27 juin 1997, 12:55:55 UTC. Lancée le 17 février 1996, la sonde NEAR de la NASA croise l’astéroïde Mathilde, à 1 211 km de son centre, à 9,93 km/s. Mathilde ne renvoie que 4 % de la lumière qu’elle reçoit et met 17,4 jours à faire un tour, d’après la NASA. NEAR en a photographié environ 60 %. Dans le modèle que vous voyez, environ la moitié de la surface vient de ces images ; le reste est une simple sphère.",
-        "es": "27 de junio de 1997, 12:55:55 UTC. Lanzada el 17 de febrero de 1996, la sonda NEAR de la NASA cruza el asteroide Mathilde, a 1 211 km de su centro, a 9,93 km/s. Mathilde solo refleja el 4 % de la luz que recibe y tarda 17,4 días en dar una vuelta, según la NASA. NEAR fotografió cerca del 60 %. En el modelo que ve, cerca de la mitad de la superficie viene de esas imágenes; el resto es una simple esfera.",
-        "pt-BR": "27 de junho de 1997, 12:55:55 UTC. Lançada em 17 de fevereiro de 1996, a sonda NEAR da NASA cruza o asteroide Mathilde, a 1 211 km do seu centro, a 9,93 km/s. Mathilde reflete apenas 4% da luz que recebe e leva 17,4 dias para dar uma volta, segundo a NASA. A NEAR fotografou cerca de 60% dele. No modelo que você vê, cerca de metade da superfície vem dessas imagens; o resto é uma simples esfera."
+        "en": "27 June 1997, 12:55:55 UTC. Launched on 17 February 1996, NASA’s NEAR passes the asteroid Mathilde, 1,211 km from its centre, at 9.93 km/s. It reflects only 4% of the light it receives and turns once in 17.4 days, says NASA. NEAR photographed about 60% of it. In this model, about half of the surface comes from those pictures; the rest is a sphere, and the walls where they meet are not real relief.",
+        "fr": "27 juin 1997, 12:55:55 UTC. Lancée le 17 février 1996, la sonde NEAR de la NASA croise l’astéroïde Mathilde, à 1 211 km de son centre, à 9,93 km/s. Il ne renvoie que 4 % de la lumière reçue et tourne en 17,4 jours, d’après la NASA. NEAR en a photographié environ 60 %. Dans ce modèle, environ la moitié de la surface vient de ces images ; le reste est une sphère, et les parois à leur jonction ne sont pas du relief.",
+        "es": "27 de junio de 1997, 12:55:55 UTC. Lanzada el 17 de febrero de 1996, la sonda NEAR de la NASA cruza el asteroide Mathilde, a 1 211 km de su centro, a 9,93 km/s. Solo refleja el 4 % de la luz que recibe y gira en 17,4 días, según la NASA. Sus imágenes cubren cerca del 60 %. En este modelo, cerca de la mitad de la superficie viene de ellas; el resto es una esfera, y las paredes donde se unen no son relieve.",
+        "pt-BR": "27 de junho de 1997, 12:55:55 UTC. Lançada em 17 de fevereiro de 1996, a sonda NEAR da NASA cruza o asteroide Mathilde, a 1 211 km do seu centro, a 9,93 km/s. Ele reflete só 4% da luz que recebe e gira em 17,4 dias, segundo a NASA. A NEAR fotografou cerca de 60% dele. Neste modelo, cerca de metade da superfície vem dessas imagens; o resto é uma esfera, e as paredes na junção não são relevo real."
       }
     },
     {

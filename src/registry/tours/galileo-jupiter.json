@@ -90,7 +90,7 @@
       "kind": "flyTo",
       "body": "ida",
       "from": "galileo",
-      "distanceRadii": 7
+      "distanceRadii": 9
     },
     {
       "kind": "caption",
