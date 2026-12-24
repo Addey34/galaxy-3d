@@ -260,7 +260,8 @@
 }
 
 /* Téléphone : la liste et la fiche passent dans un volet bas, et la scène garde le haut de l'écran. */
-@media (max-width: 640px) {
+@media (max-width: 640px) and (orientation: portrait),
+  (max-width: 640px) and (min-height: 481px) {
   .sv-side {
     top: auto;
     left: var(--edge-x);
@@ -282,7 +283,7 @@
    SOUS lui (boutons « Zone habitable » et « Comparer » recouverts, phrase d'aide coupée), mesuré le 2026-12-08
    sur iPhone 15 émulé en paysage, 659 x 393 px (GAL-DEVICE-QUALIFICATION-001). Elles s'arrêtent à gauche du volet
    et se replient. Recouvrement nul mesuré de 659 à 1280 px en anglais et en français ; en dessous de 641 px le
-   volet est en bas. */
+   volet est en bas, sauf téléphone couché (`ui/stellarScreen.ts`). */
 @media (min-width: 641px) and (max-width: 900px) {
   /* Le volet mesurait 21 rem PLUS son remplissage et sa bordure (boîte de contenu) : 362 px, pas 336. */
   .sv-side {
@@ -308,6 +309,39 @@
           var(--sp-3)
       )
     );
+  }
+}
+/* Téléphone couché (2026-12-24) : l'en-tête, la note d'échelle et l'aide couvraient le Soleil et l'étoile choisie. La note
+   passe dans le volet (`layout`, `ui/stellarView.ts`), l'aide au clavier se retire, les boutons se resserrent. */
+@media (max-height: 480px) and (orientation: landscape) {
+  /* Le volet prenait la moitié de la largeur : l'en-tête passait sur trois lignes, et la scène sur ce qui restait. */
+  .sv-side {
+    box-sizing: border-box;
+    width: min(17rem, 40vw);
+  }
+  .sv-head {
+    right: calc(var(--edge-x) + min(17rem, 40vw) + var(--sp-3));
+    gap: var(--sp-1);
+  }
+  .sv-head .sv-top {
+    gap: var(--sp-1);
+  }
+  .sv-head > * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .sv-help {
+    display: none;
+  }
+  .sv-head .sv-button {
+    padding: 0 var(--sp-2);
+    font-size: 0.76rem;
+  }
+  .sv-head .sv-title {
+    flex: 1 0 100%;
+  }
+  .sv-head .sv-field {
+    padding: 2px var(--sp-2);
   }
 }
 @media (prefers-reduced-motion: reduce) {

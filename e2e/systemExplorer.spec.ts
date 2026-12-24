@@ -283,3 +283,114 @@ test.describe('téléphone', () => {
     expect(search(page).get('planet')).toBeNull();
   });
 });
+
+/**
+ * UN ÉCRAN COURT, debout ou couché (2026-12-24). L'en-tête, ses deux notes et le volet se partageaient tout l'écran : il
+ * restait 33 px au système sur un iPhone 15 émulé, ses noms passaient sous les textes et le doigt touchait l'en-tête.
+ */
+for (const [label, viewport, wideText] of [
+  ['debout, 393 x 659', { width: 393, height: 659 }, false],
+  // Les polices Linux de la CI (et un téléphone à gros caractères) sont plus larges : une ligne de boutons de plus, un
+  // système plus petit, et « Barnard e » n'avait plus de place. On élargit le texte pour le voir sur tout poste.
+  ['debout, texte large', { width: 393, height: 659 }, true],
+  ['couché, 667 x 375', { width: 667, height: 375 }, true],
+  // Couché ET étroit : le volet y restait en bas, sur toute la hauteur utile.
+  ['couché, 640 x 360', { width: 640, height: 360 }, false],
+] as const)
+  test.describe(`écran court ${label}`, () => {
+    test.use({ viewport, hasTouch: true });
+
+    test('chaque planète a son nom hors des textes, et un doigt la choisit', async ({
+      page,
+    }) => {
+      test.setTimeout(180_000);
+      await quiet(page, 'es');
+      if (wideText)
+        await page.addInitScript(() =>
+          document.addEventListener('DOMContentLoaded', () => {
+            const sheet = new CSSStyleSheet();
+            sheet.replaceSync('* { letter-spacing: 1px !important; }');
+            document.adoptedStyleSheets = [sheet];
+          })
+        );
+      await load(
+        page,
+        `${SOLAR}&view=neighbourhood&star=barnards-star&explore=1`
+      );
+      await expect(explorer(page)).toBeVisible({ timeout: 60_000 });
+      const names = page.locator('#system-explorer [data-label^="planet-"]');
+      await expect(names).toHaveCount(4);
+      // L'arrivée est un vol : on attend que les quatre noms soient posés.
+      await expect
+        .poll(() => names.filter({ visible: true }).count(), {
+          timeout: 60_000,
+        })
+        .toBe(4);
+      const seen = await page.evaluate(() => {
+        const box = (s: string) =>
+          document.querySelector(s)!.getBoundingClientRect();
+        const head = box('#system-explorer .sv-head');
+        const side = box('#system-explorer .sv-side');
+        const below = side.left < 100;
+        return Array.from(
+          document.querySelectorAll<HTMLElement>(
+            '#system-explorer [data-label^="planet-"]'
+          )
+        ).map((node) => {
+          const r = node.getBoundingClientRect();
+          return {
+            clear:
+              r.top >= head.bottom - 1 &&
+              (below ? r.bottom <= side.top + 1 : r.right <= side.left + 1),
+            under: document.elementFromPoint(
+              Number(node.dataset['sx']),
+              Number(node.dataset['sy'])
+            )?.id,
+          };
+        });
+      });
+      for (const name of seen)
+        expect(name).toEqual({ clear: true, under: 'system-surface' });
+      // La plus grande orbite tient dans la zone libre, pas seulement son nom : son rayon à l'écran se lit entre
+      // l'étoile et le point nommé ; la vue est inclinée, d'où la marge verticale.
+      const outer = await page.evaluate(() => {
+        const at = (n: HTMLElement) => ({
+          x: Number(n.dataset['sx']),
+          y: Number(n.dataset['sy']),
+        });
+        const star = at(
+          document.querySelector<HTMLElement>(
+            '#system-explorer [data-label="star-0"]'
+          )!
+        );
+        const radius = Math.max(
+          ...Array.from(
+            document.querySelectorAll<HTMLElement>(
+              '#system-explorer [data-label^="planet-"]'
+            )
+          ).map((n) => Math.hypot(at(n).x - star.x, at(n).y - star.y))
+        );
+        const box = (s: string) =>
+          document.querySelector(s)!.getBoundingClientRect();
+        const side = box('#system-explorer .sv-side');
+        return {
+          top: star.y - radius * 0.85,
+          bottom: star.y + radius * 0.85,
+          from: box('#system-explorer .sv-head').bottom,
+          to: side.left < 100 ? side.top : window.innerHeight,
+        };
+      });
+      expect(outer.top).toBeGreaterThanOrEqual(outer.from);
+      expect(outer.bottom).toBeLessThanOrEqual(outer.to);
+      const last = names.last();
+      const text = (await last.textContent()) ?? '';
+      await page.touchscreen.tap(
+        Number(await last.getAttribute('data-sx')),
+        Number(await last.getAttribute('data-sy'))
+      );
+      await expect(page.locator('#system-card-title')).toHaveText(text);
+      // Les deux notes de lecture ont changé de place, pas disparu.
+      await expect(page.locator('.sv-side #system-scale')).toHaveCount(1);
+      await expect(page.locator('.sv-side #system-branch')).toHaveCount(1);
+    });
+  });

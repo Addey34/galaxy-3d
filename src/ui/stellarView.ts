@@ -68,6 +68,7 @@ import Logger from '@/utils/Logger';
 import { getAnnouncer } from './announcer';
 import { claimHistory } from './permalink';
 import { createScaleLadder, placeScaleLadder } from './scaleLadder';
+import { SHEET_BELOW, SHORT_SCREEN } from './stellarScreen';
 import {
   leaveByHistory,
   stateDeeper,
@@ -1000,12 +1001,17 @@ export async function setupStellarView(
     const layout = (): void => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      const phone = window.matchMedia(SHEET_BELOW).matches;
+      // Téléphone couché (`stellarView.css`, même condition) : la note d'échelle passe dans le volet, elle couvrait
+      // le Soleil et l'étoile choisie ; la scène se centre sous l'en-tête.
+      const short = window.matchMedia(SHORT_SCREEN).matches;
+      if (short && scale.parentElement !== side) side.append(scale);
+      else if (!short && scale.parentElement !== head) field.before(scale);
       const sheet = side.getBoundingClientRect();
       const bar = head.getBoundingClientRect();
-      const phone = window.matchMedia('(max-width: 640px)').matches;
       const free = phone
         ? { x0: 0, x1: w, y0: bar.bottom + 8, y1: sheet.top - 8 }
-        : { x0: 0, x1: sheet.left - 8, y0: 0, y1: h };
+        : { x0: 0, x1: sheet.left - 8, y0: short ? bar.bottom : 0, y1: h };
       const dx = Math.round((free.x0 + free.x1) / 2 - w / 2);
       const dy = Math.round((free.y0 + free.y1) / 2 - h / 2);
       scene.setFraming(w, h, dx, dy);

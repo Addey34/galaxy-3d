@@ -117,6 +117,26 @@ describe('SystemScene', () => {
     expect(at(0)).toEqual({ kind: 'star', index: 0 });
   });
 
+  it('le système tient dans la zone libre, centrée où elle est, et pas seulement dans l’écran', () => {
+    const scene = new SystemScene(model());
+    // Un téléphone : 390 x 660, et une bande libre de 260 px de haut, centrée 45 px plus haut que l'écran.
+    scene.setFraming(390, 660, 0, -45, 260);
+    const distance = scene.distanceToFit(0.6);
+    scene.camera.position.set(0, 0, distance);
+    scene.camera.lookAt(0, 0, 0);
+    scene.fitClipping(distance);
+    scene.camera.updateMatrixWorld();
+    const y = (au: number) =>
+      scene.projectVector(new THREE.Vector3(0, au, 0), 390, 660)!.y;
+    const centre = 660 / 2 - 45;
+    expect(y(0)).toBeCloseTo(centre, 0);
+    expect(y(0.6)).toBeGreaterThan(centre - 130);
+    expect(y(-0.6)).toBeLessThan(centre + 130);
+    // Sans la zone libre, le même système en sortait.
+    scene.setFraming(390, 660, 0, -45);
+    expect(scene.distanceToFit(0.6)).toBeCloseTo((distance * 260) / 390, 6);
+  });
+
   it('la mise en évidence estompe les autres orbites et se défait', () => {
     const scene = new SystemScene(model());
     const opacities = (): number[] => {

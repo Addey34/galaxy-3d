@@ -76,6 +76,15 @@
   color: rgba(225, 238, 255, 0.95);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  /* Jamais au-delà de la barre du haut : une légende longue sortait par le haut d'un écran bas, première ligne perdue.
+     Elle défile alors dans la carte, les boutons restent visibles. */
+  max-height: calc(94vh - var(--edge) - var(--control-h) - var(--sp-2));
+}
+/* `display: flex` écrase le `display: none` de l'attribut `hidden`. */
+.stour-card[hidden] {
+  display: none;
 }
 
 .stour-progress {
@@ -101,6 +110,11 @@
   font-size: 0.85rem;
   line-height: 1.5;
   min-height: 2.5em;
+  overflow-y: auto;
+}
+.stour-caption:focus-visible {
+  outline: 2px solid rgba(170, 220, 255, 0.9);
+  outline-offset: 2px;
 }
 
 .stour-actions {
@@ -144,5 +158,59 @@
 @media (max-width: 520px) {
   .stour-card {
     bottom: 3vh;
+  }
+}
+
+/*
+ * TÉLÉPHONE COUCHÉ (2026-12-24). Centrée en bas, la carte couvrait l'astre qu'elle décrit : à 844 x 390 Miranda
+ * disparaissait entièrement derrière sa légende. Elle devient une colonne à GAUCHE, assez étroite pour laisser le centre de
+ * l'écran, où la caméra vise, à la scène. La fiche du corps, qui prenait la moitié droite, se range : le portrait ne la
+ * montre pas non plus pendant une visite. `--stour-right` (`ui/tourPlayer.ts`) dit aux deux bandeaux où la carte s'arrête.
+ */
+@media (max-height: 480px) and (orientation: landscape) {
+  .stour-card {
+    left: var(--edge-x);
+    bottom: var(--edge-b);
+    width: min(20rem, 36vw);
+    padding: 0.7rem 0.8rem 0.65rem;
+    transform: none;
+    max-height: calc(
+      100vh - var(--edge) - var(--control-h) - var(--sp-2) - var(--edge-b)
+    );
+    max-height: calc(
+      100dvh - var(--edge) - var(--control-h) - var(--sp-2) - var(--edge-b)
+    );
+  }
+  .stour-caption {
+    font-size: 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+  :root[data-tour='on'] #body-info {
+    display: none;
+  }
+  /* La barre de lecture (l'heure de la scène) passe à droite de la carte au lieu de dépasser derrière elle ; le
+     sélecteur Éduc / Explo, que la carte couvre, se retire. */
+  :root[data-tour='on'] .dock--bottom {
+    left: calc(var(--stour-right, 0px) + var(--sp-2));
+  }
+  :root[data-tour='on'] .dock-actions--start {
+    visibility: hidden;
+    width: 0;
+  }
+  /* Classe doublée : `craftPresence.css`, chargée plus tard, pose la sienne à la même priorité. */
+  :root[data-tour='on'] .craft-presence-chip.craft-presence-chip {
+    left: calc(var(--stour-right, 0px) + var(--sp-2));
+    bottom: calc(var(--edge-b) + var(--control-h) + var(--sp-2) * 2.5);
+    max-width: calc(
+      100vw - var(--stour-right, 0px) - var(--edge-x) - var(--control-h) - 3 *
+        var(--sp-2)
+    );
+  }
+  :root[data-tour='on'] .surface-imagery-badge {
+    left: calc(var(--stour-right, 0px) + var(--sp-2));
+    max-width: calc(
+      100vw - var(--stour-right, 0px) - var(--edge-x) - var(--control-h) - 3 *
+        var(--sp-2)
+    );
   }
 }

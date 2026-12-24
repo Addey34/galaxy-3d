@@ -783,6 +783,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "la barre des échelles (`ui/scaleLadder`) et la profondeur d'historique des vues (`ui/viewHistory`), partagées par le voisinage solaire et l'espace profond (GAL-UNIVERSE-CONTINUITY-001), deux morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
   },
   {
+    chunk: 'stellarScreen',
+    reason:
+      "où va le volet des vues stellaires selon l'écran (`ui/stellarScreen`, 2026-12-24) : deux conditions partagées par le voisinage solaire, l'exploration d'un système et l'espace profond, trois morceaux hors démarrage : Rollup en fait un morceau commun, qui ne se charge qu'avec eux.",
+  },
+  {
     chunk: 'deepSpaceVisit',
     reason:
       "le parcours de l'espace profond (`core/deepSpaceVisit`), lu par la vue de l'espace profond et par la visite du voisinage qui peut s'y poursuivre (GAL-UNIVERSE-CONTINUITY-001), tous deux hors démarrage : Rollup en fait un morceau commun.",

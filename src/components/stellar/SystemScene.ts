@@ -29,6 +29,8 @@ import { spectralColour } from './spectralColour';
 /** Taille écran du point d'une étoile (pixels) : symbolique, il ne dit pas sa taille. */
 const STAR_POINT_PX = 12;
 const RING_SEGMENTS = 192;
+/** Sous cette part de l'écran, la zone libre ne rétrécit plus le système : il deviendrait un point. */
+const MIN_FREE_FRACTION = 0.2;
 /** Vert d'eau : la zone habitable calculée (jamais une couleur de planète). */
 const HABITABLE_COLOUR = 0x3ddc97;
 
@@ -92,6 +94,7 @@ export class SystemScene {
   private readonly habitable = new THREE.Group();
   private selectedPlanet = -1;
   private framing = { width: 0, height: 0, dx: 0, dy: 0 };
+  private freeFraction = 1;
 
   constructor(model: SystemModel, aspect = 1) {
     this.model = model;
@@ -483,9 +486,23 @@ export class SystemScene {
     return new THREE.Vector2((x / width) * 2 - 1, -(y / height) * 2 + 1);
   }
 
-  /** Cadrage : le contenu est centré dans la zone libre de l'écran (hors volet et bandeau). */
-  setFraming(width: number, height: number, dx: number, dy: number): void {
+  /**
+   * Cadrage : le contenu est centré dans la zone libre de l'écran (hors volet et bandeau). `freeSidePx`, le plus petit
+   * côté de cette zone, fait aussi TENIR le contenu dedans (`distanceToFit`) ; absent, il tient dans l'écran entier.
+   */
+  setFraming(
+    width: number,
+    height: number,
+    dx: number,
+    dy: number,
+    freeSidePx?: number
+  ): void {
     this.framing = { width, height, dx, dy };
+    const whole = Math.min(width, height);
+    this.freeFraction =
+      freeSidePx !== undefined && whole > 0
+        ? Math.min(1, Math.max(MIN_FREE_FRACTION, freeSidePx / whole))
+        : 1;
     this.camera.aspect = width / Math.max(1, height);
     if (dx === 0 && dy === 0) this.camera.clearViewOffset();
     else this.camera.setViewOffset(width, height, -dx, -dy, width, height);
@@ -502,13 +519,13 @@ export class SystemScene {
     this.camera.updateProjectionMatrix();
   }
 
-  /** La distance de caméra qui fait tenir un rayon `radiusAu` dans le plus petit côté du champ. */
+  /** La distance de caméra qui fait tenir un rayon `radiusAu` dans le plus petit côté de la zone libre. */
   distanceToFit(radiusAu: number): number {
     const vertical = (this.camera.fov * Math.PI) / 180;
     const horizontal =
       2 * Math.atan(Math.tan(vertical / 2) * this.camera.aspect);
     const half = Math.min(vertical, horizontal) / 2;
-    return (radiusAu * 1.25) / Math.tan(half);
+    return (radiusAu * 1.25) / Math.tan(half) / this.freeFraction;
   }
 
   render(renderer: THREE.WebGLRenderer): void {

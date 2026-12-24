@@ -30,6 +30,14 @@
 .system-explorer .sv-help {
   pointer-events: none;
 }
+/* L'en-tête couvre toute la largeur : ses vides laissent passer le doigt, seuls ses boutons et ses notes le prennent. */
+.system-explorer .sv-head,
+.system-explorer .sv-top {
+  pointer-events: none;
+}
+.system-explorer .sv-top > * {
+  pointer-events: auto;
+}
 .system-explorer .sv-head,
 .system-explorer .sv-help,
 .system-explorer .sv-side {
@@ -227,4 +235,38 @@
 .tp .exo-facts dd {
   margin: 0;
   text-align: left;
+}
+
+/* Une valeur longue prend la place qu'il lui faut : dans une colonne trop étroite ses mots étaient coupés en deux. */
+.system-explorer .exo-facts {
+  grid-template-columns: fit-content(55%) minmax(0, 1fr);
+}
+
+/*
+ * PETIT ÉCRAN, debout ou couché (2026-12-24). L'en-tête et ses deux notes prenaient la moitié de l'écran et le volet
+ * l'autre : il restait 33 px au système sur un iPhone 15 émulé. Les notes passent dans le volet (`layout`,
+ * `ui/systemExplorer.ts`), les boutons se resserrent, et la caméra cadre le système dans la zone rendue libre.
+ */
+@media (max-width: 640px), (max-height: 480px) {
+  .system-explorer .sv-button {
+    padding: 0 var(--sp-3);
+    font-size: 0.76rem;
+  }
+  .system-explorer .sv-title {
+    flex: 1 0 100%;
+  }
+  .system-explorer .sv-field {
+    padding: 2px var(--sp-2);
+    pointer-events: none;
+  }
+  .system-explorer .sv-help {
+    display: none;
+  }
+}
+@media (max-width: 640px) and (orientation: portrait),
+  (max-width: 640px) and (min-height: 481px) {
+  .system-explorer .sv-side {
+    box-sizing: border-box;
+    max-height: 36vh;
+  }
 }

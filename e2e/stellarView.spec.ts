@@ -344,6 +344,40 @@ for (const [label, viewport, hasTouch] of [
   });
 }
 
+/** Téléphone couché (2026-12-24) : l'en-tête, la note d'échelle et l'aide couvraient le Soleil et l'étoile choisie. */
+test.describe('phone held sideways', () => {
+  test.use({ viewport: { width: 667, height: 375 }, hasTouch: true });
+
+  test('the Sun stays clear of the texts, and the scale note is still readable in the sheet', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await boot(page, 'fr');
+    await openFromSettings(page);
+    await expect(page.locator('.sv-side #stellar-scale')).toHaveCount(1);
+    const sun = page.locator('.sv-label--sun');
+    await expect(sun).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('#stellar-help')).toBeHidden();
+    // L'ouverture est un vol : la place du Soleil se lit une fois posée.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const box = (s: string) =>
+              document.querySelector(s)!.getBoundingClientRect();
+            const label = box('.sv-label--sun');
+            return (
+              label.top > box('#stellar-view .sv-head').bottom &&
+              label.right < box('#stellar-view .sv-side').left &&
+              label.bottom < window.innerHeight
+            );
+          }),
+        { timeout: 30_000 }
+      )
+      .toBe(true);
+  });
+});
+
 test.describe('keyboard, languages, accessibility', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
