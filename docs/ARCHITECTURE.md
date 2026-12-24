@@ -8905,6 +8905,17 @@ Une passe d'ergonomie sur ce qui était MESURÉ défaillant, sans refonte : rien
 - **Preuves** : `e2e/device-smallScreens.spec.ts` (iPhone SE et Pixel 7 paysage, sur les deux moteurs de `pnpm test:mobile` : cibles de 24 px, aucun nom sous une commande, crédits dans l'écran ; falsifié), suite `device-*` complète hors CI, scénarios du voisinage rejoués sur bureau et téléphone.
 - **Limites, écrites** : les liens au fil d'un texte gardent leur hauteur de ligne (exception de 2.5.8) ; en paysage, un nom d'étoile au bord de l'écran peut être coupé ; aucun téléphone réel (BrowserStack non utilisé pour ce lot).
 
+### Les vues stellaires sur un petit écran (2026-12-24)
+
+Sur un iPhone 15 émulé (393 x 659), l'exploration d'un système planétaire ne laissait que 33 px entre l'en-tête et le volet : les orbites passaient sous les textes, et le doigt touchait l'en-tête, transparent mais cliquable sur toute la largeur.
+
+- **`SystemScene.setFraming(…, freeSidePx)`** : le système n'est plus seulement CENTRÉ dans la zone libre, il y TIENT (`distanceToFit`). Vrai à toute taille : sur ordinateur, la plus grande orbite de l'étoile de Barnard sortait par le bas à 1280 x 800.
+- **Petit écran** (`COMPACT_SCREEN` dans `ui/systemExplorer.ts`, la même condition dans `systemExplorer.css` : largeur de 640 px ou hauteur de 480 px au plus) : les deux notes de lecture passent dans le volet, les boutons se resserrent, l'aide au clavier se retire, et aucun nom ne se pose sous un texte.
+- **L'en-tête laisse passer le doigt** entre ses boutons, à toute taille.
+- **Voisinage du Soleil et espace profond, téléphone couché** (`ui/stellarView.ts`, `ui/deepSpaceView.ts`) : la scène se centre sous un en-tête resserré ; la note d'échelle du voisinage passe dans le volet.
+- **Mesure** de la hauteur libre, étoile de Barnard : 33 px puis 259 px à 393 x 659 (anglais), 21 px puis 199 px à 360 x 640 (espagnol).
+- **Gardes** : `SystemScene.test.ts` (« tient dans la zone libre »), `e2e/systemExplorer.spec.ts` (« écran court », debout et couché : noms, doigt, plus grande orbite), `e2e/stellarView.spec.ts` (« phone held sideways »), falsifiées. **Limite** : tailles émulées, aucun téléphone réel.
+
 ### La traversée de l'atmosphère : les nuages réels jusqu'à leur couche, et le plan proche devant elle (GAL-EARTH-ATMOSPHERE-002, 2026-11-27)
 
 **Ce que la descente montrait (mesuré, `scripts/measure-cloud-descent.mjs`, production, mêmes cadrages).** Aux îles Kerguelen (NOAA-21, 2026-11-20 07:30 UTC, couverture mesurée de 92 %), la caméra passait d'un plafond blanc continu à 41,8 km à un sol entièrement dégagé à 22,5 km, encore AU-DESSUS de la couche de représentation (10 km de près, `core/cloudShellAltitude`). Deux causes, chacune vérifiée :

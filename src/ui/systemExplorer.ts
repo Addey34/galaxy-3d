@@ -78,6 +78,8 @@ const PICK_RADIUS_PX = 16;
 const CLICK_MOVE_TOLERANCE = 5;
 const KEY_ROTATE_RAD = (6 * Math.PI) / 180;
 const KEY_ZOOM = 1.2;
+/** Petit écran : portrait étroit, ou téléphone couché. La même condition que `systemExplorer.css`. */
+const COMPACT_SCREEN = '(max-width: 640px), (max-height: 480px)';
 const GLIDE_MS = 900;
 /** Le recul d'ouverture : la caméra arrive de cette fraction du cadrage final multipliée (échelle géométrique). */
 const ARRIVAL_FACTOR = 40;
@@ -1044,18 +1046,23 @@ export async function openSystemExplorer(
       )
     );
   };
+  /** La bande libre d'un petit écran : un nom posé sous l'en-tête ou le volet brouillait leur texte. */
+  let labelBand: { top: number; bottom: number } | null = null;
   const updateLabels = (): void => {
     const width = window.innerWidth;
     const height = window.innerHeight;
+    const top = labelBand?.top ?? 60;
+    const bottom = labelBand?.bottom ?? height;
     const placed: Array<{ x: number; y: number; w: number }> = [];
     for (const item of labelItems) {
       const point = item.point();
       const s = point ? scene.projectVector(point, width, height) : null;
       let visible = false;
-      if (s && s.x > 0 && s.x < width && s.y > 60 && s.y < height) {
+      if (s && s.x > 0 && s.x < width && s.y > top && s.y < bottom) {
         if (item.el.style.display === 'none') item.el.style.display = '';
         if (item.width === 0) item.width = item.el.offsetWidth || 90;
         for (const y of [s.y + 14, s.y - 14]) {
+          if (labelBand && (y - 8 < top || y + 8 > bottom)) continue;
           const clash = placed.some(
             (p) =>
               Math.abs(p.x - s.x) < (p.w + item.width) / 2 + 6 &&
@@ -1356,17 +1363,27 @@ export async function openSystemExplorer(
   const layout = (): void => {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    // Le volet est EN BAS sous 640 px, à droite au-delà ; un téléphone couché est large mais tout aussi court.
+    const sheetBelow = window.matchMedia('(max-width: 640px)').matches;
+    const compact = window.matchMedia(COMPACT_SCREEN).matches;
+    // Petit écran : les deux notes de lecture quittent l'en-tête pour le volet, elles couvraient le système.
+    if (compact && branch.parentElement !== side)
+      read.before(branch, scaleNote);
+    else if (!compact && branch.parentElement !== head)
+      field.before(branch, scaleNote);
     const sheet = side.getBoundingClientRect();
     const bar = head.getBoundingClientRect();
-    const phone = window.matchMedia('(max-width: 640px)').matches;
-    const free = phone
+    const free = sheetBelow
       ? { x0: 0, x1: w, y0: bar.bottom + 8, y1: sheet.top - 8 }
       : { x0: 0, x1: sheet.left - 8, y0: bar.bottom, y1: h };
+    labelBand = compact ? { top: free.y0, bottom: free.y1 } : null;
     scene.setFraming(
       w,
       h,
       Math.round((free.x0 + free.x1) / 2 - w / 2),
-      Math.round((free.y0 + free.y1) / 2 - h / 2)
+      Math.round((free.y0 + free.y1) / 2 - h / 2),
+      // Centré sans tenir dedans, le système passait sous les textes, ou sortait par le bas de l'écran.
+      Math.min(free.x1 - free.x0, free.y1 - free.y0)
     );
   };
   window.addEventListener('resize', layout);

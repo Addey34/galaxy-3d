@@ -956,9 +956,11 @@ export async function setupDeepSpaceView(
       const sheet = side.getBoundingClientRect();
       const bar = head.getBoundingClientRect();
       const phone = window.matchMedia('(max-width: 640px)').matches;
+      // Téléphone couché : comme le voisinage (`ui/stellarView.ts`), la scène se centre sous l'en-tête.
+      const short = !phone && window.matchMedia('(max-height: 480px)').matches;
       const free = phone
         ? { x0: 0, x1: w, y0: bar.bottom + 8, y1: sheet.top - 8 }
-        : { x0: 0, x1: sheet.left - 8, y0: 0, y1: h };
+        : { x0: 0, x1: sheet.left - 8, y0: short ? bar.bottom : 0, y1: h };
       const dx = Math.round((free.x0 + free.x1) / 2 - w / 2);
       const dy = Math.round((free.y0 + free.y1) / 2 - h / 2);
       scene.setFraming(w, h, dx, dy);
