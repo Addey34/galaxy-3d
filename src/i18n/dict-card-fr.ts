@@ -585,7 +585,7 @@ export const cardFr: Record<CardMessageKey, string> = {
     '{name} : le modèle 3D n’existe qu’à l’échelle vraie. Passez en mode Exploration pour le voir.',
   'craft.presence.goExplo': 'Passer en Exploration',
   'craft.presence.noModel':
-    '{name} : position réelle, repère seul. Aucun modèle 3D fiable n’existe, donc aucun n’est dessiné.',
+    '{name} : position réelle, repère seul. Galaxy n’en a pas de modèle 3D fiable, donc aucun n’est dessiné.',
   'craft.presence.hide': 'Masquer le modèle',
   'craft.presence.show': 'Afficher le modèle',
   'craft.presence.fill': 'Éclairage de lecture (non physique)',

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-24T00:05:09.469Z",
+  "generatedAt": "2026-12-24T02:43:36.344Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -639,52 +639,82 @@
       }
     },
     "dinkinesh": {
-      "file": "dinkinesh.a4cef2d0aac8.bin",
+      "file": "dinkinesh.5f63ced0d29e.bin",
       "target": "152830;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 8,
-      "sampleCount": 9177
+      "sampleCount": 9177,
+      "primary": {
+        "target": "20152830",
+        "fromJdTdb": 2459508.5,
+        "toJdTdb": 2463668.5
+      }
     },
     "donaldjohanson": {
-      "file": "donaldjohanson.69c81c02c813.bin",
+      "file": "donaldjohanson.81bf927e253e.bin",
       "target": "52246;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 8,
-      "sampleCount": 9177
+      "sampleCount": 9177,
+      "primary": {
+        "target": "20052246",
+        "fromJdTdb": 2459508.5,
+        "toJdTdb": 2463668.5
+      }
     },
     "eurybates": {
-      "file": "eurybates.795008dd2452.bin",
+      "file": "eurybates.fc0cdf319054.bin",
       "target": "3548;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 16,
-      "sampleCount": 4589
+      "sampleCount": 4589,
+      "primary": {
+        "target": "920003548",
+        "fromJdTdb": 2459516.5,
+        "toJdTdb": 2463660.5
+      }
     },
     "polymele": {
-      "file": "polymele.64a483c0748a.bin",
+      "file": "polymele.2dacdbf4676a.bin",
       "target": "15094;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 16,
-      "sampleCount": 4589
+      "sampleCount": 4589,
+      "primary": {
+        "target": "920015094",
+        "fromJdTdb": 2459516.5,
+        "toJdTdb": 2463660.5
+      }
     },
     "leucus": {
-      "file": "leucus.67bfb97dd38d.bin",
+      "file": "leucus.7c7e607387a3.bin",
       "target": "11351;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 32,
-      "sampleCount": 2295
+      "sampleCount": 2295,
+      "primary": {
+        "target": "20011351",
+        "fromJdTdb": 2459532.5,
+        "toJdTdb": 2463660.5
+      }
     },
     "orus": {
-      "file": "orus.1a053be5f282.bin",
+      "file": "orus.e64f4a5a0f04.bin",
       "target": "21900;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 32,
-      "sampleCount": 2295
+      "sampleCount": 2295,
+      "primary": {
+        "target": "20021900",
+        "fromJdTdb": 2459532.5,
+        "toJdTdb": 2463660.5
+      }
     },
     "patroclus": {
       "file": "patroclus.973aed740c8f.bin",
@@ -712,12 +742,17 @@
       "sampleCount": 18354
     },
     "arrokoth": {
-      "file": "arrokoth.90039216e0a7.bin",
+      "file": "arrokoth.aa773b8c78e5.bin",
       "target": "486958;",
       "center": "sun",
       "startJdTdb": 2415020.5,
       "stepDays": 64,
-      "sampleCount": 1148
+      "sampleCount": 1148,
+      "primary": {
+        "target": "2486958",
+        "fromJdTdb": 2449388.5,
+        "toJdTdb": 2463916.5
+      }
     },
     "tempel-1": {
       "file": "tempel-1.3c8fb663dd31.bin",

@@ -89,7 +89,7 @@ describe('le relevé des survols contre le plan des rencontres', () => {
     }
   });
 
-  it('les cibles astéroïdes de Lucy : la distance de la page d’Horizons, et une scène qui la suit à 12 km près', () => {
+  it('les cibles astéroïdes de New Horizons et de Lucy : la distance de la page d’Horizons, et une scène qui la montre', () => {
     const snapshot = JSON.parse(
       readFileSync(
         resolve(ROOT, 'src/config/factSources.snapshot.json'),
@@ -97,23 +97,29 @@ describe('le relevé des survols contre le plan des rencontres', () => {
       )
     ) as { horizonsObjectData: Record<string, { text: string }> };
     const page = snapshot.horizonsObjectData['lucy']!.text;
+    const arrokoth = snapshot.horizonsObjectData['arrokoth']!.text;
     const service = horizonsServiceFromDisk();
-    expect(fromMission.map((e) => `${e.probe} ${e.body}`)).toEqual(
-      [
+    expect(fromMission.map((e) => `${e.probe} ${e.body}`)).toEqual([
+      'new-horizons arrokoth',
+      ...[
         'dinkinesh',
         'donaldjohanson',
         'eurybates',
         'polymele',
         'leucus',
         'orus',
-      ].map((body) => `lucy ${body}`)
-    );
-    // Les deux passages accomplis, tels que la page de Lucy les publie.
+      ].map((body) => `lucy ${body}`),
+    ]);
+    // Les passages accomplis, tels que les pages d'Arrokoth et de Lucy les publient.
+    expect(arrokoth).toContain('reconstructed 3537.7 km flyby');
+    expect(arrokoth).toContain('(05:33:22 UTC)');
+    expect(Math.abs(fromMission[0]!.closestKm - 3537.7)).toBeLessThan(1);
+    expect(fromMission[0]!.closestAt).toBe('2019-01-01T05:33:22Z');
     expect(page).toContain('430.608 km flyby');
     expect(page).toContain('961.429 km flyby @ 17:51:16 UTC');
-    expect(fromMission[0]!.closestKm).toBe(431);
-    expect(fromMission[1]!.closestKm).toBe(961);
-    expect(fromMission[1]!.closestAt).toBe('2025-04-20T17:51:16Z');
+    expect(fromMission[1]!.closestKm).toBe(431);
+    expect(fromMission[2]!.closestKm).toBe(961);
+    expect(fromMission[2]!.closestAt).toBe('2025-04-20T17:51:16Z');
     for (const event of fromMission) {
       const slug = flybySlug(event);
       expect(event.closestKm, slug).toBeLessThan(record.missionPassKm);
@@ -123,9 +129,11 @@ describe('le relevé des survols contre le plan des rencontres', () => {
           .getHeliocentricAU(event.probe, at)!
           .distanceTo(service.getHeliocentricAU(event.body, at)!) *
         149_597_870.7;
-      expect(Math.abs(drawnKm - event.closestKm), slug).toBeLessThan(12);
+      // Mesuré le 2026-12-24 : 0,03 à 3,4 km, l'interpolation des deux fichiers (jusqu'à 10 km sur l'orbite au sol).
+      expect(Math.abs(drawnKm - event.closestKm), slug).toBeLessThan(4);
       const body = page0(slug);
       expect(body, slug).toContain('established by the mission');
+      expect(body, slug).toContain('on that same orbit');
     }
   });
 

@@ -52,7 +52,8 @@ export interface FlybyEvent {
   /**
    * `centre` : Horizons sert le corps comme centre ; `difference` : il ne le sert pas (Lutetia),
    * et la position est la différence de deux vecteurs héliocentriques ; `mission` : le centre est la
-   * trajectoire de l'astéroïde établie par la mission qui le survole (Lucy).
+   * trajectoire de l'astéroïde établie par la mission qui le survole (Lucy, New Horizons), celle
+   * aussi que son fichier livré porte (`primary` du manifeste).
    */
   measuredFrom: 'centre' | 'difference' | 'mission';
 }
@@ -224,11 +225,11 @@ const TEXT = {
       'O Horizons não serve este corpo como centro: a posição é a diferença das duas posições que ele serve em relação ao Sol.',
   },
   missionText: {
-    en: 'The position of this asteroid is the one established by the mission and served by Horizons. Galaxy draws the asteroid on JPL’s general orbit, so the distance read in the scene can differ slightly.',
-    fr: 'La position de cet astéroïde est celle que la mission a établie et qu’Horizons sert. Galaxy dessine l’astéroïde sur l’orbite générale du JPL : la distance lue dans la scène peut donc différer un peu.',
-    es: 'La posición de este asteroide es la que estableció la misión y sirve Horizons. Galaxy dibuja el asteroide en la órbita general del JPL: la distancia leída en la escena puede por tanto diferir un poco.',
+    en: 'The position of this asteroid is the one established by the mission and served by Horizons. Galaxy draws the asteroid on that same orbit.',
+    fr: 'La position de cet astéroïde est celle que la mission a établie et qu’Horizons sert. Galaxy dessine l’astéroïde sur cette même orbite.',
+    es: 'La posición de este asteroide es la que estableció la misión y sirve Horizons. Galaxy dibuja el asteroide en esa misma órbita.',
     'pt-BR':
-      'A posição deste asteroide é a que a missão estabeleceu e o Horizons fornece. A Galaxy desenha o asteroide na órbita geral do JPL: a distância lida na cena pode, portanto, diferir um pouco.',
+      'A posição deste asteroide é a que a missão estabeleceu e o Horizons fornece. A Galaxy desenha o asteroide nessa mesma órbita.',
   },
   sectionSource: {
     en: 'Source',

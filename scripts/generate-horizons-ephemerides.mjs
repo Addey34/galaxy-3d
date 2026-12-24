@@ -304,6 +304,14 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 8,
+    // Les six cibles de Lucy que Horizons sert dans la solution de la MISSION (fin 2021 à début 2033,
+    // 2026-12-24) : de 0,5 à 56 km de la solution au sol selon la cible, pour des passages à 431 km et plus.
+    // Horizons ne les NOMME pas (« (20152830) ») : le nom attendu est ce numéro.
+    primary: {
+      target: '20152830',
+      insideJdTdb: 2461000.5,
+      expectedName: '(20152830)',
+    },
   },
   {
     name: 'donaldjohanson',
@@ -312,6 +320,11 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 8,
+    primary: {
+      target: '20052246',
+      insideJdTdb: 2461000.5,
+      expectedName: '(20052246)',
+    },
   },
   {
     name: 'eurybates',
@@ -320,6 +333,11 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 16,
+    primary: {
+      target: '920003548',
+      insideJdTdb: 2461000.5,
+      expectedName: '(920003548)',
+    },
   },
   {
     name: 'polymele',
@@ -328,6 +346,11 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 16,
+    primary: {
+      target: '920015094',
+      insideJdTdb: 2461000.5,
+      expectedName: '(920015094)',
+    },
   },
   {
     name: 'leucus',
@@ -336,6 +359,11 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 32,
+    primary: {
+      target: '20011351',
+      insideJdTdb: 2461000.5,
+      expectedName: '(20011351)',
+    },
   },
   {
     name: 'orus',
@@ -344,6 +372,11 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 32,
+    primary: {
+      target: '20021900',
+      insideJdTdb: 2461000.5,
+      expectedName: '(20021900)',
+    },
   },
   {
     name: 'patroclus',
@@ -379,6 +412,10 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 64,
+    // La solution de la MISSION là où Horizons la sert (2026-12-24, fin 1993 à début 2034). La solution
+    // au sol (JPL#3) s'en écarte de 21 668 km le jour du survol, surtout le long de la route : New
+    // Horizons y passait 25 min trop tard et à 5 474 km au lieu des 3 537,7 km que la mission publie.
+    primary: { target: '2486958', insideJdTdb: 2458484.5 },
   },
   {
     name: 'tempel-1',

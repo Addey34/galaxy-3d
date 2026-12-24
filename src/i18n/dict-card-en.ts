@@ -608,7 +608,7 @@ export const cardEn = {
     '{name}: the 3D model only exists at true scale. Switch to Exploration mode to see it.',
   'craft.presence.goExplo': 'Switch to Exploration',
   'craft.presence.noModel':
-    '{name}: real position, marker only. No reliable 3D model exists, so none is drawn.',
+    '{name}: real position, marker only. Galaxy has no reliable 3D model of it, so none is drawn.',
   'craft.presence.hide': 'Hide the model',
   'craft.presence.show': 'Show the model',
   'craft.presence.fill': 'Reading light (not physical)',
