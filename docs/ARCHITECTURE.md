@@ -8920,11 +8920,11 @@ La carte d'une visite est centrée en bas de l'écran. Sur un téléphone tenu c
 Sur un iPhone 15 émulé (393 x 659), l'exploration d'un système planétaire ne laissait que 33 px entre l'en-tête et le volet : les orbites passaient sous les textes, et le doigt touchait l'en-tête, transparent mais cliquable sur toute la largeur.
 
 - **`SystemScene.setFraming(…, freeSidePx)`** : le système n'est plus seulement CENTRÉ dans la zone libre, il y TIENT (`distanceToFit`). Vrai à toute taille : sur ordinateur, la plus grande orbite de l'étoile de Barnard sortait par le bas à 1280 x 800.
-- **Petit écran** (`COMPACT_SCREEN` dans `ui/systemExplorer.ts`, la même condition dans `systemExplorer.css` : largeur de 640 px ou hauteur de 480 px au plus) : les deux notes de lecture passent dans le volet, les boutons se resserrent, l'aide au clavier se retire, et aucun nom ne se pose sous un texte.
+- **Petit écran** (`COMPACT_SCREEN` dans `ui/systemExplorer.ts`, la même condition dans `systemExplorer.css` : largeur de 640 px ou hauteur de 480 px au plus) : les deux notes de lecture passent dans le volet, les boutons se resserrent, l'aide au clavier se retire, et aucun nom ne se pose sous un texte. Un nom sans place dessous ni dessus de son point se pose à côté : avec un texte plus large (polices Linux, gros caractères), « Barnard e » disparaissait.
 - **L'en-tête laisse passer le doigt** entre ses boutons, à toute taille.
 - **Voisinage du Soleil et espace profond, téléphone couché** (`ui/stellarView.ts`, `ui/deepSpaceView.ts`) : la scène se centre sous un en-tête resserré ; la note d'échelle du voisinage passe dans le volet.
 - **Mesure** de la hauteur libre, étoile de Barnard : 33 px puis 259 px à 393 x 659 (anglais), 21 px puis 199 px à 360 x 640 (espagnol).
-- **Gardes** : `SystemScene.test.ts` (« tient dans la zone libre »), `e2e/systemExplorer.spec.ts` (« écran court », debout et couché : noms, doigt, plus grande orbite), `e2e/stellarView.spec.ts` (« phone held sideways »), falsifiées. **Limite** : tailles émulées, aucun téléphone réel.
+- **Gardes** : `SystemScene.test.ts` (« tient dans la zone libre »), `e2e/systemExplorer.spec.ts` (« écran court », debout, debout à texte large et couché : noms, doigt, plus grande orbite), `e2e/stellarView.spec.ts` (« phone held sideways »), falsifiées. **Limite** : tailles émulées, aucun téléphone réel.
 
 ### La traversée de l'atmosphère : les nuages réels jusqu'à leur couche, et le plan proche devant elle (GAL-EARTH-ATMOSPHERE-002, 2026-11-27)
 

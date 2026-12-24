@@ -1061,16 +1061,24 @@ export async function openSystemExplorer(
       if (s && s.x > 0 && s.x < width && s.y > top && s.y < bottom) {
         if (item.el.style.display === 'none') item.el.style.display = '';
         if (item.width === 0) item.width = item.el.offsetWidth || 90;
-        for (const y of [s.y + 14, s.y - 14]) {
+        // Dessous, dessus, puis à côté du point : sur un petit écran, deux orbites voisines n'ont pas de place au-dessus.
+        const beside = item.width / 2 + 8;
+        for (const [x, y] of [
+          [s.x, s.y + 14],
+          [s.x, s.y - 14],
+          [s.x - beside, s.y],
+          [s.x + beside, s.y],
+        ] as const) {
           if (labelBand && (y - 8 < top || y + 8 > bottom)) continue;
+          if (x !== s.x && (x < beside || x > width - beside)) continue;
           const clash = placed.some(
             (p) =>
-              Math.abs(p.x - s.x) < (p.w + item.width) / 2 + 6 &&
+              Math.abs(p.x - x) < (p.w + item.width) / 2 + 6 &&
               Math.abs(p.y - y) < 16
           );
           if (clash) continue;
-          placed.push({ x: s.x, y, w: item.width });
-          item.el.style.transform = `translate(${Math.round(s.x - item.width / 2)}px, ${Math.round(y - 8)}px)`;
+          placed.push({ x, y, w: item.width });
+          item.el.style.transform = `translate(${Math.round(x - item.width / 2)}px, ${Math.round(y - 8)}px)`;
           // Où est le point lui-même (px écran) : les tests cliquent l'objet, pas son nom.
           item.el.dataset['sx'] = String(Math.round(s.x));
           item.el.dataset['sy'] = String(Math.round(s.y));

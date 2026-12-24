@@ -288,9 +288,12 @@ test.describe('téléphone', () => {
  * UN ÉCRAN COURT, debout ou couché (2026-12-24). L'en-tête, ses deux notes et le volet se partageaient tout l'écran : il
  * restait 33 px au système sur un iPhone 15 émulé, ses noms passaient sous les textes et le doigt touchait l'en-tête.
  */
-for (const [label, viewport] of [
-  ['debout, 393 x 659', { width: 393, height: 659 }],
-  ['couché, 667 x 375', { width: 667, height: 375 }],
+for (const [label, viewport, wideText] of [
+  ['debout, 393 x 659', { width: 393, height: 659 }, false],
+  // Les polices Linux de la CI (et un téléphone à gros caractères) sont plus larges : une ligne de boutons de plus, un
+  // système plus petit, et « Barnard e » n'avait plus de place. On élargit le texte pour le voir sur tout poste.
+  ['debout, texte large', { width: 393, height: 659 }, true],
+  ['couché, 667 x 375', { width: 667, height: 375 }, true],
 ] as const)
   test.describe(`écran court ${label}`, () => {
     test.use({ viewport, hasTouch: true });
@@ -300,6 +303,14 @@ for (const [label, viewport] of [
     }) => {
       test.setTimeout(180_000);
       await quiet(page, 'es');
+      if (wideText)
+        await page.addInitScript(() =>
+          document.addEventListener('DOMContentLoaded', () => {
+            const sheet = new CSSStyleSheet();
+            sheet.replaceSync('* { letter-spacing: 1px !important; }');
+            document.adoptedStyleSheets = [sheet];
+          })
+        );
       await load(
         page,
         `${SOLAR}&view=neighbourhood&star=barnards-star&explore=1`
