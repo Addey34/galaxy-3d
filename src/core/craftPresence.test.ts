@@ -178,6 +178,20 @@ describe('la zone libre : ce que ni la fiche ni le bandeau ne recouvrent', () =>
       expect(free.top >= o.bottom || free.bottom <= o.top).toBe(true);
   });
 
+  it('pendant une visite sur un petit téléphone, l’engin tient au-dessus du bandeau, pas derrière la carte', () => {
+    // Rectangles mesurés le 2026-12-24 à 360 x 640 : la carte de la visite, puis le bandeau de présence.
+    for (const [card, chip] of [
+      [rect(12, 409, 348, 621), rect(16, 215, 288, 397)],
+      [rect(12, 348, 348, 621), rect(16, 154, 288, 336)],
+    ] as const) {
+      expect(freeWindow(360, 640, [card, chip])).toEqual(
+        rect(0, 0, 360, chip.top)
+      );
+      // Sans la carte, la règle choisissait la place qu'elle occupe : c'était le défaut.
+      expect(freeWindow(360, 640, [chip]).top).toBe(chip.bottom);
+    }
+  });
+
   it('un obstacle qui ne laisserait presque rien est ignoré, un rectangle vide ou hors fenêtre ne change rien', () => {
     expect(freeWindow(1280, 720, [rect(100, 0, 1280, 720)])).toEqual(
       rect(0, 0, 1280, 720)

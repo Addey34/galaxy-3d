@@ -183,7 +183,9 @@ function nominalChip(width: number, height: number): ScreenRect {
 
 /**
  * La zone de la fenêtre que RIEN ne recouvre : la fenêtre moins la fiche du corps (à droite en bureau, carte en haut
- * sur un téléphone) et le bandeau de présence (affiché, ou estimé tant qu'il ne l'est pas).
+ * sur un téléphone), la carte de la visite en cours et le bandeau de présence (affiché, ou estimé tant qu'il ne l'est
+ * pas). La carte passe AVANT le bandeau : sans elle, sur un petit téléphone, la plus grande place libre semblait être
+ * sous le bandeau, donc derrière la carte, et l'engin y était caché (Rosetta et Dawn à 360 x 640, 2026-12-24).
  */
 function measureFreeWindow(): ScreenRect {
   const width = window.innerWidth;
@@ -191,6 +193,8 @@ function measureFreeWindow(): ScreenRect {
   const obstacles: ScreenRect[] = [];
   const panel = shownRect(document.getElementById('body-info'));
   if (panel) obstacles.push(panel);
+  const tour = shownRect(document.querySelector<HTMLElement>('.stour-card'));
+  if (tour) obstacles.push(tour);
   obstacles.push(
     shownRect(document.getElementById('craft-presence-chip')) ??
       nominalChip(width, height)
