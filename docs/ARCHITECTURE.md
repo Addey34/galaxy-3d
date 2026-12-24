@@ -7035,6 +7035,9 @@ procédure du paragraphe précédent suffit pour une sonde neuve ; ce qui suit e
   tient l'écart sous 4 km (mesuré : 0,03 à 3,4 km, l'interpolation des deux fichiers) et confronte Arrokoth à l'en-tête
   d'Horizons. **Laissé de côté, avec la raison** : Šteins (la solution servie donne 580 km quand l'ESA publie 800).
   Lutetia, Ryugu et Torifune n'ont pas de solution de mission servie ; celle de Bennu ne s'écarte pas (0,0 km).
+- **La visite de New Horizons finit à Arrokoth** (« New Horizons : Pluton, puis Arrokoth »), sur l'événement nommé du
+  relevé. Elle dit ce que Galaxy ne sait pas : le JPL ne publie aucun pôle, donc l'orientation montrée n'est pas celle du
+  1er janvier 2019, et aucune couleur n'est livrée. `tourEncounters.test.ts` rougit le jour où l'un des deux arrive.
 - **DART finit à son impact, pas où Horizons s'arrête.** Horizons garde la sonde posée sur Dimorphos jusqu'en 2099. Le
   fichier est calé pour que son dernier nœud soit la seconde de l'impact, et `ENDED` de `check-trajectory-coverage.mjs`
   l'exempte de l'alarme « plus long ailleurs ». Le générateur accepte pour cela une date à la seconde.

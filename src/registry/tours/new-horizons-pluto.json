@@ -2,10 +2,10 @@
   "$schema": "../schema/tour.schema.json",
   "id": "new-horizons-pluto",
   "title": {
-    "en": "New Horizons meets Pluto",
-    "fr": "New Horizons rencontre Pluton",
-    "es": "New Horizons se encuentra con Plutón",
-    "pt-BR": "New Horizons encontra Plutão"
+    "en": "New Horizons: Pluto, then Arrokoth",
+    "fr": "New Horizons : Pluton, puis Arrokoth",
+    "es": "New Horizons: Plutón y después Arrokoth",
+    "pt-BR": "New Horizons: Plutão e depois Arrokoth"
   },
   "steps": [
     {
@@ -114,6 +114,36 @@
         "fr": "12 h 08 UTC, vingt minutes après le plus près : la sonde s’éloigne. La caméra virtuelle regarde Pluton depuis la direction de la sonde qui s’éloigne, à environ 21 000 km. Pluton n’est plus qu’un fin croissant : le Soleil est presque derrière elle, sa face nuit est tournée vers la caméra.",
         "es": "12:08 UTC, veinte minutos después del máximo acercamiento: la sonda se aleja. La cámara virtual mira a Plutón desde la dirección de la sonda que se aleja, a unos 21 000 km. Plutón es ahora una fina media luna: el Sol está casi detrás de él y su cara nocturna se vuelve hacia la cámara.",
         "pt-BR": "12:08 UTC, vinte minutos após a maior aproximação: a sonda se afasta. A câmera virtual olha para Plutão a partir da direção da sonda que se afasta, a cerca de 21 000 km. Plutão agora é um fino crescente: o Sol está quase atrás dele e seu lado noturno está voltado para a câmera."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "new-horizons",
+      "event": "flyby",
+      "body": "arrokoth"
+    },
+    {
+      "kind": "flyTo",
+      "body": "arrokoth",
+      "from": "new-horizons",
+      "distanceRadii": 18
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 January 2019, 05:33:22 UTC. Three and a half years after Pluto, New Horizons flies past Arrokoth: it passes 3,537 km from its centre, at 14.44 km/s. At 6.5 billion km from the Sun, it is the most distant body ever explored by a spacecraft. The camera is in the direction of the probe, but much closer, at about 170 km.",
+        "fr": "1er janvier 2019, 05:33:22 UTC. Trois ans et demi après Pluton, New Horizons survole Arrokoth : elle passe à 3 537 km de son centre, à 14,44 km/s. À 6,5 milliards de km du Soleil, c’est le corps le plus lointain jamais exploré par une sonde. La caméra est dans la direction de la sonde, mais bien plus près, à environ 170 km.",
+        "es": "1 de enero de 2019, 05:33:22 UTC. Tres años y medio después de Plutón, New Horizons sobrevuela Arrokoth: pasa a 3 537 km de su centro, a 14,44 km/s. A 6 500 millones de km del Sol, es el cuerpo más lejano jamás explorado por una sonda. La cámara está en la dirección de la sonda, pero mucho más cerca, a unos 170 km.",
+        "pt-BR": "1º de janeiro de 2019, 05:33:22 UTC. Três anos e meio depois de Plutão, a New Horizons sobrevoa Arrokoth: passa a 3 537 km do seu centro, a 14,44 km/s. A 6,5 bilhões de km do Sol, é o corpo mais distante já explorado por uma sonda. A câmera está na direção da sonda, mas bem mais perto, a cerca de 170 km."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Two lobes joined together, about 35 km long: this shape was built from the probe’s images (Porter et al. 2024). Galaxy does not know which way it was turned at that instant, and its surface, very red in reality, is shown in grey. Arrokoth was discovered in 2014 with the Hubble telescope: the probe had already been on its way for eight years.",
+        "fr": "Deux lobes soudés, environ 35 km de long : cette forme a été construite avec les images de la sonde (Porter et al. 2024). Galaxy ne connaît pas son orientation à cet instant, et sa surface, très rouge en réalité, est montrée en gris. Arrokoth a été découvert en 2014 avec le télescope Hubble : la sonde était déjà en route depuis huit ans.",
+        "es": "Dos lóbulos unidos, de unos 35 km de largo: esta forma se construyó con las imágenes de la sonda (Porter et al. 2024). Galaxy no conoce su orientación en ese instante, y su superficie, muy roja en realidad, se muestra en gris. Arrokoth se descubrió en 2014 con el telescopio Hubble: la sonda llevaba ya ocho años de camino.",
+        "pt-BR": "Dois lóbulos unidos, com cerca de 35 km de comprimento: esta forma foi construída com as imagens da sonda (Porter et al. 2024). A Galaxy não conhece sua orientação nesse instante, e sua superfície, muito vermelha na realidade, é mostrada em cinza. Arrokoth foi descoberto em 2014 com o telescópio Hubble: a sonda já estava a caminho havia oito anos."
       }
     }
   ]
