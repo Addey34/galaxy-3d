@@ -1817,6 +1817,7 @@ export const cardEn = {
   'journal.title.contact.rest': '{craft}: comes to rest ({body})',
   'journal.title.contact.entry': '{craft}: 1-bar level ({body})',
   'journal.title.contact.touch': '{craft}: brief touch ({body})',
+  'journal.title.contact.impact': '{craft}: impact ({body})',
   'journal.title.perihelion': '{craft}: closest to the Sun',
   'journal.title.perijove': '{craft}: perijove PJ{pj}',
   'journal.title.probe': '{probe}: atmosphere ({body})',

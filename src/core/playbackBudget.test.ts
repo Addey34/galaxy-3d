@@ -79,7 +79,7 @@ const peak = (() => {
 })();
 
 describe('bytesPerSimulatedDay', () => {
-  it('compte la demande au pic : 6,57 Mbit/s à la vitesse maximale', () => {
+  it('compte la demande au pic : 6,86 Mbit/s à la vitesse maximale', () => {
     const perDay = peak.perDay;
     // 64 corps au 2026-09-24 (800,2 o par jour simulé, 2,34 Mbit/s, la mesure du plan) ; 87
     // depuis les 23 cibles de missions du 2026-10-04, 89 avec leurs deux satellites le même
@@ -102,17 +102,20 @@ describe('bytesPerSimulatedDay', () => {
     // au pas de 6 h et TGO au pas de 3 h, 48 × 4 + 48 × 8 octets par jour), 2 238 octets par
     // jour simulé, 6,54 Mbit/s à la vitesse maximale.
     // Torifune (2026-12-23) : 115 fichiers, 97 au pic, 48 / 4 = 12 octets de plus, 2 250 par jour simulé, 6,57 Mbit/s.
-    expect(grids.length).toBe(115);
-    expect(peak.grids.length).toBe(97);
+    // Lucy, DART, Psyche et Europa Clipper (2026-12-24) : 120 fichiers, et le pic passe au 2026-10-30 (Hera à
+    // Didymos, BepiColombo à Mercure, Juno, Mars Express et TGO en orbite, trois des quatre nouvelles en
+    // route) : 104 fichiers ensemble, 2 346 octets par jour simulé, 6,86 Mbit/s.
+    expect(grids.length).toBe(120);
+    expect(peak.grids.length).toBe(104);
     expect(
       new Date((peak.startJdTdb - 2_440_587.5) * 86_400_000)
         .toISOString()
         .slice(0, 10)
-    ).toBe('2020-08-16');
-    expect(perDay).toBeCloseTo(2250.0, 1);
+    ).toBe('2026-10-30');
+    expect(perDay).toBeCloseTo(2346.0, 1);
     const atMaxSpeed = (perDay * MAX_SIMULATION_SCALE) / SECONDS_PER_DAY;
-    expect(atMaxSpeed).toBeCloseTo(821_812.5, 0);
-    expect((atMaxSpeed * 8) / 1e6).toBeCloseTo(6.57, 2);
+    expect(atMaxSpeed).toBeCloseTo(856_876.5, 0);
+    expect((atMaxSpeed * 8) / 1e6).toBeCloseTo(6.86, 2);
   });
 
   /**
@@ -236,8 +239,8 @@ describe('sustainableTimeScale', () => {
     // 40,1 % depuis Juno et Cassini en orbite (2026-10-11), 48,5 % avant ; 42,6 % au PIC de
     // la demande (même jour, cf. `peak`), qui remplace le compte de tous les fichiers ; 30,0 %
     // depuis Mars Express et ExoMars TGO en orbite (2026-10-11), le pic passant de 1 578 à 2 238
-    // octets par jour simulé.
-    expect(cap! / MAX_SIMULATION_SCALE).toBeCloseTo(0.3, 2);
+    // octets par jour simulé ; 28,6 % depuis Lucy, Psyche et Europa Clipper (2026-12-24, 2 346 octets).
+    expect(cap! / MAX_SIMULATION_SCALE).toBeCloseTo(0.286, 2);
   });
 
   it('un lien deux fois plus lent plafonne deux fois plus bas, à peu près', () => {

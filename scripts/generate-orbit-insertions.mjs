@@ -146,6 +146,40 @@ function impulsesOf(encounter) {
 const firstBound = (rows, massKg) =>
   rows.findIndex((row) => specificEnergy(row, massKg) < 0);
 
+/**
+ * UNE POUSSÉE LONGUE n'est pas une impulsion (2026-12-24). Europa Clipper freine six heures en
+ * arrivant à Jupiter : aucun intervalle de quelques minutes ne s'écarte brusquement, le plan tient
+ * sa borne sans déclarer de manœuvre, et la page concluait « capturée par la seule gravité ». Ici on
+ * lit l'énergie relative minute par minute, douze heures de part et d'autre : la poussée est la suite
+ * de minutes, autour de la mise en orbite, où l'énergie baisse à plus du quart de son rythme à cet
+ * instant (la convention des épisodes de `measure-flybys.mjs`). Si ce rythme n'est pas dix fois celui
+ * du reste de la journée, ou si la baisse touche un bord, il n'y a pas de poussée à dire.
+ */
+async function longBurn(probe, body, atMs, massKg) {
+  const half = 12 * 3_600_000;
+  const mid = Math.round(atMs / 60_000) * 60_000;
+  const { rows } = await relative(probe, body, mid - half, mid + half, '1440');
+  const drops = rows
+    .slice(1)
+    .map(
+      (row, k) => specificEnergy(rows[k], massKg) - specificEnergy(row, massKg)
+    );
+  const k = rows.findIndex((row) => row.at > atMs) - 1;
+  const floor = drops[k] / 4;
+  if (!(floor > 0)) return null;
+  let a = k;
+  let b = k;
+  while (a > 0 && drops[a - 1] > floor) a--;
+  while (b + 1 < drops.length && drops[b + 1] > floor) b++;
+  if (a === 0 || b === drops.length - 1) return null;
+  const outside = drops
+    .filter((_, i) => i < a || i > b)
+    .map(Math.abs)
+    .sort((x, y) => x - y);
+  if (drops[k] < 10 * outside[outside.length >> 1]) return null;
+  return { from: iso(rows[a].at), to: iso(rows[b + 1].at) };
+}
+
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
 const iso = (ms) => new Date(ms).toISOString().replace('.000Z', 'Z');
@@ -276,6 +310,8 @@ for (const encounters of pairs.values()) {
         Math.abs(t - at.at) < Math.abs(best - at.at) ? t : best
       )
     : null;
+  const thrust =
+    nearest === null ? await longBurn(probe, body, at.at, massKg) : null;
 
   insertions.push({
     probe,
@@ -291,6 +327,7 @@ for (const encounters of pairs.values()) {
             at: iso(nearest),
             minutesFromInsertion: Math.round((nearest - at.at) / 60_000),
           },
+    ...(thrust ? { thrust } : {}),
     massRelativeUncertainty: sigma,
     massSensitivitySeconds,
     solution: seconds.solution ?? null,
@@ -306,7 +343,7 @@ excluded.sort((a, b) =>
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.',
+      'Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; masses du catalogue de Galaxy',
     insertions,

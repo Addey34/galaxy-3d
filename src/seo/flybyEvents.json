@@ -1,6 +1,7 @@
 {
-  "$comment": "Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée).",
+  "$comment": "Écrit par `pnpm flybys:generate` (scripts/generate-flyby-events.mjs), jamais à la main. Point le plus proche de chaque survol que `src/config/flybyEncounters.json` détecte, mesuré à la seconde contre Horizons, relatif au CENTRE du corps. `excluded` : ce que la mesure écarte, avec sa raison (departure : la rencontre commence avec la trajectoire, c’est un départ ; edge : minimum au bord de la fenêtre, ou fenêtre hors de la couverture ; bound : périapse d’une orbite ; unresolved : trajectoire servie non résolue ; phase : opérations de proximité dans une phase `satelliteOf` déclarée). `measuredFrom: mission` : cible astéroïde d’une mission, passage à moins de `missionPassKm`, mesuré contre la trajectoire de l’astéroïde établie par la mission.",
   "source": "NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT",
+  "missionPassKm": 20000,
   "events": [
     {
       "probe": "voyager1",
@@ -353,6 +354,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "lucy",
+      "body": "earth",
+      "closestAt": "2022-10-16T11:04:31Z",
+      "closestKm": 6738,
+      "speedKmS": 12.12,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "bepicolombo",
       "body": "mercury",
       "closestAt": "2023-06-19T19:34:25Z",
@@ -381,6 +392,16 @@
       "solution": "ORX_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "lucy",
+      "body": "dinkinesh",
+      "closestAt": "2023-11-01T16:54:42Z",
+      "closestKm": 431,
+      "speedKmS": 4.49,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "juice",
@@ -423,6 +444,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "lucy",
+      "body": "earth",
+      "closestAt": "2024-12-13T04:15:46Z",
+      "closestKm": 6735,
+      "speedKmS": 15.23,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "bepicolombo",
       "body": "mercury",
       "closestAt": "2025-01-08T05:58:52Z",
@@ -443,6 +474,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "europa-clipper",
+      "body": "mars",
+      "closestAt": "2025-03-01T17:56:54Z",
+      "closestKm": 4274,
+      "speedKmS": 11.16,
+      "solution": "Europa_Clipper_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "hera",
       "body": "mars",
       "closestAt": "2025-03-12T12:50:47Z",
@@ -451,6 +492,16 @@
       "solution": "Hera_latest",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "lucy",
+      "body": "donaldjohanson",
+      "closestAt": "2025-04-20T17:51:16Z",
+      "closestKm": 961,
+      "speedKmS": 13.39,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "juice",
@@ -473,6 +524,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "psyche-spacecraft",
+      "body": "mars",
+      "closestAt": "2026-05-15T19:28:03Z",
+      "closestKm": 8000,
+      "speedKmS": 5.51,
+      "solution": "psyche_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "juice",
       "body": "earth",
       "closestAt": "2026-09-28T11:45:11Z",
@@ -481,6 +542,16 @@
       "solution": "JUICE_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "europa-clipper",
+      "body": "earth",
+      "closestAt": "2026-12-03T20:14:12Z",
+      "closestKm": 9603,
+      "speedKmS": 14.72,
+      "solution": "Europa_Clipper_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "solar-orbiter",
@@ -503,6 +574,26 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "lucy",
+      "body": "eurybates",
+      "closestAt": "2027-08-11T19:41:19Z",
+      "closestKm": 750,
+      "speedKmS": 5.79,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "lucy",
+      "body": "polymele",
+      "closestAt": "2027-09-15T03:12:11Z",
+      "closestKm": 434,
+      "speedKmS": 6.04,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
+    },
+    {
       "probe": "solar-orbiter",
       "body": "venus",
       "closestAt": "2028-03-18T08:16:15Z",
@@ -511,6 +602,26 @@
       "solution": "SOLO_ESA",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "lucy",
+      "body": "leucus",
+      "closestAt": "2028-04-18T19:33:07Z",
+      "closestKm": 540,
+      "speedKmS": 5.86,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "lucy",
+      "body": "orus",
+      "closestAt": "2028-11-11T20:49:48Z",
+      "closestKm": 750,
+      "speedKmS": 7.13,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "mission",
+      "retrieved": "2026-12-24"
     },
     {
       "probe": "juice",
@@ -551,6 +662,26 @@
       "solution": "SOLO_ESA",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "lucy",
+      "body": "earth",
+      "closestAt": "2030-12-26T07:43:49Z",
+      "closestKm": 7099,
+      "speedKmS": 16.34,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "lucy",
+      "body": "patroclus",
+      "closestAt": "2033-02-27T18:39:57Z",
+      "closestKm": 1272,
+      "speedKmS": 8.86,
+      "solution": "Lucy_merged_DE430",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-24"
     }
   ],
   "excluded": [
@@ -582,6 +713,24 @@
       "probe": "cassini",
       "body": "saturn",
       "planAt": "2017-09-15T10:30:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "dart",
+      "body": "earth",
+      "planAt": "2021-11-24T23:29:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "europa-clipper",
+      "body": "earth",
+      "planAt": "2024-10-15T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "europa-clipper",
+      "body": "jupiter",
+      "planAt": "2031-04-12T09:13:00.000Z",
       "reason": "phase"
     },
     {
@@ -651,6 +800,12 @@
       "reason": "departure"
     },
     {
+      "probe": "lucy",
+      "body": "earth",
+      "planAt": "2021-10-17T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
       "probe": "mars-express",
       "body": "earth",
       "planAt": "2003-06-03T00:14:00.000Z",
@@ -703,6 +858,18 @@
       "body": "earth",
       "planAt": "2018-08-13T00:14:00.000Z",
       "reason": "departure"
+    },
+    {
+      "probe": "psyche-spacecraft",
+      "body": "earth",
+      "planAt": "2023-10-14T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "psyche-spacecraft",
+      "body": "psyche",
+      "planAt": "2029-02-26T23:43:00.000Z",
+      "reason": "edge"
     },
     {
       "probe": "rosetta",

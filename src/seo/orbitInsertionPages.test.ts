@@ -99,8 +99,35 @@ describe('le relevé des mises en orbite', () => {
   it('une manœuvre détectée par une autre méthode encadre chaque mise en orbite', () => {
     // Témoin indépendant : le résidu à deux corps de `pnpm ephemeris:flybys`. Mesuré au plus à
     // 34 min (Cassini, dont la combustion a duré plus d'une heure). Une capture sans manœuvre
-    // serait balistique, et devrait être regardée avant d'être publiée.
+    // serait balistique, et devrait être regardée avant d'être publiée. Europa Clipper (2026-12-24)
+    // n'a pas d'impulsion mais une poussée de six heures, lue dans son énergie : l'instant y tombe.
     for (const insertion of record.insertions) {
+      if (insertion.thrust) {
+        const [from, to, at] = [
+          insertion.thrust.from,
+          insertion.thrust.to,
+          insertion.at,
+        ].map((iso) => Date.parse(iso)) as [number, number, number];
+        expect(insertion.manoeuvre).toBeNull();
+        expect(at).toBeGreaterThan(from);
+        expect(at).toBeLessThan(to);
+        expect(to - from).toBeGreaterThan(3_600_000);
+        for (const locale of LOCALES) {
+          const page = pagesOf[locale]!.find(
+            (p) => p.slug === orbitInsertionSlug(insertion)
+          )!;
+          expect(page.body, locale).toContain(
+            insertion.thrust.from.slice(11, 16)
+          );
+          expect(page.body, locale).toContain(
+            insertion.thrust.to.slice(11, 16)
+          );
+          expect(page.body, locale).not.toMatch(
+            /gravity alone\.|seule gravité\.|sola gravedad\.|apenas pela gravidade/
+          );
+        }
+        continue;
+      }
       expect(insertion.manoeuvre, orbitInsertionSlug(insertion)).not.toBeNull();
       expect(
         Math.abs(insertion.manoeuvre!.minutesFromInsertion),

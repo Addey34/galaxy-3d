@@ -61,6 +61,13 @@ export function servedEndMs(text) {
   );
 }
 
+/**
+ * Les missions finies qu'Horizons PROLONGE au-delà de leur fin réelle : la suite servie n'est pas
+ * un vol. DART, détruite à l'impact du 2022-09-26 23:14:24 UTC, y reste posée sur Dimorphos
+ * jusqu'en 2099. Une sonde n'entre ici que si son fichier s'arrête exprès à la fin de la mission.
+ */
+export const ENDED = { dart: 'impact sur Dimorphos' };
+
 /** Horizons sert-il une suite dont Galaxy a besoin maintenant ? */
 export const isLonger = (fileEndMs, servedMs, nowMs) =>
   servedMs - fileEndMs >= LONGER_DAYS * DAY_MS &&
@@ -116,7 +123,7 @@ async function driftOf(name, entry, nowMs) {
     DAY_MS;
   const day = (ms) => new Date(ms).toISOString().slice(0, 10);
   const found = [];
-  if (isLonger(fileEnd, served, nowMs))
+  if (!(name in ENDED) && isLonger(fileEnd, served, nowMs))
     found.push(
       `s'arrête le ${day(fileEnd)}, Horizons sert ${served === Infinity ? 'au-delà de 2099' : `jusqu'au ${day(served)}`} (borne \`stopTime\` du générateur)`
     );

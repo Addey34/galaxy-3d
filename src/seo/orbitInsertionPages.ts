@@ -47,6 +47,8 @@ export interface OrbitInsertion {
   speedKmS: number;
   /** La manœuvre détectée la plus proche sur la même trajectoire, ou aucune. */
   manoeuvre: { at: string; minutesFromInsertion: number } | null;
+  /** Sans impulsion détectée : la longue poussée pendant laquelle l'instant tombe, à la minute. */
+  thrust?: { from: string; to: string };
   /** Incertitude relative de GM que la fiche du corps publie, ou `null`. */
   massRelativeUncertainty: number | null;
   /** Déplacement de l'instant, en secondes, aux deux bornes de cette incertitude. */
@@ -232,6 +234,13 @@ const TEXT = {
     es: 'Una maniobra detectada sobre la misma trayectoria, por otro método (la trayectoria que se aparta de un vuelo bajo la sola gravedad), cae en el mismo minuto.',
     'pt-BR':
       'Uma manobra detectada na mesma trajetória, por outro método (a trajetória que se afasta de um voo sob a gravidade apenas), cai no mesmo minuto.',
+  },
+  longBurn: {
+    en: 'The spacecraft brakes for a long time: from {from} to {to}, {duration}, its energy relative to {body} falls without a break, far faster than during the rest of the day. Gravity alone does not do that: it is a burn, and this instant falls within it.',
+    fr: 'La sonde freine longtemps : du {from} au {to}, soit {duration}, son énergie par rapport à {body} baisse sans interruption, bien plus vite que pendant le reste de la journée. La seule gravité ne fait pas cela : c’est une poussée, et cet instant tombe pendant elle.',
+    es: 'La sonda frena durante mucho tiempo: del {from} al {to}, es decir, {duration}, su energía respecto a {body} baja sin interrupción, mucho más rápido que durante el resto del día. La sola gravedad no hace eso: es un encendido, y este instante cae dentro de él.',
+    'pt-BR':
+      'A sonda freia por muito tempo: de {from} a {to}, ou seja, {duration}, sua energia em relação a {body} cai sem interrupção, muito mais rápido do que no resto do dia. A gravidade sozinha não faz isso: é uma queima, e este instante cai dentro dela.',
   },
   noManoeuvre: {
     en: 'No manoeuvre is detected on this trajectory: the spacecraft is captured by gravity alone.',
@@ -421,9 +430,24 @@ function insertionPage(
       : '');
 
   const gap = insertion.manoeuvre?.minutesFromInsertion;
+  const { thrust } = insertion;
+  // Une poussée peut passer minuit : chaque borne porte son jour.
+  const edge = (iso: string): string =>
+    `${longDay(iso.slice(0, 10), locale)}, ${iso.slice(11, 16)} UTC`;
+  const lasted = thrust
+    ? Math.round((Date.parse(thrust.to) - Date.parse(thrust.from)) / 60_000)
+    : 0;
+  const noImpulse = thrust
+    ? fill(TEXT.longBurn[locale], {
+        from: edge(thrust.from),
+        to: edge(thrust.to),
+        duration: `${Math.floor(lasted / 60)} h ${lasted % 60} min`,
+        body,
+      })
+    : TEXT.noManoeuvre[locale];
   const manoeuvre = `<p>${escapeHtml(
     gap === undefined
-      ? TEXT.noManoeuvre[locale]
+      ? noImpulse
       : gap === 0
         ? TEXT.manoeuvreSame[locale]
         : fill((gap < 0 ? TEXT.manoeuvreBefore : TEXT.manoeuvreAfter)[locale], {

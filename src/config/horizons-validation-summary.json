@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T21:52:30.577Z",
+ "generatedAt": "2026-12-24T00:18:04.252Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -18015,6 +18015,94 @@
     "median": 3.936,
     "p95": 9.568,
     "max": 4711
+   },
+   "radii": null
+  },
+  {
+   "body": "lucy",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2021-10-18",
+   "windowTo": "2033-03-12",
+   "windowClipped": false,
+   "target": "-49",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.008675,
+    "median": 0.0006034,
+    "p95": 0.0506,
+    "max": 0.1165
+   },
+   "radii": null
+  },
+  {
+   "body": "dart",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2021-11-25",
+   "windowTo": "2022-09-25",
+   "windowClipped": false,
+   "target": "-135",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.2633,
+    "median": 0.01513,
+    "p95": 0.473,
+    "max": 9.897
+   },
+   "radii": null
+  },
+  {
+   "body": "psyche-spacecraft",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2023-10-15",
+   "windowTo": "2029-02-26",
+   "windowClipped": false,
+   "target": "-255",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.6344,
+    "median": 0.005805,
+    "p95": 3.662,
+    "max": 7.121
+   },
+   "radii": null
+  },
+  {
+   "body": "europa-clipper",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2024-10-16",
+   "windowTo": "2034-09-02",
+   "windowClipped": false,
+   "target": "-159",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 19.8,
+    "median": 0.003173,
+    "p95": 86.32,
+    "max": 110.3
    },
    "radii": null
   },

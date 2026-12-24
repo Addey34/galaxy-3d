@@ -4,7 +4,7 @@
  * LES CONTACTS D'UNE SONDE AVEC UN CORPS, MESURÉS SUR LA TRAJECTOIRE (pages `/contacts/`,
  * lot 49, pas 3, 2026-10-15).
  *
- * CE QUI EST MESURÉ. Deux signatures, lues dans la trajectoire que sert Horizons et nulle part
+ * CE QUI EST MESURÉ. Trois signatures, lues dans la trajectoire que sert Horizons et nulle part
  * ailleurs :
  *   - LE REPOS (petit corps) : la distance au centre CESSE DE VARIER. La trajectoire porte alors
  *     la sonde avec la surface qui tourne : vitesse radiale nulle à 2 mm/s près, pendant au moins
@@ -16,14 +16,19 @@
  *     l'ellipsoïde de référence, rayons du noyau PCK de l'UAI et latitude planétocentrique au
  *     pôle de l'UAI à la date (`entry`). PIÈGE mesuré : Horizons PROLONGE l'arc de Cassini à
  *     travers Saturne jusqu'à 23 000 km du centre ; le minimum de distance n'est donc pas
- *     l'événement, le passage du niveau l'est.
+ *     l'événement, le passage du niveau l'est ;
+ *   - L'IMPACT (`impact`, 2026-12-24) : la sonde s'approche à plusieurs km/s, et une seconde plus
+ *     tard elle est immobile sous le plus grand rayon du corps. Mesuré : DART sur Dimorphos,
+ *     1,209 km du centre à 6,14478 km/s à 23:14:24 UT le 2022-09-26, puis 82 m et 1 cm/s à 23:14:25.
  *
  * LES TÉMOINS, d'une autre nature que le critère :
  *   - au repos, la vitesse de la sonde est celle d'un point de la surface : elle ne dépasse pas
  *     ω·r, ω étant la période de rotation de la FICHE du corps (`rotationSpeedKmS` publié) ;
  *   - au niveau de 1 bar, la vitesse relative à la planète en rotation (période et pôle du PCK)
  *     est petite devant la vitesse maximale atteinte juste avant (`peak`) : la trajectoire a
- *     RALENTI dans l'atmosphère, ce n'est pas une chute libre qui traverse une sphère.
+ *     RALENTI dans l'atmosphère, ce n'est pas une chute libre qui traverse une sphère ;
+ *   - à l'impact, le corps frappé CHANGE d'orbite : le saut de vitesse lu dans la trajectoire de
+ *     Dimorphos (`impulses` du manifeste) tombe dans la même seconde (tenu par le test des pages).
  *
  * DÉTECTION, pour chaque rencontre du plan `src/config/flybyEncounters.json` (un départ, plus
  * proche à moins d'une heure du début, n'est pas examiné) : seules celles dont la distance la
@@ -53,6 +58,12 @@ const DAY = 24 * HOUR;
 const REST_KMS = 2e-6;
 /** Un repos dure au moins trois secondes : un demi-tour de manœuvre en passe moins d'une. */
 const REST_SECONDS = 3;
+
+/**
+ * Les impacts, DÉCLARÉS : la lune d'un petit corps n'est pas dans le plan des rencontres (qui suit
+ * les planètes et les petits corps), et le fichier de la sonde s'arrête sur l'événement cherché.
+ */
+const IMPACTS = [{ probe: 'dart', body: 'dimorphos' }];
 
 const argv = process.argv.slice(2);
 const OFFLINE = argv.includes('--offline');
@@ -104,7 +115,11 @@ function largestRadiusKm(id) {
   if (radii) return Math.max(...radii);
   const radius = catalogue.get(id)?.realData?.radiusKm;
   if (!(radius > 0)) return null;
-  return radius * (fiche(id).elements?.model?.extentRatio ?? 1);
+  // Le modèle vit dans `elements` pour un petit corps, dans `config` pour une lune (Dimorphos).
+  const { elements, config } = fiche(id);
+  return (
+    radius * (elements?.model?.extentRatio ?? config?.model?.extentRatio ?? 1)
+  );
 }
 
 /** Période de rotation de la fiche, en heures (`null` si elle n'en publie pas). */
@@ -309,6 +324,45 @@ async function entryInto(probe, body, enc) {
   };
 }
 
+// ─────────────────────────── l'impact ───────────────────────────
+
+/** Fin du fichier livré d'une sonde, à la seconde ronde qui la précède (TDB lu comme UT : une minute de plus). */
+const manifest = JSON.parse(
+  readFileSync(join(ROOT, 'public/assets/ephemerides/manifest.json'), 'utf8')
+).bodies;
+
+async function impactOn(probe, body, largest) {
+  const { startJdTdb, stepDays, sampleCount } = manifest[probe];
+  const endMs =
+    Math.round(
+      (startJdTdb + stepDays * (sampleCount - 1) - 2_440_587.5) * 86_400
+    ) * 1000;
+  const table = await seconds(probe, body, endMs - 5 * MINUTE, endMs + MINUTE);
+  const k = firstRest(table.rows);
+  if (k <= 0) throw new Error(`${probe} / ${body} : aucun arrêt lisible`);
+  const [before, after] = [table.rows[k - 1], table.rows[k]];
+  if (norm(after.p) > largest)
+    throw new Error(
+      `${probe} / ${body} : arrêt à ${norm(after.p)} km du centre, hors du corps (${largest} km) le ${iso(after.at)}`
+    );
+  // Un arrêt en moins d'une seconde depuis plus de 100 m/s n'est pas une pose.
+  if (norm(before.v) < 0.1)
+    throw new Error(`${probe} / ${body} : approche trop lente pour un impact`);
+  return {
+    probe,
+    body,
+    kind: 'impact',
+    // La dernière seconde de l'approche : l'arrêt tombe entre elle et la suivante.
+    at: iso(before.at),
+    sceneAt: iso(before.at - MINUTE),
+    distanceKm: round(norm(after.p), 5),
+    speedKmS: round(norm(before.v), 5),
+    solution: table.solution ?? null,
+    measuredFrom: table.measuredFrom,
+    retrieved: table.retrieved,
+  };
+}
+
 // ─────────────────────────── la mesure ───────────────────────────
 
 const contacts = [];
@@ -330,6 +384,9 @@ for (const enc of plan.encounters) {
   if (found) contacts.push(found);
 }
 
+for (const { probe, body } of IMPACTS)
+  contacts.push(await impactOn(probe, body, largestRadiusKm(body)));
+
 contacts.sort((a, b) => a.at.localeCompare(b.at));
 excluded.sort((a, b) =>
   `${a.probe}/${a.body}`.localeCompare(`${b.probe}/${b.body}`)
@@ -337,7 +394,7 @@ excluded.sort((a, b) =>
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI). Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage. `excluded` : unresolved, trajectoire servie non résolue près du corps.',
+      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI) ; `impact`, la sonde passe en une seconde de sa vitesse d’approche (`speedKmS`) à l’immobilité sur le corps (`distanceKm`). Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage. `excluded` : unresolved, trajectoire servie non résolue près du corps.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; rayons et pôles du noyau PCK de l’UAI (relevé des faits) ; périodes de rotation des fiches de Galaxy',
     contacts,
@@ -358,7 +415,7 @@ if (CHECK) {
   writeFileSync(OUT, output);
   for (const c of contacts)
     console.log(
-      `${c.at}  ${c.kind}  ${c.probe} / ${c.body}  ${c.distanceKm} km  ${c.kind === 'entry' ? `${c.relativeSpeedKmS} km/s relatif, pic ${c.peak.relativeSpeedKmS} à ${c.peak.at}` : `${c.speedKmS} km/s ≤ ${c.rotationSpeedKmS} ; repos ${c.restSeconds ?? '∞'} s`}`
+      `${c.at}  ${c.kind}  ${c.probe} / ${c.body}  ${c.distanceKm} km  ${c.kind === 'impact' ? `${c.speedKmS} km/s à l'approche` : c.kind === 'entry' ? `${c.relativeSpeedKmS} km/s relatif, pic ${c.peak.relativeSpeedKmS} à ${c.peak.at}` : `${c.speedKmS} km/s ≤ ${c.rotationSpeedKmS} ; repos ${c.restSeconds ?? '∞'} s`}`
     );
   for (const e of excluded)
     console.log(`écarté  ${e.probe} / ${e.body}  ${e.reason}`);

@@ -81,6 +81,8 @@ const INDEX = join(ROOT, 'src', 'config', 'instrumentIndex.json');
 const API = 'https://pds.nasa.gov/api/search/1';
 const CONTEXT = `${API}/classes/context`;
 const NO_END_SENTINEL = '3000-01-01';
+/** « Début non déclaré », la même sentinelle qu'à l'index des missions (DART, seule à l'écrire). */
+const NO_START_SENTINEL = '1000-01-01';
 /** Ce que le PDS écrit quand un champ ne s'applique pas. En CLAIR, dans un champ d'identifiant. */
 const NOT_APPLICABLE = 'not applicable';
 
@@ -271,14 +273,15 @@ for (const row of rows) {
     sentinels.push(lid);
     end = null;
   }
+  const start = day(props['pds:Investigation.pds:start_date']);
   const record = {
     lid,
     name: one(props['pds:Investigation.pds:name']),
-    start: day(props['pds:Investigation.pds:start_date']),
+    start: start === NO_START_SENTINEL ? null : start,
     end,
     hosts: refs(props.ref_lid_instrument_host),
   };
-  if (!record.name || !record.start)
+  if (!record.name || !start)
     throw new Error(`investigation sans nom ou sans début : ${lid}`);
   const already = byLid.get(lid);
   /**
@@ -402,8 +405,16 @@ for (const id of order) {
     const props = await product(lid, 'Instrument');
     const naifId = naifNumber(props['pds:Instrument.pds:naif_instrument_id']);
     const raw = one(props['pds:Instrument.pds:naif_instrument_id']);
-    // Un champ d'identifiant qui porte une PHRASE : on le laisse dehors, on ne le publie pas.
-    if (naifId === null && raw && raw !== NOT_APPLICABLE && raw !== 'null')
+    // Un champ d'identifiant qui porte une PHRASE : on le laisse dehors, on ne le publie pas. Une
+    // LISTE de nombres non plus (la caméra de Psyche, deux exemplaires, « -255110, -255130 », lu
+    // le 2026-12-24) : aucun des deux n'est l'identifiant de l'instrument entier.
+    if (
+      naifId === null &&
+      raw &&
+      raw !== NOT_APPLICABLE &&
+      raw !== 'null' &&
+      !/^-\d+(, -\d+)+$/.test(String(raw))
+    )
       throw new Error(
         `${lid} publie un identifiant NAIF d'instrument non numérique et inattendu : ` +
           `« ${String(raw)} ». Seul « ${NOT_APPLICABLE} » est connu, et il vaut absence.`
@@ -419,7 +430,10 @@ for (const id of order) {
   built.set(id, {
     hosts,
     investigations: investigationList.sort(
-      (a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name)
+      // Un début non déclaré vient en dernier, comme dans `core/missions.sortMissions`.
+      (a, b) =>
+        (a.start ?? '9999').localeCompare(b.start ?? '9999') ||
+        a.name.localeCompare(b.name)
     ),
     instruments: instrumentList.sort((a, b) => a.name.localeCompare(b.name)),
   });

@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "psyche-spacecraft",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "Psyche spacecraft",
+    "fr": "Sonde Psyche",
+    "es": "Sonda Psyche",
+    "pt-BR": "Sonda Psyche"
+  },
+  "description": {
+    "en": "Launched in 2023, it used the gravity of Mars in May 2026 to head for the metal-rich asteroid Psyche, which gave it its name. JPL expects it to be captured there in late July 2029; the trajectory JPL serves stops on 27 February 2029, before the arrival.",
+    "fr": "Lancée en 2023, elle s’est aidée de la gravité de Mars en mai 2026 pour gagner l’astéroïde riche en métaux Psyché, qui lui a donné son nom. Le JPL y prévoit sa capture fin juillet 2029 ; la trajectoire qu’il sert s’arrête le 27 février 2029, avant l’arrivée.",
+    "es": "Lanzada en 2023, aprovechó la gravedad de Marte en mayo de 2026 para dirigirse al asteroide rico en metales Psique, que le dio su nombre. El JPL prevé su captura allí a finales de julio de 2029; la trayectoria que sirve se detiene el 27 de febrero de 2029, antes de la llegada.",
+    "pt-BR": "Lançada em 2023, usou a gravidade de Marte em maio de 2026 para seguir rumo ao asteroide rico em metais Psique, que lhe deu o nome. O JPL prevê sua captura ali no fim de julho de 2029; a trajetória que ele fornece para em 27 de fevereiro de 2029, antes da chegada."
+  },
+  "launchDate": "2023-10-13",
+  "color": "0xd2a679",
+  "identifiers": {
+    "naif": -255
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -255: \"Psyche was launched Oct 13, 2023 @ 14:19:43 UTC\""
+    },
+    "launchVehicle": {
+      "value": "SpaceX Falcon Heavy",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -255: \"on a SpaceX Falcon Heavy from Kennedy Space Center, LC-39A\""
+    },
+    "launchSite": {
+      "value": "Kennedy Space Center, LC-39A",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -255: \"on a SpaceX Falcon Heavy from Kennedy Space Center, LC-39A\""
+    },
+    "massKg": {
+      "value": 1400,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2023-157A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2023-10-14T00:00:00Z",
+          "2029-02-27T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

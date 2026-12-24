@@ -27,6 +27,7 @@ import {
 } from '@/core/bodyFacts';
 import { groupByHost, type SpacecraftArchive } from '@/core/instruments';
 import { formatIsoDay } from '@/core/dateText';
+import { elideFrench } from '@/core/frenchElision';
 import { factSource } from '@/config/factSources';
 import { messages } from '@/i18n/allDictionaries';
 import { INTL_LOCALE, LOCALE_PATH, LOCALES, type Locale } from '@/i18n/locales';
@@ -130,8 +131,10 @@ const TEXT = {
   sources: { en: 'Sources', fr: 'Sources', es: 'Fuentes', 'pt-BR': 'Fontes' },
 } as const;
 
-const fill = (text: string, name: string): string =>
-  text.replace(/\{name\}/g, name);
+const fill = (text: string, name: string, locale: Locale): string => {
+  const filled = text.replace(/\{name\}/g, name);
+  return locale === 'fr' ? elideFrench(filled) : filled;
+};
 
 /**
  * `AAAA-MM-JJ` en toutes lettres, dans la langue de la page, le premier du mois en ordinal
@@ -308,7 +311,7 @@ export function instrumentLandingPages(
           cfg.realData?.description?.en ??
           '')
         : '';
-    const intro = fill(TEXT.intro[kind][locale], displayName);
+    const intro = fill(TEXT.intro[kind][locale], displayName, locale);
     const coverage = inputs.coverage.get(name);
     const extra =
       (coverage
@@ -343,14 +346,14 @@ export function instrumentLandingPages(
       displayName,
       title,
       heading: title,
-      description: `${trimForMeta(metaBase, 92)} ${fill(TEXT.callToAction[locale], displayName)}`,
+      description: `${trimForMeta(metaBase, 92)} ${fill(TEXT.callToAction[locale], displayName, locale)}`,
       summary: described,
       facts,
       sources,
       extra,
       canonical: `${origin}/${slug}/`,
       image: `${origin}/social/${name.toLowerCase()}.jpg`,
-      imageAlt: fill(TEXT.imageAlt[locale], displayName),
+      imageAlt: fill(TEXT.imageAlt[locale], displayName, locale),
       color: `#${(cfg.orbitalColor ?? 0xffffff).toString(16).padStart(6, '0')}`,
     });
   }
@@ -383,7 +386,7 @@ function contentBlock(page: InstrumentPage): string {
     : '';
   return (
     (page.summary ? `<p>${escapeHtml(page.summary)}</p>` : '') +
-    `<p>${escapeHtml(fill(TEXT.intro[page.kind][page.locale], page.displayName))}</p>` +
+    `<p>${escapeHtml(fill(TEXT.intro[page.kind][page.locale], page.displayName, page.locale))}</p>` +
     (facts ? `<dl>${facts}</dl>` : '') +
     page.extra +
     sources

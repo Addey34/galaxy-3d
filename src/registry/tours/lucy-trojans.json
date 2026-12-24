@@ -1,0 +1,220 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "lucy-trojans",
+  "title": {
+    "en": "Lucy, towards the Trojan asteroids",
+    "fr": "Lucy, vers les astéroïdes troyens",
+    "es": "Lucy, hacia los asteroides troyanos",
+    "pt-BR": "Lucy, rumo aos asteroides troianos"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "lucy",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "16 October 2022, 11:04:31 UTC. One year to the day after its launch, NASA’s Lucy passes 6,738 km from the centre of the Earth, at 12.12 km/s. The Earth’s gravity widens its orbit around the Sun. Its goal: the Trojan asteroids, which share Jupiter’s orbit in two groups, one ahead of the planet and one behind it.",
+        "fr": "16 octobre 2022, 11:04:31 UTC. Un an jour pour jour après son lancement, la sonde Lucy de la NASA passe à 6 738 km du centre de la Terre, à 12,12 km/s. La gravité de la Terre élargit son orbite autour du Soleil. Son but : les astéroïdes troyens, qui partagent l’orbite de Jupiter en deux groupes, l’un devant la planète, l’autre derrière.",
+        "es": "16 de octubre de 2022, 11:04:31 UTC. Un año exacto después de su lanzamiento, la sonda Lucy de la NASA pasa a 6 738 km del centro de la Tierra, a 12,12 km/s. La gravedad de la Tierra ensancha su órbita alrededor del Sol. Su meta: los asteroides troyanos, que comparten la órbita de Júpiter en dos grupos, uno delante del planeta y otro detrás.",
+        "pt-BR": "16 de outubro de 2022, 11:04:31 UTC. Exatamente um ano depois do lançamento, a sonda Lucy da NASA passa a 6 738 km do centro da Terra, a 12,12 km/s. A gravidade da Terra alarga sua órbita ao redor do Sol. Seu objetivo: os asteroides troianos, que dividem a órbita de Júpiter em dois grupos, um à frente do planeta e outro atrás."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "dinkinesh"
+    },
+    {
+      "kind": "flyTo",
+      "body": "dinkinesh",
+      "from": "lucy",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 November 2023, 16:54:42 UTC. The first asteroid visited: Dinkinesh, 431 km away, at 4.49 km/s. Lucy discovers that it has a moon, Selam, itself made of two bodies touching each other. Galaxy has no shape model of Dinkinesh: this grey sphere has the right average size, not the right shape, and Selam is not drawn.",
+        "fr": "1er novembre 2023, 16:54:42 UTC. Le premier astéroïde visité : Dinkinesh, à 431 km, à 4,49 km/s. Lucy découvre qu’il a une lune, Selam, elle-même formée de deux corps qui se touchent. Galaxy n’a pas de modèle de forme de Dinkinesh : cette sphère grise a la bonne taille moyenne, pas la bonne forme, et Selam n’est pas dessinée.",
+        "es": "1 de noviembre de 2023, 16:54:42 UTC. El primer asteroide visitado: Dinkinesh, a 431 km, a 4,49 km/s. Lucy descubre que tiene una luna, Selam, formada a su vez por dos cuerpos que se tocan. Galaxy no tiene un modelo de forma de Dinkinesh: esta esfera gris tiene el tamaño medio correcto, no la forma correcta, y Selam no está dibujada.",
+        "pt-BR": "1º de novembro de 2023, 16:54:42 UTC. O primeiro asteroide visitado: Dinkinesh, a 431 km, a 4,49 km/s. A Lucy descobre que ele tem uma lua, Selam, formada por dois corpos que se tocam. A Galaxy não tem modelo de forma de Dinkinesh: esta esfera cinza tem o tamanho médio certo, não a forma certa, e Selam não está desenhada."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "donaldjohanson"
+    },
+    {
+      "kind": "flyTo",
+      "body": "donaldjohanson",
+      "from": "lucy",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 April 2025, 17:51:16 UTC. Donaldjohanson, 961 km away, at 13.39 km/s. Two lobes joined by a narrow neck: this shape was built from the pictures Lucy took that day. It is the last stop before Jupiter’s orbit.",
+        "fr": "20 avril 2025, 17:51:16 UTC. Donaldjohanson, à 961 km, à 13,39 km/s. Deux lobes reliés par un col étroit : cette forme a été construite avec les images que Lucy a prises ce jour-là. C’est la dernière étape avant l’orbite de Jupiter.",
+        "es": "20 de abril de 2025, 17:51:16 UTC. Donaldjohanson, a 961 km, a 13,39 km/s. Dos lóbulos unidos por un cuello estrecho: esta forma se construyó con las imágenes que Lucy tomó ese día. Es la última etapa antes de la órbita de Júpiter.",
+        "pt-BR": "20 de abril de 2025, 17:51:16 UTC. Donaldjohanson, a 961 km, a 13,39 km/s. Dois lóbulos unidos por um pescoço estreito: esta forma foi construída com as imagens que a Lucy tirou naquele dia. É a última etapa antes da órbita de Júpiter."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "eurybates"
+    },
+    {
+      "kind": "flyTo",
+      "body": "eurybates",
+      "from": "lucy",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Predicted, not observed: 11 August 2027, 19:41 UTC. The first Trojan asteroid, Eurybates, about 64 km across, at 750 km. It has a small moon, Queta, which Galaxy does not draw. No spacecraft has seen a Trojan asteroid up close yet: this plain sphere shows a size measured from afar, nothing more.",
+        "fr": "Prédit, pas observé : 11 août 2027, 19:41 UTC. Le premier astéroïde troyen, Eurybate, environ 64 km, à 750 km de distance. Il a une petite lune, Queta, que Galaxy ne dessine pas. Aucune sonde n’a encore vu un astéroïde troyen de près : cette sphère nue montre une taille mesurée de loin, rien de plus.",
+        "es": "Previsto, no observado: 11 de agosto de 2027, 19:41 UTC. El primer asteroide troyano, Euríbates, de unos 64 km, a 750 km de distancia. Tiene una pequeña luna, Queta, que Galaxy no dibuja. Ninguna sonda ha visto aún de cerca un asteroide troyano: esta esfera lisa muestra un tamaño medido desde lejos, nada más.",
+        "pt-BR": "Previsto, não observado: 11 de agosto de 2027, 19:41 UTC. O primeiro asteroide troiano, Eurybates, com cerca de 64 km, a 750 km de distância. Ele tem uma pequena lua, Queta, que a Galaxy não desenha. Nenhuma sonda viu ainda um asteroide troiano de perto: esta esfera lisa mostra um tamanho medido de longe, nada mais."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "polymele"
+    },
+    {
+      "kind": "flyTo",
+      "body": "polymele",
+      "from": "lucy",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Predicted: 15 September 2027, 03:12 UTC, five weeks later. Polymele, about 21 km across, at 434 km.",
+        "fr": "Prédit : 15 septembre 2027, 03:12 UTC, cinq semaines plus tard. Polymele, environ 21 km, à 434 km de distance.",
+        "es": "Previsto: 15 de septiembre de 2027, 03:12 UTC, cinco semanas después. Polymele, de unos 21 km, a 434 km de distancia.",
+        "pt-BR": "Previsto: 15 de setembro de 2027, 03:12 UTC, cinco semanas depois. Polymele, com cerca de 21 km, a 434 km de distância."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "leucus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "leucus",
+      "from": "lucy",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Predicted: 18 April 2028, 19:33 UTC. Leucus, about 34 km across, at 540 km. It turns very slowly: one rotation takes about 446 hours, more than 18 days.",
+        "fr": "Prédit : 18 avril 2028, 19:33 UTC. Leucus, environ 34 km, à 540 km de distance. Il tourne très lentement : une rotation dure environ 446 heures, plus de 18 jours.",
+        "es": "Previsto: 18 de abril de 2028, 19:33 UTC. Leucus, de unos 34 km, a 540 km de distancia. Gira muy despacio: una rotación dura unas 446 horas, más de 18 días.",
+        "pt-BR": "Previsto: 18 de abril de 2028, 19:33 UTC. Leucus, com cerca de 34 km, a 540 km de distância. Ele gira muito devagar: uma rotação dura cerca de 446 horas, mais de 18 dias."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "orus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "orus",
+      "from": "lucy",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Predicted: 11 November 2028, 20:49 UTC. Orus, about 51 km across, at 750 km: the last stop in the group ahead of Jupiter.",
+        "fr": "Prédit : 11 novembre 2028, 20:49 UTC. Orus, environ 51 km, à 750 km de distance : la dernière étape dans le groupe qui précède Jupiter.",
+        "es": "Previsto: 11 de noviembre de 2028, 20:49 UTC. Orus, de unos 51 km, a 750 km de distancia: la última etapa en el grupo que va delante de Júpiter.",
+        "pt-BR": "Previsto: 11 de novembro de 2028, 20:49 UTC. Orus, com cerca de 51 km, a 750 km de distância: a última etapa no grupo que vai à frente de Júpiter."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 3
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "lucy",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Predicted: 26 December 2030, 07:43 UTC. Lucy comes back to the Earth for the third time, 7,099 km from its centre, to be sent to the other group of Trojans, the one that follows Jupiter.",
+        "fr": "Prédit : 26 décembre 2030, 07:43 UTC. Lucy revient vers la Terre pour la troisième fois, à 7 099 km de son centre, pour être envoyée vers l’autre groupe de troyens, celui qui suit Jupiter.",
+        "es": "Previsto: 26 de diciembre de 2030, 07:43 UTC. Lucy vuelve a la Tierra por tercera vez, a 7 099 km de su centro, para ser enviada hacia el otro grupo de troyanos, el que sigue a Júpiter.",
+        "pt-BR": "Previsto: 26 de dezembro de 2030, 07:43 UTC. A Lucy volta à Terra pela terceira vez, a 7 099 km do seu centro, para ser enviada ao outro grupo de troianos, o que segue Júpiter."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lucy",
+      "event": "flyby",
+      "body": "patroclus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "patroclus",
+      "from": "lucy",
+      "distanceRadii": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Predicted: 27 February 2033, 18:39 UTC. The last stop: Patroclus and Menoetius, two asteroids of almost the same size that orbit each other. NASA announces this flyby for 3 March 2033; the trajectory JPL serves passes there four days earlier. It will still change.",
+        "fr": "Prédit : 27 février 2033, 18:39 UTC. La dernière étape : Patrocle et Menoetius, deux astéroïdes presque de la même taille qui tournent l’un autour de l’autre. La NASA annonce ce survol pour le 3 mars 2033 ; la trajectoire servie par le JPL y passe quatre jours plus tôt. Elle changera encore.",
+        "es": "Previsto: 27 de febrero de 2033, 18:39 UTC. La última etapa: Patroclo y Menoetius, dos asteroides casi del mismo tamaño que giran uno alrededor del otro. La NASA anuncia este sobrevuelo para el 3 de marzo de 2033; la trayectoria que sirve el JPL pasa por allí cuatro días antes. Todavía cambiará.",
+        "pt-BR": "Previsto: 27 de fevereiro de 2033, 18:39 UTC. A última etapa: Pátroclo e Menoetius, dois asteroides quase do mesmo tamanho que giram um em torno do outro. A NASA anuncia este sobrevoo para 3 de março de 2033; a trajetória fornecida pelo JPL passa ali quatro dias antes. Ela ainda vai mudar."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instants, distances and speeds come from the Horizons trajectory, read on 24 December 2026, and are counted from the centre of each body. From Dinkinesh to Orus, they use the orbit of the asteroid established by the mission; Galaxy draws them on JPL’s general orbit, a few kilometres away. Galaxy has no 3D model of Lucy, so none is drawn: the cameras only use the position of the probe.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de la trajectoire d’Horizons, lue le 24 décembre 2026, et se comptent depuis le centre de chaque corps. De Dinkinesh à Orus, ils utilisent l’orbite de l’astéroïde établie par la mission ; Galaxy les dessine sur l’orbite générale du JPL, à quelques kilomètres près. Galaxy n’a pas de modèle 3D de Lucy, aucun n’est donc dessiné : les caméras n’utilisent que la position de la sonde.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los instantes, las distancias y las velocidades vienen de la trayectoria de Horizons, leída el 24 de diciembre de 2026, y se cuentan desde el centro de cada cuerpo. De Dinkinesh a Orus, usan la órbita del asteroide establecida por la misión; Galaxy los dibuja en la órbita general del JPL, a unos pocos kilómetros. Galaxy no tiene un modelo 3D de Lucy, así que no se dibuja ninguno: las cámaras solo usan la posición de la sonda.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm da trajetória do Horizons, lida em 24 de dezembro de 2026, e são contados a partir do centro de cada corpo. De Dinkinesh a Orus, eles usam a órbita do asteroide estabelecida pela missão; a Galaxy os desenha na órbita geral do JPL, a poucos quilômetros. A Galaxy não tem modelo 3D da Lucy, então nenhum é desenhado: as câmeras usam apenas a posição da sonda."
+      }
+    }
+  ]
+}

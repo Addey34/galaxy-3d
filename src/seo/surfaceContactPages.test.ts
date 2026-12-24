@@ -57,25 +57,27 @@ const segmentEnd = (e: { segment?: { to?: string } }) =>
   e.segment?.to ? Date.parse(`${e.segment.to.replace(' ', 'T')}Z`) : 0;
 
 describe('le relevé des contacts', () => {
-  it('porte les trois formes, pour que chaque règle soit exercée', () => {
+  it('porte les quatre formes, pour que chaque règle soit exercée', () => {
     expect(new Set(record.contacts.map((c) => c.kind))).toEqual(
-      new Set(['rest', 'touch', 'entry'])
+      new Set(['rest', 'touch', 'entry', 'impact'])
     );
   });
 
   it('chaque contact s’ouvre dans une rencontre du plan, et la scène dessine la sonde à cet instant', () => {
     for (const contact of record.contacts) {
       const at = Date.parse(contact.sceneAt);
-      expect(
-        plan.encounters.some(
-          (e) =>
-            e.probe === contact.probe &&
-            e.planet === contact.body &&
-            Date.parse(e.from) <= at &&
-            at <= Math.max(Date.parse(e.to), segmentEnd(e))
-        ),
-        surfaceContactSlug(contact)
-      ).toBe(true);
+      // La lune d'un petit corps n'est pas au plan des rencontres : l'impact de DART est déclaré.
+      if (contact.kind !== 'impact')
+        expect(
+          plan.encounters.some(
+            (e) =>
+              e.probe === contact.probe &&
+              e.planet === contact.body &&
+              Date.parse(e.from) <= at &&
+              at <= Math.max(Date.parse(e.to), segmentEnd(e))
+          ),
+          surfaceContactSlug(contact)
+        ).toBe(true);
       const grid = grids[contact.probe]!;
       expect(jd(contact.sceneAt), contact.probe).toBeGreaterThanOrEqual(
         grid.startJdTdb
@@ -88,7 +90,7 @@ describe('le relevé des contacts', () => {
 
   it('au repos, la vitesse est celle d’un point de la surface (témoin : la période de la fiche)', () => {
     for (const contact of record.contacts) {
-      if (contact.kind === 'entry') continue;
+      if (contact.kind === 'entry' || contact.kind === 'impact') continue;
       expect(contact.at, surfaceContactSlug(contact)).toBe(contact.sceneAt);
       expect(contact.rotationSpeedKmS, contact.body).not.toBeNull();
       expect(contact.speedKmS).toBeGreaterThan(0);
@@ -99,6 +101,36 @@ describe('le relevé des contacts', () => {
       const largest =
         radius * (fiche(contact.body).elements?.model?.extentRatio ?? 1);
       expect(contact.distanceKm, contact.body).toBeLessThan(largest);
+    }
+  });
+
+  it('à l’impact, la sonde s’arrête sur le corps, et le corps change d’orbite dans la même seconde', () => {
+    const impacts = record.contacts.filter((c) => c.kind === 'impact');
+    expect(impacts.map((c) => c.probe)).toEqual(['dart']);
+    for (const contact of impacts) {
+      const body = bodies.get(contact.body)!;
+      expect(contact.distanceKm).toBeLessThan(
+        body.realData!.radiusKm! * body.model!.extentRatio!
+      );
+      expect(contact.speedKmS).toBeGreaterThan(1);
+      // Témoin : le saut de vitesse lu dans la trajectoire du corps frappé, au manifeste.
+      const jump = (
+        manifest.bodies as unknown as Record<string, { impulses: number[] }>
+      )[contact.body]!.impulses[0]!;
+      const late = (jump - jd(contact.at)) * 86_400;
+      expect(late).toBeGreaterThan(-0.001);
+      expect(late).toBeLessThan(1);
+      // Le fichier de la sonde s'arrête dans cette même seconde ; la scène s'ouvre une minute avant.
+      const drawn = (gridEnd(grids[contact.probe]!) - jd(contact.at)) * 86_400;
+      expect(Math.abs(drawn)).toBeLessThan(1);
+      expect(Date.parse(contact.at) - Date.parse(contact.sceneAt)).toBe(60_000);
+      for (const locale of LOCALES) {
+        const page = pagesOf[locale]!.find(
+          (p) => p.slug === surfaceContactSlug(contact)
+        )!;
+        expect(page.body, locale).toContain('23:14:24');
+        expect(page.body, locale).toMatch(/6[.,]14/);
+      }
     }
   });
 
@@ -170,13 +202,13 @@ describe('les pages', () => {
       expect(
         page.body.includes('a point on the equator moves at'),
         page.slug
-      ).toBe(contact.kind !== 'entry');
+      ).toBe(contact.kind === 'rest' || contact.kind === 'touch');
       expect(
         page.body.includes('has slowed down in the atmosphere'),
         page.slug
       ).toBe(contact.kind === 'entry');
       expect(page.body.includes('one minute before'), page.slug).toBe(
-        contact.kind === 'entry'
+        contact.sceneAt !== contact.at
       );
     }
   });

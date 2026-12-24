@@ -250,6 +250,22 @@
       "command": "-143",
       "expect": "exomars16 tgo"
     },
+    "lucy": {
+      "command": "-49",
+      "expect": "lucy"
+    },
+    "dart": {
+      "command": "-135",
+      "expect": "dart"
+    },
+    "psyche-spacecraft": {
+      "command": "-255",
+      "expect": "psyche (spacecraft)"
+    },
+    "europa-clipper": {
+      "command": "-159",
+      "expect": "europa clipper"
+    },
     "oumuamua": {
       "command": "1I",
       "expect": "oumuamua"
@@ -433,5 +449,14 @@
       "id": "920000617",
       "expect": "patroclus"
     }
+  },
+  "missionSolutions": {
+    "$comment": "Petits corps dont Horizons sert, comme CENTRE, la trajectoire établie par la mission qui les survole (page de l'objet -49, « Nominal asteroid trajectories consistent with flight-project planning »). `flybys:generate` y mesure la distance publiée. Lus le 2026-12-24 et laissés dehors : Arrokoth (2486958, 3 537 km comme la mission l'annonce, mais Galaxy dessine l'astéroïde sur la solution au sol, 25 min plus loin sur la route de New Horizons) et Šteins (2002867, 580 km quand la mission annonce 800).",
+    "dinkinesh": { "id": "20152830" },
+    "donaldjohanson": { "id": "20052246" },
+    "eurybates": { "id": "920003548" },
+    "polymele": { "id": "920015094" },
+    "leucus": { "id": "20011351" },
+    "orus": { "id": "20021900" }
   }
 }

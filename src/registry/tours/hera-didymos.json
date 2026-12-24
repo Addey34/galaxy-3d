@@ -17,23 +17,24 @@
       "scale": 1
     },
     {
-      "kind": "jumpToDate",
-      "date": {
-        "$date": "2022-09-26T23:14:24Z"
-      }
+      "kind": "jumpToMissionEvent",
+      "craft": "dart",
+      "event": "surface-contact",
+      "body": "dimorphos"
     },
     {
       "kind": "flyTo",
       "body": "dimorphos",
+      "from": "dart",
       "distanceRadii": 6
     },
     {
       "kind": "caption",
       "text": {
-        "en": "26 September 2022, 23:14:24 UTC. NASA’s DART spacecraft strikes Dimorphos, the small moon of the asteroid Didymos, on purpose. The moon went around in 11 h 55 min before the impact, and in 11 h 22 min after it (Richardson et al. 2024). DART has no trajectory in Galaxy, so it is not shown. The shape you see was built from the images it took on arrival: this is Dimorphos just before the impact.",
-        "fr": "26 septembre 2022, 23:14:24 UTC. La sonde DART de la NASA percute volontairement Dimorphos, la petite lune de l’astéroïde Didymos. La lune faisait son tour en 11 h 55 min avant l’impact, en 11 h 22 min après (Richardson et al. 2024). DART n’a pas de trajectoire dans Galaxy, elle n’est donc pas montrée. La forme que vous voyez a été construite avec les images prises à son arrivée : c’est Dimorphos juste avant l’impact.",
-        "es": "26 de septiembre de 2022, 23:14:24 UTC. La sonda DART de la NASA choca a propósito contra Dimorphos, la pequeña luna del asteroide Didymos. La luna daba su vuelta en 11 h 55 min antes del impacto, y en 11 h 22 min después (Richardson et al. 2024). DART no tiene trayectoria en Galaxy, así que no se muestra. La forma que ve se construyó con las imágenes que tomó al llegar: es Dimorphos justo antes del impacto.",
-        "pt-BR": "26 de setembro de 2022, 23:14:24 UTC. A sonda DART da NASA colide de propósito com Dimorphos, a pequena lua do asteroide Didymos. A lua dava sua volta em 11 h 55 min antes do impacto, e em 11 h 22 min depois (Richardson et al. 2024). A DART não tem trajetória no Galaxy, então não é mostrada. A forma que você vê foi construída com as imagens que ela fez ao chegar: é Dimorphos logo antes do impacto."
+        "en": "26 September 2022, 23:13:24 UTC, one minute before the impact. NASA’s DART probe is arriving at Dimorphos, the small moon of the asteroid Didymos: still 370 km away, at 6.1 km/s. The camera looks from the direction of the probe, but from much closer. DART strikes the moon on purpose at 23:14:24, and its trajectory ends there. The moon went round in 11 h 55 min before the impact, in 11 h 22 min after it (Richardson et al. 2024). The shape you see was built from the pictures taken on its arrival: it is Dimorphos just before the impact.",
+        "fr": "26 septembre 2022, 23:13:24 UTC, une minute avant l’impact. La sonde DART de la NASA arrive sur Dimorphos, la petite lune de l’astéroïde Didymos : elle est encore à 370 km, à 6,1 km/s. La caméra regarde depuis la direction de la sonde, mais de bien plus près. DART percute volontairement la lune à 23:14:24, et sa trajectoire s’arrête là. La lune faisait son tour en 11 h 55 min avant l’impact, en 11 h 22 min après (Richardson et al. 2024). La forme que vous voyez a été construite avec les images prises à son arrivée : c’est Dimorphos juste avant l’impact.",
+        "es": "26 de septiembre de 2022, 23:13:24 UTC, un minuto antes del impacto. La sonda DART de la NASA llega a Dimorphos, la pequeña luna del asteroide Didymos: aún está a 370 km, a 6,1 km/s. La cámara mira desde la dirección de la sonda, pero desde mucho más cerca. DART choca a propósito contra la luna a las 23:14:24, y su trayectoria termina ahí. La luna daba su vuelta en 11 h 55 min antes del impacto, en 11 h 22 min después (Richardson et al. 2024). La forma que ve se construyó con las imágenes tomadas a su llegada: es Dimorphos justo antes del impacto.",
+        "pt-BR": "26 de setembro de 2022, 23:13:24 UTC, um minuto antes do impacto. A sonda DART da NASA chega a Dimorphos, a pequena lua do asteroide Didymos: ainda está a 370 km, a 6,1 km/s. A câmera olha a partir da direção da sonda, mas de muito mais perto. A DART atinge a lua de propósito às 23:14:24, e sua trajetória termina ali. A lua dava sua volta em 11 h 55 min antes do impacto, em 11 h 22 min depois (Richardson et al. 2024). A forma que você vê foi construída com as imagens tiradas na chegada: é Dimorphos logo antes do impacto."
       }
     },
     {

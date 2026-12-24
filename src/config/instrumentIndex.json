@@ -85,6 +85,30 @@
    "investigations": 1,
    "instruments": 4,
    "bytes": 747
+  },
+  "lucy": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 7,
+   "bytes": 1668
+  },
+  "dart": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 2,
+   "bytes": 710
+  },
+  "psyche-spacecraft": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 5,
+   "bytes": 1190
+  },
+  "europa-clipper": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 12,
+   "bytes": 2574
   }
  },
  "absent": {

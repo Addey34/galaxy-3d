@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-23T21:29:34.437Z",
+  "generatedAt": "2026-12-24T00:05:09.469Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -3089,6 +3089,147 @@
         2461414.545139
       ],
       "segmentOf": "hera"
+    },
+    "lucy": {
+      "file": "lucy.d7718e389168.bin",
+      "target": "-49",
+      "center": "sun",
+      "startJdTdb": 2459504.5,
+      "stepDays": 1,
+      "sampleCount": 4166
+    },
+    "dart": {
+      "file": "dart.b6eee2ee55a5.bin",
+      "target": "-135",
+      "center": "sun",
+      "startJdTdb": 2459543.469131944,
+      "stepDays": 1,
+      "sampleCount": 307
+    },
+    "psyche-spacecraft": {
+      "file": "psyche-spacecraft.db008bad32a4.bin",
+      "target": "-255",
+      "center": "sun",
+      "startJdTdb": 2460231.5,
+      "stepDays": 1,
+      "sampleCount": 1964
+    },
+    "europa-clipper": {
+      "file": "europa-clipper.151cdd77909c.bin",
+      "target": "-159",
+      "center": "sun",
+      "startJdTdb": 2460598.5,
+      "stepDays": 1,
+      "sampleCount": 3611
+    },
+    "dart--earth-2021-11-24": {
+      "file": "dart--earth-2021-11-24.5288c6476f3d.bin",
+      "target": "-135",
+      "center": "earth",
+      "startJdTdb": 2459543.469131944,
+      "stepDays": 0.5,
+      "sampleCount": 8,
+      "segmentOf": "dart",
+      "flyby": true
+    },
+    "europa-clipper--earth-2024-10-15": {
+      "file": "europa-clipper--earth-2024-10-15.7853df82a1c5.bin",
+      "target": "-159",
+      "center": "earth",
+      "startJdTdb": 2460598.5,
+      "stepDays": 0.5,
+      "sampleCount": 4,
+      "segmentOf": "europa-clipper",
+      "flyby": true
+    },
+    "europa-clipper--mars-2025-03-01": {
+      "file": "europa-clipper--mars-2025-03-01.2480ee483ffd.bin",
+      "target": "-159",
+      "center": "mars",
+      "startJdTdb": 2460735.666666667,
+      "stepDays": 0.5,
+      "sampleCount": 4,
+      "segmentOf": "europa-clipper",
+      "flyby": true
+    },
+    "europa-clipper--earth-2026-12-03": {
+      "file": "europa-clipper--earth-2026-12-03.d655e8c5773d.bin",
+      "target": "-159",
+      "center": "earth",
+      "startJdTdb": 2461377.208333333,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "europa-clipper",
+      "flyby": true
+    },
+    "europa-clipper--jupiter-2031-04-12": {
+      "file": "europa-clipper--jupiter-2031-04-12.6b63ce0c690a.bin",
+      "target": "-159",
+      "center": "jupiter",
+      "startJdTdb": 2462602.416666667,
+      "stepDays": 0.16666666666666666,
+      "sampleCount": 9584,
+      "segmentOf": "europa-clipper"
+    },
+    "lucy--earth-2021-10-17": {
+      "file": "lucy--earth-2021-10-17.2b0b5c429206.bin",
+      "target": "-49",
+      "center": "earth",
+      "startJdTdb": 2459504.5,
+      "stepDays": 0.5,
+      "sampleCount": 5,
+      "segmentOf": "lucy",
+      "flyby": true
+    },
+    "lucy--earth-2022-10-16": {
+      "file": "lucy--earth-2022-10-16.d678d6e0110f.bin",
+      "target": "-49",
+      "center": "earth",
+      "startJdTdb": 2459866.75,
+      "stepDays": 0.5,
+      "sampleCount": 10,
+      "segmentOf": "lucy",
+      "flyby": true
+    },
+    "lucy--earth-2024-12-13": {
+      "file": "lucy--earth-2024-12-13.6ef282b74cec.bin",
+      "target": "-49",
+      "center": "earth",
+      "startJdTdb": 2460656.5,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "lucy",
+      "flyby": true
+    },
+    "lucy--earth-2030-12-26": {
+      "file": "lucy--earth-2030-12-26.933afcc0ea79.bin",
+      "target": "-49",
+      "center": "earth",
+      "startJdTdb": 2462860.833333333,
+      "stepDays": 0.5,
+      "sampleCount": 6,
+      "segmentOf": "lucy",
+      "flyby": true
+    },
+    "psyche-spacecraft--earth-2023-10-14": {
+      "file": "psyche-spacecraft--earth-2023-10-14.853149191256.bin",
+      "target": "-255",
+      "center": "earth",
+      "startJdTdb": 2460231.5,
+      "stepDays": 0.5,
+      "sampleCount": 5,
+      "segmentOf": "psyche-spacecraft",
+      "flyby": true
+    },
+    "psyche-spacecraft--mars-2026-05-15": {
+      "file": "psyche-spacecraft--mars-2026-05-15.9c71910125f9.bin",
+      "target": "-255",
+      "center": "mars",
+      "startJdTdb": 2461175.416666667,
+      "stepDays": 0.5,
+      "sampleCount": 4,
+      "segmentOf": "psyche-spacecraft",
+      "flyby": true
     }
   }
 }

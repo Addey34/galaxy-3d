@@ -7,6 +7,7 @@ import {
   excerpt,
 } from '../../scripts/check-data-drift.mjs';
 import {
+  ENDED,
   isLonger,
   nodesToCompare,
   parsePositions,
@@ -158,6 +159,31 @@ describe('guetteur des trajectoires de sondes', () => {
     const parker = [at('2029-12-31'), at('2033-01-01')] as const;
     expect(isLonger(...parker, at('2026-12-23'))).toBe(false);
     expect(isLonger(...parker, at('2029-02-01'))).toBe(true);
+  });
+
+  it('une mission finie n’alerte plus, et son fichier s’arrête à sa vraie fin : DART à l’impact', () => {
+    // Horizons laisse DART posée sur Dimorphos jusqu'en 2099 : sans cette liste, une fausse alarme par semaine.
+    const { bodies } = JSON.parse(
+      readFileSync(
+        resolve(ROOT, 'public/assets/ephemerides/manifest.json'),
+        'utf8'
+      )
+    ) as {
+      bodies: Record<
+        string,
+        {
+          startJdTdb: number;
+          stepDays: number;
+          sampleCount: number;
+          impulses?: number[];
+        }
+      >;
+    };
+    expect(Object.keys(ENDED)).toEqual(['dart']);
+    const { startJdTdb, stepDays, sampleCount } = bodies['dart']!;
+    const end = startJdTdb + stepDays * (sampleCount - 1);
+    const impact = bodies['dimorphos']!.impulses![0]!;
+    expect(Math.abs(end - impact) * 86_400).toBeLessThan(1);
   });
 
   it('ne compare que des nœuds que le fichier et Horizons couvrent tous les deux', () => {

@@ -5,6 +5,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
 import plan from '@/config/flybyEncounters.json';
+import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import { LOCALES } from '@/i18n/locales';
 import { bodyLandingPages } from './bodyLandingPage';
 import { docPath } from './documentPage';
@@ -40,6 +41,8 @@ const pagesOf = Object.fromEntries(
 const page = (slug: string, locale: (typeof LOCALES)[number] = 'en') =>
   pagesOf[locale]!.find((p) => p.slug === `flybys/${slug}`)!;
 
+const page0 = (slug: string) => page(slug.replace('flybys/', '')).body;
+
 /** La rencontre du plan qu'un survol mesuré raffine : même sonde, même corps, à un jour près. */
 const planned = (probe: string, body: string, at: string) =>
   plan.encounters.find(
@@ -49,12 +52,17 @@ const planned = (probe: string, body: string, at: string) =>
       Math.abs(Date.parse(e.closestAt) - Date.parse(at)) < 86_400_000
   );
 
+/** Les survols que le plan détecte, et ceux des cibles astéroïdes d'une mission (Lucy). */
+const fromPlan = record.events.filter((e) => e.measuredFrom !== 'mission');
+const fromMission = record.events.filter((e) => e.measuredFrom === 'mission');
+
 describe('le relevé des survols contre le plan des rencontres', () => {
   it('chaque rencontre du plan est un survol ou une exclusion nommée, jamais rien', () => {
-    expect(record.events.length + record.excluded.length).toBe(
+    // Les cibles astéroïdes d'une mission passent hors de toute sphère : le plan ne les voit pas.
+    expect(fromPlan.length + record.excluded.length).toBe(
       plan.encounters.length
     );
-    for (const event of record.events)
+    for (const event of fromPlan)
       expect(
         planned(event.probe, event.body, event.closestAt),
         flybySlug(event)
@@ -69,7 +77,7 @@ describe('le relevé des survols contre le plan des rencontres', () => {
     // Le plan échantillonne la MÊME trajectoire toutes les 10 min (30 au-delà de 20 jours) :
     // le point le plus proche trouvé à la seconde ne peut pas être plus loin que le sien, à
     // l'arrondi au km près, ni à plus d'un pas de lui.
-    for (const event of record.events) {
+    for (const event of fromPlan) {
       const enc = planned(event.probe, event.body, event.closestAt)!;
       expect(event.closestKm, flybySlug(event)).toBeLessThanOrEqual(
         enc.closestKm + 1
@@ -78,6 +86,46 @@ describe('le relevé des survols contre le plan des rencontres', () => {
         Math.abs(Date.parse(event.closestAt) - Date.parse(enc.closestAt)),
         flybySlug(event)
       ).toBeLessThanOrEqual(30 * 60_000);
+    }
+  });
+
+  it('les cibles astéroïdes de Lucy : la distance de la page d’Horizons, et une scène qui la suit à 12 km près', () => {
+    const snapshot = JSON.parse(
+      readFileSync(
+        resolve(ROOT, 'src/config/factSources.snapshot.json'),
+        'utf8'
+      )
+    ) as { horizonsObjectData: Record<string, { text: string }> };
+    const page = snapshot.horizonsObjectData['lucy']!.text;
+    const service = horizonsServiceFromDisk();
+    expect(fromMission.map((e) => `${e.probe} ${e.body}`)).toEqual(
+      [
+        'dinkinesh',
+        'donaldjohanson',
+        'eurybates',
+        'polymele',
+        'leucus',
+        'orus',
+      ].map((body) => `lucy ${body}`)
+    );
+    // Les deux passages accomplis, tels que la page de Lucy les publie.
+    expect(page).toContain('430.608 km flyby');
+    expect(page).toContain('961.429 km flyby @ 17:51:16 UTC');
+    expect(fromMission[0]!.closestKm).toBe(431);
+    expect(fromMission[1]!.closestKm).toBe(961);
+    expect(fromMission[1]!.closestAt).toBe('2025-04-20T17:51:16Z');
+    for (const event of fromMission) {
+      const slug = flybySlug(event);
+      expect(event.closestKm, slug).toBeLessThan(record.missionPassKm);
+      const at = new Date(event.closestAt);
+      const drawnKm =
+        service
+          .getHeliocentricAU(event.probe, at)!
+          .distanceTo(service.getHeliocentricAU(event.body, at)!) *
+        149_597_870.7;
+      expect(Math.abs(drawnKm - event.closestKm), slug).toBeLessThan(12);
+      const body = page0(slug);
+      expect(body, slug).toContain('established by the mission');
     }
   });
 
