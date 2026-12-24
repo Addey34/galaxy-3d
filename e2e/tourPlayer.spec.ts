@@ -431,6 +431,52 @@ test.describe('une visite ouverte par son adresse', () => {
     });
   });
 
+  /**
+   * TÉLÉPHONE COUCHÉ (2026-12-24). La carte, centrée en bas, couvrait l'astre qu'elle décrit, et une légende longue
+   * sortait par le haut de l'écran : première ligne perdue, mesuré à 740 x 360 sur la visite d'Uranus.
+   */
+  test('couchée, la carte laisse le centre de l’écran à la scène et sa longue légende défile', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 740, height: 360 });
+    await page.goto('/?tour=uranus-sideways-system');
+    await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+    const caption = page.locator('.stour-caption');
+    // La première légende de la visite, la plus longue du registre : pas la phrase d'attente du vol.
+    await expect
+      .poll(async () => (await caption.textContent())?.length ?? 0, {
+        timeout: 60_000,
+      })
+      .toBeGreaterThan(400);
+    const seen = await page.evaluate(() => {
+      const box = (selector: string) =>
+        document.querySelector(selector)!.getBoundingClientRect();
+      const text = document.querySelector<HTMLElement>('.stour-caption')!;
+      const card = box('.stour-card');
+      return {
+        cardTop: card.top,
+        cardRight: card.right,
+        cardBottom: card.bottom,
+        toolbarBottom: box('.dock--top-left').bottom,
+        nextBottom: box('.stour-next').bottom,
+        playbackLeft: box('.dock--bottom').left,
+        hiddenText: text.scrollHeight - text.clientHeight,
+        captionTabIndex: text.tabIndex,
+        centre: window.innerWidth / 2,
+        height: window.innerHeight,
+      };
+    });
+    expect(seen.cardTop).toBeGreaterThanOrEqual(seen.toolbarBottom);
+    expect(seen.cardBottom).toBeLessThanOrEqual(seen.height);
+    expect(seen.nextBottom).toBeLessThanOrEqual(seen.height);
+    expect(seen.cardRight).toBeLessThan(seen.centre - 40);
+    expect(seen.playbackLeft).toBeGreaterThanOrEqual(seen.cardRight);
+    // Le reste du texte est atteignable, au doigt comme au clavier.
+    expect(seen.hiddenText).toBeGreaterThan(0);
+    expect(seen.captionTabIndex).toBe(0);
+    await expect(page.locator('#body-info')).toBeHidden();
+  });
+
   test('une visite inconnue ne lance rien', async ({ page }) => {
     await page.goto('/?tour=nope');
     await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
