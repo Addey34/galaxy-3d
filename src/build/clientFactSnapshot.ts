@@ -13,14 +13,47 @@
  * rayons, et aucun autre module livré n'importe le relevé, sans quoi il recevrait un objet
  * amputé sans le savoir.
  */
-type RadiiEntry = { readonly radiiKm?: readonly number[] | null };
+import { PUBLISHED_ROTATION_BODIES } from '../config/publishedRotationBodies';
+
+type Entry = {
+  readonly radiiKm?: readonly number[] | null;
+  readonly system?: number | null;
+  readonly rotation?: Readonly<Record<string, unknown>> | null;
+};
+type ClientEntry = {
+  radiiKm?: number[];
+  system?: number | null;
+  rotation?: Record<string, unknown>;
+};
 
 export function clientFactSnapshot(snapshot: {
-  naifRotation: { bodies: Record<string, RadiiEntry> };
-}): { naifRotation: { bodies: Record<string, { radiiKm: number[] }> } } {
-  const bodies: Record<string, { radiiKm: number[] }> = {};
+  naifRotation: {
+    systems?: Record<string, unknown>;
+    bodies: Record<string, Entry>;
+  };
+}): {
+  naifRotation: {
+    systems: Record<string, unknown>;
+    bodies: Record<string, ClientEntry>;
+  };
+} {
+  const bodies: Record<string, ClientEntry> = {};
   for (const [name, entry] of Object.entries(snapshot.naifRotation.bodies))
     if (Array.isArray(entry.radiiKm))
       bodies[name] = { radiiKm: [...entry.radiiKm] };
-  return { naifRotation: { bodies } };
+  // Les modèles de rotation que la scène applique (`config/datedRotation.ts`), et les arguments de leurs systèmes.
+  const systems: Record<string, unknown> = {};
+  for (const name of PUBLISHED_ROTATION_BODIES) {
+    const { system, rotation } = snapshot.naifRotation.bodies[name] ?? {};
+    if (!rotation) throw new Error(`relevé : aucun modèle pour ${name}`);
+    const kept = Object.entries(rotation).filter(([, value]) => value !== null);
+    bodies[name] = {
+      ...bodies[name],
+      system: system ?? null,
+      rotation: Object.fromEntries(kept),
+    };
+    const angles = snapshot.naifRotation.systems?.[String(system)];
+    if (angles) systems[String(system)] = angles;
+  }
+  return { naifRotation: { systems, bodies } };
 }

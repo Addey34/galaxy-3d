@@ -22,6 +22,7 @@ import * as THREE from 'three';
 import type { JupiterMoonKey } from '@/types';
 import { equatorialToScene } from './frames';
 import { northPoleEquatorial, primeMeridianEquatorial } from './bodyRotation';
+import { iauMeridianDeg, iauPoleDeg } from './iauPole';
 import type { PublishedRotation } from '@/config/datedRotation';
 
 export class EphemerisService {
@@ -102,7 +103,7 @@ export class EphemerisService {
    */
   getSpinAxisDirection(body: Body, date: Date): THREE.Vector3 {
     const north = this.getNorthPoleDirection(body, date);
-    return this._spinsRightHanded(body) ? north : north.multiplyScalar(-1);
+    return this.spinsRightHanded(body) ? north : north.multiplyScalar(-1);
   }
 
   /**
@@ -110,36 +111,43 @@ export class EphemerisService {
    * vecteur unité, à partir du même modèle IAU 2015 que le pôle (`RotationAxis` : α0, δ0 et
    * l'angle de méridien W, libration comprise pour la Lune).
    *
-   * `null` pour un corps qui tourne en main GAUCHE autour de son pôle nord IAU : son axe de spin
-   * rendu est l'opposé de ce pôle, et la longitude Est n'y a pas le sens du repère de la carte
-   * (aucun corps de cette catégorie n'est concerné aujourd'hui, cf. `config/datedRotation`).
+   * Le sens de rotation n'y joue pas : W décroît pour un corps rétrograde (Vénus), et le repère de l'UAI reste
+   * direct, l'Est positif.
    */
-  getPrimeMeridianDirection(body: Body, date: Date): THREE.Vector3 | null {
-    if (!this._spinsRightHanded(body)) return null;
+  getPrimeMeridianDirection(body: Body, date: Date): THREE.Vector3 {
     const axis = RotationAxis(body, date);
     const p = primeMeridianEquatorial(axis.ra * 15, axis.dec, axis.spin);
     return equatorialToScene(p.x, p.y, p.z).normalize();
   }
 
   /**
-   * Pôle nord d'un modèle publié (`PUBLISHED_ROTATIONS`), dans le repère Three.js. Pour ces petits corps
-   * l'UAI le définit par la main droite : il porte donc le moment cinétique de rotation.
+   * Pôle NORD de l'UAI d'un modèle publié (`PUBLISHED_ROTATIONS`), dans le repère Three.js : c'est lui que porte le haut
+   * de la carte, même pour un corps qui tourne en main gauche autour de lui (les lunes d'Uranus, Triton).
    */
-  getPublishedPole(model: PublishedRotation): THREE.Vector3 {
-    const p = northPoleEquatorial(model.poleRaDeg, model.poleDecDeg);
+  getPublishedPole(rotation: PublishedRotation, date: Date): THREE.Vector3 {
+    const days = jdTdbFromDate(date) - 2_451_545;
+    const { raDeg, decDeg } = iauPoleDeg(
+      rotation.model,
+      rotation.angles,
+      days / 36_525
+    );
+    const p = northPoleEquatorial(raDeg, decDeg);
     return equatorialToScene(p.x, p.y, p.z).normalize();
   }
 
   /**
    * Méridien origine d'un modèle publié, dans le repère Three.js. Les jours se comptent en TDB : Vesta tourne
-   * de 1,3° pendant les 69 s qui séparent cette échelle de l'UTC.
+   * de 1,3° pendant les 69 s qui séparent cette échelle de l'UTC. Le sens de rotation n'y joue pas : W décroît
+   * pour un corps rétrograde, et le repère de l'UAI reste direct, l'Est positif.
    */
-  getPublishedMeridian(model: PublishedRotation, date: Date): THREE.Vector3 {
+  getPublishedMeridian(rotation: PublishedRotation, date: Date): THREE.Vector3 {
     const days = jdTdbFromDate(date) - 2_451_545;
+    const { model, angles } = rotation;
+    const { raDeg, decDeg } = iauPoleDeg(model, angles, days / 36_525);
     const p = primeMeridianEquatorial(
-      model.poleRaDeg,
-      model.poleDecDeg,
-      (model.pmDeg + model.pmRateDegPerDay * days) % 360
+      raDeg,
+      decDeg,
+      iauMeridianDeg(model, angles, days)
     );
     return equatorialToScene(p.x, p.y, p.z).normalize();
   }
@@ -154,7 +162,7 @@ export class EphemerisService {
    * domine très largement la troncature sur W (Vénus, la plus lente, avance encore de 1,7e-3
    * degré, contre ~1e-9 de bruit).
    */
-  private _spinsRightHanded(body: Body): boolean {
+  spinsRightHanded(body: Body): boolean {
     const cached = this._rightHanded.get(body);
     if (cached !== undefined) return cached;
 

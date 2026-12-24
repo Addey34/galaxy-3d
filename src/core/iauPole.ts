@@ -57,6 +57,11 @@ export interface IauRotationModel {
   readonly nutPrecRa?: readonly number[];
   /** Amplitudes des cosinus ajoutés à δ₀, appariées de la même façon. */
   readonly nutPrecDec?: readonly number[];
+  /** Amplitudes des sinus ajoutés à W, appariées de la même façon. */
+  readonly nutPrecPm?: readonly number[];
+  /** W₀, angle du méridien d'origine à J2000, et W₂, son terme en jours carrés. */
+  readonly pmDeg?: number;
+  readonly pmQuadDegPerDay2?: number;
   /** W₁, vitesse du méridien d'origine en degrés par jour. Son SIGNE porte le sens de rotation. */
   readonly pmRateDegPerDay: number;
 }
@@ -102,11 +107,42 @@ export function iauPoleDeg(
       throw new Error(
         `modèle de rotation : ${amplitudes.length} amplitudes pour ${theta.length} arguments`
       );
-    amplitudes.forEach((amplitude, k) => add(amplitude * trig(theta[k])));
+    amplitudes.forEach((amplitude, k) => {
+      if (amplitude !== 0) add(amplitude * trig(theta[k]));
+    });
   };
   apply(model.nutPrecRa, Math.sin, (v) => (ra += v));
   apply(model.nutPrecDec, Math.cos, (v) => (dec += v));
   return { raDeg: ra, decDeg: dec };
+}
+
+/**
+ * Angle W du méridien d'origine, en degrés, `days` jours TDB après J2000.
+ *
+ * Ses termes trigonométriques sont des LIBRATIONS et des compensations de nœud : pour Mimas ils valent 58°, pour
+ * Triton une dizaine. Les ignorer ne donne pas un méridien approché, il donne un autre méridien.
+ */
+export function iauMeridianDeg(
+  model: IauRotationModel,
+  angles: NutationAngles,
+  days: number
+): number {
+  const t = days / 36525;
+  const amplitudes = model.nutPrecPm ?? [];
+  if (amplitudes.length > angles.length)
+    throw new Error(
+      `modèle de rotation : ${amplitudes.length} amplitudes pour ${angles.length} arguments`
+    );
+  let w =
+    ((model.pmDeg ?? 0) +
+      model.pmRateDegPerDay * days +
+      (model.pmQuadDegPerDay2 ?? 0) * days * days) %
+    360;
+  amplitudes.forEach((amplitude, k) => {
+    if (amplitude !== 0)
+      w += amplitude * Math.sin(polynomial(angles[k], t) * DEG_TO_RAD);
+  });
+  return w;
 }
 
 /** Direction unitaire d'une ascension droite et d'une déclinaison, dans leur propre repère. */

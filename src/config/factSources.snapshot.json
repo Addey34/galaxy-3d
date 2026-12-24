@@ -1563,8 +1563,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 84.176,
-          "pmRateDegPerDay": 14.1844
+          "pmRateDegPerDay": 14.1844,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           695700,
@@ -1600,8 +1602,16 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            0.01067257,
+            -0.00112309,
+            -0.0001104,
+            -0.00002539,
+            -0.00000571
+          ],
           "pmDeg": 329.5988,
-          "pmRateDegPerDay": 6.1385108
+          "pmRateDegPerDay": 6.1385108,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2440.53,
@@ -1625,8 +1635,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 160.2,
-          "pmRateDegPerDay": -1.4813688
+          "pmRateDegPerDay": -1.4813688,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           6051.8,
@@ -1650,8 +1662,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 190.147,
-          "pmRateDegPerDay": 360.9856235
+          "pmRateDegPerDay": 360.9856235,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           6378.1366,
@@ -1712,8 +1726,37 @@
             0.000005,
             1.591274
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000145,
+            0.000157,
+            0.00004,
+            0.000001,
+            0.000001,
+            0.584542
+          ],
           "pmDeg": 176.049863,
-          "pmRateDegPerDay": 350.891982443297
+          "pmRateDegPerDay": 350.891982443297,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           3396.19,
@@ -1769,8 +1812,26 @@
             -0.000013,
             0.000926
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
           "pmDeg": 284.95,
-          "pmRateDegPerDay": 870.536
+          "pmRateDegPerDay": 870.536,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           71492,
@@ -1794,8 +1855,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 38.9,
-          "pmRateDegPerDay": 810.7939024
+          "pmRateDegPerDay": 810.7939024,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           60268,
@@ -1819,8 +1882,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 203.81,
-          "pmRateDegPerDay": -501.1600928
+          "pmRateDegPerDay": -501.1600928,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           25559,
@@ -1862,8 +1927,19 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            -0.48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
           "pmDeg": 249.978,
-          "pmRateDegPerDay": 541.1397757
+          "pmRateDegPerDay": 541.1397757,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           24764,
@@ -1887,8 +1963,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 302.695,
-          "pmRateDegPerDay": 56.3625225
+          "pmRateDegPerDay": 56.3625225,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1188.3,
@@ -1940,8 +2018,24 @@
             0,
             -0.0009
           ],
+          "nutPrecPm": [
+            3.561,
+            0.1208,
+            -0.0642,
+            0.0158,
+            0.0252,
+            -0.0066,
+            -0.0047,
+            -0.0046,
+            0.0028,
+            0.0052,
+            0.004,
+            0.0019,
+            -0.0044
+          ],
           "pmDeg": 38.3213,
-          "pmRateDegPerDay": 13.17635815
+          "pmRateDegPerDay": 13.17635815,
+          "pmQuadDegPerDay2": -1.4e-12
         },
         "radiiKm": [
           1737.4,
@@ -1975,8 +2069,16 @@
             -0.0064874,
             0.00281576
           ],
+          "nutPrecPm": [
+            1.42421769,
+            -0.02273783,
+            0.00410711,
+            0.00631964,
+            -1.143
+          ],
           "pmDeg": 35.1877444,
-          "pmRateDegPerDay": 1128.84475928
+          "pmRateDegPerDay": 1128.84475928,
+          "pmQuadDegPerDay2": 9.536137031212154e-9
         },
         "radiiKm": [
           13,
@@ -2022,8 +2124,21 @@
             -0.0148259,
             0.0019243
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -2.73954829,
+            -0.39968606,
+            -0.06563259,
+            -0.0291294,
+            0.0169916
+          ],
           "pmDeg": 79.39932954,
-          "pmRateDegPerDay": 285.16188899
+          "pmRateDegPerDay": 285.16188899,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           7.8,
@@ -2057,8 +2172,15 @@
             0.04,
             0.011
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            -0.085,
+            -0.022
+          ],
           "pmDeg": 200.39,
-          "pmRateDegPerDay": 203.4889538
+          "pmRateDegPerDay": 203.4889538,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1829.4,
@@ -2098,8 +2220,18 @@
             0.007,
             0.002
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            -0.98,
+            -0.054,
+            -0.014,
+            -0.008
+          ],
           "pmDeg": 36.022,
-          "pmRateDegPerDay": 101.3747235
+          "pmRateDegPerDay": 101.3747235,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1562.6,
@@ -2137,8 +2269,17 @@
             0.186,
             0.039
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0.033,
+            -0.389,
+            -0.082
+          ],
           "pmDeg": 44.064,
-          "pmRateDegPerDay": 50.3176081
+          "pmRateDegPerDay": 50.3176081,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2631.2,
@@ -2180,8 +2321,19 @@
             0,
             -0.004
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0.061,
+            -0.533,
+            0,
+            -0.009
+          ],
           "pmDeg": 259.51,
-          "pmRateDegPerDay": 21.5710715
+          "pmRateDegPerDay": 21.5710715,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2410.3,
@@ -2227,8 +2379,21 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            0.76,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.01,
+            0
+          ],
           "pmDeg": 231.67,
-          "pmRateDegPerDay": 722.631456
+          "pmRateDegPerDay": 722.631456,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           125,
@@ -2270,8 +2435,19 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            -13.48,
+            0,
+            -44.85,
+            0,
+            0,
+            0
+          ],
           "pmDeg": 333.46,
-          "pmRateDegPerDay": 381.994555
+          "pmRateDegPerDay": 381.994555,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           207.8,
@@ -2295,8 +2471,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 6.32,
-          "pmRateDegPerDay": 262.7318996
+          "pmRateDegPerDay": 262.7318996,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           256.6,
@@ -2338,8 +2516,19 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            -9.6,
+            2.23,
+            0,
+            0,
+            0
+          ],
           "pmDeg": 8.95,
-          "pmRateDegPerDay": 190.6979085
+          "pmRateDegPerDay": 190.6979085,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           538.4,
@@ -2363,8 +2552,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 357.6,
-          "pmRateDegPerDay": 131.5349316
+          "pmRateDegPerDay": 131.5349316,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           563.4,
@@ -2406,8 +2597,19 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -3.08,
+            0,
+            0
+          ],
           "pmDeg": 235.16,
-          "pmRateDegPerDay": 79.6900478
+          "pmRateDegPerDay": 79.6900478,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           765,
@@ -2449,8 +2651,19 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
           "pmDeg": 186.5855,
-          "pmRateDegPerDay": 22.5769768
+          "pmRateDegPerDay": 22.5769768,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           2575.15,
@@ -2484,8 +2697,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 355.2,
-          "pmRateDegPerDay": 4.5379572
+          "pmRateDegPerDay": 4.5379572,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           745.7,
@@ -2537,8 +2752,24 @@
             0,
             0.28
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.05,
+            0.08
+          ],
           "pmDeg": 156.22,
-          "pmRateDegPerDay": -142.8356681
+          "pmRateDegPerDay": -142.8356681,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           581.1,
@@ -2592,8 +2823,25 @@
             0,
             0.2
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.09,
+            0,
+            0.06
+          ],
           "pmDeg": 108.05,
-          "pmRateDegPerDay": -86.8688923
+          "pmRateDegPerDay": -86.8688923,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           584.7,
@@ -2649,8 +2897,26 @@
             0,
             0.28
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.08
+          ],
           "pmDeg": 77.74,
-          "pmRateDegPerDay": -41.3514316
+          "pmRateDegPerDay": -41.3514316,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           788.9,
@@ -2708,8 +2974,27 @@
             0,
             0.16
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.04
+          ],
           "pmDeg": 6.77,
-          "pmRateDegPerDay": -26.7394932
+          "pmRateDegPerDay": -26.7394932,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           761.4,
@@ -2771,8 +3056,29 @@
             -0.02,
             0
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.15,
+            -1.27,
+            0,
+            0,
+            0,
+            0,
+            -0.09,
+            0.15
+          ],
           "pmDeg": 30.7,
-          "pmRateDegPerDay": -254.6906892
+          "pmRateDegPerDay": -254.6906892,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           240.4,
@@ -2832,8 +3138,28 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22.25,
+            0,
+            6.73,
+            2.05,
+            0.74,
+            0.28,
+            0.11,
+            0.05,
+            0.02,
+            0.01
+          ],
           "pmDeg": 296.53,
-          "pmRateDegPerDay": -61.2572637
+          "pmRateDegPerDay": -61.2572637,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           1352.6,
@@ -2903,8 +3229,28 @@
             0,
             0
           ],
+          "nutPrecPm": [
+            -0.48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
           "pmDeg": 93.38,
-          "pmRateDegPerDay": 320.7654228
+          "pmRateDegPerDay": 320.7654228,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           218,
@@ -2928,8 +3274,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 122.695,
-          "pmRateDegPerDay": 56.3625225
+          "pmRateDegPerDay": 56.3625225,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           606,
@@ -2989,8 +3337,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 274.05,
-          "pmRateDegPerDay": 1864.628007
+          "pmRateDegPerDay": 1864.628007,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": [
           26.8,
@@ -3014,8 +3364,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 170.65,
-          "pmRateDegPerDay": 952.1532
+          "pmRateDegPerDay": 952.1532,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
       },
@@ -3035,8 +3387,10 @@
           ],
           "nutPrecRa": null,
           "nutPrecDec": null,
+          "nutPrecPm": null,
           "pmDeg": 285.39,
-          "pmRateDegPerDay": 1617.3329428
+          "pmRateDegPerDay": 1617.3329428,
+          "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
       }

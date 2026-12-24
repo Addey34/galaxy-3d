@@ -53,6 +53,7 @@ import { CARD_HEIGHT, CARD_WIDTH } from './socialCard';
 import { messages } from '@/i18n/allDictionaries';
 import { HTML_LANG, LOCALES, LOCALE_PATH, type Locale } from '@/i18n/locales';
 import { displayGain } from '@/config/displayAlbedo';
+import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 
 export interface BodyFact {
   label: string;
@@ -80,6 +81,8 @@ export interface BodyVisual {
    * corps sans texture locale.
    */
   surface: string | null;
+  /** L'image de surface est livrée tournée d'un demi-tour (`config/mapOrientation.ts`). */
+  surfaceHalfTurn: boolean;
   /** Teinte de repli, en composantes 0-255 — utilisée quand `surface` est `null`. */
   fallback: [number, number, number];
   /** Le corps ÉMET sa lumière (étoile) : pas de terminateur, un assombrissement centre-bord. */
@@ -162,6 +165,7 @@ export function bodyVisual(
   const resolution = pickSurfaceResolution(config.textureResolutions?.surface);
   const base = config.textures?.surface;
   return {
+    surfaceHalfTurn: HALF_TURN_SURFACE_MAPS.has(bodyName),
     surface:
       base && resolution
         ? `public/assets/textures/${base}_${resolution}.jpg`
