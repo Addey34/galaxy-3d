@@ -16,6 +16,20 @@
  */
 export type Vec3 = { x: number; y: number; z: number };
 
+/** Direction du pôle nord en coordonnées ÉQUATORIALES J2000, vecteur unité. */
+export function northPoleEquatorial(
+  poleRightAscensionDeg: number,
+  poleDeclinationDeg: number
+): Vec3 {
+  const alpha = poleRightAscensionDeg * DEG;
+  const delta = poleDeclinationDeg * DEG;
+  return {
+    x: Math.cos(delta) * Math.cos(alpha),
+    y: Math.cos(delta) * Math.sin(alpha),
+    z: Math.sin(delta),
+  };
+}
+
 const DEG = Math.PI / 180;
 
 /**

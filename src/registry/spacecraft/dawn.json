@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "dawn",
+  "targetClass": "spacecraft",
+  "displayName": {
+    "en": "Dawn",
+    "fr": "Dawn",
+    "es": "Dawn",
+    "pt-BR": "Dawn"
+  },
+  "description": {
+    "en": "Launched in 2007, it orbited the asteroid Vesta from 2011 to 2012, then the dwarf planet Ceres from 2015. Out of fuel since 2018, it is still circling Ceres in silence.",
+    "fr": "Lancée en 2007, elle a tourné autour de l’astéroïde Vesta en 2011 et 2012, puis de la planète naine Cérès à partir de 2015. À court de carburant depuis 2018, elle tourne toujours autour de Cérès, en silence.",
+    "es": "Lanzada en 2007, orbitó el asteroide Vesta en 2011 y 2012, y después el planeta enano Ceres desde 2015. Sin combustible desde 2018, sigue girando en silencio alrededor de Ceres.",
+    "pt-BR": "Lançada em 2007, orbitou o asteroide Vesta em 2011 e 2012 e depois o planeta anão Ceres a partir de 2015. Sem combustível desde 2018, continua girando em silêncio ao redor de Ceres."
+  },
+  "launchDate": "2007-09-27",
+  "color": "0x7fe0b0",
+  "identifiers": {
+    "naif": -203
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2007-043A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2007-043A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2007-043A"
+    },
+    "massKg": {
+      "value": 725,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2007-043A"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "vesta",
+      "from": "2011-07-17T00:00:00Z",
+      "to": "2012-09-05T00:00:00Z"
+    },
+    {
+      "body": "ceres",
+      "from": "2015-03-07T00:00:00Z",
+      "to": "2018-10-31T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2007-09-28T00:00:00Z",
+          "2018-10-31T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

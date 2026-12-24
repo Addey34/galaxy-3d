@@ -44,9 +44,9 @@ const entries = Object.entries(craftFiles.files) as [string, Entry][];
 const leans = entries.filter(([, e]) => e.lean);
 
 describe('variantes légères des modèles d’engins', () => {
-  it('le registre en déclare exactement la liste du générateur, sept', () => {
+  it('le registre en déclare exactement la liste du générateur, huit', () => {
     expect(leans.map(([id]) => id).sort()).toEqual([...LEAN_IDS].sort());
-    expect(leans).toHaveLength(7);
+    expect(leans).toHaveLength(8);
   });
 
   it('chaque variante est dans l’arbre, à l’octet près, distincte de son original, qui reste en place et inchangé', () => {
@@ -63,7 +63,7 @@ describe('variantes légères des modèles d’engins', () => {
         bytes: entry.bytes,
       });
       expect(lean.transformation, id).toBe(TRANSFORMATION);
-      // Un gain réel, sinon la variante n'a pas lieu d'être (le moins bon des sept : -39 %).
+      // Un gain réel, sinon la variante n'a pas lieu d'être (le moins bon des huit : -39 %).
       expect(lean.bytes, id).toBeLessThan(entry.bytes * 0.7);
     }
   });
@@ -88,7 +88,7 @@ describe('variantes légères des modèles d’engins', () => {
     }
   });
 
-  it('le chargeur sonde le WebP selon l’ORIGINAL (`webp`), pas selon la variante : cinq modèles, quelle que soit la publication', () => {
+  it('le chargeur sonde le WebP selon l’ORIGINAL (`webp`), pas selon la variante : six modèles, quelle que soit la publication', () => {
     for (const model of CRAFT_MODELS) {
       const entry = (craftFiles.files as Record<string, Entry>)[model.id]!;
       const declares = (
@@ -103,6 +103,7 @@ describe('variantes légères des modèles d’engins', () => {
     ).toEqual([
       'aqua-b',
       'cassini-huygens-a',
+      'dawn',
       'hubble-a',
       'parker-solar-probe',
       'rosetta',

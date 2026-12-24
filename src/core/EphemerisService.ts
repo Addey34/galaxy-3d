@@ -17,11 +17,12 @@ import {
   RotationAxis,
 } from 'astronomy-engine';
 // Convention d'échelle de temps (ΔT) installée dans astronomy-engine : cf. timeScale.ts.
-import './timeScale';
+import { jdTdbFromDate } from './timeScale';
 import * as THREE from 'three';
 import type { JupiterMoonKey } from '@/types';
 import { equatorialToScene } from './frames';
-import { primeMeridianEquatorial } from './bodyRotation';
+import { northPoleEquatorial, primeMeridianEquatorial } from './bodyRotation';
+import type { PublishedRotation } from '@/config/datedRotation';
 
 export class EphemerisService {
   /**
@@ -117,6 +118,29 @@ export class EphemerisService {
     if (!this._spinsRightHanded(body)) return null;
     const axis = RotationAxis(body, date);
     const p = primeMeridianEquatorial(axis.ra * 15, axis.dec, axis.spin);
+    return equatorialToScene(p.x, p.y, p.z).normalize();
+  }
+
+  /**
+   * Pôle nord d'un modèle publié (`PUBLISHED_ROTATIONS`), dans le repère Three.js. Pour ces petits corps
+   * l'UAI le définit par la main droite : il porte donc le moment cinétique de rotation.
+   */
+  getPublishedPole(model: PublishedRotation): THREE.Vector3 {
+    const p = northPoleEquatorial(model.poleRaDeg, model.poleDecDeg);
+    return equatorialToScene(p.x, p.y, p.z).normalize();
+  }
+
+  /**
+   * Méridien origine d'un modèle publié, dans le repère Three.js. Les jours se comptent en TDB : Vesta tourne
+   * de 1,3° pendant les 69 s qui séparent cette échelle de l'UTC.
+   */
+  getPublishedMeridian(model: PublishedRotation, date: Date): THREE.Vector3 {
+    const days = jdTdbFromDate(date) - 2_451_545;
+    const p = primeMeridianEquatorial(
+      model.poleRaDeg,
+      model.poleDecDeg,
+      (model.pmDeg + model.pmRateDegPerDay * days) % 360
+    );
     return equatorialToScene(p.x, p.y, p.z).normalize();
   }
 

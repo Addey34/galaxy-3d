@@ -17,6 +17,7 @@ import {
   orbitInsertionSlug,
   type OrbitInsertionPageInputs,
   type OrbitInsertionRecord,
+  speed,
 } from './orbitInsertionPages';
 
 /**
@@ -136,18 +137,28 @@ describe('le relevé des mises en orbite', () => {
     }
   });
 
+  it('écrit chaque vitesse dans l’unité qui la garde lisible', () => {
+    expect(speed(17.756, 'fr')).toBe('17,76 km/s');
+    expect(speed(0.58243, 'en')).toBe('0.58 km/s');
+    expect(speed(0.0460683, 'fr')).toBe('46 m/s');
+    expect(speed(0.00006, 'es')).toBe('6 cm/s');
+  });
+
   it('la sonde est liée : sa vitesse est sous la libération à sa distance', () => {
     // Pas « à peine » sous elle : une trajectoire modélise une manœuvre comme une impulsion, et
     // l'énergie y SAUTE sous zéro au lieu de glisser (Rosetta : 73 % de la libération à la
-    // première seconde liée, la manœuvre détectée tombant 2 min après).
+    // première seconde liée, la manœuvre détectée tombant 2 min après). Un moteur ionique, lui, GLISSE sous
+    // zéro (Dawn, 2026-12-24) : la sonde y est liée d'un cheveu, sous l'arrondi publié (8 décimales).
+    const ROUNDING = 5e-9;
     const G = 6.6743e-20;
     const bodies = flattenBodies(CELESTIAL_CONFIG);
     for (const insertion of record.insertions) {
       const mass = bodies.get(insertion.body)!.realData!.massKg!;
       const escape = Math.sqrt((2 * G * mass) / insertion.distanceKm);
-      expect(insertion.speedKmS, orbitInsertionSlug(insertion)).toBeLessThan(
-        escape
-      );
+      expect(
+        insertion.speedKmS - ROUNDING,
+        orbitInsertionSlug(insertion)
+      ).toBeLessThan(escape);
     }
   });
 

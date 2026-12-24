@@ -31,7 +31,10 @@ import { educationalParentOrbitScale } from './educationalScale';
 import { HOURS_TO_RAD } from './MathConstants';
 import { surfaceRotationForSubsolarLongitude } from './frames';
 import { flattenBodies, forEachBody } from '@/config/catalog';
-import { DATED_ROTATION_BODIES } from '@/config/datedRotation';
+import {
+  DATED_ROTATION_BODIES,
+  PUBLISHED_ROTATIONS,
+} from '@/config/datedRotation';
 import type { PositionSource } from './positionProvenance';
 import { READ_AHEAD_SECONDS, readAheadDays } from './ephemerisWindow';
 
@@ -675,7 +678,14 @@ export class OrbitalMechanics {
       if (!hasOrbit(cfg)) return;
       const body = this.bodies[name];
       const rotationBody = cfg.rotationBody ?? cfg.astroBody;
-      if (!body || rotationBody === undefined) return;
+      if (!body) return;
+      if (rotationBody === undefined) {
+        // Un corps que astronomy-engine ne connaît pas, mais dont l'UAI publie le pôle (Cérès, Vesta).
+        const published = PUBLISHED_ROTATIONS.get(name);
+        if (published)
+          body.setAxisDirection(this.ephemeris.getPublishedPole(published));
+        return;
+      }
 
       // Axe = moment cinétique de SPIN du corps qui fournit le pôle, pas son pôle nord
       // cartographique : c'est autour de lui que `+rotationSpeed` tourne dans le bon sens.
@@ -747,7 +757,8 @@ export class OrbitalMechanics {
   }
 
   /**
-   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Lune, Mars) depuis la DATE :
+   * Pose la rotation propre des corps de `DATED_ROTATION_BODIES` (Lune, Mars) et de
+   * `PUBLISHED_ROTATIONS` (Cérès, Vesta) depuis la DATE :
    * le méridien origine du modèle IAU (pôle, angle de méridien W, libration comprise) est amené
    * sur sa vraie direction. Même principe que la Terre, autre grandeur de référence : la phase
    * est DÉRIVÉE de la date, jamais cumulée.
@@ -765,13 +776,17 @@ export class OrbitalMechanics {
    */
   syncDatedSurfaceRotations(date: Date): void {
     forEachBody(this.config, ({ name, config: cfg }) => {
-      if (!cfg.astroBody || !DATED_ROTATION_BODIES.has(cfg.astroBody)) return;
+      const published = PUBLISHED_ROTATIONS.get(name);
+      const dated =
+        cfg.astroBody && DATED_ROTATION_BODIES.has(cfg.astroBody)
+          ? (cfg.rotationBody ?? cfg.astroBody)
+          : null;
+      if (!published && dated === null) return;
       const body = this.bodies[name];
       if (!body?.group) return;
-      const meridian = this.ephemeris.getPrimeMeridianDirection(
-        cfg.rotationBody ?? cfg.astroBody,
-        date
-      );
+      const meridian = published
+        ? this.ephemeris.getPublishedMeridian(published, date)
+        : this.ephemeris.getPrimeMeridianDirection(dated!, date);
       if (!meridian) return;
       // Dans le repère où le corps TOURNE (le `_tiltGroup`, aligné sur le pôle IAU), comme la Terre.
       meridian.applyQuaternion(

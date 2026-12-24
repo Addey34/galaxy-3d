@@ -596,7 +596,8 @@ describe('ce que la première vue coûte réellement', () => {
     // 64 823 088 quand Hera va jusqu'au 2027-01-12 auprès de Didymos et Hayabusa2 jusqu'au 2027-03-04 (même jour) ;
     // 65 768 208 avec Lucy, DART, Psyche et Europa Clipper (2026-12-24 : quatre fichiers au pas d'un jour, dix
     // segments, et Europa Clipper autour de Jupiter au pas de 4 h, 945 120 octets en tout, dont 460 032 pour elle).
-    expect(shipped).toBe(65_768_208);
+    // 69 761 568 avec Dawn (même jour : un fichier au pas d'un jour, Vesta et Cérès au pas de 30 min, 3 993 360 octets).
+    expect(shipped).toBe(69_761_568);
     // 62 au lot 17, plus les 23 cibles de missions du 2026-10-04 et leurs deux satellites : une
     // requête par corps ; 90 avec les trois objets interstellaires (2026-10-08), couverts à
     // cette date ; 93 avec les trois sondes de l'ESA (2026-10-09), couvertes elles aussi.

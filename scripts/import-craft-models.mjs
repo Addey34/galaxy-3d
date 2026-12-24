@@ -45,6 +45,7 @@ const TARGETS = {
     'Origins, Spectral Interpretation, Resource Identification, and Security - Regolith Explorer (OSIRIS-REx)',
     'OSIRIS-REx',
   ],
+  dawn: 'Dawn',
 };
 
 /**
@@ -70,6 +71,12 @@ const EXTERNAL = {
 const EXTERNAL_REPOSITORY = 'science.nasa.gov/3d-resources';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+/** Les blocs que `craft-standalone.mjs` et `craft-lean.mjs` ont écrits, gardés tant que l'original n'a pas changé. */
+const derivedBlocks = (known) => ({
+  ...(known?.lean ? { lean: known.lean } : {}),
+  ...(known?.standalone ? { standalone: known.standalone } : {}),
+});
 
 function sourceUrl(target) {
   const [folder, file] = Array.isArray(target) ? target : [target, target];
@@ -134,6 +141,7 @@ async function main() {
       bytes: source.length,
       sha256: sha256(source),
       ...describe(source),
+      ...derivedBlocks(known?.files[id]),
     };
     console.log(
       `${id}: ${source.length} o, ${manifest[id].triangles} triangles`
@@ -155,6 +163,7 @@ async function main() {
       bytes: bytes.length,
       sha256: sha256(bytes),
       ...describe(bytes),
+      ...derivedBlocks(known?.files[id]),
     };
     console.log(
       `${id}: ${bytes.length} o, ${manifest[id].triangles} triangles`

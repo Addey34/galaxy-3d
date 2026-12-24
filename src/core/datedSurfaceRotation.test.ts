@@ -2,7 +2,12 @@ import * as THREE from 'three';
 import { Body, GeoVector, MakeTime, RotationAxis } from 'astronomy-engine';
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
-import { DATED_ROTATION_BODIES } from '@/config/datedRotation';
+import {
+  DATED_ROTATION_BODIES,
+  PUBLISHED_ROTATIONS,
+} from '@/config/datedRotation';
+import snapshot from '@/config/factSources.snapshot.json';
+import { horizonsServiceFromDisk } from './horizonsTestFixture';
 import { OrbitalMechanics } from './OrbitalMechanics';
 import { EphemerisService } from './EphemerisService';
 import { primeMeridianEquatorial } from './bodyRotation';
@@ -334,4 +339,81 @@ describe('phase datée de Mars et sauts temporels (intégration)', () => {
       moonBefore
     );
   });
+});
+
+/**
+ * CÉRÈS ET VESTA (2026-12-24) : l'axe et la phase d'un modèle publié, par la chaîne de scène réelle.
+ *
+ * La référence est le point subsolaire d'Horizons (quantité 15, pôle de l'UAI, lu le 2026-12-24 depuis le centre
+ * de la Terre), qui ne doit rien à ce code. Horizons l'écrit à l'instant où la lumière QUITTE le corps, donc une
+ * durée de trajet avant l'heure de la ligne, et en latitude planétographique de son ellipsoïde.
+ */
+describe('Cérès et Vesta : rotation publiée', () => {
+  const service = horizonsServiceFromDisk();
+  const ephemeris = new EphemerisService();
+  const published = snapshot.naifRotation.bodies as unknown as Record<
+    string,
+    {
+      naifId: number;
+      rotation: {
+        poleRaDeg: number[];
+        poleDecDeg: number[];
+        nutPrecRa: number[] | null;
+        pmDeg: number;
+        pmRateDegPerDay: number;
+      };
+    }
+  >;
+
+  function sceneSubsolar(name: string, date: Date) {
+    const mechanics = Object.create(
+      OrbitalMechanics.prototype
+    ) as OrbitalMechanics;
+    const body = new FakeSurfaceBody();
+    Object.defineProperty(mechanics, 'config', { value: CELESTIAL_CONFIG });
+    Object.defineProperty(mechanics, 'ephemeris', { value: ephemeris });
+    Object.defineProperty(mechanics, 'bodies', { value: { [name]: body } });
+    mechanics.syncAxesFromEphemeris(date);
+    mechanics.syncDatedSurfaceRotations(date);
+    return body.geographicOf(
+      service.getHeliocentricAU(name, date)!.clone().negate().normalize()
+    );
+  }
+
+  it('les valeurs de la table sont celles du noyau relevé', () => {
+    expect([...PUBLISHED_ROTATIONS.keys()].sort()).toEqual(['ceres', 'vesta']);
+    for (const [name, model] of PUBLISHED_ROTATIONS) {
+      const { rotation } = published[name]!;
+      expect(rotation.poleRaDeg).toEqual([model.poleRaDeg, 0, 0]);
+      expect(rotation.poleDecDeg).toEqual([model.poleDecDeg, 0, 0]);
+      expect(rotation.nutPrecRa).toBeNull();
+      expect(rotation.pmDeg).toBe(model.pmDeg);
+      expect(rotation.pmRateDegPerDay).toBe(model.pmRateDegPerDay);
+      // Main droite : le pôle publié porte le sens de rotation.
+      expect(model.pmRateDegPerDay).toBeGreaterThan(0);
+    }
+  });
+
+  // [corps, date UT, longitude, latitude planétographique, trajet de la lumière en minutes]
+  it.each([
+    ['ceres', '2015-03-06T12:00:00Z', 97.382687, 4.189758, 27.71710258],
+    ['ceres', '2016-06-28T00:00:00Z', 108.863157, 2.124106, 25.74620973],
+    ['ceres', '2018-08-29T01:30:00Z', 324.727426, -2.228822, 29.0435451],
+    ['vesta', '2011-07-16T04:00:00Z', 73.681262, -38.187224, 10.46606303],
+    ['vesta', '2011-10-14T00:00:00Z', 257.904563, -38.709831, 14.88650272],
+    ['vesta', '2012-06-10T00:00:00Z', 254.656581, -11.819055, 27.59200396],
+  ])(
+    '%s, %s : le point subsolaire est celui d’Horizons',
+    (name, iso, lon, latGraphic, lightMinutes) => {
+      // Horizons convertit sur son rayon équatorial `a` et son rayon polaire, même pour Vesta et ses trois axes.
+      const [a, c] = name === 'ceres' ? [482.1, 445.94] : [284.62, 226.33];
+      const latitude = Math.atan(Math.tan(latGraphic * D) * (c! / a!) ** 2) / D;
+      const seen = sceneSubsolar(
+        name,
+        new Date(Date.parse(iso) - lightMinutes * 60_000)
+      );
+      expect(Math.abs(wrap180(seen.longitudeDeg - lon))).toBeLessThan(1);
+      expect(Math.abs(seen.latitudeDeg - latitude)).toBeLessThan(0.1);
+    }
+  );
 });

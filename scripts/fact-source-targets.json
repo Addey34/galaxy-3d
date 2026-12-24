@@ -90,6 +90,10 @@
       "id": "2014-076A",
       "expect": "Hayabusa2"
     },
+    "dawn": {
+      "id": "2007-043A",
+      "expect": "Dawn"
+    },
     "lucy": {
       "id": "2021-093A",
       "expect": "Lucy"
@@ -111,6 +115,7 @@
     "mars-express": { "command": "-41", "expect": "Mars Express" },
     "exomars-tgo": { "command": "-143", "expect": "ExoMars16 TGO" },
     "lucy": { "command": "-49", "expect": "Lucy Spacecraft" },
+    "dawn": { "command": "-203", "expect": "Dawn Spacecraft" },
     "dart": { "command": "-135", "expect": "DART Spacecraft" },
     "psyche-spacecraft": { "command": "-255", "expect": "Psyche Spacecraft" },
     "europa-clipper": { "command": "-159", "expect": "Europa Clipper" },
@@ -346,6 +351,18 @@
         "id": 2431010,
         "system": null,
         "expect": "Asteroid Ida"
+      },
+      "ceres": {
+        "id": 2000001,
+        "system": null,
+        "expect": "Asteroid Ceres",
+        "rotationOnly": "Le globe suit l'ellipsoïde ajusté au relief de Dawn (`fittedRadiiKm`) : les rayons du noyau datent d'avant la mission."
+      },
+      "vesta": {
+        "id": 2000004,
+        "system": null,
+        "expect": "Asteroid Vesta",
+        "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
       }
     }
   },

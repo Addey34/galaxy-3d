@@ -86,6 +86,12 @@
    "instruments": 4,
    "bytes": 747
   },
+  "dawn": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 5,
+   "bytes": 1123
+  },
   "lucy": {
    "hosts": 1,
    "investigations": 1,

@@ -135,13 +135,17 @@
       "expect": "menoetius"
     },
     "ceres": {
-      "command": "1;"
+      "command": "1;",
+      "expect": "ceres",
+      "primaryExpect": "(2000001)"
     },
     "pallas": {
       "command": "2;"
     },
     "vesta": {
-      "command": "4;"
+      "command": "4;",
+      "expect": "vesta",
+      "primaryExpect": "(2000004)"
     },
     "hygiea": {
       "command": "10;"
@@ -249,6 +253,10 @@
     "exomars-tgo": {
       "command": "-143",
       "expect": "exomars16 tgo"
+    },
+    "dawn": {
+      "command": "-203",
+      "expect": "dawn"
     },
     "lucy": {
       "command": "-49",
@@ -387,6 +395,14 @@
     }
   },
   "centers": {
+    "vesta": {
+      "id": "2000004",
+      "expect": "vesta"
+    },
+    "ceres": {
+      "id": "2000001",
+      "expect": "ceres"
+    },
     "bennu": {
       "id": "2101955",
       "expect": "bennu"
