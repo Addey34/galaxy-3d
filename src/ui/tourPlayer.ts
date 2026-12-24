@@ -414,8 +414,17 @@ export function setupTourPlayer(
     }
   };
 
+  /** Une légende plus longue que la carte défile : au clavier aussi, il lui faut alors le focus. */
+  const syncCaptionScroll = (): void => {
+    if (caption.scrollHeight > caption.clientHeight + 1) caption.tabIndex = 0;
+    else caption.removeAttribute('tabindex');
+  };
+
   const render = (index: number, step: TourStep): void => {
+    const shown = caption.textContent;
     renderCard(index, step);
+    if (caption.textContent !== shown) caption.scrollTop = 0;
+    syncCaptionScroll();
     publishToXR();
   };
 
@@ -430,10 +439,14 @@ export function setupTourPlayer(
    */
   const root = document.documentElement;
   const publishClearance = (): void => {
+    const box = card.getBoundingClientRect();
     root.style.setProperty(
       '--stour-clear',
-      `${Math.max(0, window.innerHeight - card.getBoundingClientRect().top)}px`
+      `${Math.max(0, window.innerHeight - box.top)}px`
     );
+    // Couché, la carte est une colonne à gauche : les bandeaux se placent à sa droite (`tourPlayer.css`).
+    root.style.setProperty('--stour-right', `${Math.max(0, box.right)}px`);
+    syncCaptionScroll();
     window.dispatchEvent(new Event(TOUR_CLEARANCE_CHANGED));
   };
   const clearanceObserver =
@@ -444,6 +457,7 @@ export function setupTourPlayer(
     clearanceObserver?.disconnect();
     window.removeEventListener('resize', publishClearance);
     root.style.removeProperty('--stour-clear');
+    root.style.removeProperty('--stour-right');
     delete root.dataset['tour'];
     window.dispatchEvent(new Event(TOUR_CLEARANCE_CHANGED));
   };

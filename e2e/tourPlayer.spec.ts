@@ -386,6 +386,97 @@ test.describe('une visite ouverte par son adresse', () => {
     expect(new URL(page.url()).searchParams.has('tour')).toBe(false);
   });
 
+  /**
+   * L'ASTUCE « ESSAYEZ UNE VISITE GUIDÉE » N'A RIEN À DIRE À QUI EN REGARDE UNE (2026-12-24). Une
+   * visite passe l'application en Exploration, et ce premier passage posait l'astuce PAR-DESSUS la
+   * légende. Aucun banc ne l'a vu : tous posent son témoin avant de démarrer. On le retire donc ici.
+   */
+  test.describe('l’astuce d’Exploration, au premier passage', () => {
+    const SEEN = 'ssv-explo-tour-nudge-v1';
+    const hint = '#explo-tour-nudge';
+    test.beforeEach(({ page }) =>
+      page.addInitScript((key) => localStorage.removeItem(key), SEEN)
+    );
+
+    test('ne couvre pas la visite que l’adresse demande', async ({ page }) => {
+      await page.goto('/?tour=cassini-saturn-titan');
+      await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+      await expect(page.locator('.stour-card')).toBeVisible({
+        timeout: 30_000,
+      });
+      // Le témoin dit que le passage en Exploration a eu lieu ; l'astuce suit 1,4 s plus tard.
+      await expect
+        .poll(() => page.evaluate((key) => localStorage.getItem(key), SEEN), {
+          timeout: 30_000,
+        })
+        .toBe('1');
+      await page.waitForTimeout(2_500);
+      await expect(page.locator('.stour-card')).toBeVisible();
+      await expect(page.locator(hint)).toHaveCount(0);
+    });
+
+    test('se retire quand une visite s’ouvre', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+      await waitForCalmMainThread(page);
+      await clickWhenCalm(page, page.locator('.mode-btn[data-mode="explo"]'));
+      await expect(page.locator(hint)).toBeVisible({ timeout: 15_000 });
+      await clickWhenCalm(page, page.locator('#help-btn'));
+      await clickWhenCalm(page, page.locator('.stour-start'));
+      await clickWhenCalm(page, page.locator('.stour-picker-item').first());
+      await expect(page.locator('.stour-card')).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(page.locator(hint)).toHaveCount(0);
+    });
+  });
+
+  /**
+   * TÉLÉPHONE COUCHÉ (2026-12-24). La carte, centrée en bas, couvrait l'astre qu'elle décrit, et une légende longue
+   * sortait par le haut de l'écran : première ligne perdue, mesuré à 740 x 360 sur la visite d'Uranus.
+   */
+  test('couchée, la carte laisse le centre de l’écran à la scène et sa longue légende défile', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 740, height: 360 });
+    await page.goto('/?tour=uranus-sideways-system');
+    await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+    const caption = page.locator('.stour-caption');
+    // La première légende de la visite, la plus longue du registre : pas la phrase d'attente du vol.
+    await expect
+      .poll(async () => (await caption.textContent())?.length ?? 0, {
+        timeout: 60_000,
+      })
+      .toBeGreaterThan(400);
+    const seen = await page.evaluate(() => {
+      const box = (selector: string) =>
+        document.querySelector(selector)!.getBoundingClientRect();
+      const text = document.querySelector<HTMLElement>('.stour-caption')!;
+      const card = box('.stour-card');
+      return {
+        cardTop: card.top,
+        cardRight: card.right,
+        cardBottom: card.bottom,
+        toolbarBottom: box('.dock--top-left').bottom,
+        nextBottom: box('.stour-next').bottom,
+        playbackLeft: box('.dock--bottom').left,
+        hiddenText: text.scrollHeight - text.clientHeight,
+        captionTabIndex: text.tabIndex,
+        centre: window.innerWidth / 2,
+        height: window.innerHeight,
+      };
+    });
+    expect(seen.cardTop).toBeGreaterThanOrEqual(seen.toolbarBottom);
+    expect(seen.cardBottom).toBeLessThanOrEqual(seen.height);
+    expect(seen.nextBottom).toBeLessThanOrEqual(seen.height);
+    expect(seen.cardRight).toBeLessThan(seen.centre - 40);
+    expect(seen.playbackLeft).toBeGreaterThanOrEqual(seen.cardRight);
+    // Le reste du texte est atteignable, au doigt comme au clavier.
+    expect(seen.hiddenText).toBeGreaterThan(0);
+    expect(seen.captionTabIndex).toBe(0);
+    await expect(page.locator('#body-info')).toBeHidden();
+  });
+
   test('une visite inconnue ne lance rien', async ({ page }) => {
     await page.goto('/?tour=nope');
     await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
