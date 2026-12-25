@@ -3,6 +3,7 @@
   "targets": {
     "pluto-newhorizons-global-300m": {
       "body": "pluto",
+      "neverSeen": true,
       "source": {
         "url": "https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
         "bytes": 309806463,
@@ -33,6 +34,7 @@
     },
     "charon-newhorizons-global-300m": {
       "body": "charon",
+      "neverSeen": true,
       "source": {
         "url": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
         "bytes": 80613890,
@@ -46,6 +48,7 @@
     },
     "triton-voyager2-global-600m": {
       "body": "triton",
+      "neverSeen": true,
       "source": {
         "url": "https://planetarymaps.usgs.gov/mosaic/Triton_Voyager2_ClrMosaic_GlobalFill_600m.tif",
         "bytes": 299994887,

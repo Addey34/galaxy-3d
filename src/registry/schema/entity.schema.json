@@ -4293,6 +4293,10 @@
                 ]
               }
             },
+            "surfaceEdition": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+            },
             "fallbackColor": {
               "type": "string",
               "pattern": "^0x[0-9a-f]{6}$"

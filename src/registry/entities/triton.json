@@ -51,6 +51,9 @@
         "1k"
       ]
     },
+    "textureEditions": {
+      "surface": "usgs_600m_flat_unseen"
+    },
     "realData": {
       "orbitalInclination": {
         "$deg": 157.3

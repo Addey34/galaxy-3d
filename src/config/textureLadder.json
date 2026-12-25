@@ -75,6 +75,7 @@
     {
       "body": "charon",
       "layer": "surface",
+      "edition": "usgs_300m_flat_unseen",
       "shipped": [
         "1k",
         "2k",
@@ -82,11 +83,11 @@
         "8k"
       ],
       "detail": {
-        "2k": 0.0181,
-        "4k": 0.01291,
-        "8k": 0.00654
+        "2k": 0.06114,
+        "4k": 0.04317,
+        "8k": 0.02172
       },
-      "bytes": 4496585
+      "bytes": 4442494
     },
     {
       "body": "churyumov-gerasimenko",
@@ -701,6 +702,7 @@
     {
       "body": "pluto",
       "layer": "surface",
+      "edition": "usgs_300m_flat_unseen",
       "shipped": [
         "1k",
         "2k",
@@ -708,11 +710,11 @@
         "8k"
       ],
       "detail": {
-        "2k": 0.04113,
-        "4k": 0.04241,
-        "8k": 0.03746
+        "2k": 0.07777,
+        "4k": 0.07859,
+        "8k": 0.06861
       },
-      "bytes": 5603280
+      "bytes": 5556334
     },
     {
       "body": "proteus",
@@ -887,16 +889,17 @@
     {
       "body": "triton",
       "layer": "surface",
+      "edition": "usgs_600m_flat_unseen",
       "shipped": [
         "1k",
         "2k",
         "4k"
       ],
       "detail": {
-        "2k": 0.0041,
-        "4k": 0.0031
+        "2k": 0.02647,
+        "4k": 0.02011
       },
-      "bytes": 1083365
+      "bytes": 1065280
     },
     {
       "body": "umbriel",

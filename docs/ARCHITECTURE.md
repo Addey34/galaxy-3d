@@ -2642,7 +2642,41 @@ déclare un gabarit RESTful comme les autres, dont l'hôte est `galaxy-data.adri
   porte un témoin d'orientation nommé (Cipango Planum, clair, falsifié) ; Charon n'en porte pas,
   faute de repère indépendant (le choisir sur la texture serait circulaire). La région nord de
   Triton, que Voyager 2 n'a pas vue, est NOIRE dans la source : ce n'est pas un défaut de tuile.
+  SUPERSEDED 2026-12-25 pour ces deux points (§ « La région qu'aucune sonde n'a vue ») : elle est peinte
+  d'une teinte unie, et le témoin de Triton est Viviane Macula (le point opposé à Cipango Planum
+  tombait dans cette région noire, donc le témoin ne prouvait rien).
   Les intervalles d'acquisition sont, là aussi, des enveloppes tirées des index PDS.
+
+## La région qu'aucune sonde n'a vue
+
+Une mosaïque de survol est noire là où aucune image ne couvre le sol : la nuit polaire, ou l'autre côté du monde. Jusqu'au
+2026-12-25, Triton, Pluton et Charon étaient livrés avec ce noir. Il mentait deux fois :
+
+- **à l'œil**, Triton paraissait entamée (33 % de sa surface, dont une part au soleil en 2026) ;
+- **à la mesure**, il assombrissait la moyenne sur laquelle la luminosité est réglée (`core/displayAlbedo`) : le globe de
+  Triton recevait un gain de 1,61 quand ses propres tuiles, dont la mesure écarte le noir, en recevaient 1,10. La surface
+  changeait de clarté à l'approche. Les deux gains coïncident désormais à 3 % près pour les trois mondes
+  (`src/config/displayAlbedo.json`, `src/config/tileGain.json`).
+
+**La règle** (`scripts/lib/never-seen.mjs`, pur) : une zone CONNEXE sans donnée d'au moins 1 % de la surface prend UNE teinte
+unie, la moyenne mesurée du sol vu, en lumière linéaire et pondérée par la latitude. Aucun détail n'y est dessiné, le bord
+reste franc, et la moyenne de la carte est celle du sol observé. C'est ce que Miranda, Ariel et Titania faisaient déjà
+(`scripts/compose-albedo-texture.mjs`).
+
+- **Le globe** : `neverSeen: true` dans `scripts/import-textures.mjs`, sous une édition neuve (`usgs_600m_flat_unseen`,
+  `usgs_300m_flat_unseen`). Les anciens fichiers quittent le dépôt et restent servis (`retain`). La source est la copie que
+  `pnpm imagery:bake` télécharge et vérifie. Avant le changement, cette recette a redonné les fichiers livrés de Triton et de
+  Charon octet pour octet ; ceux de Pluton à une recompression près (écart moyen 0,002 niveau sur 255).
+- **Les tuiles** : `neverSeen: true` dans `scripts/imagery-tile-targets.json`, nouveau répertoire haché, à téléverser avant la
+  fiche. L'autre voie, `noData: 'black'` (laisser paraître le globe sous un pixel noir), a été mesurée et REFUSÉE : hors de
+  la région, 1,8 % de la surface de Pluton et 0,6 % de celle de Charon sont vraiment sous le seuil, terrains sombres et
+  ombres, et elle les aurait effacés de près.
+- **La fiche le dit** : champ `seen` (part vue, sonde, jour du passage) des six fiches de texture, copié dans
+  `SURFACE_SEEN_BY_BODY` et confronté par test. La phrase parle de la CARTE, pas de la mission : Voyager 2 a photographié
+  plus d'Ariel que les 19 % que la carte de Galaxy retient.
+- **Gardes** : `src/config/neverSeen.test.ts` refuse toute carte livrée dont une région noire connexe dépasse 1 % de la
+  surface, et confronte la part unie de chaque carte à celle que la fiche annonce ;
+  `src/config/textureOrientation.test.ts` refuse un témoin dont le point opposé n'a jamais été vu.
 
 ## Relief mesuré — des hauteurs cuites hors ligne, jamais devinées
 

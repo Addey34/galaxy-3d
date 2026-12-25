@@ -52,7 +52,9 @@ const WITNESSES: readonly {
 }[] = [
   { body: 'pluto', feature: 'Sputnik Planitia', tone: 'bright' },
   { body: 'pluto', feature: 'Belton Regio', tone: 'dark' },
-  { body: 'triton', feature: 'Cipango Planum', tone: 'bright' },
+  // « Macula » : tache sombre, par définition de l'UAI. Cipango Planum, clair, servait jusqu'au 2026-12-25 : son point opposé
+  // tombe dans la région que Voyager 2 n'a pas vue, alors noire, donc tout y paraissait clair en comparaison.
+  { body: 'triton', feature: 'Viviane Macula', tone: 'dark' },
   { body: 'io', feature: 'Loki Patera', tone: 'dark' },
   { body: 'ganymede', feature: 'Tros', tone: 'bright' },
   { body: 'callisto', feature: 'Valhalla', tone: 'bright' },
@@ -79,7 +81,7 @@ const REGISTERED = ['bennu', 'vesta', 'mimas', 'itokawa'] as const;
 /** Le plus petit palier de surface livré : c'est lui que voit d'abord un visiteur. */
 function smallestSurface(body: string): string {
   const files = readdirSync(join(TEXTURES, body))
-    .filter((f) => /_surface_\dk\.jpg$/.test(f))
+    .filter((f) => /_surface(__[a-z0-9_]+)?_\dk\.jpg$/.test(f))
     .sort();
   return join(TEXTURES, body, files[0]!);
 }
@@ -107,18 +109,26 @@ describe('orientation des textures : témoins nommés', () => {
       // Un demi-tour de l'image, c'est la même suite de pixels lue à l'envers.
       if (HALF_TURN_SURFACE_MAPS.has(body)) img.reverse();
       // Moyenne 5 × 5 pixels (5°), longitude Est ramenée au cadrage de l'application.
-      const mean = (lonEast: number): number => {
+      const window = (lonEast: number): number[] => {
         const centred = ((((lonEast % 360) + 540) % 360) - 180 + 180) / 360;
         const cx = Math.floor(centred * W);
         const cy = Math.floor(((90 - f!.lat) / 180) * H);
-        let sum = 0;
+        const values: number[] = [];
         for (let dy = -2; dy <= 2; dy++)
           for (let dx = -2; dx <= 2; dx++) {
             const y = Math.min(H - 1, Math.max(0, cy + dy));
-            sum += img[y * W + ((cx + dx + W) % W)]!;
+            values.push(img[y * W + ((cx + dx + W) % W)]!);
           }
-        return sum / 25;
+        return values;
       };
+      const mean = (lonEast: number): number =>
+        window(lonEast).reduce((sum, v) => sum + v, 0) / 25;
+      // Une fenêtre parfaitement unie est une région jamais vue : la comparer ne prouverait rien.
+      for (const lon of [f!.lon, f!.lon + 180])
+        expect(
+          new Set(window(lon)).size,
+          `${body} : ${feature}, longitude ${lon % 360} jamais vue`
+        ).toBeGreaterThan(1);
       const ratio = mean(f!.lon) / Math.max(1, mean(f!.lon + 180));
       const message = `${body} : ${feature} à ${ratio.toFixed(2)} fois son antipode — un demi-tour l'inverse`;
       if (tone === 'bright') expect(ratio, message).toBeGreaterThan(RATIO);
@@ -212,7 +222,7 @@ describe('orientation des textures : recalage sur le modèle drapé', () => {
       }
       // La variance locale de la carte la plus FINE : le relief s'y lit le mieux.
       const files = readdirSync(join(TEXTURES, body))
-        .filter((f) => /_surface_\dk\.jpg$/.test(f))
+        .filter((f) => /_surface(__[a-z0-9_]+)?_\dk\.jpg$/.test(f))
         .sort();
       const img = await greyMap(join(TEXTURES, body, files.at(-1)!), W, H);
       const spread = new Float32Array(W * H);

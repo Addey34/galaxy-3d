@@ -60,6 +60,8 @@ export interface SmallBodyElements {
   color?: number;
   /** Résolutions d'une texture de surface locale. Absent = corps sans mesh. */
   surfaceResolutions?: TextureQuality[];
+  /** Édition scientifique de cette carte, dans le nom de ses fichiers (`textureEditions`). */
+  surfaceEdition?: string;
   /** Couleur de secours (0xRRGGBB) quand aucune texture de surface n'existe —
    *  requise par `catalogValidation` si `surfaceResolutions` est absent. */
   fallbackColor?: number;
@@ -138,6 +140,9 @@ export function smallBodyToConfig(el: SmallBodyElements): CelestialBodyConfig {
     textureResolutions: el.surfaceResolutions
       ? { surface: el.surfaceResolutions }
       : {},
+    ...(el.surfaceEdition
+      ? { textureEditions: { surface: el.surfaceEdition } }
+      : {}),
     // `textures` est dérivé au chargement du catalogue (voir bodies.ts / deriveTextures).
     ...(el.fallbackColor !== undefined
       ? { fallbackColor: el.fallbackColor }

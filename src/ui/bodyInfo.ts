@@ -11,7 +11,11 @@ import { loadCardText } from '@/config/cardText';
 import { factProvenancePending } from '@/config/cardFacts';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies, hasIllustrativeSurface } from '@/config/catalog';
-import { colorNatureOf, SURFACE_OBSERVED_BY_BODY } from '@/config/colorNature';
+import {
+  colorNatureOf,
+  SURFACE_OBSERVED_BY_BODY,
+  SURFACE_SEEN_BY_BODY,
+} from '@/config/colorNature';
 import { TEXTURE_SETTINGS } from '@/config/engine';
 import { formatIsoDay } from '@/core/dateText';
 import { kelvinWithConversion, superscript } from '@/core/numberText';
@@ -1113,12 +1117,13 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
     const desc = bodyDescription(cfg);
     descEl.textContent = desc;
     descEl.hidden = !desc;
-    // La date d'un instantané et ses latitudes complétées, en clair (le badge ne le dit qu'au survol).
+    // La date d'un instantané et ses latitudes complétées, ou la part vue d'une carte de survol, en clair.
     if (surfaceNoteEl) {
       const snapshot = illustrative
         ? undefined
         : SURFACE_OBSERVED_BY_BODY.get(name);
-      surfaceNoteEl.hidden = !snapshot;
+      const seen = SURFACE_SEEN_BY_BODY.get(name);
+      surfaceNoteEl.hidden = !snapshot && !seen;
       surfaceNoteEl.textContent = snapshot
         ? [
             t('bi.surfaceNote', {
@@ -1128,7 +1133,15 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
           ]
             .filter(Boolean)
             .join(' ')
-        : '';
+        : seen
+          ? t('bi.surfaceNote.seen', {
+              share: new Intl.NumberFormat(intlLocale(), {
+                style: 'percent',
+              }).format(seen.share),
+              probe: seen.probe,
+              date: formatIsoDay(seen.flyby, getLocale(), intlLocale()),
+            })
+          : '';
     }
 
     // Crédit du modèle de forme affiché. Il n'existait que dans la configuration et dans le

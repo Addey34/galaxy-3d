@@ -8,7 +8,7 @@
   "mission": "New Horizons",
   "instrument": "Long Range Reconnaissance Imager (LORRI) and Multispectral Visible Imaging Camera (MVIC)",
   "service": {
-    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/pluto-newhorizons-global-300m/9a709ebc02b1/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/pluto-newhorizons-global-300m/15d8f52c4c9d/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
     "style": "default",
     "tileMatrixSet": "galaxy-eq2x1",
     "format": "image/jpeg",

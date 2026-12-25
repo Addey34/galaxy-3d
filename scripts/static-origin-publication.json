@@ -99,6 +99,61 @@
       "path": "assets/models/hartley-2/hartley-2_shape_2k.glb",
       "bytes": 272072,
       "sha256": "2a8a281302f3f437f41f553745be4d7416894c49d1ab13184351936c26f70b0f"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface__usgs_300m_flat_unseen_1k.jpg",
+      "bytes": 81942,
+      "sha256": "90261a6e9dcbf66b1b73a6ffa60f04290a2054b4a0681fdc98094de8cf360bee"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface__usgs_300m_flat_unseen_2k.jpg",
+      "bytes": 284057,
+      "sha256": "d481ff757bfb6dee87978a35e09524e4b7f3b08df13b6f894ce0022e3c59c749"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface__usgs_300m_flat_unseen_4k.jpg",
+      "bytes": 980550,
+      "sha256": "1faa55d773e7b1d9875eb466be8f079697166573f09f4b03e7c92de979d844b2"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface__usgs_300m_flat_unseen_8k.jpg",
+      "bytes": 3095945,
+      "sha256": "cf116b0d92617940c4b74c47c9e2d2b13d29ab597876600b6b6c843226263161"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface__usgs_300m_flat_unseen_1k.jpg",
+      "bytes": 91764,
+      "sha256": "3b6c52da0c83308a2d1f55fb39e505e7c22e9036d16b5310e4bbca1449bf2b83"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface__usgs_300m_flat_unseen_2k.jpg",
+      "bytes": 332483,
+      "sha256": "f77393ead4b0d5bd99715669dea254efa2d6e63702d4327ea81acfac4e343079"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface__usgs_300m_flat_unseen_4k.jpg",
+      "bytes": 1168419,
+      "sha256": "94fb7addc7cc59c6faf2e95a78d0a5e48f8d357e51e11c63fa26da68ddc5d229"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface__usgs_300m_flat_unseen_8k.jpg",
+      "bytes": 3963668,
+      "sha256": "c504a92dc406a48c18f0bd73422c5a441600e55a3a9463c295646e963c554636"
+    },
+    {
+      "path": "assets/textures/triton/triton_surface__usgs_600m_flat_unseen_1k.jpg",
+      "bytes": 69881,
+      "sha256": "ebbf80da883d6b4e5d98872b7ed90129d03283c6e38222342bd8bb1292322991"
+    },
+    {
+      "path": "assets/textures/triton/triton_surface__usgs_600m_flat_unseen_2k.jpg",
+      "bytes": 234191,
+      "sha256": "07110c5eded80d1fb65dcd366bcf819c36feab8f1612ecbc3a9d5fae6dfeb34d"
+    },
+    {
+      "path": "assets/textures/triton/triton_surface__usgs_600m_flat_unseen_4k.jpg",
+      "bytes": 761208,
+      "sha256": "6ef4536eeb7e61c03a2ca0c50176c6be94bfc97989a62a8b7901421a7b8c31c7"
     }
   ],
   "retain": [
@@ -239,6 +294,72 @@
       "bytes": 8224,
       "sha256": "69aef38d6131d3792b7e69b163ff36c0de345cabdc70f65f8c3848e91567232c",
       "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface_1k.jpg",
+      "bytes": 83775,
+      "sha256": "c8c3bd60f6fa8a2b9c1d61e81cafef995e04fde59e04965720d98bb8a83ba150",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface_2k.jpg",
+      "bytes": 288774,
+      "sha256": "3dfaac21e768bf9db6b1e94a8e372784cd346475e82208c18eacb47b4e9313c5",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface_4k.jpg",
+      "bytes": 993745,
+      "sha256": "59c3ef466901fac7788e3171dced5c7238ba100903136e8a35adb59b4801f88f",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/charon/charon_surface_8k.jpg",
+      "bytes": 3130291,
+      "sha256": "6e9be5262487cd61a72a86aeb1f68367d1bb04c09c9f4fb65abe3f8d027e8754",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface_1k.jpg",
+      "bytes": 93466,
+      "sha256": "9844e59f13eca09a67da1daeb80babd7b042bf3166ec79ede9da0d9cf50b99d3",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface_2k.jpg",
+      "bytes": 336829,
+      "sha256": "d75a031a9502b0979ea29513a664f42a2b9852c5091edcc72d4a521ba064dd78",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface_4k.jpg",
+      "bytes": 1179576,
+      "sha256": "b1a1c119496d6f696864ed98d0e16460c41d044fe39b57f02b66d1c0b2db6b7f",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/pluto/pluto_surface_8k.jpg",
+      "bytes": 3993409,
+      "sha256": "3ca2ece2a9c61cd2c56dd2c8144105f0c8f01721445d3f425e313b1602beb24c",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/triton/triton_surface_1k.jpg",
+      "bytes": 71392,
+      "sha256": "046e93b6bf8b2a162c27e92c91fe098fad32db8f5c880b7b700d9864a641ff86",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/triton/triton_surface_2k.jpg",
+      "bytes": 238632,
+      "sha256": "da8eddea0210a1d4acb2898f97c63611fa2cf7992d4d42e0032953ead1bdba95",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/triton/triton_surface_4k.jpg",
+      "bytes": 773341,
+      "sha256": "1a2908737b942f28806fb564f31960e396411ded17fced0f1fb181212e696ecf",
+      "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
     }
   ],
   "replace": [

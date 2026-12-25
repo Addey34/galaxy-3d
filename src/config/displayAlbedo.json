@@ -22,7 +22,7 @@
     "umbriel": 0.75869,
     "titania": 0.19209,
     "oberon": 0.67611,
-    "triton": 1.61425,
+    "triton": 1.07765,
     "proteus": 0.24839,
     "nereid": 0.1948,
     "ceres": 0.18821,
@@ -30,8 +30,8 @@
     "pallas": 0.29913,
     "hygiea": 0.38416,
     "psyche": 0.19231,
-    "pluto": 2.11509,
-    "charon": 1.09654,
+    "pluto": 1.62763,
+    "charon": 0.81143,
     "styx": 0.49952,
     "nix": 0.44925,
     "kerberos": 0.4697,
@@ -450,9 +450,9 @@
         "path": "nssdcaSatellites.triton.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
       },
-      "texture": "public/assets/textures/triton/triton_surface_1k.jpg",
-      "textureMeanLuminance": 0.22301,
-      "gain": 1.61425
+      "texture": "public/assets/textures/triton/triton_surface__usgs_600m_flat_unseen_1k.jpg",
+      "textureMeanLuminance": 0.33406,
+      "gain": 1.07765
     },
     {
       "body": "proteus",
@@ -540,9 +540,9 @@
         "path": "nssdca.bodies.pluto.geometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
       },
-      "texture": "public/assets/textures/pluto/pluto_surface_1k.jpg",
-      "textureMeanLuminance": 0.12293,
-      "gain": 2.11509
+      "texture": "public/assets/textures/pluto/pluto_surface__usgs_300m_flat_unseen_1k.jpg",
+      "textureMeanLuminance": 0.15974,
+      "gain": 1.62763
     },
     {
       "body": "charon",
@@ -552,9 +552,9 @@
         "path": "nssdca.bodies.charon.geometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
       },
-      "texture": "public/assets/textures/charon/charon_surface_1k.jpg",
-      "textureMeanLuminance": 0.19151,
-      "gain": 1.09654
+      "texture": "public/assets/textures/charon/charon_surface__usgs_300m_flat_unseen_1k.jpg",
+      "textureMeanLuminance": 0.2588,
+      "gain": 0.81143
     },
     {
       "body": "styx",

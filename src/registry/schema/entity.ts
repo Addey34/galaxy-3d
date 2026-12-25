@@ -324,6 +324,11 @@ const smallBodyElements = z
     kind: z.enum(['asteroid', 'comet', 'dwarf']).optional(),
     color: color.optional(),
     surfaceResolutions: z.array(z.enum(['1k', '2k', '4k', '8k'])).optional(),
+    /** Édition scientifique de la carte de surface (`textureEditions.surface` d'une planète ou d'une lune). */
+    surfaceEdition: z
+      .string()
+      .regex(/^[a-z0-9]+(_[a-z0-9]+)*$/)
+      .optional(),
     fallbackColor: color.optional(),
     model: plainObject.optional(),
     visualRadius: z.number().positive().optional(),

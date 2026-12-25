@@ -90,6 +90,22 @@ export const SURFACE_OBSERVED_BY_BODY: ReadonlyMap<
   ['neptune', { day: '2026-08-31', filled: true }],
 ]);
 
+/**
+ * Les cartes de SURVOL : la part de la surface réellement photographiée, par quelle sonde et quand. Le reste de la carte est
+ * d'une teinte unie, et la fiche le dit. Copie du champ `seen` des mêmes fiches, confrontée par `colorNature.test.ts`.
+ */
+export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
+  string,
+  { readonly share: number; readonly probe: string; readonly flyby: string }
+> = new Map([
+  ['ariel', { share: 0.19, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['charon', { share: 0.74, probe: 'New Horizons', flyby: '2015-07-14' }],
+  ['miranda', { share: 0.28, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['pluto', { share: 0.77, probe: 'New Horizons', flyby: '2015-07-14' }],
+  ['titania', { share: 0.21, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['triton', { share: 0.67, probe: 'Voyager 2', flyby: '1989-08-25' }],
+]);
+
 /** Nature de la couleur d'une surface, ou `undefined` pour un corps sans surface livrée. */
 export function colorNatureOf(bodyName: string): ColorNature | undefined {
   return COLOR_NATURE_BY_BODY.get(bodyName);

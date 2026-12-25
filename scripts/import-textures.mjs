@@ -23,6 +23,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { classifyDarkRegions } from './lib/dark-regions.mjs';
+import { fillNeverSeen } from './lib/never-seen.mjs';
 
 const require = createRequire(import.meta.url);
 let sharp;
@@ -43,6 +44,9 @@ const V1 = process.env.GALAXY_TEXTURE_SOURCES
   : 'C:/Users/adria/Documents/Dev/Projets/Treejs/V1';
 // Les géantes en couleur naturelle : sortie de `pnpm giants:colours`, à lancer d'abord.
 const GIANTS = resolve(ROOT, '.cache/giant-colours').replaceAll('\\', '/');
+// Les mosaïques que `pnpm imagery:bake` télécharge et vérifie (taille, SHA-256 au manifeste) : une seule copie sert aux
+// tuiles et à la texture du globe.
+const BAKED = resolve(ROOT, '.cache/imagery-bake').replaceAll('\\', '/');
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const onlyIdx = process.argv.indexOf('--only');
@@ -70,6 +74,8 @@ function baseName(body, layer, edition) {
  *  - src        : fichier source brut (chemin absolu).
  *  - resolutions: paliers à générer (jamais > largeur source ; les trop grands sont ignorés).
  *  - fillHoles  : true = comble les zones noires (zones non imagées) par extension des bords.
+ *  - neverSeen  : true = la région qu'aucune image ne couvre (nuit polaire d'un survol, au moins 1 % de la surface) prend
+ *                 la teinte moyenne MESURÉE du sol vu, unie, sans détail : `scripts/lib/never-seen.mjs`. Avant `fillHoles`.
  *  - keepShadows: true = avec `fillHoles`, ne comble que les LACUNES (voisinage clair) et garde les OMBRES (zéros entourés
  *                 de pixels sombres) : `scripts/lib/dark-regions.mjs`. Opt-in : à n'activer qu'après mesure sur la source du corps.
  *  - tint       : [r,g,b] optionnel pour teinter une source N&B (ex. Callisto brun-gris).
@@ -145,9 +151,11 @@ const IMPORTS = [
   {
     body: 'charon',
     layer: 'surface',
-    src: `${V1}/charon/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
+    src: `${BAKED}/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
     resolutions: ['8k', '4k', '2k', '1k'],
     fillHoles: true,
+    neverSeen: true,
+    edition: 'usgs_300m_flat_unseen',
     ...USGS,
   },
   {
@@ -191,9 +199,11 @@ const IMPORTS = [
   {
     body: 'pluto',
     layer: 'surface',
-    src: `${V1}/pluto/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
+    src: `${BAKED}/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
     resolutions: ['8k', '4k', '2k', '1k'],
     fillHoles: true,
+    neverSeen: true,
+    edition: 'usgs_300m_flat_unseen',
     // Centrée sur 180° Est (étiquette ou mesure du 2026-10-04) : livrée tournée d'un demi-tour
     // jusqu'à cette date. Voir `src/config/textureOrientation.test.ts`.
     centerLongitude: 180,
@@ -202,9 +212,11 @@ const IMPORTS = [
   {
     body: 'triton',
     layer: 'surface',
-    src: `${V1}/triton/Triton_Voyager2_ClrMosaic_GlobalFill_600m.tif`,
-    resolutions: ['8k', '4k', '2k', '1k'],
+    src: `${BAKED}/Triton_Voyager2_ClrMosaic_GlobalFill_600m.tif`,
+    resolutions: ['4k', '2k', '1k'],
     fillHoles: true,
+    neverSeen: true,
+    edition: 'usgs_600m_flat_unseen',
     ...USGS,
   },
   {
@@ -950,6 +962,29 @@ async function rollHalfTurn(pipeline, width, height) {
   return sharp(out, { raw: { width, height, channels: ch } });
 }
 
+/** Marge autour de la région jamais vue : la réduction de la mosaïque y mêle le noir au bord des images. */
+const NEVER_SEEN_MARGIN_PX = 2;
+
+/** La région jamais vue prend la teinte moyenne du sol vu (`scripts/lib/never-seen.mjs`) ; la part VUE est imprimée. */
+async function flattenNeverSeen(pipeline, width, height) {
+  const { data, info } = await pipeline
+    .clone()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const done = fillNeverSeen(
+    data,
+    width,
+    height,
+    info.channels,
+    NEVER_SEEN_MARGIN_PX
+  );
+  if (!done.tone) throw new Error('neverSeen : aucune région sans donnée');
+  console.log(
+    `  surface vue : ${((1 - done.share) * 100).toFixed(1)} %, le reste d'une teinte unie ${done.tone.join(' ')}`
+  );
+  return sharp(data, { raw: { width, height, channels: info.channels } });
+}
+
 async function fillBlackHoles(pipeline, width, height, keepShadows = false) {
   // RGB pur, sans alpha : ensureAlpha(0) rendrait tout transparent → noir au ré-encodage JPEG.
   const base = await pipeline
@@ -1280,6 +1315,7 @@ async function importOne(entry) {
         b: entry.tint[2],
       });
     }
+    if (entry.neverSeen) pipe = await flattenNeverSeen(pipe, width, height);
     if (entry.fillHoles) {
       pipe = await fillBlackHoles(
         pipe,

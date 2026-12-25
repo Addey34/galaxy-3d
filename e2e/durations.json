@@ -85,6 +85,7 @@
     "e2e/modes.spec.ts": 208,
     "e2e/navigationHistory.spec.ts": 155,
     "e2e/neighbourStars.spec.ts": 347,
+    "e2e/neverSeen.spec.ts": 45,
     "e2e/notablePlaces.spec.ts": 11,
     "e2e/observation.spec.ts": 188,
     "e2e/opticalZoom.spec.ts": 43,
@@ -164,5 +165,8 @@
     "e2e/weatherInspector.spec.ts": 176,
     "e2e/webxr.spec.ts": 36,
     "e2e/wind.spec.ts": 81
-  }
+  },
+  "estimated": [
+    "e2e/neverSeen.spec.ts"
+  ]
 }
