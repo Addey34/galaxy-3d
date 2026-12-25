@@ -650,14 +650,12 @@
     {
       "body": "oberon",
       "layer": "surface",
+      "edition": "voyager2_1986",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.21515
-      },
-      "bytes": 314475
+      "detail": {},
+      "bytes": 10511
     },
     {
       "body": "orcus",
@@ -904,14 +902,12 @@
     {
       "body": "umbriel",
       "layer": "surface",
+      "edition": "voyager2_1986",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.24384
-      },
-      "bytes": 298439
+      "detail": {},
+      "bytes": 7992
     },
     {
       "body": "uranus",

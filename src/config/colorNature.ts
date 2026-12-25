@@ -50,7 +50,7 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['neptune', 'natural'],
   ['nereid', 'generated'],
   ['nix', 'generated'],
-  ['oberon', 'generated'],
+  ['oberon', 'monochrome'],
   ['orcus', 'generated'],
   ['pallas', 'generated'],
   ['phobos', 'monochrome'],
@@ -68,7 +68,7 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['titan', 'infrared'],
   ['titania', 'monochrome'],
   ['triton', 'false-color'],
-  ['umbriel', 'generated'],
+  ['umbriel', 'monochrome'],
   ['uranus', 'natural'],
   ['venus', 'radar'],
   ['vesta', 'monochrome'],
@@ -98,12 +98,14 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
   string,
   { readonly share: number; readonly probe: string; readonly flyby: string }
 > = new Map([
-  ['ariel', { share: 0.19, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['ariel', { share: 0.2, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['charon', { share: 0.74, probe: 'New Horizons', flyby: '2015-07-14' }],
-  ['miranda', { share: 0.28, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['miranda', { share: 0.3, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['oberon', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['pluto', { share: 0.77, probe: 'New Horizons', flyby: '2015-07-14' }],
-  ['titania', { share: 0.21, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['titania', { share: 0.22, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['triton', { share: 0.67, probe: 'Voyager 2', flyby: '1989-08-25' }],
+  ['umbriel', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],
 ]);
 
 /** Nature de la couleur d'une surface, ou `undefined` pour un corps sans surface livrée. */

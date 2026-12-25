@@ -154,6 +154,16 @@
       "path": "assets/textures/triton/triton_surface__usgs_600m_flat_unseen_4k.jpg",
       "bytes": 761208,
       "sha256": "6ef4536eeb7e61c03a2ca0c50176c6be94bfc97989a62a8b7901421a7b8c31c7"
+    },
+    {
+      "path": "assets/textures/umbriel/umbriel_surface__voyager2_1986_1k.jpg",
+      "bytes": 7992,
+      "sha256": "14c6b089137c2c328810b1f65654c2bdfd538c235341a4bb0d86f12f9baab4a7"
+    },
+    {
+      "path": "assets/textures/oberon/oberon_surface__voyager2_1986_1k.jpg",
+      "bytes": 10511,
+      "sha256": "c5d31aebbb01cb2f4de067aed2cd3dc68ff44923ff6773296d2b806f88feef8e"
     }
   ],
   "retain": [
@@ -360,6 +370,30 @@
       "bytes": 773341,
       "sha256": "1a2908737b942f28806fb564f31960e396411ded17fced0f1fb181212e696ecf",
       "commit": "11591e950e6c15f853c32f92266c763394fd8dd0"
+    },
+    {
+      "path": "assets/textures/umbriel/umbriel_surface_1k.jpg",
+      "bytes": 44137,
+      "sha256": "7eddc074bbad3e1475a9cbaf4db88bb864733f10d978a8786dafd6aa8ba2bdb0",
+      "commit": "b1541f7b05457686d00607373c8c06440f3e9264"
+    },
+    {
+      "path": "assets/textures/umbriel/umbriel_surface_2k.jpg",
+      "bytes": 254302,
+      "sha256": "7a6ceb74b1bb2e378853099edebb754f5a047cfa12fb0d9818eea315c9ac0dff",
+      "commit": "b1541f7b05457686d00607373c8c06440f3e9264"
+    },
+    {
+      "path": "assets/textures/oberon/oberon_surface_1k.jpg",
+      "bytes": 46408,
+      "sha256": "2a75dd96c1f28281e6822368d5b72d46b01d2c9209240c72c95ac77d09af65dd",
+      "commit": "b1541f7b05457686d00607373c8c06440f3e9264"
+    },
+    {
+      "path": "assets/textures/oberon/oberon_surface_2k.jpg",
+      "bytes": 268067,
+      "sha256": "82ad25d6fce07d3e6e75a46a74b8724720b61f082eb049c298584d36a460e0e0",
+      "commit": "b1541f7b05457686d00607373c8c06440f3e9264"
     }
   ],
   "replace": [

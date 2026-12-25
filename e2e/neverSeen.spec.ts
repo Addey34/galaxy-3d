@@ -50,7 +50,7 @@ test('un monde vu en entier ne porte pas cette note ; à 390 px en français, el
   const toggle = page.locator('.bi-toggle');
   if (await toggle.isVisible()) await toggle.dispatchEvent('click');
   await expect(note).toBeVisible({ timeout: 30_000 });
-  await expect(note).toContainText('Environ 28');
+  await expect(note).toContainText('Environ 30');
   await expect(note).toContainText('24 janvier 1986');
   expect(
     await note.evaluate((n) => n.scrollWidth - n.clientWidth)

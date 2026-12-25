@@ -651,44 +651,47 @@ describe('les lunes d’Uranus : la zone photographiée est celle que le Soleil 
    * de rotation d'Uranus, opposé à son pôle nord : leur carte était posée tête en bas, et ce qu'a vu la sonde était
    * dans le noir.
    */
-  it.each(['ariel', 'titania', 'miranda'])('%s', async (body) => {
-    const W = 360;
-    const H = 180;
-    const img = await greyMap(smallestSurface(body), W, H);
-    const date = new Date('1986-01-24T17:00:00Z');
-    const ephemeris = new EphemerisService();
-    const rotation = PUBLISHED_ROTATIONS.get(body)!;
-    const north = ephemeris.getPublishedPole(rotation, date);
-    const meridian = ephemeris.getPublishedMeridian(rotation, date);
-    const east = north.clone().cross(meridian);
-    const sun = ephemeris
-      .getHeliocentricAU(Body.Uranus, date)
-      .negate()
-      .normalize();
-    let seen = 0;
-    let lit = 0;
-    for (let y = 2; y < H - 2; y++)
-      for (let x = 0; x < W; x++) {
-        let low = 255;
-        let high = 0;
-        for (let dy = -2; dy <= 2; dy++)
-          for (let dx = -2; dx <= 2; dx++) {
-            const v = img[(y + dy) * W + ((x + dx + W) % W)]!;
-            low = Math.min(low, v);
-            high = Math.max(high, v);
-          }
-        // Le reste de la carte est un aplat de l'albédo moyen.
-        if (high - low < 12) continue;
-        const lat = ((90 - (y + 0.5)) * Math.PI) / 180;
-        const lon = ((x + 0.5 - 180) * Math.PI) / 180;
-        const up =
-          Math.sin(lat) * north.dot(sun) +
-          Math.cos(lat) * Math.cos(lon) * meridian.dot(sun) +
-          Math.cos(lat) * Math.sin(lon) * east.dot(sun);
-        seen += Math.cos(lat);
-        if (up > 0) lit += Math.cos(lat);
-      }
-    expect(seen).toBeGreaterThan(1000);
-    expect(lit / seen).toBeGreaterThan(0.95);
-  });
+  it.each(['ariel', 'titania', 'miranda', 'umbriel', 'oberon'])(
+    '%s',
+    async (body) => {
+      const W = 360;
+      const H = 180;
+      const img = await greyMap(smallestSurface(body), W, H);
+      const date = new Date('1986-01-24T17:00:00Z');
+      const ephemeris = new EphemerisService();
+      const rotation = PUBLISHED_ROTATIONS.get(body)!;
+      const north = ephemeris.getPublishedPole(rotation, date);
+      const meridian = ephemeris.getPublishedMeridian(rotation, date);
+      const east = north.clone().cross(meridian);
+      const sun = ephemeris
+        .getHeliocentricAU(Body.Uranus, date)
+        .negate()
+        .normalize();
+      let seen = 0;
+      let lit = 0;
+      for (let y = 2; y < H - 2; y++)
+        for (let x = 0; x < W; x++) {
+          let low = 255;
+          let high = 0;
+          for (let dy = -2; dy <= 2; dy++)
+            for (let dx = -2; dx <= 2; dx++) {
+              const v = img[(y + dy) * W + ((x + dx + W) % W)]!;
+              low = Math.min(low, v);
+              high = Math.max(high, v);
+            }
+          // Le reste de la carte est un aplat de l'albédo moyen.
+          if (high - low < 12) continue;
+          const lat = ((90 - (y + 0.5)) * Math.PI) / 180;
+          const lon = ((x + 0.5 - 180) * Math.PI) / 180;
+          const up =
+            Math.sin(lat) * north.dot(sun) +
+            Math.cos(lat) * Math.cos(lon) * meridian.dot(sun) +
+            Math.cos(lat) * Math.sin(lon) * east.dot(sun);
+          seen += Math.cos(lat);
+          if (up > 0) lit += Math.cos(lat);
+        }
+      expect(seen).toBeGreaterThan(1000);
+      expect(lit / seen).toBeGreaterThan(0.95);
+    }
+  );
 });

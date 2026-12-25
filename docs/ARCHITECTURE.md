@@ -2671,9 +2671,11 @@ reste franc, et la moyenne de la carte est celle du sol observé. C'est ce que M
   fiche. L'autre voie, `noData: 'black'` (laisser paraître le globe sous un pixel noir), a été mesurée et REFUSÉE : hors de
   la région, 1,8 % de la surface de Pluton et 0,6 % de celle de Charon sont vraiment sous le seuil, terrains sombres et
   ombres, et elle les aurait effacés de près.
-- **La fiche le dit** : champ `seen` (part vue, sonde, jour du passage) des six fiches de texture, copié dans
+- **La fiche le dit** : champ `seen` (part vue, sonde, jour du passage) des fiches de texture concernées, copié dans
   `SURFACE_SEEN_BY_BODY` et confronté par test. La phrase parle de la CARTE, pas de la mission : Voyager 2 a photographié
-  plus d'Ariel que les 19 % que la carte de Galaxy retient.
+  plus d'Ariel que les 20 % que la carte de Galaxy retient. La part des cinq lunes d'Uranus se mesure au pas de 0,5°
+  (`pnpm pose:spice map <cible> --pose truth --step 0.5`) : à un pas plus fin, la trame des points laisse des cases vides
+  que la carte livrée comble, et la couverture annoncée est trop basse d'un à deux points.
 - **Gardes** : `src/config/neverSeen.test.ts` refuse toute carte livrée dont une région noire connexe dépasse 1 % de la
   surface, et confronte la part unie de chaque carte à celle que la fiche annonce ;
   `src/config/textureOrientation.test.ts` refuse un témoin dont le point opposé n'a jamais été vu.
@@ -3899,7 +3901,8 @@ SUR LES INDEX du nœud Ring-Moon du PDS avant tout téléchargement (`*_moon_sum
 volumes `VGISS_7201` à `7207`) : pour une carte 1k, il faut des images dont le pixel au sol est
 au plus la circonférence divisée par 1024. **Miranda** 11 images (0,28 à 1,36 km/px), 32 % vu et
 éclairé ; **Ariel** 8, 25 % ; **Titania** 6, 24 % ; **Umbriel et Obéron : aucune** (meilleures
-5,2 et 6,1 km/px pour 3,6 et 4,7 demandés), écartées par résolution comme Šteins. Chacune des
+5,2 et 6,1 km/px pour 3,6 et 4,7 demandés), écartées par résolution comme Šteins. SUPERSEDED le
+2026-12-25 : cartographiées à 720 px (« Umbriel et Obéron », plus bas). Chacune des
 trois a deux séries indépendantes. En 1986 le Soleil était presque au-dessus du pôle sud : seul
 l'hémisphère sud se cartographie.
 
@@ -3984,6 +3987,29 @@ projetant les cratères nommés dans les images des deux groupes (Gertrude, Calp
 Jessica). Pas de 0,25° : le pixel le plus fin (3,4 km) ne porte que 1 458 px de circonférence,
 donc **1k seulement**, et la 2k procédurale livrée jusqu'ici est retirée plutôt qu'agrandie.
 Albédo 0,27 (NSSDCA), sous le plafond : 0,14 % de valeurs saturées. Domaine public.
+
+**Umbriel et Obéron, à la largeur de leur source (2026-12-25).** L'étude du 2026-10-06 les
+écartait parce que leur pixel le plus fin ne porte que 712 px (Umbriel) et 783 px (Obéron) de
+circonférence, moins que le palier de 1 024. C'était comparer une carte réelle à un palier, pas à
+ce que l'application montrait à la place : une surface INVENTÉE, cratères compris. Elles sont donc
+livrées à 720 px (`baseTierAtSourceWidth`), sans agrandissement, dans le fichier du palier 1k.
+
+- **Recettes** `umbriel-voyager` (six images) et `oberon-voyager` (cinq), au pointage de Titania.
+  Umbriel : A le 24 janvier 1986 de 00 h 18 à 00 h 33 (phase 31°, 9,6 km/px), B de 11 h 45 à 11 h 47
+  (phase 56°, 5,2 km/px). Obéron : A la veille à 10 h 57 (phase 19°, 16,7 km/px), B de 08 h 48 à
+  08 h 53 (quatre filtres, phase 39°, 6,1 km/px).
+- **Échelle au limbe** : Obéron 127 299 px/rad (médiane de cinq images, écart de 0,55 % à la
+  recette). Umbriel : 127 894 et 127 891 px/rad sur les deux images fines ; `limb` refuse de conclure
+  (bord trop court sur les quatre autres), et la recette garde les 128 000 des autres lunes.
+- **Témoins entre vues indépendantes** : formes 0,476 au décalage nul contre 0,160 au mieux décalées
+  de 1 à 3° (Umbriel), 0,504 contre 0,176 (Obéron) ; radiométrie 0,759 et 0,877. Repère vérifié
+  sur les noms de l'UAI : Hamlet, Othello, Falstaff, Romeo et Macbeth tombent sur leurs cratères ;
+  sur Umbriel, moins nette, l'anneau clair de Wunda et la tache claire d'Alberich.
+- **25 % de la surface** pour chacune (24,5 et 24,9 %). Le reste est au gris moyen mesuré, comme sur Titania.
+- Les quatre images inventées quittent le dépôt et restent servies (`retain`), pour les onglets ouverts.
+
+Protée reste inventée : une seule image (`C1138920`, 1,35 km/px) la montre en détail ; la suivante est
+à 7,7 km/px, donc sans seconde vue comparable pour vérifier une carte.
 
 **L'échelle au limbe, versionnée : `pnpm pose:spice limb <cible>` (2026-10-07).** La sonde qui a
 tranché l'échelle de la caméra de Voyager est devenue une commande de l'outil, comme la sonde de

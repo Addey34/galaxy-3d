@@ -47,6 +47,11 @@ const GIANTS = resolve(ROOT, '.cache/giant-colours').replaceAll('\\', '/');
 // Les mosaïques que `pnpm imagery:bake` télécharge et vérifie (taille, SHA-256 au manifeste) : une seule copie sert aux
 // tuiles et à la texture du globe.
 const BAKED = resolve(ROOT, '.cache/imagery-bake').replaceAll('\\', '/');
+// Umbriel et Obéron : sortie de `compose-albedo-texture.mjs` sur la carte de l'outil de pose.
+const VOYAGER_MOONS = resolve(ROOT, '.cache/voyager-moons').replaceAll(
+  '\\',
+  '/'
+);
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const onlyIdx = process.argv.indexOf('--only');
@@ -642,6 +647,46 @@ const IMPORTS = [
     layer: 'surface',
     src: `${V1}/titania/titania_voyager_map.png`,
     resolutions: ['1k'],
+    fillHoles: false,
+    source:
+      'https://pds-rings.seti.org/holdings/volumes/VGISS_7xxx/VGISS_7206/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL Voyager 2 ISS, PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
+    // Carte FABRIQUÉE le 2026-12-25, même chaîne que Titania : six images NAC de Voyager 2 de janvier 1986
+    // (VGISS_7206, GEOMED), `pnpm pose:spice map umbriel-voyager --pose truth --step 0.25`, puis
+    // `scripts/compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.21` (NSSDCA) et
+    // `--width 720`. Palier de base à la largeur de la source : le pixel le plus fin ne porte que 712 px de
+    // circonférence. Repère vérifié sur les noms de l'UAI. Région jamais vue : gris moyen mesuré, déjà comblé.
+    body: 'umbriel',
+    layer: 'surface',
+    src: `${VOYAGER_MOONS}/umbriel_voyager_map.png`,
+    edition: 'voyager2_1986',
+    resolutions: ['1k'],
+    baseTierAtSourceWidth: true,
+    fillHoles: false,
+    source:
+      'https://pds-rings.seti.org/holdings/volumes/VGISS_7xxx/VGISS_7206/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL Voyager 2 ISS, PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
+    // Carte FABRIQUÉE le 2026-12-25, même chaîne que Titania : cinq images NAC de Voyager 2 de janvier 1986
+    // (VGISS_7206, GEOMED), `pnpm pose:spice map oberon-voyager --pose truth --step 0.25`, puis
+    // `scripts/compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.23` (NSSDCA) et
+    // `--width 720`. Palier de base à la largeur de la source : le pixel le plus fin ne porte que 783 px de
+    // circonférence. Repère vérifié sur les noms de l'UAI. Région jamais vue : gris moyen mesuré, déjà comblé.
+    body: 'oberon',
+    layer: 'surface',
+    src: `${VOYAGER_MOONS}/oberon_voyager_map.png`,
+    edition: 'voyager2_1986',
+    resolutions: ['1k'],
+    baseTierAtSourceWidth: true,
     fillHoles: false,
     source:
       'https://pds-rings.seti.org/holdings/volumes/VGISS_7xxx/VGISS_7206/',

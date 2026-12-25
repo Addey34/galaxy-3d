@@ -412,41 +412,6 @@ const BODIES = [
     heightContrast: 0.4,
     craterRimStrength: 0,
   },
-  // La plus sombre des grandes lunes d'Uranus ; cratère Wunda (plancher/parois clairs) au pôle
-  // nord — seule feature isolée nommée, approximée par un unique groupe de patch à 1 élément.
-  {
-    name: 'umbriel',
-    baseColor: [110, 106, 100],
-    craterCount: 20,
-    craterMinRadius: 0.04,
-    craterMaxRadius: 0.14,
-    albedoVariation: 0.1,
-    heightContrast: 0.45,
-    patchGroups: [
-      {
-        count: 1,
-        minRadius: 0.1,
-        maxRadius: 0.14,
-        opacity: 0.55,
-        color: [200, 198, 194],
-      },
-    ],
-  },
-  // Surface sombre, cratères jusqu'à ~200 km avec pics centraux, l'une des plus anciennes du
-  // système (peu de resurfaçage) — cratérisation dense avec quelques grands bassins.
-  {
-    name: 'oberon',
-    baseColor: [118, 112, 104],
-    craterCount: 22,
-    craterMinRadius: 0.04,
-    craterMaxRadius: 0.12,
-    albedoVariation: 0.1,
-    heightContrast: 0.45,
-    largeBasins: [
-      { radius: 0.22, depth: 0.8, centralPeak: true },
-      { radius: 0.18, depth: 0.7, centralPeak: true },
-    ],
-  },
   // "L'objet le plus rouge du Système solaire" (plus rouge que Mars) — dépôt de soufre en
   // provenance d'Io. Petit corps irrégulier, cratérisation modeste.
   {
