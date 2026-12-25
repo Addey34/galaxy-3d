@@ -398,18 +398,6 @@ export class TextureSystem {
     Logger.success('[TextureSystem] Lightweight surface textures loaded');
   }
 
-  async getRingLODTexture(
-    textureBasePath: string,
-    resolutions: TextureQuality[],
-    normalizedDistance: number
-  ): Promise<THREE.Texture> {
-    const chosenQuality = this._chooseQuality(
-      normalizedDistance,
-      resolutions
-    ) as TextureQuality;
-    return this.loadTexture(textureBasePath, chosenQuality);
-  }
-
   /**
    * Palier de qualité (`ultra`/`high`/…) que servirait la couche `surface` d'un corps à cette
    * distance normalisée — SANS rien charger. Sert au LOD à ne relancer un chargement que lorsque

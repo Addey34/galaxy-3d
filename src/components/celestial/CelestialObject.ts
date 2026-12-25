@@ -65,7 +65,7 @@ import {
   REALTIME_CLOUDS_SETTINGS,
 } from '@/config/engine';
 import { approachFloorRadiusFactor } from '@/core/surfaceApproach';
-import { modelPath, ringTexturePath } from '@/config/catalog';
+import { modelPath } from '@/config/catalog';
 import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 import {
   geographicToLocalDirection,
@@ -95,6 +95,7 @@ import type {
 import * as NightLightsShader from '@/shaders/NightLightsShader';
 import { loadShapeGltf } from './shapeModelLoader';
 import Logger from '@/utils/Logger';
+import type { DenseRing } from './denseRing';
 import type { DustRing } from './dustRing';
 import type { AnimationSystem } from '@/components/systems/AnimationSystem';
 import { TEXTURE_QUALITY_PIXELS } from '@/components/systems/TextureSystem';
@@ -230,15 +231,13 @@ export default class CelestialObject {
   // Dernière texture appliquée par clé — évite de re-uploader au GPU une résolution
   // identique (getLODTexture renvoie le même objet depuis le cache).
   private readonly _appliedTextures = new Map<string, THREE.Texture>();
-  /** Intention de l'anneau : seul le DERNIER appel de `_loadRingTexture` pose sa texture. */
-  private _ringRun = 0;
-  /** Texture d'anneau procédurale, détenue par cet objet (voir `_applyProceduralRing`). */
+  /** Texture d'anneau procédurale, détenue par cet objet (voir `_loadRing`). */
   private _proceduralRing?: THREE.DataTexture;
   /** Anneau de poussière rendu par diffusion (`dustRing`) : détenu et libéré par cet objet. */
   private _dustRing?: DustRing;
+  /** Anneau dense rendu depuis des mesures (`denseRing`) : détenu et libéré par cet objet. */
+  private _denseRing?: DenseRing;
   private _proceduralRingPending?: Promise<void>;
-  /** Textures d'anneau arrivées périmées : libérées par le dernier appel, sauf si c'est la sienne (cache partagé). */
-  private readonly _ringStale = new Set<THREE.Texture>();
   // Uniforms d'ombre nuageuse du matériau surface (si présent) : la cloud map y
   // est partagée pour projeter l'ombre des nuages, et l'offset suit leur dérive.
   private _cloudShadow?: CloudShadowUniforms;
@@ -367,8 +366,11 @@ export default class CelestialObject {
     // Un anneau généré n'a pas de carte avant l'import de son morceau : tant qu'elle manque, le maillage reste caché et
     // ne compile aucune variante de matériau « nue » que la carte d'alpha remplacerait aussitôt (mesuré en CI :
     // 4 programmes d'anneau compilés tôt dans `jupiter-educ`, dont 2 sans carte, absents de `main`).
-    if (ring && this.config.ring?.profile) ring.visible = false;
-    if (this.layers.has('ring')) void this._loadRingTexture();
+    // Demandé une fois la rafale du démarrage passée : la vue d'ensemble ne montre pas encore les anneaux.
+    if (ring) {
+      ring.visible = false;
+      whenIdle(() => void this._loadRing());
+    }
     // Le LOD (updateLODTextures) monte le niveau des textures quand la caméra approche.
     // Un corps à ATLAS : sa texture n'a de sens que sur son modèle. La sphère qui le précède (ou
     // le remplace s'il échoue) lit la pastille d'albédo moyen, uniforme, et rien d'autre.
@@ -813,6 +815,15 @@ export default class CelestialObject {
    */
   attachSpinningChild(object: THREE.Object3D): void {
     this._meshGroup.add(object);
+  }
+
+  /** Normale (monde) de la face éclairée d'un anneau dense (cf. `CameraTarget`). */
+  getLitRingNormal(): THREE.Vector3 | null {
+    const ring = this.layers.get('ring');
+    if (!ring || !this.config.ring?.dense) return null;
+    const normal = ring.getWorldDirection(new THREE.Vector3());
+    const toSun = this.group.getWorldPosition(new THREE.Vector3()).negate();
+    return normal.dot(toSun) < 0 ? normal.negate() : normal;
   }
 
   /** Orientation mondiale du repère qui tourne avec le corps (cf. `CameraTarget`). */
@@ -1309,20 +1320,15 @@ export default class CelestialObject {
     }
   }
 
-  private _releaseRingStale(keep: THREE.Texture): void {
-    for (const stale of this._ringStale) {
-      if (stale !== keep) this.textureSystem.releaseCachedTexture(stale);
-    }
-    this._ringStale.clear();
-  }
-
   /**
    * Anneau généré depuis une structure publiée (chunk à la demande, voir `proceduralRing`).
    * PROPRIÉTAIRE de la texture : cet objet. Elle est créée UNE fois (`_proceduralRing`), les appels du LOD et du
    * chargement initial la réutilisent, les appels simultanés partagent la même promesse, un résultat qui arrive
    * après `dispose()` est jeté, et `dispose()` la libère (le `TextureSystem` ne la connaît pas).
    */
-  private _applyProceduralRing(id: string): Promise<void> {
+  private _loadRing(): Promise<void> {
+    const id = this.config.ring?.profile;
+    if (!id) return Promise.resolve();
     this._proceduralRingPending ??= this._buildProceduralRing(id).finally(
       () => {
         this._proceduralRingPending = undefined;
@@ -1332,14 +1338,28 @@ export default class CelestialObject {
   }
 
   private async _buildProceduralRing(id: string): Promise<void> {
-    if (this._proceduralRing || this._dustRing) return;
+    if (this._proceduralRing || this._dustRing || this._denseRing) return;
     try {
       const { createProceduralRingTexture, ringStructureOf } =
         await import('./proceduralRing');
       if (this._disposed || this._proceduralRing || this._dustRing) return;
       const ringMesh = this.layers.get('ring');
       if (!ringMesh) return;
-      const scattering = ringStructureOf(id).scattering;
+      const { scattering, measured, planetRadiusKm } = ringStructureOf(id);
+      if (measured) {
+        const { applyDenseRing } = await import('./denseRing');
+        if (this._disposed || this._denseRing) return;
+        const { figure } = this;
+        this._denseRing = applyDenseRing(measured.profile, {
+          ring: ringMesh as THREE.Mesh,
+          surface: this.layers.get('surface') as THREE.Mesh | undefined,
+          radius: this.config.radius,
+          radiusKm: planetRadiusKm,
+          flattening: figure ? figure.a / figure.c : 1,
+        });
+        ringMesh.visible = true;
+        return;
+      }
       if (scattering) {
         // Poussière : la lumière diffusée (fonction de phase publiée), pas une carte d'opacité.
         const { applyDustRing } = await import('./dustRing');
@@ -1366,61 +1386,6 @@ export default class CelestialObject {
       material.needsUpdate = true;
     } catch {
       Logger.warn(`[CelestialObject] Procedural ring failed for ${this.name}`);
-    }
-  }
-
-  private async _loadRingTexture(normalizedDistance = 250): Promise<void> {
-    const ring = this.config.ring;
-    if (!ring) return;
-    if (ring.profile) {
-      await this._applyProceduralRing(ring.profile);
-      return;
-    }
-    const run = ++this._ringRun;
-    try {
-      const texture = await this.textureSystem.getRingLODTexture(
-        ring.textures ?? ringTexturePath(this.name),
-        ring.textureResolutions,
-        normalizedDistance
-      );
-      // Une intention plus récente (chargement initial contre LOD, ou deux paliers) a pris le relais : cette
-      // texture ne se pose pas. Elle n'est pas libérée ici (le cache partage l'objet avec une requête de même
-      // palier encore en vol) : le dernier appel s'en charge.
-      if (run !== this._ringRun) {
-        if (this._appliedTextures.get('ring') !== texture)
-          this._ringStale.add(texture);
-        return;
-      }
-      if (this._appliedTextures.get('ring') === texture) {
-        this._ringStale.delete(texture);
-        this._releaseRingStale(texture);
-        return;
-      }
-      const ringMesh = this.layers.get('ring');
-      if (!ringMesh) return;
-      texture.wrapS = THREE.ClampToEdgeWrapping;
-      texture.wrapT = THREE.RepeatWrapping;
-      const material = ringMesh.material as THREE.MeshStandardMaterial;
-      material.map = texture;
-      material.alphaMap = texture;
-      // Émissif piloté par l'albédo de l'anneau : un disque plat MeshStandard
-      // éclairé par la PointLight du Soleil reçoit la lumière en incidence rasante
-      // (≈ 0 diffus) → anneau quasi invisible. Les particules de glace réelles
-      // diffusent pourtant vivement. On ré-illumine donc l'anneau par sa propre
-      // texture en émissif ; l'ombre portée de la planète (shader) assombrit aussi
-      // ce terme pour garder l'arc occulté crédible.
-      material.emissive = new THREE.Color(0xffffff);
-      material.emissiveMap = texture;
-      material.emissiveIntensity = 0.6;
-      material.needsUpdate = true;
-      const previous = this._appliedTextures.get('ring');
-      this._appliedTextures.set('ring', texture);
-      if (previous && previous !== texture)
-        this.textureSystem.releaseCachedTexture(previous);
-      this._ringStale.delete(texture);
-      this._releaseRingStale(texture);
-    } catch {
-      Logger.warn(`[CelestialObject] Ring texture failed for ${this.name}`);
     }
   }
 
@@ -1510,6 +1475,7 @@ export default class CelestialObject {
         this._ringShadow.sunDirection.value,
         this._ringWorldPos
       );
+      this._denseRing?.update();
     }
 
     // Position monde du Soleil : alimente uMoonSunPos, dont dépendent TROIS masques — le
@@ -2110,8 +2076,7 @@ export default class CelestialObject {
           failed = true;
         }
       }
-      if (this.config.ring && !superseded())
-        await this._loadRingTexture(textureDistance);
+      if (this.config.ring && !superseded()) await this._loadRing();
     } catch {
       failed = true;
     } finally {
@@ -2438,6 +2403,8 @@ export default class CelestialObject {
     this._proceduralRing = undefined;
     this._dustRing?.dispose();
     this._dustRing = undefined;
+    this._denseRing?.dispose();
+    this._denseRing = undefined;
     this.layers.forEach((mesh) => {
       mesh.geometry?.dispose();
       const materials = Array.isArray(mesh.material)

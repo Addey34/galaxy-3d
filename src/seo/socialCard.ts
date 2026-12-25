@@ -16,7 +16,16 @@
  */
 
 /** Image brute non compressée — ce que produit `sharp(...).raw()`. */
+import { measuredRing } from '@/config/measuredRing';
+import { GLOBE_DISPLAY_RATIO } from '@/config/ringPhotometry';
+import {
+  coarsenProfile,
+  denseRingIoverF,
+  slantOpacity,
+  tauAt,
+} from '@/core/denseRing';
 import { isSphere, type Figure } from '@/core/ellipsoid';
+import type { BodyRingVisual } from './bodyLandingPage';
 
 export interface RawImage {
   data: Uint8Array | Uint8ClampedArray;
@@ -33,8 +42,8 @@ export const SPHERE_CENTER_X = 330;
 /**
  * Largeur occupée par un corps À ANNEAUX, bord externe à bord externe.
  *
- * Plus large que `SPHERE_SIZE` parce que l'anneau de Saturne s'étend à 2,2 rayons : à taille de
- * globe égale il déborderait sur le texte. C'est donc le GLOBE qui rétrécit — 123 px de rayon au
+ * Plus large que `SPHERE_SIZE` parce que les anneaux de Saturne s'étendent à 2,3 rayons : à taille de
+ * globe égale ils déborderaient sur le texte. C'est donc le GLOBE qui rétrécit — 115 px de rayon au
  * lieu de 220. Contre-intuitif à écrire, évident à l'écran : un lecteur reconnaît Saturne à ses
  * anneaux, pas à la taille de son disque, et l'ensemble reste plus large que n'importe quelle
  * autre vignette. Borné par le texte, qui commence à x = 620 : 330 + 270 = 600.
@@ -65,31 +74,33 @@ export const TEXT_LEFT = 620;
  * d'une valeur écrite ici : c'est la même représentation que la scène 3D, pas une deuxième.
  */
 export interface RingRender {
-  /** Profil radial : image large et courte, bord interne à gauche, externe à droite. */
-  texture: RawImage;
   /** Rayon interne, en rayons du corps. */
   innerRadius: number;
   /** Rayon externe, en rayons du corps. */
   outerRadius: number;
-  /** Opacité globale — 0,9 dans la scène 3D (`createRingMaterial`). */
-  opacity: number;
+  /** Profondeur optique normale et albédo linéaire à un rayon (en rayons du corps). */
+  at(radius: number): {
+    tau: number;
+    albedo: readonly [number, number, number];
+  };
 }
 
-/**
- * Poids de l'éclairage de l'anneau, repris de la scène 3D.
- *
- * Un disque plat éclairé par une lumière rasante reçoit un diffus proche de zéro : rendu
- * naïvement, l'anneau serait quasi invisible alors que les particules de glace réelles diffusent
- * vivement. `CelestialObject._loadRingTexture` corrige ça avec un terme émissif
- * (`emissiveIntensity = 0.6`) piloté par la texture elle-même ; on reprend le même partage ici,
- * sans quoi la vignette ne ressemblerait pas à ce que l'application montre.
- */
-const RING_EMISSIVE = 0.6;
-const RING_DIFFUSE = 0.55;
+/** Pas du profil sur la vignette : 260 km, un pixel du rendu au double. */
+const RING_STEPS_PER_PIXEL = 26;
 
-/** Résidu de lumière dans l'ombre portée — mêmes valeurs que le shader de l'anneau. */
-const RING_SHADOW_DIFFUSE = 0.08;
-const RING_SHADOW_EMISSIVE = 0.15;
+/** L'anneau mesuré d'un corps (`config/measuredRing`), celui que dessine aussi la scène 3D. */
+export function cardRing(ring: BodyRingVisual): RingRender {
+  const { profile, albedoAt } = measuredRing(ring.profile);
+  const coarse = coarsenProfile(profile, RING_STEPS_PER_PIXEL);
+  return {
+    innerRadius: ring.innerRadius,
+    outerRadius: ring.outerRadius,
+    at: (radius) => ({
+      tau: tauAt(coarse, radius * ring.radiusKm),
+      albedo: albedoAt(radius * ring.radiusKm),
+    }),
+  };
+}
 
 /**
  * Lumière venue d'en haut à gauche, très majoritairement de face : le terminateur tombe sur la
@@ -181,7 +192,6 @@ export function renderSphere(
   const tilt = ring ? (RING_TILT_DEG * Math.PI) / 180 : 0;
   const cosTilt = Math.cos(tilt);
   const sinTilt = Math.sin(tilt);
-  const ringSpan = ring ? ring.outerRadius - ring.innerRadius : 0;
 
   for (let py = 0; py < size; py++) {
     for (let px = 0; px < size; px++) {
@@ -278,18 +288,11 @@ export function renderSphere(
         const z = (-y * cosTilt) / sinTilt;
         const r = Math.hypot(x, y, z);
         if (r >= ring.innerRadius && r <= ring.outerRadius) {
-          const rgb = sampleBilinear(
-            ring.texture,
-            (r - ring.innerRadius) / ringSpan,
-            0.5
-          );
-          // L'app utilise la texture comme `alphaMap` : le noir de la division de Cassini est
-          // un TROU, pas un gris. Sans ça l'anneau serait une assiette opaque.
-          ringAlpha = (rgb[1] / 255) * ring.opacity;
+          const { tau, albedo } = ring.at(r);
+          // Vue en +Z : la hauteur de l'observateur au-dessus du plan est l'inclinaison elle-même.
+          ringAlpha = slantOpacity(tau, sinTilt);
           if (ringAlpha > 0) {
-            const normalDotLight = Math.abs(
-              cosTilt * LIGHT[1] + sinTilt * LIGHT[2]
-            );
+            const mu0 = cosTilt * LIGHT[1] + sinTilt * LIGHT[2];
             // Ombre CYLINDRIQUE du globe sur l'anneau, même critère que le shader de la
             // scène : côté nuit, et à moins d'un rayon de l'axe Soleil.
             const alongSun = x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2];
@@ -298,17 +301,19 @@ export function renderSphere(
               y - alongSun * LIGHT[1],
               z - alongSun * LIGHT[2]
             );
-            const shadow =
-              alongSun < 0 ? 1 - smoothstep(0.85, 1.05, perpDist) : 0;
-            const lit =
-              RING_DIFFUSE *
-                normalDotLight *
-                (1 - shadow * (1 - RING_SHADOW_DIFFUSE)) +
-              RING_EMISSIVE * (1 - shadow * (1 - RING_SHADOW_EMISSIVE));
+            const sunlit = alongSun < 0 ? smoothstep(0.99, 1.01, perpDist) : 1;
+            // Le mélange multiplie par l'opacité : on écrit la luminance de la matière.
+            const scale = (GLOBE_DISPLAY_RATIO * sunlit) / ringAlpha;
+            const light = denseRingIoverF(1, tau, {
+              phaseDeg: (Math.acos(LIGHT[2]) * 180) / Math.PI,
+              mu: sinTilt,
+              mu0: Math.abs(mu0),
+              lit: mu0 > 0,
+            });
             ringColor = [
-              toLinear(rgb[0]) * lit,
-              toLinear(rgb[1]) * lit,
-              toLinear(rgb[2]) * lit,
+              albedo[0] * light * scale,
+              albedo[1] * light * scale,
+              albedo[2] * light * scale,
             ];
             // Caméra en +Z : le z le plus grand est le plus proche. C'est ce test, et lui
             // seul, qui fait passer l'arc proche DEVANT le globe et cache l'arc lointain.

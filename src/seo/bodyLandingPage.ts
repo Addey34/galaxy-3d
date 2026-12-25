@@ -26,7 +26,8 @@
 import { frenchSpacing, frenchSpacingHtml } from '@/build/frenchSpacing';
 import { bodyFigure } from '@/config/bodyFigure';
 import type { Figure } from '@/core/ellipsoid';
-import { flattenBodies, modelPath, ringTexturePath } from '@/config/catalog';
+import { flattenBodies, modelPath } from '@/config/catalog';
+import { RING_STRUCTURES } from '@/config/ringStructures';
 import type {
   CelestialBodyConfig,
   CelestialConfig,
@@ -113,9 +114,11 @@ export interface BodyVisual {
   figure: Figure | null;
 }
 
-interface BodyRingVisual {
-  /** Profil radial de l'anneau, chemin depuis la racine du dépôt. */
-  texture: string;
+export interface BodyRingVisual {
+  /** Identifiant du profil mesuré (`config/measuredRing`). */
+  profile: string;
+  /** Rayon équatorial du corps, km. */
+  radiusKm: number;
   /** Rayon interne, en rayons du corps. */
   innerRadius: number;
   /** Rayon externe, en rayons du corps. */
@@ -176,7 +179,7 @@ export function bodyVisual(
         ? NEUTRAL_FALLBACK
         : rgbFromHex(config.fallbackColor),
     emissive: config.kind === 'star',
-    ring: bodyRingVisual(config, bodyName),
+    ring: bodyRingVisual(config),
     // Le chemin du catalogue est une URL servie (`/assets/...`) ; ici il faut un chemin de
     // DÉPÔT, parce que la vignette est fabriquée au build, avant qu'aucun serveur n'existe.
     model: config.model
@@ -188,26 +191,17 @@ export function bodyVisual(
 }
 
 /**
- * L'anneau du corps, s'il en a un.
- *
- * Le chemin de la texture passe par `ringTexturePath`, comme la scène 3D — le nommage a une
- * source unique et personne ne l'écrit à la main. La résolution suit la même règle que la
- * surface : le profil radial d'un anneau est une image large et courte, la 2k y suffit
- * largement pour 540 px de large.
+ * L'anneau du corps, s'il est dessiné depuis des mesures. Ceux d'Uranus et de Jupiter n'y sont pas : trop fins ou trop
+ * faibles pour une vignette.
  */
-function bodyRingVisual(
-  config: CelestialBodyConfig,
-  bodyName: string
-): BodyRingVisual | null {
-  const ring = config.ring;
-  if (!ring) return null;
-  const resolution = pickSurfaceResolution(ring.textureResolutions);
-  if (!resolution) return null;
-  const base = ring.textures ?? ringTexturePath(bodyName);
+function bodyRingVisual(config: CelestialBodyConfig): BodyRingVisual | null {
+  const structure = config.ring && RING_STRUCTURES[config.ring.profile];
+  if (!config.ring || !structure?.measured) return null;
   return {
-    texture: `public/assets/textures/${base}_${resolution}.jpg`,
-    innerRadius: ring.innerRadius,
-    outerRadius: ring.outerRadius,
+    profile: structure.measured.profile,
+    radiusKm: structure.planetRadiusKm,
+    innerRadius: config.ring.innerRadius,
+    outerRadius: config.ring.outerRadius,
   };
 }
 

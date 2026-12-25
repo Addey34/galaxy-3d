@@ -64,6 +64,11 @@ export interface CameraTarget {
    * caméra tourne avec lui près du sol. Sans réponse, la caméra ne co-tourne jamais.
    */
   getSpinQuaternion?(out: THREE.Quaternion): THREE.Quaternion;
+  /**
+   * Normale (monde) de la face ÉCLAIRÉE d'un anneau dense, ou rien. L'autre face est presque noire : une arrivée la
+   * montrait une demi-orbite de Saturne sur deux (depuis l'équinoxe de 2025, vue par le nord).
+   */
+  getLitRingNormal?(): THREE.Vector3 | null;
 }
 
 /**
@@ -364,7 +369,9 @@ export class CameraSystem {
     // l'angle 3/4 canonique. Évite l'arc parasite (« mouvement en trop ») quand on re-cible
     // un corps déjà bien cadré ou qu'on enchaîne des sélections proches. Le seuil 0.55
     // (~57°) garantit qu'on part d'une vue déjà largement diurne, pas côté nuit.
-    if (current.length() > 0.1 && current.dot(toSun) > 0.55) {
+    const litRing = this._target(bodyName)?.getLitRingNormal?.() ?? null;
+    const seesLitRing = !litRing || current.dot(litRing) > 0.1;
+    if (current.length() > 0.1 && current.dot(toSun) > 0.55 && seesLitRing) {
       return current;
     }
 
@@ -378,7 +385,7 @@ export class CameraSystem {
     return toSun
       .multiplyScalar(0.82)
       .addScaledVector(lateral, 0.45)
-      .addScaledVector(up, 0.35)
+      .addScaledVector(up, litRing && litRing.y < 0 ? -0.35 : 0.35)
       .normalize();
   }
 

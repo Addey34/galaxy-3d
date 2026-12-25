@@ -122,6 +122,18 @@
       "bytes": 21991,
       "sha256": "e4e378e58cc964198d38b377f626c28692466b5dd7beebc4b68a2b308f7880d7",
       "commit": "dd9e54928e0ac6198fedb3ac9b6b02fa52f4c3a0"
+    },
+    {
+      "path": "assets/textures/saturn/saturn_ring_1k.jpg",
+      "bytes": 5875,
+      "sha256": "16699f0badf8ab4f48beaab3e373d875336dcb846f5aa2ec22e56c25e7c16e1b",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/saturn/saturn_ring_2k.jpg",
+      "bytes": 18999,
+      "sha256": "76510e035d3fb95bbf07570726b94f4a78da064aff5c48a23647bebcb2653d4c",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
     }
   ],
   "replace": [

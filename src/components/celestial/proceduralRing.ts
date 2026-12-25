@@ -1,6 +1,6 @@
 /**
  * Texture d'anneau PROCÉDURALE (prototype prep GAL-PLANETARY-RINGS-001) : charge à la demande
- * (import dynamique depuis `CelestialObject._loadRingTexture`), donc hors démarrage.
+ * (import dynamique depuis `CelestialObject._loadRing`), donc hors démarrage.
  * Le profil est généré depuis `config/ringStructures` ; aucune image n'est livrée.
  */
 import * as THREE from 'three';

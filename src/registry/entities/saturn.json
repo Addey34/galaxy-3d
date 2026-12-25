@@ -19,12 +19,10 @@
     "orbitalColor": "0xe7d28d",
     "ring": {
       "bodyName": "saturn-ring",
-      "innerRadius": 1.5,
-      "outerRadius": 2.2,
-      "textureResolutions": [
-        "2k",
-        "1k"
-      ]
+      "innerRadius": 1.2344,
+      "outerRadius": 2.3396,
+      "profile": "saturn",
+      "dense": true
     },
     "textureResolutions": {
       "surface": [

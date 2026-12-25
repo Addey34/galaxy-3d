@@ -22,9 +22,7 @@ const make = (): CelestialObject =>
     removeUpdatable: () => {},
   } as unknown as AnimationSystem);
 const load = (o: CelestialObject, d = 250): Promise<void> =>
-  (
-    o as unknown as { _loadRingTexture(d: number): Promise<void> }
-  )._loadRingTexture(d);
+  (o as unknown as { _loadRing(d: number): Promise<void> })._loadRing(d);
 const alphaOf = (o: CelestialObject): THREE.Texture | null =>
   (
     (o as unknown as { layers: Map<string, THREE.Mesh> }).layers.get('ring')!

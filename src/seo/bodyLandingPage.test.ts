@@ -387,17 +387,15 @@ describe('vignette de partage', () => {
     const saturn = flattenBodies(CELESTIAL_CONFIG).get('saturn');
     expect(ringed[0]?.visual.ring?.innerRadius).toBe(saturn?.ring?.innerRadius);
     expect(ringed[0]?.visual.ring?.outerRadius).toBe(saturn?.ring?.outerRadius);
-    // Et le chemin passe par le nommage dérivé de la clé, comme partout ailleurs.
-    expect(ringed[0]?.visual.ring?.texture).toBe(
-      'public/assets/textures/saturn/saturn_ring_2k.jpg'
-    );
-    expect(
-      existsSync(resolve(process.cwd(), ringed[0]!.visual.ring!.texture))
-    ).toBe(true);
+    // Et le profil est celui que la scène mesure, pas une image à part.
+    expect(ringed[0]?.visual.ring).toMatchObject({
+      profile: 'saturn',
+      radiusKm: 60268,
+    });
   });
 
   it('garde l’anneau dans le cadre, à gauche du texte', () => {
-    // L'anneau s'étend à 2,2 rayons : c'est le GLOBE qui rétrécit, pas la carte qui s'élargit.
+    // L'anneau s'étend à 2,3 rayons : c'est le GLOBE qui rétrécit, pas la carte qui s'élargit.
     // Si cette borne saute, l'anneau passe sous le nom du corps et la vignette est illisible.
     expect(SPHERE_CENTER_X + RINGED_SPAN / 2).toBeLessThan(TEXT_LEFT);
     expect(SPHERE_CENTER_X - RINGED_SPAN / 2).toBeGreaterThan(16);

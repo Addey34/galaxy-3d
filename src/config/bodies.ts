@@ -13,12 +13,7 @@
  */
 import type { CelestialConfig } from '@/types';
 import { loadEntityCatalogue } from '@/registry/entities';
-import {
-  assertUniqueBodyNames,
-  deriveTextures,
-  forEachBody,
-  ringTexturePath,
-} from './catalog';
+import { assertUniqueBodyNames, deriveTextures, forEachBody } from './catalog';
 import { assertValidCelestialCatalog } from './catalogValidation';
 
 export const CELESTIAL_CONFIG: CelestialConfig = {
@@ -30,9 +25,6 @@ export const CELESTIAL_CONFIG: CelestialConfig = {
 // dans les fiches : c'est `catalog.texturePath` qui fait foi.
 forEachBody(CELESTIAL_CONFIG, ({ name, config }) => {
   config.textures = deriveTextures(name, config);
-  if (config.ring && !config.ring.textures) {
-    config.ring.textures = ringTexturePath(name);
-  }
 });
 
 // Fail-fast : un nom en doublon (corps ou satellite) écraserait silencieusement une entrée.

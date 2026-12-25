@@ -29,7 +29,7 @@ import { displayGain } from '@/config/displayAlbedo';
 
 /**
  * Crée toutes les couches applicables selon la config et les renvoie indexées par nom.
- * La couche `ring` a une texture chargée à part (voir CelestialObject._loadRingTexture).
+ * La couche `ring` est remplie à part (voir CelestialObject._loadRing).
  */
 /**
  * L'ellipsoïde publié du corps (ligne 45.3), rapporté à son rayon de rendu, ou `null` pour une

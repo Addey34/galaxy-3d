@@ -47,15 +47,21 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
 
 2. **CC BY 4.0: Solar System Scope, and ISAS/JAXA for `ryugu`.** Requires attribution; compatible with non-commercial and
    donation-supported use. Bodies (surface / cloud / normal / spec / lights / ring layers, incl.
-   8k variants): `mercury`, `venus`, `mars`, `moon`, `saturn` (ring only since 2026-11-26), `sun`,
+   8k variants): `mercury`, `venus`, `mars`, `moon`, `sun`,
    `stars` (`uranus` and `neptune` surfaces: Hubble OPAL since 2026-11-26, GAL-ATMOSPHERES-001; their
    former files stay served for earlier clients). Keep the "Solar System Scope (CC BY 4.0)" credit in the app. SUPERSEDED
    2026-11-26: the `jupiter` and `saturn` SURFACES are no longer Solar System Scope (see the Hubble OPAL
    entry below). **Note: `earth` is
    NASA and NOAA public domain (group 1 above), not Solar System Scope**, despite otherwise sharing this
-   provider with the rest of the planet set. `saturn/saturn_ring_8k.jpg` was regenerated on
-   2026-09-16 from the same Solar System Scope file (`8k_saturn_ring_alpha.png`): the previous
-   export had leaked white pixels from under the transparent inner edge.
+   provider with the rest of the planet set. Since 2026-12-25 the app no longer uses the Solar System
+   Scope picture of Saturn's rings (`saturn/saturn_ring_1k.jpg` and `_2k.jpg`, which stay served for
+   earlier clients): the rings are computed, see "Saturn's rings" below.
+
+   **Saturn's rings (since 2026-12-25): measurements, no picture.** `src/config/ringProfileSaturn.json` is
+   the transmission derived from the Voyager 2 photopolarimeter occultation of Delta Scorpii, 10 km
+   profile, volume VG_2801 of the NASA PDS Ring-Moon Systems Node. `src/config/ringPhotometry.ts` holds
+   brightness values averaged from tables 1 to 3 of Salo and French (2010),
+   DOI 10.1016/j.icarus.2010.07.002, Hubble observations.
 
    **`jupiter` and `saturn` surfaces (since 2026-11-26): Hubble OPAL, CC BY 4.0.** Global colour maps of
    the Outer Planet Atmospheres Legacy program (NASA/ESA Hubble Space Telescope, WFC3/UVIS), high-level

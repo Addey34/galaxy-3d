@@ -423,6 +423,25 @@ describe('CameraSystem.realignAfterPositionJump (ligne 45.9)', () => {
     expect(phaseDeg(unaligned, witness.group)).toBeGreaterThan(90);
   });
 
+  it('arrive du côté éclairé d’un anneau dense, au-dessus comme au-dessous', () => {
+    for (const side of [1, -1]) {
+      const normal = new THREE.Vector3(0.2, 0.95 * side, 0.1).normalize();
+      const body = {
+        ...bodyAt(58),
+        getLitRingNormal: () => normal,
+      } as ReturnType<typeof bodyAt>;
+      const cameraSystem = following(body);
+      const toCamera = cameraSystem.camera.position
+        .clone()
+        .sub(body.group.position);
+      expect(toCamera.dot(normal), `côté ${side}`).toBeGreaterThan(0);
+      expect(phaseDeg(cameraSystem, body.group)).toBeLessThan(60);
+    }
+    // Témoin : sans anneau, l'arrivée reste au-dessus du plan de l'écliptique.
+    const plain = bodyAt(58);
+    expect(following(plain).camera.position.y).toBeGreaterThan(0);
+  });
+
   it('relance l’approche si le saut tombe pendant le vol', () => {
     const body = bodyAt(58);
     const cameraSystem = new CameraSystem();
