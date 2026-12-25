@@ -25,6 +25,11 @@
   ],
   "tier": "free",
   "colorNature": "colorized",
+  "seen": {
+    "share": 0.7,
+    "probe": "Galileo",
+    "flyby": "1991-10-29"
+  },
   "review": {
     "status": "ready",
     "processing": "import-textures",

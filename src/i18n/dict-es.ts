@@ -573,7 +573,13 @@ export const es: Record<MessageKey, string> = {
   'bi.surfaceNote':
     'Este mapa es una instantánea de una atmósfera observada el {date}: muestra ese día, no la fecha de la escena.',
   'bi.surfaceNote.seen':
-    'Alrededor del {share} de esta superficie procede de imágenes de {probe}, tomadas en torno a su sobrevuelo del {date}. El resto, en su mayor parte de noche o fuera de la vista, tiene un tono uniforme: la media de la parte vista, sin detalle inventado.',
+    'Alrededor del {share} de esta superficie procede de imágenes de {probe}, tomadas en torno a su sobrevuelo del {date}.',
+  'bi.surfaceNote.seenLong':
+    'Alrededor del {share} de esta superficie procede de imágenes de {probe}.',
+  'bi.surfaceNote.rest':
+    'El resto, en su mayor parte de noche o fuera de la vista, tiene un tono uniforme, sin detalle inventado.',
+  'bi.surfaceNote.restEdges':
+    'El resto, en sombra, se completa a partir de sus bordes, sin detalle inventado.',
   'bi.surfaceNote.filled':
     'Las latitudes que no cubre se completan con el color medio medido de sus bordes, sin detalle inventado.',
   'bi.color.dated': 'Color: {nature}, {date}',

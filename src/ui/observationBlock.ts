@@ -30,8 +30,8 @@ import {
 } from '@/core/observationLinks';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
-import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
 import { craftModelById, CRAFT_MODELS } from '@/config/craftModels';
+import { seenSideDay } from '@/config/seenSide';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -115,8 +115,8 @@ export function setupObservationBlock(
   });
 
   const seenOf = (body: string): ObservationData['seen'] => {
-    const map = SURFACE_SEEN_BY_BODY.get(body);
-    return map ? { day: map.flyby, parent: PARENTS.get(body) ?? null } : null;
+    const day = seenSideDay(body);
+    return day ? { day, parent: PARENTS.get(body) ?? null } : null;
   };
 
   /**

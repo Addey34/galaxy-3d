@@ -28,6 +28,11 @@
   ],
   "tier": "free",
   "colorNature": "colorized",
+  "seen": {
+    "share": 0.87,
+    "probe": "Hayabusa2",
+    "rest": "edges"
+  },
   "review": {
     "status": "ready",
     "processing": "import-textures",

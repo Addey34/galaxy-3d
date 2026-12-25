@@ -4,9 +4,14 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { Body } from 'astronomy-engine';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { allBodies } from '@/config/catalog';
+import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
 import { PUBLISHED_ROTATIONS } from '@/config/datedRotation';
+import { seenSideDay } from '@/config/seenSide';
 import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 import { EphemerisService } from '@/core/EphemerisService';
+import flybys from '@/seo/flybyEvents.json';
 import snapshot from './factSources.snapshot.json';
 
 /**
@@ -694,4 +699,78 @@ describe('les lunes d’Uranus : la zone photographiée est celle que le Soleil 
       expect(lit / seen).toBeGreaterThan(0.95);
     }
   );
+});
+
+describe('le bouton « côté photographié » : à l’instant du passage, le Soleil éclaire ce que la sonde a vu', () => {
+  /**
+   * La fiche promet « le côté photographié par la sonde » (`config/seenSide.ts` dit à qui) : on compte, vue du Soleil, la part
+   * du disque éclairé qui n'est pas la teinte unie. Mesuré le 2026-12-25 : de 0,59 (Ariel) à 0,99 (Pluton) à l'instant du
+   * passage, et 0,00 ce jour-là pour les cinq lunes d'Uranus, dont le Soleil éclaire maintenant l'autre pôle.
+   */
+  const offered = [...SURFACE_SEEN_BY_BODY.keys()].flatMap((body) => {
+    const day = seenSideDay(body);
+    return day ? [[body, day] as const] : [];
+  });
+  const configs = new Map(
+    [...allBodies(CELESTIAL_CONFIG)].map((b) => [b.name, b])
+  );
+
+  it('huit mondes, ni Gaspra ni Lutetia', () => {
+    expect(offered.map(([body]) => body)).toEqual([
+      'ariel',
+      'charon',
+      'miranda',
+      'oberon',
+      'pluto',
+      'titania',
+      'triton',
+      'umbriel',
+    ]);
+  });
+
+  it.each(offered)('%s, le %s', async (body, day) => {
+    const W = 360;
+    const H = 180;
+    const img = await greyMap(smallestSurface(body), W, H);
+    // La teinte unie est la plus répandue de la carte.
+    const counts = new Array<number>(256).fill(0);
+    for (const v of img) counts[v]!++;
+    const plain = counts.indexOf(Math.max(...counts));
+    const parent = configs.get(body)!.parentName;
+    const at = flybys.events.find(
+      (e) =>
+        (e.body === body || e.body === parent) && e.closestAt.startsWith(day)
+    )!.closestAt;
+    const ephemeris = new EphemerisService();
+    const rotation = PUBLISHED_ROTATIONS.get(body)!;
+    const astro = { u: Body.Uranus, n: Body.Neptune, p: Body.Pluto }[
+      (parent === 'sun' || !parent ? body : parent)[0] as 'u' | 'n' | 'p'
+    ];
+    const seenByDay = (iso: string): number => {
+      const date = new Date(iso);
+      const north = ephemeris.getPublishedPole(rotation, date);
+      const meridian = ephemeris.getPublishedMeridian(rotation, date);
+      const east = north.clone().cross(meridian);
+      const sun = ephemeris.getHeliocentricAU(astro, date).negate().normalize();
+      let lit = 0;
+      let seen = 0;
+      for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) {
+          const lat = ((90 - (y + 0.5)) * Math.PI) / 180;
+          const lon = ((x + 0.5 - 180) * Math.PI) / 180;
+          const up =
+            Math.sin(lat) * north.dot(sun) +
+            Math.cos(lat) * Math.cos(lon) * meridian.dot(sun) +
+            Math.cos(lat) * Math.sin(lon) * east.dot(sun);
+          if (up <= 0) continue;
+          const weight = Math.cos(lat) * up;
+          lit += weight;
+          if (Math.abs(img[y * W + x]! - plain) > 1) seen += weight;
+        }
+      return seen / lit;
+    };
+    expect(seenByDay(at)).toBeGreaterThan(0.55);
+    if (parent === 'uranus')
+      expect(seenByDay('2026-12-25T00:00:00Z')).toBeLessThan(0.01);
+  });
 });

@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
@@ -151,7 +151,18 @@ describe('les cartes livrées', () => {
     expect(dark).toEqual([]);
   });
 
-  it.each([...SURFACE_SEEN_BY_BODY])(
+  /**
+   * Où la part unie ne se lit PAS sur l'image livrée ; leur part se confronte alors à la mesure écrite dans la fiche.
+   */
+  const NOT_READABLE: Record<string, string> = {
+    'churyumov-gerasimenko': 'un atlas du modèle, pas une carte',
+    ryugu: 'complétée depuis ses bords, sans teinte unie',
+    lutetia: 'un sol presque de la même teinte que le reste',
+  };
+
+  it.each(
+    [...SURFACE_SEEN_BY_BODY].filter(([body]) => !(body in NOT_READABLE))
+  )(
     '%s : la part unie de la carte est celle que la fiche annonce',
     async (body, seen) => {
       const map = (await surfaceOf(body))!;
@@ -178,7 +189,34 @@ describe('les cartes livrées', () => {
     }
   );
 
+  it('la part annoncée est celle que la fiche dit avoir mesurée', () => {
+    const checked: string[] = [];
+    for (const [body, seen] of SURFACE_SEEN_BY_BODY) {
+      const { review } = JSON.parse(
+        readFileSync(
+          `src/registry/products/textures/${body}-surface.json`,
+          'utf-8'
+        )
+      ) as { review: { note?: string } };
+      const written = review.note?.match(
+        /(\d+(?:,\d+)?) % de la surface mesuree/
+      )?.[1];
+      if (!written) continue;
+      const share = Number(written.replace(',', '.')) / 100;
+      expect(gapOf(share, seen.share), body).toBeLessThanOrEqual(0.0051);
+      checked.push(body);
+    }
+    for (const body of Object.keys(NOT_READABLE))
+      expect(checked, body).toContain(body);
+  });
+
   it('le jour du passage est celui que les trajectoires donnent', () => {
+    for (const body of ['gaspra', 'lutetia'])
+      expect(SURFACE_SEEN_BY_BODY.get(body)!.flyby, body).toBe(
+        flybys.events
+          .find((event) => event.body === body)!
+          .closestAt.slice(0, 10)
+      );
     const pluto = flybys.events.find(
       (event) => event.probe === 'new-horizons' && event.body === 'pluto'
     )!;
