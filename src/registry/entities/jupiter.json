@@ -21,8 +21,7 @@
       "bodyName": "jupiter-ring",
       "innerRadius": 1.7121,
       "outerRadius": 1.8058,
-      "profile": "jupiter",
-      "textureResolutions": []
+      "profile": "jupiter"
     },
     "textureResolutions": {
       "surface": [

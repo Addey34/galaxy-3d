@@ -160,8 +160,7 @@ public/assets/textures/
 │   ├── venus_surface_8k.jpg       (+ _4k, _2k, _1k)
 │   └── venus_atmosphere_4k.jpg    (+ _2k, _1k)
 ├── saturn/
-│   ├── saturn_surface_4k.jpg      (+ _2k, _1k)
-│   └── saturn_ring_8k.jpg         (bande radiale, ratio conservé)
+│   └── saturn_surface__opal_2025a_1k.jpg   (une observation datée par fichier ; les anneaux sont calculés)
 ├── callisto/
 │   └── callisto_surface_8k.jpg    (+ _4k, _2k, _1k)
 └── …                              (un dossier par corps du catalogue)

@@ -18,7 +18,6 @@ describe('structures d’anneaux publiées', () => {
       const ring = ringOf(id);
       if (isDrawable(structure)) {
         expect(ring?.profile, id).toBe(id);
-        expect(ring?.textureResolutions, id).toEqual([]);
         expect(ring!.innerRadius).toBeCloseTo(
           structure.span.innerKm / structure.planetRadiusKm,
           3
@@ -31,6 +30,12 @@ describe('structures d’anneaux publiées', () => {
         expect(ring, `${id} : sous 1/255, non instancié`).toBeUndefined();
       }
     }
+  });
+
+  it('chaque anneau du catalogue a sa structure publiée', () => {
+    for (const { name, config } of allBodies(CELESTIAL_CONFIG))
+      if (config.ring)
+        expect(RING_STRUCTURES[config.ring.profile], name).toBeDefined();
   });
 
   it('Uranus est dessinée par opacité, Jupiter par diffusion ; Neptune reste sous le seuil', () => {
@@ -85,6 +90,7 @@ describe('structures d’anneaux publiées', () => {
   });
 
   it('les rayons de référence sont ceux du catalogue', () => {
+    expect(RING_STRUCTURES['saturn']!.planetRadiusKm).toBe(60268);
     expect(RING_STRUCTURES['uranus']!.planetRadiusKm).toBe(25559);
     expect(RING_STRUCTURES['neptune']!.planetRadiusKm).toBe(24764);
     expect(RING_STRUCTURES['jupiter']!.planetRadiusKm).toBe(71492);

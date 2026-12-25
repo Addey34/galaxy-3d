@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import surfaceEditions from 'virtual:surface-edition-catalogue';
-import { allBodies, ringTexturePath, texturePath } from './catalog';
+import { allBodies, texturePath } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import type { TextureQuality, TextureResolutions } from '@/types';
 
@@ -26,7 +26,7 @@ describe('catalogue texture manifest', () => {
   it('references every local JPEG and every declared LOD', () => {
     const configured = new Set<string>();
 
-    for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
+    for (const { config } of allBodies(CELESTIAL_CONFIG)) {
       for (const [layer, rawBasePath] of Object.entries(
         config.textures ?? {}
       )) {
@@ -37,17 +37,6 @@ describe('catalogue texture manifest', () => {
           const path = assetPath(rawBasePath, quality);
           configured.add(resolve(path));
           expect(existsSync(path), `${layer}:${quality} -> ${path}`).toBe(true);
-        }
-      }
-
-      if (config.ring) {
-        for (const quality of config.ring.textureResolutions) {
-          const path = assetPath(
-            config.ring.textures ?? ringTexturePath(name),
-            quality
-          );
-          configured.add(resolve(path));
-          expect(existsSync(path), `ring:${quality} -> ${path}`).toBe(true);
         }
       }
     }

@@ -64,7 +64,7 @@ function baseName(body, layer, edition) {
 /**
  * Table d'import. Une entrée par (corps, couche).
  *  - body/layer : destination (`layer` = 'surface' | 'bump' | 'clouds' | 'atmosphere' |
- *                 'lights' | 'spec' | 'normalMap' | 'ring').
+ *                 'lights' | 'spec' | 'normalMap').
  *  - src        : fichier source brut (chemin absolu).
  *  - resolutions: paliers à générer (jamais > largeur source ; les trop grands sont ignorés).
  *  - fillHoles  : true = comble les zones noires (zones non imagées) par extension des bords.
@@ -363,14 +363,6 @@ const IMPORTS = [
     unobservedMarginDeg: 3,
     unobservedBandDeg: 2,
     ...OPAL,
-  },
-  {
-    body: 'saturn',
-    layer: 'ring',
-    src: `${V1}/saturn/saturn_ring_8k.png`,
-    resolutions: ['8k', '4k', '2k', '1k'],
-    fillHoles: false,
-    ...SSS,
   },
   {
     body: 'uranus',

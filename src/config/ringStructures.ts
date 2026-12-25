@@ -56,6 +56,11 @@ export interface RingStructure {
    * structure est dessinable même si 1 - exp(-tau) est sous le seuil de 1/255 : ce n'est pas une opacité.
    */
   readonly scattering?: { readonly table: string };
+  /**
+   * Anneau dense dessiné depuis un profil d'opacité MESURÉ (`components/celestial/denseRing`), pas depuis les bandes du
+   * tableau : elles ne disent alors que l'étendue de chaque région.
+   */
+  readonly measured?: { readonly profile: string };
   /** Composantes publiées que le disque ne dessine pas faute de modèle de diffusion justifié (bande + raison). */
   readonly undrawn?: readonly (PublishedRingBand & {
     readonly reason: string;
@@ -85,6 +90,41 @@ const bounded = (
   tau: number,
   tauKind: TauKind = 'published'
 ): PublishedRingBand => ({ feature, innerKm, outerKm, tau, tauKind });
+
+export const SATURN_RINGS: RingStructure = {
+  id: 'saturn',
+  planetRadiusKm: 60268,
+  // Le profil de Voyager 2 (`ringProfileSaturn.json`) : du vide sous l'anneau C au vide au-delà de l'anneau F.
+  span: { innerKm: 74395, outerKm: 141005 },
+  reflectance: 0.5,
+  reflectanceNote:
+    'inutilisée : la luminosité vient des mesures de Hubble (`ringPhotometry`), pas d’une réflectance',
+  sources: [
+    {
+      label:
+        'Voyager 2 PPS, occultation de delta Scorpii (PDS Ring-Moon Systems Node, VG_2801)',
+      url: 'https://pds-rings.seti.org/ringocc/',
+    },
+    {
+      label: 'Salo et French 2010 (luminosité par Hubble)',
+      url: 'https://doi.org/10.1016/j.icarus.2010.07.002',
+    },
+    {
+      label: 'PDS Ring-Moon Systems Node, Saturn rings (Colwell et al. 2009)',
+      url: 'https://pds-rings.seti.org/saturn/saturn_rings_table.html',
+    },
+  ],
+  // Le tableau donne des fourchettes ; le rendu ne lit pas ces profondeurs, il lit le profil mesuré.
+  bands: [
+    bounded('C Ring', 74491, 91975, 0.2, 'range-midpoint'),
+    bounded('B Ring', 91975, 117500, 2.7, 'range-midpoint'),
+    bounded('Cassini Division', 117500, 122050, 0.1, 'range-midpoint'),
+    bounded('A Ring', 122050, 136770, 0.7, 'range-midpoint'),
+    bounded('F Ring', 139826, 140612, 0.105, 'range-midpoint'),
+  ],
+  measured: { profile: 'saturn' },
+  notDrawn: ['ring.dust', 'ring.eccentric'],
+};
 
 export const URANUS_RINGS: RingStructure = {
   id: 'uranus',
@@ -225,6 +265,7 @@ export function isDrawable(structure: RingStructure): boolean {
 }
 
 export const RING_STRUCTURES: Readonly<Record<string, RingStructure>> = {
+  saturn: SATURN_RINGS,
   uranus: URANUS_RINGS,
   neptune: NEPTUNE_RINGS,
   jupiter: JUPITER_RINGS,

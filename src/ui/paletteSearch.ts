@@ -149,6 +149,13 @@ export function hitDetail(hit: SearchHit): string {
   }
 }
 
+/** Types dont le détail répète le titre de leur groupe. */
+const NAMED_BY_GROUP: ReadonlySet<SearchKind> = new Set([
+  'tour',
+  'lab',
+  'view',
+]);
+
 export function groupTitle(kind: SearchKind): string {
   return t(`search.group.${kind}`);
 }
@@ -189,7 +196,10 @@ export function renderHits(
     const detail = hitDetail(hit);
     if (detail) {
       const kindEl = document.createElement('span');
-      kindEl.className = 'palette-item-kind';
+      // Le titre du groupe dit déjà ce que c'est : à l'écran le nom garde toute la ligne, à l'oreille rien ne change.
+      kindEl.className = NAMED_BY_GROUP.has(hit.kind)
+        ? 'sr-only'
+        : 'palette-item-kind';
       kindEl.textContent = detail;
       button.append(kindEl);
     }

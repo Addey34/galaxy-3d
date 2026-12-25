@@ -25,20 +25,18 @@ const ROOT = resolve(import.meta.dirname, '..', '..', '..');
 describe('fiches de textures', () => {
   it('une fiche par couche, identifiants uniques', () => {
     const ids = TEXTURE_PRODUCTS.map((p) => p.id);
-    expect(ids.length).toBe(71);
+    expect(ids.length).toBe(70);
     expect(new Set(ids).size).toBe(ids.length);
     const keys = TEXTURE_PRODUCTS.map((p) => `${p.body}/${p.layer}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it('couvre chaque couche que le catalogue livre, anneaux compris', () => {
+  it('couvre chaque couche que le catalogue livre', () => {
     const known = new Set(TEXTURE_PRODUCTS.map((p) => `${p.body}/${p.layer}`));
     const missing: string[] = [];
     for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
       for (const layer of Object.keys(config.textures ?? {}))
         if (!known.has(`${name}/${layer}`)) missing.push(`${name}/${layer}`);
-      if (config.ring && !config.ring.profile && !known.has(`${name}/ring`))
-        missing.push(`${name}/ring`);
     }
     expect(missing).toEqual([]);
   });

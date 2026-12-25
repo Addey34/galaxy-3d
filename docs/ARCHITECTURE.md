@@ -3346,7 +3346,8 @@ Soleil et les lignes d'orbite, qui ne reçoivent pas de lumière, ne bougent plu
 entre corps d'un même champ (Saturne et ses lunes) sont gardés, le facteur étant commun. Le
 curseur de luminosité porte désormais SEUL l'exposition du rendu, et la caméra n'y écrit plus.
 Conséquence visible et assumée : les anneaux de Saturne, que l'exposition ×3 éclaircissait, se
-lisent sombres fin 2026, le Soleil les éclairant presque par la tranche.
+lisent sombres fin 2026, le Soleil les éclairant presque par la tranche. (SUPERSEDED 2026-12-25 pour la
+cause : l'image d'anneau était multipliée par elle-même ; voir § « Les anneaux de Saturne, dessinés depuis des mesures ».)
 
 **Mesuré après** (même protocole, médiane de la partie ÉCLAIRÉE du disque, qui ne dépend pas de la
 phase sous laquelle on le voit) : Cérès 34, les troyens Patrocle 36 et Eurybate 39, la Lune 47,
@@ -4290,23 +4291,23 @@ vers un 404, et l'aperçu de partage tombe silencieusement sur rien.
 
 ### L'anneau
 
-Un corps dont le catalogue déclare `ring` (Saturne, et elle seule aujourd'hui) est rendu
-différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
+Un corps dont l'anneau est dessiné depuis des mesures (`ringStructures.measured` : Saturne, et elle seule
+aujourd'hui) est rendu différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
 
 - **La vue est inclinée de 20°** (`RING_TILT_DEG`). Sans inclinaison, la carte équirectangulaire
   est projetée sans basculement : le plan équatorial est vu par la tranche et l'anneau sort en
   trait. C'est un CHOIX DE COMPOSITION, pas l'ouverture réelle des anneaux à une date donnée —
   ne pas le relire comme une donnée physique. Le même angle incline le globe ET l'anneau, sinon
   les deux ne décrivent plus le même équateur.
-- **Le globe rétrécit, la carte ne s'élargit pas.** L'anneau va à 2,2 rayons : à taille de globe
+- **Le globe rétrécit, la carte ne s'élargit pas.** L'anneau va à 2,3 rayons : à taille de globe
   égale il passerait sous le texte. `RINGED_SPAN` (540 px) borne le système entier, contre 440
   pour un corps nu, et un test tient la marge avec `TEXT_LEFT`.
 - **L'occultation se décide par pixel.** L'anneau est intersecté en tant que plan ; l'arc dont le
   z est supérieur à celui de la surface passe devant, l'autre disparaît derrière. C'est cette
   seule asymétrie qui fait lire l'image en trois dimensions.
 - **Les paramètres viennent du catalogue et de la scène 3D**, jamais de valeurs écrites dans la
-  vignette : rayons de `config.ring`, opacité et partage diffus/émissif de `createRingMaterial`
-  et `_loadRingTexture`, ombre cylindrique du globe reprise du shader de l'anneau. La vignette
+  vignette : rayons de `config.ring`, opacité et lumière de `config/measuredRing` et `core/denseRing`
+  (depuis le 2026-12-25), ombre cylindrique du globe reprise du shader de l'anneau. La vignette
   décrit la même représentation que la scène, elle n'en invente pas une seconde.
 - **Rendu au double puis réduit.** L'ellipse et sa découpe sur le globe sont des bords
   géométriques francs, très visiblement crénelés sinon. Un corps sans anneau garde le rendu
@@ -9742,7 +9743,7 @@ Quatre points, chacun avec sa mesure ; ce qui n'a pas été démontré n'a pas �
 
 ## Les anneaux d'Uranus, de Neptune et de Jupiter (GAL-PLANETARY-RINGS-001)
 
-**Principe** : le moteur d'anneaux de Saturne est réutilisé tel quel (`createRingLayer`, `createRingMaterial` avec l'ombre de la planète, plan = équateur donc l'inclinaison de 97,77 degrés d'Uranus est déjà juste). Seule la SOURCE de la carte d'opacité change : une fiche dont `ring.profile` est posé n'a PAS d'image (`textureResolutions: []`, gardé par `catalogValidation`), son profil radial est généré dans le morceau `proceduralRing` (chargé à la demande, `NON_BOOT_CHUNKS`) par `core/ringProfile` depuis `config/ringStructures`. Opacité = 1 - exp(-tau) (incidence normale), jamais un réglage ; 8192 texels, couverture intégrée par texel, mipmaps ; bandes qui se recouvrent = transmissions multipliées. Les rayons de la fiche sont DÉRIVÉS de la structure (`ringStructures.test.ts`). La sonde `?debug-perf` estime désormais les octets d'une texture par sa chaîne de niveaux EXACTE (le coefficient 4/3 se trompait de 33 % sur une bande de 8192 x 1 : 65 532 o reçus, 43 691 estimés, test `gpuMemory`).
+**Principe** : le moteur d'anneaux de Saturne est réutilisé tel quel (`createRingLayer`, `createRingMaterial` avec l'ombre de la planète, plan = équateur donc l'inclinaison de 97,77 degrés d'Uranus est déjà juste). Seule la SOURCE de la carte d'opacité change (depuis le 2026-12-25 plus aucun anneau n'a d'image, `profile` est obligatoire) : le profil radial est généré dans le morceau `proceduralRing` (chargé à la demande, `NON_BOOT_CHUNKS`) par `core/ringProfile` depuis `config/ringStructures`. Opacité = 1 - exp(-tau) (incidence normale), jamais un réglage ; 8192 texels, couverture intégrée par texel, mipmaps ; bandes qui se recouvrent = transmissions multipliées. Les rayons de la fiche sont DÉRIVÉS de la structure (`ringStructures.test.ts`). La sonde `?debug-perf` estime désormais les octets d'une texture par sa chaîne de niveaux EXACTE (le coefficient 4/3 se trompait de 33 % sur une bande de 8192 x 1 : 65 532 o reçus, 43 691 estimés, test `gpuMemory`).
 
 **Données** : lignes des tableaux du Nœud Anneaux du PDS relues en HTML BRUT le 2026-12-06 (`pds-rings.seti.org/{uranus,neptune,jupiter}/*_rings_table.html`, qui citent Nicholson et al. 2018, Porco et al. 1995, de Pater et al. 2018, Burns et al. 1999). Une bande est une ligne recopiée ; ce que le tableau donne en fourchette ou en borne est marqué `tauKind` (Epsilon d'Uranus « 0,5 à 2,3 » : 1,4 est un PARAMÈTRE DE REPRÉSENTATION ; Le Verrier « <100 » km et Anneau principal de Jupiter « < 8e-6 » : bornes supérieures ; Adams « 0,003 à 0,1 » : la borne basse hors arcs). La réflectance (0,05) est un paramètre de représentation, PAS une mesure : l'albédo n'a pas été relu à la source primaire (Karkoschka 2001 à lire).
 
@@ -9756,7 +9757,19 @@ Quatre points, chacun avec sa mesure ; ce qui n'a pas été démontré n'a pas �
 
 Voir le commentaire de `ci.yml` (propriétaire du raisonnement) : 337,7 min de tests normalisés au 7763 ; 14 machines = pire 24,2 min (au-dessus du seuil de 24), 15 = 22,6, 16 = 21,3. `scripts/e2e-durations.mjs` attribue maintenant les tests hébergés par `tourPlayerSupport.ts` aux specs `tourRegistryEven/Odd` (`HOSTED_SPECS`, testé). Aucun seuil ni garde touché.
 
-**Cycle de vie de la texture d'anneau procédurale (finalisation CTO)** : l'objet en est propriétaire (`_proceduralRing`) : une génération, réutilisée par chaque appel du LOD, promesse partagée pour les appels simultanés, résultat tardif jeté si le corps est détruit (garde du maillage, `_disposed`), `dispose()` la libère ; Saturne garde son mécanisme (`_ringRun`, `_ringStale`, `TextureSystem`) intact. Mesuré dans le navigateur (`?debug-perf`, 4 cycles saturn/earth/uranus avec descente et remontée) : `main` 67 -> 68 textures puis constant, branche 68 -> 69 puis constant (une texture de 65 532 o de plus, aucune accumulation, géométries constantes). Tests : `CelestialObject.proceduralRing.test.ts` (la garde `_disposed` de l'import tardif est redondante avec celle du maillage, donc non falsifiable seule ; la libération l'est).
+**Cycle de vie de la texture d'anneau procédurale (finalisation CTO)** : l'objet en est propriétaire (`_proceduralRing`) : une génération, réutilisée par chaque appel du LOD, promesse partagée pour les appels simultanés, résultat tardif jeté si le corps est détruit (garde du maillage, `_disposed`), `dispose()` la libère ; Saturne gardait alors son mécanisme (`_ringRun`, `_ringStale`, `TextureSystem`), supprimé le 2026-12-25. Mesuré dans le navigateur (`?debug-perf`, 4 cycles saturn/earth/uranus avec descente et remontée) : `main` 67 -> 68 textures puis constant, branche 68 -> 69 puis constant (une texture de 65 532 o de plus, aucune accumulation, géométries constantes). Tests : `CelestialObject.proceduralRing.test.ts` (la garde `_disposed` de l'import tardif est redondante avec celle du maillage, donc non falsifiable seule ; la libération l'est).
+
+## Les anneaux de Saturne, dessinés depuis des mesures
+
+**Le défaut corrigé (2026-12-25)** : l'image d'anneau (Solar System Scope) était tendue de 1,5 à 2,2 rayons alors que les anneaux vont de 1,24 (bord interne de C) à 2,27 (bord externe de A), et servait à la fois de couleur et d'opacité, donc multipliée par elle-même : des anneaux au mauvais endroit et presque noirs. Il n'y a plus d'image d'anneau dans le dépôt ; les deux fichiers restent servis aux anciens clients (`retain` de `scripts/static-origin-publication.json`).
+
+**Deux mesures, un modèle.** L'opacité vient de l'occultation de delta Scorpii vue par Voyager 2 (`pnpm rings:generate` → `config/ringProfileSaturn.json`, un octet de transmission normale par pas ; cinq bords francs publiés servent de témoins, sinon rien n'est écrit). La luminosité vient des tableaux 1 à 3 de Salo et French 2010 (`config/ringPhotometry`) : l'albédo de C, de B et de A est CHERCHÉ pour que le modèle rende Hubble, jamais tapé. Le modèle (`core/denseRing`) est la diffusion simple (Chandrasekhar ; Salo et French, éq. 6) avec la loi de phase de Dones et al. 1993 ; un seul albédo par anneau et par couleur rend les cinq inclinaisons à 5 % près sur A et C, à 16 % près sur B. `config/ringPhotometry.test.ts` refait ces comparaisons.
+
+**Deux paramètres de représentation, déclarés.** La division de Cassini n'est pas dans les tableaux de Hubble : son albédo est placé entre ceux de C et de A selon les fourchettes de la NSSDCA (`CASSINI_BETWEEN_C_AND_A`). Le globe de Saturne n'est pas affiché à son I/F mais selon la convention des textures : les anneaux reçoivent le même rapport (`GLOBE_DISPLAY_RATIO`, recalculé par un test depuis la carte livrée), sinon ils brilleraient trop à côté de lui.
+
+**Dans la scène** (`components/celestial/denseRing.ts`, morceau à la demande) : le nuanceur de l'anneau choisit la face éclairée ou non, l'opacité vers l'œil 1 - exp(-tau/mu) et l'ombre du globe aplati avec la pénombre du Soleil ; celui du globe reçoit l'ombre des anneaux, exp(-tau/mu0). Les deux lisent les mêmes uniformes. L'anneau est demandé après la rafale du démarrage et reste caché jusqu'à ses mesures. À l'arrivée, la caméra se place du côté éclairé (`getLitRingNormal`, `CameraSystem._threeQuarterView`) : au sud depuis l'équinoxe de 2025. Un saut de date fait tourner la direction du Soleil mais pas le pôle : `realignAfterPositionJump` refait donc l'arrivée si personne n'a touché la vue, ou si la face éclairée serait perdue ; une caméra posée côté sombre y reste. Sans cela un lien daté vers Saturne montrait les anneaux par la tranche (vu en CI le 2026-12-25, `render cost of saturn-explo`). La vignette de partage lit le même profil (`config/measuredRing`).
+
+**Ce que le rendu ne montre pas** : la diffusion multiple (anneaux un peu trop sombres à grand angle de phase), le sursaut d'opposition, les sillages de gravité, la variation d'albédo à l'intérieur d'un anneau (B paraît uniforme), la lumière renvoyée par la planète, l'excentricité des bords (une seule coupe, de 1981). Uranus garde son rendu par réflectance : l'albédo de ses particules n'a pas pu être relu à la source.
 
 ## L'anneau principal de Jupiter, rendu par diffusion (GAL-DUST-RINGS-001)
 

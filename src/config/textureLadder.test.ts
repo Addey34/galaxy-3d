@@ -123,12 +123,6 @@ function declaredLayers(): {
           edition: config.textureEditions?.[layer as keyof TextureResolutions],
         });
     }
-    if (config.ring?.textureResolutions?.length)
-      out.push({
-        body: name,
-        layer: 'ring',
-        tiers: [...config.ring.textureResolutions],
-      });
   }
   // Les éditions SECONDAIRES d'une couche (GAL-ATMOSPHERES-001) : déclarées par la fiche du registre, pas
   // par le catalogue (qui ne porte que l'édition par défaut), et livrées elles aussi.

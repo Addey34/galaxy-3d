@@ -471,12 +471,6 @@ const CARD_TEXTURE_WIDTH = 1024;
 const CARD_TEXTURE_HEIGHT = 512;
 
 /**
- * Opacité de l'anneau, reprise de `createRingMaterial()` dans `src/config/layerConfig.ts`.
- * La vignette doit ressembler à ce que l'application montre, pas à une seconde interprétation.
- */
-const RING_OPACITY = 0.9;
-
-/**
  * Une page d'atterrissage statique par corps — `dist/jupiter/index.html` — plus le sitemap
  * complet. Le POURQUOI et les contraintes vivent dans `src/seo/bodyLandingPage.ts` ; ici on ne
  * fait que de l'entrée/sortie.
@@ -863,16 +857,7 @@ function bodyLandingPages() {
                 visual.displayGain
               )
             : null;
-          // Le profil d'anneau est déjà une image large et courte (2048 × 125) : la relire
-          // telle quelle, la redimensionner écraserait justement les fines divisions.
-          const ring = visual.ring
-            ? {
-                texture: await loadRaw(visual.ring.texture),
-                innerRadius: visual.ring.innerRadius,
-                outerRadius: visual.ring.outerRadius,
-                opacity: RING_OPACITY,
-              }
-            : null;
+          const ring = visual.ring ? card.cardRing(visual.ring) : null;
 
           // Un corps à anneaux est rendu au DOUBLE puis réduit : l'ellipse de l'anneau et sa
           // découpe sur le globe sont des bords géométriques francs, très visiblement crénelés

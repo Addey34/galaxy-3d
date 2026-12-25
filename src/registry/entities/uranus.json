@@ -21,8 +21,7 @@
       "bodyName": "uranus-ring",
       "innerRadius": 1.0486,
       "outerRadius": 2.0502,
-      "profile": "uranus",
-      "textureResolutions": []
+      "profile": "uranus"
     },
     "textureResolutions": {
       "surface": [

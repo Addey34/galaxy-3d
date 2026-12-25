@@ -547,7 +547,7 @@ export interface ShippedTextureLayer {
 
 /**
  * Toutes les couches de texture que le catalogue charge réellement : chaque couche déclarée
- * dans `textureResolutions` avec au moins une résolution, plus l'anneau.
+ * dans `textureResolutions` avec au moins une résolution.
  */
 export function shippedTextureLayers(
   config: CelestialConfig
@@ -559,8 +559,6 @@ export function shippedTextureLayers(
     ))
       if (Array.isArray(resolutions) && resolutions.length > 0)
         layers.push({ body, layer });
-    if (cfg.ring && cfg.ring.textureResolutions.length > 0)
-      layers.push({ body, layer: 'ring' });
   }
   return layers;
 }
@@ -617,7 +615,6 @@ const LAYER_LABELS: Record<string, DocText> = {
     es: 'máscara tierra/océano',
     'pt-BR': 'máscara terra/oceano',
   },
-  ring: { en: 'ring', fr: 'anneau', es: 'anillo', 'pt-BR': 'anel' },
 };
 
 /** La même date à la minute : un segment de survol couvre quelques jours, pas des années. */

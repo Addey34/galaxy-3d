@@ -20,6 +20,7 @@ import {
   forEachBody,
   ILLUSTRATIVE_SURFACES,
 } from '@/config/catalog';
+import { measuredRing } from '@/config/measuredRing';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import {
   INTERSTELLAR_OBJECTS,
@@ -789,6 +790,8 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         locale
       )
     : '?';
+  // Les anneaux de Saturne : le pas du profil livré.
+  const ringStepKm = measuredRing('saturn').profile.stepKm;
   if (saturnRadii === null)
     throw new Error('methodology : rayons de Saturne absents du relevé');
 
@@ -847,6 +850,11 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         fr: `Un globe est dessiné comme l’ellipsoïde que décrivent ses trois rayons publiés, lus dans le même noyau NAIF que les modèles de rotation, et non comme une sphère : ${flattened} corps sont ainsi aplatis ou allongés, Saturne de ${saturnFlattening} % de l’équateur au pôle.${fittedSentence('fr')} Chaque point de la surface est poussé le long de sa direction depuis le centre : une carte garde sa latitude planétocentrique, et un marqueur ou un carreau streamé tombe sur la texture qu’il décrit. Les corps aux trois rayons égaux, ou sans rayons publiés, restent des sphères.`,
         es: `Un globo se dibuja como el elipsoide que describen sus tres radios publicados, leídos en el mismo núcleo NAIF que los modelos de rotación, y no como una esfera: ${flattened} cuerpos quedan así achatados o alargados, Saturno un ${saturnFlattening} % del ecuador al polo.${fittedSentence('es')} Cada punto de la superficie se desplaza a lo largo de su dirección desde el centro, de modo que un mapa conserva su latitud planetocéntrica, y un marcador o una tesela transmitida cae sobre la textura que describe. Los cuerpos con tres radios iguales, o sin radios publicados, siguen siendo esferas.`,
         'pt-BR': `Um globo é desenhado como o elipsoide que os seus três raios publicados descrevem, lidos no mesmo núcleo NAIF que os modelos de rotação, e não como uma esfera: ${flattened} corpos ficam assim achatados ou alongados, Saturno em ${saturnFlattening} % do equador ao polo.${fittedSentence('pt-BR')} Cada ponto da superfície é deslocado ao longo da sua direção a partir do centro, de modo que um mapa conserva a sua latitude planetocêntrica, e um marcador ou um ladrilho transmitido cai sobre a textura que descreve. Os corpos com três raios iguais, ou sem raios publicados, continuam esferas.`,
+      })}</p><p>${L({
+        en: `Saturn’s rings are drawn from measurements, not from a picture. How much light they let through, every ${ringStepKm} km, is what Voyager 2 recorded on 26 August 1981 while the star Delta Scorpii passed behind them. How bright they are, and their colour, is set on the Hubble measurements of Salo and French (2010), one value per ring. The scene then computes the light sent to the camera on either face, sunlit or not, and the shadows the globe and the rings cast on each other. Left out: light scattered several times inside the rings, their sudden brightening when the Sun is right behind you, and their clumps and slightly oval edges, which a single cut cannot show.`,
+        fr: `Les anneaux de Saturne sont dessinés à partir de mesures, pas d’une image. La lumière qu’ils laissent passer, tous les ${ringStepKm} km, est celle que Voyager 2 a relevée le 26 août 1981 pendant que l’étoile Delta Scorpii passait derrière eux. Leur luminosité et leur couleur sont calées sur les mesures de Hubble de Salo et French (2010), une valeur par anneau. La scène calcule ensuite la lumière renvoyée vers la caméra sur chaque face, éclairée ou non, et les ombres que le globe et les anneaux se font l’un à l’autre. Ce qui manque : la lumière diffusée plusieurs fois dans les anneaux, leur sursaut d’éclat quand le Soleil est juste derrière vous, et leurs grumeaux et bords légèrement ovales, qu’une seule coupe ne peut pas montrer.`,
+        es: `Los anillos de Saturno se dibujan a partir de mediciones, no de una imagen. La luz que dejan pasar, cada ${ringStepKm} km, es la que registró la Voyager 2 el 26 de agosto de 1981 mientras la estrella Delta Scorpii pasaba por detrás. Su brillo y su color se ajustan a las mediciones del Hubble de Salo y French (2010), un valor por anillo. La escena calcula después la luz enviada hacia la cámara en cada cara, iluminada o no, y las sombras que el globo y los anillos se proyectan entre sí. Lo que falta: la luz dispersada varias veces dentro de los anillos, su aumento repentino de brillo cuando el Sol está justo detrás de usted, y sus grumos y bordes ligeramente ovalados, que un solo corte no puede mostrar.`,
+        'pt-BR': `Os anéis de Saturno são desenhados a partir de medições, não de uma imagem. A luz que deixam passar, a cada ${ringStepKm} km, é a que a Voyager 2 registrou em 26 de agosto de 1981 enquanto a estrela Delta Scorpii passava por trás deles. O brilho e a cor são ajustados às medições do Hubble de Salo e French (2010), um valor por anel. A cena calcula depois a luz enviada para a câmera em cada face, iluminada ou não, e as sombras que o globo e os anéis projetam um no outro. O que falta: a luz espalhada várias vezes dentro dos anéis, o aumento repentino de brilho quando o Sol está bem atrás de você, e seus grumos e bordas levemente ovais, que um único corte não pode mostrar.`,
       })}</p>`
     )
   );

@@ -171,11 +171,10 @@ interface RingConfig {
   bodyName: string;
   innerRadius: number;
   outerRadius: number;
-  textureResolutions: TextureQuality[];
-  /** Chemin de base ; dérivé de la clé du corps si absent (`{body}/{body}_ring`). */
-  textures?: string;
-  /** Identifiant d'une structure publiée (`config/ringStructures`) : l'anneau est généré, pas une image. */
-  profile?: string;
+  /** Identifiant d'une structure publiée (`config/ringStructures`) : l'anneau est généré, aucun n'est une image. */
+  profile: string;
+  /** Assez opaque pour avoir une face sombre : la caméra arrive du côté que le Soleil éclaire. */
+  dense?: boolean;
 }
 
 /**

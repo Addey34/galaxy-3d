@@ -423,6 +423,79 @@ describe('CameraSystem.realignAfterPositionJump (ligne 45.9)', () => {
     expect(phaseDeg(unaligned, witness.group)).toBeGreaterThan(90);
   });
 
+  it('arrive du côté éclairé d’un anneau dense, au-dessus comme au-dessous', () => {
+    for (const side of [1, -1]) {
+      const normal = new THREE.Vector3(0.2, 0.95 * side, 0.1).normalize();
+      const body = {
+        ...bodyAt(58),
+        getLitRingNormal: () => normal,
+      } as ReturnType<typeof bodyAt>;
+      const cameraSystem = following(body);
+      const toCamera = cameraSystem.camera.position
+        .clone()
+        .sub(body.group.position);
+      expect(toCamera.dot(normal), `côté ${side}`).toBeGreaterThan(0);
+      expect(phaseDeg(cameraSystem, body.group)).toBeLessThan(60);
+    }
+    // Témoin : sans anneau, l'arrivée reste au-dessus du plan de l'écliptique.
+    const plain = bodyAt(58);
+    expect(following(plain).camera.position.y).toBeGreaterThan(0);
+  });
+
+  it('retrouve la face éclairée des anneaux après un saut, sauf si on regardait l’autre', () => {
+    const pole = new THREE.Vector3(0.45, 0.89, 0).normalize();
+    /** Hauteur de la caméra au-dessus de la face éclairée, en sinus. */
+    const litHeight = (cameraSystem: CameraSystem, body: THREE.Group) => {
+      const side = Math.sign(-body.position.dot(pole));
+      return (
+        cameraSystem.camera.position
+          .clone()
+          .sub(body.position)
+          .normalize()
+          .dot(pole) * side
+      );
+    };
+    const saturn = () => {
+      const body = bodyAt(58);
+      return Object.assign(body, {
+        getLitRingNormal: () =>
+          pole
+            .clone()
+            .multiplyScalar(Math.sign(-body.group.position.dot(pole))),
+      });
+    };
+    for (let degrees = 10; degrees < 360; degrees += 10) {
+      if (degrees === 90 || degrees === 270) continue; // équinoxe : pas de face éclairée
+      const body = saturn();
+      const cameraSystem = following(body);
+      expect(litHeight(cameraSystem, body.group)).toBeGreaterThan(0.1);
+      const angle = THREE.MathUtils.degToRad(degrees);
+      body.group.position.set(93 * Math.cos(angle), 0, 93 * Math.sin(angle));
+      cameraSystem.realignAfterPositionJump();
+      expect(
+        litHeight(cameraSystem, body.group),
+        `saut de ${degrees}°`
+      ).toBeGreaterThan(0.1);
+      expect(phaseDeg(cameraSystem, body.group)).toBeLessThan(60);
+      // Que les positions arrivent avant ou après la caméra, la vue est la même.
+      const settled = following(body);
+      expect(
+        cameraSystem.camera.position.distanceTo(settled.camera.position),
+        `vue après un saut de ${degrees}°`
+      ).toBeLessThan(1e-4);
+    }
+    // La caméra posée exprès du côté sombre y reste.
+    const body = saturn();
+    const cameraSystem = following(body);
+    const side = Math.sign(-body.group.position.dot(pole));
+    cameraSystem.camera.position
+      .copy(body.group.position)
+      .addScaledVector(pole, -6 * side);
+    body.group.position.set(58 * Math.cos(0.2), 0, 58 * Math.sin(0.2));
+    cameraSystem.realignAfterPositionJump();
+    expect(litHeight(cameraSystem, body.group)).toBeLessThan(-0.5);
+  });
+
   it('relance l’approche si le saut tombe pendant le vol', () => {
     const body = bodyAt(58);
     const cameraSystem = new CameraSystem();

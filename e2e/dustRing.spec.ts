@@ -59,9 +59,55 @@ test('Jupiter : le bloc de l’anneau dit le modèle, le relevé et la vue assis
   expect(errors).toEqual([]);
 });
 
-test('Saturne : pas de bloc d’anneau de poussière', async ({ page }) => {
-  await openCard(page, 'saturn');
+test('Saturne : pas de bloc d’anneau de poussière, et des anneaux clairs à l’arrivée', async ({
+  page,
+}) => {
+  // Un nuanceur refusé par la carte graphique ne se voit qu'ici : three.js l'écrit dans la console.
+  const errors: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error' && m.text().includes('THREE'))
+      errors.push(m.text());
+  });
+  // L'anneau reste caché jusqu'à ses mesures, posées dès l'arrivée de ce morceau.
+  const measuredRing = page.waitForResponse(
+    (response) => /(celestial|assets)\/denseRing/.test(response.url()),
+    { timeout: 90_000 }
+  );
+  // 2017 : les anneaux ouverts à 27 degrés, éclairés par le nord.
+  await openCard(page, 'saturn&debug-perf&date=2017-07-01T00:00:00Z');
   await expect(page.locator('.bi-ring')).toBeHidden();
+  await page.waitForFunction(() => 'perfProbe' in window);
+  await measuredRing;
+  // Surface claire de l'image avec les anneaux, sur la même sans eux : 2,5 (mesuré le 2026-12-25) ; 1,0
+  // avec des anneaux noirs, 1,3 vus par la tranche.
+  const gain = (): Promise<number> =>
+    page.evaluate(async () => {
+      const probe = (
+        window as unknown as {
+          perfProbe: { setVisibleByName(name: string, on: boolean): unknown };
+        }
+      ).perfProbe;
+      const litArea = async (): Promise<number> => {
+        for (let i = 0; i < 2; i++)
+          await new Promise((done) => requestAnimationFrame(done));
+        const copy = document.createElement('canvas');
+        copy.width = 400;
+        copy.height = 225;
+        const context = copy.getContext('2d')!;
+        context.drawImage(document.querySelector('canvas')!, 0, 0, 400, 225);
+        const { data } = context.getImageData(0, 0, 400, 225);
+        let lit = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i]! > 45) lit++;
+        return lit;
+      };
+      const natural = await litArea();
+      probe.setVisibleByName('saturn_ring', false);
+      const without = await litArea();
+      probe.setVisibleByName('saturn_ring', true);
+      return natural / Math.max(without, 1);
+    });
+  await expect.poll(gain, { timeout: 60_000 }).toBeGreaterThan(1.7);
+  expect(errors).toEqual([]);
 });
 
 test('en français à 390 px : aucun débordement', async ({ page }) => {

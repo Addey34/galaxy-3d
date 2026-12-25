@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { allBodies, ringTexturePath } from './catalog';
+import { allBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import type { TextureQuality, TextureResolutions } from '@/types';
 import { textureReviews } from '@/registry/products';
@@ -62,9 +62,6 @@ describe('catalogue texture integrity', () => {
           true
         );
       }
-      // Un anneau GÉNÉRÉ (`profile`) n'a pas d'image à documenter : sa source est la structure publiée.
-      if (config.ring && !config.ring.profile)
-        expect(REVIEW_KEYS.has(`${name}/ring`)).toBe(true);
     }
   });
 
@@ -82,16 +79,6 @@ describe('catalogue texture integrity', () => {
           `${name}:${layer} has no resolution declaration`
         ).toBeDefined();
         assertQualityChain(name, layer, basePath, resolutions ?? []);
-      }
-
-      const ring = config.ring;
-      if (ring && !ring.profile) {
-        assertQualityChain(
-          name,
-          'ring',
-          ring.textures ?? ringTexturePath(name),
-          ring.textureResolutions
-        );
       }
     }
   });

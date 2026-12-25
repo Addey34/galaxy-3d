@@ -11,6 +11,7 @@ import {
   renderSphere,
   renderShape,
   type RawImage,
+  type RingRender,
   withDisplayGain,
 } from './socialCard';
 
@@ -223,21 +224,14 @@ describe('anneau de la vignette', () => {
   const MID = RING_SIZE / 2;
 
   /** Profil uniforme : toute variation observée vient donc de la géométrie ou de la lumière. */
-  const strip = (level: number): RawImage => {
-    const width = 64;
-    const height = 4;
-    const data = new Uint8Array(width * height * 3).fill(level);
-    return { data, width, height, channels: 3 };
-  };
-
-  const ring = {
-    texture: strip(255),
+  const uniform = (tau: number): RingRender => ({
     innerRadius: INNER,
     outerRadius: OUTER,
-    opacity: 0.9,
-  };
+    at: () => ({ tau, albedo: [0.6, 0.6, 0.6] }),
+  });
+  const ring = uniform(5);
   /** Même géométrie, anneau totalement transparent : isole la contribution de l'anneau. */
-  const invisibleRing = { ...ring, texture: strip(0) };
+  const invisibleRing = uniform(0);
 
   const withRing = renderSphere(null, GREY, RING_SIZE, false, ring);
   const withoutRing = renderSphere(null, GREY, RING_SIZE, false, invisibleRing);
@@ -371,9 +365,8 @@ describe('anneau de la vignette', () => {
     expect(flatBelowCentre[2]).toBeGreaterThan(flatBelowCentre[0]);
   });
 
-  it('n’allume pas l’anneau là où la texture est noire', () => {
-    // La texture sert d'`alphaMap`, comme dans la scène 3D : le noir est un TROU. Sans ça la
-    // division de Cassini serait un trait gris et l'anneau une assiette opaque.
+  it('n’allume pas l’anneau là où il n’y a pas de matière', () => {
+    // Un vide est un TROU, comme dans la scène 3D : sans ça l'anneau serait une assiette opaque.
     expect(at(withoutRing, -1.9, 0)[3]).toBe(0);
   });
 

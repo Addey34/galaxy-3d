@@ -765,18 +765,6 @@
     },
     {
       "body": "saturn",
-      "layer": "ring",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.00276
-      },
-      "bytes": 24874
-    },
-    {
-      "body": "saturn",
       "layer": "surface",
       "edition": "opal_2018a",
       "shipped": [

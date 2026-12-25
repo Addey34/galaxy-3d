@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
-import { allBodies, texturePath, ringTexturePath } from '@/config/catalog';
+import { allBodies, texturePath } from '@/config/catalog';
 import { assertValidCelestialCatalog } from '@/config/catalogValidation';
 import { APP_SETTINGS } from '@/config/engine';
 import { bodyDynamics } from '@/config/gravity';
@@ -171,7 +171,7 @@ describe('budget du démarrage : famille « éphémérides »', () => {
  *     déclare un `loadPriority`, au palier `low` s'il est livré ;
  *   - `CelestialObject` appelle `_loadAllTextures` pour CHAQUE corps (immédiatement s'il a un
  *     `loadPriority`, sinon en veille), et y demande chaque couche déclarée à la distance
- *     normalisée 100 ; puis `_loadRingTexture` demande l'anneau à la distance 250.
+ *     normalisée 100. Un anneau n'est jamais une image.
  *
  * Vérifié contre un vrai navigateur le 2026-09-26 : cette dérivation rend EXACTEMENT les 60
  * fichiers de palier plancher que la production demande, plus rien, plus les deux raffinements
@@ -249,14 +249,6 @@ function bootTextureLayers(): BootTextureDerivation {
             `« ${bootTierForFarLayer(declared)} ». Le modèle a cessé de décrire le code.`
         );
       record(name, layer, basePath, declared);
-    }
-    if (config.ring?.textureResolutions?.length) {
-      record(
-        name,
-        'ring',
-        config.ring.textures ?? ringTexturePath(name),
-        config.ring.textureResolutions
-      );
     }
   }
   return { layers: [...seen.values()], problems };

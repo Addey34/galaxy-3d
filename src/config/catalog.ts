@@ -103,11 +103,6 @@ export function deriveTextures(
   return out as TextureConfig;
 }
 
-/** Chemin de base d'une texture d'anneau : `{body}/{body}_ring`. */
-export function ringTexturePath(bodyName: string): string {
-  return texturePath(bodyName, 'ring');
-}
-
 export interface BodyEntry {
   name: string;
   config: CelestialBodyConfig;
