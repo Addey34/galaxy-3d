@@ -140,14 +140,15 @@ export function setupTourPlayer(
   expedition: TourExpeditionHost
 ): TourPlayer {
   const helpPopover = document.getElementById('help-popover');
-  if (!helpPopover)
+  const slot = document.getElementById('help-tours');
+  if (!helpPopover || !slot)
     return { start: () => Promise.resolve(false), dispose: () => {} };
 
   const startButton = document.createElement('button');
   startButton.type = 'button';
   startButton.className = 'stour-start';
   startButton.setAttribute('aria-expanded', 'false');
-  helpPopover.append(startButton);
+  slot.append(startButton);
 
   const picker = document.createElement('div');
   picker.className = 'stour-picker';
@@ -168,7 +169,7 @@ export function setupTourPlayer(
     picker.append(btn);
     return { entry, btn, heading };
   });
-  helpPopover.append(picker);
+  slot.append(picker);
 
   const backdrop = document.createElement('div');
   backdrop.className = 'stour-backdrop';
@@ -880,13 +881,6 @@ export function setupTourPlayer(
 
   startButton.addEventListener('click', () => {
     picker.hidden = !picker.hidden;
-    if (picker.hidden) return;
-    // Sur petit écran c'est l'aide entière qui défile, et la liste s'ouvre sous son bouton, donc hors de vue : on y va.
-    if (getComputedStyle(helpPopover).overflowY !== 'auto') return;
-    helpPopover.scrollTop +=
-      startButton.getBoundingClientRect().top -
-      helpPopover.getBoundingClientRect().top -
-      8;
   });
   for (const { entry, btn } of pickerButtons) {
     btn.addEventListener('click', () => void request(entry.id, true));

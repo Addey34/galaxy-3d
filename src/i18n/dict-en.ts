@@ -98,6 +98,8 @@ export const en = {
   'nav.search': 'Search bodies, places, missions, instruments and flybys',
   'dock.tools.aria': 'Tools',
   'speed.aria': 'Simulation speed',
+  'speed.tick.year': 'y',
+  'speed.tick.day': 'd',
   // Plafond de vitesse mesuré (lot 17, phase 17D) : la date reste exacte, et c'est le curseur
   // qui renonce. La note n'apparaît que lorsque le lien ne soutient PAS la vitesse demandée.
   'speed.limited': 'limited by your connection',
@@ -324,7 +326,7 @@ export const en = {
   'tour.step.help.text': 'Check the help page for more information.',
 
   // ── Tours guidés scénarisés ──
-  'tours.start': 'Scripted tours',
+  'tours.start': 'Guided tours',
   'tours.pause': 'Pause',
   'tours.resume': 'Resume',
   'tours.next': 'Next',

@@ -41,7 +41,12 @@ export function setupLangSwitch(): void {
   // propriétaire, donc, et le HTML ne porte que le libellé court que l'œil lit.
   btns.forEach((b) => {
     const locale = b.dataset.locale;
-    if (isLocale(locale)) b.setAttribute('aria-label', LOCALE_ENDONYM[locale]);
+    // Le sigle affiché fait partie du nom : à la commande vocale on demande ce qu'on lit (« ES »).
+    if (isLocale(locale))
+      b.setAttribute(
+        'aria-label',
+        `${LOCALE_ENDONYM[locale]} (${b.textContent!.trim()})`
+      );
   });
 
   const sync = (): void => {

@@ -84,6 +84,13 @@ canvas {
   display: block;
 }
 
+/* CE QUI PORTE `hidden` NE S'AFFICHE PAS, quoi que dise sa classe. Sans cette ligne, le moindre `display: flex` l'emporte
+   sur l'attribut : le défaut est revenu élément par élément (liste des corps, liste des visites, intitulé de la lumière de
+   lecture sans son curseur), et chaque fois un test qui lisait l'attribut restait vert (2026-12-25). */
+[hidden] {
+  display: none !important;
+}
+
 /* PAS DE ZOOM DE PAGE PAR DOUBLE TAP, NI PAR FOCUS D'UN CHAMP (signalé le 2026-10-23, mesuré).
    Le double tap sur un bouton ou une fenêtre zoomait la page entière, et un zoom ainsi obtenu ne
    se défait pas sans recharger : la scène et ses commandes de déplacement sortent de l'écran.
@@ -819,6 +826,26 @@ button {
   right: var(--edge-x);
   width: min(20rem, calc(100vw - 2 * var(--edge)));
   max-height: calc(100vh - var(--control-h) - 4 * var(--edge));
+}
+
+/* Les visites guidées, sous le titre de l'aide : à la fin du panneau, elles étaient derrière tous les crédits, à plus de
+   2 000 px sous l'ouverture sur un téléphone (mesuré le 2026-12-25). La hauteur est réservée : les boutons arrivent avec
+   leur module, après l'ouverture, et ne doivent pas pousser ce que l'on s'apprête à toucher. */
+.help-tours {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: 2.25rem;
+  padding: 0 var(--sp-3) var(--sp-3);
+}
+.help-tours > button {
+  flex: 1 1 auto;
+  min-height: 2.25rem;
+  font-size: 0.8rem;
+}
+.help-tours > .stour-picker {
+  flex: 1 0 100%;
 }
 
 /* Le corps de la surface Réglages est son SEUL défileur (cf. `.oo-table`) : ses sections
@@ -3201,13 +3228,37 @@ body.is-capturing #loader {
   }
   /* Réglages : quatre onglets dont deux dépassent 650 px de contenu. À 46 vh l'onglet Image
      montrait les seules couches ; à 68 vh il montre aussi la luminosité, sans recouvrir la
-     scène que les gestes ne ferment pas. Le plafond d'ancrage reste la borne. */
-  .surface--settings {
+     scène que les gestes ne ferment pas. Le plafond d'ancrage reste la borne. L'aide, qui porte
+     la liste des visites, a la même hauteur. */
+  .surface--settings,
+  .surface--help {
     max-height: min(
       68vh,
       40rem,
       var(--surface-anchor-max-height, 100vh)
     ) !important;
+  }
+}
+
+/* Téléphones étroits : à largeur fixe et centrée, la barre du temps mordait sur « Explo » (4 px à 375, 12 px à 360,
+   16 px à 320). Elle prend la place qui reste entre ses deux voisins, un peu à droite du centre. Dès 390 px elle tient
+   sans mordre et reste centrée (`e2e/opticalZoom.spec.ts`). */
+@media (max-width: 389px) {
+  .dock--bottom {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .time-bar {
+    justify-self: start;
+    width: min(15rem, 100%);
+  }
+}
+@media (max-width: 340px) {
+  .mode-btn {
+    min-width: 2.75rem;
+    padding: var(--sp-1);
+  }
+  .tb-readout {
+    padding-inline: 0;
   }
 }
 

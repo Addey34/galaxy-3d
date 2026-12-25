@@ -106,6 +106,7 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'tr.unit.min': 'nombre + symbole de la minute',
   'tr.unit.hour': 'nombre + symbole de l’heure',
   'tr.unit.day': 'nombre + symbole du jour (d en anglais, espagnol, portugais)',
+  'speed.tick.day': 'symbole du jour (d en anglais, espagnol, portugais)',
   // Un jour julien, un référentiel et une incertitude : la phrase n'a pas de mot à traduire.
   'tr.t0Value':
     'JD + référentiel + incertitude, sans mot à traduire en es et pt-BR',

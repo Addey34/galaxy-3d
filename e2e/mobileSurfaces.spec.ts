@@ -66,3 +66,37 @@ test('on a phone, the body card and the body list leave every dock uncovered', a
   expect(scroll).toBeGreaterThan(client);
   expect(client).toBeGreaterThan(200);
 });
+
+/**
+ * LA BARRE DU BAS (2026-12-25) : à largeur fixe et centrée, celle du temps mordait sur « Explo » de 4 px à 375 px de
+ * large, de 12 à 360 et de 16 à 320. Jugée dépliée aussi. Dès 390 px elle reste centrée (`opticalZoom.spec.ts`).
+ */
+for (const [width, locale] of [
+  [320, 'fr'],
+  [360, 'pt-BR'],
+  [375, 'es'],
+] as const) {
+  test(`the time bar leaves the mode buttons and full screen alone (${width} px, ${locale})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 640 });
+    await page.addInitScript((value) => {
+      localStorage.setItem('ssv-locale', value);
+    }, locale);
+    await page.goto('/');
+    await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+    for (const expanded of [false, true]) {
+      if (expanded) {
+        await page.locator('#time-readout').click();
+        await expect(page.locator('#time-input')).toBeVisible();
+      }
+      const bar = await rect(page, '#time-panel');
+      for (const neighbour of ['#mode-controls', '#fullscreen-btn'])
+        expect(
+          overlaps(bar, await rect(page, neighbour)),
+          `barre du temps sur ${neighbour}, dépliée : ${expanded}`
+        ).toBe(false);
+      expect(bar.right - bar.left).toBeGreaterThan(180);
+    }
+  });
+}

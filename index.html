@@ -823,11 +823,11 @@
                 data-i18n-aria="speed.aria"
               />
               <div class="tb-speed-ticks" aria-hidden="true">
-                <span>◀ y</span>
-                <span>d</span>
+                <span>◀ <span data-i18n="speed.tick.year">y</span></span>
+                <span data-i18n="speed.tick.day">d</span>
                 <span>1:1</span>
-                <span>d</span>
-                <span>y ▶</span>
+                <span data-i18n="speed.tick.day">d</span>
+                <span><span data-i18n="speed.tick.year">y</span> ▶</span>
               </div>
             </div>
             <div class="tb-datetime">
@@ -983,7 +983,7 @@
     </div>
 
     <!-- ─── Fiche d'un corps ───────────────────────────────────────────────── -->
-    <aside
+    <div
       id="body-info"
       class="surface surface--info"
       role="dialog"
@@ -1147,10 +1147,10 @@
         <p class="bi-credit" hidden></p>
         <a class="bi-more" target="_blank" rel="noopener noreferrer" hidden></a>
       </div>
-    </aside>
+    </div>
 
     <!-- ─── Réglages d'affichage (noms, orbites) ───────────────────────────── -->
-    <aside
+    <div
       id="orbit-options"
       class="surface surface--settings"
       role="dialog"
@@ -1386,10 +1386,10 @@
           </p>
         </section>
       </div>
-    </aside>
+    </div>
 
     <!-- ─── Couches météo (nuages / pluie / vent / température) ─────────────── -->
-    <aside
+    <div
       id="weather-layers"
       class="surface surface--settings"
       role="dialog"
@@ -1614,10 +1614,10 @@
           </ul>
         </details>
       </div>
-    </aside>
+    </div>
 
     <!-- ─── Événements terrestres ──────────────────────────────────────────── -->
-    <aside
+    <div
       id="earth-events"
       class="surface surface--settings"
       role="dialog"
@@ -1671,10 +1671,10 @@
           >
         </p>
       </div>
-    </aside>
+    </div>
 
     <!-- ─── Aide & crédits ─────────────────────────────────────────────────── -->
-    <aside
+    <div
       id="help-popover"
       class="surface surface--help"
       role="dialog"
@@ -1703,6 +1703,8 @@
           </svg>
         </button>
       </header>
+      <!-- Les deux boutons de visite et leur liste, posés ici par `ui/guidedTour` et `ui/tourPlayer` à leur arrivée. -->
+      <div id="help-tours" class="help-tours"></div>
       <div class="surface-body">
         <p class="help-explore">
           <a
@@ -2022,7 +2024,7 @@
           </dl>
         </div>
       </div>
-    </aside>
+    </div>
 
     <!-- Scrim : ferme la surface contextuelle ouverte au clic hors surface
          (surtout utile pour les feuilles en bas d'écran sur mobile). -->
