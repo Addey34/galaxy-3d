@@ -3416,6 +3416,52 @@
           "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
+      },
+      "gaspra": {
+        "naifId": 9511010,
+        "system": null,
+        "rotation": {
+          "poleRaDeg": [
+            9.47,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            26.7,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 83.67,
+          "pmRateDegPerDay": 1226.911485,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "lutetia": {
+        "naifId": 2000021,
+        "system": null,
+        "rotation": {
+          "poleRaDeg": [
+            52,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            12,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 94,
+          "pmRateDegPerDay": 1057.7515,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
       }
     }
   },

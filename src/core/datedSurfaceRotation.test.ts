@@ -6,7 +6,10 @@ import {
   DATED_ROTATION_BODIES,
   PUBLISHED_ROTATIONS,
 } from '@/config/datedRotation';
-import { PUBLISHED_ROTATION_BODIES } from '@/config/publishedRotationBodies';
+import {
+  MAP_FRAMES,
+  PUBLISHED_ROTATION_BODIES,
+} from '@/config/publishedRotationBodies';
 import snapshot from '@/config/factSources.snapshot.json';
 import { horizonsServiceFromDisk } from './horizonsTestFixture';
 import { OrbitalMechanics } from './OrbitalMechanics';
@@ -431,6 +434,8 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
     );
     for (const [name, { model, angles }] of PUBLISHED_ROTATIONS) {
       const { rotation, system } = published[name]!;
+      // Ida et Lutetia sont écrites dans le repère de leur carte : Horizons les confronte ci-dessous.
+      if (name in MAP_FRAMES) continue;
       expect(model.poleRaDeg).toEqual(rotation.poleRaDeg);
       expect(model.pmDeg).toBe(rotation.pmDeg);
       expect(model.nutPrecPm ?? null).toEqual(rotation.nutPrecPm);
@@ -450,6 +455,15 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
     ['eros', '2000-02-14T15:33:00Z', 58.572107, 86.065464, 14.35687084],
     ['eros', '2000-07-24T00:00:00Z', 331.829068, -60.210129, 6.4032727],
     ['eros', '2001-02-12T19:44:00Z', 91.206308, -89.358327, 17.58630478],
+    ['gaspra', '1991-10-29T22:26:00Z', 339.945498, 20.970797, 22.8288671],
+    ['gaspra', '2005-01-14T09:00:00Z', 156.840922, -9.74483, 26.07393198],
+    ['gaspra', '2026-12-24T00:00:00Z', 12.389631, 85.796857, 25.04022782],
+    ['ida', '1993-08-28T16:48:00Z', 321.592245, -73.914003, 29.90512564],
+    ['ida', '2005-01-14T09:00:00Z', 348.405708, -61.577794, 30.96938859],
+    ['ida', '2026-12-24T00:00:00Z', 229.649204, -2.298391, 23.87191375],
+    ['lutetia', '2010-07-10T15:40:00Z', 134.659295, 61.96528, 25.34091732],
+    ['lutetia', '2005-01-14T09:00:00Z', 173.950641, -84.230604, 16.17188242],
+    ['lutetia', '2026-12-24T00:00:00Z', 105.492422, 9.807479, 23.48560914],
   ])(
     '%s, %s : le point subsolaire est celui d’Horizons',
     (name, iso, lon, latGraphic, lightMinutes) => {
@@ -458,15 +472,23 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
         ceres: [482.1, 445.94],
         vesta: [284.62, 226.33],
         eros: [17, 5.5],
+        gaspra: [9.1, 4.4],
+        ida: [26.8, 7.6],
+        lutetia: [62, 46.5],
       }[name]!;
-      const latitude = Math.atan(Math.tan(latGraphic * D) * (c! / a!) ** 2) / D;
+      // Horizons parle dans le repère de l'UAI. La carte d'Ida met le nord à l'opposé (latitude et longitude changent de
+      // signe), celle de Lutetia a son méridien origine 164,7° plus à l'ouest.
+      const flipped = name === 'ida' ? -1 : 1;
+      const latitude =
+        (flipped * Math.atan(Math.tan(latGraphic * D) * (c! / a!) ** 2)) / D;
+      const longitude = flipped * lon + (name === 'lutetia' ? 164.7 : 0);
       const date = new Date(Date.parse(iso) - lightMinutes * 60_000);
       const seen = sceneSubsolar(
         name,
         date,
         service.getHeliocentricAU(name, date)!.clone().negate().normalize()
       );
-      expect(Math.abs(wrap180(seen.longitudeDeg - lon))).toBeLessThan(1);
+      expect(Math.abs(wrap180(seen.longitudeDeg - longitude))).toBeLessThan(1);
       expect(Math.abs(seen.latitudeDeg - latitude)).toBeLessThan(0.1);
     }
   );

@@ -1,7 +1,10 @@
 import { Body } from 'astronomy-engine';
 import type { IauRotationModel, NutationAngles } from '@/core/iauPole';
 import snapshot from './factSources.snapshot.json';
-import { PUBLISHED_ROTATION_BODIES } from './publishedRotationBodies';
+import {
+  MAP_FRAMES,
+  PUBLISHED_ROTATION_BODIES,
+} from './publishedRotationBodies';
 
 /**
  * Les corps dont la PHASE de rotation propre est dérivée de la date (modèle IAU : pôle et angle de
@@ -55,6 +58,30 @@ const NAIF = (
 ).naifRotation;
 
 /**
+ * Le même mouvement, écrit dans le repère de la carte livrée (`MAP_FRAMES`). Pôle opposé : l'axe et le nœud d'où se compte W
+ * changent de sens et le méridien origine ne bouge pas, donc W devient 180° − W et tourne à l'envers.
+ */
+export function inMapFrame(
+  model: IauRotationModel,
+  frame: (typeof MAP_FRAMES)[string] | undefined
+): IauRotationModel {
+  if (!frame) return model;
+  const shifted = {
+    ...model,
+    pmDeg: (model.pmDeg ?? 0) + (frame.meridianShiftDeg ?? 0),
+  };
+  if (!frame.northFlipped) return shifted;
+  return {
+    ...shifted,
+    poleRaDeg: shifted.poleRaDeg.map((c, k) => (k === 0 ? c + 180 : c)),
+    poleDecDeg: shifted.poleDecDeg.map((c) => -c),
+    pmDeg: 180 - shifted.pmDeg,
+    pmRateDegPerDay: -shifted.pmRateDegPerDay,
+    pmQuadDegPerDay2: -(shifted.pmQuadDegPerDay2 ?? 0),
+  };
+}
+
+/**
  * Les corps de `publishedRotationBodies.ts`, leur modèle LU dans le relevé du noyau NAIF `pck00011.tpc`, jamais recopié.
  *
  * Sans pôle, un corps penche de la bonne obliquité dans une direction arbitraire : le pôle sud de Vesta
@@ -69,12 +96,15 @@ export const PUBLISHED_ROTATIONS: ReadonlyMap<string, PublishedRotation> =
       return [
         name,
         {
-          model: {
-            ...rotation,
-            nutPrecRa: rotation.nutPrecRa ?? undefined,
-            nutPrecDec: rotation.nutPrecDec ?? undefined,
-            nutPrecPm: rotation.nutPrecPm ?? undefined,
-          },
+          model: inMapFrame(
+            {
+              ...rotation,
+              nutPrecRa: rotation.nutPrecRa ?? undefined,
+              nutPrecDec: rotation.nutPrecDec ?? undefined,
+              nutPrecPm: rotation.nutPrecPm ?? undefined,
+            },
+            MAP_FRAMES[name]
+          ),
           angles: NAIF.systems[String(system)] ?? [],
         },
       ];

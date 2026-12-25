@@ -11,6 +11,7 @@ import { PUBLISHED_ROTATIONS } from '@/config/datedRotation';
 import { seenSideDay } from '@/config/seenSide';
 import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 import { EphemerisService } from '@/core/EphemerisService';
+import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import flybys from '@/seo/flybyEvents.json';
 import snapshot from './factSources.snapshot.json';
 
@@ -704,8 +705,8 @@ describe('les lunes d’Uranus : la zone photographiée est celle que le Soleil 
 describe('le bouton « côté photographié » : à l’instant du passage, le Soleil éclaire ce que la sonde a vu', () => {
   /**
    * La fiche promet « le côté photographié par la sonde » (`config/seenSide.ts` dit à qui) : on compte, vue du Soleil, la part
-   * du disque éclairé qui n'est pas la teinte unie. Mesuré le 2026-12-25 : de 0,59 (Ariel) à 0,99 (Pluton) à l'instant du
-   * passage, et 0,00 ce jour-là pour les cinq lunes d'Uranus, dont le Soleil éclaire maintenant l'autre pôle.
+   * du disque éclairé qui n'est pas la teinte unie. Mesuré le 2026-12-25 : de 0,59 (Ariel, Lutetia) à 0,99 (Pluton) à l'instant
+   * du passage, et 0,00 ce jour-là pour les cinq lunes d'Uranus, dont le Soleil éclaire maintenant l'autre pôle.
    */
   const offered = [...SURFACE_SEEN_BY_BODY.keys()].flatMap((body) => {
     const day = seenSideDay(body);
@@ -714,11 +715,14 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   const configs = new Map(
     [...allBodies(CELESTIAL_CONFIG)].map((b) => [b.name, b])
   );
+  const horizons = horizonsServiceFromDisk();
 
-  it('huit mondes, ni Gaspra ni Lutetia', () => {
+  it('dix mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
       'charon',
+      'gaspra',
+      'lutetia',
       'miranda',
       'oberon',
       'pluto',
@@ -743,15 +747,22 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
     )!.closestAt;
     const ephemeris = new EphemerisService();
     const rotation = PUBLISHED_ROTATIONS.get(body)!;
-    const astro = { u: Body.Uranus, n: Body.Neptune, p: Body.Pluto }[
-      (parent === 'sun' || !parent ? body : parent)[0] as 'u' | 'n' | 'p'
-    ];
+    // Le Soleil vu d'une lune est celui de sa planète, à moins d'un dixième de degré.
+    const planet = { uranus: Body.Uranus, neptune: Body.Neptune }[parent ?? ''];
     const seenByDay = (iso: string): number => {
       const date = new Date(iso);
       const north = ephemeris.getPublishedPole(rotation, date);
       const meridian = ephemeris.getPublishedMeridian(rotation, date);
       const east = north.clone().cross(meridian);
-      const sun = ephemeris.getHeliocentricAU(astro, date).negate().normalize();
+      const sun = (
+        planet
+          ? ephemeris.getHeliocentricAU(planet, date)
+          : horizons
+              .getHeliocentricAU(parent === 'pluto' ? 'pluto' : body, date)!
+              .clone()
+      )
+        .negate()
+        .normalize();
       let lit = 0;
       let seen = 0;
       for (let y = 0; y < H; y++)

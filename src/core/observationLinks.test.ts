@@ -130,7 +130,13 @@ describe('les relations, lues dans les fichiers livrés', () => {
       expect([body, parent], body).toContain(pass[1]);
       passes[pass[1]] = (passes[pass[1]] ?? 0) + 1;
     }
-    expect(passes).toEqual({ uranus: 5, neptune: 1, pluto: 2 });
+    expect(passes).toEqual({
+      uranus: 5,
+      neptune: 1,
+      pluto: 2,
+      gaspra: 1,
+      lutetia: 1,
+    });
     // Un jour où aucune sonde n'est passée, ou pas d'index : aucun lien, plutôt qu'un instant inventé.
     const wrong = { day: '1986-01-23', parent: 'uranus' };
     for (const over of [
