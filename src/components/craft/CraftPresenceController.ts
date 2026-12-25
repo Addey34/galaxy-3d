@@ -384,6 +384,33 @@ export function createPresenceController(
       if (changed) m.needsUpdate = true;
     });
   };
+  /** La direction du Soleil vue de l'engin (`craftPos` à jour) : sa position réelle, sinon l'origine de la scène. */
+  const towardSun = (): THREE.Vector3 => {
+    const toward = new THREE.Vector3().copy(craftPos).negate();
+    for (const [name, body] of host.bodies())
+      if (name === 'sun') {
+        body.group.getWorldPosition(sunPos);
+        toward.subVectors(sunPos, craftPos);
+      }
+    return toward.normalize();
+  };
+
+  /** Tourne vers le Soleil la face que l'engin lui présente toujours (`CraftModel.sunFacing`) ; les autres restent posés. */
+  const faceSun = (s: Session): void => {
+    const axis = s.model?.sunFacing?.axis;
+    if (!s.holder || !axis) return;
+    s.subject.group.getWorldPosition(craftPos);
+    const toward = towardSun();
+    if (!(toward.lengthSq() > 0)) return;
+    toward.applyQuaternion(
+      s.subject.group.getWorldQuaternion(new THREE.Quaternion()).invert()
+    );
+    s.holder.quaternion.setFromUnitVectors(
+      new THREE.Vector3(...axis).normalize(),
+      toward
+    );
+  };
+
   /** Ombre des corps sur l'engin : la même fonction que celle des planètes, un scalaire sur sa couleur. */
   const applyEclipse = (s: Session): void => {
     if (!s.holder) return;
@@ -448,14 +475,8 @@ export function createPresenceController(
         points.push(p.x, p.y, p.z);
       }
     });
-    // Le Soleil est à l'origine de la scène : la face éclairée regarde vers lui (sa position réelle si on la trouve).
-    const toward = new THREE.Vector3().copy(craftPos).negate();
-    for (const [name, body] of host.bodies())
-      if (name === 'sun') {
-        body.group.getWorldPosition(sunPos);
-        toward.subVectors(sunPos, craftPos);
-      }
-    toward.normalize();
+    // La face éclairée regarde vers le Soleil.
+    const toward = towardSun();
     host.camera.getWorldPosition(cameraPos);
     const arrival = new THREE.Vector3()
       .subVectors(cameraPos, craftPos)
@@ -483,6 +504,7 @@ export function createPresenceController(
     s.subject.group.add(holder);
     s.object = object;
     s.holder = holder;
+    faceSun(s);
     if (readingFill) applyReadingFill();
     // L'angle d'observation LISIBLE : seulement quand le visiteur vient d'aller voir l'engin (commande d'approche).
     if (host.setViewDirection && s.intentUntil > clock()) chooseView(s);
@@ -794,7 +816,10 @@ export function createPresenceController(
       s.lensSettled = true;
       applyLens(s);
     }
-    if (s.holder && frames % LIGHT_EVERY_N_FRAMES === 0) applyEclipse(s);
+    if (s.holder && frames % LIGHT_EVERY_N_FRAMES === 0) {
+      faceSun(s);
+      applyEclipse(s);
+    }
 
     // Repère ↔ modèle : le point se retire quand le modèle le remplace (hystérésis), jamais les deux, jamais aucun.
     s.markerVisible = markerStaysVisible(

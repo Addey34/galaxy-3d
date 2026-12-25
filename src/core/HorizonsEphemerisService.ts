@@ -354,6 +354,13 @@ export interface HorizonsBodyManifest {
    */
   detail?: true;
   /**
+   * Ce segment est le PASSAGE D'UN PETIT CORPS près d'une planète (2026-12-25) : la planète plie sa route en quelques
+   * heures, ce que son fichier héliocentrique, propagé sous la seule gravité du Soleil, ignore (Apophis et la Terre,
+   * avril 2029 : jusqu'à 229 000 km d'écart). Le service le traite comme tout segment ; les pages le disent à part,
+   * parce qu'il ne prolonge pas une sonde.
+   */
+  approach?: true;
+  /**
    * L'aplatissement de ce corps (J2, rayon de référence, pôle IAU), LU au relevé des faits par
    * `pnpm ephemeris:oblateness` (ligne 45.10, pas 2). Un segment relatif à ce corps se propage
    * alors avec le terme J2 (`core/oblatePropagation.ts`).

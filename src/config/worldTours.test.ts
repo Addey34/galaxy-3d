@@ -1,0 +1,380 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { Vector3 } from 'three';
+import type { TourStep } from '@/core/tourEngine';
+import { EphemerisService } from '@/core/EphemerisService';
+import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
+import { KM_PER_AU } from '@/core/scaleTransition';
+import { flattenBodies } from './catalog';
+import { CELESTIAL_CONFIG } from './bodies';
+import { PUBLISHED_ROTATIONS } from './datedRotation';
+import { numberPattern, sceneDateAt } from './missionTestSupport';
+import { TOUR_SCRIPTS } from './tourScripts';
+
+/**
+ * LES VISITES DES MONDES QUI N'EN AVAIENT AUCUNE (2026-12-25) : chaque distance, chaque taille dans le ciel et chaque
+ * taille d'un lieu que leurs légendes donnent est RECALCULÉE ici, à la date où la légende s'affiche, sur les positions
+ * que l'application sert, puis cherchée dans les quatre langues. Une éphéméride régénérée qui déplace un corps fait
+ * donc rougir la phrase qu'elle rend fausse.
+ */
+const LOCALES = ['en', 'fr', 'es', 'pt-BR'] as const;
+const DEG = Math.PI / 180;
+/** Le diamètre moyen de la pleine Lune dans le ciel : 3 474,8 km vus à 384 400 km. */
+const FULL_MOON_DEG = (2 * Math.atan(3474.8 / 2 / 384_400)) / DEG;
+const catalogue = flattenBodies(CELESTIAL_CONFIG);
+const ephemeris = new EphemerisService();
+const horizons = horizonsServiceFromDisk();
+const PARENT = new Map<string, string>();
+for (const [parent, cfg] of catalogue)
+  for (const moon of Object.keys(cfg.satellites ?? {})) {
+    if (parent !== 'sun') PARENT.set(moon, parent);
+  }
+
+/** La position héliocentrique que la scène dessine : relative à son parent pour une lune. */
+function position(name: string, date: Date): Vector3 {
+  const parent = PARENT.get(name);
+  const relative = parent && horizons.getParentRelativeAU(name, parent, date);
+  if (parent && relative) return position(parent, date).add(relative);
+  const served = horizons.getHeliocentricAU(name, date);
+  if (served) return served.clone();
+  const { astroBody } = catalogue.get(name)!;
+  return ephemeris.getHeliocentricAU(astroBody!, date).clone();
+}
+const distanceKm = (a: string, b: string, date: Date): number =>
+  position(a, date).sub(position(b, date)).length() * KM_PER_AU;
+const radiusKm = (name: string): number =>
+  catalogue.get(name)!.realData!.radiusKm!;
+/** La largeur d'un corps dans le ciel d'un autre, en degrés. */
+const widthDeg = (body: string, from: string, date: Date): number =>
+  (2 * Math.asin(radiusKm(body) / distanceKm(body, from, date))) / DEG;
+/** La part éclairée du disque de `body` vu depuis `from`. */
+function litShare(body: string, from: string, date: Date): number {
+  const at = position(body, date);
+  const view = position(from, date).sub(at).normalize();
+  return (1 + view.dot(at.negate().normalize())) / 2;
+}
+
+const steps = (id: string): readonly TourStep[] =>
+  TOUR_SCRIPTS.find((s) => s.id === id)!.steps;
+/** La légende numéro `rank` d'une visite (à partir de 1) et la date de la scène à ce moment-là. */
+function captionOf(id: string, rank: number) {
+  const list = steps(id);
+  const index = list
+    .map((step, i) => (step.kind === 'caption' ? i : -1))
+    .filter((i) => i >= 0)[rank - 1]!;
+  const step = list[index] as Extract<TourStep, { kind: 'caption' }>;
+  return { text: step.text, date: sceneDateAt(list, index)! };
+}
+const says = (id: string, rank: number, value: number, decimals = 0) => {
+  for (const locale of LOCALES)
+    expect(captionOf(id, rank).text[locale], `${id} ${rank} ${locale}`).toMatch(
+      numberPattern(value, decimals)
+    );
+};
+
+describe('les distances que les légendes donnent sont celles de la scène', () => {
+  it.each([
+    ['jupiter-moons', 2, 'amalthea', 'jupiter'],
+    ['jupiter-moons', 7, 'callisto', 'jupiter'],
+    ['mars-express-moons', 3, 'mars-express', 'phobos'],
+    ['mars-express-moons', 5, 'phobos', 'mars'],
+    ['jwst-l2', 1, 'jwst', 'earth'],
+    ['jwst-l2', 2, 'jwst', 'earth'],
+    ['jwst-l2', 3, 'jwst', 'earth'],
+    ['saturn-icy-moons', 1, 'mimas', 'saturn'],
+    ['saturn-icy-moons', 8, 'iapetus', 'saturn'],
+    ['pluto-family', 4, 'charon', 'pluto'],
+    ['pluto-family', 5, 'styx', 'pluto'],
+    ['pluto-family', 8, 'hydra', 'pluto'],
+    ['once-seen-moons', 2, 'umbriel', 'uranus'],
+    ['once-seen-moons', 5, 'proteus', 'neptune'],
+    ['apophis-2029', 2, 'apophis', 'earth'],
+  ] as const)('%s, légende %i : %s à %s', (id, rank, a, b) => {
+    says(id, rank, distanceKm(a, b, captionOf(id, rank).date));
+  });
+
+  it.each([
+    ['mars-express-moons', 1],
+    ['psyche-europa-clipper', 1],
+    ['psyche-europa-clipper', 2],
+    ['psyche-europa-clipper', 3],
+    ['psyche-europa-clipper', 5],
+    ['pluto-family', 1],
+    ['apophis-2029', 4],
+  ] as const)('%s, légende %i : la distance de l’événement', (id, rank) => {
+    const { date } = captionOf(id, rank);
+    const crafts = steps(id).flatMap((s) =>
+      s.kind === 'jumpToMissionEvent' ? [s.craft] : []
+    );
+    const record = MEASURED_EVENTS.find(
+      (e) => crafts.includes(e.probe) && Date.parse(e.at) === date.getTime()
+    )!;
+    says(id, rank, record.km);
+    if (id !== 'pluto-family') says(id, rank, record.speedKmS, 2);
+  });
+
+  it('les distances données en gros', () => {
+    const psyche = captionOf('psyche-europa-clipper', 4).date;
+    expect(distanceKm('psyche-spacecraft', 'psyche', psyche) / 1e6).toBeCloseTo(
+      229.5,
+      0
+    );
+    says('psyche-europa-clipper', 4, 230);
+    const masursky = captionOf('asteroids-small-to-large', 3).date;
+    expect(distanceKm('cassini', 'masursky', masursky) / 1e6).toBeCloseTo(
+      1.5,
+      1
+    );
+    const steins = new Date('2008-09-05T18:34:10Z');
+    expect(distanceKm('rosetta', 'steins', steins)).toBeGreaterThan(550);
+    expect(distanceKm('rosetta', 'steins', steins)).toBeLessThan(570);
+  });
+
+  it('Webb reste entre 1,20 et 1,75 million de kilomètres de février 2022 à juillet 2031', () => {
+    let [low, high] = [Infinity, 0];
+    for (
+      let t = Date.UTC(2022, 1, 1);
+      t < Date.UTC(2031, 6, 31);
+      t += 86_400_000 / 2
+    ) {
+      const km = distanceKm('jwst', 'earth', new Date(t));
+      [low, high] = [Math.min(low, km), Math.max(high, km)];
+    }
+    says('jwst-l2', 6, low / 1e6, 2);
+    says('jwst-l2', 6, high / 1e6, 2);
+  });
+
+  it('Néréide va de 1,4 à 9,7 millions de kilomètres de Neptune', () => {
+    const start = captionOf('once-seen-moons', 6).date.getTime();
+    const range = Array.from(
+      { length: 361 },
+      (_, day) =>
+        distanceKm('nereid', 'neptune', new Date(start + day * 86_400_000)) /
+        1e6
+    );
+    says('once-seen-moons', 6, Math.min(...range), 1);
+    says('once-seen-moons', 6, Math.max(...range), 1);
+  });
+
+  it('Ménétios et Patrocle : environ 690 km, et 10 degrés de ciel', () => {
+    const { date } = captionOf('asteroids-small-to-large', 4);
+    const period = 4.283 * 86_400_000;
+    const mean =
+      Array.from({ length: 24 }, (_, i) =>
+        distanceKm(
+          'menoetius',
+          'patroclus',
+          new Date(date.getTime() + (i / 24) * period)
+        )
+      ).reduce((sum, km) => sum + km, 0) / 24;
+    expect(Math.abs(mean - 690)).toBeLessThan(10);
+    expect(Math.round(widthDeg('patroclus', 'menoetius', date))).toBe(10);
+    says('asteroids-small-to-large', 4, 690);
+    says('asteroids-small-to-large', 4, 10);
+  });
+});
+
+/** Les distances et vitesses des relevés de survols et de mises en orbite, au centre du corps. */
+const seo = <T>(file: string): T =>
+  JSON.parse(readFileSync(resolve('src/seo', file), 'utf-8')) as T;
+const MEASURED_EVENTS = [
+  ...seo<{
+    events: {
+      probe: string;
+      closestAt: string;
+      closestKm: number;
+      speedKmS: number;
+    }[];
+  }>('flybyEvents.json').events.map((e) => ({
+    probe: e.probe,
+    at: e.closestAt,
+    km: e.closestKm,
+    speedKmS: e.speedKmS,
+  })),
+  ...seo<{
+    insertions: {
+      probe: string;
+      at: string;
+      distanceKm: number;
+      speedKmS: number;
+    }[];
+  }>('orbitInsertions.json').insertions.map((e) => ({
+    probe: e.probe,
+    at: e.at,
+    km: e.distanceKm,
+    speedKmS: e.speedKmS,
+  })),
+];
+
+describe('la taille d’un astre dans le ciel d’un autre', () => {
+  it.each([
+    ['jupiter-moons', 2, 'jupiter', 'amalthea', 46, 90],
+    ['jupiter-moons', 7, 'jupiter', 'callisto', 4, 8],
+    ['mars-express-moons', 5, 'mars', 'phobos', 42, 80],
+    ['saturn-icy-moons', 1, 'saturn', 'mimas', 37, 70],
+    ['pluto-family', 4, 'pluto', 'charon', 7, 13],
+    ['once-seen-moons', 2, 'uranus', 'umbriel', 11, 21],
+    ['once-seen-moons', 5, 'neptune', 'proteus', 24, 47],
+    ['apophis-2029', 2, 'earth', 'apophis', 19, 37],
+  ] as const)(
+    '%s, légende %i : %s vue depuis %s, %i degrés, %i pleines Lunes',
+    (id, rank, body, from, degrees, moons) => {
+      const width = widthDeg(body, from, captionOf(id, rank).date);
+      expect(Math.abs(width - degrees)).toBeLessThan(0.6);
+      expect(Math.abs(width / FULL_MOON_DEG / moons - 1)).toBeLessThan(0.07);
+      says(id, rank, degrees);
+      says(id, rank, moons);
+    }
+  );
+
+  it('Saturne depuis Japet : 2 degrés, quatre pleines Lunes', () => {
+    const { date } = captionOf('saturn-icy-moons', 8);
+    const width = widthDeg('saturn', 'iapetus', date);
+    expect(Math.round(width)).toBe(2);
+    expect(Math.round(width / FULL_MOON_DEG)).toBe(4);
+    says('saturn-icy-moons', 8, 2);
+  });
+
+  it('les croissants et les disques à moitié éclairés le sont vraiment', () => {
+    const lit = (id: string, rank: number, body: string, from: string) =>
+      litShare(body, from, captionOf(id, rank).date);
+    expect(lit('jwst-l2', 1, 'earth', 'jwst')).toBeLessThan(0.12);
+    expect(lit('once-seen-moons', 5, 'neptune', 'proteus')).toBeLessThan(0.35);
+    expect(
+      Math.abs(lit('once-seen-moons', 2, 'uranus', 'umbriel') - 0.5)
+    ).toBeLessThan(0.08);
+    expect(
+      lit('psyche-europa-clipper', 3, 'earth', 'europa-clipper')
+    ).toBeLessThan(0.45);
+  });
+
+  it('les anneaux de Saturne : par la tranche depuis Mimas, ouverts de 16 degrés, par-dessous, depuis Japet', () => {
+    const { date } = captionOf('saturn-icy-moons', 1);
+    const north = ephemeris.getPublishedPole(
+      PUBLISHED_ROTATIONS.get('mimas')!,
+      date
+    );
+    const openingDeg = (moon: string) =>
+      Math.asin(
+        position(moon, date)
+          .sub(position('saturn', date))
+          .normalize()
+          .dot(north)
+      ) / DEG;
+    expect(Math.abs(openingDeg('mimas'))).toBeLessThan(2);
+    expect(Math.round(openingDeg('iapetus'))).toBe(-16);
+    says('saturn-icy-moons', 8, 16);
+  });
+});
+
+describe('les lieux, les tailles et les orbites', () => {
+  const place = (body: string, name: string) =>
+    (
+      JSON.parse(
+        readFileSync(resolve(`public/assets/gazetteer/${body}.json`), 'utf-8')
+      ) as { name: string; diameterKm: number }[]
+    ).find((n) => n.name === name)!.diameterKm;
+  it.each([
+    ['jupiter-moons', 4, 'europa', 'Pwyll', 0],
+    ['jupiter-moons', 5, 'ganymede', 'Galileo Regio', 0],
+    ['jupiter-moons', 6, 'callisto', 'Valhalla', 0],
+    ['mars-express-moons', 6, 'deimos', 'Voltaire', 1],
+    ['saturn-icy-moons', 2, 'mimas', 'Herschel', 0],
+    ['saturn-icy-moons', 3, 'tethys', 'Odysseus', 0],
+    ['saturn-icy-moons', 4, 'dione', 'Padua Chasmata', 0],
+    ['saturn-icy-moons', 5, 'rhea', 'Inktomi', 0],
+    ['saturn-icy-moons', 7, 'iapetus', 'Toledo Montes', 0],
+    ['pluto-family', 2, 'charon', 'Neverland Regio', 0],
+    ['pluto-family', 3, 'charon', 'Mandjet Chasma', 0],
+  ] as const)(
+    '%s, légende %i : %s, %s a la taille que donne l’UAI',
+    (id, rank, body, name, decimals) => {
+      says(id, rank, place(body, name), decimals);
+    }
+  );
+
+  it('les diamètres sont ceux du catalogue', () => {
+    says('jupiter-moons', 1, 2 * radiusKm('amalthea'));
+    says('asteroids-small-to-large', 2, 2 * radiusKm('steins'), 1);
+    says('asteroids-small-to-large', 3, 2 * radiusKm('masursky'), 1);
+    says('asteroids-small-to-large', 5, 2 * radiusKm('hygiea'));
+    says('asteroids-small-to-large', 6, 2 * radiusKm('pallas'));
+    says('distant-dwarfs', 3, 2 * radiusKm('gonggong'));
+    says('comets-visited', 1, 2 * radiusKm('giacobini-zinner'));
+    says('comets-visited', 3, 2 * radiusKm('grigg-skjellerup'), 1);
+    says('pluto-family', 6, 2 * radiusKm('nix'));
+    says('pluto-family', 8, 2 * radiusKm('hydra'));
+    // Trois légendes arrondissent, et le disent (« environ »).
+    expect(2 * radiusKm('quaoar')).toBeCloseTo(1094, 0);
+    expect(Math.abs(2 * radiusKm('umbriel') - 1200)).toBeLessThan(50);
+    expect(Math.abs(2 * radiusKm('proteus') - 400)).toBeLessThan(30);
+  });
+
+  it('les trois mondes lointains sont à la distance du Soleil que la visite donne', () => {
+    for (const [rank, body, au] of [
+      [1, 'orcus', 48],
+      [2, 'quaoar', 43],
+      [3, 'gonggong', 90],
+    ] as const) {
+      const { date } = captionOf('distant-dwarfs', rank);
+      expect(Math.round(position(body, date).length()), body).toBe(au);
+      says('distant-dwarfs', rank, au);
+    }
+    const { date } = captionOf('distant-dwarfs', 3);
+    // 499,005 secondes de lumière par unité astronomique.
+    expect((position('gonggong', date).length() * 499.005) / 3600).toBeCloseTo(
+      12.5,
+      0
+    );
+  });
+
+  /** L'année de la distance extrême au Soleil, à pas de vingt jours. */
+  function extremeYear(body: string, from: number, to: number, sign: 1 | -1) {
+    let best = { au: 0, year: 0, score: Infinity };
+    for (
+      let t = Date.UTC(from, 0, 1);
+      t < Date.UTC(to, 0, 1);
+      t += 20 * 86_400_000
+    ) {
+      const au = position(body, new Date(t)).length();
+      if (sign * au < best.score)
+        best = {
+          au,
+          year: new Date(t).getUTCFullYear(),
+          score: sign * au,
+        };
+    }
+    return best;
+  }
+
+  it('Pluton au plus près en 1989, Orcus au plus loin en 2019, Halley au plus loin en 2023', () => {
+    expect(extremeYear('pluto', 1980, 2000, 1).year).toBe(1989);
+    expect(extremeYear('orcus', 2010, 2028, -1).year).toBe(2019);
+    const halley = extremeYear('halley', 2015, 2032, -1);
+    expect(halley.year).toBe(2023);
+    expect(Math.round(halley.au)).toBe(35);
+  });
+
+  it('Halley passe au plus près du Soleil le 28 juillet 2061, à 0,59 fois notre distance', () => {
+    const { date } = captionOf('comets-visited', 6);
+    const near = [-1, 0, 1].map((day) =>
+      position('halley', new Date(date.getTime() + day * 86_400_000)).length()
+    );
+    expect(Math.min(...near)).toBe(near[1]);
+    says('comets-visited', 6, near[1]!, 2);
+  });
+
+  it('Apophis file à 7,42 km/s, et la sonde passe 80 minutes après lui', () => {
+    const { date } = captionOf('apophis-2029', 2);
+    const relative = (seconds: number) => {
+      const at = new Date(date.getTime() + seconds * 1000);
+      return position('apophis', at).sub(position('earth', at));
+    };
+    const speed = (relative(60).sub(relative(-60)).length() * KM_PER_AU) / 120;
+    says('apophis-2029', 3, speed, 2);
+    const probe = captionOf('apophis-2029', 4).date;
+    expect(Math.round((probe.getTime() - date.getTime()) / 60_000)).toBe(80);
+    says('apophis-2029', 4, 80);
+  });
+});

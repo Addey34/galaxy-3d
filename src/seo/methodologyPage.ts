@@ -138,6 +138,8 @@ export interface EphemerisManifestEntry {
   /** Segment d'un SURVOL planétaire (ligne 45.10). */
   flyby?: true;
   detail?: true;
+  /** Segment du passage d'un PETIT CORPS près d'une planète (Apophis, 2026-12-25). */
+  approach?: true;
   /** Aplatissement publié par `pnpm ephemeris:oblateness` (ligne 45.10, pas 2). */
   oblateness?: {
     j2: number;
@@ -304,6 +306,11 @@ const T = {
 } satisfies Record<string, DocText>;
 
 /** Un pas en minutes, dit dans l'unité qui l'écrit le plus simplement. */
+export const JD_UNIX_EPOCH = 2_440_587.5;
+/** Le jour d'une date julienne, tel que les deux pages l'écrivent. */
+export const isoFromJd = (jd: number): string =>
+  new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 10);
+
 function stepWords(minutes: number, locale: DocLocale): string {
   // Une heure s'écrit sans chiffre : « toutes les 1 heures » n'est une phrase dans aucune langue.
   const words: DocText =
@@ -366,6 +373,33 @@ function flybySegmentText(
     'pt-BR': ` Durante ${flybys} sobrevoos de planetas e ${departures} partidas da Terra, feitos por ${probes} delas, um arquivo curto assume por alguns dias: a posição relativa ao centro do planeta, a cada ${finest} a ${coarsest}, propagada ao longo da hipérbole em torno do planeta, com o seu achatamento (o termo J2), entre duas amostras. Essas passagens são detectadas na trajetória real (uma estadia dentro da esfera de influência do planeta), e cada passo é o mais grosso que mantém a posição a menos de ${percent} % da distância ao planeta, medido contra o Horizons em cada passagem: uma validação em datas fixas nunca cai em uma delas.`,
   };
   return text[locale];
+}
+
+/**
+ * LE PASSAGE D'UN PETIT CORPS PRÈS D'UNE PLANÈTE (2026-12-25), une phrase par fichier : ce n'est ni une sonde, ni un
+ * survol de sonde, et l'astéroïde n'est jamais « en orbite » autour de la planète.
+ */
+function approachSegmentText(
+  entries: readonly [string, EphemerisManifestEntry][],
+  nameOf: (id: string, locale: DocLocale) => string,
+  locale: DocLocale
+): string {
+  return entries
+    .map(([, e]) => {
+      const who = escapeHtml(nameOf(e.segmentOf!, locale));
+      const near = escapeHtml(nameOf(e.center, locale));
+      const step = stepWords(Math.round(e.stepDays * 1440), locale);
+      const from = isoFromJd(e.startJdTdb);
+      const to = isoFromJd(e.startJdTdb + (e.sampleCount - 1) * e.stepDays);
+      const text: DocText = {
+        en: ` When the asteroid ${who} passes close to ${near}, whose gravity bends its path within hours, a short file takes over from ${from} to ${to}: its position relative to the centre of ${near}, every ${step}, propagated along the hyperbola between samples.`,
+        fr: ` Quand l’astéroïde ${who} passe près d’un corps dont la gravité plie sa route en quelques heures (${near}), un fichier court prend la main du ${from} au ${to} : sa position relative au centre de ce corps, toutes les ${step}, propagée le long de l’hyperbole entre deux échantillons.`,
+        es: ` Cuando el asteroide ${who} pasa cerca de un cuerpo cuya gravedad dobla su ruta en unas horas (${near}), un archivo corto toma el relevo del ${from} al ${to}: su posición relativa al centro de ese cuerpo, cada ${step}, propagada a lo largo de la hipérbola entre dos muestras.`,
+        'pt-BR': ` Quando o asteroide ${who} passa perto de um corpo cuja gravidade dobra a sua rota em poucas horas (${near}), um arquivo curto assume de ${from} a ${to}: a sua posição relativa ao centro desse corpo, a cada ${step}, propagada ao longo da hipérbole entre duas amostras.`,
+      };
+      return text[locale];
+    })
+    .join('');
 }
 
 /**
@@ -547,7 +581,16 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
     SMALL_BODY_KINDS.has(catalogue.get(e.center)?.kind ?? 'planet');
   const segments = allBinaries.filter(
     ([, e]) =>
-      e.segmentOf !== undefined && !e.flyby && !e.detail && !aroundSmallBody(e)
+      e.segmentOf !== undefined &&
+      !e.flyby &&
+      !e.detail &&
+      !e.approach &&
+      !aroundSmallBody(e)
+  );
+  const approachText = approachSegmentText(
+    allBinaries.filter(([, e]) => e.approach),
+    name,
+    locale
   );
   const smallBodyPhases = allBinaries.filter(
     ([, e]) =>
@@ -627,7 +670,8 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
       })
       .join('') +
     smallBodyText +
-    flybyText;
+    flybyText +
+    approachText;
   const binarySpacecraft = binaries.filter(([n]) => spacecraftNames.has(n));
   const binaryNatural = binaries.filter(([n]) => !fileOnlyNames.has(n));
   const stepsOf = (entries: typeof binaries): number[] =>

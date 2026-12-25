@@ -567,6 +567,16 @@
   }
 }
 
+/* Téléphone couché : la borne générale (`styles.css`, écran bas) part du haut de l'écran, le panneau de sous la rangée
+   d'outils ; son bas sortait donc de l'écran de 32 px à 667 x 375. */
+@media (max-height: 460px) and (min-width: 641px) {
+  .surface.surface--lab {
+    max-height: calc(
+      100vh - 2 * var(--edge) - var(--control-h) - var(--sp-2)
+    ) !important;
+  }
+}
+
 @media (max-width: 640px) {
   /* Feuille presque plein écran : le laboratoire a besoin de hauteur. Le dock du temps passe dessous. */
   .surface.surface--lab {

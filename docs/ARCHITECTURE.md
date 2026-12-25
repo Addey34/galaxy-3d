@@ -5576,6 +5576,11 @@ fiche JSON du registre, `src/registry/tours/{id}.json`, plus son identifiant dan
 le même patron de donnée que le registre d'entités, les jeux de tuiles et les champs de hauteur,
 prouvé ici une quatrième fois.
 
+`order.json` range aussi les visites par THÈME depuis le 2026-12-25 : `order` garde l'ordre, `sections`
+dit quelle visite ouvre chaque groupe (`from`) et son titre dans les quatre langues. Le sélecteur pose
+le titre au-dessus de cette visite ; `sectionStarts` (`registry/tours/catalogue.ts`) fait échouer le build
+si la première visite n'ouvre pas de groupe, ou si un groupe ouvre sur une visite absente ou répétée.
+
 Les six pièces, dans l'ordre où une fiche les traverse :
 
 | Pièce                                                    | Rôle                                                                                                                                   |
@@ -7040,6 +7045,23 @@ les années à venir. Rien ne le signalait, seule la trajectoire de BepiColombo 
   depuis la mi-décembre (environ 17 km le 13 décembre, 13,8 km le 14, contre 28 km). La fiche de Hera et la visite
   « Hera à Didymos » l'écrivent, et `missionTours.test.ts` rougit le jour où Horizons sert une autre solution : ces textes
   seront alors à réécrire. Le modèle de Dimorphos reste celui d'avant l'impact, le cratère n'y est pas.
+
+### Apophis près de la Terre, et les mondes qui n'avaient aucune visite (2026-12-25)
+
+Onze visites (`src/registry/tours/`) montrent les corps et les sondes que nulle étape ne nommait : lunes de Jupiter,
+de Mars, de Saturne et de Pluton, lunes vues une seule fois, comètes et astéroïdes visités, planètes naines lointaines,
+Mars Express, James Webb, Psyche et Europa Clipper, et le passage d'Apophis le 13 avril 2029.
+
+- **Le fichier d'Apophis se trompait ce jour-là.** Héliocentrique, au pas de 4 jours et propagé sous la seule gravité du
+  Soleil, il ignorait la Terre, qui plie la route de l'astéroïde en quelques heures : jusqu'à 229 000 km d'écart avec
+  Horizons du 11 au 17 avril 2029. `apophis-earth` est un segment relatif à la Terre (`segmentOf`, `approach: true`),
+  du 9 au 19 avril au pas de 4 h : 11,7 km au pire. `/methodology` et `/sources` le disent, `flybyAccuracy.test.ts` et
+  `worldTours.test.ts` le gardent. Aucun autre passage de petit corps du catalogue n'en demande un.
+- **Les chiffres des légendes sont recalculés** depuis les fichiers livrés (`src/config/worldTours.test.ts` : distances,
+  vitesses, tailles dans le ciel, croissants, ouverture des anneaux, tailles de l'UAI). Les légendes y sont désignées par
+  leur RANG : en ajouter une oblige à relire ce fichier.
+- **Ce qui n'est pas mesuré est dit** : surfaces inventées, formes absentes, sondes sans modèle, positions à quelques
+  dizaines ou centaines de kilomètres près, date prévue pour ce qui est à venir.
 
 ### Lucy, DART, Psyche et Europa Clipper : quatre sondes dont les cibles étaient déjà là (2026-12-24)
 
@@ -8970,6 +8992,16 @@ La carte d'une visite est centrée en bas de l'écran. Sur un téléphone tenu c
 - **Mesure** (part de l'écran couverte par la carte, la fiche et les bandeaux) : sur dix étapes des visites de Cassini et de Dawn (844 x 390) et d'Uranus (740 x 360), 28 à 70 % avant, 17 à 30 % après.
 - **Garde** : `e2e/tourPlayer.spec.ts`, « couchée, la carte laisse le centre de l'écran à la scène », à 740 x 360, falsifiée sur la colonne et sur la hauteur maximale. **Limite** : tailles émulées, aucun téléphone réel.
 
+### Les outils sur un téléphone couché, et la liste des visites (2026-12-25)
+
+Sous 768 px de large, les outils forment une colonne de plus de 440 px de haut. Sur un téléphone couché elle sortait par le bas : à 667 x 375, l'aide (donc la liste des visites) était sous le bouton de plein écran, les avis et le soutien hors de l'écran.
+
+- **Couché** (`max-width: 768px`, `max-height: 480px`, `orientation: landscape`, `styles.css`) : les outils redeviennent la rangée du bureau, les deux boutons de gauche ne gardent que leur icône (le nom accessible reste), les surfaces s'ouvrent sous la rangée. Sous 600 px la rangée se serre.
+- **Le bandeau d'un engin** (`ui/craftPresence.css`) se pose sous cette rangée, à gauche de la fiche, au lieu de la recouvrir ; à toute largeur, dès que l'écran est couché.
+- **Le laboratoire** (`ui/lab.css`) garde son bas dans l'écran couché, et la liste des événements astronomiques prend toute la largeur de son panneau, sa note de source dessous (défaut présent à toute taille).
+- **La liste des visites s'ouvre et se ferme vraiment** : `display: flex` l'emportait sur l'attribut `hidden`, elle restait donc affichée d'office et le bouton n'avait aucun effet visible. Il porte maintenant `aria-expanded`, et sur petit écran, où l'aide entière défile, l'ouverture amène la liste à l'écran.
+- **Garde** : `e2e/tourPlayer.spec.ts`, « phone held sideways » (667 x 375 et 568 x 320) et « stays closed until asked ». **Limite** : tailles émulées, aucun téléphone réel.
+
 ### Les vues stellaires sur un petit écran (2026-12-24)
 
 Sur un iPhone 15 émulé (393 x 659), l'exploration d'un système planétaire ne laissait que 33 px entre l'en-tête et le volet : les orbites passaient sous les textes, et le doigt touchait l'en-tête, transparent mais cliquable sur toute la largeur.
@@ -9377,6 +9409,8 @@ Image prise au même instant (12:00:24, même pose) : des plaques floues de text
 **Ce que voit l'utilisateur.** Sur la fiche d'une sonde qui a un modèle (et sur celle de l'ISS, sous « Satellites en orbite »), un bouton « Approcher dans la scène » : la caméra vole jusqu'à l'engin, son modèle 3D est posé à sa POSITION RÉELLE (Horizons ; SGP4 pour l'ISS) et la caméra le suit comme toute cible. Un bandeau (`#craft-presence-chip`) dit ce qui est vrai (position réelle ; taille agrandie et orientation illustratives, pas des mesures) et garde à portée trois gestes : masquer le modèle (le repère revient, réversible), un éclairage de lecture nommé « non physique » (désactivé par défaut), quitter (retour à la vue générale, Échap dans le bandeau). Une sonde sans modèle garde son repère et sa fiche le dit (« aucun modèle 3D fiable »), sans bouton ni bandeau. Aucun engin n'entre dans `CELESTIAL_CONFIG`.
 
 **Trois grandeurs à ne jamais confondre** (`core/craftPresence.ts`, maths pures testées). (1) La POSITION astronomique : celle de l'ancre de `ui/navigableAnchors` ou du suivi de `satelliteLayer`, jamais déplacée par le cadrage. (2) Les DIMENSIONS PHYSIQUES : aucune n'est publiée dans le registre (`extent` absent) ; elles ne sont JAMAIS déduites de la boîte englobante d'un fichier glTF. (3) L'ÉCHELLE DE PRÉSENTATION : sphère englobante d'un rayon CONSTANT de 1 km (`CRAFT_PRESENTATION_RADIUS_KM`, 2,34e-7 unité de scène), identique pour tous les engins, les deux modes et toutes les distances. C'est un agrandissement dit à l'écran, qui ne décrit aucune taille réelle ; masquer le modèle le défait. L'orientation est celle des axes de l'écliptique de la scène : illustrative, jamais de la télémétrie d'attitude.
+
+**Un bouclier reste tourné vers le Soleil** (2026-12-25). Webb, MESSENGER et Parker présentent toujours la même face au Soleil ; posés dans les axes de la scène, ils la montraient au hasard, et le parasol de Webb, vu par la tranche, restait noir sur noir. `sunFacing` (`registry/craft/models.json`) déclare cet axe du fichier et la source qui publie la règle ; `CraftPresenceController.faceSun` y tourne le modèle à la pose, puis pendant toute la session. Le roulis autour de cet axe reste illustratif. Gardes : `craft.test.ts` (dans le fichier, la pièce exposée est devant la pièce abritée) et `CraftPresenceController.test.ts`, la première falsifiée en inversant l'axe de Webb.
 
 **Chargement et cycle de vie.** Le fichier ne se charge que sous 2 000 rayons de présentation (en deçà, le modèle mesurerait moins d'un pixel) ou sur la commande « Approcher » ; jamais au démarrage. `components/craft/craftLoader` est le service partagé avec l'inspection (`CraftScene`) : même décodeur Draco JavaScript (la CSP n'a pas `wasm-unsafe-eval`). Il ne dépend plus du `FileLoader` de three, qui n'a pas de signal d'annulation : le fichier est lu par `fetch` avec un `AbortController`, puis décodé par `GLTFLoader.parseAsync`. `components/craft/CraftPresenceController` (sans DOM, testé avec des doubles) tient les états `idle`, `pending`, `loading`, `shown`, `failed`, `unavailable` ; `ui/craftPresence` est la vue. La disponibilité est celle que l'ancre MESURE (la source a répondu à la date de la scène) : hors couverture (date, phase de mission), le modèle est retiré et le bandeau dit « sans position à cette date », aucune position périmée n'est montrée ; au retour dans la couverture il revient. Disponibilité d'un modèle et disponibilité astronomique sont deux choses distinctes. Changer de cible, retourner à la vue générale, arrêter le suivi de l'ISS ou fermer termine la session : modèle libéré, repère rendu, cadrage de la caméra restitué.
 

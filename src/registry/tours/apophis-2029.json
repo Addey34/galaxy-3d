@@ -1,0 +1,120 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "apophis-2029",
+  "title": {
+    "en": "Apophis brushes past the Earth, 13 April 2029",
+    "fr": "Apophis frôle la Terre, le 13 avril 2029",
+    "es": "Apophis roza la Tierra, el 13 de abril de 2029",
+    "pt-BR": "Apophis passa rente à Terra, em 13 de abril de 2029"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2029-04-13T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "apophis",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "13 April 2029, 12:00 UTC. This asteroid, 340 m across on average, is called Apophis. When it was found in 2004, it seemed that it might hit the Earth. Since then its orbit has been followed so closely that NASA rules out any impact for at least 100 years. But today it will come very close. This shape was drawn with radar and is still a first draft.",
+        "fr": "13 avril 2029, 12:00 UTC. Cet astéroïde, large de 340 m en moyenne, s’appelle Apophis. À sa découverte, en 2004, il semblait pouvoir heurter la Terre. Depuis, son orbite a été suivie de si près que la NASA exclut tout impact pour au moins 100 ans. Mais aujourd’hui, il va passer tout près. Cette forme a été tracée au radar et reste une première ébauche.",
+        "es": "13 de abril de 2029, 12:00 UTC. Este asteroide, de 340 m de ancho en promedio, se llama Apophis. Cuando se descubrió, en 2004, parecía que podía chocar con la Tierra. Desde entonces su órbita se ha seguido tan de cerca que la NASA descarta cualquier impacto durante al menos 100 años. Pero hoy pasará muy cerca. Esta forma se trazó con radar y sigue siendo un primer borrador.",
+        "pt-BR": "13 de abril de 2029, 12:00 UTC. Este asteroide, com 340 m de largura em média, se chama Apophis. Quando foi descoberto, em 2004, parecia que poderia atingir a Terra. Desde então sua órbita foi acompanhada tão de perto que a NASA descarta qualquer impacto por pelo menos 100 anos. Mas hoje ele vai passar muito perto. Esta forma foi traçada com radar e ainda é um primeiro esboço."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2029-04-13T21:45:04Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "apophis",
+      "distanceRadii": 5.9
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21:45:04 UTC. The closest moment, and this is the view from the asteroid: the Earth, 38,011 km from its centre, 19 degrees wide, 37 full Moons side by side. That is about 32,000 km above the ground, lower than the satellites that broadcast television, which are 36,000 km up. An asteroid this large comes this close only once every few thousand years on average, and it is the first time humans have the instruments to watch it.",
+        "fr": "21:45:04 UTC. L’instant le plus proche, et voici la vue depuis l’astéroïde : la Terre, à 38 011 km de son centre, large de 19 degrés, 37 pleines Lunes côte à côte. C’est à environ 32 000 km du sol, plus bas que les satellites de télévision, qui sont à 36 000 km. Un astéroïde aussi gros ne passe si près que tous les quelques milliers d’années en moyenne, et c’est la première fois que les humains ont les instruments pour le regarder.",
+        "es": "21:45:04 UTC. El instante más cercano, y esta es la vista desde el asteroide: la Tierra, a 38 011 km de su centro, de 19 grados de ancho, 37 lunas llenas una al lado de otra. Son unos 32 000 km sobre el suelo, más abajo que los satélites de televisión, que están a 36 000 km. Un asteroide tan grande solo pasa tan cerca cada pocos miles de años en promedio, y es la primera vez que los humanos tienen los instrumentos para mirarlo.",
+        "pt-BR": "21:45:04 UTC. O instante mais próximo, e esta é a vista do asteroide: a Terra, a 38 011 km do seu centro, com 19 graus de largura, 37 luas cheias lado a lado. São cerca de 32 000 km acima do solo, mais baixo que os satélites de televisão, que ficam a 36 000 km. Um asteroide tão grande só passa tão perto a cada poucos milhares de anos em média, e é a primeira vez que os humanos têm os instrumentos para observá-lo."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "apophis",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now from our side. That evening, says ESA, Apophis will be visible to the naked eye from much of Europe, Africa and Asia, if the sky is clear: a point of light drifting among the stars. It is moving at 7.42 km/s relative to us. In a few hours the gravity of the Earth will bend its path for good, and perhaps set off a few small landslides on it.",
+        "fr": "Maintenant, de notre côté. Ce soir-là, dit l’ESA, Apophis sera visible à l’œil nu depuis une grande partie de l’Europe, de l’Afrique et de l’Asie, si le ciel est clair : un point de lumière qui glisse parmi les étoiles. Il file à 7,42 km/s par rapport à nous. En quelques heures, la gravité de la Terre va courber sa route pour de bon, et peut-être y provoquer quelques petits éboulements.",
+        "es": "Ahora, desde nuestro lado. Esa noche, dice la ESA, Apophis será visible a simple vista desde gran parte de Europa, África y Asia, si el cielo está despejado: un punto de luz que se desliza entre las estrellas. Se mueve a 7,42 km/s respecto a nosotros. En unas horas, la gravedad de la Tierra curvará su ruta para siempre, y quizá provoque en él algunos pequeños derrumbes.",
+        "pt-BR": "Agora, do nosso lado. Naquela noite, diz a ESA, Apophis será visível a olho nu em grande parte da Europa, da África e da Ásia, se o céu estiver limpo: um ponto de luz que desliza entre as estrelas. Ele se move a 7,42 km/s em relação a nós. Em poucas horas, a gravidade da Terra vai curvar sua rota de vez, e talvez provocar nele alguns pequenos deslizamentos."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "osiris-rex",
+      "event": "flyby",
+      "body": "earth",
+      "occurrence": 5
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "osiris-rex",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "23:05:28 UTC, 80 minutes later. A probe follows: 7,523 km from the centre of the Earth, at 11.85 km/s. It is OSIRIS-REx, which brought back pieces of the asteroid Bennu in 2023. NASA has given it a new name, OSIRIS-APEX, and a new goal: it uses the Earth to change course and set off after Apophis.",
+        "fr": "23:05:28 UTC, 80 minutes plus tard. Une sonde suit : à 7 523 km du centre de la Terre, à 11,85 km/s. C’est OSIRIS-REx, qui a rapporté des morceaux de l’astéroïde Bennu en 2023. La NASA lui a donné un nouveau nom, OSIRIS-APEX, et un nouveau but : elle se sert de la Terre pour changer de cap et se lancer derrière Apophis.",
+        "es": "23:05:28 UTC, 80 minutos después. La sigue una sonda: a 7 523 km del centro de la Tierra, a 11,85 km/s. Es OSIRIS-REx, que trajo trozos del asteroide Bennu en 2023. La NASA le ha dado un nuevo nombre, OSIRIS-APEX, y una nueva meta: usa la Tierra para cambiar de rumbo y lanzarse detrás de Apophis.",
+        "pt-BR": "23:05:28 UTC, 80 minutos depois. Uma sonda vem atrás: a 7 523 km do centro da Terra, a 11,85 km/s. É a OSIRIS-REx, que trouxe pedaços do asteroide Bennu em 2023. A NASA lhe deu um novo nome, OSIRIS-APEX, e um novo objetivo: ela usa a Terra para mudar de rumo e partir atrás de Apophis."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "osiris-rex"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The probe, at the same instant. NASA’s model is shown at a presentation scale, not at its real size, and in an illustrative orientation. It will not be alone: ESA plans to launch its probe Ramses in 2028. If all goes well, it will reach Apophis in February 2029, two months ahead, and will travel with it during the flyby.",
+        "fr": "La sonde, au même instant. Le modèle de la NASA est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative. Elle ne sera pas seule : l’ESA prévoit de lancer sa sonde Ramses en 2028. Si tout va bien, elle rejoindra Apophis en février 2029, deux mois avant, et l’accompagnera pendant son passage.",
+        "es": "La sonda, en el mismo instante. El modelo de la NASA se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa. No estará sola: la ESA prevé lanzar su sonda Ramses en 2028. Si todo va bien, llegará a Apophis en febrero de 2029, dos meses antes, y lo acompañará durante su paso.",
+        "pt-BR": "A sonda, no mesmo instante. O modelo da NASA é mostrado em uma escala de apresentação, não em seu tamanho real, e em uma orientação ilustrativa. Ela não estará sozinha: a ESA prevê lançar sua sonda Ramses em 2028. Se tudo correr bem, ela chegará a Apophis em fevereiro de 2029, dois meses antes, e o acompanhará durante a passagem."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: all this is a forecast. The path of Apophis and that of the probe come from JPL Horizons, counted from the centre of the Earth; the orbit of the asteroid is so well known that the instant will hardly change. The visit of the probes is a plan. Galaxy does not draw Ramses, whose trajectory is not in it.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : tout cela est une prévision. La route d’Apophis et celle de la sonde viennent de JPL Horizons, comptées depuis le centre de la Terre ; l’orbite de l’astéroïde est si bien connue que l’instant ne changera guère. La visite des sondes est un projet. Galaxy ne dessine pas Ramses, dont il n’a pas la trajectoire.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: todo esto es una previsión. La ruta de Apophis y la de la sonda vienen de JPL Horizons, contadas desde el centro de la Tierra; la órbita del asteroide se conoce tan bien que el instante apenas cambiará. La visita de las sondas es un proyecto. Galaxy no dibuja Ramses, cuya trayectoria no tiene.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: tudo isto é uma previsão. A rota de Apophis e a da sonda vêm do JPL Horizons, contadas a partir do centro da Terra; a órbita do asteroide é tão bem conhecida que o instante quase não vai mudar. A visita das sondas é um projeto. O Galaxy não desenha a Ramses, cuja trajetória ele não tem."
+      }
+    }
+  ]
+}

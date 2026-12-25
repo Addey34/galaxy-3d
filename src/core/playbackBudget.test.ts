@@ -44,8 +44,9 @@ const entries = Object.entries(
  * fichier ENTIER une fois, ce qu'une densité par jour simulé surestimerait de trois ordres de
  * grandeur. Ils ont leur propre garde, plus bas.
  */
-const brief = (e: { flyby?: boolean; detail?: boolean }) =>
-  e.flyby === true || e.detail === true;
+const brief = (e: { flyby?: boolean; detail?: boolean; approach?: boolean }) =>
+  e.flyby === true || e.detail === true || e.approach === true;
+// Le PASSAGE d'un petit corps près d'une planète (Apophis et la Terre, dix jours d'avril 2029, `approach`) aussi.
 // Un segment de DÉTAIL (quelques heures autour d'un prélèvement, ligne 45.10) suit la même règle.
 const grids = entries.filter(([, e]) => !brief(e)).map(([, grid]) => grid);
 const flybySegments = entries

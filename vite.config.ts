@@ -11,7 +11,10 @@ import {
   stripGlslComments as stripGlslSource,
   stripThreeShaderIndent,
 } from './src/build/glslComments';
-import { buildTourCatalogue } from './src/registry/tours/catalogue';
+import {
+  buildTourCatalogue,
+  type TourSection,
+} from './src/registry/tours/catalogue';
 import { buildSurfaceEditions } from './src/core/surfaceEditions';
 import {
   buildMissionEventIndex,
@@ -363,10 +366,10 @@ function deriveRegistryText() {
         const records = readdirSync(dir)
           .filter((name) => name.endsWith('.json') && name !== 'order.json')
           .map((name) => JSON.parse(readFileSync(resolve(dir, name), 'utf-8')));
-        const order = JSON.parse(
+        const { order, sections } = JSON.parse(
           readFileSync(resolve(dir, 'order.json'), 'utf-8')
-        ).order as string[];
-        return `export default ${JSON.stringify(buildTourCatalogue(records, order))};`;
+        ) as { order: string[]; sections: TourSection[] };
+        return `export default ${JSON.stringify(buildTourCatalogue(records, order, sections))};`;
       }
       // La provenance des faits (lot 52) : par corps, chaque fait privé de sa valeur, sous la
       // forme même que le navigateur reçoit pour le reste de la fiche (raisons en empreintes).

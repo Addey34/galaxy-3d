@@ -24,6 +24,8 @@ import plan from './flybyEncounters.json';
  */
 
 const KM_PER_AU = 149_597_870.7;
+/** TDB − UTC depuis 2017 : 32,184 s + 37 secondes intercalaires. */
+const TDB_MINUS_UTC_MS = 69_184;
 const service = horizonsServiceFromDisk();
 
 /** L'écart de la sonde servie à la vérité, relativement à la planète DESSINÉE. */
@@ -212,6 +214,60 @@ describe('Rencontres planétaires des sondes contre Horizons', () => {
       );
     } finally {
       loaded.set(name, detail);
+    }
+  });
+
+  /**
+   * APOPHIS, 13 avril 2029 (2026-12-25). Son fichier héliocentrique ne connaît que le Soleil : il plaçait l'astéroïde
+   * jusqu'à 229 000 km de sa position, et à 41 038 km de la Terre au plus près. Vecteurs géocentriques d'Horizons
+   * (`99942;`, `500@399`, écliptique J2000, TDB, km) lus le 2026-12-25.
+   */
+  const APOPHIS = (
+    [
+      ['2029-04-10T00:00:00Z', [-1467999.9, -1264262.7, -555835.5]],
+      ['2029-04-12T00:00:00Z', [-740742.8, -607165.1, -272490.4]],
+      ['2029-04-13T12:00:00Z', [-189141.2, -108321.8, -56892.2]],
+      ['2029-04-13T20:00:00Z', [-55940.4, 7578.1, -6036.8]],
+      ['2029-04-13T21:30:00Z', [-25195.8, 28886.3, 4219.3]],
+      ['2029-04-13T22:00:00Z', [-13823.8, 35034.5, 7540.7]],
+      ['2029-04-14T00:00:00Z', [32707.7, 52988.3, 19168.9]],
+      ['2029-04-14T15:00:00Z', [349489.5, 138679.5, 88305]],
+      ['2029-04-16T00:00:00Z', [1018332.3, 313988.4, 231430.3]],
+      ['2029-04-18T00:00:00Z', [1983435.1, 566797, 437097.1]],
+    ] as const
+  ).map(([tdb, km]) => ({
+    date: new Date(Date.parse(tdb) - TDB_MINUS_UTC_MS).toISOString(),
+    km,
+  }));
+
+  it('Apophis près de la Terre en avril 2029 : à moins de 20 km de Horizons, et 38 011 km au plus près', () => {
+    for (const reference of APOPHIS)
+      expect(
+        worstShare('apophis', 'earth', [reference]).km,
+        reference.date
+      ).toBeLessThan(20);
+    const distanceKm = (iso: string) =>
+      service
+        .getHeliocentricAU('apophis', new Date(iso))!
+        .distanceTo(service.getHeliocentricAU('earth', new Date(iso))!) *
+      KM_PER_AU;
+    expect(distanceKm('2029-04-13T21:45:04Z')).toBeCloseTo(38_011.3, -0.5);
+    expect(distanceKm('2029-04-13T21:40:04Z')).toBeGreaterThan(38_050);
+    expect(distanceKm('2029-04-13T21:50:04Z')).toBeGreaterThan(38_050);
+  });
+
+  it('sans son fichier d’approche, Apophis s’écarte de plus de 30 % de la distance (la garde mord)', () => {
+    const loaded = (service as unknown as { bodies: Map<string, unknown> })
+      .bodies;
+    const approach = loaded.get('apophis-earth');
+    expect(approach).toBeDefined();
+    loaded.delete('apophis-earth');
+    try {
+      expect(worstShare('apophis', 'earth', APOPHIS).share).toBeGreaterThan(
+        0.3
+      );
+    } finally {
+      loaded.set('apophis-earth', approach);
     }
   });
 

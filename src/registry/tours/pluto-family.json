@@ -1,0 +1,148 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "pluto-family",
+  "title": {
+    "en": "Pluto and its five moons",
+    "fr": "Pluton et ses cinq lunes",
+    "es": "Plutón y sus cinco lunas",
+    "pt-BR": "Plutão e suas cinco luas"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "new-horizons",
+      "event": "flyby",
+      "body": "pluto"
+    },
+    {
+      "kind": "flyTo",
+      "body": "charon",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 July 2015, 11:48:29 UTC. New Horizons is passing 13,676 km from the centre of Pluto, and for the first time its moons are more than dots. Here is Charon, 1,214 km across: half the size of Pluto. No moon is so large next to the world it goes around; some call the pair a double dwarf planet.",
+        "fr": "14 juillet 2015, 11:48:29 UTC. New Horizons passe à 13 676 km du centre de Pluton, et pour la première fois ses lunes sont autre chose que des points. Voici Charon, 1 214 km de diamètre : la moitié de la taille de Pluton. Aucune lune n’est aussi grande à côté du monde dont elle fait le tour ; certains parlent d’une planète naine double.",
+        "es": "14 de julio de 2015, 11:48:29 UTC. New Horizons pasa a 13 676 km del centro de Plutón, y por primera vez sus lunas son algo más que puntos. Esta es Caronte, de 1 214 km de diámetro: la mitad del tamaño de Plutón. Ninguna luna es tan grande junto al mundo alrededor del cual gira; algunos hablan de un planeta enano doble.",
+        "pt-BR": "14 de julho de 2015, 11:48:29 UTC. A New Horizons passa a 13 676 km do centro de Plutão, e pela primeira vez suas luas são mais do que pontos. Esta é Caronte, com 1 214 km de diâmetro: metade do tamanho de Plutão. Nenhuma lua é tão grande ao lado do mundo em torno do qual gira; alguns falam em um planeta anão duplo."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Neverland Regio",
+      "frameKm": 900
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The north pole of Charon is reddish: this is what struck NASA most in the pictures of New Horizons. The region has had an official name only since February 2026: Neverland Regio, after the land of Peter Pan, 465 km across (IAU). The map shown here, in shades of grey, comes from that single flyby.",
+        "fr": "Le pôle Nord de Charon est rougeâtre : c’est ce qui a le plus frappé la NASA dans les images de New Horizons. La région n’a un nom officiel que depuis février 2026 : Neverland Regio, d’après le pays de Peter Pan, 465 km de large (UAI). La carte montrée ici, en niveaux de gris, vient de ce seul survol.",
+        "es": "El polo norte de Caronte es rojizo: es lo que más llamó la atención de la NASA en las imágenes de New Horizons. La región solo tiene nombre oficial desde febrero de 2026: Neverland Regio, por el país de Peter Pan, de 465 km de ancho (UAI). El mapa que se muestra aquí, en tonos de gris, viene de ese único sobrevuelo.",
+        "pt-BR": "O polo norte de Caronte é avermelhado: foi o que mais chamou a atenção da NASA nas imagens da New Horizons. A região só tem nome oficial desde fevereiro de 2026: Neverland Regio, por causa da terra de Peter Pan, com 465 km de largura (UAI). O mapa mostrado aqui, em tons de cinza, vem desse único sobrevoo."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Mandjet Chasma",
+      "frameKm": 700
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mandjet Chasma, a canyon 385 km long (IAU). Its name is that of the boat which carries the Sun god across the sky in the stories of ancient Egypt. The great canyons of Charon are named after the vessels of legends and stories, as is fitting for the ferryman of the dead.",
+        "fr": "Mandjet Chasma, un canyon long de 385 km (UAI). Son nom est celui de la barque qui porte le dieu Soleil à travers le ciel dans les récits de l’Égypte ancienne. Les grands canyons de Charon portent des noms de vaisseaux de légendes et de récits, comme il convient au passeur des morts.",
+        "es": "Mandjet Chasma, un cañón de 385 km de largo (UAI). Su nombre es el de la barca que lleva al dios Sol por el cielo en los relatos del antiguo Egipto. Los grandes cañones de Caronte llevan nombres de naves de leyendas y relatos, como corresponde al barquero de los muertos.",
+        "pt-BR": "Mandjet Chasma, um cânion com 385 km de comprimento (UAI). Seu nome é o do barco que leva o deus Sol pelo céu nas histórias do antigo Egito. Os grandes cânions de Caronte levam nomes de naves de lendas e histórias, como convém ao barqueiro dos mortos."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "pluto",
+      "from": "charon",
+      "distanceRadii": 16
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Pluto, seen from Charon, 19,591 km from its centre: 7 degrees wide, 13 times the full Moon. Both turn in 6.4 days, always showing each other the same face. From this spot Pluto never rises and never sets: it stays hanging in the same place in the sky, for ever, going through its phases like our Moon.",
+        "fr": "Pluton, vue depuis Charon, à 19 591 km de son centre : large de 7 degrés, 13 fois la pleine Lune. Toutes deux tournent en 6,4 jours, en se montrant toujours la même face. D’ici, Pluton ne se lève et ne se couche jamais : elle reste suspendue au même endroit du ciel, pour toujours, et passe par des phases comme notre Lune.",
+        "es": "Plutón, visto desde Caronte, a 19 591 km de su centro: mide 7 grados de ancho, 13 veces la luna llena. Los dos giran en 6,4 días, mostrándose siempre la misma cara. Desde aquí, Plutón nunca sale ni se pone: queda suspendido en el mismo lugar del cielo, para siempre, y pasa por fases como nuestra Luna.",
+        "pt-BR": "Plutão, visto de Caronte, a 19 591 km do seu centro: tem 7 graus de largura, 13 vezes a lua cheia. Os dois giram em 6,4 dias, mostrando sempre a mesma face um ao outro. Daqui, Plutão nunca nasce nem se põe: fica suspenso no mesmo lugar do céu, para sempre, e passa por fases como a nossa Lua."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "styx",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Styx, the smallest: about 7 km by 5 km, 44,248 km from Pluto that day. The Hubble telescope found it in 2012, while checking that nothing dangerous was waiting for New Horizons on its way. Galaxy has neither its shape nor a map: this ball has the right average size, and its surface is invented.",
+        "fr": "Styx, la plus petite : environ 7 km sur 5 km, à 44 248 km de Pluton ce jour-là. Le télescope Hubble l’a trouvée en 2012, en vérifiant que rien de dangereux n’attendait New Horizons sur sa route. Galaxy n’a ni sa forme ni une carte : cette boule a la bonne taille moyenne, et sa surface est inventée.",
+        "es": "Estigia, la más pequeña: unos 7 km por 5 km, a 44 248 km de Plutón ese día. El telescopio Hubble la encontró en 2012, mientras comprobaba que nada peligroso esperara a New Horizons en su camino. Galaxy no tiene ni su forma ni un mapa: esta bola tiene el tamaño medio correcto, y su superficie es inventada.",
+        "pt-BR": "Estige, a menor: cerca de 7 km por 5 km, a 44 248 km de Plutão naquele dia. O telescópio Hubble a encontrou em 2012, enquanto verificava que nada perigoso esperava a New Horizons no caminho. O Galaxy não tem nem a sua forma nem um mapa: esta bola tem o tamanho médio certo, e sua superfície é inventada."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "nix",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Nix, about 36 km across on average, found by Hubble in 2005, together with Hydra. It is roughly 5,000 times fainter than Pluto. New Horizons saw a reddish spot on it, which has made scientists curious. Here too, the ball and its surface only hold the place of the real moon.",
+        "fr": "Nix, environ 36 km de large en moyenne, trouvée par Hubble en 2005, en même temps qu’Hydre. Elle est à peu près 5 000 fois moins lumineuse que Pluton. New Horizons y a vu une tache rougeâtre, qui intrigue les scientifiques. Ici encore, la boule et sa surface ne font que tenir la place de la vraie lune.",
+        "es": "Nix, de unos 36 km de ancho en promedio, descubierta por el Hubble en 2005, al mismo tiempo que Hidra. Es unas 5 000 veces más débil que Plutón. New Horizons vio en ella una mancha rojiza que intriga a los científicos. Aquí también, la bola y su superficie solo ocupan el lugar de la luna real.",
+        "pt-BR": "Nix, com cerca de 36 km de largura em média, encontrada pelo Hubble em 2005, ao mesmo tempo que Hidra. É cerca de 5 000 vezes mais fraca que Plutão. A New Horizons viu nela uma mancha avermelhada, que intriga os cientistas. Aqui também, a bola e sua superfície apenas ocupam o lugar da lua verdadeira."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "kerberos",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Kerberos, found in 2011. The pictures of New Horizons show two lumps stuck together, one 8 km across, the other 5 km: perhaps two small moons that once met gently and never parted. Its name is that of the three-headed dog which guards the underworld. Our ball shows none of this.",
+        "fr": "Cerbère, trouvée en 2011. Les images de New Horizons montrent deux blocs collés, l’un de 8 km, l’autre de 5 km : peut-être deux petites lunes qui se sont rencontrées doucement et ne se sont plus quittées. Son nom est celui du chien à trois têtes qui garde les enfers. Notre boule ne montre rien de tout cela.",
+        "es": "Cerbero, descubierta en 2011. Las imágenes de New Horizons muestran dos bloques pegados, uno de 8 km y otro de 5 km: quizá dos pequeñas lunas que se encontraron con suavidad y ya no se separaron. Su nombre es el del perro de tres cabezas que guarda el inframundo. Nuestra bola no muestra nada de esto.",
+        "pt-BR": "Cérbero, encontrada em 2011. As imagens da New Horizons mostram dois blocos colados, um de 8 km, o outro de 5 km: talvez duas pequenas luas que se encontraram com suavidade e nunca mais se separaram. Seu nome é o do cão de três cabeças que guarda o submundo. Nossa bola não mostra nada disso."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hydra",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hydra, the outermost, 66,415 km from Pluto that day and about 37 km across on average. NASA thinks this whole family was born from a collision between Pluto and another large body, billions of years ago, a little like our own Moon. A moon system born of a single crash, at the edge of the Solar System.",
+        "fr": "Hydre, la plus lointaine, à 66 415 km de Pluton ce jour-là, et large d’environ 37 km en moyenne. La NASA pense que toute cette famille est née d’une collision entre Pluton et un autre grand corps, il y a des milliards d’années, un peu comme notre propre Lune. Une famille née d’un seul choc, au bord du Système solaire.",
+        "es": "Hidra, la más lejana, a 66 415 km de Plutón ese día y de unos 37 km de ancho en promedio. La NASA cree que toda esta familia nació de una colisión entre Plutón y otro gran cuerpo, hace miles de millones de años, un poco como nuestra propia Luna. Una familia nacida de un solo choque, en el borde del Sistema Solar.",
+        "pt-BR": "Hidra, a mais distante, a 66 415 km de Plutão naquele dia e com cerca de 37 km de largura em média. A NASA acredita que toda esta família nasceu de uma colisão entre Plutão e outro grande corpo, há bilhões de anos, um pouco como a nossa própria Lua. Uma família nascida de um único choque, na borda do Sistema Solar."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the instant of the flyby and the distances come from the JPL Horizons trajectories, counted from the centre of each body. The map of Charon is real. The four small moons are drawn within 100 km of their true place and at the right average size, but their shape and their surface are not theirs. The tour “New Horizons: Pluto, then Arrokoth” tells the rest of the journey.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : l’instant du survol et les distances viennent des trajectoires de JPL Horizons, comptées depuis le centre de chaque corps. La carte de Charon est réelle. Les quatre petites lunes sont dessinées à moins de 100 km de leur vraie place et à la bonne taille moyenne, mais leur forme et leur surface ne sont pas les leurs. La visite « New Horizons : Pluton, puis Arrokoth » raconte la suite du voyage.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: el instante del sobrevuelo y las distancias vienen de las trayectorias de JPL Horizons, contadas desde el centro de cada cuerpo. El mapa de Caronte es real. Las cuatro lunas pequeñas están dibujadas a menos de 100 km de su lugar real y con su tamaño medio correcto, pero su forma y su superficie no son las suyas. La visita dedicada a New Horizons cuenta el resto del viaje.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: o instante do sobrevoo e as distâncias vêm das trajetórias do JPL Horizons, contadas a partir do centro de cada corpo. O mapa de Caronte é real. As quatro luas pequenas estão desenhadas a menos de 100 km do lugar real e com o tamanho médio certo, mas sua forma e sua superfície não são as delas. A visita dedicada à New Horizons conta o resto da viagem."
+      }
+    }
+  ]
+}

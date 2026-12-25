@@ -203,6 +203,55 @@ function setup() {
 const NEAR = CRAFT_PRESENTATION_RADIUS * 4;
 const FAR = CRAFT_PRESENTATION_RADIUS * 1e6;
 
+describe('présence : un bouclier reste tourné vers le Soleil', () => {
+  /** L'axe publié du modèle, tel que la scène le montre, contre la direction du Soleil (origine de la scène). */
+  const alignment = (key: string, group: THREE.Object3D): number => {
+    const axis = new THREE.Vector3(...craftModelFor(key)!.sunFacing!.axis);
+    const holder = group.children[0]!;
+    holder.updateWorldMatrix(true, false);
+    const shown = axis.applyQuaternion(
+      holder.getWorldQuaternion(new THREE.Quaternion())
+    );
+    const sunward = group
+      .getWorldPosition(new THREE.Vector3())
+      .negate()
+      .normalize();
+    return shown.dot(sunward);
+  };
+
+  it('Webb, MESSENGER et Parker : à la pose, dans une ancre tournée, et encore après avoir avancé sur l orbite', async () => {
+    for (const key of ['jwst', 'messenger', 'parker-solar-probe']) {
+      const s = setup();
+      const probe = s.addSubject(key, key);
+      probe.group.position.set(3, 1, -2);
+      probe.group.rotation.set(0.4, 1.1, -0.7);
+      s.setTargetName(key);
+      s.host.camera.position.set(3 + NEAR, 1, -2);
+      s.tick();
+      s.pendings[0]!.resolve(makeModel());
+      await s.flush();
+      expect(alignment(key, probe.group), key).toBeCloseTo(1, 6);
+      probe.group.position.set(-1, 0.5, 4);
+      s.host.camera.position.set(-1 + NEAR, 0.5, 4);
+      expect(alignment(key, probe.group), key).toBeLessThan(0.9);
+      for (let i = 0; i < 60; i += 1) s.tick();
+      expect(alignment(key, probe.group), key).toBeCloseTo(1, 6);
+    }
+  });
+
+  it('un engin sans cette règle garde l orientation de son fichier', async () => {
+    const s = setup();
+    expect(craftModelFor('juno')!.sunFacing).toBeUndefined();
+    s.group.position.set(3, 1, -2);
+    s.host.camera.position.set(3 + NEAR, 1, -2);
+    s.tick();
+    s.pendings[0]!.resolve(makeModel());
+    await s.flush();
+    s.tick();
+    expect(s.group.children[0]!.quaternion.toArray()).toEqual([0, 0, 0, 1]);
+  });
+});
+
 describe('présence : chargement à la demande', () => {
   let s: ReturnType<typeof setup>;
   beforeEach(() => {

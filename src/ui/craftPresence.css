@@ -70,3 +70,20 @@ body.is-capturing .craft-presence-chip {
     white-space: normal;
   }
 }
+/* TÉLÉPHONE COUCHÉ (2026-12-25) : à 200 px du bas d'un écran de 375 px, le bandeau montait sur la rangée du haut (recherche,
+   outils). Il se pose dessous, à gauche de la fiche ; la caméra centre l'engin dans la place qui reste. */
+@media (max-height: 480px) and (orientation: landscape) {
+  :root:not([data-tour='on']) .craft-presence-chip {
+    top: calc(var(--edge) + var(--control-h) + var(--sp-2));
+    right: auto;
+    bottom: auto;
+    left: var(--edge-x);
+    max-width: calc(100vw - 3 * var(--edge-x) - 20rem);
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 768px) and (max-height: 480px) and (orientation: landscape) {
+  :root:not([data-tour='on']) .craft-presence-chip {
+    max-width: calc(100vw - 3 * var(--edge-x) - 18rem);
+  }
+}

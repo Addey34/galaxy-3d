@@ -46,6 +46,20 @@ test('opens upcoming astronomical events and jumps the simulation to one', async
   const firstEvent = panel.locator('.event-row').first();
   await expect(firstEvent).toBeVisible();
 
+  // La liste tient toute la largeur, sa note de source DESSOUS : posée à côté, elle lui en prenait la moitié.
+  const layout = await panel.evaluate((el) => {
+    const box = (selector: string) =>
+      el.querySelector(selector)!.getBoundingClientRect();
+    return {
+      panel: el.getBoundingClientRect().width,
+      list: box('.events-list').width,
+      listBottom: box('.events-list').bottom,
+      sourceTop: box('.events-source').top,
+    };
+  });
+  expect(layout.list).toBeGreaterThan(layout.panel * 0.8);
+  expect(layout.sourceTop).toBeGreaterThanOrEqual(layout.listBottom);
+
   const eventDate = await firstEvent.getAttribute('data-event-date');
   expect(eventDate).not.toBeNull();
   const expectedDate = new Date(eventDate!);

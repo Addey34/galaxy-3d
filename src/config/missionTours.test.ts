@@ -65,6 +65,11 @@ const MISSION_TOURS = [
   'messenger-mercury',
   'near-shoemaker-eros',
   'stardust-wild-2',
+  'mars-express-moons',
+  'psyche-europa-clipper',
+  'pluto-family',
+  'once-seen-moons',
+  'apophis-2029',
 ] as const;
 /** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
 const MODELLESS_TOURS = [
@@ -74,6 +79,8 @@ const MODELLESS_TOURS = [
   'hayabusa2-ryugu-return',
   'hera-didymos',
   'lucy-trojans',
+  'mars-express-moons',
+  'psyche-europa-clipper',
 ] as const;
 
 const script = (id: string) => {

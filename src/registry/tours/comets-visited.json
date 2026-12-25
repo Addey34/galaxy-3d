@@ -1,0 +1,149 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "comets-visited",
+  "title": {
+    "en": "Five comets we have visited",
+    "fr": "Cinq comètes que nous avons visitées",
+    "es": "Cinco cometas que hemos visitado",
+    "pt-BR": "Cinco cometas que visitamos"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1985-09-11T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "giacobini-zinner",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 September 1985. For the first time a spacecraft flies past a comet: Giacobini-Zinner, a lump of ice and dust 2 km across that goes around the Sun in six and a half years. The probe, ICE, had been built to study the Sun; it was given a second life. It had no camera: nobody has ever seen this nucleus, and this grey ball only has its size.",
+        "fr": "11 septembre 1985. Pour la première fois, un engin passe près d’une comète : Giacobini-Zinner, un bloc de glace et de poussière de 2 km de large qui fait le tour du Soleil en six ans et demi. La sonde, ICE, avait été construite pour étudier le Soleil ; on lui a donné une seconde vie. Elle n’avait pas d’appareil photo : personne n’a jamais vu ce noyau, et cette boule grise n’en a que la taille.",
+        "es": "11 de septiembre de 1985. Por primera vez, una nave pasa cerca de un cometa: Giacobini-Zinner, un bloque de hielo y polvo de 2 km de ancho que da la vuelta al Sol en seis años y medio. La sonda, ICE, se había construido para estudiar el Sol; se le dio una segunda vida. No llevaba cámara: nadie ha visto nunca este núcleo, y esta bola gris solo tiene su tamaño.",
+        "pt-BR": "11 de setembro de 1985. Pela primeira vez, uma nave passa perto de um cometa: Giacobini-Zinner, um bloco de gelo e poeira com 2 km de largura que dá a volta no Sol em seis anos e meio. A sonda, ICE, tinha sido construída para estudar o Sol; ganhou uma segunda vida. Ela não tinha câmera: ninguém jamais viu este núcleo, e esta bola cinza só tem o tamanho dele."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1986-03-14T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "halley",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 March 1986, midnight UTC. Halley’s comet, met by five probes at once. The boldest, ESA’s Giotto, goes in to 596 km from the nucleus, under a hail of dust: 12,000 impacts were recorded. It sends back the first pictures of the heart of a comet: 15 km by 8 km, and very dark. The shape shown here comes from them, and its author calls it extremely uncertain.",
+        "fr": "14 mars 1986, minuit UTC. La comète de Halley, rejointe par cinq sondes à la fois. La plus hardie, Giotto, de l’ESA, s’approche à 596 km du noyau, sous une grêle de poussière : 12 000 impacts ont été relevés. Elle envoie les premières images du cœur d’une comète : 15 km sur 8 km, et très sombre. La forme montrée ici en vient, et son auteur la dit extrêmement incertaine.",
+        "es": "14 de marzo de 1986, medianoche UTC. El cometa Halley, al encuentro de cinco sondas a la vez. La más audaz, Giotto, de la ESA, se acerca a 596 km del núcleo, bajo una granizada de polvo: se registraron 12 000 impactos. Envía las primeras imágenes del corazón de un cometa: 15 km por 8 km, y muy oscuro. La forma que se muestra aquí viene de ellas, y su autor la califica de extremadamente incierta.",
+        "pt-BR": "14 de março de 1986, meia-noite UTC. O cometa Halley, encontrado por cinco sondas ao mesmo tempo. A mais ousada, a Giotto, da ESA, chega a 596 km do núcleo, sob uma saraivada de poeira: 12 000 impactos foram registrados. Ela envia as primeiras imagens do coração de um cometa: 15 km por 8 km, e muito escuro. A forma mostrada aqui vem delas, e seu autor a considera extremamente incerta."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1992-07-10T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "grigg-skjellerup",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 July 1992. Giotto survived Halley, though its camera did not. Woken up after years of sleep, it goes on to a second comet, Grigg-Skjellerup, about 215 million km from the Earth, and passes some 200 km from it: the closest flyby of a comet at the time. No picture of this nucleus either: a ball of the right size, 2.6 km.",
+        "fr": "10 juillet 1992. Giotto a survécu à Halley, mais pas son appareil photo. Réveillée après des années de sommeil, elle va vers une seconde comète, Grigg-Skjellerup, à environ 215 millions de km de la Terre, et passe à quelque 200 km : le survol de comète le plus proche à cette époque. Pas d’image de ce noyau non plus : une boule de la bonne taille, 2,6 km.",
+        "es": "10 de julio de 1992. Giotto sobrevivió a Halley, pero su cámara no. Despertada tras años de sueño, va hacia un segundo cometa, Grigg-Skjellerup, a unos 215 millones de km de la Tierra, y pasa a unos 200 km: el sobrevuelo más cercano de un cometa hasta entonces. Tampoco hay imagen de este núcleo: una bola del tamaño correcto, 2,6 km.",
+        "pt-BR": "10 de julho de 1992. A Giotto sobreviveu ao Halley, mas sua câmera não. Acordada depois de anos de sono, ela vai até um segundo cometa, Grigg-Skjellerup, a cerca de 215 milhões de km da Terra, e passa a uns 200 km dele: o sobrevoo mais próximo de um cometa até então. Também não há imagem deste núcleo: uma bola do tamanho certo, 2,6 km."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2001-09-22T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "borrelly",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "22 September 2001. NASA’s Deep Space 1, a small probe made to test an ion engine, passes 2,171 km from the comet Borrelly, at 16.6 km/s, and takes the best pictures of a comet nucleus of its day. They show a body 8 km long, shaped, says NASA, like a chicken leg. Galaxy does not have that shape yet: hence this ball.",
+        "fr": "22 septembre 2001. Deep Space 1, une petite sonde de la NASA faite pour essayer un moteur ionique, passe à 2 171 km de la comète Borrelly, à 16,6 km/s, et prend les meilleures images d’un noyau de comète de l’époque. On y voit un corps long de 8 km qui a, dit la NASA, la forme d’un pilon de poulet. Galaxy n’a pas encore cette forme : d’où cette boule.",
+        "es": "22 de septiembre de 2001. Deep Space 1, una pequeña sonda de la NASA hecha para probar un motor iónico, pasa a 2 171 km del cometa Borrelly, a 16,6 km/s, y toma las mejores imágenes de un núcleo de cometa de su época. Muestran un cuerpo de 8 km de largo con forma, dice la NASA, de muslo de pollo. Galaxy aún no tiene esa forma: de ahí esta bola.",
+        "pt-BR": "22 de setembro de 2001. A Deep Space 1, uma pequena sonda da NASA feita para testar um motor iônico, passa a 2 171 km do cometa Borrelly, a 16,6 km/s, e tira as melhores imagens de um núcleo de cometa da época. Elas mostram um corpo com 8 km de comprimento e com a forma, diz a NASA, de uma coxa de frango. O Galaxy ainda não tem essa forma: daí esta bola."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2010-11-04T14:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hartley-2",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 November 2010, 14:00 UTC. Hartley 2, the fifth comet visited by a spacecraft. Deep Impact, which had already seen Tempel 1 in 2005, passes 694 km from it. This time the shape is real: a peanut that turns on one axis while tumbling around another. In the pictures, jets spurt from the nucleus; Galaxy does not draw them.",
+        "fr": "4 novembre 2010, 14:00 UTC. Hartley 2, la cinquième comète visitée par une sonde. Deep Impact, qui avait déjà vu Tempel 1 en 2005, passe à 694 km. Cette fois, la forme est la vraie : une cacahuète qui tourne sur un axe tout en culbutant autour d’un autre. Sur les images, des jets s’échappent du noyau ; Galaxy ne les dessine pas.",
+        "es": "4 de noviembre de 2010, 14:00 UTC. Hartley 2, el quinto cometa visitado por una sonda. Deep Impact, que ya había visto Tempel 1 en 2005, pasa a 694 km. Esta vez la forma es la real: un cacahuete que gira sobre un eje mientras da tumbos alrededor de otro. En las imágenes, del núcleo salen chorros; Galaxy no los dibuja.",
+        "pt-BR": "4 de novembro de 2010, 14:00 UTC. Hartley 2, o quinto cometa visitado por uma sonda. A Deep Impact, que já tinha visto o Tempel 1 em 2005, passa a 694 km dele. Desta vez a forma é a verdadeira: um amendoim que gira em um eixo enquanto rola em torno de outro. Nas imagens, jatos saem do núcleo; o Galaxy não os desenha."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2061-07-28T17:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "halley",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "28 July 2061: the next appointment. In December 2023 Halley’s comet was at its farthest from the Sun, beyond Neptune, 35 times as far as we are. Since then it has been falling back towards us. On the orbit JPL has calculated, it will pass closest to the Sun that day, at 0.59 times our distance. Many of today’s children will see it.",
+        "fr": "28 juillet 2061 : le prochain rendez-vous. En décembre 2023, la comète de Halley était au plus loin du Soleil, au-delà de Neptune, 35 fois plus loin que nous. Depuis, elle retombe vers nous. Sur l’orbite calculée par le JPL, elle passera au plus près du Soleil ce jour-là, à 0,59 fois notre distance. Beaucoup des enfants d’aujourd’hui la verront.",
+        "es": "28 de julio de 2061: la próxima cita. En diciembre de 2023, el cometa Halley estaba en su punto más alejado del Sol, más allá de Neptuno, 35 veces más lejos que nosotros. Desde entonces vuelve a caer hacia nosotros. En la órbita calculada por el JPL, pasará lo más cerca del Sol ese día, a 0,59 veces nuestra distancia. Muchos de los niños de hoy lo verán.",
+        "pt-BR": "28 de julho de 2061: o próximo encontro. Em dezembro de 2023, o cometa Halley estava no ponto mais distante do Sol, além de Netuno, 35 vezes mais longe do que nós. Desde então ele volta a cair em nossa direção. Na órbita calculada pelo JPL, ele passará mais perto do Sol naquele dia, a 0,59 vez a nossa distância. Muitas das crianças de hoje vão vê-lo."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the positions of the comets come from JPL; the distances of the flybys are those published by NASA and ESA. Galaxy has no trajectory for these probes, and draws no tail and no cloud of gas around the nuclei. Three other comets have their place in the Rosetta and Stardust tours: Churyumov-Gerasimenko, Wild 2 and Tempel 1.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : la position des comètes vient du JPL ; les distances des survols sont celles que publient la NASA et l’ESA. Galaxy n’a pas la trajectoire de ces sondes, et ne dessine ni queue ni nuage de gaz autour des noyaux. Trois autres comètes ont leur place dans les visites de Rosetta et de Stardust : Tchourioumov-Guérassimenko, Wild 2 et Tempel 1.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: la posición de los cometas viene del JPL; las distancias de los sobrevuelos son las que publican la NASA y la ESA. Galaxy no tiene la trayectoria de estas sondas, y no dibuja ni cola ni nube de gas alrededor de los núcleos. Otros tres cometas tienen su lugar en las visitas de Rosetta y de Stardust: Churyumov-Gerasimenko, Wild 2 y Tempel 1.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: a posição dos cometas vem do JPL; as distâncias dos sobrevoos são as publicadas pela NASA e pela ESA. O Galaxy não tem a trajetória dessas sondas, e não desenha nem cauda nem nuvem de gás em torno dos núcleos. Outros três cometas têm seu lugar nas visitas da Rosetta e da Stardust: Churyumov-Gerasimenko, Wild 2 e Tempel 1."
+      }
+    }
+  ]
+}

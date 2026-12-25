@@ -66,6 +66,17 @@ export interface CraftLean {
   transformation: string;
 }
 
+/**
+ * LA FACE QUE L'ENGIN TOURNE VERS LE SOLEIL, quand son bouclier l'y oblige toujours (Webb, MESSENGER, Parker) : un axe du
+ * fichier de la NASA et la source qui publie cette règle. Posé dans la scène sans elle, le parasol de Webb se présentait
+ * par la tranche : on n'en voyait que la face noire sur le ciel noir. Le roulis autour de cet axe reste illustratif.
+ */
+export interface CraftSunFacing {
+  /** Vecteur unitaire du repère du modèle, du modèle vers le Soleil. */
+  axis: readonly [number, number, number];
+  source: { name: string; url: string; asOf: string };
+}
+
 export interface CraftModel {
   id: string;
   /** Les engins servis : ids du registre des sondes, ou `iss`. */
@@ -76,6 +87,8 @@ export interface CraftModel {
   dimensions?: readonly CraftDimension[];
   /** Noeuds du fichier qui ne sont pas posés (absent quand tout le fichier est l'engin). */
   presentation?: CraftPresentation;
+  /** La face toujours tournée vers le Soleil (absente quand l'engin n'a pas cette règle). */
+  sunFacing?: CraftSunFacing;
   /** Où le navigateur lit le fichier de RÉFÉRENCE, lisible partout (origine des gros fichiers). */
   url: string;
   /**
@@ -181,6 +194,9 @@ export function buildCraftModels(
         : {}),
       ...('presentation' in model && model.presentation
         ? { presentation: model.presentation as CraftPresentation }
+        : {}),
+      ...('sunFacing' in model && model.sunFacing
+        ? { sunFacing: model.sunFacing as unknown as CraftSunFacing }
         : {}),
       url: heavyAssetUrl(
         `${CRAFT_MODEL_DIR}/${file.standalone?.file ?? model.id}.glb`
