@@ -68,13 +68,13 @@ test('on a phone, the body card and the body list leave every dock uncovered', a
 });
 
 /**
- * LA BARRE DU BAS (2026-12-25) : à largeur fixe et centrée, celle du temps mordait sur « Explo » de 12 px à 360 px de
- * large et de 16 px à 320. Jugée dépliée aussi, et sur les libellés les plus longs (portugais).
+ * LA BARRE DU BAS (2026-12-25) : à largeur fixe et centrée, celle du temps mordait sur « Explo » de 4 px à 375 px de
+ * large, de 12 à 360 et de 16 à 320. Jugée dépliée aussi. Dès 390 px elle reste centrée (`opticalZoom.spec.ts`).
  */
 for (const [width, locale] of [
   [320, 'fr'],
   [360, 'pt-BR'],
-  [390, 'pt-BR'],
+  [375, 'es'],
 ] as const) {
   test(`the time bar leaves the mode buttons and full screen alone (${width} px, ${locale})`, async ({
     page,

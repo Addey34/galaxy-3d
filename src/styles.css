@@ -3240,9 +3240,10 @@ body.is-capturing #loader {
   }
 }
 
-/* Téléphones étroits : à largeur fixe et centrée, la barre du temps mordait sur « Explo » (12 px à 360, 16 px à 320 ;
-   3 px à 390 en portugais, dont le libellé est plus long). Elle prend la place qui reste entre ses deux voisins. */
-@media (max-width: 400px) {
+/* Téléphones étroits : à largeur fixe et centrée, la barre du temps mordait sur « Explo » (4 px à 375, 12 px à 360,
+   16 px à 320). Elle prend la place qui reste entre ses deux voisins, un peu à droite du centre. Dès 390 px elle tient
+   sans mordre et reste centrée (`e2e/opticalZoom.spec.ts`). */
+@media (max-width: 389px) {
   .dock--bottom {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
