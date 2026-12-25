@@ -222,7 +222,7 @@ describe('sens de rotation propre du catalogue', () => {
    * inversé dans `setAxisDirection` ferait basculer ce produit scalaire à −1 sans changer
    * ni la norme ni la symétrie temporelle : les deux couches précédentes passeraient.
    */
-  it('tourne autour de son axe déclaré, en main gauche pour Vénus, Uranus, ses lunes et Triton', () => {
+  it('tourne autour de son axe déclaré, en main gauche pour Vénus, Uranus, ses lunes, Triton et Ida', () => {
     const LEFT_HANDED = new Set([
       'venus',
       'uranus',
@@ -232,6 +232,7 @@ describe('sens de rotation propre du catalogue', () => {
       'titania',
       'oberon',
       'triton',
+      'ida',
     ]);
     const bodies = buildScene();
     for (const [name, cfg] of spinning) {

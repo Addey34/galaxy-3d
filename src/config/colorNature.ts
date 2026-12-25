@@ -91,18 +91,28 @@ export const SURFACE_OBSERVED_BY_BODY: ReadonlyMap<
 ]);
 
 /**
- * Les cartes de SURVOL : la part de la surface réellement photographiée, par quelle sonde et quand. Le reste de la carte est
- * d'une teinte unie, et la fiche le dit. Copie du champ `seen` des mêmes fiches, confrontée par `colorNature.test.ts`.
+ * Les cartes PARTIELLES : la part de la surface réellement photographiée, par quelle sonde et, si elle n'a fait que passer,
+ * quel jour. Le reste est d'une teinte unie, ou complété depuis ses bords (`rest`), et la fiche le dit. Copie du champ
+ * `seen` des mêmes fiches, confrontée par `colorNature.test.ts`.
  */
 export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
   string,
-  { readonly share: number; readonly probe: string; readonly flyby: string }
+  {
+    readonly share: number;
+    readonly probe: string;
+    readonly flyby?: string;
+    readonly rest?: 'edges';
+  }
 > = new Map([
   ['ariel', { share: 0.2, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['charon', { share: 0.74, probe: 'New Horizons', flyby: '2015-07-14' }],
+  ['churyumov-gerasimenko', { share: 0.64, probe: 'Rosetta' }],
+  ['gaspra', { share: 0.7, probe: 'Galileo', flyby: '1991-10-29' }],
+  ['lutetia', { share: 0.35, probe: 'Rosetta', flyby: '2010-07-10' }],
   ['miranda', { share: 0.3, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['oberon', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['pluto', { share: 0.77, probe: 'New Horizons', flyby: '2015-07-14' }],
+  ['ryugu', { share: 0.87, probe: 'Hayabusa2', rest: 'edges' }],
   ['titania', { share: 0.22, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['triton', { share: 0.67, probe: 'Voyager 2', flyby: '1989-08-25' }],
   ['umbriel', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],

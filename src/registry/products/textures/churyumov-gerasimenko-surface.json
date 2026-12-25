@@ -24,6 +24,10 @@
   ],
   "tier": "free",
   "colorNature": "monochrome",
+  "seen": {
+    "share": 0.64,
+    "probe": "Rosetta"
+  },
   "review": {
     "status": "ready",
     "processing": "import-textures",

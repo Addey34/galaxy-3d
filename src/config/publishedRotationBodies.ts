@@ -8,7 +8,8 @@
  * sans repère réel : rien n'y est à caler, mais leur axe, leur forme et leurs lieux nommés suivent le modèle.
  *
  * Éros (2026-12-24) a pour témoin NEAR Shoemaker, posée trois jours au même endroit : la surface du modèle est à 80 m
- * de la sonde. Ida, Gaspra et Tempel 1 ont aussi un modèle au noyau, sans témoin qui cale leur forme : ils attendent.
+ * de la sonde. Gaspra, Ida et Lutetia (2026-12-25) ont leur carte pour témoin : sa partie nette tombe là où la sonde voyait
+ * un sol éclairé au plus près (`asteroidMapFrame.test.ts`). Tempel 1 a aussi un modèle au noyau, sans témoin : il attend.
  *
  * Fichier à part, sans import : `vite.config.ts` le lit pour ne livrer au navigateur que ces modèles-là.
  */
@@ -16,6 +17,9 @@ export const PUBLISHED_ROTATION_BODIES = [
   'ceres',
   'vesta',
   'eros',
+  'gaspra',
+  'ida',
+  'lutetia',
   'phobos',
   'deimos',
   'io',
@@ -40,3 +44,22 @@ export const PUBLISHED_ROTATION_BODIES = [
   'pluto',
   'charon',
 ] as const;
+
+/**
+ * Le repère de la CARTE et du modèle de forme livrés, quand il n'est pas celui du modèle de l'UAI. Appliqué une fois, à la
+ * lecture (`datedRotation.ts`), pour que l'axe et la phase posent la carte telle qu'elle est.
+ *
+ *  - `northFlipped` : la carte met le nord au pôle OPPOSÉ. Ida tourne en sens rétrograde ; Thomas et al. (1996) placent son
+ *    nord en RA 348,76°, Dec +87,10°, alors que l'UAI suit depuis le moment cinétique, à l'opposé. Le méridien origine est le même.
+ *  - `meridianShiftDeg` : le méridien origine de la carte est à cette longitude Est du modèle. Lutetia : 164,7°, l'angle que le
+ *    noyau de l'ESA `ROS_LUTETIA_RSOC_V03.TF` donne entre `LUTETIA_FIXED` et `ROS_LUTETIA`, le repère du modèle de forme livré.
+ */
+export const MAP_FRAMES: Readonly<
+  Record<
+    string,
+    { readonly northFlipped?: true; readonly meridianShiftDeg?: number }
+  >
+> = {
+  ida: { northFlipped: true },
+  lutetia: { meridianShiftDeg: -164.7 },
+};

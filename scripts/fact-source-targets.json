@@ -389,6 +389,18 @@
         "system": null,
         "expect": "Asteroid Eros",
         "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
+      },
+      "gaspra": {
+        "id": 9511010,
+        "system": null,
+        "expect": "Asteroid Gaspra",
+        "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
+      },
+      "lutetia": {
+        "id": 2000021,
+        "system": null,
+        "expect": "Asteroid Lutetia",
+        "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
       }
     }
   },

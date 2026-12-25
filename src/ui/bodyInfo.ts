@@ -1117,7 +1117,7 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
     const desc = bodyDescription(cfg);
     descEl.textContent = desc;
     descEl.hidden = !desc;
-    // La date d'un instantané et ses latitudes complétées, ou la part vue d'une carte de survol, en clair.
+    // La date d'un instantané et ses latitudes complétées, ou la part vue d'une carte partielle, en clair.
     if (surfaceNoteEl) {
       const snapshot = illustrative
         ? undefined
@@ -1134,13 +1134,25 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
             .filter(Boolean)
             .join(' ')
         : seen
-          ? t('bi.surfaceNote.seen', {
-              share: new Intl.NumberFormat(intlLocale(), {
-                style: 'percent',
-              }).format(seen.share),
-              probe: seen.probe,
-              date: formatIsoDay(seen.flyby, getLocale(), intlLocale()),
-            })
+          ? [
+              t(
+                seen.flyby ? 'bi.surfaceNote.seen' : 'bi.surfaceNote.seenLong',
+                {
+                  share: new Intl.NumberFormat(intlLocale(), {
+                    style: 'percent',
+                  }).format(seen.share),
+                  probe: seen.probe,
+                  date: seen.flyby
+                    ? formatIsoDay(seen.flyby, getLocale(), intlLocale())
+                    : '',
+                }
+              ),
+              t(
+                seen.rest === 'edges'
+                  ? 'bi.surfaceNote.restEdges'
+                  : 'bi.surfaceNote.rest'
+              ),
+            ].join(' ')
           : '';
     }
 

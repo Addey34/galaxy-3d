@@ -2,6 +2,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import tourCatalogue from 'virtual:tour-catalogue';
 
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { allBodies } from '@/config/catalog';
+import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
+import { seenSideDay } from '@/config/seenSide';
 import craft from '@/registry/craft/models.json';
 import {
   bodyLinks,
@@ -105,6 +109,46 @@ describe('les relations, lues dans les fichiers livrés', () => {
       )
     ).toBe(true);
     expect(probeLinks('jwst', { ...data, phases })).toEqual([]);
+  });
+
+  it('une carte de survol → le jour où la sonde l’a photographiée, en premier, à l’instant du survol mesuré', () => {
+    const parents = new Map(
+      [...allBodies(CELESTIAL_CONFIG)].map((b) => [b.name, b.parentName])
+    );
+    const passes: Record<string, number> = {};
+    for (const body of SURFACE_SEEN_BY_BODY.keys()) {
+      const parent = parents.get(body) ?? null;
+      const day = seenSideDay(body);
+      if (!day) continue; // pas d'instant de passage, ou une rotation sans modèle publié
+      const [first] = bodyLinks(body, {
+        ...data,
+        seen: { day, parent },
+      });
+      if (first?.kind !== 'seen') throw new Error(`${body} : aucun survol`);
+      expect(first.at.slice(0, 10), body).toBe(day);
+      const pass = index.flybys!.find((f) => f[2] === first.at)!;
+      expect([body, parent], body).toContain(pass[1]);
+      passes[pass[1]] = (passes[pass[1]] ?? 0) + 1;
+    }
+    expect(passes).toEqual({
+      uranus: 5,
+      neptune: 1,
+      pluto: 2,
+      gaspra: 1,
+      lutetia: 1,
+    });
+    // Un jour où aucune sonde n'est passée, ou pas d'index : aucun lien, plutôt qu'un instant inventé.
+    const wrong = { day: '1986-01-23', parent: 'uranus' };
+    for (const over of [
+      { seen: wrong },
+      { seen: { ...wrong, day: '1986-01-24' }, index: null },
+      { seen: null },
+    ])
+      expect(
+        bodyLinks('umbriel', { ...data, ...over }).some(
+          (l) => l.kind === 'seen'
+        )
+      ).toBe(false);
   });
 
   it('aucune relation sans preuve : un corps sans ligne nulle part n’a ni sonde ni visite', () => {

@@ -24,6 +24,11 @@
   ],
   "tier": "free",
   "colorNature": "monochrome",
+  "seen": {
+    "share": 0.35,
+    "probe": "Rosetta",
+    "flyby": "2010-07-10"
+  },
   "review": {
     "status": "ready",
     "processing": "import-textures",

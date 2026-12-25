@@ -190,15 +190,20 @@ const shippedTexture = z
       )
       .optional(),
     /**
-     * Une carte de SURVOL ne montre que ce que la sonde a vu : `share` est la part de la SURFACE (pondérée par le
-     * cosinus de la latitude) venue de ses images, `probe` et `flyby` disent laquelle et quand. Le reste est d'une teinte
-     * unie, la moyenne du sol vu (`scripts/lib/never-seen.mjs`, `scripts/compose-albedo-texture.mjs`). La fiche le dit.
+     * Une carte PARTIELLE ne montre que ce que la sonde a vu : `share` est la part de la SURFACE (pondérée par le
+     * cosinus de la latitude) venue de ses images, `probe` dit laquelle, `flyby` quand (absent d'une sonde qui a
+     * accompagné le corps au lieu de le croiser). Le reste est d'une teinte unie, ou complété depuis ses bords
+     * (`rest: 'edges'`), jamais dessiné. La fiche le dit.
      */
     seen: z
       .object({
         share: z.number().gt(0).lt(1),
         probe: z.string().min(1),
-        flyby: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        flyby: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional(),
+        rest: z.literal('edges').optional(),
       })
       .strict()
       .optional(),

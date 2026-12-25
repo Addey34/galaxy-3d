@@ -21,6 +21,7 @@ import {
   findUpcomingAstronomicalEvents,
 } from '@/core/astronomicalEvents';
 import { formatIsoDay } from '@/core/dateText';
+import { createStaleGuard } from '@/core/staleGuard';
 import {
   bodyLinks,
   probeLinks,
@@ -28,7 +29,9 @@ import {
   type ObservationLink,
 } from '@/core/observationLinks';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { allBodies } from '@/config/catalog';
 import { craftModelById, CRAFT_MODELS } from '@/config/craftModels';
+import { seenSideDay } from '@/config/seenSide';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -54,6 +57,11 @@ const PHASES = Object.fromEntries(
     })),
   ])
 );
+const PARENTS = new Map(
+  [...allBodies(CELESTIAL_CONFIG)].map((b) => [b.name, b.parentName])
+);
+/** Rayons du corps entre lui et la caméra, pour montrer le côté photographié. */
+const SEEN_RADII = 5;
 const CRAFT = CRAFT_MODELS.map((m) => ({ id: m.id, targets: m.targets }));
 
 const day = (iso: string): string =>
@@ -103,7 +111,13 @@ export function setupObservationBlock(
     craft: CRAFT,
     phases: PHASES,
     nextEvent: nextEventFor(body),
+    seen: seenOf(body),
   });
+
+  const seenOf = (body: string): ObservationData['seen'] => {
+    const day = seenSideDay(body);
+    return day ? { day, parent: PARENTS.get(body) ?? null } : null;
+  };
 
   /**
    * Le prochain événement recadré sur ce corps, sur la fenêtre du panneau des événements (730 jours). Calculé
@@ -162,6 +176,38 @@ export function setupObservationBlock(
     renderBack();
   };
 
+  /**
+   * Le côté qu'une sonde a photographié : la date de son passage, lecture figée, puis la caméra du côté du Soleil. L'ordre
+   * compte : la direction du Soleil n'est la bonne qu'une fois la date APPLIQUÉE (un saut attend ses octets) et le vol fini.
+   * Abandonné si le visiteur part ailleurs, revient, ou choisit un autre corps entre-temps.
+   */
+  const guard = createStaleGuard();
+  const showSeenSide = (body: string, atIso: string): void => {
+    const camera = api.cameraSystem;
+    actions.pause();
+    leave(atIso);
+    getAnnouncer().announce(t('a11y.dateChanged', { date: day(atIso) }));
+    const token = guard.issue();
+    let flying = false;
+    const off = api.animationSystem.onFrame(() => {
+      if (!guard.isCurrent(token) || actions.getSelectedBody() !== body)
+        return off();
+      if (om.pendingJumpDate !== null) return;
+      if (!flying) {
+        flying = true;
+        actions.setMode('explo');
+        actions.selectBody(body);
+        actions.sync();
+        return;
+      }
+      // Le passage d'Éduc à Explo glisse : la distance se pose une fois l'échelle atteinte.
+      if (camera.isFlying || om.scaleMorph < 0.999) return;
+      off();
+      camera.viewFromBody('sun');
+      camera.viewAtRadii(body, SEEN_RADII);
+    });
+  };
+
   const button = (
     text: string,
     run: () => void,
@@ -214,6 +260,15 @@ export function setupObservationBlock(
     const out: HTMLLIElement[] = [];
     for (const link of links) {
       switch (link.kind) {
+        case 'seen':
+          out.push(
+            button(
+              t('obs.seen', { date: day(link.at) }),
+              () => showSeenSide(current, link.at),
+              'seen'
+            )
+          );
+          break;
         case 'tour': {
           const entry = tourCatalogue.find((e) => e.id === link.tour);
           if (!entry) break;
@@ -332,6 +387,7 @@ export function setupObservationBlock(
   back.addEventListener('click', () => {
     const was = snapshot;
     if (!was) return;
+    guard.invalidate();
     snapshot = null;
     om.addTimeOffset((was.atMs - om.simulationDate.getTime()) / MS_PER_DAY);
     actions.setMode(was.mode);

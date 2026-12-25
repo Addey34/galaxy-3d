@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { Body, Ecliptic, HelioVector, MakeTime } from 'astronomy-engine';
 import { readFileSync } from 'node:fs';
 import { blockExternalNetwork } from './netBlock';
 
@@ -94,6 +95,46 @@ test('Pluton → New Horizons au survol, puis retour exact au corps, à la date 
     .toBe('new-horizons');
   await page.goBack();
   await expect.poll(() => bodyOf(page), { timeout: 30_000 }).toBe('pluto');
+});
+
+test('Umbriel → le côté photographié : la date du passage, figée, et la caméra du côté du Soleil ; puis retour', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(240_000);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 800, height: 450 });
+  await boot(page, 'body=umbriel&date=2026-12-25T00:00:00Z&mode=educ');
+  const seen = action(page, 'seen');
+  await expect(seen).toHaveText(
+    'See the side the probe photographed, lit as on January 24, 1986',
+    { timeout: 30_000 }
+  );
+  await seen.click();
+  await expect
+    .poll(() => param(page, 'date'), { timeout: 60_000 })
+    .toBe('1986-01-24T17:58:51Z');
+  expect(param(page, 'mode')).toBe('explo');
+
+  // Le lien de partage porte la direction de la caméra : celle du Soleil vu d'Uranus ce jour-là, à deux degrés près.
+  const at = MakeTime(new Date('1986-01-24T17:58:51Z'));
+  const toSun = Ecliptic(HelioVector(Body.Uranus, at)).elon + 180;
+  const expected = 90 + toSun;
+  const gap = async (): Promise<number> => {
+    await page.locator('#share-btn').click();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    const az = Number(new URL(link).searchParams.get('az') ?? NaN);
+    return Math.abs(((((az - expected) % 360) + 540) % 360) - 180);
+  };
+  await expect
+    .poll(gap, { timeout: 60_000, intervals: [2_000] })
+    .toBeLessThan(2);
+
+  await page.locator('#observe-back').click();
+  await expect
+    .poll(() => param(page, 'date')?.slice(0, 10), { timeout: 60_000 })
+    .toBe('2026-12-25');
+  await expect.poll(() => param(page, 'mode')).not.toBe('explo');
 });
 
 test('Pluton → inspection 3D de New Horizons, par la commande existante', async ({

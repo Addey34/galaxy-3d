@@ -848,6 +848,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'obs.bodyFlyby': '{body} : plus courte distance le {date}',
   'obs.bodyMission': '{body} : cible de la mission',
   'obs.bodyMissionFrom': '{body} : auprès de ce corps dès le {date}',
+  'obs.seen': 'Voir le côté photographié par la sonde, éclairé comme le {date}',
   'obs.inspect': 'Inspecter {probe} en 3D',
   'obs.event': 'Prochain événement : {event}, le {date}',
   'obs.satellites': 'Montrer les satellites en orbite',

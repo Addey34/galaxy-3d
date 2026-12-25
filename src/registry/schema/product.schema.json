@@ -223,12 +223,15 @@
             "flyby": {
               "type": "string",
               "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "rest": {
+              "type": "string",
+              "const": "edges"
             }
           },
           "required": [
             "share",
-            "probe",
-            "flyby"
+            "probe"
           ],
           "additionalProperties": false
         },

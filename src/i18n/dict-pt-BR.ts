@@ -568,7 +568,13 @@ export const ptBR: Record<MessageKey, string> = {
   'bi.surfaceNote':
     'Este mapa é um instantâneo de uma atmosfera observada em {date}: mostra aquele dia, não a data da cena.',
   'bi.surfaceNote.seen':
-    'Cerca de {share} desta superfície vem de imagens da {probe}, feitas em torno do seu sobrevoo de {date}. O restante, na maior parte no escuro ou fora de vista, tem um tom uniforme: a média da parte vista, sem detalhe inventado.',
+    'Cerca de {share} desta superfície vem de imagens da {probe}, feitas em torno do seu sobrevoo de {date}.',
+  'bi.surfaceNote.seenLong':
+    'Cerca de {share} desta superfície vem de imagens da {probe}.',
+  'bi.surfaceNote.rest':
+    'O restante, na maior parte no escuro ou fora de vista, tem um tom uniforme, sem detalhe inventado.',
+  'bi.surfaceNote.restEdges':
+    'O restante, sombras e áreas polares, é completado a partir de suas bordas, sem detalhe inventado.',
   'bi.surfaceNote.filled':
     'As latitudes que ele não cobre são completadas com a cor média medida de suas bordas, sem detalhe inventado.',
   'bi.color.dated': 'Cor: {nature}, {date}',

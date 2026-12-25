@@ -2672,12 +2672,15 @@ reste franc, et la moyenne de la carte est celle du sol observé. C'est ce que M
   la région, 1,8 % de la surface de Pluton et 0,6 % de celle de Charon sont vraiment sous le seuil, terrains sombres et
   ombres, et elle les aurait effacés de près.
 - **La fiche le dit** : champ `seen` (part vue, sonde, jour du passage) des fiches de texture concernées, copié dans
-  `SURFACE_SEEN_BY_BODY` et confronté par test. La phrase parle de la CARTE, pas de la mission : Voyager 2 a photographié
+  `SURFACE_SEEN_BY_BODY` et confronté par test. Depuis le 2026-12-25 il couvre aussi Gaspra, Lutetia, Ryugu et 67P : sans
+  `flyby` pour une sonde qui a accompagné le corps au lieu de le croiser, et avec `rest: 'edges'` quand le reste est complété
+  depuis ses bords au lieu d'être en teinte unie (Ryugu). La phrase parle de la CARTE, pas de la mission : Voyager 2 a photographié
   plus d'Ariel que les 20 % que la carte de Galaxy retient. La part des cinq lunes d'Uranus se mesure au pas de 0,5°
   (`pnpm pose:spice map <cible> --pose truth --step 0.5`) : à un pas plus fin, la trame des points laisse des cases vides
   que la carte livrée comble, et la couverture annoncée est trop basse d'un à deux points.
 - **Gardes** : `src/config/neverSeen.test.ts` refuse toute carte livrée dont une région noire connexe dépasse 1 % de la
-  surface, et confronte la part unie de chaque carte à celle que la fiche annonce ;
+  surface, et confronte la part unie de chaque carte à celle que la fiche annonce ; Ryugu, Lutetia et 67P, où elle ne se lit
+  pas sur l'image, sont confrontés à la part mesurée écrite dans leur fiche de texture ;
   `src/config/textureOrientation.test.ts` refuse un témoin dont le point opposé n'a jamais été vu.
 
 ## Relief mesuré — des hauteurs cuites hors ligne, jamais devinées
@@ -7216,8 +7219,9 @@ Leurs cibles étaient au catalogue, souvent avec les cartes et les formes que ce
 - **La capture par Éros** dure une minute. Le plan ne déclare pas cette poussée, et la manœuvre la plus proche tombait 76 jours
   plus tard : elle n'est retenue qu'à moins d'une heure, sinon l'énergie de l'orbite la date.
 - **Éros a son axe et sa rotation publiés**, avec un témoin que rien d'autre n'a : NEAR, immobile sur elle pendant trois jours.
-  `missionTours.test.ts` la pose sur la forme livrée, à 80 m du sol ; un quart de tour la met à plus de 1,5 km. Ida, Gaspra
-  et Tempel 1 ont aussi un modèle de rotation au noyau NAIF, mais aucun témoin : ils attendent.
+  `missionTours.test.ts` la pose sur la forme livrée, à 80 m du sol ; un quart de tour la met à plus de 1,5 km. Ida et
+  Gaspra ont trouvé leur témoin le 2026-12-25, leur propre carte (§ « La phase de rotation des corps à modèle IAU ») ; Tempel 1
+  a aussi un modèle de rotation au noyau NAIF, mais aucun témoin : il attend.
 - **Une investigation du PDS n'est pas toujours une mission.** Galileo cite une collection de diapositives : son type est lu,
   puis elle est écartée. Une « Mission » absente de la requête reste une erreur.
 - **Une vue prise depuis une sonde attend l'image suivante** (`TourRuntimeHost.sceneRedrawn`). Avec « mouvement réduit » le vol
@@ -8187,7 +8191,7 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
-  lunes, 2026-12-24) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
   `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
@@ -8199,7 +8203,7 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
   bas, et ce que Voyager 2 a photographié en 1986 était dans le noir. `textureOrientation.test.ts` le garde : la zone
   détaillée d'Ariel, de Titania et de Miranda doit être au soleil le 24 janvier 1986.
 - **L'axe et le SENS sont deux choses.** `setAxisDirection(nord, signe)` pose le haut de la carte sur le pôle nord de l'UAI et
-  porte à part le sens de rotation (−1 pour Vénus, Uranus, ses lunes et Triton). Uranus elle-même avait sa carte à l'envers : le
+  porte à part le sens de rotation (−1 pour Vénus, Uranus, ses lunes, Triton et Ida). Uranus elle-même avait sa carte à l'envers : le
   Soleil éclairait la moitié que Hubble n'a pas vue.
 - **Vénus : une image livrée tournée d'un demi-tour** (`config/mapOrientation.HALF_TURN_SURFACE_MAPS`). Comparée à la mosaïque
   Magellan de la NASA dans les quatre orientations, elle corrèle à 0,61 au demi-tour, sans décalage, contre 0,20 au plus
@@ -8211,6 +8215,21 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Est et Ouest.** Le gazetteer est en longitudes EST, l'ESA donne le site de Huygens en longitude OUEST. La visite de Cassini
   les confondait : elle plaçait le site à 120 km du centre de Shangri La, il en est à 1 207. Elle descend désormais à
   Antilia Faculae, à 240 km du site.
+
+**Gaspra, Ida et Lutetia : la carte est le témoin (2026-12-25).** Ces trois astéroïdes n'avaient pas de lieu connu d'avance pour
+caler leur longitude, donc leur orientation était arbitraire. Or chacun n'a été vu de près que quelques minutes : la partie NETTE
+de sa carte est le sol que la sonde voyait éclairé à cet instant. `config/asteroidMapFrame.test.ts` pose le modèle de forme livré
+par la chaîne de l'application, marque ce qui était vu au jour (relief et ombres portées compris, position de la sonde lue à
+Horizons) et le compare à la netteté de la carte, pour douze orientations : celle qui est livrée doit l'emporter.
+
+- **La méthode a trouvé seule deux repères de carte** différents de celui de l'UAI (`MAP_FRAMES`, appliqués par
+  `datedRotation.inMapFrame`). Lutetia : 165° d'écart, et le noyau de l'ESA `ROS_LUTETIA_RSOC_V03.TF` écrit 164,7°. Ida : le
+  nord de la carte est au pôle opposé (Thomas et al. 1996 : RA 348,76°, Dec +87,10°, rotation rétrograde), avec le même
+  méridien origine.
+- **L'ellipsoïde ne suffit pas.** Avec les trois rayons publiés au lieu du modèle de forme, Ida semblait décalée de 20° : son
+  creux porte des ombres qu'un ellipsoïde n'a pas.
+- Le point subsolaire d'Horizons, ramené au repère de chaque carte, est retrouvé à trois dates (`datedSurfaceRotation.test.ts`).
+- L'obliquité de Gaspra, que la fiche disait non publiée, se dérive du pôle de l'UAI : 72,6°.
 
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
@@ -8981,6 +9000,7 @@ Le bloc « Poursuivre l'observation » de la fiche (`ui/observationBlock.ts`, da
 - **Sonde ↔ corps** : l'index de la recherche universelle (`public/assets/search/index.json`), lu par la MÊME requête que la palette (`ui/searchIndexLoader.ts`). Une seule ligne par couple, la preuve la plus forte : mise en orbite, puis contact, puis survol (dates à la seconde, dérivées des éphémérides), puis mission déclarée au registre du PDS, datée par la phase `satelliteOf` quand elle existe.
 - **Inspection 3D** : `registry/craft/models.json` (`targets`) ; le bouton appelle l'inspection existante (`CraftOpener`).
 - **Événements** : le prochain événement dont le corps de recadrage (`eventFocusBody`) est ce corps, sur la fenêtre du panneau (730 jours), calculé SEULEMENT pour un corps de `EVENT_FOCUS_BODIES` ; libellé partagé avec le panneau (`ui/eventLabel.ts`). Il est gardé tant qu'il est exact : tant que la date de la scène reste dans [instant du calcul, date de l'événement[, aucun autre événement de ce corps ne peut s'intercaler ; hors de cet intervalle (date reculée au curseur, événement atteint ou dépassé par l'horloge) il est recalculé, à la cadence de 500 ms du bloc, jamais à chaque image. Coût mesuré d'un calcul (2026-11-26, PC, un tirage par profil) : 12,8 ms en médiane sur 20 dates sous Node (p90 19,2, max 20,5), 17,8 ms dans Chromium de bureau, 23,4 ms sur Pixel 7 émulé, 32 ms sur iPhone 15 émulé ; horloge à 1 an par seconde : au plus deux calculs par seconde. Le saut vers l'événement reprend les garanties du panneau : lecture figée sur l'instant (`playback.pause`), date annoncée (`a11y.dateChanged`), puis le corps observé.
+- **Carte de survol → le côté photographié** (2026-12-25), en premier : un monde dont la carte vient d'un survol (`SURFACE_SEEN_BY_BODY`) montre aujourd'hui une autre face au Soleil, parfois presque tout en teinte unie (Umbriel, Obéron). Le bouton amène la scène à l'instant du survol, lecture figée, puis place la caméra du côté du Soleil. Il n'est offert qu'à un monde dont la rotation suit un modèle publié (`config/seenSide.ts`) : Gaspra et Lutetia montraient un autre côté que leurs images, jusqu'à ce que la leur soit calée. `textureOrientation.test.ts` mesure sur chaque carte que plus de la moitié du disque éclairé à cet instant vient des images (de 0,59 pour Ariel et Lutetia à 0,99 pour Pluton), contre rien le 2026-12-25 pour les cinq lunes d'Uranus. Aucun instant n'est écrit : le jour vient de la fiche de texture, l'heure du survol de l'index ce jour-là (celui du corps, sinon de sa planète) ; sans survol trouvé, pas de bouton. La caméra attend que la date soit appliquée et l'échelle d'Explo atteinte (`showSeenSide`). Garde : l'e2e lit la direction de la caméra dans le lien de partage et la compare au Soleil calculé.
 - **Terre → satellites** (la couche, sa case cochée avec, `SatelliteToggle.show`) ; **Soleil → voisinage solaire** (`StellarAddressOpener.openNeighbourhood`). Étoile → système : déjà porté par la fiche de l'étoile et celle des exoplanètes (GAL-UNIVERSE-006/007).
 
 Chaque action passe par une commande existante (`ui/observationAccess.ts` : sélection partagée, mode, permalien, lecteur de visites, couches). Une sonde est montrée à la date de sa preuve, en Explo. **Retour** : une action qui change la date ou le corps garde le corps, la date et le mode regardés, et le bouton « Revenir à … » les restaure, et il s'offre aussitôt, y compris quand seule la date a changé ; choisir un autre corps ajoute de plus une entrée d'historique (permalien), donc le Retour du navigateur ramène aussi. Sans index (panne), les visites et les couches restent, les sondes disparaissent. Garde : `core/observationLinks.test.ts`, `e2e/observation.spec.ts` (falsifiés : rang des preuves inversé, retour sans la date, retour qui n'apparaît pas quand seule la date change, événement jamais invalidé, saut sans pause) ; au toucher, hors CI, `e2e/device-observation.spec.ts` (Pixel 7 et iPhone 15 émulés, `pnpm test:mobile`).
