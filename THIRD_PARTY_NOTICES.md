@@ -13,8 +13,8 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
 1. **Public domain: USGS Astrogeology / NASA-JPL / ESA spacecraft mosaics, NASA and NOAA Earth data.** Derived from
    official global mosaics, no copyright restriction. Bodies: `io`, `europa`, `ganymede`,
    `callisto`, `titan`, `enceladus`, `rhea`, `iapetus`, `triton`, `charon`, `phobos`, `deimos`,
-   `vesta`, `pluto`, `tethys`, `dione`, `ceres`, `bennu`, `mimas`, `miranda`, `ariel`, `titania`, `umbriel`, `oberon` (USGS Astrogeology Cassini/Voyager global mosaics, 293m
-   and 154m/pixel respectively; `deimos` is NASA's Viking-derived map from NASA 3D Resources),
+   `vesta`, `pluto`, `tethys`, `dione`, `ceres`, `bennu`, `mimas`, `miranda`, `ariel`, `titania`, `umbriel`, `oberon`, `tempel-1`, `hartley-2`, `steins`, `arrokoth` (USGS Astrogeology Cassini/Voyager global mosaics, 293m
+   and 154m/pixel respectively),
    `earth` (surface, clouds, night lights and land/ocean mask from NASA Earth Observatory /
    Visible Earth Blue Marble and Black Marble; relief normal and height maps derived from the
    NOAA NCEI ETOPO 2022 global relief model). `ceres` joined this group in lot 16, leaving the
@@ -35,13 +35,24 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    each of the same volume, then `umbriel` (six images) and `oberon` (five) on 2026-12-25.
    Attribution is courteous but not legally required.
 
-   **Exception within this group: `itokawa` (since 2026-10-04), `gaspra` and `ida` (since
-   2026-10-05)** carry the global photomosaics of the Stooke Small Bodies Maps V2.0 (JAXA Hayabusa
-   AMICA images for Itokawa, NASA Galileo SSI images for Gaspra and Ida, reprojected by P. Stooke),
-   archived by NASA PDS. These maps "are in the public domain but should not be used without
+   `tempel-1` and `hartley-2` (since 2026-12-26) carry the photomosaics that T. L. Farnham and P. C.
+   Thomas published with their shape models (`DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0`: NASA Deep Impact
+   and Stardust-NExT images; `DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0`: NASA Deep Impact images; NASA PDS
+   Small Bodies Node). `arrokoth` (same day) carries the albedo map of S. Porter et al. (2024), NASA New
+   Horizons LORRI (`urn:nasa:pds:nh_derived:arrokoth_shapemodel_porter2024`), resampled into the texture
+   atlas of its model. What the probes never saw is one flat tone, the mean of what they saw.
+
+   **Exception within this group: `itokawa` (since 2026-10-04) and `gaspra` (since 2026-10-05)**
+   carry the global photomosaics of the Stooke Small Bodies Maps V2.0 (JAXA Hayabusa AMICA images for
+   Itokawa, NASA Galileo SSI images for Gaspra, reprojected by P. Stooke), archived by NASA PDS.
+   **`ida`, `deimos` and `steins` (since 2026-12-26)** carry those of version 3.0 (NASA Galileo SSI
+   images for Ida, Viking Orbiter and Mars Reconnaissance Orbiter images for Deimos, ESA Rosetta OSIRIS
+   images for Šteins). These maps "are in the public domain but should not be used without
    proper credit being given": the required citation is "Stooke, P., Stooke Small Bodies Maps
-   V2.0. MULTI-SA-MULTI-6-STOOKEMAPS-V2.0. NASA Planetary Data System, 2012." It is given in full
-   on the `/sources` page, and the app's credits name Philip Stooke / NASA PDS for these bodies.
+   V2.0. MULTI-SA-MULTI-6-STOOKEMAPS-V2.0. NASA Planetary Data System, 2012." and, for version 3.0,
+   "Stooke, P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data
+   System, 2015." Both are given in full on the `/sources` page, and the app's credits name Philip
+   Stooke / NASA PDS for these bodies.
    Gaspra's map also carries, since 2026-10-05, its MEAN colour measured on the Galileo SSI
    colour cubes of Domingue et al. (`galileo.ast-gaspra.color_geom_cubes`, NASA PDS, public
    domain), at 671, 559 and 404 nm: only the chroma is applied, on the mosaic's own luminance.
@@ -159,7 +170,8 @@ Every model below is shipped as **levels of detail**, `public/assets/models/{bod
 all produced from the original scientific product by `scripts/generate-shape-models.mjs`. Its
 recipe, `scripts/shape-model-targets.json`, holds each body's source and options and the triangle
 budget of each level; each file's own triangle count is in the file. A level is only shipped if the
-source holds enough detail for it: Ida has no 4k level. The app loads the lightest level first and
+source holds enough detail for it: Ida has no 4k level. A model whose content changes takes a new name,
+`{body}_shape__{edition}_{level}.glb`, and the file it replaces stays served (Arrokoth, 2026-12-26). The app loads the lightest level first and
 a finer one only when the camera comes close, capped by the graphics quality tier.
 
 **How every level is reduced** (since 2026-10-04): edge collapse with the meshoptimizer library
@@ -229,7 +241,8 @@ the archive asks only for an acknowledgement in publications, and ESA's website 
 uses other than educational, editorial or informational ones without a specific licence. It was
 not imported on an assumed licence. (Superseded on 2026-10-06: the ESA Space Science Archives'
 terms state CC BY-NC 3.0 IGO, and the model is now shipped, below.) Tempel 1, Wild 2 and Hartley 2 have published models whose
-host (`pdssbn.astro.umd.edu/holdings/`) answered HTTP 403 to every request that day, and their
+host (`pdssbn.astro.umd.edu/holdings/`) answered HTTP 403 to every request that day (it has served them
+again since 2026-12-03, and Wild 2 and Hartley 2 are shipped, below), and their
 missions' SPICE archives at NAIF predate the DSK format (Didymos, Dimorphos and Arrokoth, on the
 same host, were read from NAIF instead, below, and so was Tempel 1 from the Rosetta SPICE
 archive). (11351) Leucus has two convex DAMIT solutions with different poles
@@ -237,9 +250,10 @@ and no calibrated size: importing one would present a choice as a measurement.
 
 ### Mission targets (2026-10-04)
 
-Same pipeline. Except Gaspra (draped since 2026-10-05, below), none of these bodies has a surface
-texture, so each model carries a uniform colour at its published geometric albedo
-(`scripts/bake-shape-colour.mjs`, no map).
+Same pipeline. A body without a surface texture carries a uniform colour at its published geometric
+albedo (`scripts/bake-shape-colour.mjs`, no map); its entry says so. Gaspra (since 2026-10-05), Arrokoth,
+Tempel 1, Šteins and Hartley 2 (since 2026-12-26) carry a published map instead (group 1 of the texture
+notices above).
 
 `public/assets/models/gaspra/gaspra_shape_{1k,2k}.glb`: asteroid (951) Gaspra. No 4k
 level: the 2° source grid holds about 32,400 triangles of real information.
@@ -303,15 +317,18 @@ moon Dimorphos.
   decimated. Uniform colour at the geometric albedo of the system, 0.15 (Daly et al. 2023,
   *Nature* 616, 443).
 
-`public/assets/models/arrokoth/arrokoth_shape_{1k,2k}.glb`: (486958) Arrokoth, from a
+`public/assets/models/arrokoth/arrokoth_shape__atlas_{1k,2k}.glb`: (486958) Arrokoth, from a
 40,960-facet model.
 
-- **Source**: the New Horizons SPICE archive at NAIF, a NASA PDS archive
-  (`nh-j_p_ss-spice-6-v1.0`, `mu69_porter_2024_v01.bds`), the model of S. Porter et al. (2024),
-  also archived as `urn:nasa:pds:nh_derived:arrokoth_shapemodel_porter2024`.
+- **Source**: NASA PDS Small Bodies Node, `urn:nasa:pds:nh_derived:arrokoth_shapemodel_porter2024`
+  (`arrokoth_porter_2024_v01.obj`), the model of S. Porter et al. (2024), with the texture coordinates of
+  their albedo map. The files shipped until 2026-12-26, still served, were read from the same model in
+  the New Horizons SPICE archive at NAIF (`nh-j_p_ss-spice-6-v1.0`, `mu69_porter_2024_v01.bds`).
 - **Data credit**: NASA/JHU-APL/SwRI New Horizons LORRI. Distributed by NASA PDS without restriction.
-- **Modification**: read from DSK (big-endian) to OBJ by `scripts/dsk-to-obj.mjs`, pole brought onto
-  +Y, decimated. Uniform colour at albedo 0.21 (Hofgartner et al. 2021, *Icarus*).
+- **Modification**: pole brought onto +Y, decimated, unwrapped into a texture atlas
+  (`scripts/unwrap-shape-model.mjs`) that carries the published albedo map
+  (`scripts/bake-source-atlas.mjs`). Its brightness is set to the albedo 0.21 of Hofgartner et al.
+  (2021), *Icarus*.
 
 `public/assets/models/donaldjohanson/donaldjohanson_shape_{1k,2k,4k}.glb`: (52246) Donaldjohanson.
 
@@ -327,11 +344,12 @@ moon Dimorphos.
 - **Source**: the Rosetta SPICE archive at NAIF, a NASA PDS archive
   (`ro_rl-e_m_a_c-spice-6-v1.0`, `TEMPEL1_9P_K032_THO_V01.BDS`), made from the plate model of
   T. L. Farnham and P. C. Thomas (2013), NASA PDS `DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0`, whose
-  Small Bodies Node host refused access.
+  Small Bodies Node host refused access at the time.
 - **Data credit**: NASA Deep Impact and Stardust-NExT images (Thomas et al. 2013, *Icarus* 222,
   453). Distributed by NASA PDS without restriction.
 - **Modification**: read from DSK to OBJ by `scripts/dsk-to-obj.mjs`, pole brought onto +Y,
-  decimated. Uniform colour at albedo 0.05 (JPL SBDB).
+  decimated. Draped since 2026-12-26 with the photomosaic published with that plate model, at albedo
+  0.05 (JPL SBDB).
 
 `public/assets/models/steins/steins_shape_{1k,2k}.glb`: asteroid (2867) Šteins.
 
@@ -340,7 +358,8 @@ moon Dimorphos.
   `RO-A-OSINAC/OSIWAC-5-STEINS-SHAPE-V1.0`.
 - **Data credit**: ESA Rosetta OSIRIS images. Distributed by NASA PDS without restriction.
 - **Modification**: read from DSK to OBJ by `scripts/dsk-to-obj.mjs`, pole brought onto +Y,
-  decimated. Uniform colour at albedo 0.300 (NEOWISE, JPL SBDB).
+  decimated. Draped since 2026-12-26 with Stooke's Rosetta photomosaic, turned by 201° from its own prime
+  meridian to the one of this model, at albedo 0.300 (NEOWISE, JPL SBDB).
 
 `public/assets/models/churyumov-gerasimenko/churyumov-gerasimenko_shape_{1k,2k,4k}.glb`: comet
 67P/Churyumov-Gerasimenko (added 2026-10-06).
@@ -396,7 +415,8 @@ moon Dimorphos.
   converted to Cartesian by `scripts/decimate-shape-model.mjs` (`--planetocentric`), brought onto
   its principal axes of inertia with the greatest on +Y (`--principal`), decimated. The radius
   of the volume-equivalent sphere, 0.58 +/- 0.018 km, is the PDS value the catalogue now cites.
-  Uniform colour at the geometric albedo 0.028 +/- 0.009 of Lisse et al. (2009), *PASP*
+  Draped since 2026-12-26 with the photomosaic of the same dataset, turned with the model onto its
+  principal axes, at the geometric albedo 0.028 +/- 0.009 of Lisse et al. (2009), *PASP*
   (arXiv:0906.4733), a Spitzer measurement made before the flyby (the JPL SBDB publishes none).
 
 ### Moons, a comet and main-belt asteroids (parity pass, 2026-09-22)
