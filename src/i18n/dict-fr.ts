@@ -568,7 +568,7 @@ export const fr: Record<MessageKey, string> = {
   'bi.surfaceNote.rest':
     'Le reste, surtout dans la nuit ou hors de vue, est d’une teinte unie, sans détail inventé.',
   'bi.surfaceNote.restEdges':
-    'Le reste, dans l’ombre, est complété à partir de ses bords, sans détail inventé.',
+    'Le reste, des ombres et les pôles, est complété à partir de ses bords, sans détail inventé.',
   'bi.surfaceNote.filled':
     "Les latitudes qu'elle ne couvre pas sont complétées par la couleur moyenne mesurée de leurs bords, sans détail inventé.",
   'bi.color.dated': 'Couleur : {nature}, {date}',

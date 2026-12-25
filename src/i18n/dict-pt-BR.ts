@@ -574,7 +574,7 @@ export const ptBR: Record<MessageKey, string> = {
   'bi.surfaceNote.rest':
     'O restante, na maior parte no escuro ou fora de vista, tem um tom uniforme, sem detalhe inventado.',
   'bi.surfaceNote.restEdges':
-    'O restante, na sombra, é completado a partir de suas bordas, sem detalhe inventado.',
+    'O restante, sombras e áreas polares, é completado a partir de suas bordas, sem detalhe inventado.',
   'bi.surfaceNote.filled':
     'As latitudes que ele não cobre são completadas com a cor média medida de suas bordas, sem detalhe inventado.',
   'bi.color.dated': 'Cor: {nature}, {date}',
