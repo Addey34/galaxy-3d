@@ -94,14 +94,15 @@ export interface GuidedTour {
 }
 
 export function setupGuidedTour(): GuidedTour {
-  const helpPopover = document.getElementById('help-popover');
-  if (!helpPopover)
+  const slot = document.getElementById('help-tours');
+  if (!slot)
     return { start: () => {}, startIfFirstVisit: () => {}, dispose: () => {} };
 
   const startButton = document.createElement('button');
   startButton.type = 'button';
   startButton.className = 'tour-start';
-  helpPopover.append(startButton);
+  // En tête, quel que soit l'ordre d'arrivée des deux modules : l'ordre de lecture est celui de l'écran.
+  slot.prepend(startButton);
 
   const backdrop = document.createElement('div');
   backdrop.className = 'tour-backdrop';

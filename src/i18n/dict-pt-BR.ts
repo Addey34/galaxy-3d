@@ -88,6 +88,8 @@ export const ptBR: Record<MessageKey, string> = {
   'nav.search': 'Buscar corpos, lugares, missões, instrumentos e sobrevoos',
   'dock.tools.aria': 'Ferramentas',
   'speed.aria': 'Velocidade da simulação',
+  'speed.tick.year': 'ano',
+  'speed.tick.day': 'd',
   'speed.limited': 'limitado pela sua conexão',
   'ephemeris.notice.waitingTitle': 'A data espera pelos seus dados',
   'ephemeris.notice.waiting':
@@ -307,7 +309,7 @@ export const ptBR: Record<MessageKey, string> = {
   'tour.step.help.text': 'Consulte a página de ajuda para saber mais.',
 
   // ── Tours guidés scénarisés ──
-  'tours.start': 'Visitas roteirizadas',
+  'tours.start': 'Visitas guiadas',
   'tours.pause': 'Pausar',
   'tours.resume': 'Retomar',
   'tours.next': 'Próximo',

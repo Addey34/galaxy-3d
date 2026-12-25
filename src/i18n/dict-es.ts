@@ -91,6 +91,8 @@ export const es: Record<MessageKey, string> = {
   'nav.search': 'Buscar cuerpos, lugares, misiones, instrumentos y sobrevuelos',
   'dock.tools.aria': 'Herramientas',
   'speed.aria': 'Velocidad de la simulación',
+  'speed.tick.year': 'año',
+  'speed.tick.day': 'd',
   'speed.limited': 'limitado por su conexión',
   'ephemeris.notice.waitingTitle': 'La fecha espera sus datos',
   'ephemeris.notice.waiting':
@@ -311,7 +313,7 @@ export const es: Record<MessageKey, string> = {
   'tour.step.help.text': 'Consulte la página de ayuda para saber más.',
 
   // ── Tours guidés scénarisés ──
-  'tours.start': 'Visitas guionizadas',
+  'tours.start': 'Visitas guiadas',
   'tours.pause': 'Pausa',
   'tours.resume': 'Reanudar',
   'tours.next': 'Siguiente',

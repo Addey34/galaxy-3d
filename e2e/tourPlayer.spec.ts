@@ -43,6 +43,48 @@ test.describe('scripted tour picker', () => {
 });
 
 /**
+ * LES VISITES SE VOIENT DÈS L'OUVERTURE DE L'AIDE (2026-12-25). À la fin du panneau, leur bouton était derrière tous les
+ * crédits : 2 636 px plus bas à 390 x 844. Et le panneau, ancré à son bouton, n'avait que 193 px de haut à 360 x 640.
+ */
+test.describe('tours come first in the help', () => {
+  for (const [width, height] of [
+    [1280, 720],
+    [390, 844],
+    [360, 640],
+  ] as const) {
+    test(`the button is in view on opening, the list right under it (${width} x ${height})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+      await waitForCalmMainThread(page);
+      await page.locator('#help-btn').click();
+      const start = page.locator('.stour-start');
+      await expect(start).toBeInViewport({ ratio: 1 });
+      // L'ordre de lecture est celui de l'écran : visite rapide, visites guidées, puis les conseils.
+      // Les deux boutons arrivent chacun avec leur module, dans un ordre quelconque.
+      const order = () =>
+        page
+          .locator('#help-popover')
+          .evaluate((el) =>
+            [
+              ...el.querySelectorAll('.tour-start, .stour-start, .help-tips'),
+            ].map((node) => node.className)
+          );
+      await expect
+        .poll(order)
+        .toEqual(['tour-start', 'stour-start', 'help-tips']);
+      await start.click();
+      for (const index of [0, 1, 2])
+        await expect(
+          page.locator('.stour-picker-item').nth(index)
+        ).toBeInViewport({ ratio: 1 });
+    });
+  }
+});
+
+/**
  * TÉLÉPHONE COUCHÉ (2026-12-25). La colonne d'outils, haute de plus de 440 px, sortait par le bas : l'aide, donc la liste
  * des visites, était sous le bouton de plein écran, les avis et le soutien hors de l'écran (mesuré en ligne à 667 x 375).
  */

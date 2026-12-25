@@ -182,10 +182,10 @@ test.describe('le sélecteur de langue', () => {
     await expect(
       page.locator('#lang-switch .lang-btn[data-locale="es"]')
     ).toHaveAttribute('aria-pressed', 'false');
-    // Le nom de la langue est énoncé dans SA langue, avec `lang` pour la prononciation.
+    // Le nom de la langue est énoncé dans SA langue, avec `lang` pour la prononciation, et contient le sigle affiché.
     await expect(
       page.locator('#lang-switch .lang-btn[data-locale="pt-BR"]')
-    ).toHaveAttribute('aria-label', 'Português (Brasil)');
+    ).toHaveAttribute('aria-label', 'Português (Brasil) (PT)');
 
     await page.locator('#lang-switch .lang-btn[data-locale="es"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');

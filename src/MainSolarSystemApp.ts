@@ -149,10 +149,10 @@ function positionContextualSurface(id: SecondaryOverlayId): void {
 
   const triggerRect = trigger.getBoundingClientRect();
   const gap = 8;
-  panel.style.setProperty(
-    '--surface-anchor-top',
-    `${Math.round(triggerRect.top)}px`
-  );
+  // L'aide porte la liste des visites, longue de 45 lignes, et son bouton est au bas de la colonne : ancrée à lui, elle
+  // n'avait que 193 px de haut à 360 x 640. Elle part donc du haut de l'écran, sous la première rangée.
+  const anchorTop = id === 'help' ? 0 : triggerRect.top;
+  panel.style.setProperty('--surface-anchor-top', `${Math.round(anchorTop)}px`);
   panel.style.setProperty(
     '--surface-anchor-right',
     `${Math.max(8, Math.round(window.innerWidth - triggerRect.left + gap))}px`
@@ -164,7 +164,7 @@ function positionContextualSurface(id: SecondaryOverlayId): void {
   const topRow = document.querySelector<HTMLElement>('.dock--top-left');
   const bottomDock = document.querySelector<HTMLElement>('.dock--bottom');
   const top = Math.max(
-    triggerRect.top,
+    anchorTop,
     topRow ? topRow.getBoundingClientRect().bottom + 4 : 0
   );
   let floor = bottomDock
