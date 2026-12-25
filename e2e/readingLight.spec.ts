@@ -38,8 +38,20 @@ for (const [label, viewport, hasTouch] of [
       await expect(toggle).not.toBeChecked();
       await expect(badge).toBeHidden();
       await expect(range).toBeHidden();
+      // Son intitulé se range avec lui : il restait affiché seul, sa classe l'emportant sur `hidden`.
+      const caption = page.locator('label[for="reading-light-range"]');
+      await expect(caption).toBeHidden();
+      // Et rien d'autre dans la page ne s'affiche malgré l'attribut (règle générale de `styles.css`).
+      expect(
+        await page.evaluate(() =>
+          [...document.querySelectorAll('[hidden]')]
+            .filter((el) => getComputedStyle(el).display !== 'none')
+            .map((el) => `${el.tagName}#${el.id}.${el.className}`)
+        )
+      ).toEqual([]);
 
       await toggle.check();
+      await expect(caption).toBeVisible();
       await expect(badge).toBeVisible();
       await expect(badge).toContainText('not natural lighting');
       await expect(range).toBeVisible();

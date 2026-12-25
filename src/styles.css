@@ -84,6 +84,13 @@ canvas {
   display: block;
 }
 
+/* CE QUI PORTE `hidden` NE S'AFFICHE PAS, quoi que dise sa classe. Sans cette ligne, le moindre `display: flex` l'emporte
+   sur l'attribut : le défaut est revenu élément par élément (liste des corps, liste des visites, intitulé de la lumière de
+   lecture sans son curseur), et chaque fois un test qui lisait l'attribut restait vert (2026-12-25). */
+[hidden] {
+  display: none !important;
+}
+
 /* PAS DE ZOOM DE PAGE PAR DOUBLE TAP, NI PAR FOCUS D'UN CHAMP (signalé le 2026-10-23, mesuré).
    Le double tap sur un bouton ou une fenêtre zoomait la page entière, et un zoom ainsi obtenu ne
    se défait pas sans recharger : la scène et ses commandes de déplacement sortent de l'écran.
