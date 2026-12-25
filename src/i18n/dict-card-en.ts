@@ -866,6 +866,7 @@ export const cardEn = {
   'obs.bodyFlyby': '{body}: closest approach on {date}',
   'obs.bodyMission': '{body}: mission target',
   'obs.bodyMissionFrom': '{body}: at this body from {date}',
+  'obs.seen': 'See the side the probe photographed, lit as on {date}',
   'obs.inspect': 'Inspect {probe} in 3D',
   'obs.event': 'Next event: {event}, {date}',
   'obs.satellites': 'Show the satellites in orbit',

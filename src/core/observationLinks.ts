@@ -9,6 +9,8 @@
  *    missions du PDS (une mission déclarée pour un corps) ;
  *  - inspection 3D : le registre des modèles d'engins (`registry/craft/models.json`, `targets`) ;
  *  - événements : le corps sur lequel la caméra se recadre pour un événement (`eventFocusBody`) ;
+ *  - carte de survol → le jour où la sonde l'a photographiée : la fiche de texture (`seen`) donne le jour, le survol
+ *    de l'index donne l'instant ;
  *  - Terre → satellites en orbite, Soleil → voisinage solaire : les deux couches qui portent ces objets.
  * Une sonde reliée sans preuve (aucune ligne de ces fichiers) n'apparaît pas.
  */
@@ -24,6 +26,8 @@ const RELATION_RANK: Record<ProbeRelation, number> = {
 };
 
 export type ObservationLink =
+  /** Le côté qu'une sonde a photographié, à l'instant de son passage, quand le Soleil l'éclairait. */
+  | { kind: 'seen'; at: string }
   /** Une visite guidée qui rejoint ce corps (ou y plonge vers `place`). */
   | { kind: 'tour'; tour: string; place: string | null }
   /** Une sonde reliée à ce corps, avec la preuve et sa date ; `model` : l'inspection 3D existe. */
@@ -60,6 +64,8 @@ export interface ObservationData {
   craft: readonly CraftModelTargets[];
   /** Le prochain événement dont le corps de recadrage est ce corps, s'il y en a un dans la fenêtre. */
   nextEvent?: { at: string; kind: string } | null;
+  /** La carte de ce corps vient d'un survol (`SURFACE_SEEN_BY_BODY`) : son jour, et la planète du système traversé. */
+  seen?: { day: string; parent: string | null } | null;
   /** Le corps qui porte la couche des satellites, et l'étoile du voisinage solaire. */
   satellitesBody?: string;
   neighbourhoodBody?: string;
@@ -149,6 +155,15 @@ export function bodyLinks(
   data: ObservationData
 ): ObservationLink[] {
   const links: ObservationLink[] = [];
+  const { seen } = data;
+  if (seen) {
+    // Une lune n'a pas de survol détecté à elle : la sonde est passée au plus près de sa planète ce jour-là.
+    const pass = (data.index?.flybys ?? []).find(
+      ([, passed, at]) =>
+        (passed === body || passed === seen.parent) && at.startsWith(seen.day)
+    );
+    if (pass) links.push({ kind: 'seen', at: pass[2] });
+  }
   for (const tour of data.tours) {
     if (!tour.bodies.includes(body)) continue;
     const place = tour.places.find((p) => p.body === body)?.name ?? null;

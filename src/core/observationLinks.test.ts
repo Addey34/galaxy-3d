@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import tourCatalogue from 'virtual:tour-catalogue';
 
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { allBodies } from '@/config/catalog';
+import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
 import craft from '@/registry/craft/models.json';
 import {
   bodyLinks,
@@ -105,6 +108,38 @@ describe('les relations, lues dans les fichiers livrés', () => {
       )
     ).toBe(true);
     expect(probeLinks('jwst', { ...data, phases })).toEqual([]);
+  });
+
+  it('une carte de survol → le jour où la sonde l’a photographiée, en premier, à l’instant du survol mesuré', () => {
+    const parents = new Map(
+      [...allBodies(CELESTIAL_CONFIG)].map((b) => [b.name, b.parentName])
+    );
+    const passes = { uranus: 0, neptune: 0, pluto: 0 };
+    for (const [body, map] of SURFACE_SEEN_BY_BODY) {
+      const parent = parents.get(body) ?? null;
+      const [first] = bodyLinks(body, {
+        ...data,
+        seen: { day: map.flyby, parent },
+      });
+      if (first?.kind !== 'seen') throw new Error(`${body} : aucun survol`);
+      expect(first.at.slice(0, 10), body).toBe(map.flyby);
+      const pass = index.flybys!.find((f) => f[2] === first.at)!;
+      expect([body, parent], body).toContain(pass[1]);
+      passes[pass[1] as keyof typeof passes]++;
+    }
+    expect(passes).toEqual({ uranus: 5, neptune: 1, pluto: 2 });
+    // Un jour où aucune sonde n'est passée, ou pas d'index : aucun lien, plutôt qu'un instant inventé.
+    const wrong = { day: '1986-01-23', parent: 'uranus' };
+    for (const over of [
+      { seen: wrong },
+      { seen: { ...wrong, day: '1986-01-24' }, index: null },
+      { seen: null },
+    ])
+      expect(
+        bodyLinks('umbriel', { ...data, ...over }).some(
+          (l) => l.kind === 'seen'
+        )
+      ).toBe(false);
   });
 
   it('aucune relation sans preuve : un corps sans ligne nulle part n’a ni sonde ni visite', () => {
