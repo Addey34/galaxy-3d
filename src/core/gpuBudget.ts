@@ -87,9 +87,11 @@ export const RENDER_COST_CEILINGS: readonly RenderCostCeiling[] = [
   {
     id: 'saturn-explo',
     query: `?debug-perf&mode=explo&body=saturn&date=${GPU_SCENE_DATE}`,
-    measured: { drawCalls: 37, triangles: 56_913, programs: 14 },
-    measuredOn: '2026-10-28',
-    ceiling: { drawCalls: 43, triangles: 65_000, programs: 17 },
+    // La vue d'arrivée tient compte des anneaux depuis le 2026-12-25 : déplacée de 0,4 degré, elle a Pluton et ses cinq
+    // lunes au bord du champ (douze appels). Avant : 37 appels, 56 913 triangles.
+    measured: { drawCalls: 48, triangles: 147_633, programs: 13 },
+    measuredOn: '2026-12-25',
+    ceiling: { drawCalls: 55, triangles: 170_000, programs: 17 },
   },
   {
     id: 'earth-explo',

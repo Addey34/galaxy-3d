@@ -375,6 +375,14 @@ export class CameraSystem {
       return current;
     }
 
+    return this._threeQuarterView(toSun, litRing);
+  }
+
+  /** La vue d'arrivée : côté jour, de trois quarts, au-dessus de la face éclairée des anneaux s'il y en a. */
+  private _threeQuarterView(
+    toSun: THREE.Vector3,
+    litRing: THREE.Vector3 | null
+  ): THREE.Vector3 {
     // Décalage latéral (produit vectoriel avec l'axe monde Y) pour une vue 3/4 :
     // on voit alors le terminateur, plus lisible qu'un disque frontalement éclairé.
     const up = new THREE.Vector3(0, 1, 0);
@@ -383,6 +391,7 @@ export class CameraSystem {
     lateral.normalize();
 
     return toSun
+      .clone()
       .multiplyScalar(0.82)
       .addScaledVector(lateral, 0.45)
       .addScaledVector(up, litRing && litRing.y < 0 ? -0.35 : 0.35)
@@ -1062,6 +1071,29 @@ export class CameraSystem {
     this._jumpOffset
       .subVectors(this.camera.position, this.controls.target)
       .applyQuaternion(this._jumpRotation);
+    // Le pôle d'un corps ne tourne pas avec ce saut : ses anneaux, vus éclairés avant, pouvaient l'être par la tranche
+    // ou de l'autre côté après (lien daté vers Saturne, vu en CI le 2026-12-25). On refait alors une arrivée ; une vue
+    // d'arrivée que personne n'a touchée l'est toujours, sinon elle dépendait du moment où les positions arrivent.
+    const litRing = this._target(target.name)?.getLitRingNormal?.() ?? null;
+    if (litRing) {
+      const before = this.camera.position
+        .clone()
+        .sub(this.controls.target)
+        .normalize();
+      const distance = this._jumpOffset.length();
+      const litBefore = litRing
+        .clone()
+        .multiplyScalar(Math.sign(reference.dot(litRing)));
+      const untouched =
+        before.dot(this._threeQuarterView(reference, litBefore)) > 0.9999;
+      const losesLitFace =
+        before.dot(litBefore) > 0 &&
+        this._jumpOffset.dot(litRing) <= 0.1 * distance;
+      if (untouched || losesLitFace)
+        this._jumpOffset
+          .copy(this._threeQuarterView(this._sunSide, litRing))
+          .multiplyScalar(distance);
+    }
     this.cameraOffset.copy(this._jumpOffset);
     this.controls.target.copy(this.targetWorldPosition);
     this.camera.position.copy(this.targetWorldPosition).add(this._jumpOffset);

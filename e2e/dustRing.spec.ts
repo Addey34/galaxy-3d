@@ -59,7 +59,7 @@ test('Jupiter : le bloc de l’anneau dit le modèle, le relevé et la vue assis
   expect(errors).toEqual([]);
 });
 
-test('Saturne : pas de bloc d’anneau de poussière, et des anneaux clairs jusqu’à 2,27 rayons', async ({
+test('Saturne : pas de bloc d’anneau de poussière, et des anneaux clairs à l’arrivée', async ({
   page,
 }) => {
   // Un nuanceur refusé par la carte graphique ne se voit qu'ici : three.js l'écrit dans la console.
@@ -68,38 +68,45 @@ test('Saturne : pas de bloc d’anneau de poussière, et des anneaux clairs jusq
     if (m.type() === 'error' && m.text().includes('THREE'))
       errors.push(m.text());
   });
+  // L'anneau reste caché jusqu'à ses mesures, posées dès l'arrivée de ce morceau.
+  const measuredRing = page.waitForResponse(
+    (response) => /(celestial|assets)\/denseRing/.test(response.url()),
+    { timeout: 90_000 }
+  );
   // 2017 : les anneaux ouverts à 27 degrés, éclairés par le nord.
-  await openCard(page, 'saturn&date=2017-07-01T00:00:00Z');
+  await openCard(page, 'saturn&debug-perf&date=2017-07-01T00:00:00Z');
   await expect(page.locator('.bi-ring')).toBeHidden();
-  // Largeur sur hauteur de ce qui est clair autour du centre : le globe seul fait 1,1, avec ses anneaux environ 2.
-  const spread = (): Promise<number> =>
-    page.evaluate(() => {
-      const source = document.querySelector('canvas')!;
-      const [w, h] = [400, 225];
-      const copy = document.createElement('canvas');
-      copy.width = w;
-      copy.height = h;
-      const context = copy.getContext('2d')!;
-      context.drawImage(source, 0, 0, w, h);
-      const { data } = context.getImageData(0, 0, w, h);
-      const lit = (x: number, y: number): boolean =>
-        data[(y * w + x) * 4]! > 45;
-      // Une colonne ou une ligne compte si elle porte au moins trois points clairs : une étoile n'y suffit pas.
-      let columns = 0;
-      let rows = 0;
-      for (let x = 0; x < w; x++) {
-        let n = 0;
-        for (let y = 0; y < h; y++) if (lit(x, y)) n++;
-        if (n >= 3) columns++;
-      }
-      for (let y = 0; y < h; y++) {
-        let n = 0;
-        for (let x = 0; x < w; x++) if (lit(x, y)) n++;
-        if (n >= 3) rows++;
-      }
-      return columns / Math.max(rows, 1);
+  await page.waitForFunction(() => 'perfProbe' in window);
+  await measuredRing;
+  // Surface claire de l'image avec les anneaux, sur la même sans eux : 2,5 (mesuré le 2026-12-25) ; 1,0
+  // avec des anneaux noirs, 1,3 vus par la tranche.
+  const gain = (): Promise<number> =>
+    page.evaluate(async () => {
+      const probe = (
+        window as unknown as {
+          perfProbe: { setVisibleByName(name: string, on: boolean): unknown };
+        }
+      ).perfProbe;
+      const litArea = async (): Promise<number> => {
+        for (let i = 0; i < 2; i++)
+          await new Promise((done) => requestAnimationFrame(done));
+        const copy = document.createElement('canvas');
+        copy.width = 400;
+        copy.height = 225;
+        const context = copy.getContext('2d')!;
+        context.drawImage(document.querySelector('canvas')!, 0, 0, 400, 225);
+        const { data } = context.getImageData(0, 0, 400, 225);
+        let lit = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i]! > 45) lit++;
+        return lit;
+      };
+      const natural = await litArea();
+      probe.setVisibleByName('saturn_ring', false);
+      const without = await litArea();
+      probe.setVisibleByName('saturn_ring', true);
+      return natural / Math.max(without, 1);
     });
-  await expect.poll(spread, { timeout: 60_000 }).toBeGreaterThan(1.6);
+  await expect.poll(gain, { timeout: 60_000 }).toBeGreaterThan(1.7);
   expect(errors).toEqual([]);
 });
 
