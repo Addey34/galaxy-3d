@@ -1029,6 +1029,14 @@ button {
 .palette-typed:empty {
   display: none;
 }
+/* Un résultat se choisit à son nom : il passe à la ligne au lieu d'être coupé. */
+.palette-hit {
+  position: relative;
+}
+.palette-hit .palette-item-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .palette-hit .palette-item-kind {
   flex: 0 1 auto;
   max-width: 45%;
@@ -1822,7 +1830,8 @@ button {
   font-size: 0.72rem;
   color: var(--ink-faint);
 }
-.oo-preset-select {
+.oo-preset-select,
+.settings-switch > select {
   min-width: 0;
   font: inherit;
   font-size: 0.78rem;

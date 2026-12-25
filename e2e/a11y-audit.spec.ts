@@ -147,9 +147,13 @@ for (const viewport of [
       JSON.stringify(results.violations, null, 2)
     ).toEqual([]);
     const clipped = await page.evaluate(() =>
-      // Le nom et le détail TRONQUENT par conception (« … ») ; ce qui ne doit pas déborder est
-      // la ligne elle-même, qui les contient.
-      [...document.querySelectorAll<HTMLElement>('#body-palette .palette-hit')]
+      // Le détail TRONQUE par conception (« … ») ; le nom, à quoi on choisit, passe à la ligne et ne se coupe
+      // jamais, et la ligne qui les contient ne déborde pas.
+      [
+        ...document.querySelectorAll<HTMLElement>(
+          '#body-palette .palette-hit, #body-palette .palette-hit .palette-item-name'
+        ),
+      ]
         .filter((e) => e.scrollWidth - e.clientWidth > 1)
         .map((e) => `${e.className}:${e.scrollWidth - e.clientWidth}`)
     );
