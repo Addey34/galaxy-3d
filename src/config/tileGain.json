@@ -4,15 +4,15 @@
   "gains": {
     "callisto": 1.0626,
     "ceres": 0.48699,
-    "charon": 0.81749,
+    "charon": 0.81024,
     "dione": 1.50124,
     "enceladus": 1.75829,
     "europa": 1.08266,
     "ganymede": 2.91384,
     "mercury": 1.08819,
     "moon": 0.61723,
-    "pluto": 1.61259,
-    "triton": 1.10018,
+    "pluto": 1.59131,
+    "triton": 1.08268,
     "vesta": 2.23552
   },
   "rows": [
@@ -47,10 +47,10 @@
       "level": 2,
       "tiles": 32,
       "missingTiles": 0,
-      "blackFraction": 0.3386,
-      "tileMeanLuminance": 0.25689,
-      "gain": 0.81749,
-      "baseGain": 1.09654
+      "blackFraction": 0.0008,
+      "tileMeanLuminance": 0.25918,
+      "gain": 0.81024,
+      "baseGain": 0.81143
     },
     {
       "body": "dione",
@@ -131,10 +131,10 @@
       "level": 2,
       "tiles": 32,
       "missingTiles": 0,
-      "blackFraction": 0.3182,
-      "tileMeanLuminance": 0.16123,
-      "gain": 1.61259,
-      "baseGain": 2.11509
+      "blackFraction": 0.0013,
+      "tileMeanLuminance": 0.16339,
+      "gain": 1.59131,
+      "baseGain": 1.62763
     },
     {
       "body": "triton",
@@ -143,10 +143,10 @@
       "level": 2,
       "tiles": 32,
       "missingTiles": 0,
-      "blackFraction": 0.3801,
-      "tileMeanLuminance": 0.32722,
-      "gain": 1.10018,
-      "baseGain": 1.61425
+      "blackFraction": 0,
+      "tileMeanLuminance": 0.33251,
+      "gain": 1.08268,
+      "baseGain": 1.07765
     },
     {
       "body": "vesta",

@@ -205,6 +205,18 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
     ['vg2.issn'],
     'Voyager 2 narrow-angle frames'
   ),
+  link(
+    'umbriel-surface',
+    'voyager2',
+    ['vg2.issn'],
+    'Voyager 2 narrow-angle frames'
+  ),
+  link(
+    'oberon-surface',
+    'voyager2',
+    ['vg2.issn'],
+    'Voyager 2 narrow-angle frames'
+  ),
   link('mimas-surface', 'cassini', CASSINI_ISS, 'Cassini ISS'),
   link('titan-surface', 'cassini', CASSINI_ISS, 'Cassini ISS'),
   link('charon-surface', 'new-horizons', NH_CAMERAS, 'LORRI/MVIC'),

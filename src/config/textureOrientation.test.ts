@@ -52,7 +52,9 @@ const WITNESSES: readonly {
 }[] = [
   { body: 'pluto', feature: 'Sputnik Planitia', tone: 'bright' },
   { body: 'pluto', feature: 'Belton Regio', tone: 'dark' },
-  { body: 'triton', feature: 'Cipango Planum', tone: 'bright' },
+  // « Macula » : tache sombre, par définition de l'UAI. Cipango Planum, clair, servait jusqu'au 2026-12-25 : son point opposé
+  // tombe dans la région que Voyager 2 n'a pas vue, alors noire, donc tout y paraissait clair en comparaison.
+  { body: 'triton', feature: 'Viviane Macula', tone: 'dark' },
   { body: 'io', feature: 'Loki Patera', tone: 'dark' },
   { body: 'ganymede', feature: 'Tros', tone: 'bright' },
   { body: 'callisto', feature: 'Valhalla', tone: 'bright' },
@@ -79,7 +81,7 @@ const REGISTERED = ['bennu', 'vesta', 'mimas', 'itokawa'] as const;
 /** Le plus petit palier de surface livré : c'est lui que voit d'abord un visiteur. */
 function smallestSurface(body: string): string {
   const files = readdirSync(join(TEXTURES, body))
-    .filter((f) => /_surface_\dk\.jpg$/.test(f))
+    .filter((f) => /_surface(__[a-z0-9_]+)?_\dk\.jpg$/.test(f))
     .sort();
   return join(TEXTURES, body, files[0]!);
 }
@@ -107,18 +109,26 @@ describe('orientation des textures : témoins nommés', () => {
       // Un demi-tour de l'image, c'est la même suite de pixels lue à l'envers.
       if (HALF_TURN_SURFACE_MAPS.has(body)) img.reverse();
       // Moyenne 5 × 5 pixels (5°), longitude Est ramenée au cadrage de l'application.
-      const mean = (lonEast: number): number => {
+      const window = (lonEast: number): number[] => {
         const centred = ((((lonEast % 360) + 540) % 360) - 180 + 180) / 360;
         const cx = Math.floor(centred * W);
         const cy = Math.floor(((90 - f!.lat) / 180) * H);
-        let sum = 0;
+        const values: number[] = [];
         for (let dy = -2; dy <= 2; dy++)
           for (let dx = -2; dx <= 2; dx++) {
             const y = Math.min(H - 1, Math.max(0, cy + dy));
-            sum += img[y * W + ((cx + dx + W) % W)]!;
+            values.push(img[y * W + ((cx + dx + W) % W)]!);
           }
-        return sum / 25;
+        return values;
       };
+      const mean = (lonEast: number): number =>
+        window(lonEast).reduce((sum, v) => sum + v, 0) / 25;
+      // Une fenêtre parfaitement unie est une région jamais vue : la comparer ne prouverait rien.
+      for (const lon of [f!.lon, f!.lon + 180])
+        expect(
+          new Set(window(lon)).size,
+          `${body} : ${feature}, longitude ${lon % 360} jamais vue`
+        ).toBeGreaterThan(1);
       const ratio = mean(f!.lon) / Math.max(1, mean(f!.lon + 180));
       const message = `${body} : ${feature} à ${ratio.toFixed(2)} fois son antipode — un demi-tour l'inverse`;
       if (tone === 'bright') expect(ratio, message).toBeGreaterThan(RATIO);
@@ -212,7 +222,7 @@ describe('orientation des textures : recalage sur le modèle drapé', () => {
       }
       // La variance locale de la carte la plus FINE : le relief s'y lit le mieux.
       const files = readdirSync(join(TEXTURES, body))
-        .filter((f) => /_surface_\dk\.jpg$/.test(f))
+        .filter((f) => /_surface(__[a-z0-9_]+)?_\dk\.jpg$/.test(f))
         .sort();
       const img = await greyMap(join(TEXTURES, body, files.at(-1)!), W, H);
       const spread = new Float32Array(W * H);
@@ -641,44 +651,47 @@ describe('les lunes d’Uranus : la zone photographiée est celle que le Soleil 
    * de rotation d'Uranus, opposé à son pôle nord : leur carte était posée tête en bas, et ce qu'a vu la sonde était
    * dans le noir.
    */
-  it.each(['ariel', 'titania', 'miranda'])('%s', async (body) => {
-    const W = 360;
-    const H = 180;
-    const img = await greyMap(smallestSurface(body), W, H);
-    const date = new Date('1986-01-24T17:00:00Z');
-    const ephemeris = new EphemerisService();
-    const rotation = PUBLISHED_ROTATIONS.get(body)!;
-    const north = ephemeris.getPublishedPole(rotation, date);
-    const meridian = ephemeris.getPublishedMeridian(rotation, date);
-    const east = north.clone().cross(meridian);
-    const sun = ephemeris
-      .getHeliocentricAU(Body.Uranus, date)
-      .negate()
-      .normalize();
-    let seen = 0;
-    let lit = 0;
-    for (let y = 2; y < H - 2; y++)
-      for (let x = 0; x < W; x++) {
-        let low = 255;
-        let high = 0;
-        for (let dy = -2; dy <= 2; dy++)
-          for (let dx = -2; dx <= 2; dx++) {
-            const v = img[(y + dy) * W + ((x + dx + W) % W)]!;
-            low = Math.min(low, v);
-            high = Math.max(high, v);
-          }
-        // Le reste de la carte est un aplat de l'albédo moyen.
-        if (high - low < 12) continue;
-        const lat = ((90 - (y + 0.5)) * Math.PI) / 180;
-        const lon = ((x + 0.5 - 180) * Math.PI) / 180;
-        const up =
-          Math.sin(lat) * north.dot(sun) +
-          Math.cos(lat) * Math.cos(lon) * meridian.dot(sun) +
-          Math.cos(lat) * Math.sin(lon) * east.dot(sun);
-        seen += Math.cos(lat);
-        if (up > 0) lit += Math.cos(lat);
-      }
-    expect(seen).toBeGreaterThan(1000);
-    expect(lit / seen).toBeGreaterThan(0.95);
-  });
+  it.each(['ariel', 'titania', 'miranda', 'umbriel', 'oberon'])(
+    '%s',
+    async (body) => {
+      const W = 360;
+      const H = 180;
+      const img = await greyMap(smallestSurface(body), W, H);
+      const date = new Date('1986-01-24T17:00:00Z');
+      const ephemeris = new EphemerisService();
+      const rotation = PUBLISHED_ROTATIONS.get(body)!;
+      const north = ephemeris.getPublishedPole(rotation, date);
+      const meridian = ephemeris.getPublishedMeridian(rotation, date);
+      const east = north.clone().cross(meridian);
+      const sun = ephemeris
+        .getHeliocentricAU(Body.Uranus, date)
+        .negate()
+        .normalize();
+      let seen = 0;
+      let lit = 0;
+      for (let y = 2; y < H - 2; y++)
+        for (let x = 0; x < W; x++) {
+          let low = 255;
+          let high = 0;
+          for (let dy = -2; dy <= 2; dy++)
+            for (let dx = -2; dx <= 2; dx++) {
+              const v = img[(y + dy) * W + ((x + dx + W) % W)]!;
+              low = Math.min(low, v);
+              high = Math.max(high, v);
+            }
+          // Le reste de la carte est un aplat de l'albédo moyen.
+          if (high - low < 12) continue;
+          const lat = ((90 - (y + 0.5)) * Math.PI) / 180;
+          const lon = ((x + 0.5 - 180) * Math.PI) / 180;
+          const up =
+            Math.sin(lat) * north.dot(sun) +
+            Math.cos(lat) * Math.cos(lon) * meridian.dot(sun) +
+            Math.cos(lat) * Math.sin(lon) * east.dot(sun);
+          seen += Math.cos(lat);
+          if (up > 0) lit += Math.cos(lat);
+        }
+      expect(seen).toBeGreaterThan(1000);
+      expect(lit / seen).toBeGreaterThan(0.95);
+    }
+  );
 });

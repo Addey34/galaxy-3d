@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test';
+import { blockExternalNetwork } from './netBlock';
+
+/**
+ * LA RÉGION QU'AUCUNE SONDE N'A VUE : la fiche dit la part photographiée, la sonde et le jour, et le globe charge la carte
+ * dont cette région est unie (`scripts/lib/never-seen.mjs`), plus celle où elle était noire.
+ */
+test.beforeEach(async ({ page }) => {
+  await blockExternalNetwork(page);
+  await page.setViewportSize({ width: 800, height: 450 });
+  await page.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
+  });
+});
+
+test('Triton : la fiche dit ce que Voyager 2 a vu, et la carte est la nouvelle', async ({
+  page,
+}) => {
+  const map = page.waitForResponse((r) =>
+    /triton_surface.*_1k\.jpg$/.test(new URL(r.url()).pathname)
+  );
+  await page.goto('/?body=triton&date=2026-12-25T12:00:00Z');
+  const response = await map;
+  expect(response.status()).toBe(200);
+  expect(response.url()).toContain(
+    'triton_surface__usgs_600m_flat_unseen_1k.jpg'
+  );
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const note = page.locator('#body-info .bi-surface-note');
+  await expect(note).toHaveText(
+    /^About 67% of this surface comes from Voyager 2 images .* 1989/,
+    { timeout: 30_000 }
+  );
+});
+
+test('un monde vu en entier ne porte pas cette note ; à 390 px en français, elle ne déborde pas', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('ssv-locale', 'fr'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?body=callisto&date=2026-12-25T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const note = page.locator('#body-info .bi-surface-note');
+  await expect(page.locator('#body-info .bi-color-nature')).not.toBeEmpty();
+  await expect(note).toHaveAttribute('hidden', '');
+
+  await page.goto('/?body=miranda&date=2026-12-25T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const toggle = page.locator('.bi-toggle');
+  if (await toggle.isVisible()) await toggle.dispatchEvent('click');
+  await expect(note).toBeVisible({ timeout: 30_000 });
+  await expect(note).toContainText('Environ 30');
+  await expect(note).toContainText('24 janvier 1986');
+  expect(
+    await note.evaluate((n) => n.scrollWidth - n.clientWidth)
+  ).toBeLessThanOrEqual(0);
+});

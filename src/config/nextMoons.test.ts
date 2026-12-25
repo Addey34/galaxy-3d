@@ -57,7 +57,11 @@ describe('next planetary moon catalogue entries', () => {
         ),
         `${key} : demi-grand axe`
       ).toBeLessThan(0.005);
-      expect(moon?.textures?.surface).toBe(`${key}/${key}_surface`);
+      // Une carte dont le contenu a changé porte son édition dans son nom (Triton, Charon : région jamais vue unie).
+      const edition = moon?.textureEditions?.surface;
+      expect(moon?.textures?.surface).toBe(
+        `${key}/${key}_surface${edition ? `__${edition}` : ''}`
+      );
       expect(moon?.textureResolutions.surface).toEqual(MOON_SURFACE_RES[key]);
       expect(moon?.fallbackColor).toBeTypeOf('number');
       expect(moon?.realData?.orbitPeriodDays).toBeCloseTo(periodDays, 6);

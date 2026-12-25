@@ -8,7 +8,7 @@
   "mission": "Voyager 2",
   "instrument": "Imaging Science Subsystem (ISS)",
   "service": {
-    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/triton-voyager2-global-600m/ae97f4fa2ba8/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/triton-voyager2-global-600m/f57c20f64083/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
     "style": "default",
     "tileMatrixSet": "galaxy-eq2x1",
     "format": "image/jpeg",

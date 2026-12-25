@@ -45,9 +45,11 @@
     },
     "textureResolutions": {
       "surface": [
-        "2k",
         "1k"
       ]
+    },
+    "textureEditions": {
+      "surface": "voyager2_1986"
     },
     "realData": {
       "orbitalInclination": {
@@ -141,6 +143,6 @@
     }
   },
   "notes": {
-    "textureResolutions": "Aucune mosaïque globale contrôlée n'existe côté USGS pour Obéron — vérifié en direct (2026-08-26, voir registry/products/textures). Texture procédurale générée : surface sombre, cratérisation dense avec quelques grands bassins à pic central."
+    "textureResolutions": "Carte fabriquée le 2026-12-25 depuis cinq images de Voyager 2 calibrées et corrigées de leur distorsion (PDS, nœud Ring-Moon), reportées au repère IAU_OBERON et vérifiées sur les noms de l'UAI ; 25 % de la surface, dans l'hémisphère sud éclairé en 1986. Livrée à 720 px de large : le pixel le plus fin ne porte que 783 px de circonférence. Voir registry/products/textures/oberon-surface.json."
   }
 }

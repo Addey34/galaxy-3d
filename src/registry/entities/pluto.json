@@ -26,6 +26,7 @@
       "2k",
       "1k"
     ],
+    "surfaceEdition": "usgs_300m_flat_unseen",
     "visualRadius": 0.188,
     "rotationBody": "Pluto",
     "description": {

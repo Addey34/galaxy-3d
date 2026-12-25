@@ -22,6 +22,11 @@
   "tier": "free",
   "colorNature": "monochrome",
   "filled": true,
+  "seen": {
+    "share": 0.77,
+    "probe": "New Horizons",
+    "flyby": "2015-07-14"
+  },
   "review": {
     "status": "manual",
     "processing": "gdal-required",
@@ -30,10 +35,10 @@
     "sourceResolution": "300 m/pixel",
     "projection": "equirectangular",
     "qualityClass": "native-candidate",
-    "note": "Best comprehensive global New Horizons mosaic currently identified. ORIENTATION corrigee le 2026-10-04 : la carte etait livree tournee d'un demi-tour (source centree sur 180, cadrage garde a l'import) ; etiquette CenterLongitude = 180.0 ; le coeur (Sputnik Planitia, 178,7 E) etait au CENTRE de la carte, donc du cote de Charon. Paliers livres roules d'une demi-largeur. Garde : src/config/textureOrientation.test.ts.",
+    "note": "Best comprehensive global New Horizons mosaic currently identified. ORIENTATION corrigee le 2026-10-04 : la carte etait livree tournee d'un demi-tour (source centree sur 180, cadrage garde a l'import) ; etiquette CenterLongitude = 180.0 ; le coeur (Sputnik Planitia, 178,7 E) etait au CENTRE de la carte, donc du cote de Charon. Paliers livres roules d'une demi-largeur. Garde : src/config/textureOrientation.test.ts. REGION JAMAIS VUE (2026-12-25) : la mosaique de l'USGS est noire la ou aucune image ne couvre le sol ; cette region prend la teinte moyenne mesuree du sol vu, unie, sans detail (scripts/lib/never-seen.mjs), sous l'edition usgs_300m_flat_unseen. Les fichiers precedents restent servis sous leur nom.",
     "license": "public-domain-if-usgs",
     "credit": "USGS Astrogeology / NASA New Horizons (if sourced from the mosaic above)",
     "attributionNeeded": true,
-    "provenanceNote": "USGS New Horizons mosaic is public domain, but the shipped 4096x2048 file predates the validated pipeline. Confirm the delivered file derives from the USGS source above, otherwise treat as unconfirmed."
+    "provenanceNote": "USGS New Horizons mosaic is public domain. Derivation confirmed on 2026-12-25: re-importing the USGS file (SHA-256 592b7fb0...) reproduces the files delivered until then, up to one JPEG recompression (mean difference 0.002 level out of 255)."
   }
 }

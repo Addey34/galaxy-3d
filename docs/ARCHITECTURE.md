@@ -2642,7 +2642,43 @@ déclare un gabarit RESTful comme les autres, dont l'hôte est `galaxy-data.adri
   porte un témoin d'orientation nommé (Cipango Planum, clair, falsifié) ; Charon n'en porte pas,
   faute de repère indépendant (le choisir sur la texture serait circulaire). La région nord de
   Triton, que Voyager 2 n'a pas vue, est NOIRE dans la source : ce n'est pas un défaut de tuile.
+  SUPERSEDED 2026-12-25 pour ces deux points (§ « La région qu'aucune sonde n'a vue ») : elle est peinte
+  d'une teinte unie, et le témoin de Triton est Viviane Macula (le point opposé à Cipango Planum
+  tombait dans cette région noire, donc le témoin ne prouvait rien).
   Les intervalles d'acquisition sont, là aussi, des enveloppes tirées des index PDS.
+
+## La région qu'aucune sonde n'a vue
+
+Une mosaïque de survol est noire là où aucune image ne couvre le sol : la nuit polaire, ou l'autre côté du monde. Jusqu'au
+2026-12-25, Triton, Pluton et Charon étaient livrés avec ce noir. Il mentait deux fois :
+
+- **à l'œil**, Triton paraissait entamée (33 % de sa surface, dont une part au soleil en 2026) ;
+- **à la mesure**, il assombrissait la moyenne sur laquelle la luminosité est réglée (`core/displayAlbedo`) : le globe de
+  Triton recevait un gain de 1,61 quand ses propres tuiles, dont la mesure écarte le noir, en recevaient 1,10. La surface
+  changeait de clarté à l'approche. Les deux gains coïncident désormais à 3 % près pour les trois mondes
+  (`src/config/displayAlbedo.json`, `src/config/tileGain.json`).
+
+**La règle** (`scripts/lib/never-seen.mjs`, pur) : une zone CONNEXE sans donnée d'au moins 1 % de la surface prend UNE teinte
+unie, la moyenne mesurée du sol vu, en lumière linéaire et pondérée par la latitude. Aucun détail n'y est dessiné, le bord
+reste franc, et la moyenne de la carte est celle du sol observé. C'est ce que Miranda, Ariel et Titania faisaient déjà
+(`scripts/compose-albedo-texture.mjs`).
+
+- **Le globe** : `neverSeen: true` dans `scripts/import-textures.mjs`, sous une édition neuve (`usgs_600m_flat_unseen`,
+  `usgs_300m_flat_unseen`). Les anciens fichiers quittent le dépôt et restent servis (`retain`). La source est la copie que
+  `pnpm imagery:bake` télécharge et vérifie. Avant le changement, cette recette a redonné les fichiers livrés de Triton et de
+  Charon octet pour octet ; ceux de Pluton à une recompression près (écart moyen 0,002 niveau sur 255).
+- **Les tuiles** : `neverSeen: true` dans `scripts/imagery-tile-targets.json`, nouveau répertoire haché, à téléverser avant la
+  fiche. L'autre voie, `noData: 'black'` (laisser paraître le globe sous un pixel noir), a été mesurée et REFUSÉE : hors de
+  la région, 1,8 % de la surface de Pluton et 0,6 % de celle de Charon sont vraiment sous le seuil, terrains sombres et
+  ombres, et elle les aurait effacés de près.
+- **La fiche le dit** : champ `seen` (part vue, sonde, jour du passage) des fiches de texture concernées, copié dans
+  `SURFACE_SEEN_BY_BODY` et confronté par test. La phrase parle de la CARTE, pas de la mission : Voyager 2 a photographié
+  plus d'Ariel que les 20 % que la carte de Galaxy retient. La part des cinq lunes d'Uranus se mesure au pas de 0,5°
+  (`pnpm pose:spice map <cible> --pose truth --step 0.5`) : à un pas plus fin, la trame des points laisse des cases vides
+  que la carte livrée comble, et la couverture annoncée est trop basse d'un à deux points.
+- **Gardes** : `src/config/neverSeen.test.ts` refuse toute carte livrée dont une région noire connexe dépasse 1 % de la
+  surface, et confronte la part unie de chaque carte à celle que la fiche annonce ;
+  `src/config/textureOrientation.test.ts` refuse un témoin dont le point opposé n'a jamais été vu.
 
 ## Relief mesuré — des hauteurs cuites hors ligne, jamais devinées
 
@@ -3865,7 +3901,8 @@ SUR LES INDEX du nœud Ring-Moon du PDS avant tout téléchargement (`*_moon_sum
 volumes `VGISS_7201` à `7207`) : pour une carte 1k, il faut des images dont le pixel au sol est
 au plus la circonférence divisée par 1024. **Miranda** 11 images (0,28 à 1,36 km/px), 32 % vu et
 éclairé ; **Ariel** 8, 25 % ; **Titania** 6, 24 % ; **Umbriel et Obéron : aucune** (meilleures
-5,2 et 6,1 km/px pour 3,6 et 4,7 demandés), écartées par résolution comme Šteins. Chacune des
+5,2 et 6,1 km/px pour 3,6 et 4,7 demandés), écartées par résolution comme Šteins. SUPERSEDED le
+2026-12-25 : cartographiées à 720 px (« Umbriel et Obéron », plus bas). Chacune des
 trois a deux séries indépendantes. En 1986 le Soleil était presque au-dessus du pôle sud : seul
 l'hémisphère sud se cartographie.
 
@@ -3950,6 +3987,29 @@ projetant les cratères nommés dans les images des deux groupes (Gertrude, Calp
 Jessica). Pas de 0,25° : le pixel le plus fin (3,4 km) ne porte que 1 458 px de circonférence,
 donc **1k seulement**, et la 2k procédurale livrée jusqu'ici est retirée plutôt qu'agrandie.
 Albédo 0,27 (NSSDCA), sous le plafond : 0,14 % de valeurs saturées. Domaine public.
+
+**Umbriel et Obéron, à la largeur de leur source (2026-12-25).** L'étude du 2026-10-06 les
+écartait parce que leur pixel le plus fin ne porte que 712 px (Umbriel) et 783 px (Obéron) de
+circonférence, moins que le palier de 1 024. C'était comparer une carte réelle à un palier, pas à
+ce que l'application montrait à la place : une surface INVENTÉE, cratères compris. Elles sont donc
+livrées à 720 px (`baseTierAtSourceWidth`), sans agrandissement, dans le fichier du palier 1k.
+
+- **Recettes** `umbriel-voyager` (six images) et `oberon-voyager` (cinq), au pointage de Titania.
+  Umbriel : A le 24 janvier 1986 de 00 h 18 à 00 h 33 (phase 31°, 9,6 km/px), B de 11 h 45 à 11 h 47
+  (phase 56°, 5,2 km/px). Obéron : A la veille à 10 h 57 (phase 19°, 16,7 km/px), B de 08 h 48 à
+  08 h 53 (quatre filtres, phase 39°, 6,1 km/px).
+- **Échelle au limbe** : Obéron 127 299 px/rad (médiane de cinq images, écart de 0,55 % à la
+  recette). Umbriel : 127 894 et 127 891 px/rad sur les deux images fines ; `limb` refuse de conclure
+  (bord trop court sur les quatre autres), et la recette garde les 128 000 des autres lunes.
+- **Témoins entre vues indépendantes** : formes 0,476 au décalage nul contre 0,160 au mieux décalées
+  de 1 à 3° (Umbriel), 0,504 contre 0,176 (Obéron) ; radiométrie 0,759 et 0,877. Repère vérifié
+  sur les noms de l'UAI : Hamlet, Othello, Falstaff, Romeo et Macbeth tombent sur leurs cratères ;
+  sur Umbriel, moins nette, l'anneau clair de Wunda et la tache claire d'Alberich.
+- **25 % de la surface** pour chacune (24,5 et 24,9 %). Le reste est au gris moyen mesuré, comme sur Titania.
+- Les quatre images inventées quittent le dépôt et restent servies (`retain`), pour les onglets ouverts.
+
+Protée reste inventée : une seule image (`C1138920`, 1,35 km/px) la montre en détail ; la suivante est
+à 7,7 km/px, donc sans seconde vue comparable pour vérifier une carte.
 
 **L'échelle au limbe, versionnée : `pnpm pose:spice limb <cible>` (2026-10-07).** La sonde qui a
 tranché l'échelle de la caméra de Voyager est devenue une commande de l'outil, comme la sonde de

@@ -163,7 +163,7 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
     const albedos = albedo.raw.split('/').map((v) => Number(v.trim()));
     if (albedos.length !== 2 || albedos.some((v) => !(v > 0)))
       throw new Error(`${name} : deux albédos illisibles, « ${albedo.raw} »`);
-    const file = `public/assets/textures/${texturePath(name, 'surface')}_${level}.jpg`;
+    const file = `public/assets/textures/${texturePath(name, 'surface', config.textureEditions?.surface)}_${level}.jpg`;
     const { data, info } = await sharp(join(ROOT, file))
       .removeAlpha()
       .raw()
@@ -184,7 +184,7 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
     });
     continue;
   }
-  const file = `public/assets/textures/${texturePath(name, 'surface')}_${level}.jpg`;
+  const file = `public/assets/textures/${texturePath(name, 'surface', config.textureEditions?.surface)}_${level}.jpg`;
   if (!existsSync(join(ROOT, file))) throw new Error(`${file} absent`);
   const { data, info } = await sharp(join(ROOT, file))
     .removeAlpha()

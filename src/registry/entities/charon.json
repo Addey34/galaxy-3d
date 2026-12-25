@@ -49,6 +49,9 @@
         "1k"
       ]
     },
+    "textureEditions": {
+      "surface": "usgs_300m_flat_unseen"
+    },
     "realData": {
       "orbitalInclination": 0,
       "ascendingNode": 0,

@@ -30,10 +30,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "24 January 1986, 17:58:51 UTC. Voyager 2 is at its closest to Uranus. That day it photographs Umbriel, about 1,200 km across, from 557,000 km away. It is the darkest of the large moons of Uranus: it sends back only 16 % of the light. No probe has returned since, so Galaxy has no map of it: this surface is invented.",
-        "fr": "24 janvier 1986, 17:58:51 UTC. Voyager 2 est au plus près d’Uranus. Ce jour-là, elle photographie Umbriel, large d’environ 1 200 km, à 557 000 km de distance. C’est la plus sombre des grandes lunes d’Uranus : elle ne renvoie que 16 % de la lumière. Aucune sonde n’y est retournée depuis, et Galaxy n’en a pas de carte : cette surface est inventée.",
-        "es": "24 de enero de 1986, 17:58:51 UTC. La Voyager 2 está en su punto más cercano a Urano. Ese día fotografía Umbriel, de unos 1 200 km de ancho, a 557 000 km de distancia. Es la más oscura de las grandes lunas de Urano: solo devuelve el 16 % de la luz. Ninguna sonda ha vuelto desde entonces, y Galaxy no tiene un mapa de ella: esta superficie es inventada.",
-        "pt-BR": "24 de janeiro de 1986, 17:58:51 UTC. A Voyager 2 está no ponto mais próximo de Urano. Naquele dia ela fotografa Umbriel, com cerca de 1 200 km de largura, a 557 000 km de distância. É a mais escura das grandes luas de Urano: devolve apenas 16 % da luz. Nenhuma sonda voltou lá desde então, e o Galaxy não tem um mapa dela: esta superfície é inventada."
+        "en": "24 January 1986, 17:58:51 UTC. Voyager 2 is at its closest to Uranus. That day it photographs Umbriel, about 1,200 km across, from 557,000 km away. It is the darkest of the large moons of Uranus: it sends back only 16 % of the light. No probe has returned since. What you see comes from its pictures: about a quarter of the surface. The rest, never seen, is a plain grey.",
+        "fr": "24 janvier 1986, 17:58:51 UTC. Voyager 2 est au plus près d’Uranus. Ce jour-là, elle photographie Umbriel, large d’environ 1 200 km, à 557 000 km de distance. C’est la plus sombre des grandes lunes d’Uranus : elle ne renvoie que 16 % de la lumière. Aucune sonde n’y est retournée depuis. Ce que vous voyez vient de ses images : environ un quart de la surface. Le reste, jamais vu, est en gris uni.",
+        "es": "24 de enero de 1986, 17:58:51 UTC. La Voyager 2 está en su punto más cercano a Urano. Ese día fotografía Umbriel, de unos 1 200 km de ancho, a 557 000 km de distancia. Es la más oscura de las grandes lunas de Urano: solo devuelve el 16 % de la luz. Ninguna sonda ha vuelto desde entonces. Lo que ves viene de sus imágenes: alrededor de un cuarto de la superficie. El resto, nunca visto, es de un gris uniforme.",
+        "pt-BR": "24 de janeiro de 1986, 17:58:51 UTC. A Voyager 2 está no ponto mais próximo de Urano. Naquele dia ela fotografa Umbriel, com cerca de 1 200 km de largura, a 557 000 km de distância. É a mais escura das grandes luas de Urano: devolve apenas 16 % da luz. Nenhuma sonda voltou lá desde então. O que você vê vem das imagens dela: cerca de um quarto da superfície. O resto, nunca visto, é de um cinza uniforme."
       }
     },
     {
@@ -45,10 +45,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What a visitor to Umbriel would have seen at that very moment: Uranus half lit, 11 degrees wide, 21 times the full Moon, 266,450 km away. This view, on the other hand, is not invented: it follows from the positions of the two bodies and of the Sun on that day.",
-        "fr": "Ce qu’un visiteur d’Umbriel aurait vu à cet instant précis : Uranus à moitié éclairée, large de 11 degrés, 21 fois la pleine Lune, à 266 450 km. Cette vue-là n’est pas inventée : elle découle de la position des deux astres et du Soleil ce jour-là.",
-        "es": "Lo que un visitante de Umbriel habría visto en ese preciso instante: Urano iluminado a medias, de 11 grados de ancho, 21 veces la luna llena, a 266 450 km. Esta vista, en cambio, no es inventada: resulta de la posición de los dos astros y del Sol ese día.",
-        "pt-BR": "O que um visitante de Umbriel teria visto naquele exato instante: Urano iluminado pela metade, com 11 graus de largura, 21 vezes a lua cheia, a 266 450 km. Esta vista, sim, não é inventada: ela resulta da posição dos dois astros e do Sol naquele dia."
+        "en": "What a visitor to Umbriel would have seen at that very moment: Uranus half lit, 11 degrees wide, 21 times the full Moon, 266,450 km away. This view is computed: it follows from the positions of the two bodies and of the Sun on that day.",
+        "fr": "Ce qu’un visiteur d’Umbriel aurait vu à cet instant précis : Uranus à moitié éclairée, large de 11 degrés, 21 fois la pleine Lune, à 266 450 km. Cette vue est calculée : elle découle de la position des deux astres et du Soleil ce jour-là.",
+        "es": "Lo que un visitante de Umbriel habría visto en ese preciso instante: Urano iluminado a medias, de 11 grados de ancho, 21 veces la luna llena, a 266 450 km. Esta vista está calculada: resulta de la posición de los dos astros y del Sol ese día.",
+        "pt-BR": "O que um visitante de Umbriel teria visto naquele exato instante: Urano iluminado pela metade, com 11 graus de largura, 21 vezes a lua cheia, a 266 450 km. Esta vista é calculada: ela resulta da posição dos dois astros e do Sol naquele dia."
       }
     },
     {
@@ -59,10 +59,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Oberon, discovered by William Herschel in 1787, six years after Uranus itself. The best picture Voyager 2 brought back shows details 12 km across: several large craters surrounded by bright rays, and on the edge of the disc a mountain about 6 km high. All we know of its face fits in a few pictures. This surface, once again, is invented.",
-        "fr": "Obéron, découverte par William Herschel en 1787, six ans après Uranus elle-même. La meilleure image rapportée par Voyager 2 montre des détails de 12 km : de grands cratères entourés de rayons clairs et, au bord du disque, une montagne haute d’environ 6 km. Tout ce que l’on sait de son visage tient en quelques images. Cette surface, là encore, est inventée.",
-        "es": "Oberón, descubierta por William Herschel en 1787, seis años después del propio Urano. La mejor imagen que trajo la Voyager 2 muestra detalles de 12 km: grandes cráteres rodeados de rayos claros y, en el borde del disco, una montaña de unos 6 km de altura. Todo lo que sabemos de su rostro cabe en unas pocas imágenes. Esta superficie, de nuevo, es inventada.",
-        "pt-BR": "Oberon, descoberta por William Herschel em 1787, seis anos depois do próprio Urano. A melhor imagem trazida pela Voyager 2 mostra detalhes de 12 km: grandes crateras cercadas de raios claros e, na borda do disco, uma montanha com cerca de 6 km de altura. Tudo o que sabemos do seu rosto cabe em poucas imagens. Esta superfície, mais uma vez, é inventada."
+        "en": "Oberon, discovered by William Herschel in 1787, six years after Uranus itself. The best picture Voyager 2 brought back shows details 12 km across: several large craters surrounded by bright rays, and on the edge of the disc a mountain about 6 km high. All we know of its face fits in a few pictures, and this map is made from them: here too, about a quarter of the surface.",
+        "fr": "Obéron, découverte par William Herschel en 1787, six ans après Uranus elle-même. La meilleure image rapportée par Voyager 2 montre des détails de 12 km : de grands cratères entourés de rayons clairs et, au bord du disque, une montagne haute d’environ 6 km. Tout ce que l’on sait de son visage tient en quelques images, et cette carte en est tirée : là encore, environ un quart de la surface.",
+        "es": "Oberón, descubierta por William Herschel en 1787, seis años después del propio Urano. La mejor imagen que trajo la Voyager 2 muestra detalles de 12 km: grandes cráteres rodeados de rayos claros y, en el borde del disco, una montaña de unos 6 km de altura. Todo lo que sabemos de su rostro cabe en unas pocas imágenes, y este mapa sale de ellas: también aquí, alrededor de un cuarto de la superficie.",
+        "pt-BR": "Oberon, descoberta por William Herschel em 1787, seis anos depois do próprio Urano. A melhor imagem trazida pela Voyager 2 mostra detalhes de 12 km: grandes crateras cercadas de raios claros e, na borda do disco, uma montanha com cerca de 6 km de altura. Tudo o que sabemos do seu rosto cabe em poucas imagens, e este mapa vem delas: também aqui, cerca de um quarto da superfície."
       }
     },
     {

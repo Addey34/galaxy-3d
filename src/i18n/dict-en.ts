@@ -582,6 +582,8 @@ export const en = {
   'bi.color': 'Colour: {nature}',
   'bi.surfaceNote':
     'This map is a snapshot of an atmosphere observed on {date}: it shows that day, not the date of the scene.',
+  'bi.surfaceNote.seen':
+    'About {share} of this surface comes from {probe} images taken around its flyby of {date}. The rest, mostly in darkness or out of view, is one flat tone: the average of the part that was seen, with no invented detail.',
   'bi.surfaceNote.filled':
     'The latitudes it does not cover are filled with the measured mean colour of their edges, without invented detail.',
   'bi.color.dated': 'Colour: {nature}, {date}',

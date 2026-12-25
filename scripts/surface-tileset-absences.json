@@ -9,6 +9,8 @@
     "miranda": { "kind": "no-tiled-product", "verified": "2026-10-21", "reason": "Carte fabriquée depuis les images de Voyager 2 du PDS, hémisphère sud seul ; aucun portail Trek (tiles/Miranda/EQ/ répond 404)." },
     "ariel": { "kind": "no-tiled-product", "verified": "2026-10-21", "reason": "Carte fabriquée depuis les images de Voyager 2 du PDS ; aucun portail Trek (tiles/Ariel/EQ/ répond 404)." },
     "titania": { "kind": "no-tiled-product", "verified": "2026-10-21", "reason": "Carte fabriquée depuis les images de Voyager 2 du PDS ; aucun portail Trek (tiles/Titania/EQ/ répond 404)." },
+    "umbriel": { "kind": "no-tiled-product", "verified": "2026-12-25", "reason": "Carte fabriquée depuis les images de Voyager 2 du PDS ; aucun portail Trek (tiles/Umbriel/EQ/ répond 404)." },
+    "oberon": { "kind": "no-tiled-product", "verified": "2026-12-25", "reason": "Carte fabriquée depuis les images de Voyager 2 du PDS ; aucun portail Trek (tiles/Oberon/EQ/ répond 404)." },
     "io": { "kind": "pyramid-not-finer", "verified": "2026-10-21", "layer": "Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km", "maxLevel": 4, "reason": "La mosaïque de 1 km est publiée à 11 445 px, mais Trek ne la sert que jusqu'au niveau 4 (8 192 px), ce que la texture livrée atteint déjà." },
     "tethys": { "kind": "pyramid-not-finer", "verified": "2026-10-21", "layer": "Tethys_Cassini_mosaic_global_293m", "maxLevel": 4, "reason": "Trek sert la mosaïque de 293 m jusqu'au niveau 4 (8 192 px), ce que la texture livrée atteint déjà." },
     "rhea": { "kind": "pyramid-not-finer", "verified": "2026-10-21", "layer": "RH_120803_DLR_basemap", "maxLevel": 4, "reason": "Trek sert le fond de carte Cassini ISS jusqu'au niveau 4 (8 192 px), ce que la texture livrée atteint déjà." },

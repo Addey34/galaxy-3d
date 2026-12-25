@@ -13,6 +13,9 @@
  * tuiles AVANT de livrer un manifeste ou une fiche qui les nomme. Le chemin `default/galaxy-eq2x1/`
  * imite le WMTS RESTful, pour que la fiche et ses gardes restent celles d'un service WMTS.
  *
+ * REGION JAMAIS VUE (`neverSeen: true` dans la recette) : ce qu'aucune image ne couvre (nuit polaire d'un survol) est peint
+ * de la teinte moyenne du sol vu, comme dans la texture du globe (`scripts/lib/never-seen.mjs`), au lieu du noir.
+ *
  * MODE REGION (`region: true` dans la recette) : voir `bakeRegion` ; une source PDS3 flottante qui
  * ne couvre qu'une emprise, des tuiles seulement la ou tout est valide.
  *
@@ -35,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { readTiffTags } from './geotiff-grid.mjs';
 import { cropPadding, readFloat32Strips } from './icy-sources.mjs';
+import { meanSeenTone, neverSeenMask, paintMask } from './lib/never-seen.mjs';
 import { photometryStats, resampleTile } from './pds-region.mjs';
 import { regionProbes } from './region-probes.mjs';
 import { downloadSource, loadRegionSource } from './region-source.mjs';
@@ -84,6 +88,34 @@ function rollHalf(raw, width, height, channels) {
     raw.copy(out, row + half, row, row + half);
   }
   return out;
+}
+
+/** Largeur a laquelle la region jamais vue est reperee : celle du plus haut palier de la texture du globe. */
+const NEVER_SEEN_WIDTH = 8192;
+const NEVER_SEEN_MARGIN_PX = 2;
+
+/** Peint la region jamais vue de la teinte moyenne du sol vu ; rend ce que le manifeste en dit. */
+async function flattenNeverSeen(id, raw, width, height, channels) {
+  const w = NEVER_SEEN_WIDTH;
+  const h = w / 2;
+  let small = sharp(raw, {
+    raw: { width, height, channels },
+    limitInputPixels: false,
+  }).resize(w, h, { fit: 'fill' });
+  if (channels === 1) small = small.extractChannel(0);
+  const reduced = await small.raw().toBuffer();
+  const { mask, share, regions } = neverSeenMask(
+    reduced,
+    w,
+    h,
+    channels,
+    NEVER_SEEN_MARGIN_PX
+  );
+  if (regions === 0)
+    throw new Error(`${id} : neverSeen, mais aucune region sans donnee`);
+  const tone = meanSeenTone(reduced, mask, w, h, channels);
+  paintMask(raw, width, height, channels, { mask, width: w, height: h }, tone);
+  return { seenShare: Number((1 - share).toFixed(4)), tone };
 }
 
 /**
@@ -201,6 +233,10 @@ async function bake(id, target) {
   if (target.centerLongitude === 180)
     raw = rollHalf(raw, source.width, source.height, ch);
 
+  const neverSeen = target.neverSeen
+    ? await flattenNeverSeen(id, raw, source.width, source.height, ch)
+    : null;
+
   const staging = join(TILE_OUT, id, '.baking');
   rmSync(staging, { recursive: true, force: true });
   const hash = createHash('sha256');
@@ -279,6 +315,7 @@ async function bake(id, target) {
       centerLongitude: target.centerLongitude ?? 0,
       ...(converted ? { stretch: converted.stretch } : {}),
     },
+    ...(neverSeen ? { neverSeen } : {}),
     matrix: { columnsAtLevelZero: 2, rowsAtLevelZero: 1, tileSizePx },
     maxLevel,
     format: 'image/jpeg',

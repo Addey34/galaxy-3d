@@ -10,6 +10,12 @@
     "channels": 1,
     "centerLongitude": 0
   },
+  "neverSeen": {
+    "seenShare": 0.7401,
+    "tone": [
+      140
+    ]
+  },
   "matrix": {
     "columnsAtLevelZero": 2,
     "rowsAtLevelZero": 1,
@@ -19,7 +25,7 @@
   "format": "image/jpeg",
   "jpegQuality": 85,
   "path": "default/galaxy-eq2x1",
-  "hash": "6235b0f0c504",
+  "hash": "f53def748850",
   "tileCount": 2730,
-  "totalBytes": 9428682
+  "totalBytes": 9405392
 }

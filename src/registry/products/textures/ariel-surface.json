@@ -26,6 +26,11 @@
   "tier": "free",
   "colorNature": "monochrome",
   "filled": true,
+  "seen": {
+    "share": 0.2,
+    "probe": "Voyager 2",
+    "flyby": "1986-01-24"
+  },
   "review": {
     "status": "ready",
     "processing": "import-textures",

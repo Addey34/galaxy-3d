@@ -23,6 +23,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { classifyDarkRegions } from './lib/dark-regions.mjs';
+import { fillNeverSeen } from './lib/never-seen.mjs';
 
 const require = createRequire(import.meta.url);
 let sharp;
@@ -43,6 +44,14 @@ const V1 = process.env.GALAXY_TEXTURE_SOURCES
   : 'C:/Users/adria/Documents/Dev/Projets/Treejs/V1';
 // Les géantes en couleur naturelle : sortie de `pnpm giants:colours`, à lancer d'abord.
 const GIANTS = resolve(ROOT, '.cache/giant-colours').replaceAll('\\', '/');
+// Les mosaïques que `pnpm imagery:bake` télécharge et vérifie (taille, SHA-256 au manifeste) : une seule copie sert aux
+// tuiles et à la texture du globe.
+const BAKED = resolve(ROOT, '.cache/imagery-bake').replaceAll('\\', '/');
+// Umbriel et Obéron : sortie de `compose-albedo-texture.mjs` sur la carte de l'outil de pose.
+const VOYAGER_MOONS = resolve(ROOT, '.cache/voyager-moons').replaceAll(
+  '\\',
+  '/'
+);
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const onlyIdx = process.argv.indexOf('--only');
@@ -70,6 +79,8 @@ function baseName(body, layer, edition) {
  *  - src        : fichier source brut (chemin absolu).
  *  - resolutions: paliers à générer (jamais > largeur source ; les trop grands sont ignorés).
  *  - fillHoles  : true = comble les zones noires (zones non imagées) par extension des bords.
+ *  - neverSeen  : true = la région qu'aucune image ne couvre (nuit polaire d'un survol, au moins 1 % de la surface) prend
+ *                 la teinte moyenne MESURÉE du sol vu, unie, sans détail : `scripts/lib/never-seen.mjs`. Avant `fillHoles`.
  *  - keepShadows: true = avec `fillHoles`, ne comble que les LACUNES (voisinage clair) et garde les OMBRES (zéros entourés
  *                 de pixels sombres) : `scripts/lib/dark-regions.mjs`. Opt-in : à n'activer qu'après mesure sur la source du corps.
  *  - tint       : [r,g,b] optionnel pour teinter une source N&B (ex. Callisto brun-gris).
@@ -145,9 +156,11 @@ const IMPORTS = [
   {
     body: 'charon',
     layer: 'surface',
-    src: `${V1}/charon/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
+    src: `${BAKED}/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
     resolutions: ['8k', '4k', '2k', '1k'],
     fillHoles: true,
+    neverSeen: true,
+    edition: 'usgs_300m_flat_unseen',
     ...USGS,
   },
   {
@@ -191,9 +204,11 @@ const IMPORTS = [
   {
     body: 'pluto',
     layer: 'surface',
-    src: `${V1}/pluto/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
+    src: `${BAKED}/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif`,
     resolutions: ['8k', '4k', '2k', '1k'],
     fillHoles: true,
+    neverSeen: true,
+    edition: 'usgs_300m_flat_unseen',
     // Centrée sur 180° Est (étiquette ou mesure du 2026-10-04) : livrée tournée d'un demi-tour
     // jusqu'à cette date. Voir `src/config/textureOrientation.test.ts`.
     centerLongitude: 180,
@@ -202,9 +217,11 @@ const IMPORTS = [
   {
     body: 'triton',
     layer: 'surface',
-    src: `${V1}/triton/Triton_Voyager2_ClrMosaic_GlobalFill_600m.tif`,
-    resolutions: ['8k', '4k', '2k', '1k'],
+    src: `${BAKED}/Triton_Voyager2_ClrMosaic_GlobalFill_600m.tif`,
+    resolutions: ['4k', '2k', '1k'],
     fillHoles: true,
+    neverSeen: true,
+    edition: 'usgs_600m_flat_unseen',
     ...USGS,
   },
   {
@@ -639,6 +656,46 @@ const IMPORTS = [
     tier: 'free',
   },
   {
+    // Carte FABRIQUÉE le 2026-12-25, même chaîne que Titania : six images NAC de Voyager 2 de janvier 1986
+    // (VGISS_7206, GEOMED), `pnpm pose:spice map umbriel-voyager --pose truth --step 0.25`, puis
+    // `scripts/compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.21` (NSSDCA) et
+    // `--width 720`. Palier de base à la largeur de la source : le pixel le plus fin ne porte que 712 px de
+    // circonférence. Repère vérifié sur les noms de l'UAI. Région jamais vue : gris moyen mesuré, déjà comblé.
+    body: 'umbriel',
+    layer: 'surface',
+    src: `${VOYAGER_MOONS}/umbriel_voyager_map.png`,
+    edition: 'voyager2_1986',
+    resolutions: ['1k'],
+    baseTierAtSourceWidth: true,
+    fillHoles: false,
+    source:
+      'https://pds-rings.seti.org/holdings/volumes/VGISS_7xxx/VGISS_7206/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL Voyager 2 ISS, PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
+    // Carte FABRIQUÉE le 2026-12-25, même chaîne que Titania : cinq images NAC de Voyager 2 de janvier 1986
+    // (VGISS_7206, GEOMED), `pnpm pose:spice map oberon-voyager --pose truth --step 0.25`, puis
+    // `scripts/compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.23` (NSSDCA) et
+    // `--width 720`. Palier de base à la largeur de la source : le pixel le plus fin ne porte que 783 px de
+    // circonférence. Repère vérifié sur les noms de l'UAI. Région jamais vue : gris moyen mesuré, déjà comblé.
+    body: 'oberon',
+    layer: 'surface',
+    src: `${VOYAGER_MOONS}/oberon_voyager_map.png`,
+    edition: 'voyager2_1986',
+    resolutions: ['1k'],
+    baseTierAtSourceWidth: true,
+    fillHoles: false,
+    source:
+      'https://pds-rings.seti.org/holdings/volumes/VGISS_7xxx/VGISS_7206/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL Voyager 2 ISS, PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
     // ATLAS FABRIQUÉ le 2026-10-06 : aucune carte de 67P n'est publiée comme donnée, et aucune
     // carte équirectangulaire ne peut la porter (13,5 % de sa surface partage sa direction avec
     // une autre). Vingt-deux images NAC d'OSIRIS d'août 2014 (RO-C-OSINAC-4-PRL-67P-M06-REFLECT-
@@ -948,6 +1005,29 @@ async function rollHalfTurn(pipeline, width, height) {
     data.copy(out, row, row + half * ch, row + width * ch);
   }
   return sharp(out, { raw: { width, height, channels: ch } });
+}
+
+/** Marge autour de la région jamais vue : la réduction de la mosaïque y mêle le noir au bord des images. */
+const NEVER_SEEN_MARGIN_PX = 2;
+
+/** La région jamais vue prend la teinte moyenne du sol vu (`scripts/lib/never-seen.mjs`) ; la part VUE est imprimée. */
+async function flattenNeverSeen(pipeline, width, height) {
+  const { data, info } = await pipeline
+    .clone()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const done = fillNeverSeen(
+    data,
+    width,
+    height,
+    info.channels,
+    NEVER_SEEN_MARGIN_PX
+  );
+  if (!done.tone) throw new Error('neverSeen : aucune région sans donnée');
+  console.log(
+    `  surface vue : ${((1 - done.share) * 100).toFixed(1)} %, le reste d'une teinte unie ${done.tone.join(' ')}`
+  );
+  return sharp(data, { raw: { width, height, channels: info.channels } });
 }
 
 async function fillBlackHoles(pipeline, width, height, keepShadows = false) {
@@ -1280,6 +1360,7 @@ async function importOne(entry) {
         b: entry.tint[2],
       });
     }
+    if (entry.neverSeen) pipe = await flattenNeverSeen(pipe, width, height);
     if (entry.fillHoles) {
       pipe = await fillBlackHoles(
         pipe,

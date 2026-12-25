@@ -3,6 +3,7 @@ import { TEXTURE_PRODUCTS } from '@/registry/products';
 import {
   COLOR_NATURE_BY_BODY,
   SURFACE_OBSERVED_BY_BODY,
+  SURFACE_SEEN_BY_BODY,
 } from '@/config/colorNature';
 import { COLOR_NATURES, productSchema } from './product';
 
@@ -70,6 +71,21 @@ describe('colorNature des surfaces livrées', () => {
     expect(Object.fromEntries(SURFACE_OBSERVED_BY_BODY)).toEqual(
       Object.fromEntries(fromRegistry)
     );
+  });
+
+  it("la part vue d'une carte de survol est la même que celle de la fiche (config/colorNature.ts)", () => {
+    const fromRegistry = new Map(
+      surfaces.flatMap((p) =>
+        p.shipped && p.seen ? [[p.body, p.seen] as const] : []
+      )
+    );
+    expect(fromRegistry.size).toBeGreaterThan(0);
+    expect(Object.fromEntries(SURFACE_SEEN_BY_BODY)).toEqual(
+      Object.fromEntries(fromRegistry)
+    );
+    // Une carte est un instantané daté OU une carte de survol : la fiche n'a qu'une note.
+    for (const body of SURFACE_SEEN_BY_BODY.keys())
+      expect(SURFACE_OBSERVED_BY_BODY.has(body), body).toBe(false);
   });
 
   it("un instantané observé a un intervalle dans l'ordre et une couleur qui n'est pas illustrative", () => {
