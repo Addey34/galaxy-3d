@@ -873,7 +873,11 @@ describe('inspectCraft et setEdition (GAL-TOUR-EXCELLENCE-002)', () => {
         id: 't',
         title: text,
         steps: [
-          { kind: 'setEdition', body: 'jupiter', edition: 'opal_2015a' },
+          {
+            kind: 'setEdition',
+            body: 'jupiter',
+            edition: 'opal_2015a_natural',
+          },
           { kind: 'caption', text },
         ],
       },
@@ -882,7 +886,10 @@ describe('inspectCraft et setEdition (GAL-TOUR-EXCELLENCE-002)', () => {
       makeSignal()
     );
     await Promise.resolve();
-    expect(host.setEdition).toHaveBeenCalledWith('jupiter', 'opal_2015a');
+    expect(host.setEdition).toHaveBeenCalledWith(
+      'jupiter',
+      'opal_2015a_natural'
+    );
     expect(seen).toEqual(['setEdition']);
     resolveEdition(true);
     await run;
@@ -901,7 +908,11 @@ describe('inspectCraft et setEdition (GAL-TOUR-EXCELLENCE-002)', () => {
         id: 't',
         title: text,
         steps: [
-          { kind: 'setEdition', body: 'jupiter', edition: 'opal_2015a' },
+          {
+            kind: 'setEdition',
+            body: 'jupiter',
+            edition: 'opal_2015a_natural',
+          },
           { kind: 'setTimeScale', scale: 1 },
         ],
       },
@@ -939,7 +950,13 @@ describe('inspectCraft et setEdition (GAL-TOUR-EXCELLENCE-002)', () => {
       {
         id: 't',
         title: text,
-        steps: [{ kind: 'setEdition', body: 'jupiter', edition: 'opal_2015a' }],
+        steps: [
+          {
+            kind: 'setEdition',
+            body: 'jupiter',
+            edition: 'opal_2015a_natural',
+          },
+        ],
       },
       host,
       () => {},

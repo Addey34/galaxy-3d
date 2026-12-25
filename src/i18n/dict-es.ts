@@ -595,9 +595,6 @@ export const es: Record<MessageKey, string> = {
   'bi.color.false-color': 'falso color',
   'bi.color.false-color.hint':
     'Colores asignados a bandas que no son el rojo, el verde y el azul visibles: no son los que vería el ojo.',
-  'bi.color.enhanced': 'color realzado',
-  'bi.color.enhanced.hint':
-    'Bandas visibles roja, verde y azul, cada una estirada por el productor: los tonos son reales, su equilibrio no es el que vería el ojo.',
   'bi.color.generated': 'generada',
   'bi.color.generated.hint':
     'Textura producida por este proyecto: ninguna sonda ha captado esta superficie.',

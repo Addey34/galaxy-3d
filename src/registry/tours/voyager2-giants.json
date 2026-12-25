@@ -97,7 +97,7 @@
     {
       "kind": "setEdition",
       "body": "uranus",
-      "edition": "opal_2015a"
+      "edition": "opal_2015a_natural"
     },
     {
       "kind": "caption",
@@ -151,7 +151,7 @@
     {
       "kind": "setEdition",
       "body": "neptune",
-      "edition": "opal_2015a"
+      "edition": "opal_2015a_natural"
     },
     {
       "kind": "caption",

@@ -861,7 +861,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'ed.scene':
     'Date de la scène : {date}. Rien n’est interpolé entre deux observations, et la phase de rotation de la planète n’est pas datée : les longitudes de ses formations ne sont pas celles de la scène.',
   'ed.limits':
-    'Comparer des observations : le producteur étire les couleurs de chacune séparément, et la couverture comme la résolution diffèrent ; une partie de ce qui change vient du traitement, pas de la planète.',
+    'Comparer des observations : les couleurs de toutes sont calculées de la même façon, depuis les mesures de Hubble. La couverture et la résolution diffèrent : une partie de ce qui change peut venir de là, pas de la planète.',
   'ed.compare': 'Comparer avec le {date}',
   'ed.loading': 'Chargement de l’observation du {date}…',
   'ed.unavailable':

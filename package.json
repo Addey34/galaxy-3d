@@ -56,6 +56,7 @@
     "gibs:colormap": "node scripts/import-gibs-colormap.mjs",
     "fingerprint:generated": "node scripts/fingerprint-generated.mjs",
     "atmosphere:generate": "node scripts/generate-atmosphere-profiles.mjs",
+    "giants:colours": "node scripts/generate-giant-colours.mjs",
     "rings:generate": "node scripts/generate-ring-profile.mjs",
     "gazetteer:generate": "node scripts/generate-gazetteer.mjs",
     "earthnames:generate": "node scripts/generate-earth-names.mjs",

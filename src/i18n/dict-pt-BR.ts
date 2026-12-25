@@ -590,9 +590,6 @@ export const ptBR: Record<MessageKey, string> = {
   'bi.color.false-color': 'falsa cor',
   'bi.color.false-color.hint':
     'Cores atribuídas a bandas que não são o vermelho, o verde e o azul visíveis: não são as que o olho veria.',
-  'bi.color.enhanced': 'cor realçada',
-  'bi.color.enhanced.hint':
-    'Bandas visíveis vermelha, verde e azul, cada uma esticada pelo produtor: os tons são reais, o equilíbrio não é o que o olho veria.',
   'bi.color.generated': 'gerada',
   'bi.color.generated.hint':
     'Textura produzida por este projeto: nenhuma sonda imageou esta superfície.',

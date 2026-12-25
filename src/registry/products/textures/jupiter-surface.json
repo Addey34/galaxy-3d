@@ -20,10 +20,14 @@
     {
       "name": "NASA, ESA, A.A. Simon, M.H. Wong: Hubble Space Telescope WFC3/UVIS, Outer Planet Atmospheres Legacy (OPAL), MAST high-level science product, DOI 10.17909/T9G593",
       "roles": ["producer", "licensor"]
+    },
+    {
+      "name": "E. Karkoschka: full-disk albedo spectra of Jupiter, Saturn, Uranus and Neptune, European Southern Observatory, July 1995 (NASA PDS, ESO-J/S/N/U-SPECTROPHOTOMETER-4-V2.0), used for the colour between the three filters",
+      "roles": ["producer"]
     }
   ],
   "tier": "free",
-  "colorNature": "enhanced",
+  "colorNature": "natural",
   "filled": true,
   "observed": {
     "from": "2025-12-11T07:24:09Z",
@@ -33,7 +37,7 @@
   "review": {
     "status": "ready",
     "processing": "import-textures",
-    "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2025a_f395n-f502n-f631n_v1_globalmap.tif",
+    "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2025a_f502n_v1_globalmap.fits",
     "sourcePage": "https://archive.stsci.edu/hlsp/opal/opal-jupiter-cycle-32",
     "sourceResolution": "10 pixels/degree global map (3600 x 1800), Hubble WFC3/UVIS, rotation 2025a",
     "sourcePixelWidth": 3600,
@@ -42,50 +46,50 @@
     "license": "CC BY 4.0 (FITS header LICENSE, LIC_ATTR read 2026-11-26)",
     "credit": "NASA, ESA, A.A. Simon, M.H. Wong",
     "attributionNeeded": true,
-    "note": "Remplace le 2026-11-26 la carte de Solar System Scope (illustrative). Composite couleur du PRODUCTEUR (TIF du jeu, filtres F631N rouge, F502N vert, F395N bleu, legere accentuation du contraste par OPAL ; nature enhanced et non natural : chaque bande est etiree par le producteur, couleur moyenne mesuree de la bande -45/+45 degres R/V 1,15, B/V 0,89), premiere rotation du cycle 32 : 2025-12-11 07:24:09 a 15:40:10 UTC (README du jeu ; DATE-OBS de l'en-tete FITS). Cadrage du README : bord gauche = 0 degre Ouest System III, longitudes Ouest decroissantes vers la droite, donc l'Est croit vers la droite ; roule d'un demi-tour vers le cadrage de l'application. Temoin du SENS : morphologique (le sillage turbulent de la Grande Tache rouge est a l'Ouest, a gauche de la carte source) ; aucun temoin publie de la longitude System III de la Tache a cette date trouve. La phase de rotation de Jupiter n'est pas datee dans l'application (config/datedRotation) : la longitude affichee de la Tache n'est donc pas celle du jour de la scene. Latitudes non observees (au-dela d'environ 85 degres Nord et 82 degres Sud) et 3 degres de franges au bord de coupe : remplacees par la couleur moyenne mesuree des 2 degres observes qui les bordent, sans detail invente (10,9 % des lignes). Limite mesuree : la correction de limbe du producteur (Minnaert) laisse une luminance croissante vers les poles (151 a 70 degres Nord, 209 a 82 degres Nord, moyenne par ligne), publiee telle quelle. 2k au plus : 3600 px de source."
+    "note": "Couleur NATURELLE depuis le 2026-12-25 (`pnpm giants:colours`, qui dit la methode et ses temoins) : les trois cartes calibrees du jeu (FITS, un filtre chacune) remplacent le composite du producteur, qui etirait chaque filtre a part. Remplace le 2026-11-26 la carte de Solar System Scope (illustrative). Filtres F631N, F502N et F395N, premiere rotation du cycle 32 : 2025-12-11 07:24:09 a 15:40:10 UTC (README du jeu ; DATE-OBS de l'en-tete FITS). Cadrage du README : bord gauche = 0 degre Ouest System III, longitudes Ouest decroissantes vers la droite, donc l'Est croit vers la droite ; roule d'un demi-tour vers le cadrage de l'application. Temoin du SENS : morphologique (le sillage turbulent de la Grande Tache rouge est a l'Ouest, a gauche de la carte source) ; aucun temoin publie de la longitude System III de la Tache a cette date trouve. La phase de rotation de Jupiter n'est pas datee dans l'application (config/datedRotation) : la longitude affichee de la Tache n'est donc pas celle du jour de la scene. Latitudes non observees (au-dela d'environ 85 degres Nord et 82 degres Sud) et 3 degres de franges au bord de coupe : remplacees par la couleur moyenne mesuree des 2 degres observes qui les bordent, sans detail invente. 2k au plus : 3600 px de source."
   },
   "editions": [
     {
-      "edition": "opal_2015a",
+      "edition": "opal_2015a_natural",
       "observed": {
         "from": "2015-01-19T02:00:00Z",
         "to": "2015-01-19T12:30:00Z"
       },
-      "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle22/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2015a_f395n-f502n-f631n_v1_globalmap.tif",
+      "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle22/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2015a_f502n_v1_globalmap.fits",
       "sourcePage": "https://archive.stsci.edu/hlsp/opal/opal-jupiter-cycle-22",
       "sourcePixelWidth": 3600,
       "tiers": ["2k", "1k"],
-      "colorNature": "enhanced",
+      "colorNature": "natural",
       "filledShare": 0.039,
       "note": "Premiere annee d'OPAL. README : 360 degres Ouest System III au bord gauche, decroissant vers la droite (demi-tour). Latitudes au-dela de 80 degres non observees ; 3,9 % de la surface completes (franges du bord de coupe comprises)."
     },
     {
-      "edition": "opal_2020a",
+      "edition": "opal_2020a_natural",
       "observed": {
         "from": "2020-08-24T21:44:00Z",
         "to": "2020-08-25T06:18:00Z"
       },
-      "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle27/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2020a_f395n-f502n-f631n_v1_globalmap.tif",
+      "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle27/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2020a_f502n_v1_globalmap.fits",
       "sourcePage": "https://archive.stsci.edu/hlsp/opal/opal-jupiter-cycle-27",
       "sourcePixelWidth": 3600,
       "tiers": ["2k", "1k"],
-      "colorNature": "enhanced",
+      "colorNature": "natural",
       "filledShare": 0.039,
-      "note": "README : meme cadrage ; satellites galileens et leurs ombres retires des composites couleur par le producteur. Source a canal alpha (transparent = non observe). 3,9 % de la surface completes."
+      "note": "README : meme cadrage ; satellites galileens et leurs ombres retires des composites couleur par le producteur. 3,9 % de la surface completes."
     },
     {
-      "edition": "opal_2025a",
+      "edition": "opal_2025a_natural",
       "observed": {
         "from": "2025-12-11T07:24:09Z",
         "to": "2025-12-11T15:40:10Z"
       },
-      "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2025a_f395n-f502n-f631n_v1_globalmap.tif",
+      "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2025a_f502n_v1_globalmap.fits",
       "sourcePage": "https://archive.stsci.edu/hlsp/opal/opal-jupiter-cycle-32",
       "sourcePixelWidth": 3600,
       "tiers": ["2k", "1k"],
-      "colorNature": "enhanced",
-      "filledShare": 0.015,
-      "note": "Edition publiee le 2026-11-26 (GAL-CATALOG-EXCELLENCE-001), traitement par lignes entieres conserve a l'octet pres. README : 0 degre Ouest au bord gauche, decroissant vers la droite. 1,5 % de la surface completes."
+      "colorNature": "natural",
+      "filledShare": 0.019,
+      "note": "Edition publiee le 2026-11-26 (GAL-CATALOG-EXCELLENCE-001). README : 0 degre Ouest au bord gauche, decroissant vers la droite. 1,9 % de la surface completes."
     }
   ]
 }

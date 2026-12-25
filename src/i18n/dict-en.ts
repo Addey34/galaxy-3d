@@ -605,9 +605,6 @@ export const en = {
   'bi.color.false-color': 'false colour',
   'bi.color.false-color.hint':
     'Colours assigned to bands that are not visible red, green and blue: they are not what the eye would see.',
-  'bi.color.enhanced': 'enhanced colour',
-  'bi.color.enhanced.hint':
-    'Visible red, green and blue bands, each stretched by the producer: the hues are real, their balance is not what the eye would see.',
   'bi.color.generated': 'generated',
   'bi.color.generated.hint':
     'Texture produced by this project: no spacecraft has imaged this surface.',

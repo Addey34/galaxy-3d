@@ -46,7 +46,7 @@ test.describe('bureau', () => {
       const { captions, inspections } = await playToEnd(page, async (text) => {
         if (id === 'juno-jupiter' && /19 January 2015/.test(text)) {
           // La fiche ouverte par le vol décrit la scène : l'édition 2015 est bien posée.
-          await expectJupiterEdition(page, 'opal_2015a');
+          await expectJupiterEdition(page, 'opal_2015a_natural');
           sawEdition = true;
         }
       });
@@ -57,7 +57,7 @@ test.describe('bureau', () => {
         expect(sawEdition).toBe(true);
         // La visite rend l'édition par défaut : la fiche, rouverte, dit celle de 2025.
         await openJupiter(page);
-        await expectJupiterEdition(page, 'opal_2025a');
+        await expectJupiterEdition(page, 'opal_2025a_natural');
       }
     });
   }
@@ -77,7 +77,7 @@ test.describe('bureau', () => {
       await next.click();
     }
     await expect(caption).toContainText('19 January 2015');
-    await expectJupiterEdition(page, 'opal_2015a');
+    await expectJupiterEdition(page, 'opal_2015a_natural');
     await pause.click();
     await expect(pause).toHaveText('Resume');
     await pause.click();
@@ -86,7 +86,7 @@ test.describe('bureau', () => {
     await expect(page.locator('.stour-card')).toBeHidden();
     await expectContextRestored(page);
     await openJupiter(page);
-    await expectJupiterEdition(page, 'opal_2025a');
+    await expectJupiterEdition(page, 'opal_2025a_natural');
   });
 });
 
@@ -138,7 +138,7 @@ test.describe('téléphone, observation datée', () => {
     await openJupiter(page);
     if (await page.locator('#body-info.is-compact').count())
       await page.locator('#body-info .bi-toggle').click();
-    await expectJupiterEdition(page, 'opal_2025a');
+    await expectJupiterEdition(page, 'opal_2025a_natural');
   });
 });
 
@@ -198,7 +198,7 @@ test.describe('observation datée : indisponible, retardée, catalogue absent', 
     page,
   }) => {
     test.setTimeout(300_000);
-    await page.route('**/jupiter_surface__opal_2015a_*', (route) =>
+    await page.route('**/jupiter_surface__opal_2015a_natural_*', (route) =>
       route.abort()
     );
     const errors = await toFirstCaption(page);
@@ -212,8 +212,8 @@ test.describe('observation datée : indisponible, retardée, catalogue absent', 
     await expect(page.locator('.stour-caption')).toContainText(
       '19 January 2015'
     );
-    await expectJupiterEdition(page, 'opal_2025a');
-    expect(await sceneEditions(page)).not.toContain('opal_2015a');
+    await expectJupiterEdition(page, 'opal_2025a_natural');
+    expect(await sceneEditions(page)).not.toContain('opal_2015a_natural');
     // La visite continue jusqu'au bout ; le signalement ne suit pas les vols suivants.
     await page.locator('.stour-next').click();
     await expect(page.locator('.stour-next')).toBeEnabled({
@@ -232,13 +232,18 @@ test.describe('observation datée : indisponible, retardée, catalogue absent', 
     test.setTimeout(300_000);
     const HOLD_MS = 8_000;
     let released = false;
-    await page.route('**/jupiter_surface__opal_2015a_*', async (route) => {
-      await new Promise((r) => setTimeout(r, HOLD_MS));
-      released = true;
-      await route.continue().catch(() => {});
-    });
+    await page.route(
+      '**/jupiter_surface__opal_2015a_natural_*',
+      async (route) => {
+        await new Promise((r) => setTimeout(r, HOLD_MS));
+        released = true;
+        await route.continue().catch(() => {});
+      }
+    );
     const errors = await toFirstCaption(page);
-    const requested = page.waitForRequest('**/jupiter_surface__opal_2015a_*');
+    const requested = page.waitForRequest(
+      '**/jupiter_surface__opal_2015a_natural_*'
+    );
     await page.locator('.stour-next').click();
     await requested;
     const t0 = Date.now();
@@ -251,9 +256,9 @@ test.describe('observation datée : indisponible, retardée, catalogue absent', 
     // Le chargement retenu arrive après la fermeture : il ne doit rien poser.
     await expect.poll(() => released, { timeout: HOLD_MS + 5_000 }).toBe(true);
     await page.waitForTimeout(3_000);
-    expect(await sceneEditions(page)).not.toContain('opal_2015a');
+    expect(await sceneEditions(page)).not.toContain('opal_2015a_natural');
     await openJupiter(page);
-    await expectJupiterEdition(page, 'opal_2025a');
+    await expectJupiterEdition(page, 'opal_2025a_natural');
     expect(errors).toEqual([]);
   });
 
