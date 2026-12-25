@@ -1,6 +1,6 @@
 {
   "$comment": "Relevé écrit par `pnpm textures:ladder --write`. Ne pas éditer à la main. `detail` = part de variance (pondérée cos lat) que le palier porte en plus de son aller-retour en demi-résolution.",
-  "measuredAt": "2026-12-06",
+  "measuredAt": "2026-12-25",
   "rows": [
     {
       "body": "amalthea",
@@ -442,41 +442,41 @@
     {
       "body": "jupiter",
       "layer": "surface",
-      "edition": "opal_2015a",
+      "edition": "opal_2015a_natural",
       "shipped": [
         "1k",
         "2k"
       ],
       "detail": {
-        "2k": 0.00576
+        "2k": 0.00944
       },
-      "bytes": 282450
+      "bytes": 167244
     },
     {
       "body": "jupiter",
       "layer": "surface",
-      "edition": "opal_2020a",
+      "edition": "opal_2020a_natural",
       "shipped": [
         "1k",
         "2k"
       ],
       "detail": {
-        "2k": 0.0081
+        "2k": 0.01321
       },
-      "bytes": 301874
+      "bytes": 174353
     },
     {
       "body": "jupiter",
       "layer": "surface",
-      "edition": "opal_2025a",
+      "edition": "opal_2025a_natural",
       "shipped": [
         "1k",
         "2k"
       ],
       "detail": {
-        "2k": 0.00637
+        "2k": 0.01016
       },
-      "bytes": 313342
+      "bytes": 174122
     },
     {
       "body": "kerberos",
@@ -595,32 +595,32 @@
     {
       "body": "neptune",
       "layer": "surface",
-      "edition": "opal_2015a",
+      "edition": "opal_2015a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 11545
+      "bytes": 6341
     },
     {
       "body": "neptune",
       "layer": "surface",
-      "edition": "opal_2018a",
+      "edition": "opal_2018a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 12264
+      "bytes": 6443
     },
     {
       "body": "neptune",
       "layer": "surface",
-      "edition": "opal_2026a",
+      "edition": "opal_2026a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 14765
+      "bytes": 6516
     },
     {
       "body": "nereid",
@@ -766,32 +766,32 @@
     {
       "body": "saturn",
       "layer": "surface",
-      "edition": "opal_2018a",
+      "edition": "opal_2018a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 20394
+      "bytes": 11341
     },
     {
       "body": "saturn",
       "layer": "surface",
-      "edition": "opal_2022a",
+      "edition": "opal_2022a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 33423
+      "bytes": 17390
     },
     {
       "body": "saturn",
       "layer": "surface",
-      "edition": "opal_2025a",
+      "edition": "opal_2025a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 32169
+      "bytes": 17089
     },
     {
       "body": "sedna",
@@ -913,32 +913,32 @@
     {
       "body": "uranus",
       "layer": "surface",
-      "edition": "opal_2015a",
+      "edition": "opal_2015a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 9989
+      "bytes": 4728
     },
     {
       "body": "uranus",
       "layer": "surface",
-      "edition": "opal_2020a",
+      "edition": "opal_2020a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 9788
+      "bytes": 5034
     },
     {
       "body": "uranus",
       "layer": "surface",
-      "edition": "opal_2026a",
+      "edition": "opal_2026a_natural",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 8224
+      "bytes": 4511
     },
     {
       "body": "venus",

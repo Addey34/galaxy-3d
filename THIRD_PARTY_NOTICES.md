@@ -66,8 +66,13 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    **`jupiter` and `saturn` surfaces (since 2026-11-26): Hubble OPAL, CC BY 4.0.** Global colour maps of
    the Outer Planet Atmospheres Legacy program (NASA/ESA Hubble Space Telescope, WFC3/UVIS), high-level
    science products of MAST, DOI 10.17909/T9G593, licence and attribution read in the FITS header on
-   2026-11-26 (`LICENSE = 'CC BY 4.0'`, `LIC_ATTR = 'NASA, ESA, A.A. Simon, M.H. Wong'`). Files: the
-   producer's colour composites (F631N, F502N, F395N, slight contrast enhancement by OPAL), Jupiter
+   2026-11-26 (`LICENSE = 'CC BY 4.0'`, `LIC_ATTR = 'NASA, ESA, A.A. Simon, M.H. Wong'`). Files: since
+   2026-12-25, the producer's calibrated maps, one FITS file per filter (F631N, F502N, F395N for Jupiter and Saturn;
+   F657N, F547M, F467M for Uranus and Neptune), turned into natural colour by this project
+   (`scripts/generate-giant-colours.mjs`); before that date, the producer's colour composites, which stay
+   served for earlier clients. Between the filters, the colour follows the full-disk albedo spectra of
+   E. Karkoschka (European Southern Observatory, July 1995), NASA PDS data set
+   ESO-J/S/N/U-SPECTROPHOTOMETER-4-V2.0. Jupiter
    rotation 2025a (2025-12-11) and Saturn rotation 2025a (2025-08-29). Since GAL-ATMOSPHERES-001
    (2026-11-26), several dated EDITIONS per giant, each listed with its source file, date and completed
    share in the `editions` of its texture record: Jupiter 2015a, 2020a, 2025a; Saturn 2018a, 2022a, 2025a;

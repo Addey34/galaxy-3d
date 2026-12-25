@@ -44,7 +44,7 @@ test('Jupiter : choisir 2015, la carte de cette édition, la fiche la dit, la sc
   test.setTimeout(180_000);
   const requested = await boot(page, 'jupiter');
   await expect(page.locator('#surface-editions [role="radio"]')).toHaveCount(3);
-  await expect(option(page, 'opal_2025a')).toHaveAttribute(
+  await expect(option(page, 'opal_2025a_natural')).toHaveAttribute(
     'aria-checked',
     'true'
   );
@@ -53,16 +53,19 @@ test('Jupiter : choisir 2015, la carte de cette édition, la fiche la dit, la sc
   await expect(box(page)).toContainText('rotation phase is not dated');
   const url = page.url();
 
-  await option(page, 'opal_2015a').click();
+  await option(page, 'opal_2015a_natural').click();
   await expect(box(page)).toHaveAttribute(
     'data-applied-edition',
-    'opal_2015a',
+    'opal_2015a_natural',
     { timeout: 30_000 }
   );
-  expect(requested.some((f) => f.includes('__opal_2015a_'))).toBe(true);
-  await expect(box(page)).toHaveAttribute('data-scene-edition', 'opal_2015a');
+  expect(requested.some((f) => f.includes('__opal_2015a_natural_'))).toBe(true);
+  await expect(box(page)).toHaveAttribute(
+    'data-scene-edition',
+    'opal_2015a_natural'
+  );
   await expect(page.locator('#body-info .bi-color-nature')).toHaveText(
-    'Colour: enhanced colour, January 19, 2015'
+    'Colour: natural, January 19, 2015'
   );
   await expect(page.locator('#body-info .bi-surface-note')).toContainText(
     'observed on January 19, 2015'
@@ -81,20 +84,20 @@ test('Jupiter : choisir 2015, la carte de cette édition, la fiche la dit, la sc
   await compare.click();
   await expect(box(page)).toHaveAttribute(
     'data-applied-edition',
-    'opal_2025a',
+    'opal_2025a_natural',
     { timeout: 30_000 }
   );
   await expect(compare).toHaveText('Compare with January 19, 2015');
 
   // Au clavier : les flèches choisissent l'observation voisine.
-  await option(page, 'opal_2025a').focus();
+  await option(page, 'opal_2025a_natural').focus();
   await page.keyboard.press('ArrowLeft');
   await expect(box(page)).toHaveAttribute(
     'data-applied-edition',
-    'opal_2020a',
+    'opal_2020a_natural',
     { timeout: 30_000 }
   );
-  await expect(option(page, 'opal_2020a')).toBeFocused();
+  await expect(option(page, 'opal_2020a_natural')).toBeFocused();
 });
 
 test('un choix rapide jette le chargement abandonné, même arrivé après', async ({
@@ -102,10 +105,13 @@ test('un choix rapide jette le chargement abandonné, même arrivé après', asy
 }) => {
   test.setTimeout(180_000);
   // L'édition 2015 arrive avec 3 s de retard : choisie puis abandonnée, elle ne doit jamais s'afficher.
-  await page.route('**/jupiter_surface__opal_2015a_*', async (route) => {
-    await new Promise((r) => setTimeout(r, 3000));
-    await route.continue();
-  });
+  await page.route(
+    '**/jupiter_surface__opal_2015a_natural_*',
+    async (route) => {
+      await new Promise((r) => setTimeout(r, 3000));
+      await route.continue();
+    }
+  );
   await boot(page, 'jupiter');
   // Scène IMMOBILE d'abord : en vol, le LOD recharge l'édition courante et masquerait un défaut.
   await expect(
@@ -124,22 +130,28 @@ test('un choix rapide jette le chargement abandonné, même arrivé après', asy
       attributeFilter: ['data-scene-edition'],
     });
   });
-  await option(page, 'opal_2015a').click();
-  await option(page, 'opal_2020a').click();
+  await option(page, 'opal_2015a_natural').click();
+  await option(page, 'opal_2020a_natural').click();
   await expect(box(page)).toHaveAttribute(
     'data-applied-edition',
-    'opal_2020a',
+    'opal_2020a_natural',
     { timeout: 30_000 }
   );
   await page.waitForTimeout(4000);
-  await expect(box(page)).toHaveAttribute('data-applied-edition', 'opal_2020a');
+  await expect(box(page)).toHaveAttribute(
+    'data-applied-edition',
+    'opal_2020a_natural'
+  );
   // Ce que la SCÈNE montre : la carte posée sur la planète est celle de 2020, pas l'arrivée tardive de 2015.
-  await expect(box(page)).toHaveAttribute('data-scene-edition', 'opal_2020a');
+  await expect(box(page)).toHaveAttribute(
+    'data-scene-edition',
+    'opal_2020a_natural'
+  );
   const seen = await page.evaluate(
     () => (window as unknown as { __sceneEditions: string[] }).__sceneEditions
   );
-  expect(seen).not.toContain('opal_2015a');
-  await expect(option(page, 'opal_2020a')).toHaveAttribute(
+  expect(seen).not.toContain('opal_2015a_natural');
+  await expect(option(page, 'opal_2020a_natural')).toHaveAttribute(
     'aria-checked',
     'true'
   );
@@ -149,17 +161,23 @@ test('une observation indisponible le dit et garde la carte affichée', async ({
   page,
 }) => {
   test.setTimeout(180_000);
-  await page.route('**/neptune_surface__opal_2015a_*', (route) =>
+  await page.route('**/neptune_surface__opal_2015a_natural_*', (route) =>
     route.abort()
   );
   await boot(page, 'neptune');
-  await option(page, 'opal_2015a').click();
+  await option(page, 'opal_2015a_natural').click();
   await expect(
     page.locator('#surface-editions .bi-editions-status')
   ).toContainText('could not be loaded', { timeout: 30_000 });
-  await expect(box(page)).toHaveAttribute('data-applied-edition', 'opal_2026a');
-  await expect(box(page)).toHaveAttribute('data-scene-edition', 'opal_2026a');
-  await expect(option(page, 'opal_2026a')).toHaveAttribute(
+  await expect(box(page)).toHaveAttribute(
+    'data-applied-edition',
+    'opal_2026a_natural'
+  );
+  await expect(box(page)).toHaveAttribute(
+    'data-scene-edition',
+    'opal_2026a_natural'
+  );
+  await expect(option(page, 'opal_2026a_natural')).toHaveAttribute(
     'aria-checked',
     'true'
   );
@@ -170,11 +188,11 @@ test("quitter la fiche rend l'édition par défaut ; Uranus charge sa carte nati
 }) => {
   test.setTimeout(180_000);
   const requested = await boot(page, 'uranus');
-  expect(requested).toContain('uranus_surface__opal_2026a_1k.jpg');
-  await option(page, 'opal_2015a').click();
+  expect(requested).toContain('uranus_surface__opal_2026a_natural_1k.jpg');
+  await option(page, 'opal_2015a_natural').click();
   await expect(box(page)).toHaveAttribute(
     'data-applied-edition',
-    'opal_2015a',
+    'opal_2015a_natural',
     { timeout: 30_000 }
   );
   await page.locator('#orbit-overview').click();
@@ -182,11 +200,14 @@ test("quitter la fiche rend l'édition par défaut ; Uranus charge sa carte nati
   await page.locator('#body-search-trigger').click();
   await page.locator('#orbit-uranus').click();
   await expect(box(page)).toBeVisible({ timeout: 30_000 });
-  await expect(option(page, 'opal_2026a')).toHaveAttribute(
+  await expect(option(page, 'opal_2026a_natural')).toHaveAttribute(
     'aria-checked',
     'true'
   );
-  await expect(box(page)).toHaveAttribute('data-applied-edition', 'opal_2026a');
+  await expect(box(page)).toHaveAttribute(
+    'data-applied-edition',
+    'opal_2026a_natural'
+  );
 });
 
 /** Enregistre chaque édition que la SCÈNE montre (publiée même fiche fermée), dès maintenant. */
@@ -217,23 +238,29 @@ test('cycle de vie : une édition retardée, fiche quittée avant son arrivée, 
   page,
 }) => {
   test.setTimeout(180_000);
-  await page.route('**/jupiter_surface__opal_2015a_*', async (route) => {
-    await new Promise((r) => setTimeout(r, 3000));
-    await route.continue();
-  });
+  await page.route(
+    '**/jupiter_surface__opal_2015a_natural_*',
+    async (route) => {
+      await new Promise((r) => setTimeout(r, 3000));
+      await route.continue();
+    }
+  );
   await boot(page, 'jupiter');
   await calm(page);
   const seen = await recordScene(page);
-  await option(page, 'opal_2015a').click();
+  await option(page, 'opal_2015a_natural').click();
   await page.locator('#orbit-overview').click();
   await expect(page.locator('#body-info')).toBeHidden();
   await page.waitForTimeout(5000);
-  expect(await seen()).not.toContain('opal_2015a');
-  await expect(box(page)).toHaveAttribute('data-scene-edition', 'opal_2025a');
+  expect(await seen()).not.toContain('opal_2015a_natural');
+  await expect(box(page)).toHaveAttribute(
+    'data-scene-edition',
+    'opal_2025a_natural'
+  );
   await page.locator('#body-search-trigger').click();
   await page.locator('#orbit-jupiter').click();
   await expect(box(page)).toBeVisible({ timeout: 30_000 });
-  await expect(option(page, 'opal_2025a')).toHaveAttribute(
+  await expect(option(page, 'opal_2025a_natural')).toHaveAttribute(
     'aria-checked',
     'true'
   );
@@ -243,23 +270,26 @@ test('cycle de vie : A retardée puis B indisponible ; le changement de LOD qui 
   page,
 }) => {
   test.setTimeout(180_000);
-  await page.route('**/jupiter_surface__opal_2015a_*', async (route) => {
-    await new Promise((r) => setTimeout(r, 3000));
-    await route.continue();
-  });
-  await page.route('**/jupiter_surface__opal_2020a_*', (route) =>
+  await page.route(
+    '**/jupiter_surface__opal_2015a_natural_*',
+    async (route) => {
+      await new Promise((r) => setTimeout(r, 3000));
+      await route.continue();
+    }
+  );
+  await page.route('**/jupiter_surface__opal_2020a_natural_*', (route) =>
     route.abort()
   );
   const requested = await boot(page, 'jupiter');
   await calm(page);
   const seen = await recordScene(page);
-  await option(page, 'opal_2015a').click();
-  await option(page, 'opal_2020a').click();
+  await option(page, 'opal_2015a_natural').click();
+  await option(page, 'opal_2020a_natural').click();
   await expect(
     page.locator('#surface-editions .bi-editions-status')
   ).toContainText('could not be loaded', { timeout: 30_000 });
   // Le choix actif et la scène reviennent à l'édition réellement posée, pas à A, demandée puis abandonnée.
-  await expect(option(page, 'opal_2025a')).toHaveAttribute(
+  await expect(option(page, 'opal_2025a_natural')).toHaveAttribute(
     'aria-checked',
     'true'
   );
@@ -278,11 +308,17 @@ test('cycle de vie : A retardée puis B indisponible ; le changement de LOD qui 
   await calm(page);
   await page.waitForTimeout(4000);
   expect(
-    requested.slice(before).filter((f) => f.includes('__opal_2015a_'))
+    requested.slice(before).filter((f) => f.includes('__opal_2015a_natural_'))
   ).toEqual([]);
-  expect(await seen()).not.toContain('opal_2015a');
-  await expect(box(page)).toHaveAttribute('data-scene-edition', 'opal_2025a');
-  await expect(box(page)).toHaveAttribute('data-applied-edition', 'opal_2025a');
+  expect(await seen()).not.toContain('opal_2015a_natural');
+  await expect(box(page)).toHaveAttribute(
+    'data-scene-edition',
+    'opal_2025a_natural'
+  );
+  await expect(box(page)).toHaveAttribute(
+    'data-applied-edition',
+    'opal_2025a_natural'
+  );
 });
 
 test('cycle de vie : quitter puis rouvrir vite pendant la restauration ; choix, scène et fiche concordent', async ({
@@ -291,24 +327,35 @@ test('cycle de vie : quitter puis rouvrir vite pendant la restauration ; choix, 
   test.setTimeout(180_000);
   await boot(page, 'jupiter');
   await calm(page);
-  await option(page, 'opal_2015a').click();
-  await expect(box(page)).toHaveAttribute('data-scene-edition', 'opal_2015a', {
-    timeout: 30_000,
-  });
+  await option(page, 'opal_2015a_natural').click();
+  await expect(box(page)).toHaveAttribute(
+    'data-scene-edition',
+    'opal_2015a_natural',
+    {
+      timeout: 30_000,
+    }
+  );
   await page.locator('#orbit-overview').click();
   await page.locator('#body-search-trigger').click();
   await page.locator('#orbit-jupiter').click();
   await expect(box(page)).toBeVisible({ timeout: 30_000 });
-  await expect(box(page)).toHaveAttribute('data-scene-edition', 'opal_2025a', {
-    timeout: 30_000,
-  });
-  await expect(option(page, 'opal_2025a')).toHaveAttribute(
+  await expect(box(page)).toHaveAttribute(
+    'data-scene-edition',
+    'opal_2025a_natural',
+    {
+      timeout: 30_000,
+    }
+  );
+  await expect(option(page, 'opal_2025a_natural')).toHaveAttribute(
     'aria-checked',
     'true'
   );
-  await expect(box(page)).toHaveAttribute('data-applied-edition', 'opal_2025a');
+  await expect(box(page)).toHaveAttribute(
+    'data-applied-edition',
+    'opal_2025a_natural'
+  );
   await expect(page.locator('#body-info .bi-color-nature')).toHaveText(
-    'Colour: enhanced colour, December 11, 2025'
+    'Colour: natural, December 11, 2025'
   );
 });
 

@@ -879,7 +879,7 @@ export const cardEn = {
   'ed.scene':
     'Scene date: {date}. Nothing is interpolated between two observations, and the planet’s rotation phase is not dated: the longitudes of its features are not those of the scene.',
   'ed.limits':
-    'Comparing observations: the producer stretches each one’s colours separately, and coverage and resolution differ, so part of what changes comes from the processing, not from the planet.',
+    'Comparing observations: the colours of all of them are computed the same way, from Hubble’s measurements. Coverage and resolution differ, so part of what changes may come from that, not from the planet.',
   'ed.compare': 'Compare with {date}',
   'ed.loading': 'Loading the observation of {date}…',
   'ed.unavailable':

@@ -6,64 +6,79 @@
   },
   "add": [
     {
-      "path": "assets/textures/jupiter/jupiter_surface__opal_2015a_1k.jpg",
-      "bytes": 70458,
-      "sha256": "0459d3eae43182636855cbd3c18d70a6117c95b60d73684dc709c68cda365d7c"
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2015a_natural_1k.jpg",
+      "bytes": 42548,
+      "sha256": "2be2a3ea479a2a44ce1af63c14616f81edd49e4c220c918d10e566773a7617c0"
     },
     {
-      "path": "assets/textures/jupiter/jupiter_surface__opal_2015a_2k.jpg",
-      "bytes": 211992,
-      "sha256": "a58279ec02be7de08e88b20278c1c68d2a002273013eb78b2b353509edea6605"
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2015a_natural_2k.jpg",
+      "bytes": 124696,
+      "sha256": "7fac23541165013887b6c233c3fd017b8d30ac23c34c0dbd9e39e217a1ada519"
     },
     {
-      "path": "assets/textures/jupiter/jupiter_surface__opal_2020a_1k.jpg",
-      "bytes": 74166,
-      "sha256": "da2c5985cab6530f5650ae4edf10c3874de2606db46eb395365d649ed8c4004c"
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2020a_natural_1k.jpg",
+      "bytes": 43603,
+      "sha256": "38fd6c7f2f7c81f2bda9a1cfc73f7623366f1246e3e5c5f253f87a342fc0d0f3"
     },
     {
-      "path": "assets/textures/jupiter/jupiter_surface__opal_2020a_2k.jpg",
-      "bytes": 227708,
-      "sha256": "c4d412f3dca941de7c88bc2e4a67f77c7616f3ac715de0606128e164710b6220"
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2020a_natural_2k.jpg",
+      "bytes": 130750,
+      "sha256": "c2acfb455ba357fda2ce3cb58cbe0217d2658bb5531f38621f141f1fe5613485"
     },
     {
-      "path": "assets/textures/saturn/saturn_surface__opal_2018a_1k.jpg",
-      "bytes": 20394,
-      "sha256": "54ffe7b535fe57dbda33f9312424410c86a14e565c64863e4e6f77e9b3241fc2"
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2025a_natural_1k.jpg",
+      "bytes": 43791,
+      "sha256": "275a484f00ba4860af1378c7bc3a79dda80f7d76498e1d97c3791bdb72bf7a6e"
     },
     {
-      "path": "assets/textures/saturn/saturn_surface__opal_2022a_1k.jpg",
-      "bytes": 33423,
-      "sha256": "64805b068e1defb57a590d10e3c5094a4cdd03e222946eeb1244827328db386d"
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2025a_natural_2k.jpg",
+      "bytes": 130331,
+      "sha256": "b06eb56f2c588e7be08bba9b34438af449ed3b3240299f0132127156211ad9ed"
     },
     {
-      "path": "assets/textures/uranus/uranus_surface__opal_2015a_1k.jpg",
-      "bytes": 9989,
-      "sha256": "b681e1531cdff4116a4e2fad56f28b77f70161aeb88b8ebf500b540d882ccdba"
+      "path": "assets/textures/saturn/saturn_surface__opal_2018a_natural_1k.jpg",
+      "bytes": 11341,
+      "sha256": "5cdaf8774c192c386f6bea25ac5f28bc8d5307c880112b4e353ab7661fda71ed"
     },
     {
-      "path": "assets/textures/uranus/uranus_surface__opal_2020a_1k.jpg",
-      "bytes": 9788,
-      "sha256": "d0c9e5e0fd72e6440b73a9de3db3caa5392a335556ae50c9a05d50300d9943ac"
+      "path": "assets/textures/saturn/saturn_surface__opal_2022a_natural_1k.jpg",
+      "bytes": 17390,
+      "sha256": "0a3572769f4fd758cb0346e848ac73ddff66bcf0c0a6e483adb2a9cb589c54bc"
     },
     {
-      "path": "assets/textures/uranus/uranus_surface__opal_2026a_1k.jpg",
-      "bytes": 8224,
-      "sha256": "69aef38d6131d3792b7e69b163ff36c0de345cabdc70f65f8c3848e91567232c"
+      "path": "assets/textures/saturn/saturn_surface__opal_2025a_natural_1k.jpg",
+      "bytes": 17089,
+      "sha256": "482679e32f7e302d27d0d84665d2b45d821e30fe13d2f12c38c388c8ce89372a"
     },
     {
-      "path": "assets/textures/neptune/neptune_surface__opal_2015a_1k.jpg",
-      "bytes": 11545,
-      "sha256": "cd5d3e4b65764c92a61bdc0eea04c3ae3c18eebef196a477392f0588365ab1e8"
+      "path": "assets/textures/uranus/uranus_surface__opal_2015a_natural_1k.jpg",
+      "bytes": 4728,
+      "sha256": "d9cd1ffd6cb6d5e1d8327aed1fb312644e72ddf8011dcd3a04534adffaf45b6e"
     },
     {
-      "path": "assets/textures/neptune/neptune_surface__opal_2018a_1k.jpg",
-      "bytes": 12264,
-      "sha256": "c309a9c1a86659417c7efc9a51d6c26dc96ebbd818f187c14494a89ba0a810cc"
+      "path": "assets/textures/uranus/uranus_surface__opal_2020a_natural_1k.jpg",
+      "bytes": 5034,
+      "sha256": "00a9df3c5d03360b4e794432018178589e424a5077aabcf1fd44ce87a82c462d"
     },
     {
-      "path": "assets/textures/neptune/neptune_surface__opal_2026a_1k.jpg",
-      "bytes": 14765,
-      "sha256": "0eaa9901b113501c59efc88e7242270240b681e6bd0b0f548576fc0ac0c19bc2"
+      "path": "assets/textures/uranus/uranus_surface__opal_2026a_natural_1k.jpg",
+      "bytes": 4511,
+      "sha256": "a9187b5fdb949ec9aeae90945b56f876ec87d71444112c31952ec582eee55236"
+    },
+    {
+      "path": "assets/textures/neptune/neptune_surface__opal_2015a_natural_1k.jpg",
+      "bytes": 6341,
+      "sha256": "6c025b914ff16b1b4b59130df9a1f394e6c06e187d9ae59cc0980a4d6b4817cd"
+    },
+    {
+      "path": "assets/textures/neptune/neptune_surface__opal_2018a_natural_1k.jpg",
+      "bytes": 6443,
+      "sha256": "44d4452772db6d23dcd7b84d6285a0e18114b7f0014fbea95c8d35573f9b10c0"
+    },
+    {
+      "path": "assets/textures/neptune/neptune_surface__opal_2026a_natural_1k.jpg",
+      "bytes": 6516,
+      "sha256": "56f5a40dd46674a65fd04c9d586bbbfa192d6d59921746d6df8e50150aeaa82b"
     },
     {
       "path": "assets/models/wild-2/wild-2_shape_1k.glb",
@@ -133,6 +148,96 @@
       "path": "assets/textures/saturn/saturn_ring_2k.jpg",
       "bytes": 18999,
       "sha256": "76510e035d3fb95bbf07570726b94f4a78da064aff5c48a23647bebcb2653d4c",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2015a_1k.jpg",
+      "bytes": 70458,
+      "sha256": "0459d3eae43182636855cbd3c18d70a6117c95b60d73684dc709c68cda365d7c",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2015a_2k.jpg",
+      "bytes": 211992,
+      "sha256": "a58279ec02be7de08e88b20278c1c68d2a002273013eb78b2b353509edea6605",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2020a_1k.jpg",
+      "bytes": 74166,
+      "sha256": "da2c5985cab6530f5650ae4edf10c3874de2606db46eb395365d649ed8c4004c",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2020a_2k.jpg",
+      "bytes": 227708,
+      "sha256": "c4d412f3dca941de7c88bc2e4a67f77c7616f3ac715de0606128e164710b6220",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2025a_1k.jpg",
+      "bytes": 76917,
+      "sha256": "3cc8f8278ccd15d074c8f5e88dce5d4fe2b818bb48739d500ebe245a1990b910",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/jupiter/jupiter_surface__opal_2025a_2k.jpg",
+      "bytes": 236425,
+      "sha256": "03f55b72af6457271b9fb7ff9c1aa4474240c5673cd3644f6231dac9bd194fa6",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/neptune/neptune_surface__opal_2015a_1k.jpg",
+      "bytes": 11545,
+      "sha256": "cd5d3e4b65764c92a61bdc0eea04c3ae3c18eebef196a477392f0588365ab1e8",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/neptune/neptune_surface__opal_2018a_1k.jpg",
+      "bytes": 12264,
+      "sha256": "c309a9c1a86659417c7efc9a51d6c26dc96ebbd818f187c14494a89ba0a810cc",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/neptune/neptune_surface__opal_2026a_1k.jpg",
+      "bytes": 14765,
+      "sha256": "0eaa9901b113501c59efc88e7242270240b681e6bd0b0f548576fc0ac0c19bc2",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/saturn/saturn_surface__opal_2018a_1k.jpg",
+      "bytes": 20394,
+      "sha256": "54ffe7b535fe57dbda33f9312424410c86a14e565c64863e4e6f77e9b3241fc2",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/saturn/saturn_surface__opal_2022a_1k.jpg",
+      "bytes": 33423,
+      "sha256": "64805b068e1defb57a590d10e3c5094a4cdd03e222946eeb1244827328db386d",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/saturn/saturn_surface__opal_2025a_1k.jpg",
+      "bytes": 32169,
+      "sha256": "840f122773796a0f11e78fd6dcf9d6dd6b3d1cd47e28925bac7ddb805ed53bcb",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/uranus/uranus_surface__opal_2015a_1k.jpg",
+      "bytes": 9989,
+      "sha256": "b681e1531cdff4116a4e2fad56f28b77f70161aeb88b8ebf500b540d882ccdba",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/uranus/uranus_surface__opal_2020a_1k.jpg",
+      "bytes": 9788,
+      "sha256": "d0c9e5e0fd72e6440b73a9de3db3caa5392a335556ae50c9a05d50300d9943ac",
+      "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
+    },
+    {
+      "path": "assets/textures/uranus/uranus_surface__opal_2026a_1k.jpg",
+      "bytes": 8224,
+      "sha256": "69aef38d6131d3792b7e69b163ff36c0de345cabdc70f65f8c3848e91567232c",
       "commit": "5df904af0e24cede94d694f0d73208d061c394d7"
     }
   ],

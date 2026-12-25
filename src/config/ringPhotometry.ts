@@ -142,8 +142,8 @@ export function ringAlbedos(profile: RingProfile): (km: number) => Rgb {
 }
 
 /**
- * Le globe de Saturne n'est pas affiché à sa luminosité réelle : sa carte a une luminance linéaire moyenne de 0,503, là
+ * Le globe de Saturne n'est pas affiché à sa luminosité réelle : sa carte a une luminance linéaire moyenne de 0,460, là
  * où une sphère de Lambert d'albédo géométrique 0,499 (NSSDCA) demanderait 1,5 x 0,499 = 0,749. Les anneaux reçoivent
  * le même rapport, sinon ils paraîtraient trop clairs à côté de lui. Recalculé depuis la carte livrée par le test.
  */
-export const GLOBE_DISPLAY_RATIO = 0.671;
+export const GLOBE_DISPLAY_RATIO = 0.615;

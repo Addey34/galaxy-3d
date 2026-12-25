@@ -112,7 +112,6 @@
             "infrared",
             "radar",
             "false-color",
-            "enhanced",
             "generated",
             "illustrative"
           ]
@@ -182,7 +181,6 @@
                   "infrared",
                   "radar",
                   "false-color",
-                  "enhanced",
                   "generated",
                   "illustrative"
                 ]

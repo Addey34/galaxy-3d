@@ -1,7 +1,10 @@
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import surfaceEditions from 'virtual:surface-edition-catalogue';
 import { TEXTURE_PRODUCTS } from '@/registry/products';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
+import snapshot from '@/config/factSources.snapshot.json';
+import { meanLinearLuminance } from './displayAlbedo';
 import { buildSurfaceEditions } from './surfaceEditions';
 
 const record = (editions: { edition: string; from: string }[]) => ({
@@ -12,7 +15,7 @@ const record = (editions: { edition: string; from: string }[]) => ({
   editions: editions.map((e) => ({
     edition: e.edition,
     observed: { from: e.from, to: e.from },
-    colorNature: 'enhanced',
+    colorNature: 'natural',
     filledShare: 0.1,
     sourcePixelWidth: 3600,
     tiers: ['2k', '1k'],
@@ -93,6 +96,46 @@ describe('les éditions livrées (GAL-ATMOSPHERES-001)', () => {
         expect(e.filledShare).toBeGreaterThanOrEqual(0);
         expect(e.filledShare).toBeLessThan(1);
         expect(e.colorNature).not.toBe('illustrative');
+      }
+  });
+
+  it('chaque carte naturelle a la clarté et la teinte du disque réel', async () => {
+    // La conversion ne connaît que Hubble et un spectre de 1995 ; l'albédo de la NASA n'y entre pas. Écart mesuré le
+    // 2026-12-25 : 9 % au plus. Onze des douze composites d'avant échouaient (Neptune verte, Jupiter moitié trop sombre).
+    for (const [body, cat] of Object.entries(surfaceEditions))
+      for (const e of cat.editions) {
+        const { data, info } = await sharp(
+          `public/assets/textures/${body}/${body}_surface__${e.edition}_1k.jpg`
+        )
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        const { width, height, channels } = info;
+        const luminance = meanLinearLuminance(
+          data,
+          width,
+          height,
+          channels,
+          false
+        );
+        const { geometricAlbedo } =
+          snapshot.nssdca.bodies[
+            body as 'jupiter' | 'saturn' | 'uranus' | 'neptune'
+          ];
+        const at = `${body} ${e.edition}`;
+        expect(Math.abs(luminance / geometricAlbedo - 1), at).toBeLessThan(0.1);
+        const [red, green, blue] = [0, 1, 2].map((k) => {
+          let sum = 0;
+          for (let i = k; i < data.length; i += channels) sum += data[i]!;
+          return sum / (data.length / channels);
+        }) as [number, number, number];
+        // Méthane : le rouge manque à Uranus et à Neptune ; le bleu manque à Jupiter et à Saturne.
+        if (body === 'uranus' || body === 'neptune') {
+          expect(blue, at).toBeGreaterThan(green);
+          expect(green, at).toBeGreaterThan(red);
+        } else {
+          expect(green, at).toBeGreaterThan(blue);
+          expect(Math.abs(red / green - 1), at).toBeLessThan(0.1);
+        }
       }
   });
 });

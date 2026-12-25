@@ -28,19 +28,29 @@ test('Jupiter : 2015 au doigt, puis comparer avec 2025, sans débordement', asyn
     await page.locator('#body-info .bi-toggle').tap();
   const box = page.locator('#surface-editions');
   await expect(box).toBeVisible({ timeout: 60_000 });
-  const option = box.locator('[role="radio"][data-edition="opal_2015a"]');
+  const option = box.locator(
+    '[role="radio"][data-edition="opal_2015a_natural"]'
+  );
   await option.scrollIntoViewIfNeeded();
   expect((await option.boundingBox())!.height).toBeGreaterThanOrEqual(40);
   await option.tap();
-  await expect(box).toHaveAttribute('data-applied-edition', 'opal_2015a', {
-    timeout: 60_000,
-  });
+  await expect(box).toHaveAttribute(
+    'data-applied-edition',
+    'opal_2015a_natural',
+    {
+      timeout: 60_000,
+    }
+  );
   const compare = page.locator('#surface-editions-compare');
   await compare.scrollIntoViewIfNeeded();
   await compare.tap();
-  await expect(box).toHaveAttribute('data-applied-edition', 'opal_2025a', {
-    timeout: 60_000,
-  });
+  await expect(box).toHaveAttribute(
+    'data-applied-edition',
+    'opal_2025a_natural',
+    {
+      timeout: 60_000,
+    }
+  );
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth
   );

@@ -41,6 +41,8 @@ const TEX_DIR = resolve(ROOT, 'public/assets/textures');
 const V1 = process.env.GALAXY_TEXTURE_SOURCES
   ? process.env.GALAXY_TEXTURE_SOURCES.replaceAll('\\', '/')
   : 'C:/Users/adria/Documents/Dev/Projets/Treejs/V1';
+// Les géantes en couleur naturelle : sortie de `pnpm giants:colours`, à lancer d'abord.
+const GIANTS = resolve(ROOT, '.cache/giant-colours').replaceAll('\\', '/');
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const onlyIdx = process.argv.indexOf('--only');
@@ -78,24 +80,14 @@ function baseName(body, layer, edition) {
  *  - edition    : version scientifique de la carte, dans le nom du fichier (`{body}_{layer}__{edition}_{res}.jpg`),
  *                 la même que `textureEditions` de la fiche du corps : une carte qui CHANGE de contenu
  *                 prend un nom neuf, l'ancienne reste servie sous le sien (publication additive).
- *  - unobserved : 'latitude-band-mean' pour une carte d'ATMOSPHÈRE dont des latitudes ne sont pas
- *                 observées (calottes au-delà du limbe, bande cachée par les anneaux) : une ligne
- *                 dont plus de 1 % des pixels sont noirs est NON OBSERVÉE, ainsi que
- *                 `unobservedMarginDeg` degrés de part et d'autre (franges colorées du bord de
- *                 coupe). Une calotte prend la couleur MOYENNE mesurée des `unobservedBandDeg`
- *                 degrés observés qui la bordent ; une bande intérieure, le passage linéaire entre
- *                 les moyennes des deux bords. Aucun détail en longitude n'est créé. Calculé à la
- *                 résolution de la source, avant tout redimensionnement.
- *  - partialRows : 'row-mean' (avec `unobserved`, GAL-ATMOSPHERES-001) : une latitude PARTIELLEMENT observée
- *                 garde ses longitudes observées ; les autres (noirs, ou, avec `discordantChannels`, à canaux
- *                 discordants : un canal sous 12 ou sous 30 % du plus fort, les franges où un filtre manque ; à
- *                 réserver aux sources qui en ont, une vraie couleur saturée y passerait pour une frange) et
- *                 `unobservedMarginDeg` degrés de franges
- *                 autour d'elles, en longitude) prennent la couleur moyenne MESURÉE de cette même latitude
- *                 (moyenne zonale, légitime pour une atmosphère en bandes). Une latitude vide, ou observée
- *                 sur moins de 5 % de sa longueur, suit la règle de `unobserved`. Le journal donne la part de
- *                 la SURFACE complétée (pondérée par le cosinus de la latitude). Sans cette option, l'ancien
- *                 traitement (ligne entière) reste celui des éditions déjà publiées, à l'octet près.
+ *  - unobserved : 'latitude-band-mean' pour une carte d'ATMOSPHÈRE dont une partie n'est pas observée (noire dans la
+ *                 source). Une latitude PARTIELLEMENT observée garde ses longitudes observées ; les autres, et
+ *                 `unobservedMarginDeg` degrés autour d'elles, prennent la couleur moyenne MESURÉE de cette même
+ *                 latitude (moyenne zonale, légitime pour une atmosphère en bandes). Une latitude vide, ou observée
+ *                 sur moins de 5 % de sa longueur, prend celle des `unobservedBandDeg` degrés observés qui la bordent :
+ *                 une calotte, la couleur du bord ; une bande intérieure, le passage linéaire entre les deux bords.
+ *                 Aucun détail n'est créé. Le journal donne la part de la SURFACE complétée (pondérée par le cosinus
+ *                 de la latitude).
  *  - trimInclusiveGrid : la carte échantillonne les degrés ENTIERS bornes comprises (721 × 361 à 2 px par
  *                 degré : 0 et 360 de longitude, -90 et +90 de latitude) ; la dernière colonne (doublon
  *                 de la première) et la dernière ligne sont retirées, d'où 720 × 360 sans rééchantillonnage
@@ -329,18 +321,17 @@ const IMPORTS = [
     ...SSS,
   },
   {
-    // Hubble OPAL, rotation 2025a (2025-12-11, 07:24 à 15:40 UT), composite couleur F631N/F502N/F395N du
-    // producteur, 10 px/degré (3600 px : rien au-delà de 2k). Se retélécharge :
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle32/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2025a_f395n-f502n-f631n_v1_globalmap.tif
+    // Hubble OPAL, rotation 2025a (2025-12-11, 07:24 à 15:40 UT), filtres F631N, F502N et F395N,
+    // 10 px/degré (3600 px : rien au-delà de 2k), couleur naturelle : `generate-giant-colours.mjs`.
     // Bord gauche = 0° Ouest System III, longitudes Ouest DÉCROISSANTES vers la droite (README) : l'Est
     // croît vers la droite depuis 0, d'où le demi-tour. Remplace le 2026-11-26 la carte de Solar System Scope.
     body: 'jupiter',
     layer: 'surface',
-    src: `${V1}/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2025a_f395n-f502n-f631n_v1_globalmap.tif`,
+    src: `${GIANTS}/jupiter-2025a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
-    edition: 'opal_2025a',
+    edition: 'opal_2025a_natural',
     unobserved: 'latitude-band-mean',
     unobservedMarginDeg: 3,
     unobservedBandDeg: 2,
@@ -348,17 +339,15 @@ const IMPORTS = [
   },
   {
     // Hubble OPAL, rotation 2025a (2025-08-29, 05:53 à 23:47 UT, cinq mois après le passage de la Terre
-    // dans le plan des anneaux), composite F631N/F502N/F395N du producteur, 5 px/degré (1800 px : 1k
-    // seulement). Se retélécharge :
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f395n-f502n-f631n_v1_globalmap.tif
+    // dans le plan des anneaux), mêmes filtres, 5 px/degré (1800 px : 1k seulement), couleur naturelle.
     // Bord gauche = 360° Ouest System III, décroissant vers la droite (README) : même cadrage que Jupiter.
     body: 'saturn',
     layer: 'surface',
-    src: `${V1}/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f395n-f502n-f631n_v1_globalmap.tif`,
+    src: `${GIANTS}/saturn-2025a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
-    edition: 'opal_2025a',
+    edition: 'opal_2025a_natural',
     unobserved: 'latitude-band-mean',
     unobservedMarginDeg: 3,
     unobservedBandDeg: 2,
@@ -750,180 +739,154 @@ const IMPORTS = [
   // --- Éditions OPAL datées (GAL-ATMOSPHERES-001), une entrée par observation ---
   {
     // Hubble OPAL, rotation 2015a (2015-01-19, README : bord gauche = 360 degrés Ouest System III, décroissant vers la droite).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle22/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2015a_f395n-f502n-f631n_v1_globalmap.tif
     body: 'jupiter',
     layer: 'surface',
-    edition: 'opal_2015a',
-    src: `${V1}/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2015a_f395n-f502n-f631n_v1_globalmap.tif`,
+    edition: 'opal_2015a_natural',
+    src: `${GIANTS}/jupiter-2015a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
     unobservedMarginDeg: 3,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
-    // Hubble OPAL, rotation 2020a (2020-08-24/25, même cadrage ; source à canal alpha (transparent = non observé)).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle27/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2020a_f395n-f502n-f631n_v1_globalmap.tif
+    // Hubble OPAL, rotation 2020a (2020-08-24/25, même cadrage).
     body: 'jupiter',
     layer: 'surface',
-    edition: 'opal_2020a',
-    src: `${V1}/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2020a_f395n-f502n-f631n_v1_globalmap.tif`,
+    edition: 'opal_2020a_natural',
+    src: `${GIANTS}/jupiter-2020a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
     unobservedMarginDeg: 3,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2018a (2018-06-06, observée de -8 à +90 degrés (anneaux ouverts), même cadrage).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle25/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2018a_f395n-f502n-f631n_v1_globalmap.tif
     body: 'saturn',
     layer: 'surface',
-    edition: 'opal_2018a',
-    src: `${V1}/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2018a_f395n-f502n-f631n_v1_globalmap.tif`,
+    edition: 'opal_2018a_natural',
+    src: `${GIANTS}/saturn-2018a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
     unobservedMarginDeg: 3,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2022a (2022-09-21/22, bandes partielles au Sud (anneaux), même cadrage).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle29/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2022a_f395n-f502n-f631n_v1_globalmap.tif
     body: 'saturn',
     layer: 'surface',
-    edition: 'opal_2022a',
-    src: `${V1}/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2022a_f395n-f502n-f631n_v1_globalmap.tif`,
+    edition: 'opal_2022a_natural',
+    src: `${GIANTS}/saturn-2022a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
     unobservedMarginDeg: 3,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2015a (2015-09-12, README : bord gauche = 0 degré Est, croissant vers la droite).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle23/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2015a_f467m-f547m-f657n_v1_globalmap.tif
     body: 'uranus',
     layer: 'surface',
-    edition: 'opal_2015a',
-    src: `${V1}/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2015a_f467m-f547m-f657n_v1_globalmap.tif`,
+    edition: 'opal_2015a_natural',
+    src: `${GIANTS}/uranus-2015a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     trimInclusiveGrid: true,
     baseTierAtSourceWidth: true,
-    discordantChannels: true,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
-    unobservedMarginDeg: 5,
+    unobservedMarginDeg: 2,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2020a (2020-10-08/09, même cadrage).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle28/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2020a_f467m-f547m-f657n_v1_globalmap.tif
     body: 'uranus',
     layer: 'surface',
-    edition: 'opal_2020a',
-    src: `${V1}/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2020a_f467m-f547m-f657n_v1_globalmap.tif`,
+    edition: 'opal_2020a_natural',
+    src: `${GIANTS}/uranus-2020a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     trimInclusiveGrid: true,
     baseTierAtSourceWidth: true,
-    discordantChannels: true,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
-    unobservedMarginDeg: 5,
+    unobservedMarginDeg: 2,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2026a (2026-10-19, README : bord DROIT = 0 degré Est, croissant vers la GAUCHE (retournée)).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle34/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2026a_f657n-f547m-f467m_v1_globalmap.tif
     body: 'uranus',
     layer: 'surface',
-    edition: 'opal_2026a',
-    src: `${V1}/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2026a_f657n-f547m-f467m_v1_globalmap.tif`,
+    edition: 'opal_2026a_natural',
+    src: `${GIANTS}/uranus-2026a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     flipLongitude: true,
     trimInclusiveGrid: true,
     baseTierAtSourceWidth: true,
-    discordantChannels: true,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
-    unobservedMarginDeg: 5,
+    unobservedMarginDeg: 2,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2015a (2015-09-18, README : bord gauche = 180 degrés Ouest, décroissant vers la droite (déjà centrée sur 0)).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle22/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2015a_f467m-f547m-f657n_v1_globalmap.tif
     body: 'neptune',
     layer: 'surface',
-    edition: 'opal_2015a',
-    src: `${V1}/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2015a_f467m-f547m-f657n_v1_globalmap.tif`,
+    edition: 'opal_2015a_natural',
+    src: `${GIANTS}/neptune-2015a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 0,
     trimInclusiveGrid: true,
     baseTierAtSourceWidth: true,
-    discordantChannels: true,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
-    unobservedMarginDeg: 5,
+    unobservedMarginDeg: 2,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2018a (2018-09, README : bord gauche = 360 degrés Ouest ; pannes de gyroscope, couverture partielle de certains filtres).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle25/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2018a_f467m-f547m-f657n_v1_globalmap.tif
     body: 'neptune',
     layer: 'surface',
-    edition: 'opal_2018a',
-    src: `${V1}/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2018a_f467m-f547m-f657n_v1_globalmap.tif`,
+    edition: 'opal_2018a_natural',
+    src: `${GIANTS}/neptune-2018a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     trimInclusiveGrid: true,
     baseTierAtSourceWidth: true,
-    discordantChannels: true,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
-    unobservedMarginDeg: 5,
+    unobservedMarginDeg: 2,
     unobservedBandDeg: 2,
     ...OPAL,
   },
   {
     // Hubble OPAL, rotation 2026a (2026-08-31, README : bord gauche = 360 degrés Ouest).
-    // https://archive.stsci.edu/missions/hlsp/opal/cycle33/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2026a_f467m-f547m-f657n_v1_globalmap.tif
     body: 'neptune',
     layer: 'surface',
-    edition: 'opal_2026a',
-    src: `${V1}/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2026a_f467m-f547m-f657n_v1_globalmap.tif`,
+    edition: 'opal_2026a_natural',
+    src: `${GIANTS}/neptune-2026a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,
     trimInclusiveGrid: true,
     baseTierAtSourceWidth: true,
-    discordantChannels: true,
     unobserved: 'latitude-band-mean',
-    partialRows: 'row-mean',
-    unobservedMarginDeg: 5,
+    unobservedMarginDeg: 2,
     unobservedBandDeg: 2,
     ...OPAL,
   },
@@ -1075,92 +1038,7 @@ function readPds3Image(path) {
 }
 
 /**
- * Les latitudes non observées d'une carte d'atmosphère (`unobserved: 'latitude-band-mean'`), remplacées
- * par la couleur moyenne MESURÉE des latitudes observées qui les bordent. Rend une entrée brute de sharp.
- */
-async function fillUnobservedLatitudes(entry) {
-  const { data, info } = await sharp(entry.src, { limitInputPixels: false })
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const { width: W, height: H, channels: C } = info;
-  const rowsPerDeg = H / 180;
-  const observed = new Array(H);
-  for (let y = 0; y < H; y++) {
-    let black = 0;
-    for (let x = 0; x < W; x++) {
-      const o = (y * W + x) * C;
-      if (data[o] + data[o + 1] + data[o + 2] < 6) black++;
-    }
-    observed[y] = black <= W * 0.01;
-  }
-  // La marge : les franges du bord de coupe sont des pixels colorés mais faux.
-  const margin = Math.round((entry.unobservedMarginDeg ?? 0) * rowsPerDeg);
-  const keep = observed.slice();
-  for (let y = 0; y < H; y++)
-    if (!observed[y])
-      for (let d = -margin; d <= margin; d++)
-        if (y + d >= 0 && y + d < H) keep[y + d] = false;
-  const band = Math.max(
-    1,
-    Math.round((entry.unobservedBandDeg ?? 2) * rowsPerDeg)
-  );
-  /** Couleur moyenne des `band` lignes observées à partir de `from`, dans le sens `step`. */
-  const bandMean = (from, step) => {
-    const sum = [0, 0, 0];
-    let n = 0;
-    for (let y = from, k = 0; y >= 0 && y < H && k < band; y += step) {
-      if (!keep[y]) break;
-      k++;
-      for (let x = 0; x < W; x++) {
-        const o = (y * W + x) * C;
-        sum[0] += data[o];
-        sum[1] += data[o + 1];
-        sum[2] += data[o + 2];
-        n++;
-      }
-    }
-    return n ? sum.map((v) => v / n) : null;
-  };
-  let replaced = 0;
-  for (let y = 0; y < H;) {
-    if (keep[y]) {
-      y++;
-      continue;
-    }
-    let end = y;
-    while (end < H && !keep[end]) end++;
-    const above = y > 0 ? bandMean(y - 1, -1) : null;
-    const below = end < H ? bandMean(end, 1) : null;
-    if (!above && !below)
-      throw new Error(`${entry.src} : aucune latitude observée`);
-    for (let r = y; r < end; r++) {
-      const t = above && below ? (r - y + 1) / (end - y + 1) : 0;
-      const colour =
-        above && below
-          ? above.map((a, i) => a + (below[i] - a) * t)
-          : (above ?? below);
-      for (let x = 0; x < W; x++) {
-        const o = (r * W + x) * C;
-        data[o] = Math.round(colour[0]);
-        data[o + 1] = Math.round(colour[1]);
-        data[o + 2] = Math.round(colour[2]);
-      }
-      replaced++;
-    }
-    y = end;
-  }
-  console.log(
-    `  latitudes non observées remplacées : ${replaced} lignes sur ${H} (${((replaced / H) * 100).toFixed(1)} %)`
-  );
-  return {
-    input: data,
-    options: { raw: { width: W, height: H, channels: C } },
-  };
-}
-
-/**
- * Une carte d'atmosphère préparée par la règle complète (`partialRows: 'row-mean'`, cf. en-tête) : grille
+ * Une carte d'atmosphère préparée (`unobserved: 'latitude-band-mean'`, cf. en-tête) : grille
  * inclusive retirée, longitude retournée si la source l'exige, latitudes partielles complétées par leur
  * moyenne zonale, latitudes vides par la moyenne des bords. Rend une entrée brute de sharp.
  */
@@ -1189,17 +1067,7 @@ async function prepareAtmosphereMap(entry) {
       data[o + 1] = a ? raw.data[i + 1] : 0;
       data[o + 2] = a ? raw.data[i + 2] : 0;
     }
-  // Manquant : noir, OU bandes discordantes au bord de la couverture (franges arc-en-ciel : un filtre
-  // n'y a pas observé, un canal tombe presque à zéro). Mesuré sur les cartes OPAL d'Uranus et de
-  // Neptune : leurs vraies couleurs gardent un rapport min/max de canal de 0,5 et plus.
-  const black = (o) => {
-    const lo = Math.min(data[o], data[o + 1], data[o + 2]);
-    const hi = Math.max(data[o], data[o + 1], data[o + 2]);
-    if (hi < 6) return true;
-    // Seulement là où la source a ces franges (`discordantChannels`) : sur Jupiter, la Grande Tache rouge
-    // (bleu faible) passerait pour une frange et serait effacée (vu le 2026-11-26 sur l'édition 2015a).
-    return entry.discordantChannels === true && (lo < 12 || lo < hi * 0.3);
-  };
+  const black = (o) => Math.max(data[o], data[o + 1], data[o + 2]) < 6;
   const rowsPerDeg = H / 180;
   const marginRows = Math.round((entry.unobservedMarginDeg ?? 0) * rowsPerDeg);
   const marginCols = Math.round(((entry.unobservedMarginDeg ?? 0) * W) / 360);
@@ -1350,16 +1218,13 @@ async function importOne(entry) {
     return;
   }
 
-  if (entry.partialRows === 'row-mean' && !prepared.has(entry)) {
+  if (entry.unobserved !== undefined && !prepared.has(entry)) {
     if (entry.unobserved !== 'latitude-band-mean')
-      throw new Error(`${entry.body} : partialRows exige unobserved`);
+      throw new Error(
+        `${entry.body} : unobserved ${entry.unobserved} non pris en charge`
+      );
     prepared.set(entry, await prepareAtmosphereMap(entry));
-  } else if (entry.unobserved === 'latitude-band-mean' && !prepared.has(entry))
-    prepared.set(entry, await fillUnobservedLatitudes(entry));
-  else if (entry.unobserved !== undefined && !prepared.has(entry))
-    throw new Error(
-      `${entry.body} : unobserved ${entry.unobserved} non pris en charge`
-    );
+  }
   const meta = await openSource(entry).metadata();
   const srcWidth = meta.width ?? 0;
   const srcHeight = meta.height ?? 0;

@@ -4,8 +4,8 @@ import { blockExternalNetwork } from './netBlock';
 
 /**
  * JUPITER ET SATURNE OBSERVÉS (GAL-CATALOG-EXCELLENCE-001) : la fiche dit la NATURE de l'image (couleur
- * accentuée) et sa DATE d'observation, en clair, indépendante de la date de la scène, et que des latitudes
- * sont complétées ; le client demande le fichier de l'ÉDITION (`__opal_2025a`), jamais l'ancien nom.
+ * naturelle) et sa DATE d'observation, en clair, indépendante de la date de la scène, et que des latitudes
+ * sont complétées ; le client demande le fichier de l'ÉDITION (`__opal_2025a_natural`), jamais l'ancien nom.
  */
 test.beforeEach(async ({ page }) => {
   await blockExternalNetwork(page);
@@ -46,18 +46,27 @@ for (const [body, day] of [
     // Une date de scène LOIN de l'observation : la fiche doit dire que la carte n'est pas celle de ce jour.
     const textures = await openCard(page, body);
     const badge = page.locator('#body-info .bi-color-nature');
-    await expect(badge).toHaveText(`Colour: enhanced colour, ${day}`);
-    await expect(badge).toHaveAttribute('title', /not what the eye would see/);
+    await expect(badge).toHaveText(`Colour: natural, ${day}`);
+    await expect(badge).toHaveAttribute(
+      'title',
+      /close to what the eye would see/
+    );
     const note = page.locator('#body-info .bi-surface-note');
     await expect(note).toContainText(`observed on ${day}`);
     await expect(note).toContainText('not the date of the scene');
     await expect(note).toContainText('measured mean colour of their edges');
     await expect
-      .poll(() => textures.filter((f) => f.includes('__opal_2025a_')).length, {
-        timeout: 30_000,
-      })
+      .poll(
+        () =>
+          textures.filter((f) => f.includes('__opal_2025a_natural_')).length,
+        {
+          timeout: 30_000,
+        }
+      )
       .toBeGreaterThan(0);
-    expect(textures.filter((f) => !f.includes('__opal_2025a_'))).toEqual([]);
+    expect(
+      textures.filter((f) => !f.includes('__opal_2025a_natural_'))
+    ).toEqual([]);
   });
 
 test('en français, et axe sur la fiche à 390 px sans débordement', async ({
@@ -76,7 +85,7 @@ test('en français, et axe sur la fiche à 390 px sans débordement', async ({
   await expect(note).toBeVisible({ timeout: 60_000 });
   await expect(note).toContainText('observée le 11 décembre 2025');
   await expect(page.locator('#body-info .bi-color-nature')).toHaveText(
-    'Couleur : couleur accentuée, 11 décembre 2025'
+    'Couleur : naturelle, 11 décembre 2025'
   );
   // Le socle de `a11y-audit.spec.ts` : WCAG 2.0/2.1 A et AA, sans règle désactivée.
   const results = await new AxeBuilder({ page })

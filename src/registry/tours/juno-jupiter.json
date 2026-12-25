@@ -40,15 +40,15 @@
     {
       "kind": "setEdition",
       "body": "jupiter",
-      "edition": "opal_2015a"
+      "edition": "opal_2015a_natural"
     },
     {
       "kind": "caption",
       "text": {
-        "en": "The clouds shown are not Juno’s: they are a Hubble map (OPAL programme) from 19 January 2015, nearly a year and a half before the arrival, the closest of the observations Galaxy carries, in enhanced colour. An atmosphere changes: Jupiter’s card compares this map with those of 2020 and 2025.",
-        "fr": "Les nuages affichés ne sont pas ceux de Juno : c’est une carte de Hubble (programme OPAL) du 19 janvier 2015, près d’un an et demi avant l’arrivée, la plus proche des observations que Galaxy embarque, en couleur accentuée. Une atmosphère change : la fiche de Jupiter compare cette carte à celles de 2020 et de 2025.",
-        "es": "Las nubes que se ven no son las de Juno: es un mapa del Hubble (programa OPAL) del 19 de enero de 2015, casi un año y medio antes de la llegada, la más cercana de las observaciones que lleva Galaxy, en color realzado. Una atmósfera cambia: la ficha de Júpiter compara este mapa con los de 2020 y 2025.",
-        "pt-BR": "As nuvens exibidas não são as da Juno: é um mapa do Hubble (programa OPAL) de 19 de janeiro de 2015, quase um ano e meio antes da chegada, a mais próxima das observações que o Galaxy traz, em cor realçada. Uma atmosfera muda: a ficha de Júpiter compara este mapa com os de 2020 e 2025."
+        "en": "The clouds shown are not Juno’s: they are a Hubble map (OPAL programme) from 19 January 2015, nearly a year and a half before the arrival, the closest of the observations Galaxy carries, in natural colour. An atmosphere changes: Jupiter’s card compares this map with those of 2020 and 2025.",
+        "fr": "Les nuages affichés ne sont pas ceux de Juno : c’est une carte de Hubble (programme OPAL) du 19 janvier 2015, près d’un an et demi avant l’arrivée, la plus proche des observations que Galaxy embarque, en couleur naturelle. Une atmosphère change : la fiche de Jupiter compare cette carte à celles de 2020 et de 2025.",
+        "es": "Las nubes que se ven no son las de Juno: es un mapa del Hubble (programa OPAL) del 19 de enero de 2015, casi un año y medio antes de la llegada, la más cercana de las observaciones que lleva Galaxy, en color natural. Una atmósfera cambia: la ficha de Júpiter compara este mapa con los de 2020 y 2025.",
+        "pt-BR": "As nuvens exibidas não são as da Juno: é um mapa do Hubble (programa OPAL) de 19 de janeiro de 2015, quase um ano e meio antes da chegada, a mais próxima das observações que o Galaxy traz, em cor natural. Uma atmosfera muda: a ficha de Júpiter compara este mapa com os de 2020 e 2025."
       }
     },
     {
