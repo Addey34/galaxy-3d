@@ -163,7 +163,11 @@ for (const [body, entry] of Object.entries(recipe.bodies)) {
       'decimate-shape-model.mjs',
       [
         source,
-        join(dir, `${body}_shape_${quality}.glb`),
+        // `model.edition` : un fichier déjà en ligne qui change prend un nom neuf (`catalog.modelPath`).
+        join(
+          dir,
+          `${body}_shape${model.edition ? `__${model.edition}` : ''}_${quality}.glb`
+        ),
         '--target',
         String(budget),
         ...entry.flags,
@@ -191,6 +195,7 @@ for (const [body, entry] of Object.entries(recipe.bodies)) {
       model.resolutions.join(','),
       '--budgets',
       model.resolutions.map((q) => recipe.budgets[q]).join(','),
+      ...(model.edition ? ['--edition', model.edition] : []),
     ]);
   }
 

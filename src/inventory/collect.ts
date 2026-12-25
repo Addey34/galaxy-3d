@@ -468,7 +468,7 @@ function shapeOf(
   return {
     resolutions,
     missingFiles: resolutions
-      .map((quality) => modelPath(id, quality))
+      .map((quality) => modelPath(id, quality, cfg.model?.edition))
       .filter((path) => !existsSync(join(root, 'public', path))),
   };
 }

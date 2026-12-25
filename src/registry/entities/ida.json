@@ -46,9 +46,11 @@
       "pt-BR": "https://pt.wikipedia.org/wiki/243_Ida"
     },
     "surfaceResolutions": [
+      "4k",
       "2k",
       "1k"
-    ]
+    ],
+    "surfaceEdition": "stooke_v3"
   },
   "facts": {
     "radiusKm": {

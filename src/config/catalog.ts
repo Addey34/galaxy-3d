@@ -60,11 +60,16 @@ function toSnake(s: string): string {
  * Source unique du nommage — aucun chemin n'est écrit à la main dans le catalogue.
  */
 /**
- * Chemin servi d'un niveau de modèle de forme : `/assets/models/{corps}/{corps}_shape_{niveau}.glb`.
- * Même règle que `texturePath` : le nommage a une source unique, jamais un chemin saisi.
+ * Chemin servi d'un niveau de modèle de forme : `/assets/models/{corps}/{corps}_shape_{niveau}.glb`, ou
+ * `{corps}_shape__{édition}_{niveau}.glb` quand un fichier déjà en ligne change (`model.edition`) : comme pour une texture,
+ * un nom neuf laisse l'ancien au site qui le lit encore. Même règle que `texturePath` : jamais un chemin saisi.
  */
-export function modelPath(bodyName: string, quality: string): string {
-  return `/assets/models/${bodyName}/${bodyName}_shape_${quality}.glb`;
+export function modelPath(
+  bodyName: string,
+  quality: string,
+  edition?: string
+): string {
+  return `/assets/models/${bodyName}/${bodyName}_shape${edition ? `__${edition}` : ''}_${quality}.glb`;
 }
 
 /**

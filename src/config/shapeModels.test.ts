@@ -59,16 +59,23 @@ const withModel = (): [string, CelestialBodyConfig][] =>
     ([, cfg]) => cfg.model !== undefined
   );
 
+/** Le fichier d'un niveau livré, édition du modèle comprise. */
+const modelFile = (name: string, quality: string): string =>
+  join(
+    PROJECT_ROOT,
+    'public',
+    modelPath(
+      name,
+      quality,
+      flattenBodies(CELESTIAL_CONFIG).get(name)!.model!.edition
+    )
+  );
+
 /** Tous les niveaux livrés : [corps, niveau, chemin disque]. */
 const levels = (): [string, string, string][] =>
   withModel().flatMap(([name, cfg]) =>
     cfg.model!.resolutions.map(
-      (q) =>
-        [name, q, join(PROJECT_ROOT, 'public', modelPath(name, q))] as [
-          string,
-          string,
-          string,
-        ]
+      (q) => [name, q, modelFile(name, q)] as [string, string, string]
     )
   );
 
@@ -107,6 +114,9 @@ describe('modèles de forme 3D', () => {
       expect(modelPath(name, quality)).toBe(
         `/assets/models/${name}/${name}_shape_${quality}.glb`
       );
+      expect(modelPath(name, quality, 'atlas')).toBe(
+        `/assets/models/${name}/${name}_shape__atlas_${quality}.glb`
+      );
       expect(
         existsSync(onDisk),
         `${name} ${quality} : ${onDisk} introuvable`
@@ -131,11 +141,7 @@ describe('modèles de forme 3D', () => {
       const cfg = flattenBodies(CELESTIAL_CONFIG).get(name)!;
       const counts = ['1k', '2k', '4k']
         .filter((q) => cfg.model!.resolutions.includes(q as '1k'))
-        .map(
-          (q) =>
-            readGlbGeometry(join(PROJECT_ROOT, 'public', modelPath(name, q)))
-              .index.length / 3
-        );
+        .map((q) => readGlbGeometry(modelFile(name, q)).index.length / 3);
       expect(counts.length).toBeGreaterThan(0);
       for (let i = 1; i < counts.length; i++)
         expect(counts[i]!).toBeGreaterThan(counts[i - 1]!);
@@ -482,8 +488,7 @@ describe('atlas des modèles de forme', () => {
     (name) => {
       const qualities =
         flattenBodies(CELESTIAL_CONFIG).get(name)!.model!.resolutions;
-      const read = (q: string) =>
-        readGlbGeometry(join(PROJECT_ROOT, 'public', modelPath(name, q)));
+      const read = (q: string) => readGlbGeometry(modelFile(name, q));
       const key = (g: ReturnType<typeof read>, i: number) =>
         `${g.positions[i * 3]},${g.positions[i * 3 + 1]},${g.positions[i * 3 + 2]}|${g.uv![i * 2]},${g.uv![i * 2 + 1]}`;
       const finest = read(qualities[0]!);

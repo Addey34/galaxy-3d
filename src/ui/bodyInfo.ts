@@ -1141,7 +1141,11 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
                   share: new Intl.NumberFormat(intlLocale(), {
                     style: 'percent',
                   }).format(seen.share),
-                  probe: seen.probe,
+                  probe: seen.alsoProbe
+                    ? new Intl.ListFormat(intlLocale(), {
+                        type: 'conjunction',
+                      }).format([seen.probe, seen.alsoProbe])
+                    : seen.probe,
                   date: seen.flyby
                     ? formatIsoDay(seen.flyby, getLocale(), intlLocale())
                     : '',

@@ -27,9 +27,6 @@
       ],
       "extentRatio": 1.35,
       "radiusMismatch": "Le rayon affiché, 3,0 km, vient du diamètre de 6,0 km que la SBDB publie (A’Hearn et al. 2005, après Deep Impact seul). Le modèle de Farnham et Thomas, qui ajoute le survol de Stardust, publie un rayon équivalent-volume de 2,83 ± 0,1 km. Deux mesures publiées différentes ; la forme vient du modèle, la taille du catalogue.",
-      "albedo": 0.05,
-      "albedoSource": "Earth, Moon, and Planets 89, 117 (2002) (JPL SBDB), 0.05 +/- 0.02",
-      "colourSource": null,
       "credit": {
         "en": "NASA Deep Impact and Stardust-NExT, plate shape model by T. L. Farnham and P. C. Thomas (NASA PDS, DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0), read from the Rosetta SPICE archive at NAIF (DSK TEMPEL1_9P_K032_THO_V01), decimated for the web.",
         "fr": "NASA Deep Impact et Stardust-NExT, modèle de forme en plaques de T. L. Farnham et P. C. Thomas (NASA PDS, DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0), lu dans l’archive SPICE de Rosetta au NAIF (DSK TEMPEL1_9P_K032_THO_V01), décimé pour le web.",
@@ -48,7 +45,11 @@
       "fr": "https://fr.wikipedia.org/wiki/9P%2FTempel",
       "es": "https://es.wikipedia.org/wiki/9P%2FTempel_1",
       "pt-BR": "https://pt.wikipedia.org/wiki/9P%2FTempel_1"
-    }
+    },
+    "surfaceResolutions": [
+      "2k",
+      "1k"
+    ]
   },
   "facts": {
     "radiusKm": {
@@ -114,6 +115,7 @@
   "notes": {
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '90000192;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
+    "model.albedo": "Drapé depuis le 2026-12-26 de la mosaïque d'images livrée avec le modèle (Deep Impact, Stardust-NExT) : un modèle drapé ne porte plus de couleur cuite.",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."
   }
 }

@@ -10,12 +10,12 @@
   "links": [
     {
       "rel": "license",
-      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      "href": "https://sbn.psi.edu/pds/resource/stookemaps.html"
     }
   ],
   "providers": [
     {
-      "name": "NASA 3D Resources (Viking-derived)",
+      "name": "Stooke. P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data System, 2015. (Viking Orbiter images, with details from Mars Reconnaissance Orbiter HiRISE images)",
       "roles": ["producer"]
     }
   ],
@@ -23,13 +23,13 @@
   "colorNature": "monochrome",
   "review": {
     "status": "ready",
-    "processing": "direct-jpeg-sample",
-    "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/mars---deimos/Mars%20-%20Deimos.jpg",
-    "sourcePage": "https://science.nasa.gov/3d-resources/mars-deimos/",
-    "sourceResolution": "NASA 3D Resources Viking-derived global map, 1440 x 720",
+    "processing": "import-textures",
+    "downloadUrl": "https://sbn.psi.edu/pds/resource/stookemaps.html",
+    "sourcePage": "https://sbn.psi.edu/pds/resource/stookemaps.html",
+    "sourceResolution": "20 pixel/degree global photomosaic, simple cylindrical (deimos_cyl_viking_mro.jpg)",
+    "sourcePixelWidth": 7200,
     "projection": "equirectangular",
-    "qualityClass": "derived",
-    "note": "NASA-published Deimos texture used at its native resolution; no artificial upscaling. Lot 16 : largeur LUE sur le fichier publie (1440 x 720), d'ou le plafond a 1k. Deimos ne reste donc pas a 1k par negligence : aucune mosaique globale controlee de Deimos n'est publiee par le service de mosaiques de l'USGS (verifie sur son inventaire complet), et la carte NASA 3D Resources est la source disponible. Livrer un 2k serait un agrandissement.",
-    "sourcePixelWidth": 1440
+    "qualityClass": "native",
+    "note": "Remplace le 2026-12-26 la carte NASA 3D Resources (1 440 px), un dessin au lavis dont une partie etait vide. Photomosaique de P. Stooke, C. Jongkind et M. Arntz, agrandie avec les images HiRISE ESP_012065_9000 et ESP_012068_9000 ; controle sur le modele de forme et la mosaique de P. Thomas (Cornell), l'auteur du modele livre ; domaine public avec credit requis. Grille (guide) : nord en haut, 0 au centre. Verifie sur les noms de l'UAI : Voltaire et Swift tombent a leurs coordonnees."
   }
 }

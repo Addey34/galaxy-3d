@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
-import { allBodies, texturePath } from '@/config/catalog';
+import { allBodies, modelPath, texturePath } from '@/config/catalog';
 import { assertValidCelestialCatalog } from '@/config/catalogValidation';
 import { APP_SETTINGS } from '@/config/engine';
 import { bodyDynamics } from '@/config/gravity';
@@ -54,7 +54,6 @@ import type { TextureQuality } from '@/types';
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const TEXTURE_ROOT = join(PROJECT_ROOT, 'public/assets/textures');
-const MODEL_ROOT = join(PROJECT_ROOT, 'public/assets/models');
 const MANIFEST_URL = 'https://example.test/assets/ephemerides/manifest.json';
 
 /** Octets d'un fichier livré, ou `null` s'il n'existe pas — ce qui est une information. */
@@ -352,7 +351,11 @@ describe('budget du démarrage : famille « modèles »', () => {
       const bytesByQuality: Partial<Record<ModelQuality, number>> = {};
       for (const quality of shipped) {
         const bytes = shippedBytes(
-          join(MODEL_ROOT, name, `${name}_shape_${quality}.glb`)
+          join(
+            PROJECT_ROOT,
+            'public',
+            modelPath(name, quality, config.model!.edition)
+          )
         );
         if (bytes !== null) bytesByQuality[quality] = bytes;
       }

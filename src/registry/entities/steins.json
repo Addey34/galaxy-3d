@@ -26,9 +26,6 @@
         "1k"
       ],
       "extentRatio": 1.38,
-      "albedo": 0.3,
-      "albedoSource": "NEOWISE, Masiero et al. 2011, ApJ 741, 68 (JPL SBDB), 0.300 +/- 0.034",
-      "colourSource": null,
       "credit": {
         "en": "ESA Rosetta OSIRIS, plate shape model by T. L. Farnham and L. Jorda (NASA PDS, RO-A-OSINAC/OSIWAC-5-STEINS-SHAPE-V1.0), read from the Rosetta SPICE archive at NAIF (DSK ROS_ST_K020_OSPCLAM_N_V1), decimated for the web.",
         "fr": "ESA Rosetta OSIRIS, modèle de forme en plaques de T. L. Farnham et L. Jorda (NASA PDS, RO-A-OSINAC/OSIWAC-5-STEINS-SHAPE-V1.0), lu dans l’archive SPICE de Rosetta au NAIF (DSK ROS_ST_K020_OSPCLAM_N_V1), décimé pour le web.",
@@ -47,7 +44,11 @@
       "fr": "https://fr.wikipedia.org/wiki/(2867)_%C5%A0teins",
       "es": "https://es.wikipedia.org/wiki/(2867)_%C5%A0teins",
       "pt-BR": "https://pt.wikipedia.org/wiki/2867_%C5%A0teins"
-    }
+    },
+    "surfaceResolutions": [
+      "2k",
+      "1k"
+    ]
   },
   "facts": {
     "radiusKm": {
@@ -113,6 +114,7 @@
   "notes": {
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '2867;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
+    "model.albedo": "Drapé depuis le 2026-12-26 de la photomosaïque Rosetta de Stooke : un modèle drapé ne porte plus de couleur cuite.",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."
   }
 }

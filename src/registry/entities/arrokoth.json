@@ -28,14 +28,13 @@
       ],
       "extentRatio": 1.9,
       "radiusMismatch": "Le rayon de travail, 9,57 km, est le rayon équivalent de l’ellipsoïde de 35 x 20 x 10 km que publie NASA Science. Le modèle de Porter et al. 2024 a un rayon équivalent-volume de 9,95 km. Deux grandeurs publiées différentes ; la forme vient du modèle.",
-      "albedo": 0.21,
-      "albedoSource": "Hofgartner et al. 2021, Icarus (doi:10.1016/j.icarus.2020.113723), p_V 0.21 (+0.05 / -0.04) at 550 nm",
-      "colourSource": null,
+      "atlas": true,
+      "edition": "atlas",
       "credit": {
-        "en": "NASA/JHU-APL/SwRI New Horizons LORRI, shape model by S. Porter et al. (2024), read from the New Horizons SPICE archive at NAIF (DSK mu69_porter_2024_v01), decimated for the web.",
-        "fr": "NASA/JHU-APL/SwRI New Horizons LORRI, modèle de forme de S. Porter et al. (2024), lu dans l’archive SPICE de New Horizons au NAIF (DSK mu69_porter_2024_v01), décimé pour le web.",
-        "es": "NASA/JHU-APL/SwRI New Horizons LORRI, modelo de forma de S. Porter et al. (2024), leído en el archivo SPICE de New Horizons en el NAIF (DSK mu69_porter_2024_v01), diezmado para la web.",
-        "pt-BR": "NASA/JHU-APL/SwRI New Horizons LORRI, modelo de forma de S. Porter et al. (2024), lido no arquivo SPICE da New Horizons no NAIF (DSK mu69_porter_2024_v01), decimado para a web."
+        "en": "NASA/JHU-APL/SwRI New Horizons LORRI, shape model by S. Porter et al. (2024) (NASA PDS, New Horizons derived data, arrokoth_shapemodel_porter2024), decimated for the web.",
+        "fr": "NASA/JHU-APL/SwRI New Horizons LORRI, modèle de forme de S. Porter et al. (2024) (NASA PDS, données dérivées de New Horizons, arrokoth_shapemodel_porter2024), décimé pour le web.",
+        "es": "NASA/JHU-APL/SwRI New Horizons LORRI, modelo de forma de S. Porter et al. (2024) (NASA PDS, datos derivados de New Horizons, arrokoth_shapemodel_porter2024), diezmado para la web.",
+        "pt-BR": "NASA/JHU-APL/SwRI New Horizons LORRI, modelo de forma de S. Porter et al. (2024) (NASA PDS, dados derivados da New Horizons, arrokoth_shapemodel_porter2024), decimado para a web."
       }
     },
     "description": {
@@ -49,7 +48,10 @@
       "fr": "https://fr.wikipedia.org/wiki/(486958)_Arrokoth",
       "es": "https://es.wikipedia.org/wiki/(486958)_Arrokoth",
       "pt-BR": "https://pt.wikipedia.org/wiki/486958_Arrokoth"
-    }
+    },
+    "surfaceResolutions": [
+      "1k"
+    ]
   },
   "facts": {
     "radiusKm": {
@@ -117,6 +119,7 @@
     "facts.radiusKm": "Valeur de TRAVAIL, non publiée (rendu, écarts en rayons) : rayon équivalent en volume d'un ellipsoïde de 35 × 20 × 10 km, les dimensions que NASA Science publie (page Arrokoth, faits, lue le 2026-10-04). Même convention que Hauméa.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '486958;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@0).",
+    "model.atlas": "Depuis le 2026-12-26, le modèle porte la carte d'albédo publiée avec lui (New Horizons LORRI) : ses deux lobes ont chacun leur projection et se partagent des directions, une carte posée par longitude et latitude les confondrait. `edition` : le fichier à atlas a un nom neuf, l'ancien reste servi.",
     "fallbackColor": "Gris de l'albédo géométrique de Hofgartner et al. 2021 (0,21), même règle que les autres corps (puissance 1/2,2) : la sphère d'attente a la couleur moyenne du modèle cuit. C'était une teinte d'attente avant la vague 4 (2026-10-04), faute d'albédo à la SBDB. Ce n'est pas une mesure de couleur."
   }
 }

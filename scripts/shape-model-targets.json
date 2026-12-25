@@ -13,10 +13,11 @@
       "flags": ["--z-up", "--principal"]
     },
     "arrokoth": {
-      "cache": ".cache/shape-models/arrokoth.obj",
-      "dsk": ".cache/shape-models/mu69_porter_2024_v01.bds",
-      "dataset": "NAIF, archive SPICE de New Horizons nh-j_p_ss-spice-6-v1.0 (mu69_porter_2024_v01.bds)",
-      "flags": ["--z-up"]
+      "cache": ".cache/small-body-maps/arrokoth_porter_2024_v01.obj",
+      "url": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/arrokoth_porter_2024_v01.obj",
+      "dataset": "NASA PDS SBN, urn:nasa:pds:nh_derived:arrokoth_shapemodel_porter2024 (arrokoth_porter_2024_v01.obj, avec les coordonnées de sa carte d'albédo ; le même modèle que mu69_porter_2024_v01.bds, archive SPICE de New Horizons au NAIF, lu jusqu'au 2026-12-26)",
+      "flags": ["--z-up"],
+      "atlas": true
     },
     "bennu": {
       "cache": ".cache/shape-models/bennu_v020.obj",

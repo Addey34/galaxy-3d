@@ -165,6 +165,8 @@ export interface ModelConfig {
    * lit que la pastille d'albédo moyen (`core/modelUv.ts`, `ATLAS_CHART_TOP`).
    */
   atlas?: boolean;
+  /** Édition du fichier, dans son nom (`catalog.modelPath`) : Arrokoth, dont le modèle a reçu son atlas le 2026-12-26. */
+  edition?: string;
 }
 
 interface RingConfig {

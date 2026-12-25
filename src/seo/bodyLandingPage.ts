@@ -183,7 +183,7 @@ export function bodyVisual(
     // Le chemin du catalogue est une URL servie (`/assets/...`) ; ici il faut un chemin de
     // DÉPÔT, parce que la vignette est fabriquée au build, avant qu'aucun serveur n'existe.
     model: config.model
-      ? `public${modelPath(bodyName, config.model.resolutions.includes('2k') ? '2k' : config.model.resolutions[0]!)}`
+      ? `public${modelPath(bodyName, config.model.resolutions.includes('2k') ? '2k' : config.model.resolutions[0]!, config.model.edition)}`
       : null,
     displayGain: displayGain(bodyName),
     figure: bodyFigure(bodyName, config.realData?.radiusKm),

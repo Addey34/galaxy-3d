@@ -156,8 +156,11 @@ describe('les cartes livrées', () => {
    */
   const NOT_READABLE: Record<string, string> = {
     'churyumov-gerasimenko': 'un atlas du modèle, pas une carte',
+    arrokoth: 'un atlas du modèle, pas une carte',
     ryugu: 'complétée depuis ses bords, sans teinte unie',
     lutetia: 'un sol presque de la même teinte que le reste',
+    'tempel-1': 'un sol presque de la même teinte que le reste',
+    'hartley-2': 'un sol presque de la même teinte que le reste',
   };
 
   it.each(

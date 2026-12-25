@@ -2209,7 +2209,9 @@ export default class CelestialObject {
     this._modelLoading = quality;
     try {
       const gltf = await loadShapeGltf(
-        heavyAssetUrl(modelPath(this.name, quality)),
+        heavyAssetUrl(
+          modelPath(this.name, quality, this.config.model?.edition)
+        ),
         urgent
       );
       if (this._disposed) return;

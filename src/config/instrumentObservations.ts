@@ -220,7 +220,16 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
   link('mimas-surface', 'cassini', CASSINI_ISS, 'Cassini ISS'),
   link('titan-surface', 'cassini', CASSINI_ISS, 'Cassini ISS'),
   link('charon-surface', 'new-horizons', NH_CAMERAS, 'LORRI/MVIC'),
+  link('arrokoth-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
   link('lutetia-surface', 'rosetta', ['ro.osinac'], 'OSINAC'),
+  // Le guide de la carte nomme OSIRIS sans dire laquelle de ses deux caméras.
+  link(
+    'steins-surface',
+    'rosetta',
+    ['ro.osinac', 'ro.osiwac'],
+    'Rosetta OSIRIS'
+  ),
+  link('tempel-1-surface', 'stardust', ['sdu.navcam'], 'Stardust-NExT NAVCAM'),
   link('churyumov-gerasimenko-surface', 'rosetta', ['ro.osinac'], 'OSINAC'),
   link('bennu-surface', 'osiris-rex', ['ocams.orex'], 'OCAMS'),
   link('ryugu-surface', 'hayabusa2', ['hyb2.onc'], 'Hayabusa2 ONC'),

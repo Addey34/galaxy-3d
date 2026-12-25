@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "arrokoth-surface",
+  "type": "texture",
+  "body": "arrokoth",
+  "layer": "surface",
+  "shipped": true,
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "via",
+      "href": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Porter, S. et al., Arrokoth Albedo Map, urn:nasa:pds:nh_derived:arrokoth_shapemodel_porter2024, NASA Planetary Data System, 2024 (NASA New Horizons LORRI images)",
+      "roles": ["producer"]
+    }
+  ],
+  "tier": "free",
+  "colorNature": "monochrome",
+  "filled": true,
+  "seen": {
+    "share": 0.42,
+    "probe": "New Horizons",
+    "flyby": "2019-01-01"
+  },
+  "review": {
+    "status": "ready",
+    "processing": "import-textures",
+    "downloadUrl": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/albedo_arrokoth4_fp36h2_masked1.fits",
+    "sourcePage": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/",
+    "sourceResolution": "albedo map of 600 x 1200 values, one south polar azimuthal equidistant projection per lobe, carried into the texture atlas of the shipped model at 1024 x 1024",
+    "sourcePixelWidth": 1024,
+    "projection": "atlas",
+    "qualityClass": "derived",
+    "note": "Importee le 2026-12-26 : l'objet etait d'un gris uni. Carte d'albedo publiee avec le modele de forme par ses auteurs, tiree des images LORRI resolues du 31 decembre 2018 et du 1er janvier 2019 ; c'est un albedo (parametres de Hapke a l'etiquette), sans eclairage a retirer. Elle est ecrite dans les coordonnees de texture de leur maillage, une projection par lobe : scripts/bake-source-atlas.mjs donne a chaque texel de l'atlas du modele livre la valeur du point le plus proche de ce maillage, a 23 m au plus. 42 % de la surface mesuree (l'aire des facettes de la source ou la carte n'a pas sa valeur de remplissage : 42,1 %) ; le reste, jamais vu, est a la teinte moyenne du sol vu, sans detail invente. La carte est en une bande : la teinte rouge mesuree par la mission n'y est pas. La luminosite est reglee sur l'albedo publie."
+  }
+}

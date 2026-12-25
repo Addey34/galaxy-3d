@@ -164,6 +164,81 @@
       "path": "assets/textures/oberon/oberon_surface__voyager2_1986_1k.jpg",
       "bytes": 10511,
       "sha256": "c5d31aebbb01cb2f4de067aed2cd3dc68ff44923ff6773296d2b806f88feef8e"
+    },
+    {
+      "path": "assets/textures/tempel-1/tempel-1_surface_1k.jpg",
+      "bytes": 85903,
+      "sha256": "9e437f09e26f12a2067ef33deecdcfe703d4c6d6a9d50059eaadbaf0cb167e55"
+    },
+    {
+      "path": "assets/textures/tempel-1/tempel-1_surface_2k.jpg",
+      "bytes": 273669,
+      "sha256": "ec33b707afcbd130413facad2f2ad66b53dd889076e8e0eafd4cb624ad78069f"
+    },
+    {
+      "path": "assets/textures/hartley-2/hartley-2_surface_1k.jpg",
+      "bytes": 35455,
+      "sha256": "0f7333c9b4d303acfb05bae91021f7cf8f52238bc5c1c532b4966a34fd83bddd"
+    },
+    {
+      "path": "assets/textures/hartley-2/hartley-2_surface_2k.jpg",
+      "bytes": 99099,
+      "sha256": "2d1425ca7c97e28d58397d603d29ed69a368f8c09c0dedab1c273c7a854ea636"
+    },
+    {
+      "path": "assets/textures/steins/steins_surface_1k.jpg",
+      "bytes": 36019,
+      "sha256": "a9a30cc7aacae73d9e47488449fc6832bc8d2cacc10e09854126d6995d4e41c7"
+    },
+    {
+      "path": "assets/textures/steins/steins_surface_2k.jpg",
+      "bytes": 103243,
+      "sha256": "d6762e976964881e81cd76a0248954d97d0e2fb026f7086ec6054f3f29f2fe14"
+    },
+    {
+      "path": "assets/textures/arrokoth/arrokoth_surface_1k.jpg",
+      "bytes": 28362,
+      "sha256": "676d05782f5092bb69a85c0216d4754559a90516740000426e7ec7f3bf6ae254"
+    },
+    {
+      "path": "assets/textures/ida/ida_surface__stooke_v3_1k.jpg",
+      "bytes": 60918,
+      "sha256": "76b4f2404caec46b3229b295efd15ac28dc278c1fd9aff40b5ebf099e2ff6715"
+    },
+    {
+      "path": "assets/textures/ida/ida_surface__stooke_v3_2k.jpg",
+      "bytes": 189586,
+      "sha256": "6c6a8295d1745771507beb7bc04c138ce043e79b9d85387559d1348fbfb35077"
+    },
+    {
+      "path": "assets/textures/ida/ida_surface__stooke_v3_4k.jpg",
+      "bytes": 567130,
+      "sha256": "6e307c1535612a65ea5b8262c6261eba6a62d8eecd46892f120764769cdf1f41"
+    },
+    {
+      "path": "assets/textures/deimos/deimos_surface__stooke_v3_1k.jpg",
+      "bytes": 68127,
+      "sha256": "60ca75f3bfc9f296bc6235b3da36ba46ad8c2c5e30f23199f0a2dcf84a6cf0b0"
+    },
+    {
+      "path": "assets/textures/deimos/deimos_surface__stooke_v3_2k.jpg",
+      "bytes": 226516,
+      "sha256": "851f772717a6f0e331e3622b65f0caac957320b5289bb343a3135fa0d207a291"
+    },
+    {
+      "path": "assets/textures/deimos/deimos_surface__stooke_v3_4k.jpg",
+      "bytes": 675469,
+      "sha256": "68ab7bd9e05c63c36da386aefb166ce952647fbe033bf15f2d3461c54c1224c0"
+    },
+    {
+      "path": "assets/models/arrokoth/arrokoth_shape__atlas_1k.glb",
+      "bytes": 108940,
+      "sha256": "28586c6f511c9d12ad5b944d78e19f2e48f4b0089d6025e6550fa33c649fbc5d"
+    },
+    {
+      "path": "assets/models/arrokoth/arrokoth_shape__atlas_2k.glb",
+      "bytes": 356096,
+      "sha256": "eed31bec600255d52ed7580e60fdc47e15f68d506a9c2f62b88885255146d9b1"
     }
   ],
   "retain": [
@@ -394,6 +469,36 @@
       "bytes": 268067,
       "sha256": "82ad25d6fce07d3e6e75a46a74b8724720b61f082eb049c298584d36a460e0e0",
       "commit": "b1541f7b05457686d00607373c8c06440f3e9264"
+    },
+    {
+      "path": "assets/textures/ida/ida_surface_1k.jpg",
+      "bytes": 64508,
+      "sha256": "1ae5e245d40710dcad41e0be2fbc53d182936a3a6b52faee082ca6b2e6766ee2",
+      "commit": "6cad8e6dc29c5e6336889263a819e499679de6ff"
+    },
+    {
+      "path": "assets/textures/ida/ida_surface_2k.jpg",
+      "bytes": 199877,
+      "sha256": "8ee978a7f087235b1dfb7c364d3decc6a566e607fcb9a0862588dad63e1b92cd",
+      "commit": "6cad8e6dc29c5e6336889263a819e499679de6ff"
+    },
+    {
+      "path": "assets/textures/deimos/deimos_surface_1k.jpg",
+      "bytes": 64648,
+      "sha256": "3fe992279f4f2ffb1a01ab9c97fc497bf6dd489405eec27a37ca5b41132005ef",
+      "commit": "6cad8e6dc29c5e6336889263a819e499679de6ff"
+    },
+    {
+      "path": "assets/models/arrokoth/arrokoth_shape_1k.glb",
+      "bytes": 73368,
+      "sha256": "bf004de36b6b929f7d6c2acf13b2eb3a3445c07d9ffe02df7c35a9e7b83dd2a8",
+      "commit": "6cad8e6dc29c5e6336889263a819e499679de6ff"
+    },
+    {
+      "path": "assets/models/arrokoth/arrokoth_shape_2k.glb",
+      "bytes": 271372,
+      "sha256": "295d50596d80247e30dba5d5e20eec12374e80352e96cca11939ab059f54d973",
+      "commit": "6cad8e6dc29c5e6336889263a819e499679de6ff"
     }
   ],
   "replace": [
