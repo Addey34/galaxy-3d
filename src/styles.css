@@ -827,8 +827,11 @@ button {
   min-height: 0;
   overflow-y: auto;
 }
+/* En COLONNE : en rangée (la valeur par défaut), la note de source se posait à côté de la liste et lui prenait la moitié
+   de la largeur, à toute taille d'écran (vu en ligne le 2026-12-25). */
 .surface--events > .surface-body {
   display: flex;
+  flex-direction: column;
   min-height: 0;
   overflow: hidden;
 }
@@ -3218,6 +3221,55 @@ body.is-capturing #loader {
     right: calc(var(--edge-x) + var(--control-h) + var(--sp-2)) !important;
     bottom: calc(var(--edge-b) + 10rem) !important;
     max-height: none !important;
+  }
+}
+
+/* TÉLÉPHONE COUCHÉ (2026-12-25). La colonne d'outils a besoin de plus de 440 px de haut : sur un écran couché elle
+   sortait par le bas, et l'aide (donc la liste des visites), les avis et le soutien étaient hors d'atteinte ou couverts par
+   le plein écran. Elle redevient la RANGÉE du bureau, plus serrée ; les surfaces s'ouvrent dessous, à droite. Les libellés
+   des deux boutons de gauche se rangent quand la rangée n'a plus la place (l'icône et le nom accessible restent). */
+@media (max-width: 768px) and (max-height: 480px) and (orientation: landscape) {
+  .dock--top-right {
+    flex-direction: row;
+    align-items: center;
+  }
+  .dock--top-right > .tool--group-start {
+    margin-top: 0;
+    margin-inline-start: var(--sp-1);
+  }
+  .dock--top-left .chip-label {
+    display: none;
+  }
+  .surface--info,
+  .surface--settings,
+  .surface--events,
+  .surface--help {
+    top: calc(var(--edge) + var(--control-h) + var(--sp-2)) !important;
+    right: var(--edge-x) !important;
+  }
+  .surface--palette {
+    right: auto !important;
+    bottom: var(--edge-b) !important;
+  }
+}
+/* Couché, l'aide défile en entier, comme debout : à hauteur fixe, ses deux boutons et la liste des visites laissaient trois
+   lignes aux conseils, et deux à la liste (844 x 390). */
+@media (max-height: 480px) and (orientation: landscape) {
+  .surface--help {
+    overflow-y: auto;
+  }
+  .surface--help .surface-body {
+    flex: none;
+    overflow: visible;
+  }
+}
+/* Les plus petits (iPhone SE, 568 px) : la rangée se serre, sinon l'ⓘ passe sur la recherche. */
+@media (max-width: 600px) and (max-height: 480px) and (orientation: landscape) {
+  .dock--top-right {
+    gap: 0;
+  }
+  .dock--top-right > .tool--group-start {
+    margin-inline-start: 0;
   }
 }
 

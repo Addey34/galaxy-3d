@@ -97,7 +97,8 @@ export function setupExploTourNudge(): ExploTourNudge {
         const start = document.querySelector<HTMLButtonElement>('.stour-start');
         if (start || ++tries > 50) {
           window.clearInterval(timer);
-          start?.click();
+          // Liste déjà ouverte (l'aide l'a gardée) : un clic de plus la refermerait.
+          if (start?.getAttribute('aria-expanded') !== 'true') start?.click();
         }
       }, 100);
     });

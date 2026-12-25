@@ -538,7 +538,7 @@ describe('page /sources', () => {
     // Les segments de SURVOL (ligne 45.10) ont leur propre table, cf. le cas suivant.
     // Les DÉTAILS (ligne 45.10, 2026-10-11) ont aussi leur propre table, cf. plus bas.
     const segments = Object.entries(manifest.bodies).filter(
-      ([, e]) => e.segmentOf && !e.flyby && !e.detail
+      ([, e]) => e.segmentOf && !e.flyby && !e.detail && !e.approach
     );
     expect(segments.length).toBeGreaterThanOrEqual(1);
     // Une seule manœuvre (la mise en orbite de Juno, 2026-10-11) s'écrit au singulier.
@@ -598,6 +598,31 @@ describe('page /sources', () => {
               : unseparatedMethod[i]!
           );
       expect(page.body).toContain(methodWords[i]!(total));
+    });
+  });
+
+  it('dit le passage d’un astéroïde près d’une planète, sans le faire tourner autour, dans chaque langue', () => {
+    // 2026-12-25 : Apophis et la Terre, avril 2029. Sans ce cas, la méthode dirait « Pendant qu'Apophis tourne
+    // autour de Terre, avec ses manœuvres non séparées », deux fois faux.
+    const approaches = Object.entries(manifest.bodies).filter(
+      ([, e]) => e.approach
+    );
+    expect(approaches.map(([key]) => key)).toEqual(['apophis-earth']);
+    const rows = [
+      'segment, close approach',
+      'segment, passage rapproché',
+      'segmento, paso cercano',
+      'segmento, passagem próxima',
+    ];
+    sources.forEach((page, i) => {
+      expect(page.body.split(rows[i]!).length - 1).toBe(approaches.length);
+      expect(page.body).not.toMatch(/>apophis-earth</i);
+    });
+    methodology.forEach((page) => {
+      expect(page.body).toMatch(
+        /Apo(?:phis|fis)[^.]*2029-04-09[^.]*2029-04-19/
+      );
+      expect(page.body).not.toMatch(/Apo(?:phis|fis) (?:orbits|tourne|orbita)/);
     });
   });
 

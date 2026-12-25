@@ -53,7 +53,8 @@ describe('le catalogue livré au lecteur (module virtuel du greffon)', () => {
   });
 
   it('porte les titres dans les quatre langues, sans aucune étape ni légende (seulement les corps et lieux rejoints)', () => {
-    for (const entry of tourCatalogue) {
+    for (const { section: _section, ...entry } of tourCatalogue) {
+      void _section;
       expect(Object.keys(entry).sort()).toEqual([
         'bodies',
         'crafts',
@@ -75,6 +76,36 @@ describe('le catalogue livré au lecteur (module virtuel du greffon)', () => {
     // Le jeu livré contient les deux cas : des visites complètes et des visites partielles.
     expect(tourCatalogue.some((e) => e.xrLimits.length === 0)).toBe(true);
     expect(tourCatalogue.some((e) => e.xrLimits.length > 0)).toBe(true);
+  });
+});
+
+describe('les groupes du sélecteur (`sections` de `order.json`)', () => {
+  const title = { en: 'A', fr: 'A', es: 'A', 'pt-BR': 'A' };
+  const records = ['a', 'b', 'c'].map((id) => ({ id, title }));
+  const build = (...from: string[]) =>
+    buildTourCatalogue(
+      records,
+      ['a', 'b', 'c'],
+      from.map((id) => ({ from: id, title }))
+    );
+
+  it('chaque groupe livré s’ouvre sur sa première visite, titré dans les quatre langues', () => {
+    const opened = tourCatalogue.filter((entry) => entry.section);
+    expect(opened.length).toBeGreaterThan(4);
+    expect(opened[0]!.id).toBe(TOUR_ORDER[0]);
+    for (const { id, section } of opened)
+      for (const locale of ['en', 'fr', 'es', 'pt-BR'] as const)
+        expect(section![locale].length, `${id} ${locale}`).toBeGreaterThan(5);
+  });
+
+  it('refuse une visite avant le premier groupe, un groupe inconnu, en double ou hors de l’ordre', () => {
+    expect(build('a', 'c').map((e) => !!e.section)).toEqual([
+      true,
+      false,
+      true,
+    ]);
+    for (const wrong of [['b'], ['a', 'z'], ['a', 'a'], ['a', 'c', 'b']])
+      expect(() => build(...wrong), wrong.join()).toThrow(/groupes/);
   });
 });
 

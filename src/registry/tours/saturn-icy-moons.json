@@ -1,0 +1,174 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "saturn-icy-moons",
+  "title": {
+    "en": "Saturn: six moons of ice",
+    "fr": "Saturne : six lunes de glace",
+    "es": "Saturno: seis lunas de hielo",
+    "pt-BR": "Saturno: seis luas de gelo"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2007-03-24T06:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "saturn",
+      "from": "mimas",
+      "distanceRadii": 3.05
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 March 2007, 06:00 UTC. Saturn, seen from its moon Mimas, 187,597 km from its centre. The planet is 37 degrees wide, more than 70 full Moons side by side. And the rings? A line, as thin as a thread: Mimas turns exactly in their plane, and sees them only edge-on. Remember this view; at the end of the tour it will change.",
+        "fr": "24 mars 2007, 06:00 UTC. Saturne, vue depuis sa lune Mimas, à 187 597 km de son centre. La planète est large de 37 degrés, plus de 70 pleines Lunes côte à côte. Et les anneaux ? Une ligne, fine comme un fil : Mimas tourne exactement dans leur plan, et ne les voit que par la tranche. Retenez cette vue ; à la fin de la visite, elle changera.",
+        "es": "24 de marzo de 2007, 06:00 UTC. Saturno, visto desde su luna Mimas, a 187 597 km de su centro. El planeta mide 37 grados de ancho, más de 70 lunas llenas una al lado de otra. ¿Y los anillos? Una línea, fina como un hilo: Mimas gira exactamente en su plano y solo los ve de canto. Recuerde esta vista; al final de la visita cambiará.",
+        "pt-BR": "24 de março de 2007, 06:00 UTC. Saturno, visto de sua lua Mimas, a 187 597 km do seu centro. O planeta tem 37 graus de largura, mais de 70 luas cheias lado a lado. E os anéis? Uma linha, fina como um fio: Mimas gira exatamente no plano deles e só os vê de perfil. Guarde esta vista; no fim da visita ela vai mudar."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mimas",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "diveTo",
+      "place": "Herschel",
+      "frameKm": 260
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mimas, and Herschel, a crater 139 km across (IAU) on a moon barely 400 km wide: one third of its face. Its walls rise about 5 km, and the peak in the middle 6 km. According to NASA, the impact probably came close to breaking the moon apart. The crater is named after William Herschel, who discovered Mimas in 1789.",
+        "fr": "Mimas, et Herschel, un cratère de 139 km (UAI) sur une lune large d’à peine 400 km : un tiers de son visage. Ses parois montent à environ 5 km, et le pic du milieu à 6 km. D’après la NASA, le choc a sans doute failli briser la lune. Le cratère porte le nom de William Herschel, qui a découvert Mimas en 1789.",
+        "es": "Mimas, y Herschel, un cráter de 139 km (UAI) en una luna de apenas 400 km de ancho: un tercio de su cara. Sus paredes se elevan unos 5 km, y el pico del centro 6 km. Según la NASA, el impacto probablemente estuvo a punto de romper la luna. El cráter lleva el nombre de William Herschel, que descubrió Mimas en 1789.",
+        "pt-BR": "Mimas, e Herschel, uma cratera de 139 km (UAI) em uma lua com apenas 400 km de largura: um terço do seu rosto. Suas paredes sobem cerca de 5 km, e o pico do meio 6 km. Segundo a NASA, o impacto provavelmente quase partiu a lua. A cratera leva o nome de William Herschel, que descobriu Mimas em 1789."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "tethys",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Odysseus",
+      "frameKm": 900
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Tethys, and Odysseus, 445 km across (IAU): two fifths of the diameter of the moon. On the opposite side runs Ithaca Chasma, a valley 100 km wide and up to 5 km deep, going almost from pole to pole. One theory is that the same impact opened both. The map was made from the pictures of the Cassini probe.",
+        "fr": "Téthys, et Odysseus, 445 km de large (UAI) : deux cinquièmes du diamètre de la lune. Du côté opposé court Ithaca Chasma, une vallée large de 100 km et profonde de 5 km par endroits, qui va presque d’un pôle à l’autre. Une hypothèse veut que le même choc ait ouvert les deux. La carte vient des images de la sonde Cassini.",
+        "es": "Tetis, y Odysseus, de 445 km de ancho (UAI): dos quintos del diámetro de la luna. En el lado opuesto corre Ithaca Chasma, un valle de 100 km de ancho y hasta 5 km de profundidad, que va casi de un polo al otro. Una hipótesis dice que el mismo impacto abrió los dos. El mapa se hizo con las imágenes de la sonda Cassini.",
+        "pt-BR": "Tétis, e Odysseus, com 445 km de largura (UAI): dois quintos do diâmetro da lua. No lado oposto corre Ithaca Chasma, um vale com 100 km de largura e até 5 km de profundidade, que vai quase de um polo a outro. Uma hipótese diz que o mesmo impacto abriu os dois. O mapa foi feito com as imagens da sonda Cassini."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "dione",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Padua Chasmata",
+      "frameKm": 900
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Dione. The Voyager probes had seen pale, wispy streaks here, and nobody knew what they were. From 2005 Cassini gave the answer: cliffs of bright ice, some of them several hundred metres high. Padua Chasmata is one of these fracture systems, 1,025 km long (IAU). Dark dust slides off the walls and lays the ice bare.",
+        "fr": "Dioné. Les sondes Voyager avaient vu ici des traînées claires, comme des mèches, sans que personne sache ce que c’était. À partir de 2005, Cassini a donné la réponse : des falaises de glace brillante, hautes parfois de plusieurs centaines de mètres. Padua Chasmata est l’un de ces réseaux de failles, long de 1 025 km (UAI). La poussière sombre glisse des parois et met la glace à nu.",
+        "es": "Dione. Las sondas Voyager habían visto aquí franjas claras, como mechones, y nadie sabía qué eran. A partir de 2005, Cassini dio la respuesta: acantilados de hielo brillante, algunos de varios cientos de metros de altura. Padua Chasmata es uno de estos sistemas de fracturas, de 1 025 km de largo (UAI). El polvo oscuro resbala por las paredes y deja el hielo al descubierto.",
+        "pt-BR": "Dione. As sondas Voyager tinham visto aqui faixas claras, como mechas, e ninguém sabia o que eram. A partir de 2005, a Cassini deu a resposta: penhascos de gelo brilhante, alguns com várias centenas de metros de altura. Padua Chasmata é um desses sistemas de fraturas, com 1 025 km de comprimento (UAI). A poeira escura escorrega das paredes e deixa o gelo à mostra."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "rhea",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Inktomi",
+      "frameKm": 500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Rhea, the second largest moon of Saturn, more heavily cratered than Dione and Tethys. In 2010 Cassini breathed in something unexpected: a trace of oxygen and carbon dioxide. This was the first time a probe had collected molecules from an oxygen atmosphere anywhere but on Earth. It is some 5 trillion times thinner than ours. The crater in the centre, Inktomi, is 47 km across (IAU).",
+        "fr": "Rhéa, la deuxième lune de Saturne par la taille, plus criblée de cratères que Dioné et Téthys. En 2010, Cassini y a respiré quelque chose d’inattendu : une trace d’oxygène et de gaz carbonique. C’était la première fois qu’une sonde recueillait les molécules d’une atmosphère d’oxygène ailleurs que sur Terre. Elle est environ 5 mille milliards de fois plus ténue que la nôtre. Le cratère du centre, Inktomi, a 47 km de large (UAI).",
+        "es": "Rea, la segunda luna más grande de Saturno, más llena de cráteres que Dione y Tetis. En 2010, Cassini respiró allí algo inesperado: un rastro de oxígeno y de dióxido de carbono. Era la primera vez que una sonda recogía moléculas de una atmósfera de oxígeno fuera de la Tierra. Es unos 5 billones de veces más tenue que la nuestra. El cráter del centro, Inktomi, tiene 47 km de ancho (UAI).",
+        "pt-BR": "Reia, a segunda maior lua de Saturno, mais cheia de crateras que Dione e Tétis. Em 2010, a Cassini respirou ali algo inesperado: um traço de oxigênio e de gás carbônico. Era a primeira vez que uma sonda recolhia moléculas de uma atmosfera de oxigênio fora da Terra. Ela é cerca de 5 trilhões de vezes mais tênue que a nossa. A cratera do centro, Inktomi, tem 47 km de largura (UAI)."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hyperion",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hyperion, 410 km by 260 km by 220 km: probably what is left of a larger moon, destroyed by an impact. Its real surface looks like a sponge, and it tumbles in a chaotic way: nobody can say how it will be turned a few months from now. So the shape you see is the real one, but its orientation and its surface are invented.",
+        "fr": "Hypérion, 410 km sur 260 km sur 220 km : sans doute le reste d’une lune plus grande, détruite par un choc. Sa vraie surface ressemble à une éponge, et elle culbute de façon chaotique : personne ne peut dire comment elle sera tournée dans quelques mois. La forme que vous voyez est donc la vraie, mais son orientation et sa surface sont inventées.",
+        "es": "Hiperión, 410 km por 260 km por 220 km: probablemente lo que queda de una luna mayor, destruida por un impacto. Su superficie real parece una esponja, y da tumbos de forma caótica: nadie puede decir cómo estará girada dentro de unos meses. Así que la forma que ve es la real, pero su orientación y su superficie son inventadas.",
+        "pt-BR": "Hipérion, 410 km por 260 km por 220 km: provavelmente o que restou de uma lua maior, destruída por um impacto. Sua superfície real parece uma esponja, e ela rola de forma caótica: ninguém pode dizer como estará virada daqui a alguns meses. A forma que você vê é, portanto, a verdadeira, mas sua orientação e sua superfície são inventadas."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "iapetus",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Toledo Montes",
+      "frameKm": 1400
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Iapetus, the two-faced moon: one half as dark as coal, the other bright as ice. Giovanni Cassini discovered it in 1671 and noticed that he could only see it on one side of Saturn. Around its equator runs a ridge of mountains about 10 km high; Toledo Montes, 1,100 km long (IAU), is part of it. Nobody is sure how it formed.",
+        "fr": "Japet, la lune à deux visages : une moitié sombre comme le charbon, l’autre claire comme la glace. Jean-Dominique Cassini l’a découverte en 1671 et a remarqué qu’il ne la voyait que d’un seul côté de Saturne. Autour de son équateur court une crête de montagnes hautes d’environ 10 km ; Toledo Montes, long de 1 100 km (UAI), en fait partie. Personne ne sait vraiment comment elle s’est formée.",
+        "es": "Jápeto, la luna de dos caras: una mitad oscura como el carbón, la otra clara como el hielo. Giovanni Cassini la descubrió en 1671 y notó que solo la veía a un lado de Saturno. Alrededor de su ecuador corre una cresta de montañas de unos 10 km de altura; Toledo Montes, de 1 100 km de largo (UAI), forma parte de ella. Nadie sabe con certeza cómo se formó.",
+        "pt-BR": "Jápeto, a lua de duas faces: uma metade escura como carvão, a outra clara como gelo. Giovanni Cassini a descobriu em 1671 e notou que só a via de um lado de Saturno. Em torno do seu equador corre uma crista de montanhas com cerca de 10 km de altura; Toledo Montes, com 1 100 km de comprimento (UAI), faz parte dela. Ninguém sabe ao certo como ela se formou."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "saturn",
+      "from": "iapetus",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Saturn, from the direction of Iapetus, and the rings have opened. The orbit of Iapetus is tilted: that day it was looking at them from 16 degrees below their plane. NASA says it is the only large moon with a nice view of the rings. The camera has moved closer: from Iapetus, 3,507,591 km away, the planet is 2 degrees wide, four times the full Moon.",
+        "fr": "Saturne, vue depuis la direction de Japet, et les anneaux se sont ouverts. L’orbite de Japet est penchée : ce jour-là, elle les regardait de 16 degrés sous leur plan. La NASA dit que c’est la seule grande lune à avoir une belle vue sur les anneaux. La caméra s’est rapprochée : depuis Japet, à 3 507 591 km, la planète est large de 2 degrés, quatre fois la pleine Lune.",
+        "es": "Saturno, desde la dirección de Jápeto, y los anillos se han abierto. La órbita de Jápeto está inclinada: ese día los miraba desde 16 grados por debajo de su plano. La NASA dice que es la única luna grande con una buena vista de los anillos. La cámara se ha acercado: desde Jápeto, a 3 507 591 km, el planeta mide 2 grados de ancho, cuatro veces la luna llena.",
+        "pt-BR": "Saturno, da direção de Jápeto, e os anéis se abriram. A órbita de Jápeto é inclinada: naquele dia, ela os olhava de 16 graus abaixo do plano deles. A NASA diz que é a única lua grande com uma bela vista dos anéis. A câmera se aproximou: de Jápeto, a 3 507 591 km, o planeta tem 2 graus de largura, quatro vezes a lua cheia."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the positions, the light and the tilt of the rings are those of 24 March 2007, a date chosen so that every place is in sunlight. Mimas, the fastest, is placed to within about 850 km. All the maps are real except that of Hyperion. Enceladus and Titan, the two most famous moons, each have their own tour.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les positions, la lumière et l’inclinaison des anneaux sont celles du 24 mars 2007, une date choisie pour que chaque lieu soit au soleil. Mimas, la plus rapide, est placée à environ 850 km près. Toutes les cartes sont réelles, sauf celle d’Hypérion. Encelade et Titan, les deux lunes les plus célèbres, ont chacune leur visite.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las posiciones, la luz y la inclinación de los anillos son las del 24 de marzo de 2007, una fecha elegida para que cada lugar esté al sol. Mimas, la más rápida, está situada con un error de unos 850 km. Todos los mapas son reales, salvo el de Hiperión. Encélado y Titán, las dos lunas más famosas, tienen cada una su propia visita.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as posições, a luz e a inclinação dos anéis são as de 24 de março de 2007, uma data escolhida para que cada lugar esteja ao sol. Mimas, a mais rápida, está posicionada com erro de cerca de 850 km. Todos os mapas são reais, exceto o de Hipérion. Encélado e Titã, as duas luas mais famosas, têm cada uma a sua visita."
+      }
+    }
+  ]
+}

@@ -1,16 +1,41 @@
 {
   "order": [
     "eclipse",
+    "seasons",
     "galileans",
     "kuiper",
-    "seasons",
     "nile-delta",
-    "new-horizons-pluto",
-    "voyager2-giants",
+    "moon-tranquillity",
+    "moon-apollo-sites",
+    "mars-valles-olympus",
+    "mars-ctx-regions",
+    "jupiter-moons",
+    "io-volcanic-world",
+    "saturn-icy-moons",
+    "enceladus-ocean-moon",
+    "titan-seas",
+    "uranus-sideways-system",
+    "neptune-triton-system",
+    "once-seen-moons",
+    "apophis-2029",
+    "asteroids-small-to-large",
+    "comets-visited",
+    "pluto-family",
+    "distant-dwarfs",
+    "parker-venus-sun",
+    "solar-orbiter-venus-sun",
+    "messenger-mercury",
+    "bepicolombo-mercury",
+    "exomars-tgo-mars",
+    "mars-express-moons",
+    "jwst-l2",
     "voyager1-jupiter-saturn",
+    "voyager2-giants",
     "galileo-jupiter",
     "cassini-saturn-titan",
     "juno-jupiter",
+    "juice-jupiter-assists",
+    "psyche-europa-clipper",
     "osiris-rex-bennu",
     "hayabusa2-ryugu-return",
     "hera-didymos",
@@ -19,20 +44,71 @@
     "dawn-vesta-ceres",
     "rosetta-67p",
     "stardust-wild-2",
-    "parker-venus-sun",
-    "messenger-mercury",
-    "solar-orbiter-venus-sun",
-    "bepicolombo-mercury",
-    "juice-jupiter-assists",
-    "exomars-tgo-mars",
-    "mars-valles-olympus",
-    "moon-tranquillity",
-    "moon-apollo-sites",
-    "mars-ctx-regions",
-    "enceladus-ocean-moon",
-    "titan-seas",
-    "io-volcanic-world",
-    "uranus-sideways-system",
-    "neptune-triton-system"
+    "new-horizons-pluto"
+  ],
+  "sections": [
+    {
+      "from": "eclipse",
+      "title": {
+        "en": "To begin",
+        "fr": "Pour commencer",
+        "es": "Para empezar",
+        "pt-BR": "Para começar"
+      }
+    },
+    {
+      "from": "nile-delta",
+      "title": {
+        "en": "On the ground: Earth, Moon and Mars",
+        "fr": "Au sol : Terre, Lune et Mars",
+        "es": "Sobre el terreno: Tierra, Luna y Marte",
+        "pt-BR": "No solo: Terra, Lua e Marte"
+      }
+    },
+    {
+      "from": "jupiter-moons",
+      "title": {
+        "en": "The moons of the giant planets",
+        "fr": "Les lunes des planètes géantes",
+        "es": "Las lunas de los planetas gigantes",
+        "pt-BR": "As luas dos planetas gigantes"
+      }
+    },
+    {
+      "from": "apophis-2029",
+      "title": {
+        "en": "Asteroids, comets and dwarf planets",
+        "fr": "Astéroïdes, comètes et planètes naines",
+        "es": "Asteroides, cometas y planetas enanos",
+        "pt-BR": "Asteroides, cometas e planetas anões"
+      }
+    },
+    {
+      "from": "parker-venus-sun",
+      "title": {
+        "en": "Missions to the Sun, Mercury and Mars",
+        "fr": "Missions vers le Soleil, Mercure et Mars",
+        "es": "Misiones al Sol, Mercurio y Marte",
+        "pt-BR": "Missões ao Sol, a Mercúrio e a Marte"
+      }
+    },
+    {
+      "from": "voyager1-jupiter-saturn",
+      "title": {
+        "en": "Missions to the giant planets",
+        "fr": "Missions vers les planètes géantes",
+        "es": "Misiones a los planetas gigantes",
+        "pt-BR": "Missões aos planetas gigantes"
+      }
+    },
+    {
+      "from": "osiris-rex-bennu",
+      "title": {
+        "en": "Missions to asteroids, comets and Pluto",
+        "fr": "Missions vers les astéroïdes, les comètes et Pluton",
+        "es": "Misiones a los asteroides, los cometas y Plutón",
+        "pt-BR": "Missões aos asteroides, aos cometas e a Plutão"
+      }
+    }
   ]
 }

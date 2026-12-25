@@ -24,15 +24,32 @@
   gap: 0.35rem;
   margin-top: 0.5rem;
 }
+/* Sans cette ligne, `display: flex` l'emporte sur l'attribut `hidden` : la liste restait affichée d'office et le bouton
+   « Tours guidés » n'avait aucun effet visible (vu en ligne le 2026-12-25). */
+.stour-picker[hidden] {
+  display: none;
+}
 
 /* Dix-sept visites (GAL-MISSION-EXPLORATION-002) ne tiennent plus dans une fenêtre de 720 px : sur grand écran la liste
    défile dans l'aide au lieu de sortir de l'écran (les trois dernières visites étaient inatteignables). Sur petit écran
-   c'est l'aide elle-même qui défile : un second défilement imbriqué y interceptait les clics (mesuré à 390 px). */
-@media (min-width: 641px) {
+   c'est l'aide elle-même qui défile : un second défilement imbriqué y interceptait les clics (mesuré à 390 px). Un écran
+   couché est un petit écran : la liste n'y avait que deux lignes. */
+@media (min-width: 641px) and (min-height: 481px) {
   .stour-picker {
     max-height: min(45vh, 22rem);
     overflow-y: auto;
   }
+}
+
+.stour-picker-section {
+  margin: 0.55rem 0 0;
+  color: rgba(170, 200, 240, 0.95);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.stour-picker-section:first-child {
+  margin-top: 0;
 }
 
 .stour-picker-item {

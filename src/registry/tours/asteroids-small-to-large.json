@@ -1,0 +1,138 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "asteroids-small-to-large",
+  "title": {
+    "en": "Six asteroids, from the smallest to the largest",
+    "fr": "Six astéroïdes, du plus petit au plus grand",
+    "es": "Seis asteroides, del más pequeño al más grande",
+    "pt-BR": "Seis asteroides, do menor ao maior"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2005-11-25T22:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "itokawa",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 November 2005, 22:00 UTC. In a few minutes the Japanese probe Hayabusa will touch this ground for the second time. Itokawa is only 535 m long: not a rock but a heap of rocks, held together by almost nothing. The dust it caught, brought back on 13 June 2010, was the first ever collected on an asteroid. The shape and the surface are the real ones.",
+        "fr": "25 novembre 2005, 22:00 UTC. Dans quelques minutes, la sonde japonaise Hayabusa touchera ce sol pour la seconde fois. Itokawa n’a que 535 m de long : ce n’est pas un rocher, mais un tas de cailloux qui tiennent ensemble par presque rien. La poussière qu’elle a prise, rapportée le 13 juin 2010, fut la première jamais recueillie sur un astéroïde. La forme et la surface sont les vraies.",
+        "es": "25 de noviembre de 2005, 22:00 UTC. En unos minutos, la sonda japonesa Hayabusa tocará este suelo por segunda vez. Itokawa solo mide 535 m de largo: no es una roca, sino un montón de piedras que se mantienen unidas por casi nada. El polvo que recogió, traído el 13 de junio de 2010, fue el primero jamás recogido en un asteroide. La forma y la superficie son las reales.",
+        "pt-BR": "25 de novembro de 2005, 22:00 UTC. Em poucos minutos, a sonda japonesa Hayabusa vai tocar este solo pela segunda vez. Itokawa tem só 535 m de comprimento: não é uma rocha, mas um monte de pedras que se mantêm juntas por quase nada. A poeira que ela pegou, trazida em 13 de junho de 2010, foi a primeira já recolhida em um asteroide. A forma e a superfície são as verdadeiras."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2008-09-05T18:38:20Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "steins",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 September 2008, 18:38:20 UTC. ESA’s Rosetta, on its way to its comet, passes 803 km from Šteins, 5.2 km across. “A diamond in the sky”, said the scientist in charge of its camera. One of its craters is 2 km wide, a huge scar for so small a body. The shape comes from those pictures. In Galaxy the two paths, computed separately, pass closer: about 560 km.",
+        "fr": "5 septembre 2008, 18:38:20 UTC. Rosetta, de l’ESA, en route vers sa comète, passe à 803 km de Šteins, large de 5,2 km. « Un diamant dans le ciel », a dit le responsable de son appareil photo. L’un de ses cratères a 2 km de large, une énorme cicatrice pour un corps si petit. La forme vient de ces images. Dans Galaxy, les deux routes, calculées séparément, se croisent de plus près : environ 560 km.",
+        "es": "5 de septiembre de 2008, 18:38:20 UTC. Rosetta, de la ESA, de camino a su cometa, pasa a 803 km de Šteins, de 5,2 km de ancho. «Un diamante en el cielo», dijo el responsable de su cámara. Uno de sus cráteres mide 2 km de ancho, una cicatriz enorme para un cuerpo tan pequeño. La forma viene de esas imágenes. En Galaxy, las dos rutas, calculadas por separado, pasan más cerca: unos 560 km.",
+        "pt-BR": "5 de setembro de 2008, 18:38:20 UTC. A Rosetta, da ESA, a caminho do seu cometa, passa a 803 km de Šteins, com 5,2 km de largura. “Um diamante no céu”, disse o responsável pela câmera. Uma de suas crateras tem 2 km de largura, uma cicatriz enorme para um corpo tão pequeno. A forma vem dessas imagens. No Galaxy, as duas rotas, calculadas separadamente, passam mais perto: cerca de 560 km."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2000-01-23T10:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "masursky",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "23 January 2000, 10:00 UTC. Masursky, 10.7 km across, seen by the Cassini probe as it crossed the asteroid belt on its way to Saturn. But it passed 1.5 million km away, and in the pictures the asteroid was hardly more than a point. The team judged it to be 15 to 20 km across; it was smaller. Most asteroids are like this: we know their orbit and their brightness, not their face. This ball has the right size, nothing more.",
+        "fr": "23 janvier 2000, 10:00 UTC. Masursky, 10,7 km de large, aperçu par la sonde Cassini qui traversait la ceinture d’astéroïdes en allant vers Saturne. Mais elle passait à 1,5 million de km, et sur les images l’astéroïde n’était guère plus qu’un point. L’équipe l’a cru large de 15 à 20 km ; il était plus petit. La plupart des astéroïdes sont ainsi : on connaît leur orbite et leur éclat, pas leur visage. Cette boule a la bonne taille, rien de plus.",
+        "es": "23 de enero de 2000, 10:00 UTC. Masursky, de 10,7 km de ancho, visto por la sonda Cassini mientras cruzaba el cinturón de asteroides camino de Saturno. Pero pasaba a 1,5 millones de km, y en las imágenes el asteroide era poco más que un punto. El equipo lo creyó de 15 a 20 km de ancho; era más pequeño. La mayoría de los asteroides son así: conocemos su órbita y su brillo, no su rostro. Esta bola tiene el tamaño correcto, nada más.",
+        "pt-BR": "23 de janeiro de 2000, 10:00 UTC. Masursky, com 10,7 km de largura, visto pela sonda Cassini enquanto cruzava o cinturão de asteroides a caminho de Saturno. Mas ela passava a 1,5 milhão de km, e nas imagens o asteroide era pouco mais que um ponto. A equipe achou que ele tinha de 15 a 20 km de largura; era menor. A maioria dos asteroides é assim: conhecemos sua órbita e seu brilho, não seu rosto. Esta bola tem o tamanho certo, nada mais."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-25T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "patroclus",
+      "from": "menoetius",
+      "distanceRadii": 11
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Seen from Menoetius, its twin, Patroclus fills 10 degrees of the sky. Each is a little over 100 km across, and they waltz around each other in 4.28 days, about 690 km apart. They travel along the orbit of Jupiter, behind the planet. NASA’s Lucy probe has an appointment with them in March 2033. Until then, two grey balls stand in for them.",
+        "fr": "Vu depuis Menoetius, son jumeau, Patrocle occupe 10 degrés du ciel. Chacun mesure un peu plus de 100 km, et ils valsent l’un autour de l’autre en 4,28 jours, à environ 690 km de distance. Ils voyagent sur l’orbite de Jupiter, derrière la planète. La sonde Lucy de la NASA a rendez-vous avec eux en mars 2033. D’ici là, deux boules grises les remplacent.",
+        "es": "Visto desde Menoetius, su gemelo, Patroclo ocupa 10 grados del cielo. Cada uno mide algo más de 100 km, y valsan uno alrededor del otro en 4,28 días, a unos 690 km de distancia. Viajan por la órbita de Júpiter, detrás del planeta. La sonda Lucy de la NASA tiene una cita con ellos en marzo de 2033. Hasta entonces, dos bolas grises los sustituyen.",
+        "pt-BR": "Visto de Menoetius, seu gêmeo, Pátroclo ocupa 10 graus do céu. Cada um mede pouco mais de 100 km, e eles valsam um em torno do outro em 4,28 dias, a cerca de 690 km de distância. Viajam pela órbita de Júpiter, atrás do planeta. A sonda Lucy da NASA tem um encontro marcado com eles em março de 2033. Até lá, duas bolas cinzentas os substituem."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hygiea",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hygiea, 407 km across. In 2019 a large telescope in Chile revealed that it is round, so round that it could become the smallest of the dwarf planets. The team thinks a huge collision, 2 billion years ago, smashed it completely; the pieces fell back together, still soft, into a ball. The shape is measured; the surface shown here is invented.",
+        "fr": "Hygie, 407 km de large. En 2019, un grand télescope au Chili a révélé qu’elle est ronde, si ronde qu’elle pourrait devenir la plus petite des planètes naines. L’équipe pense qu’une énorme collision, il y a 2 milliards d’années, l’a entièrement brisée ; les morceaux sont retombés ensemble en boule. La forme est mesurée ; la surface montrée ici est inventée.",
+        "es": "Higía, de 407 km de ancho. En 2019, un gran telescopio en Chile reveló que es redonda, tan redonda que podría convertirse en el más pequeño de los planetas enanos. El equipo cree que una enorme colisión, hace 2 mil millones de años, la destrozó por completo; los pedazos volvieron a caer juntos en forma de bola. La forma está medida; la superficie que se muestra aquí es inventada.",
+        "pt-BR": "Hígia, com 407 km de largura. Em 2019, um grande telescópio no Chile revelou que ela é redonda, tão redonda que poderia se tornar o menor dos planetas anões. A equipe acredita que uma enorme colisão, há 2 bilhões de anos, a despedaçou por completo; os pedaços caíram de volta juntos em forma de bola. A forma foi medida; a superfície mostrada aqui é inventada."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "pallas",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Pallas, 513 km across: the third largest asteroid and the second to be discovered, in 1802. Its orbit is so tilted that it swings far above and far below the plane of the planets, which makes it hard to reach. No probe has ever gone there. Its shape was measured from the Earth; its surface here is invented.",
+        "fr": "Pallas, 513 km de large : le troisième astéroïde par la taille et le deuxième découvert, en 1802. Son orbite est si penchée qu’il passe loin au-dessus puis loin au-dessous du plan des planètes, ce qui le rend difficile à atteindre. Aucune sonde n’y est jamais allée. Sa forme a été mesurée depuis la Terre ; sa surface, ici, est inventée.",
+        "es": "Pallas, de 513 km de ancho: el tercer asteroide por tamaño y el segundo descubierto, en 1802. Su órbita está tan inclinada que pasa muy por encima y luego muy por debajo del plano de los planetas, lo que lo hace difícil de alcanzar. Ninguna sonda ha ido nunca. Su forma se midió desde la Tierra; su superficie, aquí, es inventada.",
+        "pt-BR": "Palas, com 513 km de largura: o terceiro maior asteroide e o segundo a ser descoberto, em 1802. Sua órbita é tão inclinada que ele passa muito acima e depois muito abaixo do plano dos planetas, o que o torna difícil de alcançar. Nenhuma sonda jamais foi lá. Sua forma foi medida da Terra; sua superfície, aqui, é inventada."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the sizes and the positions are measured, and so are the shapes of Itokawa, Šteins, Hygiea and Pallas. Only Itokawa has a real map. From the first to the last the diameter is multiplied by almost 1,000. The two largest of all, Ceres and Vesta, are told in the tour of the Dawn probe.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les tailles et les positions sont mesurées, comme les formes d’Itokawa, de Šteins, d’Hygie et de Pallas. Seul Itokawa a une vraie carte. Du premier au dernier, la largeur est multipliée par presque 1 000. Les deux plus grands de tous, Cérès et Vesta, sont racontés dans la visite de la sonde Dawn.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los tamaños y las posiciones están medidos, igual que las formas de Itokawa, Šteins, Higía y Pallas. Solo Itokawa tiene un mapa real. Del primero al último, el ancho se multiplica por casi 1 000. Los dos más grandes de todos, Ceres y Vesta, se cuentan en la visita de la sonda Dawn.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os tamanhos e as posições são medidos, assim como as formas de Itokawa, Šteins, Hígia e Palas. Só Itokawa tem um mapa real. Do primeiro ao último, a largura é multiplicada por quase 1 000. Os dois maiores de todos, Ceres e Vesta, são contados na visita da sonda Dawn."
+      }
+    }
+  ]
+}

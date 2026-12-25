@@ -1,0 +1,163 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-express-moons",
+  "title": {
+    "en": "Mars Express and the two moons of Mars",
+    "fr": "Mars Express et les deux lunes de Mars",
+    "es": "Mars Express y las dos lunas de Marte",
+    "pt-BR": "Mars Express e as duas luas de Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "mars-express",
+      "event": "orbit-insertion",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "mars-express",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 December 2003, 03:17:32 UTC. Launched on 2 June, Mars Express has just been caught by Mars: it is 4,379 km from the centre of the planet, moving at 4.42 km/s. It is the first time the European Space Agency has put a probe in orbit around another planet, and this one will work there for more than twenty years.",
+        "fr": "25 décembre 2003, 03:17:32 UTC. Lancée le 2 juin, Mars Express vient d’être retenue par Mars : elle est à 4 379 km du centre de la planète, à 4,42 km/s. C’est la première fois que l’Agence spatiale européenne met une sonde en orbite autour d’une autre planète, et celle-ci y travaillera plus de vingt ans.",
+        "es": "25 de diciembre de 2003, 03:17:32 UTC. Lanzada el 2 de junio, Mars Express acaba de ser atrapada por Marte: está a 4 379 km del centro del planeta, a 4,42 km/s. Es la primera vez que la Agencia Espacial Europea pone una sonda en órbita alrededor de otro planeta, y esta trabajará allí más de veinte años.",
+        "pt-BR": "25 de dezembro de 2003, 03:17:32 UTC. Lançada em 2 de junho, a Mars Express acaba de ser capturada por Marte: está a 4 379 km do centro do planeta, a 4,42 km/s. É a primeira vez que a Agência Espacial Europeia põe uma sonda em órbita de outro planeta, e esta trabalhará lá por mais de vinte anos."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Isidis Planitia",
+      "frameKm": 1300
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Isidis Planitia, the same morning. The small British lander Beagle 2, released on 19 December, was due to land in this plain. Nobody heard from it. Eleven years later a NASA orbiter found it: it had landed, but not all of its solar panels had opened, and they were covering its antenna. It could not call.",
+        "fr": "Isidis Planitia, le même matin. Le petit atterrisseur britannique Beagle 2, largué le 19 décembre, devait se poser dans cette plaine. Personne ne l’a jamais entendu. Onze ans plus tard, une sonde de la NASA l’a retrouvé : il s’était bien posé, mais tous ses panneaux solaires ne s’étaient pas ouverts, et ils couvraient son antenne. Il ne pouvait pas appeler.",
+        "es": "Isidis Planitia, la misma mañana. El pequeño módulo británico Beagle 2, liberado el 19 de diciembre, debía posarse en esta llanura. Nadie lo oyó jamás. Once años después, una sonda de la NASA lo encontró: sí se había posado, pero no todos sus paneles solares se habían abierto, y tapaban su antena. No podía llamar.",
+        "pt-BR": "Isidis Planitia, na mesma manhã. O pequeno módulo britânico Beagle 2, liberado em 19 de dezembro, deveria pousar nesta planície. Ninguém jamais o ouviu. Onze anos depois, uma sonda da NASA o encontrou: ele tinha pousado, mas nem todos os seus painéis solares se abriram, e eles cobriam a antena. Ele não podia chamar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-12-29T07:09:05Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "phobos",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "29 December 2013, 07:09:05 UTC. Mars Express brushes past Phobos, the larger of the two moons: 62 km from its centre on the path drawn here. ESA had announced 45 km above the ground, too close and too fast for pictures. The probe was weighing the moon by the way it bent its path: Phobos may be between a quarter and a third empty.",
+        "fr": "29 décembre 2013, 07:09:05 UTC. Mars Express frôle Phobos, la plus grosse des deux lunes : à 62 km de son centre sur la route dessinée ici. L’ESA avait annoncé 45 km au-dessus du sol, trop près et trop vite pour des images. La sonde pesait la lune à la façon dont elle déviait sa route : Phobos serait vide, entre un quart et un tiers.",
+        "es": "29 de diciembre de 2013, 07:09:05 UTC. Mars Express roza Fobos, la mayor de las dos lunas: a 62 km de su centro en la ruta dibujada aquí. La ESA había anunciado 45 km sobre el suelo, demasiado cerca y demasiado rápido para tomar imágenes. La sonda pesaba la luna por la forma en que desviaba su ruta: Fobos estaría vacía entre un cuarto y un tercio.",
+        "pt-BR": "29 de dezembro de 2013, 07:09:05 UTC. A Mars Express passa rente a Fobos, a maior das duas luas: a 62 km do seu centro na rota desenhada aqui. A ESA havia anunciado 45 km acima do solo, perto e rápido demais para imagens. A sonda pesava a lua pela maneira como ela desviava sua rota: Fobos estaria vazia entre um quarto e um terço."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Stickney",
+      "frameKm": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Stickney, 9 km across on a moon 27 km long: the impact nearly broke Phobos. The crater bears the name of Angeline Stickney, a mathematician and the wife of Asaph Hall, who discovered both moons in 1877. The shape and the surface you see come from spacecraft pictures.",
+        "fr": "Stickney, 9 km de large sur une lune longue de 27 km : le choc a failli briser Phobos. Le cratère porte le nom d’Angeline Stickney, mathématicienne et épouse d’Asaph Hall, qui a découvert les deux lunes en 1877. La forme et la surface que vous voyez viennent d’images de sondes.",
+        "es": "Stickney, de 9 km de ancho en una luna de 27 km de largo: el impacto casi rompió Fobos. El cráter lleva el nombre de Angeline Stickney, matemática y esposa de Asaph Hall, que descubrió las dos lunas en 1877. La forma y la superficie que ve proceden de imágenes de sondas.",
+        "pt-BR": "Stickney, com 9 km de largura em uma lua de 27 km de comprimento: o impacto quase quebrou Fobos. A cratera leva o nome de Angeline Stickney, matemática e esposa de Asaph Hall, que descobriu as duas luas em 1877. A forma e a superfície que você vê vêm de imagens de sondas."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-12-29T10:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "phobos",
+      "distanceRadii": 2.7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Three hours later: Mars, seen from Phobos, 9,512 km from its centre. The planet is 42 degrees wide, about 80 full Moons side by side. Phobos goes around it three times a day, and comes 1.8 m closer every hundred years. In 50 million years it will crash into Mars or break up into a ring.",
+        "fr": "Trois heures plus tard : Mars, vue depuis Phobos, à 9 512 km de son centre. La planète est large de 42 degrés, environ 80 pleines Lunes côte à côte. Phobos en fait le tour trois fois par jour, et s’en approche de 1,8 m tous les cent ans. Dans 50 millions d’années, elle s’écrasera sur Mars ou se brisera en un anneau.",
+        "es": "Tres horas después: Marte, visto desde Fobos, a 9 512 km de su centro. El planeta mide 42 grados de ancho, unas 80 lunas llenas una al lado de otra. Fobos le da la vuelta tres veces al día y se acerca 1,8 m cada cien años. Dentro de 50 millones de años se estrellará contra Marte o se romperá formando un anillo.",
+        "pt-BR": "Três horas depois: Marte, visto de Fobos, a 9 512 km do seu centro. O planeta tem 42 graus de largura, cerca de 80 luas cheias lado a lado. Fobos dá a volta nele três vezes por dia e se aproxima 1,8 m a cada cem anos. Daqui a 50 milhões de anos, ela vai cair em Marte ou se partir em um anel."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "deimos",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "diveTo",
+      "place": "Voltaire",
+      "frameKm": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Deimos, the other moon: 15 km at its longest, one turn around Mars in 30 hours. It looks smoother than Phobos because dust has partly filled its craters. This one, 1.9 km across (IAU), is called Voltaire: in a tale of 1752, the writer had given Mars two moons, more than a century before anyone saw them.",
+        "fr": "Déimos, l’autre lune : 15 km dans sa plus grande longueur, un tour de Mars en 30 heures. Elle paraît plus lisse que Phobos parce que la poussière a en partie comblé ses cratères. Celui-ci, large de 1,9 km (UAI), s’appelle Voltaire : dans un conte de 1752, l’écrivain avait donné deux lunes à Mars, plus d’un siècle avant qu’on les voie.",
+        "es": "Deimos, la otra luna: 15 km en su parte más larga, una vuelta a Marte en 30 horas. Parece más lisa que Fobos porque el polvo ha rellenado en parte sus cráteres. Este, de 1,9 km de ancho (UAI), se llama Voltaire: en un cuento de 1752, el escritor había dado dos lunas a Marte, más de un siglo antes de que alguien las viera.",
+        "pt-BR": "Deimos, a outra lua: 15 km na sua maior extensão, uma volta em Marte em 30 horas. Ela parece mais lisa que Fobos porque a poeira preencheu em parte as suas crateras. Esta, com 1,9 km de largura (UAI), se chama Voltaire: em um conto de 1752, o escritor tinha dado duas luas a Marte, mais de um século antes que alguém as visse."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-04-04T06:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Korolev",
+      "frameKm": 250
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 April 2018, 06:00 UTC. Korolev crater, in the far north of Mars, 82 km across according to ESA. The date was chosen for the light. Mars Express photographed it full of ice: a mound of water ice 1.8 km thick, there all year round. The cold air sinks to the bottom, stays there like a lid, and keeps the ice from vanishing.",
+        "fr": "4 avril 2018, 06:00 UTC. Le cratère Korolev, dans le grand Nord de Mars, 82 km de large d’après l’ESA. La date est choisie pour la lumière. Mars Express l’a photographié rempli de glace : un dôme de glace d’eau épais de 1,8 km, présent toute l’année. L’air froid descend au fond, y reste comme un couvercle, et empêche la glace de disparaître.",
+        "es": "4 de abril de 2018, 06:00 UTC. El cráter Korolev, en el extremo norte de Marte, de 82 km de ancho según la ESA. La fecha se eligió por la luz. Mars Express lo fotografió lleno de hielo: un montículo de hielo de agua de 1,8 km de espesor, presente todo el año. El aire frío baja al fondo, se queda allí como una tapa e impide que el hielo desaparezca.",
+        "pt-BR": "4 de abril de 2018, 06:00 UTC. A cratera Korolev, no extremo norte de Marte, com 82 km de largura segundo a ESA. A data foi escolhida pela luz. A Mars Express a fotografou cheia de gelo: um monte de gelo de água com 1,8 km de espessura, presente o ano todo. O ar frio desce até o fundo, fica ali como uma tampa e impede que o gelo desapareça."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the arrival, the distances and the passage near Phobos come from the JPL Horizons trajectories, counted from the centre of each body. Phobos itself is placed to within some fifteen kilometres. The story of Beagle 2, the ice and the interior of Phobos are ESA’s. Galaxy has no 3D model of Mars Express, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : l’arrivée, les distances et le passage près de Phobos viennent des trajectoires de JPL Horizons, comptées depuis le centre de chaque corps. Phobos elle-même est placée à une quinzaine de kilomètres près. L’histoire de Beagle 2, la glace et l’intérieur de Phobos sont de l’ESA. Galaxy n’a pas de modèle 3D de Mars Express, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: la llegada, las distancias y el paso cerca de Fobos vienen de las trayectorias de JPL Horizons, contadas desde el centro de cada cuerpo. La propia Fobos está situada con un error de unos quince kilómetros. La historia de Beagle 2, el hielo y el interior de Fobos son de la ESA. Galaxy no tiene un modelo 3D de Mars Express, así que no se dibuja ninguno.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: a chegada, as distâncias e a passagem perto de Fobos vêm das trajetórias do JPL Horizons, contadas a partir do centro de cada corpo. A própria Fobos está posicionada com erro de uns quinze quilômetros. A história do Beagle 2, o gelo e o interior de Fobos são da ESA. O Galaxy não tem modelo 3D da Mars Express, então nenhum é desenhado."
+      }
+    }
+  ]
+}

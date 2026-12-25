@@ -426,6 +426,24 @@ const BODIES = [
     stepDays: 4,
   },
   {
+    // SEGMENT relatif à la TERRE (2026-12-25) : le 13 avril 2029, Apophis passe à 38 011 km du centre de la Terre,
+    // qui plie sa route en quelques heures. Le fichier héliocentrique au pas de 4 jours ne connaît que le Soleil :
+    // mesuré contre Horizons, il le plaçait jusqu'à 229 000 km de sa position du 11 au 17 avril, et à 41 038 km de
+    // la Terre au plus près. Ailleurs dans le catalogue, aucun passage de petit corps ne demande ce fichier.
+    // Bornes : là où l'écart du fichier héliocentrique retombe à celui du barycentre Terre-Lune (4 900 km, 0,2 %
+    // de la distance), que porte toute position héliocentrique vue de la Terre. Pas : le plus grossier sous 20 km
+    // au pire, décimé puis relu par le service (1 h : 0,9 km ; 3 h : 6,8 ; 4 h : 11,7 ; 6 h : 22,6).
+    name: 'apophis-earth',
+    target: '99942;',
+    expectedName: 'apophis',
+    center: 'earth',
+    segmentOf: 'apophis',
+    approach: true,
+    startTime: '2029-04-09',
+    stopTime: '2029-04-19',
+    stepDays: 4 / 24,
+  },
+  {
     name: 'torifune',
     target: '98943;',
     expectedName: 'torifune',
@@ -1728,6 +1746,7 @@ async function fetchBody(body) {
     ...(body.segmentOf ? { segmentOf: body.segmentOf } : {}),
     ...(body.flyby ? { flyby: true } : {}),
     ...(body.detail ? { detail: true } : {}),
+    ...(body.approach ? { approach: true } : {}),
   };
 }
 

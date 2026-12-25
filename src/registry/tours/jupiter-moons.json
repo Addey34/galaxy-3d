@@ -1,0 +1,150 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "jupiter-moons",
+  "title": {
+    "en": "Jupiter: five moons, five worlds",
+    "fr": "Jupiter : cinq lunes, cinq mondes",
+    "es": "Júpiter: cinco lunas, cinco mundos",
+    "pt-BR": "Júpiter: cinco luas, cinco mundos"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-27T17:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "amalthea",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "27 January 2027, 17:00 UTC: a date chosen so that the Sun lights every place on this tour. Here is Amalthea, 167 km across on average, found in 1892. It goes around Jupiter in 12 hours. NASA calls it the reddest object in the Solar System. Its shape was drawn from the pictures of the two Voyagers; the surface you see here is invented.",
+        "fr": "27 janvier 2027, 17:00 UTC : une date choisie pour que le Soleil éclaire tous les lieux de cette visite. Voici Amalthée, 167 km de large en moyenne, découverte en 1892. Elle fait le tour de Jupiter en 12 heures. La NASA la dit plus rouge que tout autre objet du Système solaire. Sa forme a été tirée des images des deux Voyager ; la surface que vous voyez ici est inventée.",
+        "es": "27 de enero de 2027, 17:00 UTC: una fecha elegida para que el Sol ilumine todos los lugares de esta visita. Esta es Amaltea, de 167 km de ancho en promedio, descubierta en 1892. Da la vuelta a Júpiter en 12 horas. La NASA la llama el objeto más rojo del Sistema Solar. Su forma se dibujó con las imágenes de las dos Voyager; la superficie que ve aquí es inventada.",
+        "pt-BR": "27 de janeiro de 2027, 17:00 UTC: uma data escolhida para que o Sol ilumine todos os lugares desta visita. Esta é Amalteia, com 167 km de largura em média, descoberta em 1892. Ela dá a volta em Júpiter em 12 horas. A NASA a chama de objeto mais vermelho do Sistema Solar. Sua forma foi traçada com as imagens das duas Voyager; a superfície que você vê aqui é inventada."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "amalthea",
+      "distanceRadii": 2.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Jupiter, seen from Amalthea. The moon is only 183,139 km from the centre of the planet, less than half the distance from the Earth to the Moon. In this sky Jupiter is 46 degrees wide: nearly 90 full Moons side by side. Nothing has been enlarged; it is simply that close.",
+        "fr": "Jupiter, vue depuis Amalthée. La lune n’est qu’à 183 139 km du centre de la planète, moins de la moitié de la distance de la Terre à la Lune. Dans ce ciel, Jupiter est large de 46 degrés : près de 90 pleines Lunes côte à côte. Rien n’a été agrandi ; elle est simplement aussi proche.",
+        "es": "Júpiter, visto desde Amaltea. La luna está a solo 183 139 km del centro del planeta, menos de la mitad de la distancia de la Tierra a la Luna. En este cielo, Júpiter mide 46 grados de ancho: casi 90 lunas llenas una al lado de otra. Nada se ha ampliado; simplemente está así de cerca.",
+        "pt-BR": "Júpiter, visto de Amalteia. A lua está a apenas 183 139 km do centro do planeta, menos da metade da distância da Terra à Lua. Neste céu, Júpiter tem 46 graus de largura: quase 90 luas cheias lado a lado. Nada foi ampliado; ele simplesmente está tão perto assim."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "io",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Io, the most volcanic world in the Solar System. Each time Ganymede goes around Jupiter once, Europa goes around twice and Io four times. This rhythm keeps Io’s orbit slightly oval, so Jupiter squeezes and releases it without rest, and that heats it from inside. Another tour is devoted to its volcanoes.",
+        "fr": "Io, le monde le plus volcanique du Système solaire. Chaque fois que Ganymède fait un tour de Jupiter, Europe en fait deux et Io quatre. Ce rythme garde l’orbite d’Io légèrement ovale : Jupiter la serre et la relâche sans repos, ce qui la chauffe de l’intérieur. Une autre visite est consacrée à ses volcans.",
+        "es": "Ío, el mundo más volcánico del Sistema Solar. Cada vez que Ganímedes da una vuelta a Júpiter, Europa da dos e Ío cuatro. Este ritmo mantiene la órbita de Ío ligeramente ovalada: Júpiter la aprieta y la suelta sin descanso, y eso la calienta por dentro. Otra visita está dedicada a sus volcanes.",
+        "pt-BR": "Io, o mundo mais vulcânico do Sistema Solar. Cada vez que Ganímedes dá uma volta em Júpiter, Europa dá duas e Io quatro. Esse ritmo mantém a órbita de Io levemente oval: Júpiter a aperta e a solta sem descanso, e isso a aquece por dentro. Outra visita é dedicada aos seus vulcões."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "europa",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Pwyll",
+      "frameKm": 500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Europa, and Pwyll, a crater 45 km across (IAU). Craters are rare here: from their small number, NASA puts the age of this ice at 40 to 90 million years at most, which is young. Under a shell 15 to 25 km thick there is probably an ocean of salt water, perhaps twice as much water as all the seas of the Earth. The map was made from Voyager and Galileo pictures.",
+        "fr": "Europe, et Pwyll, un cratère de 45 km (UAI). Les cratères sont rares ici : d’après leur petit nombre, la NASA donne à cette glace 40 à 90 millions d’années au plus, ce qui est jeune. Sous une croûte de 15 à 25 km se cache sans doute un océan d’eau salée, peut-être deux fois plus d’eau que dans toutes les mers de la Terre. La carte vient des images de Voyager et de Galileo.",
+        "es": "Europa, y Pwyll, un cráter de 45 km (UAI). Los cráteres son raros aquí: por su escaso número, la NASA da a este hielo entre 40 y 90 millones de años como mucho, lo que es joven. Bajo una corteza de 15 a 25 km hay probablemente un océano de agua salada, quizá con el doble de agua que todos los mares de la Tierra. El mapa se hizo con imágenes de las Voyager y de Galileo.",
+        "pt-BR": "Europa, e Pwyll, uma cratera de 45 km (UAI). Crateras são raras aqui: pelo pequeno número delas, a NASA dá a este gelo de 40 a 90 milhões de anos no máximo, o que é jovem. Sob uma crosta de 15 a 25 km há provavelmente um oceano de água salgada, talvez com o dobro da água de todos os mares da Terra. O mapa foi feito com imagens das Voyager e da Galileo."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ganymede",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Galileo Regio",
+      "frameKm": 3500
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Ganymede, the largest moon in the Solar System, bigger than the planet Mercury. This dark, old region, 4,439 km across (IAU), bears the name of Galileo, who saw the moon in 1610. Ganymede is the only moon known to make its own magnetic field, and Hubble found signs of a salt ocean about 100 km deep, buried under 150 km of ice.",
+        "fr": "Ganymède, la plus grande lune du Système solaire, plus grosse que la planète Mercure. Cette région sombre et ancienne, large de 4 439 km (UAI), porte le nom de Galilée, qui a vu cette lune en 1610. Ganymède est la seule lune connue à produire son propre champ magnétique, et Hubble a trouvé les signes d’un océan salé profond d’environ 100 km, enfoui sous 150 km de glace.",
+        "es": "Ganímedes, la luna más grande del Sistema Solar, mayor que el planeta Mercurio. Esta región oscura y antigua, de 4 439 km de ancho (UAI), lleva el nombre de Galileo, que vio esta luna en 1610. Ganímedes es la única luna conocida que produce su propio campo magnético, y el Hubble halló señales de un océano salado de unos 100 km de profundidad, enterrado bajo 150 km de hielo.",
+        "pt-BR": "Ganímedes, a maior lua do Sistema Solar, maior que o planeta Mercúrio. Esta região escura e antiga, com 4 439 km de largura (UAI), leva o nome de Galileu, que viu esta lua em 1610. Ganímedes é a única lua conhecida que produz seu próprio campo magnético, e o Hubble encontrou sinais de um oceano salgado com cerca de 100 km de profundidade, enterrado sob 150 km de gelo."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "callisto",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Valhalla",
+      "frameKm": 3200
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Callisto, and Valhalla, the scar of a huge impact: its rings spread over 3,000 km (IAU). This surface is the oldest and most cratered in the Solar System, about 4 billion years old according to NASA. Nothing has come to erase it: no volcano, no moving plate. On Europa the ice is young; here, everything has been kept.",
+        "fr": "Callisto, et Valhalla, la cicatrice d’un choc énorme : ses anneaux s’étendent sur 3 000 km (UAI). Cette surface est la plus ancienne et la plus criblée de cratères du Système solaire, environ 4 milliards d’années d’après la NASA. Rien n’est venu l’effacer : ni volcan, ni plaque en mouvement. Sur Europe, la glace est jeune ; ici, tout a été gardé.",
+        "es": "Calisto, y Valhalla, la cicatriz de un impacto enorme: sus anillos se extienden por 3 000 km (UAI). Esta superficie es la más antigua y la más cubierta de cráteres del Sistema Solar, unos 4 mil millones de años según la NASA. Nada ha venido a borrarla: ni volcanes ni placas en movimiento. En Europa el hielo es joven; aquí se ha conservado todo.",
+        "pt-BR": "Calisto, e Valhalla, a cicatriz de um impacto enorme: seus anéis se estendem por 3 000 km (UAI). Esta superfície é a mais antiga e a mais coberta de crateras do Sistema Solar, com cerca de 4 bilhões de anos segundo a NASA. Nada veio apagá-la: nem vulcões, nem placas em movimento. Em Europa o gelo é jovem; aqui, tudo foi guardado."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "callisto",
+      "distanceRadii": 26
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Jupiter, seen from Callisto, ten times farther away than from Amalthea: 1,888,176 km. The planet is now only 4 degrees wide, still 8 times the full Moon. ESA’s Juice probe is on its way: it is due at Jupiter in July 2031, will fly past Europa and Callisto, then go into orbit around Ganymede.",
+        "fr": "Jupiter, vue depuis Callisto, dix fois plus loin que depuis Amalthée : 1 888 176 km. La planète n’est plus large que de 4 degrés, encore 8 fois la pleine Lune. La sonde Juice de l’ESA est en route : attendue à Jupiter en juillet 2031, elle passera près d’Europe et de Callisto, puis se mettra en orbite autour de Ganymède.",
+        "es": "Júpiter, visto desde Calisto, diez veces más lejos que desde Amaltea: 1 888 176 km. El planeta ya solo mide 4 grados de ancho, todavía 8 veces la luna llena. La sonda Juice de la ESA está en camino: debe llegar a Júpiter en julio de 2031, pasará cerca de Europa y de Calisto y luego entrará en órbita alrededor de Ganímedes.",
+        "pt-BR": "Júpiter, visto de Calisto, dez vezes mais longe do que de Amalteia: 1 888 176 km. O planeta agora tem só 4 graus de largura, ainda 8 vezes a lua cheia. A sonda Juice da ESA está a caminho: deve chegar a Júpiter em julho de 2031, passará perto de Europa e de Calisto e depois entrará em órbita de Ganímedes."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: distances and sizes in the sky are computed from the positions of the moons on that day. Amalthea, the fastest, is placed to within about 1,300 km. The maps of Io, Europa, Ganymede and Callisto are real; Amalthea’s surface is not. The oceans are deduced from measurements: nobody has seen them.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances et les tailles dans le ciel sont calculées d’après la position des lunes ce jour-là. Amalthée, la plus rapide, est placée à environ 1 300 km près. Les cartes d’Io, d’Europe, de Ganymède et de Callisto sont réelles ; la surface d’Amalthée ne l’est pas. Les océans sont déduits de mesures : personne ne les a vus.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias y los tamaños en el cielo se calculan con la posición de las lunas ese día. Amaltea, la más rápida, está situada con un error de unos 1 300 km. Los mapas de Ío, Europa, Ganímedes y Calisto son reales; la superficie de Amaltea no lo es. Los océanos se deducen de medidas: nadie los ha visto.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias e os tamanhos no céu são calculados pela posição das luas naquele dia. Amalteia, a mais rápida, está posicionada com erro de cerca de 1 300 km. Os mapas de Io, Europa, Ganímedes e Calisto são reais; a superfície de Amalteia não é. Os oceanos são deduzidos de medições: ninguém os viu."
+      }
+    }
+  ]
+}

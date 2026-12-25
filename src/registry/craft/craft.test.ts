@@ -247,6 +247,57 @@ describe('registre des modèles d’engins', () => {
     expect(seen).toBeGreaterThanOrEqual(1);
   });
 
+  it('la face tournée vers le Soleil est bien celle du bouclier : dans le fichier, la pièce exposée est devant la pièce abritée', () => {
+    /** Boîtes des primitives d'un fichier à un seul maillage (Webb), rangées par nom de matériau. */
+    const byMaterial = (id: string, name: string): THREE.Box3 => {
+      const json = glbJson(id) as unknown as {
+        meshes: {
+          primitives: { material: number; attributes: { POSITION: number } }[];
+        }[];
+        materials: { name: string }[];
+        accessors: { min: number[]; max: number[] }[];
+      };
+      const p = json.meshes[0]!.primitives.find(
+        (q) => json.materials[q.material]!.name === name
+      )!;
+      const a = json.accessors[p.attributes.POSITION]!;
+      return new THREE.Box3(
+        new THREE.Vector3().fromArray(a.min),
+        new THREE.Vector3().fromArray(a.max)
+      );
+    };
+    const byNode = (id: string, name: string): THREE.Box3 =>
+      meshNodes(id).find((n) => n.name === name)!.box;
+    // [pièce au soleil, pièce à l'ombre]
+    const pieces: Record<string, [THREE.Box3, THREE.Box3]> = {
+      'jwst-b': [
+        byMaterial('jwst-b', 'JWST-SolarPanel-22'),
+        byMaterial('jwst-b', 'JWST-mirror-sm'),
+      ],
+      messenger: [
+        byNode('messenger', 'AO_heatshield'),
+        byNode('messenger', 'Foil_gold'),
+      ],
+      'parker-solar-probe': [
+        byNode('parker-solar-probe', 'heatShield_Mounting'),
+        byNode('parker-solar-probe', 'boom'),
+      ],
+    };
+    const facing = CRAFT_MODELS.filter((m) => m.sunFacing);
+    expect(facing.map((m) => m.id).sort()).toEqual(Object.keys(pieces).sort());
+    for (const model of facing) {
+      const { axis, source } = model.sunFacing!;
+      const direction = new THREE.Vector3(...axis);
+      expect(direction.length(), model.id).toBeCloseTo(1, 9);
+      expect(source.url, model.id).toMatch(/^https:\/\//);
+      expect(source.asOf, model.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const [lit, sheltered] = pieces[model.id]!.map((b) =>
+        b.getCenter(new THREE.Vector3()).dot(direction)
+      ) as [number, number];
+      expect(lit, model.id).toBeGreaterThan(sheltered);
+    }
+  });
+
   it('les noeuds écartés ne partagent ni maillage, ni matériau, ni texture avec ce qui est gardé (leur libération ne touche à rien d’en service)', () => {
     type Raw = {
       nodes: { name?: string; children?: number[]; mesh?: number }[];

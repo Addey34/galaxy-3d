@@ -138,7 +138,8 @@ describe('le service charge des fenêtres (lot 17C)', () => {
     // 69 761 568 avec Dawn (même jour : un fichier au pas d'un jour, Vesta et Cérès au pas de 30 min, 3 993 360 octets).
     // 71 526 576 avec Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour : quatre fichiers au pas d'un jour et
     // quarante-sept segments, dont NEAR un an autour d'Éros au pas d'une heure, 1 765 008 octets).
-    expect(shipped).toBe(71_526_576);
+    // 71 529 504 avec le passage d'Apophis près de la Terre (2026-12-25 : dix jours au pas de 4 h, 2 928 octets).
+    expect(shipped).toBe(71_529_504);
     // MESURÉ ici avec TOUTES les lignes d'orbite allumées, le pire cas qu'un visiteur obtient en
     // allumant la colonne entière : Halley en demande 333 Ko à elle seule (76 ans de révolution,
     // pas de 4 jours), Uranus 368 Ko. Le démarrage, lui, ne demande depuis le 2026-10-04 que les

@@ -42,7 +42,12 @@ import {
   docTable,
   formatQuantity,
 } from './documentPage';
-import { displayNameResolver, type EphemerisManifest } from './methodologyPage';
+import {
+  JD_UNIX_EPOCH,
+  displayNameResolver,
+  isoFromJd,
+  type EphemerisManifest,
+} from './methodologyPage';
 import { renderMarkdown } from './markdown';
 import FLYBY_PLAN from '@/config/flybyEncounters.json';
 import METEORS from '../../public/assets/sky/meteors.json';
@@ -615,9 +620,6 @@ const LAYER_LABELS: Record<string, DocText> = {
   ring: { en: 'ring', fr: 'anneau', es: 'anillo', 'pt-BR': 'anel' },
 };
 
-const JD_UNIX_EPOCH = 2_440_587.5;
-const isoFromJd = (jd: number): string =>
-  new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 10);
 /** La même date à la minute : un segment de survol couvre quelques jours, pas des années. */
 const isoMinuteFromJd = (jd: number): string =>
   new Date(Math.round((jd - JD_UNIX_EPOCH) * 1440) * 60_000)
@@ -1429,7 +1431,15 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
               'pt-BR': `substituída por <code>${escapeHtml(e.primary.target)}</code> de ${escapeHtml(isoFromJd(e.primary.fromJdTdb))} a ${escapeHtml(isoFromJd(e.primary.toJdTdb))}`,
             })}`
           : '') +
-        (e.segmentOf && !e.impulses?.length
+        (e.approach
+          ? `<br>${L({
+              en: 'segment, close approach',
+              fr: 'segment, passage rapproché',
+              es: 'segmento, paso cercano',
+              'pt-BR': 'segmento, passagem próxima',
+            })}`
+          : '') +
+        (e.segmentOf && !e.approach && !e.impulses?.length
           ? // Aucune poussée déclarée : le pas tient la borne sans elles (Europa Clipper, 2026-12-24).
             `<br>${L({
               en: 'segment, manoeuvres not separated',

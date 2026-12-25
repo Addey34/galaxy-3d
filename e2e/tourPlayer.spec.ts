@@ -27,6 +27,72 @@ test.describe('scripted tour picker', () => {
     // Le titre vient de la fiche : ce contrôle est ce qui prouve que la DONNÉE arrive à l'écran.
     await expect(items).toHaveText(TITLES_EN);
   });
+
+  test('stays closed until asked, and the button closes it again', async ({
+    page,
+  }) => {
+    await openPicker(page);
+    const start = page.locator('.stour-start');
+    const picker = page.locator('.stour-picker');
+    await expect(picker).toBeVisible();
+    await expect(start).toHaveAttribute('aria-expanded', 'true');
+    await start.click();
+    await expect(picker).toBeHidden();
+    await expect(start).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+/**
+ * TÉLÉPHONE COUCHÉ (2026-12-25). La colonne d'outils, haute de plus de 440 px, sortait par le bas : l'aide, donc la liste
+ * des visites, était sous le bouton de plein écran, les avis et le soutien hors de l'écran (mesuré en ligne à 667 x 375).
+ */
+test.describe('phone held sideways', () => {
+  for (const [width, height] of [
+    [667, 375],
+    [568, 320],
+  ] as const) {
+    test(`every tool can be reached, and the tour list opens in view (${width} x ${height})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/?body=mars');
+      await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
+      await waitForCalmMainThread(page);
+      const unreachable = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll<HTMLElement>(
+            '.dock--top-left > *, .dock--top-right > *'
+          ),
+        ]
+          .filter((el) => el.offsetParent !== null)
+          .filter((el) => {
+            const r = el.getBoundingClientRect();
+            const hit = document.elementFromPoint(
+              r.x + r.width / 2,
+              r.y + r.height / 2
+            );
+            return (
+              r.left < 0 ||
+              r.right > window.innerWidth ||
+              r.bottom > window.innerHeight ||
+              !el.contains(hit)
+            );
+          })
+          .map((el) => el.id)
+      );
+      expect(unreachable).toEqual([]);
+      await page.locator('#help-btn').click();
+      await page.locator('.stour-start').click();
+      await expect(page.locator('.stour-picker-item').first()).toBeInViewport();
+      // Le laboratoire, posé sous la rangée d'outils, garde son bas dans l'écran.
+      await page.locator('#lab-trigger').click();
+      const lab = page.locator('#science-lab');
+      await expect(lab).toBeVisible({ timeout: 30_000 });
+      expect(
+        await lab.evaluate((el) => el.getBoundingClientRect().bottom)
+      ).toBeLessThanOrEqual(height);
+    });
+  }
 });
 
 test.describe('eclipse tour', () => {

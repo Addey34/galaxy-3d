@@ -1,0 +1,114 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "jwst-l2",
+  "title": {
+    "en": "James Webb, 1.5 million kilometres away",
+    "fr": "James Webb, à 1,5 million de kilomètres",
+    "es": "James Webb, a 1,5 millones de kilómetros",
+    "pt-BR": "James Webb, a 1,5 milhão de quilômetros"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2021-12-26T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "jwst",
+      "distanceRadii": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "26 December 2021, midnight UTC. Twelve hours ago an Ariane 5 rocket launched the James Webb Space Telescope from Kourou, in French Guiana. It is already 133,695 km from the centre of the Earth, and this is what lies behind it: a thin crescent, because Webb is heading away from the Sun and sees almost only the night side.",
+        "fr": "26 décembre 2021, minuit UTC. Il y a douze heures, une fusée Ariane 5 a lancé le télescope James Webb depuis Kourou, en Guyane. Il est déjà à 133 695 km du centre de la Terre, et voici ce qu’il laisse derrière lui : un mince croissant, car Webb s’éloigne du Soleil et ne voit presque que le côté nuit.",
+        "es": "26 de diciembre de 2021, medianoche UTC. Hace doce horas, un cohete Ariane 5 lanzó el telescopio James Webb desde Kourou, en la Guayana Francesa. Ya está a 133 695 km del centro de la Tierra, y esto es lo que deja atrás: un creciente fino, porque Webb se aleja del Sol y casi solo ve el lado nocturno.",
+        "pt-BR": "26 de dezembro de 2021, meia-noite UTC. Há doze horas, um foguete Ariane 5 lançou o telescópio James Webb de Kourou, na Guiana Francesa. Ele já está a 133 695 km do centro da Terra, e isto é o que ele deixa para trás: um crescente fino, porque o Webb se afasta do Sol e quase só vê o lado noturno."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-01-24T19:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "jwst",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 January 2022, 19:00 UTC. A last gentle push, no faster than a walk, puts Webb into its final orbit, 1,386,741 km from us. The camera looks from the same direction, but from much closer. Out here is a special place, called L2: the pull of the Sun and that of the Earth add up, so Webb goes around the Sun in one year, just as we do.",
+        "fr": "24 janvier 2022, 19:00 UTC. Une dernière poussée, pas plus rapide qu’un pas de marche, place Webb sur son orbite finale, à 1 386 741 km de nous. La caméra regarde depuis la même direction, mais de bien plus près. Là-bas se trouve un endroit particulier, appelé L2 : l’attraction du Soleil et celle de la Terre s’y ajoutent, et Webb fait le tour du Soleil en un an, comme nous.",
+        "es": "24 de enero de 2022, 19:00 UTC. Un último empujón, no más rápido que un paseo, coloca a Webb en su órbita final, a 1 386 741 km de nosotros. La cámara mira desde la misma dirección, pero desde mucho más cerca. Allí hay un lugar especial, llamado L2: la atracción del Sol y la de la Tierra se suman, y Webb da la vuelta al Sol en un año, igual que nosotros.",
+        "pt-BR": "24 de janeiro de 2022, 19:00 UTC. Um último empurrão, não mais rápido que um passo de caminhada, coloca o Webb em sua órbita final, a 1 386 741 km de nós. A câmera olha da mesma direção, mas de muito mais perto. Lá existe um lugar especial, chamado L2: a atração do Sol e a da Terra se somam, e o Webb dá a volta no Sol em um ano, como nós."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-07-12T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "jwst",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 July 2022, the day NASA publishes the first colour pictures. Webb is now 1,747,090 km away: it does not sit on L2, it turns around it, in about six months, on a loop as wide as the orbit of the Moon. This is why its distance keeps changing. And this loop keeps it out of the shadow of the Earth and the Moon, always in the Sun.",
+        "fr": "12 juillet 2022, le jour où la NASA publie les premières images en couleurs. Webb est maintenant à 1 747 090 km : il n’est pas posé sur L2, il tourne autour, en six mois environ, sur une boucle aussi large que l’orbite de la Lune. C’est pourquoi sa distance change sans cesse. Et cette boucle le garde hors de l’ombre de la Terre et de la Lune, toujours au Soleil.",
+        "es": "12 de julio de 2022, el día en que la NASA publica las primeras imágenes en color. Webb está ahora a 1 747 090 km: no está parado en L2, gira a su alrededor, en unos seis meses, en un bucle tan ancho como la órbita de la Luna. Por eso su distancia cambia sin cesar. Y ese bucle lo mantiene fuera de la sombra de la Tierra y de la Luna, siempre al Sol.",
+        "pt-BR": "12 de julho de 2022, o dia em que a NASA publica as primeiras imagens em cores. O Webb está agora a 1 747 090 km: ele não fica parado em L2, gira ao redor dele, em cerca de seis meses, em um laço tão largo quanto a órbita da Lua. É por isso que sua distância muda o tempo todo. E esse laço o mantém fora da sombra da Terra e da Lua, sempre ao Sol."
+      }
+    },
+    {
+      "kind": "approachCraft",
+      "craft": "jwst"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Webb, the same day. The model is shown at a presentation scale, not at its real size, and in an illustrative orientation, its shield turned to the Sun as it always is. The large sheet, pink on this side, is a parasol of five layers, 21 m by 14 m. The Sun, the Earth and the Moon are all on the same side, so a single parasol is enough. On its hot side it can reach 110 °C; on the cold side, minus 237 °C.",
+        "fr": "Webb, le même jour. Le modèle est montré à une échelle de présentation, pas à sa taille réelle, et dans une orientation illustrative, bouclier tourné vers le Soleil comme toujours. La grande feuille, rose de ce côté, est un parasol à cinq couches, de 21 m sur 14 m. Le Soleil, la Terre et la Lune sont tous du même côté : un seul parasol suffit. Côté chaud, il peut atteindre 110 °C ; côté froid, moins 237 °C.",
+        "es": "Webb, el mismo día. El modelo se muestra a una escala de presentación, no a su tamaño real, y en una orientación ilustrativa, con el escudo vuelto hacia el Sol como siempre. La gran lámina, rosa por este lado, es una sombrilla de cinco capas, de 21 m por 14 m. El Sol, la Tierra y la Luna están todos del mismo lado: una sola sombrilla basta. En su lado caliente puede llegar a 110 °C; en el frío, a menos 237 °C.",
+        "pt-BR": "O Webb, no mesmo dia. O modelo é mostrado em uma escala de apresentação, não em seu tamanho real, e em uma orientação ilustrativa, com o escudo voltado para o Sol como sempre. A grande folha, rosa deste lado, é um guarda-sol de cinco camadas, de 21 m por 14 m. O Sol, a Terra e a Lua estão todos do mesmo lado: um único guarda-sol basta. No lado quente ele pode chegar a 110 °C; no lado frio, a menos 237 °C."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Why so cold? Webb looks at infrared light, which is heat. A warm telescope would be dazzled by its own glow; its mirror, 6.5 m wide, must stay below minus 223 °C to see the faintest galaxies. That is the reason for such a distant place: near the Earth, which is warm too, no parasol could hide everything at once.",
+        "fr": "Pourquoi si froid ? Webb regarde la lumière infrarouge, c’est-à-dire la chaleur. Un télescope tiède serait ébloui par sa propre lueur ; son miroir, large de 6,5 m, doit rester sous moins 223 °C pour voir les galaxies les plus faibles. Voilà la raison d’un endroit si lointain : près de la Terre, qui est chaude elle aussi, aucun parasol ne pourrait tout cacher à la fois.",
+        "es": "¿Por qué tan frío? Webb mira la luz infrarroja, es decir, el calor. Un telescopio tibio quedaría deslumbrado por su propio brillo; su espejo, de 6,5 m de ancho, debe permanecer por debajo de menos 223 °C para ver las galaxias más débiles. Esa es la razón de un lugar tan lejano: cerca de la Tierra, que también es cálida, ninguna sombrilla podría taparlo todo a la vez.",
+        "pt-BR": "Por que tão frio? O Webb olha a luz infravermelha, ou seja, o calor. Um telescópio morno ficaria ofuscado pelo próprio brilho; seu espelho, com 6,5 m de largura, precisa ficar abaixo de menos 223 °C para ver as galáxias mais fracas. Essa é a razão de um lugar tão distante: perto da Terra, que também é quente, nenhum guarda-sol poderia esconder tudo ao mesmo tempo."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the dates and distances come from the JPL Horizons trajectory. From February 2022 to July 2031, on this trajectory, Webb stays between 1.20 and 1.75 million km from the Earth. The temperatures and sizes are NASA’s. L2 itself is a point in empty space: there is nothing there to see, and Galaxy does not draw it.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les dates et les distances viennent de la trajectoire de JPL Horizons. De février 2022 à juillet 2031, sur cette trajectoire, Webb reste entre 1,20 et 1,75 million de km de la Terre. Les températures et les dimensions sont celles de la NASA. L2 lui-même est un point dans le vide : il n’y a rien à y voir, et Galaxy ne le dessine pas.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las fechas y las distancias vienen de la trayectoria de JPL Horizons. De febrero de 2022 a julio de 2031, en esta trayectoria, Webb permanece entre 1,20 y 1,75 millones de km de la Tierra. Las temperaturas y las dimensiones son de la NASA. El propio L2 es un punto en el vacío: allí no hay nada que ver, y Galaxy no lo dibuja.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as datas e as distâncias vêm da trajetória do JPL Horizons. De fevereiro de 2022 a julho de 2031, nessa trajetória, o Webb fica entre 1,20 e 1,75 milhão de km da Terra. As temperaturas e as dimensões são da NASA. O próprio L2 é um ponto no vazio: não há nada para ver lá, e o Galaxy não o desenha."
+      }
+    }
+  ]
+}

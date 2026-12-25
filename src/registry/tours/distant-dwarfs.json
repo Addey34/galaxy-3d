@@ -1,0 +1,77 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "distant-dwarfs",
+  "title": {
+    "en": "Orcus, Quaoar and Gonggong, worlds never visited",
+    "fr": "Orcus, Quaoar et Gonggong, jamais visités",
+    "es": "Orcus, Quaoar y Gonggong, nunca visitados",
+    "pt-BR": "Orcus, Quaoar e Gonggong, nunca visitados"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-25T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "orcus",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Orcus, 48 times as far from the Sun as we are. It is nicknamed the anti-Pluto: like Pluto, it goes twice around the Sun while Neptune goes three times, but always on the opposite side. In 1989 Pluto was at its closest to the Sun; in 2019 it was Orcus that was at its farthest. It even has its own big moon, Vanth, which Galaxy does not draw.",
+        "fr": "Orcus, 48 fois plus loin du Soleil que nous. On le surnomme l’anti-Pluton : comme Pluton, il fait deux fois le tour du Soleil pendant que Neptune en fait trois, mais toujours du côté opposé. En 1989, Pluton était au plus près du Soleil ; en 2019, c’est Orcus qui était au plus loin. Il a même sa grosse lune, Vanth, que Galaxy ne dessine pas.",
+        "es": "Orcus, 48 veces más lejos del Sol que nosotros. Lo apodan el anti-Plutón: como Plutón, da dos vueltas al Sol mientras Neptuno da tres, pero siempre en el lado opuesto. En 1989, Plutón estaba en su punto más cercano al Sol; en 2019, era Orcus el que estaba en el más lejano. Hasta tiene su propia luna grande, Vanth, que Galaxy no dibuja.",
+        "pt-BR": "Orcus, 48 vezes mais longe do Sol do que nós. É apelidado de anti-Plutão: como Plutão, ele dá duas voltas no Sol enquanto Netuno dá três, mas sempre do lado oposto. Em 1989, Plutão estava no ponto mais próximo do Sol; em 2019, era Orcus que estava no mais distante. Ele tem até a sua própria lua grande, Vanth, que o Galaxy não desenha."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "quaoar",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Quaoar, about 1,100 km across, 43 times as far as we are. In 2023 a surprise: it has a ring, detected by ESA’s Cheops satellite and by telescopes on the ground when a star passed behind it. The ring lies almost seven and a half times the radius of Quaoar from its centre. At that distance the dust should have gathered into a moon within a few decades. Nobody knows why it has not.",
+        "fr": "Quaoar, environ 1 100 km de large, 43 fois plus loin que nous. En 2023, une surprise : il a un anneau, repéré par le satellite Cheops de l’ESA et par des télescopes au sol quand une étoile est passée derrière lui. L’anneau est à presque sept fois et demie le rayon de Quaoar. À cette distance, la poussière aurait dû se rassembler en une lune en quelques dizaines d’années. Personne ne sait pourquoi elle ne l’a pas fait.",
+        "es": "Quaoar, de unos 1 100 km de ancho, 43 veces más lejos que nosotros. En 2023, una sorpresa: tiene un anillo, detectado por el satélite Cheops de la ESA y por telescopios en tierra cuando una estrella pasó por detrás. El anillo está a casi siete veces y media el radio de Quaoar. A esa distancia, el polvo debería haberse reunido en una luna en unas décadas. Nadie sabe por qué no lo ha hecho.",
+        "pt-BR": "Quaoar, com cerca de 1 100 km de largura, 43 vezes mais longe do que nós. Em 2023, uma surpresa: ele tem um anel, detectado pelo satélite Cheops da ESA e por telescópios em terra quando uma estrela passou por trás dele. O anel fica a quase sete vezes e meia o raio de Quaoar. A essa distância, a poeira deveria ter se juntado em uma lua em algumas décadas. Ninguém sabe por que isso não aconteceu."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "gonggong",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Gonggong, about 1,230 km across. Today it is 90 times as far from the Sun as we are, and sunlight takes more than 12 hours to reach it. One year here lasts some 550 of ours, on a very stretched orbit, from 33 to 101 times our distance. In 2019 its discoverers asked the public to choose its name: that of a Chinese water god who caused floods and tilted the Earth.",
+        "fr": "Gonggong, environ 1 230 km de large. Il est aujourd’hui 90 fois plus loin du Soleil que nous, et la lumière du Soleil met plus de 12 heures à l’atteindre. Une année y dure quelque 550 des nôtres, sur une orbite très étirée, de 33 à 101 fois notre distance. En 2019, ses découvreurs ont demandé au public de choisir son nom : celui d’un dieu chinois de l’eau, qui causa des inondations et fit pencher la Terre.",
+        "es": "Gonggong, de unos 1 230 km de ancho. Hoy está 90 veces más lejos del Sol que nosotros, y la luz del Sol tarda más de 12 horas en llegar. Un año aquí dura unos 550 de los nuestros, en una órbita muy alargada, de 33 a 101 veces nuestra distancia. En 2019, sus descubridores pidieron al público que eligiera su nombre: el de un dios chino del agua que causó inundaciones e inclinó la Tierra.",
+        "pt-BR": "Gonggong, com cerca de 1 230 km de largura. Hoje ele está 90 vezes mais longe do Sol do que nós, e a luz do Sol leva mais de 12 horas para chegar lá. Um ano aqui dura uns 550 dos nossos, em uma órbita muito alongada, de 33 a 101 vezes a nossa distância. Em 2019, seus descobridores pediram ao público que escolhesse o nome: o de um deus chinês da água que causou inundações e inclinou a Terra."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances are those of 25 December 2026. No probe has ever come near these three worlds, and no picture shows what their ground looks like. So their surfaces here are invented, and the ring of Quaoar and the moons of all three are not drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances sont celles du 25 décembre 2026. Aucune sonde ne s’est jamais approchée de ces trois mondes, et aucune image ne montre à quoi ressemble leur sol. Leurs surfaces sont donc inventées ici, et ni l’anneau de Quaoar ni les lunes des trois ne sont dessinés.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias son las del 25 de diciembre de 2026. Ninguna sonda se ha acercado nunca a estos tres mundos, y ninguna imagen muestra cómo es su suelo. Por eso sus superficies aquí son inventadas, y no se dibujan ni el anillo de Quaoar ni las lunas de los tres.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias são as de 25 de dezembro de 2026. Nenhuma sonda jamais chegou perto destes três mundos, e nenhuma imagem mostra como é o seu solo. Por isso suas superfícies aqui são inventadas, e não são desenhados nem o anel de Quaoar nem as luas dos três."
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-24T15:46:53.435Z",
+  "generatedAt": "2026-12-25T00:42:26.365Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -3967,6 +3967,16 @@
       "sampleCount": 9,
       "segmentOf": "stardust",
       "flyby": true
+    },
+    "apophis-earth": {
+      "file": "apophis-earth.aec5186261e9.bin",
+      "target": "99942;",
+      "center": "earth",
+      "startJdTdb": 2462235.5,
+      "stepDays": 0.16666666666666666,
+      "sampleCount": 61,
+      "segmentOf": "apophis",
+      "approach": true
     }
   }
 }

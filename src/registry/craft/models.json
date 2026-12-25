@@ -45,6 +45,14 @@
     },
     {
       "id": "jwst-b",
+      "sunFacing": {
+        "axis": [0, -1, 0],
+        "source": {
+          "name": "NASA Webb sunshield: always between the Sun/Earth/Moon and the telescope",
+          "url": "https://science.nasa.gov/mission/webb/webbs-sunshield/",
+          "asOf": "2026-12-25"
+        }
+      },
       "targets": [
         "jwst"
       ],
@@ -292,6 +300,14 @@
     },
     {
       "id": "parker-solar-probe",
+      "sunFacing": {
+        "axis": [0, 0, -1],
+        "source": {
+          "name": "NASA, Parker Solar Probe: the heat shield faces the Sun",
+          "url": "https://www.nasa.gov/science-research/heliophysics/traveling-to-the-sun-why-wont-parker-solar-probe-melt/",
+          "asOf": "2026-12-25"
+        }
+      },
       "targets": [
         "parker-solar-probe"
       ],
@@ -596,6 +612,14 @@
     },
     {
       "id": "messenger",
+      "sunFacing": {
+        "axis": [1, 0, 0],
+        "source": {
+          "name": "JHU APL, MESSENGER spacecraft: keeps its sunshade pointed at the Sun",
+          "url": "https://messenger.jhuapl.edu/About/Spacecraft-and-Instruments.html",
+          "asOf": "2026-12-25"
+        }
+      },
       "targets": [
         "messenger"
       ],

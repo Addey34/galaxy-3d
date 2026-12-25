@@ -49,6 +49,14 @@ export interface TourCatalogueEntry {
   readonly crafts: readonly string[];
   /** Ce que la visite demande et que l'immersion ne reproduit pas (vide : elle se joue entière dans un casque). */
   readonly xrLimits: readonly StaticXRLimit[];
+  /** Le titre du groupe que cette visite OUVRE dans le sélecteur ; absent pour les suivantes du groupe. */
+  readonly section?: LocalizedText;
+}
+
+/** Un groupe du sélecteur, déclaré dans `order.json` : il commence à `from` et court jusqu'au groupe suivant. */
+export interface TourSection {
+  readonly from: string;
+  readonly title: LocalizedText;
 }
 
 /** Les corps rejoints et les lieux visités par une fiche, lus dans ses étapes. */
@@ -114,19 +122,43 @@ export function orderTourRecords<T extends { readonly id: string }>(
   return order.map((id) => byId.get(id)!);
 }
 
+/**
+ * Les groupes du sélecteur, par visite d'ouverture. Refuse un groupe qui ne commence nulle part, deux groupes au
+ * même endroit, des groupes hors de l'ordre des visites, ou des visites avant le premier groupe.
+ */
+function sectionStarts(
+  sections: readonly TourSection[],
+  order: readonly string[]
+): Map<string, LocalizedText> {
+  const positions = sections.map((section) => order.indexOf(section.from));
+  if (
+    sections.length > 0 &&
+    (positions[0] !== 0 ||
+      positions.some((at, i) => i > 0 && at <= positions[i - 1]!))
+  )
+    throw new Error('registre des visites : groupes du sélecteur incohérents');
+  return new Map(sections.map(({ from, title }) => [from, title]));
+}
+
 export function buildTourCatalogue(
   records: readonly {
     readonly id: string;
     readonly title: LocalizedText;
     readonly steps?: readonly unknown[];
   }[],
-  order: readonly string[]
+  order: readonly string[],
+  sections: readonly TourSection[] = []
 ): TourCatalogueEntry[] {
-  return orderTourRecords(records, order).map(({ id, title, steps }) => ({
-    id,
-    title,
-    ...tourReach(steps ?? []),
-    crafts: tourCrafts(steps ?? []),
-    xrLimits: tourXRLimits(steps ?? []),
-  }));
+  const starts = sectionStarts(sections, order);
+  return orderTourRecords(records, order).map(({ id, title, steps }) => {
+    const section = starts.get(id);
+    return {
+      id,
+      title,
+      ...tourReach(steps ?? []),
+      crafts: tourCrafts(steps ?? []),
+      xrLimits: tourXRLimits(steps ?? []),
+      ...(section ? { section } : {}),
+    };
+  });
 }

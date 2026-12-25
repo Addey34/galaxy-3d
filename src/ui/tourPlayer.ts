@@ -146,6 +146,7 @@ export function setupTourPlayer(
   const startButton = document.createElement('button');
   startButton.type = 'button';
   startButton.className = 'stour-start';
+  startButton.setAttribute('aria-expanded', 'false');
   helpPopover.append(startButton);
 
   const picker = document.createElement('div');
@@ -153,12 +154,19 @@ export function setupTourPlayer(
   picker.hidden = true;
   // Le sélecteur lit le catalogue LÉGER (identifiant, titre dans les quatre langues), dérivé des
   // fiches au build : aucune visite n'est téléchargée avant d'être choisie.
+  // Un titre ouvre chaque groupe de visites (`sections` de `order.json`).
   const pickerButtons = tourCatalogue.map((entry) => {
+    let heading: HTMLElement | null = null;
+    if (entry.section) {
+      heading = document.createElement('h3');
+      heading.className = 'stour-picker-section';
+      picker.append(heading);
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'stour-picker-item';
     picker.append(btn);
-    return { entry, btn };
+    return { entry, btn, heading };
   });
   helpPopover.append(picker);
 
@@ -293,8 +301,10 @@ export function setupTourPlayer(
     pauseButton.textContent = t(signal.paused ? 'tours.resume' : 'tours.pause');
     nextButton.textContent = t('tours.next');
     closeButton.textContent = t('tours.close');
-    for (const { entry, btn } of pickerButtons) {
+    for (const { entry, btn, heading } of pickerButtons) {
       btn.textContent = localizedText(entry.title);
+      if (heading && entry.section)
+        heading.textContent = localizedText(entry.section);
     }
     renderOutline();
     if (active && currentScript && currentStep) render(stepIndex, currentStep);
@@ -492,6 +502,7 @@ export function setupTourPlayer(
     typeof MutationObserver === 'undefined'
       ? null
       : new MutationObserver(() => {
+          startButton.setAttribute('aria-expanded', String(!picker.hidden));
           if (picker.hidden || helpPopover.hidden) abandonPickerRequest();
         });
   pickerWatch?.observe(picker, {
@@ -869,6 +880,13 @@ export function setupTourPlayer(
 
   startButton.addEventListener('click', () => {
     picker.hidden = !picker.hidden;
+    if (picker.hidden) return;
+    // Sur petit écran c'est l'aide entière qui défile, et la liste s'ouvre sous son bouton, donc hors de vue : on y va.
+    if (getComputedStyle(helpPopover).overflowY !== 'auto') return;
+    helpPopover.scrollTop +=
+      startButton.getBoundingClientRect().top -
+      helpPopover.getBoundingClientRect().top -
+      8;
   });
   for (const { entry, btn } of pickerButtons) {
     btn.addEventListener('click', () => void request(entry.id, true));

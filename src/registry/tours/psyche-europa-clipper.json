@@ -1,0 +1,147 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "psyche-europa-clipper",
+  "title": {
+    "en": "On the way: Psyche and Europa Clipper",
+    "fr": "En route : Psyche et Europa Clipper",
+    "es": "En camino: Psyche y Europa Clipper",
+    "pt-BR": "A caminho: Psyche e Europa Clipper"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "europa-clipper",
+      "event": "flyby",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "europa-clipper",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 March 2025, 17:56:54 UTC. Here are two NASA probes on their way to a distant goal, and both have used Mars. The first is Europa Clipper, launched on 14 October 2024: it passes 4,274 km from the centre of Mars, at 11.16 km/s. Its goal is Europa, a moon of Jupiter. The gravity of Mars bends its path for free.",
+        "fr": "1er mars 2025, 17:56:54 UTC. Voici deux sondes de la NASA en route vers un but lointain, et toutes deux se sont servies de Mars. La première est Europa Clipper, lancée le 14 octobre 2024 : elle passe à 4 274 km du centre de Mars, à 11,16 km/s. Son but est Europe, une lune de Jupiter. La gravité de Mars courbe sa route gratuitement.",
+        "es": "1 de marzo de 2025, 17:56:54 UTC. Estas son dos sondas de la NASA de camino a una meta lejana, y las dos se han servido de Marte. La primera es Europa Clipper, lanzada el 14 de octubre de 2024: pasa a 4 274 km del centro de Marte, a 11,16 km/s. Su meta es Europa, una luna de Júpiter. La gravedad de Marte curva su ruta gratis.",
+        "pt-BR": "1 de março de 2025, 17:56:54 UTC. Estas são duas sondas da NASA a caminho de um objetivo distante, e as duas usaram Marte. A primeira é a Europa Clipper, lançada em 14 de outubro de 2024: ela passa a 4 274 km do centro de Marte, a 11,16 km/s. Seu objetivo é Europa, uma lua de Júpiter. A gravidade de Marte curva sua rota de graça."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "psyche-spacecraft",
+      "event": "flyby",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "psyche-spacecraft",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 May 2026, 19:28:03 UTC. The second is Psyche, launched on 13 October 2023: 8,000 km from the centre of Mars, at 5.51 km/s, half as fast as Europa Clipper. It is on its way to an asteroid that bears the same name, in the main belt between Mars and Jupiter. No probe has ever gone there.",
+        "fr": "15 mai 2026, 19:28:03 UTC. La seconde est Psyche, lancée le 13 octobre 2023 : à 8 000 km du centre de Mars, à 5,51 km/s, deux fois moins vite qu’Europa Clipper. Elle va vers un astéroïde qui porte le même nom, dans la ceinture principale, entre Mars et Jupiter. Aucune sonde n’y est jamais allée.",
+        "es": "15 de mayo de 2026, 19:28:03 UTC. La segunda es Psyche, lanzada el 13 de octubre de 2023: a 8 000 km del centro de Marte, a 5,51 km/s, la mitad de rápido que Europa Clipper. Va hacia un asteroide que lleva el mismo nombre, en el cinturón principal, entre Marte y Júpiter. Ninguna sonda ha ido nunca allí.",
+        "pt-BR": "15 de maio de 2026, 19:28:03 UTC. A segunda é a Psyche, lançada em 13 de outubro de 2023: a 8 000 km do centro de Marte, a 5,51 km/s, metade da velocidade da Europa Clipper. Ela vai para um asteroide que tem o mesmo nome, no cinturão principal, entre Marte e Júpiter. Nenhuma sonda jamais foi lá."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "europa-clipper",
+      "event": "flyby",
+      "body": "earth"
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "europa-clipper",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 December 2026, 20:14:12 UTC. Europa Clipper comes back to the Earth to pick up speed: 9,603 km from its centre, at 14.72 km/s. It is the last push before the long climb to Jupiter. From the probe, the Earth shows a crescent: it is arriving from the night side.",
+        "fr": "3 décembre 2026, 20:14:12 UTC. Europa Clipper revient près de la Terre pour prendre de la vitesse : à 9 603 km de son centre, à 14,72 km/s. C’est le dernier élan avant la longue montée vers Jupiter. Depuis la sonde, la Terre se montre en croissant : elle passe du côté de la nuit.",
+        "es": "3 de diciembre de 2026, 20:14:12 UTC. Europa Clipper vuelve cerca de la Tierra para ganar velocidad: a 9 603 km de su centro, a 14,72 km/s. Es el último impulso antes de la larga subida hacia Júpiter. Desde la sonda, la Tierra se ve en creciente: pasa por el lado de la noche.",
+        "pt-BR": "3 de dezembro de 2026, 20:14:12 UTC. A Europa Clipper volta para perto da Terra para ganhar velocidade: a 9 603 km do seu centro, a 14,72 km/s. É o último impulso antes da longa subida até Júpiter. Da sonda, a Terra aparece em crescente: ela passa pelo lado da noite."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-25T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "psyche",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 December 2026. The asteroid Psyche, 280 km by 232 km. NASA thinks it is made of rock and metal, with metal filling 30 to 60 % of its volume: perhaps the heart of a small planet that never finished. Its shape comes from telescopes. The probe is still 230 million km away; it is due to begin its work there in August 2029.",
+        "fr": "25 décembre 2026. L’astéroïde Psyché, 280 km sur 232 km. La NASA le pense fait de roche et de métal, le métal occupant 30 à 60 % de son volume : peut-être le cœur d’une petite planète jamais terminée. Sa forme vient de télescopes. La sonde en est encore à 230 millions de km ; elle doit y commencer son travail en août 2029.",
+        "es": "25 de diciembre de 2026. El asteroide Psique, de 280 km por 232 km. La NASA cree que está hecho de roca y metal, y que el metal ocupa del 30 al 60 % de su volumen: quizá el corazón de un pequeño planeta nunca terminado. Su forma viene de telescopios. La sonda aún está a 230 millones de km; debe empezar allí su trabajo en agosto de 2029.",
+        "pt-BR": "25 de dezembro de 2026. O asteroide Psique, com 280 km por 232 km. A NASA acredita que ele é feito de rocha e metal, com o metal ocupando de 30 a 60 % do seu volume: talvez o coração de um pequeno planeta que nunca terminou. Sua forma vem de telescópios. A sonda ainda está a 230 milhões de km; ela deve começar seu trabalho lá em agosto de 2029."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "europa-clipper",
+      "event": "orbit-insertion",
+      "body": "jupiter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "europa-clipper",
+      "distanceRadii": 11
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 April 2030, 09:17:00 UTC: an appointment, not a memory. This is the moment when, on the planned trajectory, Jupiter will hold Europa Clipper: 802,904 km from its centre, at 17.76 km/s, while its engine brakes for six hours. The real day may still shift a little.",
+        "fr": "11 avril 2030, 09:17:00 UTC : un rendez-vous, pas un souvenir. C’est l’instant où, sur la trajectoire prévue, Jupiter retiendra Europa Clipper : à 802 904 km de son centre, à 17,76 km/s, pendant que son moteur freine durant six heures. Le vrai jour peut encore bouger un peu.",
+        "es": "11 de abril de 2030, 09:17:00 UTC: una cita, no un recuerdo. Es el instante en que, en la trayectoria prevista, Júpiter retendrá a Europa Clipper: a 802 904 km de su centro, a 17,76 km/s, mientras su motor frena durante seis horas. El día real aún puede cambiar un poco.",
+        "pt-BR": "11 de abril de 2030, 09:17:00 UTC: um encontro marcado, não uma lembrança. É o instante em que, na trajetória prevista, Júpiter vai segurar a Europa Clipper: a 802 904 km do seu centro, a 17,76 km/s, enquanto seu motor freia durante seis horas. O dia real ainda pode mudar um pouco."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "europa",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Europa, the goal. Rather than go into orbit around it, where the radiation of Jupiter would wear it out, the probe will turn around Jupiter and pass close to Europa 49 times. With its solar panels open it measures more than 30 m, like a basketball court. Its question: could the ocean under this ice support life?",
+        "fr": "Europe, le but. Plutôt que de se mettre en orbite autour d’elle, où les radiations de Jupiter l’useraient, la sonde tournera autour de Jupiter et passera 49 fois tout près d’Europe. Panneaux solaires ouverts, elle mesure plus de 30 m, comme un terrain de basket. Sa question : l’océan sous cette glace pourrait-il abriter la vie ?",
+        "es": "Europa, la meta. En vez de entrar en órbita a su alrededor, donde la radiación de Júpiter la desgastaría, la sonda girará alrededor de Júpiter y pasará 49 veces muy cerca de Europa. Con los paneles solares abiertos mide más de 30 m, como una cancha de baloncesto. Su pregunta: ¿podría el océano bajo este hielo albergar vida?",
+        "pt-BR": "Europa, o objetivo. Em vez de entrar em órbita dela, onde a radiação de Júpiter a desgastaria, a sonda vai girar em torno de Júpiter e passar 49 vezes bem perto de Europa. Com os painéis solares abertos, ela mede mais de 30 m, como uma quadra de basquete. Sua pergunta: o oceano sob este gelo poderia abrigar vida?"
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the three flybys have taken place, and their instants, distances and speeds come from the JPL Horizons trajectories. The arrival at Jupiter is a forecast. The path of Psyche that JPL publishes stops on 27 February 2029, before the arrival. Galaxy has no 3D model of either probe, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les trois survols ont eu lieu, et leurs instants, distances et vitesses viennent des trajectoires de JPL Horizons. L’arrivée à Jupiter est une prévision. La route de Psyche que publie le JPL s’arrête le 27 février 2029, avant l’arrivée. Galaxy n’a pas de modèle 3D de ces deux sondes, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los tres sobrevuelos ya ocurrieron, y sus instantes, distancias y velocidades vienen de las trayectorias de JPL Horizons. La llegada a Júpiter es una previsión. La ruta de Psyche que publica el JPL termina el 27 de febrero de 2029, antes de la llegada. Galaxy no tiene un modelo 3D de estas dos sondas, así que no se dibuja ninguno.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os três sobrevoos já aconteceram, e seus instantes, distâncias e velocidades vêm das trajetórias do JPL Horizons. A chegada a Júpiter é uma previsão. A rota da Psyche que o JPL publica termina em 27 de fevereiro de 2029, antes da chegada. O Galaxy não tem modelo 3D de nenhuma das duas sondas, então nenhum é desenhado."
+      }
+    }
+  ]
+}
