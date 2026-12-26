@@ -217,7 +217,8 @@ def read_fits(path):
     while True:
         card = b[o : o + 80].decode("latin1")
         o += 80
-        if card.startswith("END"):
+        # Le mot-clé ENTIER : L'LORRI porte aussi `END_S` et `END_F`, et s'arrêter là lisait l'en-tête comme des pixels.
+        if card[:8].strip() == "END":
             break
         if "=" in card[:10]:
             k, v = card[:8].strip(), card[10:].split("/")[0].strip().strip("'").strip()
@@ -227,6 +228,21 @@ def read_fits(path):
     dt = {-32: ">f4", -64: ">f8", 16: ">i2", 32: ">i4", 8: "u1"}[bitpix]
     a = np.frombuffer(b, dtype=dt, count=w * h, offset=o).reshape(h, w).astype(np.float64)
     return a * float(cards.get("BSCALE", 1)) + float(cards.get("BZERO", 0))
+
+
+def fits_label(path):
+    """L'heure et la pose d'un FITS qui porte sa géométrie en tête (L'LORRI de Lucy, 2026-12-26), aux noms PDS3 que lit
+    `geometry` : l'étiquette PDS4 voisine ne redit pas l'orientation."""
+    with open(path, "rb") as f:
+        head = f.read(2880 * 16).decode("latin1")
+    cards = {}
+    for o in range(0, len(head), 80):
+        card = head[o : o + 80]
+        if card[:8].strip() == "END":
+            break
+        if card[8:10] == "= ":
+            cards.setdefault(card[:8].strip(), card[10:].split(" /")[0].strip().strip("'").strip())
+    return dict(START_TIME=cards["STARTUTC"], EXPOSURE_DURATION=f"{cards['EXPTIME']} <s>")
 
 
 def read_label(path):
@@ -304,6 +320,9 @@ def load_frame(target, name):
     if target["imageFormat"] == "fits":
         a = read_fits(os.path.join(d, name + target["imageSuffix"]))
         return a, (0, 0), read_label(os.path.join(d, name + target["labelSuffix"]))
+    if target["imageFormat"] == "fits-header":
+        path = os.path.join(d, name + target["imageSuffix"])
+        return read_fits(path), (0, 0), fits_label(path)
     if target["imageFormat"] == "pds3":
         return read_pds3(os.path.join(d, name + target["imageSuffix"]))
     if target["imageFormat"] == "pds3-detached":

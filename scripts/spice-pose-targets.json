@@ -638,6 +638,89 @@
         "weightByResolution": true,
         "maskNoData": true
       }
+    },
+    "donaldjohanson-lucy": {
+      "$comment": "Donaldjohanson vu par Lucy, 2025-04-20 (NASA PDS, domaine public ; passage à 962 km à 17 h 51 min 16 s, suivi arrêté 40 s avant). Images L'LORRI partiellement traitées, non étalonnées : seuls les contrastes comptent. Groupe A : approche, phase 6° à 0,3° puis 6°, 31 à 13 m/px. Groupe B : phase 16° à 46°, 9 à 5,5 m/px. Axes lus dans le FITS (PA_XINST = direction de NAXIS1, PA_YINST = NAXIS2). Vérité : DONALDJOHANSON_FIXED (PCK v12, Mottola et Preusker, repère du modèle de forme livré).",
+      "body": "donaldjohanson",
+      "naifBody": "20052246",
+      "spacecraft": "-49",
+      "camera": {
+        "instrument": "-49301",
+        "lines": 1024,
+        "samples": 1024,
+        "lineAxis": "+Y",
+        "sampleAxis": "+X"
+      },
+      "kernelBase": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/",
+      "kernels": [
+        "lsk/naif0012.tls",
+        "pck/pck00010.tpc",
+        "pck/donaldjohanson_v12.tpc",
+        "fk/lucy_v14.tf",
+        "ik/lcy_lorri_v04.ti",
+        "sclk/lucy_sclkscet_00040.tsc",
+        "spk/de440s.bsp",
+        "spk/lcy_200101_500103_250610_donj_v1.bsp",
+        "spk/lcy_211016_330313_260731_v3.bsp",
+        "ck/lcy_sc_rel_250414_250421_v02.bc",
+        "ck/lcy_ipp_rel_250414_250421_v02.bc"
+      ],
+      "imageBase": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_donaldjohanson_partially_processed-v1.0/",
+      "images": [
+        "lor_0798443051_04585_00001_1x1_sci_03",
+        "lor_0798443233_04594_00001_1x1_sci_03",
+        "lor_0798443282_04598_00027_1x1_sci_03"
+      ],
+      "imageSuffix": ".fit",
+      "imageFormat": "fits-header",
+      "truthFrame": "DONALDJOHANSON_FIXED",
+      "search": {
+        "coarseBin": [
+          8,
+          8
+        ],
+        "fineBin": [
+          4,
+          4
+        ],
+        "coarseSigma": 1,
+        "fineSigma": 1,
+        "maxShiftPx": [
+          200,
+          200
+        ]
+      },
+      "map": {
+        "images": [
+          "lor_0798442875_04580_00001_1x1_sci_03",
+          "lor_0798443007_04763_00001_1x1_sci_03",
+          "lor_0798443051_04585_00001_1x1_sci_03",
+          "lor_0798443115_04765_00001_1x1_sci_03",
+          "lor_0798443132_04767_00001_1x1_sci_03",
+          "lor_0798443152_04589_00001_1x1_sci_03",
+          "lor_0798443161_04591_00001_1x1_sci_03",
+          "lor_0798443163_04591_00003_1x1_sci_03",
+          "lor_0798443233_04594_00001_1x1_sci_03",
+          "lor_0798443242_04596_00001_1x1_sci_03",
+          "lor_0798443262_04598_00007_1x1_sci_03",
+          "lor_0798443272_04598_00017_1x1_sci_03",
+          "lor_0798443282_04598_00027_1x1_sci_03",
+          "lor_0798443290_04598_00035_1x1_sci_03",
+          "lor_0798443299_04598_00044_1x1_sci_03",
+          "lor_0798443306_04598_00051_1x1_sci_03",
+          "lor_0798443311_04598_00056_1x1_sci_03"
+        ],
+        "splitTime": "2025-04-20T17:49:00",
+        "mosaicPhase": [
+          16,
+          50
+        ],
+        "texture": "detail",
+        "limbPx": 6,
+        "maxAngle": 65,
+        "weightByResolution": true,
+        "maskNoData": true
+      }
     }
   }
 }
