@@ -163,6 +163,9 @@ export const DETAIL = {
   perihelionFromElements: { message: 'detail.perihelionFromElements' },
   afterDartImpact: { message: 'detail.afterDartImpact' },
   separationAfterDartImpact: { message: 'detail.separationAfterDartImpact' },
+  siderealPeriodFromEphemeris: {
+    message: 'detail.siderealPeriodFromEphemeris',
+  },
 } as const satisfies Record<string, { message: CardMessageKey }>;
 
 /**

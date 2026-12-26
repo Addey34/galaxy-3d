@@ -10006,7 +10006,21 @@ Depuis le 2026-12-26, Hauméa n'est plus une boule. Le 21 janvier 2017 elle est 
 
 **Ce que l'ellipsoïde ne dit pas** : vue de profil, cette forme varie d'environ 0,24 magnitude par tour quand Hubble en a mesuré 0,32 en 2009 ; les articles l'attribuent à une tache sombre et à la façon dont la glace renvoie la lumière, que Galaxy ne dessine pas. Et Hauméa pourrait être pincée aux deux bouts (Staelen et al. 2026) : le passage de mai 2026 devait trancher, aucun résultat n'était publié le 2026-12-26.
 
-**Ce qu'on ne sait pas, et que la fiche dit** : le SENS de la rotation. Galaxy suit celui des lunes. La période laisse une incertitude d'environ un degré par an sur la face montrée. Les lunes Hi'iaka et Namaka ne sont pas dessinées : Horizons ne les sert pas.
+**Ce qu'on ne sait pas, et que la fiche dit** : le SENS de la rotation. Galaxy suit celui des lunes. La période laisse une incertitude d'environ un degré par an sur la face montrée.
+
+### Hi'iaka et Namaka, deux lunes qu'Horizons ne sert pas
+
+Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphéméride ; Proudfoot et al. (2024) en joignent une à leur article, une place dans le ciel toutes les huit heures de 2005 à 2036, avec son incertitude. `pnpm moons:published` télécharge cette table et y ajuste l'ellipse que l'application sait propager, en appelant la fonction LIVRÉE (`core/kepler.ts`), si bien que l'écart annoncé est celui de la scène.
+
+**Une ellipse qui pivote** (`OrbitalElements.precession`). Hauméa est si aplatie qu'une orbite proche ne reste pas la même : le péricentre avance dans son plan, puis le plan tourne autour de l'axe d'Hauméa, à vitesse constante. L'axe n'est pas ajusté, c'est le pôle publié par le même article ; les deux vitesses le sont. `periodDays` va d'un péricentre au suivant, et la période affichée est sidérale, calculée à part. Pour Namaka les deux vitesses se retranchent : le plan fait un tour en 48 ans, et le point le plus proche aussi en 50 ans, vu des étoiles (et non en 25, ce qu'on lit si l'on oublie que le plan recule).
+
+**L'écart, publié sur la fiche** (`publishedOrbit`, `config/publishedOrbits.json`) : 309 km en moyenne pour Hi'iaka et 651 pour Namaka, de 2005 à 2029, contre 207 et 337 km d'incertitude dans l'article même. La phrase nomme l'article et non Horizons. Après 2029 l'article ne tient plus Namaka à mieux que 3 000 km : la fiche dit alors que l'écart n'est pas mesuré.
+
+**Un témoin indépendant** : Ortiz et al. (2026) annoncent Hi'iaka à (-0,03″ ; +1,02″) d'Hauméa le 4 mai 2026 à 20 h 16 UTC. L'orbite ajustée sur l'autre article la met à (-0,029″ ; +1,038″) (`config/publishedOrbits.test.ts`).
+
+**Hi'iaka est un œuf** de 480 × 360 × 286 km, mesuré par une étoile en avril 2021 (Fernández-Valenzuela et al. 2025). Son axe est SUPPOSÉ être celui d'Hauméa, ce que la mesure appuie, et la face qu'elle montre est arbitraire : 0,02 heure d'incertitude sur 9,68 fait perdre la phase en quelques mois. **Namaka n'a pas de taille** : un seul télescope l'a vue passer devant une étoile, le 16 mars 2025, ce qui ne donne qu'une limite basse de 83 ± 2 km (Rommel et al. 2025). Elle est dessinée avec un rayon de travail de 75 km, celui que Proudfoot et al. citent, et la fiche dit que c'est une estimation.
+
+**Chercher sans accent.** En ajoutant Hiʻiaka, la liste des mondes s'est révélée sourde aux accents : « eris » ne trouvait pas Éris, ni « cerbere » Cerbère (24 noms en français, 21 en portugais, 15 en espagnol). `matchesQuery` (`ui/bodyPalette.ts`) passe désormais par `core/textFold`, comme la recherche universelle.
 
 ## Les géantes en couleur naturelle
 

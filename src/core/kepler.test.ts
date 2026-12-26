@@ -141,6 +141,82 @@ describe('keplerianPositionEcliptic', () => {
   });
 });
 
+describe('une ellipse qui pivote (`precession`)', () => {
+  const DEG = Math.PI / 180;
+  const epoch = new Date('2020-01-01T00:00:00Z');
+  const still = {
+    semiMajorAxisAU: 1,
+    eccentricity: 0.2,
+    inclinationRad: 30 * DEG,
+    ascendingNodeRad: 40 * DEG,
+    argPerihelionRad: 50 * DEG,
+    meanAnomalyAtEpochRad: 0,
+    epoch,
+    periodDays: 20,
+  };
+  /** Autour du pôle de l'écliptique, tourner le plan revient à avancer le nœud : la formule classique sert de témoin. */
+  const drifting = {
+    ...still,
+    precession: {
+      poleLongitudeRad: 0,
+      poleLatitudeRad: Math.PI / 2,
+      nodeRadPerYear: -7 * DEG,
+      periapsisRadPerYear: 14 * DEG,
+    },
+  };
+
+  it('ne change rien à la date des éléments', () => {
+    const [a, b] = [still, drifting].map((el) =>
+      keplerianPositionEcliptic(el, epoch)
+    );
+    for (const axis of ['x', 'y', 'z'] as const)
+      expect(b![axis]).toBeCloseTo(a![axis], 12);
+  });
+
+  it('vaut, dix ans après, l’ellipse dont le nœud et le péricentre ont avancé', () => {
+    const date = new Date(epoch.getTime() + 10 * 365.25 * 86_400_000);
+    const moved = keplerianPositionEcliptic(drifting, date);
+    const expected = keplerianPositionEcliptic(
+      {
+        ...still,
+        ascendingNodeRad: (40 - 70) * DEG,
+        argPerihelionRad: (50 + 140) * DEG,
+      },
+      date
+    );
+    for (const axis of ['x', 'y', 'z'] as const)
+      expect(moved[axis]).toBeCloseTo(expected[axis], 10);
+  });
+
+  it('garde l’inclinaison sur un axe quelconque', () => {
+    const pole = { lon: 283 * DEG, lat: 13 * DEG };
+    const el = {
+      ...still,
+      precession: {
+        poleLongitudeRad: pole.lon,
+        poleLatitudeRad: pole.lat,
+        nodeRadPerYear: 1,
+        periapsisRadPerYear: 0,
+      },
+    };
+    const height = (years: number): number => {
+      // Au péricentre à chaque fois : un nombre entier de tours.
+      const days = Math.round((years * 365.25) / 20) * 20;
+      const p = keplerianPositionEcliptic(
+        el,
+        new Date(epoch.getTime() + days * 86_400_000)
+      );
+      return (
+        p.x * Math.cos(pole.lat) * Math.cos(pole.lon) +
+        p.y * Math.cos(pole.lat) * Math.sin(pole.lon) +
+        p.z * Math.sin(pole.lat)
+      );
+    };
+    for (const years of [1, 3, 8])
+      expect(height(years)).toBeCloseTo(height(0), 10);
+  });
+});
+
 describe('solveHyperbolicKepler', () => {
   it('satisfies M = e·sinh(F) − F from near-parabolic to strongly hyperbolic', () => {
     for (const e of [1.0001, 1.2, 3.36, 6.14, 20]) {

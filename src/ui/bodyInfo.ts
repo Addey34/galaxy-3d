@@ -217,6 +217,8 @@ export interface PositionProvenanceView {
   stamp: TemporalStamp;
   /** Écart moyen mesuré à Horizons sur la fenêtre la plus étroite qui contient la date. */
   error: MeasuredWindow | null;
+  /** L'écart est alors mesuré à l'éphéméride de cet article, pas à Horizons. */
+  article?: string;
 }
 
 /**
@@ -289,7 +291,8 @@ export function formatPositionProvenance(view: PositionProvenanceView): {
   const diameters = diametersOff(view.error);
   return {
     source: parts.join(' · '),
-    error: t('position.error', {
+    error: t(view.article ? 'position.error.published' : 'position.error', {
+      article: view.article ?? '',
       distance: `${value.toLocaleString(intlLocale(), { maximumSignificantDigits: 2 })} ${unit}`,
       from,
       to,

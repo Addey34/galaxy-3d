@@ -65,9 +65,22 @@ function sourceName(source: { path: string; url: string }): string | null {
     const arxiv = source.url.match(
       /^https:\/\/arxiv\.org\/abs\/([\d.]+|[a-z-]+\/\d{7})$/
     )?.[1];
-    return arxiv ? `arXiv:${arxiv}` : null;
+    const pmc = pubMedCentralId(source.url);
+    return arxiv ? `arXiv:${arxiv}` : pmc && `PubMed Central ${pmc}`;
   }
   return SOURCE_NAMES[section] ?? null;
+}
+
+/** L'article que le relevé lit par l'interface du NCBI : son identifiant, que porte aussi sa page lisible. */
+const pubMedCentralId = (url: string): string | null => {
+  const id = url.match(/\/efetch\.fcgi\?db=pmc&id=(\d+)&/)?.[1];
+  return id ? `PMC${id}` : null;
+};
+
+/** L'adresse à donner au lecteur : la page de l'article, jamais l'interface pour machines. */
+function sourceHref(source: { url: string }): string {
+  const pmc = pubMedCentralId(source.url);
+  return pmc ? `https://pmc.ncbi.nlm.nih.gov/articles/${pmc}/` : source.url;
 }
 
 const EXCLUSION_TEXT: Record<DisplayAlbedoExclusionKind, DocText> = {
@@ -167,7 +180,7 @@ export function brightnessSection(
             fr: 'teinte unie, couleur mesurée depuis la Terre',
             es: 'tono uniforme, color medido desde la Tierra',
             'pt-BR': 'tom uniforme, cor medida a partir da Terra',
-          })} (<a href="${escapeHtml(r.colourSource.url)}">${escapeHtml(sourceName(r.colourSource)!)}</a>)`
+          })} (<a href="${escapeHtml(sourceHref(r.colourSource))}">${escapeHtml(sourceName(r.colourSource)!)}</a>)`
         : r.rule === 'plain'
           ? L({
               en: 'plain grey, no map',
@@ -183,7 +196,7 @@ export function brightnessSection(
             });
   const sourceCell = (r: DisplayAlbedoRow): string => {
     if (r.source) {
-      const link = `<a href="${escapeHtml(r.source.url)}">${escapeHtml(sourceName(r.source)!)}</a>`;
+      const link = `<a href="${escapeHtml(sourceHref(r.source))}">${escapeHtml(sourceName(r.source)!)}</a>`;
       if (!r.measuredWith) return link;
       const other = escapeHtml(name(r.measuredWith, locale));
       return `${link} (${L({

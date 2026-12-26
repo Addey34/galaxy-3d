@@ -119,6 +119,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'o período após o impacto da DART em 26 de setembro de 2022 (11 h 55 min antes)',
   'detail.separationAfterDartImpact':
     'a distância média entre os dois centros logo após o impacto da DART (1,189 km antes)',
+  'detail.siderealPeriodFromEphemeris':
+    'calculado a partir das posições que o artigo publica',
   'fact.notYetSourced':
     'A Galaxy ainda não vinculou este valor a uma fonte primária (agência espacial, UAI, artigo publicado): por isso ele não é exibido.',
   'eclipse.name.solar.total': 'Eclipse solar total',
@@ -866,6 +868,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
     'Este mundo passou na frente de uma estrela em {date}: naquela noite foram medidos seu eixo e seu anel. Sua forma é a que melhor concorda com a sombra vista então e com as variações do seu brilho. Não se sabe em que sentido ele gira: a Galaxy o faz girar no sentido de suas luas.',
+  'bi.shapeOrigin.assumed':
+    'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Supõe-se que o seu eixo de rotação seja o de Haumea, como essa medição sugere, e não se sabe que face ela mostra numa data qualquer.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',
   'bi.shapeOrigin.ring':
     'Seu anel devolve muito pouca luz, e a imagem o mostra tão escuro quanto ele é. Esta ajuda de instrumento o clareia para que se possa vê-lo.',
@@ -933,7 +937,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'lab.card.note':
     'Peso, velocidade de escape, tamanho e tempo de luz frente a outros mundos.',
   'lab.card.unavailable':
-    'Este mundo não tem massa nem raio publicados, então não pode entrar nos experimentos de gravidade e de escalas.',
+    'O raio deste mundo não foi publicado, então ele não pode entrar nos experimentos de gravidade e de escalas.',
   'lab.loading': 'Carregando o experimento…',
   'lab.loadFailed':
     'Não foi possível carregar este experimento. Tente novamente.',

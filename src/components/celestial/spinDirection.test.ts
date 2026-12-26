@@ -392,6 +392,7 @@ describe('sens de rotation des satellites vs leur planète', () => {
     'hydra',
     'hyperion',
     'nereid',
+    'namaka',
   ]);
 
   for (const [name, cfg] of spinning) {

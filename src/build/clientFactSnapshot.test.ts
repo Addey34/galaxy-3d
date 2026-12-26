@@ -79,11 +79,13 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
     expect(Object.keys(reduced.articles)).toEqual(shaped.map(([id]) => id));
     for (const [id, { shapeOf }] of shaped)
       reduced.articles[id]!.shapeOf.forEach((shape, i) => {
-        expect(Object.keys(shape)).toEqual([
+        // Un axe supposé (Hi'iaka) arrive avec l'aveu que l'article ne le publie pas.
+        expect(Object.keys(shape).sort()).toEqual([
+          ...(shapeOf![i]!.assumedPoleOf ? ['assumedPoleOf'] : []),
           'body',
+          'occultation',
           'radiiKm',
           'rotation',
-          'occultation',
         ]);
         expect(shapeOf![i]).toMatchObject(shape);
         expect(Object.keys(shape.occultation)).toEqual(['seenAt']);

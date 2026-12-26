@@ -184,3 +184,28 @@ test('Hauméa : la fiche dit d’où vient sa forme, et son anneau s’éclairci
   await expect(assisted).toBeVisible({ timeout: 30_000 });
   await expect(assisted).not.toBeChecked();
 });
+
+/** Les lunes d'Hauméa, qu'Horizons ne sert pas : la fiche nomme l'article qui les place, et ne dit jamais « Horizons ». */
+test('Haumea’s moons say which article places them, and what is not known', async ({
+  page,
+}) => {
+  await page.goto('/?body=namaka&mode=explo&date=2026-12-26T00:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const card = page.locator('#body-info');
+  await expect(card).toContainText(
+    'Mean gap to the positions of Proudfoot et al. 2024: 650 km (2005 to 2029)',
+    { timeout: 30_000 }
+  );
+  await expect(card).not.toContainText('Horizons');
+  await expect(card).toContainText('at least about 83 kilometres wide');
+  await expect(page.locator('#shape-origin')).toBeHidden();
+
+  // Sa voisine se cherche sans l'apostrophe hawaïenne, et sa forme est mesurée.
+  await page.locator('#body-search-trigger').click();
+  await page.locator('#palette-input').fill('hiiaka');
+  await page.locator('#palette-input').press('Enter');
+  await expect(page.locator('#shape-origin')).toContainText(
+    'a star it hid on April 16, 2021',
+    { timeout: 30_000 }
+  );
+});

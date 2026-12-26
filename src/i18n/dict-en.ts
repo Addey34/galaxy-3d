@@ -557,6 +557,8 @@ export const en = {
   'position.error':
     'Mean measured gap to JPL Horizons: {distance} ({from}–{to})',
   'position.error.none': 'Gap to JPL Horizons not measured at this date',
+  'position.error.published':
+    'Mean gap to the positions of {article}: {distance} ({from} to {to})',
   'position.offset':
     'That is {times} times its diameter: at this date, the body is drawn away from its true place.',
   'weather.wind.note':

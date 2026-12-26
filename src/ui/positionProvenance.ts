@@ -16,6 +16,7 @@ import {
   measuredErrorAt,
   measuredWindows,
   positionProduct,
+  publishedWindow,
   type AccuracyRow,
 } from '@/core/positionProvenance';
 import { classifyTemporal } from '@/core/temporal';
@@ -69,12 +70,10 @@ export function setupPositionProvenance(
       return;
     }
     const date = api.orbitalMechanics.simulationDate;
-    const windows = measuredWindows(
-      rows,
-      name,
-      source,
-      cfg.frame === 'parentRelative'
-    );
+    const article = source === 'kepler' ? cfg.publishedOrbit : undefined;
+    const windows = article
+      ? [publishedWindow(article)]
+      : measuredWindows(rows, name, source, cfg.frame === 'parentRelative');
     bodyInfo.updatePosition({
       source,
       stamp: classifyTemporal(
@@ -83,6 +82,7 @@ export function setupPositionProvenance(
         new Date()
       ),
       error: measuredErrorAt(windows, date),
+      article: article?.article,
     });
   });
 }

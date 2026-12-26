@@ -32,6 +32,7 @@ type Shape = {
   readonly radiiKm: readonly number[];
   readonly rotation: Readonly<Record<string, unknown>>;
   readonly occultation: { readonly seenAt: string };
+  readonly assumedPoleOf?: string;
 };
 
 export function clientFactSnapshot(snapshot: {
@@ -69,12 +70,15 @@ export function clientFactSnapshot(snapshot: {
   for (const [id, { shapeOf }] of Object.entries(snapshot.articles))
     if (shapeOf)
       articles[id] = {
-        shapeOf: shapeOf.map(({ body, radiiKm, rotation, occultation }) => ({
-          body,
-          radiiKm,
-          rotation,
-          occultation: { seenAt: occultation.seenAt },
-        })),
+        shapeOf: shapeOf.map(
+          ({ body, radiiKm, rotation, occultation, assumedPoleOf }) => ({
+            ...(assumedPoleOf ? { assumedPoleOf } : {}),
+            body,
+            radiiKm,
+            rotation,
+            occultation: { seenAt: occultation.seenAt },
+          })
+        ),
       };
   return { naifRotation: { systems, bodies }, articles };
 }

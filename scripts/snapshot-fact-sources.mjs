@@ -1304,7 +1304,44 @@ const ARTICLES = {
       'MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)',
       "find Haumea's obliquity to be 87.1",
       'a sign error in their listed RA offsets',
+      // Les deux lunes : masses, demi-grands axes, et la table dont `generate-published-orbits.mjs` tire leurs orbites.
+      'MH 12.13-3.11 +3.22 6.65-1.52 +1.67',
+      'MN 1.18-0.25 +0.25 1.1-0.18 +0.17 Mass, Namaka (1018 kg)',
+      'aH 49371-45 +45',
+      'aN 25506-36 +36',
+      'created an ephemeris of the system',
+      'a radius of 75 km, giving a density of 650 kg m-3',
     ],
+  },
+  // HI'IAKA, mesurée par une étoile elle aussi (avril 2021). Nature répond par une page de défi : le texte est lu dans PubMed
+  // Central, par l'interface ouverte du NCBI. Son axe n'est pas publié ; l'article le trouve compatible avec celui d'Hauméa, que la
+  // scène lui donne. La face qu'elle montre n'est pas connue : le méridien origine est arbitraire.
+  'fernandez-valenzuela-2025-hiiaka': {
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12686452&retmode=xml',
+    quotes: [
+      '$$a=240\\pm 40$$',
+      '$$b=180\\pm 30$$',
+      '$$c=143\\pm 7$$',
+      'volume-equivalent diameter of 370 ? 20 km',
+      'rapid rotation (9.68 ? 0.02 hours)',
+      'aspect angle of Haumea (assumed to be that of the ring)',
+      '0.76\\pm 0.15',
+    ],
+    albedoOf: [{ body: 'hiiaka', value: 0.76, quote: '0.76\\pm 0.15' }],
+    shapeOf: [
+      {
+        body: 'hiiaka',
+        radiiKm: [240, 180, 143],
+        seenAt: '2021-04-16',
+        periodHours: 9.68,
+        poleOf: 'ortiz-2017-haumea-shape',
+      },
+    ],
+  },
+  // Namaka n'a qu'une limite basse : un seul télescope l'a vue passer devant une étoile.
+  'rommel-2025-namaka': {
+    arxiv: '2503.16142',
+    quotes: ["lower limit of 83 $\\pm$ 2 km on Namaka's diameter"],
   },
   'brown-2013-makemake': {
     arxiv: '1304.1041',
@@ -1496,6 +1533,8 @@ const ARTICLES = {
     quotes: [
       'will be only 25 degrees from maximum brightness',
       '2026-05-04 20:16 UTC',
+      // La place de Hi'iaka ce soir-là, témoin de son orbite.
+      '(RA, Dec) = (-0.03", +1.02")',
     ],
   },
   // LES ALBÉDOS QU'AUCUN RÉSUMÉ DÉJÀ CITÉ NE DONNE (2026-10-07), lus dans le texte publié.
@@ -1685,8 +1724,29 @@ function measuredShape(id, article) {
   }
   if (article.shapeOf)
     out.shapeOf = article.shapeOf.map(
-      ({ body, radiiKm, longAxisLagDeg, occultation: source }) => {
-        [...radiiKm, longAxisLagDeg].forEach(cited);
+      ({ body, radiiKm, longAxisLagDeg, occultation: source, ...rest }) => {
+        radiiKm.forEach(cited);
+        if (rest.poleOf) {
+          // Ni pôle ni phase publiés : l'axe du corps central, et un méridien arbitraire, déclaré comme tel.
+          cited(rest.periodHours);
+          const { poleRaDeg, poleDecDeg } = ARTICLES[rest.poleOf].occultationOf;
+          return {
+            body,
+            radiiKm,
+            assumedPoleOf: rest.poleOf,
+            occultation: { seenAt: rest.seenAt },
+            rotation: {
+              poleRaDeg: [poleRaDeg],
+              poleDecDeg: [poleDecDeg],
+              pmDeg: 0,
+              pmRateDegPerDay: Number(
+                ((360 * 24) / rest.periodHours).toFixed(8)
+              ),
+              pmQuadDegPerDay2: 0,
+            },
+          };
+        }
+        cited(longAxisLagDeg);
         const { body: seen, ...occultation } = ARTICLES[source].occultationOf;
         if (seen !== body) throw new Error(`${id} : occultation de ${seen}`);
         return {

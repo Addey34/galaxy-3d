@@ -19,6 +19,7 @@ import type { OverlayCoordinator } from './overlayCoordinator';
 import { BODY_GROUPS } from './bodyGroups';
 import { getAnnouncer } from './announcer';
 import type { SearchHit } from '@/core/search';
+import { fold } from '@/core/textFold';
 import type { SearchContext } from './paletteSearch';
 
 const BODY_CONFIGS = NAVIGABLE_BODIES;
@@ -62,6 +63,10 @@ interface NavItem {
   button: HTMLButtonElement;
   activate(): void;
 }
+
+/** Un monde se trouve comme on le tape sur un clavier sans accents : « eris », « haumea », « hiiaka », « steins ». */
+export const matchesQuery = (label: string, query: string): boolean =>
+  fold(label).includes(fold(query));
 
 /**
  * Noms des corps du catalogue qui méritent une entrée de palette : TOUS, sauf le fond étoilé
@@ -233,11 +238,10 @@ export function setupBodyPalette(
   const navItems = (): NavItem[] => [...bodyItems(), ...typedItems];
 
   const render = (query: string): void => {
-    const q = query.trim().toLowerCase();
     const visible: PaletteEntry[] = [];
 
     for (const entry of entries) {
-      const match = !q || entry.label.toLowerCase().includes(q);
+      const match = matchesQuery(entry.label, query);
       entry.button.hidden = !match;
       if (match) visible.push(entry);
     }

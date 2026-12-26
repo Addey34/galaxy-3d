@@ -1,6 +1,6 @@
 /**
- * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU d'un corps qu'une étoile a révélé (Hauméa, `config/articleShapes.ts`), et ce qu'on ne
- * sait pas : le sens de sa rotation. Avec, pour un anneau presque noir, la vue assistée : éteinte à chaque changement de corps et
+ * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU d'un corps qu'une étoile a révélé (Hauméa et Hi'iaka, `config/articleShapes.ts`), et ce
+ * qu'on ne sait pas : le sens de la rotation de l'une, l'axe de l'autre. Avec, pour un anneau presque noir, la vue assistée : éteinte à chaque changement de corps et
  * à la fermeture de la fiche, comme celle de l'anneau de Jupiter (`ringBlock`).
  */
 import './surfaceEditionsBlock.css';
@@ -58,13 +58,16 @@ export function setupShapeOriginBlock(
     const shape = shown ? ARTICLE_SHAPES.get(shown) : undefined;
     block.hidden = !shape;
     if (!shape) return;
-    text.textContent = t('bi.shapeOrigin', {
-      date: formatIsoDay(
-        shape.occultation.seenAt.slice(0, 10),
-        getLocale(),
-        intlLocale()
-      ),
-    });
+    text.textContent = t(
+      shape.assumedPoleOf ? 'bi.shapeOrigin.assumed' : 'bi.shapeOrigin',
+      {
+        date: formatIsoDay(
+          shape.occultation.seenAt.slice(0, 10),
+          getLocale(),
+          intlLocale()
+        ),
+      }
+    );
     ringNote.textContent = t('bi.shapeOrigin.ring');
     offer();
   };

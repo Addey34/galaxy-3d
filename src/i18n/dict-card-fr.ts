@@ -118,6 +118,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'la période après l’impact de DART du 26 septembre 2022 (11 h 55 min avant)',
   'detail.separationAfterDartImpact':
     'la distance moyenne des deux centres juste après l’impact de DART (1,189 km avant)',
+  'detail.siderealPeriodFromEphemeris':
+    'calculée depuis les positions que publie l’article',
   'fact.notYetSourced':
     'Galaxy n’a pas encore rattaché cette valeur à une source primaire (agence spatiale, UAI, article publié) : elle n’est donc pas affichée.',
   'eclipse.name.solar.total': 'Éclipse totale de Soleil',
@@ -872,6 +874,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
     'Ce monde est passé devant une étoile le {date} : son axe et son anneau ont été mesurés cette nuit-là. Sa forme est celle qui s’accorde le mieux avec l’ombre vue alors et avec les variations de son éclat. Le sens de sa rotation n’est pas connu : Galaxy le fait tourner dans le sens de ses lunes.',
+  'bi.shapeOrigin.assumed':
+    'La forme de cette lune a été mesurée grâce à une étoile qu’elle a cachée le {date} et aux variations de son éclat. Son axe de rotation est supposé être celui d’Hauméa, comme cette mesure le suggère, et la face qu’elle montre à une date donnée n’est pas connue.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',
   'bi.shapeOrigin.ring':
     'Son anneau renvoie très peu de lumière, et l’image le montre aussi sombre qu’il l’est. Cette aide d’instrument l’éclaircit pour qu’on puisse le voir.',
@@ -938,7 +942,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'lab.card.note':
     'Poids, vitesse de libération, taille et temps de lumière face aux autres mondes.',
   'lab.card.unavailable':
-    'Ce monde n’a ni masse ni rayon publiés : il ne peut pas entrer dans les expériences de gravité et d’échelles.',
+    'Le rayon de ce monde n’est pas publié : il ne peut pas entrer dans les expériences de gravité et d’échelles.',
   'lab.loading': 'Chargement de l’expérience…',
   'lab.loadFailed': 'Cette expérience n’a pas pu être chargée. Réessayez.',
   'lab.g.objectMass': 'Masse de l’objet',

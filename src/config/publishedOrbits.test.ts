@@ -1,0 +1,136 @@
+import { describe, expect, it } from 'vitest';
+import { Body } from 'astronomy-engine';
+import * as THREE from 'three';
+import { EphemerisService } from '@/core/EphemerisService';
+import { equatorialToScene } from '@/core/frames';
+import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
+import { OrbitalElementsService } from '@/core/OrbitalElementsService';
+import { BodyPositionResolver } from '@/core/BodyPositionResolver';
+import { CELESTIAL_CONFIG } from './bodies';
+import published from './publishedOrbits.json';
+import snapshot from './factSources.snapshot.json';
+
+/**
+ * LES LUNES D'HAUMÉA SONT-ELLES OÙ ON LES A PUBLIÉES ? (2026-12-26). Horizons ne les sert pas : leur orbite vient de la table d'un
+ * article (`scripts/generate-published-orbits.mjs`). Ici la position passe par le chemin livré (la fiche, le résolveur, la date
+ * où la lumière est partie), vue de la Terre, et se compare aux lignes mêmes de la table, puis à un article qui ne la cite pas.
+ */
+const DEG = Math.PI / 180;
+const AU_KM = 149_597_870.7;
+const ephemeris = new EphemerisService();
+const horizons = horizonsServiceFromDisk();
+const resolver = new BodyPositionResolver(
+  ephemeris,
+  new OrbitalElementsService(),
+  horizons,
+  new Map([
+    ['hiiaka', 'haumea'],
+    ['namaka', 'haumea'],
+  ]),
+  new Map()
+);
+const moons = CELESTIAL_CONFIG.bodies.haumea.satellites!;
+
+/** Écart de la lune à Hauméa dans le ciel de la Terre, en secondes d'arc : vers l'est, vers le nord. */
+function inTheSky(
+  name: string,
+  iso: string
+): { x: number; y: number; km: number } {
+  const seen = Date.parse(iso);
+  const earth = ephemeris.getHeliocentricAU(Body.Earth, new Date(seen));
+  let left = new Date(seen);
+  let sight = new THREE.Vector3();
+  for (let pass = 0; pass < 3; pass++) {
+    sight = horizons.getHeliocentricAU('haumea', left)!.clone().sub(earth);
+    left = new Date(seen - sight.length() * 499_004.784);
+  }
+  const distance = sight.length();
+  sight.normalize();
+  const up = equatorialToScene(0, 0, 1);
+  up.addScaledVector(sight, -up.dot(sight)).normalize();
+  const east = up.clone().cross(sight).normalize();
+  const moon = resolver.resolve(name, moons[name]!, left)!;
+  const arcsec = 3600 / DEG / distance;
+  return {
+    x: moon.dot(east) * arcsec,
+    y: moon.dot(up) * arcsec,
+    km: (distance * AU_KM) / (3600 / DEG),
+  };
+}
+
+describe.each(['hiiaka', 'namaka'] as const)('%s', (name) => {
+  const {
+    elements,
+    gap,
+    published: rows,
+    siderealPeriodDays,
+  } = published.moons[name];
+
+  it('porte dans sa fiche les éléments ajustés, au chiffre près', () => {
+    const e = moons[name]!.relativeOrbitalElements!;
+    expect({
+      semiMajorAxisKm: Math.round(e.semiMajorAxisAU * AU_KM),
+      eccentricity: e.eccentricity,
+      inclinationDeg: Number((e.inclinationRad / DEG).toFixed(4)),
+      ascendingNodeDeg: Number((e.ascendingNodeRad / DEG).toFixed(4)),
+      argPericentreDeg: Number((e.argPerihelionRad / DEG).toFixed(4)),
+      meanAnomalyDeg: Number((e.meanAnomalyAtEpochRad / DEG).toFixed(4)),
+      epoch: e.epoch.toISOString(),
+      periodDays: e.periodDays,
+      poleLongitudeDeg: Number(
+        (e.precession!.poleLongitudeRad / DEG).toFixed(4)
+      ),
+      poleLatitudeDeg: Number((e.precession!.poleLatitudeRad / DEG).toFixed(4)),
+      nodeDegPerYear: Number((e.precession!.nodeRadPerYear / DEG).toFixed(4)),
+      periapsisDegPerYear: Number(
+        (e.precession!.periapsisRadPerYear / DEG).toFixed(4)
+      ),
+    }).toEqual(elements);
+  });
+
+  it('est à la place publiée, à l’écart annoncé près', () => {
+    expect(rows.length).toBeGreaterThan(45);
+    const gaps = rows.map(({ at, eastArcsec, northArcsec }) => {
+      const { x, y, km } = inTheSky(name, at);
+      return Math.hypot(x - eastArcsec, y - northArcsec) * km;
+    });
+    const mean = gaps.reduce((sum, value) => sum + value, 0) / gaps.length;
+    expect(mean / gap.meanKm).toBeGreaterThan(0.6);
+    expect(mean / gap.meanKm).toBeLessThan(1.5);
+    expect(Math.max(...gaps)).toBeLessThanOrEqual(gap.maxKm);
+  });
+
+  it('annonce sur sa fiche l’écart mesuré, et sa fenêtre', () => {
+    const { from, to, meanKm } = gap;
+    expect(moons[name]!.publishedOrbit).toEqual({
+      article: 'Proudfoot et al. 2024',
+      from,
+      to,
+      meanKm,
+    });
+  });
+
+  it('fait un tour complet dans la période de sa fiche', () => {
+    const { epoch } = moons[name]!.relativeOrbitalElements!;
+    const at = (turns: number): THREE.Vector3 =>
+      resolver.resolve(
+        name,
+        moons[name]!,
+        new Date(epoch.getTime() + turns * siderealPeriodDays * 86_400_000)
+      )!;
+    expect(moons[name]!.realData!.orbitPeriodDays).toBeCloseTo(
+      siderealPeriodDays,
+      2
+    );
+    expect(at(0).angleTo(at(1)) / DEG).toBeLessThan(0.2);
+  });
+});
+
+it('Hi’iaka est où un autre article la met le 4 mai 2026', () => {
+  const quote = snapshot.articles['ortiz-2026-haumea'].verifiedQuotes
+    .join(' ')
+    .match(/\(-0\.03", \+1\.02"\)/);
+  expect(quote).not.toBeNull();
+  const { x, y, km } = inTheSky('hiiaka', '2026-05-04T20:16:00Z');
+  expect(Math.hypot(x + 0.03, y - 1.02) * km).toBeLessThan(1000);
+});

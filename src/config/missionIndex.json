@@ -141,6 +141,10 @@
    "count": 0,
    "bytes": 0
   },
+  "hiiaka": {
+   "count": 0,
+   "bytes": 0
+  },
   "hydra": {
    "count": 1,
    "bytes": 129
@@ -220,6 +224,10 @@
   "moon": {
    "count": 31,
    "bytes": 4303
+  },
+  "namaka": {
+   "count": 0,
+   "bytes": 0
   },
   "neptune": {
    "count": 2,

@@ -127,6 +127,8 @@ export const cardEn = {
     'the period after the DART impact of 26 September 2022 (11 h 55 min before)',
   'detail.separationAfterDartImpact':
     'the mean distance between the two centres just after the DART impact (1.189 km before)',
+  'detail.siderealPeriodFromEphemeris':
+    'computed from the positions the article publishes',
   'fact.notYetSourced':
     'Galaxy has not yet traced this value to a primary source (space agency, IAU, peer-reviewed article), so it is not shown.',
   // Le NOM d'une éclipse sans sa date : les pages statiques par langue en ont besoin
@@ -890,6 +892,8 @@ export const cardEn = {
   // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
     'This world passed in front of a star on {date}: its axis and ring were measured that night. Its shape is the one that best fits the shadow seen then and the way its brightness varies. Which way it spins is not known: Galaxy turns it the way its moons go round.',
+  'bi.shapeOrigin.assumed':
+    'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. Its spin axis is taken to be Haumea’s, as that measurement suggests, and the face it shows at a given date is not known.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',
   'bi.shapeOrigin.ring':
     'Its ring sends back very little light, and the picture shows it as dark as it is. This instrument aid brightens it so you can see it.',
@@ -957,7 +961,7 @@ export const cardEn = {
   'lab.card.note':
     'Weight, escape speed, size and light time against other worlds.',
   'lab.card.unavailable':
-    'This world has no published mass and radius, so it cannot enter the gravity or scale experiments.',
+    'The radius of this world is not published, so it cannot enter the gravity or scale experiments.',
   'lab.loading': 'Loading the experiment…',
   'lab.loadFailed': 'This experiment could not be loaded. Try again.',
   'lab.g.objectMass': 'Mass of the object',

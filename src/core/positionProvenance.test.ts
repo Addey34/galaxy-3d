@@ -6,6 +6,7 @@ import {
   measuredErrorAt,
   measuredWindows,
   positionProduct,
+  publishedWindow,
   SUMMARY_PROVIDER,
   type AccuracyRow,
   type PositionSource,
@@ -184,7 +185,10 @@ describe('couverture déclarée par source', () => {
       if (cfg.orbitalElements || cfg.relativeOrbitalElements)
         sources.push('kepler');
       for (const source of sources) {
-        const windows = measuredWindows(ROWS, name, source, relative);
+        // Un corps qu'Horizons ne sert pas a son écart à l'éphéméride d'un article (`publishedOrbits.test.ts` le vérifie).
+        const windows = cfg.publishedOrbit
+          ? [publishedWindow(cfg.publishedOrbit)]
+          : measuredWindows(ROWS, name, source, relative);
         if (!measuredErrorAt(windows, NOW))
           missing.push(`${name} (${source}${parentName ? ', relatif' : ''})`);
       }

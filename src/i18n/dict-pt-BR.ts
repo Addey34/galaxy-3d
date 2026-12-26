@@ -545,6 +545,8 @@ export const ptBR: Record<MessageKey, string> = {
     'Diferença média medida em relação ao JPL Horizons: {distance} ({from}–{to})',
   'position.error.none':
     'Diferença em relação ao JPL Horizons não medida nesta data',
+  'position.error.published':
+    'Diferença média em relação às posições de {article}: {distance} ({from} a {to})',
   'position.offset':
     'Ou seja, {times} vezes o seu diâmetro: nesta data, o corpo é desenhado fora do seu lugar real.',
   'weather.wind.note':

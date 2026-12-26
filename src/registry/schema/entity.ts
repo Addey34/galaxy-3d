@@ -301,6 +301,8 @@ const catalogueConfig = z
     positionBody: astroBody.optional(),
     relativeEphemeris: plainObject.optional(),
     relativeOrbitalElements: plainObject.optional(),
+    /** Écart mesuré entre ces éléments et l'éphéméride d'un article, quand Horizons ne sert pas le corps. */
+    publishedOrbit: plainObject.optional(),
     orbitalElements: plainObject.optional(),
     frame: z.enum(['heliocentric', 'parentRelative']).optional(),
     cameraDistance: plainObject.optional(),

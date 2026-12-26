@@ -40,7 +40,8 @@
       "fr": "https://fr.wikipedia.org/wiki/(136108)_Haum%C3%A9a",
       "es": "https://es.wikipedia.org/wiki/Haumea_(planeta_enano)",
       "pt-BR": "https://pt.wikipedia.org/wiki/Haumea"
-    }
+    },
+    "satellites": ["hiiaka", "namaka"]
   },
   "facts": {
     "radiusKm": {

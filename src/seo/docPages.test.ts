@@ -304,10 +304,30 @@ describe('résumé de validation publié', () => {
       summary.rows.filter((r) => r.provider === 'production').map((r) => r.body)
     );
     const expected = [...flattenBodies(CELESTIAL_CONFIG).entries()]
-      .filter(([, cfg]) => cfg.kind !== 'skybox' && cfg.kind !== 'star')
+      // Les lunes d'Hauméa : Horizons ne les sert pas, la page donne leur écart à l'article qui les place (test suivant).
+      .filter(
+        ([, cfg]) =>
+          cfg.kind !== 'skybox' && cfg.kind !== 'star' && !cfg.publishedOrbit
+      )
       .map(([name]) => name);
     expect(expected.filter((name) => !measured.has(name))).toEqual([]);
   });
+
+  it.each(['en', 'fr', 'es', 'pt-BR'] as const)(
+    'dit en %s l’écart des lunes qu’Horizons ne sert pas, et leur article',
+    (locale) => {
+      const { body: html } = methodology.find((p) => p.locale === locale)!;
+      const served = [...flattenBodies(CELESTIAL_CONFIG).values()].filter(
+        (cfg) => cfg.publishedOrbit
+      );
+      expect(served).toHaveLength(2);
+      for (const cfg of served) {
+        const { article, meanKm } = cfg.publishedOrbit!;
+        expect(html).toContain(`${cfg.displayName![locale]} (${meanKm} km)`);
+        expect(html).toContain(article);
+      }
+    }
+  );
 
   it('refuse un résumé vide ou partiel', () => {
     const partial = cloneSummary();

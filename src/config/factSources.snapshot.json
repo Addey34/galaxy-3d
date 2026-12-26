@@ -5942,7 +5942,65 @@
       "verifiedQuotes": [
         "MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)",
         "find Haumea's obliquity to be 87.1",
-        "a sign error in their listed RA offsets"
+        "a sign error in their listed RA offsets",
+        "MH 12.13-3.11 +3.22 6.65-1.52 +1.67",
+        "MN 1.18-0.25 +0.25 1.1-0.18 +0.17 Mass, Namaka (1018 kg)",
+        "aH 49371-45 +45",
+        "aN 25506-36 +36",
+        "created an ephemeris of the system",
+        "a radius of 75 km, giving a density of 650 kg m-3"
+      ]
+    },
+    "fernandez-valenzuela-2025-hiiaka": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12686452&retmode=xml",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "$$a=240\\pm 40$$",
+        "$$b=180\\pm 30$$",
+        "$$c=143\\pm 7$$",
+        "volume-equivalent diameter of 370 ? 20 km",
+        "rapid rotation (9.68 ? 0.02 hours)",
+        "aspect angle of Haumea (assumed to be that of the ring)",
+        "0.76\\pm 0.15"
+      ],
+      "albedoOf": [
+        {
+          "body": "hiiaka",
+          "value": 0.76,
+          "quote": "0.76\\pm 0.15"
+        }
+      ],
+      "shapeOf": [
+        {
+          "body": "hiiaka",
+          "radiiKm": [
+            240,
+            180,
+            143
+          ],
+          "assumedPoleOf": "ortiz-2017-haumea-shape",
+          "occultation": {
+            "seenAt": "2021-04-16"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              285.1
+            ],
+            "poleDecDeg": [
+              -10.6
+            ],
+            "pmDeg": 0,
+            "pmRateDegPerDay": 892.56198347,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
+    "rommel-2025-namaka": {
+      "url": "https://arxiv.org/abs/2503.16142",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "lower limit of 83 $\\pm$ 2 km on Namaka's diameter"
       ]
     },
     "brown-2013-makemake": {
@@ -6168,7 +6226,8 @@
       "retrieved": "2026-12-26",
       "verifiedQuotes": [
         "will be only 25 degrees from maximum brightness",
-        "2026-05-04 20:16 UTC"
+        "2026-05-04 20:16 UTC",
+        "(RA, Dec) = (-0.03\", +1.02\")"
       ]
     },
     "kiss-2019-gonggong-table3": {

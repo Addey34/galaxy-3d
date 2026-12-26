@@ -2221,6 +2221,16 @@
                 "$ref": "#/$defs/__schema0"
               }
             },
+            "publishedOrbit": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[^$]"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
             "orbitalElements": {
               "type": "object",
               "propertyNames": {

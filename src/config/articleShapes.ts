@@ -1,7 +1,7 @@
 /**
  * La forme et la rotation que publie un ARTICLE, pour un corps absent du noyau de NAIF : Hauméa. L'occultation du 21 janvier 2017 a
  * donné son axe et son anneau (Ortiz et al. 2017) ; ses trois demi-axes sont ceux qui rendent l'ombre vue ce soir-là avec la phase
- * que montre sa courbe de lumière (Dunham et al. 2019). Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
+ * que montre sa courbe de lumière (Dunham et al. 2019). Sa lune Hi'iaka a la sienne depuis avril 2021. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
  * le relevé (`articles.*.shapeOf`), jamais recopiés.
  */
 import type { IauRotationModel } from '@/core/iauPole';
@@ -13,7 +13,9 @@ export interface ArticleShape {
   readonly radiiKm: readonly [number, number, number];
   /** Le méridien origine est sur le grand axe (`scripts/lib/occultation-rotation.mjs`). */
   readonly rotation: IauRotationModel;
-  /** L'occultation qui l'a donnée ; instant UTC, à la Terre. */
+  /** L'axe est SUPPOSÉ, celui du corps central, et la face montrée arbitraire (Hi'iaka) : l'article ne les publie pas. */
+  readonly assumedPoleOf?: string;
+  /** L'occultation qui l'a donnée ; instant UTC, à la Terre, ou le jour seul. */
   readonly occultation: { readonly seenAt: string };
 }
 

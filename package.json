@@ -58,6 +58,7 @@
     "atmosphere:generate": "node scripts/generate-atmosphere-profiles.mjs",
     "giants:colours": "node scripts/generate-giant-colours.mjs",
     "rings:generate": "node scripts/generate-ring-profile.mjs",
+    "moons:published": "node scripts/generate-published-orbits.mjs",
     "gazetteer:generate": "node scripts/generate-gazetteer.mjs",
     "earthnames:generate": "node scripts/generate-earth-names.mjs",
     "surface:regions": "node scripts/generate-regional-coverage.mjs",

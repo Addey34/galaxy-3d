@@ -86,7 +86,12 @@ type ShapeGapReason =
    * L'agence de la mission a une forme, mais ne l'a pas publiée (`source`) : Torifune, survolé le 5 juillet 2026.
    * Distinct de l'absence cherchée, parce que celui-ci se refermera de lui-même : relire l'archive nommée.
    */
-  | 'mission-model-not-released';
+  | 'mission-model-not-released'
+  /**
+   * Aucune sonde ne l'a approché : ce qu'on sait de sa taille vient d'une étoile qu'il a cachée (`source`), ce qui donne au mieux
+   * un ellipsoïde, jamais un maillage. Les lunes d'Hauméa, 2026-12-26.
+   */
+  | 'occultation-only';
 
 export interface ShapeModelGap {
   /** Nom du corps au catalogue. */
@@ -162,6 +167,20 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
     source:
       "JAXA, modele cite par le communique du 30 juillet 2026, absent de l'archive DARTS de Hayabusa2",
   },
+  // Les lunes d'Hauméa (2026-12-26). L'ellipsoïde de Hi'iaka EST dessiné (`articleShapes`) ; Namaka n'a qu'une corde, son rayon est
+  // une valeur de travail. La table des astéroïdes de DAMIT ne connaît pas Hauméa (témoin : Apophis, trouvé).
+  {
+    body: 'hiiaka',
+    radiusKm: 185,
+    reason: 'occultation-only',
+    source: 'Fernández-Valenzuela et al. 2025, occultation du 2021-04-16',
+  },
+  {
+    body: 'namaka',
+    radiusKm: 75,
+    reason: 'occultation-only',
+    source: 'Rommel et al. 2025, occultation du 2025-03-16, une seule corde',
+  },
 ];
 
 /** Les collections interrogées, pour que la prochaine recherche parte d'où celle-ci s'arrête. */
@@ -218,5 +237,7 @@ export function shapeGapLine(gap: ShapeModelGap): string {
       return `jeu servi, mais pas un maillage ferme : ${gap.source}`;
     case 'mission-model-not-released':
       return `modele de la mission, pas encore publie : ${gap.source}`;
+    case 'occultation-only':
+      return `connu par une etoile cachee, pas un maillage : ${gap.source}`;
   }
 }

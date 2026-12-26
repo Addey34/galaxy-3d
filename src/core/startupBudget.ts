@@ -735,7 +735,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'searchIndexLoader',
     reason:
-      "la lecture unique de l'index de la recherche (GAL-OBSERVATION-001), partagée par la palette typée (première frappe utile) et le bloc « Poursuivre l'observation » (première fiche) : aucun des deux n'est au démarrage. Rollup y range aussi le repli des accents (`core/textFold`, GAL-SCIENCE-022A), partagé par les mêmes deux morceaux, qui était avant un morceau `textFold` à lui (SUPERSEDED 2026-11-26).",
+      "la lecture unique de l'index de la recherche (GAL-OBSERVATION-001), partagée par la palette typée (première frappe utile) et le bloc « Poursuivre l'observation » (première fiche) : aucun des deux n'est au démarrage. Rollup y range aussi le repli des accents (`core/textFold`, GAL-SCIENCE-022A), partagé par les mêmes deux morceaux, qui était avant un morceau `textFold` à lui (SUPERSEDED 2026-11-26). Depuis le 2026-12-26 ce repli est dans le démarrage : la liste des mondes s'en sert à la première frappe.",
   },
   {
     chunk: '_virtual_surface-edition-catalogue',

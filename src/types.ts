@@ -266,6 +266,16 @@ export interface CelestialBodyConfig {
    */
   relativeOrbitalElements?: OrbitalElements;
   /**
+   * Horizons ne sert pas ce corps : ses éléments suivent l'éphéméride d'un ARTICLE, à cet écart moyen près entre ces deux jours
+   * (`config/publishedOrbits.json`, mesuré par `scripts/generate-published-orbits.mjs`).
+   */
+  publishedOrbit?: {
+    article: string;
+    from: string;
+    to: string;
+    meanKm: number;
+  };
+  /**
    * Éléments orbitaux képlériens — source de position alternative à `astroBody`, pour les
    * corps absents d'astronomy-engine (astéroïdes, comètes, géocroiseurs, planètes naines).
    * Utilisés seulement si `astroBody` est absent. Propagés par `OrbitalElementsService`.

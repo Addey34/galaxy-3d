@@ -455,6 +455,21 @@
     }
    ]
   },
+  "hiiaka": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2005
+     ],
+     "who": null,
+     "ref": "Brown et al. (2005), IAUC 8577",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136108",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "hydra": {
    "claims": [
     {
@@ -715,6 +730,21 @@
      "source": "jpl-planets",
      "form": "ancient",
      "url": "https://ssd.jpl.nasa.gov/planets/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "namaka": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2005
+     ],
+     "who": null,
+     "ref": "Brown et al. (2005), IAUC 8636",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136108",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1210,7 +1240,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136108",
    "total": 2,
-   "bytes": 236,
+   "bytes": 268,
    "retrieved": "2026-12-23"
   },
   "ida": {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
-import { paletteBodyNames } from './bodyPalette';
+import { matchesQuery, paletteBodyNames } from './bodyPalette';
 
 /**
  * CE QUI SE CHERCHE DOIT ÊTRE TOUT CE QUI SE RÈGLE.
@@ -45,6 +45,26 @@ describe('palette de recherche', () => {
     for (const name of NAVIGABLE_TARGETS.keys())
       expect(searchable.has(name), name).toBe(true);
     expect(NAVIGABLE_TARGETS.size).toBeGreaterThan(0);
+  });
+
+  it('trouve chaque monde tapé sans accent ni apostrophe, dans les quatre langues', () => {
+    // Défaut livré jusqu'au 2026-12-26 : « eris » ne trouvait pas Éris, ni « cerbere » Cerbère. Seul le Š de Šteins a besoin
+    // d'une majuscule repliée ; l'ʻokina de Hiʻiaka et d'ʻOumuamua n'est sur aucun clavier d'ici.
+    let accented = 0;
+    for (const { config } of allBodies(CELESTIAL_CONFIG))
+      for (const label of Object.values(config.displayName ?? {})) {
+        const typed = label
+          .normalize('NFD')
+          .replace(/[^\x20-\x7e]/g, '')
+          .toLowerCase();
+        if (typed !== label.toLowerCase()) accented++;
+        if (/[–]/.test(label)) continue;
+        expect(matchesQuery(label, typed), label).toBe(true);
+      }
+    expect(accented).toBeGreaterThan(40);
+    expect(matchesQuery('Hiʻiaka', "hi'iaka")).toBe(true);
+    expect(matchesQuery('Churyumov–Gerasimenko', 'churyumov-ger')).toBe(true);
+    expect(matchesQuery('Éris', 'ceres')).toBe(false);
   });
 
   it('nomme les six corps que l’exclusion cachait', () => {

@@ -38,6 +38,7 @@
     "hydra": 0.62523,
     "eris": 0.99613,
     "haumea": 1.00219,
+    "hiiaka": 1.49346,
     "makemake": 1.00177,
     "orcus": 1.00398,
     "quaoar": 0.99913,
@@ -111,6 +112,7 @@
     "hydra": 0.83,
     "eris": 0.96,
     "haumea": 0.51,
+    "hiiaka": 0.76,
     "makemake": 0.81,
     "orcus": 0.28,
     "quaoar": 0.125,
@@ -658,6 +660,23 @@
       },
       "tintLuminance": 0.25444,
       "gain": 1.00219
+    },
+    {
+      "body": "hiiaka",
+      "rule": "plain",
+      "albedo": 0.76,
+      "source": {
+        "path": "articles.fernandez-valenzuela-2025-hiiaka.albedoOf.0.value",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12686452&retmode=xml"
+      },
+      "tintLuminance": 0.25444,
+      "gain": 1.49346
+    },
+    {
+      "body": "namaka",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
     },
     {
       "body": "makemake",
