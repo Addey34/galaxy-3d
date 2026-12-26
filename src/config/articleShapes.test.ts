@@ -7,7 +7,7 @@ import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import { OrbitalElementsService } from '@/core/OrbitalElementsService';
 import { denseRingIoverF, slantOpacity, tauAt } from '@/core/denseRing';
 import { ARTICLE_SHAPES } from './articleShapes';
-import { figureRadiiKm } from './bodyFigure';
+import { bodyFigure, figureRadiiKm } from './bodyFigure';
 import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies } from './catalog';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
@@ -421,5 +421,48 @@ describe('Weywot, verrouillée sur Quaoar', () => {
     const magnitudes =
       2.5 * Math.log10(Math.max(...areas) / Math.min(...areas));
     expect(Math.abs(magnitudes - 0.119)).toBeLessThan(0.036);
+  });
+});
+
+describe('Selam, deux lobes tournés vers Dinkinesh', () => {
+  const shape = ARTICLE_SHAPES.get('selam')!;
+  const cfg = CELESTIAL_CONFIG.bodies.dinkinesh.satellites!.selam!;
+  const orbits = new OrbitalElementsService();
+  const offset = (date: Date): THREE.Vector3 =>
+    orbits.getHeliocentricAU(cfg.relativeOrbitalElements!, date);
+  const spin = PUBLISHED_ROTATIONS.get('selam')!;
+
+  it('a les dimensions du relevé, et le volume de ses deux lobes', () => {
+    const [near, far] = shape.lobesKm!;
+    expect(near.map((km) => 2000 * km)).toEqual([240, 200, 200]);
+    expect(far.map((km) => 2000 * km)).toEqual([280, 220, 210]);
+    // L'enveloppe est celle du noyau de la mission (`selam_placeholder_v00.tpc`).
+    expect(shape.radiiKm).toEqual([0.26, 0.11, 0.105]);
+    const diameters = [near, far].map(
+      ([a, b, c]) => 2000 * Math.cbrt(a * b * c)
+    );
+    expect(Math.abs(diameters[0]! - 212)).toBeLessThan(1);
+    expect(Math.abs(diameters[1]! - 234)).toBeLessThan(1);
+    expect(Math.cbrt(212 ** 3 + 234 ** 3) / 2000).toBeCloseTo(
+      cfg.realData!.radiusKm!,
+      4
+    );
+    const { lobes, a } = bodyFigure('selam', cfg.realData!.radiusKm)!;
+    expect(lobes![0].a + lobes![1].a).toBeCloseTo(a, 9);
+  });
+
+  it('garde le petit lobe du côté de Dinkinesh, toute l’orbite', () => {
+    for (const start of ['2023-11-01', '2026-12-26', '2040-01-01'])
+      for (let hour = 0; hour < 53; hour += 6) {
+        const date = new Date(Date.parse(start) + hour * 3_600_000);
+        const toPrimary = offset(date).negate();
+        const long = ephemeris.getPublishedMeridian(spin, date);
+        const pole = ephemeris.getPublishedPole(spin, date);
+        // 0,13° constant : la minute entre temps universel et temps des éphémérides. Aucune dérive.
+        expect(long.angleTo(toPrimary) / DEG).toBeLessThan(0.15);
+        const ahead = offset(new Date(date.getTime() + 3_600_000));
+        const normal = offset(date).cross(ahead);
+        expect(pole.angleTo(normal) / DEG).toBeLessThan(0.1);
+      }
   });
 });

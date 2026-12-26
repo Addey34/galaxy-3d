@@ -26,6 +26,11 @@
    "title": "Comet 1P/Halley",
    "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
   },
+  "nasa": {
+   "publisher": "NASA",
+   "title": "NASA’s Lucy Spacecraft Discovers 2nd Asteroid During Dinkinesh Flyby",
+   "url": "https://www.nasa.gov/image-article/nasas-lucy-spacecraft-discovers-2nd-asteroid-during-dinkinesh-flyby/"
+  },
   "arxiv-0906.2781": {
    "publisher": "arXiv",
    "title": "A Survey for Satellites of Venus (Sheppard & Trujillo)",
@@ -1029,6 +1034,18 @@
     }
    ]
   },
+  "selam": {
+   "claims": [
+    {
+     "source": "nasa",
+     "form": "day",
+     "day": "2023-11-01",
+     "who": "Lucy",
+     "url": "https://www.nasa.gov/image-article/nasas-lucy-spacecraft-discovers-2nd-asteroid-during-dinkinesh-flyby/",
+     "retrieved": "2026-12-26"
+    }
+   ]
+  },
   "steins": {
    "claims": [
     {
@@ -1287,7 +1304,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=152830",
    "total": 1,
-   "bytes": 190,
+   "bytes": 171,
    "retrieved": "2026-12-23"
   },
   "eris": {

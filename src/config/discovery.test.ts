@@ -51,6 +51,7 @@ const targets = JSON.parse(
 ) as {
   notApplicable: Record<string, string>;
   satellitesNotCovered: Record<string, string>;
+  sbdbCorrections: Record<string, { sbdbYear: number; day: string }>;
   refutedClaims: {
     claims: Record<string, unknown[]>;
     notCovered: Record<string, string>;
@@ -123,8 +124,26 @@ describe('découverte livrée', () => {
         .sort();
       expect(tagged, parent).toEqual([...moons].sort());
       for (const moon of moons)
-        expect(claimsOf(moon)[0]!.form, moon).toBe('years');
+        expect(claimsOf(moon)[0]!.form, moon).toBe(
+          moon in targets.sbdbCorrections ? 'day' : 'years'
+        );
     }
+  });
+
+  it('date Selam du jour où Lucy l’a photographiée, pas de l’année que la SBDB lui donne', () => {
+    const { sbdbYear, day } = targets.sbdbCorrections.selam!;
+    const [claim] = claimsOf('selam');
+    expect(claim).toMatchObject({ source: 'nasa', form: 'day', day });
+    const [row] = systemOf('dinkinesh');
+    expect(row).toMatchObject({ body: 'selam', years: [2023] });
+    expect(row!.years).not.toContain(sbdbYear);
+    // Et la même date que le survol de la fiche de Lucy.
+    const flyby = (
+      JSON.parse(
+        readFileSync(join(ROOT, 'src/seo/flybyEvents.json'), 'utf-8')
+      ) as { events: { probe: string; body: string; closestAt: string }[] }
+    ).events.find((e) => e.probe === 'lucy' && e.body === 'dinkinesh')!;
+    expect(flyby.closestAt.slice(0, 10)).toBe(day);
   });
 
   /**

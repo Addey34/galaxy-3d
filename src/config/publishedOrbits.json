@@ -1319,6 +1319,35 @@
           ]
         }
       ]
+    },
+    "selam": {
+      "source": {
+        "url": "https://arxiv.org/e-print/2406.19337v1",
+        "table": "figures/fig2.png, figure 2",
+        "sha256": "c432e40c2e0538bf29d7967cf28fef623ccabf93d960eea0400d72a7e0ff0237",
+        "retrieved": "2026-12-26"
+      },
+      "elements": {
+        "semiMajorAxisKm": 3.11,
+        "eccentricity": 0,
+        "inclinationDeg": 177.9068,
+        "ascendingNodeDeg": 201.3651,
+        "argPericentreDeg": 0,
+        "meanAnomalyDeg": 179.72,
+        "epoch": "2023-11-02T14:11:00.000Z",
+        "periodDays": 2.1945833
+      },
+      "siderealPeriodDays": 2.1946,
+      "gap": {
+        "from": "2023-11-01",
+        "to": "2023-11-05",
+        "meanKm": 0.14
+      },
+      "errors": {
+        "semiMajorAxisKm": 0.05,
+        "phaseDeg": 2.4,
+        "periodDays": 0.001667
+      }
     }
   }
 }

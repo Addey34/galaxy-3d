@@ -128,6 +128,12 @@ const MARKERS = [
     what: 'manifeste de mosaïque cuite',
   },
   {
+    // Le survol de Dinkinesh par Lucy : la phrase qui date la découverte de Selam (`sbdbCorrections`).
+    prefix: 'https://www.nasa.gov/image-article/nasas-lucy-spacecraft-',
+    marker: () => 'the satellite is behind the primary asteroid',
+    what: 'page de la NASA',
+  },
+  {
     prefix: 'https://science.nasa.gov/',
     // DÉRIVÉ : le dernier segment du chemin est le sujet de la page.
     marker: (url) => {

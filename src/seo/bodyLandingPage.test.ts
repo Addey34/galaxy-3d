@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { bodyFromPathname } from '@/core/permalink';
 import { flattenBodies } from '@/config/catalog';
+import { LOCALES } from '@/i18n/locales';
 import { measured } from '@/config/factSources';
 import type { CelestialBodyConfig } from '@/types';
 import { existsSync } from 'fs';
@@ -96,7 +97,35 @@ describe('pages d’atterrissage par corps', () => {
     for (const page of pages) {
       expect(page.description.length).toBeLessThanOrEqual(160);
       // Et la phrase d'appel n'est jamais coupée : c'est la partie la plus utile de l'extrait.
-      expect(page.description).toMatch(/right now\.$/);
+      expect(page.description).toMatch(
+        page.article
+          ? /on an orbit based on [^.]+(\.[^.]*)?\.$/
+          : /right now\.$/
+      );
+    }
+  });
+
+  it('ne promet pas une position réelle à une lune placée d’après un article', () => {
+    // Livré en 4 langues pour sept lunes avant le 2026-12-26 : « à sa position réelle, calculée à partir des éphémérides
+    // NASA/JPL », alors qu'Horizons ne les place pas (ou se trompe : Weywot) et que la place de Selam est perdue en quelques années.
+    const live = {
+      en: /real position|live position|right now/,
+      fr: /position réelle|en direct|en ce moment/,
+      es: /posición real|en directo|en este momento/,
+      'pt-BR': /posição real|ao vivo|neste momento/,
+    };
+    for (const locale of LOCALES) {
+      const all = bodyLandingPages(CELESTIAL_CONFIG, ORIGIN, locale);
+      const article = all.filter((page) => page.article);
+      expect(article.map((page) => page.body).sort()).toEqual(
+        ['hiiaka', 'mk2', 'namaka', 'selam', 'weywot', 'xiangliu'].sort()
+      );
+      for (const page of all) {
+        const html = renderBodyPage(BASE_HTML, page);
+        const text = `${page.title} ${page.description} ${html}`;
+        expect(live[locale].test(text), `${page.slug}`).toBe(!page.article);
+        if (page.article) expect(html).toContain(page.article);
+      }
     }
   });
 

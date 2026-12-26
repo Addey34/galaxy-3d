@@ -2,6 +2,21 @@
 import type { CardMessageKey } from './dict-card-en';
 
 export const cardEs: Record<CardMessageKey, string> = {
+  // ── Position à cette date (2026-12-26) : l'écart mesuré, sorti du démarrage avec son bloc ──
+  'position.error':
+    'Diferencia media medida con JPL Horizons: {distance} ({from}–{to})',
+  'position.error.none': 'Diferencia con JPL Horizons no medida en esta fecha',
+  'position.error.published':
+    'Diferencia media con las posiciones de {article}: {distance} ({from} a {to})',
+  'position.error.publishedOutside':
+    'Órbita ajustada a las posiciones de {article} ({from} a {to}): diferencia no medida en esta fecha',
+  'position.error.eclipses':
+    'Situada por sus eclipses ({article}): con un margen de {distance} en ese momento',
+  'position.error.eclipsesOutside':
+    'Situada por sus eclipses de noviembre de {from} ({article}); cada año de distancia añade alrededor de un octavo de vuelta de incertidumbre',
+  'position.offset':
+    'Es decir, {times} veces su diámetro: en esta fecha, el cuerpo se dibuja fuera de su lugar real.',
+  'position.yearBeforeEra': '{year} a. C.',
   // ── Reçues du dictionnaire du démarrage (GAL-PRODUCT-MATURITY-002) ──
   // Libellés et précisions de la provenance (la fiche ne les affiche qu'avec les faits), puis les
   // phrases des bâtiments 3D, des éclipses des pages statiques et deux unités.
@@ -121,6 +136,10 @@ export const cardEs: Record<CardMessageKey, string> = {
     'el periodo tras el impacto de DART del 26 de septiembre de 2022 (11 h 55 min antes)',
   'detail.separationAfterDartImpact':
     'la distancia media entre los dos centros justo después del impacto de DART (1,189 km antes)',
+  'detail.radiusFromTwoLobes':
+    'radio de una bola del mismo volumen que sus dos lóbulos (212 y 234 m de diámetro)',
+  'detail.massSharedByVolume':
+    'parte de la masa medida para los dos cuerpos juntos, repartida según su volumen (se supone la misma densidad)',
   'detail.orbitRefitted':
     'órbita ajustada por Galaxy a las posiciones que publica el artículo',
   'detail.siderealPeriodFromEphemeris':
@@ -885,6 +904,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'New Horizons fotografió esta luna de lejos en julio de 2015: unas pocas imágenes, insuficientes para hacer su mapa. Se dibuja como un huevo de {size} km, el tamaño medido, sobre el eje medido, conocido con unos 10 grados de margen. La duración de su día no se conoce con la precisión suficiente para decir qué cara muestra hoy: la que usted ve es arbitraria.',
   'bi.shapeOrigin.twoLobes':
     'Las imágenes muestran dos lóbulos pegados, que no se dibujan.',
+  'bi.shapeOrigin.lobes':
+    'Dos cuerpos que se tocan, de {near} y {far} m, dibujados con las dimensiones que el equipo de la misión leyó en las fotos tomadas por Lucy el {date}, con un margen del 10 %. El lugar donde se tocan estaba en sombra: no se conoce el grosor del cuello. Como nuestra Luna, siempre muestra el mismo lado al mundo que rodea.',
   'bi.shapeOrigin.lostPhase':
     'La forma de este mundo procede de 37 estrellas que ocultó entre 2011 y 2025 y de las variaciones de su brillo: un huevo que gira en algo menos de 18 horas. Esa duración no se conoce con la precisión suficiente para decir qué cara muestra hoy: la que usted ve es arbitraria. Un globo simplemente achatado, que girara el doble de rápido, sigue siendo posible.',
   'bi.shapeOrigin.assisted': 'Aclarar el anillo ({gain} veces)',

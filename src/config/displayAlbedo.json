@@ -63,6 +63,7 @@
     "didymos": 0.19231,
     "dimorphos": 0.19231,
     "dinkinesh": 1.77199,
+    "selam": 1.77199,
     "donaldjohanson": 0.19322,
     "eurybates": 0.40121,
     "polymele": 0.48894,
@@ -141,6 +142,7 @@
     "didymos": 0.15,
     "dimorphos": 0.15,
     "dinkinesh": 0.27,
+    "selam": 0.27,
     "donaldjohanson": 0.103,
     "eurybates": 0.052,
     "polymele": 0.091,
@@ -967,6 +969,18 @@
         "path": "articles.mcfadden-2023-dinkinesh.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2309.13158"
       },
+      "tintLuminance": 0.07619,
+      "gain": 1.77199
+    },
+    {
+      "body": "selam",
+      "rule": "plain",
+      "albedo": 0.27,
+      "source": {
+        "path": "articles.mcfadden-2023-dinkinesh.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2309.13158"
+      },
+      "measuredWith": "dinkinesh",
       "tintLuminance": 0.07619,
       "gain": 1.77199
     },

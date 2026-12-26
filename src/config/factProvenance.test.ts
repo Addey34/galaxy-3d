@@ -370,6 +370,9 @@ const PLUTO_MOON_TILTS =
 const WEYWOT_MASS =
   'the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg';
 
+const DINKINESH_MASSES =
+  'If we assume that all of the components have an equal density, the component masses of Dinkinesh and Selam are MD = 4.67 × 1011 and MS = 0.28 × 1011 kg';
+
 const ARTICLE_VALUES: Record<
   string,
   Record<string, Partial<Record<FactField, { value: number; quote: string }>>>
@@ -577,6 +580,41 @@ const ARTICLE_VALUES: Record<
     nix: { axialTilt: { value: 123 * D2R, quote: PLUTO_MOON_TILTS } },
     kerberos: { axialTilt: { value: 96 * D2R, quote: PLUTO_MOON_TILTS } },
     hydra: { axialTilt: { value: 110 * D2R, quote: PLUTO_MOON_TILTS } },
+  },
+  'levison-2024-dinkinesh': {
+    // La SBDB donne la masse du couple et, pour jour de Dinkinesh, le tour de sa lune : ces trois valeurs la remplacent.
+    dinkinesh: {
+      massKg: { value: 4.67e11, quote: DINKINESH_MASSES },
+      axialTilt: {
+        value: 178.7 * D2R,
+        quote: 'that its obliquity 178.7 ± 0.5',
+      },
+      rotationPeriod: {
+        value: 3.7387,
+        quote: 'giving a spin period of P = 3.7387 ± 0.0013 hr',
+      },
+    },
+    selam: {
+      // Le rayon de la boule de même volume que les deux lobes.
+      radiusKm: {
+        value: Number((Math.cbrt(212 ** 3 + 234 ** 3) / 2000).toFixed(4)),
+        quote:
+          'equivalent spherical diameters of 212 ± 21 m and 234 ± 23 m for the inner and outer lobes of Selam',
+      },
+      massKg: { value: 0.28e11, quote: DINKINESH_MASSES },
+      distanceAU: {
+        value: 3.11 / KM_PER_AU,
+        quote: 'Selam to be 3.11 ± 0.05 km at the time of the flyby',
+      },
+      orbitPeriodDays: {
+        value: Number((52.67 / 24).toFixed(7)),
+        quote: 'thereby orbits Dinkinesh with a period of 52.67 hrs',
+      },
+      rotationPeriod: {
+        value: Number((52.67 / 24).toFixed(7)) * 24,
+        quote: 'thereby orbits Dinkinesh with a period of 52.67 hrs',
+      },
+    },
   },
   'margoti-2026-quaoar-shape': {
     quaoar: {

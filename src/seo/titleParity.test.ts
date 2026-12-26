@@ -5,6 +5,7 @@ import { NAVIGABLE_TARGETS } from '@/config/navigable';
 import { eclipseLandingPages, eclipsePageTitle } from './eclipseLandingPage';
 import { eclipsesInPageWindow, eclipseTitleKey } from '@/core/eclipsePages';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { articleOrbitOf, flattenBodies } from '@/config/catalog';
 import { messages } from '@/i18n/allDictionaries';
 import { LOCALES } from '@/i18n/locales';
 
@@ -36,7 +37,7 @@ describe('parité des titres', () => {
 
   for (const locale of LOCALES) {
     it(`écrit le même titre qu'\`ui/documentTitle\` en ${locale}`, () => {
-      const pattern = messages[locale]['title.body'];
+      const flat = flattenBodies(CELESTIAL_CONFIG);
       const pages = bodyLandingPages(
         CELESTIAL_CONFIG,
         'https://example.test',
@@ -46,6 +47,12 @@ describe('parité des titres', () => {
       for (const page of pages) {
         // Le nom vient du catalogue, le gabarit du dictionnaire : exactement les deux sources
         // que `ui/documentTitle` emploie à l'exécution.
+        const pattern =
+          messages[locale][
+            articleOrbitOf(flat.get(page.body))
+              ? 'title.articleOrbit'
+              : 'title.body'
+          ];
         expect(page.title, `${page.slug} en ${locale}`).toBe(
           pattern.replace('{name}', page.displayName)
         );

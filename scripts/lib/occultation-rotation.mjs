@@ -87,6 +87,26 @@ export function rotationFromPhase({
   };
 }
 
+/** Le pôle d'une orbite, équatorial J2000, depuis son inclinaison et son nœud écliptiques : l'axe d'une lune verrouillée (Selam). */
+export function orbitPole({ inclinationDeg, ascendingNodeDeg }) {
+  const [i, om, eps] = [
+    inclinationDeg * DEG,
+    ascendingNodeDeg * DEG,
+    OBLIQUITY_DEG * DEG,
+  ];
+  const [x, y, z] = [
+    Math.sin(i) * Math.sin(om),
+    -Math.sin(i) * Math.cos(om),
+    Math.cos(i),
+  ];
+  const north = y * Math.sin(eps) + z * Math.cos(eps);
+  const ra = Math.atan2(y * Math.cos(eps) - z * Math.sin(eps), x) / DEG;
+  return {
+    poleRaDeg: Number(((ra + 360) % 360).toFixed(3)),
+    poleDecDeg: Number((Math.asin(north) / DEG).toFixed(3)),
+  };
+}
+
 /** Obliquité J2000 de l'UAI (1976), celle de l'écliptique d'Horizons et des éléments d'orbite. */
 const OBLIQUITY_DEG = 84381.448 / 3600;
 

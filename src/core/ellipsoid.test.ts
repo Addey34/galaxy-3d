@@ -4,6 +4,7 @@ import {
   figureNormal,
   figureRadius,
   isSphere,
+  lobeContact,
   type Figure,
 } from './ellipsoid';
 import { geographicToLocalDirection } from './frames';
@@ -81,5 +82,59 @@ describe('l’ellipsoïde publié, dans le repère local du globe', () => {
   it('reconnaît une sphère', () => {
     expect(isSphere({ a: 1, b: 1, c: 1 })).toBe(true);
     expect(isSphere(SATURN)).toBe(false);
+  });
+});
+
+describe('deux lobes qui se touchent', () => {
+  // Deux boules inégales et un œuf : assez pour distinguer les axes et les côtés.
+  const lobes: readonly [Figure, Figure] = [
+    { a: 0.6, b: 0.5, c: 0.4 },
+    { a: 0.8, b: 0.7, c: 0.6 },
+  ];
+  const figure: Figure = { a: 1.4, b: 0.7, c: 0.6, lobes };
+  const contact = lobeContact(lobes);
+  const directions: number[] = [];
+  for (let lat = -80; lat <= 80; lat += 10)
+    for (let lon = -175; lon < 180; lon += 10) {
+      const d = geographicToLocalDirection(lat, lon);
+      directions.push(d.x, d.y, d.z);
+    }
+  const positions = [...directions];
+  const normals = [...directions];
+  deformToFigure(positions, normals, 2, figure);
+
+  it('pose chaque sommet sur le lobe de son côté, avec la normale de ce lobe', () => {
+    for (let i = 0; i < positions.length; i += 3) {
+      const near = directions[i]! > 0;
+      const { a, b, c } = lobes[near ? 0 : 1];
+      const x = positions[i]! / 2 - contact - (near ? a : -a);
+      const y = positions[i + 1]! / 2;
+      const z = positions[i + 2]! / 2;
+      expect((x / a) ** 2 + (y / c) ** 2 + (z / b) ** 2).toBeCloseTo(1, 9);
+      const gradient = [x / a ** 2, y / c ** 2, z / b ** 2];
+      const size = Math.hypot(...gradient);
+      const dot = gradient.reduce((s, g, k) => s + g * normals[i + k]!, 0);
+      expect(dot / size).toBeCloseTo(1, 9);
+    }
+  });
+
+  it('a le centre de son volume à l’origine : c’est lui que suit l’orbite', () => {
+    const volumes = lobes.map(({ a, b, c }) => a * b * c);
+    const centres = [contact + lobes[0].a, contact - lobes[1].a];
+    expect(volumes[0]! * centres[0]! + volumes[1]! * centres[1]!).toBeCloseTo(
+      0,
+      12
+    );
+  });
+
+  it('se referme au point de contact, sans nombre illisible', () => {
+    const ring = [0, 1, 0, 0, 0, 1, 1e-12, 0.6, 0.8];
+    const sides = [...ring];
+    deformToFigure(ring, sides, 2, figure);
+    for (let i = 0; i < ring.length; i += 3) {
+      expect(ring[i]).toBeCloseTo(2 * contact, 6);
+      expect(Math.hypot(ring[i + 1]!, ring[i + 2]!)).toBeCloseTo(0, 6);
+      expect(Math.hypot(...sides.slice(i, i + 3))).toBeCloseTo(1, 9);
+    }
   });
 });

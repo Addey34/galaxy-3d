@@ -53,10 +53,31 @@
     {
       "kind": "caption",
       "text": {
-        "en": "1 November 2023, 16:54:42 UTC. The first asteroid visited: Dinkinesh, 431 km away, at 4.49 km/s. Lucy discovers that it has a moon, Selam, itself made of two bodies touching each other. Galaxy has no shape model of Dinkinesh: this grey sphere has the right average size, not the right shape, and Selam is not drawn.",
-        "fr": "1er novembre 2023, 16:54:42 UTC. Le premier astéroïde visité : Dinkinesh, à 431 km, à 4,49 km/s. Lucy découvre qu’il a une lune, Selam, elle-même formée de deux corps qui se touchent. Galaxy n’a pas de modèle de forme de Dinkinesh : cette sphère grise a la bonne taille moyenne, pas la bonne forme, et Selam n’est pas dessinée.",
-        "es": "1 de noviembre de 2023, 16:54:42 UTC. El primer asteroide visitado: Dinkinesh, a 431 km, a 4,49 km/s. Lucy descubre que tiene una luna, Selam, formada a su vez por dos cuerpos que se tocan. Galaxy no tiene un modelo de forma de Dinkinesh: esta esfera gris tiene el tamaño medio correcto, no la forma correcta, y Selam no está dibujada.",
-        "pt-BR": "1º de novembro de 2023, 16:54:42 UTC. O primeiro asteroide visitado: Dinkinesh, a 431 km, a 4,49 km/s. A Lucy descobre que ele tem uma lua, Selam, formada por dois corpos que se tocam. A Galaxy não tem modelo de forma de Dinkinesh: esta esfera cinza tem o tamanho médio certo, não a forma certa, e Selam não está desenhada."
+        "en": "1 November 2023, 16:54:42 UTC. The first asteroid visited: Dinkinesh, 431 km away, at 4.49 km/s. Lucy discovers that it has a moon, Selam, itself made of two bodies touching each other. Galaxy has no shape model of Dinkinesh: this grey sphere has the right average size, not the right shape.",
+        "fr": "1er novembre 2023, 16:54:42 UTC. Le premier astéroïde visité : Dinkinesh, à 431 km, à 4,49 km/s. Lucy découvre qu’il a une lune, Selam, elle-même formée de deux corps qui se touchent. Galaxy n’a pas de modèle de forme de Dinkinesh : cette sphère grise a la bonne taille moyenne, pas la bonne forme.",
+        "es": "1 de noviembre de 2023, 16:54:42 UTC. El primer asteroide visitado: Dinkinesh, a 431 km, a 4,49 km/s. Lucy descubre que tiene una luna, Selam, formada a su vez por dos cuerpos que se tocan. Galaxy no tiene un modelo de forma de Dinkinesh: esta esfera gris tiene el tamaño medio correcto, no la forma correcta.",
+        "pt-BR": "1º de novembro de 2023, 16:54:42 UTC. O primeiro asteroide visitado: Dinkinesh, a 431 km, a 4,49 km/s. A Lucy descobre que ele tem uma lua, Selam, formada por dois corpos que se tocam. A Galaxy não tem modelo de forma de Dinkinesh: esta esfera cinza tem o tamanho médio certo, não a forma certa."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2023-11-01T17:00:10.000Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "selam",
+      "from": "lucy",
+      "distanceRadii": 36
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Selam, five and a half minutes later, seen from Lucy’s side: two bodies of about 210 and 230 metres resting against each other, 3.1 km from Dinkinesh. No other moon had been confirmed to be built this way. Galaxy draws the two lobes from the published dimensions, and places the moon by the eclipses Lucy followed over the next four days.",
+        "fr": "Selam, cinq minutes et demie plus tard, vue du côté de Lucy : deux corps d’environ 210 et 230 mètres posés l’un contre l’autre, à 3,1 km de Dinkinesh. On n’avait encore confirmé aucune lune bâtie ainsi. Galaxy dessine les deux lobes d’après leurs dimensions publiées, et place la lune grâce aux éclipses que Lucy a suivies pendant les quatre jours suivants.",
+        "es": "Selam, cinco minutos y medio después, vista desde el lado de Lucy: dos cuerpos de unos 210 y 230 metros apoyados uno contra otro, a 3,1 km de Dinkinesh. No se había confirmado ninguna otra luna construida así. Galaxy dibuja los dos lóbulos según las dimensiones publicadas, y sitúa la luna gracias a los eclipses que Lucy siguió durante los cuatro días siguientes.",
+        "pt-BR": "Selam, cinco minutos e meio depois, vista do lado da Lucy: dois corpos de cerca de 210 e 230 metros apoiados um no outro, a 3,1 km de Dinkinesh. Nenhuma outra lua havia sido confirmada com essa construção. O Galaxy desenha os dois lóbulos segundo as dimensões publicadas, e posiciona a lua pelos eclipses que a Lucy acompanhou nos quatro dias seguintes."
       }
     },
     {
