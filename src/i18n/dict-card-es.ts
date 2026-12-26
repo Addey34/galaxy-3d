@@ -95,6 +95,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'masa = densidad publicada × volumen del radio publicado',
   'detail.gravityFromMass': 'g = G·M / R², para una esfera sin rotación',
   'detail.systemMass': 'masa del sistema entero, satélite incluido',
+  'detail.massWithoutMoon':
+    'masa del sistema entero dividida por 1 + la razón de las dos masas (luna entre cuerpo principal)',
   'detail.obliquityFromPole':
     'ángulo entre el polo de rotación publicado y la normal a la órbita',
   'detail.osculatingSemiMajorAxis':
@@ -875,6 +877,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Este mundo pasó por delante de una estrella el {date}: esa noche se midieron su eje y su anillo. Su forma es la que mejor concuerda con la sombra vista entonces y con las variaciones de su brillo. No se sabe en qué sentido gira: Galaxy lo hace girar en el sentido de sus lunas.',
   'bi.shapeOrigin.assumed':
     'La forma de esta luna se midió gracias a una estrella que ocultó el {date} y a las variaciones de su brillo. Se supone que su eje de rotación es el de Haumea, como sugiere esa medición, y no se sabe qué cara muestra en una fecha dada.',
+  'bi.shapeOrigin.locked':
+    'La forma de esta luna se midió gracias a una estrella que ocultó el {date} y a las variaciones de su brillo. Ese brillo sigue su órbita: como nuestra Luna, siempre muestra la misma cara al mundo que rodea, y así se dibuja aquí. Se supone que su eje es perpendicular a su órbita.',
   'bi.shapeOrigin.assisted': 'Aclarar el anillo ({gain} veces)',
   'bi.shapeOrigin.ring':
     'Su anillo devuelve muy poca luz, y la imagen lo muestra tan oscuro como es. Esta ayuda de instrumento lo aclara para que se pueda ver.',

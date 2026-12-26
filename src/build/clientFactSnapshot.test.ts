@@ -83,6 +83,7 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
         expect(Object.keys(shape).sort()).toEqual([
           ...(shapeOf![i]!.assumedPoleOf ? ['assumedPoleOf'] : []),
           'body',
+          ...(shapeOf![i]!.lockedTo ? ['lockedTo'] : []),
           'occultation',
           'radiiKm',
           'rotation',

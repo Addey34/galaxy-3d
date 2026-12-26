@@ -53,6 +53,13 @@ import dunham2019Haumea from './dunham-2019-haumea.json';
 import fernandezValenzuela2025Hiiaka from './fernandez-valenzuela-2025-hiiaka.json';
 import proudfoot2024Haumea from './proudfoot-2024-haumea.json';
 import brown2013Makemake from './brown-2013-makemake.json';
+import brownButler2018 from './brown-butler-2018.json';
+import brownButler2023 from './brown-butler-2023.json';
+import holler2021Dysnomia from './holler-2021-dysnomia.json';
+import proudfoot2025Weywot from './proudfoot-2025-weywot.json';
+import collyer2026Weywot from './collyer-2026-weywot.json';
+import margoti2026QuaoarShape from './margoti-2026-quaoar-shape.json';
+import sickafoose2019Vanth from './sickafoose-2019-vanth.json';
 import kiss2019Gonggong from './kiss-2019-gonggong.json';
 import margoti2026Quaoar from './margoti-2026-quaoar.json';
 import pal2012Sedna from './pal-2012-sedna.json';
@@ -129,6 +136,13 @@ export const FACT_SOURCE_PROVIDERS = {
   ),
   'proudfoot-2024-haumea': asFactSource(proudfoot2024Haumea),
   'brown-2013-makemake': asFactSource(brown2013Makemake),
+  'brown-butler-2018': asFactSource(brownButler2018),
+  'brown-butler-2023': asFactSource(brownButler2023),
+  'holler-2021-dysnomia': asFactSource(holler2021Dysnomia),
+  'proudfoot-2025-weywot': asFactSource(proudfoot2025Weywot),
+  'collyer-2026-weywot': asFactSource(collyer2026Weywot),
+  'margoti-2026-quaoar-shape': asFactSource(margoti2026QuaoarShape),
+  'sickafoose-2019-vanth': asFactSource(sickafoose2019Vanth),
   'kiss-2019-gonggong': asFactSource(kiss2019Gonggong),
   'margoti-2026-quaoar': asFactSource(margoti2026Quaoar),
   'pal-2012-sedna': asFactSource(pal2012Sedna),

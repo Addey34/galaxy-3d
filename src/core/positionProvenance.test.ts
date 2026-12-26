@@ -193,6 +193,7 @@ describe('couverture déclarée par source', () => {
           missing.push(`${name} (${source}${parentName ? ', relatif' : ''})`);
       }
     }
-    expect(missing).toEqual([]);
+    // Weywot : son écart se mesure à des observations, la dernière est du 5 avril 2025. La fiche le dit (`position.error.publishedOutside`).
+    expect(missing).toEqual(['weywot (kepler, relatif)']);
   });
 });

@@ -156,6 +156,13 @@ const MARKERS = [
     what: 'article de PubMed Central (NCBI)',
   },
   {
+    prefix: 'https://iopscience.iop.org/article/',
+    // Lu le 2026-12-26 : la page porte le DOI de l'article dans ses métadonnées. Témoin : un DOI inventé rend une page sans elles.
+    marker: (url) =>
+      `name="citation_doi" content="${new URL(url).pathname.replace('/article/', '')}"`,
+    what: 'article IOP Science',
+  },
+  {
     prefix: 'https://www.nature.com/articles/',
     // Lu le 2026-09-29 : l'identifiant de l'article figure dans la page servie ; « nature » seul
     // ne vaut rien, il figure aussi dans les pages d'erreur du site.

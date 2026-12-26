@@ -95,6 +95,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'massa = densidade publicada × volume do raio publicado',
   'detail.gravityFromMass': 'g = G·M / R², para uma esfera sem rotação',
   'detail.systemMass': 'massa do sistema inteiro, satélite incluído',
+  'detail.massWithoutMoon':
+    'massa do sistema inteiro dividida por 1 + a razão das duas massas (lua sobre corpo principal)',
   'detail.obliquityFromPole':
     'ângulo entre o polo de rotação publicado e a normal à órbita',
   'detail.osculatingSemiMajorAxis':
@@ -870,6 +872,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Este mundo passou na frente de uma estrela em {date}: naquela noite foram medidos seu eixo e seu anel. Sua forma é a que melhor concorda com a sombra vista então e com as variações do seu brilho. Não se sabe em que sentido ele gira: a Galaxy o faz girar no sentido de suas luas.',
   'bi.shapeOrigin.assumed':
     'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Supõe-se que o seu eixo de rotação seja o de Haumea, como essa medição sugere, e não se sabe que face ela mostra numa data qualquer.',
+  'bi.shapeOrigin.locked':
+    'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Esse brilho acompanha a sua órbita: como a nossa Lua, ela mostra sempre a mesma face ao mundo em torno do qual gira, e é assim que é desenhada aqui. Supõe-se que o seu eixo seja perpendicular à sua órbita.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',
   'bi.shapeOrigin.ring':
     'Seu anel devolve muito pouca luz, e a imagem o mostra tão escuro quanto ele é. Esta ajuda de instrumento o clareia para que se possa vê-lo.',

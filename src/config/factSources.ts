@@ -151,6 +151,7 @@ export const DETAIL = {
   massFromDensity: { message: 'detail.massFromDensity' },
   gravityFromMass: { message: 'detail.gravityFromMass' },
   systemMass: { message: 'detail.systemMass' },
+  massWithoutMoon: { message: 'detail.massWithoutMoon' },
   obliquityFromPole: { message: 'detail.obliquityFromPole' },
   osculatingSemiMajorAxis: { message: 'detail.osculatingSemiMajorAxis' },
   keplerPeriod: { message: 'detail.keplerPeriod' },

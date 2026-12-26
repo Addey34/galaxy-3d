@@ -59,7 +59,11 @@ export function setupShapeOriginBlock(
     block.hidden = !shape;
     if (!shape) return;
     text.textContent = t(
-      shape.assumedPoleOf ? 'bi.shapeOrigin.assumed' : 'bi.shapeOrigin',
+      shape.lockedTo
+        ? 'bi.shapeOrigin.locked'
+        : shape.assumedPoleOf
+          ? 'bi.shapeOrigin.assumed'
+          : 'bi.shapeOrigin',
       {
         date: formatIsoDay(
           shape.occultation.seenAt.slice(0, 10),

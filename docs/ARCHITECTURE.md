@@ -3430,7 +3430,7 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
     citations VÉRIFIÉES dans le texte publié et contenir le nombre (tel quel ou en pour cent),
     sinon le relevé échoue (falsifié). Quatre réserves écrites à côté de leur citation dans
     `scripts/snapshot-fact-sources.mjs` : Makemake (Brown 2013 dit « albedo », géométrique par
-    construction), Orcus (albédo du SYSTÈME avec Vanth, que Spitzer ne sépare pas), Éris (la
+    construction), Orcus (depuis le 2026-12-26 l'albédo d'Orcus SEUL, qu'ALMA sépare de Vanth), Éris (la
     valeur de Sicardy et al. 2011 est une formule absente du texte servi par Nature, lue chez
     Santos-Sanz et al. 2012 qui la leur créditent), 67P (OSIRIS à 649 nm, pas en bande V).
 - **Ce que la règle ne corrige pas** : le CONTRASTE interne d'une mosaïque retouchée par son
@@ -10019,6 +10019,14 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 **Un témoin indépendant** : Ortiz et al. (2026) annoncent Hi'iaka à (-0,03″ ; +1,02″) d'Hauméa le 4 mai 2026 à 20 h 16 UTC. L'orbite ajustée sur l'autre article la met à (-0,029″ ; +1,038″) (`config/publishedOrbits.test.ts`).
 
 **Hi'iaka est un œuf** de 480 × 360 × 286 km, mesuré par une étoile en avril 2021 (Fernández-Valenzuela et al. 2025). Son axe est SUPPOSÉ être celui d'Hauméa, ce que la mesure appuie, et la face qu'elle montre est arbitraire : 0,02 heure d'incertitude sur 9,68 fait perdre la phase en quelques mois. **Namaka n'a pas de taille** : un seul télescope l'a vue passer devant une étoile, le 16 mars 2025, ce qui ne donne qu'une limite basse de 83 ± 2 km (Rommel et al. 2025). Elle est dessinée avec un rayon de travail de 75 km, celui que Proudfoot et al. citent, et la fiche dit que c'est une estimation.
+
+**Dysnomie, Vanth et Weywot, les lunes d'Éris, d'Orcus et de Quaoar** (2026-12-26), sont placées par le même outil (`scripts/lib/fixed-ellipse-moons.mjs`), et une ellipse FIXE leur suffit. Horizons ne sert les deux premières que de 2000 à 2030 : l'ellipse rend ses 7 101 positions à moins de 500 m près, donc un fichier de positions n'apporterait rien. Horizons sert aussi Weywot, d'après neuf observations de 2006 à 2011, et cette orbite est fausse : sur les 18 positions observées que publient Proudfoot et al. (2025), elle se trompe de 8 770 km en moyenne et de 23 491 au pire, plus que la distance de Weywot à Quaoar. L'ellipse ajustée à ces positions s'en écarte de 248 km en moyenne (456 au pire), avec un khi-deux de 35,4 contre 37,2 pour le modèle complet de l'article. L'ajustement laisse libre le décalage entre le centre de Quaoar et le centre de sa lumière, que l'article mesure aussi ; l'écart annoncé, lui, compare la scène aux positions telles que publiées. **Une cible qu'Horizons sert n'est donc pas forcément bien placée** : lire le nombre et les dates de ses observations dans l'en-tête de l'objet.
+
+**Weywot est un œuf verrouillé.** L'article qui donne son orbite citait une taille « en préparation » ; elle a paru depuis (Collyer et al., octobre 2026) : 82 × 73 × 65 km, d'après l'étoile cachée le 22 juin 2023 et onze orbites de Hubble. Son éclat suit son orbite, donc le grand axe vise Quaoar : `shapeOf.lockedTo` (`config/articleShapes.ts`) tire la phase de l'orbite ajustée (`rotationLockedTo`), et le pôle est celui de l'article. Sa masse vient du balancement de Quaoar (Margoti et al., octobre 2026). Le témoin rejoue l'amplitude de l'éclat mesuré par Hubble, 0,12 ± 0,04 magnitude (`config/articleShapes.test.ts`). **Une taille « en préparation » se recherche de nouveau avant de publier la fiche.**
+
+**Orcus a enfin une taille.** Sa fiche disait que son rayon n'était pas déterminé, d'après un article de 2010 ; ALMA sépare les deux corps depuis 2018 (910 et 475 km, Brown et Butler), l'étoile du 7 mars 2017 donne 443 km à Vanth (Sickafoose et al. 2019), et le mouvement d'Orcus autour du centre commun donne le rapport des masses, 0,16 (Brown et Butler 2023). La masse affichée pour Orcus était celle du système : elle est maintenant la sienne. Son albédo aussi (0,23 au lieu des 0,28 du couple).
+
+**Ce que la scène ne montre pas** : le balancement d'Orcus. Le fichier d'Orcus suit le centre commun, dont Orcus est écarté d'environ 1 230 km en sens opposé à Vanth. La distance et la direction de Vanth vues d'Orcus sont justes ; c'est la position du couple par rapport au Soleil qui est décalée d'autant, sur 7 milliards de kilomètres.
 
 **Chercher sans accent.** En ajoutant Hiʻiaka, la liste des mondes s'est révélée sourde aux accents : « eris » ne trouvait pas Éris, ni « cerbere » Cerbère (24 noms en français, 21 en portugais, 15 en espagnol). `matchesQuery` (`ui/bodyPalette.ts`) passe désormais par `core/textFold`, comme la recherche universelle.
 

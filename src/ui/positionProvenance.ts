@@ -82,7 +82,7 @@ export function setupPositionProvenance(
         new Date()
       ),
       error: measuredErrorAt(windows, date),
-      article: article?.article,
+      article,
     });
   });
 }

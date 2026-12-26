@@ -268,6 +268,21 @@
     }
    ]
   },
+  "dysnomia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2005
+     ],
+     "who": null,
+     "ref": "Brown et al. (2005), IAUC 8610",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136199",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "earth": {
    "notApplicable": true
   },
@@ -1143,6 +1158,21 @@
     }
    ]
   },
+  "vanth": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2005
+     ],
+     "who": null,
+     "ref": "Brown and Suer (2007), IAUC 8812",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=90482",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "venus": {
    "claims": [
     {
@@ -1186,6 +1216,21 @@
     }
    ]
   },
+  "weywot": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": null,
+     "ref": "Brown and Suer (2007), IAUC 8812",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=50000",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "wild-2": {
    "claims": [
     {
@@ -1219,7 +1264,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136199",
    "total": 1,
-   "bytes": 120,
+   "bytes": 138,
    "retrieved": "2026-12-23"
   },
   "eurybates": {
@@ -1282,7 +1327,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=90482",
    "total": 1,
-   "bytes": 118,
+   "bytes": 133,
    "retrieved": "2026-12-23"
   },
   "patroclus": {
@@ -1303,7 +1348,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=50000",
    "total": 1,
-   "bytes": 119,
+   "bytes": 135,
    "retrieved": "2026-12-23"
   },
   "saturn": {

@@ -103,6 +103,8 @@ export const cardEn = {
     'mass = published density × volume of the published radius',
   'detail.gravityFromMass': 'g = G·M / R², for a sphere without rotation',
   'detail.systemMass': 'mass of the whole system, satellite included',
+  'detail.massWithoutMoon':
+    'mass of the whole system divided by 1 + the ratio of the two masses (moon to main body)',
   'detail.obliquityFromPole':
     'angle between the published spin pole and the orbit normal',
   'detail.osculatingSemiMajorAxis':
@@ -894,6 +896,8 @@ export const cardEn = {
     'This world passed in front of a star on {date}: its axis and ring were measured that night. Its shape is the one that best fits the shadow seen then and the way its brightness varies. Which way it spins is not known: Galaxy turns it the way its moons go round.',
   'bi.shapeOrigin.assumed':
     'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. Its spin axis is taken to be Haumea’s, as that measurement suggests, and the face it shows at a given date is not known.',
+  'bi.shapeOrigin.locked':
+    'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. That brightness follows its orbit: like our Moon, it always turns the same face to the world it goes round, and that is how it is shown here. Its axis is assumed to be perpendicular to its orbit.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',
   'bi.shapeOrigin.ring':
     'Its ring sends back very little light, and the picture shows it as dark as it is. This instrument aid brightens it so you can see it.',

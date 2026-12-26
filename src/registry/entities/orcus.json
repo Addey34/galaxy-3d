@@ -20,7 +20,7 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0xcbc7c0",
-    "fallbackColor": "0x69686a",
+    "fallbackColor": "0x605f60",
     "visualRadius": 0.072,
     "description": {
       "en": "Sometimes nicknamed the \"anti-Pluto\" for an orbit that mirrors Pluto's own 2:3 resonance with Neptune, timed so the two are never close together. Its large moon Vanth may be tidally locked to it, much like Charon is to Pluto.",
@@ -33,33 +33,35 @@
       "fr": "https://fr.wikipedia.org/wiki/(90482)_Orcus",
       "es": "https://es.wikipedia.org/wiki/(90482)_Orcus",
       "pt-BR": "https://pt.wikipedia.org/wiki/Orco_(planeta_an%C3%A3o)"
-    }
+    },
+    "satellites": ["vanth"]
   },
   "facts": {
     "radiusKm": {
-      "value": 458,
-      "published": false,
-      "reason": {
-        "en": "The thermal measurements give the system a diameter of 940 km, but splitting it between Orcus and Vanth depends on an assumed albedo ratio: 900 and 280 km under one assumption, 820 and 640 km under another.",
-        "fr": "Les mesures thermiques donnent au système un diamètre de 940 km, mais le répartir entre Orcus et Vanth dépend d'un rapport d'albédo supposé : 900 et 280 km sous une hypothèse, 820 et 640 km sous une autre.",
-        "es": "Las medidas térmicas dan al sistema un diámetro de 940 km, pero repartirlo entre Orcus y Vanth depende de una razón de albedo supuesta: 900 y 280 km bajo una hipótesis, 820 y 640 km bajo otra.",
-        "pt-BR": "As medidas térmicas dão ao sistema um diâmetro de 940 km, mas reparti-lo entre Orcus e Vanth depende de uma razão de albedo suposta: 900 e 280 km numa hipótese, 820 e 640 km noutra."
-      }
+      "value": {
+        "$diameterKm": 910
+      },
+      "source": "brown-butler-2018",
+      "method": "derived",
+      "uncertainty": 25,
+      "detail": "radiusFromDiameter"
     },
     "massKg": {
-      "value": 6.32e+20,
-      "source": "brown-2010-orcus",
-      "method": "measured",
-      "detail": "systemMass"
+      "value": 5.448275862068966e+20,
+      "source": "brown-butler-2023",
+      "method": "derived",
+      "detail": "massWithoutMoon"
     },
     "gravity": {
-      "published": false,
-      "reason": {
-        "en": "Surface gravity needs a radius, and Orcus's own radius is not determined: the published sizes split between Orcus and Vanth according to an assumed albedo ratio.",
-        "fr": "La gravité de surface demande un rayon, et celui d'Orcus n'est pas déterminé : les tailles publiées se répartissent entre Orcus et Vanth selon un rapport d'albédo supposé.",
-        "es": "La gravedad en la superficie necesita un radio, y el de Orcus no está determinado: los tamaños publicados se reparten entre Orcus y Vanth según una razón de albedo supuesta.",
-        "pt-BR": "A gravidade à superfície precisa de um raio, e o de Orcus não está determinado: os tamanhos publicados repartem-se entre Orcus e Vanth segundo uma razão de albedo suposta."
-      }
+      "value": {
+        "$massKg": 5.448275862068966e+20,
+        "$radiusKm": {
+          "$diameterKm": 910
+        }
+      },
+      "source": "brown-butler-2023",
+      "method": "derived",
+      "detail": "gravityFromMass"
     },
     "meanTempC": {
       "published": false,
@@ -96,6 +98,7 @@
   },
   "notes": {
     "a": "Éléments osculateurs JPL Horizons BARYCENTRIQUES exactement à cette époque (COMMAND '90482;', CENTER=500@0, TLIST=2451545.0), par `pnpm ephemeris:small-body --center 500@0`. Barycentriques car mesuré meilleur au-delà de Neptune (cf. `OrbitalElements.barycentric`).",
+    "facts.massKg": "Masse du système (6,32 x 10^20 kg, Brown et al. 2010) divisée par 1 + 0,16, le rapport des masses mesuré par ALMA. Avant 2026-12-26 la fiche donnait la masse du système et disait le rayon non déterminé : il l'est depuis 2018 (ALMA sépare les deux corps).",
     "facts.rotationPeriod": "Période de la base LCDB citée par la SBDB, que la source signale comme fondée sur une couverture incomplète. Le catalogue portait 9,5393 j (synchronisation supposée avec Vanth) : une hypothèse, pas une mesure publiée, remplacée par la valeur sourcée."
   }
 }

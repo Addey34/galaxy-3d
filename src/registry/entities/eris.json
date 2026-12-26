@@ -34,7 +34,8 @@
       "fr": "https://fr.wikipedia.org/wiki/(136199)_%C3%89ris",
       "es": "https://es.wikipedia.org/wiki/Eris_(planeta_enano)",
       "pt-BR": "https://pt.wikipedia.org/wiki/%C3%89ris_(planeta_an%C3%A3o)"
-    }
+    },
+    "satellites": ["dysnomia"]
   },
   "facts": {
     "radiusKm": {

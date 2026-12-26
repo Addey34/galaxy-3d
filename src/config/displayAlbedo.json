@@ -37,11 +37,14 @@
     "kerberos": 0.4697,
     "hydra": 0.62523,
     "eris": 0.99613,
+    "dysnomia": 0.58517,
     "haumea": 1.00219,
     "hiiaka": 1.49346,
     "makemake": 1.00177,
-    "orcus": 1.00398,
+    "orcus": 0.99863,
+    "vanth": 0.63094,
     "quaoar": 0.99913,
+    "weywot": 0.28949,
     "gonggong": 0.99202,
     "sedna": 0.99985,
     "halley": 0.16038,
@@ -111,11 +114,14 @@
     "kerberos": 0.56,
     "hydra": 0.83,
     "eris": 0.96,
+    "dysnomia": 0.05,
     "haumea": 0.51,
     "hiiaka": 0.76,
     "makemake": 0.81,
-    "orcus": 0.28,
+    "orcus": 0.23,
+    "vanth": 0.08,
     "quaoar": 0.125,
+    "weywot": 0.036,
     "gonggong": 0.14,
     "sedna": 0.32,
     "halley": 0.04,
@@ -647,6 +653,17 @@
       "gain": 0.99613
     },
     {
+      "body": "dysnomia",
+      "rule": "plain",
+      "albedo": 0.05,
+      "source": {
+        "path": "articles.brown-butler-2023.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2307.04848"
+      },
+      "tintLuminance": 0.04272,
+      "gain": 0.58517
+    },
+    {
       "body": "haumea",
       "rule": "plain",
       "albedo": 0.51,
@@ -696,17 +713,28 @@
     {
       "body": "orcus",
       "rule": "plain",
-      "albedo": 0.28,
+      "albedo": 0.23,
       "source": {
-        "path": "articles.brown-2010-orcus.albedoOf.0.value",
-        "url": "https://arxiv.org/abs/0910.4784"
+        "path": "articles.brown-butler-2018.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/1801.07221"
       },
       "colourSource": {
         "path": "articles.fernandez-valenzuela-2021-colours.colourOf.3",
         "url": "https://arxiv.org/abs/2011.07121"
       },
-      "tintLuminance": 0.13944,
-      "gain": 1.00398
+      "tintLuminance": 0.11516,
+      "gain": 0.99863
+    },
+    {
+      "body": "vanth",
+      "rule": "plain",
+      "albedo": 0.08,
+      "source": {
+        "path": "articles.brown-butler-2018.albedoOf.1.value",
+        "url": "https://arxiv.org/abs/1801.07221"
+      },
+      "tintLuminance": 0.0634,
+      "gain": 0.63094
     },
     {
       "body": "quaoar",
@@ -722,6 +750,17 @@
       },
       "tintLuminance": 0.06255,
       "gain": 0.99913
+    },
+    {
+      "body": "weywot",
+      "rule": "plain",
+      "albedo": 0.036,
+      "source": {
+        "path": "articles.collyer-2026-weywot.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2610.11988"
+      },
+      "tintLuminance": 0.06218,
+      "gain": 0.28949
     },
     {
       "body": "gonggong",

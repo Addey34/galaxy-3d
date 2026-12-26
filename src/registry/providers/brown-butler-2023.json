@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "brown-butler-2023",
+  "role": "fact-source",
+  "publisher": "Brown and Butler",
+  "title": "Masses and densities of dwarf planet satellites measured with ALMA",
+  "url": "https://arxiv.org/abs/2307.04848",
+  "kind": "article",
+  "journal": "The Planetary Science Journal 4, 193",
+  "published": "2023",
+  "doi": "10.3847/PSJ/ace52a",
+  "accessed": "2026-12-26"
+}

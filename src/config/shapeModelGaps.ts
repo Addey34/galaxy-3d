@@ -181,6 +181,20 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
     reason: 'occultation-only',
     source: 'Rommel et al. 2025, occultation du 2025-03-16, une seule corde',
   },
+  // Les lunes d'Orcus et de Quaoar (2026-12-26). L'ellipsoïde de Weywot EST dessiné (`articleShapes`) ; Vanth est une sphère.
+  {
+    body: 'vanth',
+    radiusKm: 221.5,
+    reason: 'occultation-only',
+    source: 'Sickafoose et al. 2019, occultation du 2017-03-07',
+  },
+  {
+    body: 'weywot',
+    radiusKm: 73,
+    reason: 'occultation-only',
+    source:
+      'Collyer et al. 2026, occultation du 2023-06-22 et images de Hubble',
+  },
 ];
 
 /** Les collections interrogées, pour que la prochaine recherche parte d'où celle-ci s'arrête. */

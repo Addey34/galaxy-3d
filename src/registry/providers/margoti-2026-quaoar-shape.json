@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "margoti-2026-quaoar-shape",
+  "role": "fact-source",
+  "publisher": "Margoti et al.",
+  "title": "Ellipsoidal Modeling Framework for TNOs: the triaxial shape of (50000) Quaoar and its implications for Weywot and the dynamical environment",
+  "url": "https://arxiv.org/abs/2610.30494",
+  "kind": "preprint",
+  "published": "2026-10-21",
+  "accessed": "2026-12-26"
+}

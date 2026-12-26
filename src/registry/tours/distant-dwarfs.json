@@ -30,10 +30,39 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Orcus, 48 times as far from the Sun as we are. It is nicknamed the anti-Pluto: like Pluto, it goes twice around the Sun while Neptune goes three times, but always on the opposite side. In 1989 Pluto was at its closest to the Sun; in 2019 it was Orcus that was at its farthest. It even has its own big moon, Vanth, which Galaxy does not draw.",
-        "fr": "Orcus, 48 fois plus loin du Soleil que nous. On le surnomme l’anti-Pluton : comme Pluton, il fait deux fois le tour du Soleil pendant que Neptune en fait trois, mais toujours du côté opposé. En 1989, Pluton était au plus près du Soleil ; en 2019, c’est Orcus qui était au plus loin. Il a même sa grosse lune, Vanth, que Galaxy ne dessine pas.",
-        "es": "Orcus, 48 veces más lejos del Sol que nosotros. Lo apodan el anti-Plutón: como Plutón, da dos vueltas al Sol mientras Neptuno da tres, pero siempre en el lado opuesto. En 1989, Plutón estaba en su punto más cercano al Sol; en 2019, era Orcus el que estaba en el más lejano. Hasta tiene su propia luna grande, Vanth, que Galaxy no dibuja.",
-        "pt-BR": "Orcus, 48 vezes mais longe do Sol do que nós. É apelidado de anti-Plutão: como Plutão, ele dá duas voltas no Sol enquanto Netuno dá três, mas sempre do lado oposto. Em 1989, Plutão estava no ponto mais próximo do Sol; em 2019, era Orcus que estava no mais distante. Ele tem até a sua própria lua grande, Vanth, que o Galaxy não desenha."
+        "en": "Orcus, 48 times as far from the Sun as we are. It is nicknamed the anti-Pluto: like Pluto, it goes twice around the Sun while Neptune goes three times, but always on the opposite side. In 1989 Pluto was at its closest to the Sun; in 2019 it was Orcus that was at its farthest. It even has its own big moon, as Pluto has Charon: Vanth, the next stop.",
+        "fr": "Orcus, 48 fois plus loin du Soleil que nous. On le surnomme l’anti-Pluton : comme Pluton, il fait deux fois le tour du Soleil pendant que Neptune en fait trois, mais toujours du côté opposé. En 1989, Pluton était au plus près du Soleil ; en 2019, c’est Orcus qui était au plus loin. Il a même sa grosse lune, comme Pluton a Charon : Vanth, la prochaine étape.",
+        "es": "Orcus, 48 veces más lejos del Sol que nosotros. Lo apodan el anti-Plutón: como Plutón, da dos vueltas al Sol mientras Neptuno da tres, pero siempre en el lado opuesto. En 1989, Plutón estaba en su punto más cercano al Sol; en 2019, era Orcus el que estaba en el más lejano. Hasta tiene su propia luna grande, como Plutón tiene a Caronte: Vanth, la próxima parada.",
+        "pt-BR": "Orcus, 48 vezes mais longe do Sol do que nós. É apelidado de anti-Plutão: como Plutão, ele dá duas voltas no Sol enquanto Netuno dá três, mas sempre do lado oposto. Em 1989, Plutão estava no ponto mais próximo do Sol; em 2019, era Orcus que estava no mais distante. Ele tem até a sua própria lua grande, como Plutão tem Caronte: Vanth, a próxima parada."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "vanth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Vanth, 443 km across, almost half as wide as Orcus. On 7 March 2017 it passed in front of two stars, and that is how its size was measured. It weighs about a sixth of Orcus. No other known planet or dwarf planet has a moon so heavy for its size, so the two turn around a point in empty space between them.",
+        "fr": "Vanth, 443 km de large, presque la moitié d’Orcus. Le 7 mars 2017, elle est passée devant deux étoiles, et c’est ainsi qu’on a mesuré sa taille. Elle pèse environ un sixième d’Orcus. Aucune autre planète ou planète naine connue n’a une lune aussi lourde par rapport à elle : les deux tournent donc autour d’un point situé dans le vide, entre eux.",
+        "es": "Vanth, de 443 km de ancho, casi la mitad que Orcus. El 7 de marzo de 2017 pasó por delante de dos estrellas, y así se midió su tamaño. Pesa alrededor de una sexta parte de Orcus. Ningún otro planeta o planeta enano conocido tiene una luna tan pesada en proporción, así que los dos giran alrededor de un punto situado en el vacío, entre ambos.",
+        "pt-BR": "Vanth, com 443 km de largura, quase metade de Orcus. Em 7 de março de 2017 ela passou na frente de duas estrelas, e foi assim que se mediu o seu tamanho. Pesa cerca de um sexto de Orcus. Nenhum outro planeta ou planeta anão conhecido tem uma lua tão pesada em proporção, por isso os dois giram em torno de um ponto no vazio, entre eles."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "orcus",
+      "from": "vanth",
+      "distanceRadii": 19.7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Orcus at its true size in the sky of Vanth, about 8,980 km away: eleven times as wide as the full Moon in ours. Vanth goes round it in nine and a half days.",
+        "fr": "Orcus à sa vraie taille dans le ciel de Vanth, à environ 8 980 km : onze fois plus large que la pleine Lune dans le nôtre. Vanth en fait le tour en neuf jours et demi.",
+        "es": "Orcus con su tamaño real en el cielo de Vanth, a unos 8 980 km: once veces más ancho que la Luna llena en el nuestro. Vanth da la vuelta en nueve días y medio.",
+        "pt-BR": "Orcus no seu tamanho real no céu de Vanth, a cerca de 8.980 km: onze vezes mais largo que a Lua cheia no nosso. Vanth dá a volta em nove dias e meio."
       }
     },
     {
@@ -48,6 +77,20 @@
         "fr": "Quaoar, environ 1 100 km de large, 43 fois plus loin que nous. En 2023, une surprise : il a un anneau, repéré par le satellite Cheops de l’ESA et par des télescopes au sol quand une étoile est passée derrière lui. L’anneau est à presque sept fois et demie le rayon de Quaoar. À cette distance, la poussière aurait dû se rassembler en une lune en quelques dizaines d’années. Personne ne sait pourquoi elle ne l’a pas fait.",
         "es": "Quaoar, de unos 1 100 km de ancho, 43 veces más lejos que nosotros. En 2023, una sorpresa: tiene un anillo, detectado por el satélite Cheops de la ESA y por telescopios en tierra cuando una estrella pasó por detrás. El anillo está a casi siete veces y media el radio de Quaoar. A esa distancia, el polvo debería haberse reunido en una luna en unas décadas. Nadie sabe por qué no lo ha hecho.",
         "pt-BR": "Quaoar, com cerca de 1 100 km de largura, 43 vezes mais longe do que nós. Em 2023, uma surpresa: ele tem um anel, detectado pelo satélite Cheops da ESA e por telescópios em terra quando uma estrela passou por trás dele. O anel fica a quase sete vezes e meia o raio de Quaoar. A essa distância, a poeira deveria ter se juntado em uma lua em algumas décadas. Ninguém sabe por que isso não aconteceu."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "weywot",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Weywot, the moon of Quaoar, about 13,300 km from it, three times farther out than the ring. It goes round in twelve and a half days, always with the same face towards Quaoar, like our Moon. In June 2023, five telescopes in North America saw it hide a star: it is an egg about 146 km across, as dark as charcoal.",
+        "fr": "Weywot, la lune de Quaoar, à environ 13 300 km de lui, trois fois plus loin que l’anneau. Elle en fait le tour en douze jours et demi, toujours avec la même face vers Quaoar, comme notre Lune. En juin 2023, cinq télescopes d’Amérique du Nord l’ont vue cacher une étoile : c’est un œuf d’environ 146 km, sombre comme du charbon.",
+        "es": "Weywot, la luna de Quaoar, a unos 13 300 km de él, tres veces más lejos que el anillo. Da la vuelta en doce días y medio, siempre con la misma cara hacia Quaoar, como nuestra Luna. En junio de 2023, cinco telescopios de América del Norte la vieron ocultar una estrella: es un huevo de unos 146 km, oscuro como el carbón.",
+        "pt-BR": "Weywot, a lua de Quaoar, a cerca de 13.300 km dele, três vezes mais longe que o anel. Dá a volta em doze dias e meio, sempre com a mesma face voltada para Quaoar, como a nossa Lua. Em junho de 2023, cinco telescópios da América do Norte a viram esconder uma estrela: é um ovo de cerca de 146 km, escuro como carvão."
       }
     },
     {
@@ -67,10 +110,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the distances are those of 25 December 2026. No probe has ever come near these three worlds, and no picture shows what their ground looks like. So each one is shown here in a single flat tone, the colour measured from Earth, and the ring of Quaoar and the moons of all three are not drawn.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances sont celles du 25 décembre 2026. Aucune sonde ne s’est jamais approchée de ces trois mondes, et aucune image ne montre à quoi ressemble leur sol. Chacun est donc montré ici d’une seule teinte unie, la couleur mesurée depuis la Terre, et ni l’anneau de Quaoar ni les lunes des trois ne sont dessinés.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias son las del 25 de diciembre de 2026. Ninguna sonda se ha acercado nunca a estos tres mundos, y ninguna imagen muestra cómo es su suelo. Por eso cada uno se muestra aquí con un solo tono uniforme, el color medido desde la Tierra, y no se dibujan ni el anillo de Quaoar ni las lunas de los tres.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias são as de 25 de dezembro de 2026. Nenhuma sonda jamais chegou perto destes três mundos, e nenhuma imagem mostra como é o seu solo. Por isso cada um aparece aqui em um único tom uniforme, a cor medida a partir da Terra, e não são desenhados nem o anel de Quaoar nem as luas dos três."
+        "en": "What this tour measured and what it represented: the distances are those of 25 December 2026. No probe has ever come near these three worlds, and no picture shows what their ground looks like. So each one is shown here in a single flat tone, the colour measured from Earth, and neither the ring of Quaoar nor the moon of Gonggong is drawn. The two moons shown follow orbits taken from published measurements.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances sont celles du 25 décembre 2026. Aucune sonde ne s’est jamais approchée de ces trois mondes, et aucune image ne montre à quoi ressemble leur sol. Chacun est donc montré ici d’une seule teinte unie, la couleur mesurée depuis la Terre, et ni l’anneau de Quaoar ni la lune de Gonggong ne sont dessinés. Les deux lunes montrées suivent des orbites tirées de mesures publiées.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias son las del 25 de diciembre de 2026. Ninguna sonda se ha acercado nunca a estos tres mundos, y ninguna imagen muestra cómo es su suelo. Por eso cada uno se muestra aquí con un solo tono uniforme, el color medido desde la Tierra, y no se dibujan ni el anillo de Quaoar ni la luna de Gonggong. Las dos lunas mostradas siguen órbitas tomadas de medidas publicadas.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias são as de 25 de dezembro de 2026. Nenhuma sonda jamais chegou perto destes três mundos, e nenhuma imagem mostra como é o seu solo. Por isso cada um aparece aqui em um único tom uniforme, a cor medida a partir da Terra, e não são desenhados nem o anel de Quaoar nem a lua de Gonggong. As duas luas mostradas seguem órbitas tiradas de medidas publicadas."
       }
     }
   ]

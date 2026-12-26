@@ -33,7 +33,8 @@
       "fr": "https://fr.wikipedia.org/wiki/(50000)_Quaoar",
       "es": "https://es.wikipedia.org/wiki/(50000)_Quaoar",
       "pt-BR": "https://pt.wikipedia.org/wiki/Quaoar"
-    }
+    },
+    "satellites": ["weywot"]
   },
   "facts": {
     "radiusKm": {

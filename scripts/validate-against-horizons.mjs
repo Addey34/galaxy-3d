@@ -800,6 +800,8 @@ const bodyInfo = new Map();
 
 forEachBody(CELESTIAL_CONFIG, ({ name, config: cfg, parentName }) => {
   if (cfg.kind === 'skybox' || cfg.kind === 'star') return;
+  // Les lunes des planètes naines ont leur écart, mesuré à la source de leur orbite (`config/publishedOrbits.json`).
+  if (cfg.publishedOrbit) return;
   const radiusKm = cfg.realData?.radiusKm;
   const relative = cfg.frame === 'parentRelative';
   bodyInfo.set(name, { radiusKm, parentName, relative });

@@ -94,6 +94,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'detail.massFromDensity': 'masse = densité publiée × volume du rayon publié',
   'detail.gravityFromMass': 'g = G·M / R², pour une sphère sans rotation',
   'detail.systemMass': 'masse du système entier, satellite compris',
+  'detail.massWithoutMoon':
+    'masse du système entier, divisée par 1 + le rapport des deux masses (lune sur corps principal)',
   'detail.obliquityFromPole':
     'angle entre le pôle de rotation publié et la normale à l’orbite',
   'detail.osculatingSemiMajorAxis':
@@ -876,6 +878,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Ce monde est passé devant une étoile le {date} : son axe et son anneau ont été mesurés cette nuit-là. Sa forme est celle qui s’accorde le mieux avec l’ombre vue alors et avec les variations de son éclat. Le sens de sa rotation n’est pas connu : Galaxy le fait tourner dans le sens de ses lunes.',
   'bi.shapeOrigin.assumed':
     'La forme de cette lune a été mesurée grâce à une étoile qu’elle a cachée le {date} et aux variations de son éclat. Son axe de rotation est supposé être celui d’Hauméa, comme cette mesure le suggère, et la face qu’elle montre à une date donnée n’est pas connue.',
+  'bi.shapeOrigin.locked':
+    'La forme de cette lune a été mesurée grâce à une étoile qu’elle a cachée le {date} et aux variations de son éclat. Cet éclat suit son orbite : comme notre Lune, elle montre toujours la même face au monde dont elle fait le tour, et c’est ainsi qu’elle est dessinée. Son axe est supposé perpendiculaire à son orbite.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',
   'bi.shapeOrigin.ring':
     'Son anneau renvoie très peu de lumière, et l’image le montre aussi sombre qu’il l’est. Cette aide d’instrument l’éclaircit pour qu’on puisse le voir.',

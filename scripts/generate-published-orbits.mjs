@@ -25,6 +25,8 @@ import {
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { createServer } from 'vite';
+import { fixedEllipseMoons } from './lib/fixed-ellipse-moons.mjs';
+import { fit, fromTar, round, wrap } from './lib/orbit-fit.mjs';
 
 const ARCHIVE = 'https://arxiv.org/e-print/2403.12782v1';
 const TABLE = 'datafile3_2.txt';
@@ -65,19 +67,6 @@ const MOONS = {
   },
 };
 
-/** Le fichier `name` d'une archive tar : en-têtes de 512 octets, taille en octal. */
-function fromTar(tar, name) {
-  for (let at = 0; at + 512 <= tar.length;) {
-    const entry = tar.toString('latin1', at, at + 100).replace(/\0.*$/s, '');
-    if (!entry) break;
-    const size = parseInt(tar.toString('latin1', at + 124, at + 136), 8);
-    if (entry === name || entry.endsWith(`/${name}`))
-      return tar.subarray(at + 512, at + 512 + size);
-    at += 512 + Math.ceil(size / 512) * 512;
-  }
-  throw new Error(`${name} absent de l'archive`);
-}
-
 async function table() {
   const path = resolve(CACHE, TABLE);
   if (!existsSync(path) || process.argv.includes('--refresh')) {
@@ -113,75 +102,6 @@ async function table() {
   };
 }
 
-/** Moindres carrés de Levenberg-Marquardt, dérivées numériques ; `residuals` rend un tableau à plat. */
-function fit(residuals, start, scale) {
-  const cost = (r) => r.reduce((sum, x) => sum + x * x, 0);
-  let p = [...start];
-  let r = residuals(p);
-  let best = cost(r);
-  let damping = 1e-3;
-  for (let round = 0; round < 60; round++) {
-    const columns = p.map((value, k) => {
-      const q = [...p];
-      q[k] = value + scale[k] * 1e-6;
-      return residuals(q).map((x, index) => (x - r[index]) / 1e-6);
-    });
-    const normal = columns.map((a) =>
-      columns.map((b) => a.reduce((sum, x, index) => sum + x * b[index], 0))
-    );
-    const slope = columns.map((a) =>
-      a.reduce((sum, x, index) => sum + x * r[index], 0)
-    );
-    let gained = 0;
-    while (damping < 1e9) {
-      const step = solve(
-        normal.map((row, i) =>
-          row.map((x, j) => (i === j ? x * (1 + damping) : x))
-        ),
-        slope
-      );
-      const q = p.map((value, k) => value - step[k] * scale[k]);
-      const next = residuals(q);
-      const value = cost(next);
-      if (value < best) {
-        gained = (best - value) / best;
-        [p, r, best] = [q, next, value];
-        damping /= 10;
-        break;
-      }
-      damping *= 10;
-    }
-    if (gained < 1e-9) break;
-  }
-  return { p, rms: Math.sqrt(best / (r.length / 2)) };
-}
-
-/** Élimination de Gauss avec pivot. */
-function solve(matrix, vector) {
-  const n = vector.length;
-  const m = matrix.map((row, i) => [...row, vector[i]]);
-  for (let i = 0; i < n; i++) {
-    let pivot = i;
-    for (let j = i + 1; j < n; j++)
-      if (Math.abs(m[j][i]) > Math.abs(m[pivot][i])) pivot = j;
-    [m[i], m[pivot]] = [m[pivot], m[i]];
-    for (let j = i + 1; j < n; j++) {
-      const f = m[j][i] / m[i][i];
-      for (let k = i; k <= n; k++) m[j][k] -= f * m[i][k];
-    }
-  }
-  const x = new Array(n).fill(0);
-  for (let i = n - 1; i >= 0; i--) {
-    let sum = m[i][n];
-    for (let j = i + 1; j < n; j++) sum -= m[i][j] * x[j];
-    x[i] = sum / m[i][i];
-  }
-  return x;
-}
-
-const wrap = (deg) => ((deg % 360) + 360) % 360;
-const round = (value, digits) => Number(value.toFixed(digits));
-
 const server = await createServer({
   configFile: false,
   appType: 'custom',
@@ -199,22 +119,28 @@ try {
   const { horizonsServiceFromDisk } = await load(
     '/src/core/horizonsTestFixture.ts'
   );
+  const { jdTdbFromDate } = await load('/src/core/timeScale.ts');
+  /** La date de la scène à cet instant TDB : l'écart (une minute environ) ne varie pas dans l'intervalle, une passe suffit. */
+  const dateFromJdTdb = (jd) => {
+    const near = new Date((jd - JD_UNIX) * DAY_MS);
+    return new Date(near.getTime() - (jdTdbFromDate(near) - jd) * DAY_MS);
+  };
   const { Body } = await load('astronomy-engine');
   const earthAt = new EphemerisService();
   const horizons = horizonsServiceFromDisk();
 
   const { rows, sha256, retrieved } = await table();
 
-  // Hauméa vue de la Terre à chaque ligne : l'instant où la lumière est partie, et le nord et l'est du ciel, par km.
+  /** Un corps vu de la Terre à la date `jd` : l'instant où la lumière est partie, et le nord et l'est du ciel, par km. */
   const north = equatorialToScene(0, 0, 1);
-  const views = rows.map(({ jd }) => {
+  const viewOf = (primary, jd) => {
     const seen = (jd - JD_UNIX) * DAY_MS;
     const earth = earthAt.getHeliocentricAU(Body.Earth, new Date(seen));
     let left = seen;
     let sight;
     for (let pass = 0; pass < 3; pass++) {
       sight = horizons
-        .getHeliocentricAU('haumea', new Date(left))
+        .getHeliocentricAU(primary, new Date(left))
         .clone()
         .sub(earth);
       left = seen - sight.length() * LIGHT_MS_PER_AU;
@@ -232,7 +158,8 @@ try {
       east: up.clone().cross(sight).normalize(),
       kmPerArcsec,
     };
-  });
+  };
+  const views = rows.map(({ jd }) => viewOf('haumea', jd));
 
   const poleScene = equatorialToScene(
     Math.cos(POLE.decDeg * DEG) * Math.cos(POLE.raDeg * DEG),
@@ -398,15 +325,42 @@ try {
     );
   }
 
+  // Dysnomie, Vanth et Weywot : une ellipse fixe suffit.
+  const fixed = await fixedEllipseMoons(
+    {
+      positionKm: (elements, jdTdb) => {
+        const p = keplerianPositionEcliptic(elements, dateFromJdTdb(jdTdb));
+        return [p.x * AU_KM, p.y * AU_KM, p.z * AU_KM];
+      },
+      sky: (primary, jd) => {
+        const view = viewOf(primary, jd);
+        return {
+          kmPerArcsec: view.kmPerArcsec,
+          project: (elements) =>
+            project(elements, view).map((km) => km / view.kmPerArcsec),
+        };
+      },
+    },
+    { check: CHECK, refresh: process.argv.includes('--refresh') }
+  );
+  for (const [name, { elements, gap }] of Object.entries(fixed))
+    console.log(name, JSON.stringify(elements), JSON.stringify(gap));
+
   const text = `${JSON.stringify(
-    { url: ARCHIVE, table: TABLE, sha256, retrieved, pole: POLE, moons },
+    { url: ARCHIVE, table: TABLE, sha256, retrieved, pole: POLE, moons, fixed },
     null,
     2
   )}\n`;
   if (CHECK) {
     const kept = JSON.parse(readFileSync(OUT, 'utf-8'));
     const now = JSON.parse(text);
-    if (JSON.stringify(kept.moons) !== JSON.stringify(now.moons)) {
+    // Les nombres seuls : la date de lecture appartient au cache.
+    const numbers = ({ moons, fixed }) =>
+      JSON.stringify([
+        moons,
+        Object.values(fixed).map((m) => [m.elements, m.gap]),
+      ]);
+    if (numbers(kept) !== numbers(now)) {
       console.error(
         "publishedOrbits.json n'est pas ce que la table donne : relancer"
       );

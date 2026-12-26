@@ -33,6 +33,7 @@ type Shape = {
   readonly rotation: Readonly<Record<string, unknown>>;
   readonly occultation: { readonly seenAt: string };
   readonly assumedPoleOf?: string;
+  readonly lockedTo?: string;
 };
 
 export function clientFactSnapshot(snapshot: {
@@ -71,8 +72,16 @@ export function clientFactSnapshot(snapshot: {
     if (shapeOf)
       articles[id] = {
         shapeOf: shapeOf.map(
-          ({ body, radiiKm, rotation, occultation, assumedPoleOf }) => ({
+          ({
+            body,
+            radiiKm,
+            rotation,
+            occultation,
+            assumedPoleOf,
+            lockedTo,
+          }) => ({
             ...(assumedPoleOf ? { assumedPoleOf } : {}),
+            ...(lockedTo ? { lockedTo } : {}),
             body,
             radiiKm,
             rotation,

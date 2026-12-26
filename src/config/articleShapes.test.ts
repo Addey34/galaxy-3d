@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { EphemerisService } from '@/core/EphemerisService';
 import { equatorialToScene } from '@/core/frames';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
+import { OrbitalElementsService } from '@/core/OrbitalElementsService';
 import { denseRingIoverF, slantOpacity, tauAt } from '@/core/denseRing';
 import { ARTICLE_SHAPES } from './articleShapes';
 import { figureRadiiKm } from './bodyFigure';
@@ -213,5 +214,61 @@ describe('l’anneau d’Hauméa', () => {
     expect(declared!.innerRadius * realData!.radiusKm!).toBeGreaterThan(
       radii[0]
     );
+  });
+});
+
+describe('Weywot, verrouillée sur Quaoar', () => {
+  const orbits = new OrbitalElementsService();
+  const quaoar = CELESTIAL_CONFIG.bodies.quaoar.satellites!;
+  const spin = PUBLISHED_ROTATIONS.get('weywot')!;
+  const orbit = quaoar.weywot!.relativeOrbitalElements!;
+  const days = Array.from({ length: 25 }, (_, i) => i / 2);
+  const at = (start: string, day: number): Date =>
+    new Date(Date.parse(start) + day * 86_400_000);
+  const offset = (date: Date): THREE.Vector3 =>
+    orbits.getHeliocentricAU(orbit, date);
+
+  it('tourne son grand axe vers Quaoar toute l’orbite, à la libration de son excentricité près', () => {
+    for (const start of ['2006-02-14', '2026-12-26', '2045-01-01'])
+      for (const day of days) {
+        const date = at(start, day);
+        const toQuaoar = offset(date).negate().normalize();
+        const long = ephemeris.getPublishedMeridian(spin, date);
+        expect(long.angleTo(toQuaoar) / DEG, `${start} + ${day}`).toBeLessThan(
+          3
+        );
+      }
+  });
+
+  it('a son pôle perpendiculaire à l’orbite, à deux degrés près', () => {
+    const date = at('2023-06-22', 0);
+    const normal = offset(date)
+      .cross(offset(at('2023-06-22', 3)))
+      .normalize();
+    const pole = ephemeris.getPublishedPole(spin, date);
+    expect(pole.angleTo(normal) / DEG).toBeLessThan(2);
+  });
+
+  it('varie d’éclat comme Hubble l’a mesuré, 0,119 ± 0,036 magnitude', () => {
+    const [a, b, c] = figureRadiiKm('weywot')!;
+    const areas = days.map((day) => {
+      const date = at('2023-06-22', day);
+      const sight = horizons
+        .getHeliocentricAU('quaoar', date)!
+        .clone()
+        .sub(ephemeris.getHeliocentricAU(Body.Earth, date))
+        .normalize();
+      const pole = ephemeris.getPublishedPole(spin, date);
+      const long = ephemeris.getPublishedMeridian(spin, date);
+      const side = pole.clone().cross(long);
+      return Math.hypot(
+        b * c * sight.dot(long),
+        a * c * sight.dot(side),
+        a * b * sight.dot(pole)
+      );
+    });
+    const magnitudes =
+      2.5 * Math.log10(Math.max(...areas) / Math.min(...areas));
+    expect(Math.abs(magnitudes - 0.119)).toBeLessThan(0.036);
   });
 });

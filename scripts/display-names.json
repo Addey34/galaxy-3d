@@ -130,5 +130,8 @@
   "dimorphos": { "en": "Dimorphos", "fr": "Dimorphos", "es": "Dimorphos", "pt-BR": "Dimorphos" },
   "menoetius": { "en": "Menoetius", "fr": "Menoetius", "es": "Menoetius", "pt-BR": "Menoetius" },
   "hiiaka": { "en": "Hiʻiaka", "fr": "Hiʻiaka", "es": "Hiʻiaka", "pt-BR": "Hiʻiaka" },
-  "namaka": { "en": "Namaka", "fr": "Namaka", "es": "Namaka", "pt-BR": "Namaka" }
+  "namaka": { "en": "Namaka", "fr": "Namaka", "es": "Namaka", "pt-BR": "Namaka" },
+  "dysnomia": { "en": "Dysnomia", "fr": "Dysnomie", "es": "Disnomia", "pt-BR": "Disnomia" },
+  "vanth": { "en": "Vanth", "fr": "Vanth", "es": "Vanth", "pt-BR": "Vanth" },
+  "weywot": { "en": "Weywot", "fr": "Weywot", "es": "Weywot", "pt-BR": "Weywot" }
 }

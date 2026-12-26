@@ -318,7 +318,9 @@ describe('les lieux, les tailles et les orbites', () => {
     says('asteroids-small-to-large', 3, 2 * radiusKm('masursky'), 1);
     says('asteroids-small-to-large', 5, 2 * radiusKm('hygiea'));
     says('asteroids-small-to-large', 6, 2 * radiusKm('pallas'));
-    says('distant-dwarfs', 3, 2 * radiusKm('gonggong'));
+    says('distant-dwarfs', 6, 2 * radiusKm('gonggong'));
+    says('distant-dwarfs', 2, 2 * radiusKm('vanth'));
+    says('distant-dwarfs', 5, 2 * radiusKm('weywot'));
     says('comets-visited', 1, 2 * radiusKm('giacobini-zinner'));
     says('comets-visited', 3, 2 * radiusKm('grigg-skjellerup'), 1);
     says('pluto-family', 6, 2 * radiusKm('nix'));
@@ -332,19 +334,50 @@ describe('les lieux, les tailles et les orbites', () => {
   it('les trois mondes lointains sont à la distance du Soleil que la visite donne', () => {
     for (const [rank, body, au] of [
       [1, 'orcus', 48],
-      [2, 'quaoar', 43],
-      [3, 'gonggong', 90],
+      [4, 'quaoar', 43],
+      [6, 'gonggong', 90],
     ] as const) {
       const { date } = captionOf('distant-dwarfs', rank);
       expect(Math.round(position(body, date).length()), body).toBe(au);
       says('distant-dwarfs', rank, au);
     }
-    const { date } = captionOf('distant-dwarfs', 3);
+    const { date } = captionOf('distant-dwarfs', 6);
     // 499,005 secondes de lumière par unité astronomique.
     expect((position('gonggong', date).length() * 499.005) / 3600).toBeCloseTo(
       12.5,
       0
     );
+  });
+
+  it('Orcus et Vanth, Quaoar et Weywot sont à la distance que la visite donne', () => {
+    const { date } = captionOf('distant-dwarfs', 3);
+    const far = distanceKm('orcus', 'vanth', date);
+    expect(Math.abs(far - 8980)).toBeLessThan(30);
+    says('distant-dwarfs', 3, 8980);
+    const [view] = steps('distant-dwarfs').flatMap((s) =>
+      s.kind === 'flyTo' && s.from === 'vanth' ? [s.distanceRadii!] : []
+    );
+    expect(Math.abs((view! * radiusKm('orcus')) / far - 1)).toBeLessThan(0.01);
+    expect(Math.floor(widthDeg('orcus', 'vanth', date) / FULL_MOON_DEG)).toBe(
+      11
+    );
+    const orbit = (name: string): number =>
+      catalogue.get(name)!.realData!.orbitPeriodDays!;
+    expect(orbit('vanth')).toBeCloseTo(9.5, 1);
+    expect(orbit('weywot')).toBeCloseTo(12.5, 0);
+    expect(radiusKm('vanth') / radiusKm('orcus')).toBeCloseTo(0.49, 2);
+    const mass = (name: string): number =>
+      catalogue.get(name)!.realData!.massKg!;
+    expect(mass('orcus') / mass('vanth')).toBeCloseTo(6, -0.5);
+    const away = distanceKm(
+      'quaoar',
+      'weywot',
+      captionOf('distant-dwarfs', 5).date
+    );
+    expect(Math.abs(away - 13_300)).toBeLessThan(200);
+    says('distant-dwarfs', 5, 13_300);
+    // L'anneau (Morgado et al. 2023) est à « presque sept fois et demie » le rayon de Quaoar, dit l'étape d'avant.
+    expect(away / (7.4 * radiusKm('quaoar'))).toBeCloseTo(3.3, 0);
   });
 
   it('Hauméa et ses lunes ont la taille, la distance et la vitesse que la visite donne', () => {

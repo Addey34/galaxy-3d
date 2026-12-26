@@ -314,16 +314,17 @@ describe('résumé de validation publié', () => {
   });
 
   it.each(['en', 'fr', 'es', 'pt-BR'] as const)(
-    'dit en %s l’écart des lunes qu’Horizons ne sert pas, et leur article',
+    'dit en %s l’écart des lunes des planètes naines, et d’où viennent leurs positions',
     (locale) => {
       const { body: html } = methodology.find((p) => p.locale === locale)!;
       const served = [...flattenBodies(CELESTIAL_CONFIG).values()].filter(
         (cfg) => cfg.publishedOrbit
       );
-      expect(served).toHaveLength(2);
+      expect(served).toHaveLength(5);
       for (const cfg of served) {
         const { article, meanKm } = cfg.publishedOrbit!;
-        expect(html).toContain(`${cfg.displayName![locale]} (${meanKm} km)`);
+        const km = meanKm.toLocaleString(locale === 'pt-BR' ? 'pt-BR' : locale);
+        expect(html).toContain(`${cfg.displayName![locale]} (${km} km)`);
         expect(html).toContain(article);
       }
     }

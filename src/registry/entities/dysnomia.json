@@ -1,0 +1,154 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "dysnomia",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Dysnomia",
+      "fr": "Dysnomie",
+      "es": "Disnomia",
+      "pt-BR": "Disnomia"
+    },
+    "radius": 0.05,
+    "rotationSpeed": {
+      "$spinPeriodDays": 15.785899
+    },
+    "orbitalColor": "0xe5b8a6",
+    "fallbackColor": "0x3c3a38",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 37273
+      },
+      "eccentricity": 0.006111,
+      "inclinationRad": {
+        "$deg": 61.6098
+      },
+      "ascendingNodeRad": {
+        "$deg": 139.0979
+      },
+      "argPerihelionRad": {
+        "$deg": 155.5585
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 312.6883
+      },
+      "epoch": {
+        "$date": "2025-12-31T12:00:00.000Z"
+      },
+      "periodDays": 15.7859026
+    },
+    "publishedOrbit": {
+      "article": "JPL Horizons",
+      "from": "2000-01-05",
+      "to": "2029-12-25",
+      "meanKm": 0.19
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The only known moon of Eris, found in 2005. It is very dark: it reflects about 5% of the light it receives, while Eris returns almost all of it. Its size, about 615 kilometres, comes from the heat it gives off, picked up by the ALMA antennas in Chile. Eris turns on itself in the time Dysnomia takes to go around it, so it always shows its moon the same face.",
+        "fr": "La seule lune connue d’Éris, trouvée en 2005. Elle est très sombre : elle renvoie environ 5 % de la lumière qu’elle reçoit, alors qu’Éris en renvoie presque tout. Sa taille, environ 615 kilomètres, vient de la chaleur qu’elle émet, captée par les antennes d’ALMA au Chili. Éris tourne sur elle-même dans le temps que met Dysnomie à en faire le tour : elle lui montre donc toujours la même face.",
+        "es": "La única luna conocida de Eris, hallada en 2005. Es muy oscura: devuelve alrededor del 5 % de la luz que recibe, mientras que Eris devuelve casi toda. Su tamaño, unos 615 kilómetros, procede del calor que emite, captado por las antenas de ALMA en Chile. Eris gira sobre sí mismo en el tiempo que Disnomia tarda en rodearlo, así que siempre le muestra la misma cara.",
+        "pt-BR": "A única lua conhecida de Éris, encontrada em 2005. É muito escura: devolve cerca de 5% da luz que recebe, enquanto Éris devolve quase toda. O seu tamanho, cerca de 615 quilômetros, vem do calor que ela emite, captado pelas antenas do ALMA no Chile. Éris gira sobre si mesma no tempo que Disnomia leva para dar a volta nela, por isso lhe mostra sempre a mesma face."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Dysnomia_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Dysnomie_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Disnomia_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Disnomia_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.6,
+      "explo": {
+        "$cameraFromRadiusKm": 307.5
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 615
+      },
+      "source": "brown-butler-2023",
+      "method": "derived",
+      "uncertainty": 30,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Only an upper limit is published: less than 1.4 × 10²⁰ kg, because Eris does not move measurably around their common centre (Brown and Butler 2023).",
+        "fr": "Seule une limite haute est publiée : moins de 1,4 × 10²⁰ kg, parce qu’Éris ne bouge pas de façon mesurable autour de leur centre commun (Brown et Butler 2023).",
+        "es": "Solo se publica un límite superior: menos de 1,4 × 10²⁰ kg, porque Eris no se mueve de forma medible alrededor de su centro común (Brown y Butler 2023).",
+        "pt-BR": "Só é publicado um limite superior: menos de 1,4 × 10²⁰ kg, porque Éris não se move de forma mensurável em torno do centro comum (Brown e Butler 2023)."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and only an upper limit is published for this body.",
+        "fr": "La gravité de surface demande une masse, et seule une limite haute est publiée pour ce corps.",
+        "es": "La gravedad en la superficie necesita una masa, y para este cuerpo solo se publica un límite superior.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e para este corpo só é publicado um limite superior."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 37273
+      },
+      "source": "holler-2021-dysnomia",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 64
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 15.785899,
+      "source": "holler-2021-dysnomia",
+      "method": "measured",
+      "uncertainty": 5e-05
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: seen from here, it is a point next to Eris.",
+        "fr": "Jamais mesurée : vue d’ici, c’est un point à côté d’Éris.",
+        "es": "Nunca se ha medido: vista desde aquí, es un punto junto a Eris.",
+        "pt-BR": "Nunca foi medida: vista daqui, é um ponto ao lado de Éris."
+      }
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les positions d'Horizons de 2000 à 2030, la seule fenêtre qu'il serve ; `src/config/publishedOrbits.test.ts` les confronte à ces positions.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "rotationSpeed": "Rendu seulement : synchrone, une convention."
+  }
+}
