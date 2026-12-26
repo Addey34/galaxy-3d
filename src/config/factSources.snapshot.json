@@ -5941,7 +5941,6 @@
       "retrieved": "2026-12-26",
       "verifiedQuotes": [
         "MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)",
-        "we use a volumetric radius of 798 km",
         "find Haumea's obliquity to be 87.1",
         "a sign error in their listed RA offsets"
       ]
@@ -6088,15 +6087,49 @@
         "Haumea's equator should also be observed under the angle 13.8°",
         "I/F~0.09 for a 70 km wide ring"
       ],
+      "occultationOf": {
+        "body": "haumea",
+        "poleRaDeg": 285.1,
+        "poleDecDeg": -10.6,
+        "periodHours": 3.915341,
+        "seenAt": "2017-01-21T03:09:00Z",
+        "tdbMinusUtcSeconds": 69.184,
+        "star": {
+          "raDeg": 213.0133475,
+          "decDeg": 16.566289444444447
+        },
+        "distanceAu": 50.4847
+      },
+      "ringOf": [
+        {
+          "body": "haumea",
+          "radiusKm": 2287,
+          "widthKm": 70,
+          "apparentOpacity": 0.5,
+          "openingDeg": 13.8,
+          "ioverF": 0.09
+        }
+      ]
+    },
+    "dunham-2019-haumea": {
+      "url": "https://arxiv.org/abs/1904.00522",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "axes of best fit a = 1050 km, b = 840 km, and c = 537 km",
+        "during the occultation were = 13.3,",
+        "a value of 0.06 (21.6), relative t"
+      ],
       "shapeOf": [
         {
           "body": "haumea",
           "radiiKm": [
-            1161,
-            852,
-            513
+            1050,
+            840,
+            537
           ],
+          "longAxisLagDeg": 13.3,
           "occultation": {
+            "source": "ortiz-2017-haumea-shape",
             "poleRaDeg": 285.1,
             "poleDecDeg": -10.6,
             "periodHours": 3.915341,
@@ -6115,21 +6148,27 @@
             "poleDecDeg": [
               -10.6
             ],
-            "pmDeg": 267.1606,
+            "pmDeg": 253.8606,
             "pmRateDegPerDay": 2206.7043458,
             "pmQuadDegPerDay2": 0
           }
         }
-      ],
-      "ringOf": [
-        {
-          "body": "haumea",
-          "radiusKm": 2287,
-          "widthKm": 70,
-          "apparentOpacity": 0.5,
-          "openingDeg": 13.8,
-          "ioverF": 0.09
-        }
+      ]
+    },
+    "staelen-2026-haumea": {
+      "url": "https://arxiv.org/abs/2603.11787",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "was at a minimum, whereas a rotational phase of -13.3",
+        "this phase difference"
+      ]
+    },
+    "ortiz-2026-haumea": {
+      "url": "https://arxiv.org/abs/2603.15049",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "will be only 25 degrees from maximum brightness",
+        "2026-05-04 20:16 UTC"
       ]
     },
     "kiss-2019-gonggong-table3": {

@@ -889,7 +889,7 @@ export const cardEn = {
   'ed.announce': 'Observation of {date} shown',
   // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
-    'This world passed in front of a star on {date}: its axis and ring were measured that night, and its shape too, with the help of the way its brightness varies. Which way it spins is not known: Galaxy turns it the way its moons go round.',
+    'This world passed in front of a star on {date}: its axis and ring were measured that night. Its shape is the one that best fits the shadow seen then and the way its brightness varies. Which way it spins is not known: Galaxy turns it the way its moons go round.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',
   'bi.shapeOrigin.ring':
     'Its ring sends back very little light, and the picture shows it as dark as it is. This instrument aid brightens it so you can see it.',

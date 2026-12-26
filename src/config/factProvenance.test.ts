@@ -368,6 +368,15 @@ const ARTICLE_VALUES: Record<
   'szakats-2023-eris': {
     eris: { rotationPeriod: { value: 15.8 * 24, quote: 'P = 15.8 d' } },
   },
+  'dunham-2019-haumea': {
+    haumea: {
+      radiusKm: {
+        // La sphère de même volume, au kilomètre.
+        value: Math.round(Math.cbrt(1050 * 840 * 537)),
+        quote: 'axes of best fit a = 1050 km, b = 840 km, and c = 537 km',
+      },
+    },
+  },
   'proudfoot-2024-haumea': {
     haumea: {
       massKg: {
@@ -375,7 +384,6 @@ const ARTICLE_VALUES: Record<
         quote:
           'MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)',
       },
-      radiusKm: { value: 798, quote: 'we use a volumetric radius of 798 km' },
       axialTilt: {
         value: 87.1 * D2R,
         quote: "find Haumea's obliquity to be 87.1",
@@ -1473,7 +1481,7 @@ describe('raisons rédigées : confrontées à leur source', () => {
         id
       ].verifiedQuotes.join(' ');
     const cases: [string, FactField, string, string[]][] = [
-      ['haumea', 'gravity', 'ortiz-2017-haumea', ['1704', '1138', '2322']],
+      ['haumea', 'gravity', 'dunham-2019-haumea', ['1050', '840', '537']],
       [
         'orcus',
         'radiusKm',

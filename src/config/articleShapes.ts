@@ -1,7 +1,8 @@
 /**
- * La forme et la rotation que publie un ARTICLE, pour un corps absent du noyau de NAIF : Hauméa, dont l'occultation du 21 janvier
- * 2017 a donné les trois demi-axes, l'axe et l'anneau (Ortiz et al. 2017). Même forme d'entrée que `naifRotation.bodies` ; les
- * nombres sont LUS dans le relevé (`articles.*.shapeOf` et `ringOf`), jamais recopiés.
+ * La forme et la rotation que publie un ARTICLE, pour un corps absent du noyau de NAIF : Hauméa. L'occultation du 21 janvier 2017 a
+ * donné son axe et son anneau (Ortiz et al. 2017) ; ses trois demi-axes sont ceux qui rendent l'ombre vue ce soir-là avec la phase
+ * que montre sa courbe de lumière (Dunham et al. 2019). Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
+ * le relevé (`articles.*.shapeOf`), jamais recopiés.
  */
 import type { IauRotationModel } from '@/core/iauPole';
 import snapshot from './factSources.snapshot.json';

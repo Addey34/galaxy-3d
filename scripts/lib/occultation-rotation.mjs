@@ -1,6 +1,6 @@
 /**
  * L'AXE ET LA PHASE d'un corps dont aucun noyau ne donne l'angle W, mais dont une OCCULTATION dit deux choses : la direction de
- * son pôle, et l'instant où son grand axe pointait vers la Terre (Hauméa, 21 janvier 2017). Le résultat a la forme d'un modèle du
+ * son pôle, et où en était son grand axe à un instant donné (Hauméa, 21 janvier 2017). Le résultat a la forme d'un modèle du
  * noyau PCK, que l'application sait déjà lire.
  *
  * Le méridien origine est mis sur le grand axe, du côté qui regardait la Terre. Les deux bouts du grand axe sont indiscernables
@@ -25,8 +25,10 @@ export function rotationFromOccultation({
   poleRaDeg,
   poleDecDeg,
   periodHours,
-  /** Instant UTC, à la Terre, où le grand axe pointait vers elle. */
+  /** Instant UTC, à la Terre. */
   seenAt,
+  /** Ce qu'il restait alors à tourner, en degrés, pour que le grand axe pointe vers la Terre. */
+  longAxisLagDeg,
   /** TDB moins UTC ce jour-là, en secondes. */
   tdbMinusUtcSeconds,
   /** L'étoile occultée : la direction du corps vu de la Terre. */
@@ -42,7 +44,8 @@ export function rotationFromOccultation({
     pole[0] * node[1] - pole[1] * node[0],
   ];
   const toEarth = direction(raDeg, decDeg).map((x) => -x);
-  const w = Math.atan2(dot(toEarth, east), dot(toEarth, node)) / DEG;
+  const w =
+    Math.atan2(dot(toEarth, east), dot(toEarth, node)) / DEG - longAxisLagDeg;
   // La lumière vue ce jour-là avait quitté le corps `distanceAu` plus tôt.
   const days =
     Date.parse(seenAt) / 86_400_000 +

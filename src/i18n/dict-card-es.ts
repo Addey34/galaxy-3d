@@ -870,7 +870,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'ed.announce': 'Observación del {date} mostrada',
   // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
-    'Este mundo pasó por delante de una estrella el {date}: esa noche se midieron su eje y su anillo, y también su forma, con ayuda de las variaciones de su brillo. No se sabe en qué sentido gira: Galaxy lo hace girar en el sentido de sus lunas.',
+    'Este mundo pasó por delante de una estrella el {date}: esa noche se midieron su eje y su anillo. Su forma es la que mejor concuerda con la sombra vista entonces y con las variaciones de su brillo. No se sabe en qué sentido gira: Galaxy lo hace girar en el sentido de sus lunas.',
   'bi.shapeOrigin.assisted': 'Aclarar el anillo ({gain} veces)',
   'bi.shapeOrigin.ring':
     'Su anillo devuelve muy poca luz, y la imagen lo muestra tan oscuro como es. Esta ayuda de instrumento lo aclara para que se pueda ver.',

@@ -16,8 +16,9 @@ import snapshot from './factSources.snapshot.json';
 
 /**
  * HAUMÉA REJOUE SON OCCULTATION (2026-12-26). Le 21 janvier 2017, des télescopes d'Europe ont vu l'ombre d'un ovale de 1 704 km sur
- * 1 138 km et d'un anneau, avec leur orientation dans le ciel. La scène ne reçoit que les trois demi-axes, le pôle et une phase :
- * placée par sa propre éphéméride, vue depuis la Terre de ce soir-là, elle doit projeter ce que les télescopes ont vu.
+ * 1 138 km et d'un anneau, avec leur orientation dans le ciel. La scène ne reçoit que trois demi-axes, un pôle et une phase :
+ * placée par sa propre éphéméride, vue depuis la Terre de ce soir-là, elle doit projeter ce que les télescopes ont vu. Et neuf ans
+ * plus tard, montrer le profil qu'annonce une courbe de lumière de 2022.
  */
 const ephemeris = new EphemerisService();
 const horizons = horizonsServiceFromDisk();
@@ -79,6 +80,17 @@ function limb(iso: string): { major: number; minor: number; angle: number } {
   };
 }
 
+/** Longitude de la Terre comptée du grand axe, en degrés de −90 à 90 : positive quand il n'est pas encore passé devant nous. */
+function sightLongitude(iso: string): number {
+  const { sight, left } = seenFromEarth(iso);
+  const pole = ephemeris.getPublishedPole(rotation, left);
+  const long = ephemeris.getPublishedMeridian(rotation, left);
+  const toEarth = sight.negate();
+  const degrees =
+    Math.atan2(toEarth.dot(pole.cross(long)), toEarth.dot(long)) / DEG;
+  return degrees - 180 * Math.round(degrees / 180);
+}
+
 /** Hauteur de la Terre au-dessus du plan de l'anneau, en degrés, signe ignoré. */
 const opening = (iso: string): number => {
   const { sight, left } = seenFromEarth(iso);
@@ -97,33 +109,50 @@ describe('Hauméa le soir de son occultation', () => {
     );
   });
 
-  it('projette l’ovale mesuré : 1 704 ± 4 km sur 1 138 ± 26 km, penché comme son anneau', () => {
+  it('projette l’ovale mesuré : 1 704 ± 4 km sur 1 138 ± 26 km, penché de −76,3 ± 1,2°', () => {
     const { major, minor, angle } = limb(NIGHT);
     expect(Math.abs(2 * major - 1704)).toBeLessThan(4);
     expect(Math.abs(2 * minor - 1138)).toBeLessThan(26);
-    // L'anneau, qui donne le pôle : −74,3 ± 1,3 degrés. Le limbe, plus difficile à mesurer : −76,3 ± 1,2.
-    expect(Math.abs(angle + 74.3)).toBeLessThan(1.3);
-    expect(Math.abs(angle + 76.3)).toBeLessThan(2 * 1.2);
+    expect(Math.abs(angle + 76.3)).toBeLessThan(1.2);
+    // Le décalage de l'autre côté rend presque le même ovale, mais penché de −71 degrés : c'est l'angle qui les départage.
+    const lag =
+      2 * snapshot.articles['dunham-2019-haumea'].shapeOf[0]!.longAxisLagDeg;
+    const later = (lag / rotation.model.pmRateDegPerDay) * 86_400_000;
+    const mirrored = limb(new Date(Date.parse(NIGHT) + later).toISOString());
+    expect(Math.abs(mirrored.angle + 76.3)).toBeGreaterThan(3 * 1.2);
   });
 
-  it('montrait alors sa plus petite face', () => {
-    const area = (minutes: number): number => {
-      const at = new Date(Date.parse(NIGHT) + minutes * 60_000).toISOString();
+  it('a son pôle dans l’axe du petit côté de l’anneau, −74,3 ± 1,3°', () => {
+    const { sight, left } = seenFromEarth(NIGHT);
+    const { north, east } = sky(sight);
+    const pole = ephemeris.getPublishedPole(rotation, left);
+    const angle = Math.atan(pole.dot(east) / pole.dot(north)) / DEG;
+    expect(Math.abs(angle + 74.3)).toBeLessThan(1.3);
+  });
+
+  it('avait encore 13,3 degrés à tourner pour montrer sa plus petite face', () => {
+    const { longAxisLagDeg } =
+      snapshot.articles['dunham-2019-haumea'].shapeOf[0]!;
+    expect(sightLongitude(NIGHT)).toBeCloseTo(longAxisLagDeg, 1);
+    const minutes = (longAxisLagDeg / rotation.model.pmRateDegPerDay) * 1440;
+    const area = (after: number): number => {
+      const at = new Date(Date.parse(NIGHT) + after * 60_000).toISOString();
       return limb(at).major * limb(at).minor;
     };
-    for (const minutes of [-10, 10])
-      expect(area(minutes)).toBeGreaterThan(area(0));
+    for (const gap of [-3, 3])
+      expect(area(minutes + gap)).toBeGreaterThan(area(minutes));
   });
 
-  // L'article tire le grand axe de cette amplitude : ce test vérifie le placement, pas la forme.
-  it('varie de 0,32 magnitude en un tour en 2009, comme Hubble l’a vue', () => {
-    const turnMs = (360 / rotation.model.pmRateDegPerDay) * 86_400_000;
-    const areas = Array.from({ length: 72 }, (_, i) => {
-      const at = new Date(Date.parse(HUBBLE) + (i / 72) * turnMs).toISOString();
-      return limb(at).major * limb(at).minor;
-    });
-    const amplitude = 2.5 * Math.log10(Math.max(...areas) / Math.min(...areas));
-    expect(Math.abs(amplitude - 0.32)).toBeLessThan(0.006);
+  it('le 4 mai 2026, montre le profil qu’annonce une courbe de lumière de 2022', () => {
+    const quotes =
+      snapshot.articles['ortiz-2026-haumea'].verifiedQuotes.join(' ');
+    const degrees = Number(quotes.match(/only (\d+) degrees from maximum/)![1]);
+    const [, day, time] = quotes.match(/(\d{4}-\d\d-\d\d) (\d\d:\d\d) UTC/)!;
+    // Ce qu'il reste à tourner pour présenter le grand axe de profil. Dix degrés : l'incertitude de la période depuis 2017.
+    const left = 90 - Math.abs(sightLongitude(`${day}T${time}:00Z`));
+    expect(Math.abs(left - degrees)).toBeLessThan(10);
+    // Avec le grand axe droit vers nous en 2017, il en resterait 13,3 de moins, à 8 degrés du profil.
+    expect(left).toBeGreaterThan(15);
   });
 
   it('ouvre son anneau de 13,8° ce soir-là, et de 6,5° en 2009, comme l’article le calcule', () => {

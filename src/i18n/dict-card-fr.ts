@@ -871,7 +871,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'ed.announce': 'Observation du {date} affichée',
   // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
-    'Ce monde est passé devant une étoile le {date} : son axe et son anneau ont été mesurés cette nuit-là, et sa forme aussi, à l’aide des variations de son éclat. Le sens de sa rotation n’est pas connu : Galaxy le fait tourner dans le sens de ses lunes.',
+    'Ce monde est passé devant une étoile le {date} : son axe et son anneau ont été mesurés cette nuit-là. Sa forme est celle qui s’accorde le mieux avec l’ombre vue alors et avec les variations de son éclat. Le sens de sa rotation n’est pas connu : Galaxy le fait tourner dans le sens de ses lunes.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',
   'bi.shapeOrigin.ring':
     'Son anneau renvoie très peu de lumière, et l’image le montre aussi sombre qu’il l’est. Cette aide d’instrument l’éclaircit pour qu’on puisse le voir.',

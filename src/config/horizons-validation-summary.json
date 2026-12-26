@@ -12403,7 +12403,7 @@
    "windowClipped": false,
    "target": "136108;",
    "relative": false,
-   "radiusKm": 798,
+   "radiusKm": 779,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12415,10 +12415,10 @@
     "max": 16.71
    },
    "radii": {
-    "mean": 0.007799,
-    "median": 0.007268,
-    "p95": 0.01642,
-    "max": 0.02094
+    "mean": 0.007989,
+    "median": 0.007446,
+    "p95": 0.01682,
+    "max": 0.02146
    }
   },
   {
@@ -12430,7 +12430,7 @@
    "windowClipped": false,
    "target": "136108;",
    "relative": false,
-   "radiusKm": 798,
+   "radiusKm": 779,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12442,10 +12442,10 @@
     "max": 3511
    },
    "radii": {
-    "mean": 1.709,
-    "median": 1.377,
-    "p95": 4.051,
-    "max": 4.4
+    "mean": 1.75,
+    "median": 1.411,
+    "p95": 4.15,
+    "max": 4.508
    }
   },
   {
@@ -12457,7 +12457,7 @@
    "windowClipped": false,
    "target": "136108;",
    "relative": false,
-   "radiusKm": 798,
+   "radiusKm": 779,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12469,10 +12469,10 @@
     "max": 740400
    },
    "radii": {
-    "mean": 168.7,
-    "median": 86.88,
-    "p95": 643.1,
-    "max": 927.8
+    "mean": 172.7,
+    "median": 89.0,
+    "p95": 658.7,
+    "max": 950.4
    }
   },
   {
@@ -12484,7 +12484,7 @@
    "windowClipped": false,
    "target": "136108;",
    "relative": false,
-   "radiusKm": 798,
+   "radiusKm": 779,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12496,10 +12496,10 @@
     "max": 33900000
    },
    "radii": {
-    "mean": 7926,
-    "median": 3276,
-    "p95": 35230,
-    "max": 42480
+    "mean": 8119,
+    "median": 3356,
+    "p95": 36090,
+    "max": 43530
    }
   },
   {
@@ -12511,7 +12511,7 @@
    "windowClipped": false,
    "target": "136108;",
    "relative": false,
-   "radiusKm": 798,
+   "radiusKm": 779,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12525,10 +12525,10 @@
     "max": 16.61
    },
    "radii": {
-    "mean": 0.006594,
-    "median": 0.005679,
-    "p95": 0.01733,
-    "max": 0.02081
+    "mean": 0.006755,
+    "median": 0.005817,
+    "p95": 0.01775,
+    "max": 0.02132
    }
   },
   {

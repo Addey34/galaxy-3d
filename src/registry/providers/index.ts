@@ -49,6 +49,7 @@ import nasaScienceMarsMoons from './nasa-science-mars-moons.json';
 import nasaScienceBodies from './nasa-science-bodies.json';
 import sicardy2011Eris from './sicardy-2011-eris.json';
 import szakats2023Eris from './szakats-2023-eris.json';
+import dunham2019Haumea from './dunham-2019-haumea.json';
 import proudfoot2024Haumea from './proudfoot-2024-haumea.json';
 import brown2013Makemake from './brown-2013-makemake.json';
 import kiss2019Gonggong from './kiss-2019-gonggong.json';
@@ -121,6 +122,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'nasa-science-bodies': asFactSource(nasaScienceBodies),
   'sicardy-2011-eris': asFactSource(sicardy2011Eris),
   'szakats-2023-eris': asFactSource(szakats2023Eris),
+  'dunham-2019-haumea': asFactSource(dunham2019Haumea),
   'proudfoot-2024-haumea': asFactSource(proudfoot2024Haumea),
   'brown-2013-makemake': asFactSource(brown2013Makemake),
   'kiss-2019-gonggong': asFactSource(kiss2019Gonggong),

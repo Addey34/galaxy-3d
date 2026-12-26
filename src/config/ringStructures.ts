@@ -278,7 +278,7 @@ const HAUMEA_TAU =
 
 export const HAUMEA_RING: RingStructure = {
   id: 'haumea',
-  planetRadiusKm: 798,
+  planetRadiusKm: 779,
   span: { innerKm: 2252, outerKm: 2322 },
   reflectance: 0.09,
   reflectanceNote:

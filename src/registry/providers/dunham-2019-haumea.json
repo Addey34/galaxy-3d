@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "dunham-2019-haumea",
+  "role": "fact-source",
+  "publisher": "Dunham et al.",
+  "title": "Haumea's Shape, Composition, and Internal Structure",
+  "url": "https://arxiv.org/abs/1904.00522",
+  "kind": "article",
+  "journal": "The Astrophysical Journal 877, 41",
+  "published": "2019",
+  "doi": "10.3847/1538-4357/ab13b3",
+  "accessed": "2026-12-26"
+}

@@ -1302,7 +1302,6 @@ const ARTICLES = {
     arxivPdf: '2403.12782v1',
     quotes: [
       'MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)',
-      'we use a volumetric radius of 798 km',
       "find Haumea's obliquity to be 87.1",
       'a sign error in their listed RA offsets',
     ],
@@ -1442,24 +1441,19 @@ const ARTICLES = {
       "Haumea's equator should also be observed under the angle 13.8°",
       'I/F~0.09 for a 70 km wide ring',
     ],
-    shapeOf: [
-      {
-        body: 'haumea',
-        radiiKm: [1161, 852, 513],
-        occultation: {
-          poleRaDeg: 285.1,
-          poleDecDeg: -10.6,
-          periodHours: 3.915341,
-          seenAt: '2017-01-21T03:09:00Z',
-          tdbMinusUtcSeconds: 69.184,
-          star: {
-            raDeg: (14 + 12 / 60 + 3.2034 / 3600) * 15,
-            decDeg: 16 + 33 / 60 + 58.642 / 3600,
-          },
-          distanceAu: 50.4847,
-        },
+    occultationOf: {
+      body: 'haumea',
+      poleRaDeg: 285.1,
+      poleDecDeg: -10.6,
+      periodHours: 3.915341,
+      seenAt: '2017-01-21T03:09:00Z',
+      tdbMinusUtcSeconds: 69.184,
+      star: {
+        raDeg: (14 + 12 / 60 + 3.2034 / 3600) * 15,
+        decDeg: 16 + 33 / 60 + 58.642 / 3600,
       },
-    ],
+      distanceAu: 50.4847,
+    },
     ringOf: [
       {
         body: 'haumea',
@@ -1469,6 +1463,39 @@ const ARTICLES = {
         openingDeg: 13.8,
         ioverF: 0.09,
       },
+    ],
+  },
+  // LA FORME, REFAITE. L'article de 2017 supposait le grand axe tourné droit vers nous ce soir-là ; sa propre courbe de lumière le
+  // met 13,3 degrés avant. Dunham et al. donnent l'ellipsoïde qui rend la même ombre avec ce décalage.
+  'dunham-2019-haumea': {
+    arxivPdf: '1904.00522v1',
+    quotes: [
+      'axes of best fit a = 1050 km, b = 840 km, and c = 537 km',
+      'during the occultation were = 13.3,',
+      'a value of 0.06 (21.6), relative t',
+    ],
+    shapeOf: [
+      {
+        body: 'haumea',
+        radiiKm: [1050, 840, 537],
+        longAxisLagDeg: 13.3,
+        occultation: 'ortiz-2017-haumea-shape',
+      },
+    ],
+  },
+  // Deux témoins de ce décalage. Le second part d'une courbe de lumière de 2022, indépendante de l'occultation.
+  'staelen-2026-haumea': {
+    arxivPdf: '2603.11787v2',
+    quotes: [
+      'was at a minimum, whereas a rotational phase of -13.3',
+      'this phase difference',
+    ],
+  },
+  'ortiz-2026-haumea': {
+    arxivPdf: '2603.15049v2',
+    quotes: [
+      'will be only 25 degrees from maximum brightness',
+      '2026-05-04 20:16 UTC',
     ],
   },
   // LES ALBÉDOS QU'AUCUN RÉSUMÉ DÉJÀ CITÉ NE DONNE (2026-10-07), lus dans le texte publié.
@@ -1635,8 +1662,8 @@ function colourOf(id, article) {
 }
 
 /**
- * La forme et l'anneau qu'un article publie : chaque nombre recopié doit se lire dans l'une de ses citations vérifiées (les
- * milliers y portent une virgule), et l'angle du méridien, lui, se calcule (`lib/occultation-rotation.mjs`).
+ * La forme, l'occultation et l'anneau qu'un article publie : chaque nombre recopié doit se lire dans l'une de ses citations
+ * vérifiées (les milliers y portent une virgule). L'angle du méridien, lui, se calcule (`lib/occultation-rotation.mjs`).
  */
 function measuredShape(id, article) {
   const digits = article.quotes.join(' | ').replace(/(\d),(\d{3})/g, '$1$2');
@@ -1644,25 +1671,34 @@ function measuredShape(id, article) {
     if (!digits.includes(String(value)))
       throw new Error(`${id} : ${value} absent des citations`);
   };
-  const shapes = article.shapeOf.map(({ body, radiiKm, occultation }) => {
-    for (const value of [
-      ...radiiKm,
-      occultation.poleRaDeg,
-      occultation.poleDecDeg,
-      occultation.periodHours,
-      occultation.distanceAu,
-    ])
-      cited(value);
-    return {
-      body,
-      radiiKm,
-      occultation,
-      rotation: rotationFromOccultation(occultation),
-    };
-  });
-  for (const { body: _body, ...ring } of article.ringOf)
-    Object.values(ring).forEach(cited);
-  return { shapeOf: shapes, ringOf: article.ringOf };
+  const out = {};
+  if (article.occultationOf) {
+    const { poleRaDeg, poleDecDeg, periodHours, distanceAu } =
+      article.occultationOf;
+    [poleRaDeg, poleDecDeg, periodHours, distanceAu].forEach(cited);
+    out.occultationOf = article.occultationOf;
+  }
+  if (article.ringOf) {
+    for (const { body: _body, ...ring } of article.ringOf)
+      Object.values(ring).forEach(cited);
+    out.ringOf = article.ringOf;
+  }
+  if (article.shapeOf)
+    out.shapeOf = article.shapeOf.map(
+      ({ body, radiiKm, longAxisLagDeg, occultation: source }) => {
+        [...radiiKm, longAxisLagDeg].forEach(cited);
+        const { body: seen, ...occultation } = ARTICLES[source].occultationOf;
+        if (seen !== body) throw new Error(`${id} : occultation de ${seen}`);
+        return {
+          body,
+          radiiKm,
+          longAxisLagDeg,
+          occultation: { source, ...occultation },
+          rotation: rotationFromOccultation({ ...occultation, longAxisLagDeg }),
+        };
+      }
+    );
+  return out;
 }
 
 async function articles() {
@@ -1684,7 +1720,7 @@ async function articles() {
       ...(article.atmosphereOf ? { atmosphereOf: article.atmosphereOf } : {}),
       ...(article.albedoOf ? { albedoOf: albedoOf(id, article) } : {}),
       ...(article.colourOf ? { colourOf: colourOf(id, article) } : {}),
-      ...(article.shapeOf ? measuredShape(id, article) : {}),
+      ...measuredShape(id, article),
     };
   }
   return out;

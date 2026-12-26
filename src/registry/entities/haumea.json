@@ -24,8 +24,8 @@
     "imaginedRelief": true,
     "ring": {
       "bodyName": "haumea-ring",
-      "innerRadius": 2.8221,
-      "outerRadius": 2.9098,
+      "innerRadius": 2.8909,
+      "outerRadius": 2.9807,
       "profile": "haumea"
     },
     "visualRadius": 0.123,
@@ -44,8 +44,8 @@
   },
   "facts": {
     "radiusKm": {
-      "value": 798,
-      "source": "proudfoot-2024-haumea",
+      "value": 779,
+      "source": "dunham-2019-haumea",
       "method": "derived",
       "detail": "volumetricRadius"
     },
@@ -58,10 +58,10 @@
     "gravity": {
       "published": false,
       "reason": {
-        "en": "Surface gravity has no single value on a body whose measured limb is 1704 km by 1138 km and whose longest axis is at least 2322 km (Ortiz et al. 2017).",
-        "fr": "La gravité de surface n'a pas de valeur unique sur un corps dont le limbe mesuré fait 1704 km sur 1138 km et dont l'axe le plus long fait au moins 2322 km (Ortiz et al. 2017).",
-        "es": "La gravedad en la superficie no tiene un valor único en un cuerpo cuyo limbo medido es de 1704 km por 1138 km y cuyo eje más largo mide al menos 2322 km (Ortiz et al. 2017).",
-        "pt-BR": "A gravidade à superfície não tem um valor único num corpo cujo limbo medido é de 1704 km por 1138 km e cujo eixo mais longo tem pelo menos 2322 km (Ortiz et al. 2017)."
+        "en": "Surface gravity has no single value on a body this elongated: its three semi-axes are 1050, 840 and 537 km (Dunham et al. 2019).",
+        "fr": "La gravité de surface n'a pas de valeur unique sur un corps aussi allongé : ses trois demi-axes font 1050, 840 et 537 km (Dunham et al. 2019).",
+        "es": "La gravedad en la superficie no tiene un valor único en un cuerpo tan alargado: sus tres semiejes miden 1050, 840 y 537 km (Dunham et al. 2019).",
+        "pt-BR": "A gravidade à superfície não tem um valor único num corpo tão alongado: os seus três semieixos medem 1050, 840 e 537 km (Dunham et al. 2019)."
       }
     },
     "meanTempC": {
@@ -94,6 +94,6 @@
   },
   "notes": {
     "a": "Éléments osculateurs JPL Horizons BARYCENTRIQUES exactement à cette époque (COMMAND '136108;', CENTER=500@0, TLIST=2451545.0), par `pnpm ephemeris:small-body --center 500@0`. Barycentriques car mesuré meilleur au-delà de Neptune (cf. `OrbitalElements.barycentric`).",
-    "ring": "Rayons rapportés aux 798 km de la fiche ; la forme, l'axe, la phase et l'anneau viennent de l'occultation du 2017-01-21 (`articles.ortiz-2017-haumea-shape` du relevé). Le SENS de rotation n'est pas mesuré : celui des lunes est supposé."
+    "ring": "Rayons rapportés aux 779 km de la fiche ; l'axe et l'anneau viennent de l'occultation du 2017-01-21 (`articles.ortiz-2017-haumea-shape` du relevé), la forme et la phase de `articles.dunham-2019-haumea`. Le SENS de rotation n'est pas mesuré : celui des lunes est supposé."
   }
 }
