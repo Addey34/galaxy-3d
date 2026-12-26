@@ -108,12 +108,26 @@
       }
     },
     {
+      "kind": "flyTo",
+      "body": "xiangliu",
+      "distanceRadii": 5
+    },
+    {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the distances are those of 25 December 2026. No probe has ever come near these three worlds, and no picture shows what their ground looks like. So each one is shown here in a single flat tone, the colour measured from Earth, and the moon of Gonggong is not drawn. The rings of Quaoar are as faint here as they were measured, but the face Quaoar shows today is not known. The two moons shown follow orbits taken from published measurements.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances sont celles du 25 décembre 2026. Aucune sonde ne s’est jamais approchée de ces trois mondes, et aucune image ne montre à quoi ressemble leur sol. Chacun est donc montré ici d’une seule teinte unie, la couleur mesurée depuis la Terre, et la lune de Gonggong n’est pas dessinée. Les anneaux de Quaoar sont aussi ténus ici qu’ils ont été mesurés, mais la face qu’il montre aujourd’hui n’est pas connue. Les deux lunes montrées suivent des orbites tirées de mesures publiées.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias son las del 25 de diciembre de 2026. Ninguna sonda se ha acercado nunca a estos tres mundos, y ninguna imagen muestra cómo es su suelo. Por eso cada uno se muestra aquí con un solo tono uniforme, el color medido desde la Tierra, y no se dibuja la luna de Gonggong. Los anillos de Quaoar son aquí tan tenues como se midieron, pero no se sabe qué cara muestra hoy. Las dos lunas mostradas siguen órbitas tomadas de medidas publicadas.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias são as de 25 de dezembro de 2026. Nenhuma sonda jamais chegou perto destes três mundos, e nenhuma imagem mostra como é o seu solo. Por isso cada um aparece aqui em um único tom uniforme, a cor medida a partir da Terra, e a lua de Gonggong não é desenhada. Os anéis de Quaoar são aqui tão tênues quanto foram medidos, mas não se sabe que face ele mostra hoje. As duas luas mostradas seguem órbitas tiradas de medidas publicadas."
+        "en": "Xiangliu, the moon of Gonggong. Hubble only sees a point of light, so its size is an estimate. It goes round in 25 days on a stretched orbit, from about 17,000 to 31,000 km from Gonggong. The measurements allow two orbits, mirror images of each other: the one that fits best is drawn here.",
+        "fr": "Xiangliu, la lune de Gonggong. Hubble n’en voit qu’un point lumineux, sa taille est donc une estimation. Elle fait le tour en 25 jours sur une orbite étirée, d’environ 17 000 à 31 000 km de Gonggong. Les mesures permettent deux orbites, en miroir l’une de l’autre : celle qui s’y accorde le mieux est dessinée ici.",
+        "es": "Xiangliu, la luna de Gonggong. El Hubble solo ve un punto de luz, así que su tamaño es una estimación. Da la vuelta en 25 días en una órbita alargada, de unos 17 000 a 31 000 km de Gonggong. Las medidas permiten dos órbitas, una imagen especular de la otra: aquí se dibuja la que mejor concuerda.",
+        "pt-BR": "Xiangliu, a lua de Gonggong. O Hubble só vê um ponto de luz, por isso o seu tamanho é uma estimativa. Ela dá a volta em 25 dias em uma órbita alongada, de cerca de 17.000 a 31.000 km de Gonggong. As medidas permitem duas órbitas, uma imagem espelhada da outra: aqui é desenhada a que melhor combina."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances are those of 25 December 2026. No probe has ever come near these three worlds, and no picture shows what their ground looks like. So each one is shown here in a single flat tone, the colour measured from Earth. The rings of Quaoar are as faint here as they were measured, but the face Quaoar shows today is not known. The three moons shown follow orbits taken from published measurements, but that of Gonggong may follow the mirror orbit.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances sont celles du 25 décembre 2026. Aucune sonde ne s’est jamais approchée de ces trois mondes, et aucune image ne montre à quoi ressemble leur sol. Chacun est donc montré ici d’une seule teinte unie, la couleur mesurée depuis la Terre. Les anneaux de Quaoar sont aussi ténus ici qu’ils ont été mesurés, mais la face qu’il montre aujourd’hui n’est pas connue. Les trois lunes montrées suivent des orbites tirées de mesures publiées, mais celle de Gonggong suit peut-être l’orbite en miroir.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias son las del 25 de diciembre de 2026. Ninguna sonda se ha acercado nunca a estos tres mundos, y ninguna imagen muestra cómo es su suelo. Por eso cada uno se muestra aquí con un solo tono uniforme, el color medido desde la Tierra. Los anillos de Quaoar son aquí tan tenues como se midieron, pero no se sabe qué cara muestra hoy. Las tres lunas mostradas siguen órbitas tomadas de medidas publicadas, pero la de Gonggong quizá siga la órbita especular.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias são as de 25 de dezembro de 2026. Nenhuma sonda jamais chegou perto destes três mundos, e nenhuma imagem mostra como é o seu solo. Por isso cada um aparece aqui em um único tom uniforme, a cor medida a partir da Terra. Os anéis de Quaoar são aqui tão tênues quanto foram medidos, mas não se sabe que face ele mostra hoje. As três luas mostradas seguem órbitas tiradas de medidas publicadas, mas a de Gonggong talvez siga a órbita espelhada."
       }
     }
   ]

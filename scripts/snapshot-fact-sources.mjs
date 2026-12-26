@@ -1370,7 +1370,12 @@ const ARTICLES = {
   },
   'kiss-2019-gonggong': {
     arxiv: '1903.05439',
-    quotes: ['system mass of 1.75x10$^{21}$ kg', 'a size of 1230$\\pm$50 km'],
+    quotes: [
+      'system mass of 1.75x10$^{21}$ kg',
+      'a size of 1230$\\pm$50 km',
+      'in late 2017 we have been able to determine the orbit',
+      'the moon is small, D$_{eff}$ $<$ 100 km',
+    ],
   },
   'margoti-2026-quaoar': {
     arxiv: '2607.06450',
@@ -1492,6 +1497,31 @@ const ARTICLES = {
         value: 0.04,
         quote: 'Given a nominal geometric albedo of 4%,',
       },
+    ],
+  },
+  // XIANGLIU, LA LUNE DE GONGGONG (2026-12-26). Ses positions sont dans la table 1 de Kiss et al. 2019 ; sa taille n'est
+  // qu'estimée, et les deux estimations ne s'accordent pas.
+  'kiss-2019-xiangliu': {
+    arxivPdf: '1903.05439v1',
+    quotes: [
+      'Table 1: Relative astrometry (J2000) and photometry of the satellite',
+      'mirrors of one another through the sky plane at the time of the 2017',
+      'To distinguish which of the prograde and retrograde solutions is the correct one will require waiting for',
+      'RS = 18-50 km, corresponding',
+    ],
+  },
+  'arakawa-2021-xiangliu': {
+    arxiv: '2108.08553',
+    quotes: [
+      'the radius of Xiangliu is not larger than 100 km',
+      'the radius of Xiangliu was estimated to be close to 100 km',
+    ],
+  },
+  'emery-2023-gonggong': {
+    arxiv: '2309.15230',
+    quotes: [
+      "Gonggong's spectrum also shows several, but fewer and weaker, ethane features, along with stronger and cleaner H$_2$O features",
+      'interpreted as the products of irradiation of methane',
     ],
   },
   // LA TAILLE DE WEYWOT (2026-12-26) : cinq télescopes l'ont vue cacher une étoile le 22 juin 2023 (le jour est dans l'article de la

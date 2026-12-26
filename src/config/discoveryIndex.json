@@ -1258,6 +1258,21 @@
      "retrieved": "2026-12-23"
     }
    ]
+  },
+  "xiangliu": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2010
+     ],
+     "who": null,
+     "ref": "Kiss et al. (2017), ApJL 838",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=225088",
+     "retrieved": "2026-12-23"
+    }
+   ]
   }
  },
  "systems": {
@@ -1293,7 +1308,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=225088",
    "total": 1,
-   "bytes": 118,
+   "bytes": 136,
    "retrieved": "2026-12-23"
   },
   "haumea": {

@@ -791,6 +791,12 @@
       "gain": 0.99202
     },
     {
+      "body": "xiangliu",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
       "body": "sedna",
       "rule": "plain",
       "albedo": 0.32,

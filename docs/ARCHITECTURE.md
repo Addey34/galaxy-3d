@@ -10047,6 +10047,13 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Sa place d'aujourd'hui est à un vingtième de tour près** : l'erreur sur la période s'accumule depuis 2019. La fiche le dit ; ne jamais en tirer la date d'un passage devant Makémaké.
 - **Sa taille est supposée** : 175 km si son sol renvoie 4 % de la lumière (Parker et al. 2016). La masse de Makémaké reste non publiée sur sa fiche, parce que les deux estimations ne s'accordent pas.
 
+**Xiangliu, la lune de Gonggong** (2026-12-26). Kiss et al. (2019) publient six positions de Hubble, de 2009 à 2017, et DEUX orbites en miroir, sans pouvoir trancher tant que Gonggong n'aura pas avancé sur la sienne. `fitXiangliu` ajuste une ellipse aux six positions depuis chacun des deux plans publiés, et retombe sur les deux orbites de l'article (pôle à un degré et demi au plus, période à moins de 0,001 jour).
+
+- **La scène dessine la meilleure** (khi-deux de 3,9 contre 8,1), celle que l'article appelle rétrograde. Ce n'est pas une preuve : si l'autre est la vraie, la lune est jusqu'à 32 000 km plus loin, et la fiche, la visite et la page de méthode le disent. Quand une observation tranchera, relancer `moons:published` avec elle.
+- **Piège payé** : un ajustement libre rend aussi un demi-axe NÉGATIF (la même ellipse, péricentre retourné) et passe d'un plan à l'autre ; les deux départs donnaient alors la même orbite. D'où les deux refus de `fitXiangliu`.
+- **Sa taille n'est pas mesurée** : 36 à 100 km de large selon Kiss et al. 2019, près de 200 selon Arakawa et al. 2021. Elle est dessinée à 200.
+- **Gonggong était décrit à tort** : « tourne presque couché », alors que son axe n'est pas mesuré, et « givre de méthane », alors que le télescope James Webb y a trouvé de la glace d'eau et de l'éthane (Emery et al. 2023).
+
 **Orcus a enfin une taille.** Sa fiche disait que son rayon n'était pas déterminé, d'après un article de 2010 ; ALMA sépare les deux corps depuis 2018 (910 et 475 km, Brown et Butler), l'étoile du 7 mars 2017 donne 443 km à Vanth (Sickafoose et al. 2019), et le mouvement d'Orcus autour du centre commun donne le rapport des masses, 0,16 (Brown et Butler 2023). La masse affichée pour Orcus était celle du système : elle est maintenant la sienne. Son albédo aussi (0,23 au lieu des 0,28 du couple).
 
 **Ce que la scène ne montre pas** : le balancement d'Orcus. Le fichier d'Orcus suit le centre commun, dont Orcus est écarté d'environ 1 230 km en sens opposé à Vanth. La distance et la direction de Vanth vues d'Orcus sont justes ; c'est la position du couple par rapport au Soleil qui est décalée d'autant, sur 7 milliards de kilomètres.
