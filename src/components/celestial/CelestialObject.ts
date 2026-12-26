@@ -102,6 +102,7 @@ import type { DustRing } from './dustRing';
 import type { AnimationSystem } from '@/components/systems/AnimationSystem';
 import { TEXTURE_QUALITY_PIXELS } from '@/components/systems/TextureSystem';
 import type { TextureSystem } from '@/components/systems/TextureSystem';
+import type { PlainSurface } from './imaginedRelief';
 import type { MeteoRenderDiagnostics } from '@/core/meteoDiagnostics';
 import { whenIdle } from '@/utils/idleCallback';
 import { displayGain } from '@/config/displayAlbedo';
@@ -178,6 +179,16 @@ export default class CelestialObject {
   /** Chemin de base de la carte posée pour une couche (GAL-ATMOSPHERES-001 : ce que la scène montre). */
   appliedTextureBase(layer: string): string | undefined {
     return this._applied.get(layer)?.base;
+  }
+
+  /** La surface d'un corps en TEINTE UNIE (ni carte ni modèle) et le chargeur d'images : ce que lit `imaginedRelief.ts`. */
+  plainSurface(): PlainSurface | null {
+    const material = this.layers.get('surface')?.material;
+    return !this._hasTextures &&
+      !this.config.model &&
+      material instanceof THREE.MeshStandardMaterial
+      ? { material, textures: this.textureSystem }
+      : null;
   }
 
   /** Note la configuration COURANTE d'une couche comme celle de la carte qui vient d'être posée. */

@@ -219,6 +219,11 @@ export interface CelestialBodyConfig {
   textures?: TextureConfig;
   /** Couleur de secours pour représenter un corps sans texture locale. */
   fallbackColor?: number;
+  /**
+   * Une image au relief IMAGINÉ existe pour ce corps en teinte unie. Jamais montrée d'office : le visiteur la demande depuis
+   * la fiche, qui la dit imaginée (`ui/imaginedReliefBlock`). Son chemin : `catalog.imaginedReliefPath`.
+   */
+  imaginedRelief?: true;
   /** Modèle de forme 3D — remplace la sphère quand il charge. Voir `ModelConfig`. */
   model?: ModelConfig;
   /** Teinte du halo atmosphérique (Fresnel). Défaut : bleu ciel. */

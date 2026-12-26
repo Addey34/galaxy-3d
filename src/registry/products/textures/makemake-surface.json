@@ -21,6 +21,7 @@
   "tier": "free",
   "illustrative": true,
   "illustrativeBasis": "unresolved",
+  "onRequest": true,
   "colorNature": "illustrative",
   "review": {
     "status": "unresolved",

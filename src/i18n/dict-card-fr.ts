@@ -868,6 +868,19 @@ export const cardFr: Record<CardMessageKey, string> = {
   'ed.unavailable':
     'L’observation du {date} n’a pas pu être chargée : celle du {shown} reste affichée.',
   'ed.announce': 'Observation du {date} affichée',
+  // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
+  'im.title': 'Aspect du sol',
+  'im.measured': 'Couleur mesurée',
+  'im.imagined': 'Relief imaginé',
+  'im.loading': 'Chargement du relief imaginé…',
+  'im.unavailable':
+    'Le relief imaginé n’a pas pu être chargé : la couleur mesurée reste affichée.',
+  'im.note':
+    'Ce relief est imaginé : aucune sonde n’a vu ce sol de près. Seules sa couleur et sa clarté moyennes sont mesurées, depuis la Terre.',
+  'im.credit':
+    'Dessin : Solar System Scope (CC BY 4.0), couleur réglée par Galaxy sur les mesures.',
+  'im.announce.measured': 'Couleur mesurée affichée',
+  'im.announce.imagined': 'Relief imaginé affiché',
   'sky.look.label': 'Viser le ciel',
   'sky.look.value': 'relevée de {deg}°',
   'sky.look.reset': 'Horizon',

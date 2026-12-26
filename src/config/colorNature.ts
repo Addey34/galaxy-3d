@@ -24,13 +24,11 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['dione', 'monochrome'],
   ['earth', 'natural'],
   ['enceladus', 'monochrome'],
-  ['eris', 'illustrative'],
   ['eros', 'false-color'],
   ['europa', 'monochrome'],
   ['ganymede', 'monochrome'],
   ['gaspra', 'colorized'],
   ['halley', 'illustrative'],
-  ['haumea', 'illustrative'],
   ['hartley-2', 'monochrome'],
   ['hydra', 'generated'],
   ['hygiea', 'generated'],
@@ -42,7 +40,6 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['jupiter', 'natural'],
   ['kerberos', 'generated'],
   ['lutetia', 'monochrome'],
-  ['makemake', 'illustrative'],
   ['mars', 'colorized'],
   ['mercury', 'monochrome'],
   ['mimas', 'monochrome'],
@@ -130,7 +127,10 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
  * (`core/measuredColour.ts`), et leur fiche le dit. Confronté au relevé des sources par `displayAlbedo.test.ts`.
  */
 export const MEASURED_TINT_BODIES: ReadonlySet<string> = new Set([
+  'eris',
   'gonggong',
+  'haumea',
+  'makemake',
   'nereid',
   'orcus',
   'quaoar',

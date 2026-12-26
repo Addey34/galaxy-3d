@@ -148,6 +148,8 @@ const shippedTexture = z
     illustrative: z.boolean().optional(),
     /** Exigé d'une surface illustrative : dessinée, photographiée sans carte, ou jamais résolue. */
     illustrativeBasis: z.enum(['drawn', 'imaged', 'unresolved']).optional(),
+    /** Image montrée seulement à la DEMANDE du visiteur (`imaginedRelief` du corps) : d'office, le corps porte sa teinte. */
+    onRequest: z.literal(true).optional(),
     /**
      * NATURE de la couleur affichée : ce que les pixels représentent, pas leur qualité.
      * Exigée de toute couche `surface` livrée (test `colorNature.test.ts`).

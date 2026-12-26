@@ -3,7 +3,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { ILLUSTRATIVE_SURFACES } from './catalog';
+import { CELESTIAL_CONFIG } from './bodies';
+import { allBodies, ILLUSTRATIVE_SURFACES } from './catalog';
+import { MEASURED_TINT_BODIES } from './colorNature';
+import reliefMeans from './imaginedRelief.json';
 import { collectInventory } from '@/inventory/collect';
 
 /**
@@ -30,6 +33,7 @@ interface TextureFiche {
   body: string;
   illustrative?: boolean;
   illustrativeBasis?: string;
+  onRequest?: true;
   review?: { note?: string };
 }
 
@@ -39,7 +43,11 @@ function fiches(): TextureFiche[] {
     .map((f) => JSON.parse(readFileSync(join(TEXTURES, f), 'utf-8')));
 }
 
-const illustrative = fiches().filter((f) => f.illustrative === true);
+/** Montrées d'office. Un relief imaginé (`onRequest`) ne l'est qu'à la demande : le corps porte sa teinte mesurée. */
+const illustrative = fiches().filter(
+  (f) => f.illustrative === true && !f.onRequest
+);
+const onRequest = fiches().filter((f) => f.onRequest);
 
 /** La date de verification, telle qu'une raison l'ecrit. */
 const REVIEW_DATE = /\b20\d\d-\d\d-\d\d\b/g;
@@ -68,6 +76,24 @@ describe('surfaces illustratives : une raison, et une date', () => {
     ).toEqual([['amalthea', 'drawn']]);
     for (const { body, illustrative: yes, illustrativeBasis } of fiches())
       if (!yes) expect(illustrativeBasis, body).toBeUndefined();
+  });
+
+  it('un relief imaginé ne se montre qu’à la demande, sur un monde dont la couleur est mesurée', () => {
+    const offered = allBodies(CELESTIAL_CONFIG)
+      .filter(({ config }) => config.imaginedRelief)
+      .map(({ name }) => name)
+      .sort();
+    expect(offered.length).toBeGreaterThan(0);
+    expect(onRequest.map((f) => f.body).sort()).toEqual(offered);
+    expect(Object.keys(reliefMeans).sort()).toEqual(offered);
+    for (const { body, illustrative: yes, illustrativeBasis } of onRequest) {
+      // La note de la fiche affirme les deux : jamais vu de près, et couleur mesurée.
+      expect([yes, illustrativeBasis], body).toEqual([true, 'unresolved']);
+      expect(MEASURED_TINT_BODIES.has(body), body).toBe(true);
+    }
+    for (const { name, config } of allBodies(CELESTIAL_CONFIG))
+      if (config.imaginedRelief)
+        expect(config.textures?.surface, name).toBeUndefined();
   });
 
   it('porte une raison ÉCRITE, pas un champ vide', () => {

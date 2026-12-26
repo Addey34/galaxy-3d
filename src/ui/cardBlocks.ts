@@ -20,6 +20,7 @@ import { setupCitiesBlock } from './citiesBlock';
 import type { CraftApproach, CraftOpener } from './craftAccess';
 import { setupCraftBlock } from './craftBlock';
 import { setupDiscoveryBlock } from './discoveryBlock';
+import { setupImaginedReliefBlock } from './imaginedReliefBlock';
 import { setupInstrumentsBlock } from './instrumentsBlock';
 import { setupLabBlock } from './labBlock';
 import { setupMissionJournalBlock } from './missionJournalBlock';
@@ -52,5 +53,6 @@ export function setupCardBlocks(
   setupPlacesBlock(api, bodyInfo);
   setupObservationBlock(api, bodyInfo, openCraft, observation);
   setupSurfaceEditionsBlock(api, bodyInfo);
+  setupImaginedReliefBlock(api, bodyInfo);
   setupSurfaceMeasureBlock(api, bodyInfo, observation);
 }

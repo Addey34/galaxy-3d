@@ -87,3 +87,71 @@ test('Sedna : la couleur mesurée, d’une teinte unie, et aucune image demandé
   await expect(page.locator('#body-info .bi-fictional-badge')).toBeHidden();
   expect(images).toEqual([]);
 });
+
+test('Éris : la couleur mesurée d’office, le relief imaginé au choix, puis retour', async ({
+  page,
+}) => {
+  const images: string[] = [];
+  page.on('request', (r) => {
+    if (/\/textures\/(eris|makemake)\//.test(r.url()))
+      images.push(new URL(r.url()).pathname.split('/').pop()!);
+  });
+  await page.goto('/?body=eris&date=2026-12-26T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const box = page.locator('#imagined-relief');
+  const note = page.locator('#body-info .bi-surface-note');
+  const badge = page.locator('#body-info .bi-fictional-badge');
+  const measured = box.getByRole('radio', { name: 'Measured colour' });
+  const imagined = box.getByRole('radio', { name: 'Imagined relief' });
+  await expect(measured).toBeChecked({ timeout: 30_000 });
+  await expect(note).toContainText('the colour measured from Earth');
+  await expect(badge).toBeHidden();
+  expect(images).toEqual([]);
+
+  await imagined.click();
+  await expect(box).toHaveAttribute('data-shown', 'imagined', {
+    timeout: 30_000,
+  });
+  await expect(box).toContainText('This relief is imagined');
+  await expect(note).toBeHidden();
+  await expect(badge).toBeVisible();
+  await expect(box).toContainText('Solar System Scope');
+  expect(images).toEqual(['eris_surface_2k.jpg']);
+
+  // Le choix vaut pour le monde suivant, dont la fiche dit la même chose.
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('#orbit-makemake')!.click();
+  });
+  await expect(page.locator('#body-info')).toContainText('Makemake');
+  await expect
+    .poll(() => images, { timeout: 30_000 })
+    .toContain('makemake_surface_2k.jpg');
+  await expect(box).toHaveAttribute('data-shown', 'imagined', {
+    timeout: 30_000,
+  });
+
+  // Au clavier, retour à la mesure.
+  await imagined.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(measured).toBeChecked();
+  await expect(box).toHaveAttribute('data-shown', 'measured');
+  await expect(note).toContainText('the colour measured from Earth');
+  await expect(badge).toBeHidden();
+});
+
+test('Éris : une image qui manque se dit, et la couleur mesurée reste', async ({
+  page,
+}) => {
+  await page.route('**/textures/eris/**', (route) => route.abort());
+  await page.goto('/?body=eris&date=2026-12-26T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const box = page.locator('#imagined-relief');
+  await box
+    .getByRole('radio', { name: 'Imagined relief' })
+    .click({ timeout: 30_000 });
+  await expect(box).toContainText('could not be loaded', { timeout: 30_000 });
+  await expect(
+    box.getByRole('radio', { name: 'Measured colour' })
+  ).toBeChecked();
+  await expect(box).toHaveAttribute('data-shown', 'measured');
+});

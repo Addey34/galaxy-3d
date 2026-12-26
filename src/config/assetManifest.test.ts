@@ -2,7 +2,12 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import surfaceEditions from 'virtual:surface-edition-catalogue';
-import { allBodies, texturePath } from './catalog';
+import {
+  IMAGINED_RELIEF_QUALITY,
+  allBodies,
+  imaginedReliefPath,
+  texturePath,
+} from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import type { TextureQuality, TextureResolutions } from '@/types';
 
@@ -52,6 +57,17 @@ describe('catalogue texture manifest', () => {
           configured.add(resolve(path));
           expect(existsSync(path), `${body} ${e.edition} ${tier}`).toBe(true);
         }
+
+    // Le relief imaginé d'un monde en teinte unie, chargé à la demande depuis sa fiche.
+    for (const { name, config } of allBodies(CELESTIAL_CONFIG))
+      if (config.imaginedRelief) {
+        const path = assetPath(
+          imaginedReliefPath(name),
+          IMAGINED_RELIEF_QUALITY
+        );
+        configured.add(resolve(path));
+        expect(existsSync(path), `${name} : relief imaginé`).toBe(true);
+      }
 
     const orphans = jpegFiles(TEXTURE_ROOT).filter(
       (path) => !configured.has(resolve(path))

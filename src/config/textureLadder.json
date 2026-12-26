@@ -261,20 +261,6 @@
       "bytes": 10198079
     },
     {
-      "body": "eris",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k",
-        "4k"
-      ],
-      "detail": {
-        "2k": 0.14883,
-        "4k": 0.1288
-      },
-      "bytes": 2761017
-    },
-    {
       "body": "eros",
       "layer": "surface",
       "shipped": [
@@ -359,20 +345,6 @@
         "2k": 0.03162
       },
       "bytes": 134554
-    },
-    {
-      "body": "haumea",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k",
-        "4k"
-      ],
-      "detail": {
-        "2k": 0.08132,
-        "4k": 0.05126
-      },
-      "bytes": 2355269
     },
     {
       "body": "hydra",
@@ -531,20 +503,6 @@
         "2k": 0.05819
       },
       "bytes": 87963
-    },
-    {
-      "body": "makemake",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k",
-        "4k"
-      ],
-      "detail": {
-        "2k": 0.10403,
-        "4k": 0.07943
-      },
-      "bytes": 2702886
     },
     {
       "body": "mars",

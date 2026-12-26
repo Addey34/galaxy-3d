@@ -886,6 +886,19 @@ export const cardEn = {
   'ed.unavailable':
     'The observation of {date} could not be loaded: the one of {shown} stays on screen.',
   'ed.announce': 'Observation of {date} shown',
+  // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
+  'im.title': 'The ground',
+  'im.measured': 'Measured colour',
+  'im.imagined': 'Imagined relief',
+  'im.loading': 'Loading the imagined relief…',
+  'im.unavailable':
+    'The imagined relief could not be loaded: the measured colour stays on screen.',
+  'im.note':
+    'This relief is imagined: no spacecraft has seen this ground up close. Only its average colour and brightness are measured, from Earth.',
+  'im.credit':
+    'Drawing: Solar System Scope (CC BY 4.0), its colour set by Galaxy to the measurements.',
+  'im.announce.measured': 'Measured colour shown',
+  'im.announce.imagined': 'Imagined relief shown',
   'sky.look.label': 'Look up',
   'sky.look.value': 'raised {deg}°',
   'sky.look.reset': 'Horizon',

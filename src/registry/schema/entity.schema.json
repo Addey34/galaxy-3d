@@ -4301,6 +4301,10 @@
               "type": "string",
               "pattern": "^0x[0-9a-f]{6}$"
             },
+            "imaginedRelief": {
+              "type": "boolean",
+              "const": true
+            },
             "model": {
               "type": "object",
               "propertyNames": {

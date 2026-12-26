@@ -20,11 +20,8 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0xe58f7a",
-    "surfaceResolutions": [
-      "4k",
-      "2k",
-      "1k"
-    ],
+    "fallbackColor": "0x8a8a8b",
+    "imaginedRelief": true,
     "visualRadius": 0.123,
     "description": {
       "en": "It spins in under 4 hours, the fastest of any large body in the Solar System, which has stretched it into an egg shape. In 2017 it became the first trans-Neptunian object found to have a ring.",

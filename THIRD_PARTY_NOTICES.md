@@ -146,7 +146,9 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
 3. **Confirmed licence, explicitly illustrative.** The licence and source are known and recorded,
    but the map itself is not a validated scientific global mosaic (either no spacecraft imaged the
    body, or, for `halley`, flyby images were never assembled into one): `eris`,
-   `haumea`, `makemake` (CC BY 4.0, Solar System Scope, illustrative per their provenance files),
+   `haumea`, `makemake` (CC BY 4.0, Solar System Scope, illustrative per their provenance files;
+   shown only when the visitor asks for the imagined relief. **Modification**: the three colour
+   channels are scaled at display time to the body's measured colour and albedo),
    `halley` (public domain, Philip Stooke / NASA PDS Giotto/Vega, credited).
    The app's own credits list (`index.html`) already discloses these as illustrative, not
    scientific maps. No action required beyond keeping that disclosure current.

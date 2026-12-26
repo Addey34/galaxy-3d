@@ -330,6 +330,8 @@ const smallBodyElements = z
       .regex(/^[a-z0-9]+(_[a-z0-9]+)*$/)
       .optional(),
     fallbackColor: color.optional(),
+    /** Un relief IMAGINÉ existe pour ce corps : jamais montré d'office, la fiche le propose (`ui/imaginedReliefBlock`). */
+    imaginedRelief: z.literal(true).optional(),
     model: plainObject.optional(),
     visualRadius: z.number().positive().optional(),
     rotationBody: astroBody.optional(),

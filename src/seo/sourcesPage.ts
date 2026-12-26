@@ -61,6 +61,7 @@ export interface TextureProvenance {
   credit: string;
   sourceUrl?: string;
   illustrative?: boolean;
+  onRequest?: true;
 }
 
 interface DependencyNotice {
@@ -1019,19 +1020,26 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         : t.sourceUrl
           ? link(t.sourceUrl, escapeHtml(t.credit))
           : escapeHtml(t.credit),
-      t.illustrative
+      t.onRequest
         ? L({
-            en: 'illustrative',
-            fr: 'illustrative',
-            es: 'ilustrativa',
-            'pt-BR': 'ilustrativa',
+            en: 'illustrative, shown on request',
+            fr: 'illustrative, montrée à la demande',
+            es: 'ilustrativa, se muestra a petición',
+            'pt-BR': 'ilustrativa, exibida a pedido',
           })
-        : L({
-            en: 'from real data',
-            fr: 'issue de données réelles',
-            es: 'a partir de datos reales',
-            'pt-BR': 'a partir de dados reais',
-          }),
+        : t.illustrative
+          ? L({
+              en: 'illustrative',
+              fr: 'illustrative',
+              es: 'ilustrativa',
+              'pt-BR': 'ilustrativa',
+            })
+          : L({
+              en: 'from real data',
+              fr: 'issue de données réelles',
+              es: 'a partir de datos reales',
+              'pt-BR': 'a partir de dados reais',
+            }),
     ]);
   sections.push(
     docSection(

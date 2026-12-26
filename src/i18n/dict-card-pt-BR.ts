@@ -862,6 +862,19 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'ed.unavailable':
     'A observação de {date} não pôde ser carregada: a de {shown} continua na tela.',
   'ed.announce': 'Observação de {date} exibida',
+  // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
+  'im.title': 'Aspecto do solo',
+  'im.measured': 'Cor medida',
+  'im.imagined': 'Relevo imaginado',
+  'im.loading': 'Carregando o relevo imaginado…',
+  'im.unavailable':
+    'O relevo imaginado não pôde ser carregado: a cor medida continua na tela.',
+  'im.note':
+    'Este relevo é imaginado: nenhuma sonda viu este solo de perto. Só a cor e o brilho médios são medidos, a partir da Terra.',
+  'im.credit':
+    'Desenho: Solar System Scope (CC BY 4.0), com a cor ajustada pela Galaxy às medidas.',
+  'im.announce.measured': 'Cor medida exibida',
+  'im.announce.imagined': 'Relevo imaginado exibido',
   'sky.look.label': 'Olhar para o céu',
   'sky.look.value': 'elevada {deg}°',
   'sky.look.reset': 'Horizonte',

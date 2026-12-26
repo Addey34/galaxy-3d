@@ -31,9 +31,6 @@ export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
     // 5 760 px) existait ; la recherche précédente n'avait regardé que le catalogue de l'USGS.
     // Miranda en est SORTIE le 2026-10-06 : carte fabriquée depuis les images Voyager 2 calibrées
     // et corrigées du PDS (nœud Ring-Moon), hémisphère sud seul. Ariel et Titania le 2026-10-07, Umbriel et Obéron le 2026-12-25, même chaîne.
-    ['eris', 'unresolved'],
-    ['haumea', 'unresolved'],
-    ['makemake', 'unresolved'],
     ['halley', 'imaged'],
     ['pallas', 'unresolved'],
     ['hygiea', 'unresolved'],
@@ -63,6 +60,14 @@ export function isPlainSurface(config: CelestialBodyConfig): boolean {
     !config.textures?.surface &&
     !config.model
   );
+}
+
+/** Le seul palier livré d'un relief imaginé : il ne porte aucune mesure, un palier plus fin n'apprendrait rien. */
+export const IMAGINED_RELIEF_QUALITY = '2k';
+
+/** Chemin de base de l'image au relief imaginé d'un corps (`CelestialBodyConfig.imaginedRelief`). */
+export function imaginedReliefPath(bodyName: string): string {
+  return texturePath(bodyName, 'surface');
 }
 
 export function hasIllustrativeSurface(bodyName: string): boolean {

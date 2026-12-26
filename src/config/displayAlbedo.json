@@ -36,9 +36,9 @@
     "nix": 0.44925,
     "kerberos": 0.4697,
     "hydra": 0.62523,
-    "eris": 1.28295,
-    "haumea": 0.83743,
-    "makemake": 1.24927,
+    "eris": 0.99613,
+    "haumea": 1.00219,
+    "makemake": 1.00177,
     "orcus": 1.00398,
     "quaoar": 0.99913,
     "gonggong": 0.99202,
@@ -631,39 +631,48 @@
     },
     {
       "body": "eris",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.96,
       "source": {
         "path": "articles.santos-sanz-2012-eris.albedoOf.0.value",
         "url": "https://arxiv.org/abs/1202.1481"
       },
-      "texture": "public/assets/textures/eris/eris_surface_1k.jpg",
-      "textureMeanLuminance": 0.37414,
-      "gain": 1.28295
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.0",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.48187,
+      "gain": 0.99613
     },
     {
       "body": "haumea",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.51,
       "source": {
         "path": "articles.ortiz-2017-haumea.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2006.03113"
       },
-      "texture": "public/assets/textures/haumea/haumea_surface_1k.jpg",
-      "textureMeanLuminance": 0.3045,
-      "gain": 0.83743
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.1",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.25444,
+      "gain": 1.00219
     },
     {
       "body": "makemake",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.81,
       "source": {
         "path": "articles.brown-2013-makemake.albedoOf.0.value",
         "url": "https://arxiv.org/abs/1304.1041"
       },
-      "texture": "public/assets/textures/makemake/makemake_surface_1k.jpg",
-      "textureMeanLuminance": 0.32419,
-      "gain": 1.24927
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.2",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.40428,
+      "gain": 1.00177
     },
     {
       "body": "orcus",

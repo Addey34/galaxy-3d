@@ -592,6 +592,42 @@
       "bytes": 244630,
       "sha256": "bbc461b30ac57d41e0b21c9e8d0845e234d559bbeffca33ba29efd11ce9109a8",
       "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/eris/eris_surface_1k.jpg",
+      "bytes": 153383,
+      "sha256": "ee94e97b4df291e17c877386ae3961d2f4793819dfabdbe686415fadaaa5e49f",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/eris/eris_surface_4k.jpg",
+      "bytes": 2001764,
+      "sha256": "b1879c589a8226de9467b9348b1e434debcbf2b96e5d69768112bd545037e185",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/haumea/haumea_surface_1k.jpg",
+      "bytes": 147938,
+      "sha256": "37f41ede423ede9f5b0c11ae16ca79bf797b2daedb7d5371911f17213207f3ed",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/haumea/haumea_surface_4k.jpg",
+      "bytes": 1661118,
+      "sha256": "1196fa1170cedc79ebd97fd0081d999497ff0e6cd50f86e4daebecf1380be812",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/makemake/makemake_surface_1k.jpg",
+      "bytes": 160381,
+      "sha256": "521274f2bd0c3a6e8e91a4d9eafddacac98c363e5e40c8d03527ad8aa09adc0f",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/makemake/makemake_surface_4k.jpg",
+      "bytes": 1936204,
+      "sha256": "99536272b4536723ab531fb59469001d9955ddcf387010cff3cb2b2de5e775ec",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
     }
   ],
   "replace": [

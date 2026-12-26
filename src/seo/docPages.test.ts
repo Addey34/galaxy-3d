@@ -1077,7 +1077,7 @@ describe('cohérence des sources publiées', () => {
 
   it('marque illustratives exactement les surfaces que l’application signale', () => {
     const illustrative = textures
-      .filter((t) => t.layer === 'surface' && t.illustrative)
+      .filter((t) => t.layer === 'surface' && t.illustrative && !t.onRequest)
       .map((t) => t.body)
       .sort();
     expect(illustrative).toEqual([...ILLUSTRATIVE_SURFACES.keys()].sort());
