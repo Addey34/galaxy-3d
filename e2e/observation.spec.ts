@@ -114,7 +114,10 @@ test('Umbriel → le côté photographié : la date du passage, figée, et la ca
   await expect
     .poll(() => param(page, 'date'), { timeout: 60_000 })
     .toBe('1986-01-24T17:58:51Z');
-  expect(param(page, 'mode')).toBe('explo');
+  // Le mode suit la date : il ne change qu'une fois le saut arrivé (`showSeenSide`), donc une image plus tard au moins.
+  await expect
+    .poll(() => param(page, 'mode'), { timeout: 30_000 })
+    .toBe('explo');
 
   // Le lien de partage porte la direction de la caméra : celle du Soleil vu d'Uranus ce jour-là, à deux degrés près.
   const at = MakeTime(new Date('1986-01-24T17:58:51Z'));
