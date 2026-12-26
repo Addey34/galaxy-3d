@@ -120,6 +120,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'la période après l’impact de DART du 26 septembre 2022 (11 h 55 min avant)',
   'detail.separationAfterDartImpact':
     'la distance moyenne des deux centres juste après l’impact de DART (1,189 km avant)',
+  'detail.orbitRefitted':
+    'orbite ajustée par Galaxy aux positions que publie l’article',
   'detail.siderealPeriodFromEphemeris':
     'calculée depuis les positions que publie l’article',
   'fact.notYetSourced':

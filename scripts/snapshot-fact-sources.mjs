@@ -1466,6 +1466,34 @@ const ARTICLES = {
       'constrained by our orbit model, we placed a Gaussian',
     ],
   },
+  // LA LUNE DE MAKÉMAKÉ (2026-12-26). La table de Bamberger porte l'orbite de `generate-published-orbits.mjs` ; la taille est celle
+  // que l'équipe de la découverte déduit d'un albédo SUPPOSÉ.
+  'bamberger-2025-mk2': {
+    arxivPdf: '2509.05880v3',
+    quotes: [
+      'Hubble Space Telescope images taken on 13 days between April 2015 and February 2019',
+      'was detected on twelve of them',
+      'Table 1. Measured positions of MK2.',
+      'The orientation of the orbit relative to Makemake (prograde vs. retrograde) is ambiguous.',
+      'combined mass of (2.69 ± 0.20) × 1021 kg',
+      'In March 2018, Parker and colleagues gave a slightly higher density of 2.1 g/cm',
+    ],
+  },
+  'parker-2016-mk2': {
+    arxivPdf: '1604.07461v1',
+    quotes: [
+      'Given a nominal geometric albedo of 4%,',
+      'S/2015 (136472) 1 would have a diameter of 175 km',
+      'fainter than Makemake. It likely evaded detection',
+    ],
+    albedoOf: [
+      {
+        body: 'mk2',
+        value: 0.04,
+        quote: 'Given a nominal geometric albedo of 4%,',
+      },
+    ],
+  },
   // LA TAILLE DE WEYWOT (2026-12-26) : cinq télescopes l'ont vue cacher une étoile le 22 juin 2023 (le jour est dans l'article de la
   // revue) ; Collyer et al. y ajoutent onze orbites de Hubble, dont l'éclat dit la forme et le verrouillage. Le pôle est celui de l'orbite.
   'fernandez-valenzuela-2026-weywot': {

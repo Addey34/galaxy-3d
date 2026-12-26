@@ -193,7 +193,10 @@ describe('couverture déclarée par source', () => {
           missing.push(`${name} (${source}${parentName ? ', relatif' : ''})`);
       }
     }
-    // Weywot : son écart se mesure à des observations, la dernière est du 5 avril 2025. La fiche le dit (`position.error.publishedOutside`).
-    expect(missing).toEqual(['weywot (kepler, relatif)']);
+    // Weywot et la lune de Makémaké : l'écart se mesure à des observations, les dernières sont du 5 avril 2025 et du 11 février 2019. La fiche le dit (`position.error.publishedOutside`).
+    expect(missing.sort()).toEqual([
+      'mk2 (kepler, relatif)',
+      'weywot (kepler, relatif)',
+    ]);
   });
 });

@@ -129,6 +129,8 @@ export const cardEn = {
     'the period after the DART impact of 26 September 2022 (11 h 55 min before)',
   'detail.separationAfterDartImpact':
     'the mean distance between the two centres just after the DART impact (1.189 km before)',
+  'detail.orbitRefitted':
+    'orbit fitted by Galaxy to the positions the article publishes',
   'detail.siderealPeriodFromEphemeris':
     'computed from the positions the article publishes',
   'fact.notYetSourced':

@@ -305,7 +305,7 @@ describe('résumé de validation publié', () => {
       summary.rows.filter((r) => r.provider === 'production').map((r) => r.body)
     );
     const expected = [...flattenBodies(CELESTIAL_CONFIG).entries()]
-      // Les lunes d'Hauméa : Horizons ne les sert pas, la page donne leur écart à l'article qui les place (test suivant).
+      // Les lunes des planètes naines : Horizons ne les sert pas, la page donne leur écart à l'article qui les place (test suivant).
       .filter(
         ([, cfg]) =>
           cfg.kind !== 'skybox' && cfg.kind !== 'star' && !cfg.publishedOrbit
@@ -321,7 +321,7 @@ describe('résumé de validation publié', () => {
       const served = [...flattenBodies(CELESTIAL_CONFIG).values()].filter(
         (cfg) => cfg.publishedOrbit
       );
-      expect(served).toHaveLength(5);
+      expect(served).toHaveLength(6);
       for (const cfg of served) {
         const { article, meanKm } = cfg.publishedOrbit!;
         const km = meanKm.toLocaleString(locale === 'pt-BR' ? 'pt-BR' : locale);

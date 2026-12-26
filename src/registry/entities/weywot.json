@@ -30,10 +30,10 @@
         "$deg": 353.4258
       },
       "argPerihelionRad": {
-        "$deg": 116.1317
+        "$deg": 116.1319
       },
       "meanAnomalyAtEpochRad": {
-        "$deg": 337.3206
+        "$deg": 337.3205
       },
       "epoch": {
         "$date": "2017-09-03T12:00:00.000Z"

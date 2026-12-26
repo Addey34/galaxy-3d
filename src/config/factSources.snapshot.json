@@ -6131,6 +6131,34 @@
         "constrained by our orbit model, we placed a Gaussian"
       ]
     },
+    "bamberger-2025-mk2": {
+      "url": "https://arxiv.org/abs/2509.05880",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "Hubble Space Telescope images taken on 13 days between April 2015 and February 2019",
+        "was detected on twelve of them",
+        "Table 1. Measured positions of MK2.",
+        "The orientation of the orbit relative to Makemake (prograde vs. retrograde) is ambiguous.",
+        "combined mass of (2.69 ± 0.20) × 1021 kg",
+        "In March 2018, Parker and colleagues gave a slightly higher density of 2.1 g/cm"
+      ]
+    },
+    "parker-2016-mk2": {
+      "url": "https://arxiv.org/abs/1604.07461",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "Given a nominal geometric albedo of 4%,",
+        "S/2015 (136472) 1 would have a diameter of 175 km",
+        "fainter than Makemake. It likely evaded detection"
+      ],
+      "albedoOf": [
+        {
+          "body": "mk2",
+          "value": 0.04,
+          "quote": "Given a nominal geometric albedo of 4%,"
+        }
+      ]
+    },
     "fernandez-valenzuela-2026-weywot": {
       "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ae6076",
       "retrieved": "2026-12-26",
@@ -6177,7 +6205,7 @@
             "poleDecDeg": [
               52.2
             ],
-            "pmDeg": 173.5437,
+            "pmDeg": 173.5438,
             "pmRateDegPerDay": 28.95978876,
             "pmQuadDegPerDay2": 0
           }

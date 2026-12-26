@@ -56,6 +56,7 @@ import brown2013Makemake from './brown-2013-makemake.json';
 import brownButler2018 from './brown-butler-2018.json';
 import brownButler2023 from './brown-butler-2023.json';
 import holler2021Dysnomia from './holler-2021-dysnomia.json';
+import bamberger2025Mk2 from './bamberger-2025-mk2.json';
 import proudfoot2025Weywot from './proudfoot-2025-weywot.json';
 import collyer2026Weywot from './collyer-2026-weywot.json';
 import margoti2026QuaoarShape from './margoti-2026-quaoar-shape.json';
@@ -138,6 +139,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'brown-butler-2018': asFactSource(brownButler2018),
   'brown-butler-2023': asFactSource(brownButler2023),
   'holler-2021-dysnomia': asFactSource(holler2021Dysnomia),
+  'bamberger-2025-mk2': asFactSource(bamberger2025Mk2),
   'proudfoot-2025-weywot': asFactSource(proudfoot2025Weywot),
   'collyer-2026-weywot': asFactSource(collyer2026Weywot),
   'margoti-2026-quaoar-shape': asFactSource(margoti2026QuaoarShape),

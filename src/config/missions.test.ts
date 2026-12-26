@@ -206,6 +206,7 @@ describe('missions livrées', () => {
       'hiiaka',
       'hygiea',
       'makemake',
+      'mk2',
       'namaka',
       'orcus',
       'pallas',

@@ -164,6 +164,7 @@ export const DETAIL = {
   perihelionFromElements: { message: 'detail.perihelionFromElements' },
   afterDartImpact: { message: 'detail.afterDartImpact' },
   separationAfterDartImpact: { message: 'detail.separationAfterDartImpact' },
+  orbitRefitted: { message: 'detail.orbitRefitted' },
   siderealPeriodFromEphemeris: {
     message: 'detail.siderealPeriodFromEphemeris',
   },

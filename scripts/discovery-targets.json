@@ -49,6 +49,9 @@
   "sbdbSatellites": {
     "$comment": "Pas 2 de la ligne 22.10 (2026-10-02). Les satellites d'un petit corps que la table du JPL n'a pas en section sont lus dans SBDB (`sat=1`), par la MÊME requête que le relevé des faits (`snapshot-fact-sources.mjs`), donc par la réponse même qui donne le compte affiché sur la fiche. Aucune liste de corps ici : elle se DÉRIVE (désignations de `fact-source-targets.json`, moins les sections du JPL). Pour un corps qui a les deux (Pluton), SBDB sert de TÉMOIN : ses années doivent être celles de la table du JPL, ce qui prouve que `year` (« year of discovery » dans la documentation de l'API) désigne la même chose des deux côtés. Le champ `confirmed` n'est PAS documenté par l'API (lu le 2026-10-02) : le générateur n'accepte que « Y » et « N », et échoue sur toute autre valeur."
   },
+  "provisionalNames": {
+    "mk2": "S/2015 (136472) 1"
+  },
   "refutedClaims": {
     "$comment": "Front des croyances réfutées de la ligne 22.10 (2026-10-02). Une affirmation qu'on a crue puis qu'on n'a pas retrouvée n'entre ici que si une source primaire la RACONTE en texte lisible, cité MOT POUR MOT et retrouvé à chaque génération dans ce que la source sert (le PDF d'arXiv passe par pdftotext, comme dans le relevé des faits). Les années et les noms publiés sont vérifiés DANS ces citations, jamais tapés à côté. La date de la non-détection est celle du dépôt sur arXiv, LUE sur la page de l'article. Ce que l'article ne dit pas, la fiche ne le dit pas : il ne date pas la fin de la croyance, donc rien n'est affiché à ce sujet.",
     "claims": {

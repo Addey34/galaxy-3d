@@ -30,6 +30,7 @@ const resolver = new BodyPositionResolver(
     ['dysnomia', 'eris'],
     ['vanth', 'orcus'],
     ['weywot', 'quaoar'],
+    ['mk2', 'makemake'],
   ]),
   new Map()
 );
@@ -142,13 +143,14 @@ it('Hi’iaka est où un autre article la met le 4 mai 2026', () => {
 });
 
 /**
- * DYSNOMIE, VANTH ET WEYWOT : une ellipse fixe. Les deux premières suivent Horizons, qui ne les sert que de 2000 à 2030 ; la
- * troisième suit les positions observées, parce qu'Horizons s'en écarte.
+ * DYSNOMIE, VANTH, WEYWOT ET LA LUNE DE MAKÉMAKÉ : une ellipse fixe. Les deux premières suivent Horizons, qui ne les sert que de 2000 à 2030 ; la
+ * troisième suit les positions observées, parce qu'Horizons s'en écarte ; la quatrième aussi, parce qu'il ne la sert pas.
  */
 describe.each([
   ['dysnomia', 'eris', 'JPL Horizons'],
   ['vanth', 'orcus', 'JPL Horizons'],
   ['weywot', 'quaoar', 'Proudfoot et al. 2025'],
+  ['mk2', 'makemake', 'Bamberger 2025'],
 ] as const)('%s, autour de %s', (name, primary, article) => {
   const { elements, gap, siderealPeriodDays } = published.fixed[name];
   const cfg = CELESTIAL_CONFIG.bodies[primary]!.satellites![name]!;
@@ -213,4 +215,84 @@ it('Weywot est où on l’a observée, là où l’orbite d’Horizons se trompe
   expect(Math.max(...gaps)).toBeLessThan(gap.maxKm + 2);
   // La solution d'Horizons, mesurée par le même outil sur les mêmes positions : plus loin que Weywot ne l'est de Quaoar.
   expect(gap.horizonsMaxKm).toBeGreaterThan(cfg.realData!.distanceAU! * AU_KM);
+});
+
+describe('MK2, la lune de Makémaké', () => {
+  const cfg = CELESTIAL_CONFIG.bodies.makemake.satellites!.mk2!;
+  const {
+    elements,
+    errors,
+    gap,
+    mirror,
+    published: rows,
+  } = published.fixed.mk2;
+  const meanGap = (
+    relativeOrbitalElements: typeof cfg.relativeOrbitalElements
+  ) => {
+    const gaps = rows.map(({ at, eastKm, northKm }) => {
+      const { x, y, km } = inTheSky('mk2', at, 'makemake', {
+        ...cfg,
+        relativeOrbitalElements,
+      });
+      return Math.hypot(x * km - eastKm, y * km - northKm);
+    });
+    return gaps.reduce((sum, value) => sum + value, 0) / gaps.length;
+  };
+
+  it('est où Hubble l’a vue, douze fois, à moins d’un pixel en moyenne', () => {
+    expect(rows).toHaveLength(12);
+    const mean = meanGap(cfg.relativeOrbitalElements);
+    expect(Math.abs(mean - gap.meanKm)).toBeLessThan(5);
+    // Un pixel de Hubble : 0,04 seconde d'arc, soit 1 500 km à cette distance.
+    expect(mean).toBeLessThan(
+      0.04 * inTheSky('mk2', rows[1]!.at, 'makemake', cfg).km
+    );
+  });
+
+  it('a une orbite en miroir presque aussi bonne, et la fiche le dit', () => {
+    const { elements: m, chiSquare } = mirror;
+    expect(chiSquare).toBeLessThan(2 * gap.chiSquare);
+    const mean = meanGap({
+      ...cfg.relativeOrbitalElements!,
+      semiMajorAxisAU: m.semiMajorAxisKm / AU_KM,
+      inclinationRad: m.inclinationDeg * DEG,
+      ascendingNodeRad: m.ascendingNodeDeg * DEG,
+      meanAnomalyAtEpochRad: m.meanAnomalyDeg * DEG,
+      periodDays: m.periodDays,
+    });
+    expect(mean).toBeLessThan(1.5 * gap.meanKm);
+    // Elle tourne dans l'autre sens autour du Soleil : l'article dit la même ambiguïté.
+    expect(elements.inclinationDeg).toBeLessThan(90);
+    expect(m.inclinationDeg).toBeGreaterThan(90);
+    const { en, fr } = cfg.realData!.description!;
+    expect(en).toContain('mirror image');
+    expect(fr).toContain('en miroir');
+    expect(
+      snapshot.articles['bamberger-2025-mk2'].verifiedQuotes.join(' ')
+    ).toContain('is ambiguous');
+  });
+
+  it('donne à Makémaké la densité que l’équipe de la découverte annonçait en 2018, sans la citer dans le calcul', () => {
+    const { radiusKm } = CELESTIAL_CONFIG.bodies.makemake.realData!;
+    const seconds = elements.periodDays * 86_400;
+    const gm =
+      (4 * Math.PI ** 2 * elements.semiMajorAxisKm ** 3) / seconds ** 2;
+    const massKg = gm / 6.6743e-20;
+    const density =
+      massKg / (((4 / 3) * Math.PI * (radiusKm! * 1e5) ** 3) / 1e3);
+    expect(density).toBeCloseTo(2.1, 1);
+    expect(massKg / 1e21).toBeCloseTo(3.2, 0);
+  });
+
+  it('n’a plus aujourd’hui qu’une place à un vingtième de tour près, comme la fiche le dit', () => {
+    const days =
+      (Date.parse('2026-12-26') - Date.parse(elements.epoch)) / 86_400_000;
+    const drift = ((days * 360) / elements.periodDays ** 2) * errors.periodDays;
+    const turns = Math.hypot(drift, errors.phaseDeg) / 360;
+    expect(1 / turns).toBeGreaterThan(17);
+    expect(1 / turns).toBeLessThan(24);
+    expect(cfg.realData!.description!.fr).toContain('un vingtième de tour');
+    // 7,80 magnitudes de moins que Makémaké.
+    expect(10 ** (0.4 * 7.8)).toBeCloseTo(1318, 0);
+  });
 });

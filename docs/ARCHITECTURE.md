@@ -7237,7 +7237,8 @@ les années à venir. Rien ne le signalait, seule la trajectoire de BepiColombo 
   neuve en moyenne de 1900 à 2100. L'écart n'était que de 60 km à la date du jour : c'est aux BOUTS du fichier qu'il se voit,
   donc le guetteur compare aussi le début, les quarts et la fin. Il redemande l'orbite que le fichier porte vraiment, celle de
   la mission là où `primary` le dit. Les comètes gardent la règle des sondes, leur orbite étant rajustée à chaque passage.
-  Remède pour un petit corps : `ephemeris:generate --only`, `ephemeris:validate`, le build et son empreinte.
+  Remède pour un petit corps : `ephemeris:generate --only`, `moons:published` s'il a une lune placée par un article (Weywot a
+  bougé de 0,0002 degré avec Quaoar, à recopier dans sa fiche), `ephemeris:validate`, le build et son empreinte.
 - **Ce qu'il faut rejouer, dans cet ordre** : mettre de côté les réponses en cache de la sonde (`.cache/flyby-accuracy`,
   `.cache/flyby-events`, `.cache/orbit-insertions`, `.cache/surface-contacts`, `.cache/horizons-validation`, elles sont
   rangées par adresse et répondraient l'ancienne trajectoire : la validation a d'abord rendu 22 000 km pour Parker) ; la borne `stopTime` du générateur et la `coverage` de la fiche ; puis
@@ -10037,6 +10038,13 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **La face montrée aujourd'hui est arbitraire** (`periodErrorHours`) : une minute d'incertitude sur la période fait un tour entier en moins de deux ans. Les vignettes de la figure 4 elles-mêmes ne suivent aucune période unique.
 
 **Ses anneaux** (`QUAOAR_RINGS`, `measuredRing('quaoar')`, Pereira et al. 2023) sont dessinés à leur opacité, 0,4 et 0,3 %. Un octet ne sait pas dire 0,997 : le profil range la transmission d'un anneau 64 fois plus épais (`RingProfile.depthScale`, défait dans le nuanceur et dans `tauAt`). Leur lumière s'AJOUTE au lieu de passer par l'opacité, sinon un appareil sans post-traitement n'en garderait rien. La clarté des grains n'est pas publiée : elle est supposée celle du sol de Quaoar. L'aide de la fiche les éclaircit cent fois. L'arc dense (profondeur optique 0,4 sur 5 km de large) n'est pas dessiné : sa longueur n'est qu'une statistique (18 à 72 degrés) et sa place aujourd'hui est inconnue. La vignette de partage n'a pas d'anneau (`measured.faint`) : ils y seraient invisibles, et leur taille rétrécirait Quaoar sept fois. Un objet opaque d'une quinzaine de kilomètres vu une fois en juin 2025 vers 5 680 km (lune ou arc, Madeira et al. 2026) n'est pas dessiné non plus.
+
+**MK2, la lune de Makémaké** (2026-12-26), n'a ni orbite officielle ni nom : une étiquette provisoire, S/2015 (136472) 1. Bamberger (2025) publie les douze positions qu'il a relevées sur les images de Hubble de 2015 à 2019, avec une erreur supposée de 0,7 pixel, et `fitMk2` y ajuste un cercle vu de la Terre à chaque date.
+
+- **Notre orbite n'est pas celle de l'article, à dessein** : 23 632 ± 532 km et 18,0446 ± 0,0049 jours, contre 22 250 ± 780 et 18,023 ± 0,017. L'article ajuste les mêmes points sans suivre le déplacement de Makémaké dans le ciel, qui change l'angle de vue de plusieurs degrés en quatre ans. Un témoin extérieur tranche : notre orbite donne à Makémaké une densité de 2,1 g/cm³, celle que l'équipe de la découverte annonçait en 2018 d'après sa propre orbite ; celle de l'article donne 1,76.
+- **Deux orbites en miroir** rendent les images presque aussi bien (khi-deux de 6,5 et 9,8). La scène dessine la meilleure, la fiche dit que l'autre existe, et `publishedOrbits.json` la garde (`mirror`).
+- **Sa place d'aujourd'hui est à un vingtième de tour près** : l'erreur sur la période s'accumule depuis 2019. La fiche le dit ; ne jamais en tirer la date d'un passage devant Makémaké.
+- **Sa taille est supposée** : 175 km si son sol renvoie 4 % de la lumière (Parker et al. 2016). La masse de Makémaké reste non publiée sur sa fiche, parce que les deux estimations ne s'accordent pas.
 
 **Orcus a enfin une taille.** Sa fiche disait que son rayon n'était pas déterminé, d'après un article de 2010 ; ALMA sépare les deux corps depuis 2018 (910 et 475 km, Brown et Butler), l'étoile du 7 mars 2017 donne 443 km à Vanth (Sickafoose et al. 2019), et le mouvement d'Orcus autour du centre commun donne le rapport des masses, 0,16 (Brown et Butler 2023). La masse affichée pour Orcus était celle du système : elle est maintenant la sienne. Son albédo aussi (0,23 au lieu des 0,28 du couple).
 

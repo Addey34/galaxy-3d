@@ -181,6 +181,8 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
     reason: 'occultation-only',
     source: 'Rommel et al. 2025, occultation du 2025-03-16, une seule corde',
   },
+  // La lune de Makémaké (2026-12-26) : un point lumineux sur les images de Hubble, son rayon est une valeur de travail.
+  { body: 'mk2', radiusKm: 87.5, reason: 'not-found-in-registries' },
   // Les lunes d'Orcus et de Quaoar (2026-12-26). L'ellipsoïde de Weywot EST dessiné (`articleShapes`) ; Vanth est une sphère.
   {
     body: 'vanth',

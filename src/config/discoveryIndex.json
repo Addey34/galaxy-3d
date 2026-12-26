@@ -739,6 +739,21 @@
     }
    ]
   },
+  "mk2": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2015
+     ],
+     "who": null,
+     "ref": "Parker et al. (2015), CBET 4275",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136472",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "moon": {
    "claims": [
     {
@@ -1306,7 +1321,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136472",
    "total": 1,
-   "bytes": 96,
+   "bytes": 109,
    "retrieved": "2026-12-23"
   },
   "mars": {

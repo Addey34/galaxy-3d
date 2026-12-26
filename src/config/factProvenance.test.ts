@@ -434,6 +434,18 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'bamberger-2025-mk2': {
+    mk2: {
+      distanceAU: {
+        value: publishedOrbits.fixed.mk2.elements.semiMajorAxisKm / KM_PER_AU,
+        quote: 'Table 1. Measured positions of MK2.',
+      },
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.mk2.siderealPeriodDays,
+        quote: 'Table 1. Measured positions of MK2.',
+      },
+    },
+  },
   'brown-2013-makemake': {
     makemake: {
       radiusKm: {
@@ -1627,6 +1639,8 @@ describe('raisons rédigées : confrontées à leur source', () => {
       ['namaka', 'radiusKm', 'rommel-2025-namaka', ['83', '2']],
       ['namaka', 'radiusKm', 'proudfoot-2024-haumea', ['75']],
       ['dysnomia', 'massKg', 'brown-butler-2023', ['1.4']],
+      ['makemake', 'massKg', 'bamberger-2025-mk2', ['2.69', '2.1']],
+      ['mk2', 'radiusKm', 'parker-2016-mk2', ['175', '4']],
     ];
     for (const [name, field, article, numbers] of cases) {
       const cfg = bodies.find((b) => b.name === name)!.cfg;

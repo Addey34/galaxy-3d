@@ -41,6 +41,7 @@
     "haumea": 1.00219,
     "hiiaka": 1.49346,
     "makemake": 1.00177,
+    "mk2": 0.55595,
     "orcus": 0.99863,
     "vanth": 0.63094,
     "quaoar": 1.00328,
@@ -118,6 +119,7 @@
     "haumea": 0.51,
     "hiiaka": 0.76,
     "makemake": 0.81,
+    "mk2": 0.04,
     "orcus": 0.23,
     "vanth": 0.08,
     "quaoar": 0.111,
@@ -709,6 +711,17 @@
       },
       "tintLuminance": 0.40428,
       "gain": 1.00177
+    },
+    {
+      "body": "mk2",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "articles.parker-2016-mk2.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/1604.07461"
+      },
+      "tintLuminance": 0.03597,
+      "gain": 0.55595
     },
     {
       "body": "orcus",

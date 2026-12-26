@@ -586,11 +586,16 @@ for (const [body, designation] of Object.entries(SBDB)) {
   // Une lune du CATALOGUE (Dimorphos, Menoetius, 2026-10-04) prend sa découverte dans cette
   // liste, comme une lune de planète la prend dans la section du JPL : par son nom UAI, et une
   // lune introuvable arrête tout.
-  // La SBDB écrit « Hi'iaka » avec une apostrophe droite, l'UAI avec un ʻokina.
+  // La SBDB écrit « Hi'iaka » avec une apostrophe droite, l'UAI avec un ʻokina. Une lune sans nom y porte son étiquette provisoire
+  // (`provisionalNames`), que la fiche ne prend pas pour titre : MK2 est le surnom des astronomes.
   const moons = new Map(
     bodies
       .get(body)
-      .satellites.map((id) => [bodies.get(id).name.replaceAll('ʻ', "'"), id])
+      .satellites.map((id) => [
+        TARGETS.provisionalNames[id] ??
+          bodies.get(id).name.replaceAll('ʻ', "'"),
+        id,
+      ])
   );
   const list = read.confirmed.map((row) => {
     const id = moons.get(row.name);
