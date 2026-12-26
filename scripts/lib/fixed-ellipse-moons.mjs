@@ -1,11 +1,13 @@
 /* global URL, fetch, Buffer */
 /**
- * TROIS LUNES DE PLANÈTES NAINES QU'UNE ELLIPSE FIXE SUFFIT À PLACER (2026-12-26).
+ * QUATRE LUNES DE PLANÈTES NAINES QU'UNE ELLIPSE FIXE SUFFIT À PLACER (2026-12-26).
  *
  *   - Dysnomie (Éris) et Vanth (Orcus) : Horizons les sert de 2000 à 2030 seulement. Une ellipse fixe rend ses positions à moins de
  *     200 m près sur toute cette fenêtre : un fichier de positions n'apporterait rien, et elle répond hors de la fenêtre.
  *   - Weywot (Quaoar) : la solution d'Horizons ne s'appuie que sur 2006 à 2011 et se trompe de plus de 20 000 km sur les positions
  *     observées depuis (`horizonsMaxKm`, mesuré ici). L'ellipse est ajustée aux 18 positions que publient Proudfoot et al. 2025.
+ *   - La lune de Makémaké, dite MK2 : douze positions relevées sur les images de Hubble de 2015 à 2019 (Bamberger 2025), et un cercle.
+ *     Deux orbites en miroir de part et d'autre du plan du ciel les rendent presque aussi bien : `mirror` garde l'autre.
  *
  * Le modèle ajusté est la fonction livrée (`core/kepler.ts`), comme pour les lunes d'Hauméa.
  */
@@ -24,6 +26,9 @@ import { fit, fromTar, round, wrap } from './orbit-fit.mjs';
 const CACHE = resolve('.cache/published-orbits');
 const HORIZONS = 'https://ssd.jpl.nasa.gov/api/horizons.api';
 const ARTICLE = 'https://arxiv.org/e-print/2511.07351v1';
+const MK2_ARTICLE = 'https://arxiv.org/e-print/2509.05880v3';
+/** L'erreur de pointé que l'article suppose, en pixels de Hubble, et la taille d'un pixel, en secondes d'arc. */
+const MK2_PIXEL = { sigma: 0.7, arcsec: 0.04 };
 const DEG = Math.PI / 180;
 const AU_KM = 149_597_870.7;
 const JD_UNIX = 2_440_587.5;
@@ -111,6 +116,20 @@ const observedOf = (tex) =>
       jd: Number(jd),
       at: [Number(x), Number(y)],
       sigma: [Number(sx), Number(sy)],
+    }));
+
+/** Les positions de MK2 : la table de l'article, en km à l'ouest et au nord de Makémaké ; une nuit sans détection porte un tiret. */
+const positionsOfMk2 = (tex) =>
+  tex
+    .split('\n')
+    .filter((line) => /^I(COH|DMG|DX)\w+\.\.\. &/.test(line))
+    .map((line) => line.split('&').map((c) => c.replace(/\\\\/g, '').trim()))
+    .filter((cells) => cells[6] !== '-')
+    .map(([, date, au, , , , west, north]) => ({
+      at: `${date.replace(' ', 'T')}:00Z`,
+      distanceAu: Number(au),
+      eastKm: -Number(west),
+      northKm: Number(north),
     }));
 
 /**
@@ -311,5 +330,130 @@ export async function fixedEllipseMoons({ positionKm, sky }, options) {
       northArcsec: at[1],
     })),
   };
+
+  moons.mk2 = await fitMk2({ sky, toElements, fiche, delivered }, options);
   return moons;
+}
+
+/** MK2 : un cercle ajusté aux douze positions, depuis des plans de départ qui couvrent le ciel, et sa solution en miroir. */
+async function fitMk2({ sky, toElements, fiche, delivered }, options) {
+  const { text: tex, retrieved } = await cached(
+    'bamberger-2025-mk2.tex',
+    options,
+    async () => {
+      const response = await fetch(MK2_ARTICLE);
+      if (!response.ok) throw new Error(`${MK2_ARTICLE} : ${response.status}`);
+      return fromTar(
+        gunzipSync(Buffer.from(await response.arrayBuffer())),
+        'Makemake_moon_orbit.tex'
+      );
+    }
+  );
+  const observed = positionsOfMk2(tex);
+  if (observed.length !== 12)
+    throw new Error(`MK2 : ${observed.length} positions, 12 attendues`);
+  // Une minute d'écart entre UTC et TDB : le centième d'un pixel.
+  const jdOf = ({ at }) => Date.parse(at) / DAY_MS + JD_UNIX;
+  const views = observed.map((o) => sky('makemake', jdOf(o)));
+  const epochJd = 2_458_191.5;
+  const elementsOf = ([a, i, O, L, period]) =>
+    toElements([a, 0, 0, i, O, L, period], epochJd);
+  const sigma = MK2_PIXEL.sigma * MK2_PIXEL.arcsec;
+  const residuals = (q) => {
+    const elements = elementsOf(q);
+    return observed.flatMap(({ eastKm, northKm }, n) => {
+      const [x, y] = views[n].project(elements);
+      const km = views[n].kmPerArcsec;
+      return [(x - eastKm / km) / sigma, (y - northKm / km) / sigma];
+    });
+  };
+  const scale = [1e3, 1, 1, 1, 1e-3];
+  const found = [];
+  for (let i = 15; i < 180; i += 30)
+    for (let O = 0; O < 360; O += 60)
+      for (let L = 0; L < 360; L += 90)
+        for (const period of [18.0, 18.023, 18.045]) {
+          const { p, rms } = fit(residuals, [22_250, i, O, L, period], scale);
+          if (p[0] <= 0) continue;
+          const [tilt, node] = [wrap(p[1]) * DEG, p[2] * DEG];
+          const normal = [
+            Math.sin(tilt) * Math.sin(node),
+            -Math.sin(tilt) * Math.cos(node),
+            Math.cos(tilt),
+          ];
+          found.push({ p, chiSquare: rms ** 2 * observed.length, normal });
+        }
+  found.sort((x, y) => x.chiSquare - y.chiSquare);
+  const [best] = found;
+  const cosine = (x, y) => x.reduce((sum, v, k) => sum + v * y[k], 0);
+  // L'autre orbite : même période, plan retourné. Toute autre solution doit être nettement moins bonne.
+  const mirror = found.find((f) => cosine(f.normal, best.normal) < 0);
+  const period = (f) => f.p[4];
+  if (Math.abs(period(mirror) - period(best)) > 0.01)
+    throw new Error('MK2 : la solution en miroir n’a pas la même période');
+  const tidy = ({ p, normal }) => {
+    // Inclinaison ramenée entre 0 et 180 degrés ; la longitude comptée du nœud garde la même place à la lune.
+    const i = Math.acos(normal[2]) / DEG;
+    const O = wrap(Math.atan2(normal[0], -normal[1]) / DEG);
+    const turned = Math.cos((O - p[2]) * DEG) < 0;
+    const flipped = Math.sin(p[1] * DEG) < 0;
+    if (turned !== flipped) throw new Error('MK2 : nœud mal ramené');
+    return fiche([p[0], 0, 0, i, O, p[3] + (turned ? 180 : 0), p[4]], epochJd);
+  };
+  const elements = tidy(best);
+  const gaps = observed.map(({ eastKm, northKm }, n) => {
+    const [x, y] = views[n].project(delivered(elements));
+    const km = views[n].kmPerArcsec;
+    return Math.hypot(x * km - eastKm, y * km - northKm);
+  });
+  const errors = standardErrors(residuals, best.p, scale);
+  return {
+    source: {
+      url: MK2_ARTICLE,
+      table: 'Makemake_moon_orbit.tex, table 1',
+      sha256: hash(tex),
+      retrieved,
+    },
+    elements,
+    siderealPeriodDays: round(elements.periodDays, 4),
+    gap: {
+      from: observed[0].at.slice(0, 10),
+      to: observed.at(-1).at.slice(0, 10),
+      meanKm: Math.round(gaps.reduce((x, y) => x + y, 0) / gaps.length),
+      maxKm: Math.round(Math.max(...gaps)),
+      chiSquare: round(best.chiSquare, 1),
+    },
+    // Ce que vaut la place de la lune loin des observations : l'erreur de la période s'accumule.
+    errors: {
+      semiMajorAxisKm: Math.round(errors[0]),
+      phaseDeg: round(errors[3], 2),
+      periodDays: round(errors[4], 4),
+    },
+    mirror: { elements: tidy(mirror), chiSquare: round(mirror.chiSquare, 1) },
+    published: observed,
+  };
+}
+
+/** Erreurs types des paramètres, tirées de la courbure du khi-deux au minimum. */
+function standardErrors(residuals, p, scale) {
+  const base = residuals(p);
+  const columns = p.map((value, k) => {
+    const q = [...p];
+    q[k] = value + scale[k] * 1e-4;
+    return residuals(q).map((x, n) => (x - base[n]) / 1e-4);
+  });
+  const n = p.length;
+  const m = columns.map((a, i) => [
+    ...columns.map((b) => a.reduce((sum, x, k) => sum + x * b[k], 0)),
+    ...columns.map((_, j) => (i === j ? 1 : 0)),
+  ]);
+  for (let i = 0; i < n; i++) {
+    const pivot = m[i][i];
+    m[i] = m[i].map((x) => x / pivot);
+    for (let j = 0; j < n; j++) {
+      const f = m[j][i];
+      if (j !== i) m[j] = m[j].map((x, k) => x - f * m[i][k]);
+    }
+  }
+  return p.map((_, k) => Math.sqrt(m[k][n + k]) * scale[k]);
 }

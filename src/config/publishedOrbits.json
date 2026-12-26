@@ -994,8 +994,8 @@
         "eccentricity": 0.011566,
         "inclinationDeg": 14.324,
         "ascendingNodeDeg": 353.4258,
-        "argPericentreDeg": 116.1317,
-        "meanAnomalyDeg": 337.3206,
+        "argPericentreDeg": 116.1319,
+        "meanAnomalyDeg": 337.3205,
         "epoch": "2017-09-03T12:00:00.000Z",
         "periodDays": 12.4310299
       },
@@ -1099,6 +1099,124 @@
           "at": "2025-04-05T05:16:33.312Z",
           "eastArcsec": 0.36846,
           "northArcsec": 0.13664
+        }
+      ]
+    },
+    "mk2": {
+      "source": {
+        "url": "https://arxiv.org/e-print/2509.05880v3",
+        "table": "Makemake_moon_orbit.tex, table 1",
+        "sha256": "d69c5ee6bf3c8ddac604ed48817e0bf115637a514eeb2779ed8bd0c8aea97426",
+        "retrieved": "2026-12-26"
+      },
+      "elements": {
+        "semiMajorAxisKm": 23632,
+        "eccentricity": 0,
+        "inclinationDeg": 75.8612,
+        "ascendingNodeDeg": 6.6797,
+        "argPericentreDeg": 0,
+        "meanAnomalyDeg": 186.1537,
+        "epoch": "2018-03-14T00:00:00.000Z",
+        "periodDays": 18.0445756
+      },
+      "siderealPeriodDays": 18.0446,
+      "gap": {
+        "from": "2015-04-27",
+        "to": "2019-02-11",
+        "meanKm": 673,
+        "maxKm": 1633,
+        "chiSquare": 6.5
+      },
+      "errors": {
+        "semiMajorAxisKm": 532,
+        "phaseDeg": 1.11,
+        "periodDays": 0.0049
+      },
+      "mirror": {
+        "elements": {
+          "semiMajorAxisKm": 23463,
+          "eccentricity": 0,
+          "inclinationDeg": 98.7174,
+          "ascendingNodeDeg": 194.1811,
+          "argPericentreDeg": 0,
+          "meanAnomalyDeg": 244.5987,
+          "epoch": "2018-03-14T00:00:00.000Z",
+          "periodDays": 18.0445498
+        },
+        "chiSquare": 9.8
+      },
+      "published": [
+        {
+          "at": "2015-04-27T13:46:00Z",
+          "distanceAu": 51.692,
+          "eastKm": 4920,
+          "northKm": 21155
+        },
+        {
+          "at": "2018-03-01T00:50:00Z",
+          "distanceAu": 51.715,
+          "eastKm": -2763,
+          "northKm": -18512
+        },
+        {
+          "at": "2018-03-04T16:12:00Z",
+          "distanceAu": 51.694,
+          "eastKm": 3250,
+          "northKm": 8475
+        },
+        {
+          "at": "2018-03-07T18:53:00Z",
+          "distanceAu": 51.679,
+          "eastKm": 4744,
+          "northKm": 23117
+        },
+        {
+          "at": "2018-03-11T11:53:00Z",
+          "distanceAu": 51.663,
+          "eastKm": -148,
+          "northKm": 8263
+        },
+        {
+          "at": "2018-03-14T12:59:00Z",
+          "distanceAu": 51.653,
+          "eastKm": -3962,
+          "northKm": -13893
+        },
+        {
+          "at": "2018-03-18T04:22:00Z",
+          "distanceAu": 51.645,
+          "eastKm": -3268,
+          "northKm": -21230
+        },
+        {
+          "at": "2018-03-21T23:11:00Z",
+          "distanceAu": 51.64,
+          "eastKm": 3933,
+          "northKm": 3137
+        },
+        {
+          "at": "2018-05-21T03:35:00Z",
+          "distanceAu": 52.03,
+          "eastKm": 3752,
+          "northKm": 18732
+        },
+        {
+          "at": "2019-01-24T14:03:00Z",
+          "distanceAu": 52.121,
+          "eastKm": 5381,
+          "northKm": 15738
+        },
+        {
+          "at": "2019-02-02T06:11:00Z",
+          "distanceAu": 52.01,
+          "eastKm": -4748,
+          "northKm": -13862
+        },
+        {
+          "at": "2019-02-11T07:53:00Z",
+          "distanceAu": 51.907,
+          "eastKm": 4445,
+          "northKm": 13639
         }
       ]
     }
