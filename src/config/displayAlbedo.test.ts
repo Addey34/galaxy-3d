@@ -28,7 +28,9 @@ const ROOT = resolve(__dirname, '../..');
 
 interface Row {
   body: string;
-  rule: 'texture' | 'baked' | 'excluded';
+  rule: 'texture' | 'baked' | 'plain' | 'excluded';
+  tintLuminance?: number;
+  measuredWith?: string;
   albedo?: number;
   source?: { path: string; url: string };
   texture?: string;
@@ -120,6 +122,7 @@ describe('luminosité affichée : la table des gains', () => {
   // mesuré le 2026-12-23. La table se confronte donc aussi aux FICHES.
   it('un corps sans texture suit l’albédo de son modèle, et n’est « sans couleur » que s’il n’en a pas', () => {
     let models = 0;
+    let plain = 0;
     for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
       const row = byBody.get(name);
       if (row?.exclusion === 'notLit' || row?.exclusion === 'atmosphere')
@@ -127,7 +130,27 @@ describe('luminosité affichée : la table des gains', () => {
       if (config.textureResolutions?.surface?.length) continue;
       const albedo = config.model?.albedo;
       if (albedo === undefined) {
+        // Une teinte unie suit l'albédo publié ; elle n'en est dispensée que si aucune source n'en donne.
+        if (row?.rule === 'plain') {
+          const value = atPath(row.source!.path);
+          expect(
+            typeof value === 'number'
+              ? value
+              : (value as { value: number }).value,
+            name
+          ).toBe(row.albedo);
+          expect(row.gain! * row.tintLuminance!, name).toBeCloseTo(
+            DISPLAY_LUMINANCE_PER_ALBEDO * row.albedo!,
+            4
+          );
+          plain++;
+          continue;
+        }
         expect(row?.exclusion, name).toBe('noColour');
+        expect(
+          (atPath(`sbdb.${name}.albedo`) as { value: number } | null) ?? null,
+          name
+        ).toBeNull();
         continue;
       }
       models++;
@@ -135,6 +158,12 @@ describe('luminosité affichée : la table des gains', () => {
       expect(row?.albedo, name).toBe(albedo);
     }
     expect(models).toBeGreaterThanOrEqual(6);
+    expect(plain).toBeGreaterThanOrEqual(11);
+    // Le couple a été mesuré ensemble : l'un ne peut pas être plus clair que l'autre à l'écran.
+    expect(byBody.get('menoetius')?.measuredWith).toBe('patroclus');
+    expect(byBody.get('menoetius')?.albedo).toBe(
+      byBody.get('patroclus')?.albedo
+    );
   });
 
   it('toute fiche du NSSDCA à pression de surface d’au moins 1 mbar est écartée', () => {

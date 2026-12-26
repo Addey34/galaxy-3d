@@ -4,7 +4,10 @@
  * DEMANDE dans les deux cas : rien de ce module n'entre dans le démarrage.
  */
 import * as THREE from 'three';
-import { iauLongitudeToSceneLongitude } from '@/core/gazetteer';
+import {
+  iauLongitudeToSceneLongitude,
+  unplacedFeatures,
+} from '@/core/gazetteer';
 import { viewAnglesFromDirection } from '@/core/viewAngles';
 import { loadFormations } from '@/config/placeObservations';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
@@ -41,7 +44,9 @@ export async function lookAtFormation(
   const feature = features?.find((f) => f.name === name);
   const current = (): boolean =>
     mine === latest && camera.currentTarget === target && target !== null;
-  if (!feature || !current()) return;
+  if (!features || !feature || !current()) return;
+  // Position non publiée : le corps est déjà la cible, on n'en désigne aucun point.
+  if (unplacedFeatures(features).has(feature)) return onDone();
   camera.whenSettled(() => {
     if (!current()) return;
     const object = api.sceneSystem.getBody(body);

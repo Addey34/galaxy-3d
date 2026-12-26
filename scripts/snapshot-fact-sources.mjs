@@ -1141,6 +1141,29 @@ const ARTICLES = {
       },
     ],
   },
+  // Ceux de DINKINESH et de TORIFUNE, dessinés en gris uni : la SBDB n'en publie pas non plus.
+  'mcfadden-2023-dinkinesh': {
+    arxiv: '2309.13158',
+    quotes: ['a visual geometric albedo of $0.27^{+0.25}_{-0.06}$'],
+    albedoOf: [
+      {
+        body: 'dinkinesh',
+        value: 0.27,
+        quote: 'a visual geometric albedo of $0.27^{+0.25}_{-0.06}$',
+      },
+    ],
+  },
+  'fornasier-2024-torifune': {
+    arxiv: '2407.13017',
+    quotes: ['its albedo is 21.6$\\pm$1.6 %'],
+    albedoOf: [
+      {
+        body: 'torifune',
+        value: 0.216,
+        quote: 'its albedo is 21.6$\\pm$1.6 %',
+      },
+    ],
+  },
   // Celui d'ARROKOTH, pour la même raison : la SBDB n'en publie pas.
   'hofgartner-2021-arrokoth': {
     arxiv: '2003.01224',

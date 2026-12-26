@@ -27,10 +27,12 @@ import {
 
 interface DisplayAlbedoRow {
   body: string;
-  /** `texture`, `baked` ou `excluded` : lu dans un JSON, donc vérifié à l'entrée. */
+  /** `texture`, `baked`, `plain` ou `excluded` : lu dans un JSON, donc vérifié à l'entrée. */
   rule: string;
   albedo?: number;
   source?: { path: string; url: string };
+  /** L'autre corps du couple, quand la source a mesuré les deux ensemble. */
+  measuredWith?: string;
   gain?: number;
   exclusion?: string;
   /** Les deux albédos publiés d'un corps `twoAlbedos`, et le contraste mesuré sur sa carte. */
@@ -94,11 +96,11 @@ const EXCLUSION_TEXT: Record<DisplayAlbedoExclusionKind, DocText> = {
       'nenhum albedo geométrico nas fontes que a Galaxy lê ainda, então o corpo mantém o brilho do seu mapa',
   },
   noColour: {
-    en: 'neither a texture nor a baked colour, so the body is drawn in the plain tint of its record',
-    fr: 'ni texture ni couleur cuite, donc le corps est dessiné dans la teinte unie de sa fiche',
-    es: 'ni textura ni color horneado, así que el cuerpo se dibuja con el tono uniforme de su ficha',
+    en: 'neither a map nor a geometric albedo in the sources Galaxy reads, so the body is drawn in the plain tint of its record',
+    fr: 'ni carte ni albédo géométrique dans les sources que Galaxy lit, donc le corps est dessiné dans la teinte unie de sa fiche',
+    es: 'ni mapa ni albedo geométrico en las fuentes que Galaxy lee, así que el cuerpo se dibuja con el tono uniforme de su ficha',
     'pt-BR':
-      'nem textura nem cor gravada, então o corpo é desenhado no tom uniforme da sua ficha',
+      'nem mapa nem albedo geométrico nas fontes que a Galaxy lê, então o corpo é desenhado no tom uniforme da sua ficha',
   },
 };
 
@@ -108,7 +110,7 @@ const isExclusion = (kind: unknown): kind is DisplayAlbedoExclusionKind =>
 /** Refuse une table que la page ne saurait pas publier en entier. */
 export function assertPublishableAlbedoTable(table: DisplayAlbedoTable): void {
   for (const row of table.rows) {
-    if (!['texture', 'baked', 'excluded'].includes(row.rule))
+    if (!['texture', 'baked', 'plain', 'excluded'].includes(row.rule))
       throw new Error(`luminosité : ${row.body}, règle inconnue (${row.rule})`);
     if (row.rule === 'excluded' && !isExclusion(row.exclusion))
       throw new Error(
@@ -121,7 +123,7 @@ export function assertPublishableAlbedoTable(table: DisplayAlbedoTable): void {
       throw new Error(`luminosité : ${row.body} sans ses deux albédos mesurés`);
     if (row.rule !== 'excluded' && row.gain === undefined)
       throw new Error(`luminosité : ${row.body} sans gain`);
-    if (row.rule === 'texture' && !row.source)
+    if ((row.rule === 'texture' || row.rule === 'plain') && !row.source)
       throw new Error(`luminosité : ${row.body} sans source d'albédo`);
     if (row.source && sourceName(row.source) === null)
       throw new Error(
@@ -152,15 +154,31 @@ export function brightnessSection(
           es: 'textura medida',
           'pt-BR': 'textura medida',
         })
-      : L({
-          en: 'colour baked into the shape model',
-          fr: 'couleur cuite dans le modèle de forme',
-          es: 'color horneado en el modelo de forma',
-          'pt-BR': 'cor gravada no modelo de forma',
-        });
+      : r.rule === 'plain'
+        ? L({
+            en: 'plain grey, no map',
+            fr: 'gris uni, sans carte',
+            es: 'gris uniforme, sin mapa',
+            'pt-BR': 'cinza uniforme, sem mapa',
+          })
+        : L({
+            en: 'colour baked into the shape model',
+            fr: 'couleur cuite dans le modèle de forme',
+            es: 'color horneado en el modelo de forma',
+            'pt-BR': 'cor gravada no modelo de forma',
+          });
   const sourceCell = (r: DisplayAlbedoRow): string => {
-    if (r.source)
-      return `<a href="${escapeHtml(r.source.url)}">${escapeHtml(sourceName(r.source)!)}</a>`;
+    if (r.source) {
+      const link = `<a href="${escapeHtml(r.source.url)}">${escapeHtml(sourceName(r.source)!)}</a>`;
+      if (!r.measuredWith) return link;
+      const other = escapeHtml(name(r.measuredWith, locale));
+      return `${link} (${L({
+        en: `measured together with ${other}`,
+        fr: `mesuré avec ${other}`,
+        es: `medido junto con ${other}`,
+        'pt-BR': `medido junto com ${other}`,
+      })})`;
+    }
     return escapeHtml(bodies.get(r.body)?.model?.albedoSource ?? '');
   };
 
@@ -213,10 +231,10 @@ export function brightnessSection(
       'pt-BR': 'O brilho das superfícies',
     }),
     `<p>${L({
-      en: `A surface is shown as bright as its published geometric albedo: the mean linear luminance of the rendered surface, texture times a gain, is ${factor} times that albedo. Without this rule each map would keep the brightness its publisher chose, and a bright icy moon could look darker than a dark one. The gain is applied when rendering, not to the files: no texture is re-encoded, and the brightest highlights are compressed by the tone mapping rather than clipped. The share images of the body pages use the same gain.`,
-      fr: `Une surface est affichée aussi claire que son albédo géométrique publié : la luminance linéaire moyenne de la surface rendue, texture multipliée par un gain, vaut ${factor} fois cet albédo. Sans cette règle, chaque carte garderait la luminosité choisie par son éditeur, et une lune de glace très claire pourrait paraître plus sombre qu’une lune sombre. Le gain s’applique au rendu, pas aux fichiers : aucune texture n’est réencodée, et les plus hautes lumières sont comprimées par le mappage des tons plutôt qu’écrêtées. Les vignettes de partage des pages de corps appliquent le même gain.`,
-      es: `Una superficie se muestra tan clara como su albedo geométrico publicado: la luminancia lineal media de la superficie renderizada, textura multiplicada por una ganancia, vale ${factor} veces ese albedo. Sin esta regla, cada mapa conservaría el brillo que eligió su editor, y una luna de hielo muy clara podría parecer más oscura que una luna oscura. La ganancia se aplica al renderizar, no a los archivos: ninguna textura se recodifica, y las luces más altas se comprimen con el mapeo de tonos en lugar de recortarse. Las imágenes para compartir de las páginas de cuerpos aplican la misma ganancia.`,
-      'pt-BR': `Uma superfície é mostrada tão clara quanto o seu albedo geométrico publicado: a luminância linear média da superfície renderizada, textura multiplicada por um ganho, vale ${factor} vezes esse albedo. Sem essa regra, cada mapa manteria o brilho escolhido pelo seu editor, e uma lua de gelo muito clara poderia parecer mais escura que uma lua escura. O ganho é aplicado na renderização, não nos arquivos: nenhuma textura é recodificada, e as luzes mais altas são comprimidas pelo mapeamento de tons em vez de cortadas. As imagens de compartilhamento das páginas de corpos aplicam o mesmo ganho.`,
+      en: `A surface is shown as bright as its published geometric albedo: the mean linear luminance of the rendered surface, texture times a gain, is ${factor} times that albedo. Without this rule each map would keep the brightness its publisher chose, and a bright icy moon could look darker than a dark one. The gain is applied when rendering, not to the files: no texture is re-encoded, and the brightest highlights are compressed by the tone mapping rather than clipped. The share images of the body pages use the same gain, except for a body drawn in plain grey, whose image keeps the tint of its record.`,
+      fr: `Une surface est affichée aussi claire que son albédo géométrique publié : la luminance linéaire moyenne de la surface rendue, texture multipliée par un gain, vaut ${factor} fois cet albédo. Sans cette règle, chaque carte garderait la luminosité choisie par son éditeur, et une lune de glace très claire pourrait paraître plus sombre qu’une lune sombre. Le gain s’applique au rendu, pas aux fichiers : aucune texture n’est réencodée, et les plus hautes lumières sont comprimées par le mappage des tons plutôt qu’écrêtées. Les vignettes de partage des pages de corps appliquent le même gain, sauf pour un corps dessiné en gris uni, dont la vignette garde la teinte de sa fiche.`,
+      es: `Una superficie se muestra tan clara como su albedo geométrico publicado: la luminancia lineal media de la superficie renderizada, textura multiplicada por una ganancia, vale ${factor} veces ese albedo. Sin esta regla, cada mapa conservaría el brillo que eligió su editor, y una luna de hielo muy clara podría parecer más oscura que una luna oscura. La ganancia se aplica al renderizar, no a los archivos: ninguna textura se recodifica, y las luces más altas se comprimen con el mapeo de tonos en lugar de recortarse. Las imágenes para compartir de las páginas de cuerpos aplican la misma ganancia, salvo para un cuerpo dibujado en gris uniforme, cuya imagen conserva el tono de su ficha.`,
+      'pt-BR': `Uma superfície é mostrada tão clara quanto o seu albedo geométrico publicado: a luminância linear média da superfície renderizada, textura multiplicada por um ganho, vale ${factor} vezes esse albedo. Sem essa regra, cada mapa manteria o brilho escolhido pelo seu editor, e uma lua de gelo muito clara poderia parecer mais escura que uma lua escura. O ganho é aplicado na renderização, não nos arquivos: nenhuma textura é recodificada, e as luzes mais altas são comprimidas pelo mapeamento de tons em vez de cortadas. As imagens de compartilhamento das páginas de corpos aplicam o mesmo ganho, exceto para um corpo desenhado em cinza uniforme, cuja imagem mantém o tom da sua ficha.`,
     })}</p><p>${L({
       en: `For a textured body the gain is the published albedo times ${factor}, divided by the mean luminance measured on its shipped texture, weighted by area. ${baked.length} bodies drawn from a shape model without a texture carry a colour already baked at their own published albedo, so they share one gain. A check re-measures every shipped texture against this table.`,
       fr: `Pour un corps texturé, le gain est l’albédo publié multiplié par ${factor}, divisé par la luminance moyenne mesurée sur sa texture livrée, pondérée par l’aire. ${baked.length} corps dessinés par un modèle de forme sans texture portent une couleur déjà cuite à leur propre albédo publié, et partagent donc un même gain. Une vérification remesure chaque texture livrée contre cette table.`,

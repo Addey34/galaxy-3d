@@ -4,7 +4,9 @@ import { ATTACHED_SKIES } from './skyApproach';
 import { skyScattering } from '@/core/atmosphereScattering';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { buildLayers } from './celestialLayers';
+import { allBodies } from '@/config/catalog';
+import { displayGain } from '@/config/displayAlbedo';
+import { buildLayers, createSurfaceLayerMaterial } from './celestialLayers';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import * as AtmosphereShader from '@/shaders/AtmosphereShader';
 
@@ -139,5 +141,40 @@ describe('la sphère d’un corps à modèle de forme (GAL-ENGINE-HEADROOM-001)'
     expect(
       Object.values(CELESTIAL_CONFIG.bodies).filter((c) => c.model).length
     ).toBeGreaterThan(10);
+  });
+});
+
+/**
+ * LE GAIN DE LUMINOSITÉ D'UN CORPS SANS TEXTURE (2026-12-26). Un gris uni le porte lui-même ; la sphère d'attente d'un
+ * modèle à couleur cuite ne le porte pas, son gain étant celui de la cuisson (elle s'affichait sinon 2,6 fois trop sombre).
+ */
+describe('luminosité des corps sans texture', () => {
+  const untextured = allBodies(CELESTIAL_CONFIG).filter(
+    ({ config }) =>
+      !config.textures?.surface && config.fallbackColor !== undefined
+  );
+  const factor = (name: string): number => {
+    const { config } = untextured.find((b) => b.name === name)!;
+    const material = createSurfaceLayerMaterial(
+      config,
+      name
+    ) as THREE.MeshStandardMaterial;
+    return material.color.r / new THREE.Color(config.fallbackColor).r;
+  };
+
+  it('un gris uni est ramené à son albédo publié', () => {
+    for (const name of ['borrelly', 'orus', 'dinkinesh', 'menoetius']) {
+      expect(displayGain(name), name).not.toBe(1);
+      expect(factor(name), name).toBeCloseTo(displayGain(name), 5);
+    }
+  });
+
+  it('la sphère d’attente d’un modèle à couleur cuite garde sa teinte', () => {
+    const baked = untextured.filter((b) => b.config.model?.albedo);
+    expect(baked.length).toBeGreaterThan(0);
+    for (const { name } of baked) {
+      expect(displayGain(name), name).not.toBe(1);
+      expect(factor(name), name).toBeCloseTo(1, 5);
+    }
   });
 });

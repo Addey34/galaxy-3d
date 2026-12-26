@@ -130,6 +130,16 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
   ['umbriel', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],
 ]);
 
+/**
+ * Les modèles de forme dont une PART n'est pas mesurée : le fichier publié y met une sphère, très visible à l'écran (une moitié
+ * lisse, une moitié en relief). Sans phrase sur la fiche, elle passe pour un défaut d'affichage (2026-12-26). Confronté par
+ * `shapeModels.test.ts` à la recette (`placeholderRadiusKm`) et au jour du survol.
+ */
+export const HALF_SHAPE_BY_BODY: ReadonlyMap<
+  string,
+  { readonly probe: string; readonly flyby: string }
+> = new Map([['mathilde', { probe: 'NEAR Shoemaker', flyby: '1997-06-27' }]]);
+
 /** Nature de la couleur d'une surface, ou `undefined` pour un corps sans surface livrée. */
 export function colorNatureOf(bodyName: string): ColorNature | undefined {
   return COLOR_NATURE_BY_BODY.get(bodyName);

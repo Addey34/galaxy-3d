@@ -150,6 +150,8 @@ interface DisplayAlbedoCandidate {
   hasSurfaceTexture: boolean;
   /** Albédo cuit dans un modèle sans texture (`model.albedo`), s'il y en a un. */
   bakedAlbedo?: number;
+  /** Une teinte unie (`fallbackColor`) et un albédo publié : la teinte se règle comme une texture d'un seul pixel. */
+  hasPlainAlbedo?: boolean;
 }
 
 /**
@@ -184,10 +186,15 @@ export function displayAlbedoExclusion(
       kind: 'atmosphere',
       reason: `atmosphère (${body.atmosphereEvidence}) : l'albédo publié est celui du disque entier, nuages et brumes compris, pas celui de la surface que porte la texture`,
     };
-  if (!body.hasSurfaceTexture && body.bakedAlbedo === undefined)
+  if (
+    !body.hasSurfaceTexture &&
+    body.bakedAlbedo === undefined &&
+    !body.hasPlainAlbedo
+  )
     return {
       kind: 'noColour',
-      reason: 'ni texture ni couleur cuite : la teinte de repli de la fiche',
+      reason:
+        'ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche',
     };
   return null;
 }

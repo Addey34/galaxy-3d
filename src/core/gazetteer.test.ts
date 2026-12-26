@@ -5,6 +5,7 @@ import {
   MIN_FEATURE_SIZE_PX,
   apparentSizePx,
   featuresToLabel,
+  unplacedFeatures,
   iauLongitudeToSceneLongitude,
   type NamedFeature,
 } from './gazetteer';
@@ -142,6 +143,17 @@ describe('featuresToLabel', () => {
     expect(names(lobes)).toEqual(['Hadar Regio']);
     // Seule, une formation peut vraiment s'y trouver.
     expect(names(lobes.slice(1))).toEqual(['Afar Lobus', 'Hadar Regio']);
+  });
+
+  it('dit quelles formations n’ont pas de position publiée, et jamais une formation seule à 0°, 0°', () => {
+    const olduvai = feature({ name: 'Olduvai Lobus', lon: 360 });
+    const afar = feature({ name: 'Afar Lobus', lon: 0 });
+    const hadar = feature({ name: 'Hadar Regio', lat: 18, lon: 218 });
+    expect([...unplacedFeatures([olduvai, afar, hadar])]).toEqual([
+      olduvai,
+      afar,
+    ]);
+    expect(unplacedFeatures([afar, hadar]).size).toBe(0);
   });
 
   it('prend les plus GRANDES quand la place manque', () => {

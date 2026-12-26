@@ -36,7 +36,8 @@
     ],
     "articles": [
       "2026-12-23",
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-26"
     ],
     "nssdcaDefinitions": [
       "2026-12-23"
@@ -5762,6 +5763,34 @@
           "body": "hartley-2",
           "value": 0.028,
           "quote": "low geometric albedo 0.028 +/- 0.009 (1 sigma)"
+        }
+      ]
+    },
+    "mcfadden-2023-dinkinesh": {
+      "url": "https://arxiv.org/abs/2309.13158",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "a visual geometric albedo of $0.27^{+0.25}_{-0.06}$"
+      ],
+      "albedoOf": [
+        {
+          "body": "dinkinesh",
+          "value": 0.27,
+          "quote": "a visual geometric albedo of $0.27^{+0.25}_{-0.06}$"
+        }
+      ]
+    },
+    "fornasier-2024-torifune": {
+      "url": "https://arxiv.org/abs/2407.13017",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "its albedo is 21.6$\\pm$1.6 %"
+      ],
+      "albedoOf": [
+        {
+          "body": "torifune",
+          "value": 0.216,
+          "quote": "its albedo is 21.6$\\pm$1.6 %"
         }
       ]
     },
