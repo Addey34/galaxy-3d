@@ -373,7 +373,10 @@ describe('sens de rotation vu du nord écliptique (faits publiés)', () => {
  *    seul gros satellite rétrograde du Système solaire, il tourne à l'inverse de Neptune.
  *    C'est ici, et nulle part ailleurs, qu'un contresens d'axe sur une lune se voit.
  *
- *  - CHAOTIQUES ou non synchrones (Styx, Nix, Kerbéros, Hydre, Hypérion, Néréide) : le
+ *  - COUCHÉES (Styx, Nix, Kerbéros, Hydre) : leur axe publié est proche du plan des orbites, à 10° près. Ni dans le sens
+ *    de Pluton ni à l'inverse ; l'angle exact est tenu par `config/articleShapes.test.ts`.
+ *
+ *  - CHAOTIQUES ou non synchrones (Hypérion, Néréide, Namaka) : le
  *    catalogue les documente lui-même comme dépourvues de période fixe réelle. Leur axe
  *    n'a pas de vérité à respecter ; leur imposer le sens de la planète serait présenter une
  *    convention de rendu comme un fait. On vérifie seulement qu'elles héritent bien de l'axe
@@ -385,15 +388,9 @@ describe('sens de rotation des satellites vs leur planète', () => {
   /** Seul gros satellite rétrograde du Système solaire. */
   const RETROGRADE_MOONS = new Set(['triton']);
   /** Rotation sans période fixe réelle — cf. les commentaires du catalogue sur chacune. */
-  const CHAOTIC_MOONS = new Set([
-    'styx',
-    'nix',
-    'kerberos',
-    'hydra',
-    'hyperion',
-    'nereid',
-    'namaka',
-  ]);
+  const CHAOTIC_MOONS = new Set(['hyperion', 'nereid', 'namaka']);
+  /** Leur axe, publié à 10° près, est couché sur le plan des orbites. */
+  const SIDEWAYS_MOONS = new Set(['styx', 'nix', 'kerberos', 'hydra']);
 
   for (const [name, cfg] of spinning) {
     const parent = parentOf.get(name);
@@ -413,11 +410,14 @@ describe('sens de rotation des satellites vs leur planète', () => {
 
     const retrograde = RETROGRADE_MOONS.has(name);
     const chaotic = CHAOTIC_MOONS.has(name);
-    const expectation = chaotic
-      ? `partage l’axe de ${parent} (rotation chaotique : convention, pas un fait)`
-      : !borrowsParentPole
-        ? `tourne ${retrograde ? 'à l’inverse' : 'dans le sens'} de ${parent} (pôle publié propre)`
-        : `tourne dans le sens du spin de ${parent}`;
+    const sideways = SIDEWAYS_MOONS.has(name);
+    const expectation = sideways
+      ? `est couchée par rapport à ${parent}`
+      : chaotic
+        ? `partage l’axe de ${parent} (rotation chaotique : convention, pas un fait)`
+        : !borrowsParentPole
+          ? `tourne ${retrograde ? 'à l’inverse' : 'dans le sens'} de ${parent} (pôle publié propre)`
+          : `tourne dans le sens du spin de ${parent}`;
 
     it(`${name} ${expectation}`, () => {
       const moon = angularVelocity(bodies[name], name, STEP_S).normalize();
@@ -428,7 +428,11 @@ describe('sens de rotation des satellites vs leur planète', () => {
       ).normalize();
       const alignment = moon.dot(planet);
 
-      if (retrograde) {
+      if (sideways) {
+        // De 80 à 132 degrés : `cos` entre −0,67 et 0,18.
+        expect(alignment, name).toBeGreaterThan(-0.67);
+        expect(alignment, name).toBeLessThan(0.18);
+      } else if (retrograde) {
         expect(alignment, `${name} devrait être rétrograde`).toBeLessThan(0);
       } else if (borrowsParentPole) {
         // Colinéaires : l'axe est bien celui de la planète, pas un axe voisin.

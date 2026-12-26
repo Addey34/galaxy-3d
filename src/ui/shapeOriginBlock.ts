@@ -1,5 +1,6 @@
 /**
- * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU d'un corps qu'une étoile a révélé (Hauméa, Quaoar et leurs lunes, `config/articleShapes.ts`), et ce
+ * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU d'un corps qu'une étoile a révélé (Hauméa, Quaoar et leurs lunes, `config/articleShapes.ts`) ou
+ * qu'une sonde n'a vu que de loin (les petites lunes de Pluton), et ce
  * qu'on ne sait pas : le sens de la rotation de l'une, l'axe de l'autre. Avec, pour un anneau presque noir, la vue assistée : éteinte à chaque changement de corps et
  * à la fermeture de la fiche, comme celle de l'anneau de Jupiter (`ringBlock`).
  */
@@ -62,6 +63,16 @@ export function setupShapeOriginBlock(
     const shape = shown ? ARTICLE_SHAPES.get(shown) : undefined;
     block.hidden = !shape;
     if (!shape) return;
+    if (shape.imaged) {
+      const km = new Intl.NumberFormat(intlLocale());
+      const size = shape.radiiKm.map((r) => km.format(2 * r)).join(' × ');
+      text.textContent = [
+        t('bi.shapeOrigin.imaged', { size }),
+        ...(shape.twoLobes ? [t('bi.shapeOrigin.twoLobes')] : []),
+      ].join(' ');
+      offer();
+      return;
+    }
     text.textContent = t(
       shape.lockedTo
         ? 'bi.shapeOrigin.locked'

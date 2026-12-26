@@ -87,24 +87,24 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Styx, the smallest: about 7 km by 5 km, 44,248 km from Pluto that day. The Hubble telescope found it in 2012, while checking that nothing dangerous was waiting for New Horizons on its way. Galaxy has neither its shape nor a map: this ball has the right average size, and its surface is invented.",
-        "fr": "Styx, la plus petite : environ 7 km sur 5 km, à 44 248 km de Pluton ce jour-là. Le télescope Hubble l’a trouvée en 2012, en vérifiant que rien de dangereux n’attendait New Horizons sur sa route. Galaxy n’a ni sa forme ni une carte : cette boule a la bonne taille moyenne, et sa surface est inventée.",
-        "es": "Estigia, la más pequeña: unos 7 km por 5 km, a 44 248 km de Plutón ese día. El telescopio Hubble la encontró en 2012, mientras comprobaba que nada peligroso esperara a New Horizons en su camino. Galaxy no tiene ni su forma ni un mapa: esta bola tiene el tamaño medio correcto, y su superficie es inventada.",
-        "pt-BR": "Estige, a menor: cerca de 7 km por 5 km, a 44 248 km de Plutão naquele dia. O telescópio Hubble a encontrou em 2012, enquanto verificava que nada perigoso esperava a New Horizons no caminho. O Galaxy não tem nem a sua forma nem um mapa: esta bola tem o tamanho médio certo, e sua superfície é inventada."
+        "en": "Styx, the smallest: about 16 km by 9 km, 44,248 km from Pluto that day. The Hubble telescope found it in 2012, while checking that nothing dangerous was waiting for New Horizons on its way. The probe saw it on only a few pixels: enough to give this egg shape, not a map. Its surface is invented.",
+        "fr": "Styx, la plus petite : environ 16 km sur 9 km, à 44 248 km de Pluton ce jour-là. Le télescope Hubble l’a trouvée en 2012, en vérifiant que rien de dangereux n’attendait New Horizons sur sa route. La sonde ne l’a vue que sur quelques pixels : assez pour donner cette forme d’œuf, pas pour une carte. Sa surface est inventée.",
+        "es": "Estigia, la más pequeña: unos 16 km por 9 km, a 44 248 km de Plutón ese día. El telescopio Hubble la encontró en 2012, mientras comprobaba que nada peligroso esperara a New Horizons en su camino. La sonda solo la vio en unos pocos píxeles: suficiente para dar esta forma de huevo, no para un mapa. Su superficie es inventada.",
+        "pt-BR": "Estige, a menor: cerca de 16 km por 9 km, a 44 248 km de Plutão naquele dia. O telescópio Hubble a encontrou em 2012, enquanto verificava que nada perigoso esperava a New Horizons no caminho. A sonda só a viu em poucos pixels: o bastante para dar esta forma de ovo, não para um mapa. Sua superfície é inventada."
       }
     },
     {
       "kind": "flyTo",
       "body": "nix",
-      "distanceRadii": 6
+      "distanceRadii": 8
     },
     {
       "kind": "caption",
       "text": {
-        "en": "Nix, about 36 km across on average, found by Hubble in 2005, together with Hydra. It is roughly 5,000 times fainter than Pluto. New Horizons saw a reddish spot on it, which has made scientists curious. Here too, the ball and its surface only hold the place of the real moon.",
-        "fr": "Nix, environ 36 km de large en moyenne, trouvée par Hubble en 2005, en même temps qu’Hydre. Elle est à peu près 5 000 fois moins lumineuse que Pluton. New Horizons y a vu une tache rougeâtre, qui intrigue les scientifiques. Ici encore, la boule et sa surface ne font que tenir la place de la vraie lune.",
-        "es": "Nix, de unos 36 km de ancho en promedio, descubierta por el Hubble en 2005, al mismo tiempo que Hidra. Es unas 5 000 veces más débil que Plutón. New Horizons vio en ella una mancha rojiza que intriga a los científicos. Aquí también, la bola y su superficie solo ocupan el lugar de la luna real.",
-        "pt-BR": "Nix, com cerca de 36 km de largura em média, encontrada pelo Hubble em 2005, ao mesmo tempo que Hidra. É cerca de 5 000 vezes mais fraca que Plutão. A New Horizons viu nela uma mancha avermelhada, que intriga os cientistas. Aqui também, a bola e sua superfície apenas ocupam o lugar da lua verdadeira."
+        "en": "Nix, about 36 km across on average, found by Hubble in 2005, together with Hydra. It is roughly 5,000 times fainter than Pluto. New Horizons saw a reddish spot on it, which has made scientists curious. Its egg shape, 48 km long, and the tilt of its axis are the measured ones. Its surface is invented.",
+        "fr": "Nix, environ 36 km de large en moyenne, trouvée par Hubble en 2005, en même temps qu’Hydre. Elle est à peu près 5 000 fois moins lumineuse que Pluton. New Horizons y a vu une tache rougeâtre, qui intrigue les scientifiques. Sa forme d’œuf, longue de 48 km, et l’inclinaison de son axe sont celles que la sonde a mesurées. Sa surface est inventée.",
+        "es": "Nix, de unos 36 km de ancho en promedio, descubierta por el Hubble en 2005, al mismo tiempo que Hidra. Es unas 5 000 veces más débil que Plutón. New Horizons vio en ella una mancha rojiza que intriga a los científicos. Su forma de huevo, de 48 km de largo, y la inclinación de su eje son las medidas por la sonda. Su superficie es inventada.",
+        "pt-BR": "Nix, com cerca de 36 km de largura em média, encontrada pelo Hubble em 2005, ao mesmo tempo que Hidra. É cerca de 5 000 vezes mais fraca que Plutão. A New Horizons viu nela uma mancha avermelhada, que intriga os cientistas. Sua forma de ovo, com 48 km de comprimento, e a inclinação do seu eixo são as medidas pela sonda. Sua superfície é inventada."
       }
     },
     {
@@ -115,16 +115,16 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Kerberos, found in 2011. The pictures of New Horizons show two lumps stuck together, one 8 km across, the other 5 km: perhaps two small moons that once met gently and never parted. Its name is that of the three-headed dog which guards the underworld. Our ball shows none of this.",
-        "fr": "Cerbère, trouvée en 2011. Les images de New Horizons montrent deux blocs collés, l’un de 8 km, l’autre de 5 km : peut-être deux petites lunes qui se sont rencontrées doucement et ne se sont plus quittées. Son nom est celui du chien à trois têtes qui garde les enfers. Notre boule ne montre rien de tout cela.",
-        "es": "Cerbero, descubierta en 2011. Las imágenes de New Horizons muestran dos bloques pegados, uno de 8 km y otro de 5 km: quizá dos pequeñas lunas que se encontraron con suavidad y ya no se separaron. Su nombre es el del perro de tres cabezas que guarda el inframundo. Nuestra bola no muestra nada de esto.",
-        "pt-BR": "Cérbero, encontrada em 2011. As imagens da New Horizons mostram dois blocos colados, um de 8 km, o outro de 5 km: talvez duas pequenas luas que se encontraram com suavidade e nunca mais se separaram. Seu nome é o do cão de três cabeças que guarda o submundo. Nossa bola não mostra nada disso."
+        "en": "Kerberos, found in 2011. The pictures of New Horizons show two lumps stuck together, one 8 km across, the other 5 km: perhaps two small moons that once met gently and never parted. Its name is that of the three-headed dog which guards the underworld. The egg drawn here, 19 km long, does not show the two lumps.",
+        "fr": "Cerbère, trouvée en 2011. Les images de New Horizons montrent deux blocs collés, l’un de 8 km, l’autre de 5 km : peut-être deux petites lunes qui se sont rencontrées doucement et ne se sont plus quittées. Son nom est celui du chien à trois têtes qui garde les enfers. L’œuf dessiné ici, long de 19 km, ne montre pas les deux blocs.",
+        "es": "Cerbero, descubierta en 2011. Las imágenes de New Horizons muestran dos bloques pegados, uno de 8 km y otro de 5 km: quizá dos pequeñas lunas que se encontraron con suavidad y ya no se separaron. Su nombre es el del perro de tres cabezas que guarda el inframundo. El huevo dibujado aquí, de 19 km de largo, no muestra los dos bloques.",
+        "pt-BR": "Cérbero, encontrada em 2011. As imagens da New Horizons mostram dois blocos colados, um de 8 km, o outro de 5 km: talvez duas pequenas luas que se encontraram com suavidade e nunca mais se separaram. Seu nome é o do cão de três cabeças que guarda o submundo. O ovo desenhado aqui, com 19 km de comprimento, não mostra os dois blocos."
       }
     },
     {
       "kind": "flyTo",
       "body": "hydra",
-      "distanceRadii": 6
+      "distanceRadii": 8
     },
     {
       "kind": "caption",
@@ -138,10 +138,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the instant of the flyby and the distances come from the JPL Horizons trajectories, counted from the centre of each body. The map of Charon is real. The four small moons are drawn within 100 km of their true place and at the right average size, but their shape and their surface are not theirs. The tour “New Horizons: Pluto, then Arrokoth” tells the rest of the journey.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : l’instant du survol et les distances viennent des trajectoires de JPL Horizons, comptées depuis le centre de chaque corps. La carte de Charon est réelle. Les quatre petites lunes sont dessinées à moins de 100 km de leur vraie place et à la bonne taille moyenne, mais leur forme et leur surface ne sont pas les leurs. La visite « New Horizons : Pluton, puis Arrokoth » raconte la suite du voyage.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: el instante del sobrevuelo y las distancias vienen de las trayectorias de JPL Horizons, contadas desde el centro de cada cuerpo. El mapa de Caronte es real. Las cuatro lunas pequeñas están dibujadas a menos de 100 km de su lugar real y con su tamaño medio correcto, pero su forma y su superficie no son las suyas. La visita dedicada a New Horizons cuenta el resto del viaje.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: o instante do sobrevoo e as distâncias vêm das trajetórias do JPL Horizons, contadas a partir do centro de cada corpo. O mapa de Caronte é real. As quatro luas pequenas estão desenhadas a menos de 100 km do lugar real e com o tamanho médio certo, mas sua forma e sua superfície não são as delas. A visita dedicada à New Horizons conta o resto da viagem."
+        "en": "What this tour measured and what it represented: the instant of the flyby and the distances come from the JPL Horizons trajectories, counted from the centre of each body. The map of Charon is real. The four small moons are drawn within 100 km of their true place, with the size and the tilt measured on the New Horizons images, but the face they show and their surface are invented. The tour “New Horizons: Pluto, then Arrokoth” tells the rest of the journey.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : l’instant du survol et les distances viennent des trajectoires de JPL Horizons, comptées depuis le centre de chaque corps. La carte de Charon est réelle. Les quatre petites lunes sont dessinées à moins de 100 km de leur vraie place, avec la taille et l’inclinaison mesurées sur les images de New Horizons, mais la face qu’elles montrent et leur surface sont inventées. La visite « New Horizons : Pluton, puis Arrokoth » raconte la suite du voyage.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: el instante del sobrevuelo y las distancias vienen de las trayectorias de JPL Horizons, contadas desde el centro de cada cuerpo. El mapa de Caronte es real. Las cuatro lunas pequeñas están dibujadas a menos de 100 km de su lugar real, con el tamaño y la inclinación medidos en las imágenes de New Horizons, pero la cara que muestran y su superficie son inventadas. La visita dedicada a New Horizons cuenta el resto del viaje.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: o instante do sobrevoo e as distâncias vêm das trajetórias do JPL Horizons, contadas a partir do centro de cada corpo. O mapa de Caronte é real. As quatro luas pequenas estão desenhadas a menos de 100 km do lugar real, com o tamanho e a inclinação medidos nas imagens da New Horizons, mas a face que mostram e sua superfície são inventadas. A visita dedicada à New Horizons conta o resto da viagem."
       }
     }
   ]

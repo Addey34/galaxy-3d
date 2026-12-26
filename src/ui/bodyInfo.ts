@@ -666,7 +666,7 @@ export function bodyStats(name: string, cfg: CelestialBodyConfig): Stat[] {
       label,
       value:
         absolute !== null
-          ? `${formatted} (±\u00a0${num(absolute, 2)})`
+          ? `${formatted} (±\u00a0${entry.field === 'axialTilt' ? `${num(absolute * RAD2DEG, AXIAL_TILT_DISPLAY_DECIMALS)}°` : num(absolute, 2)})`
           : uncertainty === null
             ? formatted
             : // Insécables : « (± 94 %) » ne doit jamais se couper entre ses signes.

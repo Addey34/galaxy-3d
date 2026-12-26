@@ -6187,6 +6187,127 @@
         "interpreted as the products of irradiation of methane"
       ]
     },
+    "weaver-2016-pluto-moons": {
+      "url": "https://arxiv.org/abs/1604.05366",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "perhaps suggesting that both bodies were tumbling chaotically",
+        "Nix is the only one significantly so (i.e., retrograde with greater than",
+        "double-lobed shape, suggesting the merger of two smaller bodies",
+        "Kerberos has a dual-lobed shape that is not fit well by a single ellipsoid",
+        "16 x 9 x 8 [RA,DEC] (deg) 20.16155 ± 3.24 ± 0.07 [196,61]",
+        "Nix 50 x 35 x 33 24.85463 ± 1.829 ± 0.009 [350, 42]",
+        "Kerberos 19 x 10 x 9 32.16756 ± 5.31 ± 0.10 [222,72]",
+        "Hydra 65 x 45 x 25 38.20177 ± 0.4295 ± [257,",
+        "-24] 0.83 ± 0.08",
+        "The pole positions listed below are accurate to ±10°",
+        "relative to the Pluto-Charon pole direction are 91°, 123°, 96°, and 110° for SNKH"
+      ],
+      "shapeOf": [
+        {
+          "body": "styx",
+          "radiiKm": [
+            8,
+            4.5,
+            4
+          ],
+          "imaged": true,
+          "occultation": {
+            "seenAt": "2015-07-14"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              196
+            ],
+            "poleDecDeg": [
+              61
+            ],
+            "pmDeg": 0,
+            "pmRateDegPerDay": 111.11111111,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
+    "porter-2023-pluto-moons": {
+      "url": "https://arxiv.org/abs/2306.08602",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "Nix with full length dimensions 48.4×33.8×31.4 km, Kerberos at 19×10×9 km, and Hydra with a size of 52.0×36.5×29.3 (Porter et al. 2021)"
+      ],
+      "shapeOf": [
+        {
+          "body": "nix",
+          "radiiKm": [
+            24.2,
+            16.9,
+            15.7
+          ],
+          "imaged": true,
+          "occultation": {
+            "seenAt": "2015-07-14"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              350
+            ],
+            "poleDecDeg": [
+              42
+            ],
+            "pmDeg": 0,
+            "pmRateDegPerDay": 196.82886823,
+            "pmQuadDegPerDay2": 0
+          }
+        },
+        {
+          "body": "kerberos",
+          "radiiKm": [
+            9.5,
+            5,
+            4.5
+          ],
+          "imaged": true,
+          "twoLobes": true,
+          "occultation": {
+            "seenAt": "2015-07-14"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              222
+            ],
+            "poleDecDeg": [
+              72
+            ],
+            "pmDeg": 0,
+            "pmRateDegPerDay": 67.79661017,
+            "pmQuadDegPerDay2": 0
+          }
+        },
+        {
+          "body": "hydra",
+          "radiiKm": [
+            26,
+            18.25,
+            14.65
+          ],
+          "imaged": true,
+          "occultation": {
+            "seenAt": "2015-07-14"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              257
+            ],
+            "poleDecDeg": [
+              -24
+            ],
+            "pmDeg": 0,
+            "pmRateDegPerDay": 838.18393481,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
     "fernandez-valenzuela-2026-weywot": {
       "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ae6076",
       "retrieved": "2026-12-26",

@@ -51,10 +51,10 @@
       "orbitalInclination": 0,
       "ascendingNode": 0,
       "description": {
-        "en": "A double-lobed moon, likely the fusion of two smaller bodies, rotating chaotically in the Pluto-Charon system.",
-        "fr": "Une lune à double lobe, probablement issue de la fusion de deux corps plus petits, en rotation chaotique dans le système Pluton-Charon.",
-        "es": "Una luna de doble lóbulo, probablemente nacida de la fusión de dos cuerpos más pequeños, en rotación caótica en el sistema Plutón-Caronte.",
-        "pt-BR": "Uma lua de dois lóbulos, provavelmente nascida da fusão de dois corpos menores, em rotação caótica no sistema Plutão-Caronte."
+        "en": "A double-lobed moon, probably two smaller bodies that merged. New Horizons measured its rotation in 2015: one turn every 5.31 days, lying on its side.",
+        "fr": "Une lune à deux lobes, probablement deux corps plus petits qui ont fusionné. New Horizons a mesuré sa rotation en 2015 : un tour tous les 5,31 jours, couchée sur le côté.",
+        "es": "Una luna de dos lóbulos, probablemente dos cuerpos más pequeños que se fusionaron. New Horizons midió su rotación en 2015: una vuelta cada 5,31 días, tumbada de lado.",
+        "pt-BR": "Uma lua de dois lóbulos, provavelmente dois corpos menores que se fundiram. A New Horizons mediu a sua rotação em 2015: uma volta a cada 5,31 dias, deitada de lado."
       },
       "wiki": {
         "en": "https://en.wikipedia.org/wiki/Kerberos_(moon)",
@@ -106,13 +106,13 @@
       }
     },
     "axialTilt": {
-      "value": 0,
-      "published": false,
-      "reason": {
-        "en": "The IAU report on rotational elements, which gives the spin axis of most moons shown here, publishes no pole for this body, so a tilt relative to its orbit cannot be derived.",
-        "fr": "Le rapport de l'UAI sur les éléments de rotation, qui donne l'axe de la plupart des lunes affichées ici, ne publie aucun pôle pour ce corps : son inclinaison sur son orbite ne peut donc pas en être dérivée.",
-        "es": "El informe de la UAI sobre elementos de rotación, que da el eje de la mayoría de las lunas mostradas aquí, no publica ningún polo para este cuerpo, así que su inclinación respecto a su órbita no puede derivarse.",
-        "pt-BR": "O relatório da UAI sobre elementos de rotação, que dá o eixo da maioria das luas mostradas aqui, não publica nenhum polo para este corpo, portanto a sua inclinação em relação à órbita não pode ser derivada."
+      "value": {
+        "$deg": 96
+      },
+      "source": "weaver-2016-pluto-moons",
+      "method": "measured",
+      "uncertainty": {
+        "$deg": 10
       }
     },
     "distanceAU": {
@@ -133,6 +133,7 @@
     }
   },
   "notes": {
+    "facts.axialTilt": "Angle publié avec le pôle de Pluton et Charon, qui est celui des orbites. L'axe dessiné est le pôle publié (table 2, `config/articleShapes.ts`) ; les deux s'accordent à 9 degrés près, dans la marge de 10.",
     "relativeOrbitalElements": "Elements MOYENS, mesures sur le binaire (cf. scripts/derive-relative-elements.mjs --mean). Les elements OSCULATEURS sont ici aberrants : cette lune orbite le barycentre Pluton-Charon, et Pluton oscille de 2 100 km autour de ce point, si bien que l'etat instantane decrit une conique qui n'existe pas (Styx : periode osculatrice 47 j pour 20,2 j reels). Le plan et le rayon sont donc moyennes sur 400 jours, ou le ballant se compense ; la periode vient du catalogue. Precision attendue : de l'ordre du ballant residuel, quelques pour cent.",
     "textureResolutions": "Résolution New Horizons trop faible pour une vraie mosaïque (voir registry/products/textures). Texture procédurale générée, même traitement que ses 3 lunes sœurs (base claire, peu de cratères)."
   }

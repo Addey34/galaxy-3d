@@ -881,6 +881,10 @@ export const cardEs: Record<CardMessageKey, string> = {
     'La forma de esta luna se midió gracias a una estrella que ocultó el {date} y a las variaciones de su brillo. Se supone que su eje de rotación es el de Haumea, como sugiere esa medición, y no se sabe qué cara muestra en una fecha dada.',
   'bi.shapeOrigin.locked':
     'La forma de esta luna se midió gracias a una estrella que ocultó el {date} y a las variaciones de su brillo. Ese brillo sigue su órbita: como nuestra Luna, siempre muestra la misma cara al mundo que rodea, y así se dibuja aquí. Se supone que su eje es perpendicular a su órbita.',
+  'bi.shapeOrigin.imaged':
+    'New Horizons fotografió esta luna de lejos en julio de 2015: unas pocas imágenes, insuficientes para hacer su mapa. Se dibuja como un huevo de {size} km, el tamaño medido, sobre el eje medido, conocido con unos 10 grados de margen. La duración de su día no se conoce con la precisión suficiente para decir qué cara muestra hoy: la que usted ve es arbitraria.',
+  'bi.shapeOrigin.twoLobes':
+    'Las imágenes muestran dos lóbulos pegados, que no se dibujan.',
   'bi.shapeOrigin.lostPhase':
     'La forma de este mundo procede de 37 estrellas que ocultó entre 2011 y 2025 y de las variaciones de su brillo: un huevo que gira en algo menos de 18 horas. Esa duración no se conoce con la precisión suficiente para decir qué cara muestra hoy: la que usted ve es arbitraria. Un globo simplemente achatado, que girara el doble de rápido, sigue siendo posible.',
   'bi.shapeOrigin.assisted': 'Aclarar el anillo ({gain} veces)',

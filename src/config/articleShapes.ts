@@ -2,7 +2,8 @@
  * La forme et la rotation que publie un ARTICLE, pour un corps absent du noyau de NAIF : Hauméa. L'occultation du 21 janvier 2017 a
  * donné son axe et son anneau (Ortiz et al. 2017) ; ses trois demi-axes sont ceux qui rendent l'ombre vue ce soir-là avec la phase
  * que montre sa courbe de lumière (Dunham et al. 2019). Sa lune Hi'iaka a la sienne depuis avril 2021, et Weywot, lune de Quaoar,
- * depuis juin 2023. Quaoar a la sienne depuis octobre 2026, ajustée sur trente-sept étoiles cachées. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
+ * depuis juin 2023. Quaoar a la sienne depuis octobre 2026, ajustée sur trente-sept étoiles cachées. Les quatre petites lunes de Pluton
+ * ont la leur depuis les photos de New Horizons. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
  * le relevé (`articles.*.shapeOf`), jamais recopiés.
  */
 import type { IauRotationModel } from '@/core/iauPole';
@@ -23,7 +24,11 @@ export interface ArticleShape {
    * qu'autour de `occultation.seenAt`.
    */
   readonly periodErrorHours?: number;
-  /** L'occultation qui l'a donnée ; instant UTC, à la Terre, ou le jour seul. */
+  /** Photographiée de loin par New Horizons (les petites lunes de Pluton) : axe à 10 degrés près, face montrée arbitraire. */
+  readonly imaged?: true;
+  /** Les images montrent deux lobes, que l'ellipsoïde ne dessine pas (Kerbéros). */
+  readonly twoLobes?: true;
+  /** L'occultation qui l'a donnée ; instant UTC, à la Terre, ou le jour seul. Pour une lune photographiée, le jour du survol. */
   readonly occultation: { readonly seenAt: string };
 }
 

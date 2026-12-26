@@ -35,6 +35,8 @@ type Shape = {
   readonly assumedPoleOf?: string;
   readonly lockedTo?: string;
   readonly periodErrorHours?: number;
+  readonly imaged?: true;
+  readonly twoLobes?: true;
 };
 
 export function clientFactSnapshot(snapshot: {
@@ -81,10 +83,14 @@ export function clientFactSnapshot(snapshot: {
             assumedPoleOf,
             lockedTo,
             periodErrorHours,
+            imaged,
+            twoLobes,
           }) => ({
             ...(assumedPoleOf ? { assumedPoleOf } : {}),
             ...(lockedTo ? { lockedTo } : {}),
             ...(periodErrorHours ? { periodErrorHours } : {}),
+            ...(imaged ? { imaged } : {}),
+            ...(twoLobes ? { twoLobes } : {}),
             body,
             radiiKm,
             rotation,
