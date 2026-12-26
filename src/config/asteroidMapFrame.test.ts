@@ -21,12 +21,15 @@ import { PUBLISHED_ROTATIONS } from './datedRotation';
  * compare à la netteté de la carte. Tourner le modèle d'un angle quelconque doit faire moins bien.
  *
  * Témoin de la méthode : elle a retrouvé seule, à 5° près, les 164,7° que le noyau de l'ESA écrit pour Lutetia.
- * Les positions de sonde (km, équatorial J2000, depuis l'astéroïde) viennent d'Horizons, lu le 2026-12-25.
+ * Les positions de sonde (km, équatorial J2000, depuis l'astéroïde) viennent d'Horizons, lu le 2026-12-25 ; celle de Lucy, des
+ * noyaux de la mission (`lcy_200101_500103_250610_donj_v1.bsp`, 2026-12-26).
  */
 const PASSES = [
   ['gaspra', '1991-10-29T22:26:00Z', [3285.0, 3778.4, 1771.0]],
   ['ida', '1993-08-28T16:48:00Z', [3066.9, 1070.0, -2315.1]],
   ['lutetia', '2010-07-10T15:40:00Z', [4487.4, 3004.1, 577.9]],
+  // La fin de l'approche : ce sont ces images qui couvrent la carte, les suivantes n'y ajoutent que du détail.
+  ['donaldjohanson', '2025-04-20T17:49:00Z', [2055.3, -18.0, 169.5]],
 ] as const;
 
 const CELL = 5;

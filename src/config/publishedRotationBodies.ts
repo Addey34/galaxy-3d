@@ -10,6 +10,8 @@
  * Éros (2026-12-24) a pour témoin NEAR Shoemaker, posée trois jours au même endroit : la surface du modèle est à 80 m
  * de la sonde. Gaspra, Ida et Lutetia (2026-12-25) ont leur carte pour témoin : sa partie nette tombe là où la sonde voyait
  * un sol éclairé au plus près (`asteroidMapFrame.test.ts`). Tempel 1 a aussi un modèle au noyau, sans témoin : il attend.
+ * Donaldjohanson (2026-12-26) suit le noyau de la mission Lucy, qui donne aussi le repère de son modèle ; il titube (Marchi et al.
+ * 2026), donc ce mouvement uniforme n'est exact qu'autour du 20 avril 2025.
  *
  * Fichier à part, sans import : `vite.config.ts` le lit pour ne livrer au navigateur que ces modèles-là.
  */
@@ -20,6 +22,7 @@ export const PUBLISHED_ROTATION_BODIES = [
   'gaspra',
   'ida',
   'lutetia',
+  'donaldjohanson',
   'phobos',
   'deimos',
   'io',

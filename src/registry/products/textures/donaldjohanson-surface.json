@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "donaldjohanson-surface",
+  "type": "texture",
+  "body": "donaldjohanson",
+  "layer": "surface",
+  "shipped": true,
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "via",
+      "href": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_donaldjohanson_partially_processed-v1.0/"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA/Johns Hopkins APL/SwRI, Lucy L'LORRI Partially Processed Data Collection for the Donaldjohanson Encounter, urn:nasa:pds:lucy.llorri:data_donaldjohanson_partially_processed, NASA Planetary Data System, 2025",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "tier": "free",
+  "colorNature": "monochrome",
+  "seen": {
+    "share": 0.31,
+    "probe": "Lucy",
+    "flyby": "2025-04-20"
+  },
+  "review": {
+    "status": "ready",
+    "processing": "import-textures",
+    "downloadUrl": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_donaldjohanson_partially_processed-v1.0/",
+    "sourcePage": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_donaldjohanson_partially_processed-v1.0/",
+    "sourceResolution": "0.125 degree/pixel map built from seventeen L'LORRI frames of the 2025-04-20 flyby",
+    "sourcePixelWidth": 2880,
+    "projection": "equirectangular",
+    "qualityClass": "native",
+    "note": "Fabriquee le 2026-12-26 : l'asteroide etait d'un gris uni, et aucune carte n'est publiee. Dix-sept images de la camera L'LORRI de Lucy (NASA PDS, Weaver et al. 2025) posees sur le modele de forme livre, dans le repere DONALDJOHANSON_FIXED du noyau de la mission (donaldjohanson_v12.tpc), qui est celui du modele : recette donaldjohanson-lucy de pnpm pose:spice, pas de 0,125 degre. Pose verifiee : position a 80 m des valeurs que la mission ecrit dans chaque image, orientation a 0,016 degre ; le pointage restant (20 a 52 pixels) est retrouve sur chaque image. Deux groupes INDEPENDANTS, huit images d'approche (phase 1 a 6 degres, 31 a 13 m par pixel) et neuf images rapprochees (phase 16 a 46 degres, 9 a 5,5 m par pixel) : leurs formes se correspondent a 0,91 au decalage nul contre 0,20 au mieux decalees de 1 a 3 degres. Meme transfert de detail que Lutetia : la clarte vient de l'approche, le relief fin des images rapprochees, sans l'ombrage a grande echelle, que l'application calcule. 31 % de la surface mesuree (aire du modele de forme) ; le reste, jamais vu, est a la teinte moyenne du sol vu, sans detail invente. Images non etalonnees : seuls les contrastes comptent, la luminosite est reglee sur l'albedo publie (0,103, NEOWISE)."
+  }
+}

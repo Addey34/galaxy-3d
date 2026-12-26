@@ -862,13 +862,35 @@ const IMPORTS = [
   },
 
   {
+    // Carte FABRIQUÉE : aucune n'est publiée. Dix-sept images L'LORRI de Lucy (2025-04-20) posées sur le modèle livré :
+    // `pnpm pose:spice map donaldjohanson-lucy --step 0.125`, puis `compose-albedo-texture.mjs` avec le même fichier en trois
+    // bandes, `--albedo 0.103` et `--width 2880`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
+    body: 'donaldjohanson',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/donaldjohanson_lucy_map.png`,
+    resolutions: ['2k', '1k'],
+    fillHoles: false,
+    tint: null,
+    source:
+      'https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_donaldjohanson_partially_processed-v1.0/',
+    license: 'public-domain',
+    credit:
+      'NASA/Johns Hopkins APL/SwRI (Lucy L’LORRI), NASA PDS, données modifiées',
+    tier: 'free',
+  },
+  {
     // Atlas du modèle livré (`bake-source-atlas.mjs`) : la carte d'albédo que Porter et al. publient avec leur modèle. Carré.
     body: 'arrokoth',
     layer: 'surface',
+    // Couleur MOYENNE mesurée par la caméra MVIC (cube CA05, `nh_derived:arrokoth_composition`) : la réflectance monte de 26,9 %
+    // par 100 nm autour de 550 nm (Grundy et al. 2020 publient 27 %). Ce spectre, sous la lumière du jour et les fonctions CIE
+    // 1931 de `generate-giant-colours.mjs`, donne cette teinte.
     src: `${SMALL_BODY_MAPS}/arrokoth_atlas.png`,
+    edition: 'mvic_colour',
     resolutions: ['1k'],
     fillHoles: false,
-    tint: null,
+    tint: [255, 231, 198],
+    evenTint: true,
     source:
       'https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/',
     license: 'public-domain',

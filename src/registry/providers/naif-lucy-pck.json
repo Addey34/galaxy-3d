@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "naif-lucy-pck",
+  "role": "fact-source",
+  "publisher": "NASA NAIF, Lucy mission",
+  "title": "Donaldjohanson PCK kernel, version 1.2 (pole, spin rate and radii from L'LORRI images)",
+  "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/pck/donaldjohanson_v12.tpc",
+  "kind": "agency",
+  "accessed": "2026-12-26"
+}

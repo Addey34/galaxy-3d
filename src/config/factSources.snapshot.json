@@ -3463,6 +3463,30 @@
           "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
+      },
+      "donaldjohanson": {
+        "naifId": 20052246,
+        "system": null,
+        "kernel": "donaldjohanson_v12.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            324.66115,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            50.95721,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 293.17865,
+          "pmRateDegPerDay": 34.409504086,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
       }
     }
   },

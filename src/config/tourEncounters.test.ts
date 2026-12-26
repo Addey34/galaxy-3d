@@ -228,7 +228,7 @@ describe('new-horizons-pluto : Arrokoth, confronté au relevé, au catalogue et 
   );
 
   it.each(LOCALES)(
-    '%s : ce qui n’est pas connu est dit (orientation, couleur), et la découverte suit le lancement',
+    '%s : ce qui n’est pas connu est dit (orientation), la couleur est la moyenne mesurée, et la découverte suit le lancement',
     (locale) => {
       const text = captions[1]!.text[locale];
       const fiche = readJson<{
@@ -238,15 +238,15 @@ describe('new-horizons-pluto : Arrokoth, confronté au relevé, au catalogue et 
         colorNature: string;
         seen: { share: number };
       }>('src/registry/products/textures/arrokoth-surface.json');
-      // Le jour où un pôle ou une couleur sont livrés, cette légende devient fausse.
+      // Le jour où un pôle est livré, cette légende devient fausse ; la couleur l'a été le 2026-12-26.
       expect(fiche.facts.axialTilt.published).toBe(false);
-      expect(surface.colorNature).toBe('monochrome');
+      expect(surface.colorNature).toBe('colorized');
       expect(text).toMatch(
         {
-          en: /does not show its true colour/,
-          fr: /ne montre pas sa vraie couleur/,
-          es: /no muestra su verdadero color/,
-          'pt-BR': /não mostra sua verdadeira cor/,
+          en: /average colour the probe measured/,
+          fr: /couleur moyenne mesurée par la sonde/,
+          es: /color medio que midió la sonda/,
+          'pt-BR': /cor média medida pela sonda/,
         }[locale]
       );
       expect(surface.seen.share).toBeLessThan(0.5);

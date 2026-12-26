@@ -401,6 +401,13 @@
         "system": null,
         "expect": "Asteroid Lutetia",
         "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
+      },
+      "donaldjohanson": {
+        "id": 20052246,
+        "system": null,
+        "expect": "Orientation constants for asteroid Donaldjohanson",
+        "kernelUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/pck/donaldjohanson_v12.tpc",
+        "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
       }
     }
   },

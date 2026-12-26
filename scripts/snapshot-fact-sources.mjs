@@ -863,9 +863,30 @@ async function naifRotation() {
   const flat = ` ${text.slice(from, to).replace(/\s+/g, ' ')} `;
   const dated = text.match(/By:\s*(.+?)\s*\n/)?.[1];
   if (!dated) throw new Error('noyau PCK : ligne « By: » introuvable');
-  const blocks = [...text.matchAll(/\\begindata([\s\S]*?)\\begintext/g)];
-  if (blocks.length === 0) throw new Error('noyau PCK : aucun bloc de données');
-  const data = blocks.map((m) => m[1]).join(String.fromCharCode(10));
+  const dataOf = (kernel) => {
+    const blocks = [...kernel.matchAll(/\\begindata([\s\S]*?)\\begintext/g)];
+    if (blocks.length === 0)
+      throw new Error('noyau PCK : aucun bloc de données');
+    return blocks.map((m) => m[1]).join(String.fromCharCode(10));
+  };
+  // `kernelUrl` : le noyau d'une MISSION, pour un corps que le noyau générique ne connaît pas (Donaldjohanson, Lucy). Son titre
+  // nomme le corps ; il tient lieu de la table des codes.
+  const missionTexts = {};
+  for (const [body, target] of Object.entries(NAIF_TARGET.bodies)) {
+    if (!target.kernelUrl) continue;
+    const mission = (await get(target.kernelUrl)).text;
+    if (
+      !mission.includes(target.expect) ||
+      !mission.includes(
+        `for ${target.expect.split(' ').pop()} is ${target.id}.`
+      )
+    )
+      throw new Error(`noyau de mission : « ${target.expect} » introuvable`);
+    missionTexts[body] = mission;
+  }
+  const data = [text, ...Object.values(missionTexts)]
+    .map(dataOf)
+    .join(String.fromCharCode(10));
   const numbers = (raw) =>
     raw
       .trim()
@@ -898,7 +919,8 @@ async function naifRotation() {
   const systems = {};
   const bodies = {};
   for (const [body, target] of Object.entries(NAIF_TARGET.bodies)) {
-    const named = flat.includes(` ${target.id} ${target.expect} `);
+    const named =
+      body in missionTexts || flat.includes(` ${target.id} ${target.expect} `);
     const pole = scalars[`BODY${target.id}_POLE_RA`];
     // Un corps que le noyau ne mentionne nulle part n'a pas de nom à confronter : les quatre
     // petites lunes de Pluton en sont. Mais un nom présent sous un AUTRE code est une erreur de
@@ -933,6 +955,7 @@ async function naifRotation() {
     bodies[body] = {
       naifId: target.id,
       system: target.system,
+      ...(target.kernelUrl && { kernel: target.kernelUrl.split('/').pop() }),
       rotation: {
         poleRaDeg: pole,
         poleDecDeg: scalars[`BODY${target.id}_POLE_DEC`],

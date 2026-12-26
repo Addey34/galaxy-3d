@@ -101,7 +101,9 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
     expect(Number.isInteger(Number(t.camera.instrument))).toBe(true);
     expect(t.kernelBase).toMatch(/^https:\/\//);
     expect(t.imageBase).toMatch(/^https:\/\//);
-    expect(['fits', 'pds3', 'pds3-detached']).toContain(t.imageFormat);
+    expect(['fits', 'fits-header', 'pds3', 'pds3-detached']).toContain(
+      t.imageFormat
+    );
     // Deux noyaux de même nom s'écraseraient dans le cache, qui les range à plat.
     const names = t.kernels.map((k) => k.split('/').pop());
     expect(new Set(names).size).toBe(names.length);

@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { Body } from 'astronomy-engine';
+import { Mesh, Vector3 } from 'three';
+import { parseShapeGlb } from '@/components/celestial/shapeGlb';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
 import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
@@ -11,6 +13,10 @@ import { PUBLISHED_ROTATIONS } from '@/config/datedRotation';
 import { seenSideDay } from '@/config/seenSide';
 import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 import { EphemerisService } from '@/core/EphemerisService';
+import {
+  geographicToLocalDirection,
+  localDirectionToGeographic,
+} from '@/core/frames';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import flybys from '@/seo/flybyEvents.json';
 import snapshot from './factSources.snapshot.json';
@@ -707,7 +713,37 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
    * La fiche promet « le côté photographié par la sonde » (`config/seenSide.ts` dit à qui) : on compte, vue du Soleil, la part
    * du disque éclairé qui n'est pas la teinte unie. Mesuré le 2026-12-25 : de 0,59 (Ariel, Lutetia) à 0,99 (Pluton) à l'instant
    * du passage, et 0,00 ce jour-là pour les cinq lunes d'Uranus, dont le Soleil éclaire maintenant l'autre pôle.
+   *
+   * Un astéroïde se compte sur son MODÈLE, facette par facette : Donaldjohanson est deux fois plus long que large, et une
+   * sphère donne au bout de ses lobes, vus de biais, presque toute la place.
    */
+  /** Les directions et les normales des facettes du modèle livré (1k), pondérées par l'aire. */
+  function facetsOf(body: string) {
+    const file = readFileSync(
+      join(TEXTURES, '..', 'models', body, `${body}_shape_1k.glb`)
+    );
+    const { scene } = parseShapeGlb(
+      file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength)
+    );
+    const out: { at: Vector3; normal: Vector3 }[] = [];
+    scene.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      const position = o.geometry.getAttribute('position');
+      const index = o.geometry.getIndex()!;
+      for (let k = 0; k < index.count; k += 3) {
+        const [a, b, c] = [0, 1, 2].map((n) =>
+          new Vector3().fromBufferAttribute(position, index.getX(k + n))
+        );
+        out.push({
+          at: a!.clone().add(b!).add(c!),
+          // Longueur : deux fois l'aire.
+          normal: b!.sub(a!).cross(c!.sub(a!)),
+        });
+      }
+    });
+    return out;
+  }
+
   const offered = [...SURFACE_SEEN_BY_BODY.keys()].flatMap((body) => {
     const day = seenSideDay(body);
     return day ? [[body, day] as const] : [];
@@ -717,7 +753,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   );
   const horizons = horizonsServiceFromDisk();
 
-  it('dix mondes', () => {
+  it('onze mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
       'charon',
@@ -726,6 +762,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
       'miranda',
       'oberon',
       'pluto',
+      'donaldjohanson',
       'titania',
       'triton',
       'umbriel',
@@ -747,6 +784,23 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
     )!.closestAt;
     const ephemeris = new EphemerisService();
     const rotation = PUBLISHED_ROTATIONS.get(body)!;
+    const facets = configs.get(body)!.config.model ? facetsOf(body) : null;
+    // Le sol vu porte du détail : un pixel compte s'il s'écarte de la teinte unie, ou si un de ses voisins le fait.
+    const photographed = (x: number, y: number): boolean =>
+      [
+        [0, 0],
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ].some(
+        ([dx, dy]) =>
+          Math.abs(
+            img[
+              Math.min(H - 1, Math.max(0, y + dy!)) * W + ((x + dx! + W) % W)
+            ]! - plain
+          ) > 1
+      );
     // Le Soleil vu d'une lune est celui de sa planète, à moins d'un dixième de degré.
     const planet = { uranus: Body.Uranus, neptune: Body.Neptune }[parent ?? ''];
     const seenByDay = (iso: string): number => {
@@ -765,6 +819,22 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
         .normalize();
       let lit = 0;
       let seen = 0;
+      if (facets) {
+        const toSun = geographicToLocalDirection(
+          (Math.asin(sun.dot(north)) * 180) / Math.PI,
+          (Math.atan2(sun.dot(east), sun.dot(meridian)) * 180) / Math.PI
+        );
+        for (const { at, normal } of facets) {
+          const weight = normal.dot(toSun);
+          if (weight <= 0) continue;
+          const { latitudeDeg, longitudeDeg } = localDirectionToGeographic(at);
+          const x = Math.floor((((longitudeDeg + 180) % 360) + 360) % 360);
+          lit += weight;
+          if (photographed(x, Math.min(H - 1, Math.floor(90 - latitudeDeg))))
+            seen += weight;
+        }
+        return seen / lit;
+      }
       for (let y = 0; y < H; y++)
         for (let x = 0; x < W; x++) {
           const lat = ((90 - (y + 0.5)) * Math.PI) / 180;
@@ -780,7 +850,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
         }
       return seen / lit;
     };
-    expect(seenByDay(at)).toBeGreaterThan(0.55);
+    expect(seenByDay(at), String(seenByDay(at))).toBeGreaterThan(0.55);
     if (parent === 'uranus')
       expect(seenByDay('2026-12-25T00:00:00Z')).toBeLessThan(0.01);
   });

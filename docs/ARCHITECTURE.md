@@ -2714,6 +2714,28 @@ photomosaïque trouée de noir. Tous les six portent désormais une carte faite 
   miroir) ; pour Šteins, la part photographiée tombe sur la moitié rugueuse du modèle. Falsifiée sur les trois : carte en miroir,
   tournée de 5°, tournée de 40°.
 
+**Donaldjohanson, photographié par Lucy (2026-12-26).** Aucune carte n'est publiée ; les images L'LORRI le sont depuis septembre
+2025 (`pds4-lucy.llorri:data_donaldjohanson_partially_processed-v1.0`). `pnpm pose:spice map donaldjohanson-lucy` pose dix-sept
+images sur le modèle livré, dans le repère `DONALDJOHANSON_FIXED` du noyau de la mission, avec le transfert de détail de Lutetia :
+la clarté vient de huit images d'approche (phase sous 6°), le relief fin de neuf images rapprochées (9 à 5,5 m par pixel).
+
+- **La pose est prouvée** : position à 80 m de celle que la mission écrit dans chaque image ; les deux groupes d'images,
+  indépendants, se correspondent à 0,91 au décalage nul et à 0,20 au plus décalés de 1 à 3°.
+- **31 % de la surface est vue**, comptés sur l'aire du modèle : la carte n'en montre que 27 %, une projection en longitude et
+  latitude rétrécit les bouts d'un corps deux fois plus long que large.
+- **L'axe et le jour viennent du même noyau** (`donaldjohanson_v12.tpc`, source `naif-lucy-pck`) : inclinaison 35,38°, un tour en
+  251,09 h. `kernelUrl` d'une cible `naifRotation` lit un noyau de mission quand le noyau générique ne connaît pas le corps.
+  **Limite** : l'astéroïde titube (Marchi et al. 2026) ; ce mouvement uniforme n'est exact qu'autour du 20 avril 2025.
+- **« Voir le côté photographié »** : `asteroidMapFrame.test.ts` (accord entre la netteté de la carte et ce que Lucy voyait à
+  17:49 UTC, la fin de l'approche ; plus tard elle avait déjà tourné autour) et `textureOrientation.test.ts`, qui compte
+  désormais un astéroïde facette par facette : 73 % de ce que le Soleil éclaire au survol est du sol vu.
+- **Piège** : dans un en-tête FITS, `END_S` n'est pas la carte `END`. Le lecteur s'arrêtait trop tôt et prenait du texte pour des pixels.
+
+**La couleur d'Arrokoth est mesurée (2026-12-26).** La réflectance du cube MVIC CA05 monte de 26,9 % par 100 nm autour de 550 nm
+(27 % publiés par Grundy et al. 2020). Ce spectre, sous la lumière du jour et les fonctions CIE 1931 déjà employées pour les
+géantes, donne la teinte sRGB 255, 231, 198, posée en rapports constants (`evenTint`) sous l'édition `mvic_colour`. C'est un brun,
+pas le rouge vif des images accentuées. Les écarts de couleur d'un endroit à l'autre ne sont pas dessinés.
+
 **Refusés, avec la mesure.** Didymos et Dimorphos : l'albédo relatif par facette, lisible depuis que l'UMD répond, a un contraste
 invisible à l'écran. Mathilde : aucune mesure ne prouve le repère de sa carte (ci-dessous). Hypérion : la carte est un dessin,
 dans un repère sans lien avec celui du modèle. Wild 2 : la carte se décale jusqu'à 10° du modèle. Borrelly : une carte, mais
@@ -3633,7 +3655,7 @@ complet des mosaïques de l'USGS (18 844 clés listées), les cartes de Stooke a
 Mathilde, Éros, Itokawa, Phobos, Déimos, Amalthée, Hypérion, Épiméthée, Wild 2 seulement) et les
 archives SPICE de NAIF. Cela vaut pour Psyché, Apophis, Lutetia [drapée le 2026-10-06 d'une carte
 fabriquée, cf. § « L'outil de pose SPICE, versionné »], Šteins, Didymos, Dimorphos,
-Donaldjohanson, Arrokoth et Tempel 1 [Šteins, Arrokoth et Tempel 1 drapés le 2026-12-26,
+Donaldjohanson, Arrokoth et Tempel 1 [Šteins, Donaldjohanson, Arrokoth et Tempel 1 drapés le 2026-12-26,
 § « Six petits mondes depuis leurs cartes publiées »]. Psyché n'a pas encore été visitée, Apophis n'est connue
 que par radar ; pour les autres, une recherche plus large (archives propres à chaque mission)
 reste à faire et n'est pas une absence prouvée.
@@ -3655,7 +3677,7 @@ de nouveau ; les lignes « bloqué (403) » ci-dessous disent l'état du 2026-10
 | Lutetia, Šteins    | OSIRIS NAC et WAC, niveaux 2 à 4 (réflectance)                 | PSA de l'ESA                           | noyaux de Rosetta chez NAIF                             | accessible ; licence CC BY-NC 3.0 IGO lue et acceptée le 2026-10-06 (ci-dessous)                |
 | Didymos, Dimorphos | DRACO, dont des images étalonnées avec plans géométriques      | UMD seulement                          |                                                         | bloqué (403)                                                                                    |
 | Arrokoth           | LORRI, produits dérivés                                        | UMD seulement                          |                                                         | bloqué (403)                                                                                    |
-| Donaldjohanson     | aucune image L'LORRI au registre, seulement des spectres LEISA | UMD seulement                          |                                                         | bloqué                                                                                          |
+| Donaldjohanson     | aucune image L'LORRI au registre, seulement des spectres LEISA | UMD seulement                          |                                                         | bloqué ; SUPERSEDED le 2026-12-26 : images publiées, carte livrée                               |
 | Tempel 1           | Deep Impact et Stardust-NExT                                   | UMD seulement                          |                                                         | bloqué (403)                                                                                    |
 | Psyché, Apophis    | aucune image rapprochée n'existe encore                        |                                        |                                                         | sans objet                                                                                      |
 
@@ -3763,7 +3785,8 @@ résolution seule), Šteins 0,1 %, Tempel 1 0,1 %, Didymos 0,1 %, Dimorphos 0,1 
 
 **Le recensement, refait le 2026-10-06.** Les deux hôtes de l'UMD répondent toujours 403 sur
 `holdings/` (la racine 200, témoin) : DART, New Horizons, Lucy et Deep Impact restent bloqués, et
-le registre (3 863 collections relues) n'a toujours aucune image L'LORRI de Donaldjohanson. Seuls
+le registre (3 863 collections relues) n'a toujours aucune image L'LORRI de Donaldjohanson
+[SUPERSEDED le 2026-12-26 : elles sont publiées, et la carte est livrée]. Seuls
 **Lutetia et Šteins** ont images et noyaux accessibles : OSIRIS à la PSA (niveaux 2 à 4, dont la
 réflectance), noyaux de Rosetta chez NAIF (`ro_rl-e_m_a_c-spice-6-v1.0`), avec deux trouvailles :
 
@@ -4091,7 +4114,7 @@ du jeu de forme, que la recherche par étiquette de produit ne voit pas. § « S
 | Corps              | Ce que la mission publie                                                                                                                                                                                                                                               | Servi par                        | Statut               |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------------- |
 | Tempel 1           | le modèle de forme de Farnham et Thomas (`DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0`), aucune carte                                                                                                                                                                      | —                                | absence prouvée      |
-| Donaldjohanson     | des spectres LEISA bruts et étalonnés, aucun produit dérivé ; **aucune collection d'images L'LORRI du survol** au registre (relu le 2026-10-05 : les seules données L'LORRI sont celles de Didymos ; « images L'LORRI brutes » écrit plus tôt le même jour était faux) | —                                | absence prouvée      |
+| Donaldjohanson     | des spectres LEISA bruts et étalonnés, aucun produit dérivé ; **aucune collection d'images L'LORRI du survol** au registre (relu le 2026-10-05 : les seules données L'LORRI sont celles de Didymos ; « images L'LORRI brutes » écrit plus tôt le même jour était faux). SUPERSEDED le 2026-12-26 : images publiées et posées, § « Six petits mondes » | —                                | absence prouvée      |
 | Didymos, Dimorphos | une table d'albédo RELATIF par facette du modèle SPC (`dart_shapemodel`, `data_derived_*`), sans question de repère                                                                                                                                                    | `pdssbn.astro.umd.edu` seulement | bloqué par la source |
 | Arrokoth           | la carte d'albédo de Porter et al. 2024 (deux projections azimutales polaires, une par lobe, ses coordonnées de texture dans l'OBJ du même jeu), et les cartes d'albédo et de réflectance de `nh_derived:arrokoth_geophysics`                                          | `pdssbn.astro.umd.edu` seulement | bloqué par la source |
 
@@ -5752,6 +5775,13 @@ juste. `core/gazetteer.test.ts` le croise contre `frames.ts` plutôt que contre 
 **Le placement passe par `CelestialObject.surfacePointToWorld`**, donc par la chaîne qui oriente
 vraiment la surface à l'instant de la scène — la même que les épicentres de séismes. Reconstruire
 la phase autrement redonnerait une longitude indépendante de celle qui est RENDUE.
+
+**Sur un corps à modèle de forme, le nom se pose sur le MODÈLE (2026-12-26).** Une position de l'UAI n'a pas d'altitude.
+`surfacePointToWorld` s'arrêtait à la sphère moyenne : sur les dix-neuf corps nommés qui ont un modèle, les noms flottaient ou
+s'enfonçaient. Le rayon se lit sur le maillage affiché (`core/meshRadius.ts`), depuis l'origine du fichier, au point le plus
+éloigné que la direction traverse, et se garde en mémoire jusqu'au changement de niveau du modèle. Tenu par
+`components/celestial/modelGround.test.ts`, contre le lancer de rayon de Three.js. Et deux noms que l'UAI laisse à 0°, 0° sur un même corps
+(les deux lobes de Donaldjohanson, deux taches de Nix) n'y sont pas localisés : on ne les écrit pas au sol, la fiche les garde.
 
 **Ce que le navigateur a trouvé et que le code ne montrait pas** : une adresse d'actif RELATIVE
 résout contre le CHEMIN du corps (`/moon/assets/gazetteer/moon.json`, 404), et le témoin
@@ -8245,7 +8275,7 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
-  lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
   `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
