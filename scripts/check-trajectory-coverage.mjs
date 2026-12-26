@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* global console, process, URLSearchParams */
 /**
- * LES TRAJECTOIRES DES SONDES SONT-ELLES ENCORE CELLES QU'HORIZONS SERT ?
+ * LES TRAJECTOIRES DES SONDES ET DES PETITS CORPS SONT-ELLES ENCORE CELLES QU'HORIZONS SERT ?
  *
  * Le 2026-12-23, Hera était à Didymos depuis sept semaines et Galaxy la faisait disparaître le
  * 3 novembre ; Hayabusa2 disparaissait depuis le 24 novembre. Horizons servait la suite des deux,
@@ -13,6 +13,13 @@
  *   - RÉVISÉE : aux nœuds mêmes du fichier (aucune interpolation), aujourd'hui, à trois mois, six
  *     mois et un an, la position a-t-elle bougé de plus de `REVISED_KM` ? Une prédiction change
  *     avec les manœuvres.
+ *
+ * Les PETITS CORPS répondent à la seconde question seulement. Ils ne manœuvrent pas : leur position ne bouge que si le JPL
+ * recalcule l'orbite, et l'écart se voit alors aux BOUTS du fichier bien avant de se voir aujourd'hui. Le JPL a recalculé Quaoar
+ * le 2026-10-09 : 60 km d'écart ce mois-ci, 1 163 en 1900. On compare donc aussi le début, la fin et les quarts, au seuil
+ * `REVISED_BODY_KM`. Une comète garde les échéances et le seuil des sondes : le JPL rajuste la sienne à chaque passage, et le
+ * dire chaque semaine éteindrait l'alarme. Là où le fichier porte l'orbite d'une mission (`primary` du manifeste), c'est elle
+ * qu'on redemande.
  *
  * Une requête à la fois : Horizons refuse les requêtes simultanées, et un refus se lirait comme une
  * réponse. `--check` est accepté parce que `check-data-drift.mjs` l'ajoute ; rien n'est écrit.
@@ -35,6 +42,7 @@ const AU_KM = 149_597_870.7;
 const LONGER_DAYS = 30;
 const SOON_DAYS = 365;
 const REVISED_KM = 1000;
+const REVISED_BODY_KM = 500;
 const LOOK_AHEAD_DAYS = [0, 90, 180, 365];
 const MONTHS = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC';
 
@@ -110,6 +118,26 @@ export function parsePositions(text) {
     .map((line) => line.split(',').slice(2, 5).map(Number));
 }
 
+/** Ce que le fichier porte à cette date : l'orbite de la mission là où il l'a prise, sinon sa cible ordinaire. */
+export const targetAt = ({ target, primary }, jd) =>
+  primary && jd >= primary.fromJdTdb && jd <= primary.toJdTdb
+    ? primary.target
+    : target;
+
+/** Un petit corps qui n'est pas une comète (numéros 90000000 et suivants d'Horizons). */
+export const isSteady = (target) => /^\d{1,7};$/.test(target);
+
+/** Les nœuds d'un corps qui ne manœuvre pas : le début du fichier, ses quarts, aujourd'hui et sa fin. */
+export const nodesAcross = (entry, nowMs) => {
+  const last = entry.sampleCount - 1;
+  return [
+    ...[0, 0.25, 0.5, 0.75, 1].map((part) => Math.round(part * last)),
+    ...nodesToCompare(entry, Infinity, nowMs).slice(0, 1),
+  ]
+    .filter((k, i, all) => all.indexOf(k) === i)
+    .sort((a, b) => a - b);
+};
+
 async function ask(params) {
   const url = `${API}?${new URLSearchParams({ format: 'text', OBJ_DATA: 'NO', MAKE_EPHEM: 'YES', EPHEM_TYPE: 'VECTORS', CENTER: "'500@10'", ...params })}`;
   const { ok, status, body } = await fetchPatiently(url);
@@ -117,39 +145,61 @@ async function ask(params) {
   return body;
 }
 
-async function driftOf(name, entry, nowMs) {
-  const COMMAND = `'${entry.target}'`;
-  const served = servedEndMs(
-    await ask({
-      COMMAND,
-      START_TIME: "'2099-12-30'",
-      STOP_TIME: "'2099-12-31'",
-    })
+/** Les trajectoires autour du Soleil à relire : les sondes (numéro négatif), puis les petits corps (numéro suivi de « ; »). */
+export function watchedTrajectories(bodies) {
+  const round = Object.entries(bodies).filter(
+    ([, e]) => e.center === 'sun' && !e.segmentOf
   );
+  return {
+    probes: round.filter(([, e]) => /^-\d+$/.test(e.target)),
+    smallBodies: round.filter(([, e]) => /;$/.test(e.target)),
+  };
+}
+
+async function driftOf(name, entry, nowMs, probe) {
+  const COMMAND = `'${entry.target}'`;
+  // Horizons sert un petit corps bien au-delà de 2100 : rien à demander sur sa fin.
+  const served = probe
+    ? servedEndMs(
+        await ask({
+          COMMAND,
+          START_TIME: "'2099-12-30'",
+          STOP_TIME: "'2099-12-31'",
+        })
+      )
+    : Infinity;
   const fileEnd =
     (entry.startJdTdb + (entry.sampleCount - 1) * entry.stepDays - 2440587.5) *
     DAY_MS;
   const day = (ms) => new Date(ms).toISOString().slice(0, 10);
   const found = [];
-  if (!(name in ENDED) && isLonger(fileEnd, served, nowMs))
+  if (probe && !(name in ENDED) && isLonger(fileEnd, served, nowMs))
     found.push(
       `s'arrête le ${day(fileEnd)}, Horizons sert ${served === Infinity ? 'au-delà de 2099' : `jusqu'au ${day(served)}`} (borne \`stopTime\` du générateur)`
     );
-  const nodes = nodesToCompare(entry, served, nowMs);
+  const steady = isSteady(entry.target);
+  const nodes = steady
+    ? nodesAcross(entry, nowMs)
+    : nodesToCompare(entry, served, nowMs);
   if (nodes.length > 0) {
     const jds = nodes.map((k) => entry.startJdTdb + k * entry.stepDays);
-    const rows = parsePositions(
-      await ask({
-        COMMAND,
-        TLIST: jds.map((jd) => `'${jd}'`).join(' '),
-        REF_PLANE: 'ECLIPTIC',
-        REF_SYSTEM: 'ICRF',
-        OUT_UNITS: 'AU-D',
-        VEC_TABLE: '1',
-        VEC_CORR: 'NONE',
-        CSV_FORMAT: 'YES',
-      })
-    );
+    const rows = [];
+    for (const target of new Set(jds.map((jd) => targetAt(entry, jd)))) {
+      const mine = jds.filter((jd) => targetAt(entry, jd) === target);
+      const got = parsePositions(
+        await ask({
+          COMMAND: `'${target}'`,
+          TLIST: mine.map((jd) => `'${jd}'`).join(' '),
+          REF_PLANE: 'ECLIPTIC',
+          REF_SYSTEM: 'ICRF',
+          OUT_UNITS: 'AU-D',
+          VEC_TABLE: '1',
+          VEC_CORR: 'NONE',
+          CSV_FORMAT: 'YES',
+        })
+      );
+      got.forEach((row, i) => (rows[jds.indexOf(mine[i])] = row));
+    }
     if (rows.length !== nodes.length)
       throw new Error(`${name} : ${rows.length} positions sur ${nodes.length}`);
     const bytes = readFileSync(join(DIR, entry.file));
@@ -158,7 +208,7 @@ async function driftOf(name, entry, nowMs) {
       return AU_KM * Math.hypot(...rows[i].map((x, c) => x - at(c)));
     });
     const worst = off.indexOf(Math.max(...off));
-    if (off[worst] > REVISED_KM)
+    if (off[worst] > (steady ? REVISED_BODY_KM : REVISED_KM))
       found.push(
         `révisée : ${Math.round(off[worst])} km d'écart le ${day((jds[worst] - 2440587.5) * DAY_MS)}`
       );
@@ -173,21 +223,23 @@ async function main() {
   const { bodies } = JSON.parse(
     readFileSync(join(DIR, 'manifest.json'), 'utf8')
   );
-  const probes = Object.entries(bodies).filter(
-    ([, e]) => /^-\d+$/.test(e.target) && e.center === 'sun' && !e.segmentOf
-  );
-  if (probes.length < 10)
-    throw new Error(`${probes.length} sondes lues dans le manifeste`);
+  const { probes, smallBodies } = watchedTrajectories(bodies);
+  if (probes.length < 10 || smallBodies.length < 10)
+    throw new Error(
+      `${probes.length} sondes et ${smallBodies.length} petits corps lus dans le manifeste`
+    );
   const nowMs = Date.now();
   const drift = [];
   for (const [name, entry] of probes)
-    drift.push(...(await driftOf(name, entry, nowMs)));
+    drift.push(...(await driftOf(name, entry, nowMs, true)));
+  for (const [name, entry] of smallBodies)
+    drift.push(...(await driftOf(name, entry, nowMs, false)));
   if (drift.length === 0) {
-    console.log(`${probes.length} trajectoires, à jour`);
+    console.log(`${probes.length + smallBodies.length} trajectoires, à jour`);
     return;
   }
   console.log(
-    `${drift.length} trajectoire(s) de sonde a dérivé. Remède : pnpm ephemeris:generate --only <sonde>, puis les étapes de docs/ARCHITECTURE.md § « Quand une trajectoire de sonde change ».\n${drift.join('\n')}`
+    `${drift.length} trajectoire(s) a dérivé. Remède : pnpm ephemeris:generate --only <nom>, puis les étapes de docs/ARCHITECTURE.md § « Quand une trajectoire de sonde change ».\n${drift.join('\n')}`
   );
   process.exitCode = 1;
 }

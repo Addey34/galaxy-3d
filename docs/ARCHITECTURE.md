@@ -7232,6 +7232,12 @@ les années à venir. Rien ne le signalait, seule la trajectoire de BepiColombo 
 - **Le guetteur** : `scripts/check-trajectory-coverage.mjs` (`pnpm ephemeris:coverage`), joué chaque semaine par
   `check-data-drift.mjs`. Il compare la fin de chaque fichier à celle qu'Horizons annonce, et les positions aux nœuds
   mêmes du fichier jusqu'à un an d'ici. Ses seuils sont dans le script. Il a trouvé Parker à sa première exécution.
+- **Les petits corps aussi, depuis le 2026-12-26.** Un astéroïde ne manœuvre pas, mais le JPL recalcule parfois son orbite :
+  il l'a fait pour Quaoar le 2026-10-09, et le fichier livré est resté onze semaines sur l'ancienne solution, à 450 km de la
+  neuve en moyenne de 1900 à 2100. L'écart n'était que de 60 km à la date du jour : c'est aux BOUTS du fichier qu'il se voit,
+  donc le guetteur compare aussi le début, les quarts et la fin. Il redemande l'orbite que le fichier porte vraiment, celle de
+  la mission là où `primary` le dit. Les comètes gardent la règle des sondes, leur orbite étant rajustée à chaque passage.
+  Remède pour un petit corps : `ephemeris:generate --only`, `ephemeris:validate`, le build et son empreinte.
 - **Ce qu'il faut rejouer, dans cet ordre** : mettre de côté les réponses en cache de la sonde (`.cache/flyby-accuracy`,
   `.cache/flyby-events`, `.cache/orbit-insertions`, `.cache/surface-contacts`, `.cache/horizons-validation`, elles sont
   rangées par adresse et répondraient l'ancienne trajectoire : la validation a d'abord rendu 22 000 km pour Parker) ; la borne `stopTime` du générateur et la `coverage` de la fiche ; puis
