@@ -51,13 +51,13 @@ async function exposureOf(page: Page, query: string, stored?: string) {
   return read();
 }
 
-test('raises the exposure for a dark followed body, to the capped ratio', async ({
+test('raises the exposure for a dark followed body, in the ratio of albedos', async ({
   page,
 }) => {
-  // Lune : albédo publié 0,12, rapport 0,3 / 0,12 = 2,5, qui est aussi la borne.
+  // Lune : albédo publié 0,12, rapport 0,4 / 0,12 = 3,33.
   expect(
     await exposureOf(page, `&body=moon&date=${MOON_SCENE_DATE}`)
-  ).toBeCloseTo(2.5, 1);
+  ).toBeCloseTo(3.33, 1);
 });
 
 test('leaves a bright followed body at the user exposure', async ({ page }) => {
@@ -67,5 +67,5 @@ test('leaves a bright followed body at the user exposure', async ({ page }) => {
 test('multiplies the user slider instead of replacing it', async ({ page }) => {
   expect(
     await exposureOf(page, `&body=moon&date=${MOON_SCENE_DATE}`, '1.2')
-  ).toBeCloseTo(3.0, 1);
+  ).toBeCloseTo(4.0, 1);
 });

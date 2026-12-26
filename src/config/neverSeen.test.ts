@@ -159,6 +159,7 @@ describe('les cartes livrées', () => {
     arrokoth: 'un atlas du modèle, pas une carte',
     ryugu: 'complétée depuis ses bords, sans teinte unie',
     lutetia: 'un sol presque de la même teinte que le reste',
+    donaldjohanson: 'un sol presque de la même teinte que le reste',
     'tempel-1': 'un sol presque de la même teinte que le reste',
     'hartley-2': 'un sol presque de la même teinte que le reste',
   };
@@ -214,7 +215,7 @@ describe('les cartes livrées', () => {
   });
 
   it('le jour du passage est celui que les trajectoires donnent', () => {
-    for (const body of ['gaspra', 'lutetia'])
+    for (const body of ['gaspra', 'lutetia', 'donaldjohanson'])
       expect(SURFACE_SEEN_BY_BODY.get(body)!.flyby, body).toBe(
         flybys.events
           .find((event) => event.body === body)!

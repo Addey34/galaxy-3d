@@ -501,6 +501,8 @@ const naif = snapshot.naifRotation as unknown as {
     {
       naifId: number;
       system: number | null;
+      /** Le noyau d'une mission, quand le noyau générique ne connaît pas ce corps. */
+      kernel?: string;
       rotation: {
         poleRaDeg: number[];
         poleDecDeg: number[];
@@ -932,11 +934,24 @@ function expected(
       }
       break;
     }
+    case 'naif-lucy-pck':
     case 'naif-pck': {
       const entry = naif.bodies[name] ?? fail('corps absent du relevé NAIF');
-      const reference = `${naif.kernel}, BODY${entry.naifId}`;
+      if ((p.source === 'naif-lucy-pck') !== (entry.kernel !== undefined))
+        fail('le noyau générique et celui de la mission sont deux sources');
+      const reference = `${entry.kernel ?? naif.kernel}, BODY${entry.naifId}`;
       if (p.citation !== reference)
         fail(`citation « ${p.citation} » ≠ « ${reference} »`);
+      if (field === 'rotationPeriod' && entry.kernel) {
+        if (p.method !== 'derived') fail('la période se DÉRIVE du taux publié');
+        const turn = entry.rotation ?? fail('le noyau ne publie aucun taux');
+        // La fiche arrondit au centième d'heure.
+        return {
+          values: [(360 / turn.pmRateDegPerDay) * 24],
+          tolerance: 0.0051,
+          absolute: true,
+        };
+      }
       if (field !== 'axialTilt') break;
       if (p.method !== 'derived') fail('l’obliquité se DÉRIVE du pôle publié');
       const rotation =

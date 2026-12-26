@@ -68,6 +68,21 @@ export function chainOnBeforeCompile(
   };
 }
 
+const OUTGOING_LIGHT_GLSL =
+  'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;';
+
+/** Retire le reflet d'un matériau standard qui n'est pas `createSurfaceMaterial` : le modèle de forme à couleur cuite. */
+export function removeSpecular(material: THREE.MeshStandardMaterial): void {
+  chainOnBeforeCompile(material, (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      OUTGOING_LIGHT_GLSL,
+      'vec3 outgoingLight = totalDiffuse + totalEmissiveRadiance;'
+    );
+  });
+  const previousKey = material.customProgramCacheKey.bind(material);
+  material.customProgramCacheKey = () => `${previousKey()}-diffuse-only`;
+}
+
 /**
  * Ramène l'océan d'un carreau à celui de la texture de base (`core/oceanMatch.ts`). Sans masque
  * (la base n'en a pas encore, ou aucun), rien n'est posé : un carreau reste ce que la source a
@@ -317,6 +332,10 @@ export function createSurfaceMaterial(
       cloudShadow: true,
       moonlight,
       limitSpecular,
+      // Un sol de poussière, de roche ou de nuages DIFFUSE la lumière : seul l'océan de la Terre porte un reflet. Le lobe
+      // standard (4 % à incidence normale) s'ajoutait en blanc à l'albédo publié (`core/displayAlbedo.ts`), un voile gris
+      // d'autant plus fort que le corps est sombre.
+      noSpecular: !limitSpecular,
       varyOceanRoughness: limitSpecular,
       eclipseShadow,
       terminatorWrap: hasAtmosphere
@@ -1818,7 +1837,7 @@ export function createShadowAwareStandardMaterial(
         'float dotNL = terminatorLight( dot( geometryNormal, directLight.direction ), uTerminatorWrap );'
       )
       .replace(
-        'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;',
+        OUTGOING_LIGHT_GLSL,
         // Le spéculaire standard de Three.js reste actif pour la Terre. La carte
         // La carte oceanique convertie en rugosite controle le reflet, avec un plafond speculaire Terre pour eviter une saturation blanche.
         // noSpecular : les nuages sont un MILIEU DIFFUSANT (gouttelettes/cristaux), pas une

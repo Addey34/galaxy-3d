@@ -27,11 +27,12 @@
     {
       "body": "arrokoth",
       "layer": "surface",
+      "edition": "mvic_colour",
       "shipped": [
         "1k"
       ],
       "detail": {},
-      "bytes": 28362
+      "bytes": 28423
     },
     {
       "body": "bennu",
@@ -138,6 +139,18 @@
         "8k": 0.06556
       },
       "bytes": 10277445
+    },
+    {
+      "body": "donaldjohanson",
+      "layer": "surface",
+      "shipped": [
+        "1k",
+        "2k"
+      ],
+      "detail": {
+        "2k": 0.09248
+      },
+      "bytes": 52950
     },
     {
       "body": "earth",

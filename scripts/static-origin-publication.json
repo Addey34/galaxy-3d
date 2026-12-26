@@ -196,11 +196,6 @@
       "sha256": "d6762e976964881e81cd76a0248954d97d0e2fb026f7086ec6054f3f29f2fe14"
     },
     {
-      "path": "assets/textures/arrokoth/arrokoth_surface_1k.jpg",
-      "bytes": 28362,
-      "sha256": "676d05782f5092bb69a85c0216d4754559a90516740000426e7ec7f3bf6ae254"
-    },
-    {
       "path": "assets/textures/ida/ida_surface__stooke_v3_1k.jpg",
       "bytes": 60918,
       "sha256": "76b4f2404caec46b3229b295efd15ac28dc278c1fd9aff40b5ebf099e2ff6715"
@@ -244,6 +239,21 @@
       "path": "assets/textures/amalthea/amalthea_surface__stooke_v3_1k.jpg",
       "bytes": 52595,
       "sha256": "450321f9c9aa6286640b277815dbfe9ad6946979e0404a700d6e75f49d1a416a"
+    },
+    {
+      "path": "assets/textures/arrokoth/arrokoth_surface__mvic_colour_1k.jpg",
+      "bytes": 28423,
+      "sha256": "d94b46033f5fde2df29182969379112fcc4bf678ea2a2c95b11287ccd7b2876e"
+    },
+    {
+      "path": "assets/textures/donaldjohanson/donaldjohanson_surface_1k.jpg",
+      "bytes": 12342,
+      "sha256": "90cf9a862decb767eb99bb15796b589d2d89754a6efc50fabe8e9fc6a8e47752"
+    },
+    {
+      "path": "assets/textures/donaldjohanson/donaldjohanson_surface_2k.jpg",
+      "bytes": 40608,
+      "sha256": "8a94f9f84a68c1868faeab522b19172af819a3acc5e0c4a76785f68679fa6753"
     }
   ],
   "retain": [
@@ -516,6 +526,12 @@
       "bytes": 219813,
       "sha256": "f874f544465d243e5714bdb60b4311955c238988a5a8aad0c5a2ae1903c97d9c",
       "commit": "bb81842027ce3ce7f159f0b012c217843ce212d7"
+    },
+    {
+      "path": "assets/textures/arrokoth/arrokoth_surface_1k.jpg",
+      "bytes": 28362,
+      "sha256": "676d05782f5092bb69a85c0216d4754559a90516740000426e7ec7f3bf6ae254",
+      "commit": "5cbb63096dd13c2ac39d8f24e5d8b095028b0316"
     }
   ],
   "replace": [

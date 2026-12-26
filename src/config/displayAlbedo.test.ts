@@ -134,7 +134,7 @@ describe('luminosité affichée : la table des gains', () => {
       expect(row?.rule, name).toBe('baked');
       expect(row?.albedo, name).toBe(albedo);
     }
-    expect(models).toBeGreaterThanOrEqual(7);
+    expect(models).toBeGreaterThanOrEqual(6);
   });
 
   it('toute fiche du NSSDCA à pression de surface d’au moins 1 mbar est écartée', () => {

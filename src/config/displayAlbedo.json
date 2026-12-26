@@ -55,9 +55,9 @@
     "steins": 0.53915,
     "didymos": 0.19231,
     "dimorphos": 0.19231,
-    "donaldjohanson": 0.19231,
+    "donaldjohanson": 0.19322,
     "apophis": 0.19231,
-    "arrokoth": 0.21363,
+    "arrokoth": 0.23217,
     "tempel-1": 0.10972,
     "wild-2": 0.19231,
     "hartley-2": 0.25024,
@@ -834,9 +834,15 @@
     },
     {
       "body": "donaldjohanson",
-      "rule": "baked",
+      "rule": "texture",
       "albedo": 0.103,
-      "gain": 0.19231
+      "source": {
+        "path": "sbdb.donaldjohanson.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=52246"
+      },
+      "texture": "public/assets/textures/donaldjohanson/donaldjohanson_surface_1k.jpg",
+      "textureMeanLuminance": 0.26653,
+      "gain": 0.19322
     },
     {
       "body": "eurybates",
@@ -894,9 +900,9 @@
         "path": "articles.hofgartner-2021-arrokoth.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2003.01224"
       },
-      "texture": "public/assets/textures/arrokoth/arrokoth_surface_1k.jpg",
-      "textureMeanLuminance": 0.49151,
-      "gain": 0.21363
+      "texture": "public/assets/textures/arrokoth/arrokoth_surface__mvic_colour_1k.jpg",
+      "textureMeanLuminance": 0.45226,
+      "gain": 0.23217
     },
     {
       "body": "tempel-1",

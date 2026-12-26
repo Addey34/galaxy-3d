@@ -40,7 +40,14 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    and Stardust-NExT images; `DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0`: NASA Deep Impact images; NASA PDS
    Small Bodies Node). `arrokoth` (same day) carries the albedo map of S. Porter et al. (2024), NASA New
    Horizons LORRI (`urn:nasa:pds:nh_derived:arrokoth_shapemodel_porter2024`), resampled into the texture
-   atlas of its model. What the probes never saw is one flat tone, the mean of what they saw.
+   atlas of its model. It also carries its MEAN colour, measured on the New Horizons MVIC colour cube
+   (`urn:nasa:pds:nh_derived:arrokoth_composition`, scan CA05). What the probes never saw is one flat tone,
+   the mean of what they saw.
+
+   `donaldjohanson` (same day) has no published map: this project projected seventeen images of NASA Lucy's
+   L'LORRI camera (Weaver et al. 2025, `urn:nasa:pds:lucy.llorri:data_donaldjohanson_partially_processed`,
+   NASA PDS) onto its shape model, in the mission's own body frame. About a third of its surface was seen;
+   the rest is the mean tone.
 
    **Exception within this group: `itokawa` (since 2026-10-04) and `gaspra` (since 2026-10-05)**
    carry the global photomosaics of the Stooke Small Bodies Maps V2.0 (JAXA Hayabusa AMICA images for
@@ -338,7 +345,7 @@ moon Dimorphos.
   team by stereophotogrammetry and contour fitting.
 - **Data credit**: NASA/SwRI Lucy L'LORRI. Distributed by NASA PDS without restriction.
 - **Modification**: read from DSK to OBJ by `scripts/dsk-to-obj.mjs`, pole brought onto +Y,
-  decimated. Uniform colour at albedo 0.103 (NEOWISE, JPL SBDB).
+  decimated. Its surface is the map described in group 1 of the textures.
 
 `public/assets/models/tempel-1/tempel-1_shape_{1k,2k}.glb`: comet 9P/Tempel 1.
 

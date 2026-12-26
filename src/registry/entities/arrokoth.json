@@ -51,7 +51,8 @@
     },
     "surfaceResolutions": [
       "1k"
-    ]
+    ],
+    "surfaceEdition": "mvic_colour"
   },
   "facts": {
     "radiusKm": {

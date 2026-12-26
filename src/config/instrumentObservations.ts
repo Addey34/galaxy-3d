@@ -222,6 +222,7 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
   link('charon-surface', 'new-horizons', NH_CAMERAS, 'LORRI/MVIC'),
   link('arrokoth-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
   link('lutetia-surface', 'rosetta', ['ro.osinac'], 'OSINAC'),
+  link('donaldjohanson-surface', 'lucy', ['lucy.llorri'], "L'LORRI"),
   // Le guide de la carte nomme OSIRIS sans dire laquelle de ses deux caméras.
   link(
     'steins-surface',

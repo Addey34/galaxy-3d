@@ -124,16 +124,29 @@ describe('featuresToLabel', () => {
 
   it('ne dépasse JAMAIS le plafond, même au ras du sol', () => {
     const many = Array.from({ length: 500 }, (_, i) =>
-      feature({ name: `F${i}`, diameterKm: 200 })
+      feature({ name: `F${i}`, lon: 1, diameterKm: 200 })
     );
     expect(
       featuresToLabel(many, moonRadius, 0.001, 900, 50).length
     ).toBeLessThanOrEqual(MAX_FEATURE_LABELS);
   });
 
+  it('n’écrit pas au sol deux formations que l’UAI a laissées à 0°, 0°', () => {
+    const lobes = [
+      feature({ name: 'Olduvai Lobus', lon: 360 }),
+      feature({ name: 'Afar Lobus', lon: 360 }),
+      feature({ name: 'Hadar Regio', lat: 18, lon: 218 }),
+    ];
+    const names = (list: NamedFeature[]) =>
+      featuresToLabel(list, 2, 3, 900, 50).map((f) => f.name);
+    expect(names(lobes)).toEqual(['Hadar Regio']);
+    // Seule, une formation peut vraiment s'y trouver.
+    expect(names(lobes.slice(1))).toEqual(['Afar Lobus', 'Hadar Regio']);
+  });
+
   it('prend les plus GRANDES quand la place manque', () => {
     const sorted = Array.from({ length: MAX_FEATURE_LABELS + 10 }, (_, i) =>
-      feature({ name: `F${i}`, diameterKm: 1000 - i })
+      feature({ name: `F${i}`, lon: 1, diameterKm: 1000 - i })
     );
     const kept = featuresToLabel(sorted, moonRadius, 0.5, 900, 50);
     expect(kept).toHaveLength(MAX_FEATURE_LABELS);

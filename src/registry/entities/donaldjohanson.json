@@ -28,9 +28,6 @@
       ],
       "extentRatio": 1.98,
       "radiusMismatch": "Le rayon affiché, 1,95 km, vient du diamètre thermique de 3,895 km que la SBDB publie (NEOWISE, Masiero et al. 2011), mesuré avant le survol. Le modèle de Lucy a un rayon équivalent-volume de 2,40 km. Deux mesures publiées différentes ; la forme vient du modèle, la taille du catalogue.",
-      "albedo": 0.103,
-      "albedoSource": "NEOWISE, Masiero et al. 2011, ApJ 741, 68 (JPL SBDB), 0.103 +/- 0.019",
-      "colourSource": null,
       "credit": {
         "en": "NASA/SwRI Lucy L’LORRI, shape model by the DLR team (stereophotogrammetry and contour fitting), read from the Lucy SPICE archive at NAIF (DSK lcy_donj_k548_iso20m_v10), decimated for the web.",
         "fr": "NASA/SwRI Lucy L’LORRI, modèle de forme de l’équipe du DLR (stéréophotogrammétrie et ajustement de contours), lu dans l’archive SPICE de Lucy au NAIF (DSK lcy_donj_k548_iso20m_v10), décimé pour le web.",
@@ -48,7 +45,11 @@
       "en": "https://en.wikipedia.org/wiki/52246_Donaldjohanson",
       "fr": "https://fr.wikipedia.org/wiki/(52246)_Donaldjohanson",
       "es": "https://es.wikipedia.org/wiki/(52246)_Donaldjohanson"
-    }
+    },
+    "surfaceResolutions": [
+      "2k",
+      "1k"
+    ]
   },
   "facts": {
     "radiusKm": {
@@ -96,22 +97,17 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 35.38,
+      "source": "naif-lucy-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "donaldjohanson_v12.tpc, BODY20052246"
     },
     "rotationPeriod": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
-        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
-      }
+      "value": 251.09,
+      "source": "naif-lucy-pck",
+      "method": "derived",
+      "citation": "donaldjohanson_v12.tpc, BODY20052246"
     }
   },
   "notes": {

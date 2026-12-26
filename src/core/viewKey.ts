@@ -10,8 +10,8 @@
 export const VIEW_KEY_QUANTUM = 1e-5;
 
 /**
- * Signature d'occlusion : une somme pondérée (jusqu'à x11) de positions, elle dérive plus vite
- * que chaque coordonnée. Un déplacement réel de la caméra reste vu par les matrices ci-dessus.
+ * Signature d'occlusion : une somme pondérée (jusqu'à x11) de directions et de rayons apparents, en radians. 1e-4 sur un
+ * rayon pesé 11 fois fait 1e-5 rad, moins d'un centième de pixel.
  */
 export const SIGNATURE_QUANTUM = 1e-4;
 

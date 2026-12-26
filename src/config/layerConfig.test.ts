@@ -9,6 +9,7 @@ import {
   createColoredOverlayMaterial,
   createPrecipMaterial,
   createSurfaceMaterial,
+  removeSpecular,
   LAYER_TERMINATOR_WRAP,
   createThermalMaterial,
   hasMagnificationFade,
@@ -134,6 +135,48 @@ describe('Earth ocean PBR shader', () => {
     expect(shader.fragmentShader).not.toContain('gOceanSpec');
     expect(shader.fragmentShader).not.toContain('uGlintStrength');
     material.dispose();
+  });
+});
+
+describe('reflet des surfaces', () => {
+  const outgoing = (ocean: boolean): string => {
+    const material = createSurfaceMaterial(false, undefined, false, ocean);
+    const shader = {
+      uniforms: {},
+      vertexShader: '#include <common>\n#include <worldpos_vertex>',
+      fragmentShader:
+        '#include <common>\n' +
+        'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;\n' +
+        '#include <map_fragment>\n',
+    } as Parameters<NonNullable<THREE.Material['onBeforeCompile']>>[0];
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(material.customProgramCacheKey().includes('-nospec')).toBe(!ocean);
+    material.dispose();
+    return shader.fragmentShader;
+  };
+
+  it("un corps sans océan ne renvoie que la lumière diffusée : sa luminosité est celle de l'albédo publié", () => {
+    expect(outgoing(false)).toContain('vec3 outgoingLight = totalDiffuse * ');
+    expect(outgoing(false)).not.toContain('totalSpecular');
+  });
+
+  it('un modèle de forme à couleur cuite perd le sien, et le texte visé existe dans Three.js', () => {
+    const material = new THREE.MeshStandardMaterial();
+    const shader = {
+      fragmentShader: THREE.ShaderLib.standard.fragmentShader,
+    } as Parameters<NonNullable<THREE.Material['onBeforeCompile']>>[0];
+    expect(shader.fragmentShader).toContain('totalDiffuse + totalSpecular');
+    removeSpecular(material);
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(shader.fragmentShader).toContain(
+      'vec3 outgoingLight = totalDiffuse + totalEmissiveRadiance;'
+    );
+    expect(material.customProgramCacheKey()).toContain('-diffuse-only');
+    material.dispose();
+  });
+
+  it('la Terre garde le reflet de son océan', () => {
+    expect(outgoing(true)).toContain('boundedSpecular');
   });
 });
 

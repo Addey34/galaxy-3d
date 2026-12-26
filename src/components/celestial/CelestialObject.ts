@@ -54,6 +54,7 @@ import {
   type EclipseShadowUniforms,
   type PrecipUniforms,
   type ThermalUniforms,
+  removeSpecular,
   setMaterialLightAttenuation,
   type CloudShadowUniforms,
   type MoonlightUniforms,
@@ -93,6 +94,7 @@ import type {
   TextureQuality,
 } from '@/types';
 import * as NightLightsShader from '@/shaders/NightLightsShader';
+import { meshRadiusAlong } from '@/core/meshRadius';
 import { loadShapeGltf } from './shapeModelLoader';
 import Logger from '@/utils/Logger';
 import type { DenseRing } from './denseRing';
@@ -248,6 +250,8 @@ export default class CelestialObject {
   // d'échelle), donc rien ne les libérerait sans cette référence. Disposés dans dispose().
   private _modelRoot: THREE.Group | null = null;
   private _modelMeshes: THREE.Mesh[] = [];
+  /** Les rayons déjà lus sur le modèle affiché, par latitude et longitude (`surfacePointToWorld`). */
+  private readonly _modelGround = new Map<string, number | null>();
   /** Vrai quand les maillages du modèle portent le matériau PARTAGÉ de la sphère (drapé). */
   private _modelDraped = false;
   /** Niveau du modèle affiché, et celui en cours de chargement (un seul à la fois). */
@@ -1017,6 +1021,24 @@ export default class CelestialObject {
     out = new THREE.Vector3()
   ): THREE.Vector3 {
     geographicToLocalDirection(latitudeDeg, longitudeDeg, out);
+    // Un modèle de forme EST le sol dessiné : le point se pose dessus, depuis l'origine de son fichier (`core/modelUv.ts`).
+    const model = this._modelMeshes[0];
+    if (model) {
+      const key = `${latitudeDeg}|${longitudeDeg}`;
+      let ground = this._modelGround.get(key);
+      if (ground === undefined) {
+        ground = meshRadiusAlong(
+          model.geometry.getAttribute('position').array,
+          model.geometry.index?.array ?? null,
+          out.x,
+          out.y,
+          out.z
+        );
+        this._modelGround.set(key, ground);
+      }
+      if (ground !== null)
+        return model.localToWorld(out.multiplyScalar(ground));
+    }
     // Sur l'ellipsoïde, pas sur la sphère : le marqueur tombe là où la surface est dessinée.
     const onFigure = this.figure
       ? figureRadius(this.figure, out.x, out.y, out.z)
@@ -1866,6 +1888,30 @@ export default class CelestialObject {
       : 1;
   }
 
+  /**
+   * La matrice qui ramène à la sphère unité l'ellipsoïde du corps RENDU, pour `core/screenOcclusion.ts` : les dimensions du
+   * modèle de forme quand il est affiché, sinon la figure publiée. `null` quand le corps est une sphère.
+   */
+  figureToUnitSphere(): number[] | null {
+    const model = this._modelMeshes[0];
+    const node = model ?? this._meshGroup;
+    const axes = this._unitAxes;
+    if (model) {
+      if (!model.geometry.boundingBox) model.geometry.computeBoundingBox();
+      model.geometry.boundingBox!.getSize(axes).multiplyScalar(0.5);
+    } else if (this.figure) {
+      const { a, b, c } = this.figure;
+      axes.set(a, c, b).multiplyScalar(this.config.radius);
+    } else return null;
+    node.updateWorldMatrix(true, false);
+    const e = this._unitScratch.copy(node.matrixWorld).invert().elements;
+    return axes
+      .toArray()
+      .flatMap((axis, row) => [0, 4, 8].map((col) => e[row + col]! / axis));
+  }
+  private readonly _unitAxes = new THREE.Vector3();
+  private readonly _unitScratch = new THREE.Matrix4();
+
   shippedSurfaceWidthPx(): number {
     const served = this.textureSystem.resolveSurfaceQuality(this.name, 0);
     return (served ? TEXTURE_QUALITY_PIXELS[served] : 0) ?? 0;
@@ -2272,8 +2318,11 @@ export default class CelestialObject {
           for (const m of Array.isArray(mesh.material)
             ? mesh.material
             : [mesh.material])
-            if (m instanceof THREE.MeshStandardMaterial)
+            if (m instanceof THREE.MeshStandardMaterial) {
               m.color.multiplyScalar(gain);
+              // Comme toute surface sans océan : la lumière diffusée seule (cf. `createSurfaceMaterial`).
+              removeSpecular(m);
+            }
       }
 
       // Un modèle de forme masque un halo comme la sphère qu'il remplace.
@@ -2385,6 +2434,7 @@ export default class CelestialObject {
     }
     this._modelDraped = false;
     this._modelMeshes = [];
+    this._modelGround.clear();
     this._modelRoot?.removeFromParent();
     this._modelRoot = null;
     this._modelQuality = null;
