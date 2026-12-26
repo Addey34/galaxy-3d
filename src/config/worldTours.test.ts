@@ -14,7 +14,7 @@ import { cardFr } from '@/i18n/dict-card-fr';
 import { cardPtBR as cardPt } from '@/i18n/dict-card-pt-BR';
 import { ARTICLE_SHAPES } from './articleShapes';
 import publishedOrbits from './publishedOrbits.json';
-import { HAUMEA_OCCULTATION } from './ringStructures';
+import { HAUMEA_OCCULTATION, QUAOAR_OCCULTATION } from './ringStructures';
 import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
@@ -318,13 +318,15 @@ describe('les lieux, les tailles et les orbites', () => {
     says('asteroids-small-to-large', 3, 2 * radiusKm('masursky'), 1);
     says('asteroids-small-to-large', 5, 2 * radiusKm('hygiea'));
     says('asteroids-small-to-large', 6, 2 * radiusKm('pallas'));
-    says('distant-dwarfs', 3, 2 * radiusKm('gonggong'));
+    says('distant-dwarfs', 6, 2 * radiusKm('gonggong'));
+    says('distant-dwarfs', 2, 2 * radiusKm('vanth'));
+    says('distant-dwarfs', 5, 2 * radiusKm('weywot'));
     says('comets-visited', 1, 2 * radiusKm('giacobini-zinner'));
     says('comets-visited', 3, 2 * radiusKm('grigg-skjellerup'), 1);
     says('pluto-family', 6, 2 * radiusKm('nix'));
     says('pluto-family', 8, 2 * radiusKm('hydra'));
     // Trois légendes arrondissent, et le disent (« environ »).
-    expect(2 * radiusKm('quaoar')).toBeCloseTo(1094, 0);
+    expect(Math.abs(2 * radiusKm('quaoar') - 1100)).toBeLessThan(50);
     expect(Math.abs(2 * radiusKm('umbriel') - 1200)).toBeLessThan(50);
     expect(Math.abs(2 * radiusKm('proteus') - 400)).toBeLessThan(30);
   });
@@ -332,19 +334,57 @@ describe('les lieux, les tailles et les orbites', () => {
   it('les trois mondes lointains sont à la distance du Soleil que la visite donne', () => {
     for (const [rank, body, au] of [
       [1, 'orcus', 48],
-      [2, 'quaoar', 43],
-      [3, 'gonggong', 90],
+      [4, 'quaoar', 43],
+      [6, 'gonggong', 90],
     ] as const) {
       const { date } = captionOf('distant-dwarfs', rank);
       expect(Math.round(position(body, date).length()), body).toBe(au);
       says('distant-dwarfs', rank, au);
     }
-    const { date } = captionOf('distant-dwarfs', 3);
+    const { date } = captionOf('distant-dwarfs', 6);
     // 499,005 secondes de lumière par unité astronomique.
     expect((position('gonggong', date).length() * 499.005) / 3600).toBeCloseTo(
       12.5,
       0
     );
+  });
+
+  it('Orcus et Vanth, Quaoar et Weywot sont à la distance que la visite donne', () => {
+    const { date } = captionOf('distant-dwarfs', 3);
+    const far = distanceKm('orcus', 'vanth', date);
+    expect(Math.abs(far - 8980)).toBeLessThan(30);
+    says('distant-dwarfs', 3, 8980);
+    const [view] = steps('distant-dwarfs').flatMap((s) =>
+      s.kind === 'flyTo' && s.from === 'vanth' ? [s.distanceRadii!] : []
+    );
+    expect(Math.abs((view! * radiusKm('orcus')) / far - 1)).toBeLessThan(0.01);
+    expect(Math.floor(widthDeg('orcus', 'vanth', date) / FULL_MOON_DEG)).toBe(
+      11
+    );
+    const orbit = (name: string): number =>
+      catalogue.get(name)!.realData!.orbitPeriodDays!;
+    expect(orbit('vanth')).toBeCloseTo(9.5, 1);
+    expect(orbit('weywot')).toBeCloseTo(12.5, 0);
+    expect(radiusKm('vanth') / radiusKm('orcus')).toBeCloseTo(0.49, 2);
+    const mass = (name: string): number =>
+      catalogue.get(name)!.realData!.massKg!;
+    expect(mass('orcus') / mass('vanth')).toBeCloseTo(6, -0.5);
+    const away = distanceKm(
+      'quaoar',
+      'weywot',
+      captionOf('distant-dwarfs', 5).date
+    );
+    expect(Math.abs(away - 13_300)).toBeLessThan(200);
+    says('distant-dwarfs', 5, 13_300);
+    // Le plus grand anneau est à « plus de sept fois » le rayon de Quaoar, dit l'étape d'avant ; Weywot, « trois fois plus loin ».
+    const ring = Math.max(...QUAOAR_OCCULTATION.rings.map((r) => r.radiusKm));
+    expect(ring / radiusKm('quaoar')).toBeGreaterThan(7);
+    expect(ring / radiusKm('quaoar')).toBeLessThan(7.5);
+    expect(away / ring).toBeCloseTo(3.3, 0);
+    const hours =
+      (24 * 360) / ARTICLE_SHAPES.get('quaoar')!.rotation.pmRateDegPerDay;
+    expect(hours).toBeGreaterThan(17.5);
+    expect(hours).toBeLessThan(18);
   });
 
   it('Hauméa et ses lunes ont la taille, la distance et la vitesse que la visite donne', () => {

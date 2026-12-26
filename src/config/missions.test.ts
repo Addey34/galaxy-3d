@@ -199,12 +199,14 @@ describe('missions livrées', () => {
       .map(([body]) => body)
       .sort();
     expect(none).toEqual([
+      'dysnomia',
       'eris',
       'gonggong',
       'haumea',
       'hiiaka',
       'hygiea',
       'makemake',
+      'mk2',
       'namaka',
       'orcus',
       'pallas',
@@ -212,6 +214,8 @@ describe('missions livrées', () => {
       'sedna',
       'stars',
       'torifune',
+      'vanth',
+      'weywot',
     ]);
   });
 

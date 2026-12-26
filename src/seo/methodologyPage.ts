@@ -14,6 +14,7 @@
  */
 import textureLadder from '@/config/textureLadder.json';
 import displayAlbedoTable from '@/config/displayAlbedo.json';
+import publishedOrbits from '@/config/publishedOrbits.json';
 import { SMALL_BODY_KINDS, type CelestialConfig } from '@/types';
 import {
   flattenBodies,
@@ -22,7 +23,10 @@ import {
 } from '@/config/catalog';
 import { ARTICLE_SHAPES } from '@/config/articleShapes';
 import { measuredRing } from '@/config/measuredRing';
-import { HAUMEA_OCCULTATION } from '@/config/ringStructures';
+import {
+  HAUMEA_OCCULTATION,
+  QUAOAR_OCCULTATION,
+} from '@/config/ringStructures';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import {
   INTERSTELLAR_OBJECTS,
@@ -724,25 +728,40 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   const moonFallbacks = [...flattenBodies(config).values()].filter(
     (cfg) => cfg.relativeOrbitalElements && !cfg.publishedOrbit
   ).length;
-  // Les lunes qu'Horizons ne sert pas : placées d'après l'éphéméride d'un article, à l'écart que leur fiche déclare.
-  const publishedMoons = [...flattenBodies(config)].flatMap(([id, cfg]) =>
-    cfg.publishedOrbit ? [{ id, ...cfg.publishedOrbit }] : []
-  );
+  // Les lunes des planètes naines : une ellipse ajustée, à l'écart que leur fiche déclare, groupées par source de leurs positions.
   const publishedMoonsText = (lang: DocLocale) => {
-    const { article, from, to } = publishedMoons[0]!;
-    return {
-      article: escapeHtml(article),
-      from: from.slice(0, 4),
-      to: to.slice(0, 4),
-      gaps: new Intl.ListFormat(INTL_LOCALE[lang], {
-        type: 'conjunction',
-      }).format(
-        publishedMoons.map(
-          (m) => `${escapeHtml(name(m.id, lang))} (${exact(m.meanKm, lang)} km)`
-        )
-      ),
+    const groups = new Map<string, { names: string[]; years: string[] }>();
+    for (const [id, { publishedOrbit }] of flattenBodies(config)) {
+      if (!publishedOrbit) continue;
+      const { article, from, to, meanKm } = publishedOrbit;
+      const group = groups.get(article) ?? {
+        names: [],
+        years: [from.slice(0, 4), to.slice(0, 4)],
+      };
+      group.names.push(
+        `${escapeHtml(name(id, lang))} (${exact(meanKm, lang)} km)`
+      );
+      groups.set(article, group);
+    }
+    const and = new Intl.ListFormat(INTL_LOCALE[lang], { type: 'conjunction' });
+    const range = { en: 'to', fr: 'à', es: 'a', 'pt-BR': 'a' }[lang];
+    const after = {
+      en: 'after',
+      fr: 'd’après',
+      es: 'según',
+      'pt-BR': 'segundo',
     };
+    return [...groups]
+      .map(
+        ([article, { names, years }]) =>
+          `${and.format(names)}, ${after[lang]} ${escapeHtml(article)}, ${years.join(` ${range} `)}`
+      )
+      .join(lang === 'fr' ? ' ; ' : '; ');
   };
+  const weywotByHorizons = exact(
+    publishedOrbits.fixed.weywot.gap.horizonsMeanKm,
+    locale
+  );
   const drifts = synchronousSpinDrifts(config);
   // Planètes dont les lunes sont écartées en Éducatif (facteur > 1), lu dans le module qui
   // l'applique à la position ET à la ligne d'orbite.
@@ -833,6 +852,18 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
     locale,
     INTL_LOCALE[locale]
   );
+  const weywot = ARTICLE_SHAPES.get('weywot')!;
+  const weywotAxes = weywot.radiiKm.map((r) => exact(r, locale)).join(' × ');
+  const weywotNight = formatIsoDay(
+    weywot.occultation.seenAt,
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const quaoar = ARTICLE_SHAPES.get('quaoar')!;
+  const quaoarAxes = quaoar.radiiKm.map((r) => exact(r, locale)).join(' × ');
+  const quaoarRings = QUAOAR_OCCULTATION.rings.map((r) =>
+    exact(r.radiusKm, locale)
+  );
   const haumeaRing = {
     width: exact(HAUMEA_OCCULTATION.widthKm, locale),
     radius: exact(HAUMEA_OCCULTATION.radiusKm, locale),
@@ -899,10 +930,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         es: `Los anillos de Saturno se dibujan a partir de mediciones, no de una imagen. La luz que dejan pasar, cada ${ringStepKm} km, es la que registró la Voyager 2 el 26 de agosto de 1981 mientras la estrella Delta Scorpii pasaba por detrás. Su brillo y su color se ajustan a las mediciones del Hubble de Salo y French (2010), un valor por anillo. La escena calcula después la luz enviada hacia la cámara en cada cara, iluminada o no, y las sombras que el globo y los anillos se proyectan entre sí. Lo que falta: la luz dispersada varias veces dentro de los anillos, su aumento repentino de brillo cuando el Sol está justo detrás de usted, y sus grumos y bordes ligeramente ovalados, que un solo corte no puede mostrar.`,
         'pt-BR': `Os anéis de Saturno são desenhados a partir de medições, não de uma imagem. A luz que deixam passar, a cada ${ringStepKm} km, é a que a Voyager 2 registrou em 26 de agosto de 1981 enquanto a estrela Delta Scorpii passava por trás deles. O brilho e a cor são ajustados às medições do Hubble de Salo e French (2010), um valor por anel. A cena calcula depois a luz enviada para a câmera em cada face, iluminada ou não, e as sombras que o globo e os anéis projetam um no outro. O que falta: a luz espalhada várias vezes dentro dos anéis, o aumento repentino de brilho quando o Sol está bem atrás de você, e seus grumos e bordas levemente ovais, que um único corte não pode mostrar.`,
       })}</p><p>${L({
-        en: `Haumea is not in that kernel: no spacecraft has been there. Its axis and its ring were measured on ${haumeaNight}, when it passed in front of a star (Ortiz et al. 2017). Its three semi-axes (${haumeaAxes} km) are those that best fit the shadow seen that night and the way its brightness varies as it turns (Dunham et al. 2019). The ring is drawn ${haumeaRing.width} km wide at ${haumeaRing.radius} km from the centre, grey and the same all the way round, because only its average opacity and brightness are published. Which way Haumea spins is not measured: Galaxy turns it the way its moons go round. Its rotation period is known so closely that the face shown drifts from the real one by about one degree a year at most since that night. Its moon Hiʻiaka was measured the same way on ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025): its axis is taken to be Haumea’s, as that measurement suggests, and the face it shows is arbitrary.`,
-        fr: `Hauméa n’est pas dans ce noyau : aucune sonde n’y est allée. Son axe et son anneau ont été mesurés le ${haumeaNight}, quand elle est passée devant une étoile (Ortiz et al. 2017). Ses trois demi-axes (${haumeaAxes} km) sont ceux qui s’accordent le mieux avec l’ombre vue cette nuit-là et avec les variations de son éclat quand elle tourne (Dunham et al. 2019). L’anneau est dessiné large de ${haumeaRing.width} km, à ${haumeaRing.radius} km du centre, gris et le même tout autour, car seules son opacité et sa luminosité moyennes sont publiées. Le sens de rotation d’Hauméa n’est pas mesuré : Galaxy la fait tourner dans le sens de ses lunes. Sa période est connue si finement que la face montrée s’écarte de la vraie d’environ un degré par an au plus depuis cette nuit-là. Sa lune Hiʻiaka a été mesurée de la même façon le ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025) : son axe est supposé être celui d’Hauméa, comme cette mesure le suggère, et la face qu’elle montre est arbitraire.`,
-        es: `Haumea no está en ese núcleo: ninguna sonda ha ido allí. Su eje y su anillo se midieron el ${haumeaNight}, cuando pasó por delante de una estrella (Ortiz et al. 2017). Sus tres semiejes (${haumeaAxes} km) son los que mejor concuerdan con la sombra vista esa noche y con las variaciones de su brillo al girar (Dunham et al. 2019). El anillo se dibuja con ${haumeaRing.width} km de ancho, a ${haumeaRing.radius} km del centro, gris e igual en toda su vuelta, porque solo se han publicado su opacidad y su brillo medios. El sentido de rotación de Haumea no está medido: Galaxy la hace girar en el sentido de sus lunas. Su período se conoce con tanta precisión que la cara mostrada se aparta de la real alrededor de un grado al año como máximo desde esa noche. Su luna Hiʻiaka se midió de la misma manera el ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025): se supone que su eje es el de Haumea, como sugiere esa medición, y la cara que muestra es arbitraria.`,
-        'pt-BR': `Haumea não está nesse núcleo: nenhuma sonda foi até lá. Seu eixo e seu anel foram medidos em ${haumeaNight}, quando ela passou na frente de uma estrela (Ortiz et al. 2017). Seus três semieixos (${haumeaAxes} km) são os que melhor concordam com a sombra vista naquela noite e com as variações do seu brilho ao girar (Dunham et al. 2019). O anel é desenhado com ${haumeaRing.width} km de largura, a ${haumeaRing.radius} km do centro, cinza e igual em toda a volta, porque só foram publicados sua opacidade e seu brilho médios. O sentido de rotação de Haumea não foi medido: a Galaxy a faz girar no sentido de suas luas. Seu período é conhecido com tanta precisão que a face mostrada se afasta da real em cerca de um grau por ano, no máximo, desde aquela noite. Sua lua Hiʻiaka foi medida da mesma forma em ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025): supõe-se que o seu eixo seja o de Haumea, como essa medição sugere, e a face que ela mostra é arbitrária.`,
+        en: `Haumea is not in that kernel: no spacecraft has been there. Its axis and its ring were measured on ${haumeaNight}, when it passed in front of a star (Ortiz et al. 2017). Its three semi-axes (${haumeaAxes} km) are those that best fit the shadow seen that night and the way its brightness varies as it turns (Dunham et al. 2019). The ring is drawn ${haumeaRing.width} km wide at ${haumeaRing.radius} km from the centre, grey and the same all the way round, because only its average opacity and brightness are published. Which way Haumea spins is not measured: Galaxy turns it the way its moons go round. Its rotation period is known so closely that the face shown drifts from the real one by about one degree a year at most since that night. Its moon Hiʻiaka was measured the same way on ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025): its axis is taken to be Haumea’s, as that measurement suggests, and the face it shows is arbitrary. Weywot, the moon of Quaoar, was measured with a star it hid on ${weywotNight} and with Hubble images (${weywotAxes} km, Collyer et al. 2026): its brightness follows its orbit, so its long axis is kept pointing at Quaoar, and its spin axis is assumed perpendicular to its orbit.</p><p>Quaoar itself is drawn from 37 stars it hid between 2011 and 2025 and from its brightness, fitted together (${quaoarAxes} km, Margoti et al. 2026). Its axis comes from that fit, but its rotation period is known only to about a minute: within two years the error covers a whole turn, so the face shown today is arbitrary. The same measurements also allow a flattened globe that turns twice as fast. Its two rings, ${quaoarRings[0]} and ${quaoarRings[1]} km from the centre, are drawn as thin as they were measured in August 2022 (Pereira et al. 2023), grey, their dust assumed as dark as the ground of Quaoar. The dense stretch of the outer ring is left out: neither its length nor its place today is known.`,
+        fr: `Hauméa n’est pas dans ce noyau : aucune sonde n’y est allée. Son axe et son anneau ont été mesurés le ${haumeaNight}, quand elle est passée devant une étoile (Ortiz et al. 2017). Ses trois demi-axes (${haumeaAxes} km) sont ceux qui s’accordent le mieux avec l’ombre vue cette nuit-là et avec les variations de son éclat quand elle tourne (Dunham et al. 2019). L’anneau est dessiné large de ${haumeaRing.width} km, à ${haumeaRing.radius} km du centre, gris et le même tout autour, car seules son opacité et sa luminosité moyennes sont publiées. Le sens de rotation d’Hauméa n’est pas mesuré : Galaxy la fait tourner dans le sens de ses lunes. Sa période est connue si finement que la face montrée s’écarte de la vraie d’environ un degré par an au plus depuis cette nuit-là. Sa lune Hiʻiaka a été mesurée de la même façon le ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025) : son axe est supposé être celui d’Hauméa, comme cette mesure le suggère, et la face qu’elle montre est arbitraire. Weywot, la lune de Quaoar, a été mesurée grâce à une étoile qu’elle a cachée le ${weywotNight} et à des images de Hubble (${weywotAxes} km, Collyer et al. 2026) : son éclat suit son orbite, donc son grand axe reste tourné vers Quaoar, et son axe de rotation est supposé perpendiculaire à son orbite.</p><p>Quaoar lui-même est dessiné à partir de 37 étoiles qu’il a cachées entre 2011 et 2025 et de son éclat, ajustés ensemble (${quaoarAxes} km, Margoti et al. 2026). Son axe vient de cet ajustement, mais sa période de rotation n’est connue qu’à une minute près environ : en moins de deux ans l’erreur couvre un tour entier, et la face montrée aujourd’hui est donc arbitraire. Les mêmes mesures laissent aussi possible un globe aplati qui tournerait deux fois plus vite. Ses deux anneaux, à ${quaoarRings[0]} et ${quaoarRings[1]} km du centre, sont dessinés aussi ténus qu’ils ont été mesurés en août 2022 (Pereira et al. 2023), en gris, leur poussière étant supposée aussi sombre que le sol de Quaoar. La partie dense de l’anneau extérieur manque : ni sa longueur ni sa place aujourd’hui ne sont connues.`,
+        es: `Haumea no está en ese núcleo: ninguna sonda ha ido allí. Su eje y su anillo se midieron el ${haumeaNight}, cuando pasó por delante de una estrella (Ortiz et al. 2017). Sus tres semiejes (${haumeaAxes} km) son los que mejor concuerdan con la sombra vista esa noche y con las variaciones de su brillo al girar (Dunham et al. 2019). El anillo se dibuja con ${haumeaRing.width} km de ancho, a ${haumeaRing.radius} km del centro, gris e igual en toda su vuelta, porque solo se han publicado su opacidad y su brillo medios. El sentido de rotación de Haumea no está medido: Galaxy la hace girar en el sentido de sus lunas. Su período se conoce con tanta precisión que la cara mostrada se aparta de la real alrededor de un grado al año como máximo desde esa noche. Su luna Hiʻiaka se midió de la misma manera el ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025): se supone que su eje es el de Haumea, como sugiere esa medición, y la cara que muestra es arbitraria. Weywot, la luna de Quaoar, se midió gracias a una estrella que ocultó el ${weywotNight} y a imágenes del Hubble (${weywotAxes} km, Collyer et al. 2026): su brillo sigue su órbita, así que su eje mayor se mantiene apuntando a Quaoar, y se supone que su eje de rotación es perpendicular a su órbita.</p><p>El propio Quaoar se dibuja a partir de 37 estrellas que ocultó entre 2011 y 2025 y de su brillo, ajustados en conjunto (${quaoarAxes} km, Margoti et al. 2026). Su eje procede de ese ajuste, pero su período de rotación solo se conoce con un minuto de margen aproximadamente: en menos de dos años el error abarca una vuelta entera, así que la cara mostrada hoy es arbitraria. Las mismas mediciones también dejan posible un globo achatado que girara el doble de rápido. Sus dos anillos, a ${quaoarRings[0]} y ${quaoarRings[1]} km del centro, se dibujan tan tenues como se midieron en agosto de 2022 (Pereira et al. 2023), en gris, suponiendo su polvo tan oscuro como el suelo de Quaoar. Falta la parte densa del anillo exterior: no se conocen ni su longitud ni su lugar actual.`,
+        'pt-BR': `Haumea não está nesse núcleo: nenhuma sonda foi até lá. Seu eixo e seu anel foram medidos em ${haumeaNight}, quando ela passou na frente de uma estrela (Ortiz et al. 2017). Seus três semieixos (${haumeaAxes} km) são os que melhor concordam com a sombra vista naquela noite e com as variações do seu brilho ao girar (Dunham et al. 2019). O anel é desenhado com ${haumeaRing.width} km de largura, a ${haumeaRing.radius} km do centro, cinza e igual em toda a volta, porque só foram publicados sua opacidade e seu brilho médios. O sentido de rotação de Haumea não foi medido: a Galaxy a faz girar no sentido de suas luas. Seu período é conhecido com tanta precisão que a face mostrada se afasta da real em cerca de um grau por ano, no máximo, desde aquela noite. Sua lua Hiʻiaka foi medida da mesma forma em ${hiiakaNight} (${hiiakaAxes} km, Fernández-Valenzuela et al. 2025): supõe-se que o seu eixo seja o de Haumea, como essa medição sugere, e a face que ela mostra é arbitrária. Weywot, a lua de Quaoar, foi medida graças a uma estrela que ela escondeu em ${weywotNight} e a imagens do Hubble (${weywotAxes} km, Collyer et al. 2026): o seu brilho acompanha a sua órbita, por isso o seu eixo maior fica apontado para Quaoar, e supõe-se que o seu eixo de rotação seja perpendicular à sua órbita.</p><p>O próprio Quaoar é desenhado a partir de 37 estrelas que ele escondeu entre 2011 e 2025 e do seu brilho, ajustados em conjunto (${quaoarAxes} km, Margoti et al. 2026). Seu eixo vem desse ajuste, mas seu período de rotação só é conhecido com cerca de um minuto de margem: em menos de dois anos o erro cobre uma volta inteira, então a face mostrada hoje é arbitrária. As mesmas medições também deixam possível um globo achatado girando duas vezes mais rápido. Seus dois anéis, a ${quaoarRings[0]} e ${quaoarRings[1]} km do centro, são desenhados tão tênues quanto foram medidos em agosto de 2022 (Pereira et al. 2023), em cinza, supondo sua poeira tão escura quanto o solo de Quaoar. Falta a parte densa do anel externo: não se conhecem nem o seu comprimento nem o seu lugar atual.`,
       })}</p>`
     )
   );
@@ -969,10 +1000,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
           'pt-BR': `<strong>Elementos orbitais keplerianos</strong>: ${SMALL_BODY_ELEMENTS.length} corpos menores, cujos elementos osculadores vêm da Horizons em uma época declarada e são verificados por um teste contra uma posição da Horizons nessa época (${barycentric} deles são referidos ao baricentro do Sistema Solar: além de Netuno, uma órbita heliocêntrica carrega o próprio movimento de recuo do Sol); e uma reserva para ${moonFallbacks} luas, derivada por script dos seus arquivos Horizons, usada somente quando um arquivo falta, está fora do intervalo ou é recusado.`,
         })}</li>` +
         `<li>${L({
-          en: `<strong>A published ephemeris</strong>, for the moons Horizons does not serve: ${((m) => `they follow a slowly turning ellipse fitted to the positions of ${m.article}. Mean gap to those positions from ${m.from} to ${m.to}: ${m.gaps}. They are not in the tables below, which compare with Horizons`)(publishedMoonsText('en'))}.`,
-          fr: `<strong>Une éphéméride publiée</strong>, pour les lunes qu’Horizons ne sert pas : ${((m) => `elles suivent une ellipse qui pivote lentement, ajustée aux positions de ${m.article}. Écart moyen à ces positions de ${m.from} à ${m.to} : ${m.gaps}. Elles ne sont pas dans les tableaux ci-dessous, qui comparent à Horizons`)(publishedMoonsText('fr'))}.`,
-          es: `<strong>Una efeméride publicada</strong>, para las lunas que Horizons no ofrece: ${((m) => `siguen una elipse que gira lentamente, ajustada a las posiciones de ${m.article}. Diferencia media con esas posiciones de ${m.from} a ${m.to}: ${m.gaps}. No están en las tablas siguientes, que comparan con Horizons`)(publishedMoonsText('es'))}.`,
-          'pt-BR': `<strong>Uma efeméride publicada</strong>, para as luas que a Horizons não oferece: ${((m) => `elas seguem uma elipse que gira lentamente, ajustada às posições de ${m.article}. Diferença média em relação a essas posições de ${m.from} a ${m.to}: ${m.gaps}. Elas não estão nas tabelas abaixo, que comparam com a Horizons`)(publishedMoonsText('pt-BR'))}.`,
+          en: `<strong>An ellipse fitted to published positions</strong>, for the moons of the dwarf planets that Horizons does not serve, serves for thirty years only, or misplaces. Each moon, with the mean gap between its ellipse and those positions: ${publishedMoonsText('en')}. The ellipses of Haumea’s moons turn slowly; the others are fixed. Horizons does serve Weywot, but from observations of 2006 to 2011: that orbit is ${weywotByHorizons} km away on average from the positions observed up to 2025. MK2, the moon of Makemake, was last measured in 2019: its place today is known only to within about a twentieth of a turn. These moons are not in the tables below, which compare with Horizons.`,
+          fr: `<strong>Une ellipse ajustée à des positions publiées</strong>, pour les lunes des planètes naines qu’Horizons ne sert pas, sert sur trente ans seulement, ou place mal. Voici chaque lune, avec l’écart moyen entre son ellipse et ces positions : ${publishedMoonsText('fr')}. Les ellipses des lunes d’Hauméa pivotent lentement, les autres sont fixes. Horizons sert bien Weywot, mais d’après des observations de 2006 à 2011 : cette orbite-là est à ${weywotByHorizons} km en moyenne des positions observées jusqu’en 2025. MK2, la lune de Makémaké, a été mesurée pour la dernière fois en 2019 : sa place d’aujourd’hui n’est connue qu’à un vingtième de tour près environ. Ces lunes ne sont pas dans les tableaux ci-dessous, qui comparent à Horizons.`,
+          es: `<strong>Una elipse ajustada a posiciones publicadas</strong>, para las lunas de los planetas enanos que Horizons no ofrece, ofrece solo durante treinta años o sitúa mal. Cada luna, con la diferencia media entre su elipse y esas posiciones: ${publishedMoonsText('es')}. Las elipses de las lunas de Haumea giran lentamente; las demás son fijas. Horizons sí ofrece Weywot, pero a partir de observaciones de 2006 a 2011: esa órbita está a ${weywotByHorizons} km de media de las posiciones observadas hasta 2025. MK2, la luna de Makemake, se midió por última vez en 2019: su lugar actual solo se conoce con un margen de una vigésima de vuelta, aproximadamente. Estas lunas no están en las tablas siguientes, que comparan con Horizons.`,
+          'pt-BR': `<strong>Uma elipse ajustada a posições publicadas</strong>, para as luas dos planetas anões que a Horizons não oferece, oferece só por trinta anos ou posiciona mal. Cada lua, com a diferença média entre a sua elipse e essas posições: ${publishedMoonsText('pt-BR')}. As elipses das luas de Haumea giram lentamente; as outras são fixas. A Horizons oferece Weywot, mas a partir de observações de 2006 a 2011: essa órbita fica a ${weywotByHorizons} km em média das posições observadas até 2025. MK2, a lua de Makemake, foi medida pela última vez em 2019: o seu lugar atual só é conhecido com margem de cerca de um vigésimo de volta. Estas luas não estão nas tabelas abaixo, que comparam com a Horizons.`,
         })}</li></ol><p>${L({
           en: `The ${binarySpacecraft.length} spacecraft and the ${INTERSTELLAR_OBJECTS.length} interstellar objects follow their own rule. A spacecraft is positioned only by its Horizons file, sampled at a step of ${days(spacecraftSteps)} days (${exact(spacecraftSteps[0]!, locale)} for: ${listNames(finestSpacecraft)}), and is not drawn outside the file’s coverage.${segmentText} Its path, shown on request in the Orbit column of the display settings, is drawn through these same positions: its route outside the periods it orbits a body and, while it orbits one, its current revolution relative to that body. An interstellar object is positioned by its own Horizons file, the JPL solution with its non-gravitational accelerations, sampled at a step of ${interstellarStepText}, and drawn only within ±${INTERSTELLAR_WINDOW_YEARS} years of perihelion; its hyperbolic elements are only the fallback until that file arrives.`,
           fr: `Les ${binarySpacecraft.length} sondes et les ${INTERSTELLAR_OBJECTS.length} objets interstellaires suivent leur propre règle. Une sonde est positionnée uniquement par son fichier Horizons, échantillonné à un pas de ${days(spacecraftSteps)} jours (${exact(spacecraftSteps[0]!, locale)} jour pour : ${listNames(finestSpacecraft)}), et n’est pas dessinée hors de la couverture de ce fichier.${segmentText} Sa trajectoire, affichée sur demande dans la colonne Orbite des réglages d’affichage, passe par ces mêmes positions : sa route hors des périodes où elle tourne autour d’un corps et, pendant qu’elle tourne autour de l’un d’eux, sa révolution en cours relative à ce corps. Un objet interstellaire est positionné par son propre fichier Horizons, la solution de JPL avec ses accélérations non gravitationnelles, échantillonné au pas de ${interstellarStepText}, et dessiné seulement à ±${INTERSTELLAR_WINDOW_YEARS} ans de son périhélie ; ses éléments hyperboliques ne sont que le repli tant que ce fichier n’est pas arrivé.`,

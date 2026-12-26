@@ -183,6 +183,18 @@ test('Hauméa : la fiche dit d’où vient sa forme, et son anneau s’éclairci
   await page.locator('#palette-input').press('Enter');
   await expect(assisted).toBeVisible({ timeout: 30_000 });
   await expect(assisted).not.toBeChecked();
+
+  // Quaoar : deux anneaux presque transparents, et une face d'aujourd'hui que personne ne connaît.
+  await page.locator('#body-search-trigger').click();
+  await page.locator('#palette-input').fill('Quaoar');
+  await page.locator('#palette-input').press('Enter');
+  await expect(origin).toContainText('the face you see is arbitrary', {
+    timeout: 30_000,
+  });
+  await expect(origin).toContainText('Brighten the rings (100 times)', {
+    timeout: 30_000,
+  });
+  await expect(assisted).not.toBeChecked();
 });
 
 /** Les lunes d'Hauméa, qu'Horizons ne sert pas : la fiche nomme l'article qui les place, et ne dit jamais « Horizons ». */

@@ -1,0 +1,153 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "vanth",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Vanth",
+      "fr": "Vanth",
+      "es": "Vanth",
+      "pt-BR": "Vanth"
+    },
+    "radius": 0.045,
+    "rotationSpeed": {
+      "$spinPeriodDays": 9.5393
+    },
+    "orbitalColor": "0xe5b8a6",
+    "fallbackColor": "0x4d4641",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 8976
+      },
+      "eccentricity": 0.001475,
+      "inclinationRad": {
+        "$deg": 89.7829
+      },
+      "ascendingNodeRad": {
+        "$deg": 51.0404
+      },
+      "argPerihelionRad": {
+        "$deg": 246.4062
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 271.6367
+      },
+      "epoch": {
+        "$date": "2025-12-31T12:00:00.000Z"
+      },
+      "periodDays": 9.539156
+    },
+    "publishedOrbit": {
+      "article": "JPL Horizons",
+      "from": "2000-01-05",
+      "to": "2029-12-25",
+      "meanKm": 0.23
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The big moon of Orcus, nearly half as wide as Orcus itself. On 7 March 2017 it passed in front of two stars, which gave its size: 443 kilometres. It weighs about a sixth of Orcus, a higher share than Charon’s next to Pluto, so the two turn around a point in empty space between them. It is also darker than Orcus, and may be the very world that once struck it, left almost intact.",
+        "fr": "La grosse lune d’Orcus, presque la moitié de sa largeur. Le 7 mars 2017 elle est passée devant deux étoiles, ce qui a donné sa taille : 443 kilomètres. Elle pèse environ un sixième d’Orcus, une part plus grande que celle de Charon face à Pluton : les deux tournent donc autour d’un point situé dans le vide, entre eux. Elle est aussi plus sombre qu’Orcus, et serait le monde même qui l’a percuté autrefois, resté presque intact.",
+        "es": "La gran luna de Orcus, casi la mitad de ancha que él. El 7 de marzo de 2017 pasó por delante de dos estrellas, lo que dio su tamaño: 443 kilómetros. Pesa alrededor de una sexta parte de Orcus, una proporción mayor que la de Caronte frente a Plutón, así que los dos giran alrededor de un punto situado en el vacío, entre ambos. También es más oscura que Orcus, y podría ser el propio mundo que chocó con él hace mucho, casi intacto.",
+        "pt-BR": "A grande lua de Orcus, com quase metade da largura dele. Em 7 de março de 2017 passou na frente de duas estrelas, o que deu o seu tamanho: 443 quilômetros. Pesa cerca de um sexto de Orcus, uma proporção maior que a de Caronte diante de Plutão, por isso os dois giram em torno de um ponto no vazio, entre eles. Também é mais escura que Orcus, e pode ser o próprio mundo que se chocou com ele há muito tempo, quase intacto."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Vanth_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Vanth_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Vanth_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Vanth"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 221.5
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 443
+      },
+      "source": "sickafoose-2019-vanth",
+      "method": "derived",
+      "uncertainty": 5,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "value": 8.7e+19,
+      "source": "brown-butler-2023",
+      "method": "measured",
+      "uncertainty": 8e+18
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 8.7e+19,
+        "$radiusKm": {
+          "$diameterKm": 443
+        }
+      },
+      "source": "brown-butler-2023",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 8980
+      },
+      "source": "brown-2010-orcus",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 20
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 9.5393,
+      "source": "brown-2010-orcus",
+      "method": "measured",
+      "uncertainty": 0.0001
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured. The authors of its mass expect it always to show Orcus the same face, as Charon does to Pluto.",
+        "fr": "Jamais mesurée. Les auteurs de sa masse s’attendent à ce qu’elle montre toujours la même face à Orcus, comme Charon à Pluton.",
+        "es": "Nunca se ha medido. Los autores de su masa esperan que muestre siempre la misma cara a Orcus, como Caronte a Plutón.",
+        "pt-BR": "Nunca foi medida. Os autores da sua massa esperam que ela mostre sempre a mesma face a Orcus, como Caronte a Plutão."
+      }
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les positions d'Horizons de 2000 à 2030, la seule fenêtre qu'il serve ; `src/config/publishedOrbits.test.ts` les confronte à ces positions.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "rotationSpeed": "Rendu seulement : synchrone, ce que l'article de sa masse attend."
+  }
+}

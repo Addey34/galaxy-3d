@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "collyer-2026-weywot",
+  "role": "fact-source",
+  "publisher": "Collyer et al.",
+  "title": "Size, Shape, and Geometric Albedo of Dwarf Planet Quaoar's Largest Satellite Weywot",
+  "url": "https://arxiv.org/abs/2610.11988",
+  "kind": "preprint",
+  "published": "2026-10-08",
+  "accessed": "2026-12-26"
+}

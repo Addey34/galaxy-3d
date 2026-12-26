@@ -1,0 +1,158 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "mk2",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "MK2",
+      "fr": "MK2",
+      "es": "MK2",
+      "pt-BR": "MK2"
+    },
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$spinPeriodDays": 18.0446
+    },
+    "orbitalColor": "0xe5b8a6",
+    "fallbackColor": "0x373533",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 23632
+      },
+      "eccentricity": 0,
+      "inclinationRad": {
+        "$deg": 75.8612
+      },
+      "ascendingNodeRad": {
+        "$deg": 6.6797
+      },
+      "argPerihelionRad": {
+        "$deg": 0
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 186.1537
+      },
+      "epoch": {
+        "$date": "2018-03-14T00:00:00.000Z"
+      },
+      "periodDays": 18.0445756
+    },
+    "publishedOrbit": {
+      "article": "Bamberger 2025",
+      "from": "2015-04-27",
+      "to": "2019-02-11",
+      "meanKm": 673
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The only known moon of Makemake, found in 2015 on images of the Hubble Space Telescope, 1,300 times fainter than its world. It has no name yet: astronomers call it MK2, and its official label is S/2015 (136472) 1. Its orbit is drawn from twelve positions measured on Hubble images from 2015 to 2019. The error has grown since: today, its place along that orbit is known only to within about a twentieth of a turn. A second orbit, the mirror image of this one, fits the images almost as well.",
+        "fr": "La seule lune connue de Makémaké, trouvée en 2015 sur des images du télescope spatial Hubble, 1 300 fois moins lumineuse que son monde. Elle n’a pas encore de nom : les astronomes l’appellent MK2, et son étiquette officielle est S/2015 (136472) 1. Son orbite est tracée d’après douze positions mesurées sur des images de Hubble de 2015 à 2019. L’erreur a grandi depuis : aujourd’hui, sa place le long de cette orbite n’est connue qu’à un vingtième de tour près environ. Une seconde orbite, l’image en miroir de celle-ci, s’accorde presque aussi bien aux images.",
+        "es": "La única luna conocida de Makemake, hallada en 2015 en imágenes del telescopio espacial Hubble, 1 300 veces menos brillante que su mundo. Todavía no tiene nombre: los astrónomos la llaman MK2, y su etiqueta oficial es S/2015 (136472) 1. Su órbita se traza a partir de doce posiciones medidas en imágenes del Hubble de 2015 a 2019. El error ha crecido desde entonces: hoy, su lugar en esa órbita solo se conoce con un margen de una vigésima de vuelta, aproximadamente. Una segunda órbita, imagen especular de esta, concuerda casi igual de bien con las imágenes.",
+        "pt-BR": "A única lua conhecida de Makemake, encontrada em 2015 em imagens do telescópio espacial Hubble, 1.300 vezes menos brilhante que o seu mundo. Ainda não tem nome: os astrônomos a chamam de MK2, e a sua etiqueta oficial é S/2015 (136472) 1. A sua órbita é traçada a partir de doze posições medidas em imagens do Hubble de 2015 a 2019. O erro cresceu desde então: hoje, o seu lugar nessa órbita só é conhecido com margem de cerca de um vigésimo de volta. Uma segunda órbita, imagem espelhada desta, combina quase tão bem com as imagens."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/S/2015_(136472)_1",
+        "fr": "https://fr.wikipedia.org/wiki/S/2015_(136472)_1",
+        "es": "https://es.wikipedia.org/wiki/S%2F2015_(136472)_1",
+        "pt-BR": "https://pt.wikipedia.org/wiki/S%2F2015_(136472)_1"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.6,
+      "explo": {
+        "$cameraFromRadiusKm": 87.5
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 87.5,
+      "published": false,
+      "reason": {
+        "en": "Never measured: Hubble only sees a point of light. If its ground returns 4% of the light, like many dark moons of this region, it is about 175 km wide (Parker et al. 2016), and that is how it is drawn.",
+        "fr": "Jamais mesuré : Hubble n’en voit qu’un point lumineux. Si son sol renvoie 4 % de la lumière, comme d’autres lunes sombres de cette région, elle fait environ 175 km de large (Parker et al. 2016), et c’est ainsi qu’elle est dessinée.",
+        "es": "Nunca se ha medido: el Hubble solo ve un punto de luz. Si su suelo devuelve el 4 % de la luz, como otras lunas oscuras de esta región, mide unos 175 km de ancho (Parker et al. 2016), y así se dibuja.",
+        "pt-BR": "Nunca foi medido: o Hubble só vê um ponto de luz. Se o seu solo devolve 4% da luz, como outras luas escuras desta região, ela tem cerca de 175 km de largura (Parker et al. 2016), e é assim que é desenhada."
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Unknown: its pull on Makemake is too weak to have been measured.",
+        "fr": "Inconnue : son attraction sur Makémaké est trop faible pour avoir été mesurée.",
+        "es": "Desconocida: su atracción sobre Makemake es demasiado débil para haberse medido.",
+        "pt-BR": "Desconhecida: a sua atração sobre Makemake é fraca demais para ter sido medida."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass and a radius, and neither has been measured for this moon.",
+        "fr": "La gravité de surface demande une masse et un rayon, et ni l’une ni l’autre n’ont été mesurés pour cette lune.",
+        "es": "La gravedad en la superficie necesita una masa y un radio, y ninguno se ha medido para esta luna.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa e de um raio, e nenhum dos dois foi medido para esta lua."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that describe it publish no temperature.",
+        "fr": "Les articles qui la décrivent ne publient aucune température.",
+        "es": "Los artículos que la describen no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que a descrevem não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 23632
+      },
+      "source": "bamberger-2025-mk2",
+      "method": "derived",
+      "uncertainty": {
+        "$km": 532
+      },
+      "detail": "orbitRefitted"
+    },
+    "orbitPeriodDays": {
+      "value": 18.0446,
+      "source": "bamberger-2025-mk2",
+      "method": "derived",
+      "uncertainty": 0.0049,
+      "detail": "orbitRefitted"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: seen from here, it is a point next to Makemake.",
+        "fr": "Jamais mesurée : vue d’ici, c’est un point à côté de Makémaké.",
+        "es": "Nunca se ha medido: vista desde aquí, es un punto junto a Makemake.",
+        "pt-BR": "Nunca foi medida: vista daqui, é um ponto ao lado de Makemake."
+      }
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les douze positions de la table de Bamberger 2025, un cercle, vu de la Terre à chaque date. L'article ajuste les mêmes positions sans suivre le mouvement de Makémaké dans le ciel et trouve 22 250 ± 780 km et 18,023 ± 0,017 jours ; notre orbite donne à Makémaké la densité de 2,1 g/cm3 qu'annonçait l'équipe de la découverte en 2018. L'orbite en miroir est gardée dans `config/publishedOrbits.json` (`mirror`).",
+    "facts.radiusKm": "Valeur de TRAVAIL, non mesurée : la moitié des 175 km que Parker et al. 2016 déduisent d'un albédo supposé de 4 %.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "rotationSpeed": "Rendu seulement : synchrone, une convention."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "brown-butler-2018",
+  "role": "fact-source",
+  "publisher": "Brown and Butler",
+  "title": "Medium-sized satellites of large Kuiper belt objects",
+  "url": "https://arxiv.org/abs/1801.07221",
+  "kind": "article",
+  "journal": "The Astronomical Journal 156, 164",
+  "published": "2018",
+  "doi": "10.3847/1538-3881/aad9f2",
+  "accessed": "2026-12-26"
+}

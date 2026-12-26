@@ -540,6 +540,8 @@ export const fr: Record<MessageKey, string> = {
   'position.error.none': 'Écart à JPL Horizons non mesuré à cette date',
   'position.error.published':
     'Écart moyen aux positions de {article} : {distance} ({from} à {to})',
+  'position.error.publishedOutside':
+    'Orbite ajustée aux positions de {article} ({from} à {to}) : écart non mesuré à cette date',
   'position.offset':
     'Soit {times} fois son diamètre : à cette date, le corps est dessiné hors de sa place réelle.',
   'weather.wind.note':

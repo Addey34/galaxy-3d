@@ -95,6 +95,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'massa = densidade publicada × volume do raio publicado',
   'detail.gravityFromMass': 'g = G·M / R², para uma esfera sem rotação',
   'detail.systemMass': 'massa do sistema inteiro, satélite incluído',
+  'detail.massWithoutMoon':
+    'massa do sistema inteiro dividida por 1 + a razão das duas massas (lua sobre corpo principal)',
   'detail.obliquityFromPole':
     'ângulo entre o polo de rotação publicado e a normal à órbita',
   'detail.osculatingSemiMajorAxis':
@@ -119,6 +121,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'o período após o impacto da DART em 26 de setembro de 2022 (11 h 55 min antes)',
   'detail.separationAfterDartImpact':
     'a distância média entre os dois centros logo após o impacto da DART (1,189 km antes)',
+  'detail.orbitRefitted':
+    'órbita ajustada pelo Galaxy às posições que o artigo publica',
   'detail.siderealPeriodFromEphemeris':
     'calculado a partir das posições que o artigo publica',
   'fact.notYetSourced':
@@ -865,14 +869,21 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'ed.unavailable':
     'A observação de {date} não pôde ser carregada: a de {shown} continua na tela.',
   'ed.announce': 'Observação de {date} exibida',
-  // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
+  // D'où viennent la forme et l'axe d'Hauméa et de Quaoar (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
     'Este mundo passou na frente de uma estrela em {date}: naquela noite foram medidos seu eixo e seu anel. Sua forma é a que melhor concorda com a sombra vista então e com as variações do seu brilho. Não se sabe em que sentido ele gira: a Galaxy o faz girar no sentido de suas luas.',
   'bi.shapeOrigin.assumed':
     'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Supõe-se que o seu eixo de rotação seja o de Haumea, como essa medição sugere, e não se sabe que face ela mostra numa data qualquer.',
+  'bi.shapeOrigin.locked':
+    'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Esse brilho acompanha a sua órbita: como a nossa Lua, ela mostra sempre a mesma face ao mundo em torno do qual gira, e é assim que é desenhada aqui. Supõe-se que o seu eixo seja perpendicular à sua órbita.',
+  'bi.shapeOrigin.lostPhase':
+    'A forma deste mundo vem de 37 estrelas que ele escondeu entre 2011 e 2025 e das variações do seu brilho: um ovo que gira em pouco menos de 18 horas. Essa duração não é conhecida com precisão suficiente para dizer que face ele mostra hoje: a que você vê é arbitrária. Um globo simplesmente achatado, girando duas vezes mais rápido, continua possível.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',
   'bi.shapeOrigin.ring':
     'Seu anel devolve muito pouca luz, e a imagem o mostra tão escuro quanto ele é. Esta ajuda de instrumento o clareia para que se possa vê-lo.',
+  'bi.shapeOrigin.assistedRings': 'Clarear os anéis ({gain} vezes)',
+  'bi.shapeOrigin.faintRings':
+    'Vistos de frente, seus dois anéis barram menos de 1% da luz que os atravessa, e a imagem os mostra assim: quase invisíveis. Esta ajuda de instrumento os clareia. A claridade da sua poeira não foi medida: supõe-se que seja tão escura quanto o solo de Quaoar. Uma parte do anel externo é muito mais densa, mas não se sabe onde ela está hoje nem qual é o seu comprimento: ela não é desenhada.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'Aspecto do solo',
   'im.measured': 'Cor medida',

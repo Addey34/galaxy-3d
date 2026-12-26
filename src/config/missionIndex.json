@@ -85,6 +85,10 @@
    "count": 1,
    "bytes": 113
   },
+  "dysnomia": {
+   "count": 0,
+   "bytes": 0
+  },
   "earth": {
    "count": 14,
    "bytes": 1830
@@ -221,6 +225,10 @@
    "count": 1,
    "bytes": 111
   },
+  "mk2": {
+   "count": 0,
+   "bytes": 0
+  },
   "moon": {
    "count": 31,
    "bytes": 4303
@@ -349,6 +357,10 @@
    "count": 2,
    "bytes": 213
   },
+  "vanth": {
+   "count": 0,
+   "bytes": 0
+  },
   "venus": {
    "count": 26,
    "bytes": 3135
@@ -356,6 +368,10 @@
   "vesta": {
    "count": 1,
    "bytes": 167
+  },
+  "weywot": {
+   "count": 0,
+   "bytes": 0
   },
   "wild-2": {
    "count": 1,

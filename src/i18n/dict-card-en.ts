@@ -103,6 +103,8 @@ export const cardEn = {
     'mass = published density × volume of the published radius',
   'detail.gravityFromMass': 'g = G·M / R², for a sphere without rotation',
   'detail.systemMass': 'mass of the whole system, satellite included',
+  'detail.massWithoutMoon':
+    'mass of the whole system divided by 1 + the ratio of the two masses (moon to main body)',
   'detail.obliquityFromPole':
     'angle between the published spin pole and the orbit normal',
   'detail.osculatingSemiMajorAxis':
@@ -127,6 +129,8 @@ export const cardEn = {
     'the period after the DART impact of 26 September 2022 (11 h 55 min before)',
   'detail.separationAfterDartImpact':
     'the mean distance between the two centres just after the DART impact (1.189 km before)',
+  'detail.orbitRefitted':
+    'orbit fitted by Galaxy to the positions the article publishes',
   'detail.siderealPeriodFromEphemeris':
     'computed from the positions the article publishes',
   'fact.notYetSourced':
@@ -889,14 +893,21 @@ export const cardEn = {
   'ed.unavailable':
     'The observation of {date} could not be loaded: the one of {shown} stays on screen.',
   'ed.announce': 'Observation of {date} shown',
-  // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
+  // D'où viennent la forme et l'axe d'Hauméa et de Quaoar (`ui/shapeOriginBlock`).
   'bi.shapeOrigin':
     'This world passed in front of a star on {date}: its axis and ring were measured that night. Its shape is the one that best fits the shadow seen then and the way its brightness varies. Which way it spins is not known: Galaxy turns it the way its moons go round.',
   'bi.shapeOrigin.assumed':
     'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. Its spin axis is taken to be Haumea’s, as that measurement suggests, and the face it shows at a given date is not known.',
+  'bi.shapeOrigin.locked':
+    'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. That brightness follows its orbit: like our Moon, it always turns the same face to the world it goes round, and that is how it is shown here. Its axis is assumed to be perpendicular to its orbit.',
+  'bi.shapeOrigin.lostPhase':
+    'The shape of this world comes from 37 stars it hid between 2011 and 2025 and from the way its brightness varies: an egg that turns in a little under 18 hours. That length is not known closely enough to say which face it shows today, so the face you see is arbitrary. A simply flattened globe, turning twice as fast, remains possible.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',
   'bi.shapeOrigin.ring':
     'Its ring sends back very little light, and the picture shows it as dark as it is. This instrument aid brightens it so you can see it.',
+  'bi.shapeOrigin.assistedRings': 'Brighten the rings ({gain} times)',
+  'bi.shapeOrigin.faintRings':
+    'Seen face-on, its two rings block less than 1% of the light that crosses them, and the picture shows them that way: almost invisible. This instrument aid brightens them. How bright their dust is has not been measured: it is assumed to be as dark as the ground of Quaoar. One stretch of the outer ring is much denser, but nobody knows where it is today or how long it is, so it is not drawn.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'The ground',
   'im.measured': 'Measured colour',

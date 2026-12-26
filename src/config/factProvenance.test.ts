@@ -349,7 +349,15 @@ const num = (v: number | string | undefined): number => Number(v);
  * dans le texte publié (`snapshot.articles[id].verifiedQuotes`). La transcription reste humaine ;
  * le texte qu'elle transcrit, lui, est vérifié, et ce test exige que la citation y figure.
  */
-const HAUMEA_MOONS = new Set(Object.keys(publishedOrbits.moons));
+/** Les lunes placées d'après `publishedOrbits.json` : ni le noyau de NAIF ni la SBDB ne les décrivent. */
+const DWARF_MOONS = new Set([
+  ...Object.keys(publishedOrbits.moons),
+  ...Object.keys(publishedOrbits.fixed),
+]);
+/** Orcus sans Vanth : la masse du système divisée par 1 + 0,16. */
+const ORCUS_KG = 6.32e20 / 1.16;
+const WEYWOT_MASS =
+  'the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg';
 
 const ARTICLE_VALUES: Record<
   string,
@@ -426,6 +434,18 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'bamberger-2025-mk2': {
+    mk2: {
+      distanceAU: {
+        value: publishedOrbits.fixed.mk2.elements.semiMajorAxisKm / KM_PER_AU,
+        quote: 'Table 1. Measured positions of MK2.',
+      },
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.mk2.siderealPeriodDays,
+        quote: 'Table 1. Measured positions of MK2.',
+      },
+    },
+  },
   'brown-2013-makemake': {
     makemake: {
       radiusKm: {
@@ -444,34 +464,114 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
-  'margoti-2026-quaoar': {
-    quaoar: {
-      radiusKm: {
-        value: 547.2,
-        quote: 'equivalent volumetric diameter of 1094.4 +/- 4.6 km',
-      },
-      massKg: {
-        value: massFromDensity(1.76, 547.2),
-        quote: 'density of 1.760 +/- 0.109 g/cm3',
-      },
-      gravity: {
-        value: gravityFromGM(
-          (massFromDensity(1.76, 547.2) * G_SI) / 1e9,
-          547.2
-        ),
-        quote: 'density of 1.760 +/- 0.109 g/cm3',
-      },
-      rotationPeriod: { value: 8.8394, quote: '8.8394 +/- 0.0002 hours' },
-    },
-  },
   'pal-2012-sedna': {
     sedna: { radiusKm: { value: 497.5, quote: '995 +/- 80 km' } },
   },
   'brown-2010-orcus': {
+    vanth: {
+      distanceAU: {
+        value: 8980 / KM_PER_AU,
+        quote:
+          'a period of 9.5393 +-0.0001 days and semimajor axis of 8980+-20 km',
+      },
+      orbitPeriodDays: {
+        value: 9.5393,
+        quote:
+          'a period of 9.5393 +-0.0001 days and semimajor axis of 8980+-20 km',
+      },
+    },
+  },
+  'brown-butler-2018': {
     orcus: {
+      radiusKm: {
+        value: 910 / 2,
+        quote: 'We find that Orcus has a diameter of 910-40 +50 km and',
+      },
+    },
+  },
+  'brown-butler-2023': {
+    // La masse du système que cet article reprend de Brown et al. 2010, partagée par le rapport qu'il mesure.
+    orcus: {
+      massKg: { value: ORCUS_KG, quote: 'mass of 6.32 ? 1020 kg' },
+      gravity: {
+        value: gravityFromGM((ORCUS_KG * G_SI) / 1e9, 910 / 2),
+        quote:
+          'Vanth-Orcus barycentric motion, we find a Vanth-Orcus mass ratio of 0.16?0.02',
+      },
+    },
+    vanth: {
       massKg: {
-        value: 6.32e20,
-        quote: 'system mass of 6.32+- 0.01 X 10^20 kg',
+        value: 8.7e19,
+        quote: 'Derived values 8.7 ? 0.8 ? 1019 < 1.4 ? 1020',
+      },
+      gravity: {
+        value: gravityFromGM((8.7e19 * G_SI) / 1e9, 443 / 2),
+        quote: 'Derived values 8.7 ? 0.8 ? 1019 < 1.4 ? 1020',
+      },
+    },
+    dysnomia: {
+      radiusKm: {
+        value: 615 / 2,
+        quote: 'size for Dysnomia of 615+-6500km, with an albedo',
+      },
+    },
+  },
+  'sickafoose-2019-vanth': {
+    vanth: {
+      radiusKm: {
+        value: 443 / 2,
+        quote: '443+/-10 km to be placed on Vanth`s size',
+      },
+    },
+  },
+  'holler-2021-dysnomia': {
+    dysnomia: {
+      distanceAU: {
+        value: 37273 / KM_PER_AU,
+        quote: '37636?216 37332?94 37273?64',
+      },
+      orbitPeriodDays: {
+        value: 15.785899,
+        quote: 'orbital period of 15.785899?0.000050 days',
+      },
+    },
+  },
+  'proudfoot-2025-weywot': {
+    weywot: {
+      distanceAU: { value: 13329 / KM_PER_AU, quote: '13329-19 +19' },
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.weywot.siderealPeriodDays,
+        quote: 'Observed Astrometric Positions of Weywot',
+      },
+    },
+  },
+  'collyer-2026-weywot': {
+    weywot: {
+      radiusKm: { value: 73, quote: 'Volumetric radius (km) req 73-5 +5' },
+    },
+  },
+  'margoti-2026-quaoar-shape': {
+    quaoar: {
+      radiusKm: {
+        value: 1115.7 / 2,
+        quote: 'equivalent radius of 557.8±4.7 km (diameter of 1115.7±',
+      },
+      massKg: {
+        value: massFromDensity(1.663, 1115.7 / 2),
+        quote: 'bulk density of 1.663 ± 0.127 g cm-3',
+      },
+      rotationPeriod: { value: 17.6792, quote: 'P = 17.6792-0.0186 +0.0214 h' },
+      // L'angle entre ce pôle et la normale de l'orbite de la fiche.
+      axialTilt: {
+        value: 19.4 * D2R,
+        quote: '0 = 259.6+00..67 550 0 = 55.1+00..11',
+      },
+    },
+    weywot: {
+      massKg: { value: 1.485e18, quote: WEYWOT_MASS },
+      gravity: {
+        value: gravityFromGM((1.485e18 * G_SI) / 1e9, 73),
+        quote: WEYWOT_MASS,
       },
     },
   },
@@ -1433,7 +1533,7 @@ describe('raisons rédigées : confrontées à leur source', () => {
   it('une obliquité refusée à un petit corps est une absence de pôle à la SBDB', () => {
     for (const { name } of written('axialTilt')) {
       // Les lunes d'Hauméa ne sont ni au noyau ni à la SBDB : leur raison cite les articles (test suivant et `articleShapes`).
-      if (naif.bodies[name] || HAUMEA_MOONS.has(name)) continue;
+      if (naif.bodies[name] || DWARF_MOONS.has(name)) continue;
       const row = sbdb[name];
       expect(row, `${name} : ni noyau NAIF ni relevé SBDB`).toBeDefined();
       expect(row.pole, `${name} : la SBDB publie un pôle`).toBeNull();
@@ -1511,8 +1611,18 @@ describe('raisons rédigées : confrontées à leur source', () => {
     expect(jplColumns.length).toBeGreaterThan(4);
   });
 
+  it('l’inclinaison de Quaoar est celle du pôle que l’article ajuste', () => {
+    const { cfg } = bodies.find((b) => b.name === 'quaoar')!;
+    const { poleRaDeg, poleDecDeg } =
+      snapshot.articles['margoti-2026-quaoar-shape'].shapeOf[0]!.rotation;
+    expect(
+      obliquityFromPole([...poleRaDeg, ...poleDecDeg], cfg) -
+        cfg.realData!.axialTilt! / D2R
+    ).toBeCloseTo(0, 1);
+  });
+
   it('une raison qui cite un article en cite les nombres vérifiés', () => {
-    // Haumea et Orcus refusent un rayon en DISANT ce que la mesure a donné. Ces nombres sont
+    // Une fiche qui refuse un chiffre DIT ce que la mesure a donné. Ces nombres sont
     // ceux des citations que `facts:snapshot` a retrouvées mot pour mot dans l'article.
     const quoted = (id: string) =>
       (snapshot.articles as Record<string, { verifiedQuotes: string[] }>)[
@@ -1520,14 +1630,17 @@ describe('raisons rédigées : confrontées à leur source', () => {
       ].verifiedQuotes.join(' ');
     const cases: [string, FactField, string, string[]][] = [
       ['haumea', 'gravity', 'dunham-2019-haumea', ['1050', '840', '537']],
+      [
+        'quaoar',
+        'gravity',
+        'margoti-2026-quaoar-shape',
+        ['620.7', '546.5', '511.5'],
+      ],
       ['namaka', 'radiusKm', 'rommel-2025-namaka', ['83', '2']],
       ['namaka', 'radiusKm', 'proudfoot-2024-haumea', ['75']],
-      [
-        'orcus',
-        'radiusKm',
-        'brown-2010-orcus',
-        ['940', '900', '280', '820', '640'],
-      ],
+      ['dysnomia', 'massKg', 'brown-butler-2023', ['1.4']],
+      ['makemake', 'massKg', 'bamberger-2025-mk2', ['2.69', '2.1']],
+      ['mk2', 'radiusKm', 'parker-2016-mk2', ['175', '4']],
     ];
     for (const [name, field, article, numbers] of cases) {
       const cfg = bodies.find((b) => b.name === name)!.cfg;
@@ -1542,7 +1655,7 @@ describe('raisons rédigées : confrontées à leur source', () => {
           expect(
             reason[locale],
             `${name}.${field}.${locale} ne cite pas ${value}`
-          ).toContain(value);
+          ).toContain(locale === 'en' ? value : value.replace('.', ','));
       }
     }
   });

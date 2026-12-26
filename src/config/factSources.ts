@@ -151,6 +151,7 @@ export const DETAIL = {
   massFromDensity: { message: 'detail.massFromDensity' },
   gravityFromMass: { message: 'detail.gravityFromMass' },
   systemMass: { message: 'detail.systemMass' },
+  massWithoutMoon: { message: 'detail.massWithoutMoon' },
   obliquityFromPole: { message: 'detail.obliquityFromPole' },
   osculatingSemiMajorAxis: { message: 'detail.osculatingSemiMajorAxis' },
   keplerPeriod: { message: 'detail.keplerPeriod' },
@@ -163,6 +164,7 @@ export const DETAIL = {
   perihelionFromElements: { message: 'detail.perihelionFromElements' },
   afterDartImpact: { message: 'detail.afterDartImpact' },
   separationAfterDartImpact: { message: 'detail.separationAfterDartImpact' },
+  orbitRefitted: { message: 'detail.orbitRefitted' },
   siderealPeriodFromEphemeris: {
     message: 'detail.siderealPeriodFromEphemeris',
   },

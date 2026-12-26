@@ -67,7 +67,11 @@ export interface RingStructure {
    * Anneau dense dessiné depuis un profil d'opacité MESURÉ (`components/celestial/denseRing`), pas depuis les bandes du
    * tableau : elles ne disent alors que l'étendue de chaque région.
    */
-  readonly measured?: { readonly profile: string };
+  readonly measured?: {
+    readonly profile: string;
+    /** Presque transparent (Quaoar) : une vignette ne le montrerait pas. */
+    readonly faint?: boolean;
+  };
   /** Composantes publiées que le disque ne dessine pas faute de modèle de diffusion justifié (bande + raison). */
   readonly undrawn?: readonly (PublishedRingBand & {
     readonly reason: string;
@@ -302,6 +306,45 @@ export const HAUMEA_RING: RingStructure = {
   notDrawn: ['ring.radial-structure'],
 };
 
+/**
+ * Les deux anneaux de Quaoar vus le 9 août 2022 (Pereira et al. 2023 ; confrontés au relevé par `articleShapes.test.ts`) : si
+ * transparents qu'ils n'ôtent que trois ou quatre millièmes de la lumière. Largeur publiée : une valeur, ou un intervalle. La clarté
+ * de la matière n'est pas mesurée : elle est supposée celle du sol de Quaoar (`albedo`).
+ */
+export const QUAOAR_OCCULTATION = {
+  albedo: 0.111,
+  rings: [
+    { name: 'Q2R', radiusKm: 2520, widthKm: [10], tau: 0.004 },
+    { name: 'Q1R', radiusKm: 4057, widthKm: [80, 100], tau: 0.003 },
+  ],
+} as const;
+
+export const QUAOAR_RINGS: RingStructure = {
+  id: 'quaoar',
+  planetRadiusKm: 557.85,
+  span: { innerKm: 2515, outerKm: 4102 },
+  reflectance: QUAOAR_OCCULTATION.albedo,
+  reflectanceNote:
+    'inutilisée : la luminosité vient de l’albédo supposé (`config/measuredRing`), pas d’une réflectance',
+  sources: [
+    {
+      label: 'Pereira et al. 2023, A&A 673, L4 (occultation du 2022-08-09)',
+      url: 'https://arxiv.org/abs/2304.09237',
+    },
+  ],
+  bands: QUAOAR_OCCULTATION.rings.map(({ name, radiusKm, widthKm, tau }) =>
+    centred(
+      name,
+      radiusKm,
+      widthKm.reduce((sum: number, w) => sum + w, 0) / widthKm.length,
+      tau,
+      'published'
+    )
+  ),
+  measured: { profile: 'quaoar', faint: true },
+  notDrawn: ['ring.arcs', 'ring.radial-structure'],
+};
+
 /** Opacité de la bande la plus opaque, en incidence normale (1 - exp(-tau)). */
 export function peakOpacity(structure: RingStructure): number {
   return Math.max(...structure.bands.map((b) => 1 - Math.exp(-b.tau)));
@@ -311,6 +354,7 @@ export function peakOpacity(structure: RingStructure): number {
 export function isDrawable(structure: RingStructure): boolean {
   return (
     structure.scattering !== undefined ||
+    structure.measured !== undefined ||
     peakOpacity(structure) >= DISPLAY_OPACITY_FLOOR
   );
 }
@@ -321,4 +365,5 @@ export const RING_STRUCTURES: Readonly<Record<string, RingStructure>> = {
   neptune: NEPTUNE_RINGS,
   jupiter: JUPITER_RINGS,
   haumea: HAUMEA_RING,
+  quaoar: QUAOAR_RINGS,
 };

@@ -23,6 +23,7 @@
     "fallbackColor": "0xb3a99e",
     "imaginedRelief": true,
     "visualRadius": 0.112,
+    "satellites": ["mk2"],
     "description": {
       "en": "Discovered just after Easter 2005 and nicknamed “Easterbunny”, it was later named after the creator god of Rapa Nui (Easter Island). Its reddish surface is coated in frozen methane.",
       "fr": "Découverte juste après Pâques 2005 et surnommée « Easterbunny », elle fut ensuite nommée d’après le dieu créateur de Rapa Nui (île de Pâques). Sa surface rougeâtre est couverte de méthane gelé.",
@@ -50,10 +51,10 @@
       "value": 3.1e+21,
       "published": false,
       "reason": {
-        "en": "The JPL Small-Body Database publishes no GM for Makemake, and no mass can be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucun GM pour Makémaké, et aucune masse ne s'en dérive sans lui.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para Makemake, y ninguna masa puede derivarse sin él.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para Makemake, e nenhuma massa se deriva sem ele."
+        "en": "The orbit of its moon would give it, but the estimates disagree: 2.69 × 10²¹ kg according to Bamberger (2025), and about 3.2 with the density of 2.1 g/cm³ announced in 2018 by the team that found the moon.",
+        "fr": "L’orbite de sa lune la donnerait, mais les estimations ne s’accordent pas : 2,69 × 10²¹ kg selon Bamberger (2025), et environ 3,2 avec la densité de 2,1 g/cm³ annoncée en 2018 par l’équipe qui a trouvé la lune.",
+        "es": "La órbita de su luna la daría, pero las estimaciones no coinciden: 2,69 × 10²¹ kg según Bamberger (2025), y unos 3,2 con la densidad de 2,1 g/cm³ anunciada en 2018 por el equipo que halló la luna.",
+        "pt-BR": "A órbita da sua lua a daria, mas as estimativas não concordam: 2,69 × 10²¹ kg segundo Bamberger (2025), e cerca de 3,2 com a densidade de 2,1 g/cm³ anunciada em 2018 pela equipe que encontrou a lua."
       }
     },
     "gravity": {

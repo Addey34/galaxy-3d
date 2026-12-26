@@ -9,9 +9,13 @@ import {
 import {
   ENDED,
   isLonger,
+  isSteady,
+  nodesAcross,
   nodesToCompare,
   parsePositions,
   servedEndMs,
+  targetAt,
+  watchedTrajectories,
 } from '../../scripts/check-trajectory-coverage.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -138,7 +142,7 @@ describe('guetteur de dérive des données : sa liste', () => {
   });
 });
 
-describe('guetteur des trajectoires de sondes', () => {
+describe('guetteur des trajectoires de sondes et de petits corps', () => {
   // Refus RÉEL d'Horizons à une date lointaine, relevé le 2026-12-23 pour Hera.
   const REFUSAL =
     'No ephemeris for target "Hera (spacecraft)" after A.D. 2027-JAN-13 00:01:09.1843 TDB';
@@ -209,6 +213,48 @@ describe('guetteur des trajectoires de sondes', () => {
     expect(
       nodesToCompare({ ...entry, sampleCount: 10 }, Infinity, now)
     ).toEqual([]);
+  });
+
+  it('relit aussi les petits corps, avec l’orbite que leur fichier porte vraiment', () => {
+    const { bodies } = JSON.parse(
+      readFileSync(
+        resolve(ROOT, 'public/assets/ephemerides/manifest.json'),
+        'utf8'
+      )
+    ) as {
+      bodies: Record<
+        string,
+        {
+          target: string;
+          center: string;
+          segmentOf?: string;
+          primary?: { target: string; fromJdTdb: number; toJdTdb: number };
+        }
+      >;
+    };
+    const { probes, smallBodies } = watchedTrajectories(bodies);
+    const names = smallBodies.map(([name]) => name);
+    for (const name of ['quaoar', 'eris', 'ceres', 'halley', 'arrokoth'])
+      expect(names).toContain(name);
+    expect(probes.map(([name]) => name)).toContain('hera');
+    for (const planet of ['jupiter', 'sun', 'moon', 'apophis-earth'])
+      expect(names).not.toContain(planet);
+
+    const { primary, target } = bodies['arrokoth']!;
+    expect(targetAt(bodies['arrokoth']!, primary!.fromJdTdb)).toBe(
+      primary!.target
+    );
+    expect(targetAt(bodies['arrokoth']!, primary!.toJdTdb + 1)).toBe(target);
+    expect(targetAt(bodies['quaoar']!, 2_461_400)).toBe('50000;');
+
+    // Quaoar, recalculé par le JPL : 60 km d'écart aujourd'hui, 1 163 au début du fichier. Il faut regarder les bouts.
+    expect(isSteady(bodies['quaoar']!.target)).toBe(true);
+    const file = { startJdTdb: 2415020.5, stepDays: 64, sampleCount: 1148 };
+    expect(nodesAcross(file, at('2026-12-26'))).toEqual([
+      0, 287, 574, 725, 860, 1147,
+    ]);
+    expect(isSteady(bodies['halley']!.target)).toBe(false);
+    expect(isSteady(bodies['hera']!.target)).toBe(false);
   });
 
   it('lit les positions d’une table CSV et refuse une réponse sans table', () => {

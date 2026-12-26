@@ -551,6 +551,8 @@ export const es: Record<MessageKey, string> = {
   'position.error.none': 'Diferencia con JPL Horizons no medida en esta fecha',
   'position.error.published':
     'Diferencia media con las posiciones de {article}: {distance} ({from} a {to})',
+  'position.error.publishedOutside':
+    'Órbita ajustada a las posiciones de {article} ({from} a {to}): diferencia no medida en esta fecha',
   'position.offset':
     'Es decir, {times} veces su diámetro: en esta fecha, el cuerpo se dibuja fuera de su lugar real.',
   'weather.wind.note':

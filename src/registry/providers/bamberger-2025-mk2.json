@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "bamberger-2025-mk2",
+  "role": "fact-source",
+  "publisher": "Bamberger",
+  "title": "A preliminary orbit for the satellite of dwarf planet (136472) Makemake",
+  "url": "https://arxiv.org/abs/2509.05880",
+  "kind": "preprint",
+  "published": "2025-09-07",
+  "accessed": "2026-12-26"
+}

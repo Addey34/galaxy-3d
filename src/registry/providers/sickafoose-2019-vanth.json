@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sickafoose-2019-vanth",
+  "role": "fact-source",
+  "publisher": "Sickafoose et al.",
+  "title": "A stellar occultation by Vanth, a satellite of (90482) Orcus",
+  "url": "https://arxiv.org/abs/1810.08977",
+  "kind": "article",
+  "journal": "Icarus 319, 657",
+  "published": "2019",
+  "doi": "10.1016/j.icarus.2018.10.016",
+  "accessed": "2026-12-26"
+}

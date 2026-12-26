@@ -1,0 +1,148 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "weywot",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Weywot",
+      "fr": "Weywot",
+      "es": "Weywot",
+      "pt-BR": "Weywot"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 12.431
+    },
+    "orbitalColor": "0xe5b8a6",
+    "fallbackColor": "0x4a4641",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 13317
+      },
+      "eccentricity": 0.011566,
+      "inclinationRad": {
+        "$deg": 14.324
+      },
+      "ascendingNodeRad": {
+        "$deg": 353.4258
+      },
+      "argPerihelionRad": {
+        "$deg": 116.1319
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 337.3205
+      },
+      "epoch": {
+        "$date": "2017-09-03T12:00:00.000Z"
+      },
+      "periodDays": 12.4310299
+    },
+    "publishedOrbit": {
+      "article": "Proudfoot et al. 2025",
+      "from": "2006-02-14",
+      "to": "2025-04-05",
+      "meanKm": 248
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Quaoar, found on images taken in 2006. It goes round in twelve and a half days on an almost circular path, well outside the ring. Its orbit was long poorly known: images from the Hubble Space Telescope and stars it hid, from 2006 to 2025, have now settled it. On 22 June 2023, five telescopes in North America saw it hide a star: it is an egg about 146 kilometres across, one of the darkest worlds known beyond Neptune.",
+        "fr": "La lune de Quaoar, trouvée sur des images prises en 2006. Elle en fait le tour en douze jours et demi, sur un chemin presque rond, bien au-delà de l’anneau. Son orbite est longtemps restée mal connue : des images du télescope spatial Hubble et des étoiles qu’elle a cachées, de 2006 à 2025, l’ont enfin fixée. Le 22 juin 2023, cinq télescopes d’Amérique du Nord l’ont vue cacher une étoile : c’est un œuf d’environ 146 kilomètres, l’un des mondes les plus sombres connus au-delà de Neptune.",
+        "es": "La luna de Quaoar, hallada en imágenes tomadas en 2006. Da la vuelta en doce días y medio por un camino casi circular, muy por fuera del anillo. Su órbita fue mal conocida durante mucho tiempo: imágenes del telescopio espacial Hubble y estrellas que ocultó, de 2006 a 2025, por fin la han fijado. El 22 de junio de 2023, cinco telescopios de América del Norte la vieron ocultar una estrella: es un huevo de unos 146 kilómetros, uno de los mundos más oscuros conocidos más allá de Neptuno.",
+        "pt-BR": "A lua de Quaoar, encontrada em imagens feitas em 2006. Dá a volta em doze dias e meio por um caminho quase circular, bem além do anel. A sua órbita foi mal conhecida durante muito tempo: imagens do telescópio espacial Hubble e estrelas que ela escondeu, de 2006 a 2025, enfim a definiram. Em 22 de junho de 2023, cinco telescópios da América do Norte a viram esconder uma estrela: é um ovo de cerca de 146 quilômetros, um dos mundos mais escuros conhecidos além de Netuno."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Weywot",
+        "fr": "https://fr.wikipedia.org/wiki/Weywot_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Weywot_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Weywot_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.4,
+      "explo": {
+        "$cameraFromRadiusKm": 73
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 73,
+      "source": "collyer-2026-weywot",
+      "method": "measured",
+      "uncertainty": 5
+    },
+    "massKg": {
+      "value": 1.485e+18,
+      "source": "margoti-2026-quaoar-shape",
+      "method": "measured",
+      "uncertainty": 3.6e+17
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 1.485e+18,
+        "$radiusKm": 73
+      },
+      "source": "margoti-2026-quaoar-shape",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The article that gives its orbit publishes no temperature.",
+        "fr": "L’article qui donne son orbite ne publie aucune température.",
+        "es": "El artículo que da su órbita no publica ninguna temperatura.",
+        "pt-BR": "O artigo que dá a sua órbita não publica nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Not measured: the study of its shape takes its axis to be perpendicular to its orbit, as expected of a moon this close (Collyer et al. 2026).",
+        "fr": "Pas mesurée : l’étude de sa forme suppose son axe perpendiculaire à son orbite, comme on l’attend d’une lune aussi proche (Collyer et al. 2026).",
+        "es": "No medida: el estudio de su forma supone su eje perpendicular a su órbita, como cabe esperar de una luna tan cercana (Collyer et al. 2026).",
+        "pt-BR": "Não medida: o estudo da sua forma supõe o seu eixo perpendicular à sua órbita, como se espera de uma lua tão próxima (Collyer et al. 2026)."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 13329
+      },
+      "source": "proudfoot-2025-weywot",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 19
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 12.431,
+      "source": "proudfoot-2025-weywot",
+      "method": "derived",
+      "detail": "siderealPeriodFromEphemeris"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Not measured on its own: its brightness rises and falls in step with its orbit, which means it always turns the same face to Quaoar (Collyer et al. 2026).",
+        "fr": "Pas mesurée à part : son éclat monte et baisse au rythme de son orbite, ce qui veut dire qu’elle montre toujours la même face à Quaoar (Collyer et al. 2026).",
+        "es": "No se ha medido por separado: su brillo sube y baja al ritmo de su órbita, lo que significa que siempre muestra la misma cara a Quaoar (Collyer et al. 2026).",
+        "pt-BR": "Não foi medida à parte: o seu brilho sobe e desce no ritmo da sua órbita, o que significa que ela mostra sempre a mesma face a Quaoar (Collyer et al. 2026)."
+      }
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les 18 positions observées que publient Proudfoot et al. 2025. Horizons sert Weywot (120050000), mais d'après 2006 à 2011 seulement : son orbite s'écarte de ces positions de 8 770 km en moyenne et de 23 491 km au pire, contre 248 et 456 pour celle-ci.",
+    "facts.axialTilt": "Valeur de TRAVAIL : l'axe et la phase dessinés viennent de `config/articleShapes.ts` (verrouillée, le grand axe vers Quaoar).",
+    "rotationSpeed": "Le rendu suit le modèle daté de `config/articleShapes.ts`."
+  }
+}

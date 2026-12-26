@@ -44,8 +44,31 @@ export function rotationFromOccultation({
     pole[0] * node[1] - pole[1] * node[0],
   ];
   const toEarth = direction(raDeg, decDeg).map((x) => -x);
-  const w =
-    Math.atan2(dot(toEarth, east), dot(toEarth, node)) / DEG - longAxisLagDeg;
+  return rotationFromPhase({
+    poleRaDeg,
+    poleDecDeg,
+    periodHours,
+    seenAt,
+    phaseDeg:
+      Math.atan2(dot(toEarth, east), dot(toEarth, node)) / DEG - longAxisLagDeg,
+    tdbMinusUtcSeconds,
+    distanceAu,
+  });
+}
+
+/**
+ * Le même modèle quand l'angle W du grand axe, compté du nœud de l'UAI, est connu à `seenAt`. `distanceAu` dit de quelle horloge :
+ * donnée, c'est la lumière REÇUE à cet instant, partie plus tôt ; absente, c'est l'horloge du corps lui-même (Quaoar).
+ */
+export function rotationFromPhase({
+  poleRaDeg,
+  poleDecDeg,
+  periodHours,
+  seenAt,
+  phaseDeg,
+  tdbMinusUtcSeconds,
+  distanceAu = 0,
+}) {
   // La lumière vue ce jour-là avait quitté le corps `distanceAu` plus tôt.
   const days =
     Date.parse(seenAt) / 86_400_000 +
@@ -54,11 +77,57 @@ export function rotationFromOccultation({
     distanceAu * LIGHT_DAYS_PER_AU -
     J2000_JD;
   const rate = (360 * 24) / periodHours;
-  const atJ2000 = (((w - rate * days) % 360) + 360) % 360;
+  const atJ2000 = (((phaseDeg - rate * days) % 360) + 360) % 360;
   return {
     poleRaDeg: [poleRaDeg],
     poleDecDeg: [poleDecDeg],
     pmDeg: Number(atJ2000.toFixed(4)),
+    pmRateDegPerDay: Number(rate.toFixed(8)),
+    pmQuadDegPerDay2: 0,
+  };
+}
+
+/** Obliquité J2000 de l'UAI (1976), celle de l'écliptique d'Horizons et des éléments d'orbite. */
+const OBLIQUITY_DEG = 84381.448 / 3600;
+
+/**
+ * L'axe et la phase d'une lune VERROUILLÉE : son grand axe vise toujours le corps qu'elle suit (Weywot). Le pôle est celui que
+ * l'article retient, la phase se déduit de l'orbite, prise à sa longitude MOYENNE : la petite excentricité la fait alors osciller
+ * de part et d'autre, comme la Lune.
+ */
+export function rotationLockedTo({ poleRaDeg, poleDecDeg }, elements) {
+  const node = [-Math.sin(poleRaDeg * DEG), Math.cos(poleRaDeg * DEG), 0];
+  const pole = direction(poleRaDeg, poleDecDeg);
+  const east = [
+    pole[1] * node[2] - pole[2] * node[1],
+    pole[2] * node[0] - pole[0] * node[2],
+    pole[0] * node[1] - pole[1] * node[0],
+  ];
+  const along = (elements.argPericentreDeg + elements.meanAnomalyDeg) * DEG;
+  const [om, inc, eps] = [
+    elements.ascendingNodeDeg * DEG,
+    elements.inclinationDeg * DEG,
+    OBLIQUITY_DEG * DEG,
+  ];
+  // Du plan de l'orbite à l'écliptique, puis à l'équateur ; le signe moins va de la lune vers son monde.
+  const [x, y] = [Math.cos(along), Math.sin(along)];
+  const ecliptic = [
+    x * Math.cos(om) - y * Math.cos(inc) * Math.sin(om),
+    x * Math.sin(om) + y * Math.cos(inc) * Math.cos(om),
+    y * Math.sin(inc),
+  ];
+  const toPrimary = [
+    -ecliptic[0],
+    -(ecliptic[1] * Math.cos(eps) - ecliptic[2] * Math.sin(eps)),
+    -(ecliptic[1] * Math.sin(eps) + ecliptic[2] * Math.cos(eps)),
+  ];
+  const w = Math.atan2(dot(toPrimary, east), dot(toPrimary, node)) / DEG;
+  const days = Date.parse(elements.epoch) / 86_400_000 + 2_440_587.5 - J2000_JD;
+  const rate = 360 / elements.periodDays;
+  return {
+    poleRaDeg: [poleRaDeg],
+    poleDecDeg: [poleDecDeg],
+    pmDeg: Number(((((w - rate * days) % 360) + 360) % 360).toFixed(4)),
     pmRateDegPerDay: Number(rate.toFixed(8)),
     pmQuadDegPerDay2: 0,
   };

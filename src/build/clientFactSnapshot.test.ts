@@ -83,7 +83,10 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
         expect(Object.keys(shape).sort()).toEqual([
           ...(shapeOf![i]!.assumedPoleOf ? ['assumedPoleOf'] : []),
           'body',
+          ...(shapeOf![i]!.lockedTo ? ['lockedTo'] : []),
           'occultation',
+          // Une période trop incertaine pour dater la face (Quaoar) : la fiche le dit.
+          ...(shapeOf![i]!.periodErrorHours ? ['periodErrorHours'] : []),
           'radiiKm',
           'rotation',
         ]);

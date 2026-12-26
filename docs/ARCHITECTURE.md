@@ -3430,7 +3430,7 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
     citations VÉRIFIÉES dans le texte publié et contenir le nombre (tel quel ou en pour cent),
     sinon le relevé échoue (falsifié). Quatre réserves écrites à côté de leur citation dans
     `scripts/snapshot-fact-sources.mjs` : Makemake (Brown 2013 dit « albedo », géométrique par
-    construction), Orcus (albédo du SYSTÈME avec Vanth, que Spitzer ne sépare pas), Éris (la
+    construction), Orcus (depuis le 2026-12-26 l'albédo d'Orcus SEUL, qu'ALMA sépare de Vanth), Éris (la
     valeur de Sicardy et al. 2011 est une formule absente du texte servi par Nature, lue chez
     Santos-Sanz et al. 2012 qui la leur créditent), 67P (OSIRIS à 649 nm, pas en bande V).
 - **Ce que la règle ne corrige pas** : le CONTRASTE interne d'une mosaïque retouchée par son
@@ -4487,7 +4487,7 @@ vers un 404, et l'aperçu de partage tombe silencieusement sur rien.
 ### L'anneau
 
 Un corps dont l'anneau est dessiné depuis des mesures (`ringStructures.measured` : Saturne, et
-Hauméa depuis le 2026-12-26) est rendu différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
+Hauméa depuis le 2026-12-26 ; pas Quaoar, dont les anneaux sont trop ténus) est rendu différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
 
 - **La vue est inclinée de 20°** (`RING_TILT_DEG`). Sans inclinaison, la carte équirectangulaire
   est projetée sans basculement : le plan équatorial est vu par la tranche et l'anneau sort en
@@ -6513,7 +6513,8 @@ lecture, même compte que `confirmedSatellites`).
   compté, et la note de la fiche le NOMME ; aucun n'existe aujourd'hui parmi les corps du
   catalogue, donc ce chemin est tenu par le générateur et par le typage, pas par un scénario.
 - **`iau_name` vaut la chaîne VIDE pour la lune de Makémaké**, pas `null`. Le nom est alors la
-  désignation provisoire (« S/2015 (136472) 1 »), comme le fait la table du JPL.
+  désignation provisoire (« S/2015 (136472) 1 »), comme le fait la table du JPL. Depuis le 2026-12-26 cette lune est au
+  catalogue sous son surnom, MK2 : l'écran montre ce nom, et `provisionalNames` de `scripts/discovery-targets.json` fait le lien.
 
 **La parité est une règle du générateur, pas une liste** : tout corps dont la fiche affiche au
 moins une lune a la liste de ses satellites, d'un compte ÉGAL au nombre affiché, ou une raison
@@ -7232,6 +7233,13 @@ les années à venir. Rien ne le signalait, seule la trajectoire de BepiColombo 
 - **Le guetteur** : `scripts/check-trajectory-coverage.mjs` (`pnpm ephemeris:coverage`), joué chaque semaine par
   `check-data-drift.mjs`. Il compare la fin de chaque fichier à celle qu'Horizons annonce, et les positions aux nœuds
   mêmes du fichier jusqu'à un an d'ici. Ses seuils sont dans le script. Il a trouvé Parker à sa première exécution.
+- **Les petits corps aussi, depuis le 2026-12-26.** Un astéroïde ne manœuvre pas, mais le JPL recalcule parfois son orbite :
+  il l'a fait pour Quaoar le 2026-10-09, et le fichier livré est resté onze semaines sur l'ancienne solution, à 450 km de la
+  neuve en moyenne de 1900 à 2100. L'écart n'était que de 60 km à la date du jour : c'est aux BOUTS du fichier qu'il se voit,
+  donc le guetteur compare aussi le début, les quarts et la fin. Il redemande l'orbite que le fichier porte vraiment, celle de
+  la mission là où `primary` le dit. Les comètes gardent la règle des sondes, leur orbite étant rajustée à chaque passage.
+  Remède pour un petit corps : `ephemeris:generate --only`, `moons:published` s'il a une lune placée par un article (Weywot a
+  bougé de 0,0002 degré avec Quaoar, à recopier dans sa fiche), `ephemeris:validate`, le build et son empreinte.
 - **Ce qu'il faut rejouer, dans cet ordre** : mettre de côté les réponses en cache de la sonde (`.cache/flyby-accuracy`,
   `.cache/flyby-events`, `.cache/orbit-insertions`, `.cache/surface-contacts`, `.cache/horizons-validation`, elles sont
   rangées par adresse et répondraient l'ancienne trajectoire : la validation a d'abord rendu 22 000 km pour Parker) ; la borne `stopTime` du générateur et la `coverage` de la fiche ; puis
@@ -10019,6 +10027,29 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 **Un témoin indépendant** : Ortiz et al. (2026) annoncent Hi'iaka à (-0,03″ ; +1,02″) d'Hauméa le 4 mai 2026 à 20 h 16 UTC. L'orbite ajustée sur l'autre article la met à (-0,029″ ; +1,038″) (`config/publishedOrbits.test.ts`).
 
 **Hi'iaka est un œuf** de 480 × 360 × 286 km, mesuré par une étoile en avril 2021 (Fernández-Valenzuela et al. 2025). Son axe est SUPPOSÉ être celui d'Hauméa, ce que la mesure appuie, et la face qu'elle montre est arbitraire : 0,02 heure d'incertitude sur 9,68 fait perdre la phase en quelques mois. **Namaka n'a pas de taille** : un seul télescope l'a vue passer devant une étoile, le 16 mars 2025, ce qui ne donne qu'une limite basse de 83 ± 2 km (Rommel et al. 2025). Elle est dessinée avec un rayon de travail de 75 km, celui que Proudfoot et al. citent, et la fiche dit que c'est une estimation.
+
+**Dysnomie, Vanth et Weywot, les lunes d'Éris, d'Orcus et de Quaoar** (2026-12-26), sont placées par le même outil (`scripts/lib/fixed-ellipse-moons.mjs`), et une ellipse FIXE leur suffit. Horizons ne sert les deux premières que de 2000 à 2030 : l'ellipse rend ses 7 101 positions à moins de 500 m près, donc un fichier de positions n'apporterait rien. Horizons sert aussi Weywot, d'après neuf observations de 2006 à 2011, et cette orbite est fausse : sur les 18 positions observées que publient Proudfoot et al. (2025), elle se trompe de 8 770 km en moyenne et de 23 491 au pire, plus que la distance de Weywot à Quaoar. L'ellipse ajustée à ces positions s'en écarte de 248 km en moyenne (456 au pire), avec un khi-deux de 35,4 contre 37,2 pour le modèle complet de l'article. L'ajustement laisse libre le décalage entre le centre de Quaoar et le centre de sa lumière, que l'article mesure aussi ; l'écart annoncé, lui, compare la scène aux positions telles que publiées. **Une cible qu'Horizons sert n'est donc pas forcément bien placée** : lire le nombre et les dates de ses observations dans l'en-tête de l'objet.
+
+**Weywot est un œuf verrouillé.** L'article qui donne son orbite citait une taille « en préparation » ; elle a paru depuis (Collyer et al., octobre 2026) : 82 × 73 × 65 km, d'après l'étoile cachée le 22 juin 2023 et onze orbites de Hubble. Son éclat suit son orbite, donc le grand axe vise Quaoar : `shapeOf.lockedTo` (`config/articleShapes.ts`) tire la phase de l'orbite ajustée (`rotationLockedTo`), et le pôle est celui de l'article. Sa masse vient du balancement de Quaoar (Margoti et al., octobre 2026). Le témoin rejoue l'amplitude de l'éclat mesuré par Hubble, 0,12 ± 0,04 magnitude (`config/articleShapes.test.ts`). **Une taille « en préparation » se recherche de nouveau avant de publier la fiche.**
+
+**Quaoar est un œuf avec deux anneaux** (2026-12-26). Margoti et al. (octobre 2026) ajustent ensemble 37 étoiles cachées et les courbes de lumière : 620,7 × 546,5 × 511,5 km et un jour de 17,68 h, au lieu du globe aplati en 8,84 h de leur article de juillet. La forme rivale n'est pas écartée (Kiss et Farkas-Takács, décembre 2026) : la fiche et la page Méthode le disent. Trois choses à savoir avant d'y toucher :
+
+- **L'inclinaison de l'axe est de 55,1 degrés, pas 53,1.** Le tableau 3 porte « 53.1 ± 0.1 », une coquille : la figure 2 montre la distribution centrée sur 55,1, et la valeur de départ était 55,12 ± 0,36.
+- **La phase publiée est celle du GRAND axe, à l'horloge de Quaoar** (`rotationFromPhase` sans `distanceAu`) : ce qu'on voit à cette heure-là en est parti 5,8 heures plus tôt, 118 degrés avant. Le texte de l'article ne tranche ni entre le petit et le grand axe, ni entre l'horloge de Quaoar et la lumière reçue ; un premier jet de ce lot s'y est trompé. Deux témoins tranchent, tous deux dans `config/articleShapes.test.ts` : l'ovale du 9 août 2022 mesuré par une autre équipe (demi-grand axe de 579,5 ± 4 km), et le point qui marque le bout du grand axe sur la figure 4. La lecture retenue rend 579,7 km ; les trois autres se trompent de 14 à 39 km. L'angle de l'ovale, lui, tombe à 6 degrés de celui de l'autre équipe (165,2 ± 1,2) : écart non expliqué, noté ici pour qu'on ne le prenne pas pour un accord.
+- **La face montrée aujourd'hui est arbitraire** (`periodErrorHours`) : une minute d'incertitude sur la période fait un tour entier en moins de deux ans. Les vignettes de la figure 4 elles-mêmes ne suivent aucune période unique.
+
+**Ses anneaux** (`QUAOAR_RINGS`, `measuredRing('quaoar')`, Pereira et al. 2023) sont dessinés à leur opacité, 0,4 et 0,3 %. Un octet ne sait pas dire 0,997 : le profil range la transmission d'un anneau 64 fois plus épais (`RingProfile.depthScale`, défait dans le nuanceur et dans `tauAt`). Leur lumière s'AJOUTE au lieu de passer par l'opacité, sinon un appareil sans post-traitement n'en garderait rien. La clarté des grains n'est pas publiée : elle est supposée celle du sol de Quaoar. L'aide de la fiche les éclaircit cent fois. L'arc dense (profondeur optique 0,4 sur 5 km de large) n'est pas dessiné : sa longueur n'est qu'une statistique (18 à 72 degrés) et sa place aujourd'hui est inconnue. La vignette de partage n'a pas d'anneau (`measured.faint`) : ils y seraient invisibles, et leur taille rétrécirait Quaoar sept fois. Un objet opaque d'une quinzaine de kilomètres vu une fois en juin 2025 vers 5 680 km (lune ou arc, Madeira et al. 2026) n'est pas dessiné non plus.
+
+**MK2, la lune de Makémaké** (2026-12-26), n'a ni orbite officielle ni nom : une étiquette provisoire, S/2015 (136472) 1. Bamberger (2025) publie les douze positions qu'il a relevées sur les images de Hubble de 2015 à 2019, avec une erreur supposée de 0,7 pixel, et `fitMk2` y ajuste un cercle vu de la Terre à chaque date.
+
+- **Notre orbite n'est pas celle de l'article, à dessein** : 23 632 ± 532 km et 18,0446 ± 0,0049 jours, contre 22 250 ± 780 et 18,023 ± 0,017. L'article ajuste les mêmes points sans suivre le déplacement de Makémaké dans le ciel, qui change l'angle de vue de plusieurs degrés en quatre ans. Un témoin extérieur tranche : notre orbite donne à Makémaké une densité de 2,1 g/cm³, celle que l'équipe de la découverte annonçait en 2018 d'après sa propre orbite ; celle de l'article donne 1,76.
+- **Deux orbites en miroir** rendent les images presque aussi bien (khi-deux de 6,5 et 9,8). La scène dessine la meilleure, la fiche dit que l'autre existe, et `publishedOrbits.json` la garde (`mirror`).
+- **Sa place d'aujourd'hui est à un vingtième de tour près** : l'erreur sur la période s'accumule depuis 2019. La fiche le dit ; ne jamais en tirer la date d'un passage devant Makémaké.
+- **Sa taille est supposée** : 175 km si son sol renvoie 4 % de la lumière (Parker et al. 2016). La masse de Makémaké reste non publiée sur sa fiche, parce que les deux estimations ne s'accordent pas.
+
+**Orcus a enfin une taille.** Sa fiche disait que son rayon n'était pas déterminé, d'après un article de 2010 ; ALMA sépare les deux corps depuis 2018 (910 et 475 km, Brown et Butler), l'étoile du 7 mars 2017 donne 443 km à Vanth (Sickafoose et al. 2019), et le mouvement d'Orcus autour du centre commun donne le rapport des masses, 0,16 (Brown et Butler 2023). La masse affichée pour Orcus était celle du système : elle est maintenant la sienne. Son albédo aussi (0,23 au lieu des 0,28 du couple).
+
+**Ce que la scène ne montre pas** : le balancement d'Orcus. Le fichier d'Orcus suit le centre commun, dont Orcus est écarté d'environ 1 230 km en sens opposé à Vanth. La distance et la direction de Vanth vues d'Orcus sont justes ; c'est la position du couple par rapport au Soleil qui est décalée d'autant, sur 7 milliards de kilomètres.
 
 **Chercher sans accent.** En ajoutant Hiʻiaka, la liste des mondes s'est révélée sourde aux accents : « eris » ne trouvait pas Éris, ni « cerbere » Cerbère (24 noms en français, 21 en portugais, 15 en espagnol). `matchesQuery` (`ui/bodyPalette.ts`) passe désormais par `core/textFold`, comme la recherche universelle.
 

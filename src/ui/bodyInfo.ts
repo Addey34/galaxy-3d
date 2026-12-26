@@ -217,8 +217,8 @@ export interface PositionProvenanceView {
   stamp: TemporalStamp;
   /** Écart moyen mesuré à Horizons sur la fenêtre la plus étroite qui contient la date. */
   error: MeasuredWindow | null;
-  /** L'écart est alors mesuré à l'éphéméride de cet article, pas à Horizons. */
-  article?: string;
+  /** L'écart est alors mesuré aux positions que donne cet article, entre ces deux jours, pas à Horizons. */
+  article?: { article: string; from: string; to: string };
 }
 
 /**
@@ -283,7 +283,13 @@ export function formatPositionProvenance(view: PositionProvenanceView): {
   if (!view.error)
     return {
       source: parts.join(' · '),
-      error: t('position.error.none'),
+      error: view.article
+        ? t('position.error.publishedOutside', {
+            article: view.article.article,
+            from: view.article.from.slice(0, 4),
+            to: view.article.to.slice(0, 4),
+          })
+        : t('position.error.none'),
       offset: null,
     };
   const { value, unit } = convertDistanceKm(view.error.meanKm);
@@ -292,7 +298,7 @@ export function formatPositionProvenance(view: PositionProvenanceView): {
   return {
     source: parts.join(' · '),
     error: t(view.article ? 'position.error.published' : 'position.error', {
-      article: view.article ?? '',
+      article: view.article?.article ?? '',
       distance: `${value.toLocaleString(intlLocale(), { maximumSignificantDigits: 2 })} ${unit}`,
       from,
       to,

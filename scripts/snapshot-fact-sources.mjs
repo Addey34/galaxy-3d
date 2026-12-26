@@ -28,7 +28,11 @@
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-import { rotationFromOccultation } from './lib/occultation-rotation.mjs';
+import {
+  rotationFromOccultation,
+  rotationFromPhase,
+  rotationLockedTo,
+} from './lib/occultation-rotation.mjs';
 import {
   CACHE_DIR,
   assertEveryUrlDated,
@@ -119,11 +123,16 @@ async function get(url) {
   // une attente qui double ; une réponse 4xx est définitive et fait échouer le relevé.
   for (let attempt = 0; ; attempt++) {
     // Certains éditeurs (Nature) servent une page d'interstitiel sans en-tête de navigateur.
+    // Une connexion refusée ou coupée (le NSSDCA, 2026-12-26) se retente comme une erreur de serveur : `status` dit alors sa raison.
     const response = await fetch(url, {
       headers: { 'User-Agent': 'Mozilla/5.0 (galaxy fact-source snapshot)' },
-    });
-    const retryable = !response.ok && response.status >= 500;
-    const text = response.ok ? await response.text() : '';
+    }).then(
+      async (r) => ({ ok: r.ok, status: r.status, body: await r.text() }),
+      (error) => ({ ok: false, status: error.cause?.code ?? error.message })
+    );
+    const retryable =
+      !response.ok && !(response.status >= 400 && response.status < 500);
+    const text = response.ok ? response.body : '';
     const served = response.ok && SERVED_ERROR.test(text);
     if (!retryable && !served) {
       if (!response.ok) throw new Error(`HTTP ${response.status} : ${url}`);
@@ -1371,13 +1380,6 @@ const ARTICLES = {
       '8.8394 +/- 0.0002 hours',
       'we derive a geometric albedo of pV = 0.125 +/- 0.038',
     ],
-    albedoOf: [
-      {
-        body: 'quaoar',
-        value: 0.125,
-        quote: 'we derive a geometric albedo of pV = 0.125 +/- 0.038',
-      },
-    ],
   },
   'pal-2012-sedna': {
     arxiv: '1204.0899',
@@ -1401,14 +1403,203 @@ const ARTICLES = {
     arxiv: '0910.4784',
     quotes: [
       'system mass of 6.32+- 0.01 X 10^20 kg',
-      'diameter 940+-70 km',
-      'implies sizes of Orcus and Vanth of 900 and 280 km',
-      'implies sizes of 820 and 640 km',
-      'a geometric albedo of 0.28+-0.04',
+      'a period of 9.5393 +-0.0001 days and semimajor axis of 8980+-20 km',
     ],
-    // L'albédo du SYSTÈME Orcus-Vanth, que Spitzer ne sépare pas : Orcus en porte l'essentiel.
+  },
+  // ORCUS ET VANTH, ÉRIS ET DYSNOMIE, séparés par ALMA (2018, 2023) : tailles, albédos, et le rapport des masses que donne le
+  // mouvement d'Orcus autour du centre commun. « 615+-6500km » est le texte que rend pdftotext pour 615 +60 −50 km.
+  'brown-butler-2018': {
+    arxivPdf: '1801.07221v2',
+    quotes: [
+      'We find that Orcus has a diameter of 910-40 +50 km and',
+      'an albedo of 0.23?0.02, while Vanth has a diameter of',
+      '475?75 km and an albedo of 0.08?0.02. Vanth is ap-',
+    ],
     albedoOf: [
-      { body: 'orcus', value: 0.28, quote: 'a geometric albedo of 0.28+-0.04' },
+      {
+        body: 'orcus',
+        value: 0.23,
+        quote: 'an albedo of 0.23?0.02, while Vanth has a diameter of',
+      },
+      {
+        body: 'vanth',
+        value: 0.08,
+        quote: '475?75 km and an albedo of 0.08?0.02. Vanth is ap-',
+      },
+    ],
+  },
+  'brown-butler-2023': {
+    arxivPdf: '2307.04848v1',
+    quotes: [
+      'Vanth-Orcus barycentric motion, we find a Vanth-Orcus mass ratio of 0.16?0.02',
+      'mass of 6.32 ? 1020 kg',
+      'Derived values 8.7 ? 0.8 ? 1019 < 1.4 ? 1020',
+      'size for Dysnomia of 615+-6500km, with an albedo',
+      'of 0.05?0.01. Figure 6 shows an updated ver-',
+    ],
+    albedoOf: [
+      {
+        body: 'dysnomia',
+        value: 0.05,
+        quote: 'of 0.05?0.01. Figure 6 shows an updated ver-',
+      },
+    ],
+  },
+  'holler-2021-dysnomia': {
+    arxivPdf: '2009.13733v1',
+    quotes: [
+      'orbital period of 15.785899?0.000050 days',
+      '37636?216 37332?94 37273?64',
+    ],
+  },
+  'sickafoose-2019-vanth': {
+    arxiv: '1810.08977',
+    quotes: ['443+/-10 km to be placed on Vanth`s size', '2017 March 07'],
+  },
+  // La table 1 (positions observées) porte l'orbite de `generate-published-orbits.mjs` ; la largeur est citée d'un article en préparation.
+  'proudfoot-2025-weywot': {
+    arxivPdf: '2511.07351v1',
+    quotes: [
+      '13329-19 +19',
+      'diameter of 165 km (E. Fern',
+      'Observed Astrometric Positions of Weywot',
+      'constrained by our orbit model, we placed a Gaussian',
+    ],
+  },
+  // LA LUNE DE MAKÉMAKÉ (2026-12-26). La table de Bamberger porte l'orbite de `generate-published-orbits.mjs` ; la taille est celle
+  // que l'équipe de la découverte déduit d'un albédo SUPPOSÉ.
+  'bamberger-2025-mk2': {
+    arxivPdf: '2509.05880v3',
+    quotes: [
+      'Hubble Space Telescope images taken on 13 days between April 2015 and February 2019',
+      'was detected on twelve of them',
+      'Table 1. Measured positions of MK2.',
+      'The orientation of the orbit relative to Makemake (prograde vs. retrograde) is ambiguous.',
+      'combined mass of (2.69 ± 0.20) × 1021 kg',
+      'In March 2018, Parker and colleagues gave a slightly higher density of 2.1 g/cm',
+    ],
+  },
+  'parker-2016-mk2': {
+    arxivPdf: '1604.07461v1',
+    quotes: [
+      'Given a nominal geometric albedo of 4%,',
+      'S/2015 (136472) 1 would have a diameter of 175 km',
+      'fainter than Makemake. It likely evaded detection',
+    ],
+    albedoOf: [
+      {
+        body: 'mk2',
+        value: 0.04,
+        quote: 'Given a nominal geometric albedo of 4%,',
+      },
+    ],
+  },
+  // LA TAILLE DE WEYWOT (2026-12-26) : cinq télescopes l'ont vue cacher une étoile le 22 juin 2023 (le jour est dans l'article de la
+  // revue) ; Collyer et al. y ajoutent onze orbites de Hubble, dont l'éclat dit la forme et le verrouillage. Le pôle est celui de l'orbite.
+  'fernandez-valenzuela-2026-weywot': {
+    url: 'https://iopscience.iop.org/article/10.3847/2041-8213/ae6076',
+    quotes: ['one was successfully observed on 2023 June 22'],
+  },
+  'collyer-2026-weywot': {
+    arxivPdf: '2610.11988v1',
+    quotes: [
+      'Volumetric radius (km) req 73-5 +5',
+      'Long axis (km) a 82-3 +5',
+      'Intermediate axis (km) b 73-3 +5',
+      'Polar axis (km) c 65-12 +8',
+      '267.6-0.2 +0.2',
+      '52.2-0.2 +0.2',
+      'obtain pV = 0.036-0.006.',
+      'synchronized with the mutual orbit period is supported',
+    ],
+    albedoOf: [
+      { body: 'weywot', value: 0.036, quote: 'obtain pV = 0.036-0.006.' },
+    ],
+    shapeOf: [
+      {
+        body: 'weywot',
+        radiiKm: [82, 73, 65],
+        seenAt: '2023-06-22',
+        lockedTo: 'quaoar',
+        poleRaDeg: 267.6,
+        poleDecDeg: 52.2,
+      },
+    ],
+  },
+  // QUAOAR EN ŒUF (2026-12-26). Trente-sept passages devant une étoile et les courbes de lumière, ajustés ensemble : trois demi-axes et
+  // un jour de 17,7 h. Le balancement de Quaoar y donne aussi la masse de Weywot. L'angle publié est celui du GRAND axe dans la
+  // lumière partie de Quaoar : les deux autres lectures (petit axe, ou sans temps de lumière) ne rendent pas la figure 4.
+  'margoti-2026-quaoar-shape': {
+    arxivPdf: '2610.30494v1',
+    quotes: [
+      'jointly modeling 37 stellar occultation events and two photometric datasets',
+      'a = 620.7-2.8 +3.3 km and b = 546.5-5.6 +6.0 km, and a polar semi-axis c = 511.5-5.5 +5.3 km',
+      'P = 17.6792-0.0186 +0.0214 h',
+      // Les titres de la figure 2. Le tableau 3 porte « 53.1 ± 0.1 » : une coquille, la distribution y est centrée sur 55,1.
+      'W0 = 5.4+1155..47',
+      '0 = 259.6+00..67 550 0 = 55.1+00..11',
+      '2022-08-09 06:34 UTC as our reference date',
+      'equivalent radius of 557.8±4.7 km (diameter of 1115.7±',
+      'bulk density of 1.663 ± 0.127 g cm-3',
+      'provides an albedo of 0.111 ± 0.012',
+      'the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg',
+    ],
+    albedoOf: [
+      {
+        body: 'quaoar',
+        value: 0.111,
+        quote: 'provides an albedo of 0.111 ± 0.012',
+      },
+    ],
+    shapeOf: [
+      {
+        body: 'quaoar',
+        radiiKm: [620.7, 546.5, 511.5],
+        poleRaDeg: 259.6,
+        poleDecDeg: 55.1,
+        periodHours: 17.6792,
+        periodErrorHours: 0.0214,
+        phaseDeg: 5.4,
+        seenAt: '2022-08-09T06:34:00Z',
+        tdbMinusUtcSeconds: 69.184,
+      },
+    ],
+  },
+  // LA FORME RIVALE : un globe aplati qui tourne deux fois plus vite demande moins de résistance au sol. Rien ne tranche encore.
+  'kiss-2026-quaoar': {
+    arxiv: '2612.08295',
+    quotes: [
+      'making it the least mechanically demanding candidate for long-term preservation among the tested nonhydrostatic models',
+    ],
+  },
+  // SES DEUX ANNEAUX, vus le même jour depuis Hawaï (2026-12-26). L'arc dense de l'anneau extérieur n'a ni longueur ni place connues.
+  'pereira-2023-quaoar-rings': {
+    arxivPdf: '2304.09237v2',
+    quotes: [
+      'The orbital radius of Q1R is refined to a value of 4, 057 ± 6 km',
+      'provide a typical width of 80-100 km',
+      'optical depth of 0.003 (and, thus, an equivalent width of 0.3 km)',
+      'with a radius of 2, 520 ± 20 km',
+      'This new ring has a typical width of 10 km and a normal optical depth of 0.004',
+      '(FWHM) of 5 km and a peak normal optical depth of 0.4',
+      'an arc length with a 70% chance of falling between 18',
+      'Quaoar was at a geocentric distance of 41.983157 au',
+    ],
+    ringOf: [
+      {
+        body: 'quaoar',
+        name: 'Q2R',
+        radiusKm: 2520,
+        widthKm: [10],
+        tau: 0.004,
+      },
+      {
+        body: 'quaoar',
+        name: 'Q1R',
+        radiusKm: 4057,
+        widthKm: [80, 100],
+        tau: 0.003,
+      },
     ],
   },
   // Les satellites de deux cibles de missions (2026-10-04). La page de NASA Science est lue par
@@ -1705,7 +1896,7 @@ function colourOf(id, article) {
  * vérifiées (les milliers y portent une virgule). L'angle du méridien, lui, se calcule (`lib/occultation-rotation.mjs`).
  */
 function measuredShape(id, article) {
-  const digits = article.quotes.join(' | ').replace(/(\d),(\d{3})/g, '$1$2');
+  const digits = article.quotes.join(' | ').replace(/(\d), ?(\d{3})/g, '$1$2');
   const cited = (value) => {
     if (!digits.includes(String(value)))
       throw new Error(`${id} : ${value} absent des citations`);
@@ -1718,14 +1909,27 @@ function measuredShape(id, article) {
     out.occultationOf = article.occultationOf;
   }
   if (article.ringOf) {
-    for (const { body: _body, ...ring } of article.ringOf)
-      Object.values(ring).forEach(cited);
+    for (const { body: _body, name: _name, ...ring } of article.ringOf)
+      Object.values(ring).flat().forEach(cited);
     out.ringOf = article.ringOf;
   }
   if (article.shapeOf)
     out.shapeOf = article.shapeOf.map(
       ({ body, radiiKm, longAxisLagDeg, occultation: source, ...rest }) => {
         radiiKm.forEach(cited);
+        if (rest.lockedTo) {
+          [rest.poleRaDeg, rest.poleDecDeg].forEach(cited);
+          const { elements } = JSON.parse(
+            readFileSync('src/config/publishedOrbits.json', 'utf8')
+          ).fixed[body];
+          return {
+            body,
+            radiiKm,
+            lockedTo: rest.lockedTo,
+            occultation: { seenAt: rest.seenAt },
+            rotation: rotationLockedTo(rest, elements),
+          };
+        }
         if (rest.poleOf) {
           // Ni pôle ni phase publiés : l'axe du corps central, et un méridien arbitraire, déclaré comme tel.
           cited(rest.periodHours);
@@ -1744,6 +1948,26 @@ function measuredShape(id, article) {
               ),
               pmQuadDegPerDay2: 0,
             },
+          };
+        }
+        if (rest.phaseDeg !== undefined) {
+          const { periodErrorHours, seenAt, ...phase } = rest;
+          [
+            phase.poleRaDeg,
+            phase.poleDecDeg,
+            phase.periodHours,
+            periodErrorHours,
+            phase.phaseDeg,
+          ].forEach(cited);
+          return {
+            body,
+            radiiKm,
+            periodErrorHours,
+            occultation: { seenAt },
+            rotation: rotationFromPhase({
+              ...phase,
+              seenAt,
+            }),
           };
         }
         cited(longAxisLagDeg);

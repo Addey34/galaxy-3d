@@ -1,5 +1,5 @@
 /**
- * Les anneaux rendus depuis des MESURES (`config/measuredRing` : Saturne, Hauméa). Morceau chargé à la demande (import dynamique
+ * Les anneaux rendus depuis des MESURES (`config/measuredRing` : Saturne, Hauméa, Quaoar). Morceau chargé à la demande (import dynamique
  * depuis `CelestialObject`). Il se chaîne sur le matériau de `createRingMaterial` et sur celui de la surface :
  *
  *  - l'anneau : opacité et albédo mesurés, lumière de `core/denseRing` calculée à chaque fragment. La face éclairée est claire ;
@@ -31,6 +31,8 @@ export interface DenseRing {
   update(): void;
   /** Vue assistée : la lumière de l'anneau multipliée par `assistedGain`. */
   readonly assistedGain: number;
+  /** Anneaux presque transparents (Quaoar) : la fiche le dit autrement. */
+  readonly faint: boolean;
   setAssisted(on: boolean): void;
   dispose(): void;
 }
@@ -68,6 +70,7 @@ export function denseRingTexels({
 const COMMON_GLSL = `
 uniform sampler2D uDenseProfile;
 uniform vec2 uDenseSpan;
+uniform float uDenseDepthScale;
 // Albedo et transmission normale au rayon r (en rayons de la planete) ; hors du profil, rien.
 vec4 denseRingAt( float r ) {
   float u = ( r - uDenseSpan.x ) / ( uDenseSpan.y - uDenseSpan.x );
@@ -77,7 +80,7 @@ vec4 denseRingAt( float r ) {
 
 const RING_LIGHT_GLSL = `{
   vec4 ringTexel = denseRingAt( length( vDenseLocal ) / uDenseRadius );
-  float tau = - log( max( ringTexel.a, 0.0039 ) );
+  float tau = - log( max( ringTexel.a, 0.0039 ) ) / uDenseDepthScale;
   vec3 toCam = normalize( vViewPosition );
   float cosE = dot( toCam, ( viewMatrix * vec4( uDenseNormal, 0.0 ) ).xyz );
   // Dans le repere de l'anneau, son plan est z = 0.
@@ -103,9 +106,10 @@ const RING_LIGHT_GLSL = `{
   float across = length( p - along * s );
   float blur = max( - along * uDenseSunHalfAngle, fwidth( across ) );
   float sunlit = along < 0.0 ? smoothstep( 1.0 - blur, 1.0 + blur, across ) : 1.0;
-  // La fusion multiplie par l'opacite : on ecrit la luminance de la matiere, pas celle du melange.
+  // La fusion multiplie par l'opacite : on ecrit la luminance de la matiere, pas celle du melange. Un anneau presque transparent
+  // ajoute la sienne telle quelle (faint, plus bas).
   outgoingLight = uDenseSunLight * ringTexel.rgb * scattered * geometric * sunlit
-    * uLightAttenuation / max( opacityToEye, 1e-4 );
+    * uLightAttenuation / ( uDenseDepthScale > 1.0 ? 1.0 : max( opacityToEye, 1e-4 ) );
   diffuseColor.a = opacityToEye;
 }
 #include <opaque_fragment>`;
@@ -115,7 +119,7 @@ const GLOBE_SHADOW_GLSL = `{
   float cosI = dot( uDenseGlobeSun, uDenseGlobeNormal );
   float toPlane = - dot( p, uDenseGlobeNormal ) / ( abs( cosI ) < 1e-4 ? 1e-4 : cosI );
   if ( toPlane > 0.0 ) {
-    float shade = pow( denseRingAt( length( p + toPlane * uDenseGlobeSun ) ).a, 1.0 / max( abs( cosI ), 1e-4 ) );
+    float shade = pow( denseRingAt( length( p + toPlane * uDenseGlobeSun ) ).a, 1.0 / ( uDenseDepthScale * max( abs( cosI ), 1e-4 ) ) );
     // Rien cote nuit : la planete y cache deja le Soleil, et l'eclairage de lecture doit rester uni.
     outgoingLight *= mix( 1.0, shade, smoothstep( - 0.3, 0.0, dot( normalize( p ), uDenseGlobeSun ) ) );
   }
@@ -157,11 +161,13 @@ export function applyDenseRing(id: string, body: DenseRingBody): DenseRing {
       ),
     },
     uDenseRadius: { value: body.radius },
+    uDenseDepthScale: { value: profile.depthScale ?? 1 },
   };
   const reference =
     (LIGHTING_SETTINGS.sun.intensity / Math.PI) * measured.displayRatio;
   const sun = new THREE.Color(LIGHTING_SETTINGS.sun.color);
   const light = new THREE.Vector3(sun.r, sun.g, sun.b);
+  const gain = measured.assistedGain ?? ASSISTED_GAIN;
   const own = {
     /** Pôle de l'anneau, dans le monde. */
     uDenseNormal: { value: new THREE.Vector3(0, 1, 0) },
@@ -213,9 +219,17 @@ uniform vec3 uDenseSunLight;${COMMON_GLSL}`
       RING_LIGHT_GLSL
     );
   });
-  material.customProgramCacheKey = () => 'shadow-aware-ring-dense-v2';
+  material.customProgramCacheKey = () => 'shadow-aware-ring-dense-v3';
   material.opacity = 1;
   material.depthWrite = false;
+  const faint = (profile.depthScale ?? 1) > 1;
+  if (faint) {
+    // Sur un appareil sans post-traitement, l'image est sur 8 bits et déjà en sRGB : multiplier une couleur par moins d'un centième
+    // n'y laisserait rien. La lumière s'ajoute donc entière, et seul le fond est atténué.
+    material.blending = THREE.CustomBlending;
+    material.blendSrc = THREE.OneFactor;
+    material.blendDst = THREE.OneMinusSrcAlphaFactor;
+  }
   // Un disque plat ne se recouvre pas lui-même : une passe, un programme.
   material.forceSinglePass = true;
   material.needsUpdate = true;
@@ -281,11 +295,12 @@ uniform vec3 uDenseGlobeNormal;${COMMON_GLSL}`
         m[10]! / b
       );
     },
-    assistedGain: ASSISTED_GAIN,
+    assistedGain: gain,
+    faint,
     setAssisted: (on) => {
       own.uDenseSunLight.value
         .copy(light)
-        .multiplyScalar(reference * (on ? ASSISTED_GAIN : 1));
+        .multiplyScalar(reference * (on ? gain : 1));
     },
     dispose: () => texture.dispose(),
   };

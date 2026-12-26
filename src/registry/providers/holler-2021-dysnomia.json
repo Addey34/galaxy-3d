@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "holler-2021-dysnomia",
+  "role": "fact-source",
+  "publisher": "Holler et al.",
+  "title": "The Eris/Dysnomia system I: The orbit of Dysnomia",
+  "url": "https://arxiv.org/abs/2009.13733",
+  "kind": "article",
+  "journal": "Icarus 355, 114130",
+  "published": "2021",
+  "doi": "10.1016/j.icarus.2020.114130",
+  "accessed": "2026-12-26"
+}

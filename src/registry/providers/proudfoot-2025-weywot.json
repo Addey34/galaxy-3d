@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "proudfoot-2025-weywot",
+  "role": "fact-source",
+  "publisher": "Proudfoot et al.",
+  "title": "Beyond Point Masses. V. Weywot's Non-Keplerian Orbit",
+  "url": "https://arxiv.org/abs/2511.07351",
+  "kind": "article",
+  "journal": "The Planetary Science Journal 6",
+  "published": "2025",
+  "doi": "10.3847/PSJ/ae18da",
+  "accessed": "2026-12-26"
+}
