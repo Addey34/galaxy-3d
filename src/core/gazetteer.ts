@@ -93,6 +93,14 @@ export const MAX_FEATURE_LABELS = 40;
 const atOrigin = (feature: NamedFeature): boolean =>
   feature.lat === 0 && feature.lon % 360 === 0;
 
+/** Les formations dont l'UAI n'a pas publié la position : ni nom au sol, ni repère, ni visée de la caméra. */
+export function unplacedFeatures(
+  features: readonly NamedFeature[]
+): ReadonlySet<NamedFeature> {
+  const found = features.filter(atOrigin);
+  return new Set(found.length > 1 ? found : []);
+}
+
 /**
  * Les formations à nommer, les plus GRANDES d'abord.
  *
@@ -109,10 +117,10 @@ export function featuresToLabel(
   fovDeg: number
 ): NamedFeature[] {
   const out: NamedFeature[] = [];
-  const unplaced = features.filter(atOrigin);
+  const unplaced = unplacedFeatures(features);
   for (const feature of features) {
     if (out.length >= MAX_FEATURE_LABELS) break;
-    if (unplaced.length > 1 && atOrigin(feature)) continue;
+    if (unplaced.has(feature)) continue;
     // Un diamètre nul veut dire « l'UAI n'en publie pas » (une tache d'albédo, une région) :
     // on ne peut pas juger sa taille apparente, et la taire serait perdre les plus grandes
     // formations de Titan. Elles passent, et c'est le plafond qui les borne.
