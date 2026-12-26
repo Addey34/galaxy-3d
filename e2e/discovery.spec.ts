@@ -162,14 +162,28 @@ test('Ida en 1990 puis en 1995 : Dactyl, compté par SBDB, et la note le dit', a
   await expect(block(page).locator('.bi-discovery-next')).toBeHidden();
 });
 
-test('Makemake en 2010 : une lune sans nom UAI, nommée par sa désignation', async ({
+test('Eurybates en 2010 : une lune sans nom dans la liste, dite par sa désignation', async ({
   page,
 }) => {
+  const [moon] = systemOf('eurybates') as { name: string; years: number[] }[];
+  expect(moon?.name).toMatch(/^S\//);
+  await boot(page, 'eurybates/?date=2010-06-01T12:00:00Z');
+  const discovery = block(page);
+  await expect(discovery).toBeVisible({ timeout: 15_000 });
+  await expect(discovery.locator('.bi-discovery-next')).toHaveText(
+    `Next discovery: ${moon!.years[0]} (${moon!.name})`
+  );
+});
+
+test('Makemake en 2010 : sa lune est au catalogue, elle porte le titre de sa fiche', async ({
+  page,
+}) => {
+  // MK2 est le surnom des astronomes : la liste du JPL ne connaît que « S/2015 (136472) 1 », que la fiche de MK2 donne aussi.
   await boot(page, 'makemake/?date=2010-06-01T12:00:00Z');
   const discovery = block(page);
   await expect(discovery).toBeVisible({ timeout: 15_000 });
   await expect(discovery.locator('.bi-discovery-next')).toHaveText(
-    'Next discovery: 2015 (S/2015 (136472) 1)'
+    'Next discovery: 2015 (MK2)'
   );
 });
 

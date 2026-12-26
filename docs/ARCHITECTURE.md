@@ -6513,7 +6513,8 @@ lecture, même compte que `confirmedSatellites`).
   compté, et la note de la fiche le NOMME ; aucun n'existe aujourd'hui parmi les corps du
   catalogue, donc ce chemin est tenu par le générateur et par le typage, pas par un scénario.
 - **`iau_name` vaut la chaîne VIDE pour la lune de Makémaké**, pas `null`. Le nom est alors la
-  désignation provisoire (« S/2015 (136472) 1 »), comme le fait la table du JPL.
+  désignation provisoire (« S/2015 (136472) 1 »), comme le fait la table du JPL. Depuis le 2026-12-26 cette lune est au
+  catalogue sous son surnom, MK2 : l'écran montre ce nom, et `provisionalNames` de `scripts/discovery-targets.json` fait le lien.
 
 **La parité est une règle du générateur, pas une liste** : tout corps dont la fiche affiche au
 moins une lune a la liste de ses satellites, d'un compte ÉGAL au nombre affiché, ou une raison
