@@ -1219,6 +1219,106 @@
           "northKm": 13639
         }
       ]
+    },
+    "xiangliu": {
+      "source": {
+        "url": "https://arxiv.org/e-print/1903.05439v1",
+        "table": "or10sat2_icarus_arxiv.tex, table 1",
+        "sha256": "93709ab0a6fbca9286404e9786d3a7f6255ff140a573626ccba35c4382b4cd7b",
+        "retrieved": "2026-12-26"
+      },
+      "elements": {
+        "semiMajorAxisKm": 24188,
+        "eccentricity": 0.289966,
+        "inclinationDeg": 122.2209,
+        "ascendingNodeDeg": 89.3016,
+        "argPericentreDeg": 67.9951,
+        "meanAnomalyDeg": 94.8398,
+        "epoch": "2014-12-08T12:00:00.000Z",
+        "periodDays": 25.2231094
+      },
+      "siderealPeriodDays": 25.2231,
+      "gap": {
+        "from": "2009-11-06",
+        "to": "2017-12-05",
+        "meanKm": 337,
+        "maxKm": 1414,
+        "chiSquare": 3.9
+      },
+      "errors": {
+        "semiMajorAxisKm": 280,
+        "phaseDeg": 1.2,
+        "periodDays": 0.000478
+      },
+      "mirror": {
+        "elements": {
+          "semiMajorAxisKm": 24112,
+          "eccentricity": 0.291902,
+          "inclinationDeg": 63.1448,
+          "ascendingNodeDeg": 36.4093,
+          "argPericentreDeg": 63.9176,
+          "meanAnomalyDeg": 95.909,
+          "epoch": "2014-12-08T12:00:00.000Z",
+          "periodDays": 25.2207207
+        },
+        "chiSquare": 8.1
+      },
+      "published": [
+        {
+          "at": "2009-11-06T17:13:00.000Z",
+          "eastArcsec": 0.013,
+          "northArcsec": -0.452,
+          "sigmaArcsec": [
+            0.004,
+            0.002
+          ]
+        },
+        {
+          "at": "2010-09-18T15:58:00.000Z",
+          "eastArcsec": -0.219,
+          "northArcsec": 0.127,
+          "sigmaArcsec": [
+            0.003,
+            0.006
+          ]
+        },
+        {
+          "at": "2017-10-03T16:16:00.000Z",
+          "eastArcsec": -0.165,
+          "northArcsec": 0.153,
+          "sigmaArcsec": [
+            0.008,
+            0.015
+          ]
+        },
+        {
+          "at": "2017-10-11T08:29:00.000Z",
+          "eastArcsec": -0.258,
+          "northArcsec": -0.405,
+          "sigmaArcsec": [
+            0.007,
+            0.005
+          ]
+        },
+        {
+          "at": "2017-10-18T05:48:00.000Z",
+          "eastArcsec": 0.13,
+          "northArcsec": -0.365,
+          "sigmaArcsec": [
+            0.002,
+            0.003
+          ]
+        },
+        {
+          "at": "2017-12-05T06:03:00.000Z",
+          "eastArcsec": -0.015,
+          "northArcsec": -0.448,
+          "sigmaArcsec": [
+            0.006,
+            0.002
+          ]
+        }
+      ]
     }
   }
 }

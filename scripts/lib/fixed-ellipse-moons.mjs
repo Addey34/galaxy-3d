@@ -1,6 +1,6 @@
 /* global URL, fetch, Buffer */
 /**
- * QUATRE LUNES DE PLANÈTES NAINES QU'UNE ELLIPSE FIXE SUFFIT À PLACER (2026-12-26).
+ * CINQ LUNES DE PLANÈTES NAINES QU'UNE ELLIPSE FIXE SUFFIT À PLACER (2026-12-26).
  *
  *   - Dysnomie (Éris) et Vanth (Orcus) : Horizons les sert de 2000 à 2030 seulement. Une ellipse fixe rend ses positions à moins de
  *     200 m près sur toute cette fenêtre : un fichier de positions n'apporterait rien, et elle répond hors de la fenêtre.
@@ -8,6 +8,8 @@
  *     observées depuis (`horizonsMaxKm`, mesuré ici). L'ellipse est ajustée aux 18 positions que publient Proudfoot et al. 2025.
  *   - La lune de Makémaké, dite MK2 : douze positions relevées sur les images de Hubble de 2015 à 2019 (Bamberger 2025), et un cercle.
  *     Deux orbites en miroir de part et d'autre du plan du ciel les rendent presque aussi bien : `mirror` garde l'autre.
+ *   - Xiangliu (Gonggong) : six positions de Hubble de 2009 à 2017 (Kiss et al. 2019), une ellipse nette, et là aussi deux plans
+ *     possibles. L'article publie les deux orbites : leurs pôles servent de départ et de témoin.
  *
  * Le modèle ajusté est la fonction livrée (`core/kepler.ts`), comme pour les lunes d'Hauméa.
  */
@@ -27,6 +29,12 @@ const CACHE = resolve('.cache/published-orbits');
 const HORIZONS = 'https://ssd.jpl.nasa.gov/api/horizons.api';
 const ARTICLE = 'https://arxiv.org/e-print/2511.07351v1';
 const MK2_ARTICLE = 'https://arxiv.org/e-print/2509.05880v3';
+const XIANGLIU_ARTICLE = 'https://arxiv.org/e-print/1903.05439v1';
+/** Les deux orbites de l'article (table 2) : pôle en longitude et latitude écliptiques, demi-grand axe, excentricité, période. */
+const XIANGLIU_PUBLISHED = [
+  { lonDeg: 305.972, latDeg: 26.447, aKm: 24021, e: 0.2908, days: 25.22073 },
+  { lonDeg: 0.098, latDeg: -32.101, aKm: 24274, e: 0.2828, days: 25.22385 },
+];
 /** L'erreur de pointé que l'article suppose, en pixels de Hubble, et la taille d'un pixel, en secondes d'arc. */
 const MK2_PIXEL = { sigma: 0.7, arcsec: 0.04 };
 const DEG = Math.PI / 180;
@@ -131,6 +139,23 @@ const positionsOfMk2 = (tex) =>
       eastKm: -Number(west),
       northKm: Number(north),
     }));
+
+/** Les positions de Xiangliu : la table 1 de l'article, milliseconde d'arc est et nord, au milieu de chaque pose (jours juliens). */
+const positionsOfXiangliu = (tex) =>
+  tex
+    .split('\n')
+    .filter((line) => /^5[58]\d{3}\.\d{5} &/.test(line))
+    .map((line) => line.split('&').map((c) => c.trim()))
+    .map(([start, stop, east, north]) => {
+      const [x, y] = [east, north].map((c) => c.split('$\\pm$').map(Number));
+      const jd = 2_400_000.5 + (Number(start) + Number(stop)) / 2;
+      return {
+        at: new Date(Math.round((jd - JD_UNIX) * 1440) * 60_000).toISOString(),
+        eastArcsec: round(x[0] / 1000, 3),
+        northArcsec: round(y[0] / 1000, 3),
+        sigmaArcsec: [round(x[1] / 1000, 3), round(y[1] / 1000, 3)],
+      };
+    });
 
 /**
  * @param {object} tools la fonction livrée et ses repères : `toElements(q)`, `positionKm(elements, jdTdb)` (écliptique, km) et
@@ -332,7 +357,121 @@ export async function fixedEllipseMoons({ positionKm, sky }, options) {
   };
 
   moons.mk2 = await fitMk2({ sky, toElements, fiche, delivered }, options);
+  moons.xiangliu = await fitXiangliu(
+    { sky, toElements, fiche, delivered },
+    options
+  );
   return moons;
+}
+
+/** Le pôle d'une orbite, vecteur unité écliptique, et l'angle entre deux pôles, en degrés. */
+const poleOf = (i, O) => [
+  Math.sin(i * DEG) * Math.sin(O * DEG),
+  -Math.sin(i * DEG) * Math.cos(O * DEG),
+  Math.cos(i * DEG),
+];
+const angle = (x, y) =>
+  Math.acos(
+    Math.min(
+      1,
+      x.reduce((sum, v, k) => sum + v * y[k], 0)
+    )
+  ) / DEG;
+
+/** Xiangliu : une ellipse, ajustée depuis chacun des deux plans que l'article publie. */
+async function fitXiangliu({ sky, toElements, fiche, delivered }, options) {
+  const { text: tex, retrieved } = await cached(
+    'kiss-2019-xiangliu.tex',
+    options,
+    async () => {
+      const response = await fetch(XIANGLIU_ARTICLE);
+      if (!response.ok)
+        throw new Error(`${XIANGLIU_ARTICLE} : ${response.status}`);
+      return fromTar(
+        gunzipSync(Buffer.from(await response.arrayBuffer())),
+        'or10sat2_icarus_arxiv.tex'
+      );
+    }
+  );
+  const observed = positionsOfXiangliu(tex);
+  if (observed.length !== 6)
+    throw new Error(`Xiangliu : ${observed.length} positions, 6 attendues`);
+  const jdOf = ({ at }) => Date.parse(at) / DAY_MS + JD_UNIX;
+  const views = observed.map((o) => sky('gonggong', jdOf(o)));
+  // L'époque de l'article : au milieu des observations, la phase et la période s'y démêlent.
+  const epochJd = 2_457_000;
+  const residuals = (q) => {
+    const elements = toElements(q, epochJd);
+    return observed.flatMap(({ eastArcsec, northArcsec, sigmaArcsec }, n) => {
+      const [x, y] = views[n].project(elements);
+      return [
+        (x - eastArcsec) / sigmaArcsec[0],
+        (y - northArcsec) / sigmaArcsec[1],
+      ];
+    });
+  };
+  const scale = [1e3, 1e-2, 1e-2, 1, 1, 1, 1e-3];
+  const solutions = XIANGLIU_PUBLISHED.map((o) => {
+    let best;
+    for (let w = 0; w < 360; w += 60)
+      for (let L = 0; L < 360; L += 60) {
+        // Le nœud ascendant est à 90 degrés du pôle, en avant.
+        const start = [
+          o.aKm,
+          o.e * Math.cos(w * DEG),
+          o.e * Math.sin(w * DEG),
+          90 - o.latDeg,
+          wrap(o.lonDeg + 90),
+          L,
+          o.days,
+        ];
+        const { p, rms } = fit(residuals, start, scale);
+        // Un demi-axe négatif est la même ellipse, péricentre retourné ; un plan à plus de 30 degrés du départ est l'autre orbite.
+        if (
+          p[0] <= 0 ||
+          angle(poleOf(p[3], p[4]), poleOf(...start.slice(3, 5))) > 30
+        )
+          continue;
+        const chiSquare = rms ** 2 * observed.length;
+        if (!best || chiSquare < best.chiSquare) best = { p, chiSquare };
+      }
+    if (!best) throw new Error('Xiangliu : aucune orbite près du plan publié');
+    return best;
+  }).sort((x, y) => x.chiSquare - y.chiSquare);
+  const [best, mirror] = solutions;
+  const elements = fiche(best.p, epochJd);
+  const gaps = observed.map(({ eastArcsec, northArcsec }, n) => {
+    const [x, y] = views[n].project(delivered(elements));
+    return Math.hypot(x - eastArcsec, y - northArcsec) * views[n].kmPerArcsec;
+  });
+  const errors = standardErrors(residuals, best.p, scale);
+  return {
+    source: {
+      url: XIANGLIU_ARTICLE,
+      table: 'or10sat2_icarus_arxiv.tex, table 1',
+      sha256: hash(tex),
+      retrieved,
+    },
+    elements,
+    siderealPeriodDays: round(elements.periodDays, 4),
+    gap: {
+      from: observed[0].at.slice(0, 10),
+      to: observed.at(-1).at.slice(0, 10),
+      meanKm: Math.round(gaps.reduce((x, y) => x + y, 0) / gaps.length),
+      maxKm: Math.round(Math.max(...gaps)),
+      chiSquare: round(best.chiSquare, 1),
+    },
+    errors: {
+      semiMajorAxisKm: Math.round(errors[0]),
+      phaseDeg: round(errors[5], 2),
+      periodDays: round(errors[6], 6),
+    },
+    mirror: {
+      elements: fiche(mirror.p, epochJd),
+      chiSquare: round(mirror.chiSquare, 1),
+    },
+    published: observed,
+  };
 }
 
 /** MK2 : un cercle ajusté aux douze positions, depuis des plans de départ qui couvrent le ciel, et sa solution en miroir. */
