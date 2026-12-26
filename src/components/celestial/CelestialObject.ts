@@ -54,6 +54,7 @@ import {
   type EclipseShadowUniforms,
   type PrecipUniforms,
   type ThermalUniforms,
+  removeSpecular,
   setMaterialLightAttenuation,
   type CloudShadowUniforms,
   type MoonlightUniforms,
@@ -1887,6 +1888,30 @@ export default class CelestialObject {
       : 1;
   }
 
+  /**
+   * La matrice qui ramène à la sphère unité l'ellipsoïde du corps RENDU, pour `core/screenOcclusion.ts` : les dimensions du
+   * modèle de forme quand il est affiché, sinon la figure publiée. `null` quand le corps est une sphère.
+   */
+  figureToUnitSphere(): number[] | null {
+    const model = this._modelMeshes[0];
+    const node = model ?? this._meshGroup;
+    const axes = this._unitAxes;
+    if (model) {
+      if (!model.geometry.boundingBox) model.geometry.computeBoundingBox();
+      model.geometry.boundingBox!.getSize(axes).multiplyScalar(0.5);
+    } else if (this.figure) {
+      const { a, b, c } = this.figure;
+      axes.set(a, c, b).multiplyScalar(this.config.radius);
+    } else return null;
+    node.updateWorldMatrix(true, false);
+    const e = this._unitScratch.copy(node.matrixWorld).invert().elements;
+    return axes
+      .toArray()
+      .flatMap((axis, row) => [0, 4, 8].map((col) => e[row + col]! / axis));
+  }
+  private readonly _unitAxes = new THREE.Vector3();
+  private readonly _unitScratch = new THREE.Matrix4();
+
   shippedSurfaceWidthPx(): number {
     const served = this.textureSystem.resolveSurfaceQuality(this.name, 0);
     return (served ? TEXTURE_QUALITY_PIXELS[served] : 0) ?? 0;
@@ -2293,8 +2318,11 @@ export default class CelestialObject {
           for (const m of Array.isArray(mesh.material)
             ? mesh.material
             : [mesh.material])
-            if (m instanceof THREE.MeshStandardMaterial)
+            if (m instanceof THREE.MeshStandardMaterial) {
               m.color.multiplyScalar(gain);
+              // Comme toute surface sans océan : la lumière diffusée seule (cf. `createSurfaceMaterial`).
+              removeSpecular(m);
+            }
       }
 
       // Un modèle de forme masque un halo comme la sphère qu'il remplace.

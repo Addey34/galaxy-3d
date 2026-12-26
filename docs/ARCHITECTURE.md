@@ -1573,9 +1573,17 @@ par image l'ensemble des occulteurs (corps VISIBLES, sphère INSCRITE au globe r
 consultent avant de projeter ; l'étiquette d'un corps ne se cache pas derrière lui-même, et un
 corps qui contient la caméra ne masque rien. La sphère inscrite est un choix : un repère visible au
 ras du limbe n'est jamais caché à tort, et seule une bande de l'aplatissement d'une géante peut en
-laisser passer un, ce qui est le moindre des deux défauts.
+laisser passer un, ce qui est le moindre des deux défauts. (SUPERSEDED 2026-12-26 pour la forme : voir ci-dessous.)
 
-Gardes : `core/screenOcclusion.test.ts`, et `e2e/smallBodyFilters.spec.ts` (au-dessus de Mars qui
+**Près d'un petit monde (2026-12-26)**, des points restaient peints sur le sol de Déimos, de Ryugu et d'Éros. Deux causes.
+La couche ne se repeint que si sa clé de vue change, et cette clé contenait des positions ABSOLUES au pas de 1e-5 unité de
+scène, soit 43 km : s'approcher de Ryugu (900 m) ne changeait rien, et le masque calculé de loin restait. La signature de
+l'occultation porte désormais la direction et le rayon APPARENT de chaque occulteur. Et une sphère inscrite ne couvre qu'un
+tiers de la longueur d'Éros : un corps se teste maintenant comme un ELLIPSOÏDE orienté (`CelestialObject.figureToUnitSphere` :
+les dimensions du modèle de forme affiché, sinon la figure publiée), ramené à une sphère unité. Mesuré au centre de Ryugu :
+158 pixels de marqueurs avant, 2 après. Vue immobile à vitesse réelle, la couche se repeint au plus 5 fois en 466 images.
+
+Gardes : `core/screenOcclusion.test.ts`, `components/celestial/modelGround.test.ts`, et `e2e/smallBodyFilters.spec.ts` (au-dessus de Mars qui
 remplit l'écran, la couche publie `data-drawn` = 0 et `data-occluded` > 0 ; l'occultation
 désactivée, il rougit).
 
@@ -3423,6 +3431,23 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   se voyaient pas ; compensés, ils sont apparus gris. Corrigé dans `CelestialObject`
   (`_syncOverlayEclipse`), tenu par `src/components/celestial/overlayEclipse.test.ts`, sans
   réseau, falsifié. Et la passe d'éclairage est forcée quand le corps suivi change.
+
+## Une surface diffuse la lumière, elle ne brille pas (2026-12-26)
+
+Le matériau standard de Three.js ajoute un reflet blanc de 4 % à toute surface. Ce reflet s'ajoutait à l'albédo publié, qui
+règle déjà la luminosité (§ « La luminosité d'une surface suit son albédo publié ») : la règle était donc fausse à l'écran,
+d'autant plus que le corps est sombre. Mesuré sur les mêmes pixels, avec et sans : Encelade +3 %, Mercure +23 %, la Lune +33 %,
+Phobos +76 %, 67P +116 %, Hartley 2 +281 %. C'était un voile gris, sans couleur et sans relief.
+
+`createSurfaceMaterial` ne garde le reflet que pour la Terre (`limitSpecular`, l'océan) ; tout autre sol passe `noSpecular`, et un
+modèle de forme à couleur cuite, qui a son propre matériau, `removeSpecular` (Mathilde perdait 101 % de voile, Wild 2 198 %).
+Les anneaux et les engins ont leurs propres matériaux et ne changent pas.
+
+L'exposition adaptative (`core/adaptiveExposure.ts`) avait été réglée AVEC ce voile. Deux nombres changent : l'albédo de
+référence passe de 0,3 à 0,4, ce qui rend à la Lune et à Mercure leur clarté moyenne d'avant ; le plafond passe de 2,5 à 6,
+sans quoi Hartley 2 tombait à 19 sur 255. À 6, rien ne sature sur les dix mondes regardés, Mars derrière Déimos compris ; à 11, le
+fond du ciel se tache de violet. Gardes : `config/layerConfig.test.ts`, `core/adaptiveExposure.test.ts`,
+`e2e/adaptiveExposure.spec.ts`. Les médianes du § suivant ont été relevées avant ce changement.
 
 ## L'éclairage s'adapte au corps suivi (2026-10-09, ligne 45.7)
 

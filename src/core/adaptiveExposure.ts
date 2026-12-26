@@ -15,11 +15,19 @@
  * pour toute la scène, donc les rapports entre corps d'un même champ sont conservés.
  */
 
-/** Albédo géométrique à partir duquel l'exposition ne bouge plus (Mars, 0,25, est déjà clair). */
-export const ADAPTATION_REFERENCE_ALBEDO = 0.3;
+/**
+ * Albédo géométrique à partir duquel l'exposition ne bouge plus. 0,4 depuis le 2026-12-26 (0,3 avant) : la surface ne porte
+ * plus de reflet blanc (`noSpecular`, `config/layerConfig.ts`), et ce reflet ajoutait 33 % à la Lune et 23 % à Mercure. Le
+ * relèvement leur rend leur clarté, en contraste au lieu d'un voile.
+ */
+export const ADAPTATION_REFERENCE_ALBEDO = 0.4;
 
-/** Plus grand facteur : au-delà, l'image devient plate sans que le sujet gagne en lisibilité. */
-export const MAX_ADAPTATION = 2.5;
+/**
+ * Plus grand facteur. 6 depuis le 2026-12-26 (2,5 avant, mesuré quand le reflet aplatissait l'image) : à 2,5 sans reflet,
+ * Hartley 2 (albédo 0,028) s'affichait à 19 sur 255 ; à 6 le relief se lit et rien ne sature, Mars derrière Déimos compris ;
+ * à 11 le fond du ciel se tache de violet.
+ */
+export const MAX_ADAPTATION = 6;
 
 /** Constante de temps de la transition, en secondes : une visée change, l'œil s'adapte. */
 export const ADAPTATION_TIME_CONSTANT_S = 0.6;

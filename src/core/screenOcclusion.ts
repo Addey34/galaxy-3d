@@ -9,10 +9,10 @@
  * mesure, étoiles retirées).
  *
  * La question posée est géométrique : le segment caméra → point traverse-t-il la sphère d'un
- * corps AVANT d'atteindre le point ? On teste une sphère INSCRITE (le plus petit demi-axe du
- * globe rendu) : un marqueur réellement visible au ras du limbe n'est jamais caché à tort ; seule
- * une bande de l'aplatissement d'une géante peut laisser passer un marqueur qu'elle devrait
- * cacher, ce qui est le moindre des deux défauts.
+ * corps AVANT d'atteindre le point ? Un corps qui a une figure publiée est son ELLIPSOÏDE (2026-12-26), ramené à une sphère
+ * de rayon 1 par une matrice ; les autres, une sphère. Une sphère inscrite dans Éros (34 km sur 11) laissait passer les
+ * marqueurs sur les deux tiers de sa longueur. Un monde irrégulier déborde un peu de son ellipsoïde, dans les deux sens :
+ * il reste au pire un marqueur sur une bosse du limbe.
  */
 
 /** Un corps capable de masquer : son centre et son rayon, dans le repère du monde. */
@@ -23,6 +23,20 @@ export interface SceneOccluder {
   readonly z: number;
   /** Rayon de la sphère inscrite au globe rendu, en unités de scène. */
   readonly radius: number;
+  /**
+   * Matrice 3 × 3 (lignes à la suite) qui mène d'un écart au centre, repère du monde, au repère où l'ellipsoïde du corps est
+   * la sphère unité. Appelée seulement pour un corps assez grand à l'écran ; `null` ou absente, le corps est une sphère.
+   */
+  readonly toUnitSphere?: () => ArrayLike<number> | null;
+}
+
+/** Un occulteur retenu, avec la caméra déjà ramenée dans son repère. */
+interface ActiveOccluder {
+  readonly body: SceneOccluder;
+  readonly m: ArrayLike<number> | null;
+  readonly fx: number;
+  readonly fy: number;
+  readonly fz: number;
 }
 
 /**
@@ -64,13 +78,14 @@ export function segmentBlockedBySphere(
  * corps).
  */
 export class ScreenOcclusion {
-  private _camX = 0;
-  private _camY = 0;
-  private _camZ = 0;
-  private readonly _active: SceneOccluder[] = [];
+  private readonly _active: ActiveOccluder[] = [];
   private _signature = 0;
 
-  /** Résumé de l'ensemble retenu : change dès qu'un occulteur ou la caméra bouge (cache de dessin). */
+  /**
+   * Résumé de ce que chaque occulteur COUVRE à l'écran : sa direction et son rayon apparent, vus de la caméra (cache de
+   * dessin). Jamais une position absolue : un pas de clé de 1e-5 unité de scène vaut 43 km, et s'approcher de Ryugu (900 m)
+   * ne changeait donc rien ; la couche gardait le masque calculé de loin et peignait ses points sur le sol.
+   */
   get signature(): number {
     return this._signature;
   }
@@ -81,10 +96,8 @@ export class ScreenOcclusion {
     occluders: Iterable<SceneOccluder>,
     minAngularRadius = 1e-3
   ): void {
-    this._camX = camera.x;
-    this._camY = camera.y;
-    this._camZ = camera.z;
     this._active.length = 0;
+    let signature = 0;
     for (const o of occluders) {
       const distance = Math.hypot(
         o.x - camera.x,
@@ -94,11 +107,24 @@ export class ScreenOcclusion {
       if (!(o.radius > 0)) continue;
       // La caméra DANS un corps (approche ratée) : il ne masque rien, sinon tout disparaîtrait.
       if (distance <= o.radius) continue;
-      if (o.radius / distance >= minAngularRadius) this._active.push(o);
+      if (o.radius / distance < minAngularRadius) continue;
+      const dx = camera.x - o.x;
+      const dy = camera.y - o.y;
+      const dz = camera.z - o.z;
+      const m = o.toUnitSphere?.() ?? null;
+      const fx = m ? m[0]! * dx + m[1]! * dy + m[2]! * dz : dx / o.radius;
+      const fy = m ? m[3]! * dx + m[4]! * dy + m[5]! * dz : dy / o.radius;
+      const fz = m ? m[6]! * dx + m[7]! * dy + m[8]! * dz : dz / o.radius;
+      const unitDistance = Math.hypot(fx, fy, fz);
+      // Dans l'ellipsoïde sans être dans sa sphère inscrite : même règle, il ne masque rien.
+      if (unitDistance <= 1) continue;
+      this._active.push({ body: o, m, fx, fy, fz });
+      signature +=
+        this._active.length *
+        ((o.x - camera.x + 3 * (o.y - camera.y) + 7 * (o.z - camera.z)) /
+          distance +
+          11 / unitDistance);
     }
-    let signature = camera.x + 3 * camera.y + 7 * camera.z;
-    for (const o of this._active)
-      signature += o.x + 3 * o.y + 7 * o.z + 11 * o.radius;
     this._signature = signature;
   }
 
@@ -112,22 +138,16 @@ export class ScreenOcclusion {
    * EST le centre ou un repère propre (l'étiquette de Mars ne se cache pas derrière Mars).
    */
   hides(x: number, y: number, z: number, except?: string | null): boolean {
-    for (const o of this._active) {
-      if (o.name === except) continue;
-      if (
-        segmentBlockedBySphere(
-          this._camX,
-          this._camY,
-          this._camZ,
-          x,
-          y,
-          z,
-          o.x,
-          o.y,
-          o.z,
-          o.radius
-        )
-      )
+    for (const { body, m, fx, fy, fz } of this._active) {
+      if (body.name === except) continue;
+      const dx = x - body.x;
+      const dy = y - body.y;
+      const dz = z - body.z;
+      const r = body.radius;
+      const tx = m ? m[0]! * dx + m[1]! * dy + m[2]! * dz : dx / r;
+      const ty = m ? m[3]! * dx + m[4]! * dy + m[5]! * dz : dy / r;
+      const tz = m ? m[6]! * dx + m[7]! * dy + m[8]! * dz : dz / r;
+      if (segmentBlockedBySphere(fx, fy, fz, tx, ty, tz, 0, 0, 0, 1))
         return true;
     }
     return false;

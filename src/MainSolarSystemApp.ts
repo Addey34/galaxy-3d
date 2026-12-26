@@ -891,9 +891,9 @@ function wireChrome(): {
     exploHud.setLabelSpace(labelSpace);
     // LES CORPS MASQUENT CE QUI EST DERRIÈRE EUX (ligne 45.8, 2026-10-09). Recomposé à chaque
     // image et partagé par les couches 2D, qui se peignaient par-dessus une planète vue de près
-    // (1 064 pixels de marqueurs d'astéroïdes mesurés sur le sol de Mars). Sphère INSCRITE du
-    // globe rendu : rayon rendu × plus petit demi-axe ; un corps masqué par le tableau ne cache
-    // rien.
+    // (1 064 pixels de marqueurs d'astéroïdes mesurés sur le sol de Mars). L'ellipsoïde du globe
+    // rendu, et sa sphère INSCRITE (rayon rendu × plus petit demi-axe) pour savoir s'il compte à
+    // l'écran ; un corps masqué par le tableau ne cache rien.
     const occlusion = new ScreenOcclusion();
     const occluders: SceneOccluder[] = [];
     const cameraWorld = new Vector3();
@@ -920,6 +920,7 @@ function wireChrome(): {
           y: bodyWorld.y,
           z: bodyWorld.z,
           radius: radius * inscribed,
+          toUnitSphere: () => body.figureToUnitSphere(),
         });
       }
       cameraSystem.camera.getWorldPosition(cameraWorld);

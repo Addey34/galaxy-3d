@@ -78,3 +78,35 @@ describe('le point au sol d’un corps à modèle de forme', () => {
     }
   );
 });
+
+describe('le volume qui cache un marqueur passé derrière un monde modélisé', () => {
+  it('suit le modèle affiché : Éros cache sur toute sa longueur, pas sur sa seule sphère inscrite', async () => {
+    const { object, mesh } = await modelled('eros');
+    object.group.updateWorldMatrix(true, true);
+    const m = object.figureToUnitSphere()!;
+    const center = object.group.getWorldPosition(new THREE.Vector3());
+    const unit = (p: THREE.Vector3): number => {
+      const d = p.clone().sub(center);
+      return Math.hypot(
+        m[0]! * d.x + m[1]! * d.y + m[2]! * d.z,
+        m[3]! * d.x + m[4]! * d.y + m[5]! * d.z,
+        m[6]! * d.x + m[7]! * d.y + m[8]! * d.z
+      );
+    };
+    const half = mesh.geometry
+      .boundingBox!.getSize(new THREE.Vector3())
+      .multiplyScalar(0.5);
+    const axes = [
+      new THREE.Vector3(half.x, 0, 0),
+      new THREE.Vector3(0, half.y, 0),
+      new THREE.Vector3(0, 0, half.z),
+    ];
+    const origin = mesh.localToWorld(new THREE.Vector3());
+    const lengths = axes.map((axis) => {
+      const tip = mesh.localToWorld(axis.clone());
+      expect(unit(tip)).toBeCloseTo(1, 2);
+      return tip.distanceTo(origin);
+    });
+    expect(Math.max(...lengths) / Math.min(...lengths)).toBeGreaterThan(2);
+  });
+});

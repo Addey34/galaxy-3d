@@ -18,13 +18,13 @@ describe('exposition adaptative au corps suivi', () => {
   });
 
   it('monte dans le rapport des albédos, et plus haut que la borne jamais', () => {
-    expect(adaptiveExposureFor(0.2)).toBeCloseTo(1.5, 10);
-    expect(adaptiveExposureFor(0.12)).toBeCloseTo(2.5, 10);
-    expect(adaptiveExposureFor(0.05)).toBe(MAX_ADAPTATION);
+    expect(adaptiveExposureFor(0.2)).toBeCloseTo(2, 10);
+    expect(adaptiveExposureFor(0.1)).toBeCloseTo(4, 10);
+    expect(adaptiveExposureFor(0.03)).toBe(MAX_ADAPTATION);
   });
 
   it('rend plus sombre un corps plus clair : jamais', () => {
-    for (const a of [0.31, 0.5, 0.9, 1.2])
+    for (const a of [0.41, 0.5, 0.9, 1.2])
       expect(adaptiveExposureFor(a)).toBeGreaterThanOrEqual(1);
   });
 
