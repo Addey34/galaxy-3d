@@ -14,7 +14,7 @@ import { cardFr } from '@/i18n/dict-card-fr';
 import { cardPtBR as cardPt } from '@/i18n/dict-card-pt-BR';
 import { ARTICLE_SHAPES } from './articleShapes';
 import publishedOrbits from './publishedOrbits.json';
-import { HAUMEA_OCCULTATION } from './ringStructures';
+import { HAUMEA_OCCULTATION, QUAOAR_OCCULTATION } from './ringStructures';
 import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
@@ -326,7 +326,7 @@ describe('les lieux, les tailles et les orbites', () => {
     says('pluto-family', 6, 2 * radiusKm('nix'));
     says('pluto-family', 8, 2 * radiusKm('hydra'));
     // Trois légendes arrondissent, et le disent (« environ »).
-    expect(2 * radiusKm('quaoar')).toBeCloseTo(1094, 0);
+    expect(Math.abs(2 * radiusKm('quaoar') - 1100)).toBeLessThan(50);
     expect(Math.abs(2 * radiusKm('umbriel') - 1200)).toBeLessThan(50);
     expect(Math.abs(2 * radiusKm('proteus') - 400)).toBeLessThan(30);
   });
@@ -376,8 +376,15 @@ describe('les lieux, les tailles et les orbites', () => {
     );
     expect(Math.abs(away - 13_300)).toBeLessThan(200);
     says('distant-dwarfs', 5, 13_300);
-    // L'anneau (Morgado et al. 2023) est à « presque sept fois et demie » le rayon de Quaoar, dit l'étape d'avant.
-    expect(away / (7.4 * radiusKm('quaoar'))).toBeCloseTo(3.3, 0);
+    // Le plus grand anneau est à « plus de sept fois » le rayon de Quaoar, dit l'étape d'avant ; Weywot, « trois fois plus loin ».
+    const ring = Math.max(...QUAOAR_OCCULTATION.rings.map((r) => r.radiusKm));
+    expect(ring / radiusKm('quaoar')).toBeGreaterThan(7);
+    expect(ring / radiusKm('quaoar')).toBeLessThan(7.5);
+    expect(away / ring).toBeCloseTo(3.3, 0);
+    const hours =
+      (24 * 360) / ARTICLE_SHAPES.get('quaoar')!.rotation.pmRateDegPerDay;
+    expect(hours).toBeGreaterThan(17.5);
+    expect(hours).toBeLessThan(18);
   });
 
   it('Hauméa et ses lunes ont la taille, la distance et la vitesse que la visite donne', () => {

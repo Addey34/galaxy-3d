@@ -1,10 +1,17 @@
 /** Les anneaux dessinés depuis des mesures : profil d'opacité et albédo, pour la scène ET pour les vignettes de partage. */
 import saturnProfile from '@/config/ringProfileSaturn.json';
 import { GLOBE_DISPLAY_RATIO, ringAlbedos } from '@/config/ringPhotometry';
-import { HAUMEA_OCCULTATION, HAUMEA_RING } from '@/config/ringStructures';
 import {
+  HAUMEA_OCCULTATION,
+  HAUMEA_RING,
+  QUAOAR_OCCULTATION,
+  QUAOAR_RINGS,
+} from '@/config/ringStructures';
+import {
+  bandedProfile,
   decodeProfile,
   denseRingIoverF,
+  particlePhase,
   uniformProfile,
   type RingProfile,
 } from '@/core/denseRing';
@@ -22,6 +29,8 @@ export interface MeasuredRing {
   readonly displayRatio: number;
   /** Demi-angle sous lequel le corps voit le Soleil : largeur de la pénombre. */
   readonly sunHalfAngle: number;
+  /** Par combien l'aide d'instrument multiplie la lumière de l'anneau (10 par défaut). */
+  readonly assistedGain?: number;
 }
 
 const SUN_RADIUS_KM = 696_000;
@@ -58,7 +67,22 @@ function haumea(): MeasuredRing {
   };
 }
 
-const RINGS = { saturn, haumea };
+/**
+ * Les deux anneaux de Quaoar, à leur opacité publiée. Leur clarté n'est pas mesurée : chaque grain est supposé renvoyer autant de
+ * lumière que le sol de Quaoar, en gris. L'arc dense de l'anneau extérieur manque : ni sa longueur ni sa place ne sont connues.
+ */
+function quaoar(): MeasuredRing {
+  const albedo = (4 * QUAOAR_OCCULTATION.albedo) / particlePhase(0);
+  return {
+    profile: bandedProfile(QUAOAR_RINGS.span, 1, QUAOAR_RINGS.bands, 64),
+    albedoAt: () => [albedo, albedo, albedo],
+    displayRatio: DISPLAY_LUMINANCE_PER_ALBEDO / 1.5,
+    sunHalfAngle: sunHalfAngle(43.1),
+    assistedGain: 100,
+  };
+}
+
+const RINGS = { saturn, haumea, quaoar };
 
 export function measuredRing(id: string): MeasuredRing {
   if (!(id in RINGS)) throw new Error(`profil d'anneau inconnu : ${id}`);

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T14:51:28.701Z",
+ "generatedAt": "2026-12-26T16:07:30.523Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -12814,7 +12814,7 @@
    "windowClipped": false,
    "target": "50000;",
    "relative": false,
-   "radiusKm": 547.2,
+   "radiusKm": 557.85,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12826,10 +12826,10 @@
     "max": 1113
    },
    "radii": {
-    "mean": 0.8312,
-    "median": 0.6954,
-    "p95": 1.912,
-    "max": 2.033
+    "mean": 0.8154,
+    "median": 0.6821,
+    "p95": 1.875,
+    "max": 1.995
    }
   },
   {
@@ -12841,7 +12841,7 @@
    "windowClipped": false,
    "target": "50000;",
    "relative": false,
-   "radiusKm": 547.2,
+   "radiusKm": 557.85,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12853,10 +12853,10 @@
     "max": 6344
    },
    "radii": {
-    "mean": 3.207,
-    "median": 2.276,
-    "p95": 8.313,
-    "max": 11.59
+    "mean": 3.146,
+    "median": 2.233,
+    "p95": 8.154,
+    "max": 11.37
    }
   },
   {
@@ -12868,7 +12868,7 @@
    "windowClipped": false,
    "target": "50000;",
    "relative": false,
-   "radiusKm": 547.2,
+   "radiusKm": 557.85,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12880,10 +12880,10 @@
     "max": 3049000
    },
    "radii": {
-    "mean": 772.6,
-    "median": 216.6,
-    "p95": 3988,
-    "max": 5572
+    "mean": 757.8,
+    "median": 212.5,
+    "p95": 3912,
+    "max": 5466
    }
   },
   {
@@ -12895,7 +12895,7 @@
    "windowClipped": false,
    "target": "50000;",
    "relative": false,
-   "radiusKm": 547.2,
+   "radiusKm": 557.85,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12907,10 +12907,10 @@
     "max": 13140000
    },
    "radii": {
-    "mean": 11190,
-    "median": 13410,
-    "p95": 23590,
-    "max": 24010
+    "mean": 10970,
+    "median": 13160,
+    "p95": 23140,
+    "max": 23550
    }
   },
   {
@@ -12922,7 +12922,7 @@
    "windowClipped": false,
    "target": "50000;",
    "relative": false,
-   "radiusKm": 547.2,
+   "radiusKm": 557.85,
    "n": 48,
    "uncovered": 0,
    "rejected": 0,
@@ -12936,10 +12936,10 @@
     "max": 1143
    },
    "radii": {
-    "mean": 0.8373,
-    "median": 0.7242,
-    "p95": 1.933,
-    "max": 2.09
+    "mean": 0.8213,
+    "median": 0.7104,
+    "p95": 1.896,
+    "max": 2.05
    }
   },
   {

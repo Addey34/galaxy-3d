@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   PHASE_EXPONENT,
+  bandedProfile,
   coarsenProfile,
   decodeProfile,
   denseRingIoverF,
@@ -97,5 +98,21 @@ describe('profil radial', () => {
     const coarse = coarsenProfile(decodeProfile(file), 2);
     expect([...coarse.transmission]).toEqual([192, 128]);
     expect(coarse).toMatchObject({ firstKm: 1005, stepKm: 20 });
+  });
+
+  it('garde un anneau presque transparent, qu’un octet seul arrondirait d’un tiers', () => {
+    const span = { innerKm: 100, outerKm: 200 };
+    const bands = [
+      { innerKm: 110, outerKm: 120, tau: 0.004 },
+      { innerKm: 150, outerKm: 190, tau: 0.003 },
+    ];
+    const fine = bandedProfile(span, 1, bands, 64);
+    for (const { innerKm, outerKm, tau } of bands)
+      for (const km of [innerKm + 1, outerKm - 1])
+        expect(Math.abs(tauAt(fine, km) / tau - 1)).toBeLessThan(0.02);
+    expect(tauAt(fine, 135)).toBeCloseTo(0, 12);
+    expect(tauAt(coarsenProfile(fine, 2), 170)).toBeCloseTo(0.003, 4);
+    const plain = bandedProfile(span, 1, bands, 1);
+    expect(tauAt(plain, 170) / 0.003).toBeGreaterThan(1.3);
   });
 });

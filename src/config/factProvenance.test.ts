@@ -357,7 +357,7 @@ const DWARF_MOONS = new Set([
 /** Orcus sans Vanth : la masse du système divisée par 1 + 0,16. */
 const ORCUS_KG = 6.32e20 / 1.16;
 const WEYWOT_MASS =
-  'the mass of its satellite, Weywot, to be $(1.485 \\pm 0.360) \\times 10^{18}$ kg';
+  'the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg';
 
 const ARTICLE_VALUES: Record<
   string,
@@ -452,26 +452,6 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
-  'margoti-2026-quaoar': {
-    quaoar: {
-      radiusKm: {
-        value: 547.2,
-        quote: 'equivalent volumetric diameter of 1094.4 +/- 4.6 km',
-      },
-      massKg: {
-        value: massFromDensity(1.76, 547.2),
-        quote: 'density of 1.760 +/- 0.109 g/cm3',
-      },
-      gravity: {
-        value: gravityFromGM(
-          (massFromDensity(1.76, 547.2) * G_SI) / 1e9,
-          547.2
-        ),
-        quote: 'density of 1.760 +/- 0.109 g/cm3',
-      },
-      rotationPeriod: { value: 8.8394, quote: '8.8394 +/- 0.0002 hours' },
-    },
-  },
   'pal-2012-sedna': {
     sedna: { radiusKm: { value: 497.5, quote: '995 +/- 80 km' } },
   },
@@ -559,6 +539,22 @@ const ARTICLE_VALUES: Record<
     },
   },
   'margoti-2026-quaoar-shape': {
+    quaoar: {
+      radiusKm: {
+        value: 1115.7 / 2,
+        quote: 'equivalent radius of 557.8±4.7 km (diameter of 1115.7±',
+      },
+      massKg: {
+        value: massFromDensity(1.663, 1115.7 / 2),
+        quote: 'bulk density of 1.663 ± 0.127 g cm-3',
+      },
+      rotationPeriod: { value: 17.6792, quote: 'P = 17.6792-0.0186 +0.0214 h' },
+      // L'angle entre ce pôle et la normale de l'orbite de la fiche.
+      axialTilt: {
+        value: 19.4 * D2R,
+        quote: '0 = 259.6+00..67 550 0 = 55.1+00..11',
+      },
+    },
     weywot: {
       massKg: { value: 1.485e18, quote: WEYWOT_MASS },
       gravity: {
@@ -1603,6 +1599,16 @@ describe('raisons rédigées : confrontées à leur source', () => {
     expect(jplColumns.length).toBeGreaterThan(4);
   });
 
+  it('l’inclinaison de Quaoar est celle du pôle que l’article ajuste', () => {
+    const { cfg } = bodies.find((b) => b.name === 'quaoar')!;
+    const { poleRaDeg, poleDecDeg } =
+      snapshot.articles['margoti-2026-quaoar-shape'].shapeOf[0]!.rotation;
+    expect(
+      obliquityFromPole([...poleRaDeg, ...poleDecDeg], cfg) -
+        cfg.realData!.axialTilt! / D2R
+    ).toBeCloseTo(0, 1);
+  });
+
   it('une raison qui cite un article en cite les nombres vérifiés', () => {
     // Une fiche qui refuse un chiffre DIT ce que la mesure a donné. Ces nombres sont
     // ceux des citations que `facts:snapshot` a retrouvées mot pour mot dans l'article.
@@ -1612,6 +1618,12 @@ describe('raisons rédigées : confrontées à leur source', () => {
       ].verifiedQuotes.join(' ');
     const cases: [string, FactField, string, string[]][] = [
       ['haumea', 'gravity', 'dunham-2019-haumea', ['1050', '840', '537']],
+      [
+        'quaoar',
+        'gravity',
+        'margoti-2026-quaoar-shape',
+        ['620.7', '546.5', '511.5'],
+      ],
       ['namaka', 'radiusKm', 'rommel-2025-namaka', ['83', '2']],
       ['namaka', 'radiusKm', 'proudfoot-2024-haumea', ['75']],
       ['dysnomia', 'massKg', 'brown-butler-2023', ['1.4']],

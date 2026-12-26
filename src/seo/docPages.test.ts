@@ -62,6 +62,7 @@ import {
   fittedRadiiKm,
   publishedRadiiKm,
 } from '@/config/bodyFigure';
+import { ARTICLE_SHAPES } from '@/config/articleShapes';
 import {
   assertPublishableAlbedoTable,
   type DisplayAlbedoTable,
@@ -1259,17 +1260,29 @@ describe('/methodology : la dette de relecture des traductions est DITE (ligne 2
 describe('/methodology : les globes sont les ellipsoïdes publiés (ligne 45.3)', () => {
   const bodies = flattenBodies(CELESTIAL_CONFIG);
   const flattened = [...bodies].filter(
-    // Un corps à modèle de forme montre son MAILLAGE : l'ellipsoïde n'est que sa sphère de repli.
+    // Un corps à modèle de forme montre son MAILLAGE : l'ellipsoïde n'est que sa sphère de repli. Une forme tirée d'un article
+    // n'est pas du noyau NAIF, que la phrase nomme.
     ([name, cfg]) =>
-      !cfg.model && bodyFigure(name, cfg.realData?.radiusKm) !== null
+      !cfg.model &&
+      !ARTICLE_SHAPES.has(name) &&
+      bodyFigure(name, cfg.realData?.radiusKm) !== null
   ).length;
   const [a, , c] = publishedRadiiKm('saturn')!;
+  const bodiesWord = {
+    en: 'bodies',
+    fr: 'corps',
+    es: 'cuerpos',
+    'pt-BR': 'corpos',
+  };
 
   it.each(methodology.map((p) => [p.locale, p] as const))(
     '%s : le nombre de corps et l’aplatissement de Saturne sont ceux du code',
     (locale, page) => {
       expect(flattened).toBeGreaterThan(10);
-      expect(page.body).toContain(` ${flattened} `);
+      // Avec son mot : un nombre seul se trouve toujours ailleurs dans la page.
+      expect(page.body).toContain(
+        ` ${flattened} ${bodiesWord[locale as keyof typeof bodiesWord]} `
+      );
       // « 9.80% » en anglais, « 9,80 % » ailleurs : l'usage typographique de chaque langue.
       const value = formatQuantity((100 * (a - c)) / a, locale);
       expect(page.body).toContain(locale === 'en' ? `${value}%` : `${value} %`);

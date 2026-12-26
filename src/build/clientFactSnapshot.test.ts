@@ -85,6 +85,8 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
           'body',
           ...(shapeOf![i]!.lockedTo ? ['lockedTo'] : []),
           'occultation',
+          // Une période trop incertaine pour dater la face (Quaoar) : la fiche le dit.
+          ...(shapeOf![i]!.periodErrorHours ? ['periodErrorHours'] : []),
           'radiiKm',
           'rotation',
         ]);

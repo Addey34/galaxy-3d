@@ -12,7 +12,12 @@ import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies } from './catalog';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
 import { measuredRing } from './measuredRing';
-import { HAUMEA_OCCULTATION, HAUMEA_RING } from './ringStructures';
+import {
+  HAUMEA_OCCULTATION,
+  HAUMEA_RING,
+  QUAOAR_OCCULTATION,
+  QUAOAR_RINGS,
+} from './ringStructures';
 import snapshot from './factSources.snapshot.json';
 
 /**
@@ -27,8 +32,11 @@ const rotation = PUBLISHED_ROTATIONS.get('haumea')!;
 const radii = figureRadiiKm('haumea')!;
 const DEG = Math.PI / 180;
 
-/** Hauméa vue de la Terre à cet instant : la direction du regard, et la date où la lumière est partie. */
-function seenFromEarth(iso: string): {
+/** Le corps vu de la Terre à cet instant : la direction du regard, et la date où la lumière est partie. */
+function seenFromEarth(
+  iso: string,
+  body = 'haumea'
+): {
   sight: THREE.Vector3;
   left: Date;
   distanceAu: number;
@@ -38,7 +46,7 @@ function seenFromEarth(iso: string): {
   let left = at;
   let sight = new THREE.Vector3();
   for (let i = 0; i < 3; i++) {
-    sight = horizons.getHeliocentricAU('haumea', left)!.clone().sub(earth);
+    sight = horizons.getHeliocentricAU(body, left)!.clone().sub(earth);
     left = new Date(at.getTime() - sight.length() * 499_004.784);
   }
   return { sight: sight.clone().normalize(), left, distanceAu: sight.length() };
@@ -55,12 +63,16 @@ function sky(sight: THREE.Vector3): {
 }
 
 /** Demi-axes (km) de la silhouette, et angle de position du PETIT (degrés, du nord vers l'est, à 180 près), comme l'article. */
-function limb(iso: string): { major: number; minor: number; angle: number } {
-  const { sight, left } = seenFromEarth(iso);
+function limb(
+  iso: string,
+  body = 'haumea'
+): { major: number; minor: number; angle: number } {
+  const { sight, left } = seenFromEarth(iso, body);
+  const rotation = PUBLISHED_ROTATIONS.get(body)!;
   const pole = ephemeris.getPublishedPole(rotation, left);
   const long = ephemeris.getPublishedMeridian(rotation, left);
   const axes = [long, pole.clone().cross(long), pole];
-  const [a, b, c] = radii;
+  const [a, b, c] = figureRadiiKm(body)!;
   const { north, east } = sky(sight);
   let nn = 0;
   let ne = 0;
@@ -214,6 +226,104 @@ describe('l’anneau d’Hauméa', () => {
     expect(declared!.innerRadius * realData!.radiusKm!).toBeGreaterThan(
       radii[0]
     );
+  });
+});
+
+describe('Quaoar le 9 août 2022', () => {
+  const { shapeOf, verifiedQuotes } =
+    snapshot.articles['margoti-2026-quaoar-shape'];
+  const rings = snapshot.articles['pereira-2023-quaoar-rings'];
+  const quotes = verifiedQuotes.join(' ');
+  const model = PUBLISHED_ROTATIONS.get('quaoar')!;
+  const { seenAt } = shapeOf[0]!.occultation;
+  const { sight, left, distanceAu } = seenFromEarth(seenAt, 'quaoar');
+
+  it('est à la distance de l’article, et montre l’ovale mesuré ce jour-là par une autre équipe : demi-grand axe 579,5 ± 4 km', () => {
+    expect(Math.abs(distanceAu - 41.983157)).toBeLessThan(0.001);
+    const { major } = limb(seenAt, 'quaoar');
+    expect(Math.abs(major - 579.5)).toBeLessThan(4);
+    // Les trois autres lectures de la phase publiée manquent l'ovale de plus de trois erreurs : celle du petit axe, et les deux qui
+    // la placent dans la lumière reçue plutôt qu'à l'horloge de Quaoar.
+    const quarter = 90 / model.model.pmRateDegPerDay;
+    const lightTime = (distanceAu * 499.004784) / 86_400;
+    for (const days of [quarter, lightTime, quarter + lightTime]) {
+      const turned = new Date(Date.parse(seenAt) + days * 86_400_000);
+      const other = limb(turned.toISOString(), 'quaoar').major;
+      expect(Math.abs(other - 579.5), `${days}`).toBeGreaterThan(12);
+    }
+  });
+
+  it('a le bout de son grand axe là où la figure 4 de l’article le marque, à l’erreur publiée près', () => {
+    // Lu sur la figure : 287 km à l'est et 217 km au nord du centre.
+    const long = ephemeris.getPublishedMeridian(model, left);
+    const pole = ephemeris.getPublishedPole(model, left);
+    const { north, east } = sky(sight);
+    const [a] = figureRadiiKm('quaoar')!;
+    const side = long.dot(sight) < 0 ? a : -a;
+    const marked = { east: 287, north: 217 };
+    const at = (turnDeg: number): number => {
+      const end = long.clone().applyAxisAngle(pole, turnDeg * DEG);
+      return Math.hypot(
+        side * end.dot(east) - marked.east,
+        side * end.dot(north) - marked.north
+      );
+    };
+    const best = Array.from({ length: 181 }, (_, i) => i - 90).reduce((x, y) =>
+      at(y) < at(x) ? y : x
+    );
+    expect(at(best)).toBeLessThan(40);
+    expect(Math.abs(best)).toBeLessThan(15.4);
+  });
+
+  it('a une période trop incertaine pour dater sa face : un tour d’erreur en moins de deux ans, comme la page Méthode le dit', () => {
+    const { periodErrorHours } = ARTICLE_SHAPES.get('quaoar')!;
+    expect(quotes).toContain(`+${periodErrorHours}`);
+    expect(60 * periodErrorHours!).toBeCloseTo(1.3, 1);
+    const turnsPerDay = model.model.pmRateDegPerDay / 360;
+    const perDay = 360 * turnsPerDay * ((periodErrorHours! * turnsPerDay) / 24);
+    expect(360 / perDay).toBeLessThan(730);
+    expect(360 / perDay).toBeGreaterThan(365);
+    // La forme rivale tourne deux fois plus vite.
+    const rival = snapshot.articles['margoti-2026-quaoar'].verifiedQuotes
+      .join(' ')
+      .match(/([\d.]+) \+\/- [\d.]+ hours/)![1];
+    expect(24 / turnsPerDay / Number(rival)).toBeCloseTo(2, 2);
+    expect(quotes).toContain('37 stellar occultation events');
+  });
+
+  it('a les anneaux du relevé, à moins de 1 % d’opacité vus de face', () => {
+    expect(rings.ringOf).toEqual(
+      QUAOAR_OCCULTATION.rings.map((r) => ({ body: 'quaoar', ...r }))
+    );
+    const { profile, albedoAt } = measuredRing('quaoar');
+    for (const { radiusKm, widthKm, tau } of QUAOAR_OCCULTATION.rings) {
+      const half =
+        widthKm.reduce((sum: number, w) => sum + w, 0) / widthKm.length / 2;
+      expect(tauAt(profile, radiusKm)).toBeCloseTo(tau, 4);
+      expect(slantOpacity(tau, 1)).toBeLessThan(0.01);
+      expect(tauAt(profile, radiusKm - half - 2)).toBeCloseTo(0, 12);
+      expect(tauAt(profile, radiusKm + half + 2)).toBeCloseTo(0, 12);
+      // Chaque grain renvoie autant que le sol : la lumière est l'albédo fois la part de ciel couverte.
+      const mu = Math.sin(20 * DEG);
+      const [grey] = albedoAt(radiusKm);
+      const view = { phaseDeg: 0, mu, mu0: mu, lit: true };
+      expect(denseRingIoverF(grey, tau, view) / (tau / mu)).toBeCloseTo(
+        QUAOAR_OCCULTATION.albedo,
+        2
+      );
+    }
+    const [published] = snapshot.articles['margoti-2026-quaoar-shape'].albedoOf;
+    expect(published!.value).toBe(QUAOAR_OCCULTATION.albedo);
+  });
+
+  it('les porte dans son équateur, loin de lui, dans le rayon de sa fiche', () => {
+    const { realData, ring } = flattenBodies(CELESTIAL_CONFIG).get('quaoar')!;
+    expect(QUAOAR_RINGS.planetRadiusKm).toBe(realData!.radiusKm);
+    expect(ring!.innerRadius).toBeGreaterThan(4);
+    // L'inclinaison mesurée sur les anneaux ce jour-là : 20,0 degrés ; l'axe retenu depuis en est à 2.
+    const pole = ephemeris.getPublishedPole(model, left);
+    const tilt = Math.abs(Math.asin(pole.dot(sight)) / DEG);
+    expect(Math.abs(tilt - 20)).toBeLessThan(3);
   });
 });
 

@@ -44,8 +44,31 @@ export function rotationFromOccultation({
     pole[0] * node[1] - pole[1] * node[0],
   ];
   const toEarth = direction(raDeg, decDeg).map((x) => -x);
-  const w =
-    Math.atan2(dot(toEarth, east), dot(toEarth, node)) / DEG - longAxisLagDeg;
+  return rotationFromPhase({
+    poleRaDeg,
+    poleDecDeg,
+    periodHours,
+    seenAt,
+    phaseDeg:
+      Math.atan2(dot(toEarth, east), dot(toEarth, node)) / DEG - longAxisLagDeg,
+    tdbMinusUtcSeconds,
+    distanceAu,
+  });
+}
+
+/**
+ * Le même modèle quand l'angle W du grand axe, compté du nœud de l'UAI, est connu à `seenAt`. `distanceAu` dit de quelle horloge :
+ * donnée, c'est la lumière REÇUE à cet instant, partie plus tôt ; absente, c'est l'horloge du corps lui-même (Quaoar).
+ */
+export function rotationFromPhase({
+  poleRaDeg,
+  poleDecDeg,
+  periodHours,
+  seenAt,
+  phaseDeg,
+  tdbMinusUtcSeconds,
+  distanceAu = 0,
+}) {
   // La lumière vue ce jour-là avait quitté le corps `distanceAu` plus tôt.
   const days =
     Date.parse(seenAt) / 86_400_000 +
@@ -54,7 +77,7 @@ export function rotationFromOccultation({
     distanceAu * LIGHT_DAYS_PER_AU -
     J2000_JD;
   const rate = (360 * 24) / periodHours;
-  const atJ2000 = (((w - rate * days) % 360) + 360) % 360;
+  const atJ2000 = (((phaseDeg - rate * days) % 360) + 360) % 360;
   return {
     poleRaDeg: [poleRaDeg],
     poleDecDeg: [poleDecDeg],

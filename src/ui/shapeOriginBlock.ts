@@ -1,5 +1,5 @@
 /**
- * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU d'un corps qu'une étoile a révélé (Hauméa et Hi'iaka, `config/articleShapes.ts`), et ce
+ * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU d'un corps qu'une étoile a révélé (Hauméa, Quaoar et leurs lunes, `config/articleShapes.ts`), et ce
  * qu'on ne sait pas : le sens de la rotation de l'une, l'axe de l'autre. Avec, pour un anneau presque noir, la vue assistée : éteinte à chaque changement de corps et
  * à la fermeture de la fiche, comme celle de l'anneau de Jupiter (`ringBlock`).
  */
@@ -47,12 +47,16 @@ export function setupShapeOriginBlock(
   };
   /** L'anneau se charge à l'approche : la case n'apparaît qu'avec lui. */
   const offer = (): void => {
-    const gain = denseRing()?.assistedGain;
-    ring.hidden = gain === undefined;
-    if (gain !== undefined)
-      labelText.textContent = t('bi.shapeOrigin.assisted', {
-        gain: String(gain),
-      });
+    const drawn = denseRing();
+    ring.hidden = !drawn;
+    if (!drawn) return;
+    labelText.textContent = t(
+      drawn.faint ? 'bi.shapeOrigin.assistedRings' : 'bi.shapeOrigin.assisted',
+      { gain: String(drawn.assistedGain) }
+    );
+    ringNote.textContent = t(
+      drawn.faint ? 'bi.shapeOrigin.faintRings' : 'bi.shapeOrigin.ring'
+    );
   };
   const render = (): void => {
     const shape = shown ? ARTICLE_SHAPES.get(shown) : undefined;
@@ -63,7 +67,9 @@ export function setupShapeOriginBlock(
         ? 'bi.shapeOrigin.locked'
         : shape.assumedPoleOf
           ? 'bi.shapeOrigin.assumed'
-          : 'bi.shapeOrigin',
+          : shape.periodErrorHours
+            ? 'bi.shapeOrigin.lostPhase'
+            : 'bi.shapeOrigin',
       {
         date: formatIsoDay(
           shape.occultation.seenAt.slice(0, 10),
@@ -72,7 +78,6 @@ export function setupShapeOriginBlock(
         ),
       }
     );
-    ringNote.textContent = t('bi.shapeOrigin.ring');
     offer();
   };
   assisted.addEventListener('change', () =>

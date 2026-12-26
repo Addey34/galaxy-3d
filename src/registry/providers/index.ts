@@ -61,7 +61,6 @@ import collyer2026Weywot from './collyer-2026-weywot.json';
 import margoti2026QuaoarShape from './margoti-2026-quaoar-shape.json';
 import sickafoose2019Vanth from './sickafoose-2019-vanth.json';
 import kiss2019Gonggong from './kiss-2019-gonggong.json';
-import margoti2026Quaoar from './margoti-2026-quaoar.json';
 import pal2012Sedna from './pal-2012-sedna.json';
 import kiss2016Nereid from './kiss-2016-nereid.json';
 import brown2010Orcus from './brown-2010-orcus.json';
@@ -144,7 +143,6 @@ export const FACT_SOURCE_PROVIDERS = {
   'margoti-2026-quaoar-shape': asFactSource(margoti2026QuaoarShape),
   'sickafoose-2019-vanth': asFactSource(sickafoose2019Vanth),
   'kiss-2019-gonggong': asFactSource(kiss2019Gonggong),
-  'margoti-2026-quaoar': asFactSource(margoti2026Quaoar),
   'pal-2012-sedna': asFactSource(pal2012Sedna),
   'kiss-2016-nereid': asFactSource(kiss2016Nereid),
   'brown-2010-orcus': asFactSource(brown2010Orcus),

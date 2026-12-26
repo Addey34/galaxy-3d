@@ -6034,13 +6034,6 @@
         "density of 1.760 +/- 0.109 g/cm3",
         "8.8394 +/- 0.0002 hours",
         "we derive a geometric albedo of pV = 0.125 +/- 0.038"
-      ],
-      "albedoOf": [
-        {
-          "body": "quaoar",
-          "value": 0.125,
-          "quote": "we derive a geometric albedo of pV = 0.125 +/- 0.038"
-        }
       ]
     },
     "pal-2012-sedna": {
@@ -6195,7 +6188,90 @@
       "url": "https://arxiv.org/abs/2610.30494",
       "retrieved": "2026-12-26",
       "verifiedQuotes": [
-        "the mass of its satellite, Weywot, to be $(1.485 \\pm 0.360) \\times 10^{18}$ kg"
+        "jointly modeling 37 stellar occultation events and two photometric datasets",
+        "a = 620.7-2.8 +3.3 km and b = 546.5-5.6 +6.0 km, and a polar semi-axis c = 511.5-5.5 +5.3 km",
+        "P = 17.6792-0.0186 +0.0214 h",
+        "W0 = 5.4+1155..47",
+        "0 = 259.6+00..67 550 0 = 55.1+00..11",
+        "2022-08-09 06:34 UTC as our reference date",
+        "equivalent radius of 557.8±4.7 km (diameter of 1115.7±",
+        "bulk density of 1.663 ± 0.127 g cm-3",
+        "provides an albedo of 0.111 ± 0.012",
+        "the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg"
+      ],
+      "albedoOf": [
+        {
+          "body": "quaoar",
+          "value": 0.111,
+          "quote": "provides an albedo of 0.111 ± 0.012"
+        }
+      ],
+      "shapeOf": [
+        {
+          "body": "quaoar",
+          "radiiKm": [
+            620.7,
+            546.5,
+            511.5
+          ],
+          "periodErrorHours": 0.0214,
+          "occultation": {
+            "seenAt": "2022-08-09T06:34:00Z"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              259.6
+            ],
+            "poleDecDeg": [
+              55.1
+            ],
+            "pmDeg": 206.7427,
+            "pmRateDegPerDay": 488.70989638,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
+    "kiss-2026-quaoar": {
+      "url": "https://arxiv.org/abs/2612.08295",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "making it the least mechanically demanding candidate for long-term preservation among the tested nonhydrostatic models"
+      ]
+    },
+    "pereira-2023-quaoar-rings": {
+      "url": "https://arxiv.org/abs/2304.09237",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "The orbital radius of Q1R is refined to a value of 4, 057 ± 6 km",
+        "provide a typical width of 80-100 km",
+        "optical depth of 0.003 (and, thus, an equivalent width of 0.3 km)",
+        "with a radius of 2, 520 ± 20 km",
+        "This new ring has a typical width of 10 km and a normal optical depth of 0.004",
+        "(FWHM) of 5 km and a peak normal optical depth of 0.4",
+        "an arc length with a 70% chance of falling between 18",
+        "Quaoar was at a geocentric distance of 41.983157 au"
+      ],
+      "ringOf": [
+        {
+          "body": "quaoar",
+          "name": "Q2R",
+          "radiusKm": 2520,
+          "widthKm": [
+            10
+          ],
+          "tau": 0.004
+        },
+        {
+          "body": "quaoar",
+          "name": "Q1R",
+          "radiusKm": 4057,
+          "widthKm": [
+            80,
+            100
+          ],
+          "tau": 0.003
+        }
       ]
     },
     "nasa-titan": {

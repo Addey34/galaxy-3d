@@ -77,6 +77,11 @@ export interface RingProfile {
   readonly stepKm: number;
   /** Un octet par pas : 255 = vide. */
   readonly transmission: Uint8Array;
+  /**
+   * Les octets sont ceux d'un anneau `depthScale` fois plus épais (1 par défaut). Un octet ne sait pas dire 0,997 : sans cela, les
+   * anneaux de Quaoar seraient arrondis d'un tiers.
+   */
+  readonly depthScale?: number;
 }
 
 export function decodeProfile(file: {
@@ -110,6 +115,28 @@ export function uniformProfile(
   };
 }
 
+/** Des bandes séparées par du vide, chacune d'opacité constante (Quaoar). */
+export function bandedProfile(
+  { innerKm, outerKm }: { innerKm: number; outerKm: number },
+  stepKm: number,
+  bands: readonly { innerKm: number; outerKm: number; tau: number }[],
+  depthScale: number
+): RingProfile {
+  const firstKm = innerKm + stepKm / 2;
+  const at = (km: number): number =>
+    bands.find((b) => km >= b.innerKm && km <= b.outerKm)?.tau ?? 0;
+  return {
+    firstKm,
+    stepKm,
+    transmission: Uint8Array.from(
+      { length: Math.round((outerKm - innerKm) / stepKm) },
+      (_, i) =>
+        Math.round(255 * Math.exp(-depthScale * at(firstKm + i * stepKm)))
+    ),
+    depthScale,
+  };
+}
+
 /** Bords du disque dessiné : un demi-pas autour du premier et du dernier. */
 export function profileSpan(profile: RingProfile): {
   innerKm: number;
@@ -135,6 +162,7 @@ export function coarsenProfile(
     out[i] = Math.round(sum / factor);
   }
   return {
+    ...profile,
     firstKm: firstKm + ((factor - 1) / 2) * stepKm,
     stepKm: stepKm * factor,
     transmission: out,
@@ -150,5 +178,5 @@ export function tauOfByte(byte: number): number {
 export function tauAt(profile: RingProfile, km: number): number {
   const byte =
     profile.transmission[Math.round((km - profile.firstKm) / profile.stepKm)];
-  return byte === undefined ? 0 : tauOfByte(byte);
+  return byte === undefined ? 0 : tauOfByte(byte) / (profile.depthScale ?? 1);
 }

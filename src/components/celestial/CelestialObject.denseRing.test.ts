@@ -191,6 +191,32 @@ describe('anneaux denses', () => {
     obj.dispose();
   });
 
+  it('ajoute la lumière d’un anneau presque transparent au lieu de la multiplier par son opacité', async () => {
+    for (const [name, faint] of [
+      ['haumea', false],
+      ['quaoar', true],
+    ] as const) {
+      const obj = make(name);
+      await load(obj);
+      const ring = layer(obj, 'ring');
+      const { depthScale = 1 } = measuredRing(name).profile;
+      expect(obj.denseRing!.faint, name).toBe(faint);
+      expect(depthScale > 1, name).toBe(faint);
+      expect(compile(ring).uniforms['uDenseDepthScale']!.value).toBe(
+        depthScale
+      );
+      const { blending, blendSrc, blendDst } =
+        ring.material as THREE.MeshStandardMaterial;
+      expect(blending === THREE.CustomBlending, name).toBe(faint);
+      if (faint)
+        expect([blendSrc, blendDst]).toEqual([
+          THREE.OneFactor,
+          THREE.OneMinusSrcAlphaFactor,
+        ]);
+      obj.dispose();
+    }
+  });
+
   it('donne à la caméra la face que le Soleil éclaire', () => {
     const obj = make();
     obj.group.position.set(300, 0, 0);

@@ -20,8 +20,14 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0x9c8873",
-    "fallbackColor": "0x4f453d",
-    "visualRadius": 0.086,
+    "fallbackColor": "0x4a4139",
+    "ring": {
+      "bodyName": "quaoar-ring",
+      "innerRadius": 4.5084,
+      "outerRadius": 7.3532,
+      "profile": "quaoar"
+    },
+    "visualRadius": 0.0876,
     "description": {
       "en": "A large Kuiper Belt object that surprised astronomers in 2023 with a system of rings orbiting far beyond the distance where rings should be stable; its moon Weywot may be responsible for keeping them from collapsing.",
       "fr": "Un grand objet de la ceinture de Kuiper qui a surpris les astronomes en 2023 : un système d’anneaux en orbite bien au-delà de la distance où des anneaux sont censés rester stables ; sa lune Weywot pourrait les empêcher de s’effondrer.",
@@ -39,39 +45,32 @@
   "facts": {
     "radiusKm": {
       "value": {
-        "$diameterKm": 1094.4
+        "$diameterKm": 1115.7
       },
-      "source": "margoti-2026-quaoar",
+      "source": "margoti-2026-quaoar-shape",
       "method": "derived",
-      "uncertainty": 2.3,
+      "uncertainty": 4.7,
       "detail": "volumetricRadiusFromDiameter"
     },
     "massKg": {
       "value": {
-        "$density": 1.76,
+        "$density": 1.663,
         "$radiusKm": {
-          "$diameterKm": 1094.4
+          "$diameterKm": 1115.7
         }
       },
-      "source": "margoti-2026-quaoar",
+      "source": "margoti-2026-quaoar-shape",
       "method": "derived",
       "detail": "massFromDensity"
     },
     "gravity": {
-      "value": {
-        "$massKg": {
-          "$density": 1.76,
-          "$radiusKm": {
-            "$diameterKm": 1094.4
-          }
-        },
-        "$radiusKm": {
-          "$diameterKm": 1094.4
-        }
-      },
-      "source": "margoti-2026-quaoar",
-      "method": "derived",
-      "detail": "gravityFromMass"
+      "published": false,
+      "reason": {
+        "en": "Surface gravity has no single value on an egg-shaped body: its three semi-axes are 620.7, 546.5 and 511.5 km (Margoti et al. 2026).",
+        "fr": "La gravité de surface n'a pas de valeur unique sur un corps en forme d'œuf : ses trois demi-axes font 620,7, 546,5 et 511,5 km (Margoti et al. 2026).",
+        "es": "La gravedad en la superficie no tiene un valor único en un cuerpo con forma de huevo: sus tres semiejes miden 620,7, 546,5 y 511,5 km (Margoti et al. 2026).",
+        "pt-BR": "A gravidade na superfície não tem um valor único num corpo em forma de ovo: os seus três semieixos medem 620,7, 546,5 e 511,5 km (Margoti et al. 2026)."
+      }
     },
     "meanTempC": {
       "published": false,
@@ -90,22 +89,19 @@
       "detail": "confirmedSatellites"
     },
     "rotationPeriod": {
-      "value": 8.8394,
-      "source": "margoti-2026-quaoar",
+      "value": 17.6792,
+      "source": "margoti-2026-quaoar-shape",
       "method": "measured",
-      "uncertainty": 0.0002
+      "uncertainty": 0.0214
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 19.4,
+      "source": "margoti-2026-quaoar-shape",
+      "method": "derived"
     }
   },
   "notes": {
-    "a": "Éléments osculateurs JPL Horizons BARYCENTRIQUES exactement à cette époque (COMMAND '50000;', CENTER=500@0, TLIST=2451545.0), par `pnpm ephemeris:small-body --center 500@0`. Barycentriques car mesuré meilleur au-delà de Neptune (cf. `OrbitalElements.barycentric`)."
+    "a": "Éléments osculateurs JPL Horizons BARYCENTRIQUES exactement à cette époque (COMMAND '50000;', CENTER=500@0, TLIST=2451545.0), par `pnpm ephemeris:small-body --center 500@0`. Barycentriques car mesuré meilleur au-delà de Neptune (cf. `OrbitalElements.barycentric`).",
+    "ring": "Rayons rapportés aux 557,85 km de la fiche ; les anneaux viennent de l'occultation du 2022-08-09 (`articles.pereira-2023-quaoar-rings` du relevé), la forme, l'axe et la phase de `articles.margoti-2026-quaoar-shape`. La face montrée aujourd'hui est arbitraire : la période est trop incertaine."
   }
 }

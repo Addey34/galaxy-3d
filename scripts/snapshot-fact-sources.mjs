@@ -30,6 +30,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 import {
   rotationFromOccultation,
+  rotationFromPhase,
   rotationLockedTo,
 } from './lib/occultation-rotation.mjs';
 import {
@@ -1379,13 +1380,6 @@ const ARTICLES = {
       '8.8394 +/- 0.0002 hours',
       'we derive a geometric albedo of pV = 0.125 +/- 0.038',
     ],
-    albedoOf: [
-      {
-        body: 'quaoar',
-        value: 0.125,
-        quote: 'we derive a geometric albedo of pV = 0.125 +/- 0.038',
-      },
-    ],
   },
   'pal-2012-sedna': {
     arxiv: '1204.0899',
@@ -1504,11 +1498,80 @@ const ARTICLES = {
       },
     ],
   },
-  // Sa masse : le balancement de Quaoar, mesuré par trente-sept étoiles cachées.
+  // QUAOAR EN ŒUF (2026-12-26). Trente-sept passages devant une étoile et les courbes de lumière, ajustés ensemble : trois demi-axes et
+  // un jour de 17,7 h. Le balancement de Quaoar y donne aussi la masse de Weywot. L'angle publié est celui du GRAND axe dans la
+  // lumière partie de Quaoar : les deux autres lectures (petit axe, ou sans temps de lumière) ne rendent pas la figure 4.
   'margoti-2026-quaoar-shape': {
-    arxiv: '2610.30494',
+    arxivPdf: '2610.30494v1',
     quotes: [
-      'the mass of its satellite, Weywot, to be $(1.485 \\pm 0.360) \\times 10^{18}$ kg',
+      'jointly modeling 37 stellar occultation events and two photometric datasets',
+      'a = 620.7-2.8 +3.3 km and b = 546.5-5.6 +6.0 km, and a polar semi-axis c = 511.5-5.5 +5.3 km',
+      'P = 17.6792-0.0186 +0.0214 h',
+      // Les titres de la figure 2. Le tableau 3 porte « 53.1 ± 0.1 » : une coquille, la distribution y est centrée sur 55,1.
+      'W0 = 5.4+1155..47',
+      '0 = 259.6+00..67 550 0 = 55.1+00..11',
+      '2022-08-09 06:34 UTC as our reference date',
+      'equivalent radius of 557.8±4.7 km (diameter of 1115.7±',
+      'bulk density of 1.663 ± 0.127 g cm-3',
+      'provides an albedo of 0.111 ± 0.012',
+      'the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg',
+    ],
+    albedoOf: [
+      {
+        body: 'quaoar',
+        value: 0.111,
+        quote: 'provides an albedo of 0.111 ± 0.012',
+      },
+    ],
+    shapeOf: [
+      {
+        body: 'quaoar',
+        radiiKm: [620.7, 546.5, 511.5],
+        poleRaDeg: 259.6,
+        poleDecDeg: 55.1,
+        periodHours: 17.6792,
+        periodErrorHours: 0.0214,
+        phaseDeg: 5.4,
+        seenAt: '2022-08-09T06:34:00Z',
+        tdbMinusUtcSeconds: 69.184,
+      },
+    ],
+  },
+  // LA FORME RIVALE : un globe aplati qui tourne deux fois plus vite demande moins de résistance au sol. Rien ne tranche encore.
+  'kiss-2026-quaoar': {
+    arxiv: '2612.08295',
+    quotes: [
+      'making it the least mechanically demanding candidate for long-term preservation among the tested nonhydrostatic models',
+    ],
+  },
+  // SES DEUX ANNEAUX, vus le même jour depuis Hawaï (2026-12-26). L'arc dense de l'anneau extérieur n'a ni longueur ni place connues.
+  'pereira-2023-quaoar-rings': {
+    arxivPdf: '2304.09237v2',
+    quotes: [
+      'The orbital radius of Q1R is refined to a value of 4, 057 ± 6 km',
+      'provide a typical width of 80-100 km',
+      'optical depth of 0.003 (and, thus, an equivalent width of 0.3 km)',
+      'with a radius of 2, 520 ± 20 km',
+      'This new ring has a typical width of 10 km and a normal optical depth of 0.004',
+      '(FWHM) of 5 km and a peak normal optical depth of 0.4',
+      'an arc length with a 70% chance of falling between 18',
+      'Quaoar was at a geocentric distance of 41.983157 au',
+    ],
+    ringOf: [
+      {
+        body: 'quaoar',
+        name: 'Q2R',
+        radiusKm: 2520,
+        widthKm: [10],
+        tau: 0.004,
+      },
+      {
+        body: 'quaoar',
+        name: 'Q1R',
+        radiusKm: 4057,
+        widthKm: [80, 100],
+        tau: 0.003,
+      },
     ],
   },
   // Les satellites de deux cibles de missions (2026-10-04). La page de NASA Science est lue par
@@ -1805,7 +1868,7 @@ function colourOf(id, article) {
  * vérifiées (les milliers y portent une virgule). L'angle du méridien, lui, se calcule (`lib/occultation-rotation.mjs`).
  */
 function measuredShape(id, article) {
-  const digits = article.quotes.join(' | ').replace(/(\d),(\d{3})/g, '$1$2');
+  const digits = article.quotes.join(' | ').replace(/(\d), ?(\d{3})/g, '$1$2');
   const cited = (value) => {
     if (!digits.includes(String(value)))
       throw new Error(`${id} : ${value} absent des citations`);
@@ -1818,8 +1881,8 @@ function measuredShape(id, article) {
     out.occultationOf = article.occultationOf;
   }
   if (article.ringOf) {
-    for (const { body: _body, ...ring } of article.ringOf)
-      Object.values(ring).forEach(cited);
+    for (const { body: _body, name: _name, ...ring } of article.ringOf)
+      Object.values(ring).flat().forEach(cited);
     out.ringOf = article.ringOf;
   }
   if (article.shapeOf)
@@ -1857,6 +1920,26 @@ function measuredShape(id, article) {
               ),
               pmQuadDegPerDay2: 0,
             },
+          };
+        }
+        if (rest.phaseDeg !== undefined) {
+          const { periodErrorHours, seenAt, ...phase } = rest;
+          [
+            phase.poleRaDeg,
+            phase.poleDecDeg,
+            phase.periodHours,
+            periodErrorHours,
+            phase.phaseDeg,
+          ].forEach(cited);
+          return {
+            body,
+            radiiKm,
+            periodErrorHours,
+            occultation: { seenAt },
+            rotation: rotationFromPhase({
+              ...phase,
+              seenAt,
+            }),
           };
         }
         cited(longAxisLagDeg);
