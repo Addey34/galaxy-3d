@@ -418,12 +418,17 @@ export default class CelestialObject {
     Logger.info(`[CelestialObject] Created "${name}"`);
   }
 
-  /** Distance de visite caméra par mode (source : catalogue). */
   /** L'anneau de poussière rendu par diffusion, s'il y en a un (`ui/ringBlock` en lit le relevé). */
   get dustRing(): DustRing | undefined {
     return this._dustRing;
   }
 
+  /** L'anneau rendu depuis des mesures, une fois chargé (lu par la fiche d'Hauméa). */
+  get denseRing(): DenseRing | undefined {
+    return this._denseRing;
+  }
+
+  /** Distance de visite caméra par mode (source : catalogue). */
   get cameraDistance(): CameraDistance | undefined {
     const configured = this.config.cameraDistance;
     if (!configured) return undefined;
@@ -1370,6 +1375,27 @@ export default class CelestialObject {
     return this._proceduralRingPending;
   }
 
+  /**
+   * L'anneau d'un corps SANS texture (Hauméa, en teinte unie) : aucun chargement d'image ne l'entraîne. Il attend que la caméra
+   * approche, et un échec se retente à un rythme qui ralentit.
+   */
+  private _loadRingAlone(camera: THREE.Camera, maxRadii: number): void {
+    if (!this.config.ring || this._denseRing || this._proceduralRingPending)
+      return;
+    const failed = this._ringFailure;
+    if (
+      failed &&
+      isTileRetryPending(failed.at, failed.failures, performance.now())
+    )
+      return;
+    const radius = this.config.radius * this._scaleFactor;
+    this.group.getWorldPosition(this._lodWorldPos);
+    if (camera.position.distanceTo(this._lodWorldPos) > maxRadii * radius)
+      return;
+    void this._loadRing();
+  }
+  private _ringFailure: { at: number; failures: number } | null = null;
+
   private async _buildProceduralRing(id: string): Promise<void> {
     if (this._proceduralRing || this._dustRing || this._denseRing) return;
     try {
@@ -1382,13 +1408,12 @@ export default class CelestialObject {
       if (measured) {
         const { applyDenseRing } = await import('./denseRing');
         if (this._disposed || this._denseRing) return;
-        const { figure } = this;
         this._denseRing = applyDenseRing(measured.profile, {
           ring: ringMesh as THREE.Mesh,
           surface: this.layers.get('surface') as THREE.Mesh | undefined,
           radius: this.config.radius,
           radiusKm: planetRadiusKm,
-          flattening: figure ? figure.a / figure.c : 1,
+          figure: this.figure,
         });
         ringMesh.visible = true;
         return;
@@ -1418,6 +1443,10 @@ export default class CelestialObject {
       material.emissiveIntensity = 0.6;
       material.needsUpdate = true;
     } catch {
+      this._ringFailure = {
+        at: performance.now(),
+        failures: (this._ringFailure?.failures ?? 0) + 1,
+      };
       Logger.warn(`[CelestialObject] Procedural ring failed for ${this.name}`);
     }
   }
@@ -1989,7 +2018,11 @@ export default class CelestialObject {
     // Le modèle de forme a son propre LOD, indépendant des textures : les corps modélisés n'en
     // ont pas, et le garde ci-dessous les aurait privés de tout changement de niveau.
     if (this.config.model && camera && this.group) this._updateModelLOD(camera);
-    if (!this._hasTextures || !camera || !this.group) return;
+    if (!camera || !this.group) return;
+    if (!this._hasTextures) {
+      this._loadRingAlone(camera, maxNormalizedDistance);
+      return;
+    }
 
     this.group.getWorldPosition(this._lodWorldPos);
     const distance = camera.position.distanceTo(this._lodWorldPos);

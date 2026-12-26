@@ -6,6 +6,7 @@ import {
   DATED_ROTATION_BODIES,
   PUBLISHED_ROTATIONS,
 } from '@/config/datedRotation';
+import { ARTICLE_SHAPES } from '@/config/articleShapes';
 import {
   MAP_FRAMES,
   PUBLISHED_ROTATION_BODIES,
@@ -430,9 +431,11 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
 
   it('chaque modèle est celui du noyau relevé, termes périodiques compris', () => {
     expect([...PUBLISHED_ROTATIONS.keys()].sort()).toEqual(
-      [...PUBLISHED_ROTATION_BODIES].sort()
+      [...PUBLISHED_ROTATION_BODIES, ...ARTICLE_SHAPES.keys()].sort()
     );
     for (const [name, { model, angles }] of PUBLISHED_ROTATIONS) {
+      // Hauméa n'est pas au noyau : `articleShapes.test.ts` la confronte à son occultation.
+      if (ARTICLE_SHAPES.has(name)) continue;
       const { rotation, system } = published[name]!;
       // Ida et Lutetia sont écrites dans le repère de leur carte : Horizons les confronte ci-dessous.
       if (name in MAP_FRAMES) continue;

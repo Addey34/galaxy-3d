@@ -60,6 +60,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/labAtmosphereChart.ts': 'labAtmosphereView',
   'ui/placesBlock.ts': 'cardBlocks',
   'ui/ringBlock.ts': 'cardBlocks',
+  'ui/shapeOriginBlock.ts': 'cardBlocks',
   'ui/paletteSearch.ts': 'paletteSearch',
   'ui/exoplanetCard.ts': 'exoplanetCard',
   // Table des méthodes, partagée par la fiche du ciel et l'exploration d'un système : elle part avec eux.

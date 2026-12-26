@@ -4305,6 +4305,16 @@
               "type": "boolean",
               "const": true
             },
+            "ring": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[^$]"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
             "model": {
               "type": "object",
               "propertyNames": {

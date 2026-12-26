@@ -22,6 +22,12 @@
     "color": "0xe58f7a",
     "fallbackColor": "0x8a8a8b",
     "imaginedRelief": true,
+    "ring": {
+      "bodyName": "haumea-ring",
+      "innerRadius": 2.8221,
+      "outerRadius": 2.9098,
+      "profile": "haumea"
+    },
     "visualRadius": 0.123,
     "description": {
       "en": "It spins in under 4 hours, the fastest of any large body in the Solar System, which has stretched it into an egg shape. In 2017 it became the first trans-Neptunian object found to have a ring.",
@@ -38,20 +44,16 @@
   },
   "facts": {
     "radiusKm": {
-      "value": 780,
-      "published": false,
-      "reason": {
-        "en": "Haumea is too elongated for a single radius: the occultation measured an elliptical limb of 1704 km by 1138 km, and its longest axis is at least 2322 km (Ortiz et al. 2017).",
-        "fr": "Haumea est trop allongée pour un rayon unique : l'occultation a mesuré un limbe elliptique de 1704 km sur 1138 km, et son axe le plus long fait au moins 2322 km (Ortiz et al. 2017).",
-        "es": "Haumea es demasiado alargada para un radio único: la ocultación midió un limbo elíptico de 1704 km por 1138 km, y su eje más largo mide al menos 2322 km (Ortiz et al. 2017).",
-        "pt-BR": "Haumea é alongada demais para um raio único: a ocultação mediu um limbo elíptico de 1704 km por 1138 km, e o seu eixo mais longo tem pelo menos 2322 km (Ortiz et al. 2017)."
-      }
+      "value": 798,
+      "source": "proudfoot-2024-haumea",
+      "method": "derived",
+      "detail": "volumetricRadius"
     },
     "massKg": {
-      "value": 4.006e+21,
-      "source": "ragozzine-brown-2009-haumea",
+      "value": 3.95244e+21,
+      "source": "proudfoot-2024-haumea",
       "method": "measured",
-      "uncertainty": 40000000000000000000
+      "uncertainty": 11000000000000000000
     },
     "gravity": {
       "published": false,
@@ -79,14 +81,9 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "value": 126,
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 87.1,
+      "source": "proudfoot-2024-haumea",
+      "method": "derived"
     },
     "rotationPeriod": {
       "value": 3.9154,
@@ -96,6 +93,7 @@
     }
   },
   "notes": {
-    "a": "Éléments osculateurs JPL Horizons BARYCENTRIQUES exactement à cette époque (COMMAND '136108;', CENTER=500@0, TLIST=2451545.0), par `pnpm ephemeris:small-body --center 500@0`. Barycentriques car mesuré meilleur au-delà de Neptune (cf. `OrbitalElements.barycentric`)."
+    "a": "Éléments osculateurs JPL Horizons BARYCENTRIQUES exactement à cette époque (COMMAND '136108;', CENTER=500@0, TLIST=2451545.0), par `pnpm ephemeris:small-body --center 500@0`. Barycentriques car mesuré meilleur au-delà de Neptune (cf. `OrbitalElements.barycentric`).",
+    "ring": "Rayons rapportés aux 798 km de la fiche ; la forme, l'axe, la phase et l'anneau viennent de l'occultation du 2017-01-21 (`articles.ortiz-2017-haumea-shape` du relevé). Le SENS de rotation n'est pas mesuré : celui des lunes est supposé."
   }
 }

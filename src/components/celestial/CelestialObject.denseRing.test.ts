@@ -13,12 +13,10 @@ import { measuredRing } from '@/config/measuredRing';
  * LES ANNEAUX DE SATURNE DANS LA SCÈNE : posés une fois, sur l'anneau ET sur le globe qu'ils ombrent, libérés avec le
  * corps. Le nuanceur se chaîne par remplacement de texte : il est joué ici sur les vraies sources de three.js.
  */
-const saturn = flattenBodies({ bodies: CELESTIAL_CONFIG.bodies }).get(
-  'saturn'
-)!;
+const bodies = flattenBodies({ bodies: CELESTIAL_CONFIG.bodies });
 let system: TextureSystem;
-const make = (): CelestialObject =>
-  new CelestialObject(system, saturn, 'saturn', {
+const make = (name = 'saturn'): CelestialObject =>
+  new CelestialObject(system, bodies.get(name)!, name, {
     addUpdatable: () => {},
     removeUpdatable: () => {},
   } as unknown as AnimationSystem);
@@ -73,13 +71,10 @@ describe('anneaux denses', () => {
     const texture = onRing.uniforms['uDenseProfile']!
       .value as THREE.DataTexture;
     expect(onGlobe.uniforms['uDenseProfile']!.value).toBe(texture);
-    // Le Soleil et la planète du globe sont ceux de l'anneau, par référence : mis à jour une seule fois par image.
-    for (const name of [
-      'uRingSunDir',
-      'uRingPlanetCenter',
-      'uRingPlanetRadius',
-    ])
-      expect(onGlobe.uniforms[name], name).toBe(onRing.uniforms[name]);
+    // Aucune position du monde : à 43 UA la simple précision les fausse d'un demi-rayon d'Hauméa.
+    expect(onRing.fragmentShader).toContain('normalize( vViewPosition )');
+    expect(onRing.fragmentShader).not.toMatch(/vRingWorldPos[^;]*uDense/);
+    expect(onGlobe.vertexShader).toContain('vDenseLocal = transformed');
 
     const freed = vi.fn();
     texture.addEventListener('dispose', freed);
@@ -117,6 +112,83 @@ describe('anneaux denses', () => {
     expect(at(133_600)[3]).toBe(255); // lacune d'Encke : vide
     expect(at(105_000)[3]).toBeLessThan(64); // anneau B : presque opaque
     expect(at(105_000)[0]).toBeGreaterThan(at(80_000)[0]! * 3); // B plus clair que C
+  });
+
+  it('l’ombre du globe est celle de son ellipsoïde, dans le sens où il est tourné', async () => {
+    const obj = make('haumea');
+    const { a, b, c } = obj.figure!;
+    expect(a).toBeGreaterThan(b);
+    expect(b).toBeGreaterThan(c);
+    await load(obj);
+    const ring = layer(obj, 'ring');
+    const uniforms = compile(ring).uniforms;
+    const sun = new THREE.Vector3(3, 2, 1);
+    for (const turn of [0, 0.7]) {
+      obj.setSurfaceRotation(turn);
+      obj.group.updateMatrixWorld(true);
+      obj.update(0, sun, true);
+      const toSphere = uniforms['uDenseToSphere']!.value as THREE.Matrix3;
+      // Les bouts des trois axes du globe, lus dans le repère de l'anneau, tombent sur la sphère de rayon 1.
+      const surface = layer(obj, 'surface');
+      const toRing = ring
+        .getWorldQuaternion(new THREE.Quaternion())
+        .invert()
+        .multiply(surface.getWorldQuaternion(new THREE.Quaternion()));
+      for (const tip of [
+        new THREE.Vector3(a, 0, 0),
+        new THREE.Vector3(0, c, 0),
+        new THREE.Vector3(0, 0, b),
+      ])
+        expect(
+          tip.applyQuaternion(toRing).applyMatrix3(toSphere).length()
+        ).toBeCloseTo(1, 6);
+      // Le même Soleil dans les deux repères : même hauteur au-dessus du plan.
+      const onRing = uniforms['uDenseSun']!.value as THREE.Vector3;
+      const globe = compile(surface).uniforms;
+      expect(
+        (globe['uDenseGlobeSun']!.value as THREE.Vector3).dot(
+          globe['uDenseGlobeNormal']!.value as THREE.Vector3
+        )
+      ).toBeCloseTo(onRing.z, 6);
+      expect(Math.abs(onRing.z)).toBeGreaterThan(0.01);
+    }
+    obj.dispose();
+  });
+
+  it('un corps sans texture charge son anneau à l’approche seulement', async () => {
+    const obj = make('haumea');
+    const ring = layer(obj, 'ring');
+    obj.group.updateMatrixWorld(true);
+    const camera = new THREE.PerspectiveCamera();
+    const radius = bodies.get('haumea')!.radius;
+    camera.position.set(0, 0, 300 * radius);
+    await obj.updateLODTextures(camera);
+    await Promise.resolve();
+    expect(
+      (obj as unknown as { _proceduralRingPending?: unknown })
+        ._proceduralRingPending
+    ).toBeUndefined();
+    camera.position.set(0, 0, 200 * radius);
+    await obj.updateLODTextures(camera);
+    await vi.waitFor(() => expect(ring.visible).toBe(true));
+    obj.dispose();
+  });
+
+  it('la vue assistée éclaire l’anneau du gain annoncé, et le rend à sa clarté', async () => {
+    const obj = make('haumea');
+    expect(obj.denseRing).toBeUndefined();
+    await load(obj);
+    const light = compile(layer(obj, 'ring')).uniforms['uDenseSunLight']!
+      .value as THREE.Vector3;
+    const real = light.clone();
+    obj.denseRing!.setAssisted(true);
+    expect(light.length() / real.length()).toBeCloseTo(
+      obj.denseRing!.assistedGain,
+      6
+    );
+    obj.denseRing!.setAssisted(false);
+    expect(light.equals(real)).toBe(true);
+    obj.dispose();
   });
 
   it('donne à la caméra la face que le Soleil éclaire', () => {

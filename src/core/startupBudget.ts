@@ -423,9 +423,14 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "le profil radial d'un anneau GÉNÉRÉ depuis une structure publiée (prototype GAL-PLANETARY-RINGS-001) : calcul pur `core/ringProfile`, données `config/ringStructures` et texture, importés par `CelestialObject._loadRing` seulement pour un corps dont `ring.profile` est déclaré. Jamais au démarrage.",
   },
   {
+    chunk: 'ringStructures',
+    reason:
+      "les mesures publiées des anneaux (`config/ringStructures`), partagées par `proceduralRing` et `denseRing` (l'anneau d'Hauméa y lit son occultation). Elles partent avec eux, jamais au démarrage.",
+  },
+  {
     chunk: 'denseRing',
     reason:
-      "les anneaux de Saturne rendus depuis des mesures : profil d'opacité de Voyager 2 (`config/ringProfileSaturn.json`), albédo calé sur Hubble (`config/ringPhotometry`), lumière (`core/denseRing`) et nuanceur, importés par `CelestialObject._buildProceduralRing` seulement pour une structure qui déclare `measured`, une fois la rafale du démarrage passée.",
+      "les anneaux de Saturne et d'Hauméa rendus depuis des mesures (`config/measuredRing`) : profil d'opacité de Voyager 2 (`config/ringProfileSaturn.json`), albédo calé sur Hubble (`config/ringPhotometry`), occultation d'Hauméa, lumière (`core/denseRing`) et nuanceur, importés par `CelestialObject._buildProceduralRing` seulement pour une structure qui déclare `measured`, une fois la rafale du démarrage passée.",
   },
   {
     chunk: 'dustRing',

@@ -94,6 +94,7 @@ export const cardEn = {
     'half the published equatorial diameter',
   'detail.volumetricRadiusFromDiameter':
     'half the published volume-equivalent diameter',
+  'detail.volumetricRadius': 'radius of a sphere of the same volume',
   'detail.itokawaPublishedMass':
     'published mass quoted in the database notes; the database GM of 2.1e-9 km³/s² does not match it',
   'detail.gravityFromSystemMass':
@@ -886,6 +887,12 @@ export const cardEn = {
   'ed.unavailable':
     'The observation of {date} could not be loaded: the one of {shown} stays on screen.',
   'ed.announce': 'Observation of {date} shown',
+  // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
+  'bi.shapeOrigin':
+    'This world passed in front of a star on {date}: its axis and ring were measured that night, and its shape too, with the help of the way its brightness varies. Which way it spins is not known: Galaxy turns it the way its moons go round.',
+  'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',
+  'bi.shapeOrigin.ring':
+    'Its ring sends back very little light, and the picture shows it as dark as it is. This instrument aid brightens it so you can see it.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'The ground',
   'im.measured': 'Measured colour',

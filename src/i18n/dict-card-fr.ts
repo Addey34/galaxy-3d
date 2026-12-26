@@ -86,6 +86,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'detail.equatorialRadiusFromDiameter': 'moitié du diamètre équatorial publié',
   'detail.volumetricRadiusFromDiameter':
     'moitié du diamètre équivalent en volume publié',
+  'detail.volumetricRadius': 'rayon d’une sphère de même volume',
   'detail.itokawaPublishedMass':
     'masse publiée citée dans les notes de la base ; le GM de 2,1e-9 km³/s² de la base ne lui correspond pas',
   'detail.gravityFromSystemMass':
@@ -868,6 +869,12 @@ export const cardFr: Record<CardMessageKey, string> = {
   'ed.unavailable':
     'L’observation du {date} n’a pas pu être chargée : celle du {shown} reste affichée.',
   'ed.announce': 'Observation du {date} affichée',
+  // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
+  'bi.shapeOrigin':
+    'Ce monde est passé devant une étoile le {date} : son axe et son anneau ont été mesurés cette nuit-là, et sa forme aussi, à l’aide des variations de son éclat. Le sens de sa rotation n’est pas connu : Galaxy le fait tourner dans le sens de ses lunes.',
+  'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',
+  'bi.shapeOrigin.ring':
+    'Son anneau renvoie très peu de lumière, et l’image le montre aussi sombre qu’il l’est. Cette aide d’instrument l’éclaircit pour qu’on puisse le voir.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'Aspect du sol',
   'im.measured': 'Couleur mesurée',

@@ -16,11 +16,10 @@
  *
  * Usage : pnpm schema:generate [--only tour]
  *
- * `--only <nom>` n'écrit que `<nom>.schema.json` (lot 58). Mesuré le 2026-10-19 : trois lancements
- * complets de suite ont échoué à froid sur « transport invoke timed out after 60000ms » en
- * chargeant `entity.ts` et ses fournisseurs, un fichier JSON différent à chaque fois, alors que
- * seul le schéma des visites avait changé. Ce délai est celui du transport SSR de Vite, pas un
- * réglage de ce script.
+ * `--only <nom>` n'écrit que `<nom>.schema.json` (lot 58).
+ *
+ * `watch: null` n'est pas décoratif : sans lui Vite surveille tout le dossier, `.cache` et ses dizaines de Go compris, et le
+ * script échouait à froid sur « transport invoke timed out after 60000ms ». Mesuré le 2026-12-26 : 0,6 s avec.
  */
 import { writeFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
@@ -53,7 +52,7 @@ if (selected.length === 0) {
 const server = await createServer({
   configFile: false,
   appType: 'custom',
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@': resolve(process.cwd(), 'src') } },
   // Rien à pré-empaqueter ici : sans cela le scanner d'esbuild part sur un chemin absolu
   // Windows et crache une trace inutile alors que le chargement SSR, lui, aboutit.

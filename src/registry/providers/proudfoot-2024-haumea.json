@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "proudfoot-2024-haumea",
+  "role": "fact-source",
+  "publisher": "Proudfoot et al.",
+  "title": "Beyond Point Masses. III. Detecting Haumea's Nonspherical Gravitational Field",
+  "url": "https://arxiv.org/abs/2403.12782",
+  "kind": "article",
+  "journal": "The Planetary Science Journal 5, 69",
+  "published": "2024",
+  "doi": "10.3847/PSJ/ad26e9",
+  "accessed": "2026-12-26"
+}

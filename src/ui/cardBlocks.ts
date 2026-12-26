@@ -30,6 +30,7 @@ import type { ObservationActions } from './observationAccess';
 import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
 import { setupRingBlock } from './ringBlock';
+import { setupShapeOriginBlock } from './shapeOriginBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
 import { setupSurfaceMeasureBlock } from './surfaceMeasureBlock';
 
@@ -54,5 +55,6 @@ export function setupCardBlocks(
   setupObservationBlock(api, bodyInfo, openCraft, observation);
   setupSurfaceEditionsBlock(api, bodyInfo);
   setupImaginedReliefBlock(api, bodyInfo);
+  setupShapeOriginBlock(api, bodyInfo);
   setupSurfaceMeasureBlock(api, bodyInfo, observation);
 }

@@ -17,7 +17,6 @@
 
 /** Image brute non compressée — ce que produit `sharp(...).raw()`. */
 import { measuredRing } from '@/config/measuredRing';
-import { GLOBE_DISPLAY_RATIO } from '@/config/ringPhotometry';
 import {
   coarsenProfile,
   denseRingIoverF,
@@ -78,6 +77,8 @@ export interface RingRender {
   innerRadius: number;
   /** Rayon externe, en rayons du corps. */
   outerRadius: number;
+  /** Rapport d'affichage du globe, que reçoit l'anneau (`MeasuredRing.displayRatio`). */
+  displayRatio: number;
   /** Profondeur optique normale et albédo linéaire à un rayon (en rayons du corps). */
   at(radius: number): {
     tau: number;
@@ -85,16 +86,21 @@ export interface RingRender {
   };
 }
 
-/** Pas du profil sur la vignette : 260 km, un pixel du rendu au double. */
-const RING_STEPS_PER_PIXEL = 26;
+/** Un pixel du rendu au double, en rayons du corps : 260 km pour Saturne. */
+const RING_PIXEL_RADII = 260 / 60_268;
 
 /** L'anneau mesuré d'un corps (`config/measuredRing`), celui que dessine aussi la scène 3D. */
 export function cardRing(ring: BodyRingVisual): RingRender {
-  const { profile, albedoAt } = measuredRing(ring.profile);
-  const coarse = coarsenProfile(profile, RING_STEPS_PER_PIXEL);
+  const { profile, albedoAt, displayRatio } = measuredRing(ring.profile);
+  // Un anneau au profil plus grossier que le pixel (Hauméa) garde le sien.
+  const coarse = coarsenProfile(
+    profile,
+    Math.max(1, Math.round((RING_PIXEL_RADII * ring.radiusKm) / profile.stepKm))
+  );
   return {
     innerRadius: ring.innerRadius,
     outerRadius: ring.outerRadius,
+    displayRatio,
     at: (radius) => ({
       tau: tauAt(coarse, radius * ring.radiusKm),
       albedo: albedoAt(radius * ring.radiusKm),
@@ -303,7 +309,7 @@ export function renderSphere(
             );
             const sunlit = alongSun < 0 ? smoothstep(0.99, 1.01, perpDist) : 1;
             // Le mélange multiplie par l'opacité : on écrit la luminance de la matière.
-            const scale = (GLOBE_DISPLAY_RATIO * sunlit) / ringAlpha;
+            const scale = (ring.displayRatio * sunlit) / ringAlpha;
             const light = denseRingIoverF(1, tau, {
               phaseDeg: (Math.acos(LIGHT[2]) * 180) / Math.PI,
               mu: sinTilt,

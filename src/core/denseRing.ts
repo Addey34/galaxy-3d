@@ -95,6 +95,21 @@ export function decodeProfile(file: {
   };
 }
 
+/** Un anneau dont on ne connaît que l'opacité moyenne : la même transmission à chaque pas. */
+export function uniformProfile(
+  { innerKm, outerKm }: { innerKm: number; outerKm: number },
+  stepKm: number,
+  tau: number
+): RingProfile {
+  return {
+    firstKm: innerKm + stepKm / 2,
+    stepKm,
+    transmission: new Uint8Array(Math.round((outerKm - innerKm) / stepKm)).fill(
+      Math.round(255 * Math.exp(-tau))
+    ),
+  };
+}
+
 /** Bords du disque dessiné : un demi-pas autour du premier et du dernier. */
 export function profileSpan(profile: RingProfile): {
   innerKm: number;

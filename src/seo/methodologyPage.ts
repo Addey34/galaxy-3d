@@ -20,13 +20,16 @@ import {
   forEachBody,
   ILLUSTRATIVE_SURFACES,
 } from '@/config/catalog';
+import { ARTICLE_SHAPES } from '@/config/articleShapes';
 import { measuredRing } from '@/config/measuredRing';
+import { HAUMEA_OCCULTATION } from '@/config/ringStructures';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import {
   INTERSTELLAR_OBJECTS,
   INTERSTELLAR_WINDOW_YEARS,
 } from '@/config/interstellar';
 import { SMALL_BODY_ELEMENTS } from '@/config/smallBodies';
+import { formatIsoDay } from '@/core/dateText';
 import { OBLIQUITY_RAD } from '@/core/frames';
 import { ORBIT_SAMPLE_WARP_MIN_ECCENTRICITY } from '@/core/orbitPath';
 import { SQRT_K } from '@/core/ScaleService';
@@ -794,6 +797,18 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   const ringStepKm = measuredRing('saturn').profile.stepKm;
   if (saturnRadii === null)
     throw new Error('methodology : rayons de Saturne absents du relevé');
+  // Hauméa, connue par une étoile qu'elle a cachée : ses demi-axes, la date et son anneau.
+  const haumea = ARTICLE_SHAPES.get('haumea')!;
+  const haumeaAxes = haumea.radiiKm.map((r) => exact(r, locale)).join(' × ');
+  const haumeaNight = formatIsoDay(
+    haumea.occultation.seenAt.slice(0, 10),
+    locale,
+    INTL_LOCALE[locale]
+  );
+  const haumeaRing = {
+    width: exact(HAUMEA_OCCULTATION.widthKm, locale),
+    radius: exact(HAUMEA_OCCULTATION.radiusKm, locale),
+  };
 
   // Les corps dont l'ellipsoïde est AJUSTÉ au relief livré (Cérès) : le noyau NAIF ne les
   // décrit pas tels que la mission les a mesurés. Nommés, avec leurs demi-axes, lus dans
@@ -855,6 +870,11 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         fr: `Les anneaux de Saturne sont dessinés à partir de mesures, pas d’une image. La lumière qu’ils laissent passer, tous les ${ringStepKm} km, est celle que Voyager 2 a relevée le 26 août 1981 pendant que l’étoile Delta Scorpii passait derrière eux. Leur luminosité et leur couleur sont calées sur les mesures de Hubble de Salo et French (2010), une valeur par anneau. La scène calcule ensuite la lumière renvoyée vers la caméra sur chaque face, éclairée ou non, et les ombres que le globe et les anneaux se font l’un à l’autre. Ce qui manque : la lumière diffusée plusieurs fois dans les anneaux, leur sursaut d’éclat quand le Soleil est juste derrière vous, et leurs grumeaux et bords légèrement ovales, qu’une seule coupe ne peut pas montrer.`,
         es: `Los anillos de Saturno se dibujan a partir de mediciones, no de una imagen. La luz que dejan pasar, cada ${ringStepKm} km, es la que registró la Voyager 2 el 26 de agosto de 1981 mientras la estrella Delta Scorpii pasaba por detrás. Su brillo y su color se ajustan a las mediciones del Hubble de Salo y French (2010), un valor por anillo. La escena calcula después la luz enviada hacia la cámara en cada cara, iluminada o no, y las sombras que el globo y los anillos se proyectan entre sí. Lo que falta: la luz dispersada varias veces dentro de los anillos, su aumento repentino de brillo cuando el Sol está justo detrás de usted, y sus grumos y bordes ligeramente ovalados, que un solo corte no puede mostrar.`,
         'pt-BR': `Os anéis de Saturno são desenhados a partir de medições, não de uma imagem. A luz que deixam passar, a cada ${ringStepKm} km, é a que a Voyager 2 registrou em 26 de agosto de 1981 enquanto a estrela Delta Scorpii passava por trás deles. O brilho e a cor são ajustados às medições do Hubble de Salo e French (2010), um valor por anel. A cena calcula depois a luz enviada para a câmera em cada face, iluminada ou não, e as sombras que o globo e os anéis projetam um no outro. O que falta: a luz espalhada várias vezes dentro dos anéis, o aumento repentino de brilho quando o Sol está bem atrás de você, e seus grumos e bordas levemente ovais, que um único corte não pode mostrar.`,
+      })}</p><p>${L({
+        en: `Haumea is not in that kernel: no spacecraft has been there. Its three semi-axes (${haumeaAxes} km), its axis and its ring come from ${haumeaNight}, when it passed in front of a star, and from the way its brightness varies as it turns (Ortiz et al. 2017). The ring is drawn ${haumeaRing.width} km wide at ${haumeaRing.radius} km from the centre, grey and the same all the way round, because only its average opacity and brightness are published. Which way Haumea spins is not measured: Galaxy turns it the way its moons go round. Its rotation period is known so closely that the face shown drifts from the real one by about one degree a year at most since that night.`,
+        fr: `Hauméa n’est pas dans ce noyau : aucune sonde n’y est allée. Ses trois demi-axes (${haumeaAxes} km), son axe et son anneau viennent du ${haumeaNight}, quand elle est passée devant une étoile, et des variations de son éclat quand elle tourne (Ortiz et al. 2017). L’anneau est dessiné large de ${haumeaRing.width} km, à ${haumeaRing.radius} km du centre, gris et le même tout autour, car seules son opacité et sa luminosité moyennes sont publiées. Le sens de rotation d’Hauméa n’est pas mesuré : Galaxy la fait tourner dans le sens de ses lunes. Sa période est connue si finement que la face montrée s’écarte de la vraie d’environ un degré par an au plus depuis cette nuit-là.`,
+        es: `Haumea no está en ese núcleo: ninguna sonda ha ido allí. Sus tres semiejes (${haumeaAxes} km), su eje y su anillo proceden del ${haumeaNight}, cuando pasó por delante de una estrella, y de las variaciones de su brillo al girar (Ortiz et al. 2017). El anillo se dibuja con ${haumeaRing.width} km de ancho, a ${haumeaRing.radius} km del centro, gris e igual en toda su vuelta, porque solo se han publicado su opacidad y su brillo medios. El sentido de rotación de Haumea no está medido: Galaxy la hace girar en el sentido de sus lunas. Su período se conoce con tanta precisión que la cara mostrada se aparta de la real alrededor de un grado al año como máximo desde esa noche.`,
+        'pt-BR': `Haumea não está nesse núcleo: nenhuma sonda foi até lá. Seus três semieixos (${haumeaAxes} km), seu eixo e seu anel vêm de ${haumeaNight}, quando ela passou na frente de uma estrela, e das variações do seu brilho ao girar (Ortiz et al. 2017). O anel é desenhado com ${haumeaRing.width} km de largura, a ${haumeaRing.radius} km do centro, cinza e igual em toda a volta, porque só foram publicados sua opacidade e seu brilho médios. O sentido de rotação de Haumea não foi medido: a Galaxy a faz girar no sentido de suas luas. Seu período é conhecido com tanta precisão que a face mostrada se afasta da real em cerca de um grau por ano, no máximo, desde aquela noite.`,
       })}</p>`
     )
   );

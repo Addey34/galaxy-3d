@@ -28,6 +28,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
+import { rotationFromOccultation } from './lib/occultation-rotation.mjs';
 import {
   CACHE_DIR,
   assertEveryUrlDated,
@@ -1295,9 +1296,16 @@ const ARTICLES = {
     arxiv: '2211.07987',
     quotes: ['P = 15.8 d', 'the rotation of Eris is tidally locked'],
   },
-  'ragozzine-brown-2009-haumea': {
-    arxivPdf: '0903.4213v1',
-    quotes: ['Haumea Mass 4.006 ± 0.040 1021 kg'],
+  // Remplace depuis le 2026-12-26 Ragozzine et Brown 2009, dont une erreur de signe dans les positions des lunes faussait le plan
+  // de leurs orbites (l'inclinaison de 126 degrés que la fiche portait en venait) : cet article la trouve et la corrige.
+  'proudfoot-2024-haumea': {
+    arxivPdf: '2403.12782v1',
+    quotes: [
+      'MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)',
+      'we use a volumetric radius of 798 km',
+      "find Haumea's obliquity to be 87.1",
+      'a sign error in their listed RA offsets',
+    ],
   },
   'brown-2013-makemake': {
     arxiv: '1304.1041',
@@ -1415,6 +1423,51 @@ const ARTICLES = {
         body: 'haumea',
         value: 0.51,
         quote: 'a geometric albedo of 0.51 $\\pm$ 0.02',
+      },
+    ],
+  },
+  // La FORME, l'axe et l'anneau d'Hauméa (2026-12-26), dans le texte complet : l'occultation du 21 janvier 2017.
+  'ortiz-2017-haumea-shape': {
+    arxivPdf: '2006.03113v1',
+    quotes: [
+      'semi-axes of the ellipsoid, a=1,161 ± 30 km, b=852 ± 4 km and c= 513 ± 16 km',
+      'the pole orientation with J2000 equatorial coordinates (285.1°,-10.6°) rather than',
+      "Haumea's rotation period (3.915341 ± 0.000005 h)",
+      'the a-axis was turned to us during the occultation',
+      'near the predicted time (~3:09 UT)',
+      `14h 12m 03s.2034, = +16° 33' 58".642`,
+      'the known distance of Haumea from Earth (50.4847 AU)',
+      'a ring of opacity 0.5, width 70 km and radius',
+      "At about 2,287 km from Haumea's center",
+      "Haumea's equator should also be observed under the angle 13.8°",
+      'I/F~0.09 for a 70 km wide ring',
+    ],
+    shapeOf: [
+      {
+        body: 'haumea',
+        radiiKm: [1161, 852, 513],
+        occultation: {
+          poleRaDeg: 285.1,
+          poleDecDeg: -10.6,
+          periodHours: 3.915341,
+          seenAt: '2017-01-21T03:09:00Z',
+          tdbMinusUtcSeconds: 69.184,
+          star: {
+            raDeg: (14 + 12 / 60 + 3.2034 / 3600) * 15,
+            decDeg: 16 + 33 / 60 + 58.642 / 3600,
+          },
+          distanceAu: 50.4847,
+        },
+      },
+    ],
+    ringOf: [
+      {
+        body: 'haumea',
+        radiusKm: 2287,
+        widthKm: 70,
+        apparentOpacity: 0.5,
+        openingDeg: 13.8,
+        ioverF: 0.09,
       },
     ],
   },
@@ -1581,6 +1634,37 @@ function colourOf(id, article) {
   });
 }
 
+/**
+ * La forme et l'anneau qu'un article publie : chaque nombre recopié doit se lire dans l'une de ses citations vérifiées (les
+ * milliers y portent une virgule), et l'angle du méridien, lui, se calcule (`lib/occultation-rotation.mjs`).
+ */
+function measuredShape(id, article) {
+  const digits = article.quotes.join(' | ').replace(/(\d),(\d{3})/g, '$1$2');
+  const cited = (value) => {
+    if (!digits.includes(String(value)))
+      throw new Error(`${id} : ${value} absent des citations`);
+  };
+  const shapes = article.shapeOf.map(({ body, radiiKm, occultation }) => {
+    for (const value of [
+      ...radiiKm,
+      occultation.poleRaDeg,
+      occultation.poleDecDeg,
+      occultation.periodHours,
+      occultation.distanceAu,
+    ])
+      cited(value);
+    return {
+      body,
+      radiiKm,
+      occultation,
+      rotation: rotationFromOccultation(occultation),
+    };
+  });
+  for (const { body: _body, ...ring } of article.ringOf)
+    Object.values(ring).forEach(cited);
+  return { shapeOf: shapes, ringOf: article.ringOf };
+}
+
 async function articles() {
   const out = {};
   for (const [id, article] of Object.entries(ARTICLES)) {
@@ -1600,6 +1684,7 @@ async function articles() {
       ...(article.atmosphereOf ? { atmosphereOf: article.atmosphereOf } : {}),
       ...(article.albedoOf ? { albedoOf: albedoOf(id, article) } : {}),
       ...(article.colourOf ? { colourOf: colourOf(id, article) } : {}),
+      ...(article.shapeOf ? measuredShape(id, article) : {}),
     };
   }
   return out;

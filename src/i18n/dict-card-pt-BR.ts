@@ -86,6 +86,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'metade do diâmetro equatorial publicado',
   'detail.volumetricRadiusFromDiameter':
     'metade do diâmetro equivalente em volume publicado',
+  'detail.volumetricRadius': 'raio de uma esfera de mesmo volume',
   'detail.itokawaPublishedMass':
     'massa publicada citada nas notas da base; o GM de 2,1e-9 km³/s² da base não corresponde a ela',
   'detail.gravityFromSystemMass':
@@ -862,6 +863,12 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'ed.unavailable':
     'A observação de {date} não pôde ser carregada: a de {shown} continua na tela.',
   'ed.announce': 'Observação de {date} exibida',
+  // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
+  'bi.shapeOrigin':
+    'Este mundo passou na frente de uma estrela em {date}: naquela noite foram medidos seu eixo e seu anel, e também sua forma, com a ajuda das variações do seu brilho. Não se sabe em que sentido ele gira: a Galaxy o faz girar no sentido de suas luas.',
+  'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',
+  'bi.shapeOrigin.ring':
+    'Seu anel devolve muito pouca luz, e a imagem o mostra tão escuro quanto ele é. Esta ajuda de instrumento o clareia para que se possa vê-lo.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'Aspecto do solo',
   'im.measured': 'Cor medida',

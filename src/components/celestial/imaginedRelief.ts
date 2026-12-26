@@ -36,12 +36,16 @@ type Compile = Pick<
 /** Un seul relief à la fois : celui du monde dont la fiche est ouverte. */
 export class ImaginedRelief {
   private _wanted: string | null = null;
+  /** Les matériaux où le nuanceur du relief reste chaîné, sans effet tant qu'ils n'ont pas d'image (cf. `clear`). */
+  private readonly _chained = new WeakSet<THREE.Material>();
   private _shown: {
     readonly body: string;
     readonly surface: PlainSurface;
     readonly tint: THREE.Color;
     readonly texture: THREE.Texture;
+    /** Les fonctions d'avant le relief, et celle qu'il a posée. */
     readonly compile: Compile;
+    readonly installed: THREE.Material['onBeforeCompile'] | null;
   } | null = null;
 
   /** Le corps dont le relief imaginé est à l'écran, ou `null`. */
@@ -74,25 +78,29 @@ export class ImaginedRelief {
     if (this._shown) return true;
     const { material } = surface;
     const { onBeforeCompile, customProgramCacheKey } = material;
+    const chained = this._chained.has(material);
+    if (!chained) {
+      material.onBeforeCompile = (shader, renderer) => {
+        onBeforeCompile.call(material, shader, renderer);
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          RELIEF_GLSL
+        );
+      };
+      material.customProgramCacheKey = () =>
+        `${customProgramCacheKey.call(material)}|imagined-relief`;
+    }
     this._shown = {
       body,
       surface,
       tint: material.color.clone(),
       texture,
       compile: { onBeforeCompile, customProgramCacheKey },
+      installed: chained ? null : material.onBeforeCompile,
     };
     texture.wrapS = THREE.RepeatWrapping;
     material.map = texture;
     material.color.multiplyScalar(1 / mean);
-    material.onBeforeCompile = (shader, renderer) => {
-      onBeforeCompile.call(material, shader, renderer);
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <map_fragment>',
-        RELIEF_GLSL
-      );
-    };
-    material.customProgramCacheKey = () =>
-      `${customProgramCacheKey.call(material)}|imagined-relief`;
     material.needsUpdate = true;
     return true;
   }
@@ -106,7 +114,11 @@ export class ImaginedRelief {
     const { material, textures } = shown.surface;
     material.map = null;
     material.color.copy(shown.tint);
-    Object.assign(material, shown.compile);
+    // Un autre nuanceur s'est chaîné par-dessus (l'ombre de l'anneau d'Hauméa, arrivée pendant le relief) : rendre les fonctions
+    // d'avant l'effacerait. Le nôtre reste alors en place, muet sans image (`USE_MAP`).
+    if (shown.installed === material.onBeforeCompile)
+      Object.assign(material, shown.compile);
+    else this._chained.add(material);
     material.needsUpdate = true;
     textures.releaseCachedTexture(shown.texture);
   }

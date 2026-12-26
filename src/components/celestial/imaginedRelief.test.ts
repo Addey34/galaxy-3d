@@ -92,6 +92,33 @@ describe('relief imaginé, à la demande', () => {
     expect(w.material.map).toBe(image);
   });
 
+  it('n’efface pas l’ombre d’anneau chaînée pendant qu’il est montré, et se remontre une seule fois', async () => {
+    const w = world();
+    const relief = new ImaginedRelief();
+    const show = async (n: number): Promise<void> => {
+      const shown = relief.show('haumea', w.surface);
+      w.pending[n]!.done(new THREE.Texture());
+      expect(await shown).toBe(true);
+    };
+    await show(0);
+    const before = w.material.onBeforeCompile;
+    w.material.onBeforeCompile = (shader, renderer) => {
+      before(shader, renderer);
+      shader.fragmentShader += '// anneau';
+    };
+    relief.clear();
+    await show(1);
+    relief.clear();
+    const shader = {
+      fragmentShader: '#include <map_fragment>',
+    } as THREE.WebGLProgramParametersWithUniforms;
+    w.material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(shader.fragmentShader).toContain('// anneau');
+    // Le nuanceur du relief est resté chaîné, une fois : sans image (`USE_MAP`), il ne fait rien.
+    expect(shader.fragmentShader.match(/diffuse \* dot/g)).toHaveLength(1);
+    expect(w.material.map).toBeNull();
+  });
+
   it('dit l’échec, et laisse la teinte en place ; un corps sans relief n’a rien à montrer', async () => {
     const w = world();
     const tint = w.material.color.clone();

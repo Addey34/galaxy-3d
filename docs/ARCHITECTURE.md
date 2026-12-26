@@ -4486,8 +4486,8 @@ vers un 404, et l'aperçu de partage tombe silencieusement sur rien.
 
 ### L'anneau
 
-Un corps dont l'anneau est dessiné depuis des mesures (`ringStructures.measured` : Saturne, et elle seule
-aujourd'hui) est rendu différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
+Un corps dont l'anneau est dessiné depuis des mesures (`ringStructures.measured` : Saturne, et
+Hauméa depuis le 2026-12-26) est rendu différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
 
 - **La vue est inclinée de 20°** (`RING_TILT_DEG`). Sans inclinaison, la carte équirectangulaire
   est projetée sans basculement : le plan équatorial est vu par la tranche et l'anneau sort en
@@ -4734,8 +4734,7 @@ les deux sens :
 - quand une page de la NASA publie une PLAGE plutôt qu'une moyenne (Phobos, Rhéa, Éris), la fiche
   écrit une raison qui cite ces mêmes bornes, et le test vérifie chaque borne dans les quatre
   langues ;
-- quand une raison cite les nombres d'un article (le limbe elliptique de Haumea, la taille du
-  système d'Orcus), ces nombres doivent figurer dans les citations que `facts:snapshot` a
+- quand une raison cite les nombres d'un article (la taille du système d'Orcus), ces nombres doivent figurer dans les citations que `facts:snapshot` a
   retrouvées mot pour mot dans l'article.
 
 **Un champ peut porter une valeur ET une raison de ne pas l'afficher, mais seulement trois.** La
@@ -7197,8 +7196,7 @@ de l'UAI quand ils existent, page et vignette.
 - **Un fait que deux sources contredisent n'est pas publié** : NASA donne à Polymele un satellite
   sans nom, la SBDB n'en compte aucun ; son nombre de lunes porte cette raison.
 - **Les rayons de travail** de Patrocle (le diamètre SBDB décrit la paire avec Menoetius) et
-  d'Arrokoth (deux lobes, 35 × 20 × 10 km selon NASA Science) sont des valeurs non publiées, comme
-  celui de Hauméa : ils servent au rendu et aux écarts en rayons, la fiche n'en affiche aucun.
+  d'Arrokoth (deux lobes, 35 × 20 × 10 km selon NASA Science) sont des valeurs non publiées : ils servent au rendu et aux écarts en rayons, la fiche n'en affiche aucun.
 
 **Ce qui reste, écrit** : les modèles de forme, que la vague 3 a soldés autant que les sources le
 permettaient (ci-dessous) ; chaque manque restant porte sa cause dans `config/shapeModelGaps.ts`.
@@ -9989,6 +9987,22 @@ Voir le commentaire de `ci.yml` (propriétaire du raisonnement) : 337,7 min de t
 **Dans la scène** (`components/celestial/denseRing.ts`, morceau à la demande) : le nuanceur de l'anneau choisit la face éclairée ou non, l'opacité vers l'œil 1 - exp(-tau/mu) et l'ombre du globe aplati avec la pénombre du Soleil ; celui du globe reçoit l'ombre des anneaux, exp(-tau/mu0). Les deux lisent les mêmes uniformes. L'anneau est demandé après la rafale du démarrage et reste caché jusqu'à ses mesures. À l'arrivée, la caméra se place du côté éclairé (`getLitRingNormal`, `CameraSystem._threeQuarterView`) : au sud depuis l'équinoxe de 2025. Un saut de date fait tourner la direction du Soleil mais pas le pôle : `realignAfterPositionJump` refait donc l'arrivée si personne n'a touché la vue, ou si la face éclairée serait perdue ; une caméra posée côté sombre y reste. Sans cela un lien daté vers Saturne montrait les anneaux par la tranche (vu en CI le 2026-12-25, `render cost of saturn-explo`). La vignette de partage lit le même profil (`config/measuredRing`).
 
 **Ce que le rendu ne montre pas** : la diffusion multiple (anneaux un peu trop sombres à grand angle de phase), le sursaut d'opposition, les sillages de gravité, la variation d'albédo à l'intérieur d'un anneau (B paraît uniforme), la lumière renvoyée par la planète, l'excentricité des bords (une seule coupe, de 1981). Uranus garde son rendu par réflectance : l'albédo de ses particules n'a pas pu être relu à la source.
+
+## Hauméa, mesurée par une étoile
+
+Depuis le 2026-12-26, Hauméa n'est plus une boule. Le 21 janvier 2017 elle est passée devant une étoile, vue par douze télescopes (Ortiz et al. 2017) ; tout ce que la scène en montre vient de là.
+
+**Une seule source, le relevé.** `facts:snapshot` retrouve mot pour mot dans l'article les demi-axes, le pôle, la période, l'heure de l'occultation, la position de l'étoile et l'anneau, puis écrit `shapeOf` et `ringOf` (`ortiz-2017-haumea-shape`). `config/articleShapes` les donne à `bodyFigure` et à `PUBLISHED_ROTATIONS`, comme le noyau NAIF le fait pour les autres. L'article ne publie pas de méridien origine : il dit que le grand axe était tourné vers nous ce soir-là, et `scripts/lib/occultation-rotation.mjs` en tire la phase, temps de lumière compris. L'extrait livré au navigateur ne garde que les rayons, la rotation et la date.
+
+**Le témoin** (`config/articleShapes.test.ts`) rejoue la soirée : Hauméa placée par sa propre éphéméride et vue de la Terre projette 1 704 km sur 1 138, penchée comme son anneau, ouvert de 13,8 degrés. Elle retrouve aussi 2009, l'année dont l'article tire le troisième axe : 6,5 degrés d'ouverture et une variation d'éclat de 0,32 magnitude par tour, vue par Hubble. Ce ne sont PAS des témoins indépendants, l'article s'en sert ; ils prouvent que la scène place le corps comme lui.
+
+**L'anneau** (`HAUMEA_RING`, `measuredRing('haumea')`) passe par le moteur de Saturne : 70 km de large à 2 287 km, la moitié de la lumière cachée sous 13,8 degrés, et un albédo CHERCHÉ pour rendre l'I/F publié de 0,09. Il est uniforme et gris, faute de mieux. Il est presque noir (un I/F de 0,02 à 0,04 selon l'angle), et la scène le montre ainsi, pixel comparé au modèle ; la fiche propose une vue assistée (`DenseRing.setAssisted`, dix fois plus clair), éteinte par défaut et jamais mémorisée. Hauméa n'a pas de texture : son anneau se charge à l'approche (`_loadRingAlone`), pas avec un palier d'image.
+
+**Deux pièges payés.** (1) À 43 UA une position du monde en simple précision est fausse d'un demi-rayon d'Hauméa : le nuanceur calcule tout dans le repère de l'anneau ou du globe, et cela vaut aussi pour Saturne. (2) L'ombre du globe est celle d'un ellipsoïde à trois axes, qui tourne : `uDenseToSphere` le ramène à une sphère à chaque image.
+
+**L'obliquité était fausse.** La fiche portait 126 degrés, non publiée, tirée d'un article de 2009 dont les auteurs de 2024 ont trouvé l'erreur de signe (Proudfoot et al.). Elle vaut 87,1 degrés ; masse et rayon viennent du même article. Leur pôle de rotation, mesuré autrement, est à 2,3 degrés de celui de l'anneau.
+
+**Ce qu'on ne sait pas, et que la fiche dit** : le SENS de la rotation. Galaxy suit celui des lunes. La période laisse une incertitude d'environ un degré par an sur la face montrée. Les lunes Hi'iaka et Namaka ne sont pas dessinées : Horizons ne les sert pas.
 
 ## Les géantes en couleur naturelle
 

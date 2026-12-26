@@ -155,3 +155,32 @@ test('Éris : une image qui manque se dit, et la couleur mesurée reste', async 
   ).toBeChecked();
   await expect(box).toHaveAttribute('data-shown', 'measured');
 });
+
+test('Hauméa : la fiche dit d’où vient sa forme, et son anneau s’éclaircit à la demande seulement', async ({
+  page,
+}) => {
+  await page.goto('/?body=haumea&mode=explo&date=2026-12-26T00:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const origin = page.locator('#shape-origin');
+  await expect(origin).toContainText('in front of a star on January 21, 2017', {
+    timeout: 30_000,
+  });
+  await expect(origin).toContainText('Which way it spins is not known');
+  // La case n'existe qu'avec l'anneau, chargé à l'approche.
+  const assisted = page.locator('#dense-ring-assisted');
+  await expect(assisted).toBeVisible({ timeout: 30_000 });
+  await expect(assisted).not.toBeChecked();
+  await assisted.dispatchEvent('click');
+  await expect(assisted).toBeChecked();
+
+  // Un autre corps n'a ni la phrase ni la case ; de retour, elle n'est plus cochée.
+  await page.locator('#body-search-trigger').click();
+  await page.locator('#palette-input').fill('Orcus');
+  await page.locator('#palette-input').press('Enter');
+  await expect(origin).toBeHidden({ timeout: 30_000 });
+  await page.locator('#body-search-trigger').click();
+  await page.locator('#palette-input').fill('Haumea');
+  await page.locator('#palette-input').press('Enter');
+  await expect(assisted).toBeVisible({ timeout: 30_000 });
+  await expect(assisted).not.toBeChecked();
+});

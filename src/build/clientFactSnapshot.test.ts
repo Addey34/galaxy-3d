@@ -49,7 +49,7 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
   });
 
   it('ne garde que les rayons, et les modèles de rotation que la scène applique', () => {
-    expect(Object.keys(reduced)).toEqual(['naifRotation']);
+    expect(Object.keys(reduced)).toEqual(['naifRotation', 'articles']);
     const applied = new Set<string>(PUBLISHED_ROTATION_BODIES);
     for (const [name, entry] of Object.entries(reduced.naifRotation.bodies))
       expect(
@@ -73,6 +73,23 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
       );
   });
 
+  it('garde des articles la forme, la rotation et la date de l’occultation, sans citation ni anneau', () => {
+    const shaped = Object.entries(full.articles).filter(([, a]) => a.shapeOf);
+    expect(shaped.length).toBeGreaterThan(0);
+    expect(Object.keys(reduced.articles)).toEqual(shaped.map(([id]) => id));
+    for (const [id, { shapeOf }] of shaped)
+      reduced.articles[id]!.shapeOf.forEach((shape, i) => {
+        expect(Object.keys(shape)).toEqual([
+          'body',
+          'radiiKm',
+          'rotation',
+          'occultation',
+        ]);
+        expect(shapeOf![i]).toMatchObject(shape);
+        expect(Object.keys(shape.occultation)).toEqual(['seenAt']);
+      });
+  });
+
   it('aucun autre module livré n’importe le relevé, il recevrait un objet amputé', () => {
     const readers = shippedModules().filter((rel) =>
       /from\s+['"][^'"]*factSources\.snapshot\.json['"]/.test(
@@ -80,6 +97,7 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
       )
     );
     expect(readers.sort()).toEqual([
+      'config/articleShapes.ts',
       'config/bodyFigure.ts',
       'config/datedRotation.ts',
     ]);
