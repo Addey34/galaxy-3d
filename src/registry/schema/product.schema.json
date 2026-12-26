@@ -103,6 +103,14 @@
         "illustrative": {
           "type": "boolean"
         },
+        "illustrativeBasis": {
+          "type": "string",
+          "enum": [
+            "drawn",
+            "imaged",
+            "unresolved"
+          ]
+        },
         "colorNature": {
           "type": "string",
           "enum": [

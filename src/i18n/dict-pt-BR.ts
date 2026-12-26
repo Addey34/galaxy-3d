@@ -600,13 +600,18 @@ export const ptBR: Record<MessageKey, string> = {
     'Cores atribuídas a bandas que não são o vermelho, o verde e o azul visíveis: não são as que o olho veria.',
   'bi.color.generated': 'gerada',
   'bi.color.generated.hint':
-    'Textura produzida por este projeto: nenhuma sonda imageou esta superfície.',
+    'Textura produzida por este projeto, sem imagens desta superfície.',
   'bi.color.illustrative': 'ilustrativa',
   'bi.color.illustrative.hint':
     'Uma representação típica ou retocada, não uma imagem resolvida da superfície.',
   'bi.fictional': 'Superfície ilustrativa',
-  'bi.fictional.hint':
+  'bi.fictional.drawn': 'Superfície desenhada',
+  'bi.fictional.hint.unresolved':
     'Nenhuma sonda resolveu esta superfície, então a textura é ilustrativa, não um mapa científico.',
+  'bi.fictional.hint.imaged':
+    'Sondas já fotografaram este corpo, mas a Galaxy não tem um mapa científico dele: a textura é ilustrativa.',
+  'bi.fictional.hint.drawn':
+    'Relevo desenhado por um cartógrafo a partir das imagens das Voyager: as crateras são reais, o sombreado é desenhado e o tom vermelho é aproximado.',
   // Missões declaradas sobre um corpo (ver core/missions.ts e config/missions.ts).
   // Cf. dict-en para a razão de « este corpo ».
   'bi.discovery.label': 'Descoberta',

@@ -239,6 +239,11 @@
       "path": "assets/models/arrokoth/arrokoth_shape__atlas_2k.glb",
       "bytes": 356096,
       "sha256": "eed31bec600255d52ed7580e60fdc47e15f68d506a9c2f62b88885255146d9b1"
+    },
+    {
+      "path": "assets/textures/amalthea/amalthea_surface__stooke_v3_1k.jpg",
+      "bytes": 52595,
+      "sha256": "450321f9c9aa6286640b277815dbfe9ad6946979e0404a700d6e75f49d1a416a"
     }
   ],
   "retain": [
@@ -499,6 +504,18 @@
       "bytes": 271372,
       "sha256": "295d50596d80247e30dba5d5e20eec12374e80352e96cca11939ab059f54d973",
       "commit": "6cad8e6dc29c5e6336889263a819e499679de6ff"
+    },
+    {
+      "path": "assets/textures/amalthea/amalthea_surface_1k.jpg",
+      "bytes": 40859,
+      "sha256": "e671d97a326f0293463c94ffe926f12640a1ce9d70e2274892e7e203119663d8",
+      "commit": "bb81842027ce3ce7f159f0b012c217843ce212d7"
+    },
+    {
+      "path": "assets/textures/amalthea/amalthea_surface_2k.jpg",
+      "bytes": 219813,
+      "sha256": "f874f544465d243e5714bdb60b4311955c238988a5a8aad0c5a2ae1903c97d9c",
+      "commit": "bb81842027ce3ce7f159f0b012c217843ce212d7"
     }
   ],
   "replace": [

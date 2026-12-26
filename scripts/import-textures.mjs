@@ -95,6 +95,7 @@ function baseName(body, layer, edition) {
  *  - keepShadows: true = avec `fillHoles`, ne comble que les LACUNES (voisinage clair) et garde les OMBRES (zéros entourés
  *                 de pixels sombres) : `scripts/lib/dark-regions.mjs`. Opt-in : à n'activer qu'après mesure sur la source du corps.
  *  - tint       : [r,g,b] optionnel pour teinter une source N&B (ex. Callisto brun-gris).
+ *  - evenTint   : la teinte garde les mêmes rapports entre canaux à toute clarté (`evenlyTinted`), pour une teinte saturée.
  *  - centerLongitude : 180 quand la source est centrée sur 180° Est (0 au bord gauche), cadrage
  *                 courant des produits OSIRIS-REx et des cartes de Stooke. L'application attend 0 au
  *                 centre (`core/modelUv.ts`) : l'image est alors roulée d'une demi-largeur. Absent =
@@ -786,6 +787,22 @@ const IMPORTS = [
     credit: 'Stooke, P., Stooke Small Bodies Maps V3.0, NASA PDS (Galileo SSI)',
   },
   {
+    // Un DESSIN (relief ombré tracé d'après les images de Voyager), pas une photo : la fiche le dit. Teinte approchée, celle de
+    // la texture générée qu'il remplace. Même auteur que le modèle de forme, 0 au centre.
+    body: 'amalthea',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/amalcyl.jpg`,
+    edition: 'stooke_v3',
+    // Le 2k n'ajoutait que 0,10 % de variance : un lavis n'a pas ce détail.
+    resolutions: ['1k'],
+    fillHoles: false,
+    tint: [160, 70, 59],
+    evenTint: true,
+    ...STOOKE_V3,
+    credit:
+      'Stooke, P., Stooke Small Bodies Maps V3.0, NASA PDS (dessin d’après Voyager), teinte ajoutée',
+  },
+  {
     // Photomosaïque Viking et MRO (V3.0). Elle remplace un DESSIN au lavis (NASA 3D Resources) dont un quart était vide.
     // Même grille : Voltaire et Swift y tombent aux coordonnées de l'UAI.
     body: 'deimos',
@@ -1080,6 +1097,37 @@ async function rollHalfTurn(pipeline, width, height) {
 
 /** Marge autour de la région jamais vue : la réduction de la mosaïque y mêle le noir au bord des images. */
 const NEVER_SEEN_MARGIN_PX = 2;
+
+/**
+ * Teinte une image grise en gardant les MÊMES rapports entre canaux, en lumière linéaire, du sombre au clair : `tint` de sharp
+ * ajoute une chrominance fixe, si bien qu'un rouge saturé vire au gris dans l'ombre et au rose dans le clair. L'image est
+ * assombrie juste assez pour que le point le plus clair ne sature pas ; la luminosité affichée se règle sur l'albédo publié.
+ */
+async function evenlyTinted(pipe, tint) {
+  const { data, info } = await pipe
+    .greyscale()
+    .extractChannel(0)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const linear = (v) =>
+    v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  const encoded = (v) =>
+    v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
+  const channels = tint.map((v) => linear(v / 255));
+  const scale =
+    1 /
+    (Math.max(...channels) *
+      linear(data.reduce((m, v) => (v > m ? v : m), 1) / 255));
+  const out = Buffer.alloc(data.length * 3);
+  data.forEach((v, i) => {
+    channels.forEach((c, k) => {
+      out[i * 3 + k] = Math.round(255 * encoded(linear(v / 255) * c * scale));
+    });
+  });
+  return sharp(out, {
+    raw: { width: info.width, height: info.height, channels: 3 },
+  });
+}
 
 /** La région jamais vue prend la teinte moyenne du sol vu (`scripts/lib/never-seen.mjs`) ; la part VUE est imprimée. */
 async function flattenNeverSeen(pipeline, width, height) {
@@ -1424,7 +1472,9 @@ async function importOne(entry) {
     // N&B → RGB (+ teinte optionnelle). Les pixels ENTIÈREMENT transparents passent d'abord au
     // noir : cf. `blackenTransparent`.
     pipe = (await blackenTransparent(pipe, width, height)).removeAlpha();
-    if (entry.tint) {
+    if (entry.tint && entry.evenTint) {
+      pipe = await evenlyTinted(pipe, entry.tint);
+    } else if (entry.tint) {
       pipe = pipe.tint({
         r: entry.tint[0],
         g: entry.tint[1],

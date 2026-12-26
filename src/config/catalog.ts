@@ -12,39 +12,52 @@ import type {
 } from '@/types';
 
 /**
+ * Pourquoi une surface n'est pas une carte : `drawn` (relief dessiné d'après des images), `imaged` (photographiée de près, sans
+ * carte que Galaxy puisse poser), `unresolved` (aucune sonde n'en a distingué le sol). La fiche du corps dit laquelle.
+ */
+export type IllustrativeBasis = 'drawn' | 'imaged' | 'unresolved';
+
+/**
  * Corps dont la texture de surface est **illustrative**, pas une mosaïque scientifique fidèle
  * (aucune image de sonde résolue n'existe, ou noyau irrégulier approximé en sphère). Source de
  * vérité côté app pour le badge « surface fictive » de la fiche d'info et les crédits. Doit
  * rester aligné avec les entrées `illustrative: true` du registre `src/registry/products/`.
  */
-export const ILLUSTRATIVE_SURFACES: ReadonlySet<string> = new Set([
-  // Cérès en est SORTIE au lot 16 : elle portait une surface procédurale alors que la
-  // mosaïque Dawn FC publiée existe (7383 px, lue à son étiquette PDS3).
-  // Mimas en est SORTIE le 2026-10-04 : la mosaïque Cassini ISS du PDS (volume coiss_3006,
-  // 5 760 px) existait ; la recherche précédente n'avait regardé que le catalogue de l'USGS.
-  // Miranda en est SORTIE le 2026-10-06 : carte fabriquée depuis les images Voyager 2 calibrées
-  // et corrigées du PDS (nœud Ring-Moon), hémisphère sud seul. Ariel et Titania le 2026-10-07, Umbriel et Obéron le 2026-12-25, même chaîne.
-  'eris',
-  'haumea',
-  'makemake',
-  'halley',
-  'pallas',
-  'hygiea',
-  'orcus',
-  'quaoar',
-  'gonggong',
-  'sedna',
-  'amalthea',
-  'hyperion',
-  'proteus',
-  'nereid',
-  'styx',
-  'nix',
-  'kerberos',
-  'hydra',
-]);
+export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
+  new Map<string, IllustrativeBasis>([
+    // Cérès en est SORTIE au lot 16 : elle portait une surface procédurale alors que la
+    // mosaïque Dawn FC publiée existe (7383 px, lue à son étiquette PDS3).
+    // Mimas en est SORTIE le 2026-10-04 : la mosaïque Cassini ISS du PDS (volume coiss_3006,
+    // 5 760 px) existait ; la recherche précédente n'avait regardé que le catalogue de l'USGS.
+    // Miranda en est SORTIE le 2026-10-06 : carte fabriquée depuis les images Voyager 2 calibrées
+    // et corrigées du PDS (nœud Ring-Moon), hémisphère sud seul. Ariel et Titania le 2026-10-07, Umbriel et Obéron le 2026-12-25, même chaîne.
+    ['eris', 'unresolved'],
+    ['haumea', 'unresolved'],
+    ['makemake', 'unresolved'],
+    ['halley', 'imaged'],
+    ['pallas', 'unresolved'],
+    ['hygiea', 'unresolved'],
+    ['orcus', 'unresolved'],
+    ['quaoar', 'unresolved'],
+    ['gonggong', 'unresolved'],
+    ['sedna', 'unresolved'],
+    ['amalthea', 'drawn'],
+    ['hyperion', 'imaged'],
+    ['proteus', 'imaged'],
+    ['nereid', 'unresolved'],
+    ['styx', 'unresolved'],
+    ['nix', 'imaged'],
+    ['kerberos', 'unresolved'],
+    ['hydra', 'imaged'],
+  ]);
 
 /** Vrai si la surface affichée du corps est illustrative (pas une mosaïque fidèle). */
+export function illustrativeBasisOf(
+  bodyName: string
+): IllustrativeBasis | undefined {
+  return ILLUSTRATIVE_SURFACES.get(bodyName);
+}
+
 export function hasIllustrativeSurface(bodyName: string): boolean {
   return ILLUSTRATIVE_SURFACES.has(bodyName);
 }

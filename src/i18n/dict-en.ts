@@ -615,13 +615,18 @@ export const en = {
     'Colours assigned to bands that are not visible red, green and blue: they are not what the eye would see.',
   'bi.color.generated': 'generated',
   'bi.color.generated.hint':
-    'Texture produced by this project: no spacecraft has imaged this surface.',
+    'Texture produced by this project, not made from images of the surface.',
   'bi.color.illustrative': 'illustrative',
   'bi.color.illustrative.hint':
     'A representative or retouched rendering, not a resolved image of the surface.',
   'bi.fictional': 'Illustrative surface',
-  'bi.fictional.hint':
+  'bi.fictional.drawn': 'Drawn surface',
+  'bi.fictional.hint.unresolved':
     'No spacecraft has resolved this surface, so the texture is illustrative, not a scientific map.',
+  'bi.fictional.hint.imaged':
+    'Spacecraft have photographed this body, but Galaxy has no scientific map of it: the texture is illustrative.',
+  'bi.fictional.hint.drawn':
+    'Relief drawn by a cartographer from Voyager images: the craters are real, their shading is drawn and the red tint is approximate.',
   // Missions déclarées sur un corps (voir core/missions.ts et config/missions.ts). Le choix des
   // mots est l'honnêteté de ce bloc : le PDS déclare des CIBLES, ce qui n'est pas un relevé
   // d'observations, et son `start_date` est le début du PROJET et non un lancement (Voyager y

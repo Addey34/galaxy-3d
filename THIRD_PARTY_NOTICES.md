@@ -47,7 +47,8 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    Itokawa, NASA Galileo SSI images for Gaspra, reprojected by P. Stooke), archived by NASA PDS.
    **`ida`, `deimos` and `steins` (since 2026-12-26)** carry those of version 3.0 (NASA Galileo SSI
    images for Ida, Viking Orbiter and Mars Reconnaissance Orbiter images for Deimos, ESA Rosetta OSIRIS
-   images for Šteins). These maps "are in the public domain but should not be used without
+   images for Šteins). **`amalthea` (same day)** carries the shaded relief of that collection, a drawing
+   made by P. Stooke from Voyager images and not a photograph; this project added its red tint. These maps "are in the public domain but should not be used without
    proper credit being given": the required citation is "Stooke, P., Stooke Small Bodies Maps
    V2.0. MULTI-SA-MULTI-6-STOOKEMAPS-V2.0. NASA Planetary Data System, 2012." and, for version 3.0,
    "Stooke, P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data
@@ -148,7 +149,7 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    ice-patches parameterized from each body's real published data, no external image involved)
    for bodies that have never been imaged well enough for a global mosaic to exist: `orcus`,
    `quaoar`, `gonggong`, `sedna` (never visited by any spacecraft, not covered by Solar System
-   Scope's illustrative set), `hyperion`, `amalthea`, `proteus`, `nereid`, `styx`, `nix`, `kerberos`, `hydra` (imaged by
+   Scope's illustrative set), `hyperion`, `proteus`, `nereid`, `styx`, `nix`, `kerberos`, `hydra` (imaged by
    Voyager 2 / Galileo / New Horizons, but only partially or at too low a resolution for a
    controlled global mosaic; see each body's provenance file for the specific
    coverage limit), plus `pallas` and `hygiea` (2026-08-27: replaced their previous asset, whose

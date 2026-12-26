@@ -146,6 +146,8 @@ const shippedTexture = z
     providers: z.array(provider).min(1),
     tier: z.literal('free'),
     illustrative: z.boolean().optional(),
+    /** Exigé d'une surface illustrative : dessinée, photographiée sans carte, ou jamais résolue. */
+    illustrativeBasis: z.enum(['drawn', 'imaged', 'unresolved']).optional(),
     /**
      * NATURE de la couleur affichée : ce que les pixels représentent, pas leur qualité.
      * Exigée de toute couche `surface` livrée (test `colorNature.test.ts`).

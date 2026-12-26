@@ -21,6 +21,7 @@
   ],
   "tier": "free",
   "illustrative": true,
+  "illustrativeBasis": "imaged",
   "colorNature": "illustrative",
   "review": {
     "status": "manual",

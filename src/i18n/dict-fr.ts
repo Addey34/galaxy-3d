@@ -594,13 +594,18 @@ export const fr: Record<MessageKey, string> = {
     'Couleurs attribuées à des bandes qui ne sont pas le rouge, le vert et le bleu visibles : ce ne sont pas celles que verrait l’œil.',
   'bi.color.generated': 'générée',
   'bi.color.generated.hint':
-    'Texture produite par ce projet : aucune sonde n’a imagé cette surface.',
+    'Texture produite par ce projet, sans image de cette surface.',
   'bi.color.illustrative': 'représentative',
   'bi.color.illustrative.hint':
     'Un rendu représentatif ou retouché, pas une image résolue de la surface.',
   'bi.fictional': 'Surface fictive',
-  'bi.fictional.hint':
+  'bi.fictional.drawn': 'Surface dessinée',
+  'bi.fictional.hint.unresolved':
     'Aucune sonde n’a résolu cette surface, la texture est donc illustrative, pas une carte scientifique.',
+  'bi.fictional.hint.imaged':
+    'Des sondes ont photographié ce corps, mais Galaxy n’en a pas de carte scientifique : la texture est illustrative.',
+  'bi.fictional.hint.drawn':
+    'Relief dessiné par un cartographe d’après les images de Voyager : les cratères sont réels, leur ombrage est dessiné et la teinte rouge est approchée.',
   // Missions déclarées sur un corps (voir core/missions.ts et config/missions.ts).
   // Cf. dict-en pour la raison de « ce corps ».
   'bi.discovery.label': 'Découverte',

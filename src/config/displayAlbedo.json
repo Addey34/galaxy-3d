@@ -6,7 +6,7 @@
     "moon": 0.19159,
     "phobos": 0.12734,
     "deimos": 0.11954,
-    "amalthea": 0.37824,
+    "amalthea": 0.3043,
     "io": 1.19295,
     "europa": 1.09858,
     "ganymede": 2.93762,
@@ -218,9 +218,9 @@
         "path": "nssdcaSatellites.amalthea.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
       },
-      "texture": "public/assets/textures/amalthea/amalthea_surface_1k.jpg",
-      "textureMeanLuminance": 0.11897,
-      "gain": 0.37824
+      "texture": "public/assets/textures/amalthea/amalthea_surface__stooke_v3_1k.jpg",
+      "textureMeanLuminance": 0.14788,
+      "gain": 0.3043
     },
     {
       "body": "io",

@@ -12,7 +12,7 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   string,
   ColorNature
 >([
-  ['amalthea', 'generated'],
+  ['amalthea', 'illustrative'],
   ['ariel', 'monochrome'],
   ['arrokoth', 'monochrome'],
   ['bennu', 'monochrome'],

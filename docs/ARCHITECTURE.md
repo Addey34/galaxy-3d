@@ -2717,8 +2717,17 @@ photomosaïque trouée de noir. Tous les six portent désormais une carte faite 
 **Refusés, avec la mesure.** Didymos et Dimorphos : l'albédo relatif par facette, lisible depuis que l'UMD répond, a un contraste
 invisible à l'écran. Mathilde : aucune mesure ne prouve le repère de sa carte (ci-dessous). Hypérion : la carte est un dessin,
 dans un repère sans lien avec celui du modèle. Wild 2 : la carte se décale jusqu'à 10° du modèle. Borrelly : une carte, mais
-aucun modèle de forme. Amalthée : la carte V3.0 est un relief DESSINÉ d'après les images, pas une photomosaïque ; la surface livrée
-reste générée et le dit.
+aucun modèle de forme.
+
+**Amalthée est un dessin, et la fiche le dit.** La carte V3.0 est un relief ombré tracé par P. Stooke d'après les images de
+Voyager, par l'auteur du modèle de forme livré : ses cratères sont réels, pas leur rendu. Elle remplace une texture générée aux
+cratères inventés. Témoins : Gaea tombe dans un creux du modèle, Pan sur le sol le moins bombé des poses essayées. Sa teinte rouge,
+approchée, garde les mêmes rapports entre canaux du sombre au clair (`evenTint` de l'import).
+
+**Pourquoi une surface n'est pas une carte** (`illustrativeBasis` de la fiche de texture, copié dans `ILLUSTRATIVE_SURFACES`,
+confronté par `illustrativeSurfaces.test.ts`) : `drawn` (dessinée d'après des images), `imaged` (photographiée de près, mais Galaxy
+n'en a pas de carte scientifique : Halley, Hypérion, Protée, Nix, Hydra) ou `unresolved` (aucune sonde n'en a distingué le sol).
+Jusqu'au 2026-12-26 le badge affirmait le troisième cas pour toutes, ce qui était faux pour six d'entre elles.
 
 ## Relief mesuré — des hauteurs cuites hors ligne, jamais devinées
 

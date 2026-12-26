@@ -10,7 +10,7 @@ import { localizedOrKey } from '@/i18n/localizedOrKey';
 import { loadCardText } from '@/config/cardText';
 import { factProvenancePending } from '@/config/cardFacts';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
-import { allBodies, hasIllustrativeSurface } from '@/config/catalog';
+import { allBodies, illustrativeBasisOf } from '@/config/catalog';
 import {
   colorNatureOf,
   SURFACE_OBSERVED_BY_BODY,
@@ -1004,11 +1004,13 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
     subEl.textContent = subtitle(name, cfg);
 
     // Badge « surface fictive » : texture illustrative, pas une mosaïque scientifique fidèle.
-    const illustrative = hasIllustrativeSurface(name);
+    const illustrative = illustrativeBasisOf(name);
     fictionalEl.hidden = !illustrative;
     if (illustrative) {
-      fictionalEl.textContent = t('bi.fictional');
-      fictionalEl.title = t('bi.fictional.hint');
+      fictionalEl.textContent = t(
+        illustrative === 'drawn' ? 'bi.fictional.drawn' : 'bi.fictional'
+      );
+      fictionalEl.title = t(`bi.fictional.hint.${illustrative}`);
     }
 
     // Nature de la couleur : redondante avec le badge quand la surface est déjà dite fictive.
