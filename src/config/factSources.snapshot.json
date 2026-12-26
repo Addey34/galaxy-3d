@@ -6023,7 +6023,9 @@
       "retrieved": "2026-12-23",
       "verifiedQuotes": [
         "system mass of 1.75x10$^{21}$ kg",
-        "a size of 1230$\\pm$50 km"
+        "a size of 1230$\\pm$50 km",
+        "in late 2017 we have been able to determine the orbit",
+        "the moon is small, D$_{eff}$ $<$ 100 km"
       ]
     },
     "margoti-2026-quaoar": {
@@ -6157,6 +6159,32 @@
           "value": 0.04,
           "quote": "Given a nominal geometric albedo of 4%,"
         }
+      ]
+    },
+    "kiss-2019-xiangliu": {
+      "url": "https://arxiv.org/abs/1903.05439",
+      "retrieved": "2026-12-23",
+      "verifiedQuotes": [
+        "Table 1: Relative astrometry (J2000) and photometry of the satellite",
+        "mirrors of one another through the sky plane at the time of the 2017",
+        "To distinguish which of the prograde and retrograde solutions is the correct one will require waiting for",
+        "RS = 18-50 km, corresponding"
+      ]
+    },
+    "arakawa-2021-xiangliu": {
+      "url": "https://arxiv.org/abs/2108.08553",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "the radius of Xiangliu is not larger than 100 km",
+        "the radius of Xiangliu was estimated to be close to 100 km"
+      ]
+    },
+    "emery-2023-gonggong": {
+      "url": "https://arxiv.org/abs/2309.15230",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "Gonggong's spectrum also shows several, but fewer and weaker, ethane features, along with stronger and cleaner H$_2$O features",
+        "interpreted as the products of irradiation of methane"
       ]
     },
     "fernandez-valenzuela-2026-weywot": {

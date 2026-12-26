@@ -1,0 +1,158 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "xiangliu",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Xiangliu",
+      "fr": "Xiangliu",
+      "es": "Xiangliu",
+      "pt-BR": "Xiangliu"
+    },
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$spinPeriodDays": 25.2231
+    },
+    "orbitalColor": "0xe5b8a6",
+    "fallbackColor": "0x4a4038",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 24188
+      },
+      "eccentricity": 0.289966,
+      "inclinationRad": {
+        "$deg": 122.2209
+      },
+      "ascendingNodeRad": {
+        "$deg": 89.3016
+      },
+      "argPerihelionRad": {
+        "$deg": 67.9951
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 94.8398
+      },
+      "epoch": {
+        "$date": "2014-12-08T12:00:00.000Z"
+      },
+      "periodDays": 25.2231094
+    },
+    "publishedOrbit": {
+      "article": "Kiss et al. 2019",
+      "from": "2009-11-06",
+      "to": "2017-12-05",
+      "meanKm": 337
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The only known moon of Gonggong, spotted on archive images of the Hubble Space Telescope taken in 2009 and 2010. Its orbit is stretched: it comes within about 17,000 km of Gonggong, then moves out to about 31,000 km. Six positions measured by Hubble up to 2017 give that orbit, but seen from so far away they fit two, mirror images of each other. The one that fits them best is drawn. If the other is the real one, the moon is somewhere else, up to 32,000 km from here depending on the day. Astronomers will be able to tell when Gonggong has moved on around the Sun and we see it from another angle.",
+        "fr": "La seule lune connue de Gonggong, repérée sur des images d’archives du télescope spatial Hubble prises en 2009 et 2010. Son orbite est étirée : elle passe à environ 17 000 km de Gonggong, puis s’en éloigne jusqu’à environ 31 000 km. Six positions mesurées par Hubble jusqu’en 2017 donnent cette orbite, mais vues de si loin elles en permettent deux, en miroir l’une de l’autre. Celle qui s’y accorde le mieux est dessinée. Si l’autre est la vraie, la lune est ailleurs, jusqu’à 32 000 km d’ici selon le jour. Les astronomes pourront trancher quand Gonggong aura avancé autour du Soleil et que nous le verrons sous un autre angle.",
+        "es": "La única luna conocida de Gonggong, descubierta en imágenes de archivo del telescopio espacial Hubble tomadas en 2009 y 2010. Su órbita es alargada: pasa a unos 17 000 km de Gonggong y luego se aleja hasta unos 31 000 km. Seis posiciones medidas por el Hubble hasta 2017 dan esa órbita, pero vistas desde tan lejos permiten dos, una imagen especular de la otra. Se dibuja la que mejor concuerda. Si la otra es la verdadera, la luna está en otro lugar, hasta a 32 000 km de aquí según el día. Los astrónomos podrán decidirlo cuando Gonggong haya avanzado alrededor del Sol y lo veamos desde otro ángulo.",
+        "pt-BR": "A única lua conhecida de Gonggong, encontrada em imagens de arquivo do telescópio espacial Hubble feitas em 2009 e 2010. A sua órbita é alongada: ela passa a cerca de 17.000 km de Gonggong e depois se afasta até cerca de 31.000 km. Seis posições medidas pelo Hubble até 2017 dão essa órbita, mas vistas de tão longe elas permitem duas, uma imagem espelhada da outra. A que melhor combina é a desenhada. Se a outra for a verdadeira, a lua está em outro lugar, a até 32.000 km daqui conforme o dia. Os astrônomos poderão decidir quando Gonggong tiver avançado em torno do Sol e o virmos de outro ângulo."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Xiangliu_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Xiangliu_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Xiangliu",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Xiangliu_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.6,
+      "explo": {
+        "$cameraFromRadiusKm": 100
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 100,
+      "published": false,
+      "reason": {
+        "en": "Never measured: Hubble only sees a point of light. Estimates disagree: from 36 to 100 km wide in one study (Kiss et al. 2019), close to 200 km in another (Arakawa et al. 2021). It is drawn 200 km wide.",
+        "fr": "Jamais mesuré : Hubble n’en voit qu’un point lumineux. Les estimations ne s’accordent pas : de 36 à 100 km de large selon une étude (Kiss et al. 2019), près de 200 km selon une autre (Arakawa et al. 2021). Elle est dessinée avec 200 km de large.",
+        "es": "Nunca se ha medido: el Hubble solo ve un punto de luz. Las estimaciones no coinciden: de 36 a 100 km de ancho según un estudio (Kiss et al. 2019), cerca de 200 km según otro (Arakawa et al. 2021). Se dibuja con 200 km de ancho.",
+        "pt-BR": "Nunca foi medido: o Hubble só vê um ponto de luz. As estimativas não concordam: de 36 a 100 km de largura segundo um estudo (Kiss et al. 2019), perto de 200 km segundo outro (Arakawa et al. 2021). É desenhada com 200 km de largura."
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Unknown: only the mass of Gonggong and its moon together is measured.",
+        "fr": "Inconnue : seule la masse de Gonggong et de sa lune réunis est mesurée.",
+        "es": "Desconocida: solo se ha medido la masa de Gonggong y su luna juntos.",
+        "pt-BR": "Desconhecida: só foi medida a massa de Gonggong e da sua lua juntos."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass and a radius, and neither has been measured for this moon.",
+        "fr": "La gravité de surface demande une masse et un rayon, et ni l’une ni l’autre n’ont été mesurés pour cette lune.",
+        "es": "La gravedad en la superficie necesita una masa y un radio, y ninguno se ha medido para esta luna.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa e de um raio, e nenhum dos dois foi medido para esta lua."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that describe it publish no temperature.",
+        "fr": "Les articles qui la décrivent ne publient aucune température.",
+        "es": "Los artículos que la describen no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que a descrevem não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 24188
+      },
+      "source": "kiss-2019-gonggong",
+      "method": "derived",
+      "uncertainty": {
+        "$km": 280
+      },
+      "detail": "orbitRefitted"
+    },
+    "orbitPeriodDays": {
+      "value": 25.2231,
+      "source": "kiss-2019-gonggong",
+      "method": "derived",
+      "uncertainty": 0.0005,
+      "detail": "orbitRefitted"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: seen from here, it is a point next to Gonggong.",
+        "fr": "Jamais mesurée : vue d’ici, c’est un point à côté de Gonggong.",
+        "es": "Nunca se ha medido: vista desde aquí, es un punto junto a Gonggong.",
+        "pt-BR": "Nunca foi medida: vista daqui, é um ponto ao lado de Gonggong."
+      }
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les six positions de la table 1 de Kiss et al. 2019, vues de la Terre à chaque date. L'article publie deux orbites en miroir ; nos deux ajustements retombent sur elles (pôle à moins d'un degré, période à moins de 0,001 jour). La dessinée est celle au khi-deux le plus bas, que l'article appelle rétrograde ; l'autre est dans `config/publishedOrbits.json` (`mirror`).",
+    "facts.radiusKm": "Valeur de TRAVAIL, non mesurée : Arakawa et al. 2021, « close to 100 km » de rayon, par un modèle de marées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "rotationSpeed": "Rendu seulement : synchrone, une convention. Sur une orbite aussi étirée elle ne l'est sans doute pas (Arakawa et al. 2021)."
+  }
+}

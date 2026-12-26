@@ -463,6 +463,17 @@ const ARTICLE_VALUES: Record<
         quote: 'system mass of 1.75x10$^{21}$ kg',
       },
     },
+    xiangliu: {
+      distanceAU: {
+        value:
+          publishedOrbits.fixed.xiangliu.elements.semiMajorAxisKm / KM_PER_AU,
+        quote: 'in late 2017 we have been able to determine the orbit',
+      },
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.xiangliu.siderealPeriodDays,
+        quote: 'in late 2017 we have been able to determine the orbit',
+      },
+    },
   },
   'pal-2012-sedna': {
     sedna: { radiusKm: { value: 497.5, quote: '995 +/- 80 km' } },
@@ -1641,6 +1652,7 @@ describe('raisons rédigées : confrontées à leur source', () => {
       ['dysnomia', 'massKg', 'brown-butler-2023', ['1.4']],
       ['makemake', 'massKg', 'bamberger-2025-mk2', ['2.69', '2.1']],
       ['mk2', 'radiusKm', 'parker-2016-mk2', ['175', '4']],
+      ['xiangliu', 'radiusKm', 'kiss-2019-gonggong', ['100']],
     ];
     for (const [name, field, article, numbers] of cases) {
       const cfg = bodies.find((b) => b.name === name)!.cfg;

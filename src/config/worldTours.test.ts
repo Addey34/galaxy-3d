@@ -376,6 +376,20 @@ describe('les lieux, les tailles et les orbites', () => {
     );
     expect(Math.abs(away - 13_300)).toBeLessThan(200);
     says('distant-dwarfs', 5, 13_300);
+    // Xiangliu : la durée du tour et les deux bouts de son orbite étirée, lus de sa fiche.
+    const xiangliu = catalogue.get('xiangliu')!.relativeOrbitalElements!;
+    says('distant-dwarfs', 7, Math.round(orbit('xiangliu')));
+    for (const [side, km] of [
+      [-1, 17_000],
+      [1, 31_000],
+    ] as const) {
+      const end =
+        xiangliu.semiMajorAxisAU *
+        KM_PER_AU *
+        (1 + side * xiangliu.eccentricity);
+      expect(Math.abs(end - km)).toBeLessThan(500);
+      says('distant-dwarfs', 7, km);
+    }
     // Le plus grand anneau est à « plus de sept fois » le rayon de Quaoar, dit l'étape d'avant ; Weywot, « trois fois plus loin ».
     const ring = Math.max(...QUAOAR_OCCULTATION.rings.map((r) => r.radiusKm));
     expect(ring / radiusKm('quaoar')).toBeGreaterThan(7);

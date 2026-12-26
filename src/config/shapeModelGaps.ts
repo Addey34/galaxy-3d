@@ -183,6 +183,8 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   },
   // La lune de Makémaké (2026-12-26) : un point lumineux sur les images de Hubble, son rayon est une valeur de travail.
   { body: 'mk2', radiusKm: 87.5, reason: 'not-found-in-registries' },
+  // Xiangliu, la lune de Gonggong (2026-12-26) : un point lumineux elle aussi.
+  { body: 'xiangliu', radiusKm: 100, reason: 'not-found-in-registries' },
   // Les lunes d'Orcus et de Quaoar (2026-12-26). L'ellipsoïde de Weywot EST dessiné (`articleShapes`) ; Vanth est une sphère.
   {
     body: 'vanth',

@@ -22,11 +22,12 @@
     "color": "0xc25a3f",
     "fallbackColor": "0x5a4834",
     "visualRadius": 0.097,
+    "satellites": ["xiangliu"],
     "description": {
-      "en": "Named after the Chinese god of water and chaos, this reddish, methane-frosted world spins nearly on its side and shares a steeply tilted, eccentric orbit with its lone moon Xiangliu.",
-      "fr": "Nommée d’après le dieu chinois de l’eau et du chaos, ce monde rougeâtre couvert de givre de méthane tourne presque couché sur le côté et partage une orbite très inclinée et excentrique avec son unique lune Xiangliu.",
-      "es": "Nombrado por el dios chino del agua y del caos, este mundo rojizo cubierto de escarcha de metano gira casi tumbado de lado y comparte una órbita muy inclinada y excéntrica con su única luna, Xiangliu.",
-      "pt-BR": "Nomeado a partir do deus chinês da água e do caos, este mundo avermelhado coberto de geada de metano gira quase deitado de lado e compartilha uma órbita muito inclinada e excêntrica com a sua única lua, Xiangliu."
+      "en": "A very red world, named after the Chinese god of water and chaos. The James Webb telescope has found water ice there, and ethane left behind by methane that radiation breaks down. Its orbit is very stretched, and it has one known moon, Xiangliu.",
+      "fr": "Un monde très rouge, nommé d’après le dieu chinois de l’eau et du chaos. Le télescope James Webb y a trouvé de la glace d’eau, et de l’éthane laissé par du méthane que les rayonnements décomposent. Son orbite est très étirée, et on lui connaît une lune, Xiangliu.",
+      "es": "Un mundo muy rojo, nombrado por el dios chino del agua y del caos. El telescopio James Webb ha encontrado allí hielo de agua, y etano que deja el metano al descomponerse por la radiación. Su órbita es muy alargada, y se le conoce una luna, Xiangliu.",
+      "pt-BR": "Um mundo muito vermelho, nomeado a partir do deus chinês da água e do caos. O telescópio James Webb encontrou ali gelo de água, e etano deixado pelo metano que a radiação decompõe. A sua órbita é muito alongada, e tem uma lua conhecida, Xiangliu."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/Gonggong_(dwarf_planet)",

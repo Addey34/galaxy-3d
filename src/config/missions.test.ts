@@ -216,6 +216,7 @@ describe('missions livrées', () => {
       'torifune',
       'vanth',
       'weywot',
+      'xiangliu',
     ]);
   });
 

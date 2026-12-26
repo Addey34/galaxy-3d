@@ -31,6 +31,7 @@ const resolver = new BodyPositionResolver(
     ['vanth', 'orcus'],
     ['weywot', 'quaoar'],
     ['mk2', 'makemake'],
+    ['xiangliu', 'gonggong'],
   ]),
   new Map()
 );
@@ -151,6 +152,7 @@ describe.each([
   ['vanth', 'orcus', 'JPL Horizons'],
   ['weywot', 'quaoar', 'Proudfoot et al. 2025'],
   ['mk2', 'makemake', 'Bamberger 2025'],
+  ['xiangliu', 'gonggong', 'Kiss et al. 2019'],
 ] as const)('%s, autour de %s', (name, primary, article) => {
   const { elements, gap, siderealPeriodDays } = published.fixed[name];
   const cfg = CELESTIAL_CONFIG.bodies[primary]!.satellites![name]!;
@@ -294,5 +296,92 @@ describe('MK2, la lune de Makémaké', () => {
     expect(cfg.realData!.description!.fr).toContain('un vingtième de tour');
     // 7,80 magnitudes de moins que Makémaké.
     expect(10 ** (0.4 * 7.8)).toBeCloseTo(1318, 0);
+  });
+});
+
+describe('Xiangliu, la lune de Gonggong', () => {
+  const cfg = CELESTIAL_CONFIG.bodies.gonggong.satellites!.xiangliu!;
+  const {
+    elements,
+    errors,
+    gap,
+    mirror,
+    published: rows,
+  } = published.fixed.xiangliu;
+  type Elements = typeof elements;
+  const withElements = (m: Elements): typeof cfg => ({
+    ...cfg,
+    relativeOrbitalElements: {
+      ...cfg.relativeOrbitalElements!,
+      semiMajorAxisAU: m.semiMajorAxisKm / AU_KM,
+      eccentricity: m.eccentricity,
+      inclinationRad: m.inclinationDeg * DEG,
+      ascendingNodeRad: m.ascendingNodeDeg * DEG,
+      argPerihelionRad: m.argPericentreDeg * DEG,
+      meanAnomalyAtEpochRad: m.meanAnomalyDeg * DEG,
+      periodDays: m.periodDays,
+    },
+  });
+  /** L'écart moyen, et le khi-deux avec les incertitudes que l'article publie. */
+  const against = (moon: typeof cfg) => {
+    let [km, chiSquare] = [0, 0];
+    for (const { at, eastArcsec, northArcsec, sigmaArcsec } of rows) {
+      const seen = inTheSky('xiangliu', at, 'gonggong', moon);
+      const [dx, dy] = [seen.x - eastArcsec, seen.y - northArcsec];
+      km += (Math.hypot(dx, dy) * seen.km) / rows.length;
+      chiSquare += (dx / sigmaArcsec[0]!) ** 2 + (dy / sigmaArcsec[1]!) ** 2;
+    }
+    return { km, chiSquare };
+  };
+
+  it('est où Hubble l’a vue, six fois, dans l’incertitude publiée', () => {
+    expect(rows).toHaveLength(6);
+    const { km, chiSquare } = against(cfg);
+    expect(Math.abs(km - gap.meanKm)).toBeLessThan(5);
+    // Douze mesures, sept inconnues : cinq de marge.
+    expect(chiSquare).toBeLessThan(6);
+  });
+
+  it('retombe, par ses deux orbites, sur les deux que l’article publie', () => {
+    // Table 2 : pôle écliptique, demi-grand axe et période, avec leurs incertitudes. Jamais lus par l'ajustement comme des mesures.
+    for (const [m, lon, lat, a, e, days] of [
+      [elements, 0.098, -32.101, 24274, 0.2828, 25.22385],
+      [mirror.elements, 305.972, 26.447, 24021, 0.2908, 25.22073],
+    ] as const) {
+      const turn = (m.ascendingNodeDeg - 90 - lon + 540) % 360;
+      expect(Math.abs(turn - 180)).toBeLessThan(1.5);
+      expect(Math.abs(90 - m.inclinationDeg - lat)).toBeLessThan(1);
+      expect(Math.abs(m.semiMajorAxisKm - a)).toBeLessThan(200);
+      expect(Math.abs(m.eccentricity - e)).toBeLessThan(0.01);
+      expect(Math.abs(m.periodDays - days)).toBeLessThan(0.001);
+    }
+  });
+
+  it('peut être ailleurs si l’autre orbite est la vraie, et la fiche dit à quelle distance', () => {
+    const other = withElements(mirror.elements);
+    expect(against(other).chiSquare).toBeLessThan(10);
+    expect(against(other).chiSquare).toBeGreaterThan(gap.chiSquare);
+    const turn = Array.from({ length: 50 }, (_, k) => {
+      const at = new Date(Date.parse('2026-12-26') + k * 0.5 * 86_400_000);
+      const place = (moon: typeof cfg) =>
+        resolver.resolve('xiangliu', moon, at)!.clone();
+      return place(cfg).distanceTo(place(other)) * AU_KM;
+    });
+    // Un tour entier : l'écart va d'un millier de kilomètres au plus grand, celui que la fiche donne.
+    expect(Math.min(...turn)).toBeLessThan(3_000);
+    expect(Math.abs(Math.max(...turn) - 32_000)).toBeLessThan(1_000);
+    const { fr, en } = cfg.realData!.description!;
+    expect(fr).toContain('jusqu’à 32 000 km');
+    expect(en).toContain('up to 32,000 km');
+  });
+
+  it('passe aux distances de Gonggong que la fiche annonce, et sa place le long de l’orbite est sûre à deux degrés près', () => {
+    const { semiMajorAxisKm: a, eccentricity: e, periodDays } = elements;
+    expect(Math.abs(a * (1 - e) - 17_000)).toBeLessThan(500);
+    expect(Math.abs(a * (1 + e) - 31_000)).toBeLessThan(500);
+    const days =
+      (Date.parse('2026-12-26') - Date.parse(elements.epoch)) / 86_400_000;
+    const drift = ((days * 360) / periodDays ** 2) * errors.periodDays;
+    expect(Math.hypot(drift, errors.phaseDeg)).toBeLessThan(2);
   });
 });
