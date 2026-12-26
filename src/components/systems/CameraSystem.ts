@@ -17,6 +17,7 @@ import { warmShapeLoader } from '@/components/celestial/shapeModelLoader';
 import TWEEN, { Group as TweenGroup } from '@tweenjs/tween.js';
 import * as THREE from 'three';
 import {
+  clearOfPrimary,
   profileDirection,
   viewAnglesFromDirection,
   viewFromDistance,
@@ -319,7 +320,11 @@ export class CameraSystem {
       radius * this.minDistanceMultiplier
     );
 
-    const direction = this._approachDirection(bodyName);
+    const direction = this._clearOfPrimary(
+      bodyName,
+      this._approachDirection(bodyName),
+      distance
+    );
 
     const cameraPosition = this.targetWorldPosition
       .clone()
@@ -376,6 +381,35 @@ export class CameraSystem {
     }
 
     return this._threeQuarterView(toSun, litRing);
+  }
+
+  /**
+   * La même direction, écartée de la planète si celle-ci cachait la lune ou avalait la caméra (`core/viewAngles.ts`). La planète
+   * se lit dans la hiérarchie de la scène, dont la lune est un descendant.
+   */
+  private _clearOfPrimary(
+    bodyName: string,
+    direction: THREE.Vector3,
+    distance: number
+  ): THREE.Vector3 {
+    const body = this._target(bodyName);
+    let primary: CameraTarget | undefined;
+    for (let node = body?.group.parent; node && !primary; node = node.parent)
+      primary = Object.values(this.celestialBodies).find(
+        ({ group }) => group === node
+      );
+    const primaryRadius = primary?.getFrameRadius?.(this._scaleMode);
+    if (!primary || !primaryRadius) return direction;
+    return clearOfPrimary({
+      direction,
+      toPrimary: primary.group
+        .getWorldPosition(new THREE.Vector3())
+        .sub(this.targetWorldPosition),
+      toSun: this.targetWorldPosition.clone().negate(),
+      distance,
+      primaryRadius,
+      radius: body?.getFrameRadius?.(this._scaleMode) ?? 0,
+    });
   }
 
   /** La vue d'arrivée : côté jour, de trois quarts, au-dessus de la face éclairée des anneaux s'il y en a. */
@@ -1094,6 +1128,11 @@ export class CameraSystem {
           .copy(this._threeQuarterView(this._sunSide, litRing))
           .multiplyScalar(distance);
     }
+    // Une lune et sa planète ne tournent pas ensemble avec ce saut : la planète a pu venir se mettre devant.
+    const distance = this._jumpOffset.length();
+    this._jumpOffset
+      .copy(this._clearOfPrimary(target.name, this._jumpOffset, distance))
+      .setLength(distance);
     this.cameraOffset.copy(this._jumpOffset);
     this.controls.target.copy(this.targetWorldPosition);
     this.camera.position.copy(this.targetWorldPosition).add(this._jumpOffset);

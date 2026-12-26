@@ -73,15 +73,23 @@ export function setupShapeOriginBlock(
       offer();
       return;
     }
+    // Les trois dimensions de chaque lobe, en mètres.
+    const [near, far] = (shape.lobesKm ?? []).map((lobe) =>
+      lobe.map((km) => Math.round(2000 * km)).join(' × ')
+    );
     text.textContent = t(
-      shape.lockedTo
-        ? 'bi.shapeOrigin.locked'
-        : shape.assumedPoleOf
-          ? 'bi.shapeOrigin.assumed'
-          : shape.periodErrorHours
-            ? 'bi.shapeOrigin.lostPhase'
-            : 'bi.shapeOrigin',
+      shape.lobesKm
+        ? 'bi.shapeOrigin.lobes'
+        : shape.lockedTo
+          ? 'bi.shapeOrigin.locked'
+          : shape.assumedPoleOf
+            ? 'bi.shapeOrigin.assumed'
+            : shape.periodErrorHours
+              ? 'bi.shapeOrigin.lostPhase'
+              : 'bi.shapeOrigin',
       {
+        near: near ?? '',
+        far: far ?? '',
         date: formatIsoDay(
           shape.occultation.seenAt.slice(0, 10),
           getLocale(),

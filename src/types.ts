@@ -274,6 +274,8 @@ export interface CelestialBodyConfig {
     from: string;
     to: string;
     meanKm: number;
+    /** L'article ne publie pas de positions : la place vient de l'heure de ses éclipses (Selam), et `meanKm` en est la marge. */
+    eclipses?: true;
   };
   /**
    * Éléments orbitaux képlériens — source de position alternative à `astroBody`, pour les

@@ -85,6 +85,7 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
           'body',
           // Une lune photographiée de loin (Nix) : la fiche dit d'où vient sa forme, et ce que l'ellipsoïde ne montre pas.
           ...(shapeOf![i]!.imaged ? ['imaged'] : []),
+          ...(shapeOf![i]!.lobesKm ? ['lobesKm'] : []),
           ...(shapeOf![i]!.lockedTo ? ['lockedTo'] : []),
           'occultation',
           // Une période trop incertaine pour dater la face (Quaoar) : la fiche le dit.

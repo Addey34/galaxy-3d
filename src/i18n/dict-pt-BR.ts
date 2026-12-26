@@ -19,6 +19,7 @@ import type { MessageKey } from './dict-en';
 export const ptBR: Record<MessageKey, string> = {
   // ── Écran de chargement ──
   'title.body': '{name} em 3D: posição e órbita ao vivo',
+  'title.articleOrbit': '{name} em 3D: órbita e dados principais',
   'title.instrument': '{name} em 3D: posição e trajetória ao vivo',
   'title.eclipse.solar.total': 'Eclipse solar total de {date} em 3D',
   'title.eclipse.solar.annular': 'Eclipse solar anular de {date} em 3D',
@@ -541,16 +542,6 @@ export const ptBR: Record<MessageKey, string> = {
   'position.source.spk': 'núcleo SPK do JPL',
   'position.source.astronomy-engine': 'Astronomy Engine',
   'position.source.kepler': 'elementos orbitais keplerianos',
-  'position.error':
-    'Diferença média medida em relação ao JPL Horizons: {distance} ({from}–{to})',
-  'position.error.none':
-    'Diferença em relação ao JPL Horizons não medida nesta data',
-  'position.error.published':
-    'Diferença média em relação às posições de {article}: {distance} ({from} a {to})',
-  'position.error.publishedOutside':
-    'Órbita ajustada às posições de {article} ({from} a {to}): diferença não medida nesta data',
-  'position.offset':
-    'Ou seja, {times} vezes o seu diâmetro: nesta data, o corpo é desenhado fora do seu lugar real.',
   'weather.wind.note':
     'Vento modelado a 10 m do solo: a cor e o movimento seguem a sua velocidade, e o ar calmo mostra pouco fluxo.',
   'weather.thermal.note': 'Temperatura do ar perto do solo (MERRA-2 mensal):',
@@ -625,7 +616,6 @@ export const ptBR: Record<MessageKey, string> = {
   // Missões declaradas sobre um corpo (ver core/missions.ts e config/missions.ts).
   // Cf. dict-en para a razão de « este corpo ».
   'bi.discovery.label': 'Descoberta',
-  'position.yearBeforeEra': '{year} a.C.',
   'bi.missions.label': 'Missões',
   // Cf. dict-en para a razão da palavra « investigações ».
   'bi.instruments.label': 'Instrumentos',

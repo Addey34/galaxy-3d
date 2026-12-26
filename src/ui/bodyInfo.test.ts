@@ -5,7 +5,8 @@ import { NAVIGABLE_TARGETS } from '@/config/navigable';
 import { setLocale } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { bodyFacts as pageFacts } from '@/seo/bodyLandingPage';
-import { bodySources, bodyStats, formatPositionProvenance } from './bodyInfo';
+import { bodySources, bodyStats } from './bodyInfo';
+import { formatPositionProvenance } from './positionProvenance';
 
 /**
  * Les libellés de la fiche sont des affirmations scientifiques. Chacun de ces cas a été livré

@@ -3,7 +3,7 @@
  * donné son axe et son anneau (Ortiz et al. 2017) ; ses trois demi-axes sont ceux qui rendent l'ombre vue ce soir-là avec la phase
  * que montre sa courbe de lumière (Dunham et al. 2019). Sa lune Hi'iaka a la sienne depuis avril 2021, et Weywot, lune de Quaoar,
  * depuis juin 2023. Quaoar a la sienne depuis octobre 2026, ajustée sur trente-sept étoiles cachées. Les quatre petites lunes de Pluton
- * ont la leur depuis les photos de New Horizons. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
+ * ont la leur depuis les photos de New Horizons, et Selam, lune de Dinkinesh, la sienne depuis celles de Lucy. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
  * le relevé (`articles.*.shapeOf`), jamais recopiés.
  */
 import type { IauRotationModel } from '@/core/iauPole';
@@ -28,6 +28,14 @@ export interface ArticleShape {
   readonly imaged?: true;
   /** Les images montrent deux lobes, que l'ellipsoïde ne dessine pas (Kerbéros). */
   readonly twoLobes?: true;
+  /**
+   * Les deux lobes, chacun par ses demi-axes en km, le premier du côté du corps central (Selam) : ceux-là SONT dessinés, et `radiiKm` est
+   * l'ellipsoïde qui les enveloppe.
+   */
+  readonly lobesKm?: readonly [
+    readonly [number, number, number],
+    readonly [number, number, number],
+  ];
   /** L'occultation qui l'a donnée ; instant UTC, à la Terre, ou le jour seul. Pour une lune photographiée, le jour du survol. */
   readonly occultation: { readonly seenAt: string };
 }

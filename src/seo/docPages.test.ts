@@ -321,11 +321,16 @@ describe('résumé de validation publié', () => {
       const served = [...flattenBodies(CELESTIAL_CONFIG).values()].filter(
         (cfg) => cfg.publishedOrbit
       );
-      expect(served).toHaveLength(7);
+      expect(served).toHaveLength(8);
       for (const cfg of served) {
-        const { article, meanKm } = cfg.publishedOrbit!;
+        const { article, meanKm, eclipses } = cfg.publishedOrbit!;
         const km = meanKm.toLocaleString(locale === 'pt-BR' ? 'pt-BR' : locale);
-        expect(html).toContain(`${cfg.displayName![locale]} (${km} km)`);
+        const named = `${cfg.displayName![locale]} (${km} km)`;
+        // Selam n'a pas de positions publiées : sa marge est dans sa propre phrase, pas parmi les écarts moyens.
+        if (eclipses) {
+          expect(html).not.toContain(named);
+          expect(html).toMatch(new RegExp(`2024\\)\\. [^.,]* ${km}\\s?km`));
+        } else expect(html).toContain(named);
         expect(html).toContain(article);
       }
     }

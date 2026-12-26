@@ -21,7 +21,7 @@
 
 /** Qui publie une affirmation. Les cinq sources sont décrites dans `config/discoveryIndex.json`. */
 type DiscoverySource =
-  'jpl-sats' | 'sbdb' | 'nssdca' | 'jpl-planets' | 'nasa-science';
+  'jpl-sats' | 'sbdb' | 'nssdca' | 'jpl-planets' | 'nasa-science' | 'nasa';
 
 /** Une affirmation de découverte, telle que sa source la déclare. */
 export type DiscoveryClaim = {

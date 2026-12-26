@@ -23,6 +23,12 @@ export interface Figure {
   readonly a: number;
   readonly b: number;
   readonly c: number;
+  /**
+   * Un corps fait de DEUX œufs qui se touchent (Selam, 2026-12-26) : le premier du côté de +X, le second du côté opposé, chacun par
+   * ses demi-axes. `a`, `b`, `c` sont alors ceux de l'ellipsoïde qui les enveloppe : il sert au dégagement de la caméra et à
+   * l'occultation des repères, jamais au dessin.
+   */
+  readonly lobes?: readonly [Figure, Figure];
 }
 
 /**
@@ -82,6 +88,58 @@ export function isSphere(figure: Figure): boolean {
 }
 
 /**
+ * Le point de contact des deux lobes, sur X, depuis le centre de leur volume réuni : c'est ce centre que suit l'orbite. Le lobe le
+ * plus gros le tire à lui.
+ */
+export function lobeContact([near, far]: readonly [Figure, Figure]): number {
+  const volume = ({ a, b, c }: Figure): number => a * b * c;
+  return (
+    (volume(far) * far.a - volume(near) * near.a) / (volume(near) + volume(far))
+  );
+}
+
+/**
+ * Pousse les sommets sur deux ellipsoïdes tangents. Vu du point de contact, chaque direction ne coupe qu'un lobe, une seule fois : la
+ * sphère de départ s'y projette sans pli, et son cercle X = 0 se referme sur ce point. Rien de publié ne dit l'épaisseur du col.
+ */
+function deformToLobes(
+  positions: Float32Array | number[],
+  normals: Float32Array | number[] | null,
+  radius: number,
+  lobes: readonly [Figure, Figure]
+): void {
+  const contact = lobeContact(lobes);
+  for (let i = 0; i < positions.length; i += 3) {
+    const length = Math.hypot(
+      positions[i]!,
+      positions[i + 1]!,
+      positions[i + 2]!
+    );
+    if (!(length > 0)) continue;
+    const [x, y, z] = [0, 1, 2].map((k) => positions[i + k]! / length) as [
+      number,
+      number,
+      number,
+    ];
+    const side = x < 0 ? -1 : 1;
+    const { a, b, c } = lobes[x < 0 ? 1 : 0];
+    const r =
+      (2 * Math.abs(x)) / a / ((x / a) ** 2 + (z / b) ** 2 + (y / c) ** 2);
+    positions[i] = (x * r + contact) * radius;
+    positions[i + 1] = y * r * radius;
+    positions[i + 2] = z * r * radius;
+    if (!normals) continue;
+    // Au contact même, la normale des deux lobes s'oppose : on y garde la direction, que les deux partagent.
+    const n =
+      r > 1e-6
+        ? [(x * r - side * a) / a ** 2, (y * r) / c ** 2, (z * r) / b ** 2]
+        : [0, y, z];
+    const norm = Math.hypot(...n) || 1;
+    for (let k = 0; k < 3; k++) normals[i + k] = n[k]! / norm;
+  }
+}
+
+/**
  * Pousse chaque sommet d'un tableau de positions sur l'ellipsoïde de rayon `radius × figure`, le
  * long de sa direction, et réécrit les normales. Les UV ne bougent pas : la texture reste en
  * latitude planétocentrique. `positions` et `normals` sont des triplets (x, y, z) à plat, comme
@@ -93,6 +151,10 @@ export function deformToFigure(
   radius: number,
   figure: Figure
 ): void {
+  if (figure.lobes) {
+    deformToLobes(positions, normals, radius, figure.lobes);
+    return;
+  }
   const n = { x: 0, y: 0, z: 0 };
   for (let i = 0; i < positions.length; i += 3) {
     const x = positions[i]!;

@@ -20,7 +20,8 @@
  */
 import { getLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
-import { isNavigableTarget } from '@/config/navigable';
+import { articleOrbitOf } from '@/config/catalog';
+import { NAVIGABLE_BODIES, isNavigableTarget } from '@/config/navigable';
 import {
   eclipseTitleKey,
   formatEclipseDate,
@@ -54,9 +55,14 @@ export function setupDocumentTitle(): DocumentTitle {
         ? t('title.overview')
         : // Une sonde ou un interstellaire a sa page depuis le 2026-10-03, dont le titre dit
           // « trajectoire » : l'onglet dit la même chose qu'elle.
-          t(isNavigableTarget(current) ? 'title.instrument' : 'title.body', {
-            name: bodyDisplayName(current),
-          });
+          t(
+            isNavigableTarget(current)
+              ? 'title.instrument'
+              : articleOrbitOf(NAVIGABLE_BODIES.get(current))
+                ? 'title.articleOrbit'
+                : 'title.body',
+            { name: bodyDisplayName(current) }
+          );
   };
 
   // Le titre doit suivre un changement de langue même sans nouvelle sélection.

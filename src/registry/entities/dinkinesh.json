@@ -21,17 +21,20 @@
     "color": "0x70c070",
     "fallbackColor": "0x4e4e4e",
     "description": {
-      "en": "A small main-belt asteroid about 790 metres at its widest, the first visited by NASA’s Lucy, on 1 November 2023. Lucy found that it has a moon, Selam, itself made of two bodies touching each other.",
-      "fr": "Un petit astéroïde de la ceinture principale d’environ 790 mètres dans sa plus grande dimension, le premier visité par la sonde Lucy de la NASA, le 1er novembre 2023. Lucy a découvert qu’il possède une lune, Selam, elle-même formée de deux corps qui se touchent.",
-      "es": "Un pequeño asteroide del cinturón principal de unos 790 metros en su parte más ancha, el primero visitado por la sonda Lucy de la NASA, el 1 de noviembre de 2023. Lucy descubrió que tiene una luna, Selam, formada a su vez por dos cuerpos que se tocan.",
-      "pt-BR": "Um pequeno asteroide do cinturão principal com cerca de 790 metros na sua maior dimensão, o primeiro visitado pela sonda Lucy da NASA, em 1º de novembro de 2023. A Lucy descobriu que ele tem uma lua, Selam, formada por dois corpos que se tocam."
+      "en": "A small main-belt asteroid about 790 metres at its widest, the first visited by NASA’s Lucy, on 1 November 2023. It spins backwards in under four hours, and a ridge runs along its equator. Lucy found that it has a moon, Selam, itself made of two bodies touching each other.",
+      "fr": "Un petit astéroïde de la ceinture principale d’environ 790 mètres dans sa plus grande dimension, le premier visité par la sonde Lucy de la NASA, le 1er novembre 2023. Il tourne à l’envers en moins de quatre heures, et une crête suit son équateur. Lucy a découvert qu’il possède une lune, Selam, elle-même formée de deux corps qui se touchent.",
+      "es": "Un pequeño asteroide del cinturón principal de unos 790 metros en su parte más ancha, el primero visitado por la sonda Lucy de la NASA, el 1 de noviembre de 2023. Gira al revés en menos de cuatro horas, y una cresta recorre su ecuador. Lucy descubrió que tiene una luna, Selam, formada a su vez por dos cuerpos que se tocan.",
+      "pt-BR": "Um pequeno asteroide do cinturão principal com cerca de 790 metros na sua maior dimensão, o primeiro visitado pela sonda Lucy da NASA, em 1º de novembro de 2023. Ele gira ao contrário em menos de quatro horas, e uma crista percorre o seu equador. A Lucy descobriu que ele tem uma lua, Selam, formada por dois corpos que se tocam."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/152830_Dinkinesh",
       "fr": "https://fr.wikipedia.org/wiki/(152830)_Dinkinesh",
       "pt-BR": "https://pt.wikipedia.org/wiki/152830_Dinkinesh",
       "es": "https://es.wikipedia.org/wiki/(152830)_Dinkinesh"
-    }
+    },
+    "satellites": [
+      "selam"
+    ]
   },
   "facts": {
     "radiusKm": {
@@ -45,24 +48,18 @@
       "citation": "Levison et al. (2024), https://doi.org/10.1038/s41586-024-07378-0"
     },
     "massKg": {
-      "value": {
-        "$gm": 3.3e-08
-      },
-      "source": "jpl-sbdb",
+      "value": 4.67e+11,
+      "source": "levison-2024-dinkinesh",
       "method": "derived",
-      "uncertainty": {
-        "$gm": 1.6e-09
-      },
-      "detail": "massFromGM",
-      "citation": "Levison et al. (2024), https://doi.org/10.1038/s41586-024-07378-0"
+      "detail": "massSharedByVolume"
     },
     "gravity": {
       "published": false,
       "reason": {
-        "en": "About 0.0003 m/s², a few hundred-thousandths of Earth’s: the usual two-decimal figure would read as zero.",
-        "fr": "Environ 0,0003 m/s², quelques cent-millièmes de celle de la Terre : l’affichage habituel à deux décimales indiquerait zéro.",
-        "es": "Unos 0,0003 m/s², unas pocas cienmilésimas de la de la Tierra: la cifra habitual con dos decimales se leería como cero.",
-        "pt-BR": "Cerca de 0,0003 m/s², alguns centésimos de milésimo da da Terra: o valor habitual com duas casas decimais seria lido como zero."
+        "en": "About 0.0002 m/s², a few hundred-thousandths of Earth’s: the usual two-decimal figure would read as zero.",
+        "fr": "Environ 0,0002 m/s², quelques cent-millièmes de celle de la Terre : l’affichage habituel à deux décimales indiquerait zéro.",
+        "es": "Unos 0,0002 m/s², unas pocas cienmilésimas de la de la Tierra: la cifra habitual con dos decimales se leería como cero.",
+        "pt-BR": "Cerca de 0,0002 m/s², alguns centésimos de milésimo da da Terra: o valor habitual com duas casas decimais seria lido como zero."
       }
     },
     "meanTempC": {
@@ -82,23 +79,25 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      "value": 178.7,
+      "source": "levison-2024-dinkinesh",
+      "method": "measured",
+      "uncertainty": {
+        "$deg": 0.5
       }
     },
     "rotationPeriod": {
-      "value": 52.67,
-      "source": "jpl-sbdb",
+      "value": 3.7387,
+      "source": "levison-2024-dinkinesh",
       "method": "measured",
-      "citation": "Mottola, S. et al. (2023) https://doi.org/10.1093/mnrasl/slad066"
+      "uncertainty": 0.0013
     }
   },
   "notes": {
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
+    "facts.rotationPeriod": "Corrigé le 2026-12-26 : la SBDB donne 52,67 h (Mottola et al. 2023), une période lue dans l'éclat des deux corps réunis avant qu'on sache Selam là. C'est le tour de Selam ; celui de Dinkinesh, 3,74 h, vient de la courbe de lumière de Lucy.",
+    "facts.massKg": "La SBDB donne la masse du couple ; celle-ci est la part de Dinkinesh, 94 % du volume.",
+    "facts.axialTilt": "L'axe n'a pas de coordonnées publiées, son inclinaison sur l'orbite si : le corps est dessiné presque exactement à l'envers.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '152830;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."
   }

@@ -31,6 +31,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import {
   rotationFromOccultation,
   rotationFromPhase,
+  orbitPole,
   rotationLockedTo,
 } from './lib/occultation-rotation.mjs';
 import {
@@ -1610,6 +1611,34 @@ const ARTICLES = {
       },
     ],
   },
+  // DINKINESH ET SELAM (2026-12-26). La SBDB donne à Dinkinesh 52,67 heures : c'est le tour de sa lune, mesuré depuis la Terre avant qu'on
+  // la connaisse. Lucy a vu le vrai jour de l'astéroïde, 3,74 heures, son axe, et les deux lobes de Selam.
+  'levison-2024-dinkinesh': {
+    arxivPdf: '2406.19337v1',
+    quotes: [
+      'giving a spin period of P = 3.7387 ± 0.0013 hr',
+      'that its obliquity 178.7 ± 0.5',
+      'Selam to be 3.11 ± 0.05 km at the time of the flyby',
+      'thereby orbits Dinkinesh with a period of 52.67 hrs',
+      'the 52.67 ± 0.04 hrs period found from ground- based observations',
+      'must be retrograde with respect to',
+      'equivalent spherical diameters of 212 ± 21 m and 234 ± 23 m for the inner and outer lobes of Selam',
+      'is fit with an ellipsoid measuring 240 × 200 × 200 m. The outer lobe is measured at 280 × 220 × 210 m. Uncertainties were estimated to be 10% per axis',
+      'the exact nature of the neck is uncertain',
+      'If we assume that all of the components have an equal density, the component masses of Dinkinesh and Selam are MD = 4.67 × 1011 and MS = 0.28 × 1011 kg',
+    ],
+    shapeOf: [
+      {
+        body: 'selam',
+        lobesM: [
+          [240, 200, 200],
+          [280, 220, 210],
+        ],
+        seenAt: '2023-11-01',
+        lockedTo: 'dinkinesh',
+      },
+    ],
+  },
   // QUAOAR EN ŒUF (2026-12-26). Trente-sept passages devant une étoile et les courbes de lumière, ajustés ensemble : trois demi-axes et
   // un jour de 17,7 h. Le balancement de Quaoar y donne aussi la masse de Weywot. L'angle publié est celui du GRAND axe dans la
   // lumière partie de Quaoar : les deux autres lectures (petit axe, ou sans temps de lumière) ne rendent pas la figure 4.
@@ -2021,6 +2050,25 @@ function measuredShape(id, article) {
               pmRateDegPerDay: Number((360 / spin.periodDays).toFixed(8)),
               pmQuadDegPerDay2: 0,
             },
+          };
+        }
+        if (rest.lobesM) {
+          // Deux lobes qui se touchent, chacun par ses trois dimensions en mètres ; l'axe est celui de l'orbite, l'article la dit liée.
+          rest.lobesM.flat().forEach(cited);
+          const { elements } = JSON.parse(
+            readFileSync('src/config/publishedOrbits.json', 'utf8')
+          ).fixed[body];
+          const km = (size) => Number((size / 2000).toFixed(4));
+          const [near, far] = rest.lobesM;
+          return {
+            body,
+            radiiKm: near.map((size, axis) =>
+              km(axis === 0 ? size + far[0] : Math.max(size, far[axis]))
+            ),
+            lobesKm: rest.lobesM.map((lobe) => lobe.map(km)),
+            lockedTo: rest.lockedTo,
+            occultation: { seenAt: rest.seenAt },
+            rotation: rotationLockedTo(orbitPole(elements), elements),
           };
         }
         radiiKm.forEach(cited);

@@ -60,6 +60,7 @@ import bamberger2025Mk2 from './bamberger-2025-mk2.json';
 import proudfoot2025Weywot from './proudfoot-2025-weywot.json';
 import collyer2026Weywot from './collyer-2026-weywot.json';
 import margoti2026QuaoarShape from './margoti-2026-quaoar-shape.json';
+import levison2024Dinkinesh from './levison-2024-dinkinesh.json';
 import weaver2016PlutoMoons from './weaver-2016-pluto-moons.json';
 import sickafoose2019Vanth from './sickafoose-2019-vanth.json';
 import kiss2019Gonggong from './kiss-2019-gonggong.json';
@@ -144,6 +145,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'proudfoot-2025-weywot': asFactSource(proudfoot2025Weywot),
   'collyer-2026-weywot': asFactSource(collyer2026Weywot),
   'margoti-2026-quaoar-shape': asFactSource(margoti2026QuaoarShape),
+  'levison-2024-dinkinesh': asFactSource(levison2024Dinkinesh),
   'weaver-2016-pluto-moons': asFactSource(weaver2016PlutoMoons),
   'sickafoose-2019-vanth': asFactSource(sickafoose2019Vanth),
   'kiss-2019-gonggong': asFactSource(kiss2019Gonggong),

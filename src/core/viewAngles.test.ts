@@ -1,8 +1,17 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
+import type { CelestialBodies } from '@/components/systems/SceneSystem';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { forEachBody } from '@/config/catalog';
+import type { CelestialBodyConfig } from '@/types';
+import { EphemerisService } from './EphemerisService';
+import { OrbitalElementsService } from './OrbitalElementsService';
+import { OrbitalMechanics } from './OrbitalMechanics';
+import { SimulationClock } from './SimulationClock';
 import {
   PROFILE_ELEVATION_DEG,
   VIEW_FROM_CLEARANCE,
+  clearOfPrimary,
   profileDirection,
   viewAnglesFromDirection,
   viewFromDistance,
@@ -84,5 +93,108 @@ describe('profileDirection (lot 58)', () => {
   it('refuse un corps à la verticale de la cible, où aucun profil n’est défini', () => {
     expect(profileDirection(new THREE.Vector3(0, 5, 0))).toBeNull();
     expect(profileDirection(new THREE.Vector3())).toBeNull();
+  });
+});
+
+/**
+ * CHOISIR UNE LUNE MONTRE CETTE LUNE (2026-12-26), pour toutes celles du catalogue, tout le long de leur orbite et quel que soit le
+ * côté du Soleil. La vue d'arrivée ordinaire, elle, tombait dans la planète ou derrière elle : c'est le témoin.
+ */
+describe('clearOfPrimary, en mode éducatif', () => {
+  const mechanics = new OrbitalMechanics(
+    new SimulationClock(),
+    new EphemerisService(),
+    new OrbitalElementsService(),
+    { getHeliocentricAU: () => null, getParentRelativeAU: () => null },
+    CELESTIAL_CONFIG,
+    {} as CelestialBodies
+  );
+  const configs = new Map<string, CelestialBodyConfig>();
+  const moons: { name: string; parent: string }[] = [];
+  forEachBody(CELESTIAL_CONFIG, ({ name, config, parentName }) => {
+    configs.set(name, config);
+    if (parentName !== null && config.frame === 'parentRelative')
+      moons.push({ name, parent: parentName });
+  });
+
+  /** Distance du centre de la planète au segment lune-caméra, et à la caméra. */
+  const gaps = (
+    direction: THREE.Vector3,
+    toPrimary: THREE.Vector3,
+    distance: number
+  ): { line: number; camera: number } => {
+    const camera = direction.clone().multiplyScalar(distance);
+    const line = new THREE.Line3(new THREE.Vector3(), camera);
+    return {
+      line: line
+        .closestPointToPoint(toPrimary, true, new THREE.Vector3())
+        .distanceTo(toPrimary),
+      camera: camera.distanceTo(toPrimary),
+    };
+  };
+
+  const hiddenBefore = new Set<string>();
+  it.each(moons)('$name se voit devant ou à côté de $parent', (moon) => {
+    const cfg = configs.get(moon.name)!;
+    const primaryRadius = configs.get(moon.parent)!.radius;
+    const distance = cfg.cameraDistance!.educ;
+    const points = mechanics.computeOrbitPoints(
+      moon.name,
+      cfg,
+      new Date('2026-03-15T00:00:00Z'),
+      48
+    )!;
+    for (let i = 0; i < points.length; i += 3)
+      for (let side = 0; side < 8; side++) {
+        const angle = (side * Math.PI) / 4;
+        const toSun = new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle));
+        const across = new THREE.Vector3(-toSun.z, 0, toSun.x);
+        // La vue d'arrivée de `CameraSystem._threeQuarterView`.
+        const direction = toSun
+          .clone()
+          .multiplyScalar(0.82)
+          .addScaledVector(across, 0.45)
+          .add(new THREE.Vector3(0, 0.35, 0))
+          .normalize();
+        const toPrimary = new THREE.Vector3().fromArray(points, i).negate();
+        if (gaps(direction, toPrimary, distance).line < primaryRadius)
+          hiddenBefore.add(moon.name);
+        const clear = clearOfPrimary({
+          direction,
+          toPrimary,
+          toSun,
+          distance,
+          primaryRadius,
+          radius: cfg.radius,
+        });
+        expect(clear.length()).toBeCloseTo(1, 9);
+        const { line, camera } = gaps(clear, toPrimary, distance);
+        expect(line).toBeGreaterThan(primaryRadius);
+        expect(camera).toBeGreaterThan(primaryRadius);
+        // Et du côté du jour, au pire de profil.
+        expect(clear.dot(toSun)).toBeGreaterThan(0);
+      }
+  });
+
+  it('le défaut existait bien : sans elle, ces lunes-là disparaissaient', () => {
+    expect([...hiddenBefore]).toEqual(
+      expect.arrayContaining(['amalthea', 'mimas', 'proteus', 'moon', 'selam'])
+    );
+  });
+
+  it('ne touche pas une vue que rien ne gêne, ni une vue prise depuis la planète', () => {
+    const toPrimary = new THREE.Vector3(2.24, 0, 0);
+    const scene = { toPrimary, primaryRadius: 1, radius: 0.27 };
+    const free = new THREE.Vector3(-1, 1, 0).normalize();
+    const toSun = new THREE.Vector3(0, 0, 1);
+    expect(
+      clearOfPrimary({ ...scene, direction: free, toSun, distance: 2 })
+    ).toEqual(free);
+    // `viewFromBody` : la caméra entre la Terre et la Lune, hors de la Terre.
+    const fromEarth = new THREE.Vector3(1, 0, 0);
+    const distance = viewFromDistance(2, 2.24, 1);
+    expect(
+      clearOfPrimary({ ...scene, direction: fromEarth, toSun, distance })
+    ).toEqual(fromEarth);
   });
 });
