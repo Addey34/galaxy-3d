@@ -3,6 +3,8 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies, modelPath } from './catalog';
+import { HALF_SHAPE_BY_BODY } from './colorNature';
+import flybyEvents from '@/seo/flybyEvents.json';
 import type { CelestialBodyConfig } from '@/types';
 import {
   boundingRadius,
@@ -545,6 +547,16 @@ describe('sphère de remplissage déclarée', () => {
   );
   it('au moins un corps la déclare (Mathilde)', () => {
     expect(declared.map(([b]) => b)).toContain('mathilde');
+  });
+  // Le crédit est au bas de la fiche, en petit : la moitié lisse passait pour un défaut d'affichage (2026-12-26).
+  it('la fiche le dit aussi en clair, pour ces corps-là et eux seuls, au jour du survol calculé', () => {
+    expect([...HALF_SHAPE_BY_BODY.keys()].sort()).toEqual(
+      declared.map(([b]) => b).sort()
+    );
+    const text = JSON.stringify(flybyEvents);
+    for (const [body, { flyby }] of HALF_SHAPE_BY_BODY) {
+      expect(text, body).toContain(`"closestAt":"${flyby}T`);
+    }
   });
   it.each(declared)(
     '%s : le crédit nomme le rayon dans chaque langue',

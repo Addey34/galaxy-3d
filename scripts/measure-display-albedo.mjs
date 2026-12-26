@@ -48,8 +48,15 @@ const snapshot = JSON.parse(
   readFileSync(join(ROOT, 'src/config/factSources.snapshot.json'), 'utf8')
 );
 
+/**
+ * Un corps mesuré AVEC un autre, sous le nom de l'autre. La SBDB donne à 617 Patrocle 140 km de diamètre, plus que Patrocle
+ * seul : c'est la surface des deux corps du couple, vus ensemble en infrarouge, donc l'albédo vaut pour les deux.
+ */
+const MEASURED_WITH = { menoetius: 'patroclus' };
+
 /** L'albédo publié d'un corps et l'endroit exact du relevé où il est lu. */
-function publishedAlbedo(name) {
+function publishedAlbedo(body) {
+  const name = MEASURED_WITH[body] ?? body;
   const sat = snapshot.nssdcaSatellites?.[name]?.visualGeometricAlbedo;
   if (sat)
     return {
@@ -58,13 +65,13 @@ function publishedAlbedo(name) {
       path: `nssdcaSatellites.${name}.visualGeometricAlbedo`,
       url: snapshot.nssdcaSatellites[name].url,
     };
-  const body = snapshot.nssdca?.bodies?.[name];
-  if (body?.geometricAlbedo !== undefined)
+  const sheet = snapshot.nssdca?.bodies?.[name];
+  if (sheet?.geometricAlbedo !== undefined)
     return {
-      value: body.geometricAlbedo,
-      raw: String(body.geometricAlbedo),
+      value: sheet.geometricAlbedo,
+      raw: String(sheet.geometricAlbedo),
       path: `nssdca.bodies.${name}.geometricAlbedo`,
-      url: body.url,
+      url: sheet.url,
     };
   const moon = snapshot.nssdca?.plutoSmallMoons?.bodies?.[name];
   if (moon?.geometricAlbedo !== undefined)
@@ -125,6 +132,8 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
     ...(config.model?.albedo !== undefined
       ? { bakedAlbedo: config.model.albedo }
       : {}),
+    hasPlainAlbedo:
+      config.fallbackColor !== undefined && publishedAlbedo(name)?.value > 0,
   };
   const excluded = rule.displayAlbedoExclusion(candidate);
   if (excluded) {
@@ -133,6 +142,28 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
       rule: 'excluded',
       exclusion: excluded.kind,
       reason: excluded.reason,
+    });
+    continue;
+  }
+  if (!candidate.hasSurfaceTexture && candidate.bakedAlbedo === undefined) {
+    // Une teinte unie : la même règle, sur une « texture » d'un seul pixel.
+    const { value, path, url } = publishedAlbedo(name);
+    const c = config.fallbackColor;
+    const mean = rule.meanLinearLuminance(
+      [(c >> 16) & 255, (c >> 8) & 255, c & 255],
+      1,
+      1,
+      3,
+      true
+    );
+    rows.push({
+      body: name,
+      rule: 'plain',
+      albedo: value,
+      source: { path, url },
+      ...(MEASURED_WITH[name] ? { measuredWith: MEASURED_WITH[name] } : {}),
+      tintLuminance: round(mean),
+      gain: round(rule.displayGain(value, mean)),
     });
     continue;
   }
@@ -236,7 +267,7 @@ for (const r of rows)
     r.rule.padEnd(9),
     r.rule === 'texture'
       ? `albédo ${r.albedo}  moyenne ${r.textureMeanLuminance}  gain ${r.gain}`
-      : r.rule === 'baked'
+      : r.rule === 'baked' || r.rule === 'plain'
         ? `albédo ${r.albedo}  gain ${r.gain}`
         : r.reason
   );

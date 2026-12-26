@@ -56,3 +56,16 @@ test('un monde vu en entier ne porte pas cette note ; à 390 px en français, el
     await note.evaluate((n) => n.scrollWidth - n.clientWidth)
   ).toBeLessThanOrEqual(0);
 });
+
+test('Mathilde : la fiche dit que sa moitié lisse n’est pas une forme mesurée', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('ssv-locale', 'fr'));
+  await page.goto('/?body=mathilde&date=2026-12-25T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const note = page.locator('#body-info .bi-surface-note');
+  await expect(note).toBeVisible({ timeout: 30_000 });
+  await expect(note).toContainText('NEAR Shoemaker');
+  await expect(note).toContainText('27 juin 1997');
+  await expect(note).toContainText('y met une sphère');
+});

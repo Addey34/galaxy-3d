@@ -590,6 +590,8 @@ export const en = {
     'The rest, mostly in darkness or out of view, is one flat tone, with no invented detail.',
   'bi.surfaceNote.restEdges':
     'The rest, shadows and polar areas, is filled in from its edges, with no invented detail.',
+  'bi.surfaceNote.halfShape':
+    '{probe} saw only one side of this world, during its flyby of {date}. The smooth part is not a measured shape: the published model puts a sphere there.',
   'bi.surfaceNote.filled':
     'The latitudes it does not cover are filled with the measured mean colour of their edges, without invented detail.',
   'bi.color.dated': 'Colour: {nature}, {date}',

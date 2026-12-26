@@ -3378,6 +3378,12 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   carreaux d'imagerie streamée et le modèle drapé ; plus le matériau d'un modèle à couleur cuite.
   Les vignettes de partage appliquent le même gain (`withDisplayGain`) ; sans compression des
   hautes lumières, elles écrêtent au-delà de 1.
+- **Un corps en gris uni la suit aussi** (2026-12-26, règle `plain`) : sa teinte (`fallbackColor`) se traite comme une texture
+  d'un seul pixel dès qu'une source publie son albédo. Jusque-là ces corps gardaient leur teinte brute, avec un plancher qui
+  rendait Borrelly (0,022) et Orus (0,075) presque identiques, et l'exposition adaptative ne les connaissait pas. Dinkinesh et
+  Torifune prennent l'albédo d'un article (WISE, Spitzer), Ménoétios celui de Patrocle, mesuré pour le couple entier. Restent
+  « sans couleur » 21P et 26P, dont on n'a trouvé que des albédos supposés ou de seconde main. La VIGNETTE garde la teinte de la
+  fiche : elle n'a pas d'exposition adaptative, et le corps y serait presque noir.
 - **Hors de la règle, chacun avec sa raison écrite dans la table** :
   - les corps dont le disque vu est une ATMOSPHÈRE : le catalogue en déclare une (Terre, Vénus),
     la fiche du NSSDCA publie une pression de surface d'au moins 1 mbar (Mars 6,36 mb, les
@@ -3705,6 +3711,11 @@ de nouveau ; les lignes « bloqué (403) » ci-dessous disent l'état du 2026-10
 | Donaldjohanson     | aucune image L'LORRI au registre, seulement des spectres LEISA | UMD seulement                          |                                                         | bloqué ; SUPERSEDED le 2026-12-26 : images publiées, carte livrée                               |
 | Tempel 1           | Deep Impact et Stardust-NExT                                   | UMD seulement                          |                                                         | bloqué (403)                                                                                    |
 | Psyché, Apophis    | aucune image rapprochée n'existe encore                        |                                        |                                                         | sans objet                                                                                      |
+
+**Mathilde : la moitié lisse est dite sur la fiche (2026-12-26).** Son modèle publié met une sphère là où NEAR n'a rien mesuré, et
+l'écran montre une moitié lisse contre une moitié en relief. Le crédit le disait en petit ; `HALF_SHAPE_BY_BODY`
+(`config/colorNature.ts`) le dit en clair, et `shapeModels.test.ts` tient la liste égale aux corps dont la recette déclare un
+`placeholderRadiusKm`.
 
 **Mathilde : les images se posent sur le ciel, pas sur le modèle (2026-10-06).** Le plan était
 celui de Ryugu, la pose en plus : calculer chaque prise de vue depuis les noyaux, projeter chaque

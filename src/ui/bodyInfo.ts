@@ -13,6 +13,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies, illustrativeBasisOf } from '@/config/catalog';
 import {
   colorNatureOf,
+  HALF_SHAPE_BY_BODY,
   SURFACE_OBSERVED_BY_BODY,
   SURFACE_SEEN_BY_BODY,
 } from '@/config/colorNature';
@@ -1126,7 +1127,8 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
         ? undefined
         : SURFACE_OBSERVED_BY_BODY.get(name);
       const seen = SURFACE_SEEN_BY_BODY.get(name);
-      surfaceNoteEl.hidden = !snapshot && !seen;
+      const half = HALF_SHAPE_BY_BODY.get(name);
+      surfaceNoteEl.hidden = !snapshot && !seen && !half;
       surfaceNoteEl.textContent = snapshot
         ? [
             t('bi.surfaceNote', {
@@ -1160,7 +1162,12 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
                   : 'bi.surfaceNote.rest'
               ),
             ].join(' ')
-          : '';
+          : half
+            ? t('bi.surfaceNote.halfShape', {
+                probe: half.probe,
+                date: formatIsoDay(half.flyby, getLocale(), intlLocale()),
+              })
+            : '';
     }
 
     // Crédit du modèle de forme affiché. Il n'existait que dans la configuration et dans le

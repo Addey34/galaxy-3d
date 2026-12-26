@@ -108,8 +108,11 @@ export function createSurfaceLayerMaterial(
   // LA LUMINOSITÉ SUIT L'ALBÉDO PUBLIÉ (2026-10-07, `core/displayAlbedo.ts`) : la couleur du
   // matériau multiplie la texture. Le carreau d'imagerie streamée et le modèle drapé partagent ce
   // matériau, donc ce gain : un seul endroit, aucune couture de luminosité entre eux.
-  if (config.textures?.surface && !isSun)
-    material.color.multiplyScalar(displayGain(name));
+  // Une teinte unie suit la même règle (2026-12-26) quand un albédo est publié ; sinon son gain vaut 1. Pas la sphère
+  // d'attente d'un modèle à couleur CUITE : le gain de son corps est celui de la cuisson, que porte le modèle seul.
+  const bakedModel =
+    !config.textures?.surface && config.model?.albedo !== undefined;
+  if (!isSun && !bakedModel) material.color.multiplyScalar(displayGain(name));
   return material;
 }
 

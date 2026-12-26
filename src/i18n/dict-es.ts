@@ -580,6 +580,8 @@ export const es: Record<MessageKey, string> = {
     'El resto, en su mayor parte de noche o fuera de la vista, tiene un tono uniforme, sin detalle inventado.',
   'bi.surfaceNote.restEdges':
     'El resto, sombras y zonas polares, se completa a partir de sus bordes, sin detalle inventado.',
+  'bi.surfaceNote.halfShape':
+    '{probe} solo vio un lado de este mundo, durante su sobrevuelo del {date}. La parte lisa no es una forma medida: el modelo publicado pone ahí una esfera.',
   'bi.surfaceNote.filled':
     'Las latitudes que no cubre se completan con el color medio medido de sus bordes, sin detalle inventado.',
   'bi.color.dated': 'Color: {nature}, {date}',
