@@ -2,6 +2,22 @@
 import type { CardMessageKey } from './dict-card-en';
 
 export const cardPtBR: Record<CardMessageKey, string> = {
+  // ── Position à cette date (2026-12-26) : l'écart mesuré, sorti du démarrage avec son bloc ──
+  'position.error':
+    'Diferença média medida em relação ao JPL Horizons: {distance} ({from}–{to})',
+  'position.error.none':
+    'Diferença em relação ao JPL Horizons não medida nesta data',
+  'position.error.published':
+    'Diferença média em relação às posições de {article}: {distance} ({from} a {to})',
+  'position.error.publishedOutside':
+    'Órbita ajustada às posições de {article} ({from} a {to}): diferença não medida nesta data',
+  'position.error.eclipses':
+    'Posicionada pelos seus eclipses ({article}): com margem de {distance} naquele momento',
+  'position.error.eclipsesOutside':
+    'Posicionada pelos seus eclipses de novembro de {from} ({article}); cada ano de distância acrescenta cerca de um oitavo de volta de incerteza',
+  'position.offset':
+    'Ou seja, {times} vezes o seu diâmetro: nesta data, o corpo é desenhado fora do seu lugar real.',
+  'position.yearBeforeEra': '{year} a.C.',
   // ── Reçues du dictionnaire du démarrage (GAL-PRODUCT-MATURITY-002) ──
   // Libellés et précisions de la provenance (la fiche ne les affiche qu'avec les faits), puis les
   // phrases des bâtiments 3D, des éclipses des pages statiques et deux unités.
@@ -121,6 +137,10 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'o período após o impacto da DART em 26 de setembro de 2022 (11 h 55 min antes)',
   'detail.separationAfterDartImpact':
     'a distância média entre os dois centros logo após o impacto da DART (1,189 km antes)',
+  'detail.radiusFromTwoLobes':
+    'raio de uma bola com o mesmo volume dos seus dois lóbulos (212 e 234 m de diâmetro)',
+  'detail.massSharedByVolume':
+    'parte da massa medida para os dois corpos juntos, repartida segundo o seu volume (supõe-se a mesma densidade)',
   'detail.orbitRefitted':
     'órbita ajustada pelo Galaxy às posições que o artigo publica',
   'detail.siderealPeriodFromEphemeris':
@@ -880,6 +900,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'A New Horizons fotografou esta lua de longe em julho de 2015: poucas imagens, insuficientes para fazer o seu mapa. Ela é desenhada como um ovo de {size} km, o tamanho medido, sobre o eixo medido, conhecido com cerca de 10 graus de margem. A duração do seu dia não é conhecida com precisão suficiente para dizer que face ela mostra hoje: a que você vê é arbitrária.',
   'bi.shapeOrigin.twoLobes':
     'As imagens mostram dois lóbulos colados, que não são desenhados.',
+  'bi.shapeOrigin.lobes':
+    'Dois corpos que se tocam, de {near} e {far} m, desenhados com as dimensões que a equipe da missão leu nas fotos tiradas pela Lucy em {date}, com margem de 10%. O lugar onde se tocam estava na sombra: não se conhece a espessura do pescoço. Como a nossa Lua, ela mostra sempre o mesmo lado ao mundo em torno do qual gira.',
   'bi.shapeOrigin.lostPhase':
     'A forma deste mundo vem de 37 estrelas que ele escondeu entre 2011 e 2025 e das variações do seu brilho: um ovo que gira em pouco menos de 18 horas. Essa duração não é conhecida com precisão suficiente para dizer que face ele mostra hoje: a que você vê é arbitrária. Um globo simplesmente achatado, girando duas vezes mais rápido, continua possível.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',

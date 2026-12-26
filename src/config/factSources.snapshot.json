@@ -6361,6 +6361,59 @@
         }
       ]
     },
+    "levison-2024-dinkinesh": {
+      "url": "https://arxiv.org/abs/2406.19337",
+      "retrieved": "2026-12-26",
+      "verifiedQuotes": [
+        "giving a spin period of P = 3.7387 ± 0.0013 hr",
+        "that its obliquity 178.7 ± 0.5",
+        "Selam to be 3.11 ± 0.05 km at the time of the flyby",
+        "thereby orbits Dinkinesh with a period of 52.67 hrs",
+        "the 52.67 ± 0.04 hrs period found from ground- based observations",
+        "must be retrograde with respect to",
+        "equivalent spherical diameters of 212 ± 21 m and 234 ± 23 m for the inner and outer lobes of Selam",
+        "is fit with an ellipsoid measuring 240 × 200 × 200 m. The outer lobe is measured at 280 × 220 × 210 m. Uncertainties were estimated to be 10% per axis",
+        "the exact nature of the neck is uncertain",
+        "If we assume that all of the components have an equal density, the component masses of Dinkinesh and Selam are MD = 4.67 × 1011 and MS = 0.28 × 1011 kg"
+      ],
+      "shapeOf": [
+        {
+          "body": "selam",
+          "radiiKm": [
+            0.26,
+            0.11,
+            0.105
+          ],
+          "lobesKm": [
+            [
+              0.12,
+              0.1,
+              0.1
+            ],
+            [
+              0.14,
+              0.11,
+              0.105
+            ]
+          ],
+          "lockedTo": "dinkinesh",
+          "occultation": {
+            "seenAt": "2023-11-01"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              91.778
+            ],
+            "poleDecDeg": [
+              -64.601
+            ],
+            "pmDeg": 310.6074,
+            "pmRateDegPerDay": 164.04025311,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
     "margoti-2026-quaoar-shape": {
       "url": "https://arxiv.org/abs/2610.30494",
       "retrieved": "2026-12-26",

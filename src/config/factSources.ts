@@ -164,6 +164,8 @@ export const DETAIL = {
   perihelionFromElements: { message: 'detail.perihelionFromElements' },
   afterDartImpact: { message: 'detail.afterDartImpact' },
   separationAfterDartImpact: { message: 'detail.separationAfterDartImpact' },
+  radiusFromTwoLobes: { message: 'detail.radiusFromTwoLobes' },
+  massSharedByVolume: { message: 'detail.massSharedByVolume' },
   orbitRefitted: { message: 'detail.orbitRefitted' },
   siderealPeriodFromEphemeris: {
     message: 'detail.siderealPeriodFromEphemeris',

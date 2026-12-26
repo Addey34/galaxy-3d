@@ -3547,6 +3547,16 @@ premier calcul et après un saut, jamais pour l'écoulement continu),
 recalage ; vol relancé) et `e2e/explo.spec.ts` (« lands on the day side », Terre 1990 et Cérès),
 chacune falsifiée : sans le câblage de `SolarSystemApp`, la garde e2e lit 157,7° et 113,3°.
 
+**Une lune choisie se voit** (2026-12-26). En Éducatif les planètes sont grossies et leurs lunes rapprochées : la vue d'arrivée,
+prise du côté du Soleil, tombait DANS la planète pour Amalthée, Mimas et Protée plus d'une fois sur trois (Jupiter ou Saturne
+disparaissait), Miranda et Phobos une fois sur six, et la planète passait DEVANT la lune pour la Lune, Dimorphos, Selam ou
+Ménoétios. `clearOfPrimary` (`core/viewAngles.ts`) garde la direction demandée quand rien ne gêne, et s'écarte sinon de la planète
+juste assez pour voir le disque entier, sans passer du côté de la nuit. Elle s'applique au vol et après un saut de position,
+jamais aux vues demandées par une visite ou un lien (`viewFromBody`, `viewBesideBody`) ; l'Explo, à la vraie échelle, n'en a pas
+besoin. Garde : `core/viewAngles.test.ts` rejoue l'arrivée pour chaque lune du catalogue, tout le long de son orbite et sous huit
+directions du Soleil, avec le défaut pour témoin. Non couvert : le temps accéléré, où la planète peut balayer la caméra après
+l'arrivée.
+
 ## L'orientation en longitude d'une texture (2026-10-04)
 
 **Le contrat.** Toute carte livrée a la longitude 0 au CENTRE et l'Est vers la droite : c'est ce
@@ -4351,6 +4361,12 @@ rien ne publie. Son titre tient désormais dans sa colonne, ce que le nom de ʻO
 montré en débordant, vu en REGARDANT la vignette : `cardTitleFit.test.ts` rasterise chaque titre
 et exige qu'aucun pixel n'entre dans la marge (falsifié : quatre noms débordaient à 84 px fixes).
 La taille reste 84 tant qu'un nom tient, donc aucune vignette de corps n'a changé d'un octet.
+
+**Une lune placée d'après un article ne promet pas une position réelle** (2026-12-26). Les pages de Hi'iaka, Namaka, Weywot, MK2
+et Xiangliu disaient « à sa position réelle, calculée à partir des éphémérides NASA/JPL », ce qui était faux. `articleOrbitOf`
+(`config/catalog.ts`) les reconnaît à leur `publishedOrbit`, et leur titre (`title.articleOrbit`, le même pour l'onglet), leur
+résumé et leur phrase d'appel nomment l'article. Dysnomie et Vanth gardent la phrase commune : leurs éléments suivent Horizons.
+`bodyLandingPage.test.ts` lit les pages rendues dans les quatre langues, dans les deux sens.
 
 L'application est une URL unique : `?body=jupiter` est un paramètre, pas une route. Un moteur de
 recherche ne peut donc classer qu'UN sujet pour tout le site alors que le catalogue en contient
@@ -5434,6 +5450,10 @@ nul, la fiche arriverait un aller-retour réseau plus tard, et le budget compter
 démarrage » des octets qu'il paie. Il faudrait aussi un mandataire de la fiche pour la navigation,
 la boucle de rendu, la capture et les cinq blocs. Ce qui rouvrirait la question : une mesure
 montrant que la plupart des visites arrivent par l'accueil.
+
+Le bloc « Position à cette date » fait exception depuis le 2026-12-26 : `ui/positionProvenance.ts`, sa mise en phrase et ses huit
+messages partent avec les blocs de fiche. Il attendait déjà un fichier chargé à la demande, la fiche elle-même n'arrive donc pas
+plus tard ; elle ne reçoit plus que le texte à écrire (`PositionText`).
 
 Après les pistes A, B et C, la famille JavaScript est à **1 221 120 octets** pour un plafond de
 1 300 000, soit **78 880 octets de marge** (2 296 au matin du 2026-10-15), sans qu'aucun plafond
@@ -10060,6 +10080,17 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Piège payé** : un ajustement libre rend aussi un demi-axe NÉGATIF (la même ellipse, péricentre retourné) et passe d'un plan à l'autre ; les deux départs donnaient alors la même orbite. D'où les deux refus de `fitXiangliu`.
 - **Sa taille n'est pas mesurée** : 36 à 100 km de large selon Kiss et al. 2019, près de 200 selon Arakawa et al. 2021. Elle est dessinée à 200.
 - **Gonggong était décrit à tort** : « tourne presque couché », alors que son axe n'est pas mesuré, et « givre de méthane », alors que le télescope James Webb y a trouvé de la glace d'eau et de l'éthane (Emery et al. 2023).
+
+**Selam, la lune de Dinkinesh** (2026-12-26), est la première lune dont on soit sûr qu'elle est faite de deux corps qui se touchent. Levison et al. (2024) publient sa distance (3,11 ± 0,05 km), sa période (52,67 ± 0,04 h), son sens et ses deux lobes, mais ni élément d'orbite ni position : sa place vient d'ailleurs.
+
+- **Placée par ses éclipses** (`scripts/lib/selam-orbit.mjs`). La figure 2 de l'article marque les deux moments où Selam passe devant le Soleil et derrière Dinkinesh. Avec un cercle dans le plan de l'orbite de Dinkinesh autour du Soleil, parcouru à l'envers, ces deux heures fixent tout. Un premier jet les tirait de l'éclat relevé toutes les heures : une demi-heure trop tôt, et ce sont les photos qui l'ont vu.
+- **Le témoin est une photo qui n'a pas servi** (`config/publishedOrbits.test.ts`) : avec la trajectoire de Lucy selon Horizons, Selam sort de derrière Dinkinesh à 16:54:40, à 0,39 km de son centre, et se montre de côté à 3,05 km à 17:00:10, comme sur les figures 1d et 1m.
+- **Sa place d'aujourd'hui est inconnue** : l'erreur sur la période fait un huitième de tour par an. La fiche, la ligne « Position » (`publishedOrbit.eclipses`) et la page de méthode le disent.
+- **Deux lobes, une seule surface** (`Figure.lobes`, `deformToLobes` dans `core/ellipsoid.ts`) : la moitié de la sphère tournée vers Dinkinesh s'enroule sur un ellipsoïde de 240 × 200 × 200 m, l'autre sur un de 280 × 220 × 210, tangents au point de contact, centre du volume à l'origine. L'article juge le raccord « incertain » : il est dessiné comme un simple contact. `radiiKm` garde l'enveloppe, celle du noyau de la mission.
+- **Son albédo est celui de Dinkinesh** (`MEASURED_WITH` de `measure-display-albedo.mjs`), mesuré sur les deux corps réunis.
+- **La SBDB date sa découverte de 2025**, et sa propre référence du 1er novembre 2023 : `sbdbCorrections` (`scripts/discovery-targets.json`) prend le jour dans la page citée, phrase retrouvée mot pour mot, et arrête le générateur si la SBDB change son année.
+
+**Dinkinesh tournait quatorze fois trop lentement.** La SBDB lui donne 52,67 heures, une période lue depuis la Terre dans l'éclat des deux corps réunis : c'est le tour de Selam. Le sien est de 3,7387 heures, à l'envers (axe à 178,7 degrés). Sa masse était celle du couple. **Une période publiée avant la découverte d'une lune peut être celle de la lune.** Son modèle de forme, annoncé par l'article, n'est paru nulle part au 2026-12-26 : Dinkinesh reste une boule de la bonne taille moyenne, sans sa crête ni son sillon.
 
 **Orcus a enfin une taille.** Sa fiche disait que son rayon n'était pas déterminé, d'après un article de 2010 ; ALMA sépare les deux corps depuis 2018 (910 et 475 km, Brown et Butler), l'étoile du 7 mars 2017 donne 443 km à Vanth (Sickafoose et al. 2019), et le mouvement d'Orcus autour du centre commun donne le rapport des masses, 0,16 (Brown et Butler 2023). La masse affichée pour Orcus était celle du système : elle est maintenant la sienne. Son albédo aussi (0,23 au lieu des 0,28 du couple).
 

@@ -56,6 +56,70 @@ export function viewFromDistance(
 }
 
 /**
+ * La direction d'où regarder une lune SANS que sa planète passe devant, ni que la caméra tombe dedans (2026-12-26).
+ *
+ * En Éducatif les planètes sont grossies et leurs lunes rapprochées : la vue d'arrivée, prise du côté du Soleil, mettait la caméra
+ * DANS Jupiter plus d'une fois sur trois pour Amalthée (la planète disparaissait, vue de l'intérieur), et derrière Dinkinesh une
+ * fois sur seize pour Selam (la lune choisie était cachée). La direction demandée est rendue telle quelle quand rien ne gêne ;
+ * sinon on s'écarte de la planète juste assez pour voir le disque entier, en gardant un côté éclairé.
+ *
+ * `toPrimary` va de la lune à sa planète, `toSun` de la lune au Soleil ; `distance` est celle de la caméra à la lune, et les rayons
+ * sont ceux de l'échelle affichée.
+ */
+export function clearOfPrimary(view: {
+  direction: THREE.Vector3;
+  toPrimary: THREE.Vector3;
+  toSun: THREE.Vector3;
+  distance: number;
+  primaryRadius: number;
+  radius: number;
+}): THREE.Vector3 {
+  const { distance, primaryRadius, radius } = view;
+  const asked = view.direction.clone();
+  const separation = view.toPrimary.length();
+  if (!(separation > 0) || !(distance > 0)) return asked;
+  const axis = view.toPrimary.clone().divideScalar(separation);
+
+  // Le point de la visée le plus proche du centre de la planète : entre la lune et la caméra, ou la caméra elle-même.
+  const direction = asked.clone().normalize();
+  const along = separation * direction.dot(axis);
+  if (along <= 0) return asked;
+  const reach = Math.min(along, distance);
+  const gap = Math.sqrt(separation ** 2 + reach ** 2 - 2 * reach * along);
+  // Une planète qui passe devant cache dès qu'elle mord sur le disque ; derrière la caméra, il suffit de ne pas être dedans.
+  const passes = primaryRadius + radius;
+  const needed =
+    along < distance ? passes : Math.min(passes, primaryRadius * PRIMARY_SKIN);
+  if (gap >= needed) return asked;
+
+  // L'angle à garder avec la planète pour passer à `keep` de son centre.
+  const keep = Math.min(primaryRadius + 1.5 * radius, 0.98 * separation);
+  const angle =
+    distance ** 2 > separation ** 2 - keep ** 2
+      ? Math.asin(keep / separation)
+      : Math.acos(
+          (separation ** 2 + distance ** 2 - keep ** 2) /
+            (2 * separation * distance)
+        );
+  const away = (from: THREE.Vector3): THREE.Vector3 => {
+    const side = from.clone().addScaledVector(axis, -from.dot(axis));
+    if (side.lengthSq() < 1e-9)
+      side.crossVectors(axis, new THREE.Vector3(0, 1, 0));
+    if (side.lengthSq() < 1e-9) side.set(1, 0, 0);
+    return side
+      .normalize()
+      .multiplyScalar(Math.sin(angle))
+      .addScaledVector(axis, Math.cos(angle));
+  };
+  const sun = view.toSun.clone().normalize();
+  const nearest = away(direction);
+  return nearest.dot(sun) >= 0.4 ? nearest : away(sun);
+}
+
+/** Les coques d'une planète (atmosphère, nuages) dépassent un peu de son globe. */
+const PRIMARY_SKIN = 1.05;
+
+/**
  * Élévation du profil au-dessus de l'écliptique, côté nord, en degrés (lot 58).
  *
  * MESURÉE à l'image sur la visite des saisons (vrai GPU, 2026-10-18) : à 0°, dans le plan même

@@ -520,6 +520,55 @@ describe('CameraSystem.realignAfterPositionJump (ligne 45.9)', () => {
   });
 });
 
+describe('CameraSystem : une lune choisie n’arrive pas cachée par sa planète', () => {
+  it('écarte la caméra de la planète, au vol comme après un saut de date', () => {
+    const planet = {
+      ...bodyAt(182),
+      getFrameRadius: () => 4,
+    };
+    const moon = {
+      ...bodyAt(-4.2),
+      cameraDistance: { educ: 0.5, explo: 0.01 },
+      getFrameRadius: () => 0.06,
+    };
+    moon.group.userData['radius'] = 0.06;
+    // Comme dans la scène : la lune est dans le groupe d'orbite de sa planète.
+    planet.group.add(new THREE.Group().add(moon.group));
+    const cameraSystem = new CameraSystem();
+    cameraSystem.camera = new THREE.PerspectiveCamera(65);
+    cameraSystem.controls = {
+      target: new THREE.Vector3(),
+      enabled: true,
+      update: () => {},
+    } as unknown as CameraSystem['controls'];
+    cameraSystem.renderer = {
+      toneMappingExposure: 1,
+      xr: { isPresenting: false },
+    } as unknown as CameraSystem['renderer'];
+    cameraSystem.tweenGroup = new TweenGroup();
+    Reflect.set(cameraSystem, 'celestialBodies', { planet, moon });
+
+    const fromPlanet = (): number =>
+      cameraSystem.camera.position.distanceTo(planet.group.position);
+    // Entre le Soleil et sa planète, la lune se voit du côté du Soleil, planète derrière : rien à corriger.
+    cameraSystem.setTarget('moon');
+    cameraSystem.tweenGroup.update(performance.now() + 60_000);
+    expect(fromPlanet()).toBeGreaterThan(4);
+
+    // Le saut l'amène de l'autre côté : la même vue tomberait dans la planète.
+    planet.group.position.set(0, 0, 182);
+    moon.group.position.set(0, 0, 4.2);
+    cameraSystem.realignAfterPositionJump();
+    expect(fromPlanet()).toBeGreaterThan(4);
+
+    cameraSystem.setTarget('moon');
+    cameraSystem.tweenGroup.update(performance.now() + 120_000);
+    expect(fromPlanet()).toBeGreaterThan(4);
+    const moonAt = moon.group.getWorldPosition(new THREE.Vector3());
+    expect(cameraSystem.camera.position.distanceTo(moonAt)).toBeCloseTo(0.5, 6);
+  });
+});
+
 describe('CameraSystem.viewFromBody : la référence peut être une sonde (GAL-TOUR-004)', () => {
   /**
    * Une sonde n'est pas dans `celestialBodies` mais dans les cibles externes. La visite de la

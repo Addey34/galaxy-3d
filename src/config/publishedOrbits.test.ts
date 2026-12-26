@@ -32,6 +32,7 @@ const resolver = new BodyPositionResolver(
     ['weywot', 'quaoar'],
     ['mk2', 'makemake'],
     ['xiangliu', 'gonggong'],
+    ['selam', 'dinkinesh'],
   ]),
   new Map()
 );
@@ -383,5 +384,120 @@ describe('Xiangliu, la lune de Gonggong', () => {
       (Date.parse('2026-12-26') - Date.parse(elements.epoch)) / 86_400_000;
     const drift = ((days * 360) / periodDays ** 2) * errors.periodDays;
     expect(Math.hypot(drift, errors.phaseDeg)).toBeLessThan(2);
+  });
+});
+
+/**
+ * SELAM, LA LUNE DE DINKINESH (2026-12-26) : aucune position publiée. Sa place vient de l'heure de ses éclipses ; elle est confrontée
+ * ici à ce qui n'a pas servi à la calculer, les photos de Lucy, avec la trajectoire de la sonde que donne Horizons.
+ */
+describe('Selam, la lune de Dinkinesh', () => {
+  const dinkinesh = CELESTIAL_CONFIG.bodies.dinkinesh;
+  const cfg = dinkinesh.satellites!.selam!;
+  const { elements, gap, errors } = published.fixed.selam;
+  const at = (iso: string): Date => new Date(iso);
+  const moon = (date: Date): THREE.Vector3 =>
+    resolver.resolve('selam', cfg, date)!.clone().multiplyScalar(AU_KM);
+  const primary = (date: Date): THREE.Vector3 =>
+    horizons.getHeliocentricAU('dinkinesh', date)!.clone();
+  const angle = (a: THREE.Vector3, b: THREE.Vector3): number =>
+    a.angleTo(b) / DEG;
+
+  it('porte dans sa fiche l’orbite calculée, au chiffre près', () => {
+    const e = cfg.relativeOrbitalElements!;
+    const deg = (rad: number): number => Number((rad / DEG).toFixed(4));
+    expect({
+      semiMajorAxisKm: Number((e.semiMajorAxisAU * AU_KM).toFixed(6)),
+      eccentricity: e.eccentricity,
+      inclinationDeg: deg(e.inclinationRad),
+      ascendingNodeDeg: deg(e.ascendingNodeRad),
+      argPericentreDeg: deg(e.argPerihelionRad),
+      meanAnomalyDeg: deg(e.meanAnomalyAtEpochRad),
+      epoch: e.epoch.toISOString(),
+      periodDays: e.periodDays,
+    }).toEqual(elements);
+    const { from, to, meanKm } = gap;
+    expect(cfg.publishedOrbit).toEqual({
+      article: 'Levison et al. 2024',
+      from,
+      to,
+      meanKm,
+      eclipses: true,
+    });
+  });
+
+  it('passe devant le Soleil à l’heure de la figure 2, et derrière une demi-période plus tard', () => {
+    const front = at(elements.epoch);
+    const back = new Date(
+      front.getTime() + (elements.periodDays / 2) * 86_400_000
+    );
+    expect(angle(moon(front), primary(front).negate())).toBeLessThan(1);
+    expect(angle(moon(back), primary(back))).toBeLessThan(1);
+    // Les heures où Lucy a vu l'éclat du couple baisser (figure 1 étendue) : toutes pendant une éclipse, dont la demi-durée est au plus
+    // de 1,3 heure, le temps de parcourir le rayon de Dinkinesh et la moitié de Selam.
+    const speed = (2 * Math.PI * elements.semiMajorAxisKm) / 52.67;
+    const half = (dinkinesh.realData!.radiusKm! + 0.11) / speed;
+    expect(half).toBeCloseTo(1.3, 1);
+    for (const hour of [13, 14, 40, 41, 66, 67]) {
+      const seen = Date.parse('2023-11-02T00:00:00Z') + hour * 3_600_000;
+      const turns =
+        (seen - front.getTime()) / (elements.periodDays * 43_200_000);
+      const late = Math.abs(turns - Math.round(turns)) * (52.67 / 2);
+      expect(late, `${hour} h`).toBeLessThan(half);
+    }
+  });
+
+  it('est là où Lucy l’a photographiée', () => {
+    const photo = (iso: string) => {
+      const date = at(iso);
+      const look = primary(date)
+        .sub(horizons.getHeliocentricAU('lucy', date)!)
+        .normalize();
+      const right = look
+        .clone()
+        .cross(new THREE.Vector3(0, 1, 0))
+        .normalize();
+      const to = moon(date);
+      const depth = to.dot(look);
+      return {
+        depth,
+        right: to.dot(right),
+        apart: Math.sqrt(to.lengthSq() - depth ** 2),
+        fromSight: angle(to, look),
+      };
+    };
+    // Figure 1d, 2,4 s avant le plus près : Selam dépasse, à droite, de derrière Dinkinesh, son centre à 0,39 km.
+    const behind = photo('2023-11-01T16:54:40Z');
+    expect(behind.depth).toBeGreaterThan(3);
+    expect(behind.right).toBeGreaterThan(0);
+    expect(Math.abs(behind.apart - 0.39)).toBeLessThan(0.15);
+    // Figures 1l et 1m, 5,46 minutes après : les deux lobes de côté, à 3,05 km de Dinkinesh, à droite.
+    const aside = photo('2023-11-01T17:00:10Z');
+    expect(aside.right).toBeGreaterThan(0);
+    expect(Math.abs(aside.apart - 3.05)).toBeLessThan(0.05);
+    expect(Math.abs(aside.fromSight - 90)).toBeLessThan(12);
+  });
+
+  it('tourne à l’envers, comme Dinkinesh, avec la masse que l’article en tire', () => {
+    expect(elements.inclinationDeg).toBeGreaterThan(170);
+    expect(dinkinesh.realData!.axialTilt! / DEG).toBeGreaterThan(170);
+    const seconds = elements.periodDays * 86_400;
+    const gm =
+      (4 * Math.PI ** 2 * (elements.semiMajorAxisKm * 1e3) ** 3) / seconds ** 2;
+    expect(gm).toBeCloseTo(33, 0);
+    const together = dinkinesh.realData!.massKg! + cfg.realData!.massKg!;
+    expect(gm / 6.6743e-11 / together).toBeCloseTo(1, 2);
+  });
+
+  it('perd sa place d’un huitième de tour par an, comme la fiche le dit', () => {
+    const perYear =
+      ((365.25 / elements.periodDays) * errors.periodDays) /
+      elements.periodDays;
+    expect(1 / perYear).toBeCloseTo(8, 0);
+    const today =
+      (perYear * (Date.parse('2026-12-26') - Date.parse(elements.epoch))) /
+      (365.25 * 86_400_000);
+    // Près d'un demi-tour dans chaque sens : autant dire n'importe où.
+    expect(today).toBeGreaterThan(0.35);
   });
 });

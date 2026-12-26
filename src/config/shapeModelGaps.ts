@@ -185,6 +185,9 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   { body: 'mk2', radiusKm: 87.5, reason: 'not-found-in-registries' },
   // Xiangliu, la lune de Gonggong (2026-12-26) : un point lumineux elle aussi.
   { body: 'xiangliu', radiusKm: 100, reason: 'not-found-in-registries' },
+  // Selam, la lune de Dinkinesh (2026-12-26) : ses deux lobes SONT dessinés (`articleShapes`), en ellipsoïdes ; l'article annonçait un
+  // modèle de forme de Dinkinesh aux archives de la NASA pour 2024, il n'y est pas.
+  { body: 'selam', radiusKm: 0.1408, reason: 'not-found-in-registries' },
   // Les lunes d'Orcus et de Quaoar (2026-12-26). L'ellipsoïde de Weywot EST dessiné (`articleShapes`) ; Vanth est une sphère.
   {
     body: 'vanth',
