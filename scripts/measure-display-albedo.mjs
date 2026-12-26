@@ -42,6 +42,7 @@ const load = (path) => loader.ssrLoadModule(path);
 const { CELESTIAL_CONFIG } = await load('/src/config/bodies.ts');
 const { allBodies, texturePath } = await load('/src/config/catalog.ts');
 const rule = await load('/src/core/displayAlbedo.ts');
+const { measuredTint } = await load('/src/core/measuredColour.ts');
 await loader.close();
 
 const snapshot = JSON.parse(
@@ -104,6 +105,19 @@ function publishedAlbedo(body) {
   return null;
 }
 
+/** La couleur publiée d'un corps (B-V, V-R) et son article, ou `null`. */
+function publishedColour(name) {
+  for (const [id, article] of Object.entries(snapshot.articles ?? {})) {
+    const at = (article.colourOf ?? []).findIndex((c) => c.body === name);
+    if (at >= 0)
+      return {
+        ...article.colourOf[at],
+        source: { path: `articles.${id}.colourOf.${at}`, url: article.url },
+      };
+  }
+  return null;
+}
+
 /** La preuve d'une atmosphère, citée, ou `undefined`. */
 function atmosphereEvidence(name, config, layers) {
   if (config.atmosphereColor !== undefined || layers.includes('atmosphere'))
@@ -149,6 +163,14 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
     // Une teinte unie : la même règle, sur une « texture » d'un seul pixel.
     const { value, path, url } = publishedAlbedo(name);
     const c = config.fallbackColor;
+    const colour = publishedColour(name);
+    if (colour) {
+      const tint = measuredTint(colour, publishedColour('sun'), value);
+      if (tint !== c)
+        throw new Error(
+          `${name} : sa couleur mesurée donne fallbackColor 0x${tint.toString(16).padStart(6, '0')}, la fiche dit 0x${c.toString(16).padStart(6, '0')}`
+        );
+    }
     const mean = rule.meanLinearLuminance(
       [(c >> 16) & 255, (c >> 8) & 255, c & 255],
       1,
@@ -162,6 +184,7 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
       albedo: value,
       source: { path, url },
       ...(MEASURED_WITH[name] ? { measuredWith: MEASURED_WITH[name] } : {}),
+      ...(colour ? { colourSource: colour.source } : {}),
       tintLuminance: round(mean),
       gain: round(rule.displayGain(value, mean)),
     });

@@ -10,8 +10,10 @@ import {
   faceContrast,
   meanLinearLuminance,
 } from '@/core/displayAlbedo';
+import { measuredTint, type ColourIndices } from '@/core/measuredColour';
 import { CELESTIAL_CONFIG } from './bodies';
-import { allBodies } from './catalog';
+import { allBodies, isPlainSurface } from './catalog';
+import { MEASURED_TINT_BODIES } from './colorNature';
 import { displayGain } from './displayAlbedo';
 import table from './displayAlbedo.json';
 import snapshot from './factSources.snapshot.json';
@@ -164,6 +166,38 @@ describe('luminosité affichée : la table des gains', () => {
     expect(byBody.get('menoetius')?.albedo).toBe(
       byBody.get('patroclus')?.albedo
     );
+  });
+
+  it('les corps en teinte unie de la table sont ceux dont la fiche le dit', () => {
+    const told = allBodies(CELESTIAL_CONFIG)
+      .filter(({ config }) => isPlainSurface(config))
+      .map(({ name }) => name);
+    expect(told.sort()).toEqual(
+      rows
+        .filter((r) => r.rule === 'plain' || r.exclusion === 'noColour')
+        .map((r) => r.body)
+        .sort()
+    );
+  });
+
+  // Sedna et Gonggong étaient dessinées rouge vif avec des cratères inventés ; leur couleur mesurée est un beige orangé.
+  it('la teinte d’un monde à couleur mesurée dérive de cette mesure et de son albédo', () => {
+    const colours = new Map<string, ColourIndices>();
+    for (const article of Object.values(snapshot.articles))
+      if ('colourOf' in article)
+        for (const c of article.colourOf) colours.set(c.body, c);
+    const sun = colours.get('sun')!;
+    expect(MEASURED_TINT_BODIES.size).toBeGreaterThanOrEqual(5);
+    for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
+      const measured = colours.get(name);
+      const told = MEASURED_TINT_BODIES.has(name);
+      // Un monde dont on connaît la couleur ET qui n'a pas de carte la porte, et sa fiche le dit ; aucun autre ne le prétend.
+      expect(told, name).toBe(Boolean(measured) && isPlainSurface(config));
+      if (told)
+        expect(config.fallbackColor, name).toBe(
+          measuredTint(measured!, sun, byBody.get(name)!.albedo!)
+        );
+    }
   });
 
   it('toute fiche du NSSDCA à pression de surface d’au moins 1 mbar est écartée', () => {

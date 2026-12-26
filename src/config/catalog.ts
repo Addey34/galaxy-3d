@@ -37,14 +37,9 @@ export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
     ['halley', 'imaged'],
     ['pallas', 'unresolved'],
     ['hygiea', 'unresolved'],
-    ['orcus', 'unresolved'],
-    ['quaoar', 'unresolved'],
-    ['gonggong', 'unresolved'],
-    ['sedna', 'unresolved'],
     ['amalthea', 'drawn'],
     ['hyperion', 'imaged'],
     ['proteus', 'imaged'],
-    ['nereid', 'unresolved'],
     ['styx', 'unresolved'],
     ['nix', 'imaged'],
     ['kerberos', 'unresolved'],
@@ -56,6 +51,18 @@ export function illustrativeBasisOf(
   bodyName: string
 ): IllustrativeBasis | undefined {
   return ILLUSTRATIVE_SURFACES.get(bodyName);
+}
+
+/**
+ * Un corps dessiné d'une TEINTE UNIE : ni carte, ni modèle de forme. Sa fiche le dit (2026-12-26) : une boule sans aucun détail
+ * passe sinon pour une image qui n'a pas chargé.
+ */
+export function isPlainSurface(config: CelestialBodyConfig): boolean {
+  return (
+    config.fallbackColor !== undefined &&
+    !config.textures?.surface &&
+    !config.model
+  );
 }
 
 export function hasIllustrativeSurface(bodyName: string): boolean {

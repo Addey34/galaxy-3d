@@ -69,3 +69,21 @@ test('Mathilde : la fiche dit que sa moitié lisse n’est pas une forme mesuré
   await expect(note).toContainText('27 juin 1997');
   await expect(note).toContainText('y met une sphère');
 });
+
+test('Sedna : la couleur mesurée, d’une teinte unie, et aucune image demandée', async ({
+  page,
+}) => {
+  const images: string[] = [];
+  page.on('request', (r) => {
+    if (/\/textures\/sedna\//.test(r.url())) images.push(r.url());
+  });
+  await page.goto('/?body=sedna&date=2026-12-26T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  const note = page.locator('#body-info .bi-surface-note');
+  await expect(note).toContainText('the colour measured from Earth', {
+    timeout: 30_000,
+  });
+  // Ce n'est plus une « surface fictive ».
+  await expect(page.locator('#body-info .bi-fictional-badge')).toBeHidden();
+  expect(images).toEqual([]);
+});

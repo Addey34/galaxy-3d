@@ -3384,6 +3384,15 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   Torifune prennent l'albédo d'un article (WISE, Spitzer), Ménoétios celui de Patrocle, mesuré pour le couple entier. Restent
   « sans couleur » 21P et 26P, dont on n'a trouvé que des albédos supposés ou de seconde main. La VIGNETTE garde la teinte de la
   fiche : elle n'a pas d'exposition adaptative, et le corps y serait presque noir.
+- **La couleur aussi vient d'une mesure quand elle existe** (2026-12-26, `core/measuredColour.ts`). Gonggong, Néréide, Orcus,
+  Quaoar et Sedna portaient une texture tirée au hasard par `generate-procedural-textures.mjs`, à la couleur choisie à l'œil :
+  Sedna et Gonggong étaient rouge vif, avec des cratères que personne n'a vus. Leurs indices B-V et V-R, mesurés depuis la Terre
+  et cités par le relevé (`colourOf`), donnent une teinte par la même chaîne que les géantes (réflectance rapportée au Soleil,
+  lumière du jour, fonctions CIE 1931), et l'albédo publié donne sa clarté. `fallbackColor` en est la DÉRIVÉE :
+  `measure-display-albedo.mjs` refuse une fiche qui dit autre chose, et nomme la valeur attendue. `MEASURED_TINT_BODIES` dit
+  lesquels à la fiche du corps, `isPlainSurface` donne sa phrase à tout corps en teinte unie. Les dix images quittent le dépôt et
+  restent servies (`retain`). Piège : dans le tableau de Fernández-Valenzuela et al. 2021, la ligne de Gonggong répète celle de
+  Quaoar ; sa couleur vient d'un autre article. Éris, Hauméa et Makémaké y ont aussi leur couleur, pas encore employée.
 - **Hors de la règle, chacun avec sa raison écrite dans la table** :
   - les corps dont le disque vu est une ATMOSPHÈRE : le catalogue en déclare une (Terre, Vénus),
     la fiche du NSSDCA publie une pression de surface d'au moins 1 mbar (Mars 6,36 mb, les

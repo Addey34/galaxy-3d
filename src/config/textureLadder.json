@@ -335,18 +335,6 @@
       "bytes": 216162
     },
     {
-      "body": "gonggong",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.08414
-      },
-      "bytes": 345272
-    },
-    {
       "body": "halley",
       "layer": "surface",
       "shipped": [
@@ -665,18 +653,6 @@
       "bytes": 6516
     },
     {
-      "body": "nereid",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.06208
-      },
-      "bytes": 481466
-    },
-    {
       "body": "nix",
       "layer": "surface",
       "shipped": [
@@ -697,18 +673,6 @@
       ],
       "detail": {},
       "bytes": 10511
-    },
-    {
-      "body": "orcus",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.41371
-      },
-      "bytes": 539009
     },
     {
       "body": "pallas",
@@ -768,18 +732,6 @@
       "bytes": 345398
     },
     {
-      "body": "quaoar",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.2788
-      },
-      "bytes": 398966
-    },
-    {
       "body": "rhea",
       "layer": "surface",
       "shipped": [
@@ -833,18 +785,6 @@
       ],
       "detail": {},
       "bytes": 17089
-    },
-    {
-      "body": "sedna",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.50253
-      },
-      "bytes": 286272
     },
     {
       "body": "stars",

@@ -20,11 +20,7 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0xcbc7c0",
-    "surfaceResolutions": [
-      "2k",
-      "1k"
-    ],
-    "fallbackColor": "0xcbc7c0",
+    "fallbackColor": "0x69686a",
     "visualRadius": 0.072,
     "description": {
       "en": "Sometimes nicknamed the \"anti-Pluto\" for an orbit that mirrors Pluto's own 2:3 resonance with Neptune, timed so the two are never close together. Its large moon Vanth may be tidally locked to it, much like Charon is to Pluto.",

@@ -29,7 +29,6 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['europa', 'monochrome'],
   ['ganymede', 'monochrome'],
   ['gaspra', 'colorized'],
-  ['gonggong', 'generated'],
   ['halley', 'illustrative'],
   ['haumea', 'illustrative'],
   ['hartley-2', 'monochrome'],
@@ -50,19 +49,15 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['miranda', 'monochrome'],
   ['moon', 'monochrome'],
   ['neptune', 'natural'],
-  ['nereid', 'generated'],
   ['nix', 'generated'],
   ['oberon', 'monochrome'],
-  ['orcus', 'generated'],
   ['pallas', 'generated'],
   ['phobos', 'monochrome'],
   ['pluto', 'monochrome'],
   ['proteus', 'generated'],
-  ['quaoar', 'generated'],
   ['rhea', 'monochrome'],
   ['ryugu', 'colorized'],
   ['saturn', 'natural'],
-  ['sedna', 'generated'],
   ['stars', 'illustrative'],
   ['steins', 'monochrome'],
   ['donaldjohanson', 'monochrome'],
@@ -128,6 +123,18 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
   ['titania', { share: 0.22, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['triton', { share: 0.67, probe: 'Voyager 2', flyby: '1989-08-25' }],
   ['umbriel', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],
+]);
+
+/**
+ * Les mondes sans carte dont la COULEUR est mesurée (B-V et V-R publiés) : leur teinte unie (`fallbackColor`) en dérive
+ * (`core/measuredColour.ts`), et leur fiche le dit. Confronté au relevé des sources par `displayAlbedo.test.ts`.
+ */
+export const MEASURED_TINT_BODIES: ReadonlySet<string> = new Set([
+  'gonggong',
+  'nereid',
+  'orcus',
+  'quaoar',
+  'sedna',
 ]);
 
 /**

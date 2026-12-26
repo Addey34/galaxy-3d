@@ -592,6 +592,10 @@ export const en = {
     'The rest, shadows and polar areas, is filled in from its edges, with no invented detail.',
   'bi.surfaceNote.halfShape':
     '{probe} saw only one side of this world, during its flyby of {date}. The smooth part is not a measured shape: the published model puts a sphere there.',
+  'bi.surfaceNote.plain':
+    'Galaxy has no map of this ground: it is shown in one flat tone, with no invented detail.',
+  'bi.surfaceNote.measured':
+    'Galaxy has no map of this ground: it is shown in the colour measured from Earth, one flat tone with no invented detail.',
   'bi.surfaceNote.filled':
     'The latitudes it does not cover are filled with the measured mean colour of their edges, without invented detail.',
   'bi.color.dated': 'Colour: {nature}, {date}',

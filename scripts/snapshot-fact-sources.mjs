@@ -1164,6 +1164,94 @@ const ARTICLES = {
       },
     ],
   },
+  // LES COULEURS DE MONDES DONT PERSONNE N'A VU LE SOL (2026-12-26) : B-V et V-R, mesurés depuis la Terre. Dans ce tableau la
+  // ligne de Gonggong répète celle de Quaoar : sa couleur vient donc d'un autre article, qui cite Boehnhardt et al. 2014.
+  'fernandez-valenzuela-2021-colours': {
+    arxivPdf: '2011.07121v1',
+    quotes: [
+      'Eris 0.74 ± 0.06 0.39 ± 0.05',
+      'Haumea 0.65 ± 0.04 0.34 ± 0.06',
+      'Makemake 0.82 ± 0.05 0.49 ± 0.02',
+      'Orcus 0.62 ± 0.08 0.38 ± 0.04',
+      'Quaoar 0.94 ± 0.11 0.65 ± 0.02',
+      'Sedna 1.17 ± 0.12 0.73 ± 0.12',
+    ],
+    colourOf: [
+      {
+        body: 'eris',
+        bv: 0.74,
+        vr: 0.39,
+        quote: 'Eris 0.74 ± 0.06 0.39 ± 0.05',
+      },
+      {
+        body: 'haumea',
+        bv: 0.65,
+        vr: 0.34,
+        quote: 'Haumea 0.65 ± 0.04 0.34 ± 0.06',
+      },
+      {
+        body: 'makemake',
+        bv: 0.82,
+        vr: 0.49,
+        quote: 'Makemake 0.82 ± 0.05 0.49 ± 0.02',
+      },
+      {
+        body: 'orcus',
+        bv: 0.62,
+        vr: 0.38,
+        quote: 'Orcus 0.62 ± 0.08 0.38 ± 0.04',
+      },
+      {
+        body: 'quaoar',
+        bv: 0.94,
+        vr: 0.65,
+        quote: 'Quaoar 0.94 ± 0.11 0.65 ± 0.02',
+      },
+      {
+        body: 'sedna',
+        bv: 1.17,
+        vr: 0.73,
+        quote: 'Sedna 1.17 ± 0.12 0.73 ± 0.12',
+      },
+    ],
+  },
+  'kiss-2017-gonggong': {
+    arxivPdf: '1703.01407v1',
+    quotes: ['B-V = 1m. 38, V-R = 0m. 86'],
+    colourOf: [
+      {
+        body: 'gonggong',
+        bv: 1.38,
+        vr: 0.86,
+        quote: 'B-V = 1m. 38, V-R = 0m. 86',
+      },
+    ],
+  },
+  'schaefer-2000-nereid': {
+    arxiv: 'astro-ph/0005050',
+    quotes: ['B-V=0.71+-0.04, V-R=0.44+-0.03'],
+    colourOf: [
+      {
+        body: 'nereid',
+        bv: 0.71,
+        vr: 0.44,
+        quote: 'B-V=0.71+-0.04, V-R=0.44+-0.03',
+      },
+    ],
+  },
+  // La référence de ces couleurs : celle du Soleil, dont elles réfléchissent la lumière.
+  'ramirez-2012-sun': {
+    arxiv: '1204.0828',
+    quotes: ['(B-V)=0.653+/-0.005, (U-B)=0.166+/-0.022, (V-R)=0.352+/-0.007'],
+    colourOf: [
+      {
+        body: 'sun',
+        bv: 0.653,
+        vr: 0.352,
+        quote: '(B-V)=0.653+/-0.005, (U-B)=0.166+/-0.022, (V-R)=0.352+/-0.007',
+      },
+    ],
+  },
   // Celui d'ARROKOTH, pour la même raison : la SBDB n'en publie pas.
   'hofgartner-2021-arrokoth': {
     arxiv: '2003.01224',
@@ -1475,6 +1563,24 @@ function albedoOf(id, article) {
   });
 }
 
+/** Les deux indices de couleur qu'un article publie pour un corps : même règle, chaque décimale doit être dans la citation. */
+function colourOf(id, article) {
+  return article.colourOf.map(({ body, bv, vr, quote }) => {
+    if (!article.quotes.includes(quote))
+      throw new Error(
+        `${id} : la citation de couleur de ${body} n'est pas vérifiée`
+      );
+    // « 1m. 38 » : l'unité s'intercale entre l'entier et ses décimales.
+    const digits = quote.replace(/m\. ?/g, '.');
+    for (const value of [bv, vr])
+      if (!digits.includes(value.toFixed(2)) && !digits.includes(String(value)))
+        throw new Error(
+          `${id} : ${value} absent de la citation de couleur de ${body}`
+        );
+    return { body, bv, vr, quote };
+  });
+}
+
 async function articles() {
   const out = {};
   for (const [id, article] of Object.entries(ARTICLES)) {
@@ -1493,6 +1599,7 @@ async function articles() {
       verifiedQuotes: article.quotes,
       ...(article.atmosphereOf ? { atmosphereOf: article.atmosphereOf } : {}),
       ...(article.albedoOf ? { albedoOf: albedoOf(id, article) } : {}),
+      ...(article.colourOf ? { colourOf: colourOf(id, article) } : {}),
     };
   }
   return out;

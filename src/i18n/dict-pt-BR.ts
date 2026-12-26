@@ -577,6 +577,10 @@ export const ptBR: Record<MessageKey, string> = {
     'O restante, sombras e áreas polares, é completado a partir de suas bordas, sem detalhe inventado.',
   'bi.surfaceNote.halfShape':
     'A {probe} só viu um lado deste mundo, durante o seu sobrevoo de {date}. A parte lisa não é uma forma medida: o modelo publicado coloca ali uma esfera.',
+  'bi.surfaceNote.plain':
+    'A Galaxy não tem mapa deste solo: ele aparece em um tom uniforme, sem detalhe inventado.',
+  'bi.surfaceNote.measured':
+    'A Galaxy não tem mapa deste solo: ele aparece na cor medida a partir da Terra, um tom uniforme sem detalhe inventado.',
   'bi.surfaceNote.filled':
     'As latitudes que ele não cobre são completadas com a cor média medida de suas bordas, sem detalhe inventado.',
   'bi.color.dated': 'Cor: {nature}, {date}',

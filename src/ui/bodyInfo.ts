@@ -10,10 +10,15 @@ import { localizedOrKey } from '@/i18n/localizedOrKey';
 import { loadCardText } from '@/config/cardText';
 import { factProvenancePending } from '@/config/cardFacts';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
-import { allBodies, illustrativeBasisOf } from '@/config/catalog';
+import {
+  allBodies,
+  illustrativeBasisOf,
+  isPlainSurface,
+} from '@/config/catalog';
 import {
   colorNatureOf,
   HALF_SHAPE_BY_BODY,
+  MEASURED_TINT_BODIES,
   SURFACE_OBSERVED_BY_BODY,
   SURFACE_SEEN_BY_BODY,
 } from '@/config/colorNature';
@@ -1128,7 +1133,8 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
         : SURFACE_OBSERVED_BY_BODY.get(name);
       const seen = SURFACE_SEEN_BY_BODY.get(name);
       const half = HALF_SHAPE_BY_BODY.get(name);
-      surfaceNoteEl.hidden = !snapshot && !seen && !half;
+      const plain = isPlainSurface(cfg);
+      surfaceNoteEl.hidden = !snapshot && !seen && !half && !plain;
       surfaceNoteEl.textContent = snapshot
         ? [
             t('bi.surfaceNote', {
@@ -1167,7 +1173,13 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
                 probe: half.probe,
                 date: formatIsoDay(half.flyby, getLocale(), intlLocale()),
               })
-            : '';
+            : plain
+              ? t(
+                  MEASURED_TINT_BODIES.has(name)
+                    ? 'bi.surfaceNote.measured'
+                    : 'bi.surfaceNote.plain'
+                )
+              : '';
     }
 
     // Crédit du modèle de forme affiché. Il n'existait que dans la configuration et dans le

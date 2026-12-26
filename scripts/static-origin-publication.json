@@ -532,6 +532,66 @@
       "bytes": 28362,
       "sha256": "676d05782f5092bb69a85c0216d4754559a90516740000426e7ec7f3bf6ae254",
       "commit": "5cbb63096dd13c2ac39d8f24e5d8b095028b0316"
+    },
+    {
+      "path": "assets/textures/gonggong/gonggong_surface_1k.jpg",
+      "bytes": 53552,
+      "sha256": "6f5e2c00d4cbdd14d8549d1f604fe0c20ac8497440131ce993c5902236cf9287",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/gonggong/gonggong_surface_2k.jpg",
+      "bytes": 291720,
+      "sha256": "c32e4a8e3154256248dc3548565cc12010fbe37f316f8122bbb4a8ccbee21859",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/nereid/nereid_surface_1k.jpg",
+      "bytes": 64848,
+      "sha256": "74990ad69d6778a28888da945d6390a8a80d635ec530dd47c263862bd369ba79",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/nereid/nereid_surface_2k.jpg",
+      "bytes": 416618,
+      "sha256": "d94bf49e7f2550a4ce579322a486788c94084a74085c7058c5ec668be61598dc",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/orcus/orcus_surface_1k.jpg",
+      "bytes": 72431,
+      "sha256": "14f5e90cb9e4b3e3763c49be7336dc3df78c58fef094e71e31435fa6ee9e9b4c",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/orcus/orcus_surface_2k.jpg",
+      "bytes": 466578,
+      "sha256": "afe39d4ecf28617f33c0aed081ac082790e73906f3883d427f4ef4ef3572900e",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/quaoar/quaoar_surface_1k.jpg",
+      "bytes": 56321,
+      "sha256": "2cf5ee02f0f16f60ee30855712f4416c91e96bc85b88a9a94a5532b351e745b5",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/quaoar/quaoar_surface_2k.jpg",
+      "bytes": 342645,
+      "sha256": "cacb0cb31838149382b982635bb31c85d9c5ef3c48cae7952433bd9218863b4d",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/sedna/sedna_surface_1k.jpg",
+      "bytes": 41642,
+      "sha256": "7a9874c41d94e631505c5d88a26a5b64418a92a26fa4aca559e26ce5a4f620b8",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/sedna/sedna_surface_2k.jpg",
+      "bytes": 244630,
+      "sha256": "bbc461b30ac57d41e0b21c9e8d0845e234d559bbeffca33ba29efd11ce9109a8",
+      "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
     }
   ],
   "replace": [

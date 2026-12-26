@@ -154,9 +154,8 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
 4. **Generated: original, no third-party rights.** Procedurally generated textures
    (`scripts/generate-procedural-textures.mjs`: seeded fractal noise, synthetic craters/basins/
    ice-patches parameterized from each body's real published data, no external image involved)
-   for bodies that have never been imaged well enough for a global mosaic to exist: `orcus`,
-   `quaoar`, `gonggong`, `sedna` (never visited by any spacecraft, not covered by Solar System
-   Scope's illustrative set), `hyperion`, `proteus`, `nereid`, `styx`, `nix`, `kerberos`, `hydra` (imaged by
+   for bodies that have never been imaged well enough for a global mosaic to exist: `hyperion`,
+   `proteus`, `styx`, `nix`, `kerberos`, `hydra` (imaged by
    Voyager 2 / Galileo / New Horizons, but only partially or at too low a resolution for a
    controlled global mosaic; see each body's provenance file for the specific
    coverage limit), plus `pallas` and `hygiea` (2026-08-27: replaced their previous asset, whose
