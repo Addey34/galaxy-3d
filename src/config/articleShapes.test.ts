@@ -115,6 +115,47 @@ const NIGHT = '2017-01-21T03:09:00Z';
 /** Les images de Hubble dont l'article tire l'amplitude (sa référence 10) : début février 2009. */
 const HUBBLE = '2009-02-04T00:00:00Z';
 
+/**
+ * LES PETITES LUNES DE PLUTON (2026-12-26). L'article donne leur axe deux fois : une direction dans le ciel (table 2, celle que la
+ * scène reçoit) et un angle avec l'axe de Pluton (dans le texte, celui de la fiche). Les deux doivent s'accorder dans la marge
+ * annoncée, 10 degrés ; et l'angle se compte avec le pôle de Pluton que la scène dessine, pas avec un nombre recopié.
+ */
+describe('Les petites lunes de Pluton, photographiées par New Horizons', () => {
+  const when = new Date('2015-07-14T12:00:00Z');
+  const poleOf = (name: string) =>
+    ephemeris.getPublishedPole(PUBLISHED_ROTATIONS.get(name)!, when);
+  const moons = [...ARTICLE_SHAPES.values()].filter((shape) => shape.imaged);
+
+  it('sont quatre, et seule Kerbéros a deux lobes', () => {
+    expect(moons.map(({ body }) => body).sort()).toEqual([
+      'hydra',
+      'kerberos',
+      'nix',
+      'styx',
+    ]);
+    expect(moons.filter((m) => m.twoLobes).map((m) => m.body)).toEqual([
+      'kerberos',
+    ]);
+  });
+
+  it.each(moons.map((m) => [m.body, m] as const))(
+    '%s : couchée comme sa fiche le dit, et de la taille de sa fiche',
+    (name, { radiiKm, rotation: spin }) => {
+      const cfg = flattenBodies(CELESTIAL_CONFIG).get(name)!;
+      const tilt = poleOf(name).angleTo(poleOf('pluto'));
+      expect(Math.abs(tilt - cfg.realData!.axialTilt!) / DEG).toBeLessThan(10);
+      // La période de la fiche est celle de l'article.
+      const days = (2 * Math.PI) / cfg.rotationSpeed / 86_400;
+      expect((days * spin.pmRateDegPerDay) / 360).toBeCloseTo(1, 2);
+      // Le globe a le volume de la sphère de la fiche, à l'incertitude de l'article près (3 km de diamètre).
+      const [a, b, c] = radiiKm;
+      expect(
+        Math.abs(2 * Math.cbrt(a * b * c) - 2 * cfg.realData!.radiusKm!)
+      ).toBeLessThan(3);
+    }
+  );
+});
+
 describe('Hauméa le soir de son occultation', () => {
   it('est là où l’article la met', () => {
     expect(Math.abs(seenFromEarth(NIGHT).distanceAu - 50.4847)).toBeLessThan(

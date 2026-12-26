@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "weaver-2016-pluto-moons",
+  "role": "fact-source",
+  "publisher": "Weaver et al.",
+  "title": "The Small Satellites of Pluto as Observed by New Horizons",
+  "url": "https://arxiv.org/abs/1604.05366",
+  "kind": "preprint",
+  "published": "2016-04-18",
+  "accessed": "2026-12-26"
+}

@@ -25,10 +25,10 @@
     },
     "realData": {
       "description": {
-        "en": "The star at the heart of the Solar System. This ball of plasma holds 99.86% of all the mass orbiting it.",
-        "fr": "L’étoile au cœur du Système solaire. Cette boule de plasma concentre 99,86 % de toute la masse en orbite autour d’elle.",
-        "es": "La estrella en el corazón del Sistema Solar. Esta bola de plasma concentra el 99,86 % de toda la masa que la orbita.",
-        "pt-BR": "A estrela no coração do Sistema Solar. Esta bola de plasma concentra 99,86% de toda a massa que a orbita."
+        "en": "The star at the heart of the Solar System. This ball of plasma holds 99.86% of the mass of the whole system.",
+        "fr": "L’étoile au cœur du Système solaire. Cette boule de plasma concentre 99,86 % de la masse du système entier.",
+        "es": "La estrella en el corazón del Sistema Solar. Esta bola de plasma concentra el 99,86 % de la masa de todo el sistema.",
+        "pt-BR": "A estrela no coração do Sistema Solar. Esta bola de plasma concentra 99,86% da massa do sistema inteiro."
       },
       "wiki": {
         "en": "https://en.wikipedia.org/wiki/Sun",

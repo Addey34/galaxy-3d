@@ -876,6 +876,10 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Supõe-se que o seu eixo de rotação seja o de Haumea, como essa medição sugere, e não se sabe que face ela mostra numa data qualquer.',
   'bi.shapeOrigin.locked':
     'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Esse brilho acompanha a sua órbita: como a nossa Lua, ela mostra sempre a mesma face ao mundo em torno do qual gira, e é assim que é desenhada aqui. Supõe-se que o seu eixo seja perpendicular à sua órbita.',
+  'bi.shapeOrigin.imaged':
+    'A New Horizons fotografou esta lua de longe em julho de 2015: poucas imagens, insuficientes para fazer o seu mapa. Ela é desenhada como um ovo de {size} km, o tamanho medido, sobre o eixo medido, conhecido com cerca de 10 graus de margem. A duração do seu dia não é conhecida com precisão suficiente para dizer que face ela mostra hoje: a que você vê é arbitrária.',
+  'bi.shapeOrigin.twoLobes':
+    'As imagens mostram dois lóbulos colados, que não são desenhados.',
   'bi.shapeOrigin.lostPhase':
     'A forma deste mundo vem de 37 estrelas que ele escondeu entre 2011 e 2025 e das variações do seu brilho: um ovo que gira em pouco menos de 18 horas. Essa duração não é conhecida com precisão suficiente para dizer que face ele mostra hoje: a que você vê é arbitrária. Um globo simplesmente achatado, girando duas vezes mais rápido, continua possível.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',

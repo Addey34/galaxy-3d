@@ -325,6 +325,13 @@ describe('les lieux, les tailles et les orbites', () => {
     says('comets-visited', 3, 2 * radiusKm('grigg-skjellerup'), 1);
     says('pluto-family', 6, 2 * radiusKm('nix'));
     says('pluto-family', 8, 2 * radiusKm('hydra'));
+    // Leurs dimensions sont celles du globe dessiné.
+    const longest = (body: string) =>
+      2 * Math.max(...ARTICLE_SHAPES.get(body)!.radiiKm);
+    says('pluto-family', 5, longest('styx'));
+    says('pluto-family', 5, 2 * ARTICLE_SHAPES.get('styx')!.radiiKm[1]);
+    says('pluto-family', 6, longest('nix'));
+    says('pluto-family', 7, longest('kerberos'));
     // Trois légendes arrondissent, et le disent (« environ »).
     expect(Math.abs(2 * radiusKm('quaoar') - 1100)).toBeLessThan(50);
     expect(Math.abs(2 * radiusKm('umbriel') - 1200)).toBeLessThan(50);

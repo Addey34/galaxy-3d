@@ -900,6 +900,10 @@ export const cardEn = {
     'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. Its spin axis is taken to be Haumea’s, as that measurement suggests, and the face it shows at a given date is not known.',
   'bi.shapeOrigin.locked':
     'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. That brightness follows its orbit: like our Moon, it always turns the same face to the world it goes round, and that is how it is shown here. Its axis is assumed to be perpendicular to its orbit.',
+  'bi.shapeOrigin.imaged':
+    'New Horizons photographed this moon from afar in July 2015: a few images, not enough to map it. It is drawn as an egg of {size} km, the measured size, on the measured axis, known to within about 10 degrees. The length of its day is not known closely enough to say which face it shows today: the one you see is arbitrary.',
+  'bi.shapeOrigin.twoLobes':
+    'The images show two lobes stuck together, which are not drawn.',
   'bi.shapeOrigin.lostPhase':
     'The shape of this world comes from 37 stars it hid between 2011 and 2025 and from the way its brightness varies: an egg that turns in a little under 18 hours. That length is not known closely enough to say which face it shows today, so the face you see is arbitrary. A simply flattened globe, turning twice as fast, remains possible.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',

@@ -10047,6 +10047,13 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Sa place d'aujourd'hui est à un vingtième de tour près** : l'erreur sur la période s'accumule depuis 2019. La fiche le dit ; ne jamais en tirer la date d'un passage devant Makémaké.
 - **Sa taille est supposée** : 175 km si son sol renvoie 4 % de la lumière (Parker et al. 2016). La masse de Makémaké reste non publiée sur sa fiche, parce que les deux estimations ne s'accordent pas.
 
+**Les quatre petites lunes de Pluton** (2026-12-26). New Horizons les a photographiées de loin en juillet 2015. Leurs trois dimensions viennent de Porter et Canup (2023), qui citent Porter et al. (2021), sauf Styx, restée à celles de Weaver et al. (2016) ; leur axe et leur période viennent de Weaver et al. (`spinOf` et `shapeOf` du relevé, `imaged` dans `config/articleShapes.ts`).
+
+- **Hydre a changé de taille entre les deux articles** : 65 × 45 × 25 km en 2016, 52,0 × 36,5 × 29,3 depuis. Le témoin est le rayon du JPL sur sa fiche : seule la seconde rend ce volume.
+- **L'axe est publié deux fois** : une direction (dessinée) et un angle avec l'axe de Pluton (affiché sur la fiche). Ils s'écartent de 9 degrés au plus, dans la marge de 10 annoncée.
+- **La face montrée est arbitraire** : l'incertitude sur la période couvre plus d'un tour depuis 2015. Les deux lobes de Kerbéros ne sont pas dessinés.
+- **Elles étaient dites « en rotation chaotique »**, une hypothèse de 2015 que l'article cite avant de donner des périodes mesurées, et dessinées rondes, sur l'axe de Pluton. Cinq descriptions se trompaient ainsi : un test confronte maintenant celles de Styx, Nix, Kerbéros, du Soleil et d'Éris aux nombres de leur fiche (`config/factProvenance.test.ts`).
+
 **Xiangliu, la lune de Gonggong** (2026-12-26). Kiss et al. (2019) publient six positions de Hubble, de 2009 à 2017, et DEUX orbites en miroir, sans pouvoir trancher tant que Gonggong n'aura pas avancé sur la sienne. `fitXiangliu` ajuste une ellipse aux six positions depuis chacun des deux plans publiés, et retombe sur les deux orbites de l'article (pôle à un degré et demi au plus, période à moins de 0,001 jour).
 
 - **La scène dessine la meilleure** (khi-deux de 3,9 contre 8,1), celle que l'article appelle rétrograde. Ce n'est pas une preuve : si l'autre est la vraie, la lune est jusqu'à 32 000 km plus loin, et la fiche, la visite et la page de méthode le disent. Quand une observation tranchera, relancer `moons:published` avec elle.

@@ -51,10 +51,10 @@
       "orbitalInclination": 0,
       "ascendingNode": 0,
       "description": {
-        "en": "A moon with a reddish crater on an otherwise bright icy surface, rotating chaotically and retrograde relative to its own orbit.",
-        "fr": "Une lune marquée d’un cratère rougeâtre sur une surface glacée par ailleurs brillante, en rotation chaotique et rétrograde par rapport à sa propre orbite.",
-        "es": "Una luna marcada por un cráter rojizo sobre una superficie helada por lo demás brillante, en rotación caótica y retrógrada respecto a su propia órbita.",
-        "pt-BR": "Uma lua marcada por uma cratera avermelhada sobre uma superfície gelada de resto brilhante, em rotação caótica e retrógrada em relação à sua própria órbita."
+        "en": "A moon with a reddish crater on an otherwise bright icy surface. Images from the Hubble Space Telescope had suggested that it tumbled chaotically, but in 2015 New Horizons measured one turn every 1.83 days, in the opposite direction to its orbit.",
+        "fr": "Une lune marquée d’un cratère rougeâtre sur une surface glacée par ailleurs brillante. Des images du télescope spatial Hubble faisaient croire à une rotation chaotique, mais New Horizons a mesuré en 2015 un tour tous les 1,83 jour, en sens inverse de son orbite.",
+        "es": "Una luna marcada por un cráter rojizo sobre una superficie helada por lo demás brillante. Imágenes del telescopio espacial Hubble hacían pensar en una rotación caótica, pero en 2015 New Horizons midió una vuelta cada 1,83 días, en sentido contrario a su órbita.",
+        "pt-BR": "Uma lua marcada por uma cratera avermelhada sobre uma superfície gelada de resto brilhante. Imagens do telescópio espacial Hubble sugeriam uma rotação caótica, mas em 2015 a New Horizons mediu uma volta a cada 1,83 dia, no sentido oposto ao da sua órbita."
       },
       "wiki": {
         "en": "https://en.wikipedia.org/wiki/Nix_(moon)",
@@ -108,13 +108,13 @@
       }
     },
     "axialTilt": {
-      "value": 0,
-      "published": false,
-      "reason": {
-        "en": "The IAU report on rotational elements, which gives the spin axis of most moons shown here, publishes no pole for this body, so a tilt relative to its orbit cannot be derived.",
-        "fr": "Le rapport de l'UAI sur les éléments de rotation, qui donne l'axe de la plupart des lunes affichées ici, ne publie aucun pôle pour ce corps : son inclinaison sur son orbite ne peut donc pas en être dérivée.",
-        "es": "El informe de la UAI sobre elementos de rotación, que da el eje de la mayoría de las lunas mostradas aquí, no publica ningún polo para este cuerpo, así que su inclinación respecto a su órbita no puede derivarse.",
-        "pt-BR": "O relatório da UAI sobre elementos de rotação, que dá o eixo da maioria das luas mostradas aqui, não publica nenhum polo para este corpo, portanto a sua inclinação em relação à órbita não pode ser derivada."
+      "value": {
+        "$deg": 123
+      },
+      "source": "weaver-2016-pluto-moons",
+      "method": "measured",
+      "uncertainty": {
+        "$deg": 10
       }
     },
     "distanceAU": {
@@ -135,6 +135,7 @@
     }
   },
   "notes": {
+    "facts.axialTilt": "Angle publié avec le pôle de Pluton et Charon, qui est celui des orbites. L'axe dessiné est le pôle publié (table 2, `config/articleShapes.ts`) ; les deux s'accordent à 9 degrés près, dans la marge de 10.",
     "relativeOrbitalElements": "Elements MOYENS, mesures sur le binaire (cf. scripts/derive-relative-elements.mjs --mean). Les elements OSCULATEURS sont ici aberrants : cette lune orbite le barycentre Pluton-Charon, et Pluton oscille de 2 100 km autour de ce point, si bien que l'etat instantane decrit une conique qui n'existe pas (Styx : periode osculatrice 47 j pour 20,2 j reels). Le plan et le rayon sont donc moyennes sur 400 jours, ou le ballant se compense ; la periode vient du catalogue. Precision attendue : de l'ordre du ballant residuel, quelques pour cent.",
     "textureResolutions": "Texture procédurale générée : base claire + une tache rougeâtre isolée, paramétrée sur la vraie tache rouge autour d'un cratère d'impact repérée par New Horizons (Showalter et al. 2015 — voir registry/products/textures)."
   }

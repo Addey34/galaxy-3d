@@ -108,12 +108,14 @@ export const NAME_FACTS: ReadonlySet<FactField> = new Set<FactField>([
 ]);
 
 /**
- * Faits sur une échelle LOGARITHMIQUE, dont l'incertitude se lit en valeur absolue. Une
+ * Faits sur une échelle LOGARITHMIQUE, ou ANGLES, dont l'incertitude se lit en valeur absolue. Une
  * magnitude de 22,08 ± 0,45 n'est pas « à 2 % près » : 0,45 magnitude, c'est un facteur 1,5 sur
  * la brillance, donc de l'ordre de 20 % sur le diamètre qu'on en déduit.
  */
 const ABSOLUTE_UNCERTAINTY_FACTS: ReadonlySet<FactField> = new Set<FactField>([
   'absoluteMagnitude',
+  // Un axe à 123° près de 10° se dit en degrés : « ± 8 % » d'un angle ne veut rien dire.
+  'axialTilt',
 ]);
 
 /**
@@ -363,7 +365,7 @@ export function displayedUncertainty(entry: FactEntry): number | null {
 }
 
 /**
- * Incertitude ABSOLUE à afficher, dans l'unité du fait, pour un fait d'échelle logarithmique ;
+ * Incertitude ABSOLUE à afficher, dans l'unité du fait (radians pour un angle), pour un fait d'échelle logarithmique ou un angle ;
  * `null` pour tout autre fait. Toujours affichée quand elle est publiée : aucun seuil relatif
  * ne s'applique à une magnitude, voir `ABSOLUTE_UNCERTAINTY_FACTS`.
  */

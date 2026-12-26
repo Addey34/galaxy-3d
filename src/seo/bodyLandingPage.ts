@@ -38,6 +38,7 @@ import type {
 import {
   bodyFact,
   citationOrder,
+  displayedAbsoluteUncertainty,
   displayedUncertainty,
   oneBarTemperatureGap,
   surfacePressureDisplay,
@@ -711,6 +712,9 @@ function bodyFactsWithSources(
     const uncertainty = displayedUncertainty(entry);
     if (uncertainty !== null)
       value += ` (± ${formatNumber(uncertainty * 100, 0, locale)} %)`;
+    const angle = displayedAbsoluteUncertainty(entry);
+    if (entry.field === 'axialTilt' && angle !== null)
+      value += ` (± ${formatNumber((angle * 180) / Math.PI, 0, locale)}°)`;
     if (entry.provenance.asOf)
       value += ` (${dict['fact.asOf'].replace('{date}', formatAsOf(entry.provenance.asOf, locale))})`;
     facts.push({

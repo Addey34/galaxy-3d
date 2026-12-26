@@ -13,6 +13,7 @@ import {
   massFromDensity,
   massFromGM,
 } from './factSources';
+import { ARTICLE_SHAPES } from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import publishedOrbits from './publishedOrbits.json';
 import {
@@ -21,6 +22,7 @@ import {
   NAME_FACTS,
   TIME_VARYING_FACTS,
   bodyFact,
+  displayedAbsoluteUncertainty,
   displayedUncertainty,
   factValue,
 } from '@/core/bodyFacts';
@@ -105,7 +107,14 @@ describe('faits affichés : provenance obligatoire', () => {
     const wrong: string[] = [];
     for (const { name, cfg } of bodies)
       for (const field of FIELDS) {
-        const relative = displayedUncertainty(bodyFact(cfg, field));
+        const entry = bodyFact(cfg, field);
+        const absolute = displayedAbsoluteUncertainty(entry);
+        const relative =
+          absolute !== null &&
+          entry.status === 'value' &&
+          entry.value.kind === 'number'
+            ? Math.abs(absolute / entry.value.value)
+            : displayedUncertainty(entry);
         if (relative !== null && relative > 1)
           wrong.push(`${name}.${field} : ± ${Math.round(relative * 100)} %`);
       }
@@ -356,6 +365,8 @@ const DWARF_MOONS = new Set([
 ]);
 /** Orcus sans Vanth : la masse du système divisée par 1 + 0,16. */
 const ORCUS_KG = 6.32e20 / 1.16;
+const PLUTO_MOON_TILTS =
+  'relative to the Pluto-Charon pole direction are 91°, 123°, 96°, and 110° for SNKH';
 const WEYWOT_MASS =
   'the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg';
 
@@ -560,6 +571,12 @@ const ARTICLE_VALUES: Record<
     weywot: {
       radiusKm: { value: 73, quote: 'Volumetric radius (km) req 73-5 +5' },
     },
+  },
+  'weaver-2016-pluto-moons': {
+    styx: { axialTilt: { value: 91 * D2R, quote: PLUTO_MOON_TILTS } },
+    nix: { axialTilt: { value: 123 * D2R, quote: PLUTO_MOON_TILTS } },
+    kerberos: { axialTilt: { value: 96 * D2R, quote: PLUTO_MOON_TILTS } },
+    hydra: { axialTilt: { value: 110 * D2R, quote: PLUTO_MOON_TILTS } },
   },
   'margoti-2026-quaoar-shape': {
     quaoar: {
@@ -1523,14 +1540,15 @@ describe('raisons rédigées : confrontées à leur source', () => {
     }
   });
 
-  it('l’obliquité manque exactement là où le noyau ne publie pas de pôle', () => {
+  it('l’obliquité manque exactement là où ni le noyau ni un article ne publient de pôle', () => {
     // La raison affirme que TOUTES les autres lunes affichées ici ont un axe publié. C'est une
     // affirmation sur le catalogue entier, donc elle se vérifie sur le catalogue entier.
     for (const [name, entry] of Object.entries(naif.bodies)) {
       const cfg = bodies.find((b) => b.name === name)?.cfg;
       if (!cfg) continue;
       const status = bodyFact(cfg, 'axialTilt').status;
-      if (entry.rotation)
+      // Les petites lunes de Pluton : New Horizons a mesuré leur axe, absent du noyau.
+      if (entry.rotation || ARTICLE_SHAPES.get(name)?.imaged)
         expect(status, `${name} : pôle publié mais aucune obliquité`).toBe(
           'value'
         );
@@ -1630,6 +1648,37 @@ describe('raisons rédigées : confrontées à leur source', () => {
       obliquityFromPole([...poleRaDeg, ...poleDecDeg], cfg) -
         cfg.realData!.axialTilt! / D2R
     ).toBeCloseTo(0, 1);
+  });
+
+  it('une description ne contredit pas les faits de sa fiche', () => {
+    // Relu le 2026-12-26 : cinq descriptions disaient autre chose que les chiffres affichés au-dessus d'elles.
+    const cfgOf = (name: string) => bodies.find((b) => b.name === name)!.cfg;
+    const says = (name: string, value: string) => {
+      const text = cfgOf(name).realData!.description!;
+      expect(text.en, name).toContain(value);
+      for (const locale of ['fr', 'es', 'pt-BR'] as const)
+        expect(text[locale], `${name}.${locale}`).toContain(
+          value.replace('.', ',')
+        );
+    };
+    for (const name of ['styx', 'nix', 'kerberos']) {
+      const { rotationSpeed, realData } = cfgOf(name);
+      const days = (2 * Math.PI) / Math.abs(rotationSpeed) / 86_400;
+      says(name, days.toFixed(2));
+      expect(realData!.description!.en, name).toContain('New Horizons');
+    }
+    const massOf = (name: string) => cfgOf(name).realData!.massKg!;
+    const planets = bodies
+      .filter(({ cfg }) => cfg.kind === 'planet')
+      .reduce((sum, { name }) => sum + massOf(name), 0);
+    const share = massOf('sun') / (massOf('sun') + planets);
+    expect(Math.abs(share * 100 - 99.86)).toBeLessThan(0.01);
+    says('sun', '99.86');
+    const farthest = (name: string) => {
+      const o = cfgOf(name).orbitalElements!;
+      return o.semiMajorAxisAU * (1 + o.eccentricity);
+    };
+    expect(farthest('eris') / farthest('pluto')).toBeCloseTo(2, 1);
   });
 
   it('une raison qui cite un article en cite les nombres vérifiés', () => {

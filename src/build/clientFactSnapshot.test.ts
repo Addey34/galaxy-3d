@@ -83,12 +83,15 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
         expect(Object.keys(shape).sort()).toEqual([
           ...(shapeOf![i]!.assumedPoleOf ? ['assumedPoleOf'] : []),
           'body',
+          // Une lune photographiée de loin (Nix) : la fiche dit d'où vient sa forme, et ce que l'ellipsoïde ne montre pas.
+          ...(shapeOf![i]!.imaged ? ['imaged'] : []),
           ...(shapeOf![i]!.lockedTo ? ['lockedTo'] : []),
           'occultation',
           // Une période trop incertaine pour dater la face (Quaoar) : la fiche le dit.
           ...(shapeOf![i]!.periodErrorHours ? ['periodErrorHours'] : []),
           'radiiKm',
           'rotation',
+          ...(shapeOf![i]!.twoLobes ? ['twoLobes'] : []),
         ]);
         expect(shapeOf![i]).toMatchObject(shape);
         expect(Object.keys(shape.occultation)).toEqual(['seenAt']);

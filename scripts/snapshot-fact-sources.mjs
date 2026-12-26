@@ -1524,6 +1524,60 @@ const ARTICLES = {
       'interpreted as the products of irradiation of methane',
     ],
   },
+  // LES PETITES LUNES DE PLUTON (2026-12-26) : leur rotation est régulière. Les fiches la disaient chaotique, une hypothèse de 2015
+  // que l'article cite avant de donner les périodes mesurées par la sonde.
+  'weaver-2016-pluto-moons': {
+    arxivPdf: '1604.05366v1',
+    quotes: [
+      'perhaps suggesting that both bodies were tumbling chaotically',
+      'Nix is the only one significantly so (i.e., retrograde with greater than',
+      'double-lobed shape, suggesting the merger of two smaller bodies',
+      'Kerberos has a dual-lobed shape that is not fit well by a single ellipsoid',
+      // La table 2 : tailles, périodes et pôles. Un trait d'union invisible précède le signe de la déclinaison d'Hydre.
+      '16 x 9 x 8 [RA,DEC] (deg) 20.16155 ± 3.24 ± 0.07 [196,61]',
+      'Nix 50 x 35 x 33 24.85463 ± 1.829 ± 0.009 [350, 42]',
+      'Kerberos 19 x 10 x 9 32.16756 ± 5.31 ± 0.10 [222,72]',
+      'Hydra 65 x 45 x 25 38.20177 ± 0.4295 ± [257,',
+      '-24] 0.83 ± 0.08',
+      'The pole positions listed below are accurate to ±10°',
+      'relative to the Pluto-Charon pole direction are 91°, 123°, 96°, and 110° for SNKH',
+    ],
+    spinOf: [
+      { body: 'styx', poleRaDeg: 196, poleDecDeg: 61, periodDays: 3.24 },
+      { body: 'nix', poleRaDeg: 350, poleDecDeg: 42, periodDays: 1.829 },
+      { body: 'kerberos', poleRaDeg: 222, poleDecDeg: 72, periodDays: 5.31 },
+      { body: 'hydra', poleRaDeg: 257, poleDecDeg: -24, periodDays: 0.4295 },
+    ],
+    // Styx n'a pas été reprise en 2021 : trop peu de pixels. Les trois autres ont leurs dimensions ci-dessous.
+    shapeOf: [
+      { body: 'styx', sizeKm: [16, 9, 8], spinFrom: 'weaver-2016-pluto-moons' },
+    ],
+  },
+  // LEURS DIMENSIONS À JOUR : celles de Porter et al. 2021 (livre), que cite cet article. Hydre y perd 13 km de long.
+  'porter-2023-pluto-moons': {
+    arxivPdf: '2306.08602v1',
+    quotes: [
+      'Nix with full length dimensions 48.4×33.8×31.4 km, Kerberos at 19×10×9 km, and Hydra with a size of 52.0×36.5×29.3 (Porter et al. 2021)',
+    ],
+    shapeOf: [
+      {
+        body: 'nix',
+        sizeKm: [48.4, 33.8, 31.4],
+        spinFrom: 'weaver-2016-pluto-moons',
+      },
+      {
+        body: 'kerberos',
+        sizeKm: [19, 10, 9],
+        spinFrom: 'weaver-2016-pluto-moons',
+        twoLobes: true,
+      },
+      {
+        body: 'hydra',
+        sizeKm: [52, 36.5, 29.3],
+        spinFrom: 'weaver-2016-pluto-moons',
+      },
+    ],
+  },
   // LA TAILLE DE WEYWOT (2026-12-26) : cinq télescopes l'ont vue cacher une étoile le 22 juin 2023 (le jour est dans l'article de la
   // revue) ; Collyer et al. y ajoutent onze orbites de Hubble, dont l'éclat dit la forme et le verrouillage. Le pôle est celui de l'orbite.
   'fernandez-valenzuela-2026-weywot': {
@@ -1943,9 +1997,32 @@ function measuredShape(id, article) {
       Object.values(ring).flat().forEach(cited);
     out.ringOf = article.ringOf;
   }
+  for (const { body: _body, ...spin } of article.spinOf ?? [])
+    Object.values(spin).forEach(cited);
   if (article.shapeOf)
     out.shapeOf = article.shapeOf.map(
       ({ body, radiiKm, longAxisLagDeg, occultation: source, ...rest }) => {
+        if (rest.sizeKm) {
+          // Vue par une sonde : trois dimensions, un axe, et un méridien arbitraire (la période ne dit plus quelle face est là).
+          rest.sizeKm.forEach(cited);
+          const spin = ARTICLES[rest.spinFrom].spinOf.find(
+            (entry) => entry.body === body
+          );
+          return {
+            body,
+            radiiKm: rest.sizeKm.map((size) => size / 2),
+            imaged: true,
+            ...(rest.twoLobes ? { twoLobes: true } : {}),
+            occultation: { seenAt: '2015-07-14' },
+            rotation: {
+              poleRaDeg: [spin.poleRaDeg],
+              poleDecDeg: [spin.poleDecDeg],
+              pmDeg: 0,
+              pmRateDegPerDay: Number((360 / spin.periodDays).toFixed(8)),
+              pmQuadDegPerDay2: 0,
+            },
+          };
+        }
         radiiKm.forEach(cited);
         if (rest.lockedTo) {
           [rest.poleRaDeg, rest.poleDecDeg].forEach(cited);
