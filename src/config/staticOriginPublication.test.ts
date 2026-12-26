@@ -46,7 +46,7 @@ function catalogueModelFiles(): Set<string> {
   const files = new Set<string>();
   for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG))
     for (const tier of cfg.model?.resolutions ?? [])
-      files.add(modelPath(name, tier).replace(/^\//, ''));
+      files.add(modelPath(name, tier, cfg.model?.edition).replace(/^\//, ''));
   return files;
 }
 
@@ -80,7 +80,7 @@ describe('publication additive sur galaxy-static', () => {
     for (const f of models) {
       expect(wanted.has(f.path), f.path).toBe(true);
       expect(f.path, f.path).toMatch(
-        /^assets\/models\/([a-z0-9-]+)\/\1_shape_(1k|2k|4k|8k)\.glb$/
+        /^assets\/models\/([a-z0-9-]+)\/\1_shape(__[a-z0-9_]+)?_(1k|2k|4k|8k)\.glb$/
       );
     }
   });

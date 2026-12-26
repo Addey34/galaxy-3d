@@ -29,6 +29,7 @@ const TEXTURES = join(ROOT, 'src/registry/products/textures');
 interface TextureFiche {
   body: string;
   illustrative?: boolean;
+  illustrativeBasis?: string;
   review?: { note?: string };
 }
 
@@ -53,8 +54,20 @@ describe('surfaces illustratives : une raison, et une date', () => {
     // marquée illustrative que l'application ne connaîtrait pas afficherait des pixels inventés
     // sans le dire, et l'inverse mettrait un badge sur une vraie mosaïque.
     expect(illustrative.map((f) => f.body).sort()).toEqual(
-      [...ILLUSTRATIVE_SURFACES].sort()
+      [...ILLUSTRATIVE_SURFACES.keys()].sort()
     );
+  });
+
+  it('dit pourquoi ce n’est pas une carte, et la fiche du corps lit la même raison', () => {
+    // Le badge affirmait « aucune sonde n’a résolu cette surface » pour tous, dont Amalthée, Hypérion et Halley (2026-12-26).
+    for (const { body, illustrativeBasis } of illustrative)
+      expect(illustrativeBasis, body).toBe(ILLUSTRATIVE_SURFACES.get(body));
+    // La phrase « dessinée » nomme Voyager et une teinte rouge : elle ne vaut que pour Amalthée.
+    expect(
+      [...ILLUSTRATIVE_SURFACES].filter(([, why]) => why === 'drawn')
+    ).toEqual([['amalthea', 'drawn']]);
+    for (const { body, illustrative: yes, illustrativeBasis } of fiches())
+      if (!yes) expect(illustrativeBasis, body).toBeUndefined();
   });
 
   it('porte une raison ÉCRITE, pas un champ vide', () => {
@@ -104,7 +117,9 @@ describe('surfaces illustratives : une raison, et une date', () => {
         .rows.filter((row) => row.illustrativeSurface)
         .map((row) => [row.id, row.illustrativeVerified])
     );
-    expect([...rows.keys()].sort()).toEqual([...ILLUSTRATIVE_SURFACES].sort());
+    expect([...rows.keys()].sort()).toEqual(
+      [...ILLUSTRATIVE_SURFACES.keys()].sort()
+    );
     for (const fiche of illustrative) {
       const dates = (fiche.review?.note ?? '').match(REVIEW_DATE) ?? [];
       expect(rows.get(fiche.body), fiche.body).toBe([...dates].sort().at(-1));

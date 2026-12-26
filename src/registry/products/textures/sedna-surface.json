@@ -21,6 +21,7 @@
   ],
   "tier": "free",
   "illustrative": true,
+  "illustrativeBasis": "unresolved",
   "colorNature": "generated",
   "review": {
     "status": "generated",

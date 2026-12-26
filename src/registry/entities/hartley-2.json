@@ -26,9 +26,6 @@
         "1k"
       ],
       "extentRatio": 2.18,
-      "albedo": 0.028,
-      "albedoSource": "Lisse et al. 2009, PASP (arXiv:0906.4733) : albédo géométrique 0.028 +/- 0.009 (1 sigma), mesure thermique Spitzer 22 µm AVANT la visite (relevé au résumé arXiv ; la SBDB n'en publie pas)",
-      "colourSource": null,
       "credit": {
         "en": "NASA EPOXI (Deep Impact extended mission), plate shape model of Hartley 2 (NASA PDS Small Bodies Node, DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0, Farnham and Thomas 2013, from the Deep Impact images of 4 November 2010, Thomas et al. 2013), decimated for the web. The model is a latitude-longitude grid every 2 degrees and every vertex is derived from the images: 46 % of the vertices lie in regions fixed by stereo control points (about 10 m), 30 % are constrained by the limb only (about 30 m), 24 % are not closely constrained (30 to 40 m); these are shares of vertices, not of area. The mean uncertainty is about 18 m (1 sigma). The comet is in a complex, non-principal-axis rotation: the model is shown in the frame of its principal axes of inertia (uniform density assumed), not in the authors' mapping frame, so the orientation is NOT the attitude of the comet at the displayed date, and the model does not spin.",
         "fr": "NASA EPOXI (mission prolongée de Deep Impact), modèle de forme en plaques de Hartley 2 (NASA PDS Small Bodies Node, DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0, Farnham et Thomas 2013, d'après les images de Deep Impact du 4 novembre 2010, Thomas et al. 2013), décimé pour le web. Le modèle est une grille latitude-longitude tous les 2 degrés et chaque sommet est dérivé des images : 46 % des sommets sont dans des régions fixées par des points de contrôle stéréo (environ 10 m), 30 % ne sont contraints que par le limbe (environ 30 m), 24 % ne sont pas étroitement contraints (30 à 40 m) ; ce sont des parts de sommets, pas de surface. L'incertitude moyenne est d'environ 18 m (1 sigma). La comète a une rotation complexe, hors axe principal : le modèle est montré dans le repère de ses axes principaux d'inertie (densité supposée uniforme), pas dans le repère de cartographie des auteurs, donc l'orientation n'est PAS l'attitude de la comète à la date affichée, et le modèle ne tourne pas.",
@@ -47,7 +44,11 @@
       "fr": "https://fr.wikipedia.org/wiki/103P%2FHartley",
       "es": "https://es.wikipedia.org/wiki/103P%2FHartley",
       "pt-BR": "https://pt.wikipedia.org/wiki/103P%2FHartley"
-    }
+    },
+    "surfaceResolutions": [
+      "2k",
+      "1k"
+    ]
   },
   "facts": {
     "radiusKm": {
@@ -111,6 +112,7 @@
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "facts.radiusKm": "Rayon de la sphère de même volume du modèle à plaques d'EPOXI (PDS, Farnham et Thomas 2013 : 0,58 ± 0,018 km). REMPLACE le diamètre SBDB de 1,6 km (Lamy, Toth, Fernandez, Weaver 2004, Comets II, pp. 223-264, jpl-sbdb), qui donnait 0,8 km : une valeur d'avant la visite, écartée de 27,7 % du modèle mesuré (garde de 25 % de shapeModels.test.ts, non assouplie). Ancienne provenance gardée ici et au journal git.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '90000960;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
+    "model.albedo": "Drapé depuis le 2026-12-26 de la mosaïque d'images livrée avec le modèle (EPOXI) : un modèle drapé ne porte plus de couleur cuite.",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."
   }
 }

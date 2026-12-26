@@ -103,6 +103,14 @@
         "illustrative": {
           "type": "boolean"
         },
+        "illustrativeBasis": {
+          "type": "string",
+          "enum": [
+            "drawn",
+            "imaged",
+            "unresolved"
+          ]
+        },
         "colorNature": {
           "type": "string",
           "enum": [
@@ -217,6 +225,10 @@
               "exclusiveMaximum": 1
             },
             "probe": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alsoProbe": {
               "type": "string",
               "minLength": 1
             },

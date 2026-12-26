@@ -35,7 +35,8 @@
       "2026-12-24"
     ],
     "articles": [
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-25"
     ],
     "nssdcaDefinitions": [
       "2026-12-23"
@@ -5724,6 +5725,34 @@
       "retrieved": "2026-12-23",
       "verifiedQuotes": [
         "Radius of eq. volume sphere: 0.58 +/- 0.018 km"
+      ]
+    },
+    "lisse-2009-hartley2": {
+      "url": "https://arxiv.org/abs/0906.4733",
+      "retrieved": "2026-12-25",
+      "verifiedQuotes": [
+        "low geometric albedo 0.028 +/- 0.009 (1 sigma)"
+      ],
+      "albedoOf": [
+        {
+          "body": "hartley-2",
+          "value": 0.028,
+          "quote": "low geometric albedo 0.028 +/- 0.009 (1 sigma)"
+        }
+      ]
+    },
+    "hofgartner-2021-arrokoth": {
+      "url": "https://arxiv.org/abs/2003.01224",
+      "retrieved": "2026-12-25",
+      "verifiedQuotes": [
+        "Arrokoth has a geometric albedo of p_V = 0.21_(-0.04)^(+0.05) at a wavelength of 550 nm"
+      ],
+      "albedoOf": [
+        {
+          "body": "arrokoth",
+          "value": 0.21,
+          "quote": "Arrokoth has a geometric albedo of p_V = 0.21_(-0.04)^(+0.05) at a wavelength of 550 nm"
+        }
       ]
     },
     "jaxa-2026-torifune": {

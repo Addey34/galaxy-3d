@@ -1080,7 +1080,7 @@ describe('cohérence des sources publiées', () => {
       .filter((t) => t.layer === 'surface' && t.illustrative)
       .map((t) => t.body)
       .sort();
-    expect(illustrative).toEqual([...ILLUSTRATIVE_SURFACES].sort());
+    expect(illustrative).toEqual([...ILLUSTRATIVE_SURFACES.keys()].sort());
   });
 
   it('ne lie que des fichiers qui existent dans le dépôt', () => {

@@ -12,8 +12,9 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   string,
   ColorNature
 >([
-  ['amalthea', 'generated'],
+  ['amalthea', 'illustrative'],
   ['ariel', 'monochrome'],
+  ['arrokoth', 'monochrome'],
   ['bennu', 'monochrome'],
   ['callisto', 'monochrome'],
   ['ceres', 'monochrome'],
@@ -31,6 +32,7 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['gonggong', 'generated'],
   ['halley', 'illustrative'],
   ['haumea', 'illustrative'],
+  ['hartley-2', 'monochrome'],
   ['hydra', 'generated'],
   ['hygiea', 'generated'],
   ['hyperion', 'generated'],
@@ -62,8 +64,10 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['saturn', 'natural'],
   ['sedna', 'generated'],
   ['stars', 'illustrative'],
+  ['steins', 'monochrome'],
   ['styx', 'generated'],
   ['sun', 'illustrative'],
+  ['tempel-1', 'monochrome'],
   ['tethys', 'monochrome'],
   ['titan', 'infrared'],
   ['titania', 'monochrome'],
@@ -100,19 +104,25 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
   {
     readonly share: number;
     readonly probe: string;
+    /** Une seconde sonde : la carte réunit deux passages, et n'a donc pas de jour. */
+    readonly alsoProbe?: string;
     readonly flyby?: string;
     readonly rest?: 'edges';
   }
 > = new Map([
   ['ariel', { share: 0.2, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['arrokoth', { share: 0.42, probe: 'New Horizons', flyby: '2019-01-01' }],
   ['charon', { share: 0.74, probe: 'New Horizons', flyby: '2015-07-14' }],
   ['churyumov-gerasimenko', { share: 0.64, probe: 'Rosetta' }],
   ['gaspra', { share: 0.7, probe: 'Galileo', flyby: '1991-10-29' }],
+  ['hartley-2', { share: 0.44, probe: 'Deep Impact', flyby: '2010-11-04' }],
   ['lutetia', { share: 0.35, probe: 'Rosetta', flyby: '2010-07-10' }],
   ['miranda', { share: 0.3, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['oberon', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['pluto', { share: 0.77, probe: 'New Horizons', flyby: '2015-07-14' }],
   ['ryugu', { share: 0.87, probe: 'Hayabusa2', rest: 'edges' }],
+  ['steins', { share: 0.43, probe: 'Rosetta', flyby: '2008-09-05' }],
+  ['tempel-1', { share: 0.72, probe: 'Deep Impact', alsoProbe: 'Stardust' }],
   ['titania', { share: 0.22, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['triton', { share: 0.67, probe: 'Voyager 2', flyby: '1989-08-25' }],
   ['umbriel', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],

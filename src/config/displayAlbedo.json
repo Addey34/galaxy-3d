@@ -5,8 +5,8 @@
     "mercury": 0.31035,
     "moon": 0.19159,
     "phobos": 0.12734,
-    "deimos": 0.15429,
-    "amalthea": 0.37824,
+    "deimos": 0.11954,
+    "amalthea": 0.3043,
     "io": 1.19295,
     "europa": 1.09858,
     "ganymede": 2.93762,
@@ -48,19 +48,19 @@
     "eros": 0.19585,
     "itokawa": 0.49227,
     "ryugu": 0.19223,
-    "ida": 0.39482,
+    "ida": 0.37268,
     "lutetia": 0.19227,
     "gaspra": 0.45382,
     "mathilde": 0.19231,
-    "steins": 0.19231,
+    "steins": 0.53915,
     "didymos": 0.19231,
     "dimorphos": 0.19231,
     "donaldjohanson": 0.19231,
     "apophis": 0.19231,
-    "arrokoth": 0.19231,
-    "tempel-1": 0.19231,
+    "arrokoth": 0.21363,
+    "tempel-1": 0.10972,
     "wild-2": 0.19231,
-    "hartley-2": 0.19231,
+    "hartley-2": 0.25024,
     "churyumov-gerasimenko": 0.19291
   },
   "albedos": {
@@ -200,9 +200,9 @@
         "path": "nssdcaSatellites.deimos.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
       },
-      "texture": "public/assets/textures/deimos/deimos_surface_1k.jpg",
-      "textureMeanLuminance": 0.25925,
-      "gain": 0.15429
+      "texture": "public/assets/textures/deimos/deimos_surface__stooke_v3_1k.jpg",
+      "textureMeanLuminance": 0.33462,
+      "gain": 0.11954
     },
     {
       "body": "jupiter",
@@ -218,9 +218,9 @@
         "path": "nssdcaSatellites.amalthea.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
       },
-      "texture": "public/assets/textures/amalthea/amalthea_surface_1k.jpg",
-      "textureMeanLuminance": 0.11897,
-      "gain": 0.37824
+      "texture": "public/assets/textures/amalthea/amalthea_surface__stooke_v3_1k.jpg",
+      "textureMeanLuminance": 0.14788,
+      "gain": 0.3043
     },
     {
       "body": "io",
@@ -756,9 +756,9 @@
         "path": "sbdb.ida.albedo",
         "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=243"
       },
-      "texture": "public/assets/textures/ida/ida_surface_1k.jpg",
-      "textureMeanLuminance": 0.3318,
-      "gain": 0.39482
+      "texture": "public/assets/textures/ida/ida_surface__stooke_v3_1k.jpg",
+      "textureMeanLuminance": 0.35151,
+      "gain": 0.37268
     },
     {
       "body": "lutetia",
@@ -792,9 +792,15 @@
     },
     {
       "body": "steins",
-      "rule": "baked",
+      "rule": "texture",
       "albedo": 0.3,
-      "gain": 0.19231
+      "source": {
+        "path": "sbdb.steins.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2867"
+      },
+      "texture": "public/assets/textures/steins/steins_surface_1k.jpg",
+      "textureMeanLuminance": 0.27822,
+      "gain": 0.53915
     },
     {
       "body": "annefrank",
@@ -882,15 +888,27 @@
     },
     {
       "body": "arrokoth",
-      "rule": "baked",
+      "rule": "texture",
       "albedo": 0.21,
-      "gain": 0.19231
+      "source": {
+        "path": "articles.hofgartner-2021-arrokoth.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2003.01224"
+      },
+      "texture": "public/assets/textures/arrokoth/arrokoth_surface_1k.jpg",
+      "textureMeanLuminance": 0.49151,
+      "gain": 0.21363
     },
     {
       "body": "tempel-1",
-      "rule": "baked",
+      "rule": "texture",
       "albedo": 0.05,
-      "gain": 0.19231
+      "source": {
+        "path": "sbdb.tempel-1.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=9P"
+      },
+      "texture": "public/assets/textures/tempel-1/tempel-1_surface_1k.jpg",
+      "textureMeanLuminance": 0.22785,
+      "gain": 0.10972
     },
     {
       "body": "borrelly",
@@ -906,9 +924,15 @@
     },
     {
       "body": "hartley-2",
-      "rule": "baked",
+      "rule": "texture",
       "albedo": 0.028,
-      "gain": 0.19231
+      "source": {
+        "path": "articles.lisse-2009-hartley2.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/0906.4733"
+      },
+      "texture": "public/assets/textures/hartley-2/hartley-2_surface_1k.jpg",
+      "textureMeanLuminance": 0.05595,
+      "gain": 0.25024
     },
     {
       "body": "churyumov-gerasimenko",

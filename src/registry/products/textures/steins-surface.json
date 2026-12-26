@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "steins-surface",
+  "type": "texture",
+  "body": "steins",
+  "layer": "surface",
+  "shipped": true,
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://sbn.psi.edu/pds/resource/stookemaps.html"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Stooke. P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data System, 2015. (ESA Rosetta OSIRIS images)",
+      "roles": ["producer"]
+    }
+  ],
+  "tier": "free",
+  "colorNature": "monochrome",
+  "filled": true,
+  "seen": {
+    "share": 0.43,
+    "probe": "Rosetta",
+    "flyby": "2008-09-05"
+  },
+  "review": {
+    "status": "ready",
+    "processing": "import-textures",
+    "downloadUrl": "https://sbn.psi.edu/pds/resource/stookemaps.html",
+    "sourcePage": "https://sbn.psi.edu/pds/resource/stookemaps.html",
+    "sourceResolution": "10 pixel/degree global photomosaic, simple cylindrical (steins_cylindrical_mosaic.jpg)",
+    "sourcePixelWidth": 3600,
+    "projection": "equirectangular",
+    "qualityClass": "native",
+    "note": "Importee le 2026-12-26 : l'asteroide etait d'un gris uni. Photomosaique de P. Stooke, controlee sur la carte de Leyrat et al. 2010 ; domaine public avec credit requis. Son meridien origine n'est pas celui du modele livre (Farnham et Jorda, crater Spinel) : la carte est tournee de 201 degres autour du pole, l'angle ou le detail de la carte suit le relief du modele (8,7 ecarts-types). Second temoin, independant : a cet angle la partie photographiee couvre la moitie du modele qui a du relief, l'autre moitie etant lisse faute d'images. L'eclairage a grande echelle du survol, que l'application calcule, est retire. 43 % de la surface mesuree ; le reste est a la teinte moyenne du sol vu, sans detail invente. La luminosite est reglee sur l'albedo publie."
+  }
+}

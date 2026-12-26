@@ -52,6 +52,17 @@ const VOYAGER_MOONS = resolve(ROOT, '.cache/voyager-moons').replaceAll(
   '\\',
   '/'
 );
+// Petits corps survolés : les cartes de Stooke V3.0 et la sortie de `prepare-small-body-maps.mjs`.
+const SMALL_BODY_MAPS = resolve(ROOT, '.cache/small-body-maps').replaceAll(
+  '\\',
+  '/'
+);
+// Archive publiée sous une condition : « should not be used without proper credit being given » (guide, lu le 2026-12-26).
+const STOOKE_V3 = {
+  source: 'https://sbn.psi.edu/pds/resource/stookemaps.html',
+  license: 'public-domain',
+  tier: 'free',
+};
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const onlyIdx = process.argv.indexOf('--only');
@@ -84,6 +95,7 @@ function baseName(body, layer, edition) {
  *  - keepShadows: true = avec `fillHoles`, ne comble que les LACUNES (voisinage clair) et garde les OMBRES (zéros entourés
  *                 de pixels sombres) : `scripts/lib/dark-regions.mjs`. Opt-in : à n'activer qu'après mesure sur la source du corps.
  *  - tint       : [r,g,b] optionnel pour teinter une source N&B (ex. Callisto brun-gris).
+ *  - evenTint   : la teinte garde les mêmes rapports entre canaux à toute clarté (`evenlyTinted`), pour une teinte saturée.
  *  - centerLongitude : 180 quand la source est centrée sur 180° Est (0 au bord gauche), cadrage
  *                 courant des produits OSIRIS-REx et des cartes de Stooke. L'application attend 0 au
  *                 centre (`core/modelUv.ts`) : l'image est alors roulée d'une demi-largeur. Absent =
@@ -760,32 +772,108 @@ const IMPORTS = [
     tier: 'free',
   },
   {
-    // Photomosaïque de Stooke et Nyrtsov (2000) : images Galileo SSI reprojetées sur le modèle de
-    // Thomas (document/243ida/icylmos2.jpg, 10 px/degré). Même grille que Gaspra. Le modèle de
-    // Thomas est en longitudes EST (étiquette 243ida.lbl), repère de Davies et al. 1996 ; recalage
-    // par l'ombrage : pic à 0°, sans miroir ni pôle retourné (2026-10-05).
+    // Carte de 2015 (V3.0), qui remplace celle du 2026-10-05 : même auteur, deux fois plus fine (7 200 px), sans les coins
+    // noirs laissés entre les images. Nord en haut, 0 au bord gauche, Est à droite (guide) : roulée d'un demi-tour. Le
+    // recalage par l'ombrage rend 180° avant ce demi-tour, sans miroir, 7,8 écarts-types au-dessus des autres repères.
     body: 'ida',
     layer: 'surface',
-    src: `${V1}/ida/icylmos2.jpg`,
-    resolutions: ['8k', '4k', '2k', '1k'],
+    src: `${SMALL_BODY_MAPS}/ida_cylindrical_rev_mosaic.jpg`,
+    edition: 'stooke_v3',
+    resolutions: ['4k', '2k', '1k'],
+    fillHoles: false,
+    centerLongitude: 180,
+    tint: null,
+    ...STOOKE_V3,
+    credit: 'Stooke, P., Stooke Small Bodies Maps V3.0, NASA PDS (Galileo SSI)',
+  },
+  {
+    // Un DESSIN (relief ombré tracé d'après les images de Voyager), pas une photo : la fiche le dit. Teinte approchée, celle de
+    // la texture générée qu'il remplace. Même auteur que le modèle de forme, 0 au centre.
+    body: 'amalthea',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/amalcyl.jpg`,
+    edition: 'stooke_v3',
+    // Le 2k n'ajoutait que 0,10 % de variance : un lavis n'a pas ce détail.
+    resolutions: ['1k'],
+    fillHoles: false,
+    tint: [160, 70, 59],
+    evenTint: true,
+    ...STOOKE_V3,
+    credit:
+      'Stooke, P., Stooke Small Bodies Maps V3.0, NASA PDS (dessin d’après Voyager), teinte ajoutée',
+  },
+  {
+    // Photomosaïque Viking et MRO (V3.0). Elle remplace un DESSIN au lavis (NASA 3D Resources) dont un quart était vide.
+    // Même grille : Voltaire et Swift y tombent aux coordonnées de l'UAI.
+    body: 'deimos',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/deimos_cyl_viking_mro.jpg`,
+    edition: 'stooke_v3',
+    resolutions: ['4k', '2k', '1k'],
+    fillHoles: false,
+    tint: null,
+    ...STOOKE_V3,
+    credit:
+      'Stooke, P., Stooke Small Bodies Maps V3.0, NASA PDS (Viking Orbiter, MRO HiRISE)',
+  },
+  {
+    // Photomosaïque de l'auteur du modèle, au repère du modèle ; éclairage du survol retiré, vide repéré
+    // (`prepare-small-body-maps.mjs`).
+    body: 'tempel-1',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/tempel-1_map.png`,
+    resolutions: ['2k', '1k'],
+    neverSeen: true,
     fillHoles: false,
     tint: null,
     source:
-      'https://sbnarchive.psi.edu/pds3/multi_mission/MULTI_SA_MULTI_6_STOOKEMAPS_V2_0/document/aamapdesc.html',
+      'https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/dataset.shtml',
     license: 'public-domain',
-    credit: 'Stooke, P., Stooke Small Bodies Maps V2.0, NASA PDS (Galileo SSI)',
+    credit:
+      'Farnham, T.L. and Thomas, P.C., DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0, NASA PDS (Deep Impact, Stardust-NExT), données modifiées',
     tier: 'free',
   },
   {
-    body: 'deimos',
+    body: 'hartley-2',
     layer: 'surface',
-    src: `${V1}/deimos/Mars - Deimos nasa gov.tif`,
+    src: `${SMALL_BODY_MAPS}/hartley-2_map.png`,
+    resolutions: ['2k', '1k'],
+    neverSeen: true,
+    fillHoles: false,
+    tint: null,
+    source:
+      'https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/dataset.shtml',
+    license: 'public-domain',
+    credit:
+      'Farnham, T.L. and Thomas, P.C., DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0, NASA PDS (EPOXI), données modifiées',
+    tier: 'free',
+  },
+  {
+    body: 'steins',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/steins_map.png`,
+    resolutions: ['2k', '1k'],
+    neverSeen: true,
+    fillHoles: false,
+    tint: null,
+    ...STOOKE_V3,
+    credit:
+      'Stooke, P., Stooke Small Bodies Maps V3.0, NASA PDS (Rosetta OSIRIS), données modifiées',
+  },
+
+  {
+    // Atlas du modèle livré (`bake-source-atlas.mjs`) : la carte d'albédo que Porter et al. publient avec leur modèle. Carré.
+    body: 'arrokoth',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/arrokoth_atlas.png`,
     resolutions: ['1k'],
     fillHoles: false,
     tint: null,
-    source: 'https://science.nasa.gov/3d-resources/mars-deimos/',
+    source:
+      'https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/',
     license: 'public-domain',
-    credit: 'NASA (Viking-derived)',
+    credit:
+      'Porter, S. et al. 2024, Arrokoth Albedo Map, NASA PDS (New Horizons LORRI), données modifiées',
     tier: 'free',
   },
 
@@ -1009,6 +1097,37 @@ async function rollHalfTurn(pipeline, width, height) {
 
 /** Marge autour de la région jamais vue : la réduction de la mosaïque y mêle le noir au bord des images. */
 const NEVER_SEEN_MARGIN_PX = 2;
+
+/**
+ * Teinte une image grise en gardant les MÊMES rapports entre canaux, en lumière linéaire, du sombre au clair : `tint` de sharp
+ * ajoute une chrominance fixe, si bien qu'un rouge saturé vire au gris dans l'ombre et au rose dans le clair. L'image est
+ * assombrie juste assez pour que le point le plus clair ne sature pas ; la luminosité affichée se règle sur l'albédo publié.
+ */
+async function evenlyTinted(pipe, tint) {
+  const { data, info } = await pipe
+    .greyscale()
+    .extractChannel(0)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const linear = (v) =>
+    v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  const encoded = (v) =>
+    v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
+  const channels = tint.map((v) => linear(v / 255));
+  const scale =
+    1 /
+    (Math.max(...channels) *
+      linear(data.reduce((m, v) => (v > m ? v : m), 1) / 255));
+  const out = Buffer.alloc(data.length * 3);
+  data.forEach((v, i) => {
+    channels.forEach((c, k) => {
+      out[i * 3 + k] = Math.round(255 * encoded(linear(v / 255) * c * scale));
+    });
+  });
+  return sharp(out, {
+    raw: { width: info.width, height: info.height, channels: 3 },
+  });
+}
 
 /** La région jamais vue prend la teinte moyenne du sol vu (`scripts/lib/never-seen.mjs`) ; la part VUE est imprimée. */
 async function flattenNeverSeen(pipeline, width, height) {
@@ -1353,7 +1472,9 @@ async function importOne(entry) {
     // N&B → RGB (+ teinte optionnelle). Les pixels ENTIÈREMENT transparents passent d'abord au
     // noir : cf. `blackenTransparent`.
     pipe = (await blackenTransparent(pipe, width, height)).removeAlpha();
-    if (entry.tint) {
+    if (entry.tint && entry.evenTint) {
+      pipe = await evenlyTinted(pipe, entry.tint);
+    } else if (entry.tint) {
       pipe = pipe.tint({
         r: entry.tint[0],
         g: entry.tint[1],

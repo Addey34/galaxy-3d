@@ -412,17 +412,6 @@ const BODIES = [
     heightContrast: 0.4,
     craterRimStrength: 0,
   },
-  // "L'objet le plus rouge du Système solaire" (plus rouge que Mars) — dépôt de soufre en
-  // provenance d'Io. Petit corps irrégulier, cratérisation modeste.
-  {
-    name: 'amalthea',
-    baseColor: [156, 68, 56],
-    craterCount: 8,
-    craterMinRadius: 0.08,
-    craterMaxRadius: 0.18,
-    albedoVariation: 0.14,
-    heightContrast: 0.4,
-  },
   // Forme "polyédrique" bosselée dominée par le cratère Pharos (~250 km, plus de la moitié du
   // diamètre de Protée, dôme central) — même traitement que Mimas/Herschel. Surface sombre et
   // neutre, fortement cratérisée par ailleurs (Voyager 2, 1989).

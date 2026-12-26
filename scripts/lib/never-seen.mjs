@@ -34,17 +34,26 @@ const toByte = (linear) =>
 /**
  * Repère les régions jamais vues d'une carte équirectangulaire. La longitude est cyclique : le bord gauche touche le droit.
  *
+ * `noDataMax` : à relever pour une mosaïque dont le vide n'est pas noir (Hartley 2 : gris 28), lu sur son histogramme.
+ *
  * @returns {{ mask: Uint8Array, share: number, regions: number }} `mask` vaut 1 dans la région, marge comprise ; `share`
  *   est sa part de la surface, pondérée par le cosinus de la latitude, MARGE NON COMPRISE.
  */
-export function neverSeenMask(raw, width, height, channels, marginPx = 0) {
+export function neverSeenMask(
+  raw,
+  width,
+  height,
+  channels,
+  marginPx = 0,
+  noDataMax = NO_DATA_MAX
+) {
   const count = width * height;
   const empty = new Uint8Array(count);
   for (let i = 0; i < count; i++) {
     let max = 0;
     for (let k = 0; k < channels; k++)
       max = Math.max(max, raw[i * channels + k]);
-    if (max <= NO_DATA_MAX) empty[i] = 1;
+    if (max <= noDataMax) empty[i] = 1;
   }
   const rowWeight = Float64Array.from({ length: height }, (_, y) =>
     Math.cos(((y + 0.5) / height - 0.5) * Math.PI)

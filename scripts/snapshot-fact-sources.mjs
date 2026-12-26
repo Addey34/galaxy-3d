@@ -1106,6 +1106,33 @@ const ARTICLES = {
     url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0',
     quotes: ['Radius of eq. volume sphere: 0.58 +/- 0.018 km'],
   },
+  // L'ALBÉDO DE HARTLEY 2 (2026-12-26) : la SBDB n'en publie pas, et sa carte se règle dessus depuis qu'elle en a une.
+  'lisse-2009-hartley2': {
+    arxiv: '0906.4733',
+    quotes: ['low geometric albedo 0.028 +/- 0.009 (1 sigma)'],
+    albedoOf: [
+      {
+        body: 'hartley-2',
+        value: 0.028,
+        quote: 'low geometric albedo 0.028 +/- 0.009 (1 sigma)',
+      },
+    ],
+  },
+  // Celui d'ARROKOTH, pour la même raison : la SBDB n'en publie pas.
+  'hofgartner-2021-arrokoth': {
+    arxiv: '2003.01224',
+    quotes: [
+      'Arrokoth has a geometric albedo of p_V = 0.21_(-0.04)^(+0.05) at a wavelength of 550 nm',
+    ],
+    albedoOf: [
+      {
+        body: 'arrokoth',
+        value: 0.21,
+        quote:
+          'Arrokoth has a geometric albedo of p_V = 0.21_(-0.04)^(+0.05) at a wavelength of 550 nm',
+      },
+    ],
+  },
   // TORIFUNE (2026-12-23) : la SBDB ne publie ni diamètre ni pôle. La JAXA a mesuré la taille sur place, pendant le
   // survol du 5 juillet 2026 ; la rotation et l'obliquité viennent des courbes de lumière de Popescu et al. 2025.
   'jaxa-2026-torifune': {

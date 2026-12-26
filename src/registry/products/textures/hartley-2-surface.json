@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "hartley-2-surface",
+  "type": "texture",
+  "body": "hartley-2",
+  "layer": "surface",
+  "shipped": true,
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "via",
+      "href": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/dataset.shtml"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Farnham, T.L. and Thomas, P.C., PLATE SHAPE MODEL OF COMET 103P/HARTLEY 2 V1.0, DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0, NASA Planetary Data System, 2013 (NASA EPOXI images)",
+      "roles": ["producer"]
+    }
+  ],
+  "tier": "free",
+  "colorNature": "monochrome",
+  "filled": true,
+  "seen": {
+    "share": 0.44,
+    "probe": "Deep Impact",
+    "flyby": "2010-11-04"
+  },
+  "review": {
+    "status": "ready",
+    "processing": "import-textures",
+    "downloadUrl": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/document/hartley2_8ppd_imagemosaic1.png",
+    "sourcePage": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/dataset.shtml",
+    "sourceResolution": "8 pixel/degree image mosaic, simple cylindrical",
+    "sourcePixelWidth": 2880,
+    "projection": "equirectangular",
+    "qualityClass": "native",
+    "note": "Importee le 2026-12-26 : la comete etait d'un gris uni. Mosaique d'images livree avec le modele de forme par ses auteurs, au meme repere (pole de la carte sur le petit axe de la figure). Le modele livre est, lui, tourne dans ses axes d'inertie : la carte subit la meme rotation, calculee sur la meme table (scripts/lib/principal-axes.mjs, 89,7 degres entre les deux poles). Verifie : les deux bouts rugueux aux blocs brillants et la taille lisse des images EPOXI tombent sur les deux lobes et le col du modele. L'eclairage a grande echelle du survol, que l'application calcule, est retire. 44 % de la surface mesuree ; le reste, noir dans la mosaique, est a la teinte moyenne du sol vu, sans detail invente. La luminosite est reglee sur l'albedo publie."
+  }
+}

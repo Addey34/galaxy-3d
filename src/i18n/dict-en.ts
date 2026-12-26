@@ -248,7 +248,7 @@ export const en = {
   'help.tip.time.text': 'scroll to time-travel, tap to pick',
   'credits.textures': 'Textures',
   'credits.textures.list':
-    'USGS Astrogeology / NASA-JPL (public domain) · Solar System Scope (CC BY 4.0) · Jupiter, Saturn, Uranus, Neptune: Hubble OPAL, NASA, ESA, A.A. Simon, M.H. Wong (CC BY 4.0) · NOAA ETOPO 2022 · Sentinel-2 cloudless, EOX IT Services GmbH (CC BY-NC-SA 4.0; the 2016 edition CC BY 4.0) · IGN BD ORTHO® (Etalab 2.0) · Halley, Itokawa, Gaspra, Ida: Philip Stooke / NASA PDS · Ryugu: ISAS/JAXA Hayabusa2 ONC (modified) · Lutetia, 67P: ESA/Rosetta OSIRIS, ESA, H. Sierks (CC BY-NC 3.0 IGO, modified).',
+    'USGS Astrogeology / NASA-JPL (public domain) · Solar System Scope (CC BY 4.0) · Jupiter, Saturn, Uranus, Neptune: Hubble OPAL, NASA, ESA, A.A. Simon, M.H. Wong (CC BY 4.0) · NOAA ETOPO 2022 · Sentinel-2 cloudless, EOX IT Services GmbH (CC BY-NC-SA 4.0; the 2016 edition CC BY 4.0) · IGN BD ORTHO® (Etalab 2.0) · Halley, Itokawa, Gaspra, Ida, Deimos, Šteins: Philip Stooke / NASA PDS · Ryugu: ISAS/JAXA Hayabusa2 ONC (modified) · Lutetia, 67P: ESA/Rosetta OSIRIS, ESA, H. Sierks (CC BY-NC 3.0 IGO, modified).',
   'credits.fictional': 'Illustrative surfaces',
   'credits.fictional.list':
     'Bodies never mapped globally have an illustrative texture, not a scientific map; the body card says so, and Sources lists them.',
@@ -615,13 +615,18 @@ export const en = {
     'Colours assigned to bands that are not visible red, green and blue: they are not what the eye would see.',
   'bi.color.generated': 'generated',
   'bi.color.generated.hint':
-    'Texture produced by this project: no spacecraft has imaged this surface.',
+    'Texture produced by this project, not made from images of the surface.',
   'bi.color.illustrative': 'illustrative',
   'bi.color.illustrative.hint':
     'A representative or retouched rendering, not a resolved image of the surface.',
   'bi.fictional': 'Illustrative surface',
-  'bi.fictional.hint':
+  'bi.fictional.drawn': 'Drawn surface',
+  'bi.fictional.hint.unresolved':
     'No spacecraft has resolved this surface, so the texture is illustrative, not a scientific map.',
+  'bi.fictional.hint.imaged':
+    'Spacecraft have photographed this body, but Galaxy has no scientific map of it: the texture is illustrative.',
+  'bi.fictional.hint.drawn':
+    'Relief drawn by a cartographer from Voyager images: the craters are real, their shading is drawn and the red tint is approximate.',
   // Missions déclarées sur un corps (voir core/missions.ts et config/missions.ts). Le choix des
   // mots est l'honnêteté de ce bloc : le PDS déclare des CIBLES, ce qui n'est pas un relevé
   // d'observations, et son `start_date` est le début du PROJET et non un lancement (Voyager y

@@ -232,12 +232,32 @@ describe('new-horizons-pluto : Arrokoth, confronté au relevé, au catalogue et 
     (locale) => {
       const text = captions[1]!.text[locale];
       const fiche = readJson<{
-        elements: { model: { colourSource: string | null } };
         facts: { axialTilt: { published?: boolean } };
       }>('src/registry/entities/arrokoth.json');
+      const surface = readJson<{
+        colorNature: string;
+        seen: { share: number };
+      }>('src/registry/products/textures/arrokoth-surface.json');
       // Le jour où un pôle ou une couleur sont livrés, cette légende devient fausse.
       expect(fiche.facts.axialTilt.published).toBe(false);
-      expect(fiche.elements.model.colourSource).toBeNull();
+      expect(surface.colorNature).toBe('monochrome');
+      expect(text).toMatch(
+        {
+          en: /does not show its true colour/,
+          fr: /ne montre pas sa vraie couleur/,
+          es: /no muestra su verdadero color/,
+          'pt-BR': /não mostra sua verdadeira cor/,
+        }[locale]
+      );
+      expect(surface.seen.share).toBeLessThan(0.5);
+      expect(text).toMatch(
+        {
+          en: /over less than half of the surface/,
+          fr: /sur moins de la moitié de la surface/,
+          es: /en menos de la mitad de la superficie/,
+          'pt-BR': /em menos da metade da superfície/,
+        }[locale]
+      );
       expect(text).toMatch(
         {
           en: /does not know which way/,

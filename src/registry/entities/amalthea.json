@@ -57,9 +57,11 @@
     },
     "textureResolutions": {
       "surface": [
-        "2k",
         "1k"
       ]
+    },
+    "textureEditions": {
+      "surface": "stooke_v3"
     },
     "realData": {
       "orbitalInclination": {
@@ -154,6 +156,6 @@
   },
   "notes": {
     "relativeOrbitalElements": "JPL Horizons osculating elements, epoch 2000-01-01.5 TDB (EPHEM_TYPE=ELEMENTS, TLIST=2451545.0) — même méthode que les autres lunes de ce fichier. Vérifiée cohérente avec la période réelle publiée (0.498 j).",
-    "textureResolutions": "Aucune mosaïque photo globale contrôlée n'existe côté USGS pour Amalthea (imagée partiellement par Galileo, jamais assemblée en carte globale contrôlée) — vérifié en direct (2026-08-26). Texture procédurale générée (voir registry/products/textures)."
+    "textureResolutions": "Aucune mosaïque photo globale n'existe pour Amalthée. Depuis le 2026-12-26 : relief ombré dessiné par P. Stooke d'après les images de Voyager (Stooke Small Bodies Maps V3.0, NASA PDS), teinté ; la fiche du corps dit que c'est un dessin (voir registry/products/textures)."
   }
 }

@@ -50,10 +50,12 @@ const levels = option('--levels')?.split(',');
 const budgets = option('--budgets')?.split(',').map(Number);
 if (!body || !levels || !budgets || levels.length !== budgets.length)
   throw new Error(
-    'usage : node scripts/unwrap-shape-model.mjs <corps> --levels 4k,2k,1k --budgets 60000,15000,4000'
+    'usage : node scripts/unwrap-shape-model.mjs <corps> --levels 4k,2k,1k --budgets 60000,15000,4000 [--edition nom]'
   );
 const dir = join(ROOT, 'public/assets/models', body);
-const fileOf = (level) => join(dir, `${body}_shape_${level}.glb`);
+const edition = option('--edition');
+const fileOf = (level) =>
+  join(dir, `${body}_shape${edition ? `__${edition}` : ''}_${level}.glb`);
 
 /** Lit le premier maillage d'un GLB écrit par `writeGlb` : positions, indices, crédit, nom. */
 function readGlb(path) {

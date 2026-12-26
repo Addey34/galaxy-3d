@@ -2683,6 +2683,52 @@ reste franc, et la moyenne de la carte est celle du sol observé. C'est ce que M
   pas sur l'image, sont confrontés à la part mesurée écrite dans leur fiche de texture ;
   `src/config/textureOrientation.test.ts` refuse un témoin dont le point opposé n'a jamais été vu.
 
+### Six petits mondes depuis leurs cartes publiées (2026-12-26)
+
+Tempel 1, Hartley 2, Šteins et Arrokoth avaient un modèle de forme d'une seule teinte ; Déimos portait une carte peinte, Ida une
+photomosaïque trouée de noir. Tous les six portent désormais une carte faite des images des sondes.
+
+| Corps     | Carte                                                                                        | Part vue | Repère, et sa preuve                                                                                                                 |
+| --------- | -------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Tempel 1  | photomosaïque du jeu de forme de Farnham et Thomas (Deep Impact, Stardust-NExT)              | 72 %     | celui du modèle : les points fixés par des points de contrôle sont ceux que la carte montre, 81,5 % d'accord contre 76,1 au mieux ailleurs |
+| Hartley 2 | photomosaïque du jeu de forme de Farnham et Thomas (Deep Impact)                             | 44 %     | même preuve au repère du fichier, 75,7 % contre 71,6 ; puis tournée avec le modèle dans ses axes principaux                          |
+| Šteins    | photomosaïque de Stooke V3.0 (Rosetta OSIRIS)                                                | 43 %     | tournée de 201°, angle MESURÉ (ombrage) ; témoin indépendant : le relief du modèle n'existe que du côté photographié                 |
+| Arrokoth  | carte d'albédo de Porter et al. 2024 (New Horizons LORRI)                                    | 42 %     | coordonnées de texture des auteurs, donc aucun repère à deviner                                                                      |
+| Déimos    | photomosaïque de Stooke V3.0 (Viking, détails de Mars Reconnaissance Orbiter)                | entière  | méridien au centre ; Voltaire et Swift à leurs coordonnées UAI                                                                                          |
+| Ida       | photomosaïque de Stooke V3.0 (Galileo), qui remplace la V2.0                                 | entière  | inchangé : `asteroidMapFrame.test.ts`                                                                                                |
+
+- **Préparation** : `scripts/prepare-small-body-maps.mjs` lit la source (empreinte SHA-256 exigée), retire l'éclairage large de la
+  photo (écart à la moyenne locale), tourne la carte au repère du modèle et peint la région jamais vue en teinte unie. L'angle de
+  Šteins ne vient d'aucun document : la carte suit le méridien de Leyrat et al. (2010), le modèle celui du cratère Spinel.
+- **Arrokoth est un atlas**, parce que deux lobes ne se projettent pas en longitude et latitude. `scripts/bake-source-atlas.mjs`
+  donne à chaque texel de l'atlas du modèle livré la valeur du point le plus proche du maillage des auteurs (23 m au plus). Les
+  deux lobes du modèle publié sont deux surfaces fermées qui s'emboîtent sur 7 km² : la bande noire qui les sépare à l'écran
+  est l'ombre de l'un sur l'autre, pas un trou.
+- **Une édition de MODÈLE** : `model.edition` dans l'entité donne `{corps}_shape__{édition}_{palier}.glb` (`modelPath`). Un modèle
+  dont le contenu change prend un nom neuf, comme une texture, et l'ancien reste servi (`retain`) : le retour arrière tient.
+- **Pas de bouton « Voir le côté photographié »** pour Tempel 1, Hartley 2, Šteins et Arrokoth : il suppose une rotation publiée et
+  vérifiée. Aucun modèle de rotation n'est déclaré pour eux ; celui du noyau de Rosetta pour Šteins a été mesuré faux au survol
+  (§ « Modèles de forme », pôle à 5,4°, méridien à 138°), et Hartley 2 culbute.
+- **Garde** : `src/config/smallBodyMapFrame.test.ts`. Vingt-quatre points lus dans les fichiers du PDS, avec leur rayon et leur
+  teinte, se retrouvent dans le modèle et la carte livrés (corrélation 0,98 et 0,99, au plus 0,58 pour une carte tournée ou en
+  miroir) ; pour Šteins, la part photographiée tombe sur la moitié rugueuse du modèle. Falsifiée sur les trois : carte en miroir,
+  tournée de 5°, tournée de 40°.
+
+**Refusés, avec la mesure.** Didymos et Dimorphos : l'albédo relatif par facette, lisible depuis que l'UMD répond, a un contraste
+invisible à l'écran. Mathilde : aucune mesure ne prouve le repère de sa carte (ci-dessous). Hypérion : la carte est un dessin,
+dans un repère sans lien avec celui du modèle. Wild 2 : la carte se décale jusqu'à 10° du modèle. Borrelly : une carte, mais
+aucun modèle de forme.
+
+**Amalthée est un dessin, et la fiche le dit.** La carte V3.0 est un relief ombré tracé par P. Stooke d'après les images de
+Voyager, par l'auteur du modèle de forme livré : ses cratères sont réels, pas leur rendu. Elle remplace une texture générée aux
+cratères inventés. Témoins : Gaea tombe dans un creux du modèle, Pan sur le sol le moins bombé des poses essayées. Sa teinte rouge,
+approchée, garde les mêmes rapports entre canaux du sombre au clair (`evenTint` de l'import).
+
+**Pourquoi une surface n'est pas une carte** (`illustrativeBasis` de la fiche de texture, copié dans `ILLUSTRATIVE_SURFACES`,
+confronté par `illustrativeSurfaces.test.ts`) : `drawn` (dessinée d'après des images), `imaged` (photographiée de près, mais Galaxy
+n'en a pas de carte scientifique : Halley, Hypérion, Protée, Nix, Hydra) ou `unresolved` (aucune sonde n'en a distingué le sol).
+Jusqu'au 2026-12-26 le badge affirmait le troisième cas pour toutes, ce qui était faux pour six d'entre elles.
+
 ## Relief mesuré — des hauteurs cuites hors ligne, jamais devinées
 
 Depuis le 2026-09-21 (lot 9, phase 9D), un corps peut déclarer un JEU DE HAUTEURS
@@ -3471,7 +3517,7 @@ suppose que la carte ET le modèle soient dans le même repère, et c'est la con
 | -------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Éros     | albédos NEAR MSI de Golish et al. (2023), 760/550/450 nm, composés en couleur                      | Psyche à sa longitude, Himeros à son antipode                                                                                                                                   | 25 des 33 grands cratères nommés sont des creux du modèle à 0°, 17 au mieux autrement                                                                                                       | **drapée**                                                             |
 | Itokawa  | photomosaïque AMICA de Stooke (PDS)                                                                | grille de la carte (0 aux bords)                                                                                                                                                | recalage sur le modèle : pic à 1°, sans miroir                                                                                                                                              | **drapée**                                                             |
-| Ida      | photomosaïque Galileo de Stooke et Nyrtsov (30 % imagé), projetée sur le modèle de Thomas          | 92 % des noms sur des pixels imagés, Afon au méridien                                                                                                                           | modèle en longitudes Est (étiquette `243ida.lbl`), repère de Davies et al. 1996 ; recalage par l'ombrage : pic à 0°, sans miroir ni pôle retourné                                           | **drapée** (2026-10-05)                                                |
+| Ida      | photomosaïque Galileo de Stooke et Nyrtsov (30 % imagé), projetée sur le modèle de Thomas          | 92 % des noms sur des pixels imagés, Afon au méridien                                                                                                                           | modèle en longitudes Est (étiquette `243ida.lbl`), repère de Davies et al. 1996 ; recalage par l'ombrage : pic à 0°, sans miroir ni pôle retourné                                           | **drapée** (2026-10-05 ; V3.0, entière, depuis le 2026-12-26)          |
 | Gaspra   | photomosaïque Galileo de Stooke (35 % imagé), contrôle de position de Thomas                       | 91 % des noms sur des pixels imagés                                                                                                                                             | modèle de Thomas laissé dans le repère de son pôle mesuré (il était tourné dans ses axes principaux, pôle déplacé de 11°) ; recalage par l'ombrage : pic à 0°, sans miroir ni pôle retourné | **drapée** (2026-10-05), **couleur moyenne mesurée** (ci-dessous)      |
 | Ryugu    | carte d'albédo à 550 nm FABRIQUÉE depuis les cubes ONC recalés (aucune n'est publiée comme donnée) | plans de latitude et longitude de l'ONC : direction de visée résolue par image, résidu d'émission médian 9,4° (7,7 à 10,9), contre 17 à 18° décalée de 90° ou 180° ou en miroir | 6 des 7 cratères nommés sont des creux du modèle de Watanabe à 0°, 1 à 3 décalés, 2 en miroir                                                                                               | **drapée** (2026-10-05), **albédo seul, couleur moyenne** (ci-dessous) |
 | Mathilde | photomosaïque NEAR de Stooke et Pfau (20 % imagé), grille sans étiquettes                          | 83 % des noms sur des pixels imagés                                                                                                                                             | le recalage par l'ombrage ne s'y distingue pas du hasard (R² 0,30 à 0°, jusqu'à 0,42 ailleurs, autant qu'un couple de deux corps différents)                                                | en attente : aucune mesure ne prouve le repère de la carte             |
@@ -3587,7 +3633,8 @@ complet des mosaïques de l'USGS (18 844 clés listées), les cartes de Stooke a
 Mathilde, Éros, Itokawa, Phobos, Déimos, Amalthée, Hypérion, Épiméthée, Wild 2 seulement) et les
 archives SPICE de NAIF. Cela vaut pour Psyché, Apophis, Lutetia [drapée le 2026-10-06 d'une carte
 fabriquée, cf. § « L'outil de pose SPICE, versionné »], Šteins, Didymos, Dimorphos,
-Donaldjohanson, Arrokoth et Tempel 1. Psyché n'a pas encore été visitée, Apophis n'est connue
+Donaldjohanson, Arrokoth et Tempel 1 [Šteins, Arrokoth et Tempel 1 drapés le 2026-12-26,
+§ « Six petits mondes depuis leurs cartes publiées »]. Psyché n'a pas encore été visitée, Apophis n'est connue
 que par radar ; pour les autres, une recherche plus large (archives propres à chaque mission)
 reste à faire et n'est pas une absence prouvée.
 
@@ -3597,7 +3644,9 @@ FABRIQUER si l'on a le modèle de forme, des images et de quoi poser chaque imag
 3 863 collections du registre du PDS (l'hôte de chaque étiquette relu), puis par requête directe.
 Les deux hôtes de l'Université du Maryland répondent 403 sur leurs `holdings`, y compris aux
 adresses exactes que le registre publie (`pdssbn.astro.umd.edu` et
-`pds-smallbodies.astro.umd.edu`).
+`pds-smallbodies.astro.umd.edu`). [SUPERSEDED le 2026-12-03 : `pdssbn.astro.umd.edu/holdings/` répond
+de nouveau ; les lignes « bloqué (403) » ci-dessous disent l'état du 2026-10-05. Suite :
+§ « Six petits mondes depuis leurs cartes publiées ».]
 
 | Corps              | Images                                                         | Hôte                                   | Pose                                                    | Verdict                                                                                         |
 | ------------------ | -------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -3792,7 +3841,8 @@ pôle trouvé est à **5,4°** de celui de `ROS_STEINS_V05` (qui le déclare à 
 **138°**. L'écart de vitesse entre le PCK (1 428,099 °/j, soit 6,0500 h) et la période de Jorda
 et al. 2012 (6,04681 h), 0,7534 °/j sur 3 170 jours depuis J2000, fait 132° modulo 360 :
 cohérent avec la mesure, sans la prouver seul. **Rien n'est encore drapé** : la carte reste à
-fabriquer depuis cette pose, et à valider entre l'approche et le départ.
+fabriquer depuis cette pose, et à valider entre l'approche et le départ. [SUPERSEDED le 2026-12-26 :
+drapé de la photomosaïque de Stooke V3.0, § « Six petits mondes depuis leurs cartes publiées ».]
 
 **La carte de Lutetia : recalée, pas encore livrable (2026-10-06).** `pnpm pose:spice map
 lutetia-flyby --pose truth --step 0.15` reporte vingt images NAC (`map.images` de la recette) sur
@@ -4033,6 +4083,10 @@ triaxiale, rend 129 860 à 132 218.
 **Les archives des missions, lues le 2026-10-05** pour les cinq corps NASA, par le registre du PDS
 (`pds.nasa.gov/api/search/1`, les 3 863 collections listées puis filtrées, la requête
 `lid like … and …` étant refusée par l'API) :
+
+[SUPERSEDED le 2026-12-26 pour Tempel 1 et Arrokoth, drapés, et pour le blocage de l'UMD, levé depuis le
+2026-12-03. « Aucune carte » était FAUX pour Tempel 1 : la photomosaïque est dans le dossier `document/`
+du jeu de forme, que la recherche par étiquette de produit ne voit pas. § « Six petits mondes depuis leurs cartes publiées ».]
 
 | Corps              | Ce que la mission publie                                                                                                                                                                                                                                               | Servi par                        | Statut               |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------------- |

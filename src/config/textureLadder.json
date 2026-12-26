@@ -1,18 +1,16 @@
 {
   "$comment": "Relevé écrit par `pnpm textures:ladder --write`. Ne pas éditer à la main. `detail` = part de variance (pondérée cos lat) que le palier porte en plus de son aller-retour en demi-résolution.",
-  "measuredAt": "2026-12-25",
+  "measuredAt": "2026-12-26",
   "rows": [
     {
       "body": "amalthea",
       "layer": "surface",
+      "edition": "stooke_v3",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.17512
-      },
-      "bytes": 260672
+      "detail": {},
+      "bytes": 52595
     },
     {
       "body": "ariel",
@@ -25,6 +23,15 @@
         "2k": 0.02862
       },
       "bytes": 94137
+    },
+    {
+      "body": "arrokoth",
+      "layer": "surface",
+      "shipped": [
+        "1k"
+      ],
+      "detail": {},
+      "bytes": 28362
     },
     {
       "body": "bennu",
@@ -104,11 +111,17 @@
     {
       "body": "deimos",
       "layer": "surface",
+      "edition": "stooke_v3",
       "shipped": [
-        "1k"
+        "1k",
+        "2k",
+        "4k"
       ],
-      "detail": {},
-      "bytes": 64648
+      "detail": {
+        "2k": 0.01471,
+        "4k": 0.00643
+      },
+      "bytes": 970112
     },
     {
       "body": "dione",
@@ -335,6 +348,18 @@
       "bytes": 880493
     },
     {
+      "body": "hartley-2",
+      "layer": "surface",
+      "shipped": [
+        "1k",
+        "2k"
+      ],
+      "detail": {
+        "2k": 0.03162
+      },
+      "bytes": 134554
+    },
+    {
       "body": "haumea",
       "layer": "surface",
       "shipped": [
@@ -401,14 +426,17 @@
     {
       "body": "ida",
       "layer": "surface",
+      "edition": "stooke_v3",
       "shipped": [
         "1k",
-        "2k"
+        "2k",
+        "4k"
       ],
       "detail": {
-        "2k": 0.00964
+        "2k": 0.00972,
+        "4k": 0.00393
       },
-      "bytes": 264385
+      "bytes": 817634
     },
     {
       "body": "io",
@@ -822,6 +850,18 @@
       "bytes": 1379921
     },
     {
+      "body": "steins",
+      "layer": "surface",
+      "shipped": [
+        "1k",
+        "2k"
+      ],
+      "detail": {
+        "2k": 0.01153
+      },
+      "bytes": 139262
+    },
+    {
       "body": "styx",
       "layer": "surface",
       "shipped": [
@@ -846,6 +886,18 @@
         "4k": 0.00255
       },
       "bytes": 1680187
+    },
+    {
+      "body": "tempel-1",
+      "layer": "surface",
+      "shipped": [
+        "1k",
+        "2k"
+      ],
+      "detail": {
+        "2k": 0.06087
+      },
+      "bytes": 359572
     },
     {
       "body": "tethys",

@@ -236,7 +236,7 @@ export const es: Record<MessageKey, string> = {
   'help.tip.time.text': 'rueda para viajar en el tiempo, toque para elegir',
   'credits.textures': 'Texturas',
   'credits.textures.list':
-    'USGS Astrogeology / NASA-JPL (dominio público) · Solar System Scope (CC BY 4.0) · Júpiter, Saturno, Urano, Neptuno: Hubble OPAL, NASA, ESA, A.A. Simon, M.H. Wong (CC BY 4.0) · NOAA ETOPO 2022 · Sentinel-2 cloudless, EOX IT Services GmbH (CC BY-NC-SA 4.0; la edición de 2016 en CC BY 4.0) · IGN BD ORTHO® (Etalab 2.0) · Halley, Itokawa, Gaspra, Ida: Philip Stooke / NASA PDS · Ryugu: ISAS/JAXA Hayabusa2 ONC (modificada) · Lutetia, 67P: ESA/Rosetta OSIRIS, ESA, H. Sierks (CC BY-NC 3.0 IGO, modificadas).',
+    'USGS Astrogeology / NASA-JPL (dominio público) · Solar System Scope (CC BY 4.0) · Júpiter, Saturno, Urano, Neptuno: Hubble OPAL, NASA, ESA, A.A. Simon, M.H. Wong (CC BY 4.0) · NOAA ETOPO 2022 · Sentinel-2 cloudless, EOX IT Services GmbH (CC BY-NC-SA 4.0; la edición de 2016 en CC BY 4.0) · IGN BD ORTHO® (Etalab 2.0) · Halley, Itokawa, Gaspra, Ida, Deimos, Šteins: Philip Stooke / NASA PDS · Ryugu: ISAS/JAXA Hayabusa2 ONC (modificada) · Lutetia, 67P: ESA/Rosetta OSIRIS, ESA, H. Sierks (CC BY-NC 3.0 IGO, modificadas).',
   'credits.fictional': 'Superficies ilustrativas',
   'credits.fictional.list':
     'Los cuerpos nunca cartografiados por completo llevan una textura ilustrativa, no un mapa científico; la ficha del cuerpo lo indica, y Fuentes los enumera.',
@@ -605,13 +605,18 @@ export const es: Record<MessageKey, string> = {
     'Colores asignados a bandas que no son el rojo, el verde y el azul visibles: no son los que vería el ojo.',
   'bi.color.generated': 'generada',
   'bi.color.generated.hint':
-    'Textura producida por este proyecto: ninguna sonda ha captado esta superficie.',
+    'Textura producida por este proyecto, sin imágenes de esta superficie.',
   'bi.color.illustrative': 'ilustrativa',
   'bi.color.illustrative.hint':
     'Una representación típica o retocada, no una imagen resuelta de la superficie.',
   'bi.fictional': 'Superficie ilustrativa',
-  'bi.fictional.hint':
+  'bi.fictional.drawn': 'Superficie dibujada',
+  'bi.fictional.hint.unresolved':
     'Ninguna sonda ha resuelto esta superficie, así que la textura es ilustrativa, no un mapa científico.',
+  'bi.fictional.hint.imaged':
+    'Hay sondas que han fotografiado este cuerpo, pero Galaxy no tiene un mapa científico de él: la textura es ilustrativa.',
+  'bi.fictional.hint.drawn':
+    'Relieve dibujado por un cartógrafo a partir de las imágenes de las Voyager: los cráteres son reales, su sombreado está dibujado y el tono rojo es aproximado.',
   // Misiones declaradas sobre un cuerpo (véase core/missions.ts y config/missions.ts).
   // Cf. dict-en para la razón de « este cuerpo ».
   'bi.discovery.label': 'Descubrimiento',
