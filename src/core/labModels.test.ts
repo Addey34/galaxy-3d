@@ -128,7 +128,7 @@ describe('laboratoire gravitationnel : provenance et données absentes', () => {
   it("n'admet pas un corps sans masse ou sans rayon publiés", () => {
     expect(isGravityEligible(body('earth'))).toBe(true);
     expect(isGravityEligible(body('arrokoth'))).toBe(false);
-    expect(isGravityEligible(body('haumea'))).toBe(false);
+    expect(isGravityEligible(body('orcus'))).toBe(false);
   });
 
   it('distingue une grandeur mesurée, déduite et calculée', () => {

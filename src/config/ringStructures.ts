@@ -14,6 +14,8 @@
  *  - BORNE ou FOURCHETTE : le tableau donne un « < » ou « a à b » ; la valeur dessinée est alors un PARAMÈTRE DE
  *    REPRÉSENTATION, marqué `tauKind` (borne supérieure, milieu de fourchette, borne basse) ;
  *  - `reflectance` : la réflectance de la matière, paramètre de représentation, PAS une mesure reprise ici.
+ *
+ * Hauméa (2026-12-26) n'est pas dans ces tables : son anneau vient de l'occultation du 21 janvier 2017 (`HAUMEA_OCCULTATION`).
  */
 import type { RingBand, RingProfileSpan } from '@/core/ringProfile';
 
@@ -28,7 +30,12 @@ import type { RingBand, RingProfileSpan } from '@/core/ringProfile';
 export const DISPLAY_OPACITY_FLOOR = 1 / 255;
 
 export type TauKind =
-  'published' | 'upper-bound' | 'range-midpoint' | 'range-low';
+  | 'published'
+  | 'upper-bound'
+  | 'range-midpoint'
+  | 'range-low'
+  /** Déduite de l'opacité mesurée sous une inclinaison connue. */
+  | 'from-slant-opacity';
 
 export interface PublishedRingBand extends RingBand {
   /** Nom de la ligne du tableau. */
@@ -251,6 +258,50 @@ export const JUPITER_RINGS: RingStructure = {
   notDrawn: ['ring.thickness', 'ring.radial-structure', 'ring.halo-gossamer'],
 };
 
+/**
+ * L'anneau d'Hauméa tel que l'occultation l'a mesuré (Ortiz et al. 2017 ; confronté au relevé par `ringStructures.test.ts`) : une
+ * étoile y perdait la moitié de sa lumière, vue sous 13,8 degrés d'inclinaison. `ioverF` est l'ajustement des auteurs sur la
+ * luminosité du système, « à prendre avec prudence » selon eux.
+ */
+export const HAUMEA_OCCULTATION = {
+  radiusKm: 2287,
+  widthKm: 70,
+  apparentOpacity: 0.5,
+  openingDeg: 13.8,
+  ioverF: 0.09,
+} as const;
+
+/** Profondeur optique normale qui cache `apparentOpacity` sous cette inclinaison : une couche plane, comme `core/denseRing`. */
+const HAUMEA_TAU =
+  -Math.log(1 - HAUMEA_OCCULTATION.apparentOpacity) *
+  Math.sin((HAUMEA_OCCULTATION.openingDeg * Math.PI) / 180);
+
+export const HAUMEA_RING: RingStructure = {
+  id: 'haumea',
+  planetRadiusKm: 779,
+  span: { innerKm: 2252, outerKm: 2322 },
+  reflectance: 0.09,
+  reflectanceNote:
+    'inutilisée : la luminosité vient de l’I/F publié (`config/measuredRing`), pas d’une réflectance',
+  sources: [
+    {
+      label: 'Ortiz et al. 2017, Nature 550, 219 (occultation du 2017-01-21)',
+      url: 'https://arxiv.org/abs/2006.03113',
+    },
+  ],
+  bands: [
+    centred(
+      'Haumea ring',
+      HAUMEA_OCCULTATION.radiusKm,
+      HAUMEA_OCCULTATION.widthKm,
+      HAUMEA_TAU,
+      'from-slant-opacity'
+    ),
+  ],
+  measured: { profile: 'haumea' },
+  notDrawn: ['ring.radial-structure'],
+};
+
 /** Opacité de la bande la plus opaque, en incidence normale (1 - exp(-tau)). */
 export function peakOpacity(structure: RingStructure): number {
   return Math.max(...structure.bands.map((b) => 1 - Math.exp(-b.tau)));
@@ -269,4 +320,5 @@ export const RING_STRUCTURES: Readonly<Record<string, RingStructure>> = {
   uranus: URANUS_RINGS,
   neptune: NEPTUNE_RINGS,
   jupiter: JUPITER_RINGS,
+  haumea: HAUMEA_RING,
 };

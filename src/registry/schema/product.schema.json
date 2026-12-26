@@ -111,6 +111,10 @@
             "unresolved"
           ]
         },
+        "onRequest": {
+          "type": "boolean",
+          "const": true
+        },
         "colorNature": {
           "type": "string",
           "enum": [

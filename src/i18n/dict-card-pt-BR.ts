@@ -86,6 +86,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'metade do diâmetro equatorial publicado',
   'detail.volumetricRadiusFromDiameter':
     'metade do diâmetro equivalente em volume publicado',
+  'detail.volumetricRadius': 'raio de uma esfera de mesmo volume',
   'detail.itokawaPublishedMass':
     'massa publicada citada nas notas da base; o GM de 2,1e-9 km³/s² da base não corresponde a ela',
   'detail.gravityFromSystemMass':
@@ -118,6 +119,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'o período após o impacto da DART em 26 de setembro de 2022 (11 h 55 min antes)',
   'detail.separationAfterDartImpact':
     'a distância média entre os dois centros logo após o impacto da DART (1,189 km antes)',
+  'detail.siderealPeriodFromEphemeris':
+    'calculado a partir das posições que o artigo publica',
   'fact.notYetSourced':
     'A Galaxy ainda não vinculou este valor a uma fonte primária (agência espacial, UAI, artigo publicado): por isso ele não é exibido.',
   'eclipse.name.solar.total': 'Eclipse solar total',
@@ -862,6 +865,27 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'ed.unavailable':
     'A observação de {date} não pôde ser carregada: a de {shown} continua na tela.',
   'ed.announce': 'Observação de {date} exibida',
+  // D'où viennent la forme et l'axe d'Hauméa (`ui/shapeOriginBlock`).
+  'bi.shapeOrigin':
+    'Este mundo passou na frente de uma estrela em {date}: naquela noite foram medidos seu eixo e seu anel. Sua forma é a que melhor concorda com a sombra vista então e com as variações do seu brilho. Não se sabe em que sentido ele gira: a Galaxy o faz girar no sentido de suas luas.',
+  'bi.shapeOrigin.assumed':
+    'A forma desta lua foi medida graças a uma estrela que ela escondeu em {date} e às variações do seu brilho. Supõe-se que o seu eixo de rotação seja o de Haumea, como essa medição sugere, e não se sabe que face ela mostra numa data qualquer.',
+  'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',
+  'bi.shapeOrigin.ring':
+    'Seu anel devolve muito pouca luz, e a imagem o mostra tão escuro quanto ele é. Esta ajuda de instrumento o clareia para que se possa vê-lo.',
+  // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
+  'im.title': 'Aspecto do solo',
+  'im.measured': 'Cor medida',
+  'im.imagined': 'Relevo imaginado',
+  'im.loading': 'Carregando o relevo imaginado…',
+  'im.unavailable':
+    'O relevo imaginado não pôde ser carregado: a cor medida continua na tela.',
+  'im.note':
+    'Este relevo é imaginado: nenhuma sonda viu este solo de perto. Só a cor e o brilho médios são medidos, a partir da Terra.',
+  'im.credit':
+    'Desenho: Solar System Scope (CC BY 4.0), com a cor ajustada pela Galaxy às medidas.',
+  'im.announce.measured': 'Cor medida exibida',
+  'im.announce.imagined': 'Relevo imaginado exibido',
   'sky.look.label': 'Olhar para o céu',
   'sky.look.value': 'elevada {deg}°',
   'sky.look.reset': 'Horizonte',
@@ -913,7 +937,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'lab.card.note':
     'Peso, velocidade de escape, tamanho e tempo de luz frente a outros mundos.',
   'lab.card.unavailable':
-    'Este mundo não tem massa nem raio publicados, então não pode entrar nos experimentos de gravidade e de escalas.',
+    'O raio deste mundo não foi publicado, então ele não pode entrar nos experimentos de gravidade e de escalas.',
   'lab.loading': 'Carregando o experimento…',
   'lab.loadFailed':
     'Não foi possível carregar este experimento. Tente novamente.',

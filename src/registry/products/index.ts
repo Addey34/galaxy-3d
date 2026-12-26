@@ -83,6 +83,7 @@ export interface TextureProvenanceView {
   tier: string;
   sourceUrl?: string;
   illustrative?: boolean;
+  onRequest?: true;
   filled?: boolean;
   postProcess?: string;
 }
@@ -103,6 +104,7 @@ export function shippedTextures(): TextureProvenanceView[] {
     // teste certaines par `in`.
     if (p.sourceUrl !== undefined) view.sourceUrl = p.sourceUrl;
     if (p.illustrative !== undefined) view.illustrative = p.illustrative;
+    if (p.onRequest) view.onRequest = true;
     if (p.filled !== undefined) view.filled = p.filled;
     if (p.postProcess !== undefined) view.postProcess = p.postProcess;
     return view;

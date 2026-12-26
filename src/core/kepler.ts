@@ -83,6 +83,21 @@ export interface OrbitalElements {
    * képlérienne fausse. `ephemerisPlausibility.test.ts` confronte la valeur au fichier livré.
    */
   measuredMaxDistanceAU?: number;
+  /**
+   * L'ellipse PIVOTE : autour d'un corps très aplati, une orbite proche ne reste pas la même d'une année à l'autre (les lunes
+   * d'Hauméa). Les éléments ci-dessus valent à `epoch` ; `periodDays` compte alors d'un péricentre au suivant.
+   */
+  precession?: OrbitPrecession;
+}
+
+/** Dérive lente d'une ellipse. L'axe est celui du corps central, en longitude et latitude écliptiques J2000 (rad). */
+export interface OrbitPrecession {
+  poleLongitudeRad: number;
+  poleLatitudeRad: number;
+  /** Rotation du plan autour de cet axe (rad par année julienne) ; négative pour une orbite directe. */
+  nodeRadPerYear: number;
+  /** Avance du péricentre dans ce plan (rad par année julienne). */
+  periapsisRadPerYear: number;
 }
 
 /** Constante gravitationnelle de Gauss (rad/jour) — mouvement moyen n = k / a^1.5. */
@@ -265,7 +280,40 @@ export function keplerianPositionEcliptic(
   const sinE = Math.sin(E);
   const xOrb = a * (cosE - e);
   const yOrb = a * Math.sqrt(1 - e * e) * sinE;
+  if (el.precession) return precessed(el, el.precession, xOrb, yOrb, date);
   return perifocalToEcliptic(el, xOrb, yOrb);
+}
+
+/** Le même point du plan orbital, péricentre avancé puis plan tourné autour de l'axe du corps central (Rodrigues). */
+function precessed(
+  el: OrbitalElements,
+  drift: OrbitPrecession,
+  xOrb: number,
+  yOrb: number,
+  date: Date
+): { x: number; y: number; z: number } {
+  const years = daysBetween(date, el.epoch) / 365.25;
+  const advance = drift.periapsisRadPerYear * years;
+  const cosP = Math.cos(advance);
+  const sinP = Math.sin(advance);
+  const p = perifocalToEcliptic(
+    el,
+    xOrb * cosP - yOrb * sinP,
+    xOrb * sinP + yOrb * cosP
+  );
+  const cosB = Math.cos(drift.poleLatitudeRad);
+  const kx = cosB * Math.cos(drift.poleLongitudeRad);
+  const ky = cosB * Math.sin(drift.poleLongitudeRad);
+  const kz = Math.sin(drift.poleLatitudeRad);
+  const angle = drift.nodeRadPerYear * years;
+  const cosN = Math.cos(angle);
+  const sinN = Math.sin(angle);
+  const along = (kx * p.x + ky * p.y + kz * p.z) * (1 - cosN);
+  return {
+    x: p.x * cosN + (ky * p.z - kz * p.y) * sinN + kx * along,
+    y: p.y * cosN + (kz * p.x - kx * p.z) * sinN + ky * along,
+    z: p.z * cosN + (kx * p.y - ky * p.x) * sinN + kz * along,
+  };
 }
 
 /**

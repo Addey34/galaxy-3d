@@ -4,8 +4,17 @@ import { describe, expect, it } from 'vitest';
 import type { Vector3 } from 'three';
 import type { TourStep } from '@/core/tourEngine';
 import { EphemerisService } from '@/core/EphemerisService';
+import { eclipticToScene } from '@/core/frames';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
+import { keplerianPositionEcliptic } from '@/core/kepler';
 import { KM_PER_AU } from '@/core/scaleTransition';
+import { cardEn } from '@/i18n/dict-card-en';
+import { cardEs } from '@/i18n/dict-card-es';
+import { cardFr } from '@/i18n/dict-card-fr';
+import { cardPtBR as cardPt } from '@/i18n/dict-card-pt-BR';
+import { ARTICLE_SHAPES } from './articleShapes';
+import publishedOrbits from './publishedOrbits.json';
+import { HAUMEA_OCCULTATION } from './ringStructures';
 import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
@@ -36,6 +45,15 @@ function position(name: string, date: Date): Vector3 {
   const parent = PARENT.get(name);
   const relative = parent && horizons.getParentRelativeAU(name, parent, date);
   if (parent && relative) return position(parent, date).add(relative);
+  // Les lunes d'Hauméa, qu'Horizons ne sert pas : l'ellipse ajustée sur un article.
+  const published = catalogue.get(name)?.publishedOrbit;
+  if (parent && published) {
+    const at = keplerianPositionEcliptic(
+      catalogue.get(name)!.relativeOrbitalElements!,
+      date
+    );
+    return position(parent, date).add(eclipticToScene(at.x, at.y, at.z));
+  }
   const served = horizons.getHeliocentricAU(name, date);
   if (served) return served.clone();
   const { astroBody } = catalogue.get(name)!;
@@ -327,6 +345,75 @@ describe('les lieux, les tailles et les orbites', () => {
       12.5,
       0
     );
+  });
+
+  it('Hauméa et ses lunes ont la taille, la distance et la vitesse que la visite donne', () => {
+    const id = 'haumea-system';
+    const { date } = captionOf(id, 1);
+    const au = position('haumea', date).length();
+    expect(Math.round(au)).toBe(50);
+    says(id, 1, 50);
+    expect((au * 499.005) / 3600).toBeGreaterThan(6.8);
+    expect((au * 499.005) / 3600).toBeLessThan(7);
+    for (const [body, rank] of [
+      ['haumea', 1],
+      ['hiiaka', 4],
+    ] as const)
+      for (const radius of ARTICLE_SHAPES.get(body)!.radiiKm)
+        says(id, rank, 2 * radius);
+
+    // Un tour en « environ huit secondes » à la vitesse que l'étape pose.
+    const hours =
+      24 / (ARTICLE_SHAPES.get('haumea')!.rotation.pmRateDegPerDay / 360);
+    expect(Math.round(hours * 60)).toBe(3 * 60 + 55);
+    const scale = steps(id).flatMap((s) =>
+      s.kind === 'setTimeScale' && s.scale !== 1 ? [s.scale] : []
+    );
+    expect(scale).toHaveLength(1);
+    says(id, 2, scale[0]!);
+    expect(Math.round((hours * 3600) / scale[0]!)).toBe(8);
+
+    says(id, 3, HAUMEA_OCCULTATION.radiusKm);
+    says(id, 3, HAUMEA_OCCULTATION.widthKm);
+    // Le libellé cité est celui de la case, à son gain près.
+    for (const [locale, label] of [
+      ['en', cardEn['bi.shapeOrigin.assisted']],
+      ['fr', cardFr['bi.shapeOrigin.assisted']],
+      ['es', cardEs['bi.shapeOrigin.assisted']],
+      ['pt-BR', cardPt['bi.shapeOrigin.assisted']],
+    ] as const)
+      expect(captionOf(id, 3).text[locale]).toContain(label.split(' (')[0]!);
+
+    // « à environ 300 km près » : l'écart moyen déclaré par la fiche.
+    const gap = catalogue.get('hiiaka')!.publishedOrbit!.meanKm;
+    expect(Math.round(gap / 100) * 100).toBe(300);
+    says(id, 4, 300);
+
+    const far = distanceKm('hiiaka', 'haumea', captionOf(id, 5).date);
+    expect(Math.round(far / 100) * 100).toBe(48_500);
+    says(id, 5, 48_500);
+    // La vue est à la place de la lune, à 5 % près : la taille à l'écran est celle que la légende annonce.
+    const [view] = steps(id).flatMap((s) =>
+      s.kind === 'flyTo' && s.from === 'hiiaka' ? [s.distanceRadii!] : []
+    );
+    expect(Math.abs((view! * radiusKm('haumea')) / far - 1)).toBeLessThan(0.05);
+    const wide = widthDeg('haumea', 'hiiaka', captionOf(id, 5).date);
+    expect(wide / FULL_MOON_DEG).toBeGreaterThan(3);
+    expect(wide / FULL_MOON_DEG).toBeLessThan(4);
+
+    const near = distanceKm('namaka', 'haumea', captionOf(id, 6).date);
+    expect(Math.round(near / 100) * 100).toBe(29_200);
+    says(id, 6, 29_200);
+    says(id, 6, 2 * radiusKm('namaka'));
+    // Le tour du plan et celui du péricentre, vus des étoiles : tous deux à 2 ans de 50.
+    const { precession } = catalogue.get('namaka')!.relativeOrbitalElements!;
+    const { nodeRadPerYear, periapsisRadPerYear } = precession!;
+    const tilt = publishedOrbits.moons.namaka.tiltToHaumeaEquatorDeg * DEG;
+    for (const rate of [
+      nodeRadPerYear,
+      periapsisRadPerYear + nodeRadPerYear * Math.cos(tilt),
+    ])
+      expect(Math.abs((2 * Math.PI) / Math.abs(rate) - 50)).toBeLessThan(2);
   });
 
   /** L'année de la distance extrême au Soleil, à pas de vingt jours. */

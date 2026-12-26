@@ -33,6 +33,8 @@ interface DisplayAlbedoRow {
   source?: { path: string; url: string };
   /** L'autre corps du couple, quand la source a mesuré les deux ensemble. */
   measuredWith?: string;
+  /** L'article qui publie la couleur (B-V, V-R) dont vient la teinte unie, s'il y en a un. */
+  colourSource?: { path: string; url: string };
   gain?: number;
   exclusion?: string;
   /** Les deux albédos publiés d'un corps `twoAlbedos`, et le contraste mesuré sur sa carte. */
@@ -59,12 +61,26 @@ const SOURCE_NAMES: Record<string, string> = {
 function sourceName(source: { path: string; url: string }): string | null {
   const section = source.path.split('.')[0]!;
   if (section === 'articles') {
+    // Un article d'avant 2007 porte son domaine : « astro-ph/0005050 ».
     const arxiv = source.url.match(
-      /^https:\/\/arxiv\.org\/abs\/([\d.]+)$/
+      /^https:\/\/arxiv\.org\/abs\/([\d.]+|[a-z-]+\/\d{7})$/
     )?.[1];
-    return arxiv ? `arXiv:${arxiv}` : null;
+    const pmc = pubMedCentralId(source.url);
+    return arxiv ? `arXiv:${arxiv}` : pmc && `PubMed Central ${pmc}`;
   }
   return SOURCE_NAMES[section] ?? null;
+}
+
+/** L'article que le relevé lit par l'interface du NCBI : son identifiant, que porte aussi sa page lisible. */
+const pubMedCentralId = (url: string): string | null => {
+  const id = url.match(/\/efetch\.fcgi\?db=pmc&id=(\d+)&/)?.[1];
+  return id ? `PMC${id}` : null;
+};
+
+/** L'adresse à donner au lecteur : la page de l'article, jamais l'interface pour machines. */
+function sourceHref(source: { url: string }): string {
+  const pmc = pubMedCentralId(source.url);
+  return pmc ? `https://pmc.ncbi.nlm.nih.gov/articles/${pmc}/` : source.url;
 }
 
 const EXCLUSION_TEXT: Record<DisplayAlbedoExclusionKind, DocText> = {
@@ -125,6 +141,10 @@ export function assertPublishableAlbedoTable(table: DisplayAlbedoTable): void {
       throw new Error(`luminosité : ${row.body} sans gain`);
     if ((row.rule === 'texture' || row.rule === 'plain') && !row.source)
       throw new Error(`luminosité : ${row.body} sans source d'albédo`);
+    if (row.colourSource && sourceName(row.colourSource) === null)
+      throw new Error(
+        `luminosité : source de couleur sans nom publiable (${row.colourSource.path})`
+      );
     if (row.source && sourceName(row.source) === null)
       throw new Error(
         `luminosité : source d'albédo sans nom publiable (${row.source.path})`
@@ -154,22 +174,29 @@ export function brightnessSection(
           es: 'textura medida',
           'pt-BR': 'textura medida',
         })
-      : r.rule === 'plain'
-        ? L({
-            en: 'plain grey, no map',
-            fr: 'gris uni, sans carte',
-            es: 'gris uniforme, sin mapa',
-            'pt-BR': 'cinza uniforme, sem mapa',
-          })
-        : L({
-            en: 'colour baked into the shape model',
-            fr: 'couleur cuite dans le modèle de forme',
-            es: 'color horneado en el modelo de forma',
-            'pt-BR': 'cor gravada no modelo de forma',
-          });
+      : r.rule === 'plain' && r.colourSource
+        ? `${L({
+            en: 'one flat tone, colour measured from Earth',
+            fr: 'teinte unie, couleur mesurée depuis la Terre',
+            es: 'tono uniforme, color medido desde la Tierra',
+            'pt-BR': 'tom uniforme, cor medida a partir da Terra',
+          })} (<a href="${escapeHtml(sourceHref(r.colourSource))}">${escapeHtml(sourceName(r.colourSource)!)}</a>)`
+        : r.rule === 'plain'
+          ? L({
+              en: 'plain grey, no map',
+              fr: 'gris uni, sans carte',
+              es: 'gris uniforme, sin mapa',
+              'pt-BR': 'cinza uniforme, sem mapa',
+            })
+          : L({
+              en: 'colour baked into the shape model',
+              fr: 'couleur cuite dans le modèle de forme',
+              es: 'color horneado en el modelo de forma',
+              'pt-BR': 'cor gravada no modelo de forma',
+            });
   const sourceCell = (r: DisplayAlbedoRow): string => {
     if (r.source) {
-      const link = `<a href="${escapeHtml(r.source.url)}">${escapeHtml(sourceName(r.source)!)}</a>`;
+      const link = `<a href="${escapeHtml(sourceHref(r.source))}">${escapeHtml(sourceName(r.source)!)}</a>`;
       if (!r.measuredWith) return link;
       const other = escapeHtml(name(r.measuredWith, locale));
       return `${link} (${L({

@@ -20,11 +20,7 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0x9c8873",
-    "surfaceResolutions": [
-      "2k",
-      "1k"
-    ],
-    "fallbackColor": "0x9c8873",
+    "fallbackColor": "0x4f453d",
     "visualRadius": 0.086,
     "description": {
       "en": "A large Kuiper Belt object that surprised astronomers in 2023 with a system of rings orbiting far beyond the distance where rings should be stable; its moon Weywot may be responsible for keeping them from collapsing.",

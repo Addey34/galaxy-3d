@@ -1,5 +1,6 @@
 /**
- * LE RELEVÉ DES FAITS TEL QUE LE NAVIGATEUR LE REÇOIT : les seuls rayons publiés (lot 52, B).
+ * LE RELEVÉ DES FAITS TEL QUE LE NAVIGATEUR LE REÇOIT : les seuls rayons publiés (lot 52, B), et la forme et la rotation qu'un
+ * article publie (`config/articleShapes.ts`), sans leurs citations.
  *
  * `src/config/factSources.snapshot.json` (163 483 octets) n'a qu'un lecteur dans l'application,
  * `config/bodyFigure.ts`, qui n'y lit que `naifRotation.bodies[corps].radiiKm`. L'élagage de Vite
@@ -26,16 +27,26 @@ type ClientEntry = {
   rotation?: Record<string, unknown>;
 };
 
+type Shape = {
+  readonly body: string;
+  readonly radiiKm: readonly number[];
+  readonly rotation: Readonly<Record<string, unknown>>;
+  readonly occultation: { readonly seenAt: string };
+  readonly assumedPoleOf?: string;
+};
+
 export function clientFactSnapshot(snapshot: {
   naifRotation: {
     systems?: Record<string, unknown>;
     bodies: Record<string, Entry>;
   };
+  articles: Record<string, { readonly shapeOf?: readonly Shape[] }>;
 }): {
   naifRotation: {
     systems: Record<string, unknown>;
     bodies: Record<string, ClientEntry>;
   };
+  articles: Record<string, { shapeOf: Shape[] }>;
 } {
   const bodies: Record<string, ClientEntry> = {};
   for (const [name, entry] of Object.entries(snapshot.naifRotation.bodies))
@@ -55,5 +66,19 @@ export function clientFactSnapshot(snapshot: {
     const angles = snapshot.naifRotation.systems?.[String(system)];
     if (angles) systems[String(system)] = angles;
   }
-  return { naifRotation: { systems, bodies } };
+  const articles: Record<string, { shapeOf: Shape[] }> = {};
+  for (const [id, { shapeOf }] of Object.entries(snapshot.articles))
+    if (shapeOf)
+      articles[id] = {
+        shapeOf: shapeOf.map(
+          ({ body, radiiKm, rotation, occultation, assumedPoleOf }) => ({
+            ...(assumedPoleOf ? { assumedPoleOf } : {}),
+            body,
+            radiiKm,
+            rotation,
+            occultation: { seenAt: occultation.seenAt },
+          })
+        ),
+      };
+  return { naifRotation: { systems, bodies }, articles };
 }

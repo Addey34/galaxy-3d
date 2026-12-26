@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "fernandez-valenzuela-2025-hiiaka",
+  "role": "fact-source",
+  "publisher": "Fernández-Valenzuela et al.",
+  "title": "Accurate geometric albedo, shape, and size of Hi'iaka from a stellar occultation",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12686452/",
+  "kind": "article",
+  "journal": "Nature Communications 16, 10926",
+  "published": "2025",
+  "doi": "10.1038/s41467-025-65749-1",
+  "accessed": "2026-12-26"
+}

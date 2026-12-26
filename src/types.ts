@@ -219,6 +219,11 @@ export interface CelestialBodyConfig {
   textures?: TextureConfig;
   /** Couleur de secours pour représenter un corps sans texture locale. */
   fallbackColor?: number;
+  /**
+   * Une image au relief IMAGINÉ existe pour ce corps en teinte unie. Jamais montrée d'office : le visiteur la demande depuis
+   * la fiche, qui la dit imaginée (`ui/imaginedReliefBlock`). Son chemin : `catalog.imaginedReliefPath`.
+   */
+  imaginedRelief?: true;
   /** Modèle de forme 3D — remplace la sphère quand il charge. Voir `ModelConfig`. */
   model?: ModelConfig;
   /** Teinte du halo atmosphérique (Fresnel). Défaut : bleu ciel. */
@@ -260,6 +265,16 @@ export interface CelestialBodyConfig {
    * regular satellites without a dedicated astronomy-engine ephemeris.
    */
   relativeOrbitalElements?: OrbitalElements;
+  /**
+   * Horizons ne sert pas ce corps : ses éléments suivent l'éphéméride d'un ARTICLE, à cet écart moyen près entre ces deux jours
+   * (`config/publishedOrbits.json`, mesuré par `scripts/generate-published-orbits.mjs`).
+   */
+  publishedOrbit?: {
+    article: string;
+    from: string;
+    to: string;
+    meanKm: number;
+  };
   /**
    * Éléments orbitaux képlériens — source de position alternative à `astroBody`, pour les
    * corps absents d'astronomy-engine (astéroïdes, comètes, géocroiseurs, planètes naines).

@@ -122,9 +122,6 @@ describe('SMALL_BODIES catalogue', () => {
     // vérifie que chaque corps déclare les résolutions réellement livrées sur disque.
     const expected: Record<string, string[]> = {
       ceres: ['4k', '2k', '1k'],
-      eris: ['4k', '2k', '1k'],
-      haumea: ['4k', '2k', '1k'],
-      makemake: ['4k', '2k', '1k'],
       halley: ['4k', '2k', '1k'],
       // Bennu n'avait aucune texture avant le lot 16 : mosaique OSIRIS-REx, 31417 px.
       bennu: ['8k', '4k', '2k', '1k'],

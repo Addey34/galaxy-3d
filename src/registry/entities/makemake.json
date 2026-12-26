@@ -20,11 +20,8 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0xd78352",
-    "surfaceResolutions": [
-      "4k",
-      "2k",
-      "1k"
-    ],
+    "fallbackColor": "0xb3a99e",
+    "imaginedRelief": true,
     "visualRadius": 0.112,
     "description": {
       "en": "Discovered just after Easter 2005 and nicknamed “Easterbunny”, it was later named after the creator god of Rapa Nui (Easter Island). Its reddish surface is coated in frozen methane.",

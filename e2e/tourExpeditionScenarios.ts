@@ -35,7 +35,7 @@ export async function expectJupiterEdition(
   page: Page,
   edition: string
 ): Promise<void> {
-  await expect(page.locator('.bi-editions')).toHaveAttribute(
+  await expect(page.locator('#surface-editions')).toHaveAttribute(
     'data-applied-edition',
     edition,
     { timeout: 30_000 }

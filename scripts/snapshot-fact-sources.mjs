@@ -28,6 +28,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
+import { rotationFromOccultation } from './lib/occultation-rotation.mjs';
 import {
   CACHE_DIR,
   assertEveryUrlDated,
@@ -1164,6 +1165,94 @@ const ARTICLES = {
       },
     ],
   },
+  // LES COULEURS DE MONDES DONT PERSONNE N'A VU LE SOL (2026-12-26) : B-V et V-R, mesurés depuis la Terre. Dans ce tableau la
+  // ligne de Gonggong répète celle de Quaoar : sa couleur vient donc d'un autre article, qui cite Boehnhardt et al. 2014.
+  'fernandez-valenzuela-2021-colours': {
+    arxivPdf: '2011.07121v1',
+    quotes: [
+      'Eris 0.74 ± 0.06 0.39 ± 0.05',
+      'Haumea 0.65 ± 0.04 0.34 ± 0.06',
+      'Makemake 0.82 ± 0.05 0.49 ± 0.02',
+      'Orcus 0.62 ± 0.08 0.38 ± 0.04',
+      'Quaoar 0.94 ± 0.11 0.65 ± 0.02',
+      'Sedna 1.17 ± 0.12 0.73 ± 0.12',
+    ],
+    colourOf: [
+      {
+        body: 'eris',
+        bv: 0.74,
+        vr: 0.39,
+        quote: 'Eris 0.74 ± 0.06 0.39 ± 0.05',
+      },
+      {
+        body: 'haumea',
+        bv: 0.65,
+        vr: 0.34,
+        quote: 'Haumea 0.65 ± 0.04 0.34 ± 0.06',
+      },
+      {
+        body: 'makemake',
+        bv: 0.82,
+        vr: 0.49,
+        quote: 'Makemake 0.82 ± 0.05 0.49 ± 0.02',
+      },
+      {
+        body: 'orcus',
+        bv: 0.62,
+        vr: 0.38,
+        quote: 'Orcus 0.62 ± 0.08 0.38 ± 0.04',
+      },
+      {
+        body: 'quaoar',
+        bv: 0.94,
+        vr: 0.65,
+        quote: 'Quaoar 0.94 ± 0.11 0.65 ± 0.02',
+      },
+      {
+        body: 'sedna',
+        bv: 1.17,
+        vr: 0.73,
+        quote: 'Sedna 1.17 ± 0.12 0.73 ± 0.12',
+      },
+    ],
+  },
+  'kiss-2017-gonggong': {
+    arxivPdf: '1703.01407v1',
+    quotes: ['B-V = 1m. 38, V-R = 0m. 86'],
+    colourOf: [
+      {
+        body: 'gonggong',
+        bv: 1.38,
+        vr: 0.86,
+        quote: 'B-V = 1m. 38, V-R = 0m. 86',
+      },
+    ],
+  },
+  'schaefer-2000-nereid': {
+    arxiv: 'astro-ph/0005050',
+    quotes: ['B-V=0.71+-0.04, V-R=0.44+-0.03'],
+    colourOf: [
+      {
+        body: 'nereid',
+        bv: 0.71,
+        vr: 0.44,
+        quote: 'B-V=0.71+-0.04, V-R=0.44+-0.03',
+      },
+    ],
+  },
+  // La référence de ces couleurs : celle du Soleil, dont elles réfléchissent la lumière.
+  'ramirez-2012-sun': {
+    arxiv: '1204.0828',
+    quotes: ['(B-V)=0.653+/-0.005, (U-B)=0.166+/-0.022, (V-R)=0.352+/-0.007'],
+    colourOf: [
+      {
+        body: 'sun',
+        bv: 0.653,
+        vr: 0.352,
+        quote: '(B-V)=0.653+/-0.005, (U-B)=0.166+/-0.022, (V-R)=0.352+/-0.007',
+      },
+    ],
+  },
   // Celui d'ARROKOTH, pour la même raison : la SBDB n'en publie pas.
   'hofgartner-2021-arrokoth': {
     arxiv: '2003.01224',
@@ -1207,9 +1296,52 @@ const ARTICLES = {
     arxiv: '2211.07987',
     quotes: ['P = 15.8 d', 'the rotation of Eris is tidally locked'],
   },
-  'ragozzine-brown-2009-haumea': {
-    arxivPdf: '0903.4213v1',
-    quotes: ['Haumea Mass 4.006 ± 0.040 1021 kg'],
+  // Remplace depuis le 2026-12-26 Ragozzine et Brown 2009, dont une erreur de signe dans les positions des lunes faussait le plan
+  // de leurs orbites (l'inclinaison de 126 degrés que la fiche portait en venait) : cet article la trouve et la corrige.
+  'proudfoot-2024-haumea': {
+    arxivPdf: '2403.12782v1',
+    quotes: [
+      'MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)',
+      "find Haumea's obliquity to be 87.1",
+      'a sign error in their listed RA offsets',
+      // Les deux lunes : masses, demi-grands axes, et la table dont `generate-published-orbits.mjs` tire leurs orbites.
+      'MH 12.13-3.11 +3.22 6.65-1.52 +1.67',
+      'MN 1.18-0.25 +0.25 1.1-0.18 +0.17 Mass, Namaka (1018 kg)',
+      'aH 49371-45 +45',
+      'aN 25506-36 +36',
+      'created an ephemeris of the system',
+      'a radius of 75 km, giving a density of 650 kg m-3',
+    ],
+  },
+  // HI'IAKA, mesurée par une étoile elle aussi (avril 2021). Nature répond par une page de défi : le texte est lu dans PubMed
+  // Central, par l'interface ouverte du NCBI. Son axe n'est pas publié ; l'article le trouve compatible avec celui d'Hauméa, que la
+  // scène lui donne. La face qu'elle montre n'est pas connue : le méridien origine est arbitraire.
+  'fernandez-valenzuela-2025-hiiaka': {
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12686452&retmode=xml',
+    quotes: [
+      '$$a=240\\pm 40$$',
+      '$$b=180\\pm 30$$',
+      '$$c=143\\pm 7$$',
+      'volume-equivalent diameter of 370 ? 20 km',
+      'rapid rotation (9.68 ? 0.02 hours)',
+      'aspect angle of Haumea (assumed to be that of the ring)',
+      '0.76\\pm 0.15',
+    ],
+    albedoOf: [{ body: 'hiiaka', value: 0.76, quote: '0.76\\pm 0.15' }],
+    shapeOf: [
+      {
+        body: 'hiiaka',
+        radiiKm: [240, 180, 143],
+        seenAt: '2021-04-16',
+        periodHours: 9.68,
+        poleOf: 'ortiz-2017-haumea-shape',
+      },
+    ],
+  },
+  // Namaka n'a qu'une limite basse : un seul télescope l'a vue passer devant une étoile.
+  'rommel-2025-namaka': {
+    arxiv: '2503.16142',
+    quotes: ["lower limit of 83 $\\pm$ 2 km on Namaka's diameter"],
   },
   'brown-2013-makemake': {
     arxiv: '1304.1041',
@@ -1328,6 +1460,81 @@ const ARTICLES = {
         value: 0.51,
         quote: 'a geometric albedo of 0.51 $\\pm$ 0.02',
       },
+    ],
+  },
+  // La FORME, l'axe et l'anneau d'Hauméa (2026-12-26), dans le texte complet : l'occultation du 21 janvier 2017.
+  'ortiz-2017-haumea-shape': {
+    arxivPdf: '2006.03113v1',
+    quotes: [
+      'semi-axes of the ellipsoid, a=1,161 ± 30 km, b=852 ± 4 km and c= 513 ± 16 km',
+      'the pole orientation with J2000 equatorial coordinates (285.1°,-10.6°) rather than',
+      "Haumea's rotation period (3.915341 ± 0.000005 h)",
+      'the a-axis was turned to us during the occultation',
+      'near the predicted time (~3:09 UT)',
+      `14h 12m 03s.2034, = +16° 33' 58".642`,
+      'the known distance of Haumea from Earth (50.4847 AU)',
+      'a ring of opacity 0.5, width 70 km and radius',
+      "At about 2,287 km from Haumea's center",
+      "Haumea's equator should also be observed under the angle 13.8°",
+      'I/F~0.09 for a 70 km wide ring',
+    ],
+    occultationOf: {
+      body: 'haumea',
+      poleRaDeg: 285.1,
+      poleDecDeg: -10.6,
+      periodHours: 3.915341,
+      seenAt: '2017-01-21T03:09:00Z',
+      tdbMinusUtcSeconds: 69.184,
+      star: {
+        raDeg: (14 + 12 / 60 + 3.2034 / 3600) * 15,
+        decDeg: 16 + 33 / 60 + 58.642 / 3600,
+      },
+      distanceAu: 50.4847,
+    },
+    ringOf: [
+      {
+        body: 'haumea',
+        radiusKm: 2287,
+        widthKm: 70,
+        apparentOpacity: 0.5,
+        openingDeg: 13.8,
+        ioverF: 0.09,
+      },
+    ],
+  },
+  // LA FORME, REFAITE. L'article de 2017 supposait le grand axe tourné droit vers nous ce soir-là ; sa propre courbe de lumière le
+  // met 13,3 degrés avant. Dunham et al. donnent l'ellipsoïde qui rend la même ombre avec ce décalage.
+  'dunham-2019-haumea': {
+    arxivPdf: '1904.00522v1',
+    quotes: [
+      'axes of best fit a = 1050 km, b = 840 km, and c = 537 km',
+      'during the occultation were = 13.3,',
+      'a value of 0.06 (21.6), relative t',
+    ],
+    shapeOf: [
+      {
+        body: 'haumea',
+        radiiKm: [1050, 840, 537],
+        longAxisLagDeg: 13.3,
+        occultation: 'ortiz-2017-haumea-shape',
+      },
+    ],
+  },
+  // Deux témoins de ce décalage. Le second part d'une courbe de lumière de 2022, indépendante de l'occultation.
+  'staelen-2026-haumea': {
+    arxivPdf: '2603.11787v2',
+    quotes: [
+      'was at a minimum, whereas a rotational phase of -13.3',
+      'this phase difference',
+    ],
+  },
+  'ortiz-2026-haumea': {
+    arxivPdf: '2603.15049v2',
+    quotes: [
+      'will be only 25 degrees from maximum brightness',
+      '2026-05-04 20:16 UTC',
+      // La place de Hi'iaka ce soir-là, témoin de son orbite.
+      '(RA, Dec) = (-0.03", +1.02")',
     ],
   },
   // LES ALBÉDOS QU'AUCUN RÉSUMÉ DÉJÀ CITÉ NE DONNE (2026-10-07), lus dans le texte publié.
@@ -1475,6 +1682,85 @@ function albedoOf(id, article) {
   });
 }
 
+/** Les deux indices de couleur qu'un article publie pour un corps : même règle, chaque décimale doit être dans la citation. */
+function colourOf(id, article) {
+  return article.colourOf.map(({ body, bv, vr, quote }) => {
+    if (!article.quotes.includes(quote))
+      throw new Error(
+        `${id} : la citation de couleur de ${body} n'est pas vérifiée`
+      );
+    // « 1m. 38 » : l'unité s'intercale entre l'entier et ses décimales.
+    const digits = quote.replace(/m\. ?/g, '.');
+    for (const value of [bv, vr])
+      if (!digits.includes(value.toFixed(2)) && !digits.includes(String(value)))
+        throw new Error(
+          `${id} : ${value} absent de la citation de couleur de ${body}`
+        );
+    return { body, bv, vr, quote };
+  });
+}
+
+/**
+ * La forme, l'occultation et l'anneau qu'un article publie : chaque nombre recopié doit se lire dans l'une de ses citations
+ * vérifiées (les milliers y portent une virgule). L'angle du méridien, lui, se calcule (`lib/occultation-rotation.mjs`).
+ */
+function measuredShape(id, article) {
+  const digits = article.quotes.join(' | ').replace(/(\d),(\d{3})/g, '$1$2');
+  const cited = (value) => {
+    if (!digits.includes(String(value)))
+      throw new Error(`${id} : ${value} absent des citations`);
+  };
+  const out = {};
+  if (article.occultationOf) {
+    const { poleRaDeg, poleDecDeg, periodHours, distanceAu } =
+      article.occultationOf;
+    [poleRaDeg, poleDecDeg, periodHours, distanceAu].forEach(cited);
+    out.occultationOf = article.occultationOf;
+  }
+  if (article.ringOf) {
+    for (const { body: _body, ...ring } of article.ringOf)
+      Object.values(ring).forEach(cited);
+    out.ringOf = article.ringOf;
+  }
+  if (article.shapeOf)
+    out.shapeOf = article.shapeOf.map(
+      ({ body, radiiKm, longAxisLagDeg, occultation: source, ...rest }) => {
+        radiiKm.forEach(cited);
+        if (rest.poleOf) {
+          // Ni pôle ni phase publiés : l'axe du corps central, et un méridien arbitraire, déclaré comme tel.
+          cited(rest.periodHours);
+          const { poleRaDeg, poleDecDeg } = ARTICLES[rest.poleOf].occultationOf;
+          return {
+            body,
+            radiiKm,
+            assumedPoleOf: rest.poleOf,
+            occultation: { seenAt: rest.seenAt },
+            rotation: {
+              poleRaDeg: [poleRaDeg],
+              poleDecDeg: [poleDecDeg],
+              pmDeg: 0,
+              pmRateDegPerDay: Number(
+                ((360 * 24) / rest.periodHours).toFixed(8)
+              ),
+              pmQuadDegPerDay2: 0,
+            },
+          };
+        }
+        cited(longAxisLagDeg);
+        const { body: seen, ...occultation } = ARTICLES[source].occultationOf;
+        if (seen !== body) throw new Error(`${id} : occultation de ${seen}`);
+        return {
+          body,
+          radiiKm,
+          longAxisLagDeg,
+          occultation: { source, ...occultation },
+          rotation: rotationFromOccultation({ ...occultation, longAxisLagDeg }),
+        };
+      }
+    );
+  return out;
+}
+
 async function articles() {
   const out = {};
   for (const [id, article] of Object.entries(ARTICLES)) {
@@ -1493,6 +1779,8 @@ async function articles() {
       verifiedQuotes: article.quotes,
       ...(article.atmosphereOf ? { atmosphereOf: article.atmosphereOf } : {}),
       ...(article.albedoOf ? { albedoOf: albedoOf(id, article) } : {}),
+      ...(article.colourOf ? { colourOf: colourOf(id, article) } : {}),
+      ...measuredShape(id, article),
     };
   }
   return out;

@@ -3384,6 +3384,25 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   Torifune prennent l'albédo d'un article (WISE, Spitzer), Ménoétios celui de Patrocle, mesuré pour le couple entier. Restent
   « sans couleur » 21P et 26P, dont on n'a trouvé que des albédos supposés ou de seconde main. La VIGNETTE garde la teinte de la
   fiche : elle n'a pas d'exposition adaptative, et le corps y serait presque noir.
+- **La couleur aussi vient d'une mesure quand elle existe** (2026-12-26, `core/measuredColour.ts`). Gonggong, Néréide, Orcus,
+  Quaoar et Sedna portaient une texture tirée au hasard par `generate-procedural-textures.mjs`, à la couleur choisie à l'œil :
+  Sedna et Gonggong étaient rouge vif, avec des cratères que personne n'a vus. Leurs indices B-V et V-R, mesurés depuis la Terre
+  et cités par le relevé (`colourOf`), donnent une teinte par la même chaîne que les géantes (réflectance rapportée au Soleil,
+  lumière du jour, fonctions CIE 1931), et l'albédo publié donne sa clarté. `fallbackColor` en est la DÉRIVÉE :
+  `measure-display-albedo.mjs` refuse une fiche qui dit autre chose, et nomme la valeur attendue. `MEASURED_TINT_BODIES` dit
+  lesquels à la fiche du corps, `isPlainSurface` donne sa phrase à tout corps en teinte unie. Les dix images quittent le dépôt et
+  restent servies (`retain`). Piège : dans le tableau de Fernández-Valenzuela et al. 2021, la ligne de Gonggong répète celle de
+  Quaoar ; sa couleur vient d'un autre article.
+- **Éris, Hauméa et Makémaké : la mesure d'office, le relief imaginé au choix** (2026-12-26, décision de l'utilisateur). Leur
+  image de Solar System Scope est inventée ; elle ne se montre plus qu'à la demande, depuis la fiche (`ui/imaginedReliefBlock`,
+  deux boutons radio sous les chiffres). Le corps déclare `imaginedRelief: true` et n'a plus de `surfaceResolutions` ; la fiche
+  de texture porte `onRequest: true`. De l'image, `components/celestial/imaginedRelief.ts` ne garde que le clair et le sombre :
+  la teinte reste la mesure en tout point, et la luminance moyenne du dessin (`config/imaginedRelief.json`, écrite par
+  `measure-display-albedo.mjs`) est ramenée à 1, si bien que le monde garde sa clarté publiée. Essayé et écarté : ramener chaque
+  canal à la teinte, ce qui laissait à Makémaké le bleu et le rouge peints par le graphiste. Un seul palier (2k) est livré ; les
+  six autres images sont gardées en ligne (`retain`). Le choix vaut pour les trois mondes, n'est jamais mémorisé, et une fiche
+  quittée rend la teinte. Ajouter un monde : `imaginedRelief` sur sa fiche, `onRequest` sur son image, puis
+  `measure-display-albedo.mjs --write`. Gardes : `imaginedRelief.test.ts`, `illustrativeSurfaces.test.ts`, `e2e/neverSeen.spec.ts`.
 - **Hors de la règle, chacun avec sa raison écrite dans la table** :
   - les corps dont le disque vu est une ATMOSPHÈRE : le catalogue en déclare une (Terre, Vénus),
     la fiche du NSSDCA publie une pression de surface d'au moins 1 mbar (Mars 6,36 mb, les
@@ -4467,8 +4486,8 @@ vers un 404, et l'aperçu de partage tombe silencieusement sur rien.
 
 ### L'anneau
 
-Un corps dont l'anneau est dessiné depuis des mesures (`ringStructures.measured` : Saturne, et elle seule
-aujourd'hui) est rendu différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
+Un corps dont l'anneau est dessiné depuis des mesures (`ringStructures.measured` : Saturne, et
+Hauméa depuis le 2026-12-26) est rendu différemment, parce qu'une Saturne sans anneaux est une boule beige de plus :
 
 - **La vue est inclinée de 20°** (`RING_TILT_DEG`). Sans inclinaison, la carte équirectangulaire
   est projetée sans basculement : le plan équatorial est vu par la tranche et l'anneau sort en
@@ -4715,8 +4734,7 @@ les deux sens :
 - quand une page de la NASA publie une PLAGE plutôt qu'une moyenne (Phobos, Rhéa, Éris), la fiche
   écrit une raison qui cite ces mêmes bornes, et le test vérifie chaque borne dans les quatre
   langues ;
-- quand une raison cite les nombres d'un article (le limbe elliptique de Haumea, la taille du
-  système d'Orcus), ces nombres doivent figurer dans les citations que `facts:snapshot` a
+- quand une raison cite les nombres d'un article (la taille du système d'Orcus), ces nombres doivent figurer dans les citations que `facts:snapshot` a
   retrouvées mot pour mot dans l'article.
 
 **Un champ peut porter une valeur ET une raison de ne pas l'afficher, mais seulement trois.** La
@@ -7178,8 +7196,7 @@ de l'UAI quand ils existent, page et vignette.
 - **Un fait que deux sources contredisent n'est pas publié** : NASA donne à Polymele un satellite
   sans nom, la SBDB n'en compte aucun ; son nombre de lunes porte cette raison.
 - **Les rayons de travail** de Patrocle (le diamètre SBDB décrit la paire avec Menoetius) et
-  d'Arrokoth (deux lobes, 35 × 20 × 10 km selon NASA Science) sont des valeurs non publiées, comme
-  celui de Hauméa : ils servent au rendu et aux écarts en rayons, la fiche n'en affiche aucun.
+  d'Arrokoth (deux lobes, 35 × 20 × 10 km selon NASA Science) sont des valeurs non publiées : ils servent au rendu et aux écarts en rayons, la fiche n'en affiche aucun.
 
 **Ce qui reste, écrit** : les modèles de forme, que la vague 3 a soldés autant que les sources le
 permettaient (ci-dessous) ; chaque manque restant porte sa cause dans `config/shapeModelGaps.ts`.
@@ -9970,6 +9987,40 @@ Voir le commentaire de `ci.yml` (propriétaire du raisonnement) : 337,7 min de t
 **Dans la scène** (`components/celestial/denseRing.ts`, morceau à la demande) : le nuanceur de l'anneau choisit la face éclairée ou non, l'opacité vers l'œil 1 - exp(-tau/mu) et l'ombre du globe aplati avec la pénombre du Soleil ; celui du globe reçoit l'ombre des anneaux, exp(-tau/mu0). Les deux lisent les mêmes uniformes. L'anneau est demandé après la rafale du démarrage et reste caché jusqu'à ses mesures. À l'arrivée, la caméra se place du côté éclairé (`getLitRingNormal`, `CameraSystem._threeQuarterView`) : au sud depuis l'équinoxe de 2025. Un saut de date fait tourner la direction du Soleil mais pas le pôle : `realignAfterPositionJump` refait donc l'arrivée si personne n'a touché la vue, ou si la face éclairée serait perdue ; une caméra posée côté sombre y reste. Sans cela un lien daté vers Saturne montrait les anneaux par la tranche (vu en CI le 2026-12-25, `render cost of saturn-explo`). La vignette de partage lit le même profil (`config/measuredRing`).
 
 **Ce que le rendu ne montre pas** : la diffusion multiple (anneaux un peu trop sombres à grand angle de phase), le sursaut d'opposition, les sillages de gravité, la variation d'albédo à l'intérieur d'un anneau (B paraît uniforme), la lumière renvoyée par la planète, l'excentricité des bords (une seule coupe, de 1981). Uranus garde son rendu par réflectance : l'albédo de ses particules n'a pas pu être relu à la source.
+
+## Hauméa, mesurée par une étoile
+
+Depuis le 2026-12-26, Hauméa n'est plus une boule. Le 21 janvier 2017 elle est passée devant une étoile, vue par douze télescopes (Ortiz et al. 2017) : son axe et son anneau viennent de là, et sa forme est celle qui rend l'ombre vue ce soir-là.
+
+**L'article de 2017 se trompait de forme, pas d'ombre.** Il supposait le grand axe tourné droit vers nous et en tirait 1 161 × 852 × 513 km. Sa propre courbe de lumière met le grand axe 13,3 degrés avant ; Dunham et al. (2019) donnent l'ellipsoïde qui rend la même ombre avec ce décalage, 1 050 × 840 × 537 km, et Staelen et al. (2026) le rappellent. Galaxy suit Dunham. Un premier jet de ce lot suivait Ortiz : tout y tombait juste le 21 janvier 2017, et c'est une date ÉLOIGNÉE qui l'a démenti.
+
+**Une seule source, le relevé.** `facts:snapshot` retrouve mot pour mot dans les articles le pôle, la période, l'heure, l'étoile et l'anneau (`ortiz-2017-haumea-shape`), les demi-axes et le décalage (`dunham-2019-haumea`), et `scripts/lib/occultation-rotation.mjs` en tire la phase, temps de lumière compris. `config/articleShapes` la donne à `bodyFigure` et à `PUBLISHED_ROTATIONS`, comme le noyau NAIF le fait pour les autres. L'extrait livré au navigateur ne garde que les rayons, la rotation et la date.
+
+**Deux témoins** (`config/articleShapes.test.ts`). Hauméa placée par sa propre éphéméride et vue de la Terre le soir de 2017 projette l'ovale mesuré, 1 704 km sur 1 138, avec un anneau ouvert de 13,8 degrés. L'ovale penchait de -76,3 ± 1,2 degrés et l'anneau de -74,3 ± 1,3 : un grand axe droit vers nous donnerait le même angle aux deux, celui de Dunham donne -77,4 à l'ovale, et le décalage opposé -71,3. C'est aussi un indice, à moins de trois écarts-types, que le corps tourne bien dans le sens supposé. Et le 4 mai 2026 à 20 h 16 UTC, il lui reste 22 degrés à tourner pour montrer son plus grand profil : Ortiz et al. (2026) en annonçaient 25, d'après une courbe de lumière de 2022.
+
+**L'anneau** (`HAUMEA_RING`, `measuredRing('haumea')`) passe par le moteur de Saturne : 70 km de large à 2 287 km, la moitié de la lumière cachée sous 13,8 degrés, et un albédo CHERCHÉ pour rendre l'I/F publié de 0,09. Il est uniforme et gris, faute de mieux. Il est presque noir (un I/F de 0,02 à 0,04 selon l'angle), et la scène le montre ainsi, pixel comparé au modèle ; la fiche propose une vue assistée (`DenseRing.setAssisted`, dix fois plus clair), éteinte par défaut et jamais mémorisée. Hauméa n'a pas de texture : son anneau se charge à l'approche (`_loadRingAlone`), pas avec un palier d'image.
+
+**Deux pièges payés.** (1) À 43 UA une position du monde en simple précision est fausse d'un demi-rayon d'Hauméa : le nuanceur calcule tout dans le repère de l'anneau ou du globe, et cela vaut aussi pour Saturne. (2) L'ombre du globe est celle d'un ellipsoïde à trois axes, qui tourne : `uDenseToSphere` le ramène à une sphère à chaque image.
+
+**L'obliquité était fausse.** La fiche portait 126 degrés, non publiée, tirée d'un article de 2009 dont les auteurs de 2024 ont trouvé l'erreur de signe (Proudfoot et al.). Elle vaut 87,1 degrés ; la masse vient du même article, et le rayon affiché (779 km) est celui de la sphère de même volume que l'ellipsoïde. L'albédo reste 0,51 : Ortiz et al. l'ont tiré de l'éclat et de la surface de l'ombre, mesurés tous les deux, et non de la forme ; les 0,66 de Dunham et al. dépendent de leur modèle. Leur pôle de rotation, mesuré autrement, est à 2,3 degrés de celui de l'anneau.
+
+**Ce que l'ellipsoïde ne dit pas** : vue de profil, cette forme varie d'environ 0,24 magnitude par tour quand Hubble en a mesuré 0,32 en 2009 ; les articles l'attribuent à une tache sombre et à la façon dont la glace renvoie la lumière, que Galaxy ne dessine pas. Et Hauméa pourrait être pincée aux deux bouts (Staelen et al. 2026) : le passage de mai 2026 devait trancher, aucun résultat n'était publié le 2026-12-26.
+
+**Ce qu'on ne sait pas, et que la fiche dit** : le SENS de la rotation. Galaxy suit celui des lunes. La période laisse une incertitude d'environ un degré par an sur la face montrée.
+
+### Hi'iaka et Namaka, deux lunes qu'Horizons ne sert pas
+
+Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphéméride ; Proudfoot et al. (2024) en joignent une à leur article, une place dans le ciel toutes les huit heures de 2005 à 2036, avec son incertitude. `pnpm moons:published` télécharge cette table et y ajuste l'ellipse que l'application sait propager, en appelant la fonction LIVRÉE (`core/kepler.ts`), si bien que l'écart annoncé est celui de la scène.
+
+**Une ellipse qui pivote** (`OrbitalElements.precession`). Hauméa est si aplatie qu'une orbite proche ne reste pas la même : le péricentre avance dans son plan, puis le plan tourne autour de l'axe d'Hauméa, à vitesse constante. L'axe n'est pas ajusté, c'est le pôle publié par le même article ; les deux vitesses le sont. `periodDays` va d'un péricentre au suivant, et la période affichée est sidérale, calculée à part. Pour Namaka les deux vitesses se retranchent : le plan fait un tour en 48 ans, et le point le plus proche aussi en 50 ans, vu des étoiles (et non en 25, ce qu'on lit si l'on oublie que le plan recule).
+
+**L'écart, publié sur la fiche** (`publishedOrbit`, `config/publishedOrbits.json`) : 309 km en moyenne pour Hi'iaka et 651 pour Namaka, de 2005 à 2029, contre 207 et 337 km d'incertitude dans l'article même. La phrase nomme l'article et non Horizons. Après 2029 l'article ne tient plus Namaka à mieux que 3 000 km : la fiche dit alors que l'écart n'est pas mesuré.
+
+**Un témoin indépendant** : Ortiz et al. (2026) annoncent Hi'iaka à (-0,03″ ; +1,02″) d'Hauméa le 4 mai 2026 à 20 h 16 UTC. L'orbite ajustée sur l'autre article la met à (-0,029″ ; +1,038″) (`config/publishedOrbits.test.ts`).
+
+**Hi'iaka est un œuf** de 480 × 360 × 286 km, mesuré par une étoile en avril 2021 (Fernández-Valenzuela et al. 2025). Son axe est SUPPOSÉ être celui d'Hauméa, ce que la mesure appuie, et la face qu'elle montre est arbitraire : 0,02 heure d'incertitude sur 9,68 fait perdre la phase en quelques mois. **Namaka n'a pas de taille** : un seul télescope l'a vue passer devant une étoile, le 16 mars 2025, ce qui ne donne qu'une limite basse de 83 ± 2 km (Rommel et al. 2025). Elle est dessinée avec un rayon de travail de 75 km, celui que Proudfoot et al. citent, et la fiche dit que c'est une estimation.
+
+**Chercher sans accent.** En ajoutant Hiʻiaka, la liste des mondes s'est révélée sourde aux accents : « eris » ne trouvait pas Éris, ni « cerbere » Cerbère (24 noms en français, 21 en portugais, 15 en espagnol). `matchesQuery` (`ui/bodyPalette.ts`) passe désormais par `core/textFold`, comme la recherche universelle.
 
 ## Les géantes en couleur naturelle
 

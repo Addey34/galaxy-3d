@@ -1,0 +1,167 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "namaka",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Namaka",
+      "fr": "Namaka",
+      "es": "Namaka",
+      "pt-BR": "Namaka"
+    },
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$spinPeriodDays": 18.3156
+    },
+    "orbitalColor": "0xb9a6e5",
+    "fallbackColor": "0x8a8a8b",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 25476
+      },
+      "eccentricity": 0.19433,
+      "inclinationRad": {
+        "$deg": 69.0907
+      },
+      "ascendingNodeRad": {
+        "$deg": 23.3914
+      },
+      "argPerihelionRad": {
+        "$deg": 114.2163
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 191.0273
+      },
+      "epoch": {
+        "$date": "2008-05-28T12:00:00.000Z"
+      },
+      "periodDays": 18.33407,
+      "precession": {
+        "poleLongitudeRad": {
+          "$deg": 283.0611
+        },
+        "poleLatitudeRad": {
+          "$deg": 13.1563
+        },
+        "nodeRadPerYear": {
+          "$deg": -7.4161
+        },
+        "periapsisRadPerYear": {
+          "$deg": 14.4742
+        }
+      }
+    },
+    "publishedOrbit": {
+      "article": "Proudfoot et al. 2024",
+      "from": "2005-01-01",
+      "to": "2029-12-31",
+      "meanKm": 651
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The smaller and closer of Haumea’s two known moons, found in 2005. Haumea is so flattened that Namaka’s orbit keeps turning: its plane and its closest point each go all the way around in about 50 years. Its size is not known: when it passed in front of a star in March 2025, a single telescope saw it, which only proves that it is at least about 83 kilometres wide.",
+        "fr": "La plus petite et la plus proche des deux lunes connues d’Hauméa, trouvée en 2005. Hauméa est si aplatie que l’orbite de Namaka pivote sans cesse : son plan et son point le plus proche font chacun un tour complet en 50 ans environ. Sa taille n’est pas connue : quand elle est passée devant une étoile en mars 2025, un seul télescope l’a vue, ce qui prouve seulement qu’elle fait au moins 83 kilomètres environ.",
+        "es": "La menor y más cercana de las dos lunas conocidas de Haumea, hallada en 2005. Haumea es tan achatada que la órbita de Namaka gira sin cesar: su plano y su punto más cercano dan cada uno una vuelta completa en unos 50 años. No se conoce su tamaño: cuando pasó por delante de una estrella en marzo de 2025, la vio un solo telescopio, lo que solo prueba que mide al menos unos 83 kilómetros.",
+        "pt-BR": "A menor e mais próxima das duas luas conhecidas de Haumea, encontrada em 2005. Haumea é tão achatada que a órbita de Namaka gira sem parar: o seu plano e o seu ponto mais próximo dão cada um uma volta completa em cerca de 50 anos. O seu tamanho não é conhecido: quando passou na frente de uma estrela em março de 2025, um único telescópio a viu, o que só prova que ela tem pelo menos cerca de 83 quilômetros."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Namaka_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Namaka_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Namaka_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Namaka"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.6,
+      "explo": {
+        "$cameraFromRadiusKm": 75
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 75,
+      "published": false,
+      "reason": {
+        "en": "Only a lower limit is published: it is at least 83 ± 2 km wide, from a single telescope that saw it pass in front of a star in March 2025 (Rommel et al. 2025). It is drawn with a radius of 75 km, an estimate.",
+        "fr": "Seule une limite basse est publiée : elle fait au moins 83 ± 2 km de large, d’après l’unique télescope qui l’a vue passer devant une étoile en mars 2025 (Rommel et al. 2025). Elle est dessinée avec un rayon de 75 km, une estimation.",
+        "es": "Solo se publica un límite inferior: mide al menos 83 ± 2 km de ancho, según el único telescopio que la vio pasar por delante de una estrella en marzo de 2025 (Rommel et al. 2025). Se dibuja con un radio de 75 km, una estimación.",
+        "pt-BR": "Só é publicado um limite inferior: tem pelo menos 83 ± 2 km de largura, segundo o único telescópio que a viu passar na frente de uma estrela em março de 2025 (Rommel et al. 2025). É desenhada com um raio de 75 km, uma estimativa."
+      }
+    },
+    "massKg": {
+      "value": 1.18e+18,
+      "source": "proudfoot-2024-haumea",
+      "method": "measured",
+      "uncertainty": 2.5e+17
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a size, and only a lower limit is published for this body.",
+        "fr": "La gravité de surface se dérive d’une taille, et seule une limite basse est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de un tamaño, y para este cuerpo solo se publica un límite inferior.",
+        "pt-BR": "A gravidade na superfície se deriva de um tamanho, e para este corpo só é publicado um limite inferior."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": -76.8
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured. The authors of its orbit expect it to tumble chaotically.",
+        "fr": "Son axe de rotation n’a jamais été mesuré. Les auteurs de son orbite s’attendent à une rotation chaotique.",
+        "es": "Su eje de rotación nunca se ha medido. Los autores de su órbita esperan una rotación caótica.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido. Os autores da sua órbita esperam uma rotação caótica."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 25506
+      },
+      "source": "proudfoot-2024-haumea",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 36
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 18.3156,
+      "source": "proudfoot-2024-haumea",
+      "method": "derived",
+      "detail": "siderealPeriodFromEphemeris"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Unknown: the images of the Hubble Space Telescope show no regular change in its brightness (Proudfoot et al. 2024).",
+        "fr": "Inconnue : les images du télescope spatial Hubble ne montrent aucune variation régulière de son éclat (Proudfoot et al. 2024).",
+        "es": "Desconocida: las imágenes del telescopio espacial Hubble no muestran ninguna variación regular de su brillo (Proudfoot et al. 2024).",
+        "pt-BR": "Desconhecida: as imagens do telescópio espacial Hubble não mostram nenhuma variação regular do seu brilho (Proudfoot et al. 2024)."
+      }
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur la table de positions de Proudfoot et al. 2024 (Horizons ne sert pas cette lune) ; `src/config/publishedOrbits.test.ts` les confronte au fichier et aux positions publiées. `periodDays` va d'un péricentre au suivant ; la période de la fiche est sidérale.",
+    "facts.radiusKm": "Valeur de TRAVAIL, non publiée : le rayon de 75 km que Proudfoot et al. 2024 citent pour en tirer une densité.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : elle tourne dans le sens d'Hauméa, autour d'un axe à 13 degrés du sien (le pôle d'Hauméa est à 13,2 degrés de latitude écliptique, longitude 283). Une convention, pas un fait.",
+    "rotationSpeed": "Rendu seulement : une sphère unie ne montre pas sa rotation, et la fiche dit qu'elle est inconnue."
+  }
+}

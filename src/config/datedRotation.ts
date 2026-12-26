@@ -1,5 +1,6 @@
 import { Body } from 'astronomy-engine';
 import type { IauRotationModel, NutationAngles } from '@/core/iauPole';
+import { ARTICLE_SHAPES } from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import {
   MAP_FRAMES,
@@ -82,7 +83,8 @@ export function inMapFrame(
 }
 
 /**
- * Les corps de `publishedRotationBodies.ts`, leur modèle LU dans le relevé du noyau NAIF `pck00011.tpc`, jamais recopié.
+ * Les corps de `publishedRotationBodies.ts`, leur modèle LU dans le relevé du noyau NAIF `pck00011.tpc`, jamais recopié. Hauméa n'y
+ * est pas : son modèle vient de l'occultation de 2017 (`articleShapes.ts`).
  *
  * Sans pôle, un corps penche de la bonne obliquité dans une direction arbitraire : le pôle sud de Vesta
  * était en hiver en juillet 2011, quand Dawn l'a photographié en plein été, et Rheasilvia restait dans le
@@ -90,8 +92,8 @@ export function inMapFrame(
  * étaient dessinées tête en bas, le nord de leur carte au pôle sud, et leur phase était arbitraire.
  */
 export const PUBLISHED_ROTATIONS: ReadonlyMap<string, PublishedRotation> =
-  new Map(
-    PUBLISHED_ROTATION_BODIES.map((name) => {
+  new Map([
+    ...PUBLISHED_ROTATION_BODIES.map((name): [string, PublishedRotation] => {
       const { system, rotation } = NAIF.bodies[name]!;
       return [
         name,
@@ -108,5 +110,11 @@ export const PUBLISHED_ROTATIONS: ReadonlyMap<string, PublishedRotation> =
           angles: NAIF.systems[String(system)] ?? [],
         },
       ];
-    })
-  );
+    }),
+    ...[...ARTICLE_SHAPES].map(
+      ([name, { rotation }]): [string, PublishedRotation] => [
+        name,
+        { model: rotation, angles: [] },
+      ]
+    ),
+  ]);

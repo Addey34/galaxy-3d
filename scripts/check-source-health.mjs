@@ -150,6 +150,12 @@ const MARKERS = [
     what: 'résumé arXiv',
   },
   {
+    prefix: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc',
+    // Lu le 2026-12-26 : l'interface ouverte du NCBI rend le texte de l'article, qui porte son propre identifiant.
+    marker: (url) => `>PMC${new URL(url).searchParams.get('id')}<`,
+    what: 'article de PubMed Central (NCBI)',
+  },
+  {
     prefix: 'https://www.nature.com/articles/',
     // Lu le 2026-09-29 : l'identifiant de l'article figure dans la page servie ; « nature » seul
     // ne vaut rien, il figure aussi dans les pages d'erreur du site.

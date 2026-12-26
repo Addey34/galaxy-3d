@@ -301,6 +301,8 @@ const catalogueConfig = z
     positionBody: astroBody.optional(),
     relativeEphemeris: plainObject.optional(),
     relativeOrbitalElements: plainObject.optional(),
+    /** Écart mesuré entre ces éléments et l'éphéméride d'un article, quand Horizons ne sert pas le corps. */
+    publishedOrbit: plainObject.optional(),
     orbitalElements: plainObject.optional(),
     frame: z.enum(['heliocentric', 'parentRelative']).optional(),
     cameraDistance: plainObject.optional(),
@@ -330,6 +332,9 @@ const smallBodyElements = z
       .regex(/^[a-z0-9]+(_[a-z0-9]+)*$/)
       .optional(),
     fallbackColor: color.optional(),
+    /** Un relief IMAGINÉ existe pour ce corps : jamais montré d'office, la fiche le propose (`ui/imaginedReliefBlock`). */
+    imaginedRelief: z.literal(true).optional(),
+    ring: plainObject.optional(),
     model: plainObject.optional(),
     visualRadius: z.number().positive().optional(),
     rotationBody: astroBody.optional(),

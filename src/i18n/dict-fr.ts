@@ -538,6 +538,8 @@ export const fr: Record<MessageKey, string> = {
   'position.error':
     'Écart moyen mesuré à JPL Horizons : {distance} ({from}–{to})',
   'position.error.none': 'Écart à JPL Horizons non mesuré à cette date',
+  'position.error.published':
+    'Écart moyen aux positions de {article} : {distance} ({from} à {to})',
   'position.offset':
     'Soit {times} fois son diamètre : à cette date, le corps est dessiné hors de sa place réelle.',
   'weather.wind.note':
@@ -571,6 +573,10 @@ export const fr: Record<MessageKey, string> = {
     'Le reste, des ombres et les pôles, est complété à partir de ses bords, sans détail inventé.',
   'bi.surfaceNote.halfShape':
     '{probe} n’a vu qu’un côté de ce monde, lors de son passage du {date}. La partie lisse n’est pas une forme mesurée : le modèle publié y met une sphère.',
+  'bi.surfaceNote.plain':
+    'Galaxy n’a pas de carte de ce sol : il est montré d’une teinte unie, sans détail inventé.',
+  'bi.surfaceNote.measured':
+    'Galaxy n’a pas de carte de ce sol : il est montré dans la couleur mesurée depuis la Terre, d’une teinte unie, sans détail inventé.',
   'bi.surfaceNote.filled':
     "Les latitudes qu'elle ne couvre pas sont complétées par la couleur moyenne mesurée de leurs bords, sans détail inventé.",
   'bi.color.dated': 'Couleur : {nature}, {date}',

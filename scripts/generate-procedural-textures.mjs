@@ -1,8 +1,7 @@
 /* global Buffer, console */
 /**
  * Génère des textures de surface 100% originales (bruit fractal + cratères procéduraux) pour
- * les corps qui n'ont et n'auront jamais de vraie mosaïque photo (aucune sonde ne les a visités) :
- * Orcus, Quaoar, Gonggong, Sedna (jamais imagées), et en remplacement des textures Pallas/Hygiea
+ * des corps sans mosaïque photo livrée, et en remplacement des textures Pallas/Hygiea
  * dont la licence d'origine (source communautaire type fandom.com) est incertaine et bloquait un
  * usage commercial (cf. THIRD_PARTY_NOTICES.md).
  *
@@ -16,6 +15,9 @@
  * etc.) — la source est citée en commentaire à côté de chaque entrée de `BODIES` ci-dessous.
  * L'objectif est une estimation illustrative plausible, pas une carte scientifique — aucune
  * position de cratère ou de plage de givre n'est réelle, seule leur présence/absence l'est.
+ *
+ * Orcus, Quaoar, Gonggong, Sedna et Néréide en sont SORTIS le 2026-12-26 : ils portent la teinte unie de leur couleur mesurée
+ * (`core/measuredColour.ts`), sans aucun détail inventé.
  */
 import { mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -179,20 +181,6 @@ function patchIntensity(patches, nx, ny, nz) {
   return intensity; // [0, ~1]
 }
 
-/**
- * Contraste hémisphérique doux (transition en S, pas de bruit) — pour un corps dont la
- * littérature rapporte explicitement un "hémisphère sombre"/"clair" plutôt qu'un mottling
- * aléatoire (ex. Néréide — Voyager 2, Schaefer & Schaefer 2000).
- */
-function hemisphereContrast(rng, strength) {
-  const axis = spherePoint(rng);
-  return (nx, ny, nz) => {
-    const d = nx * axis.x + ny * axis.y + nz * axis.z; // [-1, 1]
-    const s = d / Math.sqrt(0.35 + d * d); // transition adoucie, pas un bord net
-    return s * strength;
-  };
-}
-
 function clamp255(v) {
   return Math.max(0, Math.min(255, Math.round(v)));
 }
@@ -208,7 +196,6 @@ async function generateBody({
   largeBasins = [], // grands bassins d'impact ponctuels (ex. Pallas, Mimas, Protée)
   craterRimStrength = 1, // 0 = pas de bourrelet d'éjecta (ex. Hyperion)
   patchGroups = [], // taches colorées (givre, terrain distinct, tache sombre/claire isolée…)
-  hemisphere, // { strength } — contraste doux entre deux hémisphères opposés (ex. Néréide)
 }) {
   const rng = makeRng(name);
   const macroNoise = makeSphericalNoise(rng, 4, 1.5, 2.3); // grandes taches d'albédo
@@ -232,9 +219,6 @@ async function generateBody({
     opacity: g.opacity,
     color: g.color,
   }));
-  const hemisphereFn = hemisphere
-    ? hemisphereContrast(rng, hemisphere.strength)
-    : null;
 
   const buffer = Buffer.allocUnsafe(WIDTH * HEIGHT * 3);
   const [br, bg, bb] = baseColor;
@@ -253,15 +237,13 @@ async function generateBody({
       const meso = mesoNoise(nx, ny, nz);
       const grain = pixelGrain(x, y);
       const craterH = craterHeight(craters, nx, ny, nz);
-      const hemi = hemisphereFn ? hemisphereFn(nx, ny, nz) : 0;
 
       const shade =
         1 +
         macro * albedoVariation +
         meso * albedoVariation * 0.5 +
         grain * 0.07 +
-        craterH * heightContrast +
-        hemi;
+        craterH * heightContrast;
 
       let r = br * shade;
       let g = bg * shade;
@@ -294,79 +276,6 @@ async function generateBody({
 }
 
 const BODIES = [
-  // Barucci et al. 2008 : glace d'eau cristalline + hydrate d'ammoniac détectés — signature d'un
-  // resurfaçage cryovolcanique. Peu de vieux cratères (surface renouvelée) + larges plages de
-  // givre "frais" plus claires. Couleur neutre-claire (parmi les TNO les plus brillants connus).
-  {
-    name: 'orcus',
-    baseColor: [203, 199, 192],
-    craterCount: 6,
-    craterMinRadius: 0.07,
-    craterMaxRadius: 0.16,
-    albedoVariation: 0.12,
-    heightContrast: 0.45,
-    patchGroups: [
-      {
-        count: 6,
-        minRadius: 0.18,
-        maxRadius: 0.4,
-        opacity: 0.4,
-        color: [235, 238, 240],
-      },
-    ],
-  },
-  // Jewitt & Luu 2004 : glace d'eau cristalline (± hydrate d'ammoniac/méthane) — même signature
-  // de resurfaçage récent qu'Orcus, même traitement (peu de cratères, plages de givre).
-  {
-    name: 'quaoar',
-    baseColor: [156, 136, 115],
-    craterCount: 7,
-    craterMinRadius: 0.06,
-    craterMaxRadius: 0.15,
-    albedoVariation: 0.15,
-    heightContrast: 0.5,
-    patchGroups: [
-      {
-        count: 5,
-        minRadius: 0.15,
-        maxRadius: 0.35,
-        opacity: 0.35,
-        color: [220, 214, 200],
-      },
-    ],
-  },
-  // JWST (2024) : tholins (pentes spectrales rouges) + glace d'eau + givre de méthane par plaques.
-  // Cratères normaux (pas de preuve de resurfaçage massif comme Orcus/Quaoar) + givre localisé.
-  {
-    name: 'gonggong',
-    baseColor: [194, 90, 63],
-    craterCount: 10,
-    craterMinRadius: 0.09,
-    craterMaxRadius: 0.24,
-    albedoVariation: 0.22,
-    heightContrast: 0.45,
-    patchGroups: [
-      {
-        count: 4,
-        minRadius: 0.12,
-        maxRadius: 0.28,
-        opacity: 0.3,
-        color: [214, 168, 140],
-      },
-    ],
-  },
-  // Barucci et al. 2010 : surface homogène en couleur/spectre — explication avancée par les
-  // auteurs : les impacts (qui exposeraient de la glace fraîche et brisent l'homogénéité) sont
-  // rares à cette distance. D'où quasi aucun cratère et aucune plage de givre ici.
-  {
-    name: 'sedna',
-    baseColor: [184, 74, 58],
-    craterCount: 2,
-    craterMinRadius: 0.08,
-    craterMaxRadius: 0.16,
-    albedoVariation: 0.08,
-    heightContrast: 0.25,
-  },
   // Marsset et al. 2020 (VLT/SPHERE) : "l'objet le plus cratérisé connu de la ceinture
   // d'astéroïdes" (aspect "balle de golf") + deux grands bassins d'impact distincts.
   {
@@ -424,19 +333,6 @@ const BODIES = [
     albedoVariation: 0.12,
     heightContrast: 0.45,
     largeBasins: [{ radius: 0.58, depth: 0.85, centralPeak: true }],
-  },
-  // Grande variabilité photométrique attribuée à un "hémisphère sombre" + rotation chaotique
-  // (Schaefer & Schaefer 2000, Voyager 2) — contraste hémisphérique doux plutôt qu'un mottling
-  // aléatoire, gris neutre légèrement plus clair que la moyenne des TNO/lunes glacées sombres.
-  {
-    name: 'nereid',
-    baseColor: [176, 172, 166],
-    craterCount: 5,
-    craterMinRadius: 0.08,
-    craterMaxRadius: 0.16,
-    albedoVariation: 0.1,
-    heightContrast: 0.3,
-    hemisphere: { strength: 0.22 },
   },
 
   // ── Les 4 petites lunes de Pluton (New Horizons 2015) : albédo élevé (>50 %, exceptionnel pour

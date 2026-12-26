@@ -65,6 +65,10 @@ export interface SmallBodyElements {
   /** Couleur de secours (0xRRGGBB) quand aucune texture de surface n'existe —
    *  requise par `catalogValidation` si `surfaceResolutions` est absent. */
   fallbackColor?: number;
+  /** Cf. `CelestialBodyConfig.imaginedRelief`. */
+  imaginedRelief?: true;
+  /** Anneau dessiné depuis des mesures (Hauméa). Cf. `CelestialBodyConfig.ring`. */
+  ring?: CelestialBodyConfig['ring'];
   /** Modèle de forme 3D (corps irrégulier) — la sphère reste le repli. Voir `ModelConfig`. */
   model?: ModelConfig;
   /** Rayon visuel en mode Éducatif. Absent = 0,1 unité. */
@@ -147,6 +151,8 @@ export function smallBodyToConfig(el: SmallBodyElements): CelestialBodyConfig {
     ...(el.fallbackColor !== undefined
       ? { fallbackColor: el.fallbackColor }
       : {}),
+    ...(el.imaginedRelief ? { imaginedRelief: true } : {}),
+    ...(el.ring ? { ring: el.ring } : {}),
     ...(el.model ? { model: el.model } : {}),
     ...(el.satellites ? { satellites: el.satellites } : {}),
     ...(el.rotationBody !== undefined ? { rotationBody: el.rotationBody } : {}),

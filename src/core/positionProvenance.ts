@@ -97,6 +97,19 @@ export function measuredWindows(
     }));
 }
 
+/** La fenêtre d'un corps qu'Horizons ne sert pas : l'écart de ses éléments à l'éphéméride d'un article (`publishedOrbit`). */
+export function publishedWindow(orbit: {
+  from: string;
+  to: string;
+  meanKm: number;
+}): MeasuredWindow {
+  return {
+    from: Date.parse(`${orbit.from}T00:00:00Z`),
+    to: Date.parse(`${orbit.to}T00:00:00Z`) + DAY_MS,
+    meanKm: orbit.meanKm,
+  };
+}
+
 /**
  * LE CORPS EST-IL DESSINÉ HORS DE SA PLACE RÉELLE ? (ligne 22.10, 2026-10-03)
  *

@@ -49,7 +49,9 @@ import nasaScienceMarsMoons from './nasa-science-mars-moons.json';
 import nasaScienceBodies from './nasa-science-bodies.json';
 import sicardy2011Eris from './sicardy-2011-eris.json';
 import szakats2023Eris from './szakats-2023-eris.json';
-import ragozzineBrown2009Haumea from './ragozzine-brown-2009-haumea.json';
+import dunham2019Haumea from './dunham-2019-haumea.json';
+import fernandezValenzuela2025Hiiaka from './fernandez-valenzuela-2025-hiiaka.json';
+import proudfoot2024Haumea from './proudfoot-2024-haumea.json';
 import brown2013Makemake from './brown-2013-makemake.json';
 import kiss2019Gonggong from './kiss-2019-gonggong.json';
 import margoti2026Quaoar from './margoti-2026-quaoar.json';
@@ -121,7 +123,11 @@ export const FACT_SOURCE_PROVIDERS = {
   'nasa-science-bodies': asFactSource(nasaScienceBodies),
   'sicardy-2011-eris': asFactSource(sicardy2011Eris),
   'szakats-2023-eris': asFactSource(szakats2023Eris),
-  'ragozzine-brown-2009-haumea': asFactSource(ragozzineBrown2009Haumea),
+  'dunham-2019-haumea': asFactSource(dunham2019Haumea),
+  'fernandez-valenzuela-2025-hiiaka': asFactSource(
+    fernandezValenzuela2025Hiiaka
+  ),
+  'proudfoot-2024-haumea': asFactSource(proudfoot2024Haumea),
   'brown-2013-makemake': asFactSource(brown2013Makemake),
   'kiss-2019-gonggong': asFactSource(kiss2019Gonggong),
   'margoti-2026-quaoar': asFactSource(margoti2026Quaoar),

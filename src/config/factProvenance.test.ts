@@ -14,6 +14,7 @@ import {
   massFromGM,
 } from './factSources';
 import snapshot from './factSources.snapshot.json';
+import publishedOrbits from './publishedOrbits.json';
 import {
   ALL_FACT_FIELDS,
   DATE_FACTS,
@@ -348,6 +349,8 @@ const num = (v: number | string | undefined): number => Number(v);
  * dans le texte publié (`snapshot.articles[id].verifiedQuotes`). La transcription reste humaine ;
  * le texte qu'elle transcrit, lui, est vérifié, et ce test exige que la citation y figure.
  */
+const HAUMEA_MOONS = new Set(Object.keys(publishedOrbits.moons));
+
 const ARTICLE_VALUES: Record<
   string,
   Record<string, Partial<Record<FactField, { value: number; quote: string }>>>
@@ -368,9 +371,59 @@ const ARTICLE_VALUES: Record<
   'szakats-2023-eris': {
     eris: { rotationPeriod: { value: 15.8 * 24, quote: 'P = 15.8 d' } },
   },
-  'ragozzine-brown-2009-haumea': {
+  'dunham-2019-haumea': {
     haumea: {
-      massKg: { value: 4.006e21, quote: 'Haumea Mass 4.006 ± 0.040 1021 kg' },
+      radiusKm: {
+        // La sphère de même volume, au kilomètre.
+        value: Math.round(Math.cbrt(1050 * 840 * 537)),
+        quote: 'axes of best fit a = 1050 km, b = 840 km, and c = 537 km',
+      },
+    },
+  },
+  'proudfoot-2024-haumea': {
+    haumea: {
+      massKg: {
+        value: 3952.44e18,
+        quote:
+          'MP 3952.44-11.03 +11.09 3952.62-9.09 +9.33 Mass, Haumea (1018 kg)',
+      },
+      axialTilt: {
+        value: 87.1 * D2R,
+        quote: "find Haumea's obliquity to be 87.1",
+      },
+    },
+    // Ses lunes : masses et demi-grands axes de la même table ; la période se calcule sur l'éphéméride que l'article joint
+    // (`publishedOrbits.json`, refait par `pnpm moons:published --check`).
+    hiiaka: {
+      massKg: { value: 12.13e18, quote: 'MH 12.13-3.11 +3.22 6.65-1.52 +1.67' },
+      distanceAU: { value: 49371 / KM_PER_AU, quote: 'aH 49371-45 +45' },
+      orbitPeriodDays: {
+        value: publishedOrbits.moons.hiiaka.siderealPeriodDays,
+        quote: 'created an ephemeris of the system',
+      },
+    },
+    namaka: {
+      massKg: {
+        value: 1.18e18,
+        quote: 'MN 1.18-0.25 +0.25 1.1-0.18 +0.17 Mass, Namaka (1018 kg)',
+      },
+      distanceAU: { value: 25506 / KM_PER_AU, quote: 'aN 25506-36 +36' },
+      orbitPeriodDays: {
+        value: publishedOrbits.moons.namaka.siderealPeriodDays,
+        quote: 'created an ephemeris of the system',
+      },
+    },
+  },
+  'fernandez-valenzuela-2025-hiiaka': {
+    hiiaka: {
+      radiusKm: {
+        value: 370 / 2,
+        quote: 'volume-equivalent diameter of 370 ? 20 km',
+      },
+      rotationPeriod: {
+        value: 9.68,
+        quote: 'rapid rotation (9.68 ? 0.02 hours)',
+      },
     },
   },
   'brown-2013-makemake': {
@@ -518,12 +571,13 @@ const naif = snapshot.naifRotation as unknown as {
  * L'époque des éléments de repli des satellites : la MÊME pour tout le catalogue, et cette
  * unicité est vérifiée ici plutôt que recopiée. Elle sert aussi aux quatre lunes galiléennes,
  * qui n'ont pas d'éléments — astronomy-engine les place — pour que les vingt-trois obliquités
- * dérivées le soient toutes au même instant.
+ * dérivées le soient toutes au même instant. Les lunes d'Hauméa n'en sont pas : Horizons ne les sert pas, leur époque est celle
+ * de l'article qui les place (`publishedOrbit`), et leur obliquité n'est pas publiée.
  */
 const ORBIT_EPOCH = (() => {
   const epochs = new Set<number>();
   for (const { cfg } of bodies)
-    if (cfg.relativeOrbitalElements)
+    if (cfg.relativeOrbitalElements && !cfg.publishedOrbit)
       epochs.add(cfg.relativeOrbitalElements.epoch.getTime());
   if (epochs.size !== 1)
     throw new Error(
@@ -1378,7 +1432,8 @@ describe('raisons rédigées : confrontées à leur source', () => {
 
   it('une obliquité refusée à un petit corps est une absence de pôle à la SBDB', () => {
     for (const { name } of written('axialTilt')) {
-      if (naif.bodies[name]) continue;
+      // Les lunes d'Hauméa ne sont ni au noyau ni à la SBDB : leur raison cite les articles (test suivant et `articleShapes`).
+      if (naif.bodies[name] || HAUMEA_MOONS.has(name)) continue;
       const row = sbdb[name];
       expect(row, `${name} : ni noyau NAIF ni relevé SBDB`).toBeDefined();
       expect(row.pole, `${name} : la SBDB publie un pôle`).toBeNull();
@@ -1464,8 +1519,9 @@ describe('raisons rédigées : confrontées à leur source', () => {
         id
       ].verifiedQuotes.join(' ');
     const cases: [string, FactField, string, string[]][] = [
-      ['haumea', 'radiusKm', 'ortiz-2017-haumea', ['1704', '1138', '2322']],
-      ['haumea', 'gravity', 'ortiz-2017-haumea', ['1704', '1138', '2322']],
+      ['haumea', 'gravity', 'dunham-2019-haumea', ['1050', '840', '537']],
+      ['namaka', 'radiusKm', 'rommel-2025-namaka', ['83', '2']],
+      ['namaka', 'radiusKm', 'proudfoot-2024-haumea', ['75']],
       [
         'orcus',
         'radiusKm',

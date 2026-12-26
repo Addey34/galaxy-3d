@@ -227,6 +227,7 @@ describe('anneau de la vignette', () => {
   const uniform = (tau: number): RingRender => ({
     innerRadius: INNER,
     outerRadius: OUTER,
+    displayRatio: 0.615,
     at: () => ({ tau, albedo: [0.6, 0.6, 0.6] }),
   });
   const ring = uniform(5);

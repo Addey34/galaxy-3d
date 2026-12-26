@@ -24,7 +24,7 @@
     "oberon": 0.19185,
     "triton": 1.07765,
     "proteus": 0.24839,
-    "nereid": 0.1948,
+    "nereid": 1.00989,
     "ceres": 0.18821,
     "vesta": 2.26157,
     "pallas": 0.29913,
@@ -36,13 +36,14 @@
     "nix": 0.44925,
     "kerberos": 0.4697,
     "hydra": 0.62523,
-    "eris": 1.28295,
-    "haumea": 0.83743,
-    "makemake": 1.24927,
-    "orcus": 0.26201,
-    "quaoar": 0.24723,
-    "gonggong": 0.34276,
-    "sedna": 1.00439,
+    "eris": 0.99613,
+    "haumea": 1.00219,
+    "hiiaka": 1.49346,
+    "makemake": 1.00177,
+    "orcus": 1.00398,
+    "quaoar": 0.99913,
+    "gonggong": 0.99202,
+    "sedna": 0.99985,
     "halley": 0.16038,
     "bennu": 0.20508,
     "eros": 0.19585,
@@ -111,6 +112,7 @@
     "hydra": 0.83,
     "eris": 0.96,
     "haumea": 0.51,
+    "hiiaka": 0.76,
     "makemake": 0.81,
     "orcus": 0.28,
     "quaoar": 0.125,
@@ -490,15 +492,18 @@
     },
     {
       "body": "nereid",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.16,
       "source": {
         "path": "nssdcaSatellites.nereid.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
       },
-      "texture": "public/assets/textures/nereid/nereid_surface_1k.jpg",
-      "textureMeanLuminance": 0.41068,
-      "gain": 0.1948
+      "colourSource": {
+        "path": "articles.schaefer-2000-nereid.colourOf.0",
+        "url": "https://arxiv.org/abs/astro-ph/0005050"
+      },
+      "tintLuminance": 0.07922,
+      "gain": 1.00989
     },
     {
       "body": "ceres",
@@ -628,87 +633,125 @@
     },
     {
       "body": "eris",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.96,
       "source": {
         "path": "articles.santos-sanz-2012-eris.albedoOf.0.value",
         "url": "https://arxiv.org/abs/1202.1481"
       },
-      "texture": "public/assets/textures/eris/eris_surface_1k.jpg",
-      "textureMeanLuminance": 0.37414,
-      "gain": 1.28295
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.0",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.48187,
+      "gain": 0.99613
     },
     {
       "body": "haumea",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.51,
       "source": {
         "path": "articles.ortiz-2017-haumea.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2006.03113"
       },
-      "texture": "public/assets/textures/haumea/haumea_surface_1k.jpg",
-      "textureMeanLuminance": 0.3045,
-      "gain": 0.83743
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.1",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.25444,
+      "gain": 1.00219
+    },
+    {
+      "body": "hiiaka",
+      "rule": "plain",
+      "albedo": 0.76,
+      "source": {
+        "path": "articles.fernandez-valenzuela-2025-hiiaka.albedoOf.0.value",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12686452&retmode=xml"
+      },
+      "tintLuminance": 0.25444,
+      "gain": 1.49346
+    },
+    {
+      "body": "namaka",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
     },
     {
       "body": "makemake",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.81,
       "source": {
         "path": "articles.brown-2013-makemake.albedoOf.0.value",
         "url": "https://arxiv.org/abs/1304.1041"
       },
-      "texture": "public/assets/textures/makemake/makemake_surface_1k.jpg",
-      "textureMeanLuminance": 0.32419,
-      "gain": 1.24927
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.2",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.40428,
+      "gain": 1.00177
     },
     {
       "body": "orcus",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.28,
       "source": {
         "path": "articles.brown-2010-orcus.albedoOf.0.value",
         "url": "https://arxiv.org/abs/0910.4784"
       },
-      "texture": "public/assets/textures/orcus/orcus_surface_1k.jpg",
-      "textureMeanLuminance": 0.53434,
-      "gain": 0.26201
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.3",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.13944,
+      "gain": 1.00398
     },
     {
       "body": "quaoar",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.125,
       "source": {
         "path": "articles.margoti-2026-quaoar.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2607.06450"
       },
-      "texture": "public/assets/textures/quaoar/quaoar_surface_1k.jpg",
-      "textureMeanLuminance": 0.2528,
-      "gain": 0.24723
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.4",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.06255,
+      "gain": 0.99913
     },
     {
       "body": "gonggong",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.14,
       "source": {
         "path": "articles.kiss-2019-gonggong-table3.albedoOf.0.value",
         "url": "https://arxiv.org/abs/1903.05439"
       },
-      "texture": "public/assets/textures/gonggong/gonggong_surface_1k.jpg",
-      "textureMeanLuminance": 0.20423,
-      "gain": 0.34276
+      "colourSource": {
+        "path": "articles.kiss-2017-gonggong.colourOf.0",
+        "url": "https://arxiv.org/abs/1703.01407"
+      },
+      "tintLuminance": 0.07056,
+      "gain": 0.99202
     },
     {
       "body": "sedna",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.32,
       "source": {
         "path": "articles.pal-2012-sedna.albedoOf.0.value",
         "url": "https://arxiv.org/abs/1204.0899"
       },
-      "texture": "public/assets/textures/sedna/sedna_surface_1k.jpg",
-      "textureMeanLuminance": 0.1593,
-      "gain": 1.00439
+      "colourSource": {
+        "path": "articles.fernandez-valenzuela-2021-colours.colourOf.5",
+        "url": "https://arxiv.org/abs/2011.07121"
+      },
+      "tintLuminance": 0.16002,
+      "gain": 0.99985
     },
     {
       "body": "halley",

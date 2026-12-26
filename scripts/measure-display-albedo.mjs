@@ -26,6 +26,7 @@ import { DISPLAY_PER_ALBEDO as BAKED_PER_ALBEDO } from './display-albedo.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src/config/displayAlbedo.json');
+const RELIEF_OUT = join(ROOT, 'src/config/imaginedRelief.json');
 const write = process.argv.includes('--write');
 const check = process.argv.includes('--check');
 
@@ -40,8 +41,10 @@ const loader = await createServer({
 });
 const load = (path) => loader.ssrLoadModule(path);
 const { CELESTIAL_CONFIG } = await load('/src/config/bodies.ts');
-const { allBodies, texturePath } = await load('/src/config/catalog.ts');
+const { allBodies, texturePath, imaginedReliefPath, IMAGINED_RELIEF_QUALITY } =
+  await load('/src/config/catalog.ts');
 const rule = await load('/src/core/displayAlbedo.ts');
+const { measuredTint } = await load('/src/core/measuredColour.ts');
 await loader.close();
 
 const snapshot = JSON.parse(
@@ -104,6 +107,19 @@ function publishedAlbedo(body) {
   return null;
 }
 
+/** La couleur publiée d'un corps (B-V, V-R) et son article, ou `null`. */
+function publishedColour(name) {
+  for (const [id, article] of Object.entries(snapshot.articles ?? {})) {
+    const at = (article.colourOf ?? []).findIndex((c) => c.body === name);
+    if (at >= 0)
+      return {
+        ...article.colourOf[at],
+        source: { path: `articles.${id}.colourOf.${at}`, url: article.url },
+      };
+  }
+  return null;
+}
+
 /** La preuve d'une atmosphère, citée, ou `undefined`. */
 function atmosphereEvidence(name, config, layers) {
   if (config.atmosphereColor !== undefined || layers.includes('atmosphere'))
@@ -118,6 +134,27 @@ function atmosphereEvidence(name, config, layers) {
   if (quoted) return `« ${quoted.verifiedQuotes[0]} », ${quoted.url}`;
   return undefined;
 }
+
+/** Luminance linéaire moyenne de chaque relief imaginé : `components/celestial/imaginedRelief.ts` la ramène à la teinte mesurée. */
+const relief = {};
+for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
+  if (!config.imaginedRelief) continue;
+  const file = `public/assets/textures/${imaginedReliefPath(name)}_${IMAGINED_RELIEF_QUALITY}.jpg`;
+  const { data, info } = await sharp(join(ROOT, file))
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  relief[name] = round(
+    rule.meanLinearLuminance(
+      data,
+      info.width,
+      info.height,
+      info.channels,
+      false
+    )
+  );
+}
+const reliefText = `${JSON.stringify(relief, null, 2)}\n`;
 
 const ORDER = ['1k', '2k', '4k', '8k'];
 const rows = [];
@@ -149,6 +186,14 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
     // Une teinte unie : la même règle, sur une « texture » d'un seul pixel.
     const { value, path, url } = publishedAlbedo(name);
     const c = config.fallbackColor;
+    const colour = publishedColour(name);
+    if (colour) {
+      const tint = measuredTint(colour, publishedColour('sun'), value);
+      if (tint !== c)
+        throw new Error(
+          `${name} : sa couleur mesurée donne fallbackColor 0x${tint.toString(16).padStart(6, '0')}, la fiche dit 0x${c.toString(16).padStart(6, '0')}`
+        );
+    }
     const mean = rule.meanLinearLuminance(
       [(c >> 16) & 255, (c >> 8) & 255, c & 255],
       1,
@@ -162,6 +207,7 @@ for (const { name, config } of allBodies(CELESTIAL_CONFIG)) {
       albedo: value,
       source: { path, url },
       ...(MEASURED_WITH[name] ? { measuredWith: MEASURED_WITH[name] } : {}),
+      ...(colour ? { colourSource: colour.source } : {}),
       tintLuminance: round(mean),
       gain: round(rule.displayGain(value, mean)),
     });
@@ -274,15 +320,19 @@ for (const r of rows)
 
 if (check) {
   const shipped = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
-  if (shipped !== text) {
+  const shippedRelief = existsSync(RELIEF_OUT)
+    ? readFileSync(RELIEF_OUT, 'utf8')
+    : '';
+  if (shipped !== text || shippedRelief !== reliefText) {
     console.error(
-      '\nsrc/config/displayAlbedo.json a DÉRIVÉ : relancer avec --write'
+      '\nsrc/config/displayAlbedo.json ou imaginedRelief.json a DÉRIVÉ : relancer avec --write'
     );
     process.exit(1);
   }
   console.log('\ntable à jour');
 } else if (write) {
   writeFileSync(OUT, text);
+  writeFileSync(RELIEF_OUT, reliefText);
   console.log(
     `\nécrit : ${rows.length} corps dans src/config/displayAlbedo.json`
   );

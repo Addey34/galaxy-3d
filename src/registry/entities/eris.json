@@ -20,11 +20,8 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0x91bce6",
-    "surfaceResolutions": [
-      "4k",
-      "2k",
-      "1k"
-    ],
+    "fallbackColor": "0xbcb8b2",
+    "imaginedRelief": true,
     "visualRadius": 0.183,
     "description": {
       "en": "More massive than Pluto. Its discovery in 2005 forced astronomers to define what a planet is, and cost Pluto its status. It roams up to three times farther from the Sun than Pluto.",

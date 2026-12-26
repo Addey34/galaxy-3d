@@ -1,0 +1,161 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "hiiaka",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Hiʻiaka",
+      "fr": "Hiʻiaka",
+      "es": "Hiʻiaka",
+      "pt-BR": "Hiʻiaka"
+    },
+    "radius": 0.06,
+    "rotationSpeed": {
+      "$rotationHours": 9.68
+    },
+    "orbitalColor": "0xe5b8a6",
+    "fallbackColor": "0x8a8a8b",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 49381
+      },
+      "eccentricity": 0.05943,
+      "inclinationRad": {
+        "$deg": 77.2071
+      },
+      "ascendingNodeRad": {
+        "$deg": 13.1186
+      },
+      "argPerihelionRad": {
+        "$deg": 102.0135
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 150.7347
+      },
+      "epoch": {
+        "$date": "2008-05-28T12:00:00.000Z"
+      },
+      "periodDays": 49.033009,
+      "precession": {
+        "poleLongitudeRad": {
+          "$deg": 283.0611
+        },
+        "poleLatitudeRad": {
+          "$deg": 13.1563
+        },
+        "nodeRadPerYear": {
+          "$deg": 4.5641
+        },
+        "periapsisRadPerYear": {
+          "$deg": -4.4446
+        }
+      }
+    },
+    "publishedOrbit": {
+      "article": "Proudfoot et al. 2024",
+      "from": "2005-01-01",
+      "to": "2029-12-31",
+      "meanKm": 309
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The larger of Haumea’s two known moons, found in 2005. In April 2021 it passed in front of a star, which gave its shape: an egg about 480 by 360 by 290 kilometres, turning on itself in under ten hours while it takes 49 days to go around Haumea. It reflects about three quarters of the light it receives and may be a piece of Haumea’s icy mantle.",
+        "fr": "La plus grande des deux lunes connues d’Hauméa, trouvée en 2005. En avril 2021 elle est passée devant une étoile, ce qui a donné sa forme : un œuf d’environ 480 kilomètres sur 360 et 290, qui tourne sur lui-même en moins de dix heures alors qu’il met 49 jours à faire le tour d’Hauméa. Elle renvoie environ les trois quarts de la lumière qu’elle reçoit et pourrait être un morceau du manteau de glace d’Hauméa.",
+        "es": "La mayor de las dos lunas conocidas de Haumea, hallada en 2005. En abril de 2021 pasó por delante de una estrella, lo que dio su forma: un huevo de unos 480 por 360 por 290 kilómetros, que gira sobre sí mismo en menos de diez horas mientras tarda 49 días en rodear a Haumea. Devuelve unas tres cuartas partes de la luz que recibe y podría ser un pedazo del manto helado de Haumea.",
+        "pt-BR": "A maior das duas luas conhecidas de Haumea, encontrada em 2005. Em abril de 2021 passou na frente de uma estrela, o que deu a sua forma: um ovo de cerca de 480 por 360 por 290 quilômetros, que gira sobre si mesmo em menos de dez horas enquanto leva 49 dias para dar a volta em Haumea. Devolve cerca de três quartos da luz que recebe e pode ser um pedaço do manto de gelo de Haumea."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Hi%CA%BBiaka_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Hi%CA%BBiaka_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Hi%CA%BBiaka_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Hi%CA%BBiaka"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.6,
+      "explo": {
+        "$cameraFromRadiusKm": 185
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 370
+      },
+      "source": "fernandez-valenzuela-2025-hiiaka",
+      "method": "derived",
+      "uncertainty": 10,
+      "detail": "radiusFromVolumeDiameter"
+    },
+    "massKg": {
+      "value": 1.213e+19,
+      "source": "proudfoot-2024-haumea",
+      "method": "measured",
+      "uncertainty": 3.22e+18
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity has no single value on a body this elongated, and its mass is known only to within about a quarter.",
+        "fr": "La gravité de surface n’a pas de valeur unique sur un corps aussi allongé, et sa masse n’est connue qu’à un quart près environ.",
+        "es": "La gravedad en la superficie no tiene un valor único en un cuerpo tan alargado, y su masa solo se conoce con un margen de aproximadamente una cuarta parte.",
+        "pt-BR": "A gravidade na superfície não tem um valor único num corpo tão alongado, e a sua massa só é conhecida com uma margem de cerca de um quarto."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has not been measured directly: the occultation of 2021 only shows that it is compatible with Haumea’s.",
+        "fr": "Son axe de rotation n’a pas été mesuré directement : l’occultation de 2021 montre seulement qu’il est compatible avec celui d’Hauméa.",
+        "es": "Su eje de rotación no se ha medido directamente: la ocultación de 2021 solo muestra que es compatible con el de Haumea.",
+        "pt-BR": "O seu eixo de rotação não foi medido diretamente: a ocultação de 2021 mostra apenas que ele é compatível com o de Haumea."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 49371
+      },
+      "source": "proudfoot-2024-haumea",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 45
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 49.0308,
+      "source": "proudfoot-2024-haumea",
+      "method": "derived",
+      "detail": "siderealPeriodFromEphemeris"
+    },
+    "rotationPeriod": {
+      "source": "fernandez-valenzuela-2025-hiiaka",
+      "method": "measured",
+      "uncertainty": 0.02
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur la table de positions de Proudfoot et al. 2024 (Horizons ne sert pas cette lune) ; `src/config/publishedOrbits.test.ts` les confronte au fichier et aux positions publiées. `periodDays` va d'un péricentre au suivant ; la période de la fiche est sidérale.",
+    "facts.axialTilt": "Valeur de TRAVAIL : l'axe dessiné vient de `articleShapes` (celui d'Hauméa).",
+    "facts.massKg": "L'article de l'occultation préfère 16 ± 2 x 10^18 kg, une valeur qui suppose un J2 de 0,16 pour Hauméa ; celle-ci sort de l'ajustement qui donne l'orbite."
+  }
+}

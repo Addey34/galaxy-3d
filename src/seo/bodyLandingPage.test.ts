@@ -378,20 +378,23 @@ describe('vignette de partage', () => {
     expect(visual.ring).toBe(null);
   });
 
-  it('n’attribue un anneau qu’à Saturne, avec les rayons DU CATALOGUE', () => {
+  it('n’attribue un anneau qu’à Saturne et à Hauméa, avec les rayons DU CATALOGUE', () => {
     // Les rayons ne doivent jamais être écrits dans le code de la vignette : la scène 3D et
     // l'image de partage doivent décrire le même objet. Si le catalogue change l'étendue de
     // l'anneau, la vignette suit sans qu'on y touche.
     const ringed = pages.filter((p) => p.visual.ring !== null);
-    expect(ringed.map((p) => p.slug)).toEqual(['saturn']);
-    const saturn = flattenBodies(CELESTIAL_CONFIG).get('saturn');
-    expect(ringed[0]?.visual.ring?.innerRadius).toBe(saturn?.ring?.innerRadius);
-    expect(ringed[0]?.visual.ring?.outerRadius).toBe(saturn?.ring?.outerRadius);
-    // Et le profil est celui que la scène mesure, pas une image à part.
-    expect(ringed[0]?.visual.ring).toMatchObject({
-      profile: 'saturn',
-      radiusKm: 60268,
-    });
+    expect(ringed.map((p) => p.slug).sort()).toEqual(['haumea', 'saturn']);
+    const bodies = flattenBodies(CELESTIAL_CONFIG);
+    for (const { body, visual } of ringed) {
+      const { ring, realData } = bodies.get(body)!;
+      expect(visual.ring).toEqual({
+        // Le profil est celui que la scène mesure, pas une image à part.
+        profile: body,
+        radiusKm: realData!.radiusKm,
+        innerRadius: ring!.innerRadius,
+        outerRadius: ring!.outerRadius,
+      });
+    }
   });
 
   it('garde l’anneau dans le cadre, à gauche du texte', () => {

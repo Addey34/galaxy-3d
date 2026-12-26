@@ -261,20 +261,6 @@
       "bytes": 10198079
     },
     {
-      "body": "eris",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k",
-        "4k"
-      ],
-      "detail": {
-        "2k": 0.14883,
-        "4k": 0.1288
-      },
-      "bytes": 2761017
-    },
-    {
       "body": "eros",
       "layer": "surface",
       "shipped": [
@@ -335,18 +321,6 @@
       "bytes": 216162
     },
     {
-      "body": "gonggong",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.08414
-      },
-      "bytes": 345272
-    },
-    {
       "body": "halley",
       "layer": "surface",
       "shipped": [
@@ -371,20 +345,6 @@
         "2k": 0.03162
       },
       "bytes": 134554
-    },
-    {
-      "body": "haumea",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k",
-        "4k"
-      ],
-      "detail": {
-        "2k": 0.08132,
-        "4k": 0.05126
-      },
-      "bytes": 2355269
     },
     {
       "body": "hydra",
@@ -545,20 +505,6 @@
       "bytes": 87963
     },
     {
-      "body": "makemake",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k",
-        "4k"
-      ],
-      "detail": {
-        "2k": 0.10403,
-        "4k": 0.07943
-      },
-      "bytes": 2702886
-    },
-    {
       "body": "mars",
       "layer": "surface",
       "shipped": [
@@ -665,18 +611,6 @@
       "bytes": 6516
     },
     {
-      "body": "nereid",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.06208
-      },
-      "bytes": 481466
-    },
-    {
       "body": "nix",
       "layer": "surface",
       "shipped": [
@@ -697,18 +631,6 @@
       ],
       "detail": {},
       "bytes": 10511
-    },
-    {
-      "body": "orcus",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.41371
-      },
-      "bytes": 539009
     },
     {
       "body": "pallas",
@@ -768,18 +690,6 @@
       "bytes": 345398
     },
     {
-      "body": "quaoar",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.2788
-      },
-      "bytes": 398966
-    },
-    {
       "body": "rhea",
       "layer": "surface",
       "shipped": [
@@ -833,18 +743,6 @@
       ],
       "detail": {},
       "bytes": 17089
-    },
-    {
-      "body": "sedna",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.50253
-      },
-      "bytes": 286272
     },
     {
       "body": "stars",

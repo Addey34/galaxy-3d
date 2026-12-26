@@ -549,6 +549,8 @@ export const es: Record<MessageKey, string> = {
   'position.error':
     'Diferencia media medida con JPL Horizons: {distance} ({from}–{to})',
   'position.error.none': 'Diferencia con JPL Horizons no medida en esta fecha',
+  'position.error.published':
+    'Diferencia media con las posiciones de {article}: {distance} ({from} a {to})',
   'position.offset':
     'Es decir, {times} veces su diámetro: en esta fecha, el cuerpo se dibuja fuera de su lugar real.',
   'weather.wind.note':
@@ -582,6 +584,10 @@ export const es: Record<MessageKey, string> = {
     'El resto, sombras y zonas polares, se completa a partir de sus bordes, sin detalle inventado.',
   'bi.surfaceNote.halfShape':
     '{probe} solo vio un lado de este mundo, durante su sobrevuelo del {date}. La parte lisa no es una forma medida: el modelo publicado pone ahí una esfera.',
+  'bi.surfaceNote.plain':
+    'Galaxy no tiene mapa de este suelo: se muestra con un tono uniforme, sin detalle inventado.',
+  'bi.surfaceNote.measured':
+    'Galaxy no tiene mapa de este suelo: se muestra con el color medido desde la Tierra, un tono uniforme sin detalle inventado.',
   'bi.surfaceNote.filled':
     'Las latitudes que no cubre se completan con el color medio medido de sus bordes, sin detalle inventado.',
   'bi.color.dated': 'Color: {nature}, {date}',

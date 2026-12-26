@@ -14,8 +14,9 @@ import { COLOR_NATURES, productSchema } from './product';
  * infrarouge : sans ce champ, rien ne le disait au visiteur. Le test échoue pour tout corps dont
  * la couche `surface` est livrée sans `colorNature`, et nomme les corps.
  */
+// Un relief imaginé (`onRequest`) n'est pas la surface d'office : la fiche dit alors la teinte mesurée.
 const surfaces = TEXTURE_PRODUCTS.filter(
-  (p) => p.shipped && p.layer === 'surface'
+  (p) => p.shipped && p.layer === 'surface' && !p.onRequest
 );
 
 describe('colorNature des surfaces livrées', () => {

@@ -1,12 +1,14 @@
 /**
- * Les anneaux de Saturne, rendus depuis des MESURES. Morceau chargé à la demande (import dynamique depuis
- * `CelestialObject`). Il se chaîne sur le matériau de `createRingMaterial` et sur celui de la surface :
+ * Les anneaux rendus depuis des MESURES (`config/measuredRing` : Saturne, Hauméa). Morceau chargé à la demande (import dynamique
+ * depuis `CelestialObject`). Il se chaîne sur le matériau de `createRingMaterial` et sur celui de la surface :
  *
- *  - l'anneau : opacité mesurée par Voyager 2 (`ringProfileSaturn.json`), albédo calé sur Hubble (`ringPhotometry`),
- *    lumière de `core/denseRing` calculée à chaque fragment. La face éclairée est claire ; l'autre ne laisse passer que
- *    ce que l'anneau diffuse, donc B y devient sombre et la division de Cassini claire. L'ombre du globe est celle de
- *    l'ellipsoïde aplati, avec la pénombre du Soleil ;
+ *  - l'anneau : opacité et albédo mesurés, lumière de `core/denseRing` calculée à chaque fragment. La face éclairée est claire ;
+ *    l'autre ne laisse passer que ce que l'anneau diffuse, donc B y devient sombre et la division de Cassini claire. L'ombre du
+ *    globe est celle de son ellipsoïde, qui tourne (Hauméa a trois axes inégaux), avec la pénombre du Soleil ;
  *  - le globe : l'ombre des anneaux, exp(-tau / mu0) là où le rayon vers le Soleil les traverse.
+ *
+ * Tout se calcule dans le repère PROPRE de l'anneau ou du globe, et les directions dans celui de la vue : à 43 UA, une position du
+ * monde en simple précision est fausse d'un demi-rayon d'Hauméa.
  *
  * Étalonnage : comme `dustRing`, I/F = 1 vaut intensité du Soleil / pi, multiplié ici par le rapport d'affichage du globe.
  */
@@ -17,21 +19,24 @@ import {
   getRingShadowUniforms,
 } from '@/config/layerConfig';
 import { measuredRing, type MeasuredRing } from '@/config/measuredRing';
-import { GLOBE_DISPLAY_RATIO } from '@/config/ringPhotometry';
+import type { Figure } from '@/core/ellipsoid';
 import {
   PHASE_EXPONENT,
   phaseNormalisation,
   profileSpan,
 } from '@/core/denseRing';
 
-/** Demi-angle sous lequel Saturne voit le Soleil (696 000 km à 9,58 UA) : largeur de la pénombre. */
-const SUN_HALF_ANGLE = 696_000 / (9.58 * 149_597_871);
-
 export interface DenseRing {
-  /** À appeler à chaque image : l'orientation du plan de l'anneau. */
+  /** À appeler à chaque image : l'orientation de l'anneau, du globe et du Soleil. */
   update(): void;
+  /** Vue assistée : la lumière de l'anneau multipliée par `assistedGain`. */
+  readonly assistedGain: number;
+  setAssisted(on: boolean): void;
   dispose(): void;
 }
+
+/** Aide d'instrument, jamais un rendu physique : l'anneau d'Hauméa ne renvoie que 4 % de la lumière qu'il reçoit. */
+const ASSISTED_GAIN = 10;
 
 export interface DenseRingBody {
   ring: THREE.Mesh;
@@ -39,8 +44,8 @@ export interface DenseRingBody {
   /** Rayon de la géométrie : le rayon équatorial, en unités locales. */
   radius: number;
   radiusKm: number;
-  /** Rayon équatorial sur rayon polaire : 1 pour une sphère. */
-  flattening: number;
+  /** L'ellipsoïde du globe, en rayons de la fiche, ou `null` pour une sphère. */
+  figure: Figure | null;
 }
 
 /** Albédo (rouge, vert, bleu) et transmission normale, un texel par pas du profil. */
@@ -63,7 +68,6 @@ export function denseRingTexels({
 const COMMON_GLSL = `
 uniform sampler2D uDenseProfile;
 uniform vec2 uDenseSpan;
-uniform vec3 uDenseNormal;
 // Albedo et transmission normale au rayon r (en rayons de la planete) ; hors du profil, rien.
 vec4 denseRingAt( float r ) {
   float u = ( r - uDenseSpan.x ) / ( uDenseSpan.y - uDenseSpan.x );
@@ -74,12 +78,13 @@ vec4 denseRingAt( float r ) {
 const RING_LIGHT_GLSL = `{
   vec4 ringTexel = denseRingAt( length( vDenseLocal ) / uDenseRadius );
   float tau = - log( max( ringTexel.a, 0.0039 ) );
-  vec3 toCam = normalize( cameraPosition - vRingWorldPos );
-  float cosE = dot( toCam, uDenseNormal );
-  float cosI = dot( uRingSunDir, uDenseNormal );
+  vec3 toCam = normalize( vViewPosition );
+  float cosE = dot( toCam, ( viewMatrix * vec4( uDenseNormal, 0.0 ) ).xyz );
+  // Dans le repere de l'anneau, son plan est z = 0.
+  float cosI = uDenseSun.z;
   float mu = max( abs( cosE ), 1e-3 );
   float mu0 = max( abs( cosI ), 1e-4 );
-  float phase = acos( clamp( dot( uRingSunDir, toCam ), -1.0, 1.0 ) );
+  float phase = acos( clamp( dot( ( viewMatrix * vec4( uRingSunDir, 0.0 ) ).xyz, toCam ), -1.0, 1.0 ) );
   float scattered = 0.25 * uDensePhase.x * pow( max( PI - phase, 0.0 ), uDensePhase.y );
   float geometric;
   if ( cosE * cosI > 0.0 ) {
@@ -91,12 +96,12 @@ const RING_LIGHT_GLSL = `{
       : mu0 / gap * ( exp( - tau / mu ) - exp( - tau / mu0 ) );
   }
   float opacityToEye = 1.0 - exp( - tau / mu );
-  // Ombre du globe APLATI : le pole est etire pour en refaire une sphere (le plan des anneaux ne bouge pas).
-  vec3 p = ( vRingWorldPos - uRingPlanetCenter ) / uRingPlanetRadius;
-  vec3 s = normalize( uRingSunDir + uDenseNormal * cosI * ( uDenseFlattening - 1.0 ) );
+  // Ombre du globe : l'ellipsoide, ramene avec le reste a une sphere de rayon 1.
+  vec3 p = uDenseToSphere * vec3( vDenseLocal / uDenseRadius, 0.0 );
+  vec3 s = normalize( uDenseToSphere * uDenseSun );
   float along = dot( p, s );
   float across = length( p - along * s );
-  float blur = max( - along * ${SUN_HALF_ANGLE.toExponential(4)}, fwidth( across ) );
+  float blur = max( - along * uDenseSunHalfAngle, fwidth( across ) );
   float sunlit = along < 0.0 ? smoothstep( 1.0 - blur, 1.0 + blur, across ) : 1.0;
   // La fusion multiplie par l'opacite : on ecrit la luminance de la matiere, pas celle du melange.
   outgoingLight = uDenseSunLight * ringTexel.rgb * scattered * geometric * sunlit
@@ -106,13 +111,13 @@ const RING_LIGHT_GLSL = `{
 #include <opaque_fragment>`;
 
 const GLOBE_SHADOW_GLSL = `{
-  vec3 p = ( vDenseWorld - uRingPlanetCenter ) / uRingPlanetRadius;
-  float cosI = dot( uRingSunDir, uDenseNormal );
-  float toPlane = - dot( p, uDenseNormal ) / ( abs( cosI ) < 1e-4 ? 1e-4 : cosI );
+  vec3 p = vDenseLocal / uDenseRadius;
+  float cosI = dot( uDenseGlobeSun, uDenseGlobeNormal );
+  float toPlane = - dot( p, uDenseGlobeNormal ) / ( abs( cosI ) < 1e-4 ? 1e-4 : cosI );
   if ( toPlane > 0.0 ) {
-    float shade = pow( denseRingAt( length( p + toPlane * uRingSunDir ) ).a, 1.0 / max( abs( cosI ), 1e-4 ) );
+    float shade = pow( denseRingAt( length( p + toPlane * uDenseGlobeSun ) ).a, 1.0 / max( abs( cosI ), 1e-4 ) );
     // Rien cote nuit : la planete y cache deja le Soleil, et l'eclairage de lecture doit rester uni.
-    outgoingLight *= mix( 1.0, shade, smoothstep( - 0.3, 0.0, dot( normalize( p ), uRingSunDir ) ) );
+    outgoingLight *= mix( 1.0, shade, smoothstep( - 0.3, 0.0, dot( normalize( p ), uDenseGlobeSun ) ) );
   }
 }
 #include <opaque_fragment>`;
@@ -143,7 +148,6 @@ export function applyDenseRing(id: string, body: DenseRingBody): DenseRing {
   const material = body.ring.material as THREE.MeshStandardMaterial;
   const shadow = getRingShadowUniforms(material);
   if (!shadow) throw new Error('matériau sans ombre d’anneau');
-  const normal = { value: new THREE.Vector3(0, 1, 0) };
   const shared = {
     uDenseProfile: { value: texture },
     uDenseSpan: {
@@ -152,23 +156,32 @@ export function applyDenseRing(id: string, body: DenseRingBody): DenseRing {
         outerKm / body.radiusKm
       ),
     },
-    uDenseNormal: normal,
+    uDenseRadius: { value: body.radius },
   };
   const reference =
-    (LIGHTING_SETTINGS.sun.intensity / Math.PI) * GLOBE_DISPLAY_RATIO;
+    (LIGHTING_SETTINGS.sun.intensity / Math.PI) * measured.displayRatio;
   const sun = new THREE.Color(LIGHTING_SETTINGS.sun.color);
+  const light = new THREE.Vector3(sun.r, sun.g, sun.b);
   const own = {
-    uDenseRadius: { value: body.radius },
-    uDenseFlattening: { value: body.flattening },
+    /** Pôle de l'anneau, dans le monde. */
+    uDenseNormal: { value: new THREE.Vector3(0, 1, 0) },
+    /** Direction du Soleil dans le repère de l'anneau. */
+    uDenseSun: { value: new THREE.Vector3(0, 0, 1) },
+    /** Du repère de l'anneau à celui où l'ellipsoïde du globe est une sphère de rayon 1. */
+    uDenseToSphere: { value: new THREE.Matrix3() },
+    uDenseSunHalfAngle: { value: measured.sunHalfAngle },
     uDensePhase: {
       value: new THREE.Vector2(
         phaseNormalisation(PHASE_EXPONENT),
         PHASE_EXPONENT
       ),
     },
-    uDenseSunLight: {
-      value: new THREE.Vector3(sun.r, sun.g, sun.b).multiplyScalar(reference),
-    },
+    uDenseSunLight: { value: light.clone().multiplyScalar(reference) },
+  };
+  /** Les mêmes directions, dans le repère du globe. */
+  const globe = {
+    uDenseGlobeSun: { value: new THREE.Vector3(0, 0, 1) },
+    uDenseGlobeNormal: { value: new THREE.Vector3(0, 1, 0) },
   };
 
   chainOnBeforeCompile(material, (shader) => {
@@ -189,7 +202,10 @@ export function applyDenseRing(id: string, body: DenseRingBody): DenseRing {
         `#include <common>
 varying vec2 vDenseLocal;
 uniform float uDenseRadius;
-uniform float uDenseFlattening;
+uniform vec3 uDenseNormal;
+uniform vec3 uDenseSun;
+uniform mat3 uDenseToSphere;
+uniform float uDenseSunHalfAngle;
 uniform vec2 uDensePhase;
 uniform vec3 uDenseSunLight;${COMMON_GLSL}`
       ),
@@ -197,7 +213,7 @@ uniform vec3 uDenseSunLight;${COMMON_GLSL}`
       RING_LIGHT_GLSL
     );
   });
-  material.customProgramCacheKey = () => 'shadow-aware-ring-dense-v1';
+  material.customProgramCacheKey = () => 'shadow-aware-ring-dense-v2';
   material.opacity = 1;
   material.depthWrite = false;
   // Un disque plat ne se recouvre pas lui-même : une passe, un programme.
@@ -208,29 +224,25 @@ uniform vec3 uDenseSunLight;${COMMON_GLSL}`
   if (surface instanceof THREE.MeshStandardMaterial) {
     const key = surface.customProgramCacheKey.bind(surface);
     chainOnBeforeCompile(surface, (shader) => {
-      Object.assign(shader.uniforms, shared, {
-        uRingSunDir: shadow.sunDirection,
-        uRingPlanetCenter: shadow.planetCenter,
-        uRingPlanetRadius: shadow.planetRadius,
-      });
+      Object.assign(shader.uniforms, shared, globe);
       shader.vertexShader = patch(
         patch(
           shader.vertexShader,
           '#include <common>',
-          '#include <common>\nvarying vec3 vDenseWorld;'
+          '#include <common>\nvarying vec3 vDenseLocal;'
         ),
         '#include <project_vertex>',
-        '#include <project_vertex>\n\tvDenseWorld = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;'
+        '#include <project_vertex>\n\tvDenseLocal = transformed;'
       );
       shader.fragmentShader = patch(
         patch(
           shader.fragmentShader,
           '#include <common>',
           `#include <common>
-varying vec3 vDenseWorld;
-uniform vec3 uRingSunDir;
-uniform vec3 uRingPlanetCenter;
-uniform float uRingPlanetRadius;${COMMON_GLSL}`
+varying vec3 vDenseLocal;
+uniform float uDenseRadius;
+uniform vec3 uDenseGlobeSun;
+uniform vec3 uDenseGlobeNormal;${COMMON_GLSL}`
         ),
         '#include <opaque_fragment>',
         GLOBE_SHADOW_GLSL
@@ -240,9 +252,40 @@ uniform float uRingPlanetRadius;${COMMON_GLSL}`
     surface.needsUpdate = true;
   }
 
+  const ringTurn = new THREE.Quaternion();
+  const globeTurn = new THREE.Quaternion();
+  const toGlobe = new THREE.Matrix4();
+  // Le globe a son pôle sur Y (`createSphereGeometry`) : a sur X, c sur Y, b sur Z.
+  const { a, b, c } = body.figure ?? { a: 1, b: 1, c: 1 };
   return {
     update: () => {
-      body.ring.getWorldDirection(normal.value);
+      const sun = shadow.sunDirection.value;
+      const normal = own.uDenseNormal.value;
+      body.ring.getWorldDirection(normal);
+      body.ring.getWorldQuaternion(ringTurn).invert();
+      own.uDenseSun.value.copy(sun).applyQuaternion(ringTurn);
+      (body.surface ?? body.ring).getWorldQuaternion(globeTurn).invert();
+      globe.uDenseGlobeSun.value.copy(sun).applyQuaternion(globeTurn);
+      globe.uDenseGlobeNormal.value.copy(normal).applyQuaternion(globeTurn);
+      toGlobe.makeRotationFromQuaternion(globeTurn.multiply(ringTurn.invert()));
+      const m = toGlobe.elements;
+      own.uDenseToSphere.value.set(
+        m[0]! / a,
+        m[4]! / a,
+        m[8]! / a,
+        m[1]! / c,
+        m[5]! / c,
+        m[9]! / c,
+        m[2]! / b,
+        m[6]! / b,
+        m[10]! / b
+      );
+    },
+    assistedGain: ASSISTED_GAIN,
+    setAssisted: (on) => {
+      own.uDenseSunLight.value
+        .copy(light)
+        .multiplyScalar(reference * (on ? ASSISTED_GAIN : 1));
     },
     dispose: () => texture.dispose(),
   };

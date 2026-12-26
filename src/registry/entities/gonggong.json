@@ -20,11 +20,7 @@
     "barycentric": true,
     "kind": "dwarf",
     "color": "0xc25a3f",
-    "surfaceResolutions": [
-      "2k",
-      "1k"
-    ],
-    "fallbackColor": "0xc25a3f",
+    "fallbackColor": "0x5a4834",
     "visualRadius": 0.097,
     "description": {
       "en": "Named after the Chinese god of water and chaos, this reddish, methane-frosted world spins nearly on its side and shares a steeply tilted, eccentric orbit with its lone moon Xiangliu.",

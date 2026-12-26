@@ -16,7 +16,7 @@
       "$rotationHours": 11.594
     },
     "orbitalColor": "0x8c8c8c",
-    "fallbackColor": "0x8c8c8c",
+    "fallbackColor": "0x524f4d",
     "frame": "parentRelative",
     "rotationBody": "Neptune",
     "relativeEphemeris": {
@@ -41,12 +41,7 @@
         "$date": "2025-12-31T00:00:00.000Z"
       }
     },
-    "textureResolutions": {
-      "surface": [
-        "2k",
-        "1k"
-      ]
-    },
+    "textureResolutions": {},
     "realData": {
       "orbitalInclination": {
         "$deg": 5.060553241702044
@@ -140,6 +135,6 @@
   },
   "notes": {
     "relativeOrbitalElements": "JPL Horizons osculating elements, epoch 2000-01-01.5 TDB — cohérents avec la période réelle publiée (~360.13 j). Rotation NON verrouillée : 11.594 h, mesure bien déterminée par Kepler (2016) — sans lien avec sa période orbitale.",
-    "textureResolutions": "Aucune mosaïque photo globale contrôlée n'existe côté USGS pour Néréide (résolution Voyager 2 de ~43 km/pixel seulement — insuffisant pour une carte globale) — vérifié en direct (2026-08-26). Texture procédurale générée, avec un contraste hémisphérique doux approximant l'hémisphère sombre réel évoqué pour expliquer sa variabilité photométrique (Schaefer & Schaefer 2000)."
+    "textureResolutions": "Aucune carte n'existe : Voyager 2 ne l'a vue que de loin, à environ 43 km par pixel (vérifié à l'USGS le 2026-08-26). Teinte unie depuis le 2026-12-26, la texture procédurale ayant été retirée."
   }
 }

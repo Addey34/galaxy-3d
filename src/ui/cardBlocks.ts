@@ -20,6 +20,7 @@ import { setupCitiesBlock } from './citiesBlock';
 import type { CraftApproach, CraftOpener } from './craftAccess';
 import { setupCraftBlock } from './craftBlock';
 import { setupDiscoveryBlock } from './discoveryBlock';
+import { setupImaginedReliefBlock } from './imaginedReliefBlock';
 import { setupInstrumentsBlock } from './instrumentsBlock';
 import { setupLabBlock } from './labBlock';
 import { setupMissionJournalBlock } from './missionJournalBlock';
@@ -29,6 +30,7 @@ import type { ObservationActions } from './observationAccess';
 import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
 import { setupRingBlock } from './ringBlock';
+import { setupShapeOriginBlock } from './shapeOriginBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
 import { setupSurfaceMeasureBlock } from './surfaceMeasureBlock';
 
@@ -52,5 +54,7 @@ export function setupCardBlocks(
   setupPlacesBlock(api, bodyInfo);
   setupObservationBlock(api, bodyInfo, openCraft, observation);
   setupSurfaceEditionsBlock(api, bodyInfo);
+  setupImaginedReliefBlock(api, bodyInfo);
+  setupShapeOriginBlock(api, bodyInfo);
   setupSurfaceMeasureBlock(api, bodyInfo, observation);
 }

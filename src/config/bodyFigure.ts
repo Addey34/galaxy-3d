@@ -8,12 +8,13 @@
  * 60 268 km à l'équateur, 54 364 km au pôle).
  *
  * `null` veut dire « sphère », et c'est le cas de trois sortes de corps, chacun pour une raison
- * qui se lit ici : le noyau n'en publie pas les rayons (les petites lunes de Pluton n'y en ont
- * pas) ; il les publie égaux (la Lune, Ganymède) ; ou le
+ * qui se lit ici : ni le noyau ni un article relevé (`articleShapes.ts` : Hauméa) n'en publient les
+ * rayons ; il les publie égaux (la Lune, Ganymède) ; ou le
  * corps n'a pas de rayon de rendu. Un corps à modèle de forme garde sa figure : seule sa sphère de
  * REPLI la prend, et elle n'est vue que si le maillage n'arrive pas.
  */
 
+import { ARTICLE_SHAPES } from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import fitted from './fittedFigures.json';
 import type { Figure } from '@/core/ellipsoid';
@@ -26,11 +27,11 @@ const BODIES = (
   }
 ).naifRotation.bodies;
 
-/** Les trois rayons publiés (a, b, c), en km, ou `null` si le noyau n'en publie pas. */
+/** Les trois rayons publiés (a, b, c), en km, par le noyau ou par un article, ou `null`. */
 export function publishedRadiiKm(
   name: string
 ): readonly [number, number, number] | null {
-  const radii = BODIES[name]?.radiiKm;
+  const radii = (BODIES[name] ?? ARTICLE_SHAPES.get(name))?.radiiKm;
   if (!radii || radii.length !== 3) return null;
   return [radii[0]!, radii[1]!, radii[2]!];
 }

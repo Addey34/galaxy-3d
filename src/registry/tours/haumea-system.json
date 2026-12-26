@@ -1,0 +1,123 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "haumea-system",
+  "title": {
+    "en": "Haumea: an egg, a ring and two moons",
+    "fr": "Hauméa : un œuf, un anneau et deux lunes",
+    "es": "Haumea: un huevo, un anillo y dos lunas",
+    "pt-BR": "Haumea: um ovo, um anel e duas luas"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-26T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "haumea",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Haumea, a dwarf planet 50 times as far from the Sun as we are: sunlight takes almost 7 hours to reach it. It is not round. It is about 2,100 km long, 1,680 wide and 1,074 thick, like an egg. No spacecraft has been there: we know this because on 21 January 2017 it passed in front of a star, and telescopes timed its shadow.",
+        "fr": "Hauméa, une planète naine 50 fois plus loin du Soleil que nous : la lumière du Soleil met presque 7 heures à l’atteindre. Elle n’est pas ronde. Elle mesure environ 2 100 km de long, 1 680 de large et 1 074 d’épaisseur, comme un œuf. Aucune sonde n’y est allée : on le sait parce que le 21 janvier 2017 elle est passée devant une étoile, et que des télescopes ont chronométré son ombre.",
+        "es": "Haumea, un planeta enano 50 veces más lejos del Sol que nosotros: la luz del Sol tarda casi 7 horas en llegar. No es redonda. Mide unos 2 100 km de largo, 1 680 de ancho y 1 074 de grosor, como un huevo. Ninguna sonda ha ido allí: lo sabemos porque el 21 de enero de 2017 pasó por delante de una estrella y varios telescopios cronometraron su sombra.",
+        "pt-BR": "Haumea, um planeta anão 50 vezes mais longe do Sol do que nós: a luz do Sol leva quase 7 horas para chegar lá. Ela não é redonda. Mede cerca de 2.100 km de comprimento, 1.680 de largura e 1.074 de espessura, como um ovo. Nenhuma sonda foi até lá: sabemos disso porque em 21 de janeiro de 2017 ela passou na frente de uma estrela, e telescópios cronometraram a sua sombra."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1800
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Time now runs 1,800 times faster. Haumea turns on itself in 3 hours and 55 minutes; here that takes about eight seconds. This very fast spin is what stretched it.",
+        "fr": "Le temps passe maintenant 1 800 fois plus vite. Hauméa fait un tour sur elle-même en 3 heures et 55 minutes ; ici, cela prend environ huit secondes. C’est cette rotation très rapide qui l’a étirée.",
+        "es": "Ahora el tiempo pasa 1 800 veces más rápido. Haumea da una vuelta sobre sí misma en 3 horas y 55 minutos; aquí tarda unos ocho segundos. Esa rotación tan rápida es la que la ha estirado.",
+        "pt-BR": "Agora o tempo passa 1.800 vezes mais rápido. Haumea dá uma volta sobre si mesma em 3 horas e 55 minutos; aqui isso leva cerca de oito segundos. Foi essa rotação muito rápida que a esticou."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "haumea",
+      "distanceRadii": 10
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same star revealed a ring, 2,287 km from the centre and 70 km wide. It sends back very little light, and Galaxy shows it as dark as it is: look for a very thin line around Haumea. To see it better after the tour, tick “Brighten the ring” on its card.",
+        "fr": "La même étoile a révélé un anneau, à 2 287 km du centre et large de 70 km. Il renvoie très peu de lumière, et Galaxy le montre aussi sombre qu’il l’est : cherchez un trait très fin autour d’Hauméa. Pour mieux le voir après la visite, cochez « Éclaircir l’anneau » sur sa fiche.",
+        "es": "La misma estrella reveló un anillo, a 2 287 km del centro y de 70 km de ancho. Devuelve muy poca luz, y Galaxy lo muestra tan oscuro como es: busque una línea muy fina alrededor de Haumea. Para verlo mejor después de la visita, marque «Aclarar el anillo» en su ficha.",
+        "pt-BR": "A mesma estrela revelou um anel, a 2.287 km do centro e com 70 km de largura. Ele devolve muito pouca luz, e o Galaxy o mostra tão escuro quanto é: procure uma linha muito fina em volta de Haumea. Para vê-lo melhor depois da visita, marque “Clarear o anel” na sua ficha."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hiiaka",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hiʻiaka, the larger of its two moons: about 480 km long, 360 wide and 286 thick. It too hid a star, in April 2021, and that gave its shape. NASA’s JPL, where almost all of Galaxy’s positions come from, does not publish this one: Galaxy follows a 2024 study instead, to within about 300 km on average.",
+        "fr": "Hiʻiaka, la plus grande de ses deux lunes : environ 480 km de long, 360 de large et 286 d’épaisseur. Elle aussi a caché une étoile, en avril 2021, et cela a donné sa forme. Le JPL de la NASA, d’où viennent presque toutes les positions de Galaxy, ne publie pas la sienne : Galaxy suit donc une étude de 2024, à environ 300 km près en moyenne.",
+        "es": "Hiʻiaka, la mayor de sus dos lunas: unos 480 km de largo, 360 de ancho y 286 de grosor. También ocultó una estrella, en abril de 2021, y eso dio su forma. El JPL de la NASA, de donde vienen casi todas las posiciones de Galaxy, no publica la suya: Galaxy sigue un estudio de 2024, con una diferencia media de unos 300 km.",
+        "pt-BR": "Hiʻiaka, a maior das suas duas luas: cerca de 480 km de comprimento, 360 de largura e 286 de espessura. Ela também escondeu uma estrela, em abril de 2021, e isso deu a sua forma. O JPL da NASA, de onde vêm quase todas as posições do Galaxy, não publica a dela: o Galaxy segue um estudo de 2024, com uma diferença média de cerca de 300 km."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "haumea",
+      "from": "hiiaka",
+      "distanceRadii": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Haumea at its true size in the sky of Hiʻiaka, about 48,500 km away. It looks more than three times as wide as the full Moon in ours.",
+        "fr": "Hauméa à sa vraie taille dans le ciel de Hiʻiaka, à environ 48 500 km. Elle y paraît plus de trois fois plus large que la pleine Lune dans le nôtre.",
+        "es": "Haumea con su tamaño real en el cielo de Hiʻiaka, a unos 48 500 km. Allí parece más de tres veces más ancha que la luna llena en el nuestro.",
+        "pt-BR": "Haumea no seu tamanho real no céu de Hiʻiaka, a cerca de 48.500 km. Lá ela parece mais de três vezes mais larga que a lua cheia no nosso."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "namaka",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Namaka, the small one, 29,200 km from Haumea that day. Nobody knows its size: in March 2025 a single telescope saw it pass in front of a star, which only proves that it is at least about 83 km wide. Galaxy draws it as a plain ball 150 km across, an estimate. Its orbit keeps turning, once around in about 50 years, because Haumea is so flattened.",
+        "fr": "Namaka, la petite, à 29 200 km d’Hauméa ce jour-là. Personne ne connaît sa taille : en mars 2025, un seul télescope l’a vue passer devant une étoile, ce qui prouve seulement qu’elle fait au moins 83 km environ. Galaxy la dessine comme une simple boule de 150 km, une estimation. Son orbite pivote sans cesse, d’un tour en 50 ans environ, parce qu’Hauméa est très aplatie.",
+        "es": "Namaka, la pequeña, a 29 200 km de Haumea ese día. Nadie conoce su tamaño: en marzo de 2025 un solo telescopio la vio pasar por delante de una estrella, lo que solo prueba que mide al menos unos 83 km. Galaxy la dibuja como una simple bola de 150 km, una estimación. Su órbita gira sin cesar, una vuelta en unos 50 años, porque Haumea es muy achatada.",
+        "pt-BR": "Namaka, a pequena, a 29.200 km de Haumea naquele dia. Ninguém conhece o seu tamanho: em março de 2025 um único telescópio a viu passar na frente de uma estrela, o que só prova que ela tem pelo menos cerca de 83 km. O Galaxy a desenha como uma simples bola de 150 km, uma estimativa. A sua órbita gira sem parar, uma volta em cerca de 50 anos, porque Haumea é muito achatada."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the shape, axis and ring of Haumea and the shape of Hiʻiaka come from stars they hid; the distances are those of 26 December 2026. No image shows the ground of these worlds, so each is drawn in one plain tone. Which way Haumea spins is not known, nor which face Hiʻiaka shows.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : la forme, l’axe et l’anneau d’Hauméa et la forme de Hiʻiaka viennent d’étoiles qu’elles ont cachées ; les distances sont celles du 26 décembre 2026. Aucune image ne montre le sol de ces mondes : chacun est donc dessiné d’une seule teinte unie. On ne connaît ni le sens de rotation d’Hauméa, ni la face que montre Hiʻiaka.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: la forma, el eje y el anillo de Haumea y la forma de Hiʻiaka vienen de estrellas que ocultaron; las distancias son las del 26 de diciembre de 2026. Ninguna imagen muestra el suelo de estos mundos, así que cada uno se dibuja con un solo tono uniforme. No se sabe en qué sentido gira Haumea ni qué cara muestra Hiʻiaka.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: a forma, o eixo e o anel de Haumea e a forma de Hiʻiaka vêm de estrelas que elas esconderam; as distâncias são as de 26 de dezembro de 2026. Nenhuma imagem mostra o solo desses mundos, por isso cada um é desenhado em um único tom uniforme. Não se sabe em que sentido Haumea gira, nem que face Hiʻiaka mostra."
+      }
+    }
+  ]
+}
