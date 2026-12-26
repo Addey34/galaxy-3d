@@ -93,6 +93,7 @@ import type {
   TextureQuality,
 } from '@/types';
 import * as NightLightsShader from '@/shaders/NightLightsShader';
+import { meshRadiusAlong } from '@/core/meshRadius';
 import { loadShapeGltf } from './shapeModelLoader';
 import Logger from '@/utils/Logger';
 import type { DenseRing } from './denseRing';
@@ -248,6 +249,8 @@ export default class CelestialObject {
   // d'échelle), donc rien ne les libérerait sans cette référence. Disposés dans dispose().
   private _modelRoot: THREE.Group | null = null;
   private _modelMeshes: THREE.Mesh[] = [];
+  /** Les rayons déjà lus sur le modèle affiché, par latitude et longitude (`surfacePointToWorld`). */
+  private readonly _modelGround = new Map<string, number | null>();
   /** Vrai quand les maillages du modèle portent le matériau PARTAGÉ de la sphère (drapé). */
   private _modelDraped = false;
   /** Niveau du modèle affiché, et celui en cours de chargement (un seul à la fois). */
@@ -1017,6 +1020,24 @@ export default class CelestialObject {
     out = new THREE.Vector3()
   ): THREE.Vector3 {
     geographicToLocalDirection(latitudeDeg, longitudeDeg, out);
+    // Un modèle de forme EST le sol dessiné : le point se pose dessus, depuis l'origine de son fichier (`core/modelUv.ts`).
+    const model = this._modelMeshes[0];
+    if (model) {
+      const key = `${latitudeDeg}|${longitudeDeg}`;
+      let ground = this._modelGround.get(key);
+      if (ground === undefined) {
+        ground = meshRadiusAlong(
+          model.geometry.getAttribute('position').array,
+          model.geometry.index?.array ?? null,
+          out.x,
+          out.y,
+          out.z
+        );
+        this._modelGround.set(key, ground);
+      }
+      if (ground !== null)
+        return model.localToWorld(out.multiplyScalar(ground));
+    }
     // Sur l'ellipsoïde, pas sur la sphère : le marqueur tombe là où la surface est dessinée.
     const onFigure = this.figure
       ? figureRadius(this.figure, out.x, out.y, out.z)
@@ -2385,6 +2406,7 @@ export default class CelestialObject {
     }
     this._modelDraped = false;
     this._modelMeshes = [];
+    this._modelGround.clear();
     this._modelRoot?.removeFromParent();
     this._modelRoot = null;
     this._modelQuality = null;

@@ -154,7 +154,8 @@ function formatSiderealRotation(hours: number): string {
     const hour = t('unit.hour.short');
     return m ? `${h}${hour} ${m}${t('unit.minute.short')}` : `${h}${hour}`;
   }
-  return `${num(hours / 24)} ${t('unit.day.short')}`;
+  // Une décimale : Mercure tourne en 58,7 j et Donaldjohanson en 10,5, pas en 59 et 10.
+  return `${num(hours / 24, 1)} ${t('unit.day.short')}`;
 }
 
 function formatPeriod(days: number): string {

@@ -86,6 +86,14 @@ export const MIN_FEATURE_SIZE_PX = 24;
 export const MAX_FEATURE_LABELS = 40;
 
 /**
+ * Deux formations à 0°, 0° sur un même corps : l'UAI n'en a pas publié la position et a laissé la valeur vide (les deux lobes de
+ * Donaldjohanson, deux taches de Nix, lus le 2026-12-26). Les écrire au même point du sol serait faux pour l'une au moins ; la
+ * liste de la fiche les garde.
+ */
+const atOrigin = (feature: NamedFeature): boolean =>
+  feature.lat === 0 && feature.lon % 360 === 0;
+
+/**
  * Les formations à nommer, les plus GRANDES d'abord.
  *
  * L'ordre par diamètre décroissant vient du fichier lui-même (le générateur le trie), donc ce
@@ -101,8 +109,10 @@ export function featuresToLabel(
   fovDeg: number
 ): NamedFeature[] {
   const out: NamedFeature[] = [];
+  const unplaced = features.filter(atOrigin);
   for (const feature of features) {
     if (out.length >= MAX_FEATURE_LABELS) break;
+    if (unplaced.length > 1 && atOrigin(feature)) continue;
     // Un diamètre nul veut dire « l'UAI n'en publie pas » (une tache d'albédo, une région) :
     // on ne peut pas juger sa taille apparente, et la taire serait perdre les plus grandes
     // formations de Titan. Elles passent, et c'est le plafond qui les borne.

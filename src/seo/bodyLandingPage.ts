@@ -525,7 +525,7 @@ function formatRotation(hours: number, locale: Locale = 'en'): string {
   const dict = messages[locale];
   return hours < 48
     ? `${formatNumber(hours, 2, locale)} ${dict['unit.hours']}`
-    : `${formatNumber(hours / 24, hours / 24 < 10 ? 2 : 0, locale)} ${dict['unit.days']}`;
+    : `${formatNumber(hours / 24, hours / 24 < 10 ? 2 : 1, locale)} ${dict['unit.days']}`;
 }
 
 /**
