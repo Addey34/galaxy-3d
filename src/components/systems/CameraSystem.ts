@@ -18,6 +18,7 @@ import TWEEN, { Group as TweenGroup } from '@tweenjs/tween.js';
 import * as THREE from 'three';
 import {
   clearOfPrimary,
+  outsidePrimary,
   profileDirection,
   viewAnglesFromDirection,
   viewFromDistance,
@@ -83,6 +84,10 @@ const CO_ROTATION_RADII = 1.1;
 
 /** Durée (s) du retour du relevé vers l'horizon après une plongée, au premier geste. */
 const TILT_RELEASE_S = 0.6;
+/** Au-delà (radians), la vue a changé par un geste, pas par l'arrondi d'une image à l'autre. */
+const ASIDE_GESTURE = 1e-5;
+/** Rotation maximale de la planète vue de la lune, par image (radians) : soit un tour en une seconde à 60 images par seconde. */
+const ASIDE_MAX_STEP = 0.1;
 
 // Bornes de durée du vol caméra (ms). La durée réelle est proportionnelle à la distance
 // parcourue, resserrée entre ces bornes : un court saut reste vif, un long voyage posé.
@@ -111,6 +116,17 @@ export class CameraSystem {
   private readonly _spinNow = new THREE.Quaternion();
   private readonly _spinDelta = new THREE.Quaternion();
   private readonly _coOffset = new THREE.Vector3();
+  /** La lune dont la planète écarte la vue, la vue demandée et celle montrée (`_stayOutOfPrimary`). */
+  private _asideOf: string | null = null;
+  private readonly _askedOffset = new THREE.Vector3();
+  private readonly _asideOffset = new THREE.Vector3();
+  private readonly _primaryNow = new THREE.Vector3();
+  private readonly _primaryLast = new THREE.Vector3();
+  private _primaryLastOf: string | null = null;
+  private _primaryCache: {
+    of: string;
+    primary: CameraTarget | undefined;
+  } | null = null;
   private isAnimating = false;
   /** Actions différées jusqu'à la fin du vol en cours (cf. `whenSettled`). */
   private _whenSettled: (() => void)[] = [];
@@ -393,11 +409,7 @@ export class CameraSystem {
     distance: number
   ): THREE.Vector3 {
     const body = this._target(bodyName);
-    let primary: CameraTarget | undefined;
-    for (let node = body?.group.parent; node && !primary; node = node.parent)
-      primary = Object.values(this.celestialBodies).find(
-        ({ group }) => group === node
-      );
+    const primary = this._primaryOf(bodyName);
     const primaryRadius = primary?.getFrameRadius?.(this._scaleMode);
     if (!primary || !primaryRadius) return direction;
     return clearOfPrimary({
@@ -632,7 +644,9 @@ export class CameraSystem {
       this.currentTarget.group.getWorldPosition(this.targetWorldPosition);
       this.controls.target.copy(this.targetWorldPosition);
       this._coOffset.set(offsetX, offsetY, offsetZ);
+      this._followAskedView(this._coOffset);
       this._coRotate(this._coOffset);
+      this._stayOutOfPrimary(this._coOffset);
       this.camera.position.copy(this.targetWorldPosition).add(this._coOffset);
       this._recordSunSide();
       // Le dégagement dépend de la DIRECTION (ellipsoïde, sol mesuré sous la visée) : on le
@@ -650,6 +664,70 @@ export class CameraSystem {
     this._updateClipPlanes();
     this.controls.update();
     this._tiltTowardsHorizon();
+  }
+
+  /**
+   * Une vue écartée par la planète garde en mémoire celle que l'on avait demandée, et y revient quand la planète est passée. Un
+   * geste de l'utilisateur pendant ce temps vaut une nouvelle demande ; un zoom ne change que la distance.
+   */
+  private _followAskedView(offset: THREE.Vector3): void {
+    if (
+      this._asideOf !== this.currentTarget?.name ||
+      offset.angleTo(this._asideOffset) > ASIDE_GESTURE
+    ) {
+      this._asideOf = null;
+      return;
+    }
+    offset.copy(this._askedOffset.setLength(offset.length()));
+  }
+
+  /**
+   * La planète d'une lune suivie est solide (`core/viewAngles.outsidePrimary`) : elle ne traverse plus la caméra quand le temps passe
+   * ou que l'on recule. Au-delà de `ASIDE_MAX_STEP` par image, la planète tourne trop vite pour qu'on la contourne : la vue vibrerait.
+   */
+  private _stayOutOfPrimary(offset: THREE.Vector3): void {
+    this._asideOf = null;
+    const name = this.currentTarget?.name;
+    const primary = name ? this._primaryOf(name) : undefined;
+    const radius = primary?.getFrameRadius?.(this._scaleMode);
+    if (!name || !primary || !radius) return;
+    primary.group
+      .getWorldPosition(this._primaryNow)
+      .sub(this.targetWorldPosition);
+    const step =
+      this._primaryLastOf === name
+        ? this._primaryNow.angleTo(this._primaryLast)
+        : Infinity;
+    this._primaryLast.copy(this._primaryNow);
+    this._primaryLastOf = name;
+    if (step > ASIDE_MAX_STEP) return;
+    const clear = outsidePrimary(
+      offset,
+      this._primaryNow,
+      radius,
+      this._target(name)?.getFrameRadius?.(this._scaleMode) ?? 0
+    );
+    if (!clear) return;
+    this._askedOffset.copy(offset);
+    offset.copy(clear.multiplyScalar(offset.length()));
+    this._asideOffset.copy(offset);
+    this._asideOf = name;
+  }
+
+  /** La planète dont ce corps est une lune dans la scène. */
+  private _primaryOf(bodyName: string): CameraTarget | undefined {
+    const body = this._target(bodyName);
+    if (!body) return undefined;
+    if (this._primaryCache?.of !== bodyName) {
+      let found: CameraTarget | undefined;
+      let node = body.group.parent;
+      for (; node && !found; node = node.parent)
+        found = Object.values(this.celestialBodies).find(
+          ({ group }) => group === node
+        );
+      this._primaryCache = { of: bodyName, primary: found };
+    }
+    return this._primaryCache.primary;
   }
 
   /**

@@ -12,6 +12,7 @@ import {
   PROFILE_ELEVATION_DEG,
   VIEW_FROM_CLEARANCE,
   clearOfPrimary,
+  outsidePrimary,
   profileDirection,
   viewAnglesFromDirection,
   viewFromDistance,
@@ -171,12 +172,95 @@ describe('clearOfPrimary, en mode éducatif', () => {
         const { line, camera } = gaps(clear, toPrimary, distance);
         expect(line).toBeGreaterThan(primaryRadius);
         expect(camera).toBeGreaterThan(primaryRadius);
+        // Le suivi n'a rien à corriger à l'image d'après : pas d'à-coup à la fin du vol.
+        expect(
+          outsidePrimary(
+            clear.clone().multiplyScalar(distance),
+            toPrimary,
+            primaryRadius,
+            cfg.radius
+          )
+        ).toBeNull();
         // Et du côté du jour, au pire de profil.
         expect(clear.dot(toSun)).toBeGreaterThan(0);
       }
   });
 
+  const crossed = new Set<string>();
+  it.each(moons)(
+    'temps accéléré : $parent ne traverse jamais la caméra qui suit $name',
+    (moon) => {
+      const cfg = configs.get(moon.name)!;
+      const primaryRadius = configs.get(moon.parent)!.radius;
+      const points = mechanics.computeOrbitPoints(
+        moon.name,
+        cfg,
+        new Date('2026-03-15T00:00:00Z'),
+        360
+      )!;
+      // La vue demandée reste fixe pendant que la lune fait le tour, de près comme après un recul.
+      for (const zoom of [0.6, 1, 1.4, 2]) {
+        const offset = new THREE.Vector3(0.82, 0.35, 0.45).setLength(
+          zoom * cfg.cameraDistance!.educ
+        );
+        for (let i = 0; i < points.length; i += 3) {
+          const toPrimary = new THREE.Vector3().fromArray(points, i).negate();
+          if (offset.distanceTo(toPrimary) < primaryRadius)
+            crossed.add(moon.name);
+          const clear = outsidePrimary(
+            offset,
+            toPrimary,
+            primaryRadius,
+            cfg.radius
+          );
+          if (clear) expect(clear.length()).toBeCloseTo(1, 9);
+          const camera = clear
+            ? clear.multiplyScalar(offset.length())
+            : offset.clone();
+          expect(camera.distanceTo(toPrimary)).toBeGreaterThan(primaryRadius);
+        }
+      }
+    }
+  );
+
+  it('la contourne sans à-coup, dans le temps comme au zoom, et rend la vue demandée', () => {
+    // La Lune en Éduc. : Terre à 2,24 rayons, vue demandée 20° au-dessus du plan de l'orbite.
+    const asked = new THREE.Vector3(0.94, 0.342, 0).normalize();
+    const shown = (angle: number, distance: number): THREE.Vector3 =>
+      outsidePrimary(
+        asked.clone().multiplyScalar(distance),
+        new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle)).multiplyScalar(
+          2.24
+        ),
+        1,
+        0.27
+      ) ?? asked.clone();
+    const step = 1e-3;
+    let moved = 0;
+    for (const distance of [1.3, 1.9, 2, 2.24, 2.7, 3.2, 3.8])
+      for (let angle = -Math.PI; angle < Math.PI; angle += step) {
+        const here = shown(angle, distance);
+        moved = Math.max(moved, here.angleTo(asked));
+        // La vue passe au-dessus du pôle : au pire quelques fois plus vite que la planète ne tourne.
+        expect(here.angleTo(shown(angle + step, distance))).toBeLessThan(
+          6 * step
+        );
+      }
+    expect(moved).toBeGreaterThan(0.1);
+    for (const angle of [0, 0.2, 0.5])
+      for (let distance = 1; distance < 4.6; distance += step)
+        expect(
+          shown(angle, distance).angleTo(shown(angle, distance + step))
+        ).toBeLessThan(0.05);
+    expect(shown(Math.PI / 2, 2).angleTo(asked)).toBe(0);
+    // De loin, la Lune passe derrière la Terre comme dans le ciel : on ne la suit pas des yeux.
+    expect(shown(0, 4.5).angleTo(asked)).toBe(0);
+  });
+
   it('le défaut existait bien : sans elle, ces lunes-là disparaissaient', () => {
+    expect([...crossed]).toEqual(
+      expect.arrayContaining(['amalthea', 'mimas', 'proteus', 'moon'])
+    );
     expect([...hiddenBefore]).toEqual(
       expect.arrayContaining(['amalthea', 'mimas', 'proteus', 'moon', 'selam'])
     );

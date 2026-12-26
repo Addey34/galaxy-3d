@@ -87,13 +87,22 @@ export function clearOfPrimary(view: {
   const reach = Math.min(along, distance);
   const gap = Math.sqrt(separation ** 2 + reach ** 2 - 2 * reach * along);
   // Une planète qui passe devant cache dès qu'elle mord sur le disque ; derrière la caméra, il suffit de ne pas être dedans.
-  const passes = primaryRadius + radius;
-  const needed =
-    along < distance ? passes : Math.min(passes, primaryRadius * PRIMARY_SKIN);
-  if (gap >= needed) return asked;
+  const skin = primaryRadius * PRIMARY_SKIN;
+  const needed = along < distance ? skin + radius : skin;
+  // Le suivi (`outsidePrimary`) prend la suite à l'image d'après : ce qu'il écarterait l'est dès l'arrivée, sans à-coup.
+  if (
+    gap >= needed &&
+    !outsidePrimary(
+      direction.clone().multiplyScalar(distance),
+      view.toPrimary,
+      primaryRadius,
+      radius
+    )
+  )
+    return asked;
 
   // L'angle à garder avec la planète pour passer à `keep` de son centre.
-  const keep = Math.min(primaryRadius + 1.5 * radius, 0.98 * separation);
+  const keep = Math.min(skin + 1.2 * radius, PRIMARY_REACH * separation);
   const angle =
     distance ** 2 > separation ** 2 - keep ** 2
       ? Math.asin(keep / separation)
@@ -101,23 +110,83 @@ export function clearOfPrimary(view: {
           (separation ** 2 + distance ** 2 - keep ** 2) /
             (2 * separation * distance)
         );
-  const away = (from: THREE.Vector3): THREE.Vector3 => {
-    const side = from.clone().addScaledVector(axis, -from.dot(axis));
-    if (side.lengthSq() < 1e-9)
-      side.crossVectors(axis, new THREE.Vector3(0, 1, 0));
-    if (side.lengthSq() < 1e-9) side.set(1, 0, 0);
-    return side
-      .normalize()
-      .multiplyScalar(Math.sin(angle))
-      .addScaledVector(axis, Math.cos(angle));
-  };
   const sun = view.toSun.clone().normalize();
-  const nearest = away(direction);
-  return nearest.dot(sun) >= 0.4 ? nearest : away(sun);
+  const nearest = asideOf(direction, axis, angle);
+  return nearest.dot(sun) >= 0.4 ? nearest : asideOf(sun, axis, angle);
 }
 
-/** Les coques d'une planète (atmosphère, nuages) dépassent un peu de son globe. */
+/** Les coques d'une planète (atmosphère, nuages) dépassent un peu de son globe, et cachent les étoiles du côté de la nuit. */
 const PRIMARY_SKIN = 1.05;
+/** Une lune posée sur sa planète grossie ne laisse pas plus que cette part de leur distance. */
+const PRIMARY_REACH = 0.98;
+/** Recul, en rayons de la planète, sur lequel la vue passe de « à la surface » à « la lune entière au-dessus de l'horizon ». */
+const HORIZON_RAMP = 0.15;
+
+/** La direction à `angle` de `axis`, du côté de `from`. */
+function asideOf(
+  from: THREE.Vector3,
+  axis: THREE.Vector3,
+  angle: number
+): THREE.Vector3 {
+  const side = from.clone().addScaledVector(axis, -from.dot(axis));
+  if (side.lengthSq() < 1e-9)
+    side.crossVectors(axis, new THREE.Vector3(0, 1, 0));
+  if (side.lengthSq() < 1e-9) side.set(1, 0, 0);
+  return side
+    .normalize()
+    .multiplyScalar(Math.sin(angle))
+    .addScaledVector(axis, Math.cos(angle));
+}
+
+/**
+ * Une planète est SOLIDE pour la caméra qui suit sa lune (2026-12-26) : la direction (unitaire) qui la contourne, ou `null` si rien
+ * ne gêne. Appelée à chaque image, alors que `clearOfPrimary` ne sert qu'à l'arrivée : temps accéléré, la Terre traversait la caméra
+ * un dixième du mois, et Saturne plus du tiers de chaque tour de Mimas.
+ *
+ * La réponse est CONTINUE avec la place de la planète comme avec le zoom, sinon la vue sauterait. Au plus près de la planète, l'angle
+ * laisse la caméra à la surface ; un peu plus loin, où l'horizon mordrait sur la lune, il grandit jusqu'à montrer son disque entier ;
+ * une fois la caméra passée derrière la planète il s'efface : une lune qui se cache est alors un vrai spectacle, pas un défaut.
+ */
+export function outsidePrimary(
+  offset: THREE.Vector3,
+  toPrimary: THREE.Vector3,
+  primaryRadius: number,
+  radius: number
+): THREE.Vector3 | null {
+  const distance = offset.length();
+  const separation = toPrimary.length();
+  const reach = PRIMARY_REACH * separation;
+  const keep = Math.min(primaryRadius * PRIMARY_SKIN, reach);
+  if (
+    !(keep > 0) ||
+    distance <= separation - keep ||
+    distance >= separation + 2 * keep
+  )
+    return null;
+  const touching = Math.acos(
+    Math.min(
+      1,
+      (separation ** 2 + distance ** 2 - keep ** 2) /
+        (2 * separation * distance)
+    )
+  );
+  const whole = Math.min(primaryRadius * PRIMARY_SKIN + radius, reach);
+  const horizon = Math.sqrt(separation ** 2 - whole ** 2);
+  const unit = (x: number): number => Math.min(1, Math.max(0, x));
+  const share =
+    unit((distance - horizon) / (HORIZON_RAMP * primaryRadius)) *
+    unit((separation + 2 * keep - distance) / keep);
+  const angle =
+    touching + share * Math.max(0, Math.asin(whole / separation) - touching);
+  // La marge évite de reprendre à l'infini une vue déjà posée sur la limite.
+  const facing = offset.dot(toPrimary) / (separation * distance);
+  if (facing <= Math.cos(angle) + 1e-9) return null;
+  return asideOf(
+    offset.clone().divideScalar(distance),
+    toPrimary.clone().divideScalar(separation),
+    angle
+  );
+}
 
 /**
  * Élévation du profil au-dessus de l'écliptique, côté nord, en degrés (lot 58).

@@ -3554,8 +3554,17 @@ Ménoétios. `clearOfPrimary` (`core/viewAngles.ts`) garde la direction demandé
 juste assez pour voir le disque entier, sans passer du côté de la nuit. Elle s'applique au vol et après un saut de position,
 jamais aux vues demandées par une visite ou un lien (`viewFromBody`, `viewBesideBody`) ; l'Explo, à la vraie échelle, n'en a pas
 besoin. Garde : `core/viewAngles.test.ts` rejoue l'arrivée pour chaque lune du catalogue, tout le long de son orbite et sous huit
-directions du Soleil, avec le défaut pour témoin. Non couvert : le temps accéléré, où la planète peut balayer la caméra après
-l'arrivée.
+directions du Soleil, avec le défaut pour témoin.
+
+**Une planète est solide pour la caméra qui suit sa lune** (2026-12-26). Le suivi garde un décalage fixe pendant que la lune tourne :
+temps accéléré, la Terre traversait la caméra un dixième du mois, et Saturne plus du tiers de chaque tour de Mimas. À chaque image,
+`outsidePrimary` (`core/viewAngles.ts`) écarte la vue de l'angle qui laisse la caméra à la surface, ou, quand l'horizon mordrait sur la
+lune, de celui qui montre son disque entier au-dessus des coques de la planète. `CameraSystem` retient la vue demandée et y revient
+quand la planète est passée ; un glisser pendant ce temps la remplace, un zoom ne change que la distance. La règle vaut pour toute lune
+suivie, dans les deux modes, et ne change rien à une vue prise depuis la planète (`viewFromBody` reste à 1,15 rayon). Elle s'efface dans
+deux cas voulus : la caméra passée derrière la planète (la lune qui se cache est alors un spectacle), et une planète qui tourne de plus de
+0,1 radian par image (la vue vibrerait). La réponse est continue dans le temps et au zoom : `viewAngles.test.ts` le mesure, et rejoue
+l'orbite de chaque lune du catalogue à quatre distances ; `CameraSystem.test.ts` vérifie le retour et les gestes.
 
 ## L'orientation en longitude d'une texture (2026-10-04)
 
