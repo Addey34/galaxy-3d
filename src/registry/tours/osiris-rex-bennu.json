@@ -72,6 +72,10 @@
       }
     },
     {
+      "kind": "flyTo",
+      "body": "bennu"
+    },
+    {
       "kind": "diveTo",
       "place": "Hokioi",
       "frameKm": 0.3
