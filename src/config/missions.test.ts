@@ -212,6 +212,7 @@ describe('missions livrées', () => {
       'pallas',
       'quaoar',
       'sedna',
+      'selam',
       'stars',
       'torifune',
       'vanth',

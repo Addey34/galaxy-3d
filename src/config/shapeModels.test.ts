@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies, modelPath } from './catalog';
 import { HALF_SHAPE_BY_BODY } from './colorNature';
+import { modelFile, readGlbGeometry } from './shapeModelFixture';
 import flybyEvents from '@/seo/flybyEvents.json';
 import type { CelestialBodyConfig } from '@/types';
 import {
@@ -59,18 +60,6 @@ const MEASURED_POLE_FRAME: Readonly<Record<string, number>> = { gaspra: 12 };
 const withModel = (): [string, CelestialBodyConfig][] =>
   [...flattenBodies(CELESTIAL_CONFIG).entries()].filter(
     ([, cfg]) => cfg.model !== undefined
-  );
-
-/** Le fichier d'un niveau livré, édition du modèle comprise. */
-const modelFile = (name: string, quality: string): string =>
-  join(
-    PROJECT_ROOT,
-    'public',
-    modelPath(
-      name,
-      quality,
-      flattenBodies(CELESTIAL_CONFIG).get(name)!.model!.edition
-    )
   );
 
 /** Tous les niveaux livrés : [corps, niveau, chemin disque]. */
@@ -224,49 +213,6 @@ describe('modèles de forme 3D', () => {
     }
   );
 });
-
-/**
- * Lecteur glTF binaire minimal : la géométrie du PREMIER maillage, telle que le navigateur la
- * recevra. Suffisant pour les fichiers que produit `scripts/decimate-shape-model.mjs`
- * (positions flottantes, indices 16 ou 32 bits), et il échoue bruyamment sur le reste.
- */
-function readGlbGeometry(path: string): {
-  positions: Float32Array;
-  index: Uint16Array | Uint32Array;
-  uv: Float32Array | null;
-} {
-  const bytes = readFileSync(path);
-  if (bytes.toString('ascii', 0, 4) !== 'glTF')
-    throw new Error(`${path} : pas un glTF binaire`);
-  const jsonLength = bytes.readUInt32LE(12);
-  const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + jsonLength));
-  const binStart = 20 + jsonLength + 8;
-  const view = (accessorIndex: number) => {
-    const accessor = gltf.accessors[accessorIndex];
-    const bufferView = gltf.bufferViews[accessor.bufferView];
-    const offset = binStart + (bufferView.byteOffset ?? 0);
-    const slice = bytes.buffer.slice(
-      bytes.byteOffset + offset,
-      bytes.byteOffset + offset + bufferView.byteLength
-    );
-    return { accessor, slice };
-  };
-  const primitive = gltf.meshes[0].primitives[0];
-  const position = view(primitive.attributes.POSITION);
-  if (position.accessor.componentType !== 5126)
-    throw new Error(`${path} : positions non flottantes`);
-  const indices = view(primitive.indices);
-  const index =
-    indices.accessor.componentType === 5125
-      ? new Uint32Array(indices.slice)
-      : new Uint16Array(indices.slice);
-  const texcoord = primitive.attributes.TEXCOORD_0;
-  return {
-    positions: new Float32Array(position.slice),
-    index,
-    uv: texcoord === undefined ? null : new Float32Array(view(texcoord).slice),
-  };
-}
 
 describe('orientation des modèles livrés', () => {
   /**

@@ -27,7 +27,6 @@
         "1k"
       ],
       "extentRatio": 1.17,
-      "radiusMismatch": "Le rayon affiché, 0,39 km, vient du diamètre de 780 m que la SBDB publie (Naidu et al. 2020, radar). Le modèle SPC v003 de DART a un rayon équivalent-volume de 0,365 km, et Daly et al. 2023 publiaient 761 ± 26 m de diamètre équivalent pour sa version préliminaire. Mesures publiées différentes ; la forme vient du modèle, la taille du catalogue.",
       "albedo": 0.15,
       "albedoSource": "Daly et al. 2023, Nature 616, 443 (doi:10.1038/s41586-023-05810-5), geometric albedo of the Didymos system 0.15 +/- 0.02",
       "colourSource": null,
@@ -39,10 +38,10 @@
       }
     },
     "description": {
-      "en": "An asteroid about 780 metres across that comes close to Earth’s orbit, with a small moon, Dimorphos. In September 2022 NASA’s DART spacecraft struck the moon to measure how much an impact can change an asteroid’s orbit.",
-      "fr": "Un astéroïde d’environ 780 mètres qui s’approche de l’orbite terrestre, accompagné d’une petite lune, Dimorphos. En septembre 2022, la sonde DART de la NASA a percuté cette lune pour mesurer de combien un impact peut modifier l’orbite d’un astéroïde.",
-      "es": "Un asteroide de unos 780 metros que se acerca a la órbita terrestre, con una pequeña luna, Dimorphos. En septiembre de 2022, la sonda DART de la NASA impactó contra esa luna para medir cuánto puede cambiar un impacto la órbita de un asteroide.",
-      "pt-BR": "Um asteroide com cerca de 780 metros que se aproxima da órbita da Terra, com uma pequena lua, Dimorphos. Em setembro de 2022, a sonda DART da NASA colidiu com essa lua para medir o quanto um impacto pode mudar a órbita de um asteroide."
+      "en": "An asteroid about 730 metres across that comes close to Earth’s orbit, with a small moon, Dimorphos. In September 2022 NASA’s DART spacecraft struck the moon to measure how much an impact can change an asteroid’s orbit.",
+      "fr": "Un astéroïde d’environ 730 mètres qui s’approche de l’orbite terrestre, accompagné d’une petite lune, Dimorphos. En septembre 2022, la sonde DART de la NASA a percuté cette lune pour mesurer de combien un impact peut modifier l’orbite d’un astéroïde.",
+      "es": "Un asteroide de unos 730 metros que se acerca a la órbita terrestre, con una pequeña luna, Dimorphos. En septiembre de 2022, la sonda DART de la NASA impactó contra esa luna para medir cuánto puede cambiar un impacto la órbita de un asteroide.",
+      "pt-BR": "Um asteroide com cerca de 730 metros que se aproxima da órbita da Terra, com uma pequena lua, Dimorphos. Em setembro de 2022, a sonda DART da NASA colidiu com essa lua para medir o quanto um impacto pode mudar a órbita de um asteroide."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/65803_Didymos",
@@ -57,36 +56,28 @@
   "facts": {
     "radiusKm": {
       "value": {
-        "$diameterKm": 0.78
+        "$diameterKm": 0.73
       },
-      "source": "jpl-sbdb",
+      "source": "richardson-2024-didymos",
       "method": "derived",
-      "uncertainty": 0.015,
-      "detail": "radiusFromDiameter",
-      "citation": "Naidu, S. P.; Benner, L. A. M.; Brozovic, M.; et al. (2020) Icarus 348, 113777"
+      "uncertainty": 0.0085,
+      "detail": "radiusFromVolumeDiameter"
     },
     "massKg": {
-      "value": {
-        "$density": 2.17,
-        "$radiusKm": 0.39
-      },
-      "source": "jpl-sbdb",
+      "value": 5.4e11,
+      "source": "richardson-2024-didymos",
       "method": "derived",
-      "detail": "massFromDensity",
-      "citation": "Naidu, S. P.; Benner, L. A. M.; Brozovic, M.; et al. (2020) Icarus 348, 113777"
+      "uncertainty": 2e10,
+      "detail": "massFromMoonOrbit"
     },
     "gravity": {
       "value": {
-        "$massKg": {
-          "$density": 2.17,
-          "$radiusKm": 0.39
-        },
-        "$radiusKm": 0.39
+        "$massKg": 5.4e11,
+        "$radiusKm": 0.365
       },
-      "source": "jpl-sbdb",
+      "source": "richardson-2024-didymos",
       "method": "derived",
-      "detail": "gravityFromMass",
-      "citation": "Naidu, S. P.; Benner, L. A. M.; Brozovic, M.; et al. (2020) Icarus 348, 113777"
+      "detail": "gravityFromSystemMass"
     },
     "meanTempC": {
       "published": false,
@@ -112,13 +103,15 @@
       "citation": "Naidu, S. P.; Benner, L. A. M.; Brozovic, M.; et al. (2020) Icarus 348, 113777"
     },
     "rotationPeriod": {
-      "value": 2.2593,
-      "source": "jpl-sbdb",
+      "value": 2.26,
+      "source": "richardson-2024-didymos",
       "method": "measured",
-      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+      "uncertainty": 0.0001,
+      "detail": "faceNotTracked"
     }
   },
   "notes": {
+    "facts.massKg": "Masse du couple par la troisième loi de Kepler, avec la distance (1,189 km) et la période (11,921493 h) d'avant l'impact de la même table (Richardson et al. 2024), qui publie 5,3 ± 0,2 × 10¹¹ kg. La scène fait tourner Dimorphos avec cette masse : 5,3 la mettrait à 577 m de sa place, 5,4 à 5 m (gravity.test.ts).",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '65803;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "fallbackColor": "Gris de l'albédo géométrique de Daly et al. 2023 (0,15, albédo du système), même règle que les autres corps (puissance 1/2,2) : la sphère d'attente a la couleur moyenne du modèle cuit. C'était une teinte d'attente avant la vague 4 (2026-10-04), faute d'albédo à la SBDB. Ce n'est pas une mesure de couleur."

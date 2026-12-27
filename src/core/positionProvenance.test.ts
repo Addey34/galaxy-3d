@@ -193,9 +193,10 @@ describe('couverture déclarée par source', () => {
           missing.push(`${name} (${source}${parentName ? ', relatif' : ''})`);
       }
     }
-    // L'écart de ces trois lunes se mesure à des observations ; les dernières sont du 11 février 2019, du 5 avril 2025 et du 5 décembre 2017. La fiche le dit (`position.error.publishedOutside`).
+    // L'écart de ces quatre lunes se mesure à des observations ; les dernières sont du 11 février 2019, du 5 novembre 2023, du 5 avril 2025 et du 5 décembre 2017. La fiche le dit (`position.error.publishedOutside`).
     expect(missing.sort()).toEqual([
       'mk2 (kepler, relatif)',
+      'selam (kepler, relatif)',
       'weywot (kepler, relatif)',
       'xiangliu (kepler, relatif)',
     ]);

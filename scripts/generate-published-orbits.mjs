@@ -27,6 +27,7 @@ import { gunzipSync } from 'node:zlib';
 import { createServer } from 'vite';
 import { fixedEllipseMoons } from './lib/fixed-ellipse-moons.mjs';
 import { fit, fromTar, round, wrap } from './lib/orbit-fit.mjs';
+import { placeSelam } from './lib/selam-orbit.mjs';
 
 const ARCHIVE = 'https://arxiv.org/e-print/2403.12782v1';
 const TABLE = 'datafile3_2.txt';
@@ -343,6 +344,28 @@ try {
     },
     { check: CHECK, refresh: process.argv.includes('--refresh') }
   );
+  // Selam : pas de positions publiées, une heure d'éclipse. Le Soleil se lit sur l'orbite de la fiche de Dinkinesh.
+  const orbit = JSON.parse(
+    readFileSync('src/registry/entities/dinkinesh.json', 'utf-8')
+  ).elements;
+  fixed.selam = placeSelam({
+    orbit,
+    sunward: (date) => {
+      const p = keplerianPositionEcliptic(
+        {
+          semiMajorAxisAU: orbit.a,
+          eccentricity: orbit.e,
+          inclinationRad: orbit.iDeg * DEG,
+          ascendingNodeRad: orbit.omDeg * DEG,
+          argPerihelionRad: orbit.wDeg * DEG,
+          meanAnomalyAtEpochRad: orbit.maDeg * DEG,
+          epoch: new Date(orbit.epoch),
+        },
+        date
+      );
+      return [-p.x, -p.y, -p.z];
+    },
+  });
   for (const [name, { elements, gap }] of Object.entries(fixed))
     console.log(name, JSON.stringify(elements), JSON.stringify(gap));
 

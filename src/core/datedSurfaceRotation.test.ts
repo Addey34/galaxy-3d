@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { Body, GeoVector, MakeTime, RotationAxis } from 'astronomy-engine';
 import { describe, expect, it } from 'vitest';
@@ -14,6 +15,8 @@ import {
 import snapshot from '@/config/factSources.snapshot.json';
 import { horizonsServiceFromDisk } from './horizonsTestFixture';
 import { OrbitalMechanics } from './OrbitalMechanics';
+import { KM_PER_AU } from './ScaleService';
+import contacts from '@/seo/surfaceContacts.json';
 import { EphemerisService } from './EphemerisService';
 import { primeMeridianEquatorial } from './bodyRotation';
 import { localDirectionToGeographic } from './frames';
@@ -467,6 +470,11 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
     ['lutetia', '2010-07-10T15:40:00Z', 134.659295, 61.96528, 25.34091732],
     ['lutetia', '2005-01-14T09:00:00Z', 173.950641, -84.230604, 16.17188242],
     ['lutetia', '2026-12-24T00:00:00Z', 105.492422, 9.807479, 23.48560914],
+    // Lus le 2026-12-27. Horizons porte pour ces deux-là le noyau de leur mission. Pour Bennu, la version 1.6 : elle ne diffère de
+    // la 1.7, celle de la scène, que loin du séjour d'OSIRIS-REx (1,2° fin 2026).
+    ['bennu', '2020-10-20T21:50:00Z', 20.060565, 1.428031, 18.51693318],
+    ['bennu', '2019-06-12T00:00:00Z', 52.161616, 2.786216, 8.40882633],
+    ['didymos', '2022-09-26T23:14:00Z', 318.570197, -15.074341, 0.62937581],
   ])(
     '%s, %s : le point subsolaire est celui d’Horizons',
     (name, iso, lon, latGraphic, lightMinutes) => {
@@ -478,6 +486,8 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
         gaspra: [9.1, 4.4],
         ida: [26.8, 7.6],
         lutetia: [62, 46.5],
+        bennu: [0.2831, 0.2497],
+        didymos: [0.3917, 0.2919],
       }[name]!;
       // Horizons parle dans le repère de l'UAI. La carte d'Ida met le nord à l'opposé (latitude et longitude changent de
       // signe), celle de Lutetia a son méridien origine 164,7° plus à l'ouest.
@@ -495,6 +505,111 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
       expect(Math.abs(seen.latitudeDeg - latitude)).toBeLessThan(0.1);
     }
   );
+
+  /**
+   * LÀ OÙ UNE SONDE S'EST POSÉE (2026-12-27). Rien n'est ajusté : l'axe et la phase sont ceux du noyau de la mission, le lieu celui
+   * de l'UAI ou d'un article, l'instant et la trajectoire ceux d'Horizons.
+   */
+  const place = (body: string, name: string): { lat: number; lon: number } =>
+    (
+      JSON.parse(
+        readFileSync(`public/assets/gazetteer/${body}.json`, 'utf8')
+      ) as { name: string; lat: number; lon: number }[]
+    ).find((f) => f.name === name)!;
+  /** Angle au centre entre deux lieux, en degrés. */
+  const apart = (
+    a: { latitudeDeg: number; longitudeDeg: number },
+    b: { lat: number; lon: number }
+  ): number =>
+    Math.acos(
+      Math.sin(a.latitudeDeg * D) * Math.sin(b.lat * D) +
+        Math.cos(a.latitudeDeg * D) *
+          Math.cos(b.lat * D) *
+          Math.cos((a.longitudeDeg - b.lon) * D)
+    ) / D;
+
+  it('OSIRIS-REx touche Bennu dans le cratère Hokioi', () => {
+    const at = new Date('2020-10-20T21:50:11Z');
+    const under = sceneSubsolar(
+      'bennu',
+      at,
+      service
+        .getHeliocentricAU('osiris-rex', at)!
+        .clone()
+        .sub(service.getHeliocentricAU('bennu', at)!)
+        .normalize()
+    );
+    expect(apart(under, place('bennu', 'Hokioi'))).toBeLessThan(1.5);
+  });
+
+  it('DART frappe Dimorphos entre les rochers Atabaque et Bodhran', () => {
+    // La trajectoire s'arrête à 3 km : elle est prolongée en ligne droite jusqu'au sol, car DART arrivait à 25 m du centre.
+    const strike = contacts.contacts.find((c) => c.body === 'dimorphos')!;
+    const from = (iso: string) => {
+      const at = new Date(iso);
+      return service
+        .getHeliocentricAU('dart', at)!
+        .clone()
+        .sub(service.getHeliocentricAU('didymos', at)!)
+        .sub(service.getHeliocentricAU('dimorphos', at)!)
+        .multiplyScalar(KM_PER_AU);
+    };
+    const [before, last] = [
+      from('2022-09-26T23:14:20.000Z'),
+      from('2022-09-26T23:14:23.700Z'),
+    ];
+    const ground = new THREE.Ray(
+      last,
+      last.clone().sub(before).normalize()
+    ).intersectSphere(
+      new THREE.Sphere(new THREE.Vector3(), strike.distanceKm),
+      new THREE.Vector3()
+    )!;
+    const hit = sceneSubsolar(
+      'dimorphos',
+      new Date(strike.at),
+      ground.normalize()
+    );
+    for (const rock of ['Atabaque Saxum', 'Bodhran Saxum'])
+      expect(apart(hit, place('dimorphos', rock)), rock).toBeLessThan(5);
+  });
+
+  it.each([
+    // Potiszil et al. 2023 (PMC10381145) : premier contact à 4,30° N et 206,47° E ; JAXA : 22 h 29 UTC.
+    ['ryugu', '2019-02-21T22:29:00Z', { lat: 4.3, lon: 206.47 }],
+    // Hayabusa n'a pas de trajectoire chez Horizons avant 2009 : le lieu est la région que l'UAI a nommée d'après elle.
+    ['itokawa', '2005-11-19T21:10:00Z', place('itokawa', 'MUSES C Regio')],
+  ] as const)(
+    '%s : la sonde descendait face au Soleil, il est donc midi là où elle se pose',
+    (name, iso, site) => {
+      const at = new Date(iso);
+      const noon = sceneSubsolar(
+        name,
+        at,
+        service.getHeliocentricAU(name, at)!.clone().negate().normalize()
+      );
+      expect(Math.abs(wrap180(noon.longitudeDeg - site.lon))).toBeLessThan(5);
+    }
+  );
+
+  it('Dimorphos montre toujours la même face à Didymos, jusqu’à l’impact', () => {
+    for (const iso of [
+      '2021-12-01T03:00:00Z',
+      '2022-07-14T17:00:00Z',
+      '2022-09-26T22:00:00Z',
+    ]) {
+      const at = new Date(iso);
+      const towards = service
+        .getHeliocentricAU('dimorphos', at)!
+        .clone()
+        .negate()
+        .normalize();
+      expect(
+        apart(sceneSubsolar('dimorphos', at, towards), { lat: 0, lon: 0 }),
+        iso
+      ).toBeLessThan(5);
+    }
+  });
 
   const PLANETS: Record<number, Body> = {
     4: Body.Mars,

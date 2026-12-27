@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "porter-2026-arrokoth",
+  "role": "fact-source",
+  "publisher": "Porter et al.",
+  "title": "The Shape of (486958) Arrokoth",
+  "url": "https://arxiv.org/abs/2605.30069",
+  "kind": "article",
+  "published": "2026",
+  "accessed": "2026-12-27"
+}

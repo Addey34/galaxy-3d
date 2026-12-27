@@ -123,10 +123,10 @@
       },
       "published": false,
       "reason": {
-        "en": "The IAU report on rotational elements, which gives the spin axis of most moons shown here, publishes no pole for this body, so a tilt relative to its orbit cannot be derived.",
-        "fr": "Le rapport de l'UAI sur les éléments de rotation, qui donne l'axe de la plupart des lunes affichées ici, ne publie aucun pôle pour ce corps : son inclinaison sur son orbite ne peut donc pas en être dérivée.",
-        "es": "El informe de la UAI sobre elementos de rotación, que da el eje de la mayoría de las lunas mostradas aquí, no publica ningún polo para este cuerpo, así que su inclinación respecto a su órbita no puede derivarse.",
-        "pt-BR": "O relatório da UAI sobre elementos de rotação, que dá o eixo da maioria das luas mostradas aqui, não publica nenhum polo para este corpo, portanto a sua inclinação em relação à órbita não pode ser derivada."
+        "en": "Not known since the impact: Dimorphos may have entered a tumbling rotation (Richardson et al. 2024). Before the impact, its axis stood upright on its orbit.",
+        "fr": "Inconnue depuis l’impact : Dimorphos est peut-être entré dans une rotation chaotique (Richardson et al. 2024). Avant l’impact, son axe était droit sur son orbite.",
+        "es": "Desconocida desde el impacto: Dimorphos quizá entró en una rotación caótica (Richardson et al. 2024). Antes del impacto, su eje era perpendicular a su órbita.",
+        "pt-BR": "Desconhecida desde o impacto: Dimorphos talvez tenha entrado numa rotação caótica (Richardson et al. 2024). Antes do impacto, seu eixo era perpendicular à sua órbita."
       }
     },
     "distanceAU": {

@@ -128,6 +128,12 @@ const MARKERS = [
     what: 'manifeste de mosaïque cuite',
   },
   {
+    // Le survol de Dinkinesh par Lucy : la phrase qui date la découverte de Selam (`sbdbCorrections`).
+    prefix: 'https://www.nasa.gov/image-article/nasas-lucy-spacecraft-',
+    marker: () => 'the satellite is behind the primary asteroid',
+    what: 'page de la NASA',
+  },
+  {
     prefix: 'https://science.nasa.gov/',
     // DÉRIVÉ : le dernier segment du chemin est le sujet de la page.
     marker: (url) => {
@@ -148,6 +154,26 @@ const MARKERS = [
     // DÉRIVÉ : l'identifiant de l'article, que la page affiche en toutes lettres.
     marker: (url) => `arXiv:${new URL(url).pathname.split('/').pop()}`,
     what: 'résumé arXiv',
+  },
+  {
+    // Lu le 2026-12-27 : la version HTML d'un article porte son identifiant, version comprise. Témoin : un numéro inventé rend 404.
+    prefix: 'https://arxiv.org/html/',
+    marker: (url) => `arXiv:${new URL(url).pathname.split('/').pop()}`,
+    what: 'article arXiv',
+  },
+  {
+    // Lu le 2026-12-27 : le résumé porte son numéro PubMed. Témoin : un numéro inventé rend une liste VIDE, en 200.
+    prefix:
+      'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed',
+    marker: (url) =>
+      `<PMID Version="1">${new URL(url).searchParams.get('id')}<`,
+    what: 'résumé PubMed (NCBI)',
+  },
+  {
+    // Lu le 2026-12-27 : un PDF commence par cette signature, qu'une page d'erreur n'a pas (témoin : 404 en HTML).
+    prefix: 'https://www.eso.org/public/archives/releases/sciencepapers/',
+    marker: () => '%PDF-',
+    what: "article déposé par l'ESO",
   },
   {
     prefix: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc',

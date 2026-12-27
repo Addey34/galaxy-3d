@@ -246,6 +246,16 @@
       "sha256": "d94b46033f5fde2df29182969379112fcc4bf678ea2a2c95b11287ccd7b2876e"
     },
     {
+      "path": "assets/textures/dinkinesh/dinkinesh_surface_1k.jpg",
+      "bytes": 21911,
+      "sha256": "8eccedcba1806433913a56869ed73f37e7a055577482024dbf31c80127e88b47"
+    },
+    {
+      "path": "assets/textures/dinkinesh/dinkinesh_surface_2k.jpg",
+      "bytes": 81986,
+      "sha256": "211b6ab37bc1b0060dd1d53afc5222e797c2e15b0fc4a8c93ffa15d63c8ffc59"
+    },
+    {
       "path": "assets/textures/donaldjohanson/donaldjohanson_surface_1k.jpg",
       "bytes": 12342,
       "sha256": "90cf9a862decb767eb99bb15796b589d2d89754a6efc50fabe8e9fc6a8e47752"

@@ -27,7 +27,11 @@ forEachBody(CELESTIAL_CONFIG, ({ name, config }) => {
   config.textures = deriveTextures(name, config);
 });
 
-// Fail-fast : un nom en doublon (corps ou satellite) écraserait silencieusement une entrée.
-assertUniqueBodyNames(CELESTIAL_CONFIG);
-// Fail-fast: a body without fallback, LOD or safe asset path must fail at startup.
-assertValidCelestialCatalog(CELESTIAL_CONFIG);
+// Les contrôles du catalogue, en développement et dans les tests (`catalogValidation.test.ts`) : la donnée est figée à la
+// construction, les refaire chez chaque visiteur ne coûtait que des octets au démarrage.
+if (import.meta.env.DEV) {
+  // Un nom en doublon (corps ou satellite) écraserait silencieusement une entrée.
+  assertUniqueBodyNames(CELESTIAL_CONFIG);
+  // Un corps sans repli, sans palier de texture ou au chemin douteux ne doit pas se charger.
+  assertValidCelestialCatalog(CELESTIAL_CONFIG);
+}

@@ -27,7 +27,6 @@
         "1k"
       ],
       "extentRatio": 1.98,
-      "radiusMismatch": "Le rayon affiché, 1,95 km, vient du diamètre thermique de 3,895 km que la SBDB publie (NEOWISE, Masiero et al. 2011), mesuré avant le survol. Le modèle de Lucy a un rayon équivalent-volume de 2,40 km. Deux mesures publiées différentes ; la forme vient du modèle, la taille du catalogue.",
       "credit": {
         "en": "NASA/SwRI Lucy L’LORRI, shape model by the DLR team (stereophotogrammetry and contour fitting), read from the Lucy SPICE archive at NAIF (DSK lcy_donj_k548_iso20m_v10), decimated for the web.",
         "fr": "NASA/SwRI Lucy L’LORRI, modèle de forme de l’équipe du DLR (stéréophotogrammétrie et ajustement de contours), lu dans l’archive SPICE de Lucy au NAIF (DSK lcy_donj_k548_iso20m_v10), décimé pour le web.",
@@ -36,10 +35,10 @@
       }
     },
     "description": {
-      "en": "A main-belt asteroid about 4 kilometres across, made of two lobes joined by a narrow neck. NASA’s Lucy flew past it on 20 April 2025, at about 960 kilometres.",
-      "fr": "Un astéroïde de la ceinture principale d’environ 4 kilomètres, formé de deux lobes reliés par un col étroit. La sonde Lucy de la NASA l’a survolé le 20 avril 2025, à environ 960 kilomètres.",
-      "es": "Un asteroide del cinturón principal de unos 4 kilómetros, formado por dos lóbulos unidos por un cuello estrecho. La sonda Lucy de la NASA lo sobrevoló el 20 de abril de 2025, a unos 960 kilómetros.",
-      "pt-BR": "Um asteroide do cinturão principal com cerca de 4 quilômetros, formado por dois lóbulos unidos por um pescoço estreito. A sonda Lucy da NASA passou por ele em 20 de abril de 2025, a cerca de 960 quilômetros."
+      "en": "A main-belt asteroid 8.8 kilometres long, made of two lobes joined by a narrow neck. NASA’s Lucy flew past it on 20 April 2025, at about 960 kilometres.",
+      "fr": "Un astéroïde de la ceinture principale long de 8,8 kilomètres, formé de deux lobes reliés par un col étroit. La sonde Lucy de la NASA l’a survolé le 20 avril 2025, à environ 960 kilomètres.",
+      "es": "Un asteroide del cinturón principal de 8,8 kilómetros de largo, formado por dos lóbulos unidos por un cuello estrecho. La sonda Lucy de la NASA lo sobrevoló el 20 de abril de 2025, a unos 960 kilómetros.",
+      "pt-BR": "Um asteroide do cinturão principal com 8,8 quilômetros de comprimento, formado por dois lóbulos unidos por um pescoço estreito. A sonda Lucy da NASA passou por ele em 20 de abril de 2025, a cerca de 960 quilômetros."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/52246_Donaldjohanson",
@@ -53,14 +52,10 @@
   },
   "facts": {
     "radiusKm": {
-      "value": {
-        "$diameterKm": 3.895
-      },
-      "source": "jpl-sbdb",
+      "value": 2.4,
+      "source": "marchi-2026-donaldjohanson",
       "method": "derived",
-      "uncertainty": 0.0065,
-      "detail": "radiusFromDiameter",
-      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2011ApJ...741...68M)"
+      "detail": "radiusFromShapeModel"
     },
     "massKg": {
       "published": false,

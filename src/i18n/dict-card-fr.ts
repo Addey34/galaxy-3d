@@ -2,6 +2,21 @@
 import type { CardMessageKey } from './dict-card-en';
 
 export const cardFr: Record<CardMessageKey, string> = {
+  // ── Position à cette date (2026-12-26) : l'écart mesuré, sorti du démarrage avec son bloc ──
+  'position.error':
+    'Écart moyen mesuré à JPL Horizons : {distance} ({from}–{to})',
+  'position.error.none': 'Écart à JPL Horizons non mesuré à cette date',
+  'position.error.published':
+    'Écart moyen aux positions de {article} : {distance} ({from} à {to})',
+  'position.error.publishedOutside':
+    'Orbite ajustée aux positions de {article} ({from} à {to}) : écart non mesuré à cette date',
+  'position.error.eclipses':
+    'Placée par ses éclipses ({article}) : à {distance} près à ce moment-là',
+  'position.error.eclipsesOutside':
+    'Placée par ses éclipses de novembre {from} ({article}) ; chaque année d’écart ajoute environ un huitième de tour d’incertitude',
+  'position.offset':
+    'Soit {times} fois son diamètre : à cette date, le corps est dessiné hors de sa place réelle.',
+  'position.yearBeforeEra': '{year} av. J.-C.',
   // ── Reçues du dictionnaire du démarrage (GAL-PRODUCT-MATURITY-002) ──
   // Libellés et précisions de la provenance (la fiche ne les affiche qu'avec les faits), puis les
   // phrases des bâtiments 3D, des éclipses des pages statiques et deux unités.
@@ -86,6 +101,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'detail.equatorialRadiusFromDiameter': 'moitié du diamètre équatorial publié',
   'detail.volumetricRadiusFromDiameter':
     'moitié du diamètre équivalent en volume publié',
+  'detail.radiusFromShapeModel':
+    'rayon d’une sphère de même volume que le modèle de forme publié',
   'detail.volumetricRadius': 'rayon d’une sphère de même volume',
   'detail.itokawaPublishedMass':
     'masse publiée citée dans les notes de la base ; le GM de 2,1e-9 km³/s² de la base ne lui correspond pas',
@@ -94,6 +111,10 @@ export const cardFr: Record<CardMessageKey, string> = {
   'detail.massFromDensity': 'masse = densité publiée × volume du rayon publié',
   'detail.gravityFromMass': 'g = G·M / R², pour une sphère sans rotation',
   'detail.systemMass': 'masse du système entier, satellite compris',
+  'detail.faceNotTracked':
+    'pas connue assez finement pour dire quelle face il montre des années après la mesure : celle que vous voyez aujourd’hui est arbitraire',
+  'detail.massFromMoonOrbit':
+    'masse du système entier, tirée de la distance et de la période publiées de sa lune (troisième loi de Kepler)',
   'detail.massWithoutMoon':
     'masse du système entier, divisée par 1 + le rapport des deux masses (lune sur corps principal)',
   'detail.obliquityFromPole':
@@ -120,6 +141,10 @@ export const cardFr: Record<CardMessageKey, string> = {
     'la période après l’impact de DART du 26 septembre 2022 (11 h 55 min avant)',
   'detail.separationAfterDartImpact':
     'la distance moyenne des deux centres juste après l’impact de DART (1,189 km avant)',
+  'detail.radiusFromTwoLobes':
+    'rayon d’une boule du même volume que ses deux lobes (212 et 234 m de diamètre)',
+  'detail.massSharedByVolume':
+    'part de la masse mesurée pour les deux corps réunis, répartie selon leur volume (même densité supposée)',
   'detail.orbitRefitted':
     'orbite ajustée par Galaxy aux positions que publie l’article',
   'detail.siderealPeriodFromEphemeris':
@@ -886,6 +911,10 @@ export const cardFr: Record<CardMessageKey, string> = {
     'New Horizons a photographié cette lune de loin en juillet 2015 : quelques images, trop peu pour en faire la carte. Elle est dessinée en œuf de {size} km, la taille mesurée, sur l’axe mesuré, connu à 10 degrés près environ. La durée de son jour n’est pas connue assez finement pour dire quelle face elle montre aujourd’hui : celle que vous voyez est arbitraire.',
   'bi.shapeOrigin.twoLobes':
     'Les images montrent deux lobes collés, qui ne sont pas dessinés.',
+  'bi.shapeOrigin.lobes':
+    'Deux corps qui se touchent, de {near} et {far} m, dessinés aux dimensions que l’équipe de la mission a lues sur les photos prises par Lucy le {date}, à 10 % près. L’endroit où ils se touchent était dans l’ombre : on ne connaît pas l’épaisseur du col. Comme notre Lune, elle montre toujours le même côté au monde dont elle fait le tour.',
+  'bi.shapeOrigin.top':
+    'Ce monde a la forme d’une toupie : c’est la figure que l’équipe de la mission a ajustée sur les photos prises par Lucy le {date}. La crête de son équateur, haute de 40 à 100 mètres, et son grand sillon n’y sont pas en relief : vous les voyez sur les photos posées au sol, avec leurs ombres du jour. Lucy n’a vu qu’un côté. La durée de son jour n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : loin de cette date, celle que vous voyez est arbitraire.',
   'bi.shapeOrigin.lostPhase':
     'La forme de ce monde vient de 37 étoiles qu’il a cachées entre 2011 et 2025 et des variations de son éclat : un œuf qui tourne en un peu moins de 18 heures. Cette durée n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : celle que vous voyez est arbitraire. Un globe simplement aplati, qui tournerait deux fois plus vite, reste possible.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',

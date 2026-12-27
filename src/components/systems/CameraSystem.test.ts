@@ -520,6 +520,153 @@ describe('CameraSystem.realignAfterPositionJump (ligne 45.9)', () => {
   });
 });
 
+describe('CameraSystem : une lune choisie n’arrive pas cachée par sa planète', () => {
+  it('écarte la caméra de la planète, au vol comme après un saut de date', () => {
+    const planet = {
+      ...bodyAt(182),
+      getFrameRadius: () => 4,
+    };
+    const moon = {
+      ...bodyAt(-4.2),
+      cameraDistance: { educ: 0.5, explo: 0.01 },
+      getFrameRadius: () => 0.06,
+    };
+    moon.group.userData['radius'] = 0.06;
+    // Comme dans la scène : la lune est dans le groupe d'orbite de sa planète.
+    planet.group.add(new THREE.Group().add(moon.group));
+    const cameraSystem = new CameraSystem();
+    cameraSystem.camera = new THREE.PerspectiveCamera(65);
+    cameraSystem.controls = {
+      target: new THREE.Vector3(),
+      enabled: true,
+      update: () => {},
+    } as unknown as CameraSystem['controls'];
+    cameraSystem.renderer = {
+      toneMappingExposure: 1,
+      xr: { isPresenting: false },
+    } as unknown as CameraSystem['renderer'];
+    cameraSystem.tweenGroup = new TweenGroup();
+    Reflect.set(cameraSystem, 'celestialBodies', { planet, moon });
+
+    const fromPlanet = (): number =>
+      cameraSystem.camera.position.distanceTo(planet.group.position);
+    // Entre le Soleil et sa planète, la lune se voit du côté du Soleil, planète derrière : rien à corriger.
+    cameraSystem.setTarget('moon');
+    cameraSystem.tweenGroup.update(performance.now() + 60_000);
+    expect(fromPlanet()).toBeGreaterThan(4);
+
+    // Le saut l'amène de l'autre côté : la même vue tomberait dans la planète.
+    planet.group.position.set(0, 0, 182);
+    moon.group.position.set(0, 0, 4.2);
+    cameraSystem.realignAfterPositionJump();
+    expect(fromPlanet()).toBeGreaterThan(4);
+
+    cameraSystem.setTarget('moon');
+    cameraSystem.tweenGroup.update(performance.now() + 120_000);
+    expect(fromPlanet()).toBeGreaterThan(4);
+    const moonAt = moon.group.getWorldPosition(new THREE.Vector3());
+    expect(cameraSystem.camera.position.distanceTo(moonAt)).toBeCloseTo(0.5, 6);
+  });
+});
+
+describe('CameraSystem : une planète ne traverse pas la caméra qui suit sa lune', () => {
+  const setup = () => {
+    const planet = { ...bodyAt(182), getFrameRadius: () => 1 };
+    const moon = {
+      ...bodyAt(0),
+      cameraDistance: { educ: 2, explo: 0.01 },
+      getFrameRadius: () => 0.27,
+    };
+    moon.group.userData['radius'] = 0.27;
+    planet.group.add(moon.group);
+    const cameraSystem = new CameraSystem();
+    cameraSystem.camera = new THREE.PerspectiveCamera(65);
+    cameraSystem.controls = {
+      target: new THREE.Vector3(),
+      enabled: true,
+      update: () => {},
+    } as unknown as CameraSystem['controls'];
+    cameraSystem.renderer = {
+      toneMappingExposure: 1,
+      xr: { isPresenting: false },
+    } as unknown as CameraSystem['renderer'];
+    cameraSystem.tweenGroup = new TweenGroup();
+    Reflect.set(cameraSystem, 'celestialBodies', { planet, moon });
+    const place = (angle: number): void => {
+      moon.group.position
+        .set(Math.cos(angle), 0, Math.sin(angle))
+        .multiplyScalar(2.24);
+    };
+    place(Math.PI);
+    cameraSystem.setTarget('moon');
+    cameraSystem.tweenGroup.update(performance.now() + 60_000);
+    const offset = (): THREE.Vector3 =>
+      cameraSystem.camera.position
+        .clone()
+        .sub(moon.group.getWorldPosition(new THREE.Vector3()));
+    const turn = (from: number, to: number, step: number): number => {
+      let closest = Infinity;
+      for (let a = from; a < to; a += step) {
+        place(a);
+        cameraSystem.update(1 / 60);
+        closest = Math.min(
+          closest,
+          cameraSystem.camera.position.distanceTo(planet.group.position)
+        );
+      }
+      return closest;
+    };
+    cameraSystem.update(1 / 60);
+    return { cameraSystem, moon, offset, turn, place };
+  };
+
+  it('la contourne pendant un tour entier, puis rend la vue demandée', () => {
+    const { offset, turn } = setup();
+    const asked = offset();
+    expect(asked.length()).toBeCloseTo(2, 6);
+    // Un tour en dix secondes : la planète passait à travers la caméra.
+    expect(turn(Math.PI, 3 * Math.PI, 0.01)).toBeGreaterThan(1);
+    expect(offset().distanceTo(asked)).toBeLessThan(1e-6);
+  });
+
+  it('un geste pendant le passage devient la vue demandée ; un zoom, non', () => {
+    const { cameraSystem, moon, offset, turn, place } = setup();
+    const asked = offset();
+    // On s'arrête quand la planète gêne.
+    let angle = Math.PI;
+    while (offset().angleTo(asked) < 0.1 && angle < 3 * Math.PI) {
+      turn(angle, angle + 0.005, 0.01);
+      angle += 0.01;
+    }
+    expect(offset().angleTo(asked)).toBeGreaterThan(0.1);
+    const at = moon.group.getWorldPosition(new THREE.Vector3());
+    // Recul à la molette : la direction demandée reste celle d'avant.
+    const back = offset().setLength(1.9);
+    cameraSystem.camera.position.copy(at).add(back);
+    turn(angle, 3 * Math.PI, 0.01);
+    expect(offset().angleTo(asked)).toBeLessThan(1e-6);
+    expect(offset().length()).toBeCloseTo(1.9, 6);
+    // Glisser : la nouvelle direction est gardée.
+    place(angle);
+    cameraSystem.update(1 / 60);
+    cameraSystem.update(1 / 60);
+    const dragged = new THREE.Vector3(0, 1.9, 0);
+    cameraSystem.camera.position
+      .copy(moon.group.getWorldPosition(at))
+      .add(dragged);
+    cameraSystem.update(1 / 60);
+    turn(angle, angle + 2 * Math.PI, 0.01);
+    expect(offset().distanceTo(dragged)).toBeLessThan(1e-6);
+  });
+
+  it('ne se bat pas contre une planète qui tourne trop vite', () => {
+    const { offset, turn } = setup();
+    const asked = offset();
+    turn(Math.PI, 5 * Math.PI, 0.3);
+    expect(offset().distanceTo(asked)).toBeLessThan(1e-6);
+  });
+});
+
 describe('CameraSystem.viewFromBody : la référence peut être une sonde (GAL-TOUR-004)', () => {
   /**
    * Une sonde n'est pas dans `celestialBodies` mais dans les cibles externes. La visite de la

@@ -10,6 +10,21 @@
  */
 
 export const cardEn = {
+  // ── Position à cette date (2026-12-26) : l'écart mesuré, sorti du démarrage avec son bloc ──
+  'position.error':
+    'Mean measured gap to JPL Horizons: {distance} ({from}–{to})',
+  'position.error.none': 'Gap to JPL Horizons not measured at this date',
+  'position.error.published':
+    'Mean gap to the positions of {article}: {distance} ({from} to {to})',
+  'position.error.publishedOutside':
+    'Orbit fitted to the positions of {article} ({from} to {to}): gap not measured at this date',
+  'position.error.eclipses':
+    'Placed by its eclipses ({article}): to within {distance} at that time',
+  'position.error.eclipsesOutside':
+    'Placed by its eclipses of November {from} ({article}); each year away from them adds about an eighth of a turn of uncertainty',
+  'position.offset':
+    'That is {times} times its diameter: at this date, the body is drawn away from its true place.',
+  'position.yearBeforeEra': '{year} BC',
   // ── Reçues du dictionnaire du démarrage (GAL-PRODUCT-MATURITY-002) ──
   // Libellés et précisions de la provenance (la fiche ne les affiche qu'avec les faits), puis les
   // phrases des bâtiments 3D, des éclipses des pages statiques et deux unités.
@@ -94,6 +109,8 @@ export const cardEn = {
     'half the published equatorial diameter',
   'detail.volumetricRadiusFromDiameter':
     'half the published volume-equivalent diameter',
+  'detail.radiusFromShapeModel':
+    'radius of a sphere with the same volume as the published shape model',
   'detail.volumetricRadius': 'radius of a sphere of the same volume',
   'detail.itokawaPublishedMass':
     'published mass quoted in the database notes; the database GM of 2.1e-9 km³/s² does not match it',
@@ -103,6 +120,10 @@ export const cardEn = {
     'mass = published density × volume of the published radius',
   'detail.gravityFromMass': 'g = G·M / R², for a sphere without rotation',
   'detail.systemMass': 'mass of the whole system, satellite included',
+  'detail.faceNotTracked':
+    'not known finely enough to say which face it shows years after the measurement: the one you see today is arbitrary',
+  'detail.massFromMoonOrbit':
+    'mass of the whole system, from the published distance and period of its moon (Kepler’s third law)',
   'detail.massWithoutMoon':
     'mass of the whole system divided by 1 + the ratio of the two masses (moon to main body)',
   'detail.obliquityFromPole':
@@ -129,6 +150,10 @@ export const cardEn = {
     'the period after the DART impact of 26 September 2022 (11 h 55 min before)',
   'detail.separationAfterDartImpact':
     'the mean distance between the two centres just after the DART impact (1.189 km before)',
+  'detail.radiusFromTwoLobes':
+    'radius of a ball with the same volume as its two lobes (212 and 234 m in diameter)',
+  'detail.massSharedByVolume':
+    'share of the mass measured for the pair, split by volume (same density assumed)',
   'detail.orbitRefitted':
     'orbit fitted by Galaxy to the positions the article publishes',
   'detail.siderealPeriodFromEphemeris':
@@ -904,6 +929,10 @@ export const cardEn = {
     'New Horizons photographed this moon from afar in July 2015: a few images, not enough to map it. It is drawn as an egg of {size} km, the measured size, on the measured axis, known to within about 10 degrees. The length of its day is not known closely enough to say which face it shows today: the one you see is arbitrary.',
   'bi.shapeOrigin.twoLobes':
     'The images show two lobes stuck together, which are not drawn.',
+  'bi.shapeOrigin.lobes':
+    'Two bodies touching each other, {near} and {far} m across, drawn from the dimensions the mission read on Lucy’s pictures from {date}, to within 10%. The place where they touch was in shadow: how thick the neck is there is not known. Like our Moon, it always turns the same side to the world it goes round.',
+  'bi.shapeOrigin.top':
+    'This world is shaped like a spinning top: it is the figure the mission team fitted to the pictures Lucy took on {date}. The ridge along its equator, 40 to 100 metres high, and its large trough are not raised or carved here: you see them in the pictures laid on the ground, with that day’s shadows. Lucy saw only one side. The length of its day is not known closely enough to say which face it shows today: far from that date, the one you see is arbitrary.',
   'bi.shapeOrigin.lostPhase':
     'The shape of this world comes from 37 stars it hid between 2011 and 2025 and from the way its brightness varies: an egg that turns in a little under 18 hours. That length is not known closely enough to say which face it shows today, so the face you see is arbitrary. A simply flattened globe, turning twice as fast, remains possible.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',

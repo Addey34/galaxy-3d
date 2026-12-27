@@ -26,7 +26,7 @@
 import { frenchSpacing, frenchSpacingHtml } from '@/build/frenchSpacing';
 import { bodyFigure } from '@/config/bodyFigure';
 import type { Figure } from '@/core/ellipsoid';
-import { flattenBodies, modelPath } from '@/config/catalog';
+import { articleOrbitOf, flattenBodies, modelPath } from '@/config/catalog';
 import { RING_STRUCTURES } from '@/config/ringStructures';
 import type {
   CelestialBodyConfig,
@@ -230,6 +230,8 @@ export interface BodyPage extends LandingPage {
   body: string;
   locale: Locale;
   displayName: string;
+  /** L'article dont vient l'orbite, quand ce n'est pas le JPL (`articleOrbitOf`). */
+  article?: string;
   summary: string;
   facts: BodyFact[];
   /** Sources primaires des faits, dans l'ordre de leurs numéros. */
@@ -799,13 +801,36 @@ const PAGE_TEXT = {
     es: '{name} representado como una esfera 3D por Galaxy',
     'pt-BR': '{name} renderizado como uma esfera 3D pela Galaxy',
   },
-  /** Le corps du bloc indexable, sous le canevas. */
-  intro: {
-    en: '{name} is shown at its real position, computed from NASA/JPL ephemeris data. The view opens on {name}; you can travel in time, switch between the educational overview and the true-scale voyage, and compare it with every other body of the solar system.',
-    fr: '{name} est montré à sa position réelle, calculée à partir des éphémérides NASA/JPL. La vue s’ouvre sur {name} ; vous pouvez voyager dans le temps, basculer entre la vue d’ensemble éducative et le voyage à vraie échelle, et le comparer à tous les autres corps du système solaire.',
-    es: '{name} se muestra en su posición real, calculada a partir de las efemérides NASA/JPL. La vista se abre sobre {name}; puede viajar en el tiempo, alternar entre la vista general educativa y el viaje a escala real, y compararlo con todos los demás cuerpos del sistema solar.',
+  /** Le corps du bloc indexable, sous le canevas : d'où vient la place dessinée, puis ce que la vue permet. */
+  placed: {
+    en: '{name} is shown at its real position, computed from NASA/JPL ephemeris data.',
+    fr: '{name} est montré à sa position réelle, calculée à partir des éphémérides NASA/JPL.',
+    es: '{name} se muestra en su posición real, calculada a partir de las efemérides NASA/JPL.',
     'pt-BR':
-      '{name} é mostrado na sua posição real, calculada a partir das efemérides NASA/JPL. A vista se abre sobre {name}; você pode viajar no tempo, alternar entre a visão geral educativa e a viagem em escala real, e compará-lo com todos os outros corpos do Sistema Solar.',
+      '{name} é mostrado na sua posição real, calculada a partir das efemérides NASA/JPL.',
+  },
+  /** La même phrase pour une lune placée d'après un article (`articleOrbitOf`) : rien n'y dit « position réelle ». */
+  placedByArticle: {
+    en: 'The view places {name} on an orbit based on a scientific article ({article}), not on NASA/JPL ephemeris data; its card gives the accuracy of that orbit at the date shown, or says that it is not measured.',
+    fr: 'La vue place {name} sur une orbite établie d’après un article scientifique ({article}), et non d’après les éphémérides NASA/JPL ; sa fiche donne la précision de cette orbite à la date affichée, ou dit qu’elle n’est pas mesurée.',
+    es: 'La vista sitúa a {name} en una órbita basada en un artículo científico ({article}), no en las efemérides NASA/JPL; su ficha da la precisión de esa órbita en la fecha mostrada, o dice que no está medida.',
+    'pt-BR':
+      'A vista coloca {name} em uma órbita baseada em um artigo científico ({article}), e não nas efemérides NASA/JPL; a sua ficha dá a precisão dessa órbita na data mostrada, ou diz que ela não foi medida.',
+  },
+  /** La phrase d'appel de ces lunes : jamais « en ce moment », leur place d'aujourd'hui peut être perdue. */
+  articleCallToAction: {
+    en: 'See {name} in 3D, on an orbit based on {article}.',
+    fr: 'Voir {name} en 3D, sur une orbite établie d’après {article}.',
+    es: 'Ver {name} en 3D, en una órbita basada en {article}.',
+    'pt-BR': 'Veja {name} em 3D, em uma órbita baseada em {article}.',
+  },
+  /** Ce que la vue permet. */
+  intro: {
+    en: 'The view opens on {name}; you can travel in time, switch between the educational overview and the true-scale voyage, and compare it with every other body of the solar system.',
+    fr: 'La vue s’ouvre sur {name} ; vous pouvez voyager dans le temps, basculer entre la vue d’ensemble éducative et le voyage à vraie échelle, et le comparer à tous les autres corps du système solaire.',
+    es: 'La vista se abre sobre {name}; puede viajar en el tiempo, alternar entre la vista general educativa y el viaje a escala real, y compararlo con todos los demás cuerpos del sistema solar.',
+    'pt-BR':
+      'A vista se abre sobre {name}; você pode viajar no tempo, alternar entre a visão geral educativa e a viagem em escala real, e compará-lo com todos os outros corpos do Sistema Solar.',
   },
   /** Titre de la liste des sources primaires. */
   sources: {
@@ -820,9 +845,12 @@ const PAGE_TEXT = {
 function pageText(
   key: keyof typeof PAGE_TEXT,
   locale: Locale,
-  name = ''
+  name = '',
+  article = ''
 ): string {
-  return PAGE_TEXT[key][locale].replace(/\{name\}/g, name);
+  return PAGE_TEXT[key][locale]
+    .replace(/\{name\}/g, name)
+    .replace(/\{article\}/g, article);
 }
 
 /**
@@ -871,6 +899,14 @@ export function bodyLandingPages(
     const slug = bodyPagePath(name, locale);
     const displayName = displayOf(name);
     const parent = parentOf.get(name);
+    const article = articleOrbitOf(cfg);
+    const title = dict[article ? 'title.articleOrbit' : 'title.body'].replace(
+      '{name}',
+      displayName
+    );
+    const invitation = article
+      ? pageText('articleCallToAction', locale, displayName, article)
+      : pageText('callToAction', locale, displayName);
     const description =
       cfg.realData?.description?.[locale] ??
       cfg.realData?.description?.en ??
@@ -891,14 +927,15 @@ export function bodyLandingPages(
       // il le juge utile ; le budget est mieux dépensé sur ce qui distingue la page.
       body: name,
       locale,
-      title: dict['title.body'].replace('{name}', displayName),
+      article,
+      title,
       // La phrase d'appel est ajoutée APRÈS la troncature : sinon c'est elle qui se fait
       // couper en plein milieu dans les résultats de recherche, ce qui est exactement
       // l'endroit où elle doit être lisible.
       description: description
-        ? `${trimForMeta(description, 92)} ${pageText('callToAction', locale, displayName)}`
+        ? `${trimForMeta(description, 92)} ${invitation}`
         : pageText('fallbackDescription', locale, displayName),
-      heading: dict['title.body'].replace('{name}', displayName),
+      heading: title,
       summary: description,
       facts,
       sources,
@@ -1013,9 +1050,12 @@ function contentBlock(page: BodyPage): string {
         )
         .join('')}</ul>`
     : '';
+  const placed = page.article
+    ? pageText('placedByArticle', page.locale, page.displayName, page.article)
+    : pageText('placed', page.locale, page.displayName);
   return (
     summary +
-    `<p>${escapeHtml(pageText('intro', page.locale, page.displayName))}</p>` +
+    `<p>${escapeHtml(placed)} ${escapeHtml(pageText('intro', page.locale, page.displayName))}</p>` +
     (facts ? `<dl>${facts}</dl>` : '') +
     missions +
     page.events +

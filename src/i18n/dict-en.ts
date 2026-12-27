@@ -19,6 +19,8 @@ export const en = {
   // anglaise reprend mot pour mot celle que `src/seo` écrit dans les pages statiques, pour
   // qu'un rechargement ne change rien de visible.
   'title.body': '{name} in 3D: live position and orbit',
+  // Une lune placée d'après un article (`articleOrbitOf`) : ni « position », ni « en direct ».
+  'title.articleOrbit': '{name} in 3D: orbit and key facts',
   'title.instrument': '{name} in 3D: live position and trajectory',
   // Pages d'éclipse (`/eclipse/2026-08-12/`) : une clé par combinaison type × astre que le
   // calcul produit réellement — `src/seo/titleParity.test.ts` le vérifie sur les 53 éclipses.
@@ -554,15 +556,6 @@ export const en = {
   'position.source.spk': 'JPL SPK kernel',
   'position.source.astronomy-engine': 'Astronomy Engine',
   'position.source.kepler': 'Keplerian orbital elements',
-  'position.error':
-    'Mean measured gap to JPL Horizons: {distance} ({from}–{to})',
-  'position.error.none': 'Gap to JPL Horizons not measured at this date',
-  'position.error.published':
-    'Mean gap to the positions of {article}: {distance} ({from} to {to})',
-  'position.error.publishedOutside':
-    'Orbit fitted to the positions of {article} ({from} to {to}): gap not measured at this date',
-  'position.offset':
-    'That is {times} times its diameter: at this date, the body is drawn away from its true place.',
   'weather.wind.note':
     'Modelled wind 10 m above the ground: colour and motion follow its speed, and calm air shows little flow.',
   'weather.thermal.note': 'Air temperature near the surface (MERRA-2 monthly):',
@@ -644,7 +637,6 @@ export const en = {
   // LE BLOC « DÉCOUVERTE » (lot 44, ligne 22.10). Aucune phrase ne genre le corps : « this body »
   // et non un pronom, parce que la Lune, Titan et Pluton n'ont pas le même genre en français.
   'bi.discovery.label': 'Discovery',
-  'position.yearBeforeEra': '{year} BC',
   'bi.missions.label': 'Missions',
   // LE BLOC « INSTRUMENTS » D'UNE SONDE (lot 42). « Investigations » et non « phases » : mesuré
   // le 2026-09-30, la SECONDE investigation de Voyager 2 est la campagne d'observation de la

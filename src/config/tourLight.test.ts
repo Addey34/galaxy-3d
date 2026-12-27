@@ -101,6 +101,7 @@ describe('la lumière des visites qui fixent leur date', () => {
   it('retient les plongées sur chaque corps dont la rotation est datée', () => {
     expect([...new Set(dives.map((d) => d.body))].sort()).toEqual([
       'ariel',
+      'bennu',
       'callisto',
       'ceres',
       'charon',
@@ -166,6 +167,9 @@ describe('la lumière des visites qui fixent leur date', () => {
 
     expect(Math.round(heightAt('voyager2-giants', 'Hili'))).toBe(54);
     said('voyager2-giants', numberPattern(54, 0));
+
+    expect(Math.round(heightAt('osiris-rex-bennu', 'Hokioi'))).toBe(24);
+    said('osiris-rex-bennu', numberPattern(24, 0));
 
     expect(heightAt('uranus-sideways-system', 'Verona Rupes')).toBeLessThan(15);
     said('uranus-sideways-system', numberPattern(15, 0));

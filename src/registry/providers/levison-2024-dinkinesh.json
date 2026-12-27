@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "levison-2024-dinkinesh",
+  "role": "fact-source",
+  "publisher": "Levison et al.",
+  "title": "A Contact Binary Satellite of the Asteroid (152830) Dinkinesh",
+  "url": "https://arxiv.org/abs/2406.19337",
+  "kind": "preprint",
+  "published": "2024-06-27",
+  "accessed": "2026-12-26"
+}

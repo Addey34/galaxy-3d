@@ -41,6 +41,7 @@ import jplHorizons from './jpl-horizons.json';
 import jplHorizonsObjectData from './jpl-horizons-object-data.json';
 import naifPck from './naif-pck.json';
 import naifLucyPck from './naif-lucy-pck.json';
+import naifRosettaPck from './naif-rosetta-pck.json';
 import nasaScienceJupiterMoons from './nasa-science-jupiter-moons.json';
 import nasaScienceSaturnMoons from './nasa-science-saturn-moons.json';
 import nasaScienceUranusMoons from './nasa-science-uranus-moons.json';
@@ -60,6 +61,7 @@ import bamberger2025Mk2 from './bamberger-2025-mk2.json';
 import proudfoot2025Weywot from './proudfoot-2025-weywot.json';
 import collyer2026Weywot from './collyer-2026-weywot.json';
 import margoti2026QuaoarShape from './margoti-2026-quaoar-shape.json';
+import levison2024Dinkinesh from './levison-2024-dinkinesh.json';
 import weaver2016PlutoMoons from './weaver-2016-pluto-moons.json';
 import sickafoose2019Vanth from './sickafoose-2019-vanth.json';
 import kiss2019Gonggong from './kiss-2019-gonggong.json';
@@ -69,6 +71,13 @@ import brown2010Orcus from './brown-2010-orcus.json';
 import grundy2018Patroclus from './grundy-2018-patroclus.json';
 import richardson2024Didymos from './richardson-2024-didymos.json';
 import farnhamThomas2013Hartley2 from './farnham-thomas-2013-hartley2.json';
+import marchi2026Donaldjohanson from './marchi-2026-donaldjohanson.json';
+import vernazza2020Hygiea from './vernazza-2020-hygiea.json';
+import porter2026Arrokoth from './porter-2026-arrokoth.json';
+import pdsTempel1Shape from './pds-tempel1-shape.json';
+import pdsWild2Shape from './pds-wild2-shape.json';
+import pds67pShape from './pds-67p-shape.json';
+import pdsStookeShapes from './pds-stooke-shapes.json';
 import jaxa2026Torifune from './jaxa-2026-torifune.json';
 import popescu2025Torifune from './popescu-2025-torifune.json';
 
@@ -123,6 +132,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'jpl-horizons': asFactSource(jplHorizons),
   'naif-pck': asFactSource(naifPck),
   'naif-lucy-pck': asFactSource(naifLucyPck),
+  'naif-rosetta-pck': asFactSource(naifRosettaPck),
   'nasa-science-jupiter-moons': asFactSource(nasaScienceJupiterMoons),
   'nasa-science-saturn-moons': asFactSource(nasaScienceSaturnMoons),
   'nasa-science-uranus-moons': asFactSource(nasaScienceUranusMoons),
@@ -144,6 +154,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'proudfoot-2025-weywot': asFactSource(proudfoot2025Weywot),
   'collyer-2026-weywot': asFactSource(collyer2026Weywot),
   'margoti-2026-quaoar-shape': asFactSource(margoti2026QuaoarShape),
+  'levison-2024-dinkinesh': asFactSource(levison2024Dinkinesh),
   'weaver-2016-pluto-moons': asFactSource(weaver2016PlutoMoons),
   'sickafoose-2019-vanth': asFactSource(sickafoose2019Vanth),
   'kiss-2019-gonggong': asFactSource(kiss2019Gonggong),
@@ -153,6 +164,13 @@ export const FACT_SOURCE_PROVIDERS = {
   'grundy-2018-patroclus': asFactSource(grundy2018Patroclus),
   'richardson-2024-didymos': asFactSource(richardson2024Didymos),
   'farnham-thomas-2013-hartley2': asFactSource(farnhamThomas2013Hartley2),
+  'marchi-2026-donaldjohanson': asFactSource(marchi2026Donaldjohanson),
+  'vernazza-2020-hygiea': asFactSource(vernazza2020Hygiea),
+  'porter-2026-arrokoth': asFactSource(porter2026Arrokoth),
+  'pds-tempel1-shape': asFactSource(pdsTempel1Shape),
+  'pds-wild2-shape': asFactSource(pdsWild2Shape),
+  'pds-67p-shape': asFactSource(pds67pShape),
+  'pds-stooke-shapes': asFactSource(pdsStookeShapes),
   'jaxa-2026-torifune': asFactSource(jaxa2026Torifune),
   'popescu-2025-torifune': asFactSource(popescu2025Torifune),
 };

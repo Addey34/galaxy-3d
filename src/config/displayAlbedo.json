@@ -62,7 +62,8 @@
     "masursky": 0.4981,
     "didymos": 0.19231,
     "dimorphos": 0.19231,
-    "dinkinesh": 1.77199,
+    "dinkinesh": 0.19268,
+    "selam": 1.77199,
     "donaldjohanson": 0.19322,
     "eurybates": 0.40121,
     "polymele": 0.48894,
@@ -141,6 +142,7 @@
     "didymos": 0.15,
     "dimorphos": 0.15,
     "dinkinesh": 0.27,
+    "selam": 0.27,
     "donaldjohanson": 0.103,
     "eurybates": 0.052,
     "polymele": 0.091,
@@ -961,12 +963,25 @@
     },
     {
       "body": "dinkinesh",
+      "rule": "texture",
+      "albedo": 0.27,
+      "source": {
+        "path": "articles.mcfadden-2023-dinkinesh.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2309.13158"
+      },
+      "texture": "public/assets/textures/dinkinesh/dinkinesh_surface_1k.jpg",
+      "textureMeanLuminance": 0.70065,
+      "gain": 0.19268
+    },
+    {
+      "body": "selam",
       "rule": "plain",
       "albedo": 0.27,
       "source": {
         "path": "articles.mcfadden-2023-dinkinesh.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2309.13158"
       },
+      "measuredWith": "dinkinesh",
       "tintLuminance": 0.07619,
       "gain": 1.77199
     },

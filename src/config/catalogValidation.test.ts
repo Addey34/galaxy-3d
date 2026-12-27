@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CelestialBodyConfig, CelestialConfig } from '@/types';
+import { CELESTIAL_CONFIG } from './bodies';
+import { assertUniqueBodyNames } from './catalog';
 import {
   assertSafeTexturePath,
   assertValidCelestialCatalog,
@@ -23,6 +25,12 @@ const catalog = (asteroid: CelestialBodyConfig): CelestialConfig => ({
 });
 
 describe('catalog texture validation', () => {
+  it('le catalogue livré passe les deux contrôles, que la version publiée ne refait plus', () => {
+    expect(() => assertUniqueBodyNames(CELESTIAL_CONFIG)).not.toThrow();
+    expect(() => assertValidCelestialCatalog(CELESTIAL_CONFIG)).not.toThrow();
+    expect(Object.keys(CELESTIAL_CONFIG.bodies).length).toBeGreaterThan(20);
+  });
+
   it('accepts an untextured small body only with an explicit fallback', () => {
     expect(() =>
       assertValidCelestialCatalog(catalog(body({ fallbackColor: 0x996633 })))

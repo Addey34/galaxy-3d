@@ -170,6 +170,8 @@ export function radiusConventionOf(
       return 'equatorial';
     case 'detail.volumetricRadiusFromDiameter':
     case 'detail.radiusFromVolumeDiameter':
+    case 'detail.radiusFromTwoLobes':
+    case 'detail.radiusFromShapeModel':
     case 'detail.volumetricRadius':
       return 'volumetric';
     case 'detail.radiusFromDiameter':

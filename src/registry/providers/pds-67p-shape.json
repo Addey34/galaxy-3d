@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pds-67p-shape",
+  "role": "fact-source",
+  "publisher": "NASA Planetary Data System and ESA Planetary Science Archive",
+  "title": "Shape Models of Comet 67P/Churyumov-Gerasimenko V2.0 (RO-C-MULTI-5-67P-SHAPE-V2.0)",
+  "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=RO-C-MULTI-5-67P-SHAPE-V2.0",
+  "kind": "database",
+  "accessed": "2026-12-27"
+}

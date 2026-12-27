@@ -36,6 +36,9 @@ export function surfaceProblems(script: TourScript): string[] {
   script.steps.forEach((step, index) => {
     const where = `${script.id}.steps[${index}]`;
     if (step.kind === 'flyTo') body = step.body;
+    // L'approche d'une sonde la prend pour cible : sans un nouveau vol, la plongée qui suit ne part pas et la légende décrit un
+    // lieu qu'on ne voit pas (Hokioi sur Bennu, jusqu'au 2026-12-27).
+    if (step.kind === 'approachCraft') body = null;
     if (step.kind === 'jumpToDate') year = step.date.getUTCFullYear();
     if (step.kind === 'diveTo') {
       if (body === null) {
@@ -85,7 +88,7 @@ describe('visites : lieux nommés et années des légendes', () => {
     ).toBe(true);
   });
 
-  it('refuse un nom inventé, un cadrage absent et une année fausse', () => {
+  it('refuse un nom inventé, un cadrage absent, une année fausse et une plongée depuis une sonde', () => {
     const text = (en: string) => ({ en, fr: en, es: en, 'pt-BR': en });
     const bad: TourScript = {
       id: 'faux',
@@ -97,11 +100,14 @@ describe('visites : lieux nommés et années des légendes', () => {
         { kind: 'diveTo', place: 'Atlantide' },
         { kind: 'diveTo', place: 'Cairo' },
         { kind: 'caption', text: text('Edition 2020') },
+        { kind: 'approachCraft', craft: 'osiris-rex' },
+        { kind: 'diveTo', place: 'Cairo', frameKm: 100 },
       ],
     };
     const problems = surfaceProblems(bad).join('\n');
     expect(problems).toContain('Atlantide');
     expect(problems).toContain('frameKm est requis');
     expect(problems).toContain('la légende dit 2020');
+    expect(problems).toContain('sans avoir volé vers un corps');
   });
 });

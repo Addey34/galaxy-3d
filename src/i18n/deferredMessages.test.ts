@@ -59,6 +59,7 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/labAtmosphereView.ts': 'labAtmosphereView',
   'ui/labAtmosphereChart.ts': 'labAtmosphereView',
   'ui/placesBlock.ts': 'cardBlocks',
+  'ui/positionProvenance.ts': 'cardBlocks',
   'ui/ringBlock.ts': 'cardBlocks',
   'ui/shapeOriginBlock.ts': 'cardBlocks',
   'ui/paletteSearch.ts': 'paletteSearch',

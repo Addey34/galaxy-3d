@@ -65,6 +65,17 @@ export function isPlainSurface(config: CelestialBodyConfig): boolean {
 /** Le seul palier livré d'un relief imaginé : il ne porte aucune mesure, un palier plus fin n'apprendrait rien. */
 export const IMAGINED_RELIEF_QUALITY = '2k';
 
+/**
+ * L'article dont un corps tient son orbite, quand ce n'est pas le JPL. Sa page et son onglet ne promettent alors ni « position
+ * réelle » ni « en direct » : une telle orbite peut avoir perdu sa précision depuis ses dernières observations.
+ */
+export function articleOrbitOf(
+  config: CelestialBodyConfig | undefined
+): string | undefined {
+  const article = config?.publishedOrbit?.article;
+  return article === 'JPL Horizons' ? undefined : article;
+}
+
 /** Chemin de base de l'image au relief imaginé d'un corps (`CelestialBodyConfig.imaginedRelief`). */
 export function imaginedReliefPath(bodyName: string): string {
   return texturePath(bodyName, 'surface');

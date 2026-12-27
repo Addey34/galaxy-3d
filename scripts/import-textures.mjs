@@ -862,6 +862,23 @@ const IMPORTS = [
   },
 
   {
+    // Carte FABRIQUÉE : aucune n'est publiée. Onze images L'LORRI de Lucy (2023-11-01) posées sur la toupie de l'article :
+    // `pnpm pose:spice map dinkinesh-lucy --step 0.125`, puis `compose-albedo-texture.mjs` avec le même fichier en trois bandes,
+    // `--albedo 0.27` et `--width 2880`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
+    body: 'dinkinesh',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/dinkinesh_lucy_map.png`,
+    resolutions: ['2k', '1k'],
+    fillHoles: false,
+    tint: null,
+    source:
+      'https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_dinkinesh_partially_processed-v1.0/',
+    license: 'public-domain',
+    credit:
+      'NASA/Johns Hopkins APL/SwRI (Lucy L’LORRI), NASA PDS, données modifiées',
+    tier: 'free',
+  },
+  {
     // Carte FABRIQUÉE : aucune n'est publiée. Dix-sept images L'LORRI de Lucy (2025-04-20) posées sur le modèle livré :
     // `pnpm pose:spice map donaldjohanson-lucy --step 0.125`, puis `compose-albedo-texture.mjs` avec le même fichier en trois
     // bandes, `--albedo 0.103` et `--width 2880`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.

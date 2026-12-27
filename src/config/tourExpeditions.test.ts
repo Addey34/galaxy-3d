@@ -418,7 +418,7 @@ describe('les règles communes des expéditions', () => {
   /**
    * Une plongée sur un corps dont la phase de rotation n'est PAS datée (`config/datedRotation`) montre
    * le lieu sous une lumière sans rapport avec la date de la scène : la légende qui suit doit le dire.
-   * Mesuré sur les captures : Hokioi tombait côté nuit. Depuis le 2026-12-24, Titan et Triton sont datés.
+   * Mesuré sur les captures : Hokioi tombait côté nuit. Titan et Triton sont datés depuis le 2026-12-24, Bennu depuis le 2026-12-27.
    */
   it.each(EXPEDITIONS)(
     '%s : une plongée sur un corps à rotation non datée le dit dans les quatre langues',
@@ -432,18 +432,18 @@ describe('les règles communes des expéditions', () => {
       steps.forEach((step, index) => {
         if (step.kind === 'flyTo') target = step.body;
         if (step.kind !== 'diveTo' || target === null) return;
-        if (dated.has(target)) return;
         const words: Record<Locale, RegExp> = {
           en: /rotation is not dated/,
           fr: /rotation de \S+ n’est pas datée/,
           es: /rotación de \S+ no está fechada/,
           'pt-BR': /rotação de \S+ não é datada/,
         };
+        // Et l'inverse : une légende qui le dit encore d'un corps daté depuis est fausse (Bennu, 2026-12-27).
         for (const locale of LOCALES)
           expect(
-            captionAfter(steps, index, locale),
+            words[locale].test(captionAfter(steps, index, locale)),
             `${target} ${locale}`
-          ).toMatch(words[locale]);
+          ).toBe(!dated.has(target));
       });
     }
   );

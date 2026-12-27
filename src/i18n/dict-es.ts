@@ -22,6 +22,7 @@ import type { MessageKey } from './dict-en';
 export const es: Record<MessageKey, string> = {
   // ── Écran de chargement ──
   'title.body': '{name} en 3D: posición y órbita en directo',
+  'title.articleOrbit': '{name} en 3D: órbita y datos clave',
   'title.instrument': '{name} en 3D: posición y trayectoria en directo',
   'title.eclipse.solar.total': 'Eclipse solar total del {date} en 3D',
   'title.eclipse.solar.annular': 'Eclipse solar anular del {date} en 3D',
@@ -546,15 +547,6 @@ export const es: Record<MessageKey, string> = {
   'position.source.spk': 'núcleo SPK del JPL',
   'position.source.astronomy-engine': 'Astronomy Engine',
   'position.source.kepler': 'elementos orbitales keplerianos',
-  'position.error':
-    'Diferencia media medida con JPL Horizons: {distance} ({from}–{to})',
-  'position.error.none': 'Diferencia con JPL Horizons no medida en esta fecha',
-  'position.error.published':
-    'Diferencia media con las posiciones de {article}: {distance} ({from} a {to})',
-  'position.error.publishedOutside':
-    'Órbita ajustada a las posiciones de {article} ({from} a {to}): diferencia no medida en esta fecha',
-  'position.offset':
-    'Es decir, {times} veces su diámetro: en esta fecha, el cuerpo se dibuja fuera de su lugar real.',
   'weather.wind.note':
     'Viento modelado a 10 m del suelo: el color y el movimiento siguen su velocidad, y el aire en calma muestra poco flujo.',
   'weather.thermal.note':
@@ -630,7 +622,6 @@ export const es: Record<MessageKey, string> = {
   // Misiones declaradas sobre un cuerpo (véase core/missions.ts y config/missions.ts).
   // Cf. dict-en para la razón de « este cuerpo ».
   'bi.discovery.label': 'Descubrimiento',
-  'position.yearBeforeEra': '{year} a. C.',
   'bi.missions.label': 'Misiones',
   // Cf. dict-en para la razón de la palabra « investigaciones ».
   'bi.instruments.label': 'Instrumentos',

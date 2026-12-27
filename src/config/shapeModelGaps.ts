@@ -128,6 +128,7 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   // Hartley 2 est sorti d'ici le 2026-12-03 : son rayon équivalent-volume (0,58 ± 0,018 km, PDS) concorde avec le modèle.
   { body: 'annefrank', radiusKm: 2.4, reason: 'not-found-in-registries' },
   { body: 'masursky', radiusKm: 5.372, reason: 'not-found-in-registries' },
+  // La toupie de l'article EST dessinée (`articleShapes`, 2026-12-26) ; ce qui manque est le modèle de forme tiré des photos.
   { body: 'dinkinesh', radiusKm: 0.3595, reason: 'not-found-in-registries' },
   { body: 'eurybates', radiusKm: 31.9425, reason: 'not-found-in-registries' },
   { body: 'polymele', radiusKm: 10.5375, reason: 'not-found-in-registries' },
@@ -185,6 +186,9 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   { body: 'mk2', radiusKm: 87.5, reason: 'not-found-in-registries' },
   // Xiangliu, la lune de Gonggong (2026-12-26) : un point lumineux elle aussi.
   { body: 'xiangliu', radiusKm: 100, reason: 'not-found-in-registries' },
+  // Selam, la lune de Dinkinesh (2026-12-26) : ses deux lobes SONT dessinés (`articleShapes`), en ellipsoïdes ; l'article annonçait un
+  // modèle de forme de Dinkinesh aux archives de la NASA pour 2024, il n'y est pas.
+  { body: 'selam', radiusKm: 0.1408, reason: 'not-found-in-registries' },
   // Les lunes d'Orcus et de Quaoar (2026-12-26). L'ellipsoïde de Weywot EST dessiné (`articleShapes`) ; Vanth est une sphère.
   {
     body: 'vanth',

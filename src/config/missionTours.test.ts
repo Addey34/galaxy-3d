@@ -273,7 +273,9 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
         if (
           measured ||
           capture ||
-          (step.from === 'dart' && step.body === 'dimorphos')
+          (step.from === 'dart' && step.body === 'dimorphos') ||
+          // Selam, à 3,1 km de Dinkinesh : `publishedOrbits.test.ts` confronte cette vue-là aux photos de Lucy.
+          (step.from === 'lucy' && step.body === 'selam')
         )
           return;
         const jd = jdTdb(at!, 0);

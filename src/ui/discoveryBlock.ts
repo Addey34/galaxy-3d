@@ -80,6 +80,7 @@ const SOURCE_LABEL: Record<DiscoveryClaim['source'], string> = {
   nssdca: 'NSSDCA',
   'jpl-planets': 'JPL',
   'nasa-science': 'NASA Science',
+  nasa: 'NASA',
 };
 
 /**

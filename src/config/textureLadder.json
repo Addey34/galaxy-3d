@@ -125,6 +125,18 @@
       "bytes": 970112
     },
     {
+      "body": "dinkinesh",
+      "layer": "surface",
+      "shipped": [
+        "1k",
+        "2k"
+      ],
+      "detail": {
+        "2k": 0.02563
+      },
+      "bytes": 103897
+    },
+    {
       "body": "dione",
       "layer": "surface",
       "shipped": [

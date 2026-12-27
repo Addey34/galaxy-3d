@@ -3547,6 +3547,25 @@ premier calcul et après un saut, jamais pour l'écoulement continu),
 recalage ; vol relancé) et `e2e/explo.spec.ts` (« lands on the day side », Terre 1990 et Cérès),
 chacune falsifiée : sans le câblage de `SolarSystemApp`, la garde e2e lit 157,7° et 113,3°.
 
+**Une lune choisie se voit** (2026-12-26). En Éducatif les planètes sont grossies et leurs lunes rapprochées : la vue d'arrivée,
+prise du côté du Soleil, tombait DANS la planète pour Amalthée, Mimas et Protée plus d'une fois sur trois (Jupiter ou Saturne
+disparaissait), Miranda et Phobos une fois sur six, et la planète passait DEVANT la lune pour la Lune, Dimorphos, Selam ou
+Ménoétios. `clearOfPrimary` (`core/viewAngles.ts`) garde la direction demandée quand rien ne gêne, et s'écarte sinon de la planète
+juste assez pour voir le disque entier, sans passer du côté de la nuit. Elle s'applique au vol et après un saut de position,
+jamais aux vues demandées par une visite ou un lien (`viewFromBody`, `viewBesideBody`) ; l'Explo, à la vraie échelle, n'en a pas
+besoin. Garde : `core/viewAngles.test.ts` rejoue l'arrivée pour chaque lune du catalogue, tout le long de son orbite et sous huit
+directions du Soleil, avec le défaut pour témoin.
+
+**Une planète est solide pour la caméra qui suit sa lune** (2026-12-26). Le suivi garde un décalage fixe pendant que la lune tourne :
+temps accéléré, la Terre traversait la caméra un dixième du mois, et Saturne plus du tiers de chaque tour de Mimas. À chaque image,
+`outsidePrimary` (`core/viewAngles.ts`) écarte la vue de l'angle qui laisse la caméra à la surface, ou, quand l'horizon mordrait sur la
+lune, de celui qui montre son disque entier au-dessus des coques de la planète. `CameraSystem` retient la vue demandée et y revient
+quand la planète est passée ; un glisser pendant ce temps la remplace, un zoom ne change que la distance. La règle vaut pour toute lune
+suivie, dans les deux modes, et ne change rien à une vue prise depuis la planète (`viewFromBody` reste à 1,15 rayon). Elle s'efface dans
+deux cas voulus : la caméra passée derrière la planète (la lune qui se cache est alors un spectacle), et une planète qui tourne de plus de
+0,1 radian par image (la vue vibrerait). La réponse est continue dans le temps et au zoom : `viewAngles.test.ts` le mesure, et rejoue
+l'orbite de chaque lune du catalogue à quatre distances ; `CameraSystem.test.ts` vérifie le retour et les gestes.
+
 ## L'orientation en longitude d'une texture (2026-10-04)
 
 **Le contrat.** Toute carte livrée a la longitude 0 au CENTRE et l'Est vers la droite : c'est ce
@@ -4225,9 +4244,9 @@ corps affiché.
 - **La taille.** Le maillage est mis à l'échelle du rayon du catalogue par son rayon
   équivalent-volume. Le test exige l'accord à 3 % ou à l'incertitude publiée ; un écart au-delà
   n'est admis que déclaré (`model.radiusMismatch`) quand les deux sont des grandeurs publiées
-  différentes : Halley (diamètre effectif de la SBDB contre volume du modèle de Stooke, 4,58 km
-  pour 5,5) et Hygie (diamètre IRAS de la SBDB contre modèle de Vernazza et al. 2020, 216,9 km pour
-  203,6).
+  différentes. Depuis le 2026-12-27 il ne reste que Mathilde : les huit autres prennent la taille de
+  leur modèle (§ « Huit mondes à la taille de leur modèle »). [SUPERSEDED ce jour : Halley et Hygie
+  étaient cités ici.]
 - **Les niveaux.** Un niveau n'est livré que si la source en contient le détail : les grilles de
   5° (Déimos, Amalthée, Protée, Halley) et les modèles DAMIT (Pallas, Hygie, Psyché) n'ont qu'un
   niveau léger, Hypérion n'a pas de 4k.
@@ -4351,6 +4370,12 @@ rien ne publie. Son titre tient désormais dans sa colonne, ce que le nom de ʻO
 montré en débordant, vu en REGARDANT la vignette : `cardTitleFit.test.ts` rasterise chaque titre
 et exige qu'aucun pixel n'entre dans la marge (falsifié : quatre noms débordaient à 84 px fixes).
 La taille reste 84 tant qu'un nom tient, donc aucune vignette de corps n'a changé d'un octet.
+
+**Une lune placée d'après un article ne promet pas une position réelle** (2026-12-26). Les pages de Hi'iaka, Namaka, Weywot, MK2
+et Xiangliu disaient « à sa position réelle, calculée à partir des éphémérides NASA/JPL », ce qui était faux. `articleOrbitOf`
+(`config/catalog.ts`) les reconnaît à leur `publishedOrbit`, et leur titre (`title.articleOrbit`, le même pour l'onglet), leur
+résumé et leur phrase d'appel nomment l'article. Dysnomie et Vanth gardent la phrase commune : leurs éléments suivent Horizons.
+`bodyLandingPage.test.ts` lit les pages rendues dans les quatre langues, dans les deux sens.
 
 L'application est une URL unique : `?body=jupiter` est un paramètre, pas une route. Un moteur de
 recherche ne peut donc classer qu'UN sujet pour tout le site alors que le catalogue en contient
@@ -5434,6 +5459,10 @@ nul, la fiche arriverait un aller-retour réseau plus tard, et le budget compter
 démarrage » des octets qu'il paie. Il faudrait aussi un mandataire de la fiche pour la navigation,
 la boucle de rendu, la capture et les cinq blocs. Ce qui rouvrirait la question : une mesure
 montrant que la plupart des visites arrivent par l'accueil.
+
+Le bloc « Position à cette date » fait exception depuis le 2026-12-26 : `ui/positionProvenance.ts`, sa mise en phrase et ses huit
+messages partent avec les blocs de fiche. Il attendait déjà un fichier chargé à la demande, la fiche elle-même n'arrive donc pas
+plus tard ; elle ne reçoit plus que le texte à écrire (`PositionText`).
 
 Après les pistes A, B et C, la famille JavaScript est à **1 221 120 octets** pour un plafond de
 1 300 000, soit **78 880 octets de marge** (2 296 au matin du 2026-10-15), sans qu'aucun plafond
@@ -7596,7 +7625,8 @@ Hviid et Gutierrez (`RO-C-MULTI-5-67P-SHAPE-V2.0`, environ 97 000 plaques, repè
 par `dsk-to-obj.mjs`. Choisi parmi les familles de l'archive (SPC de LAM-PSI, MSPCD de LAM, SPG du
 DLR, SPC des NAVCAM de l'ESA) parce que c'est le modèle OSIRIS de référence et qu'il porte assez
 de plaques pour le 4k. Trois niveaux fermés, sans `--principal`. Rayon équivalent-volume 1,648 km,
-à 3,1 % des 1,7 km de la SBDB (diamètre de Sierks et al. 2015) : écart déclaré (`radiusMismatch`).
+à 3,1 % des 1,7 km de la SBDB (diamètre de Sierks et al. 2015) : écart déclaré (`radiusMismatch`)
+[SUPERSEDED le 2026-12-27 : la fiche porte le rayon du modèle, 1,65 km].
 Couleur uniforme à l'albédo géométrique 0,065 lu à la source (Fornasier et al. 2015, A&A 583, A30,
 « 6.5±0.2% at 649 nm »), la SBDB n'en publiant aucun. [SUPERSEDED le 2026-10-06 : 67P porte
 désormais un atlas et sa texture OSIRIS, calée sur ce même albédo ; cf. § « 67P : un ATLAS ».]
@@ -7605,7 +7635,7 @@ Rien de neuf dans la chaîne : deux entrées de recette, un bloc `model` par fic
 (les sources ont 32 040 et 20 480 plaques, sous le budget du 4k). Les gardes ont tout tenu sans
 `--principal`. Un seul écart déclaré : le rayon équivalent-volume de Tempel 1, 2,83 km, est celui
 que publie le jeu (2,83 ± 0,1), à 5,6 % des 3,0 km de la SBDB (A'Hearn et al. 2005, Deep Impact
-seul). Šteins tombe à 1,9 % de sa fiche. Albédos lus à la SBDB : 0,05 et 0,300.
+seul) [SUPERSEDED le 2026-12-27 : la fiche porte les 2,83 km du jeu]. Šteins tombe à 1,9 % de sa fiche. Albédos lus à la SBDB : 0,05 et 0,300.
 
 Ce qui reste a été cherché ce jour-là dans les DSK génériques de NAIF (`generic_kernels/dsk/`, qui
 renvoient vers l'archive de Rosetta pour Šteins), dans l'archive de Lucy (Donaldjohanson seul) et
@@ -8336,7 +8366,8 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
-  lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy ; Bennu, Ryugu, Itokawa,
+  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
   `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
@@ -8375,6 +8406,22 @@ Horizons) et le compare à la netteté de la carte, pour douze orientations : ce
   creux porte des ombres qu'un ellipsoïde n'a pas.
 - Le point subsolaire d'Horizons, ramené au repère de chaque carte, est retrouvé à trois dates (`datedSurfaceRotation.test.ts`).
 - L'obliquité de Gaspra, que la fiche disait non publiée, se dérive du pôle de l'UAI : 72,6°.
+
+**Là où une sonde s'est posée (2026-12-27).** Bennu, Ryugu, Itokawa, Šteins, Didymos et Dimorphos penchaient de la bonne obliquité dans une
+direction arbitraire, et montraient une face arbitraire. Leur modèle de forme est écrit dans le repère d'un noyau de mission, que le relevé lit (`kernelUrl`,
+`namedBy` dans `scripts/fact-source-targets.json`) ; il remplace celui du noyau générique, qui place le méridien d'Itokawa 131° et celui de Šteins 164° plus loin.
+`datedSurfaceRotation.test.ts` ne règle rien et retrouve :
+
+- OSIRIS-REx au-dessus du cratère Hokioi quand elle touche Bennu, et DART entre les rochers Atabaque et Bodhran quand elle frappe Dimorphos ;
+- le Soleil au méridien, à 5° près, des points où Hayabusa2 et Hayabusa se posent : elles descendaient face à lui, donc en plein jour ;
+- Dimorphos tournant toujours la même face vers Didymos jusqu'à l'impact.
+
+Šteins se vérifie par sa carte (`textureOrientation.test.ts`) : à 18 h 38 le 2008-09-05, 89 % du sol éclairé est celui que Rosetta a photographié. Avec le
+méridien des versions 0.5 et UAI, ce serait l'autre moitié. Son bouton « côté photographié » porte une heure écrite dans `config/seenSide.ts`, la seule :
+la trajectoire de Rosetta chez Horizons passe à 560 km de Šteins au lieu de 803, aucun survol n'y est donc détecté.
+
+Deux limites : la période de Didymos est connue à 0,0001 h près, sa face d'aujourd'hui est donc perdue ; la rotation de Dimorphos est inconnue depuis l'impact,
+et le modèle d'avant continue faute de mieux.
 
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
@@ -9368,7 +9415,7 @@ SUPERSEDED 2026-11-28, dans le § précédent : la limite (1) « Sous la coque, 
 - L'effet visuel est MODESTE, et c'est la physique : au plancher d'approche (~22 km au-dessus de Mercure, fixé par la finesse de l'imagerie MDIS), l'horizon est à ~330 km, où 2 km de relief sous-tendent ~0,35°. Mesuré à Discovery Rupes : l'horizon monte de 1 à 4 pixels. À Vénus, le relief à 4,6 km par pixel est doux et l'imagerie radar domine l'image.
 - Coût (Maxwell, au plancher, même cadrage) : durée d'image 16,7 ms en médiane et 18,0 en p95 des deux côtés, textures identiques, géométrie 13,6 → 16,6 Mio et triangles 74 513 → 184 593 (les carreaux portent le relief). Pixel 7 émulé, réseau retardé et rendu logiciel (157 ms par image au plancher) : relief servi, aucune erreur.
 
-**Cohérence.** Mercure reste sans atmosphère. Vénus distingue trois choses : l'IMAGERIE radar de Magellan (`colorNature: radar`, jamais une photographie visible), le RELIEF mesuré par l'altimètre (ce lot) et ses parties COMBLÉES (déclarées) ; aucune atmosphère vénusienne n'est simulée. La phase de rotation de Mercure et de Vénus n'est pas datée dans l'application (`config/datedRotation`) : l'éclairage d'un lieu à une date n'est pas celui de la réalité (Rachmaninoff était de nuit à la date des captures).
+**Cohérence.** Mercure reste sans atmosphère. Vénus distingue trois choses : l'IMAGERIE radar de Magellan (`colorNature: radar`, jamais une photographie visible), le RELIEF mesuré par l'altimètre (ce lot) et ses parties COMBLÉES (déclarées) ; aucune atmosphère vénusienne n'est simulée. La phase de rotation de Mercure et de Vénus est datée depuis le 2026-12-24 (SUPERSEDED : elle ne l'était pas à ce lot, et les captures montrent Rachmaninoff de nuit sans que ce soit celle du jour).
 
 **Publication.** 1 203 fichiers neufs (Mercure 690, Vénus 513 avec leurs manifestes), 158,7 Mo, sous `public/assets/height-tiles/{mercury,venus}/` comme la Lune, Mars et Cérès, servis par Pages (de ~7 760 à ~8 960 fichiers pour un plafond de 20 000 ; 132 Ko au plus par fichier). Publication additive : aucun fichier existant n'est modifié ; empreintes SHA-256 de chaque fichier relevées avant publication.
 
@@ -10060,6 +10107,39 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Piège payé** : un ajustement libre rend aussi un demi-axe NÉGATIF (la même ellipse, péricentre retourné) et passe d'un plan à l'autre ; les deux départs donnaient alors la même orbite. D'où les deux refus de `fitXiangliu`.
 - **Sa taille n'est pas mesurée** : 36 à 100 km de large selon Kiss et al. 2019, près de 200 selon Arakawa et al. 2021. Elle est dessinée à 200.
 - **Gonggong était décrit à tort** : « tourne presque couché », alors que son axe n'est pas mesuré, et « givre de méthane », alors que le télescope James Webb y a trouvé de la glace d'eau et de l'éthane (Emery et al. 2023).
+
+**Selam, la lune de Dinkinesh** (2026-12-26), est la première lune dont on soit sûr qu'elle est faite de deux corps qui se touchent. Levison et al. (2024) publient sa distance (3,11 ± 0,05 km), sa période (52,67 ± 0,04 h), son sens et ses deux lobes, mais ni élément d'orbite ni position : sa place vient d'ailleurs.
+
+- **Placée par ses éclipses** (`scripts/lib/selam-orbit.mjs`). La figure 2 de l'article marque les deux moments où Selam passe devant le Soleil et derrière Dinkinesh. Avec un cercle dans le plan de l'orbite de Dinkinesh autour du Soleil, parcouru à l'envers, ces deux heures fixent tout. Un premier jet les tirait de l'éclat relevé toutes les heures : une demi-heure trop tôt, et ce sont les photos qui l'ont vu.
+- **Le témoin est une photo qui n'a pas servi** (`config/publishedOrbits.test.ts`) : avec la trajectoire de Lucy selon Horizons, Selam sort de derrière Dinkinesh à 16:54:40, à 0,39 km de son centre, et se montre de côté à 3,05 km à 17:00:10, comme sur les figures 1d et 1m.
+- **Sa place d'aujourd'hui est inconnue** : l'erreur sur la période fait un huitième de tour par an. La fiche, la ligne « Position » (`publishedOrbit.eclipses`) et la page de méthode le disent.
+- **Deux lobes, une seule surface** (`Figure.lobes`, `deformToLobes` dans `core/ellipsoid.ts`) : la moitié de la sphère tournée vers Dinkinesh s'enroule sur un ellipsoïde de 240 × 200 × 200 m, l'autre sur un de 280 × 220 × 210, tangents au point de contact, centre du volume à l'origine. L'article juge le raccord « incertain » : il est dessiné comme un simple contact. `radiiKm` garde l'enveloppe, celle du noyau de la mission.
+- **Son albédo est celui de Dinkinesh** (`MEASURED_WITH` de `measure-display-albedo.mjs`), mesuré sur les deux corps réunis.
+- **La SBDB date sa découverte de 2025**, et sa propre référence du 1er novembre 2023 : `sbdbCorrections` (`scripts/discovery-targets.json`) prend le jour dans la page citée, phrase retrouvée mot pour mot, et arrête le générateur si la SBDB change son année.
+
+**Dinkinesh tournait quatorze fois trop lentement.** La SBDB lui donne 52,67 heures, une période lue depuis la Terre dans l'éclat des deux corps réunis : c'est le tour de Selam. Le sien est de 3,7387 heures, à l'envers (axe à 178,7 degrés). Sa masse était celle du couple. **Une période publiée avant la découverte d'une lune peut être celle de la lune.** Son modèle de forme, annoncé par l'article, n'est paru nulle part au 2026-12-26.
+
+**Dinkinesh, une toupie photographiée par Lucy** (2026-12-26). Ce n'est plus une boule grise : sa forme vient de l'article, son sol des photos.
+
+- **La forme est une équation publiée** : x²/a² + z²/b² + |y/c|^n = 1, demi-axes 0,40, 0,40 et 0,35 km, exposant n = 1,35 (`Figure.polarExponent`, `topRadius` dans `core/ellipsoid.ts`). Son volume redonne 728 m de diamètre moyen, pour 719 ± 24 publiés. La vignette de partage la suit aussi (`topHit`).
+- **L'axe est l'opposé de celui de l'orbite** (`rotationSeenByProbe`), à 1,3 degré de l'inclinaison publiée. Témoin : la toupie suit le bord éclairé de quarante-trois photos à 14 m près en moyenne quadratique, et libérer l'axe n'y gagne que 30 cm.
+- **Le méridien origine est celui que Lucy survolait au plus près**, car l'article n'en fixe pas. Le témoin est venu après : le bloc Totoka Saxum et la crête Bella Dorsum tombent à moins de trois degrés des coordonnées de l'UAI (`config/dinkineshMap.test.ts`, falsifié par un décalage de six degrés et par une carte retournée).
+- **La carte** (`pnpm pose:spice map dinkinesh-lucy`) assemble onze images L'LORRI en pose de 2 millisecondes, les plus longues étant saturées. La vraie surface s'écarte de la toupie lisse d'une quinzaine de mètres : `local_offsets` fait glisser chaque vue sur la meilleure, et la ressemblance entre l'approche et le départ passe de 0,36 à 0,86.
+- **34 % de la surface est vue**, le reste est à la teinte moyenne. La crête et le sillon se lisent dans les ombres de la photo, ils n'ont pas de relief.
+- **La face d'aujourd'hui est arbitraire** : l'erreur sur la période, 0,0013 h, fait plus d'un tour en trois ans. « Voir le côté photographié » mène donc à la seconde du survol, pas à sa journée.
+
+**Huit mondes à la taille de leur modèle** (2026-12-27). Leur forme venait d'une sonde ou d'un grand télescope, leur taille d'un catalogue plus
+ancien, et la scène mettait la bonne forme à la mauvaise échelle. Écart du rayon du modèle à celui de l'ancienne fiche : Donaldjohanson +23,5 %, Halley −16,7 %, Hygie
++6,5 %, Didymos −6,5 %, Tempel 1 −5,6 %, Wild 2 −4,9 %, Arrokoth +3,9 %, 67P −3,1 %.
+
+- **Le rayon est celui de la sphère de même volume.** Quand la publication l'écrit (Tempel 1, Arrokoth, Didymos, Hygie), la fiche la cite ;
+  sinon il est calculé sur le modèle livré et la fiche le dit (`detail.radiusFromShapeModel`). `factProvenance.test.ts` relit alors le
+  fichier 3D, et compare les dimensions de Donaldjohanson aux 8,8 x 4,4 x 3,1 km de l'article.
+- **Mathilde garde son écart déclaré** : la moitié de son modèle n'a pas été vue, son volume n'est donc pas une mesure du monde entier.
+- **Hygie prend aussi la masse, la rotation et l'axe** de Vernazza et al. 2020.
+- **La masse de Didymos vient de l'orbite de Dimorphos**, 5,4 x 10¹¹ kg par la troisième loi de Kepler, dans les 5,3 ± 0,2 que la même table
+  publie. Elle n'est pas qu'affichée : entre deux échantillons d'un jour, c'est elle qui fait tourner la lune, et 5,3 la mettrait à 577 m de
+  sa place à mi-chemin, contre 5 m (`gravity.test.ts`). Contre Horizons, l'écart moyen de Dimorphos passe de 4,7 à 1,7 m.
 
 **Orcus a enfin une taille.** Sa fiche disait que son rayon n'était pas déterminé, d'après un article de 2010 ; ALMA sépare les deux corps depuis 2018 (910 et 475 km, Brown et Butler), l'étoile du 7 mars 2017 donne 443 km à Vanth (Sickafoose et al. 2019), et le mouvement d'Orcus autour du centre commun donne le rapport des masses, 0,16 (Brown et Butler 2023). La masse affichée pour Orcus était celle du système : elle est maintenant la sienne. Son albédo aussi (0,23 au lieu des 0,28 du couple).
 

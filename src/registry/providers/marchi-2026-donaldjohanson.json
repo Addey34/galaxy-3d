@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "marchi-2026-donaldjohanson",
+  "role": "fact-source",
+  "publisher": "Marchi et al.",
+  "title": "The Lucy flyby of (52246) Donaldjohanson: A bilobed asteroid with tumbling rotation",
+  "url": "https://doi.org/10.1126/science.aec0503",
+  "kind": "article",
+  "journal": "Science 392, 1287",
+  "published": "2026",
+  "accessed": "2026-12-27"
+}

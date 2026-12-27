@@ -5,6 +5,12 @@ import { BUILD_ONLY_DIRS } from '@/buildOnly';
 import snapshot from '@/config/factSources.snapshot.json';
 import { publishedRadiiKm } from '@/config/bodyFigure';
 import { PUBLISHED_ROTATION_BODIES } from '@/config/publishedRotationBodies';
+import {
+  iauMeridianDeg,
+  iauPoleDeg,
+  type IauRotationModel,
+  type NutationAngles,
+} from '@/core/iauPole';
 import { clientFactSnapshot } from './clientFactSnapshot';
 
 const SRC = join(__dirname, '..');
@@ -55,7 +61,13 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
       expect(
         Object.keys(entry).filter((key) => key !== 'radiiKm'),
         name
-      ).toEqual(applied.has(name) ? ['system', 'rotation'] : []);
+      ).toEqual(
+        !applied.has(name)
+          ? []
+          : typeof full.naifRotation.bodies[name]!.system === 'number'
+            ? ['system', 'rotation']
+            : ['rotation']
+      );
     // Mars, Jupiter, Saturne, Uranus, Neptune : les seuls systèmes à arguments, ni celui de la Lune ni celui de Mercure.
     expect(Object.keys(reduced.naifRotation.systems)).toEqual([
       '4',
@@ -66,11 +78,24 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
     ]);
   });
 
-  it('le modèle livré est celui du relevé, à ses champs absents près', () => {
+  it('le modèle livré donne le même axe et le même méridien que le relevé entier, au bit près', () => {
+    type Side = typeof full.naifRotation | typeof reduced.naifRotation;
+    const at = (side: Side, name: string, days: number) => {
+      const { system, rotation } = side.bodies[name]!;
+      const model = Object.fromEntries(
+        Object.entries(rotation!).filter(([, value]) => value !== null)
+      ) as unknown as IauRotationModel;
+      const angles = (side.systems?.[String(system)] ?? []) as NutationAngles;
+      return [
+        iauPoleDeg(model, angles, days / 36525),
+        iauMeridianDeg(model, angles, days),
+      ];
+    };
     for (const name of PUBLISHED_ROTATION_BODIES)
-      expect(full.naifRotation.bodies[name]!.rotation, name).toMatchObject(
-        reduced.naifRotation.bodies[name]!.rotation!
-      );
+      for (const days of [-36525, 0, 9857.25, 36525])
+        expect(at(reduced.naifRotation, name, days), name).toEqual(
+          at(full.naifRotation, name, days)
+        );
   });
 
   it('garde des articles la forme, la rotation et la date de l’occultation, sans citation ni anneau', () => {
@@ -85,10 +110,13 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
           'body',
           // Une lune photographiée de loin (Nix) : la fiche dit d'où vient sa forme, et ce que l'ellipsoïde ne montre pas.
           ...(shapeOf![i]!.imaged ? ['imaged'] : []),
+          ...(shapeOf![i]!.lobesKm ? ['lobesKm'] : []),
           ...(shapeOf![i]!.lockedTo ? ['lockedTo'] : []),
           'occultation',
           // Une période trop incertaine pour dater la face (Quaoar) : la fiche le dit.
           ...(shapeOf![i]!.periodErrorHours ? ['periodErrorHours'] : []),
+          // Une toupie (Dinkinesh) : l'exposant du pôle.
+          ...(shapeOf![i]!.polarExponent ? ['polarExponent'] : []),
           'radiiKm',
           'rotation',
           ...(shapeOf![i]!.twoLobes ? ['twoLobes'] : []),

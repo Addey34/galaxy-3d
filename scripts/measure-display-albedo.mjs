@@ -53,9 +53,10 @@ const snapshot = JSON.parse(
 
 /**
  * Un corps mesuré AVEC un autre, sous le nom de l'autre. La SBDB donne à 617 Patrocle 140 km de diamètre, plus que Patrocle
- * seul : c'est la surface des deux corps du couple, vus ensemble en infrarouge, donc l'albédo vaut pour les deux.
+ * seul : c'est la surface des deux corps du couple, vus ensemble en infrarouge, donc l'albédo vaut pour les deux. Dinkinesh a
+ * été mesuré de même, avant qu'on sache Selam à côté.
  */
-const MEASURED_WITH = { menoetius: 'patroclus' };
+const MEASURED_WITH = { menoetius: 'patroclus', selam: 'dinkinesh' };
 
 /** L'albédo publié d'un corps et l'endroit exact du relevé où il est lu. */
 function publishedAlbedo(body) {

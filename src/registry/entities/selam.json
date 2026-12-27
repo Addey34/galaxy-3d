@@ -1,0 +1,148 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "selam",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Selam",
+      "fr": "Selam",
+      "es": "Selam",
+      "pt-BR": "Selam"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 2.1945833
+    },
+    "orbitalColor": "0xb0d0b0",
+    "fallbackColor": "0x4e4e4e",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 3.11
+      },
+      "eccentricity": 0,
+      "inclinationRad": {
+        "$deg": 177.9068
+      },
+      "ascendingNodeRad": {
+        "$deg": 201.3651
+      },
+      "argPerihelionRad": 0,
+      "meanAnomalyAtEpochRad": {
+        "$deg": 179.72
+      },
+      "epoch": {
+        "$date": "2023-11-02T14:11:00.000Z"
+      },
+      "periodDays": 2.1945833
+    },
+    "publishedOrbit": {
+      "article": "Levison et al. 2024",
+      "from": "2023-11-01",
+      "to": "2023-11-05",
+      "meanKm": 0.14,
+      "eclipses": true
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+          "en": "The moon of the small asteroid Dinkinesh, and the first one confirmed to be two bodies resting against each other. NASA’s Lucy discovered it on 1 November 2023, as it flew past Dinkinesh. It goes round in a little over two days and always shows it the same lobe. That duration is not known precisely enough to say where the moon is on its orbit today.",
+          "fr": "La lune du petit astéroïde Dinkinesh, et la première dont on soit sûr qu’elle est faite de deux corps posés l’un contre l’autre. La sonde Lucy de la NASA l’a découverte le 1er novembre 2023, en passant près de Dinkinesh. Elle en fait le tour en un peu plus de deux jours et lui montre toujours le même lobe. Cette durée n’est pas connue assez précisément pour dire où elle se trouve aujourd’hui sur son orbite.",
+          "es": "La luna del pequeño asteroide Dinkinesh, y la primera de la que se ha confirmado que son dos cuerpos apoyados uno contra otro. La sonda Lucy de la NASA la descubrió el 1 de noviembre de 2023, al pasar cerca de Dinkinesh. Le da la vuelta en algo más de dos días y siempre le muestra el mismo lóbulo. Esa duración no se conoce con la precisión necesaria para decir en qué punto de su órbita está hoy.",
+          "pt-BR": "A lua do pequeno asteroide Dinkinesh, e a primeira que se confirmou ser feita de dois corpos apoiados um no outro. A sonda Lucy da NASA a descobriu em 1º de novembro de 2023, ao passar perto de Dinkinesh. Ela dá a volta em pouco mais de dois dias e mostra sempre o mesmo lóbulo a ele. Essa duração não é conhecida com precisão suficiente para dizer em que ponto da sua órbita ela está hoje."
+        },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Selam_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/(152830)_Dinkinesh_I_Selam",
+        "es": "https://es.wikipedia.org/wiki/Selam_(luna)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Selam_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 0.1408
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.1408,
+      "source": "levison-2024-dinkinesh",
+      "method": "derived",
+      "uncertainty": 0.01,
+      "detail": "radiusFromTwoLobes"
+    },
+    "massKg": {
+      "value": 2.8e+10,
+      "source": "levison-2024-dinkinesh",
+      "method": "derived",
+      "detail": "massSharedByVolume"
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "About 0.0001 m/s², a hundred-thousandth of Earth’s: the usual two-decimal figure would read as zero.",
+        "fr": "Environ 0,0001 m/s², un cent-millième de celle de la Terre : l’affichage habituel à deux décimales indiquerait zéro.",
+        "es": "Unos 0,0001 m/s², una cienmilésima de la de la Tierra: la cifra habitual con dos decimales se leería como cero.",
+        "pt-BR": "Cerca de 0,0001 m/s², um centésimo de milésimo da da Terra: o valor habitual com duas casas decimais seria lido como zero."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The article that describes it publishes no temperature.",
+        "fr": "L’article qui la décrit ne publie aucune température.",
+        "es": "El artículo que la describe no publica ninguna temperatura.",
+        "pt-BR": "O artigo que a descreve não publica nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Not measured on its own: it is drawn with its axis perpendicular to its orbit, as expected of a moon that always shows the same face.",
+        "fr": "Pas mesurée à part : elle est dessinée avec son axe perpendiculaire à son orbite, comme on l’attend d’une lune qui montre toujours la même face.",
+        "es": "No se ha medido por separado: se dibuja con su eje perpendicular a su órbita, como cabe esperar de una luna que siempre muestra la misma cara.",
+        "pt-BR": "Não foi medida à parte: é desenhada com o seu eixo perpendicular à sua órbita, como se espera de uma lua que mostra sempre a mesma face."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 3.11
+      },
+      "source": "levison-2024-dinkinesh",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 0.05
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 2.1945833,
+      "source": "levison-2024-dinkinesh",
+      "method": "measured",
+      "uncertainty": 0.0016667
+    },
+    "rotationPeriod": {
+      "source": "levison-2024-dinkinesh",
+      "method": "derived",
+      "detail": "synchronousRotation"
+    }
+  },
+  "notes": {
+    "": "Lune de Dinkinesh, ajoutée le 2026-12-26. Horizons ne la sert pas ; le noyau de la mission (`selam_placeholder_v00.tpc`) ne donne ni axe ni phase.",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/selam-orbit.mjs`) : la distance et la période de Levison et al. 2024, un cercle comme l'article le suppose, le plan de l'orbite de Dinkinesh autour du Soleil parcouru à l'envers, et la place que donnent les deux heures d'éclipse marquées sur la figure 2. Contrôle : `publishedOrbits.test.ts` la confronte aux photos de Lucy.",
+    "facts.radiusKm": "Le rayon de la boule de même volume que les deux lobes, de 212 ± 21 m et 234 ± 23 m de diamètre équivalent. Les deux lobes, eux, sont dessinés à leurs dimensions (`articleShapes`).",
+    "facts.massKg": "L'article partage la masse mesurée du couple selon le volume de chacun, en leur supposant la même densité.",
+    "facts.axialTilt": "Valeur de TRAVAIL : l'axe dessiné est celui de l'orbite (`rotationLockedTo`).",
+    "fallbackColor": "Celle de Dinkinesh : l'albédo publié est celui des deux corps réunis, que personne ne savait séparés. Ce n'est pas une mesure de couleur.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

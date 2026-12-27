@@ -23,7 +23,12 @@ import {
   slantOpacity,
   tauAt,
 } from '@/core/denseRing';
-import { isSphere, type Figure } from '@/core/ellipsoid';
+import {
+  figureNormal,
+  figureRadius,
+  isSphere,
+  type Figure,
+} from '@/core/ellipsoid';
 import type { BodyRingVisual } from './bodyLandingPage';
 
 export interface RawImage {
@@ -380,6 +385,7 @@ function ellipsoidHit(
     normal: [number, number, number];
   };
 } {
+  if (figure.polarExponent) return topHit(x, y, figure, cosTilt, sinTilt);
   const widest = Math.max(figure.a, figure.b, figure.c);
   const a = figure.a / widest;
   const b = figure.b / widest;
@@ -405,6 +411,68 @@ function ellipsoidHit(
   return {
     margin,
     point: { x, bodyY, bodyZ, viewZ: z, normal: [gx / g, vy / g, vz / g] },
+  };
+}
+
+/**
+ * Le même rayon contre une TOUPIE (`Figure.polarExponent`, Dinkinesh), qui n'a pas de solution écrite : le long du rayon, la jauge
+ * (distance au centre sur rayon de la figure) est convexe. Son minimum donne la marge au bord, sa traversée de 1 le point visible.
+ */
+function topHit(
+  x: number,
+  y: number,
+  figure: Figure,
+  cosTilt: number,
+  sinTilt: number
+): ReturnType<typeof ellipsoidHit> {
+  const widest = Math.max(figure.a, figure.b, figure.c);
+  const unit: Figure = {
+    ...figure,
+    a: figure.a / widest,
+    b: figure.b / widest,
+    c: figure.c / widest,
+  };
+  const body = (z: number): [number, number, number] => [
+    x,
+    y * cosTilt + z * sinTilt,
+    -y * sinTilt + z * cosTilt,
+  ];
+  const gauge = (z: number): number => {
+    const p = body(z);
+    return Math.hypot(...p) / figureRadius(unit, ...p);
+  };
+  let [low, high] = [-1.5, 1.5];
+  for (let i = 0; i < 40; i++) {
+    const third = (high - low) / 3;
+    if (gauge(low + third) < gauge(high - third)) high -= third;
+    else low += third;
+  }
+  const closest = (low + high) / 2;
+  const margin = 1 - gauge(closest);
+  let z = closest;
+  if (margin > 0) {
+    let outside = 1.5;
+    for (let i = 0; i < 30; i++) {
+      const middle = (z + outside) / 2;
+      if (gauge(middle) < 1) z = middle;
+      else outside = middle;
+    }
+  }
+  const [, bodyY, bodyZ] = body(z);
+  const n = figureNormal(unit, x, bodyY, bodyZ);
+  return {
+    margin,
+    point: {
+      x,
+      bodyY,
+      bodyZ,
+      viewZ: z,
+      normal: [
+        n.x,
+        n.y * cosTilt - n.z * sinTilt,
+        n.y * sinTilt + n.z * cosTilt,
+      ],
+    },
   };
 }
 

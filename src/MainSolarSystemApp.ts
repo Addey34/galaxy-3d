@@ -40,7 +40,6 @@ import {
 import { setupLangSwitch } from './ui/langSwitch';
 import { setupPlanetControls } from './ui/planetNav';
 import { setupBodyInfo } from './ui/bodyInfo';
-import { setupPositionProvenance } from './ui/positionProvenance';
 import { setupDocumentTitle } from './ui/documentTitle';
 import { setupDocumentChrome } from './ui/documentChrome';
 import { getAnnouncer } from './ui/announcer';
@@ -406,7 +405,6 @@ function wireChrome(): {
     // se ferme sur retour Vue Globale. Toutes les sources passent par planetNav.selectBody.
     let syncPermalink = (): void => undefined;
     const bodyInfo = setupBodyInfo(overlayCoordinator);
-    setupPositionProvenance(api, bodyInfo);
     // Les blocs Découverte, Missions, Instruments et Formations observées (lots 40 à 44), en un
     // morceau chargé à la PREMIÈRE ouverture d'une fiche : aucun n'agit avant, et le budget du
     // démarrage n'avait plus la marge de les payer (cf. ui/cardBlocks). Un échec de chargement se

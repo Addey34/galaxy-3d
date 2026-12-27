@@ -162,10 +162,13 @@ describe('luminosité affichée : la table des gains', () => {
     expect(models).toBeGreaterThanOrEqual(6);
     expect(plain).toBeGreaterThanOrEqual(11);
     // Le couple a été mesuré ensemble : l'un ne peut pas être plus clair que l'autre à l'écran.
-    expect(byBody.get('menoetius')?.measuredWith).toBe('patroclus');
-    expect(byBody.get('menoetius')?.albedo).toBe(
-      byBody.get('patroclus')?.albedo
-    );
+    for (const [one, other] of [
+      ['menoetius', 'patroclus'],
+      ['selam', 'dinkinesh'],
+    ]) {
+      expect(byBody.get(one!)?.measuredWith).toBe(other);
+      expect(byBody.get(one!)?.albedo).toBe(byBody.get(other!)?.albedo);
+    }
   });
 
   it('les corps en teinte unie de la table sont ceux dont la fiche le dit', () => {

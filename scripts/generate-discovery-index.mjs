@@ -376,6 +376,7 @@ async function quoted(body, quote) {
     source: quote.source,
     form: quote.form,
     ...(quote.year ? { years: [quote.year] } : {}),
+    ...(quote.day ? { day: quote.day, who: quote.who ?? null } : {}),
     url: quote.url,
     retrieved,
   };
@@ -597,10 +598,26 @@ for (const [body, designation] of Object.entries(SBDB)) {
         id,
       ])
   );
-  const list = read.confirmed.map((row) => {
+  const list = [];
+  for (const row of read.confirmed) {
     const id = moons.get(row.name);
-    if (!id) return row;
+    if (!id) {
+      list.push(row);
+      continue;
+    }
     moons.delete(row.name);
+    const fix = TARGETS.sbdbCorrections[id];
+    if (fix) {
+      if (row.years[0] !== fix.sbdbYear || row.ref !== fix.url)
+        throw new Error(
+          `${id} : la SBDB dit maintenant ${row.years[0]} (${row.ref}), et non ${fix.sbdbYear}. Relire sbdbCorrections.`
+        );
+      records.get(id).push(await quoted(id, fix));
+      // La désignation provisoire porte la même année fausse : elle part avec.
+      const { provisional: _wrong, ...rest } = row;
+      list.push({ ...rest, years: [Number(fix.day.slice(0, 4))], body: id });
+      continue;
+    }
     records.get(id).push({
       source: 'sbdb',
       form: 'years',
@@ -610,8 +627,8 @@ for (const [body, designation] of Object.entries(SBDB)) {
       url: read.url,
       retrieved: read.retrieved,
     });
-    return { ...row, body: id };
-  });
+    list.push({ ...row, body: id });
+  }
   if (moons.size)
     throw new Error(
       `lunes du catalogue absentes des satellites confirmés de ${body} à la SBDB : ${[...moons.keys()].join(', ')}`
@@ -795,6 +812,12 @@ const index = {
       publisher: 'NASA Science',
       title: 'Comet 1P/Halley',
       url: 'https://science.nasa.gov/solar-system/comets/1p-halley/',
+    },
+    nasa: {
+      publisher: 'NASA',
+      title:
+        'NASA’s Lucy Spacecraft Discovers 2nd Asteroid During Dinkinesh Flyby',
+      url: TARGETS.sbdbCorrections.selam.url,
     },
   },
   bodies: {},

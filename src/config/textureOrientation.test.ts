@@ -10,7 +10,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
 import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
 import { PUBLISHED_ROTATIONS } from '@/config/datedRotation';
-import { seenSideDay } from '@/config/seenSide';
+import { seenSideDay, seenSidePass } from '@/config/seenSide';
 import { HALF_TURN_SURFACE_MAPS } from '@/config/mapOrientation';
 import { EphemerisService } from '@/core/EphemerisService';
 import {
@@ -753,7 +753,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   );
   const horizons = horizonsServiceFromDisk();
 
-  it('onze mondes', () => {
+  it('treize mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
       'charon',
@@ -762,6 +762,8 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
       'miranda',
       'oberon',
       'pluto',
+      'steins',
+      'dinkinesh',
       'donaldjohanson',
       'titania',
       'triton',
@@ -778,10 +780,11 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
     for (const v of img) counts[v]!++;
     const plain = counts.indexOf(Math.max(...counts));
     const parent = configs.get(body)!.parentName;
-    const at = flybys.events.find(
-      (e) =>
-        (e.body === body || e.body === parent) && e.closestAt.startsWith(day)
-    )!.closestAt;
+    const at =
+      flybys.events.find(
+        (e) =>
+          (e.body === body || e.body === parent) && e.closestAt.startsWith(day)
+      )?.closestAt ?? seenSidePass(body)!;
     const ephemeris = new EphemerisService();
     const rotation = PUBLISHED_ROTATIONS.get(body)!;
     const facets = configs.get(body)!.config.model ? facetsOf(body) : null;

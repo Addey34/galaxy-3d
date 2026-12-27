@@ -163,7 +163,7 @@ describe('luminosité des corps sans texture', () => {
   };
 
   it('un gris uni est ramené à son albédo publié', () => {
-    for (const name of ['borrelly', 'orus', 'dinkinesh', 'menoetius']) {
+    for (const name of ['borrelly', 'orus', 'torifune', 'menoetius']) {
       expect(displayGain(name), name).not.toBe(1);
       expect(factor(name), name).toBeCloseTo(displayGain(name), 5);
     }

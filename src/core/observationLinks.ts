@@ -64,8 +64,8 @@ export interface ObservationData {
   craft: readonly CraftModelTargets[];
   /** Le prochain événement dont le corps de recadrage est ce corps, s'il y en a un dans la fenêtre. */
   nextEvent?: { at: string; kind: string } | null;
-  /** La carte de ce corps vient d'un survol (`SURFACE_SEEN_BY_BODY`) : son jour, et la planète du système traversé. */
-  seen?: { day: string; parent: string | null } | null;
+  /** La carte de ce corps vient d'un survol (`SURFACE_SEEN_BY_BODY`) : son jour, la planète du système traversé, et l'instant si l'index ne l'a pas. */
+  seen?: { day: string; parent: string | null; at?: string | null } | null;
   /** Le corps qui porte la couche des satellites, et l'étoile du voisinage solaire. */
   satellitesBody?: string;
   neighbourhoodBody?: string;
@@ -162,7 +162,8 @@ export function bodyLinks(
       ([, passed, at]) =>
         (passed === body || passed === seen.parent) && at.startsWith(seen.day)
     );
-    if (pass) links.push({ kind: 'seen', at: pass[2] });
+    const at = pass?.[2] ?? seen.at;
+    if (at) links.push({ kind: 'seen', at });
   }
   for (const tour of data.tours) {
     if (!tour.bodies.includes(body)) continue;

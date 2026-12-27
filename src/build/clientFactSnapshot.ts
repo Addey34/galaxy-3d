@@ -23,7 +23,7 @@ type Entry = {
 };
 type ClientEntry = {
   radiiKm?: number[];
-  system?: number | null;
+  system?: number;
   rotation?: Record<string, unknown>;
 };
 
@@ -37,6 +37,16 @@ type Shape = {
   readonly periodErrorHours?: number;
   readonly imaged?: true;
   readonly twoLobes?: true;
+  readonly lobesKm?: readonly (readonly number[])[];
+  readonly polarExponent?: number;
+};
+
+/** Un polynôme sans ses zéros de fin : il vaut la même chose, et presque aucun pôle publié ne dérive. */
+const withoutTrailingZeros = (value: unknown): unknown => {
+  if (!Array.isArray(value)) return value;
+  let length = value.length;
+  while (length > 1 && value[length - 1] === 0) length--;
+  return value.slice(0, length);
 };
 
 export function clientFactSnapshot(snapshot: {
@@ -61,10 +71,16 @@ export function clientFactSnapshot(snapshot: {
   for (const name of PUBLISHED_ROTATION_BODIES) {
     const { system, rotation } = snapshot.naifRotation.bodies[name] ?? {};
     if (!rotation) throw new Error(`relevé : aucun modèle pour ${name}`);
-    const kept = Object.entries(rotation).filter(([, value]) => value !== null);
+    // Un terme nul ou absent se lit pareil (`core/iauPole.ts`) : ces modèles partent au démarrage, sans leurs zéros.
+    const kept = Object.entries(rotation)
+      .filter(
+        ([field, value]) =>
+          value !== null && !(field === 'pmQuadDegPerDay2' && value === 0)
+      )
+      .map(([field, value]) => [field, withoutTrailingZeros(value)]);
     bodies[name] = {
       ...bodies[name],
-      system: system ?? null,
+      ...(typeof system === 'number' ? { system } : {}),
       rotation: Object.fromEntries(kept),
     };
     const angles = snapshot.naifRotation.systems?.[String(system)];
@@ -85,12 +101,16 @@ export function clientFactSnapshot(snapshot: {
             periodErrorHours,
             imaged,
             twoLobes,
+            lobesKm,
+            polarExponent,
           }) => ({
             ...(assumedPoleOf ? { assumedPoleOf } : {}),
             ...(lockedTo ? { lockedTo } : {}),
             ...(periodErrorHours ? { periodErrorHours } : {}),
             ...(imaged ? { imaged } : {}),
             ...(twoLobes ? { twoLobes } : {}),
+            ...(lobesKm ? { lobesKm } : {}),
+            ...(polarExponent ? { polarExponent } : {}),
             body,
             radiiKm,
             rotation,

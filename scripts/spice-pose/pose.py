@@ -276,6 +276,7 @@ def cmd_map(t, a):
     else:
         pose_at = lambda g: g["truth"]
     scene = pk.make_scene(mesh, min(g["d"] for g in geo) / cam.ks * 4)
+    name_order, sharp = m.get("mosaicOrder"), {}
     for g, image in zip(geo, imgs):
         B = pose_at(g)
         shift = pk.pointing_shift(
@@ -283,7 +284,7 @@ def cmd_map(t, a):
         )
         lat, lon, refl, w, iof, idx = pk.reflectance_samples(
             P, N, cam, B, g, image, shift, max_angle=m.get("maxAngle", 70.0), spacing=spacing,
-            limb_px=m.get("limbPx", 0),
+            limb_px=m.get("limbPx", 0), fill_shadows=name_order is not None,
         )
         if len(refl) < 100:
             print(f"{g['name']} : {len(refl)} points, écartée", flush=True)
@@ -296,6 +297,11 @@ def cmd_map(t, a):
             w = w / (g["d"] / cam.ks) ** 2
         # Une ombre ou un bord rasant que le modèle ne résout pas sort à presque zéro, et la
         # division par Lommel-Seeliger le gonfle : franges noires vues sur Lutetia (2026-10-06).
+        if name_order is not None and g["name"] in name_order:
+            # Dans la mosaïque recalée, une ombre portée est du sol vu : l'écarter laissait une autre vue la remplacer par une tache
+            # claire à bord franc.
+            seen = (refl > 0.1) & (refl < 2.0)
+            sharp[g["name"]] = (lat[seen], lon[seen], iof[seen] / np.median(iof), w[seen] ** m.get("weightPower", 1))
         keep = (refl > 0.5) & (refl < 2.0)
         lat, lon, refl, w, iof, idx = lat[keep], lon[keep], refl[keep], w[keep], iof[keep], idx[keep]
         phase = math.degrees(math.acos(np.clip((-g["p"] / g["d"]) @ (g["sun"] / np.linalg.norm(g["sun"])), -1, 1)))
@@ -311,9 +317,30 @@ def cmd_map(t, a):
         # (`mosaicPhase`). Pendant un survol le Soleil éclaire la surface sous presque le même angle
         # (Lutetia tourne de 22° en 30 min) : l'ombrage reste cohérent d'une image à l'autre.
         lo, hi = m.get("mosaicPhase", [None, None])
-        if lo is not None and lo <= phase <= hi:
+        if name_order is None and lo is not None and lo <= phase <= hi:
             add(grids["mosaic"], lat, lon, idx, iof / np.median(iof), w)
         print(f"{g['name']} : phase {phase:5.1f}°, groupe {group}, {len(refl)} points, décalage {shift}", flush=True)
+    for name in name_order or []:
+        # MOSAÏQUE RECALÉE (`map.mosaicOrder`) : chaque vue, dans l'ordre de la recette, glisse localement sur ce qui est déjà posé.
+        lat, lon, value, weight = sharp[name]
+        own = pk.MapGrid(a.step)
+        own.add(lat, lon, value, weight)
+        base = grids["mosaic"].mean()
+        if (base > 0).any():
+            field, r0, r1, n = pk.local_offsets(pk.fill_small_gaps(base), pk.fill_small_gaps(own.mean()), a.step)
+            if field is None:
+                print(f"{name} : aucun bloc commun, écartée de la mosaïque")
+                continue
+            i = np.clip(((90 - lat) / a.step).astype(int), 0, own.ny - 1)
+            j = np.clip(((lon + 180) / a.step).astype(int), 0, own.nx - 1)
+            shift_km = math.radians(a.step) * radius * np.hypot(field[0][i, j], field[1][i, j] * np.cos(np.radians(lat)))
+            print(f"{name} : {n} blocs, ressemblance {r0:.2f} puis {r1:.2f} recalée, glissement médian {1000 * np.median(shift_km):.0f} m")
+            lat, lon = np.clip(lat - field[0][i, j] * a.step, -89.99, 89.99), lon + field[1][i, j] * a.step
+            both = own.mean() > 0
+            both &= base > 0
+            # Même clarté que ce qui est déjà posé, sinon la limite d'une vue se lit comme un bord du sol.
+            value = value * np.median(base[both]) / np.median(own.mean()[both])
+        grids["mosaic"].add(lat, lon, value, weight)
     out = os.path.join(pk.ROOT, ".cache", "spice-pose", t["id"])
     maps = {k: v.mean() for k, v in grids.items()}
     for k, v in maps.items():
@@ -363,7 +390,7 @@ def write_texture(t, out, step):
         px_per_deg = math.radians(1) * radius / math.sqrt(texel_area)
         tex = pk.atlas_texture(load("A"), load("mosaic"), labels, 1.5 * px_per_deg, 2.0 * px_per_deg)
     elif m.get("texture") == "detail":
-        tex = pk.detail_texture(load("A"), load("mosaic"), step)
+        tex = pk.detail_texture(load("A"), load("mosaic"), step, m.get("detailSigmaDeg", 1.5), edge_deg=m.get("detailEdgeDeg", 0))
     else:
         tex = pk.texture_fill(load(m.get("textureGroup", "A")), round(2.0 / step))
     Image.fromarray(tex.astype(np.float32), mode="F").save(os.path.join(out, "map_texture.tif"))

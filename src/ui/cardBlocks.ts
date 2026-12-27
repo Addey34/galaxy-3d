@@ -9,8 +9,8 @@
  * de l'interface et restent masqués tant qu'il rend `null`. Les payer au démarrage, c'était payer
  * pour rien la visite de quelqu'un qui n'ouvre aucune fiche.
  *
- * Ce qui RESTE au démarrage, délibérément : la fiche elle-même (`ui/bodyInfo.ts`) et le bloc de
- * position, que `bodyInfo` appelle directement. Les chaînes anglaises restent aussi dans le
+ * Ce qui RESTE au démarrage, délibérément : la fiche elle-même (`ui/bodyInfo.ts`). Le bloc de position
+ * est venu ici le 2026-12-26 : la fiche ne reçoit plus que son texte (`PositionText`). Les chaînes anglaises restent aussi dans le
  * dictionnaire statique, qui est le repli de `t()` et dérive `MessageKey`.
  */
 import type { PublicAPI } from '@/SolarSystemApp';
@@ -29,6 +29,7 @@ import { setupNotablePlacesBlock } from './notablePlacesBlock';
 import type { ObservationActions } from './observationAccess';
 import { setupObservationBlock } from './observationBlock';
 import { setupPlacesBlock } from './placesBlock';
+import { setupPositionProvenance } from './positionProvenance';
 import { setupRingBlock } from './ringBlock';
 import { setupShapeOriginBlock } from './shapeOriginBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
@@ -41,6 +42,7 @@ export function setupCardBlocks(
   observation: ObservationActions,
   approachCraft: CraftApproach
 ): void {
+  setupPositionProvenance(api, bodyInfo);
   setupDiscoveryBlock(api, bodyInfo);
   setupAtmosphereBlock(api, bodyInfo);
   setupCitiesBlock(api, bodyInfo);

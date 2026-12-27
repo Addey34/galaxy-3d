@@ -16,6 +16,7 @@ import {
 import { ARTICLE_SHAPES } from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import publishedOrbits from './publishedOrbits.json';
+import { shapeModelSize } from './shapeModelFixture';
 import {
   ALL_FACT_FIELDS,
   DATE_FACTS,
@@ -370,6 +371,26 @@ const PLUTO_MOON_TILTS =
 const WEYWOT_MASS =
   'the mass of its satellite, Weywot, to be (1.485 ± 0.360) × 1018 kg';
 
+const DINKINESH_MASSES =
+  'If we assume that all of the components have an equal density, the component masses of Dinkinesh and Selam are MD = 4.67 × 1011 and MS = 0.28 × 1011 kg';
+
+const HYGIEA_MASS =
+  "Our shape and our best estimate of Hygiea's mass, (8.32 ± 0.80) × 1019 kg";
+const HYGIEA_SPIN =
+  'We found a rotational pole of right ascension 319 ± 3°, declination -46 ± 3° and a rotation period of 13.82559 ± 0.00005 h';
+const DIDYMOS_ORBIT =
+  'Mean Separation of Component Centerse [km] 1.20 ± 0.03 1.189 ± 0.017 1.152 ± 0.018';
+/** La masse du couple par la troisième loi de Kepler, à deux chiffres comme la table : 1,189 km et 11,921493 h, avant l'impact. */
+const DIDYMOS_MASS_KG = Number(
+  (((2 * Math.PI) / (11.921493 * 3600)) ** 2 * (1189 ** 3 / G_SI)).toPrecision(
+    2
+  )
+);
+
+/** Le rayon de même volume du modèle livré, au nombre de chiffres que la fiche en garde. */
+const modelRadius = (name: string, digits: number): number =>
+  Number(shapeModelSize(name).radiusKm.toPrecision(digits));
+
 const ARTICLE_VALUES: Record<
   string,
   Record<string, Partial<Record<FactField, { value: number; quote: string }>>>
@@ -578,6 +599,41 @@ const ARTICLE_VALUES: Record<
     kerberos: { axialTilt: { value: 96 * D2R, quote: PLUTO_MOON_TILTS } },
     hydra: { axialTilt: { value: 110 * D2R, quote: PLUTO_MOON_TILTS } },
   },
+  'levison-2024-dinkinesh': {
+    // La SBDB donne la masse du couple et, pour jour de Dinkinesh, le tour de sa lune : ces trois valeurs la remplacent.
+    dinkinesh: {
+      massKg: { value: 4.67e11, quote: DINKINESH_MASSES },
+      axialTilt: {
+        value: 178.7 * D2R,
+        quote: 'that its obliquity 178.7 ± 0.5',
+      },
+      rotationPeriod: {
+        value: 3.7387,
+        quote: 'giving a spin period of P = 3.7387 ± 0.0013 hr',
+      },
+    },
+    selam: {
+      // Le rayon de la boule de même volume que les deux lobes.
+      radiusKm: {
+        value: Number((Math.cbrt(212 ** 3 + 234 ** 3) / 2000).toFixed(4)),
+        quote:
+          'equivalent spherical diameters of 212 ± 21 m and 234 ± 23 m for the inner and outer lobes of Selam',
+      },
+      massKg: { value: 0.28e11, quote: DINKINESH_MASSES },
+      distanceAU: {
+        value: 3.11 / KM_PER_AU,
+        quote: 'Selam to be 3.11 ± 0.05 km at the time of the flyby',
+      },
+      orbitPeriodDays: {
+        value: Number((52.67 / 24).toFixed(7)),
+        quote: 'thereby orbits Dinkinesh with a period of 52.67 hrs',
+      },
+      rotationPeriod: {
+        value: Number((52.67 / 24).toFixed(7)) * 24,
+        quote: 'thereby orbits Dinkinesh with a period of 52.67 hrs',
+      },
+    },
+  },
   'margoti-2026-quaoar-shape': {
     quaoar: {
       radiusKm: {
@@ -625,6 +681,77 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  // LA TAILLE DES MONDES QUI ONT UN MODÈLE DE FORME (2026-12-27). `modelRadius` relit le modèle livré, à la précision de la fiche.
+  'marchi-2026-donaldjohanson': {
+    donaldjohanson: {
+      radiusKm: {
+        value: modelRadius('donaldjohanson', 2),
+        quote:
+          'with overall dimensions 8.8 kilometers (km) by 4.4 km by 3.1 km',
+      },
+    },
+  },
+  'pds-wild2-shape': {
+    'wild-2': {
+      radiusKm: {
+        value: modelRadius('wild-2', 2),
+        quote: 'This ellipsoid had the dimensions of 1.350 x 2.002x 2.607 km',
+      },
+    },
+  },
+  'pds-67p-shape': {
+    'churyumov-gerasimenko': {
+      radiusKm: {
+        value: modelRadius('churyumov-gerasimenko', 3),
+        quote: 'DSK SPC SHAP5, SPG SHAP4S, and RMOC MTP019 shape models',
+      },
+    },
+  },
+  'pds-stooke-shapes': {
+    halley: {
+      radiusKm: {
+        value: modelRadius('halley', 2),
+        quote:
+          'This data set contains Philip Stooke shape models for 243 Ida, 253 Mathilde, 951 Gaspra, comet Halley',
+      },
+    },
+  },
+  'pds-tempel1-shape': {
+    'tempel-1': {
+      radiusKm: {
+        value: 2.83,
+        quote: 'Radius of eq. volume sphere: 2.83 +/- 0.1 km',
+      },
+    },
+  },
+  'porter-2026-arrokoth': {
+    arrokoth: {
+      radiusKm: {
+        value: 19.896 / 2,
+        quote:
+          'Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km',
+      },
+    },
+  },
+  'vernazza-2020-hygiea': {
+    hygiea: {
+      radiusKm: {
+        value: 217,
+        quote: 'a volume equivalent radius of 217 (±7) km',
+      },
+      massKg: { value: 8.32e19, quote: HYGIEA_MASS },
+      gravity: { value: gravityFromMass(8.32e19, 217), quote: HYGIEA_MASS },
+      rotationPeriod: { value: 13.82559, quote: HYGIEA_SPIN },
+      axialTilt: {
+        // L'angle entre ce pôle, à 3 degrés près, et l'axe de l'orbite : arrondi au degré.
+        value:
+          Math.round(
+            obliquityFromPole([319, -46], CELESTIAL_CONFIG.bodies.hygiea)
+          ) * D2R,
+        quote: HYGIEA_SPIN,
+      },
+    },
+  },
   'farnham-thomas-2013-hartley2': {
     'hartley-2': {
       radiusKm: {
@@ -634,6 +761,23 @@ const ARTICLE_VALUES: Record<
     },
   },
   'richardson-2024-didymos': {
+    didymos: {
+      radiusKm: {
+        value: 730 / 2 / 1000,
+        quote:
+          'Volume-Equivalent Diameter of Primaryb [m] 780 ± 30 730 ± 17 assumed unchanged',
+      },
+      massKg: { value: DIDYMOS_MASS_KG, quote: DIDYMOS_ORBIT },
+      rotationPeriod: {
+        value: 2.26,
+        quote:
+          'Primary Rotation Periodj [h] 2.2600 ± 0.0001 2.2600 ± 0.0001 2.260 ± 0.001',
+      },
+      gravity: {
+        value: gravityFromMass(DIDYMOS_MASS_KG, 0.365),
+        quote: DIDYMOS_ORBIT,
+      },
+    },
     dimorphos: {
       distanceAU: {
         value: 1.152 / KM_PER_AU,
@@ -1117,10 +1261,12 @@ function expected(
       break;
     }
     case 'naif-lucy-pck':
+    case 'naif-rosetta-pck':
     case 'naif-pck': {
       const entry = naif.bodies[name] ?? fail('corps absent du relevé NAIF');
-      if ((p.source === 'naif-lucy-pck') !== (entry.kernel !== undefined))
-        fail('le noyau générique et celui de la mission sont deux sources');
+      // Chaque noyau est une source : son adresse finit par le nom du fichier relevé.
+      if (!FACT_SOURCES[p.source].url.endsWith(entry.kernel ?? naif.kernel))
+        fail(`le noyau relevé est ${entry.kernel ?? naif.kernel}`);
       const reference = `${entry.kernel ?? naif.kernel}, BODY${entry.naifId}`;
       if (p.citation !== reference)
         fail(`citation « ${p.citation} » ≠ « ${reference} »`);
@@ -1547,6 +1693,22 @@ describe('raisons rédigées : confrontées à leur source', () => {
       const cfg = bodies.find((b) => b.name === name)?.cfg;
       if (!cfg) continue;
       const status = bodyFact(cfg, 'axialTilt').status;
+      // DART a changé la rotation de Dimorphos : le pôle de son noyau, droit sur l'orbite, ne vaut que pour avant.
+      if (name === 'dimorphos') {
+        const { poleRaDeg, poleDecDeg } = entry.rotation!;
+        const [ra, dec] = [poleRaDeg[0]! * D2R, poleDecDeg[0]! * D2R];
+        const pole = equatorialToEcliptic([
+          Math.cos(dec) * Math.cos(ra),
+          Math.cos(dec) * Math.sin(ra),
+          Math.sin(dec),
+        ]);
+        expect(
+          angleBetween(pole, orbitNormalOf(name, cfg).normal) / D2R
+        ).toBeLessThan(1);
+        expect(status).toBe('unknown');
+        expect(reasonOf(cfg, 'axialTilt')?.unsourced).toBeUndefined();
+        continue;
+      }
       // Les petites lunes de Pluton : New Horizons a mesuré leur axe, absent du noyau.
       if (entry.rotation || ARTICLE_SHAPES.get(name)?.imaged)
         expect(status, `${name} : pôle publié mais aucune obliquité`).toBe(
@@ -1719,5 +1881,37 @@ describe('raisons rédigées : confrontées à leur source', () => {
           ).toContain(locale === 'en' ? value : value.replace('.', ','));
       }
     }
+  });
+});
+
+it('Didymos : la masse tirée de l’orbite de sa lune tient dans celle que la même table publie', () => {
+  const quote = snapshot.articles[
+    'richardson-2024-didymos'
+  ].verifiedQuotes.find((q) => q.startsWith('Total Mass of System'))!;
+  // « 5.55 ± 0.42 5.3 ± 0.2 » : la seconde valeur est celle d'après DART.
+  const [, , mass, error] = quote.match(/\d+\.\d+/g)!.map(Number);
+  expect([mass, error]).toEqual([5.3, 0.2]);
+  expect(Math.abs(DIDYMOS_MASS_KG / 1e11 - mass!)).toBeLessThanOrEqual(error!);
+});
+
+describe('une taille lue sur un modèle de forme est celle que la mission publie', () => {
+  /** Les trois dimensions que l'archive ou l'article écrit pour le même corps. */
+  const PUBLISHED_SIZES_KM: Record<string, [number, number, number]> = {
+    donaldjohanson: [8.8, 4.4, 3.1],
+  };
+
+  it.each(Object.entries(PUBLISHED_SIZES_KM))(
+    '%s : le modèle livré a les dimensions de l’article, au dixième',
+    (name, published) => {
+      const { sizesKm } = shapeModelSize(name);
+      expect(sizesKm.map((size) => Number(size.toFixed(1)))).toEqual(published);
+    }
+  );
+
+  it('Wild 2 : l’ellipsoïde que l’archive ajuste au modèle a le même volume, à 2 % près sur le rayon', () => {
+    const fitted = Math.cbrt(1.35 * 2.002 * 2.607);
+    expect(
+      Math.abs(shapeModelSize('wild-2').radiusKm / fitted - 1)
+    ).toBeLessThan(0.02);
   });
 });

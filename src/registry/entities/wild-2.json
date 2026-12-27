@@ -27,7 +27,6 @@
         "1k"
       ],
       "extentRatio": 1.46,
-      "radiusMismatch": "Le rayon affiché, 2,0 km, vient du diamètre de 4,0 km que la SBDB publie (Lamy et al. 2004, avant le survol). Le modèle de Kirk et al. issu des images de Stardust a un rayon équivalent-volume de 1,90 km. Deux mesures publiées différentes ; la forme vient du modèle, la taille du catalogue.",
       "albedo": 0.03,
       "albedoSource": "Brownlee et al. 2004, Science 304, 1764 : albédo géométrique préliminaire 0.03 +/- 0.015 (relevé au PDF de l'article, la SBDB n'en publie pas)",
       "colourSource": null,
@@ -53,13 +52,10 @@
   },
   "facts": {
     "radiusKm": {
-      "value": {
-        "$diameterKm": 4.0
-      },
-      "source": "jpl-sbdb",
+      "value": 1.9,
+      "source": "pds-wild2-shape",
       "method": "derived",
-      "detail": "radiusFromDiameter",
-      "citation": "Lamy,P.L.,Toth,I.,Fernandez,Y.R.,Weaver,H.A. (2004) Comets II, pp. 223-264"
+      "detail": "radiusFromShapeModel"
     },
     "massKg": {
       "published": false,
