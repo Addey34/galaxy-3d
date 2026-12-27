@@ -49,6 +49,10 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    NASA PDS) onto its shape model, in the mission's own body frame. About a third of its surface was seen;
    the rest is the mean tone.
 
+   `dinkinesh` (same day) has no published map either: this project projected eleven images of the same camera
+   (`urn:nasa:pds:lucy.llorri:data_dinkinesh_partially_processed`, NASA PDS) onto the spinning-top figure that
+   Levison et al. (2024) publish. About a third of its surface was seen; the rest is the mean tone.
+
    **Exception within this group: `itokawa` (since 2026-10-04) and `gaspra` (since 2026-10-05)**
    carry the global photomosaics of the Stooke Small Bodies Maps V2.0 (JAXA Hayabusa AMICA images for
    Itokawa, NASA Galileo SSI images for Gaspra, reprojected by P. Stooke), archived by NASA PDS.

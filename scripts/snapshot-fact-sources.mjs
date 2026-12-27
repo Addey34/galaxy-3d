@@ -32,6 +32,7 @@ import {
   rotationFromOccultation,
   rotationFromPhase,
   orbitPole,
+  rotationSeenByProbe,
   rotationLockedTo,
 } from './lib/occultation-rotation.mjs';
 import {
@@ -1626,8 +1627,23 @@ const ARTICLES = {
       'is fit with an ellipsoid measuring 240 × 200 × 200 m. The outer lobe is measured at 280 × 220 × 210 m. Uncertainties were estimated to be 10% per axis',
       'the exact nature of the neck is uncertain',
       'If we assume that all of the components have an equal density, the component masses of Dinkinesh and Selam are MD = 4.67 × 1011 and MS = 0.28 × 1011 kg',
+      // La forme de Dinkinesh : le modèle issu des photos n'est publié nulle part, la toupie ajustée dessus l'est.
+      'hemisphere leads to a = 0.40, b = 0.40, c = 0.35 km, k = m = 2, and n = 1.35',
+      'an estimated scale error of about 1.4%, and covers about 45% of the body',
+      'We find a volume-equivalent spherical diameter of 719 ± 24 m for Dinkinesh',
     ],
     shapeOf: [
+      {
+        body: 'dinkinesh',
+        radiiKm: [0.4, 0.4, 0.35],
+        polarExponent: 1.35,
+        periodHours: 3.7387,
+        periodErrorHours: 0.0013,
+        seenAt: '2023-11-01T16:54:42Z',
+        // La direction de Lucy vue de Dinkinesh au plus près, à 431 km : trajectoire reconstruite de la mission, lue par SPICE
+        // (`lcy_230815_240201_240101_dinkinesh_rec_v2.bsp`, corps 920152830, équatorial J2000).
+        toProbe: { raDeg: 354.985, decDeg: -6.804 },
+      },
       {
         body: 'selam',
         lobesM: [
@@ -2072,6 +2088,33 @@ function measuredShape(id, article) {
           };
         }
         radiiKm.forEach(cited);
+        if (rest.polarExponent) {
+          // Une toupie, photographiée d'un seul côté : axe opposé à celui de l'orbite, méridien de Lucy au plus près.
+          const {
+            polarExponent,
+            periodHours,
+            periodErrorHours,
+            seenAt,
+            toProbe,
+          } = rest;
+          [polarExponent, periodHours, periodErrorHours].forEach(cited);
+          const { iDeg, omDeg } = JSON.parse(
+            readFileSync(`src/registry/entities/${body}.json`, 'utf8')
+          ).elements;
+          return {
+            body,
+            radiiKm,
+            polarExponent,
+            periodErrorHours,
+            occultation: { seenAt },
+            rotation: rotationSeenByProbe({
+              orbit: { inclinationDeg: iDeg, ascendingNodeDeg: omDeg },
+              periodHours,
+              seenAt,
+              toProbe,
+            }),
+          };
+        }
         if (rest.lockedTo) {
           [rest.poleRaDeg, rest.poleDecDeg].forEach(cited);
           const { elements } = JSON.parse(

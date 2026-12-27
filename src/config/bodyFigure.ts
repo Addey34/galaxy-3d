@@ -81,8 +81,13 @@ export function bodyFigure(
   if (!radii || !(radiusKm !== undefined && radiusKm > 0)) return null;
   const [a, b, c] = radii;
   if (allEqual(radii)) return null;
-  const figure = { a: a / radiusKm, b: b / radiusKm, c: c / radiusKm };
-  const lobes = ARTICLE_SHAPES.get(name)?.lobesKm;
+  const { lobesKm: lobes, polarExponent } = ARTICLE_SHAPES.get(name) ?? {};
+  const figure = {
+    a: a / radiusKm,
+    b: b / radiusKm,
+    c: c / radiusKm,
+    ...(polarExponent ? { polarExponent } : {}),
+  };
   if (!lobes) return figure;
   const [near, far] = lobes.map(([x, y, z]) => ({
     a: x / radiusKm,

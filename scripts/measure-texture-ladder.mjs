@@ -17,7 +17,13 @@
  * Ce relevé est VOLONTAIREMENT hors de `pnpm verify` : il décode les 172 JPEG livrés, ce qui dure des minutes. La porte rapide est le test, qui lit ce fichier.
  */
 import { createRequire } from 'node:module';
-import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  readdirSync,
+  statSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -125,10 +131,22 @@ function parseName(file) {
   return m ? { base: m[1], tier: m[2].toLowerCase() } : null;
 }
 
+/**
+ * Un relief IMAGINÉ (Éris, Hauméa, Makémaké) n'est pas un palier de surface : la fiche le montre seulement à la demande, et le
+ * catalogue ne le déclare pas comme texture. Le relevé l'écarte, au lieu d'attendre qu'on retire ces lignes à la main.
+ */
+function isImaginedRelief(body) {
+  const fiche = join(ROOT, 'src/registry/entities', `${body}.json`);
+  return (
+    existsSync(fiche) &&
+    JSON.parse(readFileSync(fiche, 'utf8')).elements?.imaginedRelief === true
+  );
+}
+
 const rows = [];
 for (const body of readdirSync(TEX_DIR).sort()) {
   const dir = join(TEX_DIR, body);
-  if (!statSync(dir).isDirectory()) continue;
+  if (!statSync(dir).isDirectory() || isImaginedRelief(body)) continue;
   const groups = {};
   for (const file of readdirSync(dir)) {
     const parsed = parseName(file);

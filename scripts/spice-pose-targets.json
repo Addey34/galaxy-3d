@@ -639,6 +639,58 @@
         "maskNoData": true
       }
     },
+    "dinkinesh-lucy": {
+      "$comment": "Dinkinesh vu par Lucy, 2023-11-01 (NASA PDS, domaine public ; passage à 431 km à 16 h 54 min 42 s). Images L'LORRI partiellement traitées, poses de 2 ms : les seules jamais saturées, une toutes les 15 secondes. Aucun modèle de forme n'est publié et `dinkinesh_v10.tpc` date d'avant le passage : la forme est la toupie de l'article, l'orientation celle que l'application dessine (`truthArticle`, lue dans le relevé des faits).",
+      "body": "dinkinesh",
+      "naifBody": "920152830",
+      "spacecraft": "-49",
+      "camera": { "instrument": "-49301", "lines": 1024, "samples": 1024, "lineAxis": "+Y", "sampleAxis": "+X" },
+      "kernelBase": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/",
+      "kernels": [
+        "lsk/naif0012.tls", "pck/pck00010.tpc", "fk/lucy_v14.tf", "ik/lcy_lorri_v04.ti", "sclk/lucy_sclkscet_00040.tsc",
+        "spk/de440s.bsp", "spk/lcy_230815_240201_240101_dinkinesh_rec_v2.bsp",
+        "ck/lcy_sc_rel_231030_231106_v02.bc", "ck/lcy_ipp_rel_231030_231106_v02.bc"
+      ],
+      "imageBase": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_dinkinesh_partially_processed-v1.0/",
+      "images": ["lor_0752129587_03607_00001_1x1_sci_04", "lor_0752129647_03619_00001_1x1_sci_04", "lor_0752129707_03631_00001_1x1_sci_04"],
+      "imageSuffix": ".fit",
+      "imageFormat": "fits-header",
+      "truthArticle": true,
+      "search": { "coarseBin": [8, 8], "fineBin": [4, 4], "coarseSigma": 1, "fineSigma": 1, "maxShiftPx": [400, 400] },
+      "map": {
+        "images": [
+          "lor_0752129572_03604_00001_1x1_sci_04",
+          "lor_0752129587_03607_00001_1x1_sci_04",
+          "lor_0752129602_03610_00001_1x1_sci_04",
+          "lor_0752129647_03619_00001_1x1_sci_04",
+          "lor_0752129662_03622_00001_1x1_sci_04",
+          "lor_0752129677_03625_00001_1x1_sci_04",
+          "lor_0752129692_03628_00001_1x1_sci_04",
+          "lor_0752129707_03631_00001_1x1_sci_04",
+          "lor_0752129737_03637_00001_1x1_sci_04",
+          "lor_0752129767_03643_00001_1x1_sci_04",
+          "lor_0752129797_03649_00001_1x1_sci_04"
+        ],
+        "splitPhase": 20,
+        "mosaicOrder": [
+          "lor_0752129587_03607_00001_1x1_sci_04",
+          "lor_0752129602_03610_00001_1x1_sci_04",
+          "lor_0752129572_03604_00001_1x1_sci_04",
+          "lor_0752129707_03631_00001_1x1_sci_04",
+          "lor_0752129737_03637_00001_1x1_sci_04",
+          "lor_0752129767_03643_00001_1x1_sci_04",
+          "lor_0752129797_03649_00001_1x1_sci_04"
+        ],
+        "weightPower": 4,
+        "texture": "detail",
+        "detailSigmaDeg": 8,
+        "detailEdgeDeg": 3,
+        "limbPx": 3,
+        "maxAngle": 70,
+        "weightByResolution": true,
+        "maskNoData": true
+      }
+    },
     "donaldjohanson-lucy": {
       "$comment": "Donaldjohanson vu par Lucy, 2025-04-20 (NASA PDS, domaine public ; passage à 962 km à 17 h 51 min 16 s, suivi arrêté 40 s avant). Images L'LORRI partiellement traitées, non étalonnées : seuls les contrastes comptent. Groupe A : approche, phase 6° à 0,3° puis 6°, 31 à 13 m/px. Groupe B : phase 16° à 46°, 9 à 5,5 m/px. Axes lus dans le FITS (PA_XINST = direction de NAXIS1, PA_YINST = NAXIS2). Vérité : DONALDJOHANSON_FIXED (PCK v12, Mottola et Preusker, repère du modèle de forme livré).",
       "body": "donaldjohanson",

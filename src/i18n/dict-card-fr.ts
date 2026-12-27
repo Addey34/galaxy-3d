@@ -907,6 +907,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Les images montrent deux lobes collés, qui ne sont pas dessinés.',
   'bi.shapeOrigin.lobes':
     'Deux corps qui se touchent, de {near} et {far} m, dessinés aux dimensions que l’équipe de la mission a lues sur les photos prises par Lucy le {date}, à 10 % près. L’endroit où ils se touchent était dans l’ombre : on ne connaît pas l’épaisseur du col. Comme notre Lune, elle montre toujours le même côté au monde dont elle fait le tour.',
+  'bi.shapeOrigin.top':
+    'Ce monde a la forme d’une toupie : c’est la figure que l’équipe de la mission a ajustée sur les photos prises par Lucy le {date}. La crête de son équateur, haute de 40 à 100 mètres, et son grand sillon n’y sont pas en relief : vous les voyez sur les photos posées au sol, avec leurs ombres du jour. Lucy n’a vu qu’un côté. La durée de son jour n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : loin de cette date, celle que vous voyez est arbitraire.',
   'bi.shapeOrigin.lostPhase':
     'La forme de ce monde vient de 37 étoiles qu’il a cachées entre 2011 et 2025 et des variations de son éclat : un œuf qui tourne en un peu moins de 18 heures. Cette durée n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : celle que vous voyez est arbitraire. Un globe simplement aplati, qui tournerait deux fois plus vite, reste possible.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',

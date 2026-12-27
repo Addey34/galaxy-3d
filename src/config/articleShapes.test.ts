@@ -466,3 +466,62 @@ describe('Selam, deux lobes tournés vers Dinkinesh', () => {
       }
   });
 });
+
+describe('Dinkinesh, une toupie vue par Lucy', () => {
+  const shape = ARTICLE_SHAPES.get('dinkinesh')!;
+  const cfg = CELESTIAL_CONFIG.bodies.dinkinesh;
+  const spin = PUBLISHED_ROTATIONS.get('dinkinesh')!;
+  const closest = new Date(shape.occultation.seenAt);
+
+  it('a la figure publiée, et son volume redonne la taille publiée', () => {
+    expect(shape.radiiKm).toEqual([0.4, 0.4, 0.35]);
+    expect(shape.polarExponent).toBe(1.35);
+    const figure = bodyFigure('dinkinesh', cfg.realData!.radiusKm)!;
+    expect(figure.polarExponent).toBe(1.35);
+    // Volume de x²/a² + y²/b² + |z/c|^n = 1 : π·a·b·2c·n/(n + 1).
+    const [a, b, c] = shape.radiiKm;
+    const volume = (Math.PI * a * b * 2 * c * 1.35) / 2.35;
+    const diameterM = 2000 * Math.cbrt((3 * volume) / (4 * Math.PI));
+    // L'article : 719 ± 24 m, et 4,7 % de volume d'écart entre la toupie et le relief mesuré.
+    expect(Math.abs(diameterM - 719)).toBeLessThan(24);
+    expect(volume / ((4 / 3) * Math.PI * 0.3595 ** 3) - 1).toBeLessThan(0.047);
+  });
+
+  it('tourne à l’envers sur l’axe opposé à celui de son orbite, en 3,74 heures', () => {
+    const pole = ephemeris.getPublishedPole(spin, closest);
+    const at = (days: number): THREE.Vector3 =>
+      horizons
+        .getHeliocentricAU(
+          'dinkinesh',
+          new Date(closest.getTime() + days * 86_400_000)
+        )!
+        .clone();
+    const orbitNorth = at(0).cross(at(30)).normalize();
+    // L'article dit 178,7 ± 0,5 : la scène est à 180, l'écart est dit dans la fiche.
+    expect(180 - pole.angleTo(orbitNorth) / DEG).toBeLessThan(0.2);
+    const turn = spin.model.pmRateDegPerDay! / 24;
+    expect(360 / turn).toBeCloseTo(3.7387, 6);
+  });
+
+  it('montre à Lucy, au plus près, le méridien origine et le côté photographié', () => {
+    const toLucy = horizons
+      .getHeliocentricAU('lucy', closest)!
+      .clone()
+      .sub(horizons.getHeliocentricAU('dinkinesh', closest)!);
+    const pole = ephemeris.getPublishedPole(spin, closest);
+    const meridian = ephemeris.getPublishedMeridian(spin, closest);
+    const east = pole.clone().cross(meridian);
+    const lon = Math.atan2(toLucy.dot(east), toLucy.dot(meridian)) / DEG;
+    // Deux chemins indépendants : la trajectoire d'Horizons ici, celle de la mission dans le relevé.
+    expect(Math.abs(lon)).toBeLessThan(1);
+    // Lucy passe un peu au nord de l'équateur, comme sur les photos.
+    expect(90 - toLucy.angleTo(pole) / DEG).toBeCloseTo(3.2, 0);
+  });
+
+  it('a une période trop peu sûre pour dire la face d’aujourd’hui', () => {
+    const turns =
+      (Date.parse('2026-12-26') - closest.getTime()) / 3_600_000 / 3.7387;
+    const driftDeg = (turns * shape.periodErrorHours! * 360) / 3.7387;
+    expect(driftDeg).toBeGreaterThan(360);
+  });
+});

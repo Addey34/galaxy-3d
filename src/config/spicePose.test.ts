@@ -86,7 +86,10 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
       // un modèle déclaré doit, lui, être livré.
       if (fiche.elements?.model)
         expect(shippedModels(t.body).length).toBeGreaterThan(0);
-      else expect(fiche.facts?.radiusKm?.value).toBeGreaterThan(0);
+      else {
+        const radius = fiche.facts?.radiusKm?.value;
+        expect(radius?.$diameterKm ?? radius).toBeGreaterThan(0);
+      }
       for (const w of t.guard?.witnesses ?? []) {
         expect(w).not.toBe(t.body);
         expect(shippedModels(w).length, `témoin ${w}`).toBeGreaterThan(0);

@@ -29,6 +29,28 @@ export interface Figure {
    * l'occultation des repères, jamais au dessin.
    */
   readonly lobes?: readonly [Figure, Figure];
+  /**
+   * La TOUPIE (Dinkinesh, 2026-12-26) : l'exposant du terme polaire, `x²/a² + z²/b² + |y/c|^n = 1`. Absent, il vaut 2 et la figure est
+   * un ellipsoïde ; entre 1 et 2, les flancs se redressent en cônes et l'équateur devient une arête. La toupie tient tout entière dans
+   * l'ellipsoïde des mêmes demi-axes, qui reste donc une enveloppe sûre pour la caméra et les repères.
+   */
+  readonly polarExponent?: number;
+}
+
+/**
+ * Rayon de la toupie dans une direction unitaire : `(r·q)² + (r·p)^n = 1`. Le premier membre croît et se courbe vers le haut ; partie
+ * d'un rayon trop grand, la méthode de Newton descend donc vers la solution sans jamais la dépasser.
+ */
+function topRadius(q: number, p: number, n: number): number {
+  let r = 1 / Math.max(q, p);
+  for (let i = 0; i < 40; i++) {
+    const flat = (r * q) ** 2;
+    const polar = (r * p) ** n;
+    const step = (r * (flat + polar - 1)) / (2 * flat + n * polar);
+    r -= step;
+    if (step < 1e-14 * r) break;
+  }
+  return r;
 }
 
 /**
@@ -46,6 +68,12 @@ export function figureRadius(
   const ux = x / length;
   const uy = y / length;
   const uz = z / length;
+  if (figure.polarExponent)
+    return topRadius(
+      Math.hypot(ux / figure.a, uz / figure.b),
+      Math.abs(uy) / figure.c,
+      figure.polarExponent
+    );
   return (
     1 /
     Math.sqrt(
@@ -68,12 +96,16 @@ export function figureNormal(
 ): { x: number; y: number; z: number } {
   const r = figureRadius(figure, x, y, z);
   const length = Math.hypot(x, y, z) || 1;
-  // Point de l'ellipsoïde, puis gradient de x²/a² + y²/c² + z²/b².
+  // Point de l'ellipsoïde, puis gradient de x²/a² + y²/c² + z²/b² (à un facteur 2 près, que la toupie doit donc diviser aussi).
   const px = (x / length) * r;
   const py = (y / length) * r;
   const pz = (z / length) * r;
   const gx = px / figure.a ** 2;
-  const gy = py / figure.c ** 2;
+  const n = figure.polarExponent;
+  const gy = n
+    ? (Math.sign(py) * n * (Math.abs(py) / figure.c) ** (n - 1)) /
+      (2 * figure.c)
+    : py / figure.c ** 2;
   const gz = pz / figure.b ** 2;
   const g = Math.hypot(gx, gy, gz) || 1;
   out.x = gx / g;

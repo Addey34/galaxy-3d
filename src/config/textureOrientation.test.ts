@@ -753,7 +753,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   );
   const horizons = horizonsServiceFromDisk();
 
-  it('onze mondes', () => {
+  it('douze mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
       'charon',
@@ -762,6 +762,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
       'miranda',
       'oberon',
       'pluto',
+      'dinkinesh',
       'donaldjohanson',
       'titania',
       'triton',

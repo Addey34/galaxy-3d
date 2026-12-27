@@ -185,6 +185,35 @@ def sphere_mesh(radius, name, bands=180):
     return Mesh(v * radius, v.copy(), tri, name)
 
 
+def article_shape(body):
+    """La forme et la rotation d'un corps que seul un ARTICLE publie, lues dans le relevé des faits (celles que l'application
+    dessine, `src/config/articleShapes.ts`), ou `None`."""
+    with open(os.path.join(ROOT, "src", "config", "factSources.snapshot.json"), encoding="utf-8") as f:
+        articles = json.load(f)["articles"]
+    return next((s for a in articles.values() for s in a.get("shapeOf", []) if s["body"] == body), None)
+
+
+def top_mesh(radii, exponent, name, bands=360):
+    """La TOUPIE de Dinkinesh (2026-12-26) : x²/a² + y²/b² + |z/c|^n = 1, pôle sur +Z. Les bandes suivent la hauteur, plus serrées
+    près de l'équateur où l'arête tourne vite. La normale est le gradient, exact, comme dans `src/core/ellipsoid.ts`."""
+    a, b, c = radii
+    t = np.linspace(1, -1, bands + 1)
+    h = np.sign(t) * np.abs(t) ** 1.5
+    h[0], h[-1] = 1 - 1e-9, -1 + 1e-9
+    rho = np.sqrt(1 - np.abs(h) ** exponent)
+    ph = np.linspace(0, 2 * math.pi, 2 * bands, endpoint=False)
+    v = np.stack([np.outer(rho, np.cos(ph)) * a, np.outer(rho, np.sin(ph)) * b, np.outer(h, np.ones_like(ph)) * c], -1).reshape(-1, 3)
+    n = np.stack([2 * v[:, 0] / a**2, 2 * v[:, 1] / b**2,
+                  np.sign(v[:, 2]) * exponent * np.abs(v[:, 2] / c) ** (exponent - 1) / c], -1)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    m = 2 * bands
+    i, j = np.meshgrid(np.arange(bands), np.arange(m), indexing="ij")
+    p, q = i * m + j, i * m + (j + 1) % m
+    r, s = (i + 1) * m + j, (i + 1) * m + (j + 1) % m
+    tri = np.concatenate([np.stack([p, r, q], -1).reshape(-1, 3), np.stack([q, r, s], -1).reshape(-1, 3)])
+    return Mesh(v, n, tri, name)
+
+
 def fiche(body):
     with open(os.path.join(ROOT, "src", "registry", "entities", f"{body}.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -196,6 +225,9 @@ def load_model(body, radius=None):
     mais absent du disque reste une erreur : on ne le remplace pas en silence."""
     card = fiche(body)
     if "model" not in card.get("elements", {}):
+        shape = article_shape(body)
+        if shape and "polarExponent" in shape:
+            return top_mesh(shape["radiiKm"], shape["polarExponent"], body)
         return sphere_mesh(radius or float(card["facts"]["radiusKm"]["value"]), body)
     pos, nor, tri, credit, uv = read_glb(shipped_model(body))
     m = Mesh(pos, nor, tri, body, uv)
@@ -409,6 +441,11 @@ def geometry(sp, target):
                  window=window, shape=a.shape)
         if target.get("truthFrame"):
             g["truth"] = np.array(sp.pxform("J2000", target["truthFrame"], et - lt))
+        elif target.get("truthArticle"):
+            # Aucun noyau ne donne l'orientation : celle que l'application dessine, lue dans le relevé des faits.
+            r0 = article_shape(target["body"])["rotation"]
+            w = r0["pmDeg"] + r0["pmRateDegPerDay"] * (et - lt) / 86400
+            g["truth"] = bmat(r0["poleRaDeg"][0], r0["poleDecDeg"][0], w)
         out.append(g)
     return cam, out, frames
 
@@ -711,7 +748,7 @@ def pointing_shift(scene, cam, B, g, image, b, maxshift_px, mask_no_data=False):
     return s[0] * b[0], s[1] * b[1]
 
 
-def reflectance_samples(P, N, cam, B, g, image, shift, max_angle=70.0, spacing=0.1, limb_px=0):
+def reflectance_samples(P, N, cam, B, g, image, shift, max_angle=70.0, spacing=0.1, limb_px=0, fill_shadows=False):
     """Pour chaque point du modèle vu ET éclairé dans cette image, sa latitude et sa longitude
     (repère du fichier, longitude Est), la réflectance corrigée de Lommel-Seeliger et le poids
     cos i · cos e. Le rendu de visibilité est celui de la recherche, au pixel brut."""
@@ -737,12 +774,15 @@ def reflectance_samples(P, N, cam, B, g, image, shift, max_angle=70.0, spacing=0
         # Un pixel au bord du disque, dans l'IMAGE, mêle le corps et le ciel : il sort en frange
         # sombre tout le long de la couverture (Lutetia, 2026-10-06). On n'échantillonne que
         # l'intérieur du disque observé, érodé de `limb_px` pixels.
-        from scipy.ndimage import binary_erosion
+        from scipy.ndimage import binary_erosion, binary_fill_holes
 
         img = np.nan_to_num(image)
         # Seuil sur le HAUT de l'histogramme : la médiane des pixels positifs inclut le bruit du
         # fond et prenait 39 à 52 % du cadre pour le disque (mesuré), si bien que rien n'était érodé.
         disc = img > 0.2 * np.percentile(img, 99)
+        if fill_shadows:
+            # Une ombre entourée de sol n'est pas du ciel (Dinkinesh, 2026-12-26) : la bouche d'un creux restait sans mesure.
+            disc = binary_fill_holes(disc)
         good &= binary_erosion(disc, iterations=limb_px)[il, js]
     idx, mu, m0, iof = idx[good], mu[good], m0[good], iof[good]
     ls = m0 / (m0 + mu)
@@ -831,6 +871,63 @@ def shape_registration(a, b, step, shifts_deg=(1, 2, 3), sigma=3):
     return dict(at_zero=r(0, 0), max_shifted=max(others), mean_shifted=float(np.mean(others)), cells=int(both.sum()))
 
 
+def local_offsets(ref, img, step, window_deg=6.0, reach_deg=4.0, every_deg=3.0, smooth_deg=7.0, min_r=0.55):
+    """De combien décaler `img`, en cases (lignes, colonnes), pour que ses formes tombent sur celles de `ref` : un champ DOUX, mesuré
+    par blocs là où les deux cartes ont du sol, prolongé ailleurs (2026-12-26, Dinkinesh). Le modèle de forme est une toupie lisse ;
+    la vraie surface s'en écarte d'une quinzaine de mètres, et deux vues prises à 60° l'une de l'autre glissent d'autant.
+    Rend le champ et la ressemblance médiane des blocs retenus, avant et après."""
+    from scipy.ndimage import gaussian_filter, zoom
+
+    k = max(1, round(0.5 / step))
+    cell = step * k
+
+    def highpass(m):
+        v = m > 0
+        h, w = (m.shape[0] // k) * k, (m.shape[1] // k) * k
+        block = lambda a: a[:h, :w].reshape(h // k, k, w // k, k).sum((1, 3))
+        n = block(v.astype(float))
+        c = np.where(n > 0, block(np.where(v, m, 0)) / np.maximum(n, 1), 0)
+        ok = n > 0
+        blur = lambda a: gaussian_filter(a, 5.0 / cell)
+        low = blur(np.where(ok, c, 0)) / np.maximum(blur(ok.astype(float)), 1e-6)
+        return np.where(ok, c / np.maximum(low, 1e-6) - 1, 0), ok
+
+    A, okA = highpass(ref)
+    B, okB = highpass(img)
+    W, Q, E = round(window_deg / cell), round(reach_deg / cell), round(every_deg / cell)
+    H, L = A.shape
+    dy, dx, wt = np.zeros((H, L)), np.zeros((H, L)), np.zeros((H, L))
+    before, after = [], []
+    for i in range(W + Q, H - W - Q, E):
+        for j in range(W + Q, L - W - Q, E):
+            a, oa = A[i - W : i + W + 1, j - W : j + W + 1], okA[i - W : i + W + 1, j - W : j + W + 1]
+            big, ob = B[i - W - Q : i + W + Q + 1, j - W - Q : j + W + Q + 1], okB[i - W - Q : i + W + Q + 1, j - W - Q : j + W + Q + 1]
+            if oa.mean() < 0.7 or ob.mean() < 0.6:
+                continue
+            wins = np.lib.stride_tricks.sliding_window_view(big, a.shape)
+            wa = np.where(oa, a, 0)
+            wa = wa - wa.mean()
+            num = np.einsum("ijkl,kl->ij", wins, wa)
+            den = np.sqrt((wa**2).sum() * np.maximum((wins**2).sum((2, 3)) - wins.sum((2, 3)) ** 2 / wa.size, 1e-12))
+            r = num / den
+            p, q = np.unravel_index(np.argmax(r), r.shape)
+            if r[p, q] < min_r or p in (0, 2 * Q) or q in (0, 2 * Q):
+                continue
+            dy[i, j], dx[i, j], wt[i, j] = Q - p, Q - q, r[p, q] ** 2
+            before.append(r[Q, Q])
+            after.append(r[p, q])
+    if len(before) < 6:
+        return None, 0, 0, 0
+    # Convolution normalisée à deux largeurs : douce où les mesures sont denses, prolongée loin d'elles.
+    total = [np.zeros((H, L)), np.zeros((H, L)), np.zeros((H, L))]
+    for s, trust in ((smooth_deg, 1.0), (4 * smooth_deg, 1e-3), (16 * smooth_deg, 1e-6)):
+        for t, f in zip(total, (dy * wt, dx * wt, wt)):
+            t += trust * gaussian_filter(f, s / cell) * s**2
+    fields = [t * k / np.maximum(total[2], 1e-30) for t in total[:2]]
+    grow = lambda f: np.pad(zoom(f, k, order=1), ((0, ref.shape[0] - H * k), (0, ref.shape[1] - L * k)), mode="edge")
+    return [grow(f) for f in fields], float(np.median(before)), float(np.median(after)), len(before)
+
+
 def texture_fill(m, feather_cells):
     """La carte d'une texture : lacunes isolées comblées localement, surface NON VUE au gris moyen
     de ce qui est mesuré, raccordée par un fondu de `feather_cells` cases. Aucun détail inventé."""
@@ -847,13 +944,13 @@ def texture_fill(m, feather_cells):
     return np.where(measured, m, w * edge + (1 - w) * mean)
 
 
-def detail_texture(albedo, mosaic, step, sigma_deg=1.5, feather_deg=2.0, clip=(0.6, 1.4)):
+def detail_texture(albedo, mosaic, step, sigma_deg=1.5, feather_deg=2.0, clip=(0.6, 1.4), edge_deg=0.0):
     """Texture par TRANSFERT DE DÉTAIL (2026-10-06) : la carte d'albédo à faible phase (plate)
     multipliée par le relief FIN de la photomosaïque, c'est-à-dire la mosaïque divisée par sa
     version floutée sur `sigma_deg`. L'ombrage à grande échelle, celui de l'éclairage du survol,
     part (l'application ombre déjà le modèle) ; les cratères et leurs bords restent. Hors de la
-    mosaïque, le détail vaut 1."""
-    from scipy.ndimage import gaussian_filter
+    mosaïque, le détail vaut 1 ; `edge_deg` l'y amène en douceur, pour que la limite du sol vu ne se lise pas comme une falaise."""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
 
     m = fill_small_gaps(mosaic)
     valid = m > 0
@@ -863,7 +960,11 @@ def detail_texture(albedo, mosaic, step, sigma_deg=1.5, feather_deg=2.0, clip=(0
     large = np.where(den > 0.3, num / np.maximum(den, 1e-9), 0)
     detail = np.where(valid & (large > 0), m / np.maximum(large, 1e-9), 1.0)
     base = texture_fill(albedo, round(feather_deg / step))
-    return base * np.clip(detail, *clip)
+    detail = np.clip(detail, *clip)
+    if edge_deg:
+        inside = np.clip(distance_transform_edt(valid) * step / edge_deg, 0, 1)
+        detail = 1 + (detail - 1) * inside
+    return base * detail
 
 
 # ---------------------------------------------------------------- atlas (2026-10-06)

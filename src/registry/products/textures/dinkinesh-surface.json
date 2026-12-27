@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "dinkinesh-surface",
+  "type": "texture",
+  "body": "dinkinesh",
+  "layer": "surface",
+  "shipped": true,
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "via",
+      "href": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_dinkinesh_partially_processed-v1.0/"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA/Johns Hopkins APL/SwRI, Lucy L'LORRI Partially Processed Data Collection for the Dinkinesh Encounter, urn:nasa:pds:lucy.llorri:data_dinkinesh_partially_processed, NASA Planetary Data System",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "tier": "free",
+  "colorNature": "monochrome",
+  "seen": {
+    "share": 0.34,
+    "probe": "Lucy",
+    "flyby": "2023-11-01"
+  },
+  "review": {
+    "status": "ready",
+    "processing": "import-textures",
+    "downloadUrl": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_dinkinesh_partially_processed-v1.0/",
+    "sourcePage": "https://pdssbn.astro.umd.edu/holdings/pds4-lucy.llorri:data_dinkinesh_partially_processed-v1.0/",
+    "sourceResolution": "0.125 degree/pixel map built from eleven L'LORRI frames of the 2023-11-01 flyby",
+    "sourcePixelWidth": 2880,
+    "projection": "equirectangular",
+    "qualityClass": "native",
+    "note": "Fabriquee le 2026-12-26 : l'asteroide etait une boule d'un gris uni, et aucune carte n'est publiee. Onze images de la camera L'LORRI de Lucy (NASA PDS), en pose de 2 millisecondes, les seules jamais saturees, posees sur la toupie que publient Levison et al. (2024) : demi-axes 0,40, 0,40 et 0,35 km, exposant polaire 1,35. Le modele de forme issu des photos n'est publie nulle part. Repere : axe oppose a celui de l'orbite (obliquite publiee 178,7 degres), periode de l'article, meridien origine celui que Lucy survolait au plus pres, 16:54:42 UTC (l'article n'en fixe pas) ; temoin exterieur : le bloc Totoka Saxum et la crete Bella Dorsum tombent a deux degres pres ou l'UAI les place, donc le repere est le sien ; recette dinkinesh-lucy de pnpm pose:spice, pas de 0,125 degre. Verifie : la toupie suit le bord eclaire de quarante-trois images a 14 m pres en moyenne quadratique, mieux qu'un ellipsoide ajuste. La vraie surface s'ecarte de la toupie lisse d'une quinzaine de metres, donc chaque vue glisse localement sur la meilleure (16:54:09) : entre les vues d'approche et de depart, la ressemblance passe de 0,36 a 0,86 pour un glissement median de 15 m. La clarte vient de cinq images presque de face (phase 2 a 13 degres), le relief de six images plus rasantes (phase 22 a 55 degres). 34 % de la surface mesuree (aire de la toupie) ; le reste, jamais vu, est a la teinte moyenne du sol vu, sans detail invente. Images non etalonnees : seuls les contrastes comptent, la luminosite est reglee sur l'albedo publie (0,27, McFadden et al. 2023)."
+  }
+}

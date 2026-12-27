@@ -906,6 +906,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Las imágenes muestran dos lóbulos pegados, que no se dibujan.',
   'bi.shapeOrigin.lobes':
     'Dos cuerpos que se tocan, de {near} y {far} m, dibujados con las dimensiones que el equipo de la misión leyó en las fotos tomadas por Lucy el {date}, con un margen del 10 %. El lugar donde se tocan estaba en sombra: no se conoce el grosor del cuello. Como nuestra Luna, siempre muestra el mismo lado al mundo que rodea.',
+  'bi.shapeOrigin.top':
+    'Este mundo tiene forma de peonza: es la figura que el equipo de la misión ajustó a las fotos que tomó Lucy el {date}. La cresta de su ecuador, de 40 a 100 metros de altura, y su gran surco no tienen relieve aquí: se ven en las fotos colocadas sobre el suelo, con las sombras de aquel día. Lucy solo vio un lado. La duración de su día no se conoce con la precisión suficiente para decir qué cara muestra hoy: lejos de esa fecha, la que ve es arbitraria.',
   'bi.shapeOrigin.lostPhase':
     'La forma de este mundo procede de 37 estrellas que ocultó entre 2011 y 2025 y de las variaciones de su brillo: un huevo que gira en algo menos de 18 horas. Esa duración no se conoce con la precisión suficiente para decir qué cara muestra hoy: la que usted ve es arbitraria. Un globo simplemente achatado, que girara el doble de rápido, sigue siendo posible.',
   'bi.shapeOrigin.assisted': 'Aclarar el anillo ({gain} veces)',

@@ -90,6 +90,8 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
           'occultation',
           // Une période trop incertaine pour dater la face (Quaoar) : la fiche le dit.
           ...(shapeOf![i]!.periodErrorHours ? ['periodErrorHours'] : []),
+          // Une toupie (Dinkinesh) : l'exposant du pôle.
+          ...(shapeOf![i]!.polarExponent ? ['polarExponent'] : []),
           'radiiKm',
           'rotation',
           ...(shapeOf![i]!.twoLobes ? ['twoLobes'] : []),

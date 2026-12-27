@@ -6374,9 +6374,36 @@
         "equivalent spherical diameters of 212 ± 21 m and 234 ± 23 m for the inner and outer lobes of Selam",
         "is fit with an ellipsoid measuring 240 × 200 × 200 m. The outer lobe is measured at 280 × 220 × 210 m. Uncertainties were estimated to be 10% per axis",
         "the exact nature of the neck is uncertain",
-        "If we assume that all of the components have an equal density, the component masses of Dinkinesh and Selam are MD = 4.67 × 1011 and MS = 0.28 × 1011 kg"
+        "If we assume that all of the components have an equal density, the component masses of Dinkinesh and Selam are MD = 4.67 × 1011 and MS = 0.28 × 1011 kg",
+        "hemisphere leads to a = 0.40, b = 0.40, c = 0.35 km, k = m = 2, and n = 1.35",
+        "an estimated scale error of about 1.4%, and covers about 45% of the body",
+        "We find a volume-equivalent spherical diameter of 719 ± 24 m for Dinkinesh"
       ],
       "shapeOf": [
+        {
+          "body": "dinkinesh",
+          "radiiKm": [
+            0.4,
+            0.4,
+            0.35
+          ],
+          "polarExponent": 1.35,
+          "periodErrorHours": 0.0013,
+          "occultation": {
+            "seenAt": "2023-11-01T16:54:42Z"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              91.778
+            ],
+            "poleDecDeg": [
+              -64.601
+            ],
+            "pmDeg": 295.2038,
+            "pmRateDegPerDay": 2310.96370396,
+            "pmQuadDegPerDay2": 0
+          }
+        },
         {
           "body": "selam",
           "radiiKm": [

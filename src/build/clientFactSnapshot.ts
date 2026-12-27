@@ -38,6 +38,7 @@ type Shape = {
   readonly imaged?: true;
   readonly twoLobes?: true;
   readonly lobesKm?: readonly (readonly number[])[];
+  readonly polarExponent?: number;
 };
 
 export function clientFactSnapshot(snapshot: {
@@ -87,6 +88,7 @@ export function clientFactSnapshot(snapshot: {
             imaged,
             twoLobes,
             lobesKm,
+            polarExponent,
           }) => ({
             ...(assumedPoleOf ? { assumedPoleOf } : {}),
             ...(lockedTo ? { lockedTo } : {}),
@@ -94,6 +96,7 @@ export function clientFactSnapshot(snapshot: {
             ...(imaged ? { imaged } : {}),
             ...(twoLobes ? { twoLobes } : {}),
             ...(lobesKm ? { lobesKm } : {}),
+            ...(polarExponent ? { polarExponent } : {}),
             body,
             radiiKm,
             rotation,

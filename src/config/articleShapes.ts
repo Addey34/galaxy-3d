@@ -3,7 +3,7 @@
  * donné son axe et son anneau (Ortiz et al. 2017) ; ses trois demi-axes sont ceux qui rendent l'ombre vue ce soir-là avec la phase
  * que montre sa courbe de lumière (Dunham et al. 2019). Sa lune Hi'iaka a la sienne depuis avril 2021, et Weywot, lune de Quaoar,
  * depuis juin 2023. Quaoar a la sienne depuis octobre 2026, ajustée sur trente-sept étoiles cachées. Les quatre petites lunes de Pluton
- * ont la leur depuis les photos de New Horizons, et Selam, lune de Dinkinesh, la sienne depuis celles de Lucy. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
+ * ont la leur depuis les photos de New Horizons, Dinkinesh et sa lune Selam la leur depuis celles de Lucy. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
  * le relevé (`articles.*.shapeOf`), jamais recopiés.
  */
 import type { IauRotationModel } from '@/core/iauPole';
@@ -36,6 +36,12 @@ export interface ArticleShape {
     readonly [number, number, number],
     readonly [number, number, number],
   ];
+  /**
+   * L'exposant du terme polaire (Dinkinesh, `core/ellipsoid`) : l'article donne une toupie, pas un œuf. L'axe est l'opposé de celui de
+   * l'orbite, dont l'article le dit à 1,3 degré ; le méridien origine, qu'il ne fixe pas, est celui que Lucy survolait à `seenAt` :
+   * c'est celui de l'UAI à deux degrés près, ses noms retombent sur leurs reliefs (`dinkineshMap.test.ts`).
+   */
+  readonly polarExponent?: number;
   /** L'occultation qui l'a donnée ; instant UTC, à la Terre, ou le jour seul. Pour une lune photographiée, le jour du survol. */
   readonly occultation: { readonly seenAt: string };
 }

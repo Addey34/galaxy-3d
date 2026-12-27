@@ -128,6 +128,7 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   // Hartley 2 est sorti d'ici le 2026-12-03 : son rayon équivalent-volume (0,58 ± 0,018 km, PDS) concorde avec le modèle.
   { body: 'annefrank', radiusKm: 2.4, reason: 'not-found-in-registries' },
   { body: 'masursky', radiusKm: 5.372, reason: 'not-found-in-registries' },
+  // La toupie de l'article EST dessinée (`articleShapes`, 2026-12-26) ; ce qui manque est le modèle de forme tiré des photos.
   { body: 'dinkinesh', radiusKm: 0.3595, reason: 'not-found-in-registries' },
   { body: 'eurybates', radiusKm: 31.9425, reason: 'not-found-in-registries' },
   { body: 'polymele', radiusKm: 10.5375, reason: 'not-found-in-registries' },

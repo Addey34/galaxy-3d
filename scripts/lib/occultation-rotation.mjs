@@ -21,6 +21,19 @@ const direction = (raDeg, decDeg) => [
 ];
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
+/** L'angle W, compté du nœud de l'UAI, du méridien d'où l'on voit la direction donnée au plus haut. */
+export function meridianToward({ poleRaDeg, poleDecDeg }, toward) {
+  const pole = direction(poleRaDeg, poleDecDeg);
+  // Le nœud d'où l'UAI compte W, et l'axe à 90 degrés de lui dans l'équateur du corps.
+  const node = [-Math.sin(poleRaDeg * DEG), Math.cos(poleRaDeg * DEG), 0];
+  const east = [
+    pole[1] * node[2] - pole[2] * node[1],
+    pole[2] * node[0] - pole[0] * node[2],
+    pole[0] * node[1] - pole[1] * node[0],
+  ];
+  return Math.atan2(dot(toward, east), dot(toward, node)) / DEG;
+}
+
 export function rotationFromOccultation({
   poleRaDeg,
   poleDecDeg,
@@ -35,14 +48,6 @@ export function rotationFromOccultation({
   star: { raDeg, decDeg },
   distanceAu,
 }) {
-  const pole = direction(poleRaDeg, poleDecDeg);
-  // Le nœud d'où l'UAI compte W, et l'axe à 90 degrés de lui dans l'équateur du corps.
-  const node = [-Math.sin(poleRaDeg * DEG), Math.cos(poleRaDeg * DEG), 0];
-  const east = [
-    pole[1] * node[2] - pole[2] * node[1],
-    pole[2] * node[0] - pole[0] * node[2],
-    pole[0] * node[1] - pole[1] * node[0],
-  ];
   const toEarth = direction(raDeg, decDeg).map((x) => -x);
   return rotationFromPhase({
     poleRaDeg,
@@ -50,7 +55,7 @@ export function rotationFromOccultation({
     periodHours,
     seenAt,
     phaseDeg:
-      Math.atan2(dot(toEarth, east), dot(toEarth, node)) / DEG - longAxisLagDeg,
+      meridianToward({ poleRaDeg, poleDecDeg }, toEarth) - longAxisLagDeg,
     tdbMinusUtcSeconds,
     distanceAu,
   });
@@ -107,6 +112,32 @@ export function orbitPole({ inclinationDeg, ascendingNodeDeg }) {
   };
 }
 
+/**
+ * L'axe et la phase d'un corps qu'une sonde a survolé quand l'article ne fixe pas de méridien (Dinkinesh) : l'axe est l'opposé de
+ * celui de son orbite, et le méridien origine celui que la sonde survolait à `seenAt`, sur l'horloge du corps. Un témoin reste à
+ * trouver pour chaque corps : pour Dinkinesh, les noms de l'UAI y retombent à deux degrés près.
+ */
+export function rotationSeenByProbe({
+  orbit,
+  periodHours,
+  seenAt,
+  toProbe: { raDeg, decDeg },
+}) {
+  const north = orbitPole(orbit);
+  const pole = {
+    poleRaDeg: Number(((north.poleRaDeg + 180) % 360).toFixed(3)),
+    poleDecDeg: -north.poleDecDeg,
+  };
+  return rotationFromPhase({
+    ...pole,
+    periodHours,
+    seenAt,
+    phaseDeg: meridianToward(pole, direction(raDeg, decDeg)),
+    // Depuis 2017, et au moins jusqu'à la prochaine seconde intercalaire.
+    tdbMinusUtcSeconds: 69.184,
+  });
+}
+
 /** Obliquité J2000 de l'UAI (1976), celle de l'écliptique d'Horizons et des éléments d'orbite. */
 const OBLIQUITY_DEG = 84381.448 / 3600;
 
@@ -116,13 +147,6 @@ const OBLIQUITY_DEG = 84381.448 / 3600;
  * de part et d'autre, comme la Lune.
  */
 export function rotationLockedTo({ poleRaDeg, poleDecDeg }, elements) {
-  const node = [-Math.sin(poleRaDeg * DEG), Math.cos(poleRaDeg * DEG), 0];
-  const pole = direction(poleRaDeg, poleDecDeg);
-  const east = [
-    pole[1] * node[2] - pole[2] * node[1],
-    pole[2] * node[0] - pole[0] * node[2],
-    pole[0] * node[1] - pole[1] * node[0],
-  ];
   const along = (elements.argPericentreDeg + elements.meanAnomalyDeg) * DEG;
   const [om, inc, eps] = [
     elements.ascendingNodeDeg * DEG,
@@ -141,7 +165,7 @@ export function rotationLockedTo({ poleRaDeg, poleDecDeg }, elements) {
     -(ecliptic[1] * Math.cos(eps) - ecliptic[2] * Math.sin(eps)),
     -(ecliptic[1] * Math.sin(eps) + ecliptic[2] * Math.cos(eps)),
   ];
-  const w = Math.atan2(dot(toPrimary, east), dot(toPrimary, node)) / DEG;
+  const w = meridianToward({ poleRaDeg, poleDecDeg }, toPrimary);
   const days = Date.parse(elements.epoch) / 86_400_000 + 2_440_587.5 - J2000_JD;
   const rate = 360 / elements.periodDays;
   return {

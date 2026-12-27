@@ -672,6 +672,37 @@ describe('la vignette a la FIGURE du corps (ligne 45.3)', () => {
     expect(Math.abs(height / width - c)).toBeLessThan(0.02);
   });
 
+  it('dessine une toupie : une arête à l’équateur, des flancs plus creux que l’œuf', () => {
+    const size = 200;
+    const egg = { a: 1, b: 1, c: 0.875 };
+    const top = renderSphere(null, GREY, size, false, null, {
+      ...egg,
+      polarExponent: 1.35,
+    });
+    const { width, height } = extent(top, size);
+    expect(Math.abs(height / width - 0.875)).toBeLessThan(0.02);
+    /** Demi-largeur couverte à la hauteur `h`, rapportée au demi-équateur : elle suit la formule publiée. */
+    const half = (h: number): number => {
+      const y = Math.round(size / 2 - h * 0.875 * (size / 2));
+      let covered = 0;
+      for (let x = 0; x < size; x++)
+        if ((top[(y * size + x) * 4 + 3] ?? 0) > 127) covered++;
+      return covered / width;
+    };
+    for (const h of [0.25, 0.5, 0.75])
+      expect(Math.abs(half(h) - Math.sqrt(1 - h ** 1.35))).toBeLessThan(0.03);
+    // L'œuf des mêmes demi-axes garderait 87 % de sa largeur à mi-hauteur.
+    expect(half(0.5)).toBeLessThan(0.81);
+    // L'exposant 2 redonne l'ellipsoïde, à un niveau de gris près.
+    const plain = renderSphere(null, GREY, 60, false, null, egg);
+    const same = renderSphere(null, GREY, 60, false, null, {
+      ...egg,
+      polarExponent: 2,
+    });
+    for (let i = 0; i < plain.length; i++)
+      expect(Math.abs(plain[i]! - same[i]!)).toBeLessThanOrEqual(2);
+  });
+
   it('rend une figure ronde exactement comme la sphère d’avant', () => {
     expect(
       renderSphere(null, GREY, SIZE, false, null, { a: 1, b: 1, c: 1 })

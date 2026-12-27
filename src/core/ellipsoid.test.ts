@@ -138,3 +138,68 @@ describe('deux lobes qui se touchent', () => {
     }
   });
 });
+
+describe('la toupie de Dinkinesh, exposant polaire 1,35', () => {
+  const TOP: Figure = { a: 0.4, b: 0.4, c: 0.35, polarExponent: 1.35 };
+  const directions = [-89, -60, -20, -1, 0, 0.5, 7, 35, 72, 90].flatMap((lat) =>
+    [0, 40, 133, -110].map((lon) => geographicToLocalDirection(lat, lon))
+  );
+
+  it('pose chaque point sur la surface que l’article écrit', () => {
+    for (const d of directions) {
+      const r = figureRadius(TOP, d.x, d.y, d.z);
+      expect(
+        ((d.x * r) / 0.4) ** 2 +
+          ((d.z * r) / 0.4) ** 2 +
+          Math.abs((d.y * r) / 0.35) ** 1.35
+      ).toBeCloseTo(1, 12);
+    }
+  });
+
+  it('tient dans l’ellipsoïde des mêmes demi-axes, qu’elle touche aux pôles et à l’équateur', () => {
+    const egg: Figure = { a: 0.4, b: 0.4, c: 0.35 };
+    for (const d of directions)
+      expect(figureRadius(TOP, d.x, d.y, d.z)).toBeLessThanOrEqual(
+        figureRadius(egg, d.x, d.y, d.z) + 1e-12
+      );
+    expect(figureRadius(TOP, 0, 1, 0)).toBeCloseTo(0.35, 12);
+    expect(figureRadius(TOP, 1, 0, 0)).toBeCloseTo(0.4, 12);
+    // Sur les flancs, elle est nettement plus creuse : une toupie, pas un œuf.
+    const flank = geographicToLocalDirection(35, 0);
+    expect(
+      figureRadius(TOP, flank.x, flank.y, flank.z) /
+        figureRadius(egg, flank.x, flank.y, flank.z)
+    ).toBeLessThan(0.93);
+  });
+
+  it('a une normale perpendiculaire à la surface, et l’exposant 2 redonne l’ellipsoïde', () => {
+    const at = (lat: number, lon: number): number[] => {
+      const d = geographicToLocalDirection(lat, lon);
+      const r = figureRadius(TOP, d.x, d.y, d.z);
+      return [d.x * r, d.y * r, d.z * r];
+    };
+    for (const lat of [-70, -33, 12, 58]) {
+      const d = geographicToLocalDirection(lat, 25);
+      const n = figureNormal(TOP, d.x, d.y, d.z);
+      expect(n.x * d.x + n.y * d.y + n.z * d.z).toBeGreaterThan(0.5);
+      for (const [p, q] of [
+        [at(lat - 1e-3, 25), at(lat + 1e-3, 25)],
+        [at(lat, 25 - 1e-3), at(lat, 25 + 1e-3)],
+      ] as const) {
+        const chord = p.map((v, k) => q[k]! - v);
+        const slip =
+          (n.x * chord[0]! + n.y * chord[1]! + n.z * chord[2]!) /
+          Math.hypot(...chord);
+        expect(Math.abs(slip)).toBeLessThan(1e-5);
+      }
+      const round = { ...TRIAXIAL, polarExponent: 2 };
+      const same = figureNormal(round, d.x, d.y, d.z);
+      const egg = figureNormal(TRIAXIAL, d.x, d.y, d.z);
+      expect(same.y).toBeCloseTo(egg.y, 12);
+      expect(figureRadius(round, d.x, d.y, d.z)).toBeCloseTo(
+        figureRadius(TRIAXIAL, d.x, d.y, d.z),
+        12
+      );
+    }
+  });
+});
