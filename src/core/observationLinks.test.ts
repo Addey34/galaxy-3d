@@ -5,7 +5,7 @@ import tourCatalogue from 'virtual:tour-catalogue';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
 import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
-import { seenSideDay } from '@/config/seenSide';
+import { seenSideDay, seenSidePass } from '@/config/seenSide';
 import craft from '@/registry/craft/models.json';
 import {
   bodyLinks,
@@ -122,11 +122,16 @@ describe('les relations, lues dans les fichiers livrés', () => {
       if (!day) continue; // pas d'instant de passage, ou une rotation sans modèle publié
       const [first] = bodyLinks(body, {
         ...data,
-        seen: { day, parent },
+        seen: { day, parent, at: seenSidePass(body) },
       });
       if (first?.kind !== 'seen') throw new Error(`${body} : aucun survol`);
       expect(first.at.slice(0, 10), body).toBe(day);
-      const pass = index.flybys!.find((f) => f[2] === first.at)!;
+      const pass = index.flybys!.find((f) => f[2] === first.at);
+      // Hors de l'index : l'instant écrit à la main, et pour ce corps-là seulement.
+      if (!pass) {
+        expect([body, first.at]).toEqual(['steins', seenSidePass('steins')]);
+        continue;
+      }
       expect([body, parent], body).toContain(pass[1]);
       passes[pass[1]] = (passes[pass[1]] ?? 0) + 1;
     }

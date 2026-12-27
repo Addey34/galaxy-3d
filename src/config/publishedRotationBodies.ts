@@ -10,6 +10,10 @@
  * Éros (2026-12-24) a pour témoin NEAR Shoemaker, posée trois jours au même endroit : la surface du modèle est à 80 m
  * de la sonde. Gaspra, Ida et Lutetia (2026-12-25) ont leur carte pour témoin : sa partie nette tombe là où la sonde voyait
  * un sol éclairé au plus près (`asteroidMapFrame.test.ts`). Tempel 1 a aussi un modèle au noyau, sans témoin : il attend.
+ * Bennu, Ryugu, Itokawa, Šteins, Didymos et Dimorphos (2026-12-27) suivent le noyau de leur mission, qui est celui de leur modèle de
+ * forme. Témoins : la sonde touche Bennu dans le cratère Hokioi et Dimorphos entre deux rochers nommés, et le Soleil est au-dessus des
+ * points où Hayabusa et Hayabusa2 se sont posées. Celui de Didymos se perd en quelques années (période à 0,0001 h près) et celui de
+ * Dimorphos vaut jusqu'à l'impact de DART : la face montrée après est arbitraire, comme avant ce jour.
  * Donaldjohanson (2026-12-26) suit le noyau de la mission Lucy, qui donne aussi le repère de son modèle ; il titube (Marchi et al.
  * 2026), donc ce mouvement uniforme n'est exact qu'autour du 20 avril 2025.
  *
@@ -23,6 +27,12 @@ export const PUBLISHED_ROTATION_BODIES = [
   'ida',
   'lutetia',
   'donaldjohanson',
+  'bennu',
+  'ryugu',
+  'itokawa',
+  'steins',
+  'didymos',
+  'dimorphos',
   'phobos',
   'deimos',
   'io',

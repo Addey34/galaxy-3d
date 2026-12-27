@@ -41,6 +41,7 @@ import jplHorizons from './jpl-horizons.json';
 import jplHorizonsObjectData from './jpl-horizons-object-data.json';
 import naifPck from './naif-pck.json';
 import naifLucyPck from './naif-lucy-pck.json';
+import naifRosettaPck from './naif-rosetta-pck.json';
 import nasaScienceJupiterMoons from './nasa-science-jupiter-moons.json';
 import nasaScienceSaturnMoons from './nasa-science-saturn-moons.json';
 import nasaScienceUranusMoons from './nasa-science-uranus-moons.json';
@@ -131,6 +132,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'jpl-horizons': asFactSource(jplHorizons),
   'naif-pck': asFactSource(naifPck),
   'naif-lucy-pck': asFactSource(naifLucyPck),
+  'naif-rosetta-pck': asFactSource(naifRosettaPck),
   'nasa-science-jupiter-moons': asFactSource(nasaScienceJupiterMoons),
   'nasa-science-saturn-moons': asFactSource(nasaScienceSaturnMoons),
   'nasa-science-uranus-moons': asFactSource(nasaScienceUranusMoons),

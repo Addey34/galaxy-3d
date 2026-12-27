@@ -120,6 +120,8 @@ export const cardEn = {
     'mass = published density × volume of the published radius',
   'detail.gravityFromMass': 'g = G·M / R², for a sphere without rotation',
   'detail.systemMass': 'mass of the whole system, satellite included',
+  'detail.faceNotTracked':
+    'not known finely enough to say which face it shows years after the measurement: the one you see today is arbitrary',
   'detail.massFromMoonOrbit':
     'mass of the whole system, from the published distance and period of its moon (Kepler’s third law)',
   'detail.massWithoutMoon':

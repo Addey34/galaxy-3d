@@ -157,6 +157,7 @@ export const DETAIL = {
   osculatingSemiMajorAxis: { message: 'detail.osculatingSemiMajorAxis' },
   keplerPeriod: { message: 'detail.keplerPeriod' },
   partialLightcurve: { message: 'detail.partialLightcurve' },
+  faceNotTracked: { message: 'detail.faceNotTracked' },
   confirmedSatellites: { message: 'detail.confirmedSatellites' },
   nssdcaFactsInBrief: { message: 'detail.nssdcaFactsInBrief' },
   firstObservationUsed: { message: 'detail.firstObservationUsed' },

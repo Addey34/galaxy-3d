@@ -112,6 +112,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'masa = densidad publicada × volumen del radio publicado',
   'detail.gravityFromMass': 'g = G·M / R², para una esfera sin rotación',
   'detail.systemMass': 'masa del sistema entero, satélite incluido',
+  'detail.faceNotTracked':
+    'no se conoce con la finura necesaria para decir qué cara muestra años después de la medición: la que ve hoy es arbitraria',
   'detail.massFromMoonOrbit':
     'masa del sistema completo, a partir de la distancia y el periodo publicados de su luna (tercera ley de Kepler)',
   'detail.massWithoutMoon':

@@ -768,6 +768,11 @@ const ARTICLE_VALUES: Record<
           'Volume-Equivalent Diameter of Primaryb [m] 780 ± 30 730 ± 17 assumed unchanged',
       },
       massKg: { value: DIDYMOS_MASS_KG, quote: DIDYMOS_ORBIT },
+      rotationPeriod: {
+        value: 2.26,
+        quote:
+          'Primary Rotation Periodj [h] 2.2600 ± 0.0001 2.2600 ± 0.0001 2.260 ± 0.001',
+      },
       gravity: {
         value: gravityFromMass(DIDYMOS_MASS_KG, 0.365),
         quote: DIDYMOS_ORBIT,
@@ -1256,10 +1261,12 @@ function expected(
       break;
     }
     case 'naif-lucy-pck':
+    case 'naif-rosetta-pck':
     case 'naif-pck': {
       const entry = naif.bodies[name] ?? fail('corps absent du relevé NAIF');
-      if ((p.source === 'naif-lucy-pck') !== (entry.kernel !== undefined))
-        fail('le noyau générique et celui de la mission sont deux sources');
+      // Chaque noyau est une source : son adresse finit par le nom du fichier relevé.
+      if (!FACT_SOURCES[p.source].url.endsWith(entry.kernel ?? naif.kernel))
+        fail(`le noyau relevé est ${entry.kernel ?? naif.kernel}`);
       const reference = `${entry.kernel ?? naif.kernel}, BODY${entry.naifId}`;
       if (p.citation !== reference)
         fail(`citation « ${p.citation} » ≠ « ${reference} »`);
@@ -1686,6 +1693,22 @@ describe('raisons rédigées : confrontées à leur source', () => {
       const cfg = bodies.find((b) => b.name === name)?.cfg;
       if (!cfg) continue;
       const status = bodyFact(cfg, 'axialTilt').status;
+      // DART a changé la rotation de Dimorphos : le pôle de son noyau, droit sur l'orbite, ne vaut que pour avant.
+      if (name === 'dimorphos') {
+        const { poleRaDeg, poleDecDeg } = entry.rotation!;
+        const [ra, dec] = [poleRaDeg[0]! * D2R, poleDecDeg[0]! * D2R];
+        const pole = equatorialToEcliptic([
+          Math.cos(dec) * Math.cos(ra),
+          Math.cos(dec) * Math.sin(ra),
+          Math.sin(dec),
+        ]);
+        expect(
+          angleBetween(pole, orbitNormalOf(name, cfg).normal) / D2R
+        ).toBeLessThan(1);
+        expect(status).toBe('unknown');
+        expect(reasonOf(cfg, 'axialTilt')?.unsourced).toBeUndefined();
+        continue;
+      }
       // Les petites lunes de Pluton : New Horizons a mesuré leur axe, absent du noyau.
       if (entry.rotation || ARTICLE_SHAPES.get(name)?.imaged)
         expect(status, `${name} : pôle publié mais aucune obliquité`).toBe(

@@ -36,7 +36,8 @@ export interface PublishedRotation {
 }
 
 type Published = {
-  readonly system: number | null;
+  /** Absent du relevé allégé que reçoit le navigateur (`build/clientFactSnapshot.ts`) quand le corps n'a pas de système. */
+  readonly system?: number | null;
   readonly rotation: {
     readonly poleRaDeg: readonly number[];
     readonly poleDecDeg: readonly number[];
@@ -45,7 +46,7 @@ type Published = {
     readonly nutPrecPm?: readonly number[] | null;
     readonly pmDeg: number;
     readonly pmRateDegPerDay: number;
-    readonly pmQuadDegPerDay2: number;
+    readonly pmQuadDegPerDay2?: number;
   };
 };
 

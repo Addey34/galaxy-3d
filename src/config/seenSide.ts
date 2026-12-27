@@ -11,6 +11,16 @@ import { PUBLISHED_ROTATION_BODIES } from './publishedRotationBodies';
 
 const ROTATES: ReadonlySet<string> = new Set(PUBLISHED_ROTATION_BODIES);
 
+/**
+ * L'instant d'un passage que l'index des survols n'a pas. Šteins seul : la trajectoire de Rosetta que sert Horizons passe à 560 km
+ * de lui au lieu de 803, donc rien n'y est détecté ; l'heure est celle de l'ESA, que la visite « du plus petit au plus grand » donne aussi.
+ */
+const PASS_AT: ReadonlyMap<string, string> = new Map([
+  ['steins', '2008-09-05T18:38:20Z'],
+]);
+export const seenSidePass = (body: string): string | null =>
+  PASS_AT.get(body) ?? null;
+
 /** Le jour (`AAAA-MM-JJ`) où la sonde a photographié ce monde, ou `null` si la scène ne peut pas le montrer honnêtement. */
 export function seenSideDay(body: string): string | null {
   return ROTATES.has(body) || ARTICLE_SHAPES.has(body)

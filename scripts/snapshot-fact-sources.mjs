@@ -881,17 +881,20 @@ async function naifRotation() {
       throw new Error('noyau PCK : aucun bloc de données');
     return blocks.map((m) => m[1]).join(String.fromCharCode(10));
   };
-  // `kernelUrl` : le noyau d'une MISSION, pour un corps que le noyau générique ne connaît pas (Donaldjohanson, Lucy). Son titre
-  // nomme le corps ; il tient lieu de la table des codes.
+  // `kernelUrl` : le noyau d'une MISSION, pour un corps que le noyau générique ne connaît pas (Donaldjohanson, Lucy) ou dont le modèle
+  // de forme suit un autre repère (Itokawa, Šteins) : ses valeurs remplacent alors celles du noyau générique. Son titre nomme le
+  // corps ; il tient lieu de la table des codes. `namedBy` : la phrase qui lie le corps à son code, quand ce n'est pas celle de NAIF.
   const missionTexts = {};
   for (const [body, target] of Object.entries(NAIF_TARGET.bodies)) {
     if (!target.kernelUrl) continue;
     const mission = (await get(target.kernelUrl)).text;
     if (
       !mission.includes(target.expect) ||
-      !mission.includes(
-        `for ${target.expect.split(' ').pop()} is ${target.id}.`
-      )
+      !collapse(mission).includes(
+        target.namedBy ??
+          `for ${target.expect.split(' ').pop()} is ${target.id}.`
+      ) ||
+      !dataOf(mission).includes(`BODY${target.id}_POLE_RA`)
     )
       throw new Error(`noyau de mission : « ${target.expect} » introuvable`);
     missionTexts[body] = mission;
@@ -899,10 +902,12 @@ async function naifRotation() {
   const data = [text, ...Object.values(missionTexts)]
     .map(dataOf)
     .join(String.fromCharCode(10));
+  // La virgule sépare aussi, dans un noyau (celui de DART) : un vide compte pour rien.
   const numbers = (raw) =>
     raw
       .trim()
-      .split(/\s+/)
+      .split(/[\s,]+/)
+      .filter(Boolean)
       .map((cell) => {
         // Le noyau écrit les petits exposants à la mode Fortran : « -1.4D-12 ».
         const value = Number(cell.replace(/[dD]/, 'e'));
@@ -1791,6 +1796,7 @@ const ARTICLES = {
     quotes: [
       'Mean Separation of Component Centerse [km] 1.20 ± 0.03 1.189 ± 0.017 1.152 ± 0.018',
       'Mutual Orbital Periodh [h] 11.921629 ± 0.000003 11.921493 ± 0.000016 11.3674 ± 0.0004',
+      'Primary Rotation Periodj [h] 2.2600 ± 0.0001 2.2600 ± 0.0001 2.260 ± 0.001',
       'Volume-Equivalent Diameter of Primaryb [m] 780 ± 30 730 ± 17 assumed unchanged',
       'Volume-Equivalent Diameter of Secondaryc [m] 164 ± 18 150.0 ± 2.5 assumed unchanged',
       'Total Mass of Systemg [1011 kg] 5.55 ± 0.42 5.3 ± 0.2 assumed unchanged',

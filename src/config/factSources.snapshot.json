@@ -3315,7 +3315,25 @@
       "dimorphos": {
         "naifId": 120065803,
         "system": null,
-        "rotation": null,
+        "kernel": "didymos_system_15.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            69.32686126607807,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -72.7245503958295,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 73.0705650801436,
+          "pmRateDegPerDay": 724.7243883068348,
+          "pmQuadDegPerDay2": 0.000001027073614
+        },
         "radiiKm": null
       },
       "menoetius": {
@@ -3486,6 +3504,126 @@
           "nutPrecPm": null,
           "pmDeg": 293.17865,
           "pmRateDegPerDay": 34.409504086,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "bennu": {
+        "naifId": 2101955,
+        "system": null,
+        "kernel": "bennu_v17.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            85.45864,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -60.36468,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 150.48977,
+          "pmRateDegPerDay": 2011.143058731885,
+          "pmQuadDegPerDay2": 0.000002
+        },
+        "radiiKm": null
+      },
+      "ryugu": {
+        "naifId": 2162173,
+        "system": null,
+        "kernel": "ryugu_v10.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            96.43112,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -66.38741,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 274.16225,
+          "pmRateDegPerDay": 1131.98280286,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "itokawa": {
+        "naifId": 2025143,
+        "system": null,
+        "kernel": "itokawa_gaskell_n3.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            90.02564,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -67.02704,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 129.73,
+          "pmRateDegPerDay": 712.1437611,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "steins": {
+        "naifId": 2002867,
+        "system": null,
+        "kernel": "ROS_STEINS_V04.TPC",
+        "rotation": {
+          "poleRaDeg": [
+            90.68,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -62.14,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 157.52,
+          "pmRateDegPerDay": 1428.099174,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "didymos": {
+        "naifId": 920065803,
+        "system": null,
+        "kernel": "didymos_system_15.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            69.32686126607807,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -72.7245503958295,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 0,
+          "pmRateDegPerDay": 3823.008849557522,
           "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
@@ -6597,6 +6735,7 @@
       "verifiedQuotes": [
         "Mean Separation of Component Centerse [km] 1.20 ± 0.03 1.189 ± 0.017 1.152 ± 0.018",
         "Mutual Orbital Periodh [h] 11.921629 ± 0.000003 11.921493 ± 0.000016 11.3674 ± 0.0004",
+        "Primary Rotation Periodj [h] 2.2600 ± 0.0001 2.2600 ± 0.0001 2.260 ± 0.001",
         "Volume-Equivalent Diameter of Primaryb [m] 780 ± 30 730 ± 17 assumed unchanged",
         "Volume-Equivalent Diameter of Secondaryc [m] 164 ± 18 150.0 ± 2.5 assumed unchanged",
         "Total Mass of Systemg [1011 kg] 5.55 ± 0.42 5.3 ± 0.2 assumed unchanged",

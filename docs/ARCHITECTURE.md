@@ -8366,7 +8366,8 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Terre** : le temps sidéral (`OrbitalMechanics.syncEarthSurfaceRotation`).
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
-  lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy ; Bennu, Ryugu, Itokawa,
+  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
   `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
@@ -8405,6 +8406,22 @@ Horizons) et le compare à la netteté de la carte, pour douze orientations : ce
   creux porte des ombres qu'un ellipsoïde n'a pas.
 - Le point subsolaire d'Horizons, ramené au repère de chaque carte, est retrouvé à trois dates (`datedSurfaceRotation.test.ts`).
 - L'obliquité de Gaspra, que la fiche disait non publiée, se dérive du pôle de l'UAI : 72,6°.
+
+**Là où une sonde s'est posée (2026-12-27).** Bennu, Ryugu, Itokawa, Šteins, Didymos et Dimorphos penchaient de la bonne obliquité dans une
+direction arbitraire, et montraient une face arbitraire. Leur modèle de forme est écrit dans le repère d'un noyau de mission, que le relevé lit (`kernelUrl`,
+`namedBy` dans `scripts/fact-source-targets.json`) ; il remplace celui du noyau générique, qui place le méridien d'Itokawa 131° et celui de Šteins 164° plus loin.
+`datedSurfaceRotation.test.ts` ne règle rien et retrouve :
+
+- OSIRIS-REx au-dessus du cratère Hokioi quand elle touche Bennu, et DART entre les rochers Atabaque et Bodhran quand elle frappe Dimorphos ;
+- le Soleil au méridien, à 5° près, des points où Hayabusa2 et Hayabusa se posent : elles descendaient face à lui, donc en plein jour ;
+- Dimorphos tournant toujours la même face vers Didymos jusqu'à l'impact.
+
+Šteins se vérifie par sa carte (`textureOrientation.test.ts`) : à 18 h 38 le 2008-09-05, 89 % du sol éclairé est celui que Rosetta a photographié. Avec le
+méridien des versions 0.5 et UAI, ce serait l'autre moitié. Son bouton « côté photographié » porte une heure écrite dans `config/seenSide.ts`, la seule :
+la trajectoire de Rosetta chez Horizons passe à 560 km de Šteins au lieu de 803, aucun survol n'y est donc détecté.
+
+Deux limites : la période de Didymos est connue à 0,0001 h près, sa face d'aujourd'hui est donc perdue ; la rotation de Dimorphos est inconnue depuis l'impact,
+et le modèle d'avant continue faute de mieux.
 
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
@@ -9398,7 +9415,7 @@ SUPERSEDED 2026-11-28, dans le § précédent : la limite (1) « Sous la coque, 
 - L'effet visuel est MODESTE, et c'est la physique : au plancher d'approche (~22 km au-dessus de Mercure, fixé par la finesse de l'imagerie MDIS), l'horizon est à ~330 km, où 2 km de relief sous-tendent ~0,35°. Mesuré à Discovery Rupes : l'horizon monte de 1 à 4 pixels. À Vénus, le relief à 4,6 km par pixel est doux et l'imagerie radar domine l'image.
 - Coût (Maxwell, au plancher, même cadrage) : durée d'image 16,7 ms en médiane et 18,0 en p95 des deux côtés, textures identiques, géométrie 13,6 → 16,6 Mio et triangles 74 513 → 184 593 (les carreaux portent le relief). Pixel 7 émulé, réseau retardé et rendu logiciel (157 ms par image au plancher) : relief servi, aucune erreur.
 
-**Cohérence.** Mercure reste sans atmosphère. Vénus distingue trois choses : l'IMAGERIE radar de Magellan (`colorNature: radar`, jamais une photographie visible), le RELIEF mesuré par l'altimètre (ce lot) et ses parties COMBLÉES (déclarées) ; aucune atmosphère vénusienne n'est simulée. La phase de rotation de Mercure et de Vénus n'est pas datée dans l'application (`config/datedRotation`) : l'éclairage d'un lieu à une date n'est pas celui de la réalité (Rachmaninoff était de nuit à la date des captures).
+**Cohérence.** Mercure reste sans atmosphère. Vénus distingue trois choses : l'IMAGERIE radar de Magellan (`colorNature: radar`, jamais une photographie visible), le RELIEF mesuré par l'altimètre (ce lot) et ses parties COMBLÉES (déclarées) ; aucune atmosphère vénusienne n'est simulée. La phase de rotation de Mercure et de Vénus est datée depuis le 2026-12-24 (SUPERSEDED : elle ne l'était pas à ce lot, et les captures montrent Rachmaninoff de nuit sans que ce soit celle du jour).
 
 **Publication.** 1 203 fichiers neufs (Mercure 690, Vénus 513 avec leurs manifestes), 158,7 Mo, sous `public/assets/height-tiles/{mercury,venus}/` comme la Lune, Mars et Cérès, servis par Pages (de ~7 760 à ~8 960 fichiers pour un plafond de 20 000 ; 132 Ko au plus par fichier). Publication additive : aucun fichier existant n'est modifié ; empreintes SHA-256 de chaque fichier relevées avant publication.
 
