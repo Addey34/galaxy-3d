@@ -26,7 +26,6 @@
         "1k"
       ],
       "extentRatio": 1.35,
-      "radiusMismatch": "Le rayon affiché, 3,0 km, vient du diamètre de 6,0 km que la SBDB publie (A’Hearn et al. 2005, après Deep Impact seul). Le modèle de Farnham et Thomas, qui ajoute le survol de Stardust, publie un rayon équivalent-volume de 2,83 ± 0,1 km. Deux mesures publiées différentes ; la forme vient du modèle, la taille du catalogue.",
       "credit": {
         "en": "NASA Deep Impact and Stardust-NExT, plate shape model by T. L. Farnham and P. C. Thomas (NASA PDS, DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0), read from the Rosetta SPICE archive at NAIF (DSK TEMPEL1_9P_K032_THO_V01), decimated for the web.",
         "fr": "NASA Deep Impact et Stardust-NExT, modèle de forme en plaques de T. L. Farnham et P. C. Thomas (NASA PDS, DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0), lu dans l’archive SPICE de Rosetta au NAIF (DSK TEMPEL1_9P_K032_THO_V01), décimé pour le web.",
@@ -35,10 +34,10 @@
       }
     },
     "description": {
-      "en": "A comet about 6 kilometres across. On 4 July 2005 NASA’s Deep Impact released an impactor that struck its surface, and Stardust later returned to image the impact site.",
-      "fr": "Une comète d’environ 6 kilomètres. Le 4 juillet 2005, la sonde Deep Impact de la NASA a largué un impacteur qui a frappé sa surface, et Stardust est revenue plus tard photographier le site de l’impact.",
-      "es": "Un cometa de unos 6 kilómetros. El 4 de julio de 2005, la sonda Deep Impact de la NASA liberó un impactador que chocó contra su superficie, y Stardust volvió después para fotografiar el lugar del impacto.",
-      "pt-BR": "Um cometa com cerca de 6 quilômetros. Em 4 de julho de 2005, a sonda Deep Impact da NASA soltou um impactador que atingiu a sua superfície, e a Stardust voltou mais tarde para fotografar o local do impacto."
+      "en": "A comet about 5.7 kilometres across. On 4 July 2005 NASA’s Deep Impact released an impactor that struck its surface, and Stardust later returned to image the impact site.",
+      "fr": "Une comète d’environ 5,7 kilomètres. Le 4 juillet 2005, la sonde Deep Impact de la NASA a largué un impacteur qui a frappé sa surface, et Stardust est revenue plus tard photographier le site de l’impact.",
+      "es": "Un cometa de unos 5,7 kilómetros. El 4 de julio de 2005, la sonda Deep Impact de la NASA liberó un impactador que chocó contra su superficie, y Stardust volvió después para fotografiar el lugar del impacto.",
+      "pt-BR": "Um cometa com cerca de 5,7 quilômetros. Em 4 de julho de 2005, a sonda Deep Impact da NASA soltou um impactador que atingiu a sua superfície, e a Stardust voltou mais tarde para fotografar o local do impacto."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/Tempel_1",
@@ -53,14 +52,11 @@
   },
   "facts": {
     "radiusKm": {
-      "value": {
-        "$diameterKm": 6.0
-      },
-      "source": "jpl-sbdb",
-      "method": "derived",
+      "value": 2.83,
+      "source": "pds-tempel1-shape",
+      "method": "measured",
       "uncertainty": 0.1,
-      "detail": "radiusFromDiameter",
-      "citation": "A'Hearn, M.F. et al. (2005) Science 310:258-264"
+      "detail": "volumetricRadius"
     },
     "massKg": {
       "published": false,

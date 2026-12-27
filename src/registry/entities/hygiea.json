@@ -28,8 +28,7 @@
         "fr": "Images d'optique adaptative ESO VLT/SPHERE et courbes de lumière, modèle de forme de Vernazza et al. 2020 (Nature Astronomy 4, 136), modèle DAMIT 4392 (CC BY 4.0), employé avec ses 3 200 facettes.",
         "es": "Imágenes de óptica adaptativa ESO VLT/SPHERE y curvas de luz, modelo de forma de Vernazza et al. 2020 (Nature Astronomy 4, 136), modelo DAMIT 4392 (CC BY 4.0), usado con sus 3200 facetas completas.",
         "pt-BR": "Imagens de óptica adaptativa ESO VLT/SPHERE e curvas de luz, modelo de forma de Vernazza et al. 2020 (Nature Astronomy 4, 136), modelo DAMIT 4392 (CC BY 4.0), usado com as suas 3200 facetas completas."
-      },
-      "radiusMismatch": "Le rayon affiché, 203,56 km, vient du diamètre IRAS de 407,12 km que la SBDB publie encore (IRAS-A-FPA-3-RDR-IMPS-V6.0). Le modèle de Vernazza et al. 2020 a un rayon équivalent-volume de 216,9 km, cohérent avec les 434 +/- 14 km de diamètre que DAMIT publie pour lui. Deux mesures publiées différentes."
+      }
     },
     "surfaceResolutions": [
       "2k",
@@ -50,35 +49,26 @@
   },
   "facts": {
     "radiusKm": {
-      "value": {
-        "$diameterKm": 407.12
-      },
-      "source": "jpl-sbdb",
-      "method": "derived",
-      "uncertainty": 3.4,
-      "detail": "radiusFromDiameter",
-      "citation": "IRAS-A-FPA-3-RDR-IMPS-V6.0"
+      "value": 217,
+      "source": "vernazza-2020-hygiea",
+      "method": "measured",
+      "uncertainty": 7,
+      "detail": "volumetricRadius"
     },
     "massKg": {
-      "value": {
-        "$gm": 7
-      },
-      "source": "jpl-sbdb",
-      "method": "derived",
-      "detail": "massFromGM",
-      "citation": "Scholl et al., A&A, v.179, p.311, 1987"
+      "value": 8.32e+19,
+      "source": "vernazza-2020-hygiea",
+      "method": "measured",
+      "uncertainty": 8e+18
     },
     "gravity": {
       "value": {
-        "$gm": 7,
-        "$radiusKm": {
-          "$diameterKm": 407.12
-        }
+        "$massKg": 8.32e+19,
+        "$radiusKm": 217
       },
-      "source": "jpl-sbdb",
+      "source": "vernazza-2020-hygiea",
       "method": "derived",
-      "detail": "gravityFromGM",
-      "citation": "Scholl et al., A&A, v.179, p.311, 1987"
+      "detail": "gravityFromMass"
     },
     "meanTempC": {
       "published": false,
@@ -97,23 +87,20 @@
       "detail": "confirmedSatellites"
     },
     "rotationPeriod": {
-      "value": 13.828,
-      "source": "jpl-sbdb",
+      "value": 13.82559,
+      "source": "vernazza-2020-hygiea",
       "method": "measured",
-      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+      "uncertainty": 5e-05
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 120,
+      "source": "vernazza-2020-hygiea",
+      "method": "derived",
+      "detail": "obliquityFromPole"
     }
   },
   "notes": {
     "a": "Éléments osculateurs JPL Horizons exactement à cette époque — voir le commentaire sur Vesta ci-dessus (même correction, même méthode de vérification).",
-    "facts.gravity": "Valeurs de la SBDB, qui cite encore IRAS pour le diamètre et Scholl et al. (1987) pour GM, sans incertitude : la fiche nomme donc ces références d'origine."
+    "facts.gravity": "Rayon, masse, durée du jour et axe viennent de l'article qui a donné le modèle de forme (Vernazza et al. 2020). La SBDB cite encore IRAS pour le diamètre (407 km) et Scholl et al. (1987) pour GM, sans incertitude."
   }
 }

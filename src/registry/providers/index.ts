@@ -70,6 +70,13 @@ import brown2010Orcus from './brown-2010-orcus.json';
 import grundy2018Patroclus from './grundy-2018-patroclus.json';
 import richardson2024Didymos from './richardson-2024-didymos.json';
 import farnhamThomas2013Hartley2 from './farnham-thomas-2013-hartley2.json';
+import marchi2026Donaldjohanson from './marchi-2026-donaldjohanson.json';
+import vernazza2020Hygiea from './vernazza-2020-hygiea.json';
+import porter2026Arrokoth from './porter-2026-arrokoth.json';
+import pdsTempel1Shape from './pds-tempel1-shape.json';
+import pdsWild2Shape from './pds-wild2-shape.json';
+import pds67pShape from './pds-67p-shape.json';
+import pdsStookeShapes from './pds-stooke-shapes.json';
 import jaxa2026Torifune from './jaxa-2026-torifune.json';
 import popescu2025Torifune from './popescu-2025-torifune.json';
 
@@ -155,6 +162,13 @@ export const FACT_SOURCE_PROVIDERS = {
   'grundy-2018-patroclus': asFactSource(grundy2018Patroclus),
   'richardson-2024-didymos': asFactSource(richardson2024Didymos),
   'farnham-thomas-2013-hartley2': asFactSource(farnhamThomas2013Hartley2),
+  'marchi-2026-donaldjohanson': asFactSource(marchi2026Donaldjohanson),
+  'vernazza-2020-hygiea': asFactSource(vernazza2020Hygiea),
+  'porter-2026-arrokoth': asFactSource(porter2026Arrokoth),
+  'pds-tempel1-shape': asFactSource(pdsTempel1Shape),
+  'pds-wild2-shape': asFactSource(pdsWild2Shape),
+  'pds-67p-shape': asFactSource(pds67pShape),
+  'pds-stooke-shapes': asFactSource(pdsStookeShapes),
   'jaxa-2026-torifune': asFactSource(jaxa2026Torifune),
   'popescu-2025-torifune': asFactSource(popescu2025Torifune),
 };

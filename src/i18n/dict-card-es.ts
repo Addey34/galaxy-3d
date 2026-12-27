@@ -101,6 +101,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'la mitad del diámetro ecuatorial publicado',
   'detail.volumetricRadiusFromDiameter':
     'la mitad del diámetro equivalente en volumen publicado',
+  'detail.radiusFromShapeModel':
+    'radio de una esfera del mismo volumen que el modelo de forma publicado',
   'detail.volumetricRadius': 'radio de una esfera del mismo volumen',
   'detail.itokawaPublishedMass':
     'masa publicada citada en las notas de la base; el GM de 2,1e-9 km³/s² de la base no le corresponde',
@@ -110,6 +112,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'masa = densidad publicada × volumen del radio publicado',
   'detail.gravityFromMass': 'g = G·M / R², para una esfera sin rotación',
   'detail.systemMass': 'masa del sistema entero, satélite incluido',
+  'detail.massFromMoonOrbit':
+    'masa del sistema completo, a partir de la distancia y el periodo publicados de su luna (tercera ley de Kepler)',
   'detail.massWithoutMoon':
     'masa del sistema entero dividida por 1 + la razón de las dos masas (luna entre cuerpo principal)',
   'detail.obliquityFromPole':

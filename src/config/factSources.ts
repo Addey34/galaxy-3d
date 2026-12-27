@@ -151,6 +151,7 @@ export const DETAIL = {
   massFromDensity: { message: 'detail.massFromDensity' },
   gravityFromMass: { message: 'detail.gravityFromMass' },
   systemMass: { message: 'detail.systemMass' },
+  massFromMoonOrbit: { message: 'detail.massFromMoonOrbit' },
   massWithoutMoon: { message: 'detail.massWithoutMoon' },
   obliquityFromPole: { message: 'detail.obliquityFromPole' },
   osculatingSemiMajorAxis: { message: 'detail.osculatingSemiMajorAxis' },
@@ -165,6 +166,7 @@ export const DETAIL = {
   afterDartImpact: { message: 'detail.afterDartImpact' },
   separationAfterDartImpact: { message: 'detail.separationAfterDartImpact' },
   radiusFromTwoLobes: { message: 'detail.radiusFromTwoLobes' },
+  radiusFromShapeModel: { message: 'detail.radiusFromShapeModel' },
   massSharedByVolume: { message: 'detail.massSharedByVolume' },
   orbitRefitted: { message: 'detail.orbitRefitted' },
   siderealPeriodFromEphemeris: {

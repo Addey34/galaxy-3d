@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pds-tempel1-shape",
+  "role": "fact-source",
+  "publisher": "Farnham and Thomas, NASA Planetary Data System, Small Bodies Node",
+  "title": "Plate Shape Model of Comet 9P/Tempel 1 V2.0 (DIF-C-HRIV/ITS/MRI-5-TEMPEL1-SHAPE-V2.0)",
+  "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FITS%2FMRI-5-TEMPEL1-SHAPE-V2.0",
+  "kind": "database",
+  "accessed": "2026-12-27"
+}

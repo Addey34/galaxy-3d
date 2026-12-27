@@ -22,8 +22,7 @@
         "fr": "Images de Giotto et Vega, modèle de forme de P. Stooke, pointage d'A. Abergel, que son auteur dit extrêmement incertain (500 à 1 000 m), NASA PDS Stooke Small Body Shape Models (EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), décimé pour le web.",
         "es": "Imágenes de Giotto y Vega, modelo de forma de P. Stooke, apuntado de A. Abergel, que su autor califica de extremadamente incierto (500 a 1000 m), NASA PDS Stooke Small Body Shape Models (EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), diezmado para la web.",
         "pt-BR": "Imagens da Giotto e da Vega, modelo de forma de P. Stooke, apontamento de A. Abergel, que o seu autor considera extremamente incerto (500 a 1000 m), NASA PDS Stooke Small Body Shape Models (EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), decimado para a web."
-      },
-      "radiusMismatch": "Le rayon affiché, 5,5 km, vient du diamètre EFFECTIF de 11 km de la SBDB (Lamy et al. 2004). Le noyau est allongé (15,1 x 7,6 x 7,5 km, mesurés sur le modèle de Stooke), dont le rayon équivalent-volume vaut 4,58 km. Deux grandeurs publiées différentes ; la forme vient du modèle, la taille du catalogue."
+      }
     },
     "surfaceResolutions": [
       "4k",
@@ -46,13 +45,10 @@
   },
   "facts": {
     "radiusKm": {
-      "value": {
-        "$diameterKm": 11
-      },
-      "source": "jpl-sbdb",
+      "value": 4.6,
+      "source": "pds-stooke-shapes",
       "method": "derived",
-      "detail": "radiusFromDiameter",
-      "citation": "Lamy,P.L.;Toth,I.;Fernandez,Y.R.;Weaver,H.A. (2004) Comets II, pp. 223-264"
+      "detail": "radiusFromShapeModel"
     },
     "massKg": {
       "published": false,

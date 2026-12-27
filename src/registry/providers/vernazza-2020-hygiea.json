@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "vernazza-2020-hygiea",
+  "role": "fact-source",
+  "publisher": "Vernazza et al.",
+  "title": "A basin-free spherical shape as an outcome of a giant impact on asteroid Hygiea",
+  "url": "https://www.eso.org/public/archives/releases/sciencepapers/eso1918/eso1918a.pdf",
+  "kind": "article",
+  "journal": "Nature Astronomy 4, 136",
+  "published": "2020",
+  "accessed": "2026-12-27"
+}

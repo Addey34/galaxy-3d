@@ -4244,9 +4244,9 @@ corps affiché.
 - **La taille.** Le maillage est mis à l'échelle du rayon du catalogue par son rayon
   équivalent-volume. Le test exige l'accord à 3 % ou à l'incertitude publiée ; un écart au-delà
   n'est admis que déclaré (`model.radiusMismatch`) quand les deux sont des grandeurs publiées
-  différentes : Halley (diamètre effectif de la SBDB contre volume du modèle de Stooke, 4,58 km
-  pour 5,5) et Hygie (diamètre IRAS de la SBDB contre modèle de Vernazza et al. 2020, 216,9 km pour
-  203,6).
+  différentes. Depuis le 2026-12-27 il ne reste que Mathilde : les huit autres prennent la taille de
+  leur modèle (§ « Huit mondes à la taille de leur modèle »). [SUPERSEDED ce jour : Halley et Hygie
+  étaient cités ici.]
 - **Les niveaux.** Un niveau n'est livré que si la source en contient le détail : les grilles de
   5° (Déimos, Amalthée, Protée, Halley) et les modèles DAMIT (Pallas, Hygie, Psyché) n'ont qu'un
   niveau léger, Hypérion n'a pas de 4k.
@@ -7625,7 +7625,8 @@ Hviid et Gutierrez (`RO-C-MULTI-5-67P-SHAPE-V2.0`, environ 97 000 plaques, repè
 par `dsk-to-obj.mjs`. Choisi parmi les familles de l'archive (SPC de LAM-PSI, MSPCD de LAM, SPG du
 DLR, SPC des NAVCAM de l'ESA) parce que c'est le modèle OSIRIS de référence et qu'il porte assez
 de plaques pour le 4k. Trois niveaux fermés, sans `--principal`. Rayon équivalent-volume 1,648 km,
-à 3,1 % des 1,7 km de la SBDB (diamètre de Sierks et al. 2015) : écart déclaré (`radiusMismatch`).
+à 3,1 % des 1,7 km de la SBDB (diamètre de Sierks et al. 2015) : écart déclaré (`radiusMismatch`)
+[SUPERSEDED le 2026-12-27 : la fiche porte le rayon du modèle, 1,65 km].
 Couleur uniforme à l'albédo géométrique 0,065 lu à la source (Fornasier et al. 2015, A&A 583, A30,
 « 6.5±0.2% at 649 nm »), la SBDB n'en publiant aucun. [SUPERSEDED le 2026-10-06 : 67P porte
 désormais un atlas et sa texture OSIRIS, calée sur ce même albédo ; cf. § « 67P : un ATLAS ».]
@@ -7634,7 +7635,7 @@ Rien de neuf dans la chaîne : deux entrées de recette, un bloc `model` par fic
 (les sources ont 32 040 et 20 480 plaques, sous le budget du 4k). Les gardes ont tout tenu sans
 `--principal`. Un seul écart déclaré : le rayon équivalent-volume de Tempel 1, 2,83 km, est celui
 que publie le jeu (2,83 ± 0,1), à 5,6 % des 3,0 km de la SBDB (A'Hearn et al. 2005, Deep Impact
-seul). Šteins tombe à 1,9 % de sa fiche. Albédos lus à la SBDB : 0,05 et 0,300.
+seul) [SUPERSEDED le 2026-12-27 : la fiche porte les 2,83 km du jeu]. Šteins tombe à 1,9 % de sa fiche. Albédos lus à la SBDB : 0,05 et 0,300.
 
 Ce qui reste a été cherché ce jour-là dans les DSK génériques de NAIF (`generic_kernels/dsk/`, qui
 renvoient vers l'archive de Rosetta pour Šteins), dans l'archive de Lucy (Donaldjohanson seul) et
@@ -10109,6 +10110,19 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **La carte** (`pnpm pose:spice map dinkinesh-lucy`) assemble onze images L'LORRI en pose de 2 millisecondes, les plus longues étant saturées. La vraie surface s'écarte de la toupie lisse d'une quinzaine de mètres : `local_offsets` fait glisser chaque vue sur la meilleure, et la ressemblance entre l'approche et le départ passe de 0,36 à 0,86.
 - **34 % de la surface est vue**, le reste est à la teinte moyenne. La crête et le sillon se lisent dans les ombres de la photo, ils n'ont pas de relief.
 - **La face d'aujourd'hui est arbitraire** : l'erreur sur la période, 0,0013 h, fait plus d'un tour en trois ans. « Voir le côté photographié » mène donc à la seconde du survol, pas à sa journée.
+
+**Huit mondes à la taille de leur modèle** (2026-12-27). Leur forme venait d'une sonde ou d'un grand télescope, leur taille d'un catalogue plus
+ancien, et la scène mettait la bonne forme à la mauvaise échelle. Écart du rayon du modèle à celui de l'ancienne fiche : Donaldjohanson +23,5 %, Halley −16,7 %, Hygie
++6,5 %, Didymos −6,5 %, Tempel 1 −5,6 %, Wild 2 −4,9 %, Arrokoth +3,9 %, 67P −3,1 %.
+
+- **Le rayon est celui de la sphère de même volume.** Quand la publication l'écrit (Tempel 1, Arrokoth, Didymos, Hygie), la fiche la cite ;
+  sinon il est calculé sur le modèle livré et la fiche le dit (`detail.radiusFromShapeModel`). `factProvenance.test.ts` relit alors le
+  fichier 3D, et compare les dimensions de Donaldjohanson aux 8,8 x 4,4 x 3,1 km de l'article.
+- **Mathilde garde son écart déclaré** : la moitié de son modèle n'a pas été vue, son volume n'est donc pas une mesure du monde entier.
+- **Hygie prend aussi la masse, la rotation et l'axe** de Vernazza et al. 2020.
+- **La masse de Didymos vient de l'orbite de Dimorphos**, 5,4 x 10¹¹ kg par la troisième loi de Kepler, dans les 5,3 ± 0,2 que la même table
+  publie. Elle n'est pas qu'affichée : entre deux échantillons d'un jour, c'est elle qui fait tourner la lune, et 5,3 la mettrait à 577 m de
+  sa place à mi-chemin, contre 5 m (`gravity.test.ts`). Contre Horizons, l'écart moyen de Dimorphos passe de 4,7 à 1,7 m.
 
 **Orcus a enfin une taille.** Sa fiche disait que son rayon n'était pas déterminé, d'après un article de 2010 ; ALMA sépare les deux corps depuis 2018 (910 et 475 km, Brown et Butler), l'étoile du 7 mars 2017 donne 443 km à Vanth (Sickafoose et al. 2019), et le mouvement d'Orcus autour du centre commun donne le rapport des masses, 0,16 (Brown et Butler 2023). La masse affichée pour Orcus était celle du système : elle est maintenant la sienne. Son albédo aussi (0,23 au lieu des 0,28 du couple).
 

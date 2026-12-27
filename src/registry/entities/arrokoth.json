@@ -27,7 +27,6 @@
         "1k"
       ],
       "extentRatio": 1.9,
-      "radiusMismatch": "Le rayon de travail, 9,57 km, est le rayon équivalent de l’ellipsoïde de 35 x 20 x 10 km que publie NASA Science. Le modèle de Porter et al. 2024 a un rayon équivalent-volume de 9,95 km. Deux grandeurs publiées différentes ; la forme vient du modèle.",
       "atlas": true,
       "edition": "atlas",
       "credit": {
@@ -56,14 +55,12 @@
   },
   "facts": {
     "radiusKm": {
-      "value": 9.57,
-      "published": false,
-      "reason": {
-        "en": "Two lobes joined together, and the JPL Small-Body Database publishes no diameter for it: no single radius describes it.",
-        "fr": "Deux lobes soudés, et la base des petits corps de JPL ne publie aucun diamètre pour lui : aucun rayon unique ne le décrit.",
-        "es": "Dos lóbulos unidos, y la base de datos de cuerpos menores del JPL no publica ningún diámetro para él: ningún radio único lo describe.",
-        "pt-BR": "Dois lóbulos unidos, e a base de pequenos corpos do JPL não publica nenhum diâmetro para ele: nenhum raio único o descreve."
-      }
+      "value": {
+        "$diameterKm": 19.896
+      },
+      "source": "porter-2026-arrokoth",
+      "method": "derived",
+      "detail": "volumetricRadiusFromDiameter"
     },
     "massKg": {
       "published": false,
@@ -117,7 +114,7 @@
     }
   },
   "notes": {
-    "facts.radiusKm": "Valeur de TRAVAIL, non publiée (rendu, écarts en rayons) : rayon équivalent en volume d'un ellipsoïde de 35 × 20 × 10 km, les dimensions que NASA Science publie (page Arrokoth, faits, lue le 2026-10-04). Même convention que Hauméa.",
+    "facts.radiusKm": "Sphère de même volume que le modèle livré, publiée par Porter et al. (2026, tableau des paramètres) : 19,896 km de diamètre. Avant le 2026-12-27, valeur de travail tirée des dimensions arrondies de NASA Science (9,57 km).",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '486958;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@0).",
     "model.atlas": "Depuis le 2026-12-26, le modèle porte la carte d'albédo publiée avec lui (New Horizons LORRI) : ses deux lobes ont chacun leur projection et se partagent des directions, une carte posée par longitude et latitude les confondrait. `edition` : le fichier à atlas a un nom neuf, l'ancien reste servi.",

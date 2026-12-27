@@ -1141,6 +1141,45 @@ const ARTICLES = {
     url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0',
     quotes: ['Radius of eq. volume sphere: 0.58 +/- 0.018 km'],
   },
+  // LA TAILLE DES MONDES QUI ONT UN MODÈLE DE FORME (2026-12-27) : la SBDB garde souvent un diamètre d'AVANT la visite, ou d'avant
+  // les grandes images. Là où l'article donne la sphère de même volume, c'est elle ; ailleurs, le rayon se lit sur le modèle
+  // livré, et la citation porte ses dimensions ou son identité (`factProvenance.test.ts`, `radiusFromShapeModel`).
+  'marchi-2026-donaldjohanson': {
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42313964&retmode=xml',
+    quotes: ['with overall dimensions 8.8 kilometers (km) by 4.4 km by 3.1 km'],
+  },
+  'vernazza-2020-hygiea': {
+    pdf: 'https://www.eso.org/public/archives/releases/sciencepapers/eso1918/eso1918a.pdf',
+    quotes: [
+      'a volume equivalent radius of 217 (±7) km',
+      "Our shape and our best estimate of Hygiea's mass, (8.32 ± 0.80) × 1019 kg",
+      'We found a rotational pole of right ascension 319 ± 3°, declination -46 ± 3° and a rotation period of 13.82559 ± 0.00005 h',
+    ],
+  },
+  'porter-2026-arrokoth': {
+    url: 'https://arxiv.org/html/2605.30069v1',
+    quotes: [
+      'Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km',
+    ],
+  },
+  'pds-tempel1-shape': {
+    url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FITS%2FMRI-5-TEMPEL1-SHAPE-V2.0',
+    quotes: ['Radius of eq. volume sphere: 2.83 +/- 0.1 km'],
+  },
+  'pds-wild2-shape': {
+    url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1',
+    quotes: ['This ellipsoid had the dimensions of 1.350 x 2.002x 2.607 km'],
+  },
+  'pds-67p-shape': {
+    url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=RO-C-MULTI-5-67P-SHAPE-V2.0',
+    quotes: ['DSK SPC SHAP5, SPG SHAP4S, and RMOC MTP019 shape models'],
+  },
+  'pds-stooke-shapes': {
+    url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0',
+    quotes: [
+      'This data set contains Philip Stooke shape models for 243 Ida, 253 Mathilde, 951 Gaspra, comet Halley',
+    ],
+  },
   // L'ALBÉDO DE HARTLEY 2 (2026-12-26) : la SBDB n'en publie pas, et sa carte se règle dessus depuis qu'elle en a une.
   'lisse-2009-hartley2': {
     arxiv: '0906.4733',
@@ -1752,7 +1791,9 @@ const ARTICLES = {
     quotes: [
       'Mean Separation of Component Centerse [km] 1.20 ± 0.03 1.189 ± 0.017 1.152 ± 0.018',
       'Mutual Orbital Periodh [h] 11.921629 ± 0.000003 11.921493 ± 0.000016 11.3674 ± 0.0004',
+      'Volume-Equivalent Diameter of Primaryb [m] 780 ± 30 730 ± 17 assumed unchanged',
       'Volume-Equivalent Diameter of Secondaryc [m] 164 ± 18 150.0 ± 2.5 assumed unchanged',
+      'Total Mass of Systemg [1011 kg] 5.55 ± 0.42 5.3 ± 0.2 assumed unchanged',
       'Secondary Rotation Periodk [h] 11.921629 ± 0.000003 11.92149 ± 0.00002 pending',
       'The largest uncertainty in the momentum transfer enhancement factor of the DART impact remains the mass of Dimorphos, which will be resolved by the Hera mission.',
       'may have entered a tumbling rotation state',
@@ -1918,7 +1959,7 @@ const ARTICLES = {
  */
 const collapse = (s) => s.replace(/\s+/g, ' ').replace(/[^\x20-\x7E]+/g, '?');
 
-async function articleText({ url, arxiv, arxivPdf }) {
+async function articleText({ url, arxiv, arxivPdf, pdf: pdfUrl }) {
   if (arxiv) {
     const response = await get(
       `https://export.arxiv.org/api/query?id_list=${arxiv}&max_results=1`
@@ -1930,18 +1971,17 @@ async function articleText({ url, arxiv, arxivPdf }) {
       retrieved: response.retrieved,
     };
   }
-  if (arxivPdf) {
+  if (arxivPdf || pdfUrl) {
     // Le tableau n'existe que dans le PDF : extraction par pdftotext (poppler), dont le texte
     // est mis en cache comme les autres réponses. Hors ligne, seul le cache sert.
     const { execFileSync } = await import('node:child_process');
-    const source = `https://arxiv.org/pdf/${arxivPdf}#pdftotext`;
+    const address = pdfUrl ?? `https://arxiv.org/pdf/${arxivPdf}`;
+    const source = `${address}#pdftotext`;
     const key = cacheKey(source);
     const path = `${CACHE_DIR}/${key}.txt`;
     if (!existsSync(path)) {
       if (OFFLINE) throw new Error(`absent du cache (--offline) : ${source}`);
-      const pdf = Buffer.from(
-        await (await fetch(`https://arxiv.org/pdf/${arxivPdf}`)).arrayBuffer()
-      );
+      const pdf = Buffer.from(await (await fetch(address)).arrayBuffer());
       const pdfPath = `${CACHE_DIR}/${key}.pdf`;
       writeFileSync(pdfPath, pdf);
       writeFileSync(
@@ -2196,6 +2236,7 @@ async function articles() {
     out[id] = {
       url:
         article.url ??
+        article.pdf ??
         `https://arxiv.org/abs/${(article.arxiv ?? article.arxivPdf).replace(/v\d+$/, '')}`,
       retrieved: response.retrieved,
       verifiedQuotes: article.quotes,

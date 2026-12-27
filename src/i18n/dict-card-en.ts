@@ -109,6 +109,8 @@ export const cardEn = {
     'half the published equatorial diameter',
   'detail.volumetricRadiusFromDiameter':
     'half the published volume-equivalent diameter',
+  'detail.radiusFromShapeModel':
+    'radius of a sphere with the same volume as the published shape model',
   'detail.volumetricRadius': 'radius of a sphere of the same volume',
   'detail.itokawaPublishedMass':
     'published mass quoted in the database notes; the database GM of 2.1e-9 km³/s² does not match it',
@@ -118,6 +120,8 @@ export const cardEn = {
     'mass = published density × volume of the published radius',
   'detail.gravityFromMass': 'g = G·M / R², for a sphere without rotation',
   'detail.systemMass': 'mass of the whole system, satellite included',
+  'detail.massFromMoonOrbit':
+    'mass of the whole system, from the published distance and period of its moon (Kepler’s third law)',
   'detail.massWithoutMoon':
     'mass of the whole system divided by 1 + the ratio of the two masses (moon to main body)',
   'detail.obliquityFromPole':

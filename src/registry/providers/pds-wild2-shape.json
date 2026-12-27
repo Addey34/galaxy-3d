@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pds-wild2-shape",
+  "role": "fact-source",
+  "publisher": "NASA Planetary Data System, Small Bodies Node",
+  "title": "Shape Model of Comet Wild 2 V2.1 (SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1)",
+  "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V2.1",
+  "kind": "database",
+  "accessed": "2026-12-27"
+}

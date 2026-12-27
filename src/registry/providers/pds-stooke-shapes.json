@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pds-stooke-shapes",
+  "role": "fact-source",
+  "publisher": "Stooke, NASA Planetary Data System, Small Bodies Node",
+  "title": "Small Body Shape Models V2.0 (EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0)",
+  "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0",
+  "kind": "database",
+  "published": "2016",
+  "accessed": "2026-12-27"
+}
