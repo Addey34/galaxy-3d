@@ -20,6 +20,8 @@ export interface MarkerRule {
 
 export const MARKER_RULES: readonly MarkerRule[];
 
+export function failureDetail(error: unknown): string;
+
 export function markerFor(url: string): MarkerRule | undefined;
 
 export type SourceVerdict =

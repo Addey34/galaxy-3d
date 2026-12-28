@@ -10191,6 +10191,8 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 
 - **Deux axes publiés étaient faux, et les photos l'ont montré.** Weaver et al. (2016) impriment pour Nix une déclinaison de +42 degrés ; leur propre inclinaison de 123 degrés veut −42. Pour Hydre, leur pôle la faisait tourner à l'envers. Le noyau de la mission (`nh_pcnh_010.tpc`) rend les photos à 0,97 et plus, sans autre réglage que le pointage de la caméra ; les anciens axes, à 0,83 et 0,87. Un angle publié deux fois se confronte à lui-même, et un axe se confronte à une photo.
 - **Ce noyau redéfinit aussi Pluton et Charon** (méridiens déplacés de 1,45 degré). `facts:snapshot` n'en prend donc que le corps visé.
+  Mesuré le 2026-12-28 sur six photos LORRI du disque entier (trois de Pluton, trois de Charon) : les cartes livrées tombent à leur place à 0,25 degré
+  près avec le méridien du noyau générique, celui de la scène (0,5 sur la photo de Charon la moins fine). Prendre celui de la mission les décalerait de 1,45 degré.
 - **Le fichier de Nix est au DOUBLE de sa taille** : 96,8 km de long pour 48,4 annoncés. D'où `--scale=0.5` dans la recette, et le rayon du catalogue pour témoin.
 - **La lune tient sur si peu de pixels que le pointage se cale à une fraction de pixel** (`pixelKm` de la recette : image recadrée et agrandie à 0,3 km par point avant la comparaison). Au pas entier du pixel, chaque vue tombait à 700 ou 900 m de sa voisine.
 - **39 % et 30 % du sol sont vus**, le reste est en teinte unie. Témoin : deux cartes faites de photos différentes se ressemblent à 0,72 et 0,80 en place, contre 0,28 et 0,31 au mieux décalées.
