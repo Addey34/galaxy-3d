@@ -118,8 +118,8 @@ export function publishedWindow(orbit: {
  * sens physique exact : au-delà, la sphère dessinée et la vraie ne se recouvrent plus du tout, le
  * corps est dessiné AILLEURS. Rend le nombre de diamètres, ou `null` en deçà, ou sans rayon publié.
  *
- * Mesuré sur le résumé du 2026-10-02 : ce n'est pas qu'une affaire de temps profond. Aujourd'hui,
- * interpolés depuis leur binaire Horizons, Amalthée et Styx sont à 6 et 8 diamètres.
+ * Ce n'est pas qu'une affaire de temps profond : aujourd'hui encore, interpolée depuis son binaire Horizons, Styx est à plusieurs
+ * diamètres (Amalthée l'était aussi, à 6, avant de tourner sous la gravité publiée de Jupiter, le 2026-12-28).
  */
 export function diametersOff(window: MeasuredWindow): number | null {
   const radius = window.radiusKm;

@@ -11,7 +11,7 @@
  * (`src/config/factSources.snapshot.json`, jamais une valeur saisie), la luminance linéaire
  * moyenne MESURÉE de sa plus petite texture de surface livrée, et le gain qui ramène l'une à
  * l'autre. La règle, la constante et la mesure vivent dans `src/core/displayAlbedo.ts`, chargé
- * par Vite comme le fait `compute-mean-motion-scale.mjs` : rien n'est recopié ici.
+ * par Vite comme le fait `compute-reflex-factor.mjs` : rien n'est recopié ici.
  *
  * Ordre des sources d'albédo : fiche de satellites du NSSDCA (albédo géométrique VISUEL), fiche
  * de corps du NSSDCA, puis la SBDB du JPL. Un corps dont la source donne DEUX valeurs (Japet,

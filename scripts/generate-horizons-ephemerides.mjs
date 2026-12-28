@@ -1775,16 +1775,11 @@ if (only) {
   );
   const replaced = [];
   /**
-   * Un corps dont le manifeste PORTAIT un facteur d'échelle du temps de propagation le perd
-   * ici, puisque `fetchBody` rend une entrée neuve. Le facteur est DÉRIVÉ du fichier, donc le
-   * recopier serait pire que l'effacer : il décrirait le fichier précédent. On le DIT donc.
-   *
-   * Sans cela l'effacement est silencieux et fausse toute mesure faite dans la foulée : c'est
-   * arrivé le 2026-09-28 en chiffrant ce lot. Il ne peut pas être LIVRÉ, en revanche,
-   * `src/core/meanMotionScale.test.ts` exigeant un facteur numérique pour chaque corps qui
-   * déclare cette propagation.
+   * La gravité publiée (`pnpm ephemeris:oblateness`) se perd ici, puisque `fetchBody` rend une entrée neuve. Elle vient du relevé
+   * des faits et non du fichier, mais c'est l'outil qui la calcule : on DIT donc de le rejouer. Sans cela la lune repartirait sur
+   * sa conique, et toute mesure faite dans la foulée serait fausse. Garde : `src/config/moonGravity.test.ts`.
    */
-  const lostScale = [];
+  const lostGravity = [];
   const lostReflex = [];
   /**
    * `generatedAt` ne se réécrit QUE si des octets ont changé.
@@ -1809,12 +1804,14 @@ if (only) {
     const body = BODIES.find((entry) => entry.name === name);
     if (!body) throw new Error(`--only : corps inconnu « ${name} »`);
     const previous = manifest.bodies[name]?.file;
-    const hadScale = manifest.bodies[name]?.meanMotionScale !== undefined;
+    const hadGravity =
+      manifest.bodies[name]?.oblateness !== undefined ||
+      manifest.bodies[name]?.orbitGmKm3S2 !== undefined;
     const hadReflex = manifest.bodies[name]?.reflex !== undefined;
     manifest.bodies[name] = await fetchBody(body);
     if (previous && previous !== manifest.bodies[name].file)
       replaced.push(previous);
-    if (hadScale) lostScale.push(name);
+    if (hadGravity) lostGravity.push(name);
     // Même cas pour le ballant publié (`pnpm ephemeris:reflex`), dérivé lui aussi du fichier.
     if (hadReflex) lostReflex.push(name);
     // Le nom du fichier EST son empreinte : s'il ne change pas, aucun octet livré n'a changé.
@@ -1832,14 +1829,11 @@ if (only) {
   for (const file of replaced) await unlink(resolve(OUTPUT_DIR, file));
   process.stdout.write(`Updated ${[...only].join(', ')}\n`);
   process.exitCode = 0;
-  if (lostScale.length > 0) {
+  if (lostGravity.length > 0) {
     process.stdout.write(
       `
-À FAIRE MAINTENANT : ${lostScale.join(', ')} portait un meanMotionScale, ` +
-        `dérivé du fichier qui vient d'être remplacé.
-` +
-        `Rejouer « pnpm ephemeris:meanmotion » AVANT toute mesure : sans lui, la position ` +
-        `propagée n'est pas celle que l'application servira.
+À FAIRE MAINTENANT : ${lostGravity.join(', ')} portait la gravité de sa planète. ` +
+        `Rejouer « pnpm ephemeris:oblateness » avant toute mesure.
 `
     );
     process.exitCode = 1;

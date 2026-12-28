@@ -230,15 +230,15 @@ Deux biais retirés, parce qu'ils faisaient perdre la dynamique pour de mauvaise
   lunes 460 à 570). Les échantillons étant exacts, le barycentre l'est aussi à chaque
   échantillon (B = P + q·C) : on interpole la série lisse et on rajoute le ballant à la date
   depuis le binaire de Charon. Pluton 579 → 1,9 km, sans un octet d'asset.
-- **La période osculatrice sous J2** (`MEAN_MOTION_PROPAGATION`). Près d'une planète aplatie,
-  l'état osculateur surestime a, donc la période (Mimas 5 355 ppm) : la conique est parcourue au
-  rythme moyen, facteur constant par fichier. Liste déclarée et non règle, parce que mesurée
-  corps par corps : ailleurs la correction dégrade (Titan 19 → 33 km).
+- **La gravité vraie de la planète** (2026-12-28, § « Les lunes sous la gravité de leur planète »). Près d'une planète aplatie, la
+  conique d'un état osculateur ment : Encelade s'écartait de 750 km en deux jours. SUPERSEDED ce jour-là : jusque-là la conique
+  était parcourue au rythme moyen, par un facteur de temps publié pour sept lunes déclarées (`MEAN_MOTION_PROPAGATION`), qui
+  dégradait les autres.
 
 La propagation a besoin d'un μ : `config/gravity.ts` le dérive des masses du catalogue, avec la
 règle du problème à deux corps relatif : **la masse du parent plus tout ce qui orbite à
 l'intérieur de l'orbite du corps, lui compris**. Charon pèse 12,2 % de Pluton : l'ignorer donnait
-13° d'erreur de phase par pas.
+13° d'erreur de phase par pas. Une lune dont le JPL publie l'éphéméride prend la même somme en GM du JPL (`orbitGmKm3S2`).
 
 **SPK** : la façade synchrone (`SpkWorkerEphemerisProvider`) et le Worker choisissent leurs
 segments par la même fonction, `planSpkSegments` (segment direct, sinon centre commun). La façade
@@ -329,9 +329,9 @@ Trois choses ont été ÉCARTÉES par la mesure, et non par un avis :
   fenêtres `Range` : chacune de ces lunes coûte 336 octets au démarrage, 816 au pas d'une heure ;
 - **rétrécir la couverture pour financer un pas fin dégraderait tout le reste du temps**, parce
   que le repli képlérien est bien pire que le binaire grossier (Mimas : 504 rayons contre 4,3) ;
-- **aucun réglage à zéro octet ne reste.** Le facteur `meanMotionScale` a été balayé sur
-  Amalthée (1,0060 rend 1 181 km, 1,0069219 — la valeur publiée — 1 100, 1,0081 1 225) : il est
-  déjà à son optimum.
+- « aucun réglage à zéro octet ne reste » : FAUX, SUPERSEDED le 2026-12-28. Seul un facteur de TEMPS avait été balayé sur Amalthée
+  (1 100 km au mieux). La gravité publiée de Jupiter la met à 23 km en médiane, au même pas et sans un octet de plus. Le tableau
+  ci-dessus décrit donc la conique d'alors.
 
 Reste le coût en OCTETS LIVRÉS, et il est économique : Firebase facturait la somme des versions
 retenues (SUPERSEDED 2026-10-26 : Galaxy est sur Cloudflare Pages, mais le budget d'octets livrés reste la contrainte, les actifs lourds étant servis par le Worker et la VM). `src/config/ephemerisStepBudget.ts` porte donc la règle, l'arithmétique du coût et la
@@ -557,19 +557,10 @@ les deux sources s'écartaient de 111 196 km (lot 12). Dans les deux cas, rien n
 planificateur n'élargit à la période que si elle tient dans la couverture — sinon ces octets
 seraient payés pour rien, ce qui est déjà le cas de Neptune, dont la demi-période atteint 2108.
 
-**Deux choses ne se déduisent pas d'une fenêtre, et c'est un test rouge qui l'a montré**, pas
-une relecture :
-
-|                                           | ce qu'une fenêtre changeait                    | comment le contrat le règle                                                                                                                 |
-| ----------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| facteur d'échelle du temps de propagation | 28,2 m sur Encelade, jusqu'à 202,4 m sur Mimas | il est **publié au manifeste** (`meanMotionScale`), calculé une fois depuis le fichier entier                                               |
-| ballant de Pluton et de ses petites lunes | position visiblement autre                     | le compagnon (Charon) se charge sur le **même intervalle d'index** : `_withoutReflex` soustrait état par état et exige une grille identique |
-
-Le facteur est la médiane, sur le fichier ENTIER, du rapport période osculatrice sur période du
-catalogue : il échantillonne de l'index 0 à l'index `count - 1`, donc aucune fenêtre ne peut le
-reconstituer. La formule vit dans `core/meanMotionScale.ts` et **nulle part ailleurs** : le
-service la lit, `pnpm ephemeris:meanmotion` la lit pour remplir le manifeste, et le test la lit
-pour confronter le manifeste au binaire. Trois copies auraient dérivé sans que rien ne le dise.
+**Une chose ne se déduit pas d'une fenêtre, et c'est un test rouge qui l'a montré**, pas une relecture : le ballant de Pluton et
+de ses petites lunes. Le compagnon (Charon) se charge donc sur le **même intervalle d'index** : `_withoutReflex` soustrait état par
+état et exige une grille identique. (Il y en avait une seconde jusqu'au 2026-12-28, le facteur d'échelle du temps de propagation,
+publié au manifeste ; il n'existe plus, § « Les lunes sous la gravité de leur planète ».)
 
 **Ce qu'une réponse partielle doit prouver.** Un `206` est accepté seulement si sa taille ET son
 `Content-Range` correspondent à ce qui a été demandé, total du fichier compris. Sans cette
@@ -581,8 +572,6 @@ comportement d'avant sur un hôte sans plages.
 | Garde                               | Ce qu'elle tient                                                                                                                                                                                                                                                                |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `core/ephemerisWindow.test.ts`      | la plage désigne bien ces octets-là dans le fichier livré, l'échantillon suivant est toujours inclus, rien n'est demandé hors couverture, la fenêtre couvre les deux extrémités d'une ligne d'orbite, et **une fenêtre place chaque corps au bit près comme le fichier entier** |
-| `core/meanMotionScale.test.ts`      | le facteur est publié pour les corps qui le déclarent et pour eux seuls, il vaut exactement ce que le binaire donne, et forcer 1 déplace le corps (il n'est pas décoratif)                                                                                                      |
-| `pnpm ephemeris:meanmotion --check` | le manifeste committé n'a pas dérivé des binaires                                                                                                                                                                                                                               |
 
 ### Le service charge des fenêtres, et l'horloge les attend (lot 17, phase 17C)
 
@@ -1214,7 +1203,8 @@ sphères se recouvrent encore. Le calcul est `diametersOff` de `core/positionPro
 rayon que le script de validation écrit dans LA MÊME ligne du résumé que l'écart, jamais recopié.
 **Ce n'est pas qu'une affaire de temps profond**, et c'est voulu : mesuré sur le résumé du
 2026-10-02, 289 fenêtres dépassent le rayon, dont, AUJOURD'HUI, les satellites interpolés depuis
-leur binaire Horizons (Amalthée et Styx à 6 et 8 diamètres). La fiche le dit à toute date.
+leur binaire Horizons (Amalthée et Styx étaient à 6 et 8 diamètres ; depuis le 2026-12-28, les seules lunes à fichier
+d'Horizons qui y restent sont Styx, Kerbéros et Nix). La fiche le dit à toute date.
 
 Gardes : `src/ui/bodyInfo.test.ts` (la phrase juste au-dessus d'un diamètre, son absence juste
 en dessous et sans rayon publié, et le cas réel de la Terre) ; `src/config/positionOffset.test.ts`
@@ -1829,6 +1819,31 @@ l'ont seulement fait voir.
 - **Mis à jour le même jour (pas 2)** : la marge du budget JS n'est plus de 112 octets mais
   de 13 465, cf. le paragraphe suivant.
 
+**Les lunes sous la gravité de leur planète (2026-12-28).** Vingt et une lunes de planètes aplaties et les cinq de Pluton ont
+moins de cent échantillons par tour : le service propage leur état d'un échantillon à l'autre. Il le faisait sur une conique.
+
+- **La règle.** `pnpm ephemeris:oblateness` publie au manifeste, sur la planète, `oblateness` (`gmKm3S2`, `j2`, `j4`, rayon, pôle) ;
+  sur la lune, `orbitGmKm3S2` : la planète, les lunes du catalogue plus proches qu'elle, et elle-même. `withPublishedDynamics` les
+  donne au service. Pluton n'a pas de J2 publié : ses lunes restent sur la conique, avec les masses du JPL.
+- **La source est l'éphéméride qui a produit nos fichiers.** Les commentaires des noyaux de satellites de NAIF (`mar099`, `jup365`,
+  `sat441`, `ura184` partie 3, `nep098` partie 1, `plu060`) impriment le modèle de gravité ajusté ; `facts:snapshot` les lit
+  (`satelliteEphemerides`) et refuse un fichier qui n'en donne pas un seul pour la planète ET toutes nos lunes. La masse en
+  kilogrammes de la fiche ne suffit pas : son arrondi et celui de G valent 174 km sur Encelade en deux jours.
+- **La propagation** est celle des sondes, avec le terme J4 : sans lui, Amalthée se décale encore de 57 km et Mimas de 24. Une lune prend
+  un pas deux fois plus long (`MOON_STEP_FRACTION`) ; un survol ne le supporte pas. Les pas déjà faits depuis un échantillon sont gardés
+  (`track`) et repris au bit près : à un an par seconde, les vingt et une lunes coûtent 0,8 ms par image, en temps réel 0,01.
+- **Le résultat, en médiane sur 1900-2100** : Amalthée 1 263 km → 23, Mimas 846 → 3, Encelade 672 → 7, Téthys 607 → 7, Dioné 260 → 14,
+  Rhéa 182 → 22, Miranda 44 → 13, Protée 40 → 9, Triton 10 → 1. Les chiffres courants sont dans `horizons-validation-summary.json`.
+- **Ce qui reste** : l'attraction des autres lunes (Titan sur Rhéa, Hypérion et Japet ; les galiléennes entre elles), et pour Phobos
+  la forme de Mars au-delà du J4. Phobos (1,1 rayon) et Déimos (1,0) sont les deux seules lunes encore au-dessus de la cible de
+  `ephemerisStepBudget.ts`, qui en comptait six.
+- **Gardes** : `src/config/moonGravity.test.ts` (chaque valeur refaite par un autre chemin, et la falsification permanente : sans
+  l'aplatissement, puis sans J4), `core/oblatePropagation.test.ts` (l'accélération est le gradient du potentiel, la reprise est
+  identique au bit près), `core/horizonsInterpolation.test.ts` (vecteurs Horizons), `ephemeris:oblateness --check`.
+- **`meanMotionScale` reste au manifeste pour les versions déjà en cache** chez les visiteurs : sans lui, elles téléchargent sept
+  fichiers entiers au démarrage (environ 6 Mo). Plus rien ne le lit ici ; à retirer lors d'une publication ultérieure.
+- Une lune qui change de place change les distances que les visites citent : `worldTours.test.ts` les recalcule toutes.
+
 **Juno et Cassini en orbite : l'aplatissement et la mise en orbite (2026-10-11, ligne 45.10,
 pas 2).** Les deux phases EN ORBITE restaient hors de la borne, à 538 638 km (728 %) et
 340 708 km (551 %) au pire : des années de périapses toutes les quelques semaines, au ras d'une
@@ -1839,8 +1854,9 @@ géante. Mesuré en trois temps, et chaque temps a changé le plan :
   Jupiter. Avec le terme J2, sur six mois de 2024, le pas de 12 h tient 0,12 % au lieu de 1,58 %.
 - **Le J2 est publié au MANIFESTE, pas au catalogue.** `pnpm ephemeris:oblateness`
   (`scripts/publish-oblateness.mjs`) écrit sur chaque planète son J2 et son rayon équatorial,
-  lus sur sa fiche du NSSDCA (la ligne « J2 (x 10-6) », ajoutée au relevé des faits), et son
-  pôle IAU, lu dans le noyau PCK. Le catalogue voyage dans le JavaScript du démarrage, alors que
+  lus sur sa fiche du NSSDCA (la ligne « J2 (x 10-6) », ajoutée au relevé des faits ; depuis le 2026-12-28 pour Mercure, Vénus et
+  la Terre seulement, les autres prennent la masse, le J2 et le J4 de l'éphéméride de leurs lunes), et son pôle IAU, lu dans le
+  noyau PCK. Le catalogue voyage dans le JavaScript du démarrage, alors que
   seul le service des éphémérides s'en sert. `--check` sort en code 1 sur une dérive.
 - **La propagation** (`core/oblatePropagation.ts`) est un Runge-Kutta d'ordre 4 à pas variable,
   à 2 % du temps caractéristique local √(r³/μ). Elle sert tout SEGMENT dont la planète publie

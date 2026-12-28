@@ -43,8 +43,8 @@ import { chromium } from 'playwright';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // La table des familles n'est PAS recopiée ici : elle vit dans `src/core/startupBudget.ts`,
-// que lisent aussi la garde de build et la garde e2e. Chargée comme
-// `scripts/compute-mean-motion-scale.mjs` charge la formule du facteur d'échelle.
+// que lisent aussi la garde de build et la garde e2e. Chargée par Vite, comme
+// `scripts/compute-reflex-factor.mjs` charge la sienne.
 const { createServer } = await import('vite');
 const loader = await createServer({
   configFile: false,

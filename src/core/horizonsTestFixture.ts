@@ -4,7 +4,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { bodyDynamics } from '@/config/gravity';
 import {
   HorizonsEphemerisService,
-  withPublishedReflex,
+  withPublishedDynamics,
   type HorizonsBodyManifest,
 } from './HorizonsEphemerisService';
 
@@ -48,7 +48,7 @@ export const horizonsManifest = JSON.parse(
  */
 export function horizonsServiceFromDisk(): HorizonsEphemerisService {
   // Le ballant PUBLIÉ au manifeste (Patrocle) s'ajoute comme au chargement réseau.
-  const dynamics = withPublishedReflex(
+  const dynamics = withPublishedDynamics(
     bodyDynamics(CELESTIAL_CONFIG),
     Object.entries(horizonsManifest.bodies) as [string, HorizonsBodyManifest][]
   );

@@ -8,7 +8,6 @@ import {
   FULL_COVERAGE_DAYS,
   REFUSED_STEP_REFINEMENTS,
   TARGET_MEDIAN_RADII,
-  refusedRefinementBytes,
   shippedBytesForStep,
 } from './ephemerisStepBudget';
 import summary from './horizons-validation-summary.json';
@@ -120,8 +119,8 @@ describe('pas des satellites : ce qui est refusé, et pourquoi', () => {
       // (2026-10-04) : leur binaire tient la cible (0,19 et 0,14 rayon), et l'écart composé
       // vient de leur PARENT, dessiné au barycentre du couple ou par une autre solution
       // qu'Horizons (1 900 et 25 fois l'écart du binaire). Le critère se dérive : binaire
-      // sous la cible ET écart composé plus de dix fois le sien. Les six refus déclarés ont
-      // un rapport de 0,99 à 1,26, et Phobos (binaire 0,94, composé 1,19) reste donc déclaré.
+      // sous la cible ET écart composé plus de dix fois le sien. Les refus déclarés ont un
+      // rapport de l'ordre de un, et restent donc déclarés.
       const binary = binaryMedianRadii(body);
       if (
         binary !== null &&
@@ -142,21 +141,12 @@ describe('pas des satellites : ce qui est refusé, et pourquoi', () => {
     }
   });
 
-  it('le coût total des raffinements refusés est ÉNORME devant ce qui est livré', () => {
-    // C'est la raison du refus, et elle se recalcule : trois corps chiffrables valent plus de
-    // CINQ fois l'ensemble des éphémérides livrées, pour des lunes de 84 à 252 km de rayon. C'était
-    // dix fois au lot 26, quand le livré pesait 38 Mo ; les 23 cibles de missions du 2026-10-04
-    // le portent à 50,8 Mo (rapport 8,2), leurs deux satellites à 51,2 Mo (8,16), et le pas d'un
-    // jour de Didymos et de Dimorphos (2026-10-05, des octets PAYÉS sur décision de
-    // l'utilisateur) à 54,9 Mo, rapport mesuré 7,61. Les phases en orbite de Mars Express et
-    // d'ExoMars TGO (2026-10-11, 5,2 Mo) portent le livré à 64,45 Mo, rapport 6,48 ; celles de
-    // Dawn autour de Vesta et de Cérès (2026-12-24, 3,8 Mo) à 69,76 Mo, rapport 5,99 ; quatre
-    // sondes finies le même jour, à 71,53 Mo, rapport 5,84. Le refus
-    // tient toujours.
-    let shipped = 0;
-    for (const entry of Object.values(manifest.bodies))
-      shipped += statSync(join(EPHEMERIDES, entry.file)).size;
-    const refused = refusedRefinementBytes();
-    expect(refused).toBeGreaterThan(shipped * 5);
+  it('les quatre lunes sorties de la liste tiennent la cible AU MÊME PAS de quatre jours', () => {
+    // Amalthée était à 15 rayons, Mimas à 4,3, Encelade à 3,0 et Téthys à 1,2 : la gravité de leur planète les a ramenées, sans un
+    // octet de plus (2026-12-28). Si l'une ressort, c'est la propagation qui a régressé, pas le pas.
+    for (const body of ['amalthea', 'mimas', 'enceladus', 'tethys']) {
+      expect(manifest.bodies[body]!.stepDays, body).toBe(4);
+      expect(servedMedianRadii(body), body).toBeLessThan(TARGET_MEDIAN_RADII);
+    }
   });
 });

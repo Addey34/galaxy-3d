@@ -55,8 +55,10 @@
       "stepDays": 4,
       "sampleCount": 18354,
       "oblateness": {
-        "j2": 0.016298,
-        "radiusKm": 60268,
+        "gmKm3S2": 37931206.23436167,
+        "j2": 0.01629061510215236,
+        "j4": -0.0009351185734877162,
+        "radiusKm": 60330,
         "poleRaDeg": 40.589,
         "poleDecDeg": 83.537
       }
@@ -68,6 +70,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
+      "orbitGmKm3S2": 37931215.9482,
       "meanMotionScale": 1.003146467698231
     },
     "rhea": {
@@ -76,7 +79,8 @@
       "center": "saturn",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 37931484.2196
     },
     "titan": {
       "file": "titan.317831452259.bin",
@@ -84,7 +88,8 @@
       "center": "saturn",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 37940462.3567
     },
     "iapetus": {
       "file": "iapetus.bea8ff23f246.bin",
@@ -92,7 +97,8 @@
       "center": "saturn",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 37940583.2423
     },
     "mars": {
       "file": "mars.637d83fe982f.bin",
@@ -102,8 +108,10 @@
       "stepDays": 8,
       "sampleCount": 9177,
       "oblateness": {
-        "j2": 0.00196045,
-        "radiusKm": 3396.2,
+        "gmKm3S2": 42828.37485735626,
+        "j2": 0.001956608633534895,
+        "j4": -0.0000153876451692,
+        "radiusKm": 3396,
         "poleRaDeg": 317.269202,
         "poleDecDeg": 54.432516
       }
@@ -115,6 +123,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
+      "orbitGmKm3S2": 42828.3755661,
       "meanMotionScale": 1.0007722094978526
     },
     "deimos": {
@@ -123,7 +132,8 @@
       "center": "mars",
       "startJdTdb": 2415020.5,
       "stepDays": 8,
-      "sampleCount": 9177
+      "sampleCount": 9177,
+      "orbitGmKm3S2": 42828.3756623
     },
     "neptune": {
       "file": "neptune.4c62c1ab3e7b.bin",
@@ -133,7 +143,9 @@
       "stepDays": 4,
       "sampleCount": 18354,
       "oblateness": {
-        "j2": 0.003411,
+        "gmKm3S2": 6835099.968446816,
+        "j2": 0.003536205996177839,
+        "j4": -0.00003595236402334314,
         "radiusKm": 24764,
         "poleRaDeg": 299.36,
         "poleDecDeg": 43.46
@@ -145,7 +157,8 @@
       "center": "neptune",
       "startJdTdb": 2415020.5,
       "stepDays": 8,
-      "sampleCount": 9177
+      "sampleCount": 9177,
+      "orbitGmKm3S2": 6836531.04733
     },
     "pluto": {
       "file": "pluto.3ab698bb4e22.bin",
@@ -161,7 +174,8 @@
       "center": "pluto",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 975.427261455
     },
     "mimas": {
       "file": "mimas.3e663dcf7b70.bin",
@@ -170,6 +184,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
+      "orbitGmKm3S2": 37931208.7379,
       "meanMotionScale": 1.0051971614630248
     },
     "tethys": {
@@ -179,6 +194,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
+      "orbitGmKm3S2": 37931257.1617,
       "meanMotionScale": 1.00203607347809
     },
     "dione": {
@@ -187,7 +203,8 @@
       "center": "saturn",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 37931330.2778
     },
     "hyperion": {
       "file": "hyperion.3450cb697b8d.bin",
@@ -195,7 +212,8 @@
       "center": "saturn",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 37940462.7272
     },
     "miranda": {
       "file": "miranda.c1bbf7808f52.bin",
@@ -204,6 +222,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
+      "orbitGmKm3S2": 5793954.71587,
       "meanMotionScale": 1.000360717458097
     },
     "ariel": {
@@ -212,7 +231,8 @@
       "center": "uranus",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 5794038.14661
     },
     "umbriel": {
       "file": "umbriel.e89909662483.bin",
@@ -220,7 +240,8 @@
       "center": "uranus",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 5794123.54962
     },
     "titania": {
       "file": "titania.8ad03c0923b9.bin",
@@ -228,7 +249,8 @@
       "center": "uranus",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 5794346.35025
     },
     "oberon": {
       "file": "oberon.4102a08aa504.bin",
@@ -236,7 +258,8 @@
       "center": "uranus",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 5794560.56009
     },
     "amalthea": {
       "file": "amalthea.4501fb9b6d26.bin",
@@ -245,6 +268,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
+      "orbitGmKm3S2": 126686532.065,
       "meanMotionScale": 1.0069219448262556
     },
     "proteus": {
@@ -254,6 +278,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
+      "orbitGmKm3S2": 6835102.55187,
       "meanMotionScale": 1.0004695660785945
     },
     "nereid": {
@@ -262,7 +287,8 @@
       "center": "neptune",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 6836531.04733
     },
     "styx": {
       "file": "styx.240c7c195ffb.bin",
@@ -270,7 +296,8 @@
       "center": "pluto",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 975.427301909
     },
     "nix": {
       "file": "nix.d0f6340e04d4.bin",
@@ -278,7 +305,8 @@
       "center": "pluto",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 975.428798085
     },
     "kerberos": {
       "file": "kerberos.a43429580769.bin",
@@ -286,7 +314,8 @@
       "center": "pluto",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 975.428858469
     },
     "hydra": {
       "file": "hydra.f5fc85a2324f.bin",
@@ -294,7 +323,8 @@
       "center": "pluto",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 975.430866432
     },
     "voyager1": {
       "file": "voyager1.4aa0502eceba.bin",
@@ -392,7 +422,9 @@
       "stepDays": 4,
       "sampleCount": 18354,
       "oblateness": {
-        "j2": 0.014736,
+        "gmKm3S2": 126686531.9003704,
+        "j2": 0.0146965063,
+        "j4": -0.0005866085,
         "radiusKm": 71492,
         "poleRaDeg": 268.056595,
         "poleDecDeg": 64.495303
@@ -406,7 +438,9 @@
       "stepDays": 4,
       "sampleCount": 18354,
       "oblateness": {
-        "j2": 0.00334343,
+        "gmKm3S2": 5793950.610340896,
+        "j2": 0.003508966976546036,
+        "j4": -0.00003579347133056984,
         "radiusKm": 25559,
         "poleRaDeg": 257.311,
         "poleDecDeg": -15.175
@@ -582,7 +616,8 @@
       "center": "jupiter",
       "startJdTdb": 2415020.5,
       "stepDays": 2,
-      "sampleCount": 36708
+      "sampleCount": 36708,
+      "orbitGmKm3S2": 126705582.525
     },
     "callisto": {
       "file": "callisto.fdd0debc7a31.bin",
@@ -590,7 +625,8 @@
       "center": "jupiter",
       "startJdTdb": 2415020.5,
       "stepDays": 4,
-      "sampleCount": 18354
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 126712761.809
     },
     "lutetia": {
       "file": "lutetia.804e5cb9b2de.bin",

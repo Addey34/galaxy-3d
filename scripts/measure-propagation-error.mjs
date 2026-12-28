@@ -25,10 +25,8 @@
  * n'ait divisé l'écart que par deux : 6 h propage encore jusqu'à 0,125 jour, soit toujours dans
  * la saturation. Seul un pas qui maintient l'arc dans le régime LINÉAIRE achète quelque chose.
  *
- * ET CE N'EST PAS UN RÉGLAGE DE TEMPS. Le facteur `meanMotionScale` a été balayé sur Amalthée :
- * 1,0060 rend 1 181 km, 1,0069219 (la valeur publiée) 1 100, 1,0081 1 225. La valeur publiée est
- * l'optimum et le plancher de cette famille de correctifs est à 1 100 km : aucun facteur ne
- * remplace des échantillons.
+ * CE TABLEAU DÉCRIT LA CONIQUE, retirée le 2026-12-28 : sous l'aplatissement publié de sa planète, Amalthée est à 23 km en médiane
+ * au même pas. L'outil mesure toujours ce que le service SERT, donc la propagation du jour.
  *
  * CE QU'IL N'EST PAS. Il ne remplace pas `pnpm ephemeris:validate`, qui compare ce que
  * l'application SERT à des dates tirées sur toute la couverture. Celui-ci éclaire la CAUSE, sur

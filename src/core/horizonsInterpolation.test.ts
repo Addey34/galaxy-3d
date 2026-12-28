@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { horizonsServiceFromDisk } from './horizonsTestFixture';
 
 /**
- * Interpolation dynamique AU RYTHME MOYEN (`config/gravity.ts` : MEAN_MOTION_PROPAGATION).
+ * Interpolation dynamique entre deux échantillons, sous la gravité de la planète (masse, J2 et J4 publiés au manifeste).
  *
  * Vecteurs JPL Horizons ENTRE deux échantillons des binaires (dates quelconques, relevées par
  * `pnpm ephemeris:validate`, centre = la planète, écliptique J2000, km) : la seule vérité
  * qui mesure l'interpolation elle-même, un échantillon du fichier étant exact par
  * construction.
  *
- * Pire cas mesuré sur ces dates, avant -> après le lot 2b (moyenne 1900-2100 du rapport
- * entre parenthèses) :
- *   - rythme moyen : Phobos 31 km (39 -> 13), Amalthée 1 450 km (4 418 -> 1 089), Mimas
- *     1 020 km (1 653 -> 798) ;
+ * Ce que chaque étape a changé (moyenne 1900-2100 du rapport, en km) :
+ *   - l'aplatissement de la planète (2026-12-28, médianes) : Amalthée 1 263 -> 23, Mimas 846 -> 2,7, Encelade 672 -> 6,9,
+ *     Téthys 607 -> 7,5, Dioné 260 -> 14, Rhéa 182 -> 22, Miranda 44 -> 13, Protée 40 -> 8,6, Titan 11 -> 2,6, Triton 9,6 -> 1,0 ;
+ *     Charon 5,5 -> 0,0 par la seule masse lue au JPL. Il remplace la correction « au rythme moyen » de sept lunes ;
  *   - ballant de Pluton restitué : Pluton 3 km (579 -> 1,9), Styx 194 km (514 -> 89) ;
  *   - seuil de dynamique à 100 échantillons/orbite : Hypérion 103 km (5 455 -> 65), Néréide
  *     19 km (50 -> 12, max 668 -> 22).
@@ -402,6 +402,147 @@ const VECTORS: readonly (readonly [string, string, number, number, number])[] =
       210377450.7679456,
       -16743262.76442443,
     ],
+    // Les lunes que l'aplatissement de leur planète a remises à leur place (2026-12-28).
+    [
+      'dione',
+      '1941-08-20T18:07:30.357Z',
+      285495.0893984743,
+      -227934.9563026209,
+      91552.80027177738,
+    ],
+    [
+      'dione',
+      '2039-05-28T12:52:44.453Z',
+      -206428.4731251091,
+      286791.5052934224,
+      -130289.6507643104,
+    ],
+    [
+      'enceladus',
+      '1940-02-10T09:02:06.331Z',
+      119018.3248592714,
+      176869.4088866329,
+      -104189.937779276,
+    ],
+    [
+      'enceladus',
+      '2039-07-12T19:45:54.070Z',
+      -176645.3449137852,
+      146207.8127352717,
+      -59509.47727596749,
+    ],
+    [
+      'deimos',
+      '1939-06-24T23:35:10.252Z',
+      -7374.429607348934,
+      -22061.45320232945,
+      2983.588887662257,
+    ],
+    [
+      'deimos',
+      '2041-06-13T22:50:45.551Z',
+      20420.3149542263,
+      6453.487851998882,
+      -9590.755545688015,
+    ],
+    [
+      'titan',
+      '1938-06-03T22:48:09.565Z',
+      717466.4139856463,
+      -865671.8398922165,
+      379614.1264515603,
+    ],
+    [
+      'titan',
+      '2039-08-31T07:50:43.266Z',
+      977053.0574728126,
+      -640618.6870026822,
+      232042.3148142074,
+    ],
+    [
+      'triton',
+      '1941-08-25T01:58:47.207Z',
+      331947.4265799355,
+      125192.1735127052,
+      -3094.171286135061,
+    ],
+    [
+      'triton',
+      '2038-06-01T10:34:56.966Z',
+      201518.1428559052,
+      -106904.0505210056,
+      -271737.3848506726,
+    ],
+    [
+      'tethys',
+      '1938-11-24T14:29:39.485Z',
+      -33340.79785256492,
+      -256151.7253761516,
+      141751.5182433037,
+    ],
+    [
+      'tethys',
+      '2038-12-21T08:29:13.185Z',
+      81951.32491924714,
+      -254399.5732682462,
+      124054.7063340116,
+    ],
+    [
+      'charon',
+      '1940-11-28T08:22:40.915Z',
+      3150.175429142837,
+      -7652.977953294774,
+      -17763.45680434003,
+    ],
+    [
+      'charon',
+      '2038-07-12T22:14:57.544Z',
+      -13848.88008554559,
+      -7989.333296286672,
+      11333.93651005433,
+    ],
+    [
+      'rhea',
+      '1939-03-23T14:58:26.576Z',
+      -511010.0194947282,
+      -88078.00804910624,
+      95370.3880475087,
+    ],
+    [
+      'rhea',
+      '2040-05-14T23:42:10.048Z',
+      -351251.3395121029,
+      362617.9054853419,
+      -152758.6085684822,
+    ],
+    [
+      'proteus',
+      '1940-01-08T06:36:24.534Z',
+      1280.996338292887,
+      110536.5187161785,
+      40172.72097187561,
+    ],
+    [
+      'proteus',
+      '2040-02-26T07:32:39.371Z',
+      -27333.07405905894,
+      103283.3739670187,
+      49126.10408943966,
+    ],
+    [
+      'miranda',
+      '1939-07-18T22:14:36.974Z',
+      -10953.00621626575,
+      -9681.153771409452,
+      -129197.9443112526,
+    ],
+    [
+      'miranda',
+      '2041-07-20T15:23:07.215Z',
+      82417.89552821597,
+      -40649.30357552158,
+      -91898.50506484046,
+    ],
     // Patrocle (2026-10-05) : le PRIMAIRE (920000617) de 2000 à 2050, ballant autour du
     // barycentre du couple restitué par le facteur publié au manifeste ; la solution au sol
     // (617;) avant 2000. Avant le changement, le fichier portait la solution au sol partout, à
@@ -440,6 +581,16 @@ const PARENT: Record<string, string> = {
   phobos: 'mars',
   amalthea: 'jupiter',
   mimas: 'saturn',
+  deimos: 'mars',
+  enceladus: 'saturn',
+  tethys: 'saturn',
+  dione: 'saturn',
+  rhea: 'saturn',
+  titan: 'saturn',
+  miranda: 'uranus',
+  triton: 'neptune',
+  proteus: 'neptune',
+  charon: 'pluto',
   pluto: 'sun',
   jupiter: 'sun',
   uranus: 'sun',
@@ -450,8 +601,18 @@ const PARENT: Record<string, string> = {
 };
 const BOUND_KM: Record<string, number> = {
   phobos: 45,
-  amalthea: 2_500,
-  mimas: 1_800,
+  amalthea: 100,
+  mimas: 30,
+  deimos: 20,
+  enceladus: 80,
+  tethys: 100,
+  dione: 130,
+  rhea: 140,
+  titan: 15,
+  miranda: 110,
+  triton: 8,
+  proteus: 35,
+  charon: 1,
   pluto: 30,
   jupiter: 300,
   uranus: 60,

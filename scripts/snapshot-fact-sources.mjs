@@ -1108,6 +1108,62 @@ async function naifRotation() {
   };
 }
 
+// ── NASA NAIF : la gravité des planètes dans l'éphéméride de leurs lunes ─────────────────────
+
+/**
+ * Le modèle de gravité écrit dans le commentaire d'un noyau SPK de satellites (`satelliteEphemerides` des cibles) : la table des GM
+ * et le bloc « Additional Constants », tels que l'intégrateur du JPL les imprime. C'est le modèle qui a PRODUIT les états que nos
+ * fichiers portent, d'où son emploi entre deux échantillons (`pnpm ephemeris:oblateness`).
+ *
+ * Un même commentaire porte plusieurs blocs : une fois par tranche de dates fusionnée, et parfois une autre solution pour d'autres
+ * lunes. Le bon est celui de la planète ET de toutes nos lunes ; s'il y en a deux qui se contredisent, le relevé échoue.
+ */
+async function satelliteEphemerides() {
+  const target = JSON.parse(
+    readFileSync(new URL('./fact-source-targets.json', import.meta.url), 'utf8')
+  ).satelliteEphemerides;
+  const bodies = {};
+  for (const [planet, { id, file, moons }] of Object.entries(target.bodies)) {
+    const url = `${target.url}${file}`;
+    const { text, retrieved } = await get(url);
+    const models = new Map();
+    for (const [, solution, block] of text.matchAll(
+      /Satellite Ephemeris: (\S+)((?:(?!Satellite Ephemeris:)[\s\S])*?)Planet pole units/g
+    )) {
+      const { [id]: gmKm3S2, ...moonGmKm3S2 } = Object.fromEntries(
+        [...block.matchAll(/^ +[A-Z]\S+ +(\d{3}) +(\d\.\d+E[+-]\d+)/gm)].map(
+          (row) => [row[1], Number(row[2])]
+        )
+      );
+      if (gmKm3S2 === undefined || moons.some((m) => !(m in moonGmKm3S2)))
+        continue;
+      const constant = (name) => {
+        const found = block.match(
+          new RegExp(`\\s${name}\\s+(-?\\d\\.\\d+E[+-]\\d+)`)
+        );
+        return found ? Number(found[1]) : 0;
+      };
+      const zonal = (degree) => constant(`J${String(id)[0]}0${degree}`);
+      const model = {
+        solution,
+        gmKm3S2,
+        radiusKm: constant('RADIUS'),
+        j2: zonal(2),
+        j4: zonal(4),
+        moonGmKm3S2,
+      };
+      models.set(JSON.stringify(model), model);
+    }
+    const [model] = models.values();
+    if (models.size !== 1 || !(model.gmKm3S2 > 0) || !(model.radiusKm > 0))
+      throw new Error(
+        `${file} : ${models.size} modèles de gravité pour ${planet}`
+      );
+    bodies[planet] = { url, retrieved, naifId: id, ...model };
+  }
+  return { bodies };
+}
+
 // ── NASA Science : nombre de lunes daté ──────────────────────────────────────────────────────
 
 const MONTHS = [
@@ -2749,6 +2805,7 @@ const sections = {
   nssdcaSatellites: await nssdcaSatellites(),
   jplSatellites: await jplSatellites(),
   naifRotation: await naifRotation(),
+  satelliteEphemerides: await satelliteEphemerides(),
   nasaScienceBodies: await nasaScienceBodies(),
   nasaMoonCounts: await nasaMoonCounts(),
   sbdb: await sbdb(),

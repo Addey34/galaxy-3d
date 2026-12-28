@@ -118,6 +118,13 @@ const MARKERS = [
     what: 'noyau PCK générique',
   },
   {
+    prefix:
+      'https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/',
+    // Lu le 2026-12-28 : le commentaire d'un noyau de satellites imprime la table des masses de ses corps.
+    marker: () => 'Bodies on the File:',
+    what: 'gravité des planètes dans l’éphéméride de leurs lunes',
+  },
+  {
     prefix: 'https://galaxy.adrianguichard.dev/assets/imagery/',
     // DÉRIVÉ (lot 66) : le manifeste de cuisson d'une mosaïque porte l'identifiant du dossier qui
     // le contient. Une réécriture SPA (la coquille, en HTTP 200) ne le porte jamais.

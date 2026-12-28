@@ -69,6 +69,69 @@ describe('propagateOblate', () => {
     expect(node / expected).toBeLessThan(1.05);
   });
 
+  /**
+   * Témoin INDÉPENDANT du J4 comme du J2 : la force est le gradient du potentiel U = μ/r (1 − Σ Jₙ (R/r)ⁿ Pₙ(sin φ)), dérivé ici
+   * numériquement. Un coefficient de Legendre faux dans l'accélération écrite à la main ne peut pas s'y accorder.
+   */
+  it('accélère comme le gradient du potentiel, J4 compris', () => {
+    const tilted = new THREE.Vector3(0.3, -0.5, 0.8).normalize();
+    const ob: Oblateness = { j2: 0.0163, j4: -0.05, radiusAU: R, pole: tilted };
+    const potential = (p: THREE.Vector3): number => {
+      const r = p.length();
+      const s = p.dot(tilted) / r;
+      const p2 = (3 * s * s - 1) / 2;
+      const p4 = (35 * s ** 4 - 30 * s * s + 3) / 8;
+      const q = (R / r) ** 2;
+      return (MU / r) * (1 - ob.j2 * q * p2 - ob.j4! * q * q * p4);
+    };
+    for (const [x, y, z] of [
+      [1.4, 0.3, 0.9],
+      [-0.8, 1.7, -0.4],
+      [0.2, -0.6, 2.1],
+    ]) {
+      const at = new THREE.Vector3(x, y, z).multiplyScalar(R);
+      const d = 1e-4 * R;
+      const gradient = new THREE.Vector3(
+        ...(['x', 'y', 'z'] as const).map((axis) => {
+          const up = at.clone();
+          const down = at.clone();
+          up[axis] += d;
+          down[axis] -= d;
+          return (potential(up) - potential(down)) / (2 * d);
+        })
+      );
+      // Parti du repos, le corps parcourt a·t²/2.
+      const t = 1e-3 * Math.sqrt(at.length() ** 3 / MU);
+      const acceleration = propagateOblate(at, new THREE.Vector3(), t, MU, ob)!
+        .sub(at)
+        .multiplyScalar(2 / (t * t));
+      expect(
+        acceleration.distanceTo(gradient) / gradient.length()
+      ).toBeLessThan(1e-5);
+    }
+  });
+
+  it('rend la même position au bit près avec les pas gardés, dans n’importe quel ordre', () => {
+    const ob: Oblateness = { j2: 0.0147, j4: -6e-4, radiusAU: R, pole: POLE };
+    const position = new THREE.Vector3(2.5 * R, 0, 0.1 * R);
+    const velocity = new THREE.Vector3(0, 26 * KM * DAY, 2 * KM * DAY);
+    const track: number[] = [];
+    for (const dt of [0.4, 1.9, 0.05, 1.1, 3.7, 3.6999, 0]) {
+      const kept = propagateOblate(
+        position,
+        velocity,
+        -dt,
+        MU,
+        ob,
+        new THREE.Vector3(),
+        track
+      )!;
+      const fresh = propagateOblate(position, velocity, -dt, MU, ob)!;
+      expect(kept.toArray(), `${dt} jours`).toEqual(fresh.toArray());
+    }
+    expect(track.length).toBeGreaterThan(7 * 100);
+  });
+
   it('refuse un μ nul plutôt que d’inventer une position', () => {
     const ob: Oblateness = { j2: 0.0147, radiusAU: R, pole: POLE };
     expect(
