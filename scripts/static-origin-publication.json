@@ -309,6 +309,11 @@
       "path": "assets/textures/proteus/proteus_surface__voyager2_1989_1k.jpg",
       "bytes": 7104,
       "sha256": "3b2f07e9cbd32cb241e5dd7b57d6e22b2a7993bcd1f2d4ce505706a08bace0f2"
+    },
+    {
+      "path": "assets/textures/pallas/pallas_surface__vlt_sphere_1k.jpg",
+      "bytes": 8238,
+      "sha256": "86fe6e8d1d081f9e5d6a3c9a700e21a90ca115caa202b29af0dbb27a31fe0f31"
     }
   ],
   "retain": [
