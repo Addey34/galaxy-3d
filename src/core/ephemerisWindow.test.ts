@@ -5,7 +5,7 @@ import { bodyDynamics } from '@/config/gravity';
 import { flattenBodies } from '@/config/catalog';
 import {
   HorizonsEphemerisService,
-  withPublishedReflex,
+  withPublishedDynamics,
   type HorizonsBodyManifest,
 } from './HorizonsEphemerisService';
 import {
@@ -82,7 +82,7 @@ function loadWindow(name: string, window: SampleWindow): unknown {
 }
 
 /** Les dynamiques comme le chargement réseau les voit : masses, puis ballant PUBLIÉ. */
-const DYNAMICS = withPublishedReflex(
+const DYNAMICS = withPublishedDynamics(
   bodyDynamics(CELESTIAL_CONFIG),
   Object.entries(horizonsManifest.bodies) as [string, HorizonsBodyManifest][]
 );

@@ -428,45 +428,6 @@ describe('une fenêtre qui manque, et ce qu’on en dit (lot 17C)', () => {
       }
     }
   });
-
-  it('charge le fichier ENTIER d’un corps dont le facteur n’est pas publié', async () => {
-    const log: Served[] = [];
-    // Manifeste d'avant la phase 17B : le facteur d'échelle du temps de propagation se
-    // calculait alors sur le fichier entier, donc une fenêtre donnerait un AUTRE facteur,
-    // donc une autre position (jusqu'à 202,4 m sur Mimas, mesuré).
-    const legacy = {
-      ...horizonsManifest,
-      bodies: Object.fromEntries(
-        Object.entries(horizonsManifest.bodies).map(([name, entry]) => {
-          const { meanMotionScale: _dropped, ...rest } =
-            entry as unknown as Record<string, unknown>;
-          return [name, rest];
-        })
-      ),
-    };
-    const real = serveRealEphemerides(log);
-    stubBrowser((async (input: unknown, init?: RequestInit) => {
-      if (String(input).endsWith('manifest.json'))
-        return { ok: true, json: async () => legacy };
-      return (
-        real as unknown as (i: unknown, x?: RequestInit) => Promise<unknown>
-      )(input, init);
-    }) as unknown as typeof fetch);
-
-    const service = await HorizonsEphemerisService.load(
-      MANIFEST_URL,
-      bodyDynamics(CELESTIAL_CONFIG),
-      { scene: sceneRequest(SCENE_DATE), retryDelaysMs: [] }
-    );
-
-    const mimas = log.find((call) => call.body === 'mimas');
-    expect(mimas?.range).toBeNull();
-    expect(mimas?.bytes).toBe(horizonsManifest.bodies.mimas.sampleCount * 48);
-    // Les autres, eux, restent fenêtrés : la règle vise les sept corps qui déclarent ce
-    // facteur, pas tout le catalogue.
-    expect(log.find((call) => call.body === 'mercury')?.range).not.toBeNull();
-    expect(service.getHeliocentricAU('mimas', SCENE_DATE)).not.toBeNull();
-  });
 });
 
 describe('un corps que la scène ne montre pas ne demande rien (ligne 45.4)', () => {

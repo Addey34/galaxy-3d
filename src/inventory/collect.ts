@@ -67,7 +67,6 @@ interface PositionState {
     readonly center: string;
     readonly stepDays: number;
     readonly sampleCount: number;
-    readonly meanMotionScale: number | null;
     readonly bytes: number | null;
     /**
      * Échantillons par révolution au pas livré, `periodDays / stepDays`. En dessous de 1 un
@@ -248,7 +247,6 @@ interface ManifestEntry {
   center: string;
   stepDays: number;
   sampleCount: number;
-  meanMotionScale?: number;
   segmentOf?: string;
   flyby?: true;
   detail?: true;
@@ -338,7 +336,6 @@ function positionOf(
           center: entry.center,
           stepDays: entry.stepDays,
           sampleCount: entry.sampleCount,
-          meanMotionScale: entry.meanMotionScale ?? null,
           bytes:
             binaryPath !== null && existsSync(binaryPath)
               ? statSync(binaryPath).size

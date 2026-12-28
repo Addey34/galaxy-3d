@@ -16,7 +16,7 @@
  * **Il ne décide rien, il décrit.** La règle des paliers vit dans `src/core/textureLadder.ts`,
  * celle des faits dans `src/core/bodyFacts.ts`, la file de travail dans `docs/private/VISION.md`
  * § « La file de travail ». Ce script les interroge par `ssrLoadModule`, comme
- * `scripts/compute-mean-motion-scale.mjs` et `scripts/validate-against-horizons.mjs` : une copie
+ * `scripts/compute-reflex-factor.mjs` et `scripts/validate-against-horizons.mjs` : une copie
  * dériverait du lecteur, et c'est exactement l'écart que personne ne voit.
  *
  * La garde est `src/config/inventoryGaps.test.ts`, dans `pnpm verify` : elle exige que le relevé

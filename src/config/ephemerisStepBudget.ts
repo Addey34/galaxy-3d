@@ -8,9 +8,13 @@
  *
  * POURQUOI CE FICHIER EXISTE. La règle de parité de l'utilisateur est sans ambiguïté : chaque
  * corps a ce qu'ont les autres, et « un manque est soit comblé, soit écrit avec sa raison ;
- * jamais laissé de côté sans le dire ». Six satellites dépassent un rayon d'écart médian. Le
- * manque est ici ÉCRIT, avec le pas qui le comblerait et les octets que ce pas coûterait, pour
- * que la décision se relise et se conteste au lieu de se deviner.
+ * jamais laissé de côté sans le dire ». Un satellite qui dépasse un rayon d'écart médian est
+ * donc ÉCRIT ici, avec le pas qui le comblerait et les octets que ce pas coûterait, pour que la
+ * décision se relise et se conteste au lieu de se deviner.
+ *
+ * SIX CORPS JUSQU'AU 2026-12-28, DEUX DEPUIS. Amalthée (15 rayons), Mimas (4,3), Encelade (3,0) et Téthys (1,2) étaient
+ * au-dessus de la cible, et le pas qui aurait suffi aux trois premiers coûtait 417 Mo. Ce n'était pas le pas : la conique ignorait
+ * l'aplatissement de la planète. Sous la gravité publiée au manifeste (`core/oblatePropagation.ts`), les quatre tiennent la cible sans un octet de plus.
  *
  * CE QUE LA MESURE A ÉTABLI, et qui n'était pas ce qu'on croyait :
  *
@@ -25,9 +29,8 @@
  *   - le repli képlérien est BIEN PIRE que le binaire grossier (Mimas : 504 rayons contre 4,3),
  *     donc rétrécir la couverture pour financer un pas fin dégraderait tout le reste du temps.
  *     C'est mesuré, et c'est ce qui a écarté cette piste ;
- *   - aucun réglage à zéro octet ne reste : le facteur `meanMotionScale` a été BALAYÉ sur
- *     Amalthée (1,0060 rend 1 181 km, 1,0069219 — la valeur publiée — 1 100, 1,0081 1 225), il
- *     est donc déjà à son optimum.
+ *   - « aucun réglage à zéro octet ne reste » était FAUX (SUPERSEDED 2026-12-28) : seul un facteur
+ *     de TEMPS avait été balayé, jamais la gravité elle-même.
  *
  * CE QUI FERAIT CHANGER D'AVIS, et c'est écrit pour que ce ne soit pas une position de principe :
  * un coût qui tombe (un format d'échantillon plus compact — les fichiers relatifs à leur parent
@@ -76,7 +79,7 @@ export interface DeclaredStepRefusal {
    *
    * Ce n'est pas tout à fait ce qu'imprime `pnpm inventory:gaps`, qui divise l'écart médian en
    * km par le rayon, donc un RAPPORT DE MÉDIANES : les deux diffèrent au dernier chiffre
-   * (Mimas, 4,29 ici contre 4,30 là). Les deux sont justes, ce sont deux statistiques ; c'est
+   * (Mimas, 4,29 ici contre 4,30 là, au 2026-09-28). Les deux sont justes, ce sont deux statistiques ; c'est
    * écrit pour que la question ne se repose pas.
    */
   readonly medianRadii: number;
@@ -95,51 +98,15 @@ export interface DeclaredStepRefusal {
  */
 export const REFUSED_STEP_REFINEMENTS: readonly DeclaredStepRefusal[] = [
   {
-    body: 'amalthea',
-    medianRadii: 15.04,
-    neededStepMinutes: 15,
-    reason: 'cost-in-shipped-bytes',
-  },
-  {
-    body: 'mimas',
-    medianRadii: 4.29,
-    neededStepMinutes: 91,
-    reason: 'cost-in-shipped-bytes',
-  },
-  {
-    body: 'enceladus',
-    medianRadii: 2.98,
-    neededStepMinutes: 216,
-    reason: 'cost-in-shipped-bytes',
-  },
-  {
     body: 'deimos',
-    medianRadii: 1.3,
+    medianRadii: 1.01,
     neededStepMinutes: null,
     reason: 'beyond-the-model',
   },
   {
     body: 'phobos',
-    medianRadii: 1.19,
-    neededStepMinutes: null,
-    reason: 'beyond-the-model',
-  },
-  {
-    body: 'tethys',
-    medianRadii: 1.15,
+    medianRadii: 1.12,
     neededStepMinutes: null,
     reason: 'beyond-the-model',
   },
 ];
-
-/** Octets que coûteraient TOUS les raffinements refusés qui savent se chiffrer. */
-export function refusedRefinementBytes(
-  refusals: readonly DeclaredStepRefusal[] = REFUSED_STEP_REFINEMENTS
-): number {
-  let total = 0;
-  for (const refusal of refusals) {
-    if (refusal.neededStepMinutes === null) continue;
-    total += shippedBytesForStep(refusal.neededStepMinutes / 1440);
-  }
-  return total;
-}

@@ -130,6 +130,10 @@ export interface ValidationSummary {
   rows: ValidationRow[];
 }
 
+/** Les éphémérides de satellites du JPL, dont les commentaires publient les masses et l'aplatissement (`satelliteEphemerides`). */
+const SATELLITE_EPHEMERIDES_URL =
+  'https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/';
+
 export interface EphemerisManifestEntry {
   file: string;
   target: string;
@@ -148,9 +152,13 @@ export interface EphemerisManifestEntry {
   detail?: true;
   /** Segment du passage d'un PETIT CORPS près d'une planète (Apophis, 2026-12-25). */
   approach?: true;
-  /** Aplatissement publié par `pnpm ephemeris:oblateness` (ligne 45.10, pas 2). */
+  /** Masse (GM) autour de laquelle cette lune tourne, publiée par `pnpm ephemeris:oblateness`. */
+  orbitGmKm3S2?: number;
+  /** Gravité de la planète publiée par `pnpm ephemeris:oblateness` (ligne 45.10, pas 2 ; les lunes le 2026-12-28). */
   oblateness?: {
+    gmKm3S2?: number;
     j2: number;
+    j4?: number;
     radiusKm: number;
     poleRaDeg: number;
     poleDecDeg: number;
@@ -375,10 +383,10 @@ function flybySegmentText(
   const coarsest = stepWords(Math.max(...minutes), locale);
   const percent = exact(FLYBY_PLAN.segmentShare * 100, locale);
   const text: DocText = {
-    en: ` During ${flybys} planetary flybys and ${departures} departures from the Earth, made by ${probes} of them, a short file takes over for a few days: the position relative to the centre of the planet, every ${finest} to ${coarsest}, propagated along the hyperbola around the planet, with its flattening (the J2 term), between samples. These passages are detected in the true trajectory (a stay inside the planet’s sphere of influence), and each step is the coarsest that keeps the position within ${percent} % of the distance to the planet, measured against Horizons at every passage: a validation at fixed dates never falls on one.`,
-    fr: ` Pendant ${flybys} survols de planètes et ${departures} départs de la Terre, faits par ${probes} d’entre elles, un fichier court prend la main pour quelques jours : la position relative au centre de la planète, toutes les ${finest} à ${coarsest}, propagée le long de l’hyperbole autour de la planète, avec son aplatissement (le terme J2), entre deux échantillons. Ces passages sont détectés dans la trajectoire vraie (un séjour dans la sphère d’influence de la planète), et chaque pas est le plus grossier qui garde la position à moins de ${percent} % de la distance à la planète, mesuré contre Horizons à chaque passage : une validation à dates fixes ne tombe jamais sur l’un d’eux.`,
-    es: ` Durante ${flybys} sobrevuelos de planetas y ${departures} salidas desde la Tierra, hechos por ${probes} de ellas, un archivo corto toma el relevo durante unos días: la posición relativa al centro del planeta, cada ${finest} a ${coarsest}, propagada a lo largo de la hipérbola alrededor del planeta, con su achatamiento (el término J2), entre dos muestras. Estos pasos se detectan en la trayectoria real (una estancia dentro de la esfera de influencia del planeta), y cada paso es el más grueso que mantiene la posición a menos del ${percent} % de la distancia al planeta, medido contra Horizons en cada paso: una validación en fechas fijas nunca cae en uno.`,
-    'pt-BR': ` Durante ${flybys} sobrevoos de planetas e ${departures} partidas da Terra, feitos por ${probes} delas, um arquivo curto assume por alguns dias: a posição relativa ao centro do planeta, a cada ${finest} a ${coarsest}, propagada ao longo da hipérbole em torno do planeta, com o seu achatamento (o termo J2), entre duas amostras. Essas passagens são detectadas na trajetória real (uma estadia dentro da esfera de influência do planeta), e cada passo é o mais grosso que mantém a posição a menos de ${percent} % da distância ao planeta, medido contra o Horizons em cada passagem: uma validação em datas fixas nunca cai em uma delas.`,
+    en: ` During ${flybys} planetary flybys and ${departures} departures from the Earth, made by ${probes} of them, a short file takes over for a few days: the position relative to the centre of the planet, every ${finest} to ${coarsest}, propagated along the hyperbola around the planet, with its flattening, between samples. These passages are detected in the true trajectory (a stay inside the planet’s sphere of influence), and each step is the coarsest that keeps the position within ${percent} % of the distance to the planet, measured against Horizons at every passage: a validation at fixed dates never falls on one.`,
+    fr: ` Pendant ${flybys} survols de planètes et ${departures} départs de la Terre, faits par ${probes} d’entre elles, un fichier court prend la main pour quelques jours : la position relative au centre de la planète, toutes les ${finest} à ${coarsest}, propagée le long de l’hyperbole autour de la planète, avec son aplatissement, entre deux échantillons. Ces passages sont détectés dans la trajectoire vraie (un séjour dans la sphère d’influence de la planète), et chaque pas est le plus grossier qui garde la position à moins de ${percent} % de la distance à la planète, mesuré contre Horizons à chaque passage : une validation à dates fixes ne tombe jamais sur l’un d’eux.`,
+    es: ` Durante ${flybys} sobrevuelos de planetas y ${departures} salidas desde la Tierra, hechos por ${probes} de ellas, un archivo corto toma el relevo durante unos días: la posición relativa al centro del planeta, cada ${finest} a ${coarsest}, propagada a lo largo de la hipérbola alrededor del planeta, con su achatamiento, entre dos muestras. Estos pasos se detectan en la trayectoria real (una estancia dentro de la esfera de influencia del planeta), y cada paso es el más grueso que mantiene la posición a menos del ${percent} % de la distancia al planeta, medido contra Horizons en cada paso: una validación en fechas fijas nunca cae en uno.`,
+    'pt-BR': ` Durante ${flybys} sobrevoos de planetas e ${departures} partidas da Terra, feitos por ${probes} delas, um arquivo curto assume por alguns dias: a posição relativa ao centro do planeta, a cada ${finest} a ${coarsest}, propagada ao longo da hipérbole em torno do planeta, com o seu achatamento, entre duas amostras. Essas passagens são detectadas na trajetória real (uma estadia dentro da esfera de influência do planeta), e cada passo é o mais grosso que mantém a posição a menos de ${percent} % da distância ao planeta, medido contra o Horizons em cada passagem: uma validação em datas fixas nunca cai em uma delas.`,
   };
   return text[locale];
 }
@@ -669,10 +677,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
               });
         return (
           L({
-            en: ` While ${who} orbits ${around}, a second file takes over: its position relative to ${around}, every ${step('en')}, propagated around ${around}${flat ? ' (its gravity and its flattening, the J2 term)' : ''} between samples, ${burns('en')}.`,
-            fr: ` Pendant ${/^[AEIOUÉaeiouéh]/.test(who) ? 'qu’' : 'que '}${who} tourne autour de ${around}, un second fichier prend la main : sa position relative à ${around}, toutes les ${step('fr')}, propagée autour de ${around}${flat ? ' (sa gravité et son aplatissement, le terme J2)' : ''} entre deux échantillons, ${burns('fr')}.`,
-            es: ` Mientras ${who} orbita ${around}, toma el relevo un segundo archivo: su posición relativa a ${around}, cada ${step('es')}, propagada alrededor de ${around}${flat ? ' (su gravedad y su achatamiento, el término J2)' : ''} entre dos muestras, ${burns('es')}.`,
-            'pt-BR': ` Enquanto ${who} orbita ${around}, um segundo arquivo assume: a sua posição relativa a ${around}, a cada ${step('pt-BR')}, propagada ao redor de ${around}${flat ? ' (a sua gravidade e o seu achatamento, o termo J2)' : ''} entre duas amostras, ${burns('pt-BR')}.`,
+            en: ` While ${who} orbits ${around}, a second file takes over: its position relative to ${around}, every ${step('en')}, propagated around ${around}${flat ? ' (its gravity and its flattening)' : ''} between samples, ${burns('en')}.`,
+            fr: ` Pendant ${/^[AEIOUÉaeiouéh]/.test(who) ? 'qu’' : 'que '}${who} tourne autour de ${around}, un second fichier prend la main : sa position relative à ${around}, toutes les ${step('fr')}, propagée autour de ${around}${flat ? ' (sa gravité et son aplatissement)' : ''} entre deux échantillons, ${burns('fr')}.`,
+            es: ` Mientras ${who} orbita ${around}, toma el relevo un segundo archivo: su posición relativa a ${around}, cada ${step('es')}, propagada alrededor de ${around}${flat ? ' (su gravedad y su achatamiento)' : ''} entre dos muestras, ${burns('es')}.`,
+            'pt-BR': ` Enquanto ${who} orbita ${around}, um segundo arquivo assume: a sua posição relativa a ${around}, a cada ${step('pt-BR')}, propagada ao redor de ${around}${flat ? ' (a sua gravidade e o seu achatamento)' : ''} entre duas amostras, ${burns('pt-BR')}.`,
           }) + detail
         );
       })
@@ -1027,6 +1035,14 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   );
 
   // 4. Interpolation
+  // Les lunes propagées sous la gravité publiée : une planète aplatie, et trop peu d'échantillons pour la cubique.
+  const flatMoons = binaries.filter(
+    ([id, e]) =>
+      e.orbitGmKm3S2 !== undefined &&
+      manifest.bodies[e.center]?.oblateness !== undefined &&
+      catalogue.get(id)!.realData!.orbitPeriodDays! / e.stepDays <
+        MIN_SAMPLES_PER_ORBIT_FOR_HERMITE
+  ).length;
   sections.push(
     docSection(
       'interpolation',
@@ -1042,11 +1058,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         es: `Un archivo Horizons contiene estados exactos con un paso fijo. Entre dos de ellos, una curva cúbica (de Hermite) solo es válida si el cuerpo se mueve suavemente en el intervalo, lo que es falso en cuanto da varias vueltas dentro de un paso. Galaxy cuenta por tanto cuántas muestras abarca una revolución, usando el periodo medio del catálogo. A partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} muestras por órbita usa la cúbica. Por debajo, propaga cada uno de los dos estados que rodean la fecha a lo largo de su propia órbita de dos cuerpos y los mezcla suavemente, de modo que ambos extremos siguen exactamente sobre los datos.`,
         'pt-BR': `Um arquivo Horizons contém estados exatos com um passo fixo. Entre dois deles, uma curva cúbica (de Hermite) só é válida se o corpo se mover suavemente no intervalo, o que é falso assim que ele dá várias voltas dentro de um passo. A Galaxy conta então quantas amostras uma revolução abrange, usando o período médio do catálogo. A partir de ${MIN_SAMPLES_PER_ORBIT_FOR_HERMITE} amostras por órbita ela usa a cúbica. Abaixo disso, ela propaga cada um dos dois estados que cercam a data ao longo da sua própria órbita de dois corpos e os mistura suavemente, de modo que as duas extremidades permanecem exatamente sobre os dados.`,
       })}</p><p>${L({
-        en: 'Two refinements follow the same rule, keeping the data and linking it with the right curve. When a moon is massive enough to pull its planet around a shared barycentre (Charon and Pluto), that wobble is removed before interpolation and added back at the requested date. For a declared list of moons close to a flattened planet, the conic is travelled at the measured mean rate rather than the instantaneous one.',
-        fr: 'Deux raffinements suivent la même règle, garder les données et les relier par la bonne courbe. Quand une lune est assez massive pour faire tourner sa planète autour d’un barycentre commun (Charon et Pluton), ce ballant est retiré avant l’interpolation puis rajouté à la date demandée. Pour une liste déclarée de lunes proches d’une planète aplatie, la conique est parcourue au rythme moyen mesuré plutôt qu’au rythme instantané.',
-        es: 'Dos refinamientos siguen la misma regla, conservando los datos y uniéndolos con la curva adecuada. Cuando una luna es lo bastante masiva para arrastrar a su planeta alrededor de un baricentro común (Caronte y Plutón), ese bamboleo se retira antes de interpolar y se vuelve a añadir en la fecha pedida. Para una lista declarada de lunas cercanas a un planeta achatado, la cónica se recorre al ritmo medio medido y no al instantáneo.',
-        'pt-BR':
-          'Dois refinamentos seguem a mesma regra, conservando os dados e ligando-os com a curva adequada. Quando uma lua é massiva o bastante para arrastar o seu planeta em torno de um baricentro comum (Caronte e Plutão), essa oscilação é retirada antes da interpolação e reposta na data pedida. Para uma lista declarada de luas próximas de um planeta achatado, a cônica é percorrida no ritmo médio medido e não no instantâneo.',
+        en: `Two refinements follow the same rule, keeping the data and linking it with the right curve. When a moon is massive enough to pull its planet around a shared barycentre (Charon and Pluto), that wobble is removed before interpolation and added back at the requested date. And for ${flatMoons} moons the state is not carried along a perfect ellipse but under the gravity of their planet, whose flattening keeps turning and hurrying the orbit. The masses and the flattening terms (J2, J4) are those of the <a href="${SATELLITE_EPHEMERIDES_URL}" rel="noopener">JPL ephemerides of these moons</a>, the ones the files come from.`,
+        fr: `Deux raffinements suivent la même règle, garder les données et les relier par la bonne courbe. Quand une lune est assez massive pour faire tourner sa planète autour d’un barycentre commun (Charon et Pluton), ce ballant est retiré avant l’interpolation puis rajouté à la date demandée. Et pour ${flatMoons} lunes, l’état n’est pas porté le long d’une ellipse parfaite mais sous la gravité de leur planète, dont l’aplatissement fait sans cesse pivoter et avancer l’orbite. Les masses et les termes d’aplatissement (J2, J4) sont ceux des <a href="${SATELLITE_EPHEMERIDES_URL}" rel="noopener">éphémérides de ces lunes au JPL</a>, celles dont viennent les fichiers.`,
+        es: `Dos refinamientos siguen la misma regla, conservando los datos y uniéndolos con la curva adecuada. Cuando una luna es lo bastante masiva para arrastrar a su planeta alrededor de un baricentro común (Caronte y Plutón), ese bamboleo se retira antes de interpolar y se vuelve a añadir en la fecha pedida. Y para ${flatMoons} lunas, el estado no se lleva a lo largo de una elipse perfecta sino bajo la gravedad de su planeta, cuyo achatamiento hace girar y adelantar la órbita sin cesar. Las masas y los términos de achatamiento (J2, J4) son los de las <a href="${SATELLITE_EPHEMERIDES_URL}" rel="noopener">efemérides de esas lunas en el JPL</a>, de las que vienen los archivos.`,
+        'pt-BR': `Dois refinamentos seguem a mesma regra, conservando os dados e ligando-os com a curva adequada. Quando uma lua é massiva o bastante para arrastar o seu planeta em torno de um baricentro comum (Caronte e Plutão), essa oscilação é retirada antes da interpolação e reposta na data pedida. E para ${flatMoons} luas, o estado não é levado ao longo de uma elipse perfeita, mas sob a gravidade do seu planeta, cujo achatamento faz a órbita girar e avançar sem parar. As massas e os termos de achatamento (J2, J4) são os das <a href="${SATELLITE_EPHEMERIDES_URL}" rel="noopener">efemérides dessas luas no JPL</a>, das quais vêm os arquivos.`,
       })}</p>`
     )
   );

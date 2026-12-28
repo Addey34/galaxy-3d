@@ -10,12 +10,15 @@ import * as THREE from 'three';
 import { eclipticToScene, OBLIQUITY_RAD } from './frames';
 import { jdTdbFromDate } from './timeScale';
 import { propagateTwoBody } from './twoBodyPropagation';
-import { propagateOblate, type Oblateness } from './oblatePropagation';
+import {
+  MOON_STEP_FRACTION,
+  propagateOblate,
+  type Oblateness,
+} from './oblatePropagation';
 import type { BodyDynamics } from '@/config/gravity';
 import { isTrustedAssetOrigin } from '@/config/assetOrigin';
 import type { PreciseEphemerisProvider } from './PreciseEphemerisProvider';
 import { mapWithByteBudget, mapWithConcurrency } from '@/utils/concurrency';
-import { medianMeanMotionScale } from './meanMotionScale';
 import {
   alignedOffset,
   byteRangeForIndices,
@@ -306,14 +309,6 @@ export interface HorizonsBodyManifest {
   stepDays: number;
   sampleCount: number;
   /**
-   * Facteur d'échelle du temps de propagation, PUBLIÉ parce qu'il se calcule sur le fichier
-   * entier (cf. `core/meanMotionScale.ts` et la décision D5 du lot 17). Absent pour les corps
-   * qui ne déclarent pas `meanMotionPropagation`, et absent d'un manifeste antérieur au
-   * lot 17 : on retombe alors sur le calcul depuis les échantillons tenus, qui n'est juste
-   * que si on tient le fichier entier.
-   */
-  meanMotionScale?: number;
-  /**
    * L'intervalle où le fichier porte les vecteurs du PRIMAIRE d'un système binaire plutôt que
    * sa solution au sol (cf. `overlayPrimary` du générateur). Informatif pour l'application.
    */
@@ -361,19 +356,27 @@ export interface HorizonsBodyManifest {
    */
   approach?: true;
   /**
-   * L'aplatissement de ce corps (J2, rayon de référence, pôle IAU), LU au relevé des faits par
-   * `pnpm ephemeris:oblateness` (ligne 45.10, pas 2). Un segment relatif à ce corps se propage
-   * alors avec le terme J2 (`core/oblatePropagation.ts`).
+   * La gravité de cette planète (masse, J2, J4, rayon de référence, pôle IAU), LUE au relevé des faits par
+   * `pnpm ephemeris:oblateness`. Ses lunes et les sondes en orbite autour d'elle se propagent avec
+   * (`core/oblatePropagation.ts`). La masse et le J4 manquent quand la source n'est que la fiche du NSSDCA.
    */
   oblateness?: {
+    gmKm3S2?: number;
     j2: number;
+    j4?: number;
     radiusKm: number;
     poleRaDeg: number;
     poleDecDeg: number;
   };
+  /** Pour une lune : GM de sa planète, des lunes plus proches qu'elle et d'elle-même (km³/s²), publié par le même script. */
+  orbitGmKm3S2?: number;
 }
 
 const KM_PER_AU = 149_597_870.7;
+
+/** GM en km³/s² (fichiers du JPL) -> UA³/jour² (unités des échantillons). */
+const gmToAu = (gmKm3S2: number): number =>
+  (gmKm3S2 * 86_400 ** 2) / KM_PER_AU ** 3;
 
 /** L'aplatissement publié au manifeste, dans les unités et le repère des échantillons. */
 export function oblatenessOf(
@@ -386,6 +389,7 @@ export function oblatenessOf(
   const z = Math.sin(dec);
   return {
     j2: published.j2,
+    ...(published.j4 ? { j4: published.j4 } : {}),
     radiusAU: published.radiusKm / KM_PER_AU,
     pole: {
       x: Math.cos(dec) * Math.cos(ra),
@@ -396,30 +400,38 @@ export function oblatenessOf(
 }
 
 /**
- * Les dynamiques du catalogue, complétées du ballant que le manifeste PUBLIE pour un corps dont
- * les masses ne le donnent pas, et de l'attracteur de chaque SEGMENT : une sonde en orbite
- * autour d'un corps se propage sous la seule gravité de ce corps (`attractorMu`).
+ * Les dynamiques du catalogue, complétées de ce que le manifeste PUBLIE : le ballant d'un corps dont
+ * les masses ne le donnent pas, l'attracteur de chaque SEGMENT (une sonde en orbite
+ * autour d'un corps se propage sous la seule gravité de ce corps, `attractorMu`), et pour une lune la masse autour de laquelle elle
+ * tourne et l'aplatissement de sa planète.
  */
-export function withPublishedReflex(
+export function withPublishedDynamics(
   bodyMu: Readonly<Record<string, BodyDynamics>>,
   entries: readonly [string, HorizonsBodyManifest][]
 ): Readonly<Record<string, BodyDynamics>> {
   let merged: Record<string, BodyDynamics> | null = null;
   for (const [name, entry] of entries) {
-    if (entry.segmentOf === undefined || entry.center === undefined) continue;
-    const attractorMu = bodyMu[entry.center]?.attractorMu;
-    if (attractorMu === undefined || bodyMu[name]) continue;
-    merged ??= { ...bodyMu };
+    if (entry.center === undefined) continue;
     const flat = entries.find(([n]) => n === entry.center)?.[1].oblateness;
+    const own = bodyMu[name];
+    const gm = own ? entry.orbitGmKm3S2 : flat?.gmKm3S2;
+    const mu = gm
+      ? gmToAu(gm)
+      : !own && entry.segmentOf !== undefined
+        ? bodyMu[entry.center]?.attractorMu
+        : undefined;
+    if (mu === undefined) continue;
+    merged ??= { ...bodyMu };
     merged[name] = {
-      mu: attractorMu,
+      ...own,
+      mu,
       ...(flat ? { oblateness: oblatenessOf(flat) } : {}),
     };
   }
   for (const [name, entry] of entries) {
     if (!entry.reflex || bodyMu[name]?.reflex) continue;
     merged ??= { ...bodyMu };
-    merged[name] = { ...(bodyMu[name] ?? { mu: 0 }), reflex: entry.reflex };
+    merged[name] = { ...(merged[name] ?? { mu: 0 }), reflex: entry.reflex };
   }
   return merged ?? bodyMu;
 }
@@ -470,8 +482,8 @@ interface LoadedBody {
    * Absent = interpolation cubique seule, comme avant.
    */
   dynamics?: BodyDynamics;
-  /** Cf. `_meanMotionScale` — calculé au premier besoin, une fois par corps. */
-  meanMotionScale?: number;
+  /** Les pas déjà intégrés depuis les deux ancres du dernier intervalle demandé (`propagateOblate`). */
+  tracks?: { index: number; forward: number[]; backward: number[] };
   /** Série sans le ballant du compagnon (cf. `BodyDynamics.reflex`), construite au besoin. */
   withoutReflex?: LoadedBody | null;
 }
@@ -598,10 +610,6 @@ function isManifestBody(value: unknown): value is HorizonsBodyManifest {
     typeof sampleCount === 'number' &&
     Number.isInteger(sampleCount) &&
     sampleCount >= 2 &&
-    (body.meanMotionScale === undefined ||
-      (typeof body.meanMotionScale === 'number' &&
-        Number.isFinite(body.meanMotionScale) &&
-        body.meanMotionScale > 0)) &&
     (body.reflex === undefined ||
       (typeof body.reflex.companion === 'string' &&
         typeof body.reflex.factor === 'number' &&
@@ -1143,25 +1151,16 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
   /**
    * Ce qu'un corps doit tenir : une fenêtre, le fichier ENTIER, ou rien.
    *
-   * Deux raisons de charger un fichier entier malgré une demande de scène, et toutes deux
-   * sont des FAITS, pas des précautions : l'hôte a refusé les plages (D7), ou le facteur
-   * d'échelle du temps de propagation n'est pas publié au manifeste, auquel cas il se calcule
-   * sur le fichier entier et une fenêtre en donnerait un autre, donc une autre position
-   * (mesuré au lot 17B : jusqu'à 202 m sur Mimas). La phase 17B l'a publié pour les sept corps
-   * concernés ; ce chemin ne sert plus qu'à un manifeste antérieur.
+   * Une seule raison de charger un fichier entier malgré une demande de scène, et c'est un FAIT, pas une
+   * précaution : l'hôte a refusé les plages (D7).
    */
   private _planBody(
     name: string,
     entry: HorizonsBodyManifest,
-    scene: SceneWindowRequest | null,
-    bodyMu: Readonly<Record<string, BodyDynamics>>
+    scene: SceneWindowRequest | null
   ): SampleWindow | 'full' | null {
     if (!scene) return 'full';
-    const dynamics = bodyMu[name];
-    const wholeFile =
-      this._rangesRefused ||
-      (dynamics?.meanMotionPropagation && entry.meanMotionScale === undefined);
-    if (wholeFile) {
+    if (this._rangesRefused) {
       // Même sans plages, un corps que la date ne concerne pas ne demande RIEN : la
       // couverture se lit au manifeste, pas dans les octets. Onze corps sur 64 sont dans ce
       // cas au 1969-07-20 (mesuré), et leur fichier entier serait payé pour un `null`.
@@ -1223,7 +1222,7 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     const plans = new Map<string, SampleWindow | 'full' | null>();
     const byName = new Map(entries);
     for (const [name, entry] of entries)
-      plans.set(name, this._planBody(name, entry, scene, bodyMu));
+      plans.set(name, this._planBody(name, entry, scene));
 
     for (const [name, entry] of entries) {
       const companionName = bodyMu[name]?.reflex?.companion;
@@ -1293,7 +1292,7 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
       try {
         const fetched = await fetchManifest(pending.manifestUrl, pending.store);
         pending.manifest = fetched;
-        pending.bodyMu = withPublishedReflex(pending.bodyMu, fetched.entries);
+        pending.bodyMu = withPublishedDynamics(pending.bodyMu, fetched.entries);
         // Entretien du magasin, HORS du chemin de chargement : ranger la copie hors ligne du
         // manifeste, puis retirer ce qu'il ne nomme plus (les binaires portent le hachage de
         // leur contenu, donc une régénération laisse des entrées jamais relues).
@@ -1749,8 +1748,6 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     }
 
     const mu = dynamics.mu;
-    // Avant de remplir `_stateR`/`_stateV` : le calcul du facteur s'en sert aussi.
-    const timeScale = this._meanMotionScale(body);
     const values = body.samples;
     const a = index * COMPONENTS_PER_SAMPLE;
     const b = a + COMPONENTS_PER_SAMPLE;
@@ -1758,13 +1755,32 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     _stateR.set(values[a], values[a + 1], values[a + 2]);
     _stateV.set(values[a + 3], values[a + 4], values[a + 5]);
 
-    // Autour d'une planète qui publie son aplatissement, le terme J2 (ligne 45.10, pas 2).
+    // Autour d'une planète qui publie son aplatissement, les termes J2 et J4 (ligne 45.10, pas 2 ; les lunes le 2026-12-28).
+    // Phobos fait douze tours d'une ancre à l'autre : les pas franchis se gardent, une image ne refait que le dernier.
     const flat = dynamics.oblateness;
-    const propagate = (dt: number, out: THREE.Vector3): THREE.Vector3 | null =>
+    const interval = heldFirstIndex(body) + index;
+    if (flat && body.tracks?.index !== interval)
+      body.tracks = { index: interval, forward: [], backward: [] };
+    const propagate = (
+      dt: number,
+      out: THREE.Vector3,
+      track?: number[]
+    ): THREE.Vector3 | null =>
       flat
-        ? propagateOblate(_stateR, _stateV, dt, mu, flat, out)
+        ? propagateOblate(
+            _stateR,
+            _stateV,
+            dt,
+            mu,
+            flat,
+            out,
+            track,
+            body.manifest.segmentOf === undefined
+              ? MOON_STEP_FRACTION
+              : undefined
+          )
         : propagateTwoBody(_stateR, _stateV, dt, mu, out);
-    const forward = propagate(u * stepDays * timeScale, _forward);
+    const forward = propagate(u * stepDays, _forward, body.tracks?.forward);
     if (!forward) return null;
     // Avant le saut, seule l'ancre d'avant décrit l'orbite suivie ; après, seule celle d'après.
     // Le raccord au saut est continu en position, au plancher de propagation près.
@@ -1773,7 +1789,11 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
 
     _stateR.set(values[b], values[b + 1], values[b + 2]);
     _stateV.set(values[b + 3], values[b + 4], values[b + 5]);
-    const backward = propagate(-(1 - u) * stepDays * timeScale, _backward);
+    const backward = propagate(
+      -(1 - u) * stepDays,
+      _backward,
+      body.tracks?.backward
+    );
     if (!backward) return null;
     if (impulseU !== null)
       return eclipticToScene(backward.x, backward.y, backward.z);
@@ -1785,40 +1805,6 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     const y = forward.y + (backward.y - forward.y) * weight;
     const z = forward.z + (backward.z - forward.z) * weight;
     return eclipticToScene(x, y, z);
-  }
-
-  /**
-   * Facteur d'échelle du TEMPS de propagation : période osculatrice médiane du fichier /
-   * période sidérale moyenne du catalogue, pour les corps qui le déclarent
-   * (`BodyDynamics.meanMotionPropagation`, cf. `config/gravity.ts`). 1 sinon.
-   *
-   * Autour d'une planète aplatie (J2), l'état osculateur surestime le demi-grand axe, donc la
-   * période : la conique propagée parcourt la bonne ellipse au mauvais rythme (Mimas : 5 355
-   * ppm, ~4° de phase au milieu d'un intervalle de 4 jours). On la fait avancer au rythme
-   * moyen, sans toucher à sa géométrie. Un facteur CONSTANT, la médiane du fichier : le
-   * rapport état par état corrige aussi le bruit à courte période et dégradait tout le monde.
-   */
-  private _meanMotionScale(body: LoadedBody): number {
-    if (body.meanMotionScale !== undefined) return body.meanMotionScale;
-    const dynamics = body.dynamics;
-    let scale = 1;
-    if (dynamics?.meanMotionPropagation && dynamics.periodDays !== undefined) {
-      // La valeur PUBLIÉE d'abord : elle est calculée sur le fichier entier, donc elle reste
-      // juste quand le service ne tient qu'une fenêtre (lot 17, décision D5). Le calcul local
-      // ne subsiste que pour un manifeste antérieur, et il n'est exact que sur un fichier
-      // complet — sur une fenêtre il donnerait un autre facteur, donc une autre position
-      // (mesuré : 28,2 m sur Encelade, jusqu'à 202,4 m sur Mimas).
-      scale =
-        body.manifest.meanMotionScale ??
-        medianMeanMotionScale(
-          body.samples,
-          heldSampleCount(body),
-          dynamics.mu,
-          dynamics.periodDays
-        );
-    }
-    body.meanMotionScale = scale;
-    return scale;
   }
 
   /** Interpolation cubique de Hermite sur l'etat (position + vitesse) — cas general. */

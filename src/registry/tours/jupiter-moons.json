@@ -45,10 +45,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Jupiter, seen from Amalthea. The moon is only 183,139 km from the centre of the planet, less than half the distance from the Earth to the Moon. In this sky Jupiter is 46 degrees wide: nearly 90 full Moons side by side. Nothing has been enlarged; it is simply that close.",
-        "fr": "Jupiter, vue depuis Amalthée. La lune n’est qu’à 183 139 km du centre de la planète, moins de la moitié de la distance de la Terre à la Lune. Dans ce ciel, Jupiter est large de 46 degrés : près de 90 pleines Lunes côte à côte. Rien n’a été agrandi ; elle est simplement aussi proche.",
-        "es": "Júpiter, visto desde Amaltea. La luna está a solo 183 139 km del centro del planeta, menos de la mitad de la distancia de la Tierra a la Luna. En este cielo, Júpiter mide 46 grados de ancho: casi 90 lunas llenas una al lado de otra. Nada se ha ampliado; simplemente está así de cerca.",
-        "pt-BR": "Júpiter, visto de Amalteia. A lua está a apenas 183 139 km do centro do planeta, menos da metade da distância da Terra à Lua. Neste céu, Júpiter tem 46 graus de largura: quase 90 luas cheias lado a lado. Nada foi ampliado; ele simplesmente está tão perto assim."
+        "en": "Jupiter, seen from Amalthea. The moon is only 181,957 km from the centre of the planet, less than half the distance from the Earth to the Moon. In this sky Jupiter is 46 degrees wide: nearly 90 full Moons side by side. Nothing has been enlarged; it is simply that close.",
+        "fr": "Jupiter, vue depuis Amalthée. La lune n’est qu’à 181 957 km du centre de la planète, moins de la moitié de la distance de la Terre à la Lune. Dans ce ciel, Jupiter est large de 46 degrés : près de 90 pleines Lunes côte à côte. Rien n’a été agrandi ; elle est simplement aussi proche.",
+        "es": "Júpiter, visto desde Amaltea. La luna está a solo 181 957 km del centro del planeta, menos de la mitad de la distancia de la Tierra a la Luna. En este cielo, Júpiter mide 46 grados de ancho: casi 90 lunas llenas una al lado de otra. Nada se ha ampliado; simplemente está así de cerca.",
+        "pt-BR": "Júpiter, visto de Amalteia. A lua está a apenas 181 957 km do centro do planeta, menos da metade da distância da Terra à Lua. Neste céu, Júpiter tem 46 graus de largura: quase 90 luas cheias lado a lado. Nada foi ampliado; ele simplesmente está tão perto assim."
       }
     },
     {
@@ -131,19 +131,19 @@
     {
       "kind": "caption",
       "text": {
-        "en": "Jupiter, seen from Callisto, ten times farther away than from Amalthea: 1,888,176 km. The planet is now only 4 degrees wide, still 8 times the full Moon. ESA’s Juice probe is on its way: it is due at Jupiter in July 2031, will fly past Europa and Callisto, then go into orbit around Ganymede.",
-        "fr": "Jupiter, vue depuis Callisto, dix fois plus loin que depuis Amalthée : 1 888 176 km. La planète n’est plus large que de 4 degrés, encore 8 fois la pleine Lune. La sonde Juice de l’ESA est en route : attendue à Jupiter en juillet 2031, elle passera près d’Europe et de Callisto, puis se mettra en orbite autour de Ganymède.",
-        "es": "Júpiter, visto desde Calisto, diez veces más lejos que desde Amaltea: 1 888 176 km. El planeta ya solo mide 4 grados de ancho, todavía 8 veces la luna llena. La sonda Juice de la ESA está en camino: debe llegar a Júpiter en julio de 2031, pasará cerca de Europa y de Calisto y luego entrará en órbita alrededor de Ganímedes.",
-        "pt-BR": "Júpiter, visto de Calisto, dez vezes mais longe do que de Amalteia: 1 888 176 km. O planeta agora tem só 4 graus de largura, ainda 8 vezes a lua cheia. A sonda Juice da ESA está a caminho: deve chegar a Júpiter em julho de 2031, passará perto de Europa e de Calisto e depois entrará em órbita de Ganímedes."
+        "en": "Jupiter, seen from Callisto, ten times farther away than from Amalthea: 1,888,171 km. The planet is now only 4 degrees wide, still 8 times the full Moon. ESA’s Juice probe is on its way: it is due at Jupiter in July 2031, will fly past Europa and Callisto, then go into orbit around Ganymede.",
+        "fr": "Jupiter, vue depuis Callisto, dix fois plus loin que depuis Amalthée : 1 888 171 km. La planète n’est plus large que de 4 degrés, encore 8 fois la pleine Lune. La sonde Juice de l’ESA est en route : attendue à Jupiter en juillet 2031, elle passera près d’Europe et de Callisto, puis se mettra en orbite autour de Ganymède.",
+        "es": "Júpiter, visto desde Calisto, diez veces más lejos que desde Amaltea: 1 888 171 km. El planeta ya solo mide 4 grados de ancho, todavía 8 veces la luna llena. La sonda Juice de la ESA está en camino: debe llegar a Júpiter en julio de 2031, pasará cerca de Europa y de Calisto y luego entrará en órbita alrededor de Ganímedes.",
+        "pt-BR": "Júpiter, visto de Calisto, dez vezes mais longe do que de Amalteia: 1 888 171 km. O planeta agora tem só 4 graus de largura, ainda 8 vezes a lua cheia. A sonda Juice da ESA está a caminho: deve chegar a Júpiter em julho de 2031, passará perto de Europa e de Calisto e depois entrará em órbita de Ganímedes."
       }
     },
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: distances and sizes in the sky are computed from the positions of the moons on that day. Amalthea, the fastest, is placed to within about 1,300 km. The maps of Io, Europa, Ganymede and Callisto are real; Amalthea’s is a drawing. The oceans are deduced from measurements: nobody has seen them.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances et les tailles dans le ciel sont calculées d’après la position des lunes ce jour-là. Amalthée, la plus rapide, est placée à environ 1 300 km près. Les cartes d’Io, d’Europe, de Ganymède et de Callisto sont réelles ; celle d’Amalthée est un dessin. Les océans sont déduits de mesures : personne ne les a vus.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias y los tamaños en el cielo se calculan con la posición de las lunas ese día. Amaltea, la más rápida, está situada con un error de unos 1 300 km. Los mapas de Ío, Europa, Ganímedes y Calisto son reales; el de Amaltea es un dibujo. Los océanos se deducen de medidas: nadie los ha visto.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias e os tamanhos no céu são calculados pela posição das luas naquele dia. Amalteia, a mais rápida, está posicionada com erro de cerca de 1 300 km. Os mapas de Io, Europa, Ganímedes e Calisto são reais; o de Amalteia é um desenho. Os oceanos são deduzidos de medições: ninguém os viu."
+        "en": "What this tour measured and what it represented: distances and sizes in the sky are computed from the positions of the moons on that day. Amalthea, the fastest, is placed to within a few tens of kilometres. The maps of Io, Europa, Ganymede and Callisto are real; Amalthea’s is a drawing. The oceans are deduced from measurements: nobody has seen them.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances et les tailles dans le ciel sont calculées d’après la position des lunes ce jour-là. Amalthée, la plus rapide, est placée à quelques dizaines de kilomètres près. Les cartes d’Io, d’Europe, de Ganymède et de Callisto sont réelles ; celle d’Amalthée est un dessin. Les océans sont déduits de mesures : personne ne les a vus.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias y los tamaños en el cielo se calculan con la posición de las lunas ese día. Amaltea, la más rápida, está situada con un error de unas decenas de kilómetros. Los mapas de Ío, Europa, Ganímedes y Calisto son reales; el de Amaltea es un dibujo. Los océanos se deducen de medidas: nadie los ha visto.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias e os tamanhos no céu são calculados pela posição das luas naquele dia. Amalteia, a mais rápida, está posicionada com erro de algumas dezenas de quilômetros. Os mapas de Io, Europa, Ganímedes e Calisto são reais; o de Amalteia é um desenho. Os oceanos são deduzidos de medições: ninguém os viu."
       }
     }
   ]

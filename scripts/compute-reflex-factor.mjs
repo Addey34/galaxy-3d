@@ -7,7 +7,7 @@
  *
  * La règle (quels corps, sur quel intervalle, à quel seuil) et la formule ne sont PAS recopiées :
  * `reflexDecisions` est importée de `src/core/reflexFactor.ts` par `ssrLoadModule`, comme
- * `compute-mean-motion-scale.mjs` importe la sienne, et sa garde (`reflexFactor.test.ts`)
+ * les autres outils importent la leur, et sa garde (`reflexFactor.test.ts`)
  * appelle la même. Aucun binaire n'est régénéré.
  *
  *   node scripts/compute-reflex-factor.mjs            réécrit le manifeste

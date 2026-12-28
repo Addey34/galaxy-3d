@@ -157,6 +157,18 @@
       "pinReason": "Le 2026-10-21 la SBDB a remplacé la solution complète (782 observations depuis le 2025-05-15) par une solution TEMPORAIRE « to support JWST Program 13145 » (117 observations depuis le 2025-10-03, termes non gravitationnels) : une autre modélisation, non retenue tant que la SBDB ne republie pas une solution complète."
     }
   },
+  "satelliteEphemerides": {
+    "$comment": "La gravité que la NASA donne à chaque planète dans l'éphéméride de ses lunes : masse de la planète et des lunes (GM), rayon de référence, harmoniques zonales. `file` est le commentaire du noyau SPK, que NAIF publie à côté de lui, de la solution qu'Horizons annonce pour ces lunes (« source: sat441l »), donc celle de nos fichiers. `moons` : les lunes du catalogue, en codes NAIF ; un noyau assemblé porte plusieurs solutions, la bonne est celle qui les a toutes (Uranus : URA182.21 dans URA184). Uranus est servie en trois parties par groupes de lunes (la troisième a les grandes), Neptune en trois tranches de dates au même modèle.",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/",
+    "bodies": {
+      "mars": { "id": 499, "file": "mar099.cmt", "moons": [401, 402] },
+      "jupiter": { "id": 599, "file": "jup365.cmt", "moons": [501, 502, 503, 504, 505] },
+      "saturn": { "id": 699, "file": "sat441.cmt", "moons": [601, 602, 603, 604, 605, 606, 607, 608] },
+      "uranus": { "id": 799, "file": "ura184_part-3.cmt", "moons": [701, 702, 703, 704, 705] },
+      "neptune": { "id": 899, "file": "nep098_part-1.cmt", "moons": [801, 802, 808] },
+      "pluto": { "id": 999, "file": "plu060.cmt", "moons": [901, 902, 903, 904, 905] }
+    }
+  },
   "naifRotation": {
     "$comment": "Corps dont on lit le modèle de rotation de l'UAI dans le noyau NAIF. id : code NAIF, VÉRIFIÉ contre la table « Body Numbers and Names » du noyau lui-même (« 401 Phobos »), parce qu'un code faux désigne un autre corps en silence. system : le barycentre dont les arguments trigonométriques servent au modèle, null quand le corps n'en a pas. Un corps listé ici dont le noyau ne publie AUCUN pôle est relevé comme tel : cette absence est ce que la fiche cite comme raison.",
     "damit": {

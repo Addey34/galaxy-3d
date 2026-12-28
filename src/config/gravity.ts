@@ -33,12 +33,6 @@ export interface BodyDynamics {
    */
   periodDays?: number;
   /**
-   * Propager entre deux échantillons au rythme de la période MOYENNE plutôt qu'osculatrice
-   * (cf. `HorizonsEphemerisService._meanMotionScale`). Déclaré corps par corps dans
-   * `MEAN_MOTION_PROPAGATION`, jamais déduit.
-   */
-  meanMotionPropagation?: boolean;
-  /**
    * Ballant autour d'un barycentre imposé par un compagnon massif. Le fichier du corps est
    * alors interpolé une fois ce ballant retiré (série lisse), puis `factor × compagnon(t)`
    * est rajouté, le compagnon venant de son propre binaire. Cf. `REFLEX_MIN_MASS_RATIO`.
@@ -51,8 +45,8 @@ export interface BodyDynamics {
    */
   attractorMu?: number;
   /**
-   * L'aplatissement de ce même attracteur (terme J2), pour un SEGMENT dont la planète le
-   * publie au manifeste (`pnpm ephemeris:oblateness`). Posé par le service, jamais ici : la
+   * L'aplatissement de la planète autour de laquelle ce corps tourne (une lune, un SEGMENT de sonde), quand
+   * elle le publie au manifeste (`pnpm ephemeris:oblateness`). Posé par le service, jamais ici : la
    * donnée vit dans le manifeste, pas dans le catalogue du démarrage.
    */
   oblateness?: Oblateness;
@@ -75,30 +69,6 @@ export interface BodyDynamics {
 export const REFLEX_MIN_MASS_RATIO = 0.05;
 
 /**
- * Satellites dont l'interpolation dynamique avance au rythme moyen. Choix MESURÉ contre JPL
- * Horizons (`pnpm ephemeris:validate`, 48 dates sur 1900-2100, erreur moyenne en km, avant ->
- * après) et retenu seulement au-delà de 15 % de gain :
- *
- *   Phobos 39 -> 13     Amalthée 4 418 -> 1 089    Encelade 954 -> 555
- *   Mimas 1 653 -> 798  Téthys 654 -> 554          Miranda 69 -> 49     Protée 109 -> 54
- *
- * Ce sont les lunes proches d'une planète très aplatie, où l'écart osculateur/moyen est un
- * biais de J2. Ailleurs il n'en est pas un et la correction dégrade (Titan 19 -> 33, Rhéa
- * 190 -> 282, Triton 40 -> 55) : d'où une liste et non une règle. Un critère « auto-ajusté »
- * sur les échantillons du fichier a été essayé et rejeté, mesures à l'appui : sur un pas
- * double il choisit un facteur faux (Titan 19 -> 927 km).
- */
-export const MEAN_MOTION_PROPAGATION: ReadonlySet<string> = new Set([
-  'phobos',
-  'amalthea',
-  'enceladus',
-  'mimas',
-  'tethys',
-  'miranda',
-  'proteus',
-]);
-
-/**
  * μ (UA³/jour²) par nom de corps.
  *
  * La règle est celle du problème à deux corps relatif : le μ qui gouverne le mouvement d'un
@@ -115,6 +85,9 @@ export const MEAN_MOTION_PROPAGATION: ReadonlySet<string> = new Set([
  *   - La Lune pèse 1,2 % de la Terre ; le terme est du même ordre.
  *   - Partout ailleurs il est négligeable (Triton, la plus massive après Charon, pèse
  *     0,02 % de Neptune) mais jamais faux.
+ *
+ * Pour les lunes de Mars, de Jupiter, de Saturne, d'Uranus, de Neptune et de Pluton, le manifeste publie cette même somme lue
+ * dans l'éphéméride du JPL (`orbitGmKm3S2`), et le service la préfère : une masse en kilogrammes porte l'arrondi de la fiche.
  *
  * Le Soleil est fixé à k² (constante de Gauss) plutôt que dérivé de sa masse : c'est la
  * valeur qui définit l'unité astronomique, donc la seule cohérente avec les positions
@@ -169,9 +142,6 @@ export function bodyDynamics(
       parameters[satelliteName] = {
         mu: gravitationalParameter(interiorMass),
         periodDays: satellite.realData?.orbitPeriodDays,
-        ...(MEAN_MOTION_PROPAGATION.has(satelliteName)
-          ? { meanMotionPropagation: true }
-          : {}),
         ...(heavyName && satelliteName !== heavyName
           ? { reflex: { companion: heavyName, factor: q } }
           : {}),
