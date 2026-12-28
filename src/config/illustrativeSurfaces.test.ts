@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { CELESTIAL_CONFIG } from './bodies';
-import { allBodies, ILLUSTRATIVE_SURFACES } from './catalog';
+import { allBodies, flattenBodies, ILLUSTRATIVE_SURFACES } from './catalog';
 import { MEASURED_TINT_BODIES } from './colorNature';
 import reliefMeans from './imaginedRelief.json';
 import { collectInventory } from '@/inventory/collect';
@@ -34,6 +34,7 @@ interface TextureFiche {
   illustrative?: boolean;
   illustrativeBasis?: string;
   onRequest?: true;
+  rights?: string;
   review?: { note?: string };
 }
 
@@ -74,11 +75,15 @@ describe('surfaces illustratives : une raison, et une date', () => {
     expect(
       [...ILLUSTRATIVE_SURFACES].filter(([, why]) => why === 'drawn')
     ).toEqual([['amalthea', 'drawn']]);
+    // Un sol qu'aucune sonde n'a distingué ne se montre jamais d'office avec un détail inventé (2026-12-28).
+    expect(illustrative.map((f) => f.illustrativeBasis)).not.toContain(
+      'unresolved'
+    );
     for (const { body, illustrative: yes, illustrativeBasis } of fiches())
       if (!yes) expect(illustrativeBasis, body).toBeUndefined();
   });
 
-  it('un relief imaginé ne se montre qu’à la demande, sur un monde dont la couleur est mesurée', () => {
+  it('un relief imaginé ne se montre qu’à la demande, sur un monde sans carte dont la clarté est mesurée', () => {
     const offered = allBodies(CELESTIAL_CONFIG)
       .filter(({ config }) => config.imaginedRelief)
       .map(({ name }) => name)
@@ -86,10 +91,22 @@ describe('surfaces illustratives : une raison, et une date', () => {
     expect(offered.length).toBeGreaterThan(0);
     expect(onRequest.map((f) => f.body).sort()).toEqual(offered);
     expect(Object.keys(reliefMeans).sort()).toEqual(offered);
+    const generated = new Set(
+      onRequest.filter((f) => f.rights === 'generated').map((f) => f.body)
+    );
     for (const { body, illustrative: yes, illustrativeBasis } of onRequest) {
-      // La note de la fiche affirme les deux : jamais vu de près, et couleur mesurée.
       expect([yes, illustrativeBasis], body).toEqual([true, 'unresolved']);
-      expect(MEASURED_TINT_BODIES.has(body), body).toBe(true);
+      // La fiche dit « couleur mesurée » pour les uns, « clarté mesurée » pour les autres : une teinte colorée exige une mesure de
+      // couleur, et sans elle le sol est un gris (à la nuance près des deux lunes de Pluton).
+      const tint = flattenBodies(CELESTIAL_CONFIG).get(body)!.fallbackColor!;
+      const channels = [(tint >> 16) & 255, (tint >> 8) & 255, tint & 255];
+      if (!MEASURED_TINT_BODIES.has(body))
+        expect(
+          Math.max(...channels) - Math.min(...channels),
+          body
+        ).toBeLessThan(10);
+      // Le crédit de la fiche suit la même règle : une image de graphiste pour les premiers, générée par Galaxy pour les autres.
+      expect(generated.has(body), body).toBe(!MEASURED_TINT_BODIES.has(body));
     }
     for (const { name, config } of allBodies(CELESTIAL_CONFIG))
       if (config.imaginedRelief)

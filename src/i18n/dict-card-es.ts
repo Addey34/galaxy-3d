@@ -930,11 +930,17 @@ export const cardEs: Record<CardMessageKey, string> = {
   'im.imagined': 'Relieve imaginado',
   'im.loading': 'Cargando el relieve imaginado…',
   'im.unavailable':
-    'No se pudo cargar el relieve imaginado: el color medido sigue en pantalla.',
+    'No se pudo cargar el relieve imaginado: el tono uniforme sigue en pantalla.',
   'im.note':
     'Este relieve es imaginado: ninguna sonda ha visto este suelo de cerca. Solo su color y su brillo medios están medidos, desde la Tierra.',
   'im.credit':
     'Dibujo: Solar System Scope (CC BY 4.0), con el color ajustado por Galaxy a las medidas.',
+  // Un monde dont seule la clarté est mesurée, et dont l'image est générée par Galaxy.
+  'im.brightness': 'Brillo medido',
+  'im.note.generated':
+    'Este relieve es imaginado: no procede de ninguna foto. Solo está medido el brillo medio de este suelo.',
+  'im.credit.generated': 'Imagen generada por Galaxy.',
+  'im.announce.brightness': 'Brillo medido mostrado',
   'im.announce.measured': 'Color medido mostrado',
   'im.announce.imagined': 'Relieve imaginado mostrado',
   'sky.look.label': 'Mirar al cielo',

@@ -27,14 +27,14 @@
     "nereid": 1.00989,
     "ceres": 0.18821,
     "vesta": 2.26157,
-    "pallas": 0.29913,
-    "hygiea": 0.38416,
+    "pallas": 0.49703,
+    "hygiea": 0.49604,
     "psyche": 0.19231,
     "pluto": 1.62763,
     "charon": 0.81143,
-    "styx": 0.49952,
+    "styx": 0.5531,
     "nix": 0.3208,
-    "kerberos": 0.4697,
+    "kerberos": 0.57892,
     "hydra": 0.50719,
     "eris": 0.99613,
     "dysnomia": 0.58517,
@@ -541,27 +541,25 @@
     },
     {
       "body": "pallas",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.155,
       "source": {
         "path": "sbdb.pallas.albedo",
         "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2"
       },
-      "texture": "public/assets/textures/pallas/pallas_surface_1k.jpg",
-      "textureMeanLuminance": 0.25909,
-      "gain": 0.29913
+      "tintLuminance": 0.15593,
+      "gain": 0.49703
     },
     {
       "body": "hygiea",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.0717,
       "source": {
         "path": "sbdb.hygiea.albedo",
         "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=10"
       },
-      "texture": "public/assets/textures/hygiea/hygiea_surface_1k.jpg",
-      "textureMeanLuminance": 0.09332,
-      "gain": 0.38416
+      "tintLuminance": 0.07227,
+      "gain": 0.49604
     },
     {
       "body": "psyche",
@@ -595,15 +593,14 @@
     },
     {
       "body": "styx",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.65,
       "source": {
         "path": "nssdca.plutoSmallMoons.bodies.styx.geometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
       },
-      "texture": "public/assets/textures/styx/styx_surface_1k.jpg",
-      "textureMeanLuminance": 0.65062,
-      "gain": 0.49952
+      "tintLuminance": 0.58759,
+      "gain": 0.5531
     },
     {
       "body": "nix",
@@ -619,15 +616,14 @@
     },
     {
       "body": "kerberos",
-      "rule": "texture",
+      "rule": "plain",
       "albedo": 0.56,
       "source": {
         "path": "nssdca.plutoSmallMoons.bodies.kerberos.geometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
       },
-      "texture": "public/assets/textures/kerberos/kerberos_surface_1k.jpg",
-      "textureMeanLuminance": 0.59612,
-      "gain": 0.4697
+      "tintLuminance": 0.48366,
+      "gain": 0.57892
     },
     {
       "body": "hydra",

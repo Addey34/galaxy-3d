@@ -12,14 +12,15 @@ import type {
 } from '@/types';
 
 /**
- * Pourquoi une surface n'est pas une carte : `drawn` (relief dessiné d'après des images), `imaged` (photographiée de près, sans
- * carte que Galaxy puisse poser), `unresolved` (aucune sonde n'en a distingué le sol). La fiche du corps dit laquelle.
+ * Pourquoi une surface montrée d'office n'est pas une carte : `drawn` (relief dessiné d'après des images), `imaged` (photographiée
+ * de près, sans carte que Galaxy puisse poser). La fiche du corps dit laquelle. Un sol qu'aucune sonde n'a distingué (`unresolved`
+ * au registre) n'est pas ici : il est d'une teinte unie, et son relief imaginé se demande (`imaginedRelief`, 2026-12-28).
  */
-export type IllustrativeBasis = 'drawn' | 'imaged' | 'unresolved';
+export type IllustrativeBasis = 'drawn' | 'imaged';
 
 /**
  * Corps dont la texture de surface est **illustrative**, pas une mosaïque scientifique fidèle
- * (aucune image de sonde résolue n'existe, ou noyau irrégulier approximé en sphère). Source de
+ * (relief dessiné, ou photos jamais assemblées en carte). Source de
  * vérité côté app pour le badge « surface fictive » de la fiche d'info et les crédits. Doit
  * rester aligné avec les entrées `illustrative: true` du registre `src/registry/products/`.
  */
@@ -35,11 +36,7 @@ export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
     // Nix et Hydre le même jour : photos de New Horizons posées sur leurs modèles de forme (Porter 2021).
     // Protée aussi : quatre photos de Voyager 2 (1989), dont une seule fine, posées sur le modèle de Stooke.
     ['halley', 'imaged'],
-    ['pallas', 'unresolved'],
-    ['hygiea', 'unresolved'],
     ['amalthea', 'drawn'],
-    ['styx', 'unresolved'],
-    ['kerberos', 'unresolved'],
   ]);
 
 /** Vrai si la surface affichée du corps est illustrative (pas une mosaïque fidèle). */
@@ -57,7 +54,7 @@ export function isPlainSurface(config: CelestialBodyConfig): boolean {
   return (
     config.fallbackColor !== undefined &&
     !config.textures?.surface &&
-    !config.model
+    (!config.model || config.imaginedRelief === true)
   );
 }
 

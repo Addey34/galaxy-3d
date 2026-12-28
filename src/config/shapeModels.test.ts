@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from './bodies';
-import { flattenBodies, modelPath } from './catalog';
+import { flattenBodies, isPlainSurface, modelPath } from './catalog';
 import { HALF_SHAPE_BY_BODY } from './colorNature';
 import { modelFile, readGlbGeometry } from './shapeModelFixture';
 import flybyEvents from '@/seo/flybyEvents.json';
@@ -193,13 +193,13 @@ describe('modèles de forme 3D', () => {
   });
 
   it.each(withModel().map(([name]) => name))(
-    '%s : drapé de sa texture si et seulement s’il en a une',
+    '%s : drapé si et seulement s’il a une texture, ou une teinte unie avec un relief imaginé',
     (name) => {
       // Un corps qui a une vraie texture la garde sur sa forme (`core/modelUv.ts`) : l'albédo
       // cuit n'a alors pas d'objet. Sans texture, la couleur cuite est la seule mesure de sa
       // surface, et elle doit être déclarée avec sa source.
       const cfg = flattenBodies(CELESTIAL_CONFIG).get(name)!;
-      const draped = cfg.textures?.surface !== undefined;
+      const draped = cfg.textures?.surface !== undefined || isPlainSurface(cfg);
       const model = cfg.model!;
       if (draped) {
         expect(
@@ -596,10 +596,10 @@ describe('couleur réelle des modèles de forme', () => {
   });
 
   // Les modèles DRAPÉS n'ont pas de couleur cuite : leur couleur est celle de la texture.
-  const baked = levels().filter(
-    ([name]) =>
-      flattenBodies(CELESTIAL_CONFIG).get(name)!.textures?.surface === undefined
-  );
+  const baked = levels().filter(([name]) => {
+    const cfg = flattenBodies(CELESTIAL_CONFIG).get(name)!;
+    return cfg.textures?.surface === undefined && !isPlainSurface(cfg);
+  });
   it('garde des modèles à couleur cuite à vérifier', () => {
     expect(baked.length).toBeGreaterThan(0);
   });

@@ -132,15 +132,14 @@ function parseName(file) {
 }
 
 /**
- * Un relief IMAGINÉ (Éris, Hauméa, Makémaké) n'est pas un palier de surface : la fiche le montre seulement à la demande, et le
+ * Un relief IMAGINÉ (Éris, Styx, Pallas…) n'est pas un palier de surface : la fiche le montre seulement à la demande, et le
  * catalogue ne le déclare pas comme texture. Le relevé l'écarte, au lieu d'attendre qu'on retire ces lignes à la main.
  */
 function isImaginedRelief(body) {
   const fiche = join(ROOT, 'src/registry/entities', `${body}.json`);
-  return (
-    existsSync(fiche) &&
-    JSON.parse(readFileSync(fiche, 'utf8')).elements?.imaginedRelief === true
-  );
+  if (!existsSync(fiche)) return false;
+  const { elements, config } = JSON.parse(readFileSync(fiche, 'utf8'));
+  return (elements ?? config)?.imaginedRelief === true;
 }
 
 const rows = [];

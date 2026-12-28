@@ -926,11 +926,17 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'im.imagined': 'Relevo imaginado',
   'im.loading': 'Carregando o relevo imaginado…',
   'im.unavailable':
-    'O relevo imaginado não pôde ser carregado: a cor medida continua na tela.',
+    'O relevo imaginado não pôde ser carregado: o tom uniforme continua na tela.',
   'im.note':
     'Este relevo é imaginado: nenhuma sonda viu este solo de perto. Só a cor e o brilho médios são medidos, a partir da Terra.',
   'im.credit':
     'Desenho: Solar System Scope (CC BY 4.0), com a cor ajustada pela Galaxy às medidas.',
+  // Un monde dont seule la clarté est mesurée, et dont l'image est générée par Galaxy.
+  'im.brightness': 'Brilho medido',
+  'im.note.generated':
+    'Este relevo é imaginado: não vem de nenhuma foto. Só o brilho médio deste solo é medido.',
+  'im.credit.generated': 'Imagem gerada pela Galaxy.',
+  'im.announce.brightness': 'Brilho medido exibido',
   'im.announce.measured': 'Cor medida exibida',
   'im.announce.imagined': 'Relevo imaginado exibido',
   'sky.look.label': 'Olhar para o céu',

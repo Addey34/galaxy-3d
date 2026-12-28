@@ -30,10 +30,8 @@
         "pt-BR": "Imagens de óptica adaptativa ESO VLT/SPHERE e curvas de luz, modelo de forma de Vernazza et al. 2020 (Nature Astronomy 4, 136), modelo DAMIT 4392 (CC BY 4.0), usado com as suas 3200 facetas completas."
       }
     },
-    "surfaceResolutions": [
-      "2k",
-      "1k"
-    ],
+    "fallbackColor": "0x4c4c4c",
+    "imaginedRelief": true,
     "description": {
       "en": "The fourth-largest asteroid. In 2019 it was found to be nearly spherical, so round it may qualify as the smallest dwarf planet in the Solar System.",
       "fr": "Le quatrième plus gros astéroïde. En 2019, on l’a découvert quasi sphérique, si rond qu’il pourrait être la plus petite planète naine du Système solaire.",
@@ -100,6 +98,8 @@
     }
   },
   "notes": {
+    "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB). Ce n'est pas une mesure de couleur.",
+    "imaginedRelief": "Aucune carte de ce sol n'est livrée. Depuis le 2026-12-28 il est montré d'une teinte unie, à l'albédo publié, sur le modèle de forme mesuré ; l'image générée par Galaxy ne se montre qu'à la demande.",
     "a": "Éléments osculateurs JPL Horizons exactement à cette époque — voir le commentaire sur Vesta ci-dessus (même correction, même méthode de vérification).",
     "facts.gravity": "Rayon, masse, durée du jour et axe viennent de l'article qui a donné le modèle de forme (Vernazza et al. 2020). La SBDB cite encore IRAS pour le diamètre (407 km) et Scholl et al. (1987) pour GM, sans incertitude."
   }

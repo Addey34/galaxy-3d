@@ -369,18 +369,6 @@
       "bytes": 10489
     },
     {
-      "body": "hygiea",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.38672
-      },
-      "bytes": 228673
-    },
-    {
       "body": "hyperion",
       "layer": "surface",
       "edition": "cassini_iss",
@@ -490,18 +478,6 @@
         "2k": 0.01016
       },
       "bytes": 174122
-    },
-    {
-      "body": "kerberos",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.61583
-      },
-      "bytes": 553053
     },
     {
       "body": "lutetia",
@@ -642,18 +618,6 @@
       "bytes": 10511
     },
     {
-      "body": "pallas",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.09689
-      },
-      "bytes": 409791
-    },
-    {
       "body": "phobos",
       "layer": "surface",
       "shipped": [
@@ -778,18 +742,6 @@
         "2k": 0.01153
       },
       "bytes": 139262
-    },
-    {
-      "body": "styx",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.6057
-      },
-      "bytes": 571293
     },
     {
       "body": "sun",

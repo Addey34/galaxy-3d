@@ -1940,6 +1940,15 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
       type: 'conjunction',
     }).format(UNREVIEWED_TRANSLATIONS.map((code) => names.of(code) ?? code));
   };
+  const imagined = [...catalogue.values()].filter(
+    (body) => body.imaginedRelief
+  ).length;
+  const illustrated = (lang: DocLocale): string =>
+    escapeHtml(
+      new Intl.ListFormat(INTL_LOCALE[lang], { type: 'conjunction' }).format(
+        [...ILLUSTRATIVE_SURFACES.keys()].map((id) => name(id, lang))
+      )
+    );
   const limits: DocText[] = [
     {
       en: `The Earth is drawn at the Earth-Moon barycentre, not at its own centre, to avoid a monthly wobble that would show as a zigzag at true scale and high speed; the Moon is placed correctly relative to that point. This offset is what the Earth row of the accuracy table measures${earth ? ` (${num(earth.km?.mean)} km on average)` : ''}.`,
@@ -1990,10 +1999,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
       'pt-BR': `Um corpo entrega os tamanhos de textura que a sua fonte realmente admite, nunca mais: não ampliamos um mapa publicado, e um tamanho só é entregue quando ele traz detalhe que o tamanho inferior não tem. Então um corpo servido em 2k não é um corpo negligenciado, é um corpo cujo mapa publicado para ali. ${TEXTURE_LADDER_ROWS} conjuntos de texturas são medidos assim em cada compilação.`,
     },
     {
-      en: `${ILLUSTRATIVE_SURFACES.size} bodies have never been mapped globally: their surfaces are illustrative, not scientific. The <a href="${docPath('sources', locale)}">sources page</a> lists them.`,
-      fr: `${ILLUSTRATIVE_SURFACES.size} corps n’ont jamais été cartographiés globalement : leur surface est illustrative, pas scientifique. La <a href="${docPath('sources', locale)}">page des sources</a> les énumère.`,
-      es: `${ILLUSTRATIVE_SURFACES.size} cuerpos nunca han sido cartografiados por completo: sus superficies son ilustrativas, no científicas. La <a href="${docPath('sources', locale)}">página de fuentes</a> los enumera.`,
-      'pt-BR': `${ILLUSTRATIVE_SURFACES.size} corpos nunca foram mapeados por completo: as suas superfícies são ilustrativas, não científicas. A <a href="${docPath('sources', locale)}">página de fontes</a> os lista.`,
+      en: `A body whose ground Galaxy has no map of is shown in one flat tone, with no invented detail. For ${imagined} of them the card offers an imagined relief, shown only when you ask for it. ${illustrated('en')} wear an illustrative image: spacecraft have photographed them, but Galaxy has no scientific map of them. The <a href="${docPath('sources', locale)}">sources page</a> lists these images.`,
+      fr: `Un corps dont Galaxy n’a pas de carte du sol est montré d’une teinte unie, sans détail inventé. Pour ${imagined} d’entre eux, la fiche propose un relief imaginé, montré seulement si vous le demandez. ${illustrated('fr')} portent une image illustrative : des sondes les ont photographiés, mais Galaxy n’en a pas de carte scientifique. La <a href="${docPath('sources', locale)}">page des sources</a> énumère ces images.`,
+      es: `Un cuerpo de cuyo suelo Galaxy no tiene mapa se muestra con un tono uniforme, sin detalle inventado. Para ${imagined} de ellos, la ficha propone un relieve imaginado, que solo se muestra si usted lo pide. ${illustrated('es')} llevan una imagen ilustrativa: hay sondas que los han fotografiado, pero Galaxy no tiene un mapa científico de ellos. La <a href="${docPath('sources', locale)}">página de fuentes</a> enumera estas imágenes.`,
+      'pt-BR': `Um corpo de cujo solo a Galaxy não tem mapa aparece em um tom uniforme, sem detalhe inventado. Para ${imagined} deles, a ficha propõe um relevo imaginado, exibido só se você pedir. ${illustrated('pt-BR')} têm uma imagem ilustrativa: sondas já os fotografaram, mas a Galaxy não tem um mapa científico deles. A <a href="${docPath('sources', locale)}">página de fontes</a> lista essas imagens.`,
     },
     ...(UNREVIEWED_TRANSLATIONS.length > 0
       ? [

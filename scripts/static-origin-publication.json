@@ -731,6 +731,30 @@
       "bytes": 295006,
       "sha256": "caebca7fe1f23df3de2fb30dcd6c047908331f5a3e3c45601252186c2d22b6e8",
       "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/hygiea/hygiea_surface_1k.jpg",
+      "bytes": 34210,
+      "sha256": "0a216289db5c3462caee44522591bdd2d1b3e9a259a30cfac67caed36ba00baa",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/kerberos/kerberos_surface_1k.jpg",
+      "bytes": 73237,
+      "sha256": "bd29bacf88ed789afd837a74ddc2da508b1f53801ab16c3a9b8955f5862fb0d2",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/pallas/pallas_surface_1k.jpg",
+      "bytes": 59516,
+      "sha256": "228ffadd284074b815360a5afb92e3ed327cc40f93b305e138f13aa371e63a62",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/styx/styx_surface_1k.jpg",
+      "bytes": 75613,
+      "sha256": "37fa90f855471f63029608defb49f082606e81a274461e866077795f1bb4ec57",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
     }
   ],
   "replace": [

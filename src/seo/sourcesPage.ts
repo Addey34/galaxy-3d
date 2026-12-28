@@ -1051,11 +1051,11 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         'pt-BR': 'Texturas de superfície',
       }),
       `<p>${L({
-        en: 'An <strong>illustrative</strong> surface is not a scientific map: either no spacecraft has imaged the body well enough, or the images were never assembled into a global mosaic. Credits are quoted as recorded in the project’s provenance file.',
-        fr: 'Une surface <strong>illustrative</strong> n’est pas une carte scientifique : soit aucune sonde n’a photographié le corps assez bien, soit les images n’ont jamais été assemblées en mosaïque globale. Les crédits sont cités tels qu’inscrits dans le fichier de provenance du projet.',
-        es: 'Una superficie <strong>ilustrativa</strong> no es un mapa científico: o ninguna sonda ha fotografiado el cuerpo lo bastante bien, o las imágenes nunca se ensamblaron en un mosaico global. Los créditos se citan tal como están registrados en el archivo de procedencia del proyecto.',
+        en: 'An <strong>illustrative</strong> surface is not a scientific map: either no spacecraft has imaged the body well enough, or the images were never assembled into a global mosaic. One marked “shown on request” appears only when you ask for the imagined relief on the body’s card. Credits are quoted as recorded in the project’s provenance file.',
+        fr: 'Une surface <strong>illustrative</strong> n’est pas une carte scientifique : soit aucune sonde n’a photographié le corps assez bien, soit les images n’ont jamais été assemblées en mosaïque globale. Une image « montrée à la demande » n’apparaît que si vous demandez le relief imaginé sur la fiche du corps. Les crédits sont cités tels qu’inscrits dans le fichier de provenance du projet.',
+        es: 'Una superficie <strong>ilustrativa</strong> no es un mapa científico: o ninguna sonda ha fotografiado el cuerpo lo bastante bien, o las imágenes nunca se ensamblaron en un mosaico global. Una imagen que «se muestra a petición» solo aparece si usted pide el relieve imaginado en la ficha del cuerpo. Los créditos se citan tal como están registrados en el archivo de procedencia del proyecto.',
         'pt-BR':
-          'Uma superfície <strong>ilustrativa</strong> não é um mapa científico: ou nenhuma sonda fotografou o corpo bem o bastante, ou as imagens nunca foram montadas em um mosaico global. Os créditos são citados tal como registrados no arquivo de procedência do projeto.',
+          'Uma superfície <strong>ilustrativa</strong> não é um mapa científico: ou nenhuma sonda fotografou o corpo bem o bastante, ou as imagens nunca foram montadas em um mosaico global. Uma imagem “exibida a pedido” só aparece se você pedir o relevo imaginado na ficha do corpo. Os créditos são citados tal como registrados no arquivo de procedência do projeto.',
       })}</p>` +
         docTable(
           L({

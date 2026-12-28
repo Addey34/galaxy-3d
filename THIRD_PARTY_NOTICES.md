@@ -174,7 +174,8 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
 4. **Generated: original, no third-party rights.** Procedurally generated textures
    (`scripts/generate-procedural-textures.mjs`: seeded fractal noise, synthetic craters/basins/
    ice-patches parameterized from each body's real published data, no external image involved)
-   for bodies that have never been imaged well enough for a global mosaic to exist:
+   for bodies that have never been imaged well enough for a global mosaic to exist. Since 2026-12-28 they are
+   shown only when the visitor asks for the imagined relief; the ground is otherwise one flat tone:
    `styx`, `kerberos` (imaged by
    New Horizons, but at too low a resolution for a map; see each body's provenance file for the specific
    coverage limit), plus `pallas` and `hygiea` (2026-08-27: replaced their previous asset, whose

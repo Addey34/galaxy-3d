@@ -3416,9 +3416,15 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   la teinte reste la mesure en tout point, et la luminance moyenne du dessin (`config/imaginedRelief.json`, écrite par
   `measure-display-albedo.mjs`) est ramenée à 1, si bien que le monde garde sa clarté publiée. Essayé et écarté : ramener chaque
   canal à la teinte, ce qui laissait à Makémaké le bleu et le rouge peints par le graphiste. Un seul palier (2k) est livré ; les
-  six autres images sont gardées en ligne (`retain`). Le choix vaut pour les trois mondes, n'est jamais mémorisé, et une fiche
+  six autres images sont gardées en ligne (`retain`). Le choix vaut pour tous ces mondes, n'est jamais mémorisé, et une fiche
   quittée rend la teinte. Ajouter un monde : `imaginedRelief` sur sa fiche, `onRequest` sur son image, puis
   `measure-display-albedo.mjs --write`. Gardes : `imaginedRelief.test.ts`, `illustrativeSurfaces.test.ts`, `e2e/neverSeen.spec.ts`.
+- **Styx, Kerbéros, Pallas et Hygie suivent la même règle** (2026-12-28) : leurs cratères, générés par Galaxy, étaient les derniers
+  à se montrer d'office. Aucune mesure de leur couleur n'est dans le relevé : la fiche parle donc de « clarté mesurée », jamais de
+  couleur (`MEASURED_TINT_BODIES` tranche), et leur teinte est un gris à l'albédo publié. Pallas et Hygie gardent leur modèle de
+  forme : il porte alors le matériau de la surface, uni ou au relief imaginé (`CelestialObject._drapeSurface`), au lieu d'une
+  couleur cuite. Plus aucune surface GÉNÉRÉE ne se montre d'office ; il reste deux images dessinées, Halley et Amalthée. Les
+  quatre images 1k sont gardées en ligne (`retain`).
 - **Hors de la règle, chacun avec sa raison écrite dans la table** :
   - les corps dont le disque vu est une ATMOSPHÈRE : le catalogue en déclare une (Terre, Vénus),
     la fiche du NSSDCA publie une pression de surface d'au moins 1 mbar (Mars 6,36 mb, les

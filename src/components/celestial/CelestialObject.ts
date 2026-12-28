@@ -181,11 +181,14 @@ export default class CelestialObject {
     return this._applied.get(layer)?.base;
   }
 
-  /** La surface d'un corps en TEINTE UNIE (ni carte ni modèle) et le chargeur d'images : ce que lit `imaginedRelief.ts`. */
+  /**
+   * La surface d'un corps en TEINTE UNIE et le chargeur d'images : ce que lit `imaginedRelief.ts`. Un modèle de forme la porte
+   * aussi quand un relief imaginé existe (`_drapeSurface`) ; sinon sa couleur est cuite dans ses sommets.
+   */
   plainSurface(): PlainSurface | null {
     const material = this.layers.get('surface')?.material;
     return !this._hasTextures &&
-      !this.config.model &&
+      (!this.config.model || this.config.imaginedRelief) &&
       material instanceof THREE.MeshStandardMaterial
       ? { material, textures: this.textureSystem }
       : null;
@@ -2403,7 +2406,12 @@ export default class CelestialObject {
    */
   private _drapeSurface(meshes: THREE.Mesh[]): boolean {
     const surface = this.layers.get('surface');
-    if (!this.config.textures?.surface || !surface) return false;
+    // Un relief imaginé se pose sur le matériau de la surface : le modèle le porte aussi, d'office en teinte unie.
+    if (
+      !surface ||
+      !(this.config.textures?.surface || this.config.imaginedRelief)
+    )
+      return false;
     const material = surface.material;
     if (this.config.model?.atlas) {
       // L'atlas est DANS le fichier : on garde la géométrie telle quelle (indexée, normales lisses

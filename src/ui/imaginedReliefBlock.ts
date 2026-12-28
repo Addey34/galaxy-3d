@@ -1,7 +1,8 @@
 /**
- * COULEUR MESURÉE OU RELIEF IMAGINÉ (2026-12-26), au choix du visiteur, sur la fiche d'un monde qu'aucune sonde n'a vu de près et
- * dont Galaxy a une image de graphiste (`CelestialBodyConfig.imaginedRelief`). La mesure est montrée d'office ; le relief
- * imaginé se demande, porte le badge « surface fictive », et le bloc dit ce qui est inventé et ce qui est mesuré.
+ * COULEUR MESURÉE OU RELIEF IMAGINÉ (2026-12-26), au choix du visiteur, sur la fiche d'un monde sans carte dont Galaxy a une image
+ * de graphiste, ou générée par ses soins (`CelestialBodyConfig.imaginedRelief`). La mesure est montrée d'office ; le relief imaginé
+ * se demande, porte le badge « surface fictive », et le bloc dit ce qui est inventé et ce qui est mesuré : la couleur et la clarté
+ * des premiers (`MEASURED_TINT_BODIES`), la seule clarté des autres.
  *
  * Le choix vaut pour tous ces mondes jusqu'à ce que le visiteur en change ou quitte la page : comme tout contenu de scène, il
  * n'est pas mémorisé. Fiche quittée, le monde reprend sa teinte mesurée : la scène reste celle que la fiche décrit.
@@ -11,6 +12,7 @@ import './surfaceEditionsBlock.css';
 import { ImaginedRelief } from '@/components/celestial/imaginedRelief';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { MEASURED_TINT_BODIES } from '@/config/colorNature';
 import { onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import { getAnnouncer } from './announcer';
@@ -68,6 +70,11 @@ export function setupImaginedReliefBlock(
   // Sous les chiffres, avant la position : le choix se voit sans défiler.
   facts.before(box);
 
+  /** Une couleur mesurée, ou la seule clarté : ce que le monde affiché permet de dire. */
+  const tinted = (): boolean =>
+    shown !== null && MEASURED_TINT_BODIES.has(shown);
+  const explain = (): string => t(tinted() ? 'im.note' : 'im.note.generated');
+
   /** Le choix coché, le badge et la note, alignés sur ce que la SCÈNE montre. */
   const sync = (): void => {
     if (!shown) return;
@@ -83,7 +90,7 @@ export function setupImaginedReliefBlock(
     if (badge.hidden === imagined) badge.hidden = !imagined;
     if (imagined && badge.textContent !== t('bi.fictional')) {
       badge.textContent = t('bi.fictional');
-      badge.title = t('im.note');
+      badge.title = explain();
     }
     about.hidden = !imagined;
     box.dataset['shown'] = imagined ? 'imagined' : 'measured';
@@ -115,7 +122,14 @@ export function setupImaginedReliefBlock(
   const choose = async (next: Choice): Promise<void> => {
     if (!shown || next === choice) return;
     choice = next;
-    if (await apply(shown)) getAnnouncer().announce(t(`im.announce.${next}`));
+    if (await apply(shown))
+      getAnnouncer().announce(
+        t(
+          next === 'measured' && !tinted()
+            ? 'im.announce.brightness'
+            : `im.announce.${next}`
+        )
+      );
   };
 
   group.addEventListener('keydown', (event) => {
@@ -128,9 +142,9 @@ export function setupImaginedReliefBlock(
 
   const label = (): void => {
     title.textContent = t('im.title');
-    options[0]!.textContent = t('im.measured');
+    options[0]!.textContent = t(tinted() ? 'im.measured' : 'im.brightness');
     options[1]!.textContent = t('im.imagined');
-    about.textContent = `${t('im.note')} ${t('im.credit')}`;
+    about.textContent = `${explain()} ${t(tinted() ? 'im.credit' : 'im.credit.generated')}`;
   };
 
   const render = (current: string | null): void => {
