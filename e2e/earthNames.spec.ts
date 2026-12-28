@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { approachUntilNamed } from './approachNames';
 import { waitForCalmMainThread } from './mainThread';
 import { blockExternalNetwork } from './netBlock';
 
@@ -24,23 +25,6 @@ async function boot(page: Page, query: string, locale = 'en'): Promise<void> {
   await page.goto(`/${query}`);
   await expect(page.locator('#loader')).toBeHidden({ timeout: 30_000 });
   await waitForCalmMainThread(page);
-}
-
-/**
- * La Terre arrive désormais À 9 RAYONS (`core/layerDistances.ts`, lot D) : au-dessus du seuil des
- * noms (8), donc sans nom posé. On approche à la molette jusqu'à ce que la couche en écrive, comme
- * le test de la Lune (`gazetteer.spec.ts`) ; ces tests supposaient l'arrivée déjà « à l'approche ».
- */
-async function approachUntilNamed(page: Page): Promise<void> {
-  const overlay = page.locator('#gazetteer-overlay');
-  const box = await page.locator('canvas').first().boundingBox();
-  if (!box) throw new Error('canvas absent');
-  for (let i = 0; i < 14; i += 1) {
-    if (Number((await overlay.getAttribute('data-names')) ?? '0') > 0) return;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.wheel(0, -1200);
-    await page.waitForTimeout(400);
-  }
 }
 
 test('ne demande pas les noms de la Terre au démarrage', async ({ page }) => {
