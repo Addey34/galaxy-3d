@@ -941,6 +941,88 @@
         "maskNoData": true
       }
     },
+    "proteus-voyager": {
+      "$comment": "Protée vue par Voyager 2, 1989-08-24 et 25, même chaîne qu'umbriel-voyager (images GEOMED du nœud Ring-Moon, VGISS_8207, domaine public ; CK discontinu ; noyau de Neptune nep081, les suivants ne portent plus Protée). Une seule photo est fine (C1138920, 1,14 km/px) : sous-exposée et noyée dans la lumière parasite de Neptune, d'où `veil` et le lissage. Trois vues lointaines (6,5 km/px) montrent l'autre côté. `detailBase: flat` : le modèle de forme, grossier, imprimait un anneau dans l'albédo. Vérité : IAU_PROTEUS (PCK00010).",
+      "body": "proteus",
+      "naifBody": "808",
+      "spacecraft": "-32",
+      "camera": {
+        "instrument": "-32101",
+        "lines": 1000,
+        "samples": 1000,
+        "lineAxis": "+Y",
+        "sampleAxis": "+X",
+        "pixelScaleRad": 7.8125e-06,
+        "discreteCk": {
+          "structure": "-32100",
+          "from": "VG2_SCAN_PLATFORM",
+          "clockKey": "SPACECRAFT_CLOCK_STOP_COUNT",
+          "partition": "3",
+          "tolerance": "0:00:400"
+        }
+      },
+      "kernelBase": "https://naif.jpl.nasa.gov/pub/naif/",
+      "kernels": [
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00010.tpc",
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+        "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/sclk/vg200051.tsc",
+        "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/fk/vg2_v02.tf",
+        "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/ik/vg2_issna_v02.ti",
+        "https://naif.jpl.nasa.gov/pub/naif/VOYAGER/kernels/spk/vgr2_nep081.bsp",
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/a_old_versions/nep081.bsp",
+        "https://pds-rings.seti.org/voyager/ck/vg2_nep_version1_type1_iss_sedr.bc"
+      ],
+      "imageBase": "https://opus.pds-rings.seti.org/holdings/volumes/VGISS_8xxx/VGISS_8207/DATA/",
+      "images": [
+        "C11389XX/C1138920_GEOMED",
+        "C11373XX/C1137350_GEOMED",
+        "C11373XX/C1137339_GEOMED",
+        "C11373XX/C1137328_GEOMED"
+      ],
+      "imageSuffix": ".IMG",
+      "labelSuffix": ".LBL",
+      "imageFormat": "pds3-detached",
+      "truthFrame": "IAU_PROTEUS",
+      "search": {
+        "coarseBin": [8, 8],
+        "fineBin": [2, 2],
+        "coarseSigma": 1,
+        "fineSigma": 1,
+        "maxShiftPx": [100, 100]
+      },
+      "map": {
+        "images": [
+          "C11389XX/C1138920_GEOMED",
+          "C11373XX/C1137350_GEOMED",
+          "C11373XX/C1137339_GEOMED",
+          "C11373XX/C1137328_GEOMED"
+        ],
+        "splitTime": "1989-08-24T14:42:00",
+        "pointsPerCell": 3,
+        "limbPx": 3,
+        "maxAngle": 75,
+        "weightByResolution": true,
+        "maskNoData": true,
+        "smoothDeg": 1.2,
+        "texture": "detail",
+        "detailBase": "flat",
+        "detailSigmaDeg": 20,
+        "detailEdgeDeg": 4,
+        "mosaicPhase": [0, 90],
+        "pixelKm": 1.5,
+        "closeUpMarginPx": 120,
+        "minIslandDeg": 30
+      },
+      "veil": {
+        "C11389XX/C1138920_GEOMED": {
+          "center": [640, 385],
+          "radiusPx": 182,
+          "degree": 3,
+          "smoothPx": 4
+        }
+      }
+    },
     "hyperion-cassini": {
       "$comment": "Hypérion vu par Cassini de 2005 à 2016 (ISS, caméra étroite, étalonnage I/F du nœud Rings du PDS, domaine public). Le corps culbute sans période : aucun noyau n'en donne l'orientation, donc chaque photo a la sienne, dans scripts/tumbler-poses.json (`align`, cf. scripts/spice-pose/tumbler.py). La première image est celle d'où la carte peut repartir de zéro. N1694886868 est saturée. Témoin : le lot A (septembre 2005 et juin 2006) contre le lot B (novembre 2010 et mai 2015), qui n'ont aucune photo en commun.",
       "body": "hyperion",

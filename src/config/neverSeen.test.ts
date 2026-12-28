@@ -162,6 +162,7 @@ describe('les cartes livrées', () => {
     donaldjohanson: 'un sol presque de la même teinte que le reste',
     'tempel-1': 'un sol presque de la même teinte que le reste',
     'hartley-2': 'un sol presque de la même teinte que le reste',
+    proteus: 'un sol presque de la même teinte que le reste',
   };
 
   it.each(

@@ -23,7 +23,7 @@
     "titania": 0.19209,
     "oberon": 0.19185,
     "triton": 1.07765,
-    "proteus": 0.24839,
+    "proteus": 0.19274,
     "nereid": 1.00989,
     "ceres": 0.18821,
     "vesta": 2.26157,
@@ -496,9 +496,9 @@
         "path": "nssdcaSatellites.proteus.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
       },
-      "texture": "public/assets/textures/proteus/proteus_surface_1k.jpg",
-      "textureMeanLuminance": 0.2013,
-      "gain": 0.24839
+      "texture": "public/assets/textures/proteus/proteus_surface__voyager2_1989_1k.jpg",
+      "textureMeanLuminance": 0.25941,
+      "gain": 0.19274
     },
     {
       "body": "nereid",

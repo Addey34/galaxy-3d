@@ -10171,6 +10171,14 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **La face d'aujourd'hui est arbitraire** : le noyau dit lui-même ne valoir qu'autour du survol. « Voir le côté photographié » mène au 14 juillet 2015.
 - **Le modèle d'Hydre penche de 14 degrés sur son axe d'inertie** : c'est l'axe mesuré qui est gardé (`MEASURED_POLE_FRAME`). La tache rouge de Nix n'est pas dessinée, LORRI photographie en noir et blanc.
 
+**Protée, quatre photos de Voyager 2** (2026-12-28). Son sol était inventé. `pnpm pose:spice map proteus-voyager` pose quatre images de la caméra étroite (VGISS_8207) sur le modèle de forme de Stooke, déjà livré, dans le repère de l'UAI : la moitié de la surface, le reste en teinte unie.
+
+- **Une seule photo est fine** (1,14 km par pixel, 25 août 1989 à 03 h 10), et le voile de lumière parasite de Neptune y est plus clair que la lune. `veil` (recette) retire ce voile par un polynôme ajusté sur le ciel voisin, puis lisse l'image. La largeur du lissage est MESURÉE : le grain de la lune comparé au grain du ciel dit que 77 % du relief est réel à 11 km, 46 % à 5 km. Plus fin, la carte montrerait du bruit pour du sol.
+- **Les trois vues lointaines** (6,5 km par pixel) montrent l'autre face, treize heures plus tôt. `closeUpMarginPx` élargit le recadrage de `pixelKm` : la visée y est fausse de 84 pixels, et la marge d'origine coupait la lune.
+- **Le modèle de forme ne corrige pas l'éclairage** (`detailBase: "flat"`) : trop grossier, il imprimait un anneau clair qu'aucune photo ne montre. `minIslandDeg` retire les crêtes isolées au bord de l'ombre.
+- **Le modèle livré est dans le bon sens** : son contour rend les quatre photos à 2, 7, 8 et 8 km près, un demi-tour à 7, 13, 13 et 16. Un ajustement libre gagne moins de 3 km en le tournant de 16 degrés, trop peu pour le corriger. Le nom Pharos (longitude 0) y tombe dans un creux.
+- **Limite** : aucune seconde photo ne recoupe la photo fine. Son sol n'a pour garant que la géométrie des noyaux.
+
 **Xiangliu, la lune de Gonggong** (2026-12-26). Kiss et al. (2019) publient six positions de Hubble, de 2009 à 2017, et DEUX orbites en miroir, sans pouvoir trancher tant que Gonggong n'aura pas avancé sur la sienne. `fitXiangliu` ajuste une ellipse aux six positions depuis chacun des deux plans publiés, et retombe sur les deux orbites de l'article (pôle à un degré et demi au plus, période à moins de 0,001 jour).
 
 - **La scène dessine la meilleure** (khi-deux de 3,9 contre 8,1), celle que l'article appelle rétrograde. Ce n'est pas une preuve : si l'autre est la vraie, la lune est jusqu'à 32 000 km plus loin, et la fiche, la visite et la page de méthode le disent. Quand une observation tranchera, relancer `moons:published` avec elle.

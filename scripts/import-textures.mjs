@@ -916,6 +916,25 @@ const IMPORTS = [
     tier: 'free',
   },
   {
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Quatre images NAC de Voyager 2 d'août 1989 (VGISS_8207, GEOMED) posées sur
+    // la forme de Stooke : `pnpm pose:spice map proteus-voyager --step 0.25`, puis `compose-albedo-texture.mjs` avec le même fichier en
+    // trois bandes, `--albedo 0.1` (NSSDCA) et `--width 720`. Palier de base à la largeur de la source : la photo fine, lissée à 11 km,
+    // ne porte qu'environ 240 px de circonférence. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
+    body: 'proteus',
+    layer: 'surface',
+    src: `${VOYAGER_MOONS}/proteus_voyager_map.png`,
+    edition: 'voyager2_1989',
+    resolutions: ['1k'],
+    baseTierAtSourceWidth: true,
+    fillHoles: false,
+    source:
+      'https://opus.pds-rings.seti.org/holdings/volumes/VGISS_8xxx/VGISS_8207/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL Voyager 2 ISS, PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
     // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Onze images L'LORRI (2015-07-13 et 14) posées sur la forme de Porter (2021) :
     // `pnpm pose:spice map nix-newhorizons --step 0.25`, puis `compose-albedo-texture.mjs` avec le même fichier en trois bandes,
     // `--albedo 0.56` (NSSDCA), `--width 1440` et `--max-saturated 0.5`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.

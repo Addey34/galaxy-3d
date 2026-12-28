@@ -432,6 +432,10 @@ def geometry(sp, target):
     frames = []
     for name in target["images"]:
         a, window, lbl = load_frame(target, name)
+        veil = target.get("veil", {}).get(name)
+        if veil:
+            # Lumière parasite aussi claire que la lune : retirée avant tout calage (`veil` de la recette).
+            a = remove_veil(a, veil["center"], veil["radiusPx"], veil["degree"], veil.get("smoothPx", 0))
         frames.append(a)
         et = sp.str2et(lbl["START_TIME"]) + exposure_seconds(lbl["EXPOSURE_DURATION"], target.get("exposureUnit", "s")) / 2
         p, lt = sp.spkpos(target["naifBody"], et, "J2000", "LT+S", target["spacecraft"])
@@ -758,10 +762,39 @@ def pointing_shift(scene, cam, B, g, image, b, maxshift_px, mask_no_data=False):
     return s[0] * b[0], s[1] * b[1]
 
 
-def close_up(cam, g, image, radius_km, pixel_km):
+def remove_veil(image, center, radius_px, degree, smooth_px=0):
+    """Retire la lumière parasite d'une image de Voyager : un polynôme ajusté sur le ciel AUTOUR du disque (Protée, 2026-12-28, où le
+    voile est aussi clair que la lune). `center` et `radius_px` viennent de la recette, lus sur l'image. Loin du disque le ciel est posé
+    noir ; la marge du redressement géométrique vaut zéro, ce que `maskNoData` lit comme une absence de donnée."""
+    from scipy.ndimage import gaussian_filter
+
+    half = round(1.55 * radius_px)
+    H, W = image.shape
+    l0, l1 = max(center[0] - half, 0), min(center[0] + half, H)
+    s0, s1 = max(center[1] - half, 0), min(center[1] + half, W)
+    part = np.nan_to_num(image[l0:l1, s0:s1]).astype(float)
+    y, x = np.mgrid[l0:l1, s0:s1]
+    y, x = (y - center[0]) / half, (x - center[1]) / half
+    # La marge du redressement géométrique : presque nulle, sans être exactement zéro.
+    framed = gaussian_filter(part, 4) > 0.45 * np.median(part[part != 0])
+    sky = framed & (np.hypot(y, x) * half > 1.18 * radius_px)
+    terms = [(p, q) for p in range(degree + 1) for q in range(degree + 1 - p)]
+    fit = np.linalg.lstsq(np.stack([y[sky] ** p * x[sky] ** q for p, q in terms], 1), part[sky], rcond=None)[0]
+    clean = part - sum(c * y**p * x**q for c, (p, q) in zip(fit, terms))
+    if smooth_px:
+        # Le grain d'une pose sous-exposée : lissé AVANT la projection, sinon le tri des valeurs aberrantes troue la carte.
+        part_ok = np.maximum(gaussian_filter(framed.astype(float), smooth_px), 1e-6)
+        clean = gaussian_filter(np.where(framed, clean, 0), smooth_px) / part_ok
+    out = np.full(image.shape, 1e-9)
+    out[l0:l1, s0:s1] = np.where(framed, clean, 0)
+    return np.where(np.nan_to_num(image) == 0, 0, out)
+
+
+def close_up(cam, g, image, radius_km, pixel_km, margin_px=24):
     """Une petite lune ne fait que quelques dizaines de pixels : le calage à un pixel près y vaut plusieurs degrés. Rend l'image
     découpée autour de la place prévue et suréchantillonnée pour qu'un pixel vaille au plus `pixel_km`, avec la caméra et la vue
-    qui vont avec. Aucun détail n'est ajouté : seuls le calage et la lecture deviennent fins (Nix et Hydre, 2026-12-28)."""
+    qui vont avec. Aucun détail n'est ajouté : seuls le calage et la lecture deviennent fins (Nix et Hydre, 2026-12-28).
+    `margin_px` doit dépasser l'erreur de visée (84 pixels sur Protée), sinon la lune sort du recadrage."""
     from scipy.ndimage import zoom
 
     km = g["d"] / cam.ks
@@ -770,7 +803,7 @@ def close_up(cam, g, image, radius_km, pixel_km):
     x = v @ cam.boresight
     line = cam.lines / 2 + cam.kl * (v @ cam.line_axis) / x - g["window"][0]
     samp = cam.samples / 2 + cam.ks * (v @ cam.sample_axis) / x - g["window"][1]
-    half = int(radius_km / km) + 24
+    half = int(radius_km / km) + margin_px
     l0, s0 = max(int(line) - half, 0), max(int(samp) - half, 0)
     part = np.nan_to_num(image[l0 : int(line) + half, s0 : int(samp) + half])
     big = zoom(part, k, order=3, grid_mode=True, mode="nearest") if k > 1 else part
@@ -959,6 +992,18 @@ def local_offsets(ref, img, step, window_deg=6.0, reach_deg=4.0, every_deg=3.0, 
     fields = [t * k / np.maximum(total[2], 1e-30) for t in total[:2]]
     grow = lambda f: np.pad(zoom(f, k, order=1), ((0, ref.shape[0] - H * k), (0, ref.shape[1] - L * k)), mode="edge")
     return [grow(f) for f in fields], float(np.median(before)), float(np.median(after)), len(before)
+
+
+def drop_islands(m, step, min_deg):
+    """Retire les morceaux de sol vu plus petits qu'un carré de `min_deg` degrés de côté : au bord de l'ombre, ce sont des crêtes
+    isolées, trop sombres pour dire quoi que ce soit du sol (Protée)."""
+    from scipy.ndimage import label
+
+    parts, _ = label(fill_small_gaps(m) > 0, structure=np.ones((3, 3)))
+    lat = 90 - (np.arange(m.shape[0]) + 0.5) * step
+    area = np.cos(np.radians(lat))[:, None] * np.ones((1, m.shape[1])) * step**2
+    size = np.bincount(parts.ravel(), weights=area.ravel())
+    return np.where((parts > 0) & (size[parts] >= min_deg**2), m, 0)
 
 
 def texture_fill(m, feather_cells):

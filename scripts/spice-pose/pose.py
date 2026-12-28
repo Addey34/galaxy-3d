@@ -300,7 +300,7 @@ def cmd_map(t, a):
         B = pose_at(g)
         cam, scene, bins, zoomed, reach = whole, full, (4, 4), 1, t["search"]["maxShiftPx"]
         if "pixelKm" in m:
-            cam, g, image, zoomed = pk.close_up(whole, g, image, np.abs(mesh.pos).max(), m["pixelKm"])
+            cam, g, image, zoomed = pk.close_up(whole, g, image, np.abs(mesh.pos).max(), m["pixelKm"], m.get("closeUpMarginPx", 24))
             scene, bins, reach = pk.make_scene(mesh, g["d"] / cam.ks, 3), (1, 1), [v * zoomed for v in reach]
         shift = pk.pointing_shift(scene, cam, B, g, image, bins, tuple(reach), m.get("maskNoData", False))
         lat, lon, refl, w, iof, idx = pk.reflectance_samples(
@@ -412,7 +412,14 @@ def write_texture(t, out, step):
         px_per_deg = math.radians(1) * radius / math.sqrt(texel_area)
         tex = pk.atlas_texture(load("A"), load("mosaic"), labels, 1.5 * px_per_deg, 2.0 * px_per_deg)
     elif m.get("texture") == "detail":
-        tex = pk.detail_texture(load(m.get("detailBase", "A")), load("mosaic"), step, m.get("detailSigmaDeg", 1.5), edge_deg=m.get("detailEdgeDeg", 0))
+        mosaic = load("mosaic")
+        if "minIslandDeg" in m:
+            mosaic = pk.drop_islands(mosaic, step, m["minIslandDeg"])
+        # `detailBase: "flat"` : les photos seules. Un modèle de forme grossier imprime ses creux dans l'albédo (un anneau clair sur
+        # Protée, absent des photos).
+        flat = m.get("detailBase") == "flat"
+        base = np.where(mosaic > 0, 1.0, 0) if flat else load(m.get("detailBase", "A"))
+        tex = pk.detail_texture(base, mosaic, step, m.get("detailSigmaDeg", 1.5), edge_deg=m.get("detailEdgeDeg", 0))
     else:
         tex = pk.texture_fill(load(m.get("textureGroup", "A")), round(2.0 / step))
     if m.get("smoothDeg"):

@@ -758,6 +758,9 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
     return out;
   }
 
+  /** Au-delà de 75° d'incidence ou d'émission, la recette de Protée (`maxAngle`) ne garde plus rien. */
+  const GRAZING = Math.cos((75 * Math.PI) / 180);
+
   const offered = [...SURFACE_SEEN_BY_BODY.keys()].flatMap((body) => {
     const day = seenSideDay(body);
     return day ? [[body, day] as const] : [];
@@ -767,7 +770,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   );
   const horizons = horizonsServiceFromDisk();
 
-  it('dix-sept mondes', () => {
+  it('dix-huit mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
       'arrokoth',
@@ -779,6 +782,7 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
       'nix',
       'oberon',
       'pluto',
+      'proteus',
       'steins',
       'dinkinesh',
       'donaldjohanson',
@@ -950,4 +954,47 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
         expect(share(turnDeg), String(turnDeg)).toBeLessThan(share(0));
     }
   );
+
+  /**
+   * Protée a été photographiée sur DEUX faces opposées, à treize heures d'écart : le demi-tour qui trahit une carte mal calée y ramène
+   * l'autre face. Le témoin est donc la réunion des deux moments : le sol dessiné et le sol que la sonde voyait éclairé se recouvrent.
+   */
+  it('proteus : le sol dessiné est celui des deux moments où Voyager 2 l’a photographiée', async () => {
+    const { facets } = await groundOf('proteus');
+    const views = ['1989-08-24T14:46:13Z', '1989-08-25T03:10:20Z'].map(
+      (iso) => {
+        const date = new Date(iso);
+        const from = horizons
+          .getHeliocentricAU('proteus', date)!
+          .clone()
+          .add(ephemeris.getHeliocentricAU(Body.Neptune, date));
+        const eye = horizons
+          .getHeliocentricAU('voyager2', date)!
+          .clone()
+          .sub(from);
+        return { date, eye, sun: from.negate() };
+      }
+    );
+    const overlap = (turnDeg: number): number => {
+      const sides = views.map(({ date, eye, sun }) => [
+        localDirection('proteus', date, eye, turnDeg),
+        localDirection('proteus', date, sun, turnDeg),
+      ]);
+      let both = 0;
+      let either = 0;
+      for (const { normal, seen } of facets) {
+        const inView = sides.some(([toEye, toSun]) =>
+          [toEye!, toSun!].every((to) => normal.dot(to) > GRAZING)
+        );
+        if (seen && inView) both++;
+        if (seen || inView) either++;
+      }
+      return both / either;
+    };
+    const inPlace = overlap(0);
+    // Mesuré : 0,65 en place, 0,38 à 0,53 au-delà. À moins de 30°, le sol est trop uni pour trancher.
+    expect(inPlace).toBeGreaterThan(0.6);
+    for (let turnDeg = 60; turnDeg <= 330; turnDeg += 30)
+      expect(overlap(turnDeg), String(turnDeg)).toBeLessThan(inPlace - 0.08);
+  });
 });

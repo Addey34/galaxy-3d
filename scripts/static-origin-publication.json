@@ -304,6 +304,11 @@
       "path": "assets/models/hydra/hydra_shape_2k.glb",
       "bytes": 271280,
       "sha256": "4e3e7764cc2f4ae3b7dd3a7f3167d5a0c29d5e62a7ebf4534eab2943b29d1907"
+    },
+    {
+      "path": "assets/textures/proteus/proteus_surface__voyager2_1989_1k.jpg",
+      "bytes": 7104,
+      "sha256": "3b2f07e9cbd32cb241e5dd7b57d6e22b2a7993bcd1f2d4ce505706a08bace0f2"
     }
   ],
   "retain": [
@@ -713,6 +718,18 @@
       "path": "assets/textures/hydra/hydra_surface_2k.jpg",
       "bytes": 499349,
       "sha256": "a3ef697fbd0a50bff65f9b2914a7363cd07243264532df03ea3be447afc78dda",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/proteus/proteus_surface_1k.jpg",
+      "bytes": 50392,
+      "sha256": "fbd618d3f24d080eb2a19ea0f980ad5517c99c55a932b3dae456afbefc0a9eb9",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/proteus/proteus_surface_2k.jpg",
+      "bytes": 295006,
+      "sha256": "caebca7fe1f23df3de2fb30dcd6c047908331f5a3e3c45601252186c2d22b6e8",
       "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
     }
   ],

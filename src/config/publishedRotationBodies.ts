@@ -4,8 +4,8 @@
  *
  * Un corps n'entre ici qu'avec DEUX preuves, tenues par des tests : son point subsolaire est celui d'Horizons
  * (`core/datedSurfaceRotation.test.ts`), et sa carte est calée en longitude (`textureOrientation.test.ts`). Une rotation
- * juste sur une carte décalée montrerait le mauvais endroit. Amalthée, Umbriel, Obéron et Protée ont une carte générée,
- * sans repère réel : rien n'y est à caler, mais leur axe, leur forme et leurs lieux nommés suivent le modèle.
+ * juste sur une carte décalée montrerait le mauvais endroit. Amalthée a une carte dessinée, sans
+ * repère réel : rien n'y est à caler, mais son axe, sa forme et ses lieux nommés suivent le modèle.
  *
  * Éros (2026-12-24) a pour témoin NEAR Shoemaker, posée trois jours au même endroit : la surface du modèle est à 80 m
  * de la sonde. Gaspra, Ida et Lutetia (2026-12-25) ont leur carte pour témoin : sa partie nette tombe là où la sonde voyait

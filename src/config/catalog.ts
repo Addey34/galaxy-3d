@@ -33,11 +33,11 @@ export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
     // et corrigées du PDS (nœud Ring-Moon), hémisphère sud seul. Ariel et Titania le 2026-10-07, Umbriel et Obéron le 2026-12-25, même chaîne.
     // Hypérion en est SORTI le 2026-12-28 : carte faite de cinquante-quatre photos de Cassini, chacune posée à sa propre orientation.
     // Nix et Hydre le même jour : photos de New Horizons posées sur leurs modèles de forme (Porter 2021).
+    // Protée aussi : quatre photos de Voyager 2 (1989), dont une seule fine, posées sur le modèle de Stooke.
     ['halley', 'imaged'],
     ['pallas', 'unresolved'],
     ['hygiea', 'unresolved'],
     ['amalthea', 'drawn'],
-    ['proteus', 'imaged'],
     ['styx', 'unresolved'],
     ['kerberos', 'unresolved'],
   ]);
