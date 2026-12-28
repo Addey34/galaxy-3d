@@ -102,8 +102,9 @@ const MARKERS = [
   {
     prefix: 'https://ssd.jpl.nasa.gov/api/horizons.api',
     // Lu le 2026-10-09 : l'en-tête d'un objet commence par sa date de révision ; une commande
-    // inconnue rend « No such record », sans elle.
-    marker: () => 'Revised:',
+    // inconnue rend « No such record », sans elle. Sans les deux-points : NEAR (-93) écrit « Revised : », avec une
+    // espace, et le contrôle l'a dite muette à tort jusqu'au 2026-12-28.
+    marker: () => 'Revised',
     what: "en-tête d'objet Horizons",
   },
   {
@@ -158,8 +159,9 @@ const MARKERS = [
   },
   {
     prefix: 'https://arxiv.org/abs/',
-    // DÉRIVÉ : l'identifiant de l'article, que la page affiche en toutes lettres.
-    marker: (url) => `arXiv:${new URL(url).pathname.split('/').pop()}`,
+    // DÉRIVÉ : l'identifiant de l'article, que la page affiche en toutes lettres. Avant 2007 il porte sa rubrique et
+    // une barre (`astro-ph/0005050`) : tout ce qui suit `/abs/`, pas le dernier segment.
+    marker: (url) => `arXiv:${new URL(url).pathname.slice('/abs/'.length)}`,
     what: 'résumé arXiv',
   },
   {
@@ -346,6 +348,13 @@ function stampMs(stamp) {
 
 export const MARKER_RULES = MARKERS;
 
+/** Node ne dit que « fetch failed » ; la vraie raison (certificat expiré, nom inconnu) est dans `cause`. */
+export const failureDetail = (error) =>
+  [error?.message ?? error, error?.cause?.message]
+    .filter(Boolean)
+    .join(' : ')
+    .slice(0, 160);
+
 /** La règle qui s'applique à cette URL, ou `undefined` si aucune n'est déclarée. */
 export const markerFor = (url) => MARKERS.find((m) => url.startsWith(m.prefix));
 
@@ -513,7 +522,7 @@ async function probe(url) {
       url,
       what: rule.what,
       verdict: 'non-mesurée',
-      detail: String(error?.message ?? error).slice(0, 120),
+      detail: failureDetail(error),
     };
   }
   return judgeResponse({
