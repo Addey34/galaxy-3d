@@ -67,6 +67,29 @@ describe('santé des sources : le verdict d’une réponse', () => {
     expect(result.finalUrl).toContain('idp.nature.com');
   });
 
+  it('lit les deux écritures d’une même source : ancien numéro arXiv, en-tête Horizons de NEAR', () => {
+    // Copiés de réponses réelles, le 2026-12-28 : ces deux sources vivantes étaient dites muettes.
+    expect(
+      judgeResponse({
+        url: 'https://arxiv.org/abs/astro-ph/0005050',
+        body: '<title>[astro-ph/0005050] ...</title> Cite as: arXiv:astro-ph/0005050',
+        status: 200,
+      }).verdict
+    ).toBe('vivante');
+    const near =
+      "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-93'&OBJ_DATA=YES&MAKE_EPHEM=NO";
+    expect(
+      judgeResponse({
+        url: near,
+        body: ' Revised : May 05, 2020           NEAR Spacecraft  / (Sun)                  -93',
+        status: 200,
+      }).verdict
+    ).toBe('vivante');
+    expect(
+      judgeResponse({ url: near, body: 'No such record', status: 200 }).verdict
+    ).toBe('muette');
+  });
+
   it('DÉRIVE le marqueur de l’URL quand elle le porte', () => {
     // arXiv : l'identifiant de l'article. Rien à maintenir, et un article retiré serait vu.
     expect(

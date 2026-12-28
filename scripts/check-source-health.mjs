@@ -102,8 +102,9 @@ const MARKERS = [
   {
     prefix: 'https://ssd.jpl.nasa.gov/api/horizons.api',
     // Lu le 2026-10-09 : l'en-tête d'un objet commence par sa date de révision ; une commande
-    // inconnue rend « No such record », sans elle.
-    marker: () => 'Revised:',
+    // inconnue rend « No such record », sans elle. Sans les deux-points : NEAR (-93) écrit « Revised : », avec une
+    // espace, et le contrôle l'a dite muette à tort jusqu'au 2026-12-28.
+    marker: () => 'Revised',
     what: "en-tête d'objet Horizons",
   },
   {
@@ -158,8 +159,9 @@ const MARKERS = [
   },
   {
     prefix: 'https://arxiv.org/abs/',
-    // DÉRIVÉ : l'identifiant de l'article, que la page affiche en toutes lettres.
-    marker: (url) => `arXiv:${new URL(url).pathname.split('/').pop()}`,
+    // DÉRIVÉ : l'identifiant de l'article, que la page affiche en toutes lettres. Avant 2007 il porte sa rubrique et
+    // une barre (`astro-ph/0005050`) : tout ce qui suit `/abs/`, pas le dernier segment.
+    marker: (url) => `arXiv:${new URL(url).pathname.slice('/abs/'.length)}`,
     what: 'résumé arXiv',
   },
   {
