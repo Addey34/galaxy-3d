@@ -1088,7 +1088,8 @@ describe('cohérence des sources publiées', () => {
     ];
     groups.forEach((group, index) => {
       const bodies = [...group.matchAll(/`([a-z]+)`/g)].map((m) => m[1]!);
-      expect(bodies.length).toBeGreaterThan(3);
+      // Trois surfaces générées seulement depuis que Pallas a sa carte (2026-12-28).
+      expect(bodies.length).toBeGreaterThanOrEqual(3);
       for (const body of bodies) {
         // Le groupe 2 cite `earth` pour dire qu'elle n'en fait PAS partie.
         if (index === 1 && body === 'earth') continue;

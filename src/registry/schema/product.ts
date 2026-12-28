@@ -197,7 +197,7 @@ const shippedTexture = z
      * Une carte PARTIELLE ne montre que ce que la sonde a vu : `share` est la part de la SURFACE (pondérée par le
      * cosinus de la latitude) venue de ses images, `probe` dit laquelle, `flyby` quand (absent d'une sonde qui a
      * accompagné le corps au lieu de le croiser). Le reste est d'une teinte unie, ou complété depuis ses bords
-     * (`rest: 'edges'`), jamais dessiné. La fiche le dit.
+     * (`rest: 'edges'`), jamais dessiné. La fiche le dit. `fromEarth` : aucune sonde, un télescope au sol (Pallas).
      */
     seen: z
       .object({
@@ -210,6 +210,7 @@ const shippedTexture = z
           .regex(/^\d{4}-\d{2}-\d{2}$/)
           .optional(),
         rest: z.literal('edges').optional(),
+        fromEarth: z.literal(true).optional(),
       })
       .strict()
       .optional(),

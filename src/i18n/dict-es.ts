@@ -572,6 +572,8 @@ export const es: Record<MessageKey, string> = {
     'Alrededor del {share} de esta superficie procede de imágenes de {probe}, tomadas en torno a su sobrevuelo del {date}.',
   'bi.surfaceNote.seenLong':
     'Alrededor del {share} de esta superficie procede de imágenes de {probe}.',
+  'bi.surfaceNote.fromEarth':
+    'Alrededor del {share} de esta superficie procede de fotografías tomadas desde la Tierra por el {probe}, un telescopio muy grande en Chile. El resto, una franja cerca del ecuador que nunca muestran bien, tiene un tono uniforme, sin detalle inventado.',
   'bi.surfaceNote.rest':
     'El resto, en su mayor parte de noche o fuera de la vista, tiene un tono uniforme, sin detalle inventado.',
   'bi.surfaceNote.restEdges':

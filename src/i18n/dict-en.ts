@@ -583,6 +583,8 @@ export const en = {
     'About {share} of this surface comes from {probe} images taken around its flyby of {date}.',
   'bi.surfaceNote.seenLong':
     'About {share} of this surface comes from {probe} images.',
+  'bi.surfaceNote.fromEarth':
+    'About {share} of this surface comes from photographs taken from Earth by the {probe}, a very large telescope in Chile. The rest, a band near the equator that they never show well, is one flat tone, with no invented detail.',
   'bi.surfaceNote.rest':
     'The rest, mostly in darkness or out of view, is one flat tone, with no invented detail.',
   'bi.surfaceNote.restEdges':

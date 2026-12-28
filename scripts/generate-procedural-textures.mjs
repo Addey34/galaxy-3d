@@ -276,21 +276,7 @@ async function generateBody({
 }
 
 const BODIES = [
-  // Marsset et al. 2020 (VLT/SPHERE) : "l'objet le plus cratérisé connu de la ceinture
-  // d'astéroïdes" (aspect "balle de golf") + deux grands bassins d'impact distincts.
-  {
-    name: 'pallas',
-    baseColor: [138, 143, 153],
-    craterCount: 34,
-    craterMinRadius: 0.05,
-    craterMaxRadius: 0.13,
-    albedoVariation: 0.14,
-    heightContrast: 0.55,
-    largeBasins: [
-      { radius: 0.34, depth: 0.9 },
-      { radius: 0.27, depth: 0.75 },
-    ],
-  },
+  // Pallas n'est plus ici depuis le 2026-12-28 : sa carte est faite de photos du VLT (`pnpm pose:spice map pallas-vlt`).
   // Vernazza et al. 2019 (VLT/SPHERE) : forme quasi sphérique "sans bassin", seulement deux
   // petits cratères distincts identifiés dans toute l'imagerie — la plus lisse des six ici.
   {

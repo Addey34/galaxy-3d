@@ -561,6 +561,8 @@ export const fr: Record<MessageKey, string> = {
     'Environ {share} de cette surface vient d’images de {probe}, prises autour de son passage du {date}.',
   'bi.surfaceNote.seenLong':
     'Environ {share} de cette surface vient d’images de {probe}.',
+  'bi.surfaceNote.fromEarth':
+    'Environ {share} de cette surface vient de photos prises depuis la Terre par le {probe}, un très grand télescope au Chili. Le reste, une bande près de l’équateur qu’elles ne montrent jamais bien, est d’une teinte unie, sans détail inventé.',
   'bi.surfaceNote.rest':
     'Le reste, surtout dans la nuit ou hors de vue, est d’une teinte unie, sans détail inventé.',
   'bi.surfaceNote.restEdges':

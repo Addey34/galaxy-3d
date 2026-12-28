@@ -161,6 +161,12 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    all frames, scaled to the published geometric albedo 0.065 (Fornasier et al. 2015); the 36 % of
    the surface these frames never saw is the measured mean grey, with no detail added.
 
+   **`pallas` (since 2026-12-28), CC BY 4.0.** No probe has visited it and no map is published: this project
+   projected eleven ESO VLT/SPHERE images onto its shape model (below). The images are those of figure B.2 of
+   Vernazza, P. et al. 2021, *Astronomy & Astrophysics* 654, A56, https://doi.org/10.1051/0004-6361/202141781,
+   published under **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). **Modification**: lighting removed,
+   reprojected into a map, averaged, scaled to the published albedo; the 8 % never shown well are the mean tone.
+
 3. **Confirmed licence, explicitly illustrative.** The licence and source are known and recorded,
    but the map itself is not a validated scientific global mosaic (either no spacecraft imaged the
    body, or, for `halley`, flyby images were never assembled into one): `eris`,
@@ -178,7 +184,7 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    shown only when the visitor asks for the imagined relief; the ground is otherwise one flat tone:
    `styx`, `kerberos` (imaged by
    New Horizons, but at too low a resolution for a map; see each body's provenance file for the specific
-   coverage limit), plus `pallas` and `hygiea` (2026-08-27: replaced their previous asset, whose
+   coverage limit), plus `hygiea` (2026-08-27: replaced its previous asset, whose
    community-sourced licence was unconfirmed and likely CC BY-NC-SA, incompatible with
    commercial use, with this generated one). Fully covered by this project's own `LICENSE.md`;
    no attribution, no third-party licence, and no commercial restriction beyond the project's own

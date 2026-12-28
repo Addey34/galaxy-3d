@@ -46,6 +46,7 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['neptune', 'natural'],
   ['nix', 'monochrome'],
   ['oberon', 'monochrome'],
+  ['pallas', 'monochrome'],
   ['phobos', 'monochrome'],
   ['pluto', 'monochrome'],
   ['proteus', 'monochrome'],
@@ -98,6 +99,8 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
     readonly alsoProbe?: string;
     readonly flyby?: string;
     readonly rest?: 'edges';
+    /** Aucune sonde : un télescope au sol, dont `probe` est le nom. */
+    readonly fromEarth?: true;
   }
 > = new Map([
   ['ariel', { share: 0.2, probe: 'Voyager 2', flyby: '1986-01-24' }],
@@ -111,6 +114,7 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
   ['miranda', { share: 0.3, probe: 'Voyager 2', flyby: '1986-01-24' }],
   ['nix', { share: 0.39, probe: 'New Horizons', flyby: '2015-07-14' }],
   ['oberon', { share: 0.25, probe: 'Voyager 2', flyby: '1986-01-24' }],
+  ['pallas', { share: 0.92, probe: 'VLT', fromEarth: true }],
   ['pluto', { share: 0.77, probe: 'New Horizons', flyby: '2015-07-14' }],
   ['proteus', { share: 0.5, probe: 'Voyager 2', flyby: '1989-08-25' }],
   ['ryugu', { share: 0.87, probe: 'Hayabusa2', rest: 'edges' }],

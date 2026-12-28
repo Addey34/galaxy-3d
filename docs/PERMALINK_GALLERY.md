@@ -27,7 +27,7 @@ part de l'heure réelle actuelle. `mode` par défaut est `educ`.
 - **Système plutonien complet** — `?body=pluto&mode=explo`
   Charon plus les quatre petites lunes découvertes par Hubble/New Horizons (Styx, Nix, Cerbère,
   Hydre), positionnées par éphéméride binaire JPL Horizons, pas par approximation.
-- **Un astéroïde sans carte, au choix du visiteur** — `?body=pallas&mode=explo`
+- **Un astéroïde sans carte, au choix du visiteur** — `?body=hygiea&mode=explo`
   La forme mesurée depuis la Terre, d'une teinte unie à la clarté publiée ; la fiche propose un
   relief imaginé, dit comme tel : un bon exemple du standard « pas d'invention de relief » attendu
   pour tout nouvel ajout (voir [`CONTRIBUTING.md`](../CONTRIBUTING.md)).

@@ -1048,7 +1048,11 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
         : seen
           ? [
               t(
-                seen.flyby ? 'bi.surfaceNote.seen' : 'bi.surfaceNote.seenLong',
+                seen.fromEarth
+                  ? 'bi.surfaceNote.fromEarth'
+                  : seen.flyby
+                    ? 'bi.surfaceNote.seen'
+                    : 'bi.surfaceNote.seenLong',
                 {
                   share: new Intl.NumberFormat(intlLocale(), {
                     style: 'percent',
@@ -1063,12 +1067,16 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
                     : '',
                 }
               ),
-              t(
-                seen.rest === 'edges'
-                  ? 'bi.surfaceNote.restEdges'
-                  : 'bi.surfaceNote.rest'
-              ),
-            ].join(' ')
+              seen.fromEarth
+                ? ''
+                : t(
+                    seen.rest === 'edges'
+                      ? 'bi.surfaceNote.restEdges'
+                      : 'bi.surfaceNote.rest'
+                  ),
+            ]
+              .filter(Boolean)
+              .join(' ')
           : half
             ? t('bi.surfaceNote.halfShape', {
                 probe: half.probe,

@@ -14,6 +14,7 @@ Ligne de commande de l'outil de pose (cf. `posekit.py` pour la méthode). Lancé
   align  <cible qui culbute>      une orientation par photo, tirée de ses cratères, dans scripts/tumbler-poses.json ;
                                   --scratch refait tout sans les poses publiées et dit l'écart (cf. `tumbler.py`)
   map    <cible qui culbute>      sa carte, et le témoin de deux lots de photos indépendants
+  fetch | scale | map  <cible à `plate`>  la même chose depuis la planche publiée d'un article (cf. `plate.py`)
 """
 import argparse
 import math
@@ -29,6 +30,7 @@ for threads in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(threads, "1")
 import numpy as np  # noqa: E402
 
+import plate  # noqa: E402
 import posekit as pk  # noqa: E402
 import tumbler  # noqa: E402
 
@@ -520,7 +522,7 @@ def cmd_texture(t, a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align"])
+    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align", "scale"])
     p.add_argument("target")
     p.add_argument("--model")
     p.add_argument("--poles", type=int, default=400)
@@ -538,6 +540,9 @@ def main():
         cmd_spin({**t, "id": a.target}, a)
         return
     t = target(a.target, a.recipe)
+    if "plate" in t:
+        {"fetch": plate.cmd_fetch, "scale": plate.cmd_scale, "map": plate.cmd_map}[a.command](t, a)
+        return
     if "tumbling" in t and a.command in ("align", "map"):
         {"align": tumbler.cmd_align, "map": tumbler.cmd_map}[a.command](t, a)
         return

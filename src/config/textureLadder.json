@@ -618,6 +618,16 @@
       "bytes": 10511
     },
     {
+      "body": "pallas",
+      "layer": "surface",
+      "edition": "vlt_sphere",
+      "shipped": [
+        "1k"
+      ],
+      "detail": {},
+      "bytes": 8238
+    },
+    {
       "body": "phobos",
       "layer": "surface",
       "shipped": [

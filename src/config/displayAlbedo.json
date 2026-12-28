@@ -27,7 +27,7 @@
     "nereid": 1.00989,
     "ceres": 0.18821,
     "vesta": 2.26157,
-    "pallas": 0.49703,
+    "pallas": 0.19232,
     "hygiea": 0.49604,
     "psyche": 0.19231,
     "pluto": 1.62763,
@@ -541,14 +541,15 @@
     },
     {
       "body": "pallas",
-      "rule": "plain",
+      "rule": "texture",
       "albedo": 0.155,
       "source": {
         "path": "sbdb.pallas.albedo",
         "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2"
       },
-      "tintLuminance": 0.15593,
-      "gain": 0.49703
+      "texture": "public/assets/textures/pallas/pallas_surface__vlt_sphere_1k.jpg",
+      "textureMeanLuminance": 0.40297,
+      "gain": 0.19232
     },
     {
       "body": "hygiea",

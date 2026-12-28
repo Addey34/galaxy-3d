@@ -566,6 +566,8 @@ export const ptBR: Record<MessageKey, string> = {
     'Cerca de {share} desta superfície vem de imagens da {probe}, feitas em torno do seu sobrevoo de {date}.',
   'bi.surfaceNote.seenLong':
     'Cerca de {share} desta superfície vem de imagens da {probe}.',
+  'bi.surfaceNote.fromEarth':
+    'Cerca de {share} desta superfície vem de fotografias tiradas da Terra pelo {probe}, um telescópio muito grande no Chile. O resto, uma faixa perto do equador que elas nunca mostram bem, tem um tom uniforme, sem detalhe inventado.',
   'bi.surfaceNote.rest':
     'O restante, na maior parte no escuro ou fora de vista, tem um tom uniforme, sem detalhe inventado.',
   'bi.surfaceNote.restEdges':
