@@ -99,20 +99,21 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "value": 83.6,
-      "source": "jpl-sbdb",
+      "value": 78.4,
+      "source": "damit",
       "method": "derived",
       "detail": "obliquityFromPole",
-      "citation": "Carry et al., Icarus 205, 460-472 (2010)"
+      "citation": "DAMIT 4395, Marsset et al. (2020)"
     },
     "rotationPeriod": {
-      "value": 7.8132214,
-      "source": "jpl-sbdb",
+      "value": 7.81322,
+      "source": "damit",
       "method": "measured",
-      "citation": "Carry et al., Icarus 205, 460-472 (2010)"
+      "citation": "DAMIT 4395, Marsset et al. (2020)"
     }
   },
   "notes": {
-    "a": "Éléments osculateurs JPL Horizons exactement à cette époque — voir le commentaire sur Vesta ci-dessus (même correction, même méthode de vérification)."
+    "a": "Éléments osculateurs JPL Horizons exactement à cette époque — voir le commentaire sur Vesta ci-dessus (même correction, même méthode de vérification).",
+    "facts.axialTilt": "Le pôle et la période que DAMIT publie avec le modèle de forme livré, ceux que la scène applique. REMPLACE le 2026-12-28 ceux de la SBDB (Carry et al. 2010 : 83,6°, 7,8132214 h), d'un modèle plus ancien."
   }
 }

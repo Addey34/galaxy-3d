@@ -34,6 +34,7 @@ import {
   orbitPole,
   rotationSeenByProbe,
   rotationLockedTo,
+  rotationFacingCompanion,
 } from './lib/occultation-rotation.mjs';
 import {
   CACHE_DIR,
@@ -843,6 +844,88 @@ const NAIF_TARGET = JSON.parse(
 ).naifRotation;
 
 /**
+ * La rotation que DAMIT publie avec un modèle de forme, dans le repère de CE modèle (`naifRotation.damit` des cibles). Le fichier joint
+ * est recopié tel quel, après deux contrôles : la page du modèle nomme bien cet astéroïde, et l'autre fichier du même modèle
+ * (pôle écliptique, période, instant de phase nulle) décrit la même orientation, aux arrondis de la période près.
+ */
+async function damitRotation() {
+  const { url, bodies } = NAIF_TARGET.damit;
+  const cells = async (path) =>
+    (await get(url + path)).text.trim().split(/\s+/).map(Number);
+  const D = Math.PI / 180;
+  const out = {};
+  for (const [body, { naifId, model, expect, iau }] of Object.entries(bodies)) {
+    const page = (await get(`${url}asteroid_models/view/${model}`)).text;
+    if (!collapse(page).includes(`Model ${model} - ${expect}`))
+      throw new Error(`DAMIT : le modèle ${model} n'est pas ${expect}`);
+    const [ra, dec, rate, epoch, pm] = await cells(iau);
+    const [lambda, beta, hours, zero, phase] = await cells(
+      `generated_files/open/AsteroidModel/${model}/spin.txt`
+    );
+    if (epoch !== 2451545 || ![ra, dec, rate, pm, phase].every(Number.isFinite))
+      throw new Error(`DAMIT : rotation de ${body} illisible`);
+    // Rz(λ)·Ry(90° − β), puis l'écliptique ramenée à l'équateur : les axes Z et X du modèle à la phase nulle.
+    const eps = (84381.448 / 3600) * D;
+    const equatorial = (longitude, latitude) => {
+      const [x, y, z] = [
+        Math.cos(latitude * D) * Math.cos(longitude * D),
+        Math.cos(latitude * D) * Math.sin(longitude * D),
+        Math.sin(latitude * D),
+      ];
+      return [
+        x,
+        y * Math.cos(eps) - z * Math.sin(eps),
+        y * Math.sin(eps) + z * Math.cos(eps),
+      ];
+    };
+    const dot = (a, b) => a.reduce((sum, v, k) => sum + v * b[k], 0);
+    const pole = equatorial(lambda, beta);
+    const meridian = equatorial(lambda, beta - 90);
+    const poleRa = Math.atan2(pole[1], pole[0]);
+    const node = [-Math.sin(poleRa), Math.cos(poleRa), 0];
+    const ahead = [
+      pole[1] * node[2] - pole[2] * node[1],
+      pole[2] * node[0] - pole[0] * node[2],
+      pole[0] * node[1] - pole[1] * node[0],
+    ];
+    const days = 2451545 - zero;
+    const turned = (360 * 24 * days) / hours + phase;
+    const expected =
+      Math.atan2(dot(ahead, meridian), dot(node, meridian)) / D + turned;
+    const off = Math.abs(((((expected - pm) % 360) + 540) % 360) - 180);
+    // La période est écrite à un demi-dernier chiffre près, et cet écart s'accumule tour après tour.
+    const digits = String(hours).split('.')[1]?.length ?? 0;
+    const allowed = 1.5 + Math.abs((turned / hours) * 0.5 * 10 ** -digits);
+    const given = [
+      Math.cos(dec * D) * Math.cos(ra * D),
+      Math.cos(dec * D) * Math.sin(ra * D),
+      Math.sin(dec * D),
+    ];
+    if (off > allowed || dot(pole, given) < Math.cos(D))
+      throw new Error(
+        `DAMIT : les deux fichiers de ${body} se contredisent (${off.toFixed(1)}° de méridien)`
+      );
+    out[body] = {
+      naifId,
+      system: null,
+      damitModel: model,
+      rotation: {
+        poleRaDeg: [ra],
+        poleDecDeg: [dec],
+        nutPrecRa: null,
+        nutPrecDec: null,
+        nutPrecPm: null,
+        pmDeg: pm,
+        pmRateDegPerDay: rate,
+        pmQuadDegPerDay2: 0,
+      },
+      radiiKm: null,
+    };
+  }
+  return out;
+}
+
+/**
  * Coefficients de rotation publiés par le noyau PCK générique de NAIF, qui est la forme lisible
  * par une machine du rapport du groupe de travail de l'UAI sur les éléments de rotation. On
  * relève les COEFFICIENTS, jamais un pôle calculé : le pôle dépend de l'instant, et c'est
@@ -862,6 +945,9 @@ const NAIF_TARGET = JSON.parse(
  * absence n'est pas un trou du relevé : c'est elle que la fiche d'Hypérion, de Néréide et des
  * quatre petites lunes de Pluton cite comme raison de ne pas publier d'obliquité.
  */
+const MEASURED_SPIN = JSON.parse(
+  readFileSync(new URL('./measured-spin.json', import.meta.url), 'utf8')
+);
 async function naifRotation() {
   const response = await get(NAIF_TARGET.url);
   const text = response.text;
@@ -966,6 +1052,30 @@ async function naifRotation() {
     const pm = scalars[`BODY${target.id}_PM`];
     if (!pm)
       throw new Error(`noyau PCK : ${body} a un pôle mais pas de méridien`);
+    // Un noyau peut dater ses constantes d'une autre époque que J2000 (Tempel 1 : le survol de Stardust) : W y est ramené.
+    const epoch = data.match(
+      new RegExp(`BODY${target.id}_CONSTANTS_JED_EPOCH\\s*=\\s*([\\d.]+)`)
+    );
+    const pmAtJ2000 = epoch
+      ? (((pm[0] - pm[1] * (Number(epoch[1]) - 2451545)) % 360) + 360) % 360
+      : pm[0];
+    if (epoch && pm[2])
+      throw new Error(`noyau PCK : ${body}, époque propre et terme en t²`);
+    // Un noyau que son dégazage accélère : la dérive mesurée (`pnpm pose:spice spin`) se compte sur CE mouvement uniforme.
+    const measured = MEASURED_SPIN[body];
+    const spinning = measured?.uniform;
+    if (
+      measured &&
+      (spinning.poleRaDeg !== pole[0] ||
+        spinning.poleDecDeg !== scalars[`BODY${target.id}_POLE_DEC`][0] ||
+        spinning.pmDeg !== pm[0] ||
+        spinning.pmRateDegPerDay !== pm[1])
+    )
+      throw new Error(`${body} : la dérive ne part pas du modèle du noyau`);
+    const nutation = (name) =>
+      target.withoutNutation
+        ? null
+        : (scalars[`BODY${target.id}_NUT_PREC_${name}`] ?? null);
     const key = `BODY${target.system}_NUT_PREC_ANGLES`;
     if (target.system !== null && angles[key])
       systems[target.system] = angles[key];
@@ -976,16 +1086,18 @@ async function naifRotation() {
       rotation: {
         poleRaDeg: pole,
         poleDecDeg: scalars[`BODY${target.id}_POLE_DEC`],
-        nutPrecRa: scalars[`BODY${target.id}_NUT_PREC_RA`] ?? null,
-        nutPrecDec: scalars[`BODY${target.id}_NUT_PREC_DEC`] ?? null,
-        nutPrecPm: scalars[`BODY${target.id}_NUT_PREC_PM`] ?? null,
-        pmDeg: pm[0],
+        nutPrecRa: nutation('RA'),
+        nutPrecDec: nutation('DEC'),
+        nutPrecPm: nutation('PM'),
+        pmDeg: pmAtJ2000,
         pmRateDegPerDay: pm[1],
         pmQuadDegPerDay2: pm[2] ?? 0,
+        ...(measured && { pmDrift: measured.knots }),
       },
       radiiKm,
     };
   }
+  Object.assign(bodies, await damitRotation());
   return {
     url: NAIF_TARGET.url,
     retrieved: response.retrieved,
@@ -1165,6 +1277,8 @@ const ARTICLES = {
     url: 'https://arxiv.org/html/2605.30069v1',
     quotes: [
       'Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km',
+      'Rotational Period 15.4453 hours',
+      'Pole inclination to heliocentric orbit 100.39',
     ],
   },
   'pds-tempel1-shape': {
@@ -1812,6 +1926,42 @@ const ARTICLES = {
       'Semimajor axis (km) a 688.5 ± 4.7',
       'System mass (1018 kg) Msys 1.410 ± 0.029',
       'Buie et al. (2015) estimated the b axis radii as 59 and 54 km',
+      '= 234.2 ± 1.2 degrees, and',
+      '= -62.11 ± 0.53 degrees is statistically consistent with the Marchis',
+      'consistent with the spins of Patroclus and Menoetius being tidally synchronized to the orbital period',
+    ],
+  },
+  // PATROCLE ET MENOETIUS EN ŒUFS (2026-12-28). Onze observateurs ont vu les deux cacher la même étoile ; avec leurs courbes de lumière,
+  // l'article en tire trois axes chacun, le plus long vers l'autre, le plus court sur l'axe de l'orbite. Ce sont des DIAMÈTRES (leur volume
+  // est celui d'une boule de 113 km de large). Le texte est en deux colonnes : lu dans l'ordre (`flow`), pas dans la mise en page.
+  'buie-2015-patroclus': {
+    url: 'https://iopscience.iop.org/article/10.1088/0004-6256/149/3/113',
+    // La copie que l'auteur dépose sur son site.
+    pdf: 'https://www2.boulder.swri.edu/~buie/biblio/pub099.pdf',
+    flow: true,
+    quotes: [
+      'The geocentric mid-time of the event was 2013 October 21 06:43:02 UT',
+      'the axial ratios of both objects are 1.3 : 1.21 : 1',
+      'aligned such that the longest axis is aligned with the Patroclus-Menoetius line and the shortest axis is aligned with the angular momentum vector',
+      'mean-ellipsoidal axes of 127×117×98 km for Patroclus and 117×108×90 km for Menoetius',
+      'A volume-equivalent spherical size for Patroclus is D1 = 113 km and Menoetius is D2 = 104 km',
+      'with a projected ellipse of 124.6 by 98.2 km, projected axis ratio of 1.27, and a position angle of the major axis of the ellipse of 82.',
+      'with a 117.2 by 93.0 km ellipse, projected axis ratio of 1.26, and a position angle of 84.',
+      'Menoetius is 664.6 km (0.247 arcsec) from Patroclus at a position angle of 265.',
+    ],
+    shapeOf: [
+      {
+        body: 'patroclus',
+        diametersKm: [127, 117, 98],
+        facing: 'menoetius',
+        seenAt: '2013-10-21T06:43:02Z',
+      },
+      {
+        body: 'menoetius',
+        diametersKm: [117, 108, 90],
+        facing: 'patroclus',
+        seenAt: '2013-10-21T06:43:02Z',
+      },
     ],
   },
   'ortiz-2017-haumea': {
@@ -1965,7 +2115,7 @@ const ARTICLES = {
  */
 const collapse = (s) => s.replace(/\s+/g, ' ').replace(/[^\x20-\x7E]+/g, '?');
 
-async function articleText({ url, arxiv, arxivPdf, pdf: pdfUrl }) {
+async function articleText({ url, arxiv, arxivPdf, pdf: pdfUrl, flow }) {
   if (arxiv) {
     const response = await get(
       `https://export.arxiv.org/api/query?id_list=${arxiv}&max_results=1`
@@ -1982,19 +2132,30 @@ async function articleText({ url, arxiv, arxivPdf, pdf: pdfUrl }) {
     // est mis en cache comme les autres réponses. Hors ligne, seul le cache sert.
     const { execFileSync } = await import('node:child_process');
     const address = pdfUrl ?? `https://arxiv.org/pdf/${arxivPdf}`;
-    const source = `${address}#pdftotext`;
+    const source = `${address}#pdftotext${flow ? '-flow' : ''}`;
     const key = cacheKey(source);
     const path = `${CACHE_DIR}/${key}.txt`;
     if (!existsSync(path)) {
       if (OFFLINE) throw new Error(`absent du cache (--offline) : ${source}`);
-      const pdf = Buffer.from(await (await fetch(address)).arrayBuffer());
+      // Le site du SwRI n'envoie pas son certificat intermédiaire : Node refuse, curl le complète par le magasin du système et vérifie.
+      const pdf = flow
+        ? execFileSync('curl', ['-sSfL', address], {
+            maxBuffer: 64 * 1024 * 1024,
+          })
+        : Buffer.from(await (await fetch(address)).arrayBuffer());
+      if (pdf.subarray(0, 5).toString() !== '%PDF-')
+        throw new Error(`pas un PDF : ${address}`);
       const pdfPath = `${CACHE_DIR}/${key}.pdf`;
       writeFileSync(pdfPath, pdf);
       writeFileSync(
         path,
-        execFileSync('pdftotext', ['-layout', pdfPath, '-'], {
-          encoding: 'latin1',
-        })
+        execFileSync(
+          'pdftotext',
+          [...(flow ? [] : ['-layout']), pdfPath, '-'],
+          {
+            encoding: 'latin1',
+          }
+        )
       );
       stampNow(path);
     }
@@ -2071,6 +2232,32 @@ function colourOf(id, article) {
  * vérifiées (les milliers y portent une virgule). L'angle du méridien, lui, se calcule (`lib/occultation-rotation.mjs`).
  */
 function measuredShape(id, article) {
+  /** Le compagnon vu de `body`, lu dans le fichier livré de celui des deux qui est le satellite. */
+  const companionSeenFrom = (body, companion) => {
+    const folder = 'public/assets/ephemerides';
+    const { bodies } = JSON.parse(
+      readFileSync(`${folder}/manifest.json`, 'utf8')
+    );
+    const moon = bodies[companion]?.center === body ? companion : body;
+    const { file, startJdTdb, stepDays, sampleCount } = bodies[moon];
+    const values = new Float64Array(
+      new Uint8Array(readFileSync(`${folder}/${file}`)).buffer
+    );
+    const sign = moon === companion ? 1 : -1;
+    const at = (k) => [...values.subarray(k, k + 3)].map((x) => sign * x);
+    const { orbitPeriodDays } = JSON.parse(
+      readFileSync(`src/registry/entities/${moon}.json`, 'utf8')
+    ).facts;
+    return {
+      startJdTdb,
+      stepDays,
+      periodDays: orbitPeriodDays.value,
+      samples: Array.from({ length: sampleCount }, (_, k) => ({
+        r: at(6 * k),
+        v: at(6 * k + 3),
+      })),
+    };
+  };
   const digits = article.quotes.join(' | ').replace(/(\d), ?(\d{3})/g, '$1$2');
   const cited = (value) => {
     if (!digits.includes(String(value)))
@@ -2131,6 +2318,22 @@ function measuredShape(id, article) {
             lockedTo: rest.lockedTo,
             occultation: { seenAt: rest.seenAt },
             rotation: rotationLockedTo(orbitPole(elements), elements),
+          };
+        }
+        if (rest.facing) {
+          // Deux corps qui se font face : l'orbite est le fichier livré, l'un vu de l'autre.
+          rest.diametersKm.forEach(cited);
+          const { rotation, spreadDeg } = rotationFacingCompanion(
+            companionSeenFrom(body, rest.facing)
+          );
+          if (spreadDeg > 5)
+            throw new Error(`${body} : ${spreadDeg}° d'écart au face-à-face`);
+          return {
+            body,
+            radiiKm: rest.diametersKm.map((size) => size / 2),
+            lockedTo: rest.facing,
+            occultation: { seenAt: rest.seenAt },
+            rotation,
           };
         }
         radiiKm.forEach(cited);

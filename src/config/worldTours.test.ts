@@ -187,9 +187,22 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
         )
       ).reduce((sum, km) => sum + km, 0) / 24;
     expect(Math.abs(mean - 690)).toBeLessThan(10);
-    expect(Math.round(widthDeg('patroclus', 'menoetius', date))).toBe(10);
+    // Menoetius voit toujours le même côté de Patrocle, le bout de l'œuf : 117 km de large sur 98 de haut.
+    const [, wide, high] = ARTICLE_SHAPES.get('patroclus')!.radiiKm;
+    expect(wide).toBeGreaterThan(high);
+    expect(Math.round((2 * Math.atan(wide / mean) * 180) / Math.PI)).toBe(10);
     says('asteroids-small-to-large', 4, 690);
     says('asteroids-small-to-large', 4, 10);
+    // « toujours la même face », « mesurée en 2013 » : le relevé de l'article qui les dessine ainsi.
+    const { lockedTo, occultation } = ARTICLE_SHAPES.get('patroclus')!;
+    expect(lockedTo).toBe('menoetius');
+    const { text } = captionOf('asteroids-small-to-large', 4);
+    for (const locale of LOCALES)
+      expect(text[locale]).toContain(` ${occultation.seenAt.slice(0, 4)},`);
+    expect(text.fr).toContain('en se montrant toujours la même face');
+    expect(text.en).toContain('always showing the same face');
+    expect(text.es).toContain('mostrándose siempre la misma cara');
+    expect(text['pt-BR']).toContain('mostrando sempre a mesma face');
   });
 });
 

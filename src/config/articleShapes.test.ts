@@ -5,6 +5,7 @@ import { EphemerisService } from '@/core/EphemerisService';
 import { equatorialToScene } from '@/core/frames';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import { OrbitalElementsService } from '@/core/OrbitalElementsService';
+import { KM_PER_AU } from '@/core/ScaleService';
 import { denseRingIoverF, slantOpacity, tauAt } from '@/core/denseRing';
 import { ARTICLE_SHAPES } from './articleShapes';
 import { bodyFigure, figureRadiiKm } from './bodyFigure';
@@ -65,9 +66,11 @@ function sky(sight: THREE.Vector3): {
 /** Demi-axes (km) de la silhouette, et angle de position du PETIT (degrés, du nord vers l'est, à 180 près), comme l'article. */
 function limb(
   iso: string,
-  body = 'haumea'
+  body = 'haumea',
+  /** Le corps que l'on vise, quand le premier est son compagnon tout proche. */
+  aimedAt = body
 ): { major: number; minor: number; angle: number } {
-  const { sight, left } = seenFromEarth(iso, body);
+  const { sight, left } = seenFromEarth(iso, aimedAt);
   const rotation = PUBLISHED_ROTATIONS.get(body)!;
   const pole = ephemeris.getPublishedPole(rotation, left);
   const long = ephemeris.getPublishedMeridian(rotation, left);
@@ -523,5 +526,68 @@ describe('Dinkinesh, une toupie vue par Lucy', () => {
       (Date.parse('2026-12-26') - closest.getTime()) / 3_600_000 / 3.7387;
     const driftDeg = (turns * shape.periodErrorHours! * 360) / 3.7387;
     expect(driftDeg).toBeGreaterThan(360);
+  });
+});
+
+/**
+ * PATROCLE ET MENOETIUS, DEUX ŒUFS FACE À FACE (2026-12-28). L'axe et la phase viennent de l'orbite livrée ; l'occultation du 21 octobre
+ * 2013, elle, a vu les deux ombres : leur écart, leur taille et la direction de leur grand axe (Buie et al. 2015). Rien de tout cela
+ * n'entre dans le calcul, sauf les trois axes.
+ */
+describe('Patrocle et Menoetius, face à face', () => {
+  const STAR = '2013-10-21T06:43:02Z';
+  const between = (date: Date): THREE.Vector3 =>
+    horizons.getParentRelativeAU('menoetius', 'patroclus', date)!.clone();
+
+  it('sont à la place que l’étoile a montrée', () => {
+    const { sight, left } = seenFromEarth(STAR, 'patroclus');
+    const { north, east } = sky(sight);
+    const km = between(left).multiplyScalar(KM_PER_AU);
+    const [x, y] = [km.dot(east), km.dot(north)];
+    // Mesuré : 664,6 km à 265,7 degrés ; l'orbite du JPL dit 674,6 km à 266,1 degrés.
+    expect(Math.abs(Math.hypot(x, y) - 664.6)).toBeLessThan(12);
+    expect(Math.abs(Math.atan2(x, y) / DEG + 360 - 265.7)).toBeLessThan(1);
+  });
+
+  // Ce que l'article mesure : les deux largeurs de l'ombre (km), et la direction de la plus grande, du nord vers l'est.
+  it.each([
+    ['patroclus', 124.6, 98.2, 82.8],
+    ['menoetius', 117.2, 93.0, 84.4],
+  ] as const)(
+    '%s : son ombre a la taille et la direction mesurées',
+    (body, wide, high, angleDeg) => {
+      // `limb` compte l'angle du petit axe.
+      const { major, minor, angle } = limb(STAR, body, 'patroclus');
+      const long = (((angle + 90) % 180) + 180) % 180;
+      expect(Math.abs(2 * major - wide)).toBeLessThan(3);
+      expect(Math.abs(2 * minor - high)).toBeLessThan(6);
+      expect(Math.abs(long - angleDeg)).toBeLessThan(6);
+    }
+  );
+
+  it('se montrent la même face de 2001 à 2050, à cinq degrés près', () => {
+    for (let year = 2001; year < 2050; year += 3)
+      for (let day = 0; day < 5; day += 0.5) {
+        const date = new Date(Date.UTC(year, 0, 1) + day * 86_400_000);
+        const way = between(date).normalize();
+        for (const [body, side] of [
+          ['patroclus', 1],
+          ['menoetius', -1],
+        ] as const) {
+          const long = ephemeris.getPublishedMeridian(
+            PUBLISHED_ROTATIONS.get(body)!,
+            date
+          );
+          expect(
+            long.angleTo(way.clone().multiplyScalar(side)) / DEG,
+            `${body}, ${date.toISOString()}`
+          ).toBeLessThan(5);
+        }
+      }
+  });
+
+  it('se désignent l’un l’autre : la fiche dit deux jumeaux, pas une lune', () => {
+    expect(ARTICLE_SHAPES.get('patroclus')!.lockedTo).toBe('menoetius');
+    expect(ARTICLE_SHAPES.get('menoetius')!.lockedTo).toBe('patroclus');
   });
 });

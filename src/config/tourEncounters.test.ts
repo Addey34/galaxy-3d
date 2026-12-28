@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { TOUR_SCRIPTS } from './tourScripts';
 import { CELESTIAL_CONFIG } from './bodies';
+import { PUBLISHED_ROTATION_BODIES } from './publishedRotationBodies';
 import { flattenBodies } from './catalog';
 import type { TourStep } from '@/core/tourEngine';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
@@ -228,18 +229,15 @@ describe('new-horizons-pluto : Arrokoth, confronté au relevé, au catalogue et 
   );
 
   it.each(LOCALES)(
-    '%s : ce qui n’est pas connu est dit (orientation), la couleur est la moyenne mesurée, et la découverte suit le lancement',
+    '%s : le côté montré est celui que la sonde a vu, la couleur est la moyenne mesurée, et la découverte suit le lancement',
     (locale) => {
       const text = captions[1]!.text[locale];
-      const fiche = readJson<{
-        facts: { axialTilt: { published?: boolean } };
-      }>('src/registry/entities/arrokoth.json');
       const surface = readJson<{
         colorNature: string;
         seen: { share: number };
       }>('src/registry/products/textures/arrokoth-surface.json');
-      // Le jour où un pôle est livré, cette légende devient fausse ; la couleur l'a été le 2026-12-26.
-      expect(fiche.facts.axialTilt.published).toBe(false);
+      // Sans l'orientation du noyau de la mission, la dernière phrase vérifiée ici serait fausse.
+      expect(PUBLISHED_ROTATION_BODIES).toContain('arrokoth');
       expect(surface.colorNature).toBe('colorized');
       expect(text).toMatch(
         {
@@ -260,10 +258,10 @@ describe('new-horizons-pluto : Arrokoth, confronté au relevé, au catalogue et 
       );
       expect(text).toMatch(
         {
-          en: /does not know which way/,
-          fr: /ne connaît pas son orientation/,
-          es: /no conoce su orientación/,
-          'pt-BR': /não conhece sua orientação/,
+          en: /the side the probe saw, turned as it was that day/,
+          fr: /le côté que la sonde a vu, tourné comme il l’était ce jour-là/,
+          es: /el lado que vio la sonda, girado como estaba ese día/,
+          'pt-BR': /o lado que a sonda viu, girado como estava naquele dia/,
         }[locale]
       );
       const found = readJson<{

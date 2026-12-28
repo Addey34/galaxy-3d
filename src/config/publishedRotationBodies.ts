@@ -9,11 +9,18 @@
  *
  * Éros (2026-12-24) a pour témoin NEAR Shoemaker, posée trois jours au même endroit : la surface du modèle est à 80 m
  * de la sonde. Gaspra, Ida et Lutetia (2026-12-25) ont leur carte pour témoin : sa partie nette tombe là où la sonde voyait
- * un sol éclairé au plus près (`asteroidMapFrame.test.ts`). Tempel 1 a aussi un modèle au noyau, sans témoin : il attend.
+ * un sol éclairé au plus près (`asteroidMapFrame.test.ts`).
  * Bennu, Ryugu, Itokawa, Šteins, Didymos et Dimorphos (2026-12-27) suivent le noyau de leur mission, qui est celui de leur modèle de
  * forme. Témoins : la sonde touche Bennu dans le cratère Hokioi et Dimorphos entre deux rochers nommés, et le Soleil est au-dessus des
  * points où Hayabusa et Hayabusa2 se sont posées. Celui de Didymos se perd en quelques années (période à 0,0001 h près) et celui de
  * Dimorphos vaut jusqu'à l'impact de DART : la face montrée après est arbitraire, comme avant ce jour.
+ * 67P (2026-12-28) n'a pas de rotation uniforme : son dégazage l'a ralentie, puis accélérée de 21 minutes par tour. Elle suit
+ * l'orientation que l'ESOC a mesurée (`scripts/measured-spin.json`) ; témoin : Rosetta s'y pose sur le sol du modèle et y reste. Après la
+ * mission, plus rien n'est mesuré. Tempel 1 (survol de Stardust, 2011) et Arrokoth (New Horizons, 2019) suivent le noyau de leur modèle
+ * de forme, juste autour de leur survol ; témoin : la sonde y voyait le sol qu'elle a photographié.
+ * Pallas, Hygie et Psyché (2026-12-28) suivent la rotation que DAMIT publie avec leur modèle de forme. Témoin : cinq nuits de photos de
+ * Psyché au VLT, dont le modèle rend le contour à l'heure écrite (`psychePhotos.test.ts`). Leur période est assez fine pour que la face
+ * d'aujourd'hui soit la bonne : à deux degrés près pour Psyché, une dizaine pour Hygie.
  * Donaldjohanson (2026-12-26) suit le noyau de la mission Lucy, qui donne aussi le repère de son modèle ; il titube (Marchi et al.
  * 2026), donc ce mouvement uniforme n'est exact qu'autour du 20 avril 2025.
  *
@@ -33,6 +40,12 @@ export const PUBLISHED_ROTATION_BODIES = [
   'steins',
   'didymos',
   'dimorphos',
+  'churyumov-gerasimenko',
+  'tempel-1',
+  'arrokoth',
+  'pallas',
+  'hygiea',
+  'psyche',
   'phobos',
   'deimos',
   'io',

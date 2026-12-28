@@ -97,23 +97,20 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 100.39,
+      "source": "porter-2026-arrokoth",
+      "method": "derived",
+      "detail": "obliquityFromPole"
     },
     "rotationPeriod": {
-      "value": 15.918,
-      "source": "jpl-sbdb",
+      "value": 15.4453,
+      "source": "porter-2026-arrokoth",
       "method": "measured",
-      "detail": "partialLightcurve",
-      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+      "detail": "faceNotTracked"
     }
   },
   "notes": {
+    "facts.rotationPeriod": "Porter et al. (2026, tableau des paramètres), le même taux que le noyau nh_arrokoth_002.tpc que la scène applique. REMPLACE le 2026-12-28 les 15,918 h de la SBDB (LCDB, solution de 2019 de la même équipe, couverture incomplète).",
     "facts.radiusKm": "Sphère de même volume que le modèle livré, publiée par Porter et al. (2026, tableau des paramètres) : 19,896 km de diamètre. Avant le 2026-12-27, valeur de travail tirée des dimensions arrondies de NASA Science (9,57 km).",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '486958;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@0).",

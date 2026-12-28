@@ -16,6 +16,7 @@ import {
 import { ARTICLE_SHAPES } from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import publishedOrbits from './publishedOrbits.json';
+import measuredSpin from '../../scripts/measured-spin.json';
 import { shapeModelSize } from './shapeModelFixture';
 import {
   ALL_FACT_FIELDS,
@@ -378,6 +379,14 @@ const HYGIEA_MASS =
   "Our shape and our best estimate of Hygiea's mass, (8.32 ± 0.80) × 1019 kg";
 const HYGIEA_SPIN =
   'We found a rotational pole of right ascension 319 ± 3°, declination -46 ± 3° and a rotation period of 13.82559 ± 0.00005 h';
+const PATROCLUS_SIZES =
+  'A volume-equivalent spherical size for Patroclus is D1 = 113 km and Menoetius is D2 = 104 km';
+/** Le pôle publié de l'orbite mutuelle : 234,2° et -62,11° en écliptique. */
+const PATROCLUS_ORBIT_POLE: Vec3 = ((lon: number, lat: number): Vec3 => [
+  Math.cos(lat) * Math.cos(lon),
+  Math.cos(lat) * Math.sin(lon),
+  Math.sin(lat),
+])(234.2 * D2R, -62.11 * D2R);
 const DIDYMOS_ORBIT =
   'Mean Separation of Component Centerse [km] 1.20 ± 0.03 1.189 ± 0.017 1.152 ± 0.018';
 /** La masse du couple par la troisième loi de Kepler, à deux chiffres comme la table : 1,189 km et 11,921493 h, avant l'impact. */
@@ -731,6 +740,14 @@ const ARTICLE_VALUES: Record<
         quote:
           'Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km',
       },
+      rotationPeriod: {
+        value: 15.4453,
+        quote: 'Rotational Period 15.4453 hours',
+      },
+      axialTilt: {
+        value: 100.39 * D2R,
+        quote: 'Pole inclination to heliocentric orbit 100.39',
+      },
     },
   },
   'vernazza-2020-hygiea': {
@@ -796,7 +813,25 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'buie-2015-patroclus': {
+    patroclus: { radiusKm: { value: 113 / 2, quote: PATROCLUS_SIZES } },
+    menoetius: { radiusKm: { value: 104 / 2, quote: PATROCLUS_SIZES } },
+  },
   'grundy-2018-patroclus': {
+    patroclus: {
+      axialTilt: {
+        // Les deux corps tournent autour du pôle de leur orbite mutuelle, publié à un degré près : l'angle se dit au degré.
+        value:
+          Math.round(
+            angleBetween(
+              PATROCLUS_ORBIT_POLE,
+              orbitNormalOf('patroclus', CELESTIAL_CONFIG.bodies.patroclus)
+                .normal
+            ) / D2R
+          ) * D2R,
+        quote: '= 234.2 ± 1.2 degrees, and',
+      },
+    },
     menoetius: {
       distanceAU: {
         value: 688.5 / KM_PER_AU,
@@ -828,12 +863,16 @@ const naif = snapshot.naifRotation as unknown as {
       system: number | null;
       /** Le noyau d'une mission, quand le noyau générique ne connaît pas ce corps. */
       kernel?: string;
+      /** Le modèle de DAMIT d'où vient cette rotation, quand elle ne vient d'aucun noyau. */
+      damitModel?: number;
       rotation: {
         poleRaDeg: number[];
         poleDecDeg: number[];
         nutPrecRa: number[] | null;
         nutPrecDec: number[] | null;
         pmRateDegPerDay: number;
+        /** Un noyau que son dégazage accélère : la dérive mesurée (`scripts/measured-spin.json`). */
+        pmDrift?: number[][];
       } | null;
     }
   >;
@@ -1270,7 +1309,7 @@ function expected(
       const reference = `${entry.kernel ?? naif.kernel}, BODY${entry.naifId}`;
       if (p.citation !== reference)
         fail(`citation « ${p.citation} » ≠ « ${reference} »`);
-      if (field === 'rotationPeriod' && entry.kernel) {
+      if (field === 'rotationPeriod') {
         if (p.method !== 'derived') fail('la période se DÉRIVE du taux publié');
         const turn = entry.rotation ?? fail('le noyau ne publie aucun taux');
         // La fiche arrondit au centième d'heure.
@@ -1302,6 +1341,53 @@ function expected(
       return {
         values: [angleBetween(spin, normal)],
         tolerance: 0.0051 * D2R,
+        absolute: true,
+      };
+    }
+    case 'damit': {
+      // Le modèle de rotation publié avec le modèle de forme que la scène dessine.
+      const { damitModel, rotation } =
+        naif.bodies[name] ?? fail('corps absent du relevé DAMIT');
+      if (!p.citation?.startsWith(`DAMIT ${damitModel}, `))
+        fail('un autre modèle');
+      if (field === 'rotationPeriod')
+        return {
+          values: [(360 / rotation!.pmRateDegPerDay) * 24],
+          tolerance: 0.000005,
+          absolute: true,
+        };
+      if (field !== 'axialTilt') break;
+      const spin = equatorialToEcliptic(
+        spinAngularMomentum(
+          { ...rotation!, nutPrecRa: undefined, nutPrecDec: undefined },
+          [],
+          0
+        )
+      );
+      return {
+        values: [angleBetween(spin, orbitNormalOf(name, cfg).normal)],
+        tolerance: 0.051 * D2R,
+        absolute: true,
+      };
+    }
+    case 'esa-67p-attitude': {
+      // La dernière vitesse que l'ESOC a mesurée : le mouvement uniforme du noyau, plus la dérive au dernier nœud.
+      const { pmRateDegPerDay, pmDrift } = naif.bodies[name]!.rotation!;
+      const file = FACT_SOURCES[p.source].url.split('/').pop();
+      if (p.citation !== `${file}, 67P/C-G_CK`) fail('un autre fichier');
+      const { attitude } = measuredSpin['churyumov-gerasimenko'];
+      if (!Object.keys(attitude).at(-1)!.endsWith(file!))
+        fail('ce n’est pas le dernier fichier lu');
+      if (field !== 'rotationPeriod') break;
+      const turn = (rate: number) => (360 / (pmRateDegPerDay + rate)) * 24;
+      // Les deux nombres que la fiche écrit en toutes lettres.
+      expect(turn(pmDrift![0]![2]!).toFixed(2)).toBe('12.40');
+      expect(
+        Math.round(60 * (turn(pmDrift![0]![2]!) - turn(pmDrift!.at(-1)![2]!)))
+      ).toBe(21);
+      return {
+        values: [turn(pmDrift!.at(-1)![2]!)],
+        tolerance: 0.0005,
         absolute: true,
       };
     }

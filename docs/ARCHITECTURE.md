@@ -2714,9 +2714,9 @@ photomosaïque trouée de noir. Tous les six portent désormais une carte faite 
   est l'ombre de l'un sur l'autre, pas un trou.
 - **Une édition de MODÈLE** : `model.edition` dans l'entité donne `{corps}_shape__{édition}_{palier}.glb` (`modelPath`). Un modèle
   dont le contenu change prend un nom neuf, comme une texture, et l'ancien reste servi (`retain`) : le retour arrière tient.
-- **Pas de bouton « Voir le côté photographié »** pour Tempel 1, Hartley 2, Šteins et Arrokoth : il suppose une rotation publiée et
-  vérifiée. Aucun modèle de rotation n'est déclaré pour eux ; celui du noyau de Rosetta pour Šteins a été mesuré faux au survol
-  (§ « Modèles de forme », pôle à 5,4°, méridien à 138°), et Hartley 2 culbute.
+- **Pas de bouton « Voir le côté photographié »** pour Hartley 2 : il suppose une rotation publiée et vérifiée, et ce noyau culbute.
+  SUPERSEDED : Šteins a le sien depuis le 2026-12-27, Tempel 1 et Arrokoth depuis le 2026-12-28 (§ « La phase de rotation des
+  corps à modèle IAU »).
 - **Garde** : `src/config/smallBodyMapFrame.test.ts`. Vingt-quatre points lus dans les fichiers du PDS, avec leur rayon et leur
   teinte, se retrouvent dans le modèle et la carte livrés (corrélation 0,98 et 0,99, au plus 0,58 pour une carte tournée ou en
   miroir) ; pour Šteins, la part photographiée tombe sur la moitié rugueuse du modèle. Falsifiée sur les trois : carte en miroir,
@@ -5836,7 +5836,8 @@ main, et surtout pas une étymologie.
   qu'un module de l'application importe depuis `public/`. L'application a besoin, AU BUILD, de
   savoir quels corps portent des noms — c'est ce qui lui évite de demander quoi que ce soit au
   démarrage — et pas des formations elles-mêmes. 2 729 octets entrent dans le bundle, 3 174 028 sont
-  servis à l'approche, sous 8 rayons apparents, comme les tuiles de surface.
+  servis à l'approche, sous 8 rayons apparents, comme les tuiles de surface. Depuis le 2026-12-28 le CODE qui écrit ces noms
+  (`ui/gazetteerOverlay`) arrive au même moment : `ui/gazetteerOnDemand` tient sa place au démarrage.
 - **L'UAI publie parfois DEUX FOIS la même formation**, sous le même lien de fiche et sans champ
   qui dise laquelle est courante (mesuré le 2026-09-30 : douze identifiants sur Dione, Mars et
   Mercure). Une copie identique est retirée ; une copie DIVERGENTE (Kunisada : deux centres à
@@ -7395,7 +7396,7 @@ Leurs cibles étaient au catalogue, souvent avec les cartes et les formes que ce
 - **Éros a son axe et sa rotation publiés**, avec un témoin que rien d'autre n'a : NEAR, immobile sur elle pendant trois jours.
   `missionTours.test.ts` la pose sur la forme livrée, à 80 m du sol ; un quart de tour la met à plus de 1,5 km. Ida et
   Gaspra ont trouvé leur témoin le 2026-12-25, leur propre carte (§ « La phase de rotation des corps à modèle IAU ») ; Tempel 1
-  a aussi un modèle de rotation au noyau NAIF, mais aucun témoin : il attend.
+  a trouvé le sien le 2026-12-28, de la même façon.
 - **Une investigation du PDS n'est pas toujours une mission.** Galileo cite une collection de diapositives : son type est lu,
   puis elle est écartée. Une « Mission » absente de la requête reste une erreur.
 - **Une vue prise depuis une sonde attend l'image suivante** (`TourRuntimeHost.sceneRedrawn`). Avec « mouvement réduit » le vol
@@ -8367,7 +8368,7 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
   lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy ; Bennu, Ryugu, Itokawa,
-  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions ; 67P, Tempel 1, Arrokoth, Pallas, Hygie et Psyché, 2026-12-28) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
   `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
@@ -8422,6 +8423,50 @@ la trajectoire de Rosetta chez Horizons passe à 560 km de Šteins au lieu de 80
 
 Deux limites : la période de Didymos est connue à 0,0001 h près, sa face d'aujourd'hui est donc perdue ; la rotation de Dimorphos est inconnue depuis l'impact,
 et le modèle d'avant continue faute de mieux.
+
+**67P change de vitesse, et l'application la suit (2026-12-28).** Les jets d'une comète la font tourner : 67P a ralenti jusqu'à l'été 2015, puis accéléré, et son
+jour est passé de 12,40 h à 12,06 h pendant le séjour de Rosetta. La rotation constante du noyau `ROS_CG_ROT_1408_1409_V10.TPC`, dont Horizons se sert à toute
+date, n'est juste qu'en août et septembre 2014 (il l'écrit) : dès 2015 elle peut montrer la face opposée.
+
+- **La donnée.** `pnpm pose:spice spin churyumov-gerasimenko` lit les trois fichiers d'orientation reconstruits par les navigateurs de l'ESA et écrit
+  `scripts/measured-spin.json` : treize nœuds (avance sur la rotation constante, et vitesse), à moins de 0,5° des fichiers. `facts:snapshot` les recopie dans
+  `naifRotation.bodies.churyumov-gerasimenko.pmDrift`, et `core/iauPole.meridianDriftDeg` interpole entre eux. Avant et après, la vitesse du bord continue.
+- **Le témoin.** Rosetta s'est posée le 2016-09-30 : sa trajectoire, que les nœuds ne connaissent pas, finit à moins de 30 m du sol du modèle livré, sur le petit
+  lobe, et ne bouge plus par rapport à lui pendant douze heures (`datedSurfaceRotation.test.ts`).
+- **La période de la fiche** est la dernière mesurée. Celle de la SBDB, 12,76 h, date d'avant le passage de 2009.
+
+**Tempel 1 et Arrokoth : le sol photographié est celui que la sonde avait devant elle (2026-12-28).** `textureOrientation.test.ts` pose le modèle à l'heure du
+survol et demande si le sol visible et éclairé est la partie photographiée de sa carte : 98 % pour Stardust, 94 % pour New Horizons ; tourné d'un demi-tour,
+moins de 20 % et moins de 75 % (New Horizons voyait Arrokoth presque par son pôle sud, un demi-tour y change moins de choses). Leurs fiches ont gagné un axe, une période et le bouton « côté photographié ». Horizons ne peut pas servir de témoin ici : il oriente
+encore Tempel 1 avec l'axe de 2009 et Arrokoth avec celui de 2021.
+
+Limites : rien n'a suivi ces trois noyaux depuis leur dernière visite, leur face d'aujourd'hui est donc arbitraire, et les fiches le disent ; Tempel 1 accélérait
+aussi, à l'impact de Deep Impact en 2005 son méridien était 31° plus loin que le mouvement constant que la scène applique.
+
+**Pallas, Hygie et Psyché : la rotation publiée avec le modèle (2026-12-28).** Aucune sonde ne les a vus, mais DAMIT publie leur modèle de forme AVEC
+son axe, sa période et sa phase (`naifRotation.damit` des cibles). `facts:snapshot` recopie le fichier joint au modèle, `IAUspin`, et refuse si l'autre
+fichier, `spin.txt`, décrit une autre orientation.
+
+- **Le témoin.** `psychePhotos.test.ts` regarde le modèle livré depuis la Terre, à l'heure écrite sur cinq photos du VLT de 2018 : même contour, à 1 ou 2 % du
+  rayon, et l'angle qui convient le mieux est zéro (0,016 en moyenne, 0,056 au demi-tour, 0,118 au quart de tour). Pallas et Hygie partagent la base, le format
+  et la conversion, sans photo datée à leur opposer.
+- **La face d'aujourd'hui est la bonne** : à deux degrés près pour Psyché, une dizaine pour Hygie, dont la période est à 0,00005 h près.
+- **Un arrondi qui coûte cent degrés.** La page du modèle affiche l'instant de phase nulle au dixième de jour, plus d'un demi-tour de Psyché ; seul `spin.txt` le
+  donne en entier. Les photos ont montré l'écart avant que le fichier l'explique.
+- **Le noyau générique ne sert pas pour Pallas** : son taux s'écarte de celui de DAMIT de plus d'un tour entre 1951 et 2026.
+
+**Patrocle et Menoetius, deux œufs face à face (2026-12-28).** Ils étaient deux boules de rayons de travail. Buie et al. 2015 publient leurs trois axes,
+127 × 117 × 98 km et 117 × 108 × 90 km (des DIAMÈTRES : leur volume est celui de boules de 113 et 104 km), le plus long vers l'autre corps, le plus
+court sur l'axe de l'orbite.
+
+- **L'orientation vient de l'orbite livrée.** `facing` dans `snapshot-fact-sources.mjs` : pôle moyen et vitesse moyenne de `menoetius.*.bin`
+  (`rotationFacingCompanion`). Une rotation régulière garde le face-à-face à moins de 5 degrés de 2000 à 2050, et la génération échoue au-delà. Quand ce fichier
+  change, rejouer `facts:snapshot`.
+- **Le témoin.** L'ombre du 21 octobre 2013, rejouée par `articleShapes.test.ts` : 126,0 × 101,8 km à 81,3 degrés pour Patrocle, mesurés 124,6 × 98,2 km
+  à 82,8 ; les deux corps à 674,6 km l'un de l'autre, mesurés 664,6.
+- **Non dessiné** : le creux d'au moins 18 km que deux observateurs déduisent au sud de Menoetius ; la fiche le dit.
+- **`bodyFigure` lit l'article quand le noyau connaît un corps sans ses rayons.** L'entrée vide masquait la forme dans les tests, pas dans la page servie, dont le
+  relevé réduit n'a pas ces entrées.
 
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
@@ -9192,7 +9237,7 @@ Le bloc « Poursuivre l'observation » de la fiche (`ui/observationBlock.ts`, da
 - **Sonde ↔ corps** : l'index de la recherche universelle (`public/assets/search/index.json`), lu par la MÊME requête que la palette (`ui/searchIndexLoader.ts`). Une seule ligne par couple, la preuve la plus forte : mise en orbite, puis contact, puis survol (dates à la seconde, dérivées des éphémérides), puis mission déclarée au registre du PDS, datée par la phase `satelliteOf` quand elle existe.
 - **Inspection 3D** : `registry/craft/models.json` (`targets`) ; le bouton appelle l'inspection existante (`CraftOpener`).
 - **Événements** : le prochain événement dont le corps de recadrage (`eventFocusBody`) est ce corps, sur la fenêtre du panneau (730 jours), calculé SEULEMENT pour un corps de `EVENT_FOCUS_BODIES` ; libellé partagé avec le panneau (`ui/eventLabel.ts`). Il est gardé tant qu'il est exact : tant que la date de la scène reste dans [instant du calcul, date de l'événement[, aucun autre événement de ce corps ne peut s'intercaler ; hors de cet intervalle (date reculée au curseur, événement atteint ou dépassé par l'horloge) il est recalculé, à la cadence de 500 ms du bloc, jamais à chaque image. Coût mesuré d'un calcul (2026-11-26, PC, un tirage par profil) : 12,8 ms en médiane sur 20 dates sous Node (p90 19,2, max 20,5), 17,8 ms dans Chromium de bureau, 23,4 ms sur Pixel 7 émulé, 32 ms sur iPhone 15 émulé ; horloge à 1 an par seconde : au plus deux calculs par seconde. Le saut vers l'événement reprend les garanties du panneau : lecture figée sur l'instant (`playback.pause`), date annoncée (`a11y.dateChanged`), puis le corps observé.
-- **Carte de survol → le côté photographié** (2026-12-25), en premier : un monde dont la carte vient d'un survol (`SURFACE_SEEN_BY_BODY`) montre aujourd'hui une autre face au Soleil, parfois presque tout en teinte unie (Umbriel, Obéron). Le bouton amène la scène à l'instant du survol, lecture figée, puis place la caméra du côté du Soleil. Il n'est offert qu'à un monde dont la rotation suit un modèle publié (`config/seenSide.ts`) : Gaspra et Lutetia montraient un autre côté que leurs images, jusqu'à ce que la leur soit calée. `textureOrientation.test.ts` mesure sur chaque carte que plus de la moitié du disque éclairé à cet instant vient des images (de 0,59 pour Ariel et Lutetia à 0,99 pour Pluton), contre rien le 2026-12-25 pour les cinq lunes d'Uranus. Aucun instant n'est écrit : le jour vient de la fiche de texture, l'heure du survol de l'index ce jour-là (celui du corps, sinon de sa planète) ; sans survol trouvé, pas de bouton. La caméra attend que la date soit appliquée et l'échelle d'Explo atteinte (`showSeenSide`). Garde : l'e2e lit la direction de la caméra dans le lien de partage et la compare au Soleil calculé.
+- **Carte de survol → le côté photographié** (2026-12-25), en premier : un monde dont la carte vient d'un survol (`SURFACE_SEEN_BY_BODY`) montre aujourd'hui une autre face au Soleil, parfois presque tout en teinte unie (Umbriel, Obéron). Le bouton amène la scène à l'instant du survol, lecture figée, puis place la caméra du côté du Soleil. Il n'est offert qu'à un monde dont la rotation suit un modèle publié (`config/seenSide.ts`) : Gaspra et Lutetia montraient un autre côté que leurs images, jusqu'à ce que la leur soit calée. `textureOrientation.test.ts` mesure sur chaque carte que plus de la moitié du disque éclairé à cet instant vient des images (de 0,59 pour Ariel et Lutetia à 0,99 pour Pluton), contre rien le 2026-12-25 pour les cinq lunes d'Uranus. Aucun instant n'est écrit : le jour vient de la fiche de texture, l'heure du survol de l'index ce jour-là (celui du corps, sinon de sa planète) ; sans survol trouvé, pas de bouton. La caméra attend que la date soit appliquée et l'échelle d'Explo atteinte (`showSeenSide`), puis se place à cinq rayons, ou plus loin pour qu'un monde allongé tienne en entier dans le côté étroit de l'écran (`seenRadii` : 9 rayons pour Arrokoth sur un téléphone debout). Garde : l'e2e lit la direction de la caméra dans le lien de partage et la compare au Soleil calculé.
 - **Terre → satellites** (la couche, sa case cochée avec, `SatelliteToggle.show`) ; **Soleil → voisinage solaire** (`StellarAddressOpener.openNeighbourhood`). Étoile → système : déjà porté par la fiche de l'étoile et celle des exoplanètes (GAL-UNIVERSE-006/007).
 
 Chaque action passe par une commande existante (`ui/observationAccess.ts` : sélection partagée, mode, permalien, lecteur de visites, couches). Une sonde est montrée à la date de sa preuve, en Explo. **Retour** : une action qui change la date ou le corps garde le corps, la date et le mode regardés, et le bouton « Revenir à … » les restaure, et il s'offre aussitôt, y compris quand seule la date a changé ; choisir un autre corps ajoute de plus une entrée d'historique (permalien), donc le Retour du navigateur ramène aussi. Sans index (panne), les visites et les couches restent, les sondes disparaissent. Garde : `core/observationLinks.test.ts`, `e2e/observation.spec.ts` (falsifiés : rang des preuves inversé, retour sans la date, retour qui n'apparaît pas quand seule la date change, événement jamais invalidé, saut sans pause) ; au toucher, hors CI, `e2e/device-observation.spec.ts` (Pixel 7 et iPhone 15 émulés, `pnpm test:mobile`).

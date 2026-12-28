@@ -25,12 +25,14 @@ import { createStaleGuard } from '@/core/staleGuard';
 import {
   bodyLinks,
   probeLinks,
+  seenRadii,
   type ObservationData,
   type ObservationLink,
 } from '@/core/observationLinks';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
 import { craftModelById, CRAFT_MODELS } from '@/config/craftModels';
+import { CAMERA_SETTINGS } from '@/config/engine';
 import { seenSideDay, seenSidePass } from '@/config/seenSide';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
@@ -60,8 +62,12 @@ const PHASES = Object.fromEntries(
 const PARENTS = new Map(
   [...allBodies(CELESTIAL_CONFIG)].map((b) => [b.name, b.parentName])
 );
-/** Rayons du corps entre lui et la caméra, pour montrer le côté photographié. */
-const SEEN_RADII = 5;
+const EXTENTS = new Map(
+  [...allBodies(CELESTIAL_CONFIG)].map((b) => [
+    b.name,
+    b.config.model?.extentRatio ?? 1,
+  ])
+);
 const CRAFT = CRAFT_MODELS.map((m) => ({ id: m.id, targets: m.targets }));
 
 const day = (iso: string): string =>
@@ -206,7 +212,13 @@ export function setupObservationBlock(
       if (camera.isFlying || om.scaleMorph < 0.999) return;
       off();
       camera.viewFromBody('sun');
-      camera.viewAtRadii(body, SEEN_RADII);
+      // Le champ de repos, pas celui du zoom optique : ce que le visiteur a grossi reste grossi.
+      const { focusFov } = CAMERA_SETTINGS;
+      const extent = EXTENTS.get(body) ?? 1;
+      camera.viewAtRadii(
+        body,
+        seenRadii(extent, focusFov, camera.camera.aspect)
+      );
     });
   };
 

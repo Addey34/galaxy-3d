@@ -62,7 +62,7 @@ import { ExploHud } from './ui/exploHud';
 import { SmallBodyOverlay } from './ui/smallBodyOverlay';
 import { createLazyInterstellarOverlay } from './ui/lazyInterstellarOverlay';
 import { setupSmallBodyFilters } from './ui/smallBodyFilters';
-import { GazetteerOverlay } from './ui/gazetteerOverlay';
+import { setupGazetteerOnDemand } from './ui/gazetteerOnDemand';
 import { setupGazetteerToggle } from './ui/gazetteerToggle';
 import { setupSkyLayerToggles } from './ui/skyLayerToggles';
 import { setupSatelliteToggle } from './ui/satelliteToggle';
@@ -619,11 +619,10 @@ function wireChrome(): {
     // La Terre, que l'UAI ne nomme pas, porte les noms de Natural Earth (lot 53).
     const earthRadiusKm =
       flattenBodies(CELESTIAL_CONFIG).get(EARTH_NAMES_BODY)?.realData?.radiusKm;
-    const gazetteerOverlay = new GazetteerOverlay(
+    const gazetteerOverlay = setupGazetteerOnDemand(
       gazetteerRadii,
       earthRadiusKm ? { name: EARTH_NAMES_BODY, radiusKm: earthRadiusKm } : null
     );
-    gazetteerOverlay.mount();
     setupGazetteerToggle(gazetteerOverlay);
     const stellarAddress = setupSkyLayerToggles(sceneSystem.starfield, {
       camera: cameraSystem.camera,

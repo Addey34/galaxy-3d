@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "buie-2015-patroclus",
+  "role": "fact-source",
+  "publisher": "Buie et al.",
+  "title": "Size and shape from stellar occultation observations of the double Jupiter Trojan Patroclus and Menoetius",
+  "url": "https://iopscience.iop.org/article/10.1088/0004-6256/149/3/113",
+  "kind": "article",
+  "journal": "The Astronomical Journal 149, 113",
+  "published": "2015",
+  "doi": "10.1088/0004-6256/149/3/113",
+  "accessed": "2026-12-28"
+}

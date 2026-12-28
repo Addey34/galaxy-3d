@@ -64,6 +64,11 @@ export interface IauRotationModel {
   readonly pmQuadDegPerDay2?: number;
   /** W₁, vitesse du méridien d'origine en degrés par jour. Son SIGNE porte le sens de rotation. */
   readonly pmRateDegPerDay: number;
+  /**
+   * La dérive MESURÉE du méridien d'origine sur ce mouvement uniforme, pour un noyau que son dégazage accélère (67P) : des nœuds
+   * [jours depuis J2000, degrés d'avance, degrés par jour], du plus ancien au plus récent (`scripts/measured-spin.json`).
+   */
+  readonly pmDrift?: readonly (readonly number[])[];
 }
 
 /** Époque J2000.0 en jour julien ; l'origine du temps de tous les polynômes ci-dessous. */
@@ -116,6 +121,29 @@ export function iauPoleDeg(
   return { raDeg: ra, decDeg: dec };
 }
 
+/** La dérive à une date : une cubique d'Hermite entre deux nœuds, la vitesse du nœud extrême au-delà. */
+export function meridianDriftDeg(
+  knots: readonly (readonly number[])[],
+  days: number
+): number {
+  const next = knots.findIndex(([at]) => at! > days);
+  if (next <= 0) {
+    const [at, value, rate] = knots[next === 0 ? 0 : knots.length - 1]!;
+    return value! + rate! * (days - at!);
+  }
+  const [t0, y0, v0] = knots[next - 1]! as [number, number, number];
+  const [t1, y1, v1] = knots[next]! as [number, number, number];
+  const h = t1 - t0;
+  const s = (days - t0) / h;
+  const rise = y1 - y0;
+  return (
+    y0 +
+    s *
+      (h * v0 +
+        s * (3 * rise - h * (2 * v0 + v1) + s * (h * (v0 + v1) - 2 * rise)))
+  );
+}
+
 /**
  * Angle W du méridien d'origine, en degrés, `days` jours TDB après J2000.
  *
@@ -142,6 +170,7 @@ export function iauMeridianDeg(
     if (amplitude !== 0)
       w += amplitude * Math.sin(polynomial(angles[k], t) * DEG_TO_RAD);
   });
+  if (model.pmDrift) w += meridianDriftDeg(model.pmDrift, days);
   return w;
 }
 

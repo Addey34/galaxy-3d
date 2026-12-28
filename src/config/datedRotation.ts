@@ -47,6 +47,7 @@ type Published = {
     readonly pmDeg: number;
     readonly pmRateDegPerDay: number;
     readonly pmQuadDegPerDay2?: number;
+    readonly pmDrift?: readonly (readonly number[])[];
   };
 };
 
@@ -73,6 +74,8 @@ export function inMapFrame(
     pmDeg: (model.pmDeg ?? 0) + (frame.meridianShiftDeg ?? 0),
   };
   if (!frame.northFlipped) return shifted;
+  if (model.pmDrift)
+    throw new Error('dérive mesurée dans une carte au nord opposé : à écrire');
   return {
     ...shifted,
     poleRaDeg: shifted.poleRaDeg.map((c, k) => (k === 0 ? c + 180 : c)),

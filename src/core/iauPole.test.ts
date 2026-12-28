@@ -5,7 +5,9 @@ import {
   angleBetween,
   centuriesFromJ2000,
   equatorialToEcliptic,
+  iauMeridianDeg,
   iauPoleDeg,
+  meridianDriftDeg,
   orbitNormalFromPositions,
   polynomial,
   spinAngularMomentum,
@@ -177,5 +179,41 @@ describe('obliquité dérivée : confrontée aux onze obliquités publiées', ()
     expect(Math.abs(derived - published!), `${name} : ${derived}`).toBeLessThan(
       0.12
     );
+  });
+});
+
+describe('la dérive mesurée d’un noyau que son dégazage accélère', () => {
+  // [jour, degrés d'avance, degrés par jour] : un ralentissement, puis une accélération.
+  const knots = [
+    [0, 0, -1],
+    [10, -20, 0],
+    [30, 40, 5],
+  ];
+  const slope = (at: number) =>
+    (meridianDriftDeg(knots, at + 1e-4) - meridianDriftDeg(knots, at - 1e-4)) /
+    2e-4;
+
+  it('passe par chaque nœud, à sa valeur et à sa vitesse, sans cassure', () => {
+    for (const [at, value, rate] of knots) {
+      expect(meridianDriftDeg(knots, at!)).toBeCloseTo(value!, 9);
+      expect(slope(at!)).toBeCloseTo(rate!, 3);
+    }
+  });
+
+  it('garde la vitesse du nœud extrême au-delà de la mesure', () => {
+    expect(meridianDriftDeg(knots, -5)).toBeCloseTo(5, 9);
+    expect(meridianDriftDeg(knots, 40)).toBeCloseTo(90, 9);
+  });
+
+  it('s’ajoute au méridien, et à lui seul', () => {
+    const model = {
+      poleRaDeg: [10],
+      poleDecDeg: [20],
+      pmDeg: 5,
+      pmRateDegPerDay: 2,
+    };
+    const drifting = { ...model, pmDrift: knots };
+    expect(iauMeridianDeg(drifting, [], 10)).toBeCloseTo(5 + 20 - 20, 9);
+    expect(iauPoleDeg(drifting, [], 0.1)).toEqual(iauPoleDeg(model, [], 0.1));
   });
 });

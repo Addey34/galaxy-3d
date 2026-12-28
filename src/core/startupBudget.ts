@@ -568,6 +568,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'espace que la visite guidée prend en bas de l'écran (2026-11-24, GAL-SATELLITE-TRACKING-001) : un petit module partagé par le lecteur de visites et le panneau d'imagerie de surface, tous deux chargés à la demande, donc sorti du démarrage avec eux.",
   },
   {
+    chunk: 'gazetteerOverlay',
+    reason:
+      "les noms de la surface (2026-12-28) : choix des noms à écrire, placement et dessin, importés par `ui/gazetteerOnDemand` quand la caméra passe sous `GAZETTEER_LOAD_RADII` rayons d'un monde qui porte des noms. La couche ne faisait rien au-dessus de ce seuil, et les fichiers de noms étaient déjà demandés à l'approche.",
+  },
+  {
     chunk: 'surfacePanel',
     reason:
       "le panneau d'imagerie de surface (2026-11-24, GAL-SATELLITE-TRACKING-001) : réglages, bandeau de provenance et pilotage du moteur de tuiles, importé par `ui/surfacePanelOnDemand` quand la caméra passe sous `SURFACE_PANEL_LOAD_RADII` rayons d'un corps, à l'ouverture des réglages ou au choix d'un fond par une visite. Il ne faisait rien au-dessus de ce seuil, et ses données (jeux de tuiles, relief) étaient déjà des morceaux à part.",

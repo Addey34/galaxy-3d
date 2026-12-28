@@ -74,7 +74,6 @@ export interface DrawnPlace {
 }
 
 export class GazetteerOverlay {
-  private readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D | null;
   private readonly cache = new Map<string, NamedFeature[]>();
   private earthNames: EarthName[] | null = null;
@@ -96,9 +95,12 @@ export class GazetteerOverlay {
   constructor(
     private readonly radiiKm: ReadonlyMap<string, number>,
     /** Le corps qui porte les noms de Natural Earth, et son rayon publié. */
-    private readonly earth: { name: string; radiusKm: number } | null = null
+    private readonly earth: { name: string; radiusKm: number } | null = null,
+    /** Le canevas que `ui/gazetteerOnDemand` a posé au démarrage. */
+    private readonly canvas: HTMLCanvasElement = document.createElement(
+      'canvas'
+    )
   ) {
-    this.canvas = document.createElement('canvas');
     this.canvas.id = 'gazetteer-overlay';
     this.ctx = this.canvas.getContext('2d');
   }

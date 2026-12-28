@@ -1,0 +1,132 @@
+{
+  "churyumov-gerasimenko": {
+    "$comment": "Écrit par `pnpm pose:spice spin churyumov-gerasimenko`, jamais à la main. `knots` : jours depuis J2000, degrés d'avance sur la rotation uniforme publiée, degrés par jour. `witnesses` : l'orientation LUE dans les fichiers, que les nœuds ne connaissent pas.",
+    "kernelBase": "https://naif.jpl.nasa.gov/pub/naif/pds/data/ro_rl-e_m_a_c-spice-6-v1.0/rossp_1000/DATA/",
+    "attitude": {
+      "CK/CATT_DV_145_02_______00216.BC": "a3012a8dad9e2d1cb81f8d4d9d0e42255fec764870f4f4a8a2f943ed028bea9a",
+      "CK/CATT_DV_223_02_______00302.BC": "437cbabbea74fc8cbff0bcb25a7e5850f84b274dac7598e97a515fa5d97fbbf5",
+      "CK/CATT_DV_257_03_______00344.BC": "b4fab9936f22927da942b6ad953c0f038c38e495e0f238d1133013534e1467ea"
+    },
+    "frame": "67P/C-G_CK",
+    "from": "2014-08-01T00:00:00Z",
+    "to": "2016-09-30T10:39:34Z",
+    "uniform": {
+      "poleRaDeg": 69.54,
+      "poleDecDeg": 64.11,
+      "pmDeg": 114.69,
+      "pmRateDegPerDay": 696.543884683
+    },
+    "toleranceDeg": 0.5,
+    "knots": [
+      [
+        5325.5,
+        0.12,
+        -0.006
+      ],
+      [
+        5424.5,
+        -0.94,
+        -0.0433
+      ],
+      [
+        5523.4,
+        -17.11,
+        -0.3953
+      ],
+      [
+        5572.8,
+        -51.63,
+        -1.0282
+      ],
+      [
+        5622.3,
+        -118.26,
+        -1.4436
+      ],
+      [
+        5671.8,
+        -139.45,
+        1.3768
+      ],
+      [
+        5721.2,
+        106.77,
+        9.0445
+      ],
+      [
+        5746.0,
+        378.92,
+        12.8159
+      ],
+      [
+        5770.7,
+        734.21,
+        15.6377
+      ],
+      [
+        5820.2,
+        1593.92,
+        18.5792
+      ],
+      [
+        5869.6,
+        2541.72,
+        19.6013
+      ],
+      [
+        5919.1,
+        3521.81,
+        19.9532
+      ],
+      [
+        6116.9,
+        7496.84,
+        20.1573
+      ]
+    ],
+    "witnesses": [
+      {
+        "at": "2014-08-06T12:00:00Z",
+        "poleRaDeg": 69.416,
+        "poleDecDeg": 63.988,
+        "pmDeg": 350.874
+      },
+      {
+        "at": "2014-09-10T09:01:28Z",
+        "poleRaDeg": 69.416,
+        "poleDecDeg": 63.988,
+        "pmDeg": 163.555
+      },
+      {
+        "at": "2014-11-12T08:35:00Z",
+        "poleRaDeg": 69.416,
+        "poleDecDeg": 63.988,
+        "pmDeg": 111.881
+      },
+      {
+        "at": "2015-03-28T12:00:00Z",
+        "poleRaDeg": 69.406,
+        "poleDecDeg": 63.938,
+        "pmDeg": 218.06
+      },
+      {
+        "at": "2015-08-13T02:03:00Z",
+        "poleRaDeg": 69.495,
+        "poleDecDeg": 63.869,
+        "pmDeg": 305.003
+      },
+      {
+        "at": "2016-02-27T00:00:00Z",
+        "poleRaDeg": 69.483,
+        "poleDecDeg": 64.459,
+        "pmDeg": 224.204
+      },
+      {
+        "at": "2016-09-30T10:39:34Z",
+        "poleRaDeg": 69.373,
+        "poleDecDeg": 64.365,
+        "pmDeg": 172.46
+      }
+    ]
+  }
+}

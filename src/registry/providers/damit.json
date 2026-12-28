@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "damit",
+  "role": "fact-source",
+  "publisher": "Charles University, Astronomical Institute",
+  "title": "DAMIT, Database of Asteroid Models from Inversion Techniques (shape and spin models)",
+  "url": "https://damit.cuni.cz/projects/damit/",
+  "kind": "agency",
+  "accessed": "2026-12-28"
+}

@@ -4,12 +4,14 @@ import tourCatalogue from 'virtual:tour-catalogue';
 
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
+import { CAMERA_SETTINGS } from '@/config/engine';
 import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
 import { seenSideDay, seenSidePass } from '@/config/seenSide';
 import craft from '@/registry/craft/models.json';
 import {
   bodyLinks,
   probeLinks,
+  seenRadii,
   type ObservationData,
 } from './observationLinks';
 import type { SearchIndexFile } from './search';
@@ -143,6 +145,8 @@ describe('les relations, lues dans les fichiers livrés', () => {
       lutetia: 1,
       dinkinesh: 1,
       donaldjohanson: 1,
+      'tempel-1': 1,
+      arrokoth: 1,
     });
     // Un jour où aucune sonde n'est passée, ou pas d'index : aucun lien, plutôt qu'un instant inventé.
     const wrong = { day: '1986-01-23', parent: 'uranus' };
@@ -156,6 +160,29 @@ describe('les relations, lues dans les fichiers livrés', () => {
           (l) => l.kind === 'seen'
         )
       ).toBe(false);
+  });
+
+  it('le côté photographié tient en entier à l’écran, même un monde allongé sur un téléphone debout', () => {
+    const { focusFov: fov } = CAMERA_SETTINGS;
+    const shown = [...allBodies(CELESTIAL_CONFIG)].filter((b) =>
+      seenSideDay(b.name)
+    );
+    expect(shown.length).toBeGreaterThan(10);
+    for (const { name, config } of shown)
+      for (const aspect of [390 / 844, 1, 1280 / 800]) {
+        const extent = config.model?.extentRatio ?? 1;
+        const radii = seenRadii(extent, fov, aspect);
+        // Demi-angle de la sphère qui contient le corps, contre celui du côté étroit de l'écran.
+        const half = Math.atan(
+          Math.tan((fov * Math.PI) / 360) * Math.min(1, aspect)
+        );
+        expect(Math.asin(extent / radii), `${name} ${aspect}`).toBeLessThan(
+          half
+        );
+      }
+    // Un monde rond, ou un écran large, garde la vue rapprochée.
+    expect(seenRadii(1, fov, 390 / 844)).toBe(5);
+    expect(seenRadii(1.9, fov, 1280 / 800)).toBe(5);
   });
 
   it('aucune relation sans preuve : un corps sans ligne nulle part n’a ni sonde ni visite', () => {

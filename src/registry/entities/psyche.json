@@ -98,25 +98,24 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 97.2,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 1806, Viikinkoski et al. (2018)"
     },
     "rotationPeriod": {
-      "value": 4.196,
-      "source": "jpl-sbdb",
+      "value": 4.195948,
+      "source": "damit",
       "method": "measured",
-      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+      "uncertainty": 0.000001,
+      "citation": "DAMIT 1806, Viikinkoski et al. (2018)"
     }
   },
   "notes": {
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '16;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5), relevés par `pnpm ephemeris:small-body` le 2026-09-18. Corps d'épreuve de la phase 5 du lot 7 : ajouté sans toucher une ligne de TypeScript.",
     "facts.radiusKm": "Diamètre moyen 222 km, +4/−1 km (Shepard et al. 2021, relevé SBDB du 2026-09-18). Incertitude asymétrique : le schéma de fait ne la porte pas, elle est donc dans la citation plutôt que dépareillée.",
     "facts.massKg": "GM = 1,601 ± 0,017 km³/s² (Farnocchia et al. 2024, solution de la mission : la sonde Psyche orbite le corps).",
-    "facts.axialTilt": "La SBDB ne publie pas de pôle pour Psyché : pas d'obliquité publiée, plutôt qu'une valeur retenue de mémoire."
+    "facts.axialTilt": "Le pôle que DAMIT publie avec le modèle de forme livré (écliptique 36°, −10°), celui que la scène applique. Témoin : le modèle a le contour des photos du VLT à l'heure où elles ont été prises (`psychePhotos.test.ts`). REMPLACE le 2026-12-28 une absence : la SBDB ne publie pas de pôle pour Psyché."
   }
 }

@@ -3,6 +3,7 @@ import { join, relative, sep } from 'path';
 import { describe, expect, it } from 'vitest';
 import { BUILD_ONLY_DIRS } from '@/buildOnly';
 import snapshot from '@/config/factSources.snapshot.json';
+import { ARTICLE_SHAPES } from '@/config/articleShapes';
 import { publishedRadiiKm } from '@/config/bodyFigure';
 import { PUBLISHED_ROTATION_BODIES } from '@/config/publishedRotationBodies';
 import {
@@ -44,7 +45,10 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
     expect(withRadii.length).toBeLessThan(names.length);
     for (const name of names) {
       const radii = reduced.naifRotation.bodies[name]?.radiiKm;
-      const published = publishedRadiiKm(name);
+      // Les rayons d'un article voyagent avec lui, pas ici.
+      const published = ARTICLE_SHAPES.has(name)
+        ? null
+        : publishedRadiiKm(name);
       if (published) expect(radii, name).toEqual([...published]);
       else
         expect(

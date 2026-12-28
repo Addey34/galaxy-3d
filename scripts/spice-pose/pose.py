@@ -9,6 +9,8 @@ Ligne de commande de l'outil de pose (cf. `posekit.py` pour la méthode). Lancé
   truth  <cible>                  score des contours à l'orientation vraie, contre des tirages au hasard
   limb   <cible>                  ÉCHELLE de la caméra mesurée au limbe, contre `pixelScaleRad` ;
                                   code 1 au-delà de --tolerance pour cent
+  spin   <corps>                  la rotation MESURÉE d'un noyau qui accélère (`spins` de la recette),
+                                  écrite dans scripts/measured-spin.json
 """
 import argparse
 import math
@@ -33,7 +35,11 @@ def target(name, recipe=RECIPE):
 
 
 def rotation_rate(body):
-    """Degrés par jour, depuis la période de la fiche (heures)."""
+    """Degrés par jour, depuis la période de la fiche (heures), ou depuis la rotation mesurée d'un noyau qui accélère."""
+    measured = json.load(open(os.path.join(pk.ROOT, "scripts", "measured-spin.json"), encoding="utf-8"))
+    if body in measured:
+        # Les images de la recette sont du début du séjour, là où la rotation uniforme est juste.
+        return measured[body]["uniform"]["pmRateDegPerDay"]
     f = json.load(open(os.path.join(pk.ROOT, "src", "registry", "entities", body + ".json"), encoding="utf-8"))
 
     def find(o):
@@ -397,6 +403,89 @@ def write_texture(t, out, step):
     print(f"texture écrite : {os.path.join(out, 'map_texture.tif')} ({tex.shape[1]} x {tex.shape[0]})")
 
 
+def fit_spin(days, drift, tolerance):
+    """La dérive en peu de nœuds [jour, degrés, degrés par jour], reliés par une cubique d'Hermite.
+
+    Moindres carrés sur la valeur et la pente à chaque nœud ; un nœud s'ajoute au milieu de l'intervalle
+    où l'écart est le plus grand, jusqu'à la tolérance."""
+    knots = [days[0], days[-1]]
+    while True:
+        k = np.array(knots)
+        n = len(k)
+        i = np.clip(np.searchsorted(k, days, side="right") - 1, 0, n - 2)
+        h = k[i + 1] - k[i]
+        s = (days - k[i]) / h
+        rows = np.arange(len(days))
+        A = np.zeros((len(days), 2 * n))
+        A[rows, 2 * i] = 2 * s**3 - 3 * s**2 + 1
+        A[rows, 2 * i + 1] = (s**3 - 2 * s**2 + s) * h
+        A[rows, 2 * i + 2] = -2 * s**3 + 3 * s**2
+        A[rows, 2 * i + 3] = (s**3 - s**2) * h
+        x = np.linalg.lstsq(A, drift, rcond=None)[0]
+        error = np.abs(A @ x - drift)
+        if error.max() < tolerance:
+            return [[float(round(k[j], 1)), float(round(x[2 * j], 2)), float(round(x[2 * j + 1], 4))] for j in range(n)]
+        if n > 40:
+            raise RuntimeError("40 nœuds ne suffisent pas : le mouvement n'est pas lisse")
+        worst = min(max(int(np.searchsorted(k, days[error.argmax()], side="right")), 1), n - 1)
+        knots = sorted(knots + [round((k[worst - 1] + k[worst]) / 2, 1)])
+
+
+def cmd_spin(t, _):
+    """L'attitude reconstruite d'un noyau (fichiers CK), réduite à sa dérive sur la rotation uniforme publiée.
+
+    Les fichiers se recouvrent et le plus récent l'emporte, l'ordre de la recette : c'est la règle de SPICE."""
+    import hashlib
+
+    import spiceypy as sp
+
+    for k in t["kernels"]:
+        download(t["kernelBase"] + k if not k.startswith("https://") else k, os.path.join(pk.kernel_dir(t), os.path.basename(k)))
+    pk.furnish(sp, t)
+    u = t["uniform"]
+
+    def uniform(day):
+        return np.array(sp.eul2m(math.radians((u["pmDeg"] + u["pmRateDegPerDay"] * day) % 360), math.radians(90 - u["poleDecDeg"]), math.radians(90 + u["poleRaDeg"]), 3, 1, 3))
+
+    def drift_at(day):
+        # L'angle dont le méridien origine mesuré devance celui du modèle uniforme.
+        v = np.array(sp.pxform("J2000", t["frame"], day * 86400)) @ uniform(day)[0]
+        return -math.degrees(math.atan2(v[1], v[0]))
+
+    start, end = (sp.str2et(t[k]) / 86400 for k in ("from", "to"))
+    days = np.append(np.arange(start, end, 0.25), end)
+    drift = np.degrees(np.unwrap(np.radians([drift_at(d) for d in days])))
+    # Le pas de lecture ne doit pas laisser passer un demi-tour : la dérive n'aurait plus de sens.
+    if np.abs(np.diff(drift)).max() > 45:
+        raise RuntimeError("dérive trop rapide pour le pas de lecture")
+    knots = fit_spin(days, drift, t["toleranceDeg"])
+    witnesses = []
+    for at in t["witnesses"]:
+        et = sp.str2et(at)
+        m = np.array(sp.pxform("J2000", t["frame"], et))
+        w, colat, ra90 = sp.m2eul(m, 3, 1, 3)
+        witnesses.append({"at": at + "Z", "poleRaDeg": round(math.degrees(ra90) - 90, 3) % 360, "poleDecDeg": round(90 - math.degrees(colat), 3), "pmDeg": round(math.degrees(w) % 360, 3)})
+    path = os.path.join(pk.ROOT, "scripts", "measured-spin.json")
+    out = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    sha = lambda k: hashlib.sha256(open(os.path.join(pk.kernel_dir(t), k), "rb").read()).hexdigest()
+    out[t["id"]] = {
+        "$comment": "Écrit par `pnpm pose:spice spin " + t["id"] + "`, jamais à la main. `knots` : jours depuis J2000, degrés d'avance sur la rotation uniforme publiée, degrés par jour. `witnesses` : l'orientation LUE dans les fichiers, que les nœuds ne connaissent pas.",
+        "kernelBase": t["kernelBase"],
+        "attitude": {k: sha(os.path.basename(k)) for k in t["kernels"] if k.lower().endswith(".bc")},
+        "frame": t["frame"],
+        "from": t["from"] + "Z",
+        "to": t["to"] + "Z",
+        "uniform": u,
+        "toleranceDeg": t["toleranceDeg"],
+        "knots": knots,
+        "witnesses": witnesses,
+    }
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"{t['id']} : {len(knots)} nœuds, dérive finale {drift[-1]:.1f} degrés, tolérance {t['toleranceDeg']}")
+
+
 def cmd_texture(t, a):
     """Reconstruit la texture depuis les cartes d'une précédente commande `map`, sans reprojeter."""
     out = os.path.join(pk.ROOT, ".cache", "spice-pose", t["id"])
@@ -406,7 +495,7 @@ def cmd_texture(t, a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb"])
+    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin"])
     p.add_argument("target")
     p.add_argument("--model")
     p.add_argument("--poles", type=int, default=400)
@@ -417,6 +506,10 @@ def main():
     p.add_argument("--min-arc", type=float, default=90.0, help="limb : arc de bord minimal, degrés")
     p.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     a = p.parse_args()
+    if a.command == "spin":
+        t = json.load(open(a.recipe, encoding="utf-8"))["spins"][a.target]
+        cmd_spin({**t, "id": a.target}, a)
+        return
     t = target(a.target, a.recipe)
     {"fetch": cmd_fetch, "search": cmd_search, "guard": cmd_guard, "truth": cmd_truth, "witness": cmd_witness, "map": cmd_map, "texture": cmd_texture, "limb": cmd_limb}[a.command](t, a)
 

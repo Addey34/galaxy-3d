@@ -58,21 +58,16 @@
     "cameraDistance": {
       "educ": 0.6,
       "explo": {
-        "$cameraFromRadiusKm": 54
+        "$cameraFromRadiusKm": 52
       }
     },
     "loadPriority": 13
   },
   "facts": {
     "radiusKm": {
-      "value": 54,
-      "published": false,
-      "reason": {
-        "en": "Only the axes of an ellipsoid fitted to stellar occultations are published for it (Buie et al. 2015, as quoted by Grundy et al. 2018), not a mean radius.",
-        "fr": "Seuls les axes d’un ellipsoïde ajusté sur des occultations stellaires sont publiés pour lui (Buie et al. 2015, cités par Grundy et al. 2018), pas un rayon moyen.",
-        "es": "Para él solo se publican los ejes de un elipsoide ajustado a ocultaciones estelares (Buie et al. 2015, citados por Grundy et al. 2018), no un radio medio.",
-        "pt-BR": "Para ele só são publicados os eixos de um elipsoide ajustado a ocultações estelares (Buie et al. 2015, citados por Grundy et al. 2018), não um raio médio."
-      }
+      "value": 52,
+      "source": "buie-2015-patroclus",
+      "method": "measured"
     },
     "massKg": {
       "published": false,
@@ -107,10 +102,10 @@
       },
       "published": false,
       "reason": {
-        "en": "The IAU report on rotational elements, which gives the spin axis of most moons shown here, publishes no pole for this body, so a tilt relative to its orbit cannot be derived.",
-        "fr": "Le rapport de l'UAI sur les éléments de rotation, qui donne l'axe de la plupart des lunes affichées ici, ne publie aucun pôle pour ce corps : son inclinaison sur son orbite ne peut donc pas en être dérivée.",
-        "es": "El informe de la UAI sobre elementos de rotación, que da el eje de la mayoría de las lunas mostradas aquí, no publica ningún polo para este cuerpo, así que su inclinación respecto a su órbita no puede derivarse.",
-        "pt-BR": "O relatório da UAI sobre elementos de rotação, que dá o eixo da maioria das luas mostradas aqui, não publica nenhum polo para este corpo, portanto a sua inclinação em relação à órbita não pode ser derivada."
+        "en": "Not measured: its axis is taken to be perpendicular to its orbit, as expected of two worlds this close (Buie et al. 2015).",
+        "fr": "Pas mesurée : son axe est supposé perpendiculaire à son orbite, comme on l’attend de deux mondes aussi proches (Buie et al. 2015).",
+        "es": "No medida: se supone que su eje es perpendicular a su órbita, como cabe esperar de dos mundos tan cercanos (Buie et al. 2015).",
+        "pt-BR": "Não medida: supõe-se que o seu eixo seja perpendicular à sua órbita, como se espera de dois mundos tão próximos (Buie et al. 2015)."
       }
     },
     "distanceAU": {
@@ -141,9 +136,9 @@
   },
   "notes": {
     "": "Satellite d'une cible de mission, ajouté au catalogue le 2026-10-04 (vague 2). Orbite lue dans Grundy et al. 2018, table 2 (solution circulaire, Menoetius relatif à Patrocle), citée mot pour mot dans le relevé des faits.",
-    "facts.radiusKm": "Valeur de TRAVAIL, non publiée (rendu, écarts en rayons) : l'axe b de l'ellipsoïde de Buie et al. 2015, 54 km, que cite Grundy et al. 2018. Patrocle porte la même convention (59 km).",
+    "facts.radiusKm": "Rayon de la boule de même volume, 104 km de large (Buie et al. 2015) ; le dessin suit les trois axes de l'article, 117 × 108 × 90 km (`config/articleShapes.ts`). REMPLACE le 2026-12-28 une valeur de travail, l'axe b, 54 km.",
     "relativeOrbitalElements": "Elements MOYENS, mesures sur le binaire (node scripts/derive-relative-elements.mjs --mean menoetius, epoque 2026-01-01) : plan et rayon moyens sur 400 jours, periode du catalogue. Le repli ne sert que hors de la couverture du binaire (2000-2050).",
-    "facts.axialTilt": "Valeur de TRAVAIL, non publiée (rendu seulement) : l'inclinaison sur l'écliptique de la normale de son orbite, mesurée sur le binaire (même nombre que `relativeOrbitalElements`). Une rotation synchrone se fait autour de cette normale ; à 0°, la lune tournait à l'endroit quand le couple tourne à l'envers, et `spinDirection.test.ts` l'a vu.",
+    "facts.axialTilt": "Valeur de TRAVAIL, non publiée (rendu seulement) : l'inclinaison sur l'écliptique de la normale de son orbite, mesurée sur le binaire (même nombre que `relativeOrbitalElements`). L'axe et la phase dessinés viennent de `config/articleShapes.ts` depuis le 2026-12-28. Une rotation synchrone se fait autour de cette normale ; à 0°, la lune tournait à l'endroit quand le couple tourne à l'envers, et `spinDirection.test.ts` l'a vu.",
     "rotationSpeed": "Rendu seulement : rotation prise synchrone de l'orbite, ce que Grundy et al. 2018 jugent compatible avec la période de la courbe de lumière. La fiche ne l'affiche pas."
   }
 }
