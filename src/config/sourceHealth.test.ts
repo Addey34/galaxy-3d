@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   derivedSources,
   exitCodeFor,
+  failureDetail,
   judgeResponse,
   markerFor,
   type SourceResult,
@@ -88,6 +89,18 @@ describe('santé des sources : le verdict d’une réponse', () => {
     expect(
       judgeResponse({ url: near, body: 'No such record', status: 200 }).verdict
     ).toBe('muette');
+  });
+
+  it('dit POURQUOI rien n’est arrivé, pas seulement « fetch failed »', () => {
+    // Lu le 2026-12-28 sur planetarynames.wr.usgs.gov, muet deux jours de suite sans qu'on sache pourquoi.
+    expect(
+      failureDetail(
+        new TypeError('fetch failed', {
+          cause: new Error('certificate has expired'),
+        })
+      )
+    ).toBe('fetch failed : certificate has expired');
+    expect(failureDetail(new Error('délai dépassé'))).toBe('délai dépassé');
   });
 
   it('DÉRIVE le marqueur de l’URL quand elle le porte', () => {

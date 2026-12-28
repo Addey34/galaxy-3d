@@ -348,6 +348,13 @@ function stampMs(stamp) {
 
 export const MARKER_RULES = MARKERS;
 
+/** Node ne dit que « fetch failed » ; la vraie raison (certificat expiré, nom inconnu) est dans `cause`. */
+export const failureDetail = (error) =>
+  [error?.message ?? error, error?.cause?.message]
+    .filter(Boolean)
+    .join(' : ')
+    .slice(0, 160);
+
 /** La règle qui s'applique à cette URL, ou `undefined` si aucune n'est déclarée. */
 export const markerFor = (url) => MARKERS.find((m) => url.startsWith(m.prefix));
 
@@ -515,7 +522,7 @@ async function probe(url) {
       url,
       what: rule.what,
       verdict: 'non-mesurée',
-      detail: String(error?.message ?? error).slice(0, 120),
+      detail: failureDetail(error),
     };
   }
   return judgeResponse({
