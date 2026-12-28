@@ -42,6 +42,7 @@ import jplHorizonsObjectData from './jpl-horizons-object-data.json';
 import naifPck from './naif-pck.json';
 import naifLucyPck from './naif-lucy-pck.json';
 import naifRosettaPck from './naif-rosetta-pck.json';
+import naifNewHorizonsPck from './naif-new-horizons-pck.json';
 import damit from './damit.json';
 import esa67pAttitude from './esa-67p-attitude.json';
 import nasaScienceJupiterMoons from './nasa-science-jupiter-moons.json';
@@ -136,6 +137,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'naif-pck': asFactSource(naifPck),
   'naif-lucy-pck': asFactSource(naifLucyPck),
   'naif-rosetta-pck': asFactSource(naifRosettaPck),
+  'naif-new-horizons-pck': asFactSource(naifNewHorizonsPck),
   damit: asFactSource(damit),
   'esa-67p-attitude': asFactSource(esa67pAttitude),
   'nasa-science-jupiter-moons': asFactSource(nasaScienceJupiterMoons),

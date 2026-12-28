@@ -758,6 +758,9 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
     return out;
   }
 
+  /** Au-delà de 75° d'incidence ou d'émission, la recette de Protée (`maxAngle`) ne garde plus rien. */
+  const GRAZING = Math.cos((75 * Math.PI) / 180);
+
   const offered = [...SURFACE_SEEN_BY_BODY.keys()].flatMap((body) => {
     const day = seenSideDay(body);
     return day ? [[body, day] as const] : [];
@@ -767,16 +770,19 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   );
   const horizons = horizonsServiceFromDisk();
 
-  it('quinze mondes', () => {
+  it('dix-huit mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
       'arrokoth',
       'charon',
       'gaspra',
+      'hydra',
       'lutetia',
       'miranda',
+      'nix',
       'oberon',
       'pluto',
+      'proteus',
       'steins',
       'dinkinesh',
       'donaldjohanson',
@@ -909,17 +915,24 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   /**
    * Horizons ne peut pas servir de témoin à ces deux-là : il suit encore l'axe de 2009 pour Tempel 1 et celui de 2021 pour Arrokoth
    * (mesuré le 2026-12-28). Les photos le peuvent : le sol éclairé que la sonde avait sous les yeux est celui qui porte du détail.
-   * Arrokoth se présentait presque par son pôle sud, donc un demi-tour y change moins de choses.
+   * Arrokoth se présentait presque par son pôle sud, donc un demi-tour y change moins de choses ; Hydre par son pôle nord, où presque tout
+   * a été vu : ici un demi-tour n'y retire que trois points, c'est `pose:spice truth hydra-newhorizons` qui tient sa longitude (contours).
    */
   it.each([
     ['tempel-1', 'stardust', '2011-02-15T04:38:00Z', 0.95, 0.2],
     ['arrokoth', 'new-horizons', '2019-01-01T05:26:55Z', 0.85, 0.75],
+    ['nix', 'new-horizons', '2015-07-14T10:03:10Z', 0.85, 0.75],
+    ['hydra', 'new-horizons', '2015-07-14T07:42:57Z', 0.9, 0.88],
   ] as const)(
     '%s : %s avait sous les yeux le sol qu’elle a photographié',
     async (body, probe, iso, facing, turnedAway) => {
       const { facets } = await groundOf(body);
       const date = new Date(iso);
       const from = horizons.getHeliocentricAU(body, date)!.clone();
+      // Le fichier d'une lune la place depuis sa planète.
+      const { parentName, config } = configs.get(body)!;
+      if (config.frame === 'parentRelative')
+        from.add(horizons.getHeliocentricAU(parentName!, date)!);
       const eye = horizons.getHeliocentricAU(probe, date)!.clone().sub(from);
       const sun = from.negate();
       const share = (turnDeg: number): number => {
@@ -941,4 +954,47 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
         expect(share(turnDeg), String(turnDeg)).toBeLessThan(share(0));
     }
   );
+
+  /**
+   * Protée a été photographiée sur DEUX faces opposées, à treize heures d'écart : le demi-tour qui trahit une carte mal calée y ramène
+   * l'autre face. Le témoin est donc la réunion des deux moments : le sol dessiné et le sol que la sonde voyait éclairé se recouvrent.
+   */
+  it('proteus : le sol dessiné est celui des deux moments où Voyager 2 l’a photographiée', async () => {
+    const { facets } = await groundOf('proteus');
+    const views = ['1989-08-24T14:46:13Z', '1989-08-25T03:10:20Z'].map(
+      (iso) => {
+        const date = new Date(iso);
+        const from = horizons
+          .getHeliocentricAU('proteus', date)!
+          .clone()
+          .add(ephemeris.getHeliocentricAU(Body.Neptune, date));
+        const eye = horizons
+          .getHeliocentricAU('voyager2', date)!
+          .clone()
+          .sub(from);
+        return { date, eye, sun: from.negate() };
+      }
+    );
+    const overlap = (turnDeg: number): number => {
+      const sides = views.map(({ date, eye, sun }) => [
+        localDirection('proteus', date, eye, turnDeg),
+        localDirection('proteus', date, sun, turnDeg),
+      ]);
+      let both = 0;
+      let either = 0;
+      for (const { normal, seen } of facets) {
+        const inView = sides.some(([toEye, toSun]) =>
+          [toEye!, toSun!].every((to) => normal.dot(to) > GRAZING)
+        );
+        if (seen && inView) both++;
+        if (seen || inView) either++;
+      }
+      return both / either;
+    };
+    const inPlace = overlap(0);
+    // Mesuré : 0,65 en place, 0,38 à 0,53 au-delà. À moins de 30°, le sol est trop uni pour trancher.
+    expect(inPlace).toBeGreaterThan(0.6);
+    for (let turnDeg = 60; turnDeg <= 330; turnDeg += 30)
+      expect(overlap(turnDeg), String(turnDeg)).toBeLessThan(inPlace - 0.08);
+  });
 });

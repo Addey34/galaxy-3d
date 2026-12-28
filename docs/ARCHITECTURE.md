@@ -2772,7 +2772,7 @@ approchée, garde les mêmes rapports entre canaux du sombre au clair (`evenTint
 
 **Pourquoi une surface n'est pas une carte** (`illustrativeBasis` de la fiche de texture, copié dans `ILLUSTRATIVE_SURFACES`,
 confronté par `illustrativeSurfaces.test.ts`) : `drawn` (dessinée d'après des images), `imaged` (photographiée de près, mais Galaxy
-n'en a pas de carte scientifique : Halley, Hypérion, Protée, Nix, Hydra) ou `unresolved` (aucune sonde n'en a distingué le sol).
+n'en a pas de carte scientifique : Halley, Protée) ou `unresolved` (aucune sonde n'en a distingué le sol).
 Jusqu'au 2026-12-26 le badge affirmait le troisième cas pour toutes, ce qui était faux pour six d'entre elles.
 
 ## Relief mesuré — des hauteurs cuites hors ligne, jamais devinées
@@ -3416,9 +3416,15 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   la teinte reste la mesure en tout point, et la luminance moyenne du dessin (`config/imaginedRelief.json`, écrite par
   `measure-display-albedo.mjs`) est ramenée à 1, si bien que le monde garde sa clarté publiée. Essayé et écarté : ramener chaque
   canal à la teinte, ce qui laissait à Makémaké le bleu et le rouge peints par le graphiste. Un seul palier (2k) est livré ; les
-  six autres images sont gardées en ligne (`retain`). Le choix vaut pour les trois mondes, n'est jamais mémorisé, et une fiche
+  six autres images sont gardées en ligne (`retain`). Le choix vaut pour tous ces mondes, n'est jamais mémorisé, et une fiche
   quittée rend la teinte. Ajouter un monde : `imaginedRelief` sur sa fiche, `onRequest` sur son image, puis
   `measure-display-albedo.mjs --write`. Gardes : `imaginedRelief.test.ts`, `illustrativeSurfaces.test.ts`, `e2e/neverSeen.spec.ts`.
+- **Styx, Kerbéros, Pallas et Hygie suivent la même règle** (2026-12-28) : leurs cratères, générés par Galaxy, étaient les derniers
+  à se montrer d'office. Aucune mesure de leur couleur n'est dans le relevé : la fiche parle donc de « clarté mesurée », jamais de
+  couleur (`MEASURED_TINT_BODIES` tranche), et leur teinte est un gris à l'albédo publié. Pallas et Hygie gardent leur modèle de
+  forme : il porte alors le matériau de la surface, uni ou au relief imaginé (`CelestialObject._drapeSurface`), au lieu d'une
+  couleur cuite. Plus aucune surface GÉNÉRÉE ne se montre d'office ; il reste deux images dessinées, Halley et Amalthée. Les
+  quatre images 1k sont gardées en ligne (`retain`).
 - **Hors de la règle, chacun avec sa raison écrite dans la table** :
   - les corps dont le disque vu est une ATMOSPHÈRE : le catalogue en déclare une (Terre, Vénus),
     la fiche du NSSDCA publie une pression de surface d'au moins 1 mbar (Mars 6,36 mb, les
@@ -10155,12 +10161,29 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Sa place d'aujourd'hui est à un vingtième de tour près** : l'erreur sur la période s'accumule depuis 2019. La fiche le dit ; ne jamais en tirer la date d'un passage devant Makémaké.
 - **Sa taille est supposée** : 175 km si son sol renvoie 4 % de la lumière (Parker et al. 2016). La masse de Makémaké reste non publiée sur sa fiche, parce que les deux estimations ne s'accordent pas.
 
-**Les quatre petites lunes de Pluton** (2026-12-26). New Horizons les a photographiées de loin en juillet 2015. Leurs trois dimensions viennent de Porter et Canup (2023), qui citent Porter et al. (2021), sauf Styx, restée à celles de Weaver et al. (2016) ; leur axe et leur période viennent de Weaver et al. (`spinOf` et `shapeOf` du relevé, `imaged` dans `config/articleShapes.ts`).
+**Styx et Kerbéros, deux œufs** (2026-12-26). New Horizons les a photographiées de loin en juillet 2015. Les trois dimensions de Kerbéros viennent de Porter et Canup (2023), qui citent Porter et al. (2021), celles de Styx de Weaver et al. (2016) ; leur axe et leur période viennent de Weaver et al. (`spinOf` et `shapeOf` du relevé, `imaged` dans `config/articleShapes.ts`). Nix et Hydre étaient dessinées ainsi jusqu'au 2026-12-28.
 
-- **Hydre a changé de taille entre les deux articles** : 65 × 45 × 25 km en 2016, 52,0 × 36,5 × 29,3 depuis. Le témoin est le rayon du JPL sur sa fiche : seule la seconde rend ce volume.
 - **L'axe est publié deux fois** : une direction (dessinée) et un angle avec l'axe de Pluton (affiché sur la fiche). Ils s'écartent de 9 degrés au plus, dans la marge de 10 annoncée.
 - **La face montrée est arbitraire** : l'incertitude sur la période couvre plus d'un tour depuis 2015. Les deux lobes de Kerbéros ne sont pas dessinés.
 - **Elles étaient dites « en rotation chaotique »**, une hypothèse de 2015 que l'article cite avant de donner des périodes mesurées, et dessinées rondes, sur l'axe de Pluton. Cinq descriptions se trompaient ainsi : un test confronte maintenant celles de Styx, Nix, Kerbéros, du Soleil et d'Éris aux nombres de leur fiche (`config/factProvenance.test.ts`).
+
+**Nix et Hydre, leur vraie forme et leur vrai sol** (2026-12-28). L'auteur de leurs modèles de forme, Simon Porter, les a déposés sur figshare en 2021 (CC BY 4.0 selon DataCite), hors des archives du PDS où la recherche du 2026-09-29 s'était arrêtée. Les photos LORRI du survol y sont posées par `pnpm pose:spice map nix-newhorizons` et `hydra-newhorizons`.
+
+- **Deux axes publiés étaient faux, et les photos l'ont montré.** Weaver et al. (2016) impriment pour Nix une déclinaison de +42 degrés ; leur propre inclinaison de 123 degrés veut −42. Pour Hydre, leur pôle la faisait tourner à l'envers. Le noyau de la mission (`nh_pcnh_010.tpc`) rend les photos à 0,97 et plus, sans autre réglage que le pointage de la caméra ; les anciens axes, à 0,83 et 0,87. Un angle publié deux fois se confronte à lui-même, et un axe se confronte à une photo.
+- **Ce noyau redéfinit aussi Pluton et Charon** (méridiens déplacés de 1,45 degré). `facts:snapshot` n'en prend donc que le corps visé.
+- **Le fichier de Nix est au DOUBLE de sa taille** : 96,8 km de long pour 48,4 annoncés. D'où `--scale=0.5` dans la recette, et le rayon du catalogue pour témoin.
+- **La lune tient sur si peu de pixels que le pointage se cale à une fraction de pixel** (`pixelKm` de la recette : image recadrée et agrandie à 0,3 km par point avant la comparaison). Au pas entier du pixel, chaque vue tombait à 700 ou 900 m de sa voisine.
+- **39 % et 30 % du sol sont vus**, le reste est en teinte unie. Témoin : deux cartes faites de photos différentes se ressemblent à 0,72 et 0,80 en place, contre 0,28 et 0,31 au mieux décalées.
+- **La face d'aujourd'hui est arbitraire** : le noyau dit lui-même ne valoir qu'autour du survol. « Voir le côté photographié » mène au 14 juillet 2015.
+- **Le modèle d'Hydre penche de 14 degrés sur son axe d'inertie** : c'est l'axe mesuré qui est gardé (`MEASURED_POLE_FRAME`). La tache rouge de Nix n'est pas dessinée, LORRI photographie en noir et blanc.
+
+**Protée, quatre photos de Voyager 2** (2026-12-28). Son sol était inventé. `pnpm pose:spice map proteus-voyager` pose quatre images de la caméra étroite (VGISS_8207) sur le modèle de forme de Stooke, déjà livré, dans le repère de l'UAI : la moitié de la surface, le reste en teinte unie.
+
+- **Une seule photo est fine** (1,14 km par pixel, 25 août 1989 à 03 h 10), et le voile de lumière parasite de Neptune y est plus clair que la lune. `veil` (recette) retire ce voile par un polynôme ajusté sur le ciel voisin, puis lisse l'image. La largeur du lissage est MESURÉE : le grain de la lune comparé au grain du ciel dit que 77 % du relief est réel à 11 km, 46 % à 5 km. Plus fin, la carte montrerait du bruit pour du sol.
+- **Les trois vues lointaines** (6,5 km par pixel) montrent l'autre face, treize heures plus tôt. `closeUpMarginPx` élargit le recadrage de `pixelKm` : la visée y est fausse de 84 pixels, et la marge d'origine coupait la lune.
+- **Le modèle de forme ne corrige pas l'éclairage** (`detailBase: "flat"`) : trop grossier, il imprimait un anneau clair qu'aucune photo ne montre. `minIslandDeg` retire les crêtes isolées au bord de l'ombre.
+- **Le modèle livré est dans le bon sens** : son contour rend les quatre photos à 2, 7, 8 et 8 km près, un demi-tour à 7, 13, 13 et 16. Un ajustement libre gagne moins de 3 km en le tournant de 16 degrés, trop peu pour le corriger. Le nom Pharos (longitude 0) y tombe dans un creux.
+- **Limite** : aucune seconde photo ne recoupe la photo fine. Son sol n'a pour garant que la géométrie des noyaux.
 
 **Xiangliu, la lune de Gonggong** (2026-12-26). Kiss et al. (2019) publient six positions de Hubble, de 2009 à 2017, et DEUX orbites en miroir, sans pouvoir trancher tant que Gonggong n'aura pas avancé sur la sienne. `fitXiangliu` ajuste une ellipse aux six positions depuis chacun des deux plans publiés, et retombe sur les deux orbites de l'article (pôle à un degré et demi au plus, période à moins de 0,001 jour).
 
@@ -10188,6 +10211,15 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **La carte** (`pnpm pose:spice map dinkinesh-lucy`) assemble onze images L'LORRI en pose de 2 millisecondes, les plus longues étant saturées. La vraie surface s'écarte de la toupie lisse d'une quinzaine de mètres : `local_offsets` fait glisser chaque vue sur la meilleure, et la ressemblance entre l'approche et le départ passe de 0,36 à 0,86.
 - **34 % de la surface est vue**, le reste est à la teinte moyenne. La crête et le sillon se lisent dans les ombres de la photo, ils n'ont pas de relief.
 - **La face d'aujourd'hui est arbitraire** : l'erreur sur la période, 0,0013 h, fait plus d'un tour en trois ans. « Voir le côté photographié » mène donc à la seconde du survol, pas à sa journée.
+
+**Hypérion, une lune qui culbute photographiée cinquante-deux fois** (2026-12-28). Sa surface était inventée. Aucune carte n'est publiée, et la raison en est physique : elle tourne sans période, donc aucun noyau de Cassini ne dit comment elle était tournée sur une photo. L'outil le mesure photo par photo.
+
+- **`pnpm pose:spice align hyperion-cassini`** (`scripts/spice-pose/tumbler.py`) part d'UNE photo, l'habille sur le modèle de forme livré, et fait entrer les autres une à une. Une photo n'entre que si deux choses la placent ensemble : les contours du modèle éclairé par le vrai Soleil, et les cratères de la carte déjà faite. L'un sans l'autre a donné des orientations fausses.
+- **Un passage se juge sur la carte des AUTRES passages.** Jugées avec leurs voisines du même jour, les photos d'août 2011 paraissaient sûres alors qu'elles étaient toutes tournées de cinq degrés ensemble. Les grandes corrections se font donc un passage à la fois, le meilleur gain d'abord, puis les glissements locaux des taches donnent la rotation restante (`turn_of`).
+- **`pnpm pose:spice map hyperion-cassini`** laisse de côté un passage qu'aucune autre carte ne confirme (`mapScore`, juillet 2007), fait glisser chaque vue sur la meilleure, et fond dans leur voisinage les parois vues seulement en rasant. Il imprime son témoin : deux cartes sans aucune photo commune se ressemblent à 0,59 en place, contre 0,11 au mieux décalées. Les orientations sont dans `scripts/tumbler-poses.json`.
+- **Les noms sont posés sur les photos.** L'UAI publie des coordonnées tirées de Voyager, dans un repère que rien ne relie au modèle. L'USGS écrit chaque nom sur une photo de Cassini ; ces deux photos ont été retrouvées dans l'archive et le nom y est relevé au pixel (`tumbling.names` de la recette). `scripts/lib/measured-places.mjs` déplace donc `lat` et `lon`, et garde la position publiée dans `published`. Témoin extérieur : Bahloo, Jarilo et Meri gardent entre eux leurs écarts publiés à deux degrés près, sans miroir (`config/hyperionMap.test.ts`) ; Helios et la crête Bond-Lassell ne les gardent pas.
+- **Ce qui reste flou l'est vraiment** : le sud n'a été vu que de loin. Et la face montrée à une date donnée est arbitraire, la fiche le dit.
+- **Piège payé** : le modèle d'une lune est sous `config.model`, celui d'un petit corps sous `elements.model`. L'outil ne lisait que le second et prenait Hypérion pour une boule.
 
 **Huit mondes à la taille de leur modèle** (2026-12-27). Leur forme venait d'une sonde ou d'un grand télescope, leur taille d'un catalogue plus
 ancien, et la scène mettait la bonne forme à la mauvaise échelle. Écart du rayon du modèle à celui de l'ancienne fiche : Donaldjohanson +23,5 %, Halley −16,7 %, Hygie

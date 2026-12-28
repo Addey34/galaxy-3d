@@ -271,6 +271,8 @@ const catalogueConfig = z
       .record(z.string(), z.string().regex(/^[a-z0-9]+(_[a-z0-9]+)*$/))
       .optional(),
     fallbackColor: color.optional(),
+    /** Cf. le même champ d'un petit corps, plus bas. */
+    imaginedRelief: z.literal(true).optional(),
     model: plainObject.optional(),
     atmosphereColor: color.optional(),
     /**

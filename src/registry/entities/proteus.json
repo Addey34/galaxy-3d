@@ -57,9 +57,11 @@
     },
     "textureResolutions": {
       "surface": [
-        "2k",
         "1k"
       ]
+    },
+    "textureEditions": {
+      "surface": "voyager2_1989"
     },
     "realData": {
       "orbitalInclination": {
@@ -158,6 +160,6 @@
   },
   "notes": {
     "relativeOrbitalElements": "JPL Horizons osculating elements, epoch 2000-01-01.5 TDB — cohérents avec la période réelle publiée (1.122 j).",
-    "textureResolutions": "Aucune mosaïque photo globale contrôlée n'existe côté USGS pour Protée (une seule face imagée par Voyager 2, jamais assemblée en carte globale contrôlée) — vérifié en direct (2026-08-26). Texture procédurale générée, paramétrée sur le cratère Pharos réel (~250 km, plus de la moitié du diamètre de Protée, dôme central)."
+    "textureResolutions": "Carte fabriquée le 2026-12-28 depuis quatre photos de Voyager 2 (recette proteus-voyager de `pnpm pose:spice`) : 50 % de la surface, une seule photo fine. Aucune mosaïque globale contrôlée n'est publiée (vérifié le 2026-08-26). Un seul palier : la photo fine, lissée à 11 km, ne porte qu'environ 240 px de circonférence."
   }
 }

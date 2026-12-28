@@ -217,12 +217,21 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
     ['vg2.issn'],
     'Voyager 2 narrow-angle frames'
   ),
+  link(
+    'proteus-surface',
+    'voyager2',
+    ['vg2.issn'],
+    'Voyager 2 narrow-angle frames'
+  ),
   link('mimas-surface', 'cassini', CASSINI_ISS, 'Cassini ISS'),
   link('titan-surface', 'cassini', CASSINI_ISS, 'Cassini ISS'),
   link('charon-surface', 'new-horizons', NH_CAMERAS, 'LORRI/MVIC'),
   link('arrokoth-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
+  link('nix-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
+  link('hydra-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
   link('lutetia-surface', 'rosetta', ['ro.osinac'], 'OSINAC'),
   link('dinkinesh-surface', 'lucy', ['lucy.llorri'], "L'LORRI"),
+  link('hyperion-surface', 'cassini', ['issna.co'], 'Cassini Imaging Science'),
   link('donaldjohanson-surface', 'lucy', ['lucy.llorri'], "L'LORRI"),
   // Le guide de la carte nomme OSIRIS sans dire laquelle de ses deux caméras.
   link(

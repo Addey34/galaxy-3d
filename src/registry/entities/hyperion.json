@@ -62,6 +62,9 @@
         "1k"
       ]
     },
+    "textureEditions": {
+      "surface": "cassini_iss"
+    },
     "realData": {
       "orbitalInclination": {
         "$deg": 27.20902903280515
@@ -70,10 +73,10 @@
         "$deg": 168.305013991762
       },
       "description": {
-        "en": "A spongy, porous outer moon tumbling chaotically through space: its rotation never settles into a fixed period.",
-        "fr": "Une lune extérieure spongieuse et poreuse, qui bascule de façon chaotique dans l’espace : sa rotation ne se stabilise jamais sur une période fixe.",
-        "es": "Una luna externa esponjosa y porosa, que bascula de forma caótica en el espacio: su rotación no se estabiliza nunca en un periodo fijo.",
-        "pt-BR": "Uma lua externa esponjosa e porosa, que oscila de forma caótica no espaço: a sua rotação nunca se estabiliza em um período fixo."
+        "en": "A spongy, porous outer moon tumbling chaotically through space: its rotation never settles into a fixed period. The ground shown is assembled from Cassini photographs taken from 2005 to 2016; the side it shows on a given date is not known.",
+        "fr": "Une lune extérieure spongieuse et poreuse, qui bascule de façon chaotique dans l’espace : sa rotation ne se stabilise jamais sur une période fixe. Le sol affiché est assemblé à partir de photos prises par Cassini de 2005 à 2016 ; la face qu’elle montre à une date donnée n’est pas connue.",
+        "es": "Una luna externa esponjosa y porosa, que bascula de forma caótica en el espacio: su rotación no se estabiliza nunca en un periodo fijo. El suelo que se muestra está montado con fotografías tomadas por Cassini de 2005 a 2016; no se sabe qué cara muestra en una fecha dada.",
+        "pt-BR": "Uma lua externa esponjosa e porosa, que oscila de forma caótica no espaço: a sua rotação nunca se estabiliza em um período fixo. O solo mostrado foi montado com fotografias feitas pela Cassini de 2005 a 2016; não se sabe que face ela mostra em uma data dada."
       },
       "wiki": {
         "en": "https://en.wikipedia.org/wiki/Hyperion_(moon)",
@@ -157,6 +160,6 @@
   },
   "notes": {
     "rotationSpeed": "Rotation CHAOTIQUE, pas synchrone (résonance orbitale 4:3 avec Titan + forme très irrégulière) — contrairement à toutes les autres lunes de ce fichier, il n'y a pas de \"vraie\" période de rotation fixe. Valeur approximative (période moyenne observée), documentée comme telle plutôt que présentée comme une synchronisation réelle.",
-    "textureResolutions": "Aucune mosaïque globale : Hyperion est trop irrégulier (éponge poreuse ~180×133×103 km) pour qu'une \"carte globale\" ait vraiment un sens — vérifié en direct (2026-08-26, voir registry/products/textures). Texture procédurale générée, paramétrée sur son aspect \"éponge\" réel (cratères denses, sans bourrelet d'éjecta)."
+    "textureResolutions": "Aucune carte globale n'est publiée. Celle-ci est faite de cinquante-quatre photos de Cassini (2005 à 2016) posées sur le modèle de forme livré : le corps culbute sans période, donc l'orientation de chaque photo est mesurée sur la photo elle-même (scripts/spice-pose/tumbler.py, scripts/tumbler-poses.json). Le détail le plus fin vient de mai 2015, septembre 2005 et août 2011 ; ailleurs, surtout au sud, la carte est floue parce que les seules photos sont lointaines."
   }
 }

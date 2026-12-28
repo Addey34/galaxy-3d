@@ -119,7 +119,7 @@ const NIGHT = '2017-01-21T03:09:00Z';
 const HUBBLE = '2009-02-04T00:00:00Z';
 
 /**
- * LES PETITES LUNES DE PLUTON (2026-12-26). L'article donne leur axe deux fois : une direction dans le ciel (table 2, celle que la
+ * LES DEUX PLUS PETITES LUNES DE PLUTON (2026-12-26). L'article donne leur axe deux fois : une direction dans le ciel (table 2, celle que la
  * scène reçoit) et un angle avec l'axe de Pluton (dans le texte, celui de la fiche). Les deux doivent s'accorder dans la marge
  * annoncée, 10 degrés ; et l'angle se compte avec le pôle de Pluton que la scène dessine, pas avec un nombre recopié.
  */
@@ -129,13 +129,8 @@ describe('Les petites lunes de Pluton, photographiées par New Horizons', () => 
     ephemeris.getPublishedPole(PUBLISHED_ROTATIONS.get(name)!, when);
   const moons = [...ARTICLE_SHAPES.values()].filter((shape) => shape.imaged);
 
-  it('sont quatre, et seule Kerbéros a deux lobes', () => {
-    expect(moons.map(({ body }) => body).sort()).toEqual([
-      'hydra',
-      'kerberos',
-      'nix',
-      'styx',
-    ]);
+  it('sont deux (Nix et Hydre ont un modèle de forme), et seule Kerbéros a deux lobes', () => {
+    expect(moons.map(({ body }) => body).sort()).toEqual(['kerberos', 'styx']);
     expect(moons.filter((m) => m.twoLobes).map((m) => m.body)).toEqual([
       'kerberos',
     ]);

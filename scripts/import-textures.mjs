@@ -896,6 +896,81 @@ const IMPORTS = [
     tier: 'free',
   },
   {
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Cinquante-quatre images de Cassini (2005 à 2016) posées sur le modèle
+    // livré, chacune avec sa propre orientation puisque ce corps culbute : `pnpm pose:spice align hyperion-cassini`, puis `map`, puis
+    // `compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.3` (NSSDCA), `--width 2048` et
+    // `--max-saturated 0.5`. Teinte mesurée par la même caméra le 2016-08-22 (filtres BL1, GRN et RED, phase 0,9 degré), passée par les
+    // fonctions CIE 1931 de `generate-giant-colours.mjs`. Grille : 0 au centre.
+    body: 'hyperion',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/hyperion_cassini_map.png`,
+    edition: 'cassini_iss',
+    resolutions: ['2k', '1k'],
+    fillHoles: false,
+    tint: [255, 246, 239],
+    evenTint: true,
+    source: 'https://opus.pds-rings.seti.org/holdings/calibrated/COISS_2xxx/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL/Space Science Institute (Cassini ISS), PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Quatre images NAC de Voyager 2 d'août 1989 (VGISS_8207, GEOMED) posées sur
+    // la forme de Stooke : `pnpm pose:spice map proteus-voyager --step 0.25`, puis `compose-albedo-texture.mjs` avec le même fichier en
+    // trois bandes, `--albedo 0.1` (NSSDCA) et `--width 720`. Palier de base à la largeur de la source : la photo fine, lissée à 11 km,
+    // ne porte qu'environ 240 px de circonférence. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
+    body: 'proteus',
+    layer: 'surface',
+    src: `${VOYAGER_MOONS}/proteus_voyager_map.png`,
+    edition: 'voyager2_1989',
+    resolutions: ['1k'],
+    baseTierAtSourceWidth: true,
+    fillHoles: false,
+    source:
+      'https://opus.pds-rings.seti.org/holdings/volumes/VGISS_8xxx/VGISS_8207/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL Voyager 2 ISS, PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Onze images L'LORRI (2015-07-13 et 14) posées sur la forme de Porter (2021) :
+    // `pnpm pose:spice map nix-newhorizons --step 0.25`, puis `compose-albedo-texture.mjs` avec le même fichier en trois bandes,
+    // `--albedo 0.56` (NSSDCA), `--width 1440` et `--max-saturated 0.5`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
+    body: 'nix',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/nix_lorri_map.png`,
+    edition: 'nh_lorri',
+    resolutions: ['1k'],
+    fillHoles: false,
+    tint: null,
+    source:
+      'https://opus.pds-rings.seti.org/holdings/volumes/NHxxLO_xxxx/NHPELO_2001/',
+    license: 'public-domain',
+    credit:
+      'NASA/Johns Hopkins APL/SwRI (New Horizons LORRI), PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Six images L'LORRI (2015-07-13 et 14) posées sur la forme de Porter (2021) :
+    // `pnpm pose:spice map hydra-newhorizons --step 0.25`, puis `compose-albedo-texture.mjs` avec le même fichier en trois bandes,
+    // `--albedo 0.83` (NSSDCA), `--width 1440` et `--max-saturated 0.5`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
+    body: 'hydra',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/hydra_lorri_map.png`,
+    edition: 'nh_lorri',
+    resolutions: ['1k'],
+    fillHoles: false,
+    tint: null,
+    source:
+      'https://opus.pds-rings.seti.org/holdings/volumes/NHxxLO_xxxx/NHPELO_2001/',
+    license: 'public-domain',
+    credit:
+      'NASA/Johns Hopkins APL/SwRI (New Horizons LORRI), PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
     // Atlas du modèle livré (`bake-source-atlas.mjs`) : la carte d'albédo que Porter et al. publient avec leur modèle. Carré.
     body: 'arrokoth',
     layer: 'surface',

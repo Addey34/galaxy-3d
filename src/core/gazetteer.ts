@@ -25,6 +25,11 @@ export interface NamedFeature {
   readonly origin: string;
   /** Identifiant de fiche UAI : c'est lui qui rend le nom vérifiable à la source. */
   readonly iauId: number;
+  /**
+   * La position que l'UAI publie, quand `lat` et `lon` en diffèrent : le nom est alors posé là où une photo légendée par l'USGS le
+   * montre sur le modèle livré (Hypérion, `scripts/lib/measured-places.mjs`).
+   */
+  readonly published?: { readonly lat: number; readonly lon: number };
 }
 
 /**

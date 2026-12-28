@@ -931,11 +931,17 @@ export const cardFr: Record<CardMessageKey, string> = {
   'im.imagined': 'Relief imaginé',
   'im.loading': 'Chargement du relief imaginé…',
   'im.unavailable':
-    'Le relief imaginé n’a pas pu être chargé : la couleur mesurée reste affichée.',
+    'Le relief imaginé n’a pas pu être chargé : la teinte unie reste affichée.',
   'im.note':
     'Ce relief est imaginé : aucune sonde n’a vu ce sol de près. Seules sa couleur et sa clarté moyennes sont mesurées, depuis la Terre.',
   'im.credit':
     'Dessin : Solar System Scope (CC BY 4.0), couleur réglée par Galaxy sur les mesures.',
+  // Un monde dont seule la clarté est mesurée, et dont l'image est générée par Galaxy.
+  'im.brightness': 'Clarté mesurée',
+  'im.note.generated':
+    'Ce relief est imaginé : il ne vient d’aucune photo. Seule la clarté moyenne de ce sol est mesurée.',
+  'im.credit.generated': 'Image générée par Galaxy.',
+  'im.announce.brightness': 'Clarté mesurée affichée',
   'im.announce.measured': 'Couleur mesurée affichée',
   'im.announce.imagined': 'Relief imaginé affiché',
   'sky.look.label': 'Viser le ciel',

@@ -30,10 +30,8 @@
         "pt-BR": "Imagens de óptica adaptativa ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Marsset et al. 2020 (Nature Astronomy 4, 569), modelo DAMIT 4395 (CC BY 4.0), usado com as suas 3200 facetas completas."
       }
     },
-    "surfaceResolutions": [
-      "2k",
-      "1k"
-    ],
+    "fallbackColor": "0x6e6e6e",
+    "imaginedRelief": true,
     "description": {
       "en": "The third-largest asteroid, and the very first to be discovered after Ceres, in 1802. Its steeply tilted orbit is so inclined that no spacecraft has ever visited it.",
       "fr": "Le troisième plus gros astéroïde, et le tout premier découvert après Cérès, en 1802. Son orbite fortement inclinée est si penchée qu’aucune sonde ne l’a jamais visité.",
@@ -113,6 +111,8 @@
     }
   },
   "notes": {
+    "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB). Ce n'est pas une mesure de couleur.",
+    "imaginedRelief": "Aucune carte de ce sol n'est livrée. Depuis le 2026-12-28 il est montré d'une teinte unie, à l'albédo publié, sur le modèle de forme mesuré ; l'image générée par Galaxy ne se montre qu'à la demande.",
     "a": "Éléments osculateurs JPL Horizons exactement à cette époque — voir le commentaire sur Vesta ci-dessus (même correction, même méthode de vérification).",
     "facts.axialTilt": "Le pôle et la période que DAMIT publie avec le modèle de forme livré, ceux que la scène applique. REMPLACE le 2026-12-28 ceux de la SBDB (Carry et al. 2010 : 83,6°, 7,8132214 h), d'un modèle plus ancien."
   }

@@ -16,6 +16,7 @@ import { ARTICLE_SHAPES } from './articleShapes';
 import publishedOrbits from './publishedOrbits.json';
 import { HAUMEA_OCCULTATION, QUAOAR_OCCULTATION } from './ringStructures';
 import { flattenBodies } from './catalog';
+import { SURFACE_SEEN_BY_BODY } from './colorNature';
 import { CELESTIAL_CONFIG } from './bodies';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
 import { numberPattern, sceneDateAt } from './missionTestSupport';
@@ -343,8 +344,13 @@ describe('les lieux, les tailles et les orbites', () => {
       2 * Math.max(...ARTICLE_SHAPES.get(body)!.radiiKm);
     says('pluto-family', 5, longest('styx'));
     says('pluto-family', 5, 2 * ARTICLE_SHAPES.get('styx')!.radiiKm[1]);
-    says('pluto-family', 6, longest('nix'));
     says('pluto-family', 7, longest('kerberos'));
+    // Nix et Hydre : la part de leur sol que la sonde a vue, celle de leur fiche de texture.
+    const seenPercent = (body: string) =>
+      Math.round(100 * SURFACE_SEEN_BY_BODY.get(body)!.share);
+    says('pluto-family', 6, seenPercent('nix'));
+    says('pluto-family', 9, seenPercent('nix'));
+    says('pluto-family', 9, seenPercent('hydra'));
     // Trois légendes arrondissent, et le disent (« environ »).
     expect(Math.abs(2 * radiusKm('quaoar') - 1100)).toBeLessThan(50);
     expect(Math.abs(2 * radiusKm('umbriel') - 1200)).toBeLessThan(50);

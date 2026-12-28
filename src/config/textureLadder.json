@@ -1,6 +1,6 @@
 {
   "$comment": "Relevé écrit par `pnpm textures:ladder --write`. Ne pas éditer à la main. `detail` = part de variance (pondérée cos lat) que le palier porte en plus de son aller-retour en demi-résolution.",
-  "measuredAt": "2026-12-26",
+  "measuredAt": "2026-12-28",
   "rows": [
     {
       "body": "amalthea",
@@ -361,38 +361,25 @@
     {
       "body": "hydra",
       "layer": "surface",
+      "edition": "nh_lorri",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.61145
-      },
-      "bytes": 575544
-    },
-    {
-      "body": "hygiea",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.38672
-      },
-      "bytes": 228673
+      "detail": {},
+      "bytes": 10489
     },
     {
       "body": "hyperion",
       "layer": "surface",
+      "edition": "cassini_iss",
       "shipped": [
         "1k",
         "2k"
       ],
       "detail": {
-        "2k": 0.2297
+        "2k": 0.00725
       },
-      "bytes": 450298
+      "bytes": 211849
     },
     {
       "body": "iapetus",
@@ -491,18 +478,6 @@
         "2k": 0.01016
       },
       "bytes": 174122
-    },
-    {
-      "body": "kerberos",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.61583
-      },
-      "bytes": 553053
     },
     {
       "body": "lutetia",
@@ -625,14 +600,12 @@
     {
       "body": "nix",
       "layer": "surface",
+      "edition": "nh_lorri",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.62203
-      },
-      "bytes": 566151
+      "detail": {},
+      "bytes": 14297
     },
     {
       "body": "oberon",
@@ -643,18 +616,6 @@
       ],
       "detail": {},
       "bytes": 10511
-    },
-    {
-      "body": "pallas",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.09689
-      },
-      "bytes": 409791
     },
     {
       "body": "phobos",
@@ -692,14 +653,12 @@
     {
       "body": "proteus",
       "layer": "surface",
+      "edition": "voyager2_1989",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.10785
-      },
-      "bytes": 345398
+      "detail": {},
+      "bytes": 7104
     },
     {
       "body": "rhea",
@@ -783,18 +742,6 @@
         "2k": 0.01153
       },
       "bytes": 139262
-    },
-    {
-      "body": "styx",
-      "layer": "surface",
-      "shipped": [
-        "1k",
-        "2k"
-      ],
-      "detail": {
-        "2k": 0.6057
-      },
-      "bytes": 571293
     },
     {
       "body": "sun",

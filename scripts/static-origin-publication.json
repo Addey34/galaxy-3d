@@ -264,6 +264,51 @@
       "path": "assets/textures/donaldjohanson/donaldjohanson_surface_2k.jpg",
       "bytes": 40608,
       "sha256": "8a94f9f84a68c1868faeab522b19172af819a3acc5e0c4a76785f68679fa6753"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_1k.jpg",
+      "bytes": 59545,
+      "sha256": "10ec69f8ecf33293ed4d47a86ccbc9005f551325c398f0d7c485a132814c9a02"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_2k.jpg",
+      "bytes": 152304,
+      "sha256": "f20f83802cb36db0cf89ad54a758649682f7c22359b0ca8d6a61a3a4ba15ed1f"
+    },
+    {
+      "path": "assets/textures/nix/nix_surface__nh_lorri_1k.jpg",
+      "bytes": 14297,
+      "sha256": "72541ffb2d5b7c415342fc614263298bb7a1526210f12890052c3dcdda66bfbe"
+    },
+    {
+      "path": "assets/textures/hydra/hydra_surface__nh_lorri_1k.jpg",
+      "bytes": 10489,
+      "sha256": "df530ed15ae9a7a371ca9283bf878f7bc1bc2032aa3922fc2ea4535593539ef6"
+    },
+    {
+      "path": "assets/models/nix/nix_shape_1k.glb",
+      "bytes": 73272,
+      "sha256": "a311f81bce5f4948d5e1792729024a413f1e40d13ed23883fb3d113c39ea5e94"
+    },
+    {
+      "path": "assets/models/nix/nix_shape_2k.glb",
+      "bytes": 271272,
+      "sha256": "fd7c7ca432a5ee6d17ea47b76143c848ca22e1d81f27afa5ca0b162620c7d4fa"
+    },
+    {
+      "path": "assets/models/hydra/hydra_shape_1k.glb",
+      "bytes": 73276,
+      "sha256": "64055fc3b14d840d917e1b2c368969a2722339700733e37c1e7608ede9cb2c68"
+    },
+    {
+      "path": "assets/models/hydra/hydra_shape_2k.glb",
+      "bytes": 271280,
+      "sha256": "4e3e7764cc2f4ae3b7dd3a7f3167d5a0c29d5e62a7ebf4534eab2943b29d1907"
+    },
+    {
+      "path": "assets/textures/proteus/proteus_surface__voyager2_1989_1k.jpg",
+      "bytes": 7104,
+      "sha256": "3b2f07e9cbd32cb241e5dd7b57d6e22b2a7993bcd1f2d4ce505706a08bace0f2"
     }
   ],
   "retain": [
@@ -638,6 +683,78 @@
       "bytes": 1936204,
       "sha256": "99536272b4536723ab531fb59469001d9955ddcf387010cff3cb2b2de5e775ec",
       "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface_1k.jpg",
+      "bytes": 63182,
+      "sha256": "6b6dea6308ac80059120e3c461a7575cb2185ac08bc5ae55f88717e3dd6ff073",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface_2k.jpg",
+      "bytes": 387116,
+      "sha256": "b0ff9c53304c3645ef21e725f3ad9f4e8d58442c74e69a4b7794262890759f38",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/nix/nix_surface_1k.jpg",
+      "bytes": 75073,
+      "sha256": "437330c38bbeb8596ce72ed4f8d2a3ce5ba7e5b84c2f33cf74b5697cb33deca8",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/nix/nix_surface_2k.jpg",
+      "bytes": 491078,
+      "sha256": "41194af716cf4b5cdd68ca11c0df4722cdc33f2ac6e15376b520b255e49421c1",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/hydra/hydra_surface_1k.jpg",
+      "bytes": 76195,
+      "sha256": "b2d39416af3757d78f112dd14657aa457aa38b9a5630b9c9a19174d6ad417f84",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/hydra/hydra_surface_2k.jpg",
+      "bytes": 499349,
+      "sha256": "a3ef697fbd0a50bff65f9b2914a7363cd07243264532df03ea3be447afc78dda",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/proteus/proteus_surface_1k.jpg",
+      "bytes": 50392,
+      "sha256": "fbd618d3f24d080eb2a19ea0f980ad5517c99c55a932b3dae456afbefc0a9eb9",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/proteus/proteus_surface_2k.jpg",
+      "bytes": 295006,
+      "sha256": "caebca7fe1f23df3de2fb30dcd6c047908331f5a3e3c45601252186c2d22b6e8",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/hygiea/hygiea_surface_1k.jpg",
+      "bytes": 34210,
+      "sha256": "0a216289db5c3462caee44522591bdd2d1b3e9a259a30cfac67caed36ba00baa",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/kerberos/kerberos_surface_1k.jpg",
+      "bytes": 73237,
+      "sha256": "bd29bacf88ed789afd837a74ddc2da508b1f53801ab16c3a9b8955f5862fb0d2",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/pallas/pallas_surface_1k.jpg",
+      "bytes": 59516,
+      "sha256": "228ffadd284074b815360a5afb92e3ed327cc40f93b305e138f13aa371e63a62",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/styx/styx_surface_1k.jpg",
+      "bytes": 75613,
+      "sha256": "37fa90f855471f63029608defb49f082606e81a274461e866077795f1bb4ec57",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
     }
   ],
   "replace": [

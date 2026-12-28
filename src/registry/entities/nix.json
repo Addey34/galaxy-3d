@@ -41,20 +41,35 @@
     "relativeEphemeris": {
       "kind": "horizonsParentRelative"
     },
-    "textureResolutions": {
-      "surface": [
+    "model": {
+      "resolutions": [
         "2k",
         "1k"
+      ],
+      "extentRatio": 1.44,
+      "credit": {
+        "en": "Shape model fitted to NASA New Horizons photographs by Simon Porter (2021), Shape Model of Nix, figshare (doi:10.6084/m9.figshare.12779948), CC BY 4.0, decimated for the web.",
+        "fr": "Modèle de forme ajusté sur les photos de New Horizons (NASA) par Simon Porter (2021), Shape Model of Nix, figshare (doi:10.6084/m9.figshare.12779948), CC BY 4.0, décimé pour le web.",
+        "es": "Modelo de forma ajustado a las fotografías de New Horizons (NASA) por Simon Porter (2021), Shape Model of Nix, figshare (doi:10.6084/m9.figshare.12779948), CC BY 4.0, diezmado para la web.",
+        "pt-BR": "Modelo de forma ajustado às fotografias da New Horizons (NASA) por Simon Porter (2021), Shape Model of Nix, figshare (doi:10.6084/m9.figshare.12779948), CC BY 4.0, decimado para a web."
+      }
+    },
+    "textureResolutions": {
+      "surface": [
+        "1k"
       ]
+    },
+    "textureEditions": {
+      "surface": "nh_lorri"
     },
     "realData": {
       "orbitalInclination": 0,
       "ascendingNode": 0,
       "description": {
-        "en": "A moon with a reddish crater on an otherwise bright icy surface. Images from the Hubble Space Telescope had suggested that it tumbled chaotically, but in 2015 New Horizons measured one turn every 1.83 days, in the opposite direction to its orbit.",
-        "fr": "Une lune marquée d’un cratère rougeâtre sur une surface glacée par ailleurs brillante. Des images du télescope spatial Hubble faisaient croire à une rotation chaotique, mais New Horizons a mesuré en 2015 un tour tous les 1,83 jour, en sens inverse de son orbite.",
-        "es": "Una luna marcada por un cráter rojizo sobre una superficie helada por lo demás brillante. Imágenes del telescopio espacial Hubble hacían pensar en una rotación caótica, pero en 2015 New Horizons midió una vuelta cada 1,83 días, en sentido contrario a su órbita.",
-        "pt-BR": "Uma lua marcada por uma cratera avermelhada sobre uma superfície gelada de resto brilhante. Imagens do telescópio espacial Hubble sugeriam uma rotação caótica, mas em 2015 a New Horizons mediu uma volta a cada 1,83 dia, no sentido oposto ao da sua órbita."
+        "en": "A moon with a reddish crater on an otherwise bright icy surface. Images from the Hubble Space Telescope had suggested that it tumbled chaotically, but in 2015 New Horizons measured one turn every 1.83 days, in the opposite direction to its orbit. The probe photographed 39% of its ground, in black and white: the reddish tint of the crater does not show here. The side it shows today is not known.",
+        "fr": "Une lune marquée d’un cratère rougeâtre sur une surface glacée par ailleurs brillante. Des images du télescope spatial Hubble faisaient croire à une rotation chaotique, mais New Horizons a mesuré en 2015 un tour tous les 1,83 jour, en sens inverse de son orbite. La sonde a photographié 39 % de son sol, en noir et blanc : la teinte rougeâtre du cratère ne se voit donc pas ici. La face qu’elle montre aujourd’hui n’est pas connue.",
+        "es": "Una luna marcada por un cráter rojizo sobre una superficie helada por lo demás brillante. Imágenes del telescopio espacial Hubble hacían pensar en una rotación caótica, pero en 2015 New Horizons midió una vuelta cada 1,83 días, en sentido contrario a su órbita. La sonda fotografió el 39 % de su suelo, en blanco y negro: el tono rojizo del cráter no se ve aquí. No se sabe qué cara muestra hoy.",
+        "pt-BR": "Uma lua marcada por uma cratera avermelhada sobre uma superfície gelada de resto brilhante. Imagens do telescópio espacial Hubble sugeriam uma rotação caótica, mas em 2015 a New Horizons mediu uma volta a cada 1,83 dia, no sentido oposto ao da sua órbita. A sonda fotografou 39% do seu solo, em preto e branco: o tom avermelhado da cratera não aparece aqui. Não se sabe que face ela mostra hoje."
       },
       "wiki": {
         "en": "https://en.wikipedia.org/wiki/Nix_(moon)",
@@ -109,13 +124,12 @@
     },
     "axialTilt": {
       "value": {
-        "$deg": 123
+        "$deg": 124.7
       },
-      "source": "weaver-2016-pluto-moons",
-      "method": "measured",
-      "uncertainty": {
-        "$deg": 10
-      }
+      "source": "naif-new-horizons-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "nh_pcnh_010.tpc, BODY902"
     },
     "distanceAU": {
       "value": {
@@ -135,8 +149,8 @@
     }
   },
   "notes": {
-    "facts.axialTilt": "Angle publié avec le pôle de Pluton et Charon, qui est celui des orbites. L'axe dessiné est le pôle publié (table 2, `config/articleShapes.ts`) ; les deux s'accordent à 9 degrés près, dans la marge de 10.",
+    "facts.axialTilt": "Pôle du noyau de la mission (Porter et al. 2021), vérifié sur les photos : Weaver et al. (2016) impriment une déclinaison de +42 degrés, alors que leur propre inclinaison (123 degrés) veut -42 ; avec +42 le modèle ne ressemble pas aux photos.",
     "relativeOrbitalElements": "Elements MOYENS, mesures sur le binaire (cf. scripts/derive-relative-elements.mjs --mean). Les elements OSCULATEURS sont ici aberrants : cette lune orbite le barycentre Pluton-Charon, et Pluton oscille de 2 100 km autour de ce point, si bien que l'etat instantane decrit une conique qui n'existe pas (Styx : periode osculatrice 47 j pour 20,2 j reels). Le plan et le rayon sont donc moyennes sur 400 jours, ou le ballant se compense ; la periode vient du catalogue. Precision attendue : de l'ordre du ballant residuel, quelques pour cent.",
-    "textureResolutions": "Texture procédurale générée : base claire + une tache rougeâtre isolée, paramétrée sur la vraie tache rouge autour d'un cratère d'impact repérée par New Horizons (Showalter et al. 2015 — voir registry/products/textures)."
+    "textureResolutions": "Aucune carte n'est publiée. Celle-ci est faite de onze photos LORRI de New Horizons (14 juillet 2015) posées sur le modèle de forme de Simon Porter (2021), par `pnpm pose:spice map nix-newhorizons`. 39 % de la surface vue, le reste en teinte unie."
   }
 }

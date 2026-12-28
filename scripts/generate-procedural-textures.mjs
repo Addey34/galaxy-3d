@@ -128,7 +128,7 @@ function craterHeight(craters, nx, ny, nz) {
       rimStrength > 0 && a > 0.85 && a < 1.08
         ? c.depth * 0.4 * rimStrength * (1 - Math.abs(a - 0.96) / 0.12)
         : 0;
-    // Pic central : bassins géants type Herschel (Mimas) / Pharos (Protée), dôme au fond.
+    // Pic central : bassins géants, dôme au fond.
     const peak =
       c.centralPeak && a < 0.18 ? c.depth * 0.5 * (1 - (a / 0.18) ** 2) : 0;
     h += bowl + Math.max(0, rim) + peak;
@@ -193,7 +193,7 @@ async function generateBody({
   craterMaxRadius,
   albedoVariation,
   heightContrast,
-  largeBasins = [], // grands bassins d'impact ponctuels (ex. Pallas, Mimas, Protée)
+  largeBasins = [], // grands bassins d'impact ponctuels (ex. Pallas)
   craterRimStrength = 1, // 0 = pas de bourrelet d'éjecta (ex. Hyperion)
   patchGroups = [], // taches colorées (givre, terrain distinct, tache sombre/claire isolée…)
 }) {
@@ -309,31 +309,9 @@ const BODIES = [
   // Mimas n'est plus ici depuis le 2026-10-04 : sa mosaïque Cassini ISS réelle est importée par
   // scripts/import-textures.mjs, et régénérer une texture procédurale l'aurait écrasée.
 
-  // Aspect "éponge" : cratères profonds, denses, sans bourrelet d'éjecta visible (Thomas et al.
-  // 2007) — cratérisation très dense + `craterRimStrength: 0`.
-  {
-    name: 'hyperion',
-    baseColor: [168, 158, 140],
-    craterCount: 55,
-    craterMinRadius: 0.04,
-    craterMaxRadius: 0.1,
-    albedoVariation: 0.16,
-    heightContrast: 0.4,
-    craterRimStrength: 0,
-  },
-  // Forme "polyédrique" bosselée dominée par le cratère Pharos (~250 km, plus de la moitié du
-  // diamètre de Protée, dôme central) — même traitement que Mimas/Herschel. Surface sombre et
-  // neutre, fortement cratérisée par ailleurs (Voyager 2, 1989).
-  {
-    name: 'proteus',
-    baseColor: [128, 124, 118],
-    craterCount: 20,
-    craterMinRadius: 0.04,
-    craterMaxRadius: 0.1,
-    albedoVariation: 0.12,
-    heightContrast: 0.45,
-    largeBasins: [{ radius: 0.58, depth: 0.85, centralPeak: true }],
-  },
+  // Hypérion n'est plus ici depuis le 2026-12-28 : sa carte est faite de photos de Cassini (`pnpm pose:spice map hyperion-cassini`).
+
+  // Protée n'est plus ici depuis le 2026-12-28 : sa carte est faite de photos de Voyager 2 (`pnpm pose:spice map proteus-voyager`).
 
   // ── Les 4 petites lunes de Pluton (New Horizons 2015) : albédo élevé (>50 %, exceptionnel pour
   //    un objet de la ceinture de Kuiper), composition dominée par la glace d'eau, couleur
@@ -349,39 +327,11 @@ const BODIES = [
     albedoVariation: 0.08,
     heightContrast: 0.35,
   },
-  // Showalter et al. 2015 : une tache rougeâtre autour d'un cratère d'impact identifié sur Nix,
-  // contrastant avec le reste de la surface (grise, dominée par la glace d'eau) — seule feature
-  // de couleur distincte parmi les 4 petites lunes, rendue comme un unique patch rougeâtre.
-  {
-    name: 'nix',
-    baseColor: [212, 208, 200],
-    craterCount: 3,
-    craterMinRadius: 0.1,
-    craterMaxRadius: 0.2,
-    albedoVariation: 0.08,
-    heightContrast: 0.35,
-    patchGroups: [
-      {
-        count: 1,
-        minRadius: 0.09,
-        maxRadius: 0.13,
-        opacity: 0.55,
-        color: [176, 92, 76],
-      },
-    ],
-  },
+  // Nix et Hydre ne sont plus ici depuis le 2026-12-28 : leurs cartes sont faites de photos de New Horizons
+  // (`pnpm pose:spice map nix-newhorizons`, `hydra-newhorizons`).
   {
     name: 'kerberos',
     baseColor: [206, 204, 200],
-    craterCount: 3,
-    craterMinRadius: 0.1,
-    craterMaxRadius: 0.2,
-    albedoVariation: 0.08,
-    heightContrast: 0.35,
-  },
-  {
-    name: 'hydra',
-    baseColor: [216, 214, 210],
     craterCount: 3,
     craterMinRadius: 0.1,
     craterMaxRadius: 0.2,

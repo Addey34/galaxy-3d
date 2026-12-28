@@ -11,6 +11,9 @@ Ligne de commande de l'outil de pose (cf. `posekit.py` pour la méthode). Lancé
                                   code 1 au-delà de --tolerance pour cent
   spin   <corps>                  la rotation MESURÉE d'un noyau qui accélère (`spins` de la recette),
                                   écrite dans scripts/measured-spin.json
+  align  <cible qui culbute>      une orientation par photo, tirée de ses cratères, dans scripts/tumbler-poses.json ;
+                                  --scratch refait tout sans les poses publiées et dit l'écart (cf. `tumbler.py`)
+  map    <cible qui culbute>      sa carte, et le témoin de deux lots de photos indépendants
 """
 import argparse
 import math
@@ -21,9 +24,13 @@ import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Un seul fil d'algèbre par processus : dix processus qui en ouvrent seize chacun vont plusieurs fois moins vite.
+for threads in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(threads, "1")
 import numpy as np  # noqa: E402
 
 import posekit as pk  # noqa: E402
+import tumbler  # noqa: E402
 
 RECIPE = os.path.join(pk.ROOT, "scripts", "spice-pose-targets.json")
 
@@ -56,6 +63,10 @@ def rotation_rate(body):
     if not hours and f.get("facts", {}).get("rotationPeriod", {}).get("detail") == "synchronousRotation":
         # Rotation synchrone (les lunes d'Uranus) : la période est celle de l'orbite.
         hours = f["facts"]["orbitPeriodDays"]["value"] * 24
+    if not hours:
+        # Une lune dont la fiche écrit sa période dans `rotationSpeed` (Nix, Hydre) : en heures, ou en jours.
+        turn = (f.get("config", {}).get("rotationSpeed") or {}).get("$rotationHours")
+        hours = turn["$days"] * 24 if isinstance(turn, dict) else turn
     if not hours:
         raise ValueError(f"{body} : pas de période de rotation dans la fiche")
     return 360 * 24 / hours
@@ -265,7 +276,8 @@ def cmd_map(t, a):
         print(f"{len(P)} points au pas de {spacing:.4f} km, atlas de {size} x {size}, {charts} îles, texel de {texel_km * 1000:.1f} m", flush=True)
     else:
         grids = {k: pk.MapGrid(a.step) for k in ("all", "A", "B", "mosaic")}
-        spacing = math.radians(a.step) * radius / 2
+        # `pointsPerCell` : un œuf allongé étire ses cases loin de l'axe, deux points par côté y laissent du pointillé (Nix).
+        spacing = math.radians(a.step) * radius / m.get("pointsPerCell", 2)
         P, N = mesh.sample(spacing)
         print(f"{len(P)} points au pas de {spacing:.3f} km, carte de {grids['all'].nx} x {grids['all'].ny}", flush=True)
     def add(grid, lat, lon, idx, value, weight):
@@ -283,15 +295,19 @@ def cmd_map(t, a):
         pose_at = lambda g: g["truth"]
     scene = pk.make_scene(mesh, min(g["d"] for g in geo) / cam.ks * 4)
     name_order, sharp = m.get("mosaicOrder"), {}
+    whole, full = cam, scene
     for g, image in zip(geo, imgs):
         B = pose_at(g)
-        shift = pk.pointing_shift(
-            scene, cam, B, g, image, (4, 4), tuple(t["search"]["maxShiftPx"]), m.get("maskNoData", False)
-        )
+        cam, scene, bins, zoomed, reach = whole, full, (4, 4), 1, t["search"]["maxShiftPx"]
+        if "pixelKm" in m:
+            cam, g, image, zoomed = pk.close_up(whole, g, image, np.abs(mesh.pos).max(), m["pixelKm"], m.get("closeUpMarginPx", 24))
+            scene, bins, reach = pk.make_scene(mesh, g["d"] / cam.ks, 3), (1, 1), [v * zoomed for v in reach]
+        shift = pk.pointing_shift(scene, cam, B, g, image, bins, tuple(reach), m.get("maskNoData", False))
         lat, lon, refl, w, iof, idx = pk.reflectance_samples(
             P, N, cam, B, g, image, shift, max_angle=m.get("maxAngle", 70.0), spacing=spacing,
-            limb_px=m.get("limbPx", 0), fill_shadows=name_order is not None,
+            limb_px=round(m.get("limbPx", 0) * zoomed), fill_shadows=name_order is not None,
         )
+        shift = tuple(round(float(v) / zoomed, 2) for v in shift)
         if len(refl) < 100:
             print(f"{g['name']} : {len(refl)} points, écartée", flush=True)
             continue
@@ -300,7 +316,7 @@ def cmd_map(t, a):
             # Une image 4 fois plus fine pèse 16 fois plus (2026-10-06, Miranda) : sans cela, les
             # vues lointaines, quatre fois plus nombreuses en points, noyaient le détail des vues
             # rapprochées dans la moyenne. Pixel au sol pris à la distance du centre.
-            w = w / (g["d"] / cam.ks) ** 2
+            w = w / (g["d"] / whole.ks) ** 2
         # Une ombre ou un bord rasant que le modèle ne résout pas sort à presque zéro, et la
         # division par Lommel-Seeliger le gonfle : franges noires vues sur Lutetia (2026-10-06).
         if name_order is not None and g["name"] in name_order:
@@ -396,9 +412,18 @@ def write_texture(t, out, step):
         px_per_deg = math.radians(1) * radius / math.sqrt(texel_area)
         tex = pk.atlas_texture(load("A"), load("mosaic"), labels, 1.5 * px_per_deg, 2.0 * px_per_deg)
     elif m.get("texture") == "detail":
-        tex = pk.detail_texture(load("A"), load("mosaic"), step, m.get("detailSigmaDeg", 1.5), edge_deg=m.get("detailEdgeDeg", 0))
+        mosaic = load("mosaic")
+        if "minIslandDeg" in m:
+            mosaic = pk.drop_islands(mosaic, step, m["minIslandDeg"])
+        # `detailBase: "flat"` : les photos seules. Un modèle de forme grossier imprime ses creux dans l'albédo (un anneau clair sur
+        # Protée, absent des photos).
+        flat = m.get("detailBase") == "flat"
+        base = np.where(mosaic > 0, 1.0, 0) if flat else load(m.get("detailBase", "A"))
+        tex = pk.detail_texture(base, mosaic, step, m.get("detailSigmaDeg", 1.5), edge_deg=m.get("detailEdgeDeg", 0))
     else:
         tex = pk.texture_fill(load(m.get("textureGroup", "A")), round(2.0 / step))
+    if m.get("smoothDeg"):
+        tex = pk.ground_smooth(tex, step, m["smoothDeg"])
     Image.fromarray(tex.astype(np.float32), mode="F").save(os.path.join(out, "map_texture.tif"))
     print(f"texture écrite : {os.path.join(out, 'map_texture.tif')} ({tex.shape[1]} x {tex.shape[0]})")
 
@@ -495,7 +520,7 @@ def cmd_texture(t, a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin"])
+    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align"])
     p.add_argument("target")
     p.add_argument("--model")
     p.add_argument("--poles", type=int, default=400)
@@ -504,6 +529,8 @@ def main():
     p.add_argument("--recipe", default=RECIPE, help="autre recette, pour falsifier une garde")
     p.add_argument("--tolerance", type=float, default=1.0, help="limb : écart toléré, pour cent")
     p.add_argument("--min-arc", type=float, default=90.0, help="limb : arc de bord minimal, degrés")
+    p.add_argument("--rounds", type=int, default=2, help="align : tours de recalage")
+    p.add_argument("--scratch", action="store_true", help="align : repart des seules photos et juge les poses publiées")
     p.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     a = p.parse_args()
     if a.command == "spin":
@@ -511,6 +538,9 @@ def main():
         cmd_spin({**t, "id": a.target}, a)
         return
     t = target(a.target, a.recipe)
+    if "tumbling" in t and a.command in ("align", "map"):
+        {"align": tumbler.cmd_align, "map": tumbler.cmd_map}[a.command](t, a)
+        return
     {"fetch": cmd_fetch, "search": cmd_search, "guard": cmd_guard, "truth": cmd_truth, "witness": cmd_witness, "map": cmd_map, "texture": cmd_texture, "limb": cmd_limb}[a.command](t, a)
 
 

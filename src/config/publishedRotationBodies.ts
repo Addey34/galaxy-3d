@@ -4,8 +4,8 @@
  *
  * Un corps n'entre ici qu'avec DEUX preuves, tenues par des tests : son point subsolaire est celui d'Horizons
  * (`core/datedSurfaceRotation.test.ts`), et sa carte est calée en longitude (`textureOrientation.test.ts`). Une rotation
- * juste sur une carte décalée montrerait le mauvais endroit. Amalthée, Umbriel, Obéron et Protée ont une carte générée,
- * sans repère réel : rien n'y est à caler, mais leur axe, leur forme et leurs lieux nommés suivent le modèle.
+ * juste sur une carte décalée montrerait le mauvais endroit. Amalthée a une carte dessinée, sans
+ * repère réel : rien n'y est à caler, mais son axe, sa forme et ses lieux nommés suivent le modèle.
  *
  * Éros (2026-12-24) a pour témoin NEAR Shoemaker, posée trois jours au même endroit : la surface du modèle est à 80 m
  * de la sonde. Gaspra, Ida et Lutetia (2026-12-25) ont leur carte pour témoin : sa partie nette tombe là où la sonde voyait
@@ -18,6 +18,8 @@
  * l'orientation que l'ESOC a mesurée (`scripts/measured-spin.json`) ; témoin : Rosetta s'y pose sur le sol du modèle et y reste. Après la
  * mission, plus rien n'est mesuré. Tempel 1 (survol de Stardust, 2011) et Arrokoth (New Horizons, 2019) suivent le noyau de leur modèle
  * de forme, juste autour de leur survol ; témoin : la sonde y voyait le sol qu'elle a photographié.
+ * Nix et Hydre (2026-12-28) suivent le noyau de New Horizons, repère de leurs modèles de forme ; témoin : la sonde y voyait le sol qu'elle a
+ * photographié. Ce noyau ne vaut qu'autour du survol, il le dit lui-même : la face d'aujourd'hui est arbitraire.
  * Pallas, Hygie et Psyché (2026-12-28) suivent la rotation que DAMIT publie avec leur modèle de forme. Témoin : cinq nuits de photos de
  * Psyché au VLT, dont le modèle rend le contour à l'heure écrite (`psychePhotos.test.ts`). Leur période est assez fine pour que la face
  * d'aujourd'hui soit la bonne : à deux degrés près pour Psyché, une dizaine pour Hygie.
@@ -69,6 +71,8 @@ export const PUBLISHED_ROTATION_BODIES = [
   'proteus',
   'pluto',
   'charon',
+  'nix',
+  'hydra',
 ] as const;
 
 /**

@@ -224,7 +224,9 @@ def load_model(body, radius=None):
     lunes d'Uranus, sphériques), une sphère au rayon de la fiche (2026-10-06). Un modèle déclaré
     mais absent du disque reste une erreur : on ne le remplace pas en silence."""
     card = fiche(body)
-    if "model" not in card.get("elements", {}):
+    # La fiche d'un petit corps range son modèle dans `elements`, celle d'une lune dans `config` : ne lire que la première a fait
+    # d'Hypérion une boule, sans un mot (2026-12-28).
+    if "model" not in {**card.get("config", {}), **card.get("elements", {})}:
         shape = article_shape(body)
         if shape and "polarExponent" in shape:
             return top_mesh(shape["radiiKm"], shape["polarExponent"], body)
@@ -266,7 +268,7 @@ def fits_label(path):
     """L'heure et la pose d'un FITS qui porte sa géométrie en tête (L'LORRI de Lucy, 2026-12-26), aux noms PDS3 que lit
     `geometry` : l'étiquette PDS4 voisine ne redit pas l'orientation."""
     with open(path, "rb") as f:
-        head = f.read(2880 * 16).decode("latin1")
+        head = f.read(2880 * 32).decode("latin1")
     cards = {}
     for o in range(0, len(head), 80):
         card = head[o : o + 80]
@@ -274,6 +276,9 @@ def fits_label(path):
             break
         if card[8:10] == "= ":
             cards.setdefault(card[:8].strip(), card[10:].split(" /")[0].strip().strip("'").strip())
+    if "SPCUTCAL" in cards:
+        # New Horizons date le MILIEU de la pose, en temps universel.
+        return dict(START_TIME=cards["SPCUTCAL"], EXPOSURE_DURATION="0 <s>")
     return dict(START_TIME=cards["STARTUTC"], EXPOSURE_DURATION=f"{cards['EXPTIME']} <s>")
 
 
@@ -319,7 +324,8 @@ def read_pds3(path):
 def read_pds3_detached(label_path, data_path):
     """Image d'un produit PDS3 à étiquette DÉTACHÉE (Voyager ISS du nœud Ring-Moon, 2026-10-06) :
     `^IMAGE = ("fichier", enregistrement)`, entiers 16 bits multipliés par
-    `REFLECTANCE_SCALING_FACTOR` (I/F), l'en-tête VICAR occupant le premier enregistrement."""
+    `REFLECTANCE_SCALING_FACTOR` (I/F), l'en-tête VICAR occupant le premier enregistrement ; ou réels 32 bits déjà en I/F
+    (Cassini ISS étalonnée, 2026-12-28), où un pixel perdu porte n'importe quoi, jusqu'à 1,7e29."""
     text = open(label_path, encoding="latin1").read()
     top = {}
     for m in re.finditer(r"(?m)^\s*([A-Z0-9_^:]+)\s*=\s*\"?([^\"\r\n]*?)\"?\s*$", text):
@@ -329,20 +335,23 @@ def read_pds3_detached(label_path, data_path):
         raise ValueError(f"{label_path} : pas d'objet IMAGE")
     im = dict(re.findall(r"(?m)^\s*([A-Z_]+)\s*=\s*\"?([^\"\r\n]*?)\"?\s*$", obj.group(1)))
     h, w = int(im["LINES"]), int(im["LINE_SAMPLES"])
-    dt = {("LSB_INTEGER", "16"): "<i2", ("MSB_INTEGER", "16"): ">i2"}[(im["SAMPLE_TYPE"], im["SAMPLE_BITS"])]
+    dt = {("LSB_INTEGER", "16"): "<i2", ("MSB_INTEGER", "16"): ">i2", ("PC_REAL", "32"): "<f4"}[(im["SAMPLE_TYPE"], im["SAMPLE_BITS"])]
     # `^IMAGE = ("fichier", 2)` : des guillemets DANS la valeur, que la lecture générique ne garde pas.
     record = int(re.search(r"(?m)^\s*\^IMAGE\s*=\s*\(.*?,\s*(\d+)\s*\)", text).group(1))
     off = (record - 1) * int(top["RECORD_BYTES"])
     with open(data_path, "rb") as f:
         b = f.read()
     a = np.frombuffer(b, dtype=dt, count=w * h, offset=off).reshape(h, w).astype(np.float64)
+    if dt == "<f4":
+        a[~np.isfinite(a) | (a < -0.5) | (a > 2)] = 0
     return a * float(im.get("REFLECTANCE_SCALING_FACTOR", 1)), (0, 0), top
 
 
-def exposure_seconds(value):
-    """`EXPOSURE_DURATION` d'une étiquette, avec son unité (NEAR en ms, OSIRIS en s)."""
+def exposure_seconds(value, default="s"):
+    """`EXPOSURE_DURATION` d'une étiquette, avec son unité (NEAR en ms, OSIRIS en s) ; Cassini n'écrit pas la sienne, la recette
+    la dit (`exposureUnit`)."""
     m = re.match(r"\s*([0-9.eE+-]+)\s*(<\s*(\w+)\s*>)?", value)
-    unit = (m.group(3) or "s").lower()
+    unit = (m.group(3) or default).lower()
     return float(m.group(1)) * {"s": 1, "second": 1, "ms": 1e-3}[unit]
 
 
@@ -423,8 +432,12 @@ def geometry(sp, target):
     frames = []
     for name in target["images"]:
         a, window, lbl = load_frame(target, name)
+        veil = target.get("veil", {}).get(name)
+        if veil:
+            # Lumière parasite aussi claire que la lune : retirée avant tout calage (`veil` de la recette).
+            a = remove_veil(a, veil["center"], veil["radiusPx"], veil["degree"], veil.get("smoothPx", 0))
         frames.append(a)
-        et = sp.str2et(lbl["START_TIME"]) + exposure_seconds(lbl["EXPOSURE_DURATION"]) / 2
+        et = sp.str2et(lbl["START_TIME"]) + exposure_seconds(lbl["EXPOSURE_DURATION"], target.get("exposureUnit", "s")) / 2
         p, lt = sp.spkpos(target["naifBody"], et, "J2000", "LT+S", target["spacecraft"])
         ck = target["camera"].get("discreteCk")
         if ck:
@@ -556,6 +569,7 @@ class Scorer:
     sigma: float
     rate: float  # degrés par jour autour du +Z du modèle
     maxshift_px: tuple  # décalage de pointage toléré, en pixels bruts (lignes, échantillons)
+    per_pixel: int = 6  # points du modèle par pixel, dans chaque sens
     obs: list = field(init=False)
     obsL: list = field(init=False)
     scene: Scene = field(init=False)
@@ -565,7 +579,7 @@ class Scorer:
         self.obsL = [gaussian_laplace(o / max(o.max(), 1e-12), self.sigma) for o in self.obs]
         # Le pixel au sol (regroupé) fixe le pas des points et les tolérances du rendu.
         d = float(min(g["d"] for g in self.geo))
-        self.scene = make_scene(self.mesh, d * max(self.b[0] / self.cam.kl, self.b[1] / self.cam.ks))
+        self.scene = make_scene(self.mesh, d * max(self.b[0] / self.cam.kl, self.b[1] / self.cam.ks), self.per_pixel)
         self.et0 = self.geo[0]["et"]
         self.maxs = (self.maxshift_px[0] // self.b[0], self.maxshift_px[1] // self.b[1])
 
@@ -748,6 +762,55 @@ def pointing_shift(scene, cam, B, g, image, b, maxshift_px, mask_no_data=False):
     return s[0] * b[0], s[1] * b[1]
 
 
+def remove_veil(image, center, radius_px, degree, smooth_px=0):
+    """Retire la lumière parasite d'une image de Voyager : un polynôme ajusté sur le ciel AUTOUR du disque (Protée, 2026-12-28, où le
+    voile est aussi clair que la lune). `center` et `radius_px` viennent de la recette, lus sur l'image. Loin du disque le ciel est posé
+    noir ; la marge du redressement géométrique vaut zéro, ce que `maskNoData` lit comme une absence de donnée."""
+    from scipy.ndimage import gaussian_filter
+
+    half = round(1.55 * radius_px)
+    H, W = image.shape
+    l0, l1 = max(center[0] - half, 0), min(center[0] + half, H)
+    s0, s1 = max(center[1] - half, 0), min(center[1] + half, W)
+    part = np.nan_to_num(image[l0:l1, s0:s1]).astype(float)
+    y, x = np.mgrid[l0:l1, s0:s1]
+    y, x = (y - center[0]) / half, (x - center[1]) / half
+    # La marge du redressement géométrique : presque nulle, sans être exactement zéro.
+    framed = gaussian_filter(part, 4) > 0.45 * np.median(part[part != 0])
+    sky = framed & (np.hypot(y, x) * half > 1.18 * radius_px)
+    terms = [(p, q) for p in range(degree + 1) for q in range(degree + 1 - p)]
+    fit = np.linalg.lstsq(np.stack([y[sky] ** p * x[sky] ** q for p, q in terms], 1), part[sky], rcond=None)[0]
+    clean = part - sum(c * y**p * x**q for c, (p, q) in zip(fit, terms))
+    if smooth_px:
+        # Le grain d'une pose sous-exposée : lissé AVANT la projection, sinon le tri des valeurs aberrantes troue la carte.
+        part_ok = np.maximum(gaussian_filter(framed.astype(float), smooth_px), 1e-6)
+        clean = gaussian_filter(np.where(framed, clean, 0), smooth_px) / part_ok
+    out = np.full(image.shape, 1e-9)
+    out[l0:l1, s0:s1] = np.where(framed, clean, 0)
+    return np.where(np.nan_to_num(image) == 0, 0, out)
+
+
+def close_up(cam, g, image, radius_km, pixel_km, margin_px=24):
+    """Une petite lune ne fait que quelques dizaines de pixels : le calage à un pixel près y vaut plusieurs degrés. Rend l'image
+    découpée autour de la place prévue et suréchantillonnée pour qu'un pixel vaille au plus `pixel_km`, avec la caméra et la vue
+    qui vont avec. Aucun détail n'est ajouté : seuls le calage et la lecture deviennent fins (Nix et Hydre, 2026-12-28).
+    `margin_px` doit dépasser l'erreur de visée (84 pixels sur Protée), sinon la lune sort du recadrage."""
+    from scipy.ndimage import zoom
+
+    km = g["d"] / cam.ks
+    k = max(1, math.ceil(km / pixel_km))
+    v = g["R"] @ g["p"]
+    x = v @ cam.boresight
+    line = cam.lines / 2 + cam.kl * (v @ cam.line_axis) / x - g["window"][0]
+    samp = cam.samples / 2 + cam.ks * (v @ cam.sample_axis) / x - g["window"][1]
+    half = int(radius_km / km) + margin_px
+    l0, s0 = max(int(line) - half, 0), max(int(samp) - half, 0)
+    part = np.nan_to_num(image[l0 : int(line) + half, s0 : int(samp) + half])
+    big = zoom(part, k, order=3, grid_mode=True, mode="nearest") if k > 1 else part
+    near = Camera(cam.lines * k, cam.samples * k, cam.kl * k, cam.ks * k, cam.line_axis, cam.sample_axis, cam.boresight)
+    return near, dict(g, window=((g["window"][0] + l0) * k, (g["window"][1] + s0) * k), shape=big.shape), big, k
+
+
 def reflectance_samples(P, N, cam, B, g, image, shift, max_angle=70.0, spacing=0.1, limb_px=0, fill_shadows=False):
     """Pour chaque point du modèle vu ET éclairé dans cette image, sa latitude et sa longitude
     (repère du fichier, longitude Est), la réflectance corrigée de Lommel-Seeliger et le poids
@@ -871,11 +934,12 @@ def shape_registration(a, b, step, shifts_deg=(1, 2, 3), sigma=3):
     return dict(at_zero=r(0, 0), max_shifted=max(others), mean_shifted=float(np.mean(others)), cells=int(both.sum()))
 
 
-def local_offsets(ref, img, step, window_deg=6.0, reach_deg=4.0, every_deg=3.0, smooth_deg=7.0, min_r=0.55):
+def local_offsets(ref, img, step, window_deg=6.0, reach_deg=4.0, every_deg=3.0, smooth_deg=7.0, min_r=0.55, blocks=None):
     """De combien décaler `img`, en cases (lignes, colonnes), pour que ses formes tombent sur celles de `ref` : un champ DOUX, mesuré
     par blocs là où les deux cartes ont du sol, prolongé ailleurs (2026-12-26, Dinkinesh). Le modèle de forme est une toupie lisse ;
     la vraie surface s'en écarte d'une quinzaine de mètres, et deux vues prises à 60° l'une de l'autre glissent d'autant.
-    Rend le champ et la ressemblance médiane des blocs retenus, avant et après."""
+    Rend le champ et la ressemblance médiane des blocs retenus, avant et après. `blocks` : une liste où ranger chaque bloc
+    (ligne, colonne, décalage en lignes, en colonnes, poids), en cases."""
     from scipy.ndimage import gaussian_filter, zoom
 
     k = max(1, round(0.5 / step))
@@ -916,6 +980,8 @@ def local_offsets(ref, img, step, window_deg=6.0, reach_deg=4.0, every_deg=3.0, 
             dy[i, j], dx[i, j], wt[i, j] = Q - p, Q - q, r[p, q] ** 2
             before.append(r[Q, Q])
             after.append(r[p, q])
+            if blocks is not None:
+                blocks.append((i * k, j * k, (Q - p) * k, (Q - q) * k, wt[i, j]))
     if len(before) < 6:
         return None, 0, 0, 0
     # Convolution normalisée à deux largeurs : douce où les mesures sont denses, prolongée loin d'elles.
@@ -926,6 +992,18 @@ def local_offsets(ref, img, step, window_deg=6.0, reach_deg=4.0, every_deg=3.0, 
     fields = [t * k / np.maximum(total[2], 1e-30) for t in total[:2]]
     grow = lambda f: np.pad(zoom(f, k, order=1), ((0, ref.shape[0] - H * k), (0, ref.shape[1] - L * k)), mode="edge")
     return [grow(f) for f in fields], float(np.median(before)), float(np.median(after)), len(before)
+
+
+def drop_islands(m, step, min_deg):
+    """Retire les morceaux de sol vu plus petits qu'un carré de `min_deg` degrés de côté : au bord de l'ombre, ce sont des crêtes
+    isolées, trop sombres pour dire quoi que ce soit du sol (Protée)."""
+    from scipy.ndimage import label
+
+    parts, _ = label(fill_small_gaps(m) > 0, structure=np.ones((3, 3)))
+    lat = 90 - (np.arange(m.shape[0]) + 0.5) * step
+    area = np.cos(np.radians(lat))[:, None] * np.ones((1, m.shape[1])) * step**2
+    size = np.bincount(parts.ravel(), weights=area.ravel())
+    return np.where((parts > 0) & (size[parts] >= min_deg**2), m, 0)
 
 
 def texture_fill(m, feather_cells):
@@ -942,6 +1020,18 @@ def texture_fill(m, feather_cells):
     _, (iy, ix) = distance_transform_edt(~measured, return_indices=True)
     edge = m[iy, ix]
     return np.where(measured, m, w * edge + (1 - w) * mean)
+
+
+def ground_smooth(m, step, deg):
+    """Adoucit une texture sur `deg` degrés AU SOL, le même partout : vers les pôles les cases se resserrent et chacune garde le
+    bruit de ses quelques points. À choisir sous la finesse des photos."""
+    from scipy.ndimage import gaussian_filter1d
+
+    out = gaussian_filter1d(m, deg / step, axis=0, mode="nearest")
+    for i in range(len(out)):
+        lat = math.radians(90 - (i + 0.5) * step)
+        out[i] = gaussian_filter1d(out[i], min(deg / step / math.cos(lat), out.shape[1] / 6), mode="wrap")
+    return out
 
 
 def detail_texture(albedo, mosaic, step, sigma_deg=1.5, feather_deg=2.0, clip=(0.6, 1.4), edge_deg=0.0):

@@ -373,7 +373,7 @@ describe('sens de rotation vu du nord écliptique (faits publiés)', () => {
  *    seul gros satellite rétrograde du Système solaire, il tourne à l'inverse de Neptune.
  *    C'est ici, et nulle part ailleurs, qu'un contresens d'axe sur une lune se voit.
  *
- *  - COUCHÉES (Styx, Nix, Kerbéros, Hydre) : leur axe publié est proche du plan des orbites, à 10° près. Ni dans le sens
+ *  - COUCHÉES (Styx, Kerbéros) : leur axe publié est proche du plan des orbites, à 10° près. Ni dans le sens
  *    de Pluton ni à l'inverse ; l'angle exact est tenu par `config/articleShapes.test.ts`.
  *
  *  - CHAOTIQUES ou non synchrones (Hypérion, Néréide, Namaka) : le
@@ -385,12 +385,12 @@ describe('sens de rotation vu du nord écliptique (faits publiés)', () => {
  */
 describe('sens de rotation des satellites vs leur planète', () => {
   const bodies = buildScene();
-  /** Seul gros satellite rétrograde du Système solaire. */
-  const RETROGRADE_MOONS = new Set(['triton']);
+  /** Triton, seul gros satellite rétrograde du Système solaire, et Nix (axe à 125° de celui de Pluton, noyau de New Horizons). */
+  const RETROGRADE_MOONS = new Set(['triton', 'nix']);
   /** Rotation sans période fixe réelle — cf. les commentaires du catalogue sur chacune. */
   const CHAOTIC_MOONS = new Set(['hyperion', 'nereid', 'namaka']);
   /** Leur axe, publié à 10° près, est couché sur le plan des orbites. */
-  const SIDEWAYS_MOONS = new Set(['styx', 'nix', 'kerberos', 'hydra']);
+  const SIDEWAYS_MOONS = new Set(['styx', 'kerberos']);
 
   for (const [name, cfg] of spinning) {
     const parent = parentOf.get(name);

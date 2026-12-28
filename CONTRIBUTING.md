@@ -93,14 +93,17 @@ présentée comme native, `pnpm textures:audit` le détecte).
 `src/registry/products/textures/` (une fiche par couche : provenance, licence, lien). Si aucune mosaïque photo réelle
 n'existe pour ce corps (fréquent pour les petites lunes/astéroïdes), deux options honnêtes :
 
-- `fallbackColor` (une couleur unie, pas d'invention de relief) ; ou
-- une texture **procédurale** générée par `scripts/generate-procedural-textures.mjs` (bruit +
-  cratères + éventuelles taches de givre), à condition de **sourcer chaque paramètre** dans un
-  commentaire (article scientifique, mission spatiale) plutôt que de deviner un aspect plausible.
+- `fallbackColor` seul (une couleur unie, pas d'invention de relief) ; ou
+- en plus, `"imaginedRelief": true` et une texture **procédurale** (`"onRequest": true` dans sa
+  fiche), que le visiteur ne voit que s'il la demande. Elle est générée par
+  `scripts/generate-procedural-textures.mjs` (bruit + cratères + éventuelles taches de givre), à
+  condition de **sourcer chaque paramètre** dans un commentaire (article scientifique, mission
+  spatiale) plutôt que de deviner un aspect plausible.
 
-Dans les deux cas, ajoutez le nom du corps à `ILLUSTRATIVE_SURFACES` dans `src/config/catalog.ts`
-— c'est ce qui affiche le badge « surface fictive » sur sa fiche d'info. C'est un piège connu du
-projet : les tests passent sans lui, seule une vérification visuelle de la fiche le révèle.
+Depuis le 2026-12-28, aucune surface générée ne se montre d'office : le relief imaginé se demande sur
+la fiche du corps, qui affiche alors le badge « surface fictive ». Une image **dessinée** montrée
+d'office exige, elle, le nom du corps dans `ILLUSTRATIVE_SURFACES` (`src/config/catalog.ts`), sans
+quoi ce badge manque ; `illustrativeSurfaces.test.ts` confronte les deux.
 
 ### 3. Ajouter la fiche au registre
 

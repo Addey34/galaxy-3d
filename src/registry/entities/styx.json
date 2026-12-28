@@ -41,12 +41,8 @@
     "relativeEphemeris": {
       "kind": "horizonsParentRelative"
     },
-    "textureResolutions": {
-      "surface": [
-        "2k",
-        "1k"
-      ]
-    },
+    "imaginedRelief": true,
+    "textureResolutions": {},
     "realData": {
       "orbitalInclination": 0,
       "ascendingNode": 0,
@@ -137,6 +133,6 @@
     "": "Styx, Nix, Kerberos et Hydra n'ont volontairement PAS de `relativeOrbitalElements` : un ajustement képlérien à deux corps sur une seule époque (JPL Horizons EPHEM_TYPE=ELEMENTS, TLIST=2451545.0) donne pour ces quatre lunes des résultats incohérents avec leurs périodes réelles publiées (écarts jusqu'à ×3.7 pour Kerberos) — conséquence directe des forts couples gravitationnels du système binaire Pluton-Charon qui rendent l'orbite osculatrice à un instant donné non représentative de l'orbite moyenne réelle. Les propager en avant produirait une position silencieusement fausse. Sans cet élément, `OrbitalMechanics` retombe sur `null` (corps non affiché) plutôt que sur une position erronée si jamais le binaire `horizonsParentRelative` venait à manquer — préférable à une fausse précision. Les champs `distanceAU`/`orbitPeriodDays` de `realData` ci-dessous utilisent donc les valeurs MOYENNES de la table JPL SSD des éléments de satellites (`sources`), pas les éléments osculateurs Horizons.",
     "rotationSpeed": "Période mesurée par New Horizons d'avril à juillet 2015 (Weaver et al. 2016, table 2 : 3,24 ± 0,07 jours). La rotation chaotique annoncée en 2015 était une hypothèse ; l'article laisse la question à une étude future.",
     "relativeOrbitalElements": "Elements MOYENS, mesures sur le binaire (cf. scripts/derive-relative-elements.mjs --mean). Les elements OSCULATEURS sont ici aberrants : cette lune orbite le barycentre Pluton-Charon, et Pluton oscille de 2 100 km autour de ce point, si bien que l'etat instantane decrit une conique qui n'existe pas (Styx : periode osculatrice 47 j pour 20,2 j reels). Le plan et le rayon sont donc moyennes sur 400 jours, ou le ballant se compense ; la periode vient du catalogue. Precision attendue : de l'ordre du ballant residuel, quelques pour cent.",
-    "textureResolutions": "Résolution New Horizons trop faible pour une vraie mosaïque (quelques pixels — voir registry/products/textures). Texture procédurale générée : base claire, peu de cratères, cohérente avec l'albédo élevé (>50 %) mesuré pour les 4 petites lunes de Pluton."
+    "imaginedRelief": "New Horizons ne l'a vue que sur quelques pixels : aucune carte n'est possible. Depuis le 2026-12-28 le sol est montré d'une teinte unie, à l'albédo publié ; l'image générée par Galaxy ne se montre qu'à la demande."
   }
 }
