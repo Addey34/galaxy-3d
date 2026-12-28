@@ -907,6 +907,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'La forme de cette lune a été mesurée grâce à une étoile qu’elle a cachée le {date} et aux variations de son éclat. Son axe de rotation est supposé être celui d’Hauméa, comme cette mesure le suggère, et la face qu’elle montre à une date donnée n’est pas connue.',
   'bi.shapeOrigin.locked':
     'La forme de cette lune a été mesurée grâce à une étoile qu’elle a cachée le {date} et aux variations de son éclat. Cet éclat suit son orbite : comme notre Lune, elle montre toujours la même face au monde dont elle fait le tour, et c’est ainsi qu’elle est dessinée. Son axe est supposé perpendiculaire à son orbite.',
+  'bi.shapeOrigin.twins':
+    'La forme de ces deux astéroïdes a été mesurée grâce à une étoile qu’ils ont cachée tous les deux le {date} et aux variations de leur éclat. Celui-ci mesure {size} km. Ils tournent l’un autour de l’autre en se montrant toujours la même face, chacun pointant sa grande longueur vers l’autre, et c’est ainsi qu’ils sont dessinés. Un grand creux, possible au sud de Menoetius, n’est pas dessiné.',
   'bi.shapeOrigin.imaged':
     'New Horizons a photographié cette lune de loin en juillet 2015 : quelques images, trop peu pour en faire la carte. Elle est dessinée en œuf de {size} km, la taille mesurée, sur l’axe mesuré, connu à 10 degrés près environ. La durée de son jour n’est pas connue assez finement pour dire quelle face elle montre aujourd’hui : celle que vous voyez est arbitraire.',
   'bi.shapeOrigin.twoLobes':

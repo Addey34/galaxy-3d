@@ -63,9 +63,9 @@ export function setupShapeOriginBlock(
     const shape = shown ? ARTICLE_SHAPES.get(shown) : undefined;
     block.hidden = !shape;
     if (!shape) return;
+    const km = new Intl.NumberFormat(intlLocale());
+    const size = shape.radiiKm.map((r) => km.format(2 * r)).join(' × ');
     if (shape.imaged) {
-      const km = new Intl.NumberFormat(intlLocale());
-      const size = shape.radiiKm.map((r) => km.format(2 * r)).join(' × ');
       text.textContent = [
         t('bi.shapeOrigin.imaged', { size }),
         ...(shape.twoLobes ? [t('bi.shapeOrigin.twoLobes')] : []),
@@ -81,7 +81,9 @@ export function setupShapeOriginBlock(
       shape.lobesKm
         ? 'bi.shapeOrigin.lobes'
         : shape.lockedTo
-          ? 'bi.shapeOrigin.locked'
+          ? ARTICLE_SHAPES.get(shape.lockedTo)?.lockedTo === shape.body
+            ? 'bi.shapeOrigin.twins'
+            : 'bi.shapeOrigin.locked'
           : shape.assumedPoleOf
             ? 'bi.shapeOrigin.assumed'
             : shape.polarExponent
@@ -90,6 +92,7 @@ export function setupShapeOriginBlock(
                 ? 'bi.shapeOrigin.lostPhase'
                 : 'bi.shapeOrigin',
       {
+        size,
         near: near ?? '',
         far: far ?? '',
         date: formatIsoDay(

@@ -3,7 +3,8 @@
  * donné son axe et son anneau (Ortiz et al. 2017) ; ses trois demi-axes sont ceux qui rendent l'ombre vue ce soir-là avec la phase
  * que montre sa courbe de lumière (Dunham et al. 2019). Sa lune Hi'iaka a la sienne depuis avril 2021, et Weywot, lune de Quaoar,
  * depuis juin 2023. Quaoar a la sienne depuis octobre 2026, ajustée sur trente-sept étoiles cachées. Les quatre petites lunes de Pluton
- * ont la leur depuis les photos de New Horizons, Dinkinesh et sa lune Selam la leur depuis celles de Lucy. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
+ * ont la leur depuis les photos de New Horizons, Dinkinesh et sa lune Selam la leur depuis celles de Lucy. Patrocle et Menoetius
+ * ont la leur depuis l'étoile qu'ils ont cachée tous les deux en 2013. Même forme d'entrée que `naifRotation.bodies` ; les nombres sont LUS dans
  * le relevé (`articles.*.shapeOf`), jamais recopiés.
  */
 import type { IauRotationModel } from '@/core/iauPole';
@@ -17,7 +18,10 @@ export interface ArticleShape {
   readonly rotation: IauRotationModel;
   /** L'axe est SUPPOSÉ, celui du corps central, et la face montrée arbitraire (Hi'iaka) : l'article ne les publie pas. */
   readonly assumedPoleOf?: string;
-  /** La lune tourne toujours son grand axe vers ce corps (Weywot) : l'article le déduit de son éclat, qui suit l'orbite. */
+  /**
+   * La lune tourne toujours son grand axe vers ce corps (Weywot) : l'article le déduit de son éclat, qui suit l'orbite. Patrocle et
+   * Menoetius se désignent l'un l'autre : ils se font face.
+   */
   readonly lockedTo?: string;
   /**
    * L'incertitude de la période quand elle est trop grande pour dire la face montrée aujourd'hui (Quaoar) : le grand axe n'est juste

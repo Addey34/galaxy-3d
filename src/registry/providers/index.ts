@@ -71,6 +71,7 @@ import pal2012Sedna from './pal-2012-sedna.json';
 import kiss2016Nereid from './kiss-2016-nereid.json';
 import brown2010Orcus from './brown-2010-orcus.json';
 import grundy2018Patroclus from './grundy-2018-patroclus.json';
+import buie2015Patroclus from './buie-2015-patroclus.json';
 import richardson2024Didymos from './richardson-2024-didymos.json';
 import farnhamThomas2013Hartley2 from './farnham-thomas-2013-hartley2.json';
 import marchi2026Donaldjohanson from './marchi-2026-donaldjohanson.json';
@@ -166,6 +167,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'kiss-2016-nereid': asFactSource(kiss2016Nereid),
   'brown-2010-orcus': asFactSource(brown2010Orcus),
   'grundy-2018-patroclus': asFactSource(grundy2018Patroclus),
+  'buie-2015-patroclus': asFactSource(buie2015Patroclus),
   'richardson-2024-didymos': asFactSource(richardson2024Didymos),
   'farnham-thomas-2013-hartley2': asFactSource(farnhamThomas2013Hartley2),
   'marchi-2026-donaldjohanson': asFactSource(marchi2026Donaldjohanson),

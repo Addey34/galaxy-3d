@@ -31,7 +31,8 @@ const BODIES = (
 export function publishedRadiiKm(
   name: string
 ): readonly [number, number, number] | null {
-  const radii = (BODIES[name] ?? ARTICLE_SHAPES.get(name))?.radiiKm;
+  // Le noyau peut connaître un corps sans ses rayons (Menoetius) : l'article les donne alors.
+  const radii = BODIES[name]?.radiiKm ?? ARTICLE_SHAPES.get(name)?.radiiKm;
   if (!radii || radii.length !== 3) return null;
   return [radii[0]!, radii[1]!, radii[2]!];
 }

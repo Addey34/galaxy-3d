@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies } from './catalog';
+import { ARTICLE_SHAPES } from './articleShapes';
 import {
   bodyFigure,
   figureRadiiKm,
@@ -27,7 +28,8 @@ describe('la figure de chaque corps', () => {
     for (const [name, entry] of Object.entries(relevé)) {
       const radii = publishedRadiiKm(name);
       if (!entry.radiiKm) {
-        expect(radii, name).toBeNull();
+        // Le noyau connaît le corps sans ses rayons : ceux d'un article, ou rien (Nix, Menoetius).
+        expect(radii, name).toEqual(ARTICLE_SHAPES.get(name)?.radiiKm ?? null);
         continue;
       }
       expect(radii, name).toEqual(entry.radiiKm);

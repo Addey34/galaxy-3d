@@ -379,6 +379,14 @@ const HYGIEA_MASS =
   "Our shape and our best estimate of Hygiea's mass, (8.32 ± 0.80) × 1019 kg";
 const HYGIEA_SPIN =
   'We found a rotational pole of right ascension 319 ± 3°, declination -46 ± 3° and a rotation period of 13.82559 ± 0.00005 h';
+const PATROCLUS_SIZES =
+  'A volume-equivalent spherical size for Patroclus is D1 = 113 km and Menoetius is D2 = 104 km';
+/** Le pôle publié de l'orbite mutuelle : 234,2° et -62,11° en écliptique. */
+const PATROCLUS_ORBIT_POLE: Vec3 = ((lon: number, lat: number): Vec3 => [
+  Math.cos(lat) * Math.cos(lon),
+  Math.cos(lat) * Math.sin(lon),
+  Math.sin(lat),
+])(234.2 * D2R, -62.11 * D2R);
 const DIDYMOS_ORBIT =
   'Mean Separation of Component Centerse [km] 1.20 ± 0.03 1.189 ± 0.017 1.152 ± 0.018';
 /** La masse du couple par la troisième loi de Kepler, à deux chiffres comme la table : 1,189 km et 11,921493 h, avant l'impact. */
@@ -805,7 +813,25 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'buie-2015-patroclus': {
+    patroclus: { radiusKm: { value: 113 / 2, quote: PATROCLUS_SIZES } },
+    menoetius: { radiusKm: { value: 104 / 2, quote: PATROCLUS_SIZES } },
+  },
   'grundy-2018-patroclus': {
+    patroclus: {
+      axialTilt: {
+        // Les deux corps tournent autour du pôle de leur orbite mutuelle, publié à un degré près : l'angle se dit au degré.
+        value:
+          Math.round(
+            angleBetween(
+              PATROCLUS_ORBIT_POLE,
+              orbitNormalOf('patroclus', CELESTIAL_CONFIG.bodies.patroclus)
+                .normal
+            ) / D2R
+          ) * D2R,
+        quote: '= 234.2 ± 1.2 degrees, and',
+      },
+    },
     menoetius: {
       distanceAU: {
         value: 688.5 / KM_PER_AU,

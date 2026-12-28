@@ -8455,6 +8455,19 @@ fichier, `spin.txt`, décrit une autre orientation.
   donne en entier. Les photos ont montré l'écart avant que le fichier l'explique.
 - **Le noyau générique ne sert pas pour Pallas** : son taux s'écarte de celui de DAMIT de plus d'un tour entre 1951 et 2026.
 
+**Patrocle et Menoetius, deux œufs face à face (2026-12-28).** Ils étaient deux boules de rayons de travail. Buie et al. 2015 publient leurs trois axes,
+127 × 117 × 98 km et 117 × 108 × 90 km (des DIAMÈTRES : leur volume est celui de boules de 113 et 104 km), le plus long vers l'autre corps, le plus
+court sur l'axe de l'orbite.
+
+- **L'orientation vient de l'orbite livrée.** `facing` dans `snapshot-fact-sources.mjs` : pôle moyen et vitesse moyenne de `menoetius.*.bin`
+  (`rotationFacingCompanion`). Une rotation régulière garde le face-à-face à moins de 5 degrés de 2000 à 2050, et la génération échoue au-delà. Quand ce fichier
+  change, rejouer `facts:snapshot`.
+- **Le témoin.** L'ombre du 21 octobre 2013, rejouée par `articleShapes.test.ts` : 126,0 × 101,8 km à 81,3 degrés pour Patrocle, mesurés 124,6 × 98,2 km
+  à 82,8 ; les deux corps à 674,6 km l'un de l'autre, mesurés 664,6.
+- **Non dessiné** : le creux d'au moins 18 km que deux observateurs déduisent au sud de Menoetius ; la fiche le dit.
+- **`bodyFigure` lit l'article quand le noyau connaît un corps sans ses rayons.** L'entrée vide masquait la forme dans les tests, pas dans la page servie, dont le
+  relevé réduit n'a pas ces entrées.
+
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
 Conventions : date UTC passée à astronomy-engine avec la convention d'échelle de temps de `core/timeScale` ; longitude Est positive, 0 au centre de la carte ; repère de la scène = écliptique J2000 (`frames.ts`) ; le point subsolaire se mesure en repère local du maillage de surface (`worldPointToGeographic`).

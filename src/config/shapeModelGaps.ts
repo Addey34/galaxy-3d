@@ -150,13 +150,11 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
     radiusKm: 1.3,
     reason: 'not-found-in-registries',
   },
-  // Rayon de TRAVAIL, non publié (cf. sa fiche) : Patrocle porte l'axe b de son ellipsoïde
-  // d'occultation (le diamètre SBDB décrit la paire).
-  { body: 'patroclus', radiusKm: 59, reason: 'not-found-in-registries' },
-  // Menoetius (vague 2, 2026-10-04) : rien au registre, seulement les axes d'un ellipsoïde
-  // ajusté sur des occultations (Buie et al. 2015), ce qui n'est pas un maillage. Didymos et
-  // Dimorphos sont sortis d'ici à la vague 4, lus en DSK chez NAIF.
-  { body: 'menoetius', radiusKm: 54, reason: 'not-found-in-registries' },
+  // Patrocle et Menoetius : rien au registre, seulement deux ellipsoïdes ajustés sur une occultation (Buie et al. 2015), dessinés
+  // depuis le 2026-12-28 (`config/articleShapes.ts`) ; ce ne sont pas des maillages.
+  { body: 'patroclus', radiusKm: 56.5, reason: 'not-found-in-registries' },
+  // Didymos et Dimorphos sont sortis d'ici à la vague 4, lus en DSK chez NAIF.
+  { body: 'menoetius', radiusKm: 52, reason: 'not-found-in-registries' },
   // Torifune (2026-12-23) : le communiqué de la JAXA parle du « shape model » de son équipe, susceptible d'être révisé,
   // et aucun fichier n'est servi. Ni le registre du PDS (témoin : Ryugu, trouvé) ni la table des astéroïdes de DAMIT
   // (témoin : Apophis, trouvé) ne connaissent ce corps. Fatka et al. 2026 (arXiv 2607.03276) ont calculé un modèle convexe

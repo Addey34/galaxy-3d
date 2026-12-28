@@ -925,6 +925,8 @@ export const cardEn = {
     'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. Its spin axis is taken to be Haumea’s, as that measurement suggests, and the face it shows at a given date is not known.',
   'bi.shapeOrigin.locked':
     'The shape of this moon was measured with a star it hid on {date} and with the way its brightness varies. That brightness follows its orbit: like our Moon, it always turns the same face to the world it goes round, and that is how it is shown here. Its axis is assumed to be perpendicular to its orbit.',
+  'bi.shapeOrigin.twins':
+    'The shape of these two asteroids was measured with a star they both hid on {date} and with the way their brightness varies. This one is {size} km. They go round each other always showing the same face, each with its long side pointing at the other, and that is how they are drawn here. A large hollow that may lie in the south of Menoetius is not drawn.',
   'bi.shapeOrigin.imaged':
     'New Horizons photographed this moon from afar in July 2015: a few images, not enough to map it. It is drawn as an egg of {size} km, the measured size, on the measured axis, known to within about 10 degrees. The length of its day is not known closely enough to say which face it shows today: the one you see is arbitrary.',
   'bi.shapeOrigin.twoLobes':

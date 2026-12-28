@@ -176,3 +176,67 @@ export function rotationLockedTo({ poleRaDeg, poleDecDeg }, elements) {
     pmQuadDegPerDay2: 0,
   };
 }
+
+/**
+ * L'axe et la phase d'un corps qui tourne toujours son grand axe vers son compagnon, quand leur orbite est un fichier de positions
+ * (Patrocle et Menoetius). `samples` : le compagnon vu du corps, en écliptique J2000, un échantillon par `stepDays` depuis
+ * `startJdTdb`. Le pôle est la normale moyenne de l'orbite, la vitesse la droite qui suit le mieux l'angle du compagnon ; `spreadDeg` est
+ * l'écart le plus grand à cette droite, ce qu'une rotation régulière manque.
+ */
+export function rotationFacingCompanion({
+  startJdTdb,
+  stepDays,
+  samples,
+  periodDays,
+}) {
+  const [cos, sin] = [
+    Math.cos(OBLIQUITY_DEG * DEG),
+    Math.sin(OBLIQUITY_DEG * DEG),
+  ];
+  const equatorial = ([x, y, z]) => [x, y * cos - z * sin, y * sin + z * cos];
+  const normal = [0, 0, 0];
+  for (const { r, v } of samples) {
+    const n = [
+      r[1] * v[2] - r[2] * v[1],
+      r[2] * v[0] - r[0] * v[2],
+      r[0] * v[1] - r[1] * v[0],
+    ];
+    const size = Math.hypot(...n);
+    n.forEach((x, k) => (normal[k] += x / size));
+  }
+  const [x, y, z] = equatorial(normal);
+  const pole = {
+    poleRaDeg: Number(((Math.atan2(y, x) / DEG + 360) % 360).toFixed(3)),
+    poleDecDeg: Number((Math.atan2(z, Math.hypot(x, y)) / DEG).toFixed(3)),
+  };
+  const days = samples.map((_, k) => startJdTdb + k * stepDays - J2000_JD);
+  const guess = 360 / periodDays;
+  // L'écart à la vitesse supposée reste petit d'un échantillon au suivant : il se déroule sans ambiguïté.
+  let last = 0;
+  const lag = samples.map(({ r }, k) => {
+    const size = Math.hypot(...r);
+    const w = meridianToward(
+      pole,
+      equatorial(r).map((c) => c / size)
+    );
+    last += ((((w - guess * days[k] - last) % 360) + 540) % 360) - 180;
+    return last;
+  });
+  const mean = (list) => list.reduce((sum, c) => sum + c, 0) / list.length;
+  const [day, turn] = [mean(days), mean(lag)];
+  const drift =
+    mean(days.map((d, k) => (d - day) * (lag[k] - turn))) /
+    mean(days.map((d) => (d - day) ** 2));
+  return {
+    rotation: {
+      poleRaDeg: [pole.poleRaDeg],
+      poleDecDeg: [pole.poleDecDeg],
+      pmDeg: Number(((((turn - drift * day) % 360) + 360) % 360).toFixed(4)),
+      pmRateDegPerDay: Number((guess + drift).toFixed(8)),
+      pmQuadDegPerDay2: 0,
+    },
+    spreadDeg: Math.max(
+      ...lag.map((w, k) => Math.abs(w - turn - drift * (days[k] - day)))
+    ),
+  };
+}
