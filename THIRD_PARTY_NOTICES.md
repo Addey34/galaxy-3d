@@ -53,6 +53,11 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    (`urn:nasa:pds:lucy.llorri:data_dinkinesh_partially_processed`, NASA PDS) onto the spinning-top figure that
    Levison et al. (2024) publish. About a third of its surface was seen; the rest is the mean tone.
 
+   `hyperion` (2026-12-28) has no published map either: this project projected fifty-two calibrated images of
+   the Cassini narrow-angle camera (`COISS_2xxx`, NASA/JPL/Space Science Institute, NASA PDS Ring-Moon Systems
+   Node) onto its shape model, measuring the orientation of the tumbling moon on each image. The uniform tint
+   comes from three colour filters of the same camera.
+
    **Exception within this group: `itokawa` (since 2026-10-04) and `gaspra` (since 2026-10-05)**
    carry the global photomosaics of the Stooke Small Bodies Maps V2.0 (JAXA Hayabusa AMICA images for
    Itokawa, NASA Galileo SSI images for Gaspra, reprojected by P. Stooke), archived by NASA PDS.
@@ -160,7 +165,7 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
 4. **Generated: original, no third-party rights.** Procedurally generated textures
    (`scripts/generate-procedural-textures.mjs`: seeded fractal noise, synthetic craters/basins/
    ice-patches parameterized from each body's real published data, no external image involved)
-   for bodies that have never been imaged well enough for a global mosaic to exist: `hyperion`,
+   for bodies that have never been imaged well enough for a global mosaic to exist:
    `proteus`, `styx`, `nix`, `kerberos`, `hydra` (imaged by
    Voyager 2 / Galileo / New Horizons, but only partially or at too low a resolution for a
    controlled global mosaic; see each body's provenance file for the specific

@@ -1,6 +1,6 @@
 {
   "$comment": "Relevé écrit par `pnpm textures:ladder --write`. Ne pas éditer à la main. `detail` = part de variance (pondérée cos lat) que le palier porte en plus de son aller-retour en demi-résolution.",
-  "measuredAt": "2026-12-26",
+  "measuredAt": "2026-12-28",
   "rows": [
     {
       "body": "amalthea",
@@ -385,14 +385,15 @@
     {
       "body": "hyperion",
       "layer": "surface",
+      "edition": "cassini_iss",
       "shipped": [
         "1k",
         "2k"
       ],
       "detail": {
-        "2k": 0.2297
+        "2k": 0.00725
       },
-      "bytes": 450298
+      "bytes": 211849
     },
     {
       "body": "iapetus",

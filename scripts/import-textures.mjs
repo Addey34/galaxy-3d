@@ -896,6 +896,26 @@ const IMPORTS = [
     tier: 'free',
   },
   {
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Cinquante-quatre images de Cassini (2005 à 2016) posées sur le modèle
+    // livré, chacune avec sa propre orientation puisque ce corps culbute : `pnpm pose:spice align hyperion-cassini`, puis `map`, puis
+    // `compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.3` (NSSDCA), `--width 2048` et
+    // `--max-saturated 0.5`. Teinte mesurée par la même caméra le 2016-08-22 (filtres BL1, GRN et RED, phase 0,9 degré), passée par les
+    // fonctions CIE 1931 de `generate-giant-colours.mjs`. Grille : 0 au centre.
+    body: 'hyperion',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/hyperion_cassini_map.png`,
+    edition: 'cassini_iss',
+    resolutions: ['2k', '1k'],
+    fillHoles: false,
+    tint: [255, 246, 239],
+    evenTint: true,
+    source: 'https://opus.pds-rings.seti.org/holdings/calibrated/COISS_2xxx/',
+    license: 'public-domain',
+    credit:
+      'NASA/JPL/Space Science Institute (Cassini ISS), PDS Ring-Moon Systems Node, données modifiées',
+    tier: 'free',
+  },
+  {
     // Atlas du modèle livré (`bake-source-atlas.mjs`) : la carte d'albédo que Porter et al. publient avec leur modèle. Carré.
     body: 'arrokoth',
     layer: 'surface',

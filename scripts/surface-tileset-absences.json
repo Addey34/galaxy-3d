@@ -21,6 +21,7 @@
     "eros": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "itokawa": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "ryugu": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
+    "hyperion": { "kind": "shape-model", "verified": "2026-12-28", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "ida": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "lutetia": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "gaspra": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },

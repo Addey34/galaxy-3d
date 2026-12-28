@@ -44,6 +44,7 @@ import { fileURLToPath } from 'node:url';
 import { sameIgnoringReadDates } from './drift-compare.mjs';
 import { inflateRawSync } from 'node:zlib';
 import { fetchPatiently } from './lib/patient-fetch.mjs';
+import { placedOnPhotos } from './lib/measured-places.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, '.cache', 'gaz');
@@ -313,9 +314,12 @@ const adoptions = { bodies: {} };
 const drifted = [];
 let total = 0;
 for (const { target, body } of pairs) {
-  const list = (
-    await withoutDuplicates(body, features(kmlFromKmz(await kmzFor(target))))
-  ).map(({ rawLat: _lat, rawDiameter: _diameter, ...f }) => f);
+  const list = placedOnPhotos(
+    body,
+    (
+      await withoutDuplicates(body, features(kmlFromKmz(await kmzFor(target))))
+    ).map(({ rawLat: _lat, rawDiameter: _diameter, ...f }) => f)
+  );
   const json = JSON.stringify(list);
   const path = join(OUT, `${body}.json`);
   const before = existsSync(path) ? readFileSync(path, 'utf8') : null;

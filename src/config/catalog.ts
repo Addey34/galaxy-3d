@@ -31,11 +31,11 @@ export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
     // 5 760 px) existait ; la recherche précédente n'avait regardé que le catalogue de l'USGS.
     // Miranda en est SORTIE le 2026-10-06 : carte fabriquée depuis les images Voyager 2 calibrées
     // et corrigées du PDS (nœud Ring-Moon), hémisphère sud seul. Ariel et Titania le 2026-10-07, Umbriel et Obéron le 2026-12-25, même chaîne.
+    // Hypérion en est SORTI le 2026-12-28 : carte faite de cinquante-quatre photos de Cassini, chacune posée à sa propre orientation.
     ['halley', 'imaged'],
     ['pallas', 'unresolved'],
     ['hygiea', 'unresolved'],
     ['amalthea', 'drawn'],
-    ['hyperion', 'imaged'],
     ['proteus', 'imaged'],
     ['styx', 'unresolved'],
     ['nix', 'imaged'],

@@ -32,7 +32,7 @@ export const COLOR_NATURE_BY_BODY: ReadonlyMap<string, ColorNature> = new Map<
   ['hartley-2', 'monochrome'],
   ['hydra', 'generated'],
   ['hygiea', 'generated'],
-  ['hyperion', 'generated'],
+  ['hyperion', 'colorized'],
   ['iapetus', 'monochrome'],
   ['ida', 'monochrome'],
   ['io', 'colorized'],

@@ -309,18 +309,8 @@ const BODIES = [
   // Mimas n'est plus ici depuis le 2026-10-04 : sa mosaïque Cassini ISS réelle est importée par
   // scripts/import-textures.mjs, et régénérer une texture procédurale l'aurait écrasée.
 
-  // Aspect "éponge" : cratères profonds, denses, sans bourrelet d'éjecta visible (Thomas et al.
-  // 2007) — cratérisation très dense + `craterRimStrength: 0`.
-  {
-    name: 'hyperion',
-    baseColor: [168, 158, 140],
-    craterCount: 55,
-    craterMinRadius: 0.04,
-    craterMaxRadius: 0.1,
-    albedoVariation: 0.16,
-    heightContrast: 0.4,
-    craterRimStrength: 0,
-  },
+  // Hypérion n'est plus ici depuis le 2026-12-28 : sa carte est faite de photos de Cassini (`pnpm pose:spice map hyperion-cassini`).
+
   // Forme "polyédrique" bosselée dominée par le cratère Pharos (~250 km, plus de la moitié du
   // diamètre de Protée, dôme central) — même traitement que Mimas/Herschel. Surface sombre et
   // neutre, fortement cratérisée par ailleurs (Voyager 2, 1989).

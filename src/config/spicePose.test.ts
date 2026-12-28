@@ -34,6 +34,12 @@ interface PoseTarget {
   imageFormat: string;
   truthFrame?: string;
   guard?: { witnesses: string[]; maxErrorDeg: number; maxWitnessRatio: number };
+  /** Un corps qui culbute (Hypérion) : une orientation par photo, dans `scripts/tumbler-poses.json`. */
+  tumbling?: {
+    seeds: string[];
+    enterScore: number;
+    witness: { A: string[]; B: string[] };
+  };
 }
 
 const recipe = JSON.parse(read('scripts/spice-pose-targets.json')) as {
@@ -93,10 +99,11 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
         fiche.facts?.rotationPeriod?.detail === 'synchronousRotation'
           ? fiche.facts.orbitPeriodDays?.value * 24
           : undefined;
-      expect(rotationPeriod(fiche) ?? synchronous).toBeGreaterThan(0);
+      if (t.tumbling) expect(fiche.facts.rotationPeriod.published).toBe(false);
+      else expect(rotationPeriod(fiche) ?? synchronous).toBeGreaterThan(0);
       // Un corps SANS modèle déclaré est une sphère au rayon de sa fiche (`posekit.load_model`) ;
       // un modèle déclaré doit, lui, être livré.
-      if (fiche.elements?.model)
+      if (fiche.elements?.model ?? fiche.config?.model)
         expect(shippedModels(t.body).length).toBeGreaterThan(0);
       else {
         const radius = fiche.facts?.radiusKm?.value;

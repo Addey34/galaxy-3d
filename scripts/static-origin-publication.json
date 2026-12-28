@@ -264,6 +264,16 @@
       "path": "assets/textures/donaldjohanson/donaldjohanson_surface_2k.jpg",
       "bytes": 40608,
       "sha256": "8a94f9f84a68c1868faeab522b19172af819a3acc5e0c4a76785f68679fa6753"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_1k.jpg",
+      "bytes": 59545,
+      "sha256": "10ec69f8ecf33293ed4d47a86ccbc9005f551325c398f0d7c485a132814c9a02"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_2k.jpg",
+      "bytes": 152304,
+      "sha256": "f20f83802cb36db0cf89ad54a758649682f7c22359b0ca8d6a61a3a4ba15ed1f"
     }
   ],
   "retain": [
@@ -638,6 +648,18 @@
       "bytes": 1936204,
       "sha256": "99536272b4536723ab531fb59469001d9955ddcf387010cff3cb2b2de5e775ec",
       "commit": "5f027adfaa8879561d959b2916cc2d0a0cf456a1"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface_1k.jpg",
+      "bytes": 63182,
+      "sha256": "6b6dea6308ac80059120e3c461a7575cb2185ac08bc5ae55f88717e3dd6ff073",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface_2k.jpg",
+      "bytes": 387116,
+      "sha256": "b0ff9c53304c3645ef21e725f3ad9f4e8d58442c74e69a4b7794262890759f38",
+      "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
     }
   ],
   "replace": [

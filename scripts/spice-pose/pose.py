@@ -11,6 +11,9 @@ Ligne de commande de l'outil de pose (cf. `posekit.py` pour la méthode). Lancé
                                   code 1 au-delà de --tolerance pour cent
   spin   <corps>                  la rotation MESURÉE d'un noyau qui accélère (`spins` de la recette),
                                   écrite dans scripts/measured-spin.json
+  align  <cible qui culbute>      une orientation par photo, tirée de ses cratères, dans scripts/tumbler-poses.json ;
+                                  --scratch refait tout sans les poses publiées et dit l'écart (cf. `tumbler.py`)
+  map    <cible qui culbute>      sa carte, et le témoin de deux lots de photos indépendants
 """
 import argparse
 import math
@@ -21,9 +24,13 @@ import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Un seul fil d'algèbre par processus : dix processus qui en ouvrent seize chacun vont plusieurs fois moins vite.
+for threads in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(threads, "1")
 import numpy as np  # noqa: E402
 
 import posekit as pk  # noqa: E402
+import tumbler  # noqa: E402
 
 RECIPE = os.path.join(pk.ROOT, "scripts", "spice-pose-targets.json")
 
@@ -495,7 +502,7 @@ def cmd_texture(t, a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin"])
+    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align"])
     p.add_argument("target")
     p.add_argument("--model")
     p.add_argument("--poles", type=int, default=400)
@@ -504,6 +511,8 @@ def main():
     p.add_argument("--recipe", default=RECIPE, help="autre recette, pour falsifier une garde")
     p.add_argument("--tolerance", type=float, default=1.0, help="limb : écart toléré, pour cent")
     p.add_argument("--min-arc", type=float, default=90.0, help="limb : arc de bord minimal, degrés")
+    p.add_argument("--rounds", type=int, default=2, help="align : tours de recalage")
+    p.add_argument("--scratch", action="store_true", help="align : repart des seules photos et juge les poses publiées")
     p.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     a = p.parse_args()
     if a.command == "spin":
@@ -511,6 +520,9 @@ def main():
         cmd_spin({**t, "id": a.target}, a)
         return
     t = target(a.target, a.recipe)
+    if "tumbling" in t and a.command in ("align", "map"):
+        {"align": tumbler.cmd_align, "map": tumbler.cmd_map}[a.command](t, a)
+        return
     {"fetch": cmd_fetch, "search": cmd_search, "guard": cmd_guard, "truth": cmd_truth, "witness": cmd_witness, "map": cmd_map, "texture": cmd_texture, "limb": cmd_limb}[a.command](t, a)
 
 
