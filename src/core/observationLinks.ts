@@ -150,6 +150,24 @@ const byRelationThenDate = <
   (a.at ?? '9999').localeCompare(b.at ?? '9999');
 
 /** Les liens d'un CORPS : visites, sondes, événements, couches. */
+/** Rayons du corps entre lui et la caméra, pour montrer le côté photographié. */
+const SEEN_RADII = 5;
+
+/**
+ * À combien de rayons montrer le côté photographié : assez loin pour qu'un monde allongé (`extentRatio` : son point le plus
+ * éloigné, en rayons) tienne en entier dans le côté le plus étroit de l'écran, avec un dixième de marge.
+ */
+export function seenRadii(
+  extentRatio: number,
+  fovDeg: number,
+  aspect: number
+): number {
+  const half = Math.atan(
+    Math.tan((fovDeg * Math.PI) / 360) * Math.min(1, aspect)
+  );
+  return Math.max(SEEN_RADII, (1.1 * extentRatio) / Math.sin(half));
+}
+
 export function bodyLinks(
   body: string,
   data: ObservationData
