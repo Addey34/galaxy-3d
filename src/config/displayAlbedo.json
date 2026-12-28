@@ -16,7 +16,7 @@
     "mimas": 1.60765,
     "tethys": 2.02549,
     "dione": 1.57308,
-    "hyperion": 0.24032,
+    "hyperion": 0.24107,
     "miranda": 0.193,
     "ariel": 0.24762,
     "umbriel": 0.1919,
@@ -400,9 +400,9 @@
         "path": "nssdcaSatellites.hyperion.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
       },
-      "texture": "public/assets/textures/hyperion/hyperion_surface__cassini_iss_1k.jpg",
-      "textureMeanLuminance": 0.62416,
-      "gain": 0.24032
+      "texture": "public/assets/textures/hyperion/hyperion_surface__cassini_iss_motion_1k.jpg",
+      "textureMeanLuminance": 0.62222,
+      "gain": 0.24107
     },
     {
       "body": "uranus",

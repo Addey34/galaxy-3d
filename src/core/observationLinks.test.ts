@@ -6,7 +6,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
 import { CAMERA_SETTINGS } from '@/config/engine';
 import { SURFACE_SEEN_BY_BODY } from '@/config/colorNature';
-import { seenSideDay, seenSidePass } from '@/config/seenSide';
+import { SEEN_FROM_PROBE, seenSideDay, seenSidePass } from '@/config/seenSide';
 import craft from '@/registry/craft/models.json';
 import {
   bodyLinks,
@@ -160,6 +160,18 @@ describe('les relations, lues dans les fichiers livrés', () => {
           (l) => l.kind === 'seen'
         )
       ).toBe(false);
+  });
+
+  it('un corps qui culbute → un lien par passage de la sonde, vu d’elle, avant tout le reste', () => {
+    const shots = SEEN_FROM_PROBE.get('hyperion')!;
+    const links = bodyLinks('hyperion', { ...data, shots });
+    const first = links.slice(0, shots.at.length);
+    expect(first).toEqual(
+      shots.at.map((at) => ({ kind: 'seen', at, probe: 'cassini' }))
+    );
+    expect(
+      bodyLinks('hyperion', data).filter((l) => l.kind === 'seen')
+    ).toEqual([]);
   });
 
   it('le côté photographié tient en entier à l’écran, même un monde allongé sur un téléphone debout', () => {

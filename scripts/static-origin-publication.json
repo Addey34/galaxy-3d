@@ -266,14 +266,14 @@
       "sha256": "8a94f9f84a68c1868faeab522b19172af819a3acc5e0c4a76785f68679fa6753"
     },
     {
-      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_1k.jpg",
-      "bytes": 59545,
-      "sha256": "10ec69f8ecf33293ed4d47a86ccbc9005f551325c398f0d7c485a132814c9a02"
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_motion_1k.jpg",
+      "bytes": 58105,
+      "sha256": "f608c57c4c930125838ca4002a9480152e2160f0d1e4037c6f9487fcc42bccc8"
     },
     {
-      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_2k.jpg",
-      "bytes": 152304,
-      "sha256": "f20f83802cb36db0cf89ad54a758649682f7c22359b0ca8d6a61a3a4ba15ed1f"
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_motion_2k.jpg",
+      "bytes": 148803,
+      "sha256": "dc3efc0e69edfbd86ed5198687f10348c99073162f0af8a4ab1c6ebf29eda063"
     },
     {
       "path": "assets/textures/nix/nix_surface__nh_lorri_1k.jpg",
@@ -766,6 +766,18 @@
       "bytes": 75613,
       "sha256": "37fa90f855471f63029608defb49f082606e81a274461e866077795f1bb4ec57",
       "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_1k.jpg",
+      "bytes": 59545,
+      "sha256": "10ec69f8ecf33293ed4d47a86ccbc9005f551325c398f0d7c485a132814c9a02",
+      "commit": "11d0d73897403c775951f4d3dadcc4b34972ca8c"
+    },
+    {
+      "path": "assets/textures/hyperion/hyperion_surface__cassini_iss_2k.jpg",
+      "bytes": 152304,
+      "sha256": "f20f83802cb36db0cf89ad54a758649682f7c22359b0ca8d6a61a3a4ba15ed1f",
+      "commit": "11d0d73897403c775951f4d3dadcc4b34972ca8c"
     }
   ],
   "replace": [

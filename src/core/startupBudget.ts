@@ -413,6 +413,11 @@ export interface BootDynamicChunk {
  */
 export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
+    chunk: 'hyperionTumble',
+    reason:
+      "les orientations d'Hypérion pendant ses deux périodes mesurées (2026-12-28), une toutes les six heures : importées par `ui/tumbleBlock` quand la fiche d'Hypérion s'ouvre, pour ce corps seul. Jamais au démarrage.",
+  },
+  {
     chunk: 'textureCancellation',
     reason:
       "le transport ANNULABLE d'une texture (prototype GAL-TEXTURE-CANCELLATION-001) : suivi des demandeurs d'une requête partagée et lecture `fetch` + URL d'objet, importés par `TextureSystem.loadTexture` à la première requête de LOD portant un signal. Jamais au démarrage.",

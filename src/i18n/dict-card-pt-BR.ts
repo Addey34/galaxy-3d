@@ -876,6 +876,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'obs.bodyMission': '{body}: alvo da missão',
   'obs.bodyMissionFrom': '{body}: junto a este corpo desde {date}',
   'obs.seen': 'Ver o lado que a sonda fotografou, iluminado como em {date}',
+  'obs.seenFrom': 'Ver como a {probe} viu em {date}',
   'obs.inspect': 'Inspecionar {probe} em 3D',
   'obs.event': 'Próximo evento: {event}, em {date}',
   'obs.satellites': 'Mostrar os satélites em órbita',
@@ -920,6 +921,13 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.assistedRings': 'Clarear os anéis ({gain} vezes)',
   'bi.shapeOrigin.faintRings':
     'Vistos de frente, seus dois anéis barram menos de 1% da luz que os atravessa, e a imagem os mostra assim: quase invisíveis. Esta ajuda de instrumento os clareia. A claridade da sua poeira não foi medida: supõe-se que seja tão escura quanto o solo de Quaoar. Uma parte do anel externo é muito mais densa, mas não se sabe onde ela está hoje nem qual é o seu comprimento: ela não é desenhada.',
+  // Un corps qui culbute (`ui/tumbleBlock`).
+  'tb.title': 'A sua orientação',
+  'tb.period': 'de {from} a {to}',
+  'tb.known':
+    'Nesta data, {body} mostra a sua face verdadeira, com margem de menos de dez graus: a Galaxy calculou o seu movimento a partir das fotos da Cassini e da atração de Saturno e de Titã.',
+  'tb.unknown':
+    '{body} gira de forma caótica: a sua orientação nesta data não é conhecida, e a face mostrada é arbitrária. A Galaxy conhece a sua orientação verdadeira {periods}.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'Aspecto do solo',
   'im.measured': 'Cor medida',

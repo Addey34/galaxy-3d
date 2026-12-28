@@ -1145,8 +1145,20 @@
         "spinAxis": [1, 0, 0],
         "enterScore": 7,
         "mapScore": 5,
+        "motion": {
+          "$comment": "Deux longues périodes que la mécanique relie (`motion`, cf. scripts/spice-pose/motion.py). `leave` : les deux photos de juillet 2007, lointaines ; des orientations tirées au hasard leur vont aussi bien que la prédiction (11,9 contre 12,1), elles ne prouvent donc rien. Masses de Saturne et de Titan, km3/s2 : éphéméride SAT441 du JPL.",
+          "center": "699",
+          "centerGm": 37931206.23,
+          "pulls": { "606": 8978.1371 },
+          "spans": [["2005-04-15", "2007-09-15"], ["2010-08-15", "2012-01-15"], ["2015-05-15", "2015-06-15"], ["2016-08-08", "2016-09-05"]],
+          "arcs": [["2005-06-01T00:00:00Z", "2007-03-01T00:00:00Z"], ["2010-11-01T00:00:00Z", "2011-10-01T00:00:00Z"]],
+          "leave": ["N1563883844", "N1563889253"],
+          "toleranceDeg": 5,
+          "marginDays": 60,
+          "stepHours": 6
+        },
         "names": {
-          "$comment": "Les cinq noms de l'UAI, lus sur les deux photos de Cassini que l'USGS legende (hyperion.pdf). Les deux photos ont ete retrouvees dans l'archive (ressemblance 0,85 et 0,89) et chaque nom y est releve au pixel. Les coordonnees publiees viennent de Voyager (1982) : trois crateres sur cinq s'y retrouvent a un degre pres par une seule rotation, Helios et la crete non.",
+          "$comment": "Les cinq noms de l'UAI, lus sur les deux photos de Cassini que l'USGS legende (hyperion.pdf). Les deux photos ont ete retrouvees dans l'archive (ressemblance 0,85 et 0,89) et chaque nom y est releve au pixel. Les coordonnees publiees viennent de Voyager (1982) : trois crateres sur cinq s'y retrouvent a un degre et demi pres par une seule rotation, Helios et la crete non.",
           "source": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/hyperion.pdf",
           "places": {
             "Bahloo": { "photo": "N1506381083", "line": 627, "sample": 722 },

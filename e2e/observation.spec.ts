@@ -15,6 +15,16 @@ const satellites = readFileSync(
   'utf8'
 );
 
+/** Le relevé des photos d'Hypérion : la direction de Cassini à l'instant de chacune. */
+const POSES = JSON.parse(
+  readFileSync(
+    new URL('../scripts/tumbler-poses.json', import.meta.url),
+    'utf8'
+  )
+) as {
+  'hyperion-cassini': { photos: Record<string, { probe: number[] }> };
+};
+
 test.beforeEach(async ({ page }) => {
   await blockExternalNetwork(page);
   await page.route('**/satellites/elements.json', (route) =>
@@ -138,6 +148,44 @@ test('Umbriel → le côté photographié : la date du passage, figée, et la ca
     .poll(() => param(page, 'date')?.slice(0, 10), { timeout: 60_000 })
     .toBe('2026-12-25');
   await expect.poll(() => param(page, 'mode')).not.toBe('explo');
+});
+
+test('Hypérion → vue de Cassini à l’instant d’une photo : la fiche dit alors que sa face est la vraie', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(240_000);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 800, height: 450 });
+  await boot(page, 'body=hyperion&date=2026-12-25T00:00:00Z&mode=explo');
+  const face = page.locator('#tumble p');
+  await expect(face).toContainText('is not known', { timeout: 30_000 });
+  const seen = action(page, 'seen', /September 25, 2005/);
+  await expect(seen).toHaveText('See it as Cassini did on September 25, 2005');
+  await seen.click();
+  await expect
+    .poll(() => param(page, 'date'), { timeout: 60_000 })
+    .toBe('2005-09-25T21:21:16Z');
+  await expect(face).toContainText('shows its true face', { timeout: 30_000 });
+
+  // Cassini vue d'Hypérion ce jour-là, dans le relevé de la photo (repère J2000 équatorial), amenée dans l'écliptique.
+  const [x, y, z] = POSES['hyperion-cassini'].photos['N1506376183']!.probe as [
+    number,
+    number,
+    number,
+  ];
+  const tilt = ((84381.448 / 3600) * Math.PI) / 180;
+  const east = y * Math.cos(tilt) + z * Math.sin(tilt);
+  const expected = 90 + (Math.atan2(east, x) * 180) / Math.PI;
+  const gap = async (): Promise<number> => {
+    await page.locator('#share-btn').click();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    const az = Number(new URL(link).searchParams.get('az') ?? NaN);
+    return Math.abs(((((az - expected) % 360) + 540) % 360) - 180);
+  };
+  await expect
+    .poll(gap, { timeout: 60_000, intervals: [2_000] })
+    .toBeLessThan(2);
 });
 
 test('Pluton → inspection 3D de New Horizons, par la commande existante', async ({

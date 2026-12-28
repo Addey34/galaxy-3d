@@ -371,15 +371,15 @@
     {
       "body": "hyperion",
       "layer": "surface",
-      "edition": "cassini_iss",
+      "edition": "cassini_iss_motion",
       "shipped": [
         "1k",
         "2k"
       ],
       "detail": {
-        "2k": 0.00725
+        "2k": 0.00639
       },
-      "bytes": 211849
+      "bytes": 206908
     },
     {
       "body": "iapetus",

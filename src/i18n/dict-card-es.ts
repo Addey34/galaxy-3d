@@ -880,6 +880,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'obs.bodyMission': '{body}: objetivo de la misión',
   'obs.bodyMissionFrom': '{body}: junto a este cuerpo desde el {date}',
   'obs.seen': 'Ver el lado que fotografió la sonda, iluminado como el {date}',
+  'obs.seenFrom': 'Verla como {probe} el {date}',
   'obs.inspect': 'Inspeccionar {probe} en 3D',
   'obs.event': 'Próximo evento: {event}, el {date}',
   'obs.satellites': 'Mostrar los satélites en órbita',
@@ -924,6 +925,13 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.assistedRings': 'Aclarar los anillos ({gain} veces)',
   'bi.shapeOrigin.faintRings':
     'Vistos de frente, sus dos anillos detienen menos del 1 % de la luz que los atraviesa, y la imagen los muestra así: casi invisibles. Esta ayuda de instrumento los aclara. La claridad de su polvo no se ha medido: se supone tan oscuro como el suelo de Quaoar. Una parte del anillo exterior es mucho más densa, pero no se sabe dónde está hoy ni cuánto mide: no se dibuja.',
+  // Un corps qui culbute (`ui/tumbleBlock`).
+  'tb.title': 'Su orientación',
+  'tb.period': 'del {from} al {to}',
+  'tb.known':
+    'En esta fecha, {body} muestra su cara real, con un margen de menos de diez grados: Galaxy ha calculado su movimiento a partir de las fotos de Cassini y de la atracción de Saturno y de Titán.',
+  'tb.unknown':
+    '{body} da tumbos de forma caótica: su orientación en esta fecha no se conoce y la cara que se muestra es arbitraria. Galaxy conoce su orientación real {periods}.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'Aspecto del suelo',
   'im.measured': 'Color medido',

@@ -33,7 +33,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
 import { craftModelById, CRAFT_MODELS } from '@/config/craftModels';
 import { CAMERA_SETTINGS } from '@/config/engine';
-import { seenSideDay, seenSidePass } from '@/config/seenSide';
+import { SEEN_FROM_PROBE, seenSideDay, seenSidePass } from '@/config/seenSide';
 import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -118,6 +118,7 @@ export function setupObservationBlock(
     phases: PHASES,
     nextEvent: nextEventFor(body),
     seen: seenOf(body),
+    shots: SEEN_FROM_PROBE.get(body) ?? null,
   });
 
   const seenOf = (body: string): ObservationData['seen'] => {
@@ -185,12 +186,13 @@ export function setupObservationBlock(
   };
 
   /**
-   * Le côté qu'une sonde a photographié : la date de son passage, lecture figée, puis la caméra du côté du Soleil. L'ordre
+   * Le côté qu'une sonde a photographié : la date de son passage, lecture figée, puis la caméra du côté du Soleil, ou de la
+   * sonde (`from`) quand la scène sait tourner le corps comme il l'était à cet instant. L'ordre
    * compte : la direction du Soleil n'est la bonne qu'une fois la date APPLIQUÉE (un saut attend ses octets) et le vol fini.
    * Abandonné si le visiteur part ailleurs, revient, ou choisit un autre corps entre-temps.
    */
   const guard = createStaleGuard();
-  const showSeenSide = (body: string, atIso: string): void => {
+  const showSeenSide = (body: string, atIso: string, from = 'sun'): void => {
     const camera = api.cameraSystem;
     actions.pause();
     leave(atIso);
@@ -211,7 +213,7 @@ export function setupObservationBlock(
       // Le passage d'Éduc à Explo glisse : la distance se pose une fois l'échelle atteinte.
       if (camera.isFlying || om.scaleMorph < 0.999) return;
       off();
-      camera.viewFromBody('sun');
+      camera.viewFromBody(from);
       // Le champ de repos, pas celui du zoom optique : ce que le visiteur a grossi reste grossi.
       const { focusFov } = CAMERA_SETTINGS;
       const extent = EXTENTS.get(body) ?? 1;
@@ -277,8 +279,13 @@ export function setupObservationBlock(
         case 'seen':
           out.push(
             button(
-              t('obs.seen', { date: day(link.at) }),
-              () => showSeenSide(current, link.at),
+              link.probe
+                ? t('obs.seenFrom', {
+                    probe: bodyDisplayName(link.probe),
+                    date: day(link.at),
+                  })
+                : t('obs.seen', { date: day(link.at) }),
+              () => showSeenSide(current, link.at, link.probe),
               'seen'
             )
           );

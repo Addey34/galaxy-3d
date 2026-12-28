@@ -899,6 +899,7 @@ export const cardEn = {
   'obs.bodyMission': '{body}: mission target',
   'obs.bodyMissionFrom': '{body}: at this body from {date}',
   'obs.seen': 'See the side the probe photographed, lit as on {date}',
+  'obs.seenFrom': 'See it as {probe} did on {date}',
   'obs.inspect': 'Inspect {probe} in 3D',
   'obs.event': 'Next event: {event}, {date}',
   'obs.satellites': 'Show the satellites in orbit',
@@ -943,6 +944,13 @@ export const cardEn = {
   'bi.shapeOrigin.assistedRings': 'Brighten the rings ({gain} times)',
   'bi.shapeOrigin.faintRings':
     'Seen face-on, its two rings block less than 1% of the light that crosses them, and the picture shows them that way: almost invisible. This instrument aid brightens them. How bright their dust is has not been measured: it is assumed to be as dark as the ground of Quaoar. One stretch of the outer ring is much denser, but nobody knows where it is today or how long it is, so it is not drawn.',
+  // Un corps qui culbute (`ui/tumbleBlock`).
+  'tb.title': 'Which way it is turned',
+  'tb.period': 'from {from} to {to}',
+  'tb.known':
+    'On this date, {body} shows its true face, to within ten degrees: Galaxy worked out its motion from Cassini’s photographs and from the pull of Saturn and Titan.',
+  'tb.unknown':
+    '{body} tumbles chaotically: which way it was turned on this date is not known, and the side shown is arbitrary. Galaxy knows its true orientation {periods}.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'The ground',
   'im.measured': 'Measured colour',

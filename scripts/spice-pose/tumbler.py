@@ -707,10 +707,11 @@ def cmd_map(t, a):
     names = {short(n): n for n in t["images"]}
     poses = json.load(open(POSES))[t["id"]]["photos"]
     with pool(t, a.jobs) as ex:
-        # Un passage dont AUCUNE photo ne se confirme sur la carte des autres n'est pas dessiné : sa place n'est pas prouvée.
+        # Un passage dont AUCUNE photo ne se confirme sur la carte des autres n'est pas dessiné : sa place n'est pas prouvée. Celui
+        # qu'une trajectoire relie aux autres (`motion.py`) l'est : elle retrouve son orientation sans ses photos.
         when = dict(ex.map(_when, [names[n] for n in poses]))
         best = {n: max(q["craters"] for m, q in poses.items() if abs(when[m] - when[n]) < 5 * 86400) for n in poses}
-        out = sorted(n for n in poses if best[n] < t["tumbling"]["mapScore"])
+        out = sorted(n for n, p in poses.items() if best[n] < t["tumbling"]["mapScore"] and "offMotionDeg" not in p)
         print(f"passages non confirmés, laissés de côté : {', '.join(out) or 'aucun'}")
         poses = {n: p for n, p in poses.items() if n not in out}
         jobs = [(names[n], pk.bmat(*p["pose"]).tolist(), p["shiftPx"]) for n, p in poses.items()]
