@@ -3765,6 +3765,66 @@
           "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
+      },
+      "pallas": {
+        "naifId": 2000002,
+        "system": null,
+        "damitModel": 4395,
+        "rotation": {
+          "poleRaDeg": [
+            44
+          ],
+          "poleDecDeg": [
+            1
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 41.7,
+          "pmRateDegPerDay": 1105.818241,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "hygiea": {
+        "naifId": 2000010,
+        "system": null,
+        "damitModel": 4392,
+        "rotation": {
+          "poleRaDeg": [
+            319
+          ],
+          "poleDecDeg": [
+            -46
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 116.5,
+          "pmRateDegPerDay": 624.928069,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "psyche": {
+        "naifId": 2000016,
+        "system": null,
+        "damitModel": 1806,
+        "rotation": {
+          "poleRaDeg": [
+            37
+          ],
+          "poleDecDeg": [
+            4
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 267.8,
+          "pmRateDegPerDay": 2059.129427,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
       }
     }
   },

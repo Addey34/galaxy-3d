@@ -843,6 +843,88 @@ const NAIF_TARGET = JSON.parse(
 ).naifRotation;
 
 /**
+ * La rotation que DAMIT publie avec un modèle de forme, dans le repère de CE modèle (`naifRotation.damit` des cibles). Le fichier joint
+ * est recopié tel quel, après deux contrôles : la page du modèle nomme bien cet astéroïde, et l'autre fichier du même modèle
+ * (pôle écliptique, période, instant de phase nulle) décrit la même orientation, aux arrondis de la période près.
+ */
+async function damitRotation() {
+  const { url, bodies } = NAIF_TARGET.damit;
+  const cells = async (path) =>
+    (await get(url + path)).text.trim().split(/\s+/).map(Number);
+  const D = Math.PI / 180;
+  const out = {};
+  for (const [body, { naifId, model, expect, iau }] of Object.entries(bodies)) {
+    const page = (await get(`${url}asteroid_models/view/${model}`)).text;
+    if (!collapse(page).includes(`Model ${model} - ${expect}`))
+      throw new Error(`DAMIT : le modèle ${model} n'est pas ${expect}`);
+    const [ra, dec, rate, epoch, pm] = await cells(iau);
+    const [lambda, beta, hours, zero, phase] = await cells(
+      `generated_files/open/AsteroidModel/${model}/spin.txt`
+    );
+    if (epoch !== 2451545 || ![ra, dec, rate, pm, phase].every(Number.isFinite))
+      throw new Error(`DAMIT : rotation de ${body} illisible`);
+    // Rz(λ)·Ry(90° − β), puis l'écliptique ramenée à l'équateur : les axes Z et X du modèle à la phase nulle.
+    const eps = (84381.448 / 3600) * D;
+    const equatorial = (longitude, latitude) => {
+      const [x, y, z] = [
+        Math.cos(latitude * D) * Math.cos(longitude * D),
+        Math.cos(latitude * D) * Math.sin(longitude * D),
+        Math.sin(latitude * D),
+      ];
+      return [
+        x,
+        y * Math.cos(eps) - z * Math.sin(eps),
+        y * Math.sin(eps) + z * Math.cos(eps),
+      ];
+    };
+    const dot = (a, b) => a.reduce((sum, v, k) => sum + v * b[k], 0);
+    const pole = equatorial(lambda, beta);
+    const meridian = equatorial(lambda, beta - 90);
+    const poleRa = Math.atan2(pole[1], pole[0]);
+    const node = [-Math.sin(poleRa), Math.cos(poleRa), 0];
+    const ahead = [
+      pole[1] * node[2] - pole[2] * node[1],
+      pole[2] * node[0] - pole[0] * node[2],
+      pole[0] * node[1] - pole[1] * node[0],
+    ];
+    const days = 2451545 - zero;
+    const turned = (360 * 24 * days) / hours + phase;
+    const expected =
+      Math.atan2(dot(ahead, meridian), dot(node, meridian)) / D + turned;
+    const off = Math.abs(((((expected - pm) % 360) + 540) % 360) - 180);
+    // La période est écrite à un demi-dernier chiffre près, et cet écart s'accumule tour après tour.
+    const digits = String(hours).split('.')[1]?.length ?? 0;
+    const allowed = 1.5 + Math.abs((turned / hours) * 0.5 * 10 ** -digits);
+    const given = [
+      Math.cos(dec * D) * Math.cos(ra * D),
+      Math.cos(dec * D) * Math.sin(ra * D),
+      Math.sin(dec * D),
+    ];
+    if (off > allowed || dot(pole, given) < Math.cos(D))
+      throw new Error(
+        `DAMIT : les deux fichiers de ${body} se contredisent (${off.toFixed(1)}° de méridien)`
+      );
+    out[body] = {
+      naifId,
+      system: null,
+      damitModel: model,
+      rotation: {
+        poleRaDeg: [ra],
+        poleDecDeg: [dec],
+        nutPrecRa: null,
+        nutPrecDec: null,
+        nutPrecPm: null,
+        pmDeg: pm,
+        pmRateDegPerDay: rate,
+        pmQuadDegPerDay2: 0,
+      },
+      radiiKm: null,
+    };
+  }
+  return out;
+}
+
+/**
  * Coefficients de rotation publiés par le noyau PCK générique de NAIF, qui est la forme lisible
  * par une machine du rapport du groupe de travail de l'UAI sur les éléments de rotation. On
  * relève les COEFFICIENTS, jamais un pôle calculé : le pôle dépend de l'instant, et c'est
@@ -1014,6 +1096,7 @@ async function naifRotation() {
       radiiKm,
     };
   }
+  Object.assign(bodies, await damitRotation());
   return {
     url: NAIF_TARGET.url,
     retrieved: response.retrieved,

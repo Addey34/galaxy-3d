@@ -837,6 +837,8 @@ const naif = snapshot.naifRotation as unknown as {
       system: number | null;
       /** Le noyau d'une mission, quand le noyau générique ne connaît pas ce corps. */
       kernel?: string;
+      /** Le modèle de DAMIT d'où vient cette rotation, quand elle ne vient d'aucun noyau. */
+      damitModel?: number;
       rotation: {
         poleRaDeg: number[];
         poleDecDeg: number[];
@@ -1313,6 +1315,32 @@ function expected(
       return {
         values: [angleBetween(spin, normal)],
         tolerance: 0.0051 * D2R,
+        absolute: true,
+      };
+    }
+    case 'damit': {
+      // Le modèle de rotation publié avec le modèle de forme que la scène dessine.
+      const { damitModel, rotation } =
+        naif.bodies[name] ?? fail('corps absent du relevé DAMIT');
+      if (!p.citation?.startsWith(`DAMIT ${damitModel}, `))
+        fail('un autre modèle');
+      if (field === 'rotationPeriod')
+        return {
+          values: [(360 / rotation!.pmRateDegPerDay) * 24],
+          tolerance: 0.000005,
+          absolute: true,
+        };
+      if (field !== 'axialTilt') break;
+      const spin = equatorialToEcliptic(
+        spinAngularMomentum(
+          { ...rotation!, nutPrecRa: undefined, nutPrecDec: undefined },
+          [],
+          0
+        )
+      );
+      return {
+        values: [angleBetween(spin, orbitNormalOf(name, cfg).normal)],
+        tolerance: 0.051 * D2R,
         absolute: true,
       };
     }

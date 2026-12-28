@@ -8368,7 +8368,7 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
   lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy ; Bennu, Ryugu, Itokawa,
-  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions ; 67P, Tempel 1 et Arrokoth, 2026-12-28) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions ; 67P, Tempel 1, Arrokoth, Pallas, Hygie et Psyché, 2026-12-28) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
   `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
@@ -8442,6 +8442,18 @@ encore Tempel 1 avec l'axe de 2009 et Arrokoth avec celui de 2021.
 
 Limites : rien n'a suivi ces trois noyaux depuis leur dernière visite, leur face d'aujourd'hui est donc arbitraire, et les fiches le disent ; Tempel 1 accélérait
 aussi, à l'impact de Deep Impact en 2005 son méridien était 31° plus loin que le mouvement constant que la scène applique.
+
+**Pallas, Hygie et Psyché : la rotation publiée avec le modèle (2026-12-28).** Aucune sonde ne les a vus, mais DAMIT publie leur modèle de forme AVEC
+son axe, sa période et sa phase (`naifRotation.damit` des cibles). `facts:snapshot` recopie le fichier joint au modèle, `IAUspin`, et refuse si l'autre
+fichier, `spin.txt`, décrit une autre orientation.
+
+- **Le témoin.** `psychePhotos.test.ts` regarde le modèle livré depuis la Terre, à l'heure écrite sur cinq photos du VLT de 2018 : même contour, à 1 ou 2 % du
+  rayon, et l'angle qui convient le mieux est zéro (0,016 en moyenne, 0,056 au demi-tour, 0,118 au quart de tour). Pallas et Hygie partagent la base, le format
+  et la conversion, sans photo datée à leur opposer.
+- **La face d'aujourd'hui est la bonne** : à deux degrés près pour Psyché, une dizaine pour Hygie, dont la période est à 0,00005 h près.
+- **Un arrondi qui coûte cent degrés.** La page du modèle affiche l'instant de phase nulle au dixième de jour, plus d'un demi-tour de Psyché ; seul `spin.txt` le
+  donne en entier. Les photos ont montré l'écart avant que le fichier l'explique.
+- **Le noyau générique ne sert pas pour Pallas** : son taux s'écarte de celui de DAMIT de plus d'un tour entre 1951 et 2026.
 
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 
