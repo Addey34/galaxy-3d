@@ -8489,6 +8489,11 @@ du PDF et les pose sur le modèle livré : 92 % de la surface, à une vingtaine 
   hémisphère, vu presque d'au-dessus ; un anneau clair au sol et un reste d'assombrissement au bord du disque s'y confondent (`level_rings`).
 - **Le témoin de l'application** : `pallasMap.test.ts` prend la tache claire de l'image livrée et la retrouve à 2,5 et 6,5 km de sa place sur deux photos prises à
   trois semaines d'écart ; tournée de 15 degrés, elle en serait à plus de 50 km.
+- **Le contraste est celui des photos** : la planche imprime aussi l'écart entre photo et modèle, avec une échelle chiffrée. Sur les onze photos, elle rend la photo
+  imprimée proportionnelle à la lumière reçue, en partant de zéro (R² de 0,95 à 0,99).
+- **Psyché a été essayé et n'est pas livré.** Douze photos du même article (figure B.14) en couvrent 89 %, mais le sol n'y est pas prouvé : deux photos de faces
+  voisines ne s'accordent pas là où elles se recouvrent, le point le plus clair ne tombe à sa place que sur deux photos sur douze, et, face aux quatre régions que
+  Shepard et al. 2021 décrivent (Panthia, Meroe, deux taches), une carte en miroir fait mieux (0,33) que la bonne (0,21). À l'œil, la carte semblait confirmée.
 - **Hygie reste en teinte unie**, avec douze photos du même article : deux d'entre elles, datées à 1 h 38 d'écart, montrent un disque de 70 puis de 61 pixels.
   Une date imprimée au moins est fausse, et sa forme presque ronde ne permet pas de retrouver la bonne.
 
