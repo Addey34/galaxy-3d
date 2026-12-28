@@ -140,7 +140,7 @@ describe('les relations, lues dans les fichiers livrés', () => {
     expect(passes).toEqual({
       uranus: 5,
       neptune: 1,
-      pluto: 2,
+      pluto: 4,
       gaspra: 1,
       lutetia: 1,
       dinkinesh: 1,

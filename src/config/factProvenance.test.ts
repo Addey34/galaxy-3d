@@ -604,9 +604,7 @@ const ARTICLE_VALUES: Record<
   },
   'weaver-2016-pluto-moons': {
     styx: { axialTilt: { value: 91 * D2R, quote: PLUTO_MOON_TILTS } },
-    nix: { axialTilt: { value: 123 * D2R, quote: PLUTO_MOON_TILTS } },
     kerberos: { axialTilt: { value: 96 * D2R, quote: PLUTO_MOON_TILTS } },
-    hydra: { axialTilt: { value: 110 * D2R, quote: PLUTO_MOON_TILTS } },
   },
   'levison-2024-dinkinesh': {
     // La SBDB donne la masse du couple et, pour jour de Dinkinesh, le tour de sa lune : ces trois valeurs la remplacent.
@@ -1301,6 +1299,7 @@ function expected(
     }
     case 'naif-lucy-pck':
     case 'naif-rosetta-pck':
+    case 'naif-new-horizons-pck':
     case 'naif-pck': {
       const entry = naif.bodies[name] ?? fail('corps absent du relevé NAIF');
       // Chaque noyau est une source : son adresse finit par le nom du fichier relevé.

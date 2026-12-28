@@ -2772,7 +2772,7 @@ approchée, garde les mêmes rapports entre canaux du sombre au clair (`evenTint
 
 **Pourquoi une surface n'est pas une carte** (`illustrativeBasis` de la fiche de texture, copié dans `ILLUSTRATIVE_SURFACES`,
 confronté par `illustrativeSurfaces.test.ts`) : `drawn` (dessinée d'après des images), `imaged` (photographiée de près, mais Galaxy
-n'en a pas de carte scientifique : Halley, Hypérion, Protée, Nix, Hydra) ou `unresolved` (aucune sonde n'en a distingué le sol).
+n'en a pas de carte scientifique : Halley, Protée) ou `unresolved` (aucune sonde n'en a distingué le sol).
 Jusqu'au 2026-12-26 le badge affirmait le troisième cas pour toutes, ce qui était faux pour six d'entre elles.
 
 ## Relief mesuré — des hauteurs cuites hors ligne, jamais devinées
@@ -10155,12 +10155,21 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Sa place d'aujourd'hui est à un vingtième de tour près** : l'erreur sur la période s'accumule depuis 2019. La fiche le dit ; ne jamais en tirer la date d'un passage devant Makémaké.
 - **Sa taille est supposée** : 175 km si son sol renvoie 4 % de la lumière (Parker et al. 2016). La masse de Makémaké reste non publiée sur sa fiche, parce que les deux estimations ne s'accordent pas.
 
-**Les quatre petites lunes de Pluton** (2026-12-26). New Horizons les a photographiées de loin en juillet 2015. Leurs trois dimensions viennent de Porter et Canup (2023), qui citent Porter et al. (2021), sauf Styx, restée à celles de Weaver et al. (2016) ; leur axe et leur période viennent de Weaver et al. (`spinOf` et `shapeOf` du relevé, `imaged` dans `config/articleShapes.ts`).
+**Styx et Kerbéros, deux œufs** (2026-12-26). New Horizons les a photographiées de loin en juillet 2015. Les trois dimensions de Kerbéros viennent de Porter et Canup (2023), qui citent Porter et al. (2021), celles de Styx de Weaver et al. (2016) ; leur axe et leur période viennent de Weaver et al. (`spinOf` et `shapeOf` du relevé, `imaged` dans `config/articleShapes.ts`). Nix et Hydre étaient dessinées ainsi jusqu'au 2026-12-28.
 
-- **Hydre a changé de taille entre les deux articles** : 65 × 45 × 25 km en 2016, 52,0 × 36,5 × 29,3 depuis. Le témoin est le rayon du JPL sur sa fiche : seule la seconde rend ce volume.
 - **L'axe est publié deux fois** : une direction (dessinée) et un angle avec l'axe de Pluton (affiché sur la fiche). Ils s'écartent de 9 degrés au plus, dans la marge de 10 annoncée.
 - **La face montrée est arbitraire** : l'incertitude sur la période couvre plus d'un tour depuis 2015. Les deux lobes de Kerbéros ne sont pas dessinés.
 - **Elles étaient dites « en rotation chaotique »**, une hypothèse de 2015 que l'article cite avant de donner des périodes mesurées, et dessinées rondes, sur l'axe de Pluton. Cinq descriptions se trompaient ainsi : un test confronte maintenant celles de Styx, Nix, Kerbéros, du Soleil et d'Éris aux nombres de leur fiche (`config/factProvenance.test.ts`).
+
+**Nix et Hydre, leur vraie forme et leur vrai sol** (2026-12-28). L'auteur de leurs modèles de forme, Simon Porter, les a déposés sur figshare en 2021 (CC BY 4.0 selon DataCite), hors des archives du PDS où la recherche du 2026-09-29 s'était arrêtée. Les photos LORRI du survol y sont posées par `pnpm pose:spice map nix-newhorizons` et `hydra-newhorizons`.
+
+- **Deux axes publiés étaient faux, et les photos l'ont montré.** Weaver et al. (2016) impriment pour Nix une déclinaison de +42 degrés ; leur propre inclinaison de 123 degrés veut −42. Pour Hydre, leur pôle la faisait tourner à l'envers. Le noyau de la mission (`nh_pcnh_010.tpc`) rend les photos à 0,97 et plus, sans autre réglage que le pointage de la caméra ; les anciens axes, à 0,83 et 0,87. Un angle publié deux fois se confronte à lui-même, et un axe se confronte à une photo.
+- **Ce noyau redéfinit aussi Pluton et Charon** (méridiens déplacés de 1,45 degré). `facts:snapshot` n'en prend donc que le corps visé.
+- **Le fichier de Nix est au DOUBLE de sa taille** : 96,8 km de long pour 48,4 annoncés. D'où `--scale=0.5` dans la recette, et le rayon du catalogue pour témoin.
+- **La lune tient sur si peu de pixels que le pointage se cale à une fraction de pixel** (`pixelKm` de la recette : image recadrée et agrandie à 0,3 km par point avant la comparaison). Au pas entier du pixel, chaque vue tombait à 700 ou 900 m de sa voisine.
+- **39 % et 30 % du sol sont vus**, le reste est en teinte unie. Témoin : deux cartes faites de photos différentes se ressemblent à 0,72 et 0,80 en place, contre 0,28 et 0,31 au mieux décalées.
+- **La face d'aujourd'hui est arbitraire** : le noyau dit lui-même ne valoir qu'autour du survol. « Voir le côté photographié » mène au 14 juillet 2015.
+- **Le modèle d'Hydre penche de 14 degrés sur son axe d'inertie** : c'est l'axe mesuré qui est gardé (`MEASURED_POLE_FRAME`). La tache rouge de Nix n'est pas dessinée, LORRI photographie en noir et blanc.
 
 **Xiangliu, la lune de Gonggong** (2026-12-26). Kiss et al. (2019) publient six positions de Hubble, de 2009 à 2017, et DEUX orbites en miroir, sans pouvoir trancher tant que Gonggong n'aura pas avancé sur la sienne. `fitXiangliu` ajuste une ellipse aux six positions depuis chacun des deux plans publiés, et retombe sur les deux orbites de l'article (pôle à un degré et demi au plus, période à moins de 0,001 jour).
 

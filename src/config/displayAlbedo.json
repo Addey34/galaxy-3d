@@ -33,9 +33,9 @@
     "pluto": 1.62763,
     "charon": 0.81143,
     "styx": 0.49952,
-    "nix": 0.44925,
+    "nix": 0.3208,
     "kerberos": 0.4697,
-    "hydra": 0.62523,
+    "hydra": 0.50719,
     "eris": 0.99613,
     "dysnomia": 0.58517,
     "haumea": 1.00219,
@@ -613,9 +613,9 @@
         "path": "nssdca.plutoSmallMoons.bodies.nix.geometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
       },
-      "texture": "public/assets/textures/nix/nix_surface_1k.jpg",
-      "textureMeanLuminance": 0.62327,
-      "gain": 0.44925
+      "texture": "public/assets/textures/nix/nix_surface__nh_lorri_1k.jpg",
+      "textureMeanLuminance": 0.87281,
+      "gain": 0.3208
     },
     {
       "body": "kerberos",
@@ -637,9 +637,9 @@
         "path": "nssdca.plutoSmallMoons.bodies.hydra.geometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
       },
-      "texture": "public/assets/textures/hydra/hydra_surface_1k.jpg",
-      "textureMeanLuminance": 0.66376,
-      "gain": 0.62523
+      "texture": "public/assets/textures/hydra/hydra_surface__nh_lorri_1k.jpg",
+      "textureMeanLuminance": 0.81823,
+      "gain": 0.50719
     },
     {
       "body": "eris",

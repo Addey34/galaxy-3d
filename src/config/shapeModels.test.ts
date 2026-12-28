@@ -44,8 +44,13 @@ const DEFINED_AXIS_RATIO = 1.03;
  * ses axes d'inertie (`--principal`, livré jusque-là) rendait le drapé impossible et faisait
  * tourner le corps autour d'un axe calculé plutôt que mesuré, la moitié du modèle n'ayant été vue
  * qu'en basse résolution.
+ * Hydre (14,1°, 2026-12-28) : le pôle est celui que Porter et al. (2021) ajustent sur les photos avec la forme ; les photos le
+ * confirment, et un seul côté de la lune a été vu, donc l'axe d'inertie du modèle dépend d'un dos que personne n'a photographié.
  */
-const MEASURED_POLE_FRAME: Readonly<Record<string, number>> = { gaspra: 12 };
+const MEASURED_POLE_FRAME: Readonly<Record<string, number>> = {
+  gaspra: 12,
+  hydra: 15,
+};
 
 /**
  * MODÈLES DE FORME — ce que le contrat doit garantir.

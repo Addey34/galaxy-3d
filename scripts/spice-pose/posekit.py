@@ -268,7 +268,7 @@ def fits_label(path):
     """L'heure et la pose d'un FITS qui porte sa géométrie en tête (L'LORRI de Lucy, 2026-12-26), aux noms PDS3 que lit
     `geometry` : l'étiquette PDS4 voisine ne redit pas l'orientation."""
     with open(path, "rb") as f:
-        head = f.read(2880 * 16).decode("latin1")
+        head = f.read(2880 * 32).decode("latin1")
     cards = {}
     for o in range(0, len(head), 80):
         card = head[o : o + 80]
@@ -276,6 +276,9 @@ def fits_label(path):
             break
         if card[8:10] == "= ":
             cards.setdefault(card[:8].strip(), card[10:].split(" /")[0].strip().strip("'").strip())
+    if "SPCUTCAL" in cards:
+        # New Horizons date le MILIEU de la pose, en temps universel.
+        return dict(START_TIME=cards["SPCUTCAL"], EXPOSURE_DURATION="0 <s>")
     return dict(START_TIME=cards["STARTUTC"], EXPOSURE_DURATION=f"{cards['EXPTIME']} <s>")
 
 
@@ -755,6 +758,26 @@ def pointing_shift(scene, cam, B, g, image, b, maxshift_px, mask_no_data=False):
     return s[0] * b[0], s[1] * b[1]
 
 
+def close_up(cam, g, image, radius_km, pixel_km):
+    """Une petite lune ne fait que quelques dizaines de pixels : le calage à un pixel près y vaut plusieurs degrés. Rend l'image
+    découpée autour de la place prévue et suréchantillonnée pour qu'un pixel vaille au plus `pixel_km`, avec la caméra et la vue
+    qui vont avec. Aucun détail n'est ajouté : seuls le calage et la lecture deviennent fins (Nix et Hydre, 2026-12-28)."""
+    from scipy.ndimage import zoom
+
+    km = g["d"] / cam.ks
+    k = max(1, math.ceil(km / pixel_km))
+    v = g["R"] @ g["p"]
+    x = v @ cam.boresight
+    line = cam.lines / 2 + cam.kl * (v @ cam.line_axis) / x - g["window"][0]
+    samp = cam.samples / 2 + cam.ks * (v @ cam.sample_axis) / x - g["window"][1]
+    half = int(radius_km / km) + 24
+    l0, s0 = max(int(line) - half, 0), max(int(samp) - half, 0)
+    part = np.nan_to_num(image[l0 : int(line) + half, s0 : int(samp) + half])
+    big = zoom(part, k, order=3, grid_mode=True, mode="nearest") if k > 1 else part
+    near = Camera(cam.lines * k, cam.samples * k, cam.kl * k, cam.ks * k, cam.line_axis, cam.sample_axis, cam.boresight)
+    return near, dict(g, window=((g["window"][0] + l0) * k, (g["window"][1] + s0) * k), shape=big.shape), big, k
+
+
 def reflectance_samples(P, N, cam, B, g, image, shift, max_angle=70.0, spacing=0.1, limb_px=0, fill_shadows=False):
     """Pour chaque point du modèle vu ET éclairé dans cette image, sa latitude et sa longitude
     (repère du fichier, longitude Est), la réflectance corrigée de Lommel-Seeliger et le poids
@@ -952,6 +975,18 @@ def texture_fill(m, feather_cells):
     _, (iy, ix) = distance_transform_edt(~measured, return_indices=True)
     edge = m[iy, ix]
     return np.where(measured, m, w * edge + (1 - w) * mean)
+
+
+def ground_smooth(m, step, deg):
+    """Adoucit une texture sur `deg` degrés AU SOL, le même partout : vers les pôles les cases se resserrent et chacune garde le
+    bruit de ses quelques points. À choisir sous la finesse des photos."""
+    from scipy.ndimage import gaussian_filter1d
+
+    out = gaussian_filter1d(m, deg / step, axis=0, mode="nearest")
+    for i in range(len(out)):
+        lat = math.radians(90 - (i + 0.5) * step)
+        out[i] = gaussian_filter1d(out[i], min(deg / step / math.cos(lat), out.shape[1] / 6), mode="wrap")
+    return out
 
 
 def detail_texture(albedo, mosaic, step, sigma_deg=1.5, feather_deg=2.0, clip=(0.6, 1.4), edge_deg=0.0):

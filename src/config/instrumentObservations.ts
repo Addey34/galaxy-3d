@@ -221,6 +221,8 @@ export const INSTRUMENT_OBSERVATIONS: readonly InstrumentObservationLink[] = [
   link('titan-surface', 'cassini', CASSINI_ISS, 'Cassini ISS'),
   link('charon-surface', 'new-horizons', NH_CAMERAS, 'LORRI/MVIC'),
   link('arrokoth-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
+  link('nix-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
+  link('hydra-surface', 'new-horizons', ['nh.lorri'], 'New Horizons LORRI'),
   link('lutetia-surface', 'rosetta', ['ro.osinac'], 'OSINAC'),
   link('dinkinesh-surface', 'lucy', ['lucy.llorri'], "L'LORRI"),
   link('hyperion-surface', 'cassini', ['issna.co'], 'Cassini Imaging Science'),

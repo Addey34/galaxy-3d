@@ -32,15 +32,14 @@ export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
     // Miranda en est SORTIE le 2026-10-06 : carte fabriquée depuis les images Voyager 2 calibrées
     // et corrigées du PDS (nœud Ring-Moon), hémisphère sud seul. Ariel et Titania le 2026-10-07, Umbriel et Obéron le 2026-12-25, même chaîne.
     // Hypérion en est SORTI le 2026-12-28 : carte faite de cinquante-quatre photos de Cassini, chacune posée à sa propre orientation.
+    // Nix et Hydre le même jour : photos de New Horizons posées sur leurs modèles de forme (Porter 2021).
     ['halley', 'imaged'],
     ['pallas', 'unresolved'],
     ['hygiea', 'unresolved'],
     ['amalthea', 'drawn'],
     ['proteus', 'imaged'],
     ['styx', 'unresolved'],
-    ['nix', 'imaged'],
     ['kerberos', 'unresolved'],
-    ['hydra', 'imaged'],
   ]);
 
 /** Vrai si la surface affichée du corps est illustrative (pas une mosaïque fidèle). */

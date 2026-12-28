@@ -3294,14 +3294,50 @@
       },
       "nix": {
         "naifId": 902,
-        "system": 9,
-        "rotation": null,
+        "system": null,
+        "kernel": "nh_pcnh_010.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            349.1,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -37.7,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 243.5722888,
+          "pmRateDegPerDay": 197.01579,
+          "pmQuadDegPerDay2": 0
+        },
         "radiiKm": null
       },
       "hydra": {
         "naifId": 903,
-        "system": 9,
-        "rotation": null,
+        "system": null,
+        "kernel": "nh_pcnh_010.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            68.9,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            4.7,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 57.0724592,
+          "pmRateDegPerDay": 837.76066574,
+          "pmQuadDegPerDay2": 0
+        },
         "radiiKm": null
       },
       "kerberos": {
@@ -6751,29 +6787,6 @@
       ],
       "shapeOf": [
         {
-          "body": "nix",
-          "radiiKm": [
-            24.2,
-            16.9,
-            15.7
-          ],
-          "imaged": true,
-          "occultation": {
-            "seenAt": "2015-07-14"
-          },
-          "rotation": {
-            "poleRaDeg": [
-              350
-            ],
-            "poleDecDeg": [
-              42
-            ],
-            "pmDeg": 0,
-            "pmRateDegPerDay": 196.82886823,
-            "pmQuadDegPerDay2": 0
-          }
-        },
-        {
           "body": "kerberos",
           "radiiKm": [
             9.5,
@@ -6794,29 +6807,6 @@
             ],
             "pmDeg": 0,
             "pmRateDegPerDay": 67.79661017,
-            "pmQuadDegPerDay2": 0
-          }
-        },
-        {
-          "body": "hydra",
-          "radiiKm": [
-            26,
-            18.25,
-            14.65
-          ],
-          "imaged": true,
-          "occultation": {
-            "seenAt": "2015-07-14"
-          },
-          "rotation": {
-            "poleRaDeg": [
-              257
-            ],
-            "poleDecDeg": [
-              -24
-            ],
-            "pmDeg": 0,
-            "pmRateDegPerDay": 838.18393481,
             "pmQuadDegPerDay2": 0
           }
         }

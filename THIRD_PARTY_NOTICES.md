@@ -58,6 +58,11 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    Node) onto its shape model, measuring the orientation of the tumbling moon on each image. The uniform tint
    comes from three colour filters of the same camera.
 
+   `nix` and `hydra` (2026-12-28) have no published map either: this project projected eleven and six images of
+   the New Horizons LORRI camera (`NHPELO_2001`, NASA/Johns Hopkins APL/SwRI, NASA PDS Ring-Moon Systems Node)
+   onto their shape models (below), in the mission's own body frame. 39 % and 30 % of their ground was seen; the
+   rest is the mean tone.
+
    **Exception within this group: `itokawa` (since 2026-10-04) and `gaspra` (since 2026-10-05)**
    carry the global photomosaics of the Stooke Small Bodies Maps V2.0 (JAXA Hayabusa AMICA images for
    Itokawa, NASA Galileo SSI images for Gaspra, reprojected by P. Stooke), archived by NASA PDS.
@@ -166,8 +171,8 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    (`scripts/generate-procedural-textures.mjs`: seeded fractal noise, synthetic craters/basins/
    ice-patches parameterized from each body's real published data, no external image involved)
    for bodies that have never been imaged well enough for a global mosaic to exist:
-   `proteus`, `styx`, `nix`, `kerberos`, `hydra` (imaged by
-   Voyager 2 / Galileo / New Horizons, but only partially or at too low a resolution for a
+   `proteus`, `styx`, `kerberos` (imaged by
+   Voyager 2 / New Horizons, but only partially or at too low a resolution for a
    controlled global mosaic; see each body's provenance file for the specific
    coverage limit), plus `pallas` and `hygiea` (2026-08-27: replaced their previous asset, whose
    community-sourced licence was unconfirmed and likely CC BY-NC-SA, incompatible with
@@ -285,6 +290,16 @@ level: the 2° source grid holds about 32,400 triangles of real information.
   inertia computed at uniform density: Stooke's Galileo photomosaic, draped on it since
   2026-10-05, was projected in that frame. Until that date it was rotated into its principal axes
   and carried a uniform colour at its albedo.
+
+`public/assets/models/nix/nix_shape_{1k,2k}.glb` and `public/assets/models/hydra/hydra_shape_{1k,2k}.glb`:
+Nix and Hydra, moons of Pluto (2026-12-28).
+
+- **Source**: S. Porter (2021), *Shape Model of Nix* (<https://doi.org/10.6084/m9.figshare.12779948.v1>) and
+  *Shape Model of Hydra* (<https://doi.org/10.6084/m9.figshare.12779975.v1>), figshare, deposited by their author.
+- **Licence**: Creative Commons Attribution 4.0 (CC BY 4.0), as registered with DataCite for both DOIs.
+- **Data credit**: NASA/Johns Hopkins APL/SwRI New Horizons LORRI; shape models by Simon Porter.
+- **Modification (stated as required)**: decimated for the web and rotated so that the pole lies on +Y. The file
+  of Nix is written at twice the size its author gives (96.8 km for a published 48.4 km): it is halved.
 
 `public/assets/models/mathilde/mathilde_shape_{1k,2k}.glb`: asteroid (253) Mathilde, from a
 3° grid of about 14,400 triangles.

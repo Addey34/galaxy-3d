@@ -27,6 +27,8 @@
  * Maps, and Bond Albedo Maps for **Pluto and Charon** ». Ni Hydra, ni Nix, ni Kerberos, ni Styx.
  * Le premier essai avait rendu un HTTP 403, qui est un blocage d'agent et NON une absence :
  * conclure dessus aurait été la faute que le lot 28 a apprise sur Nature.
+ * COMPLÉTÉ le 2026-12-28 : l'auteur des modèles de Nix et d'Hydre les a déposés lui-même sur figshare, hors du PDS. Ils sont livrés.
+ * Pour Kerbéros et Styx il n'y a rien : New Horizons ne les a vues que sur dix et cinq pixels de large.
  */
 
 /** Pourquoi un corps n'a pas de modèle de forme. Une raison par CAUSE, jamais une phrase libre. */
@@ -111,8 +113,7 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   { body: 'enceladus', radiusKm: 252.1, reason: 'no-published-mesh' },
   { body: 'miranda', radiusKm: 235.8, reason: 'no-published-mesh' },
   { body: 'nereid', radiusKm: 170, reason: 'no-published-mesh' },
-  { body: 'hydra', radiusKm: 18.5, reason: 'mission-derived-set-excludes-it' },
-  { body: 'nix', radiusKm: 18, reason: 'mission-derived-set-excludes-it' },
+  // Nix et Hydre sont sorties d'ici le 2026-12-28 : leurs modèles sont sur figshare (Porter 2021), pas au PDS.
   { body: 'kerberos', radiusKm: 6, reason: 'mission-derived-set-excludes-it' },
   { body: 'styx', radiusKm: 5.2, reason: 'mission-derived-set-excludes-it' },
   // Les cibles de missions entrées au catalogue le 2026-10-04. Rayons LUS des fiches (diamètre
@@ -234,6 +235,8 @@ export const SHAPE_COLLECTIONS_SEARCHED: readonly string[] = [
   'pdssbn.astro.umd.edu/holdings/ (index entier), NH plutosystem_geophysics (dtm, albedo, mosaic), NAIF Lucy dsk/',
   // 2026-12-23, pour Torifune : /pub/hayabusa2/ de DARTS (shape/ et paper/), Ryugu seul ; DAMIT, table `asteroids` relue.
   'data.darts.isas.jaxa.jp/pub/hayabusa2/ (shape/, paper/)',
+  // 2026-12-28 : les dépôts des auteurs. Nix (12779948) et Hydre (12779975) de Simon Porter, CC BY 4.0 selon DataCite.
+  'figshare (dépôts de Simon Porter : Shape Model of Nix, Shape Model of Hydra)',
 ];
 
 /** Ce qu'on dit d'un manque, en une ligne, pour l'inventaire. */

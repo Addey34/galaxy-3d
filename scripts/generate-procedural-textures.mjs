@@ -339,39 +339,11 @@ const BODIES = [
     albedoVariation: 0.08,
     heightContrast: 0.35,
   },
-  // Showalter et al. 2015 : une tache rougeâtre autour d'un cratère d'impact identifié sur Nix,
-  // contrastant avec le reste de la surface (grise, dominée par la glace d'eau) — seule feature
-  // de couleur distincte parmi les 4 petites lunes, rendue comme un unique patch rougeâtre.
-  {
-    name: 'nix',
-    baseColor: [212, 208, 200],
-    craterCount: 3,
-    craterMinRadius: 0.1,
-    craterMaxRadius: 0.2,
-    albedoVariation: 0.08,
-    heightContrast: 0.35,
-    patchGroups: [
-      {
-        count: 1,
-        minRadius: 0.09,
-        maxRadius: 0.13,
-        opacity: 0.55,
-        color: [176, 92, 76],
-      },
-    ],
-  },
+  // Nix et Hydre ne sont plus ici depuis le 2026-12-28 : leurs cartes sont faites de photos de New Horizons
+  // (`pnpm pose:spice map nix-newhorizons`, `hydra-newhorizons`).
   {
     name: 'kerberos',
     baseColor: [206, 204, 200],
-    craterCount: 3,
-    craterMinRadius: 0.1,
-    craterMaxRadius: 0.2,
-    albedoVariation: 0.08,
-    heightContrast: 0.35,
-  },
-  {
-    name: 'hydra',
-    baseColor: [216, 214, 210],
     craterCount: 3,
     craterMinRadius: 0.1,
     craterMaxRadius: 0.2,

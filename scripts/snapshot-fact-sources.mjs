@@ -985,9 +985,21 @@ async function naifRotation() {
       throw new Error(`noyau de mission : « ${target.expect} » introuvable`);
     missionTexts[body] = mission;
   }
-  const data = [text, ...Object.values(missionTexts)]
-    .map(dataOf)
-    .join(String.fromCharCode(10));
+  // D'un noyau de mission on ne prend QUE le corps visé : celui de New Horizons redéfinit aussi Pluton et Charon, dont les cartes
+  // livrées suivent le noyau générique.
+  const data = [
+    dataOf(text),
+    ...Object.entries(missionTexts).map(([body, mission]) => {
+      const { id } = NAIF_TARGET.bodies[body];
+      return [
+        ...dataOf(mission).matchAll(
+          new RegExp(`BODY${id}_[A-Z_]+\\s*=\\s*(?:\\([^)]*\\)|[^\\s(]+)`, 'g')
+        ),
+      ]
+        .map((m) => m[0])
+        .join(String.fromCharCode(10));
+    }),
+  ].join(String.fromCharCode(10));
   // La virgule sépare aussi, dans un noyau (celui de DART) : un vide compte pour rien.
   const numbers = (raw) =>
     raw
@@ -1758,13 +1770,13 @@ const ARTICLES = {
       'The pole positions listed below are accurate to ±10°',
       'relative to the Pluto-Charon pole direction are 91°, 123°, 96°, and 110° for SNKH',
     ],
+    // Nix et Hydre suivent depuis le 2026-12-28 le noyau de la mission : ici la déclinaison de Nix a perdu son signe (son inclinaison
+    // de 123° veut -42), et le pôle d'Hydre la faisait tourner à l'envers des photos.
     spinOf: [
       { body: 'styx', poleRaDeg: 196, poleDecDeg: 61, periodDays: 3.24 },
-      { body: 'nix', poleRaDeg: 350, poleDecDeg: 42, periodDays: 1.829 },
       { body: 'kerberos', poleRaDeg: 222, poleDecDeg: 72, periodDays: 5.31 },
-      { body: 'hydra', poleRaDeg: 257, poleDecDeg: -24, periodDays: 0.4295 },
     ],
-    // Styx n'a pas été reprise en 2021 : trop peu de pixels. Les trois autres ont leurs dimensions ci-dessous.
+    // Styx n'a pas été reprise en 2021 : trop peu de pixels. Kerbéros a ses dimensions ci-dessous ; Nix et Hydre ont un modèle de forme.
     shapeOf: [
       { body: 'styx', sizeKm: [16, 9, 8], spinFrom: 'weaver-2016-pluto-moons' },
     ],
@@ -1777,20 +1789,10 @@ const ARTICLES = {
     ],
     shapeOf: [
       {
-        body: 'nix',
-        sizeKm: [48.4, 33.8, 31.4],
-        spinFrom: 'weaver-2016-pluto-moons',
-      },
-      {
         body: 'kerberos',
         sizeKm: [19, 10, 9],
         spinFrom: 'weaver-2016-pluto-moons',
         twoLobes: true,
-      },
-      {
-        body: 'hydra',
-        sizeKm: [52, 36.5, 29.3],
-        spinFrom: 'weaver-2016-pluto-moons',
       },
     ],
   },

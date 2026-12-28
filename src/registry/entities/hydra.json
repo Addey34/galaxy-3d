@@ -41,20 +41,35 @@
     "relativeEphemeris": {
       "kind": "horizonsParentRelative"
     },
-    "textureResolutions": {
-      "surface": [
+    "model": {
+      "resolutions": [
         "2k",
         "1k"
+      ],
+      "extentRatio": 1.61,
+      "credit": {
+        "en": "Shape model fitted to NASA New Horizons photographs by Simon Porter (2021), Shape Model of Hydra, figshare (doi:10.6084/m9.figshare.12779975), CC BY 4.0, decimated for the web.",
+        "fr": "Modèle de forme ajusté sur les photos de New Horizons (NASA) par Simon Porter (2021), Shape Model of Hydra, figshare (doi:10.6084/m9.figshare.12779975), CC BY 4.0, décimé pour le web.",
+        "es": "Modelo de forma ajustado a las fotografías de New Horizons (NASA) por Simon Porter (2021), Shape Model of Hydra, figshare (doi:10.6084/m9.figshare.12779975), CC BY 4.0, diezmado para la web.",
+        "pt-BR": "Modelo de forma ajustado às fotografias da New Horizons (NASA) por Simon Porter (2021), Shape Model of Hydra, figshare (doi:10.6084/m9.figshare.12779975), CC BY 4.0, decimado para a web."
+      }
+    },
+    "textureResolutions": {
+      "surface": [
+        "1k"
       ]
+    },
+    "textureEditions": {
+      "surface": "nh_lorri"
     },
     "realData": {
       "orbitalInclination": 0,
       "ascendingNode": 0,
       "description": {
-        "en": "Pluto's outermost known moon, the fastest spinner of the small moons, turning once roughly every 10 hours.",
-        "fr": "La plus lointaine lune connue de Pluton, celle qui tourne le plus vite parmi les petites lunes, bouclant un tour environ toutes les 10 heures.",
-        "es": "La luna conocida más lejana de Plutón, la que gira más rápido entre las lunas pequeñas, completando una vuelta cada 10 horas aproximadamente.",
-        "pt-BR": "A lua conhecida mais distante de Plutão, a que gira mais rápido entre as luas pequenas, completando uma volta a cada 10 horas aproximadamente."
+        "en": "Pluto's outermost known moon, the fastest spinner of the small moons, turning once roughly every 10 hours. A deep hollow near its north pole makes it look almost like two moons stuck together. New Horizons photographed 30% of its ground, from afar; the side it shows today is not known.",
+        "fr": "La plus lointaine lune connue de Pluton, celle qui tourne le plus vite parmi les petites lunes, bouclant un tour environ toutes les 10 heures. Un creux profond près de son pôle nord lui donne presque l’air de deux lunes collées. New Horizons a photographié 30 % de son sol, de loin ; la face qu’elle montre aujourd’hui n’est pas connue.",
+        "es": "La luna conocida más lejana de Plutón, la que gira más rápido entre las lunas pequeñas, completando una vuelta cada 10 horas aproximadamente. Un hueco profundo cerca de su polo norte casi le da el aspecto de dos lunas pegadas. New Horizons fotografió el 30 % de su suelo, desde lejos; no se sabe qué cara muestra hoy.",
+        "pt-BR": "A lua conhecida mais distante de Plutão, a que gira mais rápido entre as luas pequenas, completando uma volta a cada 10 horas aproximadamente. Um buraco profundo perto do seu polo norte quase lhe dá a aparência de duas luas coladas. A New Horizons fotografou 30% do seu solo, de longe; não se sabe que face ela mostra hoje."
       },
       "wiki": {
         "en": "https://en.wikipedia.org/wiki/Hydra_(moon)",
@@ -109,13 +124,12 @@
     },
     "axialTilt": {
       "value": {
-        "$deg": 110
+        "$deg": 65.03
       },
-      "source": "weaver-2016-pluto-moons",
-      "method": "measured",
-      "uncertainty": {
-        "$deg": 10
-      }
+      "source": "naif-new-horizons-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "nh_pcnh_010.tpc, BODY903"
     },
     "distanceAU": {
       "value": {
@@ -135,8 +149,8 @@
     }
   },
   "notes": {
-    "facts.axialTilt": "Angle publié avec le pôle de Pluton et Charon, qui est celui des orbites. L'axe dessiné est le pôle publié (table 2, `config/articleShapes.ts`) ; les deux s'accordent à 9 degrés près, dans la marge de 10.",
+    "facts.axialTilt": "Pôle du noyau de la mission (Porter et al. 2021), vérifié sur les photos : il REMPLACE celui de Weaver et al. (2016), 110 degrés, qui faisait tourner la lune à l'envers des photos.",
     "relativeOrbitalElements": "Elements MOYENS, mesures sur le binaire (cf. scripts/derive-relative-elements.mjs --mean). Les elements OSCULATEURS sont ici aberrants : cette lune orbite le barycentre Pluton-Charon, et Pluton oscille de 2 100 km autour de ce point, si bien que l'etat instantane decrit une conique qui n'existe pas (Styx : periode osculatrice 47 j pour 20,2 j reels). Le plan et le rayon sont donc moyennes sur 400 jours, ou le ballant se compense ; la periode vient du catalogue. Precision attendue : de l'ordre du ballant residuel, quelques pour cent.",
-    "textureResolutions": "Résolution New Horizons trop faible pour une vraie mosaïque (voir registry/products/textures). Texture procédurale générée, même traitement que ses 3 lunes sœurs (base claire, peu de cratères)."
+    "textureResolutions": "Aucune carte n'est publiée. Celle-ci est faite de six photos LORRI de New Horizons (14 juillet 2015) posées sur le modèle de forme de Simon Porter (2021), par `pnpm pose:spice map hydra-newhorizons`. 30 % de la surface vue, et de loin ; le reste en teinte unie."
   }
 }

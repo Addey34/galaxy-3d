@@ -767,14 +767,16 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   );
   const horizons = horizonsServiceFromDisk();
 
-  it('quinze mondes', () => {
+  it('dix-sept mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
       'arrokoth',
       'charon',
       'gaspra',
+      'hydra',
       'lutetia',
       'miranda',
+      'nix',
       'oberon',
       'pluto',
       'steins',
@@ -909,17 +911,24 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   /**
    * Horizons ne peut pas servir de témoin à ces deux-là : il suit encore l'axe de 2009 pour Tempel 1 et celui de 2021 pour Arrokoth
    * (mesuré le 2026-12-28). Les photos le peuvent : le sol éclairé que la sonde avait sous les yeux est celui qui porte du détail.
-   * Arrokoth se présentait presque par son pôle sud, donc un demi-tour y change moins de choses.
+   * Arrokoth se présentait presque par son pôle sud, donc un demi-tour y change moins de choses ; Hydre par son pôle nord, où presque tout
+   * a été vu : ici un demi-tour n'y retire que trois points, c'est `pose:spice truth hydra-newhorizons` qui tient sa longitude (contours).
    */
   it.each([
     ['tempel-1', 'stardust', '2011-02-15T04:38:00Z', 0.95, 0.2],
     ['arrokoth', 'new-horizons', '2019-01-01T05:26:55Z', 0.85, 0.75],
+    ['nix', 'new-horizons', '2015-07-14T10:03:10Z', 0.85, 0.75],
+    ['hydra', 'new-horizons', '2015-07-14T07:42:57Z', 0.9, 0.88],
   ] as const)(
     '%s : %s avait sous les yeux le sol qu’elle a photographié',
     async (body, probe, iso, facing, turnedAway) => {
       const { facets } = await groundOf(body);
       const date = new Date(iso);
       const from = horizons.getHeliocentricAU(body, date)!.clone();
+      // Le fichier d'une lune la place depuis sa planète.
+      const { parentName, config } = configs.get(body)!;
+      if (config.frame === 'parentRelative')
+        from.add(horizons.getHeliocentricAU(parentName!, date)!);
       const eye = horizons.getHeliocentricAU(probe, date)!.clone().sub(from);
       const sun = from.negate();
       const share = (turnDeg: number): number => {

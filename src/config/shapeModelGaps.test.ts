@@ -69,13 +69,13 @@ describe('corps sans modèle de forme : la recherche est écrite', () => {
     }
   });
 
-  it('distingue les deux causes, et les quatre lunes de Pluton ont la leur', () => {
+  it('distingue les deux causes, et les deux plus petites lunes de Pluton ont la leur', () => {
     // « Aucun maillage publié » et « la mission ne les a pas modelées » ne se rouvriront pas de
     // la même façon : la seconde bouge si New Horizons publie plus tard.
     const pluto = SHAPE_MODEL_GAPS.filter(
       (g) => g.reason === 'mission-derived-set-excludes-it'
     ).map((g) => g.body);
-    expect(pluto.sort()).toEqual(['hydra', 'kerberos', 'nix', 'styx']);
+    expect(pluto.sort()).toEqual(['kerberos', 'styx']);
     for (const gap of SHAPE_MODEL_GAPS)
       expect(shapeGapLine(gap).length, gap.body).toBeGreaterThan(10);
     // Un manque qui renvoie à un jeu PUBLIÉ le nomme, pour qu'on puisse le vérifier et l'importer ;

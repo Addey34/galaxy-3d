@@ -18,6 +18,8 @@
  * l'orientation que l'ESOC a mesurée (`scripts/measured-spin.json`) ; témoin : Rosetta s'y pose sur le sol du modèle et y reste. Après la
  * mission, plus rien n'est mesuré. Tempel 1 (survol de Stardust, 2011) et Arrokoth (New Horizons, 2019) suivent le noyau de leur modèle
  * de forme, juste autour de leur survol ; témoin : la sonde y voyait le sol qu'elle a photographié.
+ * Nix et Hydre (2026-12-28) suivent le noyau de New Horizons, repère de leurs modèles de forme ; témoin : la sonde y voyait le sol qu'elle a
+ * photographié. Ce noyau ne vaut qu'autour du survol, il le dit lui-même : la face d'aujourd'hui est arbitraire.
  * Pallas, Hygie et Psyché (2026-12-28) suivent la rotation que DAMIT publie avec leur modèle de forme. Témoin : cinq nuits de photos de
  * Psyché au VLT, dont le modèle rend le contour à l'heure écrite (`psychePhotos.test.ts`). Leur période est assez fine pour que la face
  * d'aujourd'hui soit la bonne : à deux degrés près pour Psyché, une dizaine pour Hygie.
@@ -69,6 +71,8 @@ export const PUBLISHED_ROTATION_BODIES = [
   'proteus',
   'pluto',
   'charon',
+  'nix',
+  'hydra',
 ] as const;
 
 /**

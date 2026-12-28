@@ -492,6 +492,173 @@
         "maskNoData": true
       }
     },
+    "nix-newhorizons": {
+      "$comment": "Nix vue par New Horizons, 2015-07-13 et 14 (NASA PDS, domaine public ; L'LORRI calibrée, de 0,30 à 2,9 km par pixel). Forme de Porter (2021), axe et méridien de `nh_pcnh_010.tpc` : ensemble, ils superposent les photos à 0,97 au moins sans aucun réglage, sauf le pointage.",
+      "body": "nix",
+      "naifBody": "902",
+      "spacecraft": "-98",
+      "camera": {
+        "instrument": "-98301",
+        "lines": 1024,
+        "samples": 1024,
+        "lineAxis": "+Y",
+        "sampleAxis": "+X"
+      },
+      "kernelBase": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/",
+      "kernels": [
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00010.tpc",
+        "pck/nh_pcnh_010.tpc",
+        "sclk/new_horizons_3381.tsc",
+        "fk/nh_v220.tf",
+        "ik/nh_lorri_v201.ti",
+        "ck/merged_nhpc_2015_v039.bc",
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+        "spk/nh_plu047_od122.bsp",
+        "spk/nh_recon_pluto_od122_v01.bsp"
+      ],
+      "imageBase": "https://opus.pds-rings.seti.org/holdings/volumes/NHxxLO_xxxx/NHPELO_2001/data/",
+      "images": [
+        "20150714_029917/lor_0299174108_0x636_sci",
+        "20150714_029916/lor_0299167040_0x630_sci",
+        "20150714_029915/lor_0299154688_0x636_sci"
+      ],
+      "imageSuffix": ".fit",
+      "imageFormat": "fits-header",
+      "truthFrame": "IAU_NIX",
+      "search": {
+        "coarseBin": [
+          4,
+          4
+        ],
+        "fineBin": [
+          1,
+          1
+        ],
+        "coarseSigma": 1,
+        "fineSigma": 1,
+        "maxShiftPx": [
+          32,
+          32
+        ]
+      },
+      "map": {
+        "images": [
+          "20150714_029917/lor_0299174082_0x636_sci",
+          "20150714_029917/lor_0299174108_0x636_sci",
+          "20150714_029917/lor_0299174134_0x636_sci",
+          "20150714_029916/lor_0299167039_0x630_sci",
+          "20150714_029916/lor_0299167040_0x630_sci",
+          "20150714_029916/lor_0299167135_0x630_sci",
+          "20150714_029916/lor_0299167136_0x630_sci",
+          "20150714_029915/lor_0299154686_0x636_sci",
+          "20150714_029915/lor_0299154688_0x636_sci",
+          "20150713_029913/lor_0299135484_0x630_sci",
+          "20150713_029913/lor_0299135489_0x630_sci"
+        ],
+        "splitTime": "2015-07-14T09:00:00",
+        "mosaicOrder": [
+          "20150714_029917/lor_0299174108_0x636_sci",
+          "20150714_029917/lor_0299174082_0x636_sci",
+          "20150714_029917/lor_0299174134_0x636_sci",
+          "20150714_029916/lor_0299167040_0x630_sci",
+          "20150714_029916/lor_0299167136_0x630_sci",
+          "20150714_029915/lor_0299154688_0x636_sci",
+          "20150713_029913/lor_0299135489_0x630_sci"
+        ],
+        "weightPower": 4,
+        "texture": "detail",
+        "detailBase": "all",
+        "pointsPerCell": 3,
+        "detailSigmaDeg": 8,
+        "detailEdgeDeg": 3,
+        "smoothDeg": 0.4,
+        "limbPx": 3,
+        "maxAngle": 70,
+        "weightByResolution": true,
+        "pixelKm": 0.3
+      }
+    },
+    "hydra-newhorizons": {
+      "$comment": "Hydre vue par New Horizons, 2015-07-13 et 14 (NASA PDS, domaine public ; L'LORRI calibrée, de 1,13 à 5,4 km par pixel). Même méthode que Nix.",
+      "body": "hydra",
+      "naifBody": "903",
+      "spacecraft": "-98",
+      "camera": {
+        "instrument": "-98301",
+        "lines": 1024,
+        "samples": 1024,
+        "lineAxis": "+Y",
+        "sampleAxis": "+X"
+      },
+      "kernelBase": "https://naif.jpl.nasa.gov/pub/naif/pds/data/nh-j_p_ss-spice-6-v1.0/nhsp_1000/data/",
+      "kernels": [
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00010.tpc",
+        "pck/nh_pcnh_010.tpc",
+        "sclk/new_horizons_3381.tsc",
+        "fk/nh_v220.tf",
+        "ik/nh_lorri_v201.ti",
+        "ck/merged_nhpc_2015_v039.bc",
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+        "spk/nh_plu047_od122.bsp",
+        "spk/nh_recon_pluto_od122_v01.bsp"
+      ],
+      "imageBase": "https://opus.pds-rings.seti.org/holdings/volumes/NHxxLO_xxxx/NHPELO_2001/data/",
+      "images": [
+        "20150714_029916/lor_0299165695_0x630_sci",
+        "20150714_029915/lor_0299155855_0x636_sci",
+        "20150713_029913/lor_0299135299_0x630_sci"
+      ],
+      "imageSuffix": ".fit",
+      "imageFormat": "fits-header",
+      "truthFrame": "IAU_HYDRA",
+      "search": {
+        "coarseBin": [
+          4,
+          4
+        ],
+        "fineBin": [
+          1,
+          1
+        ],
+        "coarseSigma": 1,
+        "fineSigma": 1,
+        "maxShiftPx": [
+          32,
+          32
+        ]
+      },
+      "map": {
+        "images": [
+          "20150714_029916/lor_0299165548_0x630_sci",
+          "20150714_029916/lor_0299165695_0x630_sci",
+          "20150714_029915/lor_0299155703_0x636_sci",
+          "20150714_029915/lor_0299155855_0x636_sci",
+          "20150713_029913/lor_0299135299_0x630_sci",
+          "20150713_029910/lor_0299103519_0x636_sci"
+        ],
+        "splitTime": "2015-07-14T06:00:00",
+        "mosaicOrder": [
+          "20150714_029916/lor_0299165695_0x630_sci",
+          "20150714_029916/lor_0299165548_0x630_sci",
+          "20150714_029915/lor_0299155855_0x636_sci",
+          "20150714_029915/lor_0299155703_0x636_sci",
+          "20150713_029913/lor_0299135299_0x630_sci"
+        ],
+        "weightPower": 4,
+        "texture": "detail",
+        "detailBase": "all",
+        "pointsPerCell": 3,
+        "detailSigmaDeg": 10,
+        "detailEdgeDeg": 4,
+        "smoothDeg": 1.2,
+        "limbPx": 3,
+        "maxAngle": 70,
+        "weightByResolution": true,
+        "pixelKm": 0.3
+      }
+    },
     "umbriel-voyager": {
       "$comment": "Umbriel vue par Voyager 2, 1986-01-24, même chaîne que titania-voyager (images GEOMED du nœud Ring-Moon, VGISS_7206, domaine public ; CK discontinu ; sphère au rayon de la fiche). Deux séries indépendantes : 00 h 18 à 00 h 33 (phase 31°, 9,6 km/px) et 11 h 45 à 11 h 47 (phase 56°, 5,2 km/px). Vérité : IAU_UMBRIEL (PCK00010).",
       "body": "umbriel",

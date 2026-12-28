@@ -99,8 +99,14 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
         fiche.facts?.rotationPeriod?.detail === 'synchronousRotation'
           ? fiche.facts.orbitPeriodDays?.value * 24
           : undefined;
+      // Une lune comme Nix écrit sa période dans `rotationSpeed`, en heures ou en jours.
+      const turn = fiche.config?.rotationSpeed?.$rotationHours;
+      const written = turn?.$days ? turn.$days * 24 : turn;
       if (t.tumbling) expect(fiche.facts.rotationPeriod.published).toBe(false);
-      else expect(rotationPeriod(fiche) ?? synchronous).toBeGreaterThan(0);
+      else
+        expect(rotationPeriod(fiche) ?? synchronous ?? written).toBeGreaterThan(
+          0
+        );
       // Un corps SANS modèle déclaré est une sphère au rayon de sa fiche (`posekit.load_model`) ;
       // un modèle déclaré doit, lui, être livré.
       if (fiche.elements?.model ?? fiche.config?.model)

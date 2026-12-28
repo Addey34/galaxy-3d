@@ -361,14 +361,12 @@
     {
       "body": "hydra",
       "layer": "surface",
+      "edition": "nh_lorri",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.61145
-      },
-      "bytes": 575544
+      "detail": {},
+      "bytes": 10489
     },
     {
       "body": "hygiea",
@@ -626,14 +624,12 @@
     {
       "body": "nix",
       "layer": "surface",
+      "edition": "nh_lorri",
       "shipped": [
-        "1k",
-        "2k"
+        "1k"
       ],
-      "detail": {
-        "2k": 0.62203
-      },
-      "bytes": 566151
+      "detail": {},
+      "bytes": 14297
     },
     {
       "body": "oberon",

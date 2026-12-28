@@ -4,7 +4,7 @@
  *
  * Usage (en pratique par `scripts/generate-shape-models.mjs`, qui lit la recette) :
  *   node scripts/decimate-shape-model.mjs <entrée> <sortie.glb> --target N
- *        [--z-up] [--west] [--lon-lat] [--principal] [--whole]
+ *        [--z-up] [--west] [--lon-lat] [--principal] [--whole] [--scale=k]
  * `--target N` : au plus N triangles. C'est ainsi que sont produits les niveaux de détail
  * `{corps}_shape_{1k,2k,4k}.glb` : un budget de triangles par niveau. Refuse un budget que la
  * SOURCE ne peut pas atteindre — un niveau plus détaillé que sa source serait une interpolation
@@ -15,6 +15,10 @@
  * Entrées lues : glTF binaire (.glb), Wavefront (.obj), et les deux formats de la PDS Small
  * Bodies Node — table sommets/plaques (`ver128q.tab` : comptes, « id x y z », « id a b c ») et
  * grille latitude/longitude/rayon (`243ida.tab`, planétocentrique, degrés et km).
+ *
+ * STL en texte, compressé ou non (`.stl`, `.stl.gz`) : les formes de Nix et d'Hydre (Porter 2021, figshare).
+ * `--scale=k` : le fichier n'est pas en kilomètres. Celui de Nix est au DOUBLE des dimensions que son auteur publie ; un test
+ * (`shapeModels.test.ts`) mesure le maillage livré contre l'article.
  *
  * `--principal` : tourne le maillage dans ses axes principaux d'inertie (cf.
  * `alignToPrincipalAxes`), pour un corps dont le repère publié n'est pas celui de sa rotation.
@@ -56,6 +60,7 @@
  * dans l'ordre de leur première apparition, donc deux exécutions donnent les mêmes octets.
  */
 import { readFileSync } from 'fs';
+import { gunzipSync } from 'zlib';
 import { dirname, resolve } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import {
@@ -158,7 +163,9 @@ async function loadShape(path) {
       index: mesh.geometry.index ? mesh.geometry.index.array : null,
     };
   }
-  let lines = readFileSync(path, 'utf-8')
+  const bytes = readFileSync(path);
+  let lines = (path.endsWith('.gz') ? gunzipSync(bytes) : bytes)
+    .toString('utf-8')
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);
@@ -174,6 +181,15 @@ async function loadShape(path) {
       }
     }
     return { pos: Float32Array.from(pos), index: Uint32Array.from(index) };
+  }
+  if (/\.stl(\.gz)?$/i.test(path)) {
+    // Trois sommets par facette, sans indice : la soudure (`weld`) les réunit ensuite.
+    const pos = lines
+      .filter((line) => line.startsWith('vertex'))
+      .flatMap((line) => line.split(/\s+/).slice(1).map(Number));
+    if (!lines[0].startsWith('solid') || pos.length === 0 || pos.length % 9)
+      throw new Error(`${path} : STL en texte attendu`);
+    return { pos: Float32Array.from(pos), index: null };
   }
   const first = lines[0].split(/\s+/).map(Number);
   /**
@@ -333,6 +349,10 @@ const zUp = args.includes('--z-up');
 const lonLat = args.includes('--lon-lat');
 const west = args.includes('--west');
 const principal = args.includes('--principal');
+const scale = Number(
+  args.find((a) => a.startsWith('--scale='))?.slice('--scale='.length) ?? 1
+);
+if (!(scale > 0)) throw new Error('--scale : un nombre positif est attendu');
 
 const targetAt = args.indexOf('--target');
 const TARGET = targetAt === -1 ? NaN : Number(args[targetAt + 1]);
@@ -347,7 +367,7 @@ if (!input || !output || !(TARGET > 0)) {
 }
 
 const shape = await loadShape(input);
-const pos = Float32Array.from(shape.pos);
+const pos = Float32Array.from(shape.pos, (v) => v * scale);
 const index = shape.index;
 const vertexCount = pos.length / 3;
 if (zUp) {

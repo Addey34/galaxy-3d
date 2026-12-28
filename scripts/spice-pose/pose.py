@@ -64,6 +64,10 @@ def rotation_rate(body):
         # Rotation synchrone (les lunes d'Uranus) : la période est celle de l'orbite.
         hours = f["facts"]["orbitPeriodDays"]["value"] * 24
     if not hours:
+        # Une lune dont la fiche écrit sa période dans `rotationSpeed` (Nix, Hydre) : en heures, ou en jours.
+        turn = (f.get("config", {}).get("rotationSpeed") or {}).get("$rotationHours")
+        hours = turn["$days"] * 24 if isinstance(turn, dict) else turn
+    if not hours:
         raise ValueError(f"{body} : pas de période de rotation dans la fiche")
     return 360 * 24 / hours
 
@@ -272,7 +276,8 @@ def cmd_map(t, a):
         print(f"{len(P)} points au pas de {spacing:.4f} km, atlas de {size} x {size}, {charts} îles, texel de {texel_km * 1000:.1f} m", flush=True)
     else:
         grids = {k: pk.MapGrid(a.step) for k in ("all", "A", "B", "mosaic")}
-        spacing = math.radians(a.step) * radius / 2
+        # `pointsPerCell` : un œuf allongé étire ses cases loin de l'axe, deux points par côté y laissent du pointillé (Nix).
+        spacing = math.radians(a.step) * radius / m.get("pointsPerCell", 2)
         P, N = mesh.sample(spacing)
         print(f"{len(P)} points au pas de {spacing:.3f} km, carte de {grids['all'].nx} x {grids['all'].ny}", flush=True)
     def add(grid, lat, lon, idx, value, weight):
@@ -290,15 +295,19 @@ def cmd_map(t, a):
         pose_at = lambda g: g["truth"]
     scene = pk.make_scene(mesh, min(g["d"] for g in geo) / cam.ks * 4)
     name_order, sharp = m.get("mosaicOrder"), {}
+    whole, full = cam, scene
     for g, image in zip(geo, imgs):
         B = pose_at(g)
-        shift = pk.pointing_shift(
-            scene, cam, B, g, image, (4, 4), tuple(t["search"]["maxShiftPx"]), m.get("maskNoData", False)
-        )
+        cam, scene, bins, zoomed, reach = whole, full, (4, 4), 1, t["search"]["maxShiftPx"]
+        if "pixelKm" in m:
+            cam, g, image, zoomed = pk.close_up(whole, g, image, np.abs(mesh.pos).max(), m["pixelKm"])
+            scene, bins, reach = pk.make_scene(mesh, g["d"] / cam.ks, 3), (1, 1), [v * zoomed for v in reach]
+        shift = pk.pointing_shift(scene, cam, B, g, image, bins, tuple(reach), m.get("maskNoData", False))
         lat, lon, refl, w, iof, idx = pk.reflectance_samples(
             P, N, cam, B, g, image, shift, max_angle=m.get("maxAngle", 70.0), spacing=spacing,
-            limb_px=m.get("limbPx", 0), fill_shadows=name_order is not None,
+            limb_px=round(m.get("limbPx", 0) * zoomed), fill_shadows=name_order is not None,
         )
+        shift = tuple(round(float(v) / zoomed, 2) for v in shift)
         if len(refl) < 100:
             print(f"{g['name']} : {len(refl)} points, écartée", flush=True)
             continue
@@ -307,7 +316,7 @@ def cmd_map(t, a):
             # Une image 4 fois plus fine pèse 16 fois plus (2026-10-06, Miranda) : sans cela, les
             # vues lointaines, quatre fois plus nombreuses en points, noyaient le détail des vues
             # rapprochées dans la moyenne. Pixel au sol pris à la distance du centre.
-            w = w / (g["d"] / cam.ks) ** 2
+            w = w / (g["d"] / whole.ks) ** 2
         # Une ombre ou un bord rasant que le modèle ne résout pas sort à presque zéro, et la
         # division par Lommel-Seeliger le gonfle : franges noires vues sur Lutetia (2026-10-06).
         if name_order is not None and g["name"] in name_order:
@@ -403,9 +412,11 @@ def write_texture(t, out, step):
         px_per_deg = math.radians(1) * radius / math.sqrt(texel_area)
         tex = pk.atlas_texture(load("A"), load("mosaic"), labels, 1.5 * px_per_deg, 2.0 * px_per_deg)
     elif m.get("texture") == "detail":
-        tex = pk.detail_texture(load("A"), load("mosaic"), step, m.get("detailSigmaDeg", 1.5), edge_deg=m.get("detailEdgeDeg", 0))
+        tex = pk.detail_texture(load(m.get("detailBase", "A")), load("mosaic"), step, m.get("detailSigmaDeg", 1.5), edge_deg=m.get("detailEdgeDeg", 0))
     else:
         tex = pk.texture_fill(load(m.get("textureGroup", "A")), round(2.0 / step))
+    if m.get("smoothDeg"):
+        tex = pk.ground_smooth(tex, step, m["smoothDeg"])
     Image.fromarray(tex.astype(np.float32), mode="F").save(os.path.join(out, "map_texture.tif"))
     print(f"texture écrite : {os.path.join(out, 'map_texture.tif')} ({tex.shape[1]} x {tex.shape[0]})")
 
