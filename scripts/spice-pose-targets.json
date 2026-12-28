@@ -1158,6 +1158,100 @@
         },
         "witness": { "A": ["N1506", "N1530"], "B": ["N1811", "N1669"] }
       }
+    },
+    "pallas-vlt": {
+      "$comment": "Pallas vue du VLT (SPHERE/ZIMPOL), figure B.2 de Vernazza et al. 2021 (A&A 654, A56, CC BY 4.0), lue dans le PDF que l'ESO sert avec son communiqué eso2114. Onze photos datées, rangée du haut de chaque époque. Cf. `spice-pose/plate.py`.",
+      "body": "pallas",
+      "radiusKm": 256.5,
+      "plate": {
+        "url": "https://www.eso.org/public/archives/releases/sciencepapers/eso2114/eso2114a.pdf",
+        "sha256": "454f807c2219854391621e868b3c7d8f934be2ad412371b40af77d04a5896954",
+        "object": 132,
+        "size": [
+          1614,
+          2466
+        ],
+        "left": 72,
+        "top": [
+          0,
+          1230
+        ],
+        "tilePx": 240,
+        "horizons": "2;",
+        "expectedName": "2 Pallas",
+        "exposureSeconds": 245,
+        "scaleMas": 3.64,
+        "blurPx": 2,
+        "edgeDeg": 8,
+        "photos": [
+          {
+            "at": "2017-10-08T04:56:05",
+            "row": 0,
+            "column": 0,
+            "group": "sud 2017"
+          },
+          {
+            "at": "2017-10-11T05:08:49",
+            "row": 0,
+            "column": 1,
+            "group": "sud 2017"
+          },
+          {
+            "at": "2017-10-11T06:05:07",
+            "row": 0,
+            "column": 2,
+            "group": "sud 2017"
+          },
+          {
+            "at": "2017-10-11T06:55:36",
+            "row": 0,
+            "column": 3,
+            "group": "sud 2017"
+          },
+          {
+            "at": "2017-10-28T08:32:24",
+            "row": 0,
+            "column": 4,
+            "group": "sud 2017"
+          },
+          {
+            "at": "2017-11-03T03:22:08",
+            "row": 0,
+            "column": 5,
+            "group": "sud 2017"
+          },
+          {
+            "at": "2019-03-14T05:39:41",
+            "row": 1,
+            "column": 0,
+            "group": "nord 2019"
+          },
+          {
+            "at": "2019-03-15T06:55:56",
+            "row": 1,
+            "column": 1,
+            "group": "nord 2019"
+          },
+          {
+            "at": "2019-03-24T09:24:22",
+            "row": 1,
+            "column": 2,
+            "group": "nord 2019"
+          },
+          {
+            "at": "2019-03-25T04:02:04",
+            "row": 1,
+            "column": 3,
+            "group": "nord 2019"
+          },
+          {
+            "at": "2019-03-28T03:35:44",
+            "row": 1,
+            "column": 4,
+            "group": "nord 2019"
+          }
+        ]
+      }
     }
   },
   "spins": {

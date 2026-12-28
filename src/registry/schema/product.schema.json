@@ -243,6 +243,10 @@
             "rest": {
               "type": "string",
               "const": "edges"
+            },
+            "fromEarth": {
+              "type": "boolean",
+              "const": true
             }
           },
           "required": [

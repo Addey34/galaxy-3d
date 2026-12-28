@@ -751,6 +751,12 @@
       "commit": "1fe5e1ff856b8ee9f998f02430b5da09ce1b109d"
     },
     {
+      "path": "assets/textures/pallas/pallas_surface_2k.jpg",
+      "bytes": 350275,
+      "sha256": "eac2368567a07984d4eebb2df962b0a524b40c4823d239657c974d42c1f5c863",
+      "commit": "9dd33cd7e8cf5745e13fb4e52b0510c52ed356cd"
+    },
+    {
       "path": "assets/textures/styx/styx_surface_1k.jpg",
       "bytes": 75613,
       "sha256": "37fa90f855471f63029608defb49f082606e81a274461e866077795f1bb4ec57",

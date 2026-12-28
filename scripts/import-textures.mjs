@@ -991,10 +991,30 @@ const IMPORTS = [
     tier: 'free',
   },
 
+  {
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Onze photos du VLT (SPHERE, 2017 et 2019) lues dans la figure B.2 de
+    // Vernazza et al. 2021 et posées sur le modèle livré : `pnpm pose:spice fetch pallas-vlt`, puis `scale`, puis `map`, puis
+    // `compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.155` (SBDB) et `--width 720`. Palier de base à la
+    // largeur de la source. Grille : 0 au centre. Bande jamais bien vue près de l'équateur : teinte moyenne, déjà comblée.
+    body: 'pallas',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/pallas_vlt_map.png`,
+    edition: 'vlt_sphere',
+    resolutions: ['1k'],
+    baseTierAtSourceWidth: true,
+    fillHoles: false,
+    source:
+      'https://www.eso.org/public/archives/releases/sciencepapers/eso2114/eso2114a.pdf',
+    license: 'CC-BY-4.0',
+    credit:
+      'Vernazza et al. 2021 (A&A 654, A56), ESO VLT/SPHERE, CC BY 4.0, données modifiées',
+    tier: 'free',
+  },
+
   // --- À traiter / manquants (voir docs/private/TEXTURE_LICENSING_AUDIT.md) ---
   // halley : garder la carte Stooke actuelle (crédit Philip Stooke / NASA PDS requis).
-  // pallas, hygiea : aucune texture fidèle n'existe (VLT/SPHERE = forme grise sans texture)
-  //   → couleur unie via fallbackColor, pas d'import.
+  // hygiea : douze autres photos du VLT existent (même article, figure B.9), mais deux des dates imprimées contredisent la taille du disque,
+  //   donc sa face n'est pas connue → couleur unie via fallbackColor, pas d'import.
   // --- Éditions OPAL datées (GAL-ATMOSPHERES-001), une entrée par observation ---
   {
     // Hubble OPAL, rotation 2015a (2015-01-19, README : bord gauche = 360 degrés Ouest System III, décroissant vers la droite).

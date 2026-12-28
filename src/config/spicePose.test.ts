@@ -32,6 +32,17 @@ interface PoseTarget {
   imageBase: string;
   images: string[];
   imageFormat: string;
+  /** Des photos lues dans la planche d'un article (Pallas) : ni caméra ni noyau, `scripts/spice-pose/plate.py`. */
+  plate?: {
+    url: string;
+    sha256: string;
+    size: [number, number];
+    left: number;
+    top: number[];
+    tilePx: number;
+    scaleMas: number;
+    photos: { at: string; row: number; column: number; group: string }[];
+  };
   truthFrame?: string;
   guard?: { witnesses: string[]; maxErrorDeg: number; maxWitnessRatio: number };
   /** Un corps qui culbute (Hypérion) : une orientation par photo, dans `scripts/tumbler-poses.json`. */
@@ -58,6 +69,10 @@ const recipe = JSON.parse(read('scripts/spice-pose-targets.json')) as {
   >;
 };
 const targets = Object.entries(recipe.targets);
+const withCamera = targets.filter(([, t]) => !t.plate);
+const plates = targets.flatMap(([id, t]) =>
+  t.plate ? [[id, t.plate] as const] : []
+);
 const AXES = ['+X', '-X', '+Y', '-Y', '+Z', '-Z'];
 
 /** La période de rotation (heures) d'une fiche, où qu'elle soit rangée ; `pose.py` la lit pareil. */
@@ -122,7 +137,31 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
     }
   );
 
-  it.each(targets)('%s : caméra, noyaux et images bien formés', (_, t) => {
+  it.each(plates)('%s : la planche, ses cases et ses dates', (_, p) => {
+    expect(p.url).toMatch(/^https:\/\//);
+    expect(p.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(p.scaleMas).toBeGreaterThan(0);
+    for (const { at, row, column } of p.photos) {
+      expect(at).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/);
+      expect(p.left + (column + 1) * p.tilePx, at).toBeLessThanOrEqual(
+        p.size[0]
+      );
+      expect(p.top[row]! + p.tilePx, at).toBeLessThanOrEqual(p.size[1]);
+    }
+    const places = p.photos.map(({ row, column }) => `${row}/${column}`);
+    expect(new Set(places).size).toBe(places.length);
+    expect(p.photos.map(({ at }) => at)).toEqual(
+      p.photos.map(({ at }) => at).toSorted()
+    );
+    // Chaque lot se coupe en deux pour le témoin : il lui faut au moins deux photos de chaque côté.
+    for (const group of new Set(p.photos.map((x) => x.group)))
+      expect(
+        p.photos.filter((x) => x.group === group).length,
+        group
+      ).toBeGreaterThanOrEqual(4);
+  });
+
+  it.each(withCamera)('%s : caméra, noyaux et images bien formés', (_, t) => {
     expect(AXES).toContain(t.camera.lineAxis);
     expect(AXES).toContain(t.camera.sampleAxis);
     expect(t.camera.lineAxis.slice(1)).not.toBe(t.camera.sampleAxis.slice(1));
@@ -196,7 +235,7 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
     // images corrigées, en avaient MESURÉ 128 000 au limbe (`pose:spice limb`). Deux nombres pour
     // une caméra, c'est au moins un faux, et rien ne le voyait.
     const scales = new Map<string, Set<number>>();
-    for (const [, t] of targets) {
+    for (const [, t] of withCamera) {
       if (t.camera.pixelScaleRad === undefined) continue;
       const key = `${t.camera.instrument} ${t.camera.lines}x${t.camera.samples} ${t.imageFormat} ${t.imageSuffix ?? ''}`;
       if (!scales.has(key)) scales.set(key, new Set());
@@ -204,7 +243,7 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
     }
     for (const [key, set] of scales) expect([...set], key).toHaveLength(1);
     expect(
-      targets.filter(([, t]) => t.camera.instrument === '-32101').length
+      withCamera.filter(([, t]) => t.camera.instrument === '-32101').length
     ).toBeGreaterThanOrEqual(3);
   });
 

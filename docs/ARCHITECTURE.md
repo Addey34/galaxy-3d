@@ -3419,9 +3419,9 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   six autres images sont gardées en ligne (`retain`). Le choix vaut pour tous ces mondes, n'est jamais mémorisé, et une fiche
   quittée rend la teinte. Ajouter un monde : `imaginedRelief` sur sa fiche, `onRequest` sur son image, puis
   `measure-display-albedo.mjs --write`. Gardes : `imaginedRelief.test.ts`, `illustrativeSurfaces.test.ts`, `e2e/neverSeen.spec.ts`.
-- **Styx, Kerbéros, Pallas et Hygie suivent la même règle** (2026-12-28) : leurs cratères, générés par Galaxy, étaient les derniers
+- **Styx, Kerbéros et Hygie suivent la même règle** (2026-12-28 ; Pallas aussi quelques heures, avant d'avoir sa vraie carte) : leurs cratères, générés par Galaxy, étaient les derniers
   à se montrer d'office. Aucune mesure de leur couleur n'est dans le relevé : la fiche parle donc de « clarté mesurée », jamais de
-  couleur (`MEASURED_TINT_BODIES` tranche), et leur teinte est un gris à l'albédo publié. Pallas et Hygie gardent leur modèle de
+  couleur (`MEASURED_TINT_BODIES` tranche), et leur teinte est un gris à l'albédo publié. Hygie garde son modèle de
   forme : il porte alors le matériau de la surface, uni ou au relief imaginé (`CelestialObject._drapeSurface`), au lieu d'une
   couleur cuite. Plus aucune surface GÉNÉRÉE ne se montre d'office ; il reste deux images dessinées, Halley et Amalthée. Les
   quatre images 1k sont gardées en ligne (`retain`).
@@ -8470,12 +8470,27 @@ son axe, sa période et sa phase (`naifRotation.damit` des cibles). `facts:snaps
 fichier, `spin.txt`, décrit une autre orientation.
 
 - **Le témoin.** `psychePhotos.test.ts` regarde le modèle livré depuis la Terre, à l'heure écrite sur cinq photos du VLT de 2018 : même contour, à 1 ou 2 % du
-  rayon, et l'angle qui convient le mieux est zéro (0,016 en moyenne, 0,056 au demi-tour, 0,118 au quart de tour). Pallas et Hygie partagent la base, le format
-  et la conversion, sans photo datée à leur opposer.
+  rayon, et l'angle qui convient le mieux est zéro (0,016 en moyenne, 0,056 au demi-tour, 0,118 au quart de tour). Pallas a ses propres photos depuis
+  le même jour (paragraphe suivant). Hygie partage la base, le format et la conversion, sans photo datée sûre à lui opposer.
 - **La face d'aujourd'hui est la bonne** : à deux degrés près pour Psyché, une dizaine pour Hygie, dont la période est à 0,00005 h près.
 - **Un arrondi qui coûte cent degrés.** La page du modèle affiche l'instant de phase nulle au dixième de jour, plus d'un demi-tour de Psyché ; seul `spin.txt` le
   donne en entier. Les photos ont montré l'écart avant que le fichier l'explique.
 - **Le noyau générique ne sert pas pour Pallas** : son taux s'écarte de celui de DAMIT de plus d'un tour entre 1951 et 2026.
+
+**Pallas, un sol photographié de la Terre (2026-12-28).** Aucune sonde n'y est allée, et aucune carte n'est publiée. Vernazza et al. 2021 (A&A 654, A56,
+CC BY 4.0) montrent en revanche onze photos datées du VLT. `pnpm pose:spice fetch|scale|map pallas-vlt` (`scripts/spice-pose/plate.py`) les lit dans la planche
+du PDF et les pose sur le modèle livré : 92 % de la surface, à une vingtaine de kilomètres près.
+
+- **Rien n'est ajusté sur le sol**, sauf l'échelle de la planche, une pour les onze photos, jugée par les contours (0,997 à 3,64 millièmes de seconde d'arc par
+  pixel ; la commande échoue si la recette en porte une autre). L'accord du sol entre photos ne mesure pas l'échelle : il monte sans fin avec elle.
+- **Le modèle éclairé est flouté comme la photo** avant la division (`blurPx`, 2 pixels, mesuré). Sans ce flou, une arête du modèle s'imprimait tout autour du
+  28e parallèle sud, et gonflait l'accord entre les deux lots de photos de 0,46 à 0,56.
+- **Ce que la carte ne dit pas** : quel hémisphère est le plus clair, ni si les pôles le sont plus que l'équateur. L'axe est couché, chaque époque ne montre qu'un
+  hémisphère, vu presque d'au-dessus ; un anneau clair au sol et un reste d'assombrissement au bord du disque s'y confondent (`level_rings`).
+- **Le témoin de l'application** : `pallasMap.test.ts` prend la tache claire de l'image livrée et la retrouve à 2,5 et 6,5 km de sa place sur deux photos prises à
+  trois semaines d'écart ; tournée de 15 degrés, elle en serait à plus de 50 km.
+- **Hygie reste en teinte unie**, avec douze photos du même article : deux d'entre elles, datées à 1 h 38 d'écart, montrent un disque de 70 puis de 61 pixels.
+  Une date imprimée au moins est fausse, et sa forme presque ronde ne permet pas de retrouver la bonne.
 
 **Patrocle et Menoetius, deux œufs face à face (2026-12-28).** Ils étaient deux boules de rayons de travail. Buie et al. 2015 publient leurs trois axes,
 127 × 117 × 98 km et 117 × 108 × 90 km (des DIAMÈTRES : leur volume est celui de boules de 113 et 104 km), le plus long vers l'autre corps, le plus
