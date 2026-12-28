@@ -93,22 +93,22 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 16.35,
+      "source": "naif-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "pck00011.tpc, BODY1000093"
     },
     "rotationPeriod": {
-      "value": 40.7,
-      "source": "jpl-sbdb",
-      "method": "measured",
-      "citation": "A'Hearn, M.F. et al. (2005) Science 310:258-264"
+      "value": 40.6,
+      "source": "naif-pck",
+      "method": "derived",
+      "detail": "faceNotTracked",
+      "citation": "pck00011.tpc, BODY1000093"
     }
   },
   "notes": {
+    "facts.rotationPeriod": "Dérivée du taux du rapport de l'UAI de 2015 pour l'époque du survol de Stardust (212,807 degrés par jour), celui que la scène applique. REMPLACE le 2026-12-28 les 40,7 h de la SBDB (A'Hearn et al. 2005). À l'impact de Deep Impact, en 2005, le même rapport place le méridien 31 degrés plus loin que ce mouvement uniforme : la comète accélérait.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '90000192;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "model.albedo": "Drapé depuis le 2026-12-26 de la mosaïque d'images livrée avec le modèle (Deep Impact, Stardust-NExT) : un modèle drapé ne porte plus de couleur cuite.",

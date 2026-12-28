@@ -143,6 +143,8 @@ describe('les relations, lues dans les fichiers livrés', () => {
       lutetia: 1,
       dinkinesh: 1,
       donaldjohanson: 1,
+      'tempel-1': 1,
+      arrokoth: 1,
     });
     // Un jour où aucune sonde n'est passée, ou pas d'index : aucun lien, plutôt qu'un instant inventé.
     const wrong = { day: '1986-01-23', parent: 'uranus' };

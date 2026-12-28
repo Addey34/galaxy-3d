@@ -3580,6 +3580,144 @@
         },
         "radiiKm": null
       },
+      "tempel-1": {
+        "naifId": 1000093,
+        "system": null,
+        "rotation": {
+          "poleRaDeg": [
+            255,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            64.5,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 219.3374893720029,
+          "pmRateDegPerDay": 212.807,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "churyumov-gerasimenko": {
+        "naifId": 1000012,
+        "system": null,
+        "kernel": "ROS_CG_ROT_1408_1409_V10.TPC",
+        "rotation": {
+          "poleRaDeg": [
+            69.54,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            64.11,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 114.69,
+          "pmRateDegPerDay": 696.543884683,
+          "pmQuadDegPerDay2": 0,
+          "pmDrift": [
+            [
+              5325.5,
+              0.12,
+              -0.006
+            ],
+            [
+              5424.5,
+              -0.94,
+              -0.0433
+            ],
+            [
+              5523.4,
+              -17.11,
+              -0.3953
+            ],
+            [
+              5572.8,
+              -51.63,
+              -1.0282
+            ],
+            [
+              5622.3,
+              -118.26,
+              -1.4436
+            ],
+            [
+              5671.8,
+              -139.45,
+              1.3768
+            ],
+            [
+              5721.2,
+              106.77,
+              9.0445
+            ],
+            [
+              5746,
+              378.92,
+              12.8159
+            ],
+            [
+              5770.7,
+              734.21,
+              15.6377
+            ],
+            [
+              5820.2,
+              1593.92,
+              18.5792
+            ],
+            [
+              5869.6,
+              2541.72,
+              19.6013
+            ],
+            [
+              5919.1,
+              3521.81,
+              19.9532
+            ],
+            [
+              6116.9,
+              7496.84,
+              20.1573
+            ]
+          ]
+        },
+        "radiiKm": null
+      },
+      "arrokoth": {
+        "naifId": 2486958,
+        "system": null,
+        "kernel": "nh_arrokoth_002.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            319.368582,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -25.5875063,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 71.9541475,
+          "pmRateDegPerDay": 559.3936173188264,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
       "steins": {
         "naifId": 2002867,
         "system": null,
@@ -5911,7 +6049,9 @@
       "url": "https://arxiv.org/html/2605.30069v1",
       "retrieved": "2026-12-27",
       "verifiedQuotes": [
-        "Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km"
+        "Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km",
+        "Rotational Period 15.4453 hours",
+        "Pole inclination to heliocentric orbit 100.39"
       ]
     },
     "pds-tempel1-shape": {

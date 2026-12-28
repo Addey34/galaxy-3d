@@ -32,10 +32,10 @@
       }
     },
     "description": {
-      "en": "The comet that ESA’s Rosetta orbited from August 2014: the first comet orbited by a spacecraft and the first to receive a lander. The mission ended on 30 September 2016 with a planned landing on its surface.",
-      "fr": "La comète autour de laquelle la sonde Rosetta de l’ESA a tourné à partir d’août 2014 : la première comète mise en orbite par une sonde, et la première à recevoir un atterrisseur. La mission s’est achevée le 30 septembre 2016 par une descente prévue sur sa surface.",
-      "es": "El cometa que la sonda Rosetta de la ESA orbitó desde agosto de 2014: el primer cometa orbitado por una sonda y el primero en recibir un módulo de aterrizaje. La misión terminó el 30 de septiembre de 2016 con un descenso previsto sobre su superficie.",
-      "pt-BR": "O cometa que a sonda Rosetta da ESA orbitou a partir de agosto de 2014: o primeiro cometa orbitado por uma sonda e o primeiro a receber um módulo de pouso. A missão terminou em 30 de setembro de 2016 com uma descida planejada sobre a sua superfície."
+      "en": "The comet that ESA’s Rosetta orbited from August 2014: the first comet orbited by a spacecraft and the first to receive a lander. The mission ended on 30 September 2016 with a planned landing on its surface. While the spacecraft was there, the comet’s own jets shortened its day by 21 minutes.",
+      "fr": "La comète autour de laquelle la sonde Rosetta de l’ESA a tourné à partir d’août 2014 : la première comète autour de laquelle une sonde s’est mise en orbite, et la première à recevoir un atterrisseur. La mission s’est achevée le 30 septembre 2016 par une descente prévue sur sa surface. Pendant le séjour de la sonde, les jets de la comète ont raccourci son jour de 21 minutes.",
+      "es": "El cometa que la sonda Rosetta de la ESA orbitó desde agosto de 2014: el primer cometa orbitado por una sonda y el primero en recibir un módulo de aterrizaje. La misión terminó el 30 de septiembre de 2016 con un descenso previsto sobre su superficie. Durante la estancia de la sonda, los chorros del cometa acortaron su día en 21 minutos.",
+      "pt-BR": "O cometa que a sonda Rosetta da ESA orbitou a partir de agosto de 2014: o primeiro cometa orbitado por uma sonda e o primeiro a receber um módulo de pouso. A missão terminou em 30 de setembro de 2016 com uma descida planejada sobre a sua superfície. Durante a estadia da sonda, os jatos do cometa encurtaram o seu dia em 21 minutos."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/67P%2FChuryumov%E2%80%93Gerasimenko",
@@ -97,13 +97,20 @@
       "citation": "Sierks et al., Science 347, aaa1044 (2015)"
     },
     "rotationPeriod": {
-      "value": 12.76129,
-      "source": "jpl-sbdb",
-      "method": "measured",
-      "citation": "Mottola et al., Astronomy & Astrophysics 569, L2 (2014)"
+      "value": 12.055,
+      "source": "esa-67p-attitude",
+      "method": "derived",
+      "detail": {
+        "en": "the last one measured, in September 2016, when the Rosetta mission ended; it was 12.40 h when the spacecraft arrived, in August 2014. Nothing has tracked the nucleus since: the face you see today is arbitrary",
+        "fr": "la dernière mesurée, en septembre 2016, à la fin de la mission Rosetta ; elle était de 12,40 h à l’arrivée de la sonde, en août 2014. Rien n’a suivi le noyau depuis : la face que vous voyez aujourd’hui est arbitraire",
+        "es": "la última medida, en septiembre de 2016, al final de la misión Rosetta; era de 12,40 h cuando llegó la sonda, en agosto de 2014. Nada ha seguido el núcleo desde entonces: la cara que ve hoy es arbitraria",
+        "pt-BR": "a última medida, em setembro de 2016, no fim da missão Rosetta; era de 12,40 h quando a sonda chegou, em agosto de 2014. Nada acompanhou o núcleo desde então: a face que você vê hoje é arbitrária"
+      },
+      "citation": "CATT_DV_257_03_______00344.BC, 67P/C-G_CK"
     }
   },
   "notes": {
+    "facts.rotationPeriod": "Dérivée de la dernière vitesse que l'ESOC a mesurée (scripts/measured-spin.json, dernier nœud), 12,0552 h ; 12,4041 h en août 2014. Kramer et al. 2019 (arXiv 1812.01490) : raccourcie de 21 minutes par la sublimation. REMPLACE le 2026-12-28 la valeur de la SBDB, 12,76129 h (Mottola et al. 2014), qui date d'avant le passage au Soleil de 2009.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '90000703;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."

@@ -17,9 +17,15 @@ import { horizonsServiceFromDisk } from './horizonsTestFixture';
 import { OrbitalMechanics } from './OrbitalMechanics';
 import { KM_PER_AU } from './ScaleService';
 import contacts from '@/seo/surfaceContacts.json';
+import { parseShapeGlb } from '@/components/celestial/shapeGlb';
+import measuredSpin from '../../scripts/measured-spin.json';
 import { EphemerisService } from './EphemerisService';
-import { primeMeridianEquatorial } from './bodyRotation';
-import { localDirectionToGeographic } from './frames';
+import { northPoleEquatorial, primeMeridianEquatorial } from './bodyRotation';
+import {
+  equatorialToScene,
+  geographicToLocalDirection,
+  localDirectionToGeographic,
+} from './frames';
 import { forEachBody } from '@/config/catalog';
 
 /**
@@ -572,6 +578,84 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
     );
     for (const rock of ['Atabaque Saxum', 'Bodhran Saxum'])
       expect(apart(hit, place('dimorphos', rock)), rock).toBeLessThan(5);
+  });
+
+  /** Tout ce que l'ESOC a mesuré de 67P, lu dans ses fichiers à des dates que la dérive livrée ne connaît pas. */
+  it('67P : la scène suit l’orientation mesurée pendant toute la mission, à moins d’un degré', () => {
+    const { witnesses, knots, uniform } = measuredSpin['churyumov-gerasimenko'];
+    const rotation = PUBLISHED_ROTATIONS.get('churyumov-gerasimenko')!;
+    expect(rotation.model.pmDrift).toEqual(knots);
+    expect(rotation.model.pmRateDegPerDay).toBe(uniform.pmRateDegPerDay);
+    const still = { ...rotation, model: { ...rotation.model } };
+    delete (still.model as { pmDrift?: unknown }).pmDrift;
+    const gaps = witnesses.map(({ at, poleRaDeg, poleDecDeg, pmDeg }) => {
+      const date = new Date(at);
+      const p = primeMeridianEquatorial(poleRaDeg, poleDecDeg, pmDeg);
+      const measured = equatorialToScene(p.x, p.y, p.z);
+      const gap = (r: typeof rotation) =>
+        ephemeris.getPublishedMeridian(r, date).angleTo(measured) / D;
+      expect(gap(rotation), at).toBeLessThan(1);
+      const n = northPoleEquatorial(poleRaDeg, poleDecDeg);
+      expect(
+        ephemeris
+          .getPublishedPole(rotation, date)
+          .angleTo(equatorialToScene(n.x, n.y, n.z)) / D,
+        at
+      ).toBeLessThan(0.5);
+      return gap(still);
+    });
+    // Sans la dérive, la même rotation uniforme montrait une autre face dès 2015 : jusqu'à 88 degrés à ces dates.
+    expect(gaps[0]).toBeLessThan(0.5);
+    expect(Math.max(...gaps)).toBeGreaterThan(80);
+  });
+
+  it('Rosetta finit sur le sol de 67P, et reste au même endroit pendant que le noyau tourne', () => {
+    const contact = contacts.contacts.find(
+      (c) => c.probe === 'rosetta' && c.body === 'churyumov-gerasimenko'
+    )!;
+    const under = (at: Date) => {
+      const from = service
+        .getHeliocentricAU('rosetta', at)!
+        .clone()
+        .sub(service.getHeliocentricAU('churyumov-gerasimenko', at)!)
+        .multiplyScalar(KM_PER_AU);
+      return {
+        km: from.length(),
+        ...sceneSubsolar('churyumov-gerasimenko', at, from.normalize()),
+      };
+    };
+    const landed = Date.parse(contact.at);
+    const down = under(new Date(landed));
+    // Le sol du modèle livré, le long de cette direction : la dernière surface rencontrée depuis le centre.
+    const file = readFileSync(
+      'public/assets/models/churyumov-gerasimenko/churyumov-gerasimenko_shape_4k.glb'
+    );
+    const { scene } = parseShapeGlb(
+      file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength)
+    );
+    const meshes: THREE.Mesh[] = [];
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      o.material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+      meshes.push(o);
+    });
+    const ground = new THREE.Raycaster(
+      new THREE.Vector3(),
+      geographicToLocalDirection(down.latitudeDeg, down.longitudeDeg)
+    )
+      .intersectObjects(meshes)
+      .at(-1)!.distance;
+    expect(Math.abs(ground - down.km)).toBeLessThan(0.03);
+    // Le noyau a fait un tour complet entre-temps.
+    for (const hours of [1, 4, 8, 12])
+      expect(
+        apart(under(new Date(landed + hours * 3_600_000)), {
+          lat: down.latitudeDeg,
+          lon: down.longitudeDeg,
+        }),
+        `${hours} h`
+      ).toBeLessThan(0.5);
   });
 
   it.each([

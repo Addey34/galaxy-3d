@@ -12,10 +12,13 @@ import { PUBLISHED_ROTATION_BODIES } from './publishedRotationBodies';
 const ROTATES: ReadonlySet<string> = new Set(PUBLISHED_ROTATION_BODIES);
 
 /**
- * L'instant d'un passage que l'index des survols n'a pas. Šteins seul : la trajectoire de Rosetta que sert Horizons passe à 560 km
- * de lui au lieu de 803, donc rien n'y est détecté ; l'heure est celle de l'ESA, que la visite « du plus petit au plus grand » donne aussi.
+ * L'instant d'un passage que la carte ou l'index des survols n'a pas. Šteins : la trajectoire de Rosetta que sert Horizons passe à
+ * 560 km de lui au lieu de 803, donc rien n'y est détecté ; l'heure est celle de l'ESA, que la visite « du plus petit au plus grand »
+ * donne aussi. Tempel 1 : sa carte réunit Deep Impact (2005) et Stardust (2011), et n'a donc pas de jour ; le second passage est celui
+ * que la rotation suit, et le seul dont Galaxy a la trajectoire.
  */
 const PASS_AT: ReadonlyMap<string, string> = new Map([
+  ['tempel-1', '2011-02-15T04:39:02Z'],
   ['steins', '2008-09-05T18:38:20Z'],
 ]);
 export const seenSidePass = (body: string): string | null =>
@@ -24,6 +27,8 @@ export const seenSidePass = (body: string): string | null =>
 /** Le jour (`AAAA-MM-JJ`) où la sonde a photographié ce monde, ou `null` si la scène ne peut pas le montrer honnêtement. */
 export function seenSideDay(body: string): string | null {
   return ROTATES.has(body) || ARTICLE_SHAPES.has(body)
-    ? (SURFACE_SEEN_BY_BODY.get(body)?.flyby ?? null)
+    ? (SURFACE_SEEN_BY_BODY.get(body)?.flyby ??
+        seenSidePass(body)?.slice(0, 10) ??
+        null)
     : null;
 }

@@ -38,6 +38,18 @@ interface PoseTarget {
 
 const recipe = JSON.parse(read('scripts/spice-pose-targets.json')) as {
   targets: Record<string, PoseTarget>;
+  spins: Record<
+    string,
+    {
+      kernels: string[];
+      frame: string;
+      uniform: object;
+      from: string;
+      to: string;
+      toleranceDeg: number;
+      witnesses: string[];
+    }
+  >;
 };
 const targets = Object.entries(recipe.targets);
 const AXES = ['+X', '-X', '+Y', '-Y', '+Z', '-Z'];
@@ -111,6 +123,38 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
     const names = t.kernels.map((k) => k.split('/').pop());
     expect(new Set(names).size).toBe(names.length);
     expect(new Set(t.images).size).toBe(t.images.length);
+  });
+
+  it('la rotation mesurée livrée est celle que la recette demande', () => {
+    const measured = JSON.parse(read('scripts/measured-spin.json')) as Record<
+      string,
+      {
+        attitude: Record<string, string>;
+        frame: string;
+        uniform: object;
+        from: string;
+        to: string;
+        toleranceDeg: number;
+        knots: number[][];
+        witnesses: { at: string }[];
+      }
+    >;
+    expect(Object.keys(measured)).toEqual(Object.keys(recipe.spins));
+    for (const [body, spin] of Object.entries(recipe.spins)) {
+      const out = measured[body]!;
+      expect(Object.keys(out.attitude)).toEqual(
+        spin.kernels.filter((k) => k.endsWith('.BC'))
+      );
+      expect(out.frame).toBe(spin.frame);
+      expect(out.uniform).toEqual(spin.uniform);
+      expect([out.from, out.to]).toEqual([`${spin.from}Z`, `${spin.to}Z`]);
+      expect(out.toleranceDeg).toBe(spin.toleranceDeg);
+      expect(out.witnesses.map((w) => w.at)).toEqual(
+        spin.witnesses.map((at) => `${at}Z`)
+      );
+      const days = out.knots.map((k) => k[0]!);
+      expect(days).toEqual([...days].sort((a, b) => a - b));
+    }
   });
 
   it("l'outil lit chaque niveau que le générateur de modèles produit", () => {

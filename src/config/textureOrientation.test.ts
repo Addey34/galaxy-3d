@@ -717,24 +717,38 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
    * Un astéroïde se compte sur son MODÈLE, facette par facette : Donaldjohanson est deux fois plus long que large, et une
    * sphère donne au bout de ses lobes, vus de biais, presque toute la place.
    */
-  /** Les directions et les normales des facettes du modèle livré (1k), pondérées par l'aire. */
+  /** Les directions et les normales des facettes du modèle livré (1k), pondérées par l'aire, et leur place dans son atlas. */
   function facetsOf(body: string) {
-    const file = readFileSync(
-      join(TEXTURES, '..', 'models', body, `${body}_shape_1k.glb`)
-    );
+    const atlas = configs.get(body)!.config.model!.atlas === true;
+    const name = readdirSync(join(MODELS, body)).find((f) =>
+      f.endsWith('_1k.glb')
+    )!;
+    const file = readFileSync(join(MODELS, body, name));
     const { scene } = parseShapeGlb(
       file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength)
     );
-    const out: { at: Vector3; normal: Vector3 }[] = [];
+    const out: {
+      at: Vector3;
+      normal: Vector3;
+      uv: [number, number] | null;
+    }[] = [];
     scene.traverse((o) => {
       if (!(o instanceof Mesh)) return;
       const position = o.geometry.getAttribute('position');
       const index = o.geometry.getIndex()!;
+      const uv = o.geometry.getAttribute('uv');
       for (let k = 0; k < index.count; k += 3) {
-        const [a, b, c] = [0, 1, 2].map((n) =>
-          new Vector3().fromBufferAttribute(position, index.getX(k + n))
+        const corners = [0, 1, 2].map((n) => index.getX(k + n));
+        const [a, b, c] = corners.map((i) =>
+          new Vector3().fromBufferAttribute(position, i)
         );
+        const mean = (read: (i: number) => number) =>
+          corners.reduce((sum, i) => sum + read(i), 0) / 3;
         out.push({
+          // L'image se lit depuis le haut, ses coordonnées depuis le bas.
+          uv: atlas
+            ? [mean((i) => uv.getX(i)), 1 - mean((i) => uv.getY(i))]
+            : null,
           at: a!.clone().add(b!).add(c!),
           // Longueur : deux fois l'aire.
           normal: b!.sub(a!).cross(c!.sub(a!)),
@@ -753,9 +767,10 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
   );
   const horizons = horizonsServiceFromDisk();
 
-  it('treize mondes', () => {
+  it('quinze mondes', () => {
     expect(offered.map(([body]) => body)).toEqual([
       'ariel',
+      'arrokoth',
       'charon',
       'gaspra',
       'lutetia',
@@ -765,30 +780,23 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
       'steins',
       'dinkinesh',
       'donaldjohanson',
+      'tempel-1',
       'titania',
       'triton',
       'umbriel',
     ]);
   });
 
-  it.each(offered)('%s, le %s', async (body, day) => {
-    const W = 360;
-    const H = 180;
+  /** La carte livrée, et la question « ce sol a-t-il été photographié ? » : il porte alors du détail, au lieu de la teinte unie. */
+  async function groundOf(body: string) {
+    const { model } = configs.get(body)!.config;
+    const [W, H] = model?.atlas ? [1024, 1024] : [360, 180];
     const img = await greyMap(smallestSurface(body), W, H);
     // La teinte unie est la plus répandue de la carte.
     const counts = new Array<number>(256).fill(0);
     for (const v of img) counts[v]!++;
     const plain = counts.indexOf(Math.max(...counts));
-    const parent = configs.get(body)!.parentName;
-    const at =
-      flybys.events.find(
-        (e) =>
-          (e.body === body || e.body === parent) && e.closestAt.startsWith(day)
-      )?.closestAt ?? seenSidePass(body)!;
-    const ephemeris = new EphemerisService();
-    const rotation = PUBLISHED_ROTATIONS.get(body)!;
-    const facets = configs.get(body)!.config.model ? facetsOf(body) : null;
-    // Le sol vu porte du détail : un pixel compte s'il s'écarte de la teinte unie, ou si un de ses voisins le fait.
+    // Un pixel compte s'il s'écarte de la teinte unie, ou si un de ses voisins le fait.
     const photographed = (x: number, y: number): boolean =>
       [
         [0, 0],
@@ -804,6 +812,52 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
             ]! - plain
           ) > 1
       );
+    const facets = (model ? facetsOf(body) : []).map(({ at, normal, uv }) => {
+      if (uv)
+        return {
+          normal,
+          seen: photographed(Math.floor(uv[0] * W), Math.floor(uv[1] * H)),
+        };
+      const { latitudeDeg, longitudeDeg } = localDirectionToGeographic(at);
+      return {
+        normal,
+        seen: photographed(
+          Math.floor((((longitudeDeg + 180) % 360) + 360) % 360),
+          Math.min(H - 1, Math.floor(90 - latitudeDeg))
+        ),
+      };
+    });
+    return { W, H, img, plain, facets };
+  }
+
+  const ephemeris = new EphemerisService();
+  /** Une direction de la scène dans le repère du corps à cette date, tournée de `turnDeg` autour de son axe. */
+  const localDirection = (
+    body: string,
+    date: Date,
+    towards: Vector3,
+    turnDeg = 0
+  ) => {
+    const rotation = PUBLISHED_ROTATIONS.get(body)!;
+    const north = ephemeris.getPublishedPole(rotation, date);
+    const meridian = ephemeris.getPublishedMeridian(rotation, date);
+    const east = north.clone().cross(meridian);
+    const to = towards.clone().normalize();
+    return geographicToLocalDirection(
+      (Math.asin(to.dot(north)) * 180) / Math.PI,
+      (Math.atan2(to.dot(east), to.dot(meridian)) * 180) / Math.PI + turnDeg
+    );
+  };
+
+  it.each(offered)('%s, le %s', async (body, day) => {
+    const { W, H, img, plain, facets } = await groundOf(body);
+    const parent = configs.get(body)!.parentName;
+    const at =
+      flybys.events.find(
+        (e) =>
+          (e.body === body || e.body === parent) && e.closestAt.startsWith(day)
+      )?.closestAt ?? seenSidePass(body)!;
+    const rotation = PUBLISHED_ROTATIONS.get(body)!;
     // Le Soleil vu d'une lune est celui de sa planète, à moins d'un dixième de degré.
     const planet = { uranus: Body.Uranus, neptune: Body.Neptune }[parent ?? ''];
     const seenByDay = (iso: string): number => {
@@ -822,19 +876,13 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
         .normalize();
       let lit = 0;
       let seen = 0;
-      if (facets) {
-        const toSun = geographicToLocalDirection(
-          (Math.asin(sun.dot(north)) * 180) / Math.PI,
-          (Math.atan2(sun.dot(east), sun.dot(meridian)) * 180) / Math.PI
-        );
-        for (const { at, normal } of facets) {
-          const weight = normal.dot(toSun);
+      if (facets.length > 0) {
+        const toSun = localDirection(body, date, sun);
+        for (const facet of facets) {
+          const weight = facet.normal.dot(toSun);
           if (weight <= 0) continue;
-          const { latitudeDeg, longitudeDeg } = localDirectionToGeographic(at);
-          const x = Math.floor((((longitudeDeg + 180) % 360) + 360) % 360);
           lit += weight;
-          if (photographed(x, Math.min(H - 1, Math.floor(90 - latitudeDeg))))
-            seen += weight;
+          if (facet.seen) seen += weight;
         }
         return seen / lit;
       }
@@ -857,4 +905,40 @@ describe('le bouton « côté photographié » : à l’instant du passage, le S
     if (parent === 'uranus')
       expect(seenByDay('2026-12-25T00:00:00Z')).toBeLessThan(0.01);
   });
+
+  /**
+   * Horizons ne peut pas servir de témoin à ces deux-là : il suit encore l'axe de 2009 pour Tempel 1 et celui de 2021 pour Arrokoth
+   * (mesuré le 2026-12-28). Les photos le peuvent : le sol éclairé que la sonde avait sous les yeux est celui qui porte du détail.
+   * Arrokoth se présentait presque par son pôle sud, donc un demi-tour y change moins de choses.
+   */
+  it.each([
+    ['tempel-1', 'stardust', '2011-02-15T04:38:00Z', 0.95, 0.2],
+    ['arrokoth', 'new-horizons', '2019-01-01T05:26:55Z', 0.85, 0.75],
+  ] as const)(
+    '%s : %s avait sous les yeux le sol qu’elle a photographié',
+    async (body, probe, iso, facing, turnedAway) => {
+      const { facets } = await groundOf(body);
+      const date = new Date(iso);
+      const from = horizons.getHeliocentricAU(body, date)!.clone();
+      const eye = horizons.getHeliocentricAU(probe, date)!.clone().sub(from);
+      const sun = from.negate();
+      const share = (turnDeg: number): number => {
+        const toEye = localDirection(body, date, eye, turnDeg);
+        const toSun = localDirection(body, date, sun, turnDeg);
+        let shown = 0;
+        let seen = 0;
+        for (const facet of facets) {
+          const weight = facet.normal.dot(toEye);
+          if (weight <= 0 || facet.normal.dot(toSun) <= 0) continue;
+          shown += weight;
+          if (facet.seen) seen += weight;
+        }
+        return seen / shown;
+      };
+      expect(share(0)).toBeGreaterThan(facing);
+      expect(share(180)).toBeLessThan(turnedAway);
+      for (const turnDeg of [90, 135, 225])
+        expect(share(turnDeg), String(turnDeg)).toBeLessThan(share(0));
+    }
+  );
 });

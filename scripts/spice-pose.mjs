@@ -7,6 +7,7 @@
  *   node scripts/spice-pose.mjs fetch  eros-approach
  *   node scripts/spice-pose.mjs guard  eros-approach   # la garde : code 1 si elle rompt
  *   node scripts/spice-pose.mjs search <cible> [--model <corps>] [--poles N]
+ *   node scripts/spice-pose.mjs spin   <corps>          # la rotation mesurée d'un noyau qui accélère
  *
  * Ce fichier ne fait que préparer l'environnement : un venv dans `.cache/spice-pose/venv`, aux
  * versions EXACTES de `scripts/spice-pose/requirements.txt` (recréé si la liste change), puis

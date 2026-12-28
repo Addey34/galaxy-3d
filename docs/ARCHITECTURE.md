@@ -5836,7 +5836,8 @@ main, et surtout pas une étymologie.
   qu'un module de l'application importe depuis `public/`. L'application a besoin, AU BUILD, de
   savoir quels corps portent des noms — c'est ce qui lui évite de demander quoi que ce soit au
   démarrage — et pas des formations elles-mêmes. 2 729 octets entrent dans le bundle, 3 174 028 sont
-  servis à l'approche, sous 8 rayons apparents, comme les tuiles de surface.
+  servis à l'approche, sous 8 rayons apparents, comme les tuiles de surface. Depuis le 2026-12-28 le CODE qui écrit ces noms
+  (`ui/gazetteerOverlay`) arrive au même moment : `ui/gazetteerOnDemand` tient sa place au démarrage.
 - **L'UAI publie parfois DEUX FOIS la même formation**, sous le même lien de fiche et sans champ
   qui dise laquelle est courante (mesuré le 2026-09-30 : douze identifiants sur Dione, Mars et
   Mercure). Une copie identique est retirée ; une copie DIVERGENTE (Kunisada : deux centres à
@@ -7395,7 +7396,7 @@ Leurs cibles étaient au catalogue, souvent avec les cartes et les formes que ce
 - **Éros a son axe et sa rotation publiés**, avec un témoin que rien d'autre n'a : NEAR, immobile sur elle pendant trois jours.
   `missionTours.test.ts` la pose sur la forme livrée, à 80 m du sol ; un quart de tour la met à plus de 1,5 km. Ida et
   Gaspra ont trouvé leur témoin le 2026-12-25, leur propre carte (§ « La phase de rotation des corps à modèle IAU ») ; Tempel 1
-  a aussi un modèle de rotation au noyau NAIF, mais aucun témoin : il attend.
+  a trouvé le sien le 2026-12-28, de la même façon.
 - **Une investigation du PDS n'est pas toujours une mission.** Galileo cite une collection de diapositives : son type est lu,
   puis elle est écartée. Une « Mission » absente de la requête reste une erreur.
 - **Une vue prise depuis une sonde attend l'image suivante** (`TourRuntimeHost.sceneRedrawn`). Avec « mouvement réduit » le vol
@@ -8367,7 +8368,7 @@ La rotation propre d'un corps est posée par `CelestialObject.setSurfaceRotation
 - **Corps de `DATED_ROTATION_BODIES`** (`config/datedRotation.ts` : Lune, Mars, et depuis le 2026-12-24 Mercure et Vénus) : le méridien origine du modèle IAU, calculé par `EphemerisService.getPrimeMeridianDirection` (`RotationAxis` d'astronomy-engine : α0, δ0, W, libration lunaire comprise) puis `core/bodyRotation.primeMeridianEquatorial`, à chaque image (`OrbitalMechanics.syncDatedSurfaceRotations`).
 - **Corps de `config/publishedRotationBodies.ts`** (`PUBLISHED_ROTATIONS` ; Cérès, Vesta, Éros, Pluton, Charon et vingt et une
   lunes, 2026-12-24 ; Gaspra, Ida et Lutetia, 2026-12-25 ; Donaldjohanson, 2026-12-26, par le noyau de la mission Lucy ; Bennu, Ryugu, Itokawa,
-  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
+  Šteins, Didymos et Dimorphos, 2026-12-27, par ceux de leurs missions ; 67P, Tempel 1 et Arrokoth, 2026-12-28) : astronomy-engine ne les oriente pas, leur modèle est LU dans le relevé du noyau NAIF
   (`factSources.snapshot.json`, `naifRotation`), jamais recopié. Il donne l'axe ET la phase, avec les termes périodiques de
   l'UAI (`core/iauPole.iauMeridianDeg`) : sans eux Mimas se trompe de 45°, Miranda de 23°, Triton de 10°, Téthys de 2,2°.
   `datedSurfaceRotation.test.ts` tient les lunes à moins de 0,3° en longitude et 0,1° en latitude du point subsolaire
@@ -8422,6 +8423,25 @@ la trajectoire de Rosetta chez Horizons passe à 560 km de Šteins au lieu de 80
 
 Deux limites : la période de Didymos est connue à 0,0001 h près, sa face d'aujourd'hui est donc perdue ; la rotation de Dimorphos est inconnue depuis l'impact,
 et le modèle d'avant continue faute de mieux.
+
+**67P change de vitesse, et l'application la suit (2026-12-28).** Les jets d'une comète la font tourner : 67P a ralenti jusqu'à l'été 2015, puis accéléré, et son
+jour est passé de 12,40 h à 12,06 h pendant le séjour de Rosetta. La rotation constante du noyau `ROS_CG_ROT_1408_1409_V10.TPC`, dont Horizons se sert à toute
+date, n'est juste qu'en août et septembre 2014 (il l'écrit) : dès 2015 elle peut montrer la face opposée.
+
+- **La donnée.** `pnpm pose:spice spin churyumov-gerasimenko` lit les trois fichiers d'orientation reconstruits par les navigateurs de l'ESA et écrit
+  `scripts/measured-spin.json` : treize nœuds (avance sur la rotation constante, et vitesse), à moins de 0,5° des fichiers. `facts:snapshot` les recopie dans
+  `naifRotation.bodies.churyumov-gerasimenko.pmDrift`, et `core/iauPole.meridianDriftDeg` interpole entre eux. Avant et après, la vitesse du bord continue.
+- **Le témoin.** Rosetta s'est posée le 2016-09-30 : sa trajectoire, que les nœuds ne connaissent pas, finit à moins de 30 m du sol du modèle livré, sur le petit
+  lobe, et ne bouge plus par rapport à lui pendant douze heures (`datedSurfaceRotation.test.ts`).
+- **La période de la fiche** est la dernière mesurée. Celle de la SBDB, 12,76 h, date d'avant le passage de 2009.
+
+**Tempel 1 et Arrokoth : le sol photographié est celui que la sonde avait devant elle (2026-12-28).** `textureOrientation.test.ts` pose le modèle à l'heure du
+survol et demande si le sol visible et éclairé est la partie photographiée de sa carte : 98 % pour Stardust, 94 % pour New Horizons ; tourné d'un demi-tour,
+moins de 20 % et moins de 75 % (New Horizons voyait Arrokoth presque par son pôle sud, un demi-tour y change moins de choses). Leurs fiches ont gagné un axe, une période et le bouton « côté photographié ». Horizons ne peut pas servir de témoin ici : il oriente
+encore Tempel 1 avec l'axe de 2009 et Arrokoth avec celui de 2021.
+
+Limites : rien n'a suivi ces trois noyaux depuis leur dernière visite, leur face d'aujourd'hui est donc arbitraire, et les fiches le disent ; Tempel 1 accélérait
+aussi, à l'impact de Deep Impact en 2005 son méridien était 31° plus loin que le mouvement constant que la scène applique.
 
 Tout autre corps n'intègre que `rotationSpeed · Δt` : bon rythme, phase arbitraire, donc longitudes de lieux non fiables. Ouvrir un corps = l'ajouter à la liste après un témoin de longitude de sa carte (`textureOrientation.test.ts`). Le sens de rotation n'entre pas dans le méridien : W décroît pour un corps rétrograde, et l'Est reste positif (SUPERSEDED 2026-12-24 : `getPrimeMeridianDirection` refusait un corps en main gauche).
 

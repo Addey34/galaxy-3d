@@ -16,6 +16,7 @@ import {
 import { ARTICLE_SHAPES } from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import publishedOrbits from './publishedOrbits.json';
+import measuredSpin from '../../scripts/measured-spin.json';
 import { shapeModelSize } from './shapeModelFixture';
 import {
   ALL_FACT_FIELDS,
@@ -731,6 +732,14 @@ const ARTICLE_VALUES: Record<
         quote:
           'Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km',
       },
+      rotationPeriod: {
+        value: 15.4453,
+        quote: 'Rotational Period 15.4453 hours',
+      },
+      axialTilt: {
+        value: 100.39 * D2R,
+        quote: 'Pole inclination to heliocentric orbit 100.39',
+      },
     },
   },
   'vernazza-2020-hygiea': {
@@ -834,6 +843,8 @@ const naif = snapshot.naifRotation as unknown as {
         nutPrecRa: number[] | null;
         nutPrecDec: number[] | null;
         pmRateDegPerDay: number;
+        /** Un noyau que son dégazage accélère : la dérive mesurée (`scripts/measured-spin.json`). */
+        pmDrift?: number[][];
       } | null;
     }
   >;
@@ -1270,7 +1281,7 @@ function expected(
       const reference = `${entry.kernel ?? naif.kernel}, BODY${entry.naifId}`;
       if (p.citation !== reference)
         fail(`citation « ${p.citation} » ≠ « ${reference} »`);
-      if (field === 'rotationPeriod' && entry.kernel) {
+      if (field === 'rotationPeriod') {
         if (p.method !== 'derived') fail('la période se DÉRIVE du taux publié');
         const turn = entry.rotation ?? fail('le noyau ne publie aucun taux');
         // La fiche arrondit au centième d'heure.
@@ -1302,6 +1313,27 @@ function expected(
       return {
         values: [angleBetween(spin, normal)],
         tolerance: 0.0051 * D2R,
+        absolute: true,
+      };
+    }
+    case 'esa-67p-attitude': {
+      // La dernière vitesse que l'ESOC a mesurée : le mouvement uniforme du noyau, plus la dérive au dernier nœud.
+      const { pmRateDegPerDay, pmDrift } = naif.bodies[name]!.rotation!;
+      const file = FACT_SOURCES[p.source].url.split('/').pop();
+      if (p.citation !== `${file}, 67P/C-G_CK`) fail('un autre fichier');
+      const { attitude } = measuredSpin['churyumov-gerasimenko'];
+      if (!Object.keys(attitude).at(-1)!.endsWith(file!))
+        fail('ce n’est pas le dernier fichier lu');
+      if (field !== 'rotationPeriod') break;
+      const turn = (rate: number) => (360 / (pmRateDegPerDay + rate)) * 24;
+      // Les deux nombres que la fiche écrit en toutes lettres.
+      expect(turn(pmDrift![0]![2]!).toFixed(2)).toBe('12.40');
+      expect(
+        Math.round(60 * (turn(pmDrift![0]![2]!) - turn(pmDrift!.at(-1)![2]!)))
+      ).toBe(21);
+      return {
+        values: [turn(pmDrift!.at(-1)![2]!)],
+        tolerance: 0.0005,
         absolute: true,
       };
     }

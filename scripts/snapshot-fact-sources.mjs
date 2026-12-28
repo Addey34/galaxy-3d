@@ -862,6 +862,9 @@ const NAIF_TARGET = JSON.parse(
  * absence n'est pas un trou du relevé : c'est elle que la fiche d'Hypérion, de Néréide et des
  * quatre petites lunes de Pluton cite comme raison de ne pas publier d'obliquité.
  */
+const MEASURED_SPIN = JSON.parse(
+  readFileSync(new URL('./measured-spin.json', import.meta.url), 'utf8')
+);
 async function naifRotation() {
   const response = await get(NAIF_TARGET.url);
   const text = response.text;
@@ -966,6 +969,30 @@ async function naifRotation() {
     const pm = scalars[`BODY${target.id}_PM`];
     if (!pm)
       throw new Error(`noyau PCK : ${body} a un pôle mais pas de méridien`);
+    // Un noyau peut dater ses constantes d'une autre époque que J2000 (Tempel 1 : le survol de Stardust) : W y est ramené.
+    const epoch = data.match(
+      new RegExp(`BODY${target.id}_CONSTANTS_JED_EPOCH\\s*=\\s*([\\d.]+)`)
+    );
+    const pmAtJ2000 = epoch
+      ? (((pm[0] - pm[1] * (Number(epoch[1]) - 2451545)) % 360) + 360) % 360
+      : pm[0];
+    if (epoch && pm[2])
+      throw new Error(`noyau PCK : ${body}, époque propre et terme en t²`);
+    // Un noyau que son dégazage accélère : la dérive mesurée (`pnpm pose:spice spin`) se compte sur CE mouvement uniforme.
+    const measured = MEASURED_SPIN[body];
+    const spinning = measured?.uniform;
+    if (
+      measured &&
+      (spinning.poleRaDeg !== pole[0] ||
+        spinning.poleDecDeg !== scalars[`BODY${target.id}_POLE_DEC`][0] ||
+        spinning.pmDeg !== pm[0] ||
+        spinning.pmRateDegPerDay !== pm[1])
+    )
+      throw new Error(`${body} : la dérive ne part pas du modèle du noyau`);
+    const nutation = (name) =>
+      target.withoutNutation
+        ? null
+        : (scalars[`BODY${target.id}_NUT_PREC_${name}`] ?? null);
     const key = `BODY${target.system}_NUT_PREC_ANGLES`;
     if (target.system !== null && angles[key])
       systems[target.system] = angles[key];
@@ -976,12 +1003,13 @@ async function naifRotation() {
       rotation: {
         poleRaDeg: pole,
         poleDecDeg: scalars[`BODY${target.id}_POLE_DEC`],
-        nutPrecRa: scalars[`BODY${target.id}_NUT_PREC_RA`] ?? null,
-        nutPrecDec: scalars[`BODY${target.id}_NUT_PREC_DEC`] ?? null,
-        nutPrecPm: scalars[`BODY${target.id}_NUT_PREC_PM`] ?? null,
-        pmDeg: pm[0],
+        nutPrecRa: nutation('RA'),
+        nutPrecDec: nutation('DEC'),
+        nutPrecPm: nutation('PM'),
+        pmDeg: pmAtJ2000,
         pmRateDegPerDay: pm[1],
         pmQuadDegPerDay2: pm[2] ?? 0,
+        ...(measured && { pmDrift: measured.knots }),
       },
       radiiKm,
     };
@@ -1165,6 +1193,8 @@ const ARTICLES = {
     url: 'https://arxiv.org/html/2605.30069v1',
     quotes: [
       'Diameter of a Sphere of Equal Volume: 19.896 km 17.349 km 13.845 km',
+      'Rotational Period 15.4453 hours',
+      'Pole inclination to heliocentric orbit 100.39',
     ],
   },
   'pds-tempel1-shape': {

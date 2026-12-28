@@ -8,7 +8,7 @@
  */
 import { STORAGE_KEYS } from '@/config/storageKeys';
 import { onLocaleChange, t } from '@/i18n';
-import type { GazetteerOverlay } from './gazetteerOverlay';
+import type { GazetteerLayer } from './gazetteerOnDemand';
 
 function readStored(): boolean {
   try {
@@ -26,7 +26,9 @@ function writeStored(enabled: boolean): void {
   }
 }
 
-export function setupGazetteerToggle(overlay: GazetteerOverlay): void {
+export function setupGazetteerToggle(
+  overlay: Pick<GazetteerLayer, 'setActive'>
+): void {
   const wrapper = document.createElement('label');
   wrapper.id = 'gazetteer-toggle-wrapper';
   wrapper.className = 'settings-switch';
