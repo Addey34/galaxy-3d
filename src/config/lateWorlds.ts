@@ -21,10 +21,11 @@ import gazetteerIndex from './gazetteerIndex.json';
 import { LANDING_PAGE_BODIES, NAVIGABLE_BODIES } from './navigable';
 import { adoptTraits, type WorldTraits } from './worldTraits';
 
-/** L'index tel que la construction l'écrit : un parent, un genre, puis `[id, couleur, nom anglais, noms qui en diffèrent]`. */
+/** L'index tel que la construction l'écrit : un parent, un genre, une proximité, puis `[id, couleur, nom anglais, noms qui en diffèrent]`. */
 export type LateIndexGroup = readonly [
   parent: string | null,
   kind: BodyKind,
+  near: 0 | 1,
   worlds: readonly (readonly [
     id: string,
     color: string,
@@ -39,6 +40,8 @@ export interface LateIndexRow {
   /** Le corps autour duquel il tourne, ou `null` pour un corps de premier niveau. */
   readonly parent: string | null;
   readonly kind: BodyKind;
+  /** Assez près de sa planète pour entrer avec elle (`src/build/lateWorlds.ts`, `isCompanion`). */
+  readonly near: boolean;
   /** `0xRRGGBB`, comme dans les fiches. */
   readonly color: string;
   readonly displayName: LocalizedText;
@@ -63,14 +66,16 @@ export interface JoinedWorlds {
   readonly ephemerides: Readonly<Record<string, HorizonsBodyManifest>>;
 }
 
-const worlds: readonly LateIndexRow[] = groups.flatMap(([parent, kind, rows]) =>
-  rows.map(([id, color, en, others]) => ({
-    id,
-    parent,
-    kind,
-    color,
-    displayName: { en, fr: en, es: en, 'pt-BR': en, ...others },
-  }))
+const worlds: readonly LateIndexRow[] = groups.flatMap(
+  ([parent, kind, near, rows]) =>
+    rows.map(([id, color, en, others]) => ({
+      id,
+      parent,
+      kind,
+      near: near === 1,
+      color,
+      displayName: { en, fr: en, es: en, 'pt-BR': en, ...others },
+    }))
 );
 nameLateWorlds(worlds);
 
@@ -79,6 +84,17 @@ const byId = new Map(worlds.map((row) => [row.id, row]));
 /** Les mondes que les listes doivent montrer sans qu'ils soient au catalogue. */
 export const lateWorldRows = (): LateIndexRow[] =>
   worlds.filter((row) => !NAVIGABLE_BODIES.has(row.id));
+
+/** Les petites lunes qui entrent quand on regarde ce corps, ou la planète dont il est la lune. */
+export function companionsOf(name: string): string[] {
+  const { bodies } = CELESTIAL_CONFIG;
+  const planet = bodies[name]
+    ? name
+    : Object.keys(bodies).find((id) => bodies[id]!.satellites?.[name]);
+  return worlds
+    .filter((row) => row.near && row.parent === planet)
+    .map(({ id }) => id);
+}
 
 /** Le paquet d'un monde : le sien, ou celui de son parent quand ce parent est tardif (il n'entre pas sans lui). */
 const packetOf = ({ id, parent }: LateIndexRow): string =>

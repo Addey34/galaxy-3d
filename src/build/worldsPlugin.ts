@@ -19,6 +19,7 @@ import type { LocalizedText } from '../types';
 import { lateOwner } from '../../scripts/lib/startup-manifest.mjs';
 import { clientFactSnapshot } from './clientFactSnapshot';
 import {
+  isCompanion,
   lateWorlds,
   onlyBodies,
   startupRecord,
@@ -52,6 +53,7 @@ export const SERVER_ONLY_FIELDS: readonly string[] = [
 
 type FullRecord = WorldRecord &
   TraitRecord & {
+    readonly facts?: { readonly radiusKm?: { readonly value?: unknown } };
     readonly config?: Record<string, unknown>;
     readonly elements?: Record<string, unknown>;
   };
@@ -85,6 +87,15 @@ export function readRegistry(root: string): Registry {
     lateIds: new Set(late.map(({ id }) => id)),
   };
 }
+
+const orbitOf = (record: FullRecord) =>
+  record.config?.relativeOrbitalElements as
+    { semiMajorAxisAU?: number } | undefined;
+
+const radiusOf = (record?: FullRecord): number | undefined => {
+  const value = record?.facts?.radiusKm?.value;
+  return typeof value === 'number' ? value : undefined;
+};
 
 const without = (
   record: object,
@@ -158,11 +169,12 @@ export function worldsPlugin(root: string) {
   };
 
   /**
-   * L'index, compact parce qu'une adresse directe l'attend : un groupe par parent et par genre, puis `[id, couleur, nom anglais]` et
-   * les seules langues où le nom change. `config/lateWorlds.ts` le déplie.
+   * L'index, compact parce qu'une adresse directe l'attend : un groupe par parent, par genre et par proximité (`isCompanion`), puis
+   * `[id, couleur, nom anglais]` et les seules langues où le nom change. `config/lateWorlds.ts` le déplie.
    */
   const index = ({ late, records }: Registry): string => {
-    const groups: [string | null, string, unknown[]][] = [];
+    type Group = [string | null, string, 0 | 1, unknown[]];
+    const groups: Group[] = [];
     for (const { id, parent } of late) {
       const record = records.get(id)!;
       const body = (record.config ?? record.elements)!;
@@ -170,13 +182,19 @@ export function worldsPlugin(root: string) {
       const color = body.orbitalColor ?? body.color ?? body.fallbackColor;
       const { en, ...others } = body.displayName as LocalizedText;
       const differ = Object.entries(others).filter(([, name]) => name !== en);
+      const near = isCompanion(
+        orbitOf(record)?.semiMajorAxisAU,
+        parent === null ? undefined : radiusOf(records.get(parent))
+      )
+        ? 1
+        : 0;
       const last = groups.at(-1);
-      const group =
-        last?.[0] === parent && last[1] === kind
+      const group: Group =
+        last?.[0] === parent && last[1] === kind && last[2] === near
           ? last
-          : ([parent, kind, []] satisfies [string | null, string, unknown[]]);
+          : [parent, kind, near, []];
       if (group !== last) groups.push(group);
-      group[2].push([
+      group[3].push([
         id,
         color,
         en,

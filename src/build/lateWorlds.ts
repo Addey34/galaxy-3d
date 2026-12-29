@@ -63,6 +63,19 @@ export function lateWorlds(
   return out;
 }
 
+const KM_PER_AU = 149_597_870.7;
+/** Au-delà, une lune sort du cadre quand on regarde sa planète. Les lunes des anneaux sont à 2 ou 4 rayons, les irrégulières à plus de 90. */
+export const COMPANION_RADII = 10;
+
+/** Cette lune tourne-t-elle assez près de sa planète pour entrer dans la scène avec elle, sans qu'on la choisisse ? */
+export function isCompanion(
+  semiMajorAxisAU: number | undefined,
+  parentRadiusKm: number | undefined
+): boolean {
+  if (!semiMajorAxisAU || !parentRadiusKm) return false;
+  return semiMajorAxisAU * KM_PER_AU < COMPANION_RADII * parentRadiusKm;
+}
+
 /** La fiche telle que le démarrage la reçoit : sans ses lunes tardives. */
 export function startupRecord<T extends object>(
   record: T,

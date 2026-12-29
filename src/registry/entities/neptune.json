@@ -54,6 +54,12 @@
     },
     "loadPriority": 10,
     "satellites": [
+      "naiad",
+      "thalassa",
+      "despina",
+      "galatea",
+      "larissa",
+      "hippocamp",
       "triton",
       "proteus",
       "nereid"

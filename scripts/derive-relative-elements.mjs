@@ -64,6 +64,16 @@ const manifest = JSON.parse(
   readFileSync(join(EPHEMERIDES_DIR, 'manifest.json'), 'utf-8')
 );
 
+/**
+ * L'échantillon le plus proche d'une date. Un fichier qui s'arrête avant (Daphnis, 2018) rend son dernier : l'époque imprimée est
+ * toujours celle de l'échantillon lu, jamais celle demandée.
+ */
+function sampleIndex(entry, date) {
+  const jd = date.getTime() / MS_PER_DAY + UNIX_EPOCH_JD;
+  const index = Math.round((jd - entry.startJdTdb) / entry.stepDays);
+  return Math.min(Math.max(index, 0), entry.sampleCount - 1);
+}
+
 /** État (position UA, vitesse UA/jour) d'un corps à une date, lu sur son binaire. */
 function stateAt(name, date) {
   const entry = manifest.bodies[name];
@@ -73,9 +83,7 @@ function stateAt(name, date) {
   );
   // Le manifeste date en TDB ; l'écart TDB-UTC (~70 s) est très en dessous du pas de 4 jours
   // et ne déplace pas l'échantillon retenu de façon significative pour un repli.
-  const jd = date.getTime() / MS_PER_DAY + UNIX_EPOCH_JD;
-  const index = Math.round((jd - entry.startJdTdb) / entry.stepDays);
-  if (index < 0 || index >= entry.sampleCount) return null;
+  const index = sampleIndex(entry, date);
   const i = index * COMPONENTS_PER_SAMPLE;
   const sampleDate = new Date(
     (entry.startJdTdb + index * entry.stepDays - UNIX_EPOCH_JD) * MS_PER_DAY
@@ -196,8 +204,7 @@ function meanMotionPeriodDays(name, mu) {
       v: [samples[i + 3], samples[i + 4], samples[i + 5]],
     };
   };
-  const jd = EPOCH.getTime() / MS_PER_DAY + UNIX_EPOCH_JD;
-  const center = Math.round((jd - entry.startJdTdb) / entry.stepDays);
+  const center = sampleIndex(entry, EPOCH);
   const first = at(center);
   let rMin = Infinity;
   let rMax = 0;

@@ -1,5 +1,6 @@
 /**
- * DEMANDER UN MONDE QUI N'EST PAS AU DÉMARRAGE. La seule porte : choix dans une liste, recherche, visite, lien direct, réglage.
+ * DEMANDER UN MONDE QUI N'EST PAS AU DÉMARRAGE. La seule porte : choix dans une liste, recherche, visite, lien direct, réglage, ou
+ * planète qu'on vient regarder (`ensureCompanions`).
  *
  * Un monde est PRÊT quand il est au catalogue et dans la scène, à sa place. Pour les mondes du démarrage c'est vrai tout de suite, et
  * rien ici ne charge quoi que ce soit : l'index des mondes tardifs (`config/lateWorlds.ts`) n'est demandé que pour un nom inconnu.
@@ -62,6 +63,20 @@ export function perCatalogue<T>(build: () => T): () => T {
     }
     return value;
   };
+}
+
+/**
+ * On regarde ce corps : les petites lunes proches de sa planète entrent aussi (celles des anneaux, pas les irrégulières, trop loin pour
+ * être vues de là). Un échec se tait : personne ne les a demandées, et regarder la planète de nouveau réessaie.
+ */
+export async function ensureCompanions(name: string): Promise<void> {
+  try {
+    const { companionsOf } = await lateWorldsModule();
+    const names = companionsOf(name);
+    if (names.length > 0) await ensureWorlds(names);
+  } catch {
+    /* L'index n'est pas arrivé. */
+  }
 }
 
 async function join(names: readonly string[]): Promise<void> {

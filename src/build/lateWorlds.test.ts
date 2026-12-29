@@ -16,7 +16,13 @@ import {
   startupManifest,
   type EphemerisManifest,
 } from '../../scripts/lib/startup-manifest.mjs';
-import { lateWorlds, startupRecord, type WorldRecord } from './lateWorlds';
+import {
+  COMPANION_RADII,
+  isCompanion,
+  lateWorlds,
+  startupRecord,
+  type WorldRecord,
+} from './lateWorlds';
 import { worldsPlugin } from './worldsPlugin';
 
 /**
@@ -183,6 +189,29 @@ describe('200 mondes tardifs de plus', () => {
     const size = (root: string): number =>
       worldsPlugin(root).load('\0virtual:late-worlds')!.length;
     expect((size(after) - size(before)) / COUNT).toBeLessThan(200);
+  });
+});
+
+describe('isCompanion', () => {
+  const AU = 149_597_870.7;
+
+  it('garde les lunes des anneaux, écarte les irrégulières', () => {
+    // Pan et Télesto autour de Saturne, Puck autour d'Uranus : demi-grands axes et rayons publiés.
+    for (const [km, radius] of [
+      [133_600, 60_268],
+      [294_700, 60_268],
+      [86_000, 25_559],
+    ] as const)
+      expect(isCompanion(km / AU, radius), String(km)).toBe(true);
+    // Phœbé et Himalia, à 215 et 160 rayons.
+    expect(isCompanion(12_929_400 / AU, 60_268)).toBe(false);
+    expect(isCompanion(11_439_000 / AU, 71_492)).toBe(false);
+    expect(isCompanion((COMPANION_RADII * 60_268) / AU, 60_268)).toBe(false);
+  });
+
+  it('ne devine rien sans distance ou sans rayon', () => {
+    expect(isCompanion(undefined, 60_268)).toBe(false);
+    expect(isCompanion(0.001, undefined)).toBe(false);
   });
 });
 

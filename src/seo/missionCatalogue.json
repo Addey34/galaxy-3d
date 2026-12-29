@@ -663,7 +663,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.aegaeon",
      "name": "Aegaeon",
      "type": "Satellite",
-     "body": null
+     "body": "aegaeon"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.albiorix",
@@ -675,7 +675,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.anthe",
      "name": "Anthe",
      "type": "Satellite",
-     "body": null
+     "body": "anthe"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.atlas",
@@ -705,13 +705,13 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.calypso",
      "name": "Calypso",
      "type": "Satellite",
-     "body": null
+     "body": "calypso"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.daphnis",
      "name": "Daphnis",
      "type": "Satellite",
-     "body": null
+     "body": "daphnis"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.dione",
@@ -729,7 +729,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.epimetheus",
      "name": "Epimetheus",
      "type": "Satellite",
-     "body": null
+     "body": "epimetheus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.erriapus",
@@ -759,7 +759,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.helene",
      "name": "Helene",
      "type": "Satellite",
-     "body": null
+     "body": "helene"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.hyperion",
@@ -789,7 +789,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.janus",
      "name": "Janus",
      "type": "Satellite",
-     "body": null
+     "body": "janus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.kari",
@@ -813,7 +813,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.methone",
      "name": "Methone",
      "type": "Satellite",
-     "body": null
+     "body": "methone"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.mimas",
@@ -843,37 +843,37 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.pallene",
      "name": "Pallene",
      "type": "Satellite",
-     "body": null
+     "body": "pallene"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.pan",
      "name": "Pan",
      "type": "Satellite",
-     "body": null
+     "body": "pan"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.pandora",
      "name": "Pandora",
      "type": "Satellite",
-     "body": null
+     "body": "pandora"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.phoebe",
      "name": "Phoebe",
      "type": "Satellite",
-     "body": null
+     "body": "phoebe"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.polydeuces",
      "name": "Polydeuces",
      "type": "Satellite",
-     "body": null
+     "body": "polydeuces"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.prometheus",
      "name": "Prometheus",
      "type": "Satellite",
-     "body": null
+     "body": "prometheus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.rhea",
@@ -927,7 +927,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.telesto",
      "name": "Telesto",
      "type": "Satellite",
-     "body": null
+     "body": "telesto"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.tethys",
@@ -1538,13 +1538,13 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.epimetheus",
      "name": "Epimetheus",
      "type": "Satellite",
-     "body": null
+     "body": "epimetheus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.helene",
      "name": "Helene",
      "type": "Satellite",
-     "body": null
+     "body": "helene"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.hyperion",
@@ -1556,7 +1556,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.janus",
      "name": "Janus",
      "type": "Satellite",
-     "body": null
+     "body": "janus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.mimas",
@@ -1568,13 +1568,13 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.pandora",
      "name": "Pandora",
      "type": "Satellite",
-     "body": null
+     "body": "pandora"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.prometheus",
      "name": "Prometheus",
      "type": "Satellite",
-     "body": null
+     "body": "prometheus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.rhea",
@@ -3205,7 +3205,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.adrastea",
      "name": "Adrastea",
      "type": "Satellite",
-     "body": null
+     "body": "adrastea"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.amalthea",
@@ -3241,19 +3241,19 @@
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.metis",
      "name": "Metis",
      "type": "Satellite",
-     "body": null
+     "body": "metis"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.thebe",
      "name": "Thebe",
      "type": "Satellite",
-     "body": null
+     "body": "thebe"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.neptune.larissa",
      "name": "Larissa",
      "type": "Satellite",
-     "body": null
+     "body": "larissa"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.neptune.nereid",
@@ -3289,7 +3289,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.calypso",
      "name": "Calypso",
      "type": "Satellite",
-     "body": null
+     "body": "calypso"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.dione",
@@ -3307,13 +3307,13 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.epimetheus",
      "name": "Epimetheus",
      "type": "Satellite",
-     "body": null
+     "body": "epimetheus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.helene",
      "name": "Helene",
      "type": "Satellite",
-     "body": null
+     "body": "helene"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.hyperion",
@@ -3331,7 +3331,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.janus",
      "name": "Janus",
      "type": "Satellite",
-     "body": null
+     "body": "janus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.mimas",
@@ -3343,19 +3343,19 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.pandora",
      "name": "Pandora",
      "type": "Satellite",
-     "body": null
+     "body": "pandora"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.phoebe",
      "name": "Phoebe",
      "type": "Satellite",
-     "body": null
+     "body": "phoebe"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.prometheus",
      "name": "Prometheus",
      "type": "Satellite",
-     "body": null
+     "body": "prometheus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.rhea",
@@ -3367,7 +3367,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.telesto",
      "name": "Telesto",
      "type": "Satellite",
-     "body": null
+     "body": "telesto"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.tethys",
@@ -3403,7 +3403,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.uranus.puck",
      "name": "Puck",
      "type": "Satellite",
-     "body": null
+     "body": "puck"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.uranus.titania",

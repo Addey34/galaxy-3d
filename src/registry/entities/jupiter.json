@@ -61,7 +61,10 @@
     },
     "loadPriority": 5,
     "satellites": [
+      "metis",
+      "adrastea",
       "amalthea",
+      "thebe",
       "io",
       "europa",
       "ganymede",

@@ -1,0 +1,147 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "larissa",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "publishedRotation": true,
+  "gaps": {
+    "shapeModel": {
+      "reason": "published-not-imported",
+      "source": "EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Larissa",
+      "fr": "Larissa",
+      "es": "Larisa",
+      "pt-BR": "Larissa"
+    },
+    "frame": "parentRelative",
+    "rotationBody": "Neptune",
+    "radius": 0.06,
+    "rotationSpeed": {
+      "$rotationHours": {
+        "$days": 0.5546538604239166
+      }
+    },
+    "orbitalColor": "0x9a9a9a",
+    "fallbackColor": "0x3c3c3c",
+    "relativeEphemeris": {
+      "kind": "horizonsParentRelative"
+    },
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": 0.0004919801556,
+      "eccentricity": 0.00161933,
+      "inclinationRad": {
+        "$deg": 28.3519
+      },
+      "ascendingNodeRad": {
+        "$deg": 49.154
+      },
+      "argPerihelionRad": {
+        "$deg": 274.121
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 316.6784
+      },
+      "epoch": {
+        "$date": "2025-12-31T00:00:00.000Z"
+      }
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": {
+        "$deg": 28.3519
+      },
+      "ascendingNode": {
+        "$deg": 49.154
+      },
+      "description": {
+        "en": "A small moon of Neptune, discovered in 1989. It is about 190 km across. It goes round the planet in 13.3 hours, about 73,500 km away.",
+        "fr": "Une petite lune de Neptune, découverte en 1989. Elle mesure environ 190 km de large. Elle fait le tour de la planète en 13,3 heures, à environ 73 500 km.",
+        "es": "Una pequeña luna de Neptuno, descubierta en 1989. Mide unos 190 km de ancho. Da la vuelta al planeta en 13,3 horas, a unos 73.500 km.",
+        "pt-BR": "Uma pequena lua de Netuno, descoberta em 1989. Mede cerca de 190 km de largura. Dá a volta ao planeta em 13,3 horas, a cerca de 73.500 km."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Larissa_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Larissa_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Larisa_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Larissa_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 96
+      }
+    },
+    "loadPriority": 20
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 96,
+      "source": "jpl-ssd-satellite-physical-parameters",
+      "method": "measured",
+      "uncertainty": 7
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Not really measured: the uncertainty JPL gives for the mass of Larissa is larger than the mass itself.",
+        "fr": "Pas vraiment mesurée : l'incertitude que JPL donne à la masse de Larissa dépasse la masse elle-même.",
+        "es": "No medida realmente: la incertidumbre que el JPL da a la masa de Larisa supera la propia masa.",
+        "pt-BR": "Não medida de fato: a incerteza que o JPL dá à massa de Larissa supera a própria massa."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from the mass, and none has been measured for this moon.",
+        "fr": "La gravité de surface se dérive de la masse, et aucune n'a été mesurée pour cette lune.",
+        "es": "La gravedad en la superficie se deriva de la masa, y no se ha medido ninguna para esta luna.",
+        "pt-BR": "A gravidade na superfície é derivada da massa, e nenhuma foi medida para esta lua."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "No temperature is published where its other figures come from: neither NASA's satellite fact sheets nor JPL's satellite tables carry one.",
+        "fr": "Aucune température n'est publiée là où viennent ses autres chiffres : ni les fiches des satellites de la NASA, ni les tables des satellites de JPL n'en portent.",
+        "es": "No se publica ninguna temperatura allí donde se obtienen sus demás cifras: ni las hojas de datos de satélites de la NASA ni las tablas de satélites del JPL la incluyen.",
+        "pt-BR": "Nenhuma temperatura é publicada onde vêm os seus outros números: nem as fichas dos satélites da NASA nem as tabelas de satélites do JPL a trazem."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0.08
+      },
+      "source": "naif-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "pck00011.tpc, BODY807"
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 73548
+      },
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "orbitPeriodDays": {
+      "value": 0.5546533033762605,
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "rotationPeriod": {
+      "source": "naif-pck",
+      "method": "derived",
+      "citation": "pck00011.tpc, BODY807"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/entity-scaffold.mjs depuis les tables du JPL et du NSSDCA. Éléments osculateurs dérivés de son fichier Horizons (code 807)."
+  }
+}

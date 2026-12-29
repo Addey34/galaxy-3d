@@ -1,0 +1,149 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "prometheus",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "publishedRotation": true,
+  "gaps": {
+    "shapeModel": {
+      "reason": "published-not-imported",
+      "source": "EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Prometheus",
+      "fr": "Prométhée",
+      "es": "Prometeo",
+      "pt-BR": "Prometeu"
+    },
+    "frame": "parentRelative",
+    "rotationBody": "Saturn",
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$rotationHours": {
+        "$days": 0.6129861107563738
+      }
+    },
+    "orbitalColor": "0x9a9a9a",
+    "fallbackColor": "0x898989",
+    "relativeEphemeris": {
+      "kind": "horizonsParentRelative"
+    },
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": 0.0009360715331,
+      "eccentricity": 0.00690871,
+      "inclinationRad": {
+        "$deg": 28.0465
+      },
+      "ascendingNodeRad": {
+        "$deg": 169.537
+      },
+      "argPerihelionRad": {
+        "$deg": 226.9843
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 1.3166
+      },
+      "epoch": {
+        "$date": "2025-12-31T00:00:00.000Z"
+      }
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": {
+        "$deg": 28.0465
+      },
+      "ascendingNode": {
+        "$deg": 169.537
+      },
+      "description": {
+        "en": "A small moon of Saturn, discovered in 1980. It is about 86 km across. It goes round the planet in 14.7 hours, about 139,000 km away.",
+        "fr": "Une petite lune de Saturne, découverte en 1980. Elle mesure environ 86 km de large. Elle fait le tour de la planète en 14,7 heures, à environ 139 000 km.",
+        "es": "Una pequeña luna de Saturno, descubierta en 1980. Mide unos 86 km de ancho. Da la vuelta al planeta en 14,7 horas, a unos 139.000 km.",
+        "pt-BR": "Uma pequena lua de Saturno, descoberta em 1980. Mede cerca de 86 km de largura. Dá a volta ao planeta em 14,7 horas, a cerca de 139.000 km."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Prometheus_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Prom%C3%A9th%C3%A9e_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Prometeo_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Prometeu_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 43.1
+      }
+    },
+    "loadPriority": 20
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 43.1,
+      "source": "jpl-ssd-satellite-physical-parameters",
+      "method": "measured",
+      "uncertainty": 1.2
+    },
+    "massKg": {
+      "value": {
+        "$gm": 0.01071
+      },
+      "source": "jpl-ssd-satellite-physical-parameters",
+      "method": "derived",
+      "uncertainty": {
+        "$gm": 0.00001
+      },
+      "detail": "massFromGM"
+    },
+    "gravity": {
+      "value": {
+        "$gm": 0.01071,
+        "$radiusKm": 43.1
+      },
+      "source": "jpl-ssd-satellite-physical-parameters",
+      "method": "derived",
+      "detail": "gravityFromGM"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "No temperature is published where its other figures come from: neither NASA's satellite fact sheets nor JPL's satellite tables carry one.",
+        "fr": "Aucune température n'est publiée là où viennent ses autres chiffres : ni les fiches des satellites de la NASA, ni les tables des satellites de JPL n'en portent.",
+        "es": "No se publica ninguna temperatura allí donde se obtienen sus demás cifras: ni las hojas de datos de satélites de la NASA ni las tablas de satélites del JPL la incluyen.",
+        "pt-BR": "Nenhuma temperatura é publicada onde vêm os seus outros números: nem as fichas dos satélites da NASA nem as tabelas de satélites do JPL a trazem."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0.02
+      },
+      "source": "naif-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "pck00011.tpc, BODY616"
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 139353
+      },
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "orbitPeriodDays": {
+      "value": 0.6129886676751599,
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "rotationPeriod": {
+      "source": "naif-pck",
+      "method": "derived",
+      "citation": "pck00011.tpc, BODY616"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/entity-scaffold.mjs depuis les tables du JPL et du NSSDCA. Éléments osculateurs dérivés de son fichier Horizons (code 616)."
+  }
+}

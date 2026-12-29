@@ -11,6 +11,9 @@
  * `generate-horizons-ephemerides.mjs`, au pas que `measure-ephemeris-step.mjs` mesure. La fiche est construite par
  * `lib/moon-record.mjs`, qui écrit la raison de ce qu'aucune table ne publie. Puis les fichiers dérivés sont rejoués.
  *
+ * Coupé en route (réseau, source muette), il se relance avec la même commande : une cible déjà écrite et un fichier de positions déjà
+ * téléchargé ne sont pas refaits.
+ *
  * Ce qu'il ne fait PAS : chercher une forme ou une carte publiées, ni juger une description. Une fiche amorcée se relit.
  * Le monde naît TARDIF (`"startup": false`) : il ne coûte rien au démarrage.
  */
@@ -18,6 +21,7 @@ import { execFileSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   statSync,
   writeFileSync,
@@ -150,37 +154,61 @@ async function coverage(naif, parent) {
   };
 }
 
+/**
+ * Les articles de TOUTES les lunes, une requête par langue : l'API prend 50 titres à la fois, et refuse qui l'interroge lune par lune
+ * (mesuré le 2026-12-29 à la trente-cinquième).
+ */
+async function wikipediaPages(names) {
+  const pages = new Map(names.map((name) => [name, { titles: {} }]));
+  for (const lang of ['fr', 'es', 'pt'])
+    for (let from = 0; from < names.length; from += 50) {
+      const asked = names.slice(from, from + 50);
+      const url = new URL('https://en.wikipedia.org/w/api.php');
+      for (const [key, value] of Object.entries({
+        action: 'query',
+        format: 'json',
+        formatversion: '2',
+        prop: 'langlinks|description',
+        lllang: lang,
+        lllimit: '500',
+        redirects: '1',
+        titles: asked.map((name) => `${name} (moon)`).join('|'),
+      }))
+        url.searchParams.set(key, value);
+      const response = await fetch(url, { headers: HEADERS });
+      const text = await response.text();
+      if (!response.ok || !text.startsWith('{'))
+        throw new Error(`Wikipédia : HTTP ${response.status}, ${text}`);
+      const { query } = JSON.parse(text);
+      const moved = new Map(query.redirects?.map(({ from, to }) => [from, to]));
+      for (const name of asked) {
+        const title = moved.get(`${name} (moon)`) ?? `${name} (moon)`;
+        const page = query.pages.find((candidate) => candidate.title === title);
+        const entry = pages.get(name);
+        entry.page = page;
+        entry.titles[lang] = page?.langlinks?.[0]?.title;
+      }
+    }
+  return pages;
+}
+
 /** Les articles d'une lune dans les quatre langues, et ses noms : le titre de chacun, sans son homonymie. */
-async function wikipedia(name, parent, firstSeen) {
+function wikipedia(name, parent, firstSeen, { page, titles }) {
   const planet = parent[0].toUpperCase() + parent.slice(1);
-  const url = new URL('https://en.wikipedia.org/w/api.php');
-  for (const [key, value] of Object.entries({
-    action: 'query',
-    format: 'json',
-    formatversion: '2',
-    prop: 'langlinks|description',
-    lllimit: '500',
-    redirects: '1',
-    titles: `${name} (moon)`,
-  }))
-    url.searchParams.set(key, value);
-  const response = await fetch(url, { headers: HEADERS });
-  const [page] = (await response.json()).query.pages;
   if (
+    !page ||
     page.missing ||
     !new RegExp(`moon of ${planet}`, 'i').test(page.description)
   )
     throw new Error(
-      `${name} : « ${page.title} » n'est pas l'article d'une lune de ${planet} (${page.description ?? 'absent'})`
+      `${name} : « ${page?.title} » n'est pas l'article d'une lune de ${planet} (${page?.description ?? 'absent'})`
     );
   const link = (host, title) =>
     `https://${host}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%2C/g, ',')}`;
-  const title = (lang) =>
-    page.langlinks?.find((entry) => entry.lang === lang)?.title;
   const bare = (text) => text?.replace(/ \([^)]*\)$/, '');
   // La règle de `scripts/display-names.mjs` : vue depuis 1990, une lune garde son nom de l'UAI partout.
   const localized = (lang) =>
-    (firstSeen < 1990 ? bare(title(lang)) : undefined) ?? name;
+    (firstSeen < 1990 ? bare(titles[lang]) : undefined) ?? name;
   return {
     names: {
       en: name,
@@ -190,9 +218,9 @@ async function wikipedia(name, parent, firstSeen) {
     },
     wiki: {
       en: link('en', page.title),
-      fr: title('fr') ? link('fr', title('fr')) : link('en', page.title),
-      ...(title('es') ? { es: link('es', title('es')) } : {}),
-      ...(title('pt') ? { 'pt-BR': link('pt', title('pt')) } : {}),
+      fr: titles.fr ? link('fr', titles.fr) : link('en', page.title),
+      ...(titles.es ? { es: link('es', titles.es) } : {}),
+      ...(titles.pt ? { 'pt-BR': link('pt', titles.pt) } : {}),
     },
   };
 }
@@ -237,18 +265,41 @@ function kernelRotation(naif) {
   };
 }
 
+const asked = wanted.map((word) => {
+  const found = known.find(
+    ({ code, name }) =>
+      String(code) === word || name.toLowerCase() === word.toLowerCase()
+  );
+  if (!found)
+    throw new Error(`${word} : absente de la liste d'Horizons ou sans nom`);
+  return found;
+});
+/** Les identifiants déjà pris, tous genres confondus : l'adresse et la recherche n'en ont qu'un jeu. */
+const taken = new Set(
+  ['entities', 'spacecraft', 'interstellar'].flatMap((dir) =>
+    readdirSync(path(`src/registry/${dir}`)).map((file) =>
+      file.replace(/\.json$/, '')
+    )
+  )
+);
+/** Le nom de la lune, ou ce nom suivi de `-moon` quand un autre objet le porte déjà (Atlas et l'objet interstellaire 3I/ATLAS). */
+function idOf(name) {
+  const id = name.toLowerCase();
+  if (dry || !taken.has(id)) return id;
+  const record = path(`src/registry/entities/${id}.json`);
+  if (
+    existsSync(record) &&
+    json(record.slice(ROOT.length)).config?.kind === 'moon'
+  )
+    throw new Error(`${id} : sa fiche existe déjà`);
+  if (taken.has(`${id}-moon`))
+    throw new Error(`${id}-moon : sa fiche existe déjà`);
+  return `${id}-moon`;
+}
+const articles = await wikipediaPages(asked.map(({ name }) => name));
 const moons = await Promise.all(
-  wanted.map(async (asked) => {
-    const found = known.find(
-      ({ code, name }) =>
-        String(code) === asked || name.toLowerCase() === asked.toLowerCase()
-    );
-    if (!found)
-      throw new Error(`${asked} : absente de la liste d'Horizons ou sans nom`);
-    const { code: naif, name, planet: parent } = found;
-    const id = name.toLowerCase();
-    if (!dry && existsSync(path(`src/registry/entities/${id}.json`)))
-      throw new Error(`${id} : sa fiche existe déjà`);
+  asked.map(async ({ code: naif, name, planet: parent }) => {
+    const id = idOf(name);
     const years = discoveries.get(name);
     if (!years?.length) throw new Error(`${name} : date de découverte absente`);
     const sheetUrl = NSSDCA_MOON_SHEETS[parent];
@@ -259,9 +310,12 @@ const moons = await Promise.all(
       naif,
       parent,
       years,
-      ...(await wikipedia(name, parent, years[0])),
-      shapeGap: SHAPE_PUBLISHED[id]
-        ? { reason: 'published-not-imported', source: SHAPE_PUBLISHED[id] }
+      ...wikipedia(name, parent, years[0], articles.get(name)),
+      shapeGap: SHAPE_PUBLISHED[name.toLowerCase()]
+        ? {
+            reason: 'published-not-imported',
+            source: SHAPE_PUBLISHED[name.toLowerCase()],
+          }
         : { reason: 'no-published-mesh' },
       kernel: kernelRotation(naif),
       tables: {
@@ -281,6 +335,12 @@ const names = moons.map(({ id }) => id).join(',');
 // ── Les cibles, puis les positions ───────────────────────────────────────────────────────────
 
 const edit = (file, change) => writeFileSync(path(file), change(read(file)));
+/** Ajoute cette entrée, sauf si un passage interrompu l'a déjà écrite. */
+const add = (file, keys, id, value) => {
+  const table = keys.reduce((node, key) => node[key], json(file));
+  if (!(id in table))
+    edit(file, (text) => insertMember(text, keys, id, inline(value)));
+};
 const inline = (value) =>
   JSON.stringify(value, null, 1).replace(/\s*\n\s*/g, ' ');
 
@@ -314,38 +374,34 @@ if (dry) {
   process.exit(0);
 }
 
-for (const moon of moons) {
-  const { id, naif, parent, names: display } = moon;
-  const bounds = await coverage(naif, parent);
-  edit('scripts/horizons-moons.json', (text) =>
-    insertMember(
-      text,
-      ['moons'],
-      id,
-      inline({
-        target: String(naif),
-        expectedName: display.en.toLowerCase(),
-        center: parent,
-        ...bounds,
-      })
-    )
-  );
-  edit('scripts/validation-targets.json', (text) =>
-    insertMember(text, ['targets'], id, inline({ command: String(naif) }))
-  );
-  edit('scripts/display-names.json', (text) =>
-    insertMember(text, [], id, inline(display))
-  );
-  edit('scripts/fact-source-targets.json', (text) =>
-    insertMember(
-      text,
-      ['naifRotation', 'bodies'],
-      id,
-      inline({ id: naif, system: Math.floor(naif / 100), expect: display.en })
-    )
-  );
+for (const { id, naif, parent, names: display } of moons) {
+  if (!(id in json('scripts/horizons-moons.json').moons))
+    add('scripts/horizons-moons.json', ['moons'], id, {
+      target: String(naif),
+      expectedName: display.en.toLowerCase(),
+      center: parent,
+      ...(await coverage(naif, parent)),
+    });
+  add('scripts/validation-targets.json', ['targets'], id, {
+    command: String(naif),
+  });
+  add('scripts/display-names.json', [], id, display);
+  add('scripts/fact-source-targets.json', ['naifRotation', 'bodies'], id, {
+    id: naif,
+    system: Math.floor(naif / 100),
+    expect: display.en,
+  });
 }
-console.log(node('scripts/generate-horizons-ephemerides.mjs', '--only', names));
+const placed = json('public/assets/ephemerides/manifest.json').bodies;
+const toFetch = moons.filter(({ id }) => !placed[id]).map(({ id }) => id);
+if (toFetch.length > 0)
+  console.log(
+    node(
+      'scripts/generate-horizons-ephemerides.mjs',
+      '--only',
+      toFetch.join(',')
+    )
+  );
 
 // ── Les fiches ────────────────────────────────────────────────────────────────────────────────
 

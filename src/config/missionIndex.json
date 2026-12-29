@@ -17,6 +17,14 @@
  "retrieved": "2026-12-22",
  "missions": 113,
  "bodies": {
+  "adrastea": {
+   "count": 1,
+   "bytes": 111
+  },
+  "aegaeon": {
+   "count": 1,
+   "bytes": 135
+  },
   "amalthea": {
    "count": 2,
    "bytes": 229
@@ -24,6 +32,10 @@
   "annefrank": {
    "count": 1,
    "bytes": 129
+  },
+  "anthe": {
+   "count": 1,
+   "bytes": 135
   },
   "apophis": {
    "count": 1,
@@ -37,9 +49,21 @@
    "count": 2,
    "bytes": 329
   },
+  "atlas-moon": {
+   "count": 0,
+   "bytes": 0
+  },
+  "belinda": {
+   "count": 0,
+   "bytes": 0
+  },
   "bennu": {
    "count": 1,
    "bytes": 111
+  },
+  "bianca": {
+   "count": 0,
+   "bytes": 0
   },
   "borrelly": {
    "count": 1,
@@ -48,6 +72,10 @@
   "callisto": {
    "count": 7,
    "bytes": 833
+  },
+  "calypso": {
+   "count": 2,
+   "bytes": 245
   },
   "ceres": {
    "count": 1,
@@ -61,13 +89,37 @@
    "count": 1,
    "bytes": 154
   },
+  "cordelia": {
+   "count": 0,
+   "bytes": 0
+  },
+  "cressida": {
+   "count": 0,
+   "bytes": 0
+  },
+  "cupid": {
+   "count": 0,
+   "bytes": 0
+  },
   "dactyl": {
    "count": 0,
    "bytes": 0
   },
+  "daphnis": {
+   "count": 1,
+   "bytes": 135
+  },
   "deimos": {
    "count": 2,
    "bytes": 259
+  },
+  "desdemona": {
+   "count": 0,
+   "bytes": 0
+  },
+  "despina": {
+   "count": 0,
+   "bytes": 0
   },
   "didymos": {
    "count": 2,
@@ -101,6 +153,10 @@
    "count": 3,
    "bytes": 347
   },
+  "epimetheus": {
+   "count": 3,
+   "bytes": 347
+  },
   "eris": {
    "count": 0,
    "bytes": 0
@@ -116,6 +172,10 @@
   "eurybates": {
    "count": 1,
    "bytes": 113
+  },
+  "galatea": {
+   "count": 0,
+   "bytes": 0
   },
   "ganymede": {
    "count": 7,
@@ -149,6 +209,10 @@
    "count": 0,
    "bytes": 0
   },
+  "helene": {
+   "count": 3,
+   "bytes": 347
+  },
   "hiiaka": {
    "count": 0,
    "bytes": 0
@@ -156,6 +220,10 @@
   "himalia": {
    "count": 1,
    "bytes": 129
+  },
+  "hippocamp": {
+   "count": 0,
+   "bytes": 0
   },
   "hydra": {
    "count": 1,
@@ -185,6 +253,14 @@
    "count": 1,
    "bytes": 129
   },
+  "janus": {
+   "count": 3,
+   "bytes": 347
+  },
+  "juliet": {
+   "count": 0,
+   "bytes": 0
+  },
   "jupiter": {
    "count": 15,
    "bytes": 1895
@@ -193,6 +269,10 @@
    "count": 1,
    "bytes": 129
   },
+  "larissa": {
+   "count": 1,
+   "bytes": 111
+  },
   "leucus": {
    "count": 1,
    "bytes": 113
@@ -200,6 +280,10 @@
   "lutetia": {
    "count": 1,
    "bytes": 154
+  },
+  "mab": {
+   "count": 0,
+   "bytes": 0
   },
   "makemake": {
    "count": 0,
@@ -225,6 +309,14 @@
    "count": 4,
    "bytes": 509
   },
+  "methone": {
+   "count": 1,
+   "bytes": 135
+  },
+  "metis": {
+   "count": 1,
+   "bytes": 111
+  },
   "mimas": {
    "count": 3,
    "bytes": 347
@@ -240,6 +332,10 @@
   "moon": {
    "count": 31,
    "bytes": 4303
+  },
+  "naiad": {
+   "count": 0,
+   "bytes": 0
   },
   "namaka": {
    "count": 0,
@@ -261,6 +357,10 @@
    "count": 1,
    "bytes": 111
   },
+  "ophelia": {
+   "count": 0,
+   "bytes": 0
+  },
   "orcus": {
    "count": 0,
    "bytes": 0
@@ -273,21 +373,53 @@
    "count": 0,
    "bytes": 0
   },
+  "pallene": {
+   "count": 1,
+   "bytes": 135
+  },
+  "pan": {
+   "count": 1,
+   "bytes": 135
+  },
+  "pandora": {
+   "count": 3,
+   "bytes": 347
+  },
   "patroclus": {
    "count": 1,
    "bytes": 113
+  },
+  "perdita": {
+   "count": 0,
+   "bytes": 0
   },
   "phobos": {
    "count": 4,
    "bytes": 529
   },
+  "phoebe": {
+   "count": 2,
+   "bytes": 245
+  },
   "pluto": {
    "count": 2,
    "bytes": 231
   },
+  "polydeuces": {
+   "count": 1,
+   "bytes": 135
+  },
   "polymele": {
    "count": 1,
    "bytes": 113
+  },
+  "portia": {
+   "count": 0,
+   "bytes": 0
+  },
+  "prometheus": {
+   "count": 3,
+   "bytes": 347
   },
   "proteus": {
    "count": 1,
@@ -296,6 +428,10 @@
   "psyche": {
    "count": 2,
    "bytes": 250
+  },
+  "puck": {
+   "count": 1,
+   "bytes": 111
   },
   "quaoar": {
    "count": 0,
@@ -308,6 +444,10 @@
   "rhea": {
    "count": 3,
    "bytes": 347
+  },
+  "rosalind": {
+   "count": 0,
+   "bytes": 0
   },
   "ryugu": {
    "count": 1,
@@ -341,6 +481,10 @@
    "count": 7,
    "bytes": 928
   },
+  "telesto": {
+   "count": 2,
+   "bytes": 245
+  },
   "tempel-1": {
    "count": 3,
    "bytes": 423
@@ -348,6 +492,14 @@
   "tethys": {
    "count": 3,
    "bytes": 347
+  },
+  "thalassa": {
+   "count": 0,
+   "bytes": 0
+  },
+  "thebe": {
+   "count": 1,
+   "bytes": 111
   },
   "titan": {
    "count": 3,

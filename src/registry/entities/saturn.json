@@ -61,14 +61,30 @@
     },
     "loadPriority": 6,
     "satellites": [
+      "pan",
+      "daphnis",
+      "atlas-moon",
+      "prometheus",
+      "pandora",
+      "epimetheus",
+      "janus",
+      "aegaeon",
+      "methone",
+      "anthe",
+      "pallene",
       "enceladus",
+      "telesto",
+      "calypso",
+      "helene",
+      "polydeuces",
       "rhea",
       "iapetus",
       "titan",
       "mimas",
       "tethys",
       "dione",
-      "hyperion"
+      "hyperion",
+      "phoebe"
     ]
   },
   "facts": {

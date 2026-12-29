@@ -10,7 +10,12 @@ import type { CameraSystem } from '@/components/systems/CameraSystem';
 import { setupBodyPalette, type BodyPalette } from './bodyPalette';
 import type { SearchContext } from './paletteSearch';
 import type { OverlayCoordinator } from './overlayCoordinator';
-import { ensureWorlds, worldReady } from '@/config/worldsOnDemand';
+import {
+  ensureCompanions,
+  ensureWorlds,
+  worldReady,
+} from '@/config/worldsOnDemand';
+import { whenIdle } from '@/utils/idleCallback';
 import { announceLoadFailure } from './loadFailure';
 
 export interface PlanetNavigation {
@@ -67,6 +72,12 @@ export function setupPlanetControls(
       camera.goToOverview();
     } else {
       camera.setTarget(name);
+      // Après le vol et au calme : construire quinze lunes pendant qu'on s'approche de Saturne ferait sauter des images.
+      camera.whenSettled(() =>
+        whenIdle(() => {
+          if (selectedBody === name) void ensureCompanions(name);
+        })
+      );
     }
     // Un seul point de notification : palette, picker 3D et labels Explo passent tous ici.
     onSelect?.(name);

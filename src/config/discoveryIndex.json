@@ -38,6 +38,36 @@
   }
  },
  "bodies": {
+  "adrastea": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1979
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "aegaeon": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2008
+     ],
+     "who": "Cassini Imaging Science Team",
+     "ref": "IAUC 9023",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "amalthea": {
    "claims": [
     {
@@ -62,6 +92,21 @@
      "who": "Reinmuth, K.",
      "where": "Heidelberg",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=5535",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "anthe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2007
+     ],
+     "who": "Cassini Imaging Science Team",
+     "ref": "IAUC 8857",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -107,6 +152,36 @@
     }
    ]
   },
+  "atlas-moon": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1980
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "belinda": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "bennu": {
    "claims": [
     {
@@ -116,6 +191,21 @@
      "who": "LINEAR",
      "where": "Socorro",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=101955",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "bianca": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -142,6 +232,21 @@
       1610
      ],
      "who": "Galileo",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "calypso": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1980
+     ],
+     "who": "D. Pascu, P.K. Seidelmann, W. Baum, D. Currie",
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
@@ -189,6 +294,51 @@
     }
    ]
   },
+  "cordelia": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "cressida": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "cupid": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "M.R. Showalter, J.J. Lissauer",
+     "ref": "IAUC 8209",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "dactyl": {
    "claims": [
     {
@@ -204,6 +354,21 @@
     }
    ]
   },
+  "daphnis": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2005
+     ],
+     "who": "Cassini Imaging Science Team",
+     "ref": "IAUC 8524",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "deimos": {
    "claims": [
     {
@@ -213,6 +378,36 @@
       1877
      ],
      "who": "A. Hall",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "desdemona": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "despina": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1989
+     ],
+     "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
@@ -321,6 +516,22 @@
     }
    ]
   },
+  "epimetheus": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1977,
+      1980
+     ],
+     "who": "J. Fountain, S. Larson (1977), D. Cruikshank (1980)",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "eris": {
    "claims": [
     {
@@ -371,6 +582,21 @@
      "who": "Van Houten, C. J.",
      "where": "Palomar",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3548",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "galatea": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1989
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -490,6 +716,21 @@
     }
    ]
   },
+  "helene": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1980
+     ],
+     "who": "P. Laques and J. Lecacheux",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "hiiaka": {
    "claims": [
     {
@@ -515,6 +756,21 @@
      ],
      "who": "C.D. Perrine",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "hippocamp": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2013
+     ],
+     "who": "M.R. Showalter, I. de Pater, J.J. Lissauer, R.S. French",
+     "ref": "CBET 3586",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -619,6 +875,37 @@
     }
    ]
   },
+  "janus": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1966,
+      1980
+     ],
+     "who": "A. Dollfus (1966), D. Pascu (1980)",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "juliet": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "jupiter": {
    "claims": [
     {
@@ -639,6 +926,21 @@
      ],
      "who": "M.R. Showalter, D.P. Hamilton, S.A. Stern, H.A. Weaver, A.J. Steffl, L.A. Young",
      "ref": "IAUC 9221",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "larissa": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1989
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -666,6 +968,21 @@
      "who": "Goldschmidt, H.",
      "where": "Paris",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=21",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "mab": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "M.R. Showalter, J.J. Lissauer",
+     "ref": "IAUC 8209",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -744,6 +1061,36 @@
     }
    ]
   },
+  "methone": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "Cassini Imaging Science Team",
+     "ref": "IAUC 8389",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "metis": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1979
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "mimas": {
    "claims": [
     {
@@ -795,6 +1142,21 @@
      "source": "jpl-planets",
      "form": "ancient",
      "url": "https://ssd.jpl.nasa.gov/planets/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "naiad": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1989
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -871,6 +1233,21 @@
     }
    ]
   },
+  "ophelia": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "orcus": {
    "claims": [
     {
@@ -910,6 +1287,51 @@
     }
    ]
   },
+  "pallene": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "Cassini Imaging Science Team",
+     "ref": "IAUC 8389",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "pan": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1990
+     ],
+     "who": "M.R. Showalter",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "pandora": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1980
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "patroclus": {
    "claims": [
     {
@@ -923,6 +1345,21 @@
     }
    ]
   },
+  "perdita": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "E. Karkoschka",
+     "ref": "IAUC 7171",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "phobos": {
    "claims": [
     {
@@ -932,6 +1369,21 @@
       1877
      ],
      "who": "A. Hall",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "phoebe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1898
+     ],
+     "who": "W.H. Pickering",
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
@@ -959,6 +1411,21 @@
     }
    ]
   },
+  "polydeuces": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "Cassini Imaging Science Team",
+     "ref": "IAUC 8432",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "polymele": {
    "claims": [
     {
@@ -968,6 +1435,36 @@
      "who": "CSS",
      "where": "Catalina",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=15094",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "portia": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "prometheus": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1980
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -996,6 +1493,21 @@
      "who": "De Gasparis, A.",
      "where": "Naples",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=16",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "puck": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1985
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1037,6 +1549,21 @@
       1672
      ],
      "who": "G.D. Cassini",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "rosalind": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1986
+     ],
+     "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
@@ -1122,6 +1649,21 @@
   "sun": {
    "notApplicable": true
   },
+  "telesto": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1980
+     ],
+     "who": "B.A. Smith, H. Reitsema, S.M. Larson, J. Fountain",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "tempel-1": {
    "claims": [
     {
@@ -1144,6 +1686,36 @@
       1684
      ],
      "who": "G.D. Cassini",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "thalassa": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1989
+     ],
+     "who": "Voyager Science Team",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "thebe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1979
+     ],
+     "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
@@ -1391,7 +1963,7 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 115,
-   "bytes": 11336,
+   "bytes": 11384,
    "retrieved": "2026-12-23"
   },
   "makemake": {
@@ -1412,7 +1984,7 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 16,
-   "bytes": 1925,
+   "bytes": 2028,
    "retrieved": "2026-12-23"
   },
   "orcus": {
@@ -1447,14 +2019,14 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 293,
-   "bytes": 41605,
+   "bytes": 41879,
    "retrieved": "2026-12-23"
   },
   "uranus": {
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 29,
-   "bytes": 3336,
+   "bytes": 3550,
    "retrieved": "2026-12-23"
   }
  }

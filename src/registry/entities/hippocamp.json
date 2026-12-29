@@ -1,0 +1,149 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "hippocamp",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "no-published-mesh"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Hippocamp",
+      "fr": "Hippocamp",
+      "es": "Hippocamp",
+      "pt-BR": "Hippocamp"
+    },
+    "frame": "parentRelative",
+    "rotationBody": "Neptune",
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$rotationHours": {
+        "$days": 0.9501031344561056
+      }
+    },
+    "orbitalColor": "0x9a9a9a",
+    "fallbackColor": "0x3f3f3f",
+    "relativeEphemeris": {
+      "kind": "horizonsParentRelative"
+    },
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": 0.0007040436805,
+      "eccentricity": 0.000937477,
+      "inclinationRad": {
+        "$deg": 28.8757
+      },
+      "ascendingNodeRad": {
+        "$deg": 48.9132
+      },
+      "argPerihelionRad": {
+        "$deg": 323.3438
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 347.2437
+      },
+      "epoch": {
+        "$date": "2025-12-31T00:00:00.000Z"
+      }
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": {
+        "$deg": 28.8757
+      },
+      "ascendingNode": {
+        "$deg": 48.9132
+      },
+      "description": {
+        "en": "A small moon of Neptune, discovered in 2013. It is about 34 km across. It goes round the planet in 22.8 hours, about 105,000 km away.",
+        "fr": "Une petite lune de Neptune, découverte en 2013. Elle mesure environ 34 km de large. Elle fait le tour de la planète en 22,8 heures, à environ 105 000 km.",
+        "es": "Una pequeña luna de Neptuno, descubierta en 2013. Mide unos 34 km de ancho. Da la vuelta al planeta en 22,8 horas, a unos 105.000 km.",
+        "pt-BR": "Uma pequena lua de Netuno, descoberta em 2013. Mede cerca de 34 km de largura. Dá a volta ao planeta em 22,8 horas, a cerca de 105.000 km."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Hippocamp_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Hippocampe_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Hipocampo_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Hipocampo_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 17
+      }
+    },
+    "loadPriority": 20
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 17,
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Hippocamp is too light to have been weighed: JPL's satellite table publishes no mass for it.",
+        "fr": "Hippocamp est trop légère pour avoir été pesée : la table des satellites de JPL n'en publie aucune masse.",
+        "es": "Hippocamp es demasiado ligera para haberse pesado: la tabla de satélites del JPL no publica ninguna masa.",
+        "pt-BR": "Hippocamp é leve demais para ter sido pesada: a tabela de satélites do JPL não publica nenhuma massa."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from the mass, and none has been measured for this moon.",
+        "fr": "La gravité de surface se dérive de la masse, et aucune n'a été mesurée pour cette lune.",
+        "es": "La gravedad en la superficie se deriva de la masa, y no se ha medido ninguna para esta luna.",
+        "pt-BR": "A gravidade na superfície é derivada da massa, e nenhuma foi medida para esta lua."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "No temperature is published where its other figures come from: neither NASA's satellite fact sheets nor JPL's satellite tables carry one.",
+        "fr": "Aucune température n'est publiée là où viennent ses autres chiffres : ni les fiches des satellites de la NASA, ni les tables des satellites de JPL n'en portent.",
+        "es": "No se publica ninguna temperatura allí donde se obtienen sus demás cifras: ni las hojas de datos de satélites de la NASA ni las tablas de satélites del JPL la incluyen.",
+        "pt-BR": "Nenhuma temperatura é publicada onde vêm os seus outros números: nem as fichas dos satélites da NASA nem as tabelas de satélites do JPL a trazem."
+      }
+    },
+    "axialTilt": {
+      "value": 0,
+      "published": false,
+      "reason": {
+        "en": "The IAU report on rotational elements, which gives the spin axis of most moons shown here, publishes no pole for this body, so a tilt relative to its orbit cannot be derived.",
+        "fr": "Le rapport de l'UAI sur les éléments de rotation, qui donne l'axe de la plupart des lunes affichées ici, ne publie aucun pôle pour ce corps : son inclinaison sur son orbite ne peut donc pas en être dérivée.",
+        "es": "El informe de la UAI sobre elementos de rotación, que da el eje de la mayoría de las lunas mostradas aquí, no publica ningún polo para este cuerpo, así que su inclinación respecto a su órbita no puede derivarse.",
+        "pt-BR": "O relatório da UAI sobre elementos de rotação, que dá o eixo da maioria das luas mostradas aqui, não publica nenhum polo para este corpo, portanto a sua inclinação em relação à órbita não pode ser derivada."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 105300
+      },
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "orbitPeriodDays": {
+      "value": 0.9501031344561056,
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "NASA's Neptunian satellite fact sheet leaves the rotation column empty for Hippocamp.",
+        "fr": "La fiche des satellites de Neptune de la NASA laisse la colonne de rotation vide pour Hippocamp.",
+        "es": "La hoja de datos de los satélites de Neptuno de la NASA deja vacía la columna de rotación para Hippocamp.",
+        "pt-BR": "A ficha dos satélites de Netuno da NASA deixa vazia a coluna de rotação para Hippocamp."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/entity-scaffold.mjs depuis les tables du JPL et du NSSDCA. Éléments osculateurs dérivés de son fichier Horizons (code 814)."
+  }
+}
