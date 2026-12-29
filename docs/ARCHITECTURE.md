@@ -5503,6 +5503,10 @@ ait bougé.
 
 **Ce qui est tenu.** `src/build/lateWorlds.test.ts` ajoute 200 lunes fictives et compare les modules du démarrage octet par octet, avec un témoin (les mêmes, non tardives, l'alourdissent). Une vraie construction avec ces 200 lunes, le 2026-12-29 : démarrage ordinaire identique à l'octet, adresse directe d'un monde tardif 1 277 712 o (plafond : `core/startupBudget.ts`, profil `late-link`). La première version rangeait les tardifs par planète : la même construction donnait 1 406 770 o, parce qu'ouvrir une lune de Jupiter téléchargeait les cinquante. D'où un paquet par monde.
 
+**Les compagnes d'une planète (2026-12-29).** Une lune petite et proche (`lateWorlds.isCompanion`) entre avec sa planète : la regarder l'appelle (`worldsOnDemand.ensureCompanions`), les lunes lointaines restent à la demande. Ce que la planète garde au démarrage est un couple de nombres, sa lune la plus serrée (`tightestMoon`, quelques octets par planète géante) : l'écartement Éducatif est donc le même avant et après leur arrivée, et un test compare les deux planète par planète.
+
+**Une lune lointaine n'est pas sur une ellipse.** Le Soleil la fait balancer, et les tests qui comparaient un fichier à son ellipse le prenaient pour un défaut. `horizonsTestFixture.solarSwing` DÉRIVE l'amplitude permise de la théorie de la Lune (évection, variation, équation annuelle) : elle est négligeable pour une lune proche, il n'y a donc ni seuil ni liste de noms. Une orbite dans le mauvais plan reste vue.
+
 **Créer un monde.** `pnpm entity:scaffold <lunes…>` écrit la fiche tardive d'une lune de planète depuis Horizons, les tables du JPL et du NSSDCA et les noyaux du NAIF, avec la raison de ce qui n'est pas publié ; son en-tête dit ce qu'il fait et ce qui reste à relire. `pnpm inventory:gaps --absent` dit quelles lunes et quels engins de la liste d'Horizons manquent encore.
 
 ### 4. Le budget compte des groupes EXCLUSIFS

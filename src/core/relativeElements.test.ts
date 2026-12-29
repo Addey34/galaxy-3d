@@ -4,6 +4,7 @@ import { forEachBody } from '@/config/catalog';
 import {
   horizonsManifest,
   horizonsServiceFromDisk,
+  solarSwing,
 } from './horizonsTestFixture';
 import { OrbitalElementsService } from './OrbitalElementsService';
 
@@ -50,13 +51,20 @@ const satellites: {
     (typeof CELESTIAL_CONFIG.bodies)[string]['relativeOrbitalElements']
   >;
   period: number;
+  /** Ce que le Soleil la fait balancer autour de son ellipse, en radians. */
+  swing: number;
 }[] = [];
 forEachBody(CELESTIAL_CONFIG, ({ name, config, parentName }) => {
   const elements = config.relativeOrbitalElements;
   const period = config.realData?.orbitPeriodDays;
   if (!elements || parentName === null || !period) return;
   if (!(name in horizonsManifest.bodies)) return;
-  satellites.push({ name, parent: parentName, elements, period });
+  const parentPeriod =
+    CELESTIAL_CONFIG.bodies[parentName]?.realData?.orbitPeriodDays;
+  const swing = parentPeriod
+    ? solarSwing(parentName, period, parentPeriod, elements.eccentricity)
+    : 0;
+  satellites.push({ name, parent: parentName, elements, period, swing });
 });
 
 /**
@@ -115,6 +123,7 @@ function compare(
 ): { maxAngleDeg: number; maxRadiusRatio: number } {
   let maxAngleDeg = 0;
   let maxRadiusRatio = 1;
+  const a = elements.semiMajorAxisAU;
   const steps = 60;
 
   for (let i = 0; i <= steps; i++) {
@@ -128,9 +137,12 @@ function compare(
       date
     );
 
+    // Un retard en temps se lit à la vitesse angulaire du moment, (a/r)² fois la moyenne : ramené à celle-ci près du péricentre.
+    const nearest = Math.min(fromHorizons.length(), fromElements.length());
     maxAngleDeg = Math.max(
       maxAngleDeg,
-      fromHorizons.angleTo(fromElements) * (180 / Math.PI)
+      (fromHorizons.angleTo(fromElements) * (180 / Math.PI)) /
+        Math.max(1, (a / nearest) ** 2)
     );
     const ratio = fromElements.length() / fromHorizons.length();
     maxRadiusRatio = Math.max(maxRadiusRatio, ratio, 1 / ratio);
@@ -144,7 +156,7 @@ describe('repli képlérien confronté aux binaires Horizons', () => {
     expect(satellites.length).toBeGreaterThanOrEqual(18);
   });
 
-  for (const { name, parent, elements, period } of satellites) {
+  for (const { name, parent, elements, period, swing } of satellites) {
     /**
      * Une période autour de l'époque : c'est la fenêtre où le repli doit être bon, puisque
      * c'est celle où il sert (assets absents = date courante).
@@ -168,10 +180,12 @@ describe('repli képlérien confronté aux binaires Horizons', () => {
       expect(
         maxRadiusRatio,
         `${name} : rayon (tolérance ${(1.05 + wobble).toFixed(3)}, dont ${(wobble * 100).toFixed(1)} % de ballant du parent)`
-      ).toBeLessThan(1.05 + wobble);
+      ).toBeLessThan(1.05 + wobble + 2 * swing);
       // La POSITION doit rester du bon côté de la planète. Un mauvais repère donnait des
       // dizaines de degrés en permanence — Charon aurait été à 113° de son plan.
-      expect(maxAngleDeg, `${name} : position`).toBeLessThan(20);
+      expect(maxAngleDeg, `${name} : position`).toBeLessThan(
+        20 + 2 * swing * (180 / Math.PI)
+      );
     });
   }
 
@@ -250,12 +264,18 @@ describe('repli képlérien confronté aux binaires Horizons', () => {
     return 2 * 0.75 * m * m * 2 * Math.PI * ((years * 365.25) / period);
   };
 
-  for (const { name, parent, elements, period } of satellites) {
+  for (const { name, parent, elements, period, swing } of satellites) {
     it(`${name} garde sa phase à 1 et 10 ans de l’époque`, () => {
       const [oneYear, tenYears] =
         PHASE_BOUNDS[name] ??
         (period > 100
-          ? [1, 10].map((years) => 0.12 + solarDrift(parent, period, years))
+          ? [1, 10].map(
+              (years) =>
+                0.12 +
+                // Un angle se lit en distance au rayon où la lune se trouve, a(1 + e) au plus loin.
+                (1 + elements.eccentricity) *
+                  (2 * swing + solarDrift(parent, period, years))
+            )
           : DEFAULT_PHASE_BOUNDS);
       const worst = (years: number): number => {
         let max = 0;
@@ -283,9 +303,11 @@ describe('repli képlérien confronté aux binaires Horizons', () => {
   }
 
   it('reste sur la bonne orbite un an après l’époque', () => {
-    for (const { name, parent, elements, period } of satellites) {
+    for (const { name, parent, elements, period, swing } of satellites) {
       const { maxRadiusRatio } = compare(name, parent, elements, period, 365);
-      expect(maxRadiusRatio, `${name} : rayon à un an`).toBeLessThan(1.15);
+      expect(maxRadiusRatio, `${name} : rayon à un an`).toBeLessThan(
+        1.15 + 2 * swing
+      );
     }
   });
 });

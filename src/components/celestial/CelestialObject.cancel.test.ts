@@ -1,5 +1,13 @@
 import * as THREE from 'three';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import CelestialObject from './CelestialObject';
 import { TextureSystem } from '@/components/systems/TextureSystem';
 import type { AnimationSystem } from '@/components/systems/AnimationSystem';
@@ -39,6 +47,9 @@ const cameraAt = (radii: number): THREE.PerspectiveCamera => {
 };
 const surface = (): Fetched[] =>
   fetched.filter((f) => f.path.includes('earth_surface_'));
+
+// Le premier `import()` de l'annulation lit le disque : sur une machine chargée il dure plus que les tours de `settle`.
+beforeAll(() => import('../systems/textureCancellation').then(() => undefined));
 
 beforeEach(() => {
   fetched = [];

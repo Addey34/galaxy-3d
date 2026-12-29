@@ -225,6 +225,17 @@ describe('faits affichés', () => {
     );
   });
 
+  it('élide « de » devant Uranus, pas devant Neptune', () => {
+    const label = (parent: string) =>
+      bodyFacts(
+        { realData: { radiusKm: 1 } } as CelestialBodyConfig,
+        parent,
+        'fr'
+      )[0]!.label;
+    expect(label('Uranus')).toBe('En orbite autour d’');
+    expect(label('Neptune')).toBe('En orbite autour de');
+  });
+
   it('n’arrondit jamais un rayon RÉEL jusqu’à zéro', () => {
     // Défaut vécu, et vécu DEUX FOIS. Bennu mesure 242 mètres de rayon ; l'arrondi à l'entier
     // affichait « 0 km » — sur sa page comme sur sa vignette de partage. Corrigé d'abord dans

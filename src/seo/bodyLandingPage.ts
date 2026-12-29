@@ -23,6 +23,7 @@
  * le plugin Vite (`vite.config.ts`), pour que tout ce qui décide quelque chose soit testable
  * sans build.
  */
+import { elideFrench } from '@/core/frenchElision';
 import { frenchSpacing, frenchSpacingHtml } from '@/build/frenchSpacing';
 import { bodyFigure } from '@/config/bodyFigure';
 import type { Figure } from '@/core/ellipsoid';
@@ -564,11 +565,15 @@ function bodyFactsWithSources(
   const entries = PAGE_FACT_ORDER.map((field) => bodyFact(config, field));
   const citations = citationOrder(entries);
 
-  if (parentDisplayName)
+  if (parentDisplayName) {
+    // Le libellé et le nom se lisent d'un trait : « En orbite autour d’ » devant Uranus, « de » devant Neptune.
+    const read = `${factLabel('orbits', locale)} ${parentDisplayName}`;
+    const elided = locale === 'fr' ? elideFrench(read) : read;
     facts.push({
-      label: factLabel('orbits', locale),
+      label: elided.slice(0, -parentDisplayName.length).trimEnd(),
       value: parentDisplayName,
     });
+  }
   for (const entry of entries) {
     if (entry.status !== 'value') continue;
     // Les pages publiques ne décrivent que des corps du catalogue, dont les faits sont des

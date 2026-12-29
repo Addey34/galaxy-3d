@@ -243,6 +243,15 @@ test('Hauméa : la fiche dit d’où vient sa forme, et son anneau s’éclairci
     timeout: 30_000,
   });
   await expect(assisted).not.toBeChecked();
+
+  // Neptune : des anneaux invisibles, et deux arcs placés à leur longitude du jour.
+  await page.locator('#body-search-trigger').click();
+  await page.locator('#palette-input').fill('Neptune');
+  await page.locator('#palette-input').press('Enter');
+  await expect(origin).toContainText('Brighten the rings (1000 times)', {
+    timeout: 30_000,
+  });
+  await expect(origin).toContainText('Fraternité');
 });
 
 /** Les lunes d'Hauméa, qu'Horizons ne sert pas : la fiche nomme l'article qui les place, et ne dit jamais « Horizons ». */

@@ -5,6 +5,7 @@ import { forEachBody } from '@/config/catalog';
 import {
   horizonsManifest,
   horizonsServiceFromDisk,
+  solarSwing,
 } from './horizonsTestFixture';
 
 /**
@@ -46,16 +47,24 @@ const satellites: {
   parent: string;
   period: number;
   eccentricity: number;
+  /** Ce que le Soleil la fait balancer autour de son ellipse, en radians. */
+  swing: number;
 }[] = [];
 forEachBody(CELESTIAL_CONFIG, ({ name, config, parentName }) => {
   const period = config.realData?.orbitPeriodDays;
   if (parentName === null || !period) return;
   if (!(name in horizonsManifest.bodies)) return;
+  const eccentricity = config.relativeOrbitalElements?.eccentricity ?? 0;
+  const parentPeriod =
+    CELESTIAL_CONFIG.bodies[parentName]?.realData?.orbitPeriodDays;
   satellites.push({
     name,
     parent: parentName,
     period,
-    eccentricity: config.relativeOrbitalElements?.eccentricity ?? 0,
+    eccentricity,
+    swing: parentPeriod
+      ? solarSwing(parentName, period, parentPeriod, eccentricity)
+      : 0,
   });
 });
 
@@ -66,12 +75,13 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
     expect(satellites.length).toBeGreaterThanOrEqual(18);
   });
 
-  for (const { name, parent, period } of satellites) {
+  for (const { name, parent, period, swing } of satellites) {
     it(`${name} boucle un tour autour de ${parent} en ${period.toFixed(2)} j`, () => {
       const steps = 720;
       let swept = 0;
       let radiusMin = Infinity;
       let radiusMax = 0;
+      let lastStep = 0;
       let previous: THREE.Vector3 | null = null;
 
       for (let i = 0; i <= steps; i++) {
@@ -83,15 +93,21 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
         const radius = position!.length();
         radiusMin = Math.min(radiusMin, radius);
         radiusMax = Math.max(radiusMax, radius);
-        if (previous) swept += previous.angleTo(position!);
+        if (previous) {
+          lastStep = previous.angleTo(position!);
+          swept += lastStep;
+        }
         previous = position!;
       }
 
       // Un tour complet sur une période catalogue. La marge couvre l'écart entre période
       // sidérale publiée et période osculatrice du jour, plus la discrétisation en 720 pas.
+      // Une lune lointaine balance en plus sous le Soleil ; ce retard se lit à sa vitesse angulaire du moment.
       const sweptDeg = swept * (180 / Math.PI);
-      expect(sweptDeg, `${name} : angle balayé`).toBeGreaterThan(352);
-      expect(sweptDeg, `${name} : angle balayé`).toBeLessThan(368);
+      const rate = Math.max(1, (lastStep * steps) / (2 * Math.PI));
+      const margin = 8 + 2 * swing * rate * (180 / Math.PI);
+      expect(sweptDeg, `${name} : angle balayé`).toBeGreaterThan(360 - margin);
+      expect(sweptDeg, `${name} : angle balayé`).toBeLessThan(360 + margin);
     });
   }
 
@@ -105,7 +121,7 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
    * barycentre du système (~3,6 % pour les lunes de Pluton, dont la planète est loin d'être
    * immobile face à Charon).
    */
-  for (const { name, parent, period, eccentricity } of satellites) {
+  for (const { name, parent, period, eccentricity, swing } of satellites) {
     it(`${name} garde le rayon de son ellipse autour de ${parent}`, () => {
       // Une ellipse va de a(1 − e) à a(1 + e) : son excentricité est la seule variation permise en plus de la marge.
       const ellipse =
@@ -130,7 +146,7 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
         // 1,105, fois (1 + e) / (1 − e) ≈ 1,012, soit ~1,118 ; mesuré 1,1200, pour une erreur
         // de 89 km en moyenne contre Horizons (514 km avant). Un repliement d'interpolation,
         // lui, donnait des facteurs de 1,9 à 11.
-      ).toBeLessThan(1.13 * ellipse);
+      ).toBeLessThan(1.13 * ellipse * (1 + 2 * swing));
     });
   }
 });
