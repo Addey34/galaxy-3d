@@ -14,11 +14,11 @@ test.use({ viewport: { width: 800, height: 450 } });
 const NAME = 'Himalia';
 const card = (page: Page) => page.locator('#body-info .bi-name');
 
-/** Les requêtes qui servent un monde tardif : l'index, une famille, ses positions. */
+/** Les requêtes qui servent un monde tardif : l'index, son paquet, ses positions. */
 function lateRequests(page: Page): string[] {
   const seen: string[] = [];
   page.on('request', (request) => {
-    if (/late-worlds|late-family|himalia/.test(request.url()))
+    if (/late-worlds?|lateWorlds|himalia/.test(request.url()))
       seen.push(request.url());
   });
   return seen;
@@ -83,6 +83,13 @@ test('les Réglages font venir les lunes d’une planète que personne n’a vis
   await group.locator('.oo-group-toggle').click();
   await expect(group.locator('.oo-more')).toBeVisible();
   await expect(orbit).toHaveCount(0);
+  // « Préparer le hors-ligne » ne compte que la scène : le fichier d'Himalia s'y ajoute quand elle entre.
+  const filesToHold = async (): Promise<number> => {
+    const text = await page.locator('#offline-status').textContent();
+    return Number(/of (\d+) files/.exec(text ?? '')?.[1] ?? 0);
+  };
+  await expect.poll(filesToHold, { timeout: 30_000 }).toBeGreaterThan(0);
+  const before = await filesToHold();
   expect(late.some((url) => url.includes('.bin'))).toBe(false);
 
   await group.locator('.oo-more').click();
@@ -91,4 +98,5 @@ test('les Réglages font venir les lunes d’une planète que personne n’a vis
   await expect(orbit).not.toBeChecked();
   await expect(group.locator('.oo-more')).toHaveCount(0);
   await expect(group.locator('.oo-group-toggle')).toBeFocused();
+  await expect.poll(filesToHold, { timeout: 30_000 }).toBe(before + 1);
 });

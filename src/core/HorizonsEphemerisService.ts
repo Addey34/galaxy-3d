@@ -808,20 +808,11 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
   }
 
   /**
-   * Les fichiers de mondes qui ne sont pas (encore) dans la scène, mais que « préparer le hors ligne » doit emporter : sans eux,
-   * l'appareil dit prêt ne saurait placer aucun monde tardif choisi sans réseau. Jamais demandés par la scène.
+   * Les fichiers qu'un appareil préparé tient : ceux de la scène, mondes tardifs OUVERTS compris (`join`). Pas les autres : ils sont
+   * plus de cent, à près de 900 Ko chacun, et leur paquet n'est pas sur l'appareil non plus.
    */
-  offerOffline(bodies: Readonly<Record<string, HorizonsBodyManifest>>): void {
-    this._offline = Object.entries(bodies);
-  }
-  private _offline: [string, HorizonsBodyManifest][] = [];
-
-  /** Tous les fichiers qu'un appareil préparé tient : ceux de la scène, et ceux offerts. */
   private _offlineEntries(): [string, HorizonsBodyManifest][] {
-    const own = this._pending?.manifest?.entries;
-    if (!own) return [];
-    const known = new Set(own.map(([name]) => name));
-    return [...own, ...this._offline.filter(([name]) => !known.has(name))];
+    return this._pending?.manifest?.entries ?? [];
   }
 
   /** Ce que le chargement a obtenu, et ce qui manque. */

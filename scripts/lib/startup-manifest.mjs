@@ -4,7 +4,7 @@
  *
  * `public/assets/ephemerides/manifest.json` reste le propriétaire : tous les outils et les tests le lisent. Mais il grandit d'environ
  * 300 octets par monde et il est demandé à CHAQUE démarrage. `startup/manifest.json` en est la copie sans les mondes tardifs
- * (`"startup": false` dans leur fiche) et sans indentation ; un monde tardif reçoit son entrée avec sa famille
+ * (`"startup": false` dans leur fiche) et sans indentation ; un monde tardif reçoit son entrée dans son paquet
  * (`src/build/worldsPlugin.ts`). Le dossier est à part pour que le serveur de données lui applique la règle de cache qu'il
  * applique déjà à tout `manifest.json`.
  *

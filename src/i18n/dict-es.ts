@@ -99,7 +99,7 @@ export const es: Record<MessageKey, string> = {
   'ephemeris.notice.waiting':
     'Su conexión es más lenta que la velocidad de reproducción solicitada. No se muestra nada falso: la fecha avanza al ritmo de los bytes.',
   'offline.hint':
-    'Descargue todos los archivos de efemérides para que la aplicación sitúe los cuerpos en cualquier fecha sin red. No se descarga nada hasta que lo pida.',
+    'Descargue los archivos de efemérides para que la aplicación sitúe los cuerpos en cualquier fecha sin red. Una luna pequeña que no está en la escena al principio se incluye en cuanto la haya abierto. No se descarga nada hasta que lo pida.',
   'offline.reading': 'Comprobando lo que ya tiene este dispositivo…',
   'offline.unavailable':
     'Este navegador no guarda almacenamiento para la aplicación, así que el uso sin conexión no puede prepararse aquí.',

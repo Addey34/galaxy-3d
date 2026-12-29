@@ -19,7 +19,7 @@ import type {
   OfflineState,
 } from '@/core/HorizonsEphemerisService';
 import { intlLocale, onLocaleChange, t } from '@/i18n';
-import { lateWorldsModule } from '@/config/worldsOnDemand';
+import { onWorldsJoined } from '@/config/worldsOnDemand';
 import { getAnnouncer } from './announcer';
 
 /**
@@ -136,13 +136,6 @@ export function setupOfflineData(service: HorizonsEphemerisService): void {
   };
 
   const readState = async (): Promise<void> => {
-    // Les mondes tardifs comptent aussi : prêt veut dire prêt pour tous. Sans réseau, l'état reste celui de la scène.
-    await lateWorldsModule()
-      .then(({ lateEphemerides }) => lateEphemerides())
-      .then(
-        (bodies) => service.offerOffline(bodies),
-        () => undefined
-      );
     state = await service.offlineState();
     render();
   };
@@ -198,4 +191,6 @@ export function setupOfflineData(service: HorizonsEphemerisService): void {
   render();
   void readState();
   onLocaleChange(render);
+  // Un monde qu'on vient d'ouvrir compte désormais parmi ceux de la scène.
+  onWorldsJoined(() => void readState());
 }

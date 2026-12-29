@@ -3,19 +3,16 @@
  *
  * Module chargé à la demande (`config/worldsOnDemand.ts`), jamais au démarrage. Un monde tardif n'existe pas pour l'application
  * tant que personne ne l'a demandé : seul l'index le connaît (nom, genre, parent, couleur), pour les listes et la recherche. Le
- * demander charge sa FAMILLE, puis le pose dans les MÊMES tables que les mondes du démarrage : `CELESTIAL_CONFIG`,
+ * demander charge son PAQUET, puis le pose dans les MÊMES tables que les mondes du démarrage : `CELESTIAL_CONFIG`,
  * `NAVIGABLE_BODIES`, rayons, rotations, couleurs, albédos. Après quoi rien ne le distingue d'eux.
  *
- * Seul le monde demandé entre, pas toute sa famille : une planète a jusqu'à cent lunes, et chacune demande ses positions.
+ * Un paquet par monde (`src/build/worldsPlugin.ts`), textes des quatre langues compris : en ouvrir un ne coûte jamais ses voisins.
  */
-import worlds, { families } from 'virtual:late-worlds';
+import groups, { packets } from 'virtual:late-worlds';
 import type { BodyKind, CelestialBodyConfig, LocalizedText } from '@/types';
 import { loadCatalogue, type EntityRecord } from '@/registry/load';
-import { hydrateLocalized, type DerivedTextLocale } from '@/core/registryText';
 import type { HorizonsBodyManifest } from '@/core/HorizonsEphemerisService';
-import { getLocale, onLocaleLoading } from '@/i18n';
 import { nameLateWorlds } from '@/i18n/bodyText';
-import type { Locale } from '@/i18n/locales';
 import { CELESTIAL_CONFIG } from './bodies';
 import { deriveTextures } from './catalog';
 import { adoptFigures } from './datedRotation';
@@ -24,41 +21,39 @@ import gazetteerIndex from './gazetteerIndex.json';
 import { LANDING_PAGE_BODIES, NAVIGABLE_BODIES } from './navigable';
 import { adoptTraits, type WorldTraits } from './worldTraits';
 
+/** L'index tel que la construction l'écrit : un parent, un genre, puis `[id, couleur, nom anglais, noms qui en diffèrent]`. */
+export type LateIndexGroup = readonly [
+  parent: string | null,
+  kind: BodyKind,
+  worlds: readonly (readonly [
+    id: string,
+    color: string,
+    name: string,
+    others?: Partial<LocalizedText>,
+  ])[],
+];
+
 /** Un monde tardif tel que les listes le montrent avant qu'il ne soit chargé. */
 export interface LateIndexRow {
   readonly id: string;
   /** Le corps autour duquel il tourne, ou `null` pour un corps de premier niveau. */
   readonly parent: string | null;
-  /** Le nom de sa famille. */
-  readonly root: string;
   readonly kind: BodyKind;
   /** `0xRRGGBB`, comme dans les fiches. */
   readonly color: string;
   readonly displayName: LocalizedText;
 }
 
-/** Tout ce qu'une famille apporte (`src/build/worldsPlugin.ts`, `family`). */
-export interface LateFamily {
-  readonly worlds: readonly {
-    readonly id: string;
-    readonly parent: string | null;
-    readonly record: EntityRecord;
-  }[];
+/** Tout ce qu'un monde apporte, et les lunes qui entrent avec lui. */
+export interface LatePacket {
+  /** Le monde du paquet d'abord, puis ses lunes. */
+  readonly records: readonly EntityRecord[];
   readonly traits: WorldTraits;
   readonly figures: Parameters<typeof adoptFigures>[0];
   readonly gains: Readonly<Record<string, number>>;
   readonly albedos: Readonly<Record<string, number>>;
   readonly gazetteer: Readonly<Record<string, unknown>>;
   readonly ephemerides: Readonly<Record<string, HorizonsBodyManifest>>;
-}
-
-type TextMap = Readonly<Record<string, string>>;
-
-export interface LateFamilyLoaders {
-  readonly data: () => Promise<{ default: LateFamily }>;
-  readonly texts: Readonly<
-    Record<DerivedTextLocale, () => Promise<{ default: TextMap }>>
-  >;
 }
 
 /** Ce qu'un monde entré au catalogue demande encore à la scène. */
@@ -68,123 +63,64 @@ export interface JoinedWorlds {
   readonly ephemerides: Readonly<Record<string, HorizonsBodyManifest>>;
 }
 
+const worlds: readonly LateIndexRow[] = groups.flatMap(([parent, kind, rows]) =>
+  rows.map(([id, color, en, others]) => ({
+    id,
+    parent,
+    kind,
+    color,
+    displayName: { en, fr: en, es: en, 'pt-BR': en, ...others },
+  }))
+);
 nameLateWorlds(worlds);
 
 const byId = new Map(worlds.map((row) => [row.id, row]));
-/** Les configurations entrées, par famille : leur texte suit la langue. */
-const joined = new Map<string, CelestialBodyConfig[]>();
-const adopted = new Map<string, LateFamily>();
 
 /** Les mondes que les listes doivent montrer sans qu'ils soient au catalogue. */
 export const lateWorldRows = (): LateIndexRow[] =>
   worlds.filter((row) => !NAVIGABLE_BODIES.has(row.id));
 
-export const lateWorldRow = (id: string): LateIndexRow | undefined =>
-  byId.get(id);
-
-async function translate(
-  root: string,
-  configs: readonly CelestialBodyConfig[],
-  locale: Locale
-): Promise<void> {
-  if (locale === 'en') return;
-  const map = (await families[root]!.texts[locale]()).default;
-  for (const config of configs) hydrateLocalized(config, map, locale);
-}
-
-// La langue change : les mondes déjà entrés reçoivent la nouvelle avant que l'interface ne se redessine.
-onLocaleLoading(async (locale) => {
-  await Promise.all(
-    [...joined].map(([root, configs]) => translate(root, configs, locale))
-  );
-});
-
-async function loadFamily(root: string): Promise<LateFamily> {
-  const known = adopted.get(root);
-  if (known) return known;
-  const family = (await families[root]!.data()).default;
-  if (adopted.has(root)) return adopted.get(root)!;
-  // Les particularités d'abord : la rotation adoptée lit le repère de la carte.
-  adoptTraits(family.traits);
-  adoptFigures(family.figures);
-  adoptAlbedos(family);
-  Object.assign(gazetteerIndex.bodies, family.gazetteer);
-  adopted.set(root, family);
-  return family;
-}
-
-/** Les fichiers de positions de TOUS les mondes tardifs, pour préparer le mode hors ligne. */
-export async function lateEphemerides(): Promise<
-  Record<string, HorizonsBodyManifest>
-> {
-  const all = await Promise.all(
-    Object.values(families).map((family) => family.data())
-  );
-  return Object.assign(
-    {},
-    ...all.map((module) => module.default.ephemerides)
-  ) as Record<string, HorizonsBodyManifest>;
-}
+/** Le paquet d'un monde : le sien, ou celui de son parent quand ce parent est tardif (il n'entre pas sans lui). */
+const packetOf = ({ id, parent }: LateIndexRow): string =>
+  parent !== null && byId.has(parent) ? parent : id;
 
 /**
  * Fait entrer ces mondes au catalogue. Les noms inconnus de l'index et ceux qui y sont déjà sont ignorés. Un corps de premier niveau
- * entre avec toutes ses lunes, une lune entre seule.
+ * entre avec toutes ses lunes, une lune entre seule. Tous entrent, ou aucun si un paquet n'arrive pas.
  */
 export async function joinCatalogue(
   ids: readonly string[]
 ): Promise<JoinedWorlds> {
-  const rows = ids
-    .map((id) => byId.get(id))
-    .filter((row): row is LateIndexRow => row !== undefined);
-  // Une lune d'un monde tardif fait entrer ce monde.
-  const wanted = new Set(
-    rows.map(({ id, root }) => (byId.has(root) ? root : id))
+  const rows = ids.flatMap((id) => byId.get(id) ?? []);
+  const arrived = await Promise.all(
+    [...new Set(rows.map(packetOf))].map(
+      async (id) => [id, (await packets[id]!()).default] as const
+    )
   );
+  // À partir d'ici, plus aucune attente : un monde est au catalogue entier ou pas du tout.
   const names: string[] = [];
   const ephemerides: Record<string, HorizonsBodyManifest> = {};
-  for (const id of wanted) {
-    const { parent, root } = byId.get(id)!;
-    const family = await loadFamily(root);
-    const members = family.worlds.filter(
-      (world) => world.id === id || world.parent === id
-    );
-    const config = loadCatalogue(
-      members.map(({ record }) => record),
-      [id]
-    )[id]!;
-    const entries: [string, CelestialBodyConfig][] = [
-      [id, config],
-      ...Object.entries(config.satellites ?? {}),
-    ];
-    for (const [name, cfg] of entries) cfg.textures = deriveTextures(name, cfg);
-    // La langue peut changer pendant le chargement : on relit après l'attente.
-    let locale: Locale;
-    do {
-      locale = getLocale();
-      await translate(
-        root,
-        entries.map(([, cfg]) => cfg),
-        locale
-      );
-    } while (locale !== getLocale());
-
-    // À partir d'ici, plus aucune attente : le monde est au catalogue entier ou pas du tout.
+  for (const [id, packet] of arrived) {
     if (NAVIGABLE_BODIES.has(id)) continue;
+    // Les particularités d'abord : la rotation adoptée lit le repère de la carte.
+    adoptTraits(packet.traits);
+    adoptFigures(packet.figures);
+    adoptAlbedos(packet);
+    Object.assign(gazetteerIndex.bodies, packet.gazetteer);
+    const config = loadCatalogue(packet.records, [id])[id]!;
+    const { parent } = byId.get(id)!;
     if (parent === null) CELESTIAL_CONFIG.bodies[id] = config;
     else (CELESTIAL_CONFIG.bodies[parent]!.satellites ??= {})[id] = config;
-    for (const [name, cfg] of entries) {
+    for (const [name, cfg] of [
+      [id, config] as const,
+      ...Object.entries(config.satellites ?? {}),
+    ]) {
+      cfg.textures = deriveTextures(name, cfg);
       (NAVIGABLE_BODIES as Map<string, CelestialBodyConfig>).set(name, cfg);
       (LANDING_PAGE_BODIES as Set<string>).add(name);
       names.push(name);
     }
-    joined.set(root, [
-      ...(joined.get(root) ?? []),
-      ...entries.map(([, cfg]) => cfg),
-    ]);
-    const own = new Set(entries.map(([name]) => name));
-    for (const [name, entry] of Object.entries(family.ephemerides))
-      if ([name, entry.segmentOf, entry.center].some((n) => own.has(n ?? '')))
-        ephemerides[name] = entry;
+    Object.assign(ephemerides, packet.ephemerides);
   }
   return { names, ephemerides };
 }

@@ -162,20 +162,27 @@ describe('200 mondes tardifs de plus', () => {
       expect(theirs[file]!.length, file).toBeGreaterThan(mine[file]!.length);
   });
 
-  it('sont tous dans l’index et dans leur famille, avec leurs positions et leurs textes', () => {
+  it('sont tous dans l’index, et chacun dans SON paquet, avec ses positions et ses textes', () => {
     const plugin = worldsPlugin(after);
     const index = plugin.load('\0virtual:late-worlds')!;
-    for (const [k, parent] of PARENTS.entries()) {
-      const family = plugin.load(`\0virtual:late-family/${parent}`)!;
-      const text = plugin.load(`\0virtual:late-family-text/${parent}/fr`)!;
-      expect(text.length).toBeGreaterThan(200);
-      for (let i = k; i < COUNT; i += PARENTS.length) {
-        expect(index).toContain(`"id":"${fictive(i)}","parent":"${parent}"`);
-        expect(family).toContain(`"id":"${fictive(i)}"`);
-        // Les positions : l'entrée du manifeste voyage avec la famille.
-        expect(family).toContain(`"${fictive(i)}":{"file"`);
-      }
+    for (let i = 0; i < COUNT; i++) {
+      const id = fictive(i);
+      expect(index).toContain(`["${id}",`);
+      expect(index).toContain(`"${id}":()=>import("virtual:late-world/${id}")`);
+      const packet = plugin.load(`\0virtual:late-world/${id}`)!;
+      expect(packet).toContain(`"id":"${id}"`);
+      expect(packet).toContain(`"${id}":{"file"`);
+      expect(packet).toContain('"pt-BR":');
+      // Aucun voisin : ouvrir une lune ne télécharge qu'elle.
+      expect(packet).not.toContain(fictive((i + 1) % COUNT));
     }
+  });
+
+  it('tiennent dans l’index à moins de 200 octets chacun, chargeur compris', () => {
+    // Une adresse directe (`/himalia/`) attend l'index entier : le profil `late-link` du budget en dépend.
+    const size = (root: string): number =>
+      worldsPlugin(root).load('\0virtual:late-worlds')!.length;
+    expect((size(after) - size(before)) / COUNT).toBeLessThan(200);
   });
 });
 
@@ -191,7 +198,7 @@ describe('lateWorlds', () => {
     ...(late ? { startup: false as const } : {}),
   });
 
-  it('range un parent avant ses lunes, et nomme leur famille', () => {
+  it('range un parent avant ses lunes, et nomme leur paquet', () => {
     const records = [
       world('a', ['b', 'c']),
       world('b'),
@@ -200,9 +207,9 @@ describe('lateWorlds', () => {
       world('e', [], true),
     ];
     expect(lateWorlds(records, ['a', 'd'])).toEqual([
-      { id: 'c', parent: 'a', root: 'a' },
-      { id: 'd', parent: null, root: 'd' },
-      { id: 'e', parent: 'd', root: 'd' },
+      { id: 'c', parent: 'a', packet: 'c' },
+      { id: 'd', parent: null, packet: 'd' },
+      { id: 'e', parent: 'd', packet: 'd' },
     ]);
   });
 

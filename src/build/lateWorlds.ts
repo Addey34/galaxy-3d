@@ -4,8 +4,8 @@
  * Un monde coûte environ 1,2 Ko de JavaScript au démarrage, plus son entrée au manifeste des éphémérides et ses positions (mesuré le
  * 2026-12-29 sur 94 mondes). Les 143 lunes nommées qui manquent n'y tiendraient pas, et les 400 lunes connues encore moins. Une fiche
  * qui porte `"startup": false` sort donc du démarrage ENTIÈREMENT : configuration, faits, textes, rayons, couleurs, fichier de
- * positions. Elle voyage avec sa FAMILLE (le corps de premier niveau dont elle dépend), et rejoint la scène quand quelqu'un la
- * demande (`src/config/lateWorlds.ts`).
+ * positions. Elle voyage dans SON paquet, et rejoint la scène quand quelqu'un la demande (`src/config/lateWorlds.ts`). Un paquet par
+ * monde, et non par planète : à 50 lunes de Jupiter ensemble, en ouvrir une en téléchargeait 116 Ko (mesuré le 2026-12-29).
  *
  * Le coût d'un monde tardif au démarrage est NUL, pas petit : `lateWorlds.test.ts` ajoute 200 mondes fictifs et compare les
  * modules du démarrage octet par octet.
@@ -24,8 +24,8 @@ export interface LateWorld {
   readonly id: string;
   /** Le corps autour duquel il tourne, ou `null` pour un corps de premier niveau. */
   readonly parent: string | null;
-  /** Le corps de premier niveau dont il dépend : lui-même, ou son parent. C'est le nom de sa famille. */
-  readonly root: string;
+  /** Le paquet qui l'apporte : le sien, ou celui de son parent quand ce parent est tardif lui aussi. */
+  readonly packet: string;
 }
 
 const satellitesOf = (record: WorldRecord): readonly string[] =>
@@ -50,10 +50,10 @@ export function lateWorlds(
   for (const id of order) {
     const record = get(id);
     const late = record.startup === false;
-    if (late) out.push({ id, parent: null, root: id });
+    if (late) out.push({ id, parent: null, packet: id });
     for (const child of satellitesOf(record)) {
       if (get(child).startup === false)
-        out.push({ id: child, parent: id, root: id });
+        out.push({ id: child, parent: id, packet: late ? id : child });
       else if (late)
         throw new Error(
           `${child} part au démarrage, mais son parent ${id} est tardif : poser "startup": false sur ${child} aussi`

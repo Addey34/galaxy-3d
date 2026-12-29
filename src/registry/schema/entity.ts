@@ -370,7 +370,7 @@ const base = {
   targetClass,
   facts: facts.optional(),
   /**
-   * `false` : le monde ne part PAS au démarrage, il arrive avec sa famille quand on l'approche ou qu'on le choisit
+   * `false` : le monde ne part PAS au démarrage, il arrive dans son paquet quand on l'approche ou qu'on le choisit
    * (`src/build/lateWorlds.ts`). C'est la règle pour tout monde ajouté depuis le 2026-12-29.
    */
   startup: z.literal(false).optional(),

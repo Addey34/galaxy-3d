@@ -245,7 +245,7 @@ function deriveRegistryText() {
     only?: readonly string[]
   ): Promise<{ dir: string; fiche: unknown }[]> => {
     const { readdirSync, readFileSync } = await import('fs');
-    // Au navigateur, un monde tardif a ses textes dans sa famille (`src/build/worldsPlugin.ts`), pas ici.
+    // Au navigateur, un monde tardif a ses textes dans son paquet (`src/build/worldsPlugin.ts`), pas ici.
     const late = ssr ? new Set<string>() : readRegistry(__dirname).lateIds;
     const out: { dir: string; fiche: unknown }[] = [];
     for (const dir of [
@@ -1816,11 +1816,7 @@ export default defineConfig({
         // les pages générées — la première version ignorait les pages à deux segments.
         // Les familles de mondes tardifs non plus : trois cents mondes que ce visiteur n'ouvrira pas. Une famille
         // ouverte reste sur l'appareil par la règle des morceaux, plus bas.
-        globIgnores: [
-          ...LANDING_PAGE_GLOB_IGNORES,
-          'assets/late-*.js',
-          'assets/latetext-*.js',
-        ],
+        globIgnores: [...LANDING_PAGE_GLOB_IGNORES, 'assets/late-*.js'],
         // SPA : toute navigation retombe sur index.html (déjà rewrité côté Firebase).
         navigateFallback: '/index.html',
         // …sauf les pages statiques autonomes (confidentialité) : elles doivent être
@@ -2014,19 +2010,15 @@ export default defineConfig({
       output: {
         // Une fiche de visite est un morceau à la demande (GAL-TOUR-SCALE-001) : son nom commence
         // par `tour-`, ce qui permet à `core/startupBudget.ts` de classer la FAMILLE entière sans
-        // liste recopiée. Une famille de mondes tardifs aussi : `late-<racine>` pour ses fiches,
-        // `latetext-<racine>-<langue>` pour ses textes. Tout autre morceau garde le nom de Vite.
+        // liste recopiée. Un monde tardif aussi : `late-<monde>`. Tout autre morceau garde le nom de Vite.
         chunkFileNames: (chunk: { facadeModuleId: string | null }) => {
           const id = (chunk.facadeModuleId ?? '').replace(/\\/g, '/');
           if (/\/src\/registry\/tours\/[^/]+\.json$/.test(id))
             return 'assets/tour-[name]-[hash].js';
-          const [, text, root, locale] =
-            /virtual:late-family(-text)?\/([^/]+)(?:\/([^/]+))?$/.exec(id) ??
-            [];
-          if (!root) return 'assets/[name]-[hash].js';
-          return text
-            ? `assets/latetext-${root}-${locale}-[hash].js`
-            : `assets/late-${root}-[hash].js`;
+          const world = /virtual:late-world\/([^/]+)$/.exec(id)?.[1];
+          return world
+            ? `assets/late-${world}-[hash].js`
+            : 'assets/[name]-[hash].js';
         },
         // Sépare les grosses libs tierces du code applicatif : elles changent
         // rarement (meilleur cache navigateur) et allègent le chunk principal

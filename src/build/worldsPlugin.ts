@@ -1,5 +1,5 @@
 /**
- * LE GREFFON DES MONDES : ce que le navigateur reçoit au démarrage, et ce qui voyage avec une famille.
+ * LE GREFFON DES MONDES : ce que le navigateur reçoit au démarrage, et ce qui voyage avec un monde tardif.
  *
  * Il fait trois choses, toutes dérivées des fiches du disque :
  *
@@ -7,23 +7,17 @@
  *      tardifs (`lateWorlds.ts`) ; aux tests et aux pages générées, toutes ;
  *   2. les tables du démarrage dont les clés sont des corps (ordre, relevé des faits, albédos, index des noms) perdent les mondes
  *      tardifs, côté navigateur seulement ;
- *   3. `virtual:late-worlds` (l'index, chargé au premier besoin), `virtual:late-family/<racine>` (tout ce que ses mondes demandent) et
- *      `virtual:late-family-text/<racine>/<langue>` (leurs textes traduits).
+ *   3. `virtual:late-worlds` (l'index, chargé au premier besoin) et `virtual:late-world/<paquet>` : tout ce qu'un monde demande, ses
+ *      textes dans les quatre langues compris (2 Ko, pour une requête au lieu de deux).
  *
  * L'ENTRÉE/SORTIE est ici, les règles dans `lateWorlds.ts` et `worldTraits.ts`. `root` se remplace par un dossier d'essai :
  * c'est ainsi que `lateWorlds.test.ts` ajoute 200 mondes et compare les modules du démarrage.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import {
-  DERIVED_TEXT_LOCALES,
-  collectTranslations,
-  stripToEnglish,
-  type DerivedTextLocale,
-} from '../core/registryText';
+import type { LocalizedText } from '../types';
 import { lateOwner } from '../../scripts/lib/startup-manifest.mjs';
 import { clientFactSnapshot } from './clientFactSnapshot';
-import { frenchSpacing } from './frenchSpacing';
 import {
   lateWorlds,
   onlyBodies,
@@ -40,10 +34,9 @@ import {
 const RECORDS_ID = 'virtual:entity-records';
 const TRAITS_ID = 'virtual:world-traits';
 const INDEX_ID = 'virtual:late-worlds';
-const FAMILY_PREFIX = 'virtual:late-family/';
-const TEXT_PREFIX = 'virtual:late-family-text/';
+const PACKET_PREFIX = 'virtual:late-world/';
 
-/** Ce que seul le dépôt lit dans une fiche : jamais livré, ni au démarrage ni avec une famille. */
+/** Ce que seul le dépôt lit dans une fiche : jamais livré, ni au démarrage ni avec un monde tardif. */
 export const REPOSITORY_ONLY_FIELDS: readonly string[] = [
   '$schema',
   'notes',
@@ -118,11 +111,11 @@ export function worldsPlugin(root: string) {
   const products = (): TraitProduct[] =>
     jsonFiles(join(root, 'src/registry/products/textures'));
 
-  /** Tout ce que les mondes d'une famille demandent, en une fois. */
-  const family = (registry: Registry, rootId: string): unknown => {
-    const members = registry.late.filter((world) => world.root === rootId);
+  /** Tout ce qu'un monde tardif demande, et les lunes qui entrent avec lui. */
+  const packet = (registry: Registry, packetId: string): unknown => {
+    const members = registry.late.filter((world) => world.packet === packetId);
     if (members.length === 0)
-      throw new Error(`famille tardive inconnue : ${rootId}`);
+      throw new Error(`monde tardif inconnu : ${packetId}`);
     const ids = new Set(members.map(({ id }) => id));
     const keep = (body: string): boolean => ids.has(body);
     const albedo = json<{
@@ -137,16 +130,12 @@ export function worldsPlugin(root: string) {
       bodies: Record<string, { file: string; center?: string }>;
     }>(root, 'public/assets/ephemerides/manifest.json');
     return {
-      worlds: members.map(({ id, parent }) => ({
-        id,
-        parent,
-        record: stripToEnglish(
-          without(registry.records.get(id)!, [
-            ...REPOSITORY_ONLY_FIELDS,
-            ...SERVER_ONLY_FIELDS,
-          ])
-        ),
-      })),
+      records: members.map(({ id }) =>
+        without(registry.records.get(id)!, [
+          ...REPOSITORY_ONLY_FIELDS,
+          ...SERVER_ONLY_FIELDS,
+        ])
+      ),
       traits: buildWorldTraits(
         [...registry.records.values()],
         products(),
@@ -168,28 +157,37 @@ export function worldsPlugin(root: string) {
     };
   };
 
+  /**
+   * L'index, compact parce qu'une adresse directe l'attend : un groupe par parent et par genre, puis `[id, couleur, nom anglais]` et
+   * les seules langues où le nom change. `config/lateWorlds.ts` le déplie.
+   */
   const index = ({ late, records }: Registry): string => {
-    const families = [...new Set(late.map((world) => world.root))];
-    const worlds = late.map(({ id, parent, root: rootId }) => {
+    const groups: [string | null, string, unknown[]][] = [];
+    for (const { id, parent } of late) {
       const record = records.get(id)!;
       const body = (record.config ?? record.elements)!;
-      return {
+      const kind = String(body.kind ?? 'asteroid');
+      const color = body.orbitalColor ?? body.color ?? body.fallbackColor;
+      const { en, ...others } = body.displayName as LocalizedText;
+      const differ = Object.entries(others).filter(([, name]) => name !== en);
+      const last = groups.at(-1);
+      const group =
+        last?.[0] === parent && last[1] === kind
+          ? last
+          : ([parent, kind, []] satisfies [string | null, string, unknown[]]);
+      if (group !== last) groups.push(group);
+      group[2].push([
         id,
-        parent,
-        root: rootId,
-        kind: body.kind ?? 'asteroid',
-        color: body.orbitalColor ?? body.color ?? body.fallbackColor,
-        displayName: body.displayName,
-      };
-    });
-    const loaders = families.map((rootId) => {
-      const texts = DERIVED_TEXT_LOCALES.map(
-        (locale) =>
-          `${JSON.stringify(locale)}:()=>import(${JSON.stringify(`${TEXT_PREFIX}${rootId}/${locale}`)})`
-      );
-      return `${JSON.stringify(rootId)}:{data:()=>import(${JSON.stringify(FAMILY_PREFIX + rootId)}),texts:{${texts.join(',')}}}`;
-    });
-    return `${moduleOf(worlds)}\nexport const families={${loaders.join(',')}};`;
+        color,
+        en,
+        ...(differ.length > 0 ? [Object.fromEntries(differ)] : []),
+      ]);
+    }
+    const loaders = [...new Set(late.map((world) => world.packet))].map(
+      (id) =>
+        `${JSON.stringify(id)}:()=>import(${JSON.stringify(PACKET_PREFIX + id)})`
+    );
+    return `${moduleOf(groups)}\nexport const packets={${loaders.join(',')}};`;
   };
 
   const isLate = (body: string): boolean => registryNow().lateIds.has(body);
@@ -201,8 +199,7 @@ export function worldsPlugin(root: string) {
       return id === RECORDS_ID ||
         id === TRAITS_ID ||
         id === INDEX_ID ||
-        id.startsWith(FAMILY_PREFIX) ||
-        id.startsWith(TEXT_PREFIX)
+        id.startsWith(PACKET_PREFIX)
         ? `\0${id}`
         : null;
     },
@@ -235,26 +232,10 @@ export function worldsPlugin(root: string) {
         );
       }
       if (name === INDEX_ID) return index(registryNow());
-      if (name.startsWith(FAMILY_PREFIX))
+      if (name.startsWith(PACKET_PREFIX))
         return moduleOf(
-          family(registryNow(), name.slice(FAMILY_PREFIX.length))
+          packet(registryNow(), name.slice(PACKET_PREFIX.length))
         );
-      if (name.startsWith(TEXT_PREFIX)) {
-        const [rootId, locale] = name.slice(TEXT_PREFIX.length).split('/');
-        if (!(DERIVED_TEXT_LOCALES as readonly string[]).includes(locale!))
-          throw new Error(`langue inconnue pour une famille : ${locale}`);
-        const { late, records } = registryNow();
-        const map: Record<string, string> = {};
-        for (const world of late)
-          if (world.root === rootId)
-            collectTranslations(
-              records.get(world.id),
-              locale as DerivedTextLocale,
-              map
-            );
-        const text = moduleOf(map);
-        return locale === 'fr' ? frenchSpacing(text) : text;
-      }
       return null;
     },
     transform(

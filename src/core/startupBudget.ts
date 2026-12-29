@@ -1193,12 +1193,7 @@ export const NON_BOOT_CHUNK_FAMILIES: readonly NonBootChunkFamily[] = [
   {
     prefix: 'late-',
     reason:
-      "les familles de mondes tardifs (`src/build/worldsPlugin.ts`) : les fiches, rotations et fichiers de positions des mondes `\"startup\": false` d'une planète ou d'un astéroïde, téléchargés par `config/lateWorlds` quand l'un d'eux est choisi. Ajouter un monde est une fiche, donc rien à déclarer ici.",
-  },
-  {
-    prefix: 'latetext-',
-    reason:
-      'les textes de ces mêmes familles, dans la seule langue active, demandés avec elles.',
+      'les mondes tardifs (`src/build/worldsPlugin.ts`), un paquet par monde `"startup": false` : fiche dans les quatre langues, rotation et fichier de positions, téléchargés par `config/lateWorlds` quand on le choisit. Ajouter un monde est une fiche, donc rien à déclarer ici.',
   },
 ];
 
@@ -1230,9 +1225,9 @@ export const CONDITIONAL_START_PROFILES: readonly ConditionalStartProfile[] = [
   {
     id: 'late-link',
     label:
-      "ouverture directe d'un monde tardif (`/himalia/`, `?body=`) : l'index, sa famille et ses textes entrent au catalogue avant la scène",
+      "ouverture directe d'un monde tardif (`/himalia/`, `?body=`) : l'index et son paquet entrent au catalogue avant la scène",
     chunks: ['lateWorlds'],
-    families: ['late-', 'latetext-'],
+    families: ['late-'],
   },
   {
     id: 'worst-case-body',
