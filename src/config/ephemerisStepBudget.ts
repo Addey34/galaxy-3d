@@ -12,7 +12,12 @@
  * donc ÉCRIT ici, avec le pas qui le comblerait et les octets que ce pas coûterait, pour que la
  * décision se relise et se conteste au lieu de se deviner.
  *
- * SIX CORPS JUSQU'AU 2026-12-28, DEUX DEPUIS. Amalthée (15 rayons), Mimas (4,3), Encelade (3,0) et Téthys (1,2) étaient
+ * SEPT CORPS DEPUIS LE 2026-12-29 : Phobos, et six lunes de 0,5 à 8 km de rayon, si petites qu'un écart de 3 à 15 km les dépasse.
+ * Aucune n'est hors de sa place à l'œil : c'est moins d'un dix-millième de leur distance à la planète. Méthone, Anthé, Pallène et
+ * Aegaeon sont tirées par Mimas, Polydeuces par Dioné, Adrastée par ses voisines : la gravité de la seule planète ne le dit pas.
+ * Déimos en est sorti : son fichier tient la cible, et l'écart composé vient de la position de Mars.
+ *
+ * SIX CORPS JUSQU'AU 2026-12-28, DEUX ENSUITE. Amalthée (15 rayons), Mimas (4,3), Encelade (3,0) et Téthys (1,2) étaient
  * au-dessus de la cible, et le pas qui aurait suffi aux trois premiers coûtait 417 Mo. Ce n'était pas le pas : la conique ignorait
  * l'aplatissement de la planète. Sous la gravité publiée au manifeste (`core/oblatePropagation.ts`), les quatre tiennent la cible sans un octet de plus.
  *
@@ -98,14 +103,44 @@ export interface DeclaredStepRefusal {
  */
 export const REFUSED_STEP_REFINEMENTS: readonly DeclaredStepRefusal[] = [
   {
-    body: 'deimos',
-    medianRadii: 1.01,
+    body: 'adrastea',
+    medianRadii: 4.33,
+    neededStepMinutes: null,
+    reason: 'beyond-the-model',
+  },
+  {
+    body: 'aegaeon',
+    medianRadii: 6.47,
+    neededStepMinutes: null,
+    reason: 'beyond-the-model',
+  },
+  {
+    body: 'anthe',
+    medianRadii: 5.0,
+    neededStepMinutes: null,
+    reason: 'beyond-the-model',
+  },
+  {
+    body: 'methone',
+    medianRadii: 3.8,
+    neededStepMinutes: null,
+    reason: 'beyond-the-model',
+  },
+  {
+    body: 'pallene',
+    medianRadii: 2.65,
     neededStepMinutes: null,
     reason: 'beyond-the-model',
   },
   {
     body: 'phobos',
     medianRadii: 1.12,
+    neededStepMinutes: null,
+    reason: 'beyond-the-model',
+  },
+  {
+    body: 'polydeuces',
+    medianRadii: 7.06,
     neededStepMinutes: null,
     reason: 'beyond-the-model',
   },

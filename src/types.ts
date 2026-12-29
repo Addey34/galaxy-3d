@@ -241,6 +241,8 @@ export interface CelestialBodyConfig {
   atmosphereClass?: 'gas-giant' | 'terrestrial';
   ring?: RingConfig;
   satellites?: Record<string, CelestialBodyConfig>;
+  /** Distance (UA) et rayon affiché de la lune tardive qui fixe l'écartement Éducatif (`core/educationalScale.ts`). Écrit à la construction. */
+  tightestMoon?: readonly [distanceAU: number, radius: number];
   /** Données astronomiques réelles — utilisées par OrbitalMechanics en mode Explo. */
   realData?: RealData;
   /** Enum astronomy-engine pour les positions réelles. Absent = pas d'éphéméride (étoile fixe, skybox). */

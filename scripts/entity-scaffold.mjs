@@ -384,6 +384,10 @@ for (const { id, naif, parent, names: display } of moons) {
     });
   add('scripts/validation-targets.json', ['targets'], id, {
     command: String(naif),
+    // Horizons répond par son nom : quand l'identifiant n'en est pas un fragment (`atlas-moon`), on le lui dit.
+    ...(display.en.toLowerCase().includes(id)
+      ? {}
+      : { expect: display.en.toLowerCase() }),
   });
   add('scripts/display-names.json', [], id, display);
   add('scripts/fact-source-targets.json', ['naifRotation', 'bodies'], id, {

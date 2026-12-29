@@ -134,6 +134,9 @@ export function moonDescription({
   });
 }
 
+/** Écart relatif admis entre une période publiée et celle du fichier. */
+export const PERIOD_TOLERANCE = 5e-4;
+const HORIZONS = 'jpl-horizons';
 const PHYSICAL = 'jpl-ssd-satellite-physical-parameters';
 const ELEMENTS = 'jpl-ssd-satellite-mean-elements';
 const SHEET = 'nssdca-fact-sheets';
@@ -240,8 +243,15 @@ export function moonRecord(moon, tables, orbit, kernel) {
   const { id, parent, names } = moon;
   const { physical, elements, sheet } = tables;
   const far = isIrregular(elements);
-  // Près de la planète, la période SIDÉRALE est au NSSDCA (celle de JPL suit le péricentre) ; loin d'elle, JPL est plus récent.
-  const useSheet = !far && sheet?.siderealOrbitDays !== undefined;
+  // Près de la planète, la période SIDÉRALE est au NSSDCA (celle de JPL suit le péricentre) ; loin d'elle, JPL est plus récent. Une table
+  // ne vaut que si elle suit le fichier qui place la lune : à 1,14 jour au lieu de 1,154, Pallène passait de l'autre côté de Saturne en un an.
+  const measured = orbit.meanPeriodDays;
+  const follows = (days) =>
+    !measured || Math.abs(measured / days - 1) < PERIOD_TOLERANCE;
+  const useSheet =
+    !far &&
+    sheet?.siderealOrbitDays !== undefined &&
+    follows(sheet.siderealOrbitDays);
   const source = useSheet ? SHEET : ELEMENTS;
   const distanceKm = useSheet
     ? sheet.semiMajorAxisKm
@@ -249,10 +259,10 @@ export function moonRecord(moon, tables, orbit, kernel) {
   const publishedPeriod = useSheet
     ? sheet.siderealOrbitDays
     : elements.periodDays;
-  // La période que son fichier mesure, tant qu'elle est celle de la table au millième près : c'est elle qui tient la phase du repli.
-  const measured = orbit.meanPeriodDays;
+  // Loin de la planète le Soleil fait respirer la période d'un tour à l'autre : celle de la table reste.
+  const fromFile = !far && !follows(publishedPeriod);
   const periodDays =
-    measured && Math.abs(measured / publishedPeriod - 1) < 5e-4
+    measured && (fromFile || follows(publishedPeriod))
       ? measured
       : publishedPeriod;
 
@@ -270,24 +280,24 @@ export function moonRecord(moon, tables, orbit, kernel) {
     ? REASONS.uncertainMass(names)
     : REASONS.noMass(names);
 
-  const spinDays =
-    sheet?.rotation === 'S'
-      ? periodDays
-      : kernel
-        ? 360 / Math.abs(kernel.meridianDegPerDay)
-        : (sheet?.rotationDays ?? periodDays);
-  const rotationPeriod =
-    sheet?.rotation === 'S'
-      ? { source: SHEET, method: 'derived', detail: 'synchronousRotation' }
-      : kernel
-        ? { source: 'naif-pck', method: 'derived', citation: kernel.citation }
-        : unknown(
-            sheet?.rotationDays
-              ? REASONS.roundedRotation(sheet.rotationDays)
-              : sheet
-                ? REASONS.emptyRotation(parent, names)
-                : REASONS.unlistedRotation
-          );
+  // « S » se lit avec la période de la même fiche ; quand celle-ci ne tient pas, la rotation de l'UAI passe devant.
+  const synchronous = sheet?.rotation === 'S' && (useSheet || !kernel);
+  const spinDays = synchronous
+    ? periodDays
+    : kernel
+      ? 360 / Math.abs(kernel.meridianDegPerDay)
+      : (sheet?.rotationDays ?? periodDays);
+  const rotationPeriod = synchronous
+    ? { source: SHEET, method: 'derived', detail: 'synchronousRotation' }
+    : kernel
+      ? { source: 'naif-pck', method: 'derived', citation: kernel.citation }
+      : unknown(
+          sheet?.rotationDays
+            ? REASONS.roundedRotation(sheet.rotationDays)
+            : sheet
+              ? REASONS.emptyRotation(parent, names)
+              : REASONS.unlistedRotation
+        );
 
   const grey = plainGrey(sheet?.visualGeometricAlbedo?.value);
   const camera = radiusKm >= 100 ? 0.6 : 0.5;
@@ -385,7 +395,9 @@ export function moonRecord(moon, tables, orbit, kernel) {
       // Avec un pôle publié, l'outil la calcule ensuite, par les fonctions mêmes de la scène.
       axialTilt: unknown(REASONS.noPole, 0),
       distanceAU: { value: { $km: distanceKm }, source, method: 'measured' },
-      orbitPeriodDays: { value: periodDays, source, method: 'measured' },
+      orbitPeriodDays: fromFile
+        ? { value: periodDays, source: HORIZONS, method: 'derived' }
+        : { value: periodDays, source, method: 'measured' },
       rotationPeriod,
     },
     notes: {

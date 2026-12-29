@@ -225,6 +225,7 @@ const nssdcaSat = snapshot.nssdcaSatellites as Record<
     semiMajorAxisKm: number;
     siderealOrbitDays: number;
     rotation: string | null;
+    radiiKm?: number[];
   }
 >;
 const phys = snapshot.jplSatellites.physicalParameters.bodies as Record<
@@ -958,11 +959,60 @@ const naif = snapshot.naifRotation as unknown as {
  * dérivées le soient toutes au même instant. Les lunes d'Hauméa n'en sont pas : Horizons ne les sert pas, leur époque est celle
  * de l'article qui les place (`publishedOrbit`), et leur obliquité n'est pas publiée.
  */
+const fileOf = (
+  JSON.parse(
+    readFileSync(resolve('public/assets/ephemerides/manifest.json'), 'utf8')
+  ) as {
+    bodies: Record<
+      string,
+      {
+        file: string;
+        startJdTdb: number;
+        stepDays: number;
+        sampleCount: number;
+      }
+    >;
+  }
+).bodies;
+
+/**
+ * Période sidérale moyenne qu'un fichier parcourt, tour par tour : la longitude écliptique de chaque échantillon, dépliée. La période
+ * attendue ne sert qu'à compter les tours sautés entre deux échantillons ; à deux pour cent près, elle ne change pas le résultat.
+ */
+function siderealPeriodOfFile(name: string, roughDays: number): number {
+  const { file, stepDays, sampleCount } = fileOf[name]!;
+  const samples = new Float64Array(
+    readFileSync(resolve('public/assets/ephemerides', file)).buffer.slice(0)
+  );
+  const turnsPerStep = stepDays / roughDays;
+  let turns = 0;
+  let previous = 0;
+  for (let i = 0; i < sampleCount; i++) {
+    const longitude =
+      Math.atan2(samples[6 * i + 1]!, samples[6 * i]!) / (2 * Math.PI);
+    if (i > 0) {
+      const slip = longitude - previous - turnsPerStep;
+      turns += turnsPerStep + slip - Math.round(slip);
+    }
+    previous = longitude;
+  }
+  return ((sampleCount - 1) * stepDays) / turns;
+}
+
 const ORBIT_EPOCH = (() => {
   const epochs = new Set<number>();
-  for (const { cfg } of bodies)
-    if (cfg.relativeOrbitalElements && !cfg.publishedOrbit)
-      epochs.add(cfg.relativeOrbitalElements.epoch.getTime());
+  for (const { name, cfg } of bodies) {
+    if (!cfg.relativeOrbitalElements || cfg.publishedOrbit) continue;
+    const epoch = cfg.relativeOrbitalElements.epoch.getTime();
+    const { startJdTdb, stepDays, sampleCount } = fileOf[name]!;
+    const end = startJdTdb + (sampleCount - 1) * stepDays;
+    // Un fichier qui s'arrête avant l'époque commune donne son dernier état (Daphnis, 2018) ; aucun pôle publié n'en dépend.
+    if (Math.abs(epoch / 86_400_000 + 2_440_587.5 - end) < 1) {
+      expect(cfg.realData?.axialTilt ?? 0, name).toBe(0);
+      continue;
+    }
+    epochs.add(epoch);
+  }
   if (epochs.size !== 1)
     throw new Error(
       `éléments de repli : ${epochs.size} époques différentes, la dérivation en suppose une`
@@ -1104,6 +1154,19 @@ function expected(
         if (sat.rotation !== 'S')
           fail('rotation non synchrone selon la source');
         return { values: [sat.siderealOrbitDays * 24], tolerance: MEASURED };
+      }
+      if (sat && field === 'radiusKm') {
+        const radii = sat.radiiKm ?? fail('taille absente de la fiche');
+        if (radii.length === 3 && detailKey(p) !== 'detail.volumetricRadius')
+          fail('trois axes publiés : la fiche doit dire que le rayon en vient');
+        return {
+          values: [
+            radii.length === 3
+              ? Math.cbrt(radii[0]! * radii[1]! * radii[2]!)
+              : radii[0]!,
+          ],
+          tolerance: 5e-3,
+        };
       }
       // Les petites lunes de Pluton (2026-10-07) : leur rotation est lue dans le tableau « Other
       // Moons of Pluto » de la fiche de Pluton, leur seule source de rotation.
@@ -1390,7 +1453,14 @@ function expected(
         const turn = entry.rotation ?? fail('le noyau ne publie aucun taux');
         // La fiche arrondit au centième d'heure.
         return {
-          values: [(360 / turn.pmRateDegPerDay) * 24],
+          // Le signe est celui du pôle NORD céleste : les petites lunes d'Uranus tournent avec leur planète, et leur jour est positif.
+          values: [
+            (360 /
+              (cfg.frame === 'parentRelative'
+                ? Math.abs(turn.pmRateDegPerDay)
+                : turn.pmRateDegPerDay)) *
+              24,
+          ],
           tolerance: 0.0051,
           absolute: true,
         };
@@ -1480,6 +1550,12 @@ function expected(
       return { values: [row.celsius[0]], tolerance: 0 };
     }
     case 'jpl-horizons': {
+      // Une lune dont aucune table ne suit la période : la moyenne sidérale de SON fichier, recomptée tour par tour.
+      if (cfg.frame === 'parentRelative' && field === 'orbitPeriodDays')
+        return {
+          values: [siderealPeriodOfFile(name, cfg.realData!.orbitPeriodDays!)],
+          tolerance: 2e-5,
+        };
       const el = cfg.orbitalElements ?? fail('pas d’éléments orbitaux');
       if (field === 'distanceAU')
         return { values: [el.semiMajorAxisAU], tolerance: 1e-12 };
@@ -1897,7 +1973,12 @@ describe('raisons rédigées : confrontées à leur source', () => {
     for (const field of ['massKg', 'gravity'] as const)
       for (const { name } of written(field)) {
         if (phys[name]) {
-          expect(phys[name].gmKm3s2, `${name} : JPL publie un GM`).toBeFalsy();
+          const { gmKm3s2, gmSigma } = phys[name];
+          // Une incertitude plus grande que la valeur n'est pas une mesure (Adrastée).
+          expect(
+            gmKm3s2 && !(gmSigma! >= gmKm3s2),
+            `${name} : JPL publie un GM`
+          ).toBeFalsy();
           continue;
         }
         if (!sbdb[name]) continue;

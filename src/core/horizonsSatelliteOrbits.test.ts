@@ -32,7 +32,14 @@ import {
  * font partie du produit.
  */
 
-const DATE = new Date('2026-03-15T00:00:00Z');
+const TODAY = new Date('2026-03-15T00:00:00Z');
+/** Aujourd'hui, ou un mois avant la fin d'un fichier que le JPL arrête plus tôt (Daphnis, 2018). */
+const dateFor = (name: string): Date => {
+  const { startJdTdb, stepDays, sampleCount } = horizonsManifest.bodies[name]!;
+  const end =
+    (startJdTdb + (sampleCount - 1) * stepDays - 2_440_587.5) * 86_400_000;
+  return new Date(Math.min(TODAY.getTime(), end - 30 * 86_400_000));
+};
 
 const satellites: {
   name: string;
@@ -69,7 +76,7 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
 
       for (let i = 0; i <= steps; i++) {
         const date = new Date(
-          DATE.getTime() + (i / steps) * period * 86_400_000
+          dateFor(name).getTime() + (i / steps) * period * 86_400_000
         );
         const position = service.getParentRelativeAU(name, parent, date);
         expect(position, `${name} : position absente`).not.toBeNull();
@@ -106,7 +113,9 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
       let radiusMin = Infinity;
       let radiusMax = 0;
       for (let i = 0; i <= 720; i++) {
-        const date = new Date(DATE.getTime() + (i / 720) * period * 86_400_000);
+        const date = new Date(
+          dateFor(name).getTime() + (i / 720) * period * 86_400_000
+        );
         const position = service.getParentRelativeAU(name, parent, date)!;
         const radius = position.length();
         radiusMin = Math.min(radiusMin, radius);

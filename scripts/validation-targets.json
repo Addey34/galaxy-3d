@@ -422,7 +422,7 @@
     "prometheus": { "command": "616" },
     "pandora": { "command": "617" },
     "pan": { "command": "618" },
-    "atlas-moon": { "command": "615" },
+    "atlas-moon": { "command": "615", "expect": "atlas" },
     "daphnis": { "command": "635" },
     "helene": { "command": "612" },
     "telesto": { "command": "613" },

@@ -1,3 +1,5 @@
+import { PUBLISHED_ROTATION_BODIES } from '@/config/publishedRotationBodies';
+import snapshot from '@/config/factSources.snapshot.json';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { Body, RotationAxis } from 'astronomy-engine';
@@ -222,7 +224,7 @@ describe('sens de rotation propre du catalogue', () => {
    * inversé dans `setAxisDirection` ferait basculer ce produit scalaire à −1 sans changer
    * ni la norme ni la symétrie temporelle : les deux couches précédentes passeraient.
    */
-  it('tourne autour de son axe déclaré, en main gauche pour Vénus, Uranus, ses lunes, Triton et Ida', () => {
+  it('tourne autour de son axe déclaré, en main gauche quand l’UAI la publie rétrograde', () => {
     const LEFT_HANDED = new Set([
       'venus',
       'uranus',
@@ -234,13 +236,24 @@ describe('sens de rotation propre du catalogue', () => {
       'triton',
       'ida',
     ]);
+    // Les petites lunes intérieures d'Uranus : le signe se lit dans le noyau, les neuf ci-dessus restent le témoin écrit à la main.
+    const published = snapshot.naifRotation.bodies as Record<
+      string,
+      { rotation: { pmRateDegPerDay: number } | null }
+    >;
+    const retrograde = (name: string): boolean =>
+      PUBLISHED_ROTATION_BODIES.includes(name)
+        ? published[name]!.rotation!.pmRateDegPerDay < 0
+        : // Sans pôle à elle, une lune est dessinée debout sur l'axe de sa planète, et tourne dans son sens (Cupid, Perdita, Mab).
+          parentOf.get(name) === 'uranus';
     const bodies = buildScene();
     for (const [name, cfg] of spinning) {
       const axis = bodies[name].getAxisDirection();
       const w = angularVelocity(bodies[name], name, STEP_S);
-      const expected = LEFT_HANDED.has(name)
-        ? -1
-        : Math.sign(cfg.rotationSpeed ?? 0);
+      const expected =
+        LEFT_HANDED.has(name) || retrograde(name)
+          ? -1
+          : Math.sign(cfg.rotationSpeed ?? 0);
       expect(
         w.normalize().dot(axis),
         `${name} ne tourne pas autour de son axe`

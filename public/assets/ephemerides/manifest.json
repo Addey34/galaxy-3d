@@ -4129,7 +4129,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
-      "orbitGmKm3S2": 37931257.1622
+      "orbitGmKm3S2": 37931330.2783
     },
     "telesto": {
       "file": "telesto.96f30d33d7d0.bin",
@@ -4174,7 +4174,7 @@
       "startJdTdb": 2415020.5,
       "stepDays": 4,
       "sampleCount": 18354,
-      "orbitGmKm3S2": 37931257.1622
+      "orbitGmKm3S2": 37931330.2783
     },
     "anthe": {
       "file": "anthe.7514cf691a6a.bin",
@@ -4201,7 +4201,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 4,
       "sampleCount": 18267,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5795154.53,
+      "orbitGmFrom": "file"
     },
     "ophelia": {
       "file": "ophelia.628b8667a1f8.bin",
@@ -4210,7 +4211,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794982.77,
+      "orbitGmFrom": "file"
     },
     "bianca": {
       "file": "bianca.02b09bed0e6d.bin",
@@ -4219,7 +4221,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794799.29,
+      "orbitGmFrom": "file"
     },
     "cressida": {
       "file": "cressida.03816dc7e758.bin",
@@ -4228,7 +4231,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794728.81,
+      "orbitGmFrom": "file"
     },
     "desdemona": {
       "file": "desdemona.9a8bbb1c8668.bin",
@@ -4237,7 +4241,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794704.56,
+      "orbitGmFrom": "file"
     },
     "juliet": {
       "file": "juliet.196cc1ddeb3d.bin",
@@ -4246,7 +4251,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794663.77,
+      "orbitGmFrom": "file"
     },
     "portia": {
       "file": "portia.8b498570a835.bin",
@@ -4255,7 +4261,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794629.43,
+      "orbitGmFrom": "file"
     },
     "rosalind": {
       "file": "rosalind.aeb933c7e8a4.bin",
@@ -4264,7 +4271,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794555.03,
+      "orbitGmFrom": "file"
     },
     "belinda": {
       "file": "belinda.2cf17cf75a04.bin",
@@ -4273,7 +4281,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 4,
       "sampleCount": 18267,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794468.99,
+      "orbitGmFrom": "file"
     },
     "puck": {
       "file": "puck.9a8fad153cc5.bin",
@@ -4282,7 +4291,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 4,
       "sampleCount": 18267,
-      "orbitGmKm3S2": 5793950.73784
+      "orbitGmKm3S2": 5794344.33,
+      "orbitGmFrom": "file"
     },
     "perdita": {
       "file": "perdita.af192a349260.bin",
@@ -4291,7 +4301,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794455.06,
+      "orbitGmFrom": "file"
     },
     "mab": {
       "file": "mab.bd26f4681c78.bin",
@@ -4300,7 +4311,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 4,
       "sampleCount": 18267,
-      "orbitGmKm3S2": 5793950.73784
+      "orbitGmKm3S2": 5794245.41,
+      "orbitGmFrom": "file"
     },
     "cupid": {
       "file": "cupid.e21866ef0465.bin",
@@ -4309,7 +4321,8 @@
       "startJdTdb": 2415024.5,
       "stepDays": 8,
       "sampleCount": 9134,
-      "orbitGmKm3S2": 5793950.61034
+      "orbitGmKm3S2": 5794483.22,
+      "orbitGmFrom": "file"
     },
     "naiad": {
       "file": "naiad.b4f34e2bd900.bin",

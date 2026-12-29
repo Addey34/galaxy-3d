@@ -21,9 +21,13 @@ import {
   isCompanion,
   lateWorlds,
   startupRecord,
+  tightestMoon,
   type WorldRecord,
 } from './lateWorlds';
 import { worldsPlugin } from './worldsPlugin';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { educationalParentOrbitScale } from '@/core/educationalScale';
+import type { CelestialBodyConfig } from '@/types';
 
 /**
  * UN MONDE TARDIF NE COÛTE RIEN AU DÉMARRAGE, MESURÉ À 200.
@@ -212,6 +216,48 @@ describe('isCompanion', () => {
   it('ne devine rien sans distance ou sans rayon', () => {
     expect(isCompanion(undefined, 60_268)).toBe(false);
     expect(isCompanion(0.001, undefined)).toBe(false);
+  });
+});
+
+describe('tightestMoon', () => {
+  it('garde la lune qui demande le plus d’écartement, pas forcément la plus proche', () => {
+    expect(
+      tightestMoon(0.5, [
+        [0.01, 0.04],
+        [0.0099, 0.001],
+      ])
+    ).toEqual([0.01, 0.04]);
+    expect(tightestMoon(0.5, [])).toBeUndefined();
+  });
+
+  it('donne au démarrage l’écartement Éducatif du catalogue entier, planète par planète', () => {
+    const plugin = worldsPlugin(ROOT);
+    for (const name of PARENTS) {
+      const file = `${ENTITIES}/${name}.json`;
+      const { config } = JSON.parse(
+        plugin.transform(readFileSync(join(ROOT, file), 'utf8'), `/${file}`)!
+      ) as { config: Pick<CelestialBodyConfig, 'tightestMoon'> & Json };
+      const whole = CELESTIAL_CONFIG.bodies[name]!;
+      const atStartup = {
+        ...whole,
+        tightestMoon: config.tightestMoon,
+        satellites: Object.fromEntries(
+          Object.entries(whole.satellites!).filter(([moon]) =>
+            (config['satellites'] as string[]).includes(moon)
+          )
+        ),
+      };
+      const expected = educationalParentOrbitScale(whole);
+      expect(educationalParentOrbitScale(atStartup), name).toBeCloseTo(
+        expected,
+        5
+      );
+      // Témoin : sans ce champ, les lunes reculeraient à l'arrivée d'une plus proche.
+      expect(
+        educationalParentOrbitScale({ ...atStartup, tightestMoon: undefined }),
+        name
+      ).toBeLessThan(expected * 0.95);
+    }
   });
 });
 

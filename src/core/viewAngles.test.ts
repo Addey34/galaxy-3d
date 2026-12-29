@@ -259,10 +259,10 @@ describe('clearOfPrimary, en mode éducatif', () => {
 
   it('le défaut existait bien : sans elle, ces lunes-là disparaissaient', () => {
     expect([...crossed]).toEqual(
-      expect.arrayContaining(['amalthea', 'mimas', 'proteus', 'moon'])
+      expect.arrayContaining(['metis', 'pan', 'naiad', 'moon'])
     );
     expect([...hiddenBefore]).toEqual(
-      expect.arrayContaining(['amalthea', 'mimas', 'proteus', 'moon', 'selam'])
+      expect.arrayContaining(['metis', 'pan', 'naiad', 'moon', 'selam'])
     );
   });
 

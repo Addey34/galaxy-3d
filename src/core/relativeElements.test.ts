@@ -203,6 +203,12 @@ describe('repli képlérien confronté aux binaires Horizons', () => {
    *     Scheirich et al. 2024 (arXiv 2403.02804) mesurent une période qui change encore des
    *     semaines après l'impact, et une orbite peut-être chaotique 70 jours après. Le repli ne
    *     sert que hors de 2000-2030, où le binaire couvre tout ; le RAYON, lui, reste tenu.
+   *   - les petites lunes intérieures (2026-12-29), dont aucune ne suit une ellipse figée :
+   *     Janus et Épiméthée ÉCHANGENT leurs orbites tous les quatre ans (la phase d'Épiméthée n'est donc pas tenue, celle de Janus,
+   *     quatre fois plus lourd, l'est mieux) ; Polydeuces, Hélène et Calypso oscillent autour d'un point de Lagrange de Dioné ou de
+   *     Téthys ; Anthé, Méthone et Aegaeon sont en résonance avec Mimas ; Prométhée, Pandore et Atlas se perturbent entre eux ;
+   *     Naïade est inclinée de 4,7° sur l'équateur de Neptune ; Desdémone et Juliette frôlent leurs voisines. Mesuré ce jour-là,
+   *     à un an puis dix : 1,08 / 1,99 (Épiméthée), 0,31 / 1,21 (Janus), 0,79 / 0,84 (Polydeuces), au plus 0,48 pour les autres.
    * Hors de la couverture des binaires (avant 1900, après 2100), le repli est donc sur la
    * bonne orbite mais sa phase n'est garantie que dans ces bornes. On ne le coupe pas :
    * `null` gèlerait le corps en Éduc et le cacherait au centre de sa planète en Explo, ce
@@ -213,6 +219,20 @@ describe('repli képlérien confronté aux binaires Horizons', () => {
     hyperion: [0.32, 0.8],
     miranda: [0.12, 0.22],
     dimorphos: [2.1, 2.1],
+    janus: [0.45, 1.7],
+    epimetheus: [2.1, 2.1],
+    polydeuces: [1.1, 1.1],
+    helene: [0.38, 0.38],
+    calypso: [0.2, 0.2],
+    anthe: [0.35, 0.35],
+    methone: [0.2, 0.55],
+    aegaeon: [0.12, 0.65],
+    pandora: [0.12, 0.33],
+    prometheus: [0.12, 0.2],
+    'atlas-moon': [0.12, 0.26],
+    naiad: [0.22, 0.22],
+    desdemona: [0.16, 0.16],
+    juliet: [0.16, 0.16],
   };
   const DEFAULT_PHASE_BOUNDS = [0.12, 0.12] as const;
   /**

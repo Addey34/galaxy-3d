@@ -19,10 +19,12 @@ import type { LocalizedText } from '../types';
 import { lateOwner } from '../../scripts/lib/startup-manifest.mjs';
 import { clientFactSnapshot } from './clientFactSnapshot';
 import {
+  KM_PER_AU,
   isCompanion,
   lateWorlds,
   onlyBodies,
   startupRecord,
+  tightestMoon,
   type LateWorld,
   type WorldRecord,
 } from './lateWorlds';
@@ -53,7 +55,10 @@ export const SERVER_ONLY_FIELDS: readonly string[] = [
 
 type FullRecord = WorldRecord &
   TraitRecord & {
-    readonly facts?: { readonly radiusKm?: { readonly value?: unknown } };
+    readonly facts?: {
+      readonly radiusKm?: { readonly value?: unknown };
+      readonly distanceAU?: { readonly value?: number | { $km?: number } };
+    };
     readonly config?: Record<string, unknown>;
     readonly elements?: Record<string, unknown>;
   };
@@ -96,6 +101,21 @@ const radiusOf = (record?: FullRecord): number | undefined => {
   const value = record?.facts?.radiusKm?.value;
   return typeof value === 'number' ? value : undefined;
 };
+
+/** Distance (UA) et rayon affiché d'une lune, comme `core/educationalScale.ts` les lit. */
+function educationalMoon(record: FullRecord): [number, number][] {
+  const published = record.facts?.distanceAU?.value;
+  const distanceAU =
+    typeof published === 'number'
+      ? published
+      : published?.$km !== undefined
+        ? published.$km / KM_PER_AU
+        : orbitOf(record)?.semiMajorAxisAU;
+  const radius = record.config?.radius;
+  return distanceAU && typeof radius === 'number'
+    ? [[Number(distanceAU.toPrecision(6)), radius]]
+    : [];
+}
 
 const without = (
   record: object,
@@ -268,9 +288,26 @@ export function worldsPlugin(root: string) {
         return JSON.stringify({ order: order.filter((body) => !isLate(body)) });
       }
       if (/\/src\/registry\/entities\/[^/]+\.json$/.test(file)) {
-        const { lateIds } = registryNow();
+        const { lateIds, late, records } = registryNow();
+        const record = startupRecord(
+          without(
+            JSON.parse(code),
+            SERVER_ONLY_FIELDS
+          ) as unknown as FullRecord,
+          lateIds
+        );
+        const moon =
+          typeof record.config?.radius === 'number' &&
+          tightestMoon(
+            record.config.radius,
+            late
+              .filter(({ parent }) => parent === record.id)
+              .flatMap(({ id: child }) => educationalMoon(records.get(child)!))
+          );
         return JSON.stringify(
-          startupRecord(without(JSON.parse(code), SERVER_ONLY_FIELDS), lateIds)
+          moon
+            ? { ...record, config: { ...record.config, tightestMoon: moon } }
+            : record
         );
       }
       if (/\/src\/config\/displayAlbedo\.json$/.test(file)) {

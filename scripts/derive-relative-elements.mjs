@@ -244,7 +244,22 @@ function meanMotionPeriodDays(name, mu) {
     n = sxy / sxx;
     if (span === maxSpan) break;
   }
-  return TWO_PI / n;
+  // Le même compte, tour par tour, sans supposer une phase régulière : Épiméthée échange sa place avec Janus tous les quatre ans, sa
+  // phase balaie presque un tour, et la droite ci-dessus en sautait dix en un siècle (0,69473 jour au lieu de 0,69460).
+  const guess = TWO_PI / osculating.periodDays;
+  let turned = 0;
+  let previous = angle(0);
+  for (let index = 1; index < entry.sampleCount; index++) {
+    const theta = angle(index);
+    const slip = theta - previous - guess * entry.stepDays;
+    turned +=
+      guess * entry.stepDays + slip - TWO_PI * Math.round(slip / TWO_PI);
+    previous = theta;
+  }
+  const counted = turned / ((entry.sampleCount - 1) * entry.stepDays);
+  // Une ellipse coupée en plein tour décale ce compte de 4e radians au plus : en deçà, la droite reste la meilleure.
+  const cut = 2e-5 + (4 * osculating.eccentricity) / Math.abs(turned);
+  return TWO_PI / (Math.abs(counted / n - 1) > cut ? counted : n);
 }
 
 const asJson = process.argv.includes('--json');

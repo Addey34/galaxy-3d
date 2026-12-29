@@ -55,6 +55,7 @@ describe('palette de recherche', () => {
       for (const label of Object.values(config.displayName ?? {})) {
         const typed = label
           .normalize('NFD')
+          .replace(/œ/g, 'oe')
           .replace(/[^\x20-\x7e]/g, '')
           .toLowerCase();
         if (typed !== label.toLowerCase()) accented++;
