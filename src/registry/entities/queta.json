@@ -1,0 +1,159 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "queta",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Queta",
+      "fr": "Queta",
+      "es": "Queta",
+      "pt-BR": "Queta"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 82.4554
+    },
+    "orbitalColor": "0x9cc4ea",
+    "fallbackColor": "0x484848",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 2351
+      },
+      "eccentricity": 0.125054,
+      "inclinationRad": {
+        "$deg": 155.0024
+      },
+      "ascendingNodeRad": {
+        "$deg": 206.5576
+      },
+      "argPerihelionRad": {
+        "$deg": 36.8763
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 275.4361
+      },
+      "epoch": {
+        "$date": "2020-09-07T12:00:00.000Z"
+      },
+      "periodDays": 82.4554106
+    },
+    "publishedOrbit": {
+      "article": "Brown et al. 2021",
+      "from": "2018-09-12",
+      "to": "2021-02-12",
+      "meanKm": 24
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The small moon of the Trojan asteroid Eurybates, found on images the Hubble Space Telescope took in September 2018. It goes round in 82 days, about 2,350 km away, in the opposite direction to the planets. Nine positions measured by Hubble up to February 2021 give its orbit; its place on it today is known to within about 300 km. Nobody has seen it up close yet: NASA’s Lucy is due to fly past Eurybates on 11 August 2027.",
+        "fr": "La petite lune de l’astéroïde troyen Eurybate, trouvée sur des images prises par le télescope spatial Hubble en septembre 2018. Elle en fait le tour en 82 jours, à environ 2 350 km, dans le sens opposé à celui des planètes. Neuf positions mesurées par Hubble jusqu’en février 2021 donnent son orbite ; sa place d’aujourd’hui y est connue à environ 300 km près. Personne ne l’a encore vue de près : la sonde Lucy de la NASA doit passer près d’Eurybate le 11 août 2027.",
+        "es": "La pequeña luna del asteroide troyano Euríbates, encontrada en imágenes que el telescopio espacial Hubble tomó en septiembre de 2018. Le da la vuelta en 82 días, a unos 2350 km, en sentido contrario al de los planetas. Nueve posiciones medidas por el Hubble hasta febrero de 2021 dan su órbita; su lugar actual en ella se conoce con un margen de unos 300 km. Nadie la ha visto aún de cerca: la sonda Lucy de la NASA debe pasar cerca de Euríbates el 11 de agosto de 2027.",
+        "pt-BR": "A pequena lua do asteroide troiano Eurybates, encontrada em imagens que o telescópio espacial Hubble fez em setembro de 2018. Ela dá a volta em 82 dias, a cerca de 2.350 km, no sentido contrário ao dos planetas. Nove posições medidas pelo Hubble até fevereiro de 2021 dão a sua órbita; o seu lugar atual nela é conhecido com margem de cerca de 300 km. Ninguém a viu de perto ainda: a sonda Lucy da NASA deve passar perto de Eurybates em 11 de agosto de 2027."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/3548_Eurybates",
+        "fr": "https://fr.wikipedia.org/wiki/(3548)_Eurybate",
+        "es": "https://es.wikipedia.org/wiki/(3548)_Eur%C3%ADbates"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 0.6
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.6,
+      "published": false,
+      "reason": {
+        "en": "Never measured: Hubble only sees a point of light. If its ground is as dark as that of Eurybates, it is about 1.2 km wide, give or take 0.4 km (Noll et al. 2020). It is drawn 1.2 km wide.",
+        "fr": "Jamais mesuré : Hubble n’en voit qu’un point lumineux. Si son sol est aussi sombre que celui d’Eurybate, elle fait environ 1,2 km de large, à 0,4 km près (Noll et al. 2020). Elle est dessinée avec 1,2 km de large.",
+        "es": "Nunca se ha medido: el Hubble solo ve un punto de luz. Si su suelo es tan oscuro como el de Euríbates, tiene unos 1,2 km de ancho, con un margen de 0,4 km (Noll et al. 2020). Se dibuja con 1,2 km de ancho.",
+        "pt-BR": "Nunca foi medido: o Hubble só vê um ponto de luz. Se o seu solo for tão escuro quanto o de Eurybates, ela tem cerca de 1,2 km de largura, com margem de 0,4 km (Noll et al. 2020). É desenhada com 1,2 km de largura."
+      }
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Unknown: it is too light to be told apart from Eurybates, whose mass its orbit gives.",
+        "fr": "Inconnue : elle est trop légère pour se distinguer d’Eurybate, dont son orbite donne la masse.",
+        "es": "Desconocida: es demasiado ligera para distinguirse de Euríbates, cuya masa se obtiene de su órbita.",
+        "pt-BR": "Desconhecida: ela é leve demais para se distinguir de Eurybates, cuja massa vem da sua órbita."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass and a radius, and neither has been measured for this moon.",
+        "fr": "La gravité de surface demande une masse et un rayon, et ni l’une ni l’autre n’ont été mesurés pour cette lune.",
+        "es": "La gravedad en la superficie necesita una masa y un radio, y ninguno se ha medido para esta luna.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa e de um raio, e nenhum dos dois foi medido para esta lua."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that describe it publish no temperature.",
+        "fr": "Les articles qui la décrivent ne publient aucune température.",
+        "es": "Los artículos que la describen no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que a descrevem não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 155
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 2351
+      },
+      "source": "brown-2021-queta",
+      "method": "derived",
+      "uncertainty": {
+        "$km": 12
+      },
+      "detail": "orbitRefitted"
+    },
+    "orbitPeriodDays": {
+      "value": 82.4554,
+      "source": "brown-2021-queta",
+      "method": "derived",
+      "uncertainty": 0.06,
+      "detail": "orbitRefitted"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: seen from here, it is a point next to Eurybates.",
+        "fr": "Jamais mesurée : vue d’ici, c’est un point à côté d’Eurybate.",
+        "es": "Nunca se ha medido: vista desde aquí, es un punto junto a Euríbates.",
+        "pt-BR": "Nunca foi medida: vista daqui, é um ponto ao lado de Eurybates."
+      }
+    }
+  },
+  "notes": {
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les neuf positions de la table 2 de Brown et al. 2021. Cette table a perdu le signe moins de trois déclinaisons : rétablis, ils rendent à 0,05 près la colonne d'écarts que l'article imprime ; Minker et al. 2025 (arXiv 2503.15081) font la même correction. Témoin : le fichier de la mission (`lcy_260916_280705_queta_v4.bsp`) est à une centaine de kilomètres de là de 2026 à 2028. La solution de Noll et al. 2023 (Space Science Reviews 219, 59), qui ajoute une observation de décembre 2021, n'a pas pu être lue.",
+    "facts.radiusKm": "Valeur de TRAVAIL, non mesurée : Noll et al. 2020, « consistent with an effective diameter of d2 =1.2+/-0.4 km », en supposant l'albédo d'Eurybate.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : l'inclinaison de son orbite, parcourue à l'envers, comme tourne Eurybate. Une sphère unie ne montre pas son axe.",
+    "rotationSpeed": "Rendu seulement : synchrone, une convention.",
+    "fallbackColor": "Celle d'Eurybate, dont l'article suppose l'albédo. Ce n'est pas une mesure de couleur.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

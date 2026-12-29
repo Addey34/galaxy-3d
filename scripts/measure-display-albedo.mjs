@@ -56,7 +56,12 @@ const snapshot = JSON.parse(
  * seul : c'est la surface des deux corps du couple, vus ensemble en infrarouge, donc l'albédo vaut pour les deux. Dinkinesh a
  * été mesuré de même, avant qu'on sache Selam à côté.
  */
-const MEASURED_WITH = { menoetius: 'patroclus', selam: 'dinkinesh' };
+const MEASURED_WITH = {
+  menoetius: 'patroclus',
+  selam: 'dinkinesh',
+  // Personne n'a mesuré l'albédo de Queta ; l'article qui estime sa taille lui suppose celui d'Eurybate.
+  queta: 'eurybates',
+};
 
 /** L'albédo publié d'un corps et l'endroit exact du relevé où il est lu. */
 function publishedAlbedo(body) {

@@ -118,7 +118,15 @@ describe('pages d’atterrissage par corps', () => {
       const all = bodyLandingPages(CELESTIAL_CONFIG, ORIGIN, locale);
       const article = all.filter((page) => page.article);
       expect(article.map((page) => page.body).sort()).toEqual(
-        ['hiiaka', 'mk2', 'namaka', 'selam', 'weywot', 'xiangliu'].sort()
+        [
+          'hiiaka',
+          'mk2',
+          'namaka',
+          'queta',
+          'selam',
+          'weywot',
+          'xiangliu',
+        ].sort()
       );
       for (const page of all) {
         const html = renderBodyPage(BASE_HTML, page);

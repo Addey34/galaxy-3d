@@ -50,7 +50,8 @@
     "$comment": "Pas 2 de la ligne 22.10 (2026-10-02). Les satellites d'un petit corps que la table du JPL n'a pas en section sont lus dans SBDB (`sat=1`), par la MÊME requête que le relevé des faits (`snapshot-fact-sources.mjs`), donc par la réponse même qui donne le compte affiché sur la fiche. Aucune liste de corps ici : elle se DÉRIVE (désignations de `fact-source-targets.json`, moins les sections du JPL). Pour un corps qui a les deux (Pluton), SBDB sert de TÉMOIN : ses années doivent être celles de la table du JPL, ce qui prouve que `year` (« year of discovery » dans la documentation de l'API) désigne la même chose des deux côtés. Le champ `confirmed` n'est PAS documenté par l'API (lu le 2026-10-02) : le générateur n'accepte que « Y » et « N », et échoue sur toute autre valeur."
   },
   "provisionalNames": {
-    "mk2": "S/2015 (136472) 1"
+    "mk2": "S/2015 (136472) 1",
+    "queta": "S/2018 (3548) 1"
   },
   "sbdbCorrections": {
     "$comment": "L'année que la SBDB donne à une lune et que sa PROPRE référence contredit (2026-12-26). `sbdbYear` est l'année lue : si elle change, le générateur s'arrête, la correction n'a plus lieu d'être. `day` vient de la page citée, dont la phrase est retrouvée MOT POUR MOT ; elle remplace l'année sur la fiche et dans la liste.",

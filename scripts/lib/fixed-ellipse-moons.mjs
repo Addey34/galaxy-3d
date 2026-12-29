@@ -1,6 +1,6 @@
 /* global URL, fetch, Buffer */
 /**
- * CINQ LUNES DE PLANÈTES NAINES QU'UNE ELLIPSE FIXE SUFFIT À PLACER (2026-12-26).
+ * SIX LUNES QU'UNE ELLIPSE FIXE SUFFIT À PLACER (2026-12-26, Queta le 2026-12-29).
  *
  *   - Dysnomie (Éris) et Vanth (Orcus) : Horizons les sert de 2000 à 2030 seulement. Une ellipse fixe rend ses positions à moins de
  *     200 m près sur toute cette fenêtre : un fichier de positions n'apporterait rien, et elle répond hors de la fenêtre.
@@ -10,6 +10,7 @@
  *     Deux orbites en miroir de part et d'autre du plan du ciel les rendent presque aussi bien : `mirror` garde l'autre.
  *   - Xiangliu (Gonggong) : six positions de Hubble de 2009 à 2017 (Kiss et al. 2019), une ellipse nette, et là aussi deux plans
  *     possibles. L'article publie les deux orbites : leurs pôles servent de départ et de témoin.
+ *   - Queta (Eurybate) : neuf positions de Hubble de 2018 à 2021 (Brown et al. 2021), une ellipse, et un seul plan possible.
  *
  * Le modèle ajusté est la fonction livrée (`core/kepler.ts`), comme pour les lunes d'Hauméa.
  */
@@ -30,11 +31,18 @@ const HORIZONS = 'https://ssd.jpl.nasa.gov/api/horizons.api';
 const ARTICLE = 'https://arxiv.org/e-print/2511.07351v1';
 const MK2_ARTICLE = 'https://arxiv.org/e-print/2509.05880v3';
 const XIANGLIU_ARTICLE = 'https://arxiv.org/e-print/1903.05439v1';
+const QUETA_ARTICLE = 'https://arxiv.org/e-print/2106.02079v1';
 /** Les deux orbites de l'article (table 2) : pôle en longitude et latitude écliptiques, demi-grand axe, excentricité, période. */
 const XIANGLIU_PUBLISHED = [
   { lonDeg: 305.972, latDeg: 26.447, aKm: 24021, e: 0.2908, days: 25.22073 },
   { lonDeg: 0.098, latDeg: -32.101, aKm: 24274, e: 0.2828, days: 25.22385 },
 ];
+/**
+ * La table 2 de Brown et al. 2021 a perdu le signe moins de la déclinaison sur ses trois premières détections. Tel qu'imprimé, rien ne
+ * passe par les neuf points (khi-deux de 19 577) ; avec les trois signes il tombe à 16,6 et chaque point retrouve l'écart que l'article
+ * imprime dans sa dernière colonne (`xi`, gardé pour le test). Aucune autre combinaison de signes ne descend sous 72.
+ */
+const QUETA_SOUTH = [1, 2, 5];
 /** L'erreur de pointé que l'article suppose, en pixels de Hubble, et la taille d'un pixel, en secondes d'arc. */
 const MK2_PIXEL = { sigma: 0.7, arcsec: 0.04 };
 const DEG = Math.PI / 180;
@@ -156,6 +164,28 @@ const positionsOfXiangliu = (tex) =>
         sigmaArcsec: [round(x[1] / 1000, 3), round(y[1] / 1000, 3)],
       };
     });
+
+/** Les positions de Queta : la table 2 de l'article, milliseconde d'arc est et nord ; une nuit sans détection porte un tiret. */
+const positionsOfQueta = (tex) =>
+  tex
+    .slice(tex.indexOf('Measured position of Queta'))
+    .split('\n')
+    .filter((line) => /^\d+\s*&\s*24\d{5}\.\d{4}\s*&/.test(line))
+    .map((line) => line.split('&').map((c) => c.replace(/\\\\/g, '').trim()))
+    .filter((cells) => cells[3] !== '-')
+    .map(([night, jd, , east, north, sigma, xi]) => ({
+      jd: Number(jd),
+      at: new Date(
+        Math.round((Number(jd) - JD_UNIX) * 1440) * 60_000
+      ).toISOString(),
+      eastArcsec: round(Number(east) / 1000, 3),
+      northArcsec: round(
+        ((QUETA_SOUTH.includes(Number(night)) ? -1 : 1) * Number(north)) / 1000,
+        3
+      ),
+      sigmaArcsec: round(Number(sigma) / 1000, 3),
+      xi: Number(xi),
+    }));
 
 /**
  * @param {object} tools la fonction livrée et ses repères : `toElements(q)`, `positionKm(elements, jdTdb)` (écliptique, km) et
@@ -361,6 +391,7 @@ export async function fixedEllipseMoons({ positionKm, sky }, options) {
     { sky, toElements, fiche, delivered },
     options
   );
+  moons.queta = await fitQueta({ sky, toElements, fiche, delivered }, options);
   return moons;
 }
 
@@ -471,6 +502,72 @@ async function fitXiangliu({ sky, toElements, fiche, delivered }, options) {
       chiSquare: round(mirror.chiSquare, 1),
     },
     published: observed,
+  };
+}
+
+/** Queta : une ellipse, ajustée depuis les éléments que l'article publie (table 3), à trois périodes voisines. */
+async function fitQueta({ sky, toElements, fiche, delivered }, options) {
+  const { text: tex, retrieved } = await cached(
+    'brown-2021-queta.tex',
+    options,
+    async () => {
+      const response = await fetch(QUETA_ARTICLE);
+      if (!response.ok)
+        throw new Error(`${QUETA_ARTICLE} : ${response.status}`);
+      return fromTar(
+        gunzipSync(Buffer.from(await response.arrayBuffer())),
+        'eury_arxiv.tex'
+      );
+    }
+  );
+  const observed = positionsOfQueta(tex);
+  if (observed.length !== 9)
+    throw new Error(`Queta : ${observed.length} positions, 9 attendues`);
+  const views = observed.map(({ jd }) => sky('eurybates', jd));
+  // Au milieu des observations bien datées : la phase et la période s'y démêlent.
+  const epochJd = 2_459_100;
+  const residuals = (q) => {
+    const elements = toElements(q, epochJd);
+    return observed.flatMap(({ eastArcsec, northArcsec, sigmaArcsec }, n) => {
+      const [x, y] = views[n].project(elements);
+      return [(x - eastArcsec) / sigmaArcsec, (y - northArcsec) / sigmaArcsec];
+    });
+  };
+  const scale = [1e2, 1e-2, 1e-2, 1, 1, 1, 1e-2];
+  let best = null;
+  for (const days of [82.34, 82.46, 82.58]) {
+    const L = wrap(345 + 53 + (360 * (epochJd - 2_458_373.9064)) / days);
+    const found = fit(residuals, [2350, 0.075, 0.1, 155, 207, L, days], scale);
+    if (!best || found.rms < best.rms) best = found;
+  }
+  const elements = fiche(best.p, epochJd);
+  const gaps = observed.map(({ eastArcsec, northArcsec }, n) => {
+    const [x, y] = views[n].project(delivered(elements));
+    return Math.hypot(x - eastArcsec, y - northArcsec) * views[n].kmPerArcsec;
+  });
+  const errors = standardErrors(residuals, best.p, scale);
+  return {
+    source: {
+      url: QUETA_ARTICLE,
+      table: 'eury_arxiv.tex, table 2',
+      sha256: hash(tex),
+      retrieved,
+    },
+    elements,
+    siderealPeriodDays: round(elements.periodDays, 4),
+    gap: {
+      from: observed[0].at.slice(0, 10),
+      to: observed.at(-1).at.slice(0, 10),
+      meanKm: Math.round(gaps.reduce((x, y) => x + y, 0) / gaps.length),
+      maxKm: Math.round(Math.max(...gaps)),
+      chiSquare: round(best.rms ** 2 * observed.length, 1),
+    },
+    errors: {
+      semiMajorAxisKm: Math.round(errors[0]),
+      phaseDeg: round(errors[5], 2),
+      periodDays: round(errors[6], 4),
+    },
+    published: observed.map(({ jd: _, ...row }) => row),
   };
 }
 

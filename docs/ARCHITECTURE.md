@@ -10248,6 +10248,14 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Polymele est un disque épais**, 28 × 28 × 11,2 km, d'après le noyau `polymele_v11.tpc`. Il est rond vu de dessus : sa face ne se distingue pas. Ce noyau le fait tourner en 11,51 heures, à peu près le double de la période publiée en 2018.
 - **À relire** : les survols du 11 août 2027 au 11 novembre 2028 remplaceront ces formes.
 
+**Queta, la lune d'Eurybate** (2026-12-29). Horizons ne la sert pas. Brown et al. (2021) publient neuf positions de Hubble, de 2018 à 2021 ; `fitQueta` (`scripts/lib/fixed-ellipse-moons.mjs`) y ajuste une ellipse fixe et retombe sur l'orbite de l'article.
+
+- **La table imprimée a perdu trois signes moins** (les trois premières déclinaisons). Telle quelle, aucune orbite ne passe. Les signes rétablis, l'écart de chaque ligne retombe sur la colonne d'écarts que l'article imprime à côté ; Minker et al. (2025) font la même correction. La même colonne dit que l'écart vers l'est est déjà projeté sur le ciel.
+- **Témoin extérieur** : le fichier de position de la mission (`lcy_260916_280705_queta_v4.bsp`), à une centaine de kilomètres de l'ellipse de 2026 à 2028. La fiche annonce environ 300 km, la marge que donnent les incertitudes de l'ajustement.
+- **Son orbite pèse Eurybate** : la masse de la fiche d'Eurybate vient du même article.
+- **Sa taille n'est pas mesurée** : 1,2 ± 0,4 km de large si son sol est aussi sombre que celui d'Eurybate (Noll et al. 2020).
+- **Non fait** : Noll et al. (2023) ajoutent une observation de décembre 2021 et la marée du Soleil ; leur table n'a pas pu être lue. Le survol du 11 août 2027 remplacera tout cela.
+
 **Hypérion, une lune qui culbute photographiée cinquante-deux fois** (2026-12-28). Sa surface était inventée. Aucune carte n'est publiée, et la raison en est physique : elle tourne sans période, donc aucun noyau de Cassini ne dit comment elle était tournée sur une photo. L'outil le mesure photo par photo.
 
 - **`pnpm pose:spice align hyperion-cassini`** (`scripts/spice-pose/tumbler.py`) part d'UNE photo, l'habille sur le modèle de forme livré, et fait entrer les autres une à une. Une photo n'entre que si deux choses la placent ensemble : les contours du modèle éclairé par le vrai Soleil, et les cratères de la carte déjà faite. L'un sans l'autre a donné des orientations fausses.

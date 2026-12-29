@@ -165,6 +165,8 @@ describe('luminosité affichée : la table des gains', () => {
     for (const [one, other] of [
       ['menoetius', 'patroclus'],
       ['selam', 'dinkinesh'],
+      // Personne n'a mesuré Queta : l'article qui estime sa taille lui suppose l'albédo d'Eurybate.
+      ['queta', 'eurybates'],
     ]) {
       expect(byBody.get(one!)?.measuredWith).toBe(other);
       expect(byBody.get(one!)?.albedo).toBe(byBody.get(other!)?.albedo);

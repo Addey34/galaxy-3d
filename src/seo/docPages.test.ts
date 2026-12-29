@@ -315,13 +315,13 @@ describe('résumé de validation publié', () => {
   });
 
   it.each(['en', 'fr', 'es', 'pt-BR'] as const)(
-    'dit en %s l’écart des lunes des planètes naines, et d’où viennent leurs positions',
+    'dit en %s l’écart des lunes placées d’après un article, et d’où viennent leurs positions',
     (locale) => {
       const { body: html } = methodology.find((p) => p.locale === locale)!;
       const served = [...flattenBodies(CELESTIAL_CONFIG).values()].filter(
         (cfg) => cfg.publishedOrbit
       );
-      expect(served).toHaveLength(8);
+      expect(served).toHaveLength(9);
       for (const cfg of served) {
         const { article, meanKm, eclipses } = cfg.publishedOrbit!;
         const km = meanKm.toLocaleString(locale === 'pt-BR' ? 'pt-BR' : locale);

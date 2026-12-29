@@ -33,6 +33,7 @@ const resolver = new BodyPositionResolver(
     ['mk2', 'makemake'],
     ['xiangliu', 'gonggong'],
     ['selam', 'dinkinesh'],
+    ['queta', 'eurybates'],
   ]),
   new Map()
 );
@@ -154,6 +155,7 @@ describe.each([
   ['weywot', 'quaoar', 'Proudfoot et al. 2025'],
   ['mk2', 'makemake', 'Bamberger 2025'],
   ['xiangliu', 'gonggong', 'Kiss et al. 2019'],
+  ['queta', 'eurybates', 'Brown et al. 2021'],
 ] as const)('%s, autour de %s', (name, primary, article) => {
   const { elements, gap, siderealPeriodDays } = published.fixed[name];
   const cfg = CELESTIAL_CONFIG.bodies[primary]!.satellites![name]!;
@@ -384,6 +386,93 @@ describe('Xiangliu, la lune de Gonggong', () => {
       (Date.parse('2026-12-26') - Date.parse(elements.epoch)) / 86_400_000;
     const drift = ((days * 360) / periodDays ** 2) * errors.periodDays;
     expect(Math.hypot(drift, errors.phaseDeg)).toBeLessThan(2);
+  });
+});
+
+/**
+ * QUETA, LA LUNE D'EURYBATE (2026-12-29) : neuf positions de Hubble. La table de l'article a perdu trois signes moins ; ce qui le
+ * prouve est la colonne d'écarts qu'elle imprime à côté, et que l'orbite ajustée doit retrouver ligne par ligne.
+ */
+describe('Queta, la lune d’Eurybate', () => {
+  const cfg = CELESTIAL_CONFIG.bodies.eurybates.satellites!.queta!;
+  const { elements, errors, gap, published: rows } = published.fixed.queta;
+  /** L'écart de chaque position à l'orbite, en incertitudes de l'article, et en kilomètres. */
+  const against = (southUp: readonly number[] = []) =>
+    rows.map(({ at, eastArcsec, northArcsec, sigmaArcsec, xi }, i) => {
+      const seen = inTheSky('queta', at, 'eurybates', cfg);
+      const north = southUp.includes(i) ? -northArcsec : northArcsec;
+      const off = Math.hypot(seen.x - eastArcsec, seen.y - north);
+      return { km: off * seen.km, sigmas: off / sigmaArcsec, xi };
+    });
+
+  it('est où Hubble l’a vue, neuf fois, à l’écart annoncé près', () => {
+    expect(rows).toHaveLength(9);
+    const seen = against();
+    const mean = seen.reduce((sum, { km }) => sum + km, 0) / rows.length;
+    expect(Math.abs(mean - gap.meanKm)).toBeLessThan(3);
+    // Dix-huit mesures, sept inconnues : onze de marge.
+    const chiSquare = seen.reduce((sum, { sigmas }) => sum + sigmas ** 2, 0);
+    expect(chiSquare).toBeLessThan(20);
+  });
+
+  it('retrouve la colonne d’écarts que l’article imprime, ce que la table telle qu’imprimée ne fait pas', () => {
+    for (const { sigmas, xi } of against())
+      expect(Math.abs(sigmas - xi)).toBeLessThan(0.25);
+    // Les trois déclinaisons négatives, rendues à la valeur imprimée : des dizaines d'incertitudes d'écart.
+    const south = rows.flatMap((row, i) => (row.northArcsec < 0 ? [i] : []));
+    expect(south.slice(0, 3)).toEqual([0, 1, 2]);
+    for (const i of [0, 1, 2])
+      expect(against([i])[i]!.sigmas).toBeGreaterThan(5);
+  });
+
+  it('retombe sur l’orbite que l’article publie', () => {
+    // Table 3, avec ses incertitudes. L'ajustement ne la lit pas.
+    for (const [ours, theirs, sigma] of [
+      [elements.semiMajorAxisKm, 2350, 11],
+      [elements.periodDays, 82.46, 0.06],
+      [elements.eccentricity, 0.125, 0.009],
+      [elements.inclinationDeg, 155, 0.2],
+      [elements.ascendingNodeDeg, 207, 1],
+    ] as const)
+      expect(Math.abs(ours - theirs)).toBeLessThan(sigma);
+  });
+
+  it('est à la place que lui donne la mission, à la marge annoncée près, jusqu’au survol', () => {
+    // `lcy_260916_280705_queta_v4.bsp`, écliptique J2000, en kilomètres. Rien ici n'a servi à l'ajustement.
+    for (const [day, x, y, z] of [
+      ['2026-10-01', 1763, -1610, -1086],
+      ['2026-12-29', 841, -2123, -1074],
+      ['2027-04-15', -1975, 62, 502],
+      ['2027-08-11', 2542, 525, -397],
+      ['2027-12-01', -345, -2194, -817],
+      ['2028-06-01', -1951, 193, 550],
+    ] as const) {
+      const at = new Date(`${day}T00:00:00Z`);
+      // Écliptique vers la scène : le pôle nord est +Y, et Y écliptique devient −Z.
+      const mission = new THREE.Vector3(x, z, -y);
+      const ours = resolver.resolve('queta', cfg, at)!.clone();
+      expect(ours.multiplyScalar(AU_KM).distanceTo(mission), day).toBeLessThan(
+        300
+      );
+    }
+    const days =
+      (Date.parse('2026-12-29') - Date.parse(elements.epoch)) / 86_400_000;
+    const drift = ((days * 360) / elements.periodDays ** 2) * errors.periodDays;
+    const margin =
+      Math.hypot(drift, errors.phaseDeg) * DEG * elements.semiMajorAxisKm;
+    expect(Math.abs(margin - 300)).toBeLessThan(25);
+    const { fr, en } = cfg.realData!.description!;
+    expect(fr).toContain('à environ 300 km près');
+    expect(en).toContain('within about 300 km');
+  });
+
+  it('donne la masse d’Eurybate que sa fiche affiche', () => {
+    // Troisième loi de Kepler, sur la distance et la période ajustées ici ; G : CODATA 2018.
+    const meters = elements.semiMajorAxisKm * 1000;
+    const seconds = elements.periodDays * 86_400;
+    const mass = (4 * Math.PI ** 2 * meters ** 3) / (6.6743e-11 * seconds ** 2);
+    const shown = CELESTIAL_CONFIG.bodies.eurybates.realData!.massKg!;
+    expect(Math.abs(mass / shown - 1)).toBeLessThan(0.02);
   });
 });
 

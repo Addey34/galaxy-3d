@@ -1752,6 +1752,21 @@ const ARTICLES = {
       'interpreted as the products of irradiation of methane',
     ],
   },
+  // QUETA, LA LUNE D'EURYBATE (2026-12-29) : son orbite donne la masse d'Eurybate. Sa taille n'est qu'estimée, à albédo supposé.
+  'brown-2021-queta': {
+    arxiv: '2106.02079',
+    quotes: [
+      'Queta orbits Eurybates with a semimajor axis of $2350\\pm11$ km at a period of $82.46\\pm0.06$ days and an eccentricity of $0.125\\pm0.009$',
+      'we derive a mass of Eurybates of $1.51\\pm0.03 \\times 10^{17}$ kg',
+    ],
+  },
+  'noll-2020-queta': {
+    arxiv: '2008.01858',
+    quotes: [
+      'The satellite was detected on three separate epochs, two in September 2018 and one in January 2020',
+      'consistent with an effective diameter of d2 =1.2+/-0.4 km',
+    ],
+  },
   // LES PETITES LUNES DE PLUTON (2026-12-26) : leur rotation est régulière. Les fiches la disaient chaotique, une hypothèse de 2015
   // que l'article cite avant de donner les périodes mesurées par la sonde.
   'weaver-2016-pluto-moons': {

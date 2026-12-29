@@ -812,6 +812,32 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'brown-2021-queta': {
+    eurybates: {
+      massKg: {
+        value: 1.51e17,
+        quote:
+          'we derive a mass of Eurybates of $1.51\\pm0.03 \\times 10^{17}$ kg',
+      },
+      gravity: {
+        value: gravityFromGM((1.51e17 * G_SI) / 1e9, 34.65),
+        quote:
+          'we derive a mass of Eurybates of $1.51\\pm0.03 \\times 10^{17}$ kg',
+      },
+    },
+    queta: {
+      distanceAU: {
+        value: publishedOrbits.fixed.queta.elements.semiMajorAxisKm / KM_PER_AU,
+        quote:
+          'Queta orbits Eurybates with a semimajor axis of $2350\\pm11$ km at a period of $82.46\\pm0.06$ days and an eccentricity of $0.125\\pm0.009$',
+      },
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.queta.siderealPeriodDays,
+        quote:
+          'Queta orbits Eurybates with a semimajor axis of $2350\\pm11$ km at a period of $82.46\\pm0.06$ days and an eccentricity of $0.125\\pm0.009$',
+      },
+    },
+  },
   'mottola-2023-eurybates-orus': {
     eurybates: {
       radiusKm: {
@@ -1991,6 +2017,7 @@ describe('raisons rédigées : confrontées à leur source', () => {
       ['makemake', 'massKg', 'bamberger-2025-mk2', ['2.69', '2.1']],
       ['mk2', 'radiusKm', 'parker-2016-mk2', ['175', '4']],
       ['xiangliu', 'radiusKm', 'kiss-2019-gonggong', ['100']],
+      ['queta', 'radiusKm', 'noll-2020-queta', ['1.2', '0.4']],
     ];
     for (const [name, field, article, numbers] of cases) {
       const cfg = bodies.find((b) => b.name === name)!.cfg;

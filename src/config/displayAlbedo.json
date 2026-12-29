@@ -66,6 +66,7 @@
     "selam": 1.77199,
     "donaldjohanson": 0.19322,
     "eurybates": 0.33949,
+    "queta": 0.33949,
     "polymele": 0.48894,
     "leucus": 0.26801,
     "orus": 0.2558,
@@ -145,6 +146,7 @@
     "selam": 0.27,
     "donaldjohanson": 0.103,
     "eurybates": 0.044,
+    "queta": 0.044,
     "polymele": 0.091,
     "leucus": 0.043,
     "orus": 0.04,
@@ -1002,6 +1004,18 @@
         "path": "articles.mottola-2023-eurybates-orus.albedoOf.0.value",
         "url": "https://iopscience.iop.org/article/10.3847/PSJ/acaf79"
       },
+      "tintLuminance": 0.0648,
+      "gain": 0.33949
+    },
+    {
+      "body": "queta",
+      "rule": "plain",
+      "albedo": 0.044,
+      "source": {
+        "path": "articles.mottola-2023-eurybates-orus.albedoOf.0.value",
+        "url": "https://iopscience.iop.org/article/10.3847/PSJ/acaf79"
+      },
+      "measuredWith": "eurybates",
       "tintLuminance": 0.0648,
       "gain": 0.33949
     },

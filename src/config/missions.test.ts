@@ -211,6 +211,7 @@ describe('missions livrées', () => {
       'orcus',
       'pallas',
       'quaoar',
+      'queta',
       'sedna',
       'selam',
       'stars',

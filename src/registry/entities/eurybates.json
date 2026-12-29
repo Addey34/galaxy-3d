@@ -30,7 +30,10 @@
       "en": "https://en.wikipedia.org/wiki/3548_Eurybates",
       "fr": "https://fr.wikipedia.org/wiki/(3548)_Eurybate",
       "es": "https://es.wikipedia.org/wiki/(3548)_Eur%C3%ADbates"
-    }
+    },
+    "satellites": [
+      "queta"
+    ]
   },
   "facts": {
     "radiusKm": {
@@ -43,22 +46,20 @@
       "detail": "radiusFromDiameter"
     },
     "massKg": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
-      }
+      "value": 1.51e17,
+      "source": "brown-2021-queta",
+      "method": "derived",
+      "uncertainty": 3e15,
+      "detail": "massFromMoonOrbit"
     },
     "gravity": {
-      "published": false,
-      "reason": {
-        "en": "Surface gravity is derived from a mass, and none is published for this body.",
-        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
-        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
-        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
-      }
+      "value": {
+        "$massKg": 1.51e17,
+        "$radiusKm": 34.65
+      },
+      "source": "brown-2021-queta",
+      "method": "derived",
+      "detail": "gravityFromSystemMass"
     },
     "meanTempC": {
       "published": false,
@@ -91,7 +92,7 @@
     }
   },
   "notes": {
-    "facts.axialTilt": "L'article (Mottola et al. 2023) imprime 158 degrés, mais c'est l'angle de l'autre axe possible, celui qu'il écarte (140°, −60° en écliptique) : son axe retenu, 320°, −60°, repris par le noyau de la mission en 2026, fait 142 degrés avec la normale de l'orbite du JPL. Même calcul, Oros et Leucus retombent sur les valeurs imprimées (`articleShapes.test.ts`).",
+    "facts.axialTilt": "L'article (Mottola et al. 2023) imprime 158 degrés, mais c'est l'angle de l'autre axe possible, celui qu'il écarte (140°, −60° en écliptique) : son axe retenu, 320°, −60°, repris par le noyau de la mission en 2026, fait 142 degrés avec la normale de l'orbite du JPL. Même calcul, Orus et Leucus retombent sur les valeurs imprimées (`articleShapes.test.ts`).",
     "facts.radiusKm": "Diamètre de la boule de même surface que le modèle convexe de l'article ; le dessin suit ses trois dimensions (`config/articleShapes.ts`). REMPLACE le 2026-12-29 le diamètre infrarouge de la SBDB (NEOWISE, Grav et al. 2012), qui supposait une boule.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '3548;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
