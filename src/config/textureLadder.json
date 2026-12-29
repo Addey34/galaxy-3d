@@ -1,6 +1,6 @@
 {
   "$comment": "Relevé écrit par `pnpm textures:ladder --write`. Ne pas éditer à la main. `detail` = part de variance (pondérée cos lat) que le palier porte en plus de son aller-retour en demi-résolution.",
-  "measuredAt": "2026-12-28",
+  "measuredAt": "2026-12-29",
   "rows": [
     {
       "body": "amalthea",
@@ -127,14 +127,15 @@
     {
       "body": "dinkinesh",
       "layer": "surface",
+      "edition": "lucy_relief",
       "shipped": [
         "1k",
         "2k"
       ],
       "detail": {
-        "2k": 0.02563
+        "2k": 0.02802
       },
-      "bytes": 103897
+      "bytes": 151111
     },
     {
       "body": "dione",

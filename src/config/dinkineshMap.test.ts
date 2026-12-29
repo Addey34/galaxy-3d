@@ -5,10 +5,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 /**
  * LA CARTE DE DINKINESH EST DANS LE REPÈRE DE L'UAI (2026-12-26).
  *
- * L'article qui publie sa forme ne fixe aucun méridien origine : Galaxy a pris celui que Lucy survolait au plus près. Les noms que
- * l'UAI a adoptés en 2024 portent, eux, des coordonnées, et n'ont pas servi à faire la carte. Totoka Saxum est un BLOC : au soleil du
- * survol, il jette une ombre nette sur la crête de l'équateur. Bella Dorsum est une CRÊTE : elle borde le grand sillon, un côté
- * éclairé, l'autre dans l'ombre. Les deux doivent se lire à l'endroit publié, et pas ailleurs.
+ * L'article qui publie sa forme ne fixe aucune origine des longitudes, et le noyau de la mission n'a que des valeurs d'attente. Les
+ * noms que l'UAI a adoptés en 2024 portent, eux, des coordonnées. Totoka Saxum est un BLOC : au soleil du survol, il jette une ombre
+ * nette sur la crête de l'équateur ; il CALE l'origine des longitudes (`seenLongitudeDeg`), sa latitude reste un témoin. Bella Dorsum
+ * est une CRÊTE : elle borde le grand sillon, un côté éclairé, l'autre dans l'ombre ; elle n'a servi à rien et doit se lire à l'endroit
+ * publié. Falsifié le 2026-12-29 : avec zéro pour origine, l'ombre de Totoka Saxum tombait à près de huit degrés de sa place.
  */
 const WIDTH = 1440;
 const PER_DEG = WIDTH / 360;
@@ -23,7 +24,9 @@ const published = (name: string): { lat: number; lon: number } => {
 
 let map: Buffer;
 beforeAll(async () => {
-  map = await sharp('public/assets/textures/dinkinesh/dinkinesh_surface_2k.jpg')
+  map = await sharp(
+    'public/assets/textures/dinkinesh/dinkinesh_surface__lucy_relief_2k.jpg'
+  )
     .resize(WIDTH, WIDTH / 2, { fit: 'fill' })
     .greyscale()
     .raw()

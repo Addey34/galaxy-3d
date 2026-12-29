@@ -862,12 +862,14 @@ const IMPORTS = [
   },
 
   {
-    // Carte FABRIQUÉE : aucune n'est publiée. Onze images L'LORRI de Lucy (2023-11-01) posées sur la toupie de l'article :
+    // Carte FABRIQUÉE : aucune n'est publiée. Onze images L'LORRI de Lucy (2023-11-01) posées sur le relief que `pnpm pose:spice
+    // stereo dinkinesh-lucy` tire de vingt-sept d'entre elles (seconde édition ; la première les posait sur une toupie lisse) :
     // `pnpm pose:spice map dinkinesh-lucy --step 0.125`, puis `compose-albedo-texture.mjs` avec le même fichier en trois bandes,
     // `--albedo 0.27` et `--width 2880`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
     body: 'dinkinesh',
     layer: 'surface',
-    src: `${SMALL_BODY_MAPS}/dinkinesh_lucy_map.png`,
+    src: `${SMALL_BODY_MAPS}/dinkinesh_lucy_relief_map.png`,
+    edition: 'lucy_relief',
     resolutions: ['2k', '1k'],
     fillHoles: false,
     tint: null,

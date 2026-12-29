@@ -501,7 +501,7 @@ describe('Dinkinesh, une toupie vue par Lucy', () => {
     expect(360 / turn).toBeCloseTo(3.7387, 6);
   });
 
-  it('montre à Lucy, au plus près, le méridien origine et le côté photographié', () => {
+  it('montre à Lucy, au plus près, la longitude calée sur un lieu de l’UAI', () => {
     const toLucy = horizons
       .getHeliocentricAU('lucy', closest)!
       .clone()
@@ -510,8 +510,8 @@ describe('Dinkinesh, une toupie vue par Lucy', () => {
     const meridian = ephemeris.getPublishedMeridian(spin, closest);
     const east = pole.clone().cross(meridian);
     const lon = Math.atan2(toLucy.dot(east), toLucy.dot(meridian)) / DEG;
-    // Deux chemins indépendants : la trajectoire d'Horizons ici, celle de la mission dans le relevé.
-    expect(Math.abs(lon)).toBeLessThan(1);
+    // Deux chemins indépendants : la trajectoire d'Horizons ici, celle de la mission dans le relevé (`seenLongitudeDeg`).
+    expect(Math.abs(lon + 6.2)).toBeLessThan(1);
     // Lucy passe un peu au nord de l'équateur, comme sur les photos.
     expect(90 - toLucy.angleTo(pole) / DEG).toBeCloseTo(3.2, 0);
   });

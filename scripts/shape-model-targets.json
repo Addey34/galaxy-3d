@@ -49,6 +49,11 @@
       "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/dart/dart_spice/spice_kernels/dsk/dimorphos_g_00972mm_spc_0000n00000_v004.bds",
       "flags": ["--z-up"]
     },
+    "dinkinesh": {
+      "cache": ".cache/shapes/dinkinesh_lucy_stereo.tab",
+      "dataset": "calculé ici depuis 27 photos L'LORRI de Lucy (NASA PDS) : pnpm pose:spice fetch dinkinesh-lucy, puis stereo dinkinesh-lucy",
+      "flags": ["--z-up"]
+    },
     "donaldjohanson": {
       "cache": ".cache/shape-models/donaldjohanson.obj",
       "dsk": ".cache/shape-models/lcy_donj.bds",

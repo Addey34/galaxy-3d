@@ -24,6 +24,20 @@
       "2k",
       "1k"
     ],
+    "surfaceEdition": "lucy_relief",
+    "model": {
+      "resolutions": [
+        "2k",
+        "1k"
+      ],
+      "extentRatio": 1.25,
+      "credit": {
+        "en": "Relief computed by Galaxy from 27 Lucy L’LORRI pictures (NASA/Johns Hopkins APL/SwRI, NASA Planetary Data System). Where Lucy saw nothing, the smooth figure published by Levison et al. (2024).",
+        "fr": "Relief calculé par Galaxy depuis 27 photos L’LORRI de Lucy (NASA/Johns Hopkins APL/SwRI, NASA Planetary Data System). Là où Lucy n’a rien vu, la figure lisse que publient Levison et al. (2024).",
+        "es": "Relieve calculado por Galaxy a partir de 27 fotos L’LORRI de Lucy (NASA/Johns Hopkins APL/SwRI, NASA Planetary Data System). Donde Lucy no vio nada, la figura lisa que publican Levison et al. (2024).",
+        "pt-BR": "Relevo calculado pela Galaxy a partir de 27 fotos L’LORRI da Lucy (NASA/Johns Hopkins APL/SwRI, NASA Planetary Data System). Onde a Lucy não viu nada, a figura lisa publicada por Levison et al. (2024)."
+      }
+    },
     "description": {
       "en": "A small main-belt asteroid about 790 metres at its widest, the first visited by NASA’s Lucy, on 1 November 2023. It spins backwards in under four hours, and a ridge runs along its equator. Lucy found that it has a moon, Selam, itself made of two bodies touching each other.",
       "fr": "Un petit astéroïde de la ceinture principale d’environ 790 mètres dans sa plus grande dimension, le premier visité par la sonde Lucy de la NASA, le 1er novembre 2023. Il tourne à l’envers en moins de quatre heures, et une crête suit son équateur. Lucy a découvert qu’il possède une lune, Selam, elle-même formée de deux corps qui se touchent.",
@@ -102,7 +116,8 @@
     "facts.rotationPeriod": "Corrigé le 2026-12-26 : la SBDB donne 52,67 h (Mottola et al. 2023), une période lue dans l'éclat des deux corps réunis avant qu'on sache Selam là. C'est le tour de Selam ; celui de Dinkinesh, 3,74 h, vient de la courbe de lumière de Lucy.",
     "facts.massKg": "La SBDB donne la masse du couple ; celle-ci est la part de Dinkinesh, 94 % du volume.",
     "facts.axialTilt": "L'axe n'a pas de coordonnées publiées, son inclinaison sur l'orbite si. Le corps est dessiné sur l'axe opposé à celui de l'orbite, à 1,3 degré près, et les silhouettes des photos de Lucy s'y accordent (articles.levison-2024-dinkinesh.shapeOf).",
-    "surfaceResolutions": "Carte fabriquée le 2026-12-26 depuis onze photos de Lucy (pose de 2 ms), posées sur la toupie que l'article publie ; 34 % de la surface. Voir registry/products/textures/dinkinesh-surface.json.",
+    "surfaceResolutions": "Carte fabriquée depuis onze photos de Lucy (pose de 2 ms), 42 % de la surface. Seconde édition le 2026-12-29 : posées sur le relief, et non plus sur la toupie lisse. Voir registry/products/textures/dinkinesh-surface.json.",
+    "model": "Aucun modèle de forme n'est publié. Celui-ci est calculé le 2026-12-29 depuis 27 photos de Lucy, comme deux yeux mesurent une distance (scripts/spice-pose/stereo.py, témoins dans scripts/stereo-shapes.json) ; là où rien n'a été vu, c'est la toupie de l'article.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '152830;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."
   }

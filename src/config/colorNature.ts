@@ -119,7 +119,7 @@ export const SURFACE_SEEN_BY_BODY: ReadonlyMap<
   ['proteus', { share: 0.5, probe: 'Voyager 2', flyby: '1989-08-25' }],
   ['ryugu', { share: 0.87, probe: 'Hayabusa2', rest: 'edges' }],
   ['steins', { share: 0.43, probe: 'Rosetta', flyby: '2008-09-05' }],
-  ['dinkinesh', { share: 0.34, probe: 'Lucy', flyby: '2023-11-01' }],
+  ['dinkinesh', { share: 0.42, probe: 'Lucy', flyby: '2023-11-01' }],
   ['donaldjohanson', { share: 0.31, probe: 'Lucy', flyby: '2025-04-20' }],
   ['tempel-1', { share: 0.72, probe: 'Deep Impact', alsoProbe: 'Stardust' }],
   ['titania', { share: 0.22, probe: 'Voyager 2', flyby: '1986-01-24' }],

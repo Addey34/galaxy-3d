@@ -62,7 +62,7 @@
     "masursky": 0.4981,
     "didymos": 0.19231,
     "dimorphos": 0.19231,
-    "dinkinesh": 0.19268,
+    "dinkinesh": 0.19275,
     "selam": 1.77199,
     "donaldjohanson": 0.19322,
     "eurybates": 0.40121,
@@ -966,9 +966,9 @@
         "path": "articles.mcfadden-2023-dinkinesh.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2309.13158"
       },
-      "texture": "public/assets/textures/dinkinesh/dinkinesh_surface_1k.jpg",
-      "textureMeanLuminance": 0.70065,
-      "gain": 0.19268
+      "texture": "public/assets/textures/dinkinesh/dinkinesh_surface__lucy_relief_1k.jpg",
+      "textureMeanLuminance": 0.7004,
+      "gain": 0.19275
     },
     {
       "body": "selam",

@@ -912,7 +912,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.lobes':
     'Dois corpos que se tocam, de {near} e {far} m, desenhados com as dimensões que a equipe da missão leu nas fotos tiradas pela Lucy em {date}, com margem de 10%. O lugar onde se tocam estava na sombra: não se conhece a espessura do pescoço. Como a nossa Lua, ela mostra sempre o mesmo lado ao mundo em torno do qual gira.',
   'bi.shapeOrigin.top':
-    'Este mundo tem a forma de um pião: é a figura que a equipe da missão ajustou às fotos que a Lucy tirou em {date}. A crista do seu equador, de 40 a 100 metros de altura, e o seu grande sulco não têm relevo aqui: você os vê nas fotos colocadas sobre o solo, com as sombras daquele dia. A Lucy viu apenas um lado. A duração do seu dia não é conhecida com precisão suficiente para dizer qual face ele mostra hoje: longe dessa data, a que você vê é arbitrária.',
+    'No lado que a Lucy viu em {date}, o relevo é real: a Galaxy o mediu comparando 27 das suas fotos, tiradas de ângulos diferentes, como fazem os nossos dois olhos. No resto, o solo é o pião liso publicado pela equipe da missão. A duração do seu dia não é conhecida com precisão suficiente para dizer qual face ele mostra hoje: longe dessa data, a que você vê é arbitrária.',
   'bi.shapeOrigin.lostPhase':
     'A forma deste mundo vem de 37 estrelas que ele escondeu entre 2011 e 2025 e das variações do seu brilho: um ovo que gira em pouco menos de 18 horas. Essa duração não é conhecida com precisão suficiente para dizer que face ele mostra hoje: a que você vê é arbitrária. Um globo simplesmente achatado, girando duas vezes mais rápido, continua possível.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',

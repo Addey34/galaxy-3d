@@ -807,7 +807,7 @@
       }
     },
     "dinkinesh-lucy": {
-      "$comment": "Dinkinesh vu par Lucy, 2023-11-01 (NASA PDS, domaine public ; passage à 431 km à 16 h 54 min 42 s). Images L'LORRI partiellement traitées, poses de 2 ms : les seules jamais saturées, une toutes les 15 secondes. Aucun modèle de forme n'est publié et `dinkinesh_v10.tpc` date d'avant le passage : la forme est la toupie de l'article, l'orientation celle que l'application dessine (`truthArticle`, lue dans le relevé des faits).",
+      "$comment": "Dinkinesh vu par Lucy, 2023-11-01 (NASA PDS, domaine public ; passage à 431 km à 16 h 54 min 42 s). Images L'LORRI partiellement traitées, poses de 2 ms : les seules jamais saturées, une toutes les 15 secondes. Aucun modèle de forme n'est publié et `dinkinesh_v10.tpc` n'a que des valeurs d'attente d'avant le passage : l'orientation est celle que l'application dessine (`truthArticle`, lue dans le relevé des faits) et la forme le relief que `stereo` tire des photos elles-mêmes, posé sur la toupie de l'article. Une paroi raide de ce relief est vue à plus de 70 degrés : `maxAngle` 82, sinon le grand sillon sort troué.",
       "body": "dinkinesh",
       "naifBody": "920152830",
       "spacecraft": "-49",
@@ -822,6 +822,40 @@
       "images": ["lor_0752129587_03607_00001_1x1_sci_04", "lor_0752129647_03619_00001_1x1_sci_04", "lor_0752129707_03631_00001_1x1_sci_04"],
       "imageSuffix": ".fit",
       "imageFormat": "fits-header",
+      "stereo": {
+        "$comment": "Une photo toutes les 15 secondes, de 16:52:09 à 16:58:54 : ensuite un pixel vaut plus de six mètres. La 03625 (16:55:39), Soleil dans le dos, n'a presque aucun contraste.",
+        "images": [
+          "lor_0752129467_03583_00001_1x1_sci_04",
+          "lor_0752129482_03586_00001_1x1_sci_04",
+          "lor_0752129497_03589_00001_1x1_sci_04",
+          "lor_0752129512_03592_00001_1x1_sci_04",
+          "lor_0752129527_03595_00001_1x1_sci_04",
+          "lor_0752129542_03598_00001_1x1_sci_04",
+          "lor_0752129557_03601_00001_1x1_sci_04",
+          "lor_0752129572_03604_00001_1x1_sci_04",
+          "lor_0752129587_03607_00001_1x1_sci_04",
+          "lor_0752129602_03610_00001_1x1_sci_04",
+          "lor_0752129617_03613_00001_1x1_sci_04",
+          "lor_0752129632_03616_00001_1x1_sci_04",
+          "lor_0752129647_03619_00001_1x1_sci_04",
+          "lor_0752129662_03622_00001_1x1_sci_04",
+          "lor_0752129692_03628_00001_1x1_sci_04",
+          "lor_0752129707_03631_00001_1x1_sci_04",
+          "lor_0752129722_03634_00001_1x1_sci_04",
+          "lor_0752129737_03637_00001_1x1_sci_04",
+          "lor_0752129752_03640_00001_1x1_sci_04",
+          "lor_0752129767_03643_00001_1x1_sci_04",
+          "lor_0752129782_03646_00001_1x1_sci_04",
+          "lor_0752129797_03649_00001_1x1_sci_04",
+          "lor_0752129812_03652_00001_1x1_sci_04",
+          "lor_0752129827_03655_00001_1x1_sci_04",
+          "lor_0752129842_03658_00001_1x1_sci_04",
+          "lor_0752129857_03661_00001_1x1_sci_04",
+          "lor_0752129872_03664_00001_1x1_sci_04"
+        ],
+        "after": "lor_0752129692_03628_00001_1x1_sci_04",
+        "shape": ".cache/shapes/dinkinesh_lucy_stereo.tab"
+      },
       "truthArticle": true,
       "search": { "coarseBin": [8, 8], "fineBin": [4, 4], "coarseSigma": 1, "fineSigma": 1, "maxShiftPx": [400, 400] },
       "map": {
@@ -853,7 +887,8 @@
         "detailSigmaDeg": 8,
         "detailEdgeDeg": 3,
         "limbPx": 3,
-        "maxAngle": 70,
+        "maxAngle": 82,
+        "pointsPerCell": 3,
         "weightByResolution": true,
         "maskNoData": true
       }

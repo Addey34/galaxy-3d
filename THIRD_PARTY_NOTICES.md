@@ -50,8 +50,9 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    the rest is the mean tone.
 
    `dinkinesh` (same day) has no published map either: this project projected eleven images of the same camera
-   (`urn:nasa:pds:lucy.llorri:data_dinkinesh_partially_processed`, NASA PDS) onto the spinning-top figure that
-   Levison et al. (2024) publish. About a third of its surface was seen; the rest is the mean tone.
+   (`urn:nasa:pds:lucy.llorri:data_dinkinesh_partially_processed`, NASA PDS) onto the relief it measured
+   itself from twenty-seven of them (see the shape models below). A little under half of its surface was seen;
+   the rest is the mean tone.
 
    `hyperion` (2026-12-28) has no published map either: this project projected fifty-two calibrated images of
    the Cassini narrow-angle camera (`COISS_2xxx`, NASA/JPL/Space Science Institute, NASA PDS Ring-Moon Systems
@@ -372,6 +373,16 @@ moon Dimorphos.
   (`scripts/unwrap-shape-model.mjs`) that carries the published albedo map
   (`scripts/bake-source-atlas.mjs`). Its brightness is set to the albedo 0.21 of Hofgartner et al.
   (2021), *Icarus*.
+
+`public/assets/models/dinkinesh/dinkinesh_shape_{1k,2k}.glb`: (152830) Dinkinesh (2026-12-29).
+
+- **Source**: made by this project (`scripts/spice-pose/stereo.py`), because the mission publishes no shape
+  model. Relief measured by stereo on twenty-seven images of NASA Lucy's L'LORRI camera
+  (`urn:nasa:pds:lucy.llorri:data_dinkinesh_partially_processed`, NASA PDS). Where Lucy saw nothing, the
+  smooth figure whose equation Levison et al. (2024) publish (*Nature* 629, 1015).
+- **Data credit**: NASA/Johns Hopkins APL/SwRI Lucy L'LORRI. Distributed by NASA PDS without restriction.
+- **Checks**: two sets of images with none in common give the same relief; the figures are in
+  `scripts/stereo-shapes.json`. It is not the mission team's model.
 
 `public/assets/models/donaldjohanson/donaldjohanson_shape_{1k,2k,4k}.glb`: (52246) Donaldjohanson.
 

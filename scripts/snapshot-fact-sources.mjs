@@ -1859,6 +1859,10 @@ const ARTICLES = {
         // La direction de Lucy vue de Dinkinesh au plus près, à 431 km : trajectoire reconstruite de la mission, lue par SPICE
         // (`lcy_230815_240201_240101_dinkinesh_rec_v2.bsp`, corps 920152830, équatorial J2000).
         toProbe: { raDeg: 354.985, decDeg: -6.804 },
+        // La longitude que Lucy survole alors. Aucune origine n'est publiée (`dinkinesh_v10.tpc` n'a que des valeurs d'attente), mais
+        // l'UAI donne des coordonnées à cinq lieux : le bloc Totoka Saxum, retrouvé sur le relief mesuré (`pnpm pose:spice stereo
+        // dinkinesh-lucy`), cale l'origine ; la crête Bella Dorsum reste un témoin (`dinkineshMap.test.ts`).
+        seenLongitudeDeg: -6.2,
       },
       {
         body: 'selam',
@@ -2396,13 +2400,14 @@ function measuredShape(id, article) {
         }
         radiiKm.forEach(cited);
         if (rest.polarExponent) {
-          // Une toupie, photographiée d'un seul côté : axe opposé à celui de l'orbite, méridien de Lucy au plus près.
+          // Une toupie, photographiée d'un seul côté : axe opposé à celui de l'orbite, phase lue au plus près de Lucy.
           const {
             polarExponent,
             periodHours,
             periodErrorHours,
             seenAt,
             toProbe,
+            seenLongitudeDeg,
           } = rest;
           [polarExponent, periodHours, periodErrorHours].forEach(cited);
           const { iDeg, omDeg } = JSON.parse(
@@ -2419,6 +2424,7 @@ function measuredShape(id, article) {
               periodHours,
               seenAt,
               toProbe,
+              seenLongitudeDeg,
             }),
           };
         }

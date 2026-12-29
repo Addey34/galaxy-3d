@@ -114,14 +114,15 @@ export function orbitPole({ inclinationDeg, ascendingNodeDeg }) {
 
 /**
  * L'axe et la phase d'un corps qu'une sonde a survolé quand l'article ne fixe pas de méridien (Dinkinesh) : l'axe est l'opposé de
- * celui de son orbite, et le méridien origine celui que la sonde survolait à `seenAt`, sur l'horloge du corps. Un témoin reste à
- * trouver pour chaque corps : pour Dinkinesh, les noms de l'UAI y retombent à deux degrés près.
+ * celui de son orbite, et la sonde survolait la longitude `seenLongitudeDeg` (Est) à `seenAt`, sur l'horloge du corps. Zéro serait un
+ * choix arbitraire : pour Dinkinesh, un lieu nommé par l'UAI la cale et un autre sert de témoin.
  */
 export function rotationSeenByProbe({
   orbit,
   periodHours,
   seenAt,
   toProbe: { raDeg, decDeg },
+  seenLongitudeDeg,
 }) {
   const north = orbitPole(orbit);
   const pole = {
@@ -132,7 +133,7 @@ export function rotationSeenByProbe({
     ...pole,
     periodHours,
     seenAt,
-    phaseDeg: meridianToward(pole, direction(raDeg, decDeg)),
+    phaseDeg: meridianToward(pole, direction(raDeg, decDeg)) - seenLongitudeDeg,
     // Depuis 2017, et au moins jusqu'à la prochaine seconde intercalaire.
     tdbMinusUtcSeconds: 69.184,
   });

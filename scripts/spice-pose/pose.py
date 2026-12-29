@@ -16,6 +16,8 @@ Ligne de commande de l'outil de pose (cf. `posekit.py` pour la méthode). Lancé
   motion <cible qui culbute>      ses photos reliées par la mécanique : une trajectoire par longue période, l'orientation de chaque
                                   photo, et la table que l'application lit ; --witness prédit chaque passage sans ses photos
                                   (cf. `motion.py`)
+  stereo <cible survolée>         le relief par stéréo : la forme (.cache/shapes/), les visées ajustées et les témoins dans
+                                  scripts/stereo-shapes.json (cf. `stereo.py`)
   map    <cible qui culbute>      sa carte, et le témoin de deux lots de photos indépendants
   fetch | scale | map  <cible à `plate`>  la même chose depuis la planche publiée d'un article (cf. `plate.py`)
 """
@@ -32,10 +34,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 for threads in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(threads, "1")
 import numpy as np  # noqa: E402
+from scipy.ndimage import shift as subpixel  # noqa: E402
 
 import motion  # noqa: E402
 import plate  # noqa: E402
 import posekit as pk  # noqa: E402
+import stereo  # noqa: E402
 import tumbler  # noqa: E402
 
 RECIPE = os.path.join(pk.ROOT, "scripts", "spice-pose-targets.json")
@@ -98,7 +102,7 @@ def cmd_fetch(t, _):
         # hôtes (NAIF générique, NAIF Voyager, nœud Ring-Moon du PDS).
         url = k if k.startswith("https://") else t["kernelBase"] + k
         download(url, os.path.join(pk.kernel_dir(t), os.path.basename(k)))
-    for n in dict.fromkeys(t["images"] + t.get("map", {}).get("images", [])):
+    for n in dict.fromkeys(t["images"] + t.get("map", {}).get("images", []) + t.get("stereo", {}).get("images", [])):
         for suf in (t["imageSuffix"], t.get("labelSuffix")) if t.get("labelSuffix") else (t["imageSuffix"],):
             download(t["imageBase"] + n + suf, os.path.join(pk.image_dir(t), n + suf))
     print("noyaux et images en cache")
@@ -302,13 +306,20 @@ def cmd_map(t, a):
     scene = pk.make_scene(mesh, min(g["d"] for g in geo) / cam.ks * 4)
     name_order, sharp = m.get("mosaicOrder"), {}
     whole, full = cam, scene
+    known = stereo.pointings(t["id"])
     for g, image in zip(geo, imgs):
         B = pose_at(g)
         cam, scene, bins, zoomed, reach = whole, full, (4, 4), 1, t["search"]["maxShiftPx"]
         if "pixelKm" in m:
             cam, g, image, zoomed = pk.close_up(whole, g, image, np.abs(mesh.pos).max(), m["pixelKm"], m.get("closeUpMarginPx", 24))
             scene, bins, reach = pk.make_scene(mesh, g["d"] / cam.ks, 3), (1, 1), [v * zoomed for v in reach]
-        shift = pk.pointing_shift(scene, cam, B, g, image, bins, tuple(reach), m.get("maskNoData", False))
+        if g["name"] in known:
+            # Une visée ajustée avec toutes les autres (`stereo`) vaut mieux que celle d'un contour seul : sa part entière déplace la
+            # lecture, sa fraction de pixel la photo.
+            shift = tuple(round(v) for v in known[g["name"]])
+            image = subpixel(image, [w - v for w, v in zip(shift, known[g["name"]])], order=1)
+        else:
+            shift = pk.pointing_shift(scene, cam, B, g, image, bins, tuple(reach), m.get("maskNoData", False))
         lat, lon, refl, w, iof, idx = pk.reflectance_samples(
             P, N, cam, B, g, image, shift, max_angle=m.get("maxAngle", 70.0), spacing=spacing,
             limb_px=round(m.get("limbPx", 0) * zoomed), fill_shadows=name_order is not None,
@@ -526,7 +537,7 @@ def cmd_texture(t, a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align", "motion", "scale"])
+    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align", "motion", "scale", "stereo"])
     p.add_argument("target")
     p.add_argument("--model")
     p.add_argument("--poles", type=int, default=400)
@@ -552,7 +563,7 @@ def main():
     if "tumbling" in t and a.command in ("align", "motion", "map"):
         {"align": tumbler.cmd_align, "motion": motion.cmd_motion, "map": tumbler.cmd_map}[a.command](t, a)
         return
-    {"fetch": cmd_fetch, "search": cmd_search, "guard": cmd_guard, "truth": cmd_truth, "witness": cmd_witness, "map": cmd_map, "texture": cmd_texture, "limb": cmd_limb}[a.command](t, a)
+    {"fetch": cmd_fetch, "search": cmd_search, "guard": cmd_guard, "truth": cmd_truth, "witness": cmd_witness, "map": cmd_map, "texture": cmd_texture, "limb": cmd_limb, "stereo": stereo.cmd_stereo}[a.command](t, a)
 
 
 if __name__ == "__main__":
