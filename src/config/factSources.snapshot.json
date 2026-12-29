@@ -400,6 +400,32 @@
     }
   },
   "nssdcaSatellites": {
+    "metis": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 128000,
+      "siderealOrbitDays": 0.294779,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "adrastea": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 129000,
+      "siderealOrbitDays": 0.29826,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.1,
+        "raw": "0.10"
+      }
+    },
     "amalthea": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
       "retrieved": "2026-12-23",
@@ -411,6 +437,19 @@
       "visualGeometricAlbedo": {
         "value": 0.09,
         "raw": "0.09"
+      }
+    },
+    "thebe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 221900,
+      "siderealOrbitDays": 0.6745,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.05,
+        "raw": "0.05"
       }
     },
     "io": {
@@ -465,6 +504,50 @@
         "raw": "0.19"
       }
     },
+    "themisto": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 7507000,
+      "siderealOrbitDays": 130.02,
+      "rotation": null,
+      "radiiKm": [
+        4.5
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "leda": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 11165000,
+      "siderealOrbitDays": 240.92,
+      "rotation": null,
+      "radiiKm": [
+        9
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "ersa": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 11483000,
+      "siderealOrbitDays": 252,
+      "rotation": null,
+      "radiiKm": [
+        1.5
+      ]
+    },
     "himalia": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
       "retrieved": "2026-12-23",
@@ -479,6 +562,757 @@
         "raw": "0.03"
       }
     },
+    "pandia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 11525000,
+      "siderealOrbitDays": 252.1,
+      "rotation": null,
+      "radiiKm": [
+        1.5
+      ]
+    },
+    "lysithea": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 11717000,
+      "siderealOrbitDays": 259.22,
+      "rotation": null,
+      "radiiKm": [
+        12
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "elara": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 11741000,
+      "siderealOrbitDays": 259.6528,
+      "rotation": null,
+      "rotationDays": 0.5,
+      "radiiKm": [
+        40
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.03,
+        "raw": "0.03"
+      }
+    },
+    "dia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 12118000,
+      "siderealOrbitDays": 287,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "carpo": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 16989000,
+      "siderealOrbitDays": 456.1,
+      "rotation": null,
+      "radiiKm": [
+        1.5
+      ]
+    },
+    "valetudo": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 18980000,
+      "siderealOrbitDays": 533.3,
+      "rotation": null,
+      "radiiKm": [
+        0.5
+      ]
+    },
+    "euporie": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 19302000,
+      "siderealOrbitDays": 550.7,
+      "rotation": null,
+      "radiiKm": [
+        1
+      ]
+    },
+    "eupheme": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21200000,
+      "siderealOrbitDays": 627.8,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "mneme": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21069000,
+      "siderealOrbitDays": 620,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "euanthe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20799000,
+      "siderealOrbitDays": 620.6,
+      "rotation": null,
+      "radiiKm": [
+        1.5
+      ]
+    },
+    "harpalyke": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21105000,
+      "siderealOrbitDays": 623.3,
+      "rotation": null,
+      "radiiKm": [
+        2.2
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "orthosie": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20721000,
+      "siderealOrbitDays": 622.6,
+      "rotation": null,
+      "radiiKm": [
+        1
+      ]
+    },
+    "helike": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21263000,
+      "siderealOrbitDays": 634.8,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "praxidike": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21147000,
+      "siderealOrbitDays": 625.3,
+      "rotation": null,
+      "radiiKm": [
+        3.4
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "thelxinoe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21162000,
+      "siderealOrbitDays": 628.1,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "thyone": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20940000,
+      "siderealOrbitDays": 627.3,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "ananke": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21276000,
+      "siderealOrbitDays": 610.5,
+      "rotation": null,
+      "radiiKm": [
+        14
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "iocaste": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21269000,
+      "siderealOrbitDays": 631.5,
+      "rotation": null,
+      "radiiKm": [
+        2.6
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "hermippe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21131000,
+      "siderealOrbitDays": 633.9,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "philophrosyne": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22820000,
+      "siderealOrbitDays": 701.3,
+      "rotation": null,
+      "radiiKm": [
+        1
+      ]
+    },
+    "pasithee": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23096000,
+      "siderealOrbitDays": 719.5,
+      "rotation": null,
+      "radiiKm": [
+        1
+      ]
+    },
+    "eurydome": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22865000,
+      "siderealOrbitDays": 717.3,
+      "rotation": null,
+      "radiiKm": [
+        1.5
+      ]
+    },
+    "chaldene": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23179000,
+      "siderealOrbitDays": 723.8,
+      "rotation": null,
+      "radiiKm": [
+        1.9
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "isonoe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23217000,
+      "siderealOrbitDays": 725.5,
+      "rotation": null,
+      "radiiKm": [
+        1.9
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "kallichore": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 24043000,
+      "siderealOrbitDays": 764.7,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "erinome": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23279000,
+      "siderealOrbitDays": 728.3,
+      "rotation": null,
+      "radiiKm": [
+        1.6
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "kale": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23217000,
+      "siderealOrbitDays": 729.5,
+      "rotation": null,
+      "radiiKm": [
+        1
+      ]
+    },
+    "eirene": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23732000,
+      "siderealOrbitDays": 759.7,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "aitne": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23231000,
+      "siderealOrbitDays": 730.2,
+      "rotation": null,
+      "radiiKm": [
+        1.5
+      ]
+    },
+    "eukelade": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23661000,
+      "siderealOrbitDays": 746.4,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "arche": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22931000,
+      "siderealOrbitDays": 723.9,
+      "rotation": null,
+      "radiiKm": [
+        1.5
+      ]
+    },
+    "taygete": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23360000,
+      "siderealOrbitDays": 732.2,
+      "rotation": null,
+      "radiiKm": [
+        2.5
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "carme": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23404000,
+      "siderealOrbitDays": 702.3,
+      "rotation": null,
+      "radiiKm": [
+        23
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "herse": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23097000,
+      "siderealOrbitDays": 715.4,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "kalyke": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23583000,
+      "siderealOrbitDays": 743,
+      "rotation": null,
+      "radiiKm": [
+        2.6
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "hegemone": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23947000,
+      "siderealOrbitDays": 739.6,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "pasiphae": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23624000,
+      "siderealOrbitDays": 743.6,
+      "rotation": null,
+      "radiiKm": [
+        29
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.1,
+        "raw": "0.10"
+      }
+    },
+    "sponde": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23487000,
+      "siderealOrbitDays": 748.3,
+      "rotation": null,
+      "radiiKm": [
+        1
+      ]
+    },
+    "megaclite": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23806000,
+      "siderealOrbitDays": 752.8,
+      "rotation": null,
+      "radiiKm": [
+        2.7
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "cyllene": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 24349000,
+      "siderealOrbitDays": 737.8,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "sinope": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23939000,
+      "siderealOrbitDays": 724.5,
+      "rotation": null,
+      "radiiKm": [
+        19
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.05,
+        "raw": "0.05"
+      }
+    },
+    "aoede": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23981000,
+      "siderealOrbitDays": 761.5,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "autonoe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23039000,
+      "siderealOrbitDays": 762.7,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "callirrhoe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 24102000,
+      "siderealOrbitDays": 758.8,
+      "rotation": null,
+      "radiiKm": [
+        3.5
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "kore": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-12-06",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 24543000,
+      "siderealOrbitDays": 779.2,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "pan": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 133583,
+      "siderealOrbitDays": 0.575,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.5,
+        "raw": "0.5"
+      }
+    },
+    "daphnis": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 136500,
+      "siderealOrbitDays": 0.594,
+      "rotation": null,
+      "radiiKm": [
+        4.3,
+        4.1,
+        3.2
+      ]
+    },
+    "atlas-moon": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 137670,
+      "siderealOrbitDays": 0.6019,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.8,
+        "raw": "0.8"
+      }
+    },
+    "prometheus": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 139353,
+      "siderealOrbitDays": 0.613,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.5,
+        "raw": "0.5"
+      }
+    },
+    "pandora": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 141700,
+      "siderealOrbitDays": 0.6285,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.7,
+        "raw": "0.7"
+      }
+    },
+    "epimetheus": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 151422,
+      "siderealOrbitDays": 0.6942,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.8,
+        "raw": "0.8"
+      }
+    },
+    "janus": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 151472,
+      "siderealOrbitDays": 0.6945,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.9,
+        "raw": "0.9"
+      }
+    },
+    "aegaeon": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 167500,
+      "siderealOrbitDays": 0.8081,
+      "rotation": null,
+      "radiiKm": [
+        0.5
+      ]
+    },
+    "methone": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 194000,
+      "siderealOrbitDays": 1.01,
+      "rotation": null,
+      "radiiKm": [
+        1.6
+      ]
+    },
+    "anthe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 197700,
+      "siderealOrbitDays": 1.04,
+      "rotation": null,
+      "radiiKm": [
+        1
+      ]
+    },
+    "pallene": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 211000,
+      "siderealOrbitDays": 1.14,
+      "rotation": null,
+      "radiiKm": [
+        2.9,
+        2.8,
+        2
+      ]
+    },
     "enceladus": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
       "retrieved": "2026-12-23",
@@ -491,6 +1325,69 @@
         "value": 1,
         "raw": "1.0"
       }
+    },
+    "telesto": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 294720,
+      "siderealOrbitDays": 1.8878,
+      "rotation": null,
+      "radiiKm": [
+        16,
+        12,
+        10
+      ],
+      "visualGeometricAlbedo": {
+        "value": 1,
+        "raw": "1.0"
+      }
+    },
+    "calypso": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 294720,
+      "siderealOrbitDays": 1.8878,
+      "rotation": null,
+      "radiiKm": [
+        15,
+        12,
+        7
+      ],
+      "visualGeometricAlbedo": {
+        "value": 1,
+        "raw": "1.0"
+      }
+    },
+    "helene": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 377440,
+      "siderealOrbitDays": 2.7369,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.7,
+        "raw": "0.7"
+      }
+    },
+    "polydeuces": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 377220,
+      "siderealOrbitDays": 2.74,
+      "rotation": null,
+      "radiiKm": [
+        1.5,
+        1.2,
+        1
+      ]
     },
     "rhea": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
@@ -583,6 +1480,748 @@
         "raw": "0.3"
       }
     },
+    "kiviuq": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 11110000,
+      "siderealOrbitDays": 449,
+      "rotation": null,
+      "radiiKm": [
+        7
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "ijiraq": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 11120000,
+      "siderealOrbitDays": 451,
+      "rotation": null,
+      "radiiKm": [
+        5
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "phoebe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 12944000,
+      "siderealOrbitDays": 548,
+      "rotation": null,
+      "rotationDays": 0.4,
+      "visualGeometricAlbedo": {
+        "value": 0.08,
+        "raw": "0.08"
+      }
+    },
+    "paaliaq": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 15200000,
+      "siderealOrbitDays": 687,
+      "rotation": null,
+      "radiiKm": [
+        10
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "skathi": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 15540000,
+      "siderealOrbitDays": 728,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "albiorix": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 16180000,
+      "siderealOrbitDays": 783,
+      "rotation": null,
+      "radiiKm": [
+        13
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "bebhionn": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 17120000,
+      "siderealOrbitDays": 835,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "erriapus": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 17340000,
+      "siderealOrbitDays": 871,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "skoll": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 17670000,
+      "siderealOrbitDays": 878,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "tarqeq": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 18010000,
+      "siderealOrbitDays": 888,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "siarnaq": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 17530000,
+      "siderealOrbitDays": 896,
+      "rotation": null,
+      "radiiKm": [
+        16
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "tarvos": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 17980000,
+      "siderealOrbitDays": 926,
+      "rotation": null,
+      "radiiKm": [
+        7
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "hyrrokkin": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 18440000,
+      "siderealOrbitDays": 932,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "greip": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 18210000,
+      "siderealOrbitDays": 921,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "mundilfari": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 18690000,
+      "siderealOrbitDays": 953,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "gridr": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 19211000,
+      "siderealOrbitDays": 990,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "bergelmir": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 19340000,
+      "siderealOrbitDays": 1006,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "jarnsaxa": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 18810000,
+      "siderealOrbitDays": 965,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "narvi": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 19010000,
+      "siderealOrbitDays": 1004,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "suttungr": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 19460000,
+      "siderealOrbitDays": 1017,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "hati": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 19860000,
+      "siderealOrbitDays": 1039,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "eggther": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 19777000,
+      "siderealOrbitDays": 1033,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "farbauti": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20390000,
+      "siderealOrbitDays": 1086,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "thrymr": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20470000,
+      "siderealOrbitDays": 1094,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "bestla": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20130000,
+      "siderealOrbitDays": 1084,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "angrboda": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20380000,
+      "siderealOrbitDays": 1080,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "aegir": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20740000,
+      "siderealOrbitDays": 1117,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "beli": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20424000,
+      "siderealOrbitDays": 1084,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "gerd": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20545000,
+      "siderealOrbitDays": 1095,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "gunnlod": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21564000,
+      "siderealOrbitDays": 1175,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "skrymir": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21427000,
+      "siderealOrbitDays": 1164,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "alvaldi": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 21953000,
+      "siderealOrbitDays": 1208,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "kari": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22120000,
+      "siderealOrbitDays": 1234,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "geirrod": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23006000,
+      "siderealOrbitDays": 1296,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "fenrir": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22450000,
+      "siderealOrbitDays": 1260,
+      "rotation": null,
+      "radiiKm": [
+        2
+      ]
+    },
+    "surtur": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22710000,
+      "siderealOrbitDays": 1298,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "loge": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23070000,
+      "siderealOrbitDays": 1313,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "ymir": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23040000,
+      "siderealOrbitDays": 1312,
+      "rotation": null,
+      "radiiKm": [
+        9
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.06,
+        "raw": "0.06"
+      }
+    },
+    "thiazzi": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23765000,
+      "siderealOrbitDays": 1362,
+      "rotation": null,
+      "radiiKm": [
+        4
+      ]
+    },
+    "fornjot": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 25110000,
+      "siderealOrbitDays": 1491,
+      "rotation": null,
+      "radiiKm": [
+        3
+      ]
+    },
+    "cordelia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 49800,
+      "siderealOrbitDays": 0.335034,
+      "rotation": null,
+      "radiiKm": [
+        20
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "ophelia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 53800,
+      "siderealOrbitDays": 0.3764,
+      "rotation": null,
+      "radiiKm": [
+        21
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "bianca": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 59200,
+      "siderealOrbitDays": 0.434579,
+      "rotation": null,
+      "radiiKm": [
+        27
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "cressida": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 61800,
+      "siderealOrbitDays": 0.46357,
+      "rotation": null,
+      "radiiKm": [
+        41
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "desdemona": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 62700,
+      "siderealOrbitDays": 0.47365,
+      "rotation": null,
+      "radiiKm": [
+        35
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.08,
+        "raw": "0.08"
+      }
+    },
+    "juliet": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 64400,
+      "siderealOrbitDays": 0.493065,
+      "rotation": null,
+      "radiiKm": [
+        53
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.08,
+        "raw": "0.08"
+      }
+    },
+    "portia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 66100,
+      "siderealOrbitDays": 0.513196,
+      "rotation": null,
+      "radiiKm": [
+        70
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "rosalind": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 69900,
+      "siderealOrbitDays": 0.55846,
+      "rotation": null,
+      "radiiKm": [
+        36
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "cupid": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 74390,
+      "siderealOrbitDays": 0.613,
+      "rotation": null,
+      "radiiKm": [
+        9
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "belinda": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 75300,
+      "siderealOrbitDays": 0.623527,
+      "rotation": null,
+      "radiiKm": [
+        45
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "perdita": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 76420,
+      "siderealOrbitDays": 0.638,
+      "rotation": null,
+      "radiiKm": [
+        13
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "puck": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 86000,
+      "siderealOrbitDays": 0.761833,
+      "rotation": null,
+      "radiiKm": [
+        81
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.1,
+        "raw": "0.10"
+      }
+    },
+    "mab": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 97740,
+      "siderealOrbitDays": 0.923,
+      "rotation": null,
+      "radiiKm": [
+        12
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.1,
+        "raw": "0.10"
+      }
+    },
     "miranda": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
       "retrieved": "2026-12-23",
@@ -648,6 +2287,231 @@
         "raw": "0.23"
       }
     },
+    "francisco": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 4276000,
+      "siderealOrbitDays": 266.6,
+      "rotation": null,
+      "radiiKm": [
+        11
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "caliban": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 7231000,
+      "siderealOrbitDays": 579.5,
+      "rotation": null,
+      "radiiKm": [
+        36
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "stephano": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 8004000,
+      "siderealOrbitDays": 676.5,
+      "rotation": null,
+      "radiiKm": [
+        16
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "trinculo": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 8504000,
+      "siderealOrbitDays": 758.1,
+      "rotation": null,
+      "radiiKm": [
+        9
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "sycorax": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 12179000,
+      "siderealOrbitDays": 1283.4,
+      "rotation": null,
+      "radiiKm": [
+        75
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "margaret": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 14345000,
+      "siderealOrbitDays": 1694.8,
+      "rotation": null,
+      "radiiKm": [
+        10
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "prospero": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 16256000,
+      "siderealOrbitDays": 1977.3,
+      "rotation": null,
+      "radiiKm": [
+        25
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "setebos": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 17418000,
+      "siderealOrbitDays": 2234.8,
+      "rotation": null,
+      "radiiKm": [
+        24
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "ferdinand": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20901000,
+      "siderealOrbitDays": 2823.4,
+      "rotation": null,
+      "radiiKm": [
+        10
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "naiad": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 48227,
+      "siderealOrbitDays": 0.294396,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.07,
+        "raw": "0.07"
+      }
+    },
+    "thalassa": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 50075,
+      "siderealOrbitDays": 0.311485,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.09,
+        "raw": "0.09"
+      }
+    },
+    "despina": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 52526,
+      "siderealOrbitDays": 0.334655,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.09,
+        "raw": "0.09"
+      }
+    },
+    "galatea": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 61953,
+      "siderealOrbitDays": 0.428745,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.08,
+        "raw": "0.08"
+      }
+    },
+    "larissa": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 73548,
+      "siderealOrbitDays": 0.554654,
+      "rotation": null,
+      "visualGeometricAlbedo": {
+        "value": 0.09,
+        "raw": "0.09"
+      }
+    },
+    "hippocamp": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 105300,
+      "siderealOrbitDays": 0.95,
+      "rotation": null,
+      "radiiKm": [
+        17
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.1,
+        "raw": "0.10"
+      }
+    },
     "triton": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
       "retrieved": "2026-12-23",
@@ -685,6 +2549,86 @@
       "visualGeometricAlbedo": {
         "value": 0.16,
         "raw": "0.16"
+      }
+    },
+    "halimede": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 15730000,
+      "siderealOrbitDays": 1879.7,
+      "rotation": null,
+      "radiiKm": [
+        30
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "sao": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22420000,
+      "siderealOrbitDays": 2914.1,
+      "rotation": null,
+      "radiiKm": [
+        20
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "laomedeia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23570000,
+      "siderealOrbitDays": 3167.9,
+      "rotation": null,
+      "radiiKm": [
+        20
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "psamathe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 46700000,
+      "siderealOrbitDays": 9115.9,
+      "rotation": null,
+      "radiiKm": [
+        20
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "neso": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 48390000,
+      "siderealOrbitDays": 9374,
+      "rotation": null,
+      "radiiKm": [
+        30
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
       }
     },
     "phobos": {
@@ -783,6 +2727,27 @@
           "meanRadiusSigma": 3,
           "ephemeris": "JUP365"
         },
+        "thebe": {
+          "gmKm3s2": 0.03015,
+          "gmSigma": 0.0125,
+          "meanRadiusKm": 49.3,
+          "meanRadiusSigma": 4,
+          "ephemeris": "JUP365"
+        },
+        "adrastea": {
+          "gmKm3s2": 0.00014,
+          "gmSigma": 0.0002,
+          "meanRadiusKm": 8.2,
+          "meanRadiusSigma": 4,
+          "ephemeris": "JUP365"
+        },
+        "metis": {
+          "gmKm3s2": 0.0025,
+          "gmSigma": 0.0016,
+          "meanRadiusKm": 21.5,
+          "meanRadiusSigma": 4,
+          "ephemeris": "JUP365"
+        },
         "himalia": {
           "gmKm3s2": 0.15155,
           "gmSigma": 0.05763,
@@ -846,6 +2811,62 @@
           "meanRadiusSigma": 2.8,
           "ephemeris": "SAT441"
         },
+        "phoebe": {
+          "gmKm3s2": 0.55479,
+          "gmSigma": 0.00108,
+          "meanRadiusKm": 106.5,
+          "meanRadiusSigma": 0.7,
+          "ephemeris": "SAT441"
+        },
+        "janus": {
+          "gmKm3s2": 0.12662,
+          "gmSigma": 0.00007,
+          "meanRadiusKm": 89.2,
+          "meanRadiusSigma": 0.8,
+          "ephemeris": "SAT415"
+        },
+        "epimetheus": {
+          "gmKm3s2": 0.03514,
+          "gmSigma": 0.00002,
+          "meanRadiusKm": 58.2,
+          "meanRadiusSigma": 1.2,
+          "ephemeris": "SAT415"
+        },
+        "helene": {
+          "gmKm3s2": 0.00048,
+          "gmSigma": 0.00002,
+          "meanRadiusKm": 18,
+          "meanRadiusSigma": 0.4,
+          "ephemeris": "SAT441"
+        },
+        "atlas-moon": {
+          "gmKm3s2": 0.00037,
+          "gmSigma": 0.00001,
+          "meanRadiusKm": 15.1,
+          "meanRadiusSigma": 0.8,
+          "ephemeris": "SAT415"
+        },
+        "prometheus": {
+          "gmKm3s2": 0.01071,
+          "gmSigma": 0.00001,
+          "meanRadiusKm": 43.1,
+          "meanRadiusSigma": 1.2,
+          "ephemeris": "SAT415"
+        },
+        "pandora": {
+          "gmKm3s2": 0.00926,
+          "gmSigma": 0.00002,
+          "meanRadiusKm": 40.6,
+          "meanRadiusSigma": 1.5,
+          "ephemeris": "SAT415"
+        },
+        "pan": {
+          "gmKm3s2": 0.00028,
+          "gmSigma": 0.00014,
+          "meanRadiusKm": 14,
+          "meanRadiusSigma": 1.2,
+          "ephemeris": "SAT415"
+        },
         "ariel": {
           "gmKm3s2": 83.5,
           "gmSigma": 1.4,
@@ -894,6 +2915,41 @@
           "meanRadiusKm": 170,
           "meanRadiusSigma": 25,
           "ephemeris": "NEP101"
+        },
+        "naiad": {
+          "gmKm3s2": 0.00853,
+          "gmSigma": 0.0048,
+          "meanRadiusKm": 29,
+          "meanRadiusSigma": 6,
+          "ephemeris": "NEP097"
+        },
+        "thalassa": {
+          "gmKm3s2": 0.02359,
+          "gmSigma": 0.00522,
+          "meanRadiusKm": 40,
+          "meanRadiusSigma": 8,
+          "ephemeris": "NEP097"
+        },
+        "despina": {
+          "gmKm3s2": 0.11673,
+          "gmSigma": 0.25263,
+          "meanRadiusKm": 74,
+          "meanRadiusSigma": 10,
+          "ephemeris": "NEP097"
+        },
+        "galatea": {
+          "gmKm3s2": 0.1899,
+          "gmSigma": 0.76278,
+          "meanRadiusKm": 79,
+          "meanRadiusSigma": 12,
+          "ephemeris": "NEP097"
+        },
+        "larissa": {
+          "gmKm3s2": 0.25484,
+          "gmSigma": 3.1223,
+          "meanRadiusKm": 96,
+          "meanRadiusSigma": 7,
+          "ephemeris": "NEP097"
         },
         "proteus": {
           "gmKm3s2": 2.58342,
@@ -991,11 +3047,317 @@
           "semiMajorAxisKm": 181400,
           "periodDays": 0.499918
         },
+        "thebe": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 221900,
+          "periodDays": 0.676105
+        },
+        "adrastea": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 129000,
+          "periodDays": 0.29826
+        },
+        "metis": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 128000,
+          "periodDays": 0.294779
+        },
         "himalia": {
           "frame": "ecliptic",
           "epoch": "2000-01-01.5",
           "semiMajorAxisKm": 11439000,
           "periodDays": 249.909
+        },
+        "elara": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11710700,
+          "periodDays": 258.8861
+        },
+        "pasiphae": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23463200,
+          "periodDays": 734.4215
+        },
+        "sinope": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23679300,
+          "periodDays": 744.5951
+        },
+        "lysithea": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11699100,
+          "periodDays": 258.5035
+        },
+        "carme": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23139200,
+          "periodDays": 719.2806
+        },
+        "ananke": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 21029500,
+          "periodDays": 623.1097
+        },
+        "leda": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11145200,
+          "periodDays": 240.3264
+        },
+        "callirrhoe": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23789400,
+          "periodDays": 749.791
+        },
+        "themisto": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 7397000,
+          "periodDays": 129.9681
+        },
+        "megaclite": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23640100,
+          "periodDays": 742.7715
+        },
+        "taygete": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23103400,
+          "periodDays": 717.5917
+        },
+        "chaldene": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22926300,
+          "periodDays": 709.3625
+        },
+        "harpalyke": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20887500,
+          "periodDays": 616.7833
+        },
+        "kalyke": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23298000,
+          "periodDays": 726.7007
+        },
+        "iocaste": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 21062300,
+          "periodDays": 624.5479
+        },
+        "erinome": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23027200,
+          "periodDays": 714.0542
+        },
+        "isonoe": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22976300,
+          "periodDays": 711.6604
+        },
+        "praxidike": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20931100,
+          "periodDays": 618.7229
+        },
+        "autonoe": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23785200,
+          "periodDays": 749.6097
+        },
+        "thyone": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20972700,
+          "periodDays": 620.5875
+        },
+        "hermippe": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 21103600,
+          "periodDays": 626.3799
+        },
+        "aitne": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23059400,
+          "periodDays": 715.5396
+        },
+        "eurydome": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22894500,
+          "periodDays": 707.8569
+        },
+        "euanthe": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20822900,
+          "periodDays": 613.9278
+        },
+        "euporie": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19261900,
+          "periodDays": 546.1778
+        },
+        "orthosie": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20897800,
+          "periodDays": 617.2347
+        },
+        "sponde": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23538700,
+          "periodDays": 737.9542
+        },
+        "kale": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23047800,
+          "periodDays": 715.016
+        },
+        "pasithee": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22840800,
+          "periodDays": 705.409
+        },
+        "hegemone": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23342600,
+          "periodDays": 728.7743
+        },
+        "mneme": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20815800,
+          "periodDays": 613.6104
+        },
+        "aoede": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23773100,
+          "periodDays": 749.0708
+        },
+        "thelxinoe": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20972300,
+          "periodDays": 620.5458
+        },
+        "arche": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23093200,
+          "periodDays": 717.1056
+        },
+        "kallichore": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23017100,
+          "periodDays": 713.5931
+        },
+        "helike": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20911400,
+          "periodDays": 617.8625
+        },
+        "carpo": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 17039500,
+          "periodDays": 454.4
+        },
+        "eukelade": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23062400,
+          "periodDays": 715.6868
+        },
+        "cyllene": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23650000,
+          "periodDays": 743.2062
+        },
+        "kore": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 24203300,
+          "periodDays": 769.4229
+        },
+        "herse": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23146700,
+          "periodDays": 719.6264
+        },
+        "dia": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 12257900,
+          "periodDays": 277.2472
+        },
+        "eirene": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23051300,
+          "periodDays": 715.191
+        },
+        "philophrosyne": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22600200,
+          "periodDays": 694.2042
+        },
+        "eupheme": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20763400,
+          "periodDays": 611.316
+        },
+        "valetudo": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 18690100,
+          "periodDays": 522.0743
+        },
+        "pandia": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11479600,
+          "periodDays": 251.2319
+        },
+        "ersa": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11399400,
+          "periodDays": 248.6153
         },
         "mimas": {
           "frame": "Laplace",
@@ -1045,6 +3407,336 @@
           "semiMajorAxisKm": 3561700,
           "periodDays": 79.331002
         },
+        "phoebe": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 12929400,
+          "periodDays": 550.30391
+        },
+        "helene": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 377600,
+          "periodDays": 2.736916
+        },
+        "telesto": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 295000,
+          "periodDays": 1.887802
+        },
+        "calypso": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 295000,
+          "periodDays": 1.887803
+        },
+        "methone": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 194700,
+          "periodDays": 1.009549
+        },
+        "polydeuces": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 377600,
+          "periodDays": 2.736916
+        },
+        "janus": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 151500,
+          "periodDays": 0.697353
+        },
+        "epimetheus": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 151400,
+          "periodDays": 0.697012
+        },
+        "atlas-moon": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 137700,
+          "periodDays": 0.604602
+        },
+        "prometheus": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 139400,
+          "periodDays": 0.615878
+        },
+        "pandora": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 141700,
+          "periodDays": 0.631369
+        },
+        "pan": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 133600,
+          "periodDays": 0.575051
+        },
+        "pallene": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 212300,
+          "periodDays": 1.156059
+        },
+        "daphnis": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 136500,
+          "periodDays": 0.59408
+        },
+        "anthe": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 198100,
+          "periodDays": 1.038898
+        },
+        "aegaeon": {
+          "frame": "Laplace",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 167500,
+          "periodDays": 0.808115
+        },
+        "ymir": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22955600,
+          "periodDays": 1298.6819
+        },
+        "paaliaq": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 14997700,
+          "periodDays": 685.7153
+        },
+        "tarvos": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 18216600,
+          "periodDays": 917.984
+        },
+        "ijiraq": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11344700,
+          "periodDays": 451.1201
+        },
+        "suttungr": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19391900,
+          "periodDays": 1008.2451
+        },
+        "kiviuq": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11307400,
+          "periodDays": 448.9076
+        },
+        "mundilfari": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 18588200,
+          "periodDays": 946.2903
+        },
+        "albiorix": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 16329200,
+          "periodDays": 779.0701
+        },
+        "skathi": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 15575400,
+          "periodDays": 725.7313
+        },
+        "erriapus": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 17506900,
+          "periodDays": 864.9236
+        },
+        "siarnaq": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 17881100,
+          "periodDays": 892.6799
+        },
+        "thrymr": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20330500,
+          "periodDays": 1082.2292
+        },
+        "narvi": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19285000,
+          "periodDays": 999.9417
+        },
+        "aegir": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20664400,
+          "periodDays": 1109.1278
+        },
+        "bebhionn": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 17027300,
+          "periodDays": 829.6437
+        },
+        "bergelmir": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19268100,
+          "periodDays": 998.6187
+        },
+        "bestla": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20337800,
+          "periodDays": 1082.9444
+        },
+        "farbauti": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20290700,
+          "periodDays": 1079.1243
+        },
+        "fenrir": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22330800,
+          "periodDays": 1245.9215
+        },
+        "fornjot": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 24936800,
+          "periodDays": 1470.3618
+        },
+        "hati": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19695000,
+          "periodDays": 1032.0236
+        },
+        "hyrrokkin": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 18340900,
+          "periodDays": 927.4569
+        },
+        "kari": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22032100,
+          "periodDays": 1220.9757
+        },
+        "loge": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22919200,
+          "periodDays": 1295.5243
+        },
+        "skoll": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 17623400,
+          "periodDays": 873.5736
+        },
+        "surtur": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22748000,
+          "periodDays": 1281.1396
+        },
+        "jarnsaxa": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19273500,
+          "periodDays": 999.1271
+        },
+        "greip": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 18380000,
+          "periodDays": 930.4389
+        },
+        "tarqeq": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 17751000,
+          "periodDays": 882.8514
+        },
+        "gridr": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19250600,
+          "periodDays": 997.3319
+        },
+        "angrboda": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20591500,
+          "periodDays": 1103.1986
+        },
+        "skrymir": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 21447400,
+          "periodDays": 1172.7215
+        },
+        "gerd": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20947500,
+          "periodDays": 1131.9062
+        },
+        "eggther": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 19844600,
+          "periodDays": 1043.8035
+        },
+        "beli": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 20703700,
+          "periodDays": 1112.2687
+        },
+        "gunnlod": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 21141800,
+          "periodDays": 1147.7354
+        },
+        "thiazzi": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 23577500,
+          "periodDays": 1351.8319
+        },
+        "alvaldi": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 21993800,
+          "periodDays": 1217.8042
+        },
+        "geirrod": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 22259400,
+          "periodDays": 1240.0465
+        },
         "ariel": {
           "frame": "equatorial",
           "epoch": "2000-01-01.5",
@@ -1075,11 +3767,173 @@
           "semiMajorAxisKm": 129846,
           "periodDays": 1.413479
         },
+        "puck": {
+          "frame": "equatorial",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 86004,
+          "periodDays": 0.761833
+        },
+        "cordelia": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 49755,
+          "periodDays": 0.3347
+        },
+        "ophelia": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 53765,
+          "periodDays": 0.3764
+        },
+        "bianca": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 59170,
+          "periodDays": 0.4347
+        },
+        "cressida": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 61770,
+          "periodDays": 0.4639
+        },
+        "desdemona": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 62663,
+          "periodDays": 0.4736
+        },
+        "juliet": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 64362,
+          "periodDays": 0.4931
+        },
+        "portia": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 66101,
+          "periodDays": 0.5132
+        },
+        "rosalind": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 69930,
+          "periodDays": 0.5583
+        },
+        "belinda": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 75258,
+          "periodDays": 0.6236
+        },
+        "perdita": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 76418,
+          "periodDays": 0.6382
+        },
+        "mab": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 97737,
+          "periodDays": 0.9229
+        },
+        "cupid": {
+          "frame": "Laplace",
+          "epoch": "2025-01-01.0",
+          "semiMajorAxisKm": 74396,
+          "periodDays": 0.6125
+        },
+        "caliban": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 7167000,
+          "periodDays": 580
+        },
+        "sycorax": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 12193200,
+          "periodDays": 1286
+        },
+        "prospero": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 16221000,
+          "periodDays": 1974
+        },
+        "setebos": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 17519800,
+          "periodDays": 2215
+        },
+        "stephano": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 7951400,
+          "periodDays": 677
+        },
+        "trinculo": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 8502600,
+          "periodDays": 749
+        },
+        "francisco": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 4275700,
+          "periodDays": 267
+        },
+        "margaret": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 14425000,
+          "periodDays": 1655
+        },
+        "ferdinand": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 20421400,
+          "periodDays": 2788
+        },
         "triton": {
           "frame": "equatorial",
           "epoch": "2000-01-01.5",
           "semiMajorAxisKm": 354800,
           "periodDays": 5.8792
+        },
+        "naiad": {
+          "frame": "equatorial",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 48300,
+          "periodDays": 0.2951
+        },
+        "thalassa": {
+          "frame": "equatorial",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 50100,
+          "periodDays": 0.3118
+        },
+        "despina": {
+          "frame": "equatorial",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 52600,
+          "periodDays": 0.3347
+        },
+        "galatea": {
+          "frame": "equatorial",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 62000,
+          "periodDays": 0.4292
+        },
+        "larissa": {
+          "frame": "equatorial",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 73600,
+          "periodDays": 0.5549
         },
         "proteus": {
           "frame": "equatorial",
@@ -1087,11 +3941,47 @@
           "semiMajorAxisKm": 117700,
           "periodDays": 1.1229
         },
+        "hippocamp": {
+          "frame": "equatorial",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 105300,
+          "periodDays": 0.9507
+        },
         "nereid": {
           "frame": "ecliptic",
           "epoch": "2020-01-01.0",
           "semiMajorAxisKm": 5513900,
           "periodDays": 360.133039
+        },
+        "halimede": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 16590500,
+          "periodDays": 1879
+        },
+        "psamathe": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 47646600,
+          "periodDays": 9149
+        },
+        "sao": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 22239900,
+          "periodDays": 2919
+        },
+        "laomedeia": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 23499900,
+          "periodDays": 3168
+        },
+        "neso": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 49897800,
+          "periodDays": 9805
         },
         "charon": {
           "frame": "equatorial",
@@ -3895,6 +6785,2405 @@
           85,
           85
         ]
+      },
+      "metis": {
+        "naifId": 516,
+        "system": 5,
+        "rotation": {
+          "poleRaDeg": [
+            268.05,
+            -0.009,
+            0
+          ],
+          "poleDecDeg": [
+            64.49,
+            0.003,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 346.09,
+          "pmRateDegPerDay": 1221.2547301,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          30,
+          20,
+          17
+        ]
+      },
+      "adrastea": {
+        "naifId": 515,
+        "system": 5,
+        "rotation": {
+          "poleRaDeg": [
+            268.05,
+            -0.009,
+            0
+          ],
+          "poleDecDeg": [
+            64.49,
+            0.003,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 33.29,
+          "pmRateDegPerDay": 1206.9986602,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          10,
+          8,
+          7
+        ]
+      },
+      "thebe": {
+        "naifId": 514,
+        "system": 5,
+        "rotation": {
+          "poleRaDeg": [
+            268.05,
+            -0.009,
+            0
+          ],
+          "poleDecDeg": [
+            64.49,
+            0.003,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            -2.11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.04
+          ],
+          "nutPrecDec": [
+            0,
+            -0.91,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.01
+          ],
+          "nutPrecPm": [
+            0,
+            1.91,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.04
+          ],
+          "pmDeg": 8.56,
+          "pmRateDegPerDay": 533.70041,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          58,
+          49,
+          42
+        ]
+      },
+      "phoebe": {
+        "naifId": 609,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            356.9,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            77.8,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 178.58,
+          "pmRateDegPerDay": 931.639,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          109.4,
+          108.5,
+          101.8
+        ]
+      },
+      "janus": {
+        "naifId": 610,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            40.58,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            83.52,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            -1.623,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.023
+          ],
+          "nutPrecDec": [
+            0,
+            -0.183,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001
+          ],
+          "nutPrecPm": [
+            0,
+            1.613,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.023
+          ],
+          "pmDeg": 58.83,
+          "pmRateDegPerDay": 518.2359876,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          101.7,
+          93,
+          76.3
+        ]
+      },
+      "epimetheus": {
+        "naifId": 611,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            40.58,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            83.52,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": [
+            -3.153,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.086,
+            0
+          ],
+          "nutPrecDec": [
+            -0.356,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.005,
+            0
+          ],
+          "nutPrecPm": [
+            3.133,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.086,
+            0
+          ],
+          "pmDeg": 293.87,
+          "pmRateDegPerDay": 518.4907239,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          64.9,
+          57.3,
+          53
+        ]
+      },
+      "prometheus": {
+        "naifId": 616,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            40.58,
+            -0.036
+          ],
+          "poleDecDeg": [
+            83.53,
+            -0.004
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 296.14,
+          "pmRateDegPerDay": 587.289,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          68.2,
+          41.6,
+          28.2
+        ]
+      },
+      "pandora": {
+        "naifId": 617,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            40.58,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            83.53,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 162.92,
+          "pmRateDegPerDay": 572.7891,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          52.2,
+          40.8,
+          31.5
+        ]
+      },
+      "pan": {
+        "naifId": 618,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            40.6,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            83.5,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 48.8,
+          "pmRateDegPerDay": 626.044,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          17.2,
+          15.4,
+          10.4
+        ]
+      },
+      "atlas-moon": {
+        "naifId": 615,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            40.58,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            83.53,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 137.88,
+          "pmRateDegPerDay": 598.306,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          20.5,
+          17.8,
+          9.4
+        ]
+      },
+      "daphnis": {
+        "naifId": 635,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": [
+          4.6,
+          4.5,
+          2.8
+        ]
+      },
+      "helene": {
+        "naifId": 612,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            40.85,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            83.34,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 245.12,
+          "pmRateDegPerDay": 131.6174056,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          22.5,
+          19.6,
+          13.3
+        ]
+      },
+      "telesto": {
+        "naifId": 613,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            50.51,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            84.06,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 56.88,
+          "pmRateDegPerDay": 190.6979332,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          16.3,
+          11.8,
+          9.8
+        ]
+      },
+      "calypso": {
+        "naifId": 614,
+        "system": 6,
+        "rotation": {
+          "poleRaDeg": [
+            36.41,
+            -0.036,
+            0
+          ],
+          "poleDecDeg": [
+            85.04,
+            -0.004,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 153.51,
+          "pmRateDegPerDay": 190.6742373,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          15.3,
+          9.3,
+          6.3
+        ]
+      },
+      "methone": {
+        "naifId": 632,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": [
+          1.94,
+          1.29,
+          1.21
+        ]
+      },
+      "pallene": {
+        "naifId": 633,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": [
+          2.88,
+          2.08,
+          1.8
+        ]
+      },
+      "polydeuces": {
+        "naifId": 634,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": [
+          1.5,
+          1.2,
+          1
+        ]
+      },
+      "anthe": {
+        "naifId": 649,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "aegaeon": {
+        "naifId": 653,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": [
+          0.7,
+          0.25,
+          0.2
+        ]
+      },
+      "cordelia": {
+        "naifId": 706,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            -0.15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0.14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            -0.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 127.69,
+          "pmRateDegPerDay": -1074.520573,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          13,
+          13,
+          13
+        ]
+      },
+      "ophelia": {
+        "naifId": 707,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            -0.09,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0.09,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            -0.03,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 130.35,
+          "pmRateDegPerDay": -956.406815,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          15,
+          15,
+          15
+        ]
+      },
+      "bianca": {
+        "naifId": 708,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            -0.16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0.16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            -0.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 105.46,
+          "pmRateDegPerDay": -828.391476,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          21,
+          21,
+          21
+        ]
+      },
+      "cressida": {
+        "naifId": 709,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            0,
+            -0.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0,
+            0.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            -0.01,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 59.16,
+          "pmRateDegPerDay": -776.581632,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          31,
+          31,
+          31
+        ]
+      },
+      "desdemona": {
+        "naifId": 710,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            0,
+            0,
+            -0.17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0,
+            0,
+            0.16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            -0.04,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 95.08,
+          "pmRateDegPerDay": -760.053169,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          27,
+          27,
+          27
+        ]
+      },
+      "juliet": {
+        "naifId": 711,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.06,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.06,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.02,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 302.56,
+          "pmRateDegPerDay": -730.125366,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          42,
+          42,
+          42
+        ]
+      },
+      "portia": {
+        "naifId": 712,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.09,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.09,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.02,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 25.03,
+          "pmRateDegPerDay": -701.486587,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          54,
+          54,
+          54
+        ]
+      },
+      "rosalind": {
+        "naifId": 713,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.29,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.08,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 314.9,
+          "pmRateDegPerDay": -644.631126,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          27,
+          27,
+          27
+        ]
+      },
+      "belinda": {
+        "naifId": 714,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.03,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.03,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.01,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 297.46,
+          "pmRateDegPerDay": -577.362817,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          33,
+          33,
+          33
+        ]
+      },
+      "puck": {
+        "naifId": 715,
+        "system": 7,
+        "rotation": {
+          "poleRaDeg": [
+            257.31,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -15.18,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.31,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.09,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 91.24,
+          "pmRateDegPerDay": -472.545069,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          77,
+          77,
+          77
+        ]
+      },
+      "perdita": {
+        "naifId": 725,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "mab": {
+        "naifId": 726,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "cupid": {
+        "naifId": 727,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "naiad": {
+        "naifId": 803,
+        "system": 8,
+        "rotation": {
+          "poleRaDeg": [
+            299.36,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            43.36,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0.7,
+            -6.49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            -0.51,
+            -4.75,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.09,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            -0.48,
+            4.4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -0.27,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 254.06,
+          "pmRateDegPerDay": 1222.8441209,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          29,
+          29,
+          29
+        ]
+      },
+      "thalassa": {
+        "naifId": 804,
+        "system": 8,
+        "rotation": {
+          "poleRaDeg": [
+            299.36,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            43.45,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0.7,
+            0,
+            -0.28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            -0.51,
+            0,
+            -0.21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            -0.48,
+            0,
+            0.19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 102.06,
+          "pmRateDegPerDay": 1155.7555612,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          40,
+          40,
+          40
+        ]
+      },
+      "despina": {
+        "naifId": 805,
+        "system": 8,
+        "rotation": {
+          "poleRaDeg": [
+            299.36,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            43.45,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0.7,
+            0,
+            0,
+            -0.09,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            -0.51,
+            0,
+            0,
+            -0.07,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            -0.49,
+            0,
+            0,
+            0.06,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 306.51,
+          "pmRateDegPerDay": 1075.7341562,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          74,
+          74,
+          74
+        ]
+      },
+      "galatea": {
+        "naifId": 806,
+        "system": 8,
+        "rotation": {
+          "poleRaDeg": [
+            299.36,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            43.43,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0.7,
+            0,
+            0,
+            0,
+            -0.07,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            -0.51,
+            0,
+            0,
+            0,
+            -0.05,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            -0.48,
+            0,
+            0,
+            0,
+            0.05,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 258.09,
+          "pmRateDegPerDay": 839.6597686,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          79,
+          79,
+          79
+        ]
+      },
+      "larissa": {
+        "naifId": 807,
+        "system": 8,
+        "rotation": {
+          "poleRaDeg": [
+            299.36,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            43.41,
+            0,
+            0
+          ],
+          "nutPrecRa": [
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            -0.27,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecDec": [
+            -0.51,
+            0,
+            0,
+            0,
+            0,
+            -0.2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nutPrecPm": [
+            -0.48,
+            0,
+            0,
+            0,
+            0,
+            0.19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pmDeg": 179.41,
+          "pmRateDegPerDay": 649.053447,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          96,
+          96,
+          96
+        ]
+      },
+      "hippocamp": {
+        "naifId": 814,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "caliban": {
+        "naifId": 716,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "sycorax": {
+        "naifId": 717,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "prospero": {
+        "naifId": 718,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "setebos": {
+        "naifId": 719,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "stephano": {
+        "naifId": 720,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "trinculo": {
+        "naifId": 721,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "francisco": {
+        "naifId": 722,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "margaret": {
+        "naifId": 723,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "ferdinand": {
+        "naifId": 724,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "halimede": {
+        "naifId": 809,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "psamathe": {
+        "naifId": 810,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "sao": {
+        "naifId": 811,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "laomedeia": {
+        "naifId": 812,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "neso": {
+        "naifId": 813,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "elara": {
+        "naifId": 507,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          40,
+          40,
+          40
+        ]
+      },
+      "pasiphae": {
+        "naifId": 508,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          18,
+          18,
+          18
+        ]
+      },
+      "sinope": {
+        "naifId": 509,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          14,
+          14,
+          14
+        ]
+      },
+      "lysithea": {
+        "naifId": 510,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          12,
+          12,
+          12
+        ]
+      },
+      "carme": {
+        "naifId": 511,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          15,
+          15,
+          15
+        ]
+      },
+      "ananke": {
+        "naifId": 512,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          10,
+          10,
+          10
+        ]
+      },
+      "leda": {
+        "naifId": 513,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          5,
+          5,
+          5
+        ]
+      },
+      "callirrhoe": {
+        "naifId": 517,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "themisto": {
+        "naifId": 518,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "megaclite": {
+        "naifId": 519,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "taygete": {
+        "naifId": 520,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "chaldene": {
+        "naifId": 521,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "harpalyke": {
+        "naifId": 522,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "kalyke": {
+        "naifId": 523,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "iocaste": {
+        "naifId": 524,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "erinome": {
+        "naifId": 525,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "isonoe": {
+        "naifId": 526,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "praxidike": {
+        "naifId": 527,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "autonoe": {
+        "naifId": 528,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "thyone": {
+        "naifId": 529,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "hermippe": {
+        "naifId": 530,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "aitne": {
+        "naifId": 531,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "eurydome": {
+        "naifId": 532,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "euanthe": {
+        "naifId": 533,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "euporie": {
+        "naifId": 534,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "orthosie": {
+        "naifId": 535,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "sponde": {
+        "naifId": 536,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "kale": {
+        "naifId": 537,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "pasithee": {
+        "naifId": 538,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "hegemone": {
+        "naifId": 539,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "mneme": {
+        "naifId": 540,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "aoede": {
+        "naifId": 541,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "thelxinoe": {
+        "naifId": 542,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "arche": {
+        "naifId": 543,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "kallichore": {
+        "naifId": 544,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "helike": {
+        "naifId": 545,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "carpo": {
+        "naifId": 546,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "eukelade": {
+        "naifId": 547,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "cyllene": {
+        "naifId": 548,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "kore": {
+        "naifId": 549,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "herse": {
+        "naifId": 550,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "dia": {
+        "naifId": 553,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "eirene": {
+        "naifId": 557,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "philophrosyne": {
+        "naifId": 558,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "eupheme": {
+        "naifId": 560,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "valetudo": {
+        "naifId": 562,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "pandia": {
+        "naifId": 565,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "ersa": {
+        "naifId": 571,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "ymir": {
+        "naifId": 619,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "paaliaq": {
+        "naifId": 620,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "tarvos": {
+        "naifId": 621,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "ijiraq": {
+        "naifId": 622,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "suttungr": {
+        "naifId": 623,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "kiviuq": {
+        "naifId": 624,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "mundilfari": {
+        "naifId": 625,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "albiorix": {
+        "naifId": 626,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "skathi": {
+        "naifId": 627,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "erriapus": {
+        "naifId": 628,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "siarnaq": {
+        "naifId": 629,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "thrymr": {
+        "naifId": 630,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "narvi": {
+        "naifId": 631,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "aegir": {
+        "naifId": 636,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "bebhionn": {
+        "naifId": 637,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "bergelmir": {
+        "naifId": 638,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "bestla": {
+        "naifId": 639,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "farbauti": {
+        "naifId": 640,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "fenrir": {
+        "naifId": 641,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "fornjot": {
+        "naifId": 642,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "hati": {
+        "naifId": 643,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "hyrrokkin": {
+        "naifId": 644,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "kari": {
+        "naifId": 645,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "loge": {
+        "naifId": 646,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "skoll": {
+        "naifId": 647,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "surtur": {
+        "naifId": 648,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "jarnsaxa": {
+        "naifId": 650,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "greip": {
+        "naifId": 651,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "tarqeq": {
+        "naifId": 652,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "gridr": {
+        "naifId": 654,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "angrboda": {
+        "naifId": 655,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "skrymir": {
+        "naifId": 656,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "gerd": {
+        "naifId": 657,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "eggther": {
+        "naifId": 659,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "beli": {
+        "naifId": 661,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "gunnlod": {
+        "naifId": 662,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "thiazzi": {
+        "naifId": 663,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "alvaldi": {
+        "naifId": 665,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "geirrod": {
+        "naifId": 666,
+        "system": 6,
+        "rotation": null,
+        "radiiKm": null
       },
       "pallas": {
         "naifId": 2000002,
@@ -7137,6 +12426,27 @@
       "retrieved": "2026-12-26",
       "verifiedQuotes": [
         "making it the least mechanically demanding candidate for long-term preservation among the tested nonhydrostatic models"
+      ]
+    },
+    "hedman-2025-neptune-rings": {
+      "url": "https://arxiv.org/abs/2506.18650",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "13.16±1.01",
+        "29.99±0.82"
+      ]
+    },
+    "souami-2022-neptune-arcs": {
+      "url": "https://arxiv.org/abs/2110.12669",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "251.88 deg at epoch JD 2447757.0",
+        "(820.11178 ± 0.00003) deg",
+        "(217.43 ± 0.30) deg",
+        "259.58",
+        "(84 ± 18) m",
+        "(76 ± 18) m",
+        "the leading arcs Courage and Libert"
       ]
     },
     "pereira-2023-quaoar-rings": {

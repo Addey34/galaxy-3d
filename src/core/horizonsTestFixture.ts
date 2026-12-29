@@ -201,3 +201,33 @@ export function stubBrowser(fetchImpl: typeof fetch): void {
   });
   vi.stubGlobal('fetch', fetchImpl);
 }
+
+/** L'excentricité des planètes géantes (éléments moyens J2000 de JPL), pour l'équation annuelle ci-dessous. */
+const PLANET_ECCENTRICITY: Record<string, number> = {
+  jupiter: 0.0484,
+  saturn: 0.0539,
+  uranus: 0.0473,
+  neptune: 0.0086,
+};
+
+/**
+ * CE QUE LE SOLEIL FAIT BALANCER UNE LUNE autour de son ellipse, en radians (2026-12-29, les 101 lunes lointaines).
+ *
+ * Les trois termes classiques de la théorie de la Lune, m étant le rapport de sa période à celle de sa planète : l'évection
+ * (15/4 m e), la variation (11/8 m²) et l'équation annuelle (3 m e′). Négligeable pour une lune proche (Titan : m = 0,0015),
+ * jusqu'à 0,48 rad pour Neso. Mesuré sur les 104 lunes de plus de cent jours, l'écart à l'ellipse reste sous DEUX fois cette
+ * amplitude, une fois l'avance en temps multipliée par la vitesse angulaire du moment (près du péricentre elle se lit en grand).
+ */
+export function solarSwing(
+  parent: string,
+  periodDays: number,
+  parentPeriodDays: number,
+  eccentricity: number
+): number {
+  const m = periodDays / parentPeriodDays;
+  return (
+    (15 / 4) * m * eccentricity +
+    (11 / 8) * m * m +
+    3 * m * (PLANET_ECCENTRICITY[parent] ?? 0)
+  );
+}

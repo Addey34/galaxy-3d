@@ -250,7 +250,7 @@ for (const name of bodies) {
     iso(startJd),
     iso(stopJd),
     stepMinutes,
-    name
+    target.expect ?? name
   );
 
   const samples = [];

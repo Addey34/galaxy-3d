@@ -241,6 +241,8 @@ export interface CelestialBodyConfig {
   atmosphereClass?: 'gas-giant' | 'terrestrial';
   ring?: RingConfig;
   satellites?: Record<string, CelestialBodyConfig>;
+  /** Distance (UA) et rayon affiché de la lune tardive qui fixe l'écartement Éducatif (`core/educationalScale.ts`). Écrit à la construction. */
+  tightestMoon?: readonly [distanceAU: number, radius: number];
   /** Données astronomiques réelles — utilisées par OrbitalMechanics en mode Explo. */
   realData?: RealData;
   /** Enum astronomy-engine pour les positions réelles. Absent = pas d'éphéméride (étoile fixe, skybox). */
@@ -525,6 +527,11 @@ export interface IUpdatable {
     /** Contexte de rendu, pour précompiler sans bloquer (`aerialPrecompile.ts`). Absent : pas de précompilation. */
     compileContext?: AerialCompileContext
   ): void;
+  /**
+   * Le nombre de pixels que couvrirait un objet large comme sa distance à la caméra : ce qui ne remplit pas un quart de pixel n'est
+   * pas dessiné (`core/apparentSize.ts`). `Infinity` : tout dessiner.
+   */
+  drawAtScale?(pixelsPerUnitAngle: number, distance: number): void;
   updateLODTextures?(
     camera: THREE.Camera,
     maxDistance: number,

@@ -834,6 +834,21 @@ const IMPORTS = [
     tier: 'free',
   },
   {
+    // Carte de l'équipe des caméras de Cassini, cadre retiré, éclairage du survol retiré, vide repéré
+    // (`prepare-small-body-maps.mjs`). Grille : 0 au centre.
+    body: 'phoebe',
+    layer: 'surface',
+    src: `${SMALL_BODY_MAPS}/phoebe_map.png`,
+    resolutions: ['2k', '1k'],
+    neverSeen: true,
+    fillHoles: false,
+    tint: null,
+    source: 'https://images.nasa.gov/details/PIA07775',
+    license: 'public-domain',
+    credit: 'NASA/JPL/Space Science Institute (PIA07775), données modifiées',
+    tier: 'free',
+  },
+  {
     body: 'hartley-2',
     layer: 'surface',
     src: `${SMALL_BODY_MAPS}/hartley-2_map.png`,

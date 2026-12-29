@@ -935,6 +935,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.assistedRings': 'Éclaircir les anneaux ({gain} fois)',
   'bi.shapeOrigin.faintRings':
     'Vus de face, ses deux anneaux arrêtent moins de 1 % de la lumière qui les traverse, et l’image les montre ainsi : presque invisibles. Cette aide d’instrument les éclaircit. La clarté de leur poussière n’a pas été mesurée : elle est supposée aussi sombre que le sol de Quaoar. Une partie de l’anneau extérieur est bien plus dense, mais on ne sait ni où elle se trouve aujourd’hui ni quelle est sa longueur : elle n’est pas dessinée.',
+  'bi.shapeOrigin.arcs':
+    'Ses anneaux sont si fins et si sombres que Voyager 2 a dû les regarder à contre-jour pour bien les voir, et l’image les montre ainsi : invisibles. Cette aide d’instrument les éclaircit. Leur éclat est celui que le télescope Webb a mesuré en lumière infrarouge en 2022. Deux arcs plus denses de l’anneau extérieur, Fraternité et Égalité, sont placés d’après leur mouvement, suivi depuis 1989 ; deux autres, Liberté et Courage, avaient disparu en 2009 et ne sont pas dessinés.',
   // Un corps qui culbute (`ui/tumbleBlock`).
   'tb.title': 'Son orientation',
   'tb.period': 'du {from} au {to}',

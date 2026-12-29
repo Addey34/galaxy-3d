@@ -374,6 +374,8 @@ export interface HorizonsBodyManifest {
   };
   /** Pour une lune : GM de sa planète, des lunes plus proches qu'elle et d'elle-même (km³/s²), publié par le même script. */
   orbitGmKm3S2?: number;
+  /** Cette masse est mesurée sur le fichier de la lune, parce qu'il contredit celle que le JPL publie (petites lunes d'Uranus). */
+  orbitGmFrom?: 'file';
 }
 
 const KM_PER_AU = 149_597_870.7;

@@ -4,6 +4,9 @@ import { GLOBE_DISPLAY_RATIO, ringAlbedos } from '@/config/ringPhotometry';
 import {
   HAUMEA_OCCULTATION,
   HAUMEA_RING,
+  NEPTUNE_ARCS,
+  NEPTUNE_BRIGHTNESS,
+  NEPTUNE_RINGS,
   QUAOAR_OCCULTATION,
   QUAOAR_RINGS,
 } from '@/config/ringStructures';
@@ -16,6 +19,7 @@ import {
   type RingProfile,
 } from '@/core/denseRing';
 import { DISPLAY_LUMINANCE_PER_ALBEDO } from '@/core/displayAlbedo';
+import type { ArcMotion } from '@/core/ringArcs';
 import { KM_PER_AU } from '@/core/ScaleService';
 
 export interface MeasuredRing {
@@ -31,6 +35,21 @@ export interface MeasuredRing {
   readonly sunHalfAngle: number;
   /** Par combien l'aide d'instrument multiplie la lumière de l'anneau (10 par défaut). */
   readonly assistedGain?: number;
+  /** Lumière diffusée selon l'angle de phase, `facteur × (pi - phase)^exposant` : celle de Callisto par défaut. */
+  readonly phaseLaw?: readonly [factor: number, exponent: number];
+  /** Arcs denses d'un anneau mince, au-delà du rayon `innerKm`. */
+  readonly arcs?: {
+    readonly motion: ArcMotion;
+    readonly since: number;
+    readonly innerKm: number;
+    /** Profondeur optique et lumière d'un arc, en multiples de celles de l'anneau : un pixel plus large que lui le garde. */
+    readonly depthRatio: number;
+    readonly arcs: readonly {
+      readonly aheadDeg: number;
+      readonly lengthDeg: number;
+      readonly lightRatio: number;
+    }[];
+  };
 }
 
 const SUN_RADIUS_KM = 696_000;
@@ -82,7 +101,49 @@ function quaoar(): MeasuredRing {
   };
 }
 
-const RINGS = { saturn, haumea, quaoar };
+/**
+ * Les anneaux de Neptune, à l'éclat que Webb a mesuré. Une bande mince renvoie `mu x I/F = A P tau / 4` : l'albédo est celui qui rend
+ * la largeur équivalente publiée. Galle, vu mais pas mesuré, prend celui de ses voisins de même opacité. Le même éclat dans toutes les
+ * directions : à contre-jour la poussière brille davantage (Voyager 2), mais aucune loi publiée lue ici ne dit de combien.
+ */
+function neptune(): MeasuredRing {
+  const { bands, span } = NEPTUNE_RINGS;
+  // Deux, et non un : l'albédo de la texture reste sous 1.
+  const factor = 2;
+  const albedo = (brightnessM: number, tauKm: number): number =>
+    (4 * brightnessM) / (factor * 1000 * tauKm);
+  const tauKm = (feature: string): number => {
+    const band = bands.find((b) => b.feature === feature)!;
+    return band.tau * (band.outerKm - band.innerKm);
+  };
+  const adams = albedo(NEPTUNE_BRIGHTNESS.adamsM, tauKm('Adams'));
+  const others = albedo(
+    NEPTUNE_BRIGHTNESS.leVerrierToAragoM,
+    tauKm('Le Verrier') + tauKm('Lassell')
+  );
+  return {
+    profile: bandedProfile(span, 7.5, bands, 500),
+    albedoAt: (km) => {
+      const value = km > NEPTUNE_ARCS.innerKm ? adams : others;
+      return [value, value, value];
+    },
+    displayRatio: 1,
+    sunHalfAngle: sunHalfAngle(30.07),
+    assistedGain: 1000,
+    phaseLaw: [factor, 0],
+    arcs: {
+      ...NEPTUNE_ARCS,
+      depthRatio: NEPTUNE_ARCS.tau / bands.at(-1)!.tau,
+      arcs: NEPTUNE_ARCS.arcs.map(({ aheadDeg, lengthDeg, brightnessM }) => ({
+        aheadDeg,
+        lengthDeg,
+        lightRatio: brightnessM / NEPTUNE_BRIGHTNESS.adamsM,
+      })),
+    },
+  };
+}
+
+const RINGS = { saturn, haumea, quaoar, neptune };
 
 export function measuredRing(id: string): MeasuredRing {
   if (!(id in RINGS)) throw new Error(`profil d'anneau inconnu : ${id}`);

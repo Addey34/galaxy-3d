@@ -59,6 +59,9 @@ export const GPU_SCENE_CEILINGS: readonly GpuSceneCeiling[] = [
  * (25 % pour les programmes, que le chargement paresseux d'une couche fait varier d'un). Une scène
  * qui dessine LÉGITIMEMENT davantage relève son plafond ici, avec sa nouvelle mesure.
  *
+ * Plafonds ABAISSÉS le 2026-12-29 : la taille à l'écran décide de ce qui est dessiné (`core/apparentSize.ts`). Vue d'ensemble : 193 appels
+ * et 895 921 triangles avant, 117 et 157 777 après, pour la même image.
+ *
  * Garde : `e2e/renderCost.spec.ts`.
  */
 export interface RenderCostCeiling {
@@ -73,31 +76,29 @@ export const RENDER_COST_CEILINGS: readonly RenderCostCeiling[] = [
   {
     id: 'overview',
     query: `?debug-perf&date=${GPU_SCENE_DATE}`,
-    measured: { drawCalls: 177, triangles: 973_905, programs: 28 },
-    measuredOn: '2026-10-28',
-    ceiling: { drawCalls: 205, triangles: 1_120_000, programs: 35 },
+    measured: { drawCalls: 117, triangles: 157_777, programs: 30 },
+    measuredOn: '2026-12-29',
+    ceiling: { drawCalls: 135, triangles: 182_000, programs: 35 },
   },
   {
     id: 'jupiter-educ',
     query: `?debug-perf&body=jupiter&date=${GPU_SCENE_DATE}`,
-    measured: { drawCalls: 57, triangles: 225_681, programs: 12 },
-    measuredOn: '2026-10-28',
-    ceiling: { drawCalls: 66, triangles: 260_000, programs: 15 },
+    measured: { drawCalls: 60, triangles: 73329, programs: 14 },
+    measuredOn: '2026-12-29',
+    ceiling: { drawCalls: 66, triangles: 85000, programs: 15 },
   },
   {
     id: 'saturn-explo',
     query: `?debug-perf&mode=explo&body=saturn&date=${GPU_SCENE_DATE}`,
-    // La vue d'arrivée tient compte des anneaux depuis le 2026-12-25 : déplacée de 0,4 degré, elle a Pluton et ses cinq
-    // lunes au bord du champ (douze appels). Avant : 37 appels, 56 913 triangles.
-    measured: { drawCalls: 48, triangles: 147_633, programs: 13 },
-    measuredOn: '2026-12-25',
-    ceiling: { drawCalls: 55, triangles: 170_000, programs: 17 },
+    measured: { drawCalls: 33, triangles: 19713, programs: 12 },
+    measuredOn: '2026-12-29',
+    ceiling: { drawCalls: 38, triangles: 23000, programs: 17 },
   },
   {
     id: 'earth-explo',
     query: `?debug-perf&mode=explo&body=earth&date=${GPU_SCENE_DATE}`,
-    measured: { drawCalls: 44, triangles: 349_533, programs: 20 },
-    measuredOn: '2026-10-28',
-    ceiling: { drawCalls: 51, triangles: 400_000, programs: 25 },
+    measured: { drawCalls: 33, triangles: 293_393, programs: 18 },
+    measuredOn: '2026-12-29',
+    ceiling: { drawCalls: 38, triangles: 338_000, programs: 25 },
   },
 ];

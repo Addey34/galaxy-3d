@@ -193,9 +193,11 @@ describe('couverture déclarée par source', () => {
           missing.push(`${name} (${source}${parentName ? ', relatif' : ''})`);
       }
     }
-    // L'écart de ces six lunes se mesure à des observations ; les dernières sont du 28 août 1993, du 11 février 2019, du 12 février 2021, du 5 novembre 2023, du 5 avril 2025 et du 5 décembre 2017. La fiche le dit (`position.error.publishedOutside`).
+    // Daphnis : le JPL ne sert plus ses positions après le 16 janvier 2018, il n'y a donc rien à quoi mesurer le repli d'aujourd'hui.
+    // L'écart des six autres se mesure à des observations ; les dernières sont du 28 août 1993, du 11 février 2019, du 12 février 2021, du 5 novembre 2023, du 5 avril 2025 et du 5 décembre 2017. La fiche le dit (`position.error.publishedOutside`).
     expect(missing.sort()).toEqual([
       'dactyl (kepler, relatif)',
+      'daphnis (kepler, relatif)',
       'mk2 (kepler, relatif)',
       'queta (kepler, relatif)',
       'selam (kepler, relatif)',

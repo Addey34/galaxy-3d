@@ -6,26 +6,104 @@
     "moon": 0.19159,
     "phobos": 0.12734,
     "deimos": 0.11954,
+    "metis": 1.01499,
+    "adrastea": 1.0059,
     "amalthea": 0.3043,
+    "thebe": 0.99258,
     "io": 1.19295,
     "europa": 1.09858,
     "ganymede": 2.93762,
     "callisto": 1.9707,
+    "themisto": 0.98578,
+    "leda": 0.98311,
     "himalia": 0.98629,
+    "lysithea": 1.01499,
+    "elara": 0.98629,
+    "dia": 0.98578,
+    "harpalyke": 0.98578,
+    "praxidike": 0.98578,
+    "ananke": 1.01499,
+    "iocaste": 0.98578,
+    "chaldene": 0.98578,
+    "isonoe": 0.98578,
+    "erinome": 0.98578,
+    "taygete": 0.98578,
+    "carme": 1.01499,
+    "kalyke": 0.98578,
+    "pasiphae": 1.0059,
+    "megaclite": 0.98578,
+    "sinope": 0.99258,
+    "callirrhoe": 0.98578,
+    "pan": 0.99937,
+    "atlas-moon": 0.99508,
+    "prometheus": 0.99937,
+    "pandora": 0.99564,
+    "epimetheus": 0.99508,
+    "janus": 0.99826,
     "enceladus": 3.48807,
+    "telesto": 0.99426,
+    "calypso": 0.99426,
+    "helene": 0.99564,
     "rhea": 2.19463,
     "mimas": 1.60765,
     "tethys": 2.02549,
     "dione": 1.57308,
     "hyperion": 0.24107,
+    "kiviuq": 1.01499,
+    "ijiraq": 1.01499,
+    "phoebe": 0.34815,
+    "paaliaq": 1.01499,
+    "skathi": 1.01499,
+    "albiorix": 1.01499,
+    "erriapus": 1.01499,
+    "siarnaq": 1.01499,
+    "tarvos": 1.01499,
+    "mundilfari": 1.01499,
+    "narvi": 1.01499,
+    "suttungr": 1.01499,
+    "thrymr": 1.01499,
+    "ymir": 1.01499,
+    "cordelia": 0.98311,
+    "ophelia": 0.98311,
+    "bianca": 0.98311,
+    "cressida": 0.98311,
+    "desdemona": 1.01147,
+    "juliet": 1.01147,
+    "portia": 0.98311,
+    "rosalind": 0.98311,
+    "cupid": 0.98311,
+    "belinda": 0.98311,
+    "perdita": 0.98311,
+    "puck": 1.0059,
+    "mab": 1.0059,
     "miranda": 0.193,
     "ariel": 0.24762,
     "umbriel": 0.1919,
     "titania": 0.19209,
     "oberon": 0.19185,
+    "francisco": 0.98578,
+    "caliban": 0.98578,
+    "stephano": 0.98578,
+    "trinculo": 0.98578,
+    "sycorax": 0.98578,
+    "margaret": 0.98578,
+    "prospero": 0.98578,
+    "setebos": 0.98578,
+    "ferdinand": 0.98578,
+    "naiad": 0.98311,
+    "thalassa": 0.99588,
+    "despina": 0.99588,
+    "galatea": 1.01147,
+    "larissa": 0.99588,
+    "hippocamp": 1.0059,
     "triton": 1.07765,
     "proteus": 0.19274,
     "nereid": 1.00989,
+    "halimede": 0.98578,
+    "sao": 0.98578,
+    "laomedeia": 0.98578,
+    "psamathe": 0.98578,
+    "neso": 0.98578,
     "ceres": 0.18821,
     "vesta": 2.26157,
     "pallas": 0.19232,
@@ -88,26 +166,104 @@
     "moon": 0.12,
     "phobos": 0.07,
     "deimos": 0.08,
+    "metis": 0.06,
+    "adrastea": 0.1,
     "amalthea": 0.09,
+    "thebe": 0.05,
     "io": 0.62,
     "europa": 0.68,
     "ganymede": 0.44,
     "callisto": 0.19,
+    "themisto": 0.04,
+    "leda": 0.07,
     "himalia": 0.03,
+    "lysithea": 0.06,
+    "elara": 0.03,
+    "dia": 0.04,
+    "harpalyke": 0.04,
+    "praxidike": 0.04,
+    "ananke": 0.06,
+    "iocaste": 0.04,
+    "chaldene": 0.04,
+    "isonoe": 0.04,
+    "erinome": 0.04,
+    "taygete": 0.04,
+    "carme": 0.06,
+    "kalyke": 0.04,
+    "pasiphae": 0.1,
+    "megaclite": 0.04,
+    "sinope": 0.05,
+    "callirrhoe": 0.04,
+    "pan": 0.5,
+    "atlas-moon": 0.8,
+    "prometheus": 0.5,
+    "pandora": 0.7,
+    "epimetheus": 0.8,
+    "janus": 0.9,
     "enceladus": 1,
+    "telesto": 1,
+    "calypso": 1,
+    "helene": 0.7,
     "rhea": 0.7,
     "mimas": 0.6,
     "tethys": 0.8,
     "dione": 0.7,
     "hyperion": 0.3,
+    "kiviuq": 0.06,
+    "ijiraq": 0.06,
+    "phoebe": 0.08,
+    "paaliaq": 0.06,
+    "skathi": 0.06,
+    "albiorix": 0.06,
+    "erriapus": 0.06,
+    "siarnaq": 0.06,
+    "tarvos": 0.06,
+    "mundilfari": 0.06,
+    "narvi": 0.06,
+    "suttungr": 0.06,
+    "thrymr": 0.06,
+    "ymir": 0.06,
+    "cordelia": 0.07,
+    "ophelia": 0.07,
+    "bianca": 0.07,
+    "cressida": 0.07,
+    "desdemona": 0.08,
+    "juliet": 0.08,
+    "portia": 0.07,
+    "rosalind": 0.07,
+    "cupid": 0.07,
+    "belinda": 0.07,
+    "perdita": 0.07,
+    "puck": 0.1,
+    "mab": 0.1,
     "miranda": 0.32,
     "ariel": 0.39,
     "umbriel": 0.21,
     "titania": 0.27,
     "oberon": 0.23,
+    "francisco": 0.04,
+    "caliban": 0.04,
+    "stephano": 0.04,
+    "trinculo": 0.04,
+    "sycorax": 0.04,
+    "margaret": 0.04,
+    "prospero": 0.04,
+    "setebos": 0.04,
+    "ferdinand": 0.04,
+    "naiad": 0.07,
+    "thalassa": 0.09,
+    "despina": 0.09,
+    "galatea": 0.08,
+    "larissa": 0.09,
+    "hippocamp": 0.1,
     "triton": 0.72,
     "proteus": 0.1,
     "nereid": 0.16,
+    "halimede": 0.04,
+    "sao": 0.04,
+    "laomedeia": 0.04,
+    "psamathe": 0.04,
+    "neso": 0.04,
     "ceres": 0.09,
     "vesta": 0.4228,
     "pallas": 0.155,
@@ -251,6 +407,28 @@
       "reason": "atmosphère (pression de surface « >>1000 bars », NSSDCA) : l'albédo publié est celui du disque entier, nuages et brumes compris, pas celui de la surface que porte la texture"
     },
     {
+      "body": "metis",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.metis.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "adrastea",
+      "rule": "plain",
+      "albedo": 0.1,
+      "source": {
+        "path": "nssdcaSatellites.adrastea.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.04971,
+      "gain": 1.0059
+    },
+    {
       "body": "amalthea",
       "rule": "texture",
       "albedo": 0.09,
@@ -261,6 +439,17 @@
       "texture": "public/assets/textures/amalthea/amalthea_surface__stooke_v3_1k.jpg",
       "textureMeanLuminance": 0.14788,
       "gain": 0.3043
+    },
+    {
+      "body": "thebe",
+      "rule": "plain",
+      "albedo": 0.05,
+      "source": {
+        "path": "nssdcaSatellites.thebe.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02519,
+      "gain": 0.99258
     },
     {
       "body": "io",
@@ -311,6 +500,34 @@
       "gain": 1.9707
     },
     {
+      "body": "themisto",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.themisto.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "leda",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.leda.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "ersa",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
       "body": "himalia",
       "rule": "plain",
       "albedo": 0.03,
@@ -322,10 +539,461 @@
       "gain": 0.98629
     },
     {
+      "body": "pandia",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "lysithea",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.lysithea.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "elara",
+      "rule": "plain",
+      "albedo": 0.03,
+      "source": {
+        "path": "nssdcaSatellites.elara.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.01521,
+      "gain": 0.98629
+    },
+    {
+      "body": "dia",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.dia.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "carpo",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "valetudo",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "euporie",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "eupheme",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "mneme",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "euanthe",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "harpalyke",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.harpalyke.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "orthosie",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "helike",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "praxidike",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.praxidike.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "thelxinoe",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "thyone",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "ananke",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.ananke.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "iocaste",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.iocaste.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "hermippe",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "philophrosyne",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "pasithee",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "eurydome",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "chaldene",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.chaldene.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "isonoe",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.isonoe.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "kallichore",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "erinome",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.erinome.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "kale",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "eirene",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "aitne",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "eukelade",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "arche",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "taygete",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.taygete.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "carme",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.carme.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "herse",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "kalyke",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.kalyke.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "hegemone",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "pasiphae",
+      "rule": "plain",
+      "albedo": 0.1,
+      "source": {
+        "path": "nssdcaSatellites.pasiphae.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.04971,
+      "gain": 1.0059
+    },
+    {
+      "body": "sponde",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "megaclite",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.megaclite.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "cyllene",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "sinope",
+      "rule": "plain",
+      "albedo": 0.05,
+      "source": {
+        "path": "nssdcaSatellites.sinope.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02519,
+      "gain": 0.99258
+    },
+    {
+      "body": "aoede",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "autonoe",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "callirrhoe",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.callirrhoe.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "kore",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
       "body": "saturn",
       "rule": "excluded",
       "exclusion": "atmosphere",
       "reason": "atmosphère (pression de surface « >>1000 bars », NSSDCA) : l'albédo publié est celui du disque entier, nuages et brumes compris, pas celui de la surface que porte la texture"
+    },
+    {
+      "body": "pan",
+      "rule": "plain",
+      "albedo": 0.5,
+      "source": {
+        "path": "nssdcaSatellites.pan.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.25016,
+      "gain": 0.99937
+    },
+    {
+      "body": "daphnis",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "atlas-moon",
+      "rule": "plain",
+      "albedo": 0.8,
+      "source": {
+        "path": "nssdcaSatellites.atlas-moon.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.40198,
+      "gain": 0.99508
+    },
+    {
+      "body": "prometheus",
+      "rule": "plain",
+      "albedo": 0.5,
+      "source": {
+        "path": "nssdcaSatellites.prometheus.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.25016,
+      "gain": 0.99937
+    },
+    {
+      "body": "pandora",
+      "rule": "plain",
+      "albedo": 0.7,
+      "source": {
+        "path": "nssdcaSatellites.pandora.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.35153,
+      "gain": 0.99564
+    },
+    {
+      "body": "epimetheus",
+      "rule": "plain",
+      "albedo": 0.8,
+      "source": {
+        "path": "nssdcaSatellites.epimetheus.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.40198,
+      "gain": 0.99508
+    },
+    {
+      "body": "janus",
+      "rule": "plain",
+      "albedo": 0.9,
+      "source": {
+        "path": "nssdcaSatellites.janus.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.45079,
+      "gain": 0.99826
+    },
+    {
+      "body": "aegaeon",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "methone",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "anthe",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "pallene",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
     },
     {
       "body": "enceladus",
@@ -338,6 +1006,45 @@
       "texture": "public/assets/textures/enceladus/enceladus_surface_1k.jpg",
       "textureMeanLuminance": 0.14335,
       "gain": 3.48807
+    },
+    {
+      "body": "telesto",
+      "rule": "plain",
+      "albedo": 1,
+      "source": {
+        "path": "nssdcaSatellites.telesto.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.50289,
+      "gain": 0.99426
+    },
+    {
+      "body": "calypso",
+      "rule": "plain",
+      "albedo": 1,
+      "source": {
+        "path": "nssdcaSatellites.calypso.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.50289,
+      "gain": 0.99426
+    },
+    {
+      "body": "helene",
+      "rule": "plain",
+      "albedo": 0.7,
+      "source": {
+        "path": "nssdcaSatellites.helene.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.35153,
+      "gain": 0.99564
+    },
+    {
+      "body": "polydeuces",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
     },
     {
       "body": "rhea",
@@ -422,10 +1129,464 @@
       "gain": 0.24107
     },
     {
+      "body": "kiviuq",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.kiviuq.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "ijiraq",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.ijiraq.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "phoebe",
+      "rule": "texture",
+      "albedo": 0.08,
+      "source": {
+        "path": "nssdcaSatellites.phoebe.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "texture": "public/assets/textures/phoebe/phoebe_surface_1k.jpg",
+      "textureMeanLuminance": 0.11489,
+      "gain": 0.34815
+    },
+    {
+      "body": "paaliaq",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.paaliaq.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "skathi",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.skathi.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "albiorix",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.albiorix.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "bebhionn",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "erriapus",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.erriapus.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "skoll",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "tarqeq",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "siarnaq",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.siarnaq.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "tarvos",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.tarvos.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "hyrrokkin",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "greip",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "mundilfari",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.mundilfari.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "gridr",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "bergelmir",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "jarnsaxa",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "narvi",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.narvi.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "suttungr",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.suttungr.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "hati",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "eggther",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "farbauti",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "thrymr",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.thrymr.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "bestla",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "angrboda",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "aegir",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "beli",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "gerd",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "gunnlod",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "skrymir",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "alvaldi",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "kari",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "geirrod",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "fenrir",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "surtur",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "loge",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "ymir",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "nssdcaSatellites.ymir.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+      },
+      "tintLuminance": 0.02956,
+      "gain": 1.01499
+    },
+    {
+      "body": "thiazzi",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "fornjot",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
       "body": "uranus",
       "rule": "excluded",
       "exclusion": "atmosphere",
       "reason": "atmosphère (pression de surface « >>1000 bars », NSSDCA) : l'albédo publié est celui du disque entier, nuages et brumes compris, pas celui de la surface que porte la texture"
+    },
+    {
+      "body": "cordelia",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.cordelia.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "ophelia",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.ophelia.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "bianca",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.bianca.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "cressida",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.cressida.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "desdemona",
+      "rule": "plain",
+      "albedo": 0.08,
+      "source": {
+        "path": "nssdcaSatellites.desdemona.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.03955,
+      "gain": 1.01147
+    },
+    {
+      "body": "juliet",
+      "rule": "plain",
+      "albedo": 0.08,
+      "source": {
+        "path": "nssdcaSatellites.juliet.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.03955,
+      "gain": 1.01147
+    },
+    {
+      "body": "portia",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.portia.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "rosalind",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.rosalind.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "cupid",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.cupid.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "belinda",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.belinda.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "perdita",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.perdita.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "puck",
+      "rule": "plain",
+      "albedo": 0.1,
+      "source": {
+        "path": "nssdcaSatellites.puck.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.04971,
+      "gain": 1.0059
+    },
+    {
+      "body": "mab",
+      "rule": "plain",
+      "albedo": 0.1,
+      "source": {
+        "path": "nssdcaSatellites.mab.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.04971,
+      "gain": 1.0059
     },
     {
       "body": "miranda",
@@ -488,10 +1649,175 @@
       "gain": 0.19185
     },
     {
+      "body": "francisco",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.francisco.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "caliban",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.caliban.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "stephano",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.stephano.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "trinculo",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.trinculo.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "sycorax",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.sycorax.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "margaret",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.margaret.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "prospero",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.prospero.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "setebos",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.setebos.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "ferdinand",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.ferdinand.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
       "body": "neptune",
       "rule": "excluded",
       "exclusion": "atmosphere",
       "reason": "atmosphère (pression de surface « >>1000 bars », NSSDCA) : l'albédo publié est celui du disque entier, nuages et brumes compris, pas celui de la surface que porte la texture"
+    },
+    {
+      "body": "naiad",
+      "rule": "plain",
+      "albedo": 0.07,
+      "source": {
+        "path": "nssdcaSatellites.naiad.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.0356,
+      "gain": 0.98311
+    },
+    {
+      "body": "thalassa",
+      "rule": "plain",
+      "albedo": 0.09,
+      "source": {
+        "path": "nssdcaSatellites.thalassa.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.04519,
+      "gain": 0.99588
+    },
+    {
+      "body": "despina",
+      "rule": "plain",
+      "albedo": 0.09,
+      "source": {
+        "path": "nssdcaSatellites.despina.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.04519,
+      "gain": 0.99588
+    },
+    {
+      "body": "galatea",
+      "rule": "plain",
+      "albedo": 0.08,
+      "source": {
+        "path": "nssdcaSatellites.galatea.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.03955,
+      "gain": 1.01147
+    },
+    {
+      "body": "larissa",
+      "rule": "plain",
+      "albedo": 0.09,
+      "source": {
+        "path": "nssdcaSatellites.larissa.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.04519,
+      "gain": 0.99588
+    },
+    {
+      "body": "hippocamp",
+      "rule": "plain",
+      "albedo": 0.1,
+      "source": {
+        "path": "nssdcaSatellites.hippocamp.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.04971,
+      "gain": 1.0059
     },
     {
       "body": "triton",
@@ -531,6 +1857,61 @@
       },
       "tintLuminance": 0.07922,
       "gain": 1.00989
+    },
+    {
+      "body": "halimede",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.halimede.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "sao",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.sao.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "laomedeia",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.laomedeia.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "psamathe",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.psamathe.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "neso",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.neso.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
     },
     {
       "body": "ceres",

@@ -8,6 +8,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { APP_SETTINGS, TEXTURE_SETTINGS } from '@/config/engine';
 import { flattenBodies } from '@/config/catalog';
 import { measuredRing } from '@/config/measuredRing';
+import { RING_STRUCTURES } from '@/config/ringStructures';
 
 /**
  * LES ANNEAUX DE SATURNE DANS LA SCÈNE : posés une fois, sur l'anneau ET sur le globe qu'ils ombrent, libérés avec le
@@ -191,10 +192,47 @@ describe('anneaux denses', () => {
     obj.dispose();
   });
 
+  it('l’anneau d’Adams, large de 15 km, tient dans le polygone qui porte le disque de Neptune', () => {
+    const obj = make('neptune');
+    const { outerRadius, thetaSegments } = (
+      layer(obj, 'ring').geometry as THREE.RingGeometry
+    ).parameters;
+    const { planetRadiusKm, bands } = RING_STRUCTURES['neptune']!;
+    const kmPerUnit = planetRadiusKm / bodies.get('neptune')!.radius;
+    expect(
+      outerRadius * kmPerUnit * Math.cos(Math.PI / thetaSegments)
+    ).toBeGreaterThan(bands.at(-1)!.outerKm);
+    obj.dispose();
+  });
+
+  it('Neptune : les arcs tournent avec la date, et n’existent pas avant leur découverte', async () => {
+    const obj = make('neptune');
+    await load(obj);
+    const arcs = compile(layer(obj, 'ring')).uniforms['uDenseArcs']!
+      .value as THREE.Vector4[];
+    const at = (iso: string): THREE.Vector4[] => {
+      obj.denseRing!.setDate(new Date(iso));
+      obj.denseRing!.update();
+      return arcs.map((arc) => arc.clone());
+    };
+    const noon = at('2026-12-29T12:00:00Z');
+    const later = at('2026-12-29T13:00:00Z');
+    const angle = (a: THREE.Vector4, b: THREE.Vector4): number =>
+      THREE.MathUtils.radToDeg(Math.acos(a.x * b.x + a.y * b.y));
+    expect(noon).toHaveLength(2);
+    expect(angle(noon[0]!, later[0]!)).toBeCloseTo(820.11178 / 24, 2);
+    expect(angle(noon[0]!, noon[1]!)).toBeCloseTo(10.7, 3);
+    expect(noon.every((arc) => arc.z < 1)).toBe(true);
+    // Un cosinus plus grand que 1 : aucun point de l'anneau n'y est.
+    expect(at('1980-01-01T00:00:00Z').every((arc) => arc.z > 1)).toBe(true);
+    obj.dispose();
+  });
+
   it('ajoute la lumière d’un anneau presque transparent au lieu de la multiplier par son opacité', async () => {
     for (const [name, faint] of [
       ['haumea', false],
       ['quaoar', true],
+      ['neptune', true],
     ] as const) {
       const obj = make(name);
       await load(obj);

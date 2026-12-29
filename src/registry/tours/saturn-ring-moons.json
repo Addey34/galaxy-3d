@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "saturn-ring-moons",
+  "title": {
+    "en": "The small moons of Saturn’s rings",
+    "fr": "Les petites lunes des anneaux de Saturne",
+    "es": "Las pequeñas lunas de los anillos de Saturno",
+    "pt-BR": "As pequenas luas dos anéis de Saturno"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2017-01-16T01:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "pan",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "January 2017, while Cassini was exploring Saturn. Pan lives inside the rings. This moon, 28 km across, keeps open a gap 325 km wide, the Encke Gap, where it goes round Saturn in 13.8 hours. Cassini’s pictures show it shaped like a flying saucer, with a ridge all around its equator; Galaxy draws only its three measured dimensions.",
+        "fr": "Janvier 2017, quand Cassini explorait Saturne. Pan vit dans les anneaux. Cette lune de 28 km de large garde ouvert un vide de 325 km, la division d’Encke, où elle fait le tour de Saturne en 13,8 heures. Les images de Cassini la montrent en forme de soucoupe volante, avec un bourrelet tout autour de l’équateur ; Galaxy ne dessine que ses trois dimensions mesurées.",
+        "es": "Enero de 2017, cuando la Cassini exploraba Saturno. Pan vive dentro de los anillos. Esta luna de 28 km de ancho mantiene abierto un hueco de 325 km, la división de Encke, donde da la vuelta a Saturno en 13,8 horas. Las imágenes de la Cassini la muestran con forma de platillo volante, con un reborde alrededor de todo el ecuador; Galaxy solo dibuja sus tres dimensiones medidas.",
+        "pt-BR": "Janeiro de 2017, quando a Cassini explorava Saturno. Pan vive dentro dos anéis. Esta lua de 28 km de largura mantém aberta uma lacuna de 325 km, a divisão de Encke, onde dá a volta a Saturno em 13,8 horas. As imagens da Cassini a mostram em forma de disco voador, com uma borda ao redor de todo o equador; o Galaxy desenha apenas as suas três dimensões medidas."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "daphnis",
+      "distanceRadii": 8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Daphnis, 7.7 km across, found by Cassini in 2005. Its gravity is tiny, yet it raises waves on the two edges of its own gap, the Keeler Gap: ahead of it on the inner edge, behind it on the outer edge. Galaxy shows the moon in its place, not the waves.",
+        "fr": "Daphnis, 7,7 km de large, trouvée par Cassini en 2005. Sa gravité est minuscule, et pourtant elle soulève des vagues sur les deux bords de son propre vide, la division de Keeler : devant elle sur le bord intérieur, derrière elle sur le bord extérieur. Galaxy montre la lune à sa place, pas les vagues.",
+        "es": "Daphnis, de 7,7 km de ancho, hallada por la Cassini en 2005. Su gravedad es minúscula, y sin embargo levanta olas en los dos bordes de su propio hueco, la división de Keeler: por delante en el borde interior, por detrás en el borde exterior. Galaxy muestra la luna en su sitio, no las olas.",
+        "pt-BR": "Daphnis, com 7,7 km de largura, encontrada pela Cassini em 2005. Sua gravidade é minúscula, e ainda assim ela levanta ondas nas duas bordas da sua própria lacuna, a divisão de Keeler: à frente dela na borda interna, atrás dela na borda externa. O Galaxy mostra a lua no seu lugar, não as ondas."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "prometheus",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Prometheus, 86 km across, skirts the inner side of the thin F ring and holds it in place. Pandora, 81 km, passes on the other side and disturbs it. Both were found by the Voyager 1 team in October 1980.",
+        "fr": "Prométhée, 86 km de large, longe le côté intérieur du mince anneau F et le maintient en place. Pandore, 81 km, passe de l’autre côté et le dérange. Toutes deux ont été trouvées par l’équipe de Voyager 1 en octobre 1980.",
+        "es": "Prometeo, de 86 km de ancho, recorre el lado interior del fino anillo F y lo mantiene en su sitio. Pandora, de 81 km, pasa por el otro lado y lo perturba. Ambas fueron halladas por el equipo de la Voyager 1 en octubre de 1980.",
+        "pt-BR": "Prometeu, com 86 km de largura, percorre o lado interno do fino anel F e o mantém no lugar. Pandora, com 81 km, passa do outro lado e o perturba. As duas foram encontradas pela equipe da Voyager 1 em outubro de 1980."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2030-01-25T01:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "janus",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 January 2030. Janus and Epimetheus share almost the same orbit, one of them about 50 km farther out. The inner one, faster, catches up with the other about every four years; when they come close, they swap orbits and move apart again without ever touching. That is what is happening on this date: the two moons are 10,500 km apart, and Janus is passing from the outer orbit to the inner one.",
+        "fr": "25 janvier 2030. Janus et Épiméthée partagent presque la même orbite, l’une étant environ 50 km plus loin que l’autre. Celle de l’intérieur, plus rapide, rattrape l’autre tous les quatre ans environ ; quand elles se rapprochent, elles échangent leurs orbites et s’éloignent de nouveau, sans jamais se toucher. C’est ce qui se passe à cette date : les deux lunes sont à 10 500 km l’une de l’autre, et Janus passe de l’orbite extérieure à l’orbite intérieure.",
+        "es": "25 de enero de 2030. Jano y Epimeteo comparten casi la misma órbita, una de ellas unos 50 km más lejos que la otra. La de dentro, más rápida, alcanza a la otra cada cuatro años más o menos; cuando se acercan, intercambian sus órbitas y se alejan de nuevo sin tocarse nunca. Es lo que ocurre en esta fecha: las dos lunas están a 10 500 km una de otra, y Jano pasa de la órbita exterior a la interior.",
+        "pt-BR": "25 de janeiro de 2030. Jano e Epimeteu partilham quase a mesma órbita, uma delas cerca de 50 km mais longe que a outra. A de dentro, mais rápida, alcança a outra mais ou menos a cada quatro anos; quando se aproximam, elas trocam de órbita e se afastam de novo, sem nunca se tocar. É o que acontece nesta data: as duas luas estão a 10 500 km uma da outra, e Jano passa da órbita externa para a interna."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "telesto",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Telesto, 25 km across, never leaves Tethys, a far larger moon: it runs on the same orbit, about 60 degrees ahead. Calypso does the same 60 degrees behind. They are to Tethys what the Trojan asteroids are to Jupiter.",
+        "fr": "Télesto, 25 km de large, ne quitte jamais Téthys, une lune bien plus grosse : elle court sur la même orbite, environ 60 degrés devant. Calypso fait de même 60 degrés derrière. Elles sont à Téthys ce que les astéroïdes troyens sont à Jupiter.",
+        "es": "Telesto, de 25 km de ancho, nunca se separa de Tetis, una luna mucho mayor: corre por la misma órbita, unos 60 grados por delante. Calipso hace lo mismo 60 grados por detrás. Son a Tetis lo que los asteroides troyanos son a Júpiter.",
+        "pt-BR": "Telesto, com 25 km de largura, nunca deixa Tétis, uma lua muito maior: corre pela mesma órbita, cerca de 60 graus à frente. Calipso faz o mesmo 60 graus atrás. Elas são para Tétis o que os asteroides troianos são para Júpiter."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "phoebe",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Far from the rings, Phoebe: 213 km across, dark, sending back only 6 % of the light. It goes round Saturn backwards in 550 days, 11 to 15 million km away. It is probably a captured body. Cassini chose its route to Saturn in order to fly past it, in 2004.",
+        "fr": "Loin des anneaux, Phœbé : 213 km de large, sombre, elle ne renvoie que 6 % de la lumière. Elle fait le tour de Saturne à l’envers en 550 jours, à une distance de 11 à 15 millions de km. C’est probablement un astre capturé. Cassini a choisi sa route vers Saturne pour passer près d’elle, en 2004.",
+        "es": "Lejos de los anillos, Febe: 213 km de ancho, oscura, solo devuelve el 6 % de la luz. Da la vuelta a Saturno al revés en 550 días, a una distancia de 11 a 15 millones de km. Probablemente es un cuerpo capturado. La Cassini eligió su ruta hacia Saturno para pasar cerca de ella, en 2004.",
+        "pt-BR": "Longe dos anéis, Febe: 213 km de largura, escura, devolve apenas 6 % da luz. Dá a volta a Saturno ao contrário em 550 dias, a uma distância de 11 a 15 milhões de km. É provavelmente um corpo capturado. A Cassini escolheu a sua rota até Saturno para passar perto dela, em 2004."
+      }
+    }
+  ]
+}

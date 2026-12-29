@@ -19,9 +19,12 @@ import type { LocalizedText } from '../types';
 import { lateOwner } from '../../scripts/lib/startup-manifest.mjs';
 import { clientFactSnapshot } from './clientFactSnapshot';
 import {
+  KM_PER_AU,
+  isCompanion,
   lateWorlds,
   onlyBodies,
   startupRecord,
+  tightestMoon,
   type LateWorld,
   type WorldRecord,
 } from './lateWorlds';
@@ -52,6 +55,10 @@ export const SERVER_ONLY_FIELDS: readonly string[] = [
 
 type FullRecord = WorldRecord &
   TraitRecord & {
+    readonly facts?: {
+      readonly radiusKm?: { readonly value?: unknown };
+      readonly distanceAU?: { readonly value?: number | { $km?: number } };
+    };
     readonly config?: Record<string, unknown>;
     readonly elements?: Record<string, unknown>;
   };
@@ -86,6 +93,30 @@ export function readRegistry(root: string): Registry {
   };
 }
 
+const orbitOf = (record: FullRecord) =>
+  record.config?.relativeOrbitalElements as
+    { semiMajorAxisAU?: number } | undefined;
+
+const radiusOf = (record?: FullRecord): number | undefined => {
+  const value = record?.facts?.radiusKm?.value;
+  return typeof value === 'number' ? value : undefined;
+};
+
+/** Distance (UA) et rayon affiché d'une lune, comme `core/educationalScale.ts` les lit. */
+function educationalMoon(record: FullRecord): [number, number][] {
+  const published = record.facts?.distanceAU?.value;
+  const distanceAU =
+    typeof published === 'number'
+      ? published
+      : published?.$km !== undefined
+        ? published.$km / KM_PER_AU
+        : orbitOf(record)?.semiMajorAxisAU;
+  const radius = record.config?.radius;
+  return distanceAU && typeof radius === 'number'
+    ? [[Number(distanceAU.toPrecision(6)), radius]]
+    : [];
+}
+
 const without = (
   record: object,
   fields: readonly string[]
@@ -97,19 +128,31 @@ const without = (
 const moduleOf = (value: unknown): string =>
   `export default ${JSON.stringify(value)};`;
 
-/** Le registre relu au plus une fois par demi-seconde : chaque fiche transformée le demande, et une construction en a des centaines. */
-const REGISTRY_TTL_MS = 500;
+/**
+ * Le registre et les grandes tables, relus au plus une fois par demi-seconde : chaque fiche transformée et chaque paquet les
+ * demandent, et une construction en a des centaines (44 ms par paquet quand chacun relisait tout).
+ */
+const READ_TTL_MS = 500;
 
 export function worldsPlugin(root: string) {
-  let cached: { at: number; registry: Registry } | null = null;
-  const registryNow = (): Registry => {
+  const recent = new Map<string, { at: number; value: unknown }>();
+  const recently = <T>(key: string, read: () => T): T => {
     const now = Date.now();
-    if (!cached || now - cached.at > REGISTRY_TTL_MS)
-      cached = { at: now, registry: readRegistry(root) };
-    return cached.registry;
+    const known = recent.get(key);
+    if (known && now - known.at <= READ_TTL_MS) return known.value as T;
+    const value = read();
+    // Datée après la lecture : une machine chargée met parfois plus d'une demi-seconde à lire.
+    recent.set(key, { at: Date.now(), value });
+    return value;
   };
+  const registryNow = (): Registry =>
+    recently('registry', () => readRegistry(root));
+  const table = <T>(file: string): T =>
+    recently(file, () => json<T>(root, file));
   const products = (): TraitProduct[] =>
-    jsonFiles(join(root, 'src/registry/products/textures'));
+    recently('products', () =>
+      jsonFiles(join(root, 'src/registry/products/textures'))
+    );
 
   /** Tout ce qu'un monde tardif demande, et les lunes qui entrent avec lui. */
   const packet = (registry: Registry, packetId: string): unknown => {
@@ -118,17 +161,16 @@ export function worldsPlugin(root: string) {
       throw new Error(`monde tardif inconnu : ${packetId}`);
     const ids = new Set(members.map(({ id }) => id));
     const keep = (body: string): boolean => ids.has(body);
-    const albedo = json<{
+    const albedo = table<{
       gains: Record<string, number>;
       albedos: Record<string, number>;
-    }>(root, 'src/config/displayAlbedo.json');
-    const gazetteer = json<{ bodies: Record<string, unknown> }>(
-      root,
+    }>('src/config/displayAlbedo.json');
+    const gazetteer = table<{ bodies: Record<string, unknown> }>(
       'src/config/gazetteerIndex.json'
     );
-    const manifest = json<{
+    const manifest = table<{
       bodies: Record<string, { file: string; center?: string }>;
-    }>(root, 'public/assets/ephemerides/manifest.json');
+    }>('public/assets/ephemerides/manifest.json');
     return {
       records: members.map(({ id }) =>
         without(registry.records.get(id)!, [
@@ -142,7 +184,7 @@ export function worldsPlugin(root: string) {
         keep
       ),
       figures: clientFactSnapshot(
-        json(root, 'src/config/factSources.snapshot.json'),
+        table('src/config/factSources.snapshot.json'),
         rotationBodies([...registry.records.values()]),
         keep
       ),
@@ -158,11 +200,12 @@ export function worldsPlugin(root: string) {
   };
 
   /**
-   * L'index, compact parce qu'une adresse directe l'attend : un groupe par parent et par genre, puis `[id, couleur, nom anglais]` et
-   * les seules langues où le nom change. `config/lateWorlds.ts` le déplie.
+   * L'index, compact parce qu'une adresse directe l'attend : un groupe par parent, par genre et par proximité (`isCompanion`), puis
+   * `[id, couleur, nom anglais]` et les seules langues où le nom change. `config/lateWorlds.ts` le déplie.
    */
   const index = ({ late, records }: Registry): string => {
-    const groups: [string | null, string, unknown[]][] = [];
+    type Group = [string | null, string, 0 | 1, unknown[]];
+    const groups: Group[] = [];
     for (const { id, parent } of late) {
       const record = records.get(id)!;
       const body = (record.config ?? record.elements)!;
@@ -170,13 +213,19 @@ export function worldsPlugin(root: string) {
       const color = body.orbitalColor ?? body.color ?? body.fallbackColor;
       const { en, ...others } = body.displayName as LocalizedText;
       const differ = Object.entries(others).filter(([, name]) => name !== en);
+      const near = isCompanion(
+        orbitOf(record)?.semiMajorAxisAU,
+        parent === null ? undefined : radiusOf(records.get(parent))
+      )
+        ? 1
+        : 0;
       const last = groups.at(-1);
-      const group =
-        last?.[0] === parent && last[1] === kind
+      const group: Group =
+        last?.[0] === parent && last[1] === kind && last[2] === near
           ? last
-          : ([parent, kind, []] satisfies [string | null, string, unknown[]]);
+          : [parent, kind, near, []];
       if (group !== last) groups.push(group);
-      group[2].push([
+      group[3].push([
         id,
         color,
         en,
@@ -250,9 +299,26 @@ export function worldsPlugin(root: string) {
         return JSON.stringify({ order: order.filter((body) => !isLate(body)) });
       }
       if (/\/src\/registry\/entities\/[^/]+\.json$/.test(file)) {
-        const { lateIds } = registryNow();
+        const { lateIds, late, records } = registryNow();
+        const record = startupRecord(
+          without(
+            JSON.parse(code),
+            SERVER_ONLY_FIELDS
+          ) as unknown as FullRecord,
+          lateIds
+        );
+        const moon =
+          typeof record.config?.radius === 'number' &&
+          tightestMoon(
+            record.config.radius,
+            late
+              .filter(({ parent }) => parent === record.id)
+              .flatMap(({ id: child }) => educationalMoon(records.get(child)!))
+          );
         return JSON.stringify(
-          startupRecord(without(JSON.parse(code), SERVER_ONLY_FIELDS), lateIds)
+          moon
+            ? { ...record, config: { ...record.config, tightestMoon: moon } }
+            : record
         );
       }
       if (/\/src\/config\/displayAlbedo\.json$/.test(file)) {

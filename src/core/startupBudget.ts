@@ -440,7 +440,7 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
     chunk: 'denseRing',
     reason:
-      "les anneaux de Saturne et d'Hauméa rendus depuis des mesures (`config/measuredRing`) : profil d'opacité de Voyager 2 (`config/ringProfileSaturn.json`), albédo calé sur Hubble (`config/ringPhotometry`), occultation d'Hauméa, lumière (`core/denseRing`) et nuanceur, importés par `CelestialObject._buildProceduralRing` seulement pour une structure qui déclare `measured`, une fois la rafale du démarrage passée.",
+      "les anneaux de Saturne, de Neptune, d'Hauméa et de Quaoar rendus depuis des mesures (`config/measuredRing`) : profil d'opacité de Voyager 2 (`config/ringProfileSaturn.json`), albédo calé sur Hubble (`config/ringPhotometry`), éclat et arcs de Neptune, occultations d'Hauméa et de Quaoar, lumière (`core/denseRing`) et nuanceur, importés par `CelestialObject._buildProceduralRing` seulement pour une structure qui déclare `measured`, une fois la rafale du démarrage passée.",
   },
   {
     chunk: 'dustRing',

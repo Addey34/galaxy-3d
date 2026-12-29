@@ -1,0 +1,96 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "uranus-small-moons",
+  "title": {
+    "en": "The small moons of Uranus",
+    "fr": "Les petites lunes d’Uranus",
+    "es": "Las pequeñas lunas de Urano",
+    "pt-BR": "As pequenas luas de Urano"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-01T03:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "cordelia",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Cordelia, 40 km across, is the closest known moon of Uranus: once round in 8 hours. It is one of the ten moons found by the Voyager 2 team.",
+        "fr": "Cordélia, 40 km de large, est la plus proche des lunes connues d’Uranus : un tour en 8 heures. C’est l’une des dix lunes trouvées par l’équipe de Voyager 2.",
+        "es": "Cordelia, de 40 km de ancho, es la más cercana de las lunas conocidas de Urano: una vuelta en 8 horas. Es una de las diez lunas halladas por el equipo de la Voyager 2.",
+        "pt-BR": "Cordélia, com 40 km de largura, é a mais próxima das luas conhecidas de Urano: uma volta em 8 horas. É uma das dez luas encontradas pela equipe da Voyager 2."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "uranus",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The brightest ring of Uranus, Epsilon, runs between the orbits of Cordelia and Ophelia. The two moons are its shepherds: their gravity keeps the ring from spreading. It is very dark: here, look for a thin, barely visible ellipse around the planet.",
+        "fr": "L’anneau le plus brillant d’Uranus, Epsilon, court entre les orbites de Cordélia et d’Ophélie. Les deux lunes en sont les bergères : leur gravité empêche l’anneau de s’étaler. Il est très sombre : ici, cherchez une fine ellipse à peine visible autour de la planète.",
+        "es": "El anillo más brillante de Urano, Épsilon, corre entre las órbitas de Cordelia y Ofelia. Las dos lunas son sus pastoras: su gravedad impide que el anillo se extienda. Es muy oscuro: aquí, busca una fina elipse apenas visible alrededor del planeta.",
+        "pt-BR": "O anel mais brilhante de Urano, Épsilon, corre entre as órbitas de Cordélia e Ofélia. As duas luas são as suas pastoras: a gravidade delas impede que o anel se espalhe. Ele é muito escuro: aqui, procure uma fina elipse quase invisível ao redor do planeta."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "puck",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Puck, 162 km across, is the largest of the small inner moons. Voyager 2 spotted it in December 1985, a month before reaching Uranus.",
+        "fr": "Puck, 162 km de large, est la plus grosse des petites lunes intérieures. Voyager 2 l’a repérée en décembre 1985, un mois avant d’arriver à Uranus.",
+        "es": "Puck, de 162 km de ancho, es la mayor de las pequeñas lunas interiores. La Voyager 2 la detectó en diciembre de 1985, un mes antes de llegar a Urano.",
+        "pt-BR": "Puck, com 162 km de largura, é a maior das pequenas luas internas. A Voyager 2 a avistou em dezembro de 1985, um mês antes de chegar a Urano."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mab",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mab, some 24 km across, so small and dark that it went unnoticed in Voyager 2’s pictures until 2003. It travels at the same distance as a very faint ring, called Mu, and may supply its dust. That ring is too transparent to be drawn here.",
+        "fr": "Mab, large de quelque 24 km, si petite et si sombre qu’elle est passée inaperçue sur les images de Voyager 2 jusqu’en 2003. Elle voyage à la même distance qu’un anneau très pâle, appelé Mu, et lui fournit peut-être sa poussière. Cet anneau est trop transparent pour être dessiné ici.",
+        "es": "Mab, de unos 24 km de ancho, tan pequeña y oscura que pasó inadvertida en las imágenes de la Voyager 2 hasta 2003. Viaja a la misma distancia que un anillo muy tenue, llamado Mu, y quizá le suministra su polvo. Ese anillo es demasiado transparente para dibujarlo aquí.",
+        "pt-BR": "Mab, com cerca de 24 km de largura, tão pequena e escura que passou despercebida nas imagens da Voyager 2 até 2003. Ela viaja à mesma distância de um anel muito tênue, chamado Mu, e talvez lhe forneça a poeira. Esse anel é transparente demais para ser desenhado aqui."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sycorax",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Sycorax, far outside: its orbit carries it from 6 to 18 million km from Uranus in 3.5 years, in the direction opposite to that of the planets around the Sun. Judging by its brightness, it is about 150 km across. It is a little red, unlike Setebos and Prospero, two grey moons with similar orbits.",
+        "fr": "Sycorax, loin au-dehors : son orbite la mène de 6 à 18 millions de km d’Uranus en 3,5 ans, dans le sens opposé à celui des planètes autour du Soleil. D’après son éclat, elle mesure environ 150 km de large. Elle est un peu rouge, à la différence de Setebos et de Prospero, deux lunes grises aux orbites semblables.",
+        "es": "Sycorax, muy afuera: su órbita la lleva de 6 a 18 millones de km de Urano en 3,5 años, en sentido opuesto al de los planetas alrededor del Sol. Según su brillo, mide unos 150 km de ancho. Es algo rojiza, a diferencia de Setebos y Prospero, dos lunas grises de órbitas parecidas.",
+        "pt-BR": "Sycorax, bem longe: a sua órbita a leva de 6 a 18 milhões de km de Urano em 3,5 anos, no sentido oposto ao dos planetas ao redor do Sol. Pelo seu brilho, mede cerca de 150 km de largura. É um pouco avermelhada, ao contrário de Setebos e Prospero, duas luas cinzentas de órbitas parecidas."
+      }
+    }
+  ]
+}

@@ -110,6 +110,29 @@ describe('le corpus réel', () => {
       expect(labels.has(p.feature.type), p.feature.type).toBe(true);
   });
 
+  it('un lieu sans position publiée le dit, et n’annonce ni centre ni caméra tournée vers lui', () => {
+    const pages = new Map(
+      placePages(inputs, 'fr').map((p) => [p.slug, p.body])
+    );
+    const page = (body: string, name: string) =>
+      pages.get(placeSlug(body, name))!;
+    for (const [body, name] of [
+      ['arrokoth', 'Weeyo Lobus'],
+      ['selam', 'Lewa Lobus'],
+      ['donaldjohanson', 'Afar Lobus'],
+      ['nix', 'Gleti'],
+    ] as const) {
+      expect(page(body, name), name).toContain('ne publie pas de position');
+      expect(page(body, name), name).not.toMatch(/0° N|caméra tournée/);
+    }
+    // Orientation supposée (Dactyle) : la position publiée est dite, la place sur le modèle ne l'est pas.
+    expect(page('dactyl', 'Acmon')).toContain('39° S, 138° est');
+    expect(page('dactyl', 'Acmon')).not.toContain('caméra tournée');
+    // Témoin : un lieu bien placé garde les deux.
+    expect(page('phoebe', 'Jason')).toContain('16,2° N, 42,3° est');
+    expect(page('phoebe', 'Jason')).toContain('caméra tournée vers Jason');
+  });
+
   it('aucune adresse en double', () => {
     const slugs = places.map((p) => placeSlug(p.body, p.feature.name));
     expect(new Set(slugs).size).toBe(slugs.length);

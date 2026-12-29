@@ -10,6 +10,7 @@
  * Le coût d'un monde tardif au démarrage est NUL, pas petit : `lateWorlds.test.ts` ajoute 200 mondes fictifs et compare les
  * modules du démarrage octet par octet.
  */
+import { EDUCATIVE_PARENT_GAP } from '../core/educationalGap';
 
 /** Ce que ce module lit d'une fiche. */
 export interface WorldRecord {
@@ -63,6 +64,19 @@ export function lateWorlds(
   return out;
 }
 
+export const KM_PER_AU = 149_597_870.7;
+/** Au-delà, une lune sort du cadre quand on regarde sa planète. Les lunes des anneaux sont à 2 ou 4 rayons, les irrégulières à plus de 90. */
+export const COMPANION_RADII = 10;
+
+/** Cette lune tourne-t-elle assez près de sa planète pour entrer dans la scène avec elle, sans qu'on la choisisse ? */
+export function isCompanion(
+  semiMajorAxisAU: number | undefined,
+  parentRadiusKm: number | undefined
+): boolean {
+  if (!semiMajorAxisAU || !parentRadiusKm) return false;
+  return semiMajorAxisAU * KM_PER_AU < COMPANION_RADII * parentRadiusKm;
+}
+
 /** La fiche telle que le démarrage la reçoit : sans ses lunes tardives. */
 export function startupRecord<T extends object>(
   record: T,
@@ -91,5 +105,21 @@ export function onlyBodies<T>(
 ): Record<string, T> {
   return Object.fromEntries(
     Object.entries(table).filter(([body]) => keep(body))
+  );
+}
+
+/**
+ * Parmi ces lunes `[distance en UA, rayon affiché]`, celle qui demande le plus d'écartement en mode Éducatif autour d'une planète de ce
+ * rayon affiché : la règle de `core/educationalScale.ts`, jouée d'avance sur les lunes que le démarrage ne charge pas.
+ */
+export function tightestMoon(
+  parentRadius: number,
+  moons: readonly (readonly [number, number])[]
+): readonly [number, number] | undefined {
+  const need = ([distanceAU, radius]: readonly [number, number]): number =>
+    (parentRadius + radius + EDUCATIVE_PARENT_GAP) / Math.sqrt(distanceAU);
+  return moons.reduce<readonly [number, number] | undefined>(
+    (best, moon) => (best && need(best) >= need(moon) ? best : moon),
+    undefined
   );
 }

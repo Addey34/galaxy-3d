@@ -6,6 +6,16 @@
   },
   "add": [
     {
+      "path": "assets/textures/phoebe/phoebe_surface_1k.jpg",
+      "bytes": 73016,
+      "sha256": "d8e3193ac4faec1b3a9f347fd0e9fcf27c008d7b35f4fd585f014ed94de8fa39"
+    },
+    {
+      "path": "assets/textures/phoebe/phoebe_surface_2k.jpg",
+      "bytes": 203200,
+      "sha256": "b13b22cdc8cf93aa2a6a0b479e744c4df80ebc76ec2afb605ed951adc287b8bd"
+    },
+    {
       "path": "assets/textures/jupiter/jupiter_surface__opal_2015a_natural_1k.jpg",
       "bytes": 42548,
       "sha256": "2be2a3ea479a2a44ce1af63c14616f81edd49e4c220c918d10e566773a7617c0"

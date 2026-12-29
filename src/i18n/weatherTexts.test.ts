@@ -66,7 +66,8 @@ describe('textes de la météo et de la palette', () => {
  */
 describe('taille du paquet hors ligne annoncée par la page de confidentialité', () => {
   const manifest = JSON.parse(
-    read('public/assets/ephemerides/manifest.json')
+    // Le bouton prend les mondes du démarrage et ceux qu'on a ouverts : le poids annoncé est celui de départ.
+    read('public/assets/ephemerides/startup/manifest.json')
   ) as { bodies: Record<string, { file: string }> };
   const bytes = Object.values(manifest.bodies).reduce(
     (total, entry) =>

@@ -24,6 +24,7 @@ import {
 import { LOD_UPDATE_INTERVAL } from '@/core/modelLod';
 import { RENDER_SETTINGS } from '@/config/engine';
 import { ATTACHED_SKIES } from '@/components/celestial/skyApproach';
+import { pixelsPerUnitAngle } from '@/core/apparentSize';
 import { SQRT_K } from '@/core/ScaleService';
 import { adaptiveExposureFor, stepAdaptation } from '@/core/adaptiveExposure';
 import { publishedAlbedo } from '@/config/displayAlbedo';
@@ -444,6 +445,13 @@ export class AnimationSystem {
       this._updatablesDirty = false;
     }
 
+    // Dans un casque, l'image de chaque œil a sa propre finesse : rien n'y est retiré.
+    const scale = this.renderer.xr.isPresenting
+      ? Infinity
+      : pixelsPerUnitAngle(
+          this.camera.projectionMatrix.elements[5]!,
+          this.renderer.domElement.height
+        );
     for (const obj of this._updatablesList) {
       // Test de visibilité via le frustum ; la position orbitale est mise à jour même hors-champ
       let visible = true;
@@ -453,6 +461,11 @@ export class AnimationSystem {
         this._tmpSphere.radius =
           ((obj.group.userData['radius'] as number | undefined) ?? 10) * 2;
         visible = this._frustum.intersectsSphere(this._tmpSphere);
+        if (visible)
+          obj.drawAtScale?.(
+            scale,
+            this._bodyWorldPos.distanceTo(this._cameraPos)
+          );
       }
       obj.update(
         delta,

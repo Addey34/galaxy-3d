@@ -115,19 +115,10 @@ describe('pas des satellites : ce qui est refusé, et pourquoi', () => {
     for (const body of underSampledSatellites()) {
       const served = servedMedianRadii(body);
       if (served === null || served <= TARGET_MEDIAN_RADII) continue;
-      // Un écart que le PAS ne porte pas n'est pas un refus de pas. Dimorphos et Menoetius
-      // (2026-10-04) : leur binaire tient la cible (0,19 et 0,14 rayon), et l'écart composé
-      // vient de leur PARENT, dessiné au barycentre du couple ou par une autre solution
-      // qu'Horizons (1 900 et 25 fois l'écart du binaire). Le critère se dérive : binaire
-      // sous la cible ET écart composé plus de dix fois le sien. Les refus déclarés ont un
-      // rapport de l'ordre de un, et restent donc déclarés.
+      // Un écart que le PAS ne porte pas n'est pas un refus de pas : quand le binaire seul tient la cible, le reste vient du PARENT,
+      // dessiné au barycentre du couple ou par une autre solution qu'Horizons (Dimorphos, Menoetius, Déimos, Métis, Thébé, Hippocampe).
       const binary = binaryMedianRadii(body);
-      if (
-        binary !== null &&
-        binary <= TARGET_MEDIAN_RADII &&
-        served > 10 * binary
-      )
-        continue;
+      if (binary !== null && binary <= TARGET_MEDIAN_RADII) continue;
       over.add(body);
     }
     expect([...over].sort()).toEqual([...declared].sort());

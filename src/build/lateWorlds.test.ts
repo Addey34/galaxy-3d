@@ -16,8 +16,18 @@ import {
   startupManifest,
   type EphemerisManifest,
 } from '../../scripts/lib/startup-manifest.mjs';
-import { lateWorlds, startupRecord, type WorldRecord } from './lateWorlds';
+import {
+  COMPANION_RADII,
+  isCompanion,
+  lateWorlds,
+  startupRecord,
+  tightestMoon,
+  type WorldRecord,
+} from './lateWorlds';
 import { worldsPlugin } from './worldsPlugin';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { educationalParentOrbitScale } from '@/core/educationalScale';
+import type { CelestialBodyConfig } from '@/types';
 
 /**
  * UN MONDE TARDIF NE COÛTE RIEN AU DÉMARRAGE, MESURÉ À 200.
@@ -183,6 +193,71 @@ describe('200 mondes tardifs de plus', () => {
     const size = (root: string): number =>
       worldsPlugin(root).load('\0virtual:late-worlds')!.length;
     expect((size(after) - size(before)) / COUNT).toBeLessThan(200);
+  });
+});
+
+describe('isCompanion', () => {
+  const AU = 149_597_870.7;
+
+  it('garde les lunes des anneaux, écarte les irrégulières', () => {
+    // Pan et Télesto autour de Saturne, Puck autour d'Uranus : demi-grands axes et rayons publiés.
+    for (const [km, radius] of [
+      [133_600, 60_268],
+      [294_700, 60_268],
+      [86_000, 25_559],
+    ] as const)
+      expect(isCompanion(km / AU, radius), String(km)).toBe(true);
+    // Phœbé et Himalia, à 215 et 160 rayons.
+    expect(isCompanion(12_929_400 / AU, 60_268)).toBe(false);
+    expect(isCompanion(11_439_000 / AU, 71_492)).toBe(false);
+    expect(isCompanion((COMPANION_RADII * 60_268) / AU, 60_268)).toBe(false);
+  });
+
+  it('ne devine rien sans distance ou sans rayon', () => {
+    expect(isCompanion(undefined, 60_268)).toBe(false);
+    expect(isCompanion(0.001, undefined)).toBe(false);
+  });
+});
+
+describe('tightestMoon', () => {
+  it('garde la lune qui demande le plus d’écartement, pas forcément la plus proche', () => {
+    expect(
+      tightestMoon(0.5, [
+        [0.01, 0.04],
+        [0.0099, 0.001],
+      ])
+    ).toEqual([0.01, 0.04]);
+    expect(tightestMoon(0.5, [])).toBeUndefined();
+  });
+
+  it('donne au démarrage l’écartement Éducatif du catalogue entier, planète par planète', () => {
+    const plugin = worldsPlugin(ROOT);
+    for (const name of PARENTS) {
+      const file = `${ENTITIES}/${name}.json`;
+      const { config } = JSON.parse(
+        plugin.transform(readFileSync(join(ROOT, file), 'utf8'), `/${file}`)!
+      ) as { config: Pick<CelestialBodyConfig, 'tightestMoon'> & Json };
+      const whole = CELESTIAL_CONFIG.bodies[name]!;
+      const atStartup = {
+        ...whole,
+        tightestMoon: config.tightestMoon,
+        satellites: Object.fromEntries(
+          Object.entries(whole.satellites!).filter(([moon]) =>
+            (config['satellites'] as string[]).includes(moon)
+          )
+        ),
+      };
+      const expected = educationalParentOrbitScale(whole);
+      expect(educationalParentOrbitScale(atStartup), name).toBeCloseTo(
+        expected,
+        5
+      );
+      // Témoin : sans ce champ, les lunes reculeraient à l'arrivée d'une plus proche.
+      expect(
+        educationalParentOrbitScale({ ...atStartup, tightestMoon: undefined }),
+        name
+      ).toBeLessThan(expected * 0.95);
+    }
   });
 });
 

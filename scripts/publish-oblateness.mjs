@@ -16,14 +16,24 @@
  * plus proches qu'elle, et elle-même. La masse en kilogrammes de la fiche ne suffit pas : son arrondi et celui de la constante G
  * valent 174 km sur Encelade en deux jours.
  *
- * Tout est LU dans `src/config/factSources.snapshot.json` (`pnpm facts:snapshot`), rien n'est
+ * Les petites lunes intérieures d'Uranus font exception (2026-12-29) : le JPL les place sur des ellipses qui précessent, dont la
+ * distance ne répond pas exactement à la masse publiée d'Uranus. Sous celle-ci, elles manquaient l'échantillon suivant de 260 à
+ * 2 540 km. La masse se MESURE alors sur leur fichier (`massOfFile`), et la lune porte `orbitGmFrom: "file"` : il reste 2 à 40 km.
+ *
+ * Tout le reste est LU dans `src/config/factSources.snapshot.json` (`pnpm facts:snapshot`), rien n'est
  * saisi. Le manifeste et non le catalogue, parce que le catalogue voyage dans le JavaScript du
  * démarrage et que seul le service des éphémérides s'en sert. `--check` ne touche à rien et
  * sort en code 1 si une valeur publiée a dérivé du relevé. Garde : `src/config/moonGravity.test.ts`.
  */
+import { readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as THREE from 'three';
+import {
+  MOON_STEP_FRACTION,
+  propagateOblate,
+} from '../src/core/oblatePropagation.ts';
 import { refreshStartupManifest } from './lib/startup-manifest.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,6 +70,9 @@ export function oblatenessOf(name, snap) {
   };
 }
 
+/** Au millième près, deux lunes partagent une orbite : Hélène tourne avec Dioné, dont la masse compte donc aussi. */
+const SAME_ORBIT = 1.001;
+
 /** La masse autour de laquelle cette lune tourne : sa planète, les lunes intérieures, elle-même ; ou `undefined`. */
 export function orbitGmOf(name, planet, snap) {
   const model = snap.satelliteEphemerides.bodies[planet];
@@ -70,13 +83,81 @@ export function orbitGmOf(name, planet, snap) {
   const inside = Object.keys(orbits).filter(
     (moon) =>
       idOf(moon) in model.moonGmKm3S2 &&
-      orbits[moon].semiMajorAxisKm <= orbits[name].semiMajorAxisKm
+      orbits[moon].semiMajorAxisKm <= orbits[name].semiMajorAxisKm * SAME_ORBIT
   );
   return Number(
     inside
       .reduce((sum, moon) => sum + model.moonGmKm3S2[idOf(moon)], model.gmKm3S2)
       .toPrecision(12)
   );
+}
+
+const KM_PER_AU = 149_597_870.7;
+const OBLIQUITY = (84381.448 / 3600) * (Math.PI / 180);
+/**
+ * Écart relatif à partir duquel un fichier contredit la masse publiée. Mesuré le 2026-12-29 sur les 57 lunes proches : au plus
+ * 1,1e-5 pour celles que le JPL intègre, au moins 5,1e-5 pour les treize d'Uranus. Le seuil est entre les deux groupes.
+ */
+const MASS_TOLERANCE = 3e-5;
+/** Un fichier assez serré pour résoudre l'orbite s'interpole, il ne se propage pas. */
+const MIN_REVOLUTIONS_PER_STEP = 0.3;
+
+/** La masse sous laquelle chaque échantillon retombe sur le suivant, ou celle qu'on lui donne si elle y suffit déjà. */
+function massOfFile(entry, gmKm3S2, planet) {
+  if (!planet?.j4) return gmKm3S2;
+  const { buffer } = new Uint8Array(
+    readFileSync(join(dirname(MANIFEST_PATH), entry.file))
+  );
+  const samples = new Float64Array(buffer);
+  const at = (index, offset) =>
+    new THREE.Vector3().fromArray(samples, 6 * index + offset);
+  const perAu = (gm) => (gm * 86_400 ** 2) / KM_PER_AU ** 3;
+  const r = at(0, 0).length();
+  const period = 2 * Math.PI * Math.sqrt(r ** 3 / perAu(gmKm3S2));
+  if (entry.stepDays / period < MIN_REVOLUTIONS_PER_STEP) return gmKm3S2;
+  const [ra, dec] = [planet.poleRaDeg, planet.poleDecDeg].map(
+    (deg) => (deg * Math.PI) / 180
+  );
+  const [ex, ey, ez] = [
+    Math.cos(dec) * Math.cos(ra),
+    Math.cos(dec) * Math.sin(ra),
+    Math.sin(dec),
+  ];
+  const flat = {
+    j2: planet.j2,
+    j4: planet.j4,
+    radiusAU: planet.radiusKm / KM_PER_AU,
+    pole: {
+      x: ex,
+      y: Math.cos(OBLIQUITY) * ey + Math.sin(OBLIQUITY) * ez,
+      z: Math.cos(OBLIQUITY) * ez - Math.sin(OBLIQUITY) * ey,
+    },
+  };
+  /** Avance médiane de la lune sur l'échantillon suivant, le long de sa route, sur soixante intervalles répartis. */
+  const lead = (factor) => {
+    const miss = Array.from({ length: 60 }, (_, k) => {
+      const index = Math.floor(((k + 0.5) / 60) * (entry.sampleCount - 2));
+      return propagateOblate(
+        at(index, 0),
+        at(index, 3),
+        entry.stepDays,
+        perAu(gmKm3S2 * factor),
+        flat,
+        undefined,
+        undefined,
+        MOON_STEP_FRACTION
+      )
+        .sub(at(index + 1, 0))
+        .dot(at(index + 1, 3).normalize());
+    });
+    return miss.sort((a, b) => a - b)[30];
+  };
+  const slope = (lead(1 + 1e-6) - lead(1)) / 1e-6;
+  let factor = 1 - lead(1) / slope;
+  factor -= lead(factor) / slope;
+  return Math.abs(factor - 1) > MASS_TOLERANCE
+    ? Number((gmKm3S2 * factor).toPrecision(9))
+    : gmKm3S2;
 }
 
 const changed = [];
@@ -89,8 +170,15 @@ for (const [name, entry] of Object.entries(manifest.bodies)) {
   const orbitGm = entry.segmentOf
     ? undefined
     : orbitGmOf(name, entry.center, snapshot);
-  if (orbitGm) entry.orbitGmKm3S2 = orbitGm;
-  else delete entry.orbitGmKm3S2;
+  delete entry.orbitGmFrom;
+  if (orbitGm) {
+    entry.orbitGmKm3S2 = massOfFile(
+      entry,
+      orbitGm,
+      oblatenessOf(entry.center, snapshot)
+    );
+    if (entry.orbitGmKm3S2 !== orbitGm) entry.orbitGmFrom = 'file';
+  } else delete entry.orbitGmKm3S2;
   const after = JSON.stringify([entry.oblateness, entry.orbitGmKm3S2]);
   if (after !== before) changed.push(`${name} : ${before} -> ${after}`);
 }

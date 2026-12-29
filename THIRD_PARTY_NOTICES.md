@@ -13,7 +13,7 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
 1. **Public domain: USGS Astrogeology / NASA-JPL / ESA spacecraft mosaics, NASA and NOAA Earth data.** Derived from
    official global mosaics, no copyright restriction. Bodies: `io`, `europa`, `ganymede`,
    `callisto`, `titan`, `enceladus`, `rhea`, `iapetus`, `triton`, `charon`, `phobos`, `deimos`,
-   `vesta`, `pluto`, `tethys`, `dione`, `ceres`, `bennu`, `mimas`, `miranda`, `ariel`, `titania`, `umbriel`, `oberon`, `tempel-1`, `hartley-2`, `steins`, `arrokoth` (USGS Astrogeology Cassini/Voyager global mosaics, 293m
+   `vesta`, `pluto`, `tethys`, `dione`, `ceres`, `bennu`, `mimas`, `miranda`, `ariel`, `titania`, `umbriel`, `oberon`, `tempel-1`, `hartley-2`, `steins`, `arrokoth`, `phoebe` (USGS Astrogeology Cassini/Voyager global mosaics, 293m
    and 154m/pixel respectively),
    `earth` (surface, clouds, night lights and land/ocean mask from NASA Earth Observatory /
    Visible Earth Blue Marble and Black Marble; relief normal and height maps derived from the
@@ -44,7 +44,11 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    (`urn:nasa:pds:nh_derived:arrokoth_composition`, scan CA05). What the probes never saw is one flat tone,
    the mean of what they saw.
 
-   `donaldjohanson` (same day) has no published map: this project projected seventeen images of NASA Lucy's
+   `phoebe` (since 2026-12-29) carries the global map the Cassini imaging team published in December 2005
+   (NASA/JPL/Space Science Institute, PIA07775), without its title and graduations, with the large-scale
+   shading of the flyby removed. The share Cassini did not photograph is one flat tone, the mean of the rest.
+
+   `donaldjohanson` (since 2026-12-26) has no published map: this project projected seventeen images of NASA Lucy's
    L'LORRI camera (Weaver et al. 2025, `urn:nasa:pds:lucy.llorri:data_donaldjohanson_partially_processed`,
    NASA PDS) onto its shape model, in the mission's own body frame. About a third of its surface was seen;
    the rest is the mean tone.

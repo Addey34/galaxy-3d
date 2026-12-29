@@ -17,6 +17,12 @@
       "$rotationHours": 16.11
     },
     "orbitalColor": "0x647cff",
+    "ring": {
+      "bodyName": "neptune-ring",
+      "innerRadius": 1.6551,
+      "outerRadius": 2.548,
+      "profile": "neptune"
+    },
     "textureResolutions": {
       "surface": [
         "1k"
@@ -54,9 +60,20 @@
     },
     "loadPriority": 10,
     "satellites": [
+      "naiad",
+      "thalassa",
+      "despina",
+      "galatea",
+      "larissa",
+      "hippocamp",
       "triton",
       "proteus",
-      "nereid"
+      "nereid",
+      "halimede",
+      "sao",
+      "laomedeia",
+      "psamathe",
+      "neso"
     ]
   },
   "facts": {

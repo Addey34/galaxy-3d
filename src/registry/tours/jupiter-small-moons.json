@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "jupiter-small-moons",
+  "title": {
+    "en": "Jupiter’s small moons",
+    "fr": "Les petites lunes de Jupiter",
+    "es": "Las pequeñas lunas de Júpiter",
+    "pt-BR": "As pequenas luas de Júpiter"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-01T04:15:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "metis",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Metis, the closest known moon of Jupiter: 43 km across. It goes round the planet in 7.1 hours, faster than Jupiter turns on itself. NASA says it will fall into the planet one day. No map of its ground exists: Galaxy shows it in a plain grey.",
+        "fr": "Métis, la plus proche des lunes connues de Jupiter : 43 km de large. Elle fait le tour de la planète en 7,1 heures, plus vite que Jupiter ne tourne sur elle-même. Un jour, dit la NASA, elle tombera dans la planète. Son sol n’a pas de carte : Galaxy la montre en gris uni.",
+        "es": "Metis, la más cercana de las lunas conocidas de Júpiter: 43 km de ancho. Da la vuelta al planeta en 7,1 horas, más deprisa de lo que Júpiter gira sobre sí mismo. Un día, dice la NASA, caerá en el planeta. No hay mapa de su suelo: Galaxy la muestra en gris uniforme.",
+        "pt-BR": "Métis, a mais próxima das luas conhecidas de Júpiter: 43 km de largura. Dá a volta ao planeta em 7,1 horas, mais depressa do que Júpiter gira sobre si mesmo. Um dia, diz a NASA, ela cairá no planeta. Não há mapa do seu solo: o Galaxy a mostra em cinza uniforme."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "metis",
+      "distanceRadii": 1.8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Jupiter seen from Metis: 68 degrees wide, about 130 full Moons side by side. The planet fills more than a third of the sky from one horizon to the other.",
+        "fr": "Jupiter vue depuis Métis : large de 68 degrés, environ 130 pleines Lunes côte à côte. La planète remplit plus du tiers du ciel, d’un horizon à l’autre.",
+        "es": "Júpiter visto desde Metis: 68 grados de ancho, unas 130 lunas llenas una al lado de otra. El planeta llena más de un tercio del cielo, de un horizonte a otro.",
+        "pt-BR": "Júpiter visto de Métis: 68 graus de largura, cerca de 130 luas cheias lado a lado. O planeta ocupa mais de um terço do céu, de um horizonte ao outro."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "adrastea",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Adrastea, 16 km across, runs along the edge of Jupiter’s main ring. The ring is made of the dust that small impacts knock off Adrastea and Metis. It can only be seen against the light: Jupiter’s card has a box that brightens it.",
+        "fr": "Adrastée, 16 km de large, longe le bord de l’anneau principal de Jupiter. Cet anneau est fait de la poussière que de petits impacts arrachent à Adrastée et à Métis. Il ne se voit qu’à contre-jour : la fiche de Jupiter a une case qui l’éclaircit.",
+        "es": "Adrastea, de 16 km de ancho, recorre el borde del anillo principal de Júpiter. Ese anillo está hecho del polvo que pequeños impactos arrancan a Adrastea y a Metis. Solo se ve a contraluz: la ficha de Júpiter tiene una casilla que lo aclara.",
+        "pt-BR": "Adrasteia, com 16 km de largura, percorre a borda do anel principal de Júpiter. Esse anel é feito da poeira que pequenos impactos arrancam de Adrasteia e de Métis. Ele só é visto contra a luz: a ficha de Júpiter tem uma caixa que o clareia."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "thebe",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Thebe, 99 km across, round Jupiter in 16.2 hours. With Amalthea, it feeds a second ring, wider and even fainter. Galaxy does not draw that one: nobody has published how its dust scatters light.",
+        "fr": "Thébé, 99 km de large, autour de Jupiter en 16,2 heures. Avec Amalthée, elle nourrit un second anneau, plus large et encore plus pâle. Galaxy ne le dessine pas : personne n’a publié la façon dont sa poussière diffuse la lumière.",
+        "es": "Tebe, de 99 km de ancho, alrededor de Júpiter en 16,2 horas. Con Amaltea, alimenta un segundo anillo, más ancho y aún más tenue. Galaxy no lo dibuja: nadie ha publicado cómo su polvo dispersa la luz.",
+        "pt-BR": "Tebe, com 99 km de largura, em torno de Júpiter em 16,2 horas. Com Amalteia, ela alimenta um segundo anel, mais largo e ainda mais tênue. O Galaxy não o desenha: ninguém publicou como a sua poeira espalha a luz."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "himalia",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "A leap outwards: Himalia, 170 km across, some 11.4 million km from Jupiter. It takes 250 days to go round. Leda, Lysithea and Elara follow very similar orbits: all four may be the pieces of one asteroid, captured by Jupiter and broken by a collision.",
+        "fr": "Un bond vers l’extérieur : Himalia, 170 km de large, à quelque 11,4 millions de km de Jupiter. Il lui faut 250 jours pour en faire le tour. Léda, Lysithée et Élara suivent des orbites très semblables : toutes les quatre seraient les morceaux d’un même astéroïde, capturé par Jupiter et brisé par une collision.",
+        "es": "Un salto hacia fuera: Himalia, de 170 km de ancho, a unos 11,4 millones de km de Júpiter. Tarda 250 días en dar la vuelta. Leda, Lisitea y Elara siguen órbitas muy parecidas: las cuatro serían los pedazos de un mismo asteroide, capturado por Júpiter y roto por una colisión.",
+        "pt-BR": "Um salto para fora: Himalia, com 170 km de largura, a cerca de 11,4 milhões de km de Júpiter. Leva 250 dias para dar a volta. Leda, Lisiteia e Elara seguem órbitas muito parecidas: as quatro seriam os pedaços de um mesmo asteroide, capturado por Júpiter e quebrado por uma colisão."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "pasiphae",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Pasiphae goes round the wrong way: against the rotation of Jupiter, in 734 days, on a stretched orbit that carries it from 13 to 33 million km from the planet. Judging by its brightness, it is about 58 km across. Dozens of other small moons travel backwards like it. NASA sees in them fragments of captured asteroids.",
+        "fr": "Pasiphaé tourne à l’envers : dans le sens contraire à la rotation de Jupiter, en 734 jours, sur une orbite étirée qui la mène de 13 à 33 millions de km de la planète. D’après son éclat, elle mesure environ 58 km de large. Des dizaines d’autres petites lunes voyagent à reculons comme elle. La NASA y voit des fragments d’astéroïdes capturés.",
+        "es": "Pasífae gira al revés: en sentido contrario a la rotación de Júpiter, en 734 días, por una órbita alargada que la lleva de 13 a 33 millones de km del planeta. Según su brillo, mide unos 58 km de ancho. Decenas de otras pequeñas lunas viajan hacia atrás como ella. La NASA ve en ellas fragmentos de asteroides capturados.",
+        "pt-BR": "Pasife gira ao contrário: no sentido oposto à rotação de Júpiter, em 734 dias, em uma órbita alongada que a leva de 13 a 33 milhões de km do planeta. Pelo seu brilho, mede cerca de 58 km de largura. Dezenas de outras pequenas luas viajam para trás como ela. A NASA vê nelas fragmentos de asteroides capturados."
+      }
+    }
+  ]
+}

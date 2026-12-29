@@ -32,9 +32,13 @@ import {
 import { KM_PER_AU, SQRT_K } from '@/core/ScaleService';
 import { fitScale, meshVolume, volumeEquivalentRadius } from '@/core/modelFit';
 import { ATLAS_SWATCH_UV, drapeEquirectangular } from '@/core/modelUv';
-import { markGlowOccluder } from '@/components/systems/glowSelection';
+import {
+  markGlowOccluder,
+  occludeGlowAtSize,
+} from '@/components/systems/glowSelection';
 import {
   GEOMETRY_SEGMENTS_HI,
+  SHAPE_PROXY_SEGMENTS,
   createSphereGeometry,
   createColoredOverlayMaterial,
   MODEL_OVERLAY_FADES_WITH_MAGNIFICATION,
@@ -100,6 +104,11 @@ import Logger from '@/utils/Logger';
 import type { DenseRing } from './denseRing';
 import type { DustRing } from './dustRing';
 import type { AnimationSystem } from '@/components/systems/AnimationSystem';
+import {
+  apparentPixels,
+  LIGHT_SPHERE_PIXELS,
+  SMALLEST_DRAWN_PIXELS,
+} from '@/core/apparentSize';
 import { TEXTURE_QUALITY_PIXELS } from '@/components/systems/TextureSystem';
 import type { TextureSystem } from '@/components/systems/TextureSystem';
 import type { PlainSurface } from './imaginedRelief';
@@ -244,6 +253,7 @@ export default class CelestialObject {
   // upload GPU = freeze ponctuel à l'approche). Disposées ensemble dans dispose().
   private _surfaceGeoStd: THREE.BufferGeometry | null = null;
   private _surfaceGeoHi: THREE.BufferGeometry | null = null;
+  private _surfaceGeoLight: THREE.BufferGeometry | null = null;
   // Dernière texture appliquée par clé — évite de re-uploader au GPU une résolution
   // identique (getLODTexture renvoie le même objet depuis le cache).
   private readonly _appliedTextures = new Map<string, THREE.Texture>();
@@ -1287,7 +1297,52 @@ export default class CelestialObject {
    * masquer `group` masquerait leurs orbites et leurs propres corps avec.
    */
   setVisible(visible: boolean): void {
-    this._tiltGroup.visible = visible;
+    this._shown = visible;
+    this._tiltGroup.visible = visible && this._largeEnough;
+  }
+
+  /** Le choix du visiteur, et la taille à l'écran : les deux doivent dire oui. */
+  private _shown = true;
+  private _largeEnough = true;
+
+  /**
+   * Retire du dessin un corps bien plus petit qu'un pixel, anneaux compris, et donne une sphère légère à celui qui n'en couvre que
+   * quelques-uns (`core/apparentSize.ts`).
+   */
+  drawAtScale(pixelsPerUnitAngle: number, distance: number): void {
+    if (this.config.kind === 'star') return;
+    const radius =
+      (this.group.userData['radius'] as number | undefined) ??
+      this.config.radius;
+    const reach = Math.max(
+      this.config.ring?.outerRadius ?? 1,
+      this.config.model?.extentRatio ?? 1
+    );
+    this._largeEnough =
+      apparentPixels(radius * reach, distance, pixelsPerUnitAngle) >=
+      SMALLEST_DRAWN_PIXELS;
+    this._tiltGroup.visible = this._shown && this._largeEnough;
+    if (!this._tiltGroup.visible) return;
+    const pixels = apparentPixels(radius, distance, pixelsPerUnitAngle);
+    this._useLightSphere(pixels < LIGHT_SPHERE_PIXELS);
+    const surface = this.layers.get('surface');
+    if (surface) occludeGlowAtSize(surface, pixels);
+  }
+
+  /** Un corps à modèle de forme a déjà une sphère légère ; de près, la sphère dense du relief a la priorité. */
+  private _useLightSphere(light: boolean): void {
+    const surface = this.layers.get('surface');
+    if (!surface || this.config.model || this._hiResSurfaceActive) return;
+    this._surfaceGeoStd ??= surface.geometry;
+    if (light)
+      this._surfaceGeoLight ??= createSphereGeometry(
+        this.config.radius,
+        'surface',
+        SHAPE_PROXY_SEGMENTS,
+        this.figure
+      );
+    surface.geometry =
+      (light ? this._surfaceGeoLight : null) ?? this._surfaceGeoStd;
   }
 
   /**
@@ -2541,13 +2596,15 @@ export default class CelestialObject {
       });
     });
     this.layers.clear();
-    // Les deux géométries de surface sont conservées hors du mesh (swap sans reconstruire) :
-    // celle actuellement attachée a été disposée ci-dessus, mais la détachée doit l'être ici
+    // Les géométries de surface sont conservées hors du mesh (swap sans reconstruire) :
+    // celle actuellement attachée a été disposée ci-dessus, mais les détachées doivent l'être ici
     // pour ne pas fuir. dispose() est idempotent → double appel inoffensif sur l'attachée.
     this._surfaceGeoStd?.dispose();
     this._surfaceGeoHi?.dispose();
+    this._surfaceGeoLight?.dispose();
     this._surfaceGeoStd = null;
     this._surfaceGeoHi = null;
+    this._surfaceGeoLight = null;
     // Modèle de forme : hors de `layers`, donc libéré ici et nulle part ailleurs.
     this._disposeShapeModel();
     Logger.warn(`[CelestialObject] Disposed "${this.name}"`);

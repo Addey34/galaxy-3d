@@ -1,5 +1,8 @@
 import { SQRT_K } from './ScaleService';
+import { EDUCATIVE_PARENT_GAP } from './educationalGap';
 import type { CelestialBodyConfig } from '@/types';
+
+export { EDUCATIVE_PARENT_GAP };
 
 /**
  * Echelle des orbites imbriquees en mode Educatif.
@@ -9,21 +12,24 @@ import type { CelestialBodyConfig } from '@/types';
  * appliquer exactement le meme facteur, sinon la lune ne repose plus sur sa propre courbe.
  */
 
-/** Marge visuelle minimale entre un parent et ses satellites en mode éducatif. */
-export const EDUCATIVE_PARENT_GAP = 0.12;
-
 /**
  * Échelle commune des orbites parentRelative d'un même parent.
  * Elle évite que les corps satellites soient cachés par le parent tout en
- * conservant leur ordre de distance réel.
+ * conservant leur ordre de distance réel. Elle compte aussi la lune la plus serrée parmi celles qui ne sont pas encore chargées
+ * (`tightestMoon`, écrit à la construction) : l'arrivée de Cordélia ferait sinon reculer d'un coup toutes les lunes d'Uranus.
  */
 export function educationalParentOrbitScale(
   parent: CelestialBodyConfig | undefined
 ): number {
-  if (!parent?.satellites) return 1;
+  if (!parent) return 1;
 
   let scale = 1;
-  for (const satellite of Object.values(parent.satellites)) {
+  const fit = (distanceAU: number, radius: number): void => {
+    const requiredRadius = parent.radius + radius + EDUCATIVE_PARENT_GAP;
+    scale = Math.max(scale, requiredRadius / (Math.sqrt(distanceAU) * SQRT_K));
+  };
+  if (parent.tightestMoon) fit(...parent.tightestMoon);
+  for (const satellite of Object.values(parent.satellites ?? {})) {
     if (satellite.frame !== 'parentRelative') continue;
     // Une distance moyenne qu'on ne connaît pas (Dactyle, son orbite dépend de la masse d'Ida) : le plus près de l'orbite dessinée.
     const orbit = satellite.relativeOrbitalElements;
@@ -31,10 +37,7 @@ export function educationalParentOrbitScale(
       satellite.realData?.distanceAU ??
       (orbit && orbit.semiMajorAxisAU * (1 - orbit.eccentricity));
     if (!distanceAU || distanceAU <= 0) continue;
-    const rawRadius = Math.sqrt(distanceAU) * SQRT_K;
-    const requiredRadius =
-      parent.radius + satellite.radius + EDUCATIVE_PARENT_GAP;
-    scale = Math.max(scale, requiredRadius / rawRadius);
+    fit(distanceAU, satellite.radius);
   }
   return scale;
 }

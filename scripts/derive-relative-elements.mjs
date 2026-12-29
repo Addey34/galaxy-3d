@@ -64,6 +64,16 @@ const manifest = JSON.parse(
   readFileSync(join(EPHEMERIDES_DIR, 'manifest.json'), 'utf-8')
 );
 
+/**
+ * L'échantillon le plus proche d'une date. Un fichier qui s'arrête avant (Daphnis, 2018) rend son dernier : l'époque imprimée est
+ * toujours celle de l'échantillon lu, jamais celle demandée.
+ */
+function sampleIndex(entry, date) {
+  const jd = date.getTime() / MS_PER_DAY + UNIX_EPOCH_JD;
+  const index = Math.round((jd - entry.startJdTdb) / entry.stepDays);
+  return Math.min(Math.max(index, 0), entry.sampleCount - 1);
+}
+
 /** État (position UA, vitesse UA/jour) d'un corps à une date, lu sur son binaire. */
 function stateAt(name, date) {
   const entry = manifest.bodies[name];
@@ -73,9 +83,7 @@ function stateAt(name, date) {
   );
   // Le manifeste date en TDB ; l'écart TDB-UTC (~70 s) est très en dessous du pas de 4 jours
   // et ne déplace pas l'échantillon retenu de façon significative pour un repli.
-  const jd = date.getTime() / MS_PER_DAY + UNIX_EPOCH_JD;
-  const index = Math.round((jd - entry.startJdTdb) / entry.stepDays);
-  if (index < 0 || index >= entry.sampleCount) return null;
+  const index = sampleIndex(entry, date);
   const i = index * COMPONENTS_PER_SAMPLE;
   const sampleDate = new Date(
     (entry.startJdTdb + index * entry.stepDays - UNIX_EPOCH_JD) * MS_PER_DAY
@@ -196,8 +204,7 @@ function meanMotionPeriodDays(name, mu) {
       v: [samples[i + 3], samples[i + 4], samples[i + 5]],
     };
   };
-  const jd = EPOCH.getTime() / MS_PER_DAY + UNIX_EPOCH_JD;
-  const center = Math.round((jd - entry.startJdTdb) / entry.stepDays);
+  const center = sampleIndex(entry, EPOCH);
   const first = at(center);
   let rMin = Infinity;
   let rMax = 0;
@@ -237,7 +244,22 @@ function meanMotionPeriodDays(name, mu) {
     n = sxy / sxx;
     if (span === maxSpan) break;
   }
-  return TWO_PI / n;
+  // Le même compte, tour par tour, sans supposer une phase régulière : Épiméthée échange sa place avec Janus tous les quatre ans, sa
+  // phase balaie presque un tour, et la droite ci-dessus en sautait dix en un siècle (0,69473 jour au lieu de 0,69460).
+  const guess = TWO_PI / osculating.periodDays;
+  let turned = 0;
+  let previous = angle(0);
+  for (let index = 1; index < entry.sampleCount; index++) {
+    const theta = angle(index);
+    const slip = theta - previous - guess * entry.stepDays;
+    turned +=
+      guess * entry.stepDays + slip - TWO_PI * Math.round(slip / TWO_PI);
+    previous = theta;
+  }
+  const counted = turned / ((entry.sampleCount - 1) * entry.stepDays);
+  // Une ellipse coupée en plein tour décale ce compte de 4e radians au plus : en deçà, la droite reste la meilleure.
+  const cut = 2e-5 + (4 * osculating.eccentricity) / Math.abs(turned);
+  return TWO_PI / (Math.abs(counted / n - 1) > cut ? counted : n);
 }
 
 const asJson = process.argv.includes('--json');

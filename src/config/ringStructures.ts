@@ -179,13 +179,50 @@ export const URANUS_RINGS: RingStructure = {
   notDrawn: ['ring.nu-mu', 'ring.eccentric', 'ring.uranus-dust'],
 };
 
+/**
+ * L'éclat des anneaux de Neptune : largeur équivalente normale (I/F normal intégré sur le rayon, en mètres) mesurée par le télescope
+ * Webb le 12 juillet 2022 à 1,4 micromètre, le filtre le plus proche de ce que voit un œil (Hedman et al. 2025, tableau 3). Le
+ * Verrier, Lassell et Arago n'y sont pas séparés : un seul nombre pour les trois.
+ */
+export const NEPTUNE_BRIGHTNESS = {
+  adamsM: 13.16,
+  leVerrierToAragoM: 29.99,
+  phaseDeg: 1.8,
+} as const;
+
+/**
+ * Les deux arcs de l'anneau d'Adams vus à chaque observation depuis 1984. Longitude de Fraternité relevée par Voyager 2 et mouvement
+ * moyen : Souami et al. 2022, qui l'ont retrouvée en 2016 ; `ringArcs.test.ts` rejoue leur mesure. Éclat : la même étude, à 2,2
+ * micromètres. Égalité est double, et l'écart publié (tableau du PDS) est celui de sa partie arrière ; sa longueur est celle d'un
+ * site de résonance avec Galatée, qu'elle ne dépasse guère. Liberté et Courage avaient disparu en 2009 : elles ne sont pas ici.
+ */
+export const NEPTUNE_ARCS = {
+  motion: {
+    longitudeDeg: 251.88,
+    epoch: Date.UTC(1989, 7, 18, 12),
+    degPerDay: 820.11178,
+  },
+  /** Première détection : l'étoile cachée du 22 juillet 1984. */
+  since: Date.UTC(1984, 6, 22),
+  /** Les arcs sont dans l'anneau d'Adams, seul au-delà de ce rayon. */
+  innerKm: 60_000,
+  tau: 0.1,
+  widthM: 15_000,
+  arcs: [
+    { name: 'Fraternité', aheadDeg: 0, lengthDeg: 9.6, brightnessM: 84 },
+    { name: 'Égalité', aheadDeg: 10.7, lengthDeg: 4.186, brightnessM: 76 },
+  ],
+} as const;
+
 export const NEPTUNE_RINGS: RingStructure = {
   id: 'neptune',
   planetRadiusKm: 24764,
-  span: { innerKm: 39600, outerKm: 64400 },
+  // L'anneau d'Adams tient en deux pas de 7,5 km, et le profil sous la largeur de texture d'un téléphone (4096). Du vide au-delà : le
+  // bord du disque est un polygone, dont les côtés passent 19 km à l'intérieur du cercle, plus que la largeur de l'anneau.
+  span: { innerKm: 40988, outerKm: 63098 },
   reflectance: 0.05,
   reflectanceNote:
-    'matière très sombre (de Pater et al. 2018) ; valeur de représentation, non reprise d’une mesure',
+    'inutilisée : la luminosité vient des mesures du télescope Webb (`config/measuredRing`), pas d’une réflectance',
   sources: [
     {
       label:
@@ -196,16 +233,25 @@ export const NEPTUNE_RINGS: RingStructure = {
       label: 'de Pater et al. 2018, The rings of Neptune',
       url: 'https://doi.org/10.1017/9781316286791.005',
     },
+    {
+      label: 'Hedman et al. 2025 (éclat, télescope Webb)',
+      url: 'https://arxiv.org/abs/2506.18650',
+    },
+    {
+      label: 'Souami et al. 2022 (arcs)',
+      url: 'https://arxiv.org/abs/2110.12669',
+    },
   ],
   bands: [
     centred('Galle', 42000, 2000, 1e-4),
     // « <100 » : la largeur est une BORNE SUPÉRIEURE.
     centred('Le Verrier', 53200, 100, 0.003, 'upper-bound'),
     centred('Lassell', 55200, 4000, 1e-4),
-    // « 0.003 to 0.1 » : la borne basse est la valeur HORS arcs ; les arcs (~0.1) ne sont pas dessinés.
+    // « 0.003 to 0.1 » : la borne basse est la valeur HORS arcs ; les arcs (~0.1) sont dans `NEPTUNE_ARCS`.
     centred('Adams', 62933, 15, 0.003, 'range-low'),
   ],
-  notDrawn: ['ring.arcs', 'ring.neptune-unnamed', 'ring.dust-forward'],
+  measured: { profile: 'neptune', faint: true },
+  notDrawn: ['ring.neptune-unnamed', 'ring.dust-forward'],
 };
 
 /**

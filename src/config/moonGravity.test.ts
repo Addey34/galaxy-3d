@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import manifestJson from '../../public/assets/ephemerides/manifest.json';
 import {
@@ -5,6 +6,11 @@ import {
   type HorizonsBodyManifest,
 } from '@/core/HorizonsEphemerisService';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
+import {
+  MOON_STEP_FRACTION,
+  propagateOblate,
+  type Oblateness,
+} from '@/core/oblatePropagation';
 import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import snapshot from './factSources.snapshot.json';
@@ -55,6 +61,7 @@ describe('la gravité publiée au manifeste', () => {
 
   it('chaque lune tourne autour de sa planète, des lunes intérieures et d’elle-même', () => {
     expect(moons.length).toBeGreaterThan(20);
+    const measured: string[] = [];
     for (const [name, entry] of moons) {
       const model = models[entry.center!]!;
       const period = catalogue.get(name)!.realData!.orbitPeriodDays!;
@@ -62,9 +69,65 @@ describe('la gravité publiée au manifeste', () => {
       for (const other of Object.keys(
         catalogue.get(entry.center!)!.satellites!
       ))
-        if (catalogue.get(other)!.realData!.orbitPeriodDays! <= period)
+        // Une lune troyenne partage l'orbite de Téthys ou de Dioné, et compte donc leur masse : même période, à la mesure près.
+        if (
+          catalogue.get(other)!.realData!.orbitPeriodDays! <=
+          period * (1 + 1e-4)
+        )
           expected += model.moonGmKm3S2[String(naifIdOf(other))] ?? 0;
-      expect(entry.orbitGmKm3S2! / expected, name).toBeCloseTo(1, 10);
+      if (entry.orbitGmFrom === 'file') {
+        measured.push(name);
+        expect(Math.abs(entry.orbitGmKm3S2! / expected - 1), name).toBeLessThan(
+          3e-4
+        );
+      } else expect(entry.orbitGmKm3S2! / expected, name).toBeCloseTo(1, 10);
+    }
+    // Les treize petites lunes intérieures d'Uranus, et elles seules : le JPL les place sur des ellipses qui précessent.
+    expect(measured.sort()).toEqual(
+      Object.entries(catalogue.get('uranus')!.satellites!)
+        .filter(([, moon]) => moon.realData!.orbitPeriodDays! < 1)
+        .map(([name]) => name)
+        .sort()
+    );
+  });
+
+  it('chaque lune proche retombe sur son échantillon suivant', () => {
+    // C'est ce qui manquait aux lunes d'Uranus (jusqu'à 2 540 km), et ce qu'une masse mal lue referait.
+    const service = horizonsServiceFromDisk() as unknown as {
+      bodies: Map<
+        string,
+        {
+          samples: Float64Array;
+          dynamics: {
+            mu: number;
+            oblateness?: Oblateness;
+            periodDays: number;
+          };
+        }
+      >;
+    };
+    for (const [name, entry] of moons) {
+      const { samples, dynamics } = service.bodies.get(name)!;
+      if (!dynamics.oblateness || entry.stepDays < 0.3 * dynamics.periodDays)
+        continue;
+      const at = (index: number, offset: number): THREE.Vector3 =>
+        new THREE.Vector3().fromArray(samples, 6 * index + offset);
+      const miss = Array.from({ length: 21 }, (_, k) => {
+        const index = Math.floor((k / 21) * (entry.sampleCount - 2));
+        return (
+          propagateOblate(
+            at(index, 0),
+            at(index, 3),
+            entry.stepDays,
+            dynamics.mu,
+            dynamics.oblateness!,
+            undefined,
+            undefined,
+            MOON_STEP_FRACTION
+          )!.distanceTo(at(index + 1, 0)) * 149_597_870.7
+        );
+      }).sort((a, b) => a - b);
+      expect(miss[10], name).toBeLessThan(400);
     }
   });
 

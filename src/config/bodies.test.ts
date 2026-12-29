@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Body } from 'astronomy-engine';
 import { CELESTIAL_CONFIG } from './bodies';
 import { forEachBody } from './catalog';
+import { PUBLISHED_ROTATION_BODIES } from './publishedRotationBodies';
 
 describe('Jupiter Galilean moons catalogue', () => {
   it('declares the four astronomy-engine jovian sources as parent-relative bodies', () => {
@@ -70,6 +71,9 @@ describe('synchronous moons', () => {
     const orbit = config.realData?.orbitPeriodDays;
     if (!parentName || !orbit || !config.rotationSpeed) return;
     if (!config.relativeOrbitalElements) return;
+    // Rotation publiée par l'UAI (méridien et cadence) : la scène l'applique à la date, sans rien intégrer. Elle garde ses propres
+    // décimales, celles de l'année où elle a été mesurée (Pandore : 0,628504 jour, contre 0,628506 sur deux siècles).
+    if (PUBLISHED_ROTATION_BODIES.includes(name)) return;
     const spin = (2 * Math.PI) / Math.abs(config.rotationSpeed) / 86_400;
     if (Math.abs(spin / orbit - 1) < 0.01) locked.push([name, spin, orbit]);
   });

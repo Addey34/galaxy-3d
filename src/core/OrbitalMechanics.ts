@@ -809,6 +809,7 @@ export class OrbitalMechanics {
    */
   syncDatedSurfaceRotations(date: Date): void {
     forEachBody(this.config, ({ name, config: cfg }) => {
+      this.bodies[name]?.denseRing?.setDate(date);
       const tumble = this._tumbles?.get(name)?.(date.getTime());
       if (tumble) this.bodies[name]?.setAxisDirection(tumble.north);
       const published = PUBLISHED_ROTATIONS.get(name);

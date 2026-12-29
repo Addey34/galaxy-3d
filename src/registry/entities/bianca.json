@@ -1,0 +1,145 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "bianca",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "publishedRotation": true,
+  "gaps": {
+    "shapeModel": {
+      "reason": "no-published-mesh"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Bianca",
+      "fr": "Bianca",
+      "es": "Bianca",
+      "pt-BR": "Bianca"
+    },
+    "frame": "parentRelative",
+    "rotationBody": "Uranus",
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$rotationHours": {
+        "$days": 0.434577141882614
+      }
+    },
+    "orbitalColor": "0x9a9a9a",
+    "fallbackColor": "0x353535",
+    "relativeEphemeris": {
+      "kind": "horizonsParentRelative"
+    },
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": 0.0003959672936,
+      "eccentricity": 0.00722068,
+      "inclinationRad": {
+        "$deg": 98.3648
+      },
+      "ascendingNodeRad": {
+        "$deg": 165.3702
+      },
+      "argPerihelionRad": {
+        "$deg": 211.6673
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 337.1552
+      },
+      "epoch": {
+        "$date": "2025-12-31T00:00:00.000Z"
+      }
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": {
+        "$deg": 98.3648
+      },
+      "ascendingNode": {
+        "$deg": 165.3702
+      },
+      "description": {
+        "en": "A small moon of Uranus, discovered in 1986. It is about 54 km across. It goes round the planet in 10.4 hours, about 59,200 km away.",
+        "fr": "Une petite lune d’Uranus, découverte en 1986. Elle mesure environ 54 km de large. Elle fait le tour de la planète en 10,4 heures, à environ 59 200 km.",
+        "es": "Una pequeña luna de Urano, descubierta en 1986. Mide unos 54 km de ancho. Da la vuelta al planeta en 10,4 horas, a unos 59.200 km.",
+        "pt-BR": "Uma pequena lua de Urano, descoberta em 1986. Mede cerca de 54 km de largura. Dá a volta ao planeta em 10,4 horas, a cerca de 59.200 km."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Bianca_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Bianca_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Bianca_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Bianca_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 27
+      }
+    },
+    "loadPriority": 20
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 27,
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Bianca is too light to have been weighed: JPL's satellite table publishes no mass for it.",
+        "fr": "Bianca est trop légère pour avoir été pesée : la table des satellites de JPL n'en publie aucune masse.",
+        "es": "Bianca es demasiado ligera para haberse pesado: la tabla de satélites del JPL no publica ninguna masa.",
+        "pt-BR": "Bianca é leve demais para ter sido pesada: a tabela de satélites do JPL não publica nenhuma massa."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from the mass, and none has been measured for this moon.",
+        "fr": "La gravité de surface se dérive de la masse, et aucune n'a été mesurée pour cette lune.",
+        "es": "La gravedad en la superficie se deriva de la masa, y no se ha medido ninguna para esta luna.",
+        "pt-BR": "A gravidade na superfície é derivada da massa, e nenhuma foi medida para esta lua."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "No temperature is published where its other figures come from: neither NASA's satellite fact sheets nor JPL's satellite tables carry one.",
+        "fr": "Aucune température n'est publiée là où viennent ses autres chiffres : ni les fiches des satellites de la NASA, ni les tables des satellites de JPL n'en portent.",
+        "es": "No se publica ninguna temperatura allí donde se obtienen sus demás cifras: ni las hojas de datos de satélites de la NASA ni las tablas de satélites del JPL la incluyen.",
+        "pt-BR": "Nenhuma temperatura é publicada onde vêm os seus outros números: nem as fichas dos satélites da NASA nem as tabelas de satélites do JPL a trazem."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 2.3
+      },
+      "source": "naif-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "pck00011.tpc, BODY708"
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 59200
+      },
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "orbitPeriodDays": {
+      "value": 0.43457952029083324,
+      "source": "nssdca-fact-sheets",
+      "method": "measured"
+    },
+    "rotationPeriod": {
+      "source": "naif-pck",
+      "method": "derived",
+      "citation": "pck00011.tpc, BODY708"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/entity-scaffold.mjs depuis les tables du JPL et du NSSDCA. Éléments osculateurs dérivés de son fichier Horizons (code 708)."
+  }
+}
