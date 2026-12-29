@@ -6,6 +6,7 @@ import {
   pathnameForBody,
   serializePermalink,
   requestedSceneDate,
+  requestedAbsentBodies,
 } from './permalink';
 
 const validBodies = new Set(['earth', 'mars']);
@@ -277,5 +278,22 @@ describe('permalink — la racine dit déjà « vue d’ensemble »', () => {
   it('la racine nue se relit comme aucune sélection', () => {
     // Et c'est exactement l'état de démarrage : pas de corps suivi, donc la vue d'ensemble.
     expect(parsePermalink('', bodies, '/').body).toBeUndefined();
+  });
+});
+
+describe('requestedAbsentBodies : les mondes nommés par l’adresse et absents du démarrage', () => {
+  const known = new Set(['jupiter', 'titan']);
+  it.each([
+    ['/himalia/', '', ['himalia']],
+    ['/fr/himalia/', '', ['himalia']],
+    ['/', '?body=Himalia', ['himalia']],
+    ['/himalia/', '?body=himalia', ['himalia']],
+    ['/jupiter/', '?body=titan', []],
+    ['/', '', []],
+    ['/', '?body=overview', []],
+    ['/eclipse/2026-08-12/', '', []],
+    ['/', '?body=../x', []],
+  ])('%s%s', (path, search, expected) => {
+    expect(requestedAbsentBodies(path, search, known)).toEqual(expected);
   });
 });

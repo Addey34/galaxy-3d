@@ -24,6 +24,11 @@ import {
 } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CACHE_DIR, cacheKey, stampNow } from './fact-source-cache.mjs';
+import {
+  HORIZONS_LIST_URL,
+  horizonsMoons,
+  horizonsRows,
+} from './lib/horizons-list.mjs';
 import { insertMember, replaceList } from './lib/json-text.mjs';
 import { moonRecord } from './lib/moon-record.mjs';
 import {
@@ -40,14 +45,6 @@ import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HORIZONS = 'https://ssd.jpl.nasa.gov/api/horizons.api';
 const DISCOVERY_URL = 'https://ssd.jpl.nasa.gov/sats/discovery.html';
-const PLANET_OF = {
-  4: 'mars',
-  5: 'jupiter',
-  6: 'saturn',
-  7: 'uranus',
-  8: 'neptune',
-  9: 'pluto',
-};
 /** Un client sans nom de projet : ces requêtes ne disent pas qui les fait. */
 const HEADERS = { 'User-Agent': 'moon-catalogue-builder/1.0 (node)' };
 
@@ -103,13 +100,6 @@ const horizonsUrl = (parameters) =>
   `${HORIZONS}?${Object.entries({ format: 'text', ...parameters })
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
     .join('&')}`;
-
-/** Les lunes numérotées de la liste d'Horizons : `[{ naif, name }]`. */
-export function horizonsMoons(list) {
-  return [...list.matchAll(/^ {2,}(\d{3}) {2}(\S+) .*$/gm)]
-    .map(([, naif, name]) => ({ naif: Number(naif), name }))
-    .filter(({ naif }) => naif > 400 && naif % 100 !== 99);
-}
 
 const GRID_START = new Date('1900-01-01T00:00:00Z');
 const GRID_DAYS = 4;
@@ -211,7 +201,7 @@ async function wikipedia(name, parent, firstSeen) {
 
 const [list, physicalPage, elementsPage, discoveryPage, kernelText] =
   await Promise.all([
-    cached(horizonsUrl({ COMMAND: "'MB'" }), /Multiple major-bodies/),
+    cached(HORIZONS_LIST_URL, /Multiple major-bodies/),
     cached(JPL_PHYSICAL_URL, /Mean Radius/),
     cached(JPL_ELEMENTS_URL, /Laplace/),
     cached(DISCOVERY_URL, /Perrine/),
@@ -220,7 +210,7 @@ const [list, physicalPage, elementsPage, discoveryPage, kernelText] =
       /BODY599_POLE_RA/
     ),
   ]);
-const known = horizonsMoons(list);
+const known = horizonsMoons(horizonsRows(list)).filter(({ name }) => name);
 const physical = physicalParameters(physicalPage).moons;
 const elements = meanElements(elementsPage);
 const discoveries = new Map(
@@ -250,14 +240,13 @@ function kernelRotation(naif) {
 const moons = await Promise.all(
   wanted.map(async (asked) => {
     const found = known.find(
-      ({ naif, name }) =>
-        String(naif) === asked || name.toLowerCase() === asked.toLowerCase()
+      ({ code, name }) =>
+        String(code) === asked || name.toLowerCase() === asked.toLowerCase()
     );
     if (!found)
       throw new Error(`${asked} : absente de la liste d'Horizons ou sans nom`);
-    const { naif, name } = found;
+    const { code: naif, name, planet: parent } = found;
     const id = name.toLowerCase();
-    const parent = PLANET_OF[Math.floor(naif / 100)];
     if (!dry && existsSync(path(`src/registry/entities/${id}.json`)))
       throw new Error(`${id} : sa fiche existe déjà`);
     const years = discoveries.get(name);

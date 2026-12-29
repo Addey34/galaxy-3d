@@ -13,7 +13,21 @@ import {
   type TourRuntimeHost,
   type TourScript,
   type TourSignal,
+  tourBodies,
+  type TourStep,
 } from './tourEngine';
+
+describe('tourBodies', () => {
+  it('nomme chaque corps approché ou regardé, une fois, sans la vue d’ensemble', () => {
+    const steps = [
+      { kind: 'flyTo', body: 'himalia', from: 'jupiter' },
+      { kind: 'wait', durationMs: 10 },
+      { kind: 'flyTo', body: 'overview' },
+      { kind: 'flyTo', body: 'himalia', side: 'elara' },
+    ] as TourStep[];
+    expect(tourBodies({ steps })).toEqual(['himalia', 'jupiter', 'elara']);
+  });
+});
 
 function makeHost(overrides: Partial<TourRuntimeHost> = {}): TourRuntimeHost {
   return {
