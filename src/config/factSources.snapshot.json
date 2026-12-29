@@ -1114,6 +1114,150 @@
         "raw": "0.23"
       }
     },
+    "francisco": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 4276000,
+      "siderealOrbitDays": 266.6,
+      "rotation": null,
+      "radiiKm": [
+        11
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "caliban": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 7231000,
+      "siderealOrbitDays": 579.5,
+      "rotation": null,
+      "radiiKm": [
+        36
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "stephano": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 8004000,
+      "siderealOrbitDays": 676.5,
+      "rotation": null,
+      "radiiKm": [
+        16
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "trinculo": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 8504000,
+      "siderealOrbitDays": 758.1,
+      "rotation": null,
+      "radiiKm": [
+        9
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "sycorax": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 12179000,
+      "siderealOrbitDays": 1283.4,
+      "rotation": null,
+      "radiiKm": [
+        75
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "margaret": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 14345000,
+      "siderealOrbitDays": 1694.8,
+      "rotation": null,
+      "radiiKm": [
+        10
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "prospero": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 16256000,
+      "siderealOrbitDays": 1977.3,
+      "rotation": null,
+      "radiiKm": [
+        25
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "setebos": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 17418000,
+      "siderealOrbitDays": 2234.8,
+      "rotation": null,
+      "radiiKm": [
+        24
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "ferdinand": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2023-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 20901000,
+      "siderealOrbitDays": 2823.4,
+      "rotation": null,
+      "radiiKm": [
+        10
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
     "naiad": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
       "retrieved": "2026-12-23",
@@ -1232,6 +1376,86 @@
       "visualGeometricAlbedo": {
         "value": 0.16,
         "raw": "0.16"
+      }
+    },
+    "halimede": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 15730000,
+      "siderealOrbitDays": 1879.7,
+      "rotation": null,
+      "radiiKm": [
+        30
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "sao": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 22420000,
+      "siderealOrbitDays": 2914.1,
+      "rotation": null,
+      "radiiKm": [
+        20
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "laomedeia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 23570000,
+      "siderealOrbitDays": 3167.9,
+      "rotation": null,
+      "radiiKm": [
+        20
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "psamathe": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 46700000,
+      "siderealOrbitDays": 9115.9,
+      "rotation": null,
+      "radiiKm": [
+        20
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
+      }
+    },
+    "neso": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2024-03-11",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 48390000,
+      "siderealOrbitDays": 9374,
+      "rotation": null,
+      "radiiKm": [
+        30
+      ],
+      "visualGeometricAlbedo": {
+        "value": 0.04,
+        "raw": "0.04"
       }
     },
     "phobos": {
@@ -1926,6 +2150,60 @@
           "semiMajorAxisKm": 74396,
           "periodDays": 0.6125
         },
+        "caliban": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 7167000,
+          "periodDays": 580
+        },
+        "sycorax": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 12193200,
+          "periodDays": 1286
+        },
+        "prospero": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 16221000,
+          "periodDays": 1974
+        },
+        "setebos": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 17519800,
+          "periodDays": 2215
+        },
+        "stephano": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 7951400,
+          "periodDays": 677
+        },
+        "trinculo": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 8502600,
+          "periodDays": 749
+        },
+        "francisco": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 4275700,
+          "periodDays": 267
+        },
+        "margaret": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 14425000,
+          "periodDays": 1655
+        },
+        "ferdinand": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 20421400,
+          "periodDays": 2788
+        },
         "triton": {
           "frame": "equatorial",
           "epoch": "2000-01-01.5",
@@ -1979,6 +2257,36 @@
           "epoch": "2020-01-01.0",
           "semiMajorAxisKm": 5513900,
           "periodDays": 360.133039
+        },
+        "halimede": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 16590500,
+          "periodDays": 1879
+        },
+        "psamathe": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 47646600,
+          "periodDays": 9149
+        },
+        "sao": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 22239900,
+          "periodDays": 2919
+        },
+        "laomedeia": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 23499900,
+          "periodDays": 3168
+        },
+        "neso": {
+          "frame": "ecliptic",
+          "epoch": "2020-01-01.0",
+          "semiMajorAxisKm": 49897800,
+          "periodDays": 9805
         },
         "charon": {
           "frame": "equatorial",
@@ -6544,6 +6852,90 @@
       },
       "hippocamp": {
         "naifId": 814,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "caliban": {
+        "naifId": 716,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "sycorax": {
+        "naifId": 717,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "prospero": {
+        "naifId": 718,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "setebos": {
+        "naifId": 719,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "stephano": {
+        "naifId": 720,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "trinculo": {
+        "naifId": 721,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "francisco": {
+        "naifId": 722,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "margaret": {
+        "naifId": 723,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "ferdinand": {
+        "naifId": 724,
+        "system": 7,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "halimede": {
+        "naifId": 809,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "psamathe": {
+        "naifId": 810,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "sao": {
+        "naifId": 811,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "laomedeia": {
+        "naifId": 812,
+        "system": 8,
+        "rotation": null,
+        "radiiKm": null
+      },
+      "neso": {
+        "naifId": 813,
         "system": 8,
         "rotation": null,
         "radiiKm": null

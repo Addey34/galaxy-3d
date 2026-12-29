@@ -552,7 +552,21 @@
       "despina": { "id": 805, "system": 8, "expect": "Despina" },
       "galatea": { "id": 806, "system": 8, "expect": "Galatea" },
       "larissa": { "id": 807, "system": 8, "expect": "Larissa" },
-      "hippocamp": { "id": 814, "system": 8, "expect": "Hippocamp" }
+      "hippocamp": { "id": 814, "system": 8, "expect": "Hippocamp" },
+      "caliban": { "id": 716, "system": 7, "expect": "Caliban" },
+      "sycorax": { "id": 717, "system": 7, "expect": "Sycorax" },
+      "prospero": { "id": 718, "system": 7, "expect": "Prospero" },
+      "setebos": { "id": 719, "system": 7, "expect": "Setebos" },
+      "stephano": { "id": 720, "system": 7, "expect": "Stephano" },
+      "trinculo": { "id": 721, "system": 7, "expect": "Trinculo" },
+      "francisco": { "id": 722, "system": 7, "expect": "Francisco" },
+      "margaret": { "id": 723, "system": 7, "expect": "Margaret" },
+      "ferdinand": { "id": 724, "system": 7, "expect": "Ferdinand" },
+      "halimede": { "id": 809, "system": 8, "expect": "Halimede" },
+      "psamathe": { "id": 810, "system": 8, "expect": "Psamathe" },
+      "sao": { "id": 811, "system": 8, "expect": "Sao" },
+      "laomedeia": { "id": 812, "system": 8, "expect": "Laomedeia" },
+      "neso": { "id": 813, "system": 8, "expect": "Neso" }
     }
   },
   "nasaScienceBodies": {

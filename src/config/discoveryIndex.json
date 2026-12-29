@@ -223,6 +223,21 @@
     }
    ]
   },
+  "caliban": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1997
+     ],
+     "who": "B.J. Gladman, P.D. Nicholson, J.A. Burns, J.J. Kavelaars",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "callisto": {
    "claims": [
     {
@@ -586,6 +601,36 @@
     }
    ]
   },
+  "ferdinand": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "D. Milisavljevic, M. Holman, J.J. Kavelaars, T. Grav",
+     "ref": "IAUC 8213",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "francisco": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "J.J. Kavelaars, M. Holman, D. Milisavljevic, T. Grav",
+     "ref": "IAUC 8216, IAUC 7980",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "galatea": {
    "claims": [
     {
@@ -664,6 +709,21 @@
      "who": "Grigg, John",
      "where": "Thames, New Zealand",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=26P",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "halimede": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2002
+     ],
+     "who": "M. Holman, J.J. Kavelaars, T. Grav, W. Fraser, D. Milisavljevic",
+     "ref": "IAUC 8047",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -931,6 +991,21 @@
     }
    ]
   },
+  "laomedeia": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2002
+     ],
+     "who": "J. Kavelaars, M. Holman, T. Grav, W. Fraser, D. Milisavljevic",
+     "ref": "IAUC 8047",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "larissa": {
    "claims": [
     {
@@ -996,6 +1071,21 @@
      "who": "Brown, M. E., Trujillo, C. A., Rabinowitz, D.",
      "where": "Palomar",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136472",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "margaret": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt",
+     "ref": "IAUC 8217",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1198,6 +1288,21 @@
      ],
      "who": "G.P. Kuiper",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "neso": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2002
+     ],
+     "who": "M. Holman, J. Kavelaars, T. Grav, W. Fraser, D. Milisavljevic",
+     "ref": "IAUC 8213",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -1469,6 +1574,21 @@
     }
    ]
   },
+  "prospero": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1999
+     ],
+     "who": "M. Holman, J.J. Kavelaars, B. Gladman, J.-M. Petit, H. Scholl",
+     "ref": "IAUC 7248",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "proteus": {
    "claims": [
     {
@@ -1479,6 +1599,21 @@
      ],
      "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "psamathe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8193",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -1583,6 +1718,21 @@
     }
    ]
   },
+  "sao": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2002
+     ],
+     "who": "T. Grav, M. Holman, J. Kavelaars, W. Fraser, D. Milisavljevic",
+     "ref": "IAUC 8047",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "saturn": {
    "claims": [
     {
@@ -1618,6 +1768,21 @@
     }
    ]
   },
+  "setebos": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1999
+     ],
+     "who": "J.J. Kavelaars, B. Gladman, M. Holman, J.-M. Petit, H. Scholl",
+     "ref": "IAUC 7230",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "steins": {
    "claims": [
     {
@@ -1627,6 +1792,21 @@
      "who": "Chernykh, N.",
      "where": "Nauchnyj",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2867",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "stephano": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1999
+     ],
+     "who": "B. Gladman, M. Holman, J.J. Kavelaars, J.-M. Petit, H. Scholl",
+     "ref": "IAUC 7230",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1648,6 +1828,21 @@
   },
   "sun": {
    "notApplicable": true
+  },
+  "sycorax": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1997
+     ],
+     "who": "P.D. Nicholson, B.J. Gladman, J.A. Burns, J.J. Kavelaars",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
   },
   "telesto": {
    "claims": [
@@ -1761,6 +1956,21 @@
      "who": "LINEAR",
      "where": "Socorro",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=98943",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "trinculo": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "M. Holman, J.J. Kavelaars, D. Milisavljevic",
+     "ref": "IAUC 7980",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1984,7 +2194,7 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 16,
-   "bytes": 2028,
+   "bytes": 2110,
    "retrieved": "2026-12-23"
   },
   "orcus": {
@@ -2026,7 +2236,7 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 29,
-   "bytes": 3550,
+   "bytes": 3711,
    "retrieved": "2026-12-23"
   }
  }

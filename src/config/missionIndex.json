@@ -69,6 +69,10 @@
    "count": 1,
    "bytes": 129
   },
+  "caliban": {
+   "count": 0,
+   "bytes": 0
+  },
   "callisto": {
    "count": 7,
    "bytes": 833
@@ -173,6 +177,14 @@
    "count": 1,
    "bytes": 113
   },
+  "ferdinand": {
+   "count": 0,
+   "bytes": 0
+  },
+  "francisco": {
+   "count": 0,
+   "bytes": 0
+  },
   "galatea": {
    "count": 0,
    "bytes": 0
@@ -196,6 +208,10 @@
   "grigg-skjellerup": {
    "count": 1,
    "bytes": 150
+  },
+  "halimede": {
+   "count": 0,
+   "bytes": 0
   },
   "halley": {
    "count": 5,
@@ -269,6 +285,10 @@
    "count": 1,
    "bytes": 129
   },
+  "laomedeia": {
+   "count": 0,
+   "bytes": 0
+  },
   "larissa": {
    "count": 1,
    "bytes": 111
@@ -286,6 +306,10 @@
    "bytes": 0
   },
   "makemake": {
+   "count": 0,
+   "bytes": 0
+  },
+  "margaret": {
    "count": 0,
    "bytes": 0
   },
@@ -348,6 +372,10 @@
   "nereid": {
    "count": 1,
    "bytes": 111
+  },
+  "neso": {
+   "count": 0,
+   "bytes": 0
   },
   "nix": {
    "count": 1,
@@ -421,9 +449,17 @@
    "count": 3,
    "bytes": 347
   },
+  "prospero": {
+   "count": 0,
+   "bytes": 0
+  },
   "proteus": {
    "count": 1,
    "bytes": 111
+  },
+  "psamathe": {
+   "count": 0,
+   "bytes": 0
   },
   "psyche": {
    "count": 2,
@@ -453,6 +489,10 @@
    "count": 1,
    "bytes": 143
   },
+  "sao": {
+   "count": 0,
+   "bytes": 0
+  },
   "saturn": {
    "count": 4,
    "bytes": 471
@@ -465,6 +505,10 @@
    "count": 0,
    "bytes": 0
   },
+  "setebos": {
+   "count": 0,
+   "bytes": 0
+  },
   "stars": {
    "count": 0,
    "bytes": 0
@@ -473,6 +517,10 @@
    "count": 1,
    "bytes": 154
   },
+  "stephano": {
+   "count": 0,
+   "bytes": 0
+  },
   "styx": {
    "count": 1,
    "bytes": 129
@@ -480,6 +528,10 @@
   "sun": {
    "count": 7,
    "bytes": 928
+  },
+  "sycorax": {
+   "count": 0,
+   "bytes": 0
   },
   "telesto": {
    "count": 2,
@@ -510,6 +562,10 @@
    "bytes": 111
   },
   "torifune": {
+   "count": 0,
+   "bytes": 0
+  },
+  "trinculo": {
    "count": 0,
    "bytes": 0
   },

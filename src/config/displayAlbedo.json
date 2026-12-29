@@ -49,6 +49,15 @@
     "umbriel": 0.1919,
     "titania": 0.19209,
     "oberon": 0.19185,
+    "francisco": 0.98578,
+    "caliban": 0.98578,
+    "stephano": 0.98578,
+    "trinculo": 0.98578,
+    "sycorax": 0.98578,
+    "margaret": 0.98578,
+    "prospero": 0.98578,
+    "setebos": 0.98578,
+    "ferdinand": 0.98578,
     "naiad": 0.98311,
     "thalassa": 0.99588,
     "despina": 0.99588,
@@ -58,6 +67,11 @@
     "triton": 1.07765,
     "proteus": 0.19274,
     "nereid": 1.00989,
+    "halimede": 0.98578,
+    "sao": 0.98578,
+    "laomedeia": 0.98578,
+    "psamathe": 0.98578,
+    "neso": 0.98578,
     "ceres": 0.18821,
     "vesta": 2.26157,
     "pallas": 0.19232,
@@ -163,6 +177,15 @@
     "umbriel": 0.21,
     "titania": 0.27,
     "oberon": 0.23,
+    "francisco": 0.04,
+    "caliban": 0.04,
+    "stephano": 0.04,
+    "trinculo": 0.04,
+    "sycorax": 0.04,
+    "margaret": 0.04,
+    "prospero": 0.04,
+    "setebos": 0.04,
+    "ferdinand": 0.04,
     "naiad": 0.07,
     "thalassa": 0.09,
     "despina": 0.09,
@@ -172,6 +195,11 @@
     "triton": 0.72,
     "proteus": 0.1,
     "nereid": 0.16,
+    "halimede": 0.04,
+    "sao": 0.04,
+    "laomedeia": 0.04,
+    "psamathe": 0.04,
+    "neso": 0.04,
     "ceres": 0.09,
     "vesta": 0.4228,
     "pallas": 0.155,
@@ -874,6 +902,105 @@
       "gain": 0.19185
     },
     {
+      "body": "francisco",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.francisco.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "caliban",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.caliban.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "stephano",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.stephano.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "trinculo",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.trinculo.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "sycorax",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.sycorax.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "margaret",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.margaret.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "prospero",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.prospero.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "setebos",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.setebos.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "ferdinand",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.ferdinand.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
       "body": "neptune",
       "rule": "excluded",
       "exclusion": "atmosphere",
@@ -983,6 +1110,61 @@
       },
       "tintLuminance": 0.07922,
       "gain": 1.00989
+    },
+    {
+      "body": "halimede",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.halimede.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "sao",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.sao.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "laomedeia",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.laomedeia.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "psamathe",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.psamathe.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
+    },
+    {
+      "body": "neso",
+      "rule": "plain",
+      "albedo": 0.04,
+      "source": {
+        "path": "nssdcaSatellites.neso.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+      },
+      "tintLuminance": 0.02029,
+      "gain": 0.98578
     },
     {
       "body": "ceres",

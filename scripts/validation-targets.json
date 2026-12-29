@@ -450,7 +450,21 @@
     "despina": { "command": "805" },
     "galatea": { "command": "806" },
     "larissa": { "command": "807" },
-    "hippocamp": { "command": "814" }
+    "hippocamp": { "command": "814" },
+    "caliban": { "command": "716" },
+    "sycorax": { "command": "717" },
+    "prospero": { "command": "718" },
+    "setebos": { "command": "719" },
+    "stephano": { "command": "720" },
+    "trinculo": { "command": "721" },
+    "francisco": { "command": "722" },
+    "margaret": { "command": "723" },
+    "ferdinand": { "command": "724" },
+    "halimede": { "command": "809" },
+    "psamathe": { "command": "810" },
+    "sao": { "command": "811" },
+    "laomedeia": { "command": "812" },
+    "neso": { "command": "813" }
   },
   "centers": {
     "vesta": {

@@ -1,0 +1,150 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "trinculo",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "no-published-mesh"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Trinculo",
+      "fr": "Trinculo",
+      "es": "Trinculo",
+      "pt-BR": "Trinculo"
+    },
+    "frame": "parentRelative",
+    "rotationBody": "Uranus",
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$rotationHours": {
+        "$days": 748.712126605295
+      }
+    },
+    "orbitalColor": "0x9a9a9a",
+    "fallbackColor": "0x272727",
+    "relativeEphemeris": {
+      "kind": "horizonsParentRelative"
+    },
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": 0.05679302169,
+      "eccentricity": 0.207256,
+      "inclinationRad": {
+        "$deg": 166.221
+      },
+      "ascendingNodeRad": {
+        "$deg": 199.6776
+      },
+      "argPerihelionRad": {
+        "$deg": 166.1039
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 60.5682
+      },
+      "epoch": {
+        "$date": "2025-12-31T00:00:00.000Z"
+      }
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": {
+        "$deg": 166.221
+      },
+      "ascendingNode": {
+        "$deg": 199.6776
+      },
+      "description": {
+        "en": "A small, distant moon of Uranus, discovered in 2001. Judging by its brightness, it is about 18 km across. It goes round the planet in 2 years, about 8.5 million km away, in the opposite direction to the planets around the Sun.",
+        "fr": "Une petite lune lointaine d’Uranus, découverte en 2001. D’après son éclat, elle mesure environ 18 km de large. Elle fait le tour de la planète en 2 ans, à environ 8,5 millions de km, dans le sens opposé à celui des planètes autour du Soleil.",
+        "es": "Una pequeña luna lejana de Urano, descubierta en 2001. Según su brillo, mide unos 18 km de ancho. Da la vuelta al planeta en 2 años, a unos 8,5 millones de km, en sentido contrario al de los planetas alrededor del Sol.",
+        "pt-BR": "Uma pequena lua distante de Urano, descoberta em 2001. Pelo seu brilho, mede cerca de 18 km de largura. Dá a volta ao planeta em 2 anos, a cerca de 8,5 milhões de km, no sentido contrário ao dos planetas ao redor do Sol."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Trinculo_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Trinculo_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Tr%C3%ADnculo_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Tr%C3%ADnculo_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 9
+      }
+    },
+    "loadPriority": 20
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 9,
+      "source": "nssdca-fact-sheets",
+      "method": "derived",
+      "detail": "radiusFromBrightness"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Trinculo is too light to have been weighed: JPL's satellite table publishes no mass for it.",
+        "fr": "Trinculo est trop légère pour avoir été pesée : la table des satellites de JPL n'en publie aucune masse.",
+        "es": "Trinculo es demasiado ligera para haberse pesado: la tabla de satélites del JPL no publica ninguna masa.",
+        "pt-BR": "Trinculo é leve demais para ter sido pesada: a tabela de satélites do JPL não publica nenhuma massa."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from the mass, and none has been measured for this moon.",
+        "fr": "La gravité de surface se dérive de la masse, et aucune n'a été mesurée pour cette lune.",
+        "es": "La gravedad en la superficie se deriva de la masa, y no se ha medido ninguna para esta luna.",
+        "pt-BR": "A gravidade na superfície é derivada da massa, e nenhuma foi medida para esta lua."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "No temperature is published where its other figures come from: neither NASA's satellite fact sheets nor JPL's satellite tables carry one.",
+        "fr": "Aucune température n'est publiée là où viennent ses autres chiffres : ni les fiches des satellites de la NASA, ni les tables des satellites de JPL n'en portent.",
+        "es": "No se publica ninguna temperatura allí donde se obtienen sus demás cifras: ni las hojas de datos de satélites de la NASA ni las tablas de satélites del JPL la incluyen.",
+        "pt-BR": "Nenhuma temperatura é publicada onde vêm os seus outros números: nem as fichas dos satélites da NASA nem as tabelas de satélites do JPL a trazem."
+      }
+    },
+    "axialTilt": {
+      "value": 0,
+      "published": false,
+      "reason": {
+        "en": "The IAU report on rotational elements, which gives the spin axis of most moons shown here, publishes no pole for this body, so a tilt relative to its orbit cannot be derived.",
+        "fr": "Le rapport de l'UAI sur les éléments de rotation, qui donne l'axe de la plupart des lunes affichées ici, ne publie aucun pôle pour ce corps : son inclinaison sur son orbite ne peut donc pas en être dérivée.",
+        "es": "El informe de la UAI sobre elementos de rotación, que da el eje de la mayoría de las lunas mostradas aquí, no publica ningún polo para este cuerpo, así que su inclinación respecto a su órbita no puede derivarse.",
+        "pt-BR": "O relatório da UAI sobre elementos de rotação, que dá o eixo da maioria das luas mostradas aqui, não publica nenhum polo para este corpo, portanto a sua inclinação em relação à órbita não pode ser derivada."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 8502600
+      },
+      "source": "jpl-ssd-satellite-mean-elements",
+      "method": "measured"
+    },
+    "orbitPeriodDays": {
+      "value": 748.712126605295,
+      "source": "jpl-ssd-satellite-mean-elements",
+      "method": "measured"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "NASA's Uranian satellite fact sheet leaves the rotation column empty for Trinculo.",
+        "fr": "La fiche des satellites d’Uranus de la NASA laisse la colonne de rotation vide pour Trinculo.",
+        "es": "La hoja de datos de los satélites de Urano de la NASA deja vacía la columna de rotación para Trinculo.",
+        "pt-BR": "A ficha dos satélites de Urano da NASA deixa vazia a coluna de rotação para Trinculo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/entity-scaffold.mjs depuis les tables du JPL et du NSSDCA. Éléments osculateurs dérivés de son fichier Horizons (code 721)."
+  }
+}

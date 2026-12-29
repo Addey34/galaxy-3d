@@ -71,6 +71,20 @@
     "larissa": { "target": "807", "expectedName": "larissa", "center": "neptune",
       "stepDays": 16
     },
-    "hippocamp": { "target": "814", "expectedName": "hippocamp", "center": "neptune" }
+    "hippocamp": { "target": "814", "expectedName": "hippocamp", "center": "neptune" },
+    "caliban": { "target": "716", "expectedName": "caliban", "center": "uranus" },
+    "sycorax": { "target": "717", "expectedName": "sycorax", "center": "uranus" },
+    "prospero": { "target": "718", "expectedName": "prospero", "center": "uranus" },
+    "setebos": { "target": "719", "expectedName": "setebos", "center": "uranus" },
+    "stephano": { "target": "720", "expectedName": "stephano", "center": "uranus" },
+    "trinculo": { "target": "721", "expectedName": "trinculo", "center": "uranus" },
+    "francisco": { "target": "722", "expectedName": "francisco", "center": "uranus" },
+    "margaret": { "target": "723", "expectedName": "margaret", "center": "uranus" },
+    "ferdinand": { "target": "724", "expectedName": "ferdinand", "center": "uranus" },
+    "halimede": { "target": "809", "expectedName": "halimede", "center": "neptune" },
+    "psamathe": { "target": "810", "expectedName": "psamathe", "center": "neptune" },
+    "sao": { "target": "811", "expectedName": "sao", "center": "neptune" },
+    "laomedeia": { "target": "812", "expectedName": "laomedeia", "center": "neptune" },
+    "neso": { "target": "813", "expectedName": "neso", "center": "neptune" }
   }
 }
