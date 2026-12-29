@@ -411,7 +411,8 @@
     "grigg-skjellerup": {
       "command": "90000378;",
       "expect": "grigg-skjellerup"
-    }
+    },
+    "himalia": { "command": "506" }
   },
   "centers": {
     "vesta": {

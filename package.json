@@ -66,6 +66,7 @@
     "places:terms": "node scripts/generate-descriptor-terms.mjs",
     "missions:generate": "node scripts/generate-mission-index.mjs",
     "search:generate": "node scripts/generate-search-index.mjs",
+    "entity:scaffold": "node scripts/entity-scaffold.mjs",
     "discovery:generate": "node scripts/generate-discovery-index.mjs",
     "instruments:generate": "node scripts/generate-instrument-index.mjs",
     "inventory:gaps": "node scripts/inventory-gaps.mjs",

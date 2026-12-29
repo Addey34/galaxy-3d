@@ -513,7 +513,8 @@
         "kernelUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/dart/dart_spice/spice_kernels/pck/didymos_system_15.tpc",
         "namedBy": "The Prime Meridian for Didymos is arbitrarily set to 0 at the epoch. \\begindata BODY920065803_RADII",
         "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
-      }
+      },
+      "himalia": { "id": 506, "system": 5, "expect": "Himalia" }
     }
   },
   "nasaScienceBodies": {

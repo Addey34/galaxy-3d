@@ -65,8 +65,8 @@ export function orbitGmOf(name, planet, snap) {
   const model = snap.satelliteEphemerides.bodies[planet];
   const orbits = snap.jplSatellites.meanElements.bodies;
   const idOf = (moon) => snap.naifRotation.bodies[moon]?.naifId;
-  if (!model || !orbits[name] || !(idOf(name) in model.moonGmKm3S2))
-    return undefined;
+  // Une lune trop légère pour que l'éphéméride la pèse (les irrégulières) tourne autour des mêmes masses, sans la sienne.
+  if (!model || !orbits[name]) return undefined;
   const inside = Object.keys(orbits).filter(
     (moon) =>
       idOf(moon) in model.moonGmKm3S2 &&

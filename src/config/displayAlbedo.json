@@ -11,6 +11,7 @@
     "europa": 1.09858,
     "ganymede": 2.93762,
     "callisto": 1.9707,
+    "himalia": 0.98629,
     "enceladus": 3.48807,
     "rhea": 2.19463,
     "mimas": 1.60765,
@@ -92,6 +93,7 @@
     "europa": 0.68,
     "ganymede": 0.44,
     "callisto": 0.19,
+    "himalia": 0.03,
     "enceladus": 1,
     "rhea": 0.7,
     "mimas": 0.6,
@@ -307,6 +309,17 @@
       "texture": "public/assets/textures/callisto/callisto_surface_1k.jpg",
       "textureMeanLuminance": 0.04821,
       "gain": 1.9707
+    },
+    {
+      "body": "himalia",
+      "rule": "plain",
+      "albedo": 0.03,
+      "source": {
+        "path": "nssdcaSatellites.himalia.visualGeometricAlbedo",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+      },
+      "tintLuminance": 0.01521,
+      "gain": 0.98629
     },
     {
       "body": "saturn",

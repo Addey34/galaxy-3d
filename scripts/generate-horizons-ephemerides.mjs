@@ -1,4 +1,4 @@
-/* global Buffer, URLSearchParams, fetch, process */
+/* global Buffer, URL, URLSearchParams, fetch, process */
 /** Génère les vecteurs binaires NASA/JPL Horizons consommés par l'application. */
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -1181,6 +1181,14 @@ const FLYBY_SEGMENTS = FLYBY_PLAN.encounters
     return [segment, ...details];
   });
 BODIES.push(...FLYBY_SEGMENTS);
+// Les lunes de planètes ajoutées par l'outil d'amorce (`scripts/entity-scaffold.mjs`), qui est seul à écrire ce fichier.
+BODIES.push(
+  ...Object.entries(
+    JSON.parse(
+      await readFile(new URL('./horizons-moons.json', import.meta.url), 'utf8')
+    ).moons
+  ).map(([name, moon]) => ({ name, ...moon }))
+);
 
 /**
  * Le pas, dans l'unité la plus grossière qui l'exprime EXACTEMENT.

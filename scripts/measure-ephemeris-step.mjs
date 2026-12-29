@@ -31,6 +31,8 @@
  *
  *   node scripts/measure-ephemeris-step.mjs lutetia,tempel-1     corps du manifeste, au pas de 4 j
  *   node scripts/measure-ephemeris-step.mjs --all-at-4            tous les fichiers à 4 j
+ *
+ * `--json` : une seule ligne, `{ corps: pas }`, que `scripts/entity-scaffold.mjs` lit (2026-12-29, avec les lunes).
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -57,7 +59,7 @@ try {
   const load = (p) => loader.ssrLoadModule(p);
   const { CELESTIAL_CONFIG } = await load('/src/config/bodies.ts');
   const { bodyDynamics } = await load('/src/config/gravity.ts');
-  const { HorizonsEphemerisService } = await load(
+  const { HorizonsEphemerisService, withPublishedDynamics } = await load(
     '/src/core/HorizonsEphemerisService.ts'
   );
   const { jdTdbFromDate } = await load('/src/core/timeScale.ts');
@@ -66,7 +68,11 @@ try {
   const manifest = JSON.parse(
     readFileSync(join(ROOT, 'public/assets/ephemerides/manifest.json'), 'utf8')
   );
-  const dynamics = bodyDynamics(CELESTIAL_CONFIG);
+  // La gravité publiée au manifeste comprise : c'est elle qui porte une lune entre deux échantillons.
+  const dynamics = withPublishedDynamics(
+    bodyDynamics(CELESTIAL_CONFIG),
+    Object.entries(manifest.bodies)
+  );
 
   const arg = process.argv[2];
   const names =
@@ -98,10 +104,8 @@ try {
       throw new Error(
         `« ${name} » est au pas de ${entry.stepDays} j : la mesure part du pas plancher de 4 j`
       );
-    if (entry.center && entry.center !== 'sun')
-      throw new Error(
-        `« ${name} » est relatif à ${entry.center} : ce script mesure les fichiers héliocentriques`
-      );
+    // Une lune se mesure autour de sa planète, comme la scène la lit.
+    const parent = entry.center === 'sun' ? null : entry.center;
     const file = readFileSync(
       join(ROOT, 'public/assets/ephemerides', entry.file)
     );
@@ -136,7 +140,10 @@ try {
       for (let j = 1; j < (kept - 1) * k; j++) {
         if (j % k === 0) continue;
         const jd = entry.startJdTdb + j * entry.stepDays;
-        const got = service.getHeliocentricAU(name, dateOfJdTdb(jd));
+        const date = dateOfJdTdb(jd);
+        const got = parent
+          ? service.getParentRelativeAU(name, parent, date)
+          : service.getHeliocentricAU(name, date);
         if (!got)
           throw new Error(
             `${name} : pas de position au nœud ${j} (pas ${k * 4} j)`
@@ -164,6 +171,12 @@ try {
         `   → ${result.chosen} j`
     );
   }
+  if (process.argv.includes('--json'))
+    console.log(
+      JSON.stringify(
+        Object.fromEntries(rows.map(({ name, chosen }) => [name, chosen]))
+      )
+    );
   console.log(
     `\nRègle : le pas le plus grossier sous ${MAX_ERROR_KM} km d'écart maximal, jamais sous 4 j.`
   );

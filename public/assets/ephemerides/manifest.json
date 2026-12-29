@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-26T16:18:11.355Z",
+  "generatedAt": "2026-12-29T09:19:39.079Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -4013,6 +4013,15 @@
       "sampleCount": 61,
       "segmentOf": "apophis",
       "approach": true
+    },
+    "himalia": {
+      "file": "himalia.c2452d0275a5.bin",
+      "target": "506",
+      "center": "jupiter",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354,
+      "orbitGmKm3S2": 126712761.809
     }
   }
 }

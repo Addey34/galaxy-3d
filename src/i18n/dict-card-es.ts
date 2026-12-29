@@ -108,6 +108,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'detail.radiusFromShapeModel':
     'radio de una esfera del mismo volumen que el modelo de forma publicado',
   'detail.volumetricRadius': 'radio de una esfera del mismo volumen',
+  'detail.radiusFromBrightness': 'estimado a partir de su brillo',
   'detail.itokawaPublishedMass':
     'masa publicada citada en las notas de la base; el GM de 2,1e-9 km³/s² de la base no le corresponde',
   'detail.gravityFromSystemMass':

@@ -56,10 +56,20 @@ const missionsOf = (body: string): MissionRecord[] =>
     readFileSync(join(DIR, `${body}.json`), 'utf-8')
   ) as MissionRecord[];
 
-const catalogue = readdirSync(ENTITIES)
+const records = readdirSync(ENTITIES)
   .filter((f) => f.endsWith('.json') && f !== 'order.json')
-  .map((f) => f.slice(0, -5))
-  .sort();
+  .map(
+    (f) =>
+      JSON.parse(readFileSync(join(ENTITIES, f), 'utf-8')) as {
+        id: string;
+        startup?: false;
+      }
+  );
+const catalogue = records.map(({ id }) => id).sort();
+/** Les mondes tardifs entrent par dizaines, par l'outil : les comptes écrits à la main ci-dessous ne portent pas sur eux. */
+const late = new Set(
+  records.filter((r) => r.startup === false).map(({ id }) => id)
+);
 
 describe('missions livrées', () => {
   /**
@@ -180,9 +190,10 @@ describe('missions livrées', () => {
    * de couverture se voie, et lu par `pnpm inventory:gaps` plutôt que recopié dans un document.
    */
   it('couvre les corps que la mesure du lot 40 a trouvés', () => {
-    const covered = Object.values(index.bodies).filter(
-      (e) => e.count > 0
-    ).length;
+    const startup = Object.entries(index.bodies).filter(
+      ([body]) => !late.has(body)
+    );
+    const covered = startup.filter(([, e]) => e.count > 0).length;
     // 48 au lot 40, 71 depuis le 2026-10-04 : les 23 cibles de missions entrées au catalogue,
     // puis 73 avec leurs deux satellites (Dimorphos, Menoetius).
     expect(covered).toBe(73);
@@ -194,7 +205,7 @@ describe('missions livrées', () => {
     // Les corps sans mission ne sont pas un trou : le registre du PDS n'en déclare aucune, et
     // l'application le DIT. Torifune (2026-12-23) en est, bien qu'Hayabusa2 l'ait survolé : la JAXA n'y a
     // encore rien déposé, le jour où elle le fera cette liste rougira. Les nommer ici fait qu'un ajout de couverture se remarque.
-    const none = Object.entries(index.bodies)
+    const none = startup
       .filter(([, e]) => e.count === 0)
       .map(([body]) => body)
       .sort();

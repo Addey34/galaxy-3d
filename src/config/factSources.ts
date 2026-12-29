@@ -120,6 +120,7 @@ export const DETAIL = {
     message: 'detail.volumetricRadiusFromDiameter',
   },
   volumetricRadius: { message: 'detail.volumetricRadius' },
+  radiusFromBrightness: { message: 'detail.radiusFromBrightness' },
   itokawaPublishedMass: { message: 'detail.itokawaPublishedMass' },
   gravityFromSystemMass: { message: 'detail.gravityFromSystemMass' },
   massFromDensity: { message: 'detail.massFromDensity' },

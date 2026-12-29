@@ -263,6 +263,7 @@ describe('les démarrages conditionnels', () => {
       'tour-link',
       'immersive-vr',
       'body-link',
+      'late-link',
       'worst-case-body',
       'worst-case',
       'worst-case-all',

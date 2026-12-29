@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T05:17:33.753Z",
+ "generatedAt": "2026-12-29T09:23:32.418Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -5383,6 +5383,143 @@
     "median": 0.02172,
     "p95": 0.07454,
     "max": 0.08868
+   }
+  },
+  {
+   "body": "himalia",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "506",
+   "relative": true,
+   "radiusKm": 85,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 77.79,
+    "median": 69.59,
+    "p95": 179.9,
+    "max": 210.5
+   },
+   "radii": {
+    "mean": 0.9152,
+    "median": 0.8187,
+    "p95": 2.116,
+    "max": 2.477
+   }
+  },
+  {
+   "body": "himalia",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2015-12-31",
+   "windowTo": "2035-12-31",
+   "windowClipped": false,
+   "target": "506",
+   "relative": true,
+   "radiusKm": 85,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1450000,
+    "median": 1207000,
+    "p95": 3759000,
+    "max": 4600000
+   },
+   "radii": {
+    "mean": 17060,
+    "median": 14210,
+    "p95": 44220,
+    "max": 54120
+   }
+  },
+  {
+   "body": "himalia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "506",
+   "relative": true,
+   "radiusKm": 85,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 11380000,
+    "median": 12290000,
+    "p95": 22680000,
+    "max": 24730000
+   },
+   "radii": {
+    "mean": 133800,
+    "median": 144500,
+    "p95": 266800,
+    "max": 291000
+   }
+  },
+  {
+   "body": "himalia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1800-01-01",
+   "windowTo": "2199-12-01",
+   "windowClipped": false,
+   "target": "506",
+   "relative": true,
+   "radiusKm": 85,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 15240000,
+    "median": 16260000,
+    "p95": 25350000,
+    "max": 25470000
+   },
+   "radii": {
+    "mean": 179200,
+    "median": 191300,
+    "p95": 298300,
+    "max": 299700
+   }
+  },
+  {
+   "body": "himalia",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "506",
+   "relative": false,
+   "radiusKm": 85,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 46.84,
+    "median": 37.37,
+    "p95": 127.5,
+    "max": 157.9
+   },
+   "radii": {
+    "mean": 0.5511,
+    "median": 0.4396,
+    "p95": 1.5,
+    "max": 1.857
    }
   },
   {

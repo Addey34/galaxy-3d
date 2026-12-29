@@ -4,7 +4,10 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import { bodyDynamics } from '@/config/gravity';
 import { HorizonsEphemerisService } from './HorizonsEphemerisService';
-import { EPHEMERIDES_DIR, horizonsManifest } from './horizonsTestFixture';
+import {
+  EPHEMERIDES_DIR,
+  startupManifest as horizonsManifest,
+} from './horizonsTestFixture';
 import { MAX_SIMULATION_SCALE } from '@/ui/speedSlider';
 import { bytesPerSimulatedDay, sustainableTimeScale } from './playbackBudget';
 

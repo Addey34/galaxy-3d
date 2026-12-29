@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import manifest from '../../public/assets/ephemerides/manifest.json';
+import manifest from '../../public/assets/ephemerides/startup/manifest.json';
 import {
   BYTES_PER_SAMPLE,
   READ_AHEAD_SECONDS,

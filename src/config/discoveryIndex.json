@@ -505,6 +505,21 @@
     }
    ]
   },
+  "himalia": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1904
+     ],
+     "who": "C.D. Perrine",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "hydra": {
    "claims": [
     {
@@ -1376,7 +1391,7 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 115,
-   "bytes": 11319,
+   "bytes": 11336,
    "retrieved": "2026-12-23"
   },
   "makemake": {

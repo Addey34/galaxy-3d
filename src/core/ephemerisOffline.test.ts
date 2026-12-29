@@ -6,7 +6,7 @@ import { HorizonsEphemerisService } from './HorizonsEphemerisService';
 import type { SceneWindowRequest } from './HorizonsEphemerisService';
 import { EphemerisStore, type EphemerisCacheLike } from './ephemerisStore';
 import {
-  horizonsManifest,
+  startupManifest as horizonsManifest,
   serveRealEphemerides,
   stubBrowser,
   type Served,

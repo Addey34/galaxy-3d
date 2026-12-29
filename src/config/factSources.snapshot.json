@@ -465,17 +465,18 @@
         "raw": "0.19"
       }
     },
-    "mimas": {
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+    "himalia": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
       "retrieved": "2026-12-23",
-      "updated": "2025-07-22",
+      "updated": "2023-12-06",
       "publishesTemperature": false,
-      "semiMajorAxisKm": 185520,
-      "siderealOrbitDays": 0.9424218,
-      "rotation": "S",
+      "semiMajorAxisKm": 11461000,
+      "siderealOrbitDays": 250.5662,
+      "rotation": null,
+      "rotationDays": 0.4,
       "visualGeometricAlbedo": {
-        "value": 0.6,
-        "raw": "0.6"
+        "value": 0.03,
+        "raw": "0.03"
       }
     },
     "enceladus": {
@@ -489,6 +490,58 @@
       "visualGeometricAlbedo": {
         "value": 1,
         "raw": "1.0"
+      }
+    },
+    "rhea": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 527040,
+      "siderealOrbitDays": 4.5175,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.7,
+        "raw": "0.7"
+      }
+    },
+    "iapetus": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 3560850,
+      "siderealOrbitDays": 79.330183,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": null,
+        "raw": "0.05 / 0.5"
+      }
+    },
+    "titan": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 1221870,
+      "siderealOrbitDays": 15.945421,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.22,
+        "raw": "0.22"
+      }
+    },
+    "mimas": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "retrieved": "2026-12-23",
+      "updated": "2025-07-22",
+      "publishesTemperature": false,
+      "semiMajorAxisKm": 185520,
+      "siderealOrbitDays": 0.9424218,
+      "rotation": "S",
+      "visualGeometricAlbedo": {
+        "value": 0.6,
+        "raw": "0.6"
       }
     },
     "tethys": {
@@ -517,32 +570,6 @@
         "raw": "0.7"
       }
     },
-    "rhea": {
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
-      "retrieved": "2026-12-23",
-      "updated": "2025-07-22",
-      "publishesTemperature": false,
-      "semiMajorAxisKm": 527040,
-      "siderealOrbitDays": 4.5175,
-      "rotation": "S",
-      "visualGeometricAlbedo": {
-        "value": 0.7,
-        "raw": "0.7"
-      }
-    },
-    "titan": {
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
-      "retrieved": "2026-12-23",
-      "updated": "2025-07-22",
-      "publishesTemperature": false,
-      "semiMajorAxisKm": 1221870,
-      "siderealOrbitDays": 15.945421,
-      "rotation": "S",
-      "visualGeometricAlbedo": {
-        "value": 0.22,
-        "raw": "0.22"
-      }
-    },
     "hyperion": {
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
       "retrieved": "2026-12-23",
@@ -554,19 +581,6 @@
       "visualGeometricAlbedo": {
         "value": 0.3,
         "raw": "0.3"
-      }
-    },
-    "iapetus": {
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
-      "retrieved": "2026-12-23",
-      "updated": "2025-07-22",
-      "publishesTemperature": false,
-      "semiMajorAxisKm": 3560850,
-      "siderealOrbitDays": 79.330183,
-      "rotation": "S",
-      "visualGeometricAlbedo": {
-        "value": null,
-        "raw": "0.05 / 0.5"
       }
     },
     "miranda": {
@@ -769,6 +783,13 @@
           "meanRadiusSigma": 3,
           "ephemeris": "JUP365"
         },
+        "himalia": {
+          "gmKm3s2": 0.15155,
+          "gmSigma": 0.05763,
+          "meanRadiusKm": 85,
+          "meanRadiusSigma": 10,
+          "ephemeris": "JUP344"
+        },
         "mimas": {
           "gmKm3s2": 2.50349,
           "gmSigma": 0.00014,
@@ -969,6 +990,12 @@
           "epoch": "2000-01-01.5",
           "semiMajorAxisKm": 181400,
           "periodDays": 0.499918
+        },
+        "himalia": {
+          "frame": "ecliptic",
+          "epoch": "2000-01-01.5",
+          "semiMajorAxisKm": 11439000,
+          "periodDays": 249.909
         },
         "mimas": {
           "frame": "Laplace",
@@ -3858,6 +3885,16 @@
           "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
+      },
+      "himalia": {
+        "naifId": 506,
+        "system": 5,
+        "rotation": null,
+        "radiiKm": [
+          85,
+          85,
+          85
+        ]
       },
       "pallas": {
         "naifId": 2000002,

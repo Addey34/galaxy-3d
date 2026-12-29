@@ -1,0 +1,6 @@
+{
+  "$comment": "Les lunes de planètes ajoutées par `pnpm entity:scaffold`, que `generate-horizons-ephemerides.mjs` demande à Horizons. `target` : le code de la lune, SANS point-virgule (506, pas « 506; » qui serait l'astéroïde 506). `expectedName` : ce que l'en-tête d'Horizons doit nommer. `stepDays` : le pas MESURÉ par l'outil, 4 jours sinon. `startTime` et `stopTime` : seulement quand Horizons sert moins que 1900-2101, dates lues dans son refus.",
+  "moons": {
+    "himalia": { "target": "506", "expectedName": "himalia", "center": "jupiter" }
+  }
+}

@@ -41,6 +41,11 @@ export const horizonsManifest = JSON.parse(
   readFileSync(EPHEMERIDES_DIR + 'manifest.json', 'utf-8')
 ) as { bodies: Record<string, HorizonsManifestEntry> };
 
+/** Celui que l'application charge au démarrage : le même, sans les mondes tardifs (`src/build/lateWorlds.ts`). */
+export const startupManifest = JSON.parse(
+  readFileSync(EPHEMERIDES_DIR + 'startup/manifest.json', 'utf-8')
+) as { bodies: Record<string, HorizonsManifestEntry> };
+
 /**
  * Instancie le service sur les fichiers du dépôt, avec la MÊME table de dynamique que la
  * couche de composition — sans elle, le service retomberait sur l'interpolation cubique seule
@@ -132,7 +137,7 @@ export function serveRealEphemerides(
   ): Promise<unknown> => {
     const url = String(input);
     if (url.endsWith('manifest.json'))
-      return { ok: true, json: async () => horizonsManifest };
+      return { ok: true, json: async () => startupManifest };
 
     const body = bodyOfUrl(url);
     const status = options.fail?.[body];
