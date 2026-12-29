@@ -23,6 +23,10 @@
    "count": 26,
    "bytes": 4635
   },
+  "arrokoth": {
+   "count": 5,
+   "bytes": 926
+  },
   "bennu": {
    "count": 36,
    "bytes": 9937
@@ -38,6 +42,10 @@
   "charon": {
    "count": 15,
    "bytes": 5091
+  },
+  "dactyl": {
+   "count": 2,
+   "bytes": 396
   },
   "deimos": {
    "count": 2,
@@ -66,6 +74,10 @@
   "enceladus": {
    "count": 87,
    "bytes": 19330
+  },
+  "epimetheus": {
+   "count": 2,
+   "bytes": 353
   },
   "eros": {
    "count": 41,
@@ -102,6 +114,10 @@
   "itokawa": {
    "count": 17,
    "bytes": 3490
+  },
+  "janus": {
+   "count": 4,
+   "bytes": 650
   },
   "lutetia": {
    "count": 37,
@@ -143,6 +159,10 @@
    "count": 20,
    "bytes": 4488
   },
+  "phoebe": {
+   "count": 25,
+   "bytes": 4781
+  },
   "pluto": {
    "count": 73,
    "bytes": 20515
@@ -150,6 +170,10 @@
   "proteus": {
    "count": 1,
    "bytes": 161
+  },
+  "puck": {
+   "count": 3,
+   "bytes": 470
   },
   "rhea": {
    "count": 144,
@@ -159,6 +183,10 @@
    "count": 13,
    "bytes": 3870
   },
+  "selam": {
+   "count": 3,
+   "bytes": 525
+  },
   "steins": {
    "count": 24,
    "bytes": 5307
@@ -166,6 +194,10 @@
   "tethys": {
    "count": 53,
    "bytes": 9430
+  },
+  "thebe": {
+   "count": 1,
+   "bytes": 166
   },
   "titan": {
    "count": 304,

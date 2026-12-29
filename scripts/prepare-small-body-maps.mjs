@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /* global Buffer, console, fetch, process */
 /**
- * CARTES DE PETITS CORPS SURVOLÉS, mises au repère de leur modèle livré (2026-12-26) : Tempel 1, Hartley 2, Šteins.
+ * CARTES DE PETITS CORPS SURVOLÉS, mises au repère de leur modèle livré (2026-12-26) : Tempel 1, Hartley 2, Šteins, puis Phœbé.
  *
  *   node scripts/prepare-small-body-maps.mjs [--only <corps>]
  *
  * Entrée et sortie dans `.cache/small-body-maps/` ; la sortie (`<corps>_map.png`) est la source que lit
  * `scripts/import-textures.mjs`. Quatre étapes, chacune mesurée :
  *
- * 1. SOURCE : son empreinte est vérifiée. Les deux mosaïques de comètes se téléchargent (nœud Small Bodies du PDS, à
+ * 1. SOURCE : son empreinte est vérifiée, et le cadre d'une planche légendée est retiré (`crop`). Les deux mosaïques de comètes se téléchargent (nœud Small Bodies du PDS, à
  *    l'Université du Maryland) ; la carte de Šteins vient de l'archive de Stooke, que son serveur ne sert qu'à un
  *    navigateur : à y déposer à la main.
  * 2. VIDE : la région connexe qu'aucune image éclairée ne couvre passe à 0, que l'import peint d'une teinte unie
@@ -66,6 +66,18 @@ const TARGETS = [
     emptyMax: 30,
     flattenDeg: 20,
     rollDeg: 201,
+  },
+  {
+    // La carte de l'équipe des caméras de Cassini, publiée avec son titre et ses graduations : le cadre se retire. 8 px par degré,
+    // LU sur les graduations (0° en x = 1629 et y = 903) ; 2 880 px à 233 m font bien le tour d'une lune de 106,8 km de rayon.
+    // 0 au centre, Est à droite : les cratères nommés par l'UAI (Jason, Admetus, Canthus) y tombent sur leurs cuvettes.
+    body: 'phoebe',
+    file: 'PIA07775_orig.jpg',
+    url: 'https://images-assets.nasa.gov/image/PIA07775/PIA07775~orig.jpg',
+    sha256: 'f9ba2bfa28d4d9ac54efe91407bc0ed4feee612d3005c83694922c56ba31d080',
+    crop: { left: 189, top: 183, width: 2880, height: 1440 },
+    emptyMax: 10,
+    flattenDeg: 20,
   },
 ];
 
@@ -182,7 +194,9 @@ function sample(grid, W, H, u, v) {
 }
 
 async function prepare(target) {
-  const { data, info } = await sharp(await source(target))
+  const image = sharp(await source(target));
+  if (target.crop) image.extract(target.crop);
+  const { data, info } = await image
     .greyscale()
     .raw()
     .toBuffer({ resolveWithObject: true });

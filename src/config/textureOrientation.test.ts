@@ -81,6 +81,9 @@ const WITNESSES: readonly {
   { body: 'tethys', feature: 'Demodocus', tone: 'bright' },
   { body: 'dione', feature: 'Lucagus', tone: 'bright' },
   { body: 'charon', feature: 'Nasreddin', tone: 'bright' },
+  // Cratère du sud resté dans l'ombre au passage de Cassini : douze fois plus sombre que son point opposé ET que son image miroir. Le
+  // recalage sur les bords de cratères ne marche pas ici (dix-neuf cratères utilisables, brouillés par le bord du sol jamais vu).
+  { body: 'phoebe', feature: 'Canthus', tone: 'dark' },
   { body: 'deimos', feature: 'Swift', tone: 'dark' },
   { body: 'titania', feature: 'Jessica', tone: 'bright' },
   { body: 'venus', feature: 'Maxwell Montes', tone: 'bright' },

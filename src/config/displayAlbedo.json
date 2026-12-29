@@ -51,7 +51,7 @@
     "hyperion": 0.24107,
     "kiviuq": 1.01499,
     "ijiraq": 1.01499,
-    "phoebe": 1.01147,
+    "phoebe": 0.34815,
     "paaliaq": 1.01499,
     "skathi": 1.01499,
     "albiorix": 1.01499,
@@ -1152,14 +1152,15 @@
     },
     {
       "body": "phoebe",
-      "rule": "plain",
+      "rule": "texture",
       "albedo": 0.08,
       "source": {
         "path": "nssdcaSatellites.phoebe.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
       },
-      "tintLuminance": 0.03955,
-      "gain": 1.01147
+      "texture": "public/assets/textures/phoebe/phoebe_surface_1k.jpg",
+      "textureMeanLuminance": 0.11489,
+      "gain": 0.34815
     },
     {
       "body": "paaliaq",

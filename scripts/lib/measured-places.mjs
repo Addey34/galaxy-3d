@@ -11,12 +11,26 @@ import { readFileSync } from 'node:fs';
 
 const POSES = new URL('../tumbler-poses.json', import.meta.url);
 
+/**
+ * Mondes dessinés dans une orientation SUPPOSÉE : celle de Dactyle n'a jamais été mesurée (sa fiche le dit), donc une longitude publiée
+ * n'y désigne aucun point du modèle. Ses noms restent dans la fiche et la recherche, à 0°, 0° comme l'UAI laisse les siens quand elle
+ * n'a pas de position (`core/gazetteer.ts`, `unplacedFeatures`) ; la valeur publiée reste sous `published`.
+ */
+const SUPPOSED_ORIENTATION = new Set(['dactyl']);
+
 /** Les formations d'un corps, déplacées là où ses photos les montrent quand elles ont été relevées ; inchangées sinon. */
 export function placedOnPhotos(
   body,
   features,
   targets = JSON.parse(readFileSync(POSES, 'utf8'))
 ) {
+  if (SUPPOSED_ORIENTATION.has(body))
+    return features.map((f) => ({
+      ...f,
+      lat: 0,
+      lon: 0,
+      published: { lat: f.lat, lon: f.lon },
+    }));
   const places = Object.values(targets).find((t) => t.body === body)?.places;
   if (!places) return features;
   const missing = Object.keys(places).filter(

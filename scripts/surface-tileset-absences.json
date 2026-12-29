@@ -21,6 +21,7 @@
     "eros": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "itokawa": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "ryugu": { "kind": "shape-model", "verified": "2026-10-21", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
+    "phoebe": { "kind": "licence-undecided", "verified": "2026-12-29", "layer": "PH_060315_DLR_basemap", "reason": "Le fond de carte de Trek est un produit du DLR (Roatsch et al.) : mêmes conditions que Ganymède et Mimas. La texture livrée vient de la planche PIA07775 de la NASA, libre de droits." },
     "hyperion": { "kind": "shape-model", "verified": "2026-12-28", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "pallas": { "kind": "shape-model", "verified": "2026-12-28", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },
     "proteus": { "kind": "shape-model", "verified": "2026-12-28", "reason": "Corps irrégulier à modèle de forme : le moteur de tuiles pose des carreaux sur une sphère ou un ellipsoïde." },

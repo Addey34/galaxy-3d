@@ -28,8 +28,8 @@
  * AUCUNE DEPENDANCE : un KMZ est un zip, et `zlib.inflateRawSync` suffit a en sortir le KML.
  * Ajouter une bibliotheque pour trente lignes couterait plus cher que de les ecrire.
  *
- * `--only <corps>`, `--offline` (cache dans `.cache/gaz/`), `--check` (n'ecrit rien, sort en
- * code 1 si un fichier livre a derive de la source).
+ * `--only <corps,corps>` (n'ecrit ni l'index ni les adoptions : `--offline` ensuite les refait), `--offline` (cache dans
+ * `.cache/gaz/`), `--check` (n'ecrit rien, sort en code 1 si un fichier livre a derive de la source).
  */
 import {
   existsSync,
@@ -77,12 +77,25 @@ const KMZ = (t) =>
   `https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/${t}_nomenclature_center_pts.kmz`;
 
 const args = process.argv.slice(2);
-const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
+const only = args.includes('--only')
+  ? args[args.indexOf('--only') + 1].split(',')
+  : null;
 const offline = args.includes('--offline');
 const check = args.includes('--check');
 
-/** Les cibles que l'IAU publie, LUES sur sa page plutot que recopiees. */
+/**
+ * Les cibles que l'IAU publie, LUES sur sa page plutot que recopiees. Deux cas s'en passent : `--only`, qui nomme deja ses
+ * corps, et `--offline`, dont les cibles sont les fichiers deja en cache (elle appelait quand meme la page jusqu'au
+ * 2026-12-29, jour ou son certificat etait expire alors que l'hebergeur des fichiers repondait normalement).
+ */
 async function iauTargets() {
+  if (only) return new Set(only.map((body) => body.toUpperCase()));
+  if (offline)
+    return new Set(
+      readdirSync(CACHE)
+        .filter((f) => f.endsWith('.kmz'))
+        .map((f) => f.slice(0, -'.kmz'.length))
+    );
   const { body: page } = await fetchPatiently(GIS_PAGE);
   const found = new Set();
   for (const m of page.matchAll(
@@ -289,13 +302,12 @@ const bodies = catalogueBodies();
 const pairs = [...targets]
   .map((t) => ({ target: t, body: t.toLowerCase() }))
   .filter((p) => bodies.has(p.body))
-  .filter((p) => !only || p.body === only)
   .sort((a, b) => a.body.localeCompare(b.body));
 
 if (pairs.length === 0) {
   console.error(
     only
-      ? `aucun corps ne correspond a --only ${only}`
+      ? `aucun corps du catalogue ne correspond a --only ${only.join(',')}`
       : 'aucun corps a traiter'
   );
   process.exit(1);

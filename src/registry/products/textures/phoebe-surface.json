@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "phoebe-surface",
+  "type": "texture",
+  "body": "phoebe",
+  "layer": "surface",
+  "shipped": true,
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "via",
+      "href": "https://images.nasa.gov/details/PIA07775"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA/JPL/Space Science Institute, Map of Phoebe, December 2005 (PIA07775), Cassini Imaging Science Subsystem",
+      "roles": ["producer"]
+    }
+  ],
+  "tier": "free",
+  "colorNature": "monochrome",
+  "filled": true,
+  "seen": {
+    "share": 0.87,
+    "probe": "Cassini"
+  },
+  "review": {
+    "status": "ready",
+    "processing": "import-textures",
+    "downloadUrl": "https://images-assets.nasa.gov/image/PIA07775/PIA07775~orig.jpg",
+    "sourcePage": "https://images.nasa.gov/details/PIA07775",
+    "sourceResolution": "233 m/pixel at the equator, 8 pixel/degree global map, equidistant projection",
+    "sourcePixelWidth": 2880,
+    "projection": "equirectangular",
+    "qualityClass": "native",
+    "note": "Importee le 2026-12-29 : la lune etait d'un gris uni. Carte globale publiee par l'equipe des cameras de Cassini en decembre 2005, tiree du survol du 11 juin 2004 ; la lune tourne en neuf heures, elle a donc montre toutes ses longitudes a l'approche et au depart. Le titre et les graduations de la planche sont retires ; l'echelle est lue sur ces graduations (8 pixels par degre, 0 au centre, Est a droite), et 2 880 pixels de 233 m font le tour d'une lune de 106,8 km de rayon, pour 106,5 publies. Verifie : dessines sur la carte, les crateres nommes par l'UAI (Jason, Admetus, Canthus, Mopsus) tombent sur leurs cuvettes, et leur image miroir ne tombe sur rien. L'eclairage a grande echelle du survol, que l'application calcule, est retire (scripts/prepare-small-body-maps.mjs). 87 % de la surface vue ; le reste, surtout le grand nord et le pole sud, noir dans la planche, est a la teinte moyenne du sol vu, sans detail invente. Environ 2 % de plus sont deja d'un gris uni dans la planche publiee. La luminosite est reglee sur l'albedo publie."
+  }
+}
