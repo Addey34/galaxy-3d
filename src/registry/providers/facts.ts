@@ -56,6 +56,24 @@ import collyer2026Weywot from './collyer-2026-weywot.json';
 import margoti2026QuaoarShape from './margoti-2026-quaoar-shape.json';
 import levison2024Dinkinesh from './levison-2024-dinkinesh.json';
 import weaver2016PlutoMoons from './weaver-2016-pluto-moons.json';
+import morgado2021Chariklo from './morgado-2021-chariklo.json';
+import bragaRibas2023Chiron from './braga-ribas-2023-chiron.json';
+import collyer2025Salacia from './collyer-2025-salacia.json';
+import lellouch2017Varuna from './lellouch-2017-varuna.json';
+import fernandezValenzuela2019Varuna from './fernandez-valenzuela-2019-varuna.json';
+import kilic2026Ixion from './kilic-2026-ixion.json';
+import souami2020Varda from './souami-2020-varda.json';
+import pereira2025ChironRings from './pereira-2025-chiron-rings.json';
+import proudfoot2026Varda from './proudfoot-2026-varda.json';
+import sharkey2026Kamooalewa from './sharkey-2026-kamooalewa.json';
+import marchis2021Kleopatra from './marchis-2021-kleopatra.json';
+import broz2021Kleopatra from './broz-2021-kleopatra.json';
+import broz2022Kleopatra from './broz-2022-kleopatra.json';
+import descamps2011Kleopatra from './descamps-2011-kleopatra.json';
+import berthier2014Sylvia from './berthier-2014-sylvia.json';
+import marchis2010Eugenia from './marchis-2010-eugenia.json';
+import marchis2014Hektor from './marchis-2014-hektor.json';
+import jplRadarToutatis from './jpl-radar-toutatis.json';
 import sickafoose2019Vanth from './sickafoose-2019-vanth.json';
 import kiss2019Gonggong from './kiss-2019-gonggong.json';
 import pal2012Sedna from './pal-2012-sedna.json';
@@ -142,6 +160,26 @@ export const FACT_SOURCE_PROVIDERS = {
   'margoti-2026-quaoar-shape': asFactSource(margoti2026QuaoarShape),
   'levison-2024-dinkinesh': asFactSource(levison2024Dinkinesh),
   'weaver-2016-pluto-moons': asFactSource(weaver2016PlutoMoons),
+  'morgado-2021-chariklo': asFactSource(morgado2021Chariklo),
+  'braga-ribas-2023-chiron': asFactSource(bragaRibas2023Chiron),
+  'collyer-2025-salacia': asFactSource(collyer2025Salacia),
+  'lellouch-2017-varuna': asFactSource(lellouch2017Varuna),
+  'fernandez-valenzuela-2019-varuna': asFactSource(
+    fernandezValenzuela2019Varuna
+  ),
+  'kilic-2026-ixion': asFactSource(kilic2026Ixion),
+  'souami-2020-varda': asFactSource(souami2020Varda),
+  'pereira-2025-chiron-rings': asFactSource(pereira2025ChironRings),
+  'proudfoot-2026-varda': asFactSource(proudfoot2026Varda),
+  'sharkey-2026-kamooalewa': asFactSource(sharkey2026Kamooalewa),
+  'marchis-2021-kleopatra': asFactSource(marchis2021Kleopatra),
+  'broz-2021-kleopatra': asFactSource(broz2021Kleopatra),
+  'broz-2022-kleopatra': asFactSource(broz2022Kleopatra),
+  'descamps-2011-kleopatra': asFactSource(descamps2011Kleopatra),
+  'berthier-2014-sylvia': asFactSource(berthier2014Sylvia),
+  'marchis-2010-eugenia': asFactSource(marchis2010Eugenia),
+  'marchis-2014-hektor': asFactSource(marchis2014Hektor),
+  'jpl-radar-toutatis': asFactSource(jplRadarToutatis),
   'sickafoose-2019-vanth': asFactSource(sickafoose2019Vanth),
   'kiss-2019-gonggong': asFactSource(kiss2019Gonggong),
   'pal-2012-sedna': asFactSource(pal2012Sedna),

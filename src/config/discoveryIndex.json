@@ -38,6 +38,21 @@
   }
  },
  "bodies": {
+  "actaea": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": null,
+     "ref": "Noll et al. (2006), IAUC 8751",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=120347",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "adrastea": {
    "claims": [
     {
@@ -110,6 +125,21 @@
      "ref": "IAUC 7545",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "alexhelios": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2008
+     ],
+     "who": null,
+     "ref": "Marchis et al. (2008), IAUC 8980",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=216",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -536,6 +566,19 @@
     }
    ]
   },
+  "chariklo": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1997-02-15",
+     "who": "Spacewatch",
+     "where": "Kitt Peak",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=10199",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "charon": {
    "claims": [
     {
@@ -551,6 +594,19 @@
     }
    ]
   },
+  "chiron": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1977-10-18",
+     "who": "Kowal, C.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2060",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "churyumov-gerasimenko": {
    "claims": [
     {
@@ -561,6 +617,21 @@
      "where": "Alma-Ata Observatory, Russia",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=67P",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "cleoselene": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2008
+     ],
+     "who": null,
+     "ref": "Marchis et al. (2008), IAUC 8980",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=216",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -858,6 +929,19 @@
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "encke": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1786-01-17",
+     "who": "Mechain, Pierre F. A.",
+     "where": null,
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2P",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -1197,6 +1281,19 @@
     }
    ]
   },
+  "geographos": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1951-09-14",
+     "who": "Wilson, A. G. and Minkowski, R.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1620",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "gerd": {
    "claims": [
     {
@@ -1293,6 +1390,18 @@
      "ref": "MPEC 2019-T154",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "hale-bopp": {
+   "claims": [
+    {
+     "source": "nasa-science",
+     "form": "day",
+     "day": "1995-07-23",
+     "who": "Alan Hale, Thomas Bopp",
+     "url": "https://science.nasa.gov/solar-system/comets/c-1995-o1-hale-bopp/",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -1623,6 +1732,21 @@
     }
    ]
   },
+  "ilmare": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2009
+     ],
+     "who": null,
+     "ref": null,
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=174567",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "io": {
    "claims": [
     {
@@ -1678,6 +1802,19 @@
      "where": "Socorro",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=25143",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "ixion": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2001-05-22",
+     "who": "Buie, M. W.",
+     "where": "Cerro Tololo",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=28978",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -1792,6 +1929,19 @@
      "ref": "IAUC 7555",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "kamooalewa": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2016-04-27",
+     "who": "Pan-STARRS 1",
+     "where": "Haleakala",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=469219",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -2522,6 +2672,21 @@
     }
    ]
   },
+  "petit-prince": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      1998
+     ],
+     "who": null,
+     "ref": "Merline et al. (1999), IAUC 7129",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=45",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "phaethon": {
    "claims": [
     {
@@ -2775,6 +2940,21 @@
     }
    ]
   },
+  "remus": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": null,
+     "ref": "Marchis et al. (2005), Nature 436",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=87",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "rhea": {
    "claims": [
     {
@@ -2787,6 +2967,21 @@
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "romulus": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": null,
+     "ref": "Brown and Margot (2001), IAUC 7588",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=87",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -2815,6 +3010,19 @@
      "where": "Socorro",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=162173",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "salacia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2004-09-22",
+     "who": "Roe, H. G., Brown, M. E., Barkume, K. M.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=120347",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -2910,6 +3118,21 @@
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "skamandrios": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": null,
+     "ref": "Marchis et al. (2006), IAUC 8732",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=624",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -3314,6 +3537,19 @@
     }
    ]
   },
+  "toutatis": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1989-01-04",
+     "who": "Pollas, C.",
+     "where": "Caussols",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=4179",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "trinculo": {
    "claims": [
     {
@@ -3398,6 +3634,32 @@
      "ref": "Brown and Suer (2007), IAUC 8812",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=90482",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "varda": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2003-06-21",
+     "who": "Larsen, J. A.",
+     "where": "Kitt Peak",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=174567",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
+  "varuna": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2000-11-28",
+     "who": "Spacewatch",
+     "where": "Kitt Peak",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=20000",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -3529,7 +3791,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=45",
    "total": 2,
-   "bytes": 214,
+   "bytes": 236,
    "retrieved": "2026-12-29"
   },
   "eurybates": {
@@ -3557,7 +3819,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=624",
    "total": 1,
-   "bytes": 122,
+   "bytes": 143,
    "retrieved": "2026-12-29"
   },
   "ida": {
@@ -3578,7 +3840,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=216",
    "total": 2,
-   "bytes": 241,
+   "bytes": 281,
    "retrieved": "2026-12-29"
   },
   "makemake": {
@@ -3630,6 +3892,13 @@
    "bytes": 135,
    "retrieved": "2026-12-23"
   },
+  "salacia": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=120347",
+   "total": 1,
+   "bytes": 133,
+   "retrieved": "2026-12-29"
+  },
   "saturn": {
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
@@ -3641,7 +3910,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=87",
    "total": 2,
-   "bytes": 234,
+   "bytes": 266,
    "retrieved": "2026-12-29"
   },
   "uranus": {
@@ -3650,6 +3919,13 @@
    "total": 29,
    "bytes": 3711,
    "retrieved": "2026-12-23"
+  },
+  "varda": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=174567",
+   "total": 1,
+   "bytes": 106,
+   "retrieved": "2026-12-29"
   }
  }
 }

@@ -71,6 +71,8 @@ export interface RingStructure {
     readonly profile: string;
     /** Presque transparent (Quaoar) : une vignette ne le montrerait pas. */
     readonly faint?: boolean;
+    /** Plusieurs anneaux étroits et sombres (Chariklo, Chiron) : trop fins pour une vignette, et la fiche en parle au pluriel ; `changing` : ils changent, et leur clarté est supposée (Chiron). */
+    readonly several?: true | 'changing';
   };
   /** Composantes publiées que le disque ne dessine pas faute de modèle de diffusion justifié (bande + raison). */
   readonly undrawn?: readonly (PublishedRingBand & {
@@ -391,6 +393,112 @@ export const QUAOAR_RINGS: RingStructure = {
   notDrawn: ['ring.arcs', 'ring.radial-structure'],
 };
 
+const mean = (values: readonly number[]): number =>
+  values.reduce((sum, x) => sum + x, 0) / values.length;
+
+/**
+ * Les deux anneaux de Chariklo (Morgado et al. 2021 ; confrontés au relevé par `articleShapes.test.ts`). L'opacité vue de face est celle
+ * d'une des coupes où l'anneau intérieur est résolu. L'anneau extérieur ne l'a jamais été : seul son produit largeur par opacité est
+ * publié, et `drawnWidthKm` est la finesse de l'instrument qui ne l'a pas résolu. `ioverF` : le modèle de Leiva et al. 2017.
+ */
+export const CHARIKLO_OCCULTATION = {
+  ioverF: 0.049,
+  /** L'inclinaison des anneaux vus de la Terre à l'occultation du 2017-07-23. */
+  openingDeg: 45,
+  drawnWidthKm: 1,
+  rings: [
+    { name: 'C1R', radiusKm: 385.9, widthKm: [6.5], opacity: 0.3 },
+    { name: 'C2R', radiusKm: 399.8, equivalentWidthKm: 0.117 },
+  ],
+} as const;
+
+const [CHARIKLO_C1R, CHARIKLO_C2R] = CHARIKLO_OCCULTATION.rings;
+
+export const CHARIKLO_RINGS: RingStructure = {
+  id: 'chariklo',
+  planetRadiusKm: 124.8,
+  span: { innerKm: 380, outerKm: 403 },
+  reflectance: CHARIKLO_OCCULTATION.ioverF,
+  reflectanceNote:
+    'inutilisée : la luminosité vient de l’I/F publié (`config/measuredRing`), pas d’une réflectance',
+  sources: [
+    {
+      label: 'Morgado et al. 2021, A&A 652, A141 (occultations de 2013 à 2020)',
+      url: 'https://arxiv.org/abs/2107.07904',
+    },
+  ],
+  bands: [
+    centred(
+      CHARIKLO_C1R.name,
+      CHARIKLO_C1R.radiusKm,
+      CHARIKLO_C1R.widthKm[0],
+      -Math.log(1 - CHARIKLO_C1R.opacity)
+    ),
+    centred(
+      CHARIKLO_C2R.name,
+      CHARIKLO_C2R.radiusKm,
+      CHARIKLO_OCCULTATION.drawnWidthKm,
+      -Math.log(
+        1 - CHARIKLO_C2R.equivalentWidthKm / CHARIKLO_OCCULTATION.drawnWidthKm
+      )
+    ),
+  ],
+  measured: { profile: 'chariklo', several: true },
+  notDrawn: ['ring.radial-structure'],
+};
+
+/**
+ * Les trois anneaux de Chiron et le disque léger qui les baigne, le 10 septembre 2023 (Pereira et al. 2025 ; confrontés au relevé par
+ * `articleShapes.test.ts`). Ils CHANGENT d'une occultation à l'autre : l'article donne des fourchettes, le milieu est dessiné. Leur clarté
+ * n'est pas mesurée : elle est supposée celle du sol de Chiron.
+ */
+export const CHIRON_OCCULTATION = {
+  albedo: 0.076,
+  rings: [
+    {
+      name: 'Chi1R',
+      radiusKm: 273,
+      equivalentWidthKm: [0.2, 0.8],
+      tau: [0.045, 0.12],
+    },
+    {
+      name: 'Chi2R',
+      radiusKm: 325,
+      equivalentWidthKm: [0.6, 0.9],
+      tau: [0.1, 0.35],
+    },
+    { name: 'Chi3R', radiusKm: 438, widthKm: [7, 5], tau: [0.03, 0.3] },
+    { name: 'disc', boundsKm: [200, 800], tau: [0.016] },
+  ],
+} as const;
+
+export const CHIRON_RINGS: RingStructure = {
+  id: 'chiron',
+  planetRadiusKm: 98,
+  span: { innerKm: 195, outerKm: 805 },
+  reflectance: CHIRON_OCCULTATION.albedo,
+  reflectanceNote:
+    'inutilisée : la luminosité vient de l’albédo supposé (`config/measuredRing`), pas d’une réflectance',
+  sources: [
+    {
+      label: 'Pereira et al. 2025, ApJL 992, L19 (occultation du 2023-09-10)',
+      url: 'https://arxiv.org/abs/2510.12388',
+    },
+  ],
+  bands: CHIRON_OCCULTATION.rings.map((ring) => {
+    const tau = mean(ring.tau);
+    if ('boundsKm' in ring)
+      return bounded(ring.name, ring.boundsKm[0], ring.boundsKm[1], tau);
+    const width =
+      'widthKm' in ring
+        ? mean(ring.widthKm)
+        : mean(ring.equivalentWidthKm) / tau;
+    return centred(ring.name, ring.radiusKm, width, tau, 'range-midpoint');
+  }),
+  measured: { profile: 'chiron', several: 'changing' },
+  notDrawn: ['ring.radial-structure'],
+};
+
 /** Opacité de la bande la plus opaque, en incidence normale (1 - exp(-tau)). */
 export function peakOpacity(structure: RingStructure): number {
   return Math.max(...structure.bands.map((b) => 1 - Math.exp(-b.tau)));
@@ -412,4 +520,6 @@ export const RING_STRUCTURES: Readonly<Record<string, RingStructure>> = {
   jupiter: JUPITER_RINGS,
   haumea: HAUMEA_RING,
   quaoar: QUAOAR_RINGS,
+  chariklo: CHARIKLO_RINGS,
+  chiron: CHIRON_RINGS,
 };

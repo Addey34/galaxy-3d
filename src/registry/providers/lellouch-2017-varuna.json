@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "lellouch-2017-varuna",
+  "role": "fact-source",
+  "publisher": "Lellouch et al.",
+  "title": "The thermal emission of Centaurs and Trans-Neptunian objects at millimeter wavelengths from ALMA observations",
+  "url": "https://arxiv.org/abs/1709.06747",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 608, A45",
+  "published": "2017",
+  "doi": "10.1051/0004-6361/201731676",
+  "accessed": "2026-12-29"
+}

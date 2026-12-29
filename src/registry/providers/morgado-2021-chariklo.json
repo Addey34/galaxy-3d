@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "morgado-2021-chariklo",
+  "role": "fact-source",
+  "publisher": "Morgado et al.",
+  "title": "Refined physical parameters for Chariklo's body and rings from stellar occultations observed between 2013 and 2020",
+  "url": "https://arxiv.org/abs/2107.07904",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 652, A141",
+  "published": "2021",
+  "doi": "10.1051/0004-6361/202141543",
+  "accessed": "2026-12-29"
+}

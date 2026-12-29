@@ -52,7 +52,9 @@ export function setupShapeOriginBlock(
     ring.hidden = !drawn;
     if (!drawn) return;
     labelText.textContent = t(
-      drawn.faint ? 'bi.shapeOrigin.assistedRings' : 'bi.shapeOrigin.assisted',
+      drawn.faint || drawn.several
+        ? 'bi.shapeOrigin.assistedRings'
+        : 'bi.shapeOrigin.assisted',
       { gain: String(drawn.assistedGain) }
     );
     ringNote.textContent = t(
@@ -60,7 +62,11 @@ export function setupShapeOriginBlock(
         ? 'bi.shapeOrigin.arcs'
         : drawn.faint
           ? 'bi.shapeOrigin.faintRings'
-          : 'bi.shapeOrigin.ring'
+          : drawn.several === 'changing'
+            ? 'bi.shapeOrigin.changingRings'
+            : drawn.several
+              ? 'bi.shapeOrigin.severalRings'
+              : 'bi.shapeOrigin.ring'
     );
   };
   const render = (): void => {
@@ -97,9 +103,11 @@ export function setupShapeOriginBlock(
                 ? 'bi.shapeOrigin.top'
                 : shape.lightCurve
                   ? 'bi.shapeOrigin.lightCurve'
-                  : shape.periodErrorHours
-                    ? 'bi.shapeOrigin.lostPhase'
-                    : 'bi.shapeOrigin',
+                  : shape.ringed
+                    ? 'bi.shapeOrigin.ringed'
+                    : shape.periodErrorHours
+                      ? 'bi.shapeOrigin.lostPhase'
+                      : 'bi.shapeOrigin',
       {
         size,
         near: near ?? '',

@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "marchis-2014-hektor",
+  "role": "fact-source",
+  "publisher": "Marchis et al.",
+  "title": "The Puzzling Mutual Orbit of the Binary Trojan Asteroid (624) Hektor",
+  "url": "https://arxiv.org/abs/1402.7336",
+  "kind": "article",
+  "journal": "The Astrophysical Journal Letters 783, L37",
+  "published": "2014",
+  "doi": "10.1088/2041-8205/783/2/L37",
+  "accessed": "2026-12-29"
+}

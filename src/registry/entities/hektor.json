@@ -37,6 +37,9 @@
         "pt-BR": "Curvas de luz, modelo de forma convexo (os seus côncavos não são desenhados) de Kaasalainen et al. 2002 (A&A 383, L19), modelo DAMIT 232 (CC BY 4.0), usado com as suas 2040 facetas completas."
       }
     },
+    "satellites": [
+      "skamandrios"
+    ],
     "description": {
       "en": "The largest of the Trojans, the asteroids that share the orbit of Jupiter. It is very long for its width, perhaps two bodies resting against each other, and it has a small moon, Skamandrios. A hero of Troy, it travels all the same in the camp named after the Greeks, ahead of Jupiter.",
       "fr": "Le plus grand des troyens, les astéroïdes qui partagent l’orbite de Jupiter. Il est très long pour sa largeur, peut-être deux corps posés l’un contre l’autre, et il a une petite lune, Skamandrios. Héros de Troie, il voyage pourtant dans le camp nommé d’après les Grecs, en avant de Jupiter.",
@@ -62,22 +65,21 @@
       "citation": "DAMIT 232, Kaasalainen et al. (2002)"
     },
     "massKg": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
-      }
+      "value": 7.9e+18,
+      "source": "marchis-2014-hektor",
+      "method": "measured",
+      "uncertainty": 1.4e+18
     },
     "gravity": {
-      "published": false,
-      "reason": {
-        "en": "Surface gravity is derived from a mass, and none is published for this body.",
-        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
-        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
-        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
-      }
+      "value": {
+        "$massKg": 7.9e+18,
+        "$radiusKm": {
+          "$diameterKm": 175
+        }
+      },
+      "source": "marchis-2014-hektor",
+      "method": "derived",
+      "detail": "gravityFromMass"
     },
     "meanTempC": {
       "published": false,

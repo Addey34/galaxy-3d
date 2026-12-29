@@ -1,0 +1,102 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "varda",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Varda",
+      "fr": "Varda",
+      "es": "Varda",
+      "pt-BR": "Varda"
+    },
+    "a": 45.74522448572489,
+    "e": 0.1426081905504674,
+    "iDeg": 21.51097732169157,
+    "omDeg": 184.0963128710814,
+    "wDeg": 183.2156233155114,
+    "maDeg": 278.4461810756782,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xa08fc0",
+    "fallbackColor": "0x595959",
+    "visualRadius": 0.0581,
+    "satellites": [
+      "ilmare"
+    ],
+    "description": {
+      "en": "A world of about 740 kilometres beyond Neptune, named after the queen of the stars in Tolkien’s tales. On 10 September 2018 it hid a star, which gave its size. Its moon Ilmarë is half as wide and goes round it in 5 days and 18 hours.",
+      "fr": "Un monde d’environ 740 kilomètres au-delà de Neptune, qui porte le nom de la reine des étoiles dans les récits de Tolkien. Le 10 septembre 2018, il a caché une étoile, ce qui a donné sa taille. Sa lune Ilmarë est moitié moins large et en fait le tour en 5 jours et 18 heures.",
+      "es": "Un mundo de unos 740 kilómetros más allá de Neptuno, que lleva el nombre de la reina de las estrellas en los relatos de Tolkien. El 10 de septiembre de 2018 ocultó una estrella, lo que dio su tamaño. Su luna Ilmarë tiene la mitad de su anchura y le da la vuelta en 5 días y 18 horas.",
+      "pt-BR": "Um mundo de cerca de 740 quilômetros além de Netuno, com o nome da rainha das estrelas nas histórias de Tolkien. Em 10 de setembro de 2018, ele escondeu uma estrela, o que deu o seu tamanho. A sua lua Ilmarë tem metade da sua largura e dá a volta nele em 5 dias e 18 horas."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/174567_Varda",
+      "fr": "https://fr.wikipedia.org/wiki/(174567)_Varda",
+      "es": "https://es.wikipedia.org/wiki/(174567)_Varda",
+      "pt-BR": "https://pt.wikipedia.org/wiki/174567_Varda"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 370,
+      "source": "souami-2020-varda",
+      "method": "measured",
+      "uncertainty": 7
+    },
+    "massKg": {
+      "value": 267500000000000000000,
+      "source": "proudfoot-2026-varda",
+      "method": "measured",
+      "uncertainty": 4900000000000000000,
+      "detail": "systemMass"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 267500000000000000000,
+        "$radiusKm": 370
+      },
+      "source": "proudfoot-2026-varda",
+      "method": "derived",
+      "detail": "gravityFromSystemMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 5.91,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (174567;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

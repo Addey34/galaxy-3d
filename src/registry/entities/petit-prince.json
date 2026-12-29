@@ -1,0 +1,171 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "petit-prince",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Petit-Prince",
+      "fr": "Petit-Prince",
+      "es": "Petit-Prince",
+      "pt-BR": "Petit-Prince"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": -4.7164
+    },
+    "orbitalColor": "0xf0d060",
+    "fallbackColor": "0x484848",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 1164.5
+      },
+      "eccentricity": 0.006,
+      "inclinationRad": {
+        "$deg": 130.5839
+      },
+      "ascendingNodeRad": {
+        "$deg": 210.7962
+      },
+      "argPerihelionRad": {
+        "$deg": 149.2767
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 6.0416
+      },
+      "epoch": {
+        "$date": "2003-12-06T12:00:00.000Z"
+      },
+      "periodDays": 4.715135,
+      "precession": {
+        "poleLongitudeRad": {
+          "$deg": 129.6446
+        },
+        "poleLatitudeRad": {
+          "$deg": -38.338
+        },
+        "nodeRadPerYear": {
+          "$deg": -40.78
+        },
+        "periapsisRadPerYear": {
+          "$deg": 81.56
+        }
+      }
+    },
+    "publishedOrbit": {
+      "article": "Marchis et al. 2010",
+      "from": "1998-11-01",
+      "to": "2007-09-09",
+      "meanKm": 30
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The first moon of an asteroid found with a telescope on Earth, on 1 November 1998, from Hawaii. About 7 kilometres wide, it is named after the son of Empress Eugénie, and after the little prince of Saint-Exupéry, who lived on an asteroid. Its orbit fits the pictures taken from 1998 to 2007: today, the place shown is only a possibility. Eugenia has a second, smaller moon, still without an official name and not shown here.",
+        "fr": "La première lune d’un astéroïde trouvée avec un télescope sur Terre, le 1er novembre 1998, depuis Hawaï. Large d’environ 7 kilomètres, elle doit son nom au fils de l’impératrice Eugénie, et au petit prince de Saint-Exupéry, qui vivait sur un astéroïde. Son orbite suit les photos prises de 1998 à 2007 : aujourd’hui, la place montrée n’est qu’une possibilité. Eugénie a une deuxième lune, plus petite, encore sans nom officiel et pas montrée ici.",
+        "es": "La primera luna de un asteroide hallada con un telescopio desde la Tierra, el 1 de noviembre de 1998, desde Hawái. De unos 7 kilómetros de ancho, debe su nombre al hijo de la emperatriz Eugenia y al principito de Saint-Exupéry, que vivía en un asteroide. Su órbita sigue las fotos tomadas de 1998 a 2007: hoy, el lugar que se muestra es solo una posibilidad. Eugenia tiene una segunda luna, más pequeña, aún sin nombre oficial y que no se muestra aquí.",
+        "pt-BR": "A primeira lua de um asteroide encontrada com um telescópio na Terra, em 1º de novembro de 1998, a partir do Havaí. Com cerca de 7 quilômetros de largura, ela deve o nome ao filho da imperatriz Eugênia e ao pequeno príncipe de Saint-Exupéry, que vivia em um asteroide. A sua órbita segue as fotos feitas de 1998 a 2007: hoje, o lugar mostrado é só uma possibilidade. Eugênia tem uma segunda lua, menor, ainda sem nome oficial e não mostrada aqui."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Petit-Prince_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Petit-Prince",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Petit-Prince_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 3.5
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 7
+      },
+      "source": "marchis-2010-eugenia",
+      "method": "derived",
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Eugenia for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté d’Eugénie pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Eugenia para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Eugênia para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 1165
+      },
+      "source": "marchis-2010-eugenia",
+      "method": "measured"
+    },
+    "orbitPeriodDays": {
+      "value": 4.7164,
+      "source": "marchis-2010-eugenia",
+      "method": "measured"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Eugenia the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Eugénie, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Eugenia, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Eugênia, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-29 (lot « Les petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes.",
+    "rotationSpeed": "Rendu seulement : synchrone, une convention ; négative, parce que son orbite va à l'envers des planètes, comme son astre."
+  }
+}

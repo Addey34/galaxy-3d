@@ -1,5 +1,5 @@
 /**
- * Les anneaux rendus depuis des MESURES (`config/measuredRing` : Saturne, Neptune, Hauméa, Quaoar). Morceau chargé à la demande (import dynamique
+ * Les anneaux rendus depuis des MESURES (`config/measuredRing` : Saturne, Neptune, Hauméa, Quaoar, Chariklo, Chiron). Morceau chargé à la demande (import dynamique
  * depuis `CelestialObject`). Il se chaîne sur le matériau de `createRingMaterial` et sur celui de la surface :
  *
  *  - l'anneau : opacité et albédo mesurés, lumière de `core/denseRing` calculée à chaque fragment. La face éclairée est claire ;
@@ -36,6 +36,8 @@ export interface DenseRing {
   readonly assistedGain: number;
   /** Anneaux presque transparents (Quaoar) : la fiche le dit autrement. */
   readonly faint: boolean;
+  /** Plusieurs anneaux étroits : la fiche en parle au pluriel. */
+  readonly several: boolean | 'changing';
   /** Des arcs y sont dessinés (Neptune) : la fiche dit lesquels. */
   readonly hasArcs: boolean;
   setAssisted(on: boolean): void;
@@ -360,6 +362,7 @@ uniform vec3 uDenseGlobeNormal;${COMMON_GLSL}`
     },
     assistedGain: gain,
     faint,
+    several: measured.several ?? false,
     hasArcs: measured.arcs !== undefined,
     setAssisted: (on) => {
       own.uDenseSunLight.value

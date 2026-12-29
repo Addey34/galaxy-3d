@@ -183,6 +183,8 @@
     "sylvia": { "cache": ".cache/shapes/sylvia_damit719.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/719/shape.obj", "dataset": "DAMIT, modèle 719 (Hanuš et al. (2017))", "flags": [ "--z-up" ] },
     "eugenia": { "cache": ".cache/shapes/eugenia_damit1812.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/1812/shape.obj", "dataset": "DAMIT, modèle 1812 (Hanuš et al. (2017))", "flags": [ "--z-up" ] },
     "hektor": { "cache": ".cache/shapes/hektor_damit232.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/232/shape.obj", "dataset": "DAMIT, modèle 232 (Kaasalainen et al. (2002))", "flags": [ "--z-up" ] },
-    "phaethon": { "cache": ".cache/shapes/phaethon_damit4394.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4394/shape.obj", "dataset": "DAMIT, modèle 4394 (Hanuš et al. (2018))", "flags": [ "--z-up" ] }
+    "phaethon": { "cache": ".cache/shapes/phaethon_damit4394.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4394/shape.obj", "dataset": "DAMIT, modèle 4394 (Hanuš et al. (2018))", "flags": [ "--z-up" ] },
+    "toutatis": { "cache": ".cache/shapes/toutatis.obj", "url": "https://echo.jpl.nasa.gov/asteroids/shapes/toutatis.obj", "dataset": "NASA/JPL, asteroid radar research, toutatis.obj (Hudson et Ostro 1995)", "flags": [ "--z-up" ] },
+    "geographos": { "cache": ".cache/shapes/geographos_damit270.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/270/shape.obj", "dataset": "DAMIT, modèle 270 (Ďurech et al. (2008))", "flags": [ "--z-up", "--scale=2.0633" ] }
   }
 }

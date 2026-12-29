@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "hale-bopp",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Hale-Bopp",
+      "fr": "Hale-Bopp",
+      "es": "Hale-Bopp",
+      "pt-BR": "Hale-Bopp"
+    },
+    "a": 180.1554800689909,
+    "e": 0.9949126551461109,
+    "iDeg": 89.76952938034762,
+    "omDeg": 281.7372689030623,
+    "wDeg": 130.6503045023052,
+    "maDeg": 4.281807099917236,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0x8fd0e8",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "The great comet of 1997, which could be seen with the naked eye for about eighteen months. Its nucleus, about 60 kilometres wide, is one of the largest known for a comet. It is now far beyond Neptune, and will not be back for more than two thousand years.",
+      "fr": "La grande comète de 1997, visible à l’œil nu pendant environ dix-huit mois. Son noyau, large d’environ 60 kilomètres, est l’un des plus grands connus pour une comète. Elle est maintenant loin au-delà de Neptune et ne reviendra pas avant plus de deux mille ans.",
+      "es": "El gran cometa de 1997, visible a simple vista durante unos dieciocho meses. Su núcleo, de unos 60 kilómetros de ancho, es uno de los mayores conocidos en un cometa. Ahora está mucho más allá de Neptuno y no volverá antes de más de dos mil años.",
+      "pt-BR": "O grande cometa de 1997, visível a olho nu durante cerca de dezoito meses. O seu núcleo, com cerca de 60 quilômetros de largura, é um dos maiores conhecidos em um cometa. Ele está agora muito além de Netuno e só voltará daqui a mais de dois mil anos."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_Hale%E2%80%93Bopp",
+      "fr": "https://fr.wikipedia.org/wiki/C/1995_O1_(Hale-Bopp)",
+      "es": "https://es.wikipedia.org/wiki/Cometa_Hale-Bopp",
+      "pt-BR": "https://pt.wikipedia.org/wiki/Hale-Bopp"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 60
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 10,
+      "detail": "radiusFromDiameter",
+      "citation": "Fernandez (2002) Earth, Moon and Planets 89:3-25"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (90002260;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

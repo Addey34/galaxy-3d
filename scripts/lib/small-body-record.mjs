@@ -98,6 +98,8 @@ export const citationOf = (ref) =>
  * @param body `{ id, sstr, names, wiki, description, kind, color, listed }` : la commande, relue par un humain
  * @param facts la ligne de ce corps dans `factSources.snapshot.json` (`sbdb`)
  * @param orbit `{ a, e, iDeg, omDeg, wDeg, maDeg, epoch, barycentric }` d'Horizons
+ * `body` peut aussi porter ce qu'un ARTICLE publie et que la SBDB ignore : `facts` (des faits de fiche, repris tels quels), `albedo`
+ * (`{ value, from }`), `elements` (un anneau, une taille en mode éducatif).
  * @param shape `{ model, article, credit, extentRatio, tiltDeg, hours }` de DAMIT, ou `null`
  */
 export function smallBodyRecord(body, facts, orbit, shape) {
@@ -109,13 +111,14 @@ export function smallBodyRecord(body, facts, orbit, shape) {
   const { rotationHours, gmKm3s2 } = facts;
   // La taille que l'auteur de la forme a mesurée avec elle prime : une forme à une autre échelle ne serait pas la sienne.
   const diameterKm = shape?.diameterKm ?? facts.diameterKm;
-  const albedo = shape?.albedo ?? facts.albedo;
-  if (!diameterKm)
+  const albedo = body.albedo ?? shape?.albedo ?? facts.albedo;
+  const own = body.facts ?? {};
+  if (!diameterKm && !own.radiusKm)
     throw new Error(
-      `${body.id} : la SBDB ne publie pas sa taille, à chercher dans un article (la fiche s'écrit à la main)`
+      `${body.id} : la SBDB ne publie pas sa taille, à chercher dans un article (« facts.radiusKm » de la recette)`
     );
-  const sigma = diameterKm.sigma;
-  const damit = shape ? `DAMIT ${shape.model}, ${shape.article}` : null;
+  const sigma = diameterKm?.sigma;
+  const damit = shape?.model ? `DAMIT ${shape.model}, ${shape.article}` : null;
   return {
     $schema: '../schema/entity.schema.json',
     id: body.id,
@@ -127,7 +130,7 @@ export function smallBodyRecord(body, facts, orbit, shape) {
           : 'asteroid',
     source: 'small-body',
     startup: false,
-    ...(shape ? { publishedRotation: true } : {}),
+    ...(shape?.hours ? { publishedRotation: true } : {}),
     ...(!shape && body.shapeGap ? { gaps: { shapeModel: body.shapeGap } } : {}),
     elements: {
       displayName: body.names,
@@ -143,7 +146,7 @@ export function smallBodyRecord(body, facts, orbit, shape) {
               ...(albedo
                 ? {
                     albedo: albedo.value,
-                    albedoSource: `${shape.albedo ? damit : `${citationOf(albedo.ref)} (JPL SBDB)`}, ${albedo.value}${albedo.sigma ? ` +/- ${albedo.sigma}` : ''}`,
+                    albedoSource: `${albedo.from ?? (shape.albedo ? damit : `${citationOf(albedo.ref)} (JPL SBDB)`)}, ${albedo.value}${albedo.sigma ? ` +/- ${albedo.sigma}` : ''}`,
                     colourSource: null,
                   }
                 : {}),
@@ -151,11 +154,12 @@ export function smallBodyRecord(body, facts, orbit, shape) {
             },
           }
         : {}),
+      ...body.elements,
       description: body.description,
       wiki: body.wiki,
     },
     facts: {
-      radiusKm: {
+      radiusKm: own.radiusKm ?? {
         value: { $diameterKm: diameterKm.value },
         source: shape?.diameterKm ? 'damit' : sbdb,
         method: 'derived',
@@ -193,7 +197,7 @@ export function smallBodyRecord(body, facts, orbit, shape) {
         asOf: facts.retrieved,
         detail: 'confirmedSatellites',
       },
-      axialTilt: shape
+      axialTilt: shape?.hours
         ? {
             value: Number(shape.tiltDeg.toFixed(1)),
             source: 'damit',
@@ -202,7 +206,7 @@ export function smallBodyRecord(body, facts, orbit, shape) {
             citation: damit,
           }
         : unknown(REASONS.noPole),
-      rotationPeriod: shape
+      rotationPeriod: shape?.hours
         ? {
             value: shape.hours,
             source: 'damit',
@@ -220,12 +224,13 @@ export function smallBodyRecord(body, facts, orbit, shape) {
               ...cite(rotationHours),
             }
           : unknown(REASONS.noRotation),
+      ...own,
     },
     notes: {
-      scaffold: `Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB${shape ? ' et DAMIT' : ''}. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (${body.command}, ${orbit.barycentric ? 'CENTER=500@0' : 'CENTER=500@10'}).`,
+      scaffold: `Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB${shape?.model ? ' et DAMIT' : ''}. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (${body.command}, ${orbit.barycentric ? 'CENTER=500@0' : 'CENTER=500@10'}).`,
       fallbackColor: albedo
-        ? "Gris de l'albédo géométrique de la SBDB, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
-        : "Aucun albédo publié à la SBDB : une teinte d'attente, pas une mesure.",
+        ? "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+        : "Aucun albédo publié : une teinte d'attente, pas une mesure.",
     },
   };
 }

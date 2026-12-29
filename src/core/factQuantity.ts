@@ -96,7 +96,9 @@ export function rotationLabelKey(
   switch (provenance?.source) {
     case 'nssdca-fact-sheets':
       return 'stat.siderealRotation';
+    // L'article de Chiron est le seul cité qui qualifie sa période (`factQuantity.test.ts` relit ses mots).
     case 'jpl-sbdb':
+    case 'braga-ribas-2023-chiron':
       return 'stat.synodicRotation';
     default:
       return 'stat.rotationPeriod';

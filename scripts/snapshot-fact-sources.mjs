@@ -748,12 +748,16 @@ async function damitRotation() {
       return cell && { value: Number(cell[1]), sigma: Number(cell[2]) };
     };
     const calibrated = quoted.includes('Calibrated Size 1 (Yes)');
-    const [ra, dec, rate, epoch, pm] = await cells(iau);
     const [lambda, beta, hours, zero, phase] = await cells(
       `generated_files/open/AsteroidModel/${model}/spin.txt`
     );
-    if (epoch !== 2451545 || ![ra, dec, rate, pm, phase].every(Number.isFinite))
-      throw new Error(`DAMIT : rotation de ${body} illisible`);
+    // Géographos n'a pas de fichier de l'UAI : sa rotation se calcule plus bas depuis l'autre fichier, avec l'accélération de la page.
+    const file = iau ? await cells(iau) : null;
+    const yorp = Number(/YORP ([\d.e-]+)/.exec(quoted)?.[1] ?? 0);
+    if (file && yorp)
+      throw new Error(
+        `DAMIT : ${body} accélère, son fichier UAI ne le dit pas`
+      );
     // Rz(λ)·Ry(90° − β), puis l'écliptique ramenée à l'équateur : les axes Z et X du modèle à la phase nulle.
     const eps = (84381.448 / 3600) * D;
     const equatorial = (longitude, latitude) => {
@@ -779,9 +783,21 @@ async function damitRotation() {
       pole[0] * node[1] - pole[1] * node[0],
     ];
     const days = 2451545 - zero;
-    const turned = (360 * 24 * days) / hours + phase;
+    const faster = yorp / D;
+    const turned =
+      (360 * 24 * days) / hours + (faster * days * days) / 2 + phase;
     const expected =
       Math.atan2(dot(ahead, meridian), dot(node, meridian)) / D + turned;
+    const [ra, dec, rate, epoch, pm] = file ?? [
+      ...[poleRa, Math.asin(pole[2])].map((angle) =>
+        Number((angle / D).toFixed(4))
+      ),
+      Number(((360 * 24) / hours + faster * days).toFixed(8)),
+      2451545,
+      Number((((expected % 360) + 360) % 360).toFixed(4)),
+    ];
+    if (epoch !== 2451545 || ![ra, dec, rate, pm, phase].every(Number.isFinite))
+      throw new Error(`DAMIT : rotation de ${body} illisible`);
     const off = Math.abs(((((expected - pm) % 360) + 540) % 360) - 180);
     // La période est écrite à un demi-dernier chiffre près, et cet écart s'accumule tour après tour.
     const digits = String(hours).split('.')[1]?.length ?? 0;
@@ -807,7 +823,7 @@ async function damitRotation() {
         nutPrecPm: null,
         pmDeg: pm,
         pmRateDegPerDay: rate,
-        pmQuadDegPerDay2: 0,
+        pmQuadDegPerDay2: faster / 2,
       },
       radiiKm: null,
       damitDiameterKm: calibrated ? measured('D') : null,
@@ -1217,6 +1233,261 @@ const ARTICLES = {
   'farnham-thomas-2013-hartley2': {
     url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0',
     quotes: ['Radius of eq. volume sphere: 0.58 +/- 0.018 km'],
+  },
+  // LES PETITS MONDES CÉLÈBRES ET LEURS LUNES (2026-12-29). Chariklo et Chiron ont des anneaux, vus quand ils cachent une étoile : l'axe
+  // publié est celui des anneaux. Le sens de la rotation et la face montrée ne sont pas publiés.
+  'morgado-2021-chariklo': {
+    arxivPdf: '2107.07904v1',
+    quotes: [
+      'semi-axes of 143.8+1.4 -1.5, 135.2+1.4 -2.8 and 99.1+5.4 -2.7 km',
+      'volume equivalent radius of 124.8+3.0 -2.3',
+      'Pole orientation (RA) 151.03 ± 0.14 deg',
+      'Pole orientation (Dec) +41.81 ± 0.07 deg',
+      'r (km) 385.9 (0.4) 399.8 (0.6)',
+      'with a mean value of 6.5 km',
+      '387.081 (0.573) 6.035 (0.557) 0.300 (0.028) 1.811 (0.352)',
+      'we obtain a mean value 0.117 ± 0.08 km',
+      "Chariklo's rotational period is known and equals 7.004 ± 0.036 (Fornasier et al. 2014)",
+      "Chariklo's geometric albedo (pV ) as 3.7% and the ring reflectivity (I/F) as 4.9% (Leiva et al. 2017)",
+    ],
+    albedoOf: [
+      {
+        body: 'chariklo',
+        value: 0.037,
+        quote:
+          "Chariklo's geometric albedo (pV ) as 3.7% and the ring reflectivity (I/F) as 4.9% (Leiva et al. 2017)",
+      },
+    ],
+    shapeOf: [
+      {
+        body: 'chariklo',
+        radiiKm: [143.8, 135.2, 99.1],
+        ringed: { poleRaDeg: 151.03, poleDecDeg: 41.81 },
+        periodHours: 7.004,
+        seenAt: '2017-07-23',
+      },
+    ],
+    ringOf: [
+      {
+        body: 'chariklo',
+        name: 'C1R',
+        radiusKm: 385.9,
+        widthKm: [6.5],
+        opacity: 0.3,
+      },
+      {
+        body: 'chariklo',
+        name: 'C2R',
+        radiusKm: 399.8,
+        equivalentWidthKm: 0.117,
+      },
+    ],
+  },
+  'braga-ribas-2023-chiron': {
+    arxivPdf: '2308.10042v1',
+    quotes: [
+      'a semi-axis of a = 126 ± 22 km, b = 109 ± 19 km, and c = 68 ± 13 km, implying in a volume-equivalent radius of Rvol= 98 ± 17 km',
+      "to calculate Chiron's geometric albedo to be pV = 0.076 ±",
+      'synodic rotation period of P = 5.917813 ± 0.000007 h',
+    ],
+    albedoOf: [
+      {
+        body: 'chiron',
+        value: 0.076,
+        quote: "to calculate Chiron's geometric albedo to be pV = 0.076 ±",
+      },
+    ],
+    shapeOf: [
+      {
+        body: 'chiron',
+        radiiKm: [126, 109, 68],
+        ringed: { poleFrom: 'pereira-2025-chiron-rings' },
+        periodHours: 5.917813,
+        seenAt: '2019-09-08',
+      },
+    ],
+  },
+  'pereira-2025-chiron-rings': {
+    arxivPdf: '2510.12388v1',
+    flow: true,
+    quotes: [
+      'three confined rings located at average radii of 273 km, 325 km, and 438 km',
+      'with a mean pole orientation of = 151 ± 4 and = 20 ± 6',
+      'extends from about 200 to 800 km',
+      'with a median normal optical depth N = 0.016',
+      'exhibits N = 0.045-0.12 and equivalent width Ep = 0.2-0.8 km',
+      'with N ranging from 0.1 (2023) to 0.35 (2011) (F. Braga-Ribas et al. 2023). Its equivalent width varies from 0.6 to 0.9 km across events',
+      'from N = 0.03 (tenuous, ingress) to 0.3 (dense, egress). The radial width spans from 7 to 5',
+    ],
+    ringOf: [
+      {
+        body: 'chiron',
+        name: 'Chi1R',
+        radiusKm: 273,
+        equivalentWidthKm: [0.2, 0.8],
+        tau: [0.045, 0.12],
+      },
+      {
+        body: 'chiron',
+        name: 'Chi2R',
+        radiusKm: 325,
+        equivalentWidthKm: [0.6, 0.9],
+        tau: [0.1, 0.35],
+      },
+      {
+        body: 'chiron',
+        name: 'Chi3R',
+        radiusKm: 438,
+        widthKm: [7, 5],
+        tau: [0.03, 0.3],
+      },
+      { body: 'chiron', name: 'disc', boundsKm: [200, 800], tau: [0.016] },
+    ],
+    spinOf: [{ body: 'chiron', eclipticLongitude: 151, eclipticLatitude: 20 }],
+  },
+  // SALACIE ET ACTÉE : des jumelles qui se montrent toujours la même face. Leur orbite est à Horizons.
+  'collyer-2025-salacia': {
+    arxivPdf: '2509.02734v1',
+    quotes: [
+      '(866 ± 37 km and 290 ± 21 km, respectively)',
+      'Msys = (486.1 ± 7.5) × 1018 kg',
+      'period of Actaea, 5.49389 ± 0.00001 days (Table 2)',
+      'Salacia and Actaea are tidally locked to the mutual orbital period in a fully synchronous configuration',
+    ],
+  },
+  'fornasier-2013-tnos': {
+    arxivPdf: '1305.0449v2',
+    quotes: ['metric albedo of 4.4±0.4 %'],
+    albedoOf: [
+      { body: 'salacia', value: 0.044, quote: 'metric albedo of 4.4±0.4 %' },
+    ],
+  },
+  'lellouch-2017-varuna': {
+    arxivPdf: '1709.06747v1',
+    quotes: ['(668+154 -86 km, Lellouch et al., 2013)'],
+  },
+  'fernandez-valenzuela-2019-varuna': {
+    arxivPdf: '1909.04698v1',
+    quotes: ['a period of 6.34358 ± 0.00005 h'],
+  },
+  'kilic-2026-ixion': {
+    arxivPdf: '2601.09639v1',
+    quotes: ['Requiv = ab = 348.39-4.43', '0.106+0.003, indicating that Ixion'],
+    albedoOf: [
+      {
+        body: 'ixion',
+        value: 0.106,
+        quote: '0.106+0.003, indicating that Ixion',
+      },
+    ],
+  },
+  'souami-2020-varda': {
+    arxivPdf: '2008.04818v2',
+    quotes: [
+      'area-equivalent radius Requiv = (370 ± 7) km and geometric albedo pv = 0.099 ± 0.002',
+    ],
+    albedoOf: [
+      {
+        body: 'varda',
+        value: 0.099,
+        quote:
+          'area-equivalent radius Requiv = (370 ± 7) km and geometric albedo pv = 0.099 ± 0.002',
+      },
+    ],
+  },
+  'proudfoot-2026-varda': {
+    arxivPdf: '2605.28636v1',
+    quotes: [
+      'Msys 267.5-4.8 +4.9',
+      'a 4815-29 +29',
+      'Porb 5.750824-0.000016 +0.000016',
+      'of 1.95 (W. M.',
+      '2460575.74686 2024-09-22 Keck/NIRC2 -0.12305 0.00391 -0.07866 0.00300',
+    ],
+  },
+  'sharkey-2026-kamooalewa': {
+    arxivPdf: '2606.24017v3',
+    quotes: [
+      'find a mean diameter of D = 18 ± 2m and best-fit visible albedo pV = 0.59-0.17 +0.25',
+      'we find a period of 27.900-0.003 +0.002 minutes',
+    ],
+    albedoOf: [
+      {
+        body: 'kamooalewa',
+        value: 0.59,
+        quote:
+          'find a mean diameter of D = 18 ± 2m and best-fit visible albedo pV = 0.59-0.17 +0.25',
+      },
+    ],
+  },
+  // TOUTATIS : le radar de la NASA a donné sa forme, que la page du modèle mesure ; Bach et al. (2019) en tirent son albédo.
+  'jpl-radar-toutatis': {
+    url: 'https://echo.jpl.nasa.gov/asteroids/4179_Toutatis/toutatis.html',
+    quotes: [
+      "The asteroid's maximum extents along the principal axes are (1.92, 2.29, 4.60)",
+      'rotation about the long axis) and 7.4 days',
+    ],
+  },
+  'bach-2019-toutatis': {
+    arxiv: '1905.08576',
+    quotes: [
+      'has a geometric albedo $p_\\mathrm{V} = 0.185^{+0.045}_{-0.039} $',
+    ],
+    albedoOf: [
+      {
+        body: 'toutatis',
+        value: 0.185,
+        quote:
+          'has a geometric albedo $p_\\mathrm{V} = 0.185^{+0.045}_{-0.039} $',
+      },
+    ],
+  },
+  'marchis-2021-kleopatra': {
+    arxivPdf: '2108.07207v1',
+    quotes: ['km and mass (2.97 ± 0.32) × 1018 kg'],
+  },
+  'broz-2021-kleopatra': {
+    arxivPdf: '2105.09134v1',
+    quotes: ['or the semimajor axes 499 and 655 km'],
+  },
+  'broz-2022-kleopatra': {
+    arxivPdf: '2110.12702v1',
+    quotes: [
+      'These mean keplerian periods are different from osculating periods',
+      'by a factor of approximately 1.02246',
+    ],
+  },
+  'descamps-2011-kleopatra': {
+    arxivPdf: '1011.5263v1',
+    quotes: [
+      'the sizes of the outer and inner satellites were estimated to 8.9±1.6 km and 6.9±1.6 km respectively',
+    ],
+  },
+  'berthier-2014-sylvia': {
+    arxivPdf: '1407.1292v1',
+    quotes: [
+      'MS = 1.476 ± 0.128 1019 kg from Romulus',
+      'a surface-area equivalent diameter DS = 23.1 ± 0.7 km',
+      'with a diameter respectively estimated to 7 km and 18 km',
+      '1.356654 ± 5.9 × 10-5 3.641191 ± 1.98 × 10-4',
+      '684.4 ± 109.7 1351.7 ± 151.0',
+    ],
+  },
+  'marchis-2010-eugenia': {
+    arxivPdf: '1008.2164v1',
+    quotes: [
+      'Petit-Prince (Diameter~7 km) and S/2004 (45) 1 (Diameter~5 km). The two moons orbit at 1165 and 610 km',
+      'the mass of Eugenia (2.83E-12',
+      'Mean motion 1.3322 3.5047',
+    ],
+  },
+  'marchis-2014-hektor': {
+    arxivPdf: '1402.7336v1',
+    quotes: [
+      'we estimate the moon to have a diameter of 12 ± 3 km',
+      'Period (days) 623.5 0.0003 2.9651',
+      'Mass (1018 kg) 1.4 Equivalent Diameter Primary (km) 7.9 26',
+    ],
   },
   // LA TAILLE DES MONDES QUI ONT UN MODÈLE DE FORME (2026-12-27) : la SBDB garde souvent un diamètre d'AVANT la visite, ou d'avant
   // les grandes images. Là où l'article donne la sphère de même volume, c'est elle ; ailleurs, le rayon se lit sur le modèle
@@ -2520,6 +2791,36 @@ function measuredShape(id, article) {
             rotation: {
               poleRaDeg: [poleRaDeg],
               poleDecDeg: [poleDecDeg],
+              pmDeg: 0,
+              pmRateDegPerDay: Number(
+                ((360 * 24) / rest.periodHours).toFixed(8)
+              ),
+              pmQuadDegPerDay2: 0,
+            },
+          };
+        }
+        if (rest.ringed) {
+          // L'axe est celui de ses anneaux. Ni le sens de la rotation ni la face montrée ne sont publiés : un méridien arbitraire.
+          cited(rest.periodHours);
+          const { poleFrom, ...printed } = rest.ringed;
+          Object.values(printed).forEach(cited);
+          const spin =
+            poleFrom &&
+            ARTICLES[poleFrom].spinOf.find((entry) => entry.body === body);
+          const pole = spin
+            ? orbitPole({
+                inclinationDeg: 90 - spin.eclipticLatitude,
+                ascendingNodeDeg: spin.eclipticLongitude + 90,
+              })
+            : printed;
+          return {
+            body,
+            radiiKm,
+            ringed: true,
+            occultation: { seenAt: rest.seenAt },
+            rotation: {
+              poleRaDeg: [pole.poleRaDeg],
+              poleDecDeg: [pole.poleDecDeg],
               pmDeg: 0,
               pmRateDegPerDay: Number(
                 ((360 * 24) / rest.periodHours).toFixed(8)

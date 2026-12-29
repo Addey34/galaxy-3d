@@ -37,6 +37,10 @@
         "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 719 (CC BY 4.0), usado com as suas 800 facetas completas."
       }
     },
+    "satellites": [
+      "remus",
+      "romulus"
+    ],
     "description": {
       "en": "A dark, elongated asteroid about 280 kilometres wide, in the outer part of the belt. It is the first asteroid around which two moons were found: Romulus in 2001, then Remus in 2004. They carry the names of the sons of Rhea Silvia, the founders of Rome.",
       "fr": "Un astéroïde sombre et allongé d’environ 280 kilomètres, dans la partie extérieure de la ceinture. C’est le premier autour duquel on a trouvé deux lunes : Romulus en 2001, puis Rémus en 2004. Elles portent les noms des fils de Rhéa Silvia, les fondateurs de Rome.",
@@ -62,22 +66,21 @@
       "citation": "DAMIT 719, Hanuš et al. (2017)"
     },
     "massKg": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
-      }
+      "value": 1.476e+19,
+      "source": "berthier-2014-sylvia",
+      "method": "measured",
+      "uncertainty": 1.28e+18
     },
     "gravity": {
-      "published": false,
-      "reason": {
-        "en": "Surface gravity is derived from a mass, and none is published for this body.",
-        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
-        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
-        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
-      }
+      "value": {
+        "$massKg": 1.476e+19,
+        "$radiusKm": {
+          "$diameterKm": 277
+        }
+      },
+      "source": "berthier-2014-sylvia",
+      "method": "derived",
+      "detail": "gravityFromMass"
     },
     "meanTempC": {
       "published": false,

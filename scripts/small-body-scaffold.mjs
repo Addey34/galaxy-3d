@@ -8,6 +8,9 @@
  *   { "id": "juno", "sstr": "3", "kind": "asteroid", "article": "3 Juno", "color": "0xb8a27a",
  *     "damit": { "model": 786, "spin": "stored_files/open/23/IAUspin.txt", "article": "Viikinkoski et al. (2015)", "credit": { … } },
  *     "shapeGap": { "reason": …, "source": … }, "command": "3;", "barycentric": true, "names": { … }, "description": { en, fr, es, pt-BR } }
+ * `facts`, `albedo`, `elements` : ce qu'un article publie et que la SBDB ignore (voir `lib/small-body-record.mjs`) ; `axis` : la source
+ * d'une forme de `articles.*.shapeOf`, dont l'inclinaison de l'axe se calcule ; `mesh` : un maillage hors de DAMIT, sans rotation.
+ * `damit.spin` absent : DAMIT ne joint pas de fichier de l'UAI, le relevé calcule la rotation.
  * `official` : le nom des tables, quand le nôtre s'en écarte (« Juno (asteroid) », parce que la sonde Juno a déjà pris le nom).
  * `article` : le titre anglais de Wikipédia, d'où viennent les liens et les noms des trois autres langues ; `names` les corrige.
  *
@@ -176,11 +179,11 @@ for (const { id, sstr, damit, names, official } of bodies) {
       naifId: 2000000 + Number(sstr),
       model,
       expect: `(${sstr}) ${official ?? names.en}`,
-      iau: spin,
+      ...(spin ? { iau: spin } : {}),
     }
   );
   await cached(`${DAMIT}asteroid_models/view/${model}`, /Model/);
-  await cached(`${DAMIT}${spin}`, /2451545/);
+  if (spin) await cached(`${DAMIT}${spin}`, /2451545/);
   await cached(
     `${DAMIT}generated_files/open/AsteroidModel/${model}/spin.txt`,
     /\d/
@@ -268,16 +271,21 @@ for (const body of bodies) {
       mkdirSync(dirname(path(file)), { recursive: true });
       writeFileSync(path(file), await response.text());
     }
-    add('scripts/shape-model-targets.json', ['bodies'], id, {
-      cache: file,
-      url: `${DAMIT}generated_files/open/AsteroidModel/${model}/shape.obj`,
-      dataset: `DAMIT, modèle ${model} (${article})`,
-      flags: ['--z-up'],
-    });
     const { rotation, damitDiameterKm, damitAlbedo } =
       snapshot.naifRotation.bodies[id];
     const mesh = parseObj(read(file));
     const { ratio, radius } = extentRatio(mesh);
+    // Une forme que DAMIT ne dit pas à l'échelle (Géographos) prend la taille publiée ailleurs, et son crédit le dit.
+    const scale = damitDiameterKm ? 1 : facts.diameterKm.value / (2 * radius);
+    add('scripts/shape-model-targets.json', ['bodies'], id, {
+      cache: file,
+      url: `${DAMIT}generated_files/open/AsteroidModel/${model}/shape.obj`,
+      dataset: `DAMIT, modèle ${model} (${article})`,
+      flags: [
+        '--z-up',
+        ...(scale === 1 ? [] : [`--scale=${scale.toFixed(4)}`]),
+      ],
+    });
     console.log(
       `${id} : ${mesh.faces.length} facettes, boule de même volume ${(2 * radius).toFixed(1)} de large, DAMIT ${damitDiameterKm?.value} km, SBDB ${facts.diameterKm?.value} km`
     );
@@ -290,6 +298,37 @@ for (const body of bodies) {
       albedo: damitAlbedo,
       tiltDeg: tilt(rotation, orbit),
       hours: Number(((360 / rotation.pmRateDegPerDay) * 24).toFixed(6)),
+    };
+  }
+
+  if (body.mesh) {
+    const { url, dataset, credit } = body.mesh;
+    const file = `.cache/shapes/${id}.obj`;
+    if (!existsSync(path(file))) {
+      const response = await fetch(url, { headers: HEADERS });
+      if (!response.ok)
+        throw new Error(`${id} : forme, HTTP ${response.status}`);
+      writeFileSync(path(file), await response.text());
+    }
+    add('scripts/shape-model-targets.json', ['bodies'], id, {
+      cache: file,
+      url,
+      dataset,
+      flags: ['--z-up'],
+    });
+    const { ratio, radius } = extentRatio(parseObj(read(file)));
+    console.log(`${id} : boule de même volume, rayon ${radius.toFixed(3)} km`);
+    shape = { credit, extentRatio: ratio };
+  }
+  if (body.axis) {
+    const { rotation } = snapshot.articles[body.axis.from].shapeOf.find(
+      (entry) => entry.body === id
+    );
+    body.facts.axialTilt = {
+      value: Number(tilt(rotation, orbit).toFixed(1)),
+      source: body.axis.source,
+      method: 'derived',
+      detail: 'obliquityFromPole',
     };
   }
 
@@ -345,7 +384,9 @@ if (coarser.length > 0)
     coarser.map(([id]) => id).join(',')
   );
 
-const shaped = bodies.filter(({ damit }) => damit).map(({ id }) => id);
+const shaped = bodies
+  .filter(({ damit, mesh }) => damit ?? mesh)
+  .map(({ id }) => id);
 for (const [script, ...rest] of [
   ...(shaped.length > 0
     ? [['scripts/generate-shape-models.mjs', '--only', shaped.join(',')]]

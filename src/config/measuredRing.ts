@@ -2,6 +2,10 @@
 import saturnProfile from '@/config/ringProfileSaturn.json';
 import { GLOBE_DISPLAY_RATIO, ringAlbedos } from '@/config/ringPhotometry';
 import {
+  CHARIKLO_OCCULTATION,
+  CHARIKLO_RINGS,
+  CHIRON_OCCULTATION,
+  CHIRON_RINGS,
   HAUMEA_OCCULTATION,
   HAUMEA_RING,
   NEPTUNE_ARCS,
@@ -37,6 +41,8 @@ export interface MeasuredRing {
   readonly assistedGain?: number;
   /** Lumière diffusée selon l'angle de phase, `facteur × (pi - phase)^exposant` : celle de Callisto par défaut. */
   readonly phaseLaw?: readonly [factor: number, exponent: number];
+  /** Plusieurs anneaux étroits et bien opaques (Chariklo, Chiron) : la fiche en parle au pluriel. */
+  readonly several?: true | 'changing' | undefined;
   /** Arcs denses d'un anneau mince, au-delà du rayon `innerKm`. */
   readonly arcs?: {
     readonly motion: ArcMotion;
@@ -101,6 +107,39 @@ function quaoar(): MeasuredRing {
   };
 }
 
+/** Les anneaux de Chariklo, à l'I/F publié, comme celui d'Hauméa. */
+function chariklo(): MeasuredRing {
+  const { span, bands } = CHARIKLO_RINGS;
+  const mu = Math.sin((CHARIKLO_OCCULTATION.openingDeg * Math.PI) / 180);
+  const albedo =
+    CHARIKLO_OCCULTATION.ioverF /
+    denseRingIoverF(1, bands[0]!.tau, {
+      phaseDeg: 0,
+      mu,
+      mu0: mu,
+      lit: true,
+    });
+  return {
+    profile: bandedProfile(span, 0.5, bands, 1),
+    albedoAt: () => [albedo, albedo, albedo],
+    displayRatio: DISPLAY_LUMINANCE_PER_ALBEDO / 1.5,
+    sunHalfAngle: sunHalfAngle(15.7),
+    several: CHARIKLO_RINGS.measured?.several,
+  };
+}
+
+/** Les anneaux de Chiron : comme ceux de Quaoar, leur clarté est supposée celle de son sol. */
+function chiron(): MeasuredRing {
+  const albedo = (4 * CHIRON_OCCULTATION.albedo) / particlePhase(0);
+  return {
+    profile: bandedProfile(CHIRON_RINGS.span, 1, CHIRON_RINGS.bands, 1),
+    albedoAt: () => [albedo, albedo, albedo],
+    displayRatio: DISPLAY_LUMINANCE_PER_ALBEDO / 1.5,
+    sunHalfAngle: sunHalfAngle(13.7),
+    several: CHIRON_RINGS.measured?.several,
+  };
+}
+
 /**
  * Les anneaux de Neptune, à l'éclat que Webb a mesuré. Une bande mince renvoie `mu x I/F = A P tau / 4` : l'albédo est celui qui rend
  * la largeur équivalente publiée. Galle, vu mais pas mesuré, prend celui de ses voisins de même opacité. Le même éclat dans toutes les
@@ -143,7 +182,7 @@ function neptune(): MeasuredRing {
   };
 }
 
-const RINGS = { saturn, haumea, quaoar, neptune };
+const RINGS = { saturn, haumea, quaoar, neptune, chariklo, chiron };
 
 export function measuredRing(id: string): MeasuredRing {
   if (!(id in RINGS)) throw new Error(`profil d'anneau inconnu : ${id}`);

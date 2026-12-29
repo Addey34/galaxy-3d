@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "toutatis",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Toutatis",
+      "fr": "Toutatis",
+      "es": "Toutatis",
+      "pt-BR": "Toutatis"
+    },
+    "a": 2.543007432881225,
+    "e": 0.6247226390967998,
+    "iDeg": 0.4480730682893174,
+    "omDeg": 125.3641146434975,
+    "wDeg": 277.8623513383988,
+    "maDeg": 86.86138000545564,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xc7a45b",
+    "fallbackColor": "0x777777",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 2.08,
+      "albedo": 0.185,
+      "albedoSource": "Bach et al. 2019 (JKAS 52, 71), 0.185",
+      "colourSource": null,
+      "credit": {
+        "en": "Radar from Goldstone (NASA/JPL) and Arecibo, shape model by R. S. Hudson and S. J. Ostro (1995, Science 270, 84), courtesy NASA/JPL-Caltech, used at its full 3,196 facets.",
+        "fr": "Radar de Goldstone (NASA/JPL) et d’Arecibo, modèle de forme de R. S. Hudson et S. J. Ostro (1995, Science 270, 84), courtesy NASA/JPL-Caltech, employé avec ses 3 196 facettes.",
+        "es": "Radar de Goldstone (NASA/JPL) y de Arecibo, modelo de forma de R. S. Hudson y S. J. Ostro (1995, Science 270, 84), courtesy NASA/JPL-Caltech, usado con sus 3196 facetas completas.",
+        "pt-BR": "Radar de Goldstone (NASA/JPL) e de Arecibo, modelo de forma de R. S. Hudson e S. J. Ostro (1995, Science 270, 84), courtesy NASA/JPL-Caltech, usado com as suas 3196 facetas completas."
+      }
+    },
+    "description": {
+      "en": "A long, lumpy asteroid, about 4.6 kilometres from end to end, that crosses the orbit of the Earth. It does not spin like a top: it rolls around its long axis in 5.4 days while that axis swings round in 7.4 days. NASA radars drew its shape, and the Chinese probe Chang’e 2 passed about 770 metres from it on 13 December 2012.",
+      "fr": "Un astéroïde long et bosselé, d’environ 4,6 kilomètres d’un bout à l’autre, qui croise l’orbite de la Terre. Il ne tourne pas comme une toupie : il roule autour de sa longueur en 5,4 jours pendant que cette longueur balaie un tour en 7,4 jours. Des radars de la NASA ont dessiné sa forme, et la sonde chinoise Chang’e 2 est passée à environ 770 mètres de lui le 13 décembre 2012.",
+      "es": "Un asteroide largo y lleno de bultos, de unos 4,6 kilómetros de punta a punta, que cruza la órbita de la Tierra. No gira como una peonza: rueda alrededor de su eje largo en 5,4 días mientras ese eje da una vuelta en 7,4 días. Radares de la NASA dibujaron su forma, y la sonda china Chang’e 2 pasó a unos 770 metros de él el 13 de diciembre de 2012.",
+      "pt-BR": "Um asteroide comprido e cheio de calombos, com cerca de 4,6 quilômetros de ponta a ponta, que cruza a órbita da Terra. Ele não gira como um pião: rola em torno do seu eixo comprido em 5,4 dias enquanto esse eixo dá uma volta em 7,4 dias. Radares da NASA desenharam a sua forma, e a sonda chinesa Chang’e 2 passou a cerca de 770 metros dele em 13 de dezembro de 2012."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/4179_Toutatis",
+      "fr": "https://fr.wikipedia.org/wiki/(4179)_Toutatis",
+      "es": "https://es.wikipedia.org/wiki/(4179)_Teutates",
+      "pt-BR": "https://pt.wikipedia.org/wiki/4179_Toutatis"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 1.22,
+      "source": "jpl-radar-toutatis",
+      "method": "derived",
+      "detail": "radiusFromShapeModel"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "Toutatis tumbles: it turns around its long axis in 5.4 days while that axis itself swings round in 7.4 days. No single day length describes it, and the face shown here is arbitrary.",
+        "fr": "Toutatis culbute : il tourne autour de sa longueur en 5,4 jours pendant que cette longueur balaie un tour en 7,4 jours. Aucune durée du jour ne le décrit, et la face montrée ici est arbitraire.",
+        "es": "Toutatis da tumbos: gira alrededor de su eje largo en 5,4 días mientras ese eje da una vuelta en 7,4 días. Ninguna duración del día lo describe, y la cara que se muestra aquí es arbitraria.",
+        "pt-BR": "Toutatis cambaleia: gira em torno do seu eixo comprido em 5,4 dias enquanto esse eixo dá uma volta em 7,4 dias. Nenhuma duração do dia o descreve, e a face mostrada aqui é arbitrária."
+      }
+    },
+    "rotationPeriod": {
+      "value": 129.84,
+      "published": false,
+      "reason": {
+        "en": "Toutatis tumbles: it turns around its long axis in 5.4 days while that axis itself swings round in 7.4 days. No single day length describes it, and the face shown here is arbitrary.",
+        "fr": "Toutatis culbute : il tourne autour de sa longueur en 5,4 jours pendant que cette longueur balaie un tour en 7,4 jours. Aucune durée du jour ne le décrit, et la face montrée ici est arbitraire.",
+        "es": "Toutatis da tumbos: gira alrededor de su eje largo en 5,4 días mientras ese eje da una vuelta en 7,4 días. Ninguna duración del día lo describe, y la cara que se muestra aquí es arbitraria.",
+        "pt-BR": "Toutatis cambaleia: gira em torno do seu eixo comprido em 5,4 dias enquanto esse eixo dá uma volta em 7,4 dias. Nenhuma duração do dia o descreve, e a face mostrada aqui é arbitrária."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (4179;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

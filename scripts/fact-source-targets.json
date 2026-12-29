@@ -49,7 +49,18 @@
     "sylvia": "87",
     "eugenia": "45",
     "hektor": "624",
-    "phaethon": "3200"
+    "phaethon": "3200",
+    "toutatis": "4179",
+    "geographos": "1620",
+    "chariklo": "10199",
+    "chiron": "2060",
+    "salacia": "120347",
+    "varuna": "20000",
+    "ixion": "28978",
+    "varda": "174567",
+    "kamooalewa": "469219",
+    "encke": "2P",
+    "hale-bopp": "C/1995 O1"
   },
   "nssdcaMasterCatalog": {
     "voyager1": {
@@ -189,7 +200,8 @@
         "sylvia": { "naifId": 2000087, "model": 719, "expect": "(87) Sylvia", "iau": "stored_files/open/331/IAUspin.txt" },
         "eugenia": { "naifId": 2000045, "model": 1812, "expect": "(45) Eugenia", "iau": "stored_files/open/254/IAUspin.txt" },
         "hektor": { "naifId": 2000624, "model": 232, "expect": "(624) Hektor", "iau": "stored_files/open/749/IAUspin.txt" },
-        "phaethon": { "naifId": 2003200, "model": 4394, "expect": "(3200) Phaethon", "iau": "stored_files/open/51144/IAUspin.txt" }
+        "phaethon": { "naifId": 2003200, "model": 4394, "expect": "(3200) Phaethon", "iau": "stored_files/open/51144/IAUspin.txt" },
+        "geographos": { "naifId": 2001620, "model": 270, "expect": "(1620) Geographos" }
       }
     },
     "kernel": "pck00011.tpc",

@@ -1,0 +1,159 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "alexhelios",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Alexhelios",
+      "fr": "Alexhélios",
+      "es": "Alexhelios",
+      "pt-BR": "Alexhelios"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 2.6855
+    },
+    "orbitalColor": "0xe8c56a",
+    "fallbackColor": "0x606060",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 656.1
+      },
+      "eccentricity": 0,
+      "inclinationRad": {
+        "$deg": 70.347
+      },
+      "ascendingNodeRad": {
+        "$deg": 162.954
+      },
+      "argPerihelionRad": {
+        "$deg": 0
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 35.403
+      },
+      "epoch": {
+        "$date": "2008-09-19T06:17:00.000Z"
+      },
+      "periodDays": 2.685504
+    },
+    "publishedOrbit": {
+      "article": "Brož et al. 2022",
+      "from": "2008-09-19",
+      "to": "2008-10-09",
+      "meanKm": 11
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The outer moon of Kleopatra, about 9 kilometres wide, found in 2008. It is named after Alexander Helios, the son of Cleopatra and Mark Antony, called “the Sun”. The tides it raises on the asteroid slowly push it away. Its orbit is checked here on pictures from September and October 2008: at any other date, the place shown is only a possibility.",
+        "fr": "La lune extérieure de Cléopâtre, large d’environ 9 kilomètres, trouvée en 2008. Elle porte le nom d’Alexandre Hélios, « le Soleil », fils de Cléopâtre et de Marc Antoine. Les marées qu’elle soulève sur l’astéroïde l’éloignent peu à peu. Son orbite est vérifiée ici sur des photos de septembre et octobre 2008 : à une autre date, la place montrée n’est qu’une possibilité.",
+        "es": "La luna exterior de Cleopatra, de unos 9 kilómetros de ancho, hallada en 2008. Lleva el nombre de Alejandro Helios, «el Sol», hijo de Cleopatra y Marco Antonio. Las mareas que levanta en el asteroide la alejan poco a poco. Su órbita se comprueba aquí con fotos de septiembre y octubre de 2008: en otra fecha, el lugar que se muestra es solo una posibilidad.",
+        "pt-BR": "A lua externa de Cleópatra, com cerca de 9 quilômetros de largura, encontrada em 2008. Ela tem o nome de Alexandre Hélio, “o Sol”, filho de Cleópatra e Marco Antônio. As marés que ela levanta no asteroide a afastam pouco a pouco. A sua órbita é conferida aqui com fotos de setembro e outubro de 2008: em outra data, o lugar mostrado é só uma possibilidade."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/216_Kleopatra",
+        "fr": "https://fr.wikipedia.org/wiki/(216)_Cl%C3%A9op%C3%A2tre",
+        "es": "https://es.wikipedia.org/wiki/(216)_Cleopatra",
+        "pt-BR": "https://pt.wikipedia.org/wiki/216_Cle%C3%B3patra"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 4.45
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 8.9
+      },
+      "source": "descamps-2011-kleopatra",
+      "method": "derived",
+      "uncertainty": 0.8,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Kleopatra for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Cléopâtre pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Cleopatra para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Cleópatra para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 655
+      },
+      "source": "broz-2021-kleopatra",
+      "method": "measured"
+    },
+    "orbitPeriodDays": {
+      "value": 2.6855,
+      "source": "broz-2022-kleopatra",
+      "method": "derived",
+      "detail": "orbitRefitted"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Kleopatra the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Cléopâtre, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Cleopatra, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Cleópatra, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-29 (lot « Les petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

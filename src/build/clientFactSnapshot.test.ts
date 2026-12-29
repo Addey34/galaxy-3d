@@ -126,6 +126,8 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
           // Une toupie (Dinkinesh) : l'exposant du pôle.
           ...(shapeOf![i]!.polarExponent ? ['polarExponent'] : []),
           'radiiKm',
+          // Des anneaux donnent l'axe (Chariklo, Chiron) : la fiche dit que ni le sens ni la face ne sont connus.
+          ...(shapeOf![i]!.ringed ? ['ringed'] : []),
           'rotation',
           ...(shapeOf![i]!.twoLobes ? ['twoLobes'] : []),
         ]);

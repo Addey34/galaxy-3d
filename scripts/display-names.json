@@ -284,5 +284,16 @@
   "sylvia": { "en": "Sylvia", "fr": "Sylvia", "es": "Silvia", "pt-BR": "Sílvia" },
   "eugenia": { "en": "Eugenia", "fr": "Eugénie", "es": "Eugenia", "pt-BR": "Eugênia" },
   "hektor": { "en": "Hektor", "fr": "Hector", "es": "Héctor", "pt-BR": "Heitor" },
-  "phaethon": { "en": "Phaethon", "fr": "Phaéton", "es": "Faetón", "pt-BR": "Faetonte" }
+  "phaethon": { "en": "Phaethon", "fr": "Phaéton", "es": "Faetón", "pt-BR": "Faetonte" },
+  "toutatis": { "en": "Toutatis", "fr": "Toutatis", "es": "Toutatis", "pt-BR": "Toutatis" },
+  "geographos": { "en": "Geographos", "fr": "Géographos", "es": "Geographos", "pt-BR": "Geographos" },
+  "chariklo": { "en": "Chariklo", "fr": "Chariclo", "es": "Cariclo", "pt-BR": "Cáriclo" },
+  "chiron": { "en": "Chiron", "fr": "Chiron", "es": "Quirón", "pt-BR": "Quíron" },
+  "salacia": { "en": "Salacia", "fr": "Salacie", "es": "Salacia", "pt-BR": "Salácia" },
+  "varuna": { "en": "Varuna", "fr": "Varuna", "es": "Varuna", "pt-BR": "Varuna" },
+  "ixion": { "en": "Ixion", "fr": "Ixion", "es": "Ixion", "pt-BR": "Íxion" },
+  "varda": { "en": "Varda", "fr": "Varda", "es": "Varda", "pt-BR": "Varda" },
+  "kamooalewa": { "en": "Kamoʻoalewa", "fr": "Kamoʻoalewa", "es": "Kamoʻoalewa", "pt-BR": "Kamoʻoalewa" },
+  "encke": { "en": "Encke", "fr": "Encke", "es": "Encke", "pt-BR": "Encke" },
+  "hale-bopp": { "en": "Hale-Bopp", "fr": "Hale-Bopp", "es": "Hale-Bopp", "pt-BR": "Hale-Bopp" }
 }

@@ -37,6 +37,9 @@
         "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1812 (CC BY 4.0), usado com as suas 800 facetas completas."
       }
     },
+    "satellites": [
+      "petit-prince"
+    ],
     "description": {
       "en": "An asteroid about 190 kilometres wide, named after the empress of the French, Eugénie. In 1998 a telescope on the ground found a moon beside it, Petit-Prince, a first for an asteroid. A second, smaller one has been seen since; it has no name yet.",
       "fr": "Un astéroïde d’environ 190 kilomètres, nommé d’après l’impératrice des Français, Eugénie. En 1998, un télescope au sol a trouvé une lune à côté de lui, Petit-Prince : une première pour un astéroïde. Une seconde, plus petite, a été vue depuis ; elle n’a pas encore de nom.",
@@ -62,22 +65,20 @@
       "citation": "DAMIT 1812, Hanuš et al. (2017)"
     },
     "massKg": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
-      }
+      "value": 5.627e+18,
+      "source": "marchis-2010-eugenia",
+      "method": "measured"
     },
     "gravity": {
-      "published": false,
-      "reason": {
-        "en": "Surface gravity is derived from a mass, and none is published for this body.",
-        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
-        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
-        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
-      }
+      "value": {
+        "$massKg": 5.627e+18,
+        "$radiusKm": {
+          "$diameterKm": 188
+        }
+      },
+      "source": "marchis-2010-eugenia",
+      "method": "derived",
+      "detail": "gravityFromMass"
     },
     "meanTempC": {
       "published": false,

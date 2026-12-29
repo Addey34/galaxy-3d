@@ -924,6 +924,12 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Nenhuma sonda viu ainda este mundo. Sua forma é um ovo de {size} km, deduzido das variações do seu brilho e das estrelas que ele ocultou. Seu eixo e a duração do seu dia são conhecidos com precisão suficiente para dizer que face ele mostra em uma data. Seus vales e saliências são desconhecidos, por isso não são desenhados: a Lucy vai fotografá-los.',
   'bi.shapeOrigin.lostPhase':
     'A forma deste mundo vem de 37 estrelas que ele escondeu entre 2011 e 2025 e das variações do seu brilho: um ovo que gira em pouco menos de 18 horas. Essa duração não é conhecida com precisão suficiente para dizer que face ele mostra hoje: a que você vê é arbitrária. Um globo simplesmente achatado, girando duas vezes mais rápido, continua possível.',
+  'bi.shapeOrigin.ringed':
+    'As estrelas que este mundo escondeu deram o seu tamanho e o lugar dos seus anéis. Ele é desenhado como um ovo de {size} km, a forma que melhor concorda com essas passagens, e supõe-se que o seu eixo seja o dos seus anéis. O sentido da sua rotação e a face que ele mostra em uma data dada não são conhecidos.',
+  'bi.shapeOrigin.changingRings':
+    'Os seus anéis mudam de uma observação para outra: estes são os valores médios publicados até 2023. São muito finos e escuros, e esta ajuda de instrumento os clareia para que se possa vê-los. A sua claridade não foi medida: supõe-se igual à do seu solo.',
+  'bi.shapeOrigin.severalRings':
+    'Os seus anéis são muito estreitos e muito escuros, e a imagem os mostra assim. Esta ajuda de instrumento os clareia para que se possa vê-los.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',
   'bi.shapeOrigin.ring':
     'Seu anel devolve muito pouca luz, e a imagem o mostra tão escuro quanto ele é. Esta ajuda de instrumento o clareia para que se possa vê-lo.',

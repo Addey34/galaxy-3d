@@ -9413,6 +9413,28 @@
           "sigma": 0.2
         },
         "damitAlbedo": null
+      },
+      "geographos": {
+        "naifId": 2001620,
+        "system": null,
+        "damitModel": 270,
+        "rotation": {
+          "poleRaDeg": [
+            66.7877
+          ],
+          "poleDecDeg": [
+            -28.1071
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 94.7591,
+          "pmRateDegPerDay": 1654.12275715,
+          "pmQuadDegPerDay2": 3.294507322002234e-7
+        },
+        "radiiKm": null,
+        "damitDiameterKm": null,
+        "damitAlbedo": null
       }
     }
   },
@@ -11593,6 +11615,347 @@
         "spec_B",
         "spec_T"
       ]
+    },
+    "toutatis": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=4179",
+      "retrieved": "2026-12-29",
+      "fullname": "4179 Toutatis (1989 AC)",
+      "diameterKm": {
+        "value": 5.4,
+        "sigma": null,
+        "ref": "Hazards due to Comets and Asteroids (1994), Ed. T. Gehrels, pp.540-543",
+        "notes": "based on assumed medium albedo (0.15)",
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 176,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "REFERENCE LIST:[Nakamura, T.; Fuse, T. (1998) Pub. Astron. Soc. Japan 50, 531-536.], [Pravec, P.; et al. (2005) Icarus 173, 108-131.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.405,
+        "sigma": 0.137,
+        "ref": "urn:nasa:pds:neowise_diameters_albedos::2.0[neos] (http://adsabs.harvard.edu/abs/2017AJ....154..168M)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "G",
+        "H",
+        "albedo",
+        "diameter",
+        "extent",
+        "rot_per",
+        "spec_B"
+      ]
+    },
+    "geographos": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1620",
+      "retrieved": "2026-12-29",
+      "fullname": "1620 Geographos (1951 RA)",
+      "diameterKm": {
+        "value": 2.56,
+        "sigma": 0.15,
+        "ref": "Hudson & Ostro, Icarus 193 (2008) 20-38",
+        "notes": null,
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 5.22204,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "REFERENCE LIST:[Dunlap, J.L. (1974) Astron. J. 79, 324-332.], [Michalowski, T.; Kwiatkowski, T.; Borczyk, W.; Pych, W. (1994) Acta Astronomica 44, 223-226.], [Kwiatkowski, T. (1995) Astron. Astrophys. 294, 274-277.], [Magnusson, P.; Dahlgren, M.; Barucci, M.A.; Jorda, L.; et al. (1996) Icarus 123, 227-244.], [Hudson, R.S.; Ostro, S.J. (1999) Icarus 140, 369-378.], [Kaasalainen, M.; Torppa, J.; Muinonen, K. (2001) Icarus 153, 37-51.], [Behrend, R. (2008) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Durech, J.; Vokrouhlicky, D.; Kaasalainen, M.; Higgins, D.; et al. (2008). Astron. Astrophys. 489, L25-28.], [Higgins, D.; Pravec, P.; Kusnirak, P.; Hornoch, K.; Brinsfield, J.W.; Allen, B.; Warner, B.D. (2008) Minor Planet Bull. 35, 123-126.], [Polishook, D. (2009) Minor Planet Bull. 36, 119-120.], [Hamanowa, H.; Hamanowa, H. (2011) http://www2.ocn.ne.jp/~hamaten/astlcdata.htm], [Behrend, R. (2015) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Warner, B.D. (2016) Minor Planet Bull. 43, 143-154.], [Skiff, B.A.; McLelland, K.P.; Sanborn, J.J.; Pravec, P.; Koehn, B.W. (2019) Minor Planet Bull. 46, 238-265.], [Warner, B.D.; Stephens, R.D. (2019) Minor Planet Bull. 46, 304-314.], [Warner, B.D.; Stephens, R.D. (2020) Minor Planet Bull. 47, 23-34.], [Warner, B.D.; Stephens, R.D. (2020) Minor Planet Bull. 47, 105-120.], [Durech, J.; Vokrouhlicky, D.; Pravec, P.; Krugly, Yu. N.; et al. (2022) Astron. Astrophys. 657, id.A5.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.29,
+        "sigma": 0.038,
+        "ref": "urn:nasa:pds:neowise_diameters_albedos::2.0[neos] (http://adsabs.harvard.edu/abs/2015ApJ...814..117N)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "BV",
+        "H",
+        "UB",
+        "albedo",
+        "diameter",
+        "extent",
+        "rot_per",
+        "spec_B",
+        "spec_T"
+      ]
+    },
+    "chariklo": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=10199",
+      "retrieved": "2026-12-29",
+      "fullname": "10199 Chariklo (1997 CU26)",
+      "diameterKm": {
+        "value": 302,
+        "sigma": 30,
+        "ref": "Earth, Moon, and Planets, v. 89, Issue 1, p. 117-134 (2002)",
+        "notes": null,
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 7.004,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "[Result based on less than full coverage, so that the period may be wrong by 30 percent or so.]  REFERENCE LIST:[Fornasier, S.; Lazzaro, D.; Alvarez-Candal, A.; Snodgrass, C.; et al. (2014) Astron. Astrophys. 568, L11.], [Leiva, R.; Sicardy, B.; Camargo, J.I.B.; Desmars, J.; et al. (2017) Astron. J. 154, A159.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.045,
+        "sigma": 0.01,
+        "ref": "Earth, Moon, and Planets, v. 89, Issue 1, p. 117-134 (2002)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "H",
+        "albedo",
+        "diameter",
+        "rot_per",
+        "spec_B"
+      ]
+    },
+    "chiron": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2060",
+      "retrieved": "2026-12-29",
+      "fullname": "2060 Chiron (1977 UB)",
+      "diameterKm": {
+        "value": 166,
+        "sigma": null,
+        "ref": "Dunham occultation list: Duham 1998",
+        "notes": "Yeomans E-mail 2001-Apr-04",
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 5.918,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "REFERENCE LIST:[Bus, S.J.; Bowell, E.; Harris, A.W.; Hewitt, A.V. (1989) Icarus 77, 223-238.], [Luu, J.X.; Jewitt, D.C. (1990) Astron. J. 100, 913-932.], [Marcialis, R.L.; Buratti, B.J. (1993) Icarus 104, 234-243.], [Lazzaro, D.; Florczak, M.A.; Angeli, C.A.; Carvano, J.M.; et al. (1997) Planet. Space Sci. 45, 1607-1614.], [Skiff, B.A.; McLelland, K.P.; Sanborn, J.J.; Koehn, B.W. (2023) Minor Planet Bull. 50, 74-101.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.15,
+        "sigma": 0.03,
+        "ref": "Earth, Moon, and Planets, v. 89, Issue 1, p. 117-134 (2002)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "BV",
+        "H",
+        "UB",
+        "albedo",
+        "diameter",
+        "rot_per",
+        "spec_B",
+        "spec_T"
+      ]
+    },
+    "salacia": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=120347",
+      "retrieved": "2026-12-29",
+      "fullname": "120347 Salacia (2004 SB60)",
+      "diameterKm": null,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 6.09,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "[Result based on less than full coverage, so that the period may be wrong by 30 percent or so.]  REFERENCE LIST:[Thirouin, A.; Ortiz, J.L.; Duffard, R.; Santos-Sanz, P.; et al. (2010) Astron. Astrophys. 522, A93.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": null,
+      "pole": null,
+      "confirmedSatellites": 1,
+      "physicalParameterNames": [
+        "H",
+        "rot_per"
+      ]
+    },
+    "varuna": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=20000",
+      "retrieved": "2026-12-29",
+      "fullname": "20000 Varuna (2000 WR106)",
+      "diameterKm": {
+        "value": 900,
+        "sigma": 140,
+        "ref": "Earth, Moon, and Planets, v. 89, Issue 1, p. 117-134 (2002)",
+        "notes": null,
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 6.3436,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "REFERENCE LIST:[Farnham, T.L. (2001) IAUC 7583.], [Jewitt, D.C.; Sheppard, S.S. (2002) Astron. J. 123, 2110-2120.], [Lellouch, E.; Moreno, R.; Ortiz, J.L.; Paubert, G.; et al. (2002) Astron. Astrophys. 391, 1133-1139.], [Sheppard, S.S.; Jewitt, D.C. (2002) Astron. J. 124, 1757-1775; Proc. ACM 2002, ESA SP 500, 21-24; Sheppard, S.S. (2001) IAUC 7619.], [Ortiz, J.L.; Gutierrez, P.J.; Casanova, V.; Sota, A. (2003) Astron. Astrophys. 407, 1149-1155.], [Hicks, M.D.; Simonelli, D.P.; Buratti, B.J. (2005) Icarus 176, 492-498.], [Rabinowitz, D.L.; Schaefer, B.E.; Tourtellotte, S.W. (2007) Astron. J. 133, 26-43.], [Behrend, R. (2008) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Thirouin, A.; Ortiz, J.L.; Duffard, R.; Santos-Sanz, P.; et al. (2010) Astron. Astrophys. 522, A93.], [Fernandez-Valenzuela, E.; Ortiz, J.L.; Morales, N.; Santos-Sanz, P.; et al. (2019) Ap. J. Letters 883, id. L21.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.07,
+        "sigma": 0.025,
+        "ref": "Earth, Moon, and Planets, v. 89, Issue 1, p. 117-134 (2002)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "H",
+        "albedo",
+        "diameter",
+        "rot_per"
+      ]
+    },
+    "ixion": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=28978",
+      "retrieved": "2026-12-29",
+      "fullname": "28978 Ixion (2001 KX76)",
+      "diameterKm": null,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": null,
+      "albedo": null,
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "H"
+      ]
+    },
+    "varda": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=174567",
+      "retrieved": "2026-12-29",
+      "fullname": "174567 Varda (2003 MW12)",
+      "diameterKm": null,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 5.91,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "[Result based on less than full coverage, so that the period may be wrong by 30 percent or so.]  REFERENCE LIST:[Thirouin, A.; Ortiz, J.L.; Duffard, R.; Santos-Sanz, P.; et al. (2010) Astron. Astrophys. 522, A93.], [Thirouin, A.; Noll, K.S.; Ortiz, J.L.; Morales, N. (2014) Astron. Astrophys. 563, A3.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": null,
+      "pole": null,
+      "confirmedSatellites": 1,
+      "physicalParameterNames": [
+        "H",
+        "rot_per"
+      ]
+    },
+    "kamooalewa": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=469219",
+      "retrieved": "2026-12-29",
+      "fullname": "469219 Kamo`oalewa (2016 HO3)",
+      "diameterKm": null,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 0.467,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "[Result based on less than full coverage, so that the period may be wrong by 30 percent or so.]  REFERENCE LIST:[Reddy, V.; Kuhn, O.; Thirouin, A.; Conrad, A.; et al (2017). DPS 49, 204.07.http://lbtonews.blogspot.com/2017/10/earths-new-traveling-bu ddy-is.html?spref=fb]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": null,
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "H",
+        "rot_per"
+      ]
+    },
+    "encke": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2P",
+      "retrieved": "2026-12-29",
+      "fullname": "2P/Encke",
+      "diameterKm": {
+        "value": 4.8,
+        "sigma": null,
+        "ref": "Lamy,P.L.;Toth,I.;Fernandez,Y.R.;Weaver,H.A. (2004) Comets II, pp. 223-264",
+        "notes": null,
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": {
+        "value": 11.083,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "[Result based on less than full coverage, so that the period may be wrong by 30 percent or so.]  REFERENCE LIST:[Fernandez, Y.R.; Lowry, S.C.; Weissman, P.R.; Mueller, B.E.A.; et al. (2005) Icarus 175, 194-214.], [Lowry, S.C.; Weissman, P.R. (2007) Icarus 188, 212-223.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.046,
+        "sigma": 0.023,
+        "ref": "Earth, Moon, and Planets, v. 89, Issue 1, p. 117-134 (2002)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "K1",
+        "M1",
+        "albedo",
+        "diameter",
+        "rot_per"
+      ]
+    },
+    "hale-bopp": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F1995%20O1",
+      "retrieved": "2026-12-29",
+      "fullname": "C/1995 O1 (Hale-Bopp)",
+      "diameterKm": {
+        "value": 60,
+        "sigma": 20,
+        "ref": "Fernandez (2002) Earth, Moon and Planets 89:3-25",
+        "notes": null,
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "rotationHours": null,
+      "albedo": {
+        "value": 0.04,
+        "sigma": 0.03,
+        "ref": "Earth, Moon, and Planets, v. 89, Issue 1, p. 117-134 (2002)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 0,
+      "physicalParameterNames": [
+        "K1",
+        "M1",
+        "albedo",
+        "diameter"
+      ]
     }
   },
   "sbdbInterstellar": {
@@ -12046,6 +12409,350 @@
       "retrieved": "2026-12-23",
       "verifiedQuotes": [
         "Radius of eq. volume sphere: 0.58 +/- 0.018 km"
+      ]
+    },
+    "morgado-2021-chariklo": {
+      "url": "https://arxiv.org/abs/2107.07904",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "semi-axes of 143.8+1.4 -1.5, 135.2+1.4 -2.8 and 99.1+5.4 -2.7 km",
+        "volume equivalent radius of 124.8+3.0 -2.3",
+        "Pole orientation (RA) 151.03 ± 0.14 deg",
+        "Pole orientation (Dec) +41.81 ± 0.07 deg",
+        "r (km) 385.9 (0.4) 399.8 (0.6)",
+        "with a mean value of 6.5 km",
+        "387.081 (0.573) 6.035 (0.557) 0.300 (0.028) 1.811 (0.352)",
+        "we obtain a mean value 0.117 ± 0.08 km",
+        "Chariklo's rotational period is known and equals 7.004 ± 0.036 (Fornasier et al. 2014)",
+        "Chariklo's geometric albedo (pV ) as 3.7% and the ring reflectivity (I/F) as 4.9% (Leiva et al. 2017)"
+      ],
+      "albedoOf": [
+        {
+          "body": "chariklo",
+          "value": 0.037,
+          "quote": "Chariklo's geometric albedo (pV ) as 3.7% and the ring reflectivity (I/F) as 4.9% (Leiva et al. 2017)"
+        }
+      ],
+      "ringOf": [
+        {
+          "body": "chariklo",
+          "name": "C1R",
+          "radiusKm": 385.9,
+          "widthKm": [
+            6.5
+          ],
+          "opacity": 0.3
+        },
+        {
+          "body": "chariklo",
+          "name": "C2R",
+          "radiusKm": 399.8,
+          "equivalentWidthKm": 0.117
+        }
+      ],
+      "shapeOf": [
+        {
+          "body": "chariklo",
+          "radiiKm": [
+            143.8,
+            135.2,
+            99.1
+          ],
+          "ringed": true,
+          "occultation": {
+            "seenAt": "2017-07-23"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              151.03
+            ],
+            "poleDecDeg": [
+              41.81
+            ],
+            "pmDeg": 0,
+            "pmRateDegPerDay": 1233.58081097,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
+    "braga-ribas-2023-chiron": {
+      "url": "https://arxiv.org/abs/2308.10042",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "a semi-axis of a = 126 ± 22 km, b = 109 ± 19 km, and c = 68 ± 13 km, implying in a volume-equivalent radius of Rvol= 98 ± 17 km",
+        "to calculate Chiron's geometric albedo to be pV = 0.076 ±",
+        "synodic rotation period of P = 5.917813 ± 0.000007 h"
+      ],
+      "albedoOf": [
+        {
+          "body": "chiron",
+          "value": 0.076,
+          "quote": "to calculate Chiron's geometric albedo to be pV = 0.076 ±"
+        }
+      ],
+      "shapeOf": [
+        {
+          "body": "chiron",
+          "radiiKm": [
+            126,
+            109,
+            68
+          ],
+          "ringed": true,
+          "occultation": {
+            "seenAt": "2019-09-08"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              161.066
+            ],
+            "poleDecDeg": [
+              29.671
+            ],
+            "pmDeg": 0,
+            "pmRateDegPerDay": 1459.99882051,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
+    "pereira-2025-chiron-rings": {
+      "url": "https://arxiv.org/abs/2510.12388",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "three confined rings located at average radii of 273 km, 325 km, and 438 km",
+        "with a mean pole orientation of = 151 ± 4 and = 20 ± 6",
+        "extends from about 200 to 800 km",
+        "with a median normal optical depth N = 0.016",
+        "exhibits N = 0.045-0.12 and equivalent width Ep = 0.2-0.8 km",
+        "with N ranging from 0.1 (2023) to 0.35 (2011) (F. Braga-Ribas et al. 2023). Its equivalent width varies from 0.6 to 0.9 km across events",
+        "from N = 0.03 (tenuous, ingress) to 0.3 (dense, egress). The radial width spans from 7 to 5"
+      ],
+      "ringOf": [
+        {
+          "body": "chiron",
+          "name": "Chi1R",
+          "radiusKm": 273,
+          "equivalentWidthKm": [
+            0.2,
+            0.8
+          ],
+          "tau": [
+            0.045,
+            0.12
+          ]
+        },
+        {
+          "body": "chiron",
+          "name": "Chi2R",
+          "radiusKm": 325,
+          "equivalentWidthKm": [
+            0.6,
+            0.9
+          ],
+          "tau": [
+            0.1,
+            0.35
+          ]
+        },
+        {
+          "body": "chiron",
+          "name": "Chi3R",
+          "radiusKm": 438,
+          "widthKm": [
+            7,
+            5
+          ],
+          "tau": [
+            0.03,
+            0.3
+          ]
+        },
+        {
+          "body": "chiron",
+          "name": "disc",
+          "boundsKm": [
+            200,
+            800
+          ],
+          "tau": [
+            0.016
+          ]
+        }
+      ]
+    },
+    "collyer-2025-salacia": {
+      "url": "https://arxiv.org/abs/2509.02734",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "(866 ± 37 km and 290 ± 21 km, respectively)",
+        "Msys = (486.1 ± 7.5) × 1018 kg",
+        "period of Actaea, 5.49389 ± 0.00001 days (Table 2)",
+        "Salacia and Actaea are tidally locked to the mutual orbital period in a fully synchronous configuration"
+      ]
+    },
+    "fornasier-2013-tnos": {
+      "url": "https://arxiv.org/abs/1305.0449",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "metric albedo of 4.4±0.4 %"
+      ],
+      "albedoOf": [
+        {
+          "body": "salacia",
+          "value": 0.044,
+          "quote": "metric albedo of 4.4±0.4 %"
+        }
+      ]
+    },
+    "lellouch-2017-varuna": {
+      "url": "https://arxiv.org/abs/1709.06747",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "(668+154 -86 km, Lellouch et al., 2013)"
+      ]
+    },
+    "fernandez-valenzuela-2019-varuna": {
+      "url": "https://arxiv.org/abs/1909.04698",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "a period of 6.34358 ± 0.00005 h"
+      ]
+    },
+    "kilic-2026-ixion": {
+      "url": "https://arxiv.org/abs/2601.09639",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "Requiv = ab = 348.39-4.43",
+        "0.106+0.003, indicating that Ixion"
+      ],
+      "albedoOf": [
+        {
+          "body": "ixion",
+          "value": 0.106,
+          "quote": "0.106+0.003, indicating that Ixion"
+        }
+      ]
+    },
+    "souami-2020-varda": {
+      "url": "https://arxiv.org/abs/2008.04818",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "area-equivalent radius Requiv = (370 ± 7) km and geometric albedo pv = 0.099 ± 0.002"
+      ],
+      "albedoOf": [
+        {
+          "body": "varda",
+          "value": 0.099,
+          "quote": "area-equivalent radius Requiv = (370 ± 7) km and geometric albedo pv = 0.099 ± 0.002"
+        }
+      ]
+    },
+    "proudfoot-2026-varda": {
+      "url": "https://arxiv.org/abs/2605.28636",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "Msys 267.5-4.8 +4.9",
+        "a 4815-29 +29",
+        "Porb 5.750824-0.000016 +0.000016",
+        "of 1.95 (W. M.",
+        "2460575.74686 2024-09-22 Keck/NIRC2 -0.12305 0.00391 -0.07866 0.00300"
+      ]
+    },
+    "sharkey-2026-kamooalewa": {
+      "url": "https://arxiv.org/abs/2606.24017",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "find a mean diameter of D = 18 ± 2m and best-fit visible albedo pV = 0.59-0.17 +0.25",
+        "we find a period of 27.900-0.003 +0.002 minutes"
+      ],
+      "albedoOf": [
+        {
+          "body": "kamooalewa",
+          "value": 0.59,
+          "quote": "find a mean diameter of D = 18 ± 2m and best-fit visible albedo pV = 0.59-0.17 +0.25"
+        }
+      ]
+    },
+    "jpl-radar-toutatis": {
+      "url": "https://echo.jpl.nasa.gov/asteroids/4179_Toutatis/toutatis.html",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "The asteroid's maximum extents along the principal axes are (1.92, 2.29, 4.60)",
+        "rotation about the long axis) and 7.4 days"
+      ]
+    },
+    "bach-2019-toutatis": {
+      "url": "https://arxiv.org/abs/1905.08576",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "has a geometric albedo $p_\\mathrm{V} = 0.185^{+0.045}_{-0.039} $"
+      ],
+      "albedoOf": [
+        {
+          "body": "toutatis",
+          "value": 0.185,
+          "quote": "has a geometric albedo $p_\\mathrm{V} = 0.185^{+0.045}_{-0.039} $"
+        }
+      ]
+    },
+    "marchis-2021-kleopatra": {
+      "url": "https://arxiv.org/abs/2108.07207",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "km and mass (2.97 ± 0.32) × 1018 kg"
+      ]
+    },
+    "broz-2021-kleopatra": {
+      "url": "https://arxiv.org/abs/2105.09134",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "or the semimajor axes 499 and 655 km"
+      ]
+    },
+    "broz-2022-kleopatra": {
+      "url": "https://arxiv.org/abs/2110.12702",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "These mean keplerian periods are different from osculating periods",
+        "by a factor of approximately 1.02246"
+      ]
+    },
+    "descamps-2011-kleopatra": {
+      "url": "https://arxiv.org/abs/1011.5263",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "the sizes of the outer and inner satellites were estimated to 8.9±1.6 km and 6.9±1.6 km respectively"
+      ]
+    },
+    "berthier-2014-sylvia": {
+      "url": "https://arxiv.org/abs/1407.1292",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "MS = 1.476 ± 0.128 1019 kg from Romulus",
+        "a surface-area equivalent diameter DS = 23.1 ± 0.7 km",
+        "with a diameter respectively estimated to 7 km and 18 km",
+        "1.356654 ± 5.9 × 10-5 3.641191 ± 1.98 × 10-4",
+        "684.4 ± 109.7 1351.7 ± 151.0"
+      ]
+    },
+    "marchis-2010-eugenia": {
+      "url": "https://arxiv.org/abs/1008.2164",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "Petit-Prince (Diameter~7 km) and S/2004 (45) 1 (Diameter~5 km). The two moons orbit at 1165 and 610 km",
+        "the mass of Eugenia (2.83E-12",
+        "Mean motion 1.3322 3.5047"
+      ]
+    },
+    "marchis-2014-hektor": {
+      "url": "https://arxiv.org/abs/1402.7336",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "we estimate the moon to have a diameter of 12 ± 3 km",
+        "Period (days) 623.5 0.0003 2.9651",
+        "Mass (1018 kg) 1.4 Equivalent Diameter Primary (km) 7.9 26"
       ]
     },
     "marchi-2026-donaldjohanson": {

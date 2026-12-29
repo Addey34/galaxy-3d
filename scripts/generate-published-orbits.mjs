@@ -25,6 +25,7 @@ import {
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { createServer } from 'vite';
+import { articleOrbitMoons } from './lib/article-orbit-moons.mjs';
 import { fixedEllipseMoons } from './lib/fixed-ellipse-moons.mjs';
 import { fit, fromTar, round, wrap } from './lib/orbit-fit.mjs';
 import { placeSelam } from './lib/selam-orbit.mjs';
@@ -327,6 +328,18 @@ try {
     );
   }
 
+  const sky = (primary, jd) => {
+    const view = viewOf(primary, jd);
+    return {
+      kmPerArcsec: view.kmPerArcsec,
+      project: (elements) =>
+        project(elements, view).map((km) => km / view.kmPerArcsec),
+    };
+  };
+  const options = {
+    check: CHECK,
+    refresh: process.argv.includes('--refresh'),
+  };
   // Dysnomie, Vanth et Weywot : une ellipse fixe suffit.
   const fixed = await fixedEllipseMoons(
     {
@@ -334,17 +347,11 @@ try {
         const p = keplerianPositionEcliptic(elements, dateFromJdTdb(jdTdb));
         return [p.x * AU_KM, p.y * AU_KM, p.z * AU_KM];
       },
-      sky: (primary, jd) => {
-        const view = viewOf(primary, jd);
-        return {
-          kmPerArcsec: view.kmPerArcsec,
-          project: (elements) =>
-            project(elements, view).map((km) => km / view.kmPerArcsec),
-        };
-      },
+      sky,
     },
-    { check: CHECK, refresh: process.argv.includes('--refresh') }
+    options
   );
+  Object.assign(fixed, await articleOrbitMoons({ sky }, options));
   // Selam : pas de positions publiées, une heure d'éclipse. Le Soleil se lit sur l'orbite de la fiche de Dinkinesh.
   const orbit = JSON.parse(
     readFileSync('src/registry/entities/dinkinesh.json', 'utf-8')

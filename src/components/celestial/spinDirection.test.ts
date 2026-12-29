@@ -60,8 +60,8 @@ const animationSystem = {
 } as unknown as AnimationSystem;
 
 const DATE = new Date('2026-03-15T00:00:00Z');
-/** Pas de simulation du test, en secondes. Grand pour sortir du bruit numérique. */
-const STEP_S = 1_000;
+/** Pas de simulation du test, en secondes. Grand pour sortir du bruit numérique, moins d'un demi-tour du plus rapide (Kamoʻoalewa, 28 min). */
+const STEP_S = 500;
 
 const catalogue = new Map<string, CelestialBodyConfig>();
 const parentOf = new Map<string, string>();

@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "salacia",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Salacia",
+      "fr": "Salacie",
+      "es": "Salacia",
+      "pt-BR": "Salácia"
+    },
+    "a": 42.0259802672104,
+    "e": 0.1066947048881929,
+    "iDeg": 23.93057799267281,
+    "omDeg": 280.0881581100147,
+    "wDeg": 309.7060567115627,
+    "maDeg": 133.253242851455,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0x7f9bb0",
+    "fallbackColor": "0x484848",
+    "visualRadius": 0.068,
+    "satellites": [
+      "actaea"
+    ],
+    "description": {
+      "en": "A large, very dark world beyond Neptune, about 870 kilometres wide. Its moon Actaea is a third of its width and goes round it in five and a half days. Each always shows the other the same face, like Pluto and Charon.",
+      "fr": "Un grand monde très sombre au-delà de Neptune, large d’environ 870 kilomètres. Sa lune Actée fait le tiers de sa largeur et en fait le tour en cinq jours et demi. Chacune montre toujours la même face à l’autre, comme Pluton et Charon.",
+      "es": "Un mundo grande y muy oscuro más allá de Neptuno, de unos 870 kilómetros de ancho. Su luna Actea mide un tercio de su anchura y le da la vuelta en cinco días y medio. Cada una muestra siempre la misma cara a la otra, como Plutón y Caronte.",
+      "pt-BR": "Um mundo grande e muito escuro além de Netuno, com cerca de 870 quilômetros de largura. A sua lua Acteia tem um terço da sua largura e dá a volta nele em cinco dias e meio. Cada um mostra sempre a mesma face ao outro, como Plutão e Caronte."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/120347_Salacia",
+      "fr": "https://fr.wikipedia.org/wiki/(120347)_Salacie",
+      "es": "https://es.wikipedia.org/wiki/(120347)_Salacia",
+      "pt-BR": "https://pt.wikipedia.org/wiki/120347_Sal%C3%A1cia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 866
+      },
+      "source": "collyer-2025-salacia",
+      "method": "derived",
+      "uncertainty": 18.5,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "value": 486100000000000000000,
+      "source": "collyer-2025-salacia",
+      "method": "measured",
+      "uncertainty": 7500000000000000000,
+      "detail": "systemMass"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 486100000000000000000,
+        "$radiusKm": {
+          "$diameterKm": 866
+        }
+      },
+      "source": "collyer-2025-salacia",
+      "method": "derived",
+      "detail": "gravityFromSystemMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 131.85336,
+      "source": "collyer-2025-salacia",
+      "method": "derived",
+      "detail": "synchronousRotation"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (120347;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

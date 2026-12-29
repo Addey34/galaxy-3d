@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "marchis-2021-kleopatra",
+  "role": "fact-source",
+  "publisher": "Marchis et al.",
+  "title": "(216) Kleopatra, a low density critically rotating M-type asteroid",
+  "url": "https://arxiv.org/abs/2108.07207",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 653, A57",
+  "published": "2021",
+  "doi": "10.1051/0004-6361/202140874",
+  "accessed": "2026-12-29"
+}

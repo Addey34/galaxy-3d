@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pereira-2025-chiron-rings",
+  "role": "fact-source",
+  "publisher": "Pereira et al.",
+  "title": "The Rings of (2060) Chiron: Evidence of an Evolving System",
+  "url": "https://arxiv.org/abs/2510.12388",
+  "kind": "article",
+  "journal": "The Astrophysical Journal Letters 992, L19",
+  "published": "2025",
+  "doi": "10.3847/2041-8213/ae0b6d",
+  "accessed": "2026-12-29"
+}

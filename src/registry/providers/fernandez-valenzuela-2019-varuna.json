@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "fernandez-valenzuela-2019-varuna",
+  "role": "fact-source",
+  "publisher": "Fernández-Valenzuela et al.",
+  "title": "The changing rotational light-curve amplitude of Varuna and evidence for a close-in satellite",
+  "url": "https://arxiv.org/abs/1909.04698",
+  "kind": "article",
+  "journal": "The Astrophysical Journal Letters",
+  "published": "2019",
+  "doi": "10.3847/2041-8213/ab40c2",
+  "accessed": "2026-12-29"
+}

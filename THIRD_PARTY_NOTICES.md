@@ -561,6 +561,32 @@ and `public/assets/models/psyche/psyche_shape_1k.glb`: asteroids
   nothing decimated, since each holds fewer triangles than the lightest level's budget. Psyche,
   which has no texture, carries a uniform colour at its published albedo, 0.1203 (IRAS, JPL SBDB).
 
+`public/assets/models/juno-asteroid/juno-asteroid_shape_1k.glb`, `public/assets/models/kleopatra/kleopatra_shape_1k.glb`,
+`public/assets/models/sylvia/sylvia_shape_1k.glb`, `public/assets/models/eugenia/eugenia_shape_1k.glb`,
+`public/assets/models/hektor/hektor_shape_1k.glb`, `public/assets/models/phaethon/phaethon_shape_1k.glb` and
+`public/assets/models/geographos/geographos_shape_1k.glb`: asteroids (3) Juno, (216) Kleopatra,
+(87) Sylvia, (45) Eugenia, (624) Hektor, (3200) Phaethon and (1620) Geographos.
+
+- **Source**: DAMIT (Charles University, Prague), models 786, 1826, 719, 1812, 232, 4394 and 270.
+  **Licence: CC BY 4.0**, with the attribution displayed in the app's info card.
+- **Data credit**: Juno, Viikinkoski et al. 2015, *A&A* 581, L3; Kleopatra, Sylvia and Eugenia,
+  Hanuš et al. 2017, *A&A* 601, A114; Hektor, Kaasalainen et al. 2002, *A&A* 383, L19; Phaethon,
+  Hanuš et al. 2018, *A&A* 620, L8; Geographos, Ďurech et al. 2008, *A&A* 489, L25.
+- **Modification**: converted to glTF at their full resolution, with the pole brought onto +Y;
+  nothing decimated. Geographos, which DAMIT publishes without a size, is scaled to its published
+  mean diameter. Each carries a uniform colour at its published albedo.
+
+`public/assets/models/toutatis/toutatis_shape_1k.glb`: asteroid (4179) Toutatis.
+
+- **Source**: NASA/JPL, asteroid radar research, `toutatis.obj`
+  (<https://echo.jpl.nasa.gov/asteroids/shapes/toutatis.obj>). Courtesy NASA/JPL-Caltech. The file carries
+  no notice of its own; the [use policy](https://www.jpl.nasa.gov/jpl-image-use-policy) of JPL public web
+  sites, written for images and video, allows any use without prior permission.
+- **Data credit**: R. S. Hudson and S. J. Ostro 1995, *Science* 270, 84, from radar observations at
+  Goldstone and Arecibo.
+- **Modification**: converted to glTF at its full resolution, with its long axis, the one it rolls
+  around, brought onto +Y. It carries a uniform colour at its published albedo.
+
 **Surface colour baked into the models** (`scripts/bake-shape-colour.mjs`, per-vertex colour, no
 texture shipped). Mean brightness = the published geometric albedo converted to the app's display
 convention measured on the Moon texture; contrasts and colour ratios come from mission maps:

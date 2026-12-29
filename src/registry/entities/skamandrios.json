@@ -1,0 +1,176 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "skamandrios",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Skamandrios",
+      "fr": "Scamandrios",
+      "es": "Skamandrios",
+      "pt-BR": "Skamandrios"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": -2.9651
+    },
+    "orbitalColor": "0xc48f6a",
+    "fallbackColor": "0x484848",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 957
+      },
+      "eccentricity": 0.31,
+      "inclinationRad": {
+        "$deg": 169.9429
+      },
+      "ascendingNodeRad": {
+        "$deg": 12.7526
+      },
+      "argPerihelionRad": {
+        "$deg": 314.9989
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 0
+      },
+      "epoch": {
+        "$date": "2006-07-11T18:53:17.000Z"
+      },
+      "periodDays": 2.962894,
+      "precession": {
+        "poleLongitudeRad": {
+          "$deg": 332
+        },
+        "poleLatitudeRad": {
+          "$deg": -32
+        },
+        "nodeRadPerYear": {
+          "$deg": -95.11
+        },
+        "periapsisRadPerYear": {
+          "$deg": 50.77
+        }
+      }
+    },
+    "publishedOrbit": {
+      "article": "Marchis et al. 2014",
+      "from": "2006-07-16",
+      "to": "2011-11-13",
+      "meanKm": 47
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Hektor, about 12 kilometres wide, found in 2006 with the Keck telescope in Hawaii. Its path is stretched and strongly tilted, and Hektor’s long shape makes that path turn fast. It carries the name of the son of Hector in the Iliad. Its orbit fits pictures from 2006 to 2011: today, the place shown is only a possibility.",
+        "fr": "La lune d’Hector, large d’environ 12 kilomètres, trouvée en 2006 avec le télescope Keck, à Hawaï. Sa route est étirée et très penchée, et la forme allongée d’Hector fait tourner cette route rapidement. Elle porte le nom du fils d’Hector dans l’Iliade. Son orbite suit des photos de 2006 à 2011 : aujourd’hui, la place montrée n’est qu’une possibilité.",
+        "es": "La luna de Héctor, de unos 12 kilómetros de ancho, hallada en 2006 con el telescopio Keck, en Hawái. Su camino es alargado y muy inclinado, y la forma larga de Héctor hace girar ese camino deprisa. Lleva el nombre del hijo de Héctor en la Ilíada. Su órbita sigue fotos de 2006 a 2011: hoy, el lugar que se muestra es solo una posibilidad.",
+        "pt-BR": "A lua de Hektor, com cerca de 12 quilômetros de largura, encontrada em 2006 com o telescópio Keck, no Havaí. O seu caminho é esticado e muito inclinado, e a forma comprida de Hektor faz esse caminho girar depressa. Ela tem o nome do filho de Heitor na Ilíada. A sua órbita segue fotos de 2006 a 2011: hoje, o lugar mostrado é só uma possibilidade."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/624_Hektor",
+        "fr": "https://fr.wikipedia.org/wiki/(624)_Hector",
+        "es": "https://es.wikipedia.org/wiki/(624)_H%C3%A9ctor",
+        "pt-BR": "https://pt.wikipedia.org/wiki/624_Hektor"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 6.0
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 12
+      },
+      "source": "marchis-2014-hektor",
+      "method": "derived",
+      "uncertainty": 1.5,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Hektor for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté d’Hector pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Héctor para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Hektor para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "published": false,
+      "reason": {
+        "en": "Its authors print 623.5 kilometres, but the mass of Hektor and the period they publish in the same table, and their pictures, all give about 957 kilometres: that is the distance drawn here.",
+        "fr": "Ses auteurs impriment 623,5 kilomètres, mais la masse d’Hector et la durée du tour qu’ils publient dans le même tableau, ainsi que leurs photos, donnent environ 957 kilomètres : c’est la distance dessinée ici.",
+        "es": "Sus autores imprimen 623,5 kilómetros, pero la masa de Héctor y la duración de la vuelta que publican en la misma tabla, y sus fotos, dan unos 957 kilómetros: esa es la distancia dibujada aquí.",
+        "pt-BR": "Os seus autores imprimem 623,5 quilômetros, mas a massa de Hektor e a duração da volta que publicam na mesma tabela, e as suas fotos, dão cerca de 957 quilômetros: é a distância desenhada aqui."
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 2.9651,
+      "source": "marchis-2014-hektor",
+      "method": "measured",
+      "uncertainty": 0.0003
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Hektor the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Hector, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Héctor, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Hektor, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-29 (lot « Les petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes.",
+    "rotationSpeed": "Rendu seulement : synchrone, une convention ; négative, parce que son orbite va à l'envers des planètes, comme son astre."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "actaea",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Actaea",
+      "fr": "Actée",
+      "es": "Actea",
+      "pt-BR": "Acteia"
+    },
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$rotationHours": 131.85336
+    },
+    "orbitalColor": "0x8fd0c4",
+    "fallbackColor": "0x484848",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 5727
+      },
+      "eccentricity": 0.008387,
+      "inclinationRad": {
+        "$deg": 17.4409
+      },
+      "ascendingNodeRad": {
+        "$deg": 110.6121
+      },
+      "argPerihelionRad": {
+        "$deg": 14.6353
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 175.6177
+      },
+      "epoch": {
+        "$date": "2025-12-31T12:00:00.000Z"
+      },
+      "periodDays": 5.4938815
+    },
+    "publishedOrbit": {
+      "article": "JPL Horizons",
+      "from": "2000-01-05",
+      "to": "2029-12-25",
+      "meanKm": 0.4
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Salacia, about 290 kilometres wide, found by the Hubble telescope in 2006. It is a third as wide as Salacia, a very large share for a moon. The two always show each other the same face, as Pluto and Charon do. Actaea is a sea nymph in Greek legends.",
+        "fr": "La lune de Salacie, large d’environ 290 kilomètres, trouvée par le télescope Hubble en 2006. Elle fait le tiers de la largeur de Salacie, une part énorme pour une lune. Les deux se montrent toujours la même face, comme Pluton et Charon. Actée est une nymphe de la mer dans les légendes grecques.",
+        "es": "La luna de Salacia, de unos 290 kilómetros de ancho, hallada por el telescopio Hubble en 2006. Mide un tercio de la anchura de Salacia, una proporción enorme para una luna. Las dos se muestran siempre la misma cara, como Plutón y Caronte. Actea es una ninfa del mar en las leyendas griegas.",
+        "pt-BR": "A lua de Salácia, com cerca de 290 quilômetros de largura, encontrada pelo telescópio Hubble em 2006. Ela tem um terço da largura de Salácia, uma proporção enorme para uma lua. As duas mostram sempre a mesma face uma à outra, como Plutão e Caronte. Acteia é uma ninfa do mar nas lendas gregas."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Actaea_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Act%C3%A9e_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Actaea_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Actaea_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 145.0
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 290
+      },
+      "source": "collyer-2025-salacia",
+      "method": "derived",
+      "uncertainty": 10.5,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Salacia for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Salacie pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Salacia para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Salácia para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "published": false,
+      "reason": {
+        "en": "The article that gives its period prints no distance; the orbit drawn, fitted to the positions of JPL Horizons, lies 5,727 kilometres from the centre of Salacia.",
+        "fr": "L’article qui donne la durée de son tour n’imprime pas de distance ; l’orbite dessinée, ajustée sur les positions de JPL Horizons, passe à 5 727 kilomètres du centre de Salacie.",
+        "es": "El artículo que da la duración de su vuelta no imprime ninguna distancia; la órbita dibujada, ajustada a las posiciones de JPL Horizons, pasa a 5727 kilómetros del centro de Salacia.",
+        "pt-BR": "O artigo que dá a duração da sua volta não imprime nenhuma distância; a órbita desenhada, ajustada às posições do JPL Horizons, passa a 5727 quilômetros do centro de Salácia."
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 5.49389,
+      "source": "collyer-2025-salacia",
+      "method": "measured",
+      "uncertainty": 1e-05
+    },
+    "rotationPeriod": {
+      "source": "collyer-2025-salacia",
+      "method": "derived",
+      "detail": "synchronousRotation"
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-29 (lot « Les petits mondes célèbres »).",
+    "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les positions d'Horizons de 2000 à 2030, la seule fenêtre qu'il serve.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

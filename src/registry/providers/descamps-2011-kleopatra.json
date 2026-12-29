@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "descamps-2011-kleopatra",
+  "role": "fact-source",
+  "publisher": "Descamps et al.",
+  "title": "Triplicity and Physical Characteristics of Asteroid (216) Kleopatra",
+  "url": "https://arxiv.org/abs/1011.5263",
+  "kind": "article",
+  "journal": "Icarus",
+  "published": "2011",
+  "doi": "10.1016/j.icarus.2010.11.016",
+  "accessed": "2026-12-29"
+}

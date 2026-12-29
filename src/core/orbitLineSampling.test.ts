@@ -288,12 +288,14 @@ describe('le corps est sur sa ligne d’orbite', () => {
           }
           // En Éducatif la distance radiale est compressée : on compare dans l'espace de la
           // scène, ramené en km à la distance du corps (dérivée de √r : ×2√r).
-          const km =
-            mode === 'explo'
-              ? (best / 35) * AU_KM
-              : (best / 35) * 2 * Math.sqrt(bodyAU!.length()) * AU_KM;
+          const kmPerUnit =
+            (mode === 'explo' ? 1 : 2 * Math.sqrt(bodyAU!.length())) *
+            (AU_KM / 35);
+          const km = best * kmPerUnit;
           checked.add(name);
-          if (km > 1_000)
+          // La ligne est en simple précision : loin du Soleil (Hale-Bopp en 1900, au-delà de 150 UA) son arrondi dépasse 1 000 km.
+          const rounding = body.length() * 2 ** -23 * kmPerUnit;
+          if (km > Math.max(1_000, rounding))
             worst.push(`${name} ${iso} : ${km.toExponential(2)} km`);
         }
       });

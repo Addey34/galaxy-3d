@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "berthier-2014-sylvia",
+  "role": "fact-source",
+  "publisher": "Berthier et al.",
+  "title": "Physical and dynamical properties of the main belt triple asteroid (87) Sylvia",
+  "url": "https://arxiv.org/abs/1407.1292",
+  "kind": "article",
+  "journal": "Icarus 239, 118",
+  "published": "2014",
+  "doi": "10.1016/j.icarus.2014.05.046",
+  "accessed": "2026-12-29"
+}

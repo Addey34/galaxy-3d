@@ -947,6 +947,12 @@ export const cardEn = {
     'No spacecraft has seen this world yet. Its shape is an egg of {size} km, worked out from the way its brightness varies and from stars it has hidden. Its axis and the length of its day are known well enough to tell which side it shows on a given date. Its hollows and bumps are unknown, so they are not drawn: Lucy will photograph them.',
   'bi.shapeOrigin.lostPhase':
     'The shape of this world comes from 37 stars it hid between 2011 and 2025 and from the way its brightness varies: an egg that turns in a little under 18 hours. That length is not known closely enough to say which face it shows today, so the face you see is arbitrary. A simply flattened globe, turning twice as fast, remains possible.',
+  'bi.shapeOrigin.ringed':
+    'Stars this world hid gave its size, and the place of its rings. It is drawn as an egg of {size} km, the shape that best fits those passages, and its axis is taken to be that of its rings. Which way it spins, and which face it shows on a given date, are not known.',
+  'bi.shapeOrigin.changingRings':
+    'Its rings change from one observation to the next: these are the average values published up to 2023. They are very thin and dark, and this instrument aid brightens them so that you can see them. Their brightness has not been measured: it is assumed to match that of its ground.',
+  'bi.shapeOrigin.severalRings':
+    'Its rings are very narrow and very dark, and the picture shows them that way. This instrument aid brightens them so that you can see them.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',
   'bi.shapeOrigin.ring':
     'Its ring sends back very little light, and the picture shows it as dark as it is. This instrument aid brightens it so you can see it.',

@@ -16,6 +16,29 @@
     "hektor": { "target": "624;", "expectedName": "hektor", "center": "sun", "splitAtSolutionEpoch": true,
       "stepDays": 32
     },
-    "phaethon": { "target": "3200;", "expectedName": "phaethon", "center": "sun", "splitAtSolutionEpoch": true }
+    "phaethon": { "target": "3200;", "expectedName": "phaethon", "center": "sun", "splitAtSolutionEpoch": true },
+    "toutatis": { "target": "4179;", "expectedName": "toutatis", "center": "sun", "splitAtSolutionEpoch": true },
+    "geographos": { "target": "1620;", "expectedName": "geographos", "center": "sun", "splitAtSolutionEpoch": true },
+    "chariklo": { "target": "10199;", "expectedName": "chariklo", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "chiron": { "target": "2060;", "expectedName": "chiron", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 32
+    },
+    "salacia": { "target": "120347;", "expectedName": "salacia", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "varuna": { "target": "20000;", "expectedName": "varuna", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "ixion": { "target": "28978;", "expectedName": "ixion", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "varda": { "target": "174567;", "expectedName": "varda", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "kamooalewa": { "target": "469219;", "expectedName": "kamo`oalewa", "center": "sun", "splitAtSolutionEpoch": true },
+    "encke": { "target": "90000091;", "expectedName": "encke", "center": "sun", "splitAtSolutionEpoch": true },
+    "hale-bopp": { "target": "90002260;", "expectedName": "hale-bopp", "center": "sun", "splitAtSolutionEpoch": true }
   }
 }

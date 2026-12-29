@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "braga-ribas-2023-chiron",
+  "role": "fact-source",
+  "publisher": "Braga-Ribas et al.",
+  "title": "Constraints on (2060) Chiron's size, shape, and surrounding material from the November 2018 and September 2019 stellar occultations",
+  "url": "https://arxiv.org/abs/2308.10042",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 676, A72",
+  "published": "2023",
+  "doi": "10.1051/0004-6361/202346749",
+  "accessed": "2026-12-29"
+}

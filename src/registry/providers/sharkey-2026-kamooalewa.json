@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sharkey-2026-kamooalewa",
+  "role": "fact-source",
+  "publisher": "Sharkey et al.",
+  "title": "JWST Characterization of Earth Quasi-Satellite (469219) Kamo`oalewa",
+  "url": "https://arxiv.org/abs/2606.24017",
+  "kind": "article",
+  "journal": "The Astrophysical Journal Letters",
+  "published": "2026",
+  "doi": "10.3847/2041-8213/aea6b6",
+  "accessed": "2026-12-29"
+}

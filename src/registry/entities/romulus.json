@@ -1,0 +1,162 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "romulus",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Romulus",
+      "fr": "Romulus",
+      "es": "Rómulo",
+      "pt-BR": "Rômulo"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 3.641191
+    },
+    "orbitalColor": "0xd8c39a",
+    "fallbackColor": "0x484848",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 1351.7
+      },
+      "eccentricity": 0.007,
+      "inclinationRad": {
+        "$deg": 25.2753
+      },
+      "ascendingNodeRad": {
+        "$deg": 160.2797
+      },
+      "argPerihelionRad": {
+        "$deg": 40.6974
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 0
+      },
+      "epoch": {
+        "$date": "2011-02-03T22:02:27.000Z"
+      },
+      "periodDays": 3.641191
+    },
+    "publishedOrbit": {
+      "article": "Berthier et al. 2014",
+      "from": "2001-02-19",
+      "to": "2013-01-06",
+      "meanKm": 25
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The outer moon of Sylvia, about 23 kilometres wide, found in 2001. When its brother Remus was announced in 2005, Sylvia became the first asteroid known to have two moons. They carry the names of the twins of the legend of Rome, whose mother was Rhea Silvia. Its orbit was measured until 2013; since then the gap has grown, and it may now be about a twelfth of a lap from the place shown.",
+        "fr": "La lune extérieure de Sylvia, large d’environ 23 kilomètres, trouvée en 2001. Quand son frère Rémus a été annoncé en 2005, Sylvia est devenu le premier astéroïde connu avec deux lunes. Elles portent les noms des jumeaux de la légende de Rome, fils de Rhéa Silvia. Son orbite a été mesurée jusqu’en 2013 ; depuis, l’écart s’accumule, et elle peut être aujourd’hui à environ un douzième de tour de la place montrée.",
+        "es": "La luna exterior de Sylvia, de unos 23 kilómetros de ancho, hallada en 2001. Cuando se anunció a su hermano Remo en 2005, Sylvia pasó a ser el primer asteroide conocido con dos lunas. Llevan los nombres de los gemelos de la leyenda de Roma, hijos de Rea Silvia. Su órbita se midió hasta 2013; desde entonces el error se acumula, y hoy puede estar a cerca de un doceavo de vuelta del lugar que se muestra.",
+        "pt-BR": "A lua externa de Sylvia, com cerca de 23 quilômetros de largura, encontrada em 2001. Quando o seu irmão Remo foi anunciado em 2005, Sylvia se tornou o primeiro asteroide conhecido com duas luas. Elas têm os nomes dos gêmeos da lenda de Roma, filhos de Reia Sílvia. A sua órbita foi medida até 2013; desde então o erro se acumula, e hoje ela pode estar a cerca de um doze avos de volta do lugar mostrado."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Romulus_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Romulus_(lune)",
+        "es": "https://es.wikipedia.org/wiki/R%C3%B3mulo_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/R%C3%B4mulo_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 11.55
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 23.1
+      },
+      "source": "berthier-2014-sylvia",
+      "method": "derived",
+      "uncertainty": 0.35,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Sylvia for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Sylvia pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Sylvia para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Sylvia para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 1351.7
+      },
+      "source": "berthier-2014-sylvia",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 151
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 3.641191,
+      "source": "berthier-2014-sylvia",
+      "method": "measured",
+      "uncertainty": 0.000198
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Sylvia the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Sylvia, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Sylvia, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Sylvia, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-29 (lot « Les petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

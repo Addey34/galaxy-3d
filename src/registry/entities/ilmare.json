@@ -1,0 +1,159 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "ilmare",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Ilmarë",
+      "fr": "Ilmarë",
+      "es": "Ilmarë",
+      "pt-BR": "Ilmarë"
+    },
+    "radius": 0.04,
+    "rotationSpeed": {
+      "$spinPeriodDays": 5.750824
+    },
+    "orbitalColor": "0xc6b4e0",
+    "fallbackColor": "0x595959",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 4815
+      },
+      "eccentricity": 0.016,
+      "inclinationRad": {
+        "$deg": 77.4
+      },
+      "ascendingNodeRad": {
+        "$deg": 2.6
+      },
+      "argPerihelionRad": {
+        "$deg": 307
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 145
+      },
+      "epoch": {
+        "$date": "2010-04-13T12:00:00.000Z"
+      },
+      "periodDays": 5.750824
+    },
+    "publishedOrbit": {
+      "article": "Proudfoot et al. 2026",
+      "from": "2009-04-26",
+      "to": "2024-09-22",
+      "meanKm": 224
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Varda, about 380 kilometres wide if its ground is as bright as Varda’s: half the width of the world it circles. The Hubble telescope found it in 2009. In Tolkien’s tales, Ilmarë is the handmaid of Varda.",
+        "fr": "La lune de Varda, large d’environ 380 kilomètres si son sol est aussi clair que celui de Varda : la moitié du monde dont elle fait le tour. Le télescope Hubble l’a trouvée en 2009. Dans les récits de Tolkien, Ilmarë est la suivante de Varda.",
+        "es": "La luna de Varda, de unos 380 kilómetros de ancho si su suelo es tan claro como el de Varda: la mitad del mundo al que rodea. El telescopio Hubble la halló en 2009. En los relatos de Tolkien, Ilmarë es la doncella de Varda.",
+        "pt-BR": "A lua de Varda, com cerca de 380 quilômetros de largura se o seu solo for tão claro quanto o de Varda: metade do mundo que ela circunda. O telescópio Hubble a encontrou em 2009. Nas histórias de Tolkien, Ilmarë é a aia de Varda."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Ilmar%C3%AB",
+        "fr": "https://fr.wikipedia.org/wiki/Ilmar%C3%AB_(lune)",
+        "es": "https://es.wikipedia.org/wiki/Ilmar%C3%AB_(sat%C3%A9lite)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Ilmar%C3%AB_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 189.7
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 189.7,
+      "source": "proudfoot-2026-varda",
+      "method": "derived",
+      "detail": "radiusFromBrightness"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Varda for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Varda pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Varda para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Varda para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 4815
+      },
+      "source": "proudfoot-2026-varda",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 29
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 5.750824,
+      "source": "proudfoot-2026-varda",
+      "method": "measured",
+      "uncertainty": 1.6e-05
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Varda the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Varda, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Varda, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Varda, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-29 (lot « Les petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}
