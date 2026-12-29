@@ -75,23 +75,41 @@ describe('phases de satellite des sondes', () => {
   });
   afterAll(() => vi.unstubAllGlobals());
 
-  /** Corps héliocentriques massifs qui ont un fichier : les seuls repères possibles. */
-  const candidates = (): PhaseCandidate[] =>
-    Object.entries(CELESTIAL_CONFIG.bodies)
-      .filter(
-        ([name, cfg]) =>
-          cfg.kind !== 'star' &&
-          cfg.kind !== 'skybox' &&
-          cfg.frame !== 'parentRelative' &&
-          (cfg.realData?.massKg ?? 0) > 0 &&
-          manifest.bodies[name] !== undefined
-      )
-      .map(([name, cfg]) => ({
-        name,
-        mu: gravitationalParameter(cfg.realData!.massKg!),
-        position: (date: Date) => service.getHeliocentricAU(name, date),
-        surfaceClampAU: educationalSurfaceClampAU(cfg),
-      }));
+  /** Corps héliocentriques massifs qui ont un fichier, et la Lune : les seuls repères possibles. */
+  const candidates = (): PhaseCandidate[] => {
+    const { earth } = CELESTIAL_CONFIG.bodies;
+    const moon = earth!.satellites!['moon']!;
+    const moonMass = moon.realData!.massKg!;
+    return [
+      ...Object.entries(CELESTIAL_CONFIG.bodies)
+        .filter(
+          ([name, cfg]) =>
+            cfg.kind !== 'star' &&
+            cfg.kind !== 'skybox' &&
+            cfg.frame !== 'parentRelative' &&
+            (cfg.realData?.massKg ?? 0) > 0 &&
+            manifest.bodies[name] !== undefined
+        )
+        .map(([name, cfg]) => ({
+          name,
+          mu: gravitationalParameter(cfg.realData!.massKg!),
+          position: (date: Date) => service.getHeliocentricAU(name, date),
+          surfaceClampAU: educationalSurfaceClampAU(cfg),
+        })),
+      {
+        name: 'moon',
+        mu: gravitationalParameter(moonMass),
+        position: (date: Date) => service.getCentreAU('moon', date),
+        surfaceClampAU: educationalSurfaceClampAU(moon),
+        around: {
+          body: 'earth',
+          hillAU:
+            moon.realData!.distanceAU! *
+            Math.cbrt(moonMass / (3 * earth!.realData!.massKg!)),
+        },
+      },
+    ];
+  };
 
   const coverageMs = (name: string): [number, number] => {
     const entry = manifest.bodies[name]!;

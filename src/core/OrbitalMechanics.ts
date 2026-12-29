@@ -1000,7 +1000,7 @@ export class OrbitalMechanics {
   private _configByName: Map<string, CelestialBodyConfig> | null = null;
 
   /**
-   * Position héliocentrique (UA, repère scène) d'un corps HÉLIOCENTRIQUE du catalogue, par la
+   * Position héliocentrique (UA, repère scène) d'un corps du catalogue, une lune comprise, par la
    * même règle que celle qui le place à l'écran, ou `null`. Les couches d'instrument s'en
    * servent pour poser une sonde dans le système de son corps sans qu'elle s'en décolle : une
    * autre source (astronomy-engine là où le fichier Horizons répond) la décalerait du corps
@@ -1009,8 +1009,14 @@ export class OrbitalMechanics {
   heliocentricAU(name: string, date: Date): THREE.Vector3 | null {
     this._configByName ??= flattenBodies(this.config);
     const cfg = this._configByName.get(name);
-    if (!cfg || cfg.frame === 'parentRelative') return null;
-    return this._positions.resolve(name, cfg, date);
+    if (!cfg) return null;
+    const position = this._positions.resolve(name, cfg, date);
+    if (cfg.frame !== 'parentRelative') return position;
+    const parent = Object.keys(this.config.bodies).find(
+      (id) => this.config.bodies[id]!.satellites?.[name]
+    );
+    const parentAU = parent ? this.heliocentricAU(parent, date) : null;
+    return position && parentAU ? position.add(parentAU) : null;
   }
 
   get simulationDate(): Date {

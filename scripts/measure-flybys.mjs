@@ -367,6 +367,23 @@ const planets = [...catalogue]
       sphereAU: (position) => hillRadiusAU(position.length(), mu),
     };
   });
+/**
+ * La LUNE (LRO, Danuri, GRAIL, 2026-12-29) : une sonde qui y tourne est aussi dans la sphère de la Terre, dix-neuf ans durant pour LRO.
+ * Un instant passé dans la sphère de la Lune ne compte donc pas pour la Terre ; un simple passage (Artemis II, moins de deux jours) ne
+ * coupe pas la rencontre terrestre, et le segment lunaire y est lu en premier (`_segmentAt`).
+ */
+const LUNAR_SPHERE_AU =
+  catalogue.get('moon').realData.distanceAU *
+  Math.pow(
+    catalogue.get('moon').realData.massKg /
+      catalogue.get('earth').realData.massKg,
+    0.4
+  );
+planets.push({
+  name: 'moon',
+  radiusKm: catalogue.get('moon').realData.radiusKm,
+  sphereAU: () => LUNAR_SPHERE_AU,
+});
 
 /**
  * Distance minimale (UA) entre deux échantillons, le mouvement relatif pris RECTILIGNE : un
@@ -438,7 +455,7 @@ for (const probe of probes) {
     };
     let previous = null;
     for (const row of coarse) {
-      const p = service.getHeliocentricAU(planet.name, dateOfUtJd(row.jd));
+      const p = service.getCentreAU(planet.name, dateOfUtJd(row.jd));
       if (!p) {
         previous = null;
         continue;
@@ -455,7 +472,12 @@ for (const probe of probes) {
         rel.length() < sphere || !previous
           ? row.jd
           : previous.jd + pass.t * (row.jd - previous.jd);
-      if (pass.distance < sphere) {
+      const lunar =
+        planet.name === 'earth' &&
+        sceneOfKm(row.km).distanceTo(
+          service.getCentreAU('moon', dateOfUtJd(row.jd))
+        ) < LUNAR_SPHERE_AU;
+      if (pass.distance < sphere && !lunar) {
         // Deux passages séparés de moins de deux marges se mesurent ensemble.
         if (open !== null && jd - last > 2 * MARGIN_DAYS) close();
         if (open === null) open = jd;
@@ -685,7 +707,7 @@ function measure(enc, samples, position) {
   let worst = { share: 0, errKm: 0, jd: samples[0].jd };
   for (const sample of samples) {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getHeliocentricAU(enc.planet, date);
+    const planetPos = service.getCentreAU(enc.planet, date);
     const served = position(date);
     if (!planetPos || !served)
       return { share: Infinity, errKm: Infinity, jd: sample.jd };
@@ -716,7 +738,7 @@ async function findImpulses(enc, samples, segment, centerId, dynamics) {
   const intervals = new Set();
   for (const sample of samples) {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getHeliocentricAU(enc.planet, date);
+    const planetPos = service.getCentreAU(enc.planet, date);
     const p = service.getHeliocentricAU(enc.probe, date);
     if (!planetPos || !p) continue;
     if (
@@ -1271,7 +1293,7 @@ const DETAIL_THRESHOLD_KM = 0.0001;
 /** L'écart relatif d'un échantillon de vérité à ce que `position` sert. */
 function shareAt(enc, sample, position) {
   const date = dateOfUtJd(sample.jd);
-  const body = service.getHeliocentricAU(enc.planet, date);
+  const body = service.getCentreAU(enc.planet, date);
   const served = position(date);
   if (!body || !served) return Infinity;
   return (served.sub(body).distanceTo(sample.rel) * KM_PER_AU) / sample.rKm;
@@ -1433,7 +1455,7 @@ for (const enc of encounters) {
   const baseline = (d) => service._samplePosition(helio, d);
   const failing = samples.filter((sample) => {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getHeliocentricAU(enc.planet, date);
+    const planetPos = service.getCentreAU(enc.planet, date);
     const p = baseline(date);
     if (!planetPos || !p) return false;
     return (

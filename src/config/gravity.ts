@@ -139,8 +139,12 @@ export function bodyDynamics(
             otherDistance <= ownDistance);
         if (isInterior) interiorMass += otherMass;
       }
+      const satelliteMu = gravitationalParameter(
+        satellite.realData?.massKg ?? 0
+      );
       parameters[satelliteName] = {
         mu: gravitationalParameter(interiorMass),
+        ...(satelliteMu > 0 ? { attractorMu: satelliteMu } : {}),
         periodDays: satellite.realData?.orbitPeriodDays,
         ...(heavyName && satelliteName !== heavyName
           ? { reflex: { companion: heavyName, factor: q } }

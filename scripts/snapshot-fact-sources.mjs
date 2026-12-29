@@ -94,7 +94,11 @@ async function entry(section, key, read) {
   try {
     return await read();
   } catch (error) {
-    const kept = PREVIOUS[section]?.[key];
+    // Deux entrées peuvent citer la même page (Huygens est partie avec Cassini) : ce qu'on en a déjà lu vaut pour l'autre.
+    const previous = PREVIOUS[section] ?? {};
+    const kept =
+      previous[key] ??
+      Object.values(previous).find(({ url }) => error.message?.endsWith(url));
     if (!CARRY_OVER || !(error instanceof SourceUnavailable) || !kept)
       throw error;
     console.warn(
@@ -3005,7 +3009,8 @@ async function spacecraftSheet(target) {
     return match ? match[1].trim() : null;
   };
   const mass = field('Mass', '[\\d.]+ kg');
-  if (!mass)
+  // `noMass` : la page n'en publie pas (Artemis I), et le dire vaut mieux que l'oublier.
+  if (!mass !== Boolean(target.noMass))
     throw new Error(`masse introuvable dans « Facts in Brief » : ${url}`);
   const launchDate = field('Launch Date', '\\d{4}-\\d{2}-\\d{2}');
   if (!launchDate) throw new Error(`date de lancement introuvable : ${url}`);
@@ -3018,7 +3023,7 @@ async function spacecraftSheet(target) {
     launchDate,
     launchVehicle: field('Launch Vehicle', '.+?'),
     launchSite: field('Launch Site', '.+?'),
-    massKg: number(mass.replace(' kg', '')),
+    massKg: mass ? number(mass.replace(' kg', '')) : null,
     nominalPowerW: power ? number(power.replace(' W', '')) : null,
     // Ce que le corps de la page dit d'une masse au lancement, quand il en dit quelque chose.
     launchMassMentions: [

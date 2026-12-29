@@ -10,7 +10,7 @@ import type {
 import { EphemerisStore, type EphemerisCacheLike } from './ephemerisStore';
 import {
   horizonsManifest as fullManifest,
-  startupManifest as horizonsManifest,
+  openedCraftManifest as horizonsManifest,
   serveRealEphemerides,
   stubBrowser,
   type Served,

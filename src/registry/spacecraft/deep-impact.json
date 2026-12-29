@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "deep-impact",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Deep Impact",
+    "fr": "Deep Impact",
+    "es": "Deep Impact",
+    "pt-BR": "Deep Impact"
+  },
+  "description": {
+    "en": "Launched in January 2005, it dropped a 370 kg impactor in the path of comet Tempel 1 and watched the crash on 4 July 2005. Renamed EPOXI, it flew past comet Hartley 2 in November 2010. Contact was lost in August 2013; its path after that date is a prediction.",
+    "fr": "Lancée en janvier 2005, elle a lâché un impacteur de 370 kg sur la route de la comète Tempel 1 et a observé le choc le 4 juillet 2005. Rebaptisée EPOXI, elle a survolé la comète Hartley 2 en novembre 2010. Le contact a été perdu en août 2013 ; sa route après cette date est une prévision.",
+    "es": "Lanzada en enero de 2005, soltó un impactador de 370 kg en el camino del cometa Tempel 1 y observó el choque el 4 de julio de 2005. Rebautizada EPOXI, sobrevoló el cometa Hartley 2 en noviembre de 2010. Se perdió el contacto en agosto de 2013; su ruta después de esa fecha es una predicción.",
+    "pt-BR": "Lançada em janeiro de 2005, soltou um impactador de 370 kg no caminho do cometa Tempel 1 e observou o choque em 4 de julho de 2005. Rebatizada de EPOXI, passou pelo cometa Hartley 2 em novembro de 2010. O contato foi perdido em agosto de 2013; sua rota depois dessa data é uma previsão."
+  },
+  "launchDate": "2005-01-12",
+  "color": "0xff9f6b",
+  "identifiers": {
+    "naif": -140
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2005-001A"
+    },
+    "launchVehicle": {
+      "value": "Delta II",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2005-001A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2005-001A"
+    },
+    "massKg": {
+      "value": 650,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2005-001A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2005-01-13T00:00:00Z",
+          "2020-01-09T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

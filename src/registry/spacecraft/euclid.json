@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "euclid",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Euclid",
+    "fr": "Euclid",
+    "es": "Euclid",
+    "pt-BR": "Euclid"
+  },
+  "description": {
+    "en": "ESA’s telescope for the dark universe, launched in July 2023. From a point 1.5 million kilometres from Earth, away from the Sun, it is charting galaxies over a third of the sky to trace dark matter and dark energy.",
+    "fr": "Le télescope de l’ESA pour l’Univers sombre, lancé en juillet 2023. D’un point situé à 1,5 million de kilomètres de la Terre, à l’opposé du Soleil, il cartographie les galaxies sur un tiers du ciel pour suivre la matière noire et l’énergie noire.",
+    "es": "El telescopio de la ESA para el universo oscuro, lanzado en julio de 2023. Desde un punto a 1,5 millones de kilómetros de la Tierra, en el lado opuesto al Sol, cartografía las galaxias en un tercio del cielo para seguir la materia oscura y la energía oscura.",
+    "pt-BR": "O telescópio da ESA para o Universo escuro, lançado em julho de 2023. De um ponto a 1,5 milhão de quilômetros da Terra, do lado oposto ao Sol, mapeia as galáxias em um terço do céu para rastrear a matéria escura e a energia escura."
+  },
+  "launchDate": "2023-07-01",
+  "color": "0x8da2fb",
+  "identifiers": {
+    "naif": -680
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -680: \"It launched July 01, 2023 @ 15:12 UTC on a SpaceX Falcon 9 from Cape Canaveral, Florida, USA\""
+    },
+    "launchVehicle": {
+      "value": "SpaceX Falcon 9",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -680: \"on a SpaceX Falcon 9 from Cape Canaveral, Florida, USA\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, Florida, USA",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -680: \"on a SpaceX Falcon 9 from Cape Canaveral, Florida, USA\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "JPL Horizons lists the mass of each part (850 kg, 800 kg, 210 kg of propellant, 40 kg of balancing mass) but no total at launch, so none is shown.",
+        "fr": "JPL Horizons donne la masse de chaque partie (850 kg, 800 kg, 210 kg d’ergols, 40 kg d’équilibrage) mais aucun total au lancement : aucun n’est donc affiché.",
+        "es": "JPL Horizons da la masa de cada parte (850 kg, 800 kg, 210 kg de propulsante, 40 kg de equilibrado) pero ningún total en el lanzamiento: por eso no se muestra ninguno.",
+        "pt-BR": "O JPL Horizons dá a massa de cada parte (850 kg, 800 kg, 210 kg de propelente, 40 kg de balanceamento), mas nenhum total no lançamento: por isso nenhum é exibido."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2023-07-02T00:00:00Z",
+          "2031-10-04T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

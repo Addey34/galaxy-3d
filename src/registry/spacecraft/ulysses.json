@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "ulysses",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Ulysses",
+    "fr": "Ulysses",
+    "es": "Ulysses",
+    "pt-BR": "Ulysses"
+  },
+  "description": {
+    "en": "A joint ESA and NASA probe launched in 1990. Jupiter’s gravity tilted its path in February 1992, and it became the first spacecraft to fly over the poles of the Sun. It was switched off on 30 June 2009; its path after that date is a prediction.",
+    "fr": "Une sonde de l’ESA et de la NASA, lancée en 1990. La gravité de Jupiter a incliné sa route en février 1992, et elle a été la première à passer au-dessus des pôles du Soleil. Elle a été éteinte le 30 juin 2009 ; sa route après cette date est une prévision.",
+    "es": "Una sonda de la ESA y la NASA lanzada en 1990. La gravedad de Júpiter inclinó su ruta en febrero de 1992, y fue la primera en pasar sobre los polos del Sol. Se apagó el 30 de junio de 2009; su ruta después de esa fecha es una predicción.",
+    "pt-BR": "Uma sonda da ESA e da NASA lançada em 1990. A gravidade de Júpiter inclinou sua rota em fevereiro de 1992, e ela foi a primeira a passar sobre os polos do Sol. Foi desligada em 30 de junho de 2009; sua rota depois dessa data é uma previsão."
+  },
+  "launchDate": "1990-10-06",
+  "color": "0xffd24d",
+  "identifiers": {
+    "naif": -55
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1990-090A"
+    },
+    "launchVehicle": {
+      "value": "shuttle Discovery (STS-41)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -55: \"Deployed from shuttle Discovery (STS-41)\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1990-090A"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The only launch page the NSSDCA serves is that of the shuttle that carried it, and the JPL Horizons header gives no mass, so none is shown.",
+        "fr": "La seule page de lancement que sert le NSSDCA est celle de la navette qui l’a emportée, et l’en-tête de JPL Horizons ne donne pas de masse : aucune n’est donc affichée.",
+        "es": "La única página de lanzamiento que ofrece el NSSDCA es la del transbordador que la llevó, y la cabecera de JPL Horizons no da ninguna masa: por eso no se muestra ninguna.",
+        "pt-BR": "A única página de lançamento que o NSSDCA oferece é a do ônibus espacial que a levou, e o cabeçalho do JPL Horizons não dá massa: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1990-10-07T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

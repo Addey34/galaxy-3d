@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "mars-odyssey",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Mars Odyssey",
+    "fr": "Mars Odyssey",
+    "es": "Mars Odyssey",
+    "pt-BR": "Mars Odyssey"
+  },
+  "description": {
+    "en": "Launched in April 2001, it has circled Mars since October 2001: no other spacecraft has worked there for so long. In 2002 it revealed large amounts of ice buried near the poles.",
+    "fr": "Lancé en avril 2001, il tourne autour de Mars depuis octobre 2001 : aucun autre engin n’y a travaillé aussi longtemps. En 2002, il a révélé de grandes quantités de glace enfouies près des pôles.",
+    "es": "Lanzado en abril de 2001, gira alrededor de Marte desde octubre de 2001: ninguna otra nave ha trabajado allí tanto tiempo. En 2002 reveló grandes cantidades de hielo enterradas cerca de los polos.",
+    "pt-BR": "Lançado em abril de 2001, gira ao redor de Marte desde outubro de 2001: nenhuma outra nave trabalhou lá por tanto tempo. Em 2002 revelou grandes quantidades de gelo enterradas perto dos polos."
+  },
+  "launchDate": "2001-04-07",
+  "color": "0xe8a27a",
+  "identifiers": {
+    "naif": -53
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-013A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7425",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-013A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-013A"
+    },
+    "massKg": {
+      "value": 725,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -53: \"Launch weight: 725.0 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2001-04-08T00:00:00Z",
+          "2026-12-07T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

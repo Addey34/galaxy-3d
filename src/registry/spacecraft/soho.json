@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "soho",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "SOHO",
+    "fr": "SOHO",
+    "es": "SOHO",
+    "pt-BR": "SOHO"
+  },
+  "description": {
+    "en": "An ESA and NASA observatory that has watched the Sun without a break since 1996, from a point 1.5 million kilometres from Earth on the sunward side. It has also discovered thousands of comets. Its path is approximate from 19 August to 25 September 1998, when contact was being recovered.",
+    "fr": "Un observatoire de l’ESA et de la NASA qui regarde le Soleil en continu depuis 1996, d’un point situé à 1,5 million de kilomètres de la Terre, du côté du Soleil. Il a aussi découvert des milliers de comètes. Sa route est approchée du 19 août au 25 septembre 1998, pendant qu’on rétablissait le contact.",
+    "es": "Un observatorio de la ESA y la NASA que mira el Sol de forma continua desde 1996, desde un punto a 1,5 millones de kilómetros de la Tierra, del lado del Sol. También ha descubierto miles de cometas. Su ruta es aproximada del 19 de agosto al 25 de septiembre de 1998, mientras se recuperaba el contacto.",
+    "pt-BR": "Um observatório da ESA e da NASA que observa o Sol sem parar desde 1996, de um ponto a 1,5 milhão de quilômetros da Terra, do lado do Sol. Também descobriu milhares de cometas. Sua rota é aproximada de 19 de agosto a 25 de setembro de 1998, enquanto o contato era recuperado."
+  },
+  "launchDate": "1995-12-02",
+  "color": "0xffb300",
+  "identifiers": {
+    "naif": -21
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -21: \"SOHO was launched by an Atlas II-AS (AC-121) from Cape Canaveral Air Station on December 2, 1995\""
+    },
+    "launchVehicle": {
+      "value": "Atlas II-AS (AC-121)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -21: \"SOHO was launched by an Atlas II-AS (AC-121) from Cape Canaveral Air Station on December 2, 1995\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral Air Station",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -21: \"SOHO was launched by an Atlas II-AS (AC-121) from Cape Canaveral Air Station on December 2, 1995\""
+    },
+    "massKg": {
+      "value": 1850,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -21: \"Total mass at launch: 1850 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1995-12-03T00:00:00Z",
+          "2027-01-31T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "hayabusa",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Hayabusa",
+    "fr": "Hayabusa",
+    "es": "Hayabusa",
+    "pt-BR": "Hayabusa"
+  },
+  "description": {
+    "en": "Launched by Japan in May 2003, it reached asteroid Itokawa in September 2005 and brought back the first grains ever collected from an asteroid, in June 2010. The public trajectory covers only the way home, from January 2009.",
+    "fr": "Lancée par le Japon en mai 2003, elle a atteint l’astéroïde Itokawa en septembre 2005 et rapporté les premiers grains jamais prélevés sur un astéroïde, en juin 2010. La trajectoire publique ne couvre que le retour, à partir de janvier 2009.",
+    "es": "Lanzada por Japón en mayo de 2003, llegó al asteroide Itokawa en septiembre de 2005 y trajo los primeros granos recogidos en un asteroide, en junio de 2010. La trayectoria pública solo cubre el regreso, desde enero de 2009.",
+    "pt-BR": "Lançada pelo Japão em maio de 2003, chegou ao asteroide Itokawa em setembro de 2005 e trouxe os primeiros grãos já coletados em um asteroide, em junho de 2010. A trajetória pública cobre apenas a volta, a partir de janeiro de 2009."
+  },
+  "launchDate": "2003-05-09",
+  "color": "0xd6c28a",
+  "identifiers": {
+    "naif": -130
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -130: \"The spacecraft was launched May 9th, 2003 on an M-V launch vehicle\""
+    },
+    "launchVehicle": {
+      "value": "M-V",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -130: \"The spacecraft was launched May 9th, 2003 on an M-V launch vehicle\""
+    },
+    "launchSite": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons header does not name the launch site, and the NSSDCA page for this spacecraft does not answer, so none is shown.",
+        "fr": "L’en-tête de JPL Horizons ne nomme pas le site de lancement, et la page du NSSDCA pour cette sonde ne répond pas : aucun n’est donc affiché.",
+        "es": "La cabecera de JPL Horizons no nombra el lugar de lanzamiento, y la página del NSSDCA de esta sonda no responde: por eso no se muestra ninguno.",
+        "pt-BR": "O cabeçalho do JPL Horizons não cita o local de lançamento, e a página do NSSDCA desta sonda não responde: por isso nenhum é exibido."
+      }
+    },
+    "massKg": {
+      "value": 510,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -130: \"510 kg (wet mass)\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2009-01-27T13:45:00Z",
+          "2010-06-13T13:45:00Z"
+        ]
+      ]
+    }
+  }
+}

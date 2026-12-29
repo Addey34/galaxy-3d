@@ -7,6 +7,7 @@
   "federates": [
    "urn:esa:psa",
    "urn:jaxa:darts",
+   "urn:kari:kpds",
    "urn:nasa:pds"
   ],
   "citingGuidance": "https://pds.nasa.gov/datastandards/citing/",
@@ -139,12 +140,151 @@
    "investigations": 1,
    "instruments": 12,
    "bytes": 2574
+  },
+  "pioneer-10": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 8,
+   "bytes": 1479
+  },
+  "pioneer-11": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 9,
+   "bytes": 1628
+  },
+  "ulysses": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 19,
+   "bytes": 3405
+  },
+  "deep-impact": {
+   "hosts": 2,
+   "investigations": 2,
+   "instruments": 5,
+   "bytes": 1387
+  },
+  "deep-space-1": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 3,
+   "bytes": 844
+  },
+  "hayabusa": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 3,
+   "bytes": 720
+  },
+  "huygens": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 7,
+   "bytes": 1426
+  },
+  "venus-express": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 9,
+   "bytes": 1938
+  },
+  "akatsuki": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 6,
+   "bytes": 1286
+  },
+  "mro": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 8,
+   "bytes": 1673
+  },
+  "mars-odyssey": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 7,
+   "bytes": 1500
+  },
+  "maven": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 11,
+   "bytes": 1981
+  },
+  "insight": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 11,
+   "bytes": 2292
+  },
+  "curiosity": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 29,
+   "bytes": 6032
+  },
+  "perseverance": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 12,
+   "bytes": 2660
+  },
+  "lro": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 8,
+   "bytes": 1717
+  },
+  "danuri": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 5,
+   "bytes": 1148
+  },
+  "grail-a": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 1,
+   "bytes": 575
+  },
+  "grail-b": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 1,
+   "bytes": 575
+  },
+  "soho": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 2,
+   "bytes": 768
+  },
+  "spitzer": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 1,
+   "bytes": 443
   }
  },
  "absent": {
   "parker-solar-probe": true,
   "jwst": true,
   "solar-orbiter": true,
-  "hera": true
+  "hera": true,
+  "mmx": true,
+  "tianwen-1": true,
+  "artemis-1": true,
+  "artemis-2": true,
+  "stereo-a": true,
+  "stereo-b": true,
+  "chandra": true,
+  "kepler": true,
+  "tess": true,
+  "gaia": true,
+  "euclid": true,
+  "roman": true,
+  "roadster": true
  }
 }

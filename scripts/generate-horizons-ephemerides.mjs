@@ -30,6 +30,8 @@ const CENTER_IDS = {
   // Terre-Lune (fichier `earth`, cible 3), exactement comme la Lune y est placée.
   venus: '299',
   earth: '399',
+  // Autour de la Lune, le segment s'ajoute à la Lune dessinée, qui n'a pas de fichier (`core/moonCentre.ts`).
+  moon: '301',
   mars: '499',
   jupiter: '599',
   saturn: '699',
@@ -1196,7 +1198,16 @@ BODIES.push(
         'utf8'
       )
     ).bodies
-  ).map(([name, body]) => ({ name, ...body }))
+  ).map(([name, body]) => ({ name, ...body })),
+  // Et les sondes, par `scripts/spacecraft-scaffold.mjs`.
+  ...Object.entries(
+    JSON.parse(
+      await readFile(
+        new URL('./horizons-spacecraft.json', import.meta.url),
+        'utf8'
+      )
+    ).spacecraft
+  ).map(([name, craft]) => ({ name, ...craft }))
 );
 
 /**

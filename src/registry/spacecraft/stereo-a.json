@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "stereo-a",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "STEREO-A",
+    "fr": "STEREO-A",
+    "es": "STEREO-A",
+    "pt-BR": "STEREO-A"
+  },
+  "description": {
+    "en": "One of two twin probes launched in October 2006 to see the Sun in relief. It circles the Sun a little faster than the Earth, moved ahead of it year after year, and caught up with it again in August 2023.",
+    "fr": "L’une des deux sondes jumelles lancées en octobre 2006 pour voir le Soleil en relief. Elle tourne autour du Soleil un peu plus vite que la Terre, l’a devancée d’année en année, et l’a rattrapée en août 2023.",
+    "es": "Una de las dos sondas gemelas lanzadas en octubre de 2006 para ver el Sol en relieve. Gira alrededor del Sol algo más rápido que la Tierra, se le adelantó año tras año y volvió a alcanzarla en agosto de 2023.",
+    "pt-BR": "Uma das duas sondas gêmeas lançadas em outubro de 2006 para ver o Sol em relevo. Gira ao redor do Sol um pouco mais rápido que a Terra, adiantou-se a ela ano após ano e voltou a alcançá-la em agosto de 2023."
+  },
+  "launchDate": "2006-10-26",
+  "color": "0xffa3d1",
+  "identifiers": {
+    "naif": -234
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2006-047A"
+    },
+    "launchVehicle": {
+      "value": "Delta II",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2006-047A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2006-047A"
+    },
+    "massKg": {
+      "value": 620,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2006-047A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2006-10-27T00:00:00Z",
+          "2027-04-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

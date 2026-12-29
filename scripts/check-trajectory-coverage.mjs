@@ -82,7 +82,27 @@ export const ENDED = {
   galileo: 'détruite dans l’atmosphère de Jupiter',
   messenger: 'impact sur Mercure',
   'near-shoemaker': 'posée sur Éros, dernier contact le 2001-02-28',
+  akatsuki:
+    'plus de contact depuis avril 2024 ; Horizons la fait sauter de 450 millions de km le 2025-07-30 à 22 h 30',
+  insight: 'posée sur Mars',
+  curiosity: 'posée sur Mars',
+  perseverance: 'posée sur Mars',
+  maven: 'plus de contact depuis le 2025-12-06, orbite modifiée',
+  'stereo-b': 'mission close le 2018-10-17, prédiction qui saute ensuite',
 };
+
+/**
+ * Les TROUS d'Horizons : la réponse y est une position FIGÉE par rapport à la Terre, puis nulle, servie sans un mot d'avertissement
+ * (lu le 2026-12-30). Le fichier de Galaxy s'arrête avant, et le guetteur ne parle que lorsque la sonde bouge de nouveau dans le trou :
+ * l'instant donné est au milieu de lui.
+ */
+export const HOLES = {
+  tess: '2026-11-14 12:00',
+  roman: '2026-12-31 12:00',
+};
+
+/** Une source figée rend deux fois la même position, à deux heures d'écart, vue de la Terre. */
+export const isFrozen = ([a, b]) => a.every((x, i) => x === b[i]);
 
 /** Horizons sert-il une suite dont Galaxy a besoin maintenant ? */
 export const isLonger = (fileEndMs, servedMs, nowMs) =>
@@ -173,7 +193,24 @@ async function driftOf(name, entry, nowMs, probe) {
     DAY_MS;
   const day = (ms) => new Date(ms).toISOString().slice(0, 10);
   const found = [];
-  if (probe && !(name in ENDED) && isLonger(fileEnd, served, nowMs))
+  const hole =
+    probe &&
+    name in HOLES &&
+    isFrozen(
+      parsePositions(
+        await ask({
+          COMMAND,
+          CENTER: "'500@399'",
+          START_TIME: `'${HOLES[name]}'`,
+          STOP_TIME: `'${HOLES[name].replace('12:00', '14:00')}'`,
+          STEP_SIZE: "'2 h'",
+          VEC_TABLE: '1',
+          CSV_FORMAT: 'YES',
+        })
+      )
+    );
+  if (hole) console.log(`${name} : Horizons est encore figé le ${HOLES[name]}`);
+  if (probe && !hole && !(name in ENDED) && isLonger(fileEnd, served, nowMs))
     found.push(
       `s'arrête le ${day(fileEnd)}, Horizons sert ${served === Infinity ? 'au-delà de 2099' : `jusqu'au ${day(served)}`} (borne \`stopTime\` du générateur)`
     );

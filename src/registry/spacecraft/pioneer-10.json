@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "pioneer-10",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Pioneer 10",
+    "fr": "Pioneer 10",
+    "es": "Pioneer 10",
+    "pt-BR": "Pioneer 10"
+  },
+  "description": {
+    "en": "Launched in 1972, it was the first spacecraft to cross the asteroid belt and the first to fly past Jupiter, in December 1973. Its last signal was received in January 2003; it keeps drifting away from the Sun.",
+    "fr": "Lancée en 1972, elle a été la première sonde à traverser la ceinture d’astéroïdes et la première à survoler Jupiter, en décembre 1973. Son dernier signal a été reçu en janvier 2003 ; elle continue de s’éloigner du Soleil.",
+    "es": "Lanzada en 1972, fue la primera sonda en cruzar el cinturón de asteroides y la primera en sobrevolar Júpiter, en diciembre de 1973. Su última señal se recibió en enero de 2003; sigue alejándose del Sol.",
+    "pt-BR": "Lançada em 1972, foi a primeira sonda a atravessar o cinturão de asteroides e a primeira a passar por Júpiter, em dezembro de 1973. Seu último sinal foi recebido em janeiro de 2003; ela continua se afastando do Sol."
+  },
+  "launchDate": "1972-03-03",
+  "color": "0xf0b060",
+  "identifiers": {
+    "naif": -23
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1972-012A"
+    },
+    "launchVehicle": {
+      "value": "Atlas-Centaur",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1972-012A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1972-012A"
+    },
+    "massKg": {
+      "value": 258,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1972-012A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1972-03-04T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

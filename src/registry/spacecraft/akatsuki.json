@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "akatsuki",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Akatsuki",
+    "fr": "Akatsuki",
+    "es": "Akatsuki",
+    "pt-BR": "Akatsuki"
+  },
+  "description": {
+    "en": "Japan’s Venus orbiter, launched in May 2010. It missed its first arrival in December 2010, circled the Sun for five years, and entered orbit at the second try in December 2015. It watched the clouds and winds of Venus until contact was lost in April 2024.",
+    "fr": "L’orbiteur japonais de Vénus, lancé en mai 2010. Il a manqué sa première arrivée en décembre 2010, tourné cinq ans autour du Soleil, puis réussi sa mise en orbite au second essai, en décembre 2015. Il a suivi les nuages et les vents de Vénus jusqu’à la perte du contact, en avril 2024.",
+    "es": "El orbitador japonés de Venus, lanzado en mayo de 2010. Falló su primera llegada en diciembre de 2010, giró cinco años alrededor del Sol y entró en órbita al segundo intento, en diciembre de 2015. Siguió las nubes y los vientos de Venus hasta que se perdió el contacto, en abril de 2024.",
+    "pt-BR": "O orbitador japonês de Vênus, lançado em maio de 2010. Errou a primeira chegada em dezembro de 2010, girou cinco anos ao redor do Sol e entrou em órbita na segunda tentativa, em dezembro de 2015. Acompanhou as nuvens e os ventos de Vênus até a perda do contato, em abril de 2024."
+  },
+  "launchDate": "2010-05-20",
+  "color": "0xff8fa3",
+  "identifiers": {
+    "naif": -5
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -5: \"was launched 2010-May-20 21:58:22 a.m UTC from Tanegashima Space Center on an H-IIA F17\""
+    },
+    "launchVehicle": {
+      "value": "H-IIA F17",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -5: \"from Tanegashima Space Center on an H-IIA F17\""
+    },
+    "launchSite": {
+      "value": "Tanegashima Space Center",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -5: \"from Tanegashima Space Center on an H-IIA F17\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "JPL Horizons gives only an approximate mass (“about 500 kg”). No exact published figure was found, so none is shown.",
+        "fr": "JPL Horizons ne donne qu’une masse approchée (« about 500 kg »). Aucun chiffre publié exact n’a été trouvé : aucun n’est donc affiché.",
+        "es": "JPL Horizons solo da una masa aproximada («about 500 kg»). No se ha encontrado ninguna cifra exacta publicada: por eso no se muestra ninguna.",
+        "pt-BR": "O JPL Horizons dá apenas uma massa aproximada («about 500 kg»). Nenhuma cifra exata publicada foi encontrada: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2010-05-22T00:00:00Z",
+          "2025-08-23T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -21,16 +21,15 @@ import type { CelestialBodyConfig } from '@/types';
 export interface SatelliteFrame {
   parent: CelestialBodyConfig;
   parentHelioAU: THREE.Vector3;
+  /** Quand ce corps est lui-même une lune (LRO autour de la Lune) : la planète qui la porte. */
+  around?: SatelliteFrame;
 }
-
-const educ = new THREE.Vector3();
-const rel = new THREE.Vector3();
 
 /**
  * Position scène d'un objet d'instrument à `helioAU` (UA, repère scène), écrite dans `out`.
- * `frame` absent : objet héliocentrique. Le parent doit être un corps HÉLIOCENTRIQUE, dont la
- * position Éducatif est `scaleToScene(parentHelioAU, 0)` (facteur de parent 1, comme dans
- * `OrbitalMechanics._computeEducPos`).
+ * `frame` absent : objet héliocentrique. La position Éducatif d'un parent héliocentrique est
+ * `scaleToScene(parentHelioAU, 0)` (facteur de parent 1, comme dans `OrbitalMechanics._computeEducPos`) ;
+ * celle d'une lune se pose par la même règle, autour de sa planète.
  */
 export function placeInstrument(
   out: THREE.Vector3,
@@ -39,10 +38,15 @@ export function placeInstrument(
   morph: number
 ): THREE.Vector3 {
   if (!frame) return scaleToScene(out, helioAU.x, helioAU.y, helioAU.z, morph);
-  const { parent, parentHelioAU } = frame;
-  rel.subVectors(helioAU, parentHelioAU);
+  const { parent, parentHelioAU, around } = frame;
+  const educ = placeInstrument(
+    new THREE.Vector3(),
+    parentHelioAU,
+    around ?? null,
+    0
+  );
+  const rel = new THREE.Vector3().subVectors(helioAU, parentHelioAU);
   const distanceAU = rel.length();
-  scaleToScene(educ, parentHelioAU.x, parentHelioAU.y, parentHelioAU.z, 0);
   if (distanceAU > 1e-15)
     educ.addScaledVector(
       rel,
@@ -92,16 +96,24 @@ export function spacecraftPlacer(
     cache.set(body, { ms, au });
     return au;
   };
+  const frameOf = (body: string, date: Date): SatelliteFrame | null => {
+    const planet = bodies[body]
+      ? undefined
+      : Object.keys(bodies).find((id) => bodies[id]!.satellites?.[body]);
+    const parent = planet ? bodies[planet]!.satellites![body] : bodies[body];
+    const parentAU = parent && parentAt(body, date);
+    if (!parent || !parentAU) return null;
+    const around = planet ? frameOf(planet, date) : null;
+    return { parent, parentHelioAU: parentAU, ...(around ? { around } : {}) };
+  };
   return (out, name, helioAU, date, morph) => {
     if (phases.size !== missions.length)
       phases = new Map(missions.map((m) => [m.name, m.satelliteOf]));
     const body = activeSatelliteBody(phases.get(name) ?? [], date);
-    const parent = body ? bodies[body] : undefined;
-    const parentAU = body && parent ? parentAt(body, date) : null;
     return placeInstrument(
       out,
       helioAU,
-      parent && parentAU ? { parent, parentHelioAU: parentAU } : null,
+      body ? frameOf(body, date) : null,
       morph
     );
   };

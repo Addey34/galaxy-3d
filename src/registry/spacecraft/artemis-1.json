@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "artemis-1",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Orion (Artemis I)",
+    "fr": "Orion (Artemis I)",
+    "es": "Orion (Artemis I)",
+    "pt-BR": "Orion (Artemis I)"
+  },
+  "description": {
+    "en": "The first flight of the Orion capsule to the Moon, without a crew, from 16 November to 11 December 2022. It circled the Moon on a very wide orbit, then splashed down in the Pacific after 25 days.",
+    "fr": "Le premier vol de la capsule Orion vers la Lune, sans équipage, du 16 novembre au 11 décembre 2022. Elle a tourné autour de la Lune sur une orbite très large, puis amerri dans le Pacifique après 25 jours.",
+    "es": "El primer vuelo de la cápsula Orion a la Luna, sin tripulación, del 16 de noviembre al 11 de diciembre de 2022. Giró alrededor de la Luna en una órbita muy amplia y amerizó en el Pacífico tras 25 días.",
+    "pt-BR": "O primeiro voo da cápsula Orion à Lua, sem tripulação, de 16 de novembro a 11 de dezembro de 2022. Girou ao redor da Lua em uma órbita muito ampla e amerissou no Pacífico após 25 dias."
+  },
+  "launchDate": "2022-11-16",
+  "color": "0xf4f1de",
+  "identifiers": {
+    "naif": -1023
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156A"
+    },
+    "launchVehicle": {
+      "value": "SLS Block 1 Crew",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2022-156A"
+    },
+    "massKg": {
+      "value": 24000,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1023: \"Mass to the Moon : 24,000 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-11-16T09:00:00Z",
+          "2022-12-11T17:00:00Z"
+        ]
+      ]
+    }
+  }
+}

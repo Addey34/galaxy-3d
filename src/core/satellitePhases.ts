@@ -36,6 +36,11 @@
  * plus lent des survols publiés (`src/seo/flybyEvents.json`) passe à plus d'un kilomètre par
  * seconde, et le halo de JWST n'est pas concerné : il est lié par l'énergie.
  *
+ * Deux compléments du 2026-12-29. Un vol qui ne QUITTE JAMAIS son corps (Artemis II, neuf jours ; Huygens, vingt) en est le satellite
+ * d'un bout à l'autre, si court soit-il : en faire un objet du Soleil le cachait dans la sphère agrandie de sa planète. Et une sonde
+ * autour de la LUNE (`around`) tourne aussi autour de la Terre : sa phase lunaire l'emporte, et celle de la Terre s'arrête une seconde
+ * avant et reprend une seconde après, sans jour de vide entre les deux.
+ *
  * Un survol reste donc héliocentrique, et peut traverser la sphère agrandie d'une planète
  * pendant quelques semaines : c'est la conséquence des tailles Éducatif, pas un repère faux.
  * L'étendre à un survol ferait jaillir l'objet à des dizaines d'unités de sa planète dès qu'il
@@ -87,6 +92,8 @@ export interface PhaseCandidate {
    * du corps (`educationalSurfaceClampAU`). Cf. l'en-tête pour son usage.
    */
   surfaceClampAU: number;
+  /** Une lune : la planète autour de laquelle elle tourne, et son propre rayon de Hill (UA). */
+  around?: { body: string; hillAU: number };
 }
 
 const DAY_MS = 86_400_000;
@@ -104,18 +111,21 @@ export function deriveSatellitePhases(
   toMs: number
 ): SatellitePhase[] {
   const h = VELOCITY_HALF_STEP_DAYS * DAY_MS;
-  const phases: SatellitePhase[] = [];
+  let phases: SatellitePhase[] = [];
   const start = Math.ceil(fromMs / DAY_MS) * DAY_MS;
   for (const candidate of candidates) {
     let first: number | null = null;
     let last = 0;
     let boundDays = 0;
+    let coveredDays = 0;
     for (let t = start; t <= toMs; t += DAY_MS) {
       const p = probe(new Date(t));
       const b = candidate.position(new Date(t));
       if (!p || !b) continue;
+      coveredDays++;
       const d = p.distanceTo(b);
-      const hill = hillRadiusAU(b.length(), candidate.mu);
+      const hill =
+        candidate.around?.hillAU ?? hillRadiusAU(b.length(), candidate.mu);
       if (!(d > 0) || d >= hill) continue;
       if (hill <= candidate.surfaceClampAU) {
         first ??= t;
@@ -148,8 +158,27 @@ export function deriveSatellitePhases(
     // exactement en binaire.
     if (first !== null && last + DAY_MS >= toMs && last < toMs)
       last = Math.round(toMs / 1000) * 1000;
-    if (first !== null && boundDays >= SATELLITE_MIN_BOUND_DAYS)
+    if (first === null) continue;
+    if (boundDays === coveredDays && !candidate.around)
+      phases.push({
+        body: candidate.name,
+        fromMs: Math.round(fromMs / 1000) * 1000,
+        toMs: Math.round(toMs / 1000) * 1000,
+      });
+    else if (boundDays >= SATELLITE_MIN_BOUND_DAYS)
       phases.push({ body: candidate.name, fromMs: first, toMs: last });
+  }
+  for (const { name, around } of candidates) {
+    const inner = phases.find((phase) => phase.body === name);
+    if (!around || !inner) continue;
+    phases = phases.flatMap((phase) =>
+      phase.body === around.body
+        ? [
+            { ...phase, toMs: Math.min(phase.toMs, inner.fromMs - 1000) },
+            { ...phase, fromMs: Math.max(phase.fromMs, inner.toMs + 1000) },
+          ].filter(({ fromMs: a, toMs: b }) => a < b)
+        : [phase]
+    );
   }
   return phases.sort((a, b) => a.fromMs - b.fromMs);
 }

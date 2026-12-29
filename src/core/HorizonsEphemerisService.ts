@@ -7,6 +7,7 @@
  * reste continu et suit la trajectoire numérique Horizons sans requête réseau par frame.
  */
 import * as THREE from 'three';
+import { UNFILED_CENTRES } from './moonCentre';
 import { eclipticToScene, OBLIQUITY_RAD } from './frames';
 import { jdTdbFromDate } from './timeScale';
 import { propagateTwoBody } from './twoBodyPropagation';
@@ -1577,20 +1578,32 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     if (segment) {
       // Sur la couverture du segment, le fichier grossier n'est PAS un repli : il placerait
       // la sonde à des dizaines de milliers de km de sa planète. Faute d'octets, on se tait.
-      const center = this.bodies.get(segment.manifest.center!);
       const relative = this._sampleGrid(segment, date);
-      const origin = center ? this._samplePosition(center, date) : null;
+      const origin = this.getCentreAU(segment.manifest.center!, date);
       return relative && origin ? relative.add(origin) : null;
     }
     const body = this.bodies.get(name);
     return body ? this._samplePosition(body, date) : null;
   }
 
+  /** Position héliocentrique (UA) du corps autour duquel une sonde tourne : son fichier, ou la Lune (`moonCentre.ts`). */
+  getCentreAU(name: string, date: Date): THREE.Vector3 | null {
+    const body = this.bodies.get(name);
+    if (body) return this._samplePosition(body, date);
+    const unfiled = UNFILED_CENTRES[name];
+    if (!unfiled) return null;
+    return (
+      this.getCentreAU(unfiled.parent, date)?.add(unfiled.relativeAU(date)) ??
+      null
+    );
+  }
+
   /**
    * Le segment de `name` dont la grille couvre `date`, s'il y en a un d'inscrit. Quand deux le
    * couvrent, le plus FIN gagne : un segment de DÉTAIL (`detail` au manifeste, quelques heures
    * au pas de quelques minutes) se pose sur la phase au pas grossier qui l'entoure, là où une
-   * suite de manœuvres rapprochées la casse (le prélèvement d'OSIRIS-REx sur Bennu).
+   * suite de manœuvres rapprochées la casse (le prélèvement d'OSIRIS-REx sur Bennu). Et un segment
+   * autour de la LUNE l'emporte sur celui de la Terre qui l'entoure, quel que soit son pas.
    */
   private _segmentAt(name: string, date: Date): LoadedBody | null {
     let found: LoadedBody | null = null;
@@ -1599,9 +1612,15 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
       if (!body) continue;
       const m = body.manifest;
       if (
-        m.center !== undefined &&
-        covers(HorizonsEphemerisService._grid(m), date) &&
-        (found === null || m.stepDays < found.manifest.stepDays)
+        m.center === undefined ||
+        !covers(HorizonsEphemerisService._grid(m), date)
+      )
+        continue;
+      const inner = m.center in UNFILED_CENTRES;
+      const held = found !== null && found.manifest.center! in UNFILED_CENTRES;
+      if (
+        found === null ||
+        (inner === held ? m.stepDays < found.manifest.stepDays : inner)
       )
         found = body;
     }

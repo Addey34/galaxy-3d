@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "danuri",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Danuri",
+    "fr": "Danuri",
+    "es": "Danuri",
+    "pt-BR": "Danuri"
+  },
+  "description": {
+    "en": "South Korea’s first lunar mission, launched in August 2022. It took a long, fuel-saving route by way of the Sun’s side of the Earth and reached the Moon in December 2022.",
+    "fr": "La première mission lunaire de la Corée du Sud, lancée en août 2022. Elle a pris un long chemin économe en carburant, en passant du côté du Soleil, et a rejoint la Lune en décembre 2022.",
+    "es": "La primera misión lunar de Corea del Sur, lanzada en agosto de 2022. Tomó un largo camino que ahorra combustible, pasando por el lado del Sol, y llegó a la Luna en diciembre de 2022.",
+    "pt-BR": "A primeira missão lunar da Coreia do Sul, lançada em agosto de 2022. Seguiu um longo caminho que economiza combustível, passando pelo lado do Sol, e chegou à Lua em dezembro de 2022."
+  },
+  "launchDate": "2022-08-04",
+  "color": "0x86b8ff",
+  "identifiers": {
+    "naif": -155
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -155: \"Nominal launch occurred 2022-Aug-4 @ 23:08 UTC on a Falcon-9 v1.2 (Block 5) from Cape Canaveral (SLC-40)\""
+    },
+    "launchVehicle": {
+      "value": "Falcon-9 v1.2 (Block 5)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -155: \"on a Falcon-9 v1.2 (Block 5) from Cape Canaveral (SLC-40)\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral (SLC-40)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -155: \"on a Falcon-9 v1.2 (Block 5) from Cape Canaveral (SLC-40)\""
+    },
+    "massKg": {
+      "value": 678,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -155: \"Mass : 678 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-08-06T00:00:00Z",
+          "2027-06-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

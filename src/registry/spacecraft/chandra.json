@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "chandra",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Chandra",
+    "fr": "Chandra",
+    "es": "Chandra",
+    "pt-BR": "Chandra"
+  },
+  "description": {
+    "en": "NASA’s X-ray telescope, carried up by the space shuttle Columbia in July 1999. Its long, stretched orbit takes it about a third of the way to the Moon, clear of the radiation belts that would blind it. It observes black holes, exploded stars and clusters of galaxies.",
+    "fr": "Le télescope à rayons X de la NASA, emporté par la navette Columbia en juillet 1999. Son orbite très allongée l’emmène à environ un tiers de la distance de la Lune, hors des ceintures de radiations qui l’aveugleraient. Il observe les trous noirs, les étoiles explosées et les amas de galaxies.",
+    "es": "El telescopio de rayos X de la NASA, llevado por el transbordador Columbia en julio de 1999. Su órbita muy alargada lo lleva a cerca de un tercio de la distancia a la Luna, fuera de los cinturones de radiación que lo cegarían. Observa agujeros negros, estrellas que explotaron y cúmulos de galaxias.",
+    "pt-BR": "O telescópio de raios X da NASA, levado pelo ônibus espacial Columbia em julho de 1999. Sua órbita muito alongada o leva a cerca de um terço da distância até a Lua, fora dos cinturões de radiação que o cegariam. Observa buracos negros, estrelas que explodiram e aglomerados de galáxias."
+  },
+  "launchDate": "1999-07-23",
+  "color": "0xb28dff",
+  "identifiers": {
+    "naif": -151
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-040B"
+    },
+    "launchVehicle": {
+      "value": "Shuttle",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-040B"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-040B"
+    },
+    "massKg": {
+      "value": 4790,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1999-040B"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1999-08-08T00:00:00Z",
+          "2027-06-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}
