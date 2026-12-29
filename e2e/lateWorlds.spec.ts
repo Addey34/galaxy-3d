@@ -92,11 +92,33 @@ test('les Réglages font venir les lunes d’une planète que personne n’a vis
   const before = await filesToHold();
   expect(late.some((url) => url.includes('.bin'))).toBe(false);
 
+  // « Afficher N de plus » : chaque lune apporte son fichier.
+  const added = Number(
+    /\d+/.exec((await group.locator('.oo-more').textContent()) ?? '')?.[0]
+  );
   await group.locator('.oo-more').click();
   // Petite lune : ni orbite ni nom tant qu'on ne les demande pas.
   await expect(orbit).toBeVisible({ timeout: 30_000 });
   await expect(orbit).not.toBeChecked();
   await expect(group.locator('.oo-more')).toHaveCount(0);
   await expect(group.locator('.oo-group-toggle')).toBeFocused();
-  await expect.poll(filesToHold, { timeout: 30_000 }).toBe(before + 1);
+  await expect.poll(filesToHold, { timeout: 30_000 }).toBe(before + added);
+});
+
+test('regarder Jupiter fait entrer ses lunes proches, pas les lointaines, et rien ne change de place', async ({
+  page,
+}) => {
+  const files: string[] = [];
+  page.on('response', (response) => {
+    const name = /ephemerides\/([a-z-]+)\.[0-9a-f]+\.bin/.exec(response.url());
+    if (name && response.ok()) files.push(name[1]!);
+  });
+  await page.goto('/?body=jupiter');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  for (const moon of ['metis', 'adrastea', 'thebe'])
+    await expect.poll(() => files, { timeout: 60_000 }).toContain(moon);
+  expect(files).not.toContain('himalia');
+  // Personne ne les a choisies : la fiche reste celle de Jupiter, et l'adresse aussi.
+  await expect(card(page)).toHaveText('Jupiter');
+  await expect(page).toHaveURL(/jupiter/);
 });
