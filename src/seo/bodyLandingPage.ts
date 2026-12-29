@@ -796,20 +796,20 @@ const PAGE_TEXT = {
     es: 'Ver {name} en 3D, en su posición real en este momento.',
     'pt-BR': 'Veja {name} em 3D, na sua posição real neste momento.',
   },
-  /** Texte alternatif de la vignette : ce que l'image MONTRE. */
+  /** Texte alternatif de la vignette : ce que l'image MONTRE. Jamais « sphère » : un corps qui a un modèle y est dessiné avec sa forme. */
   imageAlt: {
-    en: '{name} rendered as a 3D sphere by Galaxy',
-    fr: '{name} rendu en sphère 3D par Galaxy',
-    es: '{name} representado como una esfera 3D por Galaxy',
-    'pt-BR': '{name} renderizado como uma esfera 3D pela Galaxy',
+    en: '{name}, 3D rendering by Galaxy',
+    fr: '{name}, rendu 3D par Galaxy',
+    es: '{name}, representación 3D de Galaxy',
+    'pt-BR': '{name}, renderização 3D da Galaxy',
   },
-  /** Le corps du bloc indexable, sous le canevas : d'où vient la place dessinée, puis ce que la vue permet. */
+  /** Le corps du bloc indexable, sous le canevas : d'où vient la place dessinée, puis ce que la vue permet. Aucun participe ne s'accorde avec {name} : « Vénus est montré » a été publié sur 84 pages. */
   placed: {
     en: '{name} is shown at its real position, computed from NASA/JPL ephemeris data.',
-    fr: '{name} est montré à sa position réelle, calculée à partir des éphémérides NASA/JPL.',
-    es: '{name} se muestra en su posición real, calculada a partir de las efemérides NASA/JPL.',
+    fr: 'La vue montre {name} à sa position réelle, calculée à partir des éphémérides NASA/JPL.',
+    es: 'La vista muestra {name} en su posición real, calculada a partir de las efemérides NASA/JPL.',
     'pt-BR':
-      '{name} é mostrado na sua posição real, calculada a partir das efemérides NASA/JPL.',
+      'A vista mostra {name} na sua posição real, calculada a partir das efemérides NASA/JPL.',
   },
   /** La même phrase pour une lune placée d'après un article (`articleOrbitOf`) : rien n'y dit « position réelle ». */
   placedByArticle: {
@@ -857,6 +857,22 @@ const PAGE_TEXT = {
   },
 } as const;
 
+/** Les trois noms qui prennent un article dans une phrase : « la vue s'ouvre sur la Lune », et non « sur Lune ». */
+const NAME_WITH_ARTICLE: Readonly<
+  Record<string, Partial<Record<Locale, string>>>
+> = {
+  sun: { en: 'the Sun', fr: 'le Soleil', es: 'el Sol', 'pt-BR': 'o Sol' },
+  earth: { fr: 'la Terre', es: 'la Tierra', 'pt-BR': 'a Terra' },
+  moon: { en: 'the Moon', fr: 'la Lune', es: 'la Luna', 'pt-BR': 'a Lua' },
+};
+
+/** Le nom d'un corps tel qu'il s'écrit au milieu d'une phrase. */
+const nameInSentence = (
+  body: string,
+  locale: Locale,
+  displayName: string
+): string => NAME_WITH_ARTICLE[body]?.[locale] ?? displayName;
+
 /** Une phrase de page, dans une langue, avec son `{name}` rempli. */
 function pageText(
   key: keyof typeof PAGE_TEXT,
@@ -865,6 +881,7 @@ function pageText(
   article = ''
 ): string {
   return PAGE_TEXT[key][locale]
+    .replace(/^\{name\}/, name.charAt(0).toUpperCase() + name.slice(1))
     .replace(/\{name\}/g, name)
     .replace(/\{article\}/g, article);
 }
@@ -921,14 +938,15 @@ export function bodyLandingPages(
       '{name}',
       displayName
     );
+    const spoken = nameInSentence(name, locale, displayName);
     const invitation = article
       ? pageText(
           photos ? 'photosCallToAction' : 'articleCallToAction',
           locale,
-          displayName,
+          spoken,
           article
         )
-      : pageText('callToAction', locale, displayName);
+      : pageText('callToAction', locale, spoken);
     const description =
       cfg.realData?.description?.[locale] ??
       cfg.realData?.description?.en ??
@@ -957,7 +975,7 @@ export function bodyLandingPages(
       // l'endroit où elle doit être lisible.
       description: description
         ? `${trimForMeta(description, 92)} ${invitation}`
-        : pageText('fallbackDescription', locale, displayName),
+        : pageText('fallbackDescription', locale, spoken),
       heading: title,
       summary: description,
       facts,
@@ -1073,17 +1091,18 @@ function contentBlock(page: BodyPage): string {
         )
         .join('')}</ul>`
     : '';
+  const spoken = nameInSentence(page.body, page.locale, page.displayName);
   const placed = page.article
     ? pageText(
         page.photos ? 'placedByPhotos' : 'placedByArticle',
         page.locale,
-        page.displayName,
+        spoken,
         page.article
       )
-    : pageText('placed', page.locale, page.displayName);
+    : pageText('placed', page.locale, spoken);
   return (
     summary +
-    `<p>${escapeHtml(placed)} ${escapeHtml(pageText('intro', page.locale, page.displayName))}</p>` +
+    `<p>${escapeHtml(placed)} ${escapeHtml(pageText('intro', page.locale, spoken))}</p>` +
     (facts ? `<dl>${facts}</dl>` : '') +
     missions +
     page.events +

@@ -105,6 +105,29 @@ describe('pages d’atterrissage par corps', () => {
     }
   });
 
+  it('n’accorde aucun participe avec le nom, et met leur article au Soleil, à la Terre et à la Lune', () => {
+    // Le participe collé au nom : la fiche de Bennu dit très bien « il est montré » d'autre chose.
+    const agreed = {
+      en: [],
+      fr: ['est montré', 'rendu en'],
+      es: ['representado'],
+      'pt-BR': ['é mostrado', 'renderizado'],
+    };
+    const bare = {
+      en: /(opens on|See) (Sun|Moon)\b|\. (Sun|Moon) is/,
+      fr: /(ouvre sur|vue montre|Voir) (Soleil|Terre|Lune)\b/,
+      es: /(abre sobre|vista muestra|Ver) (Sol|Tierra|Luna)\b/,
+      'pt-BR': /(abre sobre|vista mostra|Veja) (Sol|Terra|Lua)\b/,
+    };
+    for (const locale of LOCALES)
+      for (const page of bodyLandingPages(CELESTIAL_CONFIG, ORIGIN, locale)) {
+        const text = `${page.description} ${page.imageAlt} ${renderBodyPage(BASE_HTML, page)}`;
+        for (const participle of agreed[locale])
+          expect(text).not.toContain(`${page.displayName} ${participle}`);
+        expect(bare[locale].test(text), `${locale} ${page.slug}`).toBe(false);
+      }
+  });
+
   it('ne promet pas une position réelle à une lune placée d’après un article', () => {
     // Livré en 4 langues pour sept lunes avant le 2026-12-26 : « à sa position réelle, calculée à partir des éphémérides
     // NASA/JPL », alors qu'Horizons ne les place pas (ou se trompe : Weywot) et que la place de Selam est perdue en quelques années.
@@ -352,7 +375,8 @@ describe('vignette de partage', () => {
   it('décrit l’image, et nomme le corps en premier', () => {
     for (const p of pages) {
       expect(p.imageAlt.startsWith(p.displayName)).toBe(true);
-      expect(p.imageAlt).toMatch(/3D sphere/);
+      // « rendered as a 3D sphere » a été publié pour des mondes que la vignette dessine avec leur forme.
+      expect(p.imageAlt).toMatch(/3D rendering/);
     }
     expect(new Set(pages.map((p) => p.imageAlt)).size).toBe(pages.length);
   });
