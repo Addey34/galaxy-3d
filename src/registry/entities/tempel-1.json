@@ -3,6 +3,7 @@
   "id": "tempel-1",
   "targetClass": "comet",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Tempel 1",

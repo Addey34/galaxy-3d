@@ -1,11 +1,16 @@
 import { Body } from 'astronomy-engine';
 import type { IauRotationModel, NutationAngles } from '@/core/iauPole';
-import { ARTICLE_SHAPES } from './articleShapes';
+import {
+  ARTICLE_SHAPES,
+  articleShapesOf,
+  type ArticleSource,
+} from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import {
-  MAP_FRAMES,
   PUBLISHED_ROTATION_BODIES,
+  mapFrameOf,
 } from './publishedRotationBodies';
+import type { MapFrame } from './worldTraits';
 
 /**
  * Les corps dont la PHASE de rotation propre est dérivée de la date (modèle IAU : pôle et angle de
@@ -51,22 +56,21 @@ type Published = {
   };
 };
 
-const NAIF = (
-  snapshot as unknown as {
-    naifRotation: {
-      systems: Record<string, NutationAngles>;
-      bodies: Record<string, Published>;
-    };
-  }
-).naifRotation;
+interface NaifRotation {
+  readonly systems: Record<string, NutationAngles>;
+  readonly bodies: Record<string, Published>;
+}
+
+const NAIF = (snapshot as unknown as { naifRotation: NaifRotation })
+  .naifRotation;
 
 /**
- * Le même mouvement, écrit dans le repère de la carte livrée (`MAP_FRAMES`). Pôle opposé : l'axe et le nœud d'où se compte W
+ * Le même mouvement, écrit dans le repère de la carte livrée (`mapFrameOf`). Pôle opposé : l'axe et le nœud d'où se compte W
  * changent de sens et le méridien origine ne bouge pas, donc W devient 180° − W et tourne à l'envers.
  */
 export function inMapFrame(
   model: IauRotationModel,
-  frame: (typeof MAP_FRAMES)[string] | undefined
+  frame: MapFrame | undefined
 ): IauRotationModel {
   if (!frame) return model;
   const shifted = {
@@ -86,6 +90,23 @@ export function inMapFrame(
   };
 }
 
+/** Le modèle qu'on applique à un corps du noyau NAIF, dans le repère de sa carte. */
+function naifRotationOf(name: string): PublishedRotation {
+  const { system, rotation } = NAIF.bodies[name]!;
+  return {
+    model: inMapFrame(
+      {
+        ...rotation,
+        nutPrecRa: rotation.nutPrecRa ?? undefined,
+        nutPrecDec: rotation.nutPrecDec ?? undefined,
+        nutPrecPm: rotation.nutPrecPm ?? undefined,
+      },
+      mapFrameOf(name)
+    ),
+    angles: NAIF.systems[String(system)] ?? [],
+  };
+}
+
 /**
  * Les corps de `publishedRotationBodies.ts`, leur modèle LU dans le relevé du noyau NAIF `pck00011.tpc`, jamais recopié. Hauméa n'y
  * est pas : son modèle vient de l'occultation de 2017 (`articleShapes.ts`).
@@ -97,24 +118,10 @@ export function inMapFrame(
  */
 export const PUBLISHED_ROTATIONS: ReadonlyMap<string, PublishedRotation> =
   new Map([
-    ...PUBLISHED_ROTATION_BODIES.map((name): [string, PublishedRotation] => {
-      const { system, rotation } = NAIF.bodies[name]!;
-      return [
-        name,
-        {
-          model: inMapFrame(
-            {
-              ...rotation,
-              nutPrecRa: rotation.nutPrecRa ?? undefined,
-              nutPrecDec: rotation.nutPrecDec ?? undefined,
-              nutPrecPm: rotation.nutPrecPm ?? undefined,
-            },
-            MAP_FRAMES[name]
-          ),
-          angles: NAIF.systems[String(system)] ?? [],
-        },
-      ];
-    }),
+    ...PUBLISHED_ROTATION_BODIES.map((name): [string, PublishedRotation] => [
+      name,
+      naifRotationOf(name),
+    ]),
     ...[...ARTICLE_SHAPES].map(
       ([name, { rotation }]): [string, PublishedRotation] => [
         name,
@@ -122,3 +129,22 @@ export const PUBLISHED_ROTATIONS: ReadonlyMap<string, PublishedRotation> =
       ]
     ),
   ]);
+
+/**
+ * Les rayons, les formes et les rotations d'une famille tardive rejoignent ceux du démarrage (`config/lateWorlds.ts`). Ses
+ * particularités (`adoptTraits`) doivent y être déjà : le repère de sa carte en fait partie. Les rayons se lisent dans l'objet du
+ * relevé (`config/bodyFigure.ts`), partagé par les trois modules qui l'importent.
+ */
+export function adoptFigures(
+  more: ArticleSource & { readonly naifRotation: NaifRotation }
+): void {
+  Object.assign(NAIF.systems, more.naifRotation.systems);
+  Object.assign(NAIF.bodies, more.naifRotation.bodies);
+  const rotations = PUBLISHED_ROTATIONS as Map<string, PublishedRotation>;
+  for (const [name, { rotation }] of Object.entries(more.naifRotation.bodies))
+    if (rotation) rotations.set(name, naifRotationOf(name));
+  for (const shape of articleShapesOf(more)) {
+    (ARTICLE_SHAPES as Map<string, typeof shape>).set(shape.body, shape);
+    rotations.set(shape.body, { model: shape.rotation, angles: [] });
+  }
+}

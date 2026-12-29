@@ -3,10 +3,14 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { bodyDynamics } from '@/config/gravity';
 import { flattenBodies } from '@/config/catalog';
 import { HorizonsEphemerisService } from './HorizonsEphemerisService';
-import type { SceneWindowRequest } from './HorizonsEphemerisService';
+import type {
+  HorizonsBodyManifest,
+  SceneWindowRequest,
+} from './HorizonsEphemerisService';
 import { EphemerisStore, type EphemerisCacheLike } from './ephemerisStore';
 import {
-  horizonsManifest,
+  horizonsManifest as fullManifest,
+  startupManifest as horizonsManifest,
   serveRealEphemerides,
   stubBrowser,
   type Served,
@@ -332,6 +336,34 @@ describe('préparer le hors-ligne', () => {
     expect(service.budgetGrids(SCENE_DATE).length).toBeGreaterThan(50);
     await service.prepareOffline();
     expect(service.budgetGrids(SCENE_DATE)).toEqual([]);
+  });
+});
+
+describe('un monde tardif', () => {
+  const himalia = fullManifest.bodies['himalia'] as HorizonsBodyManifest;
+
+  it('ne compte parmi les fichiers à emporter qu’une fois ouvert', async () => {
+    const { service } = await visit(new EphemerisStore(fakeCache()));
+    const before = await service.offlineState();
+    service.join({ himalia }, bodyDynamics(CELESTIAL_CONFIG));
+    const after = await service.offlineState();
+    expect(after.declaredFiles).toBe(before.declaredFiles + 1);
+    expect(after.remainingBytes - before.remainingBytes).toBe(
+      himalia.sampleCount * 48
+    );
+  });
+
+  it('garde son fichier à la visite suivante, qui ne le connaît pas encore', async () => {
+    const store = new EphemerisStore(fakeCache());
+    const span = { firstIndex: 0, lastIndex: 1 };
+    // Le témoin : un vieux fichier d'un corps du démarrage, que le ménage doit retirer.
+    const orphan = 'mercury.000000000000.bin';
+    for (const file of [himalia.file, orphan])
+      await store.write(file, span, new ArrayBuffer(96), null);
+    await visit(store);
+    const { spans } = await store.inventory();
+    expect(spans.has(orphan)).toBe(false);
+    expect(spans.has(himalia.file)).toBe(true);
   });
 });
 

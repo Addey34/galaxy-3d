@@ -9,8 +9,8 @@ import {
 } from '@/config/datedRotation';
 import { ARTICLE_SHAPES } from '@/config/articleShapes';
 import {
-  MAP_FRAMES,
   PUBLISHED_ROTATION_BODIES,
+  mapFrameOf,
 } from '@/config/publishedRotationBodies';
 import snapshot from '@/config/factSources.snapshot.json';
 import { horizonsServiceFromDisk } from './horizonsTestFixture';
@@ -447,7 +447,7 @@ describe('rotation publiée : Cérès, Vesta, Éros et les lunes', () => {
       if (ARTICLE_SHAPES.has(name)) continue;
       const { rotation, system } = published[name]!;
       // Ida et Lutetia sont écrites dans le repère de leur carte : Horizons les confronte ci-dessous.
-      if (name in MAP_FRAMES) continue;
+      if (Object.keys(mapFrameOf(name)!).length > 0) continue;
       expect(model.poleRaDeg).toEqual(rotation.poleRaDeg);
       expect(model.pmDeg).toBe(rotation.pmDeg);
       expect(model.nutPrecPm ?? null).toEqual(rotation.nutPrecPm);

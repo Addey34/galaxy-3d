@@ -329,6 +329,41 @@ export class SceneSystem {
     });
   }
 
+  /**
+   * Pose un corps déjà construit dans le groupe de son parent, avec sa ligne d'orbite. Au démarrage pour tout le catalogue, ensuite pour
+   * chaque monde qui arrive (`SolarSystemApp.addWorlds`). `null` : le corps n'existe pas.
+   */
+  addBody(
+    name: string,
+    config: CelestialBodyConfig,
+    parentGroup: THREE.Group | null = null
+  ): THREE.Group | null {
+    const body = this._celestialBodies[name];
+    if (!body) {
+      Logger.warn(`[SceneSystem] Body "${name}" not found`);
+      return null;
+    }
+
+    body.group.updateMatrixWorld(true);
+    // Position initiale placeholder — OrbitalMechanics l'écrase au premier frame (educ comme explo).
+    // Dérivée de distanceAU (échelle éducatif √-compressée) si disponible, sinon origine.
+    const initR =
+      config.realData?.distanceAU != null
+        ? educRadius(config.realData.distanceAU)
+        : 0;
+    body.group.position.set(initR, 0, 0);
+
+    const orbitGroup = new THREE.Group();
+    orbitGroup.name = `orbit_${name}`;
+    orbitGroup.add(body.group);
+    this.orbitGroups[name] = orbitGroup;
+    // Les orbites éducatives couvrent tous les corps, y compris les planètes naines texturées
+    // et les petits corps sans mesh. Elles servent de repère global dans les deux modes.
+    orbitGroup.add(this.createOrbitVisual(name, bodyAccentColor(config, name)));
+    (parentGroup ?? this.scene).add(orbitGroup);
+    return body.group;
+  }
+
   setupCelestialBodies(celestialBodies: CelestialBodies): void {
     this._celestialBodies = celestialBodies;
     const addBody = (
@@ -336,41 +371,12 @@ export class SceneSystem {
       config: CelestialBodyConfig,
       parentGroup: THREE.Group | null = null
     ): void => {
-      const body = celestialBodies[name];
-      if (!body) {
-        Logger.warn(`[SceneSystem] Body "${name}" not found`);
-        return;
-      }
-
-      body.group.updateMatrixWorld(true);
-      // Position initiale placeholder — OrbitalMechanics l'écrase au premier frame (educ comme explo).
-      // Dérivée de distanceAU (échelle éducatif √-compressée) si disponible, sinon origine.
-      const initR =
-        config.realData?.distanceAU != null
-          ? educRadius(config.realData.distanceAU)
-          : 0;
-      body.group.position.set(initR, 0, 0);
-
-      const orbitGroup = new THREE.Group();
-      orbitGroup.name = `orbit_${name}`;
-      orbitGroup.add(body.group);
-      this.orbitGroups[name] = orbitGroup;
-      // Les orbites éducatives couvrent tous les corps, y compris les planètes naines texturées
-      // et les petits corps sans mesh. Elles servent de repère global dans les deux modes.
-      orbitGroup.add(
-        this.createOrbitVisual(name, bodyAccentColor(config, name))
-      );
-      if (parentGroup) {
-        parentGroup.add(orbitGroup);
-      } else {
-        this.scene.add(orbitGroup);
-      }
-
-      if (config.satellites) {
-        Object.entries(config.satellites).forEach(([satName, satConfig]) => {
-          addBody(satName, satConfig, body.group);
-        });
-      }
+      const group = this.addBody(name, config, parentGroup);
+      if (!group) return;
+      for (const [satName, satConfig] of Object.entries(
+        config.satellites ?? {}
+      ))
+        addBody(satName, satConfig, group);
     };
 
     // L'étoile centrale est la racine ; les planètes vivent dans son groupe (leurs

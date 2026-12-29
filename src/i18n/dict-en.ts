@@ -112,7 +112,7 @@ export const en = {
   // l'appareil, jamais mémorisé après un téléchargement : un cache peut être purgé par le
   // navigateur sous la pression du quota, et l'appareil partirait en classe en ayant oublié.
   'offline.hint':
-    'Download every ephemeris file so the app can place the bodies at any date without a network. Nothing is downloaded until you ask.',
+    'Download the ephemeris files so the app can place the bodies at any date without a network. A small moon that is not in the scene at first is included once you have opened it. Nothing is downloaded until you ask.',
   'offline.reading': 'Checking what this device already holds…',
   'offline.unavailable':
     'This browser keeps no storage for the app, so offline use cannot be prepared here.',
@@ -134,6 +134,8 @@ export const en = {
   'nav.group.star': 'Star',
   'nav.group.planet': 'Planets',
   'nav.group.moon': 'Moons',
+  'nav.group.moonOther': 'Moons of other worlds',
+  'nav.showMore': 'Show {count} more',
   'nav.group.dwarf': 'Dwarf planets',
   'nav.group.other': 'Small bodies',
   'nav.group.spacecraft': 'Spacecraft',

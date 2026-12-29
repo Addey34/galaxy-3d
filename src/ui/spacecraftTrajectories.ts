@@ -38,6 +38,7 @@ import {
 } from '@/core/spacecraftTrajectory';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import type { SpacecraftMission } from '@/config/spacecraft';
 
 /** Ce que le tracé demande au service des éphémérides. */
@@ -76,7 +77,7 @@ const OFFSCREEN_MARGIN_PX = 64;
 /** Pas de la différence centrée qui donne la vitesse relative (vis-viva). */
 const VELOCITY_STEP_MS = 60_000;
 
-const catalogue = flattenBodies(CELESTIAL_CONFIG);
+const catalogue = perCatalogue(() => flattenBodies(CELESTIAL_CONFIG));
 const inDepth = (p: THREE.Vector3): boolean => p.z >= -1 && p.z <= 1;
 
 export class SpacecraftTrajectories {
@@ -178,7 +179,7 @@ export class SpacecraftTrajectories {
     const phase = mission.satelliteOf.find(
       (p) => p.body === body && nowMs >= p.fromMs && nowMs <= p.toMs
     )!;
-    const massKg = catalogue.get(body)?.realData?.massKg;
+    const massKg = catalogue().get(body)?.realData?.massKg;
     const relAt = (ms: number): THREE.Vector3 | null => {
       const d = new Date(ms);
       const probe = this.service.getHeliocentricAU(mission.name, d);

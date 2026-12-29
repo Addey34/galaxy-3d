@@ -3,6 +3,11 @@
   "id": "queta",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -149,6 +154,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-29 : un point lumineux, sa taille est estimée.",
     "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les neuf positions de la table 2 de Brown et al. 2021. Cette table a perdu le signe moins de trois déclinaisons : rétablis, ils rendent à 0,05 près la colonne d'écarts que l'article imprime ; Minker et al. 2025 (arXiv 2503.15081) font la même correction. Témoin : le fichier de la mission (`lcy_260916_280705_queta_v4.bsp`) est à une centaine de kilomètres de là de 2026 à 2028. La solution de Noll et al. 2023 (Space Science Reviews 219, 59), qui ajoute une observation de décembre 2021, n'a pas pu être lue.",
     "facts.radiusKm": "Valeur de TRAVAIL, non mesurée : Noll et al. 2020, « consistent with an effective diameter of d2 =1.2+/-0.4 km », en supposant l'albédo d'Eurybate.",
     "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : l'inclinaison de son orbite, parcourue à l'envers, comme tourne Eurybate. Une sphère unie ne montre pas son axe.",

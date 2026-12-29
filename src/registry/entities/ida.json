@@ -3,6 +3,9 @@
   "id": "ida",
   "targetClass": "asteroid",
   "source": "small-body",
+  "publishedRotation": {
+    "northFlipped": true
+  },
   "elements": {
     "displayName": {
       "en": "Ida",

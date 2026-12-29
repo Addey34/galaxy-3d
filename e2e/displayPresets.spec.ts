@@ -61,7 +61,8 @@ test('toucher une case ramène à « Personnalisé », et « Par défaut » rend
   const moonOrbits = page.getByRole('checkbox', {
     name: en['settings.group.orbit.aria'].replace(
       '{group}',
-      en['nav.group.moon']
+      // Les lunes sont rangées par planète : celles de Jupiter suffisent, le préréglage les traite toutes pareil.
+      `${en['nav.group.moon']} · Jupiter`
     ),
   });
   await expect(moonOrbits).not.toBeChecked();

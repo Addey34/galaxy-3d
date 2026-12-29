@@ -1,9 +1,11 @@
-/* global Buffer, URLSearchParams, fetch, process */
+/* global Buffer, URL, URLSearchParams, fetch, process */
 /** Génère les vecteurs binaires NASA/JPL Horizons consommés par l'application. */
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { refreshStartupManifest } from './lib/startup-manifest.mjs';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT_DIR = resolve(ROOT, 'public/assets/ephemerides');
@@ -1179,6 +1181,14 @@ const FLYBY_SEGMENTS = FLYBY_PLAN.encounters
     return [segment, ...details];
   });
 BODIES.push(...FLYBY_SEGMENTS);
+// Les lunes de planètes ajoutées par l'outil d'amorce (`scripts/entity-scaffold.mjs`), qui est seul à écrire ce fichier.
+BODIES.push(
+  ...Object.entries(
+    JSON.parse(
+      await readFile(new URL('./horizons-moons.json', import.meta.url), 'utf8')
+    ).moons
+  ).map(([name, moon]) => ({ name, ...moon }))
+);
 
 /**
  * Le pas, dans l'unité la plus grossière qui l'exprime EXACTEMENT.
@@ -1586,7 +1596,7 @@ async function probeImpulses(body) {
   const { createServer } = await import('vite');
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const loader = await createServer({
-    configFile: false,
+    configFile: REGISTRY_CONFIG,
     logLevel: 'error',
     appType: 'custom',
     optimizeDeps: { noDiscovery: true, include: [] },
@@ -1823,6 +1833,7 @@ if (only) {
     `${JSON.stringify(manifest, null, 2)}\n`,
     'utf8'
   );
+  refreshStartupManifest(OUTPUT_DIR);
   // Les anciens fichiers ne partent qu'APRÈS l'écriture du manifeste. Une requête qui échouait
   // au milieu de la liste laissait sinon, sur disque, un manifeste désignant des fichiers déjà
   // supprimés (arrivé au lot 11, sur une réponse Horizons sans ligne EPOCH).
@@ -1878,6 +1889,7 @@ async function generateAll() {
     `${JSON.stringify(manifest, null, 2)}\n`,
     'utf8'
   );
+  refreshStartupManifest(OUTPUT_DIR);
   process.stdout.write(`Wrote ${OUTPUT_DIR}\n`);
 }
 

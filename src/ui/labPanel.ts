@@ -17,7 +17,8 @@
  */
 import './lab.css';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
-import { flattenBodies } from '@/config/catalog';
+import { allBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import tourCatalogue from 'virtual:tour-catalogue';
 import { activityPath, toursForWorlds } from '@/core/labLinks';
 import { onUnitSystemChange } from '@/core/units';
@@ -62,17 +63,14 @@ export interface LabDeps {
 
 export function setupLab(deps: LabDeps): LabPanel {
   const { om, coordinator, showBody, startTour } = deps;
-  const configs = flattenBodies(CELESTIAL_CONFIG);
-  const parents = new Map<string, string>();
-  for (const [parent, cfg] of Object.entries(CELESTIAL_CONFIG.bodies))
-    for (const moon of Object.keys(cfg.satellites ?? {}))
-      parents.set(moon, parent);
-  const ordered = catalogueOrder();
+  const catalogue = perCatalogue(
+    () => new Map(allBodies(CELESTIAL_CONFIG).map((b) => [b.name, b]))
+  );
 
   const ctx: LabContext = {
     om,
-    config: (name) => configs.get(name),
-    parentOf: (name) => parents.get(name) ?? null,
+    config: (name) => catalogue().get(name)?.config,
+    parentOf: (name) => catalogue().get(name)?.parentName ?? null,
     showBody,
     refreshFollow: () => renderFollow(),
   };
@@ -218,7 +216,7 @@ export function setupLab(deps: LabDeps): LabPanel {
     pickerFor = null;
     pickerHost.hidden = spec === null;
     if (!spec) return;
-    const eligible = ordered
+    const eligible = catalogueOrder()
       .filter(({ cfg }) => spec.eligible(cfg))
       .map(({ name }) => name);
     const kept = bodies.filter((name) => eligible.includes(name));
@@ -238,7 +236,8 @@ export function setupLab(deps: LabDeps): LabPanel {
       eligible,
       min: spec.min,
       max: spec.max,
-      groupOf: (name) => groupOfKind(configs.get(name)?.kind ?? 'planet'),
+      groupOf: (name) =>
+        groupOfKind(catalogue().get(name)?.config.kind ?? 'planet'),
       onChange: (names) => {
         bodies = [...names];
         instance?.setBodies(bodies);

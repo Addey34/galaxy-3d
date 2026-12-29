@@ -5,6 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { allBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import { SMALL_BODIES } from './smallBodies';
+import {
+  lateWorldIds,
+  STARTUP_MANIFEST,
+  startupManifest,
+} from '../../scripts/lib/startup-manifest.mjs';
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const MANIFEST_PATH = join(
@@ -28,6 +33,18 @@ interface ManifestBody {
  * changement du script, ou si le manifeste committé a divergé du catalogue.
  */
 describe('ephemerides manifest ↔ catalogue', () => {
+  it('le manifeste du démarrage est le complet, sans les mondes tardifs (`node scripts/lib/startup-manifest.mjs` le refait)', () => {
+    const directory = dirname(MANIFEST_PATH);
+    const full = JSON.parse(readFileSync(MANIFEST_PATH, 'utf-8'));
+    const derived = startupManifest(full, lateWorldIds());
+    expect(readFileSync(join(directory, STARTUP_MANIFEST), 'utf-8')).toBe(
+      `${JSON.stringify(derived)}\n`
+    );
+    expect(Object.keys(derived.bodies).length).toBeLessThan(
+      Object.keys(full.bodies).length
+    );
+  });
+
   const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as {
     bodies: Record<string, ManifestBody>;
   };

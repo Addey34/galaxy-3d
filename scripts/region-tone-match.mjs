@@ -25,6 +25,7 @@ import sharp from 'sharp';
 
 import { sourceCoordinates } from './pds-region.mjs';
 import { downloadSource, loadRegionSource } from './region-source.mjs';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RECIPE = join(ROOT, 'scripts', 'imagery-tile-targets.json');
@@ -44,7 +45,7 @@ if (!target?.region) throw new Error(`${only} : pas une région`);
 
 const { createServer } = await import('vite');
 const loader = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   logLevel: 'error',
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

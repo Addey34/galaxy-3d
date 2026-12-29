@@ -34,12 +34,22 @@ import {
 
 const DATE = new Date('2026-03-15T00:00:00Z');
 
-const satellites: { name: string; parent: string; period: number }[] = [];
+const satellites: {
+  name: string;
+  parent: string;
+  period: number;
+  eccentricity: number;
+}[] = [];
 forEachBody(CELESTIAL_CONFIG, ({ name, config, parentName }) => {
   const period = config.realData?.orbitPeriodDays;
   if (parentName === null || !period) return;
   if (!(name in horizonsManifest.bodies)) return;
-  satellites.push({ name, parent: parentName, period });
+  satellites.push({
+    name,
+    parent: parentName,
+    period,
+    eccentricity: config.relativeOrbitalElements?.eccentricity ?? 0,
+  });
 });
 
 describe('orbites des satellites sur les binaires Horizons livrés', () => {
@@ -79,7 +89,7 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
   }
 
   /**
-   * Une orbite quasi circulaire doit RESTER quasi circulaire. C'est la formulation directe
+   * Une orbite quasi circulaire doit RESTER quasi circulaire, et une ellipse garder la sienne. C'est la formulation directe
    * du symptôme visible — « certaines orbites ne sont pas rondes » — et elle sépare bien
    * l'excentricité réelle (Néréide, e = 0,75) du repliement d'interpolation.
    *
@@ -88,12 +98,11 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
    * barycentre du système (~3,6 % pour les lunes de Pluton, dont la planète est loin d'être
    * immobile face à Charon).
    */
-  const NEARLY_CIRCULAR = satellites.filter(
-    ({ name }) => name !== 'nereid' && name !== 'hyperion'
-  );
-
-  for (const { name, parent, period } of NEARLY_CIRCULAR) {
-    it(`${name} garde un rayon quasi constant autour de ${parent}`, () => {
+  for (const { name, parent, period, eccentricity } of satellites) {
+    it(`${name} garde le rayon de son ellipse autour de ${parent}`, () => {
+      // Une ellipse va de a(1 − e) à a(1 + e) : son excentricité est la seule variation permise en plus de la marge.
+      const ellipse =
+        eccentricity > 0.05 ? (1 + eccentricity) / (1 - eccentricity) : 1;
       let radiusMin = Infinity;
       let radiusMax = 0;
       for (let i = 0; i <= 720; i++) {
@@ -112,7 +121,7 @@ describe('orbites des satellites sur les binaires Horizons livrés', () => {
         // 1,105, fois (1 + e) / (1 − e) ≈ 1,012, soit ~1,118 ; mesuré 1,1200, pour une erreur
         // de 89 km en moyenne contre Horizons (514 km avant). Un repliement d'interpolation,
         // lui, donnait des facteurs de 1,9 à 11.
-      ).toBeLessThan(1.13);
+      ).toBeLessThan(1.13 * ellipse);
     });
   }
 });

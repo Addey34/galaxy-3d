@@ -57,6 +57,26 @@ export default class CelestialObjectFactory {
     return bodies;
   }
 
+  /**
+   * Un monde entré après le démarrage, sans ses lunes : elles arrivent chacune par leur nom (`SolarSystemApp.addWorlds`). `null` si sa
+   * construction a échoué, comme au démarrage.
+   */
+  create(
+    name: string,
+    config: CelestialBodyConfig,
+    parentName: string | null,
+    bodies: CelestialBodies
+  ): Promise<CelestialObject | null> {
+    const { satellites: _satellites, ...alone } = config;
+    return this._createBodyWithHierarchy(
+      name,
+      alone,
+      parentName,
+      bodies,
+      () => undefined
+    );
+  }
+
   private async _createBodyWithHierarchy(
     name: string,
     config: CelestialBodyConfig,

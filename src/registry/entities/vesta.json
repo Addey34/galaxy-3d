@@ -3,6 +3,7 @@
   "id": "vesta",
   "targetClass": "asteroid",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Vesta",

@@ -10,6 +10,8 @@ import type { CameraSystem } from '@/components/systems/CameraSystem';
 import { setupBodyPalette, type BodyPalette } from './bodyPalette';
 import type { SearchContext } from './paletteSearch';
 import type { OverlayCoordinator } from './overlayCoordinator';
+import { ensureWorlds, worldReady } from '@/config/worldsOnDemand';
+import { announceLoadFailure } from './loadFailure';
 
 export interface PlanetNavigation {
   /**
@@ -42,7 +44,22 @@ export function setupPlanetControls(
 ): PlanetNavigation {
   let selectedBody: string | null = 'overview';
 
+  /** Le dernier geste gagne : un monde qui arrive après qu'on en a choisi un autre ne prend pas la main. */
+  let request = 0;
   const selectBody = (name: string): void => {
+    const mine = ++request;
+    if (name === 'overview' || worldReady(name)) return select(name);
+    palette.close();
+    palette.setPending(name);
+    void ensureWorlds([name]).then((ready) => {
+      if (mine !== request) return;
+      if (ready) return select(name);
+      palette.setActive(selectedBody);
+      announceLoadFailure(`world:${name}`);
+    });
+  };
+
+  const select = (name: string): void => {
     selectedBody = name;
     palette.setActive(name === 'overview' ? 'overview' : name);
     palette.close();

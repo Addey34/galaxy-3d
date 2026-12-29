@@ -24,6 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src/config/tileGain.json');
@@ -34,7 +35,7 @@ const only = onlyArg >= 0 ? process.argv[onlyArg + 1].split(',') : null;
 
 const { createServer } = await import('vite');
 const loader = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   logLevel: 'error',
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

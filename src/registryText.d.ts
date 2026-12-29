@@ -84,3 +84,24 @@ declare module 'virtual:surface-edition-catalogue' {
   const editions: Readonly<Record<string, BodySurfaceEditions>>;
   export default editions;
 }
+
+// Les mondes (`src/build/worldsPlugin.ts`) : les fiches et leurs particularités, celles du démarrage au navigateur, toutes ailleurs.
+declare module 'virtual:entity-records' {
+  import type { EntityRecord } from '@/registry/load';
+  const records: readonly EntityRecord[];
+  export default records;
+}
+declare module 'virtual:world-traits' {
+  import type { WorldTraits } from '@/config/worldTraits';
+  const traits: WorldTraits;
+  export default traits;
+}
+// Les mondes tardifs : l'index et un chargeur par paquet, demandés au premier besoin (`config/lateWorlds.ts`).
+declare module 'virtual:late-worlds' {
+  import type { LateIndexGroup, LatePacket } from '@/config/lateWorlds';
+  const groups: readonly LateIndexGroup[];
+  export default groups;
+  export const packets: Readonly<
+    Record<string, () => Promise<{ default: LatePacket }>>
+  >;
+}

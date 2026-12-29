@@ -3,6 +3,7 @@
   "id": "pluto",
   "targetClass": "dwarf_planet",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Pluto",

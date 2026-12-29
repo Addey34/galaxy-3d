@@ -31,6 +31,12 @@ export const STATIC_ORIGIN: string =
     ? rawStatic.trim().replace(/\/+$/, '')
     : ASSET_ORIGIN;
 
+/**
+ * Le manifeste que l'application demande : celui des mondes du démarrage (`scripts/lib/startup-manifest.mjs`). Il s'appelle
+ * `manifest.json` parce que le serveur de données donne à ce nom-là un cache court.
+ */
+export const STARTUP_MANIFEST_PATH = 'assets/ephemerides/startup/manifest.json';
+
 /** Les éphémérides sont lues par `Range` : seule leur origine le sert. */
 export function originFor(
   path: string,

@@ -3,6 +3,7 @@
   "id": "eris",
   "targetClass": "dwarf_planet",
   "source": "small-body",
+  "measuredTint": true,
   "elements": {
     "displayName": {
       "en": "Eris",

@@ -361,7 +361,7 @@ describe('check-deployed-bundle : serveur local', () => {
 
   it('asset a nom stable en cache long SANS immutable : code 1 (motif `\\d`, pas `\\\\d`)', async () => {
     const long: Handler = (method, path, call) =>
-      path === '/assets/ephemerides/manifest.json'
+      path === '/assets/ephemerides/startup/manifest.json'
         ? { headers: { 'cache-control': 'public, max-age=31536000' } }
         : healthy(method, path, call);
     const { outcome } = await scenario(long, { ATTEMPTS: '1' });

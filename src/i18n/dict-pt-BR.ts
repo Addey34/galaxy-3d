@@ -96,7 +96,7 @@ export const ptBR: Record<MessageKey, string> = {
   'ephemeris.notice.waiting':
     'Sua conexão é mais lenta do que a velocidade de reprodução solicitada. Nada de falso é mostrado: a data avança conforme os bytes chegam.',
   'offline.hint':
-    'Baixe todos os arquivos de efemérides para que o aplicativo posicione os corpos em qualquer data sem rede. Nada é baixado até você pedir.',
+    'Baixe os arquivos de efemérides para que o aplicativo posicione os corpos em qualquer data sem rede. Uma lua pequena ausente da cena no início é incluída assim que você a abrir. Nada é baixado até você pedir.',
   'offline.reading': 'Verificando o que este dispositivo já tem…',
   'offline.unavailable':
     'Este navegador não guarda armazenamento para o aplicativo, então o uso offline não pode ser preparado aqui.',
@@ -118,6 +118,8 @@ export const ptBR: Record<MessageKey, string> = {
   'nav.group.star': 'Estrela',
   'nav.group.planet': 'Planetas',
   'nav.group.moon': 'Luas',
+  'nav.group.moonOther': 'Luas de outros mundos',
+  'nav.showMore': 'Mostrar mais {count}',
   'nav.group.dwarf': 'Planetas anões',
   'nav.group.other': 'Corpos menores',
   'nav.group.spacecraft': 'Sondas',

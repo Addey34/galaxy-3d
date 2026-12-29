@@ -31,6 +31,7 @@
 import { readFileSync, readdirSync, statSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import { fileURLToPath } from 'url';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -39,7 +40,7 @@ const ASSETS = join(DIST, 'assets');
 // La règle et le plafond viennent du module pur, jamais recopiés ici.
 const { createServer } = await import('vite');
 const loader = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   logLevel: 'error',
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

@@ -1,3 +1,5 @@
+import { WORLD_TRAITS, type MapFrame } from './worldTraits';
+
 /**
  * Les corps placés sans astronomy-engine (`astroBody` absent) et dont l'axe ET la phase de rotation suivent le modèle de l'UAI relevé
  * dans le noyau NAIF (`factSources.snapshot.json`, section `naifRotation`). Clé : le nom du corps au catalogue.
@@ -26,55 +28,12 @@
  * Donaldjohanson (2026-12-26) suit le noyau de la mission Lucy, qui donne aussi le repère de son modèle ; il titube (Marchi et al.
  * 2026), donc ce mouvement uniforme n'est exact qu'autour du 20 avril 2025.
  *
- * Fichier à part, sans import : `vite.config.ts` le lit pour ne livrer au navigateur que ces modèles-là.
+ * La liste vit dans les fiches (`publishedRotation`, 2026-12-29), et `src/build/worldsPlugin.ts` ne livre au navigateur que ces
+ * modèles-là.
  */
-export const PUBLISHED_ROTATION_BODIES = [
-  'ceres',
-  'vesta',
-  'eros',
-  'gaspra',
-  'ida',
-  'lutetia',
-  'donaldjohanson',
-  'bennu',
-  'ryugu',
-  'itokawa',
-  'steins',
-  'polymele',
-  'didymos',
-  'dimorphos',
-  'churyumov-gerasimenko',
-  'tempel-1',
-  'arrokoth',
-  'pallas',
-  'hygiea',
-  'psyche',
-  'phobos',
-  'deimos',
-  'io',
-  'europa',
-  'ganymede',
-  'callisto',
-  'amalthea',
-  'mimas',
-  'enceladus',
-  'tethys',
-  'dione',
-  'rhea',
-  'titan',
-  'iapetus',
-  'ariel',
-  'umbriel',
-  'titania',
-  'oberon',
-  'miranda',
-  'triton',
-  'proteus',
-  'pluto',
-  'charon',
-  'nix',
-  'hydra',
-] as const;
+export const PUBLISHED_ROTATION_BODIES: readonly string[] = [
+  ...WORLD_TRAITS.rotation.keys(),
+];
 
 /**
  * Le repère de la CARTE et du modèle de forme livrés, quand il n'est pas celui du modèle de l'UAI. Appliqué une fois, à la
@@ -85,12 +44,5 @@ export const PUBLISHED_ROTATION_BODIES = [
  *  - `meridianShiftDeg` : le méridien origine de la carte est à cette longitude Est du modèle. Lutetia : 164,7°, l'angle que le
  *    noyau de l'ESA `ROS_LUTETIA_RSOC_V03.TF` donne entre `LUTETIA_FIXED` et `ROS_LUTETIA`, le repère du modèle de forme livré.
  */
-export const MAP_FRAMES: Readonly<
-  Record<
-    string,
-    { readonly northFlipped?: true; readonly meridianShiftDeg?: number }
-  >
-> = {
-  ida: { northFlipped: true },
-  lutetia: { meridianShiftDeg: -164.7 },
-};
+export const mapFrameOf = (body: string): MapFrame | undefined =>
+  WORLD_TRAITS.rotation.get(body);

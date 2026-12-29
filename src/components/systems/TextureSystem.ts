@@ -209,6 +209,11 @@ export class TextureSystem {
   // Table nom → config (satellites inclus), construite une fois — évite un scan linéaire à chaque LOD.
   private readonly _bodyByName: Map<string, CelestialBodyConfig>;
 
+  /** Un monde entré après le démarrage (`config/worldsOnDemand.ts`). */
+  adoptBody(name: string, config: CelestialBodyConfig): void {
+    this._bodyByName.set(name, config);
+  }
+
   // Niveaux de qualité triés par distance croissante, calculés une fois au démarrage
   // puis réutilisés à chaque sélection LOD (_chooseQuality).
   private readonly _sortedQuality: { distance: number; quality: string }[];

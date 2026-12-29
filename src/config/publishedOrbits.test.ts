@@ -548,7 +548,7 @@ describe('Dactyle, la lune d’Ida', () => {
       PUBLISHED_ROTATIONS.get('ida')!,
       new Date('1993-08-28T16:38:00Z')
     );
-    // La carte d'Ida met le nord à l'opposé de son moment cinétique (`MAP_FRAMES`).
+    // La carte d'Ida met le nord à l'opposé de son moment cinétique (`mapFrameOf`).
     const tilt = before.cross(after).normalize().angleTo(spin.negate()) / DEG;
     expect(Math.abs(tilt - atEpoch.tiltToSpinDeg)).toBeLessThan(0.5);
   });

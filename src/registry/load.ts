@@ -21,6 +21,7 @@
  * `notes` (commentaires du catalogue d'origine) est ignoré ici, et retiré du bundle client à
  * l'import par le plugin `stripRegistryNotes` de `vite.config.ts`.
  */
+import type { MapFrame } from '@/config/worldTraits';
 import type { MessageRef } from '@/types';
 import type {
   CelestialBodyConfig,
@@ -73,6 +74,14 @@ interface EntityBase {
   /** Classe scientifique, vocabulaire EPNCore `target_class`. */
   targetClass: string;
   facts?: Partial<Record<FactField, FactEntry>>;
+  /** `false` : un monde TARDIF, qui arrive avec sa famille (`src/build/lateWorlds.ts`). */
+  startup?: false;
+  /** La scène applique la rotation publiée du corps ; le repère de sa carte, s'il diffère (`config/publishedRotationBodies.ts`). */
+  publishedRotation?: true | MapFrame;
+  /** Sa teinte unie dérive de couleurs mesurées (`config/colorNature.ts`). */
+  measuredTint?: true;
+  /** Ce qui manque et la recherche qui l'a établi (`config/shapeModelGaps.ts`) ; pas livré au navigateur. */
+  gaps?: { shapeModel?: { reason: string; source?: string } };
   /** Commentaires du dépôt, jamais chargés. */
   notes?: Record<string, string>;
 }

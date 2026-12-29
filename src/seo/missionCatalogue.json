@@ -2380,7 +2380,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.himalia",
      "name": "Himalia",
      "type": "Satellite",
-     "body": null
+     "body": "himalia"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.io",

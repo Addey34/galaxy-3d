@@ -1,0 +1,102 @@
+import { expect, test, type Page } from '@playwright/test';
+import { en } from '../src/i18n/dict-en';
+import { blockExternalNetwork } from './netBlock';
+import { clickWhenInteractive } from './mainThread';
+
+/**
+ * LES MONDES TARDIFS (2026-12-29) : hors du démarrage, demandés au premier geste. Himalia est le premier.
+ *
+ * Un test unitaire prouve qu'ils ne pèsent rien (`src/build/lateWorlds.test.ts`). Ici, les trois portes par lesquelles un visiteur les
+ * fait entrer : la palette, l'adresse, les Réglages. Fenêtre réduite : en rendu logiciel l'image coûte ses pixels.
+ */
+test.use({ viewport: { width: 800, height: 450 } });
+
+const NAME = 'Himalia';
+const card = (page: Page) => page.locator('#body-info .bi-name');
+
+/** Les requêtes qui servent un monde tardif : l'index, son paquet, ses positions. */
+function lateRequests(page: Page): string[] {
+  const seen: string[] = [];
+  page.on('request', (request) => {
+    if (/late-worlds?|lateWorlds|himalia/.test(request.url()))
+      seen.push(request.url());
+  });
+  return seen;
+}
+
+test.beforeEach(async ({ page }) => {
+  await blockExternalNetwork(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ssv-guided-tour-v1', '1');
+    localStorage.setItem('ssv-explo-tour-nudge-v1', '1');
+    localStorage.setItem('ssv-locale', 'en');
+  });
+});
+
+test('la palette nomme un monde tardif, et le choisir le fait entrer dans la scène', async ({
+  page,
+}) => {
+  const late = lateRequests(page);
+  await page.goto('/');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  // Le démarrage ordinaire n'a rien demandé de lui.
+  expect(late).toEqual([]);
+
+  await clickWhenInteractive(page, page.locator('#body-search-trigger'));
+  await page.locator('#palette-input').fill(NAME);
+  await page.locator('#orbit-himalia').click();
+
+  await expect(card(page)).toHaveText(NAME, { timeout: 30_000 });
+  // Ses positions viennent de SON fichier, pas du repli.
+  expect(late.some((url) => /himalia\.[0-9a-f]+\.bin/.test(url))).toBe(true);
+  await expect(page).toHaveURL(/\/himalia\//);
+});
+
+test('l’adresse d’un monde tardif ouvre directement sur lui, et les Réglages le rangent sous sa planète', async ({
+  page,
+}) => {
+  await page.goto('/himalia/');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  await expect(card(page)).toHaveText(NAME, { timeout: 30_000 });
+
+  await clickWhenInteractive(page, page.locator('#settings-trigger'));
+  const group = page.locator('.oo-group[data-group="nav.group.moon.jupiter"]');
+  await group.locator('.oo-group-toggle').click();
+  await expect(
+    group.getByRole('checkbox', {
+      name: en['settings.row.orbit.aria'].replace('{name}', NAME),
+    })
+  ).toBeVisible();
+});
+
+test('les Réglages font venir les lunes d’une planète que personne n’a visitées', async ({
+  page,
+}) => {
+  const late = lateRequests(page);
+  await page.goto('/');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  await clickWhenInteractive(page, page.locator('#settings-trigger'));
+  const group = page.locator('.oo-group[data-group="nav.group.moon.jupiter"]');
+  const orbit = group.getByRole('checkbox', {
+    name: en['settings.row.orbit.aria'].replace('{name}', NAME),
+  });
+  await group.locator('.oo-group-toggle').click();
+  await expect(group.locator('.oo-more')).toBeVisible();
+  await expect(orbit).toHaveCount(0);
+  // « Préparer le hors-ligne » ne compte que la scène : le fichier d'Himalia s'y ajoute quand elle entre.
+  const filesToHold = async (): Promise<number> => {
+    const text = await page.locator('#offline-status').textContent();
+    return Number(/of (\d+) files/.exec(text ?? '')?.[1] ?? 0);
+  };
+  await expect.poll(filesToHold, { timeout: 30_000 }).toBeGreaterThan(0);
+  const before = await filesToHold();
+  expect(late.some((url) => url.includes('.bin'))).toBe(false);
+
+  await group.locator('.oo-more').click();
+  // Petite lune : ni orbite ni nom tant qu'on ne les demande pas.
+  await expect(orbit).toBeVisible({ timeout: 30_000 });
+  await expect(orbit).not.toBeChecked();
+  await expect(group.locator('.oo-more')).toHaveCount(0);
+  await expect(group.locator('.oo-group-toggle')).toBeFocused();
+  await expect.poll(filesToHold, { timeout: 30_000 }).toBe(before + 1);
+});

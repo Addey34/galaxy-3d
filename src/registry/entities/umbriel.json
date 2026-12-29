@@ -3,6 +3,7 @@
   "id": "umbriel",
   "targetClass": "satellite",
   "source": "catalogue",
+  "publishedRotation": true,
   "config": {
     "kind": "moon",
     "displayName": {

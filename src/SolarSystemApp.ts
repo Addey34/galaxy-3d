@@ -1,4 +1,4 @@
-import { heavyAssetUrl } from '@/config/assetOrigin';
+import { heavyAssetUrl, STARTUP_MANIFEST_PATH } from '@/config/assetOrigin';
 import CelestialObjectFactory from './components/celestial/CelestialObjectFactory';
 import { AnimationSystem } from './components/systems/AnimationSystem';
 import { CameraSystem } from './components/systems/CameraSystem';
@@ -19,7 +19,9 @@ import { SpkWorkerEphemerisProvider } from './core/SpkWorkerEphemerisProvider';
 import { APP_SETTINGS, SPK_SETTINGS, TEXTURE_SETTINGS } from './config/engine';
 import { CELESTIAL_CONFIG } from './config/bodies';
 import { bodyDynamics } from './config/gravity';
-import { flattenBodies, forEachBody } from './config/catalog';
+import { allBodies, flattenBodies, forEachBody } from './config/catalog';
+import type { JoinedWorlds } from './config/lateWorlds';
+import { attachScene, earlyEphemerides } from './config/worldsOnDemand';
 import { orbitLineShownByDefault } from './core/orbitLineDefaults';
 import type { CelestialBodyConfig } from './types';
 import { t } from './i18n';
@@ -157,7 +159,8 @@ export class SolarSystemApp {
       performance: APP_SETTINGS.performance,
     };
     this.systems.texture = TextureSystem.getInstance(config);
-    const manifestUrl = heavyAssetUrl('assets/ephemerides/manifest.json');
+    // Le manifeste du DÉMARRAGE : les mondes tardifs apportent leurs propres lignes (`config/lateWorlds.ts`).
+    const manifestUrl = heavyAssetUrl(STARTUP_MANIFEST_PATH);
     let textureProgress = 0;
     let ephemeridesReady = false;
     let lastTextureMessage = t('loader.core');
@@ -190,6 +193,8 @@ export class SolarSystemApp {
           date: this._startDate ?? new Date(),
           orbitPeriodDays: orbitPeriodsByBody(shownAtBoot),
         },
+        filesFrom: '..',
+        joined: earlyEphemerides(),
       }
     ).then((horizons) => {
       ephemeridesReady = true;
@@ -294,16 +299,62 @@ export class SolarSystemApp {
     this.systems.animation.setFrameObserver(controller.frame);
   }
 
-  private async _getCelestialBodies(
-    progressCallback: ProgressCallback
-  ): Promise<CelestialBodies> {
-    if (this.bodyCache) return this.bodyCache;
-    const factory = new CelestialObjectFactory(
+  private _factory(): CelestialObjectFactory {
+    return new CelestialObjectFactory(
       this.systems.texture!,
       CELESTIAL_CONFIG,
       this.systems.animation
     );
-    this.bodyCache = await factory.createAll((percent, msg) => {
+  }
+
+  /**
+   * FAIT ENTRER DANS LA SCÈNE des mondes que le catalogue vient de recevoir (`config/worldsOnDemand.ts`). Rend la main quand ils sont à
+   * leur place : construits, dans le groupe de leur parent, avec les positions de cette date. La table des corps est partagée par la
+   * caméra, l'animation et la mécanique : les y poser suffit à ce que chacune les voie.
+   */
+  private async _addWorlds({
+    names,
+    ephemerides,
+  }: JoinedWorlds): Promise<void> {
+    const om = this._orbitalMechanics!;
+    const scene = this.systems.scene!;
+    const horizons = this._horizonsEphemeris!;
+    const bodies = this.bodyCache!;
+    const wanted = new Set(names);
+    const entries = allBodies(CELESTIAL_CONFIG).filter(({ name }) =>
+      wanted.has(name)
+    );
+    horizons.join(ephemerides, bodyDynamics(CELESTIAL_CONFIG));
+    const covered = horizons.ensureCoverage({ date: om.simulationDate });
+
+    const factory = this._factory();
+    const built: CelestialBodies = {};
+    for (const { name, config: cfg, parentName } of entries) {
+      this.systems.texture!.adoptBody(name, cfg);
+      await factory.create(name, cfg, parentName, built);
+    }
+    await covered;
+    Object.assign(bodies, built);
+    // D'un seul tenant : une image dessinée au milieu montrerait un monde posé sur son parent.
+    for (const entry of entries) {
+      const { name, config: cfg, parentName } = entry;
+      om.adoptBody(entry);
+      scene.addBody(
+        name,
+        cfg,
+        parentName ? (bodies[parentName]?.group ?? null) : null
+      );
+      scene.setBodyOrbitVisible(name, orbitLineShownByDefault(cfg.kind));
+      bodies[name]?.setScaleMorph(om.scaleMorph);
+    }
+    om.placeBodies(wanted);
+  }
+
+  private async _getCelestialBodies(
+    progressCallback: ProgressCallback
+  ): Promise<CelestialBodies> {
+    if (this.bodyCache) return this.bodyCache;
+    this.bodyCache = await this._factory().createAll((percent, msg) => {
       reportProgress(progressCallback, 65, 82, percent, msg);
     });
     return this.bodyCache;
@@ -435,6 +486,8 @@ export class SolarSystemApp {
     this.systems.animation.onFrame(() => {
       this.systems.scene?.updateOrbitFade(this._orbitalMechanics!.scaleMode);
     });
+
+    attachScene((worlds) => this._addWorlds(worlds));
 
     progressCallback(98, t('loader.starting'));
     this.systems.animation.run();

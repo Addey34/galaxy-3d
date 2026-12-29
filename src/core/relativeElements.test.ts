@@ -215,10 +215,28 @@ describe('repli képlérien confronté aux binaires Horizons', () => {
     dimorphos: [2.1, 2.1],
   };
   const DEFAULT_PHASE_BOUNDS = [0.12, 0.12] as const;
+  /**
+   * Une lune IRRÉGULIÈRE (Himalia, 2026-12-29) : le Soleil fait tourner son orbite lointaine, ce que des éléments figés ne suivent
+   * pas. Au premier ordre le nœud et le péricentre avancent de ¾ m² tour par révolution, m étant le rapport des deux périodes
+   * (Himalia : 0,06, soit 13° en dix ans). La borne s'en DÉRIVE, à un facteur deux près pour les termes suivants.
+   */
+  const solarDrift = (
+    parent: string,
+    period: number,
+    years: number
+  ): number => {
+    const m =
+      period / CELESTIAL_CONFIG.bodies[parent]!.realData!.orbitPeriodDays!;
+    return 2 * 0.75 * m * m * 2 * Math.PI * ((years * 365.25) / period);
+  };
 
   for (const { name, parent, elements, period } of satellites) {
     it(`${name} garde sa phase à 1 et 10 ans de l’époque`, () => {
-      const [oneYear, tenYears] = PHASE_BOUNDS[name] ?? DEFAULT_PHASE_BOUNDS;
+      const [oneYear, tenYears] =
+        PHASE_BOUNDS[name] ??
+        (period > 100
+          ? [1, 10].map((years) => 0.12 + solarDrift(parent, period, years))
+          : DEFAULT_PHASE_BOUNDS);
       const worst = (years: number): number => {
         let max = 0;
         for (let k = 0; k < 24; k++) {

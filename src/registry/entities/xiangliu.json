@@ -3,6 +3,11 @@
   "id": "xiangliu",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -150,6 +155,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-26 : un point lumineux.",
     "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les six positions de la table 1 de Kiss et al. 2019, vues de la Terre à chaque date. L'article publie deux orbites en miroir ; nos deux ajustements retombent sur elles (pôle à moins d'un degré, période à moins de 0,001 jour). La dessinée est celle au khi-deux le plus bas, que l'article appelle rétrograde ; l'autre est dans `config/publishedOrbits.json` (`mirror`).",
     "facts.radiusKm": "Valeur de TRAVAIL, non mesurée : Arakawa et al. 2021, « close to 100 km » de rayon, par un modèle de marées.",
     "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",

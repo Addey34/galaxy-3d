@@ -44,12 +44,12 @@ function countBinaries(page: Page): { requests: number } {
 }
 
 /**
- * Le nombre de fichiers, LU au manifeste servi : il était écrit « 64 » ici, et l'ajout de 23 corps
+ * Le nombre de fichiers, LU au manifeste du démarrage (un monde tardif ne compte qu'une fois ouvert, `lateWorlds.spec.ts`) : il était écrit « 64 » ici, et l'ajout de 23 corps
  * au catalogue (2026-10-04) l'a rendu faux sans que le produit change de comportement.
  */
 async function shippedFiles(page: Page): Promise<number> {
   return page.evaluate(async () => {
-    const response = await fetch('/assets/ephemerides/manifest.json');
+    const response = await fetch('/assets/ephemerides/startup/manifest.json');
     const manifest = (await response.json()) as { bodies: object };
     return Object.keys(manifest.bodies).length;
   });

@@ -12,6 +12,7 @@ import './surfaceEditionsBlock.css';
 import { ImaginedRelief } from '@/components/celestial/imaginedRelief';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import { MEASURED_TINT_BODIES } from '@/config/colorNature';
 import { onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
@@ -31,10 +32,13 @@ export function setupImaginedReliefBlock(
   const badge = panel?.querySelector<HTMLElement>('.bi-fictional-badge');
   if (!note || !facts || !badge) return;
 
-  const worlds = new Set(
-    [...flattenBodies(CELESTIAL_CONFIG)]
-      .filter(([, config]) => config.imaginedRelief)
-      .map(([name]) => name)
+  const worlds = perCatalogue(
+    () =>
+      new Set(
+        [...flattenBodies(CELESTIAL_CONFIG)]
+          .filter(([, config]) => config.imaginedRelief)
+          .map(([name]) => name)
+      )
   );
   const relief = new ImaginedRelief();
   let choice: Choice = 'measured';
@@ -149,7 +153,7 @@ export function setupImaginedReliefBlock(
 
   const render = (current: string | null): void => {
     relief.clear();
-    shown = current && worlds.has(current) ? current : null;
+    shown = current && worlds().has(current) ? current : null;
     box.hidden = !shown;
     if (!shown) return;
     label();

@@ -317,8 +317,13 @@ export class EphemerisStore {
    * laisse des entrées qui ne seront jamais relues et qui occuperaient la place jusqu'au
    * quota ; et un arrêt du navigateur au milieu d'une écriture laisse deux tranches pour un
    * même fichier, dont une seule sera jamais relue (cf. `inventory`).
+   *
+   * `isLeftover` dit si un fichier que `keep` ne nomme pas est vraiment un reste : celui d'un monde tardif n'en est pas un.
    */
-  async prune(keep: ReadonlySet<string>): Promise<number> {
+  async prune(
+    keep: ReadonlySet<string>,
+    isLeftover: (file: string) => boolean = () => true
+  ): Promise<number> {
     const { spans } = await this.inventory();
     let removed = 0;
     for (const request of await this.cache.keys()) {
@@ -326,7 +331,7 @@ export class EphemerisStore {
       if (!parsed) continue;
       const kept = spans.get(parsed.file);
       const isKept =
-        keep.has(parsed.file) &&
+        (keep.has(parsed.file) || !isLeftover(parsed.file)) &&
         kept !== undefined &&
         kept.firstIndex === parsed.span.firstIndex &&
         kept.lastIndex === parsed.span.lastIndex;

@@ -15,6 +15,7 @@
  */
 import { z } from 'zod';
 import { Body } from 'astronomy-engine';
+import { SHAPE_GAP_REASONS } from '../../config/shapeGapReasons';
 import { decode, EXPRESSION_FORMS } from '../load';
 import { SKY_SCATTERING_MODELS } from '../../core/atmosphereScattering';
 
@@ -368,6 +369,41 @@ const base = {
   id: kebabId,
   targetClass,
   facts: facts.optional(),
+  /**
+   * `false` : le monde ne part PAS au démarrage, il arrive dans son paquet quand on l'approche ou qu'on le choisit
+   * (`src/build/lateWorlds.ts`). C'est la règle pour tout monde ajouté depuis le 2026-12-29.
+   */
+  startup: z.literal(false).optional(),
+  /**
+   * La scène applique la rotation publiée de ce corps (noyau NAIF du relevé). Deux preuves exigées, dites dans
+   * `config/publishedRotationBodies.ts` ; un objet quand la carte livrée n'est pas dans le repère de la source.
+   */
+  publishedRotation: z
+    .union([
+      z.literal(true),
+      z
+        .object({
+          northFlipped: z.literal(true).optional(),
+          meridianShiftDeg: z.number().optional(),
+        })
+        .strict()
+        .refine((frame) => Object.keys(frame).length > 0, 'repère vide'),
+    ])
+    .optional(),
+  /** Sa teinte unie (`fallbackColor`) dérive de couleurs MESURÉES (`core/measuredColour.ts`). */
+  measuredTint: z.literal(true).optional(),
+  /** Ce qui manque, avec la recherche qui l'a établi. Les raisons et leur sens : `config/shapeModelGaps.ts`. */
+  gaps: z
+    .object({
+      shapeModel: z
+        .object({
+          reason: z.enum(SHAPE_GAP_REASONS),
+          source: z.string().min(1).optional(),
+        })
+        .strict(),
+    })
+    .strict()
+    .optional(),
   /** Commentaires du dépôt : jamais chargés, retirés du bundle client à l'import. */
   notes: z.record(z.string(), z.string()).optional(),
 };

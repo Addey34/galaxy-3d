@@ -51,7 +51,11 @@ import { setupModeSwitcher } from './ui/modeSwitcher';
 import { setupExploTourNudge } from './ui/exploTourNudge';
 import { setupExploScaleBadge } from './ui/exploScaleBadge';
 import { setupPermalinks } from './ui/permalink';
-import { parsePermalink, requestedSceneDate } from './core/permalink';
+import {
+  parsePermalink,
+  requestedAbsentBodies,
+  requestedSceneDate,
+} from './core/permalink';
 import { LANDING_PAGE_BODIES } from './config/navigable';
 import { setupAstronomicalEventsOnDemand } from './ui/astronomicalEventsLauncher';
 import { setupEarthEventsOnDemand } from './ui/earthEventsLauncher';
@@ -117,6 +121,7 @@ import { loadSmallBodies } from './core/sbdb';
 import { CELESTIAL_CONFIG } from './config/bodies';
 import { hydrateCatalogueText } from './config/catalogueText';
 import { flattenBodies } from './config/catalog';
+import { ensureWorlds, onWorldsJoined } from './config/worldsOnDemand';
 import { clearRetiredStorage } from './config/storageKeys';
 
 const CONTEXTUAL_SURFACE_ANCHORS: Partial<
@@ -253,6 +258,15 @@ function wireChrome(): {
     const debugProbes = hasAnyDebugFlag() ? import('./ui/debugProbes') : null;
     if (debugProbes && hasDebugFlag('debug-perf'))
       (await debugProbes).installGpuLedger();
+
+    // Un lien direct vers un monde que le démarrage ne porte pas : il entre au catalogue AVANT la
+    // scène, qui le construit alors comme les autres.
+    const absent = requestedAbsentBodies(
+      window.location.pathname,
+      window.location.search,
+      LANDING_PAGE_BODIES
+    );
+    if (absent.length > 0) await ensureWorlds(absent);
 
     const app = new SolarSystemApp();
     // La date que l'adresse demande est connue AVANT le démarrage, et elle décide quelle
@@ -561,13 +575,7 @@ function wireChrome(): {
     const exploHud = new ExploHud(planetNav, cameraSystem.renderer.domElement);
     exploHud.mount();
     // Filtre éduc : corps avec mesh uniquement (planètes, naines texturées — pas astéroïdes/comètes).
-    exploHud.setEducFilter(
-      new Set(
-        [...flattenBodies(CELESTIAL_CONFIG).entries()]
-          .filter(([, cfg]) => cfg.kind !== 'skybox')
-          .map(([name]) => name)
-      )
-    );
+    exploHud.setEducFilter(bodyNames);
     exploHud.setMode('educ');
     exploHud.setActive(true);
     setupRenderExposure(sceneSystem);
@@ -611,11 +619,19 @@ function wireChrome(): {
      * par ailleurs — on ne fabrique pas ici une seconde liste qui pourrait diverger.
      */
     const gazetteerRadii = new Map<string, number>();
-    const named = new Set(Object.keys(gazetteerIndex.bodies));
-    for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG)) {
-      const km = cfg.realData?.radiusKm;
-      if (km && named.has(name)) gazetteerRadii.set(name, km);
-    }
+    const fillGazetteerRadii = (): void => {
+      const named = new Set(Object.keys(gazetteerIndex.bodies));
+      for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG)) {
+        const km = cfg.realData?.radiusKm;
+        if (km && named.has(name)) gazetteerRadii.set(name, km);
+      }
+    };
+    fillGazetteerRadii();
+    // Un monde arrivé après le démarrage se choisit dans la scène, porte son nom et ses lieux.
+    onWorldsJoined((names) => {
+      for (const name of names) bodyNames.add(name);
+      fillGazetteerRadii();
+    });
     // La Terre, que l'UAI ne nomme pas, porte les noms de Natural Earth (lot 53).
     const earthRadiusKm =
       flattenBodies(CELESTIAL_CONFIG).get(EARTH_NAMES_BODY)?.realData?.radiusKm;

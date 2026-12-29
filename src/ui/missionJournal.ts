@@ -25,6 +25,7 @@ import { Body } from 'astronomy-engine';
 
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import {
   loadInstrumentIndex,
   loadSpacecraftArchive,
@@ -108,7 +109,7 @@ interface Return {
   moved: boolean;
 }
 
-const CONFIGS = flattenBodies(CELESTIAL_CONFIG);
+const CONFIGS = perCatalogue(() => flattenBodies(CELESTIAL_CONFIG));
 const CRAFTS = SPACECRAFT_MISSIONS.map((m) => ({
   name: m.name,
   launchDate: m.launchDate,
@@ -323,7 +324,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
     shown.find((e) => e.id === selectedId) ?? shown[0] ?? null;
 
   const astroOf = (name: string): Body | null => {
-    const cfg = CONFIGS.get(name);
+    const cfg = CONFIGS().get(name);
     if (cfg?.astroBody !== undefined) return cfg.astroBody;
     for (const [parent, config] of Object.entries(CELESTIAL_CONFIG.bodies))
       if (config.satellites && name in config.satellites)
@@ -449,7 +450,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
       ),
       group(
         'journal.group.worlds',
-        journalBodies(SOURCES).filter((b) => CONFIGS.has(b)),
+        journalBodies(SOURCES).filter((b) => CONFIGS().has(b)),
         'body'
       )
     );
@@ -610,7 +611,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
     if (!d) return facts;
     const target = entry.body!;
     const name = bodyDisplayName(target);
-    const radius = CONFIGS.get(target)?.realData?.radiusKm;
+    const radius = CONFIGS().get(target)?.realData?.radiusKm;
     // Pour une entrée atmosphérique, la distance est celle du niveau 1 bar par définition, et la vitesse y est
     // celle d'une trajectoire que Horizons PROLONGE à travers la planète : ni l'une ni l'autre n'est une mesure.
     const entering = d.contact === 'entry';
@@ -679,9 +680,9 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
     const d = entry.event?.detail;
     const target = entry.body;
     if (!d?.distanceKm || !target) return;
-    const radius = CONFIGS.get(target)?.realData?.radiusKm;
+    const radius = CONFIGS().get(target)?.realData?.radiusKm;
     const angle = radius ? apparentDiameterDeg(radius, d.distanceKm) : null;
-    const moonRadius = CONFIGS.get('moon')?.realData?.radiusKm;
+    const moonRadius = CONFIGS().get('moon')?.realData?.radiusKm;
     if (angle === null || !moonRadius) return;
     const at = new Date(entry.atMs!);
     const moonKm =
@@ -820,7 +821,7 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
       actionButton(box, t('journal.action.scene'), 'scene', () =>
         showInScene(entry)
       );
-    if (target && CONFIGS.has(target))
+    if (target && CONFIGS().has(target))
       actionButton(box, t('journal.action.card', { body: name }), 'card', () =>
         leaveTo(() => {
           actions.selectBody(target);

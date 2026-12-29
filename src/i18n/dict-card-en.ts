@@ -116,6 +116,7 @@ export const cardEn = {
   'detail.radiusFromShapeModel':
     'radius of a sphere with the same volume as the published shape model',
   'detail.volumetricRadius': 'radius of a sphere of the same volume',
+  'detail.radiusFromBrightness': 'estimated from its brightness',
   'detail.itokawaPublishedMass':
     'published mass quoted in the database notes; the database GM of 2.1e-9 km³/s² does not match it',
   'detail.gravityFromSystemMass':

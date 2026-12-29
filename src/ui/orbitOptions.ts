@@ -1,4 +1,10 @@
-import { flattenBodies } from '@/config/catalog';
+import { allBodies } from '@/config/catalog';
+import {
+  ensureWorlds,
+  lateWorldsModule,
+  onWorldsJoined,
+} from '@/config/worldsOnDemand';
+import type { LateIndexRow } from '@/config/lateWorlds';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
 import { getLocale, onLocaleChange, t } from '@/i18n';
@@ -6,7 +12,8 @@ import { bodyDisplayName } from '@/i18n/bodyText';
 import type { SceneSystem } from '@/components/systems/SceneSystem';
 import type { CelestialBodyConfig } from '@/types';
 import type { ExploHud } from './exploHud';
-import { BODY_GROUPS } from './bodyGroups';
+import { groupTitle, groupWorlds, type ListedWorld } from './bodyGroups';
+import { announceLoadFailure } from './loadFailure';
 import { defaultDisplay } from './defaultDisplay';
 import { bodyAccentColor, hexToRgbTriplet, onAccentChange } from './bodyAccent';
 import type { OverlayCoordinator } from './overlayCoordinator';
@@ -25,8 +32,7 @@ import {
 type Column = 'label' | 'object' | 'orbit';
 const COLUMNS: readonly Column[] = ['label', 'object', 'orbit'];
 
-interface Row {
-  name: string;
+interface Row extends ListedWorld {
   cfg: CelestialBodyConfig;
   /** Objet d'instrument (sonde, objet interstellaire) : peint par une couche 2D, sans mesh. */
   instrument: boolean;
@@ -139,34 +145,8 @@ export function setupOrbitOptions(
   // (planètes, lunes, naines, petits corps du catalogue ; le Soleil reste toujours affiché, il
   // n'a pas de ligne), puis les objets d'instrument, qui étaient nommés à l'écran et réglables
   // nulle part.
-  const configs = flattenBodies(CELESTIAL_CONFIG);
-  const orbitNames = new Set(sceneSystem.orbitBodyNames());
-  const rows: Row[] = [
-    ...[...configs.entries()]
-      .filter(
-        ([name, cfg]) =>
-          orbitNames.has(name) && cfg.kind !== 'skybox' && cfg.kind !== 'star'
-      )
-      .map(([name, cfg]): Row => ({
-        name,
-        cfg,
-        instrument: false,
-        orbit: 'orbit',
-      })),
-    ...[...NAVIGABLE_TARGETS.entries()].map(([name, cfg]): Row => ({
-      name,
-      cfg,
-      instrument: true,
-      orbit: 'trajectory',
-    })),
-  ];
-  const rowByName = new Map(rows.map((row) => [row.name, row]));
-  // Les groupes de la palette de recherche, dans son ordre et sous ses noms.
-  const groups = BODY_GROUPS.map((group) => ({
-    key: group.key,
-    rows: rows.filter((row) => group.kinds.has(row.cfg.kind)),
-  })).filter((group) => group.rows.length > 0);
-
+  const rows: Row[] = [];
+  const rowByName = new Map<string, Row>();
   // L'état de départ vient d'UNE règle (cf. `defaultDisplay.ts`) : Soleil, planètes et Lune
   // nommés, orbites des planètes seules, objets d'instrument en option.
   const state: Record<Column, Map<string, boolean>> = {
@@ -174,12 +154,94 @@ export function setupOrbitOptions(
     object: new Map(),
     orbit: new Map(),
   };
-  for (const row of rows) {
-    const defaults = defaultDisplay(row.name, row.cfg.kind);
-    state.label.set(row.name, defaults.label);
-    state.object.set(row.name, defaults.object);
-    if (row.orbit) state.orbit.set(row.name, defaults.orbit);
+  const presetSelect =
+    panel.querySelector<HTMLSelectElement>('#oo-preset-select');
+  const cellsOf = (
+    { name, kind }: ListedWorld,
+    preset = PRESETS.find((p) => p.id === presetSelect?.value)
+  ): Record<Column, boolean> => {
+    const base = defaultDisplay(name, kind);
+    return preset ? resolvePresetCells(preset, name, kind, base) : base;
+  };
+
+  /** Une ligne par monde de la scène : tous au départ, puis chacun de ceux qui arrivent. Rend celles qui s'ajoutent. */
+  function addRows(): string[] {
+    const orbitNames = new Set(sceneSystem.orbitBodyNames());
+    const fresh = [
+      ...allBodies(CELESTIAL_CONFIG)
+        .filter(
+          ({ name, config: { kind } }) =>
+            orbitNames.has(name) && kind !== 'skybox' && kind !== 'star'
+        )
+        .map(({ name, config, parentName }): Row => ({
+          name,
+          kind: config.kind,
+          parent: parentName,
+          cfg: config,
+          instrument: false,
+          orbit: 'orbit',
+        })),
+      ...[...NAVIGABLE_TARGETS.entries()].map(([name, cfg]): Row => ({
+        name,
+        kind: cfg.kind,
+        parent: null,
+        cfg,
+        instrument: true,
+        orbit: 'trajectory',
+      })),
+    ].filter(({ name }) => !rowByName.has(name));
+    for (const row of fresh) {
+      rows.push(row);
+      rowByName.set(row.name, row);
+      const cells = cellsOf(row);
+      for (const column of COLUMNS)
+        if (column !== 'orbit' || row.orbit)
+          state[column].set(row.name, cells[column]);
+    }
+    return fresh.map(({ name }) => name);
   }
+  addRows();
+
+  /** Les mondes que le démarrage n'a pas chargés, connus de leur seul index : demandé à la première ouverture. */
+  let late: readonly LateIndexRow[] = [];
+  let lateAsked = false;
+  function listLateWorlds(): void {
+    if (lateAsked) return;
+    lateAsked = true;
+    void lateWorldsModule().then(
+      ({ lateWorldRows }) => {
+        late = lateWorldRows();
+        if (late.length > 0) buildTable();
+      },
+      () => {
+        lateAsked = false; // le lien a lâché : la prochaine ouverture réessaie
+      }
+    );
+  }
+
+  // Les groupes de la palette de recherche, dans son ordre et sous ses noms.
+  interface TableGroup {
+    readonly id: string;
+    readonly title: string;
+    readonly rows: readonly Row[];
+    /** Les mondes de ce groupe qui ne sont pas encore dans la scène. */
+    readonly pending: readonly string[];
+  }
+  let groups: readonly TableGroup[] = [];
+  function groupRows(): void {
+    const absent = late
+      .filter(({ id }) => !rowByName.has(id))
+      .map(({ id, kind, parent }): ListedWorld => ({ name: id, kind, parent }));
+    groups = groupWorlds<ListedWorld>([...rows, ...absent]).map((group) => ({
+      id: group.id,
+      title: groupTitle(group),
+      rows: group.rows.flatMap(({ name }) => rowByName.get(name) ?? []),
+      pending: group.rows
+        .map(({ name }) => name)
+        .filter((name) => !rowByName.has(name)),
+    }));
+  }
+
   const isOn =
     (column: Column) =>
     (name: string): boolean =>
@@ -248,7 +310,7 @@ export function setupOrbitOptions(
       for (const column of COLUMNS)
         if (boxes[column]) boxes[column].checked = isOn(column)(name);
     for (const group of groups) {
-      const boxes = groupBoxes.get(group.key);
+      const boxes = groupBoxes.get(group.id);
       for (const column of COLUMNS)
         if (boxes?.[column])
           reflect(boxes[column], namesOf(column, group.rows), isOn(column));
@@ -272,8 +334,6 @@ export function setupOrbitOptions(
   // ─── Préréglages (lot 59) ─────────────────────────────────────────────────────────────────
   const DEFAULT = 'default';
   const CUSTOM = 'custom';
-  const presetSelect =
-    panel.querySelector<HTMLSelectElement>('#oo-preset-select');
   const presetDesc = panel.querySelector<HTMLElement>('#oo-preset-desc');
 
   function setPresetChoice(id: string): void {
@@ -307,10 +367,9 @@ export function setupOrbitOptions(
       );
     }
     for (const row of rows) {
-      const base = defaultDisplay(row.name, row.cfg.kind);
       const cells = preset
-        ? resolvePresetCells(preset, row.name, row.cfg.kind, base)
-        : base;
+        ? cellsOf(row, preset)
+        : defaultDisplay(row.name, row.kind);
       for (const column of COLUMNS)
         if (state[column].has(row.name))
           state[column].set(row.name, cells[column]);
@@ -360,16 +419,56 @@ export function setupOrbitOptions(
     orbit: 'settings.group.orbit.aria',
   };
 
+  /** « Afficher N de plus » : fait venir dans la scène les mondes de ce groupe qui n'y sont pas. */
+  function moreRow(group: TableGroup): HTMLTableRowElement {
+    const tr = document.createElement('tr');
+    tr.className = 'oo-tr oo-more-row';
+    const cell = document.createElement('td');
+    cell.className = 'oo-td';
+    cell.colSpan = 1 + COLUMNS.length;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'oo-more';
+    button.textContent = t('nav.showMore', { count: group.pending.length });
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-disabled', 'true');
+      button.setAttribute('aria-busy', 'true');
+      void ensureWorlds(group.pending).then((ready) => {
+        if (!ready) {
+          announceLoadFailure('worlds');
+          buildTable();
+        }
+        // Le bouton a disparu avec l'ancien tableau : le focus revient à son groupe.
+        tableEl!
+          .querySelector<HTMLElement>(
+            `[data-group="${group.id}"] .oo-group-toggle`
+          )
+          ?.focus({ preventScroll: true });
+      });
+    });
+    cell.append(button);
+    tr.append(cell);
+    return tr;
+  }
+
+  onWorldsJoined(() => {
+    const names = addRows();
+    if (names.length === 0) return;
+    for (const column of COLUMNS) apply[column](names);
+    buildTable();
+  });
+
   function buildTable(): void {
     for (const old of [...tableEl!.tBodies]) old.remove();
     rowBoxes.clear();
     groupBoxes.clear();
+    groupRows();
     for (const group of groups) {
       const tbody = document.createElement('tbody');
       tbody.className = 'oo-group';
-      tbody.dataset['group'] = group.key;
-      const title = t(group.key);
-      const open = expanded.has(group.key);
+      tbody.dataset['group'] = group.id;
+      const { title } = group;
+      const open = expanded.has(group.id);
 
       // Ligne de groupe : son nom déplie ou replie le groupe, ses cases règlent tout le groupe.
       const head = document.createElement('tr');
@@ -386,7 +485,7 @@ export function setupOrbitOptions(
       titleEl.textContent = title;
       const count = document.createElement('span');
       count.className = 'oo-group-count';
-      count.textContent = String(group.rows.length);
+      count.textContent = String(group.rows.length + group.pending.length);
       toggle.append(titleEl, count);
       th.append(toggle);
       head.append(th);
@@ -405,7 +504,7 @@ export function setupOrbitOptions(
         boxes[column] = checkbox;
         head.append(cell);
       }
-      groupBoxes.set(group.key, boxes);
+      groupBoxes.set(group.id, boxes);
       tbody.append(head);
 
       const members: HTMLTableRowElement[] = [];
@@ -457,10 +556,17 @@ export function setupOrbitOptions(
         tbody.append(tr);
       }
 
+      if (group.pending.length > 0) {
+        const tr = moreRow(group);
+        tr.hidden = !open;
+        members.push(tr);
+        tbody.append(tr);
+      }
+
       toggle.addEventListener('click', () => {
-        const next = !expanded.has(group.key);
-        if (next) expanded.add(group.key);
-        else expanded.delete(group.key);
+        const next = !expanded.has(group.id);
+        if (next) expanded.add(group.id);
+        else expanded.delete(group.id);
         toggle.setAttribute('aria-expanded', String(next));
         for (const tr of members) tr.hidden = !next;
       });
@@ -488,7 +594,10 @@ export function setupOrbitOptions(
 
   const setOpen = (next: boolean): void => {
     open = next;
-    if (open) coordinator?.requestOpen('orbit-options');
+    if (open) {
+      coordinator?.requestOpen('orbit-options');
+      listLateWorlds();
+    }
     panel.hidden = !open;
     triggerBtn?.setAttribute('aria-expanded', String(open));
     syncSurfaceFocus(open, panel, triggerBtn);
@@ -510,7 +619,7 @@ export function setupOrbitOptions(
   return {
     changes: () =>
       rows.flatMap((row) => {
-        const base = defaultDisplay(row.name, row.cfg.kind);
+        const base = defaultDisplay(row.name, row.kind);
         return COLUMNS.filter(
           (column) =>
             state[column].has(row.name) &&

@@ -47,6 +47,7 @@ import { hasDebugFlag } from '@/utils/debugFlags';
 import { CAMERA_SETTINGS } from '@/config/engine';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { t } from '@/i18n';
 import type { XRTourMenu } from './webxrTourMenu';
@@ -69,7 +70,7 @@ export function attachWebXR(
   /** Lance une visite guidée (GAL-XR-TOUR-ENTRY-001) ; absent : le menu ne propose pas les visites. */
   startTour?: (id: string) => Promise<boolean>
 ): void {
-  const catalog = flattenBodies(CELESTIAL_CONFIG);
+  const catalog = perCatalogue(() => flattenBodies(CELESTIAL_CONFIG));
   {
     const infoPanel: XRInfoPanel = createInfoPanel();
     scene.scene.add(infoPanel.mesh);
@@ -77,7 +78,7 @@ export function attachWebXR(
     const captionPanel: XRInfoPanel = createInfoPanel(CAPTION_PANEL);
     scene.scene.add(captionPanel.mesh);
     // Les destinations : étoile, planètes, Lune (liste du catalogue, jamais recopiée à la main).
-    const menuEntries: MenuEntry[] = [...catalog.entries()]
+    const menuEntries: MenuEntry[] = [...catalog().entries()]
       .filter(
         ([name, c]) =>
           c.kind === 'star' || c.kind === 'planet' || name === 'moon'
@@ -404,7 +405,7 @@ export function attachWebXR(
       for (const reticle of reticles) scene.scene.add(reticle.mesh);
 
       const onSelect = (name: string): void => {
-        const config = catalog.get(name);
+        const config = catalog().get(name);
         const body = scene.getBody(name);
         if (config && body) {
           body.group.updateWorldMatrix(true, false);

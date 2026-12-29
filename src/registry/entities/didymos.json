@@ -3,6 +3,7 @@
   "id": "didymos",
   "targetClass": "asteroid",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Didymos",

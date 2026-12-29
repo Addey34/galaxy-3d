@@ -9,6 +9,11 @@
  */
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { forEachBody } from '@/config/catalog';
+import {
+  lateWorldsModule,
+  onWorldsJoined,
+  worldReady,
+} from '@/config/worldsOnDemand';
 import { NAVIGABLE_BODIES, NAVIGABLE_TARGETS } from '@/config/navigable';
 import type { BodyKind, CelestialConfig } from '@/types';
 import { bodyDisplayName } from '@/i18n/bodyText';
@@ -16,7 +21,12 @@ import { onLocaleChange, t } from '@/i18n';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import { bodyAccentColor, hexToRgbTriplet, onAccentChange } from './bodyAccent';
 import type { OverlayCoordinator } from './overlayCoordinator';
-import { BODY_GROUPS } from './bodyGroups';
+import {
+  groupTitle,
+  groupWorlds,
+  type ListedGroup,
+  type ListedWorld,
+} from './bodyGroups';
 import { getAnnouncer } from './announcer';
 import type { SearchHit } from '@/core/search';
 import { fold } from '@/core/textFold';
@@ -24,16 +34,15 @@ import type { SearchContext } from './paletteSearch';
 
 const BODY_CONFIGS = NAVIGABLE_BODIES;
 
-interface PaletteEntry {
-  name: string;
+interface PaletteEntry extends ListedWorld {
   label: string;
-  kind: BodyKind;
-  accent: string;
+  /** La couleur de l'index, pour un monde qui n'est pas encore au catalogue. */
+  color?: number;
   button: HTMLButtonElement;
 }
 
-/** Ordre et libellé des groupes : ceux du tableau des Réglages (cf. `bodyGroups.ts`). */
-const GROUPS = BODY_GROUPS;
+/** À partir d'ici, les mondes d'un groupe qui ne sont pas encore chargés se replient sous « Afficher N de plus ». */
+const FOLD_FROM = 10;
 
 /** Au-delà, le compte affiché est annoncé sans attendre les résultats typés. */
 const PROVISIONAL_COUNT_MS = 800;
@@ -41,6 +50,8 @@ const PROVISIONAL_COUNT_MS = 800;
 export interface BodyPalette {
   /** Reflète la sélection courante (état actif + libellé du déclencheur). */
   setActive(name: string | null): void;
+  /** Un monde demandé qui n'est pas encore dans la scène : le déclencheur le nomme tout de suite. */
+  setPending(name: string): void;
   /**
    * Entrées que l'on ne peut PAS cibler à la date courante : une sonde hors de la couverture
    * de son fichier Horizons (avant son lancement, au-delà de sa solution de trajectoire), un
@@ -94,26 +105,36 @@ export function paletteBodyNames(
   return names;
 }
 
-/** Corps éligibles à la palette, avec leur bouton `#orbit-{nom}`. */
-function collectEntries(): PaletteEntry[] {
-  const entries: PaletteEntry[] = [];
-  for (const name of paletteBodyNames()) {
-    const cfg = BODY_CONFIGS.get(name);
-    if (!cfg) continue;
+/** Le parent de chaque lune, lu dans l'imbrication du catalogue. */
+function paletteWorlds(): ListedWorld[] {
+  const parents = new Map<string, string | null>();
+  forEachBody(CELESTIAL_CONFIG, ({ name, parentName }) =>
+    parents.set(name, parentName)
+  );
+  return paletteBodyNames().map((name) => ({
+    name,
+    kind: BODY_CONFIGS.get(name)!.kind,
+    parent: parents.get(name) ?? null,
+  }));
+}
 
-    const label = bodyDisplayName(name);
-    const accent = hexToRgbTriplet(bodyAccentColor(cfg, name));
+function accentOf({ name, kind, color }: Omit<PaletteEntry, 'button'>): string {
+  const cfg = BODY_CONFIGS.get(name) ?? { kind, orbitalColor: color ?? 0 };
+  return hexToRgbTriplet(bodyAccentColor(cfg, name));
+}
 
-    const button = document.createElement('button');
-    button.id = `orbit-${name}`;
-    button.type = 'button';
-    button.className = 'palette-item';
-    button.setAttribute('role', 'option');
-    button.setAttribute('aria-selected', 'false');
-    button.style.setProperty('--body-rgb', accent);
-    entries.push({ name, label, kind: cfg.kind, accent, button });
-  }
-  return entries;
+/** Une entrée de la palette, avec son bouton `#orbit-{nom}`. */
+function createEntry(world: ListedWorld & { color?: number }): PaletteEntry {
+  const button = document.createElement('button');
+  button.id = `orbit-${world.name}`;
+  button.type = 'button';
+  button.className = 'palette-item';
+  button.setAttribute('role', 'option');
+  button.setAttribute('aria-selected', 'false');
+  const entry = { ...world, label: bodyDisplayName(world.name), button };
+  button.style.setProperty('--body-rgb', accentOf(entry));
+  fillButton(entry);
+  return entry;
 }
 
 function kindTag(kind: BodyKind): string {
@@ -172,47 +193,105 @@ export function setupBodyPalette(
   if (!panel || !trigger || !input || !results) {
     return {
       setActive: () => {},
+      setPending: () => {},
       setUnavailable: () => {},
       setSearchContext: () => {},
       close: () => {},
     };
   }
 
-  const entries = collectEntries();
-  const byName = new Map(entries.map((entry) => [entry.name, entry]));
+  const entries: PaletteEntry[] = [];
+  const byName = new Map<string, PaletteEntry>();
   let open = false;
   let highlighted = -1;
 
-  // Structure construite UNE fois : titres de groupe + tous les boutons `#orbit-{name}`
-  // vivent en permanence dans le DOM (contrat des tests + état actif observable). Le filtre
-  // de recherche ne fait que basculer leur visibilité — jamais recréer le DOM.
-  const groupTitles: HTMLElement[] = [];
+  // Titres de groupe et boutons `#orbit-{name}` vivent en permanence dans le DOM (contrat des
+  // tests + état actif observable). Le filtre de recherche ne fait que basculer leur visibilité ;
+  // la structure ne change que lorsque des mondes s'ajoutent.
+  interface PaletteGroup extends ListedGroup<PaletteEntry> {
+    readonly title: HTMLElement;
+    readonly more: HTMLButtonElement;
+  }
+  let groups: PaletteGroup[] = [];
+  const unfolded = new Set<string>();
+  const bodiesEl = document.createElement('div');
+  bodiesEl.className = 'palette-bodies';
   const emptyEl = document.createElement('p');
   emptyEl.className = 'palette-empty';
   emptyEl.hidden = true;
 
-  for (const group of GROUPS) {
-    const groupEntries = entries.filter((entry) => group.kinds.has(entry.kind));
-    if (groupEntries.length === 0) continue;
-    const title = document.createElement('div');
-    title.className = 'palette-group-title';
-    title.dataset['group'] = group.key;
-    title.textContent = t(group.key);
-    results.append(title);
-    groupTitles.push(title);
-    for (const entry of groupEntries) {
-      entry.button.dataset['group'] = group.key;
-      fillButton(entry);
-      results.append(entry.button);
+  const addWorlds = (
+    worlds: readonly (ListedWorld & { color?: number })[]
+  ): void => {
+    for (const world of worlds) {
+      if (byName.has(world.name)) continue;
+      const entry = createEntry(world);
+      entries.push(entry);
+      byName.set(world.name, entry);
     }
-  }
+    groups = groupWorlds(entries).map((group) => {
+      const title = document.createElement('div');
+      title.className = 'palette-group-title';
+      title.dataset['group'] = group.id;
+      title.textContent = groupTitle(group);
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.id = `palette-more-${group.id}`;
+      more.className = 'palette-item palette-more';
+      more.setAttribute('role', 'option');
+      more.setAttribute('aria-selected', 'false');
+      more.hidden = true;
+      return { ...group, title, more };
+    });
+    bodiesEl.replaceChildren(
+      ...groups.flatMap(({ title, rows, more }) => [
+        title,
+        ...rows.map(({ button }) => button),
+        more,
+      ])
+    );
+  };
+  addWorlds(paletteWorlds());
+  results.append(bodiesEl);
+
+  /** Les mondes que le démarrage n'a pas chargés, à la première ouverture : la liste les nomme, les choisir les fait venir. */
+  let lateAsked = false;
+  const listLateWorlds = (): void => {
+    if (lateAsked) return;
+    lateAsked = true;
+    void lateWorldsModule().then(
+      ({ lateWorldRows }) => {
+        const rows = lateWorldRows();
+        if (rows.length === 0) return;
+        addWorlds(
+          rows.map(({ id, kind, parent, color }) => ({
+            name: id,
+            kind,
+            parent,
+            color: Number(color),
+          }))
+        );
+        render(input.value);
+      },
+      () => {
+        lateAsked = false; // le lien a lâché : la prochaine ouverture réessaie
+      }
+    );
+  };
+  // Un monde arrivé sans passer par cette liste (visite, lien) y prend sa place.
+  onWorldsJoined(() => {
+    addWorlds(paletteWorlds());
+    if (open) render(input.value);
+  });
+
   // Les résultats typés (lieux, missions, instruments, survols), sous les corps, reconstruits à
   // chaque requête : leur nombre et leur contenu changent, à la différence des corps.
   const typedEl = document.createElement('div');
   typedEl.className = 'palette-typed';
   results.append(typedEl, emptyEl);
 
-  let lastVisible: PaletteEntry[] = [];
+  let bodyItems: NavItem[] = [];
+  let matching = 0;
   let typedItems: NavItem[] = [];
   let searchContext: SearchContext | null = null;
   /** Numéro de la dernière requête : une réponse plus ancienne arrivée après est ignorée. */
@@ -228,39 +307,54 @@ export function setupBodyPalette(
   let announcedCount: number | null = null;
   let countDue = false;
 
-  const bodyItems = (): NavItem[] =>
-    lastVisible.map((entry) => ({
-      button: entry.button,
-      activate: () => {
-        if (!unavailable.has(entry.name)) onSelect(entry.name);
-      },
-    }));
-  const navItems = (): NavItem[] => [...bodyItems(), ...typedItems];
+  const navItems = (): NavItem[] => [...bodyItems, ...typedItems];
 
-  const render = (query: string): void => {
-    const visible: PaletteEntry[] = [];
-
-    for (const entry of entries) {
-      const match = matchesQuery(entry.label, query);
-      entry.button.hidden = !match;
-      if (match) visible.push(entry);
-    }
-    // Un titre de groupe n'apparaît que si au moins une de ses entrées est visible.
-    for (const title of groupTitles) {
-      const key = title.dataset['group'];
-      title.hidden = !visible.some(
-        (entry) => entry.button.dataset['group'] === key
-      );
+  /** `keep` : la ligne surlignée le reste (« Afficher N de plus » laisse la place au premier monde montré). */
+  const render = (query: string, keep = -1): void => {
+    bodyItems = [];
+    matching = 0;
+    for (const { id, rows, title, more } of groups) {
+      const pending = rows.filter(({ name }) => !worldReady(name));
+      const folded =
+        query.trim() === '' && pending.length >= FOLD_FROM && !unfolded.has(id);
+      let shown = 0;
+      for (const { name, label, button } of rows) {
+        const match =
+          matchesQuery(label, query) && !(folded && !worldReady(name));
+        button.hidden = !match;
+        if (!match) continue;
+        shown++;
+        bodyItems.push({
+          button,
+          activate: () => {
+            if (!unavailable.has(name)) onSelect(name);
+          },
+        });
+      }
+      matching += shown + (folded ? pending.length : 0);
+      more.hidden = !folded;
+      if (folded) {
+        more.textContent = t('nav.showMore', { count: pending.length });
+        bodyItems.push({ button: more, activate: () => unfold(id, more) });
+      }
+      // Un titre de groupe n'apparaît que si au moins une de ses entrées est visible.
+      title.hidden = shown === 0 && !folded;
     }
     emptyEl.textContent = t('nav.noMatch');
     // Le vide se dit d'abord sur les corps ; `refreshTyped` le corrige quand les résultats
     // typés arrivent (« aucun corps » ne veut plus dire « aucun résultat »).
-    emptyEl.hidden = visible.length > 0 || typedItems.length > 0;
+    emptyEl.hidden = matching > 0 || typedItems.length > 0;
 
-    highlighted = -1;
-    lastVisible = visible;
+    highlighted = keep;
     syncHighlight();
     void refreshTyped(query);
+  };
+
+  const unfold = (id: string, more: HTMLButtonElement): void => {
+    const at = navItems().findIndex(({ button }) => button === more);
+    unfolded.add(id);
+    render(input.value, highlighted < 0 ? -1 : at);
+    input.focus({ preventScroll: true });
   };
 
   /** Les résultats typés de la requête, chargés à la PREMIÈRE frappe utile avec leur morceau. */
@@ -289,12 +383,12 @@ export function setupBodyPalette(
       search && searchContext
         ? search.renderHits(typedEl, hits, searchContext, unavailable)
         : [];
-    emptyEl.hidden = lastVisible.length + typedItems.length > 0;
+    emptyEl.hidden = matching + typedItems.length > 0;
     syncHighlight();
     // Seule une FRAPPE annonce : un changement de langue ou de date redessine sans parler.
     if (countDue && (search || hadTyped || announcedCount === null)) {
       window.clearTimeout(countTimer);
-      const total = lastVisible.length + typedItems.length;
+      const total = matching + typedItems.length;
       if (total !== announcedCount) announceResults(total);
       announcedCount = total;
       countDue = false;
@@ -331,6 +425,7 @@ export function setupBodyPalette(
     if (open) {
       input.value = '';
       render('');
+      listLateWorlds();
       // Focus après affichage (sinon le focus est ignoré sur un élément caché).
       // Au doigt, le clavier virtuel couvrirait la moitié de la liste dès l'ouverture, et le
       // visiteur voulait d'abord PARCOURIR (signalé le 2026-10-23). `inputmode="none"` garde le
@@ -380,7 +475,7 @@ export function setupBodyPalette(
     if (!searchContext || input.value.trim().length < 2) {
       countDue = false;
       render(input.value);
-      announceResults(lastVisible.length);
+      announceResults(matching);
       return;
     }
     // Avec la recherche typée, le compte EXACT vient avec ses résultats (`refreshTyped`) ;
@@ -388,7 +483,7 @@ export function setupBodyPalette(
     countDue = true;
     render(input.value);
     countTimer = window.setTimeout(() => {
-      announcedCount = lastVisible.length + typedItems.length;
+      announcedCount = matching + typedItems.length;
       announceResults(announcedCount);
     }, PROVISIONAL_COUNT_MS);
   });
@@ -431,7 +526,8 @@ export function setupBodyPalette(
   let hinted = '';
   function hint(button: HTMLElement): void {
     const name = button.id.replace('orbit-', '');
-    if (name === hinted || button.classList.contains('palette-hit')) return;
+    if (name === hinted || button.matches('.palette-hit, .palette-more'))
+      return;
     hinted = name;
     onHint?.(name);
   }
@@ -451,8 +547,10 @@ export function setupBodyPalette(
     // Un résultat typé porte son propre geste (`renderTyped`).
     if (!button || button.classList.contains('palette-hit')) return;
     const name = button.id.replace('orbit-', '');
-    if (unavailable.has(name)) return;
-    onSelect(name);
+    // Par le nom, pas par les lignes affichées : elles n'existent qu'une fois la palette ouverte.
+    if (!byName.has(name))
+      bodyItems.find((item) => item.button === button)?.activate();
+    else if (!unavailable.has(name)) onSelect(name);
   });
 
   overviewBtn?.addEventListener('click', () => onSelect('overview'));
@@ -462,10 +560,7 @@ export function setupBodyPalette(
       entry.label = bodyDisplayName(entry.name);
       fillButton(entry);
     }
-    for (const title of groupTitles) {
-      const key = title.dataset['group'];
-      if (key) title.textContent = t(key);
-    }
+    for (const group of groups) group.title.textContent = groupTitle(group);
     render(input.value);
     // Le libellé courant reflète la sélection dans la nouvelle langue.
     if (currentLabel && currentActive && currentActive !== 'overview') {
@@ -477,10 +572,7 @@ export function setupBodyPalette(
   // Mode daltonien basculé : recolore les pastilles déjà créées (couleur figée à la création).
   onAccentChange(() => {
     for (const entry of entries) {
-      entry.accent = hexToRgbTriplet(
-        bodyAccentColor(BODY_CONFIGS.get(entry.name), entry.name)
-      );
-      entry.button.style.setProperty('--body-rgb', entry.accent);
+      entry.button.style.setProperty('--body-rgb', accentOf(entry));
     }
   });
 
@@ -502,6 +594,9 @@ export function setupBodyPalette(
 
   return {
     setActive,
+    setPending: (name) => {
+      if (currentLabel) currentLabel.textContent = `${bodyDisplayName(name)}…`;
+    },
     setUnavailable,
     setSearchContext: (context) => {
       searchContext = context;

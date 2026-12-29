@@ -15,13 +15,17 @@ import { isGravityEligible } from '@/core/labGravityModel';
 import { LAPLACE_SYSTEM } from '@/core/labOrbitModel';
 import { onLocaleChange, t } from '@/i18n';
 import { allBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import type { ObservationActions } from './observationAccess';
 
-const KINDS = new Map(
-  allBodies(CELESTIAL_CONFIG).map(({ name, config }) => [name, config])
+const KINDS = perCatalogue(
+  () =>
+    new Map(
+      allBodies(CELESTIAL_CONFIG).map(({ name, config }) => [name, config])
+    )
 );
 
 export function setupLabBlock(
@@ -60,7 +64,7 @@ export function setupLabBlock(
   let shown: string | null = null;
   const render = (current: string | null): void => {
     shown = current;
-    const cfg = current ? KINDS.get(current) : undefined;
+    const cfg = current ? KINDS().get(current) : undefined;
     if (
       !current ||
       !cfg ||

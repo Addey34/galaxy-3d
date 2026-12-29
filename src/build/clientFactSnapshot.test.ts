@@ -33,7 +33,7 @@ function shippedModules(dir = SRC): string[] {
 
 describe('le relevé des faits côté client (lot 52, piste B)', () => {
   const full = snapshot as unknown as Parameters<typeof clientFactSnapshot>[0];
-  const reduced = clientFactSnapshot(full);
+  const reduced = clientFactSnapshot(full, PUBLISHED_ROTATION_BODIES);
 
   it('chaque corps garde exactement ses rayons publiés', () => {
     const names = Object.keys(full.naifRotation.bodies);

@@ -3,6 +3,7 @@
   "id": "itokawa",
   "targetClass": "asteroid",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Itokawa",

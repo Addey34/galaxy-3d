@@ -241,9 +241,39 @@ jobs:
   # Tests navigateur end-to-end : job SEPARE qui tourne en parallele. Il sert d'ALERTE
   # (un echec signale une regression de cablage) mais ne bloque pas le deploiement, car
   # le rendu WebGL en GPU logiciel CI est lent et parfois capricieux sur les scenarios lourds.
+  # LA PREUVE D'UNE REPETITION (2026-12-29). Une fusion change le numero du commit, pas son ARBRE git : quand une
+  # repetition (`workflow_dispatch`) de cet arbre exact a ete entierement verte, a la premiere tentative, il y a moins de
+  # 24 h, les 17 lots de navigateur ne se rejouent pas, et la porte lit SES resumes. Mesure avant : 25 min de publication
+  # pour rejouer un code identique. Regles : `scripts/lib/rehearsal-proof.mjs`. Au moindre doute (pas de reponse, arbre
+  # different, resume refuse), `run` reste vide et tout est rejoue. `verify` et le build sont TOUJOURS refaits.
+  rehearsal:
+    name: Look for a green rehearsal of this tree
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.proof.outputs.run }}
+      sha: ${{ steps.proof.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, resolved 2026-09-19
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0, resolved 2026-10-23
+        with:
+          node-version: 22
+      - id: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/find-rehearsal.mjs --total 17
+
   e2e-full:
     name: Browser tests (e2e ${{ matrix.shard }}/17)
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: rehearsal
+    # `!cancelled()` : la recherche est sautee sur un `workflow_dispatch`, et une recherche en panne ne dispense de rien.
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.rehearsal.outputs.run == '')) }}
     runs-on: ubuntu-24.04
     # SHARDING. La suite entiere ne tenait PAS dans le budget : mesure du 2026-09-08, elle
     # atteignait 69 tests sur 88 en 35 min avec ZERO echec, puis se faisait couper. C'est la
@@ -463,10 +493,14 @@ jobs:
   # `scripts/lib/release-gate.mjs`, testees dans `src/config/releaseGate.test.ts`.
   release-gate:
     name: Release gate
-    needs: [verify, secret-scan, e2e-full]
+    needs: [verify, secret-scan, rehearsal, e2e-full]
     if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    # `actions: read` : les resumes d'une repetition appartiennent a un AUTRE run.
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, resolved 2026-09-19
         with:
@@ -477,10 +511,12 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, resolved 2026-12-07
         continue-on-error: true
         with:
-          pattern: shard-summary-${{ github.sha }}-*
+          pattern: shard-summary-${{ needs.rehearsal.outputs.sha || github.sha }}-*
           path: summaries
+          run-id: ${{ needs.rehearsal.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Decide whether this exact commit may be published
-        run: node scripts/check-release-gate.mjs --dir summaries --total 17 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --secrets "${{ needs.secret-scan.result }}" --e2e "${{ needs.e2e-full.result }}"
+        run: node scripts/check-release-gate.mjs --dir summaries --total 17 --sha "$GITHUB_SHA" --verify "${{ needs.verify.result }}" --secrets "${{ needs.secret-scan.result }}" --e2e "${{ needs.e2e-full.result }}" --proof-run "${{ needs.rehearsal.outputs.run }}" --proof-sha "${{ needs.rehearsal.outputs.sha }}"
 
   # LA PUBLICATION : le dossier EXACT qualifie par `verify`, apres `release-gate`, et rien d'autre. Permissions
   # minimales (lecture du contenu) ; le secret Cloudflare n'existe que dans l'etape de deploiement, et seulement
@@ -489,7 +525,9 @@ jobs:
   publish:
     name: Publish to Cloudflare Pages
     needs: [verify, release-gate]
-    if: needs.release-gate.result == 'success' && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    # `!cancelled()` et les deux resultats en toutes lettres : sans fonction d'etat, GitHub sauterait ce job des qu'un
+    # ancetre est saute (les lots prouves par une repetition, ou la recherche sur un `workflow_dispatch`).
+    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.release-gate.result == 'success' && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

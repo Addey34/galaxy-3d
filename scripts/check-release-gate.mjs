@@ -5,7 +5,10 @@
  * (journal + `GITHUB_STEP_SUMMARY`) et sort en code 1 si la publication est refusée. Aucun appel réseau ni à
  * `ci:health` : voir `scripts/lib/release-gate.mjs`.
  *
- *   node scripts/check-release-gate.mjs --dir summaries --total 16 --sha <sha> --verify success --secrets success --e2e success
+ *   node scripts/check-release-gate.mjs --dir summaries --total 17 --sha <sha> --verify success --secrets success --e2e success
+ *
+ * `--proof-run` et `--proof-sha` (vides d'ordinaire) : la répétition du même arbre que `scripts/find-rehearsal.mjs` a acceptée. Les
+ * résumés lus sont alors les siens, et les lots de ce run doivent avoir été sautés.
  */
 import {
   appendFileSync,
@@ -65,13 +68,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     process.exit(2);
   }
   const plan = nominalPlan(total).map((s) => s.files);
+  const proofRun = arg('proof-run');
+  const proofSha = arg('proof-sha');
+  const proven = Boolean(proofRun && proofSha);
   const jobBlockers = requiredJobs({
+    proven,
     verify: arg('verify'),
     secrets: arg('secrets'),
     e2e: arg('e2e'),
   });
   const verdict = decide(readSummaries(arg('dir') ?? 'summaries'), {
-    sha,
+    sha: proven ? proofSha : sha,
     total,
     plan,
   });
@@ -80,6 +87,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
 
   const lines = [
     `## Décision de publication : ${verdict.publish ? 'AUTORISÉE' : 'REFUSÉE'}`,
+    ...(proven
+      ? [
+          `Lots de navigateur : ceux de la répétition ${proofRun} (commit ${proofSha}), même arbre git.`,
+        ]
+      : []),
     `Commit ${sha}, ${total} shards. Alerte à ${ENVELOPE_MINUTES * WARN_FRACTION} min et garde-fou à ${ENVELOPE_MINUTES} min : acquis. Blocage à ${ENVELOPE_BLOCK_MINUTES} min : ${ENVELOPE_BLOCK_STATUS}.`,
     ...verdict.blockers.map((b) => `- BLOQUANT : ${b}`),
     ...verdict.warnings.map((w) => `- Alerte : ${w}`),

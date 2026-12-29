@@ -14,8 +14,6 @@
  * rayons, et aucun autre module livré n'importe le relevé, sans quoi il recevrait un objet
  * amputé sans le savoir.
  */
-import { PUBLISHED_ROTATION_BODIES } from '../config/publishedRotationBodies';
-
 type Entry = {
   readonly radiiKm?: readonly number[] | null;
   readonly system?: number | null;
@@ -51,13 +49,21 @@ const withoutTrailingZeros = (value: unknown): unknown => {
   return value.slice(0, length);
 };
 
-export function clientFactSnapshot(snapshot: {
-  naifRotation: {
-    systems?: Record<string, unknown>;
-    bodies: Record<string, Entry>;
-  };
-  articles: Record<string, { readonly shapeOf?: readonly Shape[] }>;
-}): {
+/**
+ * `rotating` : les corps dont la scène applique la rotation publiée (`publishedRotation` de leur fiche). `keep` : les corps servis,
+ * ceux du démarrage ou ceux d'une famille tardive (`src/build/worldsPlugin.ts`).
+ */
+export function clientFactSnapshot(
+  snapshot: {
+    naifRotation: {
+      systems?: Record<string, unknown>;
+      bodies: Record<string, Entry>;
+    };
+    articles: Record<string, { readonly shapeOf?: readonly Shape[] }>;
+  },
+  rotating: readonly string[],
+  keep: (body: string) => boolean = () => true
+): {
   naifRotation: {
     systems: Record<string, unknown>;
     bodies: Record<string, ClientEntry>;
@@ -66,11 +72,12 @@ export function clientFactSnapshot(snapshot: {
 } {
   const bodies: Record<string, ClientEntry> = {};
   for (const [name, entry] of Object.entries(snapshot.naifRotation.bodies))
-    if (Array.isArray(entry.radiiKm))
+    if (Array.isArray(entry.radiiKm) && keep(name))
       bodies[name] = { radiiKm: [...entry.radiiKm] };
   // Les modèles de rotation que la scène applique (`config/datedRotation.ts`), et les arguments de leurs systèmes.
   const systems: Record<string, unknown> = {};
-  for (const name of PUBLISHED_ROTATION_BODIES) {
+  for (const name of rotating) {
+    if (!keep(name)) continue;
     const { system, rotation } = snapshot.naifRotation.bodies[name] ?? {};
     if (!rotation) throw new Error(`relevé : aucun modèle pour ${name}`);
     // Un terme nul ou absent se lit pareil (`core/iauPole.ts`) : ces modèles partent au démarrage, sans leurs zéros.
@@ -89,8 +96,9 @@ export function clientFactSnapshot(snapshot: {
     if (angles) systems[String(system)] = angles;
   }
   const articles: Record<string, { shapeOf: Shape[] }> = {};
-  for (const [id, { shapeOf }] of Object.entries(snapshot.articles))
-    if (shapeOf)
+  for (const [id, { shapeOf: all }] of Object.entries(snapshot.articles)) {
+    const shapeOf = all?.filter(({ body }) => keep(body));
+    if (shapeOf?.length)
       articles[id] = {
         shapeOf: shapeOf.map(
           ({
@@ -124,5 +132,6 @@ export function clientFactSnapshot(snapshot: {
           })
         ),
       };
+  }
   return { naifRotation: { systems, bodies }, articles };
 }

@@ -20,6 +20,7 @@ import type { OrbitalMechanics } from '@/core/OrbitalMechanics';
 import type { PlanetNavigation } from './planetNav';
 import type { LocalizedText } from '@/types';
 import {
+  tourBodies,
   runTour,
   type CraftApproachOutcome,
   type CraftApproachStart,
@@ -38,6 +39,7 @@ import {
 import { resolveEventDate } from '@/config/tourEvents';
 import tourCatalogue from 'virtual:tour-catalogue';
 import { loadTourScript } from '@/registry/tours/lazy';
+import { ensureWorlds } from '@/config/worldsOnDemand';
 import { createIntentLoader } from '@/core/intentLoader';
 import { announceLoadFailure } from './loadFailure';
 import { getAnnouncer } from './announcer';
@@ -572,7 +574,13 @@ export function setupTourPlayer(
    * une résolution tardive ne démarre jamais une visite que le visiteur a remplacée ou que la
    * fermeture de l'interface a annulée. Un refus n'est pas mis en cache : le clic suivant réessaie.
    */
-  const loader = createIntentLoader(loadTourScript);
+  const loader = createIntentLoader(async (id: string) => {
+    const script = await loadTourScript(id);
+    // Les mondes de la visite d'abord : une étape vole et mesure aussitôt, sans attendre personne.
+    if (script && !(await ensureWorlds(tourBodies(script))))
+      throw new Error(`visite « ${id} » : un de ses mondes n'est pas arrivé`);
+    return script;
+  });
   const setLoading = (loading: boolean): void => {
     picker.setAttribute('aria-busy', String(loading));
     for (const { btn } of pickerButtons) btn.disabled = loading;

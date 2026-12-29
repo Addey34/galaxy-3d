@@ -413,6 +413,11 @@ export interface BootDynamicChunk {
  */
 export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
+    chunk: 'lateWorlds',
+    reason:
+      "l'index des mondes tardifs et ce qui les fait entrer au catalogue : demandé par `config/worldsOnDemand` à la première ouverture de la palette ou des Réglages, ou pour un nom que le démarrage ne connaît pas (lien direct, visite). Jamais au démarrage ordinaire ; le profil `late-link` le compte.",
+  },
+  {
     chunk: 'hyperionTumble',
     reason:
       "les orientations d'Hypérion pendant ses deux périodes mesurées (2026-12-28), une toutes les six heures : importées par `ui/tumbleBlock` quand la fiche d'Hypérion s'ouvre, pour ce corps seul. Jamais au démarrage.",
@@ -1185,6 +1190,11 @@ export const NON_BOOT_CHUNK_FAMILIES: readonly NonBootChunkFamily[] = [
     reason:
       "les fiches de visites (GAL-TOUR-SCALE-001) : une fiche par visite, quatre langues comprises, téléchargée par `registry/tours/lazy` à l'ouverture de CETTE visite et d'aucune autre. Nommées `tour-<id>` par `chunkFileNames` de `vite.config.ts` ; ajouter une visite est une fiche et une ligne dans `order.json`, donc rien à déclarer ici.",
   },
+  {
+    prefix: 'late-',
+    reason:
+      'les mondes tardifs (`src/build/worldsPlugin.ts`), un paquet par monde `"startup": false` : fiche dans les quatre langues, rotation et fichier de positions, téléchargés par `config/lateWorlds` quand on le choisit. Ajouter un monde est une fiche, donc rien à déclarer ici.',
+  },
 ];
 
 export const CONDITIONAL_START_PROFILES: readonly ConditionalStartProfile[] = [
@@ -1211,6 +1221,13 @@ export const CONDITIONAL_START_PROFILES: readonly ConditionalStartProfile[] = [
     label:
       "ouverture directe d'un corps modélisé (`/bennu/`, `?body=`) : le corps est ciblé dès le démarrage, donc son maillage et le lecteur des modèles de forme partent tout de suite",
     chunks: ['shapeGlb'],
+  },
+  {
+    id: 'late-link',
+    label:
+      "ouverture directe d'un monde tardif (`/himalia/`, `?body=`) : l'index et son paquet entrent au catalogue avant la scène",
+    chunks: ['lateWorlds'],
+    families: ['late-'],
   },
   {
     id: 'worst-case-body',

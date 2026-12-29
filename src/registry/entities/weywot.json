@@ -3,6 +3,12 @@
   "id": "weywot",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Collyer et al. 2026, occultation du 2023-06-22 et images de Hubble"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -141,6 +147,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-26 : son ellipsoïde EST dessiné (config/articleShapes.ts).",
     "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les 18 positions observées que publient Proudfoot et al. 2025. Horizons sert Weywot (120050000), mais d'après 2006 à 2011 seulement : son orbite s'écarte de ces positions de 8 770 km en moyenne et de 23 491 km au pire, contre 248 et 456 pour celle-ci.",
     "facts.axialTilt": "Valeur de TRAVAIL : l'axe et la phase dessinés viennent de `config/articleShapes.ts` (verrouillée, le grand axe vers Quaoar).",
     "rotationSpeed": "Le rendu suit le modèle daté de `config/articleShapes.ts`."

@@ -45,6 +45,17 @@ import {
   stampNow,
   stampOf,
 } from './fact-source-cache.mjs';
+import {
+  JPL_ELEMENTS_URL,
+  JPL_PHYSICAL_URL,
+  meanElements,
+  NSSDCA_MOON_SHEETS,
+  nssdcaMoonSheet,
+  number,
+  physicalParameters,
+  tableRows,
+} from './lib/moon-tables.mjs';
+import { planetMoons } from './lib/planet-moons.mjs';
 
 const OFFLINE = process.argv.includes('--offline');
 const OUT = 'src/config/factSources.snapshot.json';
@@ -174,12 +185,6 @@ const htmlLines = (html) =>
     .split('\n')
     .map((line) => line.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
-
-const number = (raw) => {
-  const value = Number(String(raw).replace(/,/g, '').replace(/\*$/, ''));
-  if (!Number.isFinite(value)) throw new Error(`nombre illisible : ${raw}`);
-  return value;
-};
 
 // ── NASA NSSDCA : fiches par corps ───────────────────────────────────────────────────────────
 
@@ -501,62 +506,36 @@ function winds(lines) {
  * période, dont la colonne P est anomalistique (Io : 1,7627 j contre 1,7691 j sidéraux).
  */
 async function nssdcaSatellites() {
-  const sheets = {
-    'joviansatfact.html': {
-      amalthea: 'Amalthea (V)',
-      io: 'Io (I)',
-      europa: 'Europa (II)',
-      ganymede: 'Ganymede (III)',
-      callisto: 'Callisto (IV)',
-    },
-    'saturniansatfact.html': {
-      mimas: 'Mimas (SI)',
-      enceladus: 'Enceladus (SII)',
-      tethys: 'Tethys (SIII)',
-      dione: 'Dione (SIV)',
-      rhea: 'Rhea (SV)',
-      titan: 'Titan (SVI)',
-      hyperion: 'Hyperion (VII)',
-      iapetus: 'Iapetus (VIII)',
-    },
-    'uraniansatfact.html': {
-      miranda: 'Miranda (UV)',
-      ariel: 'Ariel (UI)',
-      umbriel: 'Umbriel (UII)',
-      titania: 'Titania (UIII)',
-      oberon: 'Oberon (UIV)',
-    },
-    'neptuniansatfact.html': {
-      triton: 'Triton (NI)',
-      proteus: 'Proteus (NVIII)',
-      nereid: 'Nereid (NII)',
-    },
-  };
   const out = {};
-  for (const [file, moons] of Object.entries(sheets)) {
-    const response = await get(`${NSSDCA_BASE}${file}`);
+  const measured = physicalParameters((await get(JPL_PHYSICAL_URL)).text).moons;
+  for (const [planet, url] of Object.entries(NSSDCA_MOON_SHEETS)) {
+    const response = await get(url);
     const lines = htmlLines(response.text);
-    const orbital = lines.findIndex((l) => l.startsWith('Orbital parameters'));
-    if (orbital < 0) throw new Error(`section orbitale introuvable : ${file}`);
     const updated = lastUpdated(lines);
     // Ces fiches ne publient AUCUNE température, et c'est ce qu'une vingtaine de fiches de
     // corps citent comme raison de n'en afficher aucune. Une raison qui parle d'une source
     // doit être vérifiée CONTRE la source, sinon c'est une affirmation de plus.
     const publishesTemperature = lines.some((l) => /temperature/i.test(l));
-    const bulk = lines.findIndex((l) => /^Bulk parameters/.test(l));
-    for (const [body, label] of Object.entries(moons)) {
-      const at = lines.indexOf(label, orbital);
-      if (at < 0) throw new Error(`${label} introuvable dans ${file}`);
-      const rotation = lines[at + 4];
-      out[body] = {
-        url: `${NSSDCA_BASE}${file}`,
+    const sheet = nssdcaMoonSheet(response.text);
+    for (const { id, parent, name } of planetMoons()) {
+      const row = parent === planet ? sheet.get(name) : undefined;
+      if (row?.siderealOrbitDays === undefined) continue;
+      out[id] = {
+        url,
         retrieved: response.retrieved,
         updated,
         publishesTemperature,
-        semiMajorAxisKm: number(lines[at + 1]) * 1000,
-        siderealOrbitDays: number(lines[at + 3].replace(/R$/, '')),
-        rotation: rotation === 'S' || rotation === 'C' ? rotation : null,
-        visualGeometricAlbedo: bulkAlbedo(lines, bulk, orbital, label, file),
+        semiMajorAxisKm: row.semiMajorAxisKm,
+        siderealOrbitDays: row.siderealOrbitDays,
+        rotation: row.rotation,
+        ...(row.rotationDays ? { rotationDays: row.rotationDays } : {}),
+        // Le rayon d'ici ne sert qu'aux lunes que la table du JPL ne mesure pas.
+        ...(measured.get(name)?.meanRadiusKm || row.radiiKm.length === 0
+          ? {}
+          : { radiiKm: row.radiiKm }),
+        ...(row.visualGeometricAlbedo
+          ? { visualGeometricAlbedo: row.visualGeometricAlbedo }
+          : {}),
       };
     }
   }
@@ -590,37 +569,6 @@ async function nssdcaSatellites() {
     };
   });
   return out;
-}
-
-/**
- * L'ALBÉDO GÉOMÉTRIQUE VISUEL d'un satellite, dernière cellule de sa ligne dans la table « Bulk
- * parameters » (2026-10-07). La ligne y porte le nom SANS la lettre de la planète (« Enceladus
- * (II) » contre « Enceladus (SII) » dans la table orbitale), et pas toujours quatre cellules :
- * Protée et Néréide n'ont pas de densité. On prend donc les cellules jusqu'à la ligne suivante,
- * au moins trois, et la dernière doit être un albédo. Une valeur DOUBLE est gardée telle quelle,
- * `value: null` : « 0.05 / 0.5 » pour Japet, dont les deux faces diffèrent d'un facteur dix, et
- * qu'aucun nombre unique ne décrit.
- */
-function bulkAlbedo(lines, bulk, orbital, label, file) {
-  if (bulk < 0)
-    throw new Error(`table « Bulk parameters » introuvable : ${file}`);
-  const name = label.split(' (')[0];
-  const at = lines.findIndex(
-    (l, i) => i > bulk && i < orbital && l.startsWith(`${name} (`)
-  );
-  if (at < 0)
-    throw new Error(`${name} absent de la table « Bulk parameters » : ${file}`);
-  const cells = [];
-  for (let i = at + 1; i < orbital; i++) {
-    if (/^[A-Z][a-z]|^S\//.test(lines[i])) break;
-    cells.push(lines[i]);
-  }
-  const raw = cells.at(-1);
-  if (cells.length < 3 || !/^\d*\.\d+( \/ \d*\.\d+)?$/.test(raw ?? ''))
-    throw new Error(
-      `${name} : albédo illisible (${cells.join(' | ')}) dans ${file}`
-    );
-  return { value: raw.includes('/') ? null : number(raw), raw };
 }
 
 /**
@@ -673,114 +621,45 @@ async function plutoSmallMoons() {
 
 // ── JPL SSD : satellites ─────────────────────────────────────────────────────────────────────
 
-/** Lignes d'un tableau HTML, cellules nettoyées ; tolère les `<tr>` jamais refermés. */
-function tableRows(html) {
-  return html
-    .split(/<tr[^>]*>/)
-    .slice(1)
-    .map((chunk) =>
-      [...chunk.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map((m) =>
-        decode(m[1].replace(/<[^>]*>/g, ' '))
-          .replace(/\s+/g, ' ')
-          .trim()
-      )
-    );
-}
-
-const JPL_NAME = {
-  moon: 'Moon',
-  phobos: 'Phobos',
-  deimos: 'Deimos',
-  amalthea: 'Amalthea',
-  io: 'Io',
-  europa: 'Europa',
-  ganymede: 'Ganymede',
-  callisto: 'Callisto',
-  mimas: 'Mimas',
-  enceladus: 'Enceladus',
-  tethys: 'Tethys',
-  dione: 'Dione',
-  rhea: 'Rhea',
-  titan: 'Titan',
-  hyperion: 'Hyperion',
-  iapetus: 'Iapetus',
-  miranda: 'Miranda',
-  ariel: 'Ariel',
-  umbriel: 'Umbriel',
-  titania: 'Titania',
-  oberon: 'Oberon',
-  triton: 'Triton',
-  nereid: 'Nereid',
-  proteus: 'Proteus',
-  charon: 'Charon',
-  nix: 'Nix',
-  hydra: 'Hydra',
-  kerberos: 'Kerberos',
-  styx: 'Styx',
-};
-
-/** « 5959.91547 0.00135 JUP365 » → valeur, incertitude, étiquette (n/a → null). */
-function valueCell(cell) {
-  const [value, sigma] = cell.split(' ');
-  // Sans GM publié, la cellule porte « n/a PLU060 » : l'étiquette d'éphéméride n'est pas une
-  // incertitude.
-  const parse = (s) =>
-    s === undefined || !/^-?[\d.]+(e-?\d+)?$/i.test(s) ? null : number(s);
-  return { value: parse(value), sigma: parse(sigma) };
+/** Les lunes du catalogue présentes dans une table, sous leur clé, dans l'ordre de la table. */
+function ofCatalogue(table) {
+  const keys = new Map(planetMoons().map(({ id, name }) => [name, id]));
+  return Object.fromEntries(
+    [...table]
+      .filter(([name]) => keys.has(name))
+      .map(([name, row]) => [keys.get(name), row])
+  );
 }
 
 async function jplSatellites() {
-  const physUrl = 'https://ssd.jpl.nasa.gov/sats/phys_par/';
-  const elemUrl = 'https://ssd.jpl.nasa.gov/sats/elem/';
-  const phys = {};
-  const physResponse = await get(physUrl);
-  const physRows = tableRows(physResponse.text);
+  const physResponse = await get(JPL_PHYSICAL_URL);
   // Les intitulés de la table, pour la même raison que ci-dessus : les quatre petites lunes de
   // Pluton n'ont pas de fiche NSSDCA, leurs chiffres viennent d'ici, et leur fiche dit qu'on
   // n'y trouve pas de température.
-  const physColumns = physRows.find((cells) => cells.length >= 6) ?? [];
-  for (const cells of physRows) {
-    const body = Object.keys(JPL_NAME).find((k) => JPL_NAME[k] === cells[1]);
-    if (!body || cells.length < 6) continue;
-    const gm = valueCell(cells[3]);
-    const radius = valueCell(cells[4]);
-    phys[body] = {
-      gmKm3s2: gm.value,
-      gmSigma: gm.sigma,
-      meanRadiusKm: radius.value,
-      meanRadiusSigma: radius.sigma,
-      ephemeris: cells[3].split(' ').pop(),
-    };
-  }
-  const elem = {};
-  const elemResponse = await get(elemUrl);
-  for (const cells of tableRows(elemResponse.text)) {
-    // Colonnes : ID, planète, satellite, code, éphéméride, repère, époque, a, e, ω, M, i, nœud, P.
-    const body = Object.keys(JPL_NAME).find((k) => JPL_NAME[k] === cells[2]);
-    // Première ligne rencontrée seulement : la page répète certains satellites plus bas.
-    if (!body || elem[body] || cells.length < 14) continue;
-    elem[body] = {
-      frame: cells[5],
-      epoch: cells[6],
-      semiMajorAxisKm: number(cells[7]),
-      periodDays: number(cells[13]),
-    };
-  }
-  for (const body of Object.keys(JPL_NAME)) {
-    if (!phys[body]) throw new Error(`JPL phys_par : ${body} introuvable`);
-    if (!elem[body]) throw new Error(`JPL elem : ${body} introuvable`);
-  }
+  const { columns, moons } = physicalParameters(physResponse.text);
+  const elemResponse = await get(JPL_ELEMENTS_URL);
+  const elem = ofCatalogue(meanElements(elemResponse.text));
+  // Une lune sans taille mesurée manque à la première table ; aucune ne manque à la seconde.
+  for (const { id } of planetMoons())
+    if (!elem[id]) throw new Error(`JPL elem : ${id} introuvable`);
   return {
     physicalParameters: {
-      url: physUrl,
+      url: JPL_PHYSICAL_URL,
       retrieved: physResponse.retrieved,
-      columns: physColumns,
-      bodies: phys,
+      columns,
+      bodies: ofCatalogue(moons),
     },
     meanElements: {
-      url: elemUrl,
+      url: JPL_ELEMENTS_URL,
       retrieved: elemResponse.retrieved,
-      bodies: elem,
+      bodies: Object.fromEntries(
+        Object.entries(elem).map(
+          ([id, { frame, epoch, semiMajorAxisKm, periodDays }]) => [
+            id,
+            { frame, epoch, semiMajorAxisKm, periodDays },
+          ]
+        )
+      ),
     },
   };
 }
@@ -2965,21 +2844,33 @@ async function horizonsObjectData() {
   return out;
 }
 
-const sections = {
-  nssdca: await nssdca(),
-  nssdcaSatellites: await nssdcaSatellites(),
-  jplSatellites: await jplSatellites(),
-  naifRotation: await naifRotation(),
-  satelliteEphemerides: await satelliteEphemerides(),
-  nasaScienceBodies: await nasaScienceBodies(),
-  nasaMoonCounts: await nasaMoonCounts(),
-  sbdb: await sbdb(),
-  sbdbInterstellar: await sbdbInterstellar(),
-  nssdcaMasterCatalog: await nssdcaMasterCatalog(),
-  horizonsObjectData: await horizonsObjectData(),
-  articles: await articles(),
-  nssdcaDefinitions: await nssdcaDefinitions(),
+const READERS = {
+  nssdca,
+  nssdcaSatellites,
+  jplSatellites,
+  naifRotation,
+  satelliteEphemerides,
+  nasaScienceBodies,
+  nasaMoonCounts,
+  sbdb,
+  sbdbInterstellar,
+  nssdcaMasterCatalog,
+  horizonsObjectData,
+  articles,
+  nssdcaDefinitions,
 };
+/**
+ * `--sections a,b` : ne relit que celles-ci, et garde les autres telles qu'elles sont, dates comprises. Ajouter une lune ne doit pas
+ * dépendre d'une fiche de sonde que le NSSDCA refuse ce jour-là (Cassini, 2026-12-29).
+ */
+const chosen = process.argv.includes('--sections')
+  ? process.argv[process.argv.indexOf('--sections') + 1].split(',')
+  : Object.keys(READERS);
+for (const name of chosen)
+  if (!READERS[name]) throw new Error(`section inconnue : ${name}`);
+const sections = {};
+for (const [name, read] of Object.entries(READERS))
+  sections[name] = chosen.includes(name) ? await read() : PREVIOUS[name];
 
 /**
  * UNE DATE PAR SECTION, ET ELLE EST DÉRIVÉE DES RÉPONSES, jamais de l'exécution. Une section

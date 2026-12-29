@@ -22,7 +22,7 @@ test.beforeEach(async ({ page, context }) => {
 const ioOrbit = en['settings.row.orbit.aria'].replace('{name}', 'Io');
 
 async function expandMoons(page: import('@playwright/test').Page) {
-  await page.getByRole('button', { name: /^Moons \d+$/ }).click();
+  await page.getByRole('button', { name: /^Moons · Jupiter \d+$/ }).click();
 }
 
 test('le bouton Partager écrit les écarts du tableau et les couches actives', async ({

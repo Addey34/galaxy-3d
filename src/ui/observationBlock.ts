@@ -31,6 +31,7 @@ import {
 } from '@/core/observationLinks';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import { craftModelById, CRAFT_MODELS } from '@/config/craftModels';
 import { CAMERA_SETTINGS } from '@/config/engine';
 import { SEEN_FROM_PROBE, seenSideDay, seenSidePass } from '@/config/seenSide';
@@ -59,14 +60,8 @@ const PHASES = Object.fromEntries(
     })),
   ])
 );
-const PARENTS = new Map(
-  [...allBodies(CELESTIAL_CONFIG)].map((b) => [b.name, b.parentName])
-);
-const EXTENTS = new Map(
-  [...allBodies(CELESTIAL_CONFIG)].map((b) => [
-    b.name,
-    b.config.model?.extentRatio ?? 1,
-  ])
+const bodies = perCatalogue(
+  () => new Map(allBodies(CELESTIAL_CONFIG).map((b) => [b.name, b]))
 );
 const CRAFT = CRAFT_MODELS.map((m) => ({ id: m.id, targets: m.targets }));
 
@@ -124,7 +119,11 @@ export function setupObservationBlock(
   const seenOf = (body: string): ObservationData['seen'] => {
     const day = seenSideDay(body);
     return day
-      ? { day, parent: PARENTS.get(body) ?? null, at: seenSidePass(body) }
+      ? {
+          day,
+          parent: bodies().get(body)?.parentName ?? null,
+          at: seenSidePass(body),
+        }
       : null;
   };
 
@@ -216,7 +215,7 @@ export function setupObservationBlock(
       camera.viewFromBody(from);
       // Le champ de repos, pas celui du zoom optique : ce que le visiteur a grossi reste grossi.
       const { focusFov } = CAMERA_SETTINGS;
-      const extent = EXTENTS.get(body) ?? 1;
+      const extent = bodies().get(body)?.config.model?.extentRatio ?? 1;
       camera.viewAtRadii(
         body,
         seenRadii(extent, focusFov, camera.camera.aspect)

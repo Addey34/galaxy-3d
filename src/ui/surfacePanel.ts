@@ -18,6 +18,7 @@ import { showsFarBase } from '@/core/farBase';
 import type { PublicAPI } from '@/SolarSystemApp';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import { STORAGE_KEYS } from '@/config/storageKeys';
 import { BOOT_QUALITY_PROFILE } from '@/config/engine';
 import { classifyTemporal, temporalCategoryLabelKey } from '@/core/temporal';
@@ -129,11 +130,14 @@ export interface SurfacePanelHandle {
 }
 
 export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
-  const radiiKm = new Map<string, number>();
-  for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG)) {
-    const km = cfg.realData?.radiusKm;
-    if (km) radiiKm.set(name, km);
-  }
+  const radiiKm = perCatalogue(() => {
+    const radii = new Map<string, number>();
+    for (const [name, cfg] of flattenBodies(CELESTIAL_CONFIG)) {
+      const km = cfg.realData?.radiusKm;
+      if (km) radii.set(name, km);
+    }
+    return radii;
+  });
 
   // ── Réglage ────────────────────────────────────────────────────────────────────────────
   const wrapper = document.createElement('label');
@@ -730,7 +734,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       return;
     }
     const body = api.sceneSystem.getBody(name);
-    const radiusKm = radiiKm.get(name);
+    const radiusKm = radiiKm().get(name);
     if (!body || !radiusKm) {
       if (engine?.attachedBody) disable();
       return;

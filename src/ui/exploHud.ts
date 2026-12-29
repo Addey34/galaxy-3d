@@ -20,6 +20,7 @@ import type { CameraSystem } from '@/components/systems/CameraSystem';
 import type { SceneSystem } from '@/components/systems/SceneSystem';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import { onLocaleChange } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { bodyAccentTriplet, onAccentChange } from './bodyAccent';
@@ -27,9 +28,9 @@ import { getSceneOverlayRects } from './sceneOverlay';
 import type { LabelSpace } from '@/core/labelSpace';
 import type { PlanetNavigation } from './planetNav';
 
-const BODY_CONFIGS = flattenBodies(CELESTIAL_CONFIG);
+const BODY_CONFIGS = perCatalogue(() => flattenBodies(CELESTIAL_CONFIG));
 function labelRgb(name: string): string {
-  return bodyAccentTriplet(BODY_CONFIGS.get(name), name);
+  return bodyAccentTriplet(BODY_CONFIGS().get(name), name);
 }
 
 /**

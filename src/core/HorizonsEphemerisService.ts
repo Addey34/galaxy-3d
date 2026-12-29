@@ -190,6 +190,10 @@ export interface PrepareOfflineOptions {
 export interface EphemerisLoadOptions {
   /** Ce que la scène demande. Absent = les fichiers entiers, comme avant le lot 17. */
   scene?: SceneWindowRequest;
+  /** Où sont les binaires, relativement au manifeste. Défaut `.` : à côté de lui. */
+  filesFrom?: string;
+  /** Les fichiers de mondes que ce manifeste ne nomme pas (un lien direct vers un monde tardif). */
+  joined?: Readonly<Record<string, HorizonsBodyManifest>>;
   /** Requêtes simultanées. Cf. `utils/concurrency` pour la raison mesurée de cette borne. */
   concurrency?: number;
   /**
@@ -623,6 +627,7 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
   /** Ce que la reprise a besoin de savoir : où sont les fichiers, et avec quelle dynamique. */
   private _pending: {
     manifestUrl: string;
+    filesFrom: string;
     bodyMu: Readonly<Record<string, BodyDynamics>>;
     policy: LoadPolicy;
     /** La dernière demande de scène. `null` : on charge les fichiers entiers. */
@@ -707,6 +712,9 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
    */
   private _inventory: StoreInventory | null = null;
 
+  /** Les fichiers des mondes arrivés après le démarrage (`join`), que le manifeste demandé ne nomme pas. */
+  private readonly _joined: [string, HorizonsBodyManifest][] = [];
+
   /** Cf. `_segmentsOf`. */
   private _segmentIndex: Map<string, string[]> | null = null;
   private _segmentIndexSize = -1;
@@ -765,8 +773,10 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     // ce que demandent les tests et les mesures qui comptent le RÉSEAU.
     const store =
       options.store === undefined ? await EphemerisStore.open() : options.store;
+    service._joined.push(...Object.entries(options.joined ?? {}));
     service._pending = {
       manifestUrl,
+      filesFrom: options.filesFrom ?? '.',
       bodyMu,
       policy,
       scene: options.scene ?? null,
@@ -775,6 +785,34 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     };
     await service._load();
     return service;
+  }
+
+  /**
+   * Des mondes entrés au catalogue après le démarrage (`SolarSystemApp.addWorlds`) : leurs fichiers comptent désormais comme ceux du
+   * manifeste. Rien n'est demandé ici, `ensureCoverage` le fait. `bodyMu` est la table COMPLÈTE du catalogue, ces mondes compris.
+   */
+  join(
+    bodies: Readonly<Record<string, HorizonsBodyManifest>>,
+    bodyMu: Readonly<Record<string, BodyDynamics>>
+  ): void {
+    const known = new Set(this._joined.map(([name]) => name));
+    const fresh = Object.entries(bodies).filter(([name]) => !known.has(name));
+    this._joined.push(...fresh);
+    const pending = this._pending;
+    if (!pending) return;
+    pending.manifest?.entries.push(...fresh);
+    pending.bodyMu = withPublishedDynamics(
+      bodyMu,
+      pending.manifest?.entries ?? []
+    );
+  }
+
+  /**
+   * Les fichiers qu'un appareil préparé tient : ceux de la scène, mondes tardifs OUVERTS compris (`join`). Pas les autres : ils sont
+   * plus de cent, à près de 900 Ko chacun, et leur paquet n'est pas sur l'appareil non plus.
+   */
+  private _offlineEntries(): [string, HorizonsBodyManifest][] {
+    return this._pending?.manifest?.entries ?? [];
   }
 
   /** Ce que le chargement a obtenu, et ce qui manque. */
@@ -910,7 +948,7 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
   async offlineState(): Promise<OfflineState> {
     await this.whenStored();
     const pending = this._pending;
-    const entries = pending?.manifest?.entries ?? [];
+    const entries = this._offlineEntries();
     const declaredBytes = entries.reduce(
       (total, [, manifest]) =>
         total + fileByteLength(HorizonsEphemerisService._grid(manifest)),
@@ -970,7 +1008,8 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     const pending = this._pending;
     if (!pending?.store || !pending.manifest) return this.offlineState();
     const { store, manifest, policy } = pending;
-    const { baseUrl, entries, raw } = manifest;
+    const { baseUrl, raw } = manifest;
+    const entries = this._offlineEntries();
     await store.writeManifest(raw);
 
     const inventory = await store.inventory();
@@ -1290,7 +1329,12 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
 
     if (!pending.manifest) {
       try {
-        const fetched = await fetchManifest(pending.manifestUrl, pending.store);
+        const fetched = await fetchManifest(
+          pending.manifestUrl,
+          pending.store,
+          pending.filesFrom
+        );
+        fetched.entries.push(...this._joined);
         pending.manifest = fetched;
         pending.bodyMu = withPublishedDynamics(pending.bodyMu, fetched.entries);
         // Entretien du magasin, HORS du chemin de chargement : ranger la copie hors ligne du
@@ -1298,14 +1342,19 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
         // leur contenu, donc une régénération laisse des entrées jamais relues).
         const store = pending.store;
         if (store && fetched.housekeeping && isManifest(fetched.raw)) {
-          const keep = new Set(
-            Object.values(fetched.raw.bodies).map((body) => body.file)
-          );
           const raw = fetched.raw;
+          const keep = new Set(fetched.entries.map(([, body]) => body.file));
+          // Le manifeste du démarrage ne nomme pas les mondes tardifs : leurs fichiers, téléchargés
+          // en les visitant ou en préparant le hors ligne, ne sont pas des restes.
+          const named = new Set(fetched.entries.map(([name]) => name));
+          const isLeftover = (file: string): boolean => {
+            const [owner = ''] = file.split('.');
+            return named.has(owner) || named.has(owner.split('--')[0]!);
+          };
           this._storing = this._storing.then(() =>
             store
               .writeManifest(raw)
-              .then(() => store.prune(keep))
+              .then(() => store.prune(keep, isLeftover))
               .catch(() => 0)
           );
         }
@@ -1849,7 +1898,8 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
  */
 async function fetchManifest(
   manifestUrl: string,
-  store: EphemerisStore | null
+  store: EphemerisStore | null,
+  filesFrom: string
 ): Promise<{
   entries: [string, HorizonsBodyManifest][];
   baseUrl: URL;
@@ -1889,7 +1939,7 @@ async function fetchManifest(
 
   return {
     entries: Object.entries(raw.bodies),
-    baseUrl: new URL('.', manifestAbsoluteUrl),
+    baseUrl: new URL(filesFrom, manifestAbsoluteUrl),
     raw,
     // Le rangement du manifeste et la purge sont de l'ENTRETIEN, pas du chargement : ils
     // partent en tâche de fond (cf. `_store`). Les attendre ici figeait le démarrage sur une

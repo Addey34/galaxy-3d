@@ -24,6 +24,7 @@
 import { writeFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { createServer } from 'vite';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 /** Chaque schéma : module source, fonction qui sérialise, fichier écrit. */
 const SCHEMAS = [
@@ -50,7 +51,7 @@ if (selected.length === 0) {
 }
 
 const server = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   appType: 'custom',
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@': resolve(process.cwd(), 'src') } },

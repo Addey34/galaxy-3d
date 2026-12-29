@@ -3,6 +3,11 @@
   "id": "eurybates",
   "targetClass": "asteroid",
   "source": "small-body",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "elements": {
     "displayName": {
       "en": "Eurybates",
@@ -92,6 +97,7 @@
     }
   },
   "notes": {
+    "shapeModel": "Modèle convexe publié sans son maillage ; ses trois dimensions sont dessinées depuis le 2026-12-29 (config/articleShapes.ts).",
     "facts.axialTilt": "L'article (Mottola et al. 2023) imprime 158 degrés, mais c'est l'angle de l'autre axe possible, celui qu'il écarte (140°, −60° en écliptique) : son axe retenu, 320°, −60°, repris par le noyau de la mission en 2026, fait 142 degrés avec la normale de l'orbite du JPL. Même calcul, Orus et Leucus retombent sur les valeurs imprimées (`articleShapes.test.ts`).",
     "facts.radiusKm": "Diamètre de la boule de même surface que le modèle convexe de l'article ; le dessin suit ses trois dimensions (`config/articleShapes.ts`). REMPLACE le 2026-12-29 le diamètre infrarouge de la SBDB (NEOWISE, Grav et al. 2012), qui supposait une boule.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",

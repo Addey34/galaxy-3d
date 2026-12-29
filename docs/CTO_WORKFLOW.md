@@ -1,5 +1,9 @@
 # GAL-BATCH-V1.1 : protocole de travail Galaxy
 
+> **SUPERSEDED le 2026-12-29.** Aucun superviseur n'envoie plus de mission depuis le 2026-12-22. Le travail se fait par gros lots, une
+> famille entière par demande de fusion, et la publication suit `scripts/lib/release-gate.mjs`. Ce fichier reste pour lire les
+> anciennes demandes de fusion qui le citent ; il ne décide plus de rien.
+
 Source unique du protocole entre le superviseur (CTO) et l'agent. CLAUDE.md pointe ici sans recopier les règles.
 
 ## Principe
