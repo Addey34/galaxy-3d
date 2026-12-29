@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "neptune-small-moons",
+  "title": {
+    "en": "The small moons of Neptune",
+    "fr": "Les petites lunes de Neptune",
+    "es": "Las pequeñas lunas de Neptuno",
+    "pt-BR": "As pequenas luas de Netuno"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-01-01T01:15:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "naiad",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Naiad, 58 km across, is the closest known moon of Neptune: once round in 7.1 hours. It may be a fragment of older moons, broken up when Neptune captured Triton. It is slowly coming down, and may end up torn apart into a ring.",
+        "fr": "Naïade, 58 km de large, est la plus proche des lunes connues de Neptune : un tour en 7,1 heures. C’est peut-être un fragment de lunes plus anciennes, brisées quand Neptune a capturé Triton. Elle descend lentement, et pourrait finir déchirée en un anneau.",
+        "es": "Náyade, de 58 km de ancho, es la más cercana de las lunas conocidas de Neptuno: una vuelta en 7,1 horas. Quizá sea un fragmento de lunas más antiguas, rotas cuando Neptuno capturó a Tritón. Desciende lentamente, y podría acabar desgarrada en un anillo.",
+        "pt-BR": "Náiade, com 58 km de largura, é a mais próxima das luas conhecidas de Netuno: uma volta em 7,1 horas. Talvez seja um fragmento de luas mais antigas, quebradas quando Netuno capturou Tritão. Ela desce lentamente, e pode acabar despedaçada em um anel."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "neptune",
+      "from": "naiad",
+      "distanceRadii": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Neptune seen from Naiad: 62 degrees wide, about 120 full Moons side by side.",
+        "fr": "Neptune vue depuis Naïade : large de 62 degrés, environ 120 pleines Lunes côte à côte.",
+        "es": "Neptuno visto desde Náyade: 62 grados de ancho, unas 120 lunas llenas una al lado de otra.",
+        "pt-BR": "Netuno visto de Náiade: 62 graus de largura, cerca de 120 luas cheias lado a lado."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "thalassa",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Thalassa, 80 km across, on the next orbit. The two moons keep time with each other: while Thalassa goes round 69 times, Naiad goes round 73 times. In 2019 it was the first beat of this kind found between two moons of the giant planets (Brozović and colleagues).",
+        "fr": "Thalassa, 80 km de large, sur l’orbite voisine. Les deux lunes sont accordées : pendant que Thalassa fait 69 tours, Naïade en fait 73. C’était, en 2019, le premier accord de ce genre trouvé entre deux lunes des planètes géantes (Brozović et ses collègues).",
+        "es": "Talasa, de 80 km de ancho, en la órbita vecina. Las dos lunas van acompasadas: mientras Talasa da 69 vueltas, Náyade da 73. Fue, en 2019, el primer acorde de este tipo hallado entre dos lunas de los planetas gigantes (Brozović y sus colegas).",
+        "pt-BR": "Talassa, com 80 km de largura, na órbita vizinha. As duas luas andam no mesmo compasso: enquanto Talassa dá 69 voltas, Náiade dá 73. Foi, em 2019, o primeiro acordo desse tipo encontrado entre duas luas dos planetas gigantes (Brozović e colegas)."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "galatea",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Galatea, 158 km across, runs just inside the outermost ring, Adams. Its gravity is believed to disturb the ring, where two denser arcs, Fraternité and Égalité, have been followed since the 1980s. To see them, open Neptune’s card and brighten the rings.",
+        "fr": "Galatée, 158 km de large, court juste à l’intérieur de l’anneau le plus éloigné, Adams. Sa gravité, pense-t-on, dérange cet anneau, où deux arcs plus denses, Fraternité et Égalité, sont suivis depuis les années 1980. Pour les voir, ouvrez la fiche de Neptune et éclaircissez les anneaux.",
+        "es": "Galatea, de 158 km de ancho, corre justo por dentro del anillo más alejado, Adams. Se cree que su gravedad perturba ese anillo, donde dos arcos más densos, Fraternité y Égalité, se siguen desde los años 1980. Para verlos, abre la ficha de Neptuno y aclara los anillos.",
+        "pt-BR": "Galateia, com 158 km de largura, corre logo por dentro do anel mais distante, Adams. Acredita-se que a sua gravidade perturbe esse anel, onde dois arcos mais densos, Fraternité e Égalité, são acompanhados desde os anos 1980. Para vê-los, abra a ficha de Netuno e clareie os anéis."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hippocamp",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hippocamp, 34 km across, too faint for Voyager 2. Mark Showalter found it in 2013 on old Hubble pictures. It travels very close to Proteus, a moon twelve times wider: it is probably a chip knocked off Proteus by a comet, billions of years ago.",
+        "fr": "Hippocamp, 34 km de large, trop pâle pour Voyager 2. Mark Showalter l’a trouvée en 2013 sur d’anciennes images de Hubble. Elle voyage tout près de Protée, une lune douze fois plus large : c’est probablement un éclat arraché à Protée par une comète, il y a des milliards d’années.",
+        "es": "Hippocamp, de 34 km de ancho, demasiado tenue para la Voyager 2. Mark Showalter la encontró en 2013 en antiguas imágenes del Hubble. Viaja muy cerca de Proteo, una luna doce veces más ancha: probablemente es una esquirla arrancada a Proteo por un cometa, hace miles de millones de años.",
+        "pt-BR": "Hippocamp, com 34 km de largura, tênue demais para a Voyager 2. Mark Showalter a encontrou em 2013 em antigas imagens do Hubble. Ela viaja bem perto de Proteu, uma lua doze vezes mais larga: é provavelmente uma lasca arrancada de Proteu por um cometa, há bilhões de anos."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "neso",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Neso, one of the most distant moons of any planet. It takes 26.8 years to go once round Neptune, backwards, on an orbit that carries it from 11 to 89 million km from the planet: farther than Mercury ever is from the Sun. Judging by its brightness, it is about 60 km across. No spacecraft has ever seen it.",
+        "fr": "Neso, l’une des lunes les plus éloignées de leur planète. Elle met 26,8 ans à faire une fois le tour de Neptune, à l’envers, sur une orbite qui la mène de 11 à 89 millions de km de la planète : plus loin que Mercure ne l’est jamais du Soleil. D’après son éclat, elle mesure environ 60 km de large. Aucune sonde ne l’a jamais vue.",
+        "es": "Neso, una de las lunas más alejadas de su planeta. Tarda 26,8 años en dar una vuelta a Neptuno, al revés, por una órbita que la lleva de 11 a 89 millones de km del planeta: más lejos de lo que Mercurio está nunca del Sol. Según su brillo, mide unos 60 km de ancho. Ninguna sonda la ha visto jamás.",
+        "pt-BR": "Neso, uma das luas mais distantes do seu planeta. Leva 26,8 anos para dar uma volta em Netuno, ao contrário, em uma órbita que a leva de 11 a 89 milhões de km do planeta: mais longe do que Mercúrio jamais está do Sol. Pelo seu brilho, mede cerca de 60 km de largura. Nenhuma sonda jamais a viu."
+      }
+    }
+  ]
+}
