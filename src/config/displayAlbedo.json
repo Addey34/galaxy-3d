@@ -159,7 +159,13 @@
     "borrelly": 0.16974,
     "wild-2": 0.19231,
     "hartley-2": 0.25024,
-    "churyumov-gerasimenko": 0.19291
+    "churyumov-gerasimenko": 0.19291,
+    "juno-asteroid": 0.19231,
+    "kleopatra": 0.19231,
+    "sylvia": 0.19231,
+    "eugenia": 0.19231,
+    "hektor": 0.19231,
+    "phaethon": 0.19231
   },
   "albedos": {
     "mercury": 0.142,
@@ -319,7 +325,13 @@
     "borrelly": 0.022,
     "wild-2": 0.03,
     "hartley-2": 0.028,
-    "churyumov-gerasimenko": 0.065
+    "churyumov-gerasimenko": 0.065,
+    "juno-asteroid": 0.214,
+    "kleopatra": 0.1164,
+    "sylvia": 0.046,
+    "eugenia": 0.045,
+    "hektor": 0.056,
+    "phaethon": 0.1066
   },
   "rows": [
     {
@@ -2576,6 +2588,42 @@
       "rule": "excluded",
       "exclusion": "noColour",
       "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "juno-asteroid",
+      "rule": "baked",
+      "albedo": 0.214,
+      "gain": 0.19231
+    },
+    {
+      "body": "kleopatra",
+      "rule": "baked",
+      "albedo": 0.1164,
+      "gain": 0.19231
+    },
+    {
+      "body": "sylvia",
+      "rule": "baked",
+      "albedo": 0.046,
+      "gain": 0.19231
+    },
+    {
+      "body": "eugenia",
+      "rule": "baked",
+      "albedo": 0.045,
+      "gain": 0.19231
+    },
+    {
+      "body": "hektor",
+      "rule": "baked",
+      "albedo": 0.056,
+      "gain": 0.19231
+    },
+    {
+      "body": "phaethon",
+      "rule": "baked",
+      "albedo": 0.1066,
+      "gain": 0.19231
     }
   ]
 }

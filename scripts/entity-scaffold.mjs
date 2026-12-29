@@ -4,6 +4,7 @@
  * AMORCER DES LUNES : une liste de noms en entrée, des fiches complètes en sortie (`pnpm entity:scaffold`, 2026-12-29).
  *
  *   pnpm entity:scaffold Himalia Elara            par leur nom anglais, celui de l'UAI, ou leur code Horizons
+ *   pnpm entity:scaffold --small-bodies r.json    des petits corps, par leur recette (`small-body-scaffold.mjs`)
  *   pnpm entity:scaffold --dry Himalia            imprime la fiche, n'écrit rien (son fichier de positions doit déjà exister)
  *
  * Dans l'ordre : le code de la lune dans la liste d'Horizons (`COMMAND='MB'`), ses lignes dans les tables du JPL et du NSSDCA, son
@@ -80,6 +81,10 @@ const SHAPE_PUBLISHED = {
 };
 
 const args = process.argv.slice(2);
+if (args.includes('--small-bodies')) {
+  await import('./small-body-scaffold.mjs');
+  process.exit(0);
+}
 const dry = args.includes('--dry');
 const wanted = args.filter((arg) => !arg.startsWith('--'));
 if (wanted.length === 0) {

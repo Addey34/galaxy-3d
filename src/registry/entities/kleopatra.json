@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "kleopatra",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Kleopatra",
+      "fr": "Cléopâtre",
+      "es": "Cleopatra",
+      "pt-BR": "Cleópatra"
+    },
+    "a": 2.795006493001983,
+    "e": 0.2502950710783882,
+    "iDeg": 13.11685519305133,
+    "omDeg": 215.3151086607041,
+    "wDeg": 179.7773256370903,
+    "maDeg": 226.3173761205048,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd17f9b",
+    "fallbackColor": "0x606060",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 2.27,
+      "albedo": 0.1164,
+      "albedoSource": "IRAS-A-FPA-3-RDR-IMPS-V6.0 (JPL SBDB), 0.1164 +/- 0.004",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Hanuš et al. 2017 (A&A 601, A114), DAMIT model 1826 (CC BY 4.0), used at its full 1,152 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Hanuš et al. 2017 (A&A 601, A114), modèle DAMIT 1826 (CC BY 4.0), employé avec ses 1 152 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1826 (CC BY 4.0), usado con sus 1152 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1826 (CC BY 4.0), usado com as suas 1152 facetas completas."
+      }
+    },
+    "description": {
+      "en": "An asteroid shaped like a bone: two lobes joined by a thick neck, about 270 kilometres from end to end. It turns in less than five and a half hours, so fast that it is close to losing pieces. Two small moons, Alexhelios and Cleoselene, go around it.",
+      "fr": "Un astéroïde en forme d’os : deux lobes reliés par un cou épais, environ 270 kilomètres d’un bout à l’autre. Il fait un tour en moins de cinq heures et demie, si vite qu’il est près de perdre des morceaux. Deux petites lunes, Alexhélios et Cléosélène, tournent autour de lui.",
+      "es": "Un asteroide con forma de hueso: dos lóbulos unidos por un cuello grueso, unos 270 kilómetros de punta a punta. Da una vuelta en menos de cinco horas y media, tan rápido que está cerca de perder trozos. Dos pequeñas lunas, Alexhelios y Cleoselene, giran a su alrededor.",
+      "pt-BR": "Um asteroide em forma de osso: dois lóbulos ligados por um pescoço grosso, cerca de 270 quilômetros de ponta a ponta. Dá uma volta em menos de cinco horas e meia, tão depressa que está perto de perder pedaços. Duas pequenas luas, Alexhelios e Cleoselene, giram ao seu redor."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/216_Kleopatra",
+      "fr": "https://fr.wikipedia.org/wiki/(216)_Cl%C3%A9op%C3%A2tre",
+      "es": "https://es.wikipedia.org/wiki/(216)_Cleopatra",
+      "pt-BR": "https://pt.wikipedia.org/wiki/216_Cle%C3%B3patra"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 124
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 2.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 1826, Hanuš et al. (2017)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 2,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 62.5,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 1826, Hanuš et al. (2017)"
+    },
+    "rotationPeriod": {
+      "value": 5.385282,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 1826, Hanuš et al. (2017)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (216;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique de la SBDB, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

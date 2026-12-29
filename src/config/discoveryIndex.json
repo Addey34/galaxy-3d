@@ -963,6 +963,19 @@
     }
    ]
   },
+  "eugenia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1857-06-27",
+     "who": "Goldschmidt, H.",
+     "where": "Paris",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=45",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "eukelade": {
    "claims": [
     {
@@ -1391,6 +1404,19 @@
     }
    ]
   },
+  "hektor": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1907-02-10",
+     "who": "Kopff, A.",
+     "where": "Heidelberg",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=624",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "helene": {
    "claims": [
     {
@@ -1701,6 +1727,19 @@
     }
    ]
   },
+  "juno-asteroid": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1804-09-01",
+     "who": "Harding, K.",
+     "where": "Lilienthal",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "jupiter": {
    "claims": [
     {
@@ -1798,6 +1837,19 @@
      "ref": "IAUC 7521",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "kleopatra": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1880-04-10",
+     "who": "Palisa, J.",
+     "where": "Pola",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=216",
+     "retrieved": "2026-12-29"
     }
    ]
   },
@@ -2470,6 +2522,19 @@
     }
    ]
   },
+  "phaethon": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1983-10-11",
+     "who": "IRAS",
+     "where": null,
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3200",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "philophrosyne": {
    "claims": [
     {
@@ -2999,6 +3064,19 @@
     }
    ]
   },
+  "sylvia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1866-05-16",
+     "who": "Pogson, N. R.",
+     "where": "Madras",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=87",
+     "retrieved": "2026-12-29"
+    }
+   ]
+  },
   "tarqeq": {
    "claims": [
     {
@@ -3447,6 +3525,13 @@
    "bytes": 138,
    "retrieved": "2026-12-23"
   },
+  "eugenia": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=45",
+   "total": 2,
+   "bytes": 214,
+   "retrieved": "2026-12-29"
+  },
   "eurybates": {
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3548",
@@ -3468,6 +3553,13 @@
    "bytes": 268,
    "retrieved": "2026-12-23"
   },
+  "hektor": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=624",
+   "total": 1,
+   "bytes": 122,
+   "retrieved": "2026-12-29"
+  },
   "ida": {
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=243",
@@ -3481,6 +3573,13 @@
    "total": 115,
    "bytes": 12190,
    "retrieved": "2026-12-23"
+  },
+  "kleopatra": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=216",
+   "total": 2,
+   "bytes": 241,
+   "retrieved": "2026-12-29"
   },
   "makemake": {
    "source": "sbdb",
@@ -3537,6 +3636,13 @@
    "total": 293,
    "bytes": 42519,
    "retrieved": "2026-12-23"
+  },
+  "sylvia": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=87",
+   "total": 2,
+   "bytes": 234,
+   "retrieved": "2026-12-29"
   },
   "uranus": {
    "source": "jpl-sats",

@@ -278,5 +278,11 @@
   "gunnlod": { "en": "Gunnlod", "fr": "Gunnlod", "es": "Gunnlod", "pt-BR": "Gunnlod" },
   "thiazzi": { "en": "Thiazzi", "fr": "Thiazzi", "es": "Thiazzi", "pt-BR": "Thiazzi" },
   "alvaldi": { "en": "Alvaldi", "fr": "Alvaldi", "es": "Alvaldi", "pt-BR": "Alvaldi" },
-  "geirrod": { "en": "Geirrod", "fr": "Geirrod", "es": "Geirrod", "pt-BR": "Geirrod" }
+  "geirrod": { "en": "Geirrod", "fr": "Geirrod", "es": "Geirrod", "pt-BR": "Geirrod" },
+  "juno-asteroid": { "en": "Juno (asteroid)", "fr": "Junon", "es": "Juno (asteroide)", "pt-BR": "Juno (asteroide)" },
+  "kleopatra": { "en": "Kleopatra", "fr": "Cléopâtre", "es": "Cleopatra", "pt-BR": "Cleópatra" },
+  "sylvia": { "en": "Sylvia", "fr": "Sylvia", "es": "Silvia", "pt-BR": "Sílvia" },
+  "eugenia": { "en": "Eugenia", "fr": "Eugénie", "es": "Eugenia", "pt-BR": "Eugênia" },
+  "hektor": { "en": "Hektor", "fr": "Hector", "es": "Héctor", "pt-BR": "Heitor" },
+  "phaethon": { "en": "Phaethon", "fr": "Phaéton", "es": "Faetón", "pt-BR": "Faetonte" }
 }

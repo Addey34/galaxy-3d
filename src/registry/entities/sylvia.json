@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "sylvia",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Sylvia",
+      "fr": "Sylvia",
+      "es": "Silvia",
+      "pt-BR": "Sílvia"
+    },
+    "a": 3.485777934734624,
+    "e": 0.09434021314901668,
+    "iDeg": 10.86930577783854,
+    "omDeg": 73.00711740906375,
+    "wDeg": 266.0555155238101,
+    "maDeg": 100.9346985440866,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x8fb7a0",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.39,
+      "albedo": 0.046,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.046 +/- 0.004",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Hanuš et al. 2017 (A&A 601, A114), DAMIT model 719 (CC BY 4.0), used at its full 800 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Hanuš et al. 2017 (A&A 601, A114), modèle DAMIT 719 (CC BY 4.0), employé avec ses 800 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 719 (CC BY 4.0), usado con sus 800 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 719 (CC BY 4.0), usado com as suas 800 facetas completas."
+      }
+    },
+    "description": {
+      "en": "A dark, elongated asteroid about 280 kilometres wide, in the outer part of the belt. It is the first asteroid around which two moons were found: Romulus in 2001, then Remus in 2004. They carry the names of the sons of Rhea Silvia, the founders of Rome.",
+      "fr": "Un astéroïde sombre et allongé d’environ 280 kilomètres, dans la partie extérieure de la ceinture. C’est le premier autour duquel on a trouvé deux lunes : Romulus en 2001, puis Rémus en 2004. Elles portent les noms des fils de Rhéa Silvia, les fondateurs de Rome.",
+      "es": "Un asteroide oscuro y alargado de unos 280 kilómetros, en la parte exterior del cinturón. Es el primero en torno al cual se encontraron dos lunas: Rómulo en 2001 y luego Remo en 2004. Llevan los nombres de los hijos de Rea Silvia, los fundadores de Roma.",
+      "pt-BR": "Um asteroide escuro e alongado de cerca de 280 quilômetros, na parte externa do cinturão. É o primeiro em torno do qual se encontraram duas luas: Rômulo em 2001 e depois Remo em 2004. Têm os nomes dos filhos de Reia Sílvia, os fundadores de Roma."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/87_Sylvia",
+      "fr": "https://fr.wikipedia.org/wiki/(87)_Sylvia",
+      "es": "https://es.wikipedia.org/wiki/(87)_Silvia",
+      "pt-BR": "https://pt.wikipedia.org/wiki/87_S%C3%ADlvia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 277
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 2.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 719, Hanuš et al. (2017)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 2,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 24.3,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 719, Hanuš et al. (2017)"
+    },
+    "rotationPeriod": {
+      "value": 5.183641,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 719, Hanuš et al. (2017)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (87;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique de la SBDB, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

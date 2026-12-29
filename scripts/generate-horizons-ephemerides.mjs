@@ -1187,7 +1187,16 @@ BODIES.push(
     JSON.parse(
       await readFile(new URL('./horizons-moons.json', import.meta.url), 'utf8')
     ).moons
-  ).map(([name, moon]) => ({ name, ...moon }))
+  ).map(([name, moon]) => ({ name, ...moon })),
+  // Et les petits corps, par `scripts/small-body-scaffold.mjs`.
+  ...Object.entries(
+    JSON.parse(
+      await readFile(
+        new URL('./horizons-small-bodies.json', import.meta.url),
+        'utf8'
+      )
+    ).bodies
+  ).map(([name, body]) => ({ name, ...body }))
 );
 
 /**

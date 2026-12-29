@@ -43,7 +43,13 @@
     "hartley-2": "103P",
     "churyumov-gerasimenko": "67P",
     "giacobini-zinner": "21P",
-    "grigg-skjellerup": "26P"
+    "grigg-skjellerup": "26P",
+    "juno-asteroid": "3",
+    "kleopatra": "216",
+    "sylvia": "87",
+    "eugenia": "45",
+    "hektor": "624",
+    "phaethon": "3200"
   },
   "nssdcaMasterCatalog": {
     "voyager1": {
@@ -177,7 +183,13 @@
       "bodies": {
         "pallas": { "naifId": 2000002, "model": 4395, "expect": "(2) Pallas", "iau": "stored_files/open/51209/IAUspin" },
         "hygiea": { "naifId": 2000010, "model": 4392, "expect": "(10) Hygiea", "iau": "stored_files/open/50787/IAUspin" },
-        "psyche": { "naifId": 2000016, "model": 1806, "expect": "(16) Psyche", "iau": "stored_files/open/106/IAUspin.txt" }
+        "psyche": { "naifId": 2000016, "model": 1806, "expect": "(16) Psyche", "iau": "stored_files/open/106/IAUspin.txt" },
+        "juno-asteroid": { "naifId": 2000003, "model": 786, "expect": "(3) Juno", "iau": "stored_files/open/23/IAUspin.txt" },
+        "kleopatra": { "naifId": 2000216, "model": 1826, "expect": "(216) Kleopatra", "iau": "stored_files/open/6118/IAUspin.txt" },
+        "sylvia": { "naifId": 2000087, "model": 719, "expect": "(87) Sylvia", "iau": "stored_files/open/331/IAUspin.txt" },
+        "eugenia": { "naifId": 2000045, "model": 1812, "expect": "(45) Eugenia", "iau": "stored_files/open/254/IAUspin.txt" },
+        "hektor": { "naifId": 2000624, "model": 232, "expect": "(624) Hektor", "iau": "stored_files/open/749/IAUspin.txt" },
+        "phaethon": { "naifId": 2003200, "model": 4394, "expect": "(3200) Phaethon", "iau": "stored_files/open/51144/IAUspin.txt" }
       }
     },
     "kernel": "pck00011.tpc",

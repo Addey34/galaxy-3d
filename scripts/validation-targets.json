@@ -551,7 +551,13 @@
     "gunnlod": { "command": "662" },
     "thiazzi": { "command": "663" },
     "alvaldi": { "command": "665" },
-    "geirrod": { "command": "666" }
+    "geirrod": { "command": "666" },
+    "juno-asteroid": { "command": "3;", "expect": "juno" },
+    "kleopatra": { "command": "216;", "expect": "kleopatra" },
+    "sylvia": { "command": "87;", "expect": "sylvia" },
+    "eugenia": { "command": "45;", "expect": "eugenia" },
+    "hektor": { "command": "624;", "expect": "hektor" },
+    "phaethon": { "command": "3200;", "expect": "phaethon" }
   },
   "centers": {
     "vesta": {

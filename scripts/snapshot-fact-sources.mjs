@@ -738,6 +738,16 @@ async function damitRotation() {
     const page = (await get(`${url}asteroid_models/view/${model}`)).text;
     if (!collapse(page).includes(`Model ${model} - ${expect}`))
       throw new Error(`DAMIT : le modèle ${model} n'est pas ${expect}`);
+    // La taille que l'auteur du modèle a mesurée avec lui, et l'albédo qui va avec quand la page en donne un. Une forme sans échelle
+    // (« Calibrated Size 0 (No) ») n'a pas de taille : `null`.
+    const quoted = page.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+    const measured = (label) => {
+      const cell = new RegExp(`${label} ([\\d.]+) σ ${label} ([\\d.]+)`).exec(
+        quoted
+      );
+      return cell && { value: Number(cell[1]), sigma: Number(cell[2]) };
+    };
+    const calibrated = quoted.includes('Calibrated Size 1 (Yes)');
     const [ra, dec, rate, epoch, pm] = await cells(iau);
     const [lambda, beta, hours, zero, phase] = await cells(
       `generated_files/open/AsteroidModel/${model}/spin.txt`
@@ -800,6 +810,8 @@ async function damitRotation() {
         pmQuadDegPerDay2: 0,
       },
       radiiKm: null,
+      damitDiameterKm: calibrated ? measured('D') : null,
+      damitAlbedo: measured('p V'),
     };
   }
   return out;

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-29T13:06:04.056Z",
+  "generatedAt": "2026-12-29T14:34:45.521Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -5286,6 +5286,54 @@
       "stepDays": 4,
       "sampleCount": 18354,
       "orbitGmKm3S2": 37940583.7975
+    },
+    "juno-asteroid": {
+      "file": "juno-asteroid.2b74b7cd89e6.bin",
+      "target": "3;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "kleopatra": {
+      "file": "kleopatra.affce0d18ba1.bin",
+      "target": "216;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "sylvia": {
+      "file": "sylvia.5e682008c800.bin",
+      "target": "87;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 16,
+      "sampleCount": 4589
+    },
+    "eugenia": {
+      "file": "eugenia.7f714ad19ed7.bin",
+      "target": "45;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "hektor": {
+      "file": "hektor.63cde86091af.bin",
+      "target": "624;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 32,
+      "sampleCount": 2295
+    },
+    "phaethon": {
+      "file": "phaethon.8f2c1b889400.bin",
+      "target": "3200;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
     }
   }
 }

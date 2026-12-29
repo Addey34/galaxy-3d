@@ -1,0 +1,21 @@
+{
+  "$comment": "Les petits corps ajoutés par `pnpm entity:scaffold --small-bodies`, que `generate-horizons-ephemerides.mjs` demande à Horizons. `target` : le numéro AVEC son point-virgule (3; et non 3, qui serait le barycentre de la Terre). `expectedName` : ce que l'en-tête d'Horizons doit nommer. `stepDays` : le pas MESURÉ par l'outil, 4 jours sinon.",
+  "bodies": {
+    "juno-asteroid": { "target": "3;", "expectedName": "juno", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "kleopatra": { "target": "216;", "expectedName": "kleopatra", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "sylvia": { "target": "87;", "expectedName": "sylvia", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 16
+    },
+    "eugenia": { "target": "45;", "expectedName": "eugenia", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "hektor": { "target": "624;", "expectedName": "hektor", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 32
+    },
+    "phaethon": { "target": "3200;", "expectedName": "phaethon", "center": "sun", "splitAtSolutionEpoch": true }
+  }
+}

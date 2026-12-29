@@ -939,6 +939,8 @@ const naif = snapshot.naifRotation as unknown as {
       kernel?: string;
       /** Le modèle de DAMIT d'où vient cette rotation, quand elle ne vient d'aucun noyau. */
       damitModel?: number;
+      /** La taille mesurée avec ce modèle ; `null` pour une forme sans échelle. */
+      damitDiameterKm?: { value: number; sigma: number } | null;
       rotation: {
         poleRaDeg: number[];
         poleDecDeg: number[];
@@ -1492,10 +1494,12 @@ function expected(
     }
     case 'damit': {
       // Le modèle de rotation publié avec le modèle de forme que la scène dessine.
-      const { damitModel, rotation } =
+      const { damitModel, damitDiameterKm, rotation } =
         naif.bodies[name] ?? fail('corps absent du relevé DAMIT');
       if (!p.citation?.startsWith(`DAMIT ${damitModel}, `))
         fail('un autre modèle');
+      if (field === 'radiusKm')
+        return { values: [damitDiameterKm!.value / 2], tolerance: 1e-9 };
       if (field === 'rotationPeriod')
         return {
           values: [(360 / rotation!.pmRateDegPerDay) * 24],
