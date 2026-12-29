@@ -10346,6 +10346,16 @@ SUPERSEDED ce jour : « Neptune reste non dessiné », dans les deux sections vo
 
 **Limites** : l'éclat est mesuré en infrarouge ; la longueur d'Égalité est celle d'un site de résonance (4,2 degrés), qu'elle ne dépasse guère ; l'anneau sans nom de Galatée et le renfort d'Arago n'ont ni largeur ni opacité publiées et ne sont pas dessinés.
 
+## La taille à l'écran décide de ce qui est dessiné (2026-12-29)
+
+Les dizaines de petites lunes ajoutées ce mois-ci coûtaient chacune une sphère de 8 064 triangles, dessinée deux fois (l'image, puis le masque du halo), même quand elle couvrait un millième de pixel. `AnimationSystem` donne à chaque image, pour chaque corps du champ, le nombre de pixels d'un objet large comme sa distance ; `CelestialObject.drawAtScale` en tire trois choix, dont les seuils vivent dans `core/apparentSize.ts` et `components/systems/glowSelection.ts` :
+
+- sous un quart de pixel (anneaux et étendue du modèle compris), le corps n'est pas dessiné ; une étoile l'est toujours ;
+- sous 24 pixels, sa surface prend la sphère de 24 segments des corps à modèle (`SHAPE_PROXY_SEGMENTS`), à un dixième de pixel du même contour ;
+- sous 2 pixels, il ne masque plus le halo, dont l'image est rendue en demi-résolution.
+
+Aucune taille affichée ne change, et rien n'est retiré dans un casque. Mesuré sur la même scène : l'image est la même à un pixel près, et la vue d'ensemble passe de 193 à 117 appels de dessin et de 895 921 à 157 777 triangles. Les plafonds de `core/gpuBudget.ts` ont été abaissés en conséquence.
+
 ## L'anneau principal de Jupiter, rendu par diffusion (GAL-DUST-RINGS-001)
 
 **Ce qui est livré** : l'anneau PRINCIPAL de Jupiter (1,7121 à 1,8058 rayon, tableau PDS de `config/ringStructures`) est dessiné comme la lumière que sa poussière diffuse vers la caméra, par un nuanceur ajouté au matériau d'anneau existant (`components/celestial/dustRing.ts`, morceau chargé à la demande `dustRing`, classé hors démarrage). Pas de carte d'opacité : I/F est calculé PAR FRAGMENT depuis l'angle de diffusion réel (Soleil, point de l'anneau, caméra) et l'ouverture de la visée. Le moteur de Saturne et d'Uranus est réutilisé (`createRingLayer`, ombre de la planète, atténuation d'éclipse, chargement paresseux, propriété de l'objet, jeton contre un résultat tardif) ; aucun moteur parallèle, `ring.scattering` de la structure choisit le chemin.

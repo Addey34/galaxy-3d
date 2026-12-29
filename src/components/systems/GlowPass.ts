@@ -22,7 +22,11 @@ import {
   FullScreenQuad,
   Pass,
 } from 'three/examples/jsm/postprocessing/Pass.js';
-import { OCCLUDER_LAYER, glowClasses } from './glowSelection';
+import {
+  GLOW_TEXEL_PIXELS,
+  OCCLUDER_LAYER,
+  glowClasses,
+} from './glowSelection';
 
 export interface GlowSettings {
   /** Intensité du halo ajouté à l'image. */
@@ -247,7 +251,10 @@ export class GlowPass extends Pass {
   override setSize(width: number, height: number): void {
     const level = (size: number, divisor: number): number =>
       Math.max(1, Math.floor(size / divisor));
-    this.selection.setSize(level(width, 2), level(height, 2));
+    this.selection.setSize(
+      level(width, GLOW_TEXEL_PIXELS),
+      level(height, GLOW_TEXEL_PIXELS)
+    );
     this.mips.forEach((mip, i) =>
       mip.setSize(level(width, 2 ** (i + 2)), level(height, 2 ** (i + 2)))
     );

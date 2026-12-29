@@ -65,6 +65,18 @@ export function markGlowSource<T extends THREE.Object3D>(
   return object;
 }
 
+/** Côté, en pixels d'écran, d'un point de l'image où le halo est sélectionné : elle est rendue en demi-résolution. */
+export const GLOW_TEXEL_PIXELS = 2;
+
+/** Un corps plus petit qu'un point de cette image n'y cache rien : `pixels` est son diamètre à l'écran. */
+export function occludeGlowAtSize(
+  object: THREE.Object3D,
+  pixels: number
+): void {
+  if (pixels < GLOW_TEXEL_PIXELS) object.layers.disable(OCCLUDER_LAYER);
+  else object.layers.enable(OCCLUDER_LAYER);
+}
+
 /** Déclare `object` capable de masquer un halo, sans le retirer du rendu normal. */
 export function markGlowOccluder<T extends THREE.Object3D>(object: T): T {
   object.layers.enable(OCCLUDER_LAYER);
