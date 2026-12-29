@@ -121,7 +121,11 @@ import { loadSmallBodies } from './core/sbdb';
 import { CELESTIAL_CONFIG } from './config/bodies';
 import { hydrateCatalogueText } from './config/catalogueText';
 import { flattenBodies } from './config/catalog';
-import { ensureWorlds, onWorldsJoined } from './config/worldsOnDemand';
+import {
+  ensureWorlds,
+  lateWorldsModule,
+  onWorldsJoined,
+} from './config/worldsOnDemand';
 import { clearRetiredStorage } from './config/storageKeys';
 
 const CONTEXTUAL_SURFACE_ANCHORS: Partial<
@@ -488,6 +492,9 @@ function wireChrome(): {
     let readingLight: { setTarget: (body: string) => void } | null = null;
     // L'engin que le visiteur vient de choisir : la caméra ira au modèle (voir `focusPendingCraft`, plus bas).
     let focusedCraft: string | null = null;
+    /** Les sondes que la liste nomme sans les avoir chargées, connues à sa première ouverture. */
+    let lateCraft: ReadonlySet<string> = new Set();
+    let announceLateCraft: (() => void) | null = null;
     const planetNav = setupPlanetControls(
       cameraSystem,
       (name) => {
@@ -514,7 +521,11 @@ function wireChrome(): {
       // Un engin survolé dans la palette : le morceau de la présence part avant le clic, la caméra ne fait pas un
       // premier vol vers le point avant de repartir vers le modèle.
       (name) => {
-        if (name && NAVIGABLE_TARGETS.get(name)?.kind === 'spacecraft')
+        if (name === null) announceLateCraft?.();
+        else if (
+          lateCraft.has(name) ||
+          NAVIGABLE_TARGETS.get(name)?.kind === 'spacecraft'
+        )
           void craftPresence?.().catch(() => undefined);
       }
     );
@@ -724,6 +735,8 @@ function wireChrome(): {
     // Un engin à modèle reçoit ce modèle en enfant de son ancre quand la caméra s'en approche (morceau chargé à la
     // demande, jamais au démarrage ; `ui/craftPresence`). Le point du repère se retire quand le modèle le remplace.
     let presenceLoading: Promise<CraftPresence> | null = null;
+    /** Fait connaître à la présence les sondes qu'elle n'a pas encore. */
+    let registerProbes: (() => void) | null = null;
     craftPresence = () =>
       (presenceLoading ??= import('./ui/craftPresence')
         .then(async (module) => {
@@ -747,11 +760,16 @@ function wireChrome(): {
             },
             cameraSystem.renderer
           );
-          module.registerProbeSubjects(
-            presence,
-            navigableAnchors,
-            SPACECRAFT_MISSIONS
-          );
+          let known = 0;
+          registerProbes = () => {
+            module.registerProbeSubjects(
+              presence,
+              navigableAnchors,
+              SPACECRAFT_MISSIONS.slice(known)
+            );
+            known = SPACECRAFT_MISSIONS.length;
+          };
+          registerProbes();
           presenceReady = presence;
           return presence;
         })
@@ -762,12 +780,29 @@ function wireChrome(): {
     let presenceSeen: string | null = null;
     // Une sonde n'existe pas à toute date. La palette grise ce qui n'a pas de position à la
     // date courante plutôt que d'emmener la caméra sur la dernière position connue.
-    const instrumentNames = [...NAVIGABLE_TARGETS.keys()];
-    navigableAnchors.onAvailabilityChange((available) =>
-      planetNav.setUnavailable(
-        new Set(instrumentNames.filter((name) => !available.has(name)))
-      )
+    navigableAnchors.onAvailabilityChange((unavailable) =>
+      planetNav.setUnavailable(unavailable)
     );
+    announceLateCraft = () =>
+      void lateWorldsModule().then(
+        ({ lateCraftCoverage }) => {
+          const coverage = lateCraftCoverage();
+          lateCraft = new Set(coverage.map(({ name }) => name));
+          navigableAnchors.announce(coverage);
+        },
+        () => {} // la palette réessaie d'elle-même à sa prochaine ouverture
+      );
+    // Une sonde arrivée après le démarrage reçoit son ancre et sa place AVANT que celui qui l'a demandée ne la vise.
+    onWorldsJoined((names) => {
+      if (!names.some((name) => NAVIGABLE_TARGETS.has(name))) return;
+      navigableAnchors.addSpacecraft();
+      cameraSystem.registerTargets(navigableAnchors.targets);
+      navigableAnchors.update(
+        orbitalMechanics.simulationDate,
+        orbitalMechanics.scaleMorph
+      );
+      registerProbes?.();
+    });
 
     const placeDive = setupPlaceDive(
       cameraSystem,

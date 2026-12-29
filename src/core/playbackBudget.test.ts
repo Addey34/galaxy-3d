@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import manifest from '../../public/assets/ephemerides/startup/manifest.json';
+import startup from '../../public/assets/ephemerides/startup/manifest.json';
+import { openedCraftManifest as manifest } from './horizonsTestFixture';
 import {
   BYTES_PER_SAMPLE,
   READ_AHEAD_SECONDS,
@@ -146,6 +147,17 @@ describe('bytesPerSimulatedDay', () => {
     expect(bytes / (last - first)).toBeLessThan(
       0.01 * bytesPerSimulatedDay(grids)
     );
+  });
+
+  it('le démarrage demande bien moins : aucune sonde, aucun segment', () => {
+    // Depuis le 2026-12-29 les sondes sont tardives : la vitesse maximale demande 3,31 Mbit/s tant qu'on n'en ouvre aucune, contre 12,32 au pic avec elles.
+    const mine = Object.values(startup.bodies);
+    expect(mine.length).toBe(83);
+    expect(
+      (bytesPerSimulatedDay(mine) * MAX_SIMULATION_SCALE * 8) /
+        SECONDS_PER_DAY /
+        1e6
+    ).toBeCloseTo(3.31, 2);
   });
 
   it('ne compte que les corps passés : un corps hors couverture ne demande rien', () => {

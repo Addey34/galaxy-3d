@@ -88,6 +88,8 @@ export class SpacecraftOverlay {
     this.canvas = document.createElement('canvas');
     this.canvas.id = 'spacecraft-overlay';
     this.ctx = this.canvas.getContext('2d');
+    // Aucune sonde n'est là au démarrage : ce que la couche publie doit déjà le dire.
+    this._publish();
   }
 
   /** Ajoute l'overlay au DOM et cale sa taille sur la fenêtre. */

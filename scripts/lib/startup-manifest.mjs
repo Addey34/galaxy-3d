@@ -18,15 +18,17 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const STARTUP_MANIFEST = 'startup/manifest.json';
 
-/** Les mondes tardifs, lus dans les fiches. */
+/** Les mondes et les sondes tardifs, lus dans les fiches. */
 export function lateWorldIds(root = ROOT) {
-  const dir = join(root, 'src/registry/entities');
   return new Set(
-    readdirSync(dir)
-      .filter((name) => name.endsWith('.json') && name !== 'order.json')
-      .map((name) => JSON.parse(readFileSync(join(dir, name), 'utf8')))
-      .filter((record) => record.startup === false)
-      .map((record) => record.id)
+    ['src/registry/entities', 'src/registry/spacecraft'].flatMap((path) => {
+      const dir = join(root, path);
+      return readdirSync(dir)
+        .filter((name) => name.endsWith('.json') && name !== 'order.json')
+        .map((name) => JSON.parse(readFileSync(join(dir, name), 'utf8')))
+        .filter((record) => record.startup === false)
+        .map((record) => record.id);
+    })
   );
 }
 

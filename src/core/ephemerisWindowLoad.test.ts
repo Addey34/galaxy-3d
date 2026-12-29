@@ -5,7 +5,7 @@ import { flattenBodies } from '@/config/catalog';
 import { HorizonsEphemerisService } from './HorizonsEphemerisService';
 import type { SceneWindowRequest } from './HorizonsEphemerisService';
 import {
-  startupManifest as horizonsManifest,
+  openedCraftManifest as horizonsManifest,
   horizonsServiceFromDisk,
   serveRealEphemerides,
   stubBrowser,

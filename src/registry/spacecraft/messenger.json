@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "messenger",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "MESSENGER",
     "fr": "MESSENGER",

@@ -100,6 +100,7 @@ export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
   const names = new Set<string>();
   for (const step of steps) {
     if ('body' in step && step.body) names.add(step.body);
+    if ('craft' in step) names.add(step.craft);
     if (step.kind === 'flyTo')
       for (const name of [step.from, step.side]) if (name) names.add(name);
   }

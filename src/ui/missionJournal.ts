@@ -25,7 +25,12 @@ import { Body } from 'astronomy-engine';
 
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
-import { perCatalogue } from '@/config/worldsOnDemand';
+import { knownCraft } from '@/config/lateWorlds';
+import {
+  ensureWorlds,
+  perCatalogue,
+  worldReady,
+} from '@/config/worldsOnDemand';
 import {
   loadInstrumentIndex,
   loadSpacecraftArchive,
@@ -34,7 +39,6 @@ import {
   INSTRUMENT_OBSERVATIONS,
   PROBE_OBSERVATIONS,
 } from '@/config/instrumentObservations';
-import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { formatDateText, formatIsoDay, LONG_DAY } from '@/core/dateText';
 import { acquiredPhrase, periodKey } from '@/core/imageryProvenance';
 import type { ObservationRecord } from '@/core/observationRecords';
@@ -110,10 +114,7 @@ interface Return {
 }
 
 const CONFIGS = perCatalogue(() => flattenBodies(CELESTIAL_CONFIG));
-const CRAFTS = SPACECRAFT_MISSIONS.map((m) => ({
-  name: m.name,
-  launchDate: m.launchDate,
-}));
+const CRAFTS = knownCraft();
 const SOURCES: JournalSources = {
   events: missionEvents,
   records: observationRecords,
@@ -1182,6 +1183,12 @@ export function setupMissionJournal(deps: MissionJournalDeps): MissionJournal {
   };
 
   const renderContent = (): void => {
+    // Une sonde tardive : ses positions arrivent, puis le journal se redessine avec elles.
+    const { type, name } = subject;
+    if (type === 'craft' && !worldReady(name))
+      void ensureWorlds([name]).then((ready) => {
+        if (ready && isOpen() && subject.name === name) renderContent();
+      });
     entries = buildJournal(subject, SOURCES);
     shown = filterJournal(entries, hidden);
     if (!shown.some((e) => e.id === selectedId))

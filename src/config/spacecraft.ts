@@ -32,5 +32,6 @@ export interface SpacecraftMission {
   satelliteOf: readonly SatellitePhase[];
 }
 
+/** Celles du démarrage ; une sonde tardive s'y ajoute en arrivant (`config/navigable.adoptSpacecraft`). */
 export const SPACECRAFT_MISSIONS: SpacecraftMission[] =
   loadSpacecraftMissions();

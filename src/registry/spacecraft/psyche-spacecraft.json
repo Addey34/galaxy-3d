@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "psyche-spacecraft",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Psyche spacecraft",
     "fr": "Sonde Psyche",

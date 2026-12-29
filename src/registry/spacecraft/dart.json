@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "dart",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "DART",
     "fr": "DART",

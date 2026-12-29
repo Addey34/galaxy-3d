@@ -91,6 +91,11 @@ declare module 'virtual:entity-records' {
   const records: readonly EntityRecord[];
   export default records;
 }
+declare module 'virtual:spacecraft-records' {
+  import type { SpacecraftRecord } from '@/registry/schema/spacecraft';
+  const records: readonly SpacecraftRecord[];
+  export default records;
+}
 declare module 'virtual:world-traits' {
   import type { WorldTraits } from '@/config/worldTraits';
   const traits: WorldTraits;
@@ -98,10 +103,14 @@ declare module 'virtual:world-traits' {
 }
 // Les mondes tardifs : l'index et un chargeur par paquet, demandés au premier besoin (`config/lateWorlds.ts`).
 declare module 'virtual:late-worlds' {
-  import type { LateIndexGroup, LatePacket } from '@/config/lateWorlds';
+  import type {
+    LateCraftPacket,
+    LateIndexGroup,
+    LatePacket,
+  } from '@/config/lateWorlds';
   const groups: readonly LateIndexGroup[];
   export default groups;
   export const packets: Readonly<
-    Record<string, () => Promise<{ default: LatePacket }>>
+    Record<string, () => Promise<{ default: LatePacket | LateCraftPacket }>>
   >;
 }

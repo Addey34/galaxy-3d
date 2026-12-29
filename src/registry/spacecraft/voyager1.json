@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "voyager1",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Voyager 1",
     "fr": "Voyager 1",

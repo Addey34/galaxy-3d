@@ -261,7 +261,10 @@ function deriveRegistryText() {
         if (
           name.endsWith('.json') &&
           name !== 'order.json' &&
-          !(dir === 'entities' && late.has(name.slice(0, -'.json'.length)))
+          !(
+            (dir === 'entities' || dir === 'spacecraft') &&
+            late.has(name.slice(0, -'.json'.length))
+          )
         )
           out.push({
             dir,

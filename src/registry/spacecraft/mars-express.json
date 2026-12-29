@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "mars-express",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Mars Express",
     "fr": "Mars Express",

@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "stardust",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Stardust",
     "fr": "Stardust",

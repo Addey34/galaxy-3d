@@ -81,7 +81,8 @@ export function spacecraftPlacer(
   bodies: Readonly<Record<string, CelestialBodyConfig>>,
   parentHelioAU: (name: string, date: Date) => THREE.Vector3 | null
 ): InstrumentPlacer {
-  const phases = new Map(missions.map((m) => [m.name, m.satelliteOf]));
+  // Relue quand une sonde arrive après le démarrage : la liste reçue est la même, plus longue.
+  let phases = new Map<string, readonly SatellitePhase[]>();
   const cache = new Map<string, { ms: number; au: THREE.Vector3 | null }>();
   const parentAt = (body: string, date: Date): THREE.Vector3 | null => {
     const ms = date.getTime();
@@ -92,6 +93,8 @@ export function spacecraftPlacer(
     return au;
   };
   return (out, name, helioAU, date, morph) => {
+    if (phases.size !== missions.length)
+      phases = new Map(missions.map((m) => [m.name, m.satelliteOf]));
     const body = activeSatelliteBody(phases.get(name) ?? [], date);
     const parent = body ? bodies[body] : undefined;
     const parentAU = body && parent ? parentAt(body, date) : null;

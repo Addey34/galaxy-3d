@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "jwst",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "James Webb Space Telescope",
     "fr": "Télescope spatial James Webb",

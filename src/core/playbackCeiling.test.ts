@@ -6,7 +6,7 @@ import { bodyDynamics } from '@/config/gravity';
 import { HorizonsEphemerisService } from './HorizonsEphemerisService';
 import {
   EPHEMERIDES_DIR,
-  startupManifest as horizonsManifest,
+  openedCraftManifest as horizonsManifest,
 } from './horizonsTestFixture';
 import { MAX_SIMULATION_SCALE } from '@/ui/speedSlider';
 import { bytesPerSimulatedDay, sustainableTimeScale } from './playbackBudget';

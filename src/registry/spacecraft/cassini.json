@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "cassini",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Cassini",
     "fr": "Cassini",

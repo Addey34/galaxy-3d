@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "parker-solar-probe",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Parker Solar Probe",
     "fr": "Sonde solaire Parker",

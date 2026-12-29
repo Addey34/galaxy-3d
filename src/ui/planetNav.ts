@@ -53,7 +53,11 @@ export function setupPlanetControls(
   let request = 0;
   const selectBody = (name: string): void => {
     const mine = ++request;
-    if (name === 'overview' || worldReady(name)) return select(name);
+    if (name === 'overview' || worldReady(name)) {
+      palette.close();
+      return select(name);
+    }
+    // Fermée tout de suite : celle que le visiteur rouvre pendant l'attente est à lui, l'arrivée du monde ne la ferme pas.
     palette.close();
     palette.setPending(name);
     void ensureWorlds([name]).then((ready) => {
@@ -67,7 +71,6 @@ export function setupPlanetControls(
   const select = (name: string): void => {
     selectedBody = name;
     palette.setActive(name === 'overview' ? 'overview' : name);
-    palette.close();
     if (name === 'overview') {
       camera.goToOverview();
     } else {

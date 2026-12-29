@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "osiris-rex",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "OSIRIS-REx",
     "fr": "OSIRIS-REx",

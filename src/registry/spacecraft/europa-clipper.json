@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "europa-clipper",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Europa Clipper",
     "fr": "Europa Clipper",

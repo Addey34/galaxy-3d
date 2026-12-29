@@ -64,6 +64,14 @@ export function lateWorlds(
   return out;
 }
 
+/** Les sondes tardives (`src/registry/spacecraft/`), chacune dans son paquet, dans l'ordre de leur registre. */
+export function lateCraft(
+  records: ReadonlyMap<string, { readonly startup?: false }>,
+  order: readonly string[]
+): string[] {
+  return order.filter((id) => records.get(id)?.startup === false);
+}
+
 export const KM_PER_AU = 149_597_870.7;
 /** Au-delà, une lune sort du cadre quand on regarde sa planète. Les lunes des anneaux sont à 2 ou 4 rayons, les irrégulières à plus de 90. */
 export const COMPANION_RADII = 10;

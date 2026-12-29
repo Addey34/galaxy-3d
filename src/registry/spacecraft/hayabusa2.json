@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "hayabusa2",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Hayabusa2",
     "fr": "Hayabusa2",

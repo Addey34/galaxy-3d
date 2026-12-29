@@ -38,6 +38,7 @@ import type { CelestialBodyConfig } from '@/types';
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const ENTITIES = 'src/registry/entities';
+const CRAFT = 'src/registry/spacecraft';
 const TABLES = [
   'src/config/displayAlbedo.json',
   'src/config/gazetteerIndex.json',
@@ -81,8 +82,10 @@ function startupModules(root: string): Record<string, string> {
     ),
     `${ENTITIES}/order.json`,
     ...TABLES,
+    `${CRAFT}/order.json`,
   ];
   return {
+    craft: load('spacecraft-records'),
     traits: load('world-traits'),
     manifest: JSON.stringify(
       startupManifest(
@@ -137,7 +140,7 @@ function addWorlds(root: string, late: boolean): void {
 }
 
 function copyOfRepository(root: string): void {
-  for (const dir of [ENTITIES, 'src/registry/products/textures'])
+  for (const dir of [ENTITIES, CRAFT, 'src/registry/products/textures'])
     cpSync(join(ROOT, dir), join(root, dir), { recursive: true });
   for (const file of [...TABLES, MANIFEST]) {
     mkdirSync(dirname(join(root, file)), { recursive: true });
@@ -193,6 +196,49 @@ describe('200 mondes tardifs de plus', () => {
     const size = (root: string): number =>
       worldsPlugin(root).load('\0virtual:late-worlds')!.length;
     expect((size(after) - size(before)) / COUNT).toBeLessThan(200);
+  });
+});
+
+describe('les sondes', () => {
+  const plugin = worldsPlugin(ROOT);
+  const order = (read(ROOT, `${CRAFT}/order.json`) as { order: string[] })
+    .order;
+
+  it('sont toutes tardives : leur glob les exclut, leur ordre est vide, le manifeste du démarrage n’en a aucune', () => {
+    const module = plugin.load('\0virtual:spacecraft-records')!;
+    for (const id of order) expect(module).toContain(`"!/${CRAFT}/${id}.json"`);
+    expect(
+      plugin.load('\0virtual:spacecraft-records', { ssr: true })
+    ).not.toContain(order[0]);
+    const file = join(ROOT, CRAFT, 'order.json');
+    expect(plugin.transform(readFileSync(file, 'utf8'), file)).toBe(
+      '{"order":[]}'
+    );
+    const { bodies } = startupManifest(
+      read(ROOT, MANIFEST) as unknown as EphemerisManifest,
+      lateWorldIds(ROOT)
+    );
+    const owner = (name: string) => bodies[name]?.segmentOf ?? name;
+    expect(Object.keys(bodies).filter((n) => order.includes(owner(n)))).toEqual(
+      []
+    );
+  });
+
+  it('ont chacune un paquet : leur fiche, leurs positions et leurs segments, rien d’une autre', () => {
+    for (const id of order) {
+      const packet = JSON.parse(
+        plugin
+          .load(`\0virtual:late-world/${id}`)!
+          .slice('export default '.length, -1)
+      ) as {
+        craft: { id: string };
+        ephemerides: Record<string, { segmentOf?: string }>;
+      };
+      expect(packet.craft.id).toBe(id);
+      expect(packet.ephemerides[id], id).toBeDefined();
+      for (const [name, entry] of Object.entries(packet.ephemerides))
+        expect(entry.segmentOf ?? name).toBe(id);
+    }
   });
 });
 

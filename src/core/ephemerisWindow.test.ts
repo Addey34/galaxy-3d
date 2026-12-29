@@ -10,7 +10,7 @@ import {
 } from './HorizonsEphemerisService';
 import {
   EPHEMERIDES_DIR,
-  startupManifest as horizonsManifest,
+  openedCraftManifest as horizonsManifest,
   horizonsServiceFromDisk,
   type HorizonsManifestEntry,
 } from './horizonsTestFixture';

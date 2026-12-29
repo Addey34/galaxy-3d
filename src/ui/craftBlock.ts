@@ -6,15 +6,13 @@
  * au lieu de proposer une forme inventée. Un corps qui n'est pas une sonde ne montre rien.
  */
 import { craftModelFor } from '@/config/craftModels';
-import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
+import { knownCraft } from '@/config/lateWorlds';
 import { onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import type { CraftApproach, CraftOpener } from './craftAccess';
 
-const PROBES: ReadonlySet<string> = new Set(
-  SPACECRAFT_MISSIONS.map((m) => m.name)
-);
+const PROBES: ReadonlySet<string> = new Set(knownCraft().map((m) => m.name));
 
 export function setupCraftBlock(
   api: PublicAPI,

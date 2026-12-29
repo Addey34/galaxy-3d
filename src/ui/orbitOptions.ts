@@ -377,6 +377,20 @@ export function setupOrbitOptions(
     for (const column of COLUMNS) apply[column](namesOf(column));
     syncBoxes();
     setPresetChoice(id);
+    // Un préréglage qui MONTRE les sondes les fait venir ; chacune reçoit ses cases en entrant (`addRows`).
+    if (preset?.kinds?.spacecraft?.object)
+      void lateWorldsModule()
+        .then(({ lateWorldRows }) =>
+          ensureWorlds(
+            lateWorldRows()
+              .filter(({ kind }) => kind === 'spacecraft')
+              .map((world) => world.id)
+          )
+        )
+        .catch(() => false)
+        .then((ready) => {
+          if (!ready) announceLoadFailure('worlds');
+        });
   }
 
   function buildPresetOptions(): void {
@@ -419,7 +433,20 @@ export function setupOrbitOptions(
     orbit: 'settings.group.orbit.aria',
   };
 
-  /** « Afficher N de plus » : fait venir dans la scène les mondes de ce groupe qui n'y sont pas. */
+  /** Fait venir dans la scène les mondes de ce groupe qui n'y sont pas ; le tableau se reconstruit à leur arrivée, le focus reste au groupe. */
+  async function bring(group: TableGroup, focus: string): Promise<boolean> {
+    const ready = await ensureWorlds(group.pending);
+    if (!ready) {
+      announceLoadFailure('worlds');
+      buildTable();
+    }
+    tableEl!
+      .querySelector<HTMLElement>(`[data-group="${group.id}"] ${focus}`)
+      ?.focus({ preventScroll: true });
+    return ready;
+  }
+
+  /** « Afficher N de plus » : les mondes de ce groupe que rien n'a encore demandés. */
   function moreRow(group: TableGroup): HTMLTableRowElement {
     const tr = document.createElement('tr');
     tr.className = 'oo-tr oo-more-row';
@@ -433,18 +460,8 @@ export function setupOrbitOptions(
     button.addEventListener('click', () => {
       button.setAttribute('aria-disabled', 'true');
       button.setAttribute('aria-busy', 'true');
-      void ensureWorlds(group.pending).then((ready) => {
-        if (!ready) {
-          announceLoadFailure('worlds');
-          buildTable();
-        }
-        // Le bouton a disparu avec l'ancien tableau : le focus revient à son groupe.
-        tableEl!
-          .querySelector<HTMLElement>(
-            `[data-group="${group.id}"] .oo-group-toggle`
-          )
-          ?.focus({ preventScroll: true });
-      });
+      // Le bouton disparaît avec l'ancien tableau : le focus revient à son groupe.
+      void bring(group, '.oo-group-toggle');
     });
     cell.append(button);
     tr.append(cell);
@@ -492,14 +509,29 @@ export function setupOrbitOptions(
       const boxes: Partial<Record<Column, HTMLInputElement>> = {};
       for (const column of COLUMNS) {
         const names = namesOf(column, group.rows);
-        if (names.length === 0) {
+        // Un groupe dont RIEN n'est encore là (les sondes) garde ses cases : en cocher une le fait venir.
+        const absent = group.rows.length === 0;
+        if (names.length === 0 && !absent) {
           head.append(emptyCell());
           continue;
         }
         const { cell, checkbox } = buildToggleCell(
           false,
           t(groupAria[column], { group: title }),
-          (checked) => setMany(column, names, checked)
+          (checked) => {
+            if (!absent) return setMany(column, names, checked);
+            const nth = COLUMNS.indexOf(column) + 2;
+            void bring(group, `td:nth-child(${nth}) .oo-checkbox`).then(
+              (ready) => {
+                if (ready)
+                  setMany(
+                    column,
+                    group.pending.filter((name) => state[column].has(name)),
+                    checked
+                  );
+              }
+            );
+          }
         );
         boxes[column] = checkbox;
         head.append(cell);
@@ -569,6 +601,8 @@ export function setupOrbitOptions(
         else expanded.delete(group.id);
         toggle.setAttribute('aria-expanded', String(next));
         for (const tr of members) tr.hidden = !next;
+        if (next && group.rows.length === 0)
+          void bring(group, '.oo-group-toggle');
       });
       tableEl!.append(tbody);
     }

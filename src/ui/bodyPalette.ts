@@ -316,7 +316,11 @@ export function setupBodyPalette(
     for (const { id, rows, title, more } of groups) {
       const pending = rows.filter(({ name }) => !worldReady(name));
       const folded =
-        query.trim() === '' && pending.length >= FOLD_FROM && !unfolded.has(id);
+        // Les sondes ne se replient jamais : chacune a un nom qu'on cherche, là où la centième lune de Saturne n'en a pas.
+        id !== 'nav.group.spacecraft' &&
+        query.trim() === '' &&
+        pending.length >= FOLD_FROM &&
+        !unfolded.has(id);
       let shown = 0;
       for (const { name, label, button } of rows) {
         const match =

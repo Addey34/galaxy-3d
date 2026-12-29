@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "juice",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Jupiter Icy Moons Explorer",
     "fr": "Jupiter Icy Moons Explorer",

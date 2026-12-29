@@ -83,6 +83,12 @@ async function setDate(page: Page, day: string): Promise<void> {
  */
 const ISS_VIEWPORT = { width: 640, height: 360 } as const;
 
+/** Une sonde n'est dans la liste qu'une fois celle-ci ouverte : elle n'est pas chargée au démarrage. */
+async function chooseJuno(page: Page): Promise<void> {
+  await page.locator('[aria-controls="body-palette"]').first().click();
+  await page.locator('#orbit-juno').click();
+}
+
 test('Juno : approcher, gestes, hors couverture, retour sans modèle fantôme', async ({
   page,
 }) => {
@@ -162,7 +168,7 @@ test('Juno : approcher, gestes, hors couverture, retour sans modèle fantôme', 
     ''
   );
   // Recibler après un retour : une nouvelle session propre, sans résidu.
-  await page.locator('#orbit-juno').dispatchEvent('click');
+  await chooseJuno(page);
   await approach(page);
 });
 
@@ -517,7 +523,7 @@ test('« Approcher » attend le morceau, le visiteur choisit autre chose : la co
   });
   await boot(page, 'jupiter', '2024-07-01T12:00:00Z');
   // Cibler Juno : le morceau est demandé (et retenu par la porte), la fiche propose « Approcher ».
-  await page.locator('#orbit-juno').dispatchEvent('click');
+  await chooseJuno(page);
   const button = page.locator('#craft-approach');
   await expect(button).toBeVisible({ timeout: 60_000 });
   await button.click();

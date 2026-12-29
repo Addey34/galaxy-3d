@@ -31,11 +31,15 @@ import {
 } from '@/core/observationLinks';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { allBodies } from '@/config/catalog';
-import { perCatalogue } from '@/config/worldsOnDemand';
+import { knownCraft } from '@/config/lateWorlds';
+import {
+  ensureWorlds,
+  perCatalogue,
+  worldReady,
+} from '@/config/worldsOnDemand';
 import { craftModelById, CRAFT_MODELS } from '@/config/craftModels';
 import { CAMERA_SETTINGS } from '@/config/engine';
 import { SEEN_FROM_PROBE, seenSideDay, seenSidePass } from '@/config/seenSide';
-import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import type { PublicAPI } from '@/SolarSystemApp';
@@ -48,17 +52,17 @@ import type { ObservationActions } from './observationAccess';
 import { loadSearchIndex } from './searchIndexLoader';
 
 const MS_PER_DAY = 86_400_000;
-const PROBES: ReadonlySet<string> = new Set(
-  SPACECRAFT_MISSIONS.map((m) => m.name)
-);
-const PHASES = Object.fromEntries(
-  SPACECRAFT_MISSIONS.map((m) => [
-    m.name,
-    m.satelliteOf.map((phase) => ({
-      ...phase,
-      proof: SMALL_BODY_KINDS.has(CELESTIAL_CONFIG.bodies[phase.body]!.kind),
-    })),
-  ])
+const PROBES: ReadonlySet<string> = new Set(knownCraft().map((m) => m.name));
+const PHASES = perCatalogue(() =>
+  Object.fromEntries(
+    knownCraft().map((m) => [
+      m.name,
+      m.satelliteOf.map((phase) => ({
+        ...phase,
+        proof: SMALL_BODY_KINDS.has(CELESTIAL_CONFIG.bodies[phase.body]!.kind),
+      })),
+    ])
+  )
 );
 const bodies = perCatalogue(
   () => new Map(allBodies(CELESTIAL_CONFIG).map((b) => [b.name, b]))
@@ -110,7 +114,7 @@ export function setupObservationBlock(
     index,
     tours: tourCatalogue,
     craft: CRAFT,
-    phases: PHASES,
+    phases: PHASES(),
     nextEvent: nextEventFor(body),
     seen: seenOf(body),
     shots: SEEN_FROM_PROBE.get(body) ?? null,
@@ -193,6 +197,15 @@ export function setupObservationBlock(
   const guard = createStaleGuard();
   const showSeenSide = (body: string, atIso: string, from = 'sun'): void => {
     const camera = api.cameraSystem;
+    // La sonde d'où l'on regarde n'est peut-être pas encore là : elle d'abord, puisque le saut de date demande SES positions aussi.
+    if (from !== 'sun' && !worldReady(from)) {
+      const waiting = guard.issue();
+      void ensureWorlds([from]).then((ready) => {
+        if (guard.isCurrent(waiting) && actions.getSelectedBody() === body)
+          showSeenSide(body, atIso, ready ? from : 'sun');
+      });
+      return;
+    }
     actions.pause();
     leave(atIso);
     getAnnouncer().announce(t('a11y.dateChanged', { date: day(atIso) }));

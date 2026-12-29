@@ -27,7 +27,7 @@ import type {
 } from '@/types';
 import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies } from './catalog';
-import { SPACECRAFT_MISSIONS } from './spacecraft';
+import { SPACECRAFT_MISSIONS, type SpacecraftMission } from './spacecraft';
 import { INTERSTELLAR_OBJECTS } from './interstellar';
 
 /**
@@ -46,6 +46,18 @@ export const MARKER_FRAMING_RADIUS = 0.5;
  * environnement. La caméra le suit ensuite comme n'importe quelle cible.
  */
 const MARKER_CAMERA_DISTANCE = { educ: 8, explo: 8 };
+
+/** Une sonde entrée après le démarrage (`config/lateWorlds.ts`) : dans les mêmes tables que les autres. */
+export function adoptSpacecraft(mission: SpacecraftMission): void {
+  const cfg = spacecraftConfig(mission);
+  SPACECRAFT_MISSIONS.push(mission);
+  for (const table of [NAVIGABLE_TARGETS, NAVIGABLE_BODIES])
+    (table as Map<string, CelestialBodyConfig>).set(mission.name, cfg);
+  (LANDING_PAGE_BODIES as Set<string>).add(mission.name);
+}
+
+const spacecraftConfig = (m: SpacecraftMission): CelestialBodyConfig =>
+  markerConfig('spacecraft', m.displayName, m.description, m.color, m.facts);
 
 function markerConfig(
   kind: 'spacecraft' | 'interstellar',
@@ -77,19 +89,7 @@ function markerConfig(
  */
 export const NAVIGABLE_TARGETS: ReadonlyMap<string, CelestialBodyConfig> =
   new Map<string, CelestialBodyConfig>([
-    ...SPACECRAFT_MISSIONS.map(
-      (m) =>
-        [
-          m.name,
-          markerConfig(
-            'spacecraft',
-            m.displayName,
-            m.description,
-            m.color,
-            m.facts
-          ),
-        ] as const
-    ),
+    ...SPACECRAFT_MISSIONS.map((m) => [m.name, spacecraftConfig(m)] as const),
     ...INTERSTELLAR_OBJECTS.map(
       (o) =>
         [

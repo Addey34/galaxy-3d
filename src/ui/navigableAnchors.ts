@@ -48,16 +48,30 @@ interface Anchor {
   target: CameraTarget;
 }
 
+/** Les jours que le fichier d'une sonde couvre, lus au manifeste à la construction. */
+export interface DeclaredCoverage {
+  readonly name: string;
+  readonly fromMs: number;
+  readonly toMs: number;
+}
+
 export interface NavigableAnchors {
   /** Cibles caméra, indexées par nom — à remettre à `CameraSystem.registerTargets`. */
   readonly targets: Record<string, CameraTarget>;
+  /** Donne une ancre, et une entrée de `targets`, aux sondes entrées après le démarrage. */
+  addSpacecraft(): void;
   /** Replace chaque ancre pour cette date et cet état de morph. À appeler par frame. */
   update(date: Date, morph: number): void;
   /** Vrai si la source a répondu pour cet objet au dernier `update`. */
   isAvailable(name: string): boolean;
-  /** Notifié quand l'ensemble des objets disponibles change (et une fois au premier calcul). */
+  /**
+   * Les sondes que rien n'a encore chargées : la liste les nomme, donc elle doit dire lesquelles n'existent pas à cette date. Leur
+   * couverture DÉCLARÉE, au jour près, en tient lieu jusqu'à leur arrivée ; ensuite c'est la source qui répond.
+   */
+  announce(coverage: readonly DeclaredCoverage[]): void;
+  /** Notifié quand l'ensemble des objets indisponibles change (et une fois au premier calcul). */
   onAvailabilityChange(
-    listener: (available: ReadonlySet<string>) => void
+    listener: (unavailable: ReadonlySet<string>) => void
   ): void;
   dispose(): void;
 }
@@ -73,8 +87,10 @@ export function createNavigableAnchors(
 ): NavigableAnchors {
   const anchors: Anchor[] = [];
   const targets: Record<string, CameraTarget> = {};
-  const listeners: ((available: ReadonlySet<string>) => void)[] = [];
-  let lastAvailableKey = '\u0000';
+  const listeners: ((unavailable: ReadonlySet<string>) => void)[] = [];
+  let declared: readonly DeclaredCoverage[] = [];
+  let unavailable: ReadonlySet<string> = new Set();
+  let lastKey = '\u0000';
 
   const add = (name: string, positionAU: PositionSource): void => {
     const cfg = NAVIGABLE_TARGETS.get(name);
@@ -96,8 +112,13 @@ export function createNavigableAnchors(
     targets[name] = anchor.target;
   };
 
-  for (const mission of SPACECRAFT_MISSIONS)
-    add(mission.name, (date) => horizons.getHeliocentricAU(mission.name, date));
+  /** Les sondes sans ancre : toutes au départ, puis chacune de celles qui arrivent. */
+  const addSpacecraft = (): void => {
+    for (const { name } of SPACECRAFT_MISSIONS)
+      if (!targets[name])
+        add(name, (date) => horizons.getHeliocentricAU(name, date));
+  };
+  addSpacecraft();
 
   // La règle même du marqueur (`interstellarSceneAU`) : la caméra suit le point dessiné.
   for (const object of INTERSTELLAR_OBJECTS)
@@ -106,33 +127,38 @@ export function createNavigableAnchors(
   const scratch = new THREE.Vector3();
 
   const update = (date: Date, morph: number): void => {
-    let key = '';
+    const off: string[] = [];
     for (const anchor of anchors) {
       const posAU = anchor.positionAU(date);
       anchor.available = posAU !== null;
       if (posAU) {
         place(scratch, anchor.name, posAU, date, morph);
         anchor.group.position.copy(scratch);
-        key += anchor.name + ';';
-      }
+      } else off.push(anchor.name);
     }
-    if (key !== lastAvailableKey) {
-      lastAvailableKey = key;
-      const available = new Set(
-        anchors.filter((a) => a.available).map((a) => a.name)
-      );
-      for (const listener of listeners) listener(available);
+    const ms = date.getTime();
+    for (const { name, fromMs, toMs } of declared)
+      if (!targets[name] && (ms < fromMs || ms > toMs)) off.push(name);
+    const key = off.join(';');
+    if (key !== lastKey) {
+      lastKey = key;
+      unavailable = new Set(off);
+      for (const listener of listeners) listener(unavailable);
     }
   };
 
   return {
     targets,
+    addSpacecraft,
+    announce: (coverage) => {
+      declared = coverage;
+    },
     update,
     isAvailable: (name) =>
       anchors.find((a) => a.name === name)?.available ?? false,
     onAvailabilityChange: (listener) => {
       listeners.push(listener);
-      listener(new Set(anchors.filter((a) => a.available).map((a) => a.name)));
+      listener(unavailable);
     },
     dispose: () => {
       for (const anchor of anchors) scene.remove(anchor.group);
