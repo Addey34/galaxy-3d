@@ -8,7 +8,11 @@
  */
 import { localizedOrKey } from '@/i18n/localizedOrKey';
 import { loadCardText } from '@/config/cardText';
-import { factProvenancePending } from '@/config/cardFacts';
+import {
+  cardSource,
+  cardSourceHosts,
+  factProvenancePending,
+} from '@/config/cardFacts';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import {
   allBodies,
@@ -51,7 +55,6 @@ import {
   type FactEntry,
   type FactValue,
 } from '@/core/bodyFacts';
-import { FACT_SOURCE_HOSTS, factSource } from '@/config/factSources';
 import { bodyAccentColor, hexToRgbTriplet, onAccentChange } from './bodyAccent';
 import {
   convertAcceleration,
@@ -554,7 +557,7 @@ export function bodyStats(name: string, cfg: CelestialBodyConfig): Stat[] {
     const formatted = formatFact(name, entry.field, entry.value);
     const uncertainty = displayedUncertainty(entry);
     const absolute = displayedAbsoluteUncertainty(entry);
-    const source = factSource(provenance.source);
+    const source = cardSource(provenance.source);
     stats.push({
       label,
       value:
@@ -617,7 +620,7 @@ export function bodySources(
   const entries = cardEntries(cfg);
   const items: SourceItem[] = [];
   for (const [id, index] of citationOrder(entries)) {
-    const source = factSource(id);
+    const source = cardSource(id);
     if (!source) continue;
     // Regroupé par méthode : « Valeurs mesurées : rayon, masse · Valeurs dérivées : gravité ».
     const byMethod = new Map<string, string[]>();
@@ -1004,7 +1007,7 @@ export function setupBodyInfo(coordinator?: OverlayCoordinator): BodyInfoPanel {
           const li = document.createElement('li');
           li.value = item.index;
           const link = document.createElement('a');
-          const url = safeExternalUrl(item.url, FACT_SOURCE_HOSTS);
+          const url = safeExternalUrl(item.url, cardSourceHosts());
           if (url) {
             link.href = url;
             link.target = '_blank';

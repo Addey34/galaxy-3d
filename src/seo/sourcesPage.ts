@@ -5,7 +5,7 @@
  *   - textures : le registre `src/registry/products/` (couches livrées), croisé avec les couches que le
  *     catalogue livre réellement. Une couche SANS provenance fait échouer le build : une page qui
  *     la tairait mentirait par omission, et un contrôle qui l'ignorerait ne contrôlerait rien ;
- *   - données physiques : le registre `config/factSources.ts`, croisé avec les provenances que le
+ *   - données physiques : le registre `config/factSourceRegistry.ts`, croisé avec les provenances que le
  *     catalogue déclare champ par champ (`realData.sources`) et ses valeurs non publiées ;
  *   - modèles de forme : le `ModelConfig` du catalogue (crédit, carte de couleur, albédo) ;
  *   - éphémérides : `public/assets/ephemerides/manifest.json` ;
@@ -19,7 +19,7 @@
  */
 import type { CelestialConfig } from '@/types';
 import { flattenBodies } from '@/config/catalog';
-import { FACT_SOURCES } from '@/config/factSources';
+import { FACT_SOURCES } from '@/config/factSourceRegistry';
 import {
   EVENT_PROVIDERS,
   TILE_PROVIDERS,

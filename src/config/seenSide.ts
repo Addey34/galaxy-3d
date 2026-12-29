@@ -32,3 +32,27 @@ export function seenSideDay(body: string): string | null {
         null)
     : null;
 }
+
+/**
+ * Un corps qui CULBUTE n'a pas de « côté photographié » : chaque passage en a vu un autre. La scène sait le tourner comme il l'était
+ * (`config/hyperionTumble.json`), et la caméra se place où était la sonde. Un instant par passage, celui d'une photo de près ;
+ * `hyperionTumble.test.ts` exige que chacun soit une photo du relevé.
+ */
+export const SEEN_FROM_PROBE: ReadonlyMap<
+  string,
+  { readonly probe: string; readonly at: readonly string[] }
+> = new Map([
+  [
+    'hyperion',
+    {
+      probe: 'cassini',
+      at: [
+        '2005-06-11T03:11:56Z',
+        '2005-09-25T21:21:16Z',
+        '2006-06-28T11:19:27Z',
+        '2010-11-28T02:41:56Z',
+        '2011-08-25T19:57:35Z',
+      ],
+    },
+  ],
+]);

@@ -26,8 +26,8 @@ const RELATION_RANK: Record<ProbeRelation, number> = {
 };
 
 export type ObservationLink =
-  /** Le côté qu'une sonde a photographié, à l'instant de son passage, quand le Soleil l'éclairait. */
-  | { kind: 'seen'; at: string }
+  /** Le côté qu'une sonde a photographié, à l'instant de son passage, quand le Soleil l'éclairait. `probe` : vu de la sonde elle-même. */
+  | { kind: 'seen'; at: string; probe?: string }
   /** Une visite guidée qui rejoint ce corps (ou y plonge vers `place`). */
   | { kind: 'tour'; tour: string; place: string | null }
   /** Une sonde reliée à ce corps, avec la preuve et sa date ; `model` : l'inspection 3D existe. */
@@ -66,6 +66,8 @@ export interface ObservationData {
   nextEvent?: { at: string; kind: string } | null;
   /** La carte de ce corps vient d'un survol (`SURFACE_SEEN_BY_BODY`) : son jour, la planète du système traversé, et l'instant si l'index ne l'a pas. */
   seen?: { day: string; parent: string | null; at?: string | null } | null;
+  /** Les instants où une sonde a photographié ce corps, quand la scène sait le tourner comme il l'était (`SEEN_FROM_PROBE`). */
+  shots?: { probe: string; at: readonly string[] } | null;
   /** Le corps qui porte la couche des satellites, et l'étoile du voisinage solaire. */
   satellitesBody?: string;
   neighbourhoodBody?: string;
@@ -183,6 +185,8 @@ export function bodyLinks(
     const at = pass?.[2] ?? seen.at;
     if (at) links.push({ kind: 'seen', at });
   }
+  for (const at of data.shots?.at ?? [])
+    links.push({ kind: 'seen', at, probe: data.shots!.probe });
   for (const tour of data.tours) {
     if (!tour.bodies.includes(body)) continue;
     const place = tour.places.find((p) => p.body === body)?.name ?? null;

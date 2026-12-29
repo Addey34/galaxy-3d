@@ -807,7 +807,7 @@
       }
     },
     "dinkinesh-lucy": {
-      "$comment": "Dinkinesh vu par Lucy, 2023-11-01 (NASA PDS, domaine public ; passage à 431 km à 16 h 54 min 42 s). Images L'LORRI partiellement traitées, poses de 2 ms : les seules jamais saturées, une toutes les 15 secondes. Aucun modèle de forme n'est publié et `dinkinesh_v10.tpc` date d'avant le passage : la forme est la toupie de l'article, l'orientation celle que l'application dessine (`truthArticle`, lue dans le relevé des faits).",
+      "$comment": "Dinkinesh vu par Lucy, 2023-11-01 (NASA PDS, domaine public ; passage à 431 km à 16 h 54 min 42 s). Images L'LORRI partiellement traitées, poses de 2 ms : les seules jamais saturées, une toutes les 15 secondes. Aucun modèle de forme n'est publié et `dinkinesh_v10.tpc` n'a que des valeurs d'attente d'avant le passage : l'orientation est celle que l'application dessine (`truthArticle`, lue dans le relevé des faits) et la forme le relief que `stereo` tire des photos elles-mêmes, posé sur la toupie de l'article. Une paroi raide de ce relief est vue à plus de 70 degrés : `maxAngle` 82, sinon le grand sillon sort troué.",
       "body": "dinkinesh",
       "naifBody": "920152830",
       "spacecraft": "-49",
@@ -822,6 +822,40 @@
       "images": ["lor_0752129587_03607_00001_1x1_sci_04", "lor_0752129647_03619_00001_1x1_sci_04", "lor_0752129707_03631_00001_1x1_sci_04"],
       "imageSuffix": ".fit",
       "imageFormat": "fits-header",
+      "stereo": {
+        "$comment": "Une photo toutes les 15 secondes, de 16:52:09 à 16:58:54 : ensuite un pixel vaut plus de six mètres. La 03625 (16:55:39), Soleil dans le dos, n'a presque aucun contraste.",
+        "images": [
+          "lor_0752129467_03583_00001_1x1_sci_04",
+          "lor_0752129482_03586_00001_1x1_sci_04",
+          "lor_0752129497_03589_00001_1x1_sci_04",
+          "lor_0752129512_03592_00001_1x1_sci_04",
+          "lor_0752129527_03595_00001_1x1_sci_04",
+          "lor_0752129542_03598_00001_1x1_sci_04",
+          "lor_0752129557_03601_00001_1x1_sci_04",
+          "lor_0752129572_03604_00001_1x1_sci_04",
+          "lor_0752129587_03607_00001_1x1_sci_04",
+          "lor_0752129602_03610_00001_1x1_sci_04",
+          "lor_0752129617_03613_00001_1x1_sci_04",
+          "lor_0752129632_03616_00001_1x1_sci_04",
+          "lor_0752129647_03619_00001_1x1_sci_04",
+          "lor_0752129662_03622_00001_1x1_sci_04",
+          "lor_0752129692_03628_00001_1x1_sci_04",
+          "lor_0752129707_03631_00001_1x1_sci_04",
+          "lor_0752129722_03634_00001_1x1_sci_04",
+          "lor_0752129737_03637_00001_1x1_sci_04",
+          "lor_0752129752_03640_00001_1x1_sci_04",
+          "lor_0752129767_03643_00001_1x1_sci_04",
+          "lor_0752129782_03646_00001_1x1_sci_04",
+          "lor_0752129797_03649_00001_1x1_sci_04",
+          "lor_0752129812_03652_00001_1x1_sci_04",
+          "lor_0752129827_03655_00001_1x1_sci_04",
+          "lor_0752129842_03658_00001_1x1_sci_04",
+          "lor_0752129857_03661_00001_1x1_sci_04",
+          "lor_0752129872_03664_00001_1x1_sci_04"
+        ],
+        "after": "lor_0752129692_03628_00001_1x1_sci_04",
+        "shape": ".cache/shapes/dinkinesh_lucy_stereo.tab"
+      },
       "truthArticle": true,
       "search": { "coarseBin": [8, 8], "fineBin": [4, 4], "coarseSigma": 1, "fineSigma": 1, "maxShiftPx": [400, 400] },
       "map": {
@@ -853,7 +887,8 @@
         "detailSigmaDeg": 8,
         "detailEdgeDeg": 3,
         "limbPx": 3,
-        "maxAngle": 70,
+        "maxAngle": 82,
+        "pointsPerCell": 3,
         "weightByResolution": true,
         "maskNoData": true
       }
@@ -1145,8 +1180,20 @@
         "spinAxis": [1, 0, 0],
         "enterScore": 7,
         "mapScore": 5,
+        "motion": {
+          "$comment": "Deux longues périodes que la mécanique relie (`motion`, cf. scripts/spice-pose/motion.py). `leave` : les deux photos de juillet 2007, lointaines ; des orientations tirées au hasard leur vont aussi bien que la prédiction (11,9 contre 12,1), elles ne prouvent donc rien. Masses de Saturne et de Titan, km3/s2 : éphéméride SAT441 du JPL.",
+          "center": "699",
+          "centerGm": 37931206.23,
+          "pulls": { "606": 8978.1371 },
+          "spans": [["2005-04-15", "2007-09-15"], ["2010-08-15", "2012-01-15"], ["2015-05-15", "2015-06-15"], ["2016-08-08", "2016-09-05"]],
+          "arcs": [["2005-06-01T00:00:00Z", "2007-03-01T00:00:00Z"], ["2010-11-01T00:00:00Z", "2011-10-01T00:00:00Z"]],
+          "leave": ["N1563883844", "N1563889253"],
+          "toleranceDeg": 5,
+          "marginDays": 60,
+          "stepHours": 6
+        },
         "names": {
-          "$comment": "Les cinq noms de l'UAI, lus sur les deux photos de Cassini que l'USGS legende (hyperion.pdf). Les deux photos ont ete retrouvees dans l'archive (ressemblance 0,85 et 0,89) et chaque nom y est releve au pixel. Les coordonnees publiees viennent de Voyager (1982) : trois crateres sur cinq s'y retrouvent a un degre pres par une seule rotation, Helios et la crete non.",
+          "$comment": "Les cinq noms de l'UAI, lus sur les deux photos de Cassini que l'USGS legende (hyperion.pdf). Les deux photos ont ete retrouvees dans l'archive (ressemblance 0,85 et 0,89) et chaque nom y est releve au pixel. Les coordonnees publiees viennent de Voyager (1982) : trois crateres sur cinq s'y retrouvent a un degre et demi pres par une seule rotation, Helios et la crete non.",
           "source": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/hyperion.pdf",
           "places": {
             "Bahloo": { "photo": "N1506381083", "line": 627, "sample": 722 },

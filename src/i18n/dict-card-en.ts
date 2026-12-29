@@ -899,6 +899,7 @@ export const cardEn = {
   'obs.bodyMission': '{body}: mission target',
   'obs.bodyMissionFrom': '{body}: at this body from {date}',
   'obs.seen': 'See the side the probe photographed, lit as on {date}',
+  'obs.seenFrom': 'See it as {probe} did on {date}',
   'obs.inspect': 'Inspect {probe} in 3D',
   'obs.event': 'Next event: {event}, {date}',
   'obs.satellites': 'Show the satellites in orbit',
@@ -934,7 +935,9 @@ export const cardEn = {
   'bi.shapeOrigin.lobes':
     'Two bodies touching each other, {near} and {far} m across, drawn from the dimensions the mission read on Lucy’s pictures from {date}, to within 10%. The place where they touch was in shadow: how thick the neck is there is not known. Like our Moon, it always turns the same side to the world it goes round.',
   'bi.shapeOrigin.top':
-    'This world is shaped like a spinning top: it is the figure the mission team fitted to the pictures Lucy took on {date}. The ridge along its equator, 40 to 100 metres high, and its large trough are not raised or carved here: you see them in the pictures laid on the ground, with that day’s shadows. Lucy saw only one side. The length of its day is not known closely enough to say which face it shows today: far from that date, the one you see is arbitrary.',
+    'On the side Lucy saw on {date}, the relief is real: Galaxy measured it by comparing 27 of its pictures, taken from different angles, as our two eyes do. Elsewhere, the ground is the smooth spinning top published by the mission team. The length of its day is not known closely enough to say which face it shows today: far from that date, the one you see is arbitrary.',
+  'bi.shapeOrigin.lightCurve':
+    'No spacecraft has seen this world yet. Its shape is an egg of {size} km, worked out from the way its brightness varies and from stars it has hidden. Its axis and the length of its day are known well enough to tell which side it shows on a given date. Its hollows and bumps are unknown, so they are not drawn: Lucy will photograph them.',
   'bi.shapeOrigin.lostPhase':
     'The shape of this world comes from 37 stars it hid between 2011 and 2025 and from the way its brightness varies: an egg that turns in a little under 18 hours. That length is not known closely enough to say which face it shows today, so the face you see is arbitrary. A simply flattened globe, turning twice as fast, remains possible.',
   'bi.shapeOrigin.assisted': 'Brighten the ring ({gain} times)',
@@ -943,6 +946,13 @@ export const cardEn = {
   'bi.shapeOrigin.assistedRings': 'Brighten the rings ({gain} times)',
   'bi.shapeOrigin.faintRings':
     'Seen face-on, its two rings block less than 1% of the light that crosses them, and the picture shows them that way: almost invisible. This instrument aid brightens them. How bright their dust is has not been measured: it is assumed to be as dark as the ground of Quaoar. One stretch of the outer ring is much denser, but nobody knows where it is today or how long it is, so it is not drawn.',
+  // Un corps qui culbute (`ui/tumbleBlock`).
+  'tb.title': 'Which way it is turned',
+  'tb.period': 'from {from} to {to}',
+  'tb.known':
+    'On this date, {body} shows its true face, to within ten degrees: Galaxy worked out its motion from Cassini’s photographs and from the pull of Saturn and Titan.',
+  'tb.unknown':
+    '{body} tumbles chaotically: which way it was turned on this date is not known, and the side shown is arbitrary. Galaxy knows its true orientation {periods}.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'The ground',
   'im.measured': 'Measured colour',

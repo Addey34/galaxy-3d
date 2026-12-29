@@ -6,7 +6,7 @@
  * fournisseur de tuiles sous un nom qui ment.
  *
  * Pourquoi ce module existe à part de `./index.ts`, et ce n'est pas une préférence de rangement.
- * L'application importe `index.ts` (par la façade `config/factSources.ts`), donc tout ce qu'il
+ * L'application importe `index.ts` (par `core/positionProvenance.ts`), donc tout ce qu'il
  * importe part dans le bundle de chaque visiteur. Mesuré : avec ces deux fiches dans `index.ts`,
  * la prose bilingue de leurs conditions se retrouvait mot pour mot dans
  * `dist/assets/SolarSystemApp-*.js`, alors que RIEN à l'exécution ne les lit — la couche ne

@@ -21,10 +21,10 @@
     "color": "0xa3c46b",
     "fallbackColor": "0x565656",
     "description": {
-      "en": "A Jupiter Trojan asteroid about 21 kilometres across. NASA’s Lucy is due to fly past it on 15 September 2027.",
-      "fr": "Un astéroïde troyen de Jupiter d’environ 21 kilomètres. La sonde Lucy de la NASA doit le survoler le 15 septembre 2027.",
-      "es": "Un asteroide troyano de Júpiter de unos 21 kilómetros. La sonda Lucy de la NASA debe sobrevolarlo el 15 de septiembre de 2027.",
-      "pt-BR": "Um asteroide troiano de Júpiter com cerca de 21 quilômetros. A sonda Lucy da NASA deve passar por ele em 15 de setembro de 2027."
+      "en": "A Jupiter Trojan asteroid shaped like a thick disc, about 28 kilometres across and 11 thick. This outline comes from the stars it has hidden; no spacecraft has seen it yet. NASA’s Lucy is due to fly past it on 15 September 2027.",
+      "fr": "Un astéroïde troyen de Jupiter en forme de disque épais, d’environ 28 kilomètres de large et 11 d’épaisseur. Cette silhouette vient des étoiles qu’il a cachées ; aucune sonde ne l’a encore vu. La sonde Lucy de la NASA doit le survoler le 15 septembre 2027.",
+      "es": "Un asteroide troyano de Júpiter con forma de disco grueso, de unos 28 kilómetros de ancho y 11 de grosor. Esta silueta procede de las estrellas que ha ocultado; ninguna sonda lo ha visto aún. La sonda Lucy de la NASA debe sobrevolarlo el 15 de septiembre de 2027.",
+      "pt-BR": "Um asteroide troiano de Júpiter em forma de disco espesso, com cerca de 28 quilômetros de largura e 11 de espessura. Essa silhueta vem das estrelas que ele ocultou; nenhuma sonda o viu ainda. A sonda Lucy da NASA deve passar por ele em 15 de setembro de 2027."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/15094_Polymele",
@@ -79,22 +79,21 @@
       }
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 159.88,
+      "source": "naif-polymele-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "polymele_v11.tpc, BODY920015094"
     },
     "rotationPeriod": {
-      "value": 5.8607,
-      "source": "jpl-sbdb",
-      "method": "measured",
-      "citation": "[Buie, M. W. et al. (2018) AJ 155, Issue 6, article id. 245]"
+      "value": 11.51,
+      "source": "naif-polymele-pck",
+      "method": "derived",
+      "citation": "polymele_v11.tpc, BODY920015094"
     }
   },
   "notes": {
+    "facts.rotationPeriod": "REMPLACE le 2026-12-29 les 5,8607 h de la SBDB (Buie et al. 2018) : le noyau de la mission fait tourner ce corps en 11,51 h, à peu près le double. Le disque est rond vu de dessus (14 × 14 km) : la face montrée ne se distingue pas.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '15094;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."

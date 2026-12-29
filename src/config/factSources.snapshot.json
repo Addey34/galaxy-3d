@@ -42,7 +42,8 @@
       "2026-12-25",
       "2026-12-26",
       "2026-12-27",
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
     "nssdcaDefinitions": [
       "2026-12-23"
@@ -3548,6 +3549,58 @@
         },
         "radiiKm": null
       },
+      "eurybates": {
+        "naifId": 920003548,
+        "system": null,
+        "kernel": "eurybates_v11.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            6.612,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -67.267,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 229.156,
+          "pmRateDegPerDay": 992.79210981,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null
+      },
+      "polymele": {
+        "naifId": 920015094,
+        "system": null,
+        "kernel": "polymele_v11.tpc",
+        "rotation": {
+          "poleRaDeg": [
+            145.93,
+            0,
+            0
+          ],
+          "poleDecDeg": [
+            -67.77,
+            0,
+            0
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 160.04,
+          "pmRateDegPerDay": 750.3627568,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": [
+          14,
+          14,
+          5.6
+        ]
+      },
       "bennu": {
         "naifId": 2101955,
         "system": null,
@@ -6903,7 +6956,7 @@
             "poleDecDeg": [
               -64.601
             ],
-            "pmDeg": 295.2038,
+            "pmDeg": 301.4038,
             "pmRateDegPerDay": 2310.96370396,
             "pmQuadDegPerDay2": 0
           }
@@ -7128,6 +7181,124 @@
             ],
             "pmDeg": 69.5181,
             "pmRateDegPerDay": 84.05826536,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
+    "mottola-2023-eurybates-orus": {
+      "url": "https://iopscience.iop.org/article/10.3847/PSJ/acaf79",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "T0 (JDTDB) 0 (deg) W0 (deg) W (deg day-1)",
+        "Eurybates 8.7027283 ± 0.0000029 320, -60 7, -67 3, 5 150 158 2,448,765.0 65.418 229.156 992.79211 ± 0.00033",
+        "77.5 71.3 61.8 1.09 1.15 69.3 ± 1.4",
+        "Orus 13.486190 ± 0.000017 33, -59 54, -42 3, 5 149 154 2,455,116.0 60.854 17.413 640.65535 ± 0.00081",
+        "70.7 63.0 51.4 1.12 1.23 60.5 ± 0.9",
+        "Eurybates at the time of the 2021 October 20 event",
+        "Orus at the time of the 2021 October 16 event",
+        "0.042 ± 0.003 0.044 ± 0.003",
+        "0.039 ± 0.002 0.040 ± 0.002"
+      ],
+      "albedoOf": [
+        {
+          "body": "eurybates",
+          "value": 0.044,
+          "quote": "0.042 ± 0.003 0.044 ± 0.003"
+        },
+        {
+          "body": "orus",
+          "value": 0.04,
+          "quote": "0.039 ± 0.002 0.040 ± 0.002"
+        }
+      ],
+      "shapeOf": [
+        {
+          "body": "eurybates",
+          "radiiKm": [
+            38.75,
+            35.65,
+            30.9
+          ],
+          "lightCurve": true,
+          "occultation": {
+            "seenAt": "2021-10-20"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              7.38
+            ],
+            "poleDecDeg": [
+              -67.28
+            ],
+            "pmDeg": 229.156,
+            "pmRateDegPerDay": 992.79211,
+            "pmQuadDegPerDay2": 0
+          }
+        },
+        {
+          "body": "orus",
+          "radiiKm": [
+            35.35,
+            31.5,
+            25.7
+          ],
+          "lightCurve": true,
+          "occultation": {
+            "seenAt": "2021-10-16"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              54.173
+            ],
+            "poleDecDeg": [
+              -42.443
+            ],
+            "pmDeg": 17.413,
+            "pmRateDegPerDay": 640.65535,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
+    "mottola-2020-leucus": {
+      "url": "https://arxiv.org/abs/2009.08951",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "the maximum dimensions for Leucus are LX = 60.8 km, LY = 39.2 km and LZ = 27.8 km",
+        "The body X axis also defines the location of the prime meridian",
+        "445.683 ± 0.007 208 +77 248 +58 3 13 10 2456378.0 -76.129 60.014 19.38596 ± 0.00030 0.043 ± 0.002",
+        "diameter of the convex model is D = 41.0 ± 0.7 km",
+        "LE20191229"
+      ],
+      "albedoOf": [
+        {
+          "body": "leucus",
+          "value": 0.043,
+          "quote": "445.683 ± 0.007 208 +77 248 +58 3 13 10 2456378.0 -76.129 60.014 19.38596 ± 0.00030 0.043 ± 0.002"
+        }
+      ],
+      "shapeOf": [
+        {
+          "body": "leucus",
+          "radiiKm": [
+            30.4,
+            19.6,
+            13.9
+          ],
+          "lightCurve": true,
+          "occultation": {
+            "seenAt": "2019-12-29"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              247.708
+            ],
+            "poleDecDeg": [
+              58.425
+            ],
+            "pmDeg": 60.014,
+            "pmRateDegPerDay": 19.38596,
             "pmQuadDegPerDay2": 0
           }
         }

@@ -15,8 +15,10 @@
  * chaque valeur « pas encore sourcée », une affirmation fausse à l'écran. `ui/bodyInfo.ts` lit
  * donc `factProvenancePending()` et marque sa liste occupée.
  *
- * En test et dans les pages générées, les fiches ne sont pas allégées : rien n'est en attente, et
- * `loadCardFacts` rend 0 sans rien demander.
+ * Le REGISTRE DES SOURCES (qui publie, sous quel titre, à quelle adresse) arrive par le même chemin depuis le 2026-12-29 : sans lui, une
+ * fiche citerait des numéros sans nom.
+ *
+ * En test et dans les pages générées, les fiches ne sont pas allégées : il ne manque alors que le registre, et `loadCardFacts` rend 0.
  */
 import { NAVIGABLE_BODIES } from './navigable';
 import { ENTITY_RECORDS } from '@/registry/entities';
@@ -25,6 +27,7 @@ import { INTERSTELLAR_RECORDS } from '@/registry/interstellar';
 import { hydrateFactProvenance } from '@/registry/load';
 import { FACTS_DEFERRED_FLAG } from '@/core/registryText';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
+import type { FactSource } from './factSources';
 
 const deferred = [
   ...ENTITY_RECORDS,
@@ -32,13 +35,22 @@ const deferred = [
   ...INTERSTELLAR_RECORDS,
 ].some((record) => (record as Record<string, unknown>)[FACTS_DEFERRED_FLAG]);
 
-let hydrated = false;
+type SourceRegistry = typeof import('./factSourceRegistry');
+let sources: SourceRegistry | null = null;
 let pending: Promise<number> | null = null;
 
-/** Vrai tant que la provenance des faits n'est pas reposée sur les corps. */
+/** Vrai tant que la provenance des faits n'est pas reposée sur les corps, ou que le registre des sources manque. */
 export function factProvenancePending(): boolean {
-  return deferred && !hydrated;
+  return sources === null;
 }
+
+/** La source citée par un fait ; `undefined` si le registre ne la connaît pas, ou n'est pas encore là (`factProvenancePending`). */
+export const cardSource = (id: string): FactSource | undefined =>
+  sources?.factSource(id);
+
+/** Les hôtes vers lesquels la fiche accepte un lien. */
+export const cardSourceHosts = (): ReadonlySet<string> =>
+  sources?.FACT_SOURCE_HOSTS ?? new Set();
 
 /**
  * Repose la provenance une fois, et rend le nombre de faits reposés. Idempotent ; un échec de
@@ -48,18 +60,19 @@ export function loadCardFacts(): Promise<number> {
   if (!factProvenancePending()) return Promise.resolve(0);
   if (pending) return pending;
   const run = Promise.all([
-    import('virtual:registry-text/card-facts'),
+    deferred ? import('virtual:registry-text/card-facts') : null,
+    import('./factSourceRegistry'),
     loadDeferredMessages(),
-  ]).then(([module]) => {
-    const count = hydrateFactProvenance(
+  ]).then(([module, registry]) => {
+    sources = registry;
+    if (!module) return 0;
+    return hydrateFactProvenance(
       NAVIGABLE_BODIES as ReadonlyMap<
         string,
         { realData?: Record<string, unknown> }
       >,
       module.default
     );
-    hydrated = true;
-    return count;
   });
   pending = run;
   run.catch(() => {

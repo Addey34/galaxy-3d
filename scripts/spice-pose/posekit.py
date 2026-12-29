@@ -214,6 +214,12 @@ def top_mesh(radii, exponent, name, bands=360):
     return Mesh(v, n, tri, name)
 
 
+def article_mesh(body):
+    """La toupie qu'un article publie, même quand la fiche porte depuis un modèle plus fin (`stereo.py` en part)."""
+    shape = article_shape(body)
+    return top_mesh(shape["radiiKm"], shape["polarExponent"], body)
+
+
 def fiche(body):
     with open(os.path.join(ROOT, "src", "registry", "entities", f"{body}.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -229,7 +235,7 @@ def load_model(body, radius=None):
     if "model" not in {**card.get("config", {}), **card.get("elements", {})}:
         shape = article_shape(body)
         if shape and "polarExponent" in shape:
-            return top_mesh(shape["radiiKm"], shape["polarExponent"], body)
+            return article_mesh(body)
         return sphere_mesh(radius or float(card["facts"]["radiusKm"]["value"]), body)
     pos, nor, tri, credit, uv = read_glb(shipped_model(body))
     m = Mesh(pos, nor, tri, body, uv)

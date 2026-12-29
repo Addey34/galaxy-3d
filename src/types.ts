@@ -486,7 +486,7 @@ export type FactMethod = 'measured' | 'derived' | 'illustrative';
 
 /** Provenance d'un fait affiché. */
 export interface FactProvenance {
-  /** Identifiant dans le registre `FACT_SOURCES` (`config/factSources.ts`). */
+  /** Identifiant dans le registre `FACT_SOURCES` (`config/factSourceRegistry.ts`). */
   source: string;
   method: FactMethod;
   /**

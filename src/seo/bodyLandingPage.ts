@@ -43,7 +43,7 @@ import {
   oneBarTemperatureGap,
   surfacePressureDisplay,
 } from '@/core/bodyFacts';
-import { factSource } from '@/config/factSources';
+import { factSource } from '@/config/factSourceRegistry';
 import {
   gravityLabelKey,
   radiusLabelKey,

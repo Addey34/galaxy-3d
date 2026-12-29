@@ -881,6 +881,7 @@ export const cardFr: Record<CardMessageKey, string> = {
   'obs.bodyMission': '{body} : cible de la mission',
   'obs.bodyMissionFrom': '{body} : auprès de ce corps dès le {date}',
   'obs.seen': 'Voir le côté photographié par la sonde, éclairé comme le {date}',
+  'obs.seenFrom': 'La voir comme {probe} le {date}',
   'obs.inspect': 'Inspecter {probe} en 3D',
   'obs.event': 'Prochain événement : {event}, le {date}',
   'obs.satellites': 'Montrer les satellites en orbite',
@@ -916,7 +917,9 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.lobes':
     'Deux corps qui se touchent, de {near} et {far} m, dessinés aux dimensions que l’équipe de la mission a lues sur les photos prises par Lucy le {date}, à 10 % près. L’endroit où ils se touchent était dans l’ombre : on ne connaît pas l’épaisseur du col. Comme notre Lune, elle montre toujours le même côté au monde dont elle fait le tour.',
   'bi.shapeOrigin.top':
-    'Ce monde a la forme d’une toupie : c’est la figure que l’équipe de la mission a ajustée sur les photos prises par Lucy le {date}. La crête de son équateur, haute de 40 à 100 mètres, et son grand sillon n’y sont pas en relief : vous les voyez sur les photos posées au sol, avec leurs ombres du jour. Lucy n’a vu qu’un côté. La durée de son jour n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : loin de cette date, celle que vous voyez est arbitraire.',
+    'Du côté que Lucy a vu le {date}, le relief est réel : Galaxy l’a mesuré en comparant 27 de ses photos, prises sous des angles différents, comme le font nos deux yeux. Ailleurs, le sol est la toupie lisse que l’équipe de la mission a publiée. La durée de son jour n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : loin de cette date, celle que vous voyez est arbitraire.',
+  'bi.shapeOrigin.lightCurve':
+    'Aucune sonde n’a encore vu ce monde. Sa forme est un œuf de {size} km, tiré des variations de son éclat et des étoiles qu’il a cachées. Son axe et la durée de son jour sont connus assez finement pour dire quelle face il montre à une date donnée. Ses creux et ses bosses sont inconnus, donc pas dessinés : Lucy les photographiera.',
   'bi.shapeOrigin.lostPhase':
     'La forme de ce monde vient de 37 étoiles qu’il a cachées entre 2011 et 2025 et des variations de son éclat : un œuf qui tourne en un peu moins de 18 heures. Cette durée n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : celle que vous voyez est arbitraire. Un globe simplement aplati, qui tournerait deux fois plus vite, reste possible.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',
@@ -925,6 +928,13 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.assistedRings': 'Éclaircir les anneaux ({gain} fois)',
   'bi.shapeOrigin.faintRings':
     'Vus de face, ses deux anneaux arrêtent moins de 1 % de la lumière qui les traverse, et l’image les montre ainsi : presque invisibles. Cette aide d’instrument les éclaircit. La clarté de leur poussière n’a pas été mesurée : elle est supposée aussi sombre que le sol de Quaoar. Une partie de l’anneau extérieur est bien plus dense, mais on ne sait ni où elle se trouve aujourd’hui ni quelle est sa longueur : elle n’est pas dessinée.',
+  // Un corps qui culbute (`ui/tumbleBlock`).
+  'tb.title': 'Son orientation',
+  'tb.period': 'du {from} au {to}',
+  'tb.known':
+    'À cette date, {body} montre sa vraie face, à moins de dix degrés près : Galaxy a calculé son mouvement à partir des photos de Cassini et de l’attraction de Saturne et de Titan.',
+  'tb.unknown':
+    '{body} culbute de façon chaotique : son orientation à cette date n’est pas connue, et la face affichée est arbitraire. Galaxy connaît sa vraie orientation {periods}.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'Aspect du sol',
   'im.measured': 'Couleur mesurée',

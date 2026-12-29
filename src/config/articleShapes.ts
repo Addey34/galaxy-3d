@@ -30,6 +30,8 @@ export interface ArticleShape {
   readonly periodErrorHours?: number;
   /** Photographiée de loin par New Horizons (les petites lunes de Pluton) : axe à 10 degrés près, face montrée arbitraire. */
   readonly imaged?: true;
+  /** Jamais visitée : son éclat qui varie et les étoiles qu'elle a cachées donnent ses dimensions, son axe et sa phase (cibles de Lucy). */
+  readonly lightCurve?: true;
   /** Les images montrent deux lobes, que l'ellipsoïde ne dessine pas (Kerbéros). */
   readonly twoLobes?: true;
   /**
@@ -42,8 +44,8 @@ export interface ArticleShape {
   ];
   /**
    * L'exposant du terme polaire (Dinkinesh, `core/ellipsoid`) : l'article donne une toupie, pas un œuf. L'axe est l'opposé de celui de
-   * l'orbite, dont l'article le dit à 1,3 degré ; le méridien origine, qu'il ne fixe pas, est celui que Lucy survolait à `seenAt` :
-   * c'est celui de l'UAI à deux degrés près, ses noms retombent sur leurs reliefs (`dinkineshMap.test.ts`).
+   * l'orbite, dont l'article le dit à 1,3 degré ; l'origine des longitudes, qu'il ne fixe pas, est calée sur un lieu nommé par l'UAI
+   * (`dinkineshMap.test.ts`). Elle ne sert plus qu'au côté jamais vu : l'autre a son relief mesuré (`dinkineshRelief.test.ts`).
    */
   readonly polarExponent?: number;
   /** L'occultation qui l'a donnée ; instant UTC, à la Terre, ou le jour seul. Pour une lune photographiée, le jour du survol. */

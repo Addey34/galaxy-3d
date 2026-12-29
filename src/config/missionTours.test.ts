@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { Raycaster, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { TOUR_SCRIPTS } from './tourScripts';
+import { figureRadiiKm } from './bodyFigure';
 import { CELESTIAL_CONFIG } from './bodies';
 import { flattenBodies } from './catalog';
 import { craftModelFor } from './craftModels';
@@ -1572,8 +1573,12 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
         if (e.body !== 'patroclus')
           expect(text, label).toMatch(numberPattern(e.closestKm, 0));
         const radius = bodies.get(e.body)!.realData!.radiusKm!;
+        // Polymele est un disque épais : la légende dit sa largeur et son épaisseur, pas un diamètre moyen.
+        const [wide, , thick] = figureRadiiKm(e.body) ?? [];
+        const sizes = e.body === 'polymele' ? [wide!, thick!] : [radius];
         if (predicted && !['earth', 'patroclus'].includes(e.body))
-          expect(text, label).toMatch(numberPattern(radius * 2, 0));
+          for (const size of sizes)
+            expect(text, label).toMatch(numberPattern(size * 2, 0));
       }
     });
     // La NASA annonce le 3 mars 2033, la trajectoire servie passe quatre jours plus tôt.
@@ -1590,6 +1595,19 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
           bodies.get(name)!.realData!.description![locale],
           `${name} ${locale}`
         ).toMatch(name === 'patroclus' ? /(?<!\d)27\D/ : /(?<!\d)15\D/);
+  });
+
+  it('un monde allongé tient dans l’écran d’un téléphone', () => {
+    // Mesuré à 390 px de large le 2026-12-29 : à 0,234 fois la distance Orus occupe 357 px, à 0,266 Polymele sortait des deux côtés.
+    const { steps } = script('lucy-trojans');
+    for (const body of ['eurybates', 'polymele', 'leucus', 'orus']) {
+      const fly = steps.find((x) => x.kind === 'flyTo' && x.body === body);
+      const distanceKm =
+        (fly as { distanceRadii: number }).distanceRadii *
+        bodies.get(body)!.realData!.radiusKm!;
+      const longest = Math.max(...figureRadiiKm(body)!);
+      expect(longest / distanceKm, body).toBeLessThan(0.24);
+    }
   });
 
   it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {

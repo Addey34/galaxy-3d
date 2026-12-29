@@ -862,12 +862,14 @@ const IMPORTS = [
   },
 
   {
-    // Carte FABRIQUÉE : aucune n'est publiée. Onze images L'LORRI de Lucy (2023-11-01) posées sur la toupie de l'article :
+    // Carte FABRIQUÉE : aucune n'est publiée. Onze images L'LORRI de Lucy (2023-11-01) posées sur le relief que `pnpm pose:spice
+    // stereo dinkinesh-lucy` tire de vingt-sept d'entre elles (seconde édition ; la première les posait sur une toupie lisse) :
     // `pnpm pose:spice map dinkinesh-lucy --step 0.125`, puis `compose-albedo-texture.mjs` avec le même fichier en trois bandes,
     // `--albedo 0.27` et `--width 2880`. Grille : 0 au centre. Sol jamais vu : teinte moyenne, déjà comblée.
     body: 'dinkinesh',
     layer: 'surface',
-    src: `${SMALL_BODY_MAPS}/dinkinesh_lucy_map.png`,
+    src: `${SMALL_BODY_MAPS}/dinkinesh_lucy_relief_map.png`,
+    edition: 'lucy_relief',
     resolutions: ['2k', '1k'],
     fillHoles: false,
     tint: null,
@@ -896,15 +898,16 @@ const IMPORTS = [
     tier: 'free',
   },
   {
-    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Cinquante-quatre images de Cassini (2005 à 2016) posées sur le modèle
-    // livré, chacune avec sa propre orientation puisque ce corps culbute : `pnpm pose:spice align hyperion-cassini`, puis `map`, puis
+    // Carte FABRIQUÉE le 2026-12-28 : aucune n'est publiée. Cinquante-deux images de Cassini (2005 à 2016) posées sur le modèle
+    // livré, chacune avec sa propre orientation puisque ce corps culbute : `pnpm pose:spice align hyperion-cassini`, puis `motion`
+    // (la mécanique remet ensemble les passages qui ne se voient que par leurs bords, d'où cette seconde édition), puis `map`, puis
     // `compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.3` (NSSDCA), `--width 2048` et
     // `--max-saturated 0.5`. Teinte mesurée par la même caméra le 2016-08-22 (filtres BL1, GRN et RED, phase 0,9 degré), passée par les
     // fonctions CIE 1931 de `generate-giant-colours.mjs`. Grille : 0 au centre.
     body: 'hyperion',
     layer: 'surface',
-    src: `${SMALL_BODY_MAPS}/hyperion_cassini_map.png`,
-    edition: 'cassini_iss',
+    src: `${SMALL_BODY_MAPS}/hyperion_cassini_motion_map.png`,
+    edition: 'cassini_iss_motion',
     resolutions: ['2k', '1k'],
     fillHoles: false,
     tint: [255, 246, 239],

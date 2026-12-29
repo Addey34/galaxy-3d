@@ -3,10 +3,9 @@
  *
  * **Depuis le lot 7 (phase 1), la DONNÉE n'est plus ici** : les 18 sources vivent dans
  * `src/registry/providers/*.json`, validées par le schéma Zod de `src/registry/schema/`.
- * Ce module reste la façade que lisent `ui/bodyInfo.ts`, `seo/sourcesPage.ts`,
- * `utils/safeUrl.ts` et `factProvenance.test.ts` : `FACT_SOURCES` est maintenant DÉRIVÉ du
- * registre, dans l'ordre que celui-ci déclare, et les helpers de dérivation et de provenance
- * (`measured`, `derived`, `massFromGM`…) restent ici, car ce sont du code, pas de la donnée.
+ * `FACT_SOURCES` en est DÉRIVÉ, dans l'ordre que le registre déclare, par `config/factSourceRegistry.ts` : à part depuis le
+ * 2026-12-29, parce que la scène lit ce module-ci au démarrage et n'a besoin d'aucune source. Restent ici les helpers de dérivation
+ * et de provenance (`measured`, `derived`, `massFromGM`…), qui sont du code, pas de la donnée.
  *
  * Chaque valeur que Galaxy présente comme un fait (rayon, masse, gravité, température moyenne,
  * distance, période, rotation, obliquité, nombre de lunes) porte dans le catalogue une
@@ -27,7 +26,7 @@
 import type { FactProvenance, UnknownReason } from '@/types';
 import type { CardMessageKey } from '@/i18n/dict-card-en';
 import { KM_PER_AU } from '@/core/ScaleService';
-import { FACT_SOURCE_PROVIDERS } from '@/registry/providers';
+import type { FactSourceId } from './factSourceRegistry';
 
 type FactSourceKind = 'agency' | 'database' | 'article' | 'preprint';
 
@@ -44,31 +43,6 @@ export interface FactSource {
   doi?: string;
   /** Date à laquelle la source a été lue pour ce catalogue. */
   accessed: string;
-}
-
-/**
- * Sources primaires des faits, DÉRIVÉES du registre `src/registry/providers/`, dans l'ordre
- * qu'il déclare. Cet ordre est une donnée publiée : `seo/sourcesPage.ts` écrit le tableau des
- * sources primaires de `/sources` en parcourant cet objet.
- */
-export const FACT_SOURCES = FACT_SOURCE_PROVIDERS satisfies Record<
-  string,
-  FactSource
->;
-
-export type FactSourceId = keyof typeof FACT_SOURCES;
-
-/**
- * Hôtes des sources, dérivés du registre : la fiche ne crée un lien que vers l'un d'eux
- * (`utils/safeUrl.ts`), sans liste parallèle à tenir à jour.
- */
-export const FACT_SOURCE_HOSTS: ReadonlySet<string> = new Set(
-  Object.values(FACT_SOURCES).map((source) => new URL(source.url).hostname)
-);
-
-/** Source d'un identifiant, ou `undefined` si le registre ne la connaît pas. */
-export function factSource(id: string): FactSource | undefined {
-  return (FACT_SOURCES as Record<string, FactSource>)[id];
 }
 
 // ── Dérivations : écrites une fois, lisibles dans le catalogue ────────────────────────────────

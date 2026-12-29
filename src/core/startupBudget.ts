@@ -413,6 +413,11 @@ export interface BootDynamicChunk {
  */
 export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
   {
+    chunk: 'hyperionTumble',
+    reason:
+      "les orientations d'Hypérion pendant ses deux périodes mesurées (2026-12-28), une toutes les six heures : importées par `ui/tumbleBlock` quand la fiche d'Hypérion s'ouvre, pour ce corps seul. Jamais au démarrage.",
+  },
+  {
     chunk: 'textureCancellation',
     reason:
       "le transport ANNULABLE d'une texture (prototype GAL-TEXTURE-CANCELLATION-001) : suivi des demandeurs d'une requête partagée et lecture `fetch` + URL d'objet, importés par `TextureSystem.loadTexture` à la première requête de LOD portant un signal. Jamais au démarrage.",
@@ -996,6 +1001,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
     chunk: 'dict-card-pt-BR',
     reason:
       "les mêmes phrases en portugais du Brésil, chargées avec l'anglais quand l'interface est en portugais (`i18n/deferredMessages.ts`).",
+  },
+  {
+    chunk: 'factSourceRegistry',
+    reason:
+      "le registre des sources de faits (auteurs, titres, adresses, `config/factSourceRegistry.ts`), sorti du démarrage le 2026-12-29 : la fiche le reçoit avec `card-facts`, à sa première ouverture, et le laboratoire avec le sien. La scène n'en lit aucun.",
   },
   {
     chunk: 'card-facts',

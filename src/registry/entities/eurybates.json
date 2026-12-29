@@ -21,10 +21,10 @@
     "color": "0x6fa8dc",
     "fallbackColor": "0x484848",
     "description": {
-      "en": "A Jupiter Trojan asteroid about 64 kilometres across, with a small moon named Queta. NASA’s Lucy is due to fly past them on 11 August 2027.",
-      "fr": "Un astéroïde troyen de Jupiter d’environ 64 kilomètres, accompagné d’une petite lune nommée Queta. La sonde Lucy de la NASA doit les survoler le 11 août 2027.",
-      "es": "Un asteroide troyano de Júpiter de unos 64 kilómetros, con una pequeña luna llamada Queta. La sonda Lucy de la NASA debe sobrevolarlos el 11 de agosto de 2027.",
-      "pt-BR": "Um asteroide troiano de Júpiter com cerca de 64 quilômetros, com uma pequena lua chamada Queta. A sonda Lucy da NASA deve passar por eles em 11 de agosto de 2027."
+      "en": "A Jupiter Trojan asteroid about 69 kilometres across, with a small moon named Queta. NASA’s Lucy is due to fly past them on 11 August 2027.",
+      "fr": "Un astéroïde troyen de Jupiter d’environ 69 kilomètres, accompagné d’une petite lune nommée Queta. La sonde Lucy de la NASA doit les survoler le 11 août 2027.",
+      "es": "Un asteroide troyano de Júpiter de unos 69 kilómetros, con una pequeña luna llamada Queta. La sonda Lucy de la NASA debe sobrevolarlos el 11 de agosto de 2027.",
+      "pt-BR": "Um asteroide troiano de Júpiter com cerca de 69 quilômetros, com uma pequena lua chamada Queta. A sonda Lucy da NASA deve passar por eles em 11 de agosto de 2027."
     },
     "wiki": {
       "en": "https://en.wikipedia.org/wiki/3548_Eurybates",
@@ -35,13 +35,12 @@
   "facts": {
     "radiusKm": {
       "value": {
-        "$diameterKm": 63.885
+        "$diameterKm": 69.3
       },
-      "source": "jpl-sbdb",
+      "source": "mottola-2023-eurybates-orus",
       "method": "derived",
-      "uncertainty": 0.1495,
-      "detail": "radiusFromDiameter",
-      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[jupiter_trojans] (http://adsabs.harvard.edu/abs/2012ApJ...759...49G)"
+      "uncertainty": 0.7,
+      "detail": "radiusFromDiameter"
     },
     "massKg": {
       "published": false,
@@ -78,22 +77,22 @@
       "detail": "confirmedSatellites"
     },
     "axialTilt": {
-      "published": false,
-      "reason": {
-        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
-        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
-        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
-        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
-      }
+      "value": 141.74,
+      "source": "naif-eurybates-pck",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "eurybates_v11.tpc, BODY920003548"
     },
     "rotationPeriod": {
-      "value": 8.711,
-      "source": "jpl-sbdb",
+      "value": 8.7027283,
+      "source": "mottola-2023-eurybates-orus",
       "method": "measured",
-      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+      "uncertainty": 0.0000029
     }
   },
   "notes": {
+    "facts.axialTilt": "L'article (Mottola et al. 2023) imprime 158 degrés, mais c'est l'angle de l'autre axe possible, celui qu'il écarte (140°, −60° en écliptique) : son axe retenu, 320°, −60°, repris par le noyau de la mission en 2026, fait 142 degrés avec la normale de l'orbite du JPL. Même calcul, Oros et Leucus retombent sur les valeurs imprimées (`articleShapes.test.ts`).",
+    "facts.radiusKm": "Diamètre de la boule de même surface que le modèle convexe de l'article ; le dessin suit ses trois dimensions (`config/articleShapes.ts`). REMPLACE le 2026-12-29 le diamètre infrarouge de la SBDB (NEOWISE, Grav et al. 2012), qui supposait une boule.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '3548;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."

@@ -876,6 +876,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'obs.bodyMission': '{body}: alvo da missão',
   'obs.bodyMissionFrom': '{body}: junto a este corpo desde {date}',
   'obs.seen': 'Ver o lado que a sonda fotografou, iluminado como em {date}',
+  'obs.seenFrom': 'Ver como a {probe} viu em {date}',
   'obs.inspect': 'Inspecionar {probe} em 3D',
   'obs.event': 'Próximo evento: {event}, em {date}',
   'obs.satellites': 'Mostrar os satélites em órbita',
@@ -911,7 +912,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.lobes':
     'Dois corpos que se tocam, de {near} e {far} m, desenhados com as dimensões que a equipe da missão leu nas fotos tiradas pela Lucy em {date}, com margem de 10%. O lugar onde se tocam estava na sombra: não se conhece a espessura do pescoço. Como a nossa Lua, ela mostra sempre o mesmo lado ao mundo em torno do qual gira.',
   'bi.shapeOrigin.top':
-    'Este mundo tem a forma de um pião: é a figura que a equipe da missão ajustou às fotos que a Lucy tirou em {date}. A crista do seu equador, de 40 a 100 metros de altura, e o seu grande sulco não têm relevo aqui: você os vê nas fotos colocadas sobre o solo, com as sombras daquele dia. A Lucy viu apenas um lado. A duração do seu dia não é conhecida com precisão suficiente para dizer qual face ele mostra hoje: longe dessa data, a que você vê é arbitrária.',
+    'No lado que a Lucy viu em {date}, o relevo é real: a Galaxy o mediu comparando 27 das suas fotos, tiradas de ângulos diferentes, como fazem os nossos dois olhos. No resto, o solo é o pião liso publicado pela equipe da missão. A duração do seu dia não é conhecida com precisão suficiente para dizer qual face ele mostra hoje: longe dessa data, a que você vê é arbitrária.',
+  'bi.shapeOrigin.lightCurve':
+    'Nenhuma sonda viu ainda este mundo. Sua forma é um ovo de {size} km, deduzido das variações do seu brilho e das estrelas que ele ocultou. Seu eixo e a duração do seu dia são conhecidos com precisão suficiente para dizer que face ele mostra em uma data. Seus vales e saliências são desconhecidos, por isso não são desenhados: a Lucy vai fotografá-los.',
   'bi.shapeOrigin.lostPhase':
     'A forma deste mundo vem de 37 estrelas que ele escondeu entre 2011 e 2025 e das variações do seu brilho: um ovo que gira em pouco menos de 18 horas. Essa duração não é conhecida com precisão suficiente para dizer que face ele mostra hoje: a que você vê é arbitrária. Um globo simplesmente achatado, girando duas vezes mais rápido, continua possível.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',
@@ -920,6 +923,13 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.assistedRings': 'Clarear os anéis ({gain} vezes)',
   'bi.shapeOrigin.faintRings':
     'Vistos de frente, seus dois anéis barram menos de 1% da luz que os atravessa, e a imagem os mostra assim: quase invisíveis. Esta ajuda de instrumento os clareia. A claridade da sua poeira não foi medida: supõe-se que seja tão escura quanto o solo de Quaoar. Uma parte do anel externo é muito mais densa, mas não se sabe onde ela está hoje nem qual é o seu comprimento: ela não é desenhada.',
+  // Un corps qui culbute (`ui/tumbleBlock`).
+  'tb.title': 'A sua orientação',
+  'tb.period': 'de {from} a {to}',
+  'tb.known':
+    'Nesta data, {body} mostra a sua face verdadeira, com margem de menos de dez graus: a Galaxy calculou o seu movimento a partir das fotos da Cassini e da atração de Saturno e de Titã.',
+  'tb.unknown':
+    '{body} gira de forma caótica: a sua orientação nesta data não é conhecida, e a face mostrada é arbitrária. A Galaxy conhece a sua orientação verdadeira {periods}.',
   // Couleur mesurée ou relief imaginé (`ui/imaginedReliefBlock`).
   'im.title': 'Aspecto do solo',
   'im.measured': 'Cor medida',

@@ -1859,6 +1859,10 @@ const ARTICLES = {
         // La direction de Lucy vue de Dinkinesh au plus près, à 431 km : trajectoire reconstruite de la mission, lue par SPICE
         // (`lcy_230815_240201_240101_dinkinesh_rec_v2.bsp`, corps 920152830, équatorial J2000).
         toProbe: { raDeg: 354.985, decDeg: -6.804 },
+        // La longitude que Lucy survole alors. Aucune origine n'est publiée (`dinkinesh_v10.tpc` n'a que des valeurs d'attente), mais
+        // l'UAI donne des coordonnées à cinq lieux : le bloc Totoka Saxum, retrouvé sur le relief mesuré (`pnpm pose:spice stereo
+        // dinkinesh-lucy`), cale l'origine ; la crête Bella Dorsum reste un témoin (`dinkineshMap.test.ts`).
+        seenLongitudeDeg: -6.2,
       },
       {
         body: 'selam',
@@ -2019,6 +2023,81 @@ const ARTICLES = {
         diametersKm: [117, 108, 90],
         facing: 'patroclus',
         seenAt: '2013-10-21T06:43:02Z',
+      },
+    ],
+  },
+  // LES CIBLES DE LUCY QU'AUCUNE SONDE N'A VUES (2026-12-29). Leur éclat qui varie donne une forme et un axe, à un choix près entre deux
+  // axes et sans la taille ; les étoiles qu'elles ont cachées tranchent les deux. Le maillage n'est pas publié, seules ses trois
+  // dimensions le sont. Le noyau de la mission (`naifRotation.bodies.eurybates`) redit Eurybate : témoin de la lecture du tableau.
+  'mottola-2023-eurybates-orus': {
+    url: 'https://iopscience.iop.org/article/10.3847/PSJ/acaf79',
+    // La copie en accès libre du DLR, l'institut des auteurs.
+    pdf: 'https://elib.dlr.de/194154/1/Mottola%20et%20al%202023_shapes%20of%20Eurybates%20and%20Orus.pdf',
+    flow: true,
+    quotes: [
+      'T0 (JDTDB) 0 (deg) W0 (deg) W (deg day-1)',
+      'Eurybates 8.7027283 ± 0.0000029 320, -60 7, -67 3, 5 150 158 2,448,765.0 65.418 229.156 992.79211 ± 0.00033',
+      '77.5 71.3 61.8 1.09 1.15 69.3 ± 1.4',
+      'Orus 13.486190 ± 0.000017 33, -59 54, -42 3, 5 149 154 2,455,116.0 60.854 17.413 640.65535 ± 0.00081',
+      '70.7 63.0 51.4 1.12 1.23 60.5 ± 0.9',
+      'Eurybates at the time of the 2021 October 20 event',
+      'Orus at the time of the 2021 October 16 event',
+      '0.042 ± 0.003 0.044 ± 0.003',
+      '0.039 ± 0.002 0.040 ± 0.002',
+    ],
+    albedoOf: [
+      {
+        body: 'eurybates',
+        value: 0.044,
+        quote: '0.042 ± 0.003 0.044 ± 0.003',
+      },
+      { body: 'orus', value: 0.04, quote: '0.039 ± 0.002 0.040 ± 0.002' },
+    ],
+    shapeOf: [
+      {
+        body: 'eurybates',
+        diametersKm: [77.5, 71.3, 61.8],
+        lightCurve: { ecliptic: [320, -60], equatorial: [7, -67] },
+        pmDeg: 229.156,
+        pmRateDegPerDay: 992.79211,
+        seenAt: '2021-10-20',
+      },
+      {
+        body: 'orus',
+        diametersKm: [70.7, 63, 51.4],
+        lightCurve: { ecliptic: [33, -59], equatorial: [54, -42] },
+        pmDeg: 17.413,
+        pmRateDegPerDay: 640.65535,
+        seenAt: '2021-10-16',
+      },
+    ],
+  },
+  'mottola-2020-leucus': {
+    arxivPdf: '2009.08951v1',
+    flow: true,
+    quotes: [
+      'the maximum dimensions for Leucus are LX = 60.8 km, LY = 39.2 km and LZ = 27.8 km',
+      'The body X axis also defines the location of the prime meridian',
+      '445.683 ± 0.007 208 +77 248 +58 3 13 10 2456378.0 -76.129 60.014 19.38596 ± 0.00030 0.043 ± 0.002',
+      'diameter of the convex model is D = 41.0 ± 0.7 km',
+      'LE20191229',
+    ],
+    albedoOf: [
+      {
+        body: 'leucus',
+        value: 0.043,
+        quote:
+          '445.683 ± 0.007 208 +77 248 +58 3 13 10 2456378.0 -76.129 60.014 19.38596 ± 0.00030 0.043 ± 0.002',
+      },
+    ],
+    shapeOf: [
+      {
+        body: 'leucus',
+        diametersKm: [60.8, 39.2, 27.8],
+        lightCurve: { ecliptic: [208, 77], equatorial: [248, 58] },
+        pmDeg: 60.014,
+        pmRateDegPerDay: 19.38596,
+        seenAt: '2019-12-29',
       },
     ],
   },
@@ -2378,6 +2457,41 @@ function measuredShape(id, article) {
             rotation: rotationLockedTo(orbitPole(elements), elements),
           };
         }
+        if (rest.lightCurve) {
+          // Le tableau donne W0 et sa vitesse dans la convention de l'UAI ; l'axe, lui, n'y est qu'au degré : il est refait depuis ses
+          // coordonnées écliptiques, d'où l'article l'a tiré, et doit retomber sur les équatoriales imprimées.
+          const { diametersKm, lightCurve, pmDeg, pmRateDegPerDay } = rest;
+          const { ecliptic, equatorial } = lightCurve;
+          [
+            ...diametersKm,
+            ...ecliptic,
+            ...equatorial,
+            pmDeg,
+            pmRateDegPerDay,
+          ].forEach(cited);
+          const pole = orbitPole({
+            inclinationDeg: 90 - ecliptic[1],
+            ascendingNodeDeg: ecliptic[0] + 90,
+          });
+          if (
+            Math.abs(pole.poleRaDeg - equatorial[0]) > 0.6 ||
+            Math.abs(pole.poleDecDeg - equatorial[1]) > 0.6
+          )
+            throw new Error(`${body} : les deux écritures du pôle diffèrent`);
+          return {
+            body,
+            radiiKm: diametersKm.map((size) => size / 2),
+            lightCurve: true,
+            occultation: { seenAt: rest.seenAt },
+            rotation: {
+              poleRaDeg: [pole.poleRaDeg],
+              poleDecDeg: [pole.poleDecDeg],
+              pmDeg,
+              pmRateDegPerDay,
+              pmQuadDegPerDay2: 0,
+            },
+          };
+        }
         if (rest.facing) {
           // Deux corps qui se font face : l'orbite est le fichier livré, l'un vu de l'autre.
           rest.diametersKm.forEach(cited);
@@ -2396,13 +2510,14 @@ function measuredShape(id, article) {
         }
         radiiKm.forEach(cited);
         if (rest.polarExponent) {
-          // Une toupie, photographiée d'un seul côté : axe opposé à celui de l'orbite, méridien de Lucy au plus près.
+          // Une toupie, photographiée d'un seul côté : axe opposé à celui de l'orbite, phase lue au plus près de Lucy.
           const {
             polarExponent,
             periodHours,
             periodErrorHours,
             seenAt,
             toProbe,
+            seenLongitudeDeg,
           } = rest;
           [polarExponent, periodHours, periodErrorHours].forEach(cited);
           const { iDeg, omDeg } = JSON.parse(
@@ -2419,6 +2534,7 @@ function measuredShape(id, article) {
               periodHours,
               seenAt,
               toProbe,
+              seenLongitudeDeg,
             }),
           };
         }

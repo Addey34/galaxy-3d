@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
-import { FACT_SOURCES } from '@/config/factSources';
+import { FACT_SOURCES } from '@/config/factSourceRegistry';
 import {
   HTML_LANG,
   INTL_LOCALE,

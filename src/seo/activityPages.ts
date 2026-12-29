@@ -27,7 +27,7 @@ import {
   catalogueFactReader,
   editionTileset,
 } from '@/config/activityFacts';
-import { factSource } from '@/config/factSources';
+import { factSource } from '@/config/factSourceRegistry';
 import { flattenBodies } from '@/config/catalog';
 import { bodyPagePath, escapeHtml, trimForMeta } from './bodyLandingPage';
 import {

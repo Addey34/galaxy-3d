@@ -5,14 +5,13 @@ import { isLocalizedText } from '@/i18n/localizedOrKey';
 import { CELESTIAL_CONFIG } from './bodies';
 import { forEachBody } from './catalog';
 import {
-  FACT_SOURCES,
   G_SI,
-  factSource,
   gravityFromGM,
   gravityFromMass,
   massFromDensity,
   massFromGM,
 } from './factSources';
+import { FACT_SOURCES, factSource } from './factSourceRegistry';
 import { ARTICLE_SHAPES } from './articleShapes';
 import snapshot from './factSources.snapshot.json';
 import publishedOrbits from './publishedOrbits.json';
@@ -379,6 +378,8 @@ const HYGIEA_MASS =
   "Our shape and our best estimate of Hygiea's mass, (8.32 ± 0.80) × 1019 kg";
 const HYGIEA_SPIN =
   'We found a rotational pole of right ascension 319 ± 3°, declination -46 ± 3° and a rotation period of 13.82559 ± 0.00005 h';
+const LEUCUS_TABLE =
+  '445.683 ± 0.007 208 +77 248 +58 3 13 10 2456378.0 -76.129 60.014 19.38596 ± 0.00030 0.043 ± 0.002';
 const PATROCLUS_SIZES =
   'A volume-equivalent spherical size for Patroclus is D1 = 113 km and Menoetius is D2 = 104 km';
 /** Le pôle publié de l'orbite mutuelle : 234,2° et -62,11° en écliptique. */
@@ -809,6 +810,45 @@ const ARTICLE_VALUES: Record<
         quote:
           'Mutual Orbital Periodh [h] 11.921629 ± 0.000003 11.921493 ± 0.000016 11.3674 ± 0.0004',
       },
+    },
+  },
+  'mottola-2023-eurybates-orus': {
+    eurybates: {
+      radiusKm: {
+        value: 69.3 / 2,
+        quote: '77.5 71.3 61.8 1.09 1.15 69.3 ± 1.4',
+      },
+      rotationPeriod: {
+        value: 8.7027283,
+        quote:
+          'Eurybates 8.7027283 ± 0.0000029 320, -60 7, -67 3, 5 150 158 2,448,765.0 65.418 229.156 992.79211 ± 0.00033',
+      },
+    },
+    orus: {
+      radiusKm: {
+        value: 60.5 / 2,
+        quote: '70.7 63.0 51.4 1.12 1.23 60.5 ± 0.9',
+      },
+      axialTilt: {
+        value: 154 * D2R,
+        quote:
+          'Orus 13.486190 ± 0.000017 33, -59 54, -42 3, 5 149 154 2,455,116.0 60.854 17.413 640.65535 ± 0.00081',
+      },
+      rotationPeriod: {
+        value: 13.48619,
+        quote:
+          'Orus 13.486190 ± 0.000017 33, -59 54, -42 3, 5 149 154 2,455,116.0 60.854 17.413 640.65535 ± 0.00081',
+      },
+    },
+  },
+  'mottola-2020-leucus': {
+    leucus: {
+      radiusKm: {
+        value: 41 / 2,
+        quote: 'diameter of the convex model is D = 41.0 ± 0.7 km',
+      },
+      axialTilt: { value: 10 * D2R, quote: LEUCUS_TABLE },
+      rotationPeriod: { value: 445.683, quote: LEUCUS_TABLE },
     },
   },
   'buie-2015-patroclus': {
@@ -1298,6 +1338,8 @@ function expected(
       break;
     }
     case 'naif-lucy-pck':
+    case 'naif-eurybates-pck':
+    case 'naif-polymele-pck':
     case 'naif-rosetta-pck':
     case 'naif-new-horizons-pck':
     case 'naif-pck': {

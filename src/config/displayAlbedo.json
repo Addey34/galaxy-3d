@@ -16,7 +16,7 @@
     "mimas": 1.60765,
     "tethys": 2.02549,
     "dione": 1.57308,
-    "hyperion": 0.24032,
+    "hyperion": 0.24107,
     "miranda": 0.193,
     "ariel": 0.24762,
     "umbriel": 0.1919,
@@ -62,13 +62,13 @@
     "masursky": 0.4981,
     "didymos": 0.19231,
     "dimorphos": 0.19231,
-    "dinkinesh": 0.19268,
+    "dinkinesh": 0.19275,
     "selam": 1.77199,
     "donaldjohanson": 0.19322,
-    "eurybates": 0.40121,
+    "eurybates": 0.33949,
     "polymele": 0.48894,
-    "leucus": 0.4924,
-    "orus": 0.47962,
+    "leucus": 0.26801,
+    "orus": 0.2558,
     "patroclus": 0.36264,
     "menoetius": 0.36264,
     "apophis": 0.19231,
@@ -144,10 +144,10 @@
     "dinkinesh": 0.27,
     "selam": 0.27,
     "donaldjohanson": 0.103,
-    "eurybates": 0.052,
+    "eurybates": 0.044,
     "polymele": 0.091,
-    "leucus": 0.079,
-    "orus": 0.075,
+    "leucus": 0.043,
+    "orus": 0.04,
     "patroclus": 0.047,
     "menoetius": 0.047,
     "apophis": 0.35,
@@ -400,9 +400,9 @@
         "path": "nssdcaSatellites.hyperion.visualGeometricAlbedo",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
       },
-      "texture": "public/assets/textures/hyperion/hyperion_surface__cassini_iss_1k.jpg",
-      "textureMeanLuminance": 0.62416,
-      "gain": 0.24032
+      "texture": "public/assets/textures/hyperion/hyperion_surface__cassini_iss_motion_1k.jpg",
+      "textureMeanLuminance": 0.62222,
+      "gain": 0.24107
     },
     {
       "body": "uranus",
@@ -966,9 +966,9 @@
         "path": "articles.mcfadden-2023-dinkinesh.albedoOf.0.value",
         "url": "https://arxiv.org/abs/2309.13158"
       },
-      "texture": "public/assets/textures/dinkinesh/dinkinesh_surface_1k.jpg",
-      "textureMeanLuminance": 0.70065,
-      "gain": 0.19268
+      "texture": "public/assets/textures/dinkinesh/dinkinesh_surface__lucy_relief_1k.jpg",
+      "textureMeanLuminance": 0.7004,
+      "gain": 0.19275
     },
     {
       "body": "selam",
@@ -997,13 +997,13 @@
     {
       "body": "eurybates",
       "rule": "plain",
-      "albedo": 0.052,
+      "albedo": 0.044,
       "source": {
-        "path": "sbdb.eurybates.albedo",
-        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3548"
+        "path": "articles.mottola-2023-eurybates-orus.albedoOf.0.value",
+        "url": "https://iopscience.iop.org/article/10.3847/PSJ/acaf79"
       },
       "tintLuminance": 0.0648,
-      "gain": 0.40121
+      "gain": 0.33949
     },
     {
       "body": "polymele",
@@ -1019,24 +1019,24 @@
     {
       "body": "leucus",
       "rule": "plain",
-      "albedo": 0.079,
+      "albedo": 0.043,
       "source": {
-        "path": "sbdb.leucus.albedo",
-        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=11351"
+        "path": "articles.mottola-2020-leucus.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2009.08951"
       },
       "tintLuminance": 0.08022,
-      "gain": 0.4924
+      "gain": 0.26801
     },
     {
       "body": "orus",
       "rule": "plain",
-      "albedo": 0.075,
+      "albedo": 0.04,
       "source": {
-        "path": "sbdb.orus.albedo",
-        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=21900"
+        "path": "articles.mottola-2023-eurybates-orus.albedoOf.1.value",
+        "url": "https://iopscience.iop.org/article/10.3847/PSJ/acaf79"
       },
       "tintLuminance": 0.07819,
-      "gain": 0.47962
+      "gain": 0.2558
     },
     {
       "body": "patroclus",

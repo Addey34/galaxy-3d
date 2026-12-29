@@ -439,6 +439,19 @@
         "kernelUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/pck/donaldjohanson_v12.tpc",
         "rotationOnly": "Le corps est dessiné par son modèle de forme, pas par un ellipsoïde."
       },
+      "eurybates": {
+        "id": 920003548,
+        "system": null,
+        "expect": "Orientation constants for asteroid Eurybates",
+        "kernelUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/pck/eurybates_v11.tpc",
+        "rotationOnly": "Ses rayons et son axe viennent de l'article que ce noyau cite (Mottola et al. 2023) ; il en est le témoin."
+      },
+      "polymele": {
+        "id": 920015094,
+        "system": null,
+        "expect": "Orientation constants for asteroid Polymele",
+        "kernelUrl": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/pck/polymele_v11.tpc"
+      },
       "bennu": {
         "id": 2101955,
         "system": null,

@@ -34,6 +34,7 @@ import { setupRingBlock } from './ringBlock';
 import { setupShapeOriginBlock } from './shapeOriginBlock';
 import { setupSurfaceEditionsBlock } from './surfaceEditionsBlock';
 import { setupSurfaceMeasureBlock } from './surfaceMeasureBlock';
+import { setupTumbleBlock } from './tumbleBlock';
 
 export function setupCardBlocks(
   api: PublicAPI,
@@ -58,5 +59,6 @@ export function setupCardBlocks(
   setupSurfaceEditionsBlock(api, bodyInfo);
   setupImaginedReliefBlock(api, bodyInfo);
   setupShapeOriginBlock(api, bodyInfo);
+  setupTumbleBlock(api, bodyInfo);
   setupSurfaceMeasureBlock(api, bodyInfo, observation);
 }

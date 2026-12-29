@@ -36,6 +36,7 @@ import {
   PUBLISHED_ROTATIONS,
 } from '@/config/datedRotation';
 import type { PositionSource } from './positionProvenance';
+import type { TumbleState } from './tumble';
 import { READ_AHEAD_SECONDS, readAheadDays } from './ephemerisWindow';
 
 /**
@@ -682,6 +683,8 @@ export class OrbitalMechanics {
       // Un corps que astronomy-engine ne connaît pas, mais dont l'UAI publie le pôle (les lunes, Cérès, Vesta) : son
       // pôle à LUI, pas celui de sa planète, et le pôle NORD, celui du haut de sa carte. Sa phase vient de la date
       // (`syncDatedSurfaceRotations`).
+      // Un corps qui culbute n'a pas d'axe : `syncDatedSurfaceRotations` le tourne tout entier, à chaque image.
+      if (this._tumbles?.has(name)) return;
       const published = PUBLISHED_ROTATIONS.get(name);
       if (published) {
         // Le sens publié (signe de dW/dt), rapporté à celui que porte déjà la vitesse du catalogue (Triton : négative).
@@ -707,6 +710,13 @@ export class OrbitalMechanics {
         this.ephemeris.spinsRightHanded(rotationBody) ? 1 : -1
       );
     });
+  }
+
+  private _tumbles?: Map<string, (dateMs: number) => TumbleState>;
+
+  /** L'orientation d'un corps qui culbute (`core/tumble.ts`), livrée avec sa table quand le visiteur choisit ce corps. */
+  setTumble(name: string, tumble: (dateMs: number) => TumbleState): void {
+    (this._tumbles ??= new Map()).set(name, tumble);
   }
 
   /**
@@ -780,17 +790,21 @@ export class OrbitalMechanics {
    */
   syncDatedSurfaceRotations(date: Date): void {
     forEachBody(this.config, ({ name, config: cfg }) => {
+      const tumble = this._tumbles?.get(name)?.(date.getTime());
+      if (tumble) this.bodies[name]?.setAxisDirection(tumble.north);
       const published = PUBLISHED_ROTATIONS.get(name);
       const dated =
         cfg.astroBody && DATED_ROTATION_BODIES.has(cfg.astroBody)
           ? (cfg.rotationBody ?? cfg.astroBody)
           : null;
-      if (!published && dated === null) return;
+      if (!tumble && !published && dated === null) return;
       const body = this.bodies[name];
       if (!body?.group) return;
-      const meridian = published
-        ? this.ephemeris.getPublishedMeridian(published, date)
-        : this.ephemeris.getPrimeMeridianDirection(dated!, date);
+      const meridian =
+        tumble?.meridian ??
+        (published
+          ? this.ephemeris.getPublishedMeridian(published, date)
+          : this.ephemeris.getPrimeMeridianDirection(dated!, date));
       // Dans le repère où le corps TOURNE (le `_tiltGroup`, aligné sur le pôle IAU), comme la Terre.
       meridian.applyQuaternion(
         body.getTiltQuaternion(_tmpTiltQuaternion).invert()
