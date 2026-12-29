@@ -546,7 +546,11 @@ export function setupBodyPalette(
     );
     // Un résultat typé porte son propre geste (`renderTyped`).
     if (!button || button.classList.contains('palette-hit')) return;
-    bodyItems.find((item) => item.button === button)?.activate();
+    const name = button.id.replace('orbit-', '');
+    // Par le nom, pas par les lignes affichées : elles n'existent qu'une fois la palette ouverte.
+    if (!byName.has(name))
+      bodyItems.find((item) => item.button === button)?.activate();
+    else if (!unavailable.has(name)) onSelect(name);
   });
 
   overviewBtn?.addEventListener('click', () => onSelect('overview'));
