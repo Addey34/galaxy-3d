@@ -1832,6 +1832,25 @@ const ARTICLES = {
     ],
   },
   // SES DEUX ANNEAUX, vus le même jour depuis Hawaï (2026-12-26). L'arc dense de l'anneau extérieur n'a ni longueur ni place connues.
+  // Les anneaux de Neptune : leur éclat, et la place de deux arcs. Lus dans l'ordre du texte, colonne après colonne.
+  'hedman-2025-neptune-rings': {
+    arxivPdf: '2506.18650v2',
+    flow: true,
+    quotes: ['13.16±1.01', '29.99±0.82'],
+  },
+  'souami-2022-neptune-arcs': {
+    arxivPdf: '2110.12669v2',
+    flow: true,
+    quotes: [
+      '251.88 deg at epoch JD 2447757.0',
+      '(820.11178 ± 0.00003) deg',
+      '(217.43 ± 0.30) deg',
+      '259.58',
+      '(84 ± 18) m',
+      '(76 ± 18) m',
+      'the leading arcs Courage and Libert',
+    ],
+  },
   'pereira-2023-quaoar-rings': {
     arxivPdf: '2304.09237v2',
     quotes: [

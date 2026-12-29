@@ -17,6 +17,12 @@
       "$rotationHours": 16.11
     },
     "orbitalColor": "0x647cff",
+    "ring": {
+      "bodyName": "neptune-ring",
+      "innerRadius": 1.6551,
+      "outerRadius": 2.548,
+      "profile": "neptune"
+    },
     "textureResolutions": {
       "surface": [
         "1k"

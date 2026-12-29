@@ -1,5 +1,5 @@
 /**
- * Les anneaux rendus depuis des MESURES (`config/measuredRing` : Saturne, Hauméa, Quaoar). Morceau chargé à la demande (import dynamique
+ * Les anneaux rendus depuis des MESURES (`config/measuredRing` : Saturne, Neptune, Hauméa, Quaoar). Morceau chargé à la demande (import dynamique
  * depuis `CelestialObject`). Il se chaîne sur le matériau de `createRingMaterial` et sur celui de la surface :
  *
  *  - l'anneau : opacité et albédo mesurés, lumière de `core/denseRing` calculée à chaque fragment. La face éclairée est claire ;
@@ -20,6 +20,7 @@ import {
 } from '@/config/layerConfig';
 import { measuredRing, type MeasuredRing } from '@/config/measuredRing';
 import type { Figure } from '@/core/ellipsoid';
+import { arcLongitudeDeg, ringDirection } from '@/core/ringArcs';
 import {
   PHASE_EXPONENT,
   phaseNormalisation,
@@ -29,10 +30,14 @@ import {
 export interface DenseRing {
   /** À appeler à chaque image : l'orientation de l'anneau, du globe et du Soleil. */
   update(): void;
+  /** La date de la scène, dont dépend la place des arcs. */
+  setDate(date: Date): void;
   /** Vue assistée : la lumière de l'anneau multipliée par `assistedGain`. */
   readonly assistedGain: number;
   /** Anneaux presque transparents (Quaoar) : la fiche le dit autrement. */
   readonly faint: boolean;
+  /** Des arcs y sont dessinés (Neptune) : la fiche dit lesquels. */
+  readonly hasArcs: boolean;
   setAssisted(on: boolean): void;
   dispose(): void;
 }
@@ -81,6 +86,18 @@ vec4 denseRingAt( float r ) {
 const RING_LIGHT_GLSL = `{
   vec4 ringTexel = denseRingAt( length( vDenseLocal ) / uDenseRadius );
   float tau = - log( max( ringTexel.a, 0.0039 ) ) / uDenseDepthScale;
+  #ifdef DENSE_ARCS
+  if ( length( vDenseLocal ) / uDenseRadius > uDenseArcRadius ) {
+    for ( int i = 0; i < DENSE_ARCS; i ++ ) {
+      // xy : direction du centre ; z : cosinus de la demi-longueur ; w : lumiere, en multiple de celle de l'anneau.
+      vec4 arc = uDenseArcs[ i ];
+      if ( dot( normalize( vDenseLocal ), arc.xy ) > arc.z ) {
+        ringTexel.rgb *= arc.w / uDenseArcDepth;
+        tau *= uDenseArcDepth;
+      }
+    }
+  }
+  #endif
   vec3 toCam = normalize( vViewPosition );
   float cosE = dot( toCam, ( viewMatrix * vec4( uDenseNormal, 0.0 ) ).xyz );
   // Dans le repere de l'anneau, son plan est z = 0.
@@ -178,11 +195,21 @@ export function applyDenseRing(id: string, body: DenseRingBody): DenseRing {
     uDenseSunHalfAngle: { value: measured.sunHalfAngle },
     uDensePhase: {
       value: new THREE.Vector2(
-        phaseNormalisation(PHASE_EXPONENT),
-        PHASE_EXPONENT
+        ...(measured.phaseLaw ?? [
+          phaseNormalisation(PHASE_EXPONENT),
+          PHASE_EXPONENT,
+        ])
       ),
     },
     uDenseSunLight: { value: light.clone().multiplyScalar(reference) },
+    // Une longueur impossible (cosinus > 1) tant qu'aucune date n'a placé l'arc.
+    uDenseArcs: {
+      value: (measured.arcs?.arcs ?? []).map(
+        ({ lightRatio }) => new THREE.Vector4(1, 0, 2, lightRatio)
+      ),
+    },
+    uDenseArcRadius: { value: (measured.arcs?.innerKm ?? 0) / body.radiusKm },
+    uDenseArcDepth: { value: measured.arcs?.depthRatio ?? 1 },
   };
   /** Les mêmes directions, dans le repère du globe. */
   const globe = {
@@ -213,13 +240,18 @@ uniform vec3 uDenseSun;
 uniform mat3 uDenseToSphere;
 uniform float uDenseSunHalfAngle;
 uniform vec2 uDensePhase;
-uniform vec3 uDenseSunLight;${COMMON_GLSL}`
+uniform vec3 uDenseSunLight;
+#ifdef DENSE_ARCS
+uniform vec4 uDenseArcs[ DENSE_ARCS ];
+uniform float uDenseArcRadius;
+uniform float uDenseArcDepth;
+#endif${COMMON_GLSL}`
       ),
       '#include <opaque_fragment>',
       RING_LIGHT_GLSL
     );
   });
-  material.customProgramCacheKey = () => 'shadow-aware-ring-dense-v3';
+  material.customProgramCacheKey = () => 'shadow-aware-ring-dense-v4';
   material.opacity = 1;
   material.depthWrite = false;
   const faint = (profile.depthScale ?? 1) > 1;
@@ -266,6 +298,33 @@ uniform vec3 uDenseGlobeNormal;${COMMON_GLSL}`
     surface.needsUpdate = true;
   }
 
+  if (measured.arcs)
+    material.defines = {
+      ...material.defines,
+      DENSE_ARCS: measured.arcs.arcs.length,
+    };
+  let date: Date | null = null;
+  const pole = new THREE.Vector3();
+  const towards = new THREE.Vector3();
+  /** Les arcs, tournés dans le repère de l'anneau (`toRing` : du monde à lui). */
+  const placeArcs = (toRing: THREE.Quaternion): void => {
+    if (!measured.arcs || !date) return;
+    const { arcs, motion, since } = measured.arcs;
+    // Le disque est posé à plat, son axe z vers le pôle SUD.
+    pole.copy(own.uDenseNormal.value).negate();
+    const reference = arcLongitudeDeg(motion, date);
+    const drawn = date.getTime() >= since;
+    arcs.forEach(({ aheadDeg, lengthDeg }, i) => {
+      ringDirection(reference + aheadDeg, pole, towards).applyQuaternion(
+        toRing
+      );
+      const arc = own.uDenseArcs.value[i]!;
+      arc.x = towards.x;
+      arc.y = towards.y;
+      arc.z = drawn ? Math.cos(THREE.MathUtils.degToRad(lengthDeg / 2)) : 2;
+    });
+  };
+
   const ringTurn = new THREE.Quaternion();
   const globeTurn = new THREE.Quaternion();
   const toGlobe = new THREE.Matrix4();
@@ -278,6 +337,7 @@ uniform vec3 uDenseGlobeNormal;${COMMON_GLSL}`
       body.ring.getWorldDirection(normal);
       body.ring.getWorldQuaternion(ringTurn).invert();
       own.uDenseSun.value.copy(sun).applyQuaternion(ringTurn);
+      placeArcs(ringTurn);
       (body.surface ?? body.ring).getWorldQuaternion(globeTurn).invert();
       globe.uDenseGlobeSun.value.copy(sun).applyQuaternion(globeTurn);
       globe.uDenseGlobeNormal.value.copy(normal).applyQuaternion(globeTurn);
@@ -295,8 +355,12 @@ uniform vec3 uDenseGlobeNormal;${COMMON_GLSL}`
         m[10]! / b
       );
     },
+    setDate: (scene) => {
+      date = scene;
+    },
     assistedGain: gain,
     faint,
+    hasArcs: measured.arcs !== undefined,
     setAssisted: (on) => {
       own.uDenseSunLight.value
         .copy(light)

@@ -1,5 +1,5 @@
 /**
- * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU d'un corps qu'une étoile a révélé (Hauméa, Quaoar et leurs lunes, `config/articleShapes.ts`) ou
+ * D'OÙ VIENNENT LA FORME, L'AXE ET L'ANNEAU (Neptune n'a ici que ses anneaux) d'un corps qu'une étoile a révélé (Hauméa, Quaoar et leurs lunes, `config/articleShapes.ts`) ou
  * qu'une sonde n'a vu que de loin (les petites lunes de Pluton), et ce
  * qu'on ne sait pas : le sens de la rotation de l'une, l'axe de l'autre. Avec, pour un anneau presque noir, la vue assistée : éteinte à chaque changement de corps et
  * à la fermeture de la fiche, comme celle de l'anneau de Jupiter (`ringBlock`).
@@ -56,12 +56,17 @@ export function setupShapeOriginBlock(
       { gain: String(drawn.assistedGain) }
     );
     ringNote.textContent = t(
-      drawn.faint ? 'bi.shapeOrigin.faintRings' : 'bi.shapeOrigin.ring'
+      drawn.hasArcs
+        ? 'bi.shapeOrigin.arcs'
+        : drawn.faint
+          ? 'bi.shapeOrigin.faintRings'
+          : 'bi.shapeOrigin.ring'
     );
   };
   const render = (): void => {
     const shape = shown ? ARTICLE_SHAPES.get(shown) : undefined;
-    block.hidden = !shape;
+    text.hidden = !shape;
+    block.hidden = !shape && !denseRing()?.hasArcs;
     if (!shape) return;
     const km = new Intl.NumberFormat(intlLocale());
     const size = shape.radiiKm.map((r) => km.format(2 * r)).join(' × ');
@@ -118,7 +123,8 @@ export function setupShapeOriginBlock(
     last = at;
     const current = bodyInfo.currentBody();
     if (assisted.checked && (panel.hidden || current !== shown)) reset();
-    if (current !== shown) {
+    // Les anneaux de Neptune arrivent après sa fiche, et rien d'autre n'y ouvre ce bloc.
+    if (current !== shown || (block.hidden && denseRing()?.hasArcs)) {
       shown = current;
       render();
     }

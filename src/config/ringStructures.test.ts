@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from './bodies';
 import { allBodies } from './catalog';
-import { RING_STRUCTURES, isDrawable, peakOpacity } from './ringStructures';
+import snapshot from './factSources.snapshot.json';
+import { measuredRing } from './measuredRing';
+import {
+  NEPTUNE_ARCS,
+  NEPTUNE_BRIGHTNESS,
+  RING_STRUCTURES,
+  isDrawable,
+  peakOpacity,
+} from './ringStructures';
+import { tauAt } from '@/core/denseRing';
 
 /**
  * Les anneaux d'Uranus, Neptune et Jupiter sont GÉNÉRÉS depuis des lignes de tableaux publiés (PDS Ring-Moon Systems
@@ -38,9 +47,11 @@ describe('structures d’anneaux publiées', () => {
         expect(RING_STRUCTURES[config.ring.profile], name).toBeDefined();
   });
 
-  it('Uranus est dessinée par opacité, Jupiter par diffusion ; Neptune reste sous le seuil', () => {
+  it('Uranus est dessinée par opacité, Jupiter par diffusion, Neptune à son éclat mesuré', () => {
     expect(isDrawable(RING_STRUCTURES['uranus']!)).toBe(true);
-    expect(isDrawable(RING_STRUCTURES['neptune']!)).toBe(false);
+    // Trop transparente pour une carte d'opacité, elle est dessinée depuis ses mesures.
+    expect(peakOpacity(RING_STRUCTURES['neptune']!)).toBeLessThan(1 / 255);
+    expect(RING_STRUCTURES['neptune']!.measured?.faint).toBe(true);
     expect(isDrawable(RING_STRUCTURES['jupiter']!)).toBe(true);
     expect(RING_STRUCTURES['jupiter']!.scattering).toEqual({
       table: 'jupiterMain',
@@ -94,5 +105,69 @@ describe('structures d’anneaux publiées', () => {
     expect(RING_STRUCTURES['uranus']!.planetRadiusKm).toBe(25559);
     expect(RING_STRUCTURES['neptune']!.planetRadiusKm).toBe(24764);
     expect(RING_STRUCTURES['jupiter']!.planetRadiusKm).toBe(71492);
+  });
+});
+
+describe('les anneaux de Neptune', () => {
+  const { profile, albedoAt, phaseLaw, arcs } = measuredRing('neptune');
+  /** Largeur équivalente rendue par le dessin, en mètres : la somme de `P A tau / 4` le long du rayon. */
+  const rendered = (fromKm: number, toKm: number): number => {
+    let metres = 0;
+    for (let i = 0; i < profile.transmission.length; i++) {
+      const km = profile.firstKm + i * profile.stepKm;
+      if (km < fromKm || km > toKm) continue;
+      metres +=
+        ((phaseLaw![0] * albedoAt(km)[0]) / 4) *
+        tauAt(profile, km) *
+        profile.stepKm *
+        1000;
+    }
+    return metres;
+  };
+
+  it('renvoient la lumière que Webb a mesurée, à 5 % près', () => {
+    const { adamsM, leVerrierToAragoM } = NEPTUNE_BRIGHTNESS;
+    expect(Math.abs(rendered(62_900, 63_000) / adamsM - 1)).toBeLessThan(0.05);
+    expect(
+      Math.abs(rendered(53_000, 57_300) / leVerrierToAragoM - 1)
+    ).toBeLessThan(0.05);
+  });
+
+  it('portent les nombres des deux études, relus dans leur texte', () => {
+    const brightness =
+      snapshot.articles['hedman-2025-neptune-rings'].verifiedQuotes.join(' ');
+    const arcs2016 =
+      snapshot.articles['souami-2022-neptune-arcs'].verifiedQuotes.join(' ');
+    const { adamsM, leVerrierToAragoM } = NEPTUNE_BRIGHTNESS;
+    expect(brightness).toContain(`${adamsM}±`);
+    expect(brightness).toContain(`${leVerrierToAragoM}±`);
+    const { motion, arcs } = NEPTUNE_ARCS;
+    expect(arcs2016).toContain(
+      `${motion.longitudeDeg} deg at epoch JD ${(motion.epoch / 86_400_000 + 2_440_587.5).toFixed(1)}`
+    );
+    expect(arcs2016).toContain(`(${motion.degPerDay} ±`);
+    for (const { brightnessM } of arcs)
+      expect(arcs2016).toContain(`(${brightnessM} ± 18) m`);
+  });
+
+  it('tiennent dans la plus petite texture garantie, et leurs albédos dans un octet', () => {
+    expect(profile.transmission.length).toBeLessThanOrEqual(4096);
+    for (const km of [42_000, 53_200, 55_200, 62_933])
+      expect(albedoAt(km)[0], `${km}`).toBeLessThan(1);
+  });
+
+  it('les arcs sont dans l’anneau d’Adams, à leur éclat et à leur opacité, sans se toucher', () => {
+    expect(arcs!.depthRatio * tauAt(profile, 62_933)).toBeCloseTo(
+      NEPTUNE_ARCS.tau,
+      2
+    );
+    NEPTUNE_ARCS.arcs.forEach(({ brightnessM }, i) => {
+      const light = arcs!.arcs[i]!.lightRatio * rendered(62_900, 63_000);
+      expect(Math.abs(light / brightnessM - 1)).toBeLessThan(0.05);
+    });
+    const [behind, front] = NEPTUNE_ARCS.arcs;
+    expect(front.aheadDeg - front.lengthDeg / 2).toBeGreaterThan(
+      behind.lengthDeg / 2
+    );
   });
 });

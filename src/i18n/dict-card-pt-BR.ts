@@ -930,6 +930,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.shapeOrigin.assistedRings': 'Clarear os anéis ({gain} vezes)',
   'bi.shapeOrigin.faintRings':
     'Vistos de frente, seus dois anéis barram menos de 1% da luz que os atravessa, e a imagem os mostra assim: quase invisíveis. Esta ajuda de instrumento os clareia. A claridade da sua poeira não foi medida: supõe-se que seja tão escura quanto o solo de Quaoar. Uma parte do anel externo é muito mais densa, mas não se sabe onde ela está hoje nem qual é o seu comprimento: ela não é desenhada.',
+  'bi.shapeOrigin.arcs':
+    'Seus anéis são tão finos e tão escuros que a Voyager 2 teve de olhá-los contra a luz para vê-los bem, e a imagem os mostra assim: invisíveis. Esta ajuda de instrumento os clareia. O brilho é o que o telescópio Webb mediu em luz infravermelha em 2022. Dois arcos mais densos do anel externo, Fraternité e Égalité, são posicionados pelo seu movimento, acompanhado desde 1989; outros dois, Liberté e Courage, tinham desaparecido em 2009 e não são desenhados.',
   // Un corps qui culbute (`ui/tumbleBlock`).
   'tb.title': 'A sua orientação',
   'tb.period': 'de {from} a {to}',
