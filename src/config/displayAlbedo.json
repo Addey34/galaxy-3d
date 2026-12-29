@@ -54,6 +54,7 @@
     "itokawa": 0.49227,
     "ryugu": 0.19223,
     "ida": 0.37268,
+    "dactyl": 0.29923,
     "lutetia": 0.19227,
     "gaspra": 0.45382,
     "mathilde": 0.19231,
@@ -134,6 +135,7 @@
     "itokawa": 0.29,
     "ryugu": 0.045,
     "ida": 0.262,
+    "dactyl": 0.262,
     "lutetia": 0.19,
     "gaspra": 0.246,
     "mathilde": 0.0436,
@@ -883,6 +885,18 @@
       "texture": "public/assets/textures/ida/ida_surface__stooke_v3_1k.jpg",
       "textureMeanLuminance": 0.35151,
       "gain": 0.37268
+    },
+    {
+      "body": "dactyl",
+      "rule": "plain",
+      "albedo": 0.262,
+      "source": {
+        "path": "sbdb.ida.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=243"
+      },
+      "measuredWith": "ida",
+      "tintLuminance": 0.43779,
+      "gain": 0.29923
     },
     {
       "body": "lutetia",

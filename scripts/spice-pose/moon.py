@@ -37,7 +37,7 @@ W = {}
 
 def fetch(url, path):
     if not os.path.exists(path):
-        q = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (galaxy pose tool)"})
+        q = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(q, timeout=90) as r:
             data = r.read()
         with open(path + ".part", "wb") as f:
@@ -56,10 +56,12 @@ def prepare(t):
     rows = json.load(open(fetch(f"{OPUS}data.json?{q}&cols=opusid,time1,observationduration", os.path.join(d, "list.json"))))["page"]
     urls = {i["opus_id"]: i["url"] for i in json.load(open(fetch(f"{OPUS}images/full.json?{q}", os.path.join(d, "images.json"))))["data"]}
     lo, hi = t["window"]
+    # La photo la plus proche ne montre que la lune : elle ne sert qu'à `close_up`.
+    near = [r for r in rows if r[1][11:19] == t.get("closeUp", {}).get("at")]
     rows = [r for r in rows if lo <= r[1][:19] <= hi]
-    for r in rows:
+    for r in [*rows, *near]:
         fetch(urls[r[0]], os.path.join(d, r[0] + ".jpg"))
-    return d, rows
+    return d, rows, near
 
 
 def start(t, d):
@@ -173,8 +175,53 @@ def orbit(shots, gm, t0):
     return best.x[:3] * 100, best.x[3:] * 0.01, 2 * best.cost, np.linalg.norm(gaps(best.x, False), axis=1), 100 * math.sqrt(np.trace(cov[:3, :3]))
 
 
+def egg(axes, radii, view, sun, half, km):
+    """L'œuf aux demi-axes `radii` portés par les lignes de `axes`, vu selon `view` (droite, bas, visée) et éclairé (Lommel-Seeliger)."""
+    q = axes.T @ np.diag(1 / np.array(radii) ** 2) @ axes
+    g = (np.arange(2 * half) - half) * km
+    u, v = np.meshgrid(g, g)
+    o = u[..., None] * view[0] + v[..., None] * view[1]
+    z = view[2]
+    a, b, c = z @ q @ z, 2 * (o @ q @ z), np.einsum("...i,ij,...j", o, q, o) - 1
+    root = b**2 - 4 * a * c
+    n = (o + ((-b - np.sqrt(np.maximum(root, 0))) / (2 * a))[..., None] * z) @ q
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    day, seen = np.maximum(n @ sun, 0), np.maximum(-(n @ z), 0)
+    return np.where(root > 0, 2 * day / (day + seen + 1e-6), 0)
+
+
+def close_up(t, d, row, state, gm, t0):
+    """La photo la plus proche contre l'œuf publié : tourné vers le corps central, tourné autrement sur le même axe, puis n'importe comment."""
+    c = t["closeUp"]
+    name, at, seconds = row
+    et = sp.str2et(at) + float(seconds) / 2
+    sc, _, sun = scene(et)
+    here = np.array(sp.prop2b(gm, state, et - np.linalg.norm(sc) / C_KM_S - t0))
+    p, normal = here[:3], np.cross(here[:3], here[3:])
+    axes = camera(et, sc)
+    z = (p - sc) / np.linalg.norm(p - sc)
+    x = axes[0] - (axes[0] @ z) * z
+    x /= np.linalg.norm(x)
+    view = np.array([x, np.cross(z, x), z])
+    a = np.asarray(Image.open(os.path.join(d, name + ".jpg")).convert("L")).astype(float)
+    a -= np.median(a, axis=1, keepdims=True)
+    y, x = (int(q.mean()) for q in np.nonzero(a > 60))
+    shot = np.maximum(a[y - 24 : y + 24, x - 24 : x + 24], 0)
+    km = np.linalg.norm(sc - p) / t["camera"]["focalPx"]
+    match = lambda m: peak(shot, egg(m, c["radiiKm"], view, sun, 24, km))[0]
+    n, long = normal / np.linalg.norm(normal), -p / np.linalg.norm(p)
+    side = np.cross(n, long)
+    turn = lambda w: np.array([math.cos(w) * long + math.sin(w) * side, math.cos(w) * side - math.sin(w) * long, n])
+    turns = {w: match(turn(math.radians(w))) for w in range(-90, 90, 5)}
+    best = max(turns, key=turns.get)
+    rng = np.random.default_rng(1993)
+    others = np.array([match(np.linalg.qr(rng.normal(size=(3, 3)))[0]) for _ in range(1500)])
+    print(f"photo de {c['at']}, {np.linalg.norm(sc - p):.0f} km : grand axe vers le corps {turns[0]:.3f}, au mieux {turns[best]:.3f} à {best}°, au pire {min(turns.values()):.3f} ; au hasard : médiane {np.median(others):.3f}, au mieux {others.max():.3f}, {100 * (others > turns[0]).mean():.1f} % font mieux")
+    return {"at": at[:19] + "Z", "match": round(float(turns[0]), 3), "bestTurnDeg": best, "bestMatch": round(float(turns[best]), 3), "worstMatch": round(float(min(turns.values())), 3), "randomMedian": round(float(np.median(others)), 3), "randomBetterPercent": round(100 * float((others > turns[0]).mean()), 1)}
+
+
 def cmd_moon(t, a):
-    d, rows = prepare(t)
+    d, rows, near = prepare(t)
     with ProcessPoolExecutor(5, initializer=start, initargs=(t, d)) as pool:
         seen = list(pool.map(sight, rows))
     start(t, d)
@@ -201,6 +248,7 @@ def cmd_moon(t, a):
     halves = [describe(t["gmKm3S2"], shots[i::2]) for i in (0, 1)]
     print(f"témoin : une photo sur deux, puis les autres : {np.linalg.norm(halves[0]['r'] - halves[1]['r']):.1f} km d'écart")
     e, gm = ours["e"], t["gmKm3S2"]
+    face = {"closeUp": close_up(t, d, near[0], [*ours["r"], *ours["v"]], gm, t0)} if near else {}
     data = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     data[t["moon"]] = {
         "$comment": f"Écrit par `node scripts/spice-pose.mjs moon {t['id']}` (`scripts/spice-pose/moon.py`). `probeKm` : la sonde vue du corps ; `toward` : la direction de la lune vue de la sonde ; repère J2000 équatorial.",
@@ -216,6 +264,7 @@ def cmd_moon(t, a):
             "periodDays": round(2 * math.pi * math.sqrt(ours["a"] ** 3 / gm) / 86400, 6),
         },
         "atEpoch": {"distanceKm": round(float(np.linalg.norm(ours["r"])), 1), "speedMS": round(1000 * float(np.linalg.norm(ours["v"])), 2), "sigmaKm": round(ours["sigma"], 1), "gapKm": round(float(ours["miss"].mean()), 2), "halvesKm": round(float(np.linalg.norm(halves[0]["r"] - halves[1]["r"])), 1), "tiltToSpinDeg": round(ours["tilt"], 1)},
+        **face,
         "sightings": [{"id": s["id"], "at": s["at"], "probeKm": [round(float(x), 2) for x in s["sc"]], "toward": [round(float(x), 8) for x in s["ray"]]} for s in shots],
     }
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:

@@ -15,6 +15,10 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Posicionada pelos seus eclipses ({article}): com margem de {distance} naquele momento',
   'position.error.eclipsesOutside':
     'Posicionada pelos seus eclipses de novembro de {from} ({article}); cada ano de distância acrescenta cerca de um oitavo de volta de incerteza',
+  'position.error.photos':
+    'Posicionada a partir de {photos} fotos da {article} de {day}: com margem de {distance} naquele dia',
+  'position.error.photosOutside':
+    'Posicionada a partir de {photos} fotos da {article} de {day}. O seu lugar em outra data não é conhecido: este é só uma possibilidade',
   'position.offset':
     'Ou seja, {times} vezes o seu diâmetro: nesta data, o corpo é desenhado fora do seu lugar real.',
   'position.yearBeforeEra': '{year} a.C.',
@@ -909,6 +913,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'A New Horizons fotografou esta lua de longe em julho de 2015: poucas imagens, insuficientes para fazer o seu mapa. Ela é desenhada como um ovo de {size} km, o tamanho medido, sobre o eixo medido, conhecido com cerca de 10 graus de margem. A duração do seu dia não é conhecida com precisão suficiente para dizer que face ela mostra hoje: a que você vê é arbitrária.',
   'bi.shapeOrigin.twoLobes':
     'As imagens mostram dois lóbulos colados, que não são desenhados.',
+  'bi.shapeOrigin.closeUp':
+    'A Galileo fotografou esta lua em {date}. Ela é desenhada como um ovo de {size} km, o tamanho que a NASA publica, com o seu eixo longo voltado para Ida. É uma suposição: a foto mais próxima permite isso, sem provar. As suas crateras não são desenhadas.',
   'bi.shapeOrigin.lobes':
     'Dois corpos que se tocam, de {near} e {far} m, desenhados com as dimensões que a equipe da missão leu nas fotos tiradas pela Lucy em {date}, com margem de 10%. O lugar onde se tocam estava na sombra: não se conhece a espessura do pescoço. Como a nossa Lua, ela mostra sempre o mesmo lado ao mundo em torno do qual gira.',
   'bi.shapeOrigin.top':

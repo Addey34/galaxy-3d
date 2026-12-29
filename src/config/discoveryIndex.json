@@ -189,6 +189,21 @@
     }
    ]
   },
+  "dactyl": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      1993
+     ],
+     "who": null,
+     "ref": "Belton et al. (1994), IAUC 5948",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=243",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "deimos": {
    "claims": [
     {
@@ -1354,7 +1369,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=243",
    "total": 1,
-   "bytes": 116,
+   "bytes": 132,
    "retrieved": "2026-12-23"
   },
   "jupiter": {

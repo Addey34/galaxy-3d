@@ -8,8 +8,12 @@ import { OrbitalElementsService } from '@/core/OrbitalElementsService';
 import { jdTdbFromDate } from '@/core/timeScale';
 import { BodyPositionResolver } from '@/core/BodyPositionResolver';
 import { CELESTIAL_CONFIG } from './bodies';
+import { PUBLISHED_ROTATIONS } from './datedRotation';
 import published from './publishedOrbits.json';
 import snapshot from './factSources.snapshot.json';
+import { cardFr } from '@/i18n/dict-card-fr';
+import galileoTour from '@/registry/tours/galileo-jupiter.json';
+import moonSightings from '../../scripts/moon-sightings.json';
 
 /**
  * LES LUNES D'HAUMÉA SONT-ELLES OÙ ON LES A PUBLIÉES ? (2026-12-26). Horizons ne les sert pas : leur orbite vient de la table d'un
@@ -34,6 +38,7 @@ const resolver = new BodyPositionResolver(
     ['xiangliu', 'gonggong'],
     ['selam', 'dinkinesh'],
     ['queta', 'eurybates'],
+    ['dactyl', 'ida'],
   ]),
   new Map()
 );
@@ -473,6 +478,131 @@ describe('Queta, la lune d’Eurybate', () => {
     const mass = (4 * Math.PI ** 2 * meters ** 3) / (6.6743e-11 * seconds ** 2);
     const shown = CELESTIAL_CONFIG.bodies.eurybates.realData!.massKg!;
     expect(Math.abs(mass / shown - 1)).toBeLessThan(0.02);
+  });
+});
+
+/**
+ * DACTYLE, LA LUNE D'IDA (2026-12-29) : mesurée ici, sur trente-deux photos de Galileo (`scripts/spice-pose/moon.py`). La scène doit la
+ * mettre sur chaque ligne de visée, et la confrontation à ce que les astronomes avaient publié ne sert à aucun calcul.
+ */
+describe('Dactyle, la lune d’Ida', () => {
+  const cfg = CELESTIAL_CONFIG.bodies.ida.satellites!.dactyl!;
+  const { sightings, atEpoch, elements, gmKm3S2 } = moonSightings.dactyl;
+  const place = (at: string): THREE.Vector3 =>
+    resolver
+      .resolve('dactyl', cfg, new Date(at))!
+      .clone()
+      .multiplyScalar(AU_KM);
+
+  it('porte dans sa fiche l’orbite mesurée, et le nombre de photos', () => {
+    const e = cfg.relativeOrbitalElements!;
+    expect(e.semiMajorAxisAU * AU_KM).toBeCloseTo(elements.semiMajorAxisKm, 3);
+    expect(e.eccentricity).toBe(elements.eccentricity);
+    expect(e.periodDays).toBe(elements.periodDays);
+    for (const [ours, deg] of [
+      [e.inclinationRad, elements.inclinationDeg],
+      [e.ascendingNodeRad, elements.ascendingNodeDeg],
+      [e.argPerihelionRad, elements.argPericentreDeg],
+      [e.meanAnomalyAtEpochRad, elements.meanAnomalyDeg],
+    ] as const)
+      expect(ours / DEG).toBeCloseTo(deg, 6);
+    expect(cfg.publishedOrbit).toEqual({
+      article: 'Galileo',
+      from: '1993-08-28',
+      to: '1993-08-28',
+      meanKm: atEpoch.sigmaKm,
+      photos: sightings.length,
+    });
+    expect(published.fixed.dactyl.elements).toEqual(elements);
+  });
+
+  it('est sur la ligne de visée de chaque photo, à une fraction de kilomètre', () => {
+    expect(sightings).toHaveLength(32);
+    for (const { at, probeKm, toward } of sightings) {
+      const probe = equatorialToScene(...(probeKm as [number, number, number]));
+      const sight = equatorialToScene(...(toward as [number, number, number]));
+      const left = new Date(
+        Date.parse(at) - (probe.length() / 299_792.458) * 1000
+      );
+      const miss = place(left.toISOString()).sub(probe).cross(sight).length();
+      // Le pixel vaut 1,4 km sur la plus lointaine, 0,1 km sur la plus proche.
+      expect(miss, at).toBeLessThan(0.4 + 0.5 * (probe.length() / 98_493));
+    }
+  });
+
+  it('retombe sur ce que Belton et al. (1996) publient : 85 km, environ 6 m/s, dans le sens où Ida tourne', () => {
+    const [before, after] = [
+      place('1993-08-28T16:37:00Z'),
+      place('1993-08-28T16:39:00Z'),
+    ];
+    const at = place('1993-08-28T16:38:00Z');
+    expect(at.length()).toBeCloseTo(atEpoch.distanceKm, 0);
+    expect(Math.abs(at.length() - 85)).toBeLessThan(3);
+    const speed = (after.clone().sub(before).length() / 120) * 1000;
+    expect(Math.abs(speed - 6)).toBeLessThan(1.5);
+    const { fr } = cfg.realData!.description!;
+    expect(fr).toContain(`${Math.round(at.length())} km du centre d’Ida`);
+    expect(fr).toContain(`environ ${Math.round(speed)} m/s`);
+    // Le pôle de l'orbite contre l'axe de rotation publié d'Ida : neuf degrés, le même sens.
+    const spin = ephemeris.getPublishedPole(
+      PUBLISHED_ROTATIONS.get('ida')!,
+      new Date('1993-08-28T16:38:00Z')
+    );
+    // La carte d'Ida met le nord à l'opposé de son moment cinétique (`MAP_FRAMES`).
+    const tilt = before.cross(after).normalize().angleTo(spin.negate()) / DEG;
+    expect(Math.abs(tilt - atEpoch.tiltToSpinDeg)).toBeLessThan(0.5);
+  });
+
+  it('tourne autour de la masse qu’affiche la fiche d’Ida', () => {
+    const seconds = elements.periodDays * 86_400;
+    const gm =
+      (4 * Math.PI ** 2 * elements.semiMajorAxisKm ** 3) / seconds ** 2;
+    expect(gm / gmKm3S2).toBeCloseTo(1, 3);
+    const mass = CELESTIAL_CONFIG.bodies.ida.realData!.massKg!;
+    expect((mass * 6.6743e-20) / gmKm3S2).toBeCloseTo(1, 3);
+  });
+
+  it('est à la distance que dit la visite de Galileo, à l’heure de cette étape', () => {
+    // L'étape est à l'instant de la photo la plus proche.
+    const { at } = moonSightings.dactyl.closeUp;
+    expect(JSON.stringify(galileoTour)).toContain(`"$date":"${at}"`);
+    const km = place(at).length();
+    expect(Math.abs((km % 1) - 0.5)).toBeGreaterThan(0.001);
+    const text = JSON.stringify(galileoTour);
+    expect(text).toContain(`Dactyle, à ${Math.round(km)} km du centre d’Ida`);
+  });
+
+  it('est vue par la visite depuis le côté d’où Galileo la voyait', () => {
+    const last = sightings.at(-1)!;
+    const at = new Date(last.at);
+    const probe = horizons
+      .getHeliocentricAU('galileo', at)!
+      .clone()
+      .sub(horizons.getHeliocentricAU('ida', at)!);
+    const measured = equatorialToScene(
+      ...(last.probeKm as [number, number, number])
+    );
+    // L'écart entre les deux trajectoires, ramené aux 3 900 km de la photo : quelques degrés au plus sur la direction.
+    const gapKm = probe.multiplyScalar(AU_KM).distanceTo(measured);
+    expect(gapKm).toBeGreaterThan(0);
+    expect(Math.atan(gapKm / 3_900) / DEG).toBeLessThan(4);
+  });
+
+  it('dit que cette orientation est supposée, tant que la photo ne la prouve pas', () => {
+    // Plus d'une orientation tirée au hasard sur vingt ressemble davantage à la photo la plus proche.
+    expect(moonSightings.dactyl.closeUp.randomBetterPercent).toBeGreaterThan(5);
+    expect(cardFr['bi.shapeOrigin.closeUp']).toContain('C’est une supposition');
+    expect(JSON.stringify(galileoTour)).toContain('est une supposition');
+  });
+
+  it('pointe son grand axe vers Ida le jour des photos', () => {
+    const at = new Date(elements.epoch);
+    const long = ephemeris.getPublishedMeridian(
+      PUBLISHED_ROTATIONS.get('dactyl')!,
+      at
+    );
+    const toIda = place(elements.epoch).negate().normalize();
+    expect(long.angleTo(toIda) / DEG).toBeLessThan(1);
   });
 });
 

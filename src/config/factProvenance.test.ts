@@ -812,6 +812,15 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'nasa-dactyl': {
+    dactyl: {
+      radiusKm: {
+        value: Number(Math.cbrt(0.8 * 0.7 * 0.6).toFixed(3)),
+        quote:
+          'The satellite is approximately egg-shaped, measuring about 1.2 x 1.4 x 1.6 kilometers',
+      },
+    },
+  },
   'brown-2021-queta': {
     eurybates: {
       massKg: {

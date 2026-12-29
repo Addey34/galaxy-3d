@@ -25,7 +25,11 @@ export function educationalParentOrbitScale(
   let scale = 1;
   for (const satellite of Object.values(parent.satellites)) {
     if (satellite.frame !== 'parentRelative') continue;
-    const distanceAU = satellite.realData?.distanceAU;
+    // Une distance moyenne qu'on ne connaît pas (Dactyle, son orbite dépend de la masse d'Ida) : le plus près de l'orbite dessinée.
+    const orbit = satellite.relativeOrbitalElements;
+    const distanceAU =
+      satellite.realData?.distanceAU ??
+      (orbit && orbit.semiMajorAxisAU * (1 - orbit.eccentricity));
     if (!distanceAU || distanceAU <= 0) continue;
     const rawRadius = Math.sqrt(distanceAU) * SQRT_K;
     const requiredRadius =

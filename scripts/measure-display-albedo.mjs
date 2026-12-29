@@ -61,6 +61,8 @@ const MEASURED_WITH = {
   selam: 'dinkinesh',
   // Personne n'a mesuré l'albédo de Queta ; l'article qui estime sa taille lui suppose celui d'Eurybate.
   queta: 'eurybates',
+  // Veverka et al. (1996) mesurent 0,20 pour Dactyle et 0,21 pour Ida : le même sol, à la mesure près.
+  dactyl: 'ida',
 };
 
 /** L'albédo publié d'un corps et l'endroit exact du relevé où il est lu. */

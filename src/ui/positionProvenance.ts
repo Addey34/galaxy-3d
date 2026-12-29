@@ -31,7 +31,8 @@ import {
   type TemporalStamp,
 } from '@/core/temporal';
 import { convertDistanceKm } from '@/core/units';
-import { intlLocale, t } from '@/i18n';
+import { formatIsoDay } from '@/core/dateText';
+import { getLocale, intlLocale, t } from '@/i18n';
 import Logger from '@/utils/Logger';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel, PositionText } from './bodyInfo';
@@ -48,7 +49,13 @@ export interface PositionProvenanceView {
   /** Écart moyen mesuré à Horizons sur la fenêtre la plus étroite qui contient la date. */
   error: MeasuredWindow | null;
   /** L'écart est alors mesuré aux positions que donne cet article, entre ces deux jours, pas à Horizons. */
-  article?: { article: string; from: string; to: string; eclipses?: true };
+  article?: {
+    article: string;
+    from: string;
+    to: string;
+    eclipses?: true;
+    photos?: number;
+  };
 }
 
 /**
@@ -107,15 +114,25 @@ export function formatPositionProvenance(
   ];
   if (view.stamp.confidence === 'reduced')
     parts.push(t('time.confidence.reduced'));
+  // Une lune placée sur des photos : le jour où elles ont été prises, et leur nombre.
+  const photos = view.article?.photos
+    ? {
+        photos: view.article.photos,
+        day: formatIsoDay(view.article.from, getLocale(), intlLocale()),
+      }
+    : null;
   if (!view.error)
     return {
       source: parts.join(' · '),
       error: view.article
         ? t(
-            view.article.eclipses
-              ? 'position.error.eclipsesOutside'
-              : 'position.error.publishedOutside',
+            photos
+              ? 'position.error.photosOutside'
+              : view.article.eclipses
+                ? 'position.error.eclipsesOutside'
+                : 'position.error.publishedOutside',
             {
+              ...photos,
               article: view.article.article,
               from: view.article.from.slice(0, 4),
               to: view.article.to.slice(0, 4),
@@ -130,12 +147,15 @@ export function formatPositionProvenance(
   return {
     source: parts.join(' · '),
     error: t(
-      view.article?.eclipses
-        ? 'position.error.eclipses'
-        : view.article
-          ? 'position.error.published'
-          : 'position.error',
+      photos
+        ? 'position.error.photos'
+        : view.article?.eclipses
+          ? 'position.error.eclipses'
+          : view.article
+            ? 'position.error.published'
+            : 'position.error',
       {
+        ...photos,
         article: view.article?.article ?? '',
         distance: `${value.toLocaleString(intlLocale(), { maximumSignificantDigits: 2 })} ${unit}`,
         from,

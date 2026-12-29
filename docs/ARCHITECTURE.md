@@ -10256,6 +10256,15 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Sa taille n'est pas mesurée** : 1,2 ± 0,4 km de large si son sol est aussi sombre que celui d'Eurybate (Noll et al. 2020).
 - **Non fait** : Noll et al. (2023) ajoutent une observation de décembre 2021 et la marée du Soleil ; leur table n'a pas pu être lue. Le survol du 11 août 2027 remplacera tout cela.
 
+**Dactyle, la lune d'Ida** (2026-12-29). Aucun catalogue ne la place : ni Horizons, ni la SBDB, ni les noyaux de Galileo. Galaxy l'a mesurée sur les photos du 28 août 1993, les seules qui la montrent.
+
+- **`pnpm pose:spice moon ida-galileo`** (`scripts/spice-pose/moon.py`, une trentaine de secondes) pose le modèle éclairé d'Ida sur chaque photo, ce qui donne son centre, puis lit où est la petite tache restante. Trente-deux photos sur quarante-deux sont gardées. Témoin de reconnaissance : ramené à la même distance, l'éclat de la tache est constant à 10 % près. Une photo qui laisse plusieurs candidates est écartée. Visées et orbite : `scripts/moon-sightings.json`.
+- **Sa place ce jour-là est connue à 1,5 km près**, 83 km du centre d'Ida. Deux moitiés des photos sans aucune en commun tombent à 0,8 km l'une de l'autre. Témoins extérieurs, qui ne servent à aucun calcul : Belton et al. (1996) publient 85 km, environ 6 m/s et le sens de la rotation d'Ida (`publishedOrbits.test.ts`).
+- **Son orbite n'est pas connue**, parce qu'elle dépend de la masse d'Ida : pour les masses que les mesures permettent, le tour dure de un à cent jours, et la place du 28 août ne bouge pas d'un kilomètre. Galaxy dessine l'orbite de la masse qu'affiche la fiche d'Ida, et la fiche de Dactyle dit que sa place à toute autre date n'est qu'une possibilité (`publishedOrbit.photos`).
+- **Sa taille est publiée**, un œuf de 1,2 × 1,4 × 1,6 km (NASA, PIA00297). **Son orientation est supposée** : grand axe vers Ida le jour des photos (`rotationFacingAtEpoch`), axe de rotation perpendiculaire à l'orbite. La photo la plus proche le permet sans le prouver : parmi 1 500 orientations tirées au hasard, une sur six lui ressemble davantage (`closeUp` du relevé). Une première comparaison, limitée aux rotations autour de cet axe, avait l'air de le confirmer.
+- **Piège payé : la carte livrée d'Ida a le nord à l'opposé de son moment cinétique** (`MAP_FRAMES`). Avec l'axe de l'UAI tel quel, son modèle ne ressemblait à aucune photo.
+- **Non fait** : ses cratères. Une seule photo la montre d'assez près.
+
 **Hypérion, une lune qui culbute photographiée cinquante-deux fois** (2026-12-28). Sa surface était inventée. Aucune carte n'est publiée, et la raison en est physique : elle tourne sans période, donc aucun noyau de Cassini ne dit comment elle était tournée sur une photo. L'outil le mesure photo par photo.
 
 - **`pnpm pose:spice align hyperion-cassini`** (`scripts/spice-pose/tumbler.py`) part d'UNE photo, l'habille sur le modèle de forme livré, et fait entrer les autres une à une. Une photo n'entre que si deux choses la placent ensemble : les contours du modèle éclairé par le vrai Soleil, et les cratères de la carte déjà faite. L'un sans l'autre a donné des orientations fausses.

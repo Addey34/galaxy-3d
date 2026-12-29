@@ -119,6 +119,7 @@ describe('pages d’atterrissage par corps', () => {
       const article = all.filter((page) => page.article);
       expect(article.map((page) => page.body).sort()).toEqual(
         [
+          'dactyl',
           'hiiaka',
           'mk2',
           'namaka',
@@ -133,6 +134,14 @@ describe('pages d’atterrissage par corps', () => {
         const text = `${page.title} ${page.description} ${html}`;
         expect(live[locale].test(text), `${page.slug}`).toBe(!page.article);
         if (page.article) expect(html).toContain(page.article);
+        // Dactyle : aucun article ne donne sa place, Galaxy l'a lue sur des photos. Sa page l'attribuait à « un article scientifique ».
+        if (page.photos) expect(page.body).toBe('dactyl');
+        expect(
+          /scientific article|article scientifique|artículo científico|artigo científico/.test(
+            html
+          ),
+          page.slug
+        ).toBe(page.article !== undefined && !page.photos);
       }
     }
   });

@@ -199,6 +199,7 @@ describe('missions livrées', () => {
       .map(([body]) => body)
       .sort();
     expect(none).toEqual([
+      'dactyl',
       'dysnomia',
       'eris',
       'gonggong',

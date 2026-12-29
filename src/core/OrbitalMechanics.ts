@@ -26,7 +26,7 @@ import type { PreciseEphemerisProvider } from './PreciseEphemerisProvider';
 import { KM_PER_AU, ScaleService, SQRT_K } from './ScaleService';
 import { computeLightAttenuation, computeUmbralShadow } from './eclipse';
 import { BodyPositionResolver } from './BodyPositionResolver';
-import { OrbitPathBuilder } from './orbitPath';
+import { OrbitPathBuilder, drawnPeriodDays } from './orbitPath';
 import { educationalParentOrbitScale } from './educationalScale';
 import { HOURS_TO_RAD } from './MathConstants';
 import { surfaceRotationForSubsolarLongitude } from './frames';
@@ -222,7 +222,7 @@ export class OrbitalMechanics {
     //   2. Retenir la période orbitale la plus courte, qui fixe le seuil de throttle (ci-dessous).
     let minPeriodDays = Infinity;
     forEachBody(config, ({ name, config: cfg, parentName }) => {
-      const period = cfg.realData?.orbitPeriodDays;
+      const period = drawnPeriodDays(cfg);
       if (period && period > 0 && period < minPeriodDays)
         minPeriodDays = period;
 

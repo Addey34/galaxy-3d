@@ -20,6 +20,15 @@
    "halvesKm": 0.8,
    "tiltToSpinDeg": 9.0
   },
+  "closeUp": {
+   "at": "1993-08-28T16:47:49Z",
+   "match": 0.938,
+   "bestTurnDeg": 15,
+   "bestMatch": 0.946,
+   "worstMatch": 0.893,
+   "randomMedian": 0.921,
+   "randomBetterPercent": 16.7
+  },
   "sightings": [
    {
     "id": "go-ssi-c0202544500",

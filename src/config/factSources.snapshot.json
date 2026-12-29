@@ -6806,6 +6806,39 @@
         "consistent with an effective diameter of d2 =1.2+/-0.4 km"
       ]
     },
+    "nasa-dactyl": {
+      "url": "https://photojournal.jpl.nasa.gov/catalog/PIA00297",
+      "retrieved": "2026-12-29",
+      "verifiedQuotes": [
+        "The satellite is approximately egg-shaped, measuring about 1.2 x 1.4 x 1.6 kilometers"
+      ],
+      "shapeOf": [
+        {
+          "body": "dactyl",
+          "radiiKm": [
+            0.8,
+            0.7,
+            0.6
+          ],
+          "closeUp": true,
+          "lockedTo": "ida",
+          "occultation": {
+            "seenAt": "1993-08-28"
+          },
+          "rotation": {
+            "poleRaDeg": [
+              302.843
+            ],
+            "poleDecDeg": [
+              -83.288
+            ],
+            "pmDeg": 319.4575,
+            "pmRateDegPerDay": 145.65899772,
+            "pmQuadDegPerDay2": 0
+          }
+        }
+      ]
+    },
     "weaver-2016-pluto-moons": {
       "url": "https://arxiv.org/abs/1604.05366",
       "retrieved": "2026-12-26",

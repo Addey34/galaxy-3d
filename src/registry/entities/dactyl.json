@@ -1,0 +1,157 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "dactyl",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Dactyl",
+      "fr": "Dactyle",
+      "es": "Dáctilo",
+      "pt-BR": "Dáctilo"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 2.4715
+    },
+    "orbitalColor": "0xd9c99a",
+    "fallbackColor": "0xb8b0a0",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 146.998
+      },
+      "eccentricity": 0.446891,
+      "inclinationRad": {
+        "$deg": 150.7075
+      },
+      "ascendingNodeRad": {
+        "$deg": 7.4441
+      },
+      "argPerihelionRad": {
+        "$deg": 308.2876
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 7.364
+      },
+      "epoch": {
+        "$date": "1993-08-28T16:38:00.000Z"
+      },
+      "periodDays": 2.471526
+    },
+    "publishedOrbit": {
+      "article": "Galileo",
+      "from": "1993-08-28",
+      "to": "1993-08-28",
+      "meanKm": 1.5,
+      "photos": 32
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The first moon ever found around an asteroid: a small egg about 1.6 km long, discovered on the pictures NASA’s Galileo took as it flew past Ida on 28 August 1993. Galaxy measured its place on 32 of those pictures: that day it was 83 km from the centre of Ida, moving at about 7 m/s. No probe has gone back since. Its orbit depends on the mass of Ida, which is not known well enough, so its place at any other date is not known: the one you see is only one possibility.",
+        "fr": "La première lune jamais trouvée autour d’un astéroïde : un petit œuf d’environ 1,6 km de long, découvert sur les photos que la sonde Galileo de la NASA a prises en passant près d’Ida le 28 août 1993. Galaxy a mesuré sa place sur 32 de ces photos : ce jour-là, elle était à 83 km du centre d’Ida et avançait à environ 7 m/s. Aucune sonde n’y est retournée. Son orbite dépend de la masse d’Ida, qui n’est pas connue assez finement : sa place à une autre date n’est donc pas connue, celle que vous voyez n’est qu’une possibilité.",
+        "es": "La primera luna encontrada alrededor de un asteroide: un pequeño huevo de unos 1,6 km de largo, descubierto en las fotos que la sonda Galileo de la NASA tomó al pasar cerca de Ida el 28 de agosto de 1993. Galaxy midió su lugar en 32 de esas fotos: ese día estaba a 83 km del centro de Ida y avanzaba a unos 7 m/s. Ninguna sonda ha vuelto desde entonces. Su órbita depende de la masa de Ida, que no se conoce con suficiente precisión: su lugar en otra fecha no se conoce, y el que ves es solo una posibilidad.",
+        "pt-BR": "A primeira lua encontrada em torno de um asteroide: um pequeno ovo com cerca de 1,6 km de comprimento, descoberto nas fotos que a sonda Galileo da NASA fez ao passar perto de Ida em 28 de agosto de 1993. A Galaxy mediu o seu lugar em 32 dessas fotos: naquele dia ela estava a 83 km do centro de Ida e avançava a cerca de 7 m/s. Nenhuma sonda voltou lá desde então. A sua órbita depende da massa de Ida, que não é conhecida com precisão suficiente: o seu lugar em outra data não é conhecido, e o que você vê é só uma possibilidade."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Dactyl_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/Dactyle_(lune)",
+        "es": "https://es.wikipedia.org/wiki/D%C3%A1ctilo_(sat%C3%A9lite_asteroidal)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Dactyl"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 0.7
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 0.695,
+      "source": "nasa-dactyl",
+      "method": "derived",
+      "detail": "volumetricRadius"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Unknown: it is far too light to have deflected Galileo.",
+        "fr": "Inconnue : elle est bien trop légère pour avoir dévié Galileo.",
+        "es": "Desconocida: es demasiado ligera para haber desviado a la Galileo.",
+        "pt-BR": "Desconhecida: ela é leve demais para ter desviado a Galileo."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The page that gives its size publishes no temperature.",
+        "fr": "La page qui donne sa taille ne publie aucune température.",
+        "es": "La página que da su tamaño no publica ninguna temperatura.",
+        "pt-BR": "A página que dá o seu tamanho não publica nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Not measured on its own: it is drawn with its axis perpendicular to its orbit, an assumption.",
+        "fr": "Pas mesurée à part : elle est dessinée avec son axe perpendiculaire à son orbite, une supposition.",
+        "es": "No se ha medido por separado: se dibuja con su eje perpendicular a su órbita, una suposición.",
+        "pt-BR": "Não foi medida à parte: é desenhada com o seu eixo perpendicular à sua órbita, uma suposição."
+      }
+    },
+    "distanceAU": {
+      "published": false,
+      "reason": {
+        "en": "Known for one day only: 83 km from the centre of Ida on 28 August 1993. Its mean distance depends on the mass of Ida: about 100 km for the highest measured value, 150 km for the middle one, far more for the lowest.",
+        "fr": "Connue pour un seul jour : 83 km du centre d’Ida le 28 août 1993. Sa distance moyenne dépend de la masse d’Ida : environ 100 km pour la plus haute valeur mesurée, 150 km pour celle du milieu, bien plus pour la plus basse.",
+        "es": "Conocida para un solo día: 83 km del centro de Ida el 28 de agosto de 1993. Su distancia media depende de la masa de Ida: unos 100 km para el valor medido más alto, 150 km para el central, mucho más para el más bajo.",
+        "pt-BR": "Conhecida para um único dia: 83 km do centro de Ida em 28 de agosto de 1993. A sua distância média depende da massa de Ida: cerca de 100 km para o maior valor medido, 150 km para o do meio, muito mais para o menor."
+      }
+    },
+    "orbitPeriodDays": {
+      "published": false,
+      "reason": {
+        "en": "Unknown: the photos cover less than three hours, and the time it takes to go round depends on the mass of Ida.",
+        "fr": "Inconnue : les photos couvrent moins de trois heures, et la durée de son tour dépend de la masse d’Ida.",
+        "es": "Desconocida: las fotos cubren menos de tres horas, y lo que tarda en dar la vuelta depende de la masa de Ida.",
+        "pt-BR": "Desconhecida: as fotos cobrem menos de três horas, e o tempo que ela leva para dar a volta depende da massa de Ida."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Not measured: the pictures cover less than three hours. It is drawn with its long axis turned toward Ida, which the closest picture allows without proving.",
+        "fr": "Pas mesurée : les photos couvrent moins de trois heures. Elle est dessinée avec son grand axe tourné vers Ida, ce que la photo la plus proche permet sans le prouver.",
+        "es": "No se ha medido: las fotos cubren menos de tres horas. Se dibuja con su eje largo apuntando a Ida, lo que la foto más cercana permite sin demostrarlo.",
+        "pt-BR": "Não foi medida: as fotos cobrem menos de três horas. É desenhada com o seu eixo longo voltado para Ida, o que a foto mais próxima permite sem provar."
+      }
+    }
+  },
+  "notes": {
+    "": "Lune d'Ida, ajoutée le 2026-12-29. Ni Horizons, ni la SBDB, ni les noyaux de Galileo ne donnent sa place.",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` depuis `scripts/moon-sightings.json`, que `pnpm pose:spice moon ida-galileo` mesure sur 32 photos de Galileo (`scripts/spice-pose/moon.py`). Témoins : Belton et al. (1996) publient 85 km, environ 6 m/s et le même sens que la rotation d'Ida.",
+    "facts.radiusKm": "La sphère de même volume que l'œuf de 1,2 × 1,4 × 1,6 km que publie la NASA.",
+    "facts.axialTilt": "Valeur de TRAVAIL : l'axe dessiné est celui de l'orbite, une supposition (`closeUp` du relevé : une orientation tirée au hasard sur six colle mieux à la photo).",
+    "fallbackColor": "Celle d'Ida, un peu grisée. Ce n'est pas une mesure de couleur.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

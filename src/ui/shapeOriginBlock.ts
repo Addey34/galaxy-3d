@@ -80,19 +80,21 @@ export function setupShapeOriginBlock(
     text.textContent = t(
       shape.lobesKm
         ? 'bi.shapeOrigin.lobes'
-        : shape.lockedTo
-          ? ARTICLE_SHAPES.get(shape.lockedTo)?.lockedTo === shape.body
-            ? 'bi.shapeOrigin.twins'
-            : 'bi.shapeOrigin.locked'
-          : shape.assumedPoleOf
-            ? 'bi.shapeOrigin.assumed'
-            : shape.polarExponent
-              ? 'bi.shapeOrigin.top'
-              : shape.lightCurve
-                ? 'bi.shapeOrigin.lightCurve'
-                : shape.periodErrorHours
-                  ? 'bi.shapeOrigin.lostPhase'
-                  : 'bi.shapeOrigin',
+        : shape.closeUp
+          ? 'bi.shapeOrigin.closeUp'
+          : shape.lockedTo
+            ? ARTICLE_SHAPES.get(shape.lockedTo)?.lockedTo === shape.body
+              ? 'bi.shapeOrigin.twins'
+              : 'bi.shapeOrigin.locked'
+            : shape.assumedPoleOf
+              ? 'bi.shapeOrigin.assumed'
+              : shape.polarExponent
+                ? 'bi.shapeOrigin.top'
+                : shape.lightCurve
+                  ? 'bi.shapeOrigin.lightCurve'
+                  : shape.periodErrorHours
+                    ? 'bi.shapeOrigin.lostPhase'
+                    : 'bi.shapeOrigin',
       {
         size,
         near: near ?? '',

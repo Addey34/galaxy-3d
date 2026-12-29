@@ -1444,6 +1444,27 @@
         "phaseDeg": 2.4,
         "periodDays": 0.001667
       }
+    },
+    "dactyl": {
+      "source": {
+        "photos": "scripts/moon-sightings.json"
+      },
+      "elements": {
+        "semiMajorAxisKm": 146.998,
+        "eccentricity": 0.446891,
+        "inclinationDeg": 150.7075,
+        "ascendingNodeDeg": 7.4441,
+        "argPericentreDeg": 308.2876,
+        "meanAnomalyDeg": 7.364,
+        "epoch": "1993-08-28T16:38:00.000Z",
+        "periodDays": 2.471526
+      },
+      "siderealPeriodDays": 2.4715,
+      "gap": {
+        "from": "1993-08-28",
+        "to": "1993-08-28",
+        "meanKm": 1.5
+      }
     }
   }
 }

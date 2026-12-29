@@ -276,7 +276,9 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
           capture ||
           (step.from === 'dart' && step.body === 'dimorphos') ||
           // Selam, à 3,1 km de Dinkinesh : `publishedOrbits.test.ts` confronte cette vue-là aux photos de Lucy.
-          (step.from === 'lucy' && step.body === 'selam')
+          (step.from === 'lucy' && step.body === 'selam') ||
+          // Dactyle, à l'instant de la photo la plus proche : le même test compare la direction de Galileo à la trajectoire reconstituée de la mission.
+          (step.from === 'galileo' && step.body === 'dactyl')
         )
           return;
         const jd = jdTdb(at!, 0);

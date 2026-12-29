@@ -167,6 +167,8 @@ describe('luminosité affichée : la table des gains', () => {
       ['selam', 'dinkinesh'],
       // Personne n'a mesuré Queta : l'article qui estime sa taille lui suppose l'albédo d'Eurybate.
       ['queta', 'eurybates'],
+      // Veverka et al. (1996) : 0,20 contre 0,21.
+      ['dactyl', 'ida'],
     ]) {
       expect(byBody.get(one!)?.measuredWith).toBe(other);
       expect(byBody.get(one!)?.albedo).toBe(byBody.get(other!)?.albedo);

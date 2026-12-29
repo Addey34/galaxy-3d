@@ -22,6 +22,10 @@ export const cardEn = {
     'Placed by its eclipses ({article}): to within {distance} at that time',
   'position.error.eclipsesOutside':
     'Placed by its eclipses of November {from} ({article}); each year away from them adds about an eighth of a turn of uncertainty',
+  'position.error.photos':
+    'Placed on {photos} pictures {article} took on {day}: to within {distance} that day',
+  'position.error.photosOutside':
+    'Placed on {photos} pictures {article} took on {day}. Its place at any other date is not known: this one is only a possibility',
   'position.offset':
     'That is {times} times its diameter: at this date, the body is drawn away from its true place.',
   'position.yearBeforeEra': '{year} BC',
@@ -932,6 +936,8 @@ export const cardEn = {
     'New Horizons photographed this moon from afar in July 2015: a few images, not enough to map it. It is drawn as an egg of {size} km, the measured size, on the measured axis, known to within about 10 degrees. The length of its day is not known closely enough to say which face it shows today: the one you see is arbitrary.',
   'bi.shapeOrigin.twoLobes':
     'The images show two lobes stuck together, which are not drawn.',
+  'bi.shapeOrigin.closeUp':
+    'Galileo photographed this moon on {date}. It is drawn as an egg of {size} km, the size NASA publishes, with its long axis turned toward Ida. That is an assumption: the closest picture allows it without proving it. Its craters are not drawn.',
   'bi.shapeOrigin.lobes':
     'Two bodies touching each other, {near} and {far} m across, drawn from the dimensions the mission read on Lucy’s pictures from {date}, to within 10%. The place where they touch was in shadow: how thick the neck is there is not known. Like our Moon, it always turns the same side to the world it goes round.',
   'bi.shapeOrigin.top':

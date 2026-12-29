@@ -29,6 +29,7 @@ import naifEurybatesPck from './naif-eurybates-pck.json';
 import naifPolymelePck from './naif-polymele-pck.json';
 import mottola2020Leucus from './mottola-2020-leucus.json';
 import brown2021Queta from './brown-2021-queta.json';
+import nasaDactyl from './nasa-dactyl.json';
 import mottola2023EurybatesOrus from './mottola-2023-eurybates-orus.json';
 import naifRosettaPck from './naif-rosetta-pck.json';
 import naifNewHorizonsPck from './naif-new-horizons-pck.json';
@@ -112,6 +113,7 @@ export const FACT_SOURCE_PROVIDERS = {
   'naif-polymele-pck': asFactSource(naifPolymelePck),
   'mottola-2020-leucus': asFactSource(mottola2020Leucus),
   'brown-2021-queta': asFactSource(brown2021Queta),
+  'nasa-dactyl': asFactSource(nasaDactyl),
   'mottola-2023-eurybates-orus': asFactSource(mottola2023EurybatesOrus),
   'naif-rosetta-pck': asFactSource(naifRosettaPck),
   'naif-new-horizons-pck': asFactSource(naifNewHorizonsPck),

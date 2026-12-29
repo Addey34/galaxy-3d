@@ -23,6 +23,8 @@ export interface ArticleShape {
    * Menoetius se désignent l'un l'autre : ils se font face.
    */
   readonly lockedTo?: string;
+  /** Photographiée de près par une sonde (Dactyle) : trois dimensions publiées, et le grand axe supposé tourné vers son corps central. */
+  readonly closeUp?: true;
   /**
    * L'incertitude de la période quand elle est trop grande pour dire la face montrée aujourd'hui (Quaoar) : le grand axe n'est juste
    * qu'autour de `occultation.seenAt`.

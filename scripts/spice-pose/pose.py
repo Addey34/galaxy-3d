@@ -38,11 +38,11 @@ for threads in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import numpy as np  # noqa: E402
 from scipy.ndimage import shift as subpixel  # noqa: E402
 
+import moon  # noqa: E402
 import motion  # noqa: E402
 import plate  # noqa: E402
 import posekit as pk  # noqa: E402
 import stereo  # noqa: E402
-import moon
 import tumbler  # noqa: E402
 
 RECIPE = os.path.join(pk.ROOT, "scripts", "spice-pose-targets.json")
