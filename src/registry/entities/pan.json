@@ -7,7 +7,8 @@
   "publishedRotation": true,
   "gaps": {
     "shapeModel": {
-      "reason": "no-published-mesh"
+      "reason": "archive-refuses-access",
+      "source": "saturn_satellite_shape_models_V1_0 (PDS SBN, doi:10.26033/ewy3-jy61)"
     }
   },
   "config": {

@@ -7,8 +7,8 @@
   "publishedRotation": true,
   "gaps": {
     "shapeModel": {
-      "reason": "published-not-imported",
-      "source": "EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0"
+      "reason": "archive-refuses-access",
+      "source": "saturn_satellite_shape_models_V1_0 (PDS SBN, doi:10.26033/ewy3-jy61)"
     }
   },
   "config": {
@@ -94,7 +94,7 @@
       "source": "jpl-ssd-satellite-physical-parameters",
       "method": "derived",
       "uncertainty": {
-        "$gm": 0.00002
+        "$gm": 2e-05
       },
       "detail": "massFromGM"
     },

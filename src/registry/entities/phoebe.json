@@ -7,7 +7,7 @@
   "publishedRotation": true,
   "gaps": {
     "shapeModel": {
-      "reason": "published-not-imported",
+      "reason": "archive-refuses-access",
       "source": "multi_mission (PDS SBN)"
     }
   },

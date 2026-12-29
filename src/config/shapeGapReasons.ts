@@ -23,6 +23,8 @@ export const SHAPE_GAP_REASONS = [
    * source : à re-mesurer avant de conclure quoi que ce soit d'autre. RE-MESURÉ le 2026-10-07 :
    * inchangé, tout `/holdings/` (jeux PDS3 et `pds4-…`) en 403 depuis cette machine ET depuis un
    * autre réseau (WebFetch), alors que l'accueil et les index du serveur répondent 200.
+   * Le 2026-12-29, `sbnarchive.psi.edu` oppose à son tour un contrôle anti-robot (403) : les formes de dix petites lunes de Saturne
+   * (Thomas, Joseph et Ansty, 2018), de Thébé, de Larissa et de Phœbé y sont. Un contrôle ne se contourne pas : à prendre à la main.
    */
   'archive-refuses-access',
   /**

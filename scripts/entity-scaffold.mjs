@@ -54,17 +54,29 @@ const HEADERS = { 'User-Agent': 'moon-catalogue-builder/1.0 (node)' };
 
 /**
  * Les lunes dont les collections de formes du PDS lues le 2026-09-29 (`src/config/shapeModelGaps.ts`) portent un modèle : il reste à
- * l'importer. Aucune autre lune de planète n'y est.
+ * l'importer, dès que l'archive laisse prendre le fichier. Celles que Cassini a vues sont dans un jeu à part. Aucune autre lune n'y est.
  */
 const STOOKE = 'EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0';
+const CASSINI =
+  'saturn_satellite_shape_models_V1_0 (PDS SBN, doi:10.26033/ewy3-jy61)';
 const SHAPE_PUBLISHED = {
   thebe: STOOKE,
   larissa: STOOKE,
-  janus: STOOKE,
-  epimetheus: STOOKE,
-  prometheus: STOOKE,
-  pandora: STOOKE,
   phoebe: 'multi_mission (PDS SBN)',
+  ...Object.fromEntries(
+    [
+      'pan',
+      'daphnis',
+      'atlas',
+      'prometheus',
+      'pandora',
+      'epimetheus',
+      'janus',
+      'telesto',
+      'calypso',
+      'helene',
+    ].map((moon) => [moon, CASSINI])
+  ),
 };
 
 const args = process.argv.slice(2);
@@ -313,7 +325,7 @@ const moons = await Promise.all(
       ...wikipedia(name, parent, years[0], articles.get(name)),
       shapeGap: SHAPE_PUBLISHED[name.toLowerCase()]
         ? {
-            reason: 'published-not-imported',
+            reason: 'archive-refuses-access',
             source: SHAPE_PUBLISHED[name.toLowerCase()],
           }
         : { reason: 'no-published-mesh' },
