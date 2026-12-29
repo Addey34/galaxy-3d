@@ -295,6 +295,17 @@ function supersedingRun(run) {
 /** Le nom du garde de publication dans `ci.yml` (tenu par `ciHealth.test.ts`). */
 export const RELEASE_GATE_JOB = 'Release gate';
 
+/** Les lots de navigateur ont été sautés, et la porte a quand même accepté : elle avait la preuve d'une répétition. */
+export const provenByRehearsal = (run) =>
+  run.jobs.some(
+    ({ name, conclusion }) =>
+      name.startsWith('Browser tests') && conclusion === 'skipped'
+  ) &&
+  run.jobs.some(
+    ({ name, conclusion }) =>
+      name === RELEASE_GATE_JOB && conclusion === 'success'
+  );
+
 /**
  * Le jugement, séparé de la lecture : trois natures de défaut, nommées, jamais confondues.
  *
@@ -411,6 +422,12 @@ function render(run, verdict, { markdown }) {
     );
   }
   out.push('');
+
+  if (provenByRehearsal(run))
+    out.push(
+      `${bullet}Lots de navigateur non rejoués : la porte a lu ceux d'une répétition verte du même arbre git (journal du job « ${RELEASE_GATE_JOB} »).`,
+      ''
+    );
 
   if (verdict.red.length) {
     out.push(`${heading}Rouge`);

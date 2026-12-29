@@ -72,6 +72,7 @@
     "inventory:gaps": "node scripts/inventory-gaps.mjs",
     "budget:startup": "node scripts/check-startup-budget.mjs",
     "e2e:durations": "node scripts/e2e-durations.mjs",
+    "ci:watch": "node scripts/watch-ci-run.mjs",
     "ci:health": "node scripts/check-ci-health.mjs",
     "sources:health": "node scripts/check-source-health.mjs",
     "production:health": "node scripts/check-production.mjs",

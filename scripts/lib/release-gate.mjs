@@ -288,15 +288,22 @@ export function decide(summaries, { sha, total, plan }) {
   return { publish: blockers.length === 0, blockers, warnings };
 }
 
-/** Les résultats de jobs que le workflow passe au script (`needs.<job>.result`) : seul `success` passe. */
-export function requiredJobs({ verify, e2e, secrets }) {
+/**
+ * Les résultats de jobs que le workflow passe au script (`needs.<job>.result`) : seul `success` passe. Avec la preuve d'une répétition
+ * du même arbre (`rehearsal-proof.mjs`), les lots de navigateur sont `skipped`, et rien d'autre : la porte lit alors SES résumés.
+ */
+export function requiredJobs({ verify, e2e, secrets, proven = false }) {
   const blockers = [];
-  const need = (label, result) => {
-    if (result !== 'success')
+  const need = (label, result, expected = 'success') => {
+    if (result !== expected)
       blockers.push(`job « ${label} » : ${result || 'absent'}`);
   };
   need('Verify and build', verify);
   need('Secret scan', secrets);
-  need('Browser tests (un seul shard non vert suffit)', e2e);
+  need(
+    'Browser tests (un seul shard non vert suffit)',
+    e2e,
+    proven ? 'skipped' : 'success'
+  );
   return blockers;
 }

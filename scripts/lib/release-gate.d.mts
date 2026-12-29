@@ -47,4 +47,5 @@ export function requiredJobs(results: {
   verify: string | undefined;
   e2e: string | undefined;
   secrets: string | undefined;
+  proven?: boolean;
 }): string[];
