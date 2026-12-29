@@ -54,14 +54,20 @@ export interface ArticleShape {
   readonly occultation: { readonly seenAt: string };
 }
 
-const ARTICLES = (
-  snapshot as unknown as {
-    articles: Record<string, { readonly shapeOf?: readonly ArticleShape[] }>;
-  }
-).articles;
+/** La section `articles` du relevé, entière ou réduite à une famille tardive. */
+export interface ArticleSource {
+  readonly articles: Record<
+    string,
+    { readonly shapeOf?: readonly ArticleShape[] }
+  >;
+}
+
+export const articleShapesOf = ({ articles }: ArticleSource): ArticleShape[] =>
+  Object.values(articles).flatMap(({ shapeOf }) => shapeOf ?? []);
 
 export const ARTICLE_SHAPES: ReadonlyMap<string, ArticleShape> = new Map(
-  Object.values(ARTICLES)
-    .flatMap(({ shapeOf }) => shapeOf ?? [])
-    .map((shape) => [shape.body, shape])
+  articleShapesOf(snapshot as unknown as ArticleSource).map((shape) => [
+    shape.body,
+    shape,
+  ])
 );

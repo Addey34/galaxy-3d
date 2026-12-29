@@ -3,6 +3,7 @@
   "id": "titan",
   "targetClass": "satellite",
   "source": "catalogue",
+  "publishedRotation": true,
   "config": {
     "kind": "moon",
     "atmosphereClass": "terrestrial",

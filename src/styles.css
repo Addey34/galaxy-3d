@@ -970,6 +970,28 @@ button {
 .palette-group-title[hidden] {
   display: none;
 }
+/* Les mondes, réécrits quand il s'en ajoute ; leurs lignes restent celles de la liste. */
+.palette-bodies {
+  display: contents;
+}
+.palette-more,
+.oo-more {
+  color: rgb(var(--accent));
+}
+.oo-more {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+.oo-more[aria-busy='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
 .palette-item:hover,
 .palette-item.is-highlighted {
   background: var(--control-bg-hover);

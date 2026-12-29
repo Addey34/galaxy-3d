@@ -3,6 +3,12 @@
   "id": "namaka",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Rommel et al. 2025, occultation du 2025-03-16, une seule corde"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -159,6 +165,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-26 : une seule corde, son rayon est une valeur de travail. La table des astéroïdes de DAMIT ne connaît pas Hauméa (témoin : Apophis, trouvé).",
     "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur la table de positions de Proudfoot et al. 2024 (Horizons ne sert pas cette lune) ; `src/config/publishedOrbits.test.ts` les confronte au fichier et aux positions publiées. `periodDays` va d'un péricentre au suivant ; la période de la fiche est sidérale.",
     "facts.radiusKm": "Valeur de TRAVAIL, non publiée : le rayon de 75 km que Proudfoot et al. 2024 citent pour en tirer une densité.",
     "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : elle tourne dans le sens d'Hauméa, autour d'un axe à 13 degrés du sien (le pôle d'Hauméa est à 13,2 degrés de latitude écliptique, longitude 283). Une convention, pas un fait.",

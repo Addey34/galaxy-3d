@@ -48,6 +48,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_DIR = join(ROOT, '.cache', 'flyby-accuracy');
@@ -308,7 +309,7 @@ async function truthChunked(
 
 const { createServer } = await import('vite');
 const loader = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   logLevel: 'error',
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

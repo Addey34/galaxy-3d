@@ -3,6 +3,12 @@
   "id": "hiiaka",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Fernández-Valenzuela et al. 2025, occultation du 2021-04-16"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -154,6 +160,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-26 : son ellipsoïde EST dessiné (config/articleShapes.ts). La table des astéroïdes de DAMIT ne connaît pas Hauméa (témoin : Apophis, trouvé).",
     "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur la table de positions de Proudfoot et al. 2024 (Horizons ne sert pas cette lune) ; `src/config/publishedOrbits.test.ts` les confronte au fichier et aux positions publiées. `periodDays` va d'un péricentre au suivant ; la période de la fiche est sidérale.",
     "facts.axialTilt": "Valeur de TRAVAIL : l'axe dessiné vient de `articleShapes` (celui d'Hauméa).",
     "facts.massKg": "L'article de l'occultation préfère 16 ± 2 x 10^18 kg, une valeur qui suppose un J2 de 0,16 pour Hauméa ; celle-ci sort de l'ajustement qui donne l'orbite."

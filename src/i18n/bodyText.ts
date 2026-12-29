@@ -6,7 +6,7 @@
  * corps actuels). Description : `description[locale]` sinon repli anglais, sinon vide.
  */
 import { NAVIGABLE_BODIES } from '@/config/navigable';
-import type { CelestialBodyConfig } from '@/types';
+import type { CelestialBodyConfig, LocalizedText } from '@/types';
 import { getLocale } from './index';
 
 // Corps du catalogue ET objets d'instrument (sondes, interstellaires) : un nom s'affiche de
@@ -14,14 +14,23 @@ import { getLocale } from './index';
 // `config/navigable.ts`).
 const CONFIGS = NAVIGABLE_BODIES;
 
+/** Les noms des mondes tardifs, posés par leur index (`config/lateWorlds.ts`) : une liste les nomme avant leur arrivée. */
+const LATE_NAMES = new Map<string, LocalizedText>();
+
+export function nameLateWorlds(
+  rows: readonly { readonly id: string; readonly displayName: LocalizedText }[]
+): void {
+  for (const { id, displayName } of rows) LATE_NAMES.set(id, displayName);
+}
+
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /** Nom d'affichage localisé d'un corps (clé du catalogue → nom). */
 export function bodyDisplayName(name: string): string {
-  const cfg = CONFIGS.get(name);
-  return cfg?.displayName?.[getLocale()] ?? capitalize(name);
+  const names = CONFIGS.get(name)?.displayName ?? LATE_NAMES.get(name);
+  return names?.[getLocale()] ?? capitalize(name);
 }
 
 /** Description localisée d'un corps (chaîne vide si absente). Accepte la config directement. */

@@ -10,34 +10,17 @@ import type {
   CelestialConfig,
   TextureConfig,
 } from '@/types';
+import { WORLD_TRAITS, type IllustrativeBasis } from './worldTraits';
+
+export type { IllustrativeBasis };
 
 /**
- * Pourquoi une surface montrée d'office n'est pas une carte : `drawn` (relief dessiné d'après des images), `imaged` (photographiée
- * de près, sans carte que Galaxy puisse poser). La fiche du corps dit laquelle. Un sol qu'aucune sonde n'a distingué (`unresolved`
- * au registre) n'est pas ici : il est d'une teinte unie, et son relief imaginé se demande (`imaginedRelief`, 2026-12-28).
- */
-export type IllustrativeBasis = 'drawn' | 'imaged';
-
-/**
- * Corps dont la texture de surface est **illustrative**, pas une mosaïque scientifique fidèle
- * (relief dessiné, ou photos jamais assemblées en carte). Source de
- * vérité côté app pour le badge « surface fictive » de la fiche d'info et les crédits. Doit
- * rester aligné avec les entrées `illustrative: true` du registre `src/registry/products/`.
+ * Corps dont la texture de surface est **illustrative**, pas une mosaïque scientifique fidèle (relief dessiné, ou photos jamais
+ * assemblées en carte) : le badge « surface fictive » de la fiche et les crédits en dépendent. DÉRIVÉ du champ
+ * `illustrativeBasis` des fiches de texture (`config/worldTraits.ts`).
  */
 export const ILLUSTRATIVE_SURFACES: ReadonlyMap<string, IllustrativeBasis> =
-  new Map<string, IllustrativeBasis>([
-    // Cérès en est SORTIE au lot 16 : elle portait une surface procédurale alors que la
-    // mosaïque Dawn FC publiée existe (7383 px, lue à son étiquette PDS3).
-    // Mimas en est SORTIE le 2026-10-04 : la mosaïque Cassini ISS du PDS (volume coiss_3006,
-    // 5 760 px) existait ; la recherche précédente n'avait regardé que le catalogue de l'USGS.
-    // Miranda en est SORTIE le 2026-10-06 : carte fabriquée depuis les images Voyager 2 calibrées
-    // et corrigées du PDS (nœud Ring-Moon), hémisphère sud seul. Ariel et Titania le 2026-10-07, Umbriel et Obéron le 2026-12-25, même chaîne.
-    // Hypérion en est SORTI le 2026-12-28 : carte faite de cinquante-quatre photos de Cassini, chacune posée à sa propre orientation.
-    // Nix et Hydre le même jour : photos de New Horizons posées sur leurs modèles de forme (Porter 2021).
-    // Protée aussi : quatre photos de Voyager 2 (1989), dont une seule fine, posées sur le modèle de Stooke.
-    ['halley', 'imaged'],
-    ['amalthea', 'drawn'],
-  ]);
+  WORLD_TRAITS.illustrative;
 
 /** Vrai si la surface affichée du corps est illustrative (pas une mosaïque fidèle). */
 export function illustrativeBasisOf(

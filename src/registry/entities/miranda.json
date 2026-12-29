@@ -3,6 +3,12 @@
   "id": "miranda",
   "targetClass": "satellite",
   "source": "catalogue",
+  "publishedRotation": true,
+  "gaps": {
+    "shapeModel": {
+      "reason": "no-published-mesh"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {

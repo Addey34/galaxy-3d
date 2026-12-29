@@ -3,6 +3,11 @@
   "id": "giacobini-zinner",
   "targetClass": "comet",
   "source": "small-body",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "elements": {
     "displayName": {
       "en": "Giacobini–Zinner",

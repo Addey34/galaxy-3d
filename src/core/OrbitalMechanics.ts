@@ -30,7 +30,7 @@ import { OrbitPathBuilder, drawnPeriodDays } from './orbitPath';
 import { educationalParentOrbitScale } from './educationalScale';
 import { HOURS_TO_RAD } from './MathConstants';
 import { surfaceRotationForSubsolarLongitude } from './frames';
-import { flattenBodies, forEachBody } from '@/config/catalog';
+import { flattenBodies, forEachBody, type BodyEntry } from '@/config/catalog';
 import {
   DATED_ROTATION_BODIES,
   PUBLISHED_ROTATIONS,
@@ -189,6 +189,7 @@ export class OrbitalMechanics {
   // batch entier (les corps restent ainsi cohérents entre eux). Calculé une fois au boot ;
   // la valeur initiale n'est qu'un repli avant le calcul du constructeur.
   private _minRecomputeThresholdMs = OrbitalMechanics._FALLBACK_THRESHOLD_MS;
+  private _minPeriodDays = Infinity;
 
   /** Notifie l'application pour recalculer les lignes éducatives après un saut/date ou mode. */
   onOrbitsChanged: (() => void) | null = null;
@@ -220,29 +221,7 @@ export class OrbitalMechanics {
     //   1. Résoudre le parent de chaque satellite parentRelative (position relative au parent :
     //      helio(corps) − helio(parent), plus de référentiel terrestre codé en dur).
     //   2. Retenir la période orbitale la plus courte, qui fixe le seuil de throttle (ci-dessous).
-    let minPeriodDays = Infinity;
-    forEachBody(config, ({ name, config: cfg, parentName }) => {
-      const period = drawnPeriodDays(cfg);
-      if (period && period > 0 && period < minPeriodDays)
-        minPeriodDays = period;
-
-      if (cfg.frame !== 'parentRelative' || parentName === null) return;
-      this._parentName.set(name, parentName);
-      const parent = config.bodies[parentName];
-      // Réfère le satellite au corps de POSITION du parent (positionBody ?? astroBody) : pour
-      // la Lune, le parent Terre pointe sur l'EMB, gardant la Lune à sa vraie position.
-      const parentAstro = parent?.positionBody ?? parent?.astroBody;
-      if (parentAstro !== undefined)
-        this._parentAstroBody.set(name, parentAstro);
-    });
-
-    // Seuil de recalcul = fraction d'orbite du corps LE PLUS RAPIDE (période la plus courte).
-    // Il gouverne le batch entier : dès qu'il est franchi, on recalcule tous les corps (cohérence
-    // mutuelle). Les corps lents sont donc recalculés « en avance », mais leur mouvement propre
-    // reste bien sous 0,5° → aucun coût visuel.
-    this._minRecomputeThresholdMs = Number.isFinite(minPeriodDays)
-      ? minPeriodDays * MS_PER_DAY * OrbitalMechanics._RECOMPUTE_ORBIT_FRACTION
-      : OrbitalMechanics._FALLBACK_THRESHOLD_MS;
+    forEachBody(config, (entry) => this._register(entry));
 
     // Apres la passe ci-dessus : le resolveur lit les tables de parents qu'elle remplit.
     this._positions = new BodyPositionResolver(
@@ -258,6 +237,46 @@ export class OrbitalMechanics {
       this.config,
       this._parentName
     );
+  }
+
+  /** Ce qu'il faut savoir d'un corps une fois pour toutes : son parent, et sa période si c'est la plus courte. */
+  private _register({ name, config: cfg, parentName }: BodyEntry): void {
+    const period = drawnPeriodDays(cfg);
+    if (period && period > 0 && period < this._minPeriodDays) {
+      this._minPeriodDays = period;
+      // Seuil de recalcul = fraction d'orbite du corps LE PLUS RAPIDE (période la plus courte).
+      // Il gouverne le batch entier : dès qu'il est franchi, on recalcule tous les corps (cohérence
+      // mutuelle). Les corps lents sont donc recalculés « en avance », mais leur mouvement propre
+      // reste bien sous 0,5° → aucun coût visuel.
+      this._minRecomputeThresholdMs =
+        period * MS_PER_DAY * OrbitalMechanics._RECOMPUTE_ORBIT_FRACTION;
+    }
+
+    if (cfg.frame !== 'parentRelative' || parentName === null) return;
+    this._parentName.set(name, parentName);
+    const parent = this.config.bodies[parentName];
+    // Réfère le satellite au corps de POSITION du parent (positionBody ?? astroBody) : pour
+    // la Lune, le parent Terre pointe sur l'EMB, gardant la Lune à sa vraie position.
+    const parentAstro = parent?.positionBody ?? parent?.astroBody;
+    if (parentAstro !== undefined) this._parentAstroBody.set(name, parentAstro);
+  }
+
+  /** Un monde entré au catalogue après le démarrage (`SolarSystemApp.addWorlds`). Le placer reste à faire : `placeBodies`. */
+  adoptBody(entry: BodyEntry): void {
+    this._register(entry);
+    this._configByName = null;
+  }
+
+  /**
+   * Place ces corps à la date de la scène, dans le mode courant, sans toucher aux autres. `update` ne recalcule rien avant que la date
+   * n'ait assez avancé : en pause, un monde qui arrive resterait sinon où la scène l'a posé.
+   */
+  placeBodies(names: ReadonlySet<string>): void {
+    const date = this.clock.date;
+    this.syncAxesFromEphemeris(date);
+    forEachBody(this.config, ({ name, config: cfg }) => {
+      if (names.has(name) && hasOrbit(cfg)) this._updateBody(name, cfg, date);
+    });
   }
 
   /**

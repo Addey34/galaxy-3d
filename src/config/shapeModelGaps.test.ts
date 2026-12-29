@@ -61,14 +61,6 @@ describe('corps sans modèle de forme : la recherche est écrite', () => {
     );
   });
 
-  it('cite le rayon que le catalogue publie, pas un autre', () => {
-    for (const gap of SHAPE_MODEL_GAPS) {
-      const cfg = catalogue.get(gap.body);
-      expect(cfg, gap.body).toBeDefined();
-      expect(cfg!.realData?.radiusKm, gap.body).toBe(gap.radiusKm);
-    }
-  });
-
   it('distingue les deux causes, et les deux plus petites lunes de Pluton ont la leur', () => {
     // « Aucun maillage publié » et « la mission ne les a pas modelées » ne se rouvriront pas de
     // la même façon : la seconde bouge si New Horizons publie plus tard.

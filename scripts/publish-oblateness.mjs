@@ -24,6 +24,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { refreshStartupManifest } from './lib/startup-manifest.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = join(ROOT, 'public/assets/ephemerides/manifest.json');
@@ -106,6 +107,7 @@ if (checkOnly) {
   console.log('Manifeste déjà à jour, rien à écrire.');
 else {
   await writeFile(MANIFEST_PATH, updated);
+  refreshStartupManifest();
   console.log(`Manifeste réécrit, ${changed.length} entrée(s) :`);
   for (const line of changed) console.log(`  ${line}`);
 }

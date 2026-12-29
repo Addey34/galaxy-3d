@@ -3,6 +3,11 @@
   "id": "styx",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "mission-derived-set-excludes-it"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {

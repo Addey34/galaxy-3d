@@ -14,6 +14,7 @@
  */
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import {
   diametersOff,
   measuredErrorAt,
@@ -37,7 +38,7 @@ import Logger from '@/utils/Logger';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel, PositionText } from './bodyInfo';
 
-const CONFIGS = flattenBodies(CELESTIAL_CONFIG);
+const CONFIGS = perCatalogue(() => flattenBodies(CELESTIAL_CONFIG));
 const REFRESH_MS = 500;
 
 // ── Provenance temporelle de la position (source, catégorie, écart mesuré) ──
@@ -203,7 +204,7 @@ export function setupPositionProvenance(
     lastCheck = at;
 
     const name = bodyInfo.currentBody();
-    const cfg = name ? CONFIGS.get(name) : undefined;
+    const cfg = name ? CONFIGS().get(name) : undefined;
     // Le Soleil est l'origine du repère : sa « position » n'est pas une donnée.
     if (!name || !cfg || cfg.kind === 'star') {
       bodyInfo.updatePosition(null);

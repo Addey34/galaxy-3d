@@ -19,6 +19,7 @@ import {
   illustrativeBasisOf,
   isPlainSurface,
 } from '@/config/catalog';
+import { perCatalogue } from '@/config/worldsOnDemand';
 import {
   colorNatureOf,
   HALF_SHAPE_BY_BODY,
@@ -86,8 +87,8 @@ const C_KM_PER_S = 299_792.458; // vitesse de la lumière
 // sourcé, et qu'un fait sans provenance ne s'affiche pas.
 const CONFIGS = NAVIGABLE_BODIES;
 /** Parent réel de chaque satellite, lu dans l'imbrication du catalogue — jamais déduit du `kind`. */
-const PARENT_OF = new Map(
-  allBodies(CELESTIAL_CONFIG).map((e) => [e.name, e.parentName])
+const parentOf = perCatalogue(
+  () => new Map(allBodies(CELESTIAL_CONFIG).map((e) => [e.name, e.parentName]))
 );
 
 /** Rang de chaque planète (1 = Mercure) dérivé de l'ordre du catalogue, pour le sous-titre. */
@@ -362,7 +363,7 @@ function formatNumericFact(
     }
     case 'distanceAU': {
       // Demi-grand axe mesuré depuis le PARENT pour un satellite (Titan → Saturne).
-      if (PARENT_OF.get(name)) {
+      if (parentOf().get(name)) {
         const fromParent = convertDistanceKm(value * KM_PER_AU);
         // Décimales selon l'ordre de grandeur, comme le rayon : 1,152 km lisait « 1 km ».
         return `${num(fromParent.value, distanceDecimals(fromParent.value))} ${fromParent.unit}`;
@@ -432,7 +433,7 @@ function factLabel(
   field: FactField,
   provenance?: FactProvenance
 ): string {
-  const parent = PARENT_OF.get(name) ?? null;
+  const parent = parentOf().get(name) ?? null;
   switch (field) {
     case 'radiusKm':
       return t(radiusLabelKey(provenance));

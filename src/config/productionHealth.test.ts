@@ -92,7 +92,7 @@ describe('les en-têtes', () => {
     expect(Object.keys(root)).toContain('strict-transport-security');
     const manifest = expectedHeaders(
       firebase,
-      '/assets/ephemerides/manifest.json'
+      '/assets/ephemerides/startup/manifest.json'
     );
     expect(manifest['cache-control']).toMatch(/must-revalidate/);
   });

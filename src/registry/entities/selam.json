@@ -3,6 +3,11 @@
   "id": "selam",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -137,6 +142,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-26 : ses deux lobes SONT dessinés (config/articleShapes.ts), en ellipsoïdes ; l'article annonçait un modèle de forme de Dinkinesh aux archives de la NASA pour 2024, il n'y est pas.",
     "": "Lune de Dinkinesh, ajoutée le 2026-12-26. Horizons ne la sert pas ; le noyau de la mission (`selam_placeholder_v00.tpc`) ne donne ni axe ni phase.",
     "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/selam-orbit.mjs`) : la distance et la période de Levison et al. 2024, un cercle comme l'article le suppose, le plan de l'orbite de Dinkinesh autour du Soleil parcouru à l'envers, et la place que donnent les deux heures d'éclipse marquées sur la figure 2. Contrôle : `publishedOrbits.test.ts` la confronte aux photos de Lucy.",
     "facts.radiusKm": "Le rayon de la boule de même volume que les deux lobes, de 212 ± 21 m et 234 ± 23 m de diamètre équivalent. Les deux lobes, eux, sont dessinés à leurs dimensions (`articleShapes`).",

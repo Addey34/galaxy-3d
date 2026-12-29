@@ -52,6 +52,7 @@ import {
   norm,
   specificEnergy,
 } from './horizons-relative.mjs';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_DIR = join(ROOT, '.cache', 'orbit-insertions');
@@ -84,7 +85,7 @@ const fiche = (id) =>
 
 const { createServer } = await import('vite');
 const loader = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   logLevel: 'error',
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

@@ -253,6 +253,32 @@ export function requestedSceneDate(
   return eclipseFromPathname(pathname)?.date ?? null;
 }
 
+/**
+ * LES MONDES QUE L'ADRESSE NOMME ET QUE LE CATALOGUE DU DÉMARRAGE IGNORE : la page d'un corps, `?body=`, ou le tableau de scène d'un
+ * lien partagé. Ce sont des mondes tardifs, ou des fautes de frappe ; l'index des mondes tardifs tranche (`config/worldsOnDemand.ts`).
+ * Une page d'un autre genre (`/eclipse/…/`, `/missions/…/`) a plusieurs segments ou n'est pas l'application : elle ne nomme personne.
+ */
+export function requestedAbsentBodies(
+  pathname: string,
+  search: string,
+  known: ReadonlySet<string>
+): string[] {
+  const params = new URLSearchParams(search);
+  const { segments } = splitLocalePath(pathname);
+  const names = [
+    params.get('body')?.trim().toLowerCase(),
+    segments.length === 1 ? segments[0] : undefined,
+    ...(decodeSceneChanges(params.get('scene')) ?? []).map(({ name }) => name),
+  ];
+  return [...new Set(names)].filter(
+    (name): name is string =>
+      name !== undefined &&
+      name !== 'overview' &&
+      /^[a-z0-9-]+$/.test(name) &&
+      !known.has(name)
+  );
+}
+
 export function formatPermalinkDate(date: Date): string {
   return new Date(Math.floor(date.getTime() / 1000) * 1000)
     .toISOString()

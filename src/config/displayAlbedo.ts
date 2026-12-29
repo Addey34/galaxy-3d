@@ -8,8 +8,17 @@
  */
 import { albedos, gains } from './displayAlbedo.json';
 
-const table: Readonly<Record<string, number>> = gains;
-const published: Readonly<Record<string, number>> = albedos;
+const table: Record<string, number> = gains;
+const published: Record<string, number> = albedos;
+
+/** Les gains et les albédos d'une famille tardive (`config/lateWorlds.ts`). */
+export function adoptAlbedos(more: {
+  readonly gains: Readonly<Record<string, number>>;
+  readonly albedos: Readonly<Record<string, number>>;
+}): void {
+  Object.assign(table, more.gains);
+  Object.assign(published, more.albedos);
+}
 
 /**
  * Gain de luminosité de la surface d'un corps (texture drapée ou couleur cuite d'un modèle) : 1

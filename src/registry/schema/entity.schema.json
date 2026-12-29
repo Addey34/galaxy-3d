@@ -1922,6 +1922,72 @@
           },
           "additionalProperties": false
         },
+        "startup": {
+          "type": "boolean",
+          "const": false
+        },
+        "publishedRotation": {
+          "anyOf": [
+            {
+              "type": "boolean",
+              "const": true
+            },
+            {
+              "type": "object",
+              "properties": {
+                "northFlipped": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "meridianShiftDeg": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "measuredTint": {
+          "type": "boolean",
+          "const": true
+        },
+        "gaps": {
+          "type": "object",
+          "properties": {
+            "shapeModel": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "no-published-mesh",
+                    "mission-derived-set-excludes-it",
+                    "published-not-imported",
+                    "archive-refuses-access",
+                    "not-found-in-registries",
+                    "ambiguous-solutions",
+                    "licence-not-stated",
+                    "partial-coverage-only",
+                    "mission-model-not-released",
+                    "occultation-only"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "shapeModel"
+          ],
+          "additionalProperties": false
+        },
         "notes": {
           "type": "object",
           "propertyNames": {
@@ -4205,6 +4271,72 @@
               "additionalProperties": false
             }
           },
+          "additionalProperties": false
+        },
+        "startup": {
+          "type": "boolean",
+          "const": false
+        },
+        "publishedRotation": {
+          "anyOf": [
+            {
+              "type": "boolean",
+              "const": true
+            },
+            {
+              "type": "object",
+              "properties": {
+                "northFlipped": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "meridianShiftDeg": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "measuredTint": {
+          "type": "boolean",
+          "const": true
+        },
+        "gaps": {
+          "type": "object",
+          "properties": {
+            "shapeModel": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "no-published-mesh",
+                    "mission-derived-set-excludes-it",
+                    "published-not-imported",
+                    "archive-refuses-access",
+                    "not-found-in-registries",
+                    "ambiguous-solutions",
+                    "licence-not-stated",
+                    "partial-coverage-only",
+                    "mission-model-not-released",
+                    "occultation-only"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "shapeModel"
+          ],
           "additionalProperties": false
         },
         "notes": {

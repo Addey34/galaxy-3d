@@ -3,6 +3,9 @@
   "id": "lutetia",
   "targetClass": "asteroid",
   "source": "small-body",
+  "publishedRotation": {
+    "meridianShiftDeg": -164.7
+  },
   "elements": {
     "displayName": {
       "en": "Lutetia",

@@ -28,6 +28,7 @@ import { createServer } from 'vite';
 import { fixedEllipseMoons } from './lib/fixed-ellipse-moons.mjs';
 import { fit, fromTar, round, wrap } from './lib/orbit-fit.mjs';
 import { placeSelam } from './lib/selam-orbit.mjs';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ARCHIVE = 'https://arxiv.org/e-print/2403.12782v1';
 const TABLE = 'datafile3_2.txt';
@@ -104,7 +105,7 @@ async function table() {
 }
 
 const server = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   appType: 'custom',
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@': resolve(process.cwd(), 'src') } },

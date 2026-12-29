@@ -41,6 +41,7 @@ import { fileURLToPath } from 'node:url';
 
 import { FREEZE, resolveCacheDir } from './ode-selection.mjs';
 import { compactProof, loadDatasetProof } from './ode-dataset-proof.mjs';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** Le cache d'empreintes : `--cache-dir` ou GALAXY_ODE_CACHE (hors dépôt), sinon l'ancien emplacement. */
 const CACHE = (() => {
@@ -105,7 +106,7 @@ if (ONLY && !existsSync(INDEX)) {
 
 const { createServer } = await import('vite');
 const loader = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   logLevel: 'error',
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

@@ -10,6 +10,7 @@ import {
 } from '@/core/gazetteer';
 import { viewAnglesFromDirection } from '@/core/viewAngles';
 import { loadFormations } from '@/config/placeObservations';
+import { ensureWorlds, worldReady } from '@/config/worldsOnDemand';
 import { loadDeferredMessages } from '@/i18n/deferredMessages';
 import type { PublicAPI } from '@/SolarSystemApp';
 import { clearFormationMarker, showFormationMarker } from './formationMarker';
@@ -34,6 +35,10 @@ export async function lookAtFormation(
   const camera = api.cameraSystem;
   const mine = ++latest;
   clearFormationMarker();
+  // Un monde qui n'est pas encore dans la scène : sa sélection aboutit d'abord (`ui/planetNav`).
+  if (!worldReady(body)) {
+    if (!(await ensureWorlds([body])) || mine !== latest) return;
+  }
   // Identité de la cible, pas son nom : un autre corps, la vue globale ou la même cible
   // re-sélectionnée en font une autre, et la demande n'a plus lieu d'être.
   const target = camera.currentTarget;

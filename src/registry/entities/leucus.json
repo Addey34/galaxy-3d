@@ -3,6 +3,12 @@
   "id": "leucus",
   "targetClass": "asteroid",
   "source": "small-body",
+  "gaps": {
+    "shapeModel": {
+      "reason": "ambiguous-solutions",
+      "source": "DAMIT, modèles convexes 6692 (pôle 321°, 77°) et 6693 (152°, 51°), qualité 1, taille non étalonnée"
+    }
+  },
   "elements": {
     "displayName": {
       "en": "Leucus",
@@ -88,6 +94,7 @@
     }
   },
   "notes": {
+    "shapeModel": "Modèle convexe publié sans son maillage ; ses trois dimensions sont dessinées depuis le 2026-12-29 (config/articleShapes.ts).",
     "facts.radiusKm": "Diamètre de la boule de même surface que le modèle convexe de l'article ; le dessin suit ses trois dimensions (`config/articleShapes.ts`). REMPLACE le 2026-12-29 le diamètre infrarouge de la SBDB (NEOWISE, Grav et al. 2012), qui supposait une boule.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '11351;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",

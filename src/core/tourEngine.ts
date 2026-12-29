@@ -95,6 +95,18 @@ export interface TourScript {
   steps: TourStep[];
 }
 
+/** Les corps qu'une visite approche ou regarde : ils doivent être dans la scène quand elle commence. */
+export function tourBodies({ steps }: Pick<TourScript, 'steps'>): string[] {
+  const names = new Set<string>();
+  for (const step of steps) {
+    if ('body' in step && step.body) names.add(step.body);
+    if (step.kind === 'flyTo')
+      for (const name of [step.from, step.side]) if (name) names.add(name);
+  }
+  names.delete('overview');
+  return [...names];
+}
+
 /** Adapte le moteur pur aux vrais systèmes (caméra, horloge, sélection partagée). */
 export interface TourRuntimeHost {
   flyTo(body: string): void;

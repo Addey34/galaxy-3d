@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 import { sourceCoordinates } from './pds-region.mjs';
 import { downloadSource, loadRegionSource } from './region-source.mjs';
+import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -53,7 +54,7 @@ const manifest = JSON.parse(
 
 const { createServer } = await import('vite');
 const loader = await createServer({
-  configFile: false,
+  configFile: REGISTRY_CONFIG,
   logLevel: 'error',
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

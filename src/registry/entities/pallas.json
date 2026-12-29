@@ -3,6 +3,7 @@
   "id": "pallas",
   "targetClass": "asteroid",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Pallas",

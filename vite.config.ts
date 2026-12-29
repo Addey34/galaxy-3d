@@ -25,8 +25,12 @@ import {
   INSTRUMENT_OBSERVATIONS,
   PROBE_OBSERVATIONS,
 } from './src/config/instrumentObservations';
-import { clientFactSnapshot as reduceFactSnapshot } from './src/build/clientFactSnapshot';
 import { frenchSpacingModule } from './src/build/frenchSpacing';
+import {
+  REPOSITORY_ONLY_FIELDS,
+  readRegistry,
+  worldsPlugin,
+} from './src/build/worldsPlugin';
 import type {
   BuildingManifestSummary,
   HeightManifestSummary,
@@ -132,28 +136,6 @@ function stripThreeIndent() {
 }
 
 /**
- * Le relevé des faits réduit, CÔTÉ CLIENT, aux seuls rayons que lit `config/bodyFigure.ts` (lot 52,
- * piste B) : règle et gardes dans `src/build/clientFactSnapshot.ts`. Les tests et les pages
- * générées passent par le rendu serveur, qui reçoit le fichier entier.
- */
-function clientFactSnapshot() {
-  return {
-    name: 'client-fact-snapshot',
-    enforce: 'pre' as const,
-    transform(
-      code: string,
-      id: string,
-      options?: { ssr?: boolean }
-    ): string | null {
-      if (options?.ssr) return null;
-      if (!/[\\/]src[\\/]config[\\/]factSources[.]snapshot[.]json$/.test(id))
-        return null;
-      return JSON.stringify(reduceFactSnapshot(JSON.parse(code)));
-    },
-  };
-}
-
-/**
  * Retire des fiches du registre (`src/registry/**.json`) ce qui ne sert qu'au dépôt : `$schema`
  * (pour l'éditeur), `notes` (les commentaires du catalogue d'origine, qui portent la provenance
  * et les pièges) et `coverageNote`. Aucun chargeur ne les lit ; sans ce retrait, chaque visiteur
@@ -163,14 +145,13 @@ function clientFactSnapshot() {
  * Les tests de schéma lisent les fichiers sur le disque, pas par import : ils voient tout.
  */
 function stripRegistryNotes() {
-  const DEV_ONLY = ['$schema', 'notes', 'coverageNote'];
   return {
     name: 'strip-registry-notes',
     enforce: 'pre' as const,
     transform(code: string, id: string): string | null {
       if (!/[\\/]src[\\/]registry[\\/].+\.json$/.test(id)) return null;
       const data = JSON.parse(code) as Record<string, unknown>;
-      for (const key of DEV_ONLY) delete data[key];
+      for (const key of REPOSITORY_ONLY_FIELDS) delete data[key];
       return JSON.stringify(data);
     },
   };
@@ -260,9 +241,12 @@ function deriveRegistryText() {
 
   /** Les fiches du disque, lues une fois par demande de module virtuel. */
   const readFiches = async (
+    ssr: boolean,
     only?: readonly string[]
   ): Promise<{ dir: string; fiche: unknown }[]> => {
     const { readdirSync, readFileSync } = await import('fs');
+    // Au navigateur, un monde tardif a ses textes dans sa famille (`src/build/worldsPlugin.ts`), pas ici.
+    const late = ssr ? new Set<string>() : readRegistry(__dirname).lateIds;
     const out: { dir: string; fiche: unknown }[] = [];
     for (const dir of [
       'entities',
@@ -274,7 +258,11 @@ function deriveRegistryText() {
       if (only && !only.includes(dir)) continue;
       const full = resolve(__dirname, 'src/registry', dir);
       for (const name of readdirSync(full))
-        if (name.endsWith('.json') && name !== 'order.json')
+        if (
+          name.endsWith('.json') &&
+          name !== 'order.json' &&
+          !(dir === 'entities' && late.has(name.slice(0, -'.json'.length)))
+        )
           out.push({
             dir,
             fiche: JSON.parse(readFileSync(resolve(full, name), 'utf-8')),
@@ -296,7 +284,11 @@ function deriveRegistryText() {
         ? `\0${id}`
         : null;
     },
-    async load(id: string): Promise<string | null> {
+    async load(
+      id: string,
+      options?: { ssr?: boolean }
+    ): Promise<string | null> {
+      const ssr = options?.ssr === true;
       // Le catalogue léger des visites (GAL-TOUR-SCALE-001) : identifiant et titre dans les quatre
       // langues, dans l'ordre de `order.json`, dérivés des fiches. Le sélecteur le lit sans
       // qu'aucune visite ne soit ouverte ; `buildTourCatalogue` refuse un ordre qui ne recouvre
@@ -375,7 +367,7 @@ function deriveRegistryText() {
       // forme même que le navigateur reçoit pour le reste de la fiche (raisons en empreintes).
       if (id === `\0${CARD_PREFIX}facts`) {
         const map: Record<string, unknown> = {};
-        for (const { fiche } of await readFiches(DEFERRING_DIRS)) {
+        for (const { fiche } of await readFiches(ssr, DEFERRING_DIRS)) {
           const { provenance } = deferFactProvenance(
             deferLongText(stripToEnglish(fiche))
           );
@@ -392,7 +384,7 @@ function deriveRegistryText() {
         if (!(CARD_TEXT_LOCALES as readonly string[]).includes(locale))
           throw new Error(`langue inconnue pour le texte de fiche : ${locale}`);
         const map: Record<string, string> = {};
-        for (const { fiche } of await readFiches(DEFERRING_DIRS))
+        for (const { fiche } of await readFiches(ssr, DEFERRING_DIRS))
           collectDeferredText(
             fiche,
             locale as (typeof CARD_TEXT_LOCALES)[number],
@@ -414,7 +406,7 @@ function deriveRegistryText() {
         );
       const map: Record<string, string> = {};
       // Les blocs différés n'entrent pas dans la carte du démarrage : ils sont dans `card-`.
-      for (const { dir, fiche } of await readFiches()) {
+      for (const { dir, fiche } of await readFiches(ssr)) {
         if (dir === 'providers' && isRuntimeService(fiche)) continue;
         collectTranslations(
           fiche,
@@ -505,7 +497,7 @@ function bodyLandingPages() {
         // avertissement qui dit « Error » sans rien casser est exactement ce qui fera rater le
         // prochain vrai message, donc on le supprime à la source : le greffon pour que les
         // modules virtuels se résolvent, et pas d'exploration pour ne rien pré-empaqueter.
-        plugins: [deriveRegistryText()],
+        plugins: [worldsPlugin(__dirname), deriveRegistryText()],
         optimizeDeps: { noDiscovery: true, include: [] },
       });
       try {
@@ -1768,8 +1760,8 @@ export default defineConfig({
   plugins: [
     stripGlslComments(),
     stripThreeIndent(),
+    worldsPlugin(__dirname),
     stripRegistryNotes(),
-    clientFactSnapshot(),
     deriveRegistryText(),
     // Après `deriveRegistryText` : la règle passe sur les textes français déjà séparés des fiches.
     frenchSpacingPlugin(),
@@ -1822,7 +1814,13 @@ export default defineConfig({
         // les précacher triplait le poids de l'installation pour du contenu que l'app shell
         // couvre déjà. Règles et raisons dans `src/seo/pwaRouting.ts`, testées contre toutes
         // les pages générées — la première version ignorait les pages à deux segments.
-        globIgnores: LANDING_PAGE_GLOB_IGNORES,
+        // Les familles de mondes tardifs non plus : trois cents mondes que ce visiteur n'ouvrira pas. Une famille
+        // ouverte reste sur l'appareil par la règle des morceaux, plus bas.
+        globIgnores: [
+          ...LANDING_PAGE_GLOB_IGNORES,
+          'assets/late-*.js',
+          'assets/latetext-*.js',
+        ],
         // SPA : toute navigation retombe sur index.html (déjà rewrité côté Firebase).
         navigateFallback: '/index.html',
         // …sauf les pages statiques autonomes (confidentialité) : elles doivent être
@@ -1852,7 +1850,7 @@ export default defineConfig({
             // le réseau à chaque fois que possible — cohérent avec le Cache-Control d'1h que
             // Firebase applique déjà à ce chemin précis (voir firebase.json).
             urlPattern: ({ url }) =>
-              url.pathname === '/assets/ephemerides/manifest.json',
+              url.pathname === '/assets/ephemerides/startup/manifest.json',
             handler: 'NetworkFirst',
             options: {
               cacheName: 'ssv-ephemeris-manifest',
@@ -2016,13 +2014,20 @@ export default defineConfig({
       output: {
         // Une fiche de visite est un morceau à la demande (GAL-TOUR-SCALE-001) : son nom commence
         // par `tour-`, ce qui permet à `core/startupBudget.ts` de classer la FAMILLE entière sans
-        // liste recopiée. Tout autre morceau garde le nom par défaut de Vite.
-        chunkFileNames: (chunk: { facadeModuleId: string | null }) =>
-          /[\\/]src[\\/]registry[\\/]tours[\\/][^\\/]+\.json$/.test(
-            chunk.facadeModuleId ?? ''
-          )
-            ? 'assets/tour-[name]-[hash].js'
-            : 'assets/[name]-[hash].js',
+        // liste recopiée. Une famille de mondes tardifs aussi : `late-<racine>` pour ses fiches,
+        // `latetext-<racine>-<langue>` pour ses textes. Tout autre morceau garde le nom de Vite.
+        chunkFileNames: (chunk: { facadeModuleId: string | null }) => {
+          const id = (chunk.facadeModuleId ?? '').replace(/\\/g, '/');
+          if (/\/src\/registry\/tours\/[^/]+\.json$/.test(id))
+            return 'assets/tour-[name]-[hash].js';
+          const [, text, root, locale] =
+            /virtual:late-family(-text)?\/([^/]+)(?:\/([^/]+))?$/.exec(id) ??
+            [];
+          if (!root) return 'assets/[name]-[hash].js';
+          return text
+            ? `assets/latetext-${root}-${locale}-[hash].js`
+            : `assets/late-${root}-[hash].js`;
+        },
         // Sépare les grosses libs tierces du code applicatif : elles changent
         // rarement (meilleur cache navigateur) et allègent le chunk principal
         // sous le seuil d'avertissement de Vite.

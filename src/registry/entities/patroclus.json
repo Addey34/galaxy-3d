@@ -3,6 +3,11 @@
   "id": "patroclus",
   "targetClass": "asteroid",
   "source": "small-body",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "elements": {
     "displayName": {
       "en": "Patroclus",
@@ -91,6 +96,7 @@
     }
   },
   "notes": {
+    "shapeModel": "Rien au registre, seulement un ellipsoïde ajusté sur une occultation (Buie et al. 2015), dessiné depuis le 2026-12-28 (config/articleShapes.ts) ; ce n'est pas un maillage.",
     "facts.radiusKm": "Rayon de la boule de même volume, 113 km de large (Buie et al. 2015) ; le dessin suit les trois axes de l'article, 127 × 117 × 98 km (`config/articleShapes.ts`). Le diamètre SBDB de 140,362 km décrit la paire non résolue. REMPLACE le 2026-12-28 une valeur de travail, l'axe b, 59 km.",
     "facts.axialTilt": "Les deux corps tournent autour de la normale de leur orbite mutuelle (Buie et al. 2015 et Grundy et al. 2018) : c'est l'angle entre ce pôle publié (234,2°, −62,11° en écliptique) et la normale de l'orbite autour du Soleil. REMPLACE le 2026-12-28 une valeur de travail, comptée depuis l'écliptique.",
     "facts.massKg": "Valeur de TRAVAIL, non publiée : la masse du COUPLE, 1,410 × 10^18 kg (Grundy et al. 2018, table 2). Elle sert la propagation de Menoetius autour de Patrocle (`config/gravity.ts`), où c'est bien la masse du couple qui compte, et la fiche ne l'affiche pas.",

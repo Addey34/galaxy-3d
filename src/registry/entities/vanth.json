@@ -3,6 +3,12 @@
   "id": "vanth",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Sickafoose et al. 2019, occultation du 2017-03-07"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -146,6 +152,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-26 : dessinée comme une sphère.",
     "relativeOrbitalElements": "Ajustés par `node scripts/generate-published-orbits.mjs` sur les positions d'Horizons de 2000 à 2030, la seule fenêtre qu'il serve ; `src/config/publishedOrbits.test.ts` les confronte à ces positions.",
     "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
     "rotationSpeed": "Rendu seulement : synchrone, ce que l'article de sa masse attend."

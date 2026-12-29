@@ -7,9 +7,7 @@
  */
 import { ARTICLE_SHAPES } from './articleShapes';
 import { SURFACE_SEEN_BY_BODY } from './colorNature';
-import { PUBLISHED_ROTATION_BODIES } from './publishedRotationBodies';
-
-const ROTATES: ReadonlySet<string> = new Set(PUBLISHED_ROTATION_BODIES);
+import { WORLD_TRAITS } from './worldTraits';
 
 /**
  * L'instant d'un passage que la carte ou l'index des survols n'a pas. Šteins : la trajectoire de Rosetta que sert Horizons passe à
@@ -26,7 +24,7 @@ export const seenSidePass = (body: string): string | null =>
 
 /** Le jour (`AAAA-MM-JJ`) où la sonde a photographié ce monde, ou `null` si la scène ne peut pas le montrer honnêtement. */
 export function seenSideDay(body: string): string | null {
-  return ROTATES.has(body) || ARTICLE_SHAPES.has(body)
+  return WORLD_TRAITS.rotation.has(body) || ARTICLE_SHAPES.has(body)
     ? (SURFACE_SEEN_BY_BODY.get(body)?.flyby ??
         seenSidePass(body)?.slice(0, 10) ??
         null)

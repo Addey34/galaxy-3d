@@ -3,6 +3,7 @@
   "id": "churyumov-gerasimenko",
   "targetClass": "comet",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Churyumov–Gerasimenko",

@@ -134,6 +134,8 @@ export const en = {
   'nav.group.star': 'Star',
   'nav.group.planet': 'Planets',
   'nav.group.moon': 'Moons',
+  'nav.group.moonOther': 'Moons of other worlds',
+  'nav.showMore': 'Show {count} more',
   'nav.group.dwarf': 'Dwarf planets',
   'nav.group.other': 'Small bodies',
   'nav.group.spacecraft': 'Spacecraft',

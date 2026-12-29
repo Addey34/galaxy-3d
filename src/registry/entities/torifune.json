@@ -3,6 +3,12 @@
   "id": "torifune",
   "targetClass": "asteroid",
   "source": "small-body",
+  "gaps": {
+    "shapeModel": {
+      "reason": "mission-model-not-released",
+      "source": "JAXA, modele cite par le communique du 30 juillet 2026, absent de l'archive DARTS de Hayabusa2"
+    }
+  },
   "elements": {
     "displayName": {
       "en": "Torifune",
@@ -90,6 +96,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-23 : le communiqué de la JAXA parle du « shape model » de son équipe, susceptible d'être révisé, et aucun fichier n'est servi. Ni le registre du PDS (témoin : Ryugu, trouvé) ni la table des astéroïdes de DAMIT (témoin : Apophis, trouvé) ne connaissent ce corps. Fatka et al. 2026 (arXiv 2607.03276) ont calculé un modèle convexe d'AVANT le survol ; ils n'en déposent que les paramètres, au CDS, et le disent aveugle aux creux.",
     "": "Premier astéroïde de la mission prolongée de Hayabusa2, ajouté au catalogue le 2026-12-23. Taille, grand axe, petit axe et distance du survol : communiqué de la JAXA du 30 juillet 2026, qui prévient que ces nombres peuvent changer si le modèle de forme est révisé.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '98943;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10), solution JPL#322 du 30 mars 2026, donc d'AVANT le survol.",
     "radiusKm": "La SBDB ne publie ni diamètre ni albédo (relu le 2026-12-23). Les tailles d'avant le survol vont de 337 m (NEOWISE, arXiv 2512.08181) à 465 m (Spitzer, arXiv 2407.13017) ; la JAXA a mesuré 540 m de diamètre moyen sur place.",

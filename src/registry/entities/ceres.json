@@ -3,6 +3,7 @@
   "id": "ceres",
   "targetClass": "dwarf_planet",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Ceres",

@@ -3,6 +3,11 @@
   "id": "menoetius",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -135,6 +140,7 @@
     }
   },
   "notes": {
+    "shapeModel": "Rien au registre, seulement un ellipsoïde ajusté sur une occultation (Buie et al. 2015), dessiné depuis le 2026-12-28 (config/articleShapes.ts) ; ce n'est pas un maillage.",
     "": "Satellite d'une cible de mission, ajouté au catalogue le 2026-10-04 (vague 2). Orbite lue dans Grundy et al. 2018, table 2 (solution circulaire, Menoetius relatif à Patrocle), citée mot pour mot dans le relevé des faits.",
     "facts.radiusKm": "Rayon de la boule de même volume, 104 km de large (Buie et al. 2015) ; le dessin suit les trois axes de l'article, 117 × 108 × 90 km (`config/articleShapes.ts`). REMPLACE le 2026-12-28 une valeur de travail, l'axe b, 54 km.",
     "relativeOrbitalElements": "Elements MOYENS, mesures sur le binaire (node scripts/derive-relative-elements.mjs --mean menoetius, epoque 2026-01-01) : plan et rayon moyens sur 400 jours, periode du catalogue. Le repli ne sert que hors de la couverture du binaire (2000-2050).",

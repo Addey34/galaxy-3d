@@ -3,6 +3,7 @@
   "id": "hygiea",
   "targetClass": "asteroid",
   "source": "small-body",
+  "publishedRotation": true,
   "elements": {
     "displayName": {
       "en": "Hygiea",

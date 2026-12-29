@@ -291,7 +291,7 @@ export function judgeBakedTile(kind, response, origin) {
 /** L'hôte qui sert les éphémérides (`VITE_ASSET_ORIGIN` du build de production) et le manifeste stable. */
 const EPHEMERIS_HOST =
   process.env.VITE_ASSET_ORIGIN ?? 'https://galaxy-data.adrianguichard.dev';
-const STABLE_MANIFEST = '/assets/ephemerides/manifest.json';
+const STABLE_MANIFEST = '/assets/ephemerides/startup/manifest.json';
 
 /** Un actif au nom stable : 200, CORS vers l'origine de la page, cache présent et NON immuable. */
 export function judgeStableAsset(response, origin) {

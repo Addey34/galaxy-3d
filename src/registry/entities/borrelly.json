@@ -3,6 +3,12 @@
   "id": "borrelly",
   "targetClass": "comet",
   "source": "small-body",
+  "gaps": {
+    "shapeModel": {
+      "reason": "partial-coverage-only",
+      "source": "ds1-c-micas-5-borrelly-dem-v1.0 (cartes d'elevation de la face vue, pas un maillage ferme)"
+    }
+  },
   "elements": {
     "displayName": {
       "en": "Borrelly",
@@ -97,6 +103,7 @@
     }
   },
   "notes": {
+    "shapeModel": "Corrigé le 2026-10-07, relu le 2026-12-03 : la page des types de données comète du SBN (data_sb/comet_type.shtml, § Shape Models) nomme ce jeu, et l'hôte le sert désormais (dlrdem.tab, usgsdem.tab), mais ce sont des cartes d'élévation de la face vue par DS1, pas un maillage fermé : il ne donne pas une forme entière.",
     "": "Cible déclarée d'une mission au registre du PDS, ajoutée au catalogue le 2026-10-04 (pages des missions, vague 1). Faits lus à la SBDB ; description fondée sur les descriptions de missions du PDS et les pages de NASA Science ou de l'ESA citées dans le handoff du 2026-10-04.",
     "a": "Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (COMMAND '90000306;', EPHEM_TYPE=ELEMENTS, TLIST=2461041.5, CENTER=500@10).",
     "fallbackColor": "Gris de l'albédo géométrique SBDB (réflectance en sRGB, plancher 0x48 pour rester visible) ; sans albédo publié, une teinte d'attente. Ce n'est pas une mesure de couleur."

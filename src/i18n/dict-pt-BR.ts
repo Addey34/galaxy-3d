@@ -118,6 +118,8 @@ export const ptBR: Record<MessageKey, string> = {
   'nav.group.star': 'Estrela',
   'nav.group.planet': 'Planetas',
   'nav.group.moon': 'Luas',
+  'nav.group.moonOther': 'Luas de outros mundos',
+  'nav.showMore': 'Mostrar mais {count}',
   'nav.group.dwarf': 'Planetas anões',
   'nav.group.other': 'Corpos menores',
   'nav.group.spacecraft': 'Sondas',

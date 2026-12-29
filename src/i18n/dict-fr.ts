@@ -110,6 +110,8 @@ export const fr: Record<MessageKey, string> = {
   'nav.group.star': 'Étoile',
   'nav.group.planet': 'Planètes',
   'nav.group.moon': 'Lunes',
+  'nav.group.moonOther': 'Lunes d’autres mondes',
+  'nav.showMore': 'Afficher {count} de plus',
   'nav.group.dwarf': 'Planètes naines',
   'nav.group.other': 'Petits corps',
   'nav.group.spacecraft': 'Sondes',

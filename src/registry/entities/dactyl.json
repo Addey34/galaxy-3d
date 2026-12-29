@@ -3,6 +3,11 @@
   "id": "dactyl",
   "targetClass": "satellite",
   "source": "catalogue",
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
   "config": {
     "kind": "moon",
     "displayName": {
@@ -147,6 +152,7 @@
     }
   },
   "notes": {
+    "shapeModel": "2026-12-29 : ses trois dimensions SONT dessinées (config/articleShapes.ts) ; aucun maillage n'est publié.",
     "": "Lune d'Ida, ajoutée le 2026-12-29. Ni Horizons, ni la SBDB, ni les noyaux de Galileo ne donnent sa place.",
     "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` depuis `scripts/moon-sightings.json`, que `pnpm pose:spice moon ida-galileo` mesure sur 32 photos de Galileo (`scripts/spice-pose/moon.py`). Témoins : Belton et al. (1996) publient 85 km, environ 6 m/s et le même sens que la rotation d'Ida.",
     "facts.radiusKm": "La sphère de même volume que l'œuf de 1,2 × 1,4 × 1,6 km que publie la NASA.",
