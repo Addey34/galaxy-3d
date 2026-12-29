@@ -1,14 +1,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  ALL_PROVIDERS,
-  FACT_SOURCE_PROVIDERS,
-  POSITION_PROVIDERS,
-  answersAnyDate,
-} from './index';
+import { POSITION_PROVIDERS, answersAnyDate } from './index';
+import { FACT_SOURCE_PROVIDERS } from './facts';
 import { EVENT_PROVIDERS, TILE_PROVIDERS } from './runtimeServices';
-import { FACT_SOURCES, factSource } from '@/config/factSources';
+import { FACT_SOURCES, factSource } from '@/config/factSourceRegistry';
 import {
   SUMMARY_PROVIDER,
   type PositionSource,
@@ -19,13 +15,17 @@ import summary from '@/config/horizons-validation-summary.json';
 /**
  * LE REGISTRE DES FOURNISSEURS ET SES DEUX LECTEURS.
  *
- * `providers/index.ts` est un littéral écrit à la main au-dessus d'un dossier de fichiers : rien
+ * `providers/facts.ts` est un littéral écrit à la main au-dessus d'un dossier de fichiers : rien
  * n'oblige, par construction, ce littéral à couvrir le dossier. Or l'ORDRE de ce littéral est une
  * donnée PUBLIÉE (le tableau des sources primaires de `/sources`), et une fiche oubliée
  * disparaîtrait de la page sans qu'aucun test ne rougisse. D'où les gardes ci-dessous.
  */
 
 const DIR = resolve(import.meta.dirname);
+const ALL_PROVIDERS = [
+  ...Object.values(FACT_SOURCE_PROVIDERS),
+  ...Object.values(POSITION_PROVIDERS),
+];
 
 /** Jour julien → millisecondes UTC. Conversion nominale, sans TT-UTC : granularité du jour. */
 const JD_EPOCH = 2440587.5;
@@ -46,7 +46,7 @@ describe('registre des fournisseurs', () => {
     ].sort();
     expect(
       declared,
-      'une fiche présente sur le disque mais absente de providers/index.ts ne serait lue par personne'
+      'une fiche présente sur le disque mais absente de providers/index.ts et de providers/facts.ts ne serait lue par personne'
     ).toEqual(fileIds);
     // Un PLANCHER, pas un compte tenu a la main : l'egalite ci-dessus est la vraie garde, et
     // elle resterait verte si les deux cotes devenaient vides. Le nombre exact etait ecrit ici

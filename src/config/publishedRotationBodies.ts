@@ -40,6 +40,7 @@ export const PUBLISHED_ROTATION_BODIES = [
   'ryugu',
   'itokawa',
   'steins',
+  'polymele',
   'didymos',
   'dimorphos',
   'churyumov-gerasimenko',

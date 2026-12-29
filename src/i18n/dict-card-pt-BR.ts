@@ -913,6 +913,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Dois corpos que se tocam, de {near} e {far} m, desenhados com as dimensões que a equipe da missão leu nas fotos tiradas pela Lucy em {date}, com margem de 10%. O lugar onde se tocam estava na sombra: não se conhece a espessura do pescoço. Como a nossa Lua, ela mostra sempre o mesmo lado ao mundo em torno do qual gira.',
   'bi.shapeOrigin.top':
     'No lado que a Lucy viu em {date}, o relevo é real: a Galaxy o mediu comparando 27 das suas fotos, tiradas de ângulos diferentes, como fazem os nossos dois olhos. No resto, o solo é o pião liso publicado pela equipe da missão. A duração do seu dia não é conhecida com precisão suficiente para dizer qual face ele mostra hoje: longe dessa data, a que você vê é arbitrária.',
+  'bi.shapeOrigin.lightCurve':
+    'Nenhuma sonda viu ainda este mundo. Sua forma é um ovo de {size} km, deduzido das variações do seu brilho e das estrelas que ele ocultou. Seu eixo e a duração do seu dia são conhecidos com precisão suficiente para dizer que face ele mostra em uma data. Seus vales e saliências são desconhecidos, por isso não são desenhados: a Lucy vai fotografá-los.',
   'bi.shapeOrigin.lostPhase':
     'A forma deste mundo vem de 37 estrelas que ele escondeu entre 2011 e 2025 e das variações do seu brilho: um ovo que gira em pouco menos de 18 horas. Essa duração não é conhecida com precisão suficiente para dizer que face ele mostra hoje: a que você vê é arbitrária. Um globo simplesmente achatado, girando duas vezes mais rápido, continua possível.',
   'bi.shapeOrigin.assisted': 'Clarear o anel ({gain} vezes)',

@@ -1003,6 +1003,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "les mêmes phrases en portugais du Brésil, chargées avec l'anglais quand l'interface est en portugais (`i18n/deferredMessages.ts`).",
   },
   {
+    chunk: 'factSourceRegistry',
+    reason:
+      "le registre des sources de faits (auteurs, titres, adresses, `config/factSourceRegistry.ts`), sorti du démarrage le 2026-12-29 : la fiche le reçoit avec `card-facts`, à sa première ouverture, et le laboratoire avec le sien. La scène n'en lit aucun.",
+  },
+  {
     chunk: 'card-facts',
     reason:
       'la PROVENANCE des faits des fiches (source, méthode, citation, incertitude, détail, date, raison), sortie du démarrage au lot 52 (`config/cardFacts.ts`) : seule la fiche la lit, et elle arrive avec le texte de fiche à sa première ouverture. Le démarrage ne garde que les valeurs, que la scène lit.',

@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "mottola-2023-eurybates-orus",
+  "role": "fact-source",
+  "publisher": "Mottola et al.",
+  "title": "Shape Models of Lucy Targets (3548) Eurybates and (21900) Orus from Disk-integrated Photometry",
+  "url": "https://iopscience.iop.org/article/10.3847/PSJ/acaf79",
+  "kind": "article",
+  "journal": "The Planetary Science Journal 4, 18",
+  "published": "2023",
+  "doi": "10.3847/PSJ/acaf79",
+  "accessed": "2026-12-29"
+}

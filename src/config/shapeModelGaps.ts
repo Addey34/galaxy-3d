@@ -120,7 +120,7 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   // SBDB / 2), recomparés par le test.
   {
     body: 'leucus',
-    radiusKm: 17.0775,
+    radiusKm: 20.5,
     reason: 'ambiguous-solutions',
     source:
       'DAMIT, modèles convexes 6692 (pôle 321°, 77°) et 6693 (152°, 51°), qualité 1, taille non étalonnée',
@@ -130,9 +130,11 @@ export const SHAPE_MODEL_GAPS: readonly ShapeModelGap[] = [
   { body: 'annefrank', radiusKm: 2.4, reason: 'not-found-in-registries' },
   { body: 'masursky', radiusKm: 5.372, reason: 'not-found-in-registries' },
   // Dinkinesh est sorti d'ici le 2026-12-29 : aucun modèle n'est publié, le sien est calculé ici depuis les photos (`stereo.py`).
-  { body: 'eurybates', radiusKm: 31.9425, reason: 'not-found-in-registries' },
+  // Leucus, Eurybate et Oros ont un modèle convexe publié sans son maillage : ses trois dimensions sont dessinées depuis le 2026-12-29
+  // (`config/articleShapes.ts`), et Polymèle l'est par les rayons du noyau de la mission.
+  { body: 'eurybates', radiusKm: 34.65, reason: 'not-found-in-registries' },
   { body: 'polymele', radiusKm: 10.5375, reason: 'not-found-in-registries' },
-  { body: 'orus', radiusKm: 25.405, reason: 'not-found-in-registries' },
+  { body: 'orus', radiusKm: 30.25, reason: 'not-found-in-registries' },
   // Borrelly (corrigé le 2026-10-07, relu le 2026-12-03) : la page des types de données comète du
   // même hôte (`data_sb/comet_type.shtml`, § Shape Models) NOMME ce jeu. L'hôte le sert désormais
   // (dlrdem.tab, usgsdem.tab), mais ce sont des cartes d'élévation de la face vue par DS1, pas un

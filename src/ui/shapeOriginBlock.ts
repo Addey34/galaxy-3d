@@ -88,9 +88,11 @@ export function setupShapeOriginBlock(
             ? 'bi.shapeOrigin.assumed'
             : shape.polarExponent
               ? 'bi.shapeOrigin.top'
-              : shape.periodErrorHours
-                ? 'bi.shapeOrigin.lostPhase'
-                : 'bi.shapeOrigin',
+              : shape.lightCurve
+                ? 'bi.shapeOrigin.lightCurve'
+                : shape.periodErrorHours
+                  ? 'bi.shapeOrigin.lostPhase'
+                  : 'bi.shapeOrigin',
       {
         size,
         near: near ?? '',

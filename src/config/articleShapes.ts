@@ -30,6 +30,8 @@ export interface ArticleShape {
   readonly periodErrorHours?: number;
   /** Photographiée de loin par New Horizons (les petites lunes de Pluton) : axe à 10 degrés près, face montrée arbitraire. */
   readonly imaged?: true;
+  /** Jamais visitée : son éclat qui varie et les étoiles qu'elle a cachées donnent ses dimensions, son axe et sa phase (cibles de Lucy). */
+  readonly lightCurve?: true;
   /** Les images montrent deux lobes, que l'ellipsoïde ne dessine pas (Kerbéros). */
   readonly twoLobes?: true;
   /**

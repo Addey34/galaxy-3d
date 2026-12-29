@@ -28,7 +28,7 @@ import {
 import { groupByHost, type SpacecraftArchive } from '@/core/instruments';
 import { formatIsoDay } from '@/core/dateText';
 import { elideFrench } from '@/core/frenchElision';
-import { factSource } from '@/config/factSources';
+import { factSource } from '@/config/factSourceRegistry';
 import { messages } from '@/i18n/allDictionaries';
 import { INTL_LOCALE, LOCALE_PATH, LOCALES, type Locale } from '@/i18n/locales';
 import {

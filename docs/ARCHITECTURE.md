@@ -3396,7 +3396,7 @@ uniforme sur un atlas), et `0,5 / 2,6` pour un modèle à couleur cuite.
   hautes lumières, elles écrêtent au-delà de 1.
 - **Un corps en gris uni la suit aussi** (2026-12-26, règle `plain`) : sa teinte (`fallbackColor`) se traite comme une texture
   d'un seul pixel dès qu'une source publie son albédo. Jusque-là ces corps gardaient leur teinte brute, avec un plancher qui
-  rendait Borrelly (0,022) et Orus (0,075) presque identiques, et l'exposition adaptative ne les connaissait pas. Dinkinesh et
+  rendait Borrelly (0,022) et Orus (0,075 alors, 0,040 depuis le 2026-12-29) presque identiques, et l'exposition adaptative ne les connaissait pas. Dinkinesh et
   Torifune prennent l'albédo d'un article (WISE, Spitzer), Ménoétios celui de Patrocle, mesuré pour le couple entier. Restent
   « sans couleur » 21P et 26P, dont on n'a trouvé que des albédos supposés ou de seconde main. La VIGNETTE garde la teinte de la
   fiche : elle n'a pas d'exposition adaptative, et le corps y serait presque noir.
@@ -4690,8 +4690,9 @@ lunes sont des affirmations scientifiques. Chacune porte une provenance dans le 
 de la valeur que la simulation lit (`realData.sources[champ]`, type `FactProvenance`) :
 
 - **source** : identifiant du registre `src/registry/providers/` (une fiche JSON par fournisseur
-  depuis le lot 7 phase 1 ; `src/config/factSources.ts` en reste la façade et dérive
-  `FACT_SOURCES`) : fiches NASA NSSDCA, tables
+  depuis le lot 7 phase 1 ; `src/config/factSourceRegistry.ts` en est la façade et dérive
+  `FACT_SOURCES`, hors du démarrage depuis le 2026-12-29 : la fiche le reçoit par `config/cardFacts.ts`, et
+  `cardFacts.test.ts` refuse qu'un module du démarrage l'importe) : fiches NASA NSSDCA, tables
   JPL SSD des satellites, JPL SBDB, Horizons, pages NASA Science, articles et prépublications
   nommées comme telles). Jamais Wikipédia, qui reste seulement le lien « En savoir plus » ;
 - **méthode** : `measured` (valeur de la source) ou `derived` (masse = GM/G avec G CODATA 2018,
@@ -7606,7 +7607,8 @@ tournés dans leurs axes principaux (`--principal`) [SUPERSEDED le 2026-10-05 po
   cette licence ; cf. § « L'outil de pose SPICE, versionné ». 67P est donc rouvert.]
 - Leucus : DAMIT publie deux solutions convexes de qualité 1, aux pôles différents, sans taille
   étalonnée. En importer une serait présenter un choix comme une mesure, et son échelle viendrait
-  du catalogue, ce qui rendrait la garde du volume tautologique.
+  du catalogue, ce qui rendrait la garde du volume tautologique. Depuis le 2026-12-29 il a la taille, l'axe et les trois dimensions
+  du modèle de Mottola et al. 2020, dont le maillage n'est pas publié ; chercher « Les cibles de Lucy ».
 
 ### Vague 4 : Didymos, Dimorphos, Arrokoth et Donaldjohanson lus en DSK (2026-10-04)
 
@@ -10237,6 +10239,14 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **La carte** (`pnpm pose:spice map dinkinesh-lucy`, édition `lucy_relief`) assemble onze images L'LORRI en pose de 2 millisecondes, les plus longues étant saturées, avec les visées de la stéréo. Sur ce relief les photos d'approche se superposent sans glisser, et celles du départ glissent encore de 3 m, contre 15 m sur la toupie. `maxAngle` vaut 82 degrés : à 70, les parois raides du sillon sortaient en trous.
 - **42 % de la surface est vue**, le reste est à la teinte moyenne ; l'article dit que son propre modèle, non publié, en couvre environ 45. Les ombres du jour du survol restent dans la carte, en plus de celles que le relief porte dans la scène : retirer celles que le relief prédit laissait une couture et du grain, essayé et abandonné.
 - **La face d'aujourd'hui est arbitraire** : l'erreur sur la période, 0,0013 h, fait plus d'un tour en trois ans. « Voir le côté photographié » mène donc à la seconde du survol, pas à sa journée.
+
+**Les cibles de Lucy, mesurées avant d'être vues** (2026-12-29). Eurybate, Orus, Leucus et Polymele étaient des boules à la taille d'un relevé infrarouge, sans axe. Aucune sonde ne les a vues, mais leur éclat qui varie et les étoiles qu'elles ont cachées donnent plus que cela.
+
+- **Eurybate, Orus et Leucus sont des œufs aux trois dimensions publiées**, avec leur axe et leur face à chaque date (`lightCurve` dans `config/articleShapes.ts`, Mottola et al. 2023 et 2020). Leur maillage, bombé par construction (l'éclat ne dit rien des creux), n'est pas publié : seules ses trois dimensions le sont, et la fiche le dit (`bi.shapeOrigin.lightCurve`). L'œuf a la taille du modèle : son volume redonne le diamètre publié à 1,5 % près. Orus et Leucus étaient près d'un cinquième trop petits.
+- **Chaque article écrit la rotation deux fois**, sur deux horloges ; la scène reçoit l'une, un test la confronte à l'autre, à la date des observations (`articleShapes.test.ts`). Pour Eurybate, le noyau `eurybates_v11.tpc` de la mission est un troisième témoin.
+- **L'inclinaison imprimée d'Eurybate est fausse.** L'article donne 158 degrés ; c'est l'angle de l'autre axe possible, à 180 degrés de longitude, celui qu'il écarte. L'axe retenu en fait 142 avec l'orbite du JPL, et la fiche dit cela. Orus et Leucus retombent sur les valeurs imprimées par le même calcul. Un angle publié se recalcule donc depuis le pôle publié.
+- **Polymele est un disque épais**, 28 × 28 × 11,2 km, d'après le noyau `polymele_v11.tpc`. Il est rond vu de dessus : sa face ne se distingue pas. Ce noyau le fait tourner en 11,51 heures, à peu près le double de la période publiée en 2018.
+- **À relire** : les survols du 11 août 2027 au 11 novembre 2028 remplaceront ces formes.
 
 **Hypérion, une lune qui culbute photographiée cinquante-deux fois** (2026-12-28). Sa surface était inventée. Aucune carte n'est publiée, et la raison en est physique : elle tourne sans période, donc aucun noyau de Cassini ne dit comment elle était tournée sur une photo. L'outil le mesure photo par photo.
 

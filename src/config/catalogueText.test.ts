@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SELF_CONTAINED_REGISTRY_DIRS, TEXT_ROOTS } from './catalogueText';
 import { BUILD_ONLY_DIRS } from '@/buildOnly';
-import { FACT_SOURCE_PROVIDERS } from '@/registry/providers';
+import { FACT_SOURCE_PROVIDERS } from '@/registry/providers/facts';
 import {
   CARD_TEXT_LOCALES,
   DEFERRED_KEY,

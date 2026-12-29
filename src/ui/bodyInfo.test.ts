@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { loadCardFacts } from '@/config/cardFacts';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
@@ -19,6 +20,11 @@ function stats(name: string): Map<string, string> {
   if (!cfg) throw new Error(`corps absent du catalogue : ${name}`);
   return new Map(bodyStats(name, cfg).map((s) => [s.label, s.value]));
 }
+
+// La fiche ne cite ses sources qu'une fois leur registre arrivé, comme dans l'application.
+beforeAll(async () => {
+  await loadCardFacts();
+});
 
 describe('fiche d’information — libellés', () => {
   beforeAll(async () => {

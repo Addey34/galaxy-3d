@@ -36,6 +36,7 @@ type Shape = {
   readonly lockedTo?: string;
   readonly periodErrorHours?: number;
   readonly imaged?: true;
+  readonly lightCurve?: true;
   readonly twoLobes?: true;
   readonly lobesKm?: readonly (readonly number[])[];
   readonly polarExponent?: number;
@@ -100,6 +101,7 @@ export function clientFactSnapshot(snapshot: {
             lockedTo,
             periodErrorHours,
             imaged,
+            lightCurve,
             twoLobes,
             lobesKm,
             polarExponent,
@@ -108,6 +110,7 @@ export function clientFactSnapshot(snapshot: {
             ...(lockedTo ? { lockedTo } : {}),
             ...(periodErrorHours ? { periodErrorHours } : {}),
             ...(imaged ? { imaged } : {}),
+            ...(lightCurve ? { lightCurve } : {}),
             ...(twoLobes ? { twoLobes } : {}),
             ...(lobesKm ? { lobesKm } : {}),
             ...(polarExponent ? { polarExponent } : {}),

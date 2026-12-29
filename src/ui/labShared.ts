@@ -7,7 +7,7 @@
  * Tout ce qui est calcul vit dans `core/lab*` ; tout ce qui est état interactif vit dans la vue de
  * chaque expérience ; ici il n'y a que de la présentation.
  */
-import { factSource } from '@/config/factSources';
+import { factSource } from '@/config/factSourceRegistry';
 import type { LabNature, LabResult, Unavailable } from '@/core/labFacts';
 import type { OrbitalMechanics } from '@/core/OrbitalMechanics';
 import { intlLocale, t } from '@/i18n';

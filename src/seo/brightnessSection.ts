@@ -66,7 +66,10 @@ function sourceName(source: { path: string; url: string }): string | null {
       /^https:\/\/arxiv\.org\/abs\/([\d.]+|[a-z-]+\/\d{7})$/
     )?.[1];
     const pmc = pubMedCentralId(source.url);
-    return arxiv ? `arXiv:${arxiv}` : pmc && `PubMed Central ${pmc}`;
+    if (arxiv) return `arXiv:${arxiv}`;
+    // Une page de l'éditeur (IOP) porte le DOI dans son adresse.
+    const doi = source.url.match(/\/article\/(10\.\d{4,}\/.+)$/)?.[1];
+    return doi ? `doi:${doi}` : pmc && `PubMed Central ${pmc}`;
   }
   return SOURCE_NAMES[section] ?? null;
 }

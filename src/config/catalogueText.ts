@@ -12,7 +12,6 @@
  */
 import { CELESTIAL_CONFIG } from './bodies';
 import { NAVIGABLE_BODIES, NAVIGABLE_TARGETS } from './navigable';
-import { FACT_SOURCE_PROVIDERS } from '@/registry/providers';
 import { SMALL_BODY_ELEMENTS } from './smallBodies';
 import { PRESETS } from '@/registry/presets';
 import {
@@ -34,7 +33,6 @@ export const TEXT_ROOTS: readonly unknown[] = [
   CELESTIAL_CONFIG,
   NAVIGABLE_BODIES,
   NAVIGABLE_TARGETS,
-  FACT_SOURCE_PROVIDERS,
   SMALL_BODY_ELEMENTS,
   PRESETS,
 ];

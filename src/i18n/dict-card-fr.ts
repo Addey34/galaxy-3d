@@ -918,6 +918,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Deux corps qui se touchent, de {near} et {far} m, dessinés aux dimensions que l’équipe de la mission a lues sur les photos prises par Lucy le {date}, à 10 % près. L’endroit où ils se touchent était dans l’ombre : on ne connaît pas l’épaisseur du col. Comme notre Lune, elle montre toujours le même côté au monde dont elle fait le tour.',
   'bi.shapeOrigin.top':
     'Du côté que Lucy a vu le {date}, le relief est réel : Galaxy l’a mesuré en comparant 27 de ses photos, prises sous des angles différents, comme le font nos deux yeux. Ailleurs, le sol est la toupie lisse que l’équipe de la mission a publiée. La durée de son jour n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : loin de cette date, celle que vous voyez est arbitraire.',
+  'bi.shapeOrigin.lightCurve':
+    'Aucune sonde n’a encore vu ce monde. Sa forme est un œuf de {size} km, tiré des variations de son éclat et des étoiles qu’il a cachées. Son axe et la durée de son jour sont connus assez finement pour dire quelle face il montre à une date donnée. Ses creux et ses bosses sont inconnus, donc pas dessinés : Lucy les photographiera.',
   'bi.shapeOrigin.lostPhase':
     'La forme de ce monde vient de 37 étoiles qu’il a cachées entre 2011 et 2025 et des variations de son éclat : un œuf qui tourne en un peu moins de 18 heures. Cette durée n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : celle que vous voyez est arbitraire. Un globe simplement aplati, qui tournerait deux fois plus vite, reste possible.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',

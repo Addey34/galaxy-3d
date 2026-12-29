@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { deferFactProvenance } from '@/core/registryText';
 import { ENTITY_ORDER, ENTITY_RECORDS } from '@/registry/entities';
@@ -19,7 +21,14 @@ import {
 } from '@/registry/spacecraft';
 import type { FactField } from '@/types';
 import { flattenBodies } from './catalog';
-import { factProvenancePending, loadCardFacts } from './cardFacts';
+import {
+  cardSource,
+  cardSourceHosts,
+  factProvenancePending,
+  loadCardFacts,
+} from './cardFacts';
+
+const SRC = resolve(import.meta.dirname, '..');
 
 /**
  * LA PROVENANCE DIFFÉRÉE SE REPOSE À L'IDENTIQUE (lot 52).
@@ -100,8 +109,29 @@ describe('provenance des faits différée (lot 52)', () => {
     ).toThrow(/corps inconnu/);
   });
 
-  it('hors navigateur rien n’est en attente, et rien n’est demandé', async () => {
-    expect(factProvenancePending()).toBe(false);
+  it('hors navigateur seul le registre des sources est en attente, et aucun fait n’est reposé', async () => {
+    expect(factProvenancePending()).toBe(true);
+    expect(cardSource('jpl-sbdb')).toBeUndefined();
     expect(await loadCardFacts()).toBe(0);
+    expect(factProvenancePending()).toBe(false);
+    expect(cardSource('jpl-sbdb')?.publisher).toContain('JPL');
+    expect(cardSourceHosts().has('ssd.jpl.nasa.gov')).toBe(true);
+  });
+
+  it('rien du démarrage n’importe le registre des sources : 18 kio que seule une fiche ouverte lit', () => {
+    const readers = readdirSync(SRC, { recursive: true, encoding: 'utf8' })
+      .map((path) => path.replaceAll('\\', '/'))
+      .filter((path) => /\.ts$/.test(path) && !/\.test\.ts$/.test(path))
+      .filter((path) => !path.startsWith('seo/'))
+      .filter((path) =>
+        /^import (?!type\b)[^;]*(?:factSourceRegistry|registry\/providers\/facts)'/m.test(
+          readFileSync(join(SRC, path), 'utf8')
+        )
+      );
+    // Le laboratoire est un morceau à part ; le registre lui-même lit ses fiches.
+    expect(readers.sort()).toEqual([
+      'config/factSourceRegistry.ts',
+      'ui/labShared.ts',
+    ]);
   });
 });

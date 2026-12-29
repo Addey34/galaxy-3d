@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "mottola-2020-leucus",
+  "role": "fact-source",
+  "publisher": "Mottola et al.",
+  "title": "Convex Shape and Rotation Model of Lucy Target (11351) Leucus from Lightcurves and Occultations",
+  "url": "https://arxiv.org/abs/2009.08951",
+  "kind": "preprint",
+  "published": "2020-09-18",
+  "accessed": "2026-12-29"
+}

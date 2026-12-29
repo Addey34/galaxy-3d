@@ -586,3 +586,122 @@ describe('Patrocle et Menoetius, face à face', () => {
     expect(ARTICLE_SHAPES.get('menoetius')!.lockedTo).toBe('patroclus');
   });
 });
+
+/**
+ * LES CIBLES QUE LUCY N'A PAS ENCORE VUES (2026-12-29). L'article écrit la même rotation deux fois, sur deux horloges : le pôle
+ * écliptique avec un angle à une date des observations, et W0 au 1er janvier 2000. La scène ne reçoit que la seconde ; la première
+ * est le témoin, et pour Eurybate le noyau de la mission en est un autre.
+ */
+describe('Eurybate, Orus et Leucus, que Lucy verra en 2027 et 2028', () => {
+  const OBSERVED = [
+    { body: 'eurybates', pole: [320, -60], t0: 2448765, phase: 65.418 },
+    { body: 'orus', pole: [33, -59], t0: 2455116, phase: 60.854 },
+    { body: 'leucus', pole: [208, 77], t0: 2456378, phase: -76.129 },
+  ] as const;
+  const quotes = (body: string): string =>
+    Object.values(
+      snapshot.articles as Record<
+        string,
+        { shapeOf?: { body: string }[]; verifiedQuotes: string[] }
+      >
+    )
+      .find((article) => article.shapeOf?.some((s) => s.body === body))!
+      .verifiedQuotes.join(' ')
+      .replace(/(\d),(?=\d{3})/g, '$1');
+
+  it.each(OBSERVED)(
+    '$body montre la face que l’article donne à la date de ses observations',
+    ({ body, pole: [lambda, beta], t0, phase }) => {
+      for (const value of [Math.abs(lambda), Math.abs(beta), t0, phase])
+        expect(quotes(body)).toContain(String(value));
+      // Rz(λ)·Ry(90° − β)·Rz(φ0) : l'axe X du modèle ce jour-là, en écliptique, donc dans la scène (X, Z, −Y).
+      const [l, b, f] = [lambda * DEG, beta * DEG, phase * DEG];
+      const [x, y] = [Math.cos(f), Math.sin(f)];
+      const tilted = [x * Math.sin(b), y, -x * Math.cos(b)] as const;
+      const expected = new THREE.Vector3(
+        tilted[0] * Math.cos(l) - tilted[1] * Math.sin(l),
+        tilted[2],
+        -(tilted[0] * Math.sin(l) + tilted[1] * Math.cos(l))
+      );
+      const drawn = ephemeris.getPublishedMeridian(
+        PUBLISHED_ROTATIONS.get(body)!,
+        new Date((t0 - 2440587.5) * 86_400_000 - 60_000)
+      );
+      expect(drawn.angleTo(expected) / DEG).toBeLessThan(2.5);
+    }
+  );
+
+  it('Eurybate a l’axe et la rotation du noyau que la mission a publié depuis', () => {
+    const { rotation: article, radiiKm } = ARTICLE_SHAPES.get('eurybates')!;
+    const kernel = snapshot.naifRotation.bodies.eurybates.rotation!;
+    const toward = (ra: number, dec: number): THREE.Vector3 =>
+      new THREE.Vector3().setFromSphericalCoords(1, (90 - dec) * DEG, ra * DEG);
+    expect(
+      toward(article.poleRaDeg[0]!, article.poleDecDeg[0]!).angleTo(
+        toward(kernel.poleRaDeg[0]!, kernel.poleDecDeg[0]!)
+      ) / DEG
+    ).toBeLessThan(0.5);
+    expect(article.pmDeg).toBe(kernel.pmDeg);
+    expect(article.pmRateDegPerDay).toBeCloseTo(kernel.pmRateDegPerDay, 4);
+    expect(radiiKm).toEqual([38.75, 35.65, 30.9]);
+  });
+
+  /**
+   * L'inclinaison sur l'orbite, imprimée dans l'article, est un troisième témoin du pôle. Pour Eurybate elle ne va pas avec l'axe
+   * retenu mais avec l'autre solution, à 180 degrés de longitude, que les étoiles cachées ont écartée : la fiche ne la reprend pas.
+   */
+  it.each([
+    { body: 'orus', printed: 154, turned: 0 },
+    { body: 'leucus', printed: 10, turned: 0 },
+    { body: 'eurybates', printed: 158, turned: 180 },
+  ] as const)(
+    '$body : $printed° imprimés, retrouvés depuis l’axe tourné de $turned°',
+    ({ body, printed, turned }) => {
+      const { orbitalElements, realData } = [
+        ...flattenBodies(CELESTIAL_CONFIG),
+      ].find(([name]) => name === body)![1];
+      const { inclinationRad: i, ascendingNodeRad: om } = orbitalElements!;
+      const normal = new THREE.Vector3(
+        Math.sin(i) * Math.sin(om),
+        Math.cos(i),
+        Math.sin(i) * Math.cos(om)
+      );
+      const pole = ephemeris.getPublishedPole(
+        PUBLISHED_ROTATIONS.get(body)!,
+        new Date('2027-08-11T00:00:00Z')
+      );
+      const other = pole
+        .clone()
+        .applyAxisAngle(new THREE.Vector3(0, 1, 0), turned * DEG);
+      expect(Math.abs(other.angleTo(normal) / DEG - printed)).toBeLessThan(1);
+      expect(
+        Math.abs(pole.angleTo(normal) - realData!.axialTilt!) / DEG
+      ).toBeLessThan(1);
+    }
+  );
+
+  it('l’œuf dessiné a la taille publiée : ses trois dimensions redonnent le diamètre de la fiche à 1,5 % près', () => {
+    for (const { body } of OBSERVED) {
+      const [a, b, c] = ARTICLE_SHAPES.get(body)!.radiiKm;
+      const { radiusKm } = [...flattenBodies(CELESTIAL_CONFIG)].find(
+        ([name]) => name === body
+      )![1].realData!;
+      expect(Math.abs(Math.cbrt(a * b * c) / radiusKm! - 1), body).toBeLessThan(
+        0.015
+      );
+    }
+  });
+});
+
+describe('Polymele, le disque épais', () => {
+  it('a les rayons et l’axe du noyau de la mission, et tourne en deux fois la période de 2018', () => {
+    expect(figureRadiiKm('polymele')).toEqual([14, 14, 5.6]);
+    const { pmRateDegPerDay } = PUBLISHED_ROTATIONS.get('polymele')!.model;
+    const hours = (360 * 24) / pmRateDegPerDay;
+    expect(hours).toBeCloseTo(11.51, 2);
+    expect(hours / snapshot.sbdb.polymele.rotationHours!.value).toBeCloseTo(
+      2,
+      1
+    );
+  });
+});
