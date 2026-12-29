@@ -142,12 +142,19 @@ describe('pages d’atterrissage par corps', () => {
       const article = all.filter((page) => page.article);
       expect(article.map((page) => page.body).sort()).toEqual(
         [
+          'alexhelios',
+          'cleoselene',
           'dactyl',
           'hiiaka',
+          'ilmare',
           'mk2',
           'namaka',
+          'petit-prince',
           'queta',
+          'remus',
+          'romulus',
           'selam',
+          'skamandrios',
           'weywot',
           'xiangliu',
         ].sort()

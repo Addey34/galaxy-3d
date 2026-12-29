@@ -241,6 +241,10 @@ const sbdbDay = (s) => {
   return `${m[1]}-${String(month).padStart(2, '0')}-${m[3]}`;
 };
 
+/** Un nom comme l'écrit la SBDB : apostrophe droite (« Hi'iaka »), sans accent (« Ilmare »). */
+const asciiName = (name) =>
+  name.replaceAll('ʻ', "'").normalize('NFD').replace(/\p{M}/gu, '');
+
 async function sbdbDiscovery(body, designation) {
   const api = `https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=${encodeURIComponent(designation)}&discovery=1`;
   const { text: body_, retrieved } = await get(api);
@@ -593,8 +597,7 @@ for (const [body, designation] of Object.entries(SBDB)) {
     bodies
       .get(body)
       .satellites.map((id) => [
-        TARGETS.provisionalNames[id] ??
-          bodies.get(id).name.replaceAll('ʻ', "'"),
+        TARGETS.provisionalNames[id] ?? asciiName(bodies.get(id).name),
         id,
       ])
   );
@@ -618,6 +621,8 @@ for (const [body, designation] of Object.entries(SBDB)) {
       list.push({ ...rest, years: [Number(fix.day.slice(0, 4))], body: id });
       continue;
     }
+    // Une adresse nue (Ilmarë : une page de l'observatoire Lowell, en `http`) n'est pas une référence d'article.
+    if (/^https?:/.test(row.ref ?? '')) row.ref = null;
     records.get(id).push({
       source: 'sbdb',
       form: 'years',
@@ -678,6 +683,8 @@ if (uncovered.length)
 
 for (const [body, designation] of Object.entries(SBDB)) {
   if (!records.has(body)) continue;
+  // La SBDB n'a pas de découverte pour Hale-Bopp : une page citée au jour près la remplace.
+  if (TARGETS.quotes[body]?.some(({ day }) => day)) continue;
   records.get(body).push(await sbdbDiscovery(body, designation));
 }
 for (const body of TARGETS.nssdcaPlanets)

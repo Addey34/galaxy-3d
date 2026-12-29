@@ -73,9 +73,9 @@ describe('la rotation', () => {
     expect(articles.length).toBeGreaterThan(0);
     for (const r of articles) {
       const quotes = s.articles[r.provenance.source]!.verifiedQuotes.join(' ');
-      expect(quotes, r.body).not.toMatch(/sidereal|synodic/i);
+      expect(quotes, r.body).not.toMatch(/sidereal/i);
       expect(rotationLabelKey(r.provenance), r.body).toBe(
-        'stat.rotationPeriod'
+        /synodic/i.test(quotes) ? 'stat.synodicRotation' : 'stat.rotationPeriod'
       );
     }
   });

@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "phaethon",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Phaethon",
+      "fr": "Phaéton",
+      "es": "Faetón",
+      "pt-BR": "Faetonte"
+    },
+    "a": 1.27140253514963,
+    "e": 0.8897070844499096,
+    "iDeg": 22.31243577864464,
+    "omDeg": 265.0959791851456,
+    "wDeg": 322.3058013866792,
+    "maDeg": 192.1658614563371,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x6fb3e0",
+    "fallbackColor": "0x5c5c5c",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.22,
+      "albedo": 0.1066,
+      "albedoSource": "IRAS-A-FPA-3-RDR-IMPS-V6.0 (JPL SBDB), 0.1066 +/- 0.011",
+      "colourSource": null,
+      "credit": {
+        "en": "Light curves, convex shape model (its hollows are not drawn) by Hanuš et al. 2018 (A&A 620, L8), DAMIT model 4394 (CC BY 4.0), used at its full 2,040 facets.",
+        "fr": "Courbes de lumière, modèle de forme convexe (ses creux ne sont pas dessinés) de Hanuš et al. 2018 (A&A 620, L8), modèle DAMIT 4394 (CC BY 4.0), employé avec ses 2 040 facettes.",
+        "es": "Curvas de luz, modelo de forma convexo (sus huecos no están dibujados) de Hanuš et al. 2018 (A&A 620, L8), modelo DAMIT 4394 (CC BY 4.0), usado con sus 2040 facetas completas.",
+        "pt-BR": "Curvas de luz, modelo de forma convexo (os seus côncavos não são desenhados) de Hanuš et al. 2018 (A&A 620, L8), modelo DAMIT 4394 (CC BY 4.0), usado com as suas 2040 facetas completas."
+      }
+    },
+    "description": {
+      "en": "The source of the Geminids, the shooting stars of mid-December. Most showers come from a comet; this one follows the path of an asteroid about 5 kilometres wide. Every seventeen months it dives to 0.14 astronomical units from the Sun, well inside the orbit of Mercury.",
+      "fr": "La source des Géminides, les étoiles filantes de la mi-décembre. La plupart des pluies viennent d’une comète ; celle-ci suit le chemin d’un astéroïde d’environ 5 kilomètres. Tous les dix-sept mois, il plonge à 0,14 unité astronomique du Soleil, bien à l’intérieur de l’orbite de Mercure.",
+      "es": "La fuente de las Gemínidas, las estrellas fugaces de mediados de diciembre. La mayoría de las lluvias vienen de un cometa; esta sigue el camino de un asteroide de unos 5 kilómetros. Cada diecisiete meses se acerca a 0,14 unidades astronómicas del Sol, muy por dentro de la órbita de Mercurio.",
+      "pt-BR": "A fonte das Gemínidas, as estrelas cadentes de meados de dezembro. A maioria das chuvas vem de um cometa; esta segue o caminho de um asteroide de cerca de 5 quilômetros. A cada dezessete meses ele mergulha a 0,14 unidade astronômica do Sol, bem para dentro da órbita de Mercúrio."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/3200_Phaethon",
+      "fr": "https://fr.wikipedia.org/wiki/(3200)_Pha%C3%A9ton",
+      "es": "https://es.wikipedia.org/wiki/(3200)_Faet%C3%B3n",
+      "pt-BR": "https://pt.wikipedia.org/wiki/3200_Faetonte"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 5.1
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 0.1,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 4394, Hanuš et al. (2018)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 152.3,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 4394, Hanuš et al. (2018)"
+    },
+    "rotationPeriod": {
+      "value": 3.603957,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 4394, Hanuš et al. (2018)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (3200;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique de la SBDB, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

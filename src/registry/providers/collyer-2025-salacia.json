@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "collyer-2025-salacia",
+  "role": "fact-source",
+  "publisher": "Collyer et al.",
+  "title": "Synchronous Rotation in the (120347) Salacia-Actaea System",
+  "url": "https://arxiv.org/abs/2509.02734",
+  "kind": "preprint",
+  "published": "2025-09-02",
+  "accessed": "2026-12-29"
+}

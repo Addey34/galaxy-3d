@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-29T13:06:04.056Z",
+  "generatedAt": "2026-12-29T15:25:13.510Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -5286,6 +5286,142 @@
       "stepDays": 4,
       "sampleCount": 18354,
       "orbitGmKm3S2": 37940583.7975
+    },
+    "juno-asteroid": {
+      "file": "juno-asteroid.2b74b7cd89e6.bin",
+      "target": "3;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "kleopatra": {
+      "file": "kleopatra.affce0d18ba1.bin",
+      "target": "216;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "sylvia": {
+      "file": "sylvia.5e682008c800.bin",
+      "target": "87;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 16,
+      "sampleCount": 4589
+    },
+    "eugenia": {
+      "file": "eugenia.7f714ad19ed7.bin",
+      "target": "45;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "hektor": {
+      "file": "hektor.63cde86091af.bin",
+      "target": "624;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 32,
+      "sampleCount": 2295
+    },
+    "phaethon": {
+      "file": "phaethon.8f2c1b889400.bin",
+      "target": "3200;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "toutatis": {
+      "file": "toutatis.f9577236d1bc.bin",
+      "target": "4179;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "geographos": {
+      "file": "geographos.350058dea301.bin",
+      "target": "1620;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "chariklo": {
+      "file": "chariklo.0be43d8aa908.bin",
+      "target": "10199;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "chiron": {
+      "file": "chiron.eae00e14d0a9.bin",
+      "target": "2060;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 32,
+      "sampleCount": 2295
+    },
+    "salacia": {
+      "file": "salacia.2db219d5e198.bin",
+      "target": "120347;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "varuna": {
+      "file": "varuna.ad7806511aba.bin",
+      "target": "20000;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "ixion": {
+      "file": "ixion.a9baa6892323.bin",
+      "target": "28978;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "varda": {
+      "file": "varda.112905bb6dfd.bin",
+      "target": "174567;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "kamooalewa": {
+      "file": "kamooalewa.1ea475c3e6da.bin",
+      "target": "469219;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "encke": {
+      "file": "encke.af8df802f92e.bin",
+      "target": "90000091;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "hale-bopp": {
+      "file": "hale-bopp.c0767bcea5e8.bin",
+      "target": "90002260;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
     }
   }
 }

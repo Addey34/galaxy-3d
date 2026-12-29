@@ -551,7 +551,24 @@
     "gunnlod": { "command": "662" },
     "thiazzi": { "command": "663" },
     "alvaldi": { "command": "665" },
-    "geirrod": { "command": "666" }
+    "geirrod": { "command": "666" },
+    "juno-asteroid": { "command": "3;", "expect": "juno" },
+    "kleopatra": { "command": "216;", "expect": "kleopatra" },
+    "sylvia": { "command": "87;", "expect": "sylvia" },
+    "eugenia": { "command": "45;", "expect": "eugenia" },
+    "hektor": { "command": "624;", "expect": "hektor" },
+    "phaethon": { "command": "3200;", "expect": "phaethon" },
+    "toutatis": { "command": "4179;", "expect": "toutatis" },
+    "geographos": { "command": "1620;", "expect": "geographos" },
+    "chariklo": { "command": "10199;", "expect": "chariklo" },
+    "chiron": { "command": "2060;", "expect": "chiron" },
+    "salacia": { "command": "120347;", "expect": "salacia" },
+    "varuna": { "command": "20000;", "expect": "varuna" },
+    "ixion": { "command": "28978;", "expect": "ixion" },
+    "varda": { "command": "174567;", "expect": "varda" },
+    "kamooalewa": { "command": "469219;", "expect": "kamo`oalewa" },
+    "encke": { "command": "90000091;", "expect": "encke" },
+    "hale-bopp": { "command": "90002260;", "expect": "hale-bopp" }
   },
   "centers": {
     "vesta": {

@@ -193,13 +193,13 @@ export function bodyVisual(
 }
 
 /**
- * L'anneau du corps, s'il est dessiné depuis des mesures. Ceux d'Uranus, de Jupiter et de Quaoar n'y sont pas : trop
- * fins ou trop faibles pour une vignette.
+ * L'anneau du corps, s'il est dessiné depuis des mesures. Ceux d'Uranus, de Jupiter, de Quaoar, de Chariklo et de Chiron n'y sont
+ * pas : trop fins ou trop faibles pour une vignette.
  */
 function bodyRingVisual(config: CelestialBodyConfig): BodyRingVisual | null {
   const structure = config.ring && RING_STRUCTURES[config.ring.profile];
-  if (!config.ring || !structure?.measured || structure.measured.faint)
-    return null;
+  if (!config.ring || !structure?.measured) return null;
+  if (structure.measured.faint || structure.measured.several) return null;
   return {
     profile: structure.measured.profile,
     radiusKm: structure.planetRadiusKm,

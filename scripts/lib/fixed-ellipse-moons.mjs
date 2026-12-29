@@ -54,6 +54,7 @@ const DAY_MS = 86_400_000;
 const SERVED = {
   dysnomia: { target: '120136199', center: '920136199', name: 'Dysnomia' },
   vanth: { target: '120090482', center: '920090482', name: 'Vanth' },
+  actaea: { target: '120120347', center: '920120347', name: 'Actaea' },
 };
 const SERVED_WINDOW = { from: '2000-01-05', to: '2029-12-25' };
 

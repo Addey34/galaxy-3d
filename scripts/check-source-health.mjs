@@ -94,6 +94,12 @@ const MARKERS = [
     what: 'table des satellites',
   },
   {
+    prefix: 'https://echo.jpl.nasa.gov/asteroids/4179_Toutatis/',
+    // Lu le 2026-12-29 : la phrase qui donne ses dimensions.
+    marker: () => 'maximum extents along the principal axes',
+    what: 'page radar de Toutatis (JPL)',
+  },
+  {
     prefix: 'https://ssd.jpl.nasa.gov/planets/',
     // Lu le 2026-10-01 : la page des découvertes de planètes porte ce titre de section.
     marker: () => 'Discovery Circumstances',

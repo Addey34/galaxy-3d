@@ -1,0 +1,160 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "remus",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Remus",
+      "fr": "Rémus",
+      "es": "Remo",
+      "pt-BR": "Remo"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 1.356654
+    },
+    "orbitalColor": "0xc9a7b8",
+    "fallbackColor": "0x484848",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 684.4
+      },
+      "eccentricity": 0,
+      "inclinationRad": {
+        "$deg": 25.3039
+      },
+      "ascendingNodeRad": {
+        "$deg": 159.5508
+      },
+      "argPerihelionRad": {
+        "$deg": 119.5629
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 0
+      },
+      "epoch": {
+        "$date": "2011-02-02T02:07:04.000Z"
+      },
+      "periodDays": 1.356654
+    },
+    "publishedOrbit": {
+      "article": "Berthier et al. 2014",
+      "from": "2001-02-23",
+      "to": "2011-12-17",
+      "meanKm": 26
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The inner moon of Sylvia, about 7 kilometres wide. It goes round in 33 hours, so close to the asteroid that pictures show it much less often than its brother. Its orbit was measured until 2011; since then the gap has grown, and it may now be about a sixth of a lap from the place shown.",
+        "fr": "La lune intérieure de Sylvia, large d’environ 7 kilomètres. Elle en fait le tour en 33 heures, si près de l’astéroïde que les photos la montrent bien moins souvent que son frère. Son orbite a été mesurée jusqu’en 2011 ; depuis, l’écart s’accumule, et elle peut être aujourd’hui à environ un sixième de tour de la place montrée.",
+        "es": "La luna interior de Sylvia, de unos 7 kilómetros de ancho. Le da la vuelta en 33 horas, tan cerca del asteroide que las fotos la muestran mucho menos que a su hermano. Su órbita se midió hasta 2011; desde entonces el error se acumula, y hoy puede estar a cerca de un sexto de vuelta del lugar que se muestra.",
+        "pt-BR": "A lua interna de Sylvia, com cerca de 7 quilômetros de largura. Ela dá a volta em 33 horas, tão perto do asteroide que as fotos a mostram muito menos do que ao seu irmão. A sua órbita foi medida até 2011; desde então o erro se acumula, e hoje ela pode estar a cerca de um sexto de volta do lugar mostrado."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Remus_(moon)",
+        "fr": "https://fr.wikipedia.org/wiki/R%C3%A9mus_(lune)",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Remo_(sat%C3%A9lite)"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 3.5
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 7
+      },
+      "source": "berthier-2014-sylvia",
+      "method": "derived",
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Sylvia for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Sylvia pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Sylvia para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Sylvia para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 684.4
+      },
+      "source": "berthier-2014-sylvia",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 109.7
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 1.356654,
+      "source": "berthier-2014-sylvia",
+      "method": "measured",
+      "uncertainty": 5.9e-05
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Sylvia the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Sylvia, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Sylvia, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Sylvia, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-29 (lot « Les petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "souami-2020-varda",
+  "role": "fact-source",
+  "publisher": "Souami et al.",
+  "title": "A multi-chord stellar occultation by the large trans-Neptunian object (174567) Varda",
+  "url": "https://arxiv.org/abs/2008.04818",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 643, A125",
+  "published": "2020",
+  "doi": "10.1051/0004-6361/202038526",
+  "accessed": "2026-12-29"
+}

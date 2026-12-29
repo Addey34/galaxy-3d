@@ -1,0 +1,102 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "varuna",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Varuna",
+      "fr": "Varuna",
+      "es": "Varuna",
+      "pt-BR": "Varuna"
+    },
+    "a": 42.94849653190813,
+    "e": 0.05390261781524595,
+    "iDeg": 17.17476600539117,
+    "omDeg": 97.2981369821316,
+    "wDeg": 267.3094045107933,
+    "maDeg": 121.2017728634368,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xb87f6a",
+    "fallbackColor": "0x4b4b4b",
+    "visualRadius": 0.0524,
+    "description": {
+      "en": "A long world beyond Neptune that spins in 6 hours and 21 minutes, so fast that it is stretched. Its size is still debated: the heat it gives off points to about 670 kilometres, but a star it hid in 2010 found it 1,004 kilometres wide in one direction. Its exact shape is unknown, so it is drawn round here.",
+      "fr": "Un monde allongé au-delà de Neptune, qui tourne en 6 heures et 21 minutes, si vite qu’il en est étiré. Sa taille reste discutée : la chaleur qu’il dégage indique environ 670 kilomètres, mais une étoile qu’il a cachée en 2010 l’a trouvé large de 1 004 kilomètres dans une direction. Sa forme exacte n’est pas connue : il est donc dessiné rond ici.",
+      "es": "Un mundo alargado más allá de Neptuno, que gira en 6 horas y 21 minutos, tan rápido que está estirado. Su tamaño aún se discute: el calor que desprende indica unos 670 kilómetros, pero una estrella que ocultó en 2010 lo encontró de 1004 kilómetros de ancho en una dirección. No se conoce su forma exacta, así que aquí se dibuja redondo.",
+      "pt-BR": "Um mundo alongado além de Netuno, que gira em 6 horas e 21 minutos, tão rápido que está esticado. O seu tamanho ainda é discutido: o calor que ele emite indica cerca de 670 quilômetros, mas uma estrela que ele escondeu em 2010 o encontrou com 1004 quilômetros de largura em uma direção. A sua forma exata não é conhecida, por isso ele é desenhado redondo aqui."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/20000_Varuna",
+      "fr": "https://fr.wikipedia.org/wiki/(20000)_Varuna",
+      "es": "https://es.wikipedia.org/wiki/(20000)_Varuna",
+      "pt-BR": "https://pt.wikipedia.org/wiki/20000_Varuna"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 668
+      },
+      "source": "lellouch-2017-varuna",
+      "method": "derived",
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 6.34358,
+      "source": "fernandez-valenzuela-2019-varuna",
+      "method": "measured",
+      "uncertainty": 5e-05
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (20000;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

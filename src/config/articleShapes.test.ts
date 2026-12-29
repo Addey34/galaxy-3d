@@ -14,6 +14,10 @@ import { flattenBodies } from './catalog';
 import { PUBLISHED_ROTATIONS } from './datedRotation';
 import { measuredRing } from './measuredRing';
 import {
+  CHARIKLO_OCCULTATION,
+  CHARIKLO_RINGS,
+  CHIRON_OCCULTATION,
+  CHIRON_RINGS,
   HAUMEA_OCCULTATION,
   HAUMEA_RING,
   QUAOAR_OCCULTATION,
@@ -365,6 +369,61 @@ describe('Quaoar le 9 août 2022', () => {
     expect(Math.abs(tilt - 20)).toBeLessThan(3);
   });
 });
+
+describe.each([
+  {
+    body: 'chariklo',
+    constants: CHARIKLO_OCCULTATION,
+    drawn: CHARIKLO_RINGS,
+    rings: snapshot.articles['morgado-2021-chariklo'].ringOf,
+    quotes: snapshot.articles['morgado-2021-chariklo'].verifiedQuotes,
+    ground: undefined,
+  },
+  {
+    body: 'chiron',
+    constants: CHIRON_OCCULTATION,
+    drawn: CHIRON_RINGS,
+    rings: snapshot.articles['pereira-2025-chiron-rings'].ringOf,
+    quotes: snapshot.articles['pereira-2025-chiron-rings'].verifiedQuotes,
+    ground: snapshot.articles['braga-ribas-2023-chiron'].albedoOf[0],
+  },
+])(
+  'les anneaux de $body',
+  ({ body, constants, drawn, rings, quotes, ground }) => {
+    const { realData, ring } = flattenBodies(CELESTIAL_CONFIG).get(body)!;
+    const { profile, albedoAt } = measuredRing(body);
+
+    it('ont les nombres du relevé, cités dans l’article', () => {
+      expect(rings).toEqual(constants.rings.map((r) => ({ body, ...r })));
+      for (const r of constants.rings)
+        if ('radiusKm' in r)
+          expect(quotes.join(' ')).toContain(`${r.radiusKm}`);
+      if ('albedo' in constants) expect(ground!.value).toBe(constants.albedo);
+      else
+        expect(quotes.join(' ')).toContain(
+          `(I/F) as ${(100 * constants.ioverF).toFixed(1)}%`
+        );
+    });
+
+    it('sont dessinés à leur place, hors du corps, avec un albédo possible', () => {
+      for (const { innerKm, outerKm, tau } of drawn.bands) {
+        const middle = (innerKm + outerKm) / 2;
+        expect(tauAt(profile, middle)).toBeGreaterThan(tau * 0.5);
+        const [grey] = albedoAt(middle);
+        expect(grey).toBeGreaterThan(0);
+        expect(grey).toBeLessThan(1);
+      }
+      expect(drawn.planetRadiusKm).toBeCloseTo(realData!.radiusKm!, -1);
+      expect(ring!.innerRadius * realData!.radiusKm!).toBeGreaterThan(
+        figureRadiiKm(body)![0]
+      );
+    });
+
+    it('la fiche avoue que ni le sens ni la face ne sont connus', () => {
+      expect(ARTICLE_SHAPES.get(body)!.ringed).toBe(true);
+    });
+  }
+);
 
 describe('Weywot, verrouillée sur Quaoar', () => {
   const orbits = new OrbitalElementsService();

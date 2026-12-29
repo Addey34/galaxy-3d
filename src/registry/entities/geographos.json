@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "geographos",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Geographos",
+      "fr": "Géographos",
+      "es": "Geographos",
+      "pt-BR": "Geographos"
+    },
+    "a": 1.245775780503773,
+    "e": 0.3354967582748922,
+    "iDeg": 13.33622052501615,
+    "omDeg": 337.1379410772211,
+    "wDeg": 277.0236601652658,
+    "maDeg": 241.9770709831645,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xb9b36a",
+    "fallbackColor": "0x939393",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 2.09,
+      "albedo": 0.29,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[neos (JPL SBDB), 0.29 +/- 0.038",
+      "colourSource": null,
+      "credit": {
+        "en": "Light curves, convex shape model (its hollows are not drawn) by Ďurech et al. 2008 (A&A 489, L25), DAMIT model 270 (CC BY 4.0), used at its full 2,040 facets and scaled to its published mean diameter of 2.56 km.",
+        "fr": "Courbes de lumière, modèle de forme convexe (ses creux ne sont pas dessinés) de Ďurech et al. 2008 (A&A 489, L25), modèle DAMIT 270 (CC BY 4.0), employé avec ses 2 040 facettes et mis à l’échelle de son diamètre moyen publié, 2,56 km.",
+        "es": "Curvas de luz, modelo de forma convexo (sus huecos no están dibujados) de Ďurech et al. 2008 (A&A 489, L25), modelo DAMIT 270 (CC BY 4.0), usado con sus 2040 facetas completas y puesto a la escala de su diámetro medio publicado, 2,56 km.",
+        "pt-BR": "Curvas de luz, modelo de forma convexo (os seus côncavos não são desenhados) de Ďurech et al. 2008 (A&A 489, L25), modelo DAMIT 270 (CC BY 4.0), usado com as suas 2040 facetas completas e posto na escala do seu diâmetro médio publicado, 2,56 km."
+      }
+    },
+    "description": {
+      "en": "An asteroid shaped like a cigar, 5 kilometres long and 2 wide, that crosses the orbit of the Earth. Sunlight, bouncing off its uneven sides, is making it spin faster and faster, very slowly: its day lasts 5 hours and 13 minutes.",
+      "fr": "Un astéroïde en forme de cigare, long de 5 kilomètres et large de 2, qui croise l’orbite de la Terre. La lumière du Soleil, en rebondissant sur ses flancs inégaux, le fait tourner de plus en plus vite, très lentement : son jour dure 5 heures et 13 minutes.",
+      "es": "Un asteroide con forma de puro, de 5 kilómetros de largo y 2 de ancho, que cruza la órbita de la Tierra. La luz del Sol, al rebotar en sus costados desiguales, lo hace girar cada vez más rápido, muy poco a poco: su día dura 5 horas y 13 minutos.",
+      "pt-BR": "Um asteroide em forma de charuto, com 5 quilômetros de comprimento e 2 de largura, que cruza a órbita da Terra. A luz do Sol, ao ricochetear nos seus lados desiguais, o faz girar cada vez mais rápido, muito aos poucos: o seu dia dura 5 horas e 13 minutos."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/1620_Geographos",
+      "fr": "https://fr.wikipedia.org/wiki/(1620)_G%C3%A9ographos",
+      "es": "https://es.wikipedia.org/wiki/(1620)_Geographos",
+      "pt-BR": "https://pt.wikipedia.org/wiki/1620_Geographos"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 2.56
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.075,
+      "detail": "radiusFromDiameter",
+      "citation": "Hudson & Ostro, Icarus 193 (2008) 20-38"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 152.1,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 270, Ďurech et al. (2008)"
+    },
+    "rotationPeriod": {
+      "value": 5.223312,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 270, Ďurech et al. (2008)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (1620;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

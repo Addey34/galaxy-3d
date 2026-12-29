@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "kilic-2026-ixion",
+  "role": "fact-source",
+  "publisher": "Kilic et al.",
+  "title": "Constraining the size, shape, and albedo of the large Trans-Neptunian Object (28978) Ixion with multi-chord stellar occultations",
+  "url": "https://arxiv.org/abs/2601.09639",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 707, A70",
+  "published": "2026",
+  "doi": "10.1051/0004-6361/202557970",
+  "accessed": "2026-12-29"
+}

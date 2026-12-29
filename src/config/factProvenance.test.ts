@@ -402,6 +402,25 @@ const DIDYMOS_MASS_KG = Number(
 const modelRadius = (name: string, digits: number): number =>
   Number(shapeModelSize(name).radiusKm.toPrecision(digits));
 
+const SALACIA_MASS = 'Msys = (486.1 ± 7.5) × 1018 kg';
+const SALACIA_LOCKED =
+  'Salacia and Actaea are tidally locked to the mutual orbital period in a fully synchronous configuration';
+const KLEOPATRA_AXES = 'or the semimajor axes 499 and 655 km';
+const KLEOPATRA_MOONS =
+  'the sizes of the outer and inner satellites were estimated to 8.9±1.6 km and 6.9±1.6 km respectively';
+const PETIT_PRINCE =
+  'Petit-Prince (Diameter~7 km) and S/2004 (45) 1 (Diameter~5 km). The two moons orbit at 1165 and 610 km';
+const HEKTOR_MASS =
+  'Mass (1018 kg) 1.4 Equivalent Diameter Primary (km) 7.9 26';
+/** L'inclinaison d'un axe équatorial sur l'orbite de la fiche, en radians, au dixième de degré que la fiche écrit. */
+const tiltOf = (pole: [number, number], body: string): number =>
+  Number(obliquityFromPole(pole, CELESTIAL_CONFIG.bodies[body]!).toFixed(1)) *
+  D2R;
+const chironRingPole = (): [number, number] => {
+  const { rotation } = ARTICLE_SHAPES.get('chiron')!;
+  return [rotation.poleRaDeg[0]!, rotation.poleDecDeg[0]!];
+};
+
 const ARTICLE_VALUES: Record<
   string,
   Record<string, Partial<Record<FactField, { value: number; quote: string }>>>
@@ -567,6 +586,259 @@ const ARTICLE_VALUES: Record<
       radiusKm: {
         value: 615 / 2,
         quote: 'size for Dysnomia of 615+-6500km, with an albedo',
+      },
+    },
+  },
+  // LES PETITS MONDES CÉLÈBRES ET LEURS LUNES (2026-12-29).
+  'morgado-2021-chariklo': {
+    chariklo: {
+      radiusKm: {
+        value: 124.8,
+        quote: 'volume equivalent radius of 124.8+3.0 -2.3',
+      },
+      rotationPeriod: {
+        value: 7.004,
+        quote:
+          "Chariklo's rotational period is known and equals 7.004 ± 0.036 (Fornasier et al. 2014)",
+      },
+      axialTilt: {
+        value: tiltOf([151.03, 41.81], 'chariklo'),
+        quote: 'Pole orientation (Dec) +41.81 ± 0.07 deg',
+      },
+    },
+  },
+  'braga-ribas-2023-chiron': {
+    chiron: {
+      radiusKm: {
+        value: 98,
+        quote:
+          'a semi-axis of a = 126 ± 22 km, b = 109 ± 19 km, and c = 68 ± 13 km, implying in a volume-equivalent radius of Rvol= 98 ± 17 km',
+      },
+      rotationPeriod: {
+        value: 5.917813,
+        quote: 'synodic rotation period of P = 5.917813 ± 0.000007 h',
+      },
+    },
+  },
+  'pereira-2025-chiron-rings': {
+    chiron: {
+      axialTilt: {
+        value: tiltOf(chironRingPole(), 'chiron'),
+        quote: 'with a mean pole orientation of = 151 ± 4 and = 20 ± 6',
+      },
+    },
+  },
+  'collyer-2025-salacia': {
+    salacia: {
+      radiusKm: {
+        value: 433,
+        quote: '(866 ± 37 km and 290 ± 21 km, respectively)',
+      },
+      massKg: { value: 4.861e20, quote: SALACIA_MASS },
+      gravity: { value: gravityFromMass(4.861e20, 433), quote: SALACIA_MASS },
+      rotationPeriod: { value: 5.49389 * 24, quote: SALACIA_LOCKED },
+    },
+    actaea: {
+      radiusKm: {
+        value: 145,
+        quote: '(866 ± 37 km and 290 ± 21 km, respectively)',
+      },
+      orbitPeriodDays: {
+        value: 5.49389,
+        quote: 'period of Actaea, 5.49389 ± 0.00001 days (Table 2)',
+      },
+      rotationPeriod: { value: 5.49389 * 24, quote: SALACIA_LOCKED },
+    },
+  },
+  'lellouch-2017-varuna': {
+    varuna: {
+      radiusKm: {
+        value: 334,
+        quote: '(668+154 -86 km, Lellouch et al., 2013)',
+      },
+    },
+  },
+  'fernandez-valenzuela-2019-varuna': {
+    varuna: {
+      rotationPeriod: {
+        value: 6.34358,
+        quote: 'a period of 6.34358 ± 0.00005 h',
+      },
+    },
+  },
+  'kilic-2026-ixion': {
+    ixion: {
+      radiusKm: { value: 348.39, quote: 'Requiv = ab = 348.39-4.43' },
+    },
+  },
+  'souami-2020-varda': {
+    varda: {
+      radiusKm: {
+        value: 370,
+        quote:
+          'area-equivalent radius Requiv = (370 ± 7) km and geometric albedo pv = 0.099 ± 0.002',
+      },
+    },
+  },
+  'proudfoot-2026-varda': {
+    varda: {
+      massKg: { value: 2.675e20, quote: 'Msys 267.5-4.8 +4.9' },
+      gravity: {
+        value: gravityFromMass(2.675e20, 370),
+        quote: 'Msys 267.5-4.8 +4.9',
+      },
+    },
+    ilmare: {
+      radiusKm: {
+        value: Number((370 / 1.95).toFixed(1)),
+        quote: 'of 1.95 (W. M.',
+      },
+      distanceAU: { value: 4815 / KM_PER_AU, quote: 'a 4815-29 +29' },
+      orbitPeriodDays: {
+        value: 5.750824,
+        quote: 'Porb 5.750824-0.000016 +0.000016',
+      },
+    },
+  },
+  'sharkey-2026-kamooalewa': {
+    kamooalewa: {
+      radiusKm: {
+        value: 0.009,
+        quote:
+          'find a mean diameter of D = 18 ± 2m and best-fit visible albedo pV = 0.59-0.17 +0.25',
+      },
+      rotationPeriod: {
+        value: 27.9 / 60,
+        quote: 'we find a period of 27.900-0.003 +0.002 minutes',
+      },
+    },
+  },
+  'jpl-radar-toutatis': {
+    toutatis: {
+      radiusKm: {
+        value: modelRadius('toutatis', 3),
+        quote:
+          "The asteroid's maximum extents along the principal axes are (1.92, 2.29, 4.60)",
+      },
+    },
+  },
+  'marchis-2021-kleopatra': {
+    kleopatra: {
+      massKg: {
+        value: 2.97e18,
+        quote: 'km and mass (2.97 ± 0.32) × 1018 kg',
+      },
+      gravity: {
+        value: gravityFromMass(2.97e18, 62.0),
+        quote: 'km and mass (2.97 ± 0.32) × 1018 kg',
+      },
+    },
+  },
+  'broz-2021-kleopatra': {
+    alexhelios: {
+      distanceAU: { value: 655 / KM_PER_AU, quote: KLEOPATRA_AXES },
+    },
+    cleoselene: {
+      distanceAU: { value: 499 / KM_PER_AU, quote: KLEOPATRA_AXES },
+    },
+  },
+  'broz-2022-kleopatra': {
+    alexhelios: {
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.alexhelios.siderealPeriodDays,
+        quote: 'by a factor of approximately 1.02246',
+      },
+    },
+    cleoselene: {
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.cleoselene.siderealPeriodDays,
+        quote:
+          'These mean keplerian periods are different from osculating periods',
+      },
+    },
+  },
+  'descamps-2011-kleopatra': {
+    alexhelios: { radiusKm: { value: 4.45, quote: KLEOPATRA_MOONS } },
+    cleoselene: { radiusKm: { value: 3.45, quote: KLEOPATRA_MOONS } },
+  },
+  'berthier-2014-sylvia': {
+    sylvia: {
+      massKg: {
+        value: 1.476e19,
+        quote: 'MS = 1.476 ± 0.128 1019 kg from Romulus',
+      },
+      gravity: {
+        value: gravityFromMass(1.476e19, 138.5),
+        quote: 'MS = 1.476 ± 0.128 1019 kg from Romulus',
+      },
+    },
+    romulus: {
+      radiusKm: {
+        value: 11.55,
+        quote: 'a surface-area equivalent diameter DS = 23.1 ± 0.7 km',
+      },
+      distanceAU: {
+        value: 1351.7 / KM_PER_AU,
+        quote: '684.4 ± 109.7 1351.7 ± 151.0',
+      },
+      orbitPeriodDays: {
+        value: 3.641191,
+        quote: '1.356654 ± 5.9 × 10-5 3.641191 ± 1.98 × 10-4',
+      },
+    },
+    remus: {
+      radiusKm: {
+        value: 3.5,
+        quote: 'with a diameter respectively estimated to 7 km and 18 km',
+      },
+      distanceAU: {
+        value: 684.4 / KM_PER_AU,
+        quote: '684.4 ± 109.7 1351.7 ± 151.0',
+      },
+      orbitPeriodDays: {
+        value: 1.356654,
+        quote: '1.356654 ± 5.9 × 10-5 3.641191 ± 1.98 × 10-4',
+      },
+    },
+  },
+  'marchis-2010-eugenia': {
+    eugenia: {
+      // La masse du Soleil de l'UAI (GM nominal, G de CODATA 2018), arrondie à quatre chiffres comme la fiche.
+      massKg: {
+        value: Number((2.83e-12 * (1.3271244e20 / 6.6743e-11)).toPrecision(4)),
+        quote: 'the mass of Eugenia (2.83E-12',
+      },
+      gravity: {
+        value: gravityFromMass(5.627e18, 94.0),
+        quote: 'the mass of Eugenia (2.83E-12',
+      },
+    },
+    'petit-prince': {
+      radiusKm: { value: 3.5, quote: PETIT_PRINCE },
+      distanceAU: { value: 1165 / KM_PER_AU, quote: PETIT_PRINCE },
+      // Un tour, en jours : l'article publie la vitesse, en radians par jour.
+      orbitPeriodDays: {
+        value: Number(((2 * Math.PI) / 1.3322).toFixed(4)),
+        quote: 'Mean motion 1.3322 3.5047',
+      },
+    },
+  },
+  'marchis-2014-hektor': {
+    hektor: {
+      massKg: { value: 7.9e18, quote: HEKTOR_MASS },
+      gravity: {
+        value: gravityFromMass(7.9e18, 87.5),
+        quote: HEKTOR_MASS,
+      },
+    },
+    skamandrios: {
+      radiusKm: {
+        value: 6,
+        quote: 'we estimate the moon to have a diameter of 12 ± 3 km',
+      },
+      orbitPeriodDays: {
+        value: 2.9651,
+        quote: 'Period (days) 623.5 0.0003 2.9651',
       },
     },
   },
@@ -939,6 +1211,8 @@ const naif = snapshot.naifRotation as unknown as {
       kernel?: string;
       /** Le modèle de DAMIT d'où vient cette rotation, quand elle ne vient d'aucun noyau. */
       damitModel?: number;
+      /** La taille mesurée avec ce modèle ; `null` pour une forme sans échelle. */
+      damitDiameterKm?: { value: number; sigma: number } | null;
       rotation: {
         poleRaDeg: number[];
         poleDecDeg: number[];
@@ -1492,10 +1766,12 @@ function expected(
     }
     case 'damit': {
       // Le modèle de rotation publié avec le modèle de forme que la scène dessine.
-      const { damitModel, rotation } =
+      const { damitModel, damitDiameterKm, rotation } =
         naif.bodies[name] ?? fail('corps absent du relevé DAMIT');
       if (!p.citation?.startsWith(`DAMIT ${damitModel}, `))
         fail('un autre modèle');
+      if (field === 'radiusKm')
+        return { values: [damitDiameterKm!.value / 2], tolerance: 1e-9 };
       if (field === 'rotationPeriod')
         return {
           values: [(360 / rotation!.pmRateDegPerDay) * 24],
@@ -2025,6 +2301,14 @@ describe('raisons rédigées : confrontées à leur source', () => {
         continue;
       }
       if (sbdb[name]) {
+        if (name === 'toutatis') {
+          // Il culbute : la SBDB range sous « rotation » la plus longue de ses deux périodes, 7,4 jours dans l'article qui les sépare.
+          expect(
+            snapshot.articles['jpl-radar-toutatis'].verifiedQuotes
+          ).toContain('rotation about the long axis) and 7.4 days');
+          expect(sbdb[name].rotationHours!.value / 24).toBeCloseTo(7.4, 0);
+          continue;
+        }
         expect(
           sbdb[name].rotationHours,
           `${name} : la SBDB publie une rotation`

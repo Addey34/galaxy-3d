@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "chariklo",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Morgado et al. 2021, onze occultations de 2013 à 2020"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Chariklo",
+      "fr": "Chariclo",
+      "es": "Cariclo",
+      "pt-BR": "Cáriclo"
+    },
+    "a": 15.73872237505407,
+    "e": 0.170364271272264,
+    "iDeg": 23.43078129441398,
+    "omDeg": 300.4757051982049,
+    "wDeg": 241.2174017696107,
+    "maDeg": 127.6056282526335,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd9b48f",
+    "fallbackColor": "0x484848",
+    "ring": {
+      "bodyName": "chariklo-ring",
+      "innerRadius": 3.0449,
+      "outerRadius": 3.2292,
+      "profile": "chariklo"
+    },
+    "description": {
+      "en": "The first small world found to have rings. On 3 June 2013 it passed in front of a star, and the star also blinked just before and just after: two narrow rings circle it, 386 and 400 kilometres from its centre. It is the largest known centaur, one of the worlds that travel between the giant planets, here between Saturn and Uranus.",
+      "fr": "Le premier petit monde auquel on a trouvé des anneaux. Le 3 juin 2013, il est passé devant une étoile, et l’étoile a aussi cligné juste avant et juste après : deux anneaux étroits l’entourent, à 386 et 400 kilomètres de son centre. C’est le plus grand centaure connu, un de ces mondes qui voyagent entre les planètes géantes, ici entre Saturne et Uranus.",
+      "es": "El primer mundo pequeño en el que se hallaron anillos. El 3 de junio de 2013 pasó por delante de una estrella, y la estrella también parpadeó justo antes y justo después: lo rodean dos anillos estrechos, a 386 y 400 kilómetros de su centro. Es el mayor centauro conocido, uno de esos mundos que viajan entre los planetas gigantes, aquí entre Saturno y Urano.",
+      "pt-BR": "O primeiro mundo pequeno em que se encontraram anéis. Em 3 de junho de 2013, ele passou na frente de uma estrela, e a estrela também piscou logo antes e logo depois: dois anéis estreitos o cercam, a 386 e 400 quilômetros do seu centro. É o maior centauro conhecido, um desses mundos que viajam entre os planetas gigantes, aqui entre Saturno e Urano."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/10199_Chariklo",
+      "fr": "https://fr.wikipedia.org/wiki/(10199)_Chariclo",
+      "es": "https://es.wikipedia.org/wiki/(10199)_Cariclo",
+      "pt-BR": "https://pt.wikipedia.org/wiki/10199_C%C3%A1riclo"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 124.8,
+      "source": "morgado-2021-chariklo",
+      "method": "derived",
+      "uncertainty": 3,
+      "detail": "volumetricRadius"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 57.8,
+      "source": "morgado-2021-chariklo",
+      "method": "derived",
+      "detail": "obliquityFromPole"
+    },
+    "rotationPeriod": {
+      "value": 7.004,
+      "source": "morgado-2021-chariklo",
+      "method": "measured",
+      "uncertainty": 0.036
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (10199;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

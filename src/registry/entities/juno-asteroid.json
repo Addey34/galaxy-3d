@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "juno-asteroid",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Juno (asteroid)",
+      "fr": "Junon",
+      "es": "Juno (asteroide)",
+      "pt-BR": "Juno (asteroide)"
+    },
+    "a": 2.670924370480744,
+    "e": 0.2557957564165788,
+    "iDeg": 12.98607171806189,
+    "omDeg": 169.8179547672785,
+    "wDeg": 247.8861300299952,
+    "maDeg": 226.8455238115883,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xc9a15a",
+    "fallbackColor": "0x7f7f7f",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.2,
+      "albedo": 0.214,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.214 +/- 0.026",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE and ALMA images and light curves, ADAM shape model by Viikinkoski et al. 2015 (A&A 581, L3), DAMIT model 786 (CC BY 4.0), used at its full 1,800 facets.",
+        "fr": "Images ESO VLT/SPHERE et ALMA et courbes de lumière, modèle de forme ADAM de Viikinkoski et al. 2015 (A&A 581, L3), modèle DAMIT 786 (CC BY 4.0), employé avec ses 1 800 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y ALMA y curvas de luz, modelo de forma ADAM de Viikinkoski et al. 2015 (A&A 581, L3), modelo DAMIT 786 (CC BY 4.0), usado con sus 1800 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e ALMA e curvas de luz, modelo de forma ADAM de Viikinkoski et al. 2015 (A&A 581, L3), modelo DAMIT 786 (CC BY 4.0), usado com as suas 1800 facetas completas."
+      }
+    },
+    "description": {
+      "en": "The third asteroid ever found, by Karl Harding in 1804, after Ceres and Pallas. For decades it was listed among the planets. It is about 250 kilometres across, and its outline is not round: a large hollow marks one side.",
+      "fr": "Le troisième astéroïde jamais découvert, par Karl Harding en 1804, après Cérès et Pallas. Pendant des décennies il a figuré dans la liste des planètes. Il mesure environ 250 kilomètres, et son contour n’est pas rond : un grand creux marque un de ses côtés.",
+      "es": "El tercer asteroide jamás descubierto, por Karl Harding en 1804, después de Ceres y Palas. Durante décadas figuró en la lista de los planetas. Mide unos 250 kilómetros y su contorno no es redondo: un gran hueco marca uno de sus lados.",
+      "pt-BR": "O terceiro asteroide já descoberto, por Karl Harding em 1804, depois de Ceres e Palas. Durante décadas figurou na lista dos planetas. Mede cerca de 250 quilômetros e o seu contorno não é redondo: um grande côncavo marca um dos seus lados."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/3_Juno",
+      "fr": "https://fr.wikipedia.org/wiki/(3)_Junon",
+      "es": "https://es.wikipedia.org/wiki/(3)_Juno",
+      "pt-BR": "https://pt.wikipedia.org/wiki/3_Juno"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 248
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 2.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 786, Viikinkoski et al. (2015)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 57.8,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 786, Viikinkoski et al. (2015)"
+    },
+    "rotationPeriod": {
+      "value": 7.20953,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 786, Viikinkoski et al. (2015)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (3;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique de la SBDB, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

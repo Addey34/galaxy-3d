@@ -65,6 +65,15 @@ interface PreciseState {
 export const drawnPeriodDays = (cfg: CelestialBodyConfig): number | undefined =>
   cfg.realData?.orbitPeriodDays ?? cfg.relativeOrbitalElements?.periodDays;
 
+/**
+ * Combien de fois plus de points pour une orbite très étirée. Au périhélie, un pas égal d'anomalie excentrique tourne de
+ * √((1 + e) / (1 − e)) fois plus : 8 pour Halley, que la ligne ordinaire tient, 20 pour Hale-Bopp, qui y perdait 14 degrés d'un coup.
+ */
+function lineRefinement(cfg: CelestialBodyConfig): number {
+  const e = cfg.orbitalElements?.eccentricity ?? 0;
+  return e < 1 ? Math.ceil(Math.sqrt((1 + e) / (1 - e)) / 14) : 1;
+}
+
 export class OrbitPathBuilder {
   constructor(
     private readonly positions: BodyPositionResolver,
@@ -307,9 +316,9 @@ export class OrbitPathBuilder {
     _name: string,
     cfg: CelestialBodyConfig,
     _date: Date,
-    nPoints = this.scale.mode === 'explo'
+    nPoints = (this.scale.mode === 'explo'
       ? EXPLO_ORBIT_SAMPLE_COUNT
-      : ORBIT_SAMPLE_COUNT
+      : ORBIT_SAMPLE_COUNT) * lineRefinement(cfg)
   ): Float32Array | null {
     if (this.scale.mode === 'explo') {
       const periodDays = drawnPeriodDays(cfg);

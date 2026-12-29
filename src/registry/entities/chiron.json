@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "chiron",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Braga-Ribas et al. 2023, occultations de 2018 et 2019"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Chiron",
+      "fr": "Chiron",
+      "es": "Quirón",
+      "pt-BR": "Quíron"
+    },
+    "a": 13.69063630551406,
+    "e": 0.3791382998844025,
+    "iDeg": 6.926927670135334,
+    "omDeg": 209.2978430100459,
+    "wDeg": 339.2594953800244,
+    "maDeg": 213.6369351296485,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x8fb7c9",
+    "fallbackColor": "0x4e4e4e",
+    "ring": {
+      "bodyName": "chiron-ring",
+      "innerRadius": 1.9898,
+      "outerRadius": 8.2143,
+      "profile": "chiron"
+    },
+    "description": {
+      "en": "A centaur discovered in 1977, whose path goes from inside the orbit of Saturn to near that of Uranus. At times it wraps itself in a haze like a comet. On 10 September 2023 a star it hid showed three narrow rings, 273, 325 and 438 kilometres from its centre, inside a thin disc of dust. Earlier passages did not show the same rings: they are changing, and may be forming before our eyes.",
+      "fr": "Un centaure découvert en 1977, dont la route va de l’intérieur de l’orbite de Saturne jusqu’aux abords de celle d’Uranus. Il s’entoure parfois d’un voile, comme une comète. Le 10 septembre 2023, une étoile qu’il a cachée a montré trois anneaux étroits, à 273, 325 et 438 kilomètres de son centre, dans un mince disque de poussière. Les passages d’avant ne montraient pas les mêmes anneaux : ils changent, et se forment peut-être sous nos yeux.",
+      "es": "Un centauro descubierto en 1977, cuyo camino va desde el interior de la órbita de Saturno hasta cerca de la de Urano. A veces se envuelve en un velo, como un cometa. El 10 de septiembre de 2023, una estrella que ocultó mostró tres anillos estrechos, a 273, 325 y 438 kilómetros de su centro, dentro de un fino disco de polvo. Los pasos anteriores no mostraban los mismos anillos: están cambiando, y quizá se estén formando ante nuestros ojos.",
+      "pt-BR": "Um centauro descoberto em 1977, cujo caminho vai do interior da órbita de Saturno até perto da de Urano. Às vezes ele se envolve em um véu, como um cometa. Em 10 de setembro de 2023, uma estrela que ele escondeu mostrou três anéis estreitos, a 273, 325 e 438 quilômetros do seu centro, dentro de um fino disco de poeira. As passagens anteriores não mostravam os mesmos anéis: eles mudam, e talvez estejam se formando diante dos nossos olhos."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/2060_Chiron",
+      "fr": "https://fr.wikipedia.org/wiki/(2060)_Chiron",
+      "es": "https://es.wikipedia.org/wiki/(2060)_Quir%C3%B3n",
+      "pt-BR": "https://pt.wikipedia.org/wiki/2060_Qu%C3%ADron"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 98,
+      "source": "braga-ribas-2023-chiron",
+      "method": "derived",
+      "uncertainty": 17,
+      "detail": "volumetricRadius"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 64.2,
+      "source": "pereira-2025-chiron-rings",
+      "method": "derived",
+      "detail": "obliquityFromPole"
+    },
+    "rotationPeriod": {
+      "value": 5.917813,
+      "source": "braga-ribas-2023-chiron",
+      "method": "measured",
+      "uncertainty": 0.000007
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (2060;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

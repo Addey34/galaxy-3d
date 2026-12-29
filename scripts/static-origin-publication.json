@@ -334,6 +334,46 @@
       "path": "assets/textures/pallas/pallas_surface__vlt_sphere_1k.jpg",
       "bytes": 8238,
       "sha256": "86fe6e8d1d081f9e5d6a3c9a700e21a90ca115caa202b29af0dbb27a31fe0f31"
+    },
+    {
+      "path": "assets/models/eugenia/eugenia_shape_1k.glb",
+      "bytes": 15732,
+      "sha256": "dce21dc5833879d821bfe6781c104b51061b821b0aebb75d383d8ce2046f2b61"
+    },
+    {
+      "path": "assets/models/geographos/geographos_shape_1k.glb",
+      "bytes": 38084,
+      "sha256": "4f0f0bedeebc460529b41a164b817f09c5c7e6c190c5472b743a7e4d80092a65"
+    },
+    {
+      "path": "assets/models/hektor/hektor_shape_1k.glb",
+      "bytes": 38024,
+      "sha256": "bd9d3a33317996b7cda0f7ae949f57a45773478e0d0b3a4ff8a5cf71ec38c519"
+    },
+    {
+      "path": "assets/models/juno-asteroid/juno-asteroid_shape_1k.glb",
+      "bytes": 33728,
+      "sha256": "9f222f696caad54311cba0b6c24f8eea65db99ed4b70228617019f2c4d93a938"
+    },
+    {
+      "path": "assets/models/kleopatra/kleopatra_shape_1k.glb",
+      "bytes": 22040,
+      "sha256": "ad589b42677b74bb0263dd0fbeb0afda45a95642c5746253df7959c9d1653930"
+    },
+    {
+      "path": "assets/models/phaethon/phaethon_shape_1k.glb",
+      "bytes": 38028,
+      "sha256": "ebd548ad8e0438b11a6b9c4658e2d7add22c3d71af462ca513d51b2c5eb23130"
+    },
+    {
+      "path": "assets/models/sylvia/sylvia_shape_1k.glb",
+      "bytes": 15688,
+      "sha256": "ee0dfa24b449a22d5b2e6fd1face3dcfe8924525bd434d42b1a239b5f6060b68"
+    },
+    {
+      "path": "assets/models/toutatis/toutatis_shape_1k.glb",
+      "bytes": 58844,
+      "sha256": "c4f94d1082e9afb5897d666ede31dc93a3374f571e81ec29ca5759b04985fc03"
     }
   ],
   "retain": [

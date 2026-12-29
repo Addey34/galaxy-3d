@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "encke",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Encke",
+      "fr": "Encke",
+      "es": "Encke",
+      "pt-BR": "Encke"
+    },
+    "a": 2.218008410727175,
+    "e": 0.8472313974636948,
+    "iDeg": 11.34660577676031,
+    "omDeg": 334.016751264658,
+    "wDeg": 187.2808323806745,
+    "maDeg": 239.0873510431677,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0x7fd1b0",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "A comet that comes back every 3.3 years, one of the shortest periods known. At its closest to the Sun it passes inside the orbit of Mercury. The dust it leaves behind gives the Taurids, the slow, bright shooting stars of autumn.",
+      "fr": "Une comète qui revient tous les 3,3 ans, l’une des périodes les plus courtes connues. Au plus près du Soleil, elle passe à l’intérieur de l’orbite de Mercure. La poussière qu’elle laisse derrière elle donne les Taurides, les étoiles filantes lentes et brillantes de l’automne.",
+      "es": "Un cometa que vuelve cada 3,3 años, uno de los períodos más cortos que se conocen. En su punto más cercano al Sol pasa por dentro de la órbita de Mercurio. El polvo que deja atrás da las Táuridas, las estrellas fugaces lentas y brillantes del otoño boreal.",
+      "pt-BR": "Um cometa que volta a cada 3,3 anos, um dos períodos mais curtos conhecidos. No ponto mais próximo do Sol, ele passa por dentro da órbita de Mercúrio. A poeira que deixa para trás dá as Táuridas, as estrelas cadentes lentas e brilhantes de outubro e novembro."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_Encke",
+      "fr": "https://fr.wikipedia.org/wiki/2P/Encke",
+      "es": "https://es.wikipedia.org/wiki/2P%2FEncke",
+      "pt-BR": "https://pt.wikipedia.org/wiki/Cometa_Encke"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 4.8
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Lamy,P.L.;Toth,I.;Fernandez,Y.R.;Weaver,H.A. (2004) Comets II, pp. 223-264"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 11.083,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (90000091;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

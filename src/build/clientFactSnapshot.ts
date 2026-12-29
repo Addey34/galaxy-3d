@@ -37,6 +37,7 @@ type Shape = {
   readonly imaged?: true;
   readonly lightCurve?: true;
   readonly twoLobes?: true;
+  readonly ringed?: true;
   readonly lobesKm?: readonly (readonly number[])[];
   readonly polarExponent?: number;
 };
@@ -113,6 +114,7 @@ export function clientFactSnapshot(
             imaged,
             lightCurve,
             twoLobes,
+            ringed,
             lobesKm,
             polarExponent,
           }) => ({
@@ -123,6 +125,7 @@ export function clientFactSnapshot(
             ...(imaged ? { imaged } : {}),
             ...(lightCurve ? { lightCurve } : {}),
             ...(twoLobes ? { twoLobes } : {}),
+            ...(ringed ? { ringed } : {}),
             ...(lobesKm ? { lobesKm } : {}),
             ...(polarExponent ? { polarExponent } : {}),
             body,

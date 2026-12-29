@@ -34,6 +34,8 @@ export interface ArticleShape {
   readonly imaged?: true;
   /** Jamais visitée : son éclat qui varie et les étoiles qu'elle a cachées donnent ses dimensions, son axe et sa phase (cibles de Lucy). */
   readonly lightCurve?: true;
+  /** Des anneaux donnent son axe (Chariklo, Chiron) ; ni le sens de sa rotation ni la face montrée ne sont publiés. */
+  readonly ringed?: true;
   /** Les images montrent deux lobes, que l'ellipsoïde ne dessine pas (Kerbéros). */
   readonly twoLobes?: true;
   /**

@@ -929,6 +929,12 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Aucune sonde n’a encore vu ce monde. Sa forme est un œuf de {size} km, tiré des variations de son éclat et des étoiles qu’il a cachées. Son axe et la durée de son jour sont connus assez finement pour dire quelle face il montre à une date donnée. Ses creux et ses bosses sont inconnus, donc pas dessinés : Lucy les photographiera.',
   'bi.shapeOrigin.lostPhase':
     'La forme de ce monde vient de 37 étoiles qu’il a cachées entre 2011 et 2025 et des variations de son éclat : un œuf qui tourne en un peu moins de 18 heures. Cette durée n’est pas connue assez finement pour dire quelle face il montre aujourd’hui : celle que vous voyez est arbitraire. Un globe simplement aplati, qui tournerait deux fois plus vite, reste possible.',
+  'bi.shapeOrigin.ringed':
+    'Des étoiles que ce monde a cachées ont donné sa taille et la place de ses anneaux. Il est dessiné en œuf de {size} km, la forme qui s’accorde le mieux avec ces passages, et son axe est supposé être celui de ses anneaux. Le sens de sa rotation et la face qu’il montre à une date donnée ne sont pas connus.',
+  'bi.shapeOrigin.changingRings':
+    'Ses anneaux changent d’une observation à l’autre : ceux-ci sont les valeurs moyennes publiées jusqu’en 2023. Ils sont très minces et sombres, et cette aide d’instrument les éclaircit pour qu’on puisse les voir. Leur clarté n’a pas été mesurée : elle est supposée la même que celle de son sol.',
+  'bi.shapeOrigin.severalRings':
+    'Ses anneaux sont très étroits et très sombres, et l’image les montre ainsi. Cette aide d’instrument les éclaircit pour qu’on puisse les voir.',
   'bi.shapeOrigin.assisted': 'Éclaircir l’anneau ({gain} fois)',
   'bi.shapeOrigin.ring':
     'Son anneau renvoie très peu de lumière, et l’image le montre aussi sombre qu’il l’est. Cette aide d’instrument l’éclaircit pour qu’on puisse le voir.',

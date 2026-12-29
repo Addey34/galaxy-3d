@@ -39,6 +39,14 @@ const resolver = new BodyPositionResolver(
     ['selam', 'dinkinesh'],
     ['queta', 'eurybates'],
     ['dactyl', 'ida'],
+    ['remus', 'sylvia'],
+    ['romulus', 'sylvia'],
+    ['cleoselene', 'kleopatra'],
+    ['alexhelios', 'kleopatra'],
+    ['petit-prince', 'eugenia'],
+    ['skamandrios', 'hektor'],
+    ['actaea', 'salacia'],
+    ['ilmare', 'varda'],
   ]),
   new Map()
 );
@@ -191,6 +199,7 @@ describe.each([
 it.each([
   ['dysnomia', 'eris'],
   ['vanth', 'orcus'],
+  ['actaea', 'salacia'],
 ] as const)(
   '%s est où Horizons la met, à un kilomètre près',
   (name, primary) => {
@@ -719,4 +728,69 @@ describe('Selam, la lune de Dinkinesh', () => {
     // Près d'un demi-tour dans chaque sens : autant dire n'importe où.
     expect(today).toBeGreaterThan(0.35);
   });
+});
+
+/**
+ * LES LUNES DES ASTÉROÏDES CÉLÈBRES ET CELLE DE VARDA (2026-12-29) : l'orbite d'un article, relue ici contre chaque position observée
+ * qu'il publie, par le chemin livré.
+ */
+describe.each([
+  ['remus', 'sylvia', 25, 'Berthier et al. 2014'],
+  ['romulus', 'sylvia', 67, 'Berthier et al. 2014'],
+  ['cleoselene', 'kleopatra', 6, 'Brož et al. 2022'],
+  ['alexhelios', 'kleopatra', 9, 'Brož et al. 2022'],
+  ['petit-prince', 'eugenia', 34, 'Marchis et al. 2010'],
+  ['skamandrios', 'hektor', 13, 'Marchis et al. 2014'],
+  ['ilmare', 'varda', 15, 'Proudfoot et al. 2026'],
+] as const)('%s, la lune de %s', (name, primary, count, article) => {
+  const { elements, gap, published: rows } = published.fixed[name];
+  const cfg = CELESTIAL_CONFIG.bodies[primary]!.satellites![name]!;
+
+  it('porte dans sa fiche les éléments écrits par le générateur, et l’écart mesuré', () => {
+    const e = cfg.relativeOrbitalElements!;
+    const deg = (rad: number): number => Number((rad / DEG).toFixed(4));
+    const turning = e.precession;
+    expect({
+      semiMajorAxisKm: Number((e.semiMajorAxisAU * AU_KM).toFixed(1)),
+      eccentricity: e.eccentricity,
+      inclinationDeg: deg(e.inclinationRad),
+      ascendingNodeDeg: deg(e.ascendingNodeRad),
+      argPericentreDeg: deg(e.argPerihelionRad),
+      meanAnomalyDeg: deg(e.meanAnomalyAtEpochRad),
+      epoch: e.epoch.toISOString(),
+      periodDays: e.periodDays,
+      ...(turning
+        ? {
+            poleLongitudeDeg: deg(turning.poleLongitudeRad),
+            poleLatitudeDeg: deg(turning.poleLatitudeRad),
+            nodeDegPerYear: deg(turning.nodeRadPerYear),
+            periapsisDegPerYear: deg(turning.periapsisRadPerYear),
+          }
+        : {}),
+    }).toEqual(elements);
+    const { from, to, meanKm } = gap;
+    expect(cfg.publishedOrbit).toEqual({ article, from, to, meanKm });
+  });
+
+  it('est où on l’a vue, à l’écart annoncé près', () => {
+    expect(rows).toHaveLength(count);
+    const off = rows.map(({ at, eastArcsec, northArcsec }) => {
+      const seen = inTheSky(name, at, primary, cfg);
+      return Math.hypot(seen.x - eastArcsec, seen.y - northArcsec) * seen.km;
+    });
+    const mean = off.reduce((sum, km) => sum + km, 0) / off.length;
+    expect(Math.abs(mean - gap.meanKm)).toBeLessThan(2 + gap.meanKm * 0.05);
+    // Une orbite lue de travers mettrait la lune n'importe où : ici elle reste à moins d'un dixième de sa distance.
+    expect(mean).toBeLessThan(elements.semiMajorAxisKm * 0.1);
+  });
+});
+
+it('Skamandrios tourne à la distance que donnent la masse et la période de son article, pas à celle qu’il imprime', () => {
+  const { elements } = published.fixed.skamandrios;
+  const mass = CELESTIAL_CONFIG.bodies.hektor!.realData!.massKg!;
+  const axisKm =
+    Math.cbrt(
+      (6.6743e-11 * mass * (2.9651 * 86_400) ** 2) / (4 * Math.PI ** 2)
+    ) / 1000;
+  expect(Math.abs(axisKm / elements.semiMajorAxisKm - 1)).toBeLessThan(0.01);
 });

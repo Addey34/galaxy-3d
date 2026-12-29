@@ -30,6 +30,16 @@
         "anchor": "Most of the planets (including the Earth’s moon) have been known to mankind since ancient times."
       }
     ],
+    "hale-bopp": [
+      {
+        "source": "nasa-science",
+        "url": "https://science.nasa.gov/solar-system/comets/c-1995-o1-hale-bopp/",
+        "form": "day",
+        "day": "1995-07-23",
+        "who": "Alan Hale, Thomas Bopp",
+        "anchor": "was discovered on July 23,1995, by two independent observers, Alan Hale (Cloudcroft, N.M.) and Thomas Bopp (Stanfield, AZ)"
+      }
+    ],
     "halley": [
       {
         "source": "nasa-science",

@@ -53,6 +53,12 @@ const MEASURED_POLE_FRAME: Readonly<Record<string, number>> = {
 };
 
 /**
+ * TOUTATIS CULBUTE (2026-12-29) : il roule autour de sa LONGUEUR en 5,4 jours pendant que celle-ci balaie un tour en 7,4 jours. Il est
+ * dessiné sur la première de ces deux rotations : son Y est donc son grand axe, et non l'axe de plus grande inertie.
+ */
+const LONG_AXIS_ROLLERS: ReadonlySet<string> = new Set(['toutatis']);
+
+/**
  * MODÈLES DE FORME — ce que le contrat doit garantir.
  *
  * Une sphère ne dit rien de vrai d'un corps de quelques centaines de mètres : ce qui fait
@@ -235,7 +241,9 @@ describe('orientation des modèles livrés', () => {
       const maxOffsetDeg = MEASURED_POLE_FRAME[name] ?? MAX_POLE_OFFSET_DEG;
       const angleToY = (axis: [number, number, number]) =>
         (Math.acos(Math.min(1, Math.abs(axis[1]))) * 180) / Math.PI;
-      if (moments[2] / moments[1] >= DEFINED_AXIS_RATIO) {
+      if (LONG_AXIS_ROLLERS.has(name))
+        expect(angleToY(axes[0]), name).toBeLessThan(MAX_POLE_OFFSET_DEG);
+      else if (moments[2] / moments[1] >= DEFINED_AXIS_RATIO) {
         const tiltDeg = angleToY(axes[2]);
         expect(
           tiltDeg,

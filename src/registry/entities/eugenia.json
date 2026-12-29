@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "eugenia",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Eugenia",
+      "fr": "Eugénie",
+      "es": "Eugenia",
+      "pt-BR": "Eugênia"
+    },
+    "a": 2.72199703386664,
+    "e": 0.08200601093189022,
+    "iDeg": 6.606020306972621,
+    "omDeg": 147.5475462557539,
+    "wDeg": 87.27286380535432,
+    "maDeg": 215.574357174338,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x9fa8d6",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.32,
+      "albedo": 0.045,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.045 +/- 0.006",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Hanuš et al. 2017 (A&A 601, A114), DAMIT model 1812 (CC BY 4.0), used at its full 800 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Hanuš et al. 2017 (A&A 601, A114), modèle DAMIT 1812 (CC BY 4.0), employé avec ses 800 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1812 (CC BY 4.0), usado con sus 800 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1812 (CC BY 4.0), usado com as suas 800 facetas completas."
+      }
+    },
+    "satellites": [
+      "petit-prince"
+    ],
+    "description": {
+      "en": "An asteroid about 190 kilometres wide, named after the empress of the French, Eugénie. In 1998 a telescope on the ground found a moon beside it, Petit-Prince, a first for an asteroid. A second, smaller one has been seen since; it has no name yet.",
+      "fr": "Un astéroïde d’environ 190 kilomètres, nommé d’après l’impératrice des Français, Eugénie. En 1998, un télescope au sol a trouvé une lune à côté de lui, Petit-Prince : une première pour un astéroïde. Une seconde, plus petite, a été vue depuis ; elle n’a pas encore de nom.",
+      "es": "Un asteroide de unos 190 kilómetros, llamado así por la emperatriz de los franceses, Eugenia. En 1998 un telescopio en tierra encontró una luna a su lado, Petit-Prince: una primicia para un asteroide. Desde entonces se ha visto otra más pequeña, que aún no tiene nombre.",
+      "pt-BR": "Um asteroide de cerca de 190 quilômetros, batizado em homenagem à imperatriz dos franceses, Eugênia. Em 1998 um telescópio em terra encontrou uma lua ao seu lado, Petit-Prince: algo inédito para um asteroide. Outra, menor, foi vista desde então; ainda não tem nome."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/45_Eugenia",
+      "fr": "https://fr.wikipedia.org/wiki/(45)_Eug%C3%A9nie",
+      "es": "https://es.wikipedia.org/wiki/(45)_Eugenia",
+      "pt-BR": "https://pt.wikipedia.org/wiki/45_Eugenia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 188
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 2,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 1812, Hanuš et al. (2017)"
+    },
+    "massKg": {
+      "value": 5.627e+18,
+      "source": "marchis-2010-eugenia",
+      "method": "measured"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 5.627e+18,
+        "$radiusKm": {
+          "$diameterKm": 188
+        }
+      },
+      "source": "marchis-2010-eugenia",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 2,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 122,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 1812, Hanuš et al. (2017)"
+    },
+    "rotationPeriod": {
+      "value": 5.699152,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 1812, Hanuš et al. (2017)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (45;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique de la SBDB, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

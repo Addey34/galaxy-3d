@@ -5509,6 +5509,8 @@ ait bougé.
 
 **Créer un monde.** `pnpm entity:scaffold <lunes…>` écrit la fiche tardive d'une lune de planète depuis Horizons, les tables du JPL et du NSSDCA et les noyaux du NAIF, avec la raison de ce qui n'est pas publié ; son en-tête dit ce qu'il fait et ce qui reste à relire. `pnpm inventory:gaps --absent` dit quelles lunes et quels engins de la liste d'Horizons manquent encore.
 
+**Créer un petit corps.** `pnpm entity:scaffold --small-bodies <recette.json>` part d'une recette qui ne porte que ce qu'aucune table ne donne (description, couleur, article). La SBDB donne la taille et la rotation, Horizons les éléments et les positions, DAMIT la forme et l'axe. Une forme DAMIT « non calibrée » est mise à l'échelle publiée (Géographos), et l'accélération lente de sa rotation est gardée (`damitRotation`).
+
 ### 4. Le budget compte des groupes EXCLUSIFS
 
 Un visiteur charge **un** dictionnaire et **une** carte de texte. `BOOT_EXCLUSIVE_CHUNK_GROUPS`
@@ -10175,6 +10177,15 @@ Depuis le 2026-12-26, Hauméa n'est plus une boule. Le 21 janvier 2017 elle est 
 
 **Ce qu'on ne sait pas, et que la fiche dit** : le SENS de la rotation. Galaxy suit celui des lunes. La période laisse une incertitude d'environ un degré par an sur la face montrée.
 
+### Chariklo et Chiron, deux petits mondes à anneaux (2026-12-29)
+
+Leur forme et leurs anneaux viennent d'occultations (`CHARIKLO_OCCULTATION`, `CHIRON_OCCULTATION`, comparées au relevé par `articleShapes.test.ts`). `ringed` dit ce qui n'est pas publié : l'axe est supposé être celui des anneaux, ni le sens de la rotation ni la face montrée ne sont connus.
+
+- **Chariklo** : deux anneaux à l'éclat (I/F) publié, comme celui d'Hauméa. Le second n'a qu'une largeur équivalente : il est dessiné large d'un kilomètre, à l'opacité qui la respecte.
+- **Chiron** : trois anneaux et un disque, qui CHANGENT d'une occultation à l'autre. Le milieu des fourchettes publiées est dessiné, et la clarté de la poussière est supposée celle du sol. La fiche le dit.
+- **Pas d'anneau sur leur vignette** (`measured.several`) : trop fins à cette taille.
+- `clientFactSnapshot` choisit champ par champ ce qui part au navigateur : un champ neuf d'une forme s'y ajoute, sinon la fiche affiche la phrase d'un autre cas.
+
 ### Hi'iaka et Namaka, deux lunes qu'Horizons ne sert pas
 
 Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphéméride ; Proudfoot et al. (2024) en joignent une à leur article, une place dans le ciel toutes les huit heures de 2005 à 2036, avec son incertitude. `pnpm moons:published` télécharge cette table et y ajuste l'ellipse que l'application sait propager, en appelant la fonction LIVRÉE (`core/kepler.ts`), si bien que l'écart annoncé est celui de la scène.
@@ -10278,6 +10289,14 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Son orbite pèse Eurybate** : la masse de la fiche d'Eurybate vient du même article.
 - **Sa taille n'est pas mesurée** : 1,2 ± 0,4 km de large si son sol est aussi sombre que celui d'Eurybate (Noll et al. 2020).
 - **Non fait** : Noll et al. (2023) ajoutent une observation de décembre 2021 et la marée du Soleil ; leur table n'a pas pu être lue. Le survol du 11 août 2027 remplacera tout cela.
+
+**Les lunes des astéroïdes célèbres, de Salacie et de Varda** (2026-12-29). Horizons ne sert qu'Actée. Les autres suivent l'orbite de leur article, relue contre chaque position qu'il publie (`scripts/lib/article-orbit-moons.mjs`, `publishedOrbits.test.ts`) ; les écarts sont dans `config/publishedOrbits.json` et sur la page Méthodologie.
+
+- **Eugénie : la table étiquette mal son pôle.** Marchis et al. (2010) le donnent « écliptique ». Lu ainsi, l'orbite de Petit-Prince n'a pas l'inclinaison que l'article imprime ; lu comme équatorial, elle l'a (9,15° calculés, 9,22° imprimés), et DAMIT place l'axe au même endroit. C'est cette lecture qui est retenue.
+- **Le nœud et le péricentre tournent** pour Petit-Prince et Skamandrios : leur astre n'est pas rond. `periodDays` va d'un péricentre au suivant ; `siderealPeriodDays` donne le tour complet par rapport aux étoiles.
+- **Une lune qui tourne à l'envers a une rotation négative** (`$spinPeriodDays`), pour montrer toujours la même face à un astre lui-même à l'envers.
+- **Aujourd'hui, leur place n'est qu'une possibilité** : les dernières observations datent de 2007 à 2024, et la fiche dit que l'écart n'est pas mesuré à la date affichée.
+- **Non fait** : la seconde lune d'Eugénie, sans nom officiel. Un ajustement propre à Galaxy pour Ilmarë n'améliore rien : trois nuits de mesures s'écartent nettement des autres.
 
 **Dactyle, la lune d'Ida** (2026-12-29). Aucun catalogue ne la place : ni Horizons, ni la SBDB, ni les noyaux de Galileo. Galaxy l'a mesurée sur les photos du 28 août 1993, les seules qui la montrent.
 

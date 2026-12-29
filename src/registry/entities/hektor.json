@@ -1,0 +1,118 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "hektor",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Hektor",
+      "fr": "Hector",
+      "es": "Héctor",
+      "pt-BR": "Heitor"
+    },
+    "a": 5.27639452967754,
+    "e": 0.02429955732657458,
+    "iDeg": 18.14801084442722,
+    "omDeg": 342.8028660172585,
+    "wDeg": 180.8064797248586,
+    "maDeg": 12.4463808579892,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xc48a5f",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.68,
+      "albedo": 0.056,
+      "albedoSource": "DAMIT 232, Kaasalainen et al. (2002), 0.056 +/- 0.017",
+      "colourSource": null,
+      "credit": {
+        "en": "Light curves, convex shape model (its hollows are not drawn) by Kaasalainen et al. 2002 (A&A 383, L19), DAMIT model 232 (CC BY 4.0), used at its full 2,040 facets.",
+        "fr": "Courbes de lumière, modèle de forme convexe (ses creux ne sont pas dessinés) de Kaasalainen et al. 2002 (A&A 383, L19), modèle DAMIT 232 (CC BY 4.0), employé avec ses 2 040 facettes.",
+        "es": "Curvas de luz, modelo de forma convexo (sus huecos no están dibujados) de Kaasalainen et al. 2002 (A&A 383, L19), modelo DAMIT 232 (CC BY 4.0), usado con sus 2040 facetas completas.",
+        "pt-BR": "Curvas de luz, modelo de forma convexo (os seus côncavos não são desenhados) de Kaasalainen et al. 2002 (A&A 383, L19), modelo DAMIT 232 (CC BY 4.0), usado com as suas 2040 facetas completas."
+      }
+    },
+    "satellites": [
+      "skamandrios"
+    ],
+    "description": {
+      "en": "The largest of the Trojans, the asteroids that share the orbit of Jupiter. It is very long for its width, perhaps two bodies resting against each other, and it has a small moon, Skamandrios. A hero of Troy, it travels all the same in the camp named after the Greeks, ahead of Jupiter.",
+      "fr": "Le plus grand des troyens, les astéroïdes qui partagent l’orbite de Jupiter. Il est très long pour sa largeur, peut-être deux corps posés l’un contre l’autre, et il a une petite lune, Skamandrios. Héros de Troie, il voyage pourtant dans le camp nommé d’après les Grecs, en avant de Jupiter.",
+      "es": "El mayor de los troyanos, los asteroides que comparten la órbita de Júpiter. Es muy largo para su anchura, quizá dos cuerpos apoyados uno contra otro, y tiene una pequeña luna, Skamandrios. Héroe de Troya, viaja sin embargo en el campo que lleva el nombre de los griegos, por delante de Júpiter.",
+      "pt-BR": "O maior dos troianos, os asteroides que partilham a órbita de Júpiter. É muito comprido para a sua largura, talvez dois corpos encostados um no outro, e tem uma pequena lua, Skamandrios. Herói de Troia, viaja no entanto no campo que leva o nome dos gregos, à frente de Júpiter."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/624_Hektor",
+      "fr": "https://fr.wikipedia.org/wiki/(624)_Hector",
+      "es": "https://es.wikipedia.org/wiki/(624)_H%C3%A9ctor",
+      "pt-BR": "https://pt.wikipedia.org/wiki/624_Hektor"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 175
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 10.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 232, Kaasalainen et al. (2002)"
+    },
+    "massKg": {
+      "value": 7.9e+18,
+      "source": "marchis-2014-hektor",
+      "method": "measured",
+      "uncertainty": 1.4e+18
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 7.9e+18,
+        "$radiusKm": {
+          "$diameterKm": 175
+        }
+      },
+      "source": "marchis-2014-hektor",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 116.6,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 232, Kaasalainen et al. (2002)"
+    },
+    "rotationPeriod": {
+      "value": 6.920509,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 232, Kaasalainen et al. (2002)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (624;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique de la SBDB, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

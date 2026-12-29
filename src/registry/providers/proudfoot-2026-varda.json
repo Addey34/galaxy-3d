@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "proudfoot-2026-varda",
+  "role": "fact-source",
+  "publisher": "Proudfoot et al.",
+  "title": "Triaxial shapes and densities of G!kún||'hòmdímà, Haumea, and Varda from stellar occultations",
+  "url": "https://arxiv.org/abs/2605.28636",
+  "kind": "preprint",
+  "published": "2026-05-27",
+  "accessed": "2026-12-29"
+}

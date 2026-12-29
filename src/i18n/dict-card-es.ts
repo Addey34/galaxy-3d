@@ -928,6 +928,12 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Ninguna sonda ha visto aún este mundo. Su forma es un huevo de {size} km, deducido de las variaciones de su brillo y de las estrellas que ha ocultado. Su eje y la duración de su día se conocen lo bastante bien para saber qué cara muestra en una fecha dada. Sus huecos y relieves se desconocen, así que no se dibujan: Lucy los fotografiará.',
   'bi.shapeOrigin.lostPhase':
     'La forma de este mundo procede de 37 estrellas que ocultó entre 2011 y 2025 y de las variaciones de su brillo: un huevo que gira en algo menos de 18 horas. Esa duración no se conoce con la precisión suficiente para decir qué cara muestra hoy: la que usted ve es arbitraria. Un globo simplemente achatado, que girara el doble de rápido, sigue siendo posible.',
+  'bi.shapeOrigin.ringed':
+    'Las estrellas que este mundo ocultó dieron su tamaño y el lugar de sus anillos. Se dibuja como un huevo de {size} km, la forma que mejor concuerda con esos pasos, y se supone que su eje es el de sus anillos. No se conocen el sentido de su rotación ni la cara que muestra en una fecha dada.',
+  'bi.shapeOrigin.changingRings':
+    'Sus anillos cambian de una observación a otra: estos son los valores medios publicados hasta 2023. Son muy finos y oscuros, y esta ayuda de instrumento los aclara para que se puedan ver. Su claridad no se ha medido: se supone igual a la de su suelo.',
+  'bi.shapeOrigin.severalRings':
+    'Sus anillos son muy estrechos y muy oscuros, y la imagen los muestra así. Esta ayuda de instrumento los aclara para que se puedan ver.',
   'bi.shapeOrigin.assisted': 'Aclarar el anillo ({gain} veces)',
   'bi.shapeOrigin.ring':
     'Su anillo devuelve muy poca luz, y la imagen lo muestra tan oscuro como es. Esta ayuda de instrumento lo aclara para que se pueda ver.',

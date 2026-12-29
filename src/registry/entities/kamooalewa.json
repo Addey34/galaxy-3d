@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "kamooalewa",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "ambiguous-solutions",
+      "source": "DAMIT, tumblers 7 et 8 (Sun et al. 2026), deux solutions sans taille"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Kamoʻoalewa",
+      "fr": "Kamoʻoalewa",
+      "es": "Kamoʻoalewa",
+      "pt-BR": "Kamoʻoalewa"
+    },
+    "a": 1.000797936865371,
+    "e": 0.1023307211348483,
+    "iDeg": 7.802231929594623,
+    "omDeg": 65.64723738077855,
+    "wDeg": 304.4572012459928,
+    "maDeg": 86.68404138169392,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xe0d28a",
+    "fallbackColor": "0xcacaca",
+    "description": {
+      "en": "A rock about 18 metres wide that turns in 28 minutes and seems to tumble. It goes round the Sun in step with the Earth and stays close to it, as if it circled us: a quasi-satellite. The Chinese probe Tianwen-2 reached it in July 2026 and collected its first samples there in December 2026, to bring them back to Earth.",
+      "fr": "Un rocher d’environ 18 mètres de large qui tourne en 28 minutes et semble culbuter. Il fait le tour du Soleil au même rythme que la Terre et reste près d’elle, comme s’il nous tournait autour : un quasi-satellite. La sonde chinoise Tianwen-2 l’a rejoint en juillet 2026 et y a prélevé ses premiers échantillons en décembre 2026, pour les rapporter sur Terre.",
+      "es": "Una roca de unos 18 metros de ancho que gira en 28 minutos y parece dar tumbos. Da la vuelta al Sol al mismo ritmo que la Tierra y se queda cerca de ella, como si nos rodeara: un cuasisatélite. La sonda china Tianwen-2 llegó a ella en julio de 2026 y recogió allí sus primeras muestras en diciembre de 2026, para traerlas a la Tierra.",
+      "pt-BR": "Uma rocha com cerca de 18 metros de largura que gira em 28 minutos e parece cambalear. Ela dá a volta ao Sol no mesmo ritmo da Terra e fica perto dela, como se girasse à nossa volta: um quase-satélite. A sonda chinesa Tianwen-2 chegou a ela em julho de 2026 e recolheu ali as suas primeiras amostras em dezembro de 2026, para trazê-las à Terra."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/469219_Kamo%CA%BBoalewa",
+      "fr": "https://fr.wikipedia.org/wiki/(469219)_Kamo%CA%BBoalewa",
+      "es": "https://es.wikipedia.org/wiki/(469219)_Kamo%CA%BBoalewa",
+      "pt-BR": "https://pt.wikipedia.org/wiki/469219_Kamo%CA%BBoalewa"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 0.018
+      },
+      "source": "sharkey-2026-kamooalewa",
+      "method": "derived",
+      "uncertainty": 0.001,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 0.465,
+      "source": "sharkey-2026-kamooalewa",
+      "method": "measured",
+      "uncertainty": 0.00005
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (469219;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

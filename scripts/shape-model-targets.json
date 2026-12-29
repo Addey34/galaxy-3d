@@ -177,6 +177,14 @@
       "url": "https://pdssbn.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/data/hartley2_2012_plan.tab",
       "dataset": "NASA PDS SBN, DIF-C-HRIV/MRI-5-HARTLEY2-SHAPE-V1.0 (hartley2_2012_plan.tab, latitude, longitude, rayon, drapeau de contrainte 1/2/3, pas de 2 degres)",
       "flags": ["--planetocentric", "--principal"]
-    }
+    },
+    "juno-asteroid": { "cache": ".cache/shapes/juno-asteroid_damit786.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/786/shape.obj", "dataset": "DAMIT, modèle 786 (Viikinkoski et al. (2015))", "flags": [ "--z-up" ] },
+    "kleopatra": { "cache": ".cache/shapes/kleopatra_damit1826.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/1826/shape.obj", "dataset": "DAMIT, modèle 1826 (Hanuš et al. (2017))", "flags": [ "--z-up" ] },
+    "sylvia": { "cache": ".cache/shapes/sylvia_damit719.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/719/shape.obj", "dataset": "DAMIT, modèle 719 (Hanuš et al. (2017))", "flags": [ "--z-up" ] },
+    "eugenia": { "cache": ".cache/shapes/eugenia_damit1812.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/1812/shape.obj", "dataset": "DAMIT, modèle 1812 (Hanuš et al. (2017))", "flags": [ "--z-up" ] },
+    "hektor": { "cache": ".cache/shapes/hektor_damit232.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/232/shape.obj", "dataset": "DAMIT, modèle 232 (Kaasalainen et al. (2002))", "flags": [ "--z-up" ] },
+    "phaethon": { "cache": ".cache/shapes/phaethon_damit4394.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4394/shape.obj", "dataset": "DAMIT, modèle 4394 (Hanuš et al. (2018))", "flags": [ "--z-up" ] },
+    "toutatis": { "cache": ".cache/shapes/toutatis.obj", "url": "https://echo.jpl.nasa.gov/asteroids/shapes/toutatis.obj", "dataset": "NASA/JPL, asteroid radar research, toutatis.obj (Hudson et Ostro 1995)", "flags": [ "--z-up" ] },
+    "geographos": { "cache": ".cache/shapes/geographos_damit270.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/270/shape.obj", "dataset": "DAMIT, modèle 270 (Ďurech et al. (2008))", "flags": [ "--z-up", "--scale=2.0633" ] }
   }
 }

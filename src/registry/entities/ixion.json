@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "ixion",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Ixion",
+      "fr": "Ixion",
+      "es": "Ixion",
+      "pt-BR": "Íxion"
+    },
+    "a": 39.49668404444483,
+    "e": 0.2440494792075133,
+    "iDeg": 19.63016265088413,
+    "omDeg": 71.03051884444515,
+    "wDeg": 299.8635971268493,
+    "maDeg": 295.1381231315206,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xc77d5a",
+    "fallbackColor": "0x5c5c5c",
+    "visualRadius": 0.0547,
+    "description": {
+      "en": "A world of about 700 kilometres that goes round the Sun twice while Neptune goes round three times, exactly like Pluto. Several stars it hid gave its size to within a few kilometres. How long its day lasts is not known.",
+      "fr": "Un monde d’environ 700 kilomètres, qui fait deux fois le tour du Soleil pendant que Neptune en fait trois, exactement comme Pluton. Plusieurs étoiles qu’il a cachées ont donné sa taille à quelques kilomètres près. La durée de son jour n’est pas connue.",
+      "es": "Un mundo de unos 700 kilómetros que da dos vueltas al Sol mientras Neptuno da tres, exactamente como Plutón. Varias estrellas que ocultó dieron su tamaño con unos pocos kilómetros de margen. No se sabe cuánto dura su día.",
+      "pt-BR": "Um mundo de cerca de 700 quilômetros que dá duas voltas ao Sol enquanto Netuno dá três, exatamente como Plutão. Várias estrelas que ele escondeu deram o seu tamanho com poucos quilômetros de margem. Não se sabe quanto dura o seu dia."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/28978_Ixion",
+      "fr": "https://fr.wikipedia.org/wiki/(28978)_Ixion",
+      "es": "https://es.wikipedia.org/wiki/(28978)_Ixion",
+      "pt-BR": "https://pt.wikipedia.org/wiki/28978_%C3%8Dxion"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 348.39,
+      "source": "kilic-2026-ixion",
+      "method": "measured",
+      "uncertainty": 5.37
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-29",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The article that measures its size says its rotation period is not well constrained: its brightness hardly changes.",
+        "fr": "L’article qui mesure sa taille dit que sa période de rotation n’est pas bien établie : son éclat change à peine.",
+        "es": "El artículo que mide su tamaño dice que su período de rotación no está bien establecido: su brillo apenas cambia.",
+        "pt-BR": "O artigo que mede o seu tamanho diz que o seu período de rotação não está bem estabelecido: o seu brilho quase não muda."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (28978;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

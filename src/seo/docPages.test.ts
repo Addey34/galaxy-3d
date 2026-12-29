@@ -321,7 +321,7 @@ describe('résumé de validation publié', () => {
       const served = [...flattenBodies(CELESTIAL_CONFIG).values()].filter(
         (cfg) => cfg.publishedOrbit
       );
-      expect(served).toHaveLength(10);
+      expect(served).toHaveLength(18);
       for (const cfg of served) {
         const { article, meanKm, eclipses, photos } = cfg.publishedOrbit!;
         const km = meanKm.toLocaleString(locale === 'pt-BR' ? 'pt-BR' : locale);

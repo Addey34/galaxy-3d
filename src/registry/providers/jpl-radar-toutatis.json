@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "jpl-radar-toutatis",
+  "role": "fact-source",
+  "publisher": "NASA/JPL",
+  "title": "Asteroid 4179 Toutatis, asteroid radar research",
+  "url": "https://echo.jpl.nasa.gov/asteroids/4179_Toutatis/toutatis.html",
+  "kind": "agency",
+  "accessed": "2026-12-29"
+}

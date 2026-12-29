@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "broz-2021-kleopatra",
+  "role": "fact-source",
+  "publisher": "Brož et al.",
+  "title": "An advanced multipole model for (216) Kleopatra triple system",
+  "url": "https://arxiv.org/abs/2105.09134",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 653, A56",
+  "published": "2021",
+  "doi": "10.1051/0004-6361/202140901",
+  "accessed": "2026-12-29"
+}
