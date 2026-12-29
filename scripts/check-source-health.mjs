@@ -142,6 +142,12 @@ const MARKERS = [
     what: 'page de la NASA',
   },
   {
+    // Lu le 2026-12-29 : une image inconnue rend l'accueil du Photojournal en HTTP 200, sans la phrase qui porte la taille de Dactyle.
+    prefix: 'https://photojournal.jpl.nasa.gov/catalog/PIA00297',
+    marker: () => 'approximately egg-shaped',
+    what: 'légende d’une photo de la NASA',
+  },
+  {
     prefix: 'https://science.nasa.gov/',
     // DÉRIVÉ : le dernier segment du chemin est le sujet de la page.
     marker: (url) => {

@@ -179,6 +179,23 @@ export function rotationLockedTo({ poleRaDeg, poleDecDeg }, elements) {
 }
 
 /**
+ * La même chose pour une orbite très étirée, vue un seul jour (Dactyle) : le grand axe vise le corps central à l'époque même des
+ * éléments, donc à l'anomalie VRAIE. Le reste du tour n'a pas de vérité à respecter.
+ */
+export function rotationFacingAtEpoch(pole, elements) {
+  const { eccentricity: e, meanAnomalyDeg } = elements;
+  let eccentric = meanAnomalyDeg * DEG;
+  for (let i = 0; i < 50; i++)
+    eccentric = meanAnomalyDeg * DEG + e * Math.sin(eccentric);
+  const anomaly =
+    2 * Math.atan(Math.sqrt((1 + e) / (1 - e)) * Math.tan(eccentric / 2));
+  return rotationLockedTo(pole, {
+    ...elements,
+    meanAnomalyDeg: anomaly / DEG,
+  });
+}
+
+/**
  * L'axe et la phase d'un corps qui tourne toujours son grand axe vers son compagnon, quand leur orbite est un fichier de positions
  * (Patrocle et Menoetius). `samples` : le compagnon vu du corps, en écliptique J2000, un échantillon par `stepDays` depuis
  * `startJdTdb`. Le pôle est la normale moyenne de l'orbite, la vitesse la droite qui suit le mieux l'angle du compagnon ; `spreadDeg` est

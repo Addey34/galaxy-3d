@@ -366,6 +366,20 @@ try {
       return [-p.x, -p.y, -p.z];
     },
   });
+  // Dactyle : aucune position publiée non plus. `pnpm pose:spice moon ida-galileo` l'a mesurée sur les photos de Galileo.
+  const { dactyl } = JSON.parse(
+    readFileSync('scripts/moon-sightings.json', 'utf-8')
+  );
+  fixed.dactyl = {
+    source: { photos: 'scripts/moon-sightings.json' },
+    elements: dactyl.elements,
+    siderealPeriodDays: round(dactyl.elements.periodDays, 4),
+    gap: {
+      from: dactyl.sightings[0].at.slice(0, 10),
+      to: dactyl.sightings.at(-1).at.slice(0, 10),
+      meanKm: dactyl.atEpoch.sigmaKm,
+    },
+  };
   for (const [name, { elements, gap }] of Object.entries(fixed))
     console.log(name, JSON.stringify(elements), JSON.stringify(gap));
 

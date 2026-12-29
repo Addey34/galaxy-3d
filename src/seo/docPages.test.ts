@@ -315,19 +315,25 @@ describe('résumé de validation publié', () => {
   });
 
   it.each(['en', 'fr', 'es', 'pt-BR'] as const)(
-    'dit en %s l’écart des lunes des planètes naines, et d’où viennent leurs positions',
+    'dit en %s l’écart des lunes placées d’après un article, et d’où viennent leurs positions',
     (locale) => {
       const { body: html } = methodology.find((p) => p.locale === locale)!;
       const served = [...flattenBodies(CELESTIAL_CONFIG).values()].filter(
         (cfg) => cfg.publishedOrbit
       );
-      expect(served).toHaveLength(8);
+      expect(served).toHaveLength(10);
       for (const cfg of served) {
-        const { article, meanKm, eclipses } = cfg.publishedOrbit!;
+        const { article, meanKm, eclipses, photos } = cfg.publishedOrbit!;
         const km = meanKm.toLocaleString(locale === 'pt-BR' ? 'pt-BR' : locale);
         const named = `${cfg.displayName![locale]} (${km} km)`;
         // Selam n'a pas de positions publiées : sa marge est dans sa propre phrase, pas parmi les écarts moyens.
-        if (eclipses) {
+        if (photos) {
+          // Dactyle non plus : le nombre de photos et la marge sont dans sa phrase.
+          expect(html).not.toContain(named);
+          expect(html).toMatch(
+            new RegExp(`${photos}\\s[^.]*Galileo[^.]*\\. [^.]* ${km}\\s?km`)
+          );
+        } else if (eclipses) {
           expect(html).not.toContain(named);
           expect(html).toMatch(new RegExp(`2024\\)\\. [^.,]* ${km}\\s?km`));
         } else expect(html).toContain(named);

@@ -1320,6 +1320,102 @@
         }
       ]
     },
+    "queta": {
+      "source": {
+        "url": "https://arxiv.org/e-print/2106.02079v1",
+        "table": "eury_arxiv.tex, table 2",
+        "sha256": "27a8b242390dad840ef304be4df9600b608d4f18c4d5523c517b2a41cb833884",
+        "retrieved": "2026-12-29"
+      },
+      "elements": {
+        "semiMajorAxisKm": 2351,
+        "eccentricity": 0.125054,
+        "inclinationDeg": 155.0024,
+        "ascendingNodeDeg": 206.5576,
+        "argPericentreDeg": 36.8763,
+        "meanAnomalyDeg": 275.4361,
+        "epoch": "2020-09-07T12:00:00.000Z",
+        "periodDays": 82.4554106
+      },
+      "siderealPeriodDays": 82.4554,
+      "gap": {
+        "from": "2018-09-12",
+        "to": "2021-02-12",
+        "meanKm": 24,
+        "maxKm": 44,
+        "chiSquare": 16.6
+      },
+      "errors": {
+        "semiMajorAxisKm": 12,
+        "phaseDeg": 1.88,
+        "periodDays": 0.0571
+      },
+      "published": [
+        {
+          "at": "2018-09-12T09:45:00.000Z",
+          "eastArcsec": -0.548,
+          "northArcsec": -0.103,
+          "sigmaArcsec": 0.011,
+          "xi": 1.23
+        },
+        {
+          "at": "2018-09-14T09:26:00.000Z",
+          "eastArcsec": -0.486,
+          "northArcsec": -0.067,
+          "sigmaArcsec": 0.016,
+          "xi": 0.03
+        },
+        {
+          "at": "2020-01-03T07:33:00.000Z",
+          "eastArcsec": -0.405,
+          "northArcsec": -0.408,
+          "sigmaArcsec": 0.005,
+          "xi": 0.7
+        },
+        {
+          "at": "2020-07-19T20:40:00.000Z",
+          "eastArcsec": 0.432,
+          "northArcsec": 0.46,
+          "sigmaArcsec": 0.003,
+          "xi": 1.7
+        },
+        {
+          "at": "2020-10-12T19:08:00.000Z",
+          "eastArcsec": 0.505,
+          "northArcsec": 0.546,
+          "sigmaArcsec": 0.005,
+          "xi": 1.43
+        },
+        {
+          "at": "2020-10-16T15:17:00.000Z",
+          "eastArcsec": 0.439,
+          "northArcsec": 0.487,
+          "sigmaArcsec": 0.015,
+          "xi": 0.57
+        },
+        {
+          "at": "2020-11-24T08:40:00.000Z",
+          "eastArcsec": -0.552,
+          "northArcsec": -0.605,
+          "sigmaArcsec": 0.005,
+          "xi": 1.35
+        },
+        {
+          "at": "2021-02-10T06:34:00.000Z",
+          "eastArcsec": -0.443,
+          "northArcsec": -0.462,
+          "sigmaArcsec": 0.005,
+          "xi": 2.27
+        },
+        {
+          "at": "2021-02-12T15:45:00.000Z",
+          "eastArcsec": -0.437,
+          "northArcsec": -0.476,
+          "sigmaArcsec": 0.004,
+          "xi": 1.5
+        }
+      ]
+    },
     "selam": {
       "source": {
         "url": "https://arxiv.org/e-print/2406.19337v1",
@@ -1347,6 +1443,27 @@
         "semiMajorAxisKm": 0.05,
         "phaseDeg": 2.4,
         "periodDays": 0.001667
+      }
+    },
+    "dactyl": {
+      "source": {
+        "photos": "scripts/moon-sightings.json"
+      },
+      "elements": {
+        "semiMajorAxisKm": 146.998,
+        "eccentricity": 0.446891,
+        "inclinationDeg": 150.7075,
+        "ascendingNodeDeg": 7.4441,
+        "argPericentreDeg": 308.2876,
+        "meanAnomalyDeg": 7.364,
+        "epoch": "1993-08-28T16:38:00.000Z",
+        "periodDays": 2.471526
+      },
+      "siderealPeriodDays": 2.4715,
+      "gap": {
+        "from": "1993-08-28",
+        "to": "1993-08-28",
+        "meanKm": 1.5
       }
     }
   }

@@ -189,6 +189,21 @@
     }
    ]
   },
+  "dactyl": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      1993
+     ],
+     "who": null,
+     "ref": "Belton et al. (1994), IAUC 5948",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=243",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "deimos": {
    "claims": [
     {
@@ -983,6 +998,21 @@
     }
    ]
   },
+  "queta": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2018
+     ],
+     "who": null,
+     "ref": "Noll et al. (2020), MPEC 2020-A113",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3548",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "rhea": {
    "claims": [
     {
@@ -1318,7 +1348,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3548",
    "total": 1,
-   "bytes": 97,
+   "bytes": 112,
    "retrieved": "2026-12-23"
   },
   "gonggong": {
@@ -1339,7 +1369,7 @@
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=243",
    "total": 1,
-   "bytes": 116,
+   "bytes": 132,
    "retrieved": "2026-12-23"
   },
   "jupiter": {

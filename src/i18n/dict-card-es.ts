@@ -14,6 +14,10 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Situada por sus eclipses ({article}): con un margen de {distance} en ese momento',
   'position.error.eclipsesOutside':
     'Situada por sus eclipses de noviembre de {from} ({article}); cada año de distancia añade alrededor de un octavo de vuelta de incertidumbre',
+  'position.error.photos':
+    'Situada a partir de {photos} fotos de {article} del {day}: con un margen de {distance} ese día',
+  'position.error.photosOutside':
+    'Situada a partir de {photos} fotos de {article} del {day}. Su lugar en otra fecha no se conoce: este es solo una posibilidad',
   'position.offset':
     'Es decir, {times} veces su diámetro: en esta fecha, el cuerpo se dibuja fuera de su lugar real.',
   'position.yearBeforeEra': '{year} a. C.',
@@ -913,6 +917,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'New Horizons fotografió esta luna de lejos en julio de 2015: unas pocas imágenes, insuficientes para hacer su mapa. Se dibuja como un huevo de {size} km, el tamaño medido, sobre el eje medido, conocido con unos 10 grados de margen. La duración de su día no se conoce con la precisión suficiente para decir qué cara muestra hoy: la que usted ve es arbitraria.',
   'bi.shapeOrigin.twoLobes':
     'Las imágenes muestran dos lóbulos pegados, que no se dibujan.',
+  'bi.shapeOrigin.closeUp':
+    'Galileo fotografió esta luna el {date}. Se dibuja como un huevo de {size} km, el tamaño que publica la NASA, con su eje largo apuntando a Ida. Es una suposición: la foto más cercana lo permite, sin demostrarlo. Sus cráteres no se dibujan.',
   'bi.shapeOrigin.lobes':
     'Dos cuerpos que se tocan, de {near} y {far} m, dibujados con las dimensiones que el equipo de la misión leyó en las fotos tomadas por Lucy el {date}, con un margen del 10 %. El lugar donde se tocan estaba en sombra: no se conoce el grosor del cuello. Como nuestra Luna, siempre muestra el mismo lado al mundo que rodea.',
   'bi.shapeOrigin.top':

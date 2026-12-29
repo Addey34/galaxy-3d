@@ -232,6 +232,8 @@ export interface BodyPage extends LandingPage {
   displayName: string;
   /** L'article dont vient l'orbite, quand ce n'est pas le JPL (`articleOrbitOf`). */
   article?: string;
+  /** Sa place vient de photos de la sonde `article`, pas d'un article (Dactyle, `publishedOrbit.photos`). */
+  photos?: true;
   summary: string;
   facts: BodyFact[];
   /** Sources primaires des faits, dans l'ordre de leurs numéros. */
@@ -824,6 +826,20 @@ const PAGE_TEXT = {
     es: 'Ver {name} en 3D, en una órbita basada en {article}.',
     'pt-BR': 'Veja {name} em 3D, em uma órbita baseada em {article}.',
   },
+  /** Les deux mêmes phrases quand aucun article ne donne la place, et que Galaxy l'a mesurée sur les photos d'une sonde. */
+  placedByPhotos: {
+    en: 'The view places {name} on an orbit measured by Galaxy on pictures taken by {article}, not on NASA/JPL ephemeris data; its card says when that place is known, and when it is only a possibility.',
+    fr: 'La vue place {name} sur une orbite que Galaxy a mesurée sur des photos de {article}, et non d’après les éphémérides NASA/JPL ; sa fiche dit quand cette place est connue, et quand elle n’est qu’une possibilité.',
+    es: 'La vista sitúa a {name} en una órbita que Galaxy midió en fotos de {article}, no en las efemérides NASA/JPL; su ficha dice cuándo se conoce ese lugar y cuándo es solo una posibilidad.',
+    'pt-BR':
+      'A vista coloca {name} em uma órbita que a Galaxy mediu em fotos da {article}, e não nas efemérides NASA/JPL; a sua ficha diz quando esse lugar é conhecido e quando é só uma possibilidade.',
+  },
+  photosCallToAction: {
+    en: 'See {name} in 3D, on an orbit based on pictures by {article}.',
+    fr: 'Voir {name} en 3D, sur une orbite tirée des photos de {article}.',
+    es: 'Ver {name} en 3D, en una órbita basada en fotos de {article}.',
+    'pt-BR': 'Veja {name} em 3D, em uma órbita baseada em fotos da {article}.',
+  },
   /** Ce que la vue permet. */
   intro: {
     en: 'The view opens on {name}; you can travel in time, switch between the educational overview and the true-scale voyage, and compare it with every other body of the solar system.',
@@ -900,12 +916,18 @@ export function bodyLandingPages(
     const displayName = displayOf(name);
     const parent = parentOf.get(name);
     const article = articleOrbitOf(cfg);
+    const photos = cfg.publishedOrbit?.photos !== undefined;
     const title = dict[article ? 'title.articleOrbit' : 'title.body'].replace(
       '{name}',
       displayName
     );
     const invitation = article
-      ? pageText('articleCallToAction', locale, displayName, article)
+      ? pageText(
+          photos ? 'photosCallToAction' : 'articleCallToAction',
+          locale,
+          displayName,
+          article
+        )
       : pageText('callToAction', locale, displayName);
     const description =
       cfg.realData?.description?.[locale] ??
@@ -928,6 +950,7 @@ export function bodyLandingPages(
       body: name,
       locale,
       article,
+      ...(photos ? { photos } : {}),
       title,
       // La phrase d'appel est ajoutée APRÈS la troncature : sinon c'est elle qui se fait
       // couper en plein milieu dans les résultats de recherche, ce qui est exactement
@@ -1051,7 +1074,12 @@ function contentBlock(page: BodyPage): string {
         .join('')}</ul>`
     : '';
   const placed = page.article
-    ? pageText('placedByArticle', page.locale, page.displayName, page.article)
+    ? pageText(
+        page.photos ? 'placedByPhotos' : 'placedByArticle',
+        page.locale,
+        page.displayName,
+        page.article
+      )
     : pageText('placed', page.locale, page.displayName);
   return (
     summary +

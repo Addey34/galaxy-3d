@@ -44,6 +44,9 @@ interface PoseTarget {
     photos: { at: string; row: number; column: number; group: string }[];
   };
   truthFrame?: string;
+  /** La place d'une lune sur les photos (Dactyle, commande `moon`) : une caméra et une recette à part, vérifiées plus bas. */
+  moon?: string;
+  gmKm3S2?: number;
   guard?: { witnesses: string[]; maxErrorDeg: number; maxWitnessRatio: number };
   /** Un corps qui culbute (Hypérion) : une orientation par photo, dans `scripts/tumbler-poses.json`. */
   tumbling?: {
@@ -69,7 +72,8 @@ const recipe = JSON.parse(read('scripts/spice-pose-targets.json')) as {
   >;
 };
 const targets = Object.entries(recipe.targets);
-const withCamera = targets.filter(([, t]) => !t.plate);
+const withCamera = targets.filter(([, t]) => !t.plate && !t.moon);
+const moons = targets.flatMap(([, t]) => (t.moon ? [t] : []));
 const plates = targets.flatMap(([id, t]) =>
   t.plate ? [[id, t.plate] as const] : []
 );
@@ -175,6 +179,21 @@ describe('outil de pose SPICE : la recette contre ce qui est livré', () => {
     const names = t.kernels.map((k) => k.split('/').pop());
     expect(new Set(names).size).toBe(names.length);
     expect(new Set(t.images).size).toBe(t.images.length);
+  });
+
+  it('la place mesurée d’une lune est celle que la recette demande', () => {
+    const measured = JSON.parse(read('scripts/moon-sightings.json')) as Record<
+      string,
+      { gmKm3S2: number; elements: { epoch: string } }
+    >;
+    expect(Object.keys(measured)).toEqual(moons.map((t) => t.moon));
+    for (const t of moons) {
+      const names = t.kernels.map((k) => k.split('/').pop());
+      expect(new Set(names).size).toBe(names.length);
+      expect(measured[t.moon!]!.gmKm3S2).toBe(t.gmKm3S2);
+      const fiche = JSON.parse(read(`src/registry/entities/${t.body}.json`));
+      expect(fiche.elements.satellites).toContain(t.moon);
+    }
   });
 
   it('la rotation mesurée livrée est celle que la recette demande', () => {

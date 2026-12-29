@@ -1206,6 +1206,32 @@
         "witness": { "A": ["N1506", "N1530"], "B": ["N1811", "N1669"] }
       }
     },
+    "ida-galileo": {
+      "$comment": "Dactyle, la lune d'Ida (2026-12-29), pour la commande `moon` seule. Photos de la caméra SSI de Galileo du 28 août 1993, images entières (800 x 800) servies par OPUS (nœud Ring-Moon du PDS). Trajectoire de Galileo près d'Ida : `s970311a.bsp`, solution OD82 ; roulis de la caméra : `gll_plt_rec_1993_tav_v00.bc`, reconstitué, puis `gll_plt_pre_1993_v00.bc`, prédit. `mapRotation` : la rotation de `naifRotation.ida` écrite dans le repère de la carte livrée, nord opposé (`MAP_FRAMES`). `gmKm3S2` : le GM de la fiche d'Ida.",
+      "body": "ida",
+      "moon": "dactyl",
+      "naifBody": "2431010",
+      "spacecraft": "-77",
+      "camera": { "platform": "-77001", "focalPx": 98493.372 },
+      "kernelBase": "https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/",
+      "kernels": [
+        "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+        "spk/s970311a.bsp",
+        "sclk/mk00062a.tsc",
+        "ck/gll_plt_pre_1993_v00.bc",
+        "ck/gll_plt_rec_1993_tav_v00.bc"
+      ],
+      "opusQuery": "target=Ida&instrument=Galileo+SSI",
+      "window": ["1993-08-28T13:40:00", "1993-08-28T16:39:00"],
+      "mapRotation": { "ra": 348.76, "dec": 87.12, "w0": -94.05, "rate": -1864.628007 },
+      "minMatch": 0.8,
+      "reachKm": [25, 110],
+      "glow": [160, 260],
+      "gmKm3S2": 0.00275,
+      "otherGm": [0.0024, 0.0031],
+      "closeUp": { "at": "16:47:49", "radiiKm": [0.8, 0.7, 0.6] },
+      "epoch": "1993-08-28T16:38:00"
+    },
     "pallas-vlt": {
       "$comment": "Pallas vue du VLT (SPHERE/ZIMPOL), figure B.2 de Vernazza et al. 2021 (A&A 654, A56, CC BY 4.0), lue dans le PDF que l'ESO sert avec son communiqué eso2114. Onze photos datées, rangée du haut de chaque époque. Cf. `spice-pose/plate.py`.",
       "body": "pallas",

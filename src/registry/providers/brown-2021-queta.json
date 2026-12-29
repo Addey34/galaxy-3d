@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "brown-2021-queta",
+  "role": "fact-source",
+  "publisher": "Brown et al.",
+  "title": "The Orbit and Density of the Jupiter Trojan Satellite System Eurybates-Queta",
+  "url": "https://arxiv.org/abs/2106.02079",
+  "kind": "preprint",
+  "published": "2021-06-03",
+  "accessed": "2026-12-29"
+}

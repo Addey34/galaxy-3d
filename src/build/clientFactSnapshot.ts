@@ -34,6 +34,7 @@ type Shape = {
   readonly occultation: { readonly seenAt: string };
   readonly assumedPoleOf?: string;
   readonly lockedTo?: string;
+  readonly closeUp?: true;
   readonly periodErrorHours?: number;
   readonly imaged?: true;
   readonly lightCurve?: true;
@@ -99,6 +100,7 @@ export function clientFactSnapshot(snapshot: {
             occultation,
             assumedPoleOf,
             lockedTo,
+            closeUp,
             periodErrorHours,
             imaged,
             lightCurve,
@@ -108,6 +110,7 @@ export function clientFactSnapshot(snapshot: {
           }) => ({
             ...(assumedPoleOf ? { assumedPoleOf } : {}),
             ...(lockedTo ? { lockedTo } : {}),
+            ...(closeUp ? { closeUp } : {}),
             ...(periodErrorHours ? { periodErrorHours } : {}),
             ...(imaged ? { imaged } : {}),
             ...(lightCurve ? { lightCurve } : {}),

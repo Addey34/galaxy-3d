@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "nasa-dactyl",
+  "role": "fact-source",
+  "publisher": "NASA/JPL",
+  "title": "PIA00297: Ida's satellite Dactyl, high-resolution view (Planetary Photojournal)",
+  "url": "https://photojournal.jpl.nasa.gov/catalog/PIA00297",
+  "kind": "agency",
+  "published": "1996",
+  "accessed": "2026-12-29"
+}

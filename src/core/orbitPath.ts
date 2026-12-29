@@ -58,6 +58,13 @@ interface PreciseState {
   velocity: THREE.Vector3;
 }
 
+/**
+ * La durée d'un tour de la ligne : celle que la fiche publie, sinon celle de l'orbite dessinée. Celle de Dactyle n'est pas connue, et
+ * sa fiche le dit, mais la courbe qu'elle suit dans la scène en a une.
+ */
+export const drawnPeriodDays = (cfg: CelestialBodyConfig): number | undefined =>
+  cfg.realData?.orbitPeriodDays ?? cfg.relativeOrbitalElements?.periodDays;
+
 export class OrbitPathBuilder {
   constructor(
     private readonly positions: BodyPositionResolver,
@@ -305,7 +312,7 @@ export class OrbitPathBuilder {
       : ORBIT_SAMPLE_COUNT
   ): Float32Array | null {
     if (this.scale.mode === 'explo') {
-      const periodDays = cfg.realData?.orbitPeriodDays;
+      const periodDays = drawnPeriodDays(cfg);
       if (!periodDays || periodDays <= 0) return null;
 
       const points = new Float32Array((nPoints + 1) * 3);
@@ -346,7 +353,7 @@ export class OrbitPathBuilder {
       points.set(points.subarray(0, 3), nPoints * 3);
       return points;
     }
-    const periodDays = cfg.realData?.orbitPeriodDays;
+    const periodDays = drawnPeriodDays(cfg);
     if (!periodDays || periodDays <= 0) return null;
     const points = new Float32Array((nPoints + 1) * 3);
     const { elementsOnly, osculating, anomaly } = this.lineSource(

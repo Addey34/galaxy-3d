@@ -112,6 +112,8 @@ describe('le relevé des faits côté client (lot 52, piste B)', () => {
         expect(Object.keys(shape).sort()).toEqual([
           ...(shapeOf![i]!.assumedPoleOf ? ['assumedPoleOf'] : []),
           'body',
+          // Une lune photographiée de près (Dactyle) : la fiche dit que son orientation est supposée.
+          ...(shapeOf![i]!.closeUp ? ['closeUp'] : []),
           // Une lune photographiée de loin (Nix) : la fiche dit d'où vient sa forme, et ce que l'ellipsoïde ne montre pas.
           ...(shapeOf![i]!.imaged ? ['imaged'] : []),
           // Une cible que Lucy n'a pas encore vue (Eurybate) : la fiche dit que sa forme vient de son éclat.

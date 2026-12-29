@@ -14,6 +14,10 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Placée par ses éclipses ({article}) : à {distance} près à ce moment-là',
   'position.error.eclipsesOutside':
     'Placée par ses éclipses de novembre {from} ({article}) ; chaque année d’écart ajoute environ un huitième de tour d’incertitude',
+  'position.error.photos':
+    'Placée d’après {photos} photos de {article} du {day} : à {distance} près ce jour-là',
+  'position.error.photosOutside':
+    'Placée d’après {photos} photos de {article} du {day}. Sa place à une autre date n’est pas connue : celle-ci n’est qu’une possibilité',
   'position.offset':
     'Soit {times} fois son diamètre : à cette date, le corps est dessiné hors de sa place réelle.',
   'position.yearBeforeEra': '{year} av. J.-C.',
@@ -914,6 +918,8 @@ export const cardFr: Record<CardMessageKey, string> = {
     'New Horizons a photographié cette lune de loin en juillet 2015 : quelques images, trop peu pour en faire la carte. Elle est dessinée en œuf de {size} km, la taille mesurée, sur l’axe mesuré, connu à 10 degrés près environ. La durée de son jour n’est pas connue assez finement pour dire quelle face elle montre aujourd’hui : celle que vous voyez est arbitraire.',
   'bi.shapeOrigin.twoLobes':
     'Les images montrent deux lobes collés, qui ne sont pas dessinés.',
+  'bi.shapeOrigin.closeUp':
+    'Galileo a photographié cette lune le {date}. Elle est dessinée en œuf de {size} km, la taille que publie la NASA, son grand axe tourné vers Ida. C’est une supposition : la photo la plus proche le permet, sans le prouver. Ses cratères ne sont pas dessinés.',
   'bi.shapeOrigin.lobes':
     'Deux corps qui se touchent, de {near} et {far} m, dessinés aux dimensions que l’équipe de la mission a lues sur les photos prises par Lucy le {date}, à 10 % près. L’endroit où ils se touchent était dans l’ombre : on ne connaît pas l’épaisseur du col. Comme notre Lune, elle montre toujours le même côté au monde dont elle fait le tour.',
   'bi.shapeOrigin.top':

@@ -136,5 +136,7 @@
   "weywot": { "en": "Weywot", "fr": "Weywot", "es": "Weywot", "pt-BR": "Weywot" },
   "mk2": { "en": "MK2", "fr": "MK2", "es": "MK2", "pt-BR": "MK2" },
   "xiangliu": { "en": "Xiangliu", "fr": "Xiangliu", "es": "Xiangliu", "pt-BR": "Xiangliu" },
-  "selam": { "en": "Selam", "fr": "Selam", "es": "Selam", "pt-BR": "Selam" }
+  "selam": { "en": "Selam", "fr": "Selam", "es": "Selam", "pt-BR": "Selam" },
+  "queta": { "en": "Queta", "fr": "Queta", "es": "Queta", "pt-BR": "Queta" },
+  "dactyl": { "en": "Dactyl", "fr": "Dactyle", "es": "Dáctilo", "pt-BR": "Dáctilo" }
 }

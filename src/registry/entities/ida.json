@@ -45,6 +45,9 @@
       "es": "https://es.wikipedia.org/wiki/(243)_Ida",
       "pt-BR": "https://pt.wikipedia.org/wiki/243_Ida"
     },
+    "satellites": [
+      "dactyl"
+    ],
     "surfaceResolutions": [
       "4k",
       "2k",
@@ -118,7 +121,7 @@
     "facts.radiusKm": "Rayon moyen 15,7 km (Thomas et al. 1996, le même travail que le modèle de forme ; le « 32 km » de la SBDB est un diamètre antérieur, arrondi).",
     "facts.axialTilt": "DÉRIVÉE du pôle PDS (Thomas et al. : RA 348,76°, Dec +87,10°, rotation RÉTROGRADE, donc moment cinétique vers RA 168,76°, Dec −87,10°) et de la normale orbitale.",
     "facts.massKg": "GM = 0,00275 km³/s² (SBDB, Belton et al. 1996, mesuré grâce à Dactyle) ÷ G.",
-    "facts.moonCount": "Dactyle, découverte sur les images de Galileo — pas encore dans ce catalogue.",
+    "facts.moonCount": "Dactyle, découverte sur les images de Galileo ; au catalogue depuis le 2026-12-29.",
     "model.extentRatio": "Mesuré sur le fichier : rayon max / rayon équivalent-volume.",
     "model.albedo": "Drapé depuis le 2026-10-05 de la photomosaïque Galileo de Stooke et Nyrtsov : un modèle drapé ne porte plus de couleur cuite."
   }

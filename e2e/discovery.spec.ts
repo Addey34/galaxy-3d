@@ -162,16 +162,18 @@ test('Ida en 1990 puis en 1995 : Dactyl, compté par SBDB, et la note le dit', a
   await expect(block(page).locator('.bi-discovery-next')).toBeHidden();
 });
 
-test('Eurybates en 2010 : une lune sans nom dans la liste, dite par sa désignation', async ({
+test('Neptune en 2015 : une lune sans nom dans la liste, dite par sa désignation', async ({
   page,
 }) => {
-  const [moon] = systemOf('eurybates') as { name: string; years: number[] }[];
-  expect(moon?.name).toMatch(/^S\//);
-  await boot(page, 'eurybates/?date=2010-06-01T12:00:00Z');
+  const next = (systemOf('neptune') as { name: string; years: number[] }[])
+    .filter((moon) => Math.min(...moon.years) > 2015)
+    .sort((a, b) => a.years[0]! - b.years[0]!);
+  expect(next[0]?.name).toMatch(/^S\//);
+  await boot(page, 'neptune/?date=2015-06-01T12:00:00Z');
   const discovery = block(page);
   await expect(discovery).toBeVisible({ timeout: 15_000 });
   await expect(discovery.locator('.bi-discovery-next')).toHaveText(
-    `Next discovery: ${moon!.years[0]} (${moon!.name})`
+    `Next discovery: ${next[0]!.years[0]} (${next[0]!.name})`
   );
 });
 
