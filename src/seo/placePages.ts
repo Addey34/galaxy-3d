@@ -13,6 +13,8 @@
  *   - le nom, le type, le diamètre, le centre, la date d'adoption et la raison du nom sont ceux du
  *     Gazetteer of Planetary Nomenclature ; la raison du nom et la définition du type sont CITÉES
  *     en anglais, mot pour mot, comme les descriptions du PDS sur les pages des missions ;
+ *   - le centre est celui que l'UAI publie, ou la page dit qu'elle n'en publie pas ; quand la place sur le modèle n'est pas connue
+ *     (`unplacedFeatures`), elle n'annonce pas une caméra tournée vers la formation ;
  *   - pour les quatre corps de l'Orbital Data Explorer, les instruments dont une empreinte TOUCHE
  *     la formation (ligne 40.3), pas « ceux qui l'ont étudiée » ;
  *   - ailleurs, les missions qui ont visé le CORPS, dites comme telles : aucune n'est réputée avoir
@@ -26,7 +28,7 @@
  */
 import type { CelestialBodyConfig, CelestialConfig } from '@/types';
 import { flattenBodies } from '@/config/catalog';
-import type { NamedFeature } from '@/core/gazetteer';
+import { unplacedFeatures, type NamedFeature } from '@/core/gazetteer';
 import { INTL_LOCALE, type Locale } from '@/i18n/locales';
 import { bodyPagePath, escapeHtml, trimForMeta } from './bodyLandingPage';
 import {
@@ -134,6 +136,12 @@ const TEXT = {
     'pt-BR':
       '{lat}° {ns}, {lon}° leste (latitude planetocêntrica, longitude leste de 0 a 360°, convenção da UAI)',
   },
+  centreUnpublished: {
+    en: 'The IAU publishes no position for this formation.',
+    fr: 'L’UAI ne publie pas de position pour cette formation.',
+    es: 'La UAI no publica ninguna posición para esta formación.',
+    'pt-BR': 'A UAI não publica nenhuma posição para esta formação.',
+  },
   north: { en: 'N', fr: 'N', es: 'N', 'pt-BR': 'N' },
   south: { en: 'S', fr: 'S', es: 'S', 'pt-BR': 'S' },
   adopted: {
@@ -178,6 +186,13 @@ const TEXT = {
     es: 'Abre su cuerpo en la aplicación, con la cámara orientada hacia {name}.',
     'pt-BR':
       'Abre o seu corpo no aplicativo, com a câmera voltada para {name}.',
+  },
+  openTextUnplaced: {
+    en: 'Opens its body in the application. {name} is not marked on the ground: where it lies on the model is not known.',
+    fr: 'Ouvre son corps dans l’application. {name} n’y est pas marqué au sol : sa place sur le modèle n’est pas connue.',
+    es: 'Abre su cuerpo en la aplicación. {name} no aparece marcado en el suelo: no se conoce su lugar en el modelo.',
+    'pt-BR':
+      'Abre o seu corpo no aplicativo. {name} não aparece marcado no solo: o seu lugar no modelo não é conhecido.',
   },
   sectionObserved: {
     en: 'Observed by',
@@ -395,6 +410,8 @@ interface GreatPlace {
   bodyConfig: CelestialBodyConfig;
   radius: number;
   feature: NamedFeature;
+  /** Sa place sur le modèle livré est connue. */
+  placed: boolean;
 }
 
 /** Tous les grands lieux, dans l'ordre du catalogue puis du plus grand au plus petit. */
@@ -404,11 +421,13 @@ export function allGreatPlaces(inputs: PlacePageInputs): GreatPlace[] {
     const features = inputs.gazetteer.get(body);
     const radius = radiusKm(cfg);
     if (!features || radius === null) continue;
+    const unplaced = unplacedFeatures(features);
     for (const feature of greatPlaces(features, radius))
       out.push({
         body,
         bodyConfig: cfg,
         radius,
+        placed: !unplaced.has(feature),
         feature: {
           ...feature,
           name: decodeEntities(feature.name),
@@ -440,7 +459,8 @@ function placePage(
   inputs: PlacePageInputs,
   locale: Locale
 ): DocPage {
-  const { feature, body, bodyConfig, radius } = place;
+  const { feature, body, bodyConfig, radius, placed } = place;
+  const centre = feature.published ?? (placed ? feature : null);
   const number = (value: number, digits: number) =>
     new Intl.NumberFormat(INTL_LOCALE[locale], {
       maximumFractionDigits: digits,
@@ -468,11 +488,13 @@ function placePage(
       })
     )}</dd>` +
     `<dt>${escapeHtml(TEXT.centre[locale])}</dt><dd>${escapeHtml(
-      fill(TEXT.centreValue[locale], {
-        lat: number(Math.abs(feature.lat), 2),
-        ns: feature.lat < 0 ? TEXT.south[locale] : TEXT.north[locale],
-        lon: number(feature.lon, 2),
-      })
+      centre
+        ? fill(TEXT.centreValue[locale], {
+            lat: number(Math.abs(centre.lat), 2),
+            ns: centre.lat < 0 ? TEXT.south[locale] : TEXT.north[locale],
+            lon: number(centre.lon, 2),
+          })
+        : TEXT.centreUnpublished[locale]
     )}</dd>` +
     (feature.approved
       ? `<dt>${escapeHtml(TEXT.adopted[locale])}</dt><dd>${escapeHtml(adoptionDate(feature.approved, locale))}</dd>`
@@ -486,7 +508,7 @@ function placePage(
 
   const open = `<p><a href="/${bodyPagePath(body, locale)}/?place=${encodeURIComponent(feature.name)}">${escapeHtml(
     TEXT.open[locale]
-  )}</a></p><p>${escapeHtml(fill(TEXT.openText[locale], values))}</p>`;
+  )}</a></p><p>${escapeHtml(fill(TEXT[placed ? 'openText' : 'openTextUnplaced'][locale], values))}</p>`;
 
   const observations = inputs.observations(body, feature.iauId);
   const provider = inputs.observationProvider;

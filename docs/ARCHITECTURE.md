@@ -5876,7 +5876,7 @@ main, et surtout pas une étymologie.
 - **L'index vit dans `src/`, les données dans `public/`**, et ce n'est pas un goût : Vite REFUSE
   qu'un module de l'application importe depuis `public/`. L'application a besoin, AU BUILD, de
   savoir quels corps portent des noms — c'est ce qui lui évite de demander quoi que ce soit au
-  démarrage — et pas des formations elles-mêmes. 2 729 octets entrent dans le bundle, 3 174 028 sont
+  démarrage — et pas des formations elles-mêmes. L'index seul entre dans le bundle, les noms sont
   servis à l'approche, sous 8 rayons apparents, comme les tuiles de surface. Depuis le 2026-12-28 le CODE qui écrit ces noms
   (`ui/gazetteerOverlay`) arrive au même moment : `ui/gazetteerOnDemand` tient sa place au démarrage.
 - **L'UAI publie parfois DEUX FOIS la même formation**, sous le même lien de fiche et sans champ
@@ -5907,6 +5907,11 @@ s'enfonçaient. Le rayon se lit sur le maillage affiché (`core/meshRadius.ts`),
 éloigné que la direction traverse, et se garde en mémoire jusqu'au changement de niveau du modèle. Tenu par
 `components/celestial/modelGround.test.ts`, contre le lancer de rayon de Three.js. Et deux noms que l'UAI laisse à 0°, 0° sur un même corps
 (les deux lobes de Donaldjohanson, deux taches de Nix) n'y sont pas localisés : on ne les écrit pas au sol, la fiche les garde.
+
+**Des noms sans place (2026-12-29).** L'UAI nomme des cratères de Janus, d'Épiméthée et de Puck, et tout Arrokoth et Sélam, sans publier où
+ils sont : ils restent dans la fiche, la recherche et leur page, qui dit qu'aucune position n'est publiée. Les deux cratères de Dactyle ont
+une position, mais Dactyle est dessiné dans une orientation supposée : même traitement (`SUPPOSED_ORIENTATION`, `scripts/lib/measured-places.mjs`).
+`gazetteer:generate --only a,b` lit les fichiers nommés sans passer par la page de l'UAI, puis `--offline` refait l'index depuis le cache.
 
 **Ce que le navigateur a trouvé et que le code ne montrait pas** : une adresse d'actif RELATIVE
 résout contre le CHEMIN du corps (`/moon/assets/gazetteer/moon.json`, 404), et le témoin
@@ -6096,7 +6101,7 @@ sont pas allégées. `core/registryText.ts` traverse maintenant une `Map`, et de
 
 ## Les noms de la Terre viennent de Natural Earth (lot 53)
 
-L'UAI ne nomme pas la Terre : le gazetteer donne ses formations à 44 corps et aucune à la Terre,
+L'UAI ne nomme pas la Terre : le gazetteer donne ses formations aux autres corps et aucune à la Terre,
 seul corps majeur qui n'affichait aucun nom. Ses noms viennent de **Natural Earth**, en domaine
 public (« No permission is needed to use Natural Earth. Crediting the authors is unnecessary. »,
 naturalearthdata.com/about/terms-of-use, lu le 2026-10-16), dont les traductions sont celles de
