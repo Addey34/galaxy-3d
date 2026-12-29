@@ -67,14 +67,21 @@ export function physicalParameters(html) {
   return { columns: rows.find((cells) => cells.length >= 6) ?? [], moons };
 }
 
+/** Deux noms que la table des éléments écrit mal (codes 519 et 558, lus le 2026-12-29) ; ses autres tables les écrivent bien. */
+const MISPRINTED = new Map([
+  ['Magaclite', 'Megaclite'],
+  ['Philophrosyn', 'Philophrosyne'],
+]);
+
 /** Les éléments moyens, par nom de lune. La PREMIÈRE ligne seulement : la page répète certaines lunes plus bas. */
 export function meanElements(html) {
   const moons = new Map();
   for (const cells of tableRows(html)) {
     // Colonnes : ID, planète, satellite, code, éphéméride, repère, époque, a, e, ω, M, i, nœud, P.
-    if (cells.length < 14 || !/^\d+$/.test(cells[3]) || moons.has(cells[2]))
+    const name = MISPRINTED.get(cells[2]) ?? cells[2];
+    if (cells.length < 14 || !/^\d+$/.test(cells[3]) || moons.has(name))
       continue;
-    moons.set(cells[2], {
+    moons.set(name, {
       frame: cells[5],
       epoch: cells[6],
       semiMajorAxisKm: number(cells[7]),

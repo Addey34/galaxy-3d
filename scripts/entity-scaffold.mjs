@@ -210,7 +210,9 @@ function wikipedia(name, parent, firstSeen, { page, titles }) {
   if (
     !page ||
     page.missing ||
-    !new RegExp(`moon of ${planet}`, 'i').test(page.description)
+    !new RegExp(`(moon|satellite) of ${planet}|${planet}'s moons`, 'i').test(
+      page.description
+    )
   )
     throw new Error(
       `${name} : « ${page?.title} » n'est pas l'article d'une lune de ${planet} (${page?.description ?? 'absent'})`

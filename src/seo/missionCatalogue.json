@@ -669,7 +669,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.albiorix",
      "name": "Albiorix",
      "type": "Satellite",
-     "body": null
+     "body": "albiorix"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.anthe",
@@ -687,19 +687,19 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.bebhionn",
      "name": "Bebhionn",
      "type": "Satellite",
-     "body": null
+     "body": "bebhionn"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.bergelmir",
      "name": "Bergelmir",
      "type": "Satellite",
-     "body": null
+     "body": "bergelmir"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.bestla",
      "name": "Bestla",
      "type": "Satellite",
-     "body": null
+     "body": "bestla"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.calypso",
@@ -735,25 +735,25 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.erriapus",
      "name": "Erriapus",
      "type": "Satellite",
-     "body": null
+     "body": "erriapus"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.fornjot",
      "name": "Fornjot",
      "type": "Satellite",
-     "body": null
+     "body": "fornjot"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.greip",
      "name": "Greip",
      "type": "Satellite",
-     "body": null
+     "body": "greip"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.hati",
      "name": "Hati",
      "type": "Satellite",
-     "body": null
+     "body": "hati"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.helene",
@@ -771,7 +771,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.hyrrokkin",
      "name": "Hyrrokkin",
      "type": "Satellite",
-     "body": null
+     "body": "hyrrokkin"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.iapetus",
@@ -783,7 +783,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.ijiraq",
      "name": "Ijiraq",
      "type": "Satellite",
-     "body": null
+     "body": "ijiraq"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.janus",
@@ -795,19 +795,19 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.kari",
      "name": "Kari",
      "type": "Satellite",
-     "body": null
+     "body": "kari"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.kiviuq",
      "name": "Kiviuq",
      "type": "Satellite",
-     "body": null
+     "body": "kiviuq"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.loge",
      "name": "Loge",
      "type": "Satellite",
-     "body": null
+     "body": "loge"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.methone",
@@ -825,19 +825,19 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.mundilfari",
      "name": "Mundilfari",
      "type": "Satellite",
-     "body": null
+     "body": "mundilfari"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.narvi",
      "name": "Narvi",
      "type": "Satellite",
-     "body": null
+     "body": "narvi"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.paaliaq",
      "name": "Paaliaq",
      "type": "Satellite",
-     "body": null
+     "body": "paaliaq"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.pallene",
@@ -885,43 +885,43 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.siarnaq",
      "name": "Siarnaq",
      "type": "Satellite",
-     "body": null
+     "body": "siarnaq"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.skathi",
      "name": "Skathi",
      "type": "Satellite",
-     "body": null
+     "body": "skathi"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.skoll",
      "name": "Skoll",
      "type": "Satellite",
-     "body": null
+     "body": "skoll"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.surtur",
      "name": "Surtur",
      "type": "Satellite",
-     "body": null
+     "body": "surtur"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.suttungr",
      "name": "Suttungr",
      "type": "Satellite",
-     "body": null
+     "body": "suttungr"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.tarqeq",
      "name": "Tarqeq",
      "type": "Satellite",
-     "body": null
+     "body": "tarqeq"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.tarvos",
      "name": "Tarvos",
      "type": "Satellite",
-     "body": null
+     "body": "tarvos"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.telesto",
@@ -939,7 +939,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.thrymr",
      "name": "Thrymr",
      "type": "Satellite",
-     "body": null
+     "body": "thrymr"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.saturn.titan",
@@ -951,7 +951,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.saturn.ymir",
      "name": "Ymir",
      "type": "Satellite",
-     "body": null
+     "body": "ymir"
     },
     {
      "lid": "urn:nasa:pds:context:target:star.alf_vir",
@@ -2350,7 +2350,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.callirrhoe",
      "name": "Callirrhoe",
      "type": "Satellite",
-     "body": null
+     "body": "callirrhoe"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.callisto",
@@ -2362,7 +2362,7 @@
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.elara",
      "name": "Elara",
      "type": "Satellite",
-     "body": null
+     "body": "elara"
     },
     {
      "lid": "urn:nasa:pds:context:target:satellite.jupiter.europa",

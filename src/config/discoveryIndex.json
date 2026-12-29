@@ -68,6 +68,66 @@
     }
    ]
   },
+  "aegir": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "aitne": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "albiorix": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "M. Holman",
+     "ref": "IAUC 7545",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "alvaldi": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T157",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "amalthea": {
    "claims": [
     {
@@ -78,6 +138,36 @@
      ],
      "who": "E.E. Barnard",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "ananke": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1951
+     ],
+     "who": "S.B. Nicholson",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "angrboda": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T128",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -111,6 +201,21 @@
     }
    ]
   },
+  "aoede": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8087",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "apophis": {
    "claims": [
     {
@@ -120,6 +225,21 @@
      "who": "Tholen, D. J.",
      "where": "Kitt Peak",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=99942",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "arche": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2002
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8035",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -167,6 +287,51 @@
     }
    ]
   },
+  "autonoe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "bebhionn": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "beli": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T137",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "belinda": {
    "claims": [
     {
@@ -191,6 +356,36 @@
      "who": "LINEAR",
      "where": "Socorro",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=101955",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "bergelmir": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "bestla": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -238,6 +433,21 @@
     }
    ]
   },
+  "callirrhoe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1999
+     ],
+     "who": "J.V. Scotti, T.B. Spahr, R.S. McMillan, J.A. Larsen, J. Montani, A.E. Gleason, T. Gehrels",
+     "ref": "IAUC 7460",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "callisto": {
    "claims": [
     {
@@ -268,6 +478,36 @@
     }
    ]
   },
+  "carme": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1938
+     ],
+     "who": "S.B. Nicholson",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "carpo": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8125",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "ceres": {
    "claims": [
     {
@@ -277,6 +517,21 @@
      "who": "Piazzi, G.",
      "where": "Palermo",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "chaldene": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -354,6 +609,21 @@
     }
    ]
   },
+  "cyllene": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8116",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "dactyl": {
    "claims": [
     {
@@ -424,6 +694,21 @@
      ],
      "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "dia": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -516,6 +801,51 @@
   "earth": {
    "notApplicable": true
   },
+  "eggther": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T134",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "eirene": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, and J. Kleyna",
+     "ref": "IAUC 8087",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "elara": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1905
+     ],
+     "who": "C.D. Perrine",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "enceladus": {
    "claims": [
     {
@@ -547,6 +877,21 @@
     }
    ]
   },
+  "erinome": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "eris": {
    "claims": [
     {
@@ -569,6 +914,96 @@
      "who": "Witt, G.",
      "where": "Berlin",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=433",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "erriapus": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7539",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "ersa": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2018
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "MPEC 2018-O18",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "euanthe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "eukelade": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8087",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "eupheme": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, and J. Kleyna",
+     "ref": "IAUC 8087",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "euporie": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -601,6 +1036,51 @@
     }
    ]
   },
+  "eurydome": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "farbauti": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "fenrir": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "ferdinand": {
    "claims": [
     {
@@ -611,6 +1091,21 @@
      ],
      "who": "D. Milisavljevic, M. Holman, J.J. Kavelaars, T. Grav",
      "ref": "IAUC 8213",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "fornjot": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -674,6 +1169,36 @@
     }
    ]
   },
+  "geirrod": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T160",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "gerd": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T132",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "giacobini-zinner": {
    "claims": [
     {
@@ -700,6 +1225,36 @@
     }
    ]
   },
+  "greip": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8727",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "gridr": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T126",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "grigg-skjellerup": {
    "claims": [
     {
@@ -709,6 +1264,21 @@
      "who": "Grigg, John",
      "where": "Thames, New Zealand",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=26P",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "gunnlod": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T154",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -750,6 +1320,21 @@
     }
    ]
   },
+  "harpalyke": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "hartley-2": {
    "claims": [
     {
@@ -759,6 +1344,21 @@
      "who": "Hartley, Malcolm",
      "where": "U. K. Schmidt Telescope Unit, Siding Spring",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=103P",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "hati": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8523",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -776,6 +1376,21 @@
     }
    ]
   },
+  "hegemone": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8088",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "helene": {
    "claims": [
     {
@@ -786,6 +1401,51 @@
      ],
      "who": "P. Laques and J. Lecacheux",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "helike": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8087",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "hermippe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "herse": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, and L. Allen",
+     "ref": "IAUC 8116",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -879,6 +1539,21 @@
     }
    ]
   },
+  "hyrrokkin": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8727",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "iapetus": {
    "claims": [
     {
@@ -907,6 +1582,21 @@
     }
    ]
   },
+  "ijiraq": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7521",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "io": {
    "claims": [
     {
@@ -917,6 +1607,36 @@
      ],
      "who": "Galileo",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "iocaste": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "isonoe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -951,6 +1671,21 @@
     }
    ]
   },
+  "jarnsaxa": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8727",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "juliet": {
    "claims": [
     {
@@ -976,6 +1711,66 @@
     }
    ]
   },
+  "kale": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "kallichore": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8089",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "kalyke": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "kari": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8727",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "kerberos": {
    "claims": [
     {
@@ -986,6 +1781,36 @@
      ],
      "who": "M.R. Showalter, D.P. Hamilton, S.A. Stern, H.A. Weaver, A.J. Steffl, L.A. Young",
      "ref": "IAUC 9221",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "kiviuq": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7521",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "kore": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8116",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -1021,6 +1846,21 @@
     }
    ]
   },
+  "leda": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1974
+     ],
+     "who": "C.T. Kowal",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "leucus": {
    "claims": [
     {
@@ -1034,6 +1874,21 @@
     }
    ]
   },
+  "loge": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8727",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "lutetia": {
    "claims": [
     {
@@ -1043,6 +1898,21 @@
      "who": "Goldschmidt, H.",
      "where": "Paris",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=21",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "lysithea": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1938
+     ],
+     "who": "S.B. Nicholson",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1122,6 +1992,21 @@
      "who": "Palisa, J.",
      "where": "Vienna",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=253",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "megaclite": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1226,12 +2111,42 @@
     }
    ]
   },
+  "mneme": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "B. Gladman, L. Allen",
+     "ref": "IAUC 8138",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "moon": {
    "claims": [
     {
      "source": "jpl-planets",
      "form": "ancient",
      "url": "https://ssd.jpl.nasa.gov/planets/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "mundilfari": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7538",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1262,6 +2177,21 @@
      "who": null,
      "ref": "Brown et al. (2005), IAUC 8636",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136108",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "narvi": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, and J. Kleyna",
+     "ref": "IAUC 8116",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1366,6 +2296,21 @@
     }
    ]
   },
+  "orthosie": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "orus": {
    "claims": [
     {
@@ -1375,6 +2320,21 @@
      "who": "Kobayashi, T.",
      "where": "Oizumi",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=21900",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "paaliaq": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7512",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
    ]
@@ -1422,6 +2382,21 @@
     }
    ]
   },
+  "pandia": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2017
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "MPEC 2018-O12",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "pandora": {
    "claims": [
     {
@@ -1432,6 +2407,36 @@
      ],
      "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "pasiphae": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1908
+     ],
+     "who": "P.J. Melotte",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "pasithee": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -1460,6 +2465,21 @@
      ],
      "who": "E. Karkoschka",
      "ref": "IAUC 7171",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "philophrosyne": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, and J. Kleyna",
+     "ref": "IAUC 8116",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -1554,6 +2574,21 @@
      ],
      "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "praxidike": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -1783,6 +2818,96 @@
     }
    ]
   },
+  "siarnaq": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7513",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "sinope": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1914
+     ],
+     "who": "S.B. Nicholson",
+     "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "skathi": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7538",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "skoll": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8727",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "skrymir": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T129",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "sponde": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "steins": {
    "claims": [
     {
@@ -1829,6 +2954,36 @@
   "sun": {
    "notApplicable": true
   },
+  "surtur": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2006
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8727",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "suttungr": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7548",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "sycorax": {
    "claims": [
     {
@@ -1839,6 +2994,51 @@
      ],
      "who": "P.D. Nicholson, B.J. Gladman, J.A. Burns, J.J. Kavelaars",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "tarqeq": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2007
+     ],
+     "who": "S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "IAUC 8836",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "tarvos": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7513",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "taygete": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier",
+     "ref": "IAUC 7555",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -1912,6 +3112,82 @@
      ],
      "who": "Voyager Science Team",
      "ref": "IAU WGPSN",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "thelxinoe": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2003
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "IAUC 8276",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "themisto": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      1975,
+      2000
+     ],
+     "who": "C.T. Kowal, E. Roemer (1975), S.S. Sheppard, D.C. Jewitt, Y.R. Fernandez, G. Magnier (2000)",
+     "ref": "IAUC 7525",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "thiazzi": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2004
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2019-T155",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "thrymr": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7538",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "thyone": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": "S.S. Sheppard, D.C. Jewitt, J. Kleyna",
+     "ref": "MPEC 2002-J54",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
     }
@@ -2017,6 +3293,21 @@
     }
    ]
   },
+  "valetudo": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2016
+     ],
+     "who": "S.S. Sheppard",
+     "ref": "MPEC 2018-O09",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
+  },
   "vanth": {
    "claims": [
     {
@@ -2117,6 +3408,21 @@
      "retrieved": "2026-12-23"
     }
    ]
+  },
+  "ymir": {
+   "claims": [
+    {
+     "source": "jpl-sats",
+     "form": "years",
+     "years": [
+      2000
+     ],
+     "who": "B. Gladman, J. Kavelaars, J.-M. Petit, H. Scholl, M. Holman, B.G. Marsden, P. Nicholson, J.A. Burns",
+     "ref": "IAUC 7512",
+     "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+     "retrieved": "2026-12-23"
+    }
+   ]
   }
  },
  "systems": {
@@ -2173,7 +3479,7 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 115,
-   "bytes": 11384,
+   "bytes": 12190,
    "retrieved": "2026-12-23"
   },
   "makemake": {
@@ -2229,7 +3535,7 @@
    "source": "jpl-sats",
    "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
    "total": 293,
-   "bytes": 41879,
+   "bytes": 42519,
    "retrieved": "2026-12-23"
   },
   "uranus": {
