@@ -18,6 +18,8 @@ Ligne de commande de l'outil de pose (cf. `posekit.py` pour la méthode). Lancé
                                   (cf. `motion.py`)
   stereo <cible survolée>         le relief par stéréo : la forme (.cache/shapes/), les visées ajustées et les témoins dans
                                   scripts/stereo-shapes.json (cf. `stereo.py`)
+  moon   <cible>                  la place d'une lune sur les photos de la sonde qui l'a découverte, écrit scripts/moon-sightings.json
+                                  (cf. `moon.py`)
   map    <cible qui culbute>      sa carte, et le témoin de deux lots de photos indépendants
   fetch | scale | map  <cible à `plate`>  la même chose depuis la planche publiée d'un article (cf. `plate.py`)
 """
@@ -40,6 +42,7 @@ import motion  # noqa: E402
 import plate  # noqa: E402
 import posekit as pk  # noqa: E402
 import stereo  # noqa: E402
+import moon
 import tumbler  # noqa: E402
 
 RECIPE = os.path.join(pk.ROOT, "scripts", "spice-pose-targets.json")
@@ -537,7 +540,7 @@ def cmd_texture(t, a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align", "motion", "scale", "stereo"])
+    p.add_argument("command", choices=["fetch", "search", "guard", "truth", "witness", "map", "texture", "limb", "spin", "align", "motion", "scale", "stereo", "moon"])
     p.add_argument("target")
     p.add_argument("--model")
     p.add_argument("--poles", type=int, default=400)
@@ -563,7 +566,7 @@ def main():
     if "tumbling" in t and a.command in ("align", "motion", "map"):
         {"align": tumbler.cmd_align, "motion": motion.cmd_motion, "map": tumbler.cmd_map}[a.command](t, a)
         return
-    {"fetch": cmd_fetch, "search": cmd_search, "guard": cmd_guard, "truth": cmd_truth, "witness": cmd_witness, "map": cmd_map, "texture": cmd_texture, "limb": cmd_limb, "stereo": stereo.cmd_stereo}[a.command](t, a)
+    {"fetch": cmd_fetch, "search": cmd_search, "guard": cmd_guard, "truth": cmd_truth, "witness": cmd_witness, "map": cmd_map, "texture": cmd_texture, "limb": cmd_limb, "stereo": stereo.cmd_stereo, "moon": moon.cmd_moon}[a.command](t, a)
 
 
 if __name__ == "__main__":
