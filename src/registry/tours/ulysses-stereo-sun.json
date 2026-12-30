@@ -73,8 +73,8 @@
       "text": {
         "en": "15 December 2006, 21:28:02 UTC. Two twins, launched together, use the Moon as a sling, 25 minutes apart. STEREO-A passes nearer, 7,358 km from the centre: it is thrown out ahead of the Earth. STEREO-B, 11,776 km away, comes back once more in January 2007 and leaves the other way.",
         "fr": "15 décembre 2006, 21:28:02 UTC. Deux jumelles, lancées ensemble, se servent de la Lune comme d’une fronde, à 25 minutes d’écart. STEREO-A passe plus près, à 7 358 km du centre : elle est lancée en avant de la Terre. STEREO-B, à 11 776 km, revient une fois encore en janvier 2007 et part dans l’autre sens.",
-        "es": "15 de diciembre de 2006, 21:28:02 UTC. Dos gemelas, lanzadas juntas, usan la Luna como una honda, con 25 minutos de diferencia. STEREO-A pasa más cerca, a 7358 km del centro: sale lanzada por delante de la Tierra. STEREO-B, a 11 776 km, vuelve una vez más en enero de 2007 y parte en el otro sentido.",
-        "pt-BR": "15 de dezembro de 2006, 21:28:02 UTC. Duas gêmeas, lançadas juntas, usam a Lua como um estilingue, com 25 minutos de diferença. A STEREO-A passa mais perto, a 7358 km do centro: é lançada à frente da Terra. A STEREO-B, a 11 776 km, volta mais uma vez em janeiro de 2007 e parte no outro sentido."
+        "es": "15 de diciembre de 2006, 21:28:02 UTC. Dos gemelas, lanzadas juntas, usan la Luna como una honda, con 25 minutos de diferencia. STEREO-A pasa más cerca, a 7 358 km del centro: sale lanzada por delante de la Tierra. STEREO-B, a 11 776 km, vuelve una vez más en enero de 2007 y parte en el otro sentido.",
+        "pt-BR": "15 de dezembro de 2006, 21:28:02 UTC. Duas gêmeas, lançadas juntas, usam a Lua como um estilingue, com 25 minutos de diferença. A STEREO-A passa mais perto, a 7 358 km do centro: é lançada à frente da Terra. A STEREO-B, a 11 776 km, volta mais uma vez em janeiro de 2007 e parte no outro sentido."
       }
     },
     {
@@ -105,7 +105,7 @@
     {
       "kind": "flyTo",
       "body": "earth",
-      "distanceRadii": 60
+      "distanceRadii": 20
     },
     {
       "kind": "caption",

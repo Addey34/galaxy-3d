@@ -19,7 +19,7 @@
     {
       "kind": "jumpToDate",
       "date": {
-        "$date": "2026-06-01T00:00:00Z"
+        "$date": "2026-06-06T06:00:00Z"
       }
     },
     {
@@ -33,8 +33,8 @@
       "text": {
         "en": "Eugenia, 188 km across, seen from the direction of its moon Petit-Prince. In 1998, a telescope on the ground found this moon beside it: a first for an asteroid. Petit-Prince is only about 7 km across and goes round in 4.7 days, 1,165 km away. A second, smaller moon has been seen since.",
         "fr": "Eugénie, 188 km de large, vue depuis la direction de sa lune Petit-Prince. En 1998, un télescope au sol a trouvé cette lune à côté d’elle : une première pour un astéroïde. Petit-Prince ne fait qu’environ 7 km et tourne en 4,7 jours, à 1 165 km. Une seconde lune, plus petite, a été vue depuis.",
-        "es": "Eugenia, de 188 km de ancho, vista desde la dirección de su luna Petit-Prince. En 1998, un telescopio en tierra encontró esta luna a su lado: una primicia para un asteroide. Petit-Prince mide solo unos 7 km y da la vuelta en 4,7 días, a 1165 km. Después se ha visto una segunda luna, más pequeña.",
-        "pt-BR": "Eugênia, de 188 km de largura, vista da direção de sua lua Petit-Prince. Em 1998, um telescópio em terra encontrou essa lua ao lado dela: algo inédito para um asteroide. Petit-Prince tem só uns 7 km e dá a volta em 4,7 dias, a 1165 km. Uma segunda lua, menor, foi vista depois."
+        "es": "Eugenia, de 188 km de ancho, vista desde la dirección de su luna Petit-Prince. En 1998, un telescopio en tierra encontró esta luna a su lado: una primicia para un asteroide. Petit-Prince mide solo unos 7 km y da la vuelta en 4,7 días, a 1 165 km. Después se ha visto una segunda luna, más pequeña.",
+        "pt-BR": "Eugênia, de 188 km de largura, vista da direção de sua lua Petit-Prince. Em 1998, um telescópio em terra encontrou essa lua ao lado dela: algo inédito para um asteroide. Petit-Prince tem só uns 7 km e dá a volta em 4,7 dias, a 1 165 km. Uma segunda lua, menor, foi vista depois."
       }
     },
     {
@@ -48,14 +48,14 @@
       "text": {
         "en": "Sylvia, 277 km across, the first asteroid found with two moons: Romulus in 2001, then Remus in 2004. The camera looks from the direction of Romulus, which goes round in 3.6 days, 1,352 km away; Remus, nearer, takes only 1.4 days. From Romulus, Sylvia would look more than twenty times as wide as our full Moon.",
         "fr": "Sylvia, 277 km de large, le premier astéroïde auquel on a trouvé deux lunes : Romulus en 2001, puis Rémus en 2004. La caméra regarde depuis la direction de Romulus, qui tourne en 3,6 jours à 1 352 km ; Rémus, plus proche, ne met que 1,4 jour. Depuis Romulus, Sylvia paraîtrait plus de vingt fois plus large que notre pleine Lune.",
-        "es": "Silvia, de 277 km de ancho, el primer asteroide al que se le encontraron dos lunas: Rómulo en 2001 y Remo en 2004. La cámara mira desde la dirección de Rómulo, que da la vuelta en 3,6 días a 1352 km; Remo, más cercano, solo tarda 1,4 días. Desde Rómulo, Silvia parecería más de veinte veces más ancha que nuestra Luna llena.",
-        "pt-BR": "Sílvia, de 277 km de largura, o primeiro asteroide em que se encontraram duas luas: Rômulo em 2001, depois Remo em 2004. A câmera olha da direção de Rômulo, que dá a volta em 3,6 dias a 1352 km; Remo, mais próximo, leva só 1,4 dia. De Rômulo, Sílvia pareceria mais de vinte vezes mais larga que a nossa Lua cheia."
+        "es": "Silvia, de 277 km de ancho, el primer asteroide al que se le encontraron dos lunas: Rómulo en 2001 y Remo en 2004. La cámara mira desde la dirección de Rómulo, que da la vuelta en 3,6 días a 1 352 km; Remo, más cercano, solo tarda 1,4 días. Desde Rómulo, Silvia parecería más de veinte veces más ancha que nuestra Luna llena.",
+        "pt-BR": "Sílvia, de 277 km de largura, o primeiro asteroide em que se encontraram duas luas: Rômulo em 2001, depois Remo em 2004. A câmera olha da direção de Rômulo, que dá a volta em 3,6 dias a 1 352 km; Remo, mais próximo, leva só 1,4 dia. De Rômulo, Sílvia pareceria mais de vinte vezes mais larga que a nossa Lua cheia."
       }
     },
     {
       "kind": "flyTo",
       "body": "kleopatra",
-      "distanceRadii": 7
+      "distanceRadii": 8
     },
     {
       "kind": "caption",
@@ -69,7 +69,7 @@
     {
       "kind": "flyTo",
       "body": "chariklo",
-      "distanceRadii": 9
+      "distanceRadii": 11
     },
     {
       "kind": "caption",

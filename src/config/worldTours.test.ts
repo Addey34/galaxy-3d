@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Vector3 } from 'three';
+import { GeoMoon } from 'astronomy-engine';
 import type { TourStep } from '@/core/tourEngine';
 import { EphemerisService } from '@/core/EphemerisService';
-import { eclipticToScene } from '@/core/frames';
+import { eclipticToScene, equatorialToScene } from '@/core/frames';
 import { horizonsServiceFromDisk } from '@/core/horizonsTestFixture';
 import { keplerianPositionEcliptic } from '@/core/kepler';
 import { KM_PER_AU } from '@/core/scaleTransition';
@@ -43,6 +44,8 @@ for (const [parent, cfg] of catalogue)
 
 /** La position héliocentrique que la scène dessine : relative à son parent pour une lune. */
 function position(name: string, date: Date): Vector3 {
+  // La Lune dessinée : comptée depuis la Terre dessinée, qui est au barycentre (`core/moonCentre.ts`).
+  if (name === 'moon') return horizons.getCentreAU(name, date)!;
   const parent = PARENT.get(name);
   const relative = parent && horizons.getParentRelativeAU(name, parent, date);
   if (parent && relative) return position(parent, date).add(relative);
@@ -92,6 +95,13 @@ const says = (id: string, rank: number, value: number, decimals = 0) => {
     );
 };
 
+/** Les légendes d'un événement qui n'en citent pas la vitesse. */
+const WITHOUT_SPEED = new Set([
+  'pluto-family 1',
+  'moon-lro-artemis 6',
+  'ulysses-stereo-sun 3',
+]);
+
 describe('les distances que les légendes donnent sont celles de la scène', () => {
   it.each([
     ['jupiter-moons', 2, 'amalthea', 'jupiter'],
@@ -109,6 +119,10 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     ['once-seen-moons', 2, 'umbriel', 'uranus'],
     ['once-seen-moons', 5, 'proteus', 'neptune'],
     ['apophis-2029', 2, 'apophis', 'earth'],
+    ['moon-lro-artemis', 3, 'grail-a', 'grail-b'],
+    ['moon-lro-artemis', 4, 'artemis-1', 'earth'],
+    ['venus-express-akatsuki', 5, 'akatsuki', 'venus'],
+    ['space-telescopes', 2, 'chandra', 'earth'],
   ] as const)('%s, légende %i : %s à %s', (id, rank, a, b) => {
     says(id, rank, distanceKm(a, b, captionOf(id, rank).date));
   });
@@ -121,6 +135,24 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     ['psyche-europa-clipper', 5],
     ['pluto-family', 1],
     ['apophis-2029', 4],
+    ['pioneers-jupiter-saturn', 1],
+    ['pioneers-jupiter-saturn', 2],
+    ['pioneers-jupiter-saturn', 3],
+    ['moon-lro-artemis', 1],
+    ['moon-lro-artemis', 5],
+    ['moon-lro-artemis', 6],
+    ['venus-express-akatsuki', 1],
+    ['venus-express-akatsuki', 3],
+    ['venus-express-akatsuki', 4],
+    ['mars-odyssey-insight', 1],
+    ['mars-odyssey-insight', 2],
+    ['mars-odyssey-insight', 4],
+    ['deep-impact-comets', 1],
+    ['deep-impact-comets', 2],
+    ['deep-impact-comets', 3],
+    ['space-telescopes', 1],
+    ['ulysses-stereo-sun', 1],
+    ['ulysses-stereo-sun', 3],
   ] as const)('%s, légende %i : la distance de l’événement', (id, rank) => {
     const { date } = captionOf(id, rank);
     const crafts = steps(id).flatMap((s) =>
@@ -130,7 +162,161 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
       (e) => crafts.includes(e.probe) && Date.parse(e.at) === date.getTime()
     )!;
     says(id, rank, record.km);
-    if (id !== 'pluto-family') says(id, rank, record.speedKmS, 2);
+    if (!WITHOUT_SPEED.has(`${id} ${rank}`)) says(id, rank, record.speedKmS, 2);
+  });
+
+  it('les engins des lots 4 et 5 : altitudes, plus loin, plus près, direction', () => {
+    const at = (iso: string) => new Date(iso);
+    /** Le plus petit et le plus grand d'une distance, relevée toutes les `minutes` sur `hours` heures. */
+    const range = (
+      a: string,
+      b: string,
+      from: string,
+      hours: number,
+      minutes: number
+    ) => {
+      const start = Date.parse(from);
+      const km = Array.from(
+        { length: Math.floor((hours * 60) / minutes) + 1 },
+        (_, i) => distanceKm(a, b, new Date(start + i * minutes * 60_000))
+      );
+      return [Math.min(...km), Math.max(...km)] as const;
+    };
+
+    // LRO ce jour-là, au-dessus du niveau moyen de la Lune (1 737,4 km).
+    const [low, high] = range('lro', 'moon', '2009-09-20T00:00:00Z', 24, 2);
+    says('moon-lro-artemis', 2, low - 1_737.4);
+    says('moon-lro-artemis', 2, high - 1_737.4);
+    // Orion au plus loin : à moins de 5 km du maximum relevé autour de l'instant choisi.
+    const [, artemis] = range(
+      'artemis-1',
+      'earth',
+      '2022-11-28T06:00:00Z',
+      24,
+      5
+    );
+    expect(
+      artemis - distanceKm('artemis-1', 'earth', at('2022-11-28T18:40:00Z'))
+    ).toBeLessThan(5);
+    // Artemis II depuis le VRAI centre de la Terre : la Terre dessinée est au barycentre, et l'engin suit la Lune à cette heure.
+    const fromEarth = (date: Date) => {
+      const { x, y, z } = GeoMoon(date);
+      return (
+        position('artemis-2', date)
+          .sub(position('moon', date))
+          .add(equatorialToScene(x, y, z))
+          .length() * KM_PER_AU
+      );
+    };
+    const { date: passage } = captionOf('moon-lro-artemis', 7);
+    says('moon-lro-artemis', 7, fromEarth(passage));
+    const farthest = Math.max(
+      ...Array.from({ length: 31 }, (_, i) =>
+        fromEarth(new Date(passage.getTime() + i * 60_000))
+      )
+    );
+    says('moon-lro-artemis', 7, farthest);
+
+    // Venus Express au ras des nuages, puis une demi-journée plus tard (rayon de Vénus : 6 052 km).
+    const { date: dive } = captionOf('venus-express-akatsuki', 2);
+    const altitude = distanceKm('venus-express', 'venus', dive) - 6_052;
+    expect(Math.abs(altitude - 240)).toBeLessThan(10);
+    says('venus-express-akatsuki', 2, 240);
+    expect(
+      distanceKm(
+        'venus-express',
+        'venus',
+        new Date(dive.getTime() + 12 * 3_600_000)
+      ) - 6_052
+    ).toBeGreaterThan(66_000);
+    // Akatsuki, cinq jours avant d'être au plus loin.
+    const { date: far } = captionOf('venus-express-akatsuki', 5);
+    const [near] = range(
+      'akatsuki',
+      'venus',
+      new Date(far.getTime() - 6 * 86_400_000).toISOString(),
+      48,
+      10
+    );
+    expect(near).toBeLessThan(16_000);
+
+    // Les télescopes, au même instant, de part et d'autre de la Terre.
+    const { date: june } = captionOf('space-telescopes', 2);
+    const [dip] = range('chandra', 'earth', '2026-06-01T04:20:00Z', 64, 2);
+    expect(Math.abs(dip - 17_067)).toBeLessThan(15);
+    for (const [rank, craft, day] of [
+      [3, 'soho', true],
+      [4, 'euclid', false],
+    ] as const) {
+      says('space-telescopes', rank, distanceKm(craft, 'earth', june) / 1e6, 2);
+      if (day) expect(litShare('earth', craft, june)).toBeGreaterThan(0.95);
+      else expect(litShare('earth', craft, june)).toBeLessThan(0.08);
+    }
+    const kepler = captionOf('space-telescopes', 5).date;
+    says(
+      'space-telescopes',
+      5,
+      Math.round(distanceKm('kepler', 'earth', kepler) / 1e6)
+    );
+    expect(distanceKm('kepler', 'earth', kepler)).toBeGreaterThan(
+      distanceKm('sun', 'earth', kepler)
+    );
+    const roman = captionOf('space-telescopes', 6).date;
+    says('space-telescopes', 6, distanceKm('roman', 'earth', roman) / 1e6, 2);
+    expect(litShare('earth', 'roman', roman)).toBeLessThan(0.08);
+
+    // Pioneer 10 au dernier signal, et le demi-tour de Pioneer 11.
+    const { date: last } = captionOf('pioneers-jupiter-saturn', 4);
+    const milliards = distanceKm('pioneer-10', 'sun', last) / 1e9;
+    says('pioneers-jupiter-saturn', 4, milliards, 1);
+    says('pioneers-jupiter-saturn', 4, (milliards * 1e9) / KM_PER_AU);
+    expect(
+      distanceKm('pioneer-10', 'earth', last) / 299_792.458 / 3600
+    ).toBeGreaterThan(11);
+
+    // Ulysses sous le Soleil, les jumelles de part et d'autre, STEREO-A qui nous rattrape.
+    const latitude = (iso: string) => {
+      const p = position('ulysses', at(iso));
+      return Math.asin(p.y / p.length()) / DEG;
+    };
+    expect(latitude('1994-10-04T00:00:00Z')).toBeCloseTo(-79, 0);
+    expect(latitude('1995-08-19T00:00:00Z')).toBeCloseTo(79, 0);
+    says('ulysses-stereo-sun', 2, 79);
+    const apart = (iso: string) =>
+      position('stereo-a', at(iso)).angleTo(position('stereo-b', at(iso))) /
+      DEG;
+    expect(apart('2011-02-06T00:00:00Z')).toBeGreaterThan(179);
+    const { date: lap } = captionOf('ulysses-stereo-sun', 5);
+    says(
+      'ulysses-stereo-sun',
+      5,
+      distanceKm('stereo-a', 'earth', lap) / 1e6,
+      1
+    );
+  });
+
+  it('les astéroïdes à lunes : tailles, orbites et anneaux des fiches', () => {
+    const id = 'asteroid-moons-rings';
+    says(id, 1, 2 * radiusKm('eugenia'));
+    says(id, 2, 2 * radiusKm('sylvia'));
+    const orbit = (name: string) =>
+      catalogue.get(name)!.relativeOrbitalElements!;
+    const period = (name: string) =>
+      catalogue.get(name)!.realData!.orbitPeriodDays!;
+    says(id, 1, orbit('petit-prince').semiMajorAxisAU * KM_PER_AU);
+    says(id, 1, period('petit-prince'), 1);
+    says(id, 2, orbit('romulus').semiMajorAxisAU * KM_PER_AU);
+    says(id, 2, period('romulus'), 1);
+    says(id, 2, period('remus'), 1);
+    // « Plus de vingt fois la pleine Lune ».
+    const wide =
+      (2 *
+        Math.asin(
+          radiusKm('sylvia') / (orbit('romulus').semiMajorAxisAU * KM_PER_AU)
+        )) /
+      DEG;
+    expect(wide / FULL_MOON_DEG).toBeGreaterThan(20);
+    expect(wide / FULL_MOON_DEG).toBeLessThan(25);
   });
 
   it('les distances données en gros', () => {

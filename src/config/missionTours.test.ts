@@ -71,6 +71,14 @@ const MISSION_TOURS = [
   'pluto-family',
   'once-seen-moons',
   'apophis-2029',
+  // Lot 5 (2026-12-30) : les engins entrés au lot 4, sans modèle
+  'pioneers-jupiter-saturn',
+  'moon-lro-artemis',
+  'venus-express-akatsuki',
+  'mars-odyssey-insight',
+  'deep-impact-comets',
+  'space-telescopes',
+  'ulysses-stereo-sun',
 ] as const;
 /** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
 const MODELLESS_TOURS = [
@@ -82,6 +90,13 @@ const MODELLESS_TOURS = [
   'lucy-trojans',
   'mars-express-moons',
   'psyche-europa-clipper',
+  'pioneers-jupiter-saturn',
+  'moon-lro-artemis',
+  'venus-express-akatsuki',
+  'mars-odyssey-insight',
+  'deep-impact-comets',
+  'space-telescopes',
+  'ulysses-stereo-sun',
 ] as const;
 
 const script = (id: string) => {
@@ -214,6 +229,7 @@ const parkerFlybys = flybyFile
 /** TT - UTC en secondes à une date donnée : 32,184 s + TAI - UTC (35 s en 2014). */
 const TT_MINUS_UTC_2014 = 32.184 + 35;
 const day = 86_400_000;
+const LAGRANGE = horizonsServiceFromDisk();
 
 describe('les visites de mission nomment leurs événements, elles ne les datent pas', () => {
   it.each(MISSION_TOURS)(
@@ -279,6 +295,17 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
           (step.from === 'lucy' && step.body === 'selam') ||
           // Dactyle, à l'instant de la photo la plus proche : le même test compare la direction de Galileo à la trajectoire reconstituée de la mission.
           (step.from === 'galileo' && step.body === 'dactyl')
+        )
+          return;
+        // Un télescope des points de Lagrange n'a de segment qu'à son lancement : à plus d'un million de km de la Terre, son fichier
+        // héliocentrique donne la direction à moins d'un demi-degré (la Terre dessinée est à 4 700 km de son centre).
+        const away = LAGRANGE.getHeliocentricAU(step.from, at!);
+        const planet = LAGRANGE.getHeliocentricAU(step.body, at!);
+        if (
+          step.body === 'earth' &&
+          away &&
+          planet &&
+          away.distanceTo(planet) * KM_PER_AU > 1_000_000
         )
           return;
         const jd = jdTdb(at!, 0);

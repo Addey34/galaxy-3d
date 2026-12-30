@@ -33,14 +33,14 @@
       "text": {
         "en": "23 June 2009, 10:01:47 UTC. Lunar Reconnaissance Orbiter brakes and is caught by the Moon: 2,143 km from its centre, at 2.14 km/s. Launched on 18 June, it took five days to get there. Everything LRO has seen since, craters, shadows, traces of the Apollo landings, begins at this moment.",
         "fr": "23 juin 2009, 10:01:47 UTC. Lunar Reconnaissance Orbiter freine et la Lune l’attrape : à 2 143 km de son centre, à 2,14 km/s. Lancé le 18 juin, il a mis cinq jours pour venir. Tout ce que LRO a vu depuis, les cratères, les ombres, les traces des missions Apollo, commence à cet instant.",
-        "es": "23 de junio de 2009, 10:01:47 UTC. Lunar Reconnaissance Orbiter frena y la Luna lo atrapa: a 2143 km de su centro, a 2,14 km/s. Lanzado el 18 de junio, tardó cinco días en llegar. Todo lo que LRO ha visto desde entonces, los cráteres, las sombras, las huellas de las misiones Apolo, empieza en este instante.",
-        "pt-BR": "23 de junho de 2009, 10:01:47 UTC. O Lunar Reconnaissance Orbiter freia e a Lua o captura: a 2143 km de seu centro, a 2,14 km/s. Lançado em 18 de junho, levou cinco dias para chegar. Tudo o que o LRO viu desde então, as crateras, as sombras, as marcas das missões Apollo, começa neste instante."
+        "es": "23 de junio de 2009, 10:01:47 UTC. Lunar Reconnaissance Orbiter frena y la Luna lo atrapa: a 2 143 km de su centro, a 2,14 km/s. Lanzado el 18 de junio, tardó cinco días en llegar. Todo lo que LRO ha visto desde entonces, los cráteres, las sombras, las huellas de las misiones Apolo, empieza en este instante.",
+        "pt-BR": "23 de junho de 2009, 10:01:47 UTC. O Lunar Reconnaissance Orbiter freia e a Lua o captura: a 2 143 km de seu centro, a 2,14 km/s. Lançado em 18 de junho, levou cinco dias para chegar. Tudo o que o LRO viu desde então, as crateras, as sombras, as marcas das missões Apollo, começa neste instante."
       }
     },
     {
       "kind": "jumpToDate",
       "date": {
-        "$date": "2009-09-20T05:12:00Z"
+        "$date": "2009-09-20T03:00:00Z"
       }
     },
     {
@@ -52,10 +52,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "20 September 2009. LRO now skims the Moon: that day it flies between 39 and 63 km above the average level of the ground, at its lowest about four times as high as an airliner. From so low, its camera has even photographed the traces left by the Apollo astronauts. The Moon has no air to slow it down.",
-        "fr": "20 septembre 2009. LRO rase maintenant la Lune : ce jour-là, il vole entre 39 et 63 km au-dessus du niveau moyen du sol, quatre fois plus haut qu’un avion de ligne au plus bas. De si près, son appareil photo a même saisi les traces laissées par les astronautes d’Apollo. La Lune n’a pas d’air pour le freiner.",
-        "es": "20 de septiembre de 2009. LRO roza ahora la Luna: ese día vuela entre 39 y 63 km por encima del nivel medio del suelo, unas cuatro veces más alto que un avión de línea en su punto más bajo. Desde tan cerca, su cámara ha captado incluso las huellas que dejaron los astronautas del Apolo. La Luna no tiene aire que lo frene.",
-        "pt-BR": "20 de setembro de 2009. O LRO agora passa rente à Lua: nesse dia voa entre 39 e 63 km acima do nível médio do solo, cerca de quatro vezes mais alto que um avião de linha no ponto mais baixo. De tão perto, sua câmera registrou até as marcas deixadas pelos astronautas da Apollo. A Lua não tem ar para freá-lo."
+        "en": "20 September 2009. LRO now skims the Moon: that day it flies between 38 and 63 km above the average level of the ground, at its lowest about four times as high as an airliner. From so low, its camera has even photographed the traces left by the Apollo astronauts. The Moon has no air to slow it down.",
+        "fr": "20 septembre 2009. LRO rase maintenant la Lune : ce jour-là, il vole entre 38 et 63 km au-dessus du niveau moyen du sol, quatre fois plus haut qu’un avion de ligne au plus bas. De si près, son appareil photo a même saisi les traces laissées par les astronautes d’Apollo. La Lune n’a pas d’air pour le freiner.",
+        "es": "20 de septiembre de 2009. LRO roza ahora la Luna: ese día vuela entre 38 y 63 km por encima del nivel medio del suelo, unas cuatro veces más alto que un avión de línea en su punto más bajo. Desde tan cerca, su cámara ha captado incluso las huellas que dejaron los astronautas del Apolo. La Luna no tiene aire que lo frene.",
+        "pt-BR": "20 de setembro de 2009. O LRO agora passa rente à Lua: nesse dia voa entre 38 e 63 km acima do nível médio do solo, cerca de quatro vezes mais alto que um avião de linha no ponto mais baixo. De tão perto, sua câmera registrou até as marcas deixadas pelos astronautas da Apollo. A Lua não tem ar para freá-lo."
       }
     },
     {
@@ -110,15 +110,15 @@
       "kind": "flyTo",
       "body": "moon",
       "from": "artemis-1",
-      "distanceRadii": 2
+      "distanceRadii": 5
     },
     {
       "kind": "caption",
       "text": {
-        "en": "5 December 2022, 16:43:58 UTC. On the way home, Orion grazes the Moon: 1,867 km from its centre, so about 130 km above the ground, at 2.32 km/s. It passes over the night side, with only a thin crescent of daylight. The Moon’s gravity helps to send the capsule back towards the Earth.",
-        "fr": "5 décembre 2022, 16:43:58 UTC. Sur le chemin du retour, Orion frôle la Lune : 1 867 km de son centre, donc environ 130 km au-dessus du sol, à 2,32 km/s. Elle passe au-dessus de la face de nuit, avec un mince croissant de jour. La gravité de la Lune aide à renvoyer la capsule vers la Terre.",
-        "es": "5 de diciembre de 2022, 16:43:58 UTC. En el camino de vuelta, Orion roza la Luna: a 1867 km de su centro, es decir, a unos 130 km del suelo, a 2,32 km/s. Pasa sobre el lado nocturno, con solo un fino creciente de día. La gravedad de la Luna ayuda a devolver la cápsula hacia la Tierra.",
-        "pt-BR": "5 de dezembro de 2022, 16:43:58 UTC. No caminho de volta, a Orion passa rente à Lua: a 1867 km de seu centro, ou seja, a cerca de 130 km do solo, a 2,32 km/s. Passa sobre o lado noturno, com apenas um fino crescente de dia. A gravidade da Lua ajuda a mandar a cápsula de volta à Terra."
+        "en": "5 December 2022, 16:43:58 UTC. On the way home, Orion grazes the Moon: 1,867 km from its centre, so about 130 km above the ground, at 2.32 km/s. The side it flies over is in darkness: the Sun is almost behind the Moon. The Moon’s gravity helps to send the capsule back towards the Earth.",
+        "fr": "5 décembre 2022, 16:43:58 UTC. Sur le chemin du retour, Orion frôle la Lune : 1 867 km de son centre, donc environ 130 km au-dessus du sol, à 2,32 km/s. La face qu’elle survole est dans la nuit : le Soleil est presque derrière la Lune. La gravité de la Lune aide à renvoyer la capsule vers la Terre.",
+        "es": "5 de diciembre de 2022, 16:43:58 UTC. En el camino de vuelta, Orion roza la Luna: a 1 867 km de su centro, es decir, a unos 130 km del suelo, a 2,32 km/s. La cara que sobrevuela está a oscuras: el Sol está casi detrás de la Luna. La gravedad de la Luna ayuda a devolver la cápsula hacia la Tierra.",
+        "pt-BR": "5 de dezembro de 2022, 16:43:58 UTC. No caminho de volta, a Orion passa rente à Lua: a 1 867 km de seu centro, ou seja, a cerca de 130 km do solo, a 2,32 km/s. A face que ela sobrevoa está no escuro: o Sol está quase atrás da Lua. A gravidade da Lua ajuda a mandar a cápsula de volta à Terra."
       }
     },
     {
@@ -138,8 +138,8 @@
       "text": {
         "en": "6 April 2026, 23:00:46 UTC. This time there are four people on board: Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen, the first to make this journey since Apollo 17, in 1972. They are 8,282 km from the centre of the Moon, about 6,500 km above the ground. This is the side of the Moon that is never seen from the Earth.",
         "fr": "6 avril 2026, 23:00:46 UTC. Cette fois, ils sont quatre à bord : Reid Wiseman, Victor Glover, Christina Koch et Jeremy Hansen, les premiers à refaire ce voyage depuis Apollo 17, en 1972. Ils sont à 8 282 km du centre de la Lune, environ 6 500 km au-dessus du sol. C’est la face de la Lune qu’on ne voit jamais de la Terre.",
-        "es": "6 de abril de 2026, 23:00:46 UTC. Esta vez van cuatro personas a bordo: Reid Wiseman, Victor Glover, Christina Koch y Jeremy Hansen, las primeras en hacer este viaje desde el Apolo 17, en 1972. Están a 8282 km del centro de la Luna, a unos 6500 km del suelo. Es la cara de la Luna que nunca se ve desde la Tierra.",
-        "pt-BR": "6 de abril de 2026, 23:00:46 UTC. Desta vez há quatro pessoas a bordo: Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen, as primeiras a fazer essa viagem desde a Apollo 17, em 1972. Estão a 8282 km do centro da Lua, a cerca de 6500 km do solo. É a face da Lua que nunca se vê da Terra."
+        "es": "6 de abril de 2026, 23:00:46 UTC. Esta vez van cuatro personas a bordo: Reid Wiseman, Victor Glover, Christina Koch y Jeremy Hansen, las primeras en hacer este viaje desde el Apolo 17, en 1972. Están a 8 282 km del centro de la Luna, a unos 6 500 km del suelo. Es la cara de la Luna que nunca se ve desde la Tierra.",
+        "pt-BR": "6 de abril de 2026, 23:00:46 UTC. Desta vez há quatro pessoas a bordo: Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen, as primeiras a fazer essa viagem desde a Apollo 17, em 1972. Estão a 8 282 km do centro da Lua, a cerca de 6 500 km do solo. É a face da Lua que nunca se vê da Terra."
       }
     },
     {

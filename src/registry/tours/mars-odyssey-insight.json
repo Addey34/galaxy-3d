@@ -26,15 +26,15 @@
       "kind": "flyTo",
       "body": "mars",
       "from": "mars-odyssey",
-      "distanceRadii": 4
+      "distanceRadii": 5
     },
     {
       "kind": "caption",
       "text": {
         "en": "24 October 2001, 02:34:53 UTC. Mars Odyssey, launched on 7 April, brakes and stays: 3,827 km from the centre of Mars, at 4.73 km/s. No other spacecraft has worked at Mars for so long. In 2002 it revealed large amounts of ice buried near the poles.",
         "fr": "24 octobre 2001, 02:34:53 UTC. Mars Odyssey, lancé le 7 avril, freine et reste : à 3 827 km du centre de Mars, à 4,73 km/s. Aucun autre engin n’a travaillé aussi longtemps autour de Mars. En 2002, il a révélé de grandes quantités de glace enfouies près des pôles.",
-        "es": "24 de octubre de 2001, 02:34:53 UTC. Mars Odyssey, lanzada el 7 de abril, frena y se queda: a 3827 km del centro de Marte, a 4,73 km/s. Ninguna otra nave ha trabajado tanto tiempo alrededor de Marte. En 2002 reveló grandes cantidades de hielo enterradas cerca de los polos.",
-        "pt-BR": "24 de outubro de 2001, 02:34:53 UTC. A Mars Odyssey, lançada em 7 de abril, freia e fica: a 3827 km do centro de Marte, a 4,73 km/s. Nenhuma outra nave trabalhou por tanto tempo em torno de Marte. Em 2002, revelou grandes quantidades de gelo enterradas perto dos polos."
+        "es": "24 de octubre de 2001, 02:34:53 UTC. Mars Odyssey, lanzada el 7 de abril, frena y se queda: a 3 827 km del centro de Marte, a 4,73 km/s. Ninguna otra nave ha trabajado tanto tiempo alrededor de Marte. En 2002 reveló grandes cantidades de hielo enterradas cerca de los polos.",
+        "pt-BR": "24 de outubro de 2001, 02:34:53 UTC. A Mars Odyssey, lançada em 7 de abril, freia e fica: a 3 827 km do centro de Marte, a 4,73 km/s. Nenhuma outra nave trabalhou por tanto tempo em torno de Marte. Em 2002, revelou grandes quantidades de gelo enterradas perto dos polos."
       }
     },
     {
@@ -47,15 +47,15 @@
       "kind": "flyTo",
       "body": "mars",
       "from": "mro",
-      "distanceRadii": 4
+      "distanceRadii": 5.5
     },
     {
       "kind": "caption",
       "text": {
         "en": "10 March 2006, 21:35:46 UTC. Mars Reconnaissance Orbiter is caught in its turn, 3,964 km from the centre, at 4.65 km/s. Later it comes down to about 300 km above the ground. Its camera sees details smaller than a metre, and it relays to the Earth much of what the rovers send.",
         "fr": "10 mars 2006, 21:35:46 UTC. Mars Reconnaissance Orbiter est capturé à son tour, à 3 964 km du centre, à 4,65 km/s. Il descendra ensuite à environ 300 km du sol. Son appareil photo distingue des détails de moins d’un mètre, et il relaie vers la Terre une bonne part de ce qu’envoient les rovers.",
-        "es": "10 de marzo de 2006, 21:35:46 UTC. Mars Reconnaissance Orbiter es capturado a su vez, a 3964 km del centro, a 4,65 km/s. Después bajará a unos 300 km del suelo. Su cámara distingue detalles de menos de un metro, y retransmite a la Tierra buena parte de lo que envían los róveres.",
-        "pt-BR": "10 de março de 2006, 21:35:46 UTC. O Mars Reconnaissance Orbiter é capturado por sua vez, a 3964 km do centro, a 4,65 km/s. Depois descerá a cerca de 300 km do solo. Sua câmera distingue detalhes de menos de um metro, e ele retransmite à Terra boa parte do que os rovers enviam."
+        "es": "10 de marzo de 2006, 21:35:46 UTC. Mars Reconnaissance Orbiter es capturado a su vez, a 3 964 km del centro, a 4,65 km/s. Después bajará a unos 300 km del suelo. Su cámara distingue detalles de menos de un metro, y retransmite a la Tierra buena parte de lo que envían los róveres.",
+        "pt-BR": "10 de março de 2006, 21:35:46 UTC. O Mars Reconnaissance Orbiter é capturado por sua vez, a 3 964 km do centro, a 4,65 km/s. Depois descerá a cerca de 300 km do solo. Sua câmera distingue detalhes de menos de um metro, e ele retransmite à Terra boa parte do que os rovers enviam."
       }
     },
     {
@@ -92,15 +92,15 @@
       "kind": "flyTo",
       "body": "mars",
       "from": "maven",
-      "distanceRadii": 4
+      "distanceRadii": 5
     },
     {
       "kind": "caption",
       "text": {
         "en": "22 September 2014, 02:08:02 UTC. MAVEN is caught by Mars, 3,901 km from the centre, at 4.69 km/s. It came to answer one question: where did the air go? Mars once had a thicker atmosphere, and lost it to space. MAVEN has not answered since 6 December 2025.",
         "fr": "22 septembre 2014, 02:08:02 UTC. MAVEN est capturé par Mars, à 3 901 km du centre, à 4,69 km/s. Il vient répondre à une question : où est passé l’air ? Mars avait autrefois une atmosphère plus épaisse, et l’a perdue dans l’espace. MAVEN ne répond plus depuis le 6 décembre 2025.",
-        "es": "22 de septiembre de 2014, 02:08:02 UTC. MAVEN es capturada por Marte, a 3901 km del centro, a 4,69 km/s. Viene a responder a una pregunta: ¿adónde se fue el aire? Marte tuvo una atmósfera más densa, y la perdió en el espacio. MAVEN no responde desde el 6 de diciembre de 2025.",
-        "pt-BR": "22 de setembro de 2014, 02:08:02 UTC. A MAVEN é capturada por Marte, a 3901 km do centro, a 4,69 km/s. Vem responder a uma pergunta: para onde foi o ar? Marte já teve uma atmosfera mais espessa, e a perdeu para o espaço. A MAVEN não responde desde 6 de dezembro de 2025."
+        "es": "22 de septiembre de 2014, 02:08:02 UTC. MAVEN es capturada por Marte, a 3 901 km del centro, a 4,69 km/s. Viene a responder a una pregunta: ¿adónde se fue el aire? Marte tuvo una atmósfera más densa, y la perdió en el espacio. MAVEN no responde desde el 6 de diciembre de 2025.",
+        "pt-BR": "22 de setembro de 2014, 02:08:02 UTC. A MAVEN é capturada por Marte, a 3 901 km do centro, a 4,69 km/s. Vem responder a uma pergunta: para onde foi o ar? Marte já teve uma atmosfera mais espessa, e a perdeu para o espaço. A MAVEN não responde desde 6 de dezembro de 2025."
       }
     },
     {
