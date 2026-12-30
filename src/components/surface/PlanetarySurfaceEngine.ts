@@ -75,10 +75,19 @@ import {
   type TileView,
 } from '@/core/tileSelection';
 import { geographicToLocalDirection } from '@/core/frames';
-import { tileUrl } from '@/core/tileUrl';
+import { mercatorTileUrl, tileUrl, type TileService } from '@/core/tileUrl';
+import { mercatorPieces } from '@/core/webMercator';
+import { TONE_CELL_BASE_PX } from '@/core/toneMatch';
+import {
+  baseTones,
+  composeMercator,
+  isWhiteSomewhere,
+  toneMatched,
+} from './regionalImage';
 import {
   maxLevelFor,
   pickRegional,
+  regionalMaxLevel,
   regionalServedLevel,
   baseCrop,
   servedByRegion,
@@ -421,6 +430,9 @@ export const defaultHoleDetector: TileHoleDetector = (bitmap) => {
   }
 };
 
+/** Une grille de teintes pèse 49 ko (64 x 64 cases) ; une vue proche du sol en croise une vingtaine. */
+const MAX_BASE_TONES = 48;
+
 /** Un manque d'imagerie régionale : la tuile se montre avec l'image de la base. */
 class RegionalMiss extends Error {}
 
@@ -490,6 +502,8 @@ export class PlanetarySurfaceEngine {
    * le Mars d'Olympus Mons). Vidé avec les échecs, à chaque changement de corps ou de jeu.
    */
   private readonly _unserved = new Set<string>();
+  /** Couleurs moyennes des images de base déjà lues, par tuile (`core/toneMatch`). */
+  private readonly _baseTones = new Map<string, Float32Array>();
   /**
    * CE QUE CHAQUE CARREAU MONTRE VRAIMENT : la source régionale qui l'a servi (ou la base) et le
    * niveau de la DONNÉE, qui n'est pas celui du carreau : un carreau de niveau 13 dont la région a
@@ -1605,7 +1619,7 @@ export class PlanetarySurfaceEngine {
       relief: this._reliefState(level, centre),
       edition: tileset.edition ?? null,
       oceanMatched:
-        tileset.oceanMatch !== undefined &&
+        (tileset.oceanMatch !== undefined || !!tileset.waterFromBase) &&
         (this._host?.hasOceanMask?.() ?? false),
       gapsShowBase: tileset.noData !== undefined,
       compare: compare
@@ -2674,6 +2688,84 @@ export class PlanetarySurfaceEngine {
     );
   }
 
+  /**
+   * Les couleurs de l'image de base sous une photo aérienne nationale, ou `null` si la photo ne les demande pas, si
+   * la base est trop grossière pour en donner au moins deux cases par côté à la tuile la plus fine, ou si elle manque :
+   * la photo se montre alors telle quelle.
+   */
+  private async _waterTonesFor(
+    index: TileIndex,
+    base: SurfaceTileset,
+    entry: RegionalBinding,
+    signal: AbortSignal,
+    silences: number
+  ): Promise<Float32Array | null> {
+    if (!entry.tileset.waterFromBase) return null;
+    const finest = regionalMaxLevel(
+      base.matrix,
+      entry.source.publishedPixelsPerDegree
+    );
+    const cells =
+      base.matrix.tileSizePx /
+      TONE_CELL_BASE_PX /
+      2 ** (finest - base.maxLevel);
+    if (cells < 2) return null;
+    const ancestor = baseCrop(index, base.maxLevel)!.ancestor;
+    const key = tileUrl(base.service, ancestor);
+    const known = this._baseTones.get(key);
+    if (known) return known;
+    try {
+      const image = await this._fetchBounded(key, signal, silences);
+      const tones = baseTones(image);
+      image.close?.();
+      if (tones) {
+        this._baseTones.set(key, tones);
+        if (this._baseTones.size > MAX_BASE_TONES)
+          this._baseTones.delete(this._baseTones.keys().next().value!);
+      }
+      return tones;
+    } catch (error) {
+      if (signal.aborted) throw error;
+      return null;
+    }
+  }
+
+  /** L'image d'une tuile : une adresse, ou les carreaux Web Mercator qui la composent. */
+  private async _fetchImage(
+    service: TileService,
+    index: TileIndex,
+    signal: AbortSignal,
+    silences: number
+  ): Promise<ImageBitmap> {
+    if (!service.webMercator)
+      return this._fetchBounded(tileUrl(service, index), signal, silences);
+    const sizePx = service.matrix!.tileSizePx;
+    const pieces = mercatorPieces(
+      tileBounds(index, service.matrix),
+      sizePx,
+      service.webMercator.maxZoom
+    );
+    const images = await Promise.allSettled(
+      pieces.map((piece) =>
+        this._fetchBounded(mercatorTileUrl(service, piece), signal, silences)
+      )
+    );
+    try {
+      const failed = images.find((image) => image.status === 'rejected');
+      if (failed) throw failed.reason;
+      return await composeMercator(
+        pieces,
+        images.map(
+          (image) => (image as PromiseFulfilledResult<ImageBitmap>).value
+        ),
+        sizePx
+      );
+    } finally {
+      for (const image of images)
+        if (image.status === 'fulfilled') image.value.close?.();
+    }
+  }
+
   private async _load(index: TileIndex): Promise<void> {
     const tileset = this._tileset;
     const compareSet = this._compare;
@@ -2707,8 +2799,9 @@ export class PlanetarySurfaceEngine {
         const asked = crop?.ancestor ?? index;
         const [image, compareImage] = await Promise.all(
           [primary, ...(compareSet ? [compareSet] : [])].map((set) =>
-            this._fetchBounded(
-              tileUrl(set.service, asked),
+            this._fetchImage(
+              set.service,
+              asked,
               controller.signal,
               silences
             ).then((loaded) => {
@@ -2726,10 +2819,43 @@ export class PlanetarySurfaceEngine {
           // Un pixel non opaque est un TROU de la mosaïque, que le GPU peindrait en noir : la tuile
           // montre l'image de la base. Seul un PNG peut en porter un (le JPEG est toujours opaque).
           if (
-            serving.tileset.service.template.endsWith('.png') &&
+            (serving.tileset.service.template.endsWith('.png') ||
+              serving.tileset.service.webMercator) &&
             this._hasHoles(loaded.image)
           )
             throw new RegionalMiss(`trou dans ${serving.tileset.id}`);
+          if (
+            serving.tileset.whiteWhereMissing &&
+            isWhiteSomewhere(loaded.image!)
+          )
+            throw new RegionalMiss(`pas de photo dans ${serving.tileset.id}`);
+          const tones = await this._waterTonesFor(
+            index,
+            tileset,
+            serving,
+            controller.signal,
+            silences
+          );
+          if (tones) {
+            const matched = await toneMatched(
+              loaded.image!,
+              tones,
+              baseCrop(index, tileset.maxLevel)!
+            );
+            if (matched !== loaded.image) {
+              loaded.image!.close?.();
+              bitmaps[bitmaps.indexOf(loaded.image!)] = matched;
+              // Son eau a maintenant la couleur de celle de la base : elle reçoit la même mise à l'océan.
+              loaded = {
+                ...loaded,
+                image: matched,
+                primary: {
+                  ...loaded.primary,
+                  oceanMatch: tileset.oceanMatch,
+                },
+              };
+            }
+          }
         } catch (error) {
           const missing =
             error instanceof RegionalMiss ||

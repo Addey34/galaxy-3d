@@ -6,6 +6,8 @@
   "title": "IGN BD ORTHO® aerial photographs, 20 cm (ORTHOIMAGERY.ORTHOPHOTOS)",
   "providerId": "ign-geoplateforme",
   "regional": true,
+  "waterFromBase": true,
+  "whiteWhereMissing": true,
   "mission": "IGN aerial survey (BD ORTHO®)",
   "instrument": "Digital aerial cameras",
   "service": {

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   PlanetarySurfaceEngine,
@@ -282,6 +282,100 @@ describe('les imageries régionales', () => {
     expect(holes).not.toHaveBeenCalled();
     expect(engine.state?.tilesetId).toBe('region-fine');
     engine.dispose();
+  });
+
+  describe('une photo nationale (GAL lot 7, 2026-12-30)', () => {
+    /** Un canevas de test : il garde ce qu'on y dessine en dernier, une seule couleur. */
+    const paint = (colour: [number, number, number]) => {
+      const drawn: number[][] = [];
+      class FakeCanvas {
+        constructor(
+          readonly width: number,
+          readonly height: number
+        ) {}
+        getContext() {
+          const pixels = () => {
+            const data = new Uint8ClampedArray(this.width * this.height * 4);
+            for (let i = 0; i < data.length; i += 4)
+              data.set([...colour, 255], i);
+            return { data };
+          };
+          return {
+            canvas: this,
+            drawImage: (_image: unknown, ...rect: number[]) => drawn.push(rect),
+            getImageData: pixels,
+            putImageData: () => undefined,
+          };
+        }
+        transferToImageBitmap() {
+          return bitmap();
+        }
+      }
+      vi.stubGlobal('OffscreenCanvas', FakeCanvas);
+      return drawn;
+    };
+    afterEach(() => vi.unstubAllGlobals());
+
+    const mercator = () => {
+      const entry = regional('usgs', COVER);
+      entry.tileset.service = {
+        ...entry.tileset.service,
+        template: 'https://usgs.test/tile/{TileMatrix}/{TileRow}/{TileCol}',
+        webMercator: { maxZoom: 16 },
+      };
+      return entry;
+    };
+
+    it('compose ses tuiles de carreaux Web Mercator', async () => {
+      const drawn = paint([60, 80, 90]);
+      const urls: string[] = [];
+      const { engine } = await settle(
+        vi.fn<TileFetcher>(async (url) => {
+          urls.push(url);
+          return bitmap();
+        }),
+        [mercator()],
+        { hasHoles: () => false }
+      );
+      expect(engine.state?.tilesetId).toBe('region-usgs');
+      const asked = urls.filter((u) => u.includes('usgs.test'));
+      // Le niveau 11 de notre grille a la finesse du zoom 12, dont le milieu est la ligne 2 048.
+      const finest = asked.filter((u) => u.includes('/tile/12/'));
+      expect(finest.length).toBeGreaterThan(0);
+      for (const url of finest)
+        expect(Math.abs(Number(url.split('/').at(-2)) - 2048)).toBeLessThan(40);
+      expect(drawn.length).toBeGreaterThanOrEqual(finest.length);
+      engine.dispose();
+    });
+
+    it('un carreau absent (404) rend la tuile entière à la base', async () => {
+      paint([60, 80, 90]);
+      const { engine } = await settle(
+        vi.fn<TileFetcher>(async (url) => {
+          if (url.includes('usgs.test')) throw new TileHttpError(404, url);
+          return bitmap();
+        }),
+        [mercator()],
+        { hasHoles: () => false }
+      );
+      expect(engine.state?.tilesetId).toBe('essai');
+      engine.dispose();
+    });
+
+    it('le blanc de l’IGN est une absence, et seulement pour qui le déclare', async () => {
+      paint([255, 255, 255]);
+      for (const declared of [true, false]) {
+        const entry = regional('ign', COVER);
+        if (declared) entry.tileset.whiteWhereMissing = true;
+        const { engine } = await settle(
+          vi.fn<TileFetcher>(async () => bitmap()),
+          [entry],
+          { hasHoles: () => false }
+        );
+        expect(engine.state?.tilesetId).toBe(declared ? 'essai' : 'region-ign');
+        engine.dispose();
+      }
+    });
   });
 
   it('une tuile opaque est servie par la région', async () => {

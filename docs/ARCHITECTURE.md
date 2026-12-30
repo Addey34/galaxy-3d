@@ -2226,10 +2226,11 @@ de `core/tileUrl.ts`), sans Web Mercator, et le relief, aligné sur cette grille
   une image BLANCHE opaque (Berne, Genève), mais sur la côte il couvre aussi la mer proche (le
   Vieux-Port de Marseille et plusieurs kilomètres au large). `pnpm surface:regions`
   (`scripts/generate-regional-coverage.mjs`) retient donc les boîtes de 0,044° (niveau 12 de la
-  grille de Sentinel-2) dont le centre est dans le pays et qui ne touchent AUCUN autre pays,
+  grille de Sentinel-2) qui TOUCHENT le pays (`coast`, 2026-12-30 ; avant, celles dont le centre y
+  tombait, ce qui laissait à 10 m la Corniche de Marseille) et qui ne touchent AUCUN autre pays,
   marge d'1 km comprise, d'après Natural Earth admin-0 1:10m (version épinglée) ; écrit
-  `src/config/regionalCoverage.json` (36 344 boîtes pour la France, métropole et outre-mer, en
-  plages par ligne, ~10 ko, dans le morceau de la surface). Une tuile de n'importe quelle grille
+  `src/config/regionalCoverage.json` (la France, métropole et outre-mer, puis les États-Unis, en
+  plages par ligne, dans le morceau de la surface). Une tuile de n'importe quelle grille
   est régionale si TOUTES les boîtes qu'elle touche le sont. Une première version exigeait la
   boîte entièrement à terre au niveau 10 : elle ôtait tout le littoral.
 - **Ajouter un pays est de la donnée** : sa fiche (`regional: true`, schéma), son fournisseur, sa
@@ -2252,6 +2253,23 @@ Marseille, Saint-Denis de la Réunion dedans, Genève, Bâle, Monaco, Londres de
 vers l'IGN, en France, le bandeau la crédite, la caméra passe sous 30 km et la visée ne glisse
 pas ; falsifié trois fois : source régionale non branchée, plancher de la base, co-rotation
 coupée).
+
+### Les États-Unis de 9,5 à 2,4 m par pixel (lot 7, 2026-12-30)
+
+`earth-usgs-imagery` : les photographies aériennes de The National Map (USGS), domaine public, crédit affiché. L'Alaska est exclu
+(`excludeBoxes` : images SPOT sous restrictions) ; Porto Rico, les îles Vierges et Guam sont inclus.
+
+- **La voie.** Le service sait rendre n'importe quelle emprise, comme l'IGN, mais en la recalculant : médiane de 0,6 à 1,8 s, jusqu'à 10 s.
+  Ses carreaux en cache répondent en 10 ms, et ils sont en Web Mercator. `service.webMercator` le déclare ; `core/webMercator` donne les
+  carreaux qui couvrent une tuile et leur rectangle en pixels ENTIERS (deux voisins se touchent sans joint), `regionalImage.ts` les dessine.
+  Les serveurs à 60 cm de l'USGS (`USGSNAIPImagery`, `USGSNAIPPlus`) répondaient en 10 à 24 s ou par une erreur 504 : écartés.
+- **Où il n'y a rien.** `/tile/z/y/x` répond 404 ou une image vide ; son WMTS répond 400 SANS CORS, que le navigateur prend pour une panne.
+  L'IGN, lui, rend du blanc : `whiteWhereMissing`, un carré de 16 pixels tout blanc vaut une absence. La tuile montre alors la base.
+- **L'eau** (`waterFromBase`, `core/toneMatch`, IGN et USGS). La baie de San Francisco, verte sur la photo et bleu nuit sur Sentinel-2,
+  finissait par un carré. Les cases lisses et sans défaut de bleu prennent la couleur moyenne de la base, puis la même mise à l'océan
+  qu'elle. Accorder aussi la terre, essayé, la rendait terne. Sans objet quand la base est trop grossière (Blue Marble, VIIRS).
+- **Coût mesuré** sur une arrivée à New York : 4 ms par tuile, images à 16,7 ms (p95 16,8) avec comme sans.
+- `pnpm surface:regions` : une ligne de boîtes coupe chaque côte une seule fois ; 5 min 30 devenues 7 s, même fichier à l'octet.
 
 ## Le globe est l'ellipsoïde publié, pas une sphère (ligne 45.3, lot 1, 2026-10-09)
 

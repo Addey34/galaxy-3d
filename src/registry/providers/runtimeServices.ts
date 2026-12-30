@@ -27,6 +27,7 @@ import nasaTrek from './nasa-trek.json';
 import nasaGibs from './nasa-gibs.json';
 import eoxCloudless from './eox-cloudless.json';
 import ignGeoplateforme from './ign-geoplateforme.json';
+import usgsNationalMap from './usgs-national-map.json';
 import galaxyDataTiles from './galaxy-data-tiles.json';
 
 /**
@@ -74,5 +75,6 @@ export const TILE_PROVIDERS = {
   'nasa-trek': asTileSource(nasaTrek),
   'eox-cloudless': asTileSource(eoxCloudless),
   'ign-geoplateforme': asTileSource(ignGeoplateforme),
+  'usgs-national-map': asTileSource(usgsNationalMap),
   'galaxy-data-tiles': asTileSource(galaxyDataTiles),
 };

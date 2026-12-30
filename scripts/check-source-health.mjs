@@ -266,6 +266,12 @@ const MARKERS = [
     what: 'métadonnées ISO 19115 (CSW)',
   },
   {
+    // Les photographies aériennes de l'USGS (lot 7) : description du service lue le 2026-12-30.
+    prefix: 'https://basemap.nationalmap.gov/arcgis/rest/services/',
+    marker: () => '"serviceDescription"',
+    what: 'description du service de tuiles',
+  },
+  {
     prefix: 'https://oderest.rsl.wustl.edu/',
     /**
      * Lu le 2026-09-30 sur une réponse RÉELLE : l'ODE rend ses erreurs en HTTP 200, avec

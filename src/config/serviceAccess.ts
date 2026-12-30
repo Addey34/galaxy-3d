@@ -48,6 +48,10 @@ export const SERVICE_ACCESS: Readonly<
     access: 'public-tiles',
     why: 'WMS de la Géoplateforme de l’IGN (orthophotos BD ORTHO®), sans clé, Licence Ouverte Etalab ; demandé seulement à l’approche du sol en France, au-delà du niveau le plus fin de l’imagerie de base (lot 53).',
   },
+  'basemap.nationalmap.gov': {
+    access: 'public-tiles',
+    why: 'Fond de photographies aériennes de The National Map (USGS), sans clé, domaine public, carreaux en cache ; demandé seulement à l’approche du sol aux États-Unis, au-delà du niveau le plus fin de l’imagerie de base (lot 7, 2026-12-30).',
+  },
   'earthquake.usgs.gov': {
     access: 'public-tiles',
     why: 'Flux GeoJSON public de l’USGS, une requête par fenêtre de temps, seulement si la couche est active.',
