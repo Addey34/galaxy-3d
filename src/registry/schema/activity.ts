@@ -49,6 +49,16 @@ const agrees = z
 /** Les faits dont une activité sait prendre le rapport : fermé, un fait s'ajoute avec l'activité qui le cite. */
 const RATIO_FACTS = ['orbitPeriodDays', 'radiusKm', 'distanceAU'] as const;
 
+/** Les grandeurs qu'une activité sait tirer d'un événement de mission : fermé, comme `RATIO_FACTS`. */
+const MISSION_QUANTITIES = [
+  'speedKmS',
+  'angularDeg',
+  'crossingSeconds',
+  'crossingTime',
+  'timesCloser',
+  'sunlight',
+] as const;
+
 const value = z.discriminatedUnion('kind', [
   z
     .object({
@@ -76,7 +86,36 @@ const value = z.discriminatedUnion('kind', [
       fact: z.enum(RATIO_FACTS),
       outer: kebab,
       inner: kebab,
+      /** Le rapport ÉLEVÉ à une puissance : 1,5 pour la troisième loi de Kepler, 3 pour un volume. */
+      power: z.union([z.literal(1.5), z.literal(3)]).optional(),
       decimals,
+    })
+    .strict(),
+  /**
+   * Une grandeur d'un ÉVÉNEMENT DE MISSION, lue dans le relevé de sa trajectoire (`src/seo/*.json`) par le même sélecteur que les
+   * visites (`core/missionEvents.ts`), jamais recopiée. `angularDeg` et les deux `crossing…` lisent aussi le rayon du corps survolé ;
+   * `timesCloser` et `sunlight` comparent la distance au Soleil à celle de la Terre (rapport, puis son carré).
+   */
+  z
+    .object({
+      kind: z.literal('missionEvent'),
+      craft: kebab,
+      event: z.enum(['flyby', 'perihelion']),
+      body: kebab.optional(),
+      occurrence: z.number().int().positive().optional(),
+      quantity: z.enum(MISSION_QUANTITIES),
+      decimals,
+    })
+    .strict(),
+  /**
+   * Le temps que met un signal radio pour couvrir la distance moyenne d'une planète au Soleil, aller simple ou aller-retour. La Terre
+   * étant tout près du Soleil à cette échelle, c'est à quelques minutes près le temps depuis la Terre : la fiche doit le dire.
+   */
+  z
+    .object({
+      kind: z.literal('lightTime'),
+      body: kebab,
+      trip: z.enum(['one-way', 'return']),
     })
     .strict(),
   /**
@@ -248,6 +287,15 @@ export const activitySchema = z
           code: 'custom',
           path: ['values', name],
           message: 'un rapport de faits demande deux corps différents',
+        });
+      if (
+        v.kind === 'missionEvent' &&
+        (v.event === 'flyby') !== (v.body !== undefined)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['values', name, 'body'],
+          message: 'un survol nomme son corps, un périhélie non',
         });
       if ('agrees' in v && v.agrees !== undefined) {
         used.add(v.agrees.value);

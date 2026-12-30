@@ -27,7 +27,9 @@ import {
   catalogueFactReader,
   editionTileset,
 } from '@/config/activityFacts';
+import { activityEvent, catalogueEventReader } from './activityEvents';
 import { factSource } from '@/config/factSourceRegistry';
+import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { flattenBodies } from '@/config/catalog';
 import { bodyPagePath, escapeHtml, trimForMeta } from './bodyLandingPage';
 import {
@@ -90,6 +92,14 @@ const DERIVED: Record<Locale, string> = {
   fr: ', dérivée des éléments orbitaux',
   es: ', derivado de los elementos orbitales',
   'pt-BR': ', derivado dos elementos orbitais',
+};
+
+/** Un rayon dérivé vient d'un diamètre publié : la moitié, pas une orbite. */
+const HALVED: Record<Locale, string> = {
+  en: ', half of the published diameter',
+  fr: ', la moitié du diamètre publié',
+  es: ', la mitad del diámetro publicado',
+  'pt-BR': ', metade do diâmetro publicado',
 };
 
 const TEXT = {
@@ -203,6 +213,20 @@ const TEXT = {
     fr: '{title} : {credit} ; fiche du produit relue le {date}.',
     es: '{title}: {credit}; ficha del producto consultada el {date}.',
     'pt-BR': '{title}: {credit}; ficha do produto consultada em {date}.',
+  },
+  eventLine: {
+    en: '{craft}, trajectory “{solution}”: NASA/JPL Horizons, read on {date}.',
+    fr: '{craft}, trajectoire « {solution} » : NASA/JPL Horizons, lue le {date}.',
+    es: '{craft}, trayectoria «{solution}»: NASA/JPL Horizons, consultada el {date}.',
+    'pt-BR':
+      '{craft}, trajetória “{solution}”: NASA/JPL Horizons, consultada em {date}.',
+  },
+  eventNote: {
+    en: 'Every figure of the answer key is calculated from the trajectory of the mission and the sourced facts of the body cards, not typed. Sources:',
+    fr: 'Chaque valeur du corrigé est calculée d’après la trajectoire de la mission et les faits sourcés des fiches des corps, et non tapée. Sources :',
+    es: 'Cada valor de las respuestas se calcula a partir de la trayectoria de la misión y de los hechos con fuente de las fichas de los cuerpos, no se escribe a mano. Fuentes:',
+    'pt-BR':
+      'Cada valor das respostas é calculado a partir da trajetória da missão e dos fatos com fonte das fichas dos corpos, e não digitado. Fontes:',
   },
   factsNote: {
     en: 'Every figure of the answer key is read from the sourced facts of the body cards, not typed. Sources:',
@@ -353,6 +377,29 @@ function factLines(
       if (tileset.verified > latest) latest = tileset.verified;
       continue;
     }
+    if (value.kind === 'missionEvent') {
+      const { craft, event, body, occurrence } = value;
+      const detail = activityEvent({ craft, event, body, occurrence })?.detail;
+      const mission = SPACECRAFT_MISSIONS.find((m) => m.name === craft);
+      if (!detail || !mission)
+        throw new Error(
+          `activité ${activity.id} : ${craft} ${event} sans relevé`
+        );
+      const key = `${craft}.${detail.solution}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        lines.push(
+          escapeHtml(
+            fill(TEXT.eventLine[locale], {
+              craft: mission.displayName[locale],
+              solution: detail.solution,
+              date: longDay(detail.retrieved, locale),
+            })
+          )
+        );
+      }
+      if (detail.retrieved > latest) latest = detail.retrieved;
+    }
     // Les faits que la valeur LIT dans le catalogue : un fait seul, ou les deux périodes d'un rapport.
     const read: { body: string; fact: keyof typeof QUANTITY }[] =
       value.kind === 'fact'
@@ -367,7 +414,13 @@ function factLines(
                 { body: value.body, fact: 'radiusKm' },
                 { body: value.distanceOf, fact: 'distanceAU' },
               ]
-            : [];
+            : value.kind === 'lightTime'
+              ? [{ body: value.body, fact: 'distanceAU' }]
+              : value.kind === 'missionEvent' &&
+                  value.body !== undefined &&
+                  value.quantity !== 'speedKmS'
+                ? [{ body: value.body, fact: 'radiusKm' }]
+                : [];
     for (const { body: bodyId, fact } of read) {
       const key = `${bodyId}.${fact}`;
       if (seen.has(key)) continue;
@@ -385,7 +438,11 @@ function factLines(
             body,
             quantity:
               QUANTITY[fact][locale] +
-              (provenance?.method === 'derived' ? DERIVED[locale] : ''),
+              (provenance?.method !== 'derived'
+                ? ''
+                : fact === 'radiusKm'
+                  ? HALVED[locale]
+                  : DERIVED[locale]),
             publisher: source.publisher,
             title: source.title,
             date: longDay(source.accessed, locale),
@@ -407,7 +464,8 @@ function activityPage(
   const values: Record<string, EvaluatedValue> = evaluateActivityValues(
     activity,
     catalogueFactReader(config),
-    catalogueEditionReader
+    catalogueEditionReader,
+    catalogueEventReader
   );
   const text = (t: DocText | Record<Locale, string>): string =>
     escapeHtml(t[locale]);
@@ -474,7 +532,11 @@ function activityPage(
               (v) => v.kind === 'imageryEdition'
             )
           ? TEXT.editionNote[locale]
-          : TEXT.factsNote[locale]
+          : Object.values(activity.values).some(
+                (v) => v.kind === 'missionEvent'
+              )
+            ? TEXT.eventNote[locale]
+            : TEXT.factsNote[locale]
     )}</p>` + list(facts.lines);
 
   const pupil =

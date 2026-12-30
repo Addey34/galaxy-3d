@@ -5,7 +5,9 @@ import {
   catalogueFactProvenance,
   catalogueFactReader,
 } from './activityFacts';
+import { catalogueEventReader } from '@/seo/activityEvents';
 import { TOUR_ORDER } from '@/registry/tours';
+import tourOrder from '@/registry/tours/order.json';
 import {
   ACTIVITY_ORDER,
   ACTIVITY_RECORDS,
@@ -38,7 +40,8 @@ describe.each(activities.map((a) => [a.id, a] as const))(
     const values = evaluateActivityValues(
       activity,
       readFact,
-      catalogueEditionReader
+      catalogueEditionReader,
+      catalogueEventReader
     );
 
     it('chaque fait cité est sourcé dans le catalogue', () => {
@@ -286,5 +289,110 @@ describe('éclipse : ce que le corrigé affirme', () => {
       catalogueEditionReader
     );
     expect(fillSlots('{moonAngular}', other, 'fr')).not.toBe('0,52');
+  });
+});
+
+describe('chaque thème de visites a son activité', () => {
+  it('aucune section du menu des visites n’est sans fiche pour la classe', () => {
+    const starts = tourOrder.sections.map((s) =>
+      tourOrder.order.indexOf(s.from)
+    );
+    expect(starts).not.toContain(-1);
+    const sectionOf = (tour: string): number =>
+      starts.filter((from) => from <= tourOrder.order.indexOf(tour)).length - 1;
+    const served = new Set(activities.map((a) => sectionOf(a.tour)));
+    expect(
+      tourOrder.sections.filter((_, i) => !served.has(i)).map((s) => s.title.fr)
+    ).toEqual([]);
+  });
+});
+
+describe('les cinq fiches du lot 5 : ce que le corrigé affirme', () => {
+  const read = (id: string) => {
+    const values = evaluateActivityValues(
+      activities.find((a) => a.id === id)!,
+      readFact,
+      catalogueEditionReader,
+      catalogueEventReader
+    );
+    return (name: string): string => fillSlots(`{${name}}`, values, 'fr');
+  };
+
+  it('Kepler et Saturne : la loi prédit la période de la fiche', () => {
+    const fr = read('kepler-saturn');
+    expect(fr('dioneFar')).toBe('2,0');
+    expect(fr('dioneLong')).toBe('2,9');
+    // « C'est d'accord » : les deux nombres écrits sont les mêmes, pour une lune proche et pour une lointaine.
+    expect(fr('rheaLaw')).toBe(fr('rheaLong'));
+    expect(fr('iapetusLaw')).toBe(fr('iapetusLong'));
+    expect(readFact('mimas', 'orbitPeriodDays')).toBeLessThan(1);
+    expect(readFact('iapetus', 'orbitPeriodDays')).toBeGreaterThan(61);
+  });
+
+  it('astéroïdes : plus d’un mètre et demi, et un peu plus de 300 Pallas dans la Lune', () => {
+    const fr = read('asteroid-scale');
+    expect(Number(fr('pallasItokawa'))).toBeGreaterThan(1500);
+    expect(Number(fr('pallasItokawa'))).toBeLessThan(1700);
+    expect(fr('moonPallas')).toBe('6,8');
+    // L'élève qui part du rapport arrondi trouve 314 ; le corrigé dit « un peu plus de 300 », puis le compte exact.
+    for (const volume of [6.8 ** 3, Number(fr('moonVolume'))]) {
+      expect(volume).toBeGreaterThan(300);
+      expect(volume).toBeLessThan(320);
+    }
+  });
+
+  it('Parker : le carré du rapport, et la vitesse du 22e passage', () => {
+    const fr = read('parker-sunlight');
+    expect(fr('firstCloser')).toBe('6');
+    expect(fr('firstLight')).toBe('36');
+    // Le corrigé dit que le rapport exact est « un peu inférieur » à l'entier : 21,8.
+    const { distanceKm } = catalogueEventReader({
+      craft: 'parker-solar-probe',
+      event: 'perihelion',
+      occurrence: 22,
+    })!;
+    const exact = 149_597_870.7 / distanceKm;
+    expect(fr('bestCloser')).toBe('22');
+    expect(exact).toBeLessThan(22);
+    expect(fr('bestLight')).toBe(String(Math.round(exact ** 2)));
+    expect(fr('bestSpeed')).toBe('191');
+  });
+
+  it('Voyager 2 : la planète est passée bien avant qu’une réponse revienne', () => {
+    const fr = read('voyager-signal');
+    expect(fr('jupiterOne')).toBe('43 min');
+    expect(fr('neptuneOne')).toBe('4 h 10 min');
+    expect(fr('neptuneReturn')).toBe('8 h 20 min');
+    expect(fr('neptuneCrossing')).toMatch(/^[23]\d min$/);
+  });
+
+  it('Pluton : un peu moins de trois minutes, une vingtaine de pleines Lunes', () => {
+    const fr = read('pluto-flyby');
+    expect(Number(fr('crossing'))).toBeGreaterThan(160);
+    expect(Number(fr('crossing'))).toBeLessThan(180);
+    expect(
+      Number(fr('plutoAngle')) / Number(fr('moonAngle').replace(',', '.'))
+    ).toBeCloseTo(20, 0);
+  });
+
+  it('refuse un événement que les relevés ne départagent pas', () => {
+    const ambiguous = structuredClone(
+      activities.find((a) => a.id === 'parker-sunlight')!
+    ) as ActivityRecord;
+    ambiguous.values['firstLight'] = {
+      kind: 'missionEvent',
+      craft: 'parker-solar-probe',
+      event: 'perihelion',
+      quantity: 'sunlight',
+      decimals: 0,
+    };
+    expect(() =>
+      evaluateActivityValues(
+        ambiguous,
+        readFact,
+        catalogueEditionReader,
+        catalogueEventReader
+      )
+    ).toThrow(/événement relevé et unique/);
   });
 });

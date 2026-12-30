@@ -1,0 +1,249 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "kepler-saturn",
+  "title": {
+    "en": "The hidden law of Saturn’s moons",
+    "fr": "La loi cachée des lunes de Saturne",
+    "es": "La ley oculta de las lunas de Saturno",
+    "pt-BR": "A lei escondida das luas de Saturno"
+  },
+  "summary": {
+    "en": "Pupils read the distance and the period of four moons of Saturn on their cards, see that a moon twice as far takes much more than twice as long, and check Kepler’s third law with a calculator.",
+    "fr": "Les élèves lisent sur leurs fiches la distance et la période de quatre lunes de Saturne, voient qu’une lune deux fois plus loin met bien plus que deux fois plus de temps, et vérifient la troisième loi de Kepler à la calculatrice.",
+    "es": "Los alumnos leen en sus fichas la distancia y el período de cuatro lunas de Saturno, ven que una luna dos veces más lejana tarda mucho más del doble y comprueban la tercera ley de Kepler con la calculadora.",
+    "pt-BR": "Os alunos leem nas fichas a distância e o período de quatro luas de Saturno, veem que uma lua duas vezes mais distante leva muito mais que o dobro do tempo e verificam a terceira lei de Kepler com a calculadora."
+  },
+  "tour": "saturn-icy-moons",
+  "ages": {
+    "from": 14,
+    "to": 18
+  },
+  "durationMinutes": 45,
+  "difficulty": "hard",
+  "subjects": [
+    "astronomy",
+    "physics"
+  ],
+  "objectives": [
+    {
+      "en": "Compare two quantities by dividing one by the other.",
+      "fr": "Comparer deux grandeurs en divisant l’une par l’autre.",
+      "es": "Comparar dos magnitudes dividiendo una por la otra.",
+      "pt-BR": "Comparar duas grandezas dividindo uma pela outra."
+    },
+    {
+      "en": "Discover that the period is not proportional to the distance.",
+      "fr": "Découvrir que la période n’est pas proportionnelle à la distance.",
+      "es": "Descubrir que el período no es proporcional a la distancia.",
+      "pt-BR": "Descobrir que o período não é proporcional à distância."
+    },
+    {
+      "en": "Use Kepler’s third law to predict a period, then check it against a measured one.",
+      "fr": "Se servir de la troisième loi de Kepler pour prédire une période, puis la vérifier sur une période mesurée.",
+      "es": "Usar la tercera ley de Kepler para predecir un período y comprobarlo con uno medido.",
+      "pt-BR": "Usar a terceira lei de Kepler para prever um período e compará-lo com um período medido."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "dioneFar": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "dione",
+      "inner": "mimas",
+      "decimals": 1
+    },
+    "dioneLong": {
+      "kind": "factRatio",
+      "fact": "orbitPeriodDays",
+      "outer": "dione",
+      "inner": "mimas",
+      "decimals": 1
+    },
+    "rheaFar": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "rhea",
+      "inner": "mimas",
+      "decimals": 2
+    },
+    "rheaLaw": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "rhea",
+      "inner": "mimas",
+      "power": 1.5,
+      "decimals": 1
+    },
+    "rheaLong": {
+      "kind": "factRatio",
+      "fact": "orbitPeriodDays",
+      "outer": "rhea",
+      "inner": "mimas",
+      "decimals": 1
+    },
+    "iapetusFar": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "iapetus",
+      "inner": "mimas",
+      "decimals": 1
+    },
+    "iapetusLaw": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "iapetus",
+      "inner": "mimas",
+      "power": 1.5,
+      "decimals": 0
+    },
+    "iapetusLong": {
+      "kind": "factRatio",
+      "fact": "orbitPeriodDays",
+      "outer": "iapetus",
+      "inner": "mimas",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Twice as far, how much longer?",
+        "fr": "Deux fois plus loin, combien de temps en plus ?",
+        "es": "El doble de lejos, ¿cuánto más tiempo?",
+        "pt-BR": "Duas vezes mais longe, quanto tempo a mais?"
+      },
+      "teacher": {
+        "en": "Play the tour “Saturn: six moons of ice” with the link below: it goes from Mimas, close to the planet, to distant Iapetus. Pupils then open the cards of Mimas, Dione, Rhea and Iapetus. Before any calculation, ask them to guess: if a moon is twice as far, does it take twice as long? Almost everyone says yes.",
+        "fr": "Jouez la visite « Saturne : six lunes de glace » avec le lien ci-dessous : elle va de Mimas, toute proche de la planète, à la lointaine Japet. Les élèves ouvrent ensuite les fiches de Mimas, Dioné, Rhéa et Japet. Avant tout calcul, faites-les deviner : une lune deux fois plus loin met-elle deux fois plus de temps ? Presque tous disent oui.",
+        "es": "Reproduzca la visita «Saturno: seis lunas de hielo» con el enlace de abajo: va de Mimas, muy cerca del planeta, a la lejana Jápeto. Los alumnos abren después las fichas de Mimas, Dione, Rea y Jápeto. Antes de calcular, pídales que adivinen: si una luna está el doble de lejos, ¿tarda el doble? Casi todos dicen que sí.",
+        "pt-BR": "Reproduza a visita “Saturno: seis luas de gelo” com o link abaixo: ela vai de Mimas, bem perto do planeta, à distante Jápeto. Os alunos abrem depois as fichas de Mimas, Dione, Reia e Jápeto. Antes de calcular, peça que adivinhem: uma lua duas vezes mais distante leva o dobro do tempo? Quase todos dizem que sim."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Open the cards of Mimas, Dione, Rhea and Iapetus. Note two lines: “Mean distance (Saturn)” and “Orbit”.",
+          "fr": "Ouvrez les fiches de Mimas, Dioné, Rhéa et Japet. Notez deux lignes : « Distance moyenne (Saturne) » et « Orbite ».",
+          "es": "Abre las fichas de Mimas, Dione, Rea y Jápeto. Anota dos líneas: «Distancia media (Saturno)» y «Órbita».",
+          "pt-BR": "Abra as fichas de Mimas, Dione, Reia e Jápeto. Anote duas linhas: “Distância média (Saturno)” e “Órbita”."
+        },
+        {
+          "en": "Divide the distance of each moon by that of Mimas, then do the same with the times.",
+          "fr": "Divisez la distance de chaque lune par celle de Mimas, puis faites de même avec les durées.",
+          "es": "Divide la distancia de cada luna por la de Mimas y haz lo mismo con los tiempos.",
+          "pt-BR": "Divida a distância de cada lua pela de Mimas e faça o mesmo com os tempos."
+        }
+      ],
+      "questions": [
+        {
+          "id": "dione",
+          "prompt": {
+            "en": "Dione is about twice as far from Saturn as Mimas. Does it take twice as long to go round?",
+            "fr": "Dioné est environ deux fois plus loin de Saturne que Mimas. Met-elle deux fois plus de temps pour en faire le tour ?",
+            "es": "Dione está unas dos veces más lejos de Saturno que Mimas. ¿Tarda el doble en dar la vuelta?",
+            "pt-BR": "Dione está cerca de duas vezes mais longe de Saturno que Mimas. Ela leva o dobro do tempo para dar a volta?"
+          },
+          "answer": {
+            "en": "No, longer: it is {dioneFar} times as far, but takes {dioneLong} times as long. It has a longer path to cover, and it also moves more slowly.",
+            "fr": "Non, davantage : elle est {dioneFar} fois plus loin, mais met {dioneLong} fois plus de temps. Son chemin est plus long, et en plus elle avance moins vite.",
+            "es": "No, más: está {dioneFar} veces más lejos, pero tarda {dioneLong} veces más. Su camino es más largo y además avanza más despacio.",
+            "pt-BR": "Não, mais: ela está {dioneFar} vezes mais longe, mas leva {dioneLong} vezes mais tempo. Seu caminho é mais longo e, além disso, ela anda mais devagar."
+          },
+          "evidence": [
+            "dioneFar",
+            "dioneLong"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Predict, then check",
+        "fr": "Prédire, puis vérifier",
+        "es": "Predecir y comprobar",
+        "pt-BR": "Prever e depois verificar"
+      },
+      "teacher": {
+        "en": "In 1619 Kepler published the rule: the square of the period grows as the cube of the distance. In practice, take the distance ratio, cube it (r × r × r), then take the square root: that gives the period ratio. Pupils try it on Rhea, then on Iapetus, much farther out. The same law holds for the planets round the Sun, and it lets astronomers weigh a planet from the motion of its moons.",
+        "fr": "En 1619, Kepler publie la règle : le carré de la période grandit comme le cube de la distance. En pratique, on prend le rapport des distances, on le met au cube, puis on prend la racine carrée : c’est le rapport des périodes. Les élèves l’essaient sur Rhéa, puis sur Japet, bien plus loin. La même loi vaut pour les planètes autour du Soleil, et elle permet aux astronomes de peser une planète d’après le mouvement de ses lunes.",
+        "es": "En 1619 Kepler publica la regla: el cuadrado del período crece como el cubo de la distancia. En la práctica, se toma la razón de las distancias, se eleva al cubo y se saca la raíz cuadrada: esa es la razón de los períodos. Los alumnos la prueban con Rea y luego con Jápeto, mucho más lejana. La misma ley vale para los planetas alrededor del Sol y permite a los astrónomos pesar un planeta a partir del movimiento de sus lunas.",
+        "pt-BR": "Em 1619 Kepler publica a regra: o quadrado do período cresce como o cubo da distância. Na prática, toma-se a razão das distâncias, eleva-se ao cubo e tira-se a raiz quadrada: essa é a razão dos períodos. Os alunos a testam em Reia e depois em Jápeto, bem mais distante. A mesma lei vale para os planetas em torno do Sol e permite aos astrônomos pesar um planeta pelo movimento de suas luas."
+      },
+      "steps": [
+        {
+          "en": "Take the distance ratio of Rhea, cube it, then take the square root. Compare with the ratio of the times.",
+          "fr": "Prenez le rapport des distances de Rhéa, mettez-le au cube, puis prenez la racine carrée. Comparez au rapport des durées.",
+          "es": "Toma la razón de las distancias de Rea, elévala al cubo y saca la raíz cuadrada. Compárala con la razón de los tiempos.",
+          "pt-BR": "Pegue a razão das distâncias de Reia, eleve ao cubo e tire a raiz quadrada. Compare com a razão dos tempos."
+        },
+        {
+          "en": "Do the same for Iapetus.",
+          "fr": "Faites de même pour Japet.",
+          "es": "Haz lo mismo con Jápeto.",
+          "pt-BR": "Faça o mesmo com Jápeto."
+        }
+      ],
+      "questions": [
+        {
+          "id": "rhea",
+          "prompt": {
+            "en": "What does the law predict for Rhea, and what does its card say?",
+            "fr": "Que prédit la loi pour Rhéa, et que dit sa fiche ?",
+            "es": "¿Qué predice la ley para Rea y qué dice su ficha?",
+            "pt-BR": "O que a lei prevê para Reia, e o que diz sua ficha?"
+          },
+          "answer": {
+            "en": "Rhea is {rheaFar} times as far as Mimas. The law predicts {rheaLaw} times as long, and the card gives {rheaLong}: they agree.",
+            "fr": "Rhéa est {rheaFar} fois plus loin que Mimas. La loi prédit {rheaLaw} fois plus de temps, et la fiche donne {rheaLong} : c’est d’accord.",
+            "es": "Rea está {rheaFar} veces más lejos que Mimas. La ley predice {rheaLaw} veces más tiempo y la ficha da {rheaLong}: coinciden.",
+            "pt-BR": "Reia está {rheaFar} vezes mais longe que Mimas. A lei prevê {rheaLaw} vezes mais tempo, e a ficha dá {rheaLong}: concordam."
+          },
+          "evidence": [
+            "rheaFar",
+            "rheaLaw",
+            "rheaLong"
+          ]
+        },
+        {
+          "id": "iapetus",
+          "level": "advanced",
+          "prompt": {
+            "en": "And for Iapetus, the most distant?",
+            "fr": "Et pour Japet, la plus lointaine ?",
+            "es": "¿Y para Jápeto, la más lejana?",
+            "pt-BR": "E para Jápeto, a mais distante?"
+          },
+          "answer": {
+            "en": "It is {iapetusFar} times as far. The law predicts {iapetusLaw} times as long, and the card gives {iapetusLong}. One rule describes a moon that takes less than a day and another that takes more than two months.",
+            "fr": "Elle est {iapetusFar} fois plus loin. La loi prédit {iapetusLaw} fois plus de temps, et la fiche donne {iapetusLong}. Une seule règle décrit une lune qui tourne en moins d’un jour et une autre qui met plus de deux mois.",
+            "es": "Está {iapetusFar} veces más lejos. La ley predice {iapetusLaw} veces más tiempo y la ficha da {iapetusLong}. Una sola regla describe una luna que tarda menos de un día y otra que tarda más de dos meses.",
+            "pt-BR": "Ela está {iapetusFar} vezes mais longe. A lei prevê {iapetusLaw} vezes mais tempo, e a ficha dá {iapetusLong}. Uma única regra descreve uma lua que leva menos de um dia e outra que leva mais de dois meses."
+          },
+          "evidence": [
+            "iapetusFar",
+            "iapetusLaw",
+            "iapetusLong"
+          ]
+        }
+      ]
+    }
+  ]
+}
