@@ -87,6 +87,8 @@ export function pollSnapTurn(session: XRSession, state: PlayerState): boolean {
     if (source.handedness !== 'right' || !source.gamepad) continue;
     const key = source.handedness;
     const axisX = source.gamepad.axes[2] ?? 0;
+    // Une poussée plus verticale que latérale règle la vitesse du temps (`core/xrTime`), elle ne tourne pas.
+    if (Math.abs(source.gamepad.axes[3] ?? 0) > Math.abs(axisX)) continue;
     const armed = armedByHand.get(key) ?? true;
     const { yawDeltaRad, armed: nextArmed } = stepSnapTurn(axisX, armed);
     armedByHand.set(key, nextArmed);

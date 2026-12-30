@@ -658,7 +658,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'craft.presence.fill': 'Luz de leitura (não física)',
   'craft.presence.leave': 'Voltar à visão geral',
   'webxr.menu.title': 'Destinos',
-  'webxr.menu.hint': 'Aponte e puxe o gatilho · Aperto esquerdo: fechar',
+  'webxr.menu.hint': 'Aponte e use gatilho ou pinça · Fechar: pega esquerda',
   'webxr.tour.next':
     'Gatilho esquerdo: próximo · Aperto esquerdo: fechar a visita',
   'webxr.tour.wait': 'A visita continua sozinha',
@@ -1601,6 +1601,14 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'tr.addr.refused':
     'A data e a hora do link não foram aplicadas: este planeta não tem uma efeméride que possa ser propagada, então nenhum instante é mantido para ele.',
   // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.time.row': 'O tempo ›',
+  'webxr.time.title': 'O tempo',
+  'webxr.time.faster': 'Mais rápido',
+  'webxr.time.slower': 'Mais devagar, depois ao passado',
+  'webxr.time.realtime': 'Tempo real',
+  'webxr.time.paused': 'Em pausa',
+  'webxr.menu.return': 'Voltar ao lugar anterior',
+  'webxr.menu.closeTour': 'Fechar a visita',
   'webxr.menu.tours': 'Visitas guiadas ›',
   'webxr.menu.toursTitle': 'Visitas guiadas',
   'webxr.menu.toursHint': 'Gatilho: iniciar · (parcial): etapas omitidas',

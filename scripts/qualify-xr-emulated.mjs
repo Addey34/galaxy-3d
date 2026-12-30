@@ -600,9 +600,9 @@ if (!flag('--only-tour')) {
   tour.steps.unshift({ kind: 'wait', ms: 9000 }); // le temps d'entrer en immersion AVANT le premier lieu
   const firstCaptionIdx = firstCaption + 1;
   tour.steps[firstCaptionIdx].text.en = long;
-  // Le premier lieu n'a AUCUN corps dans la scène : le joueur ne peut pas s'y rendre.
-  tour.steps.find((st) => st.kind === 'flyTo').body =
-    'sans-corps-dans-la-scene';
+  // Une sonde n'a AUCUN corps dans la scène : le joueur ne peut pas s'y rendre. (Un nom inventé ne convient plus :
+  // depuis les mondes à la demande, le lecteur refuse une visite dont un monde est inconnu.)
+  tour.steps.find((st) => st.kind === 'flyTo').body = '';
   const { ctx, page, errors } = await open(
     'mode=educ&tour=kuiper',
     async (c) => {

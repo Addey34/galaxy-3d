@@ -17,6 +17,7 @@ import type { OrbitalMechanics } from '@/core/OrbitalMechanics';
 import { onLocaleChange, t } from '@/i18n';
 import {
   applyCeiling,
+  scaleFromSlider,
   sliderFromScale,
   speedLabel,
   SPEED_SLIDER_CENTER,
@@ -80,6 +81,12 @@ export interface PlaybackControls {
    * effet si aucune vitesse n'était empruntée, ce qui laisse intact le réglage du visiteur.
    */
   releaseSpeed(): void;
+  /** La vitesse demandée ou empruntée, avant le plafond de la connexion (menu du casque). */
+  speed(): number;
+  /** Le visiteur demande cette vitesse sans passer par le curseur : même effet que de le déplacer. */
+  askSpeed(scale: number): void;
+  /** Le libellé affiché au bureau, plafond compris. */
+  speedText(): string;
 }
 
 /**
@@ -207,5 +214,12 @@ export function setupPlayback(
       borrowed = null;
       apply();
     },
+    speed: () => scaleFromSlider(borrowed ?? askedValue),
+    askSpeed: (scale) => {
+      askedValue = sliderFromScale(scale);
+      borrowed = null;
+      apply();
+    },
+    speedText: () => speedValue.textContent ?? '',
   };
 }

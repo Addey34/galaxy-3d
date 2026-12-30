@@ -14,6 +14,14 @@ export const TOURS_ROW = 'xr:tours';
 export const BACK_ROW = 'xr:back';
 export const PREV_ROW = 'xr:prev';
 export const NEXT_ROW = 'xr:next';
+/** Page « Le temps », et les gestes qu'une main sans manette n'a pas. */
+export const TIME_ROW = 'xr:time';
+export const FASTER_ROW = 'xr:faster';
+export const SLOWER_ROW = 'xr:slower';
+export const TOGGLE_ROW = 'xr:toggle';
+export const REALTIME_ROW = 'xr:realtime';
+export const RETURN_ROW = 'xr:return';
+export const CLOSE_TOUR_ROW = 'xr:close-tour';
 const TOUR_PREFIX = 'tour:';
 
 export const TOURS_PER_PAGE = 6;

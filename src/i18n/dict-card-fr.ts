@@ -660,7 +660,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'craft.presence.fill': 'Éclairage de lecture (non physique)',
   'craft.presence.leave': 'Retour à la vue d’ensemble',
   'webxr.menu.title': 'Destinations',
-  'webxr.menu.hint': 'Visez et appuyez sur la gâchette · Prise gauche : fermer',
+  'webxr.menu.hint':
+    'Visez, puis gâchette ou pincement · Fermer : prise gauche',
   'webxr.tour.next':
     'Gâchette gauche : suivant · Prise gauche : fermer la visite',
   'webxr.tour.wait': 'La visite continue d’elle-même',
@@ -1606,6 +1607,14 @@ export const cardFr: Record<CardMessageKey, string> = {
   'tr.addr.refused':
     'La date et l’heure du lien n’ont pas été appliquées : cette planète n’a pas d’éphéméride propagable, aucun instant n’est donc retenu pour elle.',
   // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.time.row': 'Le temps ›',
+  'webxr.time.title': 'Le temps',
+  'webxr.time.faster': 'Plus vite',
+  'webxr.time.slower': 'Moins vite, puis vers le passé',
+  'webxr.time.realtime': 'Temps réel',
+  'webxr.time.paused': 'En pause',
+  'webxr.menu.return': 'Revenir à l’endroit précédent',
+  'webxr.menu.closeTour': 'Fermer la visite',
   'webxr.menu.tours': 'Visites guidées ›',
   'webxr.menu.toursTitle': 'Visites guidées',
   'webxr.menu.toursHint': 'Gâchette : lancer · (partiel) : étapes omises',

@@ -145,16 +145,20 @@ export function setupControllerSelection(
   nav: PlanetNavigation,
   onSelect?: (name: string) => void,
   /** Un geste que la session réserve ailleurs (« suivant » d'une visite) : vrai = consommé, pas de sélection. */
-  intercept?: (controller: THREE.XRTargetRaySpace, hand: string) => boolean
+  intercept?: (controller: THREE.XRTargetRaySpace, hand: string) => boolean,
+  /** Rien n'était visé : une MAIN (sans bouton de prise) ouvre ou ferme le menu en pinçant dans le vide. */
+  onMiss?: (source: XRInputSource | undefined) => void
 ): WebXRSelectionHandle {
   const onSelectStart = (event?: unknown): void => {
     // La main vient de l'événement (`data` = XRInputSource) : fiable même si `connected` est passé avant l'écoute.
-    const hand =
-      (event as { data?: XRInputSource } | undefined)?.data?.handedness ??
-      'none';
+    const source = (event as { data?: XRInputSource } | undefined)?.data;
+    const hand = source?.handedness ?? 'none';
     if (intercept?.(controller, hand)) return;
     const name = pickBodyFromController(controller, scene, validNames);
-    if (!name) return;
+    if (!name) {
+      onMiss?.(source);
+      return;
+    }
     nav.selectBody(name);
     onSelect?.(name);
   };

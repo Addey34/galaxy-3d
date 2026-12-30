@@ -51,8 +51,16 @@ import { perCatalogue } from '@/config/worldsOnDemand';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { t } from '@/i18n';
 import type { XRTourMenu } from './webxrTourMenu';
+import type { XRTimeControl } from './webxrTime';
+import type { PlaybackControls } from './playback';
 import * as THREE from 'three';
 import { formatFixed } from './localNumber';
+
+/** Ce que la session lit et commande du temps : la même commande que le curseur du bureau. */
+export interface XRPlayback {
+  controls: PlaybackControls;
+  date: () => Date;
+}
 
 /**
  * Cycle de vie d'une session VR : contrôleurs, locomotion, sélection, panneau d'information.
@@ -68,7 +76,8 @@ export function attachWebXR(
   bodyNames: ReadonlySet<string>,
   getMode: () => 'educ' | 'explo',
   /** Lance une visite guidée (GAL-XR-TOUR-ENTRY-001) ; absent : le menu ne propose pas les visites. */
-  startTour?: (id: string) => Promise<boolean>
+  startTour?: (id: string) => Promise<boolean>,
+  playback?: XRPlayback
 ): void {
   const catalog = perCatalogue(() => flattenBodies(CELESTIAL_CONFIG));
   {
@@ -128,6 +137,8 @@ export function attachWebXR(
      * démarrage d'un appareil VR. Tant qu'il n'est pas là, le menu ne montre que les destinations.
      */
     let tours: XRTourMenu | null = null;
+    /** Vitesse du temps et mains : même chargement, au début de la session. */
+    let time: XRTimeControl | null = null;
 
     /** Un saut demandé et pas encore appliqué : la légende attend, la visite aussi (`isFlying`). */
     const syncSettling = (): void => {
@@ -296,6 +307,8 @@ export function attachWebXR(
       placeMenu = false;
       tours?.dispose();
       tours = null;
+      time?.dispose();
+      time = null;
       // Le menu repart des destinations : une session close sur une page de visites ne doit pas laisser ses
       // lignes à la suivante, surtout tant que le morceau des visites n'est pas encore chargé.
       menu.setEntries(menuEntries);
@@ -319,6 +332,9 @@ export function attachWebXR(
           menuPage: tours?.page() ?? 'destinations',
           menuRows: menu.rowNames(),
           menuLabels: menu.rowLabels(),
+          timePanel: time?.panelVisible() ?? false,
+          timeLabel: time?.label() ?? '',
+          handJoints: time?.trackedJoints() ?? 0,
           captionKey,
           captionLines,
           trace: [...trace],
@@ -373,10 +389,29 @@ export function attachWebXR(
               destinations: menuEntries,
               startTour,
               isCurrent: () => mine === sessionId,
+              time: () => time,
+              goBack: () => (history.peek() ? goBack : null),
             });
           },
           (error: unknown) =>
             Logger.warn('[webxr] visites du menu indisponibles', error)
+        );
+      if (playback)
+        void import('./webxrTime').then(
+          (m) => {
+            if (mine !== sessionId) return;
+            time = m.createTimeControl({
+              scene: scene.scene,
+              renderer: camera.renderer,
+              playback: playback.controls,
+              date: playback.date,
+            });
+          },
+          (error: unknown) =>
+            Logger.warn(
+              '[webxr] vitesse du temps et mains indisponibles',
+              error
+            )
         );
       loadDeferredMessages().then(ready, (error: unknown) => {
         // Sans les phrases hors démarrage, les légendes de visite gardent leur texte propre (celui de la
@@ -427,15 +462,18 @@ export function attachWebXR(
         if (getMode() !== 'explo' || !body) return;
         requestTeleport({ body: name });
       };
+      const toggleMenu = (): void => {
+        counters.menuToggles++;
+        if (menu.visible) menu.hide();
+        else placeMenu = true;
+      };
       for (const controller of controllers) {
         // Prise (grip) : de la main gauche, ferme la visite ou ouvre/ferme le menu ; sinon revient d'un cran.
         const onSqueeze = (event: unknown): void => {
           const hand = (event as { data?: XRInputSource }).data?.handedness;
           if (hand === 'left') {
             if (xrTourBridge.close()) return;
-            counters.menuToggles++;
-            if (menu.visible) menu.hide();
-            else placeMenu = true;
+            toggleMenu();
             return;
           }
           goBack();
@@ -476,6 +514,10 @@ export function attachWebXR(
             const advanced = xrTourBridge.next();
             if (advanced) counters.nexts++;
             return advanced;
+          },
+          // Une main n'a pas de bouton de prise : pincer dans le vide ouvre ou ferme le menu.
+          (source) => {
+            if (source?.hand) toggleMenu();
           }
         )
       );
@@ -508,6 +550,7 @@ export function attachWebXR(
         const head = camera.renderer.xr.getCamera();
         const headPos = head.getWorldPosition(new THREE.Vector3());
         fade.update(headPos);
+        time?.update(session, head, dt);
         if (!fade.active && pending) {
           const next = pending;
           pending = null;

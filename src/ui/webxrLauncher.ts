@@ -16,6 +16,7 @@ import type { AnimationSystem } from '@/components/systems/AnimationSystem';
 import { t } from '@/i18n';
 import type { PlanetNavigation } from './planetNav';
 import { announceLoadFailure } from './loadFailure';
+import type { XRPlayback } from './webxr';
 
 export interface WebXRHandle {
   /** À appeler depuis le callback de bascule de mode (Éduc ↔ Explo). */
@@ -29,7 +30,8 @@ export function setupWebXR(
   nav: PlanetNavigation,
   bodyNames: ReadonlySet<string>,
   /** Lance une visite guidée par son identifiant (`ui/tourLaunchers`) : le menu immersif la propose (GAL-XR-TOUR-ENTRY-001). */
-  startTour?: (id: string) => Promise<boolean>
+  startTour?: (id: string) => Promise<boolean>,
+  playback?: XRPlayback
 ): WebXRHandle {
   let mode: 'educ' | 'explo' = 'educ';
   const handle: WebXRHandle = {
@@ -57,7 +59,8 @@ export function setupWebXR(
             nav,
             bodyNames,
             () => mode,
-            startTour
+            startTour,
+            playback
           )
         )
         .catch((err: unknown) => {
@@ -87,7 +90,7 @@ export function setupWebXR(
       }
       void navigator.xr
         ?.requestSession('immersive-vr', {
-          optionalFeatures: ['local-floor', 'bounded-floor'],
+          optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking'],
         })
         .then(async (session) => {
           try {

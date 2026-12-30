@@ -10,8 +10,15 @@
 import tourCatalogue from 'virtual:tour-catalogue';
 import {
   BACK_ROW,
+  CLOSE_TOUR_ROW,
+  FASTER_ROW,
   NEXT_ROW,
   PREV_ROW,
+  REALTIME_ROW,
+  RETURN_ROW,
+  SLOWER_ROW,
+  TIME_ROW,
+  TOGGLE_ROW,
   TOURS_ROW,
   clampPage,
   tourIdOfRow,
@@ -20,11 +27,12 @@ import {
 import { getLocale, t } from '@/i18n';
 import Logger from '@/utils/Logger';
 import type { DestinationMenu, MenuEntry } from './webxrMenu';
+import type { XRTimeControl } from './webxrTime';
 import { xrTourBridge } from './xrTourBridge';
 
 export interface XRTourMenu {
   /** Page affichée : les destinations, ou le numéro d'une page de visites. */
-  page(): 'destinations' | number;
+  page(): 'destinations' | 'time' | number;
   /** Remet les lignes des destinations (à chaque ouverture du menu). */
   showDestinations(): void;
   /** Vrai si la ligne appartenait aux visites (page, retour, démarrage) et a été traitée ; faux : c'est un corps. */
@@ -39,10 +47,29 @@ export function createTourMenu(deps: {
   startTour: (id: string) => Promise<boolean>;
   /** Faux quand la session qui a créé ce menu est close : un rappel tardif ne démarre rien. */
   isCurrent: () => boolean;
+  /** Le temps, une fois son morceau chargé ; `null` avant. */
+  time: () => XRTimeControl | null;
+  /** Revenir à la place précédente ; `null` quand il n'y en a pas. */
+  goBack: () => (() => void) | null;
 }): XRTourMenu {
-  const { menu, destinations, startTour, isCurrent } = deps;
-  let page: 'destinations' | number = 'destinations';
+  const { menu, destinations, startTour, isCurrent, time, goBack } = deps;
+  let page: 'destinations' | 'time' | number = 'destinations';
   let cancelPendingStart: (() => void) | null = null;
+
+  const showTime = (control: XRTimeControl): void => {
+    page = 'time';
+    menu.setEntries([
+      { name: FASTER_ROW, label: t('webxr.time.faster') },
+      { name: SLOWER_ROW, label: t('webxr.time.slower') },
+      {
+        name: TOGGLE_ROW,
+        label: t(control.isPaused() ? 'playback.play' : 'playback.pause'),
+      },
+      { name: REALTIME_ROW, label: t('webxr.time.realtime') },
+      { name: BACK_ROW, label: t('webxr.menu.back') },
+    ]);
+    menu.setTexts(t('webxr.time.title'), control.label());
+  };
 
   const show = (next: 'destinations' | number): void => {
     if (next === 'destinations') {
@@ -51,6 +78,13 @@ export function createTourMenu(deps: {
         ...destinations,
         ...(tourCatalogue.length > 0
           ? [{ name: TOURS_ROW, label: t('webxr.menu.tours') }]
+          : []),
+        ...(time() ? [{ name: TIME_ROW, label: t('webxr.time.row') }] : []),
+        ...(goBack()
+          ? [{ name: RETURN_ROW, label: t('webxr.menu.return') }]
+          : []),
+        ...(xrTourBridge.current()
+          ? [{ name: CLOSE_TOUR_ROW, label: t('webxr.menu.closeTour') }]
           : []),
       ]);
       menu.setTexts(t('webxr.menu.title'), t('webxr.menu.hint'));
@@ -103,6 +137,13 @@ export function createTourMenu(deps: {
     if (!done) xrTourBridge.close();
   };
 
+  const TIME_ACTIONS = {
+    [FASTER_ROW]: 'faster',
+    [SLOWER_ROW]: 'slower',
+    [TOGGLE_ROW]: 'toggle',
+    [REALTIME_ROW]: 'realtime',
+  } as const;
+
   return {
     page: () => page,
     showDestinations: () => show('destinations'),
@@ -111,7 +152,19 @@ export function createTourMenu(deps: {
       else if (name === BACK_ROW) show('destinations');
       else if (name === NEXT_ROW && typeof page === 'number') show(page + 1);
       else if (name === PREV_ROW && typeof page === 'number') show(page - 1);
-      else {
+      else if (name === RETURN_ROW) {
+        menu.hide();
+        goBack()?.();
+      } else if (name === CLOSE_TOUR_ROW) {
+        menu.hide();
+        xrTourBridge.close();
+      } else if (name === TIME_ROW || name in TIME_ACTIONS) {
+        const control = time();
+        if (!control) return true;
+        if (name !== TIME_ROW)
+          control.act(TIME_ACTIONS[name as keyof typeof TIME_ACTIONS], true);
+        showTime(control);
+      } else {
         const id = tourIdOfRow(name);
         if (!id) return false;
         menu.hide();

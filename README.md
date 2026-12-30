@@ -21,7 +21,7 @@ Galaxy est une plateforme scientifique interactive qui couvre plusieurs échelle
 | Exoplanètes | Systèmes de l'archive NASA Exoplanet Archive (instantané daté), zone habitable, rapports de périodes, transits et phases | Rien n'est dessiné d'après une image : ce sont des entrées de catalogue ; un rayon calculé n'est jamais dit mesuré |
 | Visites scénarisées | Des visites de données (corps, missions, lunes, géantes de glace) qui pilotent caméra et temps, dans les quatre langues ; la liste est dans `src/registry/tours/order.json` | Les visites de mission sans modèle 3D ne proposent ni approche ni inspection |
 | Laboratoire et activités | Des expériences interactives (gravité, échelles, orbites, lumière et éclipses, énergie stellaire et habitabilité, profils atmosphériques de Jupiter et de Titan) et des activités pour la classe liées à une visite | Les textes en français, espagnol et portugais du Brésil n'ont pas tous été relus sur captures |
-| Immersion (WebXR) | Navigation, menu des destinations et visites en session immersive | Qualifié seulement dans un casque ÉMULÉ ; casque, manettes, mains et confort réels non vérifiés |
+| Immersion (WebXR) | Navigation, menu des destinations, visites et vitesse du temps en session immersive, à la manette ou à la main | Qualifié seulement dans un casque ÉMULÉ ; casque, manettes, mains et confort réels non vérifiés |
 
 Tout se trouve par la recherche (`/`) : corps, lieux, missions, survols, mais aussi les visites, les expériences du laboratoire et la vue du voisinage solaire.
 

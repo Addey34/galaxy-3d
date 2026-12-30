@@ -683,7 +683,7 @@ export const cardEn = {
   'craft.presence.fill': 'Reading light (not physical)',
   'craft.presence.leave': 'Back to the overview',
   'webxr.menu.title': 'Destinations',
-  'webxr.menu.hint': 'Point and pull the trigger · Left grip: close',
+  'webxr.menu.hint': 'Aim, then trigger or pinch · Close: left grip',
   'webxr.tour.next': 'Left trigger: next · Left grip: close the tour',
   'webxr.tour.wait': 'Wait for the tour to continue',
   'webxr.tour.craftSkipped': 'Craft approach and inspection: not in VR.',
@@ -1621,6 +1621,14 @@ export const cardEn = {
   'tr.addr.refused':
     'The date and time in the link were not applied: this planet has no ephemeris that can be propagated, so no instant is kept for it.',
   // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.time.row': 'Time ›',
+  'webxr.time.title': 'Time',
+  'webxr.time.faster': 'Faster',
+  'webxr.time.slower': 'Slower, then into the past',
+  'webxr.time.realtime': 'Real time',
+  'webxr.time.paused': 'Paused',
+  'webxr.menu.return': 'Return to the previous place',
+  'webxr.menu.closeTour': 'Close the tour',
   'webxr.menu.tours': 'Guided tours ›',
   'webxr.menu.toursTitle': 'Guided tours',
   'webxr.menu.toursHint': 'Trigger: start · (partial): some steps skipped',
