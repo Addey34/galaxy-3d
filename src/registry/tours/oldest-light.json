@@ -1,0 +1,128 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "oldest-light",
+  "title": {
+    "en": "The oldest light in the universe",
+    "fr": "La plus vieille lumière de l’univers",
+    "es": "La luz más antigua del universo",
+    "pt-BR": "A luz mais antiga do universo"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "wmap",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "wmap",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "30 July 2001, 16:37:50 UTC. WMAP brushes past the Moon, 7,017 km from its centre, to be thrown towards its post. Its target is not there: it is everywhere in the sky. When the universe was about 380,000 years old, it let its first light escape. That light still travels, very faint and very cold.",
+        "fr": "30 juillet 2001, 16:37:50 UTC. WMAP frôle la Lune, à 7 017 km de son centre, pour se faire lancer vers son poste. Ce qu’il cherche n’est pas là : c’est partout dans le ciel. Quand l’univers avait environ 380 000 ans, il a laissé échapper sa première lumière. Elle voyage toujours, très faible et très froide.",
+        "es": "30 de julio de 2001, 16:37:50 UTC. WMAP pasa rozando la Luna, a 7 017 km de su centro, para que lo lance hacia su puesto. Lo que busca no está ahí: está en todo el cielo. Cuando el universo tenía unos 380 000 años, dejó escapar su primera luz. Todavía viaja, muy débil y muy fría.",
+        "pt-BR": "30 de julho de 2001, 16:37:50 UTC. O WMAP passa raspando pela Lua, a 7.017 km de seu centro, para ser lançado rumo ao seu posto. O que ele procura não está ali: está em todo o céu. Quando o universo tinha uns 380.000 anos, deixou escapar sua primeira luz. Ela ainda viaja, muito fraca e muito fria."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-02-11T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "wmap",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 February 2003. From WMAP’s direction, 1.50 million km away, the Earth is a black disc: we see its night. The Sun, the Earth and the Moon all stay on the same side, behind its shield. That day its first map of the whole sky is published: tiny differences of temperature, the seeds of the galaxies. They give the age of the universe, 13.7 billion years.",
+        "fr": "11 février 2003. Depuis la direction de WMAP, à 1,50 million de km, la Terre est un disque noir : on voit sa nuit. Le Soleil, la Terre et la Lune restent tous du même côté, derrière son bouclier. Ce jour-là paraît sa première carte du ciel entier : de minuscules écarts de température, les graines des galaxies. Ils donnent l’âge de l’univers, 13,7 milliards d’années.",
+        "es": "11 de febrero de 2003. Desde la dirección de WMAP, a 1,50 millones de km, la Tierra es un disco negro: vemos su noche. El Sol, la Tierra y la Luna quedan todos del mismo lado, detrás de su escudo. Ese día se publica su primer mapa de todo el cielo: diferencias minúsculas de temperatura, las semillas de las galaxias. Dan la edad del universo, 13,7 mil millones de años.",
+        "pt-BR": "11 de fevereiro de 2003. Da direção do WMAP, a 1,50 milhão de km, a Terra é um disco negro: vemos sua noite. O Sol, a Terra e a Lua ficam todos do mesmo lado, atrás de seu escudo. Nesse dia sai seu primeiro mapa do céu inteiro: diferenças minúsculas de temperatura, as sementes das galáxias. Elas dão a idade do universo, 13,7 bilhões de anos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2009-08-13T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "planck"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "13 August 2009. The European Planck, launched in May with Herschel on the same rocket, begins its survey, 1.44 million km from us. It turns once a minute and sweeps the sky ring by ring. One of its instruments is cooled to a tenth of a degree above absolute zero, colder than anything in space nearby.",
+        "fr": "13 août 2009. L’européen Planck, parti en mai avec Herschel sur la même fusée, commence son relevé, à 1,44 million de km de nous. Il fait un tour sur lui-même par minute et balaie le ciel anneau par anneau. L’un de ses instruments est refroidi à un dixième de degré au-dessus du zéro absolu, plus froid que tout ce qui l’entoure dans l’espace.",
+        "es": "13 de agosto de 2009. El europeo Planck, lanzado en mayo con Herschel en el mismo cohete, comienza su estudio, a 1,44 millones de km de nosotros. Da una vuelta sobre sí mismo por minuto y barre el cielo anillo a anillo. Uno de sus instrumentos está enfriado a una décima de grado por encima del cero absoluto, más frío que todo lo que lo rodea en el espacio.",
+        "pt-BR": "13 de agosto de 2009. O europeu Planck, lançado em maio com o Herschel no mesmo foguete, começa seu levantamento, a 1,44 milhão de km de nós. Ele dá uma volta sobre si mesmo por minuto e varre o céu anel por anel. Um de seus instrumentos é resfriado a um décimo de grau acima do zero absoluto, mais frio do que tudo ao seu redor no espaço."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-03-21T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "planck"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21 March 2013. Planck’s map is out, the finest ever made of this light. The universe is a little older than thought: 13.8 billion years. And what we know, the atoms of the stars, the planets and ourselves, makes up only about 5% of it. The rest has names, dark matter and dark energy, but no explanation.",
+        "fr": "21 mars 2013. La carte de Planck paraît, la plus fine jamais faite de cette lumière. L’univers est un peu plus vieux qu’on ne pensait : 13,8 milliards d’années. Et ce que nous connaissons, les atomes des étoiles, des planètes et de nous-mêmes, n’en fait qu’environ 5 %. Le reste a des noms, matière noire et énergie noire, mais pas d’explication.",
+        "es": "21 de marzo de 2013. Se publica el mapa de Planck, el más fino jamás hecho de esta luz. El universo es un poco más viejo de lo que se creía: 13,8 mil millones de años. Y lo que conocemos, los átomos de las estrellas, de los planetas y de nosotros mismos, es solo alrededor del 5 %. El resto tiene nombres, materia oscura y energía oscura, pero no explicación.",
+        "pt-BR": "21 de março de 2013. Sai o mapa do Planck, o mais fino já feito dessa luz. O universo é um pouco mais velho do que se pensava: 13,8 bilhões de anos. E o que conhecemos, os átomos das estrelas, dos planetas e de nós mesmos, é só cerca de 5% dele. O resto tem nomes, matéria escura e energia escura, mas não explicação."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2013-04-29T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "herschel"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "29 April 2013. Herschel, Planck’s travelling companion, stops: the helium that kept it cold has run out. With a 3.5 m mirror, it looked at another hidden light, the infrared of the cold clouds where stars are born. It is 1.79 million km away here, and now drifts around the Sun.",
+        "fr": "29 avril 2013. Herschel, le compagnon de voyage de Planck, s’arrête : l’hélium qui le gardait au froid est épuisé. Avec un miroir de 3,5 m, il regardait une autre lumière cachée, l’infrarouge des nuages froids où naissent les étoiles. Il est ici à 1,79 million de km, et dérive désormais autour du Soleil.",
+        "es": "29 de abril de 2013. Herschel, el compañero de viaje de Planck, se detiene: se ha agotado el helio que lo mantenía frío. Con un espejo de 3,5 m, miraba otra luz oculta, el infrarrojo de las nubes frías donde nacen las estrellas. Está aquí a 1,79 millones de km, y ahora deriva alrededor del Sol.",
+        "pt-BR": "29 de abril de 2013. O Herschel, companheiro de viagem do Planck, para: o hélio que o mantinha frio acabou. Com um espelho de 3,5 m, ele olhava outra luz escondida, o infravermelho das nuvens frias onde nascem as estrelas. Está aqui a 1,79 milhão de km, e agora deriva em torno do Sol."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances come from JPL Horizons, and the Earth is lit as it was at each moment. The camera looks at the Moon and the Earth from the direction of WMAP, but from closer. The oldest light is told, not shown: no eye could see it. Galaxy has no 3D model of these craft, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances viennent de JPL Horizons, et la Terre est éclairée comme elle l’était à chaque instant. La caméra regarde la Lune et la Terre depuis la direction de WMAP, mais de plus près. La plus vieille lumière est racontée, pas montrée : aucun œil ne pourrait la voir. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias vienen de JPL Horizons, y la Tierra está iluminada como lo estaba en cada momento. La cámara mira la Luna y la Tierra desde la dirección de WMAP, pero de más cerca. La luz más antigua se cuenta, no se muestra: ningún ojo podría verla. Galaxy no tiene un modelo 3D de estas naves, así que no se dibuja ninguna.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias vêm do JPL Horizons, e a Terra está iluminada como estava em cada momento. A câmera olha a Lua e a Terra da direção do WMAP, mas de mais perto. A luz mais antiga é contada, não mostrada: nenhum olho poderia vê-la. O Galaxy não tem um modelo 3D destas naves, por isso nenhuma é desenhada."
+      }
+    }
+  ]
+}

@@ -79,6 +79,13 @@ const MISSION_TOURS = [
   'deep-impact-comets',
   'space-telescopes',
   'ulysses-stereo-sun',
+  // Lot 14 (2026-12-30) : les engins du lot 13, sans modèle
+  'mars-four-landings',
+  'moon-water',
+  'moon-india-japan',
+  'sun-sentinels',
+  'oldest-light',
+  'mariner-2-venus',
 ] as const;
 /** Les visites SANS modèle d'engin publié : aucune approche, aucune inspection, et la légende finale le dit. */
 const MODELLESS_TOURS = [

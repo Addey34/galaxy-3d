@@ -7209,10 +7209,9 @@ quand on la choisit.
   télécharge (le catalogue léger, dans `tourPlayer`, aucune fiche) ; (2) ce qui est chargé et
   exécuté À LA DEMANDE (une fiche `tour-<id>`, au choix de la visite ou par `?tour=`) ; (3) ce que
   le précache du service worker TÉLÉCHARGE sans l'exécuter (toutes les fiches, à l'installation).
-- **Dette conditionnelle, non résolue** : le catalogue léger coûte ≈ 258 o par visite (mesuré,
-  10,6 → 36,4 ko pour +100) et reste dans le morceau `tourPlayer` ; le profil `tour-link` dépasserait
-  le plafond vers 60 visites. À traiter avant ce volume (titres chargés avec le sélecteur, hors
-  `?tour=`), pas avant : le plafond n'est pas relevé.
+- **Le coût d'une visite de plus** : le catalogue léger grandit d'environ 340 o par visite. SUPERSEDED 2026-12-30 :
+  « le profil `tour-link` dépasserait le plafond vers 60 visites » ; à 64 visites il garde 13,9 ko de marge, le
+  catalogue ayant son propre morceau et les mondes tardifs ayant allégé le démarrage. `pnpm budget:startup` tranche.
 
 ## Les activités pour la classe (`/activities/`, lot 58, 2026-10-19)
 

@@ -1,0 +1,99 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mariner-2-venus",
+  "title": {
+    "en": "Mariner 2, the first visit to another planet",
+    "fr": "Mariner 2, la première visite à une autre planète",
+    "es": "Mariner 2, la primera visita a otro planeta",
+    "pt-BR": "Mariner 2, a primeira visita a outro planeta"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1962-08-29T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "mariner-2",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "29 August 1962. Two days ago Mariner 2 left Cape Canaveral. Five weeks earlier its twin, Mariner 1, had been destroyed just after lift-off. Nobody has yet sent a working craft to another planet, and nobody knows what hides beneath the clouds of Venus: some imagine oceans or jungles.",
+        "fr": "29 août 1962. Il y a deux jours, Mariner 2 a quitté Cap Canaveral. Cinq semaines plus tôt, sa jumelle, Mariner 1, avait été détruite juste après le décollage. Personne n’a encore envoyé d’engin en état de marche vers une autre planète, et personne ne sait ce que cachent les nuages de Vénus : certains y imaginent des océans ou des jungles.",
+        "es": "29 de agosto de 1962. Hace dos días, Mariner 2 salió de Cabo Cañaveral. Cinco semanas antes, su gemela, Mariner 1, había sido destruida justo después del despegue. Nadie ha enviado todavía una nave que funcione a otro planeta, y nadie sabe qué esconden las nubes de Venus: algunos imaginan océanos o selvas.",
+        "pt-BR": "29 de agosto de 1962. Há dois dias, a Mariner 2 deixou o Cabo Canaveral. Cinco semanas antes, sua gêmea, a Mariner 1, tinha sido destruída logo após a decolagem. Ninguém enviou ainda uma nave funcionando a outro planeta, e ninguém sabe o que as nuvens de Vênus escondem: alguns imaginam oceanos ou selvas."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1962-10-31T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mariner-2"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "31 October 1962. Halfway there. A solar panel stops working, comes back, then stops for good. The craft keeps going on the other one, and keeps measuring: it shows that a wind of particles blows from the Sun without ever stopping. The solar wind had been predicted a few years earlier; many did not believe it.",
+        "fr": "31 octobre 1962. En chemin. Un panneau solaire tombe en panne, repart, puis s’arrête pour de bon. L’engin continue avec l’autre, et continue de mesurer : il montre qu’un vent de particules souffle du Soleil sans jamais s’arrêter. Ce vent solaire avait été prédit quelques années plus tôt ; beaucoup n’y croyaient pas.",
+        "es": "31 de octubre de 1962. En camino. Un panel solar falla, vuelve a funcionar y se para del todo. La nave sigue con el otro, y sigue midiendo: muestra que un viento de partículas sopla desde el Sol sin detenerse nunca. Ese viento solar se había predicho unos años antes; muchos no lo creían.",
+        "pt-BR": "31 de outubro de 1962. A caminho. Um painel solar falha, volta e depois para de vez. A nave segue com o outro, e segue medindo: mostra que um vento de partículas sopra do Sol sem nunca parar. Esse vento solar tinha sido previsto alguns anos antes; muitos não acreditavam."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "mariner-2",
+      "event": "flyby",
+      "body": "venus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "mariner-2",
+      "distanceRadii": 6.8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 December 1962, 19:54:44 UTC. For the first time, a machine built by people passes close to another planet. Mariner 2 is 40,948 km from the centre of Venus, at 6.72 km/s. It has no camera. For 42 minutes, its instruments scan the planet, on the night side, then on the day side.",
+        "fr": "14 décembre 1962, 19:54:44 UTC. Pour la première fois, une machine construite par des humains passe près d’une autre planète. Mariner 2 est à 40 948 km du centre de Vénus, à 6,72 km/s. Elle n’a pas d’appareil photo. Pendant 42 minutes, ses instruments balaient la planète, du côté de la nuit, puis du côté du jour.",
+        "es": "14 de diciembre de 1962, 19:54:44 UTC. Por primera vez, una máquina construida por seres humanos pasa cerca de otro planeta. Mariner 2 está a 40 948 km del centro de Venus, a 6,72 km/s. No lleva cámara. Durante 42 minutos, sus instrumentos barren el planeta, del lado de la noche y después del lado del día.",
+        "pt-BR": "14 de dezembro de 1962, 19:54:44 UTC. Pela primeira vez, uma máquina construída por seres humanos passa perto de outro planeta. A Mariner 2 está a 40.948 km do centro de Vênus, a 6,72 km/s. Ela não tem câmera. Durante 42 minutos, seus instrumentos varrem o planeta, do lado da noite e depois do lado do dia."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Goodbye to the oceans and the jungles. The heat comes from the ground, not from high in the air: at least 425 °C, by day as by night, enough to melt lead. Mariner 2 finds no magnetic field either. Its last signals arrived in early January 1963. Silent, it still circles the Sun.",
+        "fr": "Adieu les océans et les jungles. La chaleur vient du sol, pas du haut de l’air : au moins 425 °C, de jour comme de nuit, de quoi faire fondre du plomb. Mariner 2 ne trouve pas non plus de champ magnétique. Ses derniers signaux sont arrivés au début de janvier 1963. Muette, elle tourne toujours autour du Soleil.",
+        "es": "Adiós a los océanos y las selvas. El calor viene del suelo, no de lo alto del aire: al menos 425 °C, de día y de noche, lo bastante para fundir plomo. Mariner 2 tampoco encuentra un campo magnético. Sus últimas señales llegaron a principios de enero de 1963. Muda, sigue girando alrededor del Sol.",
+        "pt-BR": "Adeus aos oceanos e às selvas. O calor vem do chão, não do alto do ar: pelo menos 425 °C, de dia e de noite, o bastante para derreter chumbo. A Mariner 2 também não encontra campo magnético. Seus últimos sinais chegaram no início de janeiro de 1963. Muda, ela ainda gira em torno do Sol."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the moment, the distance and the speed of the flyby come from the path that JPL Horizons rebuilt from the tracking of 1962. The Venus you see is its ground, mapped by radar thirty years later: in 1962 there were only clouds to see. Galaxy has no 3D model of Mariner 2, so it is not drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : l’instant, la distance et la vitesse du survol viennent de la route que JPL Horizons a reconstituée à partir du suivi de 1962. La Vénus que vous voyez est son sol, cartographié au radar trente ans plus tard : en 1962, on n’en voyait que les nuages. Galaxy n’a pas de modèle 3D de Mariner 2, elle n’est donc pas dessinée.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: el instante, la distancia y la velocidad del sobrevuelo vienen de la ruta que JPL Horizons reconstruyó a partir del seguimiento de 1962. El Venus que ve es su suelo, cartografiado por radar treinta años después: en 1962 solo se veían sus nubes. Galaxy no tiene un modelo 3D de Mariner 2, así que no se dibuja.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: o instante, a distância e a velocidade do sobrevoo vêm da rota que o JPL Horizons reconstruiu a partir do rastreamento de 1962. A Vênus que você vê é o seu solo, mapeado por radar trinta anos depois: em 1962 só se viam as nuvens. O Galaxy não tem um modelo 3D da Mariner 2, por isso ela não é desenhada."
+      }
+    }
+  ]
+}

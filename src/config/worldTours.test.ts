@@ -100,6 +100,10 @@ const WITHOUT_SPEED = new Set([
   'pluto-family 1',
   'moon-lro-artemis 6',
   'ulysses-stereo-sun 3',
+  'moon-india-japan 2',
+  'moon-india-japan 4',
+  'sun-sentinels 1',
+  'oldest-light 1',
 ]);
 
 describe('les distances que les légendes donnent sont celles de la scène', () => {
@@ -152,6 +156,13 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     ['space-telescopes', 1],
     ['ulysses-stereo-sun', 1],
     ['ulysses-stereo-sun', 3],
+    ['moon-water', 2],
+    ['moon-india-japan', 1],
+    ['moon-india-japan', 2],
+    ['moon-india-japan', 4],
+    ['sun-sentinels', 1],
+    ['oldest-light', 1],
+    ['mariner-2-venus', 3],
   ] as const)('%s, légende %i : la distance de l’événement', (id, rank) => {
     const { date } = captionOf(id, rank);
     const crafts = steps(id).flatMap((s) =>

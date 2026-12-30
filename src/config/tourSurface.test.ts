@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { landingSitesOf } from './landingSites';
 import { TOUR_SCRIPTS } from './tourScripts';
 import type { TourScript } from '@/core/tourEngine';
 
@@ -22,7 +23,11 @@ function namesOf(body: string): Named[] {
     body === 'earth'
       ? resolve(ROOT, 'earth-names/earth.json')
       : resolve(ROOT, 'gazetteer', `${body}.json`);
-  return JSON.parse(readFileSync(file, 'utf-8')) as Named[];
+  // Les sites d'atterrissage passent par le même lecteur que les noms de l'UAI (`config/placeObservations`).
+  return [
+    ...(JSON.parse(readFileSync(file, 'utf-8')) as Named[]),
+    ...landingSitesOf(body),
+  ];
 }
 
 /** Les problèmes d'une visite : un lieu introuvable, un cadrage manquant, une année qui ment. */
