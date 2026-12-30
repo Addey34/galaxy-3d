@@ -2032,14 +2032,15 @@ export default defineConfig({
       output: {
         // Une fiche de visite est un morceau à la demande (GAL-TOUR-SCALE-001) : son nom commence
         // par `tour-`, ce qui permet à `core/startupBudget.ts` de classer la FAMILLE entière sans
-        // liste recopiée. Un monde tardif aussi : `late-<monde>`. Tout autre morceau garde le nom de Vite.
+        // liste recopiée. Un monde tardif aussi : `late-<monde>`, et l'étagère de sa famille : `shelf-<famille>`. Tout autre morceau garde le nom de Vite.
         chunkFileNames: (chunk: { facadeModuleId: string | null }) => {
           const id = (chunk.facadeModuleId ?? '').replace(/\\/g, '/');
           if (/\/src\/registry\/tours\/[^/]+\.json$/.test(id))
             return 'assets/tour-[name]-[hash].js';
-          const world = /virtual:late-world\/([^/]+)$/.exec(id)?.[1];
-          return world
-            ? `assets/late-${world}-[hash].js`
+          const [, part, name] =
+            /virtual:late-(world|shelf)\/([^/]+)$/.exec(id) ?? [];
+          return name
+            ? `assets/${part === 'world' ? 'late' : 'shelf'}-${name}-[hash].js`
             : 'assets/[name]-[hash].js';
         },
         // Sépare les grosses libs tierces du code applicatif : elles changent

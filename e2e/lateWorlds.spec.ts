@@ -18,7 +18,7 @@ const card = (page: Page) => page.locator('#body-info .bi-name');
 function lateRequests(page: Page): string[] {
   const seen: string[] = [];
   page.on('request', (request) => {
-    if (/late-worlds?|lateWorlds|himalia/.test(request.url()))
+    if (/late-(worlds?|shelf)|lateWorlds|himalia/.test(request.url()))
       seen.push(request.url());
   });
   return seen;

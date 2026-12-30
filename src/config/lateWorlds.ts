@@ -6,9 +6,11 @@
  * demander charge son PAQUET, puis le pose dans les MÊMES tables que les mondes du démarrage : `CELESTIAL_CONFIG`,
  * `NAVIGABLE_BODIES`, rayons, rotations, couleurs, albédos. Après quoi rien ne le distingue d'eux.
  *
- * Un paquet par monde (`src/build/worldsPlugin.ts`), textes des quatre langues compris : en ouvrir un ne coûte jamais ses voisins.
+ * Un paquet par monde (`src/build/worldsPlugin.ts`), textes des quatre langues compris : en ouvrir un ne coûte jamais ses voisins. Leurs
+ * chargeurs sont rangés par famille (`shelfOf`) : une adresse directe n'en charge qu'une étagère.
  */
-import groups, { packets } from 'virtual:late-worlds';
+import groups, { shelves } from 'virtual:late-worlds';
+import { shelfOf } from '@/core/lateShelf';
 import type { BodyKind, CelestialBodyConfig, LocalizedText } from '@/types';
 import { loadCatalogue, type EntityRecord } from '@/registry/load';
 import { spacecraftMission } from '@/registry/spacecraft';
@@ -78,6 +80,11 @@ export interface LateCraftPacket {
   readonly craft: SpacecraftRecord;
   readonly ephemerides: LatePacket['ephemerides'];
 }
+
+/** Les chargeurs d'une famille de paquets (`core/lateShelf.ts`). */
+export type LateShelf = Readonly<
+  Record<string, () => Promise<{ default: LatePacket | LateCraftPacket }>>
+>;
 
 /** Ce qu'un monde entré au catalogue demande encore à la scène. */
 export interface JoinedWorlds {
@@ -164,6 +171,13 @@ export function companionsOf(name: string): string[] {
 const packetOf = ({ id, parent }: LateIndexRow): string =>
   parent !== null && byId.has(parent) ? parent : id;
 
+/** Charge un paquet, en passant par l'étagère de sa famille. */
+async function fetchPacket(id: string): Promise<LatePacket | LateCraftPacket> {
+  const { parent, kind } = byId.get(id)!;
+  const shelf = await shelves[shelfOf(parent, kind === 'spacecraft')]!();
+  return (await shelf.default[id]!()).default;
+}
+
 /**
  * Fait entrer ces mondes au catalogue. Les noms inconnus de l'index et ceux qui y sont déjà sont ignorés. Un corps de premier niveau
  * entre avec toutes ses lunes, une lune entre seule. Tous entrent, ou aucun si un paquet n'arrive pas.
@@ -174,7 +188,7 @@ export async function joinCatalogue(
   const rows = ids.flatMap((id) => byId.get(id) ?? []);
   const arrived = await Promise.all(
     [...new Set(rows.map(packetOf))].map(
-      async (id) => [id, (await packets[id]!()).default] as const
+      async (id) => [id, await fetchPacket(id)] as const
     )
   );
   // À partir d'ici, plus aucune attente : un monde est au catalogue entier ou pas du tout.
