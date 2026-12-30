@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* global Buffer, console, fetch, process */
 /**
- * LE PAQUET DE PUBLICATION DES RÉGIONS (GAL-REGIONAL-EXPLORATION-001), UN SEUL, ADDITIF.
+ * LES PAQUETS DE PUBLICATION DES RÉGIONS (GAL-REGIONAL-EXPLORATION-001, puis lot 6), ADDITIFS : un par lot de tuiles.
  *
  * Rien n'est publié ici. Ce script DÉRIVE, depuis les inventaires du cuiseur
  * (`scripts/pending-publication/<id>/objects.json`), les manifestes (`public/assets/imagery/<id>/`)
- * et les fiches, le contrat de publication de TOUTES les régions du lot :
- *   scripts/pending-publication/regional-exploration-001/bundle.json
+ * et les fiches, le contrat de publication des régions d'un paquet (champ `publication` de la recette, `regional-exploration-001` sans lui) :
+ *   scripts/pending-publication/<paquet>/bundle.json
  * et, avec `--origin <url>` (le propriétaire, APRÈS le téléversement), vérifie chaque objet sur
  * l'origine : 200, `image/jpeg`, taille, SHA-256, CORS, cache immuable ; chemin fantôme en 404.
  *
@@ -15,6 +15,8 @@
  *   node scripts/regional-publication-bundle.mjs --local          relit les octets de .cache/ (SHA-256)
  *   node scripts/regional-publication-bundle.mjs --origin <url>   vérifie l'origine (GET de chaque objet)
  *   node scripts/regional-publication-bundle.mjs --tar <fichier>  archive RELATIVE à téléverser
+ *
+ * `--bundle <paquet>` choisit le paquet ; sans lui, `--check` et l'écriture les traitent tous, `--local`, `--origin` et `--tar` le premier.
  *
  * Régions incluses : toute cible de la recette qui a `region: true`, une fiche livrée et un hachage
  * dans sa fiche, SAUF celles déjà publiées (`ALREADY_PUBLISHED`, Apollo 11).
@@ -26,20 +28,20 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(
-  ROOT,
-  'scripts/pending-publication/regional-exploration-001/bundle.json'
-);
+export const BUNDLES = ['regional-exploration-001', 'landing-sites-002'];
+const outOf = (id) =>
+  join(ROOT, `scripts/pending-publication/${id}/bundle.json`);
 /** Déjà hébergée et vérifiée par un lot antérieur : jamais republiée par celui-ci. */
 export const ALREADY_PUBLISHED = new Set(['moon-lroc-nac-apollo11-5m']);
 
 const read = (path) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
 
-export function buildBundle() {
+export function buildBundle(bundleId = BUNDLES[0]) {
   const recipe = read('scripts/imagery-tile-targets.json');
   const regions = [];
   for (const [id, target] of Object.entries(recipe.targets)) {
     if (!target.region || ALREADY_PUBLISHED.has(id)) continue;
+    if ((target.publication ?? BUNDLES[0]) !== bundleId) continue;
     const fiche = read(`src/registry/products/tilesets/${id}.json`);
     const manifest = read(`public/assets/imagery/${id}/manifest.json`);
     const inventory = read(`scripts/pending-publication/${id}/objects.json`);
@@ -87,7 +89,7 @@ export function buildBundle() {
   }
   regions.sort((a, b) => a.id.localeCompare(b.id));
   return {
-    id: 'regional-exploration-001',
+    id: bundleId,
     additive: true,
     note: 'Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.',
     totals: {
@@ -174,16 +176,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const i = args.indexOf(name);
     return i >= 0 ? args[i + 1] : null;
   };
-  const bundle = buildBundle();
+  const chosen = option('--bundle');
+  if (chosen && !BUNDLES.includes(chosen))
+    throw new Error(`paquet inconnu : ${chosen} (${BUNDLES.join(', ')})`);
+  const bundle = buildBundle(chosen ?? BUNDLES[0]);
+  const all = () => (chosen ? [bundle] : BUNDLES.map((id) => buildBundle(id)));
+  const size = ({ id, totals }) =>
+    `${id} : ${totals.regions} régions, ${totals.objects} objets, ${totals.bytes} octets`;
   if (args.includes('--check')) {
-    const current = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
-    if (current !== serialise(bundle)) {
-      console.error('manifeste de publication périmé : relancer sans option');
-      process.exit(1);
+    for (const each of all()) {
+      const out = outOf(each.id);
+      const current = existsSync(out) ? readFileSync(out, 'utf8') : '';
+      if (current !== serialise(each)) {
+        console.error(`${each.id} : périmé, relancer sans option`);
+        process.exit(1);
+      }
+      console.log(`à jour, ${size(each)}`);
     }
-    console.log(
-      `paquet à jour : ${bundle.totals.regions} régions, ${bundle.totals.objects} objets, ${bundle.totals.bytes} octets`
-    );
   } else if (args.includes('--local')) {
     await verifyLocal(bundle);
   } else if (option('--origin')) {
@@ -202,10 +211,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     );
     process.exit(run.status ?? 1);
   } else {
-    mkdirSync(dirname(OUT), { recursive: true });
-    writeFileSync(OUT, serialise(bundle));
-    console.log(
-      `${OUT} : ${bundle.totals.regions} régions, ${bundle.totals.objects} objets, ${bundle.totals.bytes} octets`
-    );
+    for (const each of all()) {
+      mkdirSync(dirname(outOf(each.id)), { recursive: true });
+      writeFileSync(outOf(each.id), serialise(each));
+      console.log(size(each));
+    }
   }
 }

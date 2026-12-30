@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-pathfinder-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_002391_1995_PSP_001890_1995/PSP_001890_1995_RED_C_01_ORTHO.tif",
+    "bytes": 80451128,
+    "sha256": "d713b817a6c771fa6d8f0bb559bd732154ac1da3548db51758c4671d33eda4cc",
+    "width": 6769,
+    "height": 14188,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "PSP_001890_1995_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 6769,
+    "productHeight": 14188,
+    "window": {
+      "west": -33.305037,
+      "east": -33.189012,
+      "south": 18.93891,
+      "north": 19.182149
+    },
+    "pixelsPerDegree": 58326.219415440246,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000002231498569926771,
+      "MINIMUM_LATITUDE": -0.000015321276663371464,
+      "EASTERNMOST_LONGITUDE": 0.000032003051948947814,
+      "WESTERNMOST_LONGITUDE": 0.000002649914002006426
+    }
+  },
+  "region": {
+    "bbox": [
+      -33.75,
+      18.28125,
+      -33.046875,
+      19.6875
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.52187,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 84.296,
+      "regionMean": 161.527,
+      "samples": 594,
+      "correlation": -0.015,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 69198108,
+      "nullSamples": 26840464,
+      "meanReflectance": 160.40565753618583,
+      "maxReflectance": 259,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 5,
+        "skipped": 1,
+        "filled": 5
+      },
+      "11": {
+        "written": 8,
+        "skipped": 0,
+        "filled": 8
+      },
+      "12": {
+        "written": 18,
+        "skipped": 3,
+        "filled": 17
+      },
+      "13": {
+        "written": 56,
+        "skipped": 22,
+        "filled": 41
+      },
+      "14": {
+        "written": 200,
+        "skipped": 88,
+        "filled": 89
+      },
+      "15": {
+        "written": 737,
+        "skipped": 275,
+        "filled": 203
+      },
+      "16": {
+        "written": 2821,
+        "skipped": 1049,
+        "filled": 489
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 100,
+        "column": 208
+      },
+      {
+        "level": 16,
+        "row": 25853,
+        "column": 53417
+      }
+    ],
+    "provenance": {
+      "site": "Mars Pathfinder",
+      "imageStart": "2006-12-21T17:22:28Z",
+      "imageStop": "2006-12-21T17:22:33Z",
+      "incidenceDeg": 52.46,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "d7bd24b44063",
+  "tileCount": 3849,
+  "totalBytes": 22584405
+}

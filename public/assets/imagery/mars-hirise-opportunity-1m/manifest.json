@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-opportunity-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_021747_1780_ESP_022380_1780/ESP_021747_1780_RED_C_01_ORTHO.tif",
+    "bytes": 80847044,
+    "sha256": "9e784ba228cac4b61a90af81fb93371cb60185405dffc1f09d3843cf33216ff6",
+    "width": 6757,
+    "height": 13332,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_021747_1780_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 6757,
+    "productHeight": 13332,
+    "window": {
+      "west": -5.536837,
+      "east": -5.4215,
+      "south": -2.160533,
+      "north": -1.932964
+    },
+    "pixelsPerDegree": 58580.35334220656,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.0000032041929514114997,
+      "MINIMUM_LATITUDE": -0.000012471565873806156,
+      "EASTERNMOST_LONGITUDE": 0.000009757367127605221,
+      "WESTERNMOST_LONGITUDE": 4.484554176897859e-7
+    }
+  },
+  "region": {
+    "bbox": [
+      -5.625,
+      -2.8125,
+      -4.921875,
+      -1.40625
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.75819,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 85.81,
+      "regionMean": 113.177,
+      "samples": 571,
+      "correlation": 0.644,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 66400254,
+      "nullSamples": 23684070,
+      "meanReflectance": 112.4652650726306,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 4,
+        "skipped": 2,
+        "filled": 4
+      },
+      "11": {
+        "written": 6,
+        "skipped": 2,
+        "filled": 6
+      },
+      "12": {
+        "written": 17,
+        "skipped": 4,
+        "filled": 15
+      },
+      "13": {
+        "written": 54,
+        "skipped": 18,
+        "filled": 33
+      },
+      "14": {
+        "written": 190,
+        "skipped": 52,
+        "filled": 70
+      },
+      "15": {
+        "written": 702,
+        "skipped": 244,
+        "filled": 143
+      },
+      "16": {
+        "written": 2690,
+        "skipped": 922,
+        "filled": 291
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 130,
+        "column": 248
+      },
+      {
+        "level": 16,
+        "row": 33540,
+        "column": 63561
+      }
+    ],
+    "provenance": {
+      "site": "Opportunity, Victoria crater",
+      "imageStart": "2011-03-18T01:06:00Z",
+      "imageStop": "2011-03-18T01:06:05Z",
+      "incidenceDeg": 49.25,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "96acfadeb177",
+  "tileCount": 3667,
+  "totalBytes": 25134471
+}

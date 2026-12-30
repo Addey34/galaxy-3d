@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-phoenix-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_008591_2485_PSP_008644_2485/PSP_008591_2485_RED_C_01_ORTHO.tif",
+    "bytes": 81408526,
+    "sha256": "4c23411d2608b5f1389a94443a61a07016cf7e2512a5de5e784e825db5a9b95c",
+    "width": 13201,
+    "height": 12615,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "PSP_008591_2485_RED_C_01_ORTHO",
+    "productVersion": "1.0",
+    "productCreated": null,
+    "productWidth": 13203,
+    "productHeight": 12615,
+    "window": {
+      "west": -125.914252,
+      "east": -125.566769,
+      "south": 68.121496,
+      "north": 68.292335
+    },
+    "pixelsPerDegree": 59481.993411704505,
+    "standardParallel": 90,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00015360394432661906,
+      "MINIMUM_LATITUDE": -0.00003603442779365196,
+      "EASTERNMOST_LONGITUDE": -0.00021211688311950638,
+      "WESTERNMOST_LONGITUDE": 0.00018876092842390335
+    }
+  },
+  "region": {
+    "bbox": [
+      -126.5625,
+      67.5,
+      -125.15625,
+      68.90625
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 1.0097,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 102.659,
+      "regionMean": 101.67,
+      "samples": 1421,
+      "correlation": 0.157,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 64065527,
+      "nullSamples": 102465088,
+      "meanReflectance": 101.59903802867336,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0.000003574465250242927,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 3,
+        "skipped": 1,
+        "filled": 3
+      },
+      "9": {
+        "written": 4,
+        "skipped": 0,
+        "filled": 4
+      },
+      "10": {
+        "written": 6,
+        "skipped": 0,
+        "filled": 6
+      },
+      "11": {
+        "written": 9,
+        "skipped": 6,
+        "filled": 9
+      },
+      "12": {
+        "written": 32,
+        "skipped": 13,
+        "filled": 23
+      },
+      "13": {
+        "written": 117,
+        "skipped": 36,
+        "filled": 53
+      },
+      "14": {
+        "written": 422,
+        "skipped": 122,
+        "filled": 99
+      },
+      "15": {
+        "written": 1593,
+        "skipped": 455,
+        "filled": 194
+      },
+      "16": {
+        "written": 6188,
+        "skipped": 1813,
+        "filled": 376
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 30,
+        "column": 76
+      },
+      {
+        "level": 16,
+        "row": 7935,
+        "column": 19711
+      }
+    ],
+    "provenance": {
+      "site": "Phoenix",
+      "imageStart": "2008-05-26T22:04:25Z",
+      "imageStop": "2008-05-26T22:04:35Z",
+      "incidenceDeg": 48.8,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "63d76ef2c468",
+  "tileCount": 8374,
+  "totalBytes": 70673543
+}

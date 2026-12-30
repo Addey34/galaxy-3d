@@ -17,7 +17,8 @@
  * de la teinte moyenne du sol vu, comme dans la texture du globe (`scripts/lib/never-seen.mjs`), au lieu du noir.
  *
  * MODE REGION (`region: true` dans la recette) : voir `bakeRegion` ; une source PDS3 flottante qui
- * ne couvre qu'une emprise, des tuiles seulement la ou tout est valide.
+ * ne couvre qu'une emprise, des tuiles seulement la ou tout est valide ; avec `fillFromBase`, les tuiles a cheval sont
+ * completees par la carte generale (`resampleFilledTile`) et leur part d'image est ecrite a l'inventaire (`share`).
  *
  * La source est telechargee une fois dans `.cache/imagery-bake/`, sa taille CONFRONTEE a la recette
  * (un fichier remplace chez l'editeur ne se cuit pas en silence) et son SHA-256 ecrit au manifeste.
@@ -39,7 +40,13 @@ import sharp from 'sharp';
 import { readTiffTags } from './geotiff-grid.mjs';
 import { cropPadding, readFloat32Strips } from './icy-sources.mjs';
 import { meanSeenTone, neverSeenMask, paintMask } from './lib/never-seen.mjs';
-import { photometryStats, resampleTile } from './pds-region.mjs';
+import {
+  photometryStats,
+  regionExtent,
+  resampleFilledTile,
+  resampleTile,
+} from './pds-region.mjs';
+import { openBase } from './region-base.mjs';
 import { regionProbes } from './region-probes.mjs';
 import { downloadSource, loadRegionSource } from './region-source.mjs';
 
@@ -350,6 +357,51 @@ async function bake(id, target) {
     );
 }
 
+/** L'emprise des tuiles du premier niveau écrit. */
+function tileExtent(objects) {
+  const all = objects.map(({ path }) =>
+    /(\d+)\/(\d+)\/(\d+)\.jpg$/.exec(path).slice(1).map(Number)
+  );
+  const level = Math.min(...all.map((t) => t[0]));
+  const deg = 180 / 2 ** level;
+  const rows = all.filter((t) => t[0] === level).map((t) => t[1]);
+  const columns = all.filter((t) => t[0] === level).map((t) => t[2]);
+  return [
+    -180 + Math.min(...columns) * deg,
+    90 - (Math.max(...rows) + 1) * deg,
+    -180 + (Math.max(...columns) + 1) * deg,
+    90 - Math.min(...rows) * deg,
+  ];
+}
+
+/** La carte générale autour d'une région ; `fillFromBase.limit` garde une tuile complétée hors de la région voisine. */
+async function openFill(target, src) {
+  const { base, sampler } = await openBase(target.body);
+  const { lonEast, latSouth } = regionExtent(src);
+  const margin = 180 / 2 ** Math.min(...target.levels);
+  const around = {
+    west: src.lonWest - margin,
+    east: lonEast + margin,
+    south: Math.max(-90, latSouth - margin),
+    north: Math.min(90, src.latTop + margin),
+  };
+  const limit = { ...around, ...(target.fillFromBase.limit ?? {}) };
+  return {
+    base,
+    colour: target.body !== 'moon',
+    colourAt: await sampler(around),
+    allows(level, row, column) {
+      const deg = 180 / 2 ** level;
+      return (
+        -180 + column * deg >= limit.west - 1e-9 &&
+        -180 + (column + 1) * deg <= limit.east + 1e-9 &&
+        90 - row * deg <= limit.north + 1e-9 &&
+        90 - (row + 1) * deg >= limit.south - 1e-9
+      );
+    },
+  };
+}
+
 async function bakeRegion(id, target) {
   const { source, tileSizePx, levels, jpegQuality, dnPerUnit } = target;
   const file = await downloadSource(source.url, source.bytes, SOURCE_CACHE);
@@ -365,8 +417,8 @@ async function bakeRegion(id, target) {
   const objects = [];
   let tileCount = 0;
   let totalBytes = 0;
-  const lonEast = src.lonWest + (src.width - 1) / src.pixelsPerDegreeLon;
-  const latSouth = src.latTop - (src.height - 1) / src.pixelsPerDegree;
+  const { lonEast, latSouth } = regionExtent(src);
+  const fill = target.fillFromBase ? await openFill(target, src) : null;
   for (const level of levels) {
     const tileDeg = 180 / 2 ** level;
     const column0 = Math.floor((src.lonWest + 180) / tileDeg);
@@ -376,21 +428,25 @@ async function bakeRegion(id, target) {
     perLevel[level] = { written: 0, skipped: 0 };
     for (let row = row0; row <= row1; row++)
       for (let column = column0; column <= column1; column++) {
-        const gray = resampleTile(
-          src,
-          level,
-          row,
-          column,
-          tileSizePx,
-          dnPerUnit
-        );
-        if (!gray) {
+        const at = [src, level, row, column, tileSizePx, dnPerUnit];
+        const gray = resampleTile(...at);
+        const filled =
+          !gray && fill?.allows(level, row, column)
+            ? resampleFilledTile(...at, fill.colourAt)
+            : null;
+        if (!gray && !filled) {
           perLevel[level].skipped += 1;
           continue;
         }
-        const jpeg = await sharp(gray, {
-          raw: { width: tileSizePx, height: tileSizePx, channels: 1 },
-        })
+        let image = sharp(gray ?? filled.data, {
+          raw: {
+            width: tileSizePx,
+            height: tileSizePx,
+            channels: gray ? 1 : 3,
+          },
+        });
+        if (filled && !fill.colour) image = image.extractChannel(0);
+        const jpeg = await image
           .jpeg({ quality: jpegQuality, mozjpeg: true })
           .toBuffer();
         const rel = `${TILE_PATH}/${level}/${row}/${column}.jpg`;
@@ -404,7 +460,10 @@ async function bakeRegion(id, target) {
           path: rel,
           bytes: jpeg.length,
           sha256: createHash('sha256').update(jpeg).digest('hex'),
+          // Absent : tuile entièrement montrée par l'image.
+          ...(filled ? { share: Number(filled.share.toFixed(3)) } : {}),
         });
+        if (filled) perLevel[level].filled = (perLevel[level].filled ?? 0) + 1;
         perLevel[level].written += 1;
         tileCount++;
         totalBytes += jpeg.length;
@@ -414,12 +473,16 @@ async function bakeRegion(id, target) {
   const digest = hash.digest('hex').slice(0, 12);
   const halfLon = 0.5 / src.pixelsPerDegreeLon;
   const halfLat = 0.5 / src.pixelsPerDegree;
-  const bbox = [
-    src.lonWest - halfLon,
-    latSouth - halfLat,
-    lonEast + halfLon,
-    src.latTop + halfLat,
-  ];
+  // Le moteur ne demande une tuile à la région que si elle est TOUT ENTIÈRE dans son emprise : avec des tuiles complétées, l'emprise est
+  // celle des tuiles du premier niveau, pas celle de l'image.
+  const bbox = fill
+    ? tileExtent(objects)
+    : [
+        src.lonWest - halfLon,
+        latSouth - halfLat,
+        lonEast + halfLon,
+        src.latTop + halfLat,
+      ];
   const manifest = {
     id,
     body: target.body,
@@ -432,9 +495,13 @@ async function bakeRegion(id, target) {
       height: src.height,
       channels: 1,
       format:
-        source.format === 'murray-ctx-zip'
-          ? 'GeoTIFF 8 bits non compresse, dans un ZIP (Murray Lab)'
-          : 'PDS3 PC_REAL 32 bits',
+        {
+          'murray-ctx-zip':
+            'GeoTIFF 8 bits non compresse, dans un ZIP (Murray Lab)',
+          'hirise-ortho-cog': 'GeoTIFF 8 bits a tuiles (USGS, HiRISE)',
+        }[source.format] ??
+        src.sampleFormat ??
+        'PDS3 PC_REAL 32 bits',
       productId: src.label.productId,
       productVersion: src.label.version,
       productCreated: src.label.created,
@@ -455,6 +522,9 @@ async function bakeRegion(id, target) {
       // plus petite que la tuile d'un niveau n'en écrit aucune à ce niveau).
       levels,
       writtenLevels: levels.filter((l) => perLevel[l].written > 0),
+      ...(fill
+        ? { fill: { base: fill.base.id, level: fill.base.maxLevel } }
+        : {}),
       dnPerUnit,
       toneMatch: target.toneMatch,
       photometry: photometryStats(src, dnPerUnit),

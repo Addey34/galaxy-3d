@@ -1,0 +1,129 @@
+{
+  "id": "moon-lroc-nac-change6-4m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE6/NAC_DTM_CHANGE6_M1487691414_4M.IMG",
+    "bytes": 98138250,
+    "sha256": "01b1fee64c302b568b24fa0c943ed7e85239f48c3cdb6c67d8d709ed1a26c7e0",
+    "width": 4185,
+    "height": 11724,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_CHANGE6_M1487691414_4M",
+    "productVersion": "v1.9",
+    "productCreated": "2025-05-07T11:25:37",
+    "productWidth": 4185,
+    "productHeight": 11724,
+    "pixelsPerDegree": 7580.83760604,
+    "standardParallel": -42,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00019786731728288487,
+      "MINIMUM_LATITUDE": -0.00006595577231394145,
+      "WESTERNMOST_LONGITUDE": 0.0002662567347044842,
+      "EASTERNMOST_LONGITUDE": 0.00008875224187931963
+    }
+  },
+  "region": {
+    "bbox": [
+      -154.3359375,
+      -42.890625,
+      -153.6328125,
+      -41.1328125
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1700.3,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 45.436,
+      "regionMean": 0.0267232,
+      "samples": 91869,
+      "correlation": 0.555,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 29829256,
+      "nullSamples": 19235684,
+      "meanReflectance": 0.026735097908818936,
+      "maxReflectance": 0.11809509247541428,
+      "clippedHighFraction": 0,
+      "zeroFraction": 6.704826965848561e-8
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 10,
+        "skipped": 8,
+        "filled": 10
+      },
+      "10": {
+        "written": 33,
+        "skipped": 17,
+        "filled": 24
+      },
+      "11": {
+        "written": 117,
+        "skipped": 54,
+        "filled": 52
+      },
+      "12": {
+        "written": 413,
+        "skipped": 199,
+        "filled": 103
+      },
+      "13": {
+        "written": 1546,
+        "skipped": 868,
+        "filled": 201
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 375,
+        "column": 73
+      },
+      {
+        "level": 13,
+        "row": 6007,
+        "column": 1183
+      }
+    ],
+    "provenance": {
+      "site": "Chang'e 6 landing site",
+      "imageStart": "2024-12-01T11:22:27",
+      "imageStop": "2024-12-01T11:23:02"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 13,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "5c1c293e0e2f",
+  "tileCount": 2119,
+  "totalBytes": 6589246
+}

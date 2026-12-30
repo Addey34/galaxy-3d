@@ -1,11 +1,12 @@
 /* global URL, console, fetch */
 import { createHash } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
 import { readCtxWindow, sha256File } from './ctx-zip.mjs';
+import { readHiriseWindow } from './hirise-ortho.mjs';
 import { readRegionSource } from './pds-region.mjs';
 
 /**
@@ -13,16 +14,22 @@ import { readRegionSource } from './pds-region.mjs';
  * cuiseur (`bake-imagery-tiles.mjs`) et pour les mesures qui lisent la même source
  * (`region-tone-match.mjs`, `measure-region-relief.mjs`).
  *
- * Deux familles, une seule forme rendue (celle que lit `pds-region.resampleTile`) :
+ * Trois familles, une seule forme rendue (celle que lit `pds-region.resampleTile`) :
  *   - `format` absent ou `pds3-float32` : un produit PDS3 ISIS flottant 32 bits (mosaïque ROI de LROC) ;
  *   - `format: 'murray-ctx-zip'` : un quad ZIP du Murray Lab, fenêtre `source.window` lue dans le
- *     GeoTIFF 8 bits sans l'extraire (`ctx-zip.mjs`).
+ *     GeoTIFF 8 bits sans l'extraire (`ctx-zip.mjs`) ;
+ *   - `format: 'hirise-ortho-cog'` : une ortho-image HiRISE de l'USGS (GeoTIFF à tuiles, 1 m par pixel) et son étiquette PDS3
+ *     (`source.label`), qui tranche la géoréférence (`hirise-ortho.mjs`).
  *
  * Le téléchargement est REPRENABLE (plage `Range` depuis la taille déjà reçue), en flux (un quad pèse
  * 1,8 Go) et sa taille est CONFRONTÉE à la recette : un fichier remplacé chez l'éditeur ne se cuit pas
  * en silence.
  */
-export const SOURCE_FORMATS = ['pds3-float32', 'murray-ctx-zip'];
+export const SOURCE_FORMATS = [
+  'pds3-float32',
+  'murray-ctx-zip',
+  'hirise-ortho-cog',
+];
 
 export async function downloadSource(url, bytes, cacheDir) {
   mkdirSync(cacheDir, { recursive: true });
@@ -69,6 +76,23 @@ export async function loadRegionSource(file, source) {
         centerLongitude: 0,
       },
       deviations: src.geometry.deviations,
+    };
+  }
+  if (source.format === 'hirise-ortho-cog') {
+    const label = await downloadSource(
+      source.label.url,
+      source.label.bytes,
+      dirname(file)
+    );
+    const src = readHiriseWindow(file, label, { window: source.window });
+    if (src.label.productId !== source.productId)
+      throw new Error(
+        `${src.label.productId} lu, la recette attend ${source.productId}`
+      );
+    return {
+      ...src,
+      sha256: await sha256File(file),
+      bytes: statSync(file).size,
     };
   }
   const src = readRegionSource(file, source);

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "moon-lroc-nac-luna21-5m",
+  "type": "tileset",
+  "body": "moon",
+  "title": "LROC NAC controlled mosaic, Luna 21 and Lunokhod 2 low sun, 5 m (NAC_ROI_LUNA_21_LOA_E261N0305_5M v1.3), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      29.53125,
+      24.9609375,
+      31.2890625,
+      27.421875
+    ]
+  },
+  "mission": "Lunar Reconnaissance Orbiter",
+  "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-luna21-5m/e4478eb6d8ef/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 9,
+    "maxLevel": 12
+  },
+  "publishedPixelsPerDegree": 6064.67,
+  "acquired": {
+    "interval": [
+      [
+        "2013-06-26T21:35:27Z",
+        "2013-06-27T01:33:15Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://lroc.im-ldi.com/about/terms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/moon-lroc-nac-luna21-5m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_LUNA_21_LOA_E261N0305_5M"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNA_21_LOA/NAC_ROI_LUNA_21_LOA_E261N0305_5M.IMG"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.hou.usra.edu/meetings/lpsc2014/pdf/2885.pdf"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic of Klem et al. 2014)",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-30"
+}

@@ -22,4 +22,5 @@ export interface RegionalPublicationBundle {
   totals: { regions: number; objects: number; bytes: number };
   regions: RegionalPublicationRegion[];
 }
-export function buildBundle(): RegionalPublicationBundle;
+export const BUNDLES: readonly string[];
+export function buildBundle(bundleId?: string): RegionalPublicationBundle;

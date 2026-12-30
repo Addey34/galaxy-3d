@@ -1,0 +1,128 @@
+{
+  "id": "moon-lroc-nac-surveyor5-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/APOLLO11HIA/NAC_ROI_APOLLO11HIA_E010N0234_5M.IMG",
+    "bytes": 241106344,
+    "sha256": "995d4e771fce918c4e30992f3021565c97ccc6bee528eeb47726827266c7fe26",
+    "width": 2623,
+    "height": 13692,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_APOLLO11HIA_E010N0234_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2021-04-07T20:11:03",
+    "productWidth": 4402,
+    "productHeight": 13692,
+    "window": {
+      "west": 23,
+      "east": 23.4333,
+      "south": -0.14,
+      "north": 2.12
+    },
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 1,
+    "centerLongitude": 23.4,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000012670170438600081,
+      "MINIMUM_LATITUDE": 0.000035101501204171104,
+      "WESTERNMOST_LONGITUDE": 0.00003794637395060363,
+      "EASTERNMOST_LONGITUDE": -0.00006563147411142722
+    }
+  },
+  "region": {
+    "bbox": [
+      22.8515625,
+      -0.3515625,
+      23.203125,
+      2.109375
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 962.4,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 40.851,
+      "regionMean": 0.0424474,
+      "samples": 121537,
+      "correlation": 0.487,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 34036384,
+      "nullSamples": 1877732,
+      "meanReflectance": 0.04244629748908129,
+      "maxReflectance": 0.11574077606201172,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 7,
+        "skipped": 9,
+        "filled": 7
+      },
+      "10": {
+        "written": 39,
+        "skipped": 17,
+        "filled": 15
+      },
+      "11": {
+        "written": 131,
+        "skipped": 31,
+        "filled": 35
+      },
+      "12": {
+        "written": 516,
+        "skipped": 67,
+        "filled": 71
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 253,
+        "column": 577
+      },
+      {
+        "level": 12,
+        "row": 2027,
+        "column": 4619
+      }
+    ],
+    "provenance": {
+      "site": "Surveyor 5 landing site",
+      "imageStart": "2009-09-04T16:08:27",
+      "imageStop": "2009-09-04T18:08:40"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "6a37a7d8e166",
+  "tileCount": 693,
+  "totalBytes": 1947697
+}

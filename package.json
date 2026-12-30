@@ -59,6 +59,7 @@
     "rings:generate": "node scripts/generate-ring-profile.mjs",
     "moons:published": "node scripts/generate-published-orbits.mjs",
     "gazetteer:generate": "node scripts/generate-gazetteer.mjs",
+    "landings:generate": "node scripts/generate-landing-sites.mjs",
     "earthnames:generate": "node scripts/generate-earth-names.mjs",
     "surface:regions": "node scripts/generate-regional-coverage.mjs",
     "places:pull": "node scripts/pull-ode-footprints.mjs",

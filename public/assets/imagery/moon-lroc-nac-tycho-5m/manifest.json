@@ -1,0 +1,288 @@
+{
+  "id": "moon-lroc-nac-tycho-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/TYCHOCTRLOA/NAC_ROI_TYCHOCTRLOA_E430S3489_5M.IMG",
+    "bytes": 222947400,
+    "sha256": "a5de2b3f48168ecced31407bbaff1e95c9955664b5474287a864d0ead1aa7fbb",
+    "width": 6565,
+    "height": 8489,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_TYCHOCTRLOA_E430S3489_5M",
+    "productVersion": "v1.2",
+    "productCreated": "2020-08-27T00:15:42",
+    "productWidth": 6565,
+    "productHeight": 8489,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": -43,
+    "centerLongitude": 0,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.00001047246863095097,
+      "MINIMUM_LATITUDE": 0.00002898142730600739,
+      "WESTERNMOST_LONGITUDE": -0.00003938658403512818,
+      "EASTERNMOST_LONGITUDE": -0.00013407778550345029
+    }
+  },
+  "region": {
+    "bbox": [
+      -11.953125,
+      -43.9453125,
+      -10.1953125,
+      -42.1875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 139.97,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 121.935,
+      "regionMean": 0.871153,
+      "samples": 211838,
+      "correlation": 0.06,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 43298568,
+      "nullSamples": 12431717,
+      "meanReflectance": 0.8709491271801634,
+      "maxReflectance": 12.812909126281738,
+      "clippedHighFraction": 0.03640942582673866,
+      "zeroFraction": 0.026808600228996025
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 25,
+        "skipped": 0,
+        "filled": 23
+      },
+      "10": {
+        "written": 83,
+        "skipped": 7,
+        "filled": 59
+      },
+      "11": {
+        "written": 258,
+        "skipped": 48,
+        "filled": 113
+      },
+      "12": {
+        "written": 948,
+        "skipped": 207,
+        "filled": 220
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 378,
+        "column": 480
+      },
+      {
+        "level": 12,
+        "row": 3027,
+        "column": 3843
+      }
+    ],
+    "provenance": {
+      "site": "Tycho crater",
+      "incidence": "Low Sun",
+      "imageStart": "2009-07-14T15:00:29",
+      "imageStop": "2010-12-15T12:42:36",
+      "mapProjectionDtm": "",
+      "radiusSource": "",
+      "images": [
+        {
+          "id": "M129369888L",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M129369888R",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M144702076L",
+          "incidenceDeg": 61,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M144702076R",
+          "incidenceDeg": 61,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M135264394L",
+          "incidenceDeg": 67,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M135264394R",
+          "incidenceDeg": 67,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M142341202L",
+          "incidenceDeg": 46,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M142341202R",
+          "incidenceDeg": 46,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M135257592L",
+          "incidenceDeg": 67,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M135257592R",
+          "incidenceDeg": 67,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M119929934L",
+          "incidenceDeg": 65,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M119929934R",
+          "incidenceDeg": 65,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M127001587L",
+          "incidenceDeg": 52,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M127001587R",
+          "incidenceDeg": 52,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M127008391L",
+          "incidenceDeg": 51,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M127008391R",
+          "incidenceDeg": 51,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M122291425L",
+          "incidenceDeg": 50,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M122291425R",
+          "incidenceDeg": 50,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M117568330L",
+          "incidenceDeg": 84,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M117568330R",
+          "incidenceDeg": 84,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M142334392L",
+          "incidenceDeg": 45,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M142334392R",
+          "incidenceDeg": 45,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M132896320L",
+          "incidenceDeg": 86,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M132896320R",
+          "incidenceDeg": 86,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M104584909L",
+          "incidenceDeg": 62,
+          "pixelScaleM": 0.62
+        },
+        {
+          "id": "M104584909R",
+          "incidenceDeg": 62,
+          "pixelScaleM": 0.62
+        },
+        {
+          "id": "M102222897L",
+          "incidenceDeg": 81,
+          "pixelScaleM": 0.6
+        },
+        {
+          "id": "M102222897R",
+          "incidenceDeg": 81,
+          "pixelScaleM": 0.6
+        },
+        {
+          "id": "M114024246L",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M114024246R",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M147056191L",
+          "incidenceDeg": 81,
+          "pixelScaleM": 0.95
+        },
+        {
+          "id": "M147056191R",
+          "incidenceDeg": 81,
+          "pixelScaleM": 0.95
+        }
+      ],
+      "readme": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/TYCHOCTRLOA/NAC_ROI_TYCHOCTRLOA_E430S3489_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "686e7e66b83e",
+  "tileCount": 1314,
+  "totalBytes": 25441236
+}

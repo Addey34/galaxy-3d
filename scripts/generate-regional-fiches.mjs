@@ -31,6 +31,8 @@ const round = (value, digits) => Number(value.toFixed(digits));
 export function buildFiche(id, target, manifest) {
   const fiche = target.fiche;
   const [west, south, east, north] = manifest.region.bbox;
+  // Une emprise de TUILES (`region.fill`) s'écrit exacte : arrondie au millionième, elle ne contiendrait plus ses propres tuiles de bord.
+  const digits = manifest.region.fill ? 9 : 6;
   return {
     $schema: '../../schema/product.schema.json',
     id,
@@ -40,7 +42,7 @@ export function buildFiche(id, target, manifest) {
     providerId: 'galaxy-data-tiles',
     regional: true,
     coverage: {
-      bbox: [west, south, east, north].map((v) => round(v, 6)),
+      bbox: [west, south, east, north].map((v) => round(v, digits)),
     },
     mission: fiche.mission,
     instrument: fiche.instrument,

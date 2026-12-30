@@ -254,7 +254,9 @@ describe('mosaïques cuites : recette, manifeste, fiche', () => {
         const bbox = (tileset as { coverage?: { bbox: number[] } }).coverage
           ?.bbox;
         expect(bbox, tileset.id).toEqual(
-          m.region.bbox.map((v) => Math.round(v * 1e6) / 1e6)
+          m.region.bbox.map((v) =>
+            Number(v.toFixed('fill' in m.region! ? 9 : 6))
+          )
         );
       } else expect(service.minLevel, tileset.id).toBe(0);
       expect(service.matrix, tileset.id).toEqual(m.matrix);

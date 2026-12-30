@@ -15,6 +15,7 @@ import {
   relativeError,
 } from '@/config/interstellarAccuracy';
 import { SHAPE_MODEL_GAPS, shapeGapLine } from '@/config/shapeModelGaps';
+import { REGION_GAPS, RELIEF_GAPS } from '@/config/surfaceGaps';
 import type { Capability, Inventory, InventoryRow } from './collect';
 
 /**
@@ -345,6 +346,17 @@ export function renderInventory(inventory: Inventory): string {
         (gap) => `    ${pad(gap.body, 12)} ${shapeGapLine(gap)}`
       )
     );
+
+  out.push(
+    '',
+    `SURFACE CARTOGRAPHIEE, SANS RELIEF (${RELIEF_GAPS.length}, recherche du 2026-12-30)`,
+    ...RELIEF_GAPS.map((gap) => `  ${pad(gap.body, 12)} ${gap.detail}`),
+    '',
+    `LIEUX SANS IMAGE REGIONALE (${REGION_GAPS.length})`,
+    ...REGION_GAPS.map(
+      (gap) => `  ${pad(gap.body, 12)} ${gap.place} : ${gap.detail}`
+    )
+  );
 
   const under = inventory.rows
     .filter(

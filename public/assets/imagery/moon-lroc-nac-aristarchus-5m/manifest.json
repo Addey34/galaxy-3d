@@ -1,0 +1,169 @@
+{
+  "id": "moon-lroc-nac-aristarchus-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/ARISTARCLOA/NAC_ROI_ARISTARCLOA_E238N3125_5M.IMG",
+    "bytes": 382491648,
+    "sha256": "c06bf3e3ac5268b0aac3b0d891fc8c04a54cabcbbbcfabc9c53b8676b62603c0",
+    "width": 10164,
+    "height": 9407,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_ARISTARCLOA_E238N3125_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2020-08-28T08:22:10",
+    "productWidth": 10164,
+    "productHeight": 9407,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 23.8,
+    "centerLongitude": 312.5,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.00004257338793323129,
+      "MINIMUM_LATITUDE": 0.00010405171144967085,
+      "WESTERNMOST_LONGITUDE": 0.00008590720148049513,
+      "EASTERNMOST_LONGITUDE": -0.00012083852027444664
+    }
+  },
+  "region": {
+    "bbox": [
+      -48.515625,
+      22.8515625,
+      -46.40625,
+      24.609375
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 985.25,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 98.861,
+      "regionMean": 0.100341,
+      "samples": 364580,
+      "correlation": 0.808,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 92822651,
+      "nullSamples": 2790097,
+      "meanReflectance": 0.10029012940178829,
+      "maxReflectance": 1.2754677534103394,
+      "clippedHighFraction": 0.017105383038456854,
+      "zeroFraction": 0.0002882593818614381
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 30,
+        "skipped": 0,
+        "filled": 18
+      },
+      "10": {
+        "written": 110,
+        "skipped": 0,
+        "filled": 38
+      },
+      "11": {
+        "written": 381,
+        "skipped": 18,
+        "filled": 75
+      },
+      "12": {
+        "written": 1493,
+        "skipped": 61,
+        "filled": 158
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 188,
+        "column": 376
+      },
+      {
+        "level": 12,
+        "row": 1507,
+        "column": 3015
+      }
+    ],
+    "provenance": {
+      "site": "Aristarchus Crater",
+      "incidence": "Low Sun",
+      "imageStart": "2012-07-13T04:40:38",
+      "imageStop": "2012-07-13T10:38:23",
+      "sigma0": 0.43,
+      "mapProjectionDtm": "SLDEM2015 [BARKERETAL2016]",
+      "radiusSource": "SLDEM2015 [BARKERETAL2016]",
+      "images": [
+        {
+          "id": "M1096815140L",
+          "incidenceDeg": 69,
+          "pixelScaleM": 1.16
+        },
+        {
+          "id": "M1096815140R",
+          "incidenceDeg": 69,
+          "pixelScaleM": 1.17
+        },
+        {
+          "id": "M1096800850L",
+          "incidenceDeg": 68,
+          "pixelScaleM": 1.12
+        },
+        {
+          "id": "M1096800850R",
+          "incidenceDeg": 68,
+          "pixelScaleM": 1.12
+        },
+        {
+          "id": "M1096807995L",
+          "incidenceDeg": 68,
+          "pixelScaleM": 1.13
+        },
+        {
+          "id": "M1096807995R",
+          "incidenceDeg": 68,
+          "pixelScaleM": 1.13
+        },
+        {
+          "id": "M1096793706L",
+          "incidenceDeg": 67,
+          "pixelScaleM": 1.13
+        },
+        {
+          "id": "M1096793706R",
+          "incidenceDeg": 67,
+          "pixelScaleM": 1.13
+        }
+      ],
+      "readme": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/ARISTARCLOA/NAC_ROI_ARISTARCLOA_E238N3125_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "a825641ba1dd",
+  "tileCount": 2014,
+  "totalBytes": 32634375
+}

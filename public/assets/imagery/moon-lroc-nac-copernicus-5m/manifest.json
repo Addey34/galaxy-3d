@@ -1,0 +1,198 @@
+{
+  "id": "moon-lroc-nac-copernicus-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/COPERNICLOA/NAC_ROI_COPERNICLOA_E098N3401_5M.IMG",
+    "bytes": 176218260,
+    "sha256": "0d0d63e9c538878df706ff18f533a2ac61d920540d5a701e6b7723acc1862f91",
+    "width": 5573,
+    "height": 7904,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_COPERNICLOA_E098N3401_5M",
+    "productVersion": "v1.2",
+    "productCreated": "2020-08-27T01:00:11",
+    "productWidth": 5573,
+    "productHeight": 7904,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 10,
+    "centerLongitude": 0,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000051284755528513415,
+      "MINIMUM_LATITUDE": 0.00009754138730144746,
+      "WESTERNMOST_LONGITUDE": -0.00005132495118687075,
+      "EASTERNMOST_LONGITUDE": -0.00011400069672617974
+    }
+  },
+  "region": {
+    "bbox": [
+      -20.7421875,
+      8.7890625,
+      -19.3359375,
+      10.546875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 115.4,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 101.754,
+      "regionMean": 0.881782,
+      "samples": 149961,
+      "correlation": 0.255,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 41245503,
+      "nullSamples": 2803489,
+      "meanReflectance": 0.8813479972917843,
+      "maxReflectance": 12.88528060913086,
+      "clippedHighFraction": 0.01044967253763398,
+      "zeroFraction": 0.024247055491116207
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 18,
+        "skipped": 2,
+        "filled": 13
+      },
+      "10": {
+        "written": 59,
+        "skipped": 4,
+        "filled": 30
+      },
+      "11": {
+        "written": 188,
+        "skipped": 4,
+        "filled": 60
+      },
+      "12": {
+        "written": 657,
+        "skipped": 25,
+        "filled": 119
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 228,
+        "column": 454
+      },
+      {
+        "level": 12,
+        "row": 1827,
+        "column": 3639
+      }
+    ],
+    "provenance": {
+      "site": "Copernicus crater",
+      "incidence": "Low Sun",
+      "imageStart": "2009-07-15T08:37:03",
+      "imageStop": "2010-11-18T21:35:02",
+      "mapProjectionDtm": "",
+      "radiusSource": "",
+      "images": [
+        {
+          "id": "M114084316L",
+          "incidenceDeg": 58,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M114084316R",
+          "incidenceDeg": 58,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M144755352L",
+          "incidenceDeg": 51,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M144755352R",
+          "incidenceDeg": 51,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M119985215L",
+          "incidenceDeg": 53,
+          "pixelScaleM": 0.82
+        },
+        {
+          "id": "M119985215R",
+          "incidenceDeg": 53,
+          "pixelScaleM": 0.82
+        },
+        {
+          "id": "M104648293L",
+          "incidenceDeg": 51,
+          "pixelScaleM": 1.24
+        },
+        {
+          "id": "M104648293R",
+          "incidenceDeg": 51,
+          "pixelScaleM": 1.24
+        },
+        {
+          "id": "M102286291L",
+          "incidenceDeg": 77,
+          "pixelScaleM": 1.23
+        },
+        {
+          "id": "M102286291R",
+          "incidenceDeg": 77,
+          "pixelScaleM": 1.23
+        },
+        {
+          "id": "M117623609L",
+          "incidenceDeg": 81,
+          "pixelScaleM": 0.47
+        },
+        {
+          "id": "M117623609R",
+          "incidenceDeg": 81,
+          "pixelScaleM": 0.47
+        },
+        {
+          "id": "M132956400L",
+          "incidenceDeg": 84,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M132956400R",
+          "incidenceDeg": 84,
+          "pixelScaleM": 0.5
+        }
+      ],
+      "readme": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/COPERNICLOA/NAC_ROI_COPERNICLOA_E098N3401_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "dc128050f15b",
+  "tileCount": 922,
+  "totalBytes": 11857559
+}

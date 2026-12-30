@@ -1,0 +1,129 @@
+{
+  "id": "moon-lroc-nac-surveyor1-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/FLMSTEEDHIA/NAC_ROI_FLMSTEEDHIA_E023S3168_5M.IMG",
+    "bytes": 346390984,
+    "sha256": "c9ee981ba5a9697b9b03aecd4ce3d912c3eed623aaceedbd76f02cff2af689bc",
+    "width": 6982,
+    "height": 12402,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_FLMSTEEDHIA_E023S3168_5M",
+    "productVersion": "v1.2",
+    "productCreated": "2020-08-28T14:58:52",
+    "productWidth": 6982,
+    "productHeight": 12402,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": -2,
+    "centerLongitude": 0,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000007288828602014519,
+      "MINIMUM_LATITUDE": 0.00005345395541977993,
+      "WESTERNMOST_LONGITUDE": 0.00005213869093267931,
+      "EASTERNMOST_LONGITUDE": -0.00015310066362417274
+    }
+  },
+  "region": {
+    "bbox": [
+      -43.9453125,
+      -3.515625,
+      -42.5390625,
+      -1.0546875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 37.282,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 36.805,
+      "regionMean": 0.987193,
+      "samples": 232662,
+      "correlation": 0.797,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 65088113,
+      "nullSamples": 21502651,
+      "meanReflectance": 0.9873067283916165,
+      "maxReflectance": 6.014856338500977,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 27,
+        "skipped": 1,
+        "filled": 27
+      },
+      "10": {
+        "written": 77,
+        "skipped": 14,
+        "filled": 56
+      },
+      "11": {
+        "written": 284,
+        "skipped": 66,
+        "filled": 115
+      },
+      "12": {
+        "written": 1065,
+        "skipped": 231,
+        "filled": 275
+      },
+      "13": {
+        "written": 3970,
+        "skipped": 1160,
+        "filled": 552
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 262,
+        "column": 388
+      },
+      {
+        "level": 13,
+        "row": 4199,
+        "column": 6224
+      }
+    ],
+    "provenance": {
+      "site": "Surveyor 1 landing site and Flamsteed ring",
+      "imageStart": "2009-09-09T17:39:52",
+      "imageStop": "2010-10-24T09:10:15"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 13,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "4b1af967c28d",
+  "tileCount": 5423,
+  "totalBytes": 9690826
+}

@@ -1,0 +1,405 @@
+{
+  "generatedBy": "pnpm landings:generate",
+  "bodies": {
+    "moon": [
+      {
+        "name": "Surveyor 1",
+        "lat": -2.4745,
+        "lon": 316.6602,
+        "date": "1966-06-02",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Surveyor 3",
+        "lat": -3.0162,
+        "lon": 336.582,
+        "date": "1967-04-20",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Surveyor 5",
+        "lat": 1.4551,
+        "lon": 23.1943,
+        "date": "1967-09-11",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Surveyor 6",
+        "lat": 0.4742,
+        "lon": 358.5725,
+        "date": "1967-11-10",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Surveyor 7",
+        "lat": -40.9812,
+        "lon": 348.4873,
+        "date": "1968-01-10",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 2
+      },
+      {
+        "name": "Apollo 11",
+        "lat": 0.67416,
+        "lon": 23.47314,
+        "date": "1969-07-20",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Apollo 12",
+        "lat": -3.0128,
+        "lon": 336.5781,
+        "date": "1969-11-19",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Luna 16",
+        "lat": -0.5137,
+        "lon": 56.3638,
+        "date": "1970-09-20",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 2
+      },
+      {
+        "name": "Luna 17",
+        "lat": 38.23764,
+        "lon": 324.99837,
+        "date": "1970-11-17",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Apollo 14",
+        "lat": -3.64589,
+        "lon": 342.52806,
+        "date": "1971-02-05",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Apollo 15",
+        "lat": 26.13239,
+        "lon": 3.6333,
+        "date": "1971-07-30",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Luna 20",
+        "lat": 3.7863,
+        "lon": 56.6242,
+        "date": "1972-02-21",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Apollo 16",
+        "lat": -8.9734,
+        "lon": 15.5011,
+        "date": "1972-04-21",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Apollo 17",
+        "lat": 20.1911,
+        "lon": 30.7723,
+        "date": "1972-12-11",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Luna 21",
+        "lat": 25.9994,
+        "lon": 30.4076,
+        "date": "1973-01-15",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Luna 23",
+        "lat": 12.6667,
+        "lon": 62.1511,
+        "date": "1974-11-06",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 2
+      },
+      {
+        "name": "Luna 24",
+        "lat": 12.7142,
+        "lon": 62.2129,
+        "date": "1976-08-18",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 2
+      },
+      {
+        "name": "Chang'e 3",
+        "lat": 44.1214,
+        "lon": 340.4883,
+        "date": "2013-12-14",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Chang'e 4",
+        "lat": -45.4561,
+        "lon": 177.5885,
+        "date": "2019-01-03",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Chang'e 5",
+        "lat": 43.0576,
+        "lon": 308.0839,
+        "date": "2020-12-01",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Chandrayaan-3",
+        "lat": -69.3741,
+        "lon": 32.32,
+        "date": "2023-08-23",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 3
+      },
+      {
+        "name": "SLIM",
+        "lat": -13.316,
+        "lon": 25.251,
+        "date": "2024-01-19",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 3
+      },
+      {
+        "name": "Odysseus",
+        "lat": -80.13,
+        "lon": 1.44,
+        "date": "2024-02-22",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Chang'e 6",
+        "lat": -41.6385,
+        "lon": 206.0148,
+        "date": "2024-06-01",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 4
+      },
+      {
+        "name": "Blue Ghost 1",
+        "lat": 18.562,
+        "lon": 61.81,
+        "date": "2025-03-02",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": 4
+      },
+      {
+        "name": "Athena (IM-2)",
+        "lat": -84.7906,
+        "lon": 29.1957,
+        "date": "2025-03-06",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      }
+    ],
+    "mars": [
+      {
+        "name": "Viking 1",
+        "lat": 22.269,
+        "lon": 312.049,
+        "date": "1976-07-20",
+        "source": {
+          "label": "NASA PDS, Orbital Data Explorer",
+          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+        },
+        "imageM": 1
+      },
+      {
+        "name": "Viking 2",
+        "lat": 47.668,
+        "lon": 134.28,
+        "date": "1976-09-03",
+        "source": {
+          "label": "NASA PDS, Orbital Data Explorer",
+          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+        },
+        "imageM": 1
+      },
+      {
+        "name": "Mars Pathfinder",
+        "lat": 19.095,
+        "lon": 326.747,
+        "date": "1997-07-04",
+        "source": {
+          "label": "NASA PDS, Orbital Data Explorer",
+          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+        },
+        "imageM": 1
+      },
+      {
+        "name": "Spirit",
+        "lat": -14.5692,
+        "lon": 175.4729,
+        "date": "2004-01-04",
+        "source": {
+          "label": "NASA PDS, Orbital Data Explorer",
+          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+        },
+        "imageM": 1
+      },
+      {
+        "name": "Opportunity",
+        "lat": -1.9462,
+        "lon": 354.4734,
+        "date": "2004-01-25",
+        "source": {
+          "label": "NASA PDS, Orbital Data Explorer",
+          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Phoenix",
+        "lat": 68.22,
+        "lon": 234.25,
+        "date": "2008-05-25",
+        "source": {
+          "label": "NASA PDS, Orbital Data Explorer",
+          "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm"
+        },
+        "imageM": 1
+      },
+      {
+        "name": "Curiosity",
+        "lat": -4.58947,
+        "lon": 137.44163,
+        "date": "2012-08-06",
+        "source": {
+          "label": "NASA/JPL-Caltech, Curiosity",
+          "url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints.json"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "InSight",
+        "lat": 4.50238,
+        "lon": 135.62345,
+        "date": "2018-11-26",
+        "source": {
+          "label": "Golombek et al. 2020",
+          "url": "https://doi.org/10.1029/2020EA001248"
+        },
+        "imageM": 1
+      },
+      {
+        "name": "Perseverance",
+        "lat": 18.44463,
+        "lon": 77.45089,
+        "date": "2021-02-18",
+        "source": {
+          "label": "NASA/JPL-Caltech, Perseverance",
+          "url": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json"
+        },
+        "imageM": 5
+      },
+      {
+        "name": "Zhurong",
+        "lat": 25.066,
+        "lon": 109.925,
+        "date": "2021-05-15",
+        "source": {
+          "label": "Localization and Surface Characterization by Zhurong (2021)",
+          "url": "https://doi.org/10.21203/rs.3.rs-836162/v1"
+        },
+        "imageM": 1
+      }
+    ]
+  }
+}

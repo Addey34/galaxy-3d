@@ -1,0 +1,149 @@
+{
+  "id": "moon-lroc-nac-luna20-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNA_20_LOA/NAC_ROI_LUNA_20_LOA_E034N0566_5M.IMG",
+    "bytes": 257856144,
+    "sha256": "54b27d9eeb68dc3cc5928b7600e1374ece738b2356718df728f594d02050071e",
+    "width": 5019,
+    "height": 12843,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_LUNA_20_LOA_E034N0566_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2020-08-29T07:09:36",
+    "productWidth": 5019,
+    "productHeight": 12843,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 3.8,
+    "centerLongitude": 56.6,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000047010312504980334,
+      "MINIMUM_LATITUDE": 0.00010183940415098292,
+      "WESTERNMOST_LONGITUDE": -0.00007035015885747953,
+      "EASTERNMOST_LONGITUDE": -0.00002376457111097352
+    }
+  },
+  "region": {
+    "bbox": [
+      55.8984375,
+      2.109375,
+      57.3046875,
+      4.5703125
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1039.8,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 70.258,
+      "regionMean": 0.0675706,
+      "samples": 213837,
+      "correlation": 0.86,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 59463479,
+      "nullSamples": 4995538,
+      "meanReflectance": 0.06757579531309026,
+      "maxReflectance": 0.5601573586463928,
+      "clippedHighFraction": 0.00012088091919411577,
+      "zeroFraction": 0.0012274929288950617
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 26,
+        "skipped": 2,
+        "filled": 17
+      },
+      "10": {
+        "written": 74,
+        "skipped": 4,
+        "filled": 33
+      },
+      "11": {
+        "written": 244,
+        "skipped": 6,
+        "filled": 65
+      },
+      "12": {
+        "written": 903,
+        "skipped": 77,
+        "filled": 130
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 246,
+        "column": 672
+      },
+      {
+        "level": 12,
+        "row": 1971,
+        "column": 5383
+      }
+    ],
+    "provenance": {
+      "site": "Luna 20 and Luna 18 impact",
+      "incidence": "Low Sun",
+      "imageStart": "2012-07-05T10:13:32",
+      "imageStop": "2012-07-05T12:13:21",
+      "sigma0": 0.45,
+      "mapProjectionDtm": "SLDEM2015 [BARKERETAL2016]",
+      "radiusSource": "NAC_DTM_LUNA20_E037N0566 [HENRIKSENETAL2016]",
+      "images": [
+        {
+          "id": "M1096129626L",
+          "incidenceDeg": 74,
+          "pixelScaleM": 1.22
+        },
+        {
+          "id": "M1096129626R",
+          "incidenceDeg": 74,
+          "pixelScaleM": 1.22
+        },
+        {
+          "id": "M1096122479L",
+          "incidenceDeg": 73,
+          "pixelScaleM": 1.19
+        },
+        {
+          "id": "M1096122479R",
+          "incidenceDeg": 73,
+          "pixelScaleM": 1.19
+        }
+      ],
+      "readme": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNA_20_LOA/NAC_ROI_LUNA_20_LOA_E034N0566_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "577f90b6075d",
+  "tileCount": 1247,
+  "totalBytes": 15825643
+}

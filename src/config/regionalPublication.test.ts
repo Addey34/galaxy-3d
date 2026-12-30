@@ -4,23 +4,22 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ALREADY_PUBLISHED,
+  BUNDLES,
   buildBundle,
 } from '../../scripts/regional-publication-bundle.mjs';
 
 /**
- * LE PAQUET DE PUBLICATION DES RÉGIONS (GAL-REGIONAL-EXPLORATION-001) : un seul, additif, dérivé
+ * LES PAQUETS DE PUBLICATION DES RÉGIONS (GAL-REGIONAL-EXPLORATION-001, puis lot 6) : additifs, dérivés
  * des inventaires du cuiseur, des manifestes et des fiches ; le fichier commité ne dérive pas.
  */
 const ROOT = resolve(import.meta.dirname, '../..');
-const bundle = buildBundle();
 
-describe('paquet de publication régional', () => {
+describe.each(BUNDLES)('paquet de publication %s', (id) => {
+  const bundle = buildBundle(id);
+
   it('le fichier commité est celui que les inventaires, manifestes et fiches produisent', () => {
     const committed = readFileSync(
-      resolve(
-        ROOT,
-        'scripts/pending-publication/regional-exploration-001/bundle.json'
-      ),
+      resolve(ROOT, `scripts/pending-publication/${id}/bundle.json`),
       'utf8'
     );
     expect(committed).toBe(`${JSON.stringify(bundle, null, 2)}\n`);
@@ -52,8 +51,29 @@ describe('paquet de publication régional', () => {
       );
   });
 
-  it('couvre les neuf régions du lot, Apollo 11 restant à son propre paquet', () => {
-    expect(bundle.regions.map((r) => r.id)).toEqual([
+  it('chaque région porte son crédit et ses droits', () => {
+    for (const r of bundle.regions) {
+      expect(r.credit.length, r.id).toBeGreaterThan(0);
+      expect(r.rights, r.id).toBeTruthy();
+    }
+  });
+});
+
+describe('le partage entre les paquets', () => {
+  const ids = BUNDLES.map((id) => buildBundle(id).regions.map((r) => r.id));
+
+  it('aucune région dans deux paquets, aucune région de la recette hors de tout paquet', () => {
+    const recipe = JSON.parse(
+      readFileSync(resolve(ROOT, 'scripts/imagery-tile-targets.json'), 'utf8')
+    ) as { targets: Record<string, { region?: boolean }> };
+    const expected = Object.entries(recipe.targets)
+      .filter(([id, t]) => t.region && !ALREADY_PUBLISHED.has(id))
+      .map(([id]) => id);
+    expect(ids.flat().sort()).toEqual(expected.sort());
+  });
+
+  it('le premier paquet, déjà en ligne, garde ses neuf régions, Apollo 11 restant à son propre paquet', () => {
+    expect(ids[0]).toEqual([
       'mars-ctx-murray-v01-gale-5m',
       'mars-ctx-murray-v01-jezero-5m',
       'mars-ctx-murray-v01-melas-5m',
@@ -64,12 +84,5 @@ describe('paquet de publication régional', () => {
       'moon-lroc-nac-apollo16-5m',
       'moon-lroc-nac-apollo17-5m',
     ]);
-  });
-
-  it('chaque région porte son crédit et ses droits', () => {
-    for (const r of bundle.regions) {
-      expect(r.credit.length, r.id).toBeGreaterThan(0);
-      expect(r.rights, r.id).toBeTruthy();
-    }
   });
 });

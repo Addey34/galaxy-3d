@@ -1,0 +1,149 @@
+{
+  "id": "moon-lroc-nac-change4-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE4_LOA/NAC_ROI_CHANGE4_LOA_E458S1776_5M.IMG",
+    "bytes": 242205808,
+    "sha256": "3b9fd9dee5f1fc0181e6a7322b4ce56cba40dd39b1728bbb78f1e6bde484064c",
+    "width": 3991,
+    "height": 15171,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_CHANGE4_LOA_E458S1776_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2020-08-28T04:33:40",
+    "productWidth": 3991,
+    "productHeight": 15171,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": -45.8,
+    "centerLongitude": 177.6,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00004145904798491529,
+      "MINIMUM_LATITUDE": 0.00009846487611753219,
+      "WESTERNMOST_LONGITUDE": 0.00010255076793441731,
+      "EASTERNMOST_LONGITUDE": -0.00021061216847328978
+    }
+  },
+  "region": {
+    "bbox": [
+      176.8359375,
+      -47.109375,
+      178.2421875,
+      -44.296875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1010.6,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 69.221,
+      "regionMean": 0.0684927,
+      "samples": 203409,
+      "correlation": 0.678,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 39557269,
+      "nullSamples": 20990192,
+      "meanReflectance": 0.06850999952250204,
+      "maxReflectance": 0.36702772974967957,
+      "clippedHighFraction": 0.000007154184481239087,
+      "zeroFraction": 0.00003208007104838304
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 23,
+        "skipped": 9,
+        "filled": 20
+      },
+      "10": {
+        "written": 69,
+        "skipped": 36,
+        "filled": 39
+      },
+      "11": {
+        "written": 238,
+        "skipped": 110,
+        "filled": 76
+      },
+      "12": {
+        "written": 872,
+        "skipped": 462,
+        "filled": 152
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 385,
+        "column": 1016
+      },
+      {
+        "level": 12,
+        "row": 3087,
+        "column": 8135
+      }
+    ],
+    "provenance": {
+      "site": "Chang'e 4 Landing Site",
+      "incidence": "Low Sun",
+      "imageStart": "2019-04-10T11:12:59",
+      "imageStop": "2019-04-10T13:10:51",
+      "sigma0": 0.7,
+      "mapProjectionDtm": "GLD100 with LOLA 30M POLE [SCHOLTENETAL2012]",
+      "radiusSource": "GLD100 with LOLA 30M POLE [SCHOLTENETAL2012]",
+      "images": [
+        {
+          "id": "M1309534046R",
+          "incidenceDeg": 71,
+          "pixelScaleM": 1.38
+        },
+        {
+          "id": "M1309534046L",
+          "incidenceDeg": 71,
+          "pixelScaleM": 1.39
+        },
+        {
+          "id": "M1309541071R",
+          "incidenceDeg": 72,
+          "pixelScaleM": 1.38
+        },
+        {
+          "id": "M1309541071L",
+          "incidenceDeg": 72,
+          "pixelScaleM": 1.38
+        }
+      ],
+      "readme": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE4_LOA/NAC_ROI_CHANGE4_LOA_E458S1776_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "dcbfde0a7479",
+  "tileCount": 1202,
+  "totalBytes": 13995742
+}

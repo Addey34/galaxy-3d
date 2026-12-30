@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* global console, process, fetch, Buffer */
+/* global console, process */
 /**
  * L'APPARIEMENT DE CONTINUITÉ D'UNE RÉGION À SA BASE (GAL-REGIONAL-EXPLORATION-001), mesuré.
  *
@@ -17,59 +17,29 @@
  * sur les niveaux sRGB bruts (comme la mesure d'Apollo 11). Rien n'est écrit : le résultat se reporte dans la recette
  * (`dnPerUnit`, `toneMatch`).
  */
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
 
-import { sourceCoordinates } from './pds-region.mjs';
+import { openBase } from './region-base.mjs';
+import { regionExtent, sourceCoordinates } from './pds-region.mjs';
 import { downloadSource, loadRegionSource } from './region-source.mjs';
-import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RECIPE = join(ROOT, 'scripts', 'imagery-tile-targets.json');
 const SOURCE_CACHE = join(ROOT, '.cache', 'imagery-bake');
-const CACHE = join(ROOT, '.cache', 'tone-match');
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 if (!only) {
   console.error('usage : --only <id>');
   process.exit(1);
 }
-mkdirSync(CACHE, { recursive: true });
 
 const recipe = JSON.parse(readFileSync(RECIPE, 'utf8'));
 const target = recipe.targets[only];
 if (!target?.region) throw new Error(`${only} : pas une région`);
 
-const { createServer } = await import('vite');
-const loader = await createServer({
-  configFile: REGISTRY_CONFIG,
-  logLevel: 'error',
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
-  resolve: { alias: { '@': join(ROOT, 'src') } },
-});
-const load = (path) => loader.ssrLoadModule(path);
-const { SURFACE_TILESETS } = await load('/src/config/surfaceTilesets.ts');
-const { tileUrl } = await load('/src/core/tileUrl.ts');
-const { tileBounds, tileIndexAt } = await load('/src/core/tilePyramid.ts');
-await loader.close();
-
-const base = SURFACE_TILESETS.get(target.body);
-if (!base) throw new Error(`${target.body} : pas de base streamée`);
-
-async function fetchTile(url) {
-  const file = join(CACHE, createHash('sha1').update(url).digest('hex'));
-  if (existsSync(file)) return readFileSync(file);
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url} : HTTP ${response.status}`);
-  const bytes = Buffer.from(await response.arrayBuffer());
-  writeFileSync(file, bytes);
-  return bytes;
-}
+const { base, tileIndexAt, readTile } = await openBase(target.body);
 
 const file = await downloadSource(
   target.source.url,
@@ -77,8 +47,7 @@ const file = await downloadSource(
   SOURCE_CACHE
 );
 const src = await loadRegionSource(file, target.source);
-const lonEast = src.lonWest + (src.width - 1) / src.pixelsPerDegreeLon;
-const latSouth = src.latTop - (src.height - 1) / src.pixelsPerDegree;
+const { lonEast, latSouth } = regionExtent(src);
 
 const level = base.maxLevel;
 const lat0 = tileIndexAt(level, src.latTop, src.lonWest, base.matrix);
@@ -87,13 +56,7 @@ const baseSamples = [];
 for (let row = lat0.row; row <= lat1.row; row += 1)
   for (let column = lat0.column; column <= lat1.column; column += 1) {
     const index = { level, row, column };
-    const bytes = await fetchTile(tileUrl(base.service, index));
-    const { data, info } = await sharp(bytes)
-      .removeAlpha()
-      .toColourspace('srgb')
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    const bounds = tileBounds(index, base.matrix);
+    const { data, info, bounds } = await readTile(index);
     const dLon = (bounds.east - bounds.west) / info.width;
     const dLat = (bounds.north - bounds.south) / info.height;
     for (let y = 0; y < info.height; y += 1) {

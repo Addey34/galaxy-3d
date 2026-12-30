@@ -68,6 +68,7 @@ const UNTRANSLATABLE = [
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   // Journal de mission : mots communs à l'anglais et au français, et le symbole d'unité « min ».
   'journal.kind.surface-contact': '« contact » est le même mot en français',
+  'bi.landing.position': '« position » est le même mot en français',
   'journal.kind.observation': '« observation » est le même mot en français',
   'journal.fact.instrument': '« instrument » est le même mot en français',
   'journal.minutes': 'un nombre et le symbole d’unité « min », rien à traduire',
