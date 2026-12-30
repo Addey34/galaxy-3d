@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "lcross",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "LCROSS",
+    "fr": "LCROSS",
+    "es": "LCROSS",
+    "pt-BR": "LCROSS"
+  },
+  "description": {
+    "en": "Launched with Lunar Reconnaissance Orbiter, it steered the empty upper stage of its rocket into a dark crater near the lunar south pole on 9 October 2009, flew through the debris, then struck the Moon in turn. NASA reported traces of water in the plume.",
+    "fr": "Lancée avec Lunar Reconnaissance Orbiter, elle a guidé l’étage vide de sa fusée vers un cratère obscur proche du pôle Sud de la Lune le 9 octobre 2009, traversé les débris, puis percuté la Lune à son tour. La NASA a annoncé des traces d’eau dans le panache.",
+    "es": "Lanzada con el Lunar Reconnaissance Orbiter, guió la etapa vacía de su cohete hacia un cráter oscuro cerca del polo sur de la Luna el 9 de octubre de 2009, atravesó los restos y chocó a su vez con la Luna. La NASA anunció rastros de agua en el penacho.",
+    "pt-BR": "Lançada com o Lunar Reconnaissance Orbiter, guiou o estágio vazio de seu foguete para uma cratera escura perto do polo sul da Lua em 9 de outubro de 2009, atravessou os detritos e depois colidiu também com a Lua. A NASA anunciou vestígios de água na pluma."
+  },
+  "launchDate": "2009-06-18",
+  "color": "0xb4f08a",
+  "identifiers": {
+    "naif": -18
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-031B"
+    },
+    "launchVehicle": {
+      "value": "Atlas V 401",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-031B"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-031B"
+    },
+    "massKg": {
+      "value": 534,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2009-031B"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2009-06-19T11:30:00Z",
+      "to": "2009-10-09T11:30:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2009-06-19T11:30:00Z",
+          "2009-10-09T11:30:00Z"
+        ]
+      ]
+    }
+  }
+}

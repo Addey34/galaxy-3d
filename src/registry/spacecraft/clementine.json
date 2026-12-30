@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "clementine",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Clementine",
+    "fr": "Clementine",
+    "es": "Clementine",
+    "pt-BR": "Clementine"
+  },
+  "description": {
+    "en": "It circled the Moon from February to May 1994 and sent back more than 1.8 million digital images. Its data gave the first hints of ice in craters near the south pole. The path shown covers its stay around the Moon.",
+    "fr": "Elle a tourné autour de la Lune de février à mai 1994 et en a renvoyé plus de 1,8 million d’images numériques. Ses données ont donné les premiers indices de glace dans des cratères proches du pôle Sud. La route montrée couvre son séjour autour de la Lune.",
+    "es": "Giró alrededor de la Luna de febrero a mayo de 1994 y envió más de 1,8 millones de imágenes digitales. Sus datos dieron los primeros indicios de hielo en cráteres cercanos al polo sur. La ruta mostrada cubre su estancia alrededor de la Luna.",
+    "pt-BR": "Girou em torno da Lua de fevereiro a maio de 1994 e enviou mais de 1,8 milhão de imagens digitais. Seus dados deram os primeiros indícios de gelo em crateras próximas ao polo sul. A rota mostrada cobre sua estada em torno da Lua."
+  },
+  "launchDate": "1994-01-25",
+  "color": "0xe8a06a",
+  "identifiers": {
+    "naif": -40
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -40: \"launched 1994-Jan-25 @ 16:34 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Titan 2G",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -40: \"on a Titan 2G launch vehicle\""
+    },
+    "launchSite": {
+      "value": "Vandenberg Air Force Base (SLC-4W)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -40: \"from Vandenberg Air Force Base (SLC-4W)\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons notice, the source read for this spacecraft, does not give its mass.",
+        "fr": "La notice de JPL Horizons, la source lue pour cet engin, ne donne pas sa masse.",
+        "es": "La nota de JPL Horizons, la fuente leída para esta nave, no da su masa.",
+        "pt-BR": "A nota do JPL Horizons, a fonte lida para esta nave, não informa sua massa."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "1994-02-20T00:00:00Z",
+      "to": "1994-02-20T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "1994-02-21T00:00:00Z",
+      "to": "1994-05-03T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1994-02-20T00:00:00Z",
+          "1994-05-03T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

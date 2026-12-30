@@ -266,6 +266,78 @@
    "investigations": 1,
    "instruments": 1,
    "bytes": 443
+  },
+  "clementine": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 8,
+   "bytes": 1590
+  },
+  "lunar-prospector": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 8,
+   "bytes": 1641
+  },
+  "lcross": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 9,
+   "bytes": 2137
+  },
+  "ladee": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 3,
+   "bytes": 821
+  },
+  "mars-pathfinder": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 4,
+   "bytes": 958
+  },
+  "spirit": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 12,
+   "bytes": 2405
+  },
+  "opportunity": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 12,
+   "bytes": 2465
+  },
+  "phoenix-lander": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 13,
+   "bytes": 2643
+  },
+  "pioneer-8": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 1,
+   "bytes": 397
+  },
+  "dscovr": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 1,
+   "bytes": 465
+  },
+  "galileo-probe": {
+   "hosts": 1,
+   "investigations": 1,
+   "instruments": 8,
+   "bytes": 1543
+  },
+  "liciacube": {
+   "hosts": 1,
+   "investigations": 2,
+   "instruments": 3,
+   "bytes": 1097
   }
  },
  "absent": {
@@ -285,6 +357,35 @@
   "gaia": true,
   "euclid": true,
   "roman": true,
-  "roadster": true
+  "roadster": true,
+  "chandrayaan-2": true,
+  "chandrayaan-3": true,
+  "slim": true,
+  "capstone": true,
+  "lunar-flashlight": true,
+  "equuleus": true,
+  "biosentinel": true,
+  "themis-b": true,
+  "themis-c": true,
+  "nozomi": true,
+  "mars-orbiter-mission": true,
+  "marco-a": true,
+  "marco-b": true,
+  "hope-probe": true,
+  "escapade-blue": true,
+  "escapade-gold": true,
+  "mariner-2": true,
+  "pioneer-6": true,
+  "wind-spacecraft": true,
+  "ace": true,
+  "genesis": true,
+  "wmap": true,
+  "herschel": true,
+  "planck": true,
+  "lisa-pathfinder": true,
+  "aditya-l1": true,
+  "imap": true,
+  "swfo-l1": true,
+  "carruthers": true
  }
 }

@@ -4,6 +4,16 @@
   "missionPassKm": 20000,
   "events": [
     {
+      "probe": "mariner-2",
+      "body": "venus",
+      "closestAt": "1962-12-14T19:54:44Z",
+      "closestKm": 40948,
+      "speedKmS": 6.72,
+      "solution": "mariner2_m2_620827_62123",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "pioneer-10",
       "body": "jupiter",
       "closestAt": "1973-12-04T02:25:24Z",
@@ -166,6 +176,146 @@
       }
     },
     {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1994-12-27T14:41:40Z",
+      "closestKm": 11834,
+      "speedKmS": 1.33,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1995-07-30T06:10:50Z",
+      "closestKm": 23609,
+      "speedKmS": 1.04,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1995-08-23T16:19:21Z",
+      "closestKm": 45743,
+      "speedKmS": 1.01,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1995-09-20T18:26:01Z",
+      "closestKm": 46368,
+      "speedKmS": 1.02,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1995-11-26T06:57:05Z",
+      "closestKm": 34199,
+      "speedKmS": 1.11,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1996-01-16T09:04:38Z",
+      "closestKm": 34223,
+      "speedKmS": 1.1,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1996-03-24T03:10:16Z",
+      "closestKm": 34920,
+      "speedKmS": 0.95,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1996-05-13T18:28:57Z",
+      "closestKm": 34430,
+      "speedKmS": 0.95,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1996-08-17T00:05:52Z",
+      "closestKm": 28761,
+      "speedKmS": 1.15,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1996-10-07T14:59:34Z",
+      "closestKm": 41680,
+      "speedKmS": 1.11,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1996-11-12T17:15:12Z",
+      "closestKm": 33664,
+      "speedKmS": 0.96,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1996-12-06T21:39:32Z",
+      "closestKm": 44048,
+      "speedKmS": 0.93,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1997-01-04T04:52:55Z",
+      "closestKm": 47928,
+      "speedKmS": 0.93,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1997-06-08T14:35:04Z",
+      "closestKm": 27958,
+      "speedKmS": 1.09,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "near-shoemaker",
       "body": "mathilde",
       "closestAt": "1997-06-27T12:55:55Z",
@@ -174,6 +324,36 @@
       "solution": "NEAR_merged",
       "measuredFrom": "mission",
       "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1997-07-29T10:27:05Z",
+      "closestKm": 44195,
+      "speedKmS": 1,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1997-09-05T00:46:35Z",
+      "closestKm": 46040,
+      "speedKmS": 0.88,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1997-10-25T10:20:17Z",
+      "closestKm": 36254,
+      "speedKmS": 0.84,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "near-shoemaker",
@@ -196,6 +376,46 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1998-06-29T06:27:22Z",
+      "closestKm": 27130,
+      "speedKmS": 1.06,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1998-08-19T04:41:59Z",
+      "closestKm": 33303,
+      "speedKmS": 1.07,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1998-10-23T07:32:34Z",
+      "closestKm": 22183,
+      "speedKmS": 1.17,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1998-11-17T04:41:25Z",
+      "closestKm": 15048,
+      "speedKmS": 1.2,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "near-shoemaker",
       "body": "eros",
       "closestAt": "1998-12-23T18:40:28Z",
@@ -216,6 +436,36 @@
       "retrieved": "2026-12-30"
     },
     {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1999-04-01T20:35:03Z",
+      "closestKm": 2351,
+      "speedKmS": 2.25,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1999-04-15T13:08:26Z",
+      "closestKm": 20929,
+      "speedKmS": 1.27,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1999-05-12T21:05:36Z",
+      "closestKm": 3554,
+      "speedKmS": 1.97,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "cassini",
       "body": "venus",
       "closestAt": "1999-06-24T20:29:55Z",
@@ -226,6 +476,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1999-08-15T05:43:02Z",
+      "closestKm": 29406,
+      "speedKmS": 1.02,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "cassini",
       "body": "earth",
       "closestAt": "1999-08-18T03:28:26Z",
@@ -234,6 +494,66 @@
       "solution": "cassini_merge",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "1999-10-04T13:02:12Z",
+      "closestKm": 25927,
+      "speedKmS": 0.87,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2000-01-20T02:09:31Z",
+      "closestKm": 6578,
+      "speedKmS": 1.45,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2000-02-02T04:07:08Z",
+      "closestKm": 3676,
+      "speedKmS": 1.78,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2000-04-07T13:43:47Z",
+      "closestKm": 28853,
+      "speedKmS": 1.28,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2000-05-29T08:35:59Z",
+      "closestKm": 42306,
+      "speedKmS": 1.06,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2000-08-19T13:03:01Z",
+      "closestKm": 9333,
+      "speedKmS": 1.29,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "cassini",
@@ -256,6 +576,46 @@
       "retrieved": "2026-12-24"
     },
     {
+      "probe": "wmap",
+      "body": "moon",
+      "closestAt": "2001-07-30T16:37:50Z",
+      "closestKm": 7017,
+      "speedKmS": 1.38,
+      "solution": "WMAP",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2001-09-14T04:45:20Z",
+      "closestKm": 16486,
+      "speedKmS": 1.25,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2001-12-05T14:04:14Z",
+      "closestKm": 14845,
+      "speedKmS": 1.2,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2002-07-18T20:43:50Z",
+      "closestKm": 14111,
+      "speedKmS": 1.31,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "stardust",
       "body": "annefrank",
       "closestAt": "2002-11-02T04:50:14Z",
@@ -264,6 +624,46 @@
       "solution": "stardust",
       "measuredFrom": "difference",
       "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "moon",
+      "closestAt": "2002-11-30T13:06:01Z",
+      "closestKm": 31598,
+      "speedKmS": 1.35,
+      "solution": "Wind_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "nozomi",
+      "body": "earth",
+      "closestAt": "2002-12-20T21:35:04Z",
+      "closestKm": 35297,
+      "speedKmS": 5.77,
+      "solution": "nozomi_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "nozomi",
+      "body": "earth",
+      "closestAt": "2003-06-19T04:05:59Z",
+      "closestKm": 15082,
+      "speedKmS": 7.93,
+      "solution": "nozomi_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "nozomi",
+      "body": "moon",
+      "closestAt": "2003-06-20T08:15:24Z",
+      "closestKm": 9666,
+      "speedKmS": 3.66,
+      "solution": "nozomi_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "stardust",
@@ -456,6 +856,16 @@
       "retrieved": "2026-12-24"
     },
     {
+      "probe": "lcross",
+      "body": "moon",
+      "closestAt": "2009-06-23T10:28:13Z",
+      "closestKm": 5008,
+      "speedKmS": 1.67,
+      "solution": "LCROSS_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "messenger",
       "body": "mercury",
       "closestAt": "2009-09-29T21:54:56Z",
@@ -590,6 +1000,26 @@
       "solution": "psp_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "marco-a",
+      "body": "mars",
+      "closestAt": "2018-11-26T19:44:11Z",
+      "closestKm": 5023,
+      "speedKmS": 5.09,
+      "solution": "MarCO-A_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "marco-b",
+      "body": "mars",
+      "closestAt": "2018-11-26T19:46:35Z",
+      "closestKm": 5145,
+      "speedKmS": 5.05,
+      "solution": "MarCO-B_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "new-horizons",
@@ -742,6 +1172,16 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "liciacube",
+      "body": "didymos",
+      "closestAt": "2022-09-26T23:17:12Z",
+      "closestKm": 58,
+      "speedKmS": 6.14,
+      "solution": "dart_v04_hrzn",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "lucy",
       "body": "earth",
       "closestAt": "2022-10-16T11:04:31Z",
@@ -762,12 +1202,62 @@
       "retrieved": "2026-12-30"
     },
     {
+      "probe": "biosentinel",
+      "body": "moon",
+      "closestAt": "2022-11-21T15:40:39Z",
+      "closestKm": 2144,
+      "speedKmS": 2.29,
+      "solution": "BIOS_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "equuleus",
+      "body": "moon",
+      "closestAt": "2022-11-21T17:15:19Z",
+      "closestKm": 6949,
+      "speedKmS": 1.45,
+      "solution": "EQUULEUS_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "artemis-1",
       "body": "moon",
       "closestAt": "2022-12-05T16:43:58Z",
       "closestKm": 1867,
       "speedKmS": 2.32,
       "solution": "Artemis-I_ASF",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "equuleus",
+      "body": "moon",
+      "closestAt": "2022-12-18T12:46:48Z",
+      "closestKm": 51869,
+      "speedKmS": 1.07,
+      "solution": "EQUULEUS_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "equuleus",
+      "body": "moon",
+      "closestAt": "2023-03-10T07:06:57Z",
+      "closestKm": 46648,
+      "speedKmS": 1.06,
+      "solution": "EQUULEUS_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "equuleus",
+      "body": "moon",
+      "closestAt": "2023-05-27T13:23:06Z",
+      "closestKm": 23603,
+      "speedKmS": 1.1,
+      "solution": "EQUULEUS_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-30"
     },
@@ -800,6 +1290,16 @@
       "solution": "ORX_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "slim",
+      "body": "moon",
+      "closestAt": "2023-10-04T06:47:22Z",
+      "closestKm": 6729,
+      "speedKmS": 1.47,
+      "solution": "SLIM_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "lucy",
@@ -972,6 +1472,26 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "escapade-blue",
+      "body": "earth",
+      "closestAt": "2026-11-07T09:59:31Z",
+      "closestKm": 8032,
+      "speedKmS": 10.44,
+      "solution": "EscaPADE-Blue_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "escapade-gold",
+      "body": "earth",
+      "closestAt": "2026-11-09T10:58:34Z",
+      "closestKm": 7381,
+      "speedKmS": 10.81,
+      "solution": "EscaPADE-Gold_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "europa-clipper",
       "body": "earth",
       "closestAt": "2026-12-03T20:14:12Z",
@@ -1124,6 +1644,12 @@
   ],
   "excluded": [
     {
+      "probe": "aditya-l1",
+      "body": "earth",
+      "planAt": "2023-09-13T20:44:00.000Z",
+      "reason": "phase"
+    },
+    {
       "probe": "akatsuki",
       "body": "earth",
       "planAt": "2010-05-22T00:14:00.000Z",
@@ -1184,6 +1710,36 @@
       "reason": "phase"
     },
     {
+      "probe": "biosentinel",
+      "body": "earth",
+      "planAt": "2022-11-17T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "capstone",
+      "body": "earth",
+      "planAt": "2022-06-29T00:54:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "capstone",
+      "body": "earth",
+      "planAt": "2022-11-02T08:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "capstone",
+      "body": "moon",
+      "planAt": "2026-07-20T09:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "carruthers",
+      "body": "earth",
+      "planAt": "2025-09-25T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
       "probe": "cassini",
       "body": "earth",
       "planAt": "1997-10-17T11:00:00.000Z",
@@ -1199,6 +1755,36 @@
       "probe": "chandra",
       "body": "earth",
       "planAt": "2023-07-02T19:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "chandrayaan-2",
+      "body": "earth",
+      "planAt": "2019-07-24T16:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "chandrayaan-2",
+      "body": "moon",
+      "planAt": "2020-05-22T13:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "chandrayaan-3",
+      "body": "earth",
+      "planAt": "2023-07-15T06:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "chandrayaan-3",
+      "body": "moon",
+      "planAt": "2023-08-20T01:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "clementine",
+      "body": "moon",
+      "planAt": "1994-04-30T19:44:00.000Z",
       "reason": "phase"
     },
     {
@@ -1222,7 +1808,7 @@
     {
       "probe": "danuri",
       "body": "earth",
-      "planAt": "2022-12-03T12:13:00.000Z",
+      "planAt": "2022-12-03T18:13:00.000Z",
       "reason": "phase"
     },
     {
@@ -1234,7 +1820,7 @@
     {
       "probe": "danuri",
       "body": "earth",
-      "planAt": "2022-12-07T12:13:00.000Z",
+      "planAt": "2022-12-07T00:13:00.000Z",
       "reason": "departure"
     },
     {
@@ -1278,6 +1864,78 @@
       "body": "earth",
       "planAt": "1998-10-25T00:14:00.000Z",
       "reason": "departure"
+    },
+    {
+      "probe": "dscovr",
+      "body": "earth",
+      "planAt": "2015-02-12T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "equuleus",
+      "body": "earth",
+      "planAt": "2023-03-13T09:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "equuleus",
+      "body": "earth",
+      "planAt": "2023-08-29T20:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "equuleus",
+      "body": "earth",
+      "planAt": "2023-11-04T00:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "equuleus",
+      "body": "moon",
+      "planAt": "2023-11-06T00:03:00.000Z",
+      "reason": "bound"
+    },
+    {
+      "probe": "equuleus",
+      "body": "earth",
+      "planAt": "2023-11-16T03:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "escapade-blue",
+      "body": "earth",
+      "planAt": "2025-11-14T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "escapade-blue",
+      "body": "earth",
+      "planAt": "2026-06-29T22:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "escapade-blue",
+      "body": "mars",
+      "planAt": "2027-09-09T00:33:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "escapade-gold",
+      "body": "earth",
+      "planAt": "2025-11-14T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "escapade-gold",
+      "body": "earth",
+      "planAt": "2026-06-30T07:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "escapade-gold",
+      "body": "mars",
+      "planAt": "2027-09-07T00:33:00.000Z",
+      "reason": "phase"
     },
     {
       "probe": "euclid",
@@ -1325,6 +1983,36 @@
       "probe": "galileo",
       "body": "jupiter",
       "planAt": "2003-09-21T18:42:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "galileo-probe",
+      "body": "jupiter",
+      "planAt": "1995-12-07T21:44:00.000Z",
+      "reason": "edge"
+    },
+    {
+      "probe": "genesis",
+      "body": "earth",
+      "planAt": "2001-08-12T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "genesis",
+      "body": "earth",
+      "planAt": "2004-05-01T17:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "genesis",
+      "body": "earth",
+      "planAt": "2004-09-08T15:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "genesis",
+      "body": "earth",
+      "planAt": "2004-11-06T05:13:00.000Z",
       "reason": "phase"
     },
     {
@@ -1394,10 +2082,34 @@
       "reason": "phase"
     },
     {
+      "probe": "herschel",
+      "body": "earth",
+      "planAt": "2009-05-15T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "hope-probe",
+      "body": "earth",
+      "planAt": "2020-07-20T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "hope-probe",
+      "body": "mars",
+      "planAt": "2021-03-12T12:13:00.000Z",
+      "reason": "phase"
+    },
+    {
       "probe": "huygens",
       "body": "saturn",
       "planAt": "2005-01-14T11:44:00.000Z",
       "reason": "phase"
+    },
+    {
+      "probe": "imap",
+      "body": "earth",
+      "planAt": "2025-09-25T00:14:00.000Z",
+      "reason": "departure"
     },
     {
       "probe": "insight",
@@ -1448,6 +2160,36 @@
       "reason": "departure"
     },
     {
+      "probe": "ladee",
+      "body": "earth",
+      "planAt": "2013-09-21T11:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "ladee",
+      "body": "moon",
+      "planAt": "2014-04-18T00:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "lcross",
+      "body": "earth",
+      "planAt": "2009-06-19T11:44:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "lcross",
+      "body": "moon",
+      "planAt": "2009-10-09T11:14:00.000Z",
+      "reason": "edge"
+    },
+    {
+      "probe": "lisa-pathfinder",
+      "body": "earth",
+      "planAt": "2015-12-13T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
       "probe": "lro",
       "body": "earth",
       "planAt": "2009-06-19T00:14:00.000Z",
@@ -1463,6 +2205,54 @@
       "probe": "lucy",
       "body": "earth",
       "planAt": "2021-10-17T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "lunar-flashlight",
+      "body": "earth",
+      "planAt": "2022-12-12T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "lunar-flashlight",
+      "body": "earth",
+      "planAt": "2023-03-10T09:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "lunar-flashlight",
+      "body": "earth",
+      "planAt": "2023-05-17T04:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "lunar-prospector",
+      "body": "earth",
+      "planAt": "1998-01-07T04:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "lunar-prospector",
+      "body": "moon",
+      "planAt": "1998-01-12T14:44:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "marco-a",
+      "body": "earth",
+      "planAt": "2018-05-06T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "marco-b",
+      "body": "earth",
+      "planAt": "2018-05-06T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "mariner-2",
+      "body": "earth",
+      "planAt": "1962-08-28T00:14:00.000Z",
       "reason": "departure"
     },
     {
@@ -1488,6 +2278,24 @@
       "body": "mars",
       "planAt": "2001-12-20T23:43:00.000Z",
       "reason": "phase"
+    },
+    {
+      "probe": "mars-orbiter-mission",
+      "body": "earth",
+      "planAt": "2013-11-07T04:14:00.000Z",
+      "reason": "bound"
+    },
+    {
+      "probe": "mars-orbiter-mission",
+      "body": "mars",
+      "planAt": "2018-06-29T23:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "mars-pathfinder",
+      "body": "mars",
+      "planAt": "1997-07-04T16:54:00.000Z",
+      "reason": "bound"
     },
     {
       "probe": "maven",
@@ -1536,6 +2344,18 @@
       "body": "eros",
       "planAt": "2001-02-12T19:43:00.000Z",
       "reason": "phase"
+    },
+    {
+      "probe": "opportunity",
+      "body": "earth",
+      "planAt": "2003-07-08T05:34:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "opportunity",
+      "body": "mars",
+      "planAt": "2004-01-25T05:04:00.000Z",
+      "reason": "bound"
     },
     {
       "probe": "osiris-rex",
@@ -1592,6 +2412,18 @@
       "reason": "bound"
     },
     {
+      "probe": "phoenix-lander",
+      "body": "earth",
+      "planAt": "2007-08-05T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "phoenix-lander",
+      "body": "mars",
+      "planAt": "2008-05-25T23:43:00.000Z",
+      "reason": "edge"
+    },
+    {
       "probe": "pioneer-10",
       "body": "earth",
       "planAt": "1972-03-04T00:14:00.000Z",
@@ -1601,6 +2433,12 @@
       "probe": "pioneer-11",
       "body": "earth",
       "planAt": "1973-04-07T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "planck",
+      "body": "earth",
+      "planAt": "2009-05-15T00:14:00.000Z",
       "reason": "departure"
     },
     {
@@ -1664,6 +2502,36 @@
       "reason": "phase"
     },
     {
+      "probe": "slim",
+      "body": "earth",
+      "planAt": "2023-09-18T19:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "slim",
+      "body": "earth",
+      "planAt": "2023-12-15T14:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "slim",
+      "body": "moon",
+      "planAt": "2023-12-17T07:54:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "slim",
+      "body": "earth",
+      "planAt": "2023-12-24T02:14:00.000Z",
+      "reason": "edge"
+    },
+    {
+      "probe": "slim",
+      "body": "moon",
+      "planAt": "2023-12-25T14:14:00.000Z",
+      "reason": "phase"
+    },
+    {
       "probe": "soho",
       "body": "earth",
       "planAt": "1995-12-03T00:14:00.000Z",
@@ -1674,6 +2542,18 @@
       "body": "earth",
       "planAt": "2020-02-11T00:14:00.000Z",
       "reason": "departure"
+    },
+    {
+      "probe": "spirit",
+      "body": "earth",
+      "planAt": "2003-06-11T05:14:00.000Z",
+      "reason": "departure"
+    },
+    {
+      "probe": "spirit",
+      "body": "mars",
+      "planAt": "2004-01-04T04:34:00.000Z",
+      "reason": "bound"
     },
     {
       "probe": "spitzer",
@@ -1700,9 +2580,33 @@
       "reason": "phase"
     },
     {
+      "probe": "swfo-l1",
+      "body": "earth",
+      "planAt": "2025-09-25T00:14:00.000Z",
+      "reason": "departure"
+    },
+    {
       "probe": "tess",
       "body": "earth",
       "planAt": "2018-05-04T08:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "themis-b",
+      "body": "earth",
+      "planAt": "2010-08-28T06:04:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "themis-b",
+      "body": "moon",
+      "planAt": "2013-12-30T06:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "themis-c",
+      "body": "moon",
+      "planAt": "2011-11-26T10:14:00.000Z",
       "reason": "phase"
     },
     {
@@ -1746,6 +2650,132 @@
       "body": "earth",
       "planAt": "1977-08-21T00:14:00.000Z",
       "reason": "departure"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1994-11-16T12:14:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1995-08-02T14:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1995-11-29T08:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1996-05-10T07:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1996-08-20T00:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1997-06-12T00:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1998-08-16T01:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "1998-11-13T17:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2000-01-16T17:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2000-06-10T11:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2000-11-18T02:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2001-02-23T14:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2001-06-05T22:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2001-10-03T14:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2002-03-28T09:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2002-11-01T11:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2003-08-12T16:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2003-10-10T14:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2004-03-04T00:43:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wind-spacecraft",
+      "body": "earth",
+      "planAt": "2004-04-28T01:13:00.000Z",
+      "reason": "phase"
+    },
+    {
+      "probe": "wmap",
+      "body": "earth",
+      "planAt": "2001-07-17T03:44:00.000Z",
+      "reason": "phase"
     }
   ]
 }

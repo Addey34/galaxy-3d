@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "escapade-gold",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "ESCAPADE Gold",
+    "fr": "ESCAPADE Gold",
+    "es": "ESCAPADE Gold",
+    "pt-BR": "ESCAPADE Gold"
+  },
+  "description": {
+    "en": "One of the twins launched together in November 2025 to watch, from two places at once, how the solar wind wears away the atmosphere of Mars. They waited a year beyond the Earth before setting off for Mars in November 2026; arrival is planned for 2027.",
+    "fr": "L’une des jumelles lancées ensemble en novembre 2025 pour observer, de deux endroits à la fois, comment le vent solaire use l’atmosphère de Mars. Elles ont attendu un an au-delà de la Terre avant de partir vers Mars en novembre 2026 ; l’arrivée est prévue en 2027.",
+    "es": "Una de las gemelas lanzadas juntas en noviembre de 2025 para observar, desde dos lugares a la vez, cómo el viento solar desgasta la atmósfera de Marte. Esperaron un año más allá de la Tierra antes de partir hacia Marte en noviembre de 2026; la llegada está prevista para 2027.",
+    "pt-BR": "Uma das gêmeas lançadas juntas em novembro de 2025 para observar, de dois lugares ao mesmo tempo, como o vento solar desgasta a atmosfera de Marte. Esperaram um ano além da Terra antes de partir para Marte em novembro de 2026; a chegada está prevista para 2027."
+  },
+  "launchDate": "2025-11-13",
+  "color": "0xffcf4d",
+  "identifiers": {
+    "naif": -10
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2025-260B"
+    },
+    "launchVehicle": {
+      "value": "New Glenn",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2025-260B"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2025-260B"
+    },
+    "massKg": {
+      "value": 535,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -10: \"Launch mass : 535 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2025-11-15T00:00:00Z",
+      "to": "2026-11-08T00:00:00Z"
+    },
+    {
+      "body": "mars",
+      "from": "2027-09-07T00:00:00Z",
+      "to": "2027-09-09T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2025-11-14T00:00:00Z",
+          "2027-09-09T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "slim",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "SLIM",
+    "fr": "SLIM",
+    "es": "SLIM",
+    "pt-BR": "SLIM"
+  },
+  "description": {
+    "en": "The Japanese lander built to touch down with a precision of 100 metres, guided by its own pictures of the ground. It reached the Moon on 19 January 2024 and came to rest on its nose. The path shown stops on its arrival around the Moon, on 25 December 2023: the positions published after that are faulty.",
+    "fr": "L’atterrisseur japonais conçu pour se poser à 100 mètres près, guidé par ses propres images du sol. Il a touché la Lune le 19 janvier 2024 et s’est retrouvé sur le nez. La route montrée s’arrête à son arrivée autour de la Lune, le 25 décembre 2023 : les positions publiées ensuite sont défectueuses.",
+    "es": "El módulo japonés diseñado para posarse con una precisión de 100 metros, guiado por sus propias imágenes del suelo. Tocó la Luna el 19 de enero de 2024 y quedó de morro. La ruta mostrada se detiene en su llegada alrededor de la Luna, el 25 de diciembre de 2023: las posiciones publicadas después son defectuosas.",
+    "pt-BR": "O módulo japonês projetado para pousar com precisão de 100 metros, guiado por suas próprias imagens do solo. Tocou a Lua em 19 de janeiro de 2024 e ficou apoiado no nariz. A rota mostrada para em sua chegada em torno da Lua, em 25 de dezembro de 2023: as posições publicadas depois são defeituosas."
+  },
+  "launchDate": "2023-09-06",
+  "color": "0x9ad8ff",
+  "identifiers": {
+    "naif": -240
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -240: \"SLIM was launched 2023-Sep-06 @ 23:42 UTC\""
+    },
+    "launchVehicle": {
+      "value": "H-IIA",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -240: \"on a H-IIA Launch Vehicle\""
+    },
+    "launchSite": {
+      "value": "Tanegashima Space Center (Japan)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -240: \"from Tanegashima Space Center (Japan)\""
+    },
+    "massKg": {
+      "value": 200,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -240: \"200 kg (Dry)\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2023-09-12T20:00:00Z",
+      "to": "2023-12-15T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2023-12-16T00:00:00Z",
+      "to": "2023-12-25T20:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2023-09-12T20:00:00Z",
+          "2023-12-25T20:00:00Z"
+        ]
+      ]
+    }
+  }
+}

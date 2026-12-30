@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "pioneer-6",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Pioneer 6",
+    "fr": "Pioneer 6",
+    "es": "Pioneer 6",
+    "pt-BR": "Pioneer 6"
+  },
+  "description": {
+    "en": "Launched in December 1965 to measure the solar wind for six months, it still answered on 8 December 2000, thirty-five years later. JPL only publishes its path from 1996 to 1999.",
+    "fr": "Lancée en décembre 1965 pour mesurer le vent solaire pendant six mois, elle répondait encore le 8 décembre 2000, trente-cinq ans plus tard. Le JPL ne publie sa route que de 1996 à 1999.",
+    "es": "Lanzada en diciembre de 1965 para medir el viento solar durante seis meses, aún respondía el 8 de diciembre de 2000, treinta y cinco años después. El JPL solo publica su ruta de 1996 a 1999.",
+    "pt-BR": "Lançada em dezembro de 1965 para medir o vento solar durante seis meses, ainda respondia em 8 de dezembro de 2000, trinta e cinco anos depois. O JPL só publica sua rota de 1996 a 1999."
+  },
+  "launchDate": "1965-12-16",
+  "color": "0xd9b48f",
+  "identifiers": {
+    "naif": -6
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1965-105A"
+    },
+    "launchVehicle": {
+      "value": "Delta",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1965-105A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1965-105A"
+    },
+    "massKg": {
+      "value": 62.3,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -6: \"Mass : 62.3 kg (137 lbs)\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1996-01-02T00:00:00Z",
+          "1999-12-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

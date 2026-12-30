@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "phoenix-lander",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Phoenix",
+    "fr": "Phoenix",
+    "es": "Phoenix",
+    "pt-BR": "Phoenix"
+  },
+  "description": {
+    "en": "It landed on the northern plains of Mars, at 68 degrees north, on 25 May 2008. Its arm dug trenches in the ground to analyse the soil, until the polar winter covered it with dry ice. The path shown is the journey, up to the landing.",
+    "fr": "Elle s’est posée dans les plaines du nord de Mars, à 68 degrés de latitude, le 25 mai 2008. Son bras a creusé des tranchées pour analyser le sol, jusqu’à ce que l’hiver polaire la couvre de glace carbonique. La route montrée est celle du voyage, jusqu’à l’atterrissage.",
+    "es": "Se posó en las llanuras del norte de Marte, a 68 grados de latitud, el 25 de mayo de 2008. Su brazo cavó zanjas para analizar el suelo, hasta que el invierno polar la cubrió de hielo seco. La ruta mostrada es la del viaje, hasta el aterrizaje.",
+    "pt-BR": "Pousou nas planícies do norte de Marte, a 68 graus de latitude, em 25 de maio de 2008. Seu braço cavou valas para analisar o solo, até que o inverno polar a cobriu de gelo seco. A rota mostrada é a da viagem, até o pouso."
+  },
+  "launchDate": "2007-08-04",
+  "color": "0xff6f91",
+  "identifiers": {
+    "naif": -84
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2007-034A"
+    },
+    "launchVehicle": {
+      "value": "Delta II",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2007-034A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2007-034A"
+    },
+    "massKg": {
+      "value": 670,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -84: \"Launch mass : 670 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2007-08-05T00:00:00Z",
+          "2008-05-26T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

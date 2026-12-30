@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "pioneer-8",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Pioneer 8",
+    "fr": "Pioneer 8",
+    "es": "Pioneer 8",
+    "pt-BR": "Pioneer 8"
+  },
+  "description": {
+    "en": "One of the four Pioneers that formed the first space weather network around the Sun, launched in December 1967. JPL only publishes its path from 1997 to 1999.",
+    "fr": "L’une des quatre Pioneer qui ont formé le premier réseau de météo de l’espace autour du Soleil, lancée en décembre 1967. Le JPL ne publie sa route que de 1997 à 1999.",
+    "es": "Una de las cuatro Pioneer que formaron la primera red de meteorología espacial alrededor del Sol, lanzada en diciembre de 1967. El JPL solo publica su ruta de 1997 a 1999.",
+    "pt-BR": "Uma das quatro Pioneer que formaram a primeira rede de meteorologia espacial em torno do Sol, lançada em dezembro de 1967. O JPL só publica sua rota de 1997 a 1999."
+  },
+  "launchDate": "1967-12-13",
+  "color": "0xb89ad9",
+  "identifiers": {
+    "naif": -20
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1967-123A"
+    },
+    "launchVehicle": {
+      "value": "Delta",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1967-123A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1967-123A"
+    },
+    "massKg": {
+      "value": 65.5,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -20: \"Mass : 65.5 kg (144.1 lbs)\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1997-07-02T00:00:00Z",
+          "1999-12-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "themis-c",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "THEMIS-C (ARTEMIS-P2)",
+    "fr": "THEMIS-C (ARTEMIS-P2)",
+    "es": "THEMIS-C (ARTEMIS-P2)",
+    "pt-BR": "THEMIS-C (ARTEMIS-P2)"
+  },
+  "description": {
+    "en": "One of five small satellites launched in February 2007 to study the auroras, given a second life around the Moon under the name ARTEMIS. Like its twin, it left the Earth for the Moon after 2009 and studies the solar wind and the wake the Moon leaves in it. The path shown starts in October 2010.",
+    "fr": "L’un des cinq petits satellites lancés en février 2007 pour étudier les aurores, rappelé pour une seconde vie autour de la Lune sous le nom d’ARTEMIS. Comme sa jumelle, elle a quitté la Terre pour la Lune après 2009, et étudie le vent solaire et le sillage que la Lune y laisse. La route montrée commence en octobre 2010.",
+    "es": "Uno de los cinco pequeños satélites lanzados en febrero de 2007 para estudiar las auroras, con una segunda vida alrededor de la Luna bajo el nombre de ARTEMIS. Como su gemela, dejó la Tierra por la Luna después de 2009 y estudia el viento solar y la estela que la Luna deja en él. La ruta mostrada empieza en octubre de 2010.",
+    "pt-BR": "Um dos cinco pequenos satélites lançados em fevereiro de 2007 para estudar as auroras, com uma segunda vida em torno da Lua sob o nome de ARTEMIS. Como sua gêmea, trocou a Terra pela Lua depois de 2009 e estuda o vento solar e a esteira que a Lua deixa nele. A rota mostrada começa em outubro de 2010."
+  },
+  "launchDate": "2007-02-17",
+  "color": "0xff9fb0",
+  "identifiers": {
+    "naif": -193
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -193: \"was launched 2007-Feb-17 23:01 UTC from Cape Canaveral (USA)\""
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925-10C",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -193: \"using a Delta II 7925-10C launch vehicle\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -193: \"from Cape Canaveral (USA)\""
+    },
+    "massKg": {
+      "value": 77,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -193: \"Dry mass : 77 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2010-10-23T00:00:00Z",
+      "to": "2010-10-23T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2010-10-24T00:00:00Z",
+      "to": "2027-01-20T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2010-10-23T00:00:00Z",
+          "2027-01-20T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

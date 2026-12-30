@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "ace",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "ACE",
+    "fr": "ACE",
+    "es": "ACE",
+    "pt-BR": "ACE"
+  },
+  "description": {
+    "en": "On watch between the Earth and the Sun since December 1997, 1.5 million kilometres from us, it samples the particles of the solar wind before they arrive. JPL publishes its path from July 2006.",
+    "fr": "De garde entre la Terre et le Soleil depuis décembre 1997, à 1,5 million de kilomètres de nous, elle prélève les particules du vent solaire avant leur arrivée. Le JPL publie sa route à partir de juillet 2006.",
+    "es": "De guardia entre la Tierra y el Sol desde diciembre de 1997, a 1,5 millones de kilómetros de nosotros, recoge las partículas del viento solar antes de que lleguen. El JPL publica su ruta desde julio de 2006.",
+    "pt-BR": "De guarda entre a Terra e o Sol desde dezembro de 1997, a 1,5 milhão de quilômetros de nós, coleta as partículas do vento solar antes que cheguem. O JPL publica sua rota a partir de julho de 2006."
+  },
+  "launchDate": "1997-08-25",
+  "color": "0x8ff0ff",
+  "identifiers": {
+    "naif": -92
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1997-045A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7920",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1997-045A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1997-045A"
+    },
+    "massKg": {
+      "value": 785,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -92: \"Total launch mass: 785 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2006-07-04T00:00:00Z",
+      "to": "2027-03-02T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2006-07-03T00:00:00Z",
+          "2027-03-02T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "lunar-prospector",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Lunar Prospector",
+    "fr": "Lunar Prospector",
+    "es": "Lunar Prospector",
+    "pt-BR": "Lunar Prospector"
+  },
+  "description": {
+    "en": "Launched in January 1998, it measured the composition of the lunar surface, its magnetic and gravity fields, and looked for ice at the poles for nineteen months. JPL only publishes its journey and its arrival, in January 1998: that is the path shown.",
+    "fr": "Lancée en janvier 1998, elle a mesuré pendant dix-neuf mois la composition du sol lunaire, ses champs magnétique et de gravité, et cherché de la glace aux pôles. Le JPL ne publie que son trajet et son arrivée, en janvier 1998 : c’est la route montrée.",
+    "es": "Lanzada en enero de 1998, midió durante diecinueve meses la composición del suelo lunar y sus campos magnético y gravitatorio, y buscó hielo en los polos. El JPL solo publica su viaje y su llegada, en enero de 1998: esa es la ruta mostrada.",
+    "pt-BR": "Lançada em janeiro de 1998, mediu durante dezenove meses a composição do solo lunar e seus campos magnético e gravitacional, e procurou gelo nos polos. O JPL só publica sua viagem e sua chegada, em janeiro de 1998: essa é a rota mostrada."
+  },
+  "launchDate": "1998-01-07",
+  "color": "0xd7c36a",
+  "identifiers": {
+    "naif": -25
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1998-001A"
+    },
+    "launchVehicle": {
+      "value": "Athena 2",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1998-001A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1998-001A"
+    },
+    "massKg": {
+      "value": 158.7,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1998-001A"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "1998-01-07T04:00:00Z",
+      "to": "1998-01-11T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "1998-01-12T00:00:00Z",
+      "to": "1998-01-20T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1998-01-07T04:00:00Z",
+          "1998-01-20T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

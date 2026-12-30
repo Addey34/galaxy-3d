@@ -19,6 +19,22 @@
       "retrieved": "2026-12-24"
     },
     {
+      "probe": "lunar-prospector",
+      "body": "moon",
+      "at": "1998-01-11T12:18:04Z",
+      "distanceKm": 2346.216,
+      "speedKmS": 1.83417294,
+      "manoeuvre": {
+        "at": "1998-01-11T12:18:27Z",
+        "minutesFromInsertion": 0
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "LP_transfer-loi",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "near-shoemaker",
       "body": "eros",
       "at": "2000-02-14T15:33:55Z",
@@ -166,6 +182,22 @@
       "retrieved": "2026-12-24"
     },
     {
+      "probe": "ladee",
+      "body": "moon",
+      "at": "2013-10-06T11:00:01Z",
+      "distanceKm": 2455.835,
+      "speedKmS": 1.9969113,
+      "manoeuvre": {
+        "at": "2013-10-06T11:03:26Z",
+        "minutesFromInsertion": 3
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "LADEE_final_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "rosetta",
       "body": "churyumov-gerasimenko",
       "at": "2014-09-10T09:01:28Z",
@@ -194,6 +226,22 @@
       "massRelativeUncertainty": null,
       "massSensitivitySeconds": null,
       "solution": "MAVEN_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "mars-orbiter-mission",
+      "body": "mars",
+      "at": "2014-09-24T02:08:29Z",
+      "distanceKm": 4079.992,
+      "speedKmS": 4.58187411,
+      "manoeuvre": {
+        "at": "2014-09-24T02:13:23Z",
+        "minutesFromInsertion": 5
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "MOM_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-30"
     },
@@ -280,6 +328,87 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "chandrayaan-2",
+      "body": "moon",
+      "at": "2019-08-20T03:49:19Z",
+      "distanceKm": 1874.148,
+      "speedKmS": 2.28728223,
+      "manoeuvre": {
+        "at": "2019-08-20T03:49:16Z",
+        "minutesFromInsertion": 0
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "chandrayaan-2_orbiter_me",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "hope-probe",
+      "body": "mars",
+      "at": "2021-02-09T15:53:37Z",
+      "distanceKm": 4650.488,
+      "speedKmS": 4.29132003,
+      "manoeuvre": {
+        "at": "2021-02-09T15:57:21Z",
+        "minutesFromInsertion": 4
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "EMM_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "chandrayaan-3",
+      "body": "moon",
+      "at": "2023-08-05T14:01:21Z",
+      "distanceKm": 1936.438,
+      "speedKmS": 2.25026483,
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2023-08-05T13:42:00Z",
+        "to": "2023-08-05T14:13:00Z"
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "chandrayaan-3_lander_mer",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "escapade-gold",
+      "body": "mars",
+      "at": "2027-09-07T00:28:23Z",
+      "distanceKm": 3798.428,
+      "speedKmS": 4.74827956,
+      "manoeuvre": {
+        "at": "2027-09-07T00:26:01Z",
+        "minutesFromInsertion": -2
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "EscaPADE-Gold_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "escapade-blue",
+      "body": "mars",
+      "at": "2027-09-09T00:28:22Z",
+      "distanceKm": 3798.378,
+      "speedKmS": 4.74859888,
+      "manoeuvre": {
+        "at": "2027-09-09T00:26:00Z",
+        "minutesFromInsertion": -2
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "EscaPADE-Blue_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "europa-clipper",
       "body": "jupiter",
       "at": "2030-04-11T09:17:00Z",
@@ -309,7 +438,17 @@
       "reason": "boundAtEntry"
     },
     {
+      "probe": "capstone",
+      "body": "moon",
+      "reason": "boundAtEntry"
+    },
+    {
       "probe": "danuri",
+      "body": "moon",
+      "reason": "boundAtEntry"
+    },
+    {
+      "probe": "equuleus",
       "body": "moon",
       "reason": "boundAtEntry"
     },
@@ -342,6 +481,16 @@
       "probe": "psyche-spacecraft",
       "body": "psyche",
       "reason": "coverage"
+    },
+    {
+      "probe": "slim",
+      "body": "moon",
+      "reason": "boundAtEntry"
+    },
+    {
+      "probe": "themis-b",
+      "body": "moon",
+      "reason": "boundAtEntry"
     }
   ]
 }

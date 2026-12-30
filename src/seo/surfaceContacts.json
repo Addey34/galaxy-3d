@@ -3,6 +3,20 @@
   "source": "NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; rayons et pôles du noyau PCK de l’UAI (relevé des faits) ; périodes de rotation des fiches de Galaxy",
   "contacts": [
     {
+      "probe": "mars-pathfinder",
+      "body": "mars",
+      "kind": "rest",
+      "at": "1997-07-04T16:50:57Z",
+      "sceneAt": "1997-07-04T16:50:57Z",
+      "restSeconds": null,
+      "distanceKm": 3389.71469,
+      "speedKmS": 0.22705023,
+      "rotationSpeedKmS": 0.24027098,
+      "solution": "mpf_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "near-shoemaker",
       "body": "eros",
       "kind": "rest",
@@ -29,6 +43,48 @@
       "solution": "galileo_merged",
       "measuredFrom": "centre",
       "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "spirit",
+      "body": "mars",
+      "kind": "rest",
+      "at": "2004-01-04T04:25:32Z",
+      "sceneAt": "2004-01-04T04:25:32Z",
+      "restSeconds": null,
+      "distanceKm": 3392.2997,
+      "speedKmS": 0.23271886,
+      "rotationSpeedKmS": 0.24045421,
+      "solution": "mer2_spirit_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "opportunity",
+      "body": "mars",
+      "kind": "rest",
+      "at": "2004-01-25T04:54:21Z",
+      "sceneAt": "2004-01-25T04:54:21Z",
+      "restSeconds": null,
+      "distanceKm": 3394.1482,
+      "speedKmS": 0.24044555,
+      "rotationSpeedKmS": 0.24058523,
+      "solution": "mer1_oppy_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "phoenix-lander",
+      "body": "mars",
+      "kind": "rest",
+      "at": "2008-05-25T23:38:13Z",
+      "sceneAt": "2008-05-25T23:38:13Z",
+      "restSeconds": null,
+      "distanceKm": 3376.3403,
+      "speedKmS": 0.08880529,
+      "rotationSpeedKmS": 0.23932297,
+      "solution": "phoenix_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "curiosity",

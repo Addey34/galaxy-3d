@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "opportunity",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Opportunity",
+    "fr": "Opportunity",
+    "es": "Opportunity",
+    "pt-BR": "Opportunity"
+  },
+  "description": {
+    "en": "Spirit’s twin landed on Meridiani Planum on 25 January 2004 and explored it for more than fourteen years, until a planet-wide dust storm silenced it in June 2018. The path shown is the journey, up to the landing.",
+    "fr": "Le jumeau de Spirit s’est posé sur Meridiani Planum le 25 janvier 2004 et l’a exploré plus de quatorze ans, jusqu’à ce qu’une tempête de poussière planétaire le fasse taire en juin 2018. La route montrée est celle du voyage, jusqu’à l’atterrissage.",
+    "es": "El gemelo de Spirit se posó en Meridiani Planum el 25 de enero de 2004 y lo exploró durante más de catorce años, hasta que una tormenta de polvo planetaria lo silenció en junio de 2018. La ruta mostrada es la del viaje, hasta el aterrizaje.",
+    "pt-BR": "O gêmeo do Spirit pousou em Meridiani Planum em 25 de janeiro de 2004 e o explorou por mais de catorze anos, até que uma tempestade de poeira planetária o silenciou em junho de 2018. A rota mostrada é a da viagem, até o pouso."
+  },
+  "launchDate": "2003-07-08",
+  "color": "0x6fe0c0",
+  "identifiers": {
+    "naif": -253
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-032A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-032A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-032A"
+    },
+    "massKg": {
+      "value": 1063,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -253: \"Total = 1063 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2003-07-08T05:20:00Z",
+          "2004-01-25T05:20:00Z"
+        ]
+      ]
+    }
+  }
+}

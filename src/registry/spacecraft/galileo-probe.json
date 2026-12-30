@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "galileo-probe",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Galileo Probe",
+    "fr": "Sonde atmosphérique de Galileo",
+    "es": "Sonda atmosférica de Galileo",
+    "pt-BR": "Sonda atmosférica da Galileo"
+  },
+  "description": {
+    "en": "Released by Galileo on 13 July 1995, it fell alone towards Jupiter and plunged into its clouds on 7 December 1995: the first descent into the atmosphere of a giant planet. The path shown runs from the release to the plunge.",
+    "fr": "Larguée par Galileo le 13 juillet 1995, elle est tombée seule vers Jupiter et a plongé dans ses nuages le 7 décembre 1995 : la première descente dans l’atmosphère d’une planète géante. La route montrée va du largage à la plongée.",
+    "es": "Soltada por Galileo el 13 de julio de 1995, cayó sola hacia Júpiter y se hundió en sus nubes el 7 de diciembre de 1995: el primer descenso en la atmósfera de un planeta gigante. La ruta mostrada va de la liberación a la entrada.",
+    "pt-BR": "Solta pela Galileo em 13 de julho de 1995, caiu sozinha rumo a Júpiter e mergulhou em suas nuvens em 7 de dezembro de 1995: a primeira descida na atmosfera de um planeta gigante. A rota mostrada vai da liberação ao mergulho."
+  },
+  "launchDate": "1989-10-18",
+  "color": "0xe07f3f",
+  "identifiers": {
+    "naif": -344
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1989-084A"
+    },
+    "launchVehicle": {
+      "value": "Shuttle",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1989-084A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1989-084A"
+    },
+    "massKg": {
+      "value": 339,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -344: \"Mass: 339 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1995-07-13T22:00:00Z",
+          "1995-12-07T22:00:00Z"
+        ]
+      ]
+    }
+  }
+}

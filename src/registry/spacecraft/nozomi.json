@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "nozomi",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Nozomi",
+    "fr": "Nozomi",
+    "es": "Nozomi",
+    "pt-BR": "Nozomi"
+  },
+  "description": {
+    "en": "Japan’s first attempt at Mars, launched in July 1998. A faulty valve cost it fuel, and it was sent on a four-year detour around the Sun; an electrical fault then kept it from braking, and it flew past Mars in December 2003. The path shown starts in February 1999.",
+    "fr": "La première tentative du Japon vers Mars, lancée en juillet 1998. Une vanne défectueuse lui a coûté du carburant, et elle a fait un détour de quatre ans autour du Soleil ; une panne électrique l’a ensuite empêchée de freiner, et elle a dépassé Mars en décembre 2003. La route montrée commence en février 1999.",
+    "es": "El primer intento de Japón hacia Marte, lanzado en julio de 1998. Una válvula defectuosa le costó combustible y dio un rodeo de cuatro años alrededor del Sol; después, un fallo eléctrico le impidió frenar y pasó de largo por Marte en diciembre de 2003. La ruta mostrada empieza en febrero de 1999.",
+    "pt-BR": "A primeira tentativa do Japão rumo a Marte, lançada em julho de 1998. Uma válvula defeituosa lhe custou combustível e ela fez um desvio de quatro anos em torno do Sol; depois, uma falha elétrica a impediu de frear, e ela passou por Marte em dezembro de 2003. A rota mostrada começa em fevereiro de 1999."
+  },
+  "launchDate": "1998-07-03",
+  "color": "0xe6e6ff",
+  "identifiers": {
+    "naif": -178
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -178: \"launched on 1998-Jul-03 18:12 UTC\""
+    },
+    "launchVehicle": {
+      "value": "M-V",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -178: \"on the second flight of the M-V launch vehicle\""
+    },
+    "launchSite": {
+      "value": "Kagoshima Space Center",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -178: \"from Kagoshima Space Center\""
+    },
+    "massKg": {
+      "value": 541,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -178: \"NOZOMI weighed 541 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1999-02-09T00:00:00Z",
+          "2003-12-14T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -169,12 +169,26 @@ describe('launch dates agree with the ephemeris coverage', () => {
   const JD_UNIX_EPOCH = 2_440_587.5;
   /**
    * Les trajectoires qu'Horizons ne sert pas depuis le lancement, avec leur vrai premier jour (lu le 2026-12-29) : le seul retour pour
-   * Hayabusa, le vol libre depuis Cassini pour Huygens, l'orbite de travail pour Chandra.
+   * Hayabusa, le vol libre depuis Cassini pour Huygens, l'orbite de travail pour Chandra. Puis (2026-12-30) les engins lâchés en route
+   * (sonde de Galileo, LICIACube), ceux dont le JPL ne garde qu'une période (ACE, Pioneer 6 et 8, Mars Pathfinder, Nozomi), et ceux que
+   * Galaxy fait commencer une fois la source saine ou l'engin arrivé (Clementine, SLIM, LISA Pathfinder, THEMIS B et C).
    */
   const LATE_STARTS: Record<string, string> = {
     hayabusa: '2009-01-27',
     huygens: '2004-12-25',
     chandra: '1999-08-08',
+    ace: '2006-07-03',
+    clementine: '1994-02-20',
+    'galileo-probe': '1995-07-13',
+    liciacube: '2022-09-12',
+    'lisa-pathfinder': '2015-12-13',
+    'mars-pathfinder': '1997-02-04',
+    nozomi: '1999-02-09',
+    'pioneer-6': '1996-01-02',
+    'pioneer-8': '1997-07-02',
+    slim: '2023-09-12',
+    'themis-b': '2010-08-26',
+    'themis-c': '2010-10-23',
   };
 
   it.each(SPACECRAFT_MISSIONS.map((m) => [m.name, m.launchDate] as const))(

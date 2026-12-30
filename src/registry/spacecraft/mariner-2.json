@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "mariner-2",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Mariner 2",
+    "fr": "Mariner 2",
+    "es": "Mariner 2",
+    "pt-BR": "Mariner 2"
+  },
+  "description": {
+    "en": "The first spacecraft to visit another planet. It passed Venus on 14 December 1962 and confirmed that it is a furnace under its clouds.",
+    "fr": "Le premier engin à visiter une autre planète. Il est passé près de Vénus le 14 décembre 1962 et a confirmé que c’est une fournaise sous ses nuages.",
+    "es": "La primera nave en visitar otro planeta. Pasó junto a Venus el 14 de diciembre de 1962 y confirmó que es un horno bajo sus nubes.",
+    "pt-BR": "A primeira nave a visitar outro planeta. Passou por Vênus em 14 de dezembro de 1962 e confirmou que é uma fornalha sob suas nuvens."
+  },
+  "launchDate": "1962-08-27",
+  "color": "0xffe0a3",
+  "identifiers": {
+    "naif": -2
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1962-041A"
+    },
+    "launchVehicle": {
+      "value": "Atlas-Agena B",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1962-041A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1962-041A"
+    },
+    "massKg": {
+      "value": 202.8,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1962-041A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1962-08-28T00:00:00Z",
+          "1963-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

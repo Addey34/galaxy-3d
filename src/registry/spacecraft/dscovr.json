@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "dscovr",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "DSCOVR",
+    "fr": "DSCOVR",
+    "es": "DSCOVR",
+    "pt-BR": "DSCOVR"
+  },
+  "description": {
+    "en": "Between the Earth and the Sun since June 2015, it warns of solar storms 15 to 60 minutes before they reach us, and photographs the sunlit face of the Earth.",
+    "fr": "Entre la Terre et le Soleil depuis juin 2015, elle prévient des tempêtes solaires 15 à 60 minutes avant leur arrivée, et photographie la face éclairée de la Terre.",
+    "es": "Entre la Tierra y el Sol desde junio de 2015, avisa de las tormentas solares de 15 a 60 minutos antes de que lleguen y fotografía la cara iluminada de la Tierra.",
+    "pt-BR": "Entre a Terra e o Sol desde junho de 2015, avisa das tempestades solares de 15 a 60 minutos antes de chegarem e fotografa a face iluminada da Terra."
+  },
+  "launchDate": "2015-02-11",
+  "color": "0x66c7a8",
+  "identifiers": {
+    "naif": -78
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -78: \"DSCOVR was launched Feb 11, 2015 @ 23:03:02 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Falcon 9 v1.1",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -78: \"using a Space-X Falcon 9 v1.1\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -78: \"from Cape Canaveral, Florida, USA\""
+    },
+    "massKg": {
+      "value": 570,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -78: \"Mass : 570 kg at launch\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2015-02-13T00:00:00Z",
+      "to": "2027-01-11T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2015-02-12T00:00:00Z",
+          "2027-01-11T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

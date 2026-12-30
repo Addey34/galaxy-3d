@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "equuleus",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "EQUULEUS",
+    "fr": "EQUULEUS",
+    "es": "EQUULEUS",
+    "pt-BR": "EQUULEUS"
+  },
+  "description": {
+    "en": "A Japanese satellite of 11.5 kilograms released by the Artemis I rocket in November 2022. Its thrusters run on water, and its route uses the pull of the Moon, the Earth and the Sun to spend as little of it as possible.",
+    "fr": "Un satellite japonais de 11,5 kilogrammes lâché par la fusée d’Artemis I en novembre 2022. Ses propulseurs marchent à l’eau, et sa route se sert de l’attraction de la Lune, de la Terre et du Soleil pour en dépenser le moins possible.",
+    "es": "Un satélite japonés de 11,5 kilogramos soltado por el cohete de Artemis I en noviembre de 2022. Sus propulsores funcionan con agua, y su ruta aprovecha la atracción de la Luna, la Tierra y el Sol para gastar la menor cantidad posible.",
+    "pt-BR": "Um satélite japonês de 11,5 quilogramas solto pelo foguete da Artemis I em novembro de 2022. Seus propulsores funcionam a água, e sua rota aproveita a atração da Lua, da Terra e do Sol para gastar o mínimo possível."
+  },
+  "launchDate": "2022-11-16",
+  "color": "0x8fe3d2",
+  "identifiers": {
+    "naif": -101
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -101: \"launched from Cape Canaveral on the SLS with Artemis I on November 16, 2022\""
+    },
+    "launchVehicle": {
+      "value": "SLS",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -101: \"on the SLS with Artemis I\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -101: \"launched from Cape Canaveral\""
+    },
+    "massKg": {
+      "value": 11.5,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -101: \"Mass : 11.5 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2022-11-17T00:00:00Z",
+      "to": "2023-12-31T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-11-17T00:00:00Z",
+          "2023-12-31T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

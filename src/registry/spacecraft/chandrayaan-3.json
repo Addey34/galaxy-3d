@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "chandrayaan-3",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Chandrayaan-3",
+    "fr": "Chandrayaan-3",
+    "es": "Chandrayaan-3",
+    "pt-BR": "Chandrayaan-3"
+  },
+  "description": {
+    "en": "The lander that made India the fourth country to set down gently on the Moon, on 23 August 2023, at 69 degrees south. It released a small rover there. The path shown stops half an hour before the landing.",
+    "fr": "L’atterrisseur qui a fait de l’Inde le quatrième pays à se poser en douceur sur la Lune, le 23 août 2023, à 69 degrés de latitude sud. Il y a déposé un petit rover. La route montrée s’arrête une demi-heure avant l’atterrissage.",
+    "es": "El módulo que hizo de la India el cuarto país en posarse suavemente en la Luna, el 23 de agosto de 2023, a 69 grados de latitud sur. Allí soltó un pequeño róver. La ruta mostrada se detiene media hora antes del aterrizaje.",
+    "pt-BR": "O módulo que fez da Índia o quarto país a pousar suavemente na Lua, em 23 de agosto de 2023, a 69 graus de latitude sul. Lá soltou um pequeno rover. A rota mostrada para meia hora antes do pouso."
+  },
+  "launchDate": "2023-07-14",
+  "color": "0xffd27a",
+  "identifiers": {
+    "naif": -158
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -158: \"Chandrayaan-3 was launched 2023-July-14 @ 09:05 UTC\""
+    },
+    "launchVehicle": {
+      "value": "GSLV-MK3",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -158: \"on a GSLV-MK3 rocket\""
+    },
+    "launchSite": {
+      "value": "Satish Dhawan Space Centre on Sriharikota Island, India",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -158: \"from Satish Dhawan Space Centre on Sriharikota Island, India\""
+    },
+    "massKg": {
+      "value": 1752,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -158: \"Lunar lander mass: 1752 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2023-07-14T12:00:00Z",
+      "to": "2023-08-05T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2023-08-06T00:00:00Z",
+      "to": "2023-08-23T12:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2023-07-14T12:00:00Z",
+          "2023-08-23T12:00:00Z"
+        ]
+      ]
+    }
+  }
+}
