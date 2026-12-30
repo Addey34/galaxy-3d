@@ -88,7 +88,10 @@ function setup(pole: 'north' | 'south', latitudeDeg: number, altitudeKm = 40) {
   );
   camera.lookAt(0, 0, 0);
   camera.updateMatrixWorld();
-  const pass = async (groundIsLowered = true, times = 40): Promise<void> => {
+  const pass = async (
+    groundIsLowered: boolean,
+    times: number
+  ): Promise<void> => {
     for (let i = 0; i < times; i += 1) {
       cap.update(host, {
         camera,
@@ -99,10 +102,19 @@ function setup(pole: 'north' | 'south', latitudeDeg: number, altitudeKm = 40) {
       await new Promise((resolve) => setTimeout(resolve, 5));
     }
   };
-  return { set, relief, cap, seam, camera, group, pass };
+  /** Jusqu'à ce que tout soit posé et le reste dix passes de suite : la durée dépend de la machine, l'état non. */
+  const settle = async (): Promise<void> => {
+    let calm = 0;
+    for (let i = 0; i < 1500 && calm < 10; i += 1) {
+      await pass(true, 1);
+      calm = cap.ready && cap.busyCount === 0 ? calm + 1 : 0;
+    }
+    expect(calm, 'la calotte ne se stabilise pas').toBe(10);
+  };
+  return { set, relief, cap, seam, camera, group, pass, settle };
 }
 
-describe('la calotte polaire', () => {
+describe('la calotte polaire', { timeout: 30_000 }, () => {
   it('ne se montre pas tant que le globe est lisse, et ne demande rien', async () => {
     const { cap, pass } = setup('south', -89.5);
     await pass(false, 3);
@@ -112,8 +124,8 @@ describe('la calotte polaire', () => {
   });
 
   it('se pose sur le relief mesuré, sans jamais redemander un carreau qu’elle tient', async () => {
-    const { cap, pass, relief, set } = setup('south', -89.5);
-    await pass();
+    const { cap, pass, settle, relief, set } = setup('south', -89.5);
+    await settle();
     expect(cap.ready).toBe(true);
     expect(cap.busyCount).toBe(0);
     const meshes = [...cap.groundMeshes()];
@@ -152,9 +164,9 @@ describe('la calotte polaire', () => {
       ['north', 89.5, '/NP/'],
     ] as const) {
       requests.clear();
-      const { cap, pass } = setup(pole, latitude);
+      const { cap, settle } = setup(pole, latitude);
       expect(cap.cut).toBeNull();
-      await pass();
+      await settle();
       expect(cap.ready, pole).toBe(true);
       expect(Math.sign(cap.cut!)).toBe(pole === 'south' ? -1 : 1);
       for (const url of requests.keys())
@@ -163,7 +175,7 @@ describe('la calotte polaire', () => {
   });
 
   it('le moteur ne retire que ce qui est entièrement sous elle', async () => {
-    const { cap, pass } = setup('south', -89.5);
+    const { cap, settle } = setup('south', -89.5);
     const tile = (north: number) => ({
       west: 0,
       east: 1.4,
@@ -171,15 +183,15 @@ describe('la calotte polaire', () => {
       north,
     });
     expect(cap.covers(tile(-88))).toBe(false);
-    await pass();
+    await settle();
     expect(cap.covers(tile(-88))).toBe(true);
     expect(cap.covers(tile(-85.6))).toBe(false);
     expect(cap.covers(tile(80))).toBe(false);
   });
 
   it('se retire sans rien laisser : le globe se referme', async () => {
-    const { cap, seam, pass, group } = setup('north', 89.5);
-    await pass();
+    const { cap, seam, settle, group } = setup('north', 89.5);
+    await settle();
     expect(seam.open).toBe(true);
     cap.release();
     expect(seam.open).toBe(false);
