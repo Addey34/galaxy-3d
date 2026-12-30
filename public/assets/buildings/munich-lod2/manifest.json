@@ -1,0 +1,259 @@
+{
+  "id": "munich-lod2",
+  "title": "Bâtiments de Munich, modèle LoD2 (Bayerische Vermessungsverwaltung)",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/munich-lod2/c3c829d1d2",
+  "source": {
+    "name": "3D-Gebäudemodelle (LoD2), Bayern",
+    "typeName": "lod2",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Bayerische Vermessungsverwaltung, www.geodaten.bayern.de, 3D-Gebäudemodelle (LoD2), CC BY 4.0. Processed by Galaxy.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    11.49905,
+    48.11169,
+    11.61007,
+    48.18598
+  ],
+  "totals": {
+    "tiles": 36,
+    "bytes": 3593652,
+    "sourceFeatures": 74412,
+    "polygons": 74412,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 8,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 0,
+      "measured": 72463,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 1949
+    }
+  },
+  "tiles": [
+    {
+      "column": 8715,
+      "row": 5682,
+      "buildings": 1220,
+      "bytes": 42732
+    },
+    {
+      "column": 8715,
+      "row": 5683,
+      "buildings": 1880,
+      "bytes": 68728
+    },
+    {
+      "column": 8715,
+      "row": 5684,
+      "buildings": 1809,
+      "bytes": 82531
+    },
+    {
+      "column": 8715,
+      "row": 5685,
+      "buildings": 1991,
+      "bytes": 74337
+    },
+    {
+      "column": 8715,
+      "row": 5686,
+      "buildings": 2769,
+      "bytes": 96251
+    },
+    {
+      "column": 8715,
+      "row": 5687,
+      "buildings": 2305,
+      "bytes": 81451
+    },
+    {
+      "column": 8716,
+      "row": 5682,
+      "buildings": 1533,
+      "bytes": 54319
+    },
+    {
+      "column": 8716,
+      "row": 5683,
+      "buildings": 2486,
+      "bytes": 89330
+    },
+    {
+      "column": 8716,
+      "row": 5684,
+      "buildings": 4444,
+      "bytes": 188932
+    },
+    {
+      "column": 8716,
+      "row": 5685,
+      "buildings": 2232,
+      "bytes": 100948
+    },
+    {
+      "column": 8716,
+      "row": 5686,
+      "buildings": 2758,
+      "bytes": 104454
+    },
+    {
+      "column": 8716,
+      "row": 5687,
+      "buildings": 2523,
+      "bytes": 100605
+    },
+    {
+      "column": 8717,
+      "row": 5682,
+      "buildings": 339,
+      "bytes": 17473
+    },
+    {
+      "column": 8717,
+      "row": 5683,
+      "buildings": 1459,
+      "bytes": 57505
+    },
+    {
+      "column": 8717,
+      "row": 5684,
+      "buildings": 2496,
+      "bytes": 113828
+    },
+    {
+      "column": 8717,
+      "row": 5685,
+      "buildings": 2830,
+      "bytes": 156838
+    },
+    {
+      "column": 8717,
+      "row": 5686,
+      "buildings": 2847,
+      "bytes": 147625
+    },
+    {
+      "column": 8717,
+      "row": 5687,
+      "buildings": 1603,
+      "bytes": 74965
+    },
+    {
+      "column": 8718,
+      "row": 5682,
+      "buildings": 965,
+      "bytes": 36223
+    },
+    {
+      "column": 8718,
+      "row": 5683,
+      "buildings": 2318,
+      "bytes": 97698
+    },
+    {
+      "column": 8718,
+      "row": 5684,
+      "buildings": 4502,
+      "bytes": 218910
+    },
+    {
+      "column": 8718,
+      "row": 5685,
+      "buildings": 3608,
+      "bytes": 254812
+    },
+    {
+      "column": 8718,
+      "row": 5686,
+      "buildings": 4532,
+      "bytes": 292568
+    },
+    {
+      "column": 8718,
+      "row": 5687,
+      "buildings": 2109,
+      "bytes": 107487
+    },
+    {
+      "column": 8719,
+      "row": 5682,
+      "buildings": 511,
+      "bytes": 20865
+    },
+    {
+      "column": 8719,
+      "row": 5683,
+      "buildings": 2831,
+      "bytes": 127089
+    },
+    {
+      "column": 8719,
+      "row": 5684,
+      "buildings": 2447,
+      "bytes": 131881
+    },
+    {
+      "column": 8719,
+      "row": 5685,
+      "buildings": 2099,
+      "bytes": 146297
+    },
+    {
+      "column": 8719,
+      "row": 5686,
+      "buildings": 3762,
+      "bytes": 234878
+    },
+    {
+      "column": 8719,
+      "row": 5687,
+      "buildings": 2002,
+      "bytes": 101966
+    },
+    {
+      "column": 8720,
+      "row": 5682,
+      "buildings": 285,
+      "bytes": 8643
+    },
+    {
+      "column": 8720,
+      "row": 5683,
+      "buildings": 578,
+      "bytes": 24174
+    },
+    {
+      "column": 8720,
+      "row": 5684,
+      "buildings": 381,
+      "bytes": 18271
+    },
+    {
+      "column": 8720,
+      "row": 5685,
+      "buildings": 949,
+      "bytes": 64679
+    },
+    {
+      "column": 8720,
+      "row": 5686,
+      "buildings": 653,
+      "bytes": 38955
+    },
+    {
+      "column": 8720,
+      "row": 5687,
+      "buildings": 356,
+      "bytes": 15404
+    }
+  ]
+}

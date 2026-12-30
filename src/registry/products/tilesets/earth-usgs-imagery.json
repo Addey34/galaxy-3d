@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "earth-usgs-imagery",
+  "type": "tileset",
+  "body": "earth",
+  "title": "USGS The National Map, aerial photographs (USGSImageryOnly)",
+  "providerId": "usgs-national-map",
+  "regional": true,
+  "waterFromBase": true,
+  "mission": "National Agriculture Imagery Program (NAIP) and USGS partners",
+  "instrument": "Digital aerial cameras",
+  "service": {
+    "template": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{TileMatrix}/{TileRow}/{TileCol}",
+    "style": "default",
+    "tileMatrixSet": "default028mm",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "webMercator": {
+      "maxZoom": 16
+    },
+    "minLevel": 14,
+    "maxLevel": 15
+  },
+  "publishedPixelsPerDegree": 46603,
+  "acquired": {
+    "interval": [
+      [
+        "2012-01-01T00:00:00Z",
+        "2021-12-31T23:59:59Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer?f=pjson"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Map services and data available from U.S. Geological Survey, National Geospatial Program. USDA, USGS The National Map: Orthoimagery, photographs 2012 to 2021",
+      "roles": [
+        "producer",
+        "licensor",
+        "host"
+      ],
+      "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map"
+    }
+  ],
+  "verified": "2026-12-30"
+}

@@ -1,0 +1,223 @@
+{
+  "id": "tokyo-plateau",
+  "title": "Bâtiments de Tokyo, PLATEAU",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/tokyo-plateau/56491b3ccb",
+  "source": {
+    "name": "Project PLATEAU, modèles de ville en 3D (MLIT, Japon)",
+    "typeName": "PLATEAU CityGML bldg",
+    "license": "CC BY 4.0 (PLATEAU site policy, Public Data License 1.0)",
+    "licenseUrl": "https://www.mlit.go.jp/plateau/site-policy/",
+    "attribution": "Project PLATEAU 3D city model of Tokyo, Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan, https://www.mlit.go.jp/plateau/, CC BY 4.0. Processed by Galaxy: footprints and measured heights extracted from the source.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    139.6875,
+    35.65,
+    139.8,
+    35.71666
+  ],
+  "totals": {
+    "tiles": 30,
+    "bytes": 5567651,
+    "sourceFeatures": 163165,
+    "polygons": 163165,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 5000,
+      "measured": 158165,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 0
+    }
+  },
+  "tiles": [
+    {
+      "column": 14549,
+      "row": 6449,
+      "buildings": 3516,
+      "bytes": 116956
+    },
+    {
+      "column": 14549,
+      "row": 6450,
+      "buildings": 8643,
+      "bytes": 283361
+    },
+    {
+      "column": 14549,
+      "row": 6451,
+      "buildings": 4546,
+      "bytes": 169442
+    },
+    {
+      "column": 14549,
+      "row": 6452,
+      "buildings": 3846,
+      "bytes": 142262
+    },
+    {
+      "column": 14549,
+      "row": 6453,
+      "buildings": 2653,
+      "bytes": 95739
+    },
+    {
+      "column": 14550,
+      "row": 6449,
+      "buildings": 3900,
+      "bytes": 132552
+    },
+    {
+      "column": 14550,
+      "row": 6450,
+      "buildings": 12640,
+      "bytes": 411640
+    },
+    {
+      "column": 14550,
+      "row": 6451,
+      "buildings": 8085,
+      "bytes": 280071
+    },
+    {
+      "column": 14550,
+      "row": 6452,
+      "buildings": 8037,
+      "bytes": 296979
+    },
+    {
+      "column": 14550,
+      "row": 6453,
+      "buildings": 4162,
+      "bytes": 144906
+    },
+    {
+      "column": 14551,
+      "row": 6449,
+      "buildings": 4158,
+      "bytes": 141170
+    },
+    {
+      "column": 14551,
+      "row": 6450,
+      "buildings": 12343,
+      "bytes": 421165
+    },
+    {
+      "column": 14551,
+      "row": 6451,
+      "buildings": 4966,
+      "bytes": 184438
+    },
+    {
+      "column": 14551,
+      "row": 6452,
+      "buildings": 6098,
+      "bytes": 244370
+    },
+    {
+      "column": 14551,
+      "row": 6453,
+      "buildings": 3659,
+      "bytes": 137157
+    },
+    {
+      "column": 14552,
+      "row": 6449,
+      "buildings": 4163,
+      "bytes": 138441
+    },
+    {
+      "column": 14552,
+      "row": 6450,
+      "buildings": 8249,
+      "bytes": 286923
+    },
+    {
+      "column": 14552,
+      "row": 6451,
+      "buildings": 1104,
+      "bytes": 41180
+    },
+    {
+      "column": 14552,
+      "row": 6452,
+      "buildings": 4883,
+      "bytes": 168613
+    },
+    {
+      "column": 14552,
+      "row": 6453,
+      "buildings": 1650,
+      "bytes": 64026
+    },
+    {
+      "column": 14553,
+      "row": 6449,
+      "buildings": 3671,
+      "bytes": 118441
+    },
+    {
+      "column": 14553,
+      "row": 6450,
+      "buildings": 14854,
+      "bytes": 473438
+    },
+    {
+      "column": 14553,
+      "row": 6451,
+      "buildings": 8404,
+      "bytes": 296480
+    },
+    {
+      "column": 14553,
+      "row": 6452,
+      "buildings": 7063,
+      "bytes": 211841
+    },
+    {
+      "column": 14553,
+      "row": 6453,
+      "buildings": 653,
+      "bytes": 22919
+    },
+    {
+      "column": 14554,
+      "row": 6449,
+      "buildings": 2610,
+      "bytes": 80998
+    },
+    {
+      "column": 14554,
+      "row": 6450,
+      "buildings": 5095,
+      "bytes": 162581
+    },
+    {
+      "column": 14554,
+      "row": 6451,
+      "buildings": 5642,
+      "bytes": 171066
+    },
+    {
+      "column": 14554,
+      "row": 6452,
+      "buildings": 3494,
+      "bytes": 113310
+    },
+    {
+      "column": 14554,
+      "row": 6453,
+      "buildings": 378,
+      "bytes": 15186
+    }
+  ]
+}

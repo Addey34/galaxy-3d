@@ -31,6 +31,10 @@
         5.46,
         43.36
       ],
+      "centreLonLat": [
+        5.37,
+        43.297
+      ],
       "manifest": "assets/buildings/marseille-bdtopo/manifest.json"
     },
     {
@@ -52,6 +56,10 @@
         43.64,
         7.32,
         43.74
+      ],
+      "centreLonLat": [
+        7.268,
+        43.7
       ],
       "manifest": "assets/buildings/nice-bdtopo/manifest.json"
     },
@@ -207,6 +215,10 @@
         13.78209,
         52.68556
       ],
+      "centreLonLat": [
+        13.4,
+        52.515
+      ],
       "manifest": "assets/buildings/berlin-lod2/manifest.json"
     },
     {
@@ -218,6 +230,10 @@
         37.02,
         -1.17
       ],
+      "centreLonLat": [
+        36.821,
+        -1.286
+      ],
       "manifest": "assets/buildings/nairobi-overture/manifest.json"
     },
     {
@@ -228,6 +244,10 @@
         40.49,
         -73.7,
         40.92
+      ],
+      "centreLonLat": [
+        -74,
+        40.72
       ],
       "manifest": "assets/buildings/newyork-opendata/manifest.json"
     },
@@ -306,6 +326,10 @@
         -87.58,
         41.93
       ],
+      "centreLonLat": [
+        -87.63,
+        41.88
+      ],
       "manifest": "assets/buildings/chicago-overture/manifest.json"
     },
     {
@@ -316,6 +340,10 @@
         1.25,
         103.92,
         1.35
+      ],
+      "centreLonLat": [
+        103.852,
+        1.284
       ],
       "manifest": "assets/buildings/singapore-overture/manifest.json"
     },
@@ -329,6 +357,255 @@
         -33.82
       ],
       "manifest": "assets/buildings/sydney-overture/manifest.json"
+    },
+    {
+      "id": "tokyo-plateau",
+      "body": "earth",
+      "bboxLonLat": [
+        139.6875,
+        35.65,
+        139.8,
+        35.71666
+      ],
+      "centreLonLat": [
+        139.762,
+        35.678
+      ],
+      "manifest": "assets/buildings/tokyo-plateau/manifest.json"
+    },
+    {
+      "id": "osaka-plateau",
+      "body": "earth",
+      "bboxLonLat": [
+        135.475,
+        34.64167,
+        135.5375,
+        34.71666
+      ],
+      "centreLonLat": [
+        135.5,
+        34.69
+      ],
+      "manifest": "assets/buildings/osaka-plateau/manifest.json"
+    },
+    {
+      "id": "kyoto-plateau",
+      "body": "earth",
+      "bboxLonLat": [
+        135.725,
+        34.98334,
+        135.7875,
+        35.04166
+      ],
+      "manifest": "assets/buildings/kyoto-plateau/manifest.json"
+    },
+    {
+      "id": "vienna-fmzk",
+      "body": "earth",
+      "bboxLonLat": [
+        16.32,
+        48.18,
+        16.42,
+        48.24
+      ],
+      "manifest": "assets/buildings/vienna-fmzk/manifest.json"
+    },
+    {
+      "id": "munich-lod2",
+      "body": "earth",
+      "bboxLonLat": [
+        11.49905,
+        48.11169,
+        11.61007,
+        48.18598
+      ],
+      "manifest": "assets/buildings/munich-lod2/manifest.json"
+    },
+    {
+      "id": "cologne-lod2",
+      "body": "earth",
+      "bboxLonLat": [
+        6.90616,
+        50.90192,
+        7.02309,
+        50.9758
+      ],
+      "manifest": "assets/buildings/cologne-lod2/manifest.json"
+    },
+    {
+      "id": "sanfrancisco-datasf",
+      "body": "earth",
+      "bboxLonLat": [
+        -122.52,
+        37.7,
+        -122.35,
+        37.835
+      ],
+      "centreLonLat": [
+        -122.402,
+        37.788
+      ],
+      "manifest": "assets/buildings/sanfrancisco-datasf/manifest.json"
+    },
+    {
+      "id": "boston-bpda",
+      "body": "earth",
+      "bboxLonLat": [
+        -71.192,
+        42.225,
+        -70.98,
+        42.4
+      ],
+      "centreLonLat": [
+        -71.062,
+        42.352
+      ],
+      "manifest": "assets/buildings/boston-bpda/manifest.json"
+    },
+    {
+      "id": "toronto-massing",
+      "body": "earth",
+      "bboxLonLat": [
+        -79.45,
+        43.62,
+        -79.33,
+        43.7
+      ],
+      "centreLonLat": [
+        -79.382,
+        43.648
+      ],
+      "manifest": "assets/buildings/toronto-massing/manifest.json"
+    },
+    {
+      "id": "melbourne-footprints",
+      "body": "earth",
+      "bboxLonLat": [
+        144.89,
+        -37.855,
+        145,
+        -37.77
+      ],
+      "centreLonLat": [
+        144.963,
+        -37.812
+      ],
+      "manifest": "assets/buildings/melbourne-footprints/manifest.json"
+    },
+    {
+      "id": "losangeles-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        -118.3,
+        34.02,
+        -118.2,
+        34.09
+      ],
+      "centreLonLat": [
+        -118.253,
+        34.05
+      ],
+      "manifest": "assets/buildings/losangeles-overture/manifest.json"
+    },
+    {
+      "id": "miami-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        -80.23,
+        25.75,
+        -80.12,
+        25.81
+      ],
+      "centreLonLat": [
+        -80.192,
+        25.772
+      ],
+      "manifest": "assets/buildings/miami-overture/manifest.json"
+    },
+    {
+      "id": "seattle-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        -122.37,
+        47.57,
+        -122.29,
+        47.65
+      ],
+      "manifest": "assets/buildings/seattle-overture/manifest.json"
+    },
+    {
+      "id": "lasvegas-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        -115.21,
+        36.08,
+        -115.11,
+        36.18
+      ],
+      "centreLonLat": [
+        -115.172,
+        36.115
+      ],
+      "manifest": "assets/buildings/lasvegas-overture/manifest.json"
+    },
+    {
+      "id": "saopaulo-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        -46.7,
+        -23.61,
+        -46.6,
+        -23.53
+      ],
+      "manifest": "assets/buildings/saopaulo-overture/manifest.json"
+    },
+    {
+      "id": "warsaw-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        20.96,
+        52.2,
+        21.06,
+        52.27
+      ],
+      "manifest": "assets/buildings/warsaw-overture/manifest.json"
+    },
+    {
+      "id": "stockholm-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        18.02,
+        59.3,
+        18.12,
+        59.35
+      ],
+      "manifest": "assets/buildings/stockholm-overture/manifest.json"
+    },
+    {
+      "id": "prague-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        14.37,
+        50.05,
+        14.47,
+        50.11
+      ],
+      "centreLonLat": [
+        14.415,
+        50.087
+      ],
+      "manifest": "assets/buildings/prague-overture/manifest.json"
+    },
+    {
+      "id": "oslo-overture",
+      "body": "earth",
+      "bboxLonLat": [
+        10.69,
+        59.89,
+        10.8,
+        59.94
+      ],
+      "manifest": "assets/buildings/oslo-overture/manifest.json"
     }
   ]
 }

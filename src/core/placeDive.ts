@@ -49,16 +49,18 @@ export function diameterFromWebZoom(zoom: number): number {
 /**
  * Distance au CENTRE du corps (même unité que `radius`) pour la plongée : altitude de cadrage
  * ajoutée au rayon, bornée en bas par l'altitude plancher et en haut par `MAX_DIVE_DISTANCE_RADII`.
+ * `minAltitudeRadii` remplace ce plancher quand on descend pour des immeubles, pas pour des tuiles.
  * `radiusKm` fait le pont entre l'altitude en km et le rayon en unités de scène.
  */
 export function diveDistance(
   radius: number,
   radiusKm: number,
-  altitudeKm: number
+  altitudeKm: number,
+  minAltitudeRadii: number = MIN_DIVE_ALTITUDE_RADII
 ): number {
   if (!(radius > 0) || !(radiusKm > 0)) return 0;
   const altitudeRadii = Math.max(
-    MIN_DIVE_ALTITUDE_RADII,
+    minAltitudeRadii,
     Math.max(0, altitudeKm) / radiusKm
   );
   return radius * Math.min(1 + altitudeRadii, MAX_DIVE_DISTANCE_RADII);

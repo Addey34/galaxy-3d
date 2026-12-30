@@ -26,9 +26,13 @@ export async function blockExternalNetwork(page: Page): Promise<void> {
   // ces deux routes couvrent le cas où un test les allume sans vouloir de réseau réel.
   await page.route('**earthquake.usgs.gov/**', (route) => route.abort());
   await page.route('**eonet.gsfc.nasa.gov/**', (route) => route.abort());
+  await page.route('**services.swpc.noaa.gov/**', (route) => route.abort());
   // Tuiles d'imagerie de surface (lot 9, phase 9C) : coupées par défaut comme le reste. Le
   // spec qui les exerce les SERT lui-même (`e2e/surfaceImagery.spec.ts`), pour que la mesure
   // ne dépende ni du réseau ni de la disponibilité de Trek. Sans cette ligne, descendre vers
   // la Lune dans n'importe quel autre spec émettrait de vraies requêtes.
   await page.route('**trek.nasa.gov/**', (route) => route.abort());
+  // Les images régionales de la France et des États-Unis, demandées en approchant du sol.
+  await page.route('**data.geopf.fr/**', (route) => route.abort());
+  await page.route('**basemap.nationalmap.gov/**', (route) => route.abort());
 }

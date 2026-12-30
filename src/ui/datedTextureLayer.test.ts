@@ -126,6 +126,38 @@ describe('createDatedTextureLayer', () => {
     cleanup();
   });
 
+  it('ne demande rien pendant que la couche est éteinte, et reprend à la bonne date', async () => {
+    const ctrl = makeApi(new Date('2026-08-09T10:00:00Z'));
+    const load = vi.fn(async (_url: string) => new THREE.Texture());
+    let paused = false;
+    const cleanup = createDatedTextureLayer(ctrl.api, {
+      name: 'Test',
+      enabled: true,
+      keyForDate: (d) => d.toISOString().slice(0, 10),
+      urlForKey: (k) => `https://x/${k}`,
+      apply: vi.fn(),
+      loadTexture: load,
+      checkIntervalMs: 0,
+      isPaused: () => paused,
+    });
+    await flush();
+    paused = true;
+    for (const day of ['10', '11', '12']) {
+      ctrl.setDate(new Date(`2026-08-${day}T10:00:00Z`));
+      ctrl.tick();
+      await flush();
+    }
+    expect(load).toHaveBeenCalledTimes(1);
+    paused = false;
+    ctrl.tick();
+    await flush();
+    expect(load.mock.calls.map(([url]) => url)).toEqual([
+      'https://x/2026-08-09',
+      'https://x/2026-08-12',
+    ]);
+    cleanup();
+  });
+
   it('does nothing (no throw) when the key is out of range (null)', async () => {
     const { api } = makeApi(new Date('1990-01-01T00:00:00Z'));
     const apply = vi.fn();

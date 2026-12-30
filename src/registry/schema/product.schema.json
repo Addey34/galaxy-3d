@@ -751,6 +751,14 @@
         "coverageFeather": {
           "type": "boolean"
         },
+        "waterFromBase": {
+          "type": "boolean",
+          "const": true
+        },
+        "whiteWhereMissing": {
+          "type": "boolean",
+          "const": true
+        },
         "noData": {
           "type": "string",
           "const": "black"
@@ -813,6 +821,20 @@
                 "columnsAtLevelZero",
                 "rowsAtLevelZero",
                 "tileSizePx"
+              ],
+              "additionalProperties": false
+            },
+            "webMercator": {
+              "type": "object",
+              "properties": {
+                "maxZoom": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 24
+                }
+              },
+              "required": [
+                "maxZoom"
               ],
               "additionalProperties": false
             },

@@ -11,6 +11,7 @@ export const OVERTURE_DATASET_CREDIT: Readonly<Record<string, RegExp>> = {
   'Google Open Buildings': /Google Open Buildings/,
   'Microsoft ML Buildings': /Microsoft/,
   'USGS Lidar': /USGS/,
+  'Esri Community Maps': /Esri Community Maps/,
 };
 
 export interface AttributionGaps {

@@ -1,0 +1,163 @@
+{
+  "id": "osaka-plateau",
+  "title": "Bâtiments de Osaka, PLATEAU",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/osaka-plateau/4ca77c2105",
+  "source": {
+    "name": "Project PLATEAU, modèles de ville en 3D (MLIT, Japon)",
+    "typeName": "PLATEAU CityGML bldg",
+    "license": "CC BY 4.0 (PLATEAU site policy, Public Data License 1.0)",
+    "licenseUrl": "https://www.mlit.go.jp/plateau/site-policy/",
+    "attribution": "Project PLATEAU 3D city model of Osaka, Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan, https://www.mlit.go.jp/plateau/, CC BY 4.0. Processed by Galaxy: footprints and measured heights extracted from the source.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    135.475,
+    34.64167,
+    135.5375,
+    34.71666
+  ],
+  "totals": {
+    "tiles": 20,
+    "bytes": 3998964,
+    "sourceFeatures": 131716,
+    "polygons": 131716,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 6,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 8590,
+      "measured": 123126,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 0
+    }
+  },
+  "tiles": [
+    {
+      "column": 14357,
+      "row": 6505,
+      "buildings": 715,
+      "bytes": 22257
+    },
+    {
+      "column": 14357,
+      "row": 6506,
+      "buildings": 5375,
+      "bytes": 162073
+    },
+    {
+      "column": 14357,
+      "row": 6507,
+      "buildings": 3864,
+      "bytes": 116556
+    },
+    {
+      "column": 14357,
+      "row": 6508,
+      "buildings": 4110,
+      "bytes": 123626
+    },
+    {
+      "column": 14357,
+      "row": 6509,
+      "buildings": 1318,
+      "bytes": 38694
+    },
+    {
+      "column": 14358,
+      "row": 6505,
+      "buildings": 4481,
+      "bytes": 142663
+    },
+    {
+      "column": 14358,
+      "row": 6506,
+      "buildings": 6024,
+      "bytes": 198044
+    },
+    {
+      "column": 14358,
+      "row": 6507,
+      "buildings": 8443,
+      "bytes": 266905
+    },
+    {
+      "column": 14358,
+      "row": 6508,
+      "buildings": 9344,
+      "bytes": 290736
+    },
+    {
+      "column": 14358,
+      "row": 6509,
+      "buildings": 9639,
+      "bytes": 271053
+    },
+    {
+      "column": 14359,
+      "row": 6505,
+      "buildings": 7485,
+      "bytes": 238067
+    },
+    {
+      "column": 14359,
+      "row": 6506,
+      "buildings": 7652,
+      "bytes": 244596
+    },
+    {
+      "column": 14359,
+      "row": 6507,
+      "buildings": 9915,
+      "bytes": 302549
+    },
+    {
+      "column": 14359,
+      "row": 6508,
+      "buildings": 13034,
+      "bytes": 402218
+    },
+    {
+      "column": 14359,
+      "row": 6509,
+      "buildings": 6580,
+      "bytes": 201888
+    },
+    {
+      "column": 14360,
+      "row": 6505,
+      "buildings": 5338,
+      "bytes": 155518
+    },
+    {
+      "column": 14360,
+      "row": 6506,
+      "buildings": 4721,
+      "bytes": 144835
+    },
+    {
+      "column": 14360,
+      "row": 6507,
+      "buildings": 4543,
+      "bytes": 137481
+    },
+    {
+      "column": 14360,
+      "row": 6508,
+      "buildings": 12735,
+      "bytes": 361341
+    },
+    {
+      "column": 14360,
+      "row": 6509,
+      "buildings": 6400,
+      "bytes": 177864
+    }
+  ]
+}

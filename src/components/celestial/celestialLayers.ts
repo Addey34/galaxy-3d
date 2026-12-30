@@ -159,6 +159,12 @@ function createCloudsLayer(
   return mesh;
 }
 
+/**
+ * Rang de dessin des cartes de donnée posées sur la Terre. Les carreaux de nuages régionaux valent 1 + leur
+ * niveau : à 4, l'ancien rang, ils recouvraient la carte de température dès l'approche.
+ */
+export const DATA_OVERLAY_ORDER = 40;
+
 function createThermalLayer(
   config: CelestialBodyConfig,
   name: string
@@ -173,10 +179,10 @@ function createThermalLayer(
     createThermalMaterial()
   );
   mesh.name = `${name}_thermal`;
-  // renderOrder = 4 : AU-DESSUS de la surface (0), des nuages (0) et de la pluie (2). La
-  // température est une couche d'INFORMATION superposée qui doit rester lisible quand active
-  // (sinon les nuages réels l'étouffent). Transparent, pas d'ombre.
-  mesh.renderOrder = 4;
+  // AU-DESSUS de la surface (0), des nuages (0), de la pluie (2) et des carreaux de nuages régionaux
+  // (1 + leur niveau). La température est une couche d'INFORMATION superposée qui doit rester lisible
+  // quand active (sinon les nuages réels l'étouffent). Transparent, pas d'ombre.
+  mesh.renderOrder = DATA_OVERLAY_ORDER;
   mesh.visible = false; // activée à la demande (toggle du panneau météo)
   return mesh;
 }

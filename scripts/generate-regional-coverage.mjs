@@ -56,23 +56,27 @@ async function readBoundaries() {
   return { text, retrieved: stampNow(path) };
 }
 
-function pointInRing(x, y, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi)
-      inside = !inside;
-  }
-  return inside;
+/**
+ * Les abscisses où l'horizontale `y` coupe un polygone, triées : un point est dedans quand un nombre IMPAIR de
+ * coupures est à sa droite (anneaux et trous ensemble). Calculées une fois par ligne de boîtes et non une fois par
+ * boîte : les États-Unis passaient 5 min 30 à relire 100 000 points de côte pour chacune de leurs boîtes.
+ */
+function crossingsAt(polygon, y) {
+  const xs = [];
+  for (const ring of polygon)
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > y !== yj > y) xs.push(((xj - xi) * (y - yi)) / (yj - yi) + xi);
+    }
+  return xs.sort((a, b) => a - b);
 }
 
-/** Dans un polygone (anneau extérieur moins ses trous). */
-function pointInPolygon(x, y, polygon) {
-  if (!pointInRing(x, y, polygon[0])) return false;
-  for (let k = 1; k < polygon.length; k += 1)
-    if (pointInRing(x, y, polygon[k])) return false;
-  return true;
+/** Dans le polygone dont voici les coupures à cette latitude. */
+function insideAt(xs, x) {
+  let right = 0;
+  for (let i = xs.length - 1; i >= 0 && x < xs[i]; i -= 1) right += 1;
+  return right % 2 === 1;
 }
 
 /** Un segment coupe-t-il un rectangle (bords compris) ? Découpage de Liang-Barsky. */
@@ -111,15 +115,25 @@ function extentOf(polygon) {
   return { w, s, e, n };
 }
 
-/** La boîte touche-t-elle ce polygone (un bord la traverse, ou elle est dedans) ? */
-function boxTouches(entry, w, s, e, n) {
-  const x = entry.extent;
-  if (x.e < w || x.w > e || x.n < s || x.s > n) return false;
-  if (pointInPolygon((w + e) / 2, (s + n) / 2, entry.polygon)) return true;
+/** Ce qu'un pays voisin oppose à une ligne de boîtes : ses segments à cette hauteur, et ses coupures. */
+function bandOf(entry, cy, s, n) {
+  if (entry.extent.n < s || entry.extent.s > n) return null;
+  const segments = [];
   for (const ring of entry.polygon)
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++)
-      if (segmentHitsBox(ring[j], ring[i], w, s, e, n)) return true;
-  return false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [a, b] = [ring[j], ring[i]];
+      if (Math.max(a[1], b[1]) >= s && Math.min(a[1], b[1]) <= n)
+        segments.push([a, b, Math.min(a[0], b[0]), Math.max(a[0], b[0])]);
+    }
+  return { segments, xs: crossingsAt(entry.polygon, cy) };
+}
+
+/** La boîte touche-t-elle ce voisin (un bord la traverse, ou elle est dedans) ? */
+function boxTouches(band, cx, w, s, e, n) {
+  if (insideAt(band.xs, cx)) return true;
+  return band.segments.some(
+    ([a, b, x0, x1]) => x1 >= w && x0 <= e && segmentHitsBox(a, b, w, s, e, n)
+  );
 }
 
 const { text, retrieved } = await readBoundaries();
@@ -177,11 +191,32 @@ for (const region of TARGETS.regions) {
       const marginLat = TARGETS.marginKm / 111.32;
       const marginLon =
         marginLat / Math.max(0.05, Math.cos(((n + s) / 2) * (Math.PI / 180)));
+      const cy = (n + s) / 2;
+      const own = polygons.map((entry) => crossingsAt(entry, cy));
+      const shores = region.coast
+        ? polygons
+            .map((entry) =>
+              bandOf({ polygon: entry, extent: extentOf(entry) }, cy, s, n)
+            )
+            .filter(Boolean)
+        : [];
+      const bands = foreign
+        .map((entry) => bandOf(entry, cy, s - marginLat, n + marginLat))
+        .filter(Boolean);
       for (let c = c0; c <= c1; c += 1) {
         const w = -180 + c * step;
         const cx = w + step / 2;
-        const cy = (n + s) / 2;
-        if (!polygons.some((polygon) => pointInPolygon(cx, cy, polygon)))
+        // Une part du pays que la recette laisse de côté (l'Alaska de l'USGS : autres images, autre licence).
+        if (
+          region.excludeBoxes?.some(
+            ([bw, bs, be, bn]) => cx > bw && cx < be && cy > bs && cy < bn
+          )
+        )
+          continue;
+        if (
+          !own.some((xs) => insideAt(xs, cx)) &&
+          !shores.some((band) => boxTouches(band, cx, w, s, w + step, n))
+        )
           continue;
         const [bw, bs, be, bn] = [
           w - marginLon,
@@ -189,7 +224,7 @@ for (const region of TARGETS.regions) {
           w + step + marginLon,
           n + marginLat,
         ];
-        if (foreign.some((entry) => boxTouches(entry, bw, bs, be, bn)))
+        if (bands.some((band) => boxTouches(band, cx, bw, bs, be, bn)))
           continue;
         (runs[r] ??= new Set()).add(c);
       }

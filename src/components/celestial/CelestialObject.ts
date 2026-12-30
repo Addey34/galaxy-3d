@@ -40,6 +40,7 @@ import {
   GEOMETRY_SEGMENTS_HI,
   SHAPE_PROXY_SEGMENTS,
   createSphereGeometry,
+  cloudDim,
   createColoredOverlayMaterial,
   MODEL_OVERLAY_FADES_WITH_MAGNIFICATION,
   MODEL_OVERLAY_IS_COLOR_PALETTE,
@@ -1212,6 +1213,40 @@ export default class CelestialObject {
   }
 
   /**
+   * AJOUTE une sphère de donnée au-dessus de la Terre (lot 7) : végétation, neige, banquise, feux. Elle
+   * reprend la géométrie de la couche `thermal`, donc rien de plus en mémoire, et n'existe qu'à partir du
+   * premier clic. Invisible tant qu'aucune image n'y est posée (`material.visible`), ce qui évite aussi de
+   * compiler un programme sans texture que l'image remplacerait aussitôt. Sans couche `thermal` : rien.
+   */
+  addOverlayLayer(key: string, renderOrder: number): void {
+    const base = this.layers.get('thermal');
+    if (!base || this.layers.has(key)) return;
+    const material = createColoredOverlayMaterial(0);
+    material.visible = false;
+    const mesh = new THREE.Mesh(base.geometry, material);
+    mesh.name = `${this.name}_${key}`;
+    mesh.renderOrder = renderOrder;
+    mesh.visible = false;
+    this.layers.set(key, mesh);
+    this._meshGroup.add(mesh);
+  }
+
+  /** Pose une image déjà colorée, avec son alpha, sur une sphère d'`addOverlayLayer`. */
+  setOverlayTexture(
+    key: string,
+    texture: THREE.Texture,
+    opacity: number
+  ): void {
+    const material = this.layers.get(key)?.material;
+    if (!(material instanceof THREE.MeshBasicMaterial)) return;
+    CelestialObject._configurePrecipTex(texture); // même image équirectangulaire de GIBS
+    material.map = texture;
+    material.opacity = opacity;
+    material.visible = true;
+    material.needsUpdate = true;
+  }
+
+  /**
    * Rétablit le matériau d'origine (GIBS/IMERG) de la couche `layerKey` après un overlay de donnée
    * modèle, pour que la couche satellite/GIBS reprenne le mesh. No-op si aucun overlay n'a été posé.
    */
@@ -1383,6 +1418,7 @@ export default class CelestialObject {
   setLayerOpacityScale(key: string, scale: number): void {
     const s = Math.max(0, Math.min(1, scale));
     if (key === 'clouds') {
+      cloudDim.value = s;
       const mesh = this.layers.get('clouds');
       if (mesh && !Array.isArray(mesh.material))
         (mesh.material as THREE.Material).opacity =

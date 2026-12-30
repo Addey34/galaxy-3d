@@ -17,6 +17,8 @@
  *
  * Module PUR : données en entrée, pages en sortie.
  */
+import TIDES from '@/config/tideModel.json';
+import { TIDE_FROM_MS, TIDE_TO_MS } from '@/core/tides';
 import type { CelestialConfig } from '@/types';
 import { flattenBodies } from '@/config/catalog';
 import { FACT_SOURCES } from '@/config/factSourceRegistry';
@@ -1865,6 +1867,36 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Un radiant n’est qu’une direction : le point du ciel d’où les météores semblent venir. Il n’a ni distance ni taille dans la scène, et la source ne donne aucun taux horaire, donc aucun n’est affiché. Une pluie n’est dessinée que tant que la longitude solaire de la date de la scène (J2000, calculée par Astronomy Engine) tombe dans sa fenêtre d’activité, et son radiant suit la dérive quotidienne que publie la source, sans jamais dépasser la fenêtre. Chaque date de l’année a au moins une pluie active. Les noms sont ceux de la source, écrits de la même façon dans toutes les langues.`,
         es: `Un radiante es solo una dirección: el punto del cielo de donde parecen venir los meteoros. No tiene distancia ni tamaño en la escena, y la fuente no da ninguna tasa horaria, así que no se muestra ninguna. Una lluvia solo se dibuja mientras la longitud solar de la fecha de la escena (J2000, calculada por Astronomy Engine) está dentro de su ventana de actividad, y su radiante sigue la deriva diaria que publica la fuente, sin pasar nunca de la ventana. Cada fecha del año tiene al menos una lluvia activa. Los nombres son los de la fuente, escritos igual en todos los idiomas.`,
         'pt-BR': `Um radiante é apenas uma direção: o ponto do céu de onde os meteoros parecem vir. Não tem distância nem tamanho na cena, e a fonte não dá nenhuma taxa horária, então nenhuma é exibida. Uma chuva só é desenhada enquanto a longitude solar da data da cena (J2000, calculada pelo Astronomy Engine) estiver dentro da sua janela de atividade, e o seu radiante segue a deriva diária que a fonte publica, sem jamais passar da janela. Cada data do ano tem pelo menos uma chuva ativa. Os nomes são os da fonte, escritos igual em todos os idiomas.`,
+      })}</p>`
+    )
+  );
+
+  const eot20 = link('https://doi.org/10.17882/79489', 'EOT20');
+  const tideWaves = TIDES.waves.map((wave) => wave.name).join(', ');
+  const tideLimit = String(TIDES.maxLatitude);
+  const tideYears = [TIDE_FROM_MS, TIDE_TO_MS - 1].map((ms) =>
+    String(new Date(ms).getUTCFullYear())
+  );
+  sections.push(
+    docSection(
+      'tides',
+      L({
+        en: 'Tides',
+        fr: 'Les marées',
+        es: 'Las mareas',
+        'pt-BR': 'As marés',
+      }),
+      `<p>${L({
+        en: `The optional tide layer (off by default) calculates the height of the tide for the time of the scene, from ${tideYears[0]} to ${tideYears[1]}, without any network request once its file is read. The height and delay of each wave come from ${eot20} (Hart-Davis et al. 2021, DGFI-TUM, CC BY 4.0), a model derived from satellite altimetry; Galaxy keeps ${TIDES.waves.length} waves (${tideWaves}), averaged on half-degree cells, between ${tideLimit} degrees south and ${tideLimit} degrees north, and leaves out a few estuary points where the model gives implausible values. The positions of the Moon and the Sun then give the height at any date.`,
+        fr: `La couche optionnelle des marées (éteinte par défaut) calcule la hauteur de la marée à l’heure de la scène, de ${tideYears[0]} à ${tideYears[1]}, sans aucune requête une fois son fichier lu. La hauteur et le retard de chaque onde viennent d’${eot20} (Hart-Davis et al. 2021, DGFI-TUM, CC BY 4.0), un modèle tiré de l’altimétrie par satellite ; Galaxy en garde ${TIDES.waves.length} ondes (${tideWaves}), moyennées par cases d’un demi-degré, entre ${tideLimit} degrés sud et ${tideLimit} degrés nord, et écarte quelques points d’estuaires où le modèle donne des valeurs invraisemblables. La position de la Lune et du Soleil donne ensuite la hauteur à n’importe quelle date.`,
+        es: `La capa opcional de mareas (apagada por defecto) calcula la altura de la marea a la hora de la escena, de ${tideYears[0]} a ${tideYears[1]}, sin ninguna petición de red una vez leído su archivo. La altura y el retraso de cada onda proceden de ${eot20} (Hart-Davis et al. 2021, DGFI-TUM, CC BY 4.0), un modelo obtenido de la altimetría por satélite; Galaxy conserva ${TIDES.waves.length} ondas (${tideWaves}), promediadas en celdas de medio grado, entre ${tideLimit} grados sur y ${tideLimit} grados norte, y descarta algunos puntos de estuarios donde el modelo da valores inverosímiles. La posición de la Luna y del Sol da después la altura en cualquier fecha.`,
+        'pt-BR': `A camada opcional de marés (desligada por padrão) calcula a altura da maré na hora da cena, de ${tideYears[0]} a ${tideYears[1]}, sem nenhuma requisição de rede depois de ler o seu arquivo. A altura e o atraso de cada onda vêm do ${eot20} (Hart-Davis et al. 2021, DGFI-TUM, CC BY 4.0), um modelo obtido da altimetria por satélite; o Galaxy mantém ${TIDES.waves.length} ondas (${tideWaves}), em médias por células de meio grau, entre ${tideLimit} graus sul e ${tideLimit} graus norte, e descarta alguns pontos de estuários onde o modelo dá valores implausíveis. A posição da Lua e do Sol fornece então a altura em qualquer data.`,
+      })}</p><p>${L({
+        en: 'This is the astronomical tide of the open sea: no wind, no pressure, no seasonal change, and no detail of bays and harbours, where the real tide can be much higher and come at another time. It is not a tide table and must not be used for navigation.',
+        fr: 'C’est la marée astronomique du large : ni vent, ni pression, ni variation de saison, ni détail des baies et des ports, où la marée réelle peut être bien plus haute et arriver à une autre heure. Ce n’est pas un annuaire des marées, et il ne faut pas s’en servir pour naviguer.',
+        es: 'Es la marea astronómica de mar abierto: sin viento, ni presión, ni variación estacional, ni detalle de bahías y puertos, donde la marea real puede ser mucho mayor y llegar a otra hora. No es una tabla de mareas y no debe usarse para navegar.',
+        'pt-BR':
+          'É a maré astronômica de mar aberto: sem vento, nem pressão, nem variação sazonal, nem detalhe de baías e portos, onde a maré real pode ser muito maior e chegar em outra hora. Não é uma tábua de marés e não deve ser usada para navegar.',
       })}</p>`
     )
   );

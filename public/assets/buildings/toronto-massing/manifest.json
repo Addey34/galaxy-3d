@@ -1,0 +1,247 @@
+{
+  "id": "toronto-massing",
+  "title": "Bâtiments de Toronto, 3D Massing",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/toronto-massing/6c60f5aee6",
+  "source": {
+    "name": "City of Toronto Open Data, 3D Massing (2025)",
+    "typeName": "3d-massing",
+    "license": "Open Government Licence, Toronto",
+    "licenseUrl": "https://open.toronto.ca/open-data-licence/",
+    "attribution": "Contains information licensed under the Open Government Licence – Toronto. 3D Massing, City of Toronto, 2025 edition.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    -79.45,
+    43.62,
+    -79.33,
+    43.7
+  ],
+  "totals": {
+    "tiles": 34,
+    "bytes": 4741506,
+    "sourceFeatures": 76194,
+    "polygons": 76438,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 0,
+      "measured": 70700,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 5738
+    }
+  },
+  "tiles": [
+    {
+      "column": 4576,
+      "row": 5976,
+      "buildings": 2690,
+      "bytes": 107402
+    },
+    {
+      "column": 4576,
+      "row": 5977,
+      "buildings": 5750,
+      "bytes": 264950
+    },
+    {
+      "column": 4576,
+      "row": 5978,
+      "buildings": 4445,
+      "bytes": 265687
+    },
+    {
+      "column": 4576,
+      "row": 5979,
+      "buildings": 3454,
+      "bytes": 228014
+    },
+    {
+      "column": 4576,
+      "row": 5980,
+      "buildings": 1783,
+      "bytes": 118929
+    },
+    {
+      "column": 4577,
+      "row": 5976,
+      "buildings": 1729,
+      "bytes": 101723
+    },
+    {
+      "column": 4577,
+      "row": 5977,
+      "buildings": 4038,
+      "bytes": 221134
+    },
+    {
+      "column": 4577,
+      "row": 5978,
+      "buildings": 4873,
+      "bytes": 313875
+    },
+    {
+      "column": 4577,
+      "row": 5979,
+      "buildings": 4652,
+      "bytes": 339536
+    },
+    {
+      "column": 4577,
+      "row": 5980,
+      "buildings": 1211,
+      "bytes": 107441
+    },
+    {
+      "column": 4577,
+      "row": 5981,
+      "buildings": 12,
+      "bytes": 6528
+    },
+    {
+      "column": 4578,
+      "row": 5976,
+      "buildings": 1322,
+      "bytes": 78598
+    },
+    {
+      "column": 4578,
+      "row": 5977,
+      "buildings": 3151,
+      "bytes": 211889
+    },
+    {
+      "column": 4578,
+      "row": 5978,
+      "buildings": 4048,
+      "bytes": 274416
+    },
+    {
+      "column": 4578,
+      "row": 5979,
+      "buildings": 3825,
+      "bytes": 289659
+    },
+    {
+      "column": 4578,
+      "row": 5980,
+      "buildings": 1014,
+      "bytes": 75658
+    },
+    {
+      "column": 4578,
+      "row": 5981,
+      "buildings": 7,
+      "bytes": 589
+    },
+    {
+      "column": 4579,
+      "row": 5976,
+      "buildings": 1242,
+      "bytes": 67562
+    },
+    {
+      "column": 4579,
+      "row": 5977,
+      "buildings": 2382,
+      "bytes": 153958
+    },
+    {
+      "column": 4579,
+      "row": 5978,
+      "buildings": 3557,
+      "bytes": 250411
+    },
+    {
+      "column": 4579,
+      "row": 5979,
+      "buildings": 3345,
+      "bytes": 221063
+    },
+    {
+      "column": 4579,
+      "row": 5980,
+      "buildings": 286,
+      "bytes": 22974
+    },
+    {
+      "column": 4579,
+      "row": 5981,
+      "buildings": 57,
+      "bytes": 3035
+    },
+    {
+      "column": 4580,
+      "row": 5976,
+      "buildings": 1153,
+      "bytes": 48151
+    },
+    {
+      "column": 4580,
+      "row": 5977,
+      "buildings": 3928,
+      "bytes": 214164
+    },
+    {
+      "column": 4580,
+      "row": 5978,
+      "buildings": 3043,
+      "bytes": 212389
+    },
+    {
+      "column": 4580,
+      "row": 5979,
+      "buildings": 1096,
+      "bytes": 76916
+    },
+    {
+      "column": 4580,
+      "row": 5980,
+      "buildings": 260,
+      "bytes": 11760
+    },
+    {
+      "column": 4580,
+      "row": 5981,
+      "buildings": 68,
+      "bytes": 3528
+    },
+    {
+      "column": 4581,
+      "row": 5976,
+      "buildings": 1334,
+      "bytes": 52534
+    },
+    {
+      "column": 4581,
+      "row": 5977,
+      "buildings": 3353,
+      "bytes": 190471
+    },
+    {
+      "column": 4581,
+      "row": 5978,
+      "buildings": 2940,
+      "bytes": 182868
+    },
+    {
+      "column": 4581,
+      "row": 5979,
+      "buildings": 371,
+      "bytes": 23009
+    },
+    {
+      "column": 4581,
+      "row": 5980,
+      "buildings": 19,
+      "bytes": 685
+    }
+  ]
+}

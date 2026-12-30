@@ -412,6 +412,13 @@ const imageryTileset = z
      */
     coverageFeather: z.boolean().optional(),
     /**
+     * Accorder l'EAU de cette imagerie régionale à celle de l'image de base (lot 7, `core/toneMatch`) : au large,
+     * la photo cesse de finir par un carré d'une autre couleur. La terre n'est pas touchée.
+     */
+    waterFromBase: z.literal(true).optional(),
+    /** Cette imagerie rend du BLANC opaque là où elle n'a pas de photo : la tuile montre alors la base. */
+    whiteWhereMissing: z.literal(true).optional(),
+    /**
      * L'absence de mesure, telle que ce jeu l'écrit dans ses images (`core/missingData`). `black` : une image
      * JPEG quotidienne, noire là où le satellite n'est pas passé. Absent : le noir du jeu est du sol.
      */
@@ -433,6 +440,15 @@ const imageryTileset = z
             referenceLevel: z.number().int().min(0).optional(),
           })
           .strict(),
+        /**
+         * Les carreaux de la source sont en WEB MERCATOR (lot 7, 2026-12-30) : `{TileMatrix}`, `{TileRow}` et
+         * `{TileCol}` sont alors ceux de cette projection, et `core/webMercator` compose chaque tuile de notre
+         * grille. `maxZoom` est le dernier zoom que la source écrit. `matrix` et les niveaux restent les nôtres.
+         */
+        webMercator: z
+          .object({ maxZoom: z.number().int().min(1).max(24) })
+          .strict()
+          .optional(),
         minLevel: z.number().int().min(0),
         maxLevel: z.number().int().min(0),
         /**

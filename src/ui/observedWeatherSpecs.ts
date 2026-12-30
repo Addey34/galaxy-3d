@@ -25,7 +25,8 @@ export interface ObservedWeatherSpec {
   readonly enabled: boolean;
   /** Le réglage qui l'allume au démarrage : une couche allumée ne peut PAS être différée. */
   readonly initial: boolean;
-  readonly family: 'observed';
+  /** `model` pour l'aurore et la marée : des calculs, rangés ici parce que leur code voyage dans le même morceau. */
+  readonly family: 'observed' | 'model';
 }
 
 export const OBSERVED_WEATHER_SPECS: readonly ObservedWeatherSpec[] = [
@@ -52,5 +53,53 @@ export const OBSERVED_WEATHER_SPECS: readonly ObservedWeatherSpec[] = [
     noteKey: 'weather.seaTemperature.note',
     enabled: SEA_SURFACE_TEMPERATURE_SETTINGS.enabled,
     initial: SEA_SURFACE_TEMPERATURE_SETTINGS.visibleByDefault,
+  },
+  {
+    id: 'vegetation',
+    family: 'observed',
+    labelKey: 'weather.vegetation',
+    noteKey: 'weather.vegetation.note',
+    enabled: true,
+    initial: false,
+  },
+  {
+    id: 'snow',
+    family: 'observed',
+    labelKey: 'weather.snow',
+    noteKey: 'weather.snow.note',
+    enabled: true,
+    initial: false,
+  },
+  {
+    id: 'sea-ice',
+    family: 'observed',
+    labelKey: 'weather.seaIce',
+    noteKey: 'weather.seaIce.note',
+    enabled: true,
+    initial: false,
+  },
+  {
+    id: 'tides',
+    family: 'model',
+    labelKey: 'weather.tides',
+    noteKey: 'weather.tides.note',
+    enabled: true,
+    initial: false,
+  },
+  {
+    id: 'fires',
+    family: 'observed',
+    labelKey: 'weather.fires',
+    noteKey: 'weather.fires.note',
+    enabled: true,
+    initial: false,
+  },
+  {
+    id: 'aurora',
+    family: 'model',
+    labelKey: 'weather.aurora',
+    noteKey: 'weather.aurora.note',
+    enabled: true,
+    initial: false,
   },
 ];

@@ -1,0 +1,169 @@
+{
+  "id": "melbourne-footprints",
+  "title": "Bâtiments de Melbourne, City of Melbourne Open Data",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/melbourne-footprints/6485be3c4d",
+  "source": {
+    "name": "City of Melbourne Open Data, 2023 Building Footprints",
+    "typeName": "2023-building-footprints",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "2023 Building Footprints, City of Melbourne Open Data, https://data.melbourne.vic.gov.au, CC BY 4.0. Processed by Galaxy: each tier is drawn from the ground of its structure to its own top.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    144.89,
+    -37.855,
+    145,
+    -37.77
+  ],
+  "totals": {
+    "tiles": 21,
+    "bytes": 2122615,
+    "sourceFeatures": 40951,
+    "polygons": 40957,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 0,
+      "measured": 40957,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 0
+    }
+  },
+  "tiles": [
+    {
+      "column": 14786,
+      "row": 10051,
+      "buildings": 71,
+      "bytes": 2349
+    },
+    {
+      "column": 14786,
+      "row": 10052,
+      "buildings": 53,
+      "bytes": 6503
+    },
+    {
+      "column": 14786,
+      "row": 10053,
+      "buildings": 109,
+      "bytes": 3631
+    },
+    {
+      "column": 14786,
+      "row": 10054,
+      "buildings": 196,
+      "bytes": 10136
+    },
+    {
+      "column": 14786,
+      "row": 10055,
+      "buildings": 4,
+      "bytes": 128
+    },
+    {
+      "column": 14787,
+      "row": 10051,
+      "buildings": 85,
+      "bytes": 4231
+    },
+    {
+      "column": 14787,
+      "row": 10052,
+      "buildings": 7131,
+      "bytes": 273781
+    },
+    {
+      "column": 14787,
+      "row": 10053,
+      "buildings": 390,
+      "bytes": 23262
+    },
+    {
+      "column": 14787,
+      "row": 10054,
+      "buildings": 428,
+      "bytes": 22996
+    },
+    {
+      "column": 14787,
+      "row": 10055,
+      "buildings": 28,
+      "bytes": 1204
+    },
+    {
+      "column": 14788,
+      "row": 10051,
+      "buildings": 1276,
+      "bytes": 63188
+    },
+    {
+      "column": 14788,
+      "row": 10052,
+      "buildings": 8108,
+      "bytes": 349776
+    },
+    {
+      "column": 14788,
+      "row": 10053,
+      "buildings": 3221,
+      "bytes": 204571
+    },
+    {
+      "column": 14788,
+      "row": 10054,
+      "buildings": 257,
+      "bytes": 18295
+    },
+    {
+      "column": 14789,
+      "row": 10051,
+      "buildings": 399,
+      "bytes": 23149
+    },
+    {
+      "column": 14789,
+      "row": 10052,
+      "buildings": 7523,
+      "bytes": 369745
+    },
+    {
+      "column": 14789,
+      "row": 10053,
+      "buildings": 5409,
+      "bytes": 356667
+    },
+    {
+      "column": 14789,
+      "row": 10054,
+      "buildings": 940,
+      "bytes": 82620
+    },
+    {
+      "column": 14790,
+      "row": 10053,
+      "buildings": 2765,
+      "bytes": 143507
+    },
+    {
+      "column": 14790,
+      "row": 10054,
+      "buildings": 2169,
+      "bytes": 125535
+    },
+    {
+      "column": 14790,
+      "row": 10055,
+      "buildings": 395,
+      "bytes": 37341
+    }
+  ]
+}

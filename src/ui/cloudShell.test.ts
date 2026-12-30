@@ -111,10 +111,13 @@ describe('la façade de la coque', () => {
     body.attachSpinningChild = (o) => added.push(o);
     const host = createCloudShellHost(body, { scale: 1.01 });
     const tile = new THREE.Mesh();
+    tile.userData['surfaceTile'] = true;
     host.attachSpinningChild(tile);
     // Les carreaux vont dans le groupe propre aux nuages, lui-même enfant du parent qui tourne.
     expect(added).toHaveLength(1);
     expect(tile.parent).toBe(added[0]);
+    // Un nuage n'est pas un sol : `BuildingLayer` posait les immeubles sur les nuages du jour, au-dessus de la caméra.
+    expect(tile.userData['surfaceTile']).toBe(false);
     host.setShellScale(0.9917);
     expect(added[0]!.scale.x).toBeCloseTo(0.9917);
     expect(scales.at(-1)).toBeCloseTo(0.9917);

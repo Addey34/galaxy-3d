@@ -482,6 +482,10 @@ export const es: Record<MessageKey, string> = {
 
   // ── Couches météo ──
   'weather.title': 'Capas meteorológicas',
+  'weather.group.sky': 'Nubes, lluvia y viento',
+  'weather.group.air': 'Temperatura, presión y humedad',
+  'weather.group.ground': 'Tierras, mares y fuegos',
+  'weather.group.space': 'Meteorología espacial',
   'weather.trigger.aria': 'Capas meteorológicas',
   'weather.inspect.toggle': 'Inspeccionar un punto',
   'weather.inspect.hint':
@@ -555,6 +559,32 @@ export const es: Record<MessageKey, string> = {
     'Temperatura del aire cerca del suelo (MERRA-2 mensual):',
   'weather.seaTemperature.note':
     'Temperatura de la superficie del mar (análisis diario GHRSST MUR, construido a partir de varios satélites):',
+  'weather.vegetation': 'Vegetación del mes (NASA)',
+  'weather.vegetation.lo': 'Poca o ninguna',
+  'weather.vegetation.hi': 'Densa',
+  'weather.vegetation.note':
+    'Cuán verde es el suelo visto desde el espacio (índice de vegetación NDVI), en promedio del mes. Colores de la NASA. Siga un año para ver las estaciones cruzar el globo.',
+  'weather.snow': 'Nieve del mes (NASA)',
+  'weather.snow.note':
+    'Parte del suelo cubierta de nieve, en promedio del mes, según observaciones diarias hechas de día y con cielo despejado: nada donde el Sol no sale. Valor de la NASA, pintado de blanco por Galaxy.',
+  'weather.seaIce': 'Hielo marino del día (GHRSST)',
+  'weather.seaIce.note':
+    'Parte del mar cubierta de hielo, análisis diario construido a partir de mediciones de satélites. Valor de la NASA, pintado de azul pálido por Galaxy.',
+  'weather.tides': 'Mareas (calculadas)',
+  'weather.tides.note':
+    'Altura de la marea respecto al nivel medio del mar, calculada para la hora de la escena a partir del modelo EOT20, obtenido de mediciones de satélites. Azul: pleamar; ocre: bajamar. Acelere el tiempo: las ondas giran alrededor de puntos donde el mar casi no se mueve. Sin viento, ni presión, ni detalle de los puertos: no sirve para navegar.',
+  'weather.fires': 'Fuegos del día (NASA)',
+  'weather.fires.note':
+    'Puntos calientes detectados por satélite durante la jornada, de día y de noche: incendios y quemas agrícolas, pero también volcanes y antorchas de gas. Cada punto se dibuja mucho más grande que el propio fuego.',
+  'weather.citations.vegetation': 'Vegetación',
+  'weather.citations.snow': 'Nieve',
+  'weather.citations.seaIce': 'Hielo marino',
+  'weather.citations.tides': 'Mareas',
+  'weather.citations.fires': 'Fuegos',
+  'weather.aurora': 'Auroras del momento (NOAA)',
+  'weather.aurora.note':
+    'Dónde se prevé la aurora con 30 a 90 minutos de antelación (modelo OVATION de la NOAA). Solo existe para el presente: una escena en otra fecha no muestra ninguna. Visible solo de noche. Galaxy dibuja los colores a sus alturas habituales, verde desde 120 km, rojo por encima de 300 km, y no inventa ninguna cortina.',
+  'weather.citations.aurora': 'Auroras',
 
   // ── Divers ──
   'fullscreen.title': 'Pantalla completa',

@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "usgs-national-map",
+  "role": "tile-source",
+  "publisher": "U.S. Geological Survey (USGS), National Geospatial Program",
+  "title": "The National Map, USGS Imagery Only",
+  "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map",
+  "kind": "measurement",
+  "host": "basemap.nationalmap.gov",
+  "license": "other",
+  "licenseUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+  "attribution": "Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+  "accessed": "2026-12-30",
+  "extent": {
+    "temporal": {
+      "interval": [
+        [
+          "2012-01-01T00:00:00Z",
+          "2021-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "use": {
+    "en": "Aerial photographs of the United States (Alaska excepted), Puerto Rico, the U.S. Virgin Islands and Guam, streamed on approach in place of the base imagery, only on tiles that touch these territories and no neighbouring country and only beyond the base's finest level, down to about 2.4 m per pixel. The service publishes its tiles in Web Mercator; the browser stretches them onto the grid of the base. Its water takes the average colour of the base imagery, so that the photograph does not end in a square of another colour offshore; the land is shown as published.",
+    "fr": "Photographies aériennes des États-Unis (Alaska excepté), de Porto Rico, des îles Vierges américaines et de Guam, streamées à l’approche à la place de l’imagerie de base, seulement sur les tuiles qui touchent ces territoires et aucun pays voisin et seulement au-delà du niveau le plus fin de la base, jusqu’à environ 2,4 m par pixel. Le service publie ses tuiles en Web Mercator ; le navigateur les étire sur la grille de la base. Son eau prend la couleur moyenne de l’imagerie de base, pour que la photographie ne finisse pas au large par un carré d’une autre couleur ; la terre est montrée telle que publiée.",
+    "es": "Fotografías aéreas de Estados Unidos (salvo Alaska), Puerto Rico, las Islas Vírgenes de Estados Unidos y Guam, transmitidas al acercarse en lugar de las imágenes de base, solo en las teselas que tocan esos territorios y ningún país vecino y solo más allá del nivel más fino de la base, hasta unos 2,4 m por píxel. El servicio publica sus teselas en Web Mercator; el navegador las estira sobre la cuadrícula de la base. Su agua toma el color medio de las imágenes de base, para que la fotografía no termine mar adentro en un cuadrado de otro color; la tierra se muestra tal como se publica.",
+    "pt-BR": "Fotografias aéreas dos Estados Unidos (exceto o Alasca), de Porto Rico, das Ilhas Virgens Americanas e de Guam, transmitidas na aproximação no lugar das imagens de base, somente nos blocos que tocam esses territórios e nenhum país vizinho e somente além do nível mais fino da base, até cerca de 2,4 m por pixel. O serviço publica seus blocos em Web Mercator; o navegador os estica sobre a grade da base. A sua água recebe a cor média das imagens de base, para que a fotografia não termine ao largo em um quadrado de outra cor; a terra é mostrada como foi publicada."
+  },
+  "terms": {
+    "en": "The USGS states that map services and data downloaded from The National Map are free and in the public domain, and asks for a credit, which Galaxy displays (read at the source on 2026-12-30). According to the service itself: NAIP photographs of 2017 to 2021 for the contiguous states, 2013 for Hawaii, 2018 for Puerto Rico, 2012 and 2013 for the other territories. Alaska is left out: its images come from SPOT, under restrictions.",
+    "fr": "L’USGS déclare que les services et les données de The National Map sont gratuits et dans le domaine public, et demande un crédit, que Galaxy affiche (lu à la source le 2026-12-30). Selon le service lui-même : photographies NAIP de 2017 à 2021 pour les États contigus, de 2013 pour Hawaï, de 2018 pour Porto Rico, de 2012 et 2013 pour les autres territoires. L’Alaska est laissé de côté : ses images viennent de SPOT, sous restrictions.",
+    "es": "El USGS declara que los servicios y los datos de The National Map son gratuitos y de dominio público, y pide un crédito, que Galaxy muestra (leído en la fuente el 2026-12-30). Según el propio servicio: fotografías NAIP de 2017 a 2021 para los estados contiguos, de 2013 para Hawái, de 2018 para Puerto Rico, de 2012 y 2013 para los demás territorios. Alaska queda fuera: sus imágenes proceden de SPOT, con restricciones.",
+    "pt-BR": "O USGS declara que os serviços e os dados do The National Map são gratuitos e de domínio público, e pede um crédito, que o Galaxy exibe (lido na fonte em 2026-12-30). Segundo o próprio serviço: fotografias NAIP de 2017 a 2021 para os estados contíguos, de 2013 para o Havaí, de 2018 para Porto Rico, de 2012 e 2013 para os outros territórios. O Alasca fica de fora: suas imagens vêm do SPOT, com restrições."
+  }
+}

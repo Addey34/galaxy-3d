@@ -79,6 +79,9 @@ async function build() {
       getWorldPosition: (out: THREE.Vector3) => out.set(0, 0, 0),
     },
     surfacePointToWorld: () => new THREE.Vector3(1737, 0, 0),
+    figureRatioToward: () => 1,
+    getClearanceRadius: () => 1737,
+    getFrameRadius: () => 1737,
   };
   const dive = setupPlaceDive(
     cameraSystem as never,

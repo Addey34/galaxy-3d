@@ -90,6 +90,10 @@ export interface SurfaceTileset {
   oceanMatch?: OceanMatch;
   /** Fondre la frontière extérieure de la couverture (`core/coverageFeather`). */
   coverageFeather?: boolean;
+  /** Couleur de l'eau prise à la base (`core/toneMatch`), pour une photo aérienne nationale. */
+  waterFromBase?: true;
+  /** Un carré tout blanc est une absence de photo (`core/toneMatch`, `hasWhiteCell`). */
+  whiteWhereMissing?: true;
   /** Le noir de l'image est une absence de mesure (`core/missingData`), pas du sol sombre. */
   noData?: 'black';
   /** Mosaïque posée seulement si on la choisit (cf. fiche, `optIn`). */
@@ -114,6 +118,9 @@ function toTileset(fiche: ImageryTilesetProduct): SurfaceTileset {
       ...(fiche.service.centerLongitude && {
         centerLongitude: fiche.service.centerLongitude,
       }),
+      ...(fiche.service.webMercator && {
+        webMercator: fiche.service.webMercator,
+      }),
     },
     matrix: fiche.service.matrix,
     minLevel: fiche.service.minLevel,
@@ -133,6 +140,8 @@ function toTileset(fiche: ImageryTilesetProduct): SurfaceTileset {
     ...(fiche.edition !== undefined ? { edition: fiche.edition } : {}),
     ...(fiche.oceanMatch ? { oceanMatch: fiche.oceanMatch } : {}),
     ...(fiche.coverageFeather ? { coverageFeather: true } : {}),
+    ...(fiche.waterFromBase ? { waterFromBase: true as const } : {}),
+    ...(fiche.whiteWhereMissing ? { whiteWhereMissing: true as const } : {}),
     ...(fiche.noData ? { noData: fiche.noData } : {}),
     ...(fiche.optIn ? { optIn: true as const } : {}),
     ...(time

@@ -4,14 +4,28 @@
  */
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { WeatherLayerHandle } from './earthLayer';
+import { setupAuroraLayer } from './auroraLayer';
+import {
+  setupFireLayer,
+  setupSeaIceLayer,
+  setupSnowLayer,
+  setupVegetationLayer,
+} from './earthSurfaceLayers';
 import { setupPrecipLayer } from './precipLayer';
 import { setupSeaTemperatureLayer } from './seaTemperatureLayer';
 import { setupThermalLayer } from './thermalLayer';
+import { setupTideLayer } from './tideLayer';
 
 const SETUPS: Record<string, (api: PublicAPI) => WeatherLayerHandle | null> = {
   precip: setupPrecipLayer,
   thermal: setupThermalLayer,
   'sea-temperature': setupSeaTemperatureLayer,
+  vegetation: setupVegetationLayer,
+  snow: setupSnowLayer,
+  'sea-ice': setupSeaIceLayer,
+  tides: setupTideLayer,
+  fires: setupFireLayer,
+  aurora: setupAuroraLayer,
 };
 
 export function setupObservedWeatherLayer(

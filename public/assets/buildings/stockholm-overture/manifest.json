@@ -1,0 +1,202 @@
+{
+  "id": "stockholm-overture",
+  "title": "Bâtiments de Stockholm, Overture Maps",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/stockholm-overture/6037b4699b",
+  "source": {
+    "name": "Overture Maps Foundation, thème buildings",
+    "typeName": "overture buildings",
+    "floorsFactor": {
+      "metresPerFloor": 4.5,
+      "pairs": 565
+    },
+    "release": "2026-12-16.0",
+    "datasets": {
+      "Microsoft ML Buildings": 836,
+      "OpenStreetMap": 10971
+    },
+    "license": "Open Database License 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    18.02,
+    59.3,
+    18.12,
+    59.35
+  ],
+  "totals": {
+    "tiles": 25,
+    "bytes": 486522,
+    "sourceFeatures": 11807,
+    "polygons": 11810,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 2920,
+      "measured": 0,
+      "interpolated": 0,
+      "derivedFromFloors": 8010,
+      "unspecified": 880
+    }
+  },
+  "tiles": [
+    {
+      "column": 9012,
+      "row": 4816,
+      "buildings": 188,
+      "bytes": 10260
+    },
+    {
+      "column": 9012,
+      "row": 4817,
+      "buildings": 774,
+      "bytes": 30174
+    },
+    {
+      "column": 9012,
+      "row": 4818,
+      "buildings": 278,
+      "bytes": 11338
+    },
+    {
+      "column": 9012,
+      "row": 4819,
+      "buildings": 529,
+      "bytes": 19683
+    },
+    {
+      "column": 9012,
+      "row": 4820,
+      "buildings": 283,
+      "bytes": 13281
+    },
+    {
+      "column": 9013,
+      "row": 4816,
+      "buildings": 495,
+      "bytes": 19689
+    },
+    {
+      "column": 9013,
+      "row": 4817,
+      "buildings": 1090,
+      "bytes": 44562
+    },
+    {
+      "column": 9013,
+      "row": 4818,
+      "buildings": 433,
+      "bytes": 18519
+    },
+    {
+      "column": 9013,
+      "row": 4819,
+      "buildings": 902,
+      "bytes": 33054
+    },
+    {
+      "column": 9013,
+      "row": 4820,
+      "buildings": 233,
+      "bytes": 9135
+    },
+    {
+      "column": 9014,
+      "row": 4816,
+      "buildings": 202,
+      "bytes": 9898
+    },
+    {
+      "column": 9014,
+      "row": 4817,
+      "buildings": 1121,
+      "bytes": 48231
+    },
+    {
+      "column": 9014,
+      "row": 4818,
+      "buildings": 718,
+      "bytes": 32090
+    },
+    {
+      "column": 9014,
+      "row": 4819,
+      "buildings": 904,
+      "bytes": 40160
+    },
+    {
+      "column": 9014,
+      "row": 4820,
+      "buildings": 650,
+      "bytes": 22670
+    },
+    {
+      "column": 9015,
+      "row": 4816,
+      "buildings": 174,
+      "bytes": 5822
+    },
+    {
+      "column": 9015,
+      "row": 4817,
+      "buildings": 642,
+      "bytes": 26146
+    },
+    {
+      "column": 9015,
+      "row": 4818,
+      "buildings": 597,
+      "bytes": 23227
+    },
+    {
+      "column": 9015,
+      "row": 4819,
+      "buildings": 457,
+      "bytes": 16631
+    },
+    {
+      "column": 9015,
+      "row": 4820,
+      "buildings": 428,
+      "bytes": 24120
+    },
+    {
+      "column": 9016,
+      "row": 4816,
+      "buildings": 68,
+      "bytes": 1980
+    },
+    {
+      "column": 9016,
+      "row": 4817,
+      "buildings": 100,
+      "bytes": 3440
+    },
+    {
+      "column": 9016,
+      "row": 4818,
+      "buildings": 197,
+      "bytes": 6119
+    },
+    {
+      "column": 9016,
+      "row": 4819,
+      "buildings": 130,
+      "bytes": 6550
+    },
+    {
+      "column": 9016,
+      "row": 4820,
+      "buildings": 217,
+      "bytes": 9743
+    }
+  ]
+}

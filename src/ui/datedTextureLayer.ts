@@ -60,6 +60,11 @@ export interface DatedTextureLayerConfig {
    * candidat suivant).
    */
   loadTexture?: (url: string, signal?: AbortSignal) => Promise<THREE.Texture>;
+  /**
+   * Vrai : la couche est éteinte, donc ne rien demander quand la date change. Sans lui, une couche
+   * allumée une fois téléchargeait une image par jour de scène jusqu'à la fin de la visite.
+   */
+  isPaused?: () => boolean;
 }
 
 /**
@@ -365,6 +370,7 @@ export function createDatedTextureLayer(
     const now = performance.now();
     if (now - lastCheck < interval) return;
     lastCheck = now;
+    if (config.isPaused?.()) return;
     applyForSimulationDate(api.orbitalMechanics.simulationDate);
   });
 

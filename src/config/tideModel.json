@@ -1,0 +1,45 @@
+{
+  "generatedBy": "scripts/tides-eot20.py",
+  "source": "https://doi.org/10.17882/79489",
+  "file": "assets/tides/eot20.bin",
+  "bytes": 2248656,
+  "sha256": "f0d44355678e1dcf142f737cbf2aca9c5696d2f911fd097e53576cbb535d4d04",
+  "columns": 720,
+  "rows": 264,
+  "maxLatitude": 66,
+  "wetCells": 139056,
+  "waves": [
+    {
+      "name": "M2",
+      "maxMetres": 4.271
+    },
+    {
+      "name": "S2",
+      "maxMetres": 1.653
+    },
+    {
+      "name": "N2",
+      "maxMetres": 0.936
+    },
+    {
+      "name": "K2",
+      "maxMetres": 0.492
+    },
+    {
+      "name": "K1",
+      "maxMetres": 2.866
+    },
+    {
+      "name": "O1",
+      "maxMetres": 1.427
+    },
+    {
+      "name": "P1",
+      "maxMetres": 0.949
+    },
+    {
+      "name": "Q1",
+      "maxMetres": 0.21
+    }
+  ]
+}

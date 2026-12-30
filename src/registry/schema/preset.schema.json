@@ -208,15 +208,21 @@
           "items": {
             "type": "string",
             "enum": [
+              "aurora",
               "clouds",
               "clouds-model",
+              "fires",
               "humidity-model",
               "precip",
               "precip-model",
               "pressure-model",
+              "sea-ice",
               "sea-temperature",
+              "snow",
               "thermal",
               "thermal-model",
+              "tides",
+              "vegetation",
               "wind"
             ]
           }
@@ -227,15 +233,21 @@
           "items": {
             "type": "string",
             "enum": [
+              "aurora",
               "clouds",
               "clouds-model",
+              "fires",
               "humidity-model",
               "precip",
               "precip-model",
               "pressure-model",
+              "sea-ice",
               "sea-temperature",
+              "snow",
               "thermal",
               "thermal-model",
+              "tides",
+              "vegetation",
               "wind"
             ]
           }

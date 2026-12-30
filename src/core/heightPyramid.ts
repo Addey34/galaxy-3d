@@ -86,6 +86,37 @@ export function heightTileFor(
   coverage: readonly HeightCoverageEntry[],
   shape: TileMatrixShape = WMTS_EQUIRECTANGULAR_2x1
 ): HeightSource | null {
+  let byShape = KNOWN.get(coverage);
+  if (!byShape) KNOWN.set(coverage, (byShape = new WeakMap()));
+  let known = byShape.get(shape);
+  if (!known) byShape.set(shape, (known = new Map()));
+  const key = (imagery.row * 2 ** 22 + imagery.column) * 32 + imagery.level;
+  let found = known.get(key);
+  if (found === undefined) {
+    if (known.size >= KNOWN_MAX) known.clear();
+    found = searchHeightTile(imagery, coverage, shape);
+    known.set(key, found);
+  }
+  return found;
+}
+
+/**
+ * Les réponses déjà calculées : le moteur pose la question pour chaque carreau à CHAQUE image, et la couverture de la Terre compte
+ * des centaines d'emprises. Sans mémoire, 8 ms par image au-dessus de Paris, la moitié du temps (mesuré le 2026-12-30). Une couverture
+ * chargée ne change plus : sa réponse non plus.
+ */
+const KNOWN = new WeakMap<
+  readonly HeightCoverageEntry[],
+  WeakMap<TileMatrixShape, Map<number, HeightSource | null>>
+>();
+/** Une longue promenade ne fait pas grossir la mémoire sans fin. */
+const KNOWN_MAX = 20_000;
+
+function searchHeightTile(
+  imagery: TileIndex,
+  coverage: readonly HeightCoverageEntry[],
+  shape: TileMatrixShape
+): HeightSource | null {
   let best: { level: number; entry: HeightCoverageEntry } | null = null;
   for (const entry of coverage) {
     if (entry.bounds && !containsTile(entry.bounds, imagery, shape)) continue;

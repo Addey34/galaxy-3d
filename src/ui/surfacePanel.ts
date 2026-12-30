@@ -13,6 +13,8 @@
  * Une mosaïque ne décrit pas la date de la scène mais la surface : elle est servie telle quelle
  * quelle que soit la date, et c'est cela qu'il faut lire, pas un écart à combler.
  */
+import { Vector3 } from 'three';
+import { pointAhead } from '@/core/groundAhead';
 import { cloudsOnScreen } from '@/core/cloudsOnScreen';
 import { showsFarBase } from '@/core/farBase';
 import type { PublicAPI } from '@/SolarSystemApp';
@@ -20,7 +22,7 @@ import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
 import { perCatalogue } from '@/config/worldsOnDemand';
 import { STORAGE_KEYS } from '@/config/storageKeys';
-import { BOOT_QUALITY_PROFILE } from '@/config/engine';
+import { BOOT_QUALITY_PROFILE, isMobile } from '@/config/engine';
 import { classifyTemporal, temporalCategoryLabelKey } from '@/core/temporal';
 import { formatIsoDay } from '@/core/dateText';
 import { acquiredPhrase, periodKey } from '@/core/imageryProvenance';
@@ -282,7 +284,18 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       folded ? 'surface.imagery.details' : 'surface.imagery.hideDetails'
     );
   };
+  let foldChosen = false;
+  // Au-dessus d'une ville, relief, bâtiments et crédits s'ajoutent : déplié, le bandeau cachait 370 des
+  // 800 px d'un écran d'ordinateur, la ville comprise (mesuré le 2026-12-30). Il se replie de lui-même,
+  // sauf si le visiteur a déjà choisi ; la légende des couleurs et les crédits restent.
+  const foldForTheCity = (): void => {
+    if (foldChosen || folded) return;
+    folded = true;
+    renderFold();
+    placeBadge();
+  };
   detailToggle.addEventListener('click', () => {
+    foldChosen = true;
     folded = !folded;
     renderFold();
     placeBadge();
@@ -629,6 +642,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     parked = true;
     cloudShell?.release();
     buildings?.suspend();
+    suspendShadow();
     state = null;
     renderBadge();
   };
@@ -639,6 +653,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     engine?.detach();
     cloudShell?.release();
     buildings?.suspend();
+    suspendShadow();
     state = null;
     renderBadge();
   };
@@ -804,6 +819,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       api.sceneSystem.renderer.domElement.clientHeight
     );
     driveBuildings(name, body, radiusKm, distance / renderedRadius);
+    driveShadow(name, body, radiusKm);
     // Une autre cible : les nuages régionaux de la Terre se retirent (tuiles, coque abaissée).
     if (name !== 'earth') cloudShell?.release();
     else
@@ -855,7 +871,10 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       buildingsLoading = true;
       void import('./buildingsOverlay')
         .then((m) => {
-          buildings = m.createBuildingsOverlay(buildingsLine);
+          buildings = m.createBuildingsOverlay(buildingsLine, {
+            decorate: (material) => shadow?.install(material),
+            onShown: foldForTheCity,
+          });
         })
         .catch((error: unknown) =>
           Logger.warn(`[Bâtiments] module indisponible : ${String(error)}`)
@@ -867,8 +886,82 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       host: body,
       radiusKm,
       cameraPosition: api.cameraSystem.camera.position,
+      ...groundLookedAt(bodyId, radiusKm),
     });
     publishBuildings(buildings.state);
+  };
+
+  /** Longueur d'une tuile d'immeubles et demie (zoom 14) : au-delà, celles sous la caméra manqueraient. */
+  const LOOK_AHEAD_KM = 3;
+  const viewScratch = new Vector3();
+  const groundLookedAt = (
+    bodyId: string,
+    radiusKm: number
+  ): { lookedAt?: Vector3 } => {
+    const body = api.sceneSystem.getBody(bodyId);
+    if (!body) return {};
+    const { camera } = api.cameraSystem;
+    const centre = body.group.getWorldPosition(new Vector3());
+    const mode = api.cameraSystem.looksAtHorizon ? 'explo' : 'educ';
+    const ground = body.getClearanceRadius(mode, camera.position);
+    return {
+      lookedAt: pointAhead(
+        camera.position,
+        centre,
+        camera.getWorldDirection(viewScratch),
+        camera.position.distanceTo(centre) - ground,
+        (LOOK_AHEAD_KM * body.getFrameRadius(mode)) / radiusKm
+      ),
+    };
+  };
+
+  type ShadowBody = NonNullable<ReturnType<typeof api.sceneSystem.getBody>>;
+  let shadowBody: ShadowBody | null = null;
+  let publishedShadow = '';
+  /** Les ombres portées du relief et des bâtiments, `null` tant que le moteur n'est pas là ou en rendu logiciel. */
+  let shadow: import('@/components/surface/GroundShadow').GroundShadow | null =
+    null;
+  /** `data-ground-shadow` du canvas : la force des ombres à l'écran, écrite sur CHANGEMENT ; absent quand il n'y en a pas. */
+  const publishShadow = (): void => {
+    const strength = shadow?.strength ?? 0;
+    const value = strength > 0 ? strength.toFixed(1) : '';
+    if (value === publishedShadow) return;
+    publishedShadow = value;
+    const canvas = api.sceneSystem.renderer.domElement;
+    if (value) canvas.dataset['groundShadow'] = value;
+    else delete canvas.dataset['groundShadow'];
+  };
+  const suspendShadow = (): void => {
+    shadow?.suspend();
+    publishShadow();
+  };
+  const driveShadow = (
+    name: string,
+    body: ShadowBody,
+    radiusKm: number
+  ): void => {
+    if (!shadow || !engine) return;
+    if (!shadow.anchor.parent || shadowBody !== body) {
+      shadow.suspend();
+      body.attachSpinningChild(shadow.anchor);
+      shadowBody = body;
+    }
+    const built = buildings;
+    const ground = engine;
+    shadow.update(api.sceneSystem.renderer, {
+      camera: api.cameraSystem.camera,
+      sunWorld: body.sunWorld,
+      layerRadius: body.layerRadius,
+      radiusKm,
+      groundRadiusKm: ground.groundRadiusKm,
+      body: name,
+      casters: (function* () {
+        yield* ground.groundMeshes();
+        if (built) yield* built.meshes();
+      })(),
+      version: `${state?.painted ?? 0}/${state?.level ?? 0}|${publishedBuildings}`,
+    });
+    publishShadow();
   };
 
   /** Jeu à attacher (mosaïque ou couche datée), créé avec le moteur (`config/surfaceTilesets.ts`). */
@@ -930,12 +1023,14 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       { loadBodyHeights, heightsForGrid },
       { createCompareCurtain },
       { createCloudShell },
+      { GroundShadow },
     ] = await Promise.all([
       import('@/components/surface/PlanetarySurfaceEngine'),
       import('@/config/surfaceTilesets'),
       import('@/config/surfaceHeights'),
       import('@/components/surface/compareCurtain'),
       import('./cloudShell'),
+      import('@/components/surface/GroundShadow'),
       // Les libellés du rideau (`i18n/deferredMessages`, lot 52).
       loadDeferredMessages(),
     ]);
@@ -958,6 +1053,12 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     loadHeights = loadBodyHeights;
     heightsFor = heightsForGrid;
     const forcedBudget = debugTileBudget();
+    // Pas en rendu logiciel, où chaque pixel compte. `?ground-shadow=0` ou `=1` force, pour une mesure A/B sur le même build.
+    const shadowChoice = new URLSearchParams(location.search).get(
+      'ground-shadow'
+    );
+    if (shadowChoice === '1' || (shadowChoice !== '0' && !software))
+      shadow = new GroundShadow(isMobile() ? 1024 : 2048);
     engine = new PlanetarySurfaceEngine({
       budget:
         forcedBudget ??
@@ -965,6 +1066,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       // Un budget forcé (`?debug-tiles`) ou borné en rendu logiciel reste ce qu'il est : le
       // rendu logiciel de la CI tient 3,6 i/s à 126 carreaux (mesuré le 2026-10-23).
       scaleBudgetToTileSize: forcedBudget === null && !software,
+      decorate: (material) => shadow?.install(material),
       onState,
       // La finesse servie a changé : `CameraSystem` ne repose ses bornes d'approche qu'à la
       // sélection, il faut donc le lui dire, sinon la descente reste plafonnée par la

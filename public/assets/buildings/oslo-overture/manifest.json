@@ -1,0 +1,232 @@
+{
+  "id": "oslo-overture",
+  "title": "Bâtiments de Oslo, Overture Maps",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/oslo-overture/cc2eedacbe",
+  "source": {
+    "name": "Overture Maps Foundation, thème buildings",
+    "typeName": "overture buildings",
+    "floorsFactor": {
+      "metresPerFloor": 3.302207056681315,
+      "pairs": 3296
+    },
+    "release": "2026-12-16.0",
+    "datasets": {
+      "Microsoft ML Buildings": 8042,
+      "OpenStreetMap": 20698
+    },
+    "license": "Open Database License 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    10.69,
+    59.89,
+    10.8,
+    59.94
+  ],
+  "totals": {
+    "tiles": 30,
+    "bytes": 952582,
+    "sourceFeatures": 21253,
+    "polygons": 21254,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 6698,
+      "measured": 0,
+      "interpolated": 0,
+      "derivedFromFloors": 6367,
+      "unspecified": 8189
+    }
+  },
+  "tiles": [
+    {
+      "column": 8678,
+      "row": 4763,
+      "buildings": 659,
+      "bytes": 26169
+    },
+    {
+      "column": 8678,
+      "row": 4764,
+      "buildings": 353,
+      "bytes": 15963
+    },
+    {
+      "column": 8678,
+      "row": 4765,
+      "buildings": 388,
+      "bytes": 18032
+    },
+    {
+      "column": 8678,
+      "row": 4766,
+      "buildings": 416,
+      "bytes": 17660
+    },
+    {
+      "column": 8678,
+      "row": 4767,
+      "buildings": 96,
+      "bytes": 2824
+    },
+    {
+      "column": 8679,
+      "row": 4763,
+      "buildings": 816,
+      "bytes": 33928
+    },
+    {
+      "column": 8679,
+      "row": 4764,
+      "buildings": 1012,
+      "bytes": 52724
+    },
+    {
+      "column": 8679,
+      "row": 4765,
+      "buildings": 1440,
+      "bytes": 83736
+    },
+    {
+      "column": 8679,
+      "row": 4766,
+      "buildings": 100,
+      "bytes": 4980
+    },
+    {
+      "column": 8679,
+      "row": 4767,
+      "buildings": 80,
+      "bytes": 2492
+    },
+    {
+      "column": 8680,
+      "row": 4763,
+      "buildings": 579,
+      "bytes": 26477
+    },
+    {
+      "column": 8680,
+      "row": 4764,
+      "buildings": 1575,
+      "bytes": 76593
+    },
+    {
+      "column": 8680,
+      "row": 4765,
+      "buildings": 1081,
+      "bytes": 61379
+    },
+    {
+      "column": 8680,
+      "row": 4766,
+      "buildings": 279,
+      "bytes": 14445
+    },
+    {
+      "column": 8680,
+      "row": 4767,
+      "buildings": 64,
+      "bytes": 1856
+    },
+    {
+      "column": 8681,
+      "row": 4763,
+      "buildings": 640,
+      "bytes": 27568
+    },
+    {
+      "column": 8681,
+      "row": 4764,
+      "buildings": 1439,
+      "bytes": 64229
+    },
+    {
+      "column": 8681,
+      "row": 4765,
+      "buildings": 1441,
+      "bytes": 72791
+    },
+    {
+      "column": 8681,
+      "row": 4766,
+      "buildings": 251,
+      "bytes": 12777
+    },
+    {
+      "column": 8681,
+      "row": 4767,
+      "buildings": 94,
+      "bytes": 4054
+    },
+    {
+      "column": 8682,
+      "row": 4763,
+      "buildings": 574,
+      "bytes": 23234
+    },
+    {
+      "column": 8682,
+      "row": 4764,
+      "buildings": 1544,
+      "bytes": 61076
+    },
+    {
+      "column": 8682,
+      "row": 4765,
+      "buildings": 1120,
+      "bytes": 49028
+    },
+    {
+      "column": 8682,
+      "row": 4766,
+      "buildings": 1263,
+      "bytes": 52657
+    },
+    {
+      "column": 8682,
+      "row": 4767,
+      "buildings": 640,
+      "bytes": 23824
+    },
+    {
+      "column": 8683,
+      "row": 4763,
+      "buildings": 598,
+      "bytes": 20790
+    },
+    {
+      "column": 8683,
+      "row": 4764,
+      "buildings": 416,
+      "bytes": 16572
+    },
+    {
+      "column": 8683,
+      "row": 4765,
+      "buildings": 362,
+      "bytes": 14510
+    },
+    {
+      "column": 8683,
+      "row": 4766,
+      "buildings": 822,
+      "bytes": 30914
+    },
+    {
+      "column": 8683,
+      "row": 4767,
+      "buildings": 1112,
+      "bytes": 39300
+    }
+  ]
+}

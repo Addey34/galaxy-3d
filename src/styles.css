@@ -2156,6 +2156,15 @@ button {
 .wl-body {
   border-top: none;
 }
+.wl-group {
+  margin: 0.55rem 0.2rem 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim, rgba(255, 255, 255, 0.62));
+}
+.wl-group:first-child {
+  margin-top: 0.1rem;
+}
 .wl-item {
   display: flex;
   flex-direction: column;
@@ -2209,6 +2218,8 @@ button {
 #weather-layers .wl-body {
   flex: 1 1 auto;
   min-height: 0;
+  /* Quinze couches : la liste prend la hauteur que l'écran laisse, sous le plafond du panneau. */
+  max-height: 26rem;
 }
 .wl-attribution {
   flex: none;
@@ -2907,7 +2918,9 @@ body.is-capturing .sky-look {
 .surface-imagery-badge.is-folded .si-compare,
 .surface-imagery-badge.is-folded .si-others,
 .surface-imagery-badge.is-folded .si-relief,
-.surface-imagery-badge.is-folded .si-buildings > :not(.si-buildings-credit) {
+.surface-imagery-badge.is-folded
+  .si-buildings
+  > :not(.si-buildings-credit):not(.si-legend-item) {
   display: none;
 }
 @media (max-width: 640px) {
@@ -4208,6 +4221,13 @@ body.is-capturing #loader {
 .bi-cities-hint {
   margin: var(--sp-1) 0;
   color: var(--ink-faint);
+}
+.bi-cities-night {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink);
+}
+.bi-cities-night p {
+  margin: var(--sp-1) 0;
 }
 .bi-cities-list {
   display: flex;

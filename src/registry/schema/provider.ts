@@ -182,8 +182,8 @@ const runtimeService = {
 const eventSourceProvider = z.object({
   ...runtimeService,
   role: z.literal('event-source'),
-  /** `ProductKind` de `core/temporal.ts` : une mesure ou un événement rapporté, jamais les deux. */
-  kind: z.enum(['measurement', 'report']),
+  /** `ProductKind` de `core/temporal.ts` : une mesure, un événement rapporté ou une prévision. */
+  kind: z.enum(['measurement', 'report', 'forecastModel']),
 });
 
 /**

@@ -40,6 +40,7 @@ const OUT_OF_SCOPE_HOSTS = [
   '**open-meteo.com/**',
   '**earthquake.usgs.gov/**',
   '**eonet.gsfc.nasa.gov/**',
+  '**services.swpc.noaa.gov/**',
   ...(PRODUCTION_TARGET ? [] : ['**galaxy-data.adrianguichard.dev/**']),
   '**gibs.earthdata.nasa.gov/**',
   '**earthdata.nasa.gov/**',

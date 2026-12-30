@@ -19,28 +19,16 @@
  * RIEN N'EST DEMANDÉ AU DÉMARRAGE : le bloc part avec `cardBlocks`, les noms du corps ne sont lus
  * qu'à l'affichage de sa fiche.
  */
-import * as THREE from 'three';
-import { CELESTIAL_CONFIG } from '@/config/bodies';
-import { forEachBody } from '@/config/catalog';
 import { landingSitesOf, type LandingSite } from '@/config/landingSites';
 import notablePlaces from '@/config/notablePlaces.json';
 import { loadFormations } from '@/config/placeObservations';
-import { perCatalogue } from '@/config/worldsOnDemand';
 import { formatIsoDay } from '@/core/dateText';
-import {
-  iauLongitudeToSceneLongitude,
-  type NamedFeature,
-} from '@/core/gazetteer';
-import {
-  DAYLIGHT_MIN_DEG,
-  daysUntilMorning,
-  solarDayDays,
-  sunAltitudeDeg,
-} from '@/core/localDaylight';
+import type { NamedFeature } from '@/core/gazetteer';
 import { getLocale, intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import { getAnnouncer } from './announcer';
+import { waitForMorning } from './placeDaylight';
 import { requestPlaceDive } from './placeDive';
 
 export interface NotablePlace {
@@ -58,19 +46,6 @@ export const NOTABLE_PLACES = notablePlaces.bodies as Record<
 /** Le lieu du gazetteer UAI : la fiche officielle d'un nom, par son identifiant. */
 export const iauUrl = (iauId: number): string =>
   `https://planetarynames.wr.usgs.gov/Feature/${iauId}`;
-
-/** Le jour solaire d'un monde, en jours : sa rotation, et l'année de la planète qui le porte. */
-const solarDays = perCatalogue(() => {
-  const days = new Map<string, number>();
-  forEachBody(CELESTIAL_CONFIG, ({ name, config, parentName }) => {
-    const carrier = parentName ? CELESTIAL_CONFIG.bodies[parentName] : config;
-    const year = carrier?.realData?.orbitPeriodDays;
-    if (!config.rotationSpeed || !year) return;
-    const rotation = (2 * Math.PI) / config.rotationSpeed / 86_400;
-    days.set(name, solarDayDays(rotation, year));
-  });
-  return days;
-});
 
 export function setupNotablePlacesBlock(
   api: PublicAPI,
@@ -92,20 +67,8 @@ export function setupNotablePlacesBlock(
   /** L'attente jusqu'au matin du lieu choisi : `0` s'il y fait jour, `null` si le Soleil n'y monte pas. */
   const nightWait = (): number | null => {
     const feature = names?.find((f) => f.name === chosen?.name);
-    const object = chosen && api.sceneSystem.getBody(chosen.body);
-    const sun = api.sceneSystem.getBody('sun');
-    const day = chosen && solarDays().get(chosen.body);
-    if (!feature || !object || !sun || !day) return 0;
-    const place = {
-      latitudeDeg: feature.lat,
-      longitudeDeg: iauLongitudeToSceneLongitude(feature.lon),
-    };
-    const subsolar = object.worldPointToGeographic(
-      sun.group.getWorldPosition(new THREE.Vector3())
-    );
-    return sunAltitudeDeg(place, subsolar) >= DAYLIGHT_MIN_DEG
-      ? 0
-      : daysUntilMorning(place, subsolar, day);
+    if (!feature || !chosen) return 0;
+    return waitForMorning(api, chosen.body, feature.lat, feature.lon);
   };
 
   const nightState = (): string => {

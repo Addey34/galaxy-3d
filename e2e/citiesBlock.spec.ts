@@ -118,12 +118,38 @@ test('flies down to a city from its button, until its buildings are drawn', asyn
     .toMatch(/^berlin-lod2:\d+:[1-9]\d*$/);
 });
 
+test('says it is night over the chosen city, and moves to its next morning', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 800, height: 450 });
+  // Minuit à Berlin.
+  await boot(page, '?mode=explo&body=earth&date=2026-06-20T22:00:00Z');
+  const block = page.locator('#body-info .bi-cities');
+  await expect(block).toBeVisible({ timeout: 30_000 });
+  const night = block.locator('.bi-cities-night');
+  await expect(night).toBeHidden();
+  await block
+    .getByRole('button', { name: 'Fly down to Berlin' })
+    .dispatchEvent('click');
+  await expect(night).toContainText('Berlin. It is night here');
+  await night
+    .getByRole('button', { name: 'Go to the next morning here' })
+    .dispatchEvent('click');
+  await expect(night).toBeHidden({ timeout: 60_000 });
+});
+
 test('is reachable and unfolded on a phone, with a touch target of 40 px', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await boot(page, '?mode=educ&body=earth');
+  // Le voile suit ce qui est à l'écran : rien sous la fiche repliée, un voile sous la fiche dépliée.
+  const scrim = page.locator('#surface-scrim');
+  await expect(page.locator('#body-info')).toBeVisible({ timeout: 15_000 });
+  await expect(scrim).toHaveJSProperty('hidden', true);
   await unfoldBodyCard(page);
+  await expect(scrim).toHaveJSProperty('hidden', false);
   const block = page.locator('#body-info .bi-cities');
   await expect(block).toBeVisible({ timeout: 30_000 });
   const box = await block.locator('.bi-city').first().boundingBox();
@@ -140,4 +166,6 @@ test('is reachable and unfolded on a phone, with a touch target of 40 px', async
       document.documentElement.clientWidth
   );
   expect(overflow).toBeLessThanOrEqual(0);
+  await page.locator('#body-info .surface-close').click();
+  await expect(scrim).toHaveJSProperty('hidden', true);
 });

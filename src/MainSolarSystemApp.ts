@@ -223,10 +223,28 @@ function wireChrome(): {
   const surfaceScrim = document.getElementById('surface-scrim');
   if (surfaceScrim) {
     let activeSurfaceId: SecondaryOverlayId | null = null;
+    // Le voile suit ce qui est À L'ÉCRAN : un panneau se referme aussi tout seul (son bouton, une plongée),
+    // sans que le coordinateur l'apprenne, et la fiche repliée d'un téléphone ne couvre presque rien. Sans
+    // cela la scène restait assombrie de 35 % sur téléphone, dès l'ouverture (vu en ligne le 2026-12-30).
+    const syncScrim = (): void => {
+      const spec = activeSurfaceId
+        ? CONTEXTUAL_SURFACE_ANCHORS[activeSurfaceId]
+        : null;
+      const panel = spec && document.querySelector<HTMLElement>(spec.panel);
+      surfaceScrim.hidden =
+        activeSurfaceId === null ||
+        (!!panel && (panel.hidden || panel.classList.contains('is-compact')));
+    };
+    const watcher = new MutationObserver(syncScrim);
+    for (const { panel } of Object.values(CONTEXTUAL_SURFACE_ANCHORS)) {
+      const element = document.querySelector(panel);
+      if (element)
+        watcher.observe(element, { attributeFilter: ['hidden', 'class'] });
+    }
     overlayCoordinator.onOpen((id) => {
       activeSurfaceId = id;
       if (id) positionContextualSurface(id);
-      surfaceScrim.hidden = id === null;
+      syncScrim();
     });
     window.addEventListener('resize', () => {
       if (activeSurfaceId) positionContextualSurface(activeSurfaceId);
@@ -338,6 +356,12 @@ function wireChrome(): {
       lazyModelWeatherLayer(api, 'thermal-model'),
       lazyModelWeatherLayer(api, 'pressure-model'),
       lazyModelWeatherLayer(api, 'humidity-model'),
+      lazyObservedWeatherLayer(api, 'vegetation'),
+      lazyObservedWeatherLayer(api, 'snow'),
+      lazyObservedWeatherLayer(api, 'sea-ice'),
+      lazyObservedWeatherLayer(api, 'tides'),
+      lazyObservedWeatherLayer(api, 'fires'),
+      lazyObservedWeatherLayer(api, 'aurora'),
     ].filter((layer): layer is WeatherLayerHandle => layer !== null);
 
     // Chaque couche satellite/GIBS et son équivalent MODÈLE sont mutuellement exclusifs (ils
@@ -357,7 +381,17 @@ function wireChrome(): {
             'thermal-model',
             'pressure-model',
             'humidity-model',
+            'tides',
           ],
+          // Deux cartes de couleurs pleines superposées ne se lisent plus. La température de la mer
+          // n'en est pas : elle ne peint que l'eau, la végétation que la terre.
+          ...['vegetation', 'snow', 'sea-ice'].map((id) => [
+            id,
+            'thermal',
+            'thermal-model',
+            'pressure-model',
+            'humidity-model',
+          ]),
         ],
       },
       overlayCoordinator

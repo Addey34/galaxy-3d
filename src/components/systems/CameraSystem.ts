@@ -612,6 +612,16 @@ export class CameraSystem {
     this._tiltShare = 0;
   }
 
+  /** Rend le relevé vers l'horizon sans attendre un geste (l'arrivée oblique d'une plongée). */
+  releaseLevelView(): void {
+    this._tiltHeld = false;
+  }
+
+  /** La visée se relève-t-elle vers l'horizon près du sol ? En Explo seulement (`_tiltTowardsHorizon`). */
+  get looksAtHorizon(): boolean {
+    return this._scaleMode === 'explo';
+  }
+
   /**
    * Recolle la caméra à la cible suivie APRÈS une mise à jour tardive de sa position : les ancres des
    * engins sont posées par les rappels de fin d'image, donc après `update`, et la caméra suivait leur

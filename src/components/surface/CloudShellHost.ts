@@ -63,7 +63,12 @@ export function createCloudShellHost(
     layerRadius: earth.layerRadius * options.scale,
     figure: null,
     group: proxy,
-    attachSpinningChild: (object) => tiles.add(object),
+    attachSpinningChild: (object) => {
+      // Un nuage n'est pas un sol : `BuildingLayer` pose les bâtiments sur le premier carreau marqué sous la verticale. Du 2026-11-25 au
+      // 2026-12-30 ils étaient posés sur les nuages du jour, au-dessus de la caméra, donc invisibles.
+      object.userData['surfaceTile'] = false;
+      tiles.add(object);
+    },
     createSurfaceOverlayMaterial: (_oceanMatch, tile) => {
       const realClouds = earth.realCloudsUniforms();
       // Sans couche mondiale il n'y a rien à prolonger : le pilote ne s'attache pas dans ce cas (`cloudsOnScreen`).

@@ -1,0 +1,179 @@
+{
+  "id": "miami-overture",
+  "title": "Bâtiments de Miami, Overture Maps",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/miami-overture/1602065f7b",
+  "source": {
+    "name": "Overture Maps Foundation, thème buildings",
+    "typeName": "overture buildings",
+    "floorsFactor": {
+      "metresPerFloor": 3.8,
+      "pairs": 516
+    },
+    "release": "2026-12-16.0",
+    "datasets": {
+      "Microsoft ML Buildings": 1789,
+      "OpenStreetMap": 23070,
+      "USGS Lidar": 2066
+    },
+    "license": "Open Database License 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors, Microsoft Global ML Building Footprints and USGS Lidar, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    -80.23,
+    25.75,
+    -80.12,
+    25.81
+  ],
+  "totals": {
+    "tiles": 21,
+    "bytes": 953646,
+    "sourceFeatures": 23773,
+    "polygons": 23790,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 1666,
+      "measured": 0,
+      "interpolated": 0,
+      "derivedFromFloors": 173,
+      "unspecified": 21951
+    }
+  },
+  "tiles": [
+    {
+      "column": 4540,
+      "row": 6975,
+      "buildings": 669,
+      "bytes": 26467
+    },
+    {
+      "column": 4540,
+      "row": 6976,
+      "buildings": 1209,
+      "bytes": 46775
+    },
+    {
+      "column": 4540,
+      "row": 6977,
+      "buildings": 2051,
+      "bytes": 67305
+    },
+    {
+      "column": 4540,
+      "row": 6978,
+      "buildings": 1113,
+      "bytes": 48823
+    },
+    {
+      "column": 4541,
+      "row": 6975,
+      "buildings": 2396,
+      "bytes": 93984
+    },
+    {
+      "column": 4541,
+      "row": 6976,
+      "buildings": 1524,
+      "bytes": 64572
+    },
+    {
+      "column": 4541,
+      "row": 6977,
+      "buildings": 4662,
+      "bytes": 161846
+    },
+    {
+      "column": 4541,
+      "row": 6978,
+      "buildings": 2320,
+      "bytes": 105480
+    },
+    {
+      "column": 4542,
+      "row": 6975,
+      "buildings": 832,
+      "bytes": 30832
+    },
+    {
+      "column": 4542,
+      "row": 6976,
+      "buildings": 776,
+      "bytes": 30812
+    },
+    {
+      "column": 4542,
+      "row": 6977,
+      "buildings": 655,
+      "bytes": 33333
+    },
+    {
+      "column": 4542,
+      "row": 6978,
+      "buildings": 234,
+      "bytes": 11990
+    },
+    {
+      "column": 4543,
+      "row": 6976,
+      "buildings": 810,
+      "bytes": 41666
+    },
+    {
+      "column": 4543,
+      "row": 6977,
+      "buildings": 218,
+      "bytes": 10402
+    },
+    {
+      "column": 4544,
+      "row": 6975,
+      "buildings": 439,
+      "bytes": 22049
+    },
+    {
+      "column": 4544,
+      "row": 6976,
+      "buildings": 1520,
+      "bytes": 59168
+    },
+    {
+      "column": 4544,
+      "row": 6977,
+      "buildings": 859,
+      "bytes": 35833
+    },
+    {
+      "column": 4544,
+      "row": 6978,
+      "buildings": 54,
+      "bytes": 4494
+    },
+    {
+      "column": 4545,
+      "row": 6975,
+      "buildings": 622,
+      "bytes": 23238
+    },
+    {
+      "column": 4545,
+      "row": 6976,
+      "buildings": 566,
+      "bytes": 24030
+    },
+    {
+      "column": 4545,
+      "row": 6977,
+      "buildings": 261,
+      "bytes": 10547
+    }
+  ]
+}

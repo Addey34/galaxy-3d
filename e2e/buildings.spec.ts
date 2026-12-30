@@ -311,6 +311,11 @@ for (const {
     test.setTimeout(budget.test);
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
+    const shaderErrors: string[] = [];
+    page.on('console', (message) => {
+      if (/THREE\.WebGLProgram|shader error/i.test(message.text()))
+        shaderErrors.push(message.text());
+    });
     await page.route(
       '**gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/**',
       (route) =>
@@ -344,7 +349,11 @@ for (const {
       }
     );
 
-    await boot(page, `?debug-surface&mode=${mode}&body=earth`);
+    // En Explo, les ombres au sol en plus, forcées malgré le rendu logiciel, sous le Soleil de midi : leur programme se compile et la carte
+    // se dessine sur la vraie géométrie.
+    const shadows =
+      mode === 'explo' ? '&ground-shadow=1&date=2026-06-21T12:00:00Z' : '';
+    await boot(page, `?debug-surface&mode=${mode}&body=earth${shadows}`);
     await expect(page.locator('#surface-probe')).toContainText('earth', {
       timeout: 30_000,
     });
@@ -383,10 +392,23 @@ for (const {
       (c) => (c as HTMLCanvasElement).dataset['buildings'] ?? ''
     );
     expect(arrived, 'bâtiments posés à la fin de la descente').toMatch(wanted);
+    if (shadows) {
+      await expect(canvas).toHaveAttribute('data-ground-shadow', '1.0', {
+        timeout: 60_000,
+      });
+      expect(shaderErrors).toEqual([]);
+    }
 
     // L'écran dit d'où viennent les hauteurs et à qui appartiennent les données.
     const line = page.locator('.si-buildings');
     await expect(line).toBeVisible();
+    // Le bandeau se replie de lui-même au-dessus d'une ville : la légende des couleurs et le crédit restent.
+    const fold = page.locator('#surface-imagery .si-toggle');
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect(line.locator('.si-swatch').first()).toBeVisible();
+    await expect(line.locator('.si-buildings-credit')).toBeVisible();
+    await fold.dispatchEvent('click');
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
     await expect(line).toContainText('3D buildings');
     // La légende suit les tuiles posées (« mesurée » n'y figure qu'une fois des hauteurs mesurées à l'écran) :
     // attente bornée par ses propres 60 s, pas par le délai d'assertion des scènes calmes.
@@ -412,12 +434,11 @@ for (const {
       .analyze();
     expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual([]);
 
-    // Bandeau replié (l'état de départ d'un téléphone) : la légende se range, le crédit JAMAIS.
-    const fold = page.locator('#surface-imagery .si-toggle');
-    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    // Bandeau replié (l'état de départ d'un téléphone) : le compte se range, légende et crédit JAMAIS.
     await fold.dispatchEvent('click');
     await expect(fold).toHaveAttribute('aria-expanded', 'false');
-    await expect(line.locator('.si-swatch').first()).toBeHidden();
+    await expect(line.locator('.si-swatch').first()).toBeVisible();
+    await expect(line.getByText('3D buildings')).toBeHidden();
     await expect(line.locator('.si-buildings-credit')).toBeVisible();
     for (const piece of credit)
       await expect(line.locator('.si-buildings-credit')).toContainText(piece);

@@ -1,4 +1,4 @@
-/* global console, process, fetch, URL, setTimeout, Buffer */
+/* global console, process, fetch, URL, setTimeout, Buffer, AbortSignal */
 /**
  * LE CUISEUR DE TUILES DE BÂTIMENTS (lot 63, étape C.2) : lit une source ouverte, UN jeu par
  * source, et écrit des tuiles `GXBD` que le client décodera. Cibles dans
@@ -15,8 +15,11 @@
  * en cache sur disque et DATÉE à son arrivée (`.at` à côté), donc `--offline` rejoue exactement
  * les mêmes octets et la date de lecture publiée est celle de la source.
  *
- * Cinq familles de source, choisies par `source.kind` : `wfs` (BD TOPO), `citygml-zip` (modèle
- * de ville en carreaux ZIP, Berlin LoD2), `overture-parquet` (Overture Maps, lu par DuckDB dans
+ * Huit familles de source, choisies par `source.kind` : `wfs` (BD TOPO), `citygml-zip` (modèle
+ * de ville en carreaux ZIP, Berlin LoD2), `citygml` (les mêmes carreaux sans ZIP, Rhénanie et
+ * Bavière), `plateau` (villes japonaises, une maille de 1 km par fichier), `geojson` (tout jeu
+ * municipal en GeoJSON, `source.record` dit quel champ porte la hauteur),
+ * `shapefile` (Toronto, lu par DuckDB dans `scripts/shapefile-buildings.py`), `overture-parquet` (Overture Maps, lu par DuckDB dans
  * `scripts/overture-buildings.py`), `bag3d-ogc` (3DBAG, Pays-Bas) et `socrata-geojson` (NYC Open
  * Data, hauteurs en pieds). Toutes rendent la même forme intermédiaire, des objets GeoJSON
  * (emprise extérieure, hauteur, méthode de la hauteur), et partagent tout le reste.
@@ -36,12 +39,20 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
+import {
+  featureOfLine,
+  linesOf,
+  meshCodes,
+  parsePlateau,
+  toRecord,
+} from './lib/building-records.mjs';
 import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -241,17 +252,283 @@ function parseCityGmlTile(xml, zone) {
   return { features, withoutGround };
 }
 
+/**
+ * Lit une unité de la source (un carreau, une maille, un fichier), et ne garde sur disque que ce qui en a été
+ * EXTRAIT : les fichiers bruts pèsent des gigaoctets, et `--offline` n'a besoin que des bâtiments. La clé
+ * porte la version de l'extraction : changer la lecture relit la source.
+ */
+const EXTRACT_VERSION = 1;
+async function extracted(key, minIntervalMs, read) {
+  const name = createHash('sha1')
+    .update(`${EXTRACT_VERSION}:${key}`)
+    .digest('hex')
+    .slice(0, 16);
+  const file = join(RAW_CACHE, `extract-${name}.json`);
+  if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'));
+  if (OFFLINE) throw new Error(`--offline : extrait absent du cache (${key})`);
+  let wait = minIntervalMs;
+  for (let attempt = 1; ; attempt++) {
+    await sleep(wait);
+    try {
+      const value = { at: new Date().toISOString(), ...(await read()) };
+      mkdirSync(RAW_CACHE, { recursive: true });
+      writeFileSync(file, JSON.stringify(value));
+      return value;
+    } catch (error) {
+      if (error.permanent || attempt === 10) throw error;
+      wait = Math.min(Math.max(wait, 1000) * 2, 30000);
+    }
+  }
+}
+
+/** Une réponse, ou une erreur qui dit si réessayer a un sens. */
+async function request(url) {
+  const res = await fetch(url, {
+    headers: { 'user-agent': 'building-catalogue/1.0 (node)' },
+    signal: AbortSignal.timeout(900_000),
+  });
+  if (res.ok) return res;
+  const error = new Error(`HTTP ${res.status} pour ${url}`);
+  error.permanent = res.status !== 429 && res.status < 500;
+  throw error;
+}
+
+/** Réunit des unités lues par `extracted`, avec la plus ancienne et la plus récente date de lecture. */
+function gather() {
+  const out = {
+    features: [],
+    oldest: null,
+    newest: null,
+    skippedNoFootprint: 0,
+  };
+  return {
+    out,
+    add({ features, at, withoutGround = 0 }) {
+      for (const f of features) out.features.push(f);
+      out.skippedNoFootprint += withoutGround;
+      if (out.oldest === null || at < out.oldest) out.oldest = at;
+      if (out.newest === null || at > out.newest) out.newest = at;
+    },
+  };
+}
+
+/** Carreaux CityGML publiés sans ZIP (Rhénanie-du-Nord-Westphalie, Bavière), de `tileKm` km de côté. */
+async function readPlainCityGml(set) {
+  const { urlTemplate, tiles, zone, minIntervalMs } = set.source;
+  const all = gather();
+  for (const [east, north] of tiles) {
+    const url = urlTemplate.replace('{east}', east).replace('{north}', north);
+    all.add(
+      await extracted(url, minIntervalMs, async () => {
+        const xml = Buffer.from(await (await request(url)).arrayBuffer());
+        // Un témoin : un carreau est du CityGML, jamais une page d'erreur servie en 200.
+        if (!xml.toString('latin1', 0, 4000).includes('CityModel'))
+          throw new Error(`réponse qui n'est pas du CityGML (${url})`);
+        // Le préfixe des balises change d'un Land à l'autre : la Bavière écrit CityGML sans préfixe.
+        const text = xml
+          .toString('latin1')
+          .replaceAll('<cityObjectMember>', '<core:cityObjectMember>');
+        return parseCityGmlTile(text, zone);
+      })
+    );
+    console.log(`  carreau ${east}_${north} : ${all.out.features.length} lus`);
+  }
+  return all.out;
+}
+
+/** PLATEAU : le catalogue public dit, maille par maille, quels fichiers la couvrent ; le plus récent gagne. */
+async function readPlateau(set) {
+  const { endpoint, minIntervalMs } = set.source;
+  const all = gather();
+  for (const code of meshCodes(set.bboxLonLat)) {
+    all.add(
+      await extracted(`plateau:${code}`, minIntervalMs, async () => {
+        const res = await request(`${endpoint}/m:${code}`);
+        const { cities = [] } = await res.json();
+        const files = cities
+          .flatMap((city) =>
+            (city.files.bldg ?? [])
+              .filter((file) => file.code === code)
+              .map((file) => ({ year: city.year, ...file }))
+          )
+          .sort((a, b) => b.year - a.year || b.features - a.features);
+        // Une maille de mer ou d'une commune non modélisée : rien à lire, et c'est une réponse.
+        if (!files.length) return { features: [], withoutGround: 0 };
+        const xml = Buffer.from(
+          await (await request(files[0].url)).arrayBuffer()
+        ).toString('latin1');
+        return { ...parsePlateau(xml), year: files[0].year };
+      })
+    );
+    console.log(`  maille ${code} : ${all.out.features.length} lus`);
+  }
+  return all.out;
+}
+
+/** Un jeu municipal en GeoJSON : par pages (`socrata`), par cases (`wfs`) ou en un seul fichier. */
+async function readGeoJson(set) {
+  const { access, url, record, minIntervalMs, pageSize, cellDeg } = set.source;
+  const box = set.bboxLonLat;
+  const all = gather();
+  const key = `${JSON.stringify([record, box])}`;
+  const convert = (features) => {
+    const kept = [];
+    for (const f of features) {
+      const r = toRecord(f, record, box);
+      if (r) kept.push(r);
+    }
+    return kept;
+  };
+  if (access === 'file') {
+    all.add(
+      await extracted(`${url}:${key}`, minIntervalMs, async () => {
+        const { features } = await (await request(url)).json();
+        return { features: convert(features) };
+      })
+    );
+  } else if (access === 'zip') {
+    all.add(
+      await extracted(`${url}:${key}`, minIntervalMs, async () => {
+        const zip = Buffer.from(await (await request(url)).arrayBuffer());
+        const entry = readZipEntries(zip).find((e) =>
+          e.name.endsWith('.geojson')
+        );
+        const { features } = JSON.parse(entry.data.toString('utf8'));
+        return { features: convert(features) };
+      })
+    );
+  } else if (access === 'lines') {
+    all.add(
+      await extracted(`${url}:${key}`, minIntervalMs, async () => {
+        const features = [];
+        for await (const line of linesOf((await request(url)).body)) {
+          const f = featureOfLine(line);
+          const r = f && toRecord(f, record, box);
+          if (r) features.push(r);
+        }
+        return { features };
+      })
+    );
+  } else if (access === 'socrata') {
+    for (let offset = 0; ; offset += pageSize) {
+      const page = new URL(url);
+      page.searchParams.set('$order', ':id');
+      page.searchParams.set('$limit', String(pageSize));
+      page.searchParams.set('$offset', String(offset));
+      const part = await extracted(
+        `${page}:${key}`,
+        minIntervalMs,
+        async () => {
+          const { features } = await (await request(page)).json();
+          return { features: convert(features), read: features.length };
+        }
+      );
+      all.add(part);
+      if (part.read < pageSize) break;
+    }
+  } else if (access === 'wfs') {
+    // Un objet à cheval sur deux cases revient deux fois : son identifiant l'écarte.
+    const seen = new Set();
+    const round = (v) => Math.round(v * 1e6) / 1e6;
+    for (let x = box[0]; x < box[2] - 1e-9; x = round(x + cellDeg))
+      for (let y = box[1]; y < box[3] - 1e-9; y = round(y + cellDeg)) {
+        const cell = [x, y, round(x + cellDeg), round(y + cellDeg)];
+        const address = `${url}&bbox=${cell.join(',')},EPSG:4326`;
+        const part = await extracted(
+          `${address}:${key}`,
+          minIntervalMs,
+          async () => {
+            const { features } = await (await request(address)).json();
+            const kept = [];
+            for (const f of features) {
+              const r = toRecord(f, record, box);
+              if (r) kept.push({ id: f.id, ...r });
+            }
+            return { features: kept };
+          }
+        );
+        all.add({
+          ...part,
+          features: part.features.filter(
+            (f) => !seen.has(f.id) && seen.add(f.id)
+          ),
+        });
+      }
+  } else throw new Error(`accès inconnu « ${access} »`);
+  const withHeight = all.out.features.filter(
+    (f) => f.properties.hauteur !== null
+  ).length;
+  console.log(
+    `  ${set.id} : ${all.out.features.length} bâtiments retenus, ${withHeight} avec hauteur`
+  );
+  return all.out;
+}
+
+/** Un shapefile dans un ZIP : dézippé dans le cache, lu et reprojeté par DuckDB pour la seule boîte du jeu. */
+async function readShapefile(set) {
+  const { url, srs, record, minIntervalMs } = set.source;
+  const part = await extracted(
+    `${url}:${JSON.stringify([srs, record, set.bboxLonLat])}`,
+    minIntervalMs,
+    async () => {
+      const name = createHash('sha1').update(url).digest('hex').slice(0, 16);
+      const dir = join(RAW_CACHE, `shp-${name}`);
+      if (!existsSync(dir)) {
+        const zip = Buffer.from(await (await request(url)).arrayBuffer());
+        const entries = readZipEntries(zip);
+        mkdirSync(dir, { recursive: true });
+        entries.forEach(({ name: entry, data }) => {
+          // Seulement les trois fichiers d'un shapefile, sous un nom choisi ici.
+          const ext = /\.(shp|shx|dbf)$/i.exec(entry)?.[1]?.toLowerCase();
+          if (ext) writeFileSync(join(dir, `source.${ext}`), data);
+        });
+        if (!readdirSync(dir).includes('source.shp'))
+          throw new Error(`ZIP sans shapefile (${url})`);
+      }
+      const out = join(RAW_CACHE, `shp-${name}.json`);
+      const run = spawnSync(
+        'uv',
+        [
+          'run',
+          '--with',
+          'duckdb',
+          'python',
+          join(ROOT, 'scripts', 'shapefile-buildings.py'),
+          `--shp=${join(dir, 'source.shp')}`,
+          `--srs=${srs}`,
+          `--bbox=${set.bboxLonLat.join(',')}`,
+          `--height=${record.height.field}`,
+          `--method=${record.height.methodField}`,
+          `--out=${out}`,
+        ],
+        { stdio: 'inherit' }
+      );
+      if (run.status !== 0) throw new Error('lecture du shapefile échouée');
+      const { features } = JSON.parse(readFileSync(out, 'utf8'));
+      rmSync(out);
+      return {
+        features: features
+          .map((f) => toRecord(f, record, set.bboxLonLat))
+          .filter(Boolean),
+      };
+    }
+  );
+  const all = gather();
+  all.add(part);
+  return all.out;
+}
+
 /** L'emprise d'un jeu : déclarée (WFS) ou DÉRIVÉE des carreaux qu'il lit (CityGML), jamais tapée. */
 function bboxOf(set) {
   if (set.bboxLonLat) return set.bboxLonLat;
-  const { tiles, zone } = set.source;
+  const { tiles, zone, tileKm = 1 } = set.source;
   const east = tiles.map((t) => t[0]);
   const north = tiles.map((t) => t[1]);
   const corners = [
     [Math.min(...east) * 1000, Math.min(...north) * 1000],
-    [(Math.max(...east) + 1) * 1000, Math.min(...north) * 1000],
-    [Math.min(...east) * 1000, (Math.max(...north) + 1) * 1000],
-    [(Math.max(...east) + 1) * 1000, (Math.max(...north) + 1) * 1000],
+    [(Math.max(...east) + tileKm) * 1000, Math.min(...north) * 1000],
+    [Math.min(...east) * 1000, (Math.max(...north) + tileKm) * 1000],
+    [(Math.max(...east) + tileKm) * 1000, (Math.max(...north) + tileKm) * 1000],
   ].map(([e, n]) => utmToLonLat(zone, e, n));
   const r = (v) => Math.round(v * 1e5) / 1e5;
   const lons = corners.map((c) => c[0]);
@@ -597,21 +874,26 @@ async function readWfs(set) {
   return { features, oldest, newest };
 }
 
+/** Un lecteur par famille de source ; une famille inconnue échoue ici, pas sur un mauvais lecteur. */
+const READERS = {
+  wfs: readWfs,
+  'citygml-zip': readCityGml,
+  citygml: readPlainCityGml,
+  plateau: readPlateau,
+  'overture-parquet': readOverture,
+  'bag3d-ogc': readBag3d,
+  'socrata-geojson': readSocrata,
+  geojson: readGeoJson,
+  shapefile: readShapefile,
+};
+
 async function bakeSet(set) {
   const {
     features,
     oldest,
     newest,
     skippedNoFootprint = 0,
-  } = set.source.kind === 'citygml-zip'
-    ? await readCityGml(set)
-    : set.source.kind === 'overture-parquet'
-      ? await readOverture(set)
-      : set.source.kind === 'bag3d-ogc'
-        ? await readBag3d(set)
-        : set.source.kind === 'socrata-geojson'
-          ? await readSocrata(set)
-          : await readWfs(set);
+  } = await READERS[set.source.kind](set);
 
   // Rangement : un bâtiment va dans la tuile de son centre (moyenne des sommets de son anneau).
   const tiles = new Map();
@@ -787,6 +1069,9 @@ if (!DRY_RUN) {
       id: m.id,
       body: m.body,
       bboxLonLat: m.bboxLonLat,
+      // Où plonger, quand le centre de la zone n'est pas celui de la ville : un choix de la recette, qui ne
+      // demande pas de refaire les tuiles.
+      ...(set.centreLonLat && { centreLonLat: set.centreLonLat }),
       manifest: `assets/buildings/${m.id}/manifest.json`,
     });
   }

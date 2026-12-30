@@ -34,6 +34,7 @@ export interface GibsColormap {
 export const GIBS_LEGEND_LAYERS = [
   'MERRA2_2m_Air_Temperature_Monthly',
   'GHRSST_L4_MUR_Sea_Surface_Temperature',
+  'MODIS_Terra_L3_NDVI_Monthly',
 ] as const;
 
 export type GibsLegendLayer = (typeof GIBS_LEGEND_LAYERS)[number];

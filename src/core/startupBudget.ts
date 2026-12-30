@@ -1078,6 +1078,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "l'imagerie de surface n'est demandée qu'à l'approche d'un corps qui déclare un jeu de tuiles, jamais au démarrage ni au-dessus de 6 rayons apparents (lot 9, phase 9C).",
   },
   {
+    chunk: 'GroundShadow',
+    reason:
+      'les ombres du relief et des bâtiments au sol (2026-12-30), importées par `ui/surfacePanel` avec le moteur de surfaces, jamais au démarrage.',
+  },
+  {
     chunk: 'surfaceTilesets',
     reason: 'façade des fiches de tuiles, chargée avec le moteur de surfaces.',
   },

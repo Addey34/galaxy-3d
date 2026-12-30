@@ -1,0 +1,139 @@
+{
+  "id": "kyoto-plateau",
+  "title": "Bâtiments de Kyoto, PLATEAU",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/kyoto-plateau/d695363fcf",
+  "source": {
+    "name": "Project PLATEAU, modèles de ville en 3D (MLIT, Japon)",
+    "typeName": "PLATEAU CityGML bldg",
+    "license": "CC BY 4.0 (PLATEAU site policy, Public Data License 1.0)",
+    "licenseUrl": "https://www.mlit.go.jp/plateau/site-policy/",
+    "attribution": "Project PLATEAU 3D city model of Kyoto, Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan, https://www.mlit.go.jp/plateau/, CC BY 4.0. Processed by Galaxy: footprints and measured heights extracted from the source.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    135.725,
+    34.98334,
+    135.7875,
+    35.04166
+  ],
+  "totals": {
+    "tiles": 16,
+    "bytes": 4968561,
+    "sourceFeatures": 142707,
+    "polygons": 142707,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 1202,
+      "measured": 141505,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 0
+    }
+  },
+  "tiles": [
+    {
+      "column": 14368,
+      "row": 6487,
+      "buildings": 25,
+      "bytes": 811
+    },
+    {
+      "column": 14368,
+      "row": 6488,
+      "buildings": 66,
+      "bytes": 1906
+    },
+    {
+      "column": 14368,
+      "row": 6489,
+      "buildings": 43,
+      "bytes": 1481
+    },
+    {
+      "column": 14368,
+      "row": 6490,
+      "buildings": 17,
+      "bytes": 647
+    },
+    {
+      "column": 14369,
+      "row": 6487,
+      "buildings": 12274,
+      "bytes": 390826
+    },
+    {
+      "column": 14369,
+      "row": 6488,
+      "buildings": 19825,
+      "bytes": 686855
+    },
+    {
+      "column": 14369,
+      "row": 6489,
+      "buildings": 18068,
+      "bytes": 604892
+    },
+    {
+      "column": 14369,
+      "row": 6490,
+      "buildings": 10579,
+      "bytes": 353073
+    },
+    {
+      "column": 14370,
+      "row": 6487,
+      "buildings": 10942,
+      "bytes": 369290
+    },
+    {
+      "column": 14370,
+      "row": 6488,
+      "buildings": 13183,
+      "bytes": 488989
+    },
+    {
+      "column": 14370,
+      "row": 6489,
+      "buildings": 17634,
+      "bytes": 629694
+    },
+    {
+      "column": 14370,
+      "row": 6490,
+      "buildings": 6401,
+      "bytes": 239407
+    },
+    {
+      "column": 14371,
+      "row": 6487,
+      "buildings": 7825,
+      "bytes": 255923
+    },
+    {
+      "column": 14371,
+      "row": 6488,
+      "buildings": 10210,
+      "bytes": 342050
+    },
+    {
+      "column": 14371,
+      "row": 6489,
+      "buildings": 10235,
+      "bytes": 396653
+    },
+    {
+      "column": 14371,
+      "row": 6490,
+      "buildings": 5380,
+      "bytes": 206064
+    }
+  ]
+}

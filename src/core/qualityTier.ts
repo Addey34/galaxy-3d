@@ -71,8 +71,8 @@ export interface QualityProfile {
    * inférieur à 25 ne permet donc AUCUN niveau, et le moteur retombe au plus grossier.
    * Mesuré à l'écran le 2026-09-21, à 390 px de large et avec un budget de 24 : la Lune était
    * servie à 5,3 km/px (niveau 2) au lieu de 83 m/px, soit 540 pixels d'écran par texel, et
-   * rien ne le disait. Les trois profils partent donc de 25 et se distinguent par ce qu'ils
-   * ajoutent au-dessus. 64 permet la fenêtre 7 x 7 (49) d'un grand écran.
+   * rien ne le disait. Aucun profil ne descend donc sous 25, et ils se distinguent par ce
+   * qu'ils ajoutent au-dessus. 64 permet la fenêtre 7 x 7 (49) d'un grand écran.
    */
   surfaceTiles: { maxTiles: number; maxConcurrentLoads: number };
 }
@@ -97,7 +97,10 @@ export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
     hiResSegments: 192,
     maxTextureQuality: '2k',
     maxModelQuality: '2k',
-    surfaceTiles: { maxTiles: 25, maxConcurrentLoads: 3 },
+    // 64 depuis le 2026-12-30 (128 carreaux de 256 px) : en vue inclinée au-dessus d'une ville, 25 n'atteignait
+    // jamais les photos aériennes de la France et des États-Unis. Mesuré sur un Pixel 7 émulé, processeur freiné
+    // 4 fois : 59 images par seconde une fois posé, contre 60 avant ; 52 avec 192 carreaux.
+    surfaceTiles: { maxTiles: 64, maxConcurrentLoads: 3 },
   },
   high: {
     maxPixelRatio: 2.0,

@@ -21,6 +21,7 @@ import {
   type TileIndex,
   type TileMatrixShape,
 } from './tilePyramid';
+import type { MercatorPiece } from './webMercator';
 
 /** Service de tuiles RESTful, tel qu'une fiche de jeu de tuiles le déclare. */
 export interface TileService {
@@ -37,6 +38,8 @@ export interface TileService {
    * donc la colonne de l'application se décale d'une demi-matrice. Absent = 0.
    */
   centerLongitude?: 180;
+  /** Les carreaux de la source sont en Web Mercator : chaque tuile s'en compose (`core/webMercator`). */
+  webMercator?: { readonly maxZoom: number };
 }
 
 /**
@@ -117,6 +120,17 @@ export function tileUrl(service: TileService, index: TileIndex): string {
     throw new Error('gabarit de tuile : une adresse https absolue est exigée');
   }
   return url;
+}
+
+/** Adresse d'un carreau Web Mercator d'une source qui en publie (`webMercator`). */
+export function mercatorTileUrl(
+  service: TileService,
+  piece: Pick<MercatorPiece, 'zoom' | 'row' | 'column'>
+): string {
+  return service.template
+    .replace('{TileMatrix}', String(piece.zoom))
+    .replace('{TileRow}', String(piece.row))
+    .replace('{TileCol}', String(piece.column));
 }
 
 /** Hôte d'un gabarit : ce qui doit figurer dans `img-src`/`connect-src` de la CSP. */

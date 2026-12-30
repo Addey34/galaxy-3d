@@ -64,6 +64,10 @@ const ALL_TILESETS: ReadonlyArray<[string, SurfaceTileset]> = [
   ),
 ].map((tileset) => [`${tileset.body} (${tileset.id})`, tileset]);
 
+/** Le cache de carreaux d'un serveur ArcGIS (l'USGS), en Web Mercator. */
+const isArcgisCache = (template: string) =>
+  template.endsWith('/MapServer/tile/{TileMatrix}/{TileRow}/{TileCol}');
+
 /** Un gabarit WMS (lot 53, pas 4) : une emprise par requête, pas un chemin WMTS. */
 const isWms = (template: string): boolean => template.includes('SERVICE=WMS');
 
@@ -193,6 +197,11 @@ describe('fiches de jeux de tuiles', () => {
     for (const product of TILESET_PRODUCTS) {
       const expected = EXTENSIONS[product.service.format];
       expect(expected, `${product.id} : format inconnu`).toBeDefined();
+      // Un cache ArcGIS n'écrit pas d'extension : JPEG dans la couverture, PNG vide en dehors.
+      if (isArcgisCache(product.service.template)) {
+        expect(product.service.webMercator, product.id).toBeDefined();
+        continue;
+      }
       // Un WMS déclare son format dans `FORMAT=`, pas dans une extension.
       if (isWms(product.service.template)) {
         expect(product.service.template, product.id).toContain(
@@ -228,6 +237,9 @@ describe('fiches de jeux de tuiles', () => {
       expect(tileset.service.template, body).toContain(
         '{TileMatrix}/{TileRow}/{TileCol}'
       );
+      // Un cache ArcGIS n'a ni style ni jeu de matrices dans son adresse. Son WMTS en a, mais il répond 400 SANS
+      // CORS hors couverture (lu le 2026-12-30), que le navigateur prend pour une panne ; `/tile/` rend un vrai 404.
+      if (isArcgisCache(tileset.service.template)) continue;
       // Trek publie un jeton `{Style}` ; GIBS écrit son style (`default`) en dur dans le chemin.
       // Les deux sont recopiés des capacités : ce qui compte est que le style DÉCLARÉ soit
       // celui que l'adresse emploie.
@@ -1113,6 +1125,35 @@ describe('imageries régionales (lot 53, pas 4)', () => {
       ['Londres', 51.507, -0.128],
     ] as const)
       expect(coversBounds(around(lat, lon), ign), name).toBe(false);
+  });
+
+  it('couvre les États-Unis jusqu’au bord de l’eau, sans l’Alaska ni ses voisins', () => {
+    const usgs = REGIONAL_TILESETS.get('earth')!.find(
+      (entry) => entry.tileset.id === 'earth-usgs-imagery'
+    )!.source.coverage;
+    const around = (lat: number, lon: number) => ({
+      west: lon - 0.001,
+      east: lon + 0.001,
+      south: lat - 0.001,
+      north: lat + 0.001,
+    });
+    for (const [name, lat, lon] of [
+      ['Manhattan', 40.73, -73.99],
+      // Le centre de sa boîte est dans la baie de Biscayne : écarté tant que seul le centre comptait.
+      ['centre de Miami', 25.7743, -80.1937],
+      ['Honolulu', 21.31, -157.86],
+      ['San Juan', 18.46, -66.1],
+    ] as const)
+      expect(coversBounds(around(lat, lon), usgs), name).toBe(true);
+    for (const [name, lat, lon] of [
+      ['Anchorage', 61.2, -149.9],
+      ['Vancouver', 49.25, -123.1],
+      ['Tijuana', 32.45, -117.03],
+      ['Windsor', 42.3, -83.03],
+      ['La Havane', 23.13, -82.36],
+      ['large de New York', 40.2, -73.3],
+    ] as const)
+      expect(coversBounds(around(lat, lon), usgs), name).toBe(false);
   });
 });
 

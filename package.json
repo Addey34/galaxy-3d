@@ -46,6 +46,7 @@
     "pose:spice": "node scripts/spice-pose.mjs",
     "smallbodies:age": "node scripts/check-small-body-snapshot-age.mjs",
     "spacecraft:phases": "node scripts/derive-spacecraft-phases.mjs",
+    "tides:generate": "python scripts/tides-eot20.py",
     "buildings:bake": "node scripts/bake-building-tiles.mjs",
     "imagery:bake": "node --max-old-space-size=4096 scripts/bake-imagery-tiles.mjs",
     "surface:tiles": "node --max-old-space-size=4096 scripts/bake-surface-height-tiles.mjs",

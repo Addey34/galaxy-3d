@@ -2226,10 +2226,11 @@ de `core/tileUrl.ts`), sans Web Mercator, et le relief, aligné sur cette grille
   une image BLANCHE opaque (Berne, Genève), mais sur la côte il couvre aussi la mer proche (le
   Vieux-Port de Marseille et plusieurs kilomètres au large). `pnpm surface:regions`
   (`scripts/generate-regional-coverage.mjs`) retient donc les boîtes de 0,044° (niveau 12 de la
-  grille de Sentinel-2) dont le centre est dans le pays et qui ne touchent AUCUN autre pays,
+  grille de Sentinel-2) qui TOUCHENT le pays (`coast`, 2026-12-30 ; avant, celles dont le centre y
+  tombait, ce qui laissait à 10 m la Corniche de Marseille) et qui ne touchent AUCUN autre pays,
   marge d'1 km comprise, d'après Natural Earth admin-0 1:10m (version épinglée) ; écrit
-  `src/config/regionalCoverage.json` (36 344 boîtes pour la France, métropole et outre-mer, en
-  plages par ligne, ~10 ko, dans le morceau de la surface). Une tuile de n'importe quelle grille
+  `src/config/regionalCoverage.json` (la France, métropole et outre-mer, puis les États-Unis, en
+  plages par ligne, dans le morceau de la surface). Une tuile de n'importe quelle grille
   est régionale si TOUTES les boîtes qu'elle touche le sont. Une première version exigeait la
   boîte entièrement à terre au niveau 10 : elle ôtait tout le littoral.
 - **Ajouter un pays est de la donnée** : sa fiche (`regional: true`, schéma), son fournisseur, sa
@@ -2252,6 +2253,28 @@ Marseille, Saint-Denis de la Réunion dedans, Genève, Bâle, Monaco, Londres de
 vers l'IGN, en France, le bandeau la crédite, la caméra passe sous 30 km et la visée ne glisse
 pas ; falsifié trois fois : source régionale non branchée, plancher de la base, co-rotation
 coupée).
+
+### Les États-Unis de 9,5 à 2,4 m par pixel (lot 7, 2026-12-30)
+
+`earth-usgs-imagery` : les photographies aériennes de The National Map (USGS), domaine public, crédit affiché. L'Alaska est exclu
+(`excludeBoxes` : images SPOT sous restrictions) ; Porto Rico, les îles Vierges et Guam sont inclus.
+
+- **La voie.** Le service sait rendre n'importe quelle emprise, comme l'IGN, mais en la recalculant : médiane de 0,6 à 1,8 s, jusqu'à 10 s.
+  Ses carreaux en cache répondent en 10 ms, et ils sont en Web Mercator. `service.webMercator` le déclare ; `core/webMercator` donne les
+  carreaux qui couvrent une tuile et leur rectangle en pixels ENTIERS (deux voisins se touchent sans joint), `regionalImage.ts` les dessine.
+  Les serveurs à 60 cm de l'USGS (`USGSNAIPImagery`, `USGSNAIPPlus`) répondaient en 10 à 24 s ou par une erreur 504 : écartés.
+- **Où il n'y a rien.** `/tile/z/y/x` répond 404 ou une image vide ; son WMTS répond 400 SANS CORS, que le navigateur prend pour une panne.
+  L'IGN, lui, rend du blanc : `whiteWhereMissing`, un carré de 16 pixels tout blanc vaut une absence. La tuile montre alors la base.
+- **L'eau** (`waterFromBase`, `core/toneMatch`, IGN et USGS). La baie de San Francisco, verte sur la photo et bleu nuit sur Sentinel-2,
+  finissait par un carré. Les cases lisses et sans défaut de bleu prennent la couleur moyenne de la base, puis la même mise à l'océan
+  qu'elle. Accorder aussi la terre, essayé, la rendait terne. Sans objet quand la base est trop grossière (Blue Marble, VIIRS).
+- **Coût mesuré** sur une arrivée à New York : 4 ms par tuile, images à 16,7 ms (p95 16,8) avec comme sans.
+- `pnpm surface:regions` : une ligne de boîtes coupe chaque côte une seule fois ; 5 min 30 devenues 7 s, même fichier à l'octet.
+
+**Sur un téléphone**, ces photos n'étaient jamais demandées, pas plus que celles de l'IGN : le palier
+`medium` avait 25 carreaux, réglés en septembre pour une vue verticale, et une vue inclinée les dépense
+jusqu'à l'horizon. Il en a 64 (128 de 256 px), choisis en mesurant 50, 80, 128 et 192 carreaux sur
+New York et Paris (`core/qualityTier.ts` garde les chiffres). Émulé, pas mesuré sur un vrai téléphone.
 
 ## Le globe est l'ellipsoïde publié, pas une sphère (ligne 45.3, lot 1, 2026-10-09)
 
@@ -8314,6 +8337,80 @@ Gardes : `src/core/layerSource.test.ts` (jour, recul, borne basse, scène future
 (fichier contre liste, unités), `e2e/seaTemperature.spec.ts` (le bon jour demandé, le badge
 « analysed », la légende de 0 à 32 °C ; falsifié en déclarant une mesure : « observed »).
 
+### Le sol, les glaces, les feux et les aurores du jour de la scène (lot 7, 2026-12-30)
+
+Cinq couches de plus, toutes éteintes au départ, toutes dans le morceau des couches satellite : rien
+n'est téléchargé avant un clic. Quatre viennent de GIBS (`core/earthSurfaceSources.ts`, seule liste des
+produits et de leurs dates de début) :
+
+- **Végétation** (NDVI) et **neige** : des produits MENSUELS. Le même mois est demandé à chaque
+  satellite avant de reculer d'un mois : un autre satellite au bon mois vaut mieux que le bon satellite
+  au mauvais mois. Le mois entier est l'intervalle décrit, donc le badge ne signale pas d'écart à une
+  scène du 10.
+- **Banquise** : analyse quotidienne GHRSST MUR, catégorie « analysé », pas « observé ».
+- **Feux** : points chauds de VIIRS NOAA-20, puis des deux MODIS avant 2020. L'image fait 4 096 px
+  (2 048 sur un petit appareil) parce qu'à 2 048 un point couvrait deux fois plus de pays.
+
+**Une part se lit dans l'opacité.** La NASA peint la neige et la banquise avec des rampes de couleur
+faites pour une carte plane. `core/gibsShares.ts` relit chaque couleur dans la palette publiée
+(`config/gibsShares.json`, écrit par `pnpm gibs:colormap`) et repeint la part, 0 à 100 %, comme opacité
+d'une seule teinte. Une couleur absente de la palette devient transparente, jamais une valeur devinée.
+La lecture se fait par tranches de 64 lignes (`ui/shareTexture.ts`) pour ne pas bloquer une image.
+
+**Où elles se dessinent.** Chaque couche a sa propre sphère (`CelestialObject.addOverlayLayer`), qui
+partage la géométrie de la couche `thermal`, donc les quatre se superposent. Elles passent APRÈS les
+tuiles de nuages régionaux (`DATA_OVERLAY_ORDER`), et les nuages pâlissent tant qu'une carte du sol est
+allumée, puis retrouvent leur force sous la sphère des données. Une couche éteinte ne télécharge plus
+rien quand la date change (`isPaused` de `ui/datedTextureLayer.ts`).
+
+**Les aurores** (`core/aurora.ts`, `components/celestial/AuroraShell.ts`, `ui/auroraLayer.ts`) lisent la
+prévision OVATION de la NOAA, une grille mondiale d'un degré portant à 30 à 90 minutes. Seule la
+dernière est publiée : à plus de 90 minutes de l'instant prévu, la couche ne montre rien et son badge
+dit « indisponible », et loin du présent elle ne demande même pas le fichier.
+
+- Ce que la donnée dit : où, et avec quelle intensité. Ce que Galaxy dessine : la couleur et la hauteur
+  (vert dès 120 km, rouge au-dessus de 300 km, d'après le tutoriel de la NOAA). La note de la couche
+  l'écrit. Ni rideau, ni rayon, ni mouvement : la grille n'en contient pas.
+- L'éclat est un choix de dessin (`AURORA_GAIN`), pas une luminance mesurée. Il s'éteint entre 12 et
+  6 degrés de Soleil sous l'horizon.
+- Vue de l'orbite, l'aurore passe devant les nuages ; vue du sol, derrière. Le rang de dessin suit l'œil.
+- La grille commence à Greenwich et la carte de la Terre à 180 degrés : le décalage d'un demi-tour est
+  dans le shader, et la coque a les mêmes axes que la sphère du sol (testé contre `SphereGeometry`).
+
+**À-coup à l'allumage, mesuré le 2026-12-30** sur le build, 1280 x 800, carte graphique réelle, trois
+passages par couche : la plus longue image dure 20 à 48 ms selon la couche, contre 18 à 20 ms au repos.
+L'idée d'un seul programme pour toutes les couches n'a donc plus d'objet.
+
+Gardes : `src/core/earthSurfaceSources.test.ts`, `src/core/gibsShares.test.ts`,
+`src/core/aurora.test.ts`, `src/components/celestial/AuroraShell.test.ts`,
+`src/config/weatherAttribution.test.ts` (un DOI par image demandée), `e2e/earthSurfaceLayers.spec.ts`.
+
+### Les marées, calculées pour n'importe quelle date (lot 7, 2026-12-30)
+
+La couche `tides` (`ui/tideLayer.ts`, éteinte au départ, même morceau que les couches satellite) lit UN
+fichier livré avec l'application, puis calcule tout elle-même (`core/tides.ts`, pur).
+
+- **La source** : EOT20 (DGFI-TUM, CC BY 4.0), l'amplitude et le retard de chaque onde mesurés par
+  altimétrie. `pnpm tides:generate` (Python avec `h5py` et `numpy`, 1,2 Go gardés dans `.cache/tide/`)
+  garde huit ondes, moyenne en COMPLEXE par case d'un demi-degré, et range chaque composante sur un
+  octet en racine carrée. Tout ce que le fichier contient est dans `src/config/tideModel.json`.
+- **Au-delà de 66 degrés**, EOT20 recopie un autre modèle (FES2014b) : on s'arrête à 66.
+- **Des estuaires absurdes** : le modèle donne 31 m d'onde solaire S2 dans le Saint-Laurent et à
+  l'embouchure de l'Amazone. La règle qui les écarte (`implausible`) compare les ondes solaires aux
+  ondes lunaires, sans liste de lieux.
+- **Le calcul** : hauteur = somme des ondes, angle pris des longitudes moyennes de la Lune et du Soleil
+  (Meeus), corrections de nœud sur 18,6 ans (Schureman). Ces corrections sont publiées pour notre
+  époque : hors de 1900 à 2100 le badge dit « indisponible » et rien n'est dessiné.
+- **Ce qui le prouve** : les prédictions officielles de la NOAA, qui n'ont servi à rien d'autre. Deux
+  semaines de 2009 et de 2026 : 1 à 6 cm d'écart en haute mer (Bermudes, Honolulu, Wake, Midway, San
+  Juan, Pago Pago), 13 à 40 cm près des côtes à forte marée (San Francisco, Chatham, Eastport). La
+  couche dit donc qu'elle est la marée du LARGE, et qu'elle ne sert pas à naviguer.
+- **Le rythme** : un pas de dix minutes de scène, quatre cartes par seconde au plus, sur la sphère
+  `thermal` que se partagent les cartes de couleurs, donc exclusive avec elles.
+
+Gardes : `src/core/tides.test.ts` (trois stations de la NOAA en 2035, plus fortes marées du globe, terre
+et hautes latitudes muettes, orientation de la carte), `e2e/earthSurfaceLayers.spec.ts`.
+
 ## Les préréglages d'affichage (lot 59, 2026-10-19)
 
 Un préréglage règle d'un coup le tableau « Dans la scène » des Réglages (étiquette, objet, orbite
@@ -9527,9 +9624,74 @@ SUPERSEDED 2026-11-28, dans le § précédent : la limite (1) « Sous la coque, 
 - Coût : aucun. Médiane 16,7 ms des deux côtés, p95 18,1 contre 18,0 ms, textures identiques (1 245 Mio : aucune texture ajoutée ; la luminance d'adaptation est calculée une fois par millième du cosinus du Soleil). Budget de démarrage : marge `worst-case-all` 42 633 octets.
 - Continuité : le ciel affiché décroît sans saut ni inversion du jour à la nuit (test) ; l'horizon reste continu entre le voile du sol et le ciel. Les plaques posées au-dessus de l'horizon vues sur une première prise étaient des carreaux grossiers encore en chemin (absentes avec 5 s d'attente) ; le script attend désormais.
 
-**Limites, dites.** (1) À −12°, l'adaptation (×568) laisse voir une mince bande rouge sur l'horizon vers le Soleil, là où un œil voit au mieux une lueur à peine perceptible : l'approximation n'a pas de vision des bâtonnets. (2) Le zénith à −6° reste sombre (9 → 12) : le zénith de jour lui-même est sombre à cette exposition, et la courbe ACES écrase les basses lumières. (3) Le sol au crépuscule n'est éclairé que par le Soleil direct (et la lumière ambiante constante du moteur) : la lumière du ciel sur le sol n'est pas modélisée, et il n'est pas relevé. (4) Le modèle est celui de Bruneton (diffusion simple et multiple de Hillaire) pour une atmosphère moyenne ; aucune turbidité ni aucun aérosol du jour. (5) La sonde de cap n'est pas une commande du visiteur.
+**Limites, dites.** (1) À −12°, l'adaptation (×568) laisse voir une mince bande rouge sur l'horizon vers le Soleil, là où un œil voit au mieux une lueur à peine perceptible : l'approximation n'a pas de vision des bâtonnets. (2) Le zénith à −6° reste sombre (9 → 12) : le zénith de jour lui-même est sombre à cette exposition, et la courbe ACES écrase les basses lumières. (3) Le sol au crépuscule n'est éclairé que par le Soleil direct (et la lumière ambiante constante du moteur) : la lumière du ciel sur le sol n'est pas modélisée, et il n'est pas relevé. (SUPERSEDED 2026-12-30 sous 60 km : § « Les ombres portées sur le sol ».) (4) Le modèle est celui de Bruneton (diffusion simple et multiple de Hillaire) pour une atmosphère moyenne ; aucune turbidité ni aucun aérosol du jour. (5) La sonde de cap n'est pas une commande du visiteur.
 
 **Preuves.** `core/skyAdaptation.test.ts` (formule de Ward lue à la source, jour inchangé, ciel affiché décroissant, zénith confronté à Paranal, bornes, altitude ; falsifié deux fois) ; la régression de la commande « Viser le ciel » de #596 intégrée à `e2e/regionalImagery.spec.ts` (descente sur Paris déjà jouée : commande présente, Fin à 90°, point sous la caméra inchangé, Horizon à 0 ; falsifié : un Horizon sans effet échoue), sans démarrage de plus.
+
+### Les ombres portées sur le sol (lot 7, 2026-12-30)
+
+Une montagne ou un immeuble cache le Soleil à ce qui est derrière, à la date de la scène. Calcul pur : `core/groundShadow` ; dessin :
+`components/surface/GroundShadow`, chargé avec le moteur de surface ; branchement : `driveShadow` dans `ui/surfacePanel`.
+
+- **Une carte de profondeur vue du Soleil**, 2 048 texels de côté (1 024 sur téléphone), sur un carré de trois altitudes de demi-côté autour
+  de la visée (1,5 à 96 km, par paliers). Pas les ombres de Three.js : la lampe du Soleil est ponctuelle, elles demanderaient six vues.
+- **Dans le repère qui tourne avec le corps** : le sol y est immobile, la carte sert donc d'une image à l'autre. Elle se redessine si la visée
+  sort de 20 % du demi-côté, si le Soleil a tourné de 0,1 degré, si des carreaux ou des bâtiments arrivent, et toutes les 2 s. Les doublures
+  partagent la géométrie des maillages affichés, sans rien copier.
+- **Une ombre n'est pas noire sous un ciel** : le ciel et le sol alentour l'éclairent, avec les parts publiées de `skyDiffuseOf` (Terre, Mars ;
+  zéro sans air ; `null` pour Vénus et Titan, où le Soleil n'a pas de direction). Un sol plat au Soleil garde l'éclairement d'avant : seuls
+  changent les pentes, les murs et les ombres. `/methodology#ground-shadows` dit les sources.
+- **L'adaptation** : près du sol, un sol plat est rendu à la racine de sin h au lieu de sin h. Un choix d'affichage, nommé comme tel.
+- **Rien en rendu logiciel**, au-dessus de 60 km, sous l'horizon ni en réalité virtuelle. `?ground-shadow=0` ou `=1` force, pour comparer sur le
+  même build ; `data-ground-shadow` du canvas dit la force.
+
+**Trois défauts trouvés en chemin, plus anciens.** (1) Depuis le 2026-11-25, les bâtiments étaient posés sur les nuages régionaux du jour, donc
+au-dessus de la caméra et invisibles : un carreau de nuage se disait un sol (`CloudShellHost`). (2) Le crépuscule et la nuit se jugeaient sur la
+pente du terrain au lieu de la verticale du lieu : chaque versant à contre-jour portait un liseré pâle (`vMoonWorldNormal` est désormais la
+verticale). (3) `heightTileFor` relisait toute la couverture du relief pour chaque carreau à chaque image : 8 ms par image au-dessus de Paris.
+La réponse est retenue.
+
+**Mesuré** sur le build (vrai GPU, Paris, régime établi, 1 280 x 800, 300 images par essai) : médiane 20 ms avant la troisième correction, 17 ms
+après ; avec et sans ombres, l'écart se perd dans la dispersion, aussi en 390 x 844 avec le processeur ralenti quatre fois. Une descente n'a pas
+plus d'images longues avec les ombres que sans.
+
+**Limites, dites.** L'image satellite garde les ombres de sa prise de vue. Le relief fin s'arrête aux boîtes cuites (§ « GLO-30 à 5″ ») : ailleurs
+l'ombre d'une colline est molle. Les nuages du jour ne changent pas la part du ciel. Une ombre venue de plus loin que la carte manque quand le
+Soleil est à moins de 2 degrés, où les ombres s'effacent.
+
+### Dix-neuf villes en 3D de plus, et une descente qui y arrive (lot 7, 2026-12-30)
+
+**Les jeux.** La recette (`scripts/building-targets.json`) est la seule liste ; `bake-building-tiles.mjs` choisit son lecteur par
+`source.kind`. Quatre lecteurs s'ajoutent, leur partie pure dans `scripts/lib/building-records.mjs` (testée par
+`src/build/buildingRecords.test.ts`) : `plateau` (Japon, un fichier par maille JIS), `citygml` en grille (Bavière, Rhénanie), `geojson`
+(fichier, zip, ligne à ligne, Socrata, WFS par cases) et `shapefile` (DuckDB, `shapefile-buildings.py`). Les objets lus sont gardés dans
+`.cache/building-bake/extract-*.json` : refaire les tuiles ne redemande rien au réseau.
+
+- Une hauteur se LIT ou se calcule comme la recette le dit (toit moins sol à Vienne, pieds en mètres à Boston), et sa case vide n'est pas un
+  zéro. Un jeu Overture n'est pris que si environ deux tiers des immeubles ont une hauteur ou un nombre d'étages.
+- L'attribution d'un jeu Overture cite exactement les sources présentes dans sa zone (`core/buildingAttribution.ts`).
+- Toronto prend l'édition 2025 : celle de 2026 découpe chaque immeuble en fragments, dont plus de la moitié font moins d'un mètre carré.
+- Écartées : Philadelphie (tous droits réservés), Vancouver (relevé de 2009), Barcelone (une source de plus à créditer, un quart des
+  immeubles sans hauteur), Buenos Aires (le serveur de la ville répondait 503).
+
+**La plongée** (`ui/placeDive.ts`). Trois défauts anciens : elle se disait arrivée à 5 % près de la distance au CENTRE, soit 318 km sur la
+Terre (Boston s'arrêtait à 23 km du sol) ; elle comptait l'altitude depuis la sphère moyenne, 4,7 km au-dessus de l'ellipsoïde à Vienne ;
+elle s'annonçait à chaque rejeu. L'écart se compte maintenant sur l'altitude au-dessus du sol du lieu. Une ville demande en plus `arriveKm` :
+une fois cadrée d'en haut, la caméra descend à cette altitude, en retrait, le regard vers la ville. `centreLonLat` (recette, puis index) dit
+où plonger quand le milieu de la zone n'est pas le centre de la ville.
+
+**Les tuiles suivent le regard** (`core/groundAhead.ts`). Elles se choisissaient autour du point situé sous la caméra : près du sol, où la
+visée se relève, la moitié était derrière. Elles se choisissent autour du sol regardé, à 3 km au plus en avant.
+
+**La nuit.** Un mur tourné vers le Soleil couché restait blanc : le Soleil direct s'éteint quand son disque passe l'horizon du lieu
+(`darkenAtNight`, `BuildingLayer`). La fiche dit qu'il fait nuit et propose le prochain matin, par la même règle que les lieux remarquables
+(`ui/placeDaylight.ts`) ; sur un téléphone, où la fiche se range au sol, elle le propose AVANT de plonger.
+
+**Deux gênes d'écran.** Le bandeau des sources, déplié, cachait 370 des 800 px d'un écran d'ordinateur : il se replie de lui-même quand des
+immeubles apparaissent, sauf choix contraire du visiteur ; légende des couleurs et crédits restent. Sur téléphone, le voile des panneaux
+restait posé sans panneau ouvert et assombrissait la scène de 35 % : il suit maintenant ce qui est à l'écran.
+
+**Limite.** Une tuile entière d'immeubles se pose à UNE hauteur, celle du sol en son centre : sur une forte pente, une partie s'enfonce.
 
 ### Le relief mesuré de Mercure et de Vénus (GAL-PLANETARY-RELIEF-001, 2026-11-28)
 

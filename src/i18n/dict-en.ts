@@ -491,6 +491,10 @@ export const en = {
 
   // ── Couches météo ──
   'weather.title': 'Weather layers',
+  'weather.group.sky': 'Clouds, rain and wind',
+  'weather.group.air': 'Temperature, pressure and humidity',
+  'weather.group.ground': 'Land, seas and fire',
+  'weather.group.space': 'Space weather',
   'weather.trigger.aria': 'Weather layers',
   'weather.inspect.toggle': 'Inspect a point',
   'weather.inspect.hint':
@@ -563,6 +567,32 @@ export const en = {
   'weather.thermal.note': 'Air temperature near the surface (MERRA-2 monthly):',
   'weather.seaTemperature.note':
     'Sea surface temperature (GHRSST MUR daily analysis, built from several satellites):',
+  'weather.vegetation': 'Vegetation of the month (NASA)',
+  'weather.vegetation.lo': 'Little or none',
+  'weather.vegetation.hi': 'Dense',
+  'weather.vegetation.note':
+    'How green the ground is, from space (NDVI vegetation index), averaged over the month. NASA colours. Follow a year to see the seasons cross the globe.',
+  'weather.snow': 'Snow of the month (NASA)',
+  'weather.snow.note':
+    'Share of the ground covered by snow, averaged over the month from daily observations made in daylight under clear sky: nothing where the Sun does not rise. NASA value, painted in white by Galaxy.',
+  'weather.seaIce': 'Sea ice of the day (GHRSST)',
+  'weather.seaIce.note':
+    'Share of the sea covered by ice, daily analysis from satellite measurements. NASA value, painted in pale blue by Galaxy.',
+  'weather.tides': 'Tides (calculated)',
+  'weather.tides.note':
+    'Height of the tide relative to mean sea level, calculated for the time of the scene from the EOT20 model, derived from satellite measurements. Blue: high water; ochre: low water. Speed up time: the waves turn around points where the sea hardly moves. No wind, no pressure, no harbour detail: not for navigation.',
+  'weather.fires': 'Fires of the day (NASA)',
+  'weather.fires.note':
+    'Hot spots detected by satellite over the day, by day and by night: wildfires and field burning, but also volcanoes and gas flares. Each dot is drawn much larger than the fire itself.',
+  'weather.citations.vegetation': 'Vegetation',
+  'weather.citations.snow': 'Snow',
+  'weather.citations.seaIce': 'Sea ice',
+  'weather.citations.tides': 'Tides',
+  'weather.citations.fires': 'Fires',
+  'weather.aurora': 'Aurora right now (NOAA)',
+  'weather.aurora.note':
+    'Where the aurora is forecast 30 to 90 minutes ahead (NOAA OVATION model). It exists only for the present: a scene at another date shows none. Visible at night only. Galaxy draws the colours at their usual heights, green from 120 km, red above 300 km, and invents no curtain.',
+  'weather.citations.aurora': 'Aurora',
 
   // ── Divers ──
   'fullscreen.title': 'Fullscreen',

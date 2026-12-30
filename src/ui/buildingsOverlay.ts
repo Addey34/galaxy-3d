@@ -56,6 +56,10 @@ export const LICENCE_HOSTS: ReadonlySet<string> = new Set([
   'opendatacommons.org',
   'docs.3dbag.nl',
   'data.cityofnewyork.us',
+  'creativecommons.org',
+  'data.melbourne.vic.gov.au',
+  'data.wien.gv.at',
+  'www.mlit.go.jp',
 ]);
 
 export interface BuildingTarget extends BuildingHost {
@@ -72,7 +76,11 @@ export interface BuildingsOverlay {
     host: BuildingTarget;
     radiusKm: number;
     cameraPosition: import('three').Vector3;
+    /** Le point du sol regardé (`core/groundAhead.ts`) : les tuiles se choisissent autour de lui. */
+    lookedAt?: import('three').Vector3;
   }): void;
+  /** Les bâtiments posés, pour les ombres du sol. */
+  meshes(): Iterable<import('three').Mesh>;
   /** Retire tout (caméra remontée, corps quitté). */
   suspend(): void;
   /** Ce que la couche publie, pour la sonde et les tests navigateur. */
@@ -122,6 +130,10 @@ export function createBuildingsOverlay(
   options: {
     fetchJson?: (url: string) => Promise<unknown>;
     now?: () => number;
+    /** Retouche du matériau des bâtiments (`GroundShadow.install`). */
+    decorate?: (material: import('three').Material) => void;
+    /** Appelé quand des bâtiments apparaissent à l'écran, donc quand la ligne se montre. */
+    onShown?: () => void;
   } = {}
 ): BuildingsOverlay {
   const getJson = options.fetchJson ?? fetchJson;
@@ -243,6 +255,7 @@ export function createBuildingsOverlay(
       : '';
     if (key === drawn) return;
     drawn = key;
+    if (visible && mount.hidden) options.onShown?.();
     mount.hidden = !visible;
     if (!visible) {
       mount.replaceChildren();
@@ -298,7 +311,7 @@ export function createBuildingsOverlay(
   };
 
   return {
-    update({ bodyId, host, radiusKm, cameraPosition }) {
+    update({ bodyId, host, radiusKm, cameraPosition, lookedAt }) {
       loadIndex();
       if (!index) return;
       const aim = host.worldPointToGeographic(cameraPosition.clone());
@@ -328,12 +341,16 @@ export function createBuildingsOverlay(
           budget: PROVISIONAL_BUILDING_BUDGET[tier],
           failures: tileFailures,
           now,
+          ...(options.decorate ? { decorate: options.decorate } : {}),
         });
         layerHost = host;
       }
-      layer.update(aim);
+      layer.update(
+        lookedAt ? host.worldPointToGeographic(lookedAt.clone()) : aim
+      );
       renderLegend();
     },
+    meshes: () => layer?.meshes() ?? [],
     suspend: drop,
     get state() {
       return currentState();

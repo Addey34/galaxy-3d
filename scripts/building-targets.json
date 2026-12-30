@@ -73,6 +73,7 @@
       "id": "marseille-bdtopo",
       "title": "Bâtiments de Marseille, BD TOPO (IGN)",
       "body": "earth",
+      "centreLonLat": [5.37, 43.297],
       "source": {
         "kind": "wfs",
         "name": "BD TOPO, Institut national de l'information géographique et forestière",
@@ -141,6 +142,7 @@
       "id": "nice-bdtopo",
       "title": "Bâtiments de Nice, BD TOPO (IGN)",
       "body": "earth",
+      "centreLonLat": [7.268, 43.7],
       "source": {
         "kind": "wfs",
         "name": "BD TOPO, Institut national de l'information géographique et forestière",
@@ -617,6 +619,7 @@
       "id": "berlin-lod2",
       "title": "Bâtiments de Berlin, modèle de ville LoD2 (Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen)",
       "body": "earth",
+      "centreLonLat": [13.4, 52.515],
       "source": {
         "kind": "citygml-zip",
         "name": "3D-Gebäudemodelle im Level of Detail 2 (LoD 2), Land Berlin",
@@ -5295,6 +5298,7 @@
       "id": "nairobi-overture",
       "title": "Bâtiments de Nairobi, Overture Maps",
       "body": "earth",
+      "centreLonLat": [36.821, -1.286],
       "source": {
         "kind": "overture-parquet",
         "name": "Overture Maps Foundation, thème buildings",
@@ -5327,6 +5331,7 @@
       "id": "newyork-opendata",
       "title": "Bâtiments de New York, NYC Open Data",
       "body": "earth",
+      "centreLonLat": [-74.0, 40.72],
       "source": {
         "kind": "socrata-geojson",
         "name": "NYC Open Data, Building Footprints (OTI)",
@@ -5590,6 +5595,7 @@
       "id": "chicago-overture",
       "title": "Bâtiments de Chicago, Overture Maps",
       "body": "earth",
+      "centreLonLat": [-87.63, 41.88],
       "source": {
         "kind": "overture-parquet",
         "name": "Overture Maps Foundation, thème buildings",
@@ -5622,6 +5628,7 @@
       "id": "singapore-overture",
       "title": "Bâtiments de Singapour, Overture Maps",
       "body": "earth",
+      "centreLonLat": [103.852, 1.284],
       "source": {
         "kind": "overture-parquet",
         "name": "Overture Maps Foundation, thème buildings",
@@ -5669,6 +5676,670 @@
         151.28,
         -33.82
       ],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "tokyo-plateau",
+      "title": "Bâtiments de Tokyo, PLATEAU",
+      "body": "earth",
+      "centreLonLat": [139.762, 35.678],
+      "source": {
+        "kind": "plateau",
+        "name": "Project PLATEAU, modèles de ville en 3D (MLIT, Japon)",
+        "dataset": "PLATEAU CityGML bldg",
+        "endpoint": "https://api.plateauview.mlit.go.jp/datacatalog/citygml",
+        "minIntervalMs": 500,
+        "license": "CC BY 4.0 (PLATEAU site policy, Public Data License 1.0)",
+        "licenseUrl": "https://www.mlit.go.jp/plateau/site-policy/",
+        "attribution": "Project PLATEAU 3D city model of Tokyo, Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan, https://www.mlit.go.jp/plateau/, CC BY 4.0. Processed by Galaxy: footprints and measured heights extracted from the source."
+      },
+      "bboxLonLat": [139.6875, 35.65, 139.8, 35.71666],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "measured": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "osaka-plateau",
+      "title": "Bâtiments de Osaka, PLATEAU",
+      "body": "earth",
+      "centreLonLat": [135.5, 34.69],
+      "source": {
+        "kind": "plateau",
+        "name": "Project PLATEAU, modèles de ville en 3D (MLIT, Japon)",
+        "dataset": "PLATEAU CityGML bldg",
+        "endpoint": "https://api.plateauview.mlit.go.jp/datacatalog/citygml",
+        "minIntervalMs": 500,
+        "license": "CC BY 4.0 (PLATEAU site policy, Public Data License 1.0)",
+        "licenseUrl": "https://www.mlit.go.jp/plateau/site-policy/",
+        "attribution": "Project PLATEAU 3D city model of Osaka, Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan, https://www.mlit.go.jp/plateau/, CC BY 4.0. Processed by Galaxy: footprints and measured heights extracted from the source."
+      },
+      "bboxLonLat": [135.475, 34.64167, 135.5375, 34.71666],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "measured": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "kyoto-plateau",
+      "title": "Bâtiments de Kyoto, PLATEAU",
+      "body": "earth",
+      "source": {
+        "kind": "plateau",
+        "name": "Project PLATEAU, modèles de ville en 3D (MLIT, Japon)",
+        "dataset": "PLATEAU CityGML bldg",
+        "endpoint": "https://api.plateauview.mlit.go.jp/datacatalog/citygml",
+        "minIntervalMs": 500,
+        "license": "CC BY 4.0 (PLATEAU site policy, Public Data License 1.0)",
+        "licenseUrl": "https://www.mlit.go.jp/plateau/site-policy/",
+        "attribution": "Project PLATEAU 3D city model of Kyoto, Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan, https://www.mlit.go.jp/plateau/, CC BY 4.0. Processed by Galaxy: footprints and measured heights extracted from the source."
+      },
+      "bboxLonLat": [135.725, 34.98334, 135.7875, 35.04166],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "measured": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "vienna-fmzk",
+      "title": "Bâtiments de Vienne, modèle de volumes de la ville (Stadt Wien)",
+      "body": "earth",
+      "source": {
+        "kind": "geojson",
+        "access": "wfs",
+        "name": "Baukörpermodell (LOD0.4), Stadt Wien",
+        "dataset": "FMZKBKMOGD",
+        "url": "https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:FMZKBKMOGD&srsName=EPSG:4326&outputFormat=json",
+        "cellDeg": 0.01,
+        "minIntervalMs": 300,
+        "record": {
+          "keep": {
+            "LAYER": [
+              "Gebäude"
+            ]
+          },
+          "height": {
+            "field": "O_KOTE",
+            "minus": [
+              "HOEHE_DGM",
+              "T_KOTE"
+            ]
+          }
+        },
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Datenquelle: Stadt Wien, https://data.wien.gv.at, Baukörpermodell (LOD0.4), CC BY 4.0. Processed by Galaxy: height is the roof level minus the ground level."
+      },
+      "bboxLonLat": [16.32, 48.18, 16.42, 48.24],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "measured": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "munich-lod2",
+      "title": "Bâtiments de Munich, modèle LoD2 (Bayerische Vermessungsverwaltung)",
+      "body": "earth",
+      "source": {
+        "kind": "citygml",
+        "name": "3D-Gebäudemodelle (LoD2), Bayern",
+        "dataset": "lod2",
+        "urlTemplate": "https://download1.bayernwolke.de/a/lod2/citygml/{east}_{north}.gml",
+        "zone": 32,
+        "tileKm": 2,
+        "tiles": [
+          [686, 5332],
+          [686, 5334],
+          [686, 5336],
+          [686, 5338],
+          [688, 5332],
+          [688, 5334],
+          [688, 5336],
+          [688, 5338],
+          [690, 5332],
+          [690, 5334],
+          [690, 5336],
+          [690, 5338],
+          [692, 5332],
+          [692, 5334],
+          [692, 5336],
+          [692, 5338]
+        ],
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Bayerische Vermessungsverwaltung, www.geodaten.bayern.de, 3D-Gebäudemodelle (LoD2), CC BY 4.0. Processed by Galaxy.",
+        "minIntervalMs": 500
+      },
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "1000": "measured",
+          "2000": "derivedFromFloors",
+          "4000": "measured",
+          "5000": "measured"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "cologne-lod2",
+      "title": "Bâtiments de Cologne, modèle LoD2 (Geobasis NRW)",
+      "body": "earth",
+      "source": {
+        "kind": "citygml",
+        "name": "3D-Gebäudemodell LoD2, Nordrhein-Westfalen",
+        "dataset": "3d-gm_lod2_kacheln",
+        "urlTemplate": "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/LoD2_32_{east}_{north}_1_NW.gml",
+        "zone": 32,
+        "tiles": [
+          [353, 5641],
+          [353, 5642],
+          [353, 5643],
+          [353, 5644],
+          [353, 5645],
+          [353, 5646],
+          [353, 5647],
+          [353, 5648],
+          [354, 5641],
+          [354, 5642],
+          [354, 5643],
+          [354, 5644],
+          [354, 5645],
+          [354, 5646],
+          [354, 5647],
+          [354, 5648],
+          [355, 5641],
+          [355, 5642],
+          [355, 5643],
+          [355, 5644],
+          [355, 5645],
+          [355, 5646],
+          [355, 5647],
+          [355, 5648],
+          [356, 5641],
+          [356, 5642],
+          [356, 5643],
+          [356, 5644],
+          [356, 5645],
+          [356, 5646],
+          [356, 5647],
+          [356, 5648],
+          [357, 5641],
+          [357, 5642],
+          [357, 5643],
+          [357, 5644],
+          [357, 5645],
+          [357, 5646],
+          [357, 5647],
+          [357, 5648],
+          [358, 5641],
+          [358, 5642],
+          [358, 5643],
+          [358, 5644],
+          [358, 5645],
+          [358, 5646],
+          [358, 5647],
+          [358, 5648],
+          [359, 5641],
+          [359, 5642],
+          [359, 5643],
+          [359, 5644],
+          [359, 5645],
+          [359, 5646],
+          [359, 5647],
+          [359, 5648],
+          [360, 5641],
+          [360, 5642],
+          [360, 5643],
+          [360, 5644],
+          [360, 5645],
+          [360, 5646],
+          [360, 5647],
+          [360, 5648]
+        ],
+        "license": "Datenlizenz Deutschland, Zero, Version 2.0",
+        "licenseUrl": "https://www.govdata.de/dl-de/zero-2-0",
+        "attribution": "Geobasis NRW, 3D-Gebäudemodell LoD2, Datenlizenz Deutschland Zero 2.0",
+        "minIntervalMs": 300
+      },
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "1000": "measured",
+          "2000": "derivedFromFloors",
+          "4000": "measured",
+          "5000": "measured"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "sanfrancisco-datasf",
+      "title": "Bâtiments de San Francisco, DataSF",
+      "body": "earth",
+      "centreLonLat": [-122.402, 37.788],
+      "source": {
+        "kind": "geojson",
+        "access": "socrata",
+        "name": "DataSF, Building Footprints",
+        "dataset": "Building Footprints ynuv-fyni",
+        "url": "https://data.sfgov.org/resource/ynuv-fyni.geojson?$select=shape,hgt_mediancm",
+        "pageSize": 20000,
+        "minIntervalMs": 300,
+        "record": {
+          "height": {
+            "field": "hgt_mediancm",
+            "scale": 0.01
+          }
+        },
+        "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/pddl/1-0/",
+        "attribution": "Building Footprints, DataSF, City and County of San Francisco (PDDL). Footprints from a 2010 model, height is the median of a lidar height surface."
+      },
+      "bboxLonLat": [-122.52, 37.7, -122.35, 37.835],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "measured": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "boston-bpda",
+      "title": "Bâtiments de Boston, Analyze Boston",
+      "body": "earth",
+      "centreLonLat": [-71.062, 42.352],
+      "source": {
+        "kind": "geojson",
+        "access": "zip",
+        "name": "Analyze Boston, Boston Buildings with Roof Breaks",
+        "dataset": "boston-buildings-with-roof-breaks",
+        "url": "https://data.boston.gov/dataset/08fd5249-2d75-42ef-ac23-951f3e0ec259/resource/57026638-b4e8-4dfa-8644-0e2cfe925a46/download/boston_buildings_with_roof_breaks_geojson.zip",
+        "minIntervalMs": 300,
+        "record": {
+          "keep": {
+            "IEL_TYPE": [
+              "BLDG",
+              "bldg",
+              "Bldg",
+              "Buidling",
+              "OUTBLDG",
+              null
+            ]
+          },
+          "height": {
+            "field": "BLDG_HGT_2010",
+            "scale": 0.3048
+          }
+        },
+        "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/pddl/1-0/",
+        "attribution": "Boston Buildings with Roof Breaks, City of Boston Planning Department, Analyze Boston (PDDL). Heights converted from feet to metres."
+      },
+      "bboxLonLat": [-71.192, 42.225, -70.98, 42.4],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "measured": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "toronto-massing",
+      "title": "Bâtiments de Toronto, 3D Massing",
+      "body": "earth",
+      "centreLonLat": [-79.382, 43.648],
+      "source": {
+        "kind": "shapefile",
+        "name": "City of Toronto Open Data, 3D Massing (2025)",
+        "dataset": "3d-massing",
+        "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/667237d6-4d3c-4cf3-8cb7-e91c48d59375/download/3dmassingshapefile_2025_wgs84.zip",
+        "srs": "EPSG:3857",
+        "minIntervalMs": 300,
+        "record": {
+          "height": {
+            "field": "AVG_HEIGHT",
+            "methodField": "HEIGHT_SRC"
+          }
+        },
+        "license": "Open Government Licence, Toronto",
+        "licenseUrl": "https://open.toronto.ca/open-data-licence/",
+        "attribution": "Contains information licensed under the Open Government Licence – Toronto. 3D Massing, City of Toronto, 2025 edition."
+      },
+      "bboxLonLat": [-79.45, 43.62, -79.33, 43.7],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "Lidar-Derived": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "melbourne-footprints",
+      "title": "Bâtiments de Melbourne, City of Melbourne Open Data",
+      "body": "earth",
+      "centreLonLat": [144.963, -37.812],
+      "source": {
+        "kind": "geojson",
+        "access": "file",
+        "name": "City of Melbourne Open Data, 2023 Building Footprints",
+        "dataset": "2023-building-footprints",
+        "url": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/geojson",
+        "minIntervalMs": 300,
+        "record": {
+          "keep": {
+            "footprint_type": [
+              "Structure"
+            ]
+          },
+          "height": {
+            "field": "footprint_max_elevation",
+            "minus": [
+              "structure_min_elevation"
+            ]
+          }
+        },
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "2023 Building Footprints, City of Melbourne Open Data, https://data.melbourne.vic.gov.au, CC BY 4.0. Processed by Galaxy: each tier is drawn from the ground of its structure to its own top."
+      },
+      "bboxLonLat": [144.89, -37.855, 145.0, -37.77],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "measured": "measured",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "losangeles-overture",
+      "title": "Bâtiments de Los Angeles, Overture Maps",
+      "body": "earth",
+      "centreLonLat": [-118.253, 34.05],
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors, Microsoft Global ML Building Footprints and USGS Lidar, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [-118.3, 34.02, -118.2, 34.09],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "miami-overture",
+      "title": "Bâtiments de Miami, Overture Maps",
+      "body": "earth",
+      "centreLonLat": [-80.192, 25.772],
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors, Microsoft Global ML Building Footprints and USGS Lidar, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [-80.23, 25.75, -80.12, 25.81],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "seattle-overture",
+      "title": "Bâtiments de Seattle, Overture Maps",
+      "body": "earth",
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors, Esri Community Maps contributors (CC BY 4.0), Microsoft Global ML Building Footprints and USGS Lidar, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [-122.37, 47.57, -122.29, 47.65],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "lasvegas-overture",
+      "title": "Bâtiments de Las Vegas, Overture Maps",
+      "body": "earth",
+      "centreLonLat": [-115.172, 36.115],
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [-115.21, 36.08, -115.11, 36.18],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "saopaulo-overture",
+      "title": "Bâtiments de São Paulo, Overture Maps",
+      "body": "earth",
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors, Google Open Buildings (CC BY 4.0) and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [-46.7, -23.61, -46.6, -23.53],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "warsaw-overture",
+      "title": "Bâtiments de Varsovie, Overture Maps",
+      "body": "earth",
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors, Esri Community Maps contributors (CC BY 4.0) and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [20.96, 52.2, 21.06, 52.27],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "stockholm-overture",
+      "title": "Bâtiments de Stockholm, Overture Maps",
+      "body": "earth",
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [18.02, 59.3, 18.12, 59.35],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "prague-overture",
+      "title": "Bâtiments de Prague, Overture Maps",
+      "body": "earth",
+      "centreLonLat": [14.415, 50.087],
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [14.37, 50.05, 14.47, 50.11],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": {
+          "lidar": "measured",
+          "tagged": "unspecified",
+          "floors": "derivedFromFloors",
+          "none": "absent"
+        },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
+      "id": "oslo-overture",
+      "title": "Bâtiments de Oslo, Overture Maps",
+      "body": "earth",
+      "source": {
+        "kind": "overture-parquet",
+        "name": "Overture Maps Foundation, thème buildings",
+        "dataset": "overture buildings",
+        "release": "2026-12-16.0",
+        "license": "Open Database License 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "bboxLonLat": [10.69, 59.89, 10.8, 59.94],
       "zoom": 14,
       "height": {
         "field": "hauteur",
