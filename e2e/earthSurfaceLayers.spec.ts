@@ -146,3 +146,33 @@ test('les aurores du moment : montrées au présent, indisponibles à une autre 
   expect(reads).toBe(1);
   expect(errors).toEqual([]);
 });
+
+test('les marées : calculées pour la date de la scène, indisponibles hors de leur période', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await blockExternalNetwork(page);
+  const files: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/assets/tides/')) files.push(request.url());
+  });
+  await open(page, '?date=2035-03-01T06%3A00%3A00Z');
+  expect(files).toEqual([]);
+  await check(page, 'tides');
+  const badge = item(page, 'tides').locator('.wl-source');
+  await expect(badge).toContainText('EOT20', { timeout: 30_000 });
+  await expect(badge).toContainText('2035-03-01');
+  await expect(badge).toContainText('predicted');
+  await expect(item(page, 'tides').locator('.wl-detail')).toContainText(
+    '1.5 m'
+  );
+  expect(files).toHaveLength(1);
+
+  // Une carte de température prend la même sphère : elle éteint la marée.
+  await check(page, 'thermal');
+  await expect(item(page, 'tides').locator('input')).not.toBeChecked();
+
+  await open(page, '?date=1850-03-01T06%3A00%3A00Z');
+  await check(page, 'tides');
+  await expect(badge).toContainText('unavailable', { timeout: 30_000 });
+});

@@ -484,7 +484,7 @@ export const es: Record<MessageKey, string> = {
   'weather.title': 'Capas meteorológicas',
   'weather.group.sky': 'Nubes, lluvia y viento',
   'weather.group.air': 'Temperatura, presión y humedad',
-  'weather.group.ground': 'Tierras, hielos y fuegos',
+  'weather.group.ground': 'Tierras, mares y fuegos',
   'weather.group.space': 'Meteorología espacial',
   'weather.trigger.aria': 'Capas meteorológicas',
   'weather.inspect.toggle': 'Inspeccionar un punto',
@@ -570,12 +570,16 @@ export const es: Record<MessageKey, string> = {
   'weather.seaIce': 'Hielo marino del día (GHRSST)',
   'weather.seaIce.note':
     'Parte del mar cubierta de hielo, análisis diario construido a partir de mediciones de satélites. Valor de la NASA, pintado de azul pálido por Galaxy.',
+  'weather.tides': 'Mareas (calculadas)',
+  'weather.tides.note':
+    'Altura de la marea respecto al nivel medio del mar, calculada para la hora de la escena a partir del modelo EOT20, obtenido de mediciones de satélites. Azul: pleamar; ocre: bajamar. Acelere el tiempo: las ondas giran alrededor de puntos donde el mar casi no se mueve. Sin viento, ni presión, ni detalle de los puertos: no sirve para navegar.',
   'weather.fires': 'Fuegos del día (NASA)',
   'weather.fires.note':
     'Puntos calientes detectados por satélite durante la jornada, de día y de noche: incendios y quemas agrícolas, pero también volcanes y antorchas de gas. Cada punto se dibuja mucho más grande que el propio fuego.',
   'weather.citations.vegetation': 'Vegetación',
   'weather.citations.snow': 'Nieve',
   'weather.citations.seaIce': 'Hielo marino',
+  'weather.citations.tides': 'Mareas',
   'weather.citations.fires': 'Fuegos',
   'weather.aurora': 'Auroras del momento (NOAA)',
   'weather.aurora.note':

@@ -8380,6 +8380,32 @@ Gardes : `src/core/earthSurfaceSources.test.ts`, `src/core/gibsShares.test.ts`,
 `src/core/aurora.test.ts`, `src/components/celestial/AuroraShell.test.ts`,
 `src/config/weatherAttribution.test.ts` (un DOI par image demandée), `e2e/earthSurfaceLayers.spec.ts`.
 
+### Les marées, calculées pour n'importe quelle date (lot 7, 2026-12-30)
+
+La couche `tides` (`ui/tideLayer.ts`, éteinte au départ, même morceau que les couches satellite) lit UN
+fichier livré avec l'application, puis calcule tout elle-même (`core/tides.ts`, pur).
+
+- **La source** : EOT20 (DGFI-TUM, CC BY 4.0), l'amplitude et le retard de chaque onde mesurés par
+  altimétrie. `pnpm tides:generate` (Python avec `h5py` et `numpy`, 1,2 Go gardés dans `.cache/tide/`)
+  garde huit ondes, moyenne en COMPLEXE par case d'un demi-degré, et range chaque composante sur un
+  octet en racine carrée. Tout ce que le fichier contient est dans `src/config/tideModel.json`.
+- **Au-delà de 66 degrés**, EOT20 recopie un autre modèle (FES2014b) : on s'arrête à 66.
+- **Des estuaires absurdes** : le modèle donne 31 m d'onde solaire S2 dans le Saint-Laurent et à
+  l'embouchure de l'Amazone. La règle qui les écarte (`implausible`) compare les ondes solaires aux
+  ondes lunaires, sans liste de lieux.
+- **Le calcul** : hauteur = somme des ondes, angle pris des longitudes moyennes de la Lune et du Soleil
+  (Meeus), corrections de nœud sur 18,6 ans (Schureman). Ces corrections sont publiées pour notre
+  époque : hors de 1900 à 2100 le badge dit « indisponible » et rien n'est dessiné.
+- **Ce qui le prouve** : les prédictions officielles de la NOAA, qui n'ont servi à rien d'autre. Deux
+  semaines de 2009 et de 2026 : 1 à 6 cm d'écart en haute mer (Bermudes, Honolulu, Wake, Midway, San
+  Juan, Pago Pago), 13 à 40 cm près des côtes à forte marée (San Francisco, Chatham, Eastport). La
+  couche dit donc qu'elle est la marée du LARGE, et qu'elle ne sert pas à naviguer.
+- **Le rythme** : un pas de dix minutes de scène, quatre cartes par seconde au plus, sur la sphère
+  `thermal` que se partagent les cartes de couleurs, donc exclusive avec elles.
+
+Gardes : `src/core/tides.test.ts` (trois stations de la NOAA en 2035, plus fortes marées du globe, terre
+et hautes latitudes muettes, orientation de la carte), `e2e/earthSurfaceLayers.spec.ts`.
+
 ## Les préréglages d'affichage (lot 59, 2026-10-19)
 
 Un préréglage règle d'un coup le tableau « Dans la scène » des Réglages (étiquette, objet, orbite

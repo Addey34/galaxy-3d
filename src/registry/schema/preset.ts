@@ -69,6 +69,7 @@ export const PRESET_WEATHER_LAYERS = [
   'snow',
   'thermal',
   'thermal-model',
+  'tides',
   'vegetation',
   'wind',
 ] as const;

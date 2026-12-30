@@ -359,6 +359,7 @@ function wireChrome(): {
       lazyObservedWeatherLayer(api, 'vegetation'),
       lazyObservedWeatherLayer(api, 'snow'),
       lazyObservedWeatherLayer(api, 'sea-ice'),
+      lazyObservedWeatherLayer(api, 'tides'),
       lazyObservedWeatherLayer(api, 'fires'),
       lazyObservedWeatherLayer(api, 'aurora'),
     ].filter((layer): layer is WeatherLayerHandle => layer !== null);
@@ -380,6 +381,7 @@ function wireChrome(): {
             'thermal-model',
             'pressure-model',
             'humidity-model',
+            'tides',
           ],
           // Deux cartes de couleurs pleines superposées ne se lisent plus. La température de la mer
           // n'en est pas : elle ne peint que l'eau, la végétation que la terre.

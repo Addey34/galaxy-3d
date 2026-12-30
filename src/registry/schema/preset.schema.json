@@ -221,6 +221,7 @@
               "snow",
               "thermal",
               "thermal-model",
+              "tides",
               "vegetation",
               "wind"
             ]
@@ -245,6 +246,7 @@
               "snow",
               "thermal",
               "thermal-model",
+              "tides",
               "vegetation",
               "wind"
             ]

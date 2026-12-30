@@ -14,6 +14,7 @@ import {
 import { setupPrecipLayer } from './precipLayer';
 import { setupSeaTemperatureLayer } from './seaTemperatureLayer';
 import { setupThermalLayer } from './thermalLayer';
+import { setupTideLayer } from './tideLayer';
 
 const SETUPS: Record<string, (api: PublicAPI) => WeatherLayerHandle | null> = {
   precip: setupPrecipLayer,
@@ -22,6 +23,7 @@ const SETUPS: Record<string, (api: PublicAPI) => WeatherLayerHandle | null> = {
   vegetation: setupVegetationLayer,
   snow: setupSnowLayer,
   'sea-ice': setupSeaIceLayer,
+  tides: setupTideLayer,
   fires: setupFireLayer,
   aurora: setupAuroraLayer,
 };

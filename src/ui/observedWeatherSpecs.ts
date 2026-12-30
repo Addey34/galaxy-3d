@@ -25,7 +25,7 @@ export interface ObservedWeatherSpec {
   readonly enabled: boolean;
   /** Le réglage qui l'allume au démarrage : une couche allumée ne peut PAS être différée. */
   readonly initial: boolean;
-  /** `model` pour l'aurore : une prévision, rangée ici parce que son code voyage dans le même morceau. */
+  /** `model` pour l'aurore et la marée : des calculs, rangés ici parce que leur code voyage dans le même morceau. */
   readonly family: 'observed' | 'model';
 }
 
@@ -75,6 +75,14 @@ export const OBSERVED_WEATHER_SPECS: readonly ObservedWeatherSpec[] = [
     family: 'observed',
     labelKey: 'weather.seaIce',
     noteKey: 'weather.seaIce.note',
+    enabled: true,
+    initial: false,
+  },
+  {
+    id: 'tides',
+    family: 'model',
+    labelKey: 'weather.tides',
+    noteKey: 'weather.tides.note',
     enabled: true,
     initial: false,
   },

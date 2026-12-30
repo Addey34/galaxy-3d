@@ -76,6 +76,7 @@ const GROUND_MAPS = [
   'vegetation',
   'snow',
   'sea-ice',
+  'tides',
   'fires',
 ];
 

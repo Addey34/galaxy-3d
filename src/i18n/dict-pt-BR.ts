@@ -479,7 +479,7 @@ export const ptBR: Record<MessageKey, string> = {
   'weather.title': 'Camadas meteorológicas',
   'weather.group.sky': 'Nuvens, chuva e vento',
   'weather.group.air': 'Temperatura, pressão e umidade',
-  'weather.group.ground': 'Terras, gelo e fogo',
+  'weather.group.ground': 'Terras, mares e fogo',
   'weather.group.space': 'Clima espacial',
   'weather.trigger.aria': 'Camadas meteorológicas',
   'weather.inspect.toggle': 'Inspecionar um ponto',
@@ -564,12 +564,16 @@ export const ptBR: Record<MessageKey, string> = {
   'weather.seaIce': 'Gelo marinho do dia (GHRSST)',
   'weather.seaIce.note':
     'Parte do mar coberta de gelo, análise diária construída a partir de medições de satélites. Valor da NASA, pintado de azul-claro pelo Galaxy.',
+  'weather.tides': 'Marés (calculadas)',
+  'weather.tides.note':
+    'Altura da maré em relação ao nível médio do mar, calculada para a hora da cena a partir do modelo EOT20, obtido de medições de satélites. Azul: maré alta; ocre: maré baixa. Acelere o tempo: as ondas giram em torno de pontos onde o mar quase não se move. Sem vento, nem pressão, nem detalhe dos portos: não use para navegar.',
   'weather.fires': 'Focos de fogo do dia (NASA)',
   'weather.fires.note':
     'Pontos quentes detectados por satélite durante o dia e a noite: incêndios e queimadas, mas também vulcões e queimadores de gás. Cada ponto é desenhado muito maior que o próprio fogo.',
   'weather.citations.vegetation': 'Vegetação',
   'weather.citations.snow': 'Neve',
   'weather.citations.seaIce': 'Gelo marinho',
+  'weather.citations.tides': 'Marés',
   'weather.citations.fires': 'Fogo',
   'weather.aurora': 'Auroras do momento (NOAA)',
   'weather.aurora.note':

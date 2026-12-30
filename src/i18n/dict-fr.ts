@@ -473,7 +473,7 @@ export const fr: Record<MessageKey, string> = {
   'weather.title': 'Couches météo',
   'weather.group.sky': 'Nuages, pluie et vent',
   'weather.group.air': 'Température, pression et humidité',
-  'weather.group.ground': 'Terres, glaces et feux',
+  'weather.group.ground': 'Terres, mers et feux',
   'weather.group.space': 'Météo de l’espace',
   'weather.trigger.aria': 'Couches météo',
   'weather.inspect.toggle': 'Inspecter un point',
@@ -559,12 +559,16 @@ export const fr: Record<MessageKey, string> = {
   'weather.seaIce': 'Banquise du jour (GHRSST)',
   'weather.seaIce.note':
     'Part de la mer couverte de glace, analyse quotidienne construite à partir de mesures de satellites. Valeur de la NASA, peinte en bleu pâle par Galaxy.',
+  'weather.tides': 'Marées (calculées)',
+  'weather.tides.note':
+    'Hauteur de la marée par rapport au niveau moyen de la mer, calculée pour l’heure de la scène à partir du modèle EOT20, tiré de mesures de satellites. Bleu : mer haute ; ocre : mer basse. Accélérez le temps : les ondes tournent autour de points où la mer ne bouge presque pas. Ni vent, ni pression, ni détail des ports : ne pas s’en servir pour naviguer.',
   'weather.fires': 'Feux du jour (NASA)',
   'weather.fires.note':
     'Points chauds détectés par satellite dans la journée, de jour et de nuit : incendies et brûlis, mais aussi volcans et torchères de gaz. Chaque point est dessiné bien plus grand que le feu lui-même.',
   'weather.citations.vegetation': 'Végétation',
   'weather.citations.snow': 'Neige',
   'weather.citations.seaIce': 'Banquise',
+  'weather.citations.tides': 'Marées',
   'weather.citations.fires': 'Feux',
   'weather.aurora': 'Aurores du moment (NOAA)',
   'weather.aurora.note':

@@ -493,7 +493,7 @@ export const en = {
   'weather.title': 'Weather layers',
   'weather.group.sky': 'Clouds, rain and wind',
   'weather.group.air': 'Temperature, pressure and humidity',
-  'weather.group.ground': 'Land, ice and fire',
+  'weather.group.ground': 'Land, seas and fire',
   'weather.group.space': 'Space weather',
   'weather.trigger.aria': 'Weather layers',
   'weather.inspect.toggle': 'Inspect a point',
@@ -578,12 +578,16 @@ export const en = {
   'weather.seaIce': 'Sea ice of the day (GHRSST)',
   'weather.seaIce.note':
     'Share of the sea covered by ice, daily analysis from satellite measurements. NASA value, painted in pale blue by Galaxy.',
+  'weather.tides': 'Tides (calculated)',
+  'weather.tides.note':
+    'Height of the tide relative to mean sea level, calculated for the time of the scene from the EOT20 model, derived from satellite measurements. Blue: high water; ochre: low water. Speed up time: the waves turn around points where the sea hardly moves. No wind, no pressure, no harbour detail: not for navigation.',
   'weather.fires': 'Fires of the day (NASA)',
   'weather.fires.note':
     'Hot spots detected by satellite over the day, by day and by night: wildfires and field burning, but also volcanoes and gas flares. Each dot is drawn much larger than the fire itself.',
   'weather.citations.vegetation': 'Vegetation',
   'weather.citations.snow': 'Snow',
   'weather.citations.seaIce': 'Sea ice',
+  'weather.citations.tides': 'Tides',
   'weather.citations.fires': 'Fires',
   'weather.aurora': 'Aurora right now (NOAA)',
   'weather.aurora.note':

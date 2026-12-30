@@ -719,6 +719,15 @@ ESA for Gaia DR3 (Gaia Collaboration, *Astronomy & Astrophysics* 674, 2023,
   data on single levels from 1940 to present*, ECMWF, doi:10.24381/cds.adbb2d47. Generated using
   Copernicus Climate Change Service information.
 
+**Tides** (`public/assets/tides/eot20.bin`). An adaptation of EOT20, a global empirical ocean tide
+model by Hart-Davis, Dettmering, Sulzbach, Thomas, Schwatke and Seitz (2021), DGFI-TUM, published on
+SEANOE (<https://doi.org/10.17882/79489>), licensed under CC BY 4.0
+(<https://creativecommons.org/licenses/by/4.0/>, read on 2026-12-30); reference paper: Earth System
+Science Data 13, 3869-3884 (<https://doi.org/10.5194/essd-13-3869-2021>). Changes made by
+`scripts/tides-eot20.py`: eight of the seventeen constituents, averaged on half-degree cells between
+66 degrees south and north, values rounded to one byte, and a few estuary points with implausible
+solar constituents left out.
+
 **Meteor showers.** The radiants come from the IAU Meteor Data Center, established meteor showers
 (<https://www.ta3.sk/IAUC22DB/MDC2022/index.php>, file `streamestablisheddata2026.txt`, last
 updated by the Data Center on 2026-10-23, read on 2026-11-03; SHA-256 sealed in

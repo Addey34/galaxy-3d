@@ -52,7 +52,7 @@ test('desktop weather defaults are explicit and satellite-first', async ({
   await openWeatherPanel(page);
 
   // Quinze depuis le 2026-12-30 : végétation, neige, banquise, feux et aurores (lot 7).
-  await expect(page.locator('#weather-layers .wl-item')).toHaveCount(15);
+  await expect(page.locator('#weather-layers .wl-item')).toHaveCount(16);
   await expect(
     weatherRow(page, 'Wind (model)').locator('input')
   ).not.toBeChecked();
@@ -214,7 +214,7 @@ test.describe('mobile weather defaults', () => {
     await openWeatherPanel(page);
 
     // Quinze depuis le 2026-12-30 : végétation, neige, banquise, feux et aurores (lot 7).
-    await expect(page.locator('#weather-layers .wl-item')).toHaveCount(15);
+    await expect(page.locator('#weather-layers .wl-item')).toHaveCount(16);
     await expect(
       weatherRow(page, 'Wind (model)').locator('input')
     ).not.toBeChecked();
