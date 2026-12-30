@@ -526,6 +526,11 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.landing.noImage':
     'Pas d’image fine en ce point précis : c’est la carte générale de ce monde que vous voyez.',
   'bi.landing.position': 'Position',
+  'bi.impact.label': 'Sites d’atterrissage et d’impact',
+  'bi.impact.hint':
+    'Où des engins se sont écrasés, exprès ou non, dans l’ordre des dates. LRO a photographié leurs cratères, sauf celui de LCROSS, tombée dans une ombre où aucun appareil ne voit.',
+  'bi.impact.image':
+    'À cet endroit, l’image du sol descend à {metres} m par pixel. Le bandeau de la source donne sa date, qui n’est pas celle de l’impact.',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

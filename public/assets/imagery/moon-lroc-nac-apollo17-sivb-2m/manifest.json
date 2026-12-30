@@ -1,0 +1,136 @@
+{
+  "id": "moon-lroc-nac-apollo17-sivb-2m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/A17SIVB/NAC_DTM_A17SIVB_M144701329_2M.IMG",
+    "bytes": 72880962,
+    "sha256": "4e3825354244f8e5df626db4a36ab35c00470e3e79f5732ce0de9688255ba724",
+    "width": 2541,
+    "height": 14340,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_A17SIVB_M144701329_2M",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-10T07:20:22",
+    "productWidth": 2541,
+    "productHeight": 14340,
+    "pixelsPerDegree": 15161.67521207,
+    "standardParallel": -4,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 1.0376828285529882e-9,
+      "MINIMUM_LATITUDE": 1.1176570779980466e-10,
+      "WESTERNMOST_LONGITUDE": 0.000030166274370913015,
+      "EASTERNMOST_LONGITUDE": -0.000022436267897774087
+    }
+  },
+  "region": {
+    "bbox": [
+      -12.65625,
+      -4.921875,
+      -11.953125,
+      -3.515625
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1320,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 53.522,
+      "regionMean": 0.0405457,
+      "samples": 19918,
+      "correlation": 0.685,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 35160439,
+      "nullSamples": 1277501,
+      "meanReflectance": 0.040545092738151114,
+      "maxReflectance": 0.12060301750898361,
+      "clippedHighFraction": 0,
+      "zeroFraction": 8.532316675568242e-8
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 8,
+        "skipped": 0,
+        "filled": 8
+      },
+      "10": {
+        "written": 12,
+        "skipped": 0,
+        "filled": 12
+      },
+      "11": {
+        "written": 36,
+        "skipped": 0,
+        "filled": 26
+      },
+      "12": {
+        "written": 115,
+        "skipped": 0,
+        "filled": 52
+      },
+      "13": {
+        "written": 352,
+        "skipped": 0,
+        "filled": 100
+      },
+      "14": {
+        "written": 1392,
+        "skipped": 0,
+        "filled": 202
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 267,
+        "column": 476
+      },
+      {
+        "level": 14,
+        "row": 8575,
+        "column": 15263
+      }
+    ],
+    "provenance": {
+      "site": "Apollo 17 S-IVB impact site",
+      "imageStart": "2010-11-18T06:34:21",
+      "imageStop": "2010-11-18T06:34:39"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 14,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "f03ac79daf62",
+  "tileCount": 1915,
+  "totalBytes": 6607335
+}

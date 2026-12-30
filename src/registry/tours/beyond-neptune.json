@@ -1,0 +1,120 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "beyond-neptune",
+  "title": {
+    "en": "Beyond Neptune: five worlds glimpsed from afar",
+    "fr": "Au-delà de Neptune : cinq mondes entrevus de loin",
+    "es": "Más allá de Neptuno: cinco mundos entrevistos de lejos",
+    "pt-BR": "Além de Netuno: cinco mundos vislumbrados de longe"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-31T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "huya",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Huya, about 410 km wide, 29.4 times farther from the Sun than we are. It is a world from beyond Neptune, and yet today it is closer to the Sun than Neptune is: its orbit is stretched. It was found from Venezuela in 2000, and bears the name of the rain god of the Wayuu people.",
+        "fr": "Huya, environ 410 km de large, 29,4 fois plus loin du Soleil que nous. C’est un monde d’au-delà de Neptune, et pourtant il est aujourd’hui plus près du Soleil que Neptune : son orbite est étirée. Il a été trouvé depuis le Venezuela en 2000 et porte le nom du dieu de la pluie du peuple wayuu.",
+        "es": "Huya, de unos 410 km de ancho, 29,4 veces más lejos del Sol que nosotros. Es un mundo de más allá de Neptuno y, sin embargo, hoy está más cerca del Sol que Neptuno: su órbita es alargada. Se halló desde Venezuela en 2000 y lleva el nombre del dios de la lluvia del pueblo wayuu.",
+        "pt-BR": "Huya, com cerca de 410 km de largura, 29,4 vezes mais longe do Sol do que nós. É um mundo de além de Netuno e, no entanto, hoje está mais perto do Sol do que Netuno: a sua órbita é esticada. Foi achado da Venezuela em 2000 e leva o nome do deus da chuva do povo wayuu."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "huya",
+      "from": "huya-moon",
+      "distanceRadii": 9.2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Huya at its true size in the sky of its moon, about 1,900 km away: 24 times wider than the full Moon in ours. This moon is half as wide as Huya and goes around it in three and a half days. Hubble found it in 2012. It still has no name, only a number.",
+        "fr": "Huya à sa vraie taille dans le ciel de sa lune, à environ 1 900 km : 24 fois plus large que la pleine Lune dans le nôtre. Cette lune est moitié moins large que Huya et en fait le tour en trois jours et demi. Hubble l’a trouvée en 2012. Elle n’a pas encore de nom, seulement un numéro.",
+        "es": "Huya a su tamaño real en el cielo de su luna, a unos 1 900 km: 24 veces más ancho que la luna llena en el nuestro. Esta luna mide la mitad que Huya y da la vuelta en tres días y medio. El Hubble la halló en 2012. Todavía no tiene nombre, solo un número.",
+        "pt-BR": "Huya em seu tamanho verdadeiro no céu de sua lua, a cerca de 1.900 km: 24 vezes mais largo do que a lua cheia no nosso. Esta lua tem a metade da largura de Huya e dá a volta em três dias e meio. O Hubble a achou em 2012. Ela ainda não tem nome, só um número."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "achlys",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Achlys, about 770 km on average, stretched like an egg. In 2014 it passed in front of a star, and for a moment its shadow fell on the Earth. By timing when the star went out and came back, astronomers traced its edge and found a notch: perhaps a chasm more than 8 km deep.",
+        "fr": "Achlys, environ 770 km en moyenne, étiré comme un œuf. En 2014, il est passé devant une étoile, et pendant un instant son ombre est tombée sur la Terre. En chronométrant l’étoile qui s’éteint puis se rallume, les astronomes ont tracé son bord et y ont trouvé une entaille : peut-être un gouffre de plus de 8 km de profondeur.",
+        "es": "Achlys, de unos 770 km de media, alargado como un huevo. En 2014 pasó delante de una estrella, y por un momento su sombra cayó sobre la Tierra. Cronometrando cuándo la estrella se apaga y vuelve a encenderse, los astrónomos trazaron su borde y hallaron una muesca: quizá un abismo de más de 8 km de profundidad.",
+        "pt-BR": "Achlys, com cerca de 770 km em média, esticado como um ovo. Em 2014, ele passou na frente de uma estrela, e por um instante a sua sombra caiu sobre a Terra. Cronometrando quando a estrela se apaga e volta a brilhar, os astrônomos traçaram a sua borda e acharam um entalhe: talvez um abismo com mais de 8 km de profundidade."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mani",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Máni, about 800 km: one of the largest worlds out there that is not called a dwarf planet. In August 2020, dozens of telescopes watched it hide a star. Its edge appeared, with a hollow 320 km long and 45 km deep. Long known only as 2002 MS4, it now has the name of the Moon in the Norse tales.",
+        "fr": "Máni, environ 800 km : l’un des plus grands mondes de là-bas qu’on n’appelle pas planète naine. En août 2020, des dizaines de télescopes l’ont regardé cacher une étoile. Son bord est apparu, avec un creux de 320 km de long et de 45 km de profondeur. Longtemps connu sous le seul nom de 2002 MS4, il porte maintenant celui de la Lune dans les récits nordiques.",
+        "es": "Máni, de unos 800 km: uno de los mundos más grandes de allí que no se llama planeta enano. En agosto de 2020, decenas de telescopios lo vieron ocultar una estrella. Apareció su borde, con un hueco de 320 km de largo y 45 km de profundidad. Conocido mucho tiempo solo como 2002 MS4, ahora lleva el nombre de la Luna en los relatos nórdicos.",
+        "pt-BR": "Máni, com cerca de 800 km: um dos maiores mundos de lá que não é chamado de planeta anão. Em agosto de 2020, dezenas de telescópios o viram esconder uma estrela. A sua borda apareceu, com uma depressão de 320 km de comprimento e 45 km de profundidade. Conhecido por muito tempo só como 2002 MS4, ele agora leva o nome da Lua nas histórias nórdicas."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "gkunhomdima",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Gǃkúnǁʼhòmdímà, about 630 km, with a moon, Gǃòʼé ǃHú, some 6,000 km away. In the stories of the San people, in southern Africa, this girl defends her own with magic, and her moon is the horn she uses. The odd signs in the names stand for clicks of the tongue. In the search box, plain letters are enough.",
+        "fr": "Gǃkúnǁʼhòmdímà, environ 630 km, avec une lune, Gǃòʼé ǃHú, à quelque 6 000 km. Dans les récits du peuple san, en Afrique australe, cette jeune fille défend les siens par la magie, et sa lune est la corne dont elle se sert. Les signes étranges des noms notent des clics de la langue. Dans la recherche, des lettres ordinaires suffisent.",
+        "es": "Gǃkúnǁʼhòmdímà, de unos 630 km, con una luna, Gǃòʼé ǃHú, a unos 6 000 km. En los relatos del pueblo san, en el sur de África, esta joven defiende a los suyos con magia, y su luna es el cuerno que usa. Los signos extraños de los nombres representan chasquidos de la lengua. En el buscador bastan letras corrientes.",
+        "pt-BR": "Gǃkúnǁʼhòmdímà, com cerca de 630 km, com uma lua, Gǃòʼé ǃHú, a uns 6.000 km. Nas histórias do povo san, no sul da África, esta jovem defende os seus com magia, e a sua lua é o chifre que ela usa. Os sinais estranhos dos nomes representam cliques da língua. Na busca, letras comuns bastam."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "leleakuhonua",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Leleākūhonua, about 220 km, 75.4 times farther from the Sun than we are: sunlight takes more than ten hours to get there. And it is still coming closer, until 2078. After that it will leave for the depths, about thirty times farther out, and one lap takes it more than thirty thousand years. The last time it was here, people were painting on cave walls.",
+        "fr": "Leleākūhonua, environ 220 km, 75,4 fois plus loin du Soleil que nous : la lumière du Soleil met plus de dix heures à l’atteindre. Et il s’approche encore, jusqu’en 2078. Il repartira ensuite vers les profondeurs, environ trente fois plus loin, et un tour lui prend plus de trente mille ans. À son dernier passage, des humains peignaient sur les murs des grottes.",
+        "es": "Leleākūhonua, de unos 220 km, 75,4 veces más lejos del Sol que nosotros: la luz del Sol tarda más de diez horas en llegar. Y todavía se acerca, hasta 2078. Después volverá a las profundidades, unas treinta veces más lejos, y una vuelta le lleva más de treinta mil años. La última vez que pasó por aquí, había gente pintando en las paredes de las cuevas.",
+        "pt-BR": "Leleākūhonua, com cerca de 220 km, 75,4 vezes mais longe do Sol do que nós: a luz do Sol leva mais de dez horas para chegar lá. E ele ainda se aproxima, até 2078. Depois voltará para as profundezas, umas trinta vezes mais longe, e uma volta lhe toma mais de trinta mil anos. Na última vez em que passou por aqui, havia gente pintando nas paredes das cavernas."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances are those of 31 December 2026. No probe has been near these worlds, and no image shows their ground: each has one plain colour. The egg shape of Achlys, its notch and the hollow of Máni are told, not drawn. The orbits of the two moons come from a few sightings: their place today is roughly right, no more.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances sont celles du 31 décembre 2026. Aucune sonde ne s’est approchée de ces mondes, et aucune image ne montre leur sol : chacun a une seule teinte unie. La forme d’œuf d’Achlys, son entaille et le creux de Máni sont racontés, pas dessinés. Les orbites des deux lunes viennent de quelques observations : leur place d’aujourd’hui est à peu près juste, pas plus.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias son las del 31 de diciembre de 2026. Ninguna sonda se ha acercado a estos mundos, y ninguna imagen muestra su suelo: cada uno tiene un solo color uniforme. La forma de huevo de Achlys, su muesca y el hueco de Máni se cuentan, no se dibujan. Las órbitas de las dos lunas vienen de unas pocas observaciones: su lugar de hoy es más o menos correcto, nada más.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias são as de 31 de dezembro de 2026. Nenhuma sonda chegou perto destes mundos, e nenhuma imagem mostra o seu solo: cada um tem uma só cor lisa. A forma de ovo de Achlys, o seu entalhe e a depressão de Máni são contados, não desenhados. As órbitas das duas luas vêm de poucas observações: o lugar delas hoje está mais ou menos certo, nada além disso."
+      }
+    }
+  ]
+}

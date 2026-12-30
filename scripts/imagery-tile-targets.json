@@ -5272,6 +5272,260 @@
         ],
         "verified": "2026-12-30"
       }
+    },
+    "moon-lroc-nac-apollo13-sivb-2m": {
+      "body": "moon",
+      "region": true,
+      "publication": "lunar-impacts-004",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/A13SIVB/NAC_DTM_A13SIVB_M160132488_2M.IMG",
+        "bytes": 70941280,
+        "sha256": "bbd511fbab6a0fbb59fe9db4d7be401cb204553309e1c17c55f49c0210c6dd65",
+        "productId": "NAC_DTM_A13SIVB_M160132488_2M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "dnPerUnit": 1169.2,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 13 S-IVB impact site",
+        "imageStart": "2011-05-15T21:00:20",
+        "imageStop": "2011-05-15T21:00:38"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 60.907,
+        "regionMean": 0.0520917,
+        "samples": 18972,
+        "correlation": 0.576,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 13 S-IVB impact site, 2 m (NAC_DTM_A13SIVB_M160132488_2M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2011-05-15T21:00:20Z",
+            "2011-05-15T21:00:38Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_A13SIVB_M160132488_2M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/A13SIVB/NAC_DTM_A13SIVB_M160132488_2M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "moon-lroc-nac-apollo15-sivb-5m": {
+      "body": "moon",
+      "region": true,
+      "publication": "lunar-impacts-004",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/A15SIVB/NAC_DTM_A15SIVB_M1114255849_5M.IMG",
+        "bytes": 46516500,
+        "sha256": "91817931af558b7456c4c7b8986e4db1be04bbbce9879f89c63dbca290b0862b",
+        "productId": "NAC_DTM_A15SIVB_M1114255849_5M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dnPerUnit": 981.97,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 15 S-IVB impact site",
+        "imageStart": "2013-01-31T07:16:22",
+        "imageStop": "2013-01-31T07:16:57"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 51.624,
+        "regionMean": 0.052572,
+        "samples": 77197,
+        "correlation": 0.601,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 15 S-IVB impact site, 5 m (NAC_DTM_A15SIVB_M1114255849_5M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2013-01-31T07:16:22Z",
+            "2013-01-31T07:16:57Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_A15SIVB_M1114255849_5M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/A15SIVB/NAC_DTM_A15SIVB_M1114255849_5M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "moon-lroc-nac-apollo17-sivb-2m": {
+      "body": "moon",
+      "region": true,
+      "publication": "lunar-impacts-004",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/A17SIVB/NAC_DTM_A17SIVB_M144701329_2M.IMG",
+        "bytes": 72880962,
+        "sha256": "4e3825354244f8e5df626db4a36ab35c00470e3e79f5732ce0de9688255ba724",
+        "productId": "NAC_DTM_A17SIVB_M144701329_2M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "dnPerUnit": 1320,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Apollo 17 S-IVB impact site",
+        "imageStart": "2010-11-18T06:34:21",
+        "imageStop": "2010-11-18T06:34:39"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 53.522,
+        "regionMean": 0.0405457,
+        "samples": 19918,
+        "correlation": 0.685,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Apollo 17 S-IVB impact site, 2 m (NAC_DTM_A17SIVB_M144701329_2M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2010-11-18T06:34:21Z",
+            "2010-11-18T06:34:39Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_A17SIVB_M144701329_2M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/A17SIVB/NAC_DTM_A17SIVB_M144701329_2M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
+    },
+    "moon-lroc-nac-ranger9-2m": {
+      "body": "moon",
+      "region": true,
+      "publication": "lunar-impacts-004",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/RANGER9/NAC_DTM_RANGER9_M129302602_2M.IMG",
+        "bytes": 68162070,
+        "sha256": "6c72dfa5bbfbd76a884b53d9fa33846ea0dd0b2fe92200cf6c3ff96cd567387e",
+        "productId": "NAC_DTM_RANGER9_M129302602_2M",
+        "productVersion": "v1.9"
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "dnPerUnit": 1592,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Ranger 9 impact site",
+        "imageStart": "2010-05-24T01:08:55",
+        "imageStop": "2010-05-24T01:09:13"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 75.415,
+        "regionMean": 0.04737,
+        "samples": 18832,
+        "correlation": 0.415,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Ranger 9 impact site, 2 m (NAC_DTM_RANGER9_M129302602_2M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2010-05-24T01:08:55Z",
+            "2010-05-24T01:09:13Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_RANGER9_M129302602_2M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/RANGER9/NAC_DTM_RANGER9_M129302602_2M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-31"
+      }
     }
   }
 }

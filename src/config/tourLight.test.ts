@@ -8,7 +8,7 @@ import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import { DATED_ROTATION_BODIES, PUBLISHED_ROTATIONS } from './datedRotation';
 import { numberPattern, sceneDateAt } from './missionTestSupport';
-import { landingSitesOf } from './landingSites';
+import { impactSitesOf, landingSitesOf } from './landingSites';
 import { TOUR_SCRIPTS } from './tourScripts';
 
 /**
@@ -28,7 +28,9 @@ const placeOf = (body: string, name: string) =>
       readFileSync(resolve(`public/assets/gazetteer/${body}.json`), 'utf-8')
     ) as { name: string; lat: number; lon: number }[]
   ).find((n) => n.name === name) ??
-  landingSitesOf(body).find((site) => site.name === name)!;
+  [...landingSitesOf(body), ...impactSitesOf(body)].find(
+    (site) => site.name === name
+  )!;
 
 /** Le nord et le méridien origine d'un corps à la date, ou `null` si sa rotation n'est pas datée. */
 function frameOf(body: string, date: Date): [Vector3, Vector3] | null {

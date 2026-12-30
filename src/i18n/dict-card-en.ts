@@ -550,6 +550,11 @@ export const cardEn = {
   'bi.landing.noImage':
     'No fine image at this exact point: you are looking at the general map of this world.',
   'bi.landing.position': 'Position',
+  'bi.impact.label': 'Landing and impact sites',
+  'bi.impact.hint':
+    'Where spacecraft crashed, on purpose or not, in date order. LRO has photographed their craters, except LCROSS, which fell into a shadow no camera can see into.',
+  'bi.impact.image':
+    'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the impact date.',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

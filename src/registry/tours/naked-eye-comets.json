@@ -1,0 +1,129 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "naked-eye-comets",
+  "title": {
+    "en": "Five comets that made us look up",
+    "fr": "Cinq comètes qui ont fait lever les yeux",
+    "es": "Cinco cometas que nos hicieron mirar al cielo",
+    "pt-BR": "Cinco cometas que nos fizeram olhar para o céu"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1992-12-12T08:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "swift-tuttle",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 December 1992. Swift-Tuttle is at its closest to the Sun, 143 million km away. You know its dust: every August the Earth crosses it, and those are the Perseids, the shooting stars of summer nights in the north. Its heart, 26 km wide, is one of the largest that come near our orbit. Next visit in 2126.",
+        "fr": "12 décembre 1992. Swift-Tuttle est au plus près du Soleil, à 143 millions de km. Vous connaissez sa poussière : chaque mois d’août, la Terre la traverse, et ce sont les Perséides, les étoiles filantes des nuits d’été du nord. Son cœur, large de 26 km, est l’un des plus gros qui s’approchent de notre orbite. Prochaine visite en 2126.",
+        "es": "12 de diciembre de 1992. Swift-Tuttle está en su punto más cercano al Sol, a 143 millones de km. Usted conoce su polvo: cada agosto la Tierra lo atraviesa, y son las perseidas, las estrellas fugaces de las noches de verano del norte. Su corazón, de 26 km de ancho, es uno de los más grandes que se acercan a nuestra órbita. Próxima visita en 2126.",
+        "pt-BR": "12 de dezembro de 1992. O Swift-Tuttle está no ponto mais próximo do Sol, a 143 milhões de km. Você conhece a sua poeira: todo mês de agosto a Terra a atravessa, e são as Perseidas, as estrelas cadentes das noites de verão do norte. O seu coração, com 26 km de largura, é um dos maiores que se aproximam da nossa órbita. Próxima visita em 2126."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1996-03-25T07:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hyakutake",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 March 1996, 07:00 UTC. Hyakutake is only 15.2 million km from the Earth, and its tail stretches across the sky. A Japanese amateur, Yuji Hyakutake, found it with binoculars less than two months ago. The Ulysses probe will cross that tail more than 500 million km behind the head. It will not come back for tens of thousands of years.",
+        "fr": "25 mars 1996, 07:00 UTC. Hyakutake n’est qu’à 15,2 millions de km de la Terre, et sa queue traverse le ciel. Un amateur japonais, Yuji Hyakutake, l’a trouvée aux jumelles il y a moins de deux mois. La sonde Ulysse croisera cette queue à plus de 500 millions de km derrière la tête. Elle ne reviendra pas avant des dizaines de milliers d’années.",
+        "es": "25 de marzo de 1996, 07:00 UTC. Hyakutake está a solo 15,2 millones de km de la Tierra, y su cola cruza el cielo. Un aficionado japonés, Yuji Hyakutake, lo halló con prismáticos hace menos de dos meses. La sonda Ulysses cruzará esa cola a más de 500 millones de km por detrás de la cabeza. No volverá hasta dentro de decenas de miles de años.",
+        "pt-BR": "25 de março de 1996, 07:00 UTC. O Hyakutake está a apenas 15,2 milhões de km da Terra, e a sua cauda atravessa o céu. Um amador japonês, Yuji Hyakutake, o achou com binóculo há menos de dois meses. A sonda Ulysses vai cruzar essa cauda a mais de 500 milhões de km atrás da cabeça. Ele só voltará daqui a dezenas de milhares de anos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2007-10-24T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "holmes",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 October 2007. Holmes was an ordinary comet, already moving away from the Sun, 364 million km from it. In less than two days it becomes about half a million times brighter, and you can see it without any instrument. The cloud of dust it threw out will grow wider than the Sun. It had done the same in 1892. Nobody really knows why.",
+        "fr": "24 octobre 2007. Holmes était une comète ordinaire, qui s’éloignait déjà du Soleil, à 364 millions de km de lui. En moins de deux jours, elle devient environ un demi-million de fois plus brillante, et se voit sans aucun instrument. Le nuage de poussière qu’elle a jeté deviendra plus large que le Soleil. Elle avait fait de même en 1892. Personne ne sait vraiment pourquoi.",
+        "es": "24 de octubre de 2007. Holmes era un cometa corriente que ya se alejaba del Sol, a 364 millones de km de él. En menos de dos días se vuelve alrededor de medio millón de veces más brillante, y se ve sin ningún instrumento. La nube de polvo que lanzó llegará a ser más ancha que el Sol. Había hecho lo mismo en 1892. Nadie sabe realmente por qué.",
+        "pt-BR": "24 de outubro de 2007. O Holmes era um cometa comum que já se afastava do Sol, a 364 milhões de km dele. Em menos de dois dias, ele se torna cerca de meio milhão de vezes mais brilhante, e pode ser visto sem nenhum instrumento. A nuvem de poeira que ele lançou ficará mais larga do que o Sol. Ele tinha feito o mesmo em 1892. Ninguém sabe realmente por quê."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2020-07-23T01:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "neowise",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "23 July 2020, 01:00 UTC. NEOWISE, the bright comet of that summer, is at its closest to us: 103 million km. People all over the northern hemisphere have seen it with the naked eye. It bears the name of the NASA space telescope that found it in March. Three weeks ago it was inside the orbit of Mercury. Its next visit is more than six thousand years away.",
+        "fr": "23 juillet 2020, 01:00 UTC. NEOWISE, la comète brillante de cet été-là, est au plus près de nous : 103 millions de km. Dans tout l’hémisphère nord, on l’a vue à l’œil nu. Elle porte le nom du télescope spatial de la NASA qui l’a trouvée en mars. Il y a trois semaines, elle passait à l’intérieur de l’orbite de Mercure. Elle ne reviendra pas avant plus de six mille ans.",
+        "es": "23 de julio de 2020, 01:00 UTC. NEOWISE, el cometa brillante de aquel verano, está en su punto más cercano a nosotros: 103 millones de km. En todo el hemisferio norte se ha visto a simple vista. Lleva el nombre del telescopio espacial de la NASA que lo halló en marzo. Hace tres semanas estaba dentro de la órbita de Mercurio. No volverá hasta dentro de más de seis mil años.",
+        "pt-BR": "23 de julho de 2020, 01:00 UTC. O NEOWISE, o cometa brilhante daquele mês de julho, está no ponto mais próximo de nós: 103 milhões de km. Em todo o hemisfério norte, ele foi visto a olho nu. Ele leva o nome do telescópio espacial da NASA que o achou em março. Há três semanas, ele estava dentro da órbita de Mercúrio. Só voltará daqui a mais de seis mil anos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2031-05-20T23:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "tempel-tuttle",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 May 2031: a date to remember. Tempel-Tuttle, 3.6 km wide, returns to the Sun every 33 years. It leaves ribbons of fresh dust, and these make the Leonids, the shooting stars of November. When the Earth goes straight through one, as in 1833 and in 1966, thousands of meteors fall in an hour.",
+        "fr": "20 mai 2031 : une date à retenir. Tempel-Tuttle, 3,6 km de large, revient près du Soleil tous les 33 ans. Elle laisse des rubans de poussière fraîche, et ce sont les Léonides, les étoiles filantes de novembre. Quand la Terre en traverse un de plein fouet, comme en 1833 et en 1966, des milliers de météores tombent en une heure.",
+        "es": "20 de mayo de 2031: una fecha para recordar. Tempel-Tuttle, de 3,6 km de ancho, vuelve cerca del Sol cada 33 años. Deja cintas de polvo fresco, y de ahí salen las leónidas, las estrellas fugaces de noviembre. Cuando la Tierra atraviesa una de lleno, como en 1833 y en 1966, caen miles de meteoros en una hora.",
+        "pt-BR": "20 de maio de 2031: uma data para lembrar. O Tempel-Tuttle, com 3,6 km de largura, volta para perto do Sol a cada 33 anos. Ele deixa fitas de poeira fresca, e delas vêm as Leônidas, as estrelas cadentes de novembro. Quando a Terra atravessa uma delas em cheio, como em 1833 e em 1966, milhares de meteoros caem em uma hora."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the positions come from JPL Horizons; the return of 2031 is a forecast. No probe has photographed these five hearts: each is a plain ball of the right size. Galaxy does not draw the tails or the clouds of dust, which made them so beautiful.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les positions viennent de JPL Horizons ; le retour de 2031 est une prévision. Aucune sonde n’a photographié ces cinq noyaux : chacun est une boule unie de la bonne taille. Galaxy ne dessine ni les queues ni les nuages de poussière, qui les rendaient si belles.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las posiciones vienen de JPL Horizons; el regreso de 2031 es una previsión. Ninguna sonda ha fotografiado estos cinco núcleos: cada uno es una bola lisa del tamaño correcto. Galaxy no dibuja las colas ni las nubes de polvo, que los hacían tan hermosos.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as posições vêm do JPL Horizons; o retorno de 2031 é uma previsão. Nenhuma sonda fotografou estes cinco núcleos: cada um é uma bola lisa do tamanho certo. O Galaxy não desenha as caudas nem as nuvens de poeira, que os deixavam tão bonitos."
+      }
+    }
+  ]
+}

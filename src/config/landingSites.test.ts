@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 
 import type { NamedFeature } from '@/core/gazetteer';
 import {
+  IMPACT_FRAME_KM,
   LANDING_FRAME_KM,
+  impactSitesOf,
   LANDING_SITE_CODE,
   landingSitesOf,
   withLandingSites,
@@ -56,9 +58,11 @@ function finestImage(body: string, lat: number, lon: number): number | null {
   return metres.length ? Math.min(...metres) : null;
 }
 
-describe.each(BODIES)('sites d’atterrissage : %s', (body) => {
-  const sites = landingSitesOf(body);
-
+describe.each([
+  ['moon', 'atterrissages', landingSitesOf('moon')],
+  ['moon', 'impacts', impactSitesOf('moon')],
+  ['mars', 'atterrissages', landingSitesOf('mars')],
+] as const)('%s, %s', (body, _kind, sites) => {
   it('dans l’ordre des dates, sans doublon, dans les bornes', () => {
     expect(sites.length).toBeGreaterThan(5);
     expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
@@ -89,6 +93,22 @@ describe.each(BODIES)('sites d’atterrissage : %s', (body) => {
     expect(
       sites.filter((s) => names.has(s.name.toLowerCase())).map((s) => s.name)
     ).toEqual([]);
+  });
+});
+
+describe.each(BODIES)('%s : la liste des noms', (body) => {
+  const sites = [...landingSitesOf(body), ...impactSitesOf(body)];
+
+  it('aucun atterrissage ne porte le nom d’un impact', () => {
+    expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
+  });
+
+  it('un impact sous une image fine se cadre de plus près', () => {
+    const merged = withLandingSites(body, []);
+    for (const s of impactSitesOf(body))
+      expect(merged.find((f) => f.name === s.name)?.diameterKm, s.name).toBe(
+        s.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM
+      );
   });
 
   it('se glissent dans la liste des noms sans en casser l’ordre', () => {

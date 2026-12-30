@@ -49,7 +49,7 @@ test('Lune : un site d’atterrissage dans la nuit propose le prochain matin, et
   const block = page.locator('.bi-notable');
   await expect(block).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.bi-notable-label')).toContainText(
-    'Landing sites'
+    'Landing and impact sites'
   );
   // Replié d'abord : la liste est longue.
   await expect(block).not.toHaveAttribute('open', '');
@@ -65,6 +65,10 @@ test('Lune : un site d’atterrissage dans la nuit propose le prochain matin, et
     /^https:\/\/nssdc\.gsfc\.nasa\.gov\//
   );
   await expect(page.locator('.bi-notable-night')).toBeVisible();
+  // Les points d'impact suivent, dans leur propre liste.
+  await expect(
+    page.locator('.bi-impact-list [data-place="Apollo 13 S-IVB"]')
+  ).toHaveCount(1);
   await page.locator('.bi-notable-morning').dispatchEvent('click');
   await expect(page.locator('.bi-notable-night')).toHaveCount(0, {
     timeout: 60_000,

@@ -10,7 +10,7 @@
  * universelle et des visites (`ui/placeDive`), donc le repère, le cadrage et l'abandon au geste y sont déjà.
  *
  * LA LUNE ET MARS y listent leurs SITES D'ATTERRISSAGE (`config/landingSites`), dans l'ordre des dates : l'UAI n'en nomme presque aucun,
- * et c'est là que l'imagerie est la plus fine. La note dit la finesse de l'image à cet endroit, ou qu'il n'y en a pas. Le bloc y est
+ * et c'est là que l'imagerie est la plus fine. La Lune ajoute une seconde liste, celle des engins qui s'y sont écrasés. La note dit la finesse de l'image à cet endroit, ou qu'il n'y en a pas. Le bloc y est
  * replié : la liste est longue.
  *
  * LA NUIT : un lieu choisi peut être dans l'ombre à la date de la scène, et l'écran reste noir. La note le dit et propose d'avancer
@@ -19,7 +19,11 @@
  * RIEN N'EST DEMANDÉ AU DÉMARRAGE : le bloc part avec `cardBlocks`, les noms du corps ne sont lus
  * qu'à l'affichage de sa fiche.
  */
-import { landingSitesOf, type LandingSite } from '@/config/landingSites';
+import {
+  impactSitesOf,
+  landingSitesOf,
+  type LandingSite,
+} from '@/config/landingSites';
 import notablePlaces from '@/config/notablePlaces.json';
 import { loadFormations } from '@/config/placeObservations';
 import { formatIsoDay } from '@/core/dateText';
@@ -58,6 +62,12 @@ export function setupNotablePlacesBlock(
   const list = block?.querySelector<HTMLUListElement>('.bi-notable-list');
   const detail = block?.querySelector<HTMLElement>('.bi-notable-detail');
   if (!block || !label || !hint || !list || !detail) return;
+
+  const impactHint = document.createElement('p');
+  impactHint.className = 'bi-notable-hint';
+  const impactList = document.createElement('ul');
+  impactList.className = 'bi-notable-list bi-impact-list';
+  list.after(impactHint, impactList);
 
   let rendered: string | null = null;
   let names: NamedFeature[] | null = null;
@@ -124,10 +134,11 @@ export function setupNotablePlacesBlock(
 
   const renderChosen = (): void => {
     if (!chosen || !names) return;
-    const site = landingSitesOf(chosen.body).find(
-      (s) => s.name === chosen!.name
-    );
-    if (site) return renderLanding(site);
+    const named = (s: LandingSite): boolean => s.name === chosen!.name;
+    const site = landingSitesOf(chosen.body).find(named);
+    if (site) return renderLanding(site, 'bi.landing.image');
+    const impact = impactSitesOf(chosen.body).find(named);
+    if (impact) return renderLanding(impact, 'bi.impact.image');
     const place = NOTABLE_PLACES[chosen.body]?.find(
       (p) => p.name === chosen!.name
     );
@@ -153,8 +164,11 @@ export function setupNotablePlacesBlock(
     detail.append(title, note, sources);
   };
 
-  /** Un site d'atterrissage : le jour, la finesse de l'image à cet endroit, et la source de la position. */
-  const renderLanding = (site: LandingSite): void => {
+  /** Un site d'atterrissage ou d'impact : le jour, la finesse de l'image à cet endroit, et la source de la position. */
+  const renderLanding = (
+    site: LandingSite,
+    image: 'bi.landing.image' | 'bi.impact.image'
+  ): void => {
     const title = document.createElement('p');
     title.className = 'bi-notable-title';
     title.textContent = `${site.name} · ${formatIsoDay(site.date, getLocale(), intlLocale())}`;
@@ -163,7 +177,7 @@ export function setupNotablePlacesBlock(
     note.textContent =
       site.imageM === null
         ? t('bi.landing.noImage')
-        : t('bi.landing.image', { metres: site.imageM });
+        : t(image, { metres: site.imageM });
     const sources = document.createElement('p');
     sources.className = 'bi-notable-sources';
     sources.append(document.createTextNode(`${t('bi.landing.position')} : `));
@@ -191,9 +205,22 @@ export function setupNotablePlacesBlock(
     const places: readonly { name: string }[] =
       landings.length > 0 ? landings : (NOTABLE_PLACES[body] ?? []);
     const kind = landings.length > 0 ? 'bi.landing' : 'bi.notable';
-    label.textContent = `${t(`${kind}.label`)} (${places.length})`;
+    const impacts = impactSitesOf(body);
+    label.textContent = `${t(impacts.length > 0 ? 'bi.impact.label' : `${kind}.label`)} (${places.length + impacts.length})`;
     hint.textContent = t(`${kind}.hint`);
-    list.replaceChildren();
+    impactHint.textContent = t('bi.impact.hint');
+    impactHint.hidden = impactList.hidden = impacts.length === 0;
+    fill(list, body, places);
+    fill(impactList, body, impacts);
+    block.hidden = places.length === 0;
+  };
+
+  const fill = (
+    into: HTMLUListElement,
+    body: string,
+    places: readonly { name: string }[]
+  ): void => {
+    into.replaceChildren();
     for (const place of places) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -216,9 +243,8 @@ export function setupNotablePlacesBlock(
       });
       const item = document.createElement('li');
       item.append(button);
-      list.append(item);
+      into.append(item);
     }
-    block.hidden = places.length === 0;
   };
 
   const sync = (): void => {
