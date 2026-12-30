@@ -729,7 +729,8 @@ function wireChrome(): {
     const navigableAnchors = createNavigableAnchors(
       sceneSystem.scene,
       horizonsEphemeris,
-      placeInstrument
+      placeInstrument,
+      () => orbitalMechanics.simulationDate
     );
     cameraSystem.registerTargets(navigableAnchors.targets);
     // Un engin à modèle reçoit ce modèle en enfant de son ancre quand la caméra s'en approche (morceau chargé à la
@@ -1076,8 +1077,13 @@ function wireChrome(): {
         labelSpace,
         occlusion
       );
+      // Une sonde sans position à cette date n'est à aucune distance : la caméra regarde le système, pas elle.
+      const absent =
+        targeted !== null &&
+        NAVIGABLE_TARGETS.has(targeted) &&
+        !navigableAnchors.isAvailable(targeted);
       bodyInfo.updateLive(
-        currentMode === 'explo'
+        currentMode === 'explo' && !absent
           ? cameraSystem.getDistanceToTargetSceneUnits()
           : null
       );

@@ -203,3 +203,28 @@ test('a probe trajectory is the Orbit column of its row, loaded only when switch
   await expect(overlay).toHaveAttribute('data-paths', '0');
   expect(errors, `Erreurs page : ${errors.join(' | ')}`).toEqual([]);
 });
+
+/**
+ * Une mission finie s'ouvre par son adresse (`/fr/cassini/`) à la date du jour, où elle n'a pas de position. Sa fiche donnait alors une
+ * « distance depuis vous » qui était celle du Soleil (vu en production le 2026-12-30). Le témoin est une sonde qui vole encore.
+ */
+test('a probe without a position at this date claims no distance', async ({
+  page,
+}) => {
+  const live = page.locator('.bi-live');
+  const open = async (body: string): Promise<void> => {
+    await page.goto(`/?body=${body}&mode=explo&date=2026-12-01T00%3A00%3A00Z`);
+    await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  };
+  await open('new-horizons');
+  await expect(live).toBeVisible({ timeout: 30_000 });
+
+  await open('cassini');
+  await expect(page.locator('#craft-presence-chip')).toHaveAttribute(
+    'data-state',
+    'unavailable',
+    { timeout: 60_000 }
+  );
+  await expect(page.locator('#body-info')).toBeVisible();
+  await expect(live).toBeHidden();
+});

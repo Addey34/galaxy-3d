@@ -34,6 +34,12 @@ import { prefersReducedMotion } from '@/utils/reducedMotion';
 import type { CameraDistance } from '@/types';
 import type { CelestialBodies } from './SceneSystem';
 
+/** D'où l'on voit tout le système, dans chaque échelle : Neptune y est à ~192 unités en Éducatif, à ~1050 à l'échelle vraie. */
+const OVERVIEW_POSITION = {
+  educ: [0, 160, 220],
+  explo: [0, 875, 1205],
+} as const;
+
 /**
  * Ce que la caméra demande d'une cible : un objet à suivre, éventuellement une distance de
  * visite et les deux rayons qui bornent le zoom. Un `CelestialObject` le satisfait sans rien
@@ -43,6 +49,12 @@ export interface CameraTarget {
   group: THREE.Group;
   cameraDistance?: CameraDistance;
   getFrameRadius?(mode: 'educ' | 'explo'): number;
+  /**
+   * Aucune place dans la scène à cette date (Cassini aujourd'hui, ouverte par son adresse) : son groupe est resté au centre du repère. On le
+   * regarde alors depuis la distance de la vue d'ensemble ; à celle d'un marqueur, la caméra se posait DANS le Soleil et l'écran devenait
+   * orange (vu en production le 2026-12-30).
+   */
+  isNowhere?(): boolean;
   /** Le corps vient d'être ciblé : il peut commencer à charger ce qu'il lui faudra à l'arrivée. */
   prepareForApproach?(): void;
   getClearanceRadius?(mode: 'educ' | 'explo', toward?: THREE.Vector3): number;
@@ -328,7 +340,7 @@ export class CameraSystem {
       clearance,
       this._target(bodyName)?.getApproachFloorFactor?.() ??
         CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor,
-      this._target(bodyName)?.getMaxDistance?.(this._scaleMode)
+      this._maxDistance(this._target(bodyName))
     );
     const defaultDistance = this.getDefaultDistance(bodyName);
     const distance = Math.max(
@@ -987,11 +999,10 @@ export class CameraSystem {
     // Retour à la vue d'ensemble : restaure les bornes de zoom globales du mode (sinon on
     // resterait limité aux bornes proportionnelles du dernier corps ciblé).
     this._applyGlobalZoomBounds();
-    const pos =
-      this._scaleMode === 'explo'
-        ? new THREE.Vector3(0, 875, 1205) // vraie échelle : cadre Neptune à ~1050u
-        : new THREE.Vector3(0, 160, 220); // éducatif compressé : Neptune à ~192u
-    this.animateToTarget(pos, new THREE.Vector3(0, 0, 0));
+    this.animateToTarget(
+      new THREE.Vector3(...OVERVIEW_POSITION[this._scaleMode]),
+      new THREE.Vector3(0, 0, 0)
+    );
   }
 
   /**
@@ -1058,7 +1069,7 @@ export class CameraSystem {
       clearance,
       target?.getApproachFloorFactor?.() ??
         CAMERA_CONTROLS_SETTINGS.targetMinRadiusFactor,
-      target?.getMaxDistance?.(this._scaleMode)
+      this._maxDistance(target)
     );
   }
 
@@ -1363,8 +1374,18 @@ export class CameraSystem {
     this.applyViewAngles(angles.azimuthDeg, angles.polarDeg, radius * radii);
   }
 
+  /** Le recul maximal propre à la cible ; sans place, celui du mode, sinon les bornes d'un marqueur ramèneraient contre le Soleil. */
+  private _maxDistance(target: CameraTarget | undefined): number | undefined {
+    return target?.isNowhere?.()
+      ? Infinity
+      : target?.getMaxDistance?.(this._scaleMode);
+  }
+
   private getDefaultDistance(bodyName: string): number {
-    const cd = this._target(bodyName)?.cameraDistance;
+    const target = this._target(bodyName);
+    if (target?.isNowhere?.())
+      return Math.hypot(...OVERVIEW_POSITION[this._scaleMode]);
+    const cd = target?.cameraDistance;
     if (!cd) return CAMERA_SETTINGS.defaultBodyDistance;
     return this._scaleMode === 'explo' ? cd.explo : cd.educ;
   }

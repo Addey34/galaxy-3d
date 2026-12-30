@@ -69,6 +69,42 @@ describe('CameraSystem target flights', () => {
     expect(cameraSystem.renderer.toneMappingExposure).toBe(1);
   });
 
+  it('recule à la vue d’ensemble devant une cible sans place, au lieu de se poser dans le Soleil', () => {
+    const cameraSystem = new CameraSystem();
+    cameraSystem.camera = new THREE.PerspectiveCamera(65);
+    cameraSystem.camera.position.set(0, 10, 10);
+    const controls = {
+      target: new THREE.Vector3(),
+      enabled: true,
+      maxDistance: 0,
+      update: () => {},
+    };
+    cameraSystem.controls = controls as unknown as CameraSystem['controls'];
+    cameraSystem.renderer = {
+      toneMappingExposure: 1,
+      xr: { isPresenting: false },
+    } as unknown as CameraSystem['renderer'];
+    cameraSystem.tweenGroup = new TweenGroup();
+    let nowhere = true;
+    const probe = {
+      ...bodyAt(0),
+      cameraDistance: { educ: 8, explo: 8 },
+      isNowhere: () => nowhere,
+    };
+    Reflect.set(cameraSystem, 'celestialBodies', { probe });
+    const distance = (): number =>
+      (Reflect.get(cameraSystem, 'cameraOffset') as THREE.Vector3).length();
+
+    cameraSystem.setTarget('probe');
+    expect(distance()).toBeGreaterThan(200);
+    // La borne de zoom suit, sinon elle ramènerait la caméra.
+    expect(controls.maxDistance).toBeGreaterThanOrEqual(distance());
+
+    nowhere = false;
+    cameraSystem.setTarget('probe');
+    expect(distance()).toBeLessThan(20);
+  });
+
   it('lit la position du corps suivi À L’INSTANT, pas celle du clic', () => {
     const cameraSystem = new CameraSystem();
     cameraSystem.camera = new THREE.PerspectiveCamera(65);
