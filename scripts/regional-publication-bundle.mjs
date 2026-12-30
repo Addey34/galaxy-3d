@@ -28,7 +28,11 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const BUNDLES = ['regional-exploration-001', 'landing-sites-002'];
+export const BUNDLES = [
+  'regional-exploration-001',
+  'landing-sites-002',
+  'lunar-south-sites-003',
+];
 const outOf = (id) =>
   join(ROOT, `scripts/pending-publication/${id}/bundle.json`);
 /** Déjà hébergée et vérifiée par un lot antérieur : jamais republiée par celui-ci. */

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  fillEnclosedShadows,
   fillShadows,
   resampleFilledTile,
   resampleTile,
@@ -83,6 +84,22 @@ it('une ombre courte est rendue, un trou long ou au bord reste un trou', () => {
   expect([...row.slice(10, 14)]).toEqual([0, 0, 0, 0]);
   expect(row[0]).toBeNaN();
   expect(row[50]).toBeNaN();
+});
+
+it('un trou entouré d’image devient une ombre, un trou ouvert sur le bord reste un trou', () => {
+  const width = 9;
+  const data = Float32Array.from({ length: width * 9 }, (_, i) => {
+    const x = i % width;
+    const y = Math.floor(i / width);
+    if (x >= 3 && x <= 4 && y >= 3 && y <= 5) return NaN;
+    if (x >= 7 && y === 7) return NaN;
+    return x === 2 ? 1 : 10;
+  });
+  const { filled, rims } = fillEnclosedShadows(data, width);
+  expect([filled, rims.length]).toEqual([6, 1]);
+  expect(data[4 * width + 3]).toBe(1);
+  expect(data[7 * width + 7]).toBeNaN();
+  expect(data[7 * width + 8]).toBeNaN();
 });
 
 describe('projection stéréographique polaire', () => {

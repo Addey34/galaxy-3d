@@ -87,6 +87,9 @@ const check = args.includes('--check');
  * Les cibles que l'IAU publie, LUES sur sa page plutot que recopiees. Deux cas s'en passent : `--only`, qui nomme deja ses
  * corps, et `--offline`, dont les cibles sont les fichiers deja en cache (elle appelait quand meme la page jusqu'au
  * 2026-12-29, jour ou son certificat etait expire alors que l'hebergeur des fichiers repondait normalement).
+ *
+ * Un corps DEJA publie est toujours redemande : la page oublie Arrokoth et Selam, dont les fichiers existent (2026-12-30), et les suivre
+ * aurait retire leurs huit noms. Elle ne sert donc qu'a DECOUVRIR un corps ; illisible, le controle continue sur les corps connus et le dit.
  */
 async function iauTargets() {
   if (only) return new Set(only.map((body) => body.toUpperCase()));
@@ -96,17 +99,31 @@ async function iauTargets() {
         .filter((f) => f.endsWith('.kmz'))
         .map((f) => f.slice(0, -'.kmz'.length))
     );
-  const { body: page } = await fetchPatiently(GIS_PAGE);
-  const found = new Set();
+  const found = new Set(
+    Object.keys(JSON.parse(readFileSync(INDEX, 'utf8')).bodies).map((body) =>
+      body.toUpperCase()
+    )
+  );
+  let page;
+  try {
+    ({ body: page } = await fetchPatiently(GIS_PAGE));
+  } catch (error) {
+    console.warn(
+      `page des cibles illisible (${error.message}) : ${found.size} corps connus relus, un corps NOUVEAU passerait inapercu`
+    );
+    return found;
+  }
+  const listed = new Set();
   for (const m of page.matchAll(
     /asc-planetarynames-data[^"]*\/([A-Z_0-9]+)_nomenclature/g
   ))
-    found.add(m[1]);
-  if (found.size < 20)
+    listed.add(m[1]);
+  if (listed.size < 20)
     throw new Error(
-      `la page de l'IAU ne rend que ${found.size} cibles : format change, ou reponse tronquee. ` +
+      `la page de l'IAU ne rend que ${listed.size} cibles : format change, ou reponse tronquee. ` +
         `On s'arrete plutot que de livrer un catalogue ampute.`
     );
+  for (const target of listed) found.add(target);
   return found;
 }
 

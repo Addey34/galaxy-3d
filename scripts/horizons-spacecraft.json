@@ -30,7 +30,7 @@
     "spitzer": { "target": "-79", "expectedName": "spitzer", "center": "sun", "startTime": "2003-08-26", "stopTime": "2050-01-01", "stepDays": 1 },
     "chandra": { "target": "-151", "expectedName": "chandra", "center": "sun", "startTime": "1999-08-08", "stopTime": "2027-06-01", "stepDays": 1 },
     "kepler": { "target": "-227", "expectedName": "kepler", "center": "sun", "startTime": "2009-03-08", "stopTime": "2050-01-01", "stepDays": 1 },
-    "tess": { "target": "-95", "expectedName": "tess", "center": "sun", "startTime": "2018-04-20", "stopTime": "2026-11-12", "stepDays": 1 },
+    "tess": { "target": "-95", "expectedName": "tess", "center": "sun", "startTime": "2018-04-20", "stopTime": "2028-06-21", "stepDays": 1 },
     "gaia": { "target": "-139479", "expectedName": "gaia", "center": "sun", "startTime": "2013-12-20", "stopTime": "2050-01-01", "stepDays": 1 },
     "euclid": { "target": "-680", "expectedName": "euclid", "center": "sun", "startTime": "2023-07-02", "stopTime": "2031-10-04", "stepDays": 1 },
     "roman": { "target": "-211", "expectedName": "roman space telescope", "center": "sun", "startTime": "2026-08-31", "stopTime": "2026-12-28", "stepDays": 1 },

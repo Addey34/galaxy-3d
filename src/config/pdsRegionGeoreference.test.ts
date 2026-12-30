@@ -102,6 +102,80 @@ function writeSynthetic(
 
 const SOURCE = { productId: 'ESSAI_5M', productVersion: 'v0' };
 
+describe('étiquette d’une image polaire : trois façons de publier son emprise', () => {
+  // Une image de 40 x 120 pixels de 5 m, à 150 km du pôle Sud, à cheval sur la longitude centrale ou à côté.
+  const width = 40;
+  const height = 120;
+  const at = (offsetX: number, x: number, y: number) => {
+    const east = (x - offsetX) * 5;
+    const north = (30_000 - y) * 5;
+    const rho = Math.hypot(east, north);
+    return {
+      lat: -90 + (2 * Math.atan(rho / (2 * 1_737_400)) * 180) / Math.PI,
+      lon: (Math.atan2(east, north) * 180) / Math.PI,
+    };
+  };
+  const polar = (offsetX: number, extent: readonly number[]) =>
+    readRegionSource(
+      writeSynthetic(width, height, (label) => {
+        const set = (text: string, key: string, value: string | number) =>
+          text.replace(new RegExp(`( ${key} = ).*`), `$1${value}`);
+        return [
+          ['MAP_PROJECTION_TYPE', '"POLAR STEREOGRAPHIC"\n  MAP_SCALE = 5.0'],
+          ['CENTER_LATITUDE', -90],
+          ['CENTER_LONGITUDE', 0],
+          ['MAXIMUM_LATITUDE', extent[0]!],
+          ['MINIMUM_LATITUDE', extent[1]!],
+          ['WESTERNMOST_LONGITUDE', extent[2]!],
+          ['EASTERNMOST_LONGITUDE', extent[3]!],
+          ['LINE_PROJECTION_OFFSET', 30_000],
+          ['SAMPLE_PROJECTION_OFFSET', offsetX],
+        ].reduce((text, [key, value]) => set(text, String(key), value!), label);
+      }),
+      SOURCE
+    );
+  const frame = (offsetX: number) => {
+    const corners = [
+      at(offsetX, 0, 0),
+      at(offsetX, width - 1, 0),
+      at(offsetX, 0, height - 1),
+      at(offsetX, width - 1, height - 1),
+    ];
+    const lat = corners.map((c) => c.lat);
+    const lon = corners.map((c) => c.lon);
+    return [
+      Math.max(...lat),
+      Math.min(...lat),
+      Math.min(...lon),
+      Math.max(...lon),
+    ] as const;
+  };
+
+  it('les vrais extrêmes du cadre (Odysseus)', () => {
+    expect(polar(-900, frame(-900)).polar).toBeTruthy();
+  });
+
+  it('l’étendue des images d’une mosaïque, bord haut commun et reste dedans (Athena)', () => {
+    const [north, south, west, east] = frame(20);
+    const top = at(20, 20, 0).lat;
+    const inner = [top, south + 0.005, west + 0.01, east - 0.01] as const;
+    expect(north).toBeCloseTo(top, 3);
+    expect(polar(20, inner).polar).toBeTruthy();
+    expect(() => polar(20, [top, south - 0.005, west, east])).toThrow(
+      /emprise de l'étiquette/
+    );
+  });
+
+  it('refuse un décalage de vingt pixels, dans un sens comme dans l’autre', () => {
+    const [north, south, west, east] = frame(-900);
+    const twenty = 20 / 6064.67;
+    for (const shift of [twenty, -twenty])
+      expect(() =>
+        polar(-900, [north + shift, south + shift, west, east])
+      ).toThrow(/emprise de l'étiquette/);
+  });
+});
+
 describe('source synthétique : chaque valeur encode sa position', () => {
   const width = 40;
   const height = 120; // haute et étroite, comme le produit

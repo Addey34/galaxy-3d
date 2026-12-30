@@ -1,0 +1,135 @@
+{
+  "id": "moon-lroc-nac-odysseus-3m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MALAPERTA01/NAC_DTM_MALAPERTA01_M1435274280_3M.IMG",
+    "bytes": 162732000,
+    "sha256": "3a207b0594a61bcdb67a839e9c601760b100794cd2cdb9fe9f2b702b04a1665b",
+    "width": 7100,
+    "height": 11459,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_MALAPERTA01_M1435274280_3M",
+    "productVersion": "v1.9",
+    "productCreated": "2023-11-10T01:42:15",
+    "productWidth": 7100,
+    "productHeight": 11459,
+    "window": {
+      "west": 0.04,
+      "east": 2.84,
+      "south": -80.38,
+      "north": -79.88
+    },
+    "pixelsPerDegree": 10107.783474716,
+    "standardParallel": -90,
+    "centerLongitude": 0,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.0001441815286398196,
+      "MINIMUM_LATITUDE": -0.00004915236354463559,
+      "WESTERNMOST_LONGITUDE": 0.0009235946114372062,
+      "EASTERNMOST_LONGITUDE": 0.0003276563256093823
+    }
+  },
+  "region": {
+    "bbox": [
+      0,
+      -80.5078125,
+      2.8125,
+      -79.8046875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 3967.8,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 90.22,
+      "regionMean": 0.0227378,
+      "samples": 82734,
+      "correlation": 0.397,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 22655258,
+      "nullSamples": 58703642,
+      "meanReflectance": 0.022712091241335098,
+      "maxReflectance": 0.11911062896251678,
+      "clippedHighFraction": 0.00030112215009866583,
+      "zeroFraction": 4.413986369080414e-8
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 12,
+        "skipped": 6,
+        "filled": 12
+      },
+      "10": {
+        "written": 41,
+        "skipped": 27,
+        "filled": 32
+      },
+      "11": {
+        "written": 120,
+        "skipped": 111,
+        "filled": 56
+      },
+      "12": {
+        "written": 415,
+        "skipped": 430,
+        "filled": 112
+      },
+      "13": {
+        "written": 1478,
+        "skipped": 1618,
+        "filled": 222
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 483,
+        "column": 515
+      },
+      {
+        "level": 13,
+        "row": 7743,
+        "column": 8255
+      }
+    ],
+    "provenance": {
+      "site": "Odysseus landing site before landing",
+      "imageStart": "2023-04-04T19:03:32",
+      "imageStop": "2023-04-04T19:03:57"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 13,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "842880162b9f",
+  "tileCount": 2066,
+  "totalBytes": 18142352
+}

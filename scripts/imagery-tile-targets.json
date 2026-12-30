@@ -5134,6 +5134,144 @@
         ],
         "verified": "2026-12-30"
       }
+    },
+    "moon-lroc-nac-odysseus-3m": {
+      "body": "moon",
+      "region": true,
+      "publication": "lunar-south-sites-003",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MALAPERTA01/NAC_DTM_MALAPERTA01_M1435274280_3M.IMG",
+        "bytes": 162732000,
+        "sha256": "3a207b0594a61bcdb67a839e9c601760b100794cd2cdb9fe9f2b702b04a1665b",
+        "productId": "NAC_DTM_MALAPERTA01_M1435274280_3M",
+        "productVersion": "v1.9",
+        "enclosedShadows": true,
+        "window": {
+          "west": 0.04,
+          "east": 2.84,
+          "south": -80.38,
+          "north": -79.88
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "dnPerUnit": 3967.8,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Odysseus landing site before landing",
+        "imageStart": "2023-04-04T19:03:32",
+        "imageStop": "2023-04-04T19:03:57"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 90.22,
+        "regionMean": 0.0227378,
+        "samples": 82734,
+        "correlation": 0.397,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC orthoimage, Odysseus landing site before landing, 3 m (NAC_DTM_MALAPERTA01_M1435274280_3M v1.9), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2023-04-04T19:03:32Z",
+            "2023-04-04T19:03:57Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_MALAPERTA01_M1435274280_3M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/MALAPERTA01/NAC_DTM_MALAPERTA01_M1435274280_3M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-30"
+      }
+    },
+    "moon-lroc-nac-athena-5m": {
+      "body": "moon",
+      "region": true,
+      "publication": "lunar-south-sites-003",
+      "source": {
+        "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/MNMOUTONLOB/NAC_ROI_MNMOUTONLOB_P847S0283_5M.IMG",
+        "bytes": 568019520,
+        "sha256": "7749e969082dec63f87dade326f81e118eb5288ad622f341245d8175ee79f58d",
+        "productId": "NAC_ROI_MNMOUTONLOB_P847S0283_5M",
+        "productVersion": "v1.2",
+        "window": {
+          "west": 27.2,
+          "east": 31.2,
+          "south": -84.99,
+          "north": -84.59
+        }
+      },
+      "tileSizePx": 256,
+      "fillFromBase": {},
+      "levels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dnPerUnit": 486.74,
+      "jpegQuality": 90,
+      "provenance": {
+        "site": "Athena landing site, five days after landing",
+        "imageStart": "2025-03-11T12:41:16",
+        "imageStop": "2025-03-11T20:29:15"
+      },
+      "toneMatch": {
+        "reference": "LRO WAC v02 (Trek), niveau 8",
+        "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+        "baseMeanDn": 62.391,
+        "regionMean": 0.128181,
+        "samples": 212722,
+        "correlation": 0.447,
+        "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+      },
+      "fiche": {
+        "title": "LROC NAC controlled mosaic, Athena landing site five days after landing, 5 m (NAC_ROI_MNMOUTONLOB_P847S0283_5M v1.2), tile edges completed with the global mosaic",
+        "mission": "Lunar Reconnaissance Orbiter",
+        "instrument": "Lunar Reconnaissance Orbiter Camera, Narrow Angle Camera (NAC)",
+        "acquired": [
+          [
+            "2025-03-11T12:41:16Z",
+            "2025-03-11T20:29:15Z"
+          ]
+        ],
+        "rights": "public-domain",
+        "licenseHref": "https://lroc.im-ldi.com/about/terms",
+        "via": [
+          "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_MNMOUTONLOB_P847S0283_5M",
+          "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/MNMOUTONLOB/NAC_ROI_MNMOUTONLOB_P847S0283_5M.IMG"
+        ],
+        "providers": [
+          {
+            "name": "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic)",
+            "roles": [
+              "producer"
+            ]
+          }
+        ],
+        "verified": "2026-12-30"
+      }
     }
   }
 }

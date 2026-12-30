@@ -43,6 +43,13 @@ export function sampleReader(label: {
   shadow?: number | null;
   read(buffer: Buffer, at: number): number;
 };
+export function fillEnclosedShadows(
+  data: Float32Array,
+  width: number
+): {
+  filled: number;
+  rims: { pixels: number; median: number; dark: number }[];
+};
 export function fillShadows(
   data: Float32Array,
   width: number,

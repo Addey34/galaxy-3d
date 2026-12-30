@@ -1,0 +1,59 @@
+{
+  "id": "lunar-south-sites-003",
+  "additive": true,
+  "note": "Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.",
+  "totals": {
+    "regions": 2,
+    "objects": 3312,
+    "bytes": 31395830
+  },
+  "regions": [
+    {
+      "id": "moon-lroc-nac-athena-5m",
+      "body": "moon",
+      "hash": "9914c4edf1fa",
+      "destination": "assets/imagery/moon-lroc-nac-athena-5m/9914c4edf1fa/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-athena-5m/9914c4edf1fa/",
+      "mime": "image/jpeg",
+      "count": 1246,
+      "totalBytes": 13253478,
+      "tilesPerLevel": {
+        "9": 24,
+        "10": 72,
+        "11": 230,
+        "12": 920
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, controlled mosaic)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-athena-5m/objects.json",
+      "inventorySha256": "ec8c8f35587c13a0179e1fc61968185d1a8fa147dca2a0531a11145aa97d85c8"
+    },
+    {
+      "id": "moon-lroc-nac-odysseus-3m",
+      "body": "moon",
+      "hash": "842880162b9f",
+      "destination": "assets/imagery/moon-lroc-nac-odysseus-3m/842880162b9f/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-odysseus-3m/842880162b9f/",
+      "mime": "image/jpeg",
+      "count": 2066,
+      "totalBytes": 18142352,
+      "tilesPerLevel": {
+        "9": 12,
+        "10": 41,
+        "11": 120,
+        "12": 415,
+        "13": 1478
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-odysseus-3m/objects.json",
+      "inventorySha256": "6742ae070c2e025913aa7e16ec9c9c869e8406e14baee7ff944579a0daff4f73"
+    }
+  ]
+}
