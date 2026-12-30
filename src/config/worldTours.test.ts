@@ -120,7 +120,6 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     ['once-seen-moons', 5, 'proteus', 'neptune'],
     ['apophis-2029', 2, 'apophis', 'earth'],
     ['moon-lro-artemis', 3, 'grail-a', 'grail-b'],
-    ['moon-lro-artemis', 4, 'artemis-1', 'earth'],
     ['venus-express-akatsuki', 5, 'akatsuki', 'venus'],
     ['space-telescopes', 2, 'chandra', 'earth'],
   ] as const)('%s, légende %i : %s à %s', (id, rank, a, b) => {
@@ -187,17 +186,22 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     const [low, high] = range('lro', 'moon', '2009-09-20T00:00:00Z', 24, 2);
     says('moon-lro-artemis', 2, low - 1_737.4);
     says('moon-lro-artemis', 2, high - 1_737.4);
-    // Orion au plus loin : à moins de 5 km du maximum relevé autour de l'instant choisi.
+    // Orion au plus loin, à une centaine de km près : la NASA donne 432 210 km d'altitude (268 563 milles), soit 438 588 km du centre ;
+    // la route servie en est à moins de 0,1 % (son pas est de 12 h).
+    const FARTHEST_KM = 432_210 + 6_378;
+    says('moon-lro-artemis', 4, Math.round(FARTHEST_KM / 100) * 100);
+    const orion = captionOf('moon-lro-artemis', 4).date;
+    expect(
+      Math.abs(distanceKm('artemis-1', 'earth', orion) / FARTHEST_KM - 1)
+    ).toBeLessThan(0.001);
     const [, artemis] = range(
       'artemis-1',
       'earth',
       '2022-11-28T06:00:00Z',
-      24,
+      30,
       5
     );
-    expect(
-      artemis - distanceKm('artemis-1', 'earth', at('2022-11-28T18:40:00Z'))
-    ).toBeLessThan(5);
+    expect(artemis - distanceKm('artemis-1', 'earth', orion)).toBeLessThan(100);
     // Artemis II depuis le VRAI centre de la Terre : la Terre dessinée est au barycentre, et l'engin suit la Lune à cette heure.
     const fromEarth = (date: Date) => {
       const { x, y, z } = GeoMoon(date);

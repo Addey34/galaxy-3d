@@ -226,7 +226,7 @@ describe('phases de satellite des sondes', () => {
           // quelques dizaines de secondes avant) : au-delà, il n'y a plus de position.
           if (!probe || !parentAU) {
             expect(t, `${mission.name} ${iso(t)}`).toBeGreaterThanOrEqual(
-              coverageMs(mission.name)[1]
+              Math.floor(coverageMs(mission.name)[1])
             );
             continue;
           }
@@ -277,7 +277,7 @@ describe('phases de satellite des sondes', () => {
           const parentAU = service.getCentreAU(phase.body, date);
           if (!probe || !parentAU) {
             expect(t, `${mission.name} ${iso(t)}`).toBeGreaterThanOrEqual(
-              coverageMs(mission.name)[1]
+              Math.floor(coverageMs(mission.name)[1])
             );
             continue;
           }

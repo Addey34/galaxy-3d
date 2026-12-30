@@ -1277,6 +1277,12 @@ function buildUrl(
   return `${API_URL}?${params}`;
 }
 
+/**
+ * L'écart toléré entre deux pas : 0,2 ms. Un JD imprimé à 9 décimales et tenu en double (4,7e-10 j par cran) dépassait 1e-9 par pur arrondi
+ * (Mars Pathfinder, pas de 2 min, 2026-12-30).
+ */
+const STEP_TOLERANCE_DAYS = 2e-9;
+
 function parseVectors(result, name) {
   const start = result.indexOf('$$SOE');
   const end = result.indexOf('$$EOE');
@@ -1309,7 +1315,7 @@ function parseVectors(result, name) {
   const stepDays =
     Math.abs(measuredStep - wholeMinutes) < 1e-8 ? wholeMinutes : measuredStep;
   for (let i = 1; i < rows.length; i++) {
-    if (Math.abs(rows[i].jd - rows[i - 1].jd - stepDays) > 1e-9)
+    if (Math.abs(rows[i].jd - rows[i - 1].jd - stepDays) > STEP_TOLERANCE_DAYS)
       throw new Error(`${name}: non-uniform step at ${i}`);
   }
   return { rows, stepDays };
@@ -1453,7 +1459,7 @@ async function requestChunked(body, startTime, stopTime) {
     from = `JD ${(last + stepDays).toFixed(9)}`;
   }
   for (let i = 1; i < rows.length; i++) {
-    if (Math.abs(rows[i].jd - rows[i - 1].jd - stepDays) > 1e-9)
+    if (Math.abs(rows[i].jd - rows[i - 1].jd - stepDays) > STEP_TOLERANCE_DAYS)
       throw new Error(`${body.name}: pas non uniforme à la ligne ${i}`);
   }
   return { rows, stepDays };
@@ -1735,7 +1741,9 @@ async function fetchBody(body) {
       rows = [...before.rows, ...after.rows.slice(1)];
       stepDays = before.stepDays;
       for (let i = 1; i < rows.length; i++) {
-        if (Math.abs(rows[i].jd - rows[i - 1].jd - stepDays) > 1e-9)
+        if (
+          Math.abs(rows[i].jd - rows[i - 1].jd - stepDays) > STEP_TOLERANCE_DAYS
+        )
           throw new Error(`${body.name}: non-uniform step at ${i}`);
       }
       process.stdout.write(`split at JD ${split.node}, `);
@@ -1838,9 +1846,11 @@ if (only) {
    * octets livrés ont changé pour la dernière fois, ce qui est vrai et utile.
    */
   let changedBytes = false;
-  if (flybys) {
+  // Un segment que le plan ne porte plus s'en va : de toutes les sondes (`--flybys`), ou des sondes nommées (`--with-segments`).
+  if (flybys || process.argv.includes('--with-segments')) {
     for (const [name, entry] of Object.entries(manifest.bodies)) {
       if (!name.includes('--') || only.has(name)) continue;
+      if (!flybys && !only.has(name.split('--')[0])) continue;
       replaced.push(entry.file);
       delete manifest.bodies[name];
       changedBytes = true;
