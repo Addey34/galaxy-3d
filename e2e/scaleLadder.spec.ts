@@ -58,7 +58,7 @@ test.describe('desktop', () => {
     await expectRung(page, 'neighbourhood');
     const ladder = page.locator('.scale-ladder');
     // Quatre barreaux ; le Système solaire est le bouton « Retour » de la vue, pas un second bouton.
-    await expect(ladder.locator('button')).toHaveCount(4);
+    await expect(ladder.locator('button')).toHaveCount(5);
     await expect(page.locator('#stellar-back')).toBeVisible();
     await expect(ladder).toHaveAttribute(
       'aria-label',
@@ -81,7 +81,7 @@ test.describe('desktop', () => {
     expect(param(page, 'view')).toBe('deepspace');
     expect(param(page, 'level')).toBe('galaxy');
     await expect(page.locator('.scale-ladder-reading')).toContainText(
-      '20 times the radius of the previous scale'
+      '30 times the radius of the previous scale'
     );
 
     // Dans la même vue, un autre barreau change de niveau sans nouvelle entrée.
@@ -284,8 +284,8 @@ test.describe('phone', () => {
     });
     expect(widths.page).toBeLessThanOrEqual(390);
     expect(widths.reading).toBe(0);
-    // Deux colonnes : deux rangées pour quatre échelles.
-    expect(widths.rows).toBe(2);
+    // Deux colonnes : trois rangées pour cinq échelles.
+    expect(widths.rows).toBe(3);
     // Le dernier barreau se touche directement.
     await page.locator('.scale-ladder [data-rung="group"]').tap();
     await expect(deep(page)).toBeVisible({ timeout: 60_000 });

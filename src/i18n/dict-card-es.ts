@@ -1620,8 +1620,9 @@ export const cardEs: Record<CardMessageKey, string> = {
   'ds.backSky': 'Ver en el cielo',
   'ds.reset': 'Recentrar la vista',
   'ds.level.near': 'Cúmulos cercanos (0,5 kpc)',
-  'ds.level.galaxy': 'La Vía Láctea (10 kpc)',
+  'ds.level.galaxy': 'La Vía Láctea (15 kpc)',
   'ds.level.group': 'El Grupo Local (1 Mpc)',
+  'ds.level.virgo': 'Cúmulo de Virgo (20 Mpc)',
   'ds.level.announce': 'Escala: {name}',
   'ds.list': 'Objetos con una distancia publicada',
   'ds.listItem': '{name} · {distance}',
@@ -1674,6 +1675,25 @@ export const cardEs: Record<CardMessageKey, string> = {
   'ds.method.cepheids': 'Estrellas variables cefeidas',
   'ds.method.stellar-orbit':
     'Órbita de una estrella alrededor del agujero negro central',
+  'ds.method.hst-parallax': 'Paralaje medida por el telescopio Hubble',
+  'ds.method.red-giant-tip': 'Extremo de la rama de las gigantes rojas',
+  'ds.method.blue-supergiants':
+    'Supergigantes azules (brillo deducido de su espectro)',
+  'ds.method.surface-brightness-fluctuations':
+    'Fluctuaciones del brillo superficial',
+  'ds.method.maser-disc':
+    'Órbitas de un disco de máseres alrededor del agujero negro central',
+  'ds.of.central-star': 'la estrella central',
+  'ds.of.pulsar': 'el púlsar del centro',
+  'ds.arm.three-kpc': 'Brazo de 3 kpc',
+  'ds.arm.norma': 'Brazo de Norma',
+  'ds.arm.scutum-centaurus': 'Brazo Escudo-Centauro',
+  'ds.arm.sagittarius-carina': 'Brazo Sagitario-Carina',
+  'ds.arm.local': 'Brazo local (Orión)',
+  'ds.arm.perseus': 'Brazo de Perseo',
+  'ds.arm.outer': 'Brazo exterior',
+  'ds.arms.note':
+    'Brazos espirales: líneas ajustadas por los autores a las distancias medidas por radio de {stars} estrellas masivas jóvenes, con el centro a {centre} kpc. La banda es su dispersión (una desviación típica). Solo se dibuja la parte donde se han medido estrellas: la cara opuesta de la Galaxia está vacía por falta de medidas, no por falta de brazos.',
   'ds.of.young-stars': 'las estrellas jóvenes del cúmulo',
   'ds.of.members': 'los miembros del cúmulo',
   'ds.of.cluster': 'el cúmulo',

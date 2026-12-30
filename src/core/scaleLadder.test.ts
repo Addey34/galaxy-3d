@@ -19,8 +19,14 @@ const outermostAU = Math.max(
 );
 
 describe('la barre des échelles', () => {
-  it('monte des étoiles voisines au Groupe local, sans palier qui rétrécit', () => {
-    expect(RUNG_IDS).toEqual(['neighbourhood', 'near', 'galaxy', 'group']);
+  it('monte des étoiles voisines à l’amas de la Vierge, sans palier qui rétrécit', () => {
+    expect(RUNG_IDS).toEqual([
+      'neighbourhood',
+      'near',
+      'galaxy',
+      'group',
+      'virgo',
+    ]);
     const radii = RUNG_IDS.map(rungRadiusPc);
     expect([...radii].sort((a, b) => a - b)).toEqual(radii);
   });
@@ -42,16 +48,17 @@ describe('la barre des échelles', () => {
 
   it('donne le temps de la lumière égal au rayon en années-lumière', () => {
     const reading = rungReading('galaxy', outermostAU);
-    expect(reading.radiusPc).toBe(10_000);
-    // 1 pc = 3,26156 années-lumière (UAI) : 10 kpc sont 32 615,6 al, donc autant d'années.
-    expect(reading.crossingYears).toBeCloseTo(32_615.6, 0);
-    expect(reading.crossingYears).toBe(10_000 * LIGHT_YEARS_PER_PARSEC);
+    expect(reading.radiusPc).toBe(15_000);
+    // 1 pc = 3,26156 années-lumière (UAI) : 15 kpc sont 48 923,4 al, donc autant d'années.
+    expect(reading.crossingYears).toBeCloseTo(48_923.4, 0);
+    expect(reading.crossingYears).toBe(15_000 * LIGHT_YEARS_PER_PARSEC);
   });
 
   it('rapporte chaque barreau au précédent', () => {
     expect(rungReading('near', outermostAU).ratio).toBe(100);
-    expect(rungReading('galaxy', outermostAU).ratio).toBe(20);
-    expect(rungReading('group', outermostAU).ratio).toBe(100);
+    expect(rungReading('galaxy', outermostAU).ratio).toBe(30);
+    expect(rungReading('group', outermostAU).ratio).toBeCloseTo(66.7, 1);
+    expect(rungReading('virgo', outermostAU).ratio).toBe(20);
   });
 
   it('rapporte le voisinage à l’orbite de la planète la plus lointaine', () => {

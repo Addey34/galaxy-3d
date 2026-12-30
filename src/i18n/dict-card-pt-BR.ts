@@ -1613,8 +1613,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'ds.backSky': 'Ver no céu',
   'ds.reset': 'Recentrar a vista',
   'ds.level.near': 'Aglomerados próximos (0,5 kpc)',
-  'ds.level.galaxy': 'A Via Láctea (10 kpc)',
+  'ds.level.galaxy': 'A Via Láctea (15 kpc)',
   'ds.level.group': 'O Grupo Local (1 Mpc)',
+  'ds.level.virgo': 'Aglomerado de Virgem (20 Mpc)',
   'ds.level.announce': 'Escala: {name}',
   'ds.list': 'Objetos com distância publicada',
   'ds.listItem': '{name} · {distance}',
@@ -1667,6 +1668,25 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'ds.method.cepheids': 'Estrelas variáveis cefeidas',
   'ds.method.stellar-orbit':
     'Órbita de uma estrela ao redor do buraco negro central',
+  'ds.method.hst-parallax': 'Paralaxe medida pelo telescópio Hubble',
+  'ds.method.red-giant-tip': 'Topo do ramo das gigantes vermelhas',
+  'ds.method.blue-supergiants':
+    'Supergigantes azuis (brilho deduzido do espectro)',
+  'ds.method.surface-brightness-fluctuations':
+    'Flutuações do brilho superficial',
+  'ds.method.maser-disc':
+    'Órbitas de um disco de masers em torno do buraco negro central',
+  'ds.of.central-star': 'a estrela central',
+  'ds.of.pulsar': 'o pulsar no centro',
+  'ds.arm.three-kpc': 'Braço de 3 kpc',
+  'ds.arm.norma': 'Braço de Norma',
+  'ds.arm.scutum-centaurus': 'Braço Escudo-Centauro',
+  'ds.arm.sagittarius-carina': 'Braço Sagitário-Carina',
+  'ds.arm.local': 'Braço local (Órion)',
+  'ds.arm.perseus': 'Braço de Perseu',
+  'ds.arm.outer': 'Braço externo',
+  'ds.arms.note':
+    'Braços espirais: linhas ajustadas pelos autores às distâncias medidas por rádio de {stars} estrelas massivas jovens, com o centro a {centre} kpc. A faixa é a sua dispersão (um desvio padrão). Só é desenhada a parte onde estrelas foram medidas: o lado oposto da Galáxia fica vazio por falta de medidas, não por falta de braços.',
   'ds.of.young-stars': 'as estrelas jovens do aglomerado',
   'ds.of.members': 'os membros do aglomerado',
   'ds.of.cluster': 'o aglomerado',

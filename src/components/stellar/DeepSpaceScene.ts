@@ -25,6 +25,7 @@ import {
   type PlacedObject,
   type Vec3,
 } from '@/core/deepSpace';
+import { SPIRAL_ARMS, armBand } from '@/core/spiralArms';
 
 export const OBJECT_POINT_PX = 11;
 const SUN_POINT_PX = 13;
@@ -117,6 +118,8 @@ export class DeepSpaceScene {
   private readonly rings = new Map<LevelId, THREE.LineLoop[]>();
   private readonly bars: THREE.LineSegments[] = [];
   private readonly extents: Array<THREE.LineLoop | null> = [];
+  /** Les bras spiraux mesurés : une bande et sa ligne par bras, au seul niveau de la Voie lactée. */
+  private readonly arms = new THREE.Group();
   private readonly axis: THREE.Line | null;
   private readonly centrePoint: THREE.Points | null;
   private level: Level = LEVELS[0]!;
@@ -191,6 +194,8 @@ export class DeepSpaceScene {
       });
       this.rings.set(level.id, loops);
     }
+
+    this.buildArms();
 
     // ---- par objet : l'incertitude radiale, l'étendue convertie, le trait vers le plan galactique.
     const barMaterial = this.track(
@@ -292,6 +297,50 @@ export class DeepSpaceScene {
     this.setLevel(LEVELS[0]!);
   }
 
+  private buildArms(): void {
+    this.arms.name = 'spiralArms';
+    const band = this.track(
+      new THREE.MeshBasicMaterial({
+        color: 0x6fa8ff,
+        transparent: true,
+        opacity: 0.2,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    );
+    const middle = this.track(
+      new THREE.LineBasicMaterial({
+        color: 0xa9ccff,
+        transparent: true,
+        opacity: 0.75,
+        depthWrite: false,
+      })
+    );
+    for (const arm of SPIRAL_ARMS) {
+      const { line, inner, outer } = armBand(arm);
+      const ribbon = new THREE.BufferGeometry();
+      ribbon.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(
+          inner.flatMap((p, i) => [...p, ...outer[i]!]),
+          3
+        )
+      );
+      ribbon.setIndex(
+        inner
+          .slice(1)
+          .flatMap((_, i) => [0, 1, 2, 2, 1, 3].map((k) => i * 2 + k))
+      );
+      const path = new THREE.BufferGeometry().setFromPoints(
+        line.map((p) => new THREE.Vector3(...p))
+      );
+      this.geometries.push(ribbon, path);
+      this.arms.add(new THREE.Mesh(ribbon, band), new THREE.Line(path, middle));
+    }
+    for (const child of this.arms.children) child.frustumCulled = false;
+    this.scene.add(this.arms);
+  }
+
   private track<T extends THREE.Material>(material: T): T {
     this.materials.push(material);
     return material;
@@ -387,6 +436,7 @@ export class DeepSpaceScene {
       visibleAtLevel(level, Math.hypot(...this.centre) * PC_PER_KPC);
     if (this.centrePoint) this.centrePoint.visible = centreShown;
     if (this.axis) this.axis.visible = centreShown;
+    this.arms.visible = level.id === 'galaxy';
     if (this.selected >= 0 && !this.shown[this.selected]) this.setSelected(-1);
   }
 

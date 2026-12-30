@@ -377,12 +377,12 @@ export function serializeSystemAddress(
  */
 export interface DeepSpaceAddress {
   obj?: string | null;
-  level?: 'near' | 'galaxy' | 'group' | null;
+  level?: 'near' | 'galaxy' | 'group' | 'virgo' | null;
   visit?: string | null;
   step?: number;
 }
 
-const DEEP_LEVELS: readonly string[] = ['near', 'galaxy', 'group'];
+const DEEP_LEVELS: readonly string[] = ['near', 'galaxy', 'group', 'virgo'];
 
 export function parseDeepSpaceAddress(search: string): DeepSpaceAddress | null {
   const params = new URLSearchParams(search);
