@@ -1,7 +1,8 @@
 /* global Buffer, fetch */
 /**
  * LES LUNES D'ASTÉROÏDES DONT UN ARTICLE PUBLIE L'ORBITE ET LES POSITIONS OBSERVÉES (2026-12-29) : Romulus et Rémus (Sylvia), Skamandrios
- * (Hector), Alexhélios et Cléosélène (Cléopâtre), Ilmarë (Varda). Horizons n'en sert aucune.
+ * (Hector), Alexhélios et Cléosélène (Cléopâtre), Ilmarë (Varda), et depuis le 2026-12-30 Pénée (Daphné), Gǃòʼé ǃHú
+ * (Gǃkúnǁʼhòmdímà) et la lune sans nom de Huya. Horizons n'en sert aucune.
  *
  * L'orbite est celle de l'article, tournée dans l'écliptique J2000. Les positions que des télescopes ont relevées servent de témoins, par
  * le chemin de la scène (la Terre, le temps de lumière, `core/kepler.ts`) : leur écart moyen est celui que la fiche annonce. Sylvia et Varda
@@ -29,6 +30,11 @@ import { resolve } from 'node:path';
 import { fit, round, wrap } from './orbit-fit.mjs';
 
 const CACHE = resolve('.cache/published-orbits');
+/** Le fichier de chaque notice du dépôt NTRS de la NASA. */
+const NTRS_PDF = {
+  20210012935:
+    'https://ntrs.nasa.gov/api/citations/20210012935/downloads/21-52.pdf',
+};
 const DEG = Math.PI / 180;
 const OBLIQUITY = (84381.448 / 3600) * DEG;
 const JD_UNIX = 2_440_587.5;
@@ -87,6 +93,45 @@ const julianRows = (text) =>
     x: Number(x),
     y: Number(y),
   }));
+
+/** « 2459301.559 2021-03-28 Occultation -0.04146 0.00814 0.08291 0.00521 » : les mêmes colonnes, l'heure au millième de jour. */
+const huyaRows = (text) => julianRows(text.slice(text.lastIndexOf('Table 5.')));
+/** « 2008-03-28 12:05:30.1 Keck NIRC2 J -554 60 … », en millièmes de seconde d'arc. */
+const daphneRows = (text) =>
+  [
+    ...text
+      .slice(text.lastIndexOf('Table C.1:'), text.lastIndexOf('Table D.1:'))
+      .matchAll(
+        new RegExp(
+          `^(\\d{4}-\\d\\d-\\d\\d) ([\\d:]+)[.\\d]* \\w+ \\w+ \\w+ ${number} ${number} `,
+          'gm'
+        )
+      ),
+  ].map(([, day, time, x, y]) => ({
+    at: `${day}T${time}Z`,
+    x: Number(x) / 1000,
+    y: Number(y) / 1000,
+  }));
+/** « 2008/11/13 6h.6453 HST/WFPC2 45.566 44.658 0.50 -0.0871(37) -0.1215(28) … » ; une ligne à 0,06 seconde d'arc près (31 mars 2018, les deux
+ * astres confondus) ne dit rien de la position : elle est laissée de côté. */
+const grundyRows = (text) =>
+  [
+    ...text.matchAll(
+      new RegExp(
+        `^(\\d{4})/(\\d\\d)/(\\d\\d) (\\d+)h(\\.\\d+) (?:HST|Keck)/.*? [\\d.]+ [\\d.]+ [\\d.]+ ${number}\\((\\d+)\\) ${number}\\(\\d+\\)`,
+        'gm'
+      )
+    ),
+  ]
+    .filter(([, , , , , , x]) => x.split('.')[1].length === 4)
+    .map(([, year, month, day, hour, part, x, , y]) => ({
+      at: new Date(
+        Date.UTC(+year, +month - 1, +day, +hour) +
+          Math.round(Number(part) * 60) * 60_000
+      ).toISOString(),
+      x: Number(x),
+      y: Number(y),
+    }));
 
 /** « 45 Eugenia 06-Dec-03 12:42:32 -0.638 0.435 … » */
 const eugeniaRows = (text) =>
@@ -255,6 +300,56 @@ export const ARTICLE_MOONS = {
     anomaly: 145,
     period: 5.750824,
   },
+  peneius: {
+    primary: 'daphne',
+    positions: { arxiv: '1901.01890v1', table: 'table C.1', count: 30 },
+    rows: daphneRows,
+    orbit: { arxiv: '1901.01890v1', table: 'table 3' },
+    frame: 'equator',
+    a: 463.5,
+    e: 0.009,
+    i: 128.1,
+    node: 272.7,
+    peri: 171.9,
+    epochJd: 2454550.586985,
+    anomaly: 0,
+    period: 1.137446,
+  },
+  'huya-moon': {
+    primary: 'huya',
+    positions: { arxiv: '2501.09739v1', table: 'table 5', count: 8 },
+    rows: huyaRows,
+    orbit: { arxiv: '2501.09739v1', table: 'table 6' },
+    frame: 'ecliptic',
+    a: 1898,
+    e: 0.036,
+    i: 65.8,
+    node: 122.9,
+    peri: 101,
+    epochJd: 2452400,
+    anomaly: 147,
+    // L'article imprime 3,46293 jours, et le juge lui-même mal ajusté : cette période met la lune de l'autre côté de Huya en 2002. Celle qui
+    // passe par ses huit positions est plus courte d'une minute et demie ; elle seule est ajustée ici, le reste est celui du tableau.
+    period: 3.46293,
+    meanPeriod: 'fitted',
+    periodStart: 3.46186,
+  },
+  'goe-hu': {
+    primary: 'gkunhomdima',
+    positions: { ntrs: '20210012935', table: 'table 1', count: 7 },
+    rows: grundyRows,
+    orbit: { ntrs: '20210012935', table: 'table 3' },
+    frame: 'equator',
+    a: 6035,
+    e: 0.0236,
+    i: 43.75,
+    node: 110.6,
+    // L'article donne la LONGITUDE du péricentre (91 degrés) et la longitude moyenne à l'époque (344 degrés).
+    peri: 91 - 110.6,
+    epochJd: 2457000,
+    anomaly: 344 - 91,
+    period: 11.31473,
+  },
 };
 /** Tourne une orbite de l'équateur J2000 à l'écliptique J2000 : inclinaison, nœud et argument du péricentre, en degrés. */
 export function equatorToEcliptic({ i, node, peri }) {
@@ -300,15 +395,29 @@ function equatorPoint([ra, dec]) {
   return [round(wrap(node - 90), 4), round(90 - i, 4)];
 }
 
-async function pdfText(arxiv, { check, refresh }) {
-  const path = resolve(CACHE, `${arxiv}.txt`);
+/** Où se lit un article : sa notice, et son PDF. Un article absent d'arXiv se lit au dépôt de la NASA (NTRS). */
+const paperOf = ({ arxiv, ntrs }) =>
+  arxiv
+    ? {
+        name: arxiv,
+        page: `https://arxiv.org/abs/${arxiv}`,
+        pdf: `https://arxiv.org/pdf/${arxiv}`,
+      }
+    : {
+        name: `ntrs-${ntrs}`,
+        page: `https://ntrs.nasa.gov/citations/${ntrs}`,
+        pdf: NTRS_PDF[ntrs],
+      };
+
+async function pdfText({ name, pdf: url }, { check, refresh }) {
+  const path = resolve(CACHE, `${name}.txt`);
   if (!existsSync(path) || refresh) {
     if (check) throw new Error(`absent du cache : ${path}`);
     mkdirSync(CACHE, { recursive: true });
-    const response = await fetch(`https://arxiv.org/pdf/${arxiv}`);
+    const response = await fetch(url);
     const pdf = Buffer.from(await response.arrayBuffer());
     if (pdf.subarray(0, 5).toString() !== '%PDF-')
-      throw new Error(`pas un PDF : ${arxiv}`);
+      throw new Error(`pas un PDF : ${name}`);
     writeFileSync(`${path}.pdf`, pdf);
     execFileSync('pdftotext', ['-raw', `${path}.pdf`, path]);
   }
@@ -366,7 +475,7 @@ export function siderealPeriodOf(f) {
 export async function articleOrbitMoons({ sky }, options) {
   const moons = {};
   for (const [id, moon] of Object.entries(ARTICLE_MOONS)) {
-    const { text, retrieved } = await pdfText(moon.positions.arxiv, options);
+    const { text, retrieved } = await pdfText(paperOf(moon.positions), options);
     const rows = moon.rows(text);
     if (rows.length !== moon.positions.count)
       throw new Error(
@@ -407,7 +516,7 @@ export async function articleOrbitMoons({ sky }, options) {
     if (moon.meanPeriod === 'fitted') {
       // L'effet de l'aplatissement décroît comme le carré de la distance : le 1,02246 de la lune du dehors donne ici 1,0388, d'où l'on part.
       const tuned = (periodDays) => ({ ...elements, periodDays });
-      const start = moon.period / 1.0388;
+      const start = moon.periodStart ?? moon.period / 1.0388;
       const { p } = fit(([days]) => misses(tuned(days)), [start], [1e-4]);
       elements.periodDays = round(p[0], 6);
     }
@@ -453,9 +562,9 @@ export async function articleOrbitMoons({ sky }, options) {
     const days = rows.map(({ at }) => at.slice(0, 10)).sort();
     moons[id] = {
       source: {
-        url: `https://arxiv.org/abs/${moon.orbit.arxiv}`,
+        url: paperOf(moon.orbit).page,
         table: moon.orbit.table,
-        positions: `https://arxiv.org/abs/${moon.positions.arxiv}, ${moon.positions.table}`,
+        positions: `${paperOf(moon.positions).page}, ${moon.positions.table}`,
         sha256: createHash('sha256').update(text, 'latin1').digest('hex'),
         retrieved,
       },

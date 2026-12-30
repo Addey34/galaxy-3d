@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-30T21:25:41.664Z",
+  "generatedAt": "2026-12-30T22:30:12.748Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -12150,6 +12150,278 @@
       "sampleCount": 65,
       "segmentOf": "capstone",
       "flyby": true
+    },
+    "astraea": {
+      "file": "astraea.ebd5b0d80f9e.bin",
+      "target": "5;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "hebe": {
+      "file": "hebe.3368b7c998cb.bin",
+      "target": "6;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "iris": {
+      "file": "iris.967ceafa56c4.bin",
+      "target": "7;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "flora": {
+      "file": "flora.34cebec07aca.bin",
+      "target": "8;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "metis-asteroid": {
+      "file": "metis-asteroid.1e97b25b346e.bin",
+      "target": "9;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "eunomia": {
+      "file": "eunomia.aaf67812315d.bin",
+      "target": "15;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "europa-asteroid": {
+      "file": "europa-asteroid.58bba5ed479d.bin",
+      "target": "52;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 16,
+      "sampleCount": 4589
+    },
+    "cybele": {
+      "file": "cybele.13be652bc73c.bin",
+      "target": "65;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 16,
+      "sampleCount": 4589
+    },
+    "davida": {
+      "file": "davida.2d38e0641139.bin",
+      "target": "511;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "interamnia": {
+      "file": "interamnia.2aec0f18e52f.bin",
+      "target": "704;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "bamberga": {
+      "file": "bamberga.5ded6faa7860.bin",
+      "target": "324;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "daphne": {
+      "file": "daphne.0bacaa76235b.bin",
+      "target": "41;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "themis": {
+      "file": "themis.505754fe83f8.bin",
+      "target": "24;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "massalia": {
+      "file": "massalia.efdfb77877d5.bin",
+      "target": "20;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "apollo": {
+      "file": "apollo.72b3f0a3a571.bin",
+      "target": "1862;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "aten": {
+      "file": "aten.d44bc102a407.bin",
+      "target": "2062;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "amor": {
+      "file": "amor.bfd9d225d0be.bin",
+      "target": "1221;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "icarus": {
+      "file": "icarus.175f6757ca3a.bin",
+      "target": "1566;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "cruithne": {
+      "file": "cruithne.e5cf19821a0a.bin",
+      "target": "3753;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "florence": {
+      "file": "florence.6f719ccf1775.bin",
+      "target": "3122;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "golevka": {
+      "file": "golevka.1f83e487c71f.bin",
+      "target": "6489;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "moshup": {
+      "file": "moshup.ea89a2c51b2c.bin",
+      "target": "66391;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "2024-yr4": {
+      "file": "2024-yr4.53d002c06006.bin",
+      "target": "DES=2024 YR4;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "hyakutake": {
+      "file": "hyakutake.e3f851d9e086.bin",
+      "target": "DES=C/1996 B2;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "neowise": {
+      "file": "neowise.ed137f47f516.bin",
+      "target": "DES=C/2020 F3;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "holmes": {
+      "file": "holmes.8fb0c5d2a13a.bin",
+      "target": "90000287;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "swift-tuttle": {
+      "file": "swift-tuttle.499e98119922.bin",
+      "target": "90000985;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "tempel-tuttle": {
+      "file": "tempel-tuttle.cfd5c3e470c7.bin",
+      "target": "90000626;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 4,
+      "sampleCount": 18354
+    },
+    "mani": {
+      "file": "mani.391fcb3fb9c1.bin",
+      "target": "307261;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "achlys": {
+      "file": "achlys.f3d9c3d2596f.bin",
+      "target": "208996;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "huya": {
+      "file": "huya.5422652f9f83.bin",
+      "target": "38628;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "chaos": {
+      "file": "chaos.fbbd1a753324.bin",
+      "target": "19521;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "leleakuhonua": {
+      "file": "leleakuhonua.6d832ec1c392.bin",
+      "target": "541132;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
+    },
+    "gkunhomdima": {
+      "file": "gkunhomdima.781bf97ab837.bin",
+      "target": "229762;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 64,
+      "sampleCount": 1148
     }
   }
 }

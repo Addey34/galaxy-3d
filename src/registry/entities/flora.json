@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "flora",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Flora",
+      "fr": "Flore",
+      "es": "Flora",
+      "pt-BR": "Flora"
+    },
+    "a": 2.201373708895104,
+    "e": 0.1562998328010596,
+    "iDeg": 5.890333821072728,
+    "omDeg": 110.8432577322799,
+    "wDeg": 285.4235777073181,
+    "maDeg": 211.2760655777123,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xe0a8b0",
+    "fallbackColor": "0x838383",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.13,
+      "albedo": 0.226,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.226 +/- 0.041",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Vernazza et al. 2021 (A&A 654, A56), DAMIT model 5928 (CC BY 4.0), used at its full 1,152 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Vernazza et al. 2021 (A&A 654, A56), modèle DAMIT 5928 (CC BY 4.0), employé avec ses 1 152 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5928 (CC BY 4.0), usado con sus 1152 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5928 (CC BY 4.0), usado com as suas 1152 facetas completas."
+      }
+    },
+    "description": {
+      "en": "The largest member of a great family of rocky asteroids at the inner edge of the main belt, to which it gives its name. They are thought to be the pieces of one larger body, broken long ago. John Russell Hind found it in London in October 1847, two months after Iris.",
+      "fr": "Le plus gros membre d’une grande famille d’astéroïdes rocheux, au bord intérieur de la ceinture principale, à laquelle il donne son nom. On pense que ce sont les morceaux d’un même corps plus gros, brisé il y a longtemps. John Russell Hind l’a trouvé à Londres en octobre 1847, deux mois après Iris.",
+      "es": "El miembro más grande de una gran familia de asteroides rocosos, en el borde interior del cinturón principal, a la que da su nombre. Se piensa que son los pedazos de un mismo cuerpo mayor, roto hace mucho tiempo. John Russell Hind lo halló en Londres en octubre de 1847, dos meses después de Iris.",
+      "pt-BR": "O maior membro de uma grande família de asteroides rochosos, na borda interna do cinturão principal, à qual dá o seu nome. Acredita-se que sejam os pedaços de um mesmo corpo maior, quebrado há muito tempo. John Russell Hind o encontrou em Londres em outubro de 1847, dois meses depois de Íris."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/8_Flora",
+      "fr": "https://fr.wikipedia.org/wiki/(8)_Flore",
+      "es": "https://es.wikipedia.org/wiki/(8)_Flora",
+      "pt-BR": "https://pt.wikipedia.org/wiki/8_Flora"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 143
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 1,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 5928, Vernazza et al. (2021)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 88.2,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 5928, Vernazza et al. (2021)"
+    },
+    "rotationPeriod": {
+      "value": 12.866674,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 5928, Vernazza et al. (2021)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (8;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

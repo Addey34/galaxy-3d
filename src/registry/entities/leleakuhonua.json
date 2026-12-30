@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "leleakuhonua",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Buie et al. 2020, une seule corde le 2018-10-20"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Leleākūhonua",
+      "fr": "Leleākūhonua",
+      "es": "Leleākūhonua",
+      "pt-BR": "Leleākūhonua"
+    },
+    "a": 1212.140969060006,
+    "e": 0.9465687818331787,
+    "iDeg": 11.67012267871938,
+    "omDeg": 300.9806439364086,
+    "wDeg": 118.2571374694329,
+    "maDeg": 359.5506194259266,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0x8f9be0",
+    "fallbackColor": "0x7e7e7e",
+    "description": {
+      "en": "One of the farthest travellers known. It never comes closer to the Sun than twice the distance of Neptune, and at the other end of its orbit it goes thirty times farther still. One lap takes more than thirty thousand years. It was found in Hawaii in October 2015, near Halloween, and nicknamed the Goblin. It is about 220 kilometres wide.",
+      "fr": "L’un des plus lointains voyageurs connus. Il ne s’approche jamais du Soleil à moins de deux fois la distance de Neptune, et à l’autre bout de son orbite il va encore trente fois plus loin. Un tour prend plus de trente mille ans. Il a été trouvé à Hawaï en octobre 2015, vers Halloween, et surnommé le Gobelin. Il mesure environ 220 kilomètres.",
+      "es": "Uno de los viajeros más lejanos que se conocen. Nunca se acerca al Sol a menos del doble de la distancia de Neptuno, y en el otro extremo de su órbita va treinta veces más lejos todavía. Una vuelta le lleva más de treinta mil años. Se halló en Hawái en octubre de 2015, cerca de Halloween, y lo apodaron el Duende. Mide unos 220 kilómetros.",
+      "pt-BR": "Um dos viajantes mais distantes que se conhecem. Nunca chega mais perto do Sol do que o dobro da distância de Netuno, e no outro extremo da sua órbita vai ainda trinta vezes mais longe. Uma volta leva mais de trinta mil anos. Foi encontrado no Havaí em outubro de 2015, perto do Halloween, e apelidado de Duende. Tem cerca de 220 quilômetros."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/541132_Lele%C4%81k%C5%ABhonua",
+      "fr": "https://fr.wikipedia.org/wiki/(541132)_Lele%C4%81k%C5%ABhonua",
+      "es": "https://es.wikipedia.org/wiki/(541132)_Lele%C4%81k%C5%ABhonua",
+      "pt-BR": "https://pt.wikipedia.org/wiki/541132_Lele%C4%81k%C5%ABhonua"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 110,
+      "source": "buie-2020-leleakuhonua",
+      "method": "measured",
+      "uncertainty": 12
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (541132;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

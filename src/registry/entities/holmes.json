@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "holmes",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Holmes",
+      "fr": "Holmes",
+      "es": "Holmes",
+      "pt-BR": "Holmes"
+    },
+    "a": 3.642343207170062,
+    "e": 0.4261340486489084,
+    "iDeg": 19.00473770348777,
+    "omDeg": 326.6005862812756,
+    "wDeg": 24.59686397739488,
+    "maDeg": 252.1272271028352,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xb5d6ff",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "An ordinary comet that went wild. On 24 October 2007, in less than two days, it became about half a million times brighter and was seen with the naked eye. The cloud of dust it had thrown out grew wider than the Sun. It had done the same in 1892, when Edwin Holmes found it. Nobody knows for sure why.",
+      "fr": "Une comète ordinaire qui s’est emballée. Le 24 octobre 2007, en moins de deux jours, elle est devenue environ un demi-million de fois plus brillante et s’est vue à l’œil nu. Le nuage de poussière qu’elle avait éjecté est devenu plus large que le Soleil. Elle avait fait de même en 1892, quand Edwin Holmes l’a trouvée. Personne ne sait vraiment pourquoi.",
+      "es": "Un cometa corriente que se desbocó. El 24 de octubre de 2007, en menos de dos días, se volvió cerca de medio millón de veces más brillante y se vio a simple vista. La nube de polvo que había expulsado llegó a ser más ancha que el Sol. Había hecho lo mismo en 1892, cuando Edwin Holmes lo halló. Nadie sabe con certeza por qué.",
+      "pt-BR": "Um cometa comum que se descontrolou. Em 24 de outubro de 2007, em menos de dois dias, ele ficou cerca de meio milhão de vezes mais brilhante e foi visto a olho nu. A nuvem de poeira que ele havia lançado ficou mais larga do que o Sol. Tinha feito o mesmo em 1892, quando Edwin Holmes o encontrou. Ninguém sabe ao certo por quê."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_Holmes",
+      "fr": "https://fr.wikipedia.org/wiki/17P/Holmes",
+      "es": "https://es.wikipedia.org/wiki/17P/Holmes",
+      "pt-BR": "https://pt.wikipedia.org/wiki/17P/Holmes"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 3.42
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "DASTCOM"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (90000287;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

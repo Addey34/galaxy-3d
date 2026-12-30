@@ -1,0 +1,105 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "2024-yr4",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "2024 YR4",
+      "fr": "2024 YR4",
+      "es": "2024 YR4",
+      "pt-BR": "2024 YR4"
+    },
+    "a": 2.515852478115653,
+    "e": 0.6614477261038025,
+    "iDeg": 3.408144583730153,
+    "omDeg": 271.3645650735239,
+    "wDeg": 134.3661488474346,
+    "maDeg": 99.93597858880435,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xff7f6e",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "A rock 60 metres wide that worried the world. Found in December 2024 by the ATLAS telescope in Chile, it had, for a few days of February 2025, about three chances in a hundred of striking Earth on 22 December 2032. More measurements ruled that out, and in 2026 the James Webb telescope showed that it will miss the Moon as well.",
+      "fr": "Un rocher de 60 mètres qui a inquiété le monde. Trouvé en décembre 2024 par le télescope ATLAS au Chili, il a eu, pendant quelques jours de février 2025, environ trois chances sur cent de frapper la Terre le 22 décembre 2032. D’autres mesures l’ont exclu, et en 2026 le télescope James-Webb a montré qu’il manquera aussi la Lune.",
+      "es": "Una roca de 60 metros que preocupó al mundo. Hallada en diciembre de 2024 por el telescopio ATLAS en Chile, tuvo, durante unos días de febrero de 2025, cerca de tres posibilidades entre cien de chocar con la Tierra el 22 de diciembre de 2032. Otras medidas lo descartaron, y en 2026 el telescopio James Webb mostró que tampoco chocará con la Luna.",
+      "pt-BR": "Uma rocha de 60 metros que preocupou o mundo. Encontrada em dezembro de 2024 pelo telescópio ATLAS no Chile, ela teve, durante alguns dias de fevereiro de 2025, cerca de três chances em cem de atingir a Terra em 22 de dezembro de 2032. Outras medições descartaram isso, e em 2026 o telescópio James Webb mostrou que ela também não atingirá a Lua."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/2024_YR4",
+      "fr": "https://fr.wikipedia.org/wiki/2024_YR4",
+      "es": "https://es.wikipedia.org/wiki/2024_YR4",
+      "pt-BR": "https://pt.wikipedia.org/wiki/2024_YR4"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 0.06
+      },
+      "source": "rivkin-2025-yr4",
+      "method": "derived",
+      "uncertainty": 0.0035,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 0.32433,
+      "source": "rivkin-2025-yr4",
+      "method": "measured"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=2024 YR4;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

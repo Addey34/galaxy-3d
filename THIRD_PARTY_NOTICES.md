@@ -587,6 +587,43 @@ and `public/assets/models/psyche/psyche_shape_1k.glb`: asteroids
 - **Modification**: converted to glTF at its full resolution, with its long axis, the one it rolls
   around, brought onto +Y. It carries a uniform colour at its published albedo.
 
+`public/assets/models/astraea/astraea_shape_1k.glb`,
+`public/assets/models/hebe/hebe_shape_1k.glb`,
+`public/assets/models/iris/iris_shape_1k.glb`,
+`public/assets/models/flora/flora_shape_1k.glb`,
+`public/assets/models/metis-asteroid/metis-asteroid_shape_1k.glb`,
+`public/assets/models/eunomia/eunomia_shape_1k.glb`,
+`public/assets/models/themis/themis_shape_1k.glb`,
+`public/assets/models/daphne/daphne_shape_1k.glb`,
+`public/assets/models/europa-asteroid/europa-asteroid_shape_1k.glb`,
+`public/assets/models/davida/davida_shape_1k.glb`,
+`public/assets/models/interamnia/interamnia_shape_1k.glb` and
+`public/assets/models/apollo/apollo_shape_1k.glb`: asteroids (5) Astraea, (6) Hebe,
+(7) Iris, (8) Flora, (9) Metis, (15) Eunomia, (24) Themis, (41) Daphne, (52) Europa, (511) Davida,
+(704) Interamnia and (1862) Apollo.
+
+- **Source**: DAMIT (Charles University, Prague), models 1816, 5925, 1854, 5928, 5927, 5910, 5916, 1793,
+  463, 5921, 4393 and 273. **Licence: CC BY 4.0**, with the attribution displayed in the app's info card.
+- **Data credit**: Astraea and Europa, Hanuš et al. 2017, *A&A* 601, A114; Iris, Viikinkoski et al. 2017,
+  *A&A* 607, A117; Hebe, Flora, Metis, Eunomia, Themis and Davida, Vernazza et al. 2021, *A&A* 654, A56;
+  Daphne, Carry et al. 2019, *A&A* 623, A132; Interamnia, Hanuš et al. 2020, *A&A* 633, A65; Apollo,
+  Ďurech et al. 2008, *A&A* 488, 345.
+- **Modification**: converted to glTF at their full resolution, with the pole brought onto +Y;
+  nothing decimated. Apollo, which DAMIT publishes without a size, is scaled to its published mean
+  diameter. Each carries a uniform colour at its published albedo.
+
+`public/assets/models/golevka/golevka_shape_1k.glb` and `public/assets/models/moshup/moshup_shape_1k.glb`:
+asteroids (6489) Golevka and (66391) Moshup.
+
+- **Source**: NASA/JPL, asteroid radar research, `golevka.obj` and `kw4a.obj`
+  (<https://echo.jpl.nasa.gov/asteroids/shapes/>). Courtesy NASA/JPL-Caltech. The files carry no notice of
+  their own; the [use policy](https://www.jpl.nasa.gov/jpl-image-use-policy) of JPL public web sites, written
+  for images and video, allows any use without prior permission.
+- **Data credit**: Golevka, R. S. Hudson et al. 2000, *Icarus* 148, 37; Moshup, S. J. Ostro et al. 2006,
+  *Science* 314, 1276, from radar observations at Goldstone and Arecibo.
+- **Modification**: converted to glTF at their full resolution, with the pole brought onto +Y; nothing
+  decimated. Each carries a uniform colour at its published albedo.
+
 **Surface colour baked into the models** (`scripts/bake-shape-colour.mjs`, per-vertex colour, no
 texture shipped). Mean brightness = the published geometric albedo converted to the app's display
 convention measured on the Moon texture; contrasts and colour ratios come from mission maps:

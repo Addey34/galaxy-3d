@@ -1,0 +1,125 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "moshup",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Moshup",
+      "fr": "Moshup",
+      "es": "Moshup",
+      "pt-BR": "Moshup"
+    },
+    "a": 0.6423910211081221,
+    "e": 0.68839401631175,
+    "iDeg": 38.87964124597806,
+    "omDeg": 244.8962824511075,
+    "wDeg": 192.652620341586,
+    "maDeg": 61.08917054603828,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xc4a484",
+    "fallbackColor": "0x707070",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.19,
+      "albedo": 0.162,
+      "albedoSource": "Scheirich et al. 2019 (arXiv:1912.06456), 0.162",
+      "colourSource": null,
+      "credit": {
+        "en": "Radar from Goldstone (NASA/JPL) and Arecibo, shape model by S. J. Ostro et al. 2006 (Science 314, 1276), NASA/JPL asteroid radar research, used at its full 9,168 facets.",
+        "fr": "Radar de Goldstone (NASA/JPL) et d’Arecibo, modèle de forme de S. J. Ostro et al. 2006 (Science 314, 1276), NASA/JPL asteroid radar research, employé avec ses 9 168 facettes.",
+        "es": "Radar de Goldstone (NASA/JPL) y de Arecibo, modelo de forma de S. J. Ostro et al. 2006 (Science 314, 1276), NASA/JPL asteroid radar research, usado con sus 9168 facetas completas.",
+        "pt-BR": "Radar de Goldstone (NASA/JPL) e de Arecibo, modelo de forma de S. J. Ostro et al. 2006 (Science 314, 1276), NASA/JPL asteroid radar research, usado com as suas 9168 facetas completas."
+      }
+    },
+    "description": {
+      "en": "A spinning top 1.3 kilometres wide, with a small moon, Squannit. It turns so fast, once in less than three hours, that at its equator pebbles barely stay on the ground. It passed five million kilometres from Earth in May 2019. Moshup is a giant in the stories of the Mohegan people, and Squannit is his wife.",
+      "fr": "Une toupie de 1,3 kilomètre, avec une petite lune, Squannit. Il tourne si vite, en moins de trois heures, qu’à son équateur les cailloux tiennent à peine au sol. Il est passé à cinq millions de kilomètres de la Terre en mai 2019. Moshup est un géant des récits du peuple mohegan, et Squannit est sa femme.",
+      "es": "Una peonza de 1,3 kilómetros, con una pequeña luna, Squannit. Gira tan rápido, en menos de tres horas, que en su ecuador las piedras apenas se quedan en el suelo. Pasó a cinco millones de kilómetros de la Tierra en mayo de 2019. Moshup es un gigante de los relatos del pueblo mohegan, y Squannit es su esposa.",
+      "pt-BR": "Um pião de 1,3 quilômetro, com uma pequena lua, Squannit. Gira tão rápido, em menos de três horas, que no seu equador as pedras mal ficam no chão. Passou a cinco milhões de quilômetros da Terra em maio de 2019. Moshup é um gigante das histórias do povo mohegan, e Squannit é a sua esposa."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/66391_Moshup",
+      "fr": "https://fr.wikipedia.org/wiki/(66391)_Moshup",
+      "es": "https://es.wikipedia.org/wiki/(66391)_Moshup"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 1.317
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.02,
+      "detail": "radiusFromDiameter",
+      "citation": "Ostro et al. 2006, Science 314, 1276-1280."
+    },
+    "massKg": {
+      "value": {
+        "$density": 1.974,
+        "$radiusKm": {
+          "$diameterKm": 1.317
+        }
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "massFromDensity",
+      "citation": "Ostro et al. 2006, Science 314, 1276-1280."
+    },
+    "gravity": {
+      "value": {
+        "$massKg": {
+          "$density": 1.974,
+          "$radiusKm": {
+            "$diameterKm": 1.317
+          }
+        },
+        "$radiusKm": {
+          "$diameterKm": 1.317
+        }
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "gravityFromMass",
+      "citation": "Ostro et al. 2006, Science 314, 1276-1280."
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 168.5,
+      "source": "scheirich-2019-moshup",
+      "method": "derived",
+      "detail": "obliquityFromPole"
+    },
+    "rotationPeriod": {
+      "value": 2.7645,
+      "source": "scheirich-2019-moshup",
+      "method": "measured",
+      "uncertainty": 0.0003
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (66391;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

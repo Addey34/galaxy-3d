@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "icarus",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Icarus",
+      "fr": "Icare",
+      "es": "Ícaro",
+      "pt-BR": "Ícaro"
+    },
+    "a": 1.078037729512983,
+    "e": 0.8270076742924194,
+    "iDeg": 22.80280004942659,
+    "omDeg": 87.95179128353675,
+    "wDeg": 31.43917786589369,
+    "maDeg": 189.1790593979374,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xff9d5c",
+    "fallbackColor": "0xbdbdbd",
+    "description": {
+      "en": "Named after the boy who flew too close to the Sun: at its nearest, this asteroid goes well inside the orbit of Mercury. Walter Baade found it at Palomar in 1949. It is about a kilometre wide and turns in a little over two hours. In 1968 it became the first asteroid ever caught by radar.",
+      "fr": "Il porte le nom du garçon qui vola trop près du Soleil : au plus près, cet astéroïde passe bien à l’intérieur de l’orbite de Mercure. Walter Baade l’a trouvé à Palomar en 1949. Il mesure environ un kilomètre et tourne sur lui-même en un peu plus de deux heures. En 1968, il a été le premier astéroïde capté au radar.",
+      "es": "Lleva el nombre del muchacho que voló demasiado cerca del Sol: en su punto más próximo, este asteroide pasa muy por dentro de la órbita de Mercurio. Walter Baade lo halló en Palomar en 1949. Mide cerca de un kilómetro y gira en poco más de dos horas. En 1968 fue el primer asteroide captado por radar.",
+      "pt-BR": "Tem o nome do menino que voou perto demais do Sol: no ponto mais próximo, este asteroide passa bem por dentro da órbita de Mercúrio. Walter Baade o encontrou em Palomar em 1949. Tem cerca de um quilômetro e gira em pouco mais de duas horas. Em 1968 foi o primeiro asteroide captado por radar."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/1566_Icarus",
+      "fr": "https://fr.wikipedia.org/wiki/(1566)_Icare",
+      "es": "https://es.wikipedia.org/wiki/(1566)_%C3%8Dcaro",
+      "pt-BR": "https://pt.wikipedia.org/wiki/1566_%C3%8Dcaro"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 1
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Hazards due to Comets and Asteroids (1994), Ed. T. Gehrels, pp.540-543"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 2.2726,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (1566;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

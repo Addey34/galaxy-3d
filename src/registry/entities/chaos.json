@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "chaos",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Chaos",
+      "fr": "Chaos",
+      "es": "Chaos",
+      "pt-BR": "Caos"
+    },
+    "a": 45.73206890322032,
+    "e": 0.103461688751024,
+    "iDeg": 12.03536893909814,
+    "omDeg": 49.98049683111112,
+    "wDeg": 57.4262929640126,
+    "maDeg": 349.650220107286,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xa07f9f",
+    "fallbackColor": "0x484848",
+    "visualRadius": 0.0471,
+    "description": {
+      "en": "A large, dark and reddish world of the Kuiper belt, beyond Neptune. It was found at Kitt Peak, in Arizona, in November 1998. Its size, about 600 kilometres, is known only from its heat, with a wide margin. In the Greek stories, Chaos is the emptiness that came before everything.",
+      "fr": "Un grand monde sombre et rougeâtre de la ceinture de Kuiper, au-delà de Neptune. Il a été trouvé à Kitt Peak, en Arizona, en novembre 1998. Sa taille, environ 600 kilomètres, n’est connue que par sa chaleur, avec une large marge. Dans les récits grecs, Chaos est le vide qui a tout précédé.",
+      "es": "Un mundo grande, oscuro y rojizo del cinturón de Kuiper, más allá de Neptuno. Se halló en Kitt Peak, en Arizona, en noviembre de 1998. Su tamaño, unos 600 kilómetros, solo se conoce por su calor, con un margen amplio. En los relatos griegos, Caos es el vacío que precedió a todo.",
+      "pt-BR": "Um mundo grande, escuro e avermelhado do cinturão de Kuiper, além de Netuno. Foi encontrado em Kitt Peak, no Arizona, em novembro de 1998. O seu tamanho, cerca de 600 quilômetros, só é conhecido pelo seu calor, com uma margem ampla. Nas histórias gregas, Caos é o vazio que veio antes de tudo."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/19521_Chaos",
+      "fr": "https://fr.wikipedia.org/wiki/(19521)_Chaos",
+      "es": "https://es.wikipedia.org/wiki/(19521)_Chaos",
+      "pt-BR": "https://pt.wikipedia.org/wiki/19521_Caos"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 600
+      },
+      "source": "vilenius-2012-chaos",
+      "method": "derived",
+      "uncertainty": 70,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (19521;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

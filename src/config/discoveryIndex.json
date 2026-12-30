@@ -26,6 +26,11 @@
    "title": "Comet 1P/Halley",
    "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
   },
+  "esa": {
+   "publisher": "ESA",
+   "title": "Comet Hyakutake",
+   "url": "https://sci.esa.int/web/soho/-/12367-comet-hyakutake"
+  },
   "nasa": {
    "publisher": "NASA",
    "title": "NASA’s Lucy Spacecraft Discovers 2nd Asteroid During Dinkinesh Flyby",
@@ -38,6 +43,31 @@
   }
  },
  "bodies": {
+  "2024-yr4": {
+   "claims": [
+    {
+     "source": "esa",
+     "form": "day",
+     "day": "2024-12-27",
+     "who": "ATLAS",
+     "url": "https://www.esa.int/Space_Safety/Planetary_Defence/ESA_actively_monitoring_near-Earth_asteroid_2024_YR4",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "achlys": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2003-01-13",
+     "who": "Trujillo, C. A., Brown, M. E.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=208996",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "actaea": {
    "claims": [
     {
@@ -173,6 +203,19 @@
     }
    ]
   },
+  "amor": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1932-03-12",
+     "who": "Delporte, E.",
+     "where": "Uccle",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1221",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "ananke": {
    "claims": [
     {
@@ -246,6 +289,19 @@
     }
    ]
   },
+  "apollo": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1932-04-24",
+     "who": "Reinmuth, K.",
+     "where": "Heidelberg",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1862",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "apophis": {
    "claims": [
     {
@@ -302,6 +358,32 @@
     }
    ]
   },
+  "astraea": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1845-12-08",
+     "who": "Hencke, K. L.",
+     "where": "Driesen",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=5",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "aten": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1976-01-07",
+     "who": "Helin, E. F.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2062",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "atlas-moon": {
    "claims": [
     {
@@ -329,6 +411,19 @@
      "ref": "MPEC 2002-J54",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "bamberga": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1892-02-25",
+     "who": "Palisa, J.",
+     "where": "Vienna",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=324",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -566,6 +661,19 @@
     }
    ]
   },
+  "chaos": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1998-11-19",
+     "who": "Buie, M. W.",
+     "where": "Kitt Peak",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=19521",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "chariklo": {
    "claims": [
     {
@@ -665,6 +773,19 @@
     }
    ]
   },
+  "cruithne": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1986-10-10",
+     "who": "Waldron, D.",
+     "where": "Siding Spring",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3753",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "cupid": {
    "claims": [
     {
@@ -677,6 +798,19 @@
      "ref": "IAUC 8209",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "cybele": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1861-03-08",
+     "who": "Tempel, E. W.",
+     "where": "Marseille",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=65",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -710,6 +844,19 @@
     }
    ]
   },
+  "daphne": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1856-05-22",
+     "who": "Goldschmidt, H.",
+     "where": "Paris",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=41",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "daphnis": {
    "claims": [
     {
@@ -722,6 +869,19 @@
      "ref": "IAUC 8524",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "davida": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1903-05-30",
+     "who": "Dugan, R. S.",
+     "where": "Heidelberg",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=511",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -1075,6 +1235,19 @@
     }
    ]
   },
+  "eunomia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1851-07-29",
+     "who": "De Gasparis, A.",
+     "where": "Naples",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=15",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "eupheme": {
    "claims": [
     {
@@ -1117,6 +1290,19 @@
      "ref": "IAU WGPSN",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "europa-asteroid": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1858-02-04",
+     "who": "Goldschmidt, H.",
+     "where": "Paris",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=52",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -1190,6 +1376,32 @@
      "ref": "IAUC 8213",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "flora": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1847-10-18",
+     "who": "Hind, J. R.",
+     "where": "London",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=8",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "florence": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1981-03-02",
+     "who": "Bus, S. J.",
+     "where": "Siding Spring",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3122",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -1319,6 +1531,47 @@
      "where": "Nice Observatory, France",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=21P",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "gkunhomdima": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2007-10-19",
+     "who": "Palomar",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=229762",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "goe-hu": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2008
+     ],
+     "who": null,
+     "ref": "Noll et al. (2011)",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=229762",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "golevka": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1991-05-10",
+     "who": "Helin, E. F.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=6489",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -1498,6 +1751,19 @@
     }
    ]
   },
+  "hebe": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1847-07-01",
+     "who": "Hencke, K. L.",
+     "where": "Driesen",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=6",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "hegemone": {
    "claims": [
     {
@@ -1631,6 +1897,59 @@
     }
    ]
   },
+  "holmes": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1892-11-07",
+     "who": "Holmes, Edwin",
+     "where": "London, England",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=17P",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "huya": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2000-03-10",
+     "who": "Ferrin, I.",
+     "where": "Merida",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=38628",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "huya-moon": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2012
+     ],
+     "who": null,
+     "ref": "Noll et al. (2012), IAUC 9253",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=38628",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "hyakutake": {
+   "claims": [
+    {
+     "source": "esa",
+     "form": "day",
+     "day": "1996-01-30",
+     "who": "Yuji Hyakutake",
+     "url": "https://sci.esa.int/web/soho/-/12367-comet-hyakutake",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "hydra": {
    "claims": [
     {
@@ -1704,6 +2023,19 @@
     }
    ]
   },
+  "icarus": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1949-06-27",
+     "who": "Baade, W.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1566",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "ida": {
    "claims": [
     {
@@ -1747,6 +2079,19 @@
     }
    ]
   },
+  "interamnia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1910-10-02",
+     "who": "Cerulli, V.",
+     "where": "Teramo",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=704",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "io": {
    "claims": [
     {
@@ -1774,6 +2119,19 @@
      "ref": "IAUC 7555",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "iris": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1847-08-13",
+     "who": "Hind, J. R.",
+     "where": "London",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=7",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -2063,6 +2421,19 @@
     }
    ]
   },
+  "leleakuhonua": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2015-10-13",
+     "who": "Tholen, D. J., Trujillo, C. A.",
+     "where": "Mauna Kea",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=541132",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "leucus": {
    "claims": [
     {
@@ -2147,6 +2518,19 @@
     }
    ]
   },
+  "mani": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "2002-06-18",
+     "who": "Trujillo, C. A., Brown, M. E.",
+     "where": "Palomar",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=307261",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "margaret": {
    "claims": [
     {
@@ -2169,6 +2553,19 @@
      "form": "prehistoric",
      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "massalia": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1852-09-19",
+     "who": "De Gasparis, A.",
+     "where": "Naples",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=20",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -2268,6 +2665,19 @@
     }
    ]
   },
+  "metis-asteroid": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1848-04-25",
+     "who": "Graham, A.",
+     "where": "Markree",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=9",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "mimas": {
    "claims": [
     {
@@ -2338,6 +2748,19 @@
     }
    ]
   },
+  "moshup": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1999-05-20",
+     "who": "LINEAR",
+     "where": "Socorro",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=66391",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "mundilfari": {
    "claims": [
     {
@@ -2395,6 +2818,18 @@
      "ref": "IAUC 8116",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "neowise": {
+   "claims": [
+    {
+     "source": "nasa-science",
+     "form": "day",
+     "day": "2020-03-27",
+     "who": "NEOWISE",
+     "url": "https://science.nasa.gov/earth/earth-observatory/on-this-day-in-2020-comet-neowise-151536/",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -2654,6 +3089,21 @@
      "where": "Heidelberg",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=617",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "peneius": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2008
+     ],
+     "who": null,
+     "ref": "Conrad et al. (2008), IAUC 8930",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=41",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -3272,6 +3722,19 @@
     }
    ]
   },
+  "swift-tuttle": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1862-07-16",
+     "who": "Swift, Lewis",
+     "where": "Marathon, New York",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=109P",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "sycorax": {
    "claims": [
     {
@@ -3373,6 +3836,19 @@
     }
    ]
   },
+  "tempel-tuttle": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1866-01-06",
+     "who": "Tuttle, Horace",
+     "where": "Harvard College Observatory, Massachusetts",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=55P",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "tethys": {
    "claims": [
     {
@@ -3430,6 +3906,19 @@
      "ref": "IAUC 8276",
      "url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "themis": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1853-04-05",
+     "who": "De Gasparis, A.",
+     "where": "Naples",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=24",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -3766,6 +4255,27 @@
   }
  },
  "systems": {
+  "achlys": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=208996",
+   "total": 1,
+   "bytes": 97,
+   "retrieved": "2026-12-30"
+  },
+  "apollo": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1862",
+   "total": 1,
+   "bytes": 93,
+   "retrieved": "2026-12-30"
+  },
+  "daphne": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=41",
+   "total": 1,
+   "bytes": 133,
+   "retrieved": "2026-12-30"
+  },
   "didymos": {
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=65803",
@@ -3801,6 +4311,20 @@
    "bytes": 112,
    "retrieved": "2026-12-23"
   },
+  "florence": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3122",
+   "total": 2,
+   "bytes": 213,
+   "retrieved": "2026-12-30"
+  },
+  "gkunhomdima": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=229762",
+   "total": 1,
+   "bytes": 130,
+   "retrieved": "2026-12-30"
+  },
   "gonggong": {
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=225088",
@@ -3821,6 +4345,13 @@
    "total": 1,
    "bytes": 143,
    "retrieved": "2026-12-29"
+  },
+  "huya": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=38628",
+   "total": 1,
+   "bytes": 112,
+   "retrieved": "2026-12-30"
   },
   "ida": {
    "source": "sbdb",
@@ -3856,6 +4387,13 @@
    "total": 2,
    "bytes": 167,
    "retrieved": "2026-12-23"
+  },
+  "moshup": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=66391",
+   "total": 1,
+   "bytes": 121,
+   "retrieved": "2026-12-30"
   },
   "neptune": {
    "source": "jpl-sats",

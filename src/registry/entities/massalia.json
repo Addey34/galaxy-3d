@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "massalia",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "ambiguous-solutions",
+      "source": "DAMIT 118, 119 et 16321 : trois axes différents, aucune taille étalonnée"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Massalia",
+      "fr": "Massalia",
+      "es": "Massalia",
+      "pt-BR": "Massalia"
+    },
+    "a": 2.408209292482799,
+    "e": 0.1437101158354999,
+    "iDeg": 0.7092763252850331,
+    "omDeg": 205.9521631763909,
+    "wDeg": 257.2155717271972,
+    "maDeg": 40.83214436939245,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd6946b",
+    "fallbackColor": "0x878787",
+    "description": {
+      "en": "A rocky asteroid about 135 kilometres wide, found in September 1852 by Annibale de Gasparis in Naples, then the next night by Jean Chacornac at Marseille. It carries the ancient Greek name of that city. In 2024, astronomers traced one of the most common kinds of meteorites back to the collisions that struck it.",
+      "fr": "Un astéroïde rocheux d’environ 135 kilomètres, trouvé en septembre 1852 par Annibale de Gasparis à Naples, puis la nuit suivante par Jean Chacornac à Marseille. Il porte le nom grec antique de cette ville. En 2024, des astronomes ont fait remonter l’une des sortes de météorites les plus communes aux collisions qu’il a subies.",
+      "es": "Un asteroide rocoso de unos 135 kilómetros, hallado en septiembre de 1852 por Annibale de Gasparis en Nápoles y, la noche siguiente, por Jean Chacornac en Marsella. Lleva el antiguo nombre griego de esa ciudad. En 2024, unos astrónomos relacionaron uno de los tipos de meteoritos más comunes con las colisiones que sufrió.",
+      "pt-BR": "Um asteroide rochoso de cerca de 135 quilômetros, encontrado em setembro de 1852 por Annibale de Gasparis em Nápoles e, na noite seguinte, por Jean Chacornac em Marselha. Tem o antigo nome grego dessa cidade. Em 2024, astrônomos ligaram um dos tipos de meteoritos mais comuns às colisões que ele sofreu."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/20_Massalia",
+      "fr": "https://fr.wikipedia.org/wiki/(20)_Massalia",
+      "es": "https://es.wikipedia.org/wiki/(20)_Massalia",
+      "pt-BR": "https://pt.wikipedia.org/wiki/20_Massalia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 135.68
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 1.837,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2012ApJ...759L...8M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 8.098,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (20;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

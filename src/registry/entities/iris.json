@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "iris",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Iris",
+      "fr": "Iris",
+      "es": "Iris",
+      "pt-BR": "Íris"
+    },
+    "a": 2.386313917502079,
+    "e": 0.230226879345021,
+    "iDeg": 5.518691392139845,
+    "omDeg": 259.4924940940255,
+    "wDeg": 145.4605578873785,
+    "maDeg": 72.70726866519504,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xc9d17a",
+    "fallbackColor": "0x8f8f8f",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.29,
+      "albedo": 0.2766,
+      "albedoSource": "IRAS-A-FPA-3-RDR-IMPS-V6.0 (JPL SBDB), 0.2766 +/- 0.03",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Viikinkoski et al. 2017 (A&A 607, A117), DAMIT model 1854 (CC BY 4.0), used at its full 800 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Viikinkoski et al. 2017 (A&A 607, A117), modèle DAMIT 1854 (CC BY 4.0), employé avec ses 800 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Viikinkoski et al. 2017 (A&A 607, A117), modelo DAMIT 1854 (CC BY 4.0), usado con sus 800 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Viikinkoski et al. 2017 (A&A 607, A117), modelo DAMIT 1854 (CC BY 4.0), usado com as suas 800 facetas completas."
+      }
+    },
+    "description": {
+      "en": "One of the brightest asteroids of our sky: at its best, a pair of binoculars is enough to see it. John Russell Hind found it in London in 1847. Its rock is bright and its outline is lumpy. It carries the name of the Greek goddess of the rainbow.",
+      "fr": "L’un des astéroïdes les plus brillants de notre ciel : dans ses meilleurs moments, une paire de jumelles suffit pour le voir. John Russell Hind l’a trouvé à Londres en 1847. Sa roche est claire et son contour est bosselé. Il porte le nom de la déesse grecque de l’arc-en-ciel.",
+      "es": "Uno de los asteroides más brillantes de nuestro cielo: en sus mejores momentos bastan unos prismáticos para verlo. John Russell Hind lo halló en Londres en 1847. Su roca es clara y su contorno, abultado. Lleva el nombre de la diosa griega del arcoíris.",
+      "pt-BR": "Um dos asteroides mais brilhantes do nosso céu: nos seus melhores momentos, basta um binóculo para vê-lo. John Russell Hind o encontrou em Londres em 1847. A sua rocha é clara e o seu contorno é irregular. Tem o nome da deusa grega do arco-íris."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/7_Iris",
+      "fr": "https://fr.wikipedia.org/wiki/(7)_Iris",
+      "es": "https://es.wikipedia.org/wiki/(7)_Iris",
+      "pt-BR": "https://pt.wikipedia.org/wiki/7_%C3%8Dris"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 223
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 3.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 1854, Viikinkoski et al. (2017)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 85.9,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 1854, Viikinkoski et al. (2017)"
+    },
+    "rotationPeriod": {
+      "value": 7.138844,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 1854, Viikinkoski et al. (2017)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (7;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

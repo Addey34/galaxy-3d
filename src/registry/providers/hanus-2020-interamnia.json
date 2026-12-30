@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "hanus-2020-interamnia",
+  "role": "fact-source",
+  "publisher": "Hanuš et al.",
+  "title": "(704) Interamnia: a transitional object between a dwarf planet and a typical irregular-shaped minor body",
+  "url": "https://arxiv.org/abs/1911.13049",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 633, A65",
+  "published": "2020",
+  "accessed": "2026-12-30"
+}

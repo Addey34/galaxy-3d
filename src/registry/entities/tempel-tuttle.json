@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "tempel-tuttle",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Tempel-Tuttle",
+      "fr": "Tempel-Tuttle",
+      "es": "Tempel-Tuttle",
+      "pt-BR": "Tempel-Tuttle"
+    },
+    "a": 10.33439046577264,
+    "e": 0.9053126910931234,
+    "iDeg": 162.4952373102323,
+    "omDeg": 235.4111429993775,
+    "wDeg": 172.5314440797482,
+    "maDeg": 301.5701998777058,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0xc3b2ff",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "The mother of the Leonids, the shooting stars of November. It comes back every 33 years and leaves fresh ribbons of dust: when Earth crosses one, as in 1833 and 1966, thousands of meteors fall in an hour. Its nucleus is only about 3.6 kilometres wide. Its next passage near the Sun is in 2031.",
+      "fr": "La mère des Léonides, les étoiles filantes de novembre. Elle revient tous les 33 ans et laisse des rubans de poussière fraîche : quand la Terre en traverse un, comme en 1833 et en 1966, des milliers de météores tombent en une heure. Son noyau ne mesure qu’environ 3,6 kilomètres. Son prochain passage près du Soleil est en 2031.",
+      "es": "La madre de las Leónidas, las estrellas fugaces de noviembre. Vuelve cada 33 años y deja cintas de polvo fresco: cuando la Tierra cruza una, como en 1833 y en 1966, caen miles de meteoros en una hora. Su núcleo mide solo unos 3,6 kilómetros. Su próximo paso cerca del Sol será en 2031.",
+      "pt-BR": "A mãe das Leônidas, as estrelas cadentes de novembro. Ele volta a cada 33 anos e deixa fitas de poeira fresca: quando a Terra atravessa uma, como em 1833 e em 1966, milhares de meteoros caem em uma hora. O seu núcleo tem só cerca de 3,6 quilômetros. A sua próxima passagem perto do Sol será em 2031."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/55P/Tempel%E2%80%93Tuttle",
+      "fr": "https://fr.wikipedia.org/wiki/55P/Tempel-Tuttle",
+      "es": "https://es.wikipedia.org/wiki/55P/Tempel-Tuttle",
+      "pt-BR": "https://pt.wikipedia.org/wiki/55P/Tempel-Tuttle"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 3.6
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Lamy,P.L.,Toth,I.,Fernandez,Y.R.,Weaver,H.A. (2004) Comets II, pp. 223-264"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (90000626;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

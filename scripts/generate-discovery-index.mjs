@@ -297,9 +297,16 @@ async function sbdbSatellites(body, designation) {
     // Makémaké : `iau_name` vaut la chaîne VIDE, pas `null` (mesuré le 2026-10-02). Le nom est
     // alors la désignation provisoire, comme dans la table du JPL.
     const iauName = sat.iau_name || null;
+    // Florence, Apollon et Huya (2026-12-30) : ni nom ni désignation. Celle des circulaires se compose de l'année, du numéro de
+    // l'astéroïde et du rang (« S/2005 (1862) 1 » dans l'IAUC 8627, que cite la base).
+    const provisional =
+      sat.prov_des ??
+      `S/${sat.year} (${designation}) ${rows.slice(0, rows.indexOf(sat) + 1).filter(({ year }) => year === sat.year).length}`;
+    if (!sat.prov_des && !/^\d+$/.test(designation))
+      throw new Error(`${body} : lune sans nom, astéroïde sans numéro`);
     const row = {
-      name: iauName ?? sat.prov_des,
-      ...(iauName ? { provisional: sat.prov_des } : {}),
+      name: iauName ?? provisional,
+      ...(iauName ? { provisional } : {}),
       years: [Number(sat.year)],
       who: null,
       ref: sat.ref || null,
@@ -819,6 +826,11 @@ const index = {
       publisher: 'NASA Science',
       title: 'Comet 1P/Halley',
       url: 'https://science.nasa.gov/solar-system/comets/1p-halley/',
+    },
+    esa: {
+      publisher: 'ESA',
+      title: 'Comet Hyakutake',
+      url: 'https://sci.esa.int/web/soho/-/12367-comet-hyakutake',
     },
     nasa: {
       publisher: 'NASA',

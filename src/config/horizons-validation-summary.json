@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T21:29:03.326Z",
+ "generatedAt": "2026-12-30T22:59:43.313Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -39108,6 +39108,4664 @@
     "median": 0.00001452,
     "p95": 0.08893,
     "max": 0.1317
+   }
+  },
+  {
+   "body": "astraea",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "5;",
+   "relative": false,
+   "radiusKm": 56,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.737,
+    "median": 0.5526,
+    "p95": 15.6,
+    "max": 18.39
+   },
+   "radii": {
+    "mean": 0.04888,
+    "median": 0.009868,
+    "p95": 0.2786,
+    "max": 0.3284
+   }
+  },
+  {
+   "body": "astraea",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "5;",
+   "relative": false,
+   "radiusKm": 56,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1329000,
+    "median": 1004000,
+    "p95": 3597000,
+    "max": 4428000
+   },
+   "radii": {
+    "mean": 23720,
+    "median": 17930,
+    "p95": 64230,
+    "max": 79080
+   }
+  },
+  {
+   "body": "astraea",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "5;",
+   "relative": false,
+   "radiusKm": 56,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 13900000,
+    "median": 13030000,
+    "p95": 29430000,
+    "max": 29880000
+   },
+   "radii": {
+    "mean": 248200,
+    "median": 232800,
+    "p95": 525600,
+    "max": 533600
+   }
+  },
+  {
+   "body": "astraea",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "5;",
+   "relative": false,
+   "radiusKm": 56,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 31700000,
+    "median": 30130000,
+    "p95": 65770000,
+    "max": 77680000
+   },
+   "radii": {
+    "mean": 566100,
+    "median": 538100,
+    "p95": 1175000,
+    "max": 1387000
+   }
+  },
+  {
+   "body": "astraea",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "5;",
+   "relative": false,
+   "radiusKm": 56,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 2.793,
+    "median": 0.6347,
+    "p95": 12.29,
+    "max": 21.27
+   },
+   "radii": {
+    "mean": 0.04987,
+    "median": 0.01133,
+    "p95": 0.2195,
+    "max": 0.3799
+   }
+  },
+  {
+   "body": "hebe",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "6;",
+   "relative": false,
+   "radiusKm": 97.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.181,
+    "median": 0.8466,
+    "p95": 13.1,
+    "max": 18.41
+   },
+   "radii": {
+    "mean": 0.03263,
+    "median": 0.008683,
+    "p95": 0.1344,
+    "max": 0.1888
+   }
+  },
+  {
+   "body": "hebe",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "6;",
+   "relative": false,
+   "radiusKm": 97.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 603900,
+    "median": 564600,
+    "p95": 1671000,
+    "max": 2074000
+   },
+   "radii": {
+    "mean": 6193,
+    "median": 5791,
+    "p95": 17140,
+    "max": 21270
+   }
+  },
+  {
+   "body": "hebe",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "6;",
+   "relative": false,
+   "radiusKm": 97.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1591000,
+    "median": 1377000,
+    "p95": 4466000,
+    "max": 4708000
+   },
+   "radii": {
+    "mean": 16320,
+    "median": 14120,
+    "p95": 45810,
+    "max": 48280
+   }
+  },
+  {
+   "body": "hebe",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "6;",
+   "relative": false,
+   "radiusKm": 97.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4429000,
+    "median": 3899000,
+    "p95": 9196000,
+    "max": 12600000
+   },
+   "radii": {
+    "mean": 45430,
+    "median": 39990,
+    "p95": 94320,
+    "max": 129300
+   }
+  },
+  {
+   "body": "hebe",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "6;",
+   "relative": false,
+   "radiusKm": 97.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.325,
+    "median": 0.882,
+    "p95": 15.32,
+    "max": 25.96
+   },
+   "radii": {
+    "mean": 0.0341,
+    "median": 0.009046,
+    "p95": 0.1571,
+    "max": 0.2663
+   }
+  },
+  {
+   "body": "iris",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "7;",
+   "relative": false,
+   "radiusKm": 111.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.936,
+    "median": 1.688,
+    "p95": 16.36,
+    "max": 30.78
+   },
+   "radii": {
+    "mean": 0.0353,
+    "median": 0.01514,
+    "p95": 0.1467,
+    "max": 0.2761
+   }
+  },
+  {
+   "body": "iris",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "7;",
+   "relative": false,
+   "radiusKm": 111.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 788200,
+    "median": 529700,
+    "p95": 1985000,
+    "max": 2481000
+   },
+   "radii": {
+    "mean": 7069,
+    "median": 4751,
+    "p95": 17800,
+    "max": 22260
+   }
+  },
+  {
+   "body": "iris",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "7;",
+   "relative": false,
+   "radiusKm": 111.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2040000,
+    "median": 1663000,
+    "p95": 5574000,
+    "max": 6685000
+   },
+   "radii": {
+    "mean": 18300,
+    "median": 14910,
+    "p95": 49990,
+    "max": 59960
+   }
+  },
+  {
+   "body": "iris",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "7;",
+   "relative": false,
+   "radiusKm": 111.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5001000,
+    "median": 4630000,
+    "p95": 12540000,
+    "max": 15370000
+   },
+   "radii": {
+    "mean": 44850,
+    "median": 41520,
+    "p95": 112500,
+    "max": 137800
+   }
+  },
+  {
+   "body": "iris",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "7;",
+   "relative": false,
+   "radiusKm": 111.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.135,
+    "median": 2.513,
+    "p95": 14.67,
+    "max": 19.39
+   },
+   "radii": {
+    "mean": 0.03709,
+    "median": 0.02254,
+    "p95": 0.1316,
+    "max": 0.1739
+   }
+  },
+  {
+   "body": "flora",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "8;",
+   "relative": false,
+   "radiusKm": 71.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.458,
+    "median": 2.973,
+    "p95": 12.99,
+    "max": 23.91
+   },
+   "radii": {
+    "mean": 0.06235,
+    "median": 0.04158,
+    "p95": 0.1817,
+    "max": 0.3344
+   }
+  },
+  {
+   "body": "flora",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "8;",
+   "relative": false,
+   "radiusKm": 71.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 374100,
+    "median": 265600,
+    "p95": 988400,
+    "max": 1279000
+   },
+   "radii": {
+    "mean": 5233,
+    "median": 3715,
+    "p95": 13820,
+    "max": 17880
+   }
+  },
+  {
+   "body": "flora",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "8;",
+   "relative": false,
+   "radiusKm": 71.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3186000,
+    "median": 3020000,
+    "p95": 7193000,
+    "max": 9375000
+   },
+   "radii": {
+    "mean": 44560,
+    "median": 42240,
+    "p95": 100600,
+    "max": 131100
+   }
+  },
+  {
+   "body": "flora",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "8;",
+   "relative": false,
+   "radiusKm": 71.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 11940000,
+    "median": 12250000,
+    "p95": 25920000,
+    "max": 32380000
+   },
+   "radii": {
+    "mean": 167100,
+    "median": 171300,
+    "p95": 362500,
+    "max": 452900
+   }
+  },
+  {
+   "body": "flora",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "8;",
+   "relative": false,
+   "radiusKm": 71.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.742,
+    "median": 2.041,
+    "p95": 16.41,
+    "max": 22.32
+   },
+   "radii": {
+    "mean": 0.05233,
+    "median": 0.02854,
+    "p95": 0.2295,
+    "max": 0.3122
+   }
+  },
+  {
+   "body": "metis-asteroid",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "9;",
+   "relative": false,
+   "radiusKm": 86.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.045,
+    "median": 1.32,
+    "p95": 16.13,
+    "max": 18.38
+   },
+   "radii": {
+    "mean": 0.0352,
+    "median": 0.01525,
+    "p95": 0.1864,
+    "max": 0.2124
+   }
+  },
+  {
+   "body": "metis-asteroid",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "9;",
+   "relative": false,
+   "radiusKm": 86.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 659200,
+    "median": 507600,
+    "p95": 1754000,
+    "max": 2063000
+   },
+   "radii": {
+    "mean": 7621,
+    "median": 5868,
+    "p95": 20270,
+    "max": 23840
+   }
+  },
+  {
+   "body": "metis-asteroid",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "9;",
+   "relative": false,
+   "radiusKm": 86.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1095000,
+    "median": 897400,
+    "p95": 2831000,
+    "max": 3107000
+   },
+   "radii": {
+    "mean": 12660,
+    "median": 10370,
+    "p95": 32730,
+    "max": 35910
+   }
+  },
+  {
+   "body": "metis-asteroid",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "9;",
+   "relative": false,
+   "radiusKm": 86.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3210000,
+    "median": 2563000,
+    "p95": 7526000,
+    "max": 9284000
+   },
+   "radii": {
+    "mean": 37120,
+    "median": 29630,
+    "p95": 87010,
+    "max": 107300
+   }
+  },
+  {
+   "body": "metis-asteroid",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "9;",
+   "relative": false,
+   "radiusKm": 86.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.367,
+    "median": 1.695,
+    "p95": 16.96,
+    "max": 18.55
+   },
+   "radii": {
+    "mean": 0.03892,
+    "median": 0.0196,
+    "p95": 0.1961,
+    "max": 0.2144
+   }
+  },
+  {
+   "body": "eunomia",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "15;",
+   "relative": false,
+   "radiusKm": 135.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.901,
+    "median": 1.071,
+    "p95": 13.44,
+    "max": 19.75
+   },
+   "radii": {
+    "mean": 0.02141,
+    "median": 0.007902,
+    "p95": 0.09916,
+    "max": 0.1457
+   }
+  },
+  {
+   "body": "eunomia",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "15;",
+   "relative": false,
+   "radiusKm": 135.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2340000,
+    "median": 1343000,
+    "p95": 5866000,
+    "max": 10260000
+   },
+   "radii": {
+    "mean": 17270,
+    "median": 9908,
+    "p95": 43290,
+    "max": 75750
+   }
+  },
+  {
+   "body": "eunomia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "15;",
+   "relative": false,
+   "radiusKm": 135.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 31730000,
+    "median": 28670000,
+    "p95": 70470000,
+    "max": 84410000
+   },
+   "radii": {
+    "mean": 234200,
+    "median": 211600,
+    "p95": 520100,
+    "max": 622900
+   }
+  },
+  {
+   "body": "eunomia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "15;",
+   "relative": false,
+   "radiusKm": 135.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 123100000,
+    "median": 114300000,
+    "p95": 241900000,
+    "max": 305900000
+   },
+   "radii": {
+    "mean": 908600,
+    "median": 843600,
+    "p95": 1786000,
+    "max": 2258000
+   }
+  },
+  {
+   "body": "eunomia",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "15;",
+   "relative": false,
+   "radiusKm": 135.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 2.441,
+    "median": 0.5801,
+    "p95": 12.44,
+    "max": 20.33
+   },
+   "radii": {
+    "mean": 0.01802,
+    "median": 0.004281,
+    "p95": 0.09177,
+    "max": 0.1501
+   }
+  },
+  {
+   "body": "europa-asteroid",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "52;",
+   "relative": false,
+   "radiusKm": 159.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5.314,
+    "median": 3.576,
+    "p95": 14.08,
+    "max": 17.37
+   },
+   "radii": {
+    "mean": 0.03331,
+    "median": 0.02242,
+    "p95": 0.0883,
+    "max": 0.1089
+   }
+  },
+  {
+   "body": "europa-asteroid",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "52;",
+   "relative": false,
+   "radiusKm": 159.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1940000,
+    "median": 1358000,
+    "p95": 4639000,
+    "max": 5052000
+   },
+   "radii": {
+    "mean": 12160,
+    "median": 8517,
+    "p95": 29090,
+    "max": 31670
+   }
+  },
+  {
+   "body": "europa-asteroid",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "52;",
+   "relative": false,
+   "radiusKm": 159.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 67770000,
+    "median": 71510000,
+    "p95": 153600000,
+    "max": 180000000
+   },
+   "radii": {
+    "mean": 424900,
+    "median": 448400,
+    "p95": 962900,
+    "max": 1128000
+   }
+  },
+  {
+   "body": "europa-asteroid",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "52;",
+   "relative": false,
+   "radiusKm": 159.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 246800000,
+    "median": 247800000,
+    "p95": 467600000,
+    "max": 553500000
+   },
+   "radii": {
+    "mean": 1547000,
+    "median": 1554000,
+    "p95": 2932000,
+    "max": 3470000
+   }
+  },
+  {
+   "body": "europa-asteroid",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "52;",
+   "relative": false,
+   "radiusKm": 159.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 5.827,
+    "median": 3.553,
+    "p95": 16.96,
+    "max": 19.36
+   },
+   "radii": {
+    "mean": 0.03653,
+    "median": 0.02228,
+    "p95": 0.1064,
+    "max": 0.1214
+   }
+  },
+  {
+   "body": "cybele",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "65;",
+   "relative": false,
+   "radiusKm": 118.63,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.48,
+    "median": 3.357,
+    "p95": 13.72,
+    "max": 20.21
+   },
+   "radii": {
+    "mean": 0.03776,
+    "median": 0.0283,
+    "p95": 0.1156,
+    "max": 0.1704
+   }
+  },
+  {
+   "body": "cybele",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "65;",
+   "relative": false,
+   "radiusKm": 118.63,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 11130000,
+    "median": 2061000,
+    "p95": 42040000,
+    "max": 45560000
+   },
+   "radii": {
+    "mean": 93840,
+    "median": 17370,
+    "p95": 354400,
+    "max": 384100
+   }
+  },
+  {
+   "body": "cybele",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "65;",
+   "relative": false,
+   "radiusKm": 118.63,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 228500000,
+    "median": 213500000,
+    "p95": 533000000,
+    "max": 585800000
+   },
+   "radii": {
+    "mean": 1926000,
+    "median": 1800000,
+    "p95": 4493000,
+    "max": 4938000
+   }
+  },
+  {
+   "body": "cybele",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "65;",
+   "relative": false,
+   "radiusKm": 118.63,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 680100000,
+    "median": 757500000,
+    "p95": 1015000000,
+    "max": 1023000000
+   },
+   "radii": {
+    "mean": 5733000,
+    "median": 6386000,
+    "p95": 8559000,
+    "max": 8628000
+   }
+  },
+  {
+   "body": "cybele",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "65;",
+   "relative": false,
+   "radiusKm": 118.63,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.094,
+    "median": 2.495,
+    "p95": 13.43,
+    "max": 21.71
+   },
+   "radii": {
+    "mean": 0.03451,
+    "median": 0.02103,
+    "p95": 0.1132,
+    "max": 0.183
+   }
+  },
+  {
+   "body": "davida",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "511;",
+   "relative": false,
+   "radiusKm": 149,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.15,
+    "median": 0.8467,
+    "p95": 12.65,
+    "max": 24.43
+   },
+   "radii": {
+    "mean": 0.01443,
+    "median": 0.005682,
+    "p95": 0.08487,
+    "max": 0.1639
+   }
+  },
+  {
+   "body": "davida",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "511;",
+   "relative": false,
+   "radiusKm": 149,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1823000,
+    "median": 1649000,
+    "p95": 3979000,
+    "max": 5769000
+   },
+   "radii": {
+    "mean": 12240,
+    "median": 11070,
+    "p95": 26700,
+    "max": 38720
+   }
+  },
+  {
+   "body": "davida",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "511;",
+   "relative": false,
+   "radiusKm": 149,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 148500000,
+    "median": 107900000,
+    "p95": 398400000,
+    "max": 420000000
+   },
+   "radii": {
+    "mean": 996400,
+    "median": 724500,
+    "p95": 2674000,
+    "max": 2819000
+   }
+  },
+  {
+   "body": "davida",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "511;",
+   "relative": false,
+   "radiusKm": 149,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 525900000,
+    "median": 562400000,
+    "p95": 931500000,
+    "max": 937900000
+   },
+   "radii": {
+    "mean": 3529000,
+    "median": 3774000,
+    "p95": 6252000,
+    "max": 6295000
+   }
+  },
+  {
+   "body": "davida",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "511;",
+   "relative": false,
+   "radiusKm": 149,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 1.983,
+    "median": 0.2844,
+    "p95": 12.62,
+    "max": 15.76
+   },
+   "radii": {
+    "mean": 0.01331,
+    "median": 0.001909,
+    "p95": 0.08471,
+    "max": 0.1058
+   }
+  },
+  {
+   "body": "interamnia",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "704;",
+   "relative": false,
+   "radiusKm": 166,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.514,
+    "median": 0.6271,
+    "p95": 12.96,
+    "max": 24.25
+   },
+   "radii": {
+    "mean": 0.01514,
+    "median": 0.003778,
+    "p95": 0.07807,
+    "max": 0.1461
+   }
+  },
+  {
+   "body": "interamnia",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "704;",
+   "relative": false,
+   "radiusKm": 166,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1838000,
+    "median": 1126000,
+    "p95": 8106000,
+    "max": 8898000
+   },
+   "radii": {
+    "mean": 11070,
+    "median": 6784,
+    "p95": 48830,
+    "max": 53600
+   }
+  },
+  {
+   "body": "interamnia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "704;",
+   "relative": false,
+   "radiusKm": 166,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 67450000,
+    "median": 68530000,
+    "p95": 154600000,
+    "max": 156700000
+   },
+   "radii": {
+    "mean": 406300,
+    "median": 412800,
+    "p95": 931300,
+    "max": 944200
+   }
+  },
+  {
+   "body": "interamnia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "704;",
+   "relative": false,
+   "radiusKm": 166,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 253500000,
+    "median": 243000000,
+    "p95": 498000000,
+    "max": 568300000
+   },
+   "radii": {
+    "mean": 1527000,
+    "median": 1464000,
+    "p95": 3000000,
+    "max": 3423000
+   }
+  },
+  {
+   "body": "interamnia",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "704;",
+   "relative": false,
+   "radiusKm": 166,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 2.15,
+    "median": 0.489,
+    "p95": 10.69,
+    "max": 19.9
+   },
+   "radii": {
+    "mean": 0.01295,
+    "median": 0.002946,
+    "p95": 0.06441,
+    "max": 0.1199
+   }
+  },
+  {
+   "body": "bamberga",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "324;",
+   "relative": false,
+   "radiusKm": 110.3455,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.014,
+    "median": 1.34,
+    "p95": 14.28,
+    "max": 29.53
+   },
+   "radii": {
+    "mean": 0.03638,
+    "median": 0.01215,
+    "p95": 0.1294,
+    "max": 0.2676
+   }
+  },
+  {
+   "body": "bamberga",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "324;",
+   "relative": false,
+   "radiusKm": 110.3455,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3218000,
+    "median": 2146000,
+    "p95": 11860000,
+    "max": 15980000
+   },
+   "radii": {
+    "mean": 29170,
+    "median": 19450,
+    "p95": 107500,
+    "max": 144800
+   }
+  },
+  {
+   "body": "bamberga",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "324;",
+   "relative": false,
+   "radiusKm": 110.3455,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 24170000,
+    "median": 20700000,
+    "p95": 54020000,
+    "max": 84870000
+   },
+   "radii": {
+    "mean": 219000,
+    "median": 187600,
+    "p95": 489600,
+    "max": 769100
+   }
+  },
+  {
+   "body": "bamberga",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "324;",
+   "relative": false,
+   "radiusKm": 110.3455,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 89550000,
+    "median": 83760000,
+    "p95": 244900000,
+    "max": 267400000
+   },
+   "radii": {
+    "mean": 811500,
+    "median": 759100,
+    "p95": 2220000,
+    "max": 2423000
+   }
+  },
+  {
+   "body": "bamberga",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "324;",
+   "relative": false,
+   "radiusKm": 110.3455,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.099,
+    "median": 1.499,
+    "p95": 15.68,
+    "max": 26.09
+   },
+   "radii": {
+    "mean": 0.03715,
+    "median": 0.01358,
+    "p95": 0.1421,
+    "max": 0.2364
+   }
+  },
+  {
+   "body": "daphne",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "41;",
+   "relative": false,
+   "radiusKm": 93.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.744,
+    "median": 1.142,
+    "p95": 13.85,
+    "max": 16.14
+   },
+   "radii": {
+    "mean": 0.02934,
+    "median": 0.01222,
+    "p95": 0.1481,
+    "max": 0.1727
+   }
+  },
+  {
+   "body": "daphne",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "41;",
+   "relative": false,
+   "radiusKm": 93.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4119000,
+    "median": 2182000,
+    "p95": 17560000,
+    "max": 18520000
+   },
+   "radii": {
+    "mean": 44050,
+    "median": 23340,
+    "p95": 187900,
+    "max": 198100
+   }
+  },
+  {
+   "body": "daphne",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "41;",
+   "relative": false,
+   "radiusKm": 93.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 53820000,
+    "median": 51020000,
+    "p95": 118300000,
+    "max": 142600000
+   },
+   "radii": {
+    "mean": 575600,
+    "median": 545600,
+    "p95": 1266000,
+    "max": 1525000
+   }
+  },
+  {
+   "body": "daphne",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "41;",
+   "relative": false,
+   "radiusKm": 93.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 196000000,
+    "median": 182000000,
+    "p95": 386500000,
+    "max": 469200000
+   },
+   "radii": {
+    "mean": 2096000,
+    "median": 1946000,
+    "p95": 4134000,
+    "max": 5019000
+   }
+  },
+  {
+   "body": "daphne",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "41;",
+   "relative": false,
+   "radiusKm": 93.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 2.617,
+    "median": 0.7714,
+    "p95": 11.59,
+    "max": 19.17
+   },
+   "radii": {
+    "mean": 0.02799,
+    "median": 0.00825,
+    "p95": 0.124,
+    "max": 0.205
+   }
+  },
+  {
+   "body": "themis",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "24;",
+   "relative": false,
+   "radiusKm": 104,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.304,
+    "median": 0.4261,
+    "p95": 13.93,
+    "max": 19.78
+   },
+   "radii": {
+    "mean": 0.02216,
+    "median": 0.004097,
+    "p95": 0.1339,
+    "max": 0.1902
+   }
+  },
+  {
+   "body": "themis",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "24;",
+   "relative": false,
+   "radiusKm": 104,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5209000,
+    "median": 2942000,
+    "p95": 14480000,
+    "max": 22260000
+   },
+   "radii": {
+    "mean": 50080,
+    "median": 28290,
+    "p95": 139200,
+    "max": 214100
+   }
+  },
+  {
+   "body": "themis",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "24;",
+   "relative": false,
+   "radiusKm": 104,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 109900000,
+    "median": 99020000,
+    "p95": 253000000,
+    "max": 279200000
+   },
+   "radii": {
+    "mean": 1057000,
+    "median": 952200,
+    "p95": 2433000,
+    "max": 2685000
+   }
+  },
+  {
+   "body": "themis",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "24;",
+   "relative": false,
+   "radiusKm": 104,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 397300000,
+    "median": 355600000,
+    "p95": 735800000,
+    "max": 798800000
+   },
+   "radii": {
+    "mean": 3821000,
+    "median": 3420000,
+    "p95": 7075000,
+    "max": 7680000
+   }
+  },
+  {
+   "body": "themis",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "24;",
+   "relative": false,
+   "radiusKm": 104,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 2.407,
+    "median": 0.2472,
+    "p95": 11.93,
+    "max": 19.57
+   },
+   "radii": {
+    "mean": 0.02315,
+    "median": 0.002377,
+    "p95": 0.1147,
+    "max": 0.1882
+   }
+  },
+  {
+   "body": "massalia",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "20;",
+   "relative": false,
+   "radiusKm": 67.84,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.806,
+    "median": 1.082,
+    "p95": 14.9,
+    "max": 23.17
+   },
+   "radii": {
+    "mean": 0.04136,
+    "median": 0.01595,
+    "p95": 0.2196,
+    "max": 0.3416
+   }
+  },
+  {
+   "body": "massalia",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "20;",
+   "relative": false,
+   "radiusKm": 67.84,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1005000,
+    "median": 605400,
+    "p95": 3828000,
+    "max": 4177000
+   },
+   "radii": {
+    "mean": 14810,
+    "median": 8924,
+    "p95": 56430,
+    "max": 61580
+   }
+  },
+  {
+   "body": "massalia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "20;",
+   "relative": false,
+   "radiusKm": 67.84,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 11660000,
+    "median": 10860000,
+    "p95": 27970000,
+    "max": 33190000
+   },
+   "radii": {
+    "mean": 171900,
+    "median": 160100,
+    "p95": 412300,
+    "max": 489300
+   }
+  },
+  {
+   "body": "massalia",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "20;",
+   "relative": false,
+   "radiusKm": 67.84,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 44610000,
+    "median": 39320000,
+    "p95": 88710000,
+    "max": 100000000
+   },
+   "radii": {
+    "mean": 657600,
+    "median": 579600,
+    "p95": 1308000,
+    "max": 1475000
+   }
+  },
+  {
+   "body": "massalia",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "20;",
+   "relative": false,
+   "radiusKm": 67.84,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.289,
+    "median": 1.449,
+    "p95": 12.74,
+    "max": 18.99
+   },
+   "radii": {
+    "mean": 0.04848,
+    "median": 0.02135,
+    "p95": 0.1878,
+    "max": 0.2799
+   }
+  },
+  {
+   "body": "apollo",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "1862;",
+   "relative": false,
+   "radiusKm": 0.75,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5.337,
+    "median": 0.9084,
+    "p95": 25.01,
+    "max": 33.72
+   },
+   "radii": {
+    "mean": 7.117,
+    "median": 1.211,
+    "p95": 33.35,
+    "max": 44.96
+   }
+  },
+  {
+   "body": "apollo",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "1862;",
+   "relative": false,
+   "radiusKm": 0.75,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1044000,
+    "median": 623900,
+    "p95": 4070000,
+    "max": 4773000
+   },
+   "radii": {
+    "mean": 1392000,
+    "median": 831800,
+    "p95": 5426000,
+    "max": 6365000
+   }
+  },
+  {
+   "body": "apollo",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "1862;",
+   "relative": false,
+   "radiusKm": 0.75,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 26340000,
+    "median": 11840000,
+    "p95": 85530000,
+    "max": 185100000
+   },
+   "radii": {
+    "mean": 35120000,
+    "median": 15790000,
+    "p95": 114000000,
+    "max": 246900000
+   }
+  },
+  {
+   "body": "apollo",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "1862;",
+   "relative": false,
+   "radiusKm": 0.75,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 189000000,
+    "median": 167300000,
+    "p95": 389200000,
+    "max": 428700000
+   },
+   "radii": {
+    "mean": 252100000,
+    "median": 223100000,
+    "p95": 518900000,
+    "max": 571600000
+   }
+  },
+  {
+   "body": "apollo",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "1862;",
+   "relative": false,
+   "radiusKm": 0.75,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 10.56,
+    "median": 1.417,
+    "p95": 64.38,
+    "max": 89.08
+   },
+   "radii": {
+    "mean": 14.08,
+    "median": 1.889,
+    "p95": 85.83,
+    "max": 118.8
+   }
+  },
+  {
+   "body": "aten",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "2062;",
+   "relative": false,
+   "radiusKm": 0.55,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.166,
+    "median": 0.8205,
+    "p95": 22.13,
+    "max": 38.08
+   },
+   "radii": {
+    "mean": 7.575,
+    "median": 1.492,
+    "p95": 40.24,
+    "max": 69.24
+   }
+  },
+  {
+   "body": "aten",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "2062;",
+   "relative": false,
+   "radiusKm": 0.55,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 325500,
+    "median": 168700,
+    "p95": 1165000,
+    "max": 1427000
+   },
+   "radii": {
+    "mean": 591900,
+    "median": 306700,
+    "p95": 2117000,
+    "max": 2594000
+   }
+  },
+  {
+   "body": "aten",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "2062;",
+   "relative": false,
+   "radiusKm": 0.55,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 24310000,
+    "median": 21030000,
+    "p95": 60070000,
+    "max": 72580000
+   },
+   "radii": {
+    "mean": 44200000,
+    "median": 38240000,
+    "p95": 109200000,
+    "max": 132000000
+   }
+  },
+  {
+   "body": "aten",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "2062;",
+   "relative": false,
+   "radiusKm": 0.55,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 48520000,
+    "median": 23920000,
+    "p95": 125900000,
+    "max": 147400000
+   },
+   "radii": {
+    "mean": 88210000,
+    "median": 43490000,
+    "p95": 228900000,
+    "max": 268000000
+   }
+  },
+  {
+   "body": "aten",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "2062;",
+   "relative": false,
+   "radiusKm": 0.55,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.985,
+    "median": 0.9237,
+    "p95": 18.4,
+    "max": 31.72
+   },
+   "radii": {
+    "mean": 7.245,
+    "median": 1.68,
+    "p95": 33.46,
+    "max": 57.68
+   }
+  },
+  {
+   "body": "amor",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "1221;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.9,
+    "median": 0.5441,
+    "p95": 12.03,
+    "max": 18.04
+   },
+   "radii": {
+    "mean": 5.799,
+    "median": 1.088,
+    "p95": 24.07,
+    "max": 36.08
+   }
+  },
+  {
+   "body": "amor",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "1221;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 800800,
+    "median": 568100,
+    "p95": 2545000,
+    "max": 3689000
+   },
+   "radii": {
+    "mean": 1602000,
+    "median": 1136000,
+    "p95": 5090000,
+    "max": 7379000
+   }
+  },
+  {
+   "body": "amor",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "1221;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 18370000,
+    "median": 4228000,
+    "p95": 81020000,
+    "max": 121600000
+   },
+   "radii": {
+    "mean": 36750000,
+    "median": 8455000,
+    "p95": 162000000,
+    "max": 243200000
+   }
+  },
+  {
+   "body": "amor",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "1221;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 193200000,
+    "median": 124000000,
+    "p95": 526100000,
+    "max": 575100000
+   },
+   "radii": {
+    "mean": 386300000,
+    "median": 248100000,
+    "p95": 1052000000,
+    "max": 1150000000
+   }
+  },
+  {
+   "body": "amor",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "1221;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.019,
+    "median": 0.8102,
+    "p95": 13.56,
+    "max": 20.01
+   },
+   "radii": {
+    "mean": 6.039,
+    "median": 1.62,
+    "p95": 27.11,
+    "max": 40.03
+   }
+  },
+  {
+   "body": "icarus",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "1566;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 103,
+    "median": 1.703,
+    "p95": 906.8,
+    "max": 2445
+   },
+   "radii": {
+    "mean": 206,
+    "median": 3.407,
+    "p95": 1814,
+    "max": 4891
+   }
+  },
+  {
+   "body": "icarus",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "1566;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 161400,
+    "median": 53960,
+    "p95": 800200,
+    "max": 1441000
+   },
+   "radii": {
+    "mean": 322900,
+    "median": 107900,
+    "p95": 1600000,
+    "max": 2882000
+   }
+  },
+  {
+   "body": "icarus",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "1566;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5440000,
+    "median": 3342000,
+    "p95": 15910000,
+    "max": 18170000
+   },
+   "radii": {
+    "mean": 10880000,
+    "median": 6685000,
+    "p95": 31820000,
+    "max": 36340000
+   }
+  },
+  {
+   "body": "icarus",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "1566;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 47070000,
+    "median": 27700000,
+    "p95": 160600000,
+    "max": 251000000
+   },
+   "radii": {
+    "mean": 94140000,
+    "median": 55400000,
+    "p95": 321100000,
+    "max": 501900000
+   }
+  },
+  {
+   "body": "icarus",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "1566;",
+   "relative": false,
+   "radiusKm": 0.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 175.9,
+    "median": 2.599,
+    "p95": 623.4,
+    "max": 5515
+   },
+   "radii": {
+    "mean": 351.9,
+    "median": 5.199,
+    "p95": 1247,
+    "max": 11030
+   }
+  },
+  {
+   "body": "cruithne",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "3753;",
+   "relative": false,
+   "radiusKm": 1.0355,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.176,
+    "median": 1.069,
+    "p95": 16.35,
+    "max": 53.9
+   },
+   "radii": {
+    "mean": 4.033,
+    "median": 1.032,
+    "p95": 15.79,
+    "max": 52.05
+   }
+  },
+  {
+   "body": "cruithne",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "3753;",
+   "relative": false,
+   "radiusKm": 1.0355,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 286800,
+    "median": 253800,
+    "p95": 682800,
+    "max": 1702000
+   },
+   "radii": {
+    "mean": 276900,
+    "median": 245100,
+    "p95": 659400,
+    "max": 1644000
+   }
+  },
+  {
+   "body": "cruithne",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "3753;",
+   "relative": false,
+   "radiusKm": 1.0355,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 17730000,
+    "median": 12610000,
+    "p95": 46670000,
+    "max": 74880000
+   },
+   "radii": {
+    "mean": 17130000,
+    "median": 12180000,
+    "p95": 45070000,
+    "max": 72320000
+   }
+  },
+  {
+   "body": "cruithne",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "3753;",
+   "relative": false,
+   "radiusKm": 1.0355,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 136800000,
+    "median": 144000000,
+    "p95": 261900000,
+    "max": 295500000
+   },
+   "radii": {
+    "mean": 132100000,
+    "median": 139000000,
+    "p95": 252900000,
+    "max": 285300000
+   }
+  },
+  {
+   "body": "cruithne",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "3753;",
+   "relative": false,
+   "radiusKm": 1.0355,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 3.71,
+    "median": 1.059,
+    "p95": 16.99,
+    "max": 30.62
+   },
+   "radii": {
+    "mean": 3.583,
+    "median": 1.023,
+    "p95": 16.4,
+    "max": 29.57
+   }
+  },
+  {
+   "body": "florence",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "3122;",
+   "relative": false,
+   "radiusKm": 2.45,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.338,
+    "median": 1.153,
+    "p95": 15.88,
+    "max": 27.39
+   },
+   "radii": {
+    "mean": 1.363,
+    "median": 0.4704,
+    "p95": 6.481,
+    "max": 11.18
+   }
+  },
+  {
+   "body": "florence",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "3122;",
+   "relative": false,
+   "radiusKm": 2.45,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 497700,
+    "median": 228600,
+    "p95": 1703000,
+    "max": 2261000
+   },
+   "radii": {
+    "mean": 203100,
+    "median": 93290,
+    "p95": 695000,
+    "max": 922800
+   }
+  },
+  {
+   "body": "florence",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "3122;",
+   "relative": false,
+   "radiusKm": 2.45,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 12660000,
+    "median": 7096000,
+    "p95": 38580000,
+    "max": 40490000
+   },
+   "radii": {
+    "mean": 5168000,
+    "median": 2896000,
+    "p95": 15750000,
+    "max": 16530000
+   }
+  },
+  {
+   "body": "florence",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "3122;",
+   "relative": false,
+   "radiusKm": 2.45,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 34810000,
+    "median": 34920000,
+    "p95": 75590000,
+    "max": 99200000
+   },
+   "radii": {
+    "mean": 14210000,
+    "median": 14250000,
+    "p95": 30850000,
+    "max": 40490000
+   }
+  },
+  {
+   "body": "florence",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "3122;",
+   "relative": false,
+   "radiusKm": 2.45,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.013,
+    "median": 0.7221,
+    "p95": 20.88,
+    "max": 28.6
+   },
+   "radii": {
+    "mean": 1.638,
+    "median": 0.2947,
+    "p95": 8.524,
+    "max": 11.67
+   }
+  },
+  {
+   "body": "golevka",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "6489;",
+   "relative": false,
+   "radiusKm": 0.265,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.762,
+    "median": 0.3628,
+    "p95": 15.69,
+    "max": 38.27
+   },
+   "radii": {
+    "mean": 14.2,
+    "median": 1.369,
+    "p95": 59.22,
+    "max": 144.4
+   }
+  },
+  {
+   "body": "golevka",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "6489;",
+   "relative": false,
+   "radiusKm": 0.265,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 9271000,
+    "median": 6543000,
+    "p95": 26260000,
+    "max": 41490000
+   },
+   "radii": {
+    "mean": 34990000,
+    "median": 24690000,
+    "p95": 99090000,
+    "max": 156600000
+   }
+  },
+  {
+   "body": "golevka",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "6489;",
+   "relative": false,
+   "radiusKm": 0.265,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 291500000,
+    "median": 234600000,
+    "p95": 635700000,
+    "max": 730900000
+   },
+   "radii": {
+    "mean": 1100000000,
+    "median": 885100000,
+    "p95": 2399000000,
+    "max": 2758000000
+   }
+  },
+  {
+   "body": "golevka",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "6489;",
+   "relative": false,
+   "radiusKm": 0.265,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 372000000,
+    "median": 354100000,
+    "p95": 694800000,
+    "max": 724500000
+   },
+   "radii": {
+    "mean": 1404000000,
+    "median": 1336000000,
+    "p95": 2622000000,
+    "max": 2734000000
+   }
+  },
+  {
+   "body": "golevka",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "6489;",
+   "relative": false,
+   "radiusKm": 0.265,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.268,
+    "median": 0.6214,
+    "p95": 17.78,
+    "max": 28.84
+   },
+   "radii": {
+    "mean": 16.11,
+    "median": 2.345,
+    "p95": 67.1,
+    "max": 108.8
+   }
+  },
+  {
+   "body": "moshup",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "66391;",
+   "relative": false,
+   "radiusKm": 0.6585,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.897,
+    "median": 0.6917,
+    "p95": 18.22,
+    "max": 32.48
+   },
+   "radii": {
+    "mean": 5.917,
+    "median": 1.05,
+    "p95": 27.66,
+    "max": 49.33
+   }
+  },
+  {
+   "body": "moshup",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "66391;",
+   "relative": false,
+   "radiusKm": 0.6585,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 244500,
+    "median": 68030,
+    "p95": 1061000,
+    "max": 1967000
+   },
+   "radii": {
+    "mean": 371300,
+    "median": 103300,
+    "p95": 1611000,
+    "max": 2987000
+   }
+  },
+  {
+   "body": "moshup",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "66391;",
+   "relative": false,
+   "radiusKm": 0.6585,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 15700000,
+    "median": 11090000,
+    "p95": 44230000,
+    "max": 70890000
+   },
+   "radii": {
+    "mean": 23840000,
+    "median": 16840000,
+    "p95": 67180000,
+    "max": 107700000
+   }
+  },
+  {
+   "body": "moshup",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "66391;",
+   "relative": false,
+   "radiusKm": 0.6585,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 56650000,
+    "median": 48690000,
+    "p95": 134800000,
+    "max": 146700000
+   },
+   "radii": {
+    "mean": 86030000,
+    "median": 73940000,
+    "p95": 204600000,
+    "max": 222800000
+   }
+  },
+  {
+   "body": "moshup",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "66391;",
+   "relative": false,
+   "radiusKm": 0.6585,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.294,
+    "median": 0.7805,
+    "p95": 26.33,
+    "max": 51.49
+   },
+   "radii": {
+    "mean": 6.521,
+    "median": 1.185,
+    "p95": 39.99,
+    "max": 78.19
+   }
+  },
+  {
+   "body": "2024-yr4",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "DES=2024 YR4;",
+   "relative": false,
+   "radiusKm": 0.03,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.651,
+    "median": 0.4349,
+    "p95": 15.64,
+    "max": 60.23
+   },
+   "radii": {
+    "mean": 121.7,
+    "median": 14.5,
+    "p95": 521.3,
+    "max": 2008
+   }
+  },
+  {
+   "body": "2024-yr4",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "DES=2024 YR4;",
+   "relative": false,
+   "radiusKm": 0.03,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 22560000,
+    "median": 11970000,
+    "p95": 81970000,
+    "max": 118100000
+   },
+   "radii": {
+    "mean": 752100000,
+    "median": 398900000,
+    "p95": 2732000000,
+    "max": 3937000000
+   }
+  },
+  {
+   "body": "2024-yr4",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "DES=2024 YR4;",
+   "relative": false,
+   "radiusKm": 0.03,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 259000000,
+    "median": 229500000,
+    "p95": 587700000,
+    "max": 641300000
+   },
+   "radii": {
+    "mean": 8634000000,
+    "median": 7651000000,
+    "p95": 19590000000,
+    "max": 21380000000
+   }
+  },
+  {
+   "body": "2024-yr4",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "DES=2024 YR4;",
+   "relative": false,
+   "radiusKm": 0.03,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 381800000,
+    "median": 345500000,
+    "p95": 717900000,
+    "max": 754800000
+   },
+   "radii": {
+    "mean": 12730000000,
+    "median": 11520000000,
+    "p95": 23930000000,
+    "max": 25160000000
+   }
+  },
+  {
+   "body": "2024-yr4",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "DES=2024 YR4;",
+   "relative": false,
+   "radiusKm": 0.03,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 5.102,
+    "median": 0.2551,
+    "p95": 27.01,
+    "max": 77.77
+   },
+   "radii": {
+    "mean": 170.1,
+    "median": 8.502,
+    "p95": 900.2,
+    "max": 2592
+   }
+  },
+  {
+   "body": "hyakutake",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "DES=C/1996 B2;",
+   "relative": false,
+   "radiusKm": 2.1,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.497,
+    "median": 0.0004723,
+    "p95": 3.188,
+    "max": 4.64
+   },
+   "radii": {
+    "mean": 0.2367,
+    "median": 0.0002249,
+    "p95": 1.518,
+    "max": 2.21
+   }
+  },
+  {
+   "body": "hyakutake",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "DES=C/1996 B2;",
+   "relative": false,
+   "radiusKm": 2.1,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1772,
+    "median": 1500,
+    "p95": 3016,
+    "max": 4419
+   },
+   "radii": {
+    "mean": 843.6,
+    "median": 714.4,
+    "p95": 1436,
+    "max": 2104
+   }
+  },
+  {
+   "body": "hyakutake",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "DES=C/1996 B2;",
+   "relative": false,
+   "radiusKm": 2.1,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 42030000,
+    "median": 85570,
+    "p95": 175700000,
+    "max": 193000000
+   },
+   "radii": {
+    "mean": 20010000,
+    "median": 40750,
+    "p95": 83670000,
+    "max": 91900000
+   }
+  },
+  {
+   "body": "hyakutake",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "DES=C/1996 B2;",
+   "relative": false,
+   "radiusKm": 2.1,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 282000000,
+    "median": 301800,
+    "p95": 1164000000,
+    "max": 1329000000
+   },
+   "radii": {
+    "mean": 134300000,
+    "median": 143700,
+    "p95": 554400000,
+    "max": 632800000
+   }
+  },
+  {
+   "body": "hyakutake",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "DES=C/1996 B2;",
+   "relative": false,
+   "radiusKm": 2.1,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 0.4766,
+    "median": 0.000312,
+    "p95": 3.061,
+    "max": 4.517
+   },
+   "radii": {
+    "mean": 0.227,
+    "median": 0.0001486,
+    "p95": 1.458,
+    "max": 2.151
+   }
+  },
+  {
+   "body": "neowise",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "DES=C/2020 F3;",
+   "relative": false,
+   "radiusKm": 2.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.4457,
+    "median": 0.0003976,
+    "p95": 2.748,
+    "max": 3.831
+   },
+   "radii": {
+    "mean": 0.1783,
+    "median": 0.0001591,
+    "p95": 1.099,
+    "max": 1.532
+   }
+  },
+  {
+   "body": "neowise",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "DES=C/2020 F3;",
+   "relative": false,
+   "radiusKm": 2.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1356000,
+    "median": 51550,
+    "p95": 7345000,
+    "max": 7875000
+   },
+   "radii": {
+    "mean": 542500,
+    "median": 20620,
+    "p95": 2938000,
+    "max": 3150000
+   }
+  },
+  {
+   "body": "neowise",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "DES=C/2020 F3;",
+   "relative": false,
+   "radiusKm": 2.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 67790000,
+    "median": 21700000,
+    "p95": 235100000,
+    "max": 255500000
+   },
+   "radii": {
+    "mean": 27120000,
+    "median": 8680000,
+    "p95": 94060000,
+    "max": 102200000
+   }
+  },
+  {
+   "body": "neowise",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "DES=C/2020 F3;",
+   "relative": false,
+   "radiusKm": 2.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 332300000,
+    "median": 18810000,
+    "p95": 1301000000,
+    "max": 1483000000
+   },
+   "radii": {
+    "mean": 132900000,
+    "median": 7524000,
+    "p95": 520400000,
+    "max": 593400000
+   }
+  },
+  {
+   "body": "neowise",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "DES=C/2020 F3;",
+   "relative": false,
+   "radiusKm": 2.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 0.44,
+    "median": 0.0005066,
+    "p95": 2.645,
+    "max": 3.92
+   },
+   "radii": {
+    "mean": 0.176,
+    "median": 0.0002026,
+    "p95": 1.058,
+    "max": 1.568
+   }
+  },
+  {
+   "body": "holmes",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "90000287;",
+   "relative": false,
+   "radiusKm": 1.71,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1.874,
+    "median": 0.7122,
+    "p95": 8.335,
+    "max": 15.56
+   },
+   "radii": {
+    "mean": 1.096,
+    "median": 0.4165,
+    "p95": 4.875,
+    "max": 9.097
+   }
+  },
+  {
+   "body": "holmes",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "90000287;",
+   "relative": false,
+   "radiusKm": 1.71,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2774000,
+    "median": 1951000,
+    "p95": 6761000,
+    "max": 9154000
+   },
+   "radii": {
+    "mean": 1622000,
+    "median": 1141000,
+    "p95": 3954000,
+    "max": 5353000
+   }
+  },
+  {
+   "body": "holmes",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "90000287;",
+   "relative": false,
+   "radiusKm": 1.71,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 396100000,
+    "median": 251200000,
+    "p95": 1029000000,
+    "max": 1085000000
+   },
+   "radii": {
+    "mean": 231700000,
+    "median": 146900000,
+    "p95": 601800000,
+    "max": 634800000
+   }
+  },
+  {
+   "body": "holmes",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "90000287;",
+   "relative": false,
+   "radiusKm": 1.71,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 628700000,
+    "median": 705400000,
+    "p95": 1048000000,
+    "max": 1164000000
+   },
+   "radii": {
+    "mean": 367700000,
+    "median": 412500000,
+    "p95": 612800000,
+    "max": 680600000
+   }
+  },
+  {
+   "body": "holmes",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "90000287;",
+   "relative": false,
+   "radiusKm": 1.71,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 2.007,
+    "median": 0.3822,
+    "p95": 7.821,
+    "max": 26.97
+   },
+   "radii": {
+    "mean": 1.174,
+    "median": 0.2235,
+    "p95": 4.574,
+    "max": 15.77
+   }
+  },
+  {
+   "body": "swift-tuttle",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "90000985;",
+   "relative": false,
+   "radiusKm": 13,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.219,
+    "median": 0.000285,
+    "p95": 1.571,
+    "max": 2.18
+   },
+   "radii": {
+    "mean": 0.01685,
+    "median": 0.00002192,
+    "p95": 0.1208,
+    "max": 0.1677
+   }
+  },
+  {
+   "body": "swift-tuttle",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "90000985;",
+   "relative": false,
+   "radiusKm": 13,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2160000,
+    "median": 2029000,
+    "p95": 4592000,
+    "max": 4909000
+   },
+   "radii": {
+    "mean": 166200,
+    "median": 156100,
+    "p95": 353300,
+    "max": 377600
+   }
+  },
+  {
+   "body": "swift-tuttle",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "90000985;",
+   "relative": false,
+   "radiusKm": 13,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 62980000,
+    "median": 27840000,
+    "p95": 249600000,
+    "max": 287600000
+   },
+   "radii": {
+    "mean": 4844000,
+    "median": 2142000,
+    "p95": 19200000,
+    "max": 22130000
+   }
+  },
+  {
+   "body": "swift-tuttle",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "90000985;",
+   "relative": false,
+   "radiusKm": 13,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 542700000,
+    "median": 175400000,
+    "p95": 1950000000,
+    "max": 4804000000
+   },
+   "radii": {
+    "mean": 41750000,
+    "median": 13490000,
+    "p95": 150000000,
+    "max": 369600000
+   }
+  },
+  {
+   "body": "swift-tuttle",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "90000985;",
+   "relative": false,
+   "radiusKm": 13,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 0.1829,
+    "median": 0.0004628,
+    "p95": 1.493,
+    "max": 1.971
+   },
+   "radii": {
+    "mean": 0.01407,
+    "median": 0.0000356,
+    "p95": 0.1148,
+    "max": 0.1516
+   }
+  },
+  {
+   "body": "tempel-tuttle",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-29",
+   "windowClipped": false,
+   "target": "90000626;",
+   "relative": false,
+   "radiusKm": 1.8,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.7282,
+    "median": 0.0006598,
+    "p95": 4.212,
+    "max": 7.911
+   },
+   "radii": {
+    "mean": 0.4046,
+    "median": 0.0003665,
+    "p95": 2.34,
+    "max": 4.395
+   }
+  },
+  {
+   "body": "tempel-tuttle",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "90000626;",
+   "relative": false,
+   "radiusKm": 1.8,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4382000,
+    "median": 2258000,
+    "p95": 12810000,
+    "max": 13150000
+   },
+   "radii": {
+    "mean": 2435000,
+    "median": 1255000,
+    "p95": 7117000,
+    "max": 7308000
+   }
+  },
+  {
+   "body": "tempel-tuttle",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "90000626;",
+   "relative": false,
+   "radiusKm": 1.8,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 95910000,
+    "median": 47310000,
+    "p95": 321000000,
+    "max": 554900000
+   },
+   "radii": {
+    "mean": 53280000,
+    "median": 26290000,
+    "p95": 178300000,
+    "max": 308300000
+   }
+  },
+  {
+   "body": "tempel-tuttle",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "90000626;",
+   "relative": false,
+   "radiusKm": 1.8,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 110900000,
+    "median": 84340000,
+    "p95": 270800000,
+    "max": 313100000
+   },
+   "radii": {
+    "mean": 61590000,
+    "median": 46850000,
+    "p95": 150500000,
+    "max": 174000000
+   }
+  },
+  {
+   "body": "tempel-tuttle",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "90000626;",
+   "relative": false,
+   "radiusKm": 1.8,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 0.996,
+    "median": 0.0006011,
+    "p95": 4.915,
+    "max": 13.19
+   },
+   "radii": {
+    "mean": 0.5534,
+    "median": 0.0003339,
+    "p95": 2.731,
+    "max": 7.328
+   }
+  },
+  {
+   "body": "mani",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "307261;",
+   "relative": false,
+   "radiusKm": 398,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.833,
+    "median": 3.78,
+    "p95": 12.71,
+    "max": 18.77
+   },
+   "radii": {
+    "mean": 0.01214,
+    "median": 0.009497,
+    "p95": 0.03192,
+    "max": 0.04716
+   }
+  },
+  {
+   "body": "mani",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "307261;",
+   "relative": false,
+   "radiusKm": 398,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1478,
+    "median": 1091,
+    "p95": 4181,
+    "max": 4465
+   },
+   "radii": {
+    "mean": 3.712,
+    "median": 2.742,
+    "p95": 10.51,
+    "max": 11.22
+   }
+  },
+  {
+   "body": "mani",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "307261;",
+   "relative": false,
+   "radiusKm": 398,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 448300,
+    "median": 85540,
+    "p95": 2203000,
+    "max": 2825000
+   },
+   "radii": {
+    "mean": 1126,
+    "median": 214.9,
+    "p95": 5535,
+    "max": 7099
+   }
+  },
+  {
+   "body": "mani",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "307261;",
+   "relative": false,
+   "radiusKm": 398,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4715000,
+    "median": 2993000,
+    "p95": 13090000,
+    "max": 15880000
+   },
+   "radii": {
+    "mean": 11850,
+    "median": 7520,
+    "p95": 32890,
+    "max": 39900
+   }
+  },
+  {
+   "body": "mani",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "307261;",
+   "relative": false,
+   "radiusKm": 398,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.899,
+    "median": 3.012,
+    "p95": 14,
+    "max": 17.37
+   },
+   "radii": {
+    "mean": 0.01231,
+    "median": 0.007568,
+    "p95": 0.03518,
+    "max": 0.04365
+   }
+  },
+  {
+   "body": "achlys",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "208996;",
+   "relative": false,
+   "radiusKm": 386,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5.374,
+    "median": 3.862,
+    "p95": 15.23,
+    "max": 17.22
+   },
+   "radii": {
+    "mean": 0.01392,
+    "median": 0.01,
+    "p95": 0.03945,
+    "max": 0.04462
+   }
+  },
+  {
+   "body": "achlys",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "208996;",
+   "relative": false,
+   "radiusKm": 386,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2420,
+    "median": 1921,
+    "p95": 4859,
+    "max": 5978
+   },
+   "radii": {
+    "mean": 6.269,
+    "median": 4.978,
+    "p95": 12.59,
+    "max": 15.49
+   }
+  },
+  {
+   "body": "achlys",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "208996;",
+   "relative": false,
+   "radiusKm": 386,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 412400,
+    "median": 191900,
+    "p95": 1650000,
+    "max": 2074000
+   },
+   "radii": {
+    "mean": 1068,
+    "median": 497.3,
+    "p95": 4276,
+    "max": 5373
+   }
+  },
+  {
+   "body": "achlys",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "208996;",
+   "relative": false,
+   "radiusKm": 386,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3813000,
+    "median": 3137000,
+    "p95": 8350000,
+    "max": 8784000
+   },
+   "radii": {
+    "mean": 9877,
+    "median": 8126,
+    "p95": 21630,
+    "max": 22760
+   }
+  },
+  {
+   "body": "achlys",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "208996;",
+   "relative": false,
+   "radiusKm": 386,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 5.714,
+    "median": 5.131,
+    "p95": 13.38,
+    "max": 17.35
+   },
+   "radii": {
+    "mean": 0.0148,
+    "median": 0.01329,
+    "p95": 0.03466,
+    "max": 0.04496
+   }
+  },
+  {
+   "body": "huya",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "38628;",
+   "relative": false,
+   "radiusKm": 205.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5.317,
+    "median": 4.403,
+    "p95": 13.23,
+    "max": 14.17
+   },
+   "radii": {
+    "mean": 0.02588,
+    "median": 0.02143,
+    "p95": 0.0644,
+    "max": 0.06897
+   }
+  },
+  {
+   "body": "huya",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "38628;",
+   "relative": false,
+   "radiusKm": 205.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 6437,
+    "median": 4951,
+    "p95": 16480,
+    "max": 21460
+   },
+   "radii": {
+    "mean": 31.32,
+    "median": 24.09,
+    "p95": 80.21,
+    "max": 104.4
+   }
+  },
+  {
+   "body": "huya",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "38628;",
+   "relative": false,
+   "radiusKm": 205.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 646700,
+    "median": 458600,
+    "p95": 2317000,
+    "max": 2664000
+   },
+   "radii": {
+    "mean": 3147,
+    "median": 2232,
+    "p95": 11270,
+    "max": 12970
+   }
+  },
+  {
+   "body": "huya",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "38628;",
+   "relative": false,
+   "radiusKm": 205.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 6630000,
+    "median": 6233000,
+    "p95": 13610000,
+    "max": 15530000
+   },
+   "radii": {
+    "mean": 32260,
+    "median": 30330,
+    "p95": 66240,
+    "max": 75580
+   }
+  },
+  {
+   "body": "huya",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "38628;",
+   "relative": false,
+   "radiusKm": 205.5,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.19,
+    "median": 2.809,
+    "p95": 13.92,
+    "max": 16.56
+   },
+   "radii": {
+    "mean": 0.02039,
+    "median": 0.01367,
+    "p95": 0.06774,
+    "max": 0.08059
+   }
+  },
+  {
+   "body": "chaos",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "19521;",
+   "relative": false,
+   "radiusKm": 300,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.552,
+    "median": 3.232,
+    "p95": 12.76,
+    "max": 15.21
+   },
+   "radii": {
+    "mean": 0.01517,
+    "median": 0.01077,
+    "p95": 0.04253,
+    "max": 0.0507
+   }
+  },
+  {
+   "body": "chaos",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "19521;",
+   "relative": false,
+   "radiusKm": 300,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1574,
+    "median": 1349,
+    "p95": 3149,
+    "max": 4507
+   },
+   "radii": {
+    "mean": 5.248,
+    "median": 4.496,
+    "p95": 10.5,
+    "max": 15.02
+   }
+  },
+  {
+   "body": "chaos",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "19521;",
+   "relative": false,
+   "radiusKm": 300,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 255200,
+    "median": 107600,
+    "p95": 1123000,
+    "max": 1355000
+   },
+   "radii": {
+    "mean": 850.5,
+    "median": 358.6,
+    "p95": 3743,
+    "max": 4517
+   }
+  },
+  {
+   "body": "chaos",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "19521;",
+   "relative": false,
+   "radiusKm": 300,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5846000,
+    "median": 4615000,
+    "p95": 13140000,
+    "max": 13380000
+   },
+   "radii": {
+    "mean": 19490,
+    "median": 15380,
+    "p95": 43810,
+    "max": 44590
+   }
+  },
+  {
+   "body": "chaos",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "19521;",
+   "relative": false,
+   "radiusKm": 300,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 5.414,
+    "median": 3.568,
+    "p95": 13.84,
+    "max": 14.97
+   },
+   "radii": {
+    "mean": 0.01805,
+    "median": 0.01189,
+    "p95": 0.04612,
+    "max": 0.04989
+   }
+  },
+  {
+   "body": "leleakuhonua",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "541132;",
+   "relative": false,
+   "radiusKm": 110,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 5.995,
+    "median": 4.455,
+    "p95": 15.25,
+    "max": 16.13
+   },
+   "radii": {
+    "mean": 0.0545,
+    "median": 0.0405,
+    "p95": 0.1386,
+    "max": 0.1466
+   }
+  },
+  {
+   "body": "leleakuhonua",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "541132;",
+   "relative": false,
+   "radiusKm": 110,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 1512,
+    "median": 1435,
+    "p95": 2876,
+    "max": 2953
+   },
+   "radii": {
+    "mean": 13.74,
+    "median": 13.04,
+    "p95": 26.15,
+    "max": 26.85
+   }
+  },
+  {
+   "body": "leleakuhonua",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "541132;",
+   "relative": false,
+   "radiusKm": 110,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 44180,
+    "median": 39330,
+    "p95": 116700,
+    "max": 133900
+   },
+   "radii": {
+    "mean": 401.6,
+    "median": 357.5,
+    "p95": 1061,
+    "max": 1218
+   }
+  },
+  {
+   "body": "leleakuhonua",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "541132;",
+   "relative": false,
+   "radiusKm": 110,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 210200,
+    "median": 206000,
+    "p95": 423200,
+    "max": 464900
+   },
+   "radii": {
+    "mean": 1911,
+    "median": 1872,
+    "p95": 3847,
+    "max": 4227
+   }
+  },
+  {
+   "body": "leleakuhonua",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "541132;",
+   "relative": false,
+   "radiusKm": 110,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 4.925,
+    "median": 3.944,
+    "p95": 12.79,
+    "max": 20.69
+   },
+   "radii": {
+    "mean": 0.04477,
+    "median": 0.03586,
+    "p95": 0.1163,
+    "max": 0.1881
+   }
+  },
+  {
+   "body": "gkunhomdima",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1900-01-02",
+   "windowTo": "2100-12-25",
+   "windowClipped": false,
+   "target": "229762;",
+   "relative": false,
+   "radiusKm": 316,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.484,
+    "median": 3.144,
+    "p95": 11.73,
+    "max": 14.47
+   },
+   "radii": {
+    "mean": 0.01419,
+    "median": 0.009949,
+    "p95": 0.03714,
+    "max": 0.0458
+   }
+  },
+  {
+   "body": "gkunhomdima",
+   "provider": "kepler",
+   "windowKind": "epoch",
+   "windowFrom": "2016-01-01",
+   "windowTo": "2036-01-01",
+   "windowClipped": false,
+   "target": "229762;",
+   "relative": false,
+   "radiusKm": 316,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2579,
+    "median": 1887,
+    "p95": 6428,
+    "max": 8229
+   },
+   "radii": {
+    "mean": 8.162,
+    "median": 5.97,
+    "p95": 20.34,
+    "max": 26.04
+   }
+  },
+  {
+   "body": "gkunhomdima",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "229762;",
+   "relative": false,
+   "radiusKm": 316,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 111600,
+    "median": 105200,
+    "p95": 251200,
+    "max": 279700
+   },
+   "radii": {
+    "mean": 353.1,
+    "median": 332.9,
+    "p95": 795,
+    "max": 885.1
+   }
+  },
+  {
+   "body": "gkunhomdima",
+   "provider": "kepler",
+   "windowKind": "fixed",
+   "windowFrom": "1600-01-01",
+   "windowTo": "2400-01-01",
+   "windowClipped": false,
+   "target": "229762;",
+   "relative": false,
+   "radiusKm": 316,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 854200,
+    "median": 774500,
+    "p95": 2394000,
+    "max": 2718000
+   },
+   "radii": {
+    "mean": 2703,
+    "median": 2451,
+    "p95": 7576,
+    "max": 8601
+   }
+  },
+  {
+   "body": "gkunhomdima",
+   "provider": "production",
+   "windowKind": "fixed",
+   "windowFrom": "1900-01-01",
+   "windowTo": "2100-12-31",
+   "windowClipped": false,
+   "target": "229762;",
+   "relative": false,
+   "radiusKm": 316,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {
+    "binaire": 48
+   },
+   "km": {
+    "mean": 5.249,
+    "median": 4.231,
+    "p95": 12.45,
+    "max": 13.89
+   },
+   "radii": {
+    "mean": 0.01661,
+    "median": 0.01339,
+    "p95": 0.03939,
+    "max": 0.04394
    }
   },
   {

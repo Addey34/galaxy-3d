@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "eunomia",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Eunomia",
+      "fr": "Eunomie",
+      "es": "Eunomia",
+      "pt-BR": "Eunômia"
+    },
+    "a": 2.642071741903385,
+    "e": 0.1877902441755117,
+    "iDeg": 11.76145909929099,
+    "omDeg": 292.8813821844356,
+    "wDeg": 98.49225684467532,
+    "maDeg": 123.1528542009421,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xe2b56d",
+    "fallbackColor": "0x888888",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.32,
+      "albedo": 0.248,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.248 +/- 0.042",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Vernazza et al. 2021 (A&A 654, A56), DAMIT model 5910 (CC BY 4.0), used at its full 1,152 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Vernazza et al. 2021 (A&A 654, A56), modèle DAMIT 5910 (CC BY 4.0), employé avec ses 1 152 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5910 (CC BY 4.0), usado con sus 1152 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5910 (CC BY 4.0), usado com as suas 1152 facetas completas."
+      }
+    },
+    "description": {
+      "en": "One of the largest of the bright, stony asteroids: about 270 kilometres wide. Annibale de Gasparis found it in Naples in 1851. It spins backwards, lying almost upside down, and leads a family of several thousand smaller bodies knocked off it by an ancient collision.",
+      "fr": "L’un des plus gros astéroïdes clairs et pierreux : environ 270 kilomètres. Annibale de Gasparis l’a trouvé à Naples en 1851. Il tourne à l’envers, presque la tête en bas, et mène une famille de plusieurs milliers de corps plus petits, arrachés par une ancienne collision.",
+      "es": "Uno de los mayores asteroides claros y pétreos: unos 270 kilómetros. Annibale de Gasparis lo halló en Nápoles en 1851. Gira al revés, casi cabeza abajo, y encabeza una familia de varios miles de cuerpos más pequeños, arrancados por una antigua colisión.",
+      "pt-BR": "Um dos maiores asteroides claros e rochosos: cerca de 270 quilômetros. Annibale de Gasparis o encontrou em Nápoles em 1851. Gira ao contrário, quase de cabeça para baixo, e lidera uma família de vários milhares de corpos menores, arrancados por uma antiga colisão."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/15_Eunomia",
+      "fr": "https://fr.wikipedia.org/wiki/(15)_Eunomie",
+      "es": "https://es.wikipedia.org/wiki/(15)_Eunomia",
+      "pt-BR": "https://pt.wikipedia.org/wiki/15_Eun%C3%B4mia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 271
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 1.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 5910, Vernazza et al. (2021)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 168.8,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 5910, Vernazza et al. (2021)"
+    },
+    "rotationPeriod": {
+      "value": 6.082754,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 5910, Vernazza et al. (2021)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (15;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

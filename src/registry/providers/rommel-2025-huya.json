@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "rommel-2025-huya",
+  "role": "fact-source",
+  "publisher": "Rommel et al.",
+  "title": "Stellar occultation observations of (38628) Huya and its satellite: a detailed look into the system",
+  "url": "https://arxiv.org/abs/2501.09739",
+  "kind": "article",
+  "journal": "The Planetary Science Journal",
+  "published": "2025",
+  "accessed": "2026-12-30"
+}

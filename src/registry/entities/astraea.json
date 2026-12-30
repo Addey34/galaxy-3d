@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "astraea",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Astraea",
+      "fr": "Astrée",
+      "es": "Astrea",
+      "pt-BR": "Astreia"
+    },
+    "a": 2.57687958033948,
+    "e": 0.1875174588368,
+    "iDeg": 5.35934092281762,
+    "omDeg": 141.4480320699775,
+    "wDeg": 359.3517549071905,
+    "maDeg": 143.627792189716,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd8b86a",
+    "fallbackColor": "0x8f8f8f",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.31,
+      "albedo": 0.274,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.274 +/- 0.033",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Hanuš et al. 2017 (A&A 601, A114), DAMIT model 1816 (CC BY 4.0), used at its full 800 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Hanuš et al. 2017 (A&A 601, A114), modèle DAMIT 1816 (CC BY 4.0), employé avec ses 800 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1816 (CC BY 4.0), usado con sus 800 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1816 (CC BY 4.0), usado com as suas 800 facetas completas."
+      }
+    },
+    "description": {
+      "en": "The fifth asteroid ever found. After Vesta, in 1807, nobody saw a new one for 38 years. Karl Hencke, an amateur and former postal clerk, searched for fifteen years and found it in December 1845. It is about 110 kilometres wide and is made of bright rock.",
+      "fr": "Le cinquième astéroïde jamais découvert. Après Vesta, en 1807, personne n’en a vu de nouveau pendant 38 ans. Karl Hencke, un amateur, ancien employé des postes, a cherché quinze ans et l’a trouvé en décembre 1845. Il mesure environ 110 kilomètres et il est fait de roche claire.",
+      "es": "El quinto asteroide descubierto. Después de Vesta, en 1807, nadie vio uno nuevo durante 38 años. Karl Hencke, un aficionado y antiguo empleado de correos, buscó durante quince años y lo halló en diciembre de 1845. Mide unos 110 kilómetros y está hecho de roca clara.",
+      "pt-BR": "O quinto asteroide descoberto. Depois de Vesta, em 1807, ninguém viu um novo durante 38 anos. Karl Hencke, um amador e antigo funcionário dos correios, procurou por quinze anos e o encontrou em dezembro de 1845. Tem cerca de 110 quilômetros e é feito de rocha clara."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/5_Astraea",
+      "fr": "https://fr.wikipedia.org/wiki/(5)_Astr%C3%A9e",
+      "es": "https://es.wikipedia.org/wiki/(5)_Astrea",
+      "pt-BR": "https://pt.wikipedia.org/wiki/5_Astreia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 112
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 2,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 1816, Hanuš et al. (2017)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 50,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 1816, Hanuš et al. (2017)"
+    },
+    "rotationPeriod": {
+      "value": 16.80059,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 1816, Hanuš et al. (2017)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (5;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

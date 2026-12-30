@@ -10577,6 +10577,15 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Aujourd'hui, leur place n'est qu'une possibilité** : les dernières observations datent de 2007 à 2024, et la fiche dit que l'écart n'est pas mesuré à la date affichée.
 - **Non fait** : la seconde lune d'Eugénie, sans nom officiel. Un ajustement propre à Galaxy pour Ilmarë n'améliore rien : trois nuits de mesures s'écartent nettement des autres.
 
+**Les lunes de Daphné, de Huya et de Gǃkúnǁʼhòmdímà** (2026-12-30), par le même générateur et les mêmes tests.
+
+- **Huya : la période imprimée contredit les positions.** Avec les 3,46293 jours de Rommel et al. (2025), la lune tombe de l'autre côté de Huya en 2002, et l'article juge lui-même son ajustement mauvais. Seule la période est refaite, sur les huit positions du tableau 5 ; tout le reste de l'orbite est celui de l'article. La fiche le dit (`detail.orbitRefitted`).
+- **Gǃkúnǁʼhòmdímà** : l'article donne la longitude du péricentre et la longitude moyenne, pas l'argument ni l'anomalie. La position du 31 mars 2018, où les deux astres se confondent, est écartée (sa marge vaut la moitié de l'écart mesuré).
+- **Une lune confirmée que la SBDB ne nomme pas** (Florence, Apollon, Huya) prend la désignation des circulaires de l'UAI, année, numéro, rang (`generate-discovery-index.mjs`).
+- **Une découverte que la SBDB ne date pas** (2024 YR4, Hyakutake, NEOWISE) se cite d'une page de la NASA ou de l'ESA (`quotes` de `discovery-targets.json`).
+- **Non fait** : Squannit, la lune de Moshup. Scheirich et al. (arXiv 1912.06456) publient son orbite, mais aucune position : son mouvement accélère, ce que l'ellipse fixe d'une fiche ne sait pas dire. Les lunes d'Apollon et de Florence n'ont pas d'orbite complète publiée, celle d'Achlys non plus.
+- **Écartés** : la comète Tsuchinshan-ATLAS, dont l'orbite est ouverte (la famille des petits corps demande une ellipse, et « interstellaire » serait faux) ; les comètes West et Ikeya-Seki, dont aucun noyau n'a de taille publiée.
+
 **Dactyle, la lune d'Ida** (2026-12-29). Aucun catalogue ne la place : ni Horizons, ni la SBDB, ni les noyaux de Galileo. Galaxy l'a mesurée sur les photos du 28 août 1993, les seules qui la montrent.
 
 - **`pnpm pose:spice moon ida-galileo`** (`scripts/spice-pose/moon.py`, une trentaine de secondes) pose le modèle éclairé d'Ida sur chaque photo, ce qui donne son centre, puis lit où est la petite tache restante. Trente-deux photos sur quarante-deux sont gardées. Témoin de reconnaissance : ramené à la même distance, l'éclat de la tache est constant à 10 % près. Une photo qui laisse plusieurs candidates est écartée. Visées et orbite : `scripts/moon-sightings.json`.

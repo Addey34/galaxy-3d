@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "florence",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Florence",
+      "fr": "Florence",
+      "es": "Florence",
+      "pt-BR": "Florence"
+    },
+    "a": 1.768871698993826,
+    "e": 0.4232422386927187,
+    "iDeg": 22.14284126293941,
+    "omDeg": 336.0404626046524,
+    "wDeg": 27.88243443650999,
+    "maDeg": 185.4392729279196,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xc78fd0",
+    "fallbackColor": "0x848484",
+    "description": {
+      "en": "One of the largest asteroids that come close to Earth: almost five kilometres wide. On 1 September 2017 it passed seven million kilometres from us, and radar showed that two small moons go around it. It is named after Florence Nightingale, the founder of modern nursing.",
+      "fr": "L’un des plus gros astéroïdes qui s’approchent de la Terre : presque cinq kilomètres. Le 1er septembre 2017, il est passé à sept millions de kilomètres de nous, et le radar a montré que deux petites lunes tournent autour de lui. Il porte le prénom de Florence Nightingale, la fondatrice des soins infirmiers modernes.",
+      "es": "Uno de los mayores asteroides que se acercan a la Tierra: casi cinco kilómetros. El 1 de septiembre de 2017 pasó a siete millones de kilómetros de nosotros, y el radar mostró que dos pequeñas lunas giran a su alrededor. Lleva el nombre de Florence Nightingale, la fundadora de la enfermería moderna.",
+      "pt-BR": "Um dos maiores asteroides que se aproximam da Terra: quase cinco quilômetros. Em 1º de setembro de 2017 ele passou a sete milhões de quilômetros de nós, e o radar mostrou que duas pequenas luas giram ao seu redor. Tem o nome de Florence Nightingale, a fundadora da enfermagem moderna."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/3122_Florence",
+      "fr": "https://fr.wikipedia.org/wiki/(3122)_Florence",
+      "es": "https://es.wikipedia.org/wiki/(3122)_Florence",
+      "pt-BR": "https://pt.wikipedia.org/wiki/3122_Florence"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 4.9
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Hazards due to Comets and Asteroids (1994), Ed. T. Gehrels, pp.540-543"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 2,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 2.3581,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (3122;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

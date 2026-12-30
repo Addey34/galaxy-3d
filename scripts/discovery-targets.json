@@ -40,6 +40,36 @@
         "anchor": "was discovered on July 23,1995, by two independent observers, Alan Hale (Cloudcroft, N.M.) and Thomas Bopp (Stanfield, AZ)"
       }
     ],
+    "2024-yr4": [
+      {
+        "source": "esa",
+        "url": "https://www.esa.int/Space_Safety/Planetary_Defence/ESA_actively_monitoring_near-Earth_asteroid_2024_YR4",
+        "form": "day",
+        "day": "2024-12-27",
+        "who": "ATLAS",
+        "anchor": "asteroid 2024 YR4 was discovered on 27 December 2024 at the Asteroid Terrestrial-impact Last Alert System (ATLAS) telescope"
+      }
+    ],
+    "hyakutake": [
+      {
+        "source": "esa",
+        "url": "https://sci.esa.int/web/soho/-/12367-comet-hyakutake",
+        "form": "day",
+        "day": "1996-01-30",
+        "who": "Yuji Hyakutake",
+        "anchor": "Discovered by Yuji Hyakutake in Japan on 30 Jan 1996"
+      }
+    ],
+    "neowise": [
+      {
+        "source": "nasa-science",
+        "url": "https://science.nasa.gov/earth/earth-observatory/on-this-day-in-2020-comet-neowise-151536/",
+        "form": "day",
+        "day": "2020-03-27",
+        "who": "NEOWISE",
+        "anchor": "The icy visitor was discovered on March 27, 2020"
+      }
+    ],
     "halley": [
       {
         "source": "nasa-science",
@@ -61,7 +91,9 @@
   },
   "provisionalNames": {
     "mk2": "S/2015 (136472) 1",
-    "queta": "S/2018 (3548) 1"
+    "queta": "S/2018 (3548) 1",
+    "huya-moon": "S/2012 (38628) 1",
+    "goe-hu": "GǃòʼéǃHú"
   },
   "sbdbCorrections": {
     "$comment": "L'année que la SBDB donne à une lune et que sa PROPRE référence contredit (2026-12-26). `sbdbYear` est l'année lue : si elle change, le générateur s'arrête, la correction n'a plus lieu d'être. `day` vient de la page citée, dont la phrase est retrouvée MOT POUR MOT ; elle remplace l'année sur la fiche et dans la liste.",

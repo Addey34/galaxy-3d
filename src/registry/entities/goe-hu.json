@@ -1,0 +1,162 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "goe-hu",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Gǃòʼé ǃHú",
+      "fr": "Gǃòʼé ǃHú",
+      "es": "Gǃòʼé ǃHú",
+      "pt-BR": "Gǃòʼé ǃHú"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 11.31473
+    },
+    "orbitalColor": "0xc6b4e0",
+    "fallbackColor": "0x606060",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 6035
+      },
+      "eccentricity": 0.0236,
+      "inclinationRad": {
+        "$deg": 55.5299
+      },
+      "ascendingNodeRad": {
+        "$deg": 128.2652
+      },
+      "argPerihelionRad": {
+        "$deg": 313.551
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 253
+      },
+      "epoch": {
+        "$date": "2014-12-08T12:00:00.000Z"
+      },
+      "periodDays": 11.31473
+    },
+    "publishedOrbit": {
+      "article": "Grundy et al. 2019",
+      "from": "2008-11-13",
+      "to": "2018-08-04",
+      "meanKm": 133
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Gǃkúnǁʼhòmdímà, about 140 kilometres wide if its ground is as bright as that of its world. The Hubble telescope found it in 2008. In the stories of the Juǀʼhoansi people, Gǃkúnǁʼhòmdímà defends her own with a raincloud full of hail and the magic horn of an oryx: this moon bears the name of the horn. It goes around in eleven days and a third.",
+        "fr": "La lune de Gǃkúnǁʼhòmdímà, large d’environ 140 kilomètres si son sol est aussi clair que celui de son monde. Le télescope Hubble l’a trouvée en 2008. Dans les récits du peuple juǀʼhoan, Gǃkúnǁʼhòmdímà défend les siens avec un nuage plein de grêle et la corne magique d’un oryx : cette lune porte le nom de la corne. Elle fait le tour en onze jours et un tiers.",
+        "es": "La luna de Gǃkúnǁʼhòmdímà, de unos 140 kilómetros de ancho si su suelo es tan claro como el de su mundo. El telescopio Hubble la halló en 2008. En los relatos del pueblo juǀʼhoan, Gǃkúnǁʼhòmdímà defiende a los suyos con una nube llena de granizo y el cuerno mágico de un órix: esta luna lleva el nombre del cuerno. Da la vuelta en once días y un tercio.",
+        "pt-BR": "A lua de Gǃkúnǁʼhòmdímà, com cerca de 140 quilômetros de largura se o seu solo for tão claro quanto o do seu mundo. O telescópio Hubble a encontrou em 2008. Nas histórias do povo juǀʼhoan, Gǃkúnǁʼhòmdímà defende os seus com uma nuvem cheia de granizo e o chifre mágico de um órix: esta lua leva o nome do chifre. Ela dá a volta em onze dias e um terço."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/229762_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0",
+        "fr": "https://fr.wikipedia.org/wiki/(229762)_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0",
+        "es": "https://es.wikipedia.org/wiki/(229762)_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0",
+        "pt-BR": "https://pt.wikipedia.org/wiki/229762_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 71
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 142
+      },
+      "source": "grundy-2019-gkunhomdima",
+      "method": "derived",
+      "uncertainty": 4,
+      "detail": "radiusFromBrightness"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Gǃkúnǁʼhòmdímà for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Gǃkúnǁʼhòmdímà pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Gǃkúnǁʼhòmdímà para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Gǃkúnǁʼhòmdímà para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 6035
+      },
+      "source": "grundy-2019-gkunhomdima",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 48
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 11.31473,
+      "source": "grundy-2019-gkunhomdima",
+      "method": "measured",
+      "uncertainty": 0.00016
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Gǃkúnǁʼhòmdímà the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Gǃkúnǁʼhòmdímà, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Gǃkúnǁʼhòmdímà, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Gǃkúnǁʼhòmdímà, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-30 (lot « Trente-quatre petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

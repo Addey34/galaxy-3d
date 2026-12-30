@@ -703,6 +703,145 @@ const ARTICLE_VALUES: Record<
       },
     },
   },
+  'hanus-2020-interamnia': {
+    interamnia: {
+      massKg: {
+        value: 3.79e19,
+        quote: 'estimate of its mass (3.79 ± 1.28) × 1019 kg',
+      },
+      gravity: {
+        value: gravityFromMass(3.79e19, 166),
+        quote: 'estimate of its mass (3.79 ± 1.28) × 1019 kg',
+      },
+    },
+  },
+  'rivkin-2025-yr4': {
+    '2024-yr4': {
+      radiusKm: {
+        value: 0.03,
+        quote: 'observe 2024 YR4 and find a diameter of 60± 7 m',
+      },
+      rotationPeriod: {
+        value: Number((19.46 / 60).toFixed(5)),
+        quote: "2024 YR4's spin period is 19.46 minutes",
+      },
+    },
+  },
+  'nasa-neowise': {
+    neowise: {
+      radiusKm: {
+        value: 2.5,
+        quote: 'roughly 5 kilometers (3 miles) in diameter',
+      },
+    },
+  },
+  'rommel-2023-mani': {
+    mani: {
+      radiusKm: {
+        value: 398,
+        quote: 'a projected area-equivalent diameter of 796 ± 24 km',
+      },
+    },
+  },
+  'dias-oliveira-2017-achlys': {
+    achlys: {
+      radiusKm: {
+        value: 386,
+        quote: 'the equivalent radius of the body, Req = 386 ± 6 km',
+      },
+    },
+  },
+  'vilenius-2012-chaos': {
+    chaos: {
+      radiusKm: {
+        value: 300,
+        quote: '19521 Chaos 600+140 -130 0.050+0.030 -0.016',
+      },
+    },
+  },
+  'buie-2020-leleakuhonua': {
+    leleakuhonua: {
+      radiusKm: {
+        value: 110,
+        quote:
+          'the radius is r = 110-10 +14 km corresponding to a geometric albedo pV = 0.21-0.05 +0.03',
+      },
+    },
+  },
+  'santos-sanz-2022-huya': {
+    huya: {
+      radiusKm: {
+        value: 205.5,
+        quote: 'the projected area-equivalent diameter is of 411.0 ± 7.3 km',
+      },
+      rotationPeriod: {
+        value: 6.725,
+        quote: 'Lomb-Scargle periodogram is 6.725 ± 0.006 h',
+      },
+    },
+  },
+  'rommel-2025-huya': {
+    huya: {
+      massKg: { value: 4.52e19, quote: 'a 45.2-1.5 +1.6 44.9' },
+      gravity: {
+        value: gravityFromMass(4.52e19, 205.5),
+        quote: 'a 45.2-1.5 +1.6 44.9',
+      },
+    },
+    'huya-moon': {
+      radiusKm: {
+        value: 106.5,
+        quote: 'of 406 ± 16 km and 213 ± 30 km, respectively',
+      },
+      distanceAU: { value: 1898 / KM_PER_AU, quote: 'e 1898-21 +22 1895' },
+      // L'article juge sa période mal ajustée ; celle de la fiche passe par ses huit positions (`article-orbit-moons.mjs`).
+      orbitPeriodDays: {
+        value: Number(publishedOrbits.fixed['huya-moon'].siderealPeriodDays),
+        quote: '3.46293-0.00001 +0.00001',
+      },
+    },
+  },
+  'grundy-2019-gkunhomdima': {
+    gkunhomdima: {
+      radiusKm: {
+        value: 316,
+        quote: 'of 632 ± 34 km, corresponding to a sphere with the volume of',
+      },
+      massKg: {
+        value: 1.361e20,
+        quote: 'We find a system mass of (1.361 ± 0.033) × 1020 kg',
+      },
+      gravity: {
+        value: gravityFromMass(1.361e20, 316),
+        quote: 'We find a system mass of (1.361 ± 0.033) × 1020 kg',
+      },
+    },
+    'goe-hu': {
+      radiusKm: { value: 71, quote: 'smaller, or 142 ± 8 km' },
+      distanceAU: { value: 6035 / KM_PER_AU, quote: '6035 ± 48' },
+      orbitPeriodDays: { value: 11.31473, quote: '11.31473 ± 0.00016' },
+    },
+  },
+  'carry-2019-daphne': {
+    daphne: {
+      massKg: { value: 6.1e18, quote: 'M (×1018 kg) 6.10' },
+      gravity: {
+        value: gravityFromMass(6.1e18, 93.5),
+        quote: 'M (×1018 kg) 6.10',
+      },
+    },
+    peneius: {
+      radiusKm: {
+        value: 1.2,
+        quote: '187 ± 21.5 km, we derive a diameter of 2.4',
+      },
+      distanceAU: { value: 463.5 / KM_PER_AU, quote: 'and 463.5 ± 22.8' },
+      orbitPeriodDays: {
+        value: 1.137446,
+        quote: 'P (day) 1.137 446 ± 0.000 009',
+      },
+    },
+  },
   'sharkey-2026-kamooalewa': {
     kamooalewa: {
       radiusKm: {
@@ -1216,6 +1355,8 @@ const naif = snapshot.naifRotation as unknown as {
       damitModel?: number;
       /** La taille mesurée avec ce modèle ; `null` pour une forme sans échelle. */
       damitDiameterKm?: { value: number; sigma: number } | null;
+      /** L'article d'où viennent l'axe et la période, quand la forme vient du radar. */
+      article?: string;
       rotation: {
         poleRaDeg: number[];
         poleDecDeg: number[];
@@ -1779,6 +1920,31 @@ function expected(
         return {
           values: [(360 / rotation!.pmRateDegPerDay) * 24],
           tolerance: 0.000005,
+          absolute: true,
+        };
+      if (field !== 'axialTilt') break;
+      const spin = equatorialToEcliptic(
+        spinAngularMomentum(
+          { ...rotation!, nutPrecRa: undefined, nutPrecDec: undefined },
+          [],
+          0
+        )
+      );
+      return {
+        values: [angleBetween(spin, orbitNormalOf(name, cfg).normal)],
+        tolerance: 0.051 * D2R,
+        absolute: true,
+      };
+    }
+    // Moshup : la forme du radar, l'axe et la période de l'article que le relevé des rotations nomme.
+    case 'scheirich-2019-moshup': {
+      const { article, rotation } =
+        naif.bodies[name] ?? fail('corps absent du relevé');
+      if (article !== p.source) fail('un autre article');
+      if (field === 'rotationPeriod')
+        return {
+          values: [(360 / rotation!.pmRateDegPerDay) * 24],
+          tolerance: 0.00005,
           absolute: true,
         };
       if (field !== 'axialTilt') break;

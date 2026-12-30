@@ -1,0 +1,163 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "peneius",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "Peneius",
+      "fr": "Pénée",
+      "es": "Peneo",
+      "pt-BR": "Peneu"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": -1.137446
+    },
+    "orbitalColor": "0xc6b4e0",
+    "fallbackColor": "0x484848",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 463.5
+      },
+      "eccentricity": 0.009,
+      "inclinationRad": {
+        "$deg": 123.4613
+      },
+      "ascendingNodeRad": {
+        "$deg": 289.5709
+      },
+      "argPerihelionRad": {
+        "$deg": 200.3423
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 0
+      },
+      "epoch": {
+        "$date": "2008-03-25T02:05:16.000Z"
+      },
+      "periodDays": 1.137446
+    },
+    "publishedOrbit": {
+      "article": "Carry et al. 2019",
+      "from": "2008-03-28",
+      "to": "2018-08-06",
+      "meanKm": 10
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Daphne: a rock about 2.4 kilometres wide, if its ground is as dark as Daphne’s, and some 6,000 times fainter. Astronomers found it in 2008 with the Keck telescope in Hawaii. In the Greek myth, the river god Peneus is the father of the nymph Daphne. Its orbit follows thirty positions photographed from 2008 to 2018: at any other date, the place shown is only a possibility.",
+        "fr": "La lune de Daphné : un rocher d’environ 2,4 kilomètres, si son sol est aussi sombre que celui de Daphné, et quelque 6 000 fois moins lumineux. Des astronomes l’ont trouvée en 2008 avec le télescope Keck, à Hawaï. Dans le mythe grec, le dieu-fleuve Pénée est le père de la nymphe Daphné. Son orbite suit trente positions photographiées de 2008 à 2018 : à une autre date, la place montrée n’est qu’une possibilité.",
+        "es": "La luna de Dafne: una roca de unos 2,4 kilómetros, si su suelo es tan oscuro como el de Dafne, y unas 6000 veces menos brillante. Unos astrónomos la hallaron en 2008 con el telescopio Keck, en Hawái. En el mito griego, el dios río Peneo es el padre de la ninfa Dafne. Su órbita sigue treinta posiciones fotografiadas de 2008 a 2018: en otra fecha, el lugar mostrado es solo una posibilidad.",
+        "pt-BR": "A lua de Dafne: uma rocha com cerca de 2,4 quilômetros, se o seu solo for tão escuro quanto o de Dafne, e umas 6.000 vezes menos brilhante. Astrônomos a encontraram em 2008 com o telescópio Keck, no Havaí. No mito grego, o deus-rio Peneu é o pai da ninfa Dafne. A sua órbita segue trinta posições fotografadas de 2008 a 2018: em outra data, o lugar mostrado é só uma possibilidade."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/41_Daphne",
+        "fr": "https://fr.wikipedia.org/wiki/(41)_Daphn%C3%A9",
+        "es": "https://es.wikipedia.org/wiki/(41)_Dafne",
+        "pt-BR": "https://pt.wikipedia.org/wiki/41_Dafne"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 1.2
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 2.4
+      },
+      "source": "carry-2019-daphne",
+      "method": "derived",
+      "uncertainty": 0.75,
+      "detail": "radiusFromBrightness"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Daphne for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Daphné pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Dafne para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Dafne para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 463.5
+      },
+      "source": "carry-2019-daphne",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 22.8
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 1.137446,
+      "source": "carry-2019-daphne",
+      "method": "measured",
+      "uncertainty": 9e-06
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Daphne the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Daphné, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Dafne, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Dafne, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-30 (lot « Trente-quatre petits mondes célèbres »).",
+    "relativeOrbitalElements": "Écrits par `node scripts/generate-published-orbits.mjs` (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte aux positions publiées.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes.",
+    "rotationSpeed": "Rendu seulement : synchrone, une convention ; négative, parce que son orbite va à l'envers des planètes."
+  }
+}

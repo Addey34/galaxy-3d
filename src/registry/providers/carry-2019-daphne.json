@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "carry-2019-daphne",
+  "role": "fact-source",
+  "publisher": "Carry et al.",
+  "title": "The homogeneous internal structure of CM-like asteroid (41) Daphne",
+  "url": "https://arxiv.org/abs/1901.01890",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 623, A132",
+  "published": "2019",
+  "accessed": "2026-12-30"
+}

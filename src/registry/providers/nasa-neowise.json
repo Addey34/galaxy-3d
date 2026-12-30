@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "nasa-neowise",
+  "role": "fact-source",
+  "publisher": "NASA Earth Observatory",
+  "title": "On This Day in 2020: Comet NEOWISE",
+  "url": "https://science.nasa.gov/earth/earth-observatory/on-this-day-in-2020-comet-neowise-151536/",
+  "kind": "agency",
+  "accessed": "2026-12-30"
+}

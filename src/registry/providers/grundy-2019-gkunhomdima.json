@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "grundy-2019-gkunhomdima",
+  "role": "fact-source",
+  "publisher": "Grundy et al.",
+  "title": "The mutual orbit, mass, and density of transneptunian binary Gǃkúnǁʼhòmdímà (229762 2007 UK126)",
+  "url": "https://ntrs.nasa.gov/citations/20210012935",
+  "kind": "article",
+  "journal": "Icarus 334, 30-38",
+  "published": "2019",
+  "accessed": "2026-12-30"
+}

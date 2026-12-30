@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "bamberga",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Bamberga",
+      "fr": "Bamberga",
+      "es": "Bamberga",
+      "pt-BR": "Bamberga"
+    },
+    "a": 2.682437854132077,
+    "e": 0.340425837403286,
+    "iDeg": 11.09619413512625,
+    "omDeg": 327.8265806493681,
+    "wDeg": 44.19747320334594,
+    "maDeg": 278.0495910420018,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x9aa88a",
+    "fallbackColor": "0x484848",
+    "description": {
+      "en": "A dark asteroid about 220 kilometres wide on a stretched orbit. Every 22 years it comes close enough to Earth to be seen with binoculars, which few dark asteroids ever are. It turns slowly, once in more than a day. Johann Palisa found it in Vienna in 1892 and named it after a German town.",
+      "fr": "Un astéroïde sombre d’environ 220 kilomètres, sur une orbite allongée. Tous les 22 ans, il s’approche assez de la Terre pour se voir aux jumelles, ce que font peu d’astéroïdes sombres. Il tourne lentement, en plus d’un jour. Johann Palisa l’a trouvé à Vienne en 1892 et lui a donné le nom d’une ville allemande.",
+      "es": "Un asteroide oscuro de unos 220 kilómetros, en una órbita alargada. Cada 22 años se acerca lo bastante a la Tierra para verse con prismáticos, algo raro entre los asteroides oscuros. Gira despacio, en más de un día. Johann Palisa lo halló en Viena en 1892 y le dio el nombre de una ciudad alemana.",
+      "pt-BR": "Um asteroide escuro de cerca de 220 quilômetros, em uma órbita alongada. A cada 22 anos ele se aproxima o bastante da Terra para ser visto com binóculo, o que é raro entre os asteroides escuros. Gira devagar, em mais de um dia. Johann Palisa o encontrou em Viena em 1892 e lhe deu o nome de uma cidade alemã."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/324_Bamberga",
+      "fr": "https://fr.wikipedia.org/wiki/(324)_Bamberga",
+      "es": "https://es.wikipedia.org/wiki/(324)_Bamberga",
+      "pt-BR": "https://pt.wikipedia.org/wiki/324_Bamberga"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 220.691
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.7205,
+      "detail": "radiusFromDiameter",
+      "citation": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2014ApJ...791..121M)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 29.43,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (324;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

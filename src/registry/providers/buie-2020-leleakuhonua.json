@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "buie-2020-leleakuhonua",
+  "role": "fact-source",
+  "publisher": "Buie et al.",
+  "title": "A single-chord stellar occultation by the extreme trans-Neptunian object (541132) Leleākūhonua",
+  "url": "https://arxiv.org/abs/2011.03889",
+  "kind": "article",
+  "journal": "The Astronomical Journal 159, 230",
+  "published": "2020",
+  "accessed": "2026-12-30"
+}

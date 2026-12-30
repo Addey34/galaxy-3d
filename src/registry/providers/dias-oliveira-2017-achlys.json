@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "dias-oliveira-2017-achlys",
+  "role": "fact-source",
+  "publisher": "Dias-Oliveira et al.",
+  "title": "Study of the plutino object (208996) 2003 AZ84 from stellar occultations: size, shape and topographic features",
+  "url": "https://arxiv.org/abs/1705.10895",
+  "kind": "article",
+  "journal": "The Astronomical Journal 154, 22",
+  "published": "2017",
+  "accessed": "2026-12-30"
+}

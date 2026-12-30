@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "aten",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Aten",
+      "fr": "Aton",
+      "es": "Atón",
+      "pt-BR": "Aton"
+    },
+    "a": 0.9669514914414481,
+    "e": 0.1828986232213548,
+    "iDeg": 18.9355306083224,
+    "omDeg": 108.5281601516558,
+    "wDeg": 148.0739280752003,
+    "maDeg": 75.13890421162124,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xe8d06a",
+    "fallbackColor": "0x8b8b8b",
+    "description": {
+      "en": "The first asteroid found whose orbit is smaller than Earth’s: its year is shorter than ours. Eleanor Helin discovered it at Palomar in January 1976. All the asteroids that cross our path from the inside are called Atens after it. It is about a kilometre wide.",
+      "fr": "Le premier astéroïde trouvé dont l’orbite est plus petite que celle de la Terre : son année est plus courte que la nôtre. Eleanor Helin l’a découvert à Palomar en janvier 1976. Les astéroïdes qui croisent notre route par l’intérieur portent son nom, les Aton. Il mesure environ un kilomètre.",
+      "es": "El primer asteroide hallado con una órbita más pequeña que la de la Tierra: su año es más corto que el nuestro. Eleanor Helin lo descubrió en Palomar en enero de 1976. Los asteroides que cruzan nuestro camino desde dentro se llaman Atón por él. Mide cerca de un kilómetro.",
+      "pt-BR": "O primeiro asteroide encontrado com uma órbita menor do que a da Terra: o seu ano é mais curto do que o nosso. Eleanor Helin o descobriu em Palomar em janeiro de 1976. Os asteroides que cruzam o nosso caminho por dentro se chamam Aton por causa dele. Tem cerca de um quilômetro."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/2062_Aten",
+      "fr": "https://fr.wikipedia.org/wiki/(2062)_Aton",
+      "es": "https://es.wikipedia.org/wiki/(2062)_At%C3%B3n",
+      "pt-BR": "https://pt.wikipedia.org/wiki/2062_Aton"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 1.1
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Hazards due to Comets and Asteroids (1994), Ed. T. Gehrels, pp.540-543"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 42.15,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (2062;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

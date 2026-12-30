@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "themis",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Themis",
+      "fr": "Thémis",
+      "es": "Temis",
+      "pt-BR": "Têmis"
+    },
+    "a": 3.143401205664592,
+    "e": 0.1153546085955315,
+    "iDeg": 0.7366921399508595,
+    "omDeg": 36.39218543529028,
+    "wDeg": 109.1294769865692,
+    "maDeg": 63.99434741210783,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x7fa8d1",
+    "fallbackColor": "0x494949",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.15,
+      "albedo": 0.067,
+      "albedoSource": "J.G. Williams (E-mail September 1990) (JPL SBDB), 0.067",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Vernazza et al. 2021 (A&A 654, A56), DAMIT model 5916 (CC BY 4.0), used at its full 800 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Vernazza et al. 2021 (A&A 654, A56), modèle DAMIT 5916 (CC BY 4.0), employé avec ses 800 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5916 (CC BY 4.0), usado con sus 800 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5916 (CC BY 4.0), usado com as suas 800 facetas completas."
+      }
+    },
+    "description": {
+      "en": "The largest member of an old family of dark asteroids in the outer belt, broken off one parent body. In 2010, two teams announced that they had seen water ice on its ground, a surprise so close to the Sun. It is about 200 kilometres wide. Annibale de Gasparis found it in Naples in 1853.",
+      "fr": "Le plus gros membre d’une vieille famille d’astéroïdes sombres de la ceinture extérieure, issus d’un même corps. En 2010, deux équipes ont annoncé avoir vu de la glace d’eau sur son sol, une surprise si près du Soleil. Il mesure environ 200 kilomètres. Annibale de Gasparis l’a trouvé à Naples en 1853.",
+      "es": "El miembro más grande de una vieja familia de asteroides oscuros del cinturón exterior, nacidos de un mismo cuerpo. En 2010, dos equipos anunciaron haber visto hielo de agua en su suelo, una sorpresa tan cerca del Sol. Mide unos 200 kilómetros. Annibale de Gasparis lo halló en Nápoles en 1853.",
+      "pt-BR": "O maior membro de uma antiga família de asteroides escuros do cinturão externo, nascidos de um mesmo corpo. Em 2010, duas equipes anunciaram ter visto gelo de água no seu solo, uma surpresa tão perto do Sol. Tem cerca de 200 quilômetros. Annibale de Gasparis o encontrou em Nápoles em 1853."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/24_Themis",
+      "fr": "https://fr.wikipedia.org/wiki/(24)_Th%C3%A9mis",
+      "es": "https://es.wikipedia.org/wiki/(24)_Temis",
+      "pt-BR": "https://pt.wikipedia.org/wiki/24_T%C3%AAmis"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 208
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 1.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 5916, Vernazza et al. (2021)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 17.5,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 5916, Vernazza et al. (2021)"
+    },
+    "rotationPeriod": {
+      "value": 8.37419,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 5916, Vernazza et al. (2021)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (24;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

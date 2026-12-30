@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "rommel-2023-mani",
+  "role": "fact-source",
+  "publisher": "Rommel et al.",
+  "title": "A large topographic feature on the surface of the trans-Neptunian object (307261) 2002 MS4 measured from stellar occultations",
+  "url": "https://arxiv.org/abs/2308.08062",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 678, A167",
+  "published": "2023",
+  "accessed": "2026-12-30"
+}

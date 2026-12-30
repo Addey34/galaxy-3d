@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "metis-asteroid",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Metis (asteroid)",
+      "fr": "Métis (astéroïde)",
+      "es": "Metis (asteroide)",
+      "pt-BR": "Métis (asteroide)"
+    },
+    "a": 2.386597082435163,
+    "e": 0.1225437760387042,
+    "iDeg": 5.5776169269606,
+    "omDeg": 68.86933378883312,
+    "wDeg": 5.901563922255927,
+    "maDeg": 210.1493427942513,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xb7c08f",
+    "fallbackColor": "0x606060",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.33,
+      "albedo": 0.118,
+      "albedoSource": "EAR-A-5-DDR-ALBEDOS-V1.0:TRIAD (JPL SBDB), 0.118",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Vernazza et al. 2021 (A&A 654, A56), DAMIT model 5927 (CC BY 4.0), used at its full 1,152 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Vernazza et al. 2021 (A&A 654, A56), modèle DAMIT 5927 (CC BY 4.0), employé avec ses 1 152 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5927 (CC BY 4.0), usado con sus 1152 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5927 (CC BY 4.0), usado com as suas 1152 facetas completas."
+      }
+    },
+    "description": {
+      "en": "Found in April 1848 by Andrew Graham, at Markree Castle in Ireland. This rocky asteroid is about 170 kilometres wide and turns once every five hours. A small moon of Jupiter, found much later, carries the same name.",
+      "fr": "Trouvé en avril 1848 par Andrew Graham, au château de Markree, en Irlande. Cet astéroïde rocheux mesure environ 170 kilomètres et tourne sur lui-même en cinq heures. Une petite lune de Jupiter, trouvée bien plus tard, porte le même nom.",
+      "es": "Hallado en abril de 1848 por Andrew Graham, en el castillo de Markree, en Irlanda. Este asteroide rocoso mide unos 170 kilómetros y gira sobre sí mismo en cinco horas. Una pequeña luna de Júpiter, hallada mucho después, lleva el mismo nombre.",
+      "pt-BR": "Encontrado em abril de 1848 por Andrew Graham, no castelo de Markree, na Irlanda. Este asteroide rochoso tem cerca de 170 quilômetros e gira sobre si mesmo em cinco horas. Uma pequena lua de Júpiter, encontrada muito depois, tem o mesmo nome."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/9_Metis",
+      "fr": "https://fr.wikipedia.org/wiki/(9)_M%C3%A9tis",
+      "es": "https://es.wikipedia.org/wiki/(9)_Metis",
+      "pt-BR": "https://pt.wikipedia.org/wiki/9_M%C3%A9tis"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 173
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 1,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 5927, Vernazza et al. (2021)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 72.5,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 5927, Vernazza et al. (2021)"
+    },
+    "rotationPeriod": {
+      "value": 5.079177,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 5927, Vernazza et al. (2021)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (9;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

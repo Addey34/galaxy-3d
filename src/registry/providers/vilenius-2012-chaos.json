@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "vilenius-2012-chaos",
+  "role": "fact-source",
+  "publisher": "Vilenius et al.",
+  "title": "“TNOs are Cool”: A survey of the trans-Neptunian region VI. Herschel/PACS observations and thermal modeling of 19 classical Kuiper belt objects",
+  "url": "https://arxiv.org/abs/1204.0697",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 541, A94",
+  "published": "2012",
+  "accessed": "2026-12-30"
+}
