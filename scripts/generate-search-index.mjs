@@ -44,12 +44,13 @@ export function buildSearchIndex() {
   // gazetteer de son corps, que l'application charge déjà à l'approche. Avec latitude, longitude
   // et diamètre, l'index pesait 213 ko gzip ; sans, il en pèse le tiers (mesuré le 2026-10-12).
   const places = {};
-  const landings = read('src/config/landingSites.json').bodies;
+  const { bodies: landings, impacts } = read('src/config/landingSites.json');
   for (const file of jsonFiles('public/assets/gazetteer')) {
     const body = file.slice(0, -5);
     places[body] = [
       ...read(`public/assets/gazetteer/${file}`).map((f) => f.name),
       ...(landings[body] ?? []).map((site) => site.name),
+      ...(impacts[body] ?? []).map((site) => site.name),
     ];
   }
   // LA TERRE (lot 53), que l'UAI ne nomme pas : ses noms de Natural Earth, dans les quatre

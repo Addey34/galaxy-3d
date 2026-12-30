@@ -24,30 +24,43 @@ export interface LandingSite {
 /** Le code de type d'un site ; l'UAI n'en a pas de tel. */
 export const LANDING_SITE_CODE = 'LANDING';
 
+/** Ce qui a frappé sans se poser : un autre type, la même façon d'y plonger. */
+export const IMPACT_POINT_CODE = 'IMPACT';
+
 /** Largeur de terrain cadrée autour d'un engin posé, km : lui-même ne mesure que quelques mètres. */
 export const LANDING_FRAME_KM = 2;
 
 const BODIES: Readonly<Record<string, readonly LandingSite[]>> = data.bodies;
 
+const IMPACTS: Readonly<Record<string, readonly LandingSite[]>> = data.impacts;
+
 export const landingSitesOf = (body: string): readonly LandingSite[] =>
   BODIES[body] ?? [];
+
+/** Les engins et les étages de fusée tombés sur ce monde, retrouvés sur des photos. */
+export const impactPointsOf = (body: string): readonly LandingSite[] =>
+  IMPACTS[body] ?? [];
 
 /** Les noms de l'UAI et les sites, dans l'ordre que les lecteurs attendent : du plus grand au plus petit. */
 export function withLandingSites(
   body: string,
   features: readonly NamedFeature[]
 ): NamedFeature[] {
-  const sites = landingSitesOf(body).map((site) => ({
+  const named = (code: string, type: string) => (site: LandingSite) => ({
     name: site.name,
-    code: LANDING_SITE_CODE,
-    type: 'Landing site',
+    code,
+    type,
     lat: site.lat,
     lon: site.lon,
     diameterKm: LANDING_FRAME_KM,
     approved: '',
     origin: '',
     iauId: 0,
-  }));
+  });
+  const sites = [
+    ...landingSitesOf(body).map(named(LANDING_SITE_CODE, 'Landing site')),
+    ...impactPointsOf(body).map(named(IMPACT_POINT_CODE, 'Impact point')),
+  ];
   if (sites.length === 0) return [...features];
   const at = features.findIndex((f) => f.diameterKm < LANDING_FRAME_KM);
   const cut = at < 0 ? features.length : at;

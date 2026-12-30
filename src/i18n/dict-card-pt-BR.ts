@@ -512,6 +512,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.notable.diving': 'Mergulhando em {place}',
   'bi.notable.sources': 'Fontes',
   'bi.notable.iau': 'Ficha da UAI',
+  'bi.cities.night':
+    'É noite neste lugar na data exibida: só o clarão da cidade ilumina o solo.',
   'bi.notable.night':
     'É noite neste lugar na data exibida: o solo fica escuro.',
   'bi.notable.morning': 'Ir para a próxima manhã aqui',
@@ -524,6 +526,11 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Aqui a imagem do solo chega a {metres} m por pixel. A faixa da fonte informa a data dela, que não é a do pouso.',
   'bi.landing.noImage':
     'Não há imagem fina neste ponto exato: o que você vê é o mapa geral deste mundo.',
+  'bi.impact.label': 'Pontos de impacto',
+  'bi.impact.hint':
+    'O que caiu na Lua e foi reencontrado em fotografias: estágios de foguete lançados de propósito contra o solo, sondas no fim da missão, pousos que falharam. Em ordem de data.',
+  'bi.impact.image':
+    'Aqui a imagem do solo chega a {metres} m por pixel. A faixa da fonte informa a data dela, que não é a do impacto.',
   'bi.landing.position': 'Posição',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marselha',

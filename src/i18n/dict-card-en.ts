@@ -537,6 +537,8 @@ export const cardEn = {
   'bi.notable.diving': 'Flying to {place}',
   'bi.notable.sources': 'Sources',
   'bi.notable.iau': 'IAU record',
+  'bi.cities.night':
+    'It is night here at the date shown: the ground is lit by the glow of the city alone.',
   'bi.notable.night':
     'It is night here at the date shown, so the ground stays dark.',
   'bi.notable.morning': 'Go to the next morning here',
@@ -549,6 +551,11 @@ export const cardEn = {
     'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the landing date.',
   'bi.landing.noImage':
     'No fine image at this exact point: you are looking at the general map of this world.',
+  'bi.impact.label': 'Impact points',
+  'bi.impact.hint':
+    'What fell on the Moon and was found again in photographs: rocket stages crashed on purpose, probes at the end of their mission, landings that failed. In date order.',
+  'bi.impact.image':
+    'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the date of the impact.',
   'bi.landing.position': 'Position',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',

@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 
 import type { NamedFeature } from '@/core/gazetteer';
 import {
+  IMPACT_POINT_CODE,
+  impactPointsOf,
   LANDING_FRAME_KM,
   LANDING_SITE_CODE,
   landingSitesOf,
@@ -57,13 +59,17 @@ function finestImage(body: string, lat: number, lon: number): number | null {
 }
 
 describe.each(BODIES)('sites d’atterrissage : %s', (body) => {
-  const sites = landingSitesOf(body);
+  const landings = landingSitesOf(body);
+  const impacts = impactPointsOf(body);
+  const sites = [...landings, ...impacts];
 
   it('dans l’ordre des dates, sans doublon, dans les bornes', () => {
-    expect(sites.length).toBeGreaterThan(5);
+    expect(landings.length).toBeGreaterThan(5);
     expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
-    const dates = sites.map((s) => s.date);
-    expect(dates).toEqual([...dates].sort());
+    for (const list of [landings, impacts]) {
+      const dates = list.map((s) => s.date);
+      expect(dates).toEqual([...dates].sort());
+    }
     for (const s of sites) {
       expect(s.date, s.name).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Math.abs(s.lat), s.name).toBeLessThanOrEqual(90);
@@ -98,7 +104,10 @@ describe.each(BODIES)('sites d’atterrissage : %s', (body) => {
     const merged = withLandingSites(body, features);
     expect(merged).toHaveLength(features.length + sites.length);
     expect(merged.filter((f) => f.code === LANDING_SITE_CODE)).toHaveLength(
-      sites.length
+      landings.length
+    );
+    expect(merged.filter((f) => f.code === IMPACT_POINT_CODE)).toHaveLength(
+      impacts.length
     );
     for (let i = 1; i < merged.length; i++)
       expect(merged[i]!.diameterKm).toBeLessThanOrEqual(

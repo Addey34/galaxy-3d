@@ -526,6 +526,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
         ...state.others.map((other) => other.credit),
         ...(compared ? [compared.credit] : []),
         ...(reliefState ? [reliefState.credit] : []),
+        ...(glowCredit ? [glowCredit] : []),
       ]),
     ].join(' · ');
     badge.dataset['level'] = String(state.level);
@@ -836,6 +837,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     );
     driveBuildings(name, body, radiusKm, distance / renderedRadius);
     driveShadow(name, body, radiusKm);
+    driveGlow(name, body, radiusKm, choice === 'night-lights');
     // Une autre cible : les nuages régionaux de la Terre se retirent (tuiles, coque abaissée).
     if (name !== 'earth') cloudShell?.release();
     else
@@ -888,7 +890,10 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       void import('./buildingsOverlay')
         .then((m) => {
           buildings = m.createBuildingsOverlay(buildingsLine, {
-            decorate: (material) => shadow?.install(material),
+            decorate: (material) => {
+              shadow?.install(material);
+              glow?.install(material, true);
+            },
             onShown: foldForTheCity,
           });
         })
@@ -1039,7 +1044,50 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   };
   const suspendShadow = (): void => {
     shadow?.suspend();
+    glow?.suspend();
+    glowBody?.setNightLightsShare(1);
     publishShadow();
+    publishGlow();
+  };
+  /** La lueur des villes la nuit (`components/surface/NightGlow`), chargée avec le moteur. */
+  let glow: import('@/components/surface/NightGlow').NightGlow | null = null;
+  let glowBody: ShadowBody | null = null;
+  /** Le crédit de l'image des nuits, tant qu'elle éclaire le sol : il s'ajoute à ceux du bandeau. */
+  let glowCredit: string | null = null;
+  const publishGlow = (): void => {
+    const credit = glow?.credit ?? null;
+    if (credit === glowCredit) return;
+    glowCredit = credit;
+    const canvas = api.sceneSystem.renderer.domElement;
+    if (credit) canvas.dataset['nightGlow'] = '1';
+    else delete canvas.dataset['nightGlow'];
+    renderBadge();
+  };
+  const driveGlow = (
+    name: string,
+    body: ShadowBody,
+    radiusKm: number,
+    alreadyNight: boolean
+  ): void => {
+    if (!glow || !engine) return;
+    if (!glow.anchor.parent || glowBody !== body) {
+      body.attachSpinningChild(glow.anchor);
+      glowBody = body;
+    }
+    const { camera } = api.cameraSystem;
+    glow.update({
+      camera,
+      sunWorld: body.sunWorld,
+      body: name,
+      layerRadius: body.layerRadius,
+      radiusKm,
+      groundRadiusKm: engine.groundRadiusKm,
+      aim: body.worldPointToGeographic(camera.position.clone()),
+      alreadyNight,
+    });
+    // La coque des lumières vues de l'orbite s'efface à mesure que le sol s'éclaire.
+    body.setNightLightsShare(glow.shellShare);
+    publishGlow();
   };
   const driveShadow = (
     name: string,
@@ -1132,6 +1180,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       { createCompareCurtain },
       { createCloudShell },
       { GroundShadow },
+      { NightGlow },
       { PolarCap },
       { PolarSeam },
       { parsePolarHeights, POLAR_CAPS },
@@ -1142,6 +1191,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       import('@/components/surface/compareCurtain'),
       import('./cloudShell'),
       import('@/components/surface/GroundShadow'),
+      import('@/components/surface/NightGlow'),
       import('@/components/surface/PolarCap'),
       import('@/components/surface/PolarSeam'),
       import('@/config/polarCaps'),
@@ -1173,11 +1223,15 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     );
     if (shadowChoice === '1' || (shadowChoice !== '0' && !software))
       shadow = new GroundShadow(isMobile() ? 1024 : 2048);
+    // `?night-glow=0` coupe la lueur, pour comparer sur le même build.
+    if (new URLSearchParams(location.search).get('night-glow') !== '0')
+      glow = new NightGlow();
     const budget =
       forcedBudget ??
       surfaceTileBudget(BOOT_QUALITY_PROFILE.surfaceTiles, software);
     const decorate = (material: Material): void => {
       shadow?.install(material);
+      glow?.install(material);
     };
     // `?polar-cap=0` rend le pôle au globe, pour comparer sur le même build.
     const noCap = new URLSearchParams(location.search).get('polar-cap') === '0';
@@ -1275,6 +1329,8 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       bodyInfoPanel?.removeEventListener('transitionend', placeBadge);
       window.removeEventListener('resize', placeBadge);
       window.removeEventListener(TOUR_CLEARANCE_CHANGED, placeBadge);
+      glow?.dispose();
+      glow = null;
       engine?.dispose();
       engine = null;
       cloudShell?.dispose();

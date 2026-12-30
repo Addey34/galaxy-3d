@@ -8,6 +8,7 @@ import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import { DATED_ROTATION_BODIES, PUBLISHED_ROTATIONS } from './datedRotation';
 import { numberPattern, sceneDateAt } from './missionTestSupport';
+import { landingSitesOf } from './landingSites';
 import { TOUR_SCRIPTS } from './tourScripts';
 
 /**
@@ -22,6 +23,7 @@ const horizons = horizonsServiceFromDisk();
 const catalogue = flattenBodies(CELESTIAL_CONFIG);
 const script = (id: string) => TOUR_SCRIPTS.find((s) => s.id === id)!;
 const placeOf = (body: string, name: string) =>
+  landingSitesOf(body).find((site) => site.name === name) ??
   (
     JSON.parse(
       readFileSync(resolve(`public/assets/gazetteer/${body}.json`), 'utf-8')
@@ -173,6 +175,28 @@ describe('la lumière des visites qui fixent leur date', () => {
 
     expect(heightAt('uranus-sideways-system', 'Verona Rupes')).toBeLessThan(15);
     said('uranus-sideways-system', numberPattern(15, 0));
+  });
+
+  it('« Se poser sur la Lune et sur Mars » : hauteurs du Soleil, latitudes et distances dites', () => {
+    const tour = 'landing-sites';
+    expect(Math.round(heightAt(tour, 'Surveyor 7'))).toBe(12);
+    said(tour, /12°/);
+    expect(Math.round(heightAt(tour, 'Chandrayaan-3'))).toBe(18);
+    said(tour, /18°/);
+    const site = (body: string, name: string) => placeOf(body, name);
+    expect(Math.round(site('moon', 'Chandrayaan-3').lat)).toBe(-69);
+    said(tour, /69°/);
+    expect(Math.round(site('mars', 'Phoenix').lat)).toBe(68);
+    said(tour, /68°/);
+    // La distance entre Apollo 12 et Surveyor 3, à dix mètres près comme la légende le dit.
+    const a = site('moon', 'Apollo 12');
+    const b = site('moon', 'Surveyor 3');
+    const metres =
+      Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * DEG)) *
+      DEG *
+      1_737_400;
+    expect(Math.round(metres / 10) * 10).toBe(160);
+    said(tour, /160 m/);
   });
 
   it('les mers de Titan : la date est au solstice d’été du nord, et l’hiver y est une nuit continue', () => {

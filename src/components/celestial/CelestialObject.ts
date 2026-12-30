@@ -69,6 +69,7 @@ import {
   BOOT_QUALITY_PROFILE,
   PRECIP_SETTINGS,
   REALTIME_CLOUDS_SETTINGS,
+  SHADER_SETTINGS,
 } from '@/config/engine';
 import { approachFloorRadiusFactor } from '@/core/surfaceApproach';
 import { modelPath } from '@/config/catalog';
@@ -863,6 +864,17 @@ export default class CelestialObject {
   /** Orientation mondiale du repère qui tourne avec le corps (cf. `CameraTarget`). */
   getSpinQuaternion(out: THREE.Quaternion): THREE.Quaternion {
     return this._meshGroup.getWorldQuaternion(out);
+  }
+
+  /** Part affichée des lumières de nuit vues de l'orbite : près du sol, `NightGlow` prend le relais (`shellShare`). */
+  setNightLightsShare(share: number): void {
+    const material = this.layers.get('lights')?.material;
+    if (!(material instanceof THREE.ShaderMaterial)) return;
+    const { intensity } =
+      material.uniforms as unknown as NightLightsShader.NightLightsUniforms;
+    intensity.value = SHADER_SETTINGS.nightLights.intensity * share;
+    // Éteinte, elle ne se dessine plus : ni remplissage, ni halo.
+    material.visible = share > 0;
   }
 
   /**

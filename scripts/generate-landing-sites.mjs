@@ -14,6 +14,8 @@
  * InSight et Zhurong, dont le RÉSUMÉ est lu dans Europe PMC (une base ouverte faite pour les programmes ; la page de l'éditeur oppose
  * un contrôle anti-robot, qu'on ne contourne pas).
  *
+ * `impacts` : ce qui a FRAPPÉ la Lune sans se poser (étages de Saturn V, sondes Ranger, atterrissages manqués), même table, même règle.
+ *
  * `imageM` est DÉRIVÉ des jeux de tuiles régionaux livrés : la finesse (m par pixel) de celui dont l'inventaire porte la tuile du site au
  * niveau le plus fin, `null` quand seule la base de la planète le montre.
  *
@@ -76,6 +78,30 @@ const MOON_NAMES = {
   'Blue Ghost 1': 'Blue Ghost 1',
   'Intuitive Machines 2': 'Athena (IM-2)',
 };
+
+/** Les IMPACTS de la même table, eux aussi photographiés par LRO (note « d ») ; les autres n'ont qu'une position calculée. */
+const IMPACT_NAMES = Object.fromEntries(
+  [
+    'Ranger 6',
+    'Ranger 7',
+    'Ranger 8',
+    'Ranger 9',
+    'Apollo 13 S-IVB',
+    'Apollo 14 S-IVB',
+    'Apollo 15 S-IVB',
+    'Apollo 16 S-IVB',
+    'Apollo 17 S-IVB',
+    'GRAIL A',
+    'GRAIL B',
+    'LADEE',
+    'Beresheet',
+    'Longjiang 2',
+    'Vikram',
+    'Hakuto-R Mission 1',
+    'Luna 25',
+    'Hakuto-R Mission 2',
+  ].map((name) => [name, name])
+);
 
 const epmc = (doi) =>
   `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%22${doi}%22&resultType=core&format=json`;
@@ -206,19 +232,21 @@ export function isoDay(text) {
   return `${match[3]}-${String(month + 1).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
 }
 
-/** Les engins posés de la table du NSSDCA dont la position vient d'une photo de LRO (note « d »). */
-export function moonSites(html) {
+/** Les engins posés (ou les impacts) de la table du NSSDCA dont la position vient d'une photo de LRO (note « d »). */
+export function moonSites(
+  html,
+  kinds = /^(Crewed Landing|Soft Landing|Lander)$/,
+  names = MOON_NAMES
+) {
   const sites = [];
   for (const row of html.split(/<tr[^>]*>/i)) {
     const cells = row
       .split(/<td[^>]*>/i)
       .map((c) => pageText(c).replaceAll('|', '').trim());
-    const at = cells.findIndex((c) =>
-      /^(Crewed Landing|Soft Landing|Lander)$/.test(c)
-    );
+    const at = cells.findIndex((c) => kinds.test(c));
     if (at < 1) continue;
     const source = cells[at - 1];
-    const name = MOON_NAMES[source];
+    const name = names[source];
     const position = /^(-?[\d.]+), (-?[\d.]+)$/.exec(cells[at + 3] ?? '');
     if (!name || !position || cells[at + 4] !== 'd') {
       console.log(`Lune : ${source} écarté (note « ${cells[at + 4]} »)`);
@@ -232,7 +260,7 @@ export function moonSites(html) {
       source: NSSDCA,
     });
   }
-  const missing = Object.values(MOON_NAMES).filter(
+  const missing = Object.values(names).filter(
     (n) => !sites.some((s) => s.name === n)
   );
   if (missing.length) throw new Error(`NSSDCA : ${missing.join(', ')} absents`);
@@ -310,7 +338,13 @@ const bodies = {
   moon: moonSites(await page(NSSDCA.url)),
   mars: await marsSites(),
 };
-for (const [body, sites] of Object.entries(bodies)) {
+const impacts = {
+  moon: moonSites(await page(NSSDCA.url), /^Impact$/, IMPACT_NAMES),
+};
+for (const [body, sites] of [
+  ...Object.entries(bodies),
+  ...Object.entries(impacts),
+]) {
   sites.sort(
     (a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name)
   );
@@ -322,7 +356,7 @@ for (const [body, sites] of Object.entries(bodies)) {
       .join(', ')}`
   );
 }
-const text = `${JSON.stringify({ generatedBy: 'pnpm landings:generate', bodies }, null, 2)}\n`;
+const text = `${JSON.stringify({ generatedBy: 'pnpm landings:generate', bodies, impacts }, null, 2)}\n`;
 if (check) {
   if (!existsSync(OUT) || readFileSync(OUT, 'utf8') !== text) {
     console.error(

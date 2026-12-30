@@ -401,5 +401,207 @@
         "imageM": 1
       }
     ]
+  },
+  "impacts": {
+    "moon": [
+      {
+        "name": "Ranger 6",
+        "lat": 9.3864,
+        "lon": 21.4806,
+        "date": "1964-02-02",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Ranger 7",
+        "lat": -10.634,
+        "lon": 339.323,
+        "date": "1964-07-31",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Ranger 8",
+        "lat": 2.6376,
+        "lon": 24.7881,
+        "date": "1965-02-20",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Ranger 9",
+        "lat": -12.8281,
+        "lon": 357.6116,
+        "date": "1965-03-24",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Apollo 13 S-IVB",
+        "lat": -2.555,
+        "lon": 332.1125,
+        "date": "1970-04-15",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Apollo 14 S-IVB",
+        "lat": -8.181,
+        "lon": 333.9695,
+        "date": "1971-02-04",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Apollo 15 S-IVB",
+        "lat": -1.2897,
+        "lon": 348.1755,
+        "date": "1971-07-29",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Apollo 16 S-IVB",
+        "lat": 1.921,
+        "lon": 335.377,
+        "date": "1972-04-19",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Apollo 17 S-IVB",
+        "lat": -4.1681,
+        "lon": 347.6693,
+        "date": "1972-12-10",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "GRAIL A",
+        "lat": 75.6088,
+        "lon": 333.406,
+        "date": "2012-12-17",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "GRAIL B",
+        "lat": 75.6508,
+        "lon": 333.1659,
+        "date": "2012-12-17",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "LADEE",
+        "lat": 11.8494,
+        "lon": 266.7506,
+        "date": "2014-04-18",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Beresheet",
+        "lat": 32.5956,
+        "lon": 19.3496,
+        "date": "2019-04-11",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Longjiang 2",
+        "lat": 16.6956,
+        "lon": 159.517,
+        "date": "2019-07-31",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Vikram",
+        "lat": -70.881,
+        "lon": 22.784,
+        "date": "2019-09-06",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Hakuto-R Mission 1",
+        "lat": 47.581,
+        "lon": 44.094,
+        "date": "2023-04-25",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Luna 25",
+        "lat": -57.865,
+        "lon": 61.36,
+        "date": "2023-08-19",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      },
+      {
+        "name": "Hakuto-R Mission 2",
+        "lat": 60.4445,
+        "lon": 355.412,
+        "date": "2025-06-05",
+        "source": {
+          "label": "NASA NSSDCA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
+        },
+        "imageM": null
+      }
+    ]
   }
 }

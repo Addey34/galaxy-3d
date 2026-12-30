@@ -1,0 +1,217 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "landing-sites",
+  "title": {
+    "en": "Landing on the Moon and on Mars",
+    "fr": "Se poser sur la Lune et sur Mars",
+    "es": "Posarse en la Luna y en Marte",
+    "pt-BR": "Pousar na Lua e em Marte"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1968-01-10T01:05:36Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Nine landings, five on the Moon and four on Mars, each seen in the light of its landing day or of the days that followed. The positions are those that NASA and the mission teams publish. The ground comes from images taken years later, and the spacecraft are not drawn.",
+        "fr": "Neuf atterrissages, cinq sur la Lune et quatre sur Mars, chacun vu dans la lumière du jour de son arrivée ou des jours suivants. Les positions sont celles que publient la NASA et les équipes des missions. Le sol vient d’images prises des années plus tard, et les engins ne sont pas dessinés.",
+        "es": "Nueve aterrizajes, cinco en la Luna y cuatro en Marte, cada uno visto con la luz del día de su llegada o de los días siguientes. Las posiciones son las que publican la NASA y los equipos de las misiones. El suelo procede de imágenes tomadas años después, y las naves no están dibujadas.",
+        "pt-BR": "Nove pousos, cinco na Lua e quatro em Marte, cada um visto com a luz do dia da sua chegada ou dos dias seguintes. As posições são as que a NASA e as equipes das missões publicam. O solo vem de imagens feitas anos depois, e as naves não estão desenhadas."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Surveyor 7",
+      "frameKm": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10 January 1968, 01:05:36 UTC. Surveyor 7 is the fifth and last probe of its series to land. It comes down on the debris thrown out by the crater Tycho, about 29 km from its rim, and sends more than 21,000 photographs. The Sun stands 12° above the horizon.",
+        "fr": "10 janvier 1968, 01:05:36 UTC. Surveyor 7 est la cinquième et dernière sonde de sa série à se poser. Elle arrive sur les débris projetés par le cratère Tycho, à environ 29 km de son bord, et envoie plus de 21 000 photos. Le Soleil est à 12° au-dessus de l’horizon.",
+        "es": "10 de enero de 1968, 01:05:36 UTC. Surveyor 7 es la quinta y última sonda de su serie en posarse. Llega sobre los restos expulsados por el cráter Tycho, a unos 29 km de su borde, y envía más de 21 000 fotografías. El Sol está a 12° sobre el horizonte.",
+        "pt-BR": "10 de janeiro de 1968, 01:05:36 UTC. A Surveyor 7 é a quinta e última sonda da sua série a pousar. Ela chega sobre os detritos lançados pela cratera Tycho, a cerca de 29 km da borda, e envia mais de 21 000 fotografias. O Sol está a 12° acima do horizonte."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1969-11-20T14:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Apollo 12",
+      "frameKm": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 November 1969, the day Apollo 12 left. Its crew had landed within walking distance of Surveyor 3, a probe on the ground since April 1967: about 160 m between the two published positions. They brought pieces of it back to Earth.",
+        "fr": "20 novembre 1969, le jour du départ d’Apollo 12. L’équipage s’était posé à quelques minutes de marche de Surveyor 3, une sonde au sol depuis avril 1967 : environ 160 m entre les deux positions publiées. Il en a rapporté des morceaux sur la Terre.",
+        "es": "20 de noviembre de 1969, el día en que partió el Apollo 12. La tripulación se había posado a poca distancia a pie de Surveyor 3, una sonda en el suelo desde abril de 1967: unos 160 m entre las dos posiciones publicadas. Trajeron piezas de ella a la Tierra.",
+        "pt-BR": "20 de novembro de 1969, o dia da partida da Apollo 12. A tripulação havia pousado a uma curta caminhada da Surveyor 3, uma sonda no solo desde abril de 1967: cerca de 160 m entre as duas posições publicadas. Eles trouxeram pedaços dela para a Terra."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1970-11-17T12:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Luna 17",
+      "frameKm": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "17 November 1970. The Soviet probe Luna 17 lands in the Sea of Rains and lowers its ramps. Down rolls Lunokhod 1, the first rover ever to explore another world, driven from the Earth.",
+        "fr": "17 novembre 1970. La sonde soviétique Luna 17 se pose dans la mer des Pluies et abaisse ses rampes. Lunokhod 1 en descend : le premier rover à explorer un autre monde, conduit depuis la Terre.",
+        "es": "17 de noviembre de 1970. La sonda soviética Luna 17 se posa en el mar de las Lluvias y baja sus rampas. Por ellas desciende Lunokhod 1, el primer róver que exploró otro mundo, conducido desde la Tierra.",
+        "pt-BR": "17 de novembro de 1970. A sonda soviética Luna 17 pousa no mar das Chuvas e baixa as suas rampas. Por elas desce o Lunokhod 1, o primeiro rover a explorar outro mundo, conduzido da Terra."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2019-01-03T12:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Chang'e 4",
+      "frameKm": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 January 2019. Chang'e 4, from China, makes the first soft landing on the far side, in the crater Von Kármán. The Earth never rises here: the probe has to speak to us through a relay satellite.",
+        "fr": "3 janvier 2019. La sonde chinoise Chang'e 4 réussit le premier atterrissage en douceur sur la face cachée, dans le cratère Von Kármán. La Terre ne s’y lève jamais : la sonde nous parle par un satellite relais.",
+        "es": "3 de enero de 2019. La sonda china Chang'e 4 logra el primer aterrizaje suave en la cara oculta, en el cráter Von Kármán. La Tierra nunca sale aquí: la sonda nos habla a través de un satélite de retransmisión.",
+        "pt-BR": "3 de janeiro de 2019. A sonda chinesa Chang'e 4 faz o primeiro pouso suave no lado oculto, na cratera Von Kármán. A Terra nunca nasce aqui: a sonda fala conosco por meio de um satélite retransmissor."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2023-08-30T12:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Chandrayaan-3",
+      "frameKm": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Chandrayaan-3, from India, has been on the ground for a week: it landed on 23 August 2023, 69° south. So close to the pole the Sun stays low, and today it stands 18° above the horizon.",
+        "fr": "Chandrayaan-3, une sonde indienne, est au sol depuis une semaine : elle s’est posée le 23 août 2023, à 69° de latitude sud. Si près du pôle le Soleil reste bas, et ce jour-là il est à 18° au-dessus de l’horizon.",
+        "es": "Chandrayaan-3, una sonda de la India, lleva una semana en el suelo: se posó el 23 de agosto de 2023, a 69° de latitud sur. Tan cerca del polo el Sol se queda bajo, y ese día está a 18° sobre el horizonte.",
+        "pt-BR": "A Chandrayaan-3, uma sonda da Índia, está no solo há uma semana: ela pousou em 23 de agosto de 2023, a 69° de latitude sul. Tão perto do polo o Sol fica baixo, e nesse dia está a 18° acima do horizonte."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1976-07-20T11:53:06Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Viking 1",
+      "frameKm": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Mars, 20 July 1976, 11:53:06 UTC. Viking 1 sets down on Chryse Planitia, about 28 km from its target, and sends the first photographs of its surroundings. The lander worked there until 1982.",
+        "fr": "Mars, 20 juillet 1976, 11:53:06 UTC. Viking 1 se pose sur Chryse Planitia, à environ 28 km de sa cible, et envoie les premières photos de ses alentours. L’engin y a travaillé jusqu’en 1982.",
+        "es": "Marte, 20 de julio de 1976, 11:53:06 UTC. Viking 1 se posa en Chryse Planitia, a unos 28 km de su objetivo, y envía las primeras fotografías de su entorno. La nave trabajó allí hasta 1982.",
+        "pt-BR": "Marte, 20 de julho de 1976, 11:53:06 UTC. A Viking 1 pousa em Chryse Planitia, a cerca de 28 km do alvo, e envia as primeiras fotografias dos arredores. A nave trabalhou ali até 1982."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2004-01-04T04:35:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Spirit",
+      "frameKm": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 January 2004, 04:35 UTC. Spirit, a rover, arrives in the crater Gusev, chosen because it may once have held a lake. Its twin Opportunity landed three weeks later on the other side of the planet.",
+        "fr": "4 janvier 2004, 04:35 UTC. Spirit, un rover, arrive dans le cratère Gusev, choisi parce qu’un lac s’y trouvait peut-être autrefois. Son jumeau Opportunity s’est posé trois semaines plus tard de l’autre côté de la planète.",
+        "es": "4 de enero de 2004, 04:35 UTC. Spirit, un róver, llega al cráter Gusev, elegido porque quizá albergó un lago. Su gemelo Opportunity se posó tres semanas después al otro lado del planeta.",
+        "pt-BR": "4 de janeiro de 2004, 04:35 UTC. O Spirit, um rover, chega à cratera Gusev, escolhida porque talvez tenha abrigado um lago. O seu gêmeo Opportunity pousou três semanas depois do outro lado do planeta."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2008-05-25T23:38:38Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Phoenix",
+      "frameKm": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 May 2008, 23:38:38 UTC. Phoenix lands on the northern plains, at 68° north, farther north than any mission before it. On the way down, Mars Reconnaissance Orbiter photographed it hanging from its parachute.",
+        "fr": "25 mai 2008, 23:38:38 UTC. Phoenix se pose sur les plaines du nord, à 68° de latitude, plus au nord que toutes les missions précédentes. Pendant la descente, Mars Reconnaissance Orbiter l’a photographié suspendu à son parachute.",
+        "es": "25 de mayo de 2008, 23:38:38 UTC. Phoenix se posa en las llanuras del norte, a 68° de latitud, más al norte que cualquier misión anterior. Durante el descenso, Mars Reconnaissance Orbiter lo fotografió colgado de su paracaídas.",
+        "pt-BR": "25 de maio de 2008, 23:38:38 UTC. A Phoenix pousa nas planícies do norte, a 68° de latitude, mais ao norte do que qualquer missão anterior. Durante a descida, o Mars Reconnaissance Orbiter a fotografou pendurada no paraquedas."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2021-05-15T00:00:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Zhurong",
+      "frameKm": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 May 2021 in Beijing, still the 14th in universal time. China lands its first Mars rover, Zhurong, in Utopia Planitia. The other sites, and the points where rocket stages hit the Moon, are listed on the card of each world.",
+        "fr": "15 mai 2021 à Pékin, encore le 14 en temps universel. La Chine pose son premier rover martien, Zhurong, dans Utopia Planitia. Les autres sites, et les points où des étages de fusée ont frappé la Lune, sont sur la fiche de chaque monde.",
+        "es": "15 de mayo de 2021 en Pekín, todavía el 14 en tiempo universal. China posa su primer róver marciano, Zhurong, en Utopia Planitia. Los demás lugares, y los puntos donde etapas de cohete golpearon la Luna, están en la ficha de cada mundo.",
+        "pt-BR": "15 de maio de 2021 em Pequim, ainda dia 14 em tempo universal. A China pousa o seu primeiro rover marciano, o Zhurong, em Utopia Planitia. Os outros locais, e os pontos onde estágios de foguete atingiram a Lua, estão na ficha de cada mundo."
+      }
+    }
+  ]
+}

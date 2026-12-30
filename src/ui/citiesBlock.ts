@@ -73,7 +73,7 @@ export function setupCitiesBlock(
       arriveKm: CITY_ARRIVE_KM,
     });
 
-  // Une ville choisie de nuit s'ouvre sur du noir : la fiche le dit, et propose le matin.
+  // Une ville choisie de nuit s'ouvre sur sa seule lueur (`NightGlow`) : la fiche le dit, et propose le matin.
   const nightNote = document.createElement('div');
   nightNote.className = 'bi-cities-night';
   nightNote.hidden = true;
@@ -87,7 +87,7 @@ export function setupCitiesBlock(
     nightNote.replaceChildren();
     if (!chosen || wait === 0) return;
     const note = document.createElement('p');
-    note.textContent = `${t(cityNameKey(chosen.id))}. ${t(wait === null ? 'bi.notable.polar' : 'bi.notable.night')}`;
+    note.textContent = `${t(cityNameKey(chosen.id))}. ${t(wait === null ? 'bi.notable.polar' : 'bi.cities.night')}`;
     nightNote.append(note);
     if (wait === null) return;
     const button = document.createElement('button');
@@ -132,16 +132,8 @@ export function setupCitiesBlock(
       button.textContent = city;
       button.setAttribute('aria-label', t('bi.cities.go', { city }));
       button.addEventListener('click', () => {
-        const again = chosen?.id === set.id;
         chosen = { id: set.id, lat, lon };
         renderNight();
-        // Sur un téléphone la fiche se range en arrivant au sol (`bodyInfo`), et l'écran resterait noir sans un
-        // mot : de nuit, on propose d'abord le matin. Choisir la ville une seconde fois y plonge quand même.
-        if (!again && !nightNote.hidden && window.innerWidth <= 640) {
-          nightNote.scrollIntoView({ block: 'nearest' });
-          getAnnouncer().announce(nightNote.textContent ?? '');
-          return;
-        }
         if (plunge()) getAnnouncer().announce(t('bi.cities.diving', { city }));
       });
       const item = document.createElement('li');

@@ -19,7 +19,11 @@
  * RIEN N'EST DEMANDÉ AU DÉMARRAGE : le bloc part avec `cardBlocks`, les noms du corps ne sont lus
  * qu'à l'affichage de sa fiche.
  */
-import { landingSitesOf, type LandingSite } from '@/config/landingSites';
+import {
+  impactPointsOf,
+  landingSitesOf,
+  type LandingSite,
+} from '@/config/landingSites';
 import notablePlaces from '@/config/notablePlaces.json';
 import { loadFormations } from '@/config/placeObservations';
 import { formatIsoDay } from '@/core/dateText';
@@ -59,6 +63,8 @@ export function setupNotablePlacesBlock(
   const detail = block?.querySelector<HTMLElement>('.bi-notable-detail');
   if (!block || !label || !hint || !list || !detail) return;
 
+  /** Les points d'impact, sous la liste des sites ; `null` pour un monde qui n'en a pas. */
+  let impactList: HTMLElement | null = null;
   let rendered: string | null = null;
   let names: NamedFeature[] | null = null;
   let loading: string | null = null;
@@ -124,10 +130,11 @@ export function setupNotablePlacesBlock(
 
   const renderChosen = (): void => {
     if (!chosen || !names) return;
-    const site = landingSitesOf(chosen.body).find(
-      (s) => s.name === chosen!.name
-    );
-    if (site) return renderLanding(site);
+    const { body, name } = chosen;
+    const site = landingSitesOf(body).find((s) => s.name === name);
+    if (site) return renderLanding(site, false);
+    const impact = impactPointsOf(body).find((s) => s.name === name);
+    if (impact) return renderLanding(impact, true);
     const place = NOTABLE_PLACES[chosen.body]?.find(
       (p) => p.name === chosen!.name
     );
@@ -153,8 +160,8 @@ export function setupNotablePlacesBlock(
     detail.append(title, note, sources);
   };
 
-  /** Un site d'atterrissage : le jour, la finesse de l'image à cet endroit, et la source de la position. */
-  const renderLanding = (site: LandingSite): void => {
+  /** Un site d'atterrissage ou un point d'impact : le jour, la finesse de l'image à cet endroit, et la source de la position. */
+  const renderLanding = (site: LandingSite, impact: boolean): void => {
     const title = document.createElement('p');
     title.className = 'bi-notable-title';
     title.textContent = `${site.name} · ${formatIsoDay(site.date, getLocale(), intlLocale())}`;
@@ -163,7 +170,9 @@ export function setupNotablePlacesBlock(
     note.textContent =
       site.imageM === null
         ? t('bi.landing.noImage')
-        : t('bi.landing.image', { metres: site.imageM });
+        : t(impact ? 'bi.impact.image' : 'bi.landing.image', {
+            metres: site.imageM,
+          });
     const sources = document.createElement('p');
     sources.className = 'bi-notable-sources';
     sources.append(document.createTextNode(`${t('bi.landing.position')} : `));
@@ -194,6 +203,32 @@ export function setupNotablePlacesBlock(
     label.textContent = `${t(`${kind}.label`)} (${places.length})`;
     hint.textContent = t(`${kind}.hint`);
     list.replaceChildren();
+    addButtons(list, body, places);
+    impactList?.remove();
+    impactList = null;
+    const impacts = impactPointsOf(body);
+    if (impacts.length > 0) {
+      impactList = document.createElement('div');
+      const title = document.createElement('p');
+      title.className = 'bi-notable-title';
+      title.textContent = `${t('bi.impact.label')} (${impacts.length})`;
+      const about = document.createElement('p');
+      about.className = 'bi-notable-hint';
+      about.textContent = t('bi.impact.hint');
+      const items = document.createElement('ul');
+      items.className = 'bi-notable-list bi-impact-list';
+      addButtons(items, body, impacts);
+      impactList.append(title, about, items);
+      list.after(impactList);
+    }
+    block.hidden = places.length === 0;
+  };
+
+  const addButtons = (
+    into: HTMLElement,
+    body: string,
+    places: readonly { name: string }[]
+  ): void => {
     for (const place of places) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -216,9 +251,8 @@ export function setupNotablePlacesBlock(
       });
       const item = document.createElement('li');
       item.append(button);
-      list.append(item);
+      into.append(item);
     }
-    block.hidden = places.length === 0;
   };
 
   const sync = (): void => {
