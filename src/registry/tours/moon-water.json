@@ -1,0 +1,131 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-water",
+  "title": {
+    "en": "Is there water on the Moon?",
+    "fr": "Y a-t-il de l’eau sur la Lune ?",
+    "es": "¿Hay agua en la Luna?",
+    "pt-BR": "Há água na Lua?"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1994-04-01T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "clementine",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 April 1994. For a long time the Moon was thought to be bone dry. Then the small Clementine sends radio waves towards the dark craters of the south pole, and the echo that comes back looks like that of ice. It is a clue, not proof. Clementine is here 2,742 km from the centre of the Moon.",
+        "fr": "1er avril 1994. On a longtemps cru la Lune parfaitement sèche. Puis la petite Clementine envoie des ondes radio vers les cratères obscurs du pôle Sud, et l’écho qui revient ressemble à celui de la glace. C’est un indice, pas une preuve. Clementine est ici à 2 742 km du centre de la Lune.",
+        "es": "1 de abril de 1994. Durante mucho tiempo se creyó que la Luna era completamente seca. Entonces la pequeña Clementine envía ondas de radio hacia los cráteres oscuros del polo sur, y el eco que vuelve se parece al del hielo. Es un indicio, no una prueba. Clementine está aquí a 2 742 km del centro de la Luna.",
+        "pt-BR": "1º de abril de 1994. Por muito tempo se pensou que a Lua era completamente seca. Então a pequena Clementine envia ondas de rádio para as crateras escuras do polo sul, e o eco que volta parece o do gelo. É um indício, não uma prova. A Clementine está aqui a 2.742 km do centro da Lua."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lunar-prospector",
+      "event": "orbit-insertion",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "lunar-prospector",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 January 1998, 12:18:04 UTC. Lunar Prospector brakes and stays, 2,346 km from the centre of the Moon, at 1.83 km/s. It cannot see ice, but it can count hydrogen, one of the two ingredients of water, and finds plenty near both poles. In 1999 it was sent crashing into a dark crater, to kick up water: no telescope saw any.",
+        "fr": "11 janvier 1998, 12:18:04 UTC. Lunar Prospector freine et reste, à 2 346 km du centre de la Lune, à 1,83 km/s. Il ne voit pas la glace, mais il sait compter l’hydrogène, l’un des deux ingrédients de l’eau, et en trouve beaucoup près des deux pôles. En 1999, on l’a précipité dans un cratère obscur pour en faire jaillir de l’eau : aucun télescope n’en a vu.",
+        "es": "11 de enero de 1998, 12:18:04 UTC. Lunar Prospector frena y se queda, a 2 346 km del centro de la Luna, a 1,83 km/s. No ve el hielo, pero sabe contar el hidrógeno, uno de los dos ingredientes del agua, y encuentra mucho cerca de los dos polos. En 1999 lo estrellaron contra un cráter oscuro para levantar agua: ningún telescopio la vio.",
+        "pt-BR": "11 de janeiro de 1998, 12:18:04 UTC. A Lunar Prospector freia e fica, a 2.346 km do centro da Lua, a 1,83 km/s. Ela não enxerga o gelo, mas sabe contar o hidrogênio, um dos dois ingredientes da água, e encontra muito perto dos dois polos. Em 1999, foi lançada contra uma cratera escura para levantar água: nenhum telescópio viu nada."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2009-10-09T11:28:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "lcross",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "9 October 2009, 11:28 UTC. The big test. The empty stage of a rocket is about to hit a crater near the south pole that never sees the Sun. LCROSS follows four minutes behind, flies through the debris, measures it, then crashes in its turn. It is 2,752 km from the centre of the Moon and falling at 2 km/s.",
+        "fr": "9 octobre 2009, 11:28 UTC. Le grand essai. L’étage vide d’une fusée va percuter, près du pôle Sud, un cratère que le Soleil n’éclaire jamais. LCROSS le suit à quatre minutes, traverse les débris, les mesure, puis s’écrase à son tour. Il est à 2 752 km du centre de la Lune et tombe à 2 km/s.",
+        "es": "9 de octubre de 2009, 11:28 UTC. La gran prueba. La etapa vacía de un cohete está a punto de chocar, cerca del polo sur, con un cráter que el Sol nunca ilumina. LCROSS la sigue a cuatro minutos, atraviesa los restos, los mide y se estrella a su vez. Está a 2 752 km del centro de la Luna y cae a 2 km/s.",
+        "pt-BR": "9 de outubro de 2009, 11:28 UTC. O grande teste. O estágio vazio de um foguete vai atingir, perto do polo sul, uma cratera que o Sol nunca ilumina. A LCROSS o segue quatro minutos atrás, atravessa os destroços, mede tudo e cai por sua vez. Está a 2.752 km do centro da Lua e cai a 2 km/s."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Cabeus",
+      "frameKm": 400
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This is Cabeus, the crater that was hit. The answer came a few weeks later: there was water in the debris. About 155 kg of vapour and ice in what LCROSS could see, enough to fill a bathtub. The floor of the crater is among the coldest places known, and ice can last there for billions of years.",
+        "fr": "Voici Cabeus, le cratère visé. La réponse est venue quelques semaines plus tard : il y avait de l’eau dans les débris. Environ 155 kg de vapeur et de glace dans ce que LCROSS pouvait voir, de quoi remplir une baignoire. Le fond du cratère compte parmi les endroits les plus froids connus, et la glace peut s’y garder des milliards d’années.",
+        "es": "Este es Cabeus, el cráter elegido. La respuesta llegó unas semanas después: había agua en los restos. Unos 155 kg de vapor y hielo en lo que LCROSS podía ver, lo bastante para llenar una bañera. El fondo del cráter es uno de los lugares más fríos que se conocen, y el hielo puede durar allí miles de millones de años.",
+        "pt-BR": "Esta é Cabeus, a cratera escolhida. A resposta veio algumas semanas depois: havia água nos destroços. Cerca de 155 kg de vapor e gelo no que a LCROSS conseguia ver, o bastante para encher uma banheira. O fundo da cratera está entre os lugares mais frios conhecidos, e o gelo pode durar ali bilhões de anos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2014-04-11T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "side": "sun",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 April 2014. LADEE skims the Moon, about 40 km above the average ground, to study the little gas and dust that float there. Its measurements also tell a story of water: when small stones from space strike the ground, a puff of water vapour escapes. A week later it hit the Moon, as planned.",
+        "fr": "11 avril 2014. LADEE rase la Lune, à une quarantaine de kilomètres du sol moyen, pour étudier le peu de gaz et de poussière qui y flottent. Ses mesures parlent aussi d’eau : quand de petites pierres de l’espace frappent le sol, une bouffée de vapeur d’eau s’en échappe. Une semaine plus tard, il a percuté la Lune, comme prévu.",
+        "es": "11 de abril de 2014. LADEE roza la Luna, a unos 40 km del suelo medio, para estudiar el poco gas y polvo que flotan allí. Sus medidas también hablan de agua: cuando pequeñas piedras del espacio golpean el suelo, se escapa una bocanada de vapor de agua. Una semana después chocó con la Luna, como estaba previsto.",
+        "pt-BR": "11 de abril de 2014. A LADEE passa rente à Lua, a uns 40 km do solo médio, para estudar o pouco de gás e poeira que flutuam ali. Suas medidas também falam de água: quando pequenas pedras do espaço atingem o solo, escapa um sopro de vapor de água. Uma semana depois ela atingiu a Lua, como previsto."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances and speeds come from JPL Horizons, and the Moon is lit as it was at each moment. The impacts and the plumes are told, not drawn. Galaxy has no 3D model of these craft, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances et les vitesses viennent de JPL Horizons, et la Lune est éclairée comme elle l’était à chaque instant. Les chocs et les panaches sont racontés, pas dessinés. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las distancias y las velocidades vienen de JPL Horizons, y la Luna está iluminada como lo estaba en cada momento. Los choques y los penachos se cuentan, no se dibujan. Galaxy no tiene un modelo 3D de estas naves, así que no se dibuja ninguna.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias e as velocidades vêm do JPL Horizons, e a Lua está iluminada como estava em cada momento. Os impactos e as plumas são contados, não desenhados. O Galaxy não tem um modelo 3D destas naves, por isso nenhuma é desenhada."
+      }
+    }
+  ]
+}

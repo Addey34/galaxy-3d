@@ -8,6 +8,7 @@ import { flattenBodies } from './catalog';
 import { CELESTIAL_CONFIG } from './bodies';
 import { DATED_ROTATION_BODIES, PUBLISHED_ROTATIONS } from './datedRotation';
 import { numberPattern, sceneDateAt } from './missionTestSupport';
+import { landingSitesOf } from './landingSites';
 import { TOUR_SCRIPTS } from './tourScripts';
 
 /**
@@ -26,7 +27,8 @@ const placeOf = (body: string, name: string) =>
     JSON.parse(
       readFileSync(resolve(`public/assets/gazetteer/${body}.json`), 'utf-8')
     ) as { name: string; lat: number; lon: number }[]
-  ).find((n) => n.name === name)!;
+  ).find((n) => n.name === name) ??
+  landingSitesOf(body).find((site) => site.name === name)!;
 
 /** Le nord et le méridien origine d'un corps à la date, ou `null` si sa rotation n'est pas datée. */
 function frameOf(body: string, date: Date): [Vector3, Vector3] | null {
@@ -129,12 +131,12 @@ describe('la lumière des visites qui fixent leur date', () => {
   it.each(dives.map((d) => [d.tour, d.place, d] as const))(
     '%s : %s est au soleil à l’heure de la scène',
     (_tour, _place, dive) => {
-      const height = sunHeightDeg(
-        dive.body,
-        placeOf(dive.body, dive.place),
-        dive.date
-      )!;
-      expect(height).toBeGreaterThan(10);
+      const place = placeOf(dive.body, dive.place);
+      const height = sunHeightDeg(dive.body, place, dive.date)!;
+      // Près d'un pôle le Soleil ne monte jamais plus haut que la colatitude : Cabeus, à 5° du pôle sud de la Lune, est au soleil à 5,7°.
+      expect(height).toBeGreaterThan(
+        Math.min(10, 0.9 * (90 - Math.abs(place.lat)))
+      );
     }
   );
 

@@ -1,0 +1,146 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "mars-four-landings",
+  "title": {
+    "en": "Landing on Mars: Pathfinder, Spirit, Opportunity, Phoenix",
+    "fr": "Se poser sur Mars : Pathfinder, Spirit, Opportunity, Phoenix",
+    "es": "Aterrizar en Marte: Pathfinder, Spirit, Opportunity, Phoenix",
+    "pt-BR": "Pousar em Marte: Pathfinder, Spirit, Opportunity, Phoenix"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1997-07-05T06:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Mars Pathfinder",
+      "frameKm": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 July 1997. The day before, Mars Pathfinder came down here wrapped in airbags, before sunrise. It bounced about fifteen times, rolled to a stop, then opened like a flower. It carried Sojourner, a six-wheeled rover weighing about ten kilograms: the first ever to drive on Mars.",
+        "fr": "5 juillet 1997. La veille, Mars Pathfinder est arrivé ici emballé dans des coussins gonflables, avant le lever du Soleil. Il a rebondi une quinzaine de fois, roulé, puis s’est ouvert comme une fleur. Il portait Sojourner, un robot à six roues d’une dizaine de kilos : le premier à rouler sur Mars.",
+        "es": "5 de julio de 1997. El día anterior, Mars Pathfinder llegó aquí envuelto en bolsas de aire, antes de salir el Sol. Rebotó unas quince veces, rodó hasta detenerse y se abrió como una flor. Llevaba a Sojourner, un robot de seis ruedas y unos diez kilos: el primero que rodó por Marte.",
+        "pt-BR": "5 de julho de 1997. Na véspera, a Mars Pathfinder chegou aqui embrulhada em airbags, antes do nascer do Sol. Quicou umas quinze vezes, rolou até parar e se abriu como uma flor. Levava o Sojourner, um robô de seis rodas e uns dez quilos: o primeiro a rodar em Marte."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2004-01-03T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars",
+      "from": "spirit",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 January 2004. Spirit is 175,611 km from the centre of Mars and falling towards it. In sixteen hours it will be on the ground. Nobody can steer it from Earth: a radio signal takes about ten minutes to arrive. It will have to do everything alone.",
+        "fr": "3 janvier 2004. Spirit est à 175 611 km du centre de Mars, et tombe vers elle. Dans seize heures, il sera au sol. Personne ne peut le piloter depuis la Terre : un signal radio met une dizaine de minutes à arriver. Il devra tout faire seul.",
+        "es": "3 de enero de 2004. Spirit está a 175 611 km del centro de Marte y cae hacia él. Dentro de dieciséis horas estará en el suelo. Nadie puede pilotarlo desde la Tierra: una señal de radio tarda unos diez minutos en llegar. Tendrá que hacerlo todo solo.",
+        "pt-BR": "3 de janeiro de 2004. O Spirit está a 175.611 km do centro de Marte e cai em sua direção. Em dezesseis horas estará no chão. Ninguém pode pilotá-lo da Terra: um sinal de rádio leva uns dez minutos para chegar. Ele terá de fazer tudo sozinho."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "spirit",
+      "event": "surface-contact",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Gusev",
+      "frameKm": 300
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 January 2004. Spirit is down in Gusev, a crater where an ancient river seems to flow in. It was built for three months. It lasted six years, climbed hills, and carried on with a jammed wheel until it got stuck in sand. Its last message came in March 2010.",
+        "fr": "4 janvier 2004. Spirit est posé dans Gusev, un cratère où semble déboucher une ancienne rivière. Il était prévu pour trois mois. Il a tenu six ans, gravi des collines, continué avec une roue bloquée, jusqu’à s’enliser dans le sable. Son dernier message date de mars 2010.",
+        "es": "4 de enero de 2004. Spirit se ha posado en Gusev, un cráter donde parece desembocar un antiguo río. Estaba previsto para tres meses. Aguantó seis años, subió colinas y siguió con una rueda bloqueada, hasta quedar atrapado en la arena. Su último mensaje es de marzo de 2010.",
+        "pt-BR": "4 de janeiro de 2004. O Spirit pousou em Gusev, uma cratera onde parece desaguar um antigo rio. Estava previsto para três meses. Durou seis anos, subiu colinas e seguiu com uma roda travada, até atolar na areia. Sua última mensagem é de março de 2010."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "opportunity",
+      "event": "surface-contact",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Opportunity",
+      "frameKm": 300
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 January 2004. Its twin, Opportunity, rolls by chance into a small crater on the other side of the planet, and finds in its walls rocks that formed in water. It drove more than 45 km, further than any other vehicle on another world, until a dust storm silenced it in June 2018.",
+        "fr": "25 janvier 2004. Son jumeau, Opportunity, roule par hasard au fond d’un petit cratère, de l’autre côté de la planète, et trouve dans ses parois des roches formées dans l’eau. Il a parcouru plus de 45 km, davantage qu’aucun autre véhicule sur un autre monde, jusqu’à ce qu’une tempête de poussière le fasse taire en juin 2018.",
+        "es": "25 de enero de 2004. Su gemelo, Opportunity, rueda por casualidad hasta el fondo de un pequeño cráter, al otro lado del planeta, y encuentra en sus paredes rocas formadas en agua. Recorrió más de 45 km, más que ningún otro vehículo en otro mundo, hasta que una tormenta de polvo lo silenció en junio de 2018.",
+        "pt-BR": "25 de janeiro de 2004. Seu gêmeo, o Opportunity, rola por acaso para o fundo de uma pequena cratera, do outro lado do planeta, e encontra em suas paredes rochas formadas na água. Percorreu mais de 45 km, mais do que qualquer outro veículo em outro mundo, até que uma tempestade de poeira o calou em junho de 2018."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "phoenix-lander",
+      "event": "surface-contact",
+      "body": "mars"
+    },
+    {
+      "kind": "flyTo",
+      "body": "mars"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Phoenix",
+      "frameKm": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 May 2008. Phoenix lands near the north pole, at 68 degrees of latitude, this time on its legs, slowed by its engines. Its arm scrapes the ground and uncovers something white: ice, a few centimetres down. In the autumn the Sun sank too low for its panels, and winter covered it in dry ice.",
+        "fr": "25 mai 2008. Phoenix se pose près du pôle Nord, à 68 degrés de latitude, cette fois sur ses pieds, freiné par ses moteurs. Son bras gratte le sol et découvre du blanc : de la glace, à quelques centimètres de profondeur. À l’automne, le Soleil est descendu trop bas pour ses panneaux, et l’hiver l’a couvert de glace carbonique.",
+        "es": "25 de mayo de 2008. Phoenix se posa cerca del polo norte, a 68 grados de latitud, esta vez sobre sus patas, frenado por sus motores. Su brazo raspa el suelo y descubre algo blanco: hielo, a pocos centímetros de profundidad. En otoño el Sol bajó demasiado para sus paneles y el invierno lo cubrió de hielo carbónico.",
+        "pt-BR": "25 de maio de 2008. A Phoenix pousa perto do polo norte, a 68 graus de latitude, desta vez sobre as pernas, freada por seus motores. Seu braço raspa o chão e descobre algo branco: gelo, a poucos centímetros de profundidade. No outono o Sol ficou baixo demais para seus painéis, e o inverno a cobriu de gelo seco."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the paths and the landings of Spirit, Opportunity and Phoenix come from JPL Horizons, and the Sun stands where it stood at each moment. The ground you see comes from later images. Galaxy has no 3D model of these craft, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les routes et les atterrissages de Spirit, d’Opportunity et de Phoenix viennent de JPL Horizons, et le Soleil est là où il était à chaque instant. Le sol que vous voyez vient d’images plus récentes. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las rutas y los aterrizajes de Spirit, Opportunity y Phoenix vienen de JPL Horizons, y el Sol está donde estaba en cada momento. El suelo que ve procede de imágenes posteriores. Galaxy no tiene un modelo 3D de estos vehículos, así que no se dibuja ninguno.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as rotas e os pousos do Spirit, do Opportunity e da Phoenix vêm do JPL Horizons, e o Sol está onde estava em cada momento. O solo que você vê vem de imagens posteriores. O Galaxy não tem um modelo 3D destes veículos, por isso nenhum é desenhado."
+      }
+    }
+  ]
+}

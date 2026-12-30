@@ -1,0 +1,140 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-india-japan",
+  "title": {
+    "en": "India and Japan land on the Moon",
+    "fr": "L’Inde et le Japon se posent sur la Lune",
+    "es": "India y Japón llegan a la Luna",
+    "pt-BR": "A Índia e o Japão pousam na Lua"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "chandrayaan-2",
+      "event": "orbit-insertion",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "chandrayaan-2",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 August 2019, 03:49:19 UTC. Chandrayaan-2, India’s second lunar mission, brakes and stays: 1,874 km from the centre of the Moon, at 2.29 km/s. The lander it carried was lost during its descent, on 6 September. The orbiter still works, and photographs the Moon in fine detail.",
+        "fr": "20 août 2019, 03:49:19 UTC. Chandrayaan-2, la deuxième mission lunaire de l’Inde, freine et reste : à 1 874 km du centre de la Lune, à 2,29 km/s. L’atterrisseur qu’elle portait s’est perdu pendant sa descente, le 6 septembre. L’orbiteur, lui, travaille toujours et photographie la Lune très finement.",
+        "es": "20 de agosto de 2019, 03:49:19 UTC. Chandrayaan-2, la segunda misión lunar de la India, frena y se queda: a 1 874 km del centro de la Luna, a 2,29 km/s. El módulo de aterrizaje que llevaba se perdió durante el descenso, el 6 de septiembre. El orbitador sigue trabajando y fotografía la Luna con gran detalle.",
+        "pt-BR": "20 de agosto de 2019, 03:49:19 UTC. A Chandrayaan-2, segunda missão lunar da Índia, freia e fica: a 1.874 km do centro da Lua, a 2,29 km/s. O módulo de pouso que levava se perdeu durante a descida, em 6 de setembro. O orbitador continua trabalhando e fotografa a Lua com grande detalhe."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "chandrayaan-3",
+      "event": "orbit-insertion",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "chandrayaan-3",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 August 2023, 14:01:21 UTC. Four years later India tries again. Chandrayaan-3 took three weeks to arrive, widening its loops around the Earth with small pushes: slower than a big rocket, but far cheaper. The Moon now holds it, 1,936 km from its centre.",
+        "fr": "5 août 2023, 14:01:21 UTC. Quatre ans plus tard, l’Inde recommence. Chandrayaan-3 a mis trois semaines à venir, en élargissant ses boucles autour de la Terre par petites poussées : plus lent qu’avec une grosse fusée, mais bien moins cher. La Lune la retient désormais, à 1 936 km de son centre.",
+        "es": "5 de agosto de 2023, 14:01:21 UTC. Cuatro años después, la India lo vuelve a intentar. Chandrayaan-3 tardó tres semanas en llegar, ensanchando sus vueltas a la Tierra con pequeños empujones: más lento que con un gran cohete, pero mucho más barato. La Luna ya la retiene, a 1 936 km de su centro.",
+        "pt-BR": "5 de agosto de 2023, 14:01:21 UTC. Quatro anos depois, a Índia tenta de novo. A Chandrayaan-3 levou três semanas para chegar, alargando suas voltas em torno da Terra com pequenos empurrões: mais lento do que com um grande foguete, mas bem mais barato. A Lua agora a retém, a 1.936 km de seu centro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2023-08-29T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Chandrayaan-3",
+      "frameKm": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "29 August 2023. Six days earlier, the lander Vikram came down here, 69 degrees south: India is the fourth country to land gently on the Moon, and the first to do it so far south. The small rover Pragyan drives around it. Both ran on sunlight, for one lunar day, about two weeks.",
+        "fr": "29 août 2023. Six jours plus tôt, l’atterrisseur Vikram s’est posé ici, à 69 degrés sud : l’Inde est le quatrième pays à se poser en douceur sur la Lune, et le premier à le faire aussi loin au sud. Le petit rover Pragyan roule autour de lui. Tous deux ont vécu du Soleil, le temps d’un jour lunaire, environ deux semaines.",
+        "es": "29 de agosto de 2023. Seis días antes, el módulo Vikram se posó aquí, a 69 grados sur: la India es el cuarto país que se posa suavemente en la Luna, y el primero que lo hace tan al sur. El pequeño róver Pragyan rueda a su alrededor. Los dos vivieron del Sol durante un día lunar, unas dos semanas.",
+        "pt-BR": "29 de agosto de 2023. Seis dias antes, o módulo Vikram pousou aqui, a 69 graus sul: a Índia é o quarto país a pousar suavemente na Lua, e o primeiro a fazê-lo tão ao sul. O pequeno rover Pragyan roda ao seu redor. Os dois viveram do Sol durante um dia lunar, cerca de duas semanas."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "slim",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "slim",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 October 2023, 06:47:22 UTC. The Japanese lander SLIM passes the Moon without stopping, 6,729 km from its centre. This is on purpose: the Moon throws it far away, up to 1.4 million km from the Earth, and it comes back gently, almost without using fuel.",
+        "fr": "4 octobre 2023, 06:47:22 UTC. L’atterrisseur japonais SLIM passe devant la Lune sans s’arrêter, à 6 729 km de son centre. C’est voulu : la Lune le lance au loin, jusqu’à 1,4 million de km de la Terre, et il en revient doucement, presque sans dépenser de carburant.",
+        "es": "4 de octubre de 2023, 06:47:22 UTC. El módulo japonés SLIM pasa ante la Luna sin detenerse, a 6 729 km de su centro. Es a propósito: la Luna lo lanza lejos, hasta 1,4 millones de km de la Tierra, y vuelve despacio, casi sin gastar combustible.",
+        "pt-BR": "4 de outubro de 2023, 06:47:22 UTC. O módulo japonês SLIM passa pela Lua sem parar, a 6.729 km de seu centro. É de propósito: a Lua o lança para longe, até 1,4 milhão de km da Terra, e ele volta devagar, quase sem gastar combustível."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2024-01-28T14:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "SLIM",
+      "frameKm": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "28 January 2024. SLIM landed here nine days earlier, about 55 m from its target, when others aim for an area several kilometres wide. One engine had failed in the last moments: it ended up on its nose, its solar panels turned away from the Sun. The light has now come round to them, and it wakes up.",
+        "fr": "28 janvier 2024. SLIM s’est posé ici neuf jours plus tôt, à environ 55 m de sa cible, quand d’autres visent une zone large de plusieurs kilomètres. Un moteur avait lâché dans les derniers instants : il s’est retrouvé sur le nez, ses panneaux solaires à l’opposé du Soleil. La lumière a tourné, elle les atteint enfin, et il se réveille.",
+        "es": "28 de enero de 2024. SLIM se posó aquí nueve días antes, a unos 55 m de su objetivo, cuando otros apuntan a una zona de varios kilómetros. Un motor había fallado en los últimos instantes: quedó de morro, con los paneles solares de espaldas al Sol. La luz ha girado, por fin los alcanza, y despierta.",
+        "pt-BR": "28 de janeiro de 2024. O SLIM pousou aqui nove dias antes, a cerca de 55 m do alvo, quando outros miram uma área de vários quilômetros. Um motor havia falhado nos últimos instantes: ele ficou de nariz no chão, com os painéis solares de costas para o Sol. A luz girou, enfim os alcança, e ele desperta."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the moments, distances and speeds come from JPL Horizons. The published path of SLIM stops as it enters lunar orbit, and that of Chandrayaan-3 half an hour before landing: the last moments are told, not shown. Galaxy has no 3D model of these craft, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent de JPL Horizons. La route de SLIM s’arrête à son entrée en orbite lunaire, celle de Chandrayaan-3 une demi-heure avant l’atterrissage : les derniers instants sont racontés, pas montrés. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los instantes, las distancias y las velocidades vienen de JPL Horizons. La ruta de SLIM termina al entrar en órbita lunar, y la de Chandrayaan-3 media hora antes del aterrizaje: los últimos instantes se cuentan, no se muestran. Galaxy no tiene un modelo 3D de estas naves, así que no se dibuja ninguna.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm do JPL Horizons. A rota do SLIM termina na entrada em órbita lunar, e a da Chandrayaan-3 meia hora antes do pouso: os últimos instantes são contados, não mostrados. O Galaxy não tem um modelo 3D destas naves, por isso nenhuma é desenhada."
+      }
+    }
+  ]
+}
