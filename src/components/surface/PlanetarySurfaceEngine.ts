@@ -317,7 +317,8 @@ export interface SurfaceReliefState {
  * Segments du maillage d'un carreau PORTANT DU RELIEF. 32 par côté, soit 2 048 triangles par
  * carreau et 131 072 pour une couverture de 64 : les sommets tombent alors exactement sur des
  * échantillons de hauteur (division par puissance de deux), donc deux carreaux voisins gardent
- * le même bord et aucune hauteur n'est interpolée.
+ * le même bord et aucune hauteur n'est interpolée. En donner plus aux carreaux accidentés (jusqu'à 128)
+ * n'a rien changé à l'écran, à Grenoble comme à Innsbruck (essayé le 2026-12-30) : la limite est la donnée.
  */
 const MAX_TILE_SEGMENTS = 32;
 
@@ -630,6 +631,18 @@ export class PlanetarySurfaceEngine {
   private _anchor: THREE.Object3D | null = null;
   /** Dernier rayon du sol mesuré sous la caméra, en km (l'horizon se compte depuis lui). */
   private _measuredGroundKm: number | null = null;
+  private readonly _decorate: ((material: THREE.Material) => void) | undefined;
+
+  /** Rayon du sol sous la visée, en km : mesuré, sinon celui de référence. */
+  get groundRadiusKm(): number {
+    return this._measuredGroundKm ?? this._radiusKm;
+  }
+
+  /** Les maillages du sol posé, relief compris : ce qui porte une ombre. */
+  *groundMeshes(): Generator<THREE.Mesh> {
+    for (const tile of this._tiles.values())
+      if (tile.hasHeights && !tile.clippedAway) yield tile.mesh;
+  }
   /** Clés des carreaux voulus à la dernière passe. */
   private _wanted = new Set<string>();
   /**
@@ -657,6 +670,8 @@ export class PlanetarySurfaceEngine {
     fetchHeights?: HeightFetcher;
     /** Une tuile d'imagerie a expiré sans réponse (`core/loadDeadline`). */
     onTimeout?: () => void;
+    /** Retouche du matériau de chaque carreau, avant sa pose (les ombres du sol, `GroundShadow.install`). */
+    decorate?: (material: THREE.Material) => void;
     /**
      * Niveaux au-dessus d'une feuille découverte où chercher son ancêtre de repli (0 : aucun) ; défaut
      * `FALLBACK_LEVELS` (3, ou `?surface-fallback=` dans l'adresse). Les essais d'un AUTRE mécanisme
@@ -678,6 +693,7 @@ export class PlanetarySurfaceEngine {
     this._hasHoles = options.hasHoles ?? defaultHoleDetector;
     this._fetchHeights = options.fetchHeights ?? defaultHeightFetcher;
     this._onTimeout = options.onTimeout ?? (() => undefined);
+    this._decorate = options.decorate;
     this._onState = options.onState ?? (() => undefined);
     this._onImageryWidthChanged =
       options.onImageryWidthChanged ?? (() => undefined);
@@ -2790,6 +2806,7 @@ export class PlanetarySurfaceEngine {
         ...(tileset.coverageFeather ? { coverageFeather: true } : {}),
         ...(primary.noData ? { noData: primary.noData } : {}),
       });
+      this._decorate?.(tile.mesh.material as THREE.Material);
       // Arrivé après que la vue l'a quitté : posé SANS fondu, masqué, gardé pour le retour.
       const stillWanted = this._wanted.has(key);
       tile.setTexture(

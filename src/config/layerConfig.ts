@@ -1793,7 +1793,9 @@ export function createShadowAwareStandardMaterial(
       shader.uniforms['uEclipseUmbraTint'] = eclipseShadowUniforms.umbraTint;
     }
 
-    // Position et normale monde du fragment : clair de Lune ET/OU ombre d'éclipse.
+    // Position et VERTICALE monde du fragment (depuis le centre du corps, pas la pente du terrain) : clair de Lune
+    // ET/OU ombre d'éclipse. Le crépuscule et la nuit dépendent de l'heure du lieu : avec la normale d'un carreau à
+    // relief, chaque versant à contre-jour se dessinait son propre horizon, un liseré pâle (Alpes, vu le 2026-12-30).
     if (needsWorldPosVarying) {
       shader.vertexShader = shader.vertexShader
         .replace(
@@ -1802,7 +1804,7 @@ export function createShadowAwareStandardMaterial(
         )
         .replace(
           '#include <worldpos_vertex>',
-          '#include <worldpos_vertex>\n\tvMoonWorldPos = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;\n\tvMoonWorldNormal = normalize( mat3( modelMatrix ) * objectNormal );'
+          '#include <worldpos_vertex>\n\tvMoonWorldPos = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;\n\tvMoonWorldNormal = normalize( mat3( modelMatrix ) * transformed );'
         );
     }
     shader.fragmentShader = shader.fragmentShader

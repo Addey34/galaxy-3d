@@ -62,6 +62,20 @@ describe('choix de la tuile de hauteurs', () => {
   it('ne rend rien quand l’imagerie est plus grossière que le socle', () => {
     expect(heightTileFor({ level: 3, row: 1, column: 1 }, [GLOBAL])).toBeNull();
   });
+
+  it('retient sa réponse, par couverture et par carreau : le moteur la demande à chaque image', () => {
+    const coverage = [GLOBAL, AREA];
+    const index = { level: 8, row: 100, column: 300 };
+    const first = heightTileFor(index, coverage);
+    expect(heightTileFor({ ...index }, coverage)).toBe(first);
+    expect(heightTileFor(index, [GLOBAL, AREA])).not.toBe(first);
+    expect(heightTileFor({ ...index, column: 511 }, coverage)).not.toEqual(
+      first
+    );
+    expect(
+      heightTileFor({ level: 7, row: 100, column: 300 }, coverage)
+    ).not.toEqual(first);
+  });
 });
 
 describe('fenêtre d’échantillons', () => {

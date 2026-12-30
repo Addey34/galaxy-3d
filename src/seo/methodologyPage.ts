@@ -56,6 +56,7 @@ import {
 } from '@/config/bodyFigure';
 import { INTL_LOCALE, UNREVIEWED_TRANSLATIONS } from '@/i18n/locales';
 import { escapeHtml } from './bodyLandingPage';
+import { shadowSection } from './shadowSection';
 import {
   type DocText,
   type DocLocale,
@@ -2034,6 +2035,7 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
 
   // La luminosité des surfaces : la règle et sa table, lues (2026-10-07).
   sections.push(brightnessSection(displayAlbedoTable, config, locale, name));
+  sections.push(shadowSection(locale));
 
   // 9. Limites connues
   const earth = productionOf('earth');

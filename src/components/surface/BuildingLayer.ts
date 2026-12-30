@@ -171,6 +171,8 @@ export class BuildingLayer {
     fetchTile?: BuildingTileFetcher;
     now?: () => number;
     onChange?: () => void;
+    /** Retouche du matériau commun, avant tout rendu (les ombres du sol, `GroundShadow.install`). */
+    decorate?: (material: THREE.Material) => void;
     /** Magasin d'échecs partagé, borné par `rememberFailure` ; absent : propre à cette couche. */
     failures?: Map<string, FailureRecord>;
   }) {
@@ -183,8 +185,15 @@ export class BuildingLayer {
     this._now = options.now ?? (() => performance.now());
     this._onChange = options.onChange ?? (() => undefined);
     this._failures = options.failures ?? new Map();
+    options.decorate?.(this._material);
     this._root.name = 'buildings';
     this._host.attachSpinningChild(this._root);
+  }
+
+  /** Les bâtiments posés sur leur sol : ce qui porte une ombre. */
+  *meshes(): Generator<THREE.Mesh> {
+    for (const entry of this._tiles.values())
+      if (entry.grounded) yield entry.mesh;
   }
 
   /** Le jeu servi : sa source, sa licence et son attribution, que l'écran doit montrer. */

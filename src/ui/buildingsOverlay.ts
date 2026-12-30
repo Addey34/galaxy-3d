@@ -73,6 +73,8 @@ export interface BuildingsOverlay {
     radiusKm: number;
     cameraPosition: import('three').Vector3;
   }): void;
+  /** Les bâtiments posés, pour les ombres du sol. */
+  meshes(): Iterable<import('three').Mesh>;
   /** Retire tout (caméra remontée, corps quitté). */
   suspend(): void;
   /** Ce que la couche publie, pour la sonde et les tests navigateur. */
@@ -122,6 +124,8 @@ export function createBuildingsOverlay(
   options: {
     fetchJson?: (url: string) => Promise<unknown>;
     now?: () => number;
+    /** Retouche du matériau des bâtiments (`GroundShadow.install`). */
+    decorate?: (material: import('three').Material) => void;
   } = {}
 ): BuildingsOverlay {
   const getJson = options.fetchJson ?? fetchJson;
@@ -328,12 +332,14 @@ export function createBuildingsOverlay(
           budget: PROVISIONAL_BUILDING_BUDGET[tier],
           failures: tileFailures,
           now,
+          ...(options.decorate ? { decorate: options.decorate } : {}),
         });
         layerHost = host;
       }
       layer.update(aim);
       renderLegend();
     },
+    meshes: () => layer?.meshes() ?? [],
     suspend: drop,
     get state() {
       return currentState();

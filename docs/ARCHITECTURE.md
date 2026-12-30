@@ -9527,9 +9527,40 @@ SUPERSEDED 2026-11-28, dans le § précédent : la limite (1) « Sous la coque, 
 - Coût : aucun. Médiane 16,7 ms des deux côtés, p95 18,1 contre 18,0 ms, textures identiques (1 245 Mio : aucune texture ajoutée ; la luminance d'adaptation est calculée une fois par millième du cosinus du Soleil). Budget de démarrage : marge `worst-case-all` 42 633 octets.
 - Continuité : le ciel affiché décroît sans saut ni inversion du jour à la nuit (test) ; l'horizon reste continu entre le voile du sol et le ciel. Les plaques posées au-dessus de l'horizon vues sur une première prise étaient des carreaux grossiers encore en chemin (absentes avec 5 s d'attente) ; le script attend désormais.
 
-**Limites, dites.** (1) À −12°, l'adaptation (×568) laisse voir une mince bande rouge sur l'horizon vers le Soleil, là où un œil voit au mieux une lueur à peine perceptible : l'approximation n'a pas de vision des bâtonnets. (2) Le zénith à −6° reste sombre (9 → 12) : le zénith de jour lui-même est sombre à cette exposition, et la courbe ACES écrase les basses lumières. (3) Le sol au crépuscule n'est éclairé que par le Soleil direct (et la lumière ambiante constante du moteur) : la lumière du ciel sur le sol n'est pas modélisée, et il n'est pas relevé. (4) Le modèle est celui de Bruneton (diffusion simple et multiple de Hillaire) pour une atmosphère moyenne ; aucune turbidité ni aucun aérosol du jour. (5) La sonde de cap n'est pas une commande du visiteur.
+**Limites, dites.** (1) À −12°, l'adaptation (×568) laisse voir une mince bande rouge sur l'horizon vers le Soleil, là où un œil voit au mieux une lueur à peine perceptible : l'approximation n'a pas de vision des bâtonnets. (2) Le zénith à −6° reste sombre (9 → 12) : le zénith de jour lui-même est sombre à cette exposition, et la courbe ACES écrase les basses lumières. (3) Le sol au crépuscule n'est éclairé que par le Soleil direct (et la lumière ambiante constante du moteur) : la lumière du ciel sur le sol n'est pas modélisée, et il n'est pas relevé. (SUPERSEDED 2026-12-30 sous 60 km : § « Les ombres portées sur le sol ».) (4) Le modèle est celui de Bruneton (diffusion simple et multiple de Hillaire) pour une atmosphère moyenne ; aucune turbidité ni aucun aérosol du jour. (5) La sonde de cap n'est pas une commande du visiteur.
 
 **Preuves.** `core/skyAdaptation.test.ts` (formule de Ward lue à la source, jour inchangé, ciel affiché décroissant, zénith confronté à Paranal, bornes, altitude ; falsifié deux fois) ; la régression de la commande « Viser le ciel » de #596 intégrée à `e2e/regionalImagery.spec.ts` (descente sur Paris déjà jouée : commande présente, Fin à 90°, point sous la caméra inchangé, Horizon à 0 ; falsifié : un Horizon sans effet échoue), sans démarrage de plus.
+
+### Les ombres portées sur le sol (lot 7, 2026-12-30)
+
+Une montagne ou un immeuble cache le Soleil à ce qui est derrière, à la date de la scène. Calcul pur : `core/groundShadow` ; dessin :
+`components/surface/GroundShadow`, chargé avec le moteur de surface ; branchement : `driveShadow` dans `ui/surfacePanel`.
+
+- **Une carte de profondeur vue du Soleil**, 2 048 texels de côté (1 024 sur téléphone), sur un carré de trois altitudes de demi-côté autour
+  de la visée (1,5 à 96 km, par paliers). Pas les ombres de Three.js : la lampe du Soleil est ponctuelle, elles demanderaient six vues.
+- **Dans le repère qui tourne avec le corps** : le sol y est immobile, la carte sert donc d'une image à l'autre. Elle se redessine si la visée
+  sort de 20 % du demi-côté, si le Soleil a tourné de 0,1 degré, si des carreaux ou des bâtiments arrivent, et toutes les 2 s. Les doublures
+  partagent la géométrie des maillages affichés, sans rien copier.
+- **Une ombre n'est pas noire sous un ciel** : le ciel et le sol alentour l'éclairent, avec les parts publiées de `skyDiffuseOf` (Terre, Mars ;
+  zéro sans air ; `null` pour Vénus et Titan, où le Soleil n'a pas de direction). Un sol plat au Soleil garde l'éclairement d'avant : seuls
+  changent les pentes, les murs et les ombres. `/methodology#ground-shadows` dit les sources.
+- **L'adaptation** : près du sol, un sol plat est rendu à la racine de sin h au lieu de sin h. Un choix d'affichage, nommé comme tel.
+- **Rien en rendu logiciel**, au-dessus de 60 km, sous l'horizon ni en réalité virtuelle. `?ground-shadow=0` ou `=1` force, pour comparer sur le
+  même build ; `data-ground-shadow` du canvas dit la force.
+
+**Trois défauts trouvés en chemin, plus anciens.** (1) Depuis le 2026-11-25, les bâtiments étaient posés sur les nuages régionaux du jour, donc
+au-dessus de la caméra et invisibles : un carreau de nuage se disait un sol (`CloudShellHost`). (2) Le crépuscule et la nuit se jugeaient sur la
+pente du terrain au lieu de la verticale du lieu : chaque versant à contre-jour portait un liseré pâle (`vMoonWorldNormal` est désormais la
+verticale). (3) `heightTileFor` relisait toute la couverture du relief pour chaque carreau à chaque image : 8 ms par image au-dessus de Paris.
+La réponse est retenue.
+
+**Mesuré** sur le build (vrai GPU, Paris, régime établi, 1 280 x 800, 300 images par essai) : médiane 20 ms avant la troisième correction, 17 ms
+après ; avec et sans ombres, l'écart se perd dans la dispersion, aussi en 390 x 844 avec le processeur ralenti quatre fois. Une descente n'a pas
+plus d'images longues avec les ombres que sans.
+
+**Limites, dites.** L'image satellite garde les ombres de sa prise de vue. Le relief fin s'arrête aux boîtes cuites (§ « GLO-30 à 5″ ») : ailleurs
+l'ombre d'une colline est molle. Les nuages du jour ne changent pas la part du ciel. Une ombre venue de plus loin que la carte manque quand le
+Soleil est à moins de 2 degrés, où les ombres s'effacent.
 
 ### Le relief mesuré de Mercure et de Vénus (GAL-PLANETARY-RELIEF-001, 2026-11-28)
 
