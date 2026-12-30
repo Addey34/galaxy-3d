@@ -593,6 +593,7 @@ export const cardEn = {
   'bi.cities.name.sanfrancisco-datasf': 'San Francisco',
   'bi.cities.name.boston-bpda': 'Boston',
   'bi.cities.name.toronto-massing': 'Toronto',
+  'bi.cities.name.buenosaires-tejido': 'Buenos Aires',
   'bi.cities.name.melbourne-footprints': 'Melbourne',
   'bi.cities.name.losangeles-overture': 'Los Angeles',
   'bi.cities.name.miami-overture': 'Miami',

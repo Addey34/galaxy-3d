@@ -57,6 +57,7 @@ export const LICENCE_HOSTS: ReadonlySet<string> = new Set([
   'docs.3dbag.nl',
   'data.cityofnewyork.us',
   'creativecommons.org',
+  'data.buenosaires.gob.ar',
   'data.melbourne.vic.gov.au',
   'data.wien.gv.at',
   'www.mlit.go.jp',

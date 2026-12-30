@@ -6066,6 +6066,33 @@
       }
     },
     {
+      "id": "buenosaires-tejido",
+      "title": "Bâtiments de Buenos Aires, Tejido urbano",
+      "body": "earth",
+      "centreLonLat": [-58.3816, -34.6037],
+      "source": {
+        "kind": "shapefile",
+        "name": "Buenos Aires Data, Tejido urbano",
+        "dataset": "tejido-urbano",
+        "url": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-de-desarrollo-urbano/tejido-urbano/tejido.zip",
+        "srs": "OGC:CRS84",
+        "minIntervalMs": 300,
+        "merge": { "by": "smp", "minAreaM2": 5, "simplifyDeg": 0.000004 },
+        "record": { "height": { "field": "altura", "methodField": "origen", "storeyM": 2.8 } },
+        "license": "CC BY 2.5 AR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "attribution": "Tejido urbano, Buenos Aires Data, Gobierno de la Ciudad de Buenos Aires, https://data.buenosaires.gob.ar, CC BY 2.5 AR. Processed by Galaxy: parts of one parcel with the same height are merged, remains under 5 square metres are left out. Heights that are a whole number of 2.8 m storeys are read as floor counts, not as measurements."
+      },
+      "bboxLonLat": [-58.44, -34.64, -58.35, -34.565],
+      "zoom": 14,
+      "height": {
+        "field": "hauteur",
+        "methodField": "methode",
+        "originByMethod": { "floors": "derivedFromFloors", "Fotogrametría": "measured", "none": "absent" },
+        "otherMethods": "unspecified"
+      }
+    },
+    {
       "id": "melbourne-footprints",
       "title": "Bâtiments de Melbourne, City of Melbourne Open Data",
       "body": "earth",

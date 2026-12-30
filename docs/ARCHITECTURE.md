@@ -9692,7 +9692,11 @@ près de l'horizon, au-delà des carreaux chargés, montre encore la coque floue
 - L'attribution d'un jeu Overture cite exactement les sources présentes dans sa zone (`core/buildingAttribution.ts`).
 - Toronto prend l'édition 2025 : celle de 2026 découpe chaque immeuble en fragments, dont plus de la moitié font moins d'un mètre carré.
 - Écartées : Philadelphie (tous droits réservés), Vancouver (relevé de 2009), Barcelone (une source de plus à créditer, un quart des
-  immeubles sans hauteur), Buenos Aires (le serveur de la ville répondait 503).
+  immeubles sans hauteur).
+- **Buenos Aires** (lot 9, son serveur répondait 503 pendant le lot 7). La source dit toutes ses hauteurs « Fotogrametría », mais près de neuf sur
+  dix sont un multiple exact de 2,8 m : ce sont des étages comptés, rangés comme tels (`record.height.storeyM`, `isStoreyCount`). Elle découpe
+  aussi chaque immeuble en éclats : les morceaux d'une parcelle de même hauteur sont réunis (`merge` de la recette), ce qui divise par deux le
+  poids des tuiles. La plus lourde reste une fois et demie celle des autres villes.
 
 **La plongée** (`ui/placeDive.ts`). Trois défauts anciens : elle se disait arrivée à 5 % près de la distance au CENTRE, soit 318 km sur la
 Terre (Boston s'arrêtait à 23 km du sol) ; elle comptait l'altitude depuis la sphère moyenne, 4,7 km au-dessus de l'ellipsoïde à Vienne ;

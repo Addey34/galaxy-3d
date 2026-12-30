@@ -8,6 +8,7 @@ interface HeightRule {
   scale?: number;
   minus?: string[];
   methodField?: string;
+  storeyM?: number;
 }
 interface BuildingRecord<G = Geometry> {
   geometry: G;
@@ -18,6 +19,10 @@ export function heightOf(
   properties: Record<string, unknown>,
   rule: HeightRule
 ): number | null;
+export function isStoreyCount(
+  height: number,
+  storeyM: number | undefined
+): boolean;
 export function passes(
   properties: Record<string, unknown>,
   keep?: Record<string, unknown[]>
