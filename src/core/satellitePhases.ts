@@ -52,6 +52,11 @@ import { MU_SUN_AU3_PER_DAY2 } from './twoBodyPropagation';
 
 /** Durée liée cumulée en deçà de laquelle un corps ne devient pas le repère d'une sonde. */
 const SATELLITE_MIN_BOUND_DAYS = 30;
+/**
+ * Un séjour plus court suffit quand la trajectoire publiée S'ARRÊTE pendant qu'il dure : l'engin est arrivé, c'est sa route qui
+ * s'interrompt (Lunar Prospector et la Lune, neuf jours ; ESCAPADE et Mars, deux ; 2026-12-30). Un passage, lui, repart.
+ */
+const ARRIVAL_MIN_BOUND_DAYS = 2;
 
 /** Vitesse relative (km/s) sous laquelle une sonde accompagne un corps au lieu de le survoler. */
 const COMPANION_MAX_KM_S = 0.01;
@@ -180,16 +185,18 @@ export function deriveSatellitePhases(
     // grille calée à l'heure (Cassini, 10:46 le 2017-09-15) finit avant lui, et la phase
     // sortirait de la couverture. Arrondie à la seconde, le jour julien ne s'écrivant pas
     // exactement en binaire.
-    if (first !== null && last + DAY_MS >= toMs && last < toMs)
+    // Le dernier minuit peut tomber trop près de la fin pour qu'on y mesure une vitesse (LADEE, 4 h avant son impact) : le jour d'avant suffit.
+    if (first !== null && last + DAY_MS + h >= toMs && last < toMs)
       last = Math.round(toMs / 1000) * 1000;
     if (first === null) continue;
+    const arrived = last >= toMs - 1000 && boundDays >= ARRIVAL_MIN_BOUND_DAYS;
     if (!everLeft && !candidate.around)
       phases.push({
         body: candidate.name,
         fromMs: Math.round(fromMs / 1000) * 1000,
         toMs: Math.round(toMs / 1000) * 1000,
       });
-    else if (boundDays >= SATELLITE_MIN_BOUND_DAYS)
+    else if (arrived || boundDays >= SATELLITE_MIN_BOUND_DAYS)
       phases.push({ body: candidate.name, fromMs: first, toMs: last });
   }
   for (const { name, around } of candidates) {

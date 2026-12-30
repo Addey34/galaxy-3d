@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "biosentinel",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "BioSentinel",
+    "fr": "BioSentinel",
+    "es": "BioSentinel",
+    "pt-BR": "BioSentinel"
+  },
+  "description": {
+    "en": "Released by the Artemis I rocket in November 2022, it carried yeast cells to see what the radiation of deep space does to living things. The yeast did not grow, but its radiation meter still works as it circles the Sun.",
+    "fr": "Lâché par la fusée d’Artemis I en novembre 2022, il emportait des levures pour voir ce que les rayonnements de l’espace lointain font au vivant. Les levures n’ont pas poussé, mais son compteur de rayonnement mesure toujours, en orbite autour du Soleil.",
+    "es": "Soltado por el cohete de Artemis I en noviembre de 2022, llevaba levaduras para ver qué hace la radiación del espacio profundo a los seres vivos. Las levaduras no crecieron, pero su medidor de radiación sigue funcionando en órbita alrededor del Sol.",
+    "pt-BR": "Solto pelo foguete da Artemis I em novembro de 2022, levava leveduras para ver o que a radiação do espaço profundo faz aos seres vivos. As leveduras não cresceram, mas seu medidor de radiação continua funcionando em órbita do Sol."
+  },
+  "launchDate": "2022-11-16",
+  "color": "0xa8e06a",
+  "identifiers": {
+    "naif": -70007
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -70007: \"Launch date was 2022-Nov-16 at 06:47:44 UTC\""
+    },
+    "launchVehicle": {
+      "value": "SLS",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -70007: \"BioSentinel deployed from the SLS to a lunar flyby trajectory\""
+    },
+    "launchSite": {
+      "value": "Kennedy Pad 39-B",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -70007: \"from Kennedy Pad 39-B\""
+    },
+    "massKg": {
+      "value": 14,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -70007: \"Total mass : 14 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-11-17T00:00:00Z",
+          "2028-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "liciacube",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "LICIACube",
+    "fr": "LICIACube",
+    "es": "LICIACube",
+    "pt-BR": "LICIACube"
+  },
+  "description": {
+    "en": "The Italian satellite that rode with DART and was released two weeks before the impact. It passed the asteroid Didymos three minutes after the crash, on 26 September 2022, to photograph the debris.",
+    "fr": "Le satellite italien qui a voyagé avec DART et a été lâché deux semaines avant l’impact. Il est passé près de l’astéroïde Didymos trois minutes après le choc, le 26 septembre 2022, pour photographier les débris.",
+    "es": "El satélite italiano que viajó con DART y fue soltado dos semanas antes del impacto. Pasó junto al asteroide Didymos tres minutos después del choque, el 26 de septiembre de 2022, para fotografiar los restos.",
+    "pt-BR": "O satélite italiano que viajou com a DART e foi solto duas semanas antes do impacto. Passou pelo asteroide Didymos três minutos após o choque, em 26 de setembro de 2022, para fotografar os detritos."
+  },
+  "launchDate": "2021-11-24",
+  "color": "0x50e0ff",
+  "identifiers": {
+    "naif": -210
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -210: \"on 2021-Nov-24 @ 06:21:02 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Falcon 9",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -210: \"The spacecraft launched on a SpaceX Falcon 9 rocket\""
+    },
+    "launchSite": {
+      "value": "Vandenberg Space Force Base",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -210: \"out of Vandenberg Space Force Base in California\""
+    },
+    "massKg": {
+      "value": 14,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -210: \"mass 14 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-09-12T00:00:00Z",
+          "2023-04-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

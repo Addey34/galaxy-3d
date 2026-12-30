@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "ladee",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "LADEE",
+    "fr": "LADEE",
+    "es": "LADEE",
+    "pt-BR": "LADEE"
+  },
+  "description": {
+    "en": "From late 2013 to April 2014 it flew a few tens of kilometres above the Moon to study its extremely thin atmosphere and the dust floating there. The mission ended as planned with an impact on the ground, on 18 April 2014.",
+    "fr": "De la fin de 2013 à avril 2014, elle a volé à quelques dizaines de kilomètres de la Lune pour étudier son atmosphère extrêmement ténue et la poussière qui y flotte. La mission s’est terminée comme prévu par un impact au sol, le 18 avril 2014.",
+    "es": "Desde finales de 2013 hasta abril de 2014 voló a unas decenas de kilómetros de la Luna para estudiar su atmósfera extremadamente tenue y el polvo que flota en ella. La misión terminó según lo previsto con un impacto en el suelo, el 18 de abril de 2014.",
+    "pt-BR": "Do fim de 2013 a abril de 2014, voou a algumas dezenas de quilômetros da Lua para estudar sua atmosfera extremamente tênue e a poeira que flutua nela. A missão terminou como previsto com um impacto no solo, em 18 de abril de 2014."
+  },
+  "launchDate": "2013-09-07",
+  "color": "0xf5b7d0",
+  "identifiers": {
+    "naif": -12
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -12: \"Launch : 2013-Sep-07 03:27 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Minotaur V",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -12: \"from the Wallops Flight Facility (Virginia) on a Minotaur V\""
+    },
+    "launchSite": {
+      "value": "Wallops Flight Facility (Virginia)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -12: \"from the Wallops Flight Facility (Virginia) on a Minotaur V\""
+    },
+    "massKg": {
+      "value": 383,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -12: \"Mass : 383 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2013-09-07T04:00:00Z",
+      "to": "2013-10-06T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2013-10-07T00:00:00Z",
+      "to": "2014-04-18T04:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2013-09-07T04:00:00Z",
+          "2014-04-18T04:00:00Z"
+        ]
+      ]
+    }
+  }
+}

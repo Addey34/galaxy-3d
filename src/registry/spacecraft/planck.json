@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "planck",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Planck",
+    "fr": "Planck",
+    "es": "Planck",
+    "pt-BR": "Planck"
+  },
+  "description": {
+    "en": "Launched in May 2009 with Herschel, this ESA telescope surveyed the whole sky to map the oldest light in the universe in finer detail than WMAP. It was switched off in October 2013.",
+    "fr": "Lancé en mai 2009 avec Herschel, ce télescope de l’ESA a balayé tout le ciel pour cartographier la plus vieille lumière de l’univers, plus finement que WMAP. Il a été éteint en octobre 2013.",
+    "es": "Lanzado en mayo de 2009 con Herschel, este telescopio de la ESA barrió todo el cielo para cartografiar la luz más antigua del universo con más detalle que WMAP. Se apagó en octubre de 2013.",
+    "pt-BR": "Lançado em maio de 2009 com o Herschel, este telescópio da ESA varreu todo o céu para mapear a luz mais antiga do universo com mais detalhe que o WMAP. Foi desligado em outubro de 2013."
+  },
+  "launchDate": "2009-05-14",
+  "color": "0xffa0d8",
+  "identifiers": {
+    "naif": -489
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -489: \"Planck launched 2009-May-14 together with the Herschel satellite\""
+    },
+    "launchVehicle": {
+      "value": "Ariane-5",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -489: \"Launch (Ariane-5)= 2009-May-14\""
+    },
+    "launchSite": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons notice, the source read for this spacecraft, does not name its launch site.",
+        "fr": "La notice de JPL Horizons, la source lue pour cet engin, ne nomme pas son site de lancement.",
+        "es": "La nota de JPL Horizons, la fuente leída para esta nave, no nombra su lugar de lanzamiento.",
+        "pt-BR": "A nota do JPL Horizons, a fonte lida para esta nave, não informa seu local de lançamento."
+      }
+    },
+    "massKg": {
+      "value": 1800,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -489: \"Launch Mass = 1800 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2009-05-16T00:00:00Z",
+      "to": "2013-08-28T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2009-05-15T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

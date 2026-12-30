@@ -292,12 +292,12 @@ const MONTHS = [
   'Dec',
 ];
 /**
- * La date d'une phrase d'Horizons, sous ses formes publiées : `2020-Feb-10`, `2022-Aug-4`, `April 14, 2023`, `May 9th, 2003`, et
+ * La date d'une phrase d'Horizons, sous ses formes publiées : `2020-Feb-10`, `2022-Aug-4`, `2019-July-22`, `Sep. 24, 2025`, `April 14, 2023`, `May 9th, 2003`, et
  * `April 1 @ 22:35:12` (Artemis II), qui ne dit pas l'année : seuls le mois et le jour sont alors vérifiés.
  */
 function quotedDate(quote: string, published: string): string | null {
-  const iso = /(\d{4})-([A-Z][a-z]{2})-(\d{1,2})/.exec(quote);
-  const prose = /([A-Z][a-z]+) (\d{1,2})(?:(?:th)?, (\d{4})| @)/.exec(quote);
+  const iso = /(\d{4})-([A-Z][a-z]{2})[a-z]*-(\d{1,2})/.exec(quote);
+  const prose = /([A-Z][a-z]+)\.? (\d{1,2})(?:(?:th)?, (\d{4})| @)/.exec(quote);
   const [year, month, day] = iso
     ? [iso[1], iso[2], iso[3]]
     : prose

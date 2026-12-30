@@ -64,6 +64,9 @@ jobs:
       # Code de sortie capturé SANS pipe : un pipe rend le code du DERNIER maillon.
       - name: Compare every generated dataset with its source
         id: drift
+        env:
+          # planetarynames.wr.usgs.gov n'envoie pas son certificat intermédiaire : on le fournit, la vérification reste entière (#720).
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/scripts/certs/usgs-intermediate.pem
         run: |
           code=0
           node scripts/check-data-drift.mjs --markdown > drift.md 2> drift.err || code=$?

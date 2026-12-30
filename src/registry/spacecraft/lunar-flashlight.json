@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "lunar-flashlight",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Lunar Flashlight",
+    "fr": "Lunar Flashlight",
+    "es": "Lunar Flashlight",
+    "pt-BR": "Lunar Flashlight"
+  },
+  "description": {
+    "en": "A shoebox-sized satellite meant to look for ice in the dark craters of the lunar south pole with lasers. It never reached its lunar orbit, tested its laser towards the Earth in May 2023, and now travels around the Sun.",
+    "fr": "Un satellite de la taille d’une boîte à chaussures, qui devait chercher de la glace au laser dans les cratères obscurs du pôle Sud lunaire. Il n’a jamais atteint son orbite lunaire, a essayé son laser vers la Terre en mai 2023, et tourne désormais autour du Soleil.",
+    "es": "Un satélite del tamaño de una caja de zapatos que debía buscar hielo con láser en los cráteres oscuros del polo sur lunar. Nunca alcanzó su órbita lunar, probó su láser hacia la Tierra en mayo de 2023 y ahora gira alrededor del Sol.",
+    "pt-BR": "Um satélite do tamanho de uma caixa de sapatos que deveria procurar gelo com laser nas crateras escuras do polo sul lunar. Nunca alcançou sua órbita lunar, testou seu laser em direção à Terra em maio de 2023 e agora gira em torno do Sol."
+  },
+  "launchDate": "2022-12-11",
+  "color": "0xfff08a",
+  "identifiers": {
+    "naif": -164
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -164: \"LFL launched launch Dec 11 @ 7:38 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Falcon 9",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -164: \"aboard a SpaceX Falcon 9 as a secondary payload\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -164: \"from Cape Canaveral SLS-40\""
+    },
+    "massKg": {
+      "value": 14,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -164: \"Total mass : 14 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2022-12-13T00:00:00Z",
+      "to": "2023-06-24T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-12-12T00:00:00Z",
+          "2038-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

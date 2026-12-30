@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "hope-probe",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Hope (Emirates Mars Mission)",
+    "fr": "Hope (mission des Émirats vers Mars)",
+    "es": "Hope (misión de los Emiratos a Marte)",
+    "pt-BR": "Hope (missão dos Emirados a Marte)"
+  },
+  "description": {
+    "en": "The first mission of the United Arab Emirates to another planet, launched in July 2020 and around Mars since 9 February 2021. From its wide orbit it follows the weather over the whole planet.",
+    "fr": "La première mission des Émirats arabes unis vers une autre planète, lancée en juillet 2020 et autour de Mars depuis le 9 février 2021. De sa large orbite, elle suit le temps qu’il fait sur toute la planète.",
+    "es": "La primera misión de los Emiratos Árabes Unidos a otro planeta, lanzada en julio de 2020 y alrededor de Marte desde el 9 de febrero de 2021. Desde su amplia órbita sigue el tiempo en todo el planeta.",
+    "pt-BR": "A primeira missão dos Emirados Árabes Unidos a outro planeta, lançada em julho de 2020 e em torno de Marte desde 9 de fevereiro de 2021. De sua órbita ampla, acompanha o tempo em todo o planeta."
+  },
+  "launchDate": "2020-07-19",
+  "color": "0x5ce0a0",
+  "identifiers": {
+    "naif": -62
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -62: \"2020-July-19 21:58:14 UTC\""
+    },
+    "launchVehicle": {
+      "value": "H-2A-202",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -62: \"Mitsubishi H-2A-202 launch vehicle\""
+    },
+    "launchSite": {
+      "value": "Tanegashima, Japan",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -62: \"from Tanegashima, Japan\""
+    },
+    "massKg": {
+      "value": 1350,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -62: \"Total launch mass: 1350 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "mars",
+      "from": "2021-02-10T00:00:00Z",
+      "to": "2027-04-15T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2020-07-20T00:00:00Z",
+          "2027-04-15T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

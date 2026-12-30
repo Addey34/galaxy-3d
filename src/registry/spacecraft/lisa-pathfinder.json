@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "lisa-pathfinder",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "LISA Pathfinder",
+    "fr": "LISA Pathfinder",
+    "es": "LISA Pathfinder",
+    "pt-BR": "LISA Pathfinder"
+  },
+  "description": {
+    "en": "It let two test masses float freely inside it and measured the distance between them with a laser, to a tiny fraction of an atom. That proved a future observatory of gravitational waves in space can work. The path shown starts once it had left the Earth, on 13 December 2015.",
+    "fr": "Elle a laissé flotter librement deux masses en son sein et mesuré au laser la distance qui les sépare, à une infime fraction d’atome près. C’était la preuve qu’un futur observatoire d’ondes gravitationnelles dans l’espace peut fonctionner. La route montrée commence une fois la Terre quittée, le 13 décembre 2015.",
+    "es": "Dejó flotar libremente dos masas en su interior y midió con láser la distancia entre ellas, con una precisión de una ínfima fracción de átomo. Fue la prueba de que un futuro observatorio espacial de ondas gravitacionales puede funcionar. La ruta mostrada empieza cuando ya había dejado la Tierra, el 13 de diciembre de 2015.",
+    "pt-BR": "Deixou duas massas flutuarem livremente em seu interior e mediu a laser a distância entre elas, com a precisão de uma ínfima fração de átomo. Foi a prova de que um futuro observatório espacial de ondas gravitacionais pode funcionar. A rota mostrada começa depois de deixar a Terra, em 13 de dezembro de 2015."
+  },
+  "launchDate": "2015-12-03",
+  "color": "0xe0c0ff",
+  "identifiers": {
+    "naif": -141043
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -141043: \"Launched : 2015-Dec-03 04:04 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Vega",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -141043: \"Arianespace flight VV06 on a Vega launcher\""
+    },
+    "launchSite": {
+      "value": "French Guiana",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -141043: \"(from Korou, French Guiana)\""
+    },
+    "massKg": {
+      "value": 1910,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -141043: \"Launch Mass: 1910 kg, including fuel\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2015-12-14T00:00:00Z",
+      "to": "2017-05-03T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2015-12-13T00:00:00Z",
+          "2017-06-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "mars-orbiter-mission",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Mars Orbiter Mission (Mangalyaan)",
+    "fr": "Mars Orbiter Mission (Mangalyaan)",
+    "es": "Mars Orbiter Mission (Mangalyaan)",
+    "pt-BR": "Mars Orbiter Mission (Mangalyaan)"
+  },
+  "description": {
+    "en": "India’s first spacecraft to another planet, launched in November 2013 and in orbit around Mars from 24 September 2014. Contact was lost in April 2022 and the mission closed on 2 October 2022.",
+    "fr": "Le premier engin de l’Inde vers une autre planète, lancé en novembre 2013 et en orbite autour de Mars à partir du 24 septembre 2014. Le contact a été perdu en avril 2022 et la mission close le 2 octobre 2022.",
+    "es": "La primera nave de la India hacia otro planeta, lanzada en noviembre de 2013 y en órbita alrededor de Marte desde el 24 de septiembre de 2014. El contacto se perdió en abril de 2022 y la misión se cerró el 2 de octubre de 2022.",
+    "pt-BR": "A primeira nave da Índia rumo a outro planeta, lançada em novembro de 2013 e em órbita de Marte desde 24 de setembro de 2014. O contato foi perdido em abril de 2022 e a missão foi encerrada em 2 de outubro de 2022."
+  },
+  "launchDate": "2013-11-05",
+  "color": "0xf7a072",
+  "identifiers": {
+    "naif": -3
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -3: \"Nov 5, 2013 09:08 UTC\""
+    },
+    "launchVehicle": {
+      "value": "PSLV-C25",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -3: \"PSLV-C25 launch vehicle\""
+    },
+    "launchSite": {
+      "value": "Satish Dhawan Space Center (SDSC), Sriharikota",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -3: \"from Satish Dhawan Space Center (SDSC), Sriharikota\""
+    },
+    "massKg": {
+      "value": 1340,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -3: \"Total launch mass: 1340 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "mars",
+      "from": "2014-09-25T00:00:00Z",
+      "to": "2022-10-02T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2013-11-06T00:00:00Z",
+          "2022-10-02T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

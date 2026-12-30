@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "aditya-l1",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Aditya-L1",
+    "fr": "Aditya-L1",
+    "es": "Aditya-L1",
+    "pt-BR": "Aditya-L1"
+  },
+  "description": {
+    "en": "India’s first observatory devoted to the Sun, launched in September 2023. It watches the corona, flares and solar wind from the balance point between the Earth and the Sun.",
+    "fr": "Le premier observatoire indien consacré au Soleil, lancé en septembre 2023. Il surveille la couronne, les éruptions et le vent solaire depuis le point d’équilibre entre la Terre et le Soleil.",
+    "es": "El primer observatorio de la India dedicado al Sol, lanzado en septiembre de 2023. Vigila la corona, las erupciones y el viento solar desde el punto de equilibrio entre la Tierra y el Sol.",
+    "pt-BR": "O primeiro observatório da Índia dedicado ao Sol, lançado em setembro de 2023. Vigia a coroa, as erupções e o vento solar a partir do ponto de equilíbrio entre a Terra e o Sol."
+  },
+  "launchDate": "2023-09-02",
+  "color": "0xffd050",
+  "identifiers": {
+    "naif": -156
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -156: \"Aditya-L1 was launched 2023-Sep-02 @ 06:20 UTC\""
+    },
+    "launchVehicle": {
+      "value": "PSLV-C57",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -156: \"on a PSLV-C57 rocket\""
+    },
+    "launchSite": {
+      "value": "Satish Dhawan Space Centre on Sriharikota Island, India",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -156: \"from Satish Dhawan Space Centre on Sriharikota Island, India\""
+    },
+    "massKg": {
+      "value": 1472,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -156: \"Launch mass : 1472 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2023-09-04T00:00:00Z",
+      "to": "2027-01-14T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2023-09-03T00:00:00Z",
+          "2027-03-23T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

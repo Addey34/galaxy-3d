@@ -59,6 +59,8 @@ AGENTS.md
 firebase-debug.log
 *-service-account*.json
 *.pem
+# Exception : un certificat intermédiaire PUBLIC, sans clé (voir son en-tête et data-drift.yml).
+!scripts/certs/usgs-intermediate.pem
 *.key
 # Firebase deploy cache
 .firebase/

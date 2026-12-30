@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "marco-b",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "MarCO-B",
+    "fr": "MarCO-B",
+    "es": "MarCO-B",
+    "pt-BR": "MarCO-B"
+  },
+  "description": {
+    "en": "One of two briefcase-sized satellites that flew to Mars beside InSight in 2018, nicknamed “Eva”. They relayed the lander’s signals live during its descent, on 26 November 2018, then flew past the planet.",
+    "fr": "L’un des deux satellites de la taille d’une mallette qui ont volé vers Mars à côté d’InSight en 2018, surnommé « Eva ». Ils ont relayé en direct les signaux de l’atterrisseur pendant sa descente, le 26 novembre 2018, puis ont dépassé la planète.",
+    "es": "Uno de los dos satélites del tamaño de un maletín que volaron hacia Marte junto a InSight en 2018, apodado «Eva». Retransmitieron en directo las señales del módulo durante su descenso, el 26 de noviembre de 2018, y pasaron de largo.",
+    "pt-BR": "Um dos dois satélites do tamanho de uma maleta que voaram rumo a Marte ao lado da InSight em 2018, apelidado de “Eva”. Retransmitiram ao vivo os sinais do módulo durante a descida, em 26 de novembro de 2018, e depois passaram pelo planeta."
+  },
+  "launchDate": "2018-05-05",
+  "color": "0xffc0f0",
+  "identifiers": {
+    "naif": -66
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2018-042C"
+    },
+    "launchVehicle": {
+      "value": "Atlas V 401",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2018-042C"
+    },
+    "launchSite": {
+      "value": "Vandenberg AFB, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2018-042C"
+    },
+    "massKg": {
+      "value": 13.5,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -66: \"Mass : 13.5 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2018-05-06T00:00:00Z",
+          "2020-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "wind-spacecraft",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Wind",
+    "fr": "Wind",
+    "es": "Wind",
+    "pt-BR": "Wind"
+  },
+  "description": {
+    "en": "Launched in November 1994, it has measured the solar wind for more than thirty years. It first wandered around the Earth and the Moon, and since 2004 has kept to the balance point between the Earth and the Sun.",
+    "fr": "Lancée en novembre 1994, elle mesure le vent solaire depuis plus de trente ans. Elle a d’abord vagabondé autour de la Terre et de la Lune, et se tient depuis 2004 près du point d’équilibre entre la Terre et le Soleil.",
+    "es": "Lanzada en noviembre de 1994, mide el viento solar desde hace más de treinta años. Primero vagó alrededor de la Tierra y la Luna, y desde 2004 se mantiene cerca del punto de equilibrio entre la Tierra y el Sol.",
+    "pt-BR": "Lançada em novembro de 1994, mede o vento solar há mais de trinta anos. Primeiro vagou em torno da Terra e da Lua, e desde 2004 se mantém perto do ponto de equilíbrio entre a Terra e o Sol."
+  },
+  "launchDate": "1994-11-01",
+  "color": "0x9fd0e8",
+  "identifiers": {
+    "naif": -8
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1994-071A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1994-071A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1994-071A"
+    },
+    "massKg": {
+      "value": 1250,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1994-071A"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "1994-11-03T00:00:00Z",
+      "to": "2027-02-28T12:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1994-11-02T12:00:00Z",
+          "2027-02-28T12:00:00Z"
+        ]
+      ]
+    }
+  }
+}

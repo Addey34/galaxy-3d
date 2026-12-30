@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "spirit",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Spirit",
+    "fr": "Spirit",
+    "es": "Spirit",
+    "pt-BR": "Spirit"
+  },
+  "description": {
+    "en": "The first of two twin rovers, it reached Gusev crater on 4 January 2004. Built for three months, it kept going until March 2010. The path shown is the journey, up to the landing.",
+    "fr": "Le premier de deux rovers jumeaux, arrivé dans le cratère Gusev le 4 janvier 2004. Prévu pour trois mois, il a tenu jusqu’en mars 2010. La route montrée est celle du voyage, jusqu’à l’atterrissage.",
+    "es": "El primero de dos róveres gemelos, llegado al cráter Gusev el 4 de enero de 2004. Previsto para tres meses, resistió hasta marzo de 2010. La ruta mostrada es la del viaje, hasta el aterrizaje.",
+    "pt-BR": "O primeiro de dois rovers gêmeos, chegou à cratera Gusev em 4 de janeiro de 2004. Previsto para três meses, resistiu até março de 2010. A rota mostrada é a da viagem, até o pouso."
+  },
+  "launchDate": "2003-06-10",
+  "color": "0xffa94d",
+  "identifiers": {
+    "naif": -254
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-027A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-027A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-027A"
+    },
+    "massKg": {
+      "value": 1063,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -254: \"Total = 1063 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2003-06-11T05:00:00Z",
+          "2004-01-04T05:00:00Z"
+        ]
+      ]
+    }
+  }
+}

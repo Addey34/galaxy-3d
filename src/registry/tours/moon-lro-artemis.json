@@ -82,7 +82,7 @@
     {
       "kind": "jumpToDate",
       "date": {
-        "$date": "2022-11-28T18:40:00Z"
+        "$date": "2022-11-28T21:00:00Z"
       }
     },
     {
@@ -94,10 +94,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "28 November 2022. Artemis I, the first flight of the Orion capsule to the Moon, with nobody on board. Here it is at its farthest: 438,666 km from the centre of the Earth, well beyond the Moon. The camera looks at the Earth from that direction, but from nearer.",
-        "fr": "28 novembre 2022. Artemis I, le premier vol de la capsule Orion vers la Lune, sans personne à bord. La voici au plus loin : à 438 666 km du centre de la Terre, bien au-delà de la Lune. La caméra regarde la Terre depuis cette direction, mais de plus près.",
-        "es": "28 de noviembre de 2022. Artemis I, el primer vuelo de la cápsula Orion hacia la Luna, sin nadie a bordo. Aquí está en su punto más lejano: a 438 666 km del centro de la Tierra, bastante más allá de la Luna. La cámara mira la Tierra desde esa dirección, pero de más cerca.",
-        "pt-BR": "28 de novembro de 2022. Artemis I, o primeiro voo da cápsula Orion até a Lua, sem ninguém a bordo. Aqui ela está no ponto mais distante: a 438 666 km do centro da Terra, bem além da Lua. A câmera olha a Terra dessa direção, mas de mais perto."
+        "en": "28 November 2022. Artemis I, the first flight of the Orion capsule to the Moon, with nobody on board. Here it is at its farthest: 438,600 km from the centre of the Earth, well beyond the Moon. The camera looks at the Earth from that direction, but from nearer.",
+        "fr": "28 novembre 2022. Artemis I, le premier vol de la capsule Orion vers la Lune, sans personne à bord. La voici au plus loin : à 438 600 km du centre de la Terre, bien au-delà de la Lune. La caméra regarde la Terre depuis cette direction, mais de plus près.",
+        "es": "28 de noviembre de 2022. Artemis I, el primer vuelo de la cápsula Orion hacia la Luna, sin nadie a bordo. Aquí está en su punto más lejano: a 438 600 km del centro de la Tierra, bastante más allá de la Luna. La cámara mira la Tierra desde esa dirección, pero de más cerca.",
+        "pt-BR": "28 de novembro de 2022. Artemis I, o primeiro voo da cápsula Orion até a Lua, sem ninguém a bordo. Aqui ela está no ponto mais distante: a 438 600 km do centro da Terra, bem além da Lua. A câmera olha a Terra dessa direção, mas de mais perto."
       }
     },
     {

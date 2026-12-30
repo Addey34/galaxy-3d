@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "herschel",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Herschel",
+    "fr": "Herschel",
+    "es": "Herschel",
+    "pt-BR": "Herschel"
+  },
+  "description": {
+    "en": "ESA’s infrared telescope, launched in May 2009 with Planck. It worked until the helium that kept it cold ran out, on 29 April 2013, and now drifts around the Sun.",
+    "fr": "Le télescope infrarouge de l’ESA, lancé en mai 2009 avec Planck. Il a travaillé jusqu’à l’épuisement de l’hélium qui le gardait au froid, le 29 avril 2013, et dérive désormais autour du Soleil.",
+    "es": "El telescopio infrarrojo de la ESA, lanzado en mayo de 2009 con Planck. Trabajó hasta que se agotó el helio que lo mantenía frío, el 29 de abril de 2013, y ahora deriva alrededor del Sol.",
+    "pt-BR": "O telescópio infravermelho da ESA, lançado em maio de 2009 com o Planck. Trabalhou até se esgotar o hélio que o mantinha frio, em 29 de abril de 2013, e agora vaga em torno do Sol."
+  },
+  "launchDate": "2009-05-14",
+  "color": "0xd06a6a",
+  "identifiers": {
+    "naif": -486
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -486: \"Launch (Ariane-5ECA)= 2009-May-14\""
+    },
+    "launchVehicle": {
+      "value": "Ariane-5ECA",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -486: \"Launch (Ariane-5ECA)= 2009-May-14\""
+    },
+    "launchSite": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons notice, the source read for this spacecraft, does not name its launch site.",
+        "fr": "La notice de JPL Horizons, la source lue pour cet engin, ne nomme pas son site de lancement.",
+        "es": "La nota de JPL Horizons, la fuente leída para esta nave, no nombra su lugar de lanzamiento.",
+        "pt-BR": "A nota do JPL Horizons, a fonte lida para esta nave, não informa seu local de lançamento."
+      }
+    },
+    "massKg": {
+      "value": 3300,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -486: \"Launch Mass = 3300 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2009-05-16T00:00:00Z",
+      "to": "2013-03-17T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2009-05-15T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

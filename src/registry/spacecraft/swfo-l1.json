@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "swfo-l1",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "SWFO-L1",
+    "fr": "SWFO-L1",
+    "es": "SWFO-L1",
+    "pt-BR": "SWFO-L1"
+  },
+  "description": {
+    "en": "NOAA’s first satellite devoted entirely to space weather, launched in September 2025. From the balance point between the Earth and the Sun it watches the solar wind and the Sun’s eruptions without a break.",
+    "fr": "Le premier satellite de la NOAA entièrement consacré à la météo de l’espace, lancé en septembre 2025. Du point d’équilibre entre la Terre et le Soleil, il surveille sans relâche le vent solaire et les éruptions du Soleil.",
+    "es": "El primer satélite de la NOAA dedicado por completo a la meteorología espacial, lanzado en septiembre de 2025. Desde el punto de equilibrio entre la Tierra y el Sol vigila sin descanso el viento solar y las erupciones del Sol.",
+    "pt-BR": "O primeiro satélite da NOAA dedicado inteiramente à meteorologia espacial, lançado em setembro de 2025. Do ponto de equilíbrio entre a Terra e o Sol, vigia sem descanso o vento solar e as erupções do Sol."
+  },
+  "launchDate": "2025-09-24",
+  "color": "0xff7f50",
+  "identifiers": {
+    "naif": -231
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -231: \"Launched : 2025-Sep-24 11:30 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Falcon 9 Block 5",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -231: \"Launch vehicle : Falcon 9 Block 5\""
+    },
+    "launchSite": {
+      "value": "LC-39A, Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -231: \"Launch site : LC-39A, Cape Canaveral\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons notice, the source read for this spacecraft, does not give its mass.",
+        "fr": "La notice de JPL Horizons, la source lue pour cet engin, ne donne pas sa masse.",
+        "es": "La nota de JPL Horizons, la fuente leída para esta nave, no da su masa.",
+        "pt-BR": "A nota do JPL Horizons, a fonte lida para esta nave, não informa sua massa."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2025-09-26T00:00:00Z",
+      "to": "2028-05-19T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2025-09-25T00:00:00Z",
+          "2028-05-19T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

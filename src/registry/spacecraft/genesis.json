@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "genesis",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Genesis",
+    "fr": "Genesis",
+    "es": "Genesis",
+    "pt-BR": "Genesis"
+  },
+  "description": {
+    "en": "It gathered particles of the solar wind and sent them back to Earth in September 2004. The capsule’s parachute did not open and it crashed in the Utah desert, but the samples were studied all the same. The path shown is that of the main craft, now around the Sun.",
+    "fr": "Elle a recueilli des particules du vent solaire et les a renvoyées vers la Terre en septembre 2004. Le parachute de la capsule ne s’est pas ouvert et elle s’est écrasée dans le désert de l’Utah, mais les échantillons ont tout de même été étudiés. La route montrée est celle de l’engin principal, désormais autour du Soleil.",
+    "es": "Recogió partículas del viento solar y las envió a la Tierra en septiembre de 2004. El paracaídas de la cápsula no se abrió y se estrelló en el desierto de Utah, pero las muestras se estudiaron igualmente. La ruta mostrada es la de la nave principal, ahora alrededor del Sol.",
+    "pt-BR": "Recolheu partículas do vento solar e as enviou à Terra em setembro de 2004. O paraquedas da cápsula não se abriu e ela caiu no deserto de Utah, mas as amostras foram estudadas mesmo assim. A rota mostrada é a da nave principal, agora em torno do Sol."
+  },
+  "launchDate": "2001-08-08",
+  "color": "0xffb0a0",
+  "identifiers": {
+    "naif": -47
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-034A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7326",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-034A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-034A"
+    },
+    "massKg": {
+      "value": 494,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2001-034A"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2001-08-13T00:00:00Z",
+      "to": "2005-04-01T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2001-08-12T00:00:00Z",
+          "2020-01-02T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

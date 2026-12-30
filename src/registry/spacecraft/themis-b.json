@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "themis-b",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "THEMIS-B (ARTEMIS-P1)",
+    "fr": "THEMIS-B (ARTEMIS-P1)",
+    "es": "THEMIS-B (ARTEMIS-P1)",
+    "pt-BR": "THEMIS-B (ARTEMIS-P1)"
+  },
+  "description": {
+    "en": "One of five small satellites launched in February 2007 to study the auroras, given a second life around the Moon under the name ARTEMIS. It was the first to circle a balance point between the Earth and the Moon, in August 2010, then settled around the Moon in June 2011. The path shown starts there, in August 2010.",
+    "fr": "L’un des cinq petits satellites lancés en février 2007 pour étudier les aurores, rappelé pour une seconde vie autour de la Lune sous le nom d’ARTEMIS. Elle a été la première à tourner autour d’un point d’équilibre entre la Terre et la Lune, en août 2010, puis s’est installée autour de la Lune en juin 2011. La route montrée commence là, en août 2010.",
+    "es": "Uno de los cinco pequeños satélites lanzados en febrero de 2007 para estudiar las auroras, con una segunda vida alrededor de la Luna bajo el nombre de ARTEMIS. Fue la primera en girar alrededor de un punto de equilibrio entre la Tierra y la Luna, en agosto de 2010, y se instaló alrededor de la Luna en junio de 2011. La ruta mostrada empieza allí, en agosto de 2010.",
+    "pt-BR": "Um dos cinco pequenos satélites lançados em fevereiro de 2007 para estudar as auroras, com uma segunda vida em torno da Lua sob o nome de ARTEMIS. Foi a primeira a girar em torno de um ponto de equilíbrio entre a Terra e a Lua, em agosto de 2010, e depois se instalou em torno da Lua em junho de 2011. A rota mostrada começa ali, em agosto de 2010."
+  },
+  "launchDate": "2007-02-17",
+  "color": "0x7fb2ff",
+  "identifiers": {
+    "naif": -192
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -192: \"was launched 2007-Feb-17 23:01 UTC from Cape Canaveral (USA)\""
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925-10C",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -192: \"using a Delta II 7925-10C launch vehicle\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -192: \"from Cape Canaveral (USA)\""
+    },
+    "massKg": {
+      "value": 77,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -192: \"Dry mass : 77 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2010-08-26T00:00:00Z",
+      "to": "2010-08-30T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2010-08-31T00:00:00Z",
+      "to": "2027-01-20T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2010-08-26T00:00:00Z",
+          "2027-01-20T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

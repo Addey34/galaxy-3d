@@ -155,17 +155,22 @@ async function horizonsText(params, label) {
   if (OFFLINE)
     throw new Error(`--offline : réponse absente du cache (${label})`);
   let text = '';
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const response = await fetch(url);
-    text = await response.text();
+  let answered = false;
+  for (let attempt = 0; !answered && attempt < 5; attempt++) {
+    if (attempt > 0)
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+    const response = await fetch(url).catch(() => null);
+    text = (await response?.text().catch(() => '')) ?? '';
     // Une fin de couverture est une réponse, pas une panne : inutile d'insister.
-    if (
-      response.ok &&
-      (text.includes('$$SOE') || text.includes('No ephemeris for target'))
-    )
-      break;
-    await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt));
+    answered =
+      Boolean(response?.ok) &&
+      (text.includes('$$SOE') || text.includes('No ephemeris for target'));
   }
+  // Une page d'erreur ne se garde pas : relue au passage suivant, elle arrêterait la mesure pour toujours (Wind, 2026-12-30).
+  if (!answered)
+    throw new Error(
+      `Horizons ne répond pas (${label}) : ${text.slice(0, 300)}`
+    );
   apiCalls++;
   mkdirSync(CACHE_DIR, { recursive: true });
   writeFileSync(file, text);
@@ -382,6 +387,13 @@ const LUNAR_SPHERE_AU =
       catalogue.get('earth').realData.massKg,
     0.4
   );
+/**
+ * Les engins dont l'orbite autour de la Lune déborde de sa sphère à chaque tour : CAPSTONE (halo presque rectiligne, 73 000 km au plus loin, un
+ * tour par semaine) et THEMIS-B et C (points de Lagrange L1 et L2 en 2010-2011, 84 000 km). La sphère nue coupait la première en 209 morceaux.
+ * Élargie de 30 %, elle contient la boucle entière, et la phase est d'un seul tenant (mesuré le 2026-12-30).
+ */
+const WIDE_LUNAR_ORBITS = new Set(['capstone', 'themis-b', 'themis-c']);
+const lunarReach = (probe) => (WIDE_LUNAR_ORBITS.has(probe) ? 1.3 : 1);
 planets.push({
   name: 'moon',
   radiusKm: catalogue.get('moon').realData.radiusKm,
@@ -468,7 +480,8 @@ for (const probe of probes) {
       const pass = previous
         ? closestBetween(previous.rel, rel)
         : { distance: rel.length(), t: 1 };
-      const sphere = planet.sphereAU(p);
+      const sphere =
+        planet.sphereAU(p) * (planet.name === 'moon' ? lunarReach(probe) : 1);
       // Un échantillon DANS la sphère date la rencontre lui-même ; un passage vu seulement
       // entre deux échantillons, par l'instant du plus près sur leur segment.
       const jd =
@@ -479,7 +492,8 @@ for (const probe of probes) {
         planet.name === 'earth' &&
         sceneOfKm(row.km).distanceTo(
           service.getCentreAU('moon', dateOfUtJd(row.jd))
-        ) < LUNAR_SPHERE_AU;
+        ) <
+          LUNAR_SPHERE_AU * lunarReach(probe);
       if (pass.distance < sphere && !lunar) {
         // Deux passages séparés de moins de deux marges se mesurent ensemble.
         if (open !== null && jd - last > 2 * MARGIN_DAYS) close();
@@ -1209,55 +1223,70 @@ async function planPhase({
       dynamics.mu,
       dynamics.oblateness
     );
-    const jumps = readable
-      ? residuals.flatMap((km, k) =>
-          km > detailThresholdKm
-            ? [Number(((fineRows[k].jd + fineRows[k + 1].jd) / 2).toFixed(8))]
-            : []
-        )
-      : [];
-    for (const detailMinutes of DETAIL_STEPS_MINUTES) {
-      const every = detailMinutes / DETAIL_PROBE_MINUTES;
-      const alone = impulsesAlone(fineRows, every, jumps);
-      // Une sonde POSÉE suit la rotation du corps, pas une orbite : chaque minute y dépasse le
-      // seuil, et 3 200 « poussées » entreraient au manifeste, que tout le monde télécharge. Le
-      // pas seul doit alors tenir.
-      const kept = alone.length > MAX_DETAIL_IMPULSES ? [] : alone;
-      const anchors = decimateAroundImpulses(fineRows, every, kept);
-      if (anchors.length < 3) continue;
-      const out = new Float64Array(anchors.length * 6);
-      anchors.forEach((row, i) => out.set(row.state, i * 6));
-      enlist(detailName, {
-        manifest: {
-          file: 'simulation',
-          target: target.command,
-          center: enc.planet,
-          startJdTdb: anchors[0].jd,
-          stepDays: detailMinutes / 1440,
-          sampleCount: anchors.length,
-          segmentOf: enc.probe,
-          detail: true,
-          ...(kept.length ? { impulses: kept } : {}),
-        },
-        samples: out,
-        dynamics,
-      });
-      const local = measure(enc, dense, served);
-      console.log(
-        `    détail ${detailName} au pas de ${detailMinutes} min, ${kept.length} poussée(s) ` +
-          `(fond ${(found.backgroundP99Km * 1e6).toFixed(1)} mm au 99e centile) : ` +
-          `pire ${(local.errKm * 1000).toFixed(1)} m (${(local.share * 100).toFixed(2)} %) le ${dateOfUtJd(local.jd).toISOString().slice(0, 16)}`
-      );
-      if (local.share <= detailTarget)
-        return {
-          name: detailName,
-          from: fromIso,
-          to: toIso,
-          stepMinutes: detailMinutes,
-          bytes: anchors.length * 48,
-          ...(kept.length ? { impulses: kept } : {}),
-        };
-      service.bodies.delete(detailName);
+    /**
+     * Où tombe le saut dans sa minute : au milieu (une vraie poussée), sinon au tout début. Le JPL raccorde ses fichiers à une minute ronde de
+     * TDB, et la vérité, tirée en UT, se lit 7 à 9 s plus tard : compté au milieu, le raccord de Mars Orbiter Mission du 2014-09-27 à 01:41 TDB
+     * laissait ses 120 km d'écart à cette seule lecture (2026-12-30).
+     */
+    for (const place of [0.5, 0.05]) {
+      const jumps = readable
+        ? residuals.flatMap((km, k) =>
+            km > detailThresholdKm
+              ? [
+                  Number(
+                    (
+                      fineRows[k].jd +
+                      place * (fineRows[k + 1].jd - fineRows[k].jd)
+                    ).toFixed(8)
+                  ),
+                ]
+              : []
+          )
+        : [];
+      if (place !== 0.5 && jumps.length === 0) break;
+      for (const detailMinutes of DETAIL_STEPS_MINUTES) {
+        const every = detailMinutes / DETAIL_PROBE_MINUTES;
+        const alone = impulsesAlone(fineRows, every, jumps);
+        // Une sonde POSÉE suit la rotation du corps, pas une orbite : chaque minute y dépasse le
+        // seuil, et 3 200 « poussées » entreraient au manifeste, que tout le monde télécharge. Le
+        // pas seul doit alors tenir.
+        const kept = alone.length > MAX_DETAIL_IMPULSES ? [] : alone;
+        const anchors = decimateAroundImpulses(fineRows, every, kept);
+        if (anchors.length < 3) continue;
+        const out = new Float64Array(anchors.length * 6);
+        anchors.forEach((row, i) => out.set(row.state, i * 6));
+        enlist(detailName, {
+          manifest: {
+            file: 'simulation',
+            target: target.command,
+            center: enc.planet,
+            startJdTdb: anchors[0].jd,
+            stepDays: detailMinutes / 1440,
+            sampleCount: anchors.length,
+            segmentOf: enc.probe,
+            detail: true,
+            ...(kept.length ? { impulses: kept } : {}),
+          },
+          samples: out,
+          dynamics,
+        });
+        const local = measure(enc, dense, served);
+        console.log(
+          `    détail ${detailName} au pas de ${detailMinutes} min, ${kept.length} poussée(s) ` +
+            `(fond ${(found.backgroundP99Km * 1e6).toFixed(1)} mm au 99e centile) : ` +
+            `pire ${(local.errKm * 1000).toFixed(1)} m (${(local.share * 100).toFixed(2)} %) le ${dateOfUtJd(local.jd).toISOString().slice(0, 16)}`
+        );
+        if (local.share <= detailTarget)
+          return {
+            name: detailName,
+            from: fromIso,
+            to: toIso,
+            stepMinutes: detailMinutes,
+            bytes: anchors.length * 48,
+            ...(kept.length ? { impulses: kept } : {}),
+          };
+        service.bodies.delete(detailName);
+      }
     }
     detailCache.set(detailName + toIso, null);
     return null;
@@ -1369,7 +1398,12 @@ async function relativeTruth(target, center, fromJd, toJd) {
 
 const segments = [];
 
-for (const enc of encounters) {
+// La Lune d'abord : sa fenêtre se resserre à sa sphère en la mesurant, et les séjours terrestres en ont besoin (`lunarWindows`).
+const isLunar = (enc) => enc.planet === 'moon';
+for (const enc of [
+  ...encounters.filter(isLunar),
+  ...encounters.filter((enc) => !isLunar(enc)),
+]) {
   const target = targets[enc.probe];
   const planet = planets.find((p) => p.name === enc.planet);
   const long = enc.toJd - enc.fromJd > LONG_ENCOUNTER_DAYS + 2 * MARGIN_DAYS;
@@ -1488,9 +1522,30 @@ for (const enc of encounters) {
   );
   const helio = service.bodies.get(enc.probe);
   const baseline = (d) => service._samplePosition(helio, d);
+  // PRÈS DE LA LUNE, un segment TERRESTRE de la même sonde peut recouvrir le bord du passage : il la pose sur la Terre dessinée au
+  // barycentre, environ 4 700 km à côté, alors que la Lune est à sa vraie place (EQUULEUS, SLIM, Wind : 8 à 13 % d'écart, 2026-12-30).
+  // Un passage lunaire qui touche un séjour terrestre reçoit donc un segment sur TOUTE sa fenêtre, et le séjour terrestre ne compte pas ces
+  // heures. Les deux se lisent dans la détection, jamais dans les segments livrés : sinon le plan oscille d'une passe à l'autre.
+  // Un segment DÉBORDE de sa rencontre, d'une marge de 6 h puis d'un pas au plus : CAPSTONE entrait dans la sphère de la Lune 2 h 30 après la
+  // fin de sa rencontre terrestre, sous un segment terrestre qui durait encore 12 h (9 % d'écart).
+  const reach = 0.25 + Math.max(...SEGMENT_STEPS_MINUTES) / 1440;
+  const touching = (planet) =>
+    encounters.filter(
+      (o) =>
+        o.probe === enc.probe &&
+        o.planet === planet &&
+        o.fromJd - reach < enc.toJd &&
+        o.toJd + reach > enc.fromJd
+    );
+  const underEarth = enc.planet === 'moon' && touching('earth').length > 0;
+  const lunarWindows = enc.planet === 'earth' ? touching('moon') : [];
   const failing = samples.filter((sample) => {
+    if (underEarth) return true;
+    if (lunarWindows.some((w) => sample.jd >= w.fromJd && sample.jd <= w.toJd))
+      return false;
     const date = dateOfUtJd(sample.jd);
-    const planetPos = originAU(enc, date);
+    // La Terre DESSINÉE, et non `originAU`, qui regarde les segments lunaires livrés.
+    const planetPos = service.getCentreAU(enc.planet, date);
     const p = baseline(date);
     if (!planetPos || !p) return false;
     return (
@@ -1580,8 +1635,10 @@ for (const enc of encounters) {
       const name = segmentName(enc, closestIso);
       // Les détails DÉJÀ LIVRÉS de cette rencontre s'écartent pendant qu'on la replanifie : ils cachaient les défauts du pas grossier, qui
       // « tenait » alors seul, et la seconde passe les retirait du plan (les atterrissages sur Mars, Akatsuki, 2026-12-30).
-      const shippedDetails = [...service.bodies].filter(([key]) =>
-        key.startsWith(`${name}-`)
+      // Le segment livré du même nom s'écarte et REVIENT aussi : simuler sous son nom l'effaçait, et les passages lunaires suivants se
+      // jugeaient sans le segment terrestre qui les recouvre (EQUULEUS, Wind : « tenu » ici, 8 à 13 % à l'écran, 2026-12-30).
+      const shippedDetails = [...service.bodies].filter(
+        ([key]) => key === name || key.startsWith(`${name}-`)
       );
       for (const [key] of shippedDetails) service.bodies.delete(key);
       if (shippedDetails.length > 0) service._segmentIndex = null;
@@ -1869,11 +1926,17 @@ if (WRITE) {
       'NASA/JPL Horizons, CENTER 500@<planète>, ECLIPTIC J2000, VEC_CORR NONE, UT',
     maxShare: MAX_SHARE,
     segmentShare: SEGMENT_SHARE,
+    // Toutes les sondes RELEVÉES, y compris celles qui ne rencontrent aucune planète (Pioneer 6, ACE) : sans elles, le relevé partiel
+    // suivant croyait leur fichier non couvert et refusait d'écrire.
     files: Object.fromEntries(
-      [...new Set(records.map((e) => e.probe))].map((p) => [
-        p,
-        manifest.bodies[p].file,
-      ])
+      order
+        .filter(
+          (p) =>
+            manifest.bodies[p] &&
+            (!ONLY || ONLY.includes(p) || carried?.files[p] !== undefined)
+        )
+        .sort((a, b) => a.localeCompare(b))
+        .map((p) => [p, manifest.bodies[p].file])
     ),
     encounters: records,
   };

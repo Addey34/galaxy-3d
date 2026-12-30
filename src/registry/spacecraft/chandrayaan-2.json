@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "chandrayaan-2",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Chandrayaan-2",
+    "fr": "Chandrayaan-2",
+    "es": "Chandrayaan-2",
+    "pt-BR": "Chandrayaan-2"
+  },
+  "description": {
+    "en": "The orbiter of India’s second lunar mission, launched in July 2019. The lander it carried was lost during its descent; the orbiter has been circling the Moon ever since.",
+    "fr": "L’orbiteur de la deuxième mission lunaire de l’Inde, lancé en juillet 2019. L’atterrisseur qu’il portait s’est perdu pendant sa descente ; lui tourne toujours autour de la Lune.",
+    "es": "El orbitador de la segunda misión lunar de la India, lanzado en julio de 2019. El módulo de aterrizaje que llevaba se perdió durante el descenso; el orbitador sigue girando alrededor de la Luna.",
+    "pt-BR": "O orbitador da segunda missão lunar da Índia, lançado em julho de 2019. O módulo de pouso que levava se perdeu durante a descida; o orbitador continua girando em torno da Lua."
+  },
+  "launchDate": "2019-07-22",
+  "color": "0xffb35c",
+  "identifiers": {
+    "naif": -152
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -152: \"Chandrayaan-2 launched 2019-July-22 @ 09:13 UTC\""
+    },
+    "launchVehicle": {
+      "value": "GSLV-MK3",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -152: \"Launch vehicle was a GSLV-MK3\""
+    },
+    "launchSite": {
+      "value": "Satish Dhawan Space Centre on Sriharikota Island, India",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -152: \"from Satish Dhawan Space Centre on Sriharikota Island, India\""
+    },
+    "massKg": {
+      "value": 2379,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -152: \"Lunar orbital mass: 2379 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2019-07-23T00:00:00Z",
+      "to": "2019-08-20T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2019-08-21T00:00:00Z",
+      "to": "2027-01-20T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2019-07-23T00:00:00Z",
+          "2027-01-20T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

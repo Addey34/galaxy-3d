@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "mars-pathfinder",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Mars Pathfinder",
+    "fr": "Mars Pathfinder",
+    "es": "Mars Pathfinder",
+    "pt-BR": "Mars Pathfinder"
+  },
+  "description": {
+    "en": "It landed in Ares Vallis on 4 July 1997 and released Sojourner, the first rover to explore the surface of Mars. JPL publishes its path from February 1997: the one shown runs up to the landing.",
+    "fr": "Elle s’est posée dans Ares Vallis le 4 juillet 1997 et y a libéré Sojourner, le premier rover à explorer la surface de Mars. Le JPL publie sa route à partir de février 1997 : celle montrée va jusqu’à l’atterrissage.",
+    "es": "Se posó en Ares Vallis el 4 de julio de 1997 y soltó a Sojourner, el primer róver en explorar la superficie de Marte. El JPL publica su ruta desde febrero de 1997: la mostrada llega hasta el aterrizaje.",
+    "pt-BR": "Pousou em Ares Vallis em 4 de julho de 1997 e soltou o Sojourner, o primeiro rover a explorar a superfície de Marte. O JPL publica sua rota a partir de fevereiro de 1997: a mostrada vai até o pouso."
+  },
+  "launchDate": "1996-12-04",
+  "color": "0xff8f6b",
+  "identifiers": {
+    "naif": -530
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1996-068A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7925",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1996-068A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1996-068A"
+    },
+    "massKg": {
+      "value": 890,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -530: \"Wet mass (fueled) : 1,960 lbs (890 kg)\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1997-02-04T17:20:00Z",
+          "1997-07-04T17:20:00Z"
+        ]
+      ]
+    }
+  }
+}

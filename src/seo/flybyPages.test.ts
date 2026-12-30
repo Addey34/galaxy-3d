@@ -231,8 +231,12 @@ describe('le relevé des survols contre le plan des rencontres', () => {
       })
     );
     // Le plus lent : NEAR devant Éros le 1998-12-23, à 0,96 km/s, après sa mise à feu manquée.
+    // Devant la LUNE, qui n'avance qu'à 1 km/s autour de la Terre, un passage lointain est plus lent sans être un rendez-vous : Wind le
+    // 1997-10-25, à 0,84 km/s.
     for (const event of record.events)
-      expect(event.speedKmS, flybySlug(event)).toBeGreaterThan(0.9);
+      expect(event.speedKmS, flybySlug(event)).toBeGreaterThan(
+        event.body === 'moon' ? 0.8 : 0.9
+      );
   });
 
   it('refuse un relevé hors d’ordre, à chemin double ou sans méthode', () => {

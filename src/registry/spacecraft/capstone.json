@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "capstone",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "CAPSTONE",
+    "fr": "CAPSTONE",
+    "es": "CAPSTONE",
+    "pt-BR": "CAPSTONE"
+  },
+  "description": {
+    "en": "A 25-kilogram satellite sent ahead to try out the long looping orbit planned for the Gateway lunar station. It passes over one pole of the Moon at close range, then swings far out over the other.",
+    "fr": "Un satellite de 25 kilogrammes envoyé en éclaireur pour essayer la longue orbite en boucle prévue pour la station lunaire Gateway. Il passe au plus près d’un pôle de la Lune, puis s’éloigne loin au-dessus de l’autre.",
+    "es": "Un satélite de 25 kilogramos enviado como explorador para probar la larga órbita en bucle prevista para la estación lunar Gateway. Pasa muy cerca de un polo de la Luna y luego se aleja mucho por encima del otro.",
+    "pt-BR": "Um satélite de 25 quilogramas enviado como batedor para testar a longa órbita em laço prevista para a estação lunar Gateway. Passa bem perto de um polo da Lua e depois se afasta muito acima do outro."
+  },
+  "launchDate": "2022-06-28",
+  "color": "0xc7a6ff",
+  "identifiers": {
+    "naif": -1176
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1176: \"June 28, 2022, at 09:55:52 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Electron",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1176: \"on an Electron rocket (Rocket Lab)\""
+    },
+    "launchSite": {
+      "value": "Mahia Peninsula, New Zealand",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1176: \"Launched from Mahia Peninsula, New Zealand\""
+    },
+    "massKg": {
+      "value": 25,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1176: \"Launch mass : 25 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2022-06-30T00:00:00Z",
+      "to": "2022-11-12T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2022-11-13T00:00:00Z",
+      "to": "2026-08-14T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2022-06-29T00:00:00Z",
+          "2026-08-14T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

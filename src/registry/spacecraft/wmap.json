@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "wmap",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "WMAP",
+    "fr": "WMAP",
+    "es": "WMAP",
+    "pt-BR": "WMAP"
+  },
+  "description": {
+    "en": "From beyond the Earth, on the side away from the Sun, it mapped the oldest light in the universe. It put the age of the universe at 13.7 billion years. JPL publishes its path up to April 2009.",
+    "fr": "D’au-delà de la Terre, du côté opposé au Soleil, elle a cartographié la plus vieille lumière de l’univers. Elle a fixé l’âge de l’univers à 13,7 milliards d’années. Le JPL publie sa route jusqu’en avril 2009.",
+    "es": "Desde más allá de la Tierra, en el lado opuesto al Sol, cartografió la luz más antigua del universo. Fijó la edad del universo en 13,7 mil millones de años. El JPL publica su ruta hasta abril de 2009.",
+    "pt-BR": "De além da Terra, no lado oposto ao Sol, mapeou a luz mais antiga do universo. Fixou a idade do universo em 13,7 bilhões de anos. O JPL publica sua rota até abril de 2009."
+  },
+  "launchDate": "2001-06-30",
+  "color": "0x7d8cff",
+  "identifiers": {
+    "naif": -165
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-027A"
+    },
+    "launchVehicle": {
+      "value": "Med-Lite Delta II 7425-10",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -165: \"Launch vehicle : Med-Lite Delta II 7425-10\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2001-027A"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The sources read disagree: 830 kg for JPL Horizons, 840 kg for the NSSDCA. No figure is shown until one of them settles it.",
+        "fr": "Les sources lues se contredisent : 830 kg pour JPL Horizons, 840 kg pour le NSSDCA. Aucun chiffre n’est affiché tant que l’une ne tranche pas.",
+        "es": "Las fuentes leídas se contradicen: 830 kg para JPL Horizons, 840 kg para el NSSDCA. No se muestra ninguna cifra mientras una no lo aclare.",
+        "pt-BR": "As fontes lidas se contradizem: 830 kg para o JPL Horizons, 840 kg para o NSSDCA. Nenhuma cifra é exibida enquanto uma delas não resolver a questão."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2001-07-02T00:00:00Z",
+      "to": "2009-04-07T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2001-07-01T00:00:00Z",
+          "2009-04-07T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

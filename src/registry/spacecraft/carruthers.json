@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "carruthers",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Carruthers Geocorona Observatory",
+    "fr": "Carruthers Geocorona Observatory",
+    "es": "Carruthers Geocorona Observatory",
+    "pt-BR": "Carruthers Geocorona Observatory"
+  },
+  "description": {
+    "en": "A small NASA observatory launched in September 2025 to photograph, in ultraviolet, the faint halo of hydrogen that surrounds the Earth far beyond its atmosphere.",
+    "fr": "Un petit observatoire de la NASA lancé en septembre 2025 pour photographier, en ultraviolet, le faible halo d’hydrogène qui entoure la Terre bien au-delà de son atmosphère.",
+    "es": "Un pequeño observatorio de la NASA lanzado en septiembre de 2025 para fotografiar, en ultravioleta, el tenue halo de hidrógeno que rodea la Tierra mucho más allá de su atmósfera.",
+    "pt-BR": "Um pequeno observatório da NASA lançado em setembro de 2025 para fotografar, em ultravioleta, o tênue halo de hidrogênio que envolve a Terra muito além de sua atmosfera."
+  },
+  "launchDate": "2025-09-24",
+  "color": "0xbfa8ff",
+  "identifiers": {
+    "naif": -171
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -171: \"Launched 2025-Sep-24 @ 11:30 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Falcon 9",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -171: \"on a Falcon 9 along with IMAP and SWFO-L1 spacecraft\""
+    },
+    "launchSite": {
+      "value": "Kennedy Space Center (USA) LC-39A",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -171: \"from Kennedy Space Center (USA) LC-39A\""
+    },
+    "massKg": {
+      "value": 240,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -171: \"Dry mass : 240 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2025-09-26T00:00:00Z",
+      "to": "2028-01-26T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2025-09-25T00:00:00Z",
+          "2028-03-19T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}
