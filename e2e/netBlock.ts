@@ -32,4 +32,7 @@ export async function blockExternalNetwork(page: Page): Promise<void> {
   // ne dépende ni du réseau ni de la disponibilité de Trek. Sans cette ligne, descendre vers
   // la Lune dans n'importe quel autre spec émettrait de vraies requêtes.
   await page.route('**trek.nasa.gov/**', (route) => route.abort());
+  // Les images régionales de la France et des États-Unis, demandées en approchant du sol.
+  await page.route('**data.geopf.fr/**', (route) => route.abort());
+  await page.route('**basemap.nationalmap.gov/**', (route) => route.abort());
 }
