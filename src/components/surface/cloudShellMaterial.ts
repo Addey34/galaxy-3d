@@ -4,6 +4,7 @@ import { REALTIME_CLOUDS_SETTINGS } from '@/config/engine';
 import {
   bindRealCloudsUniforms,
   chainOnBeforeCompile,
+  cloudDim,
   createShadowAwareStandardMaterial,
   LAYER_TERMINATOR_WRAP,
   REAL_CLOUDS_PARS_GLSL,
@@ -147,6 +148,26 @@ export const cloudNearUniforms = {
 
 /** Opacité finale de la couche mondiale (`REALTIME_CLOUDS_SETTINGS.opacity`), que le carreau remet à 1 après son fondu. */
 const cloudOpacity = { value: REALTIME_CLOUDS_SETTINGS.opacity };
+
+/**
+ * Estompe les nuages régionaux comme la couche mondiale quand une carte du sol est allumée (`cloudDim`), et
+ * leur rend leur force à mesure que la caméra passe SOUS la sphère de cette carte (`overlayKm`), où elle ne se
+ * voit plus : sans quoi le ciel d'une ville resterait pâle pour une carte invisible.
+ */
+export function setRegionalCloudDim(
+  altitudeKm: number,
+  overlayKm: number
+): void {
+  const seen = THREE.MathUtils.clamp(
+    (altitudeKm - overlayKm) / overlayKm,
+    0,
+    1
+  );
+  cloudOpacity.value =
+    REALTIME_CLOUDS_SETTINGS.opacity * (1 - (1 - cloudDim.value) * seen);
+}
+
+export const regionalCloudOpacity = (): number => cloudOpacity.value;
 
 /** L'UV de la carte mondiale pour l'UV d'un carreau : `u_global = u0 + u * du`, de même pour v. */
 export function tileOceanTransform(

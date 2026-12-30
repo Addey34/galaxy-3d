@@ -377,6 +377,13 @@ const EARTH_OCEAN_ROUGHNESS_GLSL = `
         }`;
 const REAL_CLOUDS_UNIFORM_KEY = '__realCloudsUniforms';
 
+/**
+ * Atténuation des nuages voulue par une carte du sol (1 = nuages entiers). Partagée entre la couche mondiale
+ * et les carreaux régionaux : sans elle, les nuages reprenaient toute leur force à l'approche, par-dessus la
+ * carte de température ou de neige (vu le 2026-12-30).
+ */
+export const cloudDim = { value: 1 };
+
 export interface RealCloudsUniforms {
   enabled: { value: number };
   lumLow: { value: number };

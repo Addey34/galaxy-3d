@@ -56,15 +56,20 @@ export const PRESET_KINDS = [
  * `e2e/displayPresets.spec.ts` les confronte aux cases du panneau.
  */
 export const PRESET_WEATHER_LAYERS = [
+  'aurora',
   'clouds',
   'clouds-model',
+  'fires',
   'humidity-model',
   'precip',
   'precip-model',
   'pressure-model',
+  'sea-ice',
   'sea-temperature',
+  'snow',
   'thermal',
   'thermal-model',
+  'vegetation',
   'wind',
 ] as const;
 

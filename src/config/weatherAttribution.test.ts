@@ -9,6 +9,12 @@ import {
   GIBS_MODIS_TERRA_LAYER,
   GIBS_SST_LAYER,
 } from '@/core/gibsClouds';
+import {
+  FIRE_PRODUCTS,
+  SEA_ICE_PRODUCTS,
+  SNOW_PRODUCTS,
+  VEGETATION_PRODUCTS,
+} from '@/core/earthSurfaceSources';
 import { IMERG_DAILY_LAYER, IMERG_LAYER } from '@/core/gibsPrecip';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -82,7 +88,35 @@ describe('citations des produits du panneau Météo', () => {
     ],
     [GIBS_LST_LAYER]: ['10.5067/AP1B0BA5PD2K'],
     [GIBS_SST_LAYER]: ['10.5067/GHGMR-4FJ04'],
+    // Lus le 2026-12-30 dans les mêmes fiches.
+    MODIS_Terra_L3_NDVI_Monthly: ['10.5067/MODIS/MOD13A3.061'],
+    MODIS_Aqua_L3_NDVI_Monthly: ['10.5067/MODIS/MYD13A3.061'],
+    VIIRS_NOAA20_L3_NDVI_Monthly: ['10.5067/VIIRS/VJ113A3.002'],
+    MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct: [
+      '10.5067/MODIS/MOD10CM.061',
+    ],
+    MODIS_Aqua_L3_Snow_Cover_Monthly_Average_Pct: ['10.5067/MODIS/MYD10CM.061'],
+    GHRSST_L4_MUR_Sea_Ice_Concentration: ['10.5067/GHGMR-4FJ04'],
+    VIIRS_NOAA20_Thermal_Anomalies_375m_All: [
+      '10.5067/FIRMS/VIIRS/VJ114IMGT_NRT.002',
+    ],
+    MODIS_Combined_Thermal_Anomalies_All: [
+      '10.5067/MODIS/MOD14.NRT.061',
+      '10.5067/MODIS/MOD14.061',
+      '10.5067/MODIS/MYD14.NRT.061',
+      '10.5067/MODIS/MYD14.061',
+    ],
   };
+
+  it('couvre chaque image du sol et des mers que le code demande', () => {
+    for (const { layer } of [
+      ...VEGETATION_PRODUCTS,
+      ...SNOW_PRODUCTS,
+      ...SEA_ICE_PRODUCTS,
+      ...FIRE_PRODUCTS,
+    ])
+      expect(Object.keys(DOIS)).toContain(layer);
+  });
 
   it.each(Object.entries(DOIS))('%s porte ses DOI', (layer, dois) => {
     expect(layer.length).toBeGreaterThan(0);

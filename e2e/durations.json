@@ -50,6 +50,7 @@
     "e2e/earthEvents.spec.ts": 134,
     "e2e/earthEventsLauncher.spec.ts": 580,
     "e2e/earthNames.spec.ts": 79,
+    "e2e/earthSurfaceLayers.spec.ts": 120,
     "e2e/eclipseLanding.spec.ts": 64,
     "e2e/educApproach.spec.ts": 38,
     "e2e/ephemerisDegraded.spec.ts": 82,
@@ -168,6 +169,7 @@
     "e2e/wind.spec.ts": 81
   },
   "estimated": [
+    "e2e/earthSurfaceLayers.spec.ts",
     "e2e/lateWorlds.spec.ts",
     "e2e/neverSeen.spec.ts"
   ]

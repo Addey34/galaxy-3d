@@ -340,7 +340,8 @@
           "type": "string",
           "enum": [
             "measurement",
-            "report"
+            "report",
+            "forecastModel"
           ]
         }
       },

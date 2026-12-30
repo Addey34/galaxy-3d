@@ -21,7 +21,10 @@ import {
   magnificationHoldUniform,
   nextMagnificationHold,
 } from '@/core/dataMagnification';
-import { cloudNearUniforms } from '@/components/surface/cloudShellMaterial';
+import {
+  cloudNearUniforms,
+  setRegionalCloudDim,
+} from '@/components/surface/cloudShellMaterial';
 
 // Les nuages de près (GAL-EARTH-ATMOSPHERE-002) : `?cloud-near=0` rend la règle d'effacement (mesure A/B).
 cloudNearUniforms.uCloudNear.value =
@@ -244,6 +247,10 @@ export function createCloudShell(options: {
       // La coque descend vers une altitude réaliste quand la caméra approche (`core/cloudShellAltitude`).
       const cameraAltitudeKm = (distanceInRadii - 1) * radiusKm;
       host.setShellScale(cloudShellScale(cameraAltitudeKm, radiusKm, scale));
+      setRegionalCloudDim(
+        cameraAltitudeKm,
+        ((LAYER_RADIUS_SCALE['thermal'] ?? 1.013) - 1) * radiusKm
+      );
       engine.attach(host, tileset, radiusKm * scale, null);
       engine.update(camera, viewportHeightPx);
       const state = engine.state;

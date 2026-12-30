@@ -56,6 +56,10 @@ export const SERVICE_ACCESS: Readonly<
     access: 'public-tiles',
     why: 'Flux public d’événements de la NASA (EONET), seulement si la couche est active.',
   },
+  'services.swpc.noaa.gov': {
+    access: 'public-tiles',
+    why: 'Dernière prévision publique des aurores de la NOAA (SWPC), sans clé, une lecture toutes les cinq minutes, seulement si la couche est active et la scène proche du présent.',
+  },
   'api.open-meteo.com': {
     access: 'quota-fallback',
     why: 'Repli des couches de modèle quand le service de données ne répond pas : quota par IP.',

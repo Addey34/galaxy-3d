@@ -8314,6 +8314,54 @@ Gardes : `src/core/layerSource.test.ts` (jour, recul, borne basse, scène future
 (fichier contre liste, unités), `e2e/seaTemperature.spec.ts` (le bon jour demandé, le badge
 « analysed », la légende de 0 à 32 °C ; falsifié en déclarant une mesure : « observed »).
 
+### Le sol, les glaces, les feux et les aurores du jour de la scène (lot 7, 2026-12-30)
+
+Cinq couches de plus, toutes éteintes au départ, toutes dans le morceau des couches satellite : rien
+n'est téléchargé avant un clic. Quatre viennent de GIBS (`core/earthSurfaceSources.ts`, seule liste des
+produits et de leurs dates de début) :
+
+- **Végétation** (NDVI) et **neige** : des produits MENSUELS. Le même mois est demandé à chaque
+  satellite avant de reculer d'un mois : un autre satellite au bon mois vaut mieux que le bon satellite
+  au mauvais mois. Le mois entier est l'intervalle décrit, donc le badge ne signale pas d'écart à une
+  scène du 10.
+- **Banquise** : analyse quotidienne GHRSST MUR, catégorie « analysé », pas « observé ».
+- **Feux** : points chauds de VIIRS NOAA-20, puis des deux MODIS avant 2020. L'image fait 4 096 px
+  (2 048 sur un petit appareil) parce qu'à 2 048 un point couvrait deux fois plus de pays.
+
+**Une part se lit dans l'opacité.** La NASA peint la neige et la banquise avec des rampes de couleur
+faites pour une carte plane. `core/gibsShares.ts` relit chaque couleur dans la palette publiée
+(`config/gibsShares.json`, écrit par `pnpm gibs:colormap`) et repeint la part, 0 à 100 %, comme opacité
+d'une seule teinte. Une couleur absente de la palette devient transparente, jamais une valeur devinée.
+La lecture se fait par tranches de 64 lignes (`ui/shareTexture.ts`) pour ne pas bloquer une image.
+
+**Où elles se dessinent.** Chaque couche a sa propre sphère (`CelestialObject.addOverlayLayer`), qui
+partage la géométrie de la couche `thermal`, donc les quatre se superposent. Elles passent APRÈS les
+tuiles de nuages régionaux (`DATA_OVERLAY_ORDER`), et les nuages pâlissent tant qu'une carte du sol est
+allumée, puis retrouvent leur force sous la sphère des données. Une couche éteinte ne télécharge plus
+rien quand la date change (`isPaused` de `ui/datedTextureLayer.ts`).
+
+**Les aurores** (`core/aurora.ts`, `components/celestial/AuroraShell.ts`, `ui/auroraLayer.ts`) lisent la
+prévision OVATION de la NOAA, une grille mondiale d'un degré portant à 30 à 90 minutes. Seule la
+dernière est publiée : à plus de 90 minutes de l'instant prévu, la couche ne montre rien et son badge
+dit « indisponible », et loin du présent elle ne demande même pas le fichier.
+
+- Ce que la donnée dit : où, et avec quelle intensité. Ce que Galaxy dessine : la couleur et la hauteur
+  (vert dès 120 km, rouge au-dessus de 300 km, d'après le tutoriel de la NOAA). La note de la couche
+  l'écrit. Ni rideau, ni rayon, ni mouvement : la grille n'en contient pas.
+- L'éclat est un choix de dessin (`AURORA_GAIN`), pas une luminance mesurée. Il s'éteint entre 12 et
+  6 degrés de Soleil sous l'horizon.
+- Vue de l'orbite, l'aurore passe devant les nuages ; vue du sol, derrière. Le rang de dessin suit l'œil.
+- La grille commence à Greenwich et la carte de la Terre à 180 degrés : le décalage d'un demi-tour est
+  dans le shader, et la coque a les mêmes axes que la sphère du sol (testé contre `SphereGeometry`).
+
+**À-coup à l'allumage, mesuré le 2026-12-30** sur le build, 1280 x 800, carte graphique réelle, trois
+passages par couche : la plus longue image dure 20 à 48 ms selon la couche, contre 18 à 20 ms au repos.
+L'idée d'un seul programme pour toutes les couches n'a donc plus d'objet.
+
+Gardes : `src/core/earthSurfaceSources.test.ts`, `src/core/gibsShares.test.ts`,
+`src/core/aurora.test.ts`, `src/components/celestial/AuroraShell.test.ts`,
+`src/config/weatherAttribution.test.ts` (un DOI par image demandée), `e2e/earthSurfaceLayers.spec.ts`.
+
 ## Les préréglages d'affichage (lot 59, 2026-10-19)
 
 Un préréglage règle d'un coup le tableau « Dans la scène » des Réglages (étiquette, objet, orbite

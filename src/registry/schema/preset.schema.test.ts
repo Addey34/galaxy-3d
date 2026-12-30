@@ -99,7 +99,7 @@ describe('météo et champ de petits corps (lot 61)', () => {
   });
 
   it('refuse une couche inconnue, une couche des deux côtés et un bloc vide', () => {
-    expect(withBlock({ weather: { on: ['aurora'] } })).toBe(false);
+    expect(withBlock({ weather: { on: ['lightning'] } })).toBe(false);
     expect(withBlock({ weather: { on: ['wind'], off: ['wind'] } })).toBe(false);
     expect(withBlock({ weather: {} })).toBe(false);
     expect(withBlock({ field: {} })).toBe(false);

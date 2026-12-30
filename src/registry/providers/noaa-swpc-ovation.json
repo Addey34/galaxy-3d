@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "noaa-swpc-ovation",
+  "role": "event-source",
+  "publisher": "NOAA Space Weather Prediction Center",
+  "title": "Aurora 30-Minute Forecast (OVATION model)",
+  "url": "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast",
+  "kind": "forecastModel",
+  "host": "services.swpc.noaa.gov",
+  "license": "other",
+  "rights": "public-domain",
+  "licenseUrl": "https://www.weather.gov/disclaimer",
+  "attribution": "NOAA / National Weather Service, Space Weather Prediction Center",
+  "accessed": "2026-12-30",
+  "extent": {
+    "temporal": {
+      "interval": [["2026-12-30T00:00:00Z", null]]
+    }
+  },
+  "use": {
+    "en": "Forecast intensity of the aurora on a one-degree grid, for the optional “Aurora right now” layer: read from services.swpc.noaa.gov every five minutes while the layer is on and the scene is close to the present, never otherwise.",
+    "fr": "Intensité prévue de l’aurore sur une grille d’un degré, pour la couche optionnelle « Aurores du moment » : lue sur services.swpc.noaa.gov toutes les cinq minutes tant que la couche est allumée et que la scène est proche du présent, jamais sinon.",
+    "es": "Intensidad prevista de la aurora en una cuadrícula de un grado, para la capa opcional «Auroras del momento»: leída en services.swpc.noaa.gov cada cinco minutos mientras la capa está activada y la escena está cerca del presente, nunca en otro caso.",
+    "pt-BR": "Intensidade prevista da aurora em uma grade de um grau, para a camada opcional “Auroras do momento”: lida em services.swpc.noaa.gov a cada cinco minutos enquanto a camada está ligada e a cena está perto do presente, nunca em outro caso."
+  },
+  "terms": {
+    "en": "Information from the National Weather Service is in the public domain unless noted otherwise; it may not be presented as official once modified, nor used to imply an endorsement by NOAA. Galaxy chooses the colours and heights and is not affiliated with NOAA. Only the latest forecast is published, without an archive. Model: Newell et al. (2009), doi:10.1029/2009JA014326. Read at the source on 2026-12-30.",
+    "fr": "Les informations du National Weather Service sont dans le domaine public sauf mention contraire ; elles ne peuvent pas être présentées comme officielles une fois modifiées, ni servir à laisser croire à un soutien de la NOAA. Galaxy choisit les couleurs et les hauteurs et n’est pas affilié à la NOAA. Seule la dernière prévision est publiée, sans archive. Modèle : Newell et al. (2009), doi:10.1029/2009JA014326. Conditions lues à la source le 2026-12-30.",
+    "es": "La información del National Weather Service es de dominio público salvo indicación contraria; no puede presentarse como oficial una vez modificada, ni usarse para sugerir un respaldo de la NOAA. Galaxy elige los colores y las alturas y no está afiliado a la NOAA. Solo se publica la última previsión, sin archivo. Modelo: Newell et al. (2009), doi:10.1029/2009JA014326. Condiciones leídas en la fuente el 2026-12-30.",
+    "pt-BR": "As informações do National Weather Service estão em domínio público salvo indicação em contrário; não podem ser apresentadas como oficiais depois de modificadas, nem usadas para sugerir um apoio da NOAA. O Galaxy escolhe as cores e as alturas e não é afiliado à NOAA. Somente a previsão mais recente é publicada, sem arquivo. Modelo: Newell et al. (2009), doi:10.1029/2009JA014326. Condições lidas na fonte em 2026-12-30."
+  }
+}

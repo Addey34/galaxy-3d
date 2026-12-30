@@ -22,6 +22,7 @@ import type {
 
 import usgsEarthquakeCatalog from './usgs-earthquake-catalog.json';
 import nasaEonet from './nasa-eonet.json';
+import noaaSwpcOvation from './noaa-swpc-ovation.json';
 import nasaTrek from './nasa-trek.json';
 import nasaGibs from './nasa-gibs.json';
 import eoxCloudless from './eox-cloudless.json';
@@ -52,6 +53,7 @@ const asEventSource = <
 export const EVENT_PROVIDERS = {
   'usgs-earthquake-catalog': asEventSource(usgsEarthquakeCatalog),
   'nasa-eonet': asEventSource(nasaEonet),
+  'noaa-swpc-ovation': asEventSource(noaaSwpcOvation),
 };
 
 /** Même règle pour les services de TUILES. Leur hôte doit aussi figurer dans `img-src`. */

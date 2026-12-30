@@ -16,6 +16,8 @@ const fakeApi = (): PublicAPI =>
     sceneSystem: {
       getBody: () => ({
         getLayerDiagnostics: () => ({ exists: false, visible: false }),
+        addOverlayLayer: () => undefined,
+        setLayerVisible: () => undefined,
       }),
     },
     animationSystem: { onFrame: () => () => undefined },

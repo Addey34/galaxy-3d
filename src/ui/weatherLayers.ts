@@ -12,6 +12,7 @@
  */
 import { onUnitSystemChange } from '@/core/units';
 import { t, onLocaleChange } from '@/i18n';
+import type { MessageKey } from '@/i18n/dict-en';
 
 /** Une borne de légende : fonction relue, texte rendu, ou clé du dictionnaire. */
 function boundText(
@@ -67,6 +68,24 @@ export interface WeatherLayersApi {
    */
   onChange(listener: () => void): void;
 }
+
+/** Les cartes satellite du sol et de la mer, que les nuages cacheraient. */
+const GROUND_MAPS = [
+  'thermal',
+  'sea-temperature',
+  'vegetation',
+  'snow',
+  'sea-ice',
+  'fires',
+];
+
+/** Un titre au-dessus de la première couche de chaque famille : à quinze lignes, la liste nue ne se lit plus. */
+const HEADINGS: Readonly<Record<string, MessageKey>> = {
+  clouds: 'weather.group.sky',
+  thermal: 'weather.group.air',
+  vegetation: 'weather.group.ground',
+  aurora: 'weather.group.space',
+};
 
 const NO_WEATHER: WeatherLayersApi = {
   list: () => [],
@@ -204,15 +223,15 @@ export function setupWeatherLayers(
     if (changed) buildRows();
   };
 
-  // Interaction entre couches : quand l'overlay TEMPÉRATURE est actif, on estompe nuages et
-  // pluie (facteur DIM) pour que la donnée thermique reste lisible ; sinon on les restaure.
+  // Interaction entre couches : quand une carte du SOL ou de la mer est active, on estompe nuages et
+  // pluie (facteur DIM) pour qu'elle reste lisible ; sinon on les restaure.
   // Piloté ici (le panneau connaît l'état de tous les toggles). No-op si la Terre est absente
   // ou si la couche pluie/nuages n'existe pas.
   const earth = api.sceneSystem.getBody('earth');
   const DIM = 0.35;
   const applyThermalInteraction = (): void => {
     if (!earth) return;
-    const dim = state.get('thermal') ? DIM : 1;
+    const dim = GROUND_MAPS.some((id) => state.get(id)) ? DIM : 1;
     earth.setLayerOpacityScale('clouds', dim);
     earth.setLayerOpacityScale('precip', dim);
   };
@@ -244,6 +263,13 @@ export function setupWeatherLayers(
     controls.clear();
     bodyEl!.replaceChildren();
     for (const layer of layers) {
+      const headingKey = HEADINGS[layer.id];
+      if (headingKey) {
+        const heading = document.createElement('h3');
+        heading.className = 'wl-group';
+        heading.textContent = t(headingKey);
+        bodyEl!.append(heading);
+      }
       // Conteneur : la ligne (switch) + un détail (légende/texte) replié sous elle.
       const item = document.createElement('div');
       item.className = 'wl-item';
@@ -311,8 +337,8 @@ export function setupWeatherLayers(
         } else {
           layer.setVisible(false);
         }
-        // L'activation de la température estompe nuages/pluie (et inversement).
-        if (layer.id === 'thermal') applyThermalInteraction();
+        // Une carte du sol estompe nuages/pluie (et inversement).
+        applyThermalInteraction();
         syncDetail();
         syncLoading(layer.id);
         for (const listener of changeListeners) listener();

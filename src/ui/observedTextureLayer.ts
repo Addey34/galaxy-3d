@@ -29,6 +29,10 @@ export interface ObservedTextureLayerConfig {
   resolveSources: LayerSourceResolver;
   minTileBytes?: number;
   legendGradient?: WeatherLayerHandle['legendGradient'];
+  /** Chargeur propre à la couche (image à redécoder) ; défaut : l'image telle quelle. */
+  loadTexture?: (url: string, signal?: AbortSignal) => Promise<THREE.Texture>;
+  /** Images gardées en mémoire ; à baisser pour les grandes. */
+  maxCachedTextures?: number;
   apply: (earth: CelestialObject, texture: THREE.Texture) => void;
 }
 
@@ -54,6 +58,9 @@ export function setupObservedTextureLayer(
       enabled: true,
       resolveSources: config.resolveSources,
       minTileBytes: config.minTileBytes,
+      loadTexture: config.loadTexture,
+      maxCachedTextures: config.maxCachedTextures,
+      isPaused: () => !visible,
       onStateChange: (next) => {
         phase = next;
         loadState.push(next);

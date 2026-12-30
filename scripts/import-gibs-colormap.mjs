@@ -25,17 +25,27 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const VERSION = 'v1.3';
 const OUT = 'src/config/gibsColormap.json';
+/** Barèmes de PART (neige, banquise) gardés EN ENTIER : `core/gibsShares.ts` relit chaque couleur. */
+const OUT_SHARES = 'src/config/gibsShares.json';
 /** Nombre d'arrêts conservés : assez pour que le dégradé ne perde aucune inflexion visible. */
 const STOPS = 24;
 
-const declared = /GIBS_LEGEND_LAYERS[^=]*=\s*\[([^\]]*)\]/.exec(
-  readFileSync('src/core/gibsLegend.ts', 'utf8')
+/** La liste littérale `name` du module `file`, seule propriétaire de ses couches. */
+function declaredLayers(name, file) {
+  const declared = new RegExp(`${name}[^=]*=\\s*\\[([^\\]]*)\\]`).exec(
+    readFileSync(file, 'utf8')
+  );
+  const layers = declared
+    ? [...declared[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
+    : [];
+  if (layers.length === 0) throw new Error(`${name} illisible dans ${file}`);
+  return layers;
+}
+const LAYERS = declaredLayers('GIBS_LEGEND_LAYERS', 'src/core/gibsLegend.ts');
+const SHARE_LAYERS = declaredLayers(
+  'GIBS_SHARE_LAYERS',
+  'src/core/gibsShares.ts'
 );
-const LAYERS = declared
-  ? [...declared[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
-  : [];
-if (LAYERS.length === 0)
-  throw new Error('GIBS_LEGEND_LAYERS illisible dans src/core/gibsLegend.ts');
 
 // L'adresse d'une palette se LIT dans les capacités de sa couche : son nom n'est pas toujours
 // celui de la couche (`GHRSST_L4_MUR_Sea_Surface_Temperature` publie
@@ -60,19 +70,57 @@ function colormapUrl(layer) {
   return href;
 }
 
-async function readColormap(layer) {
+/**
+ * Le barème de valeurs d'une couche. Le fichier en contient plusieurs (« No Data », « Classifications »,
+ * et le vrai) : on prend celui qui n'est ni l'un ni l'autre, et on échoue si la forme change plutôt que
+ * d'écrire un dégradé vide. L'indice de végétation et la neige ne déclarent pas d'unité.
+ */
+async function valueBlock(layer) {
   const url = colormapUrl(layer);
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP ${response.status} : ${url}`);
   const xml = await response.text();
-
-  // Le fichier contient DEUX barèmes : « No Data » d'abord, puis le vrai. On prend celui qui
-  // déclare une unité, et on échoue si la forme change plutôt que d'écrire un dégradé vide.
-  const block = [
+  const blocks = [
     ...xml.matchAll(/<ColorMap ([^>]*)>([\s\S]*?)<\/ColorMap>/g),
-  ].find((m) => /units="/.test(m[1]));
-  if (!block) throw new Error(`${layer} : aucun barème avec unité`);
-  const units = /units="([^"]+)"/.exec(block[1])[1];
+  ].filter((m) => !/title="(No Data|Classifications)"/.test(m[1]));
+  if (blocks.length !== 1)
+    throw new Error(
+      `${layer} : ${blocks.length} barèmes de valeurs, attendu 1`
+    );
+  return { url, block: blocks[0] };
+}
+
+/** Le barème COMPLET d'une couche de part : une couleur, un pourcentage (borne basse de l'intervalle). */
+async function readShares(layer) {
+  const { url, block } = await valueBlock(layer);
+  const entries = [...block[2].matchAll(/<ColorMapEntry ([^>]*)\/>/g)]
+    .map((m) => m[1])
+    .filter((attrs) => !/nodata="true"|transparent="true"/.test(attrs))
+    .map((attrs) => {
+      const rgb = /rgb="(\d+),(\d+),(\d+)"/.exec(attrs);
+      const value = /value="\[(\d+)[\],]/.exec(attrs);
+      if (!rgb || !value)
+        throw new Error(`${layer} : entrée illisible : ${attrs}`);
+      return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3]), Number(value[1])];
+    });
+  const last = entries.at(-1)?.[3];
+  if (entries.length < 100 || last !== 100)
+    throw new Error(`${layer} : barème de part inattendu, finit à ${last}`);
+  if (new Set(entries.map((e) => e.slice(0, 3).join())).size !== entries.length)
+    throw new Error(`${layer} : une couleur vaut deux pourcentages`);
+  console.log(`${layer} : ${entries.length} parts`);
+  return {
+    generatedBy: 'scripts/import-gibs-colormap.mjs',
+    layer,
+    source: url,
+    retrieved: new Date().toISOString().slice(0, 10),
+    entries,
+  };
+}
+
+async function readColormap(layer) {
+  const { url, block } = await valueBlock(layer);
+  const units = /units="([^"]+)"/.exec(block[1])?.[1] ?? '';
 
   const entries = [...block[2].matchAll(/<ColorMapEntry ([^>]*)\/>/g)]
     .map((m) => m[1])
@@ -128,3 +176,13 @@ const out = {};
 for (const layer of LAYERS) out[layer] = await readColormap(layer);
 writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
 console.log(`écrit ${OUT} : ${LAYERS.length} barèmes`);
+
+const shares = {};
+for (const layer of SHARE_LAYERS) shares[layer] = await readShares(layer);
+// Une couleur par ligne : le barème se relit et se compare à l'œil.
+const compact = JSON.stringify(shares, null, 2).replace(
+  /\[\s+(\d+),\s+(\d+),\s+(\d+),\s+(\d+)\s+\]/g,
+  '[$1, $2, $3, $4]'
+);
+writeFileSync(OUT_SHARES, `${compact}\n`);
+console.log(`écrit ${OUT_SHARES} : ${SHARE_LAYERS.length} barèmes`);

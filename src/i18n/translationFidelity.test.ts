@@ -75,6 +75,7 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   // « Destinations » s’écrit pareil en anglais et en français (le menu des destinations de la VR).
   'webxr.menu.title': '« destinations » est le même mot en français',
   // Bornes de légende : un nombre et une unité du SI, rien à traduire.
+  'weather.vegetation.hi': '« dense » est le même mot en français',
   // « Transit » est aussi le terme français de la méthode de détection.
   'exo.method.transit': '« transit » est aussi le terme français',
   // « Messier » est le nom propre du catalogue (M 31) : il s’écrit pareil dans les quatre langues.
