@@ -513,6 +513,19 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.notable.diving': 'Descendiendo a {place}',
   'bi.notable.sources': 'Fuentes',
   'bi.notable.iau': 'Ficha de la UAI',
+  'bi.notable.night':
+    'Es de noche en este lugar en la fecha mostrada: el suelo queda oscuro.',
+  'bi.notable.morning': 'Ir a la próxima mañana aquí',
+  'bi.notable.polar':
+    'En esta estación el Sol apenas sale en este lugar: el suelo queda oscuro.',
+  'bi.landing.label': 'Lugares de aterrizaje',
+  'bi.landing.hint':
+    'Dónde se posaron las naves, por orden de fecha. Elija una para descender hasta ella. La nave en sí no está dibujada.',
+  'bi.landing.image':
+    'Aquí la imagen del suelo llega a {metres} m por píxel. La banda de la fuente indica su fecha, que no es la del aterrizaje.',
+  'bi.landing.noImage':
+    'No hay imagen fina en este punto exacto: lo que ve es el mapa general de este mundo.',
+  'bi.landing.position': 'Posición',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marsella',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

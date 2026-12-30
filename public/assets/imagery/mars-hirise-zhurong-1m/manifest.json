@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-zhurong-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_069665_2055_ESP_069731_2055/ESP_069665_2055_RED_C_01_ORTHO.tif",
+    "bytes": 76734136,
+    "sha256": "c3413d77f3ad5e07641f77e2f105433fb36dee9a351d2416b103e9de37cabed4",
+    "width": 7452,
+    "height": 15893,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_069665_2055_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 7452,
+    "productHeight": 15893,
+    "window": {
+      "west": 109.856096,
+      "east": 109.984989,
+      "south": 24.965571,
+      "north": 25.240463
+    },
+    "pixelsPerDegree": 57815.405702268625,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00001379324513450797,
+      "MINIMUM_LATITUDE": -0.000013853084830373064,
+      "EASTERNMOST_LONGITUDE": 0.0000131891027592701,
+      "WESTERNMOST_LONGITUDE": 0.000013677907119813426
+    }
+  },
+  "region": {
+    "bbox": [
+      109.6875,
+      24.609375,
+      110.390625,
+      25.3125
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.92426,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 94.24,
+      "regionMean": 101.962,
+      "samples": 773,
+      "correlation": 0.173,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 84664834,
+      "nullSamples": 33769802,
+      "meanReflectance": 102.02522285698925,
+      "maxReflectance": 260,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "9": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "10": {
+        "written": 2,
+        "skipped": 2,
+        "filled": 2
+      },
+      "11": {
+        "written": 9,
+        "skipped": 3,
+        "filled": 9
+      },
+      "12": {
+        "written": 22,
+        "skipped": 6,
+        "filled": 22
+      },
+      "13": {
+        "written": 71,
+        "skipped": 20,
+        "filled": 64
+      },
+      "14": {
+        "written": 245,
+        "skipped": 93,
+        "filled": 136
+      },
+      "15": {
+        "written": 909,
+        "skipped": 366,
+        "filled": 236
+      },
+      "16": {
+        "written": 3496,
+        "skipped": 1352,
+        "filled": 400
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 92,
+        "column": 412
+      },
+      {
+        "level": 16,
+        "row": 23673,
+        "column": 105580
+      }
+    ],
+    "provenance": {
+      "site": "Zhurong",
+      "imageStart": "2021-06-06T15:23:00Z",
+      "imageStop": "2021-06-06T15:23:05Z",
+      "incidenceDeg": 47.95,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "f5e3bf795319",
+  "tileCount": 4756,
+  "totalBytes": 24541638
+}

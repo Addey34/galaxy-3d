@@ -1,0 +1,179 @@
+{
+  "id": "moon-lroc-nac-change5-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE5_LOA/NAC_ROI_CHANGE5_LOA_E432N3091_5M.IMG",
+    "bytes": 579003960,
+    "sha256": "59503549b1791466acf03445d522333decfb8c9b6607597fa02b4a10273344dc",
+    "width": 11182,
+    "height": 12944,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_CHANGE5_LOA_E432N3091_5M",
+    "productVersion": "v1.3",
+    "productCreated": "2021-02-17T22:59:50",
+    "productWidth": 11182,
+    "productHeight": 12944,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 43.8,
+    "centerLongitude": 309,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.00002222014344965828,
+      "MINIMUM_LATITUDE": 0.000095206888715893,
+      "WESTERNMOST_LONGITUDE": -0.00002271752936167104,
+      "EASTERNMOST_LONGITUDE": -0.00018200050737959828
+    }
+  },
+  "region": {
+    "bbox": [
+      -52.3828125,
+      41.8359375,
+      -49.5703125,
+      44.296875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 941.38,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 45.85,
+      "regionMean": 0.0487053,
+      "samples": 603015,
+      "correlation": 0.284,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 121068926,
+      "nullSamples": 23670882,
+      "meanReflectance": 0.04870804606630855,
+      "maxReflectance": 0.17755895853042603,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 50,
+        "skipped": 6,
+        "filled": 26
+      },
+      "10": {
+        "written": 176,
+        "skipped": 19,
+        "filled": 52
+      },
+      "11": {
+        "written": 648,
+        "skipped": 102,
+        "filled": 108
+      },
+      "12": {
+        "written": 2464,
+        "skipped": 427,
+        "filled": 213
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 133,
+        "column": 366
+      },
+      {
+        "level": 12,
+        "row": 1067,
+        "column": 2935
+      }
+    ],
+    "provenance": {
+      "site": "Chang'e 5 landing site",
+      "incidence": "Low Sun",
+      "imageStart": "2020-12-02T07:04:10",
+      "imageStop": "2020-12-02T14:54:19",
+      "sigma0": 0.48,
+      "mapProjectionDtm": "SLDEM2015 [BARKERETAL2016]",
+      "radiusSource": "NAC_DTM_RIMASHARP2_E436N3097 [HENRIKSENETAL2016]",
+      "images": [
+        {
+          "id": "M1361531917L",
+          "incidenceDeg": 48,
+          "pixelScaleM": 1.18
+        },
+        {
+          "id": "M1361531917R",
+          "incidenceDeg": 48,
+          "pixelScaleM": 1.19
+        },
+        {
+          "id": "M1361538958R",
+          "incidenceDeg": 48,
+          "pixelScaleM": 1.16
+        },
+        {
+          "id": "M1361538958L",
+          "incidenceDeg": 48,
+          "pixelScaleM": 1.16
+        },
+        {
+          "id": "M1361546001R",
+          "incidenceDeg": 48,
+          "pixelScaleM": 1.15
+        },
+        {
+          "id": "M1361546001L",
+          "incidenceDeg": 48,
+          "pixelScaleM": 1.15
+        },
+        {
+          "id": "M1361553043R",
+          "incidenceDeg": 47,
+          "pixelScaleM": 1.16
+        },
+        {
+          "id": "M1361553043L",
+          "incidenceDeg": 47,
+          "pixelScaleM": 1.17
+        },
+        {
+          "id": "M1361560086R",
+          "incidenceDeg": 47,
+          "pixelScaleM": 1.18
+        },
+        {
+          "id": "M1361560086L",
+          "incidenceDeg": 47,
+          "pixelScaleM": 1.19
+        }
+      ],
+      "readme": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/CHANGE5_LOA/NAC_ROI_CHANGE5_LOA_E432N3091_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "9405817bf87c",
+  "tileCount": 3338,
+  "totalBytes": 14068910
+}

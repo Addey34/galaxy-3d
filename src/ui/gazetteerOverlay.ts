@@ -25,6 +25,7 @@ import {
   webMapZoom,
   type EarthName,
 } from '@/core/earthNames';
+import { withLandingSites } from '@/config/landingSites';
 import { diameterFromWebZoom } from '@/core/placeDive';
 import { getLocale } from '@/i18n';
 import { GAZETTEER_LOAD_RADII } from '@/core/layerDistances';
@@ -184,7 +185,8 @@ export class GazetteerOverlay {
         if (isEarth) {
           this.earthNames = list as EarthName[];
           this.cache.set(body, []);
-        } else this.cache.set(body, list as NamedFeature[]);
+        } else
+          this.cache.set(body, withLandingSites(body, list as NamedFeature[]));
       })
       .catch((error: unknown) => {
         this.failed.add(body);

@@ -513,6 +513,19 @@ export const cardFr: Record<CardMessageKey, string> = {
   'bi.notable.diving': 'Plongée sur {place}',
   'bi.notable.sources': 'Références',
   'bi.notable.iau': 'Fiche UAI',
+  'bi.notable.night':
+    'Il fait nuit à cet endroit, à la date affichée : le sol reste noir.',
+  'bi.notable.morning': 'Aller au prochain matin ici',
+  'bi.notable.polar':
+    'En cette saison, le Soleil ne monte presque pas à cet endroit : le sol reste sombre.',
+  'bi.landing.label': 'Sites d’atterrissage',
+  'bi.landing.hint':
+    'Où les engins se sont posés, dans l’ordre des dates. Choisissez-en un pour y plonger. L’engin lui-même n’est pas dessiné.',
+  'bi.landing.image':
+    'À cet endroit, l’image du sol descend à {metres} m par pixel. Le bandeau de la source donne sa date, qui n’est pas celle de l’atterrissage.',
+  'bi.landing.noImage':
+    'Pas d’image fine en ce point précis : c’est la carte générale de ce monde que vous voyez.',
+  'bi.landing.position': 'Position',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

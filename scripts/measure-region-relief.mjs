@@ -24,7 +24,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { sourceCoordinates } from './pds-region.mjs';
+import { regionExtent, sourceCoordinates } from './pds-region.mjs';
 import { downloadSource, loadRegionSource } from './region-source.mjs';
 import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
@@ -96,8 +96,7 @@ const file = await downloadSource(
   join(ROOT, '.cache', 'imagery-bake')
 );
 const src = await loadRegionSource(file, target.source);
-const lonEast = src.lonWest + (src.width - 1) / src.pixelsPerDegreeLon;
-const latSouth = src.latTop - (src.height - 1) / src.pixelsPerDegree;
+const { lonEast, latSouth } = regionExtent(src);
 
 // Le niveau de relief retenu au centre de la région, au niveau fin de l'imagerie.
 const centre = tileIndexAt(

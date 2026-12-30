@@ -1,0 +1,129 @@
+{
+  "id": "moon-lroc-nac-slim-3m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/THEOPHILUS/NAC_DTM_THEOPHILUS_MOSAIC_3M.IMG",
+    "bytes": 157903992,
+    "sha256": "016c00adebcc2d9654e3f7e505c60e0824327784738e309ce9e34da2df85d5d5",
+    "width": 5427,
+    "height": 14547,
+    "channels": 1,
+    "format": "PDS3 LSB_UNSIGNED_INTEGER 16 bits",
+    "productId": "NAC_DTM_THEOPHILUS_MOSAIC_3M",
+    "productVersion": "v1.9",
+    "productCreated": "2020-10-13T08:03:44",
+    "productWidth": 5427,
+    "productHeight": 14547,
+    "pixelsPerDegree": 10107.78347472,
+    "standardParallel": -13,
+    "centerLongitude": 180,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 1.6246453071744327e-9,
+      "MINIMUM_LATITUDE": 0.00009893289607454392,
+      "WESTERNMOST_LONGITUDE": -0.000025919189656775643,
+      "EASTERNMOST_LONGITUDE": 0.00008296680580599514
+    }
+  },
+  "region": {
+    "bbox": [
+      24.9609375,
+      -14.0625,
+      25.6640625,
+      -12.3046875
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 1713.4,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 98.888,
+      "regionMean": 0.0577156,
+      "samples": 81408,
+      "correlation": 0.042,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 61593161,
+      "nullSamples": 17353408,
+      "meanReflectance": 0.05771762615997228,
+      "maxReflectance": 0.25442376732826233,
+      "clippedHighFraction": 0.0001260854269193945,
+      "zeroFraction": 9.741341250532669e-8
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 10,
+        "skipped": 0,
+        "filled": 10
+      },
+      "10": {
+        "written": 33,
+        "skipped": 3,
+        "filled": 21
+      },
+      "11": {
+        "written": 101,
+        "skipped": 18,
+        "filled": 44
+      },
+      "12": {
+        "written": 360,
+        "skipped": 82,
+        "filled": 86
+      },
+      "13": {
+        "written": 1365,
+        "skipped": 377,
+        "filled": 174
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 293,
+        "column": 583
+      },
+      {
+        "level": 13,
+        "row": 4695,
+        "column": 9343
+      }
+    ],
+    "provenance": {
+      "site": "SLIM landing site",
+      "imageStart": "2016-12-15T08:31:18",
+      "imageStop": "2018-02-23T21:38:12"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 13,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "20c168f2240a",
+  "tileCount": 1869,
+  "totalBytes": 14601520
+}

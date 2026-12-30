@@ -35,8 +35,10 @@ const inventory = (id: string) =>
           resolve(ROOT, `scripts/pending-publication/${id}/objects.json`),
           'utf8'
         )
-      ) as { objects: Array<{ path: string }> }
-    ).objects.map((o) => o.path)
+      ) as { objects: Array<{ path: string; share?: number }> }
+    ).objects // Une tuile complétée par la carte générale (`share`) ne prouve rien sur le repère.
+      .filter((o) => o.share === undefined)
+      .map((o) => o.path)
   );
 
 const manifest = (id: string) =>
@@ -74,6 +76,11 @@ const CASES: Array<{
     landmark: 'Hera Patera',
   },
   { id: 'mars-ctx-murray-v01-melas-5m', body: 'mars', landmark: 'Melas Mensa' },
+  // Lot 6. Les régions choisies pour un engin sont tenues par `landingSites.test.ts` ; ici, un nom de l'UAI de plus.
+  { id: 'moon-lroc-nac-tycho-5m', body: 'moon', landmark: 'Tycho' },
+  { id: 'moon-lroc-nac-copernicus-5m', body: 'moon', landmark: 'Copernicus' },
+  { id: 'moon-lroc-nac-aristarchus-5m', body: 'moon', landmark: 'Aristarchus' },
+  { id: 'mars-hirise-opportunity-1m', body: 'mars', landmark: 'Victoria' },
 ];
 
 describe.each(CASES)('$id : le repère « $landmark » est cuit', (c) => {

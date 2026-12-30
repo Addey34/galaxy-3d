@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mars-hirise-insight-1m",
+  "type": "tileset",
+  "body": "mars",
+  "title": "HiRISE orthoimage, InSight, before landing, 1 m (ESP_036761_1845), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      135,
+      4.21875,
+      135.703125,
+      4.921875
+    ]
+  },
+  "mission": "Mars Reconnaissance Orbiter",
+  "instrument": "High Resolution Imaging Science Experiment (HiRISE)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/mars-hirise-insight-1m/4717d96c2f8a/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 8,
+    "maxLevel": 16
+  },
+  "publishedPixelsPerDegree": 58583.99,
+  "acquired": {
+    "interval": [
+      [
+        "2014-05-30T23:02:57Z",
+        "2014-05-30T23:03:04Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_socet_dtms"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/mars-hirise-insight-1m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.uahirise.org/dtm/"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_037262_1845_ESP_036761_1845/ESP_036761_1845_RED_C_01_ORTHO.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/University of Arizona (HiRISE orthoimage), converted to a tiled GeoTIFF by USGS Astrogeology, CC0",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.uahirise.org/"
+    }
+  ],
+  "verified": "2026-12-30"
+}

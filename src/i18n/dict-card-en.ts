@@ -537,6 +537,19 @@ export const cardEn = {
   'bi.notable.diving': 'Flying to {place}',
   'bi.notable.sources': 'Sources',
   'bi.notable.iau': 'IAU record',
+  'bi.notable.night':
+    'It is night here at the date shown, so the ground stays dark.',
+  'bi.notable.morning': 'Go to the next morning here',
+  'bi.notable.polar':
+    'At this season the Sun barely rises here, so the ground stays dark.',
+  'bi.landing.label': 'Landing sites',
+  'bi.landing.hint':
+    'Where spacecraft came down, in date order. Pick one to fly to it. The craft itself is not drawn.',
+  'bi.landing.image':
+    'Here the ground image goes down to {metres} m per pixel. The source banner gives its date, which is not the landing date.',
+  'bi.landing.noImage':
+    'No fine image at this exact point: you are looking at the general map of this world.',
+  'bi.landing.position': 'Position',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',
   'bi.cities.name.toulouse-bdtopo': 'Toulouse',

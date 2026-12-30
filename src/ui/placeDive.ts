@@ -204,12 +204,19 @@ export function setupPlaceDive(
 
     const view = cameraSystem.getViewAngles();
     if (!view) return false;
-    const centre = object.group.getWorldPosition(new THREE.Vector3());
-    const point = object.surfacePointToWorld(
-      place.lat,
-      iauLongitudeToSceneLongitude(place.lon)
-    );
-    const target = viewAnglesFromDirection(point.clone().sub(centre));
+    // Relu à CHAQUE image du vol : le sol tourne pendant qu'on descend (240 m par seconde à l'équateur de Mars), et une cible figée au
+    // départ laissait le lieu hors du cadre à l'arrivée d'une plongée serrée.
+    const aim = () =>
+      viewAnglesFromDirection(
+        object
+          .surfacePointToWorld(
+            place.lat,
+            iauLongitudeToSceneLongitude(place.lon)
+          )
+          .clone()
+          .sub(object.group.getWorldPosition(new THREE.Vector3()))
+      );
+    const target = aim();
     if (!target) return false;
 
     const camera = cameraSystem.camera;
@@ -253,10 +260,11 @@ export function setupPlaceDive(
     const step = (now: number): void => {
       const t = Math.min(1, (now - start) / DIVE_DURATION_MS);
       const k = ease(t);
+      const live = aim() ?? target;
       cameraSystem.applyViewAngles(
         view.azimuthDeg +
-          shortestAzimuthDelta(view.azimuthDeg, target.azimuthDeg) * k,
-        view.polarDeg + (target.polarDeg - view.polarDeg) * k,
+          shortestAzimuthDelta(view.azimuthDeg, live.azimuthDeg) * k,
+        view.polarDeg + (live.polarDeg - view.polarDeg) * k,
         // Distance interpolée en LOG : l'approche garde la même vitesse apparente, un
         // interpolateur linéaire resterait lent puis plongerait d'un coup.
         view.distance * (distance / view.distance) ** k

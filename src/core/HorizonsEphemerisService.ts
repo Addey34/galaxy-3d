@@ -1586,6 +1586,19 @@ export class HorizonsEphemerisService implements PreciseEphemerisProvider {
     return body ? this._samplePosition(body, date) : null;
   }
 
+  /**
+   * La trajectoire publiée couvre-t-elle cette date ? `getHeliocentricAU` rend `null` aussi pour des octets encore en route : ici on ne
+   * lit que le manifeste, donc « non » veut dire que la position n'existera pas, pas qu'elle tarde. Un nom inconnu ne prouve rien : oui.
+   */
+  publishes(name: string, date: Date): boolean {
+    const body = this.bodies.get(name);
+    return (
+      !body ||
+      covers(HorizonsEphemerisService._grid(body.manifest), date) ||
+      this._segmentAt(name, date) !== null
+    );
+  }
+
   /** Position héliocentrique (UA) du corps autour duquel une sonde tourne : son fichier, ou la Lune (`moonCentre.ts`). */
   getCentreAU(name: string, date: Date): THREE.Vector3 | null {
     const body = this.bodies.get(name);

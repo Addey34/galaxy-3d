@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-spirit-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_001513_1655_PSP_001777_1650/PSP_001513_1655_RED_C_01_ORTHO.tif",
+    "bytes": 52641164,
+    "sha256": "7d6445b842f5ced8a464bf0d7686ed3eb12bf58879a294a86c15c6d91dde549d",
+    "width": 6597,
+    "height": 10802,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "PSP_001513_1655_RED_C_01_ORTHO",
+    "productVersion": "1.0",
+    "productCreated": null,
+    "productWidth": 6597,
+    "productHeight": 10802,
+    "window": {
+      "west": 175.441866,
+      "east": 175.554818,
+      "south": -14.67752,
+      "north": -14.492566
+    },
+    "pixelsPerDegree": 58405.15110870301,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.000010672426780544697,
+      "MINIMUM_LATITUDE": -0.000006292861527867899,
+      "EASTERNMOST_LONGITUDE": -0.000008887137283863922,
+      "WESTERNMOST_LONGITUDE": 0.000010584654063450216
+    }
+  },
+  "region": {
+    "bbox": [
+      175.078125,
+      -14.765625,
+      175.78125,
+      -14.0625
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.92974,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 102.29,
+      "regionMean": 110.02,
+      "samples": 481,
+      "correlation": 0.093,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 54887822,
+      "nullSamples": 16372972,
+      "meanReflectance": 110.63155508338444,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "9": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "10": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "11": {
+        "written": 6,
+        "skipped": 0,
+        "filled": 6
+      },
+      "12": {
+        "written": 15,
+        "skipped": 0,
+        "filled": 15
+      },
+      "13": {
+        "written": 46,
+        "skipped": 8,
+        "filled": 42
+      },
+      "14": {
+        "written": 158,
+        "skipped": 29,
+        "filled": 102
+      },
+      "15": {
+        "written": 585,
+        "skipped": 129,
+        "filled": 201
+      },
+      "16": {
+        "written": 2236,
+        "skipped": 620,
+        "filled": 378
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 148,
+        "column": 505
+      },
+      {
+        "level": 16,
+        "row": 38047,
+        "column": 129416
+      }
+    ],
+    "provenance": {
+      "site": "Spirit, Columbia Hills",
+      "imageStart": "2006-11-22T08:35:24Z",
+      "imageStop": "2006-11-22T08:35:31Z",
+      "incidenceDeg": 60.36,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "09e17d950618",
+  "tileCount": 3050,
+  "totalBytes": 17357740
+}

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 import {
   acquiredYears,
@@ -7,6 +9,7 @@ import {
   setupRegion,
   type RegionSpec,
 } from './regionalRegion';
+import { HERE } from './surfaceTiles';
 
 /**
  * LES RÉGIONS CTX DE MARS (5 m) SOUS LA BASE VIKING (GAL-REGIONAL-EXPLORATION-001).
@@ -28,6 +31,55 @@ const MELAS: RegionSpec = {
   body: 'mars',
   place: 'Melas Mensa',
 };
+
+/** Un site d'atterrissage à 1 m par pixel : la bande de l'image est étroite, ses carreaux de bord sont complétés par la base. */
+const VIKING: RegionSpec = {
+  id: 'mars-hirise-viking1-1m',
+  body: 'mars',
+  place: 'Viking 1',
+};
+
+test('Viking 1 : l’image HiRISE est servie sous la base, bords de bande compris', async ({
+  page,
+}) => {
+  test.setTimeout(480_000);
+  const { fiche, requests, credit, headline, detail } = await setupRegion(
+    page,
+    VIKING,
+    'serve'
+  );
+  await expect
+    .poll(
+      async () => {
+        await page.mouse.wheel(0, -12_000);
+        return (await headline().catch(() => '')) ?? '';
+      },
+      { timeout: 300_000, intervals: [2000] }
+    )
+    .toContain('HiRISE orthoimage, Viking 1');
+  await expect(credit).toContainText(creditOf(fiche));
+  for (const year of acquiredYears(fiche))
+    expect(await detail()).toContain(year);
+  // Au moins un carreau À CHEVAL sur le bord de la bande, complété par la base : sans eux, la bande n'était qu'un damier.
+  const completed = new Set(
+    (
+      JSON.parse(
+        readFileSync(
+          resolve(
+            HERE,
+            `../scripts/pending-publication/${VIKING.id}/objects.json`
+          ),
+          'utf8'
+        )
+      ) as { objects: Array<{ path: string; share?: number }> }
+    ).objects
+      .filter((o) => o.share !== undefined)
+      .map((o) => `${fiche.hash}/${o.path}`)
+  );
+  expect(requests.some((r) => r.status === 200 && completed.has(r.path))).toBe(
+    true
+  );
+});
 
 test('Gale: la CTX est servie sous la base, annoncée avec son intervalle, puis la base reprend', async ({
   page,

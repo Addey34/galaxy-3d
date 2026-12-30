@@ -1,0 +1,165 @@
+{
+  "id": "mars-hirise-insight-1m",
+  "body": "mars",
+  "source": {
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_037262_1845_ESP_036761_1845/ESP_036761_1845_RED_C_01_ORTHO.tif",
+    "bytes": 123612521,
+    "sha256": "2320b65e160cb3042622f5687f7dfa2bfdfd216c5aab90cf6949c6476d979599",
+    "width": 7703,
+    "height": 23460,
+    "channels": 1,
+    "format": "GeoTIFF 8 bits a tuiles (USGS, HiRISE)",
+    "productId": "ESP_036761_1845_RED_C_01_ORTHO",
+    "productVersion": "1",
+    "productCreated": null,
+    "productWidth": 7703,
+    "productHeight": 23460,
+    "window": {
+      "west": 135.561,
+      "east": 135.692468,
+      "south": 4.230825,
+      "north": 4.631272
+    },
+    "pixelsPerDegree": 58583.98731069079,
+    "standardParallel": 0,
+    "centerLongitude": 0,
+    "radiusKm": 3396.19,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.0000020384637746673206,
+      "MINIMUM_LATITUDE": -0.0000020333718149245783,
+      "EASTERNMOST_LONGITUDE": 0.000014484026792160876,
+      "WESTERNMOST_LONGITUDE": -0.000003367125600561849
+    }
+  },
+  "region": {
+    "bbox": [
+      135,
+      4.21875,
+      135.703125,
+      4.921875
+    ],
+    "levels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "writtenLevels": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "fill": {
+      "base": "mars-viking-mdim21-clrmosaic-global-232m",
+      "level": 7
+    },
+    "dnPerUnit": 0.77413,
+    "toneMatch": {
+      "reference": "Viking MDIM 2.1 (Trek), niveau 7",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 91.717,
+      "regionMean": 118.477,
+      "samples": 945,
+      "correlation": 0.058,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 110834793,
+      "nullSamples": 69877587,
+      "meanReflectance": 118.69872991056157,
+      "maxReflectance": 254,
+      "clippedHighFraction": 0,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "8": {
+        "written": 1,
+        "skipped": 0,
+        "filled": 1
+      },
+      "9": {
+        "written": 2,
+        "skipped": 0,
+        "filled": 2
+      },
+      "10": {
+        "written": 3,
+        "skipped": 0,
+        "filled": 3
+      },
+      "11": {
+        "written": 10,
+        "skipped": 0,
+        "filled": 10
+      },
+      "12": {
+        "written": 30,
+        "skipped": 10,
+        "filled": 30
+      },
+      "13": {
+        "written": 94,
+        "skipped": 39,
+        "filled": 93
+      },
+      "14": {
+        "written": 318,
+        "skipped": 163,
+        "filled": 228
+      },
+      "15": {
+        "written": 1189,
+        "skipped": 661,
+        "filled": 435
+      },
+      "16": {
+        "written": 4526,
+        "skipped": 2677,
+        "filled": 743
+      }
+    },
+    "probes": [
+      {
+        "level": 8,
+        "row": 121,
+        "column": 448
+      },
+      {
+        "level": 16,
+        "row": 31091,
+        "column": 114892
+      }
+    ],
+    "provenance": {
+      "site": "InSight, before landing",
+      "imageStart": "2014-05-30T23:02:57Z",
+      "imageStop": "2014-05-30T23:03:04Z",
+      "incidenceDeg": 54.32,
+      "datesReadAt": "https://oderest.rsl.wustl.edu/live2/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 8,
+  "maxLevel": 16,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "4717d96c2f8a",
+  "tileCount": 6173,
+  "totalBytes": 37787750
+}

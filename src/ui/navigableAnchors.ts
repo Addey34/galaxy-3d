@@ -83,7 +83,8 @@ export interface NavigableAnchors {
 export function createNavigableAnchors(
   scene: THREE.Scene,
   horizons: HorizonsEphemerisService,
-  place: InstrumentPlacer
+  place: InstrumentPlacer,
+  now: () => Date
 ): NavigableAnchors {
   const anchors: Anchor[] = [];
   const targets: Record<string, CameraTarget> = {};
@@ -91,6 +92,14 @@ export function createNavigableAnchors(
   let declared: readonly DeclaredCoverage[] = [];
   let unavailable: ReadonlySet<string> = new Set();
   let lastKey = '\u0000';
+
+  /** Les objets qui ont déjà eu une place : une ancre qui n'en a jamais eu est restée au centre du repère, dans le Soleil. */
+  const placed = new Set<string>();
+  /** Demandé AU MOMENT DU VOL : l'adresse choisit la sonde avant que la première image n'ait placé les ancres. */
+  const nowhere = ({ name, positionAU }: Anchor): boolean =>
+    !placed.has(name) &&
+    positionAU(now()) === null &&
+    !horizons.publishes(name, now());
 
   const add = (name: string, positionAU: PositionSource): void => {
     const cfg = NAVIGABLE_TARGETS.get(name);
@@ -106,7 +115,11 @@ export function createNavigableAnchors(
       group,
       positionAU,
       available: false,
-      target: { group, cameraDistance: cfg.cameraDistance },
+      target: {
+        group,
+        cameraDistance: cfg.cameraDistance,
+        isNowhere: () => nowhere(anchor),
+      },
     };
     anchors.push(anchor);
     targets[name] = anchor.target;
@@ -134,6 +147,7 @@ export function createNavigableAnchors(
       if (posAU) {
         place(scratch, anchor.name, posAU, date, morph);
         anchor.group.position.copy(scratch);
+        placed.add(anchor.name);
       } else off.push(anchor.name);
     }
     const ms = date.getTime();

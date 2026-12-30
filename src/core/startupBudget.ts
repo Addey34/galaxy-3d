@@ -898,6 +898,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "la recherche typée de la palette (lot 47 : lieux, missions, instruments, survols) n'est importée qu'à la première frappe d'au moins deux caractères ; son index (77 ko gzip) est un fichier servi, demandé au même moment.",
   },
   {
+    chunk: 'landingSites',
+    reason:
+      "les sites d'atterrissage de la Lune et de Mars (`config/landingSites`, lot 6) : partagés par la fiche (`cardBlocks`), la couche des noms de surface (`gazetteerOverlay`) et le chargeur des formations (`placeObservations`), tous hors démarrage, donc sortis en morceau commun par le bundler. Jamais au démarrage.",
+  },
+  {
     chunk: 'placeObservations',
     reason:
       "le chargeur des formations nommées et de leurs observations (`config/placeObservations`) est partagé par deux morceaux hors démarrage, les blocs de fiche (`cardBlocks`) et la recherche typée (`paletteSearch`, qui y lit la position d'une formation choisie) : Vite l'en a sorti en morceau commun au lot 47, et il n'est chargé qu'avec l'un d'eux.",

@@ -24,6 +24,7 @@ import {
   placeProvenance,
   type PlaceObservationResult,
 } from '@/config/placeObservations';
+import { LANDING_SITE_CODE } from '@/config/landingSites';
 import type { NamedFeature } from '@/core/gazetteer';
 import { formatIsoDay } from '@/core/dateText';
 import { fold } from '@/core/textFold';
@@ -221,11 +222,10 @@ export function setupPlacesBlock(
     list.replaceChildren();
     void loadFormations(body).then((loaded) => {
       if (namesFor !== body || !loaded) return;
-      names = loaded;
+      // Un site d'atterrissage n'a pas d'identifiant UAI : le relevé d'observations ne le connaît pas.
+      names = loaded.filter((f) => f.code !== LANDING_SITE_CODE);
       const frag = document.createDocumentFragment();
-      for (const f of [...loaded].sort((a, b) =>
-        a.name.localeCompare(b.name)
-      )) {
+      for (const f of [...names].sort((a, b) => a.name.localeCompare(b.name))) {
         const option = document.createElement('option');
         option.value = f.name;
         frag.append(option);

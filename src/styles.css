@@ -4286,6 +4286,9 @@ body.is-capturing #loader {
 .bi-notable-title {
   color: var(--ink);
 }
+.bi-notable-morning {
+  margin: var(--sp-1) 0 var(--sp-2);
+}
 
 /* ─── Fiche d'un système d'exoplanètes (surface contextuelle, chargée à la demande) ─── */
 .surface--exoplanet {

@@ -1,0 +1,208 @@
+{
+  "id": "moon-lroc-nac-luna17-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNOKOD1LOA/NAC_ROI_LUNOKOD1LOA_E381N3246_5M.IMG",
+    "bytes": 283542696,
+    "sha256": "d4214f7c854a08e7b88a6d312774adca0bab43142f026616586220936977341b",
+    "width": 7158,
+    "height": 9902,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_LUNOKOD1LOA_E381N3246_5M",
+    "productVersion": "v1.2",
+    "productCreated": "2020-08-28T20:28:14",
+    "productWidth": 7158,
+    "productHeight": 9902,
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": 38.5,
+    "centerLongitude": 0,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": -0.00005344786146821434,
+      "MINIMUM_LATITUDE": 0.000050429098450877063,
+      "WESTERNMOST_LONGITUDE": 0.00004591950863641614,
+      "EASTERNMOST_LONGITUDE": -0.00015078100881282808
+    }
+  },
+  "region": {
+    "bbox": [
+      -36.2109375,
+      37.265625,
+      -34.453125,
+      39.0234375
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 46.802,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 44.933,
+      "regionMean": 0.960069,
+      "samples": 287480,
+      "correlation": 0.236,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 62744883,
+      "nullSamples": 8133633,
+      "meanReflectance": 0.9600848694408899,
+      "maxReflectance": 7.706749439239502,
+      "clippedHighFraction": 6.853148487024831e-7,
+      "zeroFraction": 0.0034603299841996678
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 25,
+        "skipped": 0,
+        "filled": 19
+      },
+      "10": {
+        "written": 91,
+        "skipped": 9,
+        "filled": 50
+      },
+      "11": {
+        "written": 309,
+        "skipped": 52,
+        "filled": 102
+      },
+      "12": {
+        "written": 1219,
+        "skipped": 149,
+        "filled": 208
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 147,
+        "column": 411
+      },
+      {
+        "level": 12,
+        "row": 1179,
+        "column": 3292
+      }
+    ],
+    "provenance": {
+      "site": "Lunokhod 1",
+      "incidence": "Low Sun",
+      "imageStart": "2009-07-16T14:16:46",
+      "imageStop": "2011-01-27T08:26:08",
+      "mapProjectionDtm": "",
+      "radiusSource": "",
+      "images": [
+        {
+          "id": "M150756018L",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M150756018R",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.5
+        },
+        {
+          "id": "M150749234L",
+          "incidenceDeg": 65,
+          "pixelScaleM": 0.47
+        },
+        {
+          "id": "M150749234R",
+          "incidenceDeg": 65,
+          "pixelScaleM": 0.47
+        },
+        {
+          "id": "M135418902L",
+          "incidenceDeg": 65,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M135418902R",
+          "incidenceDeg": 65,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M114185541L",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M114185541R",
+          "incidenceDeg": 66,
+          "pixelScaleM": 0.51
+        },
+        {
+          "id": "M129520649L",
+          "incidenceDeg": 64,
+          "pixelScaleM": 0.46
+        },
+        {
+          "id": "M129520649R",
+          "incidenceDeg": 64,
+          "pixelScaleM": 0.46
+        },
+        {
+          "id": "M120080752L",
+          "incidenceDeg": 60,
+          "pixelScaleM": 0.47
+        },
+        {
+          "id": "M120080752R",
+          "incidenceDeg": 60,
+          "pixelScaleM": 0.46
+        },
+        {
+          "id": "M104747893L",
+          "incidenceDeg": 60,
+          "pixelScaleM": 1.6
+        },
+        {
+          "id": "M104747893R",
+          "incidenceDeg": 60,
+          "pixelScaleM": 1.6
+        },
+        {
+          "id": "M102393073L",
+          "incidenceDeg": 79,
+          "pixelScaleM": 1.59
+        },
+        {
+          "id": "M102393073R",
+          "incidenceDeg": 79,
+          "pixelScaleM": 1.59
+        }
+      ],
+      "readme": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/LUNOKOD1LOA/NAC_ROI_LUNOKOD1LOA_E381N3246_README.TXT"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "f044bfc67708",
+  "tileCount": 1644,
+  "totalBytes": 13030355
+}

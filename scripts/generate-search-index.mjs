@@ -11,6 +11,7 @@
  *
  * Sources, toutes déjà livrées :
  *   - lieux        public/assets/gazetteer/{corps}.json          (pnpm gazetteer:generate)
+ *   - atterrissages src/config/landingSites.json                 (pnpm landings:generate)
  *   - missions     src/seo/missionCatalogue.json                 (pnpm missions:generate)
  *   - instruments  public/assets/instruments/{sonde}.json        (pnpm instruments:generate)
  *   - survols      src/seo/flybyEvents.json                      (pnpm flybys:generate)
@@ -43,9 +44,13 @@ export function buildSearchIndex() {
   // gazetteer de son corps, que l'application charge déjà à l'approche. Avec latitude, longitude
   // et diamètre, l'index pesait 213 ko gzip ; sans, il en pèse le tiers (mesuré le 2026-10-12).
   const places = {};
+  const landings = read('src/config/landingSites.json').bodies;
   for (const file of jsonFiles('public/assets/gazetteer')) {
     const body = file.slice(0, -5);
-    places[body] = read(`public/assets/gazetteer/${file}`).map((f) => f.name);
+    places[body] = [
+      ...read(`public/assets/gazetteer/${file}`).map((f) => f.name),
+      ...(landings[body] ?? []).map((site) => site.name),
+    ];
   }
   // LA TERRE (lot 53), que l'UAI ne nomme pas : ses noms de Natural Earth, dans les quatre
   // langues que la source publie, pour que « mer Méditerranée » se trouve en français comme

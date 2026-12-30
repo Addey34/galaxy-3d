@@ -14,6 +14,7 @@
  * (`/moon`), et une adresse relative résoudrait sous `/moon/assets/…`.
  */
 import type { NamedFeature } from '@/core/gazetteer';
+import { withLandingSites } from './landingSites';
 import { EARTH_NAMES_BODY, type EarthName } from '@/core/earthNames';
 import Logger from '@/utils/Logger';
 
@@ -135,7 +136,7 @@ export function loadFormations(body: string): Promise<NamedFeature[] | null> {
                   }) satisfies NamedFeature
               )
             )
-          : (list as NamedFeature[])
+          : withLandingSites(body, list as NamedFeature[])
       )
       .catch((error: unknown) => {
         features.delete(body);
