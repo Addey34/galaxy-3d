@@ -30,6 +30,8 @@ interface CapSource {
 export interface PolarCapSet {
   id: string;
   body: string;
+  /** Celui de la fiche ; le manifeste doit dire le même. */
+  pole: PolarGrid['pole'];
   mission: string;
   toneRadiusKm: number;
   innerRadiusKm: number;
@@ -77,6 +79,7 @@ const sourceOf = (
 export const POLAR_CAPS: readonly PolarCapSet[] = FICHES.map((fiche) => ({
   id: fiche.id,
   body: fiche.body,
+  pole: fiche.pole,
   mission: fiche.mission,
   toneRadiusKm: fiche.toneRadiusKm,
   innerRadiusKm: fiche.innerRadiusKm,

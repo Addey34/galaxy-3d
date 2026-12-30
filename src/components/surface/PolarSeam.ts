@@ -52,7 +52,7 @@ export class PolarSeam {
     );
   }
 
-  /** L'accord de tons, une fois ; `gain` est celui que le matériau porte déjà. */
+  /** L'accord de tons, une fois par calotte ; `gain` est celui que le matériau porte déjà. */
   setTone(
     tone: { size: number; stepsPerOctave: number; gains: Uint8Array },
     gain: number
@@ -66,6 +66,7 @@ export class PolarSeam {
     texture.minFilter = texture.magFilter = THREE.LinearFilter;
     texture.unpackAlignment = 1;
     texture.needsUpdate = true;
+    this._uniforms.uPoleTone.value?.dispose();
     this._uniforms.uPoleTone.value = texture;
     this._uniforms.uPoleToneScale.value.set(
       255 / tone.stepsPerOctave,

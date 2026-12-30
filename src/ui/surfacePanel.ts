@@ -13,7 +13,7 @@
  * Une mosaïque ne décrit pas la date de la scène mais la surface : elle est servie telle quelle
  * quelle que soit la date, et c'est cela qu'il faut lire, pas un écart à combler.
  */
-import { Vector3, type Material } from 'three';
+import { Quaternion, Vector3, type Material } from 'three';
 import { pointAhead } from '@/core/groundAhead';
 import { cloudsOnScreen } from '@/core/cloudsOnScreen';
 import { showsFarBase } from '@/core/farBase';
@@ -910,6 +910,9 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   /** Longueur d'une tuile d'immeubles et demie (zoom 14) : au-delà, celles sous la caméra manqueraient. */
   const LOOK_AHEAD_KM = 3;
   const viewScratch = new Vector3();
+  const centreScratch = new Vector3();
+  const poleScratch = new Vector3();
+  const spinScratch = new Quaternion();
   const groundLookedAt = (
     bodyId: string,
     radiusKm: number
@@ -933,30 +936,42 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
 
   /**
    * LA CALOTTE POLAIRE du corps ciblé (lot 10, `components/surface/PolarCap`) : chargée avec le moteur, elle remplace le sol du globe autour d'un
-   * pôle. Avant le moteur dans la passe : il lit d'elle le sol sous la visée.
+   * pôle. Avant le moteur dans la passe : il lit d'elle le sol sous la visée. La couture, elle, vaut pour le corps : les carreaux du globe la portent,
+   * et passer d'un pôle à l'autre ne les refait pas.
    */
   let polar: {
     body: string;
     cap: import('@/components/surface/PolarCap').PolarCap;
   } | null = null;
   let polarFor: string | null = null;
+  /** L'hémisphère de la caméra : elle ne voit jamais les deux pôles, une seule calotte est donc chargée. */
+  let polarSouth = false;
   /** La couture existe AVANT la calotte : un carreau du globe posé pendant que le manifeste arrive la porte déjà. */
   let polarSeam: import('@/components/surface/PolarSeam').PolarSeam | null =
     null;
   let openPolarCap:
-    | ((name: string) => {
-        seam: import('@/components/surface/PolarSeam').PolarSeam;
-        cap: Promise<import('@/components/surface/PolarCap').PolarCap>;
-      } | null)
+    | ((
+        name: string,
+        pole: 'north' | 'south',
+        seam: import('@/components/surface/PolarSeam').PolarSeam
+      ) => Promise<import('@/components/surface/PolarCap').PolarCap> | null)
+    | null = null;
+  let createPolarSeam:
+    | ((
+        name: string
+      ) => import('@/components/surface/PolarSeam').PolarSeam | null)
     | null = null;
   /** Le numéro du chargement en cours : une réponse arrivée après un changement de cible est jetée. */
   let polarLoad = 0;
-  const releasePolar = (): void => {
+  const releaseCap = (): void => {
     polarLoad += 1;
-    polarFor = null;
     engine?.setPatch(null);
     polar?.cap.release();
     polar = null;
+  };
+  const releasePolar = (): void => {
+    releaseCap();
+    polarFor = null;
     polarSeam?.dispose();
     polarSeam = null;
   };
@@ -966,14 +981,30 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     radiusKm: number,
     groundIsLowered: boolean
   ): void => {
-    if (polarFor !== name) {
+    const moved = polarFor !== name;
+    if (moved) {
       releasePolar();
       polarFor = name;
+      polarSeam = createPolarSeam?.(name) ?? null;
+    }
+    if (!polarSeam) return;
+    const { camera } = api.cameraSystem;
+    const up = poleScratch
+      .set(0, 1, 0)
+      .applyQuaternion(body.getSpinQuaternion(spinScratch));
+    const sine = camera
+      .getWorldPosition(viewScratch)
+      .sub(body.group.getWorldPosition(centreScratch))
+      .normalize()
+      .dot(up);
+    // Une marge de part et d'autre de l'équateur : passer dessus ne recharge rien.
+    const south = moved || Math.abs(sine) > 0.1 ? sine < 0 : polarSouth;
+    if (moved || south !== polarSouth) {
+      polarSouth = south;
+      releaseCap();
       const load = polarLoad;
-      const opened = openPolarCap?.(name) ?? null;
-      polarSeam = opened?.seam ?? null;
-      void opened?.cap
-        .then((cap) => {
+      void openPolarCap?.(name, south ? 'south' : 'north', polarSeam)
+        ?.then((cap) => {
           if (load !== polarLoad) return;
           polar = { body: name, cap };
           engine?.setPatch(cap);
@@ -1150,10 +1181,15 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     };
     // `?polar-cap=0` rend le pôle au globe, pour comparer sur le même build.
     const noCap = new URLSearchParams(location.search).get('polar-cap') === '0';
-    openPolarCap = (name) => {
-      const set = POLAR_CAPS.find((cap) => cap.body === name);
-      if (!set || noCap) return null;
-      const seam = new PolarSeam();
+    createPolarSeam = (name) =>
+      !noCap && POLAR_CAPS.some((cap) => cap.body === name)
+        ? new PolarSeam()
+        : null;
+    openPolarCap = (name, pole, seam) => {
+      const set = POLAR_CAPS.find(
+        (cap) => cap.body === name && cap.pole === pole
+      );
+      if (!set) return null;
       const load = async (): Promise<InstanceType<typeof PolarCap>> => {
         const response = await fetch(`/${set.relief.manifestPath}`);
         if (!response.ok) throw new Error(`manifeste ${response.status}`);
@@ -1165,7 +1201,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
           onChange: () => onState(globeState),
         });
       };
-      return { seam, cap: load() };
+      return load();
     };
     engine = new PlanetarySurfaceEngine({
       budget,

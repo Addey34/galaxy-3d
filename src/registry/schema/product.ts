@@ -732,6 +732,7 @@ const polarCap = z
     providerId: kebabId,
     mission: z.string().min(1),
     /** Distance au pôle où l'image commence à prendre le ton local du globe (`tone` du manifeste), tout à fait pris au bord. */
+    pole: z.enum(['north', 'south']),
     toneRadiusKm: z.number().positive(),
     /** Distance au pôle, dans le plan, où le sol du globe s'arrête : la calotte y est encore pleine. */
     innerRadiusKm: z.number().positive(),

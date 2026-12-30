@@ -1206,6 +1206,13 @@
           "type": "string",
           "minLength": 1
         },
+        "pole": {
+          "type": "string",
+          "enum": [
+            "north",
+            "south"
+          ]
+        },
         "toneRadiusKm": {
           "type": "number",
           "exclusiveMinimum": 0
@@ -1447,6 +1454,7 @@
         "body",
         "providerId",
         "mission",
+        "pole",
         "toneRadiusKm",
         "innerRadiusKm",
         "outerRadiusKm",

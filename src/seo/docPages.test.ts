@@ -20,7 +20,12 @@ import summaryJson from '@/config/horizons-validation-summary.json';
 import { TEMPORAL_CATEGORIES, temporalCategoryLabelKey } from '@/core/temporal';
 import { EVENT_PROVIDERS } from '@/registry/providers/runtimeServices';
 import manifestJson from '../../public/assets/ephemerides/manifest.json';
-import { HEIGHTFIELD_PRODUCTS, shippedTextures } from '@/registry/products';
+import {
+  HEIGHTFIELD_PRODUCTS,
+  POLAR_CAP_PRODUCTS,
+  shippedTextures,
+} from '@/registry/products';
+import { polarCapProvenance, type PolarManifestSummary } from './polarSection';
 import firebaseJson from '../../firebase.json';
 import { ILLUSTRATIVE_SURFACES } from '@/config/catalog';
 import { OBLIQUITY_RAD } from '@/core/frames';
@@ -114,6 +119,7 @@ const methodology = methodologyPages({
   manifest,
   config: CELESTIAL_CONFIG,
   origin: ORIGIN,
+  polarCaps: shippedPolarCaps(),
 });
 
 /**
@@ -253,6 +259,18 @@ function shippedHeightfields() {
   );
 }
 
+/** Calottes polaires livrées, lues comme le plugin Vite les lit. */
+function shippedPolarCaps() {
+  return POLAR_CAP_PRODUCTS.map((product) =>
+    polarCapProvenance(
+      product,
+      JSON.parse(
+        readFileSync(resolve(ROOT, 'public', product.relief.manifest), 'utf-8')
+      ) as PolarManifestSummary
+    )
+  );
+}
+
 /** Jeux de bâtiments livrés, lus comme le plugin Vite les lit (l'index puis chaque manifeste). */
 function shippedBuildings() {
   const read = <T>(path: string): T =>
@@ -285,6 +303,7 @@ const sourcesInput: SourcesInput = {
   deepsky: deepskyCatalogue(),
   exoplanets: exoplanetsCatalogue(),
   heightfields: shippedHeightfields(),
+  polarCaps: shippedPolarCaps(),
   buildings: shippedBuildings(),
 };
 const sources = sourcesPages(sourcesInput);
@@ -417,6 +436,7 @@ describe('page /methodology', () => {
       manifest,
       config: CELESTIAL_CONFIG,
       origin: ORIGIN,
+      polarCaps: [],
     });
     expect(methodology[0]!.body).not.toContain('123,456');
     expect(en!.body).toContain('123,456');
@@ -431,6 +451,7 @@ describe('page /methodology', () => {
       manifest: mutated,
       config: CELESTIAL_CONFIG,
       origin: ORIGIN,
+      polarCaps: [],
     });
     expect(en!.body).toContain('every 7 days depending on the body, between');
     expect(methodology[0]!.body).not.toContain('every 7 days');
@@ -1001,6 +1022,7 @@ describe('affirmations de /methodology confrontées au code', () => {
       manifest,
       config: CELESTIAL_CONFIG,
       origin: ORIGIN,
+      polarCaps: [],
     });
     expect(enMutated!.body).toContain(
       'Bodies positioned by Keplerian elements alone (Vesta)'

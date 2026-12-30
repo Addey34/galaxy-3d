@@ -35,6 +35,41 @@
         "rimKm": 10.5,
         "depthM": 3000
       }
+    },
+    {
+      "id": "moon-north",
+      "body": "moon",
+      "output": "public/assets/polar-heights/moon-north",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "grid": { "pole": "north", "radiusKm": 1737.4, "rootSpanKm": 2191.86, "baseLevel": 4 },
+      "intervals": 256,
+      "sources": [
+        {
+          "id": "LDEM_85N_20M",
+          "label": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/img/ldem_85n_20m.lbl",
+          "levels": [{ "from": 3, "to": 8, "withinKm": 137 }]
+        },
+        {
+          "id": "LDEM_875N_10M",
+          "label": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/img/ldem_875n_10m.lbl",
+          "levels": [{ "from": 9, "to": 9, "withinKm": 40 }]
+        }
+      ],
+      "tone": {
+        "what": "Près du bord, l'image de la calotte prend la lumière moyenne de la mosaïque du globe : rapport des deux, adouci sur blurKm.",
+        "image": "https://trek.nasa.gov/tiles/Moon/NP/LRO_NAC_AvgMosaic_NPole855_1mp/1.0.0/default/default028mm/{z}/{row}/{col}.png",
+        "globe": "https://trek.nasa.gov/tiles/Moon/NP/LRO_WAC_Mosaic_NPole60_100mp/1.0.0/default/default028mm/{z}/{row}/{col}.png",
+        "imageRadiusKm": 135,
+        "blurKm": 4,
+        "size": 64
+      },
+      "witness": {
+        "what": "Le fond de Whipple (UAI, 89.137 N, 120.019 E) est à plus de 1,5 km sous son rebord ; ses reflets à travers les axes ne le sont pas.",
+        "latitudeDeg": 89.137,
+        "longitudeDeg": 120.019,
+        "rimKm": 7.25,
+        "depthM": 1500
+      }
     }
   ]
 }

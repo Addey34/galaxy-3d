@@ -217,6 +217,12 @@ const MARKERS = [
     what: 'article Nature',
   },
   {
+    // Les étiquettes des grilles polaires de LOLA (lot 10).
+    prefix: 'https://pds-geosciences.wustl.edu/lro/',
+    marker: () => 'PDS_VERSION_ID',
+    what: 'étiquette PDS3',
+  },
+  {
     prefix: 'https://trek.nasa.gov/tiles/',
     marker: () => '<Capabilities',
     what: 'capabilities WMTS',
@@ -504,11 +510,13 @@ export function derivedSources() {
     urls.add(url === SBDB_PAGE ? SBDB_API : url);
   }
 
-  const tilesets = join(ROOT, 'src/registry/products/tilesets');
-  for (const file of readdirSync(tilesets).filter((f) => f.endsWith('.json'))) {
-    const fiche = JSON.parse(readFileSync(join(tilesets, file), 'utf8'));
-    for (const link of fiche.links ?? [])
-      if (link.rel === 'describedby') urls.add(link.href);
+  for (const kind of ['tilesets', 'polarcaps']) {
+    const dir = join(ROOT, 'src/registry/products', kind);
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      const fiche = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+      for (const link of fiche.links ?? [])
+        if (link.rel === 'describedby') urls.add(link.href);
+    }
   }
   return [...urls].sort();
 }

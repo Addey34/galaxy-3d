@@ -3,6 +3,7 @@
   "id": "moon-south",
   "type": "polarcap",
   "body": "moon",
+  "pole": "south",
   "providerId": "nasa-trek",
   "mission": "Lunar Reconnaissance Orbiter",
   "toneRadiusKm": 100,
@@ -17,7 +18,7 @@
     "tone": {
       "gain": 2,
       "measured": "2026-12-30",
-      "method": "Lumière moyenne de la mosaïque WAC polaire (LRO_WAC_Mosaic_SPole60_100mp) sur celle de cette mosaïque, entre 125 et 134 km du pôle : 1,99."
+      "method": "Lumière moyenne de la mosaïque WAC polaire (LRO_WAC_Mosaic_SPole60_100mp) sur celle de cette mosaïque, à moins de 100 km du pôle, là où ce seul rapport règle la lumière : 2,00."
     },
     "acquired": {
       "interval": [["2009-06-23T00:00:00Z", "2016-11-20T00:00:00Z"]],

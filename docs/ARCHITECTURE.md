@@ -9693,6 +9693,40 @@ restait posé sans panneau ouvert et assombrissait la scène de 35 % : il suit m
 
 **Limite.** Une tuile entière d'immeubles se pose à UNE hauteur, celle du sol en son centre : sur une forte pente, une partie s'enfonce.
 
+### Les calottes polaires de la Lune (lot 10, 2026-12-30)
+
+La grille du globe est équirectangulaire : à 89 degrés de latitude, un de ses carreaux fins (niveau 8) fait 21 km du nord au sud et 0,4 km d'est en ouest.
+Le sol y devenait des stries et le budget de carreaux s'épuisait (510 sur 512 au-dessus de Shackleton). Près d'un pôle, le sol vient donc d'une
+SECONDE grille, stéréographique, celle des mosaïques polaires que NASA Trek publie.
+
+- **Qui fait quoi.** `core/polarGrid` : la grille, pure (indices, plan en km, latitudes). `components/surface/PolarCap` : la sélection et la pose des
+  carreaux du disque, avec la règle du moteur (`selectTiles`) et ses maillages (`SurfaceTile`, option `plane`). `PolarSeam` : la couture.
+  `config/polarCaps` lit la fiche (`registry/products/polarcaps/`, type `polarcap`) et le manifeste. Branchement : `drivePolar` dans
+  `ui/surfacePanel`. **Ajouter un pôle est de la donnée** : une recette (`scripts/polar-height-targets.json`), `pnpm polar:heights`, une fiche.
+- **Une calotte à la fois**, celle de l'hémisphère de la caméra. La couture vaut pour le corps : passer d'un pôle à l'autre ne refait pas les
+  carreaux du globe, qui la portent déjà.
+- **La couture.** Le globe cesse de se dessiner sous `innerRadiusKm`, au fragment, et la calotte s'efface entre `innerRadiusKm` et
+  `outerRadiusKm` : les deux se recouvrent, donc aucun trou, même si leurs reliefs diffèrent. La carte d'ombres coupe le globe au même cercle
+  (`cut` de `GroundShadow`). Le moteur ne garde sous la calotte que le carreau du nadir.
+- **La calotte ne se montre que si le relief du globe est à l'écran** : de plus loin la sphère est lisse, et le disque y ferait une pièce rapportée.
+- **La lumière.** Les mosaïques NAC sont plus sombres que celle du globe : `tone.gain` de la fiche les ramène à son niveau, mesuré à moins de
+  100 km du pôle. Au-delà, un accord LOCAL (carte de 64 x 64, calculée par le cuiseur) prend le relais jusqu'au bord. Un seul gain laissait un
+  anneau visible.
+- **La sélection ne lit que le relief le plus grossier**, le même qu'un carreau soit chargé ou non. Lue sur le maillage posé, la boîte d'un
+  carreau changeait à son arrivée : il disparaissait, puis se redemandait sans fin. Sur un écran de téléphone, le sol restait à 134 m par pixel ;
+  il descend à 8 m (`PolarCap.test.ts` compte les demandes).
+- **Au repos, la passe s'arrête** quand tout est posé et que la vue n'a pas bougé (`sameView`).
+- **L'orientation est prouvée**, pas supposée : Shackleton et Whipple doivent être des creux là où la grille les met, et pas dans les trois miroirs
+  (le cuiseur refuse sinon). L'image a été confrontée au globe : corrélation 0,64 au sud et 0,67 au nord, nulle dans les miroirs.
+- `?polar-cap=0` rend le pôle au globe, pour comparer sur le même build. `/methodology#polar-caps` et `/sources#polar-caps` le disent au public.
+
+**Mesuré** (vrai GPU, Shackleton, 1 280 x 800) : 60 images par seconde avec et sans calotte, au repos et en tournant ; processeur ralenti six fois,
+l'écart se perd dans la dispersion. En 390 x 844 ralenti quatre fois : 42 images par seconde avec la calotte à 8 m par pixel, 60 sans elle.
+
+**Limites, dites.** Les mosaïques finissent à 136 km du pôle : Odysseus et Athena sont dehors. Un pli droit suit le méridien 180° de la Lune hors
+des calottes : il est dans la mosaïque WAC publiée, éclairée d'un côté puis de l'autre (les deux bords se contredisent, corrélation jusqu'à −0,89), et
+le relief y est continu. Le pli reste : l'effacer demanderait d'inventer l'image. Mars n'a pas de calotte : sa glace change avec la saison.
+
 ### Le relief mesuré de Mercure et de Vénus (GAL-PLANETARY-RELIEF-001, 2026-11-28)
 
 **Les sources, lues à la source le 2026-11-28.**

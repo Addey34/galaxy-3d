@@ -42,6 +42,7 @@ import {
   docPath,
   docSection,
   docTable,
+  formatExact,
   formatQuantity,
 } from './documentPage';
 import {
@@ -51,6 +52,7 @@ import {
   type EphemerisManifest,
 } from './methodologyPage';
 import { renderMarkdown } from './markdown';
+import type { PolarCapProvenance } from './polarSection';
 import FLYBY_PLAN from '@/config/flybyEncounters.json';
 import METEORS from '../../public/assets/sky/meteors.json';
 import { citationSection, type CitationMetadata } from './citation';
@@ -292,6 +294,8 @@ export interface SourcesInput {
   textures: readonly TextureProvenance[];
   /** Jeux de hauteurs livrés, avec les mesures de leur manifeste. */
   heightfields: readonly HeightfieldProvenance[];
+  /** Calottes polaires livrées, avec les mesures de leur manifeste. */
+  polarCaps: readonly PolarCapProvenance[];
   /** Jeux de bâtiments livrés, avec les mesures de leur manifeste. */
   buildings: readonly BuildingSetProvenance[];
   manifest: EphemerisManifest;
@@ -1335,6 +1339,75 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
               }),
             ],
             reliefRows
+          )
+      )
+    );
+  }
+
+  // ── Calottes polaires ──
+  if (input.polarCaps.length > 0) {
+    const n = (value: number): string => formatExact(value, locale);
+    const poles: Record<'north' | 'south', string> = {
+      north: L({
+        en: 'north pole',
+        fr: 'pôle Nord',
+        es: 'polo norte',
+        'pt-BR': 'polo norte',
+      }),
+      south: L({
+        en: 'south pole',
+        fr: 'pôle Sud',
+        es: 'polo sur',
+        'pt-BR': 'polo sul',
+      }),
+    };
+    sections.push(
+      docSection(
+        'polar-caps',
+        L({
+          en: 'Polar maps',
+          fr: 'Cartes des pôles',
+          es: 'Mapas de los polos',
+          'pt-BR': 'Mapas dos polos',
+        }),
+        `<p>${L({
+          en: 'Near a pole, the ground comes from maps published in polar projection. The images are read from their publisher; the heights are cut into tiles offline from the published grids.',
+          fr: 'Près d’un pôle, le sol vient de cartes publiées en projection polaire. Les images sont lues chez leur éditeur ; les altitudes sont découpées en tuiles hors ligne depuis les grilles publiées.',
+          es: 'Cerca de un polo, el suelo procede de mapas publicados en proyección polar. Las imágenes se leen de su editor; las altitudes se cortan en teselas fuera de línea a partir de las cuadrículas publicadas.',
+          'pt-BR':
+            'Perto de um polo, o solo vem de mapas publicados em projeção polar. As imagens são lidas no site que as publica; as altitudes são cortadas em blocos offline a partir das grades publicadas.',
+        })}</p>` +
+          docTable(
+            L({
+              en: 'Polar maps',
+              fr: 'Cartes des pôles',
+              es: 'Mapas de los polos',
+              'pt-BR': 'Mapas dos polos',
+            }),
+            [
+              L({ en: 'Place', fr: 'Lieu', es: 'Lugar', 'pt-BR': 'Lugar' }),
+              L({ en: 'Image', fr: 'Image', es: 'Imagen', 'pt-BR': 'Imagem' }),
+              L({
+                en: 'Relief',
+                fr: 'Relief',
+                es: 'Relieve',
+                'pt-BR': 'Relevo',
+              }),
+              L({
+                en: 'Tiles',
+                fr: 'Tuiles',
+                es: 'Teselas',
+                'pt-BR': 'Blocos',
+              }),
+            ],
+            input.polarCaps.map((cap) => [
+              escapeHtml(`${name(cap.body, locale)}, ${poles[cap.pole]}`),
+              `${link(cap.imageUrl, escapeHtml(cap.imageTitle))} · ${n(Math.round(cap.imageMetres))} m`,
+              `${link(cap.reliefUrl, escapeHtml(cap.reliefTitle))} · ${n(Math.round(cap.reliefMetres))} m`,
+              escapeHtml(
+                `${cap.tiles} · ${(cap.bytes / 1e6).toFixed(1).replace('.', DECIMAL[locale])} ${L({ en: 'MB', fr: 'Mo', es: 'MB', 'pt-BR': 'MB' })} · ${L({ en: 'served by', fr: 'servies par', es: 'servidas por', 'pt-BR': 'servidos por' })} ${cap.servedBy}`
+              ),
+            ])
           )
       )
     );
