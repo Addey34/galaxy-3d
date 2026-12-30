@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "asteroid-moons-rings",
+  "title": {
+    "en": "Small worlds with moons and rings",
+    "fr": "Petits mondes à lunes et à anneaux",
+    "es": "Pequeños mundos con lunas y anillos",
+    "pt-BR": "Pequenos mundos com luas e anéis"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-01T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "eugenia",
+      "from": "petit-prince",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Eugenia, 188 km across, seen from the direction of its moon Petit-Prince. In 1998, a telescope on the ground found this moon beside it: a first for an asteroid. Petit-Prince is only about 7 km across and goes round in 4.7 days, 1,165 km away. A second, smaller moon has been seen since.",
+        "fr": "Eugénie, 188 km de large, vue depuis la direction de sa lune Petit-Prince. En 1998, un télescope au sol a trouvé cette lune à côté d’elle : une première pour un astéroïde. Petit-Prince ne fait qu’environ 7 km et tourne en 4,7 jours, à 1 165 km. Une seconde lune, plus petite, a été vue depuis.",
+        "es": "Eugenia, de 188 km de ancho, vista desde la dirección de su luna Petit-Prince. En 1998, un telescopio en tierra encontró esta luna a su lado: una primicia para un asteroide. Petit-Prince mide solo unos 7 km y da la vuelta en 4,7 días, a 1165 km. Después se ha visto una segunda luna, más pequeña.",
+        "pt-BR": "Eugênia, de 188 km de largura, vista da direção de sua lua Petit-Prince. Em 1998, um telescópio em terra encontrou essa lua ao lado dela: algo inédito para um asteroide. Petit-Prince tem só uns 7 km e dá a volta em 4,7 dias, a 1165 km. Uma segunda lua, menor, foi vista depois."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sylvia",
+      "from": "romulus",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Sylvia, 277 km across, the first asteroid found with two moons: Romulus in 2001, then Remus in 2004. The camera looks from the direction of Romulus, which goes round in 3.6 days, 1,352 km away; Remus, nearer, takes only 1.4 days. From Romulus, Sylvia would look more than twenty times as wide as our full Moon.",
+        "fr": "Sylvia, 277 km de large, le premier astéroïde auquel on a trouvé deux lunes : Romulus en 2001, puis Rémus en 2004. La caméra regarde depuis la direction de Romulus, qui tourne en 3,6 jours à 1 352 km ; Rémus, plus proche, ne met que 1,4 jour. Depuis Romulus, Sylvia paraîtrait plus de vingt fois plus large que notre pleine Lune.",
+        "es": "Silvia, de 277 km de ancho, el primer asteroide al que se le encontraron dos lunas: Rómulo en 2001 y Remo en 2004. La cámara mira desde la dirección de Rómulo, que da la vuelta en 3,6 días a 1352 km; Remo, más cercano, solo tarda 1,4 días. Desde Rómulo, Silvia parecería más de veinte veces más ancha que nuestra Luna llena.",
+        "pt-BR": "Sílvia, de 277 km de largura, o primeiro asteroide em que se encontraram duas luas: Rômulo em 2001, depois Remo em 2004. A câmera olha da direção de Rômulo, que dá a volta em 3,6 dias a 1352 km; Remo, mais próximo, leva só 1,4 dia. De Rômulo, Sílvia pareceria mais de vinte vezes mais larga que a nossa Lua cheia."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "kleopatra",
+      "distanceRadii": 7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Kleopatra, the bone: two lobes joined by a thick neck, about 270 km from end to end. It turns in less than five and a half hours, so fast that it is close to losing pieces. Its two small moons may well be such pieces. The shape is measured; the ground, which has no map, is a plain grey.",
+        "fr": "Cléopâtre, l’os : deux lobes reliés par un cou épais, environ 270 km d’un bout à l’autre. Elle fait un tour en moins de cinq heures et demie, si vite qu’elle est près de perdre des morceaux. Ses deux petites lunes sont peut-être de ces morceaux. La forme est mesurée ; le sol, dont il n’existe pas de carte, est d’un gris uni.",
+        "es": "Cleopatra, el hueso: dos lóbulos unidos por un cuello grueso, unos 270 km de punta a punta. Da una vuelta en menos de cinco horas y media, tan deprisa que está cerca de perder trozos. Sus dos pequeñas lunas quizá sean esos trozos. La forma está medida; el suelo, del que no hay mapa, es de un gris liso.",
+        "pt-BR": "Cleópatra, o osso: dois lobos ligados por um pescoço grosso, cerca de 270 km de ponta a ponta. Dá uma volta em menos de cinco horas e meia, tão depressa que está perto de perder pedaços. Suas duas pequenas luas talvez sejam esses pedaços. A forma é medida; o solo, do qual não há mapa, é de um cinza liso."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "chariklo",
+      "distanceRadii": 9
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Much farther out, between Saturn and Uranus: Chariklo, about 250 km across. On 3 June 2013 it passed in front of a star, and the star also blinked just before and just after. That is how the first rings of a small world were found: two narrow ones, 386 and 400 km from its centre.",
+        "fr": "Beaucoup plus loin, entre Saturne et Uranus : Chariclo, environ 250 km de large. Le 3 juin 2013, il est passé devant une étoile, et l’étoile a aussi cligné juste avant et juste après. C’est ainsi qu’on a trouvé les premiers anneaux d’un petit monde : deux, étroits, à 386 et 400 km de son centre.",
+        "es": "Mucho más lejos, entre Saturno y Urano: Cariclo, de unos 250 km de ancho. El 3 de junio de 2013 pasó por delante de una estrella, y la estrella también parpadeó justo antes y justo después. Así se encontraron los primeros anillos de un mundo pequeño: dos, estrechos, a 386 y 400 km de su centro.",
+        "pt-BR": "Muito mais longe, entre Saturno e Urano: Cáriclo, com cerca de 250 km de largura. Em 3 de junho de 2013 passou na frente de uma estrela, e a estrela também piscou logo antes e logo depois. Foi assim que se encontraram os primeiros anéis de um mundo pequeno: dois, estreitos, a 386 e 400 km de seu centro."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "chiron",
+      "distanceRadii": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Chiron, almost 200 km across, sometimes wraps itself in a haze like a comet. On 10 September 2023 a star showed three narrow rings, 273, 325 and 438 km from its centre, inside a thin disc of dust. Earlier passes did not show the same ones: these rings are changing, and may be forming before our eyes.",
+        "fr": "Chiron, presque 200 km de large, s’entoure parfois d’un voile, comme une comète. Le 10 septembre 2023, une étoile a révélé trois anneaux étroits, à 273, 325 et 438 km de son centre, dans un mince disque de poussière. Les passages d’avant ne montraient pas les mêmes : ces anneaux changent, et se forment peut-être sous nos yeux.",
+        "es": "Quirón, de casi 200 km de ancho, a veces se envuelve en un velo, como un cometa. El 10 de septiembre de 2023 una estrella mostró tres anillos estrechos, a 273, 325 y 438 km de su centro, dentro de un fino disco de polvo. Los pasos anteriores no mostraban los mismos: estos anillos cambian, y quizá se estén formando ante nuestros ojos.",
+        "pt-BR": "Quíron, com quase 200 km de largura, às vezes se envolve em um véu, como um cometa. Em 10 de setembro de 2023 uma estrela mostrou três anéis estreitos, a 273, 325 e 438 km de seu centro, dentro de um fino disco de poeira. As passagens anteriores não mostravam os mesmos: esses anéis mudam, e talvez estejam se formando diante dos nossos olhos."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the sizes, the orbits of the moons and the rings come from published measurements, cited on each card. No probe has visited these worlds, and there is no map of their ground: their colours are plain. The moons, a few kilometres across, are shown at their real size, and can be invisible from this far.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les tailles, les orbites des lunes et les anneaux viennent de mesures publiées, citées sur chaque fiche. Aucune sonde n’a visité ces mondes, et il n’existe pas de carte de leur sol : leurs couleurs sont unies. Les lunes, de quelques kilomètres, sont montrées à leur vraie taille, et peuvent être invisibles d’aussi loin.",
+        "es": "Lo que esta visita midió y lo que representó: los tamaños, las órbitas de las lunas y los anillos vienen de mediciones publicadas, citadas en cada ficha. Ninguna sonda ha visitado estos mundos, y no hay mapa de su suelo: sus colores son lisos. Las lunas, de unos pocos kilómetros, se muestran a su tamaño real, y pueden ser invisibles desde tan lejos.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os tamanhos, as órbitas das luas e os anéis vêm de medições publicadas, citadas em cada ficha. Nenhuma sonda visitou esses mundos, e não há mapa de seu solo: suas cores são lisas. As luas, de poucos quilômetros, são mostradas em seu tamanho real, e podem ser invisíveis de tão longe."
+      }
+    }
+  ]
+}

@@ -23,17 +23,24 @@
     "neptune-small-moons",
     "apophis-2029",
     "asteroids-small-to-large",
+    "asteroid-moons-rings",
     "comets-visited",
     "pluto-family",
     "distant-dwarfs",
     "haumea-system",
     "parker-venus-sun",
+    "ulysses-stereo-sun",
     "solar-orbiter-venus-sun",
     "messenger-mercury",
     "bepicolombo-mercury",
+    "venus-express-akatsuki",
     "exomars-tgo-mars",
     "mars-express-moons",
+    "mars-odyssey-insight",
+    "moon-lro-artemis",
     "jwst-l2",
+    "space-telescopes",
+    "pioneers-jupiter-saturn",
     "voyager1-jupiter-saturn",
     "voyager2-giants",
     "galileo-jupiter",
@@ -49,6 +56,7 @@
     "dawn-vesta-ceres",
     "rosetta-67p",
     "stardust-wild-2",
+    "deep-impact-comets",
     "new-horizons-pluto"
   ],
   "sections": [
@@ -91,14 +99,14 @@
     {
       "from": "parker-venus-sun",
       "title": {
-        "en": "Missions to the Sun, Mercury and Mars",
-        "fr": "Missions vers le Soleil, Mercure et Mars",
-        "es": "Misiones al Sol, Mercurio y Marte",
-        "pt-BR": "Missões ao Sol, a Mercúrio e a Marte"
+        "en": "Missions to the Sun, the Moon and the nearby planets",
+        "fr": "Missions vers le Soleil, la Lune et les planètes proches",
+        "es": "Misiones al Sol, la Luna y los planetas cercanos",
+        "pt-BR": "Missões ao Sol, à Lua e aos planetas próximos"
       }
     },
     {
-      "from": "voyager1-jupiter-saturn",
+      "from": "pioneers-jupiter-saturn",
       "title": {
         "en": "Missions to the giant planets",
         "fr": "Missions vers les planètes géantes",

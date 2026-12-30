@@ -1,0 +1,141 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "space-telescopes",
+  "title": {
+    "en": "Where space telescopes live",
+    "fr": "Où vivent les télescopes de l’espace",
+    "es": "Dónde viven los telescopios espaciales",
+    "pt-BR": "Onde vivem os telescópios espaciais"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "tess",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "tess",
+      "distanceRadii": 5.7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "17 May 2018, 06:34:36 UTC. TESS, which looks for planets around other stars, passes 9,990 km from the centre of the Moon, at 1.31 km/s. It is not a visit: the Moon’s gravity throws it onto the long orbit it needs, almost for free.",
+        "fr": "17 mai 2018, 06:34:36 UTC. TESS, qui cherche des planètes autour d’autres étoiles, passe à 9 990 km du centre de la Lune, à 1,31 km/s. Ce n’est pas une visite : la gravité de la Lune la lance sur la longue orbite dont elle a besoin, presque gratuitement.",
+        "es": "17 de mayo de 2018, 06:34:36 UTC. TESS, que busca planetas alrededor de otras estrellas, pasa a 9990 km del centro de la Luna, a 1,31 km/s. No es una visita: la gravedad de la Luna lo lanza a la larga órbita que necesita, casi gratis.",
+        "pt-BR": "17 de maio de 2018, 06:34:36 UTC. O TESS, que procura planetas em torno de outras estrelas, passa a 9990 km do centro da Lua, a 1,31 km/s. Não é uma visita: a gravidade da Lua o lança na longa órbita de que ele precisa, quase de graça."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-06-01T04:20:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "chandra",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 June 2026. Chandra, which sees X-rays, is 144,557 km from the centre of the Earth, more than a third of the way to the Moon. A day and a half later it will dive to 17,067 km and climb again. Close to the Earth, belts of radiation would blind it: it spends most of its time far away.",
+        "fr": "1er juin 2026. Chandra, qui voit les rayons X, est à 144 557 km du centre de la Terre, plus du tiers du chemin vers la Lune. Un jour et demi plus tard, il plongera à 17 067 km avant de remonter. Près de la Terre, des ceintures de radiations l’aveugleraient : il passe le plus clair de son temps au loin.",
+        "es": "1 de junio de 2026. Chandra, que ve los rayos X, está a 144 557 km del centro de la Tierra, más de un tercio del camino a la Luna. Un día y medio después bajará a 17 067 km y volverá a subir. Cerca de la Tierra, unos cinturones de radiación lo cegarían: pasa la mayor parte del tiempo lejos.",
+        "pt-BR": "1 de junho de 2026. O Chandra, que vê os raios X, está a 144 557 km do centro da Terra, mais de um terço do caminho até a Lua. Um dia e meio depois descerá a 17 067 km e subirá de novo. Perto da Terra, cinturões de radiação o cegariam: ele passa a maior parte do tempo longe."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "soho",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same moment, seen from the direction of SOHO, 1.29 million km away towards the Sun. The Earth is fully lit, like a full Moon. SOHO has its back to it: from there, nothing ever hides the Sun, which it has been watching since 1996.",
+        "fr": "Le même instant, vu depuis la direction de SOHO, à 1,29 million de km de nous, du côté du Soleil. La Terre est éclairée de face, comme une pleine Lune. SOHO lui tourne le dos : de là, rien ne cache jamais le Soleil, qu’il surveille depuis 1996.",
+        "es": "El mismo instante, visto desde la dirección de SOHO, a 1,29 millones de km de nosotros, hacia el Sol. La Tierra está iluminada de frente, como una Luna llena. SOHO le da la espalda: desde allí nada tapa nunca el Sol, que vigila desde 1996.",
+        "pt-BR": "O mesmo instante, visto da direção do SOHO, a 1,29 milhão de km de nós, do lado do Sol. A Terra está iluminada de frente, como uma Lua cheia. O SOHO lhe dá as costas: dali nada jamais esconde o Sol, que ele vigia desde 1996."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "euclid",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same moment again, from the opposite direction: Euclid, 1.67 million km away, on the night side. The Earth shows only a thin bright edge. Euclid, like Webb, keeps the Sun, the Earth and the Moon behind it, all on the same side, and maps the galaxies in the dark.",
+        "fr": "Encore le même instant, depuis la direction opposée : Euclid, à 1,67 million de km, du côté de la nuit. La Terre n’a plus qu’un mince bord éclairé. Comme Webb, Euclid garde le Soleil, la Terre et la Lune dans son dos, tous du même côté, et cartographie les galaxies dans le noir.",
+        "es": "Otra vez el mismo instante, desde la dirección opuesta: Euclid, a 1,67 millones de km, en el lado de la noche. La Tierra solo tiene un fino borde iluminado. Como Webb, Euclid deja el Sol, la Tierra y la Luna a su espalda, todos del mismo lado, y cartografía las galaxias en la oscuridad.",
+        "pt-BR": "De novo o mesmo instante, da direção oposta: o Euclid, a 1,67 milhão de km, do lado da noite. A Terra tem apenas uma fina borda iluminada. Como o Webb, o Euclid mantém o Sol, a Terra e a Lua às suas costas, todos do mesmo lado, e mapeia as galáxias no escuro."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-10-30T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "kepler"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "30 October 2018. Kepler is switched off, out of fuel, after finding more than 2,600 planets. It never went round the Earth: it followed us round the Sun, a little slower, and fell behind by a little more each year. That day it is 170 million km from us, farther than the Sun.",
+        "fr": "30 octobre 2018. Kepler est arrêté, à court de carburant, après avoir trouvé plus de 2 600 planètes. Il n’a jamais tourné autour de la Terre : il nous suivait autour du Soleil, un peu plus lentement, et prenait chaque année un peu plus de retard. Ce jour-là, il est à 170 millions de km de nous, plus loin que le Soleil.",
+        "es": "30 de octubre de 2018. Kepler se apaga, sin combustible, tras encontrar más de 2600 planetas. Nunca giró alrededor de la Tierra: nos seguía alrededor del Sol, un poco más despacio, y cada año se quedaba un poco más atrás. Ese día está a 170 millones de km de nosotros, más lejos que el Sol.",
+        "pt-BR": "30 de outubro de 2018. O Kepler é desligado, sem combustível, depois de encontrar mais de 2600 planetas. Nunca girou em torno da Terra: seguia-nos em volta do Sol, um pouco mais devagar, e a cada ano ficava um pouco mais para trás. Nesse dia está a 170 milhões de km de nós, mais longe que o Sol."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-01T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "roman",
+      "distanceRadii": 12
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 December 2026. The newest of the family, the Nancy Grace Roman telescope, launched on 30 August, is 1.20 million km away, on the night side, near Webb and Euclid. Its mirror is as wide as Hubble’s, 2.4 m, but its camera takes in a far larger piece of sky at once.",
+        "fr": "1er décembre 2026. Le dernier-né de la famille, le télescope Nancy Grace Roman, lancé le 30 août, est à 1,20 million de km, du côté de la nuit, dans les parages de Webb et d’Euclid. Son miroir est aussi large que celui de Hubble, 2,4 m, mais sa caméra embrasse d’un coup un morceau de ciel bien plus grand.",
+        "es": "1 de diciembre de 2026. El más joven de la familia, el telescopio Nancy Grace Roman, lanzado el 30 de agosto, está a 1,20 millones de km, en el lado de la noche, en la zona de Webb y Euclid. Su espejo es tan ancho como el de Hubble, 2,4 m, pero su cámara abarca de una vez un trozo de cielo mucho mayor.",
+        "pt-BR": "1 de dezembro de 2026. O mais novo da família, o telescópio Nancy Grace Roman, lançado em 30 de agosto, está a 1,20 milhão de km, do lado da noite, na região do Webb e do Euclid. Seu espelho é tão largo quanto o do Hubble, 2,4 m, mas sua câmera abrange de uma só vez um pedaço de céu bem maior."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the distances come from the JPL Horizons trajectories, and the Earth is lit as it was at each moment. The cameras look from the direction of each telescope, but from nearer. Galaxy has no 3D model of these telescopes, so none is drawn; Webb, which has one, has its own tour.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les distances viennent des trajectoires de JPL Horizons, et la Terre est éclairée comme elle l’était à chaque instant. Les caméras regardent depuis la direction de chaque télescope, mais de plus près. Galaxy n’a pas de modèle 3D de ces télescopes, aucun n’est donc dessiné ; Webb, qui en a un, a sa propre visite.",
+        "es": "Lo que esta visita midió y lo que representó: las distancias vienen de las trayectorias de JPL Horizons, y la Tierra está iluminada como lo estaba en cada instante. Las cámaras miran desde la dirección de cada telescopio, pero de más cerca. Galaxy no tiene un modelo 3D de estos telescopios, así que no se dibuja ninguno; Webb, que sí lo tiene, cuenta con su propia visita.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as distâncias vêm das trajetórias do JPL Horizons, e a Terra está iluminada como estava em cada instante. As câmeras olham da direção de cada telescópio, mas de mais perto. O Galaxy não tem modelo 3D de nenhum desses telescópios, então nenhum é desenhado; o Webb, que tem um, conta com sua própria visita."
+      }
+    }
+  ]
+}
