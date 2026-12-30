@@ -402,6 +402,13 @@ for (const {
     // L'écran dit d'où viennent les hauteurs et à qui appartiennent les données.
     const line = page.locator('.si-buildings');
     await expect(line).toBeVisible();
+    // Le bandeau se replie de lui-même au-dessus d'une ville : la légende des couleurs et le crédit restent.
+    const fold = page.locator('#surface-imagery .si-toggle');
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect(line.locator('.si-swatch').first()).toBeVisible();
+    await expect(line.locator('.si-buildings-credit')).toBeVisible();
+    await fold.dispatchEvent('click');
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
     await expect(line).toContainText('3D buildings');
     // La légende suit les tuiles posées (« mesurée » n'y figure qu'une fois des hauteurs mesurées à l'écran) :
     // attente bornée par ses propres 60 s, pas par le délai d'assertion des scènes calmes.
@@ -427,12 +434,11 @@ for (const {
       .analyze();
     expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual([]);
 
-    // Bandeau replié (l'état de départ d'un téléphone) : la légende se range, le crédit JAMAIS.
-    const fold = page.locator('#surface-imagery .si-toggle');
-    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    // Bandeau replié (l'état de départ d'un téléphone) : le compte se range, légende et crédit JAMAIS.
     await fold.dispatchEvent('click');
     await expect(fold).toHaveAttribute('aria-expanded', 'false');
-    await expect(line.locator('.si-swatch').first()).toBeHidden();
+    await expect(line.locator('.si-swatch').first()).toBeVisible();
+    await expect(line.getByText('3D buildings')).toBeHidden();
     await expect(line.locator('.si-buildings-credit')).toBeVisible();
     for (const piece of credit)
       await expect(line.locator('.si-buildings-credit')).toContainText(piece);

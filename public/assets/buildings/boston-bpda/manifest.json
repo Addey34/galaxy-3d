@@ -1,0 +1,457 @@
+{
+  "id": "boston-bpda",
+  "title": "Bâtiments de Boston, Analyze Boston",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/boston-bpda/c10796ccc6",
+  "source": {
+    "name": "Analyze Boston, Boston Buildings with Roof Breaks",
+    "typeName": "boston-buildings-with-roof-breaks",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL) 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/pddl/1-0/",
+    "attribution": "Boston Buildings with Roof Breaks, City of Boston Planning Department, Analyze Boston (PDDL). Heights converted from feet to metres.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    -71.192,
+    42.225,
+    -70.98,
+    42.4
+  ],
+  "totals": {
+    "tiles": 69,
+    "bytes": 8662366,
+    "sourceFeatures": 127642,
+    "polygons": 127654,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 22692,
+      "measured": 104962,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 0
+    }
+  },
+  "tiles": [
+    {
+      "column": 4952,
+      "row": 6060,
+      "buildings": 614,
+      "bytes": 41322
+    },
+    {
+      "column": 4952,
+      "row": 6063,
+      "buildings": 86,
+      "bytes": 3966
+    },
+    {
+      "column": 4952,
+      "row": 6064,
+      "buildings": 420,
+      "bytes": 24572
+    },
+    {
+      "column": 4952,
+      "row": 6065,
+      "buildings": 323,
+      "bytes": 17561
+    },
+    {
+      "column": 4953,
+      "row": 6059,
+      "buildings": 18,
+      "bytes": 1722
+    },
+    {
+      "column": 4953,
+      "row": 6060,
+      "buildings": 4352,
+      "bytes": 302900
+    },
+    {
+      "column": 4953,
+      "row": 6061,
+      "buildings": 913,
+      "bytes": 78151
+    },
+    {
+      "column": 4953,
+      "row": 6063,
+      "buildings": 891,
+      "bytes": 51881
+    },
+    {
+      "column": 4953,
+      "row": 6064,
+      "buildings": 5713,
+      "bytes": 349247
+    },
+    {
+      "column": 4953,
+      "row": 6065,
+      "buildings": 3665,
+      "bytes": 208223
+    },
+    {
+      "column": 4953,
+      "row": 6066,
+      "buildings": 597,
+      "bytes": 35767
+    },
+    {
+      "column": 4954,
+      "row": 6059,
+      "buildings": 1316,
+      "bytes": 92252
+    },
+    {
+      "column": 4954,
+      "row": 6060,
+      "buildings": 2611,
+      "bytes": 222309
+    },
+    {
+      "column": 4954,
+      "row": 6061,
+      "buildings": 213,
+      "bytes": 21491
+    },
+    {
+      "column": 4954,
+      "row": 6062,
+      "buildings": 246,
+      "bytes": 17210
+    },
+    {
+      "column": 4954,
+      "row": 6063,
+      "buildings": 1128,
+      "bytes": 79332
+    },
+    {
+      "column": 4954,
+      "row": 6064,
+      "buildings": 6049,
+      "bytes": 389091
+    },
+    {
+      "column": 4954,
+      "row": 6065,
+      "buildings": 2188,
+      "bytes": 127696
+    },
+    {
+      "column": 4954,
+      "row": 6066,
+      "buildings": 2320,
+      "bytes": 134240
+    },
+    {
+      "column": 4954,
+      "row": 6067,
+      "buildings": 1701,
+      "bytes": 91635
+    },
+    {
+      "column": 4955,
+      "row": 6059,
+      "buildings": 165,
+      "bytes": 17331
+    },
+    {
+      "column": 4955,
+      "row": 6060,
+      "buildings": 344,
+      "bytes": 40736
+    },
+    {
+      "column": 4955,
+      "row": 6061,
+      "buildings": 1078,
+      "bytes": 93146
+    },
+    {
+      "column": 4955,
+      "row": 6062,
+      "buildings": 3764,
+      "bytes": 289136
+    },
+    {
+      "column": 4955,
+      "row": 6063,
+      "buildings": 2347,
+      "bytes": 162597
+    },
+    {
+      "column": 4955,
+      "row": 6064,
+      "buildings": 3267,
+      "bytes": 205021
+    },
+    {
+      "column": 4955,
+      "row": 6065,
+      "buildings": 4295,
+      "bytes": 253233
+    },
+    {
+      "column": 4955,
+      "row": 6066,
+      "buildings": 2904,
+      "bytes": 187316
+    },
+    {
+      "column": 4955,
+      "row": 6067,
+      "buildings": 492,
+      "bytes": 24088
+    },
+    {
+      "column": 4956,
+      "row": 6059,
+      "buildings": 2,
+      "bytes": 106
+    },
+    {
+      "column": 4956,
+      "row": 6060,
+      "buildings": 2124,
+      "bytes": 198852
+    },
+    {
+      "column": 4956,
+      "row": 6061,
+      "buildings": 2695,
+      "bytes": 212745
+    },
+    {
+      "column": 4956,
+      "row": 6062,
+      "buildings": 4462,
+      "bytes": 352382
+    },
+    {
+      "column": 4956,
+      "row": 6063,
+      "buildings": 1805,
+      "bytes": 135179
+    },
+    {
+      "column": 4956,
+      "row": 6064,
+      "buildings": 3368,
+      "bytes": 232836
+    },
+    {
+      "column": 4956,
+      "row": 6065,
+      "buildings": 2982,
+      "bytes": 175578
+    },
+    {
+      "column": 4956,
+      "row": 6066,
+      "buildings": 25,
+      "bytes": 1487
+    },
+    {
+      "column": 4957,
+      "row": 6057,
+      "buildings": 12,
+      "bytes": 896
+    },
+    {
+      "column": 4957,
+      "row": 6058,
+      "buildings": 2596,
+      "bytes": 134228
+    },
+    {
+      "column": 4957,
+      "row": 6059,
+      "buildings": 1956,
+      "bytes": 114932
+    },
+    {
+      "column": 4957,
+      "row": 6060,
+      "buildings": 4446,
+      "bytes": 321366
+    },
+    {
+      "column": 4957,
+      "row": 6061,
+      "buildings": 2673,
+      "bytes": 194719
+    },
+    {
+      "column": 4957,
+      "row": 6062,
+      "buildings": 5192,
+      "bytes": 410708
+    },
+    {
+      "column": 4957,
+      "row": 6063,
+      "buildings": 5509,
+      "bytes": 423543
+    },
+    {
+      "column": 4957,
+      "row": 6064,
+      "buildings": 5641,
+      "bytes": 393179
+    },
+    {
+      "column": 4957,
+      "row": 6065,
+      "buildings": 1541,
+      "bytes": 96067
+    },
+    {
+      "column": 4958,
+      "row": 6058,
+      "buildings": 1179,
+      "bytes": 74297
+    },
+    {
+      "column": 4958,
+      "row": 6059,
+      "buildings": 2398,
+      "bytes": 122746
+    },
+    {
+      "column": 4958,
+      "row": 6060,
+      "buildings": 966,
+      "bytes": 81366
+    },
+    {
+      "column": 4958,
+      "row": 6061,
+      "buildings": 4478,
+      "bytes": 272038
+    },
+    {
+      "column": 4958,
+      "row": 6062,
+      "buildings": 2688,
+      "bytes": 215428
+    },
+    {
+      "column": 4958,
+      "row": 6063,
+      "buildings": 1735,
+      "bytes": 112221
+    },
+    {
+      "column": 4958,
+      "row": 6064,
+      "buildings": 3797,
+      "bytes": 241407
+    },
+    {
+      "column": 4958,
+      "row": 6065,
+      "buildings": 1,
+      "bytes": 51
+    },
+    {
+      "column": 4959,
+      "row": 6058,
+      "buildings": 3024,
+      "bytes": 186040
+    },
+    {
+      "column": 4959,
+      "row": 6059,
+      "buildings": 1689,
+      "bytes": 96451
+    },
+    {
+      "column": 4959,
+      "row": 6060,
+      "buildings": 144,
+      "bytes": 9920
+    },
+    {
+      "column": 4959,
+      "row": 6061,
+      "buildings": 2332,
+      "bytes": 147504
+    },
+    {
+      "column": 4959,
+      "row": 6062,
+      "buildings": 26,
+      "bytes": 3834
+    },
+    {
+      "column": 4960,
+      "row": 6057,
+      "buildings": 296,
+      "bytes": 19624
+    },
+    {
+      "column": 4960,
+      "row": 6058,
+      "buildings": 1735,
+      "bytes": 111965
+    },
+    {
+      "column": 4960,
+      "row": 6059,
+      "buildings": 36,
+      "bytes": 1560
+    },
+    {
+      "column": 4960,
+      "row": 6060,
+      "buildings": 20,
+      "bytes": 1112
+    },
+    {
+      "column": 4960,
+      "row": 6061,
+      "buildings": 15,
+      "bytes": 837
+    },
+    {
+      "column": 4960,
+      "row": 6062,
+      "buildings": 32,
+      "bytes": 1340
+    },
+    {
+      "column": 4961,
+      "row": 6057,
+      "buildings": 1,
+      "bytes": 59
+    },
+    {
+      "column": 4961,
+      "row": 6060,
+      "buildings": 4,
+      "bytes": 184
+    },
+    {
+      "column": 4961,
+      "row": 6061,
+      "buildings": 2,
+      "bytes": 110
+    },
+    {
+      "column": 4961,
+      "row": 6062,
+      "buildings": 7,
+      "bytes": 297
+    }
+  ]
+}

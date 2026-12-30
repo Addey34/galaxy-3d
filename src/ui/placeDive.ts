@@ -26,7 +26,14 @@ import type { DrawnPlace } from './gazetteerOverlay';
 export type DivePlace = Pick<
   DrawnPlace,
   'body' | 'name' | 'lat' | 'lon' | 'diameterKm'
->;
+> & {
+  /**
+   * Arriver comme un avion plutôt qu'à la verticale : une fois le lieu cadré d'en haut, descendre à cette
+   * altitude (km au-dessus du sol), en retrait, le regard vers le lieu. Sans effet en Éducatif, où la
+   * caméra ne regarde jamais l'horizon.
+   */
+  arriveKm?: number;
+};
 
 /** Durée du vol de la dernière approche, en ms (nulle sous `prefers-reduced-motion`). */
 const DIVE_DURATION_MS = 1600;
@@ -37,8 +44,18 @@ const PERSIST_MS = 60_000;
 /** Cadence (ms) à laquelle une plongée persistante vérifie qu'elle est arrivée. */
 const PERSIST_INTERVAL_MS = 700;
 
-/** Écart toléré entre la distance voulue et la distance obtenue, avant de dire « arrivée ». */
-const REACHED_TOLERANCE = 1.05;
+/**
+ * Écart toléré entre l'ALTITUDE voulue et l'altitude obtenue, avant de dire « arrivée ». Compté sur la
+ * distance au centre (jusqu'au 2026-12-30), 5 % valaient 318 km sur la Terre : la plongée sur Boston se
+ * croyait arrivée à 23 km du sol pour 7 demandés.
+ */
+const REACHED_TOLERANCE = 1.1;
+
+/**
+ * Retrait de la caméra à l'arrivée oblique, en altitudes : à 1 km du sol, le regard relevé vers l'horizon
+ * (`core/horizonTilt.ts`) touche le sol à 2,8 altitudes devant ; un peu moins met le lieu sous le centre.
+ */
+const ARRIVE_BACK_ALTITUDES = 2.2;
 
 /** Durée d'affichage du repère d'une plongée, ms : le temps d'une visite guidée, pas plus. */
 const MARKER_MS = 90_000;
@@ -102,6 +119,8 @@ export function setupPlaceDive(
   let frame = 0;
   /** Distance (unités de scène) de la dernière plongée lancée, `0` avant la première. */
   let wanted = 0;
+  /** Rayon du sol au lieu visé, dans la même unité : l'altitude se compte de là. */
+  let wantedGround = 0;
   /**
    * L'INTENTION du repère (`core/markerIntent.ts`) : un repère dont le chargement finit APRÈS un
    * abandon (geste, Échap, autre corps) ne se pose pas, et une plongée rejouée ne le repose que
@@ -193,7 +212,7 @@ export function setupPlaceDive(
     true
   );
 
-  const dive = (place: DivePlace, replay = false): boolean => {
+  const dive = (place: DivePlace, replay = false, oblique = false): boolean => {
     const object = sceneSystem.getBody(place.body);
     const km = radiusKm(place.body);
     const sceneRadius =
@@ -206,42 +225,69 @@ export function setupPlaceDive(
     if (!view) return false;
     // Relu à CHAQUE image du vol : le sol tourne pendant qu'on descend (240 m par seconde à l'équateur de Mars), et une cible figée au
     // départ laissait le lieu hors du cadre à l'arrivée d'une plongée serrée.
-    const aim = () =>
-      viewAnglesFromDirection(
-        object
-          .surfacePointToWorld(
-            place.lat,
-            iauLongitudeToSceneLongitude(place.lon)
-          )
-          .clone()
-          .sub(object.group.getWorldPosition(new THREE.Vector3()))
-      );
+    const placePoint = () =>
+      object
+        .surfacePointToWorld(place.lat, iauLongitudeToSceneLongitude(place.lon))
+        .clone();
+    const camera = cameraSystem.camera;
+    const altitude =
+      oblique && place.arriveKm
+        ? place.arriveKm
+        : altitudeToFrame(place.diameterKm, camera.fov, camera.aspect);
+    const aim = () => {
+      const out = placePoint()
+        .sub(object.group.getWorldPosition(new THREE.Vector3()))
+        .normalize();
+      if (oblique) {
+        // Le haut de l'image est l'axe Y de la scène, projeté sur le sol : on recule à l'opposé.
+        const up = new THREE.Vector3(0, 1, 0).addScaledVector(out, -out.y);
+        out.addScaledVector(
+          up.normalize(),
+          (-ARRIVE_BACK_ALTITUDES * altitude) / km
+        );
+      }
+      return viewAnglesFromDirection(out);
+    };
     const target = aim();
     if (!target) return false;
 
-    const camera = cameraSystem.camera;
-    const altitude = altitudeToFrame(
-      place.diameterKm,
-      camera.fov,
-      camera.aspect
+    // L'altitude se compte depuis le SOL du lieu, pas depuis la sphère moyenne : l'ellipsoïde passe
+    // 4,7 km plus bas à Vienne. Le relief mesuré n'est connu que sous la caméra, donc au rejeu.
+    const figure = object.figureRatioToward(placePoint());
+    const ground = replay
+      ? Math.max(
+          figure,
+          object.getClearanceRadius('explo', placePoint()) /
+            object.getFrameRadius('explo')
+        )
+      : figure;
+    const distance = diveDistance(
+      sceneRadius * ground,
+      km * ground,
+      altitude,
+      oblique ? 0 : undefined
     );
-    const distance = diveDistance(sceneRadius, km, altitude);
     if (!(distance > 0)) return false;
 
     // Une plongée rejouée ne change pas d'intention : elle ne doit pas invalider le repère en attente.
     if (!replay) cancel();
     wanted = distance;
-    // Le lieu visé reste au centre : sans cela le relevé vers l'horizon le rejette sous l'écran.
-    cameraSystem.holdLevelView();
+    wantedGround = sceneRadius * ground;
+    // Le lieu visé reste au centre : sans cela le relevé vers l'horizon le rejette sous l'écran. À
+    // l'arrivée oblique, c'est ce relevé qu'on veut.
+    if (oblique) cameraSystem.releaseLevelView();
+    else cameraSystem.holdLevelView();
     // Les noms sont sur un canevas : sans cette annonce, la plongée serait muette pour un
-    // lecteur d'écran, qui n'a de toute façon aucun moyen de cliquer un nom.
-    getAnnouncer().announce(
-      t('a11y.placeDive', {
-        place: place.name,
-        body: bodyDisplayName(place.body),
-      }),
-      'place-dive'
-    );
+    // lecteur d'écran, qui n'a de toute façon aucun moyen de cliquer un nom. Une seule fois : un rejeu
+    // n'apprend rien.
+    if (!replay)
+      getAnnouncer().announce(
+        t('a11y.placeDive', {
+          place: place.name,
+          body: bodyDisplayName(place.body),
+        }),
+        'place-dive'
+      );
     const publish = (): void => {
       canvas.dataset['placeDive'] = `${place.name}|${distance.toFixed(4)}`;
     };
@@ -307,7 +353,12 @@ export function setupPlaceDive(
 
   const reached = (): boolean => {
     const view = cameraSystem.getViewAngles();
-    return wanted > 0 && !!view && view.distance <= wanted * REACHED_TOLERANCE;
+    return (
+      wanted > 0 &&
+      !!view &&
+      view.distance - wantedGround <=
+        (wanted - wantedGround) * REACHED_TOLERANCE
+    );
   };
 
   let persistTimer: number | null = null;
@@ -326,13 +377,22 @@ export function setupPlaceDive(
     if (!dive(place)) return false;
     halted = false;
     const startedAt = performance.now();
+    let oblique = false;
     persistTimer = window.setInterval(() => {
-      if (halted || reached() || performance.now() - startedAt > PERSIST_MS) {
+      if (halted || performance.now() - startedAt > PERSIST_MS) {
         halt();
         return;
       }
       // Encore en vol : on laisse finir. Sinon on rejoue, la borne d'approche a pu descendre.
-      if (frame === 0) dive(place, true);
+      if (frame !== 0) return;
+      if (reached()) {
+        if (oblique || !place.arriveKm || !cameraSystem.looksAtHorizon) {
+          halt();
+          return;
+        }
+        oblique = true;
+      }
+      dive(place, true, oblique);
     }, PERSIST_INTERVAL_MS);
     return true;
   };

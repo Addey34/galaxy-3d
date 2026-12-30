@@ -1,0 +1,283 @@
+{
+  "id": "cologne-lod2",
+  "title": "Bâtiments de Cologne, modèle LoD2 (Geobasis NRW)",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/cologne-lod2/55f63b9cd7",
+  "source": {
+    "name": "3D-Gebäudemodell LoD2, Nordrhein-Westfalen",
+    "typeName": "3d-gm_lod2_kacheln",
+    "license": "Datenlizenz Deutschland, Zero, Version 2.0",
+    "licenseUrl": "https://www.govdata.de/dl-de/zero-2-0",
+    "attribution": "Geobasis NRW, 3D-Gebäudemodell LoD2, Datenlizenz Deutschland Zero 2.0",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    6.90616,
+    50.90192,
+    7.02309,
+    50.9758
+  ],
+  "totals": {
+    "tiles": 40,
+    "bytes": 4152681,
+    "sourceFeatures": 113619,
+    "polygons": 113619,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 1,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 0,
+      "measured": 106381,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 7238
+    }
+  },
+  "tiles": [
+    {
+      "column": 8506,
+      "row": 5486,
+      "buildings": 64,
+      "bytes": 2784
+    },
+    {
+      "column": 8506,
+      "row": 5487,
+      "buildings": 2633,
+      "bytes": 85951
+    },
+    {
+      "column": 8506,
+      "row": 5488,
+      "buildings": 6040,
+      "bytes": 210500
+    },
+    {
+      "column": 8506,
+      "row": 5489,
+      "buildings": 2051,
+      "bytes": 78241
+    },
+    {
+      "column": 8506,
+      "row": 5490,
+      "buildings": 4667,
+      "bytes": 173901
+    },
+    {
+      "column": 8506,
+      "row": 5491,
+      "buildings": 1849,
+      "bytes": 67663
+    },
+    {
+      "column": 8506,
+      "row": 5492,
+      "buildings": 2,
+      "bytes": 78
+    },
+    {
+      "column": 8507,
+      "row": 5486,
+      "buildings": 723,
+      "bytes": 22589
+    },
+    {
+      "column": 8507,
+      "row": 5487,
+      "buildings": 3588,
+      "bytes": 127888
+    },
+    {
+      "column": 8507,
+      "row": 5488,
+      "buildings": 5069,
+      "bytes": 182463
+    },
+    {
+      "column": 8507,
+      "row": 5489,
+      "buildings": 6832,
+      "bytes": 255136
+    },
+    {
+      "column": 8507,
+      "row": 5490,
+      "buildings": 5834,
+      "bytes": 214426
+    },
+    {
+      "column": 8507,
+      "row": 5491,
+      "buildings": 5286,
+      "bytes": 191470
+    },
+    {
+      "column": 8507,
+      "row": 5492,
+      "buildings": 173,
+      "bytes": 5375
+    },
+    {
+      "column": 8508,
+      "row": 5486,
+      "buildings": 723,
+      "bytes": 28413
+    },
+    {
+      "column": 8508,
+      "row": 5487,
+      "buildings": 7440,
+      "bytes": 261784
+    },
+    {
+      "column": 8508,
+      "row": 5488,
+      "buildings": 6671,
+      "bytes": 255825
+    },
+    {
+      "column": 8508,
+      "row": 5489,
+      "buildings": 6967,
+      "bytes": 290333
+    },
+    {
+      "column": 8508,
+      "row": 5490,
+      "buildings": 7464,
+      "bytes": 271280
+    },
+    {
+      "column": 8508,
+      "row": 5491,
+      "buildings": 3297,
+      "bytes": 123783
+    },
+    {
+      "column": 8508,
+      "row": 5492,
+      "buildings": 61,
+      "bytes": 1935
+    },
+    {
+      "column": 8509,
+      "row": 5486,
+      "buildings": 386,
+      "bytes": 15350
+    },
+    {
+      "column": 8509,
+      "row": 5487,
+      "buildings": 3122,
+      "bytes": 117618
+    },
+    {
+      "column": 8509,
+      "row": 5488,
+      "buildings": 911,
+      "bytes": 40741
+    },
+    {
+      "column": 8509,
+      "row": 5489,
+      "buildings": 2939,
+      "bytes": 110897
+    },
+    {
+      "column": 8509,
+      "row": 5490,
+      "buildings": 1571,
+      "bytes": 57053
+    },
+    {
+      "column": 8509,
+      "row": 5491,
+      "buildings": 2858,
+      "bytes": 116398
+    },
+    {
+      "column": 8509,
+      "row": 5492,
+      "buildings": 7,
+      "bytes": 269
+    },
+    {
+      "column": 8510,
+      "row": 5486,
+      "buildings": 498,
+      "bytes": 20738
+    },
+    {
+      "column": 8510,
+      "row": 5487,
+      "buildings": 3536,
+      "bytes": 123984
+    },
+    {
+      "column": 8510,
+      "row": 5488,
+      "buildings": 2697,
+      "bytes": 92807
+    },
+    {
+      "column": 8510,
+      "row": 5489,
+      "buildings": 4229,
+      "bytes": 151147
+    },
+    {
+      "column": 8510,
+      "row": 5490,
+      "buildings": 2267,
+      "bytes": 78625
+    },
+    {
+      "column": 8510,
+      "row": 5491,
+      "buildings": 3579,
+      "bytes": 115333
+    },
+    {
+      "column": 8511,
+      "row": 5486,
+      "buildings": 519,
+      "bytes": 17049
+    },
+    {
+      "column": 8511,
+      "row": 5487,
+      "buildings": 2054,
+      "bytes": 70462
+    },
+    {
+      "column": 8511,
+      "row": 5488,
+      "buildings": 1928,
+      "bytes": 66996
+    },
+    {
+      "column": 8511,
+      "row": 5489,
+      "buildings": 2020,
+      "bytes": 70492
+    },
+    {
+      "column": 8511,
+      "row": 5490,
+      "buildings": 818,
+      "bytes": 26354
+    },
+    {
+      "column": 8511,
+      "row": 5491,
+      "buildings": 246,
+      "bytes": 8550
+    }
+  ]
+}

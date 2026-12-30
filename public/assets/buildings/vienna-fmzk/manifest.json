@@ -1,0 +1,259 @@
+{
+  "id": "vienna-fmzk",
+  "title": "Bâtiments de Vienne, modèle de volumes de la ville (Stadt Wien)",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/vienna-fmzk/525cca38dc",
+  "source": {
+    "name": "Baukörpermodell (LOD0.4), Stadt Wien",
+    "typeName": "FMZKBKMOGD",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Datenquelle: Stadt Wien, https://data.wien.gv.at, Baukörpermodell (LOD0.4), CC BY 4.0. Processed by Galaxy: height is the roof level minus the ground level.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    16.32,
+    48.18,
+    16.42,
+    48.24
+  ],
+  "totals": {
+    "tiles": 36,
+    "bytes": 7154509,
+    "sourceFeatures": 117991,
+    "polygons": 117991,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 28,
+      "measured": 117963,
+      "interpolated": 0,
+      "derivedFromFloors": 0,
+      "unspecified": 0
+    }
+  },
+  "tiles": [
+    {
+      "column": 8934,
+      "row": 5678,
+      "buildings": 92,
+      "bytes": 4048
+    },
+    {
+      "column": 8934,
+      "row": 5679,
+      "buildings": 1738,
+      "bytes": 87390
+    },
+    {
+      "column": 8934,
+      "row": 5680,
+      "buildings": 2121,
+      "bytes": 116799
+    },
+    {
+      "column": 8934,
+      "row": 5681,
+      "buildings": 2176,
+      "bytes": 104136
+    },
+    {
+      "column": 8934,
+      "row": 5682,
+      "buildings": 1888,
+      "bytes": 102008
+    },
+    {
+      "column": 8934,
+      "row": 5683,
+      "buildings": 121,
+      "bytes": 6523
+    },
+    {
+      "column": 8935,
+      "row": 5678,
+      "buildings": 212,
+      "bytes": 10100
+    },
+    {
+      "column": 8935,
+      "row": 5679,
+      "buildings": 6618,
+      "bytes": 366046
+    },
+    {
+      "column": 8935,
+      "row": 5680,
+      "buildings": 10266,
+      "bytes": 570562
+    },
+    {
+      "column": 8935,
+      "row": 5681,
+      "buildings": 9626,
+      "bytes": 564914
+    },
+    {
+      "column": 8935,
+      "row": 5682,
+      "buildings": 8776,
+      "bytes": 497148
+    },
+    {
+      "column": 8935,
+      "row": 5683,
+      "buildings": 450,
+      "bytes": 28162
+    },
+    {
+      "column": 8936,
+      "row": 5678,
+      "buildings": 286,
+      "bytes": 15694
+    },
+    {
+      "column": 8936,
+      "row": 5679,
+      "buildings": 6592,
+      "bytes": 405004
+    },
+    {
+      "column": 8936,
+      "row": 5680,
+      "buildings": 6733,
+      "bytes": 450519
+    },
+    {
+      "column": 8936,
+      "row": 5681,
+      "buildings": 8395,
+      "bytes": 547333
+    },
+    {
+      "column": 8936,
+      "row": 5682,
+      "buildings": 8347,
+      "bytes": 500445
+    },
+    {
+      "column": 8936,
+      "row": 5683,
+      "buildings": 168,
+      "bytes": 9632
+    },
+    {
+      "column": 8937,
+      "row": 5678,
+      "buildings": 202,
+      "bytes": 12178
+    },
+    {
+      "column": 8937,
+      "row": 5679,
+      "buildings": 4898,
+      "bytes": 265310
+    },
+    {
+      "column": 8937,
+      "row": 5680,
+      "buildings": 7501,
+      "bytes": 474031
+    },
+    {
+      "column": 8937,
+      "row": 5681,
+      "buildings": 6703,
+      "bytes": 508473
+    },
+    {
+      "column": 8937,
+      "row": 5682,
+      "buildings": 5150,
+      "bytes": 332826
+    },
+    {
+      "column": 8937,
+      "row": 5683,
+      "buildings": 349,
+      "bytes": 20267
+    },
+    {
+      "column": 8938,
+      "row": 5678,
+      "buildings": 11,
+      "bytes": 481
+    },
+    {
+      "column": 8938,
+      "row": 5679,
+      "buildings": 1951,
+      "bytes": 105293
+    },
+    {
+      "column": 8938,
+      "row": 5680,
+      "buildings": 4257,
+      "bytes": 304415
+    },
+    {
+      "column": 8938,
+      "row": 5681,
+      "buildings": 4288,
+      "bytes": 260216
+    },
+    {
+      "column": 8938,
+      "row": 5682,
+      "buildings": 4559,
+      "bytes": 265849
+    },
+    {
+      "column": 8938,
+      "row": 5683,
+      "buildings": 214,
+      "bytes": 10902
+    },
+    {
+      "column": 8939,
+      "row": 5678,
+      "buildings": 1,
+      "bytes": 287
+    },
+    {
+      "column": 8939,
+      "row": 5679,
+      "buildings": 634,
+      "bytes": 67762
+    },
+    {
+      "column": 8939,
+      "row": 5680,
+      "buildings": 631,
+      "bytes": 48749
+    },
+    {
+      "column": 8939,
+      "row": 5681,
+      "buildings": 1099,
+      "bytes": 36485
+    },
+    {
+      "column": 8939,
+      "row": 5682,
+      "buildings": 831,
+      "bytes": 47617
+    },
+    {
+      "column": 8939,
+      "row": 5683,
+      "buildings": 107,
+      "bytes": 6905
+    }
+  ]
+}

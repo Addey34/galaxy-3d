@@ -1,0 +1,203 @@
+{
+  "id": "losangeles-overture",
+  "title": "Bâtiments de Los Angeles, Overture Maps",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/losangeles-overture/87b75a9ae3",
+  "source": {
+    "name": "Overture Maps Foundation, thème buildings",
+    "typeName": "overture buildings",
+    "floorsFactor": {
+      "metresPerFloor": 4.433333333333334,
+      "pairs": 666
+    },
+    "release": "2026-12-16.0",
+    "datasets": {
+      "Microsoft ML Buildings": 1137,
+      "OpenStreetMap": 64946,
+      "USGS Lidar": 937
+    },
+    "license": "Open Database License 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors, Microsoft Global ML Building Footprints and USGS Lidar, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    -118.3,
+    34.02,
+    -118.2,
+    34.09
+  ],
+  "totals": {
+    "tiles": 25,
+    "bytes": 3272482,
+    "sourceFeatures": 65751,
+    "polygons": 65762,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 722,
+      "measured": 0,
+      "interpolated": 0,
+      "derivedFromFloors": 41,
+      "unspecified": 64999
+    }
+  },
+  "tiles": [
+    {
+      "column": 2808,
+      "row": 6539,
+      "buildings": 327,
+      "bytes": 16485
+    },
+    {
+      "column": 2808,
+      "row": 6540,
+      "buildings": 5499,
+      "bytes": 287169
+    },
+    {
+      "column": 2808,
+      "row": 6541,
+      "buildings": 2742,
+      "bytes": 170258
+    },
+    {
+      "column": 2808,
+      "row": 6542,
+      "buildings": 5098,
+      "bytes": 254094
+    },
+    {
+      "column": 2808,
+      "row": 6543,
+      "buildings": 3600,
+      "bytes": 190356
+    },
+    {
+      "column": 2809,
+      "row": 6539,
+      "buildings": 285,
+      "bytes": 15031
+    },
+    {
+      "column": 2809,
+      "row": 6540,
+      "buildings": 7411,
+      "bytes": 365997
+    },
+    {
+      "column": 2809,
+      "row": 6541,
+      "buildings": 3659,
+      "bytes": 206853
+    },
+    {
+      "column": 2809,
+      "row": 6542,
+      "buildings": 1945,
+      "bytes": 103739
+    },
+    {
+      "column": 2809,
+      "row": 6543,
+      "buildings": 2722,
+      "bytes": 128246
+    },
+    {
+      "column": 2810,
+      "row": 6539,
+      "buildings": 269,
+      "bytes": 12819
+    },
+    {
+      "column": 2810,
+      "row": 6540,
+      "buildings": 3088,
+      "bytes": 153044
+    },
+    {
+      "column": 2810,
+      "row": 6541,
+      "buildings": 2205,
+      "bytes": 126903
+    },
+    {
+      "column": 2810,
+      "row": 6542,
+      "buildings": 1723,
+      "bytes": 83273
+    },
+    {
+      "column": 2810,
+      "row": 6543,
+      "buildings": 1817,
+      "bytes": 79415
+    },
+    {
+      "column": 2811,
+      "row": 6539,
+      "buildings": 411,
+      "bytes": 18357
+    },
+    {
+      "column": 2811,
+      "row": 6540,
+      "buildings": 2940,
+      "bytes": 140328
+    },
+    {
+      "column": 2811,
+      "row": 6541,
+      "buildings": 1665,
+      "bytes": 75771
+    },
+    {
+      "column": 2811,
+      "row": 6542,
+      "buildings": 3148,
+      "bytes": 153540
+    },
+    {
+      "column": 2811,
+      "row": 6543,
+      "buildings": 1430,
+      "bytes": 66054
+    },
+    {
+      "column": 2812,
+      "row": 6539,
+      "buildings": 200,
+      "bytes": 9076
+    },
+    {
+      "column": 2812,
+      "row": 6540,
+      "buildings": 3153,
+      "bytes": 145611
+    },
+    {
+      "column": 2812,
+      "row": 6541,
+      "buildings": 2074,
+      "bytes": 95506
+    },
+    {
+      "column": 2812,
+      "row": 6542,
+      "buildings": 4772,
+      "bytes": 215900
+    },
+    {
+      "column": 2812,
+      "row": 6543,
+      "buildings": 3579,
+      "bytes": 158657
+    }
+  ]
+}

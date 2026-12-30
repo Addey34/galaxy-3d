@@ -41,14 +41,19 @@ describe('les villes en 3D', () => {
 
   it('plonge au centre de l’emprise de chaque ville', () => {
     for (const set of sets) {
-      const { lon, lat } = centreOf(set.bboxLonLat);
+      const { lon, lat } = centreOf(set);
       const [west, south, east, north] = set.bboxLonLat;
       expect(lon).toBeGreaterThan(west);
       expect(lon).toBeLessThan(east);
       expect(lat).toBeGreaterThan(south);
       expect(lat).toBeLessThan(north);
     }
-    expect(centreOf([2, 48, 4, 50])).toEqual({ lon: 3, lat: 49 });
+    const bboxLonLat: [number, number, number, number] = [2, 48, 4, 50];
+    expect(centreOf({ bboxLonLat })).toEqual({ lon: 3, lat: 49 });
+    expect(centreOf({ bboxLonLat, centreLonLat: [2.5, 48.5] })).toEqual({
+      lon: 2.5,
+      lat: 48.5,
+    });
   });
 
   it('cadre une ville à quelques kilomètres, pas à l’échelle d’un pays', () => {

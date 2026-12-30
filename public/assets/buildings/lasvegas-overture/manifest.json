@@ -1,0 +1,304 @@
+{
+  "id": "lasvegas-overture",
+  "title": "Bâtiments de Las Vegas, Overture Maps",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/lasvegas-overture/b13b6398de",
+  "source": {
+    "name": "Overture Maps Foundation, thème buildings",
+    "typeName": "overture buildings",
+    "floorsFactor": {
+      "metresPerFloor": 3.3996683756510415,
+      "pairs": 393
+    },
+    "release": "2026-12-16.0",
+    "datasets": {
+      "Microsoft ML Buildings": 36854,
+      "OpenStreetMap": 37030
+    },
+    "license": "Open Database License 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "Contains information from Overture Maps Foundation, OpenStreetMap contributors and Microsoft Global ML Building Footprints, which is made available here under the Open Database License (ODbL), https://opendatacommons.org/licenses/odbl/1-0/",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    -115.21,
+    36.08,
+    -115.11,
+    36.18
+  ],
+  "totals": {
+    "tiles": 42,
+    "bytes": 1633135,
+    "sourceFeatures": 42411,
+    "polygons": 42445,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 8,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 5212,
+      "measured": 0,
+      "interpolated": 0,
+      "derivedFromFloors": 212,
+      "unspecified": 37021
+    }
+  },
+  "tiles": [
+    {
+      "column": 2948,
+      "row": 6423,
+      "buildings": 396,
+      "bytes": 11324
+    },
+    {
+      "column": 2948,
+      "row": 6424,
+      "buildings": 702,
+      "bytes": 23750
+    },
+    {
+      "column": 2948,
+      "row": 6425,
+      "buildings": 744,
+      "bytes": 24248
+    },
+    {
+      "column": 2948,
+      "row": 6426,
+      "buildings": 1040,
+      "bytes": 40600
+    },
+    {
+      "column": 2948,
+      "row": 6427,
+      "buildings": 697,
+      "bytes": 26551
+    },
+    {
+      "column": 2948,
+      "row": 6428,
+      "buildings": 257,
+      "bytes": 9495
+    },
+    {
+      "column": 2948,
+      "row": 6429,
+      "buildings": 19,
+      "bytes": 721
+    },
+    {
+      "column": 2949,
+      "row": 6423,
+      "buildings": 709,
+      "bytes": 24071
+    },
+    {
+      "column": 2949,
+      "row": 6424,
+      "buildings": 1753,
+      "bytes": 63971
+    },
+    {
+      "column": 2949,
+      "row": 6425,
+      "buildings": 3450,
+      "bytes": 128078
+    },
+    {
+      "column": 2949,
+      "row": 6426,
+      "buildings": 1783,
+      "bytes": 75077
+    },
+    {
+      "column": 2949,
+      "row": 6427,
+      "buildings": 1057,
+      "bytes": 55007
+    },
+    {
+      "column": 2949,
+      "row": 6428,
+      "buildings": 578,
+      "bytes": 20666
+    },
+    {
+      "column": 2949,
+      "row": 6429,
+      "buildings": 153,
+      "bytes": 5099
+    },
+    {
+      "column": 2950,
+      "row": 6423,
+      "buildings": 497,
+      "bytes": 17307
+    },
+    {
+      "column": 2950,
+      "row": 6424,
+      "buildings": 1783,
+      "bytes": 71293
+    },
+    {
+      "column": 2950,
+      "row": 6425,
+      "buildings": 1506,
+      "bytes": 57862
+    },
+    {
+      "column": 2950,
+      "row": 6426,
+      "buildings": 303,
+      "bytes": 16649
+    },
+    {
+      "column": 2950,
+      "row": 6427,
+      "buildings": 634,
+      "bytes": 37346
+    },
+    {
+      "column": 2950,
+      "row": 6428,
+      "buildings": 287,
+      "bytes": 17501
+    },
+    {
+      "column": 2950,
+      "row": 6429,
+      "buildings": 16,
+      "bytes": 816
+    },
+    {
+      "column": 2951,
+      "row": 6423,
+      "buildings": 376,
+      "bytes": 11368
+    },
+    {
+      "column": 2951,
+      "row": 6424,
+      "buildings": 1434,
+      "bytes": 49534
+    },
+    {
+      "column": 2951,
+      "row": 6425,
+      "buildings": 2150,
+      "bytes": 75290
+    },
+    {
+      "column": 2951,
+      "row": 6426,
+      "buildings": 1277,
+      "bytes": 44167
+    },
+    {
+      "column": 2951,
+      "row": 6427,
+      "buildings": 895,
+      "bytes": 38513
+    },
+    {
+      "column": 2951,
+      "row": 6428,
+      "buildings": 960,
+      "bytes": 37316
+    },
+    {
+      "column": 2951,
+      "row": 6429,
+      "buildings": 16,
+      "bytes": 1452
+    },
+    {
+      "column": 2952,
+      "row": 6423,
+      "buildings": 1102,
+      "bytes": 34270
+    },
+    {
+      "column": 2952,
+      "row": 6424,
+      "buildings": 3209,
+      "bytes": 104763
+    },
+    {
+      "column": 2952,
+      "row": 6425,
+      "buildings": 3487,
+      "bytes": 139453
+    },
+    {
+      "column": 2952,
+      "row": 6426,
+      "buildings": 2153,
+      "bytes": 82599
+    },
+    {
+      "column": 2952,
+      "row": 6427,
+      "buildings": 2147,
+      "bytes": 99365
+    },
+    {
+      "column": 2952,
+      "row": 6428,
+      "buildings": 2354,
+      "bytes": 95318
+    },
+    {
+      "column": 2952,
+      "row": 6429,
+      "buildings": 51,
+      "bytes": 1985
+    },
+    {
+      "column": 2953,
+      "row": 6423,
+      "buildings": 146,
+      "bytes": 5746
+    },
+    {
+      "column": 2953,
+      "row": 6424,
+      "buildings": 356,
+      "bytes": 15840
+    },
+    {
+      "column": 2953,
+      "row": 6425,
+      "buildings": 500,
+      "bytes": 16380
+    },
+    {
+      "column": 2953,
+      "row": 6426,
+      "buildings": 540,
+      "bytes": 20036
+    },
+    {
+      "column": 2953,
+      "row": 6427,
+      "buildings": 503,
+      "bytes": 17081
+    },
+    {
+      "column": 2953,
+      "row": 6428,
+      "buildings": 396,
+      "bytes": 14268
+    },
+    {
+      "column": 2953,
+      "row": 6429,
+      "buildings": 29,
+      "bytes": 959
+    }
+  ]
+}

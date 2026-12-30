@@ -13,6 +13,8 @@
  * Une mosaïque ne décrit pas la date de la scène mais la surface : elle est servie telle quelle
  * quelle que soit la date, et c'est cela qu'il faut lire, pas un écart à combler.
  */
+import { Vector3 } from 'three';
+import { pointAhead } from '@/core/groundAhead';
 import { cloudsOnScreen } from '@/core/cloudsOnScreen';
 import { showsFarBase } from '@/core/farBase';
 import type { PublicAPI } from '@/SolarSystemApp';
@@ -282,7 +284,18 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       folded ? 'surface.imagery.details' : 'surface.imagery.hideDetails'
     );
   };
+  let foldChosen = false;
+  // Au-dessus d'une ville, relief, bâtiments et crédits s'ajoutent : déplié, le bandeau cachait 370 des
+  // 800 px d'un écran d'ordinateur, la ville comprise (mesuré le 2026-12-30). Il se replie de lui-même,
+  // sauf si le visiteur a déjà choisi ; la légende des couleurs et les crédits restent.
+  const foldForTheCity = (): void => {
+    if (foldChosen || folded) return;
+    folded = true;
+    renderFold();
+    placeBadge();
+  };
   detailToggle.addEventListener('click', () => {
+    foldChosen = true;
     folded = !folded;
     renderFold();
     placeBadge();
@@ -860,6 +873,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
         .then((m) => {
           buildings = m.createBuildingsOverlay(buildingsLine, {
             decorate: (material) => shadow?.install(material),
+            onShown: foldForTheCity,
           });
         })
         .catch((error: unknown) =>
@@ -872,8 +886,33 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       host: body,
       radiusKm,
       cameraPosition: api.cameraSystem.camera.position,
+      ...groundLookedAt(bodyId, radiusKm),
     });
     publishBuildings(buildings.state);
+  };
+
+  /** Longueur d'une tuile d'immeubles et demie (zoom 14) : au-delà, celles sous la caméra manqueraient. */
+  const LOOK_AHEAD_KM = 3;
+  const viewScratch = new Vector3();
+  const groundLookedAt = (
+    bodyId: string,
+    radiusKm: number
+  ): { lookedAt?: Vector3 } => {
+    const body = api.sceneSystem.getBody(bodyId);
+    if (!body) return {};
+    const { camera } = api.cameraSystem;
+    const centre = body.group.getWorldPosition(new Vector3());
+    const mode = api.cameraSystem.looksAtHorizon ? 'explo' : 'educ';
+    const ground = body.getClearanceRadius(mode, camera.position);
+    return {
+      lookedAt: pointAhead(
+        camera.position,
+        centre,
+        camera.getWorldDirection(viewScratch),
+        camera.position.distanceTo(centre) - ground,
+        (LOOK_AHEAD_KM * body.getFrameRadius(mode)) / radiusKm
+      ),
+    };
   };
 
   type ShadowBody = NonNullable<ReturnType<typeof api.sceneSystem.getBody>>;

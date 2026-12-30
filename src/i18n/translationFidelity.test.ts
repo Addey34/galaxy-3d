@@ -185,6 +185,23 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
     '« New York » s’écrit pareil en anglais et dans les langues concernées',
   'bi.cities.name.chicago-overture':
     '« Chicago » s’écrit pareil en anglais et dans les langues concernées',
+  'bi.cities.name.tokyo-plateau': 'nom propre de ville, identique',
+  'bi.cities.name.osaka-plateau': 'nom propre de ville, identique',
+  'bi.cities.name.kyoto-plateau': 'nom propre de ville, identique',
+  'bi.cities.name.munich-lod2': 'nom propre de ville, identique',
+  'bi.cities.name.cologne-lod2': 'nom propre de ville, identique',
+  'bi.cities.name.sanfrancisco-datasf': 'nom propre de ville, identique',
+  'bi.cities.name.boston-bpda': 'nom propre de ville, identique',
+  'bi.cities.name.toronto-massing': 'nom propre de ville, identique',
+  'bi.cities.name.melbourne-footprints': 'nom propre de ville, identique',
+  'bi.cities.name.losangeles-overture': 'nom propre de ville, identique',
+  'bi.cities.name.miami-overture': 'nom propre de ville, identique',
+  'bi.cities.name.seattle-overture': 'nom propre de ville, identique',
+  'bi.cities.name.lasvegas-overture': 'nom propre de ville, identique',
+  'bi.cities.name.saopaulo-overture': 'nom propre de ville, identique',
+  'bi.cities.name.stockholm-overture': 'nom propre de ville, identique',
+  'bi.cities.name.prague-overture': 'nom propre de ville, identique',
+  'bi.cities.name.oslo-overture': 'nom propre de ville, identique',
   'bi.cities.name.sydney-overture':
     '« Sydney » s’écrit pareil en anglais et dans les langues concernées',
   'bi.cities.name.amsterdam-3dbag':

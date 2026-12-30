@@ -21,6 +21,7 @@
  */
 import * as THREE from 'three';
 
+import { chainOnBeforeCompile } from '@/config/layerConfig';
 import { buildBuildingMesh } from '@/core/buildingMesh';
 import {
   meshRotationAt,
@@ -130,6 +131,35 @@ const defaultFetcher: BuildingTileFetcher = async (url, signal, onHeaders) => {
   return response.arrayBuffer();
 };
 
+/**
+ * La Terre ne cache pas le Soleil à un mur : sans ceci, de nuit, les façades tournées vers lui restaient
+ * blanches sur un sol noir (vu à Tokyo le 2026-12-30). Le Soleil direct s'éteint pendant que son disque
+ * passe l'horizon du lieu ; le haut du maillage est l'axe Y (`core/buildingPlacement.ts`).
+ */
+export function darkenAtNight(material: THREE.Material): void {
+  chainOnBeforeCompile(material, (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vPlaceUp;')
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvPlaceUp = normalMatrix * vec3( 0.0, 1.0, 0.0 );'
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vPlaceUp;')
+      .replace(
+        '#include <lights_fragment_end>',
+        `#if NUM_POINT_LIGHTS > 0
+float sunUp = smoothstep( -0.015, 0.005, dot( normalize( vPlaceUp ), normalize( pointLights[ 0 ].position + vViewPosition ) ) );
+reflectedLight.directDiffuse *= sunUp;
+reflectedLight.directSpecular *= sunUp;
+#endif
+#include <lights_fragment_end>`
+      );
+  });
+  const previousKey = material.customProgramCacheKey.bind(material);
+  material.customProgramCacheKey = () => `${previousKey()}-night-walls`;
+}
+
 export class BuildingLayer {
   private readonly _host: BuildingHost;
   private readonly _radiusKm: number;
@@ -185,6 +215,7 @@ export class BuildingLayer {
     this._now = options.now ?? (() => performance.now());
     this._onChange = options.onChange ?? (() => undefined);
     this._failures = options.failures ?? new Map();
+    darkenAtNight(this._material);
     options.decorate?.(this._material);
     this._root.name = 'buildings';
     this._host.attachSpinningChild(this._root);

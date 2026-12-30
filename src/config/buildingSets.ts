@@ -34,6 +34,8 @@ export interface BuildingSetIndexEntry {
   id: string;
   body: string;
   bboxLonLat: [number, number, number, number];
+  /** Où plonger, quand le centre de la zone n'est pas celui de la ville. */
+  centreLonLat?: [number, number];
   /** Adresse du manifeste, relative à l'origine du site. */
   manifest: string;
 }
@@ -64,11 +66,25 @@ export function parseBuildingSetIndex(json: unknown): BuildingSetIndex {
         !isBbox(e.bboxLonLat)
       )
         throw new Error(`index des bâtiments : entrée ${i} incomplète`);
+      const [west, south, east, north] = e.bboxLonLat;
+      const centre = e.centreLonLat;
+      if (
+        centre !== undefined &&
+        !(
+          centre.length === 2 &&
+          centre[0] > west &&
+          centre[0] < east &&
+          centre[1] > south &&
+          centre[1] < north
+        )
+      )
+        throw new Error(`index des bâtiments : centre de ${e.id} hors zone`);
       return {
         id: e.id,
         body: e.body,
         manifest: e.manifest,
         bboxLonLat: e.bboxLonLat,
+        ...(centre && { centreLonLat: centre }),
       };
     }),
   };

@@ -2918,7 +2918,9 @@ body.is-capturing .sky-look {
 .surface-imagery-badge.is-folded .si-compare,
 .surface-imagery-badge.is-folded .si-others,
 .surface-imagery-badge.is-folded .si-relief,
-.surface-imagery-badge.is-folded .si-buildings > :not(.si-buildings-credit) {
+.surface-imagery-badge.is-folded
+  .si-buildings
+  > :not(.si-buildings-credit):not(.si-legend-item) {
   display: none;
 }
 @media (max-width: 640px) {
@@ -4219,6 +4221,13 @@ body.is-capturing #loader {
 .bi-cities-hint {
   margin: var(--sp-1) 0;
   color: var(--ink-faint);
+}
+.bi-cities-night {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink);
+}
+.bi-cities-night p {
+  margin: var(--sp-1) 0;
 }
 .bi-cities-list {
   display: flex;

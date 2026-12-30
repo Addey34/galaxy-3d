@@ -9610,6 +9610,40 @@ plus d'images longues avec les ombres que sans.
 l'ombre d'une colline est molle. Les nuages du jour ne changent pas la part du ciel. Une ombre venue de plus loin que la carte manque quand le
 Soleil est à moins de 2 degrés, où les ombres s'effacent.
 
+### Dix-neuf villes en 3D de plus, et une descente qui y arrive (lot 7, 2026-12-30)
+
+**Les jeux.** La recette (`scripts/building-targets.json`) est la seule liste ; `bake-building-tiles.mjs` choisit son lecteur par
+`source.kind`. Quatre lecteurs s'ajoutent, leur partie pure dans `scripts/lib/building-records.mjs` (testée par
+`src/build/buildingRecords.test.ts`) : `plateau` (Japon, un fichier par maille JIS), `citygml` en grille (Bavière, Rhénanie), `geojson`
+(fichier, zip, ligne à ligne, Socrata, WFS par cases) et `shapefile` (DuckDB, `shapefile-buildings.py`). Les objets lus sont gardés dans
+`.cache/building-bake/extract-*.json` : refaire les tuiles ne redemande rien au réseau.
+
+- Une hauteur se LIT ou se calcule comme la recette le dit (toit moins sol à Vienne, pieds en mètres à Boston), et sa case vide n'est pas un
+  zéro. Un jeu Overture n'est pris que si environ deux tiers des immeubles ont une hauteur ou un nombre d'étages.
+- L'attribution d'un jeu Overture cite exactement les sources présentes dans sa zone (`core/buildingAttribution.ts`).
+- Toronto prend l'édition 2025 : celle de 2026 découpe chaque immeuble en fragments, dont plus de la moitié font moins d'un mètre carré.
+- Écartées : Philadelphie (tous droits réservés), Vancouver (relevé de 2009), Barcelone (une source de plus à créditer, un quart des
+  immeubles sans hauteur), Buenos Aires (le serveur de la ville répondait 503).
+
+**La plongée** (`ui/placeDive.ts`). Trois défauts anciens : elle se disait arrivée à 5 % près de la distance au CENTRE, soit 318 km sur la
+Terre (Boston s'arrêtait à 23 km du sol) ; elle comptait l'altitude depuis la sphère moyenne, 4,7 km au-dessus de l'ellipsoïde à Vienne ;
+elle s'annonçait à chaque rejeu. L'écart se compte maintenant sur l'altitude au-dessus du sol du lieu. Une ville demande en plus `arriveKm` :
+une fois cadrée d'en haut, la caméra descend à cette altitude, en retrait, le regard vers la ville. `centreLonLat` (recette, puis index) dit
+où plonger quand le milieu de la zone n'est pas le centre de la ville.
+
+**Les tuiles suivent le regard** (`core/groundAhead.ts`). Elles se choisissaient autour du point situé sous la caméra : près du sol, où la
+visée se relève, la moitié était derrière. Elles se choisissent autour du sol regardé, à 3 km au plus en avant.
+
+**La nuit.** Un mur tourné vers le Soleil couché restait blanc : le Soleil direct s'éteint quand son disque passe l'horizon du lieu
+(`darkenAtNight`, `BuildingLayer`). La fiche dit qu'il fait nuit et propose le prochain matin, par la même règle que les lieux remarquables
+(`ui/placeDaylight.ts`) ; sur un téléphone, où la fiche se range au sol, elle le propose AVANT de plonger.
+
+**Deux gênes d'écran.** Le bandeau des sources, déplié, cachait 370 des 800 px d'un écran d'ordinateur : il se replie de lui-même quand des
+immeubles apparaissent, sauf choix contraire du visiteur ; légende des couleurs et crédits restent. Sur téléphone, le voile des panneaux
+restait posé sans panneau ouvert et assombrissait la scène de 35 % : il suit maintenant ce qui est à l'écran.
+
+**Limite.** Une tuile entière d'immeubles se pose à UNE hauteur, celle du sol en son centre : sur une forte pente, une partie s'enfonce.
+
 ### Le relief mesuré de Mercure et de Vénus (GAL-PLANETARY-RELIEF-001, 2026-11-28)
 
 **Les sources, lues à la source le 2026-11-28.**

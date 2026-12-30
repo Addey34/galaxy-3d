@@ -223,10 +223,28 @@ function wireChrome(): {
   const surfaceScrim = document.getElementById('surface-scrim');
   if (surfaceScrim) {
     let activeSurfaceId: SecondaryOverlayId | null = null;
+    // Le voile suit ce qui est À L'ÉCRAN : un panneau se referme aussi tout seul (son bouton, une plongée),
+    // sans que le coordinateur l'apprenne, et la fiche repliée d'un téléphone ne couvre presque rien. Sans
+    // cela la scène restait assombrie de 35 % sur téléphone, dès l'ouverture (vu en ligne le 2026-12-30).
+    const syncScrim = (): void => {
+      const spec = activeSurfaceId
+        ? CONTEXTUAL_SURFACE_ANCHORS[activeSurfaceId]
+        : null;
+      const panel = spec && document.querySelector<HTMLElement>(spec.panel);
+      surfaceScrim.hidden =
+        activeSurfaceId === null ||
+        (!!panel && (panel.hidden || panel.classList.contains('is-compact')));
+    };
+    const watcher = new MutationObserver(syncScrim);
+    for (const { panel } of Object.values(CONTEXTUAL_SURFACE_ANCHORS)) {
+      const element = document.querySelector(panel);
+      if (element)
+        watcher.observe(element, { attributeFilter: ['hidden', 'class'] });
+    }
     overlayCoordinator.onOpen((id) => {
       activeSurfaceId = id;
       if (id) positionContextualSurface(id);
-      surfaceScrim.hidden = id === null;
+      syncScrim();
     });
     window.addEventListener('resize', () => {
       if (activeSurfaceId) positionContextualSurface(activeSurfaceId);
