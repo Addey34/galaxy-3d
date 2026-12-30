@@ -122,3 +122,28 @@ test('regarder Jupiter fait entrer ses lunes proches, pas les lointaines, et rie
   await expect(card(page)).toHaveText('Jupiter');
   await expect(page).toHaveURL(/jupiter/);
 });
+
+/**
+ * Un engin en orbite autour de la LUNE (2026-12-30). La Lune n'est pas au premier niveau du catalogue et n'a pas de fichier de position : le bloc
+ * « Poursuivre l'observation » tombait en erreur à l'ouverture de n'importe quelle sonde.
+ */
+test('un engin autour de la Lune s’ouvre à son adresse, sur son segment lunaire, sans erreur', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  const files: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('request', (request) => files.push(request.url()));
+  await page.goto('/lro/?date=2020-06-15T12:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  await expect(card(page)).toHaveText('Lunar Reconnaissance Orbiter', {
+    timeout: 30_000,
+  });
+  await expect(page.locator('.bi-observe-list')).toContainText('Moon', {
+    timeout: 30_000,
+  });
+  expect(files.some((url) => /lro--moon-[\d-]+\.\w+\.bin/.test(url))).toBe(
+    true
+  );
+  expect(errors).toEqual([]);
+});

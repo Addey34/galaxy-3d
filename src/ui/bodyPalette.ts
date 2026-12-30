@@ -67,6 +67,8 @@ export interface BodyPalette {
    */
   setSearchContext(context: SearchContext): void;
   close(): void;
+  /** Lance `run` quand la palette est fermée : tout de suite si elle l'est, sinon à sa fermeture (la dernière demande seule compte). */
+  whenClosed(run: () => void): void;
 }
 
 /** Une ligne qu'on atteint aux flèches : un corps ou un résultat typé. */
@@ -197,12 +199,14 @@ export function setupBodyPalette(
       setUnavailable: () => {},
       setSearchContext: () => {},
       close: () => {},
+      whenClosed: (run) => run(),
     };
   }
 
   const entries: PaletteEntry[] = [];
   const byName = new Map<string, PaletteEntry>();
   let open = false;
+  let onceClosed: (() => void) | null = null;
   let highlighted = -1;
 
   // Titres de groupe et boutons `#orbit-{name}` vivent en permanence dans le DOM (contrat des
@@ -439,6 +443,10 @@ export function setupBodyPalette(
         ? 'none'
         : 'text';
       requestAnimationFrame(() => input.focus({ preventScroll: true }));
+    } else {
+      const run = onceClosed;
+      onceClosed = null;
+      run?.();
     }
   };
   coordinator?.register('body-palette', () => setOpen(false));
@@ -606,5 +614,9 @@ export function setupBodyPalette(
       searchContext = context;
     },
     close: () => setOpen(false),
+    whenClosed: (run) => {
+      if (open) onceClosed = run;
+      else run();
+    },
   };
 }

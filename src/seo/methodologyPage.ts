@@ -709,7 +709,15 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   // Le pas de chaque sonde, LU au manifeste : le plus courant se dit « pour les N autres », les autres nomment leurs sondes
   // (dix minutes pour un vol de neuf jours, quatre jours pour une croisière d'un siècle).
   const dayWords = (step: number): string => {
-    if (step < 1) return stepWords(Math.round(step * 1440), locale);
+    const minutes = Math.round(step * 1440);
+    if (minutes === 60)
+      return L({
+        en: '1 hour',
+        fr: '1 heure',
+        es: '1 hora',
+        'pt-BR': '1 hora',
+      });
+    if (step < 1) return stepWords(minutes, locale);
     const n = exact(step, locale);
     return L({
       en: `${n} day${step === 1 ? '' : 's'}`,

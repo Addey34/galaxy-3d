@@ -59,7 +59,10 @@ const PHASES = perCatalogue(() =>
       m.name,
       m.satelliteOf.map((phase) => ({
         ...phase,
-        proof: SMALL_BODY_KINDS.has(CELESTIAL_CONFIG.bodies[phase.body]!.kind),
+        // Une planète ou un petit corps ; la Lune (LRO, Danuri), portée par la Terre, n'est pas au premier niveau du catalogue.
+        proof: SMALL_BODY_KINDS.has(
+          CELESTIAL_CONFIG.bodies[phase.body]?.kind ?? 'moon'
+        ),
       })),
     ])
   )

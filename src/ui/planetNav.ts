@@ -62,7 +62,12 @@ export function setupPlanetControls(
     palette.setPending(name);
     void ensureWorlds([name]).then((ready) => {
       if (mine !== request) return;
-      if (ready) return select(name);
+      // Palette rouverte pendant l'attente : la fiche du monde qui arrive l'aurait fermée sous les doigts. On attend qu'elle se referme, et si
+      // le visiteur y choisit autre chose, c'est ce choix qui compte.
+      if (ready)
+        return palette.whenClosed(() => {
+          if (mine === request) select(name);
+        });
       palette.setActive(selectedBody);
       announceLoadFailure(`world:${name}`);
     });
