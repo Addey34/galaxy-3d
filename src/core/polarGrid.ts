@@ -123,18 +123,22 @@ export function polarTileNearestKm(grid: PolarGrid, index: TileIndex): number {
 }
 
 /**
- * LES HAUTEURS D'UNE TUILE D'IMAGE. Une tuile de hauteurs porte `intervals` pas par côté et sert les tuiles d'image de deux niveaux plus fins : la
+ * LES HAUTEURS D'UNE TUILE D'IMAGE. Une tuile de hauteurs porte `intervals` pas par côté et sert les tuiles d'image où il en reste `wanted` : la
  * tuile d'image n'y lit qu'une fenêtre, sans jamais interpoler. `has` dit quelles tuiles de hauteurs existent ; faute de la plus fine, une plus
  * grossière sert, avec moins de sommets.
  */
 export function heightWindow(
   imagery: TileIndex,
   intervals: number,
+  wanted: number,
   coarsest: number,
   finest: number,
   has: (index: TileIndex) => boolean
 ): { index: TileIndex; segments: number; x: number; y: number } | null {
-  const best = Math.min(finest, Math.max(coarsest, imagery.level - 2));
+  const best = Math.min(
+    finest,
+    Math.max(coarsest, imagery.level - Math.log2(intervals / wanted))
+  );
   for (let level = best; level >= coarsest; level -= 1) {
     const step = 2 ** (imagery.level - level);
     const segments = intervals / step;

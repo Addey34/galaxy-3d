@@ -1,0 +1,48 @@
+{
+  "$comment": "Écrit par pnpm polar:heights. Ne pas éditer à la main.",
+  "id": "enceladus-south",
+  "body": "enceladus",
+  "directory": "assets/polar-heights/enceladus-south/8e0054799ca9",
+  "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+  "grid": {
+    "pole": "south",
+    "radiusKm": 252.1,
+    "rootSpanKm": 197.998877,
+    "baseLevel": 1
+  },
+  "intervals": 256,
+  "segments": 128,
+  "apron": 1,
+  "quantumMetres": 1,
+  "minElevationMetres": -4336,
+  "maxElevationMetres": -1441,
+  "levels": [
+    {
+      "level": 0,
+      "withinKm": 198,
+      "sourceProductId": "Enceladus_Cassini_DEM_global_200m_schenk2024.tif",
+      "stepM": 773.43
+    },
+    {
+      "level": 1,
+      "withinKm": 198,
+      "sourceProductId": "Enceladus_Cassini_DEM_global_200m_schenk2024.tif",
+      "stepM": 386.72
+    },
+    {
+      "level": 2,
+      "withinKm": 198,
+      "sourceProductId": "Enceladus_Cassini_DEM_global_200m_schenk2024.tif",
+      "stepM": 193.36
+    }
+  ],
+  "tiles": 21,
+  "bytes": 2818074,
+  "images": {
+    "finest": 3,
+    "outerKm": 97.514,
+    "tiles": 80,
+    "bytes": 1434007,
+    "sizes": "27577 24638 25306 28014 23697 24134 21373 17545 26908 22056 20728 18605 19390 22247 23620 21788 17352 24366 27009 22752 19832 24315 15147 15118 13474 12815 17322 24520 22264 15839 15076 14797 14351 9863 21175 22558 21052 15181 13705 14019 12319 11352 21285 20676 14062 14482 14884 15052 14175 13433 15879 15276 14840 15484 15542 15566 15083 14640 11756 12902 15188 15391 16848 17443 16365 14734 10708 14336 16162 16834 17905 19609 18554 14079 12101 15921 20344 21428 21037 18804"
+  }
+}

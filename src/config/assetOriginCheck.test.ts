@@ -40,7 +40,10 @@ describe('garde de l’origine des gros fichiers', () => {
         readFileSync(`public/${product.relief.manifest}`, 'utf-8')
       );
       const tiles: [string, number][] = polarTiles(manifest);
-      expect(tiles.length).toBe(manifest.tiles);
+      expect(tiles.length).toBe(manifest.tiles + (manifest.images?.tiles ?? 0));
+      expect(tiles.reduce((sum, [, size]) => sum + size, 0)).toBe(
+        manifest.bytes + (manifest.images?.bytes ?? 0)
+      );
       const within = new Map<number, number>(
         manifest.levels.map((l: { level: number; withinKm: number }) => [
           l.level,
@@ -49,13 +52,15 @@ describe('garde de l’origine des gros fichiers', () => {
       );
       for (const [path] of tiles) {
         const [level, row, column] = path
-          .replace('.hgt', '')
+          .replace(/\.\w+$/, '')
           .split('/')
           .slice(-3)
           .map(Number) as [number, number, number];
         expect(
           polarTileNearestKm(manifest.grid, { level, row, column })
-        ).toBeLessThan(within.get(level)!);
+        ).toBeLessThan(
+          path.endsWith('.jpg') ? manifest.images.outerKm : within.get(level)!
+        );
       }
     }
   });

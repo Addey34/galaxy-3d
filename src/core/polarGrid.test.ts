@@ -123,7 +123,7 @@ describe('grille polaire', () => {
   it('lit les hauteurs dans une fenêtre de la tuile, deux niveaux au-dessus', () => {
     const all = () => true;
     expect(
-      heightWindow({ level: 11, row: 129, column: 130 }, 256, 3, 9, all)
+      heightWindow({ level: 11, row: 129, column: 130 }, 256, 64, 3, 9, all)
     ).toEqual({
       index: { level: 9, row: 32, column: 32 },
       segments: 64,
@@ -132,7 +132,7 @@ describe('grille polaire', () => {
     });
     // La calotte entière tient dans une tuile de hauteurs.
     expect(
-      heightWindow({ level: 4, row: 1, column: 0 }, 256, 3, 9, all)
+      heightWindow({ level: 4, row: 1, column: 0 }, 256, 64, 3, 9, all)
     ).toEqual({
       index: { level: 3, row: 0, column: 0 },
       segments: 128,
@@ -144,6 +144,7 @@ describe('grille polaire', () => {
       heightWindow(
         { level: 11, row: 129, column: 130 },
         256,
+        64,
         3,
         9,
         (index) => index.level < 9

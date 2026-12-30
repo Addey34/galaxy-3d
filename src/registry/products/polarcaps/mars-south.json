@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mars-south",
+  "type": "polarcap",
+  "body": "mars",
+  "pole": "south",
+  "providerId": "nasa-trek",
+  "mission": "Viking Orbiter 1 and 2",
+  "toneRadiusKm": 591.1,
+  "innerRadiusKm": 624.0,
+  "outerRadiusKm": 656.8,
+  "imagery": {
+    "title": "Viking Colorized Global Mosaic (Mars_Viking_MDIM21_ClrMosaic_global_232m)",
+    "instrument": "Visual Imaging Subsystem (VIS)",
+    "fromTileset": "mars-viking-mdim21-clrmosaic-global-232m",
+    "tileSizePx": 256,
+    "maxLevel": 4,
+    "acquired": {
+      "interval": [
+        [
+          "1976-06-19T00:00:00Z",
+          "1980-08-17T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "relief": {
+    "title": "MOLA Mission Experiment Gridded Data Record, planetary radius (MEGR90N000FB at 32 pixels/degree, MEGR..HB tiles at 128 pixels/degree)",
+    "instrument": "Mars Orbiter Laser Altimeter",
+    "manifest": "assets/polar-heights/mars-south/manifest.json",
+    "generatedBy": "scripts/bake-polar-heights.mjs",
+    "acquired": {
+      "interval": [
+        [
+          "1997-09-15T19:10:00Z",
+          "2001-06-30T11:10:40Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA Solar System Treks",
+      "roles": [
+        "host"
+      ],
+      "url": "https://trek.nasa.gov/mars/"
+    },
+    {
+      "name": "NASA Ames Research Center",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "USGS Astrogeology Science Center",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m"
+    },
+    {
+      "name": "MOLA Science Team, NASA Goddard Space Flight Center",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "PDS Geosciences Node, Washington University in St. Louis",
+      "roles": [
+        "host"
+      ],
+      "url": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html"
+    }
+  ],
+  "verified": "2026-12-30"
+}

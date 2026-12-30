@@ -1,0 +1,47 @@
+{
+  "$comment": "Écrit par pnpm polar:heights. Ne pas éditer à la main.",
+  "id": "mercury-south",
+  "body": "mercury",
+  "directory": "assets/polar-heights/mercury-south/232604c42726",
+  "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+  "grid": {
+    "pole": "south",
+    "radiusKm": 2439.4,
+    "rootSpanKm": 2614.542,
+    "baseLevel": 2
+  },
+  "intervals": 256,
+  "segments": 64,
+  "apron": 1,
+  "quantumMetres": 0.5,
+  "minElevationMetres": -4289.5,
+  "maxElevationMetres": 3314,
+  "levels": [
+    {
+      "level": 1,
+      "withinKm": 1308,
+      "sourceProductId": "Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+      "stepM": 5106.53
+    },
+    {
+      "level": 2,
+      "withinKm": 1308,
+      "sourceProductId": "Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+      "stepM": 2553.26
+    },
+    {
+      "level": 3,
+      "withinKm": 1308,
+      "sourceProductId": "Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+      "stepM": 1276.63
+    },
+    {
+      "level": 4,
+      "withinKm": 1308,
+      "sourceProductId": "Mercury_Messenger_USGS_DEM_Global_665m_v2.tif",
+      "stepM": 638.32
+    }
+  ],
+  "tiles": 85,
+  "bytes": 11406490
+}

@@ -1,5 +1,5 @@
 {
-  "$comment": "Calottes polaires cuites en tuiles de hauteurs par scripts/bake-polar-heights.mjs (pnpm polar:heights). Une calotte = une grille polaire (src/core/polarGrid.ts) et les grilles publiées dont elle est lue, de la plus grossière à la plus fine. withinKm : distance au pôle jusqu'où un niveau existe.",
+  "$comment": "Calottes polaires cuites en tuiles de hauteurs par scripts/bake-polar-heights.mjs (pnpm polar:heights). Une calotte = une grille polaire (src/core/polarGrid.ts) et les grilles publiées dont elle est lue, de la plus grossière à la plus fine. withinKm : distance au pôle jusqu'où un niveau existe. Une recette qui porte `relief` tire son relief d'une carte du globe entier, et son image aussi quand elle dit `imageLevel` (scripts/polar-globe-cap.mjs).",
   "sets": [
     {
       "id": "moon-south",
@@ -69,6 +69,184 @@
         "longitudeDeg": 120.019,
         "rimKm": 7.25,
         "depthM": 1500
+      }
+    },
+    {
+      "id": "mercury-north",
+      "body": "mercury",
+      "pole": "north",
+      "output": "public/assets/polar-heights/mercury-north",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 64,
+      "grid": {
+        "rootSpanKm": 2614.542,
+        "baseLevel": 2
+      },
+      "heightLevel": 4,
+      "relief": {
+        "projectedGeoTiff": "Mercury_Messenger_USGS_DEM_Global_665m_v2.tif"
+      }
+    },
+    {
+      "id": "mars-north",
+      "body": "mars",
+      "pole": "north",
+      "output": "public/assets/polar-heights/mars-north",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 128,
+      "imageLevel": 4,
+      "heightLevel": 3,
+      "reachDeg": 11.25,
+      "outer": 0.985,
+      "relief": {
+        "megdr": {
+          "directory": "https://pds-geosciences.wustl.edu/mgs/urn-nasa-pds-mgs_mola_topography_derived/meg064/",
+          "radiusKm": 3396,
+          "perDegree": 64,
+          "sheets": [
+            "megr90n000gb",
+            "megr90n180gb"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ceres-north",
+      "body": "ceres",
+      "pole": "north",
+      "output": "public/assets/polar-heights/ceres-north",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 64,
+      "imageLevel": 4,
+      "heightLevel": 2,
+      "reachDeg": 11.25,
+      "outer": 0.985,
+      "relief": {
+        "globe": true
+      }
+    },
+    {
+      "id": "enceladus-north",
+      "body": "enceladus",
+      "pole": "north",
+      "output": "public/assets/polar-heights/enceladus-north",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 128,
+      "imageLevel": 3,
+      "heightLevel": 2,
+      "reachDeg": 22.5,
+      "outer": 0.985,
+      "relief": {
+        "globe": true
+      }
+    },
+    {
+      "id": "mercury-south",
+      "body": "mercury",
+      "pole": "south",
+      "output": "public/assets/polar-heights/mercury-south",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 64,
+      "grid": {
+        "rootSpanKm": 2614.542,
+        "baseLevel": 2
+      },
+      "heightLevel": 4,
+      "relief": {
+        "projectedGeoTiff": "Mercury_Messenger_USGS_DEM_Global_665m_v2.tif"
+      }
+    },
+    {
+      "id": "mars-south",
+      "body": "mars",
+      "pole": "south",
+      "output": "public/assets/polar-heights/mars-south",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 128,
+      "imageLevel": 4,
+      "heightLevel": 3,
+      "reachDeg": 11.25,
+      "outer": 0.985,
+      "relief": {
+        "megdr": {
+          "directory": "https://pds-geosciences.wustl.edu/mgs/urn-nasa-pds-mgs_mola_topography_derived/meg064/",
+          "radiusKm": 3396,
+          "perDegree": 64,
+          "sheets": [
+            "megr00n000gb",
+            "megr00n180gb"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ceres-south",
+      "body": "ceres",
+      "pole": "south",
+      "output": "public/assets/polar-heights/ceres-south",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 64,
+      "imageLevel": 4,
+      "heightLevel": 2,
+      "reachDeg": 11.25,
+      "outer": 0.985,
+      "relief": {
+        "globe": true
+      }
+    },
+    {
+      "id": "enceladus-south",
+      "body": "enceladus",
+      "pole": "south",
+      "output": "public/assets/polar-heights/enceladus-south",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 128,
+      "imageLevel": 3,
+      "heightLevel": 2,
+      "reachDeg": 22.5,
+      "outer": 0.985,
+      "relief": {
+        "globe": true
+      }
+    },
+    {
+      "id": "pluto-north",
+      "body": "pluto",
+      "pole": "north",
+      "output": "public/assets/polar-heights/pluto-north",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 128,
+      "imageLevel": 3,
+      "heightLevel": 2,
+      "reachDeg": 11.25,
+      "outer": 0.985,
+      "relief": {
+        "globe": true
+      }
+    },
+    {
+      "id": "charon-north",
+      "body": "charon",
+      "pole": "north",
+      "output": "public/assets/polar-heights/charon-north",
+      "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+      "intervals": 256,
+      "segments": 128,
+      "imageLevel": 3,
+      "heightLevel": 2,
+      "reachDeg": 22.5,
+      "outer": 0.985,
+      "relief": {
+        "globe": true
       }
     }
   ]

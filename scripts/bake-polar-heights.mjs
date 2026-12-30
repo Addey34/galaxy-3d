@@ -37,6 +37,8 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
+import { bakeGlobeCap } from './polar-globe-cap.mjs';
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, '.cache', 'polar-height');
 const TILE_CACHE = join(ROOT, '.cache', 'galaxy-data');
@@ -54,8 +56,12 @@ const loader = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@': join(ROOT, 'src') } },
 });
+const polarGrid = await loader.ssrLoadModule('/src/core/polarGrid.ts');
 const { polarTileNearestKm, polarTilePoint, serviceIndex, toPolarPlane } =
-  await loader.ssrLoadModule('/src/core/polarGrid.ts');
+  polarGrid;
+const { decodeHeightTile, heightMetresAt } = await loader.ssrLoadModule(
+  '/src/core/heightTile.ts'
+);
 await loader.close();
 
 /** Le texte d'une étiquette PDS3, gardé en cache. */
@@ -287,11 +293,115 @@ function checkWitness(set, { pyramid, label }) {
     throw new Error('le témoin ne prouve pas l’orientation de la grille');
 }
 
+function encodeTile({ level, row, column }, samples, quantum, valueAt) {
+  const header = 32;
+  const bytes = Buffer.alloc(header + samples * samples * 2);
+  bytes.write('GXHT', 0, 'latin1');
+  bytes.writeUInt16LE(1, 4);
+  bytes.writeUInt16LE(header, 6);
+  bytes.writeUInt16LE(level, 8);
+  bytes.writeUInt16LE(row, 10);
+  bytes.writeUInt16LE(column, 12);
+  bytes.writeUInt16LE(samples, 14);
+  bytes.writeDoubleLE(quantum, 16);
+  bytes.writeDoubleLE(0, 24);
+  for (let j = 0; j < samples; j += 1)
+    for (let i = 0; i < samples; i += 1)
+      bytes.writeInt16LE(valueAt(i, j), header + (j * samples + i) * 2);
+  return bytes;
+}
+
+/** Écrit les tuiles sous leur empreinte et rend leur répertoire ; rien n'est écrit à blanc. */
+function writeTiles(set, tiles) {
+  const hash = createHash('sha256');
+  for (const tile of tiles) hash.update(tile.path).update(tile.bytes);
+  const name = hash.digest('hex').slice(0, 12);
+  const directory = `assets/polar-heights/${set.id}/${name}`;
+  const total = tiles.reduce((sum, tile) => sum + tile.bytes.length, 0);
+  console.log(
+    `${set.id} : ${tiles.length} tuiles, ${total} octets, ${directory}`
+  );
+  if (!dryRun) {
+    const out = join(TILE_CACHE, directory);
+    rmSync(dirname(out), { recursive: true, force: true });
+    for (const tile of tiles) {
+      const file = join(out, tile.path);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, tile.bytes);
+    }
+    mkdirSync(join(ROOT, set.output), { recursive: true });
+  }
+  return directory;
+}
+
+const writeManifest = (set, manifest) =>
+  writeFileSync(
+    join(ROOT, set.output, 'manifest.json'),
+    `${JSON.stringify(
+      {
+        $comment: 'Écrit par pnpm polar:heights. Ne pas éditer à la main.',
+        id: set.id,
+        body: set.body,
+        ...manifest,
+      },
+      null,
+      2
+    )}\n`
+  );
+
+/** Une calotte dont le relief, et l'image s'il le faut, viennent de cartes du globe entier (`polar-globe-cap.mjs`). */
+async function globeSet(set) {
+  const samples = set.intervals + 3;
+  const cap = await bakeGlobeCap(set, {
+    ...polarGrid,
+    decodeHeightTile,
+    heightMetresAt,
+  });
+  const heights = cap.heightTiles.map(({ index, value }) => ({
+    path: `${index.level}/${index.row}/${index.column}.hgt`,
+    bytes: encodeTile(index, samples, cap.quantum, value),
+  }));
+  const directory = writeTiles(set, [...heights, ...cap.imageTiles]);
+  const [minimum, maximum] = cap.range();
+  console.log(
+    `  ${cap.imageTiles.length} images${cap.pixelM ? ` à ${cap.pixelM.toFixed(1)} m` : ''}, relief ${minimum} à ${maximum} m, pas ${cap.levels.at(-1).stepM} m`
+  );
+  if (dryRun) return;
+  writeManifest(set, {
+    directory,
+    tileOrigin: set.tileOrigin,
+    grid: cap.grid,
+    intervals: set.intervals,
+    segments: set.segments,
+    apron: 1,
+    quantumMetres: cap.quantum,
+    minElevationMetres: minimum,
+    maxElevationMetres: maximum,
+    levels: cap.levels,
+    tiles: heights.length,
+    bytes: heights.reduce((sum, tile) => sum + tile.bytes.length, 0),
+    ...(cap.imageTiles.length > 0 && {
+      images: {
+        finest: set.imageLevel,
+        outerKm: cap.outerKm,
+        tiles: cap.imageBytes.length,
+        bytes: cap.imageBytes.reduce((a, b) => a + b, 0),
+        // Un poids par tuile, du niveau 1 au plus fin, ligne par ligne : `check-asset-origin.mjs` les confronte à l'origine.
+        sizes: cap.imageBytes.join(' '),
+      },
+    }),
+  });
+}
+
 const recipe = JSON.parse(
   readFileSync(join(ROOT, 'scripts/polar-height-targets.json'), 'utf8')
 );
 for (const set of recipe.sets) {
   if (only && set.id !== only) continue;
+  if (set.relief) {
+    await globeSet(set);
+    continue;
+  }
   const { grid, intervals } = set;
   const samples = intervals + 3;
   const tiles = [];
@@ -322,30 +432,18 @@ for (const set of recipe.sets) {
           for (let column = 0; column < side; column += 1) {
             const index = { level, row, column };
             if (polarTileNearestKm(grid, index) >= withinKm) continue;
-            const header = 32;
-            const bytes = Buffer.alloc(header + samples * samples * 2);
-            bytes.write('GXHT', 0, 'latin1');
-            bytes.writeUInt16LE(1, 4);
-            bytes.writeUInt16LE(header, 6);
-            bytes.writeUInt16LE(level, 8);
-            bytes.writeUInt16LE(row, 10);
-            bytes.writeUInt16LE(column, 12);
-            bytes.writeUInt16LE(samples, 14);
-            bytes.writeDoubleLE(quantum, 16);
-            bytes.writeDoubleLE(0, 24);
-            for (let j = 0; j < samples; j += 1)
-              for (let i = 0; i < samples; i += 1) {
-                const p = polarTilePoint(
-                  grid,
-                  index,
-                  (i - 1) / intervals,
-                  (j - 1) / intervals
-                );
-                const value = Math.round(sampleAt(image, p.x, p.y));
-                if (value < min) min = value;
-                if (value > max) max = value;
-                bytes.writeInt16LE(value, header + (j * samples + i) * 2);
-              }
+            const bytes = encodeTile(index, samples, quantum, (i, j) => {
+              const p = polarTilePoint(
+                grid,
+                index,
+                (i - 1) / intervals,
+                (j - 1) / intervals
+              );
+              const value = Math.round(sampleAt(image, p.x, p.y));
+              if (value < min) min = value;
+              if (value > max) max = value;
+              return value;
+            });
             tiles.push({ path: `${level}/${row}/${column}.hgt`, bytes });
             count += 1;
           }
@@ -360,54 +458,30 @@ for (const set of recipe.sets) {
         );
       }
   }
-  const hash = createHash('sha256');
-  for (const tile of tiles) hash.update(tile.path).update(tile.bytes);
-  const name = hash.digest('hex').slice(0, 12);
-  const directory = `assets/polar-heights/${set.id}/${name}`;
-  const total = tiles.reduce((sum, tile) => sum + tile.bytes.length, 0);
-  console.log(
-    `${set.id} : ${tiles.length} tuiles, ${total} octets, ${directory}`
-  );
+  const directory = writeTiles(set, tiles);
   if (dryRun) continue;
-  const out = join(TILE_CACHE, directory);
-  rmSync(dirname(out), { recursive: true, force: true });
-  for (const tile of tiles) {
-    const file = join(out, tile.path);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, tile.bytes);
-  }
-  mkdirSync(join(ROOT, set.output), { recursive: true });
+  const total = tiles.reduce((sum, tile) => sum + tile.bytes.length, 0);
   const tone = await toneOf(set);
-  writeFileSync(
-    join(ROOT, set.output, 'manifest.json'),
-    `${JSON.stringify(
-      {
-        $comment: 'Écrit par pnpm polar:heights. Ne pas éditer à la main.',
-        id: set.id,
-        body: set.body,
-        directory,
-        tileOrigin: set.tileOrigin,
-        grid,
-        intervals,
-        apron: 1,
-        quantumMetres: quantum,
-        coordinateSystem: labels[0].coordinateSystem,
-        minElevationMetres: min * quantum,
-        maxElevationMetres: max * quantum,
-        acquired: {
-          from: labels.map((l) => l.start).sort()[0],
-          to: labels
-            .map((l) => l.stop)
-            .sort()
-            .at(-1),
-        },
-        levels,
-        tone,
-        tiles: tiles.length,
-        bytes: total,
-      },
-      null,
-      2
-    )}\n`
-  );
+  writeManifest(set, {
+    directory,
+    tileOrigin: set.tileOrigin,
+    grid,
+    intervals,
+    apron: 1,
+    quantumMetres: quantum,
+    coordinateSystem: labels[0].coordinateSystem,
+    minElevationMetres: min * quantum,
+    maxElevationMetres: max * quantum,
+    acquired: {
+      from: labels.map((l) => l.start).sort()[0],
+      to: labels
+        .map((l) => l.stop)
+        .sort()
+        .at(-1),
+    },
+    levels,
+    tone,
+    tiles: tiles.length,
+    bytes: total,
+  });
 }

@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "ceres-south",
+  "type": "polarcap",
+  "body": "ceres",
+  "pole": "south",
+  "providerId": "nasa-trek",
+  "mission": "Dawn",
+  "toneRadiusKm": 81.8,
+  "innerRadiusKm": 86.4,
+  "outerRadiusKm": 90.9,
+  "imagery": {
+    "title": "Ceres Dawn FC LAMO Clear Mosaic (CE_LAMO_G_00N_180E_EQU_CLR)",
+    "instrument": "Framing Camera 2",
+    "fromTileset": "ceres-dawn-fc-lamo-clear-global-234ppd",
+    "tileSizePx": 256,
+    "maxLevel": 4,
+    "acquired": {
+      "interval": [
+        [
+          "2015-12-16T01:00:00Z",
+          "2016-09-02T12:00:00Z"
+        ]
+      ]
+    }
+  },
+  "relief": {
+    "title": "Dawn FC2 Ceres HAMO Digital Terrain Model, stereophotogrammetry (CE_HAMO_G_00N_180E_EQU_DTM, 60 pixels/degree)",
+    "instrument": "Framing Camera 2",
+    "manifest": "assets/polar-heights/ceres-south/manifest.json",
+    "generatedBy": "scripts/bake-polar-heights.mjs",
+    "acquired": {
+      "interval": [
+        [
+          "2015-08-16T00:00:00Z",
+          "2015-10-23T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://trek.nasa.gov/tiles/Ceres/EQ/CE_LAMO_G_00N_180E_EQU_CLR_scale.eq/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://sbnarchive.psi.edu/pds3/dawn/fc/DWNCHSPG_2/"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA Solar System Treks",
+      "roles": [
+        "host"
+      ],
+      "url": "https://trek.nasa.gov/ceres/"
+    },
+    {
+      "name": "Dawn Framing Camera Team, Max Planck Institute for Solar System Research",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "German Aerospace Center (DLR), Institute of Planetary Research",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://sbnarchive.psi.edu/pds3/dawn/fc/DWNCLCFC2_2/"
+    },
+    {
+      "name": "Frank Preusker et al., German Aerospace Center (DLR)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "PDS Small Bodies Node, Planetary Science Institute",
+      "roles": [
+        "host"
+      ],
+      "url": "https://sbnarchive.psi.edu/pds3/dawn/fc/DWNCHSPG_2/"
+    }
+  ],
+  "verified": "2026-12-30"
+}

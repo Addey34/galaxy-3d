@@ -37,7 +37,8 @@ export interface PolarCapSet {
   innerRadiusKm: number;
   outerRadiusKm: number;
   imagery: CapSource & {
-    template: string;
+    /** `null` : l'image est la mosaïque du globe, cuite à côté du relief (`imageBase` du manifeste). */
+    template: string | null;
     tileSizePx: number;
     maxLevel: number;
     gain: number;
@@ -50,6 +51,8 @@ export interface PolarHeights {
   grid: PolarGrid;
   /** Pas par côté d'une tuile, sans la couronne. */
   intervals: number;
+  /** Pas par côté d'un carreau d'image : ce qui rend tout le relief publié à la finesse de l'image. */
+  segments: number;
   /** Distance au pôle jusqu'où chaque niveau existe. */
   withinKm: ReadonlyMap<number, number>;
   coarsest: number;
@@ -62,7 +65,17 @@ export interface PolarHeights {
     gains: Uint8Array;
   };
   tileUrl(index: TileIndex): string;
+  /** L'image cuite avec le relief, quand le manifeste en annonce une. */
+  imageUrl: ((index: TileIndex) => string) | null;
 }
+
+/** Même image que le globe, même luminosité partout : un seul point, qui vaut 1. */
+const SAME_TONE = {
+  size: 1,
+  spanKm: 1,
+  stepsPerOctave: 32,
+  gains: new Uint8Array([128]),
+};
 
 const sourceOf = (
   part: PolarCapProduct['imagery'] | PolarCapProduct['relief']
@@ -86,10 +99,10 @@ export const POLAR_CAPS: readonly PolarCapSet[] = FICHES.map((fiche) => ({
   outerRadiusKm: fiche.outerRadiusKm,
   imagery: {
     ...sourceOf(fiche.imagery),
-    template: fiche.imagery.template,
+    template: fiche.imagery.template ?? null,
     tileSizePx: fiche.imagery.tileSizePx,
     maxLevel: fiche.imagery.maxLevel,
-    gain: fiche.imagery.tone.gain,
+    gain: fiche.imagery.tone?.gain ?? 1,
   },
   relief: {
     ...sourceOf(fiche.relief),
@@ -101,10 +114,14 @@ export const POLAR_CAPS: readonly PolarCapSet[] = FICHES.map((fiche) => ({
 /** L'adresse d'une tuile d'image : l'indice de la calotte ramené à celui de la grille publiée. */
 export function polarImageUrl(
   cap: PolarCapSet,
-  grid: PolarGrid,
+  heights: PolarHeights,
   index: TileIndex
 ): string {
-  const at = serviceIndex(grid, index);
+  if (!cap.imagery.template) {
+    if (!heights.imageUrl) throw new Error(`calotte ${cap.id} sans image`);
+    return heights.imageUrl(index);
+  }
+  const at = serviceIndex(heights.grid, index);
   return cap.imagery.template
     .replace('{TileMatrix}', String(at.level))
     .replace('{TileRow}', String(at.row))
@@ -117,6 +134,8 @@ export function parsePolarHeights(raw: unknown): PolarHeights {
     directory?: unknown;
     tileOrigin?: unknown;
     intervals?: unknown;
+    segments?: number;
+    images?: { finest: number };
     apron?: unknown;
     grid?: Partial<PolarGrid>;
     levels?: { level: number; withinKm: number }[];
@@ -147,19 +166,23 @@ export function parsePolarHeights(raw: unknown): PolarHeights {
   const gains = Uint8Array.from(atob(tone?.gains ?? ''), (c) =>
     c.charCodeAt(0)
   );
-  if (!tone || !(tone.size > 0) || gains.length !== tone.size ** 2)
+  if (tone && (!(tone.size > 0) || gains.length !== tone.size ** 2))
     throw new Error('manifeste de calotte polaire : accord de tons invalide');
   const withinKm = new Map(data.levels.map((l) => [l.level, l.withinKm]));
   const base = `${data.tileOrigin}/${data.directory}`;
   return {
     grid: grid as PolarGrid,
     intervals: data.intervals,
+    segments: data.segments ?? 64,
     withinKm,
     coarsest: Math.min(...withinKm.keys()),
     finest: Math.max(...withinKm.keys()),
-    tone: { ...tone, gains },
+    tone: tone ? { ...tone, gains } : SAME_TONE,
     tileUrl: (index) =>
       `${base}/${index.level}/${index.row}/${index.column}.hgt`,
+    imageUrl: data.images
+      ? (index) => `${base}/${index.level}/${index.row}/${index.column}.jpg`
+      : null,
   };
 }
 

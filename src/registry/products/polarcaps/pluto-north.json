@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "pluto-north",
+  "type": "polarcap",
+  "body": "pluto",
+  "pole": "north",
+  "providerId": "galaxy-data-tiles",
+  "mission": "New Horizons",
+  "toneRadiusKm": 206.8,
+  "innerRadiusKm": 218.3,
+  "outerRadiusKm": 229.8,
+  "imagery": {
+    "title": "Pluto New Horizons LORRI - MVIC Global Mosaic 300m (Pluto_NewHorizons_Global_Mosaic_300m_Jul2017)",
+    "instrument": "Long Range Reconnaissance Imager (LORRI) and Multispectral Visible Imaging Camera (MVIC)",
+    "fromTileset": "pluto-newhorizons-global-300m",
+    "tileSizePx": 256,
+    "maxLevel": 3,
+    "acquired": {
+      "interval": [
+        [
+          "2015-01-25T02:01:00Z",
+          "2015-11-01T23:32:56Z"
+        ]
+      ],
+      "basis": "candidate-envelope"
+    }
+  },
+  "relief": {
+    "title": "New Horizons LORRI and MVIC global digital terrain model of Pluto (nh_pluto_dtm), stereo, 300 m grid, 300 to 800 m horizontal and 100 to 300 m vertical resolution, measured over part of the surface only",
+    "instrument": "Long Range Reconnaissance Imager (LORRI) and Multispectral Visible Imaging Camera (MVIC)",
+    "manifest": "assets/polar-heights/pluto-north/manifest.json",
+    "generatedBy": "scripts/bake-polar-heights.mjs",
+    "acquired": {
+      "basis": "candidate-envelope",
+      "interval": [
+        [
+          "2015-01-25T02:01:00Z",
+          "2015-11-01T23:32:56Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/pluto-newhorizons-global-300m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.26007/qc8b-6p65"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA, Johns Hopkins University Applied Physics Laboratory, Southwest Research Institute, New Horizons Team",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "USGS Astrogeology Science Center",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m"
+    },
+    {
+      "name": "Paul M. Schenk, Ross A. Beyer, William B. McKinnon et al., New Horizons Geology, Geophysics and Imaging Team",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "PDS Small Bodies Node, University of Maryland",
+      "roles": [
+        "host"
+      ],
+      "url": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:plutosystem_geophysics-v1.0/"
+    }
+  ],
+  "verified": "2026-12-30"
+}

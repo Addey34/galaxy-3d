@@ -828,7 +828,7 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       body,
       radiusKm,
       // Le relief du globe est À L'ÉCRAN : de plus loin, la sphère livrée est lisse, et la calotte y ferait une pièce rapportée.
-      (globeState?.painted ?? 0) > 0 && globeState?.relief != null
+      engine.reliefIsPosed
     );
     engine.update(
       api.cameraSystem.camera,
@@ -1322,7 +1322,14 @@ function withPolarCap(
     day: state.day,
   });
   const [main, other] = cap.main ? [cap.state, globe] : [globe, cap.state];
-  return { ...main, others: [...globe.others, sourceOf(other)] };
+  // Une calotte tirée de la mosaïque du globe n'est pas une seconde image : elle ne se cite pas deux fois.
+  return {
+    ...main,
+    others:
+      cap.state.title === globe.title
+        ? globe.others
+        : [...globe.others, sourceOf(other)],
+  };
 }
 
 /**

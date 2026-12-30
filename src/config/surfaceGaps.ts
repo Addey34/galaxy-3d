@@ -100,7 +100,19 @@ export const REGION_GAPS: readonly RegionGap[] = [
     body: 'mars',
     place: 'poles',
     detail:
-      'la grille polaire existe (calottes de la Lune) ; la glace change avec la saison, une seule date tromperait : il faut des images datees',
+      'la calotte redonne la mosaique Viking du globe sans ses stries ; des images plus fines manquent : la glace change avec la saison, il les faut datees',
+  },
+  {
+    body: 'venus',
+    place: 'poles',
+    detail:
+      'le Soleil n’y monte jamais a plus de 3 degres : le sol est noir a l’ecran, une calotte n’y montrerait rien (essaye le 2026-12-30)',
+  },
+  {
+    body: 'pluto',
+    place: 'poles Sud de Pluton et de Charon',
+    detail:
+      'dans la nuit au passage de New Horizons : aucune image, une calotte n’y montrerait qu’un aplat',
   },
   {
     body: 'mars',
