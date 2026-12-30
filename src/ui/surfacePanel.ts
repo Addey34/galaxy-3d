@@ -13,7 +13,7 @@
  * Une mosaïque ne décrit pas la date de la scène mais la surface : elle est servie telle quelle
  * quelle que soit la date, et c'est cela qu'il faut lire, pas un écart à combler.
  */
-import { Vector3 } from 'three';
+import { Vector3, type Material } from 'three';
 import { pointAhead } from '@/core/groundAhead';
 import { cloudsOnScreen } from '@/core/cloudsOnScreen';
 import { showsFarBase } from '@/core/farBase';
@@ -607,8 +607,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       badge.style.right = `${Math.max(0, window.innerWidth - other.left + gapPx)}px`;
   }
 
+  /** Ce que le moteur du globe annonce, avant que la calotte polaire n'y ajoute la sienne. */
+  let globeState: SurfaceImageryState | null = null;
   const onState = (next: SurfaceImageryState | null): void => {
-    state = next;
+    globeState = next;
+    state = withPolarCap(next, polar?.cap.describe() ?? null);
     renderBadge();
     curtain?.update(
       next && next.painted > 0 && next.compare
@@ -642,8 +645,9 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     parked = true;
     cloudShell?.release();
     buildings?.suspend();
+    polar?.cap.suspend();
     suspendShadow();
-    state = null;
+    globeState = state = null;
     renderBadge();
   };
 
@@ -653,8 +657,9 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     engine?.detach();
     cloudShell?.release();
     buildings?.suspend();
+    releasePolar();
     suspendShadow();
-    state = null;
+    globeState = state = null;
     renderBadge();
   };
 
@@ -662,7 +667,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
   let publishedBusy = '';
   const publishBusy = (): void => {
     // Les nuages régionaux comptent : un test (ou une mesure) qui attend le calme attend aussi leurs tuiles.
-    const value = String((engine?.busyCount ?? 0) + (cloudShell?.busy() ?? 0));
+    const value = String(
+      (engine?.busyCount ?? 0) +
+        (cloudShell?.busy() ?? 0) +
+        (polar?.cap.busyCount ?? 0)
+    );
     if (value === publishedBusy) return;
     publishedBusy = value;
     api.sceneSystem.renderer.domElement.dataset['surfaceBusy'] = value;
@@ -814,6 +823,13 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     // L'imagerie régionale du corps, plus fine que sa base dans sa couverture (lot 53, pas 4).
     engine.setRegional(regionalFor?.(name) ?? null);
     curtain?.sync();
+    drivePolar(
+      name,
+      body,
+      radiusKm,
+      // Le relief du globe est À L'ÉCRAN : de plus loin, la sphère livrée est lisse, et la calotte y ferait une pièce rapportée.
+      (globeState?.painted ?? 0) > 0 && globeState?.relief != null
+    );
     engine.update(
       api.cameraSystem.camera,
       api.sceneSystem.renderer.domElement.clientHeight
@@ -915,6 +931,65 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     };
   };
 
+  /**
+   * LA CALOTTE POLAIRE du corps ciblé (lot 10, `components/surface/PolarCap`) : chargée avec le moteur, elle remplace le sol du globe autour d'un
+   * pôle. Avant le moteur dans la passe : il lit d'elle le sol sous la visée.
+   */
+  let polar: {
+    body: string;
+    cap: import('@/components/surface/PolarCap').PolarCap;
+  } | null = null;
+  let polarFor: string | null = null;
+  /** La couture existe AVANT la calotte : un carreau du globe posé pendant que le manifeste arrive la porte déjà. */
+  let polarSeam: import('@/components/surface/PolarSeam').PolarSeam | null =
+    null;
+  let openPolarCap:
+    | ((name: string) => {
+        seam: import('@/components/surface/PolarSeam').PolarSeam;
+        cap: Promise<import('@/components/surface/PolarCap').PolarCap>;
+      } | null)
+    | null = null;
+  /** Le numéro du chargement en cours : une réponse arrivée après un changement de cible est jetée. */
+  let polarLoad = 0;
+  const releasePolar = (): void => {
+    polarLoad += 1;
+    polarFor = null;
+    engine?.setPatch(null);
+    polar?.cap.release();
+    polar = null;
+    polarSeam?.dispose();
+    polarSeam = null;
+  };
+  const drivePolar = (
+    name: string,
+    body: ShadowBody,
+    radiusKm: number,
+    groundIsLowered: boolean
+  ): void => {
+    if (polarFor !== name) {
+      releasePolar();
+      polarFor = name;
+      const load = polarLoad;
+      const opened = openPolarCap?.(name) ?? null;
+      polarSeam = opened?.seam ?? null;
+      void opened?.cap
+        .then((cap) => {
+          if (load !== polarLoad) return;
+          polar = { body: name, cap };
+          engine?.setPatch(cap);
+        })
+        .catch((error: unknown) =>
+          Logger.warn(`[Surface] calotte indisponible : ${String(error)}`)
+        );
+    }
+    polar?.cap.update(body, {
+      camera: api.cameraSystem.camera,
+      viewportHeightPx: api.sceneSystem.renderer.domElement.clientHeight,
+      radiusKm,
+      groundIsLowered,
+    });
+  };
+
   type ShadowBody = NonNullable<ReturnType<typeof api.sceneSystem.getBody>>;
   let shadowBody: ShadowBody | null = null;
   let publishedShadow = '';
@@ -957,9 +1032,11 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       body: name,
       casters: (function* () {
         yield* ground.groundMeshes();
+        if (polar) yield* polar.cap.groundMeshes();
         if (built) yield* built.meshes();
       })(),
-      version: `${state?.painted ?? 0}/${state?.level ?? 0}|${publishedBuildings}`,
+      cut: polar?.cap.cut ?? null,
+      version: `${globeState?.painted ?? 0}/${globeState?.level ?? 0}|${publishedBuildings}|${polar?.cap.signature ?? ''}`,
     });
     publishShadow();
   };
@@ -1024,6 +1101,9 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       { createCompareCurtain },
       { createCloudShell },
       { GroundShadow },
+      { PolarCap },
+      { PolarSeam },
+      { parsePolarHeights, POLAR_CAPS },
     ] = await Promise.all([
       import('@/components/surface/PlanetarySurfaceEngine'),
       import('@/config/surfaceTilesets'),
@@ -1031,6 +1111,9 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       import('@/components/surface/compareCurtain'),
       import('./cloudShell'),
       import('@/components/surface/GroundShadow'),
+      import('@/components/surface/PolarCap'),
+      import('@/components/surface/PolarSeam'),
+      import('@/config/polarCaps'),
       // Les libellés du rideau (`i18n/deferredMessages`, lot 52).
       loadDeferredMessages(),
     ]);
@@ -1059,14 +1142,40 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
     );
     if (shadowChoice === '1' || (shadowChoice !== '0' && !software))
       shadow = new GroundShadow(isMobile() ? 1024 : 2048);
+    const budget =
+      forcedBudget ??
+      surfaceTileBudget(BOOT_QUALITY_PROFILE.surfaceTiles, software);
+    const decorate = (material: Material): void => {
+      shadow?.install(material);
+    };
+    // `?polar-cap=0` rend le pôle au globe, pour comparer sur le même build.
+    const noCap = new URLSearchParams(location.search).get('polar-cap') === '0';
+    openPolarCap = (name) => {
+      const set = POLAR_CAPS.find((cap) => cap.body === name);
+      if (!set || noCap) return null;
+      const seam = new PolarSeam();
+      const load = async (): Promise<InstanceType<typeof PolarCap>> => {
+        const response = await fetch(`/${set.relief.manifestPath}`);
+        if (!response.ok) throw new Error(`manifeste ${response.status}`);
+        const relief = parsePolarHeights(await response.json());
+        return new PolarCap(set, relief, seam, {
+          budget,
+          software,
+          decorate,
+          onChange: () => onState(globeState),
+        });
+      };
+      return { seam, cap: load() };
+    };
     engine = new PlanetarySurfaceEngine({
-      budget:
-        forcedBudget ??
-        surfaceTileBudget(BOOT_QUALITY_PROFILE.surfaceTiles, software),
+      budget,
       // Un budget forcé (`?debug-tiles`) ou borné en rendu logiciel reste ce qu'il est : le
       // rendu logiciel de la CI tient 3,6 i/s à 126 carreaux (mesuré le 2026-10-23).
       scaleBudgetToTileSize: forcedBudget === null && !software,
-      decorate: (material) => shadow?.install(material),
+      decorate: (material) => {
+        decorate(material);
+        polarSeam?.install(material);
+      },
       onState,
       // La finesse servie a changé : `CameraSystem` ne repose ses bornes d'approche qu'à la
       // sélection, il faut donc le lui dire, sinon la descente reste plafonnée par la
@@ -1157,6 +1266,27 @@ export function setupSurfacePanel(api: PublicAPI): SurfacePanelHandle {
       return true;
     },
   };
+}
+
+/**
+ * Ce que le bandeau dit quand une calotte polaire est à l'écran : sous la caméra, elle porte le titre et le globe s'ajoute ; ailleurs, l'inverse.
+ * Les deux sources sont créditées dès qu'elles se voient.
+ */
+function withPolarCap(
+  globe: SurfaceImageryState | null,
+  cap: { state: SurfaceImageryState; main: boolean } | null
+): SurfaceImageryState | null {
+  if (!cap || !globe) return globe;
+  const sourceOf = (state: SurfaceImageryState) => ({
+    tilesetId: state.tilesetId,
+    title: state.title,
+    credit: state.credit,
+    acquired: state.acquired,
+    acquiredBasis: state.acquiredBasis,
+    day: state.day,
+  });
+  const [main, other] = cap.main ? [cap.state, globe] : [globe, cap.state];
+  return { ...main, others: [...globe.others, sourceOf(other)] };
 }
 
 /**

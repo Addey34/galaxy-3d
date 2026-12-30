@@ -1179,6 +1179,286 @@
         "verified"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "polarcap"
+        },
+        "body": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "providerId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "mission": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toneRadiusKm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "innerRadiusKm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "outerRadiusKm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "imagery": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "instrument": {
+              "type": "string",
+              "minLength": 1
+            },
+            "template": {
+              "type": "string",
+              "pattern": "^https:\\/\\/[^\\s\"']+$"
+            },
+            "tileSizePx": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "tone": {
+              "type": "object",
+              "properties": {
+                "gain": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "measured": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "gain",
+                "measured",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "acquired": {
+              "type": "object",
+              "properties": {
+                "interval": {
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "type": "array",
+                  "items": {
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  }
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "candidate-envelope",
+                    "mission-phase"
+                  ]
+                }
+              },
+              "required": [
+                "interval"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "title",
+            "instrument",
+            "template",
+            "tileSizePx",
+            "maxLevel",
+            "tone",
+            "acquired"
+          ],
+          "additionalProperties": false
+        },
+        "relief": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "instrument": {
+              "type": "string",
+              "minLength": 1
+            },
+            "manifest": {
+              "type": "string",
+              "pattern": "^assets\\/.*\\.json$"
+            },
+            "generatedBy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "acquired": {
+              "type": "object",
+              "properties": {
+                "interval": {
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "type": "array",
+                  "items": {
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  }
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "candidate-envelope",
+                    "mission-phase"
+                  ]
+                }
+              },
+              "required": [
+                "interval"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "title",
+            "instrument",
+            "manifest",
+            "generatedBy",
+            "acquired"
+          ],
+          "additionalProperties": false
+        },
+        "license": {
+          "type": "string",
+          "const": "other"
+        },
+        "rights": {
+          "type": "string",
+          "const": "public-domain"
+        },
+        "links": {
+          "minItems": 2,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rel": {
+                "type": "string",
+                "enum": [
+                  "license",
+                  "via",
+                  "describedby"
+                ]
+              },
+              "href": {
+                "type": "string",
+                "pattern": "^https:\\/\\/[^\\s\"']+$"
+              }
+            },
+            "required": [
+              "rel",
+              "href"
+            ]
+          }
+        },
+        "providers": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "roles": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "licensor",
+                    "producer",
+                    "processor",
+                    "host"
+                  ]
+                }
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https:\\/\\/[^\\s\"']+$"
+              }
+            },
+            "required": [
+              "name",
+              "roles"
+            ]
+          }
+        },
+        "verified": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "body",
+        "providerId",
+        "mission",
+        "toneRadiusKm",
+        "innerRadiusKm",
+        "outerRadiusKm",
+        "imagery",
+        "relief",
+        "license",
+        "rights",
+        "links",
+        "providers",
+        "verified"
+      ],
+      "additionalProperties": false
     }
   ]
 }

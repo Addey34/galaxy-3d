@@ -1,0 +1,75 @@
+{
+  "$comment": "Écrit par pnpm polar:heights. Ne pas éditer à la main.",
+  "id": "moon-south",
+  "body": "moon",
+  "directory": "assets/polar-heights/moon-south/58d51753fa84",
+  "tileOrigin": "https://galaxy-data.adrianguichard.dev",
+  "grid": {
+    "pole": "south",
+    "radiusKm": 1737.4,
+    "rootSpanKm": 2191.86,
+    "baseLevel": 4
+  },
+  "intervals": 256,
+  "apron": 1,
+  "quantumMetres": 0.5,
+  "coordinateSystem": "MEAN EARTH/POLAR AXIS OF DE421",
+  "minElevationMetres": -5244,
+  "maxElevationMetres": 7025.5,
+  "acquired": {
+    "from": "2009-07-13T17:33:17",
+    "to": "2017-02-02T22:18:35"
+  },
+  "levels": [
+    {
+      "level": 3,
+      "withinKm": 137,
+      "sourceProductId": "LDEM_85S_20M",
+      "stepM": 1070.24
+    },
+    {
+      "level": 4,
+      "withinKm": 137,
+      "sourceProductId": "LDEM_85S_20M",
+      "stepM": 535.12
+    },
+    {
+      "level": 5,
+      "withinKm": 137,
+      "sourceProductId": "LDEM_85S_20M",
+      "stepM": 267.56
+    },
+    {
+      "level": 6,
+      "withinKm": 137,
+      "sourceProductId": "LDEM_85S_20M",
+      "stepM": 133.78
+    },
+    {
+      "level": 7,
+      "withinKm": 137,
+      "sourceProductId": "LDEM_85S_20M",
+      "stepM": 66.89
+    },
+    {
+      "level": 8,
+      "withinKm": 137,
+      "sourceProductId": "LDEM_85S_20M",
+      "stepM": 33.45
+    },
+    {
+      "level": 9,
+      "withinKm": 40,
+      "sourceProductId": "LDEM_875S_10M",
+      "stepM": 16.72
+    }
+  ],
+  "tone": {
+    "size": 64,
+    "spanKm": 273.9825,
+    "stepsPerOctave": 32,
+    "gains": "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p6ijnqSsq6Kdop6ZnJyXi3JHISM+cJypqqmlop+iqKutrKSKgpijpKCUfnuCg4mZo6itr6yrr7KurKqopJ+dn6Smn5OSnaWlo6SioKipp6OWcjUXLWmfs7e4u726rqCgo6WeioCZqa2tq52Eg4OHlqCnrKysr7Kxqqelo56VkJScop+ThICIk5ydm5yrrq6so4VFDx1blayurbS9v7qnj46XmZGLm6+2uLiujIOEkaKlo6aprLCwraKhoaSknpWTl52el4hyaXySl5OPmqWrq6KIRwAAOn2WmJWhsru7rZeOmZ2YjZSwvL++uJ2Fhpioq6elqayvr66YmZ2nrq+pnZeXmpmRgG6AlpuXjYWToKOejWEsCBladXx7jqi1t6ydmJ+knYWAp73BwLuri4uYn6KhpKmtsbO1i5CVoa6xq6GenqOkn5WNmqSopp2FeoyZn5+TdVA5SldcZIeir7GooKCjo5h6aZW2v763poyTnZuVkp+ssbW3upGUlZiipaKeoam1uLOqpKqusLGrloWKmaexsaaSfHFqZ3KOnKWmoKOpqaOSdF56pbW0qJWFlqSjnJSesbm6urujpKCXlpyfoKSuvb+4qqews7W3s6afoaavt7q4sKefl4+SmpKPkZ2qsLCpmXppcpCioJOAdpSoq6ijorK7vb6+raumm5KapKelpKiro5mluL6/wr6yr7Gytrq7uba4ubGloqGIanigsba0sKSHfYmbpZ+Pc2aRqa6tqqeqtbu/w6Ogn5qUmJ+gl4Nzd4GMqcbQ09HIvbm7u726s6+zwMe8rKmkgVp3oLK3trOqjYWLobCvooZwlqesq6ejnKSyvMKKiIuPjIeFgXRVPlJ1kbfa4dfIu7CssLe+sJ+YorvKvaqjlnlshaCvs7GvpZGKgJKwubaolpuip6eimpCOna23f316cmVeXFlPOj1ojKfF29XDtqqcjYyer55/bXKOsbSjk3tvfpGeqqyoopOWlYWCpre5sqignZ+hnpaOi4qSnn51Y0UsL0RNST9UhKO1wbuwqqObk4uHjZuNXDU2WYSflX9lZn6Ql5+fl4uGlpuQhJytr62rpJ6cnJmUk5OPjIxjUjwfEyJIYVZKYpGsuripop+ZmZ2fmYqHf04aI094j3hfWGF0f4ePjIeHjZeakZGjqqioqqegnZyXkZWZl5WTNSYZGSo/XHRlYICfr7m5s7Kyra6ysaiUg35jLx06YHhdU2V3fnh2iIyOk5mempKfrK+sqauqpqamn5STmJmYlw8HEy5LYXR7aHWow8a/u7m4t7e6urSnl4h2TB4QJk1tYmR7jIp9gJGYmp6hop2XpK6ztLSysKytrqmdlJaYmZkACy1MZHaEgGqCutrVvrKxsLG0trOpoJmOaDgtPld1iYKDkJmViZKanZ6jpaSfmKGrsba7urWvra2qoZmZmpuaBU5tfoaOl4yEqNHdyKyhp62xsaukoaGdkXtlZneMnZ6UmKCloJeeoZ+epKimnZikrq+wt7q2srCtqKKdnJ6enRicqKyrqqGIm8/r4L6ilZ6prKmhm56hnJeWlZmlsLKmm52krKqipKWhoaWpopWarLW0sba4tLOyr6ignJyeoaUZw8PAuKN9YoPF3cy1o5iZpKmopJyXlJKaqLO5vr+6raKdn6yxqKSjoaSkopaMn7G6vLu7ura0s66noJqZm6CuoM/LsIxnVUxjpMK8s6uim6Grrqqfjnd0iaO4wcO/ubOnnJyqsaicnKOmoZWEjKe2vcLCwL27urevqKOdmZefoKC6u1pCTF9jb5e0t7WxrKKeqKmgkn1bSVl+orS6uLi2qpuapq2jkpqlpJyMgZavur/Cw8G9vLy4saqno56WmKCgoIMYPWZ7f4icrLKxrqmgm6CXh3tyZ1hmg5urtrm6uKycmqWpm42WoJyVjpKjsru+wMG+urq6t7GsqailoKCgoKB9DmOBiI2YpaurqJ+Uk6Ghjn5/iJCUnqqzt7u9u7mwoaCmpJOFipOTkpiiq7O7vr6/vbq5uLWwrKqqqJmgoKCgoDOFi5Gbp6+wrJ2NjJ+zrp6RkZyrtbi6vL2+vbq3sqimp52JfH6HiZOirLCzub6/v7y5uLazsK2qqqegoKCgoKCgh5CeqrG0tK6WiZeyv7Wnnpymt8HAv7++vbm0sa6rqaWVg3p6foCTq7W2tbe8v764tLa1srCuq6egoKCgoKCgoKCbrbO1tbOnk5Kowsi3qaKgqrzEw8LAvrqyrayqqamkl4h+dXJ7lLC7u7q3ub+9s6+ztbSwr66goKCgoKCgoKCgt7e1tbOsnZejvdHNuaifn6y9xcbEwryzq6mqqaiqqKCUgmxkdpayvr++t7a+vraytbe3sbCkoKCgoKCgoKCgoKDRtbatoZmcr8vSwrGgk5WmusTHxcC4r6imqampraynnYRiWnKVsr7BwLi0u7+8ubm5urO0oKCgoKCgoKCgoKCgoL6yoJiXnbTOxrCfiHZ6kay7wMC6ta6lpaqrq66uqZ2CXVhwkK28wcG5sbK5vr++vby0oKCgoKCgoKCgoKCgoKCgWJSTlJ22xbKWfl5NXXmToqqws7OsoqWtsK2uraWWeFRVboynucDAubCqrrjAwcG9oKCgoKCgoKCgoKCgoKCgoKCggYqftK+Qcl9KSGB3g5GfqLCyqp+jr7ayrqqeimdDR2iIo7fAwbyzqKSrvb6goKCgoKCgoKCgoKCgoKCgoKCgoKCGuKqObmBcVFtvfYacqq2ysaiipq2ys7ComH1WNzhZgaK0v8PBuKuflcWgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoGd1YWBhX11ug5CbrbO0tLKyr6yrpqCmp5V1VEI3SXWdsbzDxsfGxJygoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoABoZ2BngJSgrLi6ube2uLSuqaCTj5uSdWBQOz1lk624wMbIxKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoI1afJOhq7e+vry4ubu3sKibjISLkntqWkA1U4KhsbW7oKCgoKCgoKCgoKCgoKCgoA=="
+  },
+  "tiles": 1477,
+  "bytes": 198204538
+}

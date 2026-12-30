@@ -46,6 +46,11 @@ export interface TilePatchSpec {
   heights?: PatchHeights;
   /** Profondeur de la jupe, en unités locales. 0 ou absent : aucune jupe. */
   skirtDepth?: number;
+  /**
+   * Une AUTRE projection que latitude et longitude (une calotte polaire, `core/polarGrid`) : le point du sol à la fraction (`u`, `v`) du carreau,
+   * `v` vers le bas, couronne comprise. `bounds` ne sert alors à rien.
+   */
+  at?: (u: number, v: number) => { latitudeDeg: number; longitudeDeg: number };
 }
 
 export interface TilePatchGeometry {
@@ -91,9 +96,15 @@ export function buildTilePatch(spec: TilePatchSpec): TilePatchGeometry {
   // Sommets de la nappe, plus la couronne : celle-ci ne produit aucun triangle, elle ne sert
   // qu'à donner des normales justes sur le bord.
   const withApron = (i: number, j: number, out: [number, number, number]) => {
-    const longitude = bounds.west + (lonSpan * i) / segments;
-    const latitude = bounds.north - (latSpan * j) / segments;
-    direction(latitude, longitude, out);
+    if (spec.at) {
+      const place = spec.at(i / segments, j / segments);
+      direction(place.latitudeDeg, place.longitudeDeg, out);
+    } else
+      direction(
+        bounds.north - (latSpan * j) / segments,
+        bounds.west + (lonSpan * i) / segments,
+        out
+      );
     const r = radius + displacement(i, j);
     out[0] *= r;
     out[1] *= r;

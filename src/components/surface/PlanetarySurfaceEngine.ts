@@ -188,6 +188,22 @@ export interface AttachedHeights {
   manifest: HeightManifest;
 }
 
+/**
+ * UN MORCEAU DE SOL QUE LE MOTEUR NE PEINT PAS LUI-MÊME (lot 10) : une calotte polaire, sur sa propre grille. Le moteur n'y peint
+ * rien tant qu'elle est posée, et lit d'elle le sol sous la visée et la finesse qu'elle montre.
+ */
+export interface GroundPatch {
+  /** Cette emprise est-elle entièrement sous le morceau posé ? Le moteur n'y garde que le carreau du nadir. */
+  covers(bounds: TileBounds): boolean;
+  /** Rayon du sol à cet endroit, en km ; `null` hors du morceau. */
+  groundRadiusKm(centre: {
+    latitudeDeg: number;
+    longitudeDeg: number;
+  }): number | null;
+  /** Finesse montrée sous la visée, en pixels sur 360° ; 0 quand la visée est ailleurs. */
+  readonly widthPx: number;
+}
+
 /** Ce que la mesure du relief lit du moteur (`heightSource`) : le jeu attaché et la lecture de ses tuiles. */
 export interface HeightMeasureSource {
   setId: string;
@@ -646,6 +662,12 @@ export class PlanetarySurfaceEngine {
   /** Dernier rayon du sol mesuré sous la caméra, en km (l'horizon se compte depuis lui). */
   private _measuredGroundKm: number | null = null;
   private readonly _decorate: ((material: THREE.Material) => void) | undefined;
+  private _patch: GroundPatch | null = null;
+
+  /** Pose ou retire le morceau de sol tenu par un autre (`GroundPatch`). */
+  setPatch(patch: GroundPatch | null): void {
+    this._patch = patch;
+  }
 
   /** Rayon du sol sous la visée, en km : mesuré, sinon celui de référence. */
   get groundRadiusKm(): number {
@@ -1013,7 +1035,14 @@ export class PlanetarySurfaceEngine {
       this._floorDecayAtMs = now;
     }
     const finest = Math.max(this._floorLevel, target);
-    if (host.setStreamedImageryWidth(pyramidWidthPx(finest, tileset.matrix)))
+    if (
+      host.setStreamedImageryWidth(
+        Math.max(
+          pyramidWidthPx(finest, tileset.matrix),
+          this._patch?.widthPx ?? 0
+        )
+      )
+    )
       this._onImageryWidthChanged();
   }
 
@@ -1154,9 +1183,13 @@ export class PlanetarySurfaceEngine {
         maxTiles: this._scaleBudgetToTileSize
           ? tileBudgetForSize(this._budget.maxTiles, tileset.matrix.tileSizePx)
           : this._budget.maxTiles,
-        ...(regionals.length > 0
+        ...(regionals.length > 0 || this._patch
           ? {
               maxLevelAt: (index: TileIndex) => {
+                // Sous la calotte posée, rien à affiner : ces carreaux-là ne se voient plus.
+                if (this._patch?.covers(tileBounds(index, tileset.matrix)))
+                  return Math.min(firstDrawableLevel, tileset.maxLevel);
+                if (regionals.length === 0) return tileset.maxLevel;
                 const entry =
                   regionals.length === 1
                     ? regionals[0]!
@@ -1512,9 +1545,10 @@ export class PlanetarySurfaceEngine {
       ? this._groundElevationAt(centre, level)
       : null;
     this._measuredGroundKm =
-      ground === null || !this._heights
+      this._patch?.groundRadiusKm(centre) ??
+      (ground === null || !this._heights
         ? null
-        : this._heights.manifest.datumRadiusKm + ground / 1000;
+        : this._heights.manifest.datumRadiusKm + ground / 1000);
     this._host?.setMeasuredGroundRadiusKm?.(this._measuredGroundKm);
     // Les carreaux VOULUS déjà peints (plusieurs niveaux depuis le quadtree) ; à défaut, ceux
     // de la génération précédente encore en place.
@@ -1866,6 +1900,8 @@ export class PlanetarySurfaceEngine {
       visible: (index) => {
         const n = nearest(index);
         if (n.contains) return true;
+        // Sous la calotte posée, rien à peindre, donc rien à compter dans le budget : au pôle, ces carreaux étroits l'épuisaient à eux seuls.
+        if (this._patch?.covers(n.bounds)) return false;
         if (angularDistance(centre, n.latitudeDeg, n.longitudeDeg) > horizon)
           return false;
         const b = n.bounds;

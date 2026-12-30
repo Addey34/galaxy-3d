@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "moon-south",
+  "type": "polarcap",
+  "body": "moon",
+  "providerId": "nasa-trek",
+  "mission": "Lunar Reconnaissance Orbiter",
+  "toneRadiusKm": 100,
+  "innerRadiusKm": 129,
+  "outerRadiusKm": 134,
+  "imagery": {
+    "title": "LRO LROC NAC Image Mosaic, S Pole, Avg Merge",
+    "instrument": "Narrow Angle Camera",
+    "template": "https://trek.nasa.gov/tiles/Moon/SP/LRO_NAC_AvgMosaic_SPole855_1mp/1.0.0/default/default028mm/{TileMatrix}/{TileRow}/{TileCol}.png",
+    "tileSizePx": 256,
+    "maxLevel": 11,
+    "tone": {
+      "gain": 2,
+      "measured": "2026-12-30",
+      "method": "Lumière moyenne de la mosaïque WAC polaire (LRO_WAC_Mosaic_SPole60_100mp) sur celle de cette mosaïque, entre 125 et 134 km du pôle : 1,99."
+    },
+    "acquired": {
+      "interval": [["2009-06-23T00:00:00Z", "2016-11-20T00:00:00Z"]],
+      "basis": "mission-phase"
+    }
+  },
+  "relief": {
+    "title": "LOLA Gridded Data Record (LDEM_85S_20M, LDEM_875S_10M)",
+    "instrument": "Lunar Orbiter Laser Altimeter",
+    "manifest": "assets/polar-heights/moon-south/manifest.json",
+    "generatedBy": "scripts/bake-polar-heights.mjs",
+    "acquired": {
+      "interval": [["2009-07-13T17:33:17Z", "2017-02-02T22:18:35Z"]]
+    }
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://trek.nasa.gov/tiles/Moon/SP/LRO_NAC_AvgMosaic_SPole855_1mp/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/img/ldem_85s_20m.lbl"
+    },
+    {
+      "rel": "via",
+      "href": "https://pds-geosciences.wustl.edu/missions/lro/lola.htm"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA Solar System Treks",
+      "roles": ["host"],
+      "url": "https://trek.nasa.gov/moon/"
+    },
+    {
+      "name": "LROC Team, Arizona State University",
+      "roles": ["producer"]
+    },
+    {
+      "name": "LOLA Science Team, NASA Goddard Space Flight Center",
+      "roles": ["producer"]
+    },
+    {
+      "name": "PDS Geosciences Node, Washington University in St. Louis",
+      "roles": ["host"],
+      "url": "https://pds-geosciences.wustl.edu/missions/lro/lola.htm"
+    }
+  ],
+  "verified": "2026-12-30"
+}
