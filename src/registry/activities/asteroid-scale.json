@@ -1,0 +1,210 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "asteroid-scale",
+  "title": {
+    "en": "Asteroids side by side",
+    "fr": "Les astéroïdes côte à côte",
+    "es": "Los asteroides uno al lado del otro",
+    "pt-BR": "Os asteroides lado a lado"
+  },
+  "summary": {
+    "en": "Pupils compare the sizes of asteroids, build a scale model from a grain of sand to a ball, and find out how many Pallas-sized asteroids it would take to make our Moon.",
+    "fr": "Les élèves comparent les tailles des astéroïdes, bâtissent un modèle réduit qui va du grain de sable à la boule, et cherchent combien il faudrait de Pallas pour faire notre Lune.",
+    "es": "Los alumnos comparan los tamaños de los asteroides, construyen un modelo a escala que va del grano de arena a la bola y averiguan cuántos Pallas harían falta para formar nuestra Luna.",
+    "pt-BR": "Os alunos comparam os tamanhos dos asteroides, montam um modelo em escala que vai do grão de areia à bola e descobrem quantos asteroides como Palas seriam necessários para formar a nossa Lua."
+  },
+  "tour": "asteroids-small-to-large",
+  "ages": {
+    "from": 9,
+    "to": 14
+  },
+  "durationMinutes": 35,
+  "difficulty": "easy",
+  "subjects": [
+    "astronomy",
+    "physics"
+  ],
+  "objectives": [
+    {
+      "en": "Read a size on a card and compare it with another.",
+      "fr": "Lire une taille sur une fiche et la comparer à une autre.",
+      "es": "Leer un tamaño en una ficha y compararlo con otro.",
+      "pt-BR": "Ler um tamanho em uma ficha e compará-lo com outro."
+    },
+    {
+      "en": "Make a scale model.",
+      "fr": "Faire un modèle réduit à l’échelle.",
+      "es": "Hacer un modelo a escala.",
+      "pt-BR": "Fazer um modelo em escala."
+    },
+    {
+      "en": "Understand that a ball twice as wide holds eight times as much.",
+      "fr": "Comprendre qu’une boule deux fois plus large contient huit fois plus.",
+      "es": "Comprender que en una bola el doble de ancha cabe ocho veces más.",
+      "pt-BR": "Entender que em uma bola duas vezes mais larga cabe oito vezes mais."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "pallasItokawa": {
+      "kind": "factRatio",
+      "fact": "radiusKm",
+      "outer": "pallas",
+      "inner": "itokawa",
+      "decimals": 0
+    },
+    "pallasSteins": {
+      "kind": "factRatio",
+      "fact": "radiusKm",
+      "outer": "pallas",
+      "inner": "steins",
+      "decimals": 0
+    },
+    "moonPallas": {
+      "kind": "factRatio",
+      "fact": "radiusKm",
+      "outer": "moon",
+      "inner": "pallas",
+      "decimals": 1
+    },
+    "moonVolume": {
+      "kind": "factRatio",
+      "fact": "radiusKm",
+      "outer": "moon",
+      "inner": "pallas",
+      "power": 3,
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "From the smallest to the largest",
+        "fr": "Du plus petit au plus grand",
+        "es": "Del más pequeño al más grande",
+        "pt-BR": "Do menor ao maior"
+      },
+      "teacher": {
+        "en": "Play the tour “Six asteroids, from the smallest to the largest” with the link below. On the screen every asteroid fills the picture, so they all look alike: ask pupils how they could tell which is the biggest. Only the figures on the cards say so. The cards give a radius: an average one, because small asteroids are not round.",
+        "fr": "Jouez la visite « Six astéroïdes, du plus petit au plus grand » avec le lien ci-dessous. À l’écran, chaque astéroïde remplit l’image, et tous se ressemblent : demandez aux élèves comment savoir lequel est le plus gros. Seuls les chiffres des fiches le disent. Les fiches donnent un rayon : un rayon moyen, car les petits astéroïdes ne sont pas ronds.",
+        "es": "Reproduzca la visita «Seis asteroides, del más pequeño al más grande» con el enlace de abajo. En la pantalla cada asteroide llena la imagen y todos se parecen: pregunte a los alumnos cómo saber cuál es el mayor. Solo lo dicen las cifras de las fichas. Las fichas dan un radio: un radio medio, porque los asteroides pequeños no son redondos.",
+        "pt-BR": "Reproduza a visita “Seis asteroides, do menor ao maior” com o link abaixo. Na tela, cada asteroide enche a imagem, e todos se parecem: pergunte aos alunos como saber qual é o maior. Só os números das fichas dizem. As fichas dão um raio: um raio médio, porque os asteroides pequenos não são redondos."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Open the cards of Itokawa, Šteins and Pallas and note the line “Radius”. Watch the units.",
+          "fr": "Ouvrez les fiches d’Itokawa, de Šteins et de Pallas et notez la ligne « Rayon ». Attention aux unités.",
+          "es": "Abre las fichas de Itokawa, Šteins y Pallas y anota la línea «Radio». Cuidado con las unidades.",
+          "pt-BR": "Abra as fichas de Itokawa, Šteins e Palas e anote a linha “Raio”. Atenção às unidades."
+        },
+        {
+          "en": "Imagine that Itokawa is a grain of sand 1 mm wide. Work out the size of the others.",
+          "fr": "Imaginez qu’Itokawa est un grain de sable de 1 mm. Calculez la taille des autres.",
+          "es": "Imagina que Itokawa es un grano de arena de 1 mm. Calcula el tamaño de los demás.",
+          "pt-BR": "Imagine que Itokawa é um grão de areia de 1 mm. Calcule o tamanho dos outros."
+        }
+      ],
+      "questions": [
+        {
+          "id": "model",
+          "prompt": {
+            "en": "If Itokawa is a grain of sand 1 mm wide, how wide is Pallas?",
+            "fr": "Si Itokawa est un grain de sable de 1 mm, quelle est la largeur de Pallas ?",
+            "es": "Si Itokawa es un grano de arena de 1 mm, ¿qué anchura tiene Pallas?",
+            "pt-BR": "Se Itokawa é um grão de areia de 1 mm, qual é a largura de Palas?"
+          },
+          "answer": {
+            "en": "About {pallasItokawa} mm, or more than a metre and a half: a ball as tall as a pupil, beside a grain of sand.",
+            "fr": "Environ {pallasItokawa} mm, soit plus d’un mètre et demi : une boule aussi haute qu’un élève, à côté d’un grain de sable.",
+            "es": "Unos {pallasItokawa} mm, es decir, más de un metro y medio: una bola tan alta como un alumno, junto a un grano de arena.",
+            "pt-BR": "Cerca de {pallasItokawa} mm, ou seja, mais de um metro e meio: uma bola da altura de um aluno, ao lado de um grão de areia."
+          },
+          "evidence": [
+            "pallasItokawa"
+          ]
+        },
+        {
+          "id": "steins",
+          "prompt": {
+            "en": "How many times wider is Pallas than Šteins?",
+            "fr": "Combien de fois Pallas est-elle plus large que Šteins ?",
+            "es": "¿Cuántas veces más ancha es Pallas que Šteins?",
+            "pt-BR": "Quantas vezes Palas é mais larga que Šteins?"
+          },
+          "answer": {
+            "en": "About {pallasSteins} times. Yet on the screen the two pictures are the same size: a picture without a scale says nothing about size.",
+            "fr": "Environ {pallasSteins} fois. Pourtant, à l’écran, les deux images ont la même taille : une image sans échelle ne dit rien de la grandeur.",
+            "es": "Unas {pallasSteins} veces. Sin embargo, en la pantalla las dos imágenes tienen el mismo tamaño: una imagen sin escala no dice nada del tamaño.",
+            "pt-BR": "Cerca de {pallasSteins} vezes. No entanto, na tela as duas imagens têm o mesmo tamanho: uma imagem sem escala não diz nada sobre o tamanho."
+          },
+          "evidence": [
+            "pallasSteins"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Discussion",
+        "fr": "Discussion",
+        "es": "Debate",
+        "pt-BR": "Discussão"
+      },
+      "teacher": {
+        "en": "Films show the asteroid belt as a crowd of rocks. According to NASA, all the asteroids put together weigh less than our Moon, and they are spread over an immense space: probes cross the belt without trouble. The second question prepares the idea: Pallas is one of the three largest, and the Moon would still hold hundreds of them.",
+        "fr": "Au cinéma, la ceinture d’astéroïdes est une foule de rochers. D’après la NASA, tous les astéroïdes réunis pèsent moins que notre Lune, et ils sont répartis dans un espace immense : les sondes traversent la ceinture sans encombre. La question prépare cette idée : Pallas est l’un des trois plus gros, et la Lune en contiendrait encore des centaines.",
+        "es": "En el cine, el cinturón de asteroides es una multitud de rocas. Según la NASA, todos los asteroides juntos pesan menos que nuestra Luna y están repartidos en un espacio inmenso: las sondas cruzan el cinturón sin problemas. La pregunta prepara esta idea: Pallas es uno de los tres mayores, y en la Luna cabrían todavía cientos.",
+        "pt-BR": "No cinema, o cinturão de asteroides é uma multidão de rochas. Segundo a NASA, todos os asteroides juntos pesam menos que a nossa Lua, e estão espalhados por um espaço imenso: as sondas atravessam o cinturão sem problema. A pergunta prepara essa ideia: Palas é um dos três maiores, e na Lua ainda caberiam centenas deles."
+      },
+      "steps": [
+        {
+          "en": "Discuss in your group, then answer.",
+          "fr": "Discutez en groupe, puis répondez.",
+          "es": "Debatid en grupo y luego responded.",
+          "pt-BR": "Discutam em grupo e depois respondam."
+        }
+      ],
+      "questions": [
+        {
+          "id": "moon",
+          "level": "high",
+          "prompt": {
+            "en": "The Moon is only a few times wider than Pallas. How many balls like Pallas would it take to make the Moon?",
+            "fr": "La Lune n’est que quelques fois plus large que Pallas. Combien faudrait-il de boules comme Pallas pour faire la Lune ?",
+            "es": "La Luna es solo unas veces más ancha que Pallas. ¿Cuántas bolas como Pallas harían falta para formar la Luna?",
+            "pt-BR": "A Lua é só algumas vezes mais larga que Palas. Quantas bolas como Palas seriam necessárias para formar a Lua?"
+          },
+          "answer": {
+            "en": "The Moon is {moonPallas} times as wide. But a ball grows in all three directions: {moonPallas} cubed is a little over 300. With the exact sizes, it takes {moonVolume}.",
+            "fr": "La Lune est {moonPallas} fois plus large. Mais une boule grandit dans les trois directions : {moonPallas} au cube, c’est un peu plus de 300. Avec les tailles exactes, il en faut {moonVolume}.",
+            "es": "La Luna es {moonPallas} veces más ancha. Pero una bola crece en las tres direcciones: {moonPallas} al cubo es algo más de 300. Con los tamaños exactos, hacen falta {moonVolume}.",
+            "pt-BR": "A Lua é {moonPallas} vezes mais larga. Mas uma bola cresce nas três direções: {moonPallas} ao cubo dá um pouco mais de 300. Com os tamanhos exatos, são necessárias {moonVolume}."
+          },
+          "evidence": [
+            "moonPallas",
+            "moonVolume"
+          ]
+        }
+      ]
+    }
+  ]
+}

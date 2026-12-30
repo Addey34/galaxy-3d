@@ -1,0 +1,129 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "ulysses-stereo-sun",
+  "title": {
+    "en": "Ulysses and STEREO: the Sun from every side",
+    "fr": "Ulysses et STEREO, le Soleil sous tous les angles",
+    "es": "Ulysses y STEREO, el Sol desde todos los ángulos",
+    "pt-BR": "Ulysses e STEREO, o Sol por todos os ângulos"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "ulysses",
+      "event": "flyby",
+      "body": "jupiter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "ulysses",
+      "distanceRadii": 6.3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "8 February 1992, 12:01:34 UTC. To see the poles of the Sun, Ulysses first goes the other way, to Jupiter. No rocket could lift a probe out of the plane of the planets by itself. Jupiter does it: at 450,443 km from its centre and 27.38 km/s, its gravity tips the path of the probe right over.",
+        "fr": "8 février 1992, 12:01:34 UTC. Pour voir les pôles du Soleil, Ulysses part d’abord dans l’autre sens, vers Jupiter. Aucune fusée ne pouvait à elle seule sortir une sonde du plan des planètes. Jupiter s’en charge : à 450 443 km de son centre et à 27,38 km/s, sa gravité fait basculer la route de la sonde.",
+        "es": "8 de febrero de 1992, 12:01:34 UTC. Para ver los polos del Sol, Ulysses parte primero en sentido contrario, hacia Júpiter. Ningún cohete podía sacar por sí solo una sonda del plano de los planetas. Júpiter se encarga: a 450 443 km de su centro y a 27,38 km/s, su gravedad hace volcar la ruta de la sonda.",
+        "pt-BR": "8 de fevereiro de 1992, 12:01:34 UTC. Para ver os polos do Sol, a Ulysses parte primeiro no sentido contrário, rumo a Júpiter. Nenhum foguete conseguia sozinho tirar uma sonda do plano dos planetas. Júpiter se encarrega disso: a 450 443 km de seu centro e a 27,38 km/s, sua gravidade faz tombar a rota da sonda."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1994-10-04T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ulysses"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 October 1994. Ulysses is almost straight below the Sun, 79 degrees south of the plane in which the planets move. No spacecraft had ever been there. Ten months later, in August 1995, it passes just as high on the north side.",
+        "fr": "4 octobre 1994. Ulysses est presque à la verticale sous le Soleil, à 79 degrés au sud du plan où tournent les planètes. Aucun engin n’était jamais allé là. Dix mois plus tard, en août 1995, elle passe aussi haut du côté nord.",
+        "es": "4 de octubre de 1994. Ulysses está casi en vertical bajo el Sol, a 79 grados al sur del plano en que se mueven los planetas. Ninguna nave había estado nunca allí. Diez meses después, en agosto de 1995, pasa igual de alto por el lado norte.",
+        "pt-BR": "4 de outubro de 1994. A Ulysses está quase na vertical abaixo do Sol, a 79 graus ao sul do plano em que os planetas se movem. Nenhuma nave jamais tinha estado ali. Dez meses depois, em agosto de 1995, ela passa igualmente alto pelo lado norte."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "stereo-a",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "stereo-a",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 December 2006, 21:28:02 UTC. Two twins, launched together, use the Moon as a sling, 25 minutes apart. STEREO-A passes nearer, 7,358 km from the centre: it is thrown out ahead of the Earth. STEREO-B, 11,776 km away, comes back once more in January 2007 and leaves the other way.",
+        "fr": "15 décembre 2006, 21:28:02 UTC. Deux jumelles, lancées ensemble, se servent de la Lune comme d’une fronde, à 25 minutes d’écart. STEREO-A passe plus près, à 7 358 km du centre : elle est lancée en avant de la Terre. STEREO-B, à 11 776 km, revient une fois encore en janvier 2007 et part dans l’autre sens.",
+        "es": "15 de diciembre de 2006, 21:28:02 UTC. Dos gemelas, lanzadas juntas, usan la Luna como una honda, con 25 minutos de diferencia. STEREO-A pasa más cerca, a 7 358 km del centro: sale lanzada por delante de la Tierra. STEREO-B, a 11 776 km, vuelve una vez más en enero de 2007 y parte en el otro sentido.",
+        "pt-BR": "15 de dezembro de 2006, 21:28:02 UTC. Duas gêmeas, lançadas juntas, usam a Lua como um estilingue, com 25 minutos de diferença. A STEREO-A passa mais perto, a 7 358 km do centro: é lançada à frente da Terra. A STEREO-B, a 11 776 km, volta mais uma vez em janeiro de 2007 e parte no outro sentido."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2011-02-06T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sun"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 February 2011. The twins have drifted apart year after year. That day they are exactly on opposite sides of the Sun, one seeing one half, the other seeing the rest. For the first time, the whole Sun is in view at once. From the Earth we only ever see half of it.",
+        "fr": "6 février 2011. Les jumelles se sont éloignées d’année en année. Ce jour-là, elles sont exactement de part et d’autre du Soleil : l’une en voit une moitié, l’autre le reste. Pour la première fois, le Soleil entier est visible d’un coup. De la Terre, nous n’en voyons jamais que la moitié.",
+        "es": "6 de febrero de 2011. Las gemelas se han ido alejando año tras año. Ese día están exactamente a un lado y otro del Sol: una ve una mitad, la otra el resto. Por primera vez se ve el Sol entero de una vez. Desde la Tierra nunca vemos más que la mitad.",
+        "pt-BR": "6 de fevereiro de 2011. As gêmeas foram se afastando ano após ano. Nesse dia estão exatamente em lados opostos do Sol: uma vê uma metade, a outra vê o resto. Pela primeira vez, o Sol inteiro é visto de uma só vez. Da Terra, nunca vemos mais do que a metade."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2023-08-12T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "distanceRadii": 20
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "12 August 2023. STEREO-A, a little faster than the Earth, has gained a whole lap on us: it overtakes us that day, 8.4 million km away. STEREO-B did not have that chance: contact with it was lost on 1 October 2014.",
+        "fr": "12 août 2023. STEREO-A, un peu plus rapide que la Terre, a pris un tour entier d’avance : elle nous double ce jour-là, à 8,4 millions de km. STEREO-B n’a pas eu cette chance : le contact avec elle a été perdu le 1er octobre 2014.",
+        "es": "12 de agosto de 2023. STEREO-A, un poco más rápida que la Tierra, nos ha sacado una vuelta entera: nos adelanta ese día, a 8,4 millones de km. STEREO-B no tuvo esa suerte: el contacto con ella se perdió el 1 de octubre de 2014.",
+        "pt-BR": "12 de agosto de 2023. A STEREO-A, um pouco mais rápida que a Terra, abriu uma volta inteira de vantagem: ela nos ultrapassa nesse dia, a 8,4 milhões de km. A STEREO-B não teve essa sorte: o contato com ela foi perdido em 1 de outubro de 2014."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances, speeds and angles come from the JPL Horizons trajectories. The angle of Ulysses is counted from the plane of the Earth’s orbit. The surface of the Sun is an illustration, not the Sun of those days. Galaxy has no 3D model of these probes, so none is drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances, les vitesses et les angles viennent des trajectoires de JPL Horizons. L’angle d’Ulysses est compté depuis le plan de l’orbite de la Terre. La surface du Soleil est une illustration, pas le Soleil de ces jours-là. Galaxy n’a pas de modèle 3D de ces sondes, aucun n’est donc dessiné.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias, las velocidades y los ángulos vienen de las trayectorias de JPL Horizons. El ángulo de Ulysses se cuenta desde el plano de la órbita de la Tierra. La superficie del Sol es una ilustración, no el Sol de aquellos días. Galaxy no tiene un modelo 3D de estas sondas, así que no se dibuja ninguno.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias, as velocidades e os ângulos vêm das trajetórias do JPL Horizons. O ângulo da Ulysses é contado a partir do plano da órbita da Terra. A superfície do Sol é uma ilustração, não o Sol daqueles dias. O Galaxy não tem modelo 3D de nenhuma dessas sondas, então nenhum é desenhado."
+      }
+    }
+  ]
+}

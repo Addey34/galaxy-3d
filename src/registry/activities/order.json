@@ -1,3 +1,14 @@
 {
-  "order": ["seasons", "nile-delta", "galileans", "kuiper", "eclipse"]
+  "order": [
+    "seasons",
+    "nile-delta",
+    "galileans",
+    "kuiper",
+    "eclipse",
+    "kepler-saturn",
+    "asteroid-scale",
+    "parker-sunlight",
+    "voyager-signal",
+    "pluto-flyby"
+  ]
 }

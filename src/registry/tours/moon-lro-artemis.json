@@ -1,0 +1,170 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-lro-artemis",
+  "title": {
+    "en": "Back to the Moon: from LRO to Artemis II",
+    "fr": "Retour vers la Lune, de LRO à Artemis II",
+    "es": "De vuelta a la Luna, de LRO a Artemis II",
+    "pt-BR": "De volta à Lua, da LRO à Artemis II"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "lro",
+      "event": "orbit-insertion",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "lro",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "23 June 2009, 10:01:47 UTC. Lunar Reconnaissance Orbiter brakes and is caught by the Moon: 2,143 km from its centre, at 2.14 km/s. Launched on 18 June, it took five days to get there. Everything LRO has seen since, craters, shadows, traces of the Apollo landings, begins at this moment.",
+        "fr": "23 juin 2009, 10:01:47 UTC. Lunar Reconnaissance Orbiter freine et la Lune l’attrape : à 2 143 km de son centre, à 2,14 km/s. Lancé le 18 juin, il a mis cinq jours pour venir. Tout ce que LRO a vu depuis, les cratères, les ombres, les traces des missions Apollo, commence à cet instant.",
+        "es": "23 de junio de 2009, 10:01:47 UTC. Lunar Reconnaissance Orbiter frena y la Luna lo atrapa: a 2 143 km de su centro, a 2,14 km/s. Lanzado el 18 de junio, tardó cinco días en llegar. Todo lo que LRO ha visto desde entonces, los cráteres, las sombras, las huellas de las misiones Apolo, empieza en este instante.",
+        "pt-BR": "23 de junho de 2009, 10:01:47 UTC. O Lunar Reconnaissance Orbiter freia e a Lua o captura: a 2 143 km de seu centro, a 2,14 km/s. Lançado em 18 de junho, levou cinco dias para chegar. Tudo o que o LRO viu desde então, as crateras, as sombras, as marcas das missões Apollo, começa neste instante."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2009-09-20T03:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "lro",
+      "distanceRadii": 2
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 September 2009. LRO now skims the Moon: that day it flies between 38 and 63 km above the average level of the ground, at its lowest about four times as high as an airliner. From so low, its camera has even photographed the traces left by the Apollo astronauts. The Moon has no air to slow it down.",
+        "fr": "20 septembre 2009. LRO rase maintenant la Lune : ce jour-là, il vole entre 38 et 63 km au-dessus du niveau moyen du sol, quatre fois plus haut qu’un avion de ligne au plus bas. De si près, son appareil photo a même saisi les traces laissées par les astronautes d’Apollo. La Lune n’a pas d’air pour le freiner.",
+        "es": "20 de septiembre de 2009. LRO roza ahora la Luna: ese día vuela entre 38 y 63 km por encima del nivel medio del suelo, unas cuatro veces más alto que un avión de línea en su punto más bajo. Desde tan cerca, su cámara ha captado incluso las huellas que dejaron los astronautas del Apolo. La Luna no tiene aire que lo frene.",
+        "pt-BR": "20 de setembro de 2009. O LRO agora passa rente à Lua: nesse dia voa entre 38 e 63 km acima do nível médio do solo, cerca de quatro vezes mais alto que um avião de linha no ponto mais baixo. De tão perto, sua câmera registrou até as marcas deixadas pelos astronautas da Apollo. A Lua não tem ar para freá-lo."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2012-06-01T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "grail-a",
+      "distanceRadii": 3
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 June 2012. Two twins, Ebb and Flow, follow each other round the Moon, 242 km apart at this moment. Where the ground is a little heavier, the first one speeds up before the second, and the gap changes. By measuring it all the time, the GRAIL mission drew a very fine map of the Moon’s gravity.",
+        "fr": "1er juin 2012. Deux jumelles, Ebb et Flow, se suivent autour de la Lune, à 242 km l’une de l’autre à cet instant. Là où le sol est un peu plus lourd, la première accélère avant la seconde, et l’écart change. En le mesurant sans cesse, la mission GRAIL a dressé une carte très fine de la gravité lunaire.",
+        "es": "1 de junio de 2012. Dos gemelas, Ebb y Flow, se siguen alrededor de la Luna, a 242 km una de otra en este instante. Donde el suelo pesa un poco más, la primera acelera antes que la segunda, y la separación cambia. Midiéndola sin parar, la misión GRAIL trazó un mapa muy fino de la gravedad lunar.",
+        "pt-BR": "1 de junho de 2012. Duas gêmeas, Ebb e Flow, seguem uma atrás da outra em volta da Lua, a 242 km uma da outra neste instante. Onde o solo é um pouco mais pesado, a primeira acelera antes da segunda, e a distância muda. Medindo-a sem parar, a missão GRAIL fez um mapa muito fino da gravidade lunar."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2022-11-28T18:40:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "artemis-1",
+      "distanceRadii": 30
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "28 November 2022. Artemis I, the first flight of the Orion capsule to the Moon, with nobody on board. Here it is at its farthest: 438,666 km from the centre of the Earth, well beyond the Moon. The camera looks at the Earth from that direction, but from nearer.",
+        "fr": "28 novembre 2022. Artemis I, le premier vol de la capsule Orion vers la Lune, sans personne à bord. La voici au plus loin : à 438 666 km du centre de la Terre, bien au-delà de la Lune. La caméra regarde la Terre depuis cette direction, mais de plus près.",
+        "es": "28 de noviembre de 2022. Artemis I, el primer vuelo de la cápsula Orion hacia la Luna, sin nadie a bordo. Aquí está en su punto más lejano: a 438 666 km del centro de la Tierra, bastante más allá de la Luna. La cámara mira la Tierra desde esa dirección, pero de más cerca.",
+        "pt-BR": "28 de novembro de 2022. Artemis I, o primeiro voo da cápsula Orion até a Lua, sem ninguém a bordo. Aqui ela está no ponto mais distante: a 438 666 km do centro da Terra, bem além da Lua. A câmera olha a Terra dessa direção, mas de mais perto."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "artemis-1",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "artemis-1",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "5 December 2022, 16:43:58 UTC. On the way home, Orion grazes the Moon: 1,867 km from its centre, so about 130 km above the ground, at 2.32 km/s. The side it flies over is in darkness: the Sun is almost behind the Moon. The Moon’s gravity helps to send the capsule back towards the Earth.",
+        "fr": "5 décembre 2022, 16:43:58 UTC. Sur le chemin du retour, Orion frôle la Lune : 1 867 km de son centre, donc environ 130 km au-dessus du sol, à 2,32 km/s. La face qu’elle survole est dans la nuit : le Soleil est presque derrière la Lune. La gravité de la Lune aide à renvoyer la capsule vers la Terre.",
+        "es": "5 de diciembre de 2022, 16:43:58 UTC. En el camino de vuelta, Orion roza la Luna: a 1 867 km de su centro, es decir, a unos 130 km del suelo, a 2,32 km/s. La cara que sobrevuela está a oscuras: el Sol está casi detrás de la Luna. La gravedad de la Luna ayuda a devolver la cápsula hacia la Tierra.",
+        "pt-BR": "5 de dezembro de 2022, 16:43:58 UTC. No caminho de volta, a Orion passa rente à Lua: a 1 867 km de seu centro, ou seja, a cerca de 130 km do solo, a 2,32 km/s. A face que ela sobrevoa está no escuro: o Sol está quase atrás da Lua. A gravidade da Lua ajuda a mandar a cápsula de volta à Terra."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "artemis-2",
+      "event": "flyby",
+      "body": "moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "artemis-2",
+      "distanceRadii": 4.7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "6 April 2026, 23:00:46 UTC. This time there are four people on board: Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen, the first to make this journey since Apollo 17, in 1972. They are 8,282 km from the centre of the Moon, about 6,500 km above the ground. This is the side of the Moon that is never seen from the Earth.",
+        "fr": "6 avril 2026, 23:00:46 UTC. Cette fois, ils sont quatre à bord : Reid Wiseman, Victor Glover, Christina Koch et Jeremy Hansen, les premiers à refaire ce voyage depuis Apollo 17, en 1972. Ils sont à 8 282 km du centre de la Lune, environ 6 500 km au-dessus du sol. C’est la face de la Lune qu’on ne voit jamais de la Terre.",
+        "es": "6 de abril de 2026, 23:00:46 UTC. Esta vez van cuatro personas a bordo: Reid Wiseman, Victor Glover, Christina Koch y Jeremy Hansen, las primeras en hacer este viaje desde el Apolo 17, en 1972. Están a 8 282 km del centro de la Luna, a unos 6 500 km del suelo. Es la cara de la Luna que nunca se ve desde la Tierra.",
+        "pt-BR": "6 de abril de 2026, 23:00:46 UTC. Desta vez há quatro pessoas a bordo: Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen, as primeiras a fazer essa viagem desde a Apollo 17, em 1972. Estão a 8 282 km do centro da Lua, a cerca de 6 500 km do solo. É a face da Lua que nunca se vê da Terra."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "artemis-2",
+      "distanceRadii": 30
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same moment, looking the other way: the Earth, a crescent, 413,128 km from the capsule. The camera is nearer than the crew was. Three minutes later they reach their farthest point, 413,130 km, and begin to fall back towards us. Their whole flight lasted nine days.",
+        "fr": "Le même instant, en regardant de l’autre côté : la Terre, en croissant, à 413 128 km de la capsule. La caméra est plus proche que l’équipage ne l’était. Trois minutes plus tard, ils atteignent leur point le plus lointain, 413 130 km, et commencent à retomber vers nous. Leur vol a duré neuf jours en tout.",
+        "es": "El mismo instante, mirando hacia el otro lado: la Tierra, en creciente, a 413 128 km de la cápsula. La cámara está más cerca de lo que estaba la tripulación. Tres minutos después alcanzan su punto más lejano, 413 130 km, y empiezan a caer de vuelta hacia nosotros. Todo su vuelo duró nueve días.",
+        "pt-BR": "O mesmo instante, olhando para o outro lado: a Terra, em crescente, a 413 128 km da cápsula. A câmera está mais perto do que estava a tripulação. Três minutos depois eles chegam ao ponto mais distante, 413 130 km, e começam a cair de volta para nós. O voo inteiro durou nove dias."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances and speeds come from the JPL Horizons trajectories, and the Moon and the Earth are lit as they were at each moment. Galaxy has no 3D model of these spacecraft, so none is drawn: the cameras use only their positions.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent des trajectoires de JPL Horizons, et la Lune et la Terre sont éclairées comme elles l’étaient à chaque instant. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné : les caméras n’utilisent que leur position.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades vienen de las trayectorias de JPL Horizons, y la Luna y la Tierra están iluminadas como lo estaban en cada instante. Galaxy no tiene un modelo 3D de estas naves, así que no se dibuja ninguno: las cámaras solo usan su posición.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm das trajetórias do JPL Horizons, e a Lua e a Terra estão iluminadas como estavam em cada instante. O Galaxy não tem modelo 3D de nenhuma dessas naves, então nenhum é desenhado: as câmeras usam apenas sua posição."
+      }
+    }
+  ]
+}

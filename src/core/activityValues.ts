@@ -26,6 +26,7 @@ import {
 } from './activityMeasures';
 import { formatDateText } from './dateText';
 import { KM_PER_AU } from './ScaleService';
+import type { MissionEventSelector } from './missionEvents';
 
 /** Lit un fait de la fiche d'un corps (degrés pour `axialTilt`, jours pour `orbitPeriodDays`, km pour `radiusKm`, UA pour `distanceAU`) ; `undefined` s'il n'est pas publié. */
 export type FactReader = (
@@ -38,6 +39,14 @@ export type EditionReader = (
   body: string,
   edition: number
 ) => { from: number; to: number } | undefined;
+
+/** Lit ce que le relevé publie d'un événement de mission ; `undefined` s'il est absent ou ambigu. */
+export type EventReader = (
+  selector: MissionEventSelector
+) => { distanceKm: number; speedKmS: number } | undefined;
+
+/** Une unité astronomique à la vitesse de la lumière, en secondes. */
+const LIGHT_SECONDS_PER_AU = KM_PER_AU / 299_792.458;
 
 export type EvaluatedValue =
   | { kind: 'degrees'; value: number; decimals: number }
@@ -100,6 +109,50 @@ function perYearMeasure(value: ActivityValue, year: number): number {
   }
 }
 
+/** Une grandeur tirée d'un événement relevé : sa vitesse, ou ce que sa distance et le rayon du corps donnent. */
+function missionQuantity(
+  name: string,
+  value: Extract<ActivityValue, { kind: 'missionEvent' }>,
+  seen: { distanceKm: number; speedKmS: number },
+  readFact: FactReader
+): EvaluatedValue {
+  const { decimals } = value;
+  const closer = KM_PER_AU / seen.distanceKm;
+  const radiusKm = (): number => {
+    const read = readFact(value.body ?? 'sun', 'radiusKm');
+    if (read === undefined || read <= 0)
+      throw new Error(
+        `valeur « ${name} » : ${value.body}.radiusKm n'est pas publié`
+      );
+    return read;
+  };
+  switch (value.quantity) {
+    case 'speedKmS':
+      return { kind: 'ratio', value: seen.speedKmS, decimals };
+    case 'timesCloser':
+      return { kind: 'ratio', value: closer, decimals };
+    case 'sunlight':
+      return { kind: 'ratio', value: closer ** 2, decimals };
+    case 'angularDeg':
+      return {
+        kind: 'degrees',
+        value: (2 * Math.asin(radiusKm() / seen.distanceKm) * 180) / Math.PI,
+        decimals,
+      };
+    case 'crossingSeconds':
+      return {
+        kind: 'ratio',
+        value: (2 * radiusKm()) / seen.speedKmS,
+        decimals,
+      };
+    case 'crossingTime':
+      return {
+        kind: 'hours',
+        value: (2 * radiusKm()) / seen.speedKmS / 3600,
+      };
+  }
+}
+
 /**
  * Toutes les valeurs d'une fiche, évaluées et vérifiées. Lève sur un fait absent, une précision
  * non tenue ou un désaccord.
@@ -107,7 +160,8 @@ function perYearMeasure(value: ActivityValue, year: number): number {
 export function evaluateActivityValues(
   record: ActivityRecord,
   readFact: FactReader,
-  readEdition: EditionReader
+  readEdition: EditionReader,
+  readEvent: EventReader = () => undefined
 ): Record<string, EvaluatedValue> {
   const out: Record<string, EvaluatedValue> = {};
   const span = years(record);
@@ -141,8 +195,39 @@ export function evaluateActivityValues(
             );
         out[name] = {
           kind: 'ratio',
-          value: outer! / inner!,
+          value: (outer! / inner!) ** (value.power ?? 1),
           decimals: value.decimals,
+        };
+        break;
+      }
+      case 'missionEvent': {
+        const { craft, event, body, occurrence } = value;
+        const seen = readEvent({
+          craft,
+          event,
+          ...(body === undefined ? {} : { body }),
+          ...(occurrence === undefined ? {} : { occurrence }),
+        });
+        if (!seen)
+          throw new Error(
+            `valeur « ${name} » : ${craft} ${event} ${body ?? ''} n'est pas un événement relevé et unique`
+          );
+        out[name] = missionQuantity(name, value, seen, readFact);
+        break;
+      }
+      case 'lightTime': {
+        const distanceAU = readFact(value.body, 'distanceAU');
+        if (distanceAU === undefined || distanceAU <= 0)
+          throw new Error(
+            `valeur « ${name} » : ${value.body}.distanceAU n'est pas publié`
+          );
+        out[name] = {
+          kind: 'hours',
+          value:
+            (distanceAU *
+              LIGHT_SECONDS_PER_AU *
+              (value.trip === 'return' ? 2 : 1)) /
+            3600,
         };
         break;
       }
@@ -252,6 +337,8 @@ function formatActivityValue(value: EvaluatedValue, locale: Locale): string {
       return fixed(value.decimals)(value.value).replace('.', DECIMAL[locale]);
     case 'hours': {
       const total = Math.round(value.value * 60);
+      // Moins d'une heure : « 43 min », jamais « 0 h 43 min ».
+      if (total < 60) return `${total} min`;
       return `${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min`;
     }
     case 'month':

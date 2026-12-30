@@ -1,0 +1,134 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "venus-express-akatsuki",
+  "title": {
+    "en": "Venus Express and Akatsuki: two ways to reach Venus",
+    "fr": "Venus Express et Akatsuki, deux façons d’arriver à Vénus",
+    "es": "Venus Express y Akatsuki, dos maneras de llegar a Venus",
+    "pt-BR": "Venus Express e Akatsuki, duas maneiras de chegar a Vênus"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "venus-express",
+      "event": "orbit-insertion",
+      "body": "venus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "venus-express",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 April 2006, 07:56:31 UTC. Venus Express, ESA’s first mission to Venus, launched on 9 November 2005, has been braking for some time. At this moment the planet holds it for good: 10,667 km from its centre, at 7.80 km/s. From here Venus is a thin crescent.",
+        "fr": "11 avril 2006, 07:56:31 UTC. Venus Express, la première mission de l’ESA vers Vénus, lancée le 9 novembre 2005, freine depuis un moment. À cet instant, la planète la retient pour de bon : à 10 667 km de son centre, à 7,80 km/s. D’ici, Vénus est un mince croissant.",
+        "es": "11 de abril de 2006, 07:56:31 UTC. Venus Express, la primera misión de la ESA a Venus, lanzada el 9 de noviembre de 2005, lleva un rato frenando. En este instante el planeta la retiene definitivamente: a 10 667 km de su centro, a 7,80 km/s. Desde aquí Venus es un fino creciente.",
+        "pt-BR": "11 de abril de 2006, 07:56:31 UTC. A Venus Express, a primeira missão da ESA a Vênus, lançada em 9 de novembro de 2005, já está freando há algum tempo. Neste instante o planeta a prende de vez: a 10 667 km de seu centro, a 7,80 km/s. Daqui, Vênus é um fino crescente."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2010-06-01T06:06:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "venus-express",
+      "distanceRadii": 2.5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 June 2010. Venus Express follows a very stretched orbit, which it goes round in one day. Here it is at its lowest, about 240 km above the ground. Half a day later it is more than 66,000 km up and sees the whole planet at once. It worked like this for eight years, until its fuel ran out in November 2014.",
+        "fr": "1er juin 2010. Venus Express suit une orbite très étirée, qu’elle parcourt en un jour. La voici au plus bas, à environ 240 km du sol. Une demi-journée plus tard, elle est à plus de 66 000 km et voit toute la planète d’un coup. Elle a travaillé ainsi pendant huit ans, jusqu’à la panne de carburant de novembre 2014.",
+        "es": "1 de junio de 2010. Venus Express sigue una órbita muy alargada, que recorre en un día. Aquí está en su punto más bajo, a unos 240 km del suelo. Medio día después está a más de 66 000 km y ve todo el planeta de una vez. Trabajó así durante ocho años, hasta que se quedó sin combustible en noviembre de 2014.",
+        "pt-BR": "1 de junho de 2010. A Venus Express segue uma órbita muito alongada, que percorre em um dia. Aqui está no ponto mais baixo, a cerca de 240 km do solo. Meio dia depois está a mais de 66 000 km e vê o planeta inteiro de uma vez. Trabalhou assim durante oito anos, até ficar sem combustível em novembro de 2014."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "akatsuki",
+      "event": "flyby",
+      "body": "venus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "akatsuki",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 December 2010, 00:00:11 UTC. The Japanese probe Akatsuki arrives in its turn: 6,602 km from the centre, about 550 km above the ground, at 10.34 km/s. It was meant to brake here. But its engine stops too early, and it goes past Venus without being caught.",
+        "fr": "7 décembre 2010, 00:00:11 UTC. La sonde japonaise Akatsuki arrive à son tour : 6 602 km du centre, environ 550 km au-dessus du sol, à 10,34 km/s. Elle devait freiner ici. Mais son moteur s’arrête trop tôt, et elle dépasse Vénus sans être retenue.",
+        "es": "7 de diciembre de 2010, 00:00:11 UTC. La sonda japonesa Akatsuki llega a su vez: a 6 602 km del centro, a unos 550 km del suelo, a 10,34 km/s. Tenía que frenar aquí. Pero su motor se para demasiado pronto, y pasa de largo sin que Venus la retenga.",
+        "pt-BR": "7 de dezembro de 2010, 00:00:11 UTC. A sonda japonesa Akatsuki chega por sua vez: a 6 602 km do centro, a cerca de 550 km do solo, a 10,34 km/s. Deveria frear aqui. Mas seu motor para cedo demais, e ela passa por Vênus sem ser capturada."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "akatsuki",
+      "event": "orbit-insertion",
+      "body": "venus"
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "akatsuki",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 December 2015, 00:04:26 UTC: five years later, to the day. Akatsuki has gone round the Sun, waited for Venus to come back within reach, and tries again. This time it stays: 6,706 km from the centre, at 9.84 km/s, half a kilometre per second slower than the first time. That was enough.",
+        "fr": "7 décembre 2015, 00:04:26 UTC : cinq ans plus tard, jour pour jour. Akatsuki a tourné autour du Soleil, attendu que Vénus revienne à sa portée, et elle essaie de nouveau. Cette fois, elle reste : 6 706 km du centre, à 9,84 km/s, un demi-kilomètre par seconde de moins que la première fois. C’était assez.",
+        "es": "7 de diciembre de 2015, 00:04:26 UTC: cinco años después, el mismo día. Akatsuki ha dado vueltas al Sol, ha esperado a que Venus volviera a estar a su alcance y lo intenta otra vez. Esta vez se queda: a 6 706 km del centro, a 9,84 km/s, medio kilómetro por segundo menos que la primera vez. Fue suficiente.",
+        "pt-BR": "7 de dezembro de 2015, 00:04:26 UTC: cinco anos depois, no mesmo dia. A Akatsuki deu voltas em torno do Sol, esperou Vênus voltar ao seu alcance e tenta de novo. Desta vez ela fica: a 6 706 km do centro, a 9,84 km/s, meio quilômetro por segundo a menos que na primeira vez. Foi o bastante."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2016-06-14T22:40:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "venus",
+      "from": "akatsuki",
+      "distanceRadii": 40
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 June 2016. Akatsuki is at the far end of its orbit, 375,596 km from Venus, almost as far as the Moon is from us. Five days earlier it was at less than 16,000 km. From so far away it follows the clouds of the whole planet for days at a time. Contact was lost in April 2024.",
+        "fr": "14 juin 2016. Akatsuki est au bout de son orbite, à 375 596 km de Vénus, presque aussi loin que la Lune l’est de nous. Cinq jours plus tôt, elle était à moins de 16 000 km. D’aussi loin, elle suit les nuages de toute la planète pendant des jours. Le contact a été perdu en avril 2024.",
+        "es": "14 de junio de 2016. Akatsuki está en el extremo de su órbita, a 375 596 km de Venus, casi tan lejos como la Luna de nosotros. Cinco días antes estaba a menos de 16 000 km. Desde tan lejos sigue las nubes de todo el planeta durante días. El contacto se perdió en abril de 2024.",
+        "pt-BR": "14 de junho de 2016. A Akatsuki está no extremo de sua órbita, a 375 596 km de Vênus, quase tão longe quanto a Lua está de nós. Cinco dias antes, estava a menos de 16 000 km. De tão longe, ela acompanha as nuvens do planeta inteiro durante dias. O contato foi perdido em abril de 2024."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances and speeds come from the JPL Horizons trajectories. The clouds you see are a fixed image, not the weather of those days. Galaxy has no 3D model of the two probes, so none is drawn: the cameras use only their positions.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent des trajectoires de JPL Horizons. Les nuages que vous voyez sont une image fixe, pas la météo de ces jours-là. Galaxy n’a pas de modèle 3D de ces deux sondes, aucun n’est donc dessiné : les caméras n’utilisent que leur position.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades vienen de las trayectorias de JPL Horizons. Las nubes que ve son una imagen fija, no el tiempo de aquellos días. Galaxy no tiene un modelo 3D de estas dos sondas, así que no se dibuja ninguno: las cámaras solo usan su posición.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm das trajetórias do JPL Horizons. As nuvens que você vê são uma imagem fixa, não o tempo daqueles dias. O Galaxy não tem modelo 3D de nenhuma das duas sondas, então nenhum é desenhado: as câmeras usam apenas sua posição."
+      }
+    }
+  ]
+}

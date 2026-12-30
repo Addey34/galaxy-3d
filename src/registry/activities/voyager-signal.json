@@ -1,0 +1,216 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "voyager-signal",
+  "title": {
+    "en": "Hello, Earth? Talking to a distant probe",
+    "fr": "Allô la Terre ? Parler à une sonde lointaine",
+    "es": "¿Hola, Tierra? Hablar con una sonda lejana",
+    "pt-BR": "Alô, Terra? Falar com uma sonda distante"
+  },
+  "summary": {
+    "en": "Pupils work out how long a radio message takes to reach Voyager 2 at Jupiter, Saturn, Uranus and Neptune, and understand why a probe must know in advance everything it has to do.",
+    "fr": "Les élèves calculent le temps que met un message radio pour atteindre Voyager 2 à Jupiter, Saturne, Uranus et Neptune, et comprennent pourquoi une sonde doit savoir d’avance tout ce qu’elle a à faire.",
+    "es": "Los alumnos calculan cuánto tarda un mensaje de radio en llegar a la Voyager 2 en Júpiter, Saturno, Urano y Neptuno, y entienden por qué una sonda debe saber de antemano todo lo que tiene que hacer.",
+    "pt-BR": "Os alunos calculam quanto tempo uma mensagem de rádio leva para chegar à Voyager 2 em Júpiter, Saturno, Urano e Netuno, e entendem por que uma sonda precisa saber com antecedência tudo o que deve fazer."
+  },
+  "tour": "voyager2-giants",
+  "ages": {
+    "from": 11,
+    "to": 16
+  },
+  "durationMinutes": 35,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Know that radio travels at the speed of light, and that light takes time.",
+      "fr": "Savoir que la radio voyage à la vitesse de la lumière, et que la lumière met du temps.",
+      "es": "Saber que la radio viaja a la velocidad de la luz y que la luz tarda.",
+      "pt-BR": "Saber que o rádio viaja à velocidade da luz e que a luz leva tempo."
+    },
+    {
+      "en": "Calculate a time from a distance and a speed.",
+      "fr": "Calculer une durée à partir d’une distance et d’une vitesse.",
+      "es": "Calcular un tiempo a partir de una distancia y una velocidad.",
+      "pt-BR": "Calcular um tempo a partir de uma distância e de uma velocidade."
+    },
+    {
+      "en": "Draw a consequence for the way a mission is prepared.",
+      "fr": "En tirer une conséquence sur la façon de préparer une mission.",
+      "es": "Sacar una consecuencia sobre cómo se prepara una misión.",
+      "pt-BR": "Tirar uma consequência sobre o modo de preparar uma missão."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "jupiterOne": {
+      "kind": "lightTime",
+      "body": "jupiter",
+      "trip": "one-way"
+    },
+    "saturnOne": {
+      "kind": "lightTime",
+      "body": "saturn",
+      "trip": "one-way"
+    },
+    "uranusOne": {
+      "kind": "lightTime",
+      "body": "uranus",
+      "trip": "one-way"
+    },
+    "neptuneOne": {
+      "kind": "lightTime",
+      "body": "neptune",
+      "trip": "one-way"
+    },
+    "neptuneReturn": {
+      "kind": "lightTime",
+      "body": "neptune",
+      "trip": "return"
+    },
+    "neptuneCrossing": {
+      "kind": "missionEvent",
+      "craft": "voyager2",
+      "event": "flyby",
+      "body": "neptune",
+      "quantity": "crossingTime",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "A message to the giants",
+        "fr": "Un message vers les géantes",
+        "es": "Un mensaje a los gigantes",
+        "pt-BR": "Uma mensagem para os gigantes"
+      },
+      "teacher": {
+        "en": "Play the tour “Voyager 2: the four giants” with the link below. The planets’ cards give their mean distance from the Sun in astronomical units. The Earth is one unit from the Sun, so seen from the giants it is almost beside it: the distance from the Sun gives the time from the Earth to within about eight minutes. Light covers one astronomical unit in 499 seconds.",
+        "fr": "Jouez la visite « Voyager 2, les quatre géantes » avec le lien ci-dessous. Les fiches des planètes donnent leur distance moyenne au Soleil en unités astronomiques. La Terre est à une unité du Soleil : vue des géantes, elle est presque à côté de lui, et la distance au Soleil donne le temps depuis la Terre à environ huit minutes près. La lumière parcourt une unité astronomique en 499 secondes.",
+        "es": "Reproduzca la visita «Voyager 2, los cuatro gigantes» con el enlace de abajo. Las fichas de los planetas dan su distancia media al Sol en unidades astronómicas. La Tierra está a una unidad del Sol: vista desde los gigantes, está casi a su lado, y la distancia al Sol da el tiempo desde la Tierra con un margen de unos ocho minutos. La luz recorre una unidad astronómica en 499 segundos.",
+        "pt-BR": "Reproduza a visita “Voyager 2, os quatro gigantes” com o link abaixo. As fichas dos planetas dão sua distância média ao Sol em unidades astronômicas. A Terra está a uma unidade do Sol: vista dos gigantes, fica quase ao lado dele, e a distância ao Sol dá o tempo desde a Terra com margem de cerca de oito minutos. A luz percorre uma unidade astronômica em 499 segundos."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Open the cards of Jupiter, Saturn, Uranus and Neptune and note the line “Mean distance (Sun)”.",
+          "fr": "Ouvrez les fiches de Jupiter, Saturne, Uranus et Neptune et notez la ligne « Distance moyenne (Soleil) ».",
+          "es": "Abre las fichas de Júpiter, Saturno, Urano y Neptuno y anota la línea «Distancia media (Sol)».",
+          "pt-BR": "Abra as fichas de Júpiter, Saturno, Urano e Netuno e anote a linha “Distância média (Sol)”."
+        },
+        {
+          "en": "Multiply each distance by 499 to get seconds, then turn them into hours and minutes.",
+          "fr": "Multipliez chaque distance par 499 pour obtenir des secondes, puis convertissez-les en heures et minutes.",
+          "es": "Multiplica cada distancia por 499 para obtener segundos y conviértelos en horas y minutos.",
+          "pt-BR": "Multiplique cada distância por 499 para obter segundos e converta-os em horas e minutos."
+        }
+      ],
+      "questions": [
+        {
+          "id": "one-way",
+          "prompt": {
+            "en": "How long does a message take to reach each of the four planets?",
+            "fr": "Combien de temps met un message pour atteindre chacune des quatre planètes ?",
+            "es": "¿Cuánto tarda un mensaje en llegar a cada uno de los cuatro planetas?",
+            "pt-BR": "Quanto tempo uma mensagem leva para chegar a cada um dos quatro planetas?"
+          },
+          "answer": {
+            "en": "About {jupiterOne} for Jupiter, {saturnOne} for Saturn, {uranusOne} for Uranus and {neptuneOne} for Neptune, to within about eight minutes depending on where the Earth is.",
+            "fr": "Environ {jupiterOne} pour Jupiter, {saturnOne} pour Saturne, {uranusOne} pour Uranus et {neptuneOne} pour Neptune, à environ huit minutes près selon la place de la Terre.",
+            "es": "Unos {jupiterOne} para Júpiter, {saturnOne} para Saturno, {uranusOne} para Urano y {neptuneOne} para Neptuno, con un margen de unos ocho minutos según dónde esté la Tierra.",
+            "pt-BR": "Cerca de {jupiterOne} para Júpiter, {saturnOne} para Saturno, {uranusOne} para Urano e {neptuneOne} para Netuno, com margem de cerca de oito minutos conforme a posição da Terra."
+          },
+          "evidence": [
+            "jupiterOne",
+            "saturnOne",
+            "uranusOne",
+            "neptuneOne"
+          ]
+        },
+        {
+          "id": "return",
+          "prompt": {
+            "en": "You ask Voyager 2, at Neptune, a question. How long before you hear the answer?",
+            "fr": "Vous posez une question à Voyager 2, à Neptune. Combien de temps avant d’entendre la réponse ?",
+            "es": "Haces una pregunta a la Voyager 2, en Neptuno. ¿Cuánto tardas en oír la respuesta?",
+            "pt-BR": "Você faz uma pergunta à Voyager 2, em Netuno. Quanto tempo até ouvir a resposta?"
+          },
+          "answer": {
+            "en": "About {neptuneReturn}: the question has to get there, and the answer has to come back.",
+            "fr": "Environ {neptuneReturn} : la question doit arriver, puis la réponse revenir.",
+            "es": "Unas {neptuneReturn}: la pregunta tiene que llegar y la respuesta, volver.",
+            "pt-BR": "Cerca de {neptuneReturn}: a pergunta precisa chegar, e a resposta, voltar."
+          },
+          "evidence": [
+            "neptuneReturn"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Discussion",
+        "fr": "Discussion",
+        "es": "Debate",
+        "pt-BR": "Discussão"
+      },
+      "teacher": {
+        "en": "Nobody can steer a probe like a toy car at that distance. The team writes a list of orders weeks ahead, sends it, checks it, and the probe carries it out alone: turning its cameras, following a moon, keeping its pictures to send them later. If something goes wrong, a program on board has to put the probe in safety while it waits for help.",
+        "fr": "À cette distance, personne ne peut piloter une sonde comme une voiture télécommandée. L’équipe écrit des semaines à l’avance une liste d’ordres, l’envoie, la vérifie, et la sonde l’exécute seule : tourner ses caméras, suivre une lune, garder ses images pour les envoyer plus tard. En cas de problème, un programme à bord doit la mettre en sécurité en attendant de l’aide.",
+        "es": "A esa distancia nadie puede manejar una sonda como un coche teledirigido. El equipo escribe con semanas de antelación una lista de órdenes, la envía, la comprueba y la sonda la ejecuta sola: girar sus cámaras, seguir una luna, guardar sus imágenes para enviarlas más tarde. Si algo falla, un programa a bordo debe ponerla a salvo mientras espera ayuda.",
+        "pt-BR": "A essa distância, ninguém consegue pilotar uma sonda como um carrinho de controle remoto. A equipe escreve com semanas de antecedência uma lista de ordens, envia, confere, e a sonda a executa sozinha: girar suas câmeras, seguir uma lua, guardar suas imagens para enviá-las depois. Se algo der errado, um programa a bordo precisa colocá-la em segurança enquanto espera ajuda."
+      },
+      "steps": [
+        {
+          "en": "Discuss in your group, then answer.",
+          "fr": "Discutez en groupe, puis répondez.",
+          "es": "Debatid en grupo y luego responded.",
+          "pt-BR": "Discutam em grupo e depois respondam."
+        }
+      ],
+      "questions": [
+        {
+          "id": "too-late",
+          "prompt": {
+            "en": "At its closest, Voyager 2 travels a distance equal to the width of Neptune in {neptuneCrossing}. Can the team on Earth correct the aim of a camera during the pass?",
+            "fr": "Au plus près, Voyager 2 parcourt une distance égale à la largeur de Neptune en {neptuneCrossing}. L’équipe, sur Terre, peut-elle corriger la visée d’une caméra pendant le passage ?",
+            "es": "En su punto más cercano, la Voyager 2 recorre una distancia igual a la anchura de Neptuno en {neptuneCrossing}. ¿Puede el equipo, en la Tierra, corregir la puntería de una cámara durante el paso?",
+            "pt-BR": "No ponto mais próximo, a Voyager 2 percorre uma distância igual à largura de Netuno em {neptuneCrossing}. A equipe, na Terra, pode corrigir a mira de uma câmera durante a passagem?"
+          },
+          "answer": {
+            "en": "No. Seeing the mistake and sending a correction would take about {neptuneReturn}, and by then the planet is far behind. Everything must be ready beforehand.",
+            "fr": "Non. Voir l’erreur et envoyer une correction prendrait environ {neptuneReturn}, et la planète serait alors loin derrière. Tout doit être prêt avant.",
+            "es": "No. Ver el error y enviar una corrección llevaría unas {neptuneReturn}, y para entonces el planeta ya queda muy atrás. Todo tiene que estar listo antes.",
+            "pt-BR": "Não. Ver o erro e enviar uma correção levaria cerca de {neptuneReturn}, e até lá o planeta já ficou muito para trás. Tudo precisa estar pronto antes."
+          },
+          "evidence": [
+            "neptuneCrossing",
+            "neptuneReturn"
+          ]
+        }
+      ]
+    }
+  ]
+}

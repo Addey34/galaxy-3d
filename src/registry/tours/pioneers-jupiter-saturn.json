@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "pioneers-jupiter-saturn",
+  "title": {
+    "en": "Pioneer 10 and 11: first to Jupiter and Saturn",
+    "fr": "Pioneer 10 et 11, les premières à Jupiter et Saturne",
+    "es": "Pioneer 10 y 11, las primeras en Júpiter y Saturno",
+    "pt-BR": "Pioneer 10 e 11, as primeiras em Júpiter e Saturno"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "pioneer-10",
+      "event": "flyby",
+      "body": "jupiter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "pioneer-10",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "4 December 1973, 02:25:24 UTC. For the first time, a spacecraft passes Jupiter. Pioneer 10, launched on 3 March 1972, is 203,122 km from the planet’s centre and moves at 36.35 km/s relative to it. On the way it was also the first to cross the asteroid belt. The camera looks from the direction of the probe, a little farther back.",
+        "fr": "4 décembre 1973, 02:25:24 UTC. Pour la première fois, un engin passe près de Jupiter. Pioneer 10, lancée le 3 mars 1972, est à 203 122 km du centre de la planète et file à 36,35 km/s par rapport à elle. En chemin, elle a aussi été la première à traverser la ceinture d’astéroïdes. La caméra regarde depuis la direction de la sonde, un peu plus en arrière.",
+        "es": "4 de diciembre de 1973, 02:25:24 UTC. Por primera vez, una nave pasa junto a Júpiter. La Pioneer 10, lanzada el 3 de marzo de 1972, está a 203 122 km del centro del planeta y se mueve a 36,35 km/s respecto a él. Por el camino fue también la primera en cruzar el cinturón de asteroides. La cámara mira desde la dirección de la sonda, un poco más atrás.",
+        "pt-BR": "4 de dezembro de 1973, 02:25:24 UTC. Pela primeira vez, uma nave passa por Júpiter. A Pioneer 10, lançada em 3 de março de 1972, está a 203 122 km do centro do planeta e se move a 36,35 km/s em relação a ele. No caminho, foi também a primeira a atravessar o cinturão de asteroides. A câmera olha da direção da sonda, um pouco mais atrás."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "pioneer-11",
+      "event": "flyby",
+      "body": "jupiter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "pioneer-11",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 December 1974, 05:21:30 UTC, one day short of a year later. Pioneer 11 dares to go almost twice as close: 113,513 km from the centre, at 48.11 km/s. From there Jupiter shows its night side, with only a thin bright edge. Its gravity turns the probe right round, towards Saturn, which will then be on the other side of the Sun.",
+        "fr": "3 décembre 1974, 05:21:30 UTC, un an plus tard à un jour près. Pioneer 11 ose passer presque deux fois plus près : 113 513 km du centre, à 48,11 km/s. De là, Jupiter montre sa face de nuit, avec un mince bord éclairé. Sa gravité fait faire demi-tour à la sonde, vers Saturne, qui sera alors de l’autre côté du Soleil.",
+        "es": "3 de diciembre de 1974, 05:21:30 UTC, un año después con un día de diferencia. La Pioneer 11 se atreve a pasar casi el doble de cerca: 113 513 km del centro, a 48,11 km/s. Desde allí Júpiter muestra su lado nocturno, con solo un fino borde iluminado. Su gravedad hace dar media vuelta a la sonda, hacia Saturno, que estará entonces al otro lado del Sol.",
+        "pt-BR": "3 de dezembro de 1974, 05:21:30 UTC, um ano depois com um dia de diferença. A Pioneer 11 ousa passar quase duas vezes mais perto: 113 513 km do centro, a 48,11 km/s. Dali Júpiter mostra seu lado noturno, com apenas uma fina borda iluminada. Sua gravidade faz a sonda dar meia-volta, rumo a Saturno, que estará então do outro lado do Sol."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "pioneer-11",
+      "event": "flyby",
+      "body": "saturn"
+    },
+    {
+      "kind": "flyTo",
+      "body": "saturn",
+      "from": "pioneer-11",
+      "distanceRadii": 6
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 September 1979, 16:29:34 UTC. The first visit to Saturn. Almost five years after Jupiter, Pioneer 11 passes 80,859 km from the centre of Saturn, at 31.81 km/s. It opens the way for the two Voyagers, which come in 1980 and 1981. The camera looks from the direction of the probe.",
+        "fr": "1er septembre 1979, 16:29:34 UTC. La première visite à Saturne. Presque cinq ans après Jupiter, Pioneer 11 passe à 80 859 km du centre de Saturne, à 31,81 km/s. Elle ouvre la voie aux deux Voyager, qui viendront en 1980 et en 1981. La caméra regarde depuis la direction de la sonde.",
+        "es": "1 de septiembre de 1979, 16:29:34 UTC. La primera visita a Saturno. Casi cinco años después de Júpiter, la Pioneer 11 pasa a 80 859 km del centro de Saturno, a 31,81 km/s. Abre el camino a las dos Voyager, que llegarán en 1980 y en 1981. La cámara mira desde la dirección de la sonda.",
+        "pt-BR": "1 de setembro de 1979, 16:29:34 UTC. A primeira visita a Saturno. Quase cinco anos depois de Júpiter, a Pioneer 11 passa a 80 859 km do centro de Saturno, a 31,81 km/s. Ela abre o caminho para as duas Voyager, que virão em 1980 e em 1981. A câmera olha da direção da sonda."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-01-23T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "pioneer-10"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "January 2003. The last signal from Pioneer 10 reaches the Earth, after more than thirty years of flight. The probe is 12.3 billion km from the Sun, 82 times as far as we are: its radio waves, at the speed of light, take more than 11 hours to reach us. Pioneer 11 had already fallen silent in 1995.",
+        "fr": "Janvier 2003. Le dernier signal de Pioneer 10 arrive sur Terre, après plus de trente ans de vol. La sonde est à 12,3 milliards de km du Soleil, 82 fois plus loin que nous : ses ondes radio, à la vitesse de la lumière, mettent plus de 11 heures à nous parvenir. Pioneer 11, elle, s’était déjà tue en 1995.",
+        "es": "Enero de 2003. La última señal de la Pioneer 10 llega a la Tierra, tras más de treinta años de vuelo. La sonda está a 12,3 mil millones de km del Sol, 82 veces más lejos que nosotros: sus ondas de radio, a la velocidad de la luz, tardan más de 11 horas en llegarnos. La Pioneer 11 ya había callado en 1995.",
+        "pt-BR": "Janeiro de 2003. O último sinal da Pioneer 10 chega à Terra, depois de mais de trinta anos de voo. A sonda está a 12,3 bilhões de km do Sol, 82 vezes mais longe do que nós: suas ondas de rádio, à velocidade da luz, levam mais de 11 horas para nos alcançar. A Pioneer 11 já tinha se calado em 1995."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, distances and speeds come from the JPL Horizons trajectories. Since they fell silent, nobody measures the two probes any more: their path is calculated. Galaxy has no 3D model of either of them, so none is drawn: a marker shows their position.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les instants, les distances et les vitesses viennent des trajectoires de JPL Horizons. Depuis leur silence, plus personne ne mesure les deux sondes : leur route est calculée. Galaxy n’a pas de modèle 3D de ces deux sondes, aucun n’est donc dessiné : un repère montre leur position.",
+        "es": "Lo que esta visita midió y lo que representó: los instantes, las distancias y las velocidades vienen de las trayectorias de JPL Horizons. Desde que callaron, nadie mide ya las dos sondas: su ruta se calcula. Galaxy no tiene un modelo 3D de estas dos sondas, así que no se dibuja ninguno: una marca muestra su posición.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os instantes, as distâncias e as velocidades vêm das trajetórias do JPL Horizons. Desde que se calaram, ninguém mais mede as duas sondas: sua rota é calculada. O Galaxy não tem modelo 3D de nenhuma das duas, então nenhum é desenhado: um marcador mostra sua posição."
+      }
+    }
+  ]
+}

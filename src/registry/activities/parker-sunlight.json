@@ -1,0 +1,222 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "parker-sunlight",
+  "title": {
+    "en": "How hot does it get near the Sun?",
+    "fr": "Quelle chaleur près du Soleil ?",
+    "es": "¿Cuánto calor hace cerca del Sol?",
+    "pt-BR": "Quanto calor faz perto do Sol?"
+  },
+  "summary": {
+    "en": "Pupils follow Parker Solar Probe on its first and its closest approach to the Sun, and calculate how much stronger the sunlight is there than on Earth: the inverse square law, on a real mission.",
+    "fr": "Les élèves suivent la sonde Parker lors de son premier passage près du Soleil, puis du plus proche, et calculent combien la lumière y est plus forte que sur Terre : la loi en carré inverse, sur une vraie mission.",
+    "es": "Los alumnos siguen a la sonda Parker en su primer paso junto al Sol y en el más cercano, y calculan cuánto más fuerte es allí la luz que en la Tierra: la ley del cuadrado inverso, en una misión real.",
+    "pt-BR": "Os alunos acompanham a sonda Parker em sua primeira passagem perto do Sol e na mais próxima, e calculam quanto a luz ali é mais forte do que na Terra: a lei do inverso do quadrado, em uma missão real."
+  },
+  "tour": "parker-venus-sun",
+  "ages": {
+    "from": 13,
+    "to": 18
+  },
+  "durationMinutes": 40,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Know that light spreads out, and that twice as close means four times as strong.",
+      "fr": "Savoir que la lumière s’étale, et que deux fois plus près veut dire quatre fois plus fort.",
+      "es": "Saber que la luz se extiende y que el doble de cerca significa cuatro veces más fuerte.",
+      "pt-BR": "Saber que a luz se espalha e que duas vezes mais perto significa quatro vezes mais forte."
+    },
+    {
+      "en": "Calculate a ratio of distances, then its square.",
+      "fr": "Calculer un rapport de distances, puis son carré.",
+      "es": "Calcular una razón de distancias y luego su cuadrado.",
+      "pt-BR": "Calcular uma razão de distâncias e depois seu quadrado."
+    },
+    {
+      "en": "Explain how a probe survives such light.",
+      "fr": "Expliquer comment une sonde survit à une telle lumière.",
+      "es": "Explicar cómo sobrevive una sonda a esa luz.",
+      "pt-BR": "Explicar como uma sonda sobrevive a tanta luz."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "firstCloser": {
+      "kind": "missionEvent",
+      "craft": "parker-solar-probe",
+      "event": "perihelion",
+      "occurrence": 1,
+      "quantity": "timesCloser",
+      "decimals": 0
+    },
+    "firstLight": {
+      "kind": "missionEvent",
+      "craft": "parker-solar-probe",
+      "event": "perihelion",
+      "occurrence": 1,
+      "quantity": "sunlight",
+      "decimals": 0
+    },
+    "bestCloser": {
+      "kind": "missionEvent",
+      "craft": "parker-solar-probe",
+      "event": "perihelion",
+      "occurrence": 22,
+      "quantity": "timesCloser",
+      "decimals": 0
+    },
+    "bestLight": {
+      "kind": "missionEvent",
+      "craft": "parker-solar-probe",
+      "event": "perihelion",
+      "occurrence": 22,
+      "quantity": "sunlight",
+      "decimals": 0
+    },
+    "bestSpeed": {
+      "kind": "missionEvent",
+      "craft": "parker-solar-probe",
+      "event": "perihelion",
+      "occurrence": 22,
+      "quantity": "speedKmS",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Closer and closer",
+        "fr": "De plus en plus près",
+        "es": "Cada vez más cerca",
+        "pt-BR": "Cada vez mais perto"
+      },
+      "teacher": {
+        "en": "Play the tour “Parker Solar Probe: Venus to get closer to the Sun” with the link below. Two of its stops are passes near the Sun: the first, in November 2018, and the 22nd, in December 2024. The Earth is on average 149.6 million km from the Sun. If you have a lamp, start with it: a sheet of paper twice as close receives four times as much light on the same area.",
+        "fr": "Jouez la visite « Parker Solar Probe, Vénus pour s’approcher du Soleil » avec le lien ci-dessous. Deux de ses arrêts sont des passages près du Soleil : le premier, en novembre 2018, et le 22e, en décembre 2024. La Terre est en moyenne à 149,6 millions de km du Soleil. Si vous avez une lampe, commencez par elle : une feuille deux fois plus proche reçoit quatre fois plus de lumière sur la même surface.",
+        "es": "Reproduzca la visita «Parker Solar Probe, Venus para acercarse al Sol» con el enlace de abajo. Dos de sus paradas son pasos junto al Sol: el primero, en noviembre de 2018, y el 22.º, en diciembre de 2024. La Tierra está de media a 149,6 millones de km del Sol. Si tiene una lámpara, empiece por ella: una hoja el doble de cerca recibe cuatro veces más luz en la misma superficie.",
+        "pt-BR": "Reproduza a visita “Parker Solar Probe, Vênus para chegar mais perto do Sol” com o link abaixo. Duas de suas paradas são passagens perto do Sol: a primeira, em novembro de 2018, e a 22ª, em dezembro de 2024. A Terra está em média a 149,6 milhões de km do Sol. Se tiver uma lâmpada, comece por ela: uma folha duas vezes mais próxima recebe quatro vezes mais luz na mesma área."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Note the distance to the centre of the Sun at the two passes the tour stops at.",
+          "fr": "Notez la distance au centre du Soleil lors des deux passages où la visite s’arrête.",
+          "es": "Anota la distancia al centro del Sol en los dos pasos en que se detiene la visita.",
+          "pt-BR": "Anote a distância ao centro do Sol nas duas passagens em que a visita para."
+        },
+        {
+          "en": "Divide 149.6 million km by each distance, then multiply the result by itself.",
+          "fr": "Divisez 149,6 millions de km par chaque distance, puis multipliez le résultat par lui-même.",
+          "es": "Divide 149,6 millones de km por cada distancia y multiplica el resultado por sí mismo.",
+          "pt-BR": "Divida 149,6 milhões de km por cada distância e multiplique o resultado por ele mesmo."
+        }
+      ],
+      "questions": [
+        {
+          "id": "first",
+          "prompt": {
+            "en": "At the first pass, how many times closer to the Sun than the Earth is the probe? How many times stronger is the light?",
+            "fr": "Au premier passage, combien de fois la sonde est-elle plus près du Soleil que la Terre ? Combien de fois la lumière est-elle plus forte ?",
+            "es": "En el primer paso, ¿cuántas veces más cerca del Sol que la Tierra está la sonda? ¿Cuántas veces más fuerte es la luz?",
+            "pt-BR": "Na primeira passagem, quantas vezes a sonda está mais perto do Sol que a Terra? Quantas vezes a luz é mais forte?"
+          },
+          "answer": {
+            "en": "About {firstCloser} times closer, so {firstCloser} × {firstCloser}: the light is about {firstLight} times as strong.",
+            "fr": "Environ {firstCloser} fois plus près, donc {firstCloser} × {firstCloser} : la lumière y est environ {firstLight} fois plus forte.",
+            "es": "Unas {firstCloser} veces más cerca, así que {firstCloser} × {firstCloser}: la luz es unas {firstLight} veces más fuerte.",
+            "pt-BR": "Cerca de {firstCloser} vezes mais perto, então {firstCloser} × {firstCloser}: a luz é cerca de {firstLight} vezes mais forte."
+          },
+          "evidence": [
+            "firstCloser",
+            "firstLight"
+          ]
+        },
+        {
+          "id": "closest",
+          "prompt": {
+            "en": "And at the 22nd pass?",
+            "fr": "Et au 22e passage ?",
+            "es": "¿Y en el paso 22.º?",
+            "pt-BR": "E na 22ª passagem?"
+          },
+          "answer": {
+            "en": "About {bestCloser} times closer, and about {bestLight} times as strong (the exact ratio of the distances is a little under {bestCloser}).",
+            "fr": "Environ {bestCloser} fois plus près, et une lumière environ {bestLight} fois plus forte (le rapport exact des distances est un peu inférieur à {bestCloser}).",
+            "es": "Unas {bestCloser} veces más cerca y una luz unas {bestLight} veces más fuerte (la razón exacta de las distancias es algo menor que {bestCloser}).",
+            "pt-BR": "Cerca de {bestCloser} vezes mais perto e uma luz cerca de {bestLight} vezes mais forte (a razão exata das distâncias é um pouco menor que {bestCloser})."
+          },
+          "evidence": [
+            "bestCloser",
+            "bestLight"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Discussion",
+        "fr": "Discussion",
+        "es": "Debate",
+        "pt-BR": "Discussão"
+      },
+      "teacher": {
+        "en": "According to NASA, the probe hides behind a carbon shield about 11.5 cm thick: the side facing the Sun heats up to about 1,400 °C, while the instruments behind it stay near room temperature. The shield must always face the Sun, and the probe corrects its attitude by itself, because a signal from Earth takes minutes to arrive.",
+        "fr": "D’après la NASA, la sonde se cache derrière un bouclier de carbone épais d’environ 11,5 cm : sa face au soleil chauffe à environ 1 400 °C, alors que les instruments, derrière, restent à une température proche de celle d’une pièce. Le bouclier doit toujours faire face au Soleil, et la sonde corrige son orientation toute seule, car un signal venu de la Terre met des minutes à arriver.",
+        "es": "Según la NASA, la sonda se esconde tras un escudo de carbono de unos 11,5 cm de grosor: su cara al sol se calienta a unos 1 400 °C, mientras que los instrumentos, detrás, siguen a una temperatura cercana a la de una habitación. El escudo debe mirar siempre al Sol y la sonda corrige su orientación por sí sola, porque una señal de la Tierra tarda minutos en llegar.",
+        "pt-BR": "Segundo a NASA, a sonda se esconde atrás de um escudo de carbono com cerca de 11,5 cm de espessura: o lado voltado para o Sol esquenta a cerca de 1 400 °C, enquanto os instrumentos, atrás, ficam perto da temperatura de uma sala. O escudo precisa estar sempre de frente para o Sol, e a sonda corrige sua orientação sozinha, porque um sinal da Terra leva minutos para chegar."
+      },
+      "steps": [
+        {
+          "en": "Discuss in your group, then answer.",
+          "fr": "Discutez en groupe, puis répondez.",
+          "es": "Debatid en grupo y luego responded.",
+          "pt-BR": "Discutam em grupo e depois respondam."
+        }
+      ],
+      "questions": [
+        {
+          "id": "why-short",
+          "level": "high",
+          "prompt": {
+            "en": "The probe crosses this furnace at great speed. How fast at the 22nd pass, and why does that help?",
+            "fr": "La sonde traverse cette fournaise à toute allure. À quelle vitesse au 22e passage, et en quoi est-ce utile ?",
+            "es": "La sonda cruza este horno a toda velocidad. ¿A qué velocidad en el paso 22.º y por qué ayuda?",
+            "pt-BR": "A sonda atravessa essa fornalha a toda velocidade. A que velocidade na 22ª passagem, e por que isso ajuda?"
+          },
+          "answer": {
+            "en": "At about {bestSpeed} km/s. The closer an object falls towards the Sun, the faster it goes, so it stays there only briefly before moving away to cool down.",
+            "fr": "À environ {bestSpeed} km/s. Plus un objet tombe près du Soleil, plus il va vite : il n’y reste donc que peu de temps avant de s’éloigner et de refroidir.",
+            "es": "A unos {bestSpeed} km/s. Cuanto más cerca del Sol cae un objeto, más rápido va: pasa allí poco tiempo antes de alejarse y enfriarse.",
+            "pt-BR": "A cerca de {bestSpeed} km/s. Quanto mais perto do Sol um objeto cai, mais rápido ele vai: fica ali pouco tempo antes de se afastar e esfriar."
+          },
+          "evidence": [
+            "bestSpeed"
+          ]
+        }
+      ]
+    }
+  ]
+}

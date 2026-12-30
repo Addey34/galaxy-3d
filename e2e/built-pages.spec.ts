@@ -150,6 +150,21 @@ const ACTIVITY_PAGES = DOCUMENTS.filter((d) =>
     .map((e) => `${index}/${e.name}`)
 );
 
+/** La visite qu'une activité ouvre, lue dans sa fiche : elle ne porte pas forcément le même nom. */
+const ACTIVITIES = resolve(import.meta.dirname, '../src/registry/activities');
+const tourOf = (path: string): string =>
+  (
+    JSON.parse(
+      readFileSync(join(ACTIVITIES, `${path.split('/').pop()}.json`), 'utf-8')
+    ) as { tour: string }
+  ).tour;
+/** Le compte attendu vient du registre, dans les quatre langues : jamais de la construction qu'il juge. */
+const ACTIVITY_COUNT = (
+  JSON.parse(readFileSync(join(ACTIVITIES, 'order.json'), 'utf-8')) as {
+    order: string[];
+  }
+).order.length;
+
 async function settleAnimations(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const finite = document
@@ -263,7 +278,7 @@ test.describe('pages générées, à 390 px', () => {
     expect(DOCUMENTS.length).toBe(48);
     expect(DOCUMENTS).toContain('fr/explore');
     expect(PLACE_PAGES.length).toBe(4);
-    expect(ACTIVITY_PAGES.length).toBe(20);
+    expect(ACTIVITY_PAGES.length).toBe(4 * ACTIVITY_COUNT);
     expect(DOCUMENTS).toContain('pt-br/activities');
     expect(DOCUMENTS).toContain('fr/places');
     expect(MISSION_PAGES.length).toBe(4);
@@ -398,7 +413,7 @@ test.describe('pages générées, à 390 px', () => {
           .evaluate((h) => getComputedStyle(h).breakBefore)
       ).toBe('page');
       await expect(page.locator('.activity-url')).toContainText(
-        `?tour=${path.split('/').pop()}`
+        `?tour=${tourOf(path)}`
       );
     });
 
