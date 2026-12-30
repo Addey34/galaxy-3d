@@ -56,6 +56,7 @@ import {
 } from '@/config/bodyFigure';
 import { INTL_LOCALE, UNREVIEWED_TRANSLATIONS } from '@/i18n/locales';
 import { escapeHtml } from './bodyLandingPage';
+import { type PolarCapProvenance, polarSection } from './polarSection';
 import { shadowSection } from './shadowSection';
 import {
   type DocText,
@@ -572,6 +573,8 @@ export interface MethodologyInput {
   origin: string;
   /** Lue dans `CITATION.cff`, seul endroit où le DOI est écrit (cf. `seo/citation.ts`). */
   citation: CitationMetadata;
+  /** Les calottes polaires livrées, avec les mesures de leur manifeste. */
+  polarCaps: readonly PolarCapProvenance[];
 }
 
 /**
@@ -2036,6 +2039,7 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   // La luminosité des surfaces : la règle et sa table, lues (2026-10-07).
   sections.push(brightnessSection(displayAlbedoTable, config, locale, name));
   sections.push(shadowSection(locale));
+  sections.push(polarSection(input.polarCaps, locale));
 
   // 9. Limites connues
   const earth = productionOf('earth');

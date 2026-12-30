@@ -35,6 +35,7 @@ import type {
   BuildingManifestSummary,
   HeightManifestSummary,
 } from './src/seo/sourcesPage';
+import type { PolarManifestSummary } from './src/seo/polarSection';
 import {
   collectTranslations,
   collectDeferredText,
@@ -1291,6 +1292,20 @@ function bodyLandingPages() {
             )
           )
         );
+        // Calottes polaires livrées : la fiche dit l'image et les droits, le manifeste de `pnpm polar:heights` les MESURES.
+        const polarSeo = (await loader.ssrLoadModule(
+          '/src/seo/polarSection.ts'
+        )) as typeof import('./src/seo/polarSection');
+        const polarCaps = await Promise.all(
+          productRegistry.POLAR_CAP_PRODUCTS.map(async (product) =>
+            polarSeo.polarCapProvenance(
+              product,
+              await readJson<PolarManifestSummary>(
+                `public/${product.relief.manifest}`
+              )
+            )
+          )
+        );
         // Jeux de bâtiments livrés : l'index dit lesquels, chaque manifeste donne les MESURES.
         const buildings = await Promise.all(
           (
@@ -1326,6 +1341,7 @@ function bodyLandingPages() {
             manifest,
             config: catalogue.CELESTIAL_CONFIG,
             origin: SITE_ORIGIN,
+            polarCaps,
           }),
           ...sourcesSeo.sourcesPages({
             citation,
@@ -1347,6 +1363,7 @@ function bodyLandingPages() {
             deepsky: deepskyCatalogue,
             exoplanets: exoplanetsCatalogue,
             heightfields,
+            polarCaps,
             buildings,
           }),
         ];
@@ -1871,7 +1888,8 @@ export default defineConfig({
             // dont l'adresse ne désigne qu'un seul contenu possible, passent par le CacheFirst
             // générique — et c'est ce qui évite un aller-retour réseau par carreau.
             urlPattern: ({ url }) =>
-              url.pathname.startsWith('/assets/height-tiles/') &&
+              (url.pathname.startsWith('/assets/height-tiles/') ||
+                url.pathname.startsWith('/assets/polar-heights/')) &&
               url.pathname.endsWith('/manifest.json'),
             handler: 'NetworkFirst',
             options: {

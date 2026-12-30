@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   EPHEMERIS_COLLECTION,
   HEIGHTFIELD_PRODUCTS,
+  POLAR_CAP_PRODUCTS,
   TEXTURE_PRODUCTS,
   TILESET_PRODUCTS,
 } from '@/registry/products';
@@ -50,12 +51,13 @@ describe('JSON Schema des produits généré depuis Zod', () => {
     ).toBe(productJsonSchemaText());
   });
 
-  it('décrit bien les cinq formes', () => {
+  it('décrit bien les six formes', () => {
     const schema = JSON.stringify(productJsonSchema());
     expect(schema).toContain('"texture"');
     expect(schema).toContain('"ephemeris-collection"');
     expect(schema).toContain('"tileset"');
     expect(schema).toContain('"heightfield"');
+    expect(schema).toContain('"polarcap"');
     expect(schema).toContain('lineage');
   });
 });
@@ -75,6 +77,7 @@ describe('chaque fiche produit passe le schéma', () => {
       TEXTURE_PRODUCTS.length +
       TILESET_PRODUCTS.length +
       HEIGHTFIELD_PRODUCTS.length +
+      POLAR_CAP_PRODUCTS.length +
       // Une seule fiche de collection, et c'est un objet, pas un tableau.
       (EPHEMERIS_COLLECTION ? 1 : 0);
     expect(files.length).toBeGreaterThan(0);

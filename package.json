@@ -49,6 +49,7 @@
     "tides:generate": "python scripts/tides-eot20.py",
     "buildings:bake": "node scripts/bake-building-tiles.mjs",
     "imagery:bake": "node --max-old-space-size=4096 scripts/bake-imagery-tiles.mjs",
+    "polar:heights": "node --max-old-space-size=4096 scripts/bake-polar-heights.mjs",
     "surface:tiles": "node --max-old-space-size=4096 scripts/bake-surface-height-tiles.mjs",
     "surface:glo30": "node scripts/pull-glo30.mjs",
     "surface:capabilities": "node scripts/read-wmts-capabilities.mjs",

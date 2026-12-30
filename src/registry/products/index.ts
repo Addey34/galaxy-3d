@@ -20,6 +20,7 @@ import type {
   EphemerisCollectionProduct,
   HeightfieldSetProduct,
   ImageryTilesetProduct,
+  PolarCapProduct,
   ReviewedOnlyTextureProduct,
   ShippedTextureProduct,
 } from '../schema/product';
@@ -124,3 +125,8 @@ export function textureReviews(): TextureReviewView[] {
     ...p.review,
   }));
 }
+
+/** Les calottes polaires (lot 10) : image et relief d'un pôle, lus à l'exécution par `config/polarCaps.ts`. */
+export const POLAR_CAP_PRODUCTS: readonly PolarCapProduct[] = Object.values(
+  import.meta.glob('./polarcaps/*.json', { eager: true, import: 'default' })
+) as PolarCapProduct[];

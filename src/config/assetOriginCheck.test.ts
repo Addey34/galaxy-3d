@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { polarTileNearestKm } from '@/core/polarGrid';
+import { POLAR_CAP_PRODUCTS } from '@/registry/products';
 // @ts-expect-error : script .mjs sans déclaration de types
 import * as check from '../../scripts/check-asset-origin.mjs';
 
-const { buildingTiles, compareFiles } = check;
+const { buildingTiles, compareFiles, polarTiles } = check;
 
 describe('garde de l’origine des gros fichiers', () => {
   const local = new Map([
@@ -29,6 +32,32 @@ describe('garde de l’origine des gros fichiers', () => {
     expect(compareFiles(local, remote)).toEqual([
       "taille 9 sur l'origine, 10 dans la build : assets/textures/a.jpg",
     ]);
+  });
+
+  it('attend les tuiles de calotte que le cuiseur a écrites, ni plus ni moins', () => {
+    for (const product of POLAR_CAP_PRODUCTS) {
+      const manifest = JSON.parse(
+        readFileSync(`public/${product.relief.manifest}`, 'utf-8')
+      );
+      const tiles: [string, number][] = polarTiles(manifest);
+      expect(tiles.length).toBe(manifest.tiles);
+      const within = new Map<number, number>(
+        manifest.levels.map((l: { level: number; withinKm: number }) => [
+          l.level,
+          l.withinKm,
+        ])
+      );
+      for (const [path] of tiles) {
+        const [level, row, column] = path
+          .replace('.hgt', '')
+          .split('/')
+          .slice(-3)
+          .map(Number) as [number, number, number];
+        expect(
+          polarTileNearestKm(manifest.grid, { level, row, column })
+        ).toBeLessThan(within.get(level)!);
+      }
+    }
   });
 
   it('attend chaque tuile d’immeubles qu’un manifeste annonce, à sa taille', () => {

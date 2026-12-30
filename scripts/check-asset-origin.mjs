@@ -27,7 +27,9 @@ const ORIGIN = clean(process.env.VITE_ASSET_ORIGIN);
 // Textures et modèles : origine statique (Cloudflare), à défaut celle des éphémérides.
 const STATIC = clean(process.env.VITE_STATIC_ORIGIN) || ORIGIN;
 const originOf = (path) =>
-  path.startsWith('assets/ephemerides/') || path.startsWith('assets/buildings/')
+  path.startsWith('assets/ephemerides/') ||
+  path.startsWith('assets/buildings/') ||
+  path.startsWith('assets/polar-heights/')
     ? ORIGIN
     : STATIC;
 const ROOT = process.env.DIST_DIR ?? 'dist';
@@ -40,6 +42,30 @@ async function* walk(dir) {
     if (entry.isDirectory()) yield* walk(path);
     else yield path;
   }
+}
+
+/**
+ * Les tuiles de hauteurs qu'un manifeste de calotte polaire annonce : une tuile existe quand elle touche le disque de son niveau, la règle du
+ * cuiseur (`polarTileNearestKm`, `src/core/polarGrid.ts`). Leur nombre et leur poids sont confrontés à ceux du manifeste.
+ */
+export function polarTiles(manifest) {
+  const { grid, intervals, apron, directory, levels } = manifest;
+  const size = 32 + (intervals + 1 + 2 * apron) ** 2 * 2;
+  const tiles = [];
+  for (const { level, withinKm } of levels) {
+    const spanKm = grid.rootSpanKm / 2 ** level;
+    const half = 2 ** (level - grid.baseLevel);
+    const near = (index) => Math.max(0, index - half, half - index - 1);
+    for (let row = 0; row < 2 * half; row += 1)
+      for (let column = 0; column < 2 * half; column += 1)
+        if (Math.hypot(near(row), near(column)) * spanKm < withinKm)
+          tiles.push([`${directory}/${level}/${row}/${column}.hgt`, size]);
+  }
+  if (tiles.length !== manifest.tiles || tiles.length * size !== manifest.bytes)
+    throw new Error(
+      `${directory} : ${tiles.length} tuiles attendues, ${manifest.tiles} annoncées`
+    );
+  return tiles;
 }
 
 /** Les tuiles que chaque manifeste d'immeubles annonce : chemin et taille. */
@@ -110,6 +136,12 @@ async function main() {
       ))
         local.set(path, size);
   }
+  if (ORIGIN)
+    for await (const file of walk(join(ROOT, 'assets/polar-heights')))
+      for (const [path, size] of polarTiles(
+        JSON.parse(await readFile(file, 'utf-8'))
+      ))
+        local.set(path, size);
   const remote = new Map();
   const queue = [...local.keys()];
   let unreadable = 0;
@@ -142,10 +174,10 @@ async function main() {
     for (const p of problems.slice(0, 20)) console.error(`  ${p}`);
     if (
       process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' &&
-      problems.every((p) => p.includes(' : assets/buildings/'))
+      problems.every((p) => / : assets\/(buildings|polar-heights)\//.test(p))
     ) {
       console.log(
-        `::warning::${problems.length} tuiles d'immeubles à envoyer avant de fusionner`
+        `::warning::${problems.length} tuiles à envoyer avant de fusionner`
       );
       return 0;
     }

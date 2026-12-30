@@ -54,6 +54,8 @@ describe('actifs au nom stable : cache Firebase et service worker d’accord', (
       'noms hachés par contenu ; seul le manifeste a un nom stable, et sa règle propre le revalide',
     'height-tiles':
       'répertoires hachés par contenu ; le manifeste a sa règle, tenue par la garde suivante',
+    'polar-heights':
+      'les manifestes des pôles, sous la règle des manifestes de hauteurs (les tuiles hachées sont sur galaxy-data) ; Firebase les revalide',
     kernels:
       'non déployé (exclu par `ignore` dans firebase.json), et absent de git : posé en local par `pnpm spk:stage`',
     social:
@@ -111,7 +113,13 @@ describe('actifs au nom stable : cache Firebase et service worker d’accord', (
     const start = before.lastIndexOf('urlPattern:');
     const pattern = before.slice(start);
     expect(pattern).toContain("startsWith('/assets/height-tiles/')");
+    expect(pattern).toContain("startsWith('/assets/polar-heights/')");
     expect(pattern).toContain("endsWith('/manifest.json')");
+    expect(
+      firebase.hosting.headers
+        .find((entry) => entry.source === '/assets/polar-heights/**')
+        ?.headers.find((header) => header.key === 'Cache-Control')?.value
+    ).toBe('public, max-age=3600, must-revalidate');
     expect(before.slice(start)).toContain('NetworkFirst');
 
     const firebaseRule = firebase.hosting.headers.find(

@@ -30,7 +30,11 @@ import { TEXTURE_SETTINGS } from '@/config/engine';
 import { setCompareMap } from './compareMaterial';
 import { tileFadeOpacity } from '@/core/tileFade';
 
-import { buildTilePatch, type PatchHeights } from '@/core/tilePatch';
+import {
+  buildTilePatch,
+  type PatchHeights,
+  type TilePatchSpec,
+} from '@/core/tilePatch';
 import { clipTriangles, uncoveredBuckets } from '@/core/tileClip';
 import {
   tileBounds,
@@ -82,6 +86,7 @@ export class SurfaceTile {
   /** Ce qu'il faut pour rebâtir la géométrie quand les hauteurs arrivent après coup. */
   private readonly _radius: number;
   private readonly _figure: Figure | null;
+  private readonly _at: TilePatchSpec['at'] | null;
   private readonly _material: THREE.Material;
   private readonly _baseTransparent: boolean;
   private _texture: THREE.Texture | null = null;
@@ -105,6 +110,11 @@ export class SurfaceTile {
     /** Forme de la matrice, pour retrouver l'emprise du carreau. */
     shape: TileMatrixShape;
     /**
+     * Un carreau d'une AUTRE projection (calotte polaire, `core/polarGrid`) : son emprise dans son plan, qui ne sert qu'à comparer des carreaux
+     * de la même grille, et le point du sol à une fraction de son côté.
+     */
+    plane?: { bounds: TileBounds; at: NonNullable<TilePatchSpec['at']> };
+    /**
      * Matériau fourni par le corps, pour s'éclairer comme sa surface. UN PAR CARREAU : il porte
      * la carte du carreau, et un matériau partagé n'afficherait que la dernière image posée.
      */
@@ -127,7 +137,9 @@ export class SurfaceTile {
     this._baseTransparent = params.material.transparent;
     this.level = params.index.level;
     this._hasHeights = params.heights !== undefined;
-    const bounds = tileBounds(params.index, params.shape);
+    const bounds =
+      params.plane?.bounds ?? tileBounds(params.index, params.shape);
+    this._at = params.plane?.at ?? null;
     this.bounds = bounds;
 
     this._radius = params.radius;
@@ -215,6 +227,7 @@ export class SurfaceTile {
     const patch = buildTilePatch({
       bounds: this.bounds,
       radius: this._radius,
+      ...(this._at ? { at: this._at } : {}),
       segments: heights?.segments ?? TILE_SEGMENTS,
       ...(heights ? { heights } : {}),
       ...(heights && skirtDepth ? { skirtDepth } : {}),

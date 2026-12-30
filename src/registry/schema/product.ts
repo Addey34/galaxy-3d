@@ -712,12 +712,87 @@ const heightfieldSet = z
       });
   });
 
+const capInterval = z
+  .object({
+    interval: z.array(z.array(z.iso.datetime()).length(2)).length(1),
+    basis: z.enum(['candidate-envelope', 'mission-phase']).optional(),
+  })
+  .strict();
+
+/**
+ * UNE CALOTTE POLAIRE (lot 10, `core/polarGrid`) : une mosaïque et un relief sur la même grille stéréographique, posés sur le pôle d'un corps à la
+ * place des tuiles du globe, qui s'y pincent. La grille elle-même (pôle, rayon, côté) est dans le manifeste écrit par `pnpm polar:heights`.
+ */
+const polarCap = z
+  .object({
+    $schema: z.string().optional(),
+    id: kebabId,
+    type: z.literal('polarcap'),
+    body: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    providerId: kebabId,
+    mission: z.string().min(1),
+    /** Distance au pôle où l'image commence à prendre le ton local du globe (`tone` du manifeste), tout à fait pris au bord. */
+    pole: z.enum(['north', 'south']),
+    toneRadiusKm: z.number().positive(),
+    /** Distance au pôle, dans le plan, où le sol du globe s'arrête : la calotte y est encore pleine. */
+    innerRadiusKm: z.number().positive(),
+    /** Distance au pôle où la calotte a fini de s'effacer : l'image publiée va au moins jusque-là. */
+    outerRadiusKm: z.number().positive(),
+    imagery: z
+      .object({
+        title: z.string().min(1),
+        instrument: z.string().min(1),
+        template: httpsUrl,
+        tileSizePx: z.number().int().positive(),
+        maxLevel: z.number().int().min(1),
+        /** Le gain qui met cette mosaïque à la luminosité de celle du globe, MESURÉ sur l'anneau où les deux se touchent. */
+        tone: z
+          .object({
+            gain: z.number().positive(),
+            measured: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+            method: z.string().min(1),
+          })
+          .strict(),
+        acquired: capInterval,
+      })
+      .strict(),
+    relief: z
+      .object({
+        title: z.string().min(1),
+        instrument: z.string().min(1),
+        manifest: z.string().regex(/^assets\/.*\.json$/),
+        generatedBy: z.string().min(1),
+        acquired: capInterval,
+      })
+      .strict(),
+    license: z.literal('other'),
+    rights: z.literal('public-domain'),
+    links: z.array(link).min(2),
+    providers: z.array(provider).min(1),
+    verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date ISO AAAA-MM-JJ'),
+  })
+  .strict()
+  .refine(
+    (cap) =>
+      cap.toneRadiusKm < cap.innerRadiusKm &&
+      cap.innerRadiusKm < cap.outerRadiusKm,
+    'la calotte s’efface vers l’extérieur'
+  )
+  .refine(
+    (cap) =>
+      ['license', 'describedby'].every((rel) =>
+        cap.links.some((l) => l.rel === rel)
+      ),
+    'une calotte cite sa licence et le document de sa mosaïque'
+  );
+
 export const productSchema = z.union([
   shippedTexture,
   reviewedOnlyTexture,
   ephemerisCollection,
   imageryTileset,
   heightfieldSet,
+  polarCap,
 ]);
 
 export type ProductRecord = z.infer<typeof productSchema>;
@@ -726,6 +801,7 @@ export type ReviewedOnlyTextureProduct = z.infer<typeof reviewedOnlyTexture>;
 export type EphemerisCollectionProduct = z.infer<typeof ephemerisCollection>;
 export type ImageryTilesetProduct = z.infer<typeof imageryTileset>;
 export type HeightfieldSetProduct = z.infer<typeof heightfieldSet>;
+export type PolarCapProduct = z.infer<typeof polarCap>;
 
 /** Le JSON Schema COMMITÉ, généré depuis le schéma Zod ci-dessus. */
 export function productJsonSchema(): unknown {

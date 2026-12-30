@@ -49,6 +49,8 @@ export interface GroundShadowInput {
   body: string;
   /** Ce qui porte une ombre, en repère local du corps ou sous un groupe qui s'y ramène. */
   casters: Iterable<THREE.Mesh>;
+  /** Un sol de remplacement est posé (calotte polaire) : sinus de sa distance au pôle, positif au nord. Les autres porteurs s'y arrêtent. */
+  cut?: number | null;
   /** Change quand la géométrie change (carreaux posés, bâtiments). */
   version: string;
 }
@@ -64,6 +66,9 @@ export class GroundShadow {
     polygonOffsetFactor: 1.5,
     polygonOffsetUnits: 4,
   });
+  /** Sinus de la distance au pôle du trou, dans le repère du corps ; signe : le pôle ; 0 : aucun trou. */
+  private readonly _cut = { value: 0 };
+  private readonly _depthCut = cutMaterial(this._depth, this._cut);
   private _target: THREE.WebGLRenderTarget | null = null;
   private readonly _uniforms = {
     uGroundShadowMatrix: { value: new THREE.Matrix4() },
@@ -172,6 +177,7 @@ export class GroundShadow {
       sun: sun.toArray() as Vec3,
       halfExtent: half,
     };
+    this._cut.value = input.cut ?? 0;
     const now = performance.now();
     const age = this._drawn ? now - this._drawn.atMs : Infinity;
     if (
@@ -197,6 +203,10 @@ export class GroundShadow {
       if (!source.visible) continue;
       const proxy = (this._proxies[count] ??= this._createProxy());
       proxy.geometry = source.geometry;
+      proxy.material =
+        this._cut.value !== 0 && !source.userData['polarCap']
+          ? this._depthCut
+          : this._depth;
       // Du maillage au repère du corps : la chaîne des parents jusqu'au groupe qui porte l'ancre.
       source.updateMatrix();
       proxy.matrixWorld.copy(source.matrix);
@@ -314,7 +324,36 @@ export class GroundShadow {
     this._target?.dispose();
     this._target = null;
     this._depth.dispose();
+    this._depthCut.dispose();
   }
+}
+
+/** Le même dessin en profondeur, sans ce qui tombe dans le trou : les carreaux du globe, sous une calotte, y porteraient une ombre qui n'existe pas. */
+function cutMaterial(
+  source: THREE.MeshBasicMaterial,
+  cut: { value: number }
+): THREE.MeshBasicMaterial {
+  const material = source.clone();
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms['uCut'] = cut;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vBody;')
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvBody = ( modelMatrix * vec4( position, 1.0 ) ).xyz;'
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nvarying vec3 vBody;\nuniform float uCut;'
+      )
+      .replace(
+        '#include <map_fragment>',
+        '#include <map_fragment>\nif ( vBody.y * uCut > 0.0 && length( normalize( vBody ).xz ) < abs( uCut ) ) discard;'
+      );
+  };
+  material.customProgramCacheKey = () => 'ground-shadow-cut';
+  return material;
 }
 
 const EMPTY = new THREE.BufferGeometry();

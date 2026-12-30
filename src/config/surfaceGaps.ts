@@ -86,9 +86,9 @@ export interface RegionGap {
 export const REGION_GAPS: readonly RegionGap[] = [
   {
     body: 'moon',
-    place: 'pole Sud, Odysseus (80 S), Athena (85 S)',
+    place: 'Odysseus (80 S), Athena (85 S)',
     detail:
-      'les images du LROC existent, en projection polaire ; la grille du globe y decoupe le sol en bandes (a 89 degres, une tuile de 1,3 km sur 23) : 13 000 tuiles pour le seul cratere Shackleton. Demande une grille polaire',
+      'les deux sites sont hors de la mosaique polaire de 1 m, qui finit a 136 km du pole (Athena en est a 158 km) ; chacun demande sa propre image regionale',
   },
   {
     body: 'moon',
@@ -100,7 +100,7 @@ export const REGION_GAPS: readonly RegionGap[] = [
     body: 'mars',
     place: 'poles',
     detail:
-      'meme obstacle de grille que le pole Sud lunaire ; de plus la glace change avec la saison, une seule date tromperait',
+      'la grille polaire existe (calottes de la Lune) ; la glace change avec la saison, une seule date tromperait : il faut des images datees',
   },
   {
     body: 'mars',

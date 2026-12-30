@@ -1088,6 +1088,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les ombres du relief et des bâtiments au sol (2026-12-30), importées par `ui/surfacePanel` avec le moteur de surfaces, jamais au démarrage.',
   },
   {
+    chunk: 'PolarCap',
+    reason:
+      'le sol des pôles de la Lune (lot 10, 2026-12-30), importé par `ui/surfacePanel` avec le moteur de surfaces, jamais au démarrage.',
+  },
+  {
+    chunk: 'PolarSeam',
+    reason:
+      'la couture entre une calotte polaire et le globe (2026-12-30), importée avec elle.',
+  },
+  {
+    chunk: 'polarCaps',
+    reason:
+      'façade des fiches de calottes polaires (2026-12-30), importée avec elles.',
+  },
+  {
     chunk: 'surfaceTilesets',
     reason: 'façade des fiches de tuiles, chargée avec le moteur de surfaces.',
   },
