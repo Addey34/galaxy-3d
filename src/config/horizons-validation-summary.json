@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T00:27:55.684Z",
+ "generatedAt": "2026-12-30T01:36:49.183Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -40115,10 +40115,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 4643,
-    "median": 4589,
-    "p95": 4921,
-    "max": 4925
+    "mean": 10.41,
+    "median": 10.02,
+    "p95": 15.35,
+    "max": 18.6
    },
    "radii": null
   },
@@ -40137,10 +40137,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 4474,
-    "median": 4643,
-    "p95": 4904,
-    "max": 4921
+    "mean": 112.3,
+    "median": 11.35,
+    "p95": 24.26,
+    "max": 4851
    },
    "radii": null
   },
@@ -40159,10 +40159,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 3878,
-    "median": 4552,
-    "p95": 4917,
-    "max": 4928
+    "mean": 398.9,
+    "median": 9.879,
+    "p95": 4550,
+    "max": 4887
    },
    "radii": null
   },
@@ -40181,9 +40181,9 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 3913,
-    "median": 4584,
-    "p95": 4920,
+    "mean": 298.8,
+    "median": 10.58,
+    "p95": 4431,
     "max": 4933
    },
    "radii": null
@@ -40203,8 +40203,8 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 4632,
-    "median": 4634,
+    "mean": 3664,
+    "median": 4558,
     "p95": 4904,
     "max": 4921
    },
@@ -40225,10 +40225,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 4895,
-    "median": 4899,
-    "p95": 4940,
-    "max": 4996
+    "mean": 3571,
+    "median": 4872,
+    "p95": 4912,
+    "max": 4915
    },
    "radii": null
   },
@@ -40291,10 +40291,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 92.58,
+    "mean": 0.5569,
     "median": 0.01498,
     "p95": 0.03213,
-    "max": 4443
+    "max": 26.04
    },
    "radii": null
   },
@@ -40379,10 +40379,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 4713,
+    "mean": 4714,
     "median": 4741,
     "p95": 4907,
-    "max": 4922
+    "max": 4928
    },
    "radii": null
   },

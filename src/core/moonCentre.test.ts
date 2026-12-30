@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { horizonsServiceFromDisk } from './horizonsTestFixture';
 import { UNFILED_CENTRES } from './moonCentre';
+import { EphemerisService } from './EphemerisService';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
 
 const KM_PER_AU = 149_597_870.7;
 
@@ -16,6 +18,29 @@ describe('la Lune comme centre d’une sonde', () => {
     expect(km).toBeGreaterThan(356_000);
     expect(km).toBeLessThan(407_000);
     expect(service.getHeliocentricAU('moon', date)).toBeNull();
+  });
+
+  it('c’est la Lune DESSINÉE, au kilomètre près : la règle même d’OrbitalMechanics', () => {
+    // La Terre dessinée est au barycentre Terre-Lune ; une Lune comptée depuis le vrai centre de la Terre
+    // tombait 4 700 km à côté, et tout ce qui vole au ras d'elle avec (défaut trouvé le 2026-12-30).
+    const earth = CELESTIAL_CONFIG.bodies.earth!;
+    const moon = earth.satellites!.moon!;
+    const ephemeris = new EphemerisService();
+    for (const day of [0, 7, 14, 21]) {
+      const at = new Date(date.getTime() + day * 86_400_000);
+      const drawn = service
+        .getHeliocentricAU('earth', at)!
+        .add(
+          ephemeris.getParentRelativeAU(
+            moon.astroBody!,
+            earth.positionBody ?? earth.astroBody!,
+            at
+          )
+        );
+      expect(
+        service.getCentreAU('moon', at)!.distanceTo(drawn) * KM_PER_AU
+      ).toBeLessThan(1);
+    }
   });
 
   it('un corps à fichier garde sa position, et un inconnu n’en reçoit pas', () => {
