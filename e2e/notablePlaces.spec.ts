@@ -75,6 +75,16 @@ test('Lune : un site d’atterrissage dans la nuit propose le prochain matin, et
       timeout: 30_000,
     })
     .toMatch(/^2026-10-0[6-9]/);
+  // La seconde liste, ce qui a frappé la Lune : son propre titre, et sa propre phrase.
+  await expect(page.locator('.bi-impact-title')).toHaveText(
+    /^Impact points \(\d+\)$/
+  );
+  await page
+    .locator('.bi-impact-list .bi-notable-place[data-place="Ranger 7"]')
+    .dispatchEvent('click');
+  await expect(page.locator('.bi-notable-title')).toHaveText(
+    /^Ranger 7 · .*1964/
+  );
 });
 
 test('un corps sans lieu remarquable n’affiche pas le bloc', async ({

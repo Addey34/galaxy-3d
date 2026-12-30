@@ -4303,6 +4303,7 @@ body.is-capturing #loader {
   margin: var(--sp-1) 0;
   overflow-wrap: anywhere;
 }
+.bi-impact-title,
 .bi-notable-title {
   color: var(--ink);
 }

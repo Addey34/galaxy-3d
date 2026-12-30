@@ -210,7 +210,7 @@ export function setupNotablePlacesBlock(
     if (impacts.length > 0) {
       impactList = document.createElement('div');
       const title = document.createElement('p');
-      title.className = 'bi-notable-title';
+      title.className = 'bi-impact-title';
       title.textContent = `${t('bi.impact.label')} (${impacts.length})`;
       const about = document.createElement('p');
       about.className = 'bi-notable-hint';

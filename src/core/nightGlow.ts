@@ -28,14 +28,13 @@ export const glowTierAt = (altitudeKm: number): GlowTier =>
  * LE RELAIS entre la lueur au sol et la coque des lumières vues de l'orbite. La coque porte une image de 5 km par pixel à une vingtaine
  * de kilomètres du sol : de près elle est floue, et la caméra la traverse (l'écran devenait blanc). Elle s'efface donc sous 1 000 km.
  */
-const RELAY_LOW_KM = 400;
-const RELAY_HIGH_KM = 1000;
+export const GLOW_RELAY_KM = { low: 400, high: 1000 } as const;
 const ramp = (from: number, to: number, v: number): number =>
   Math.min(1, Math.max(0, (v - from) / (to - from)));
 
 /** Poids de la lueur au sol, 1 en bas, 0 au-dessus du relais. */
 export const glowWeight = (altitudeKm: number): number =>
-  1 - ramp(RELAY_LOW_KM, RELAY_HIGH_KM, altitudeKm);
+  1 - ramp(GLOW_RELAY_KM.low, GLOW_RELAY_KM.high, altitudeKm);
 
 /** Part de la coque : le complément de la lueur si elle est prête ; sinon la coque reste, mais ne se traverse jamais allumée. */
 export const shellShare = (altitudeKm: number, glowReady: boolean): number =>

@@ -1103,6 +1103,21 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'façade des fiches de calottes polaires (2026-12-30), importée avec elles.',
   },
   {
+    chunk: 'NightGlow',
+    reason:
+      'la lueur des villes sur le sol et les bâtiments, la nuit (2026-12-30), importée par `ui/surfacePanel` avec le moteur de surfaces, jamais au démarrage.',
+  },
+  {
+    chunk: 'tilePyramid',
+    reason:
+      'la grille des tuiles, partagée par le moteur de surfaces, le relief et la lueur des villes (2026-12-30) : morceau à part depuis que trois morceaux la lisent.',
+  },
+  {
+    chunk: 'tileUrl',
+    reason:
+      "l'adresse d'une tuile, partagée par le moteur de surfaces et la lueur des villes (2026-12-30).",
+  },
+  {
     chunk: 'surfaceTilesets',
     reason: 'façade des fiches de tuiles, chargée avec le moteur de surfaces.',
   },

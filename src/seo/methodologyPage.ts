@@ -56,6 +56,7 @@ import {
 } from '@/config/bodyFigure';
 import { INTL_LOCALE, UNREVIEWED_TRANSLATIONS } from '@/i18n/locales';
 import { escapeHtml } from './bodyLandingPage';
+import { nightGlowSection } from './nightGlowSection';
 import { type PolarCapProvenance, polarSection } from './polarSection';
 import { shadowSection } from './shadowSection';
 import {
@@ -2044,6 +2045,7 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   // La luminosité des surfaces : la règle et sa table, lues (2026-10-07).
   sections.push(brightnessSection(displayAlbedoTable, config, locale, name));
   sections.push(shadowSection(locale));
+  sections.push(nightGlowSection(locale));
   sections.push(polarSection(input.polarCaps, locale));
 
   // 9. Limites connues

@@ -9659,6 +9659,26 @@ plus d'images longues avec les ombres que sans.
 l'ombre d'une colline est molle. Les nuages du jour ne changent pas la part du ciel. Une ombre venue de plus loin que la carte manque quand le
 Soleil est à moins de 2 degrés, où les ombres s'effacent.
 
+### La lueur des villes, au sol (lot 9, 2026-12-30)
+
+La nuit, une ville en 3D était noire : les lumières vivaient seulement sur une coque vue de l'orbite. Calcul pur : `core/nightGlow` ; dessin :
+`components/surface/NightGlow`, chargé avec le moteur de surface ; branchement : `driveGlow` dans `ui/surfacePanel`.
+
+- **L'image** : une fenêtre de Black Marble (la variante « nuit » de la Terre, `nightTilesetOf`) composée sur un canevas de 1 024 points autour de
+  la visée, en trois tailles selon l'altitude (`GLOW_TIERS`). Elle se recompose quand la visée sort de 20 % de la fenêtre. Rien n'est demandé de
+  jour, ni sur un monde sans carte de ses nuits. Un service muet n'est redemandé qu'une minute plus tard, et le crédit rejoint le bandeau.
+- **Le shader lit la latitude et la longitude exactes** de chaque point, dans un repère tourné pour que la fenêtre soit centrée sur la longitude 0 :
+  pas d'antiméridien, et pas de plan tangent, faux de plusieurs kilomètres au bord d'une fenêtre large.
+- **La couleur est celle de la surface** : la lumière multiplie l'image du sol ou la teinte du bâtiment. Le pied d'un mur reçoit plus que son
+  sommet, un toit presque rien : choix d'affichage, dits dans `/methodology#night-glow`, comme la force de l'ensemble.
+- **Le relais avec la coque** (`GLOW_RELAY_KM`) : la coque s'efface quand la lueur arrive. Sans lueur (service muet), elle reste, mais s'éteint en
+  approchant du sol. Défaut plus ancien trouvé là : la caméra traversait la coque vers 20 km d'altitude et l'écran devenait blanc.
+- **Sur téléphone**, la commande d'une ville ne propose plus d'aller d'abord au matin : cette étape datait de villes noires.
+- `?night-glow=0` coupe, pour comparer sur le même build ; `data-night-glow` du canvas dit la force.
+
+**Limites, dites.** Aucun lampadaire, aucune fenêtre : aucune source ne les donne. L'image a une seule date. Entre 400 et 1 000 km, un mince coin
+près de l'horizon, au-delà des carreaux chargés, montre encore la coque floue.
+
 ### Dix-neuf villes en 3D de plus, et une descente qui y arrive (lot 7, 2026-12-30)
 
 **Les jeux.** La recette (`scripts/building-targets.json`) est la seule liste ; `bake-building-tiles.mjs` choisit son lecteur par
@@ -10165,6 +10185,10 @@ Les dix régions antérieures gardent leurs tuiles.
 
 **Les sites** (`src/config/landingSites.ts`). Le générateur relit chaque position dans la page qui la publie : table du NSSDCA pour la Lune (engins photographiés par LRO seulement), table de l'ODE, fichiers de parcours de la NASA et articles pour Mars ; un motif qui ne trouve rien est un échec. L'UAI ne nomme presque aucun de ces points : ils rejoignent le gazetteer à l'exécution (`withLandingSites`, code `LANDING`), donc la recherche et `?place=`, mais pas le bloc « Formations observées ». L'engin n'est pas dessiné, et la phrase de la fiche le dit.
 
+**Les points d'impact** (lot 9, 2026-12-30). Étages de fusée écrasés exprès, sondes en fin de mission, atterrissages manqués : les dix-huit que LRO a photographiés, pris dans la même table du NSSDCA que les sites (`impacts` du générateur, noms dans `IMPACT_NAMES`), avec leur propre liste dans la fiche de la Lune et le code `IMPACT_POINT_CODE`. Mêmes règles : la recherche et `?place=`, rien de dessiné.
+
+**La visite « Se poser sur la Lune et sur Mars »** (`tours/landing-sites.json`). Neuf plongées, chacune à une date où le Soleil est haut d'au moins 12 degrés sur le site (`tourLight.test.ts`). Surveyor 1 est écarté : son sol est presque noir quelle que soit la lumière.
+
 **La nuit** (`core/localDaylight.ts`). Une nuit lunaire dure deux semaines : la moitié des sites étaient noirs à une date quelconque. La fiche le dit et propose « Aller au prochain matin ici », qui change la date puis replonge ; aucun éclairage n'est ajouté.
 
 **La plongée vise un sol qui tourne** (`ui/placeDive`, `aim`). La direction du lieu est relue à chaque image du vol : figée au départ, elle laissait un site de Mars hors du cadre d'une plongée serrée (240 m par seconde à l'équateur).
@@ -10554,6 +10578,9 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Le nœud et le péricentre tournent** pour Petit-Prince et Skamandrios : leur astre n'est pas rond. `periodDays` va d'un péricentre au suivant ; `siderealPeriodDays` donne le tour complet par rapport aux étoiles.
 - **Une lune qui tourne à l'envers a une rotation négative** (`$spinPeriodDays`), pour montrer toujours la même face à un astre lui-même à l'envers.
 - **Aujourd'hui, leur place n'est qu'une possibilité** : les dernières observations datent de 2007 à 2024, et la fiche dit que l'écart n'est pas mesuré à la date affichée.
+- **Linus et les deux lunes de Camille** (2026-12-30). Celle du dehors de Camille suit telle quelle l'orbite de Pajuelo et al. (2018), à 19 km près en moyenne sur quatre-vingts positions. Pour les deux autres, la période imprimée est arrondie au millième de jour, ce qui ne suffit pas à rejoindre les positions : elle s'ajuste avec le plan et l'anomalie (`refit`). Témoin de Linus, qui ne sert à aucun calcul : Brož et al. (2023) l'ont retrouvée fin 2021, à cinq degrés de la nôtre, avec la même période moyenne à 3 millionièmes de jour près.
+- **Calliope a la taille et la masse de Brož et al.**, 151 km : la SBDB en est restée à 168 km et à une masse de 2003.
+- **Pulcova écartée** (2026-12-30). DAMIT donne deux axes possibles ; autour de l'un comme de l'autre, la forme publiée tourne à 40 degrés de son axe de plus grande inertie, ce qu'aucun corps de cette taille ne fait durablement (la garde de `shapeModels.test.ts` l'a vu). Et l'orbite imprimée pour sa lune contredit les dix positions du même article. À reprendre si un relevé plus récent paraît.
 - **Non fait** : la seconde lune d'Eugénie, sans nom officiel. Un ajustement propre à Galaxy pour Ilmarë n'améliore rien : trois nuits de mesures s'écartent nettement des autres.
 
 **Dactyle, la lune d'Ida** (2026-12-29). Aucun catalogue ne la place : ni Horizons, ni la SBDB, ni les noyaux de Galileo. Galaxy l'a mesurée sur les photos du 28 août 1993, les seules qui la montrent.
