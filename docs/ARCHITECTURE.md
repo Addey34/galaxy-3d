@@ -2271,6 +2271,11 @@ coupée).
 - **Coût mesuré** sur une arrivée à New York : 4 ms par tuile, images à 16,7 ms (p95 16,8) avec comme sans.
 - `pnpm surface:regions` : une ligne de boîtes coupe chaque côte une seule fois ; 5 min 30 devenues 7 s, même fichier à l'octet.
 
+**Sur un téléphone**, ces photos n'étaient jamais demandées, pas plus que celles de l'IGN : le palier
+`medium` avait 25 carreaux, réglés en septembre pour une vue verticale, et une vue inclinée les dépense
+jusqu'à l'horizon. Il en a 64 (128 de 256 px), choisis en mesurant 50, 80, 128 et 192 carreaux sur
+New York et Paris (`core/qualityTier.ts` garde les chiffres). Émulé, pas mesuré sur un vrai téléphone.
+
 ## Le globe est l'ellipsoïde publié, pas une sphère (ligne 45.3, lot 1, 2026-10-09)
 
 Jusqu'à ce lot, tous les corps étaient des sphères : Saturne avait le même rayon au pôle et à
