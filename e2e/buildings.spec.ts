@@ -311,6 +311,11 @@ for (const {
     test.setTimeout(budget.test);
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
+    const shaderErrors: string[] = [];
+    page.on('console', (message) => {
+      if (/THREE\.WebGLProgram|shader error/i.test(message.text()))
+        shaderErrors.push(message.text());
+    });
     await page.route(
       '**gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/**',
       (route) =>
@@ -344,7 +349,11 @@ for (const {
       }
     );
 
-    await boot(page, `?debug-surface&mode=${mode}&body=earth`);
+    // En Explo, les ombres au sol en plus, forcées malgré le rendu logiciel, sous le Soleil de midi : leur programme se compile et la carte
+    // se dessine sur la vraie géométrie.
+    const shadows =
+      mode === 'explo' ? '&ground-shadow=1&date=2026-06-21T12:00:00Z' : '';
+    await boot(page, `?debug-surface&mode=${mode}&body=earth${shadows}`);
     await expect(page.locator('#surface-probe')).toContainText('earth', {
       timeout: 30_000,
     });
@@ -383,6 +392,12 @@ for (const {
       (c) => (c as HTMLCanvasElement).dataset['buildings'] ?? ''
     );
     expect(arrived, 'bâtiments posés à la fin de la descente').toMatch(wanted);
+    if (shadows) {
+      await expect(canvas).toHaveAttribute('data-ground-shadow', '1.0', {
+        timeout: 60_000,
+      });
+      expect(shaderErrors).toEqual([]);
+    }
 
     // L'écran dit d'où viennent les hauteurs et à qui appartiennent les données.
     const line = page.locator('.si-buildings');
