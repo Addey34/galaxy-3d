@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T15:54:18.719Z",
+ "generatedAt": "2026-12-30T00:27:55.684Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -35837,16 +35837,16 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 2.053,
-    "median": 0.202,
-    "p95": 12.53,
-    "max": 17.77
+    "mean": 699.5,
+    "median": 217,
+    "p95": 2636,
+    "max": 4407
    },
    "radii": {
-    "mean": 0.7255,
-    "median": 0.07139,
-    "p95": 4.429,
-    "max": 6.278
+    "mean": 247.2,
+    "median": 76.66,
+    "p95": 931.3,
+    "max": 1557
    }
   },
   {
@@ -35947,16 +35947,16 @@
     "binaire": 48
    },
    "km": {
-    "mean": 1.804,
-    "median": 0.2048,
-    "p95": 8.849,
-    "max": 18.49
+    "mean": 57.21,
+    "median": 7.25,
+    "p95": 216.9,
+    "max": 355.2
    },
    "radii": {
-    "mean": 0.6374,
-    "median": 0.07238,
-    "p95": 3.127,
-    "max": 6.534
+    "mean": 20.22,
+    "median": 2.562,
+    "p95": 76.63,
+    "max": 125.5
    }
   },
   {
@@ -36248,16 +36248,16 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 109.7,
-    "median": 1.5,
-    "p95": 550.4,
-    "max": 1958
+    "mean": 41.65,
+    "median": 4.734,
+    "p95": 170,
+    "max": 396.2
    },
    "radii": {
-    "mean": 189.1,
-    "median": 2.586,
-    "p95": 948.9,
-    "max": 3375
+    "mean": 71.81,
+    "median": 8.162,
+    "p95": 293.1,
+    "max": 683.1
    }
   },
   {
@@ -36303,14 +36303,14 @@
    "sources": {},
    "km": {
     "mean": 348100000,
-    "median": 207200000,
+    "median": 206900000,
     "p95": 1067000000,
     "max": 1115000000
    },
    "radii": {
     "mean": 600200000,
-    "median": 357200000,
-    "p95": 1839000000,
+    "median": 356800000,
+    "p95": 1840000000,
     "max": 1923000000
    }
   },
@@ -36358,16 +36358,16 @@
     "binaire": 48
    },
    "km": {
-    "mean": 27.13,
-    "median": 0.4672,
-    "p95": 150.6,
-    "max": 330
+    "mean": 38.19,
+    "median": 4.097,
+    "p95": 190.1,
+    "max": 195.3
    },
    "radii": {
-    "mean": 46.78,
-    "median": 0.8055,
-    "p95": 259.7,
-    "max": 569
+    "mean": 65.85,
+    "median": 7.064,
+    "p95": 327.7,
+    "max": 336.8
    }
   },
   {
@@ -39723,6 +39723,754 @@
     "median": 0.004846,
     "p95": 0.08247,
     "max": 189.2
+   },
+   "radii": null
+  },
+  {
+   "body": "pioneer-10",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1972-03-05",
+   "windowTo": "2049-12-31",
+   "windowClipped": false,
+   "target": "-23",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.0004982,
+    "median": 0.000461,
+    "p95": 0.0009409,
+    "max": 0.002332
+   },
+   "radii": null
+  },
+  {
+   "body": "pioneer-11",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1973-04-08",
+   "windowTo": "2049-12-31",
+   "windowClipped": false,
+   "target": "-24",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.02683,
+    "median": 0.0003267,
+    "p95": 0.0009294,
+    "max": 1.252
+   },
+   "radii": null
+  },
+  {
+   "body": "ulysses",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1990-10-08",
+   "windowTo": "2049-12-31",
+   "windowClipped": false,
+   "target": "-55",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.7835,
+    "median": 0.0005281,
+    "p95": 0.03421,
+    "max": 37.39
+   },
+   "radii": null
+  },
+  {
+   "body": "deep-impact",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2005-01-14",
+   "windowTo": "2020-01-08",
+   "windowClipped": false,
+   "target": "-140",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.01277,
+    "median": 0.008393,
+    "p95": 0.04564,
+    "max": 0.0564
+   },
+   "radii": null
+  },
+  {
+   "body": "deep-space-1",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1998-10-26",
+   "windowTo": "2003-12-29",
+   "windowClipped": false,
+   "target": "-30",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.1308,
+    "median": 0.004276,
+    "p95": 0.301,
+    "max": 2.833
+   },
+   "radii": null
+  },
+  {
+   "body": "hayabusa",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2009-01-28",
+   "windowTo": "2010-06-12",
+   "windowClipped": false,
+   "target": "-130",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.06791,
+    "median": 0.004119,
+    "p95": 0.0687,
+    "max": 2.589
+   },
+   "radii": null
+  },
+  {
+   "body": "huygens",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2004-12-26",
+   "windowTo": "2005-01-13",
+   "windowClipped": false,
+   "target": "-150",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.0003863,
+    "median": 0.000354,
+    "p95": 0.0007438,
+    "max": 0.001036
+   },
+   "radii": null
+  },
+  {
+   "body": "venus-express",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2005-11-11",
+   "windowTo": "2014-12-30",
+   "windowClipped": false,
+   "target": "-248",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.506,
+    "median": 1.652,
+    "p95": 9.315,
+    "max": 14.45
+   },
+   "radii": null
+  },
+  {
+   "body": "akatsuki",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2010-05-23",
+   "windowTo": "2025-07-29",
+   "windowClipped": false,
+   "target": "-5",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.663,
+    "median": 3.03,
+    "p95": 14.66,
+    "max": 16.8
+   },
+   "radii": null
+  },
+  {
+   "body": "mro",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2005-08-14",
+   "windowTo": "2027-05-05",
+   "windowClipped": false,
+   "target": "-74",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.697,
+    "median": 4.137,
+    "p95": 11.86,
+    "max": 14.05
+   },
+   "radii": null
+  },
+  {
+   "body": "mars-odyssey",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2001-04-09",
+   "windowTo": "2026-12-06",
+   "windowClipped": false,
+   "target": "-53",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4.352,
+    "median": 3.577,
+    "p95": 11.36,
+    "max": 12.98
+   },
+   "radii": null
+  },
+  {
+   "body": "maven",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2013-11-20",
+   "windowTo": "2025-12-04",
+   "windowClipped": false,
+   "target": "-202",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3.719,
+    "median": 2.886,
+    "p95": 8.606,
+    "max": 11.58
+   },
+   "radii": null
+  },
+  {
+   "body": "insight",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2018-05-07",
+   "windowTo": "2018-11-25",
+   "windowClipped": false,
+   "target": "-189",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.6274,
+    "median": 0.006243,
+    "p95": 0.4509,
+    "max": 28.44
+   },
+   "radii": null
+  },
+  {
+   "body": "curiosity",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2011-11-28",
+   "windowTo": "2012-08-05",
+   "windowClipped": false,
+   "target": "-76",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.1461,
+    "median": 0.004784,
+    "p95": 0.3164,
+    "max": 5.433
+   },
+   "radii": null
+  },
+  {
+   "body": "perseverance",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2020-08-01",
+   "windowTo": "2021-02-17",
+   "windowClipped": false,
+   "target": "-168",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.08656,
+    "median": 0.00685,
+    "p95": 0.2188,
+    "max": 2.806
+   },
+   "radii": null
+  },
+  {
+   "body": "mmx",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2026-10-21",
+   "windowTo": "2027-01-14",
+   "windowClipped": false,
+   "target": "-239",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 195.4,
+    "median": 0.02591,
+    "p95": 1.683,
+    "max": 4706
+   },
+   "radii": null
+  },
+  {
+   "body": "tianwen-1",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2020-07-25",
+   "windowTo": "2021-02-09",
+   "windowClipped": false,
+   "target": "-9901491",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.074,
+    "median": 0.008209,
+    "p95": 0.4812,
+    "max": 80.75
+   },
+   "radii": null
+  },
+  {
+   "body": "lro",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2009-06-20",
+   "windowTo": "2028-06-10",
+   "windowClipped": false,
+   "target": "-85",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4643,
+    "median": 4589,
+    "p95": 4921,
+    "max": 4925
+   },
+   "radii": null
+  },
+  {
+   "body": "danuri",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2022-08-07",
+   "windowTo": "2027-06-29",
+   "windowClipped": false,
+   "target": "-155",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4474,
+    "median": 4643,
+    "p95": 4904,
+    "max": 4921
+   },
+   "radii": null
+  },
+  {
+   "body": "grail-a",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2011-09-12",
+   "windowTo": "2012-12-16",
+   "windowClipped": false,
+   "target": "-177",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3878,
+    "median": 4552,
+    "p95": 4917,
+    "max": 4928
+   },
+   "radii": null
+  },
+  {
+   "body": "grail-b",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2011-09-12",
+   "windowTo": "2012-12-16",
+   "windowClipped": false,
+   "target": "-181",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 3913,
+    "median": 4584,
+    "p95": 4920,
+    "max": 4933
+   },
+   "radii": null
+  },
+  {
+   "body": "artemis-1",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2022-11-17",
+   "windowTo": "2022-12-10",
+   "windowClipped": false,
+   "target": "-1023",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4632,
+    "median": 4634,
+    "p95": 4904,
+    "max": 4921
+   },
+   "radii": null
+  },
+  {
+   "body": "artemis-2",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2026-04-03",
+   "windowTo": "2026-04-09",
+   "windowClipped": false,
+   "target": "-1024",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4895,
+    "median": 4899,
+    "p95": 4940,
+    "max": 4996
+   },
+   "radii": null
+  },
+  {
+   "body": "soho",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1995-12-04",
+   "windowTo": "2027-01-30",
+   "windowClipped": false,
+   "target": "-21",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.08274,
+    "median": 0.03234,
+    "p95": 0.07943,
+    "max": 1.808
+   },
+   "radii": null
+  },
+  {
+   "body": "stereo-a",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2006-10-28",
+   "windowTo": "2027-03-31",
+   "windowClipped": false,
+   "target": "-234",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 7.061,
+    "median": 0.02915,
+    "p95": 11.63,
+    "max": 282.1
+   },
+   "radii": null
+  },
+  {
+   "body": "stereo-b",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2006-10-28",
+   "windowTo": "2018-10-16",
+   "windowClipped": false,
+   "target": "-235",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 92.58,
+    "median": 0.01498,
+    "p95": 0.03213,
+    "max": 4443
+   },
+   "radii": null
+  },
+  {
+   "body": "spitzer",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2003-08-27",
+   "windowTo": "2049-12-31",
+   "windowClipped": false,
+   "target": "-79",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.2966,
+    "median": 0.01509,
+    "p95": 0.03411,
+    "max": 13.45
+   },
+   "radii": null
+  },
+  {
+   "body": "chandra",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "1999-08-09",
+   "windowTo": "2027-05-31",
+   "windowClipped": false,
+   "target": "-151",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4614,
+    "median": 4599,
+    "p95": 4909,
+    "max": 4936
+   },
+   "radii": null
+  },
+  {
+   "body": "kepler",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2009-03-09",
+   "windowTo": "2049-12-31",
+   "windowClipped": false,
+   "target": "-227",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.01847,
+    "median": 0.01583,
+    "p95": 0.0417,
+    "max": 0.0423
+   },
+   "radii": null
+  },
+  {
+   "body": "tess",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2018-04-21",
+   "windowTo": "2026-11-11",
+   "windowClipped": false,
+   "target": "-95",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 4713,
+    "median": 4741,
+    "p95": 4907,
+    "max": 4922
+   },
+   "radii": null
+  },
+  {
+   "body": "gaia",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2013-12-21",
+   "windowTo": "2049-12-31",
+   "windowClipped": false,
+   "target": "-139479",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.01653,
+    "median": 0.01509,
+    "p95": 0.03367,
+    "max": 0.03749
+   },
+   "radii": null
+  },
+  {
+   "body": "euclid",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2023-07-03",
+   "windowTo": "2031-10-03",
+   "windowClipped": false,
+   "target": "-680",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 0.0336,
+    "median": 0.02321,
+    "p95": 0.04264,
+    "max": 0.5516
+   },
+   "radii": null
+  },
+  {
+   "body": "roman",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2026-09-01",
+   "windowTo": "2026-12-27",
+   "windowClipped": false,
+   "target": "-211",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 376.8,
+    "median": 0.02498,
+    "p95": 4512,
+    "max": 4557
+   },
+   "radii": null
+  },
+  {
+   "body": "roadster",
+   "provider": "horizons-binary",
+   "windowKind": "binary",
+   "windowFrom": "2018-02-09",
+   "windowTo": "2089-12-31",
+   "windowClipped": false,
+   "target": "-143205",
+   "relative": false,
+   "radiusKm": null,
+   "n": 48,
+   "uncovered": 0,
+   "rejected": 0,
+   "sources": {},
+   "km": {
+    "mean": 2.793,
+    "median": 0.6818,
+    "p95": 13.86,
+    "max": 14.26
    },
    "radii": null
   },

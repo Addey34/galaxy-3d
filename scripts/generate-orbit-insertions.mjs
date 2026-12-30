@@ -48,6 +48,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sameIgnoringReadDates } from './drift-compare.mjs';
 import {
+  G_KM3,
   horizonsRelative,
   norm,
   specificEnergy,
@@ -217,6 +218,32 @@ const accompanies = (probe, body) =>
     ).satelliteOf ?? []
   ).some((phase) => phase.body === body);
 
+/**
+ * Le fichier de la sonde COMMENCE auprès de ce corps : un lancement (Chandra, TESS, GRAIL autour de la Terre) ou une séparation (Huygens dans le
+ * système de Saturne), pas une arrivée. Rien à publier, et rien à expliquer.
+ */
+const manifest = JSON.parse(
+  readFileSync(join(ROOT, 'public/assets/ephemerides/manifest.json'), 'utf8')
+).bodies;
+const startsAt = (probe, enc) =>
+  Math.abs(Date.parse(enc.from) - msOfTdbJd(manifest[probe].startJdTdb)) <
+  MS_PER_DAY;
+
+/**
+ * L'orbite de la sonde à son dernier état passe au ras du corps ou dessous (à 3 % de son rayon, dans l'air de Mars) : elle tombe sur le corps (les atterrissages sur Mars, le retour de Hayabusa),
+ * elle n'allait pas s'y mettre en orbite.
+ */
+function falling(row, body, massKg) {
+  const radiusKm = catalogue.get(body)?.realData?.radiusKm;
+  if (!(radiusKm > 0)) return false;
+  const mu = G_KM3 * massKg;
+  const r = Math.hypot(...row.p);
+  const energy = dot(row.v, row.v) / 2 - mu / r;
+  const h2 = r * r * dot(row.v, row.v) - dot(row.p, row.v) ** 2;
+  const e = Math.sqrt(Math.max(0, 1 + (2 * energy * h2) / (mu * mu)));
+  return h2 / mu / (1 + e) < 1.03 * radiusKm;
+}
+
 /** Les rencontres par paire sonde/corps, dans l'ordre du temps. */
 const pairs = new Map();
 for (const enc of plan.encounters) {
@@ -232,6 +259,7 @@ for (const encounters of pairs.values()) {
   const { probe, planet: body } = encounters[0];
   const massKg = catalogue.get(body)?.realData?.massKg;
   if (!(massKg > 0)) throw new Error(`aucune masse au catalogue pour ${body}`);
+  if (startsAt(probe, encounters[0])) continue;
   let found = null;
   let reason = null;
   let examined = false;
@@ -267,8 +295,18 @@ for (const encounters of pairs.values()) {
     // Une fenêtre qui se ferme sur une sonde qui S'APPROCHE encore n'est pas une sortie de la
     // sphère : c'est la trajectoire publiée qui s'arrête (Hera à 30 km de Didymos, JUICE en
     // route vers Jupiter). Une sonde qui s'éloigne en sort, et c'est un survol.
-    if (!found && previous && dot(previous.p, previous.v) < 0)
+    if (
+      !found &&
+      previous &&
+      dot(previous.p, previous.v) < 0 &&
+      !falling(previous, body, massKg)
+    )
       reason ??= 'coverage';
+  }
+  // Liée quelques jours sans que sa fiche en fasse un satellite du corps : un passage (Artemis I autour de la Lune, au-delà de sa sphère).
+  if (found && !accompanies(probe, body)) {
+    excluded.push({ probe, body, reason: 'passing' });
+    continue;
   }
   if (!found) {
     if (
@@ -370,7 +408,7 @@ excluded.sort((a, b) =>
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute, ou à l’heure quand elle dépasse la journée : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.',
+      'Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute, ou à l’heure quand elle dépasse la journée : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; passing, liée quelques jours sur une trajectoire qui sort de la sphère d’influence, sans phase de satellite ; unresolved, trajectoire servie non résolue.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; masses du catalogue de Galaxy',
     insertions,

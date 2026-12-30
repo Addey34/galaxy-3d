@@ -385,7 +385,8 @@
     },
     "tempel-1": {
       "command": "90000192;",
-      "expect": "tempel 1"
+      "expect": "tempel 1",
+      "primaryExpect": "(1000093)"
     },
     "borrelly": {
       "command": "90000306;",
@@ -397,7 +398,8 @@
     },
     "hartley-2": {
       "command": "90000960;",
-      "expect": "hartley 2"
+      "expect": "hartley 2",
+      "primaryExpect": "(1000041)"
     },
     "churyumov-gerasimenko": {
       "command": "90000703;",
@@ -707,8 +709,8 @@
     "eros": { "id": "2000433" }
   },
   "visitedBodies": {
-    "$comment": "Petits corps qu'une sonde est allée voir, sans masse publiée ni solution de mission servie par Horizons (lu le 2026-12-24 : aucune pour Gaspra, Annefrank ; 1000093 pour Tempel 1 est à 97 000 km de la sonde ; Wild 2 a l'orbite de son apparition de 2004 dans son fichier). Le plan des rencontres ne les voit donc pas : `flybys:generate` y cherche les passages comme pour `missionSolutions`, et mesure par différence avec l'orbite que le fichier livré porte. `published` : la distance que la NASA annonce, témoin de la mesure, affichée sur la page quand l'écart dépasse 1 %.",
-    "bodies": ["gaspra", "annefrank", "wild-2", "tempel-1"],
+    "$comment": "Petits corps qu'une sonde est allée voir, sans masse publiée ni solution de mission servie par Horizons (lu le 2026-12-24 : aucune pour Gaspra, Annefrank ; 1000093 pour Tempel 1 est à 97 000 km de Stardust en 2011, mais redonne les 500 km de Deep Impact en 2005 : le fichier la porte cette année-là seulement ; Borrelly laissée dehors le 2026-12-30, Deep Space 1 en passe à 180 000 km dans toutes les orbites servies quand la NASA annonce 2 171 km ; Wild 2 a l'orbite de son apparition de 2004 dans son fichier). Le plan des rencontres ne les voit donc pas : `flybys:generate` y cherche les passages comme pour `missionSolutions`, et mesure par différence avec l'orbite que le fichier livré porte. `published` : la distance que la NASA annonce, témoin de la mesure, affichée sur la page quand l'écart dépasse 1 %.",
+    "bodies": ["gaspra", "annefrank", "wild-2", "tempel-1", "hartley-2"],
     "published": [
       {
         "probe": "galileo",
@@ -757,6 +759,22 @@
         "name": "NASA Science, 81P/Wild",
         "url": "https://science.nasa.gov/solar-system/comets/81p-wild/",
         "asOf": "2026-12-24"
+      },
+      {
+        "probe": "deep-impact",
+        "body": "tempel-1",
+        "km": 500,
+        "name": "NASA Science, Deep Impact",
+        "url": "https://science.nasa.gov/mission/deep-impact-epoxi/",
+        "asOf": "2026-12-30"
+      },
+      {
+        "probe": "deep-impact",
+        "body": "hartley-2",
+        "km": 694,
+        "name": "NASA Science, Deep Impact",
+        "url": "https://science.nasa.gov/mission/deep-impact-epoxi/",
+        "asOf": "2026-12-30"
       },
       {
         "probe": "stardust",

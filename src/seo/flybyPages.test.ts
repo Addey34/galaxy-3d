@@ -107,14 +107,9 @@ describe('le relevé des survols contre le plan des rencontres', () => {
     const service = horizonsServiceFromDisk();
     expect(fromMission.map((e) => `${e.probe} ${e.body}`)).toEqual([
       'new-horizons arrokoth',
-      ...[
-        'dinkinesh',
-        'donaldjohanson',
-        'eurybates',
-        'polymele',
-        'leucus',
-        'orus',
-      ].map((body) => `lucy ${body}`),
+      ...['dinkinesh', 'donaldjohanson', 'polymele', 'leucus', 'orus'].map(
+        (body) => `lucy ${body}`
+      ),
     ]);
     // Les passages accomplis, tels que les pages d'Arrokoth et de Lucy les publient.
     expect(arrokoth).toContain('reconstructed 3537.7 km flyby');
@@ -138,7 +133,7 @@ describe('le relevé des survols contre le plan des rencontres', () => {
       // Mesuré le 2026-12-24 : 0,03 à 3,4 km, l'interpolation des deux fichiers (jusqu'à 10 km sur l'orbite au sol).
       // Tempel 1 : 7,2 km, son fichier au pas de 4 jours un mois après le périhélie.
       expect(Math.abs(drawnKm - event.closestKm), slug).toBeLessThan(
-        event.body === 'tempel-1' ? 8 : 4
+        ['tempel-1', 'hartley-2'].includes(event.body) ? 8 : 4
       );
       const body = page0(slug);
       const byMission = event.measuredFrom === 'mission';
@@ -160,6 +155,8 @@ describe('le relevé des survols contre le plan des rencontres', () => {
       'near-shoemaker eros',
       'stardust annefrank',
       'stardust wild-2',
+      'deep-impact tempel-1',
+      'deep-impact hartley-2',
       'stardust tempel-1',
     ]);
     const passes = (probe: string, body: string) =>

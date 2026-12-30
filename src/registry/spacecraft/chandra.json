@@ -46,6 +46,13 @@
       "citation": "NSSDCA/COSPAR 1999-040B"
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "1999-08-08T00:00:00Z",
+      "to": "2027-06-01T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

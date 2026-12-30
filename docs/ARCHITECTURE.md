@@ -5511,6 +5511,18 @@ ait bougé.
 
 **Créer un petit corps.** `pnpm entity:scaffold --small-bodies <recette.json>` part d'une recette qui ne porte que ce qu'aucune table ne donne (description, couleur, article). La SBDB donne la taille et la rotation, Horizons les éléments et les positions, DAMIT la forme et l'axe. Une forme DAMIT « non calibrée » est mise à l'échelle publiée (Géographos), et l'accélération lente de sa rotation est gardée (`damitRotation`).
 
+### 3 octies. Les engins se chargent à la demande, et la Lune peut être un centre (2026-12-30)
+
+**Tous les engins sont tardifs.** Aucune sonde, aucun de ses segments ni aucune de ses fiches n'est au démarrage : choisir un engin, ouvrir une visite qui le nomme ou une fiche qui le cite charge son paquet et inscrit sa trajectoire. Ce qui doit connaître l'existence d'un engin avant son paquet (palette, journal des missions, index des observations) lit l'index des tardifs (`config/lateWorlds.knownCraft`, `lateCraftCoverage`).
+
+**Créer un engin.** `pnpm entity:scaffold --spacecraft <recette.json>` part d'une recette qui ne porte que ce qu'aucune table ne donne (identifiants, bornes, description en quatre langues, couleur). La date, le lanceur, le site et la masse viennent de la page du NSSDCA ou de l'en-tête d'Horizons, relus et cités ; un fait que la source ne donne pas est déclaré avec sa raison. L'outil n'écrase jamais une fiche existante.
+
+**La Lune comme centre.** Un segment donne la sonde relativement à un corps, lu dans son fichier. La Lune n'en a pas : elle vient d'astronomy-engine, autour de la Terre dessinée. `core/moonCentre.ts` déclare ce cas, et `HorizonsEphemerisService.getCentreAU` rend la Lune DESSINÉE : l'altitude d'une sonde lunaire se lit donc au-dessus de celle que l'on voit. `getHeliocentricAU('moon')` reste muet, pour que la provenance affichée de la Lune ne change pas. Un segment lunaire l'emporte sur le segment terrestre qui l'entoure, quel que soit leur pas.
+
+**Les phases.** Autour de la Lune, une sonde tourne aussi autour de la Terre : la phase lunaire l'emporte et la phase terrestre s'interrompt autour d'elle. Un vol qui ne quitte jamais son corps (Artemis II, Huygens) en est le satellite d'un bout à l'autre, si court soit-il. En Éducatif, `core/instrumentPlacement.ts` pose l'engin autour de la Lune, elle-même posée autour de la Terre.
+
+**Une source peut se tromper sans le dire.** Horizons sert parfois une position figée, nulle, ou qui saute d'une solution à l'autre. Avant de livrer une trajectoire, chercher ses sauts : la position d'un jour comparée à celle que donnent les deux vitesses voisines. Les défauts trouvés, avec leurs dates, sont écrits en tête de `scripts/horizons-spacecraft.json`. Un fichier s'arrête avant un trou, et `pnpm ephemeris:coverage` (`HOLES`) prévient quand la source le comble.
+
 ### 4. Le budget compte des groupes EXCLUSIFS
 
 Un visiteur charge **un** dictionnaire et **une** carte de texte. `BOOT_EXCLUSIVE_CHUNK_GROUPS`

@@ -48,6 +48,13 @@
       }
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2026-04-02T02:00:00Z",
+      "to": "2026-04-10T23:50:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

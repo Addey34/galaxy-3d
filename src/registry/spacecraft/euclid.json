@@ -48,6 +48,13 @@
       }
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2023-07-03T00:00:00Z",
+      "to": "2031-10-04T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

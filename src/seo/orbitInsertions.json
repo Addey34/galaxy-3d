@@ -1,5 +1,5 @@
 {
-  "$comment": "Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute, ou à l’heure quand elle dépasse la journée : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; unresolved, trajectoire servie non résolue.",
+  "$comment": "Écrit par `pnpm orbits:generate` (scripts/generate-orbit-insertions.mjs), jamais à la main. Premier instant où chaque sonde devient liée à un corps (énergie orbitale spécifique négative) DANS sa sphère d’influence, mesuré à la seconde contre Horizons, avec la manœuvre détectée la plus proche (`impulses` de `src/config/flybyEncounters.json`), ou à défaut la poussée longue pendant laquelle elle tombe (`thrust`, à la minute, ou à l’heure quand elle dépasse la journée : l’énergie relative y baisse sans interruption) et, quand la fiche publie l’incertitude de GM, le déplacement de l’instant qu’elle entraîne. `excluded` : boundAtEntry, la sonde entre déjà liée dans la sphère (capture balistique) ; coverage, la trajectoire publiée s’arrête avant ; passing, liée quelques jours sur une trajectoire qui sort de la sphère d’influence, sans phase de satellite ; unresolved, trajectoire servie non résolue.",
   "source": "NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; masses du catalogue de Galaxy",
   "insertions": [
     {
@@ -36,6 +36,23 @@
       "retrieved": "2026-12-24"
     },
     {
+      "probe": "mars-odyssey",
+      "body": "mars",
+      "at": "2001-10-24T02:34:53Z",
+      "distanceKm": 3826.55,
+      "speedKmS": 4.7301774,
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2001-10-24T02:18:00Z",
+        "to": "2001-10-24T02:38:00Z"
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "Odyssey_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "mars-express",
       "body": "mars",
       "at": "2003-12-25T03:17:32Z",
@@ -66,6 +83,54 @@
       "solution": "cassini_merge",
       "measuredFrom": "centre",
       "retrieved": "2026-12-22"
+    },
+    {
+      "probe": "mro",
+      "body": "mars",
+      "at": "2006-03-10T21:35:46Z",
+      "distanceKm": 3964.41,
+      "speedKmS": 4.64819395,
+      "manoeuvre": {
+        "at": "2006-03-10T22:04:25Z",
+        "minutesFromInsertion": 29
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "MRO_MERGED",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "venus-express",
+      "body": "venus",
+      "at": "2006-04-11T07:56:31Z",
+      "distanceKm": 10667.277,
+      "speedKmS": 7.80396507,
+      "manoeuvre": {
+        "at": "2006-04-11T07:38:40Z",
+        "minutesFromInsertion": -18
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "VEX_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "probe": "lro",
+      "body": "moon",
+      "at": "2009-06-23T10:01:47Z",
+      "distanceKm": 2143.076,
+      "speedKmS": 2.13892269,
+      "manoeuvre": {
+        "at": "2009-06-23T10:11:13Z",
+        "minutesFromInsertion": 9
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "LRO_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "messenger",
@@ -117,6 +182,22 @@
       "retrieved": "2026-12-22"
     },
     {
+      "probe": "maven",
+      "body": "mars",
+      "at": "2014-09-22T02:08:02Z",
+      "distanceKm": 3900.723,
+      "speedKmS": 4.68605434,
+      "manoeuvre": {
+        "at": "2014-09-22T01:58:24Z",
+        "minutesFromInsertion": -10
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "MAVEN_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
+    },
+    {
       "probe": "dawn",
       "body": "ceres",
       "at": "2015-03-06T12:46:53Z",
@@ -132,6 +213,23 @@
       "solution": "dawn_final",
       "measuredFrom": "centre",
       "retrieved": "2026-12-24"
+    },
+    {
+      "probe": "akatsuki",
+      "body": "venus",
+      "at": "2015-12-07T00:04:26Z",
+      "distanceKm": 6706.28,
+      "speedKmS": 9.84280607,
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2015-12-06T23:51:00Z",
+        "to": "2015-12-07T00:12:00Z"
+      },
+      "massRelativeUncertainty": null,
+      "massSensitivitySeconds": null,
+      "solution": "planet-c_merged",
+      "measuredFrom": "centre",
+      "retrieved": "2026-12-30"
     },
     {
       "probe": "juno",
@@ -201,8 +299,28 @@
   ],
   "excluded": [
     {
+      "probe": "artemis-1",
+      "body": "moon",
+      "reason": "passing"
+    },
+    {
       "probe": "bepicolombo",
       "body": "mercury",
+      "reason": "boundAtEntry"
+    },
+    {
+      "probe": "danuri",
+      "body": "moon",
+      "reason": "boundAtEntry"
+    },
+    {
+      "probe": "grail-a",
+      "body": "moon",
+      "reason": "boundAtEntry"
+    },
+    {
+      "probe": "grail-b",
+      "body": "moon",
       "reason": "boundAtEntry"
     },
     {

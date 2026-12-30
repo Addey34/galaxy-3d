@@ -386,10 +386,10 @@ function flybySegmentText(
   const coarsest = stepWords(Math.max(...minutes), locale);
   const percent = exact(FLYBY_PLAN.segmentShare * 100, locale);
   const text: DocText = {
-    en: ` During ${flybys} planetary flybys and ${departures} departures from the Earth, made by ${probes} of them, a short file takes over for a few days: the position relative to the centre of the planet, every ${finest} to ${coarsest}, propagated along the hyperbola around the planet, with its flattening, between samples. These passages are detected in the true trajectory (a stay inside the planet’s sphere of influence), and each step is the coarsest that keeps the position within ${percent} % of the distance to the planet, measured against Horizons at every passage: a validation at fixed dates never falls on one.`,
-    fr: ` Pendant ${flybys} survols de planètes et ${departures} départs de la Terre, faits par ${probes} d’entre elles, un fichier court prend la main pour quelques jours : la position relative au centre de la planète, toutes les ${finest} à ${coarsest}, propagée le long de l’hyperbole autour de la planète, avec son aplatissement, entre deux échantillons. Ces passages sont détectés dans la trajectoire vraie (un séjour dans la sphère d’influence de la planète), et chaque pas est le plus grossier qui garde la position à moins de ${percent} % de la distance à la planète, mesuré contre Horizons à chaque passage : une validation à dates fixes ne tombe jamais sur l’un d’eux.`,
-    es: ` Durante ${flybys} sobrevuelos de planetas y ${departures} salidas desde la Tierra, hechos por ${probes} de ellas, un archivo corto toma el relevo durante unos días: la posición relativa al centro del planeta, cada ${finest} a ${coarsest}, propagada a lo largo de la hipérbola alrededor del planeta, con su achatamiento, entre dos muestras. Estos pasos se detectan en la trayectoria real (una estancia dentro de la esfera de influencia del planeta), y cada paso es el más grueso que mantiene la posición a menos del ${percent} % de la distancia al planeta, medido contra Horizons en cada paso: una validación en fechas fijas nunca cae en uno.`,
-    'pt-BR': ` Durante ${flybys} sobrevoos de planetas e ${departures} partidas da Terra, feitos por ${probes} delas, um arquivo curto assume por alguns dias: a posição relativa ao centro do planeta, a cada ${finest} a ${coarsest}, propagada ao longo da hipérbole em torno do planeta, com o seu achatamento, entre duas amostras. Essas passagens são detectadas na trajetória real (uma estadia dentro da esfera de influência do planeta), e cada passo é o mais grosso que mantém a posição a menos de ${percent} % da distância ao planeta, medido contra o Horizons em cada passagem: uma validação em datas fixas nunca cai em uma delas.`,
+    en: ` During ${flybys} flybys of a planet or the Moon and ${departures} departures from the Earth, made by ${probes} of them, a short file takes over for a few days: the position relative to the centre of that body, every ${finest} to ${coarsest}, propagated around it, with its flattening where it is published, between samples. These passages are detected in the true trajectory (a stay inside its sphere of influence), and each step is the coarsest that keeps the position within ${percent} % of the distance to it, measured against Horizons at every passage: a validation at fixed dates never falls on one.`,
+    fr: ` Pendant ${flybys} survols de planètes ou de la Lune et ${departures} départs de la Terre, faits par ${probes} d’entre elles, un fichier court prend la main pour quelques jours : la position relative au centre de ce corps, toutes les ${finest} à ${coarsest}, propagée autour de lui, avec son aplatissement quand il est publié, entre deux échantillons. Ces passages sont détectés dans la trajectoire vraie (un séjour dans sa sphère d’influence), et chaque pas est le plus grossier qui garde la position à moins de ${percent} % de la distance qui l’en sépare, mesuré contre Horizons à chaque passage : une validation à dates fixes ne tombe jamais sur l’un d’eux.`,
+    es: ` Durante ${flybys} sobrevuelos de planetas o de la Luna y ${departures} salidas desde la Tierra, hechos por ${probes} de ellas, un archivo corto toma el relevo durante unos días: la posición relativa al centro de ese cuerpo, cada ${finest} a ${coarsest}, propagada a su alrededor, con su achatamiento cuando está publicado, entre dos muestras. Estos pasos se detectan en la trayectoria real (una estancia dentro de su esfera de influencia), y cada paso es el más grueso que mantiene la posición a menos del ${percent} % de la distancia que la separa de él, medido contra Horizons en cada paso: una validación en fechas fijas nunca cae en uno.`,
+    'pt-BR': ` Durante ${flybys} sobrevoos de planetas ou da Lua e ${departures} partidas da Terra, feitos por ${probes} delas, um arquivo curto assume por alguns dias: a posição relativa ao centro desse corpo, a cada ${finest} a ${coarsest}, propagada ao redor dele, com o seu achatamento quando publicado, entre duas amostras. Essas passagens são detectadas na trajetória real (uma estadia dentro da sua esfera de influência), e cada passo é o mais grosso que mantém a posição a menos de ${percent} % da distância até ele, medido contra o Horizons em cada passagem: uma validação em datas fixas nunca cai em uma delas.`,
   };
   return text[locale];
 }
@@ -419,6 +419,66 @@ function approachSegmentText(
       return text[locale];
     })
     .join('');
+}
+
+/**
+ * LES PHASES AUTOUR DES PLANÈTES ET DE LA LUNE, en une phrase (2026-12-30) : une phrase par sonde en aurait fait vingt-deux. Quelles sondes, autour
+ * de quoi, l'étendue des pas, les manœuvres lues, celles dont le pas tient la borne sans les séparer, et les détails : tout est LU au manifeste.
+ */
+function orbitSegmentText(
+  phases: readonly [string, EphemerisManifestEntry][],
+  details: readonly [string, EphemerisManifestEntry][],
+  nameOf: (id: string, locale: DocLocale) => string,
+  locale: DocLocale
+): string {
+  if (phases.length === 0) return '';
+  const list = (names: readonly string[]): string =>
+    new Intl.ListFormat(INTL_LOCALE[locale], { type: 'conjunction' }).format(
+      names
+    );
+  const who = (e: EphemerisManifestEntry): string =>
+    escapeHtml(nameOf(e.segmentOf!, locale));
+  const all = list(
+    phases.map(([, e]) => `${who(e)} (${escapeHtml(nameOf(e.center, locale))})`)
+  );
+  const minutes = (entries: typeof phases) =>
+    entries.map(([, e]) => Math.round(e.stepDays * 1440));
+  const finest = stepWords(Math.min(...minutes(phases)), locale);
+  const coarsest = stepWords(Math.max(...minutes(phases)), locale);
+  const percent = exact(FLYBY_PLAN.segmentShare * 100, locale);
+  const manoeuvres = phases.reduce(
+    (n, [, e]) => n + (e.impulses?.length ?? 0),
+    0
+  );
+  // Aucune poussée déclarée ne veut pas dire aucune poussée : le pas tient la borne du plan sans les séparer (Europa Clipper freine six heures).
+  const unseparated = phases.filter(([, e]) => !e.impulses?.length);
+  const smooth: DocText =
+    unseparated.length === 0
+      ? { en: '', fr: '', es: '', 'pt-BR': '' }
+      : {
+          en: ` For ${list(unseparated.map(([, e]) => who(e)))}, the step keeps the gap under ${percent} % of the distance without separating the manoeuvres.`,
+          fr: ` Pour ${list(unseparated.map(([, e]) => who(e)))}, le pas garde l’écart sous ${percent} % de la distance sans séparer les manœuvres.`,
+          es: ` Para ${list(unseparated.map(([, e]) => who(e)))}, el paso mantiene la diferencia por debajo del ${percent} % de la distancia sin separar las maniobras.`,
+          'pt-BR': ` Para ${list(unseparated.map(([, e]) => who(e)))}, o passo mantém a diferença abaixo de ${percent} % da distância sem separar as manobras.`,
+        };
+  const short = minutes(details);
+  const range = `${Math.min(...short)}–${Math.max(...short)}`;
+  const detail: DocText =
+    details.length === 0
+      ? { en: '', fr: '', es: '', 'pt-BR': '' }
+      : {
+          en: ` Where a trajectory changes too fast for its step (an orbit insertion, for example), ${details.length} short files, at steps of ${range} minutes, take over for a few hours.`,
+          fr: ` Là où une trajectoire change trop vite pour son pas (une mise en orbite, par exemple), ${details.length} fichiers courts, au pas de ${range} minutes, prennent la main pour quelques heures.`,
+          es: ` Donde una trayectoria cambia demasiado rápido para su paso (una inserción en órbita, por ejemplo), ${details.length} archivos cortos, con pasos de ${range} minutos, toman el relevo durante unas horas.`,
+          'pt-BR': ` Onde uma trajetória muda rápido demais para o seu passo (uma inserção em órbita, por exemplo), ${details.length} arquivos curtos, com passos de ${range} minutos, assumem por algumas horas.`,
+        };
+  const text: DocText = {
+    en: ` While a spacecraft orbits a planet or the Moon, a second file takes over: its position relative to that body, every ${finest} to ${coarsest}, propagated around it (its gravity, and its flattening where it is published) between samples. This is the case for ${all}. The ${manoeuvres} manoeuvres of these periods are read in a finer sampling of the trajectory and propagated from one side only.`,
+    fr: ` Pendant qu’une sonde tourne autour d’une planète ou de la Lune, un second fichier prend la main : sa position relative à ce corps, toutes les ${finest} à ${coarsest}, propagée autour de lui (sa gravité, et son aplatissement quand il est publié) entre deux échantillons. C’est le cas de ${all}. Les ${manoeuvres} manœuvres de ces périodes sont lues dans un échantillonnage plus fin de la trajectoire et propagées d’un seul côté.`,
+    es: ` Mientras una sonda orbita un planeta o la Luna, toma el relevo un segundo archivo: su posición relativa a ese cuerpo, cada ${finest} a ${coarsest}, propagada a su alrededor (su gravedad, y su achatamiento cuando está publicado) entre dos muestras. Es el caso de ${all}. Las ${manoeuvres} maniobras de esos periodos se leen en un muestreo más fino de la trayectoria y se propagan desde un solo lado.`,
+    'pt-BR': ` Enquanto uma sonda orbita um planeta ou a Lua, um segundo arquivo assume: a sua posição relativa a esse corpo, a cada ${finest} a ${coarsest}, propagada ao redor dele (a sua gravidade, e o seu achatamento quando publicado) entre duas amostras. É o caso de ${all}. As ${manoeuvres} manobras desses períodos são lidas numa amostragem mais fina da trajetória e propagadas de um só lado.`,
+  };
+  return text[locale] + smooth[locale] + detail[locale];
 }
 
 /**
@@ -628,66 +688,12 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
     locale
   );
   const segmentText =
-    segments
-      .map(([, e]) => {
-        const who = escapeHtml(name(e.segmentOf!, locale));
-        const around = escapeHtml(name(e.center!, locale));
-        const n = e.impulses?.length ?? 0;
-        // L'aplatissement de la planète, quand le manifeste le publie (ligne 45.10, pas 2).
-        const flat = manifest.bodies[e.center!]?.oblateness !== undefined;
-        // Le pas en mots (« 12 heures », « 3 heures ») : « 0,125 jour » ne se lit pas.
-        const step = (l: DocLocale): string =>
-          stepWords(Math.round(e.stepDays * 1440), l);
-        // Ses DÉTAILS : quelques heures au pas de quelques minutes, là où la trajectoire change
-        // trop vite pour son pas (une mise en orbite, des manœuvres rapprochées).
-        const own = allBinaries
-          .filter(
-            ([, d]) =>
-              d.detail && d.segmentOf === e.segmentOf && d.center === e.center
-          )
-          .map(([, d]) => Math.round(d.stepDays * 1440));
-        const k = own.length;
-        // Aucune poussée déclarée ne veut pas dire aucune poussée : le pas tient la borne du plan
-        // sans les séparer (Europa Clipper freine six heures à Jupiter, 2026-12-24).
-        const burns = (l: DocLocale): string =>
-          n === 0
-            ? {
-                en: `without separating its manoeuvres: that step keeps the gap under ${exact(FLYBY_PLAN.segmentShare * 100, l)} % of the distance even across them`,
-                fr: `sans séparer ses manœuvres : ce pas garde l’écart sous ${exact(FLYBY_PLAN.segmentShare * 100, l)} % de la distance même quand elles ont lieu`,
-                es: `sin separar sus maniobras: ese paso mantiene la diferencia por debajo del ${exact(FLYBY_PLAN.segmentShare * 100, l)} % de la distancia incluso durante ellas`,
-                'pt-BR': `sem separar as suas manobras: esse passo mantém a diferença abaixo de ${exact(FLYBY_PLAN.segmentShare * 100, l)} % da distância mesmo durante elas`,
-              }[l]
-            : {
-                en: `with the ${n} manoeuvre${n === 1 ? '' : 's'} of that period read in a finer sampling of the trajectory and propagated from one side only`,
-                fr: `avec ${n === 1 ? 'la manœuvre' : `les ${n} manœuvres`} de cette période, lue${n === 1 ? '' : 's'} dans un échantillonnage plus fin de la trajectoire et propagée${n === 1 ? '' : 's'} d’un seul côté`,
-                es: `con ${n === 1 ? 'la maniobra' : `las ${n} maniobras`} de ese periodo, leída${n === 1 ? '' : 's'} en un muestreo más fino de la trayectoria y propagada${n === 1 ? '' : 's'} desde un solo lado`,
-                'pt-BR': `com ${n === 1 ? 'a manobra' : `as ${n} manobras`} desse período, lida${n === 1 ? '' : 's'} numa amostragem mais fina da trajetória e propagada${n === 1 ? '' : 's'} de um só lado`,
-              }[l];
-        const range =
-          k === 0
-            ? ''
-            : Math.min(...own) === Math.max(...own)
-              ? `${Math.min(...own)}`
-              : `${Math.min(...own)} ${L({ en: 'to', fr: 'à', es: 'a', 'pt-BR': 'a' })} ${Math.max(...own)}`;
-        const detail =
-          k === 0
-            ? ''
-            : L({
-                en: ` Where the trajectory changes too fast for that step (the orbit insertion, for example), ${k === 1 ? 'a short file' : `${k} short files`}, at a step of ${range} minute${range === '1' ? '' : 's'}, take${k === 1 ? 's' : ''} over for a few hours.`,
-                fr: ` Là où la trajectoire change trop vite pour ce pas (la mise en orbite, par exemple), ${k === 1 ? 'un fichier court' : `${k} fichiers courts`}, au pas de ${range} minute${range === '1' ? '' : 's'}, ${k === 1 ? 'prend' : 'prennent'} la main pour quelques heures.`,
-                es: ` Donde la trayectoria cambia demasiado rápido para ese paso (la inserción en órbita, por ejemplo), ${k === 1 ? 'un archivo corto' : `${k} archivos cortos`}, con un paso de ${range} minuto${range === '1' ? '' : 's'}, toma${k === 1 ? '' : 'n'} el relevo durante unas horas.`,
-                'pt-BR': ` Onde a trajetória muda rápido demais para esse passo (a inserção em órbita, por exemplo), ${k === 1 ? 'um arquivo curto' : `${k} arquivos curtos`}, com um passo de ${range} minuto${range === '1' ? '' : 's'}, assume${k === 1 ? '' : 'm'} por algumas horas.`,
-              });
-        return (
-          L({
-            en: ` While ${who} orbits ${around}, a second file takes over: its position relative to ${around}, every ${step('en')}, propagated around ${around}${flat ? ' (its gravity and its flattening)' : ''} between samples, ${burns('en')}.`,
-            fr: ` Pendant ${/^[AEIOUÉaeiouéh]/.test(who) ? 'qu’' : 'que '}${who} tourne autour de ${around}, un second fichier prend la main : sa position relative à ${around}, toutes les ${step('fr')}, propagée autour de ${around}${flat ? ' (sa gravité et son aplatissement)' : ''} entre deux échantillons, ${burns('fr')}.`,
-            es: ` Mientras ${who} orbita ${around}, toma el relevo un segundo archivo: su posición relativa a ${around}, cada ${step('es')}, propagada alrededor de ${around}${flat ? ' (su gravedad y su achatamiento)' : ''} entre dos muestras, ${burns('es')}.`,
-            'pt-BR': ` Enquanto ${who} orbita ${around}, um segundo arquivo assume: a sua posição relativa a ${around}, a cada ${step('pt-BR')}, propagada ao redor de ${around}${flat ? ' (a sua gravidade e o seu achatamento)' : ''} entre duas amostras, ${burns('pt-BR')}.`,
-          }) + detail
-        );
-      })
-      .join('') +
+    orbitSegmentText(
+      segments,
+      allBinaries.filter(([, e]) => e.detail && !aroundSmallBody(e)),
+      name,
+      locale
+    ) +
     smallBodyText +
     flybyText +
     approachText;
@@ -696,10 +702,49 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   const stepsOf = (entries: typeof binaries): number[] =>
     [...new Set(entries.map(([, e]) => e.stepDays))].sort((a, b) => a - b);
   const naturalSteps = stepsOf(binaryNatural);
-  const spacecraftSteps = stepsOf(binarySpacecraft);
-  const finestSpacecraft = binarySpacecraft
-    .filter(([, e]) => e.stepDays === spacecraftSteps[0])
-    .map(([n]) => n);
+  const listNames = (names: readonly string[]): string =>
+    new Intl.ListFormat(INTL_LOCALE[locale], { type: 'conjunction' }).format(
+      names.map((n) => escapeHtml(name(n, locale)))
+    );
+  // Le pas de chaque sonde, LU au manifeste : le plus courant se dit « pour les N autres », les autres nomment leurs sondes
+  // (dix minutes pour un vol de neuf jours, quatre jours pour une croisière d'un siècle).
+  const dayWords = (step: number): string => {
+    if (step < 1) return stepWords(Math.round(step * 1440), locale);
+    const n = exact(step, locale);
+    return L({
+      en: `${n} day${step === 1 ? '' : 's'}`,
+      fr: `${n} jour${step === 1 ? '' : 's'}`,
+      es: `${n} día${step === 1 ? '' : 's'}`,
+      'pt-BR': `${n} dia${step === 1 ? '' : 's'}`,
+    });
+  };
+  const craftOfStep = stepsOf(binarySpacecraft).map((step) => ({
+    step,
+    names: binarySpacecraft
+      .filter(([, e]) => e.stepDays === step)
+      .map(([n]) => n),
+  }));
+  const usualStep = craftOfStep.reduce((a, b) =>
+    b.names.length > a.names.length ? b : a
+  );
+  const craftStepText = [
+    ...craftOfStep
+      .filter((group) => group !== usualStep)
+      .map(({ step, names }) =>
+        L({
+          en: `${dayWords(step)} for ${listNames(names)}`,
+          fr: `${dayWords(step)} pour ${listNames(names)}`,
+          es: `${dayWords(step)} para ${listNames(names)}`,
+          'pt-BR': `${dayWords(step)} para ${listNames(names)}`,
+        })
+      ),
+    L({
+      en: `${dayWords(usualStep.step)} for the other ${usualStep.names.length}`,
+      fr: `${dayWords(usualStep.step)} pour les ${usualStep.names.length} autres`,
+      es: `${dayWords(usualStep.step)} para las otras ${usualStep.names.length}`,
+      'pt-BR': `${dayWords(usualStep.step)} para as outras ${usualStep.names.length}`,
+    }),
+  ].join(locale === 'fr' ? ' ; ' : '; ');
   const binaryInterstellar = binaries.filter(([n]) => interstellarNames.has(n));
   // « 1 jour pour 1I/ʻOumuamua, 4 jours pour 2I/Borisov et 3I/ATLAS » : LU au manifeste.
   const interstellarStepText = stepsOf(binaryInterstellar)
@@ -719,8 +764,6 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
       });
     })
     .join(', ');
-  const listNames = (names: readonly string[]): string =>
-    names.map((n) => escapeHtml(name(n, locale))).join(', ');
   // « 4, 8, 16 ou 64 » : depuis le lot 11 les pas des fichiers naturels sont quatre, et une
   // jonction par « ou » seul écrivait « 4 ou 8 ou 16 ou 64 ».
   const days = (values: readonly number[]): string => {
@@ -1081,10 +1124,10 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
           es: `<strong>Una elipse ajustada a posiciones publicadas</strong>, para las lunas de planetas enanos y asteroides que Horizons no ofrece, ofrece solo durante treinta años o sitúa mal. Cada luna, con la diferencia media entre su elipse y esas posiciones: ${publishedMoonsText('es')}. Las elipses de las lunas de Haumea giran lentamente; las demás son fijas. Horizons sí ofrece Weywot, pero a partir de observaciones de 2006 a 2011: esa órbita está a ${weywotByHorizons} km de media de las posiciones observadas hasta 2025. MK2, la luna de Makemake, se midió por última vez en 2019: su lugar actual solo se conoce con un margen de una vigésima de vuelta, aproximadamente. Dos órbitas, una imagen especular de la otra, concuerdan con las medidas de MK2 y de Xiangliu, la luna de Gonggong: la escena dibuja la mejor. La tabla impresa de las posiciones de Queta, la luna del asteroide Euríbates, ha perdido tres signos menos: aquí están restablecidos, y las diferencias que el artículo imprime al lado lo confirman. No se ha publicado ninguna posición de Selam, la luna del asteroide Dinkinesh: se sitúa por la hora de sus eclipses, que Lucy siguió durante cuatro días en noviembre de 2023 (Levison et al. 2024). Es correcto con un margen de ${selamMargin('es')} km en ese momento, y su lugar actual en su órbita no se conoce. Dáctilo, la luna del asteroide Ida, tampoco tiene una posición publicada: Galaxy la midió en ${dactyl.photos} fotos que la Galileo tomó el 28 de agosto de 1993. Es correcto con un margen de ${exact(dactyl.meanKm, 'es')} km ese día; su órbita depende de la masa de Ida, así que su lugar en otra fecha no se conoce. Estas lunas no están en las tablas siguientes, que comparan con Horizons.`,
           'pt-BR': `<strong>Uma elipse ajustada a posições publicadas</strong>, para as luas de planetas anões e asteroides que a Horizons não oferece, oferece só por trinta anos ou posiciona mal. Cada lua, com a diferença média entre a sua elipse e essas posições: ${publishedMoonsText('pt-BR')}. As elipses das luas de Haumea giram lentamente; as outras são fixas. A Horizons oferece Weywot, mas a partir de observações de 2006 a 2011: essa órbita fica a ${weywotByHorizons} km em média das posições observadas até 2025. MK2, a lua de Makemake, foi medida pela última vez em 2019: o seu lugar atual só é conhecido com margem de cerca de um vigésimo de volta. Duas órbitas, uma imagem espelhada da outra, combinam com as medidas de MK2 e de Xiangliu, a lua de Gonggong: a cena desenha a melhor. A tabela impressa das posições de Queta, a lua do asteroide Eurybates, perdeu três sinais de menos: eles estão restabelecidos aqui, e as diferenças que o artigo imprime ao lado o confirmam. Nenhuma posição de Selam, a lua do asteroide Dinkinesh, foi publicada: ela é posicionada pela hora dos seus eclipses, que a Lucy acompanhou por quatro dias em novembro de 2023 (Levison et al. 2024). Isso é correto com margem de ${selamMargin('pt-BR')} km naquele momento, e o seu lugar atual na órbita não é conhecido. Dáctilo, a lua do asteroide Ida, também não tem posição publicada: a Galaxy a mediu em ${dactyl.photos} fotos que a Galileo fez em 28 de agosto de 1993. Isso é correto com margem de ${exact(dactyl.meanKm, 'pt-BR')} km naquele dia; a sua órbita depende da massa de Ida, por isso o seu lugar em outra data não é conhecido. Estas luas não estão nas tabelas abaixo, que comparam com a Horizons.`,
         })}</li></ol><p>${L({
-          en: `The ${binarySpacecraft.length} spacecraft and the ${INTERSTELLAR_OBJECTS.length} interstellar objects follow their own rule. A spacecraft is positioned only by its Horizons file, sampled at a step of ${days(spacecraftSteps)} days (${exact(spacecraftSteps[0]!, locale)} for: ${listNames(finestSpacecraft)}), and is not drawn outside the file’s coverage.${segmentText} Its path, shown on request in the Orbit column of the display settings, is drawn through these same positions: its route outside the periods it orbits a body and, while it orbits one, its current revolution relative to that body. An interstellar object is positioned by its own Horizons file, the JPL solution with its non-gravitational accelerations, sampled at a step of ${interstellarStepText}, and drawn only within ±${INTERSTELLAR_WINDOW_YEARS} years of perihelion; its hyperbolic elements are only the fallback until that file arrives.`,
-          fr: `Les ${binarySpacecraft.length} sondes et les ${INTERSTELLAR_OBJECTS.length} objets interstellaires suivent leur propre règle. Une sonde est positionnée uniquement par son fichier Horizons, échantillonné à un pas de ${days(spacecraftSteps)} jours (${exact(spacecraftSteps[0]!, locale)} jour pour : ${listNames(finestSpacecraft)}), et n’est pas dessinée hors de la couverture de ce fichier.${segmentText} Sa trajectoire, affichée sur demande dans la colonne Orbite des réglages d’affichage, passe par ces mêmes positions : sa route hors des périodes où elle tourne autour d’un corps et, pendant qu’elle tourne autour de l’un d’eux, sa révolution en cours relative à ce corps. Un objet interstellaire est positionné par son propre fichier Horizons, la solution de JPL avec ses accélérations non gravitationnelles, échantillonné au pas de ${interstellarStepText}, et dessiné seulement à ±${INTERSTELLAR_WINDOW_YEARS} ans de son périhélie ; ses éléments hyperboliques ne sont que le repli tant que ce fichier n’est pas arrivé.`,
-          es: `Las ${binarySpacecraft.length} sondas y los ${INTERSTELLAR_OBJECTS.length} objetos interestelares siguen su propia regla. Una sonda se sitúa únicamente por su archivo Horizons, muestreado con un paso de ${days(spacecraftSteps)} días (${exact(spacecraftSteps[0]!, locale)} para: ${listNames(finestSpacecraft)}), y no se dibuja fuera de la cobertura del archivo.${segmentText} Su trayectoria, mostrada a petición en la columna Órbita de los ajustes de visualización, pasa por esas mismas posiciones: su ruta fuera de los periodos en que orbita un cuerpo y, mientras orbita uno, su revolución en curso relativa a ese cuerpo. Un objeto interestelar se sitúa por su propio archivo Horizons, la solución del JPL con sus aceleraciones no gravitacionales, muestreado con un paso de ${interstellarStepText}, y solo se dibuja dentro de ±${INTERSTELLAR_WINDOW_YEARS} años del perihelio; sus elementos hiperbólicos solo son el respaldo mientras ese archivo no llega.`,
-          'pt-BR': `As ${binarySpacecraft.length} sondas e os ${INTERSTELLAR_OBJECTS.length} objetos interestelares seguem a sua própria regra. Uma sonda é posicionada unicamente pelo seu arquivo Horizons, amostrado com um passo de ${days(spacecraftSteps)} dias (${exact(spacecraftSteps[0]!, locale)} para: ${listNames(finestSpacecraft)}), e não é desenhada fora da cobertura do arquivo.${segmentText} A sua trajetória, mostrada sob pedido na coluna Órbita dos ajustes de exibição, passa por essas mesmas posições: a sua rota fora dos períodos em que orbita um corpo e, enquanto orbita um, a sua revolução em curso relativa a esse corpo. Um objeto interestelar é posicionado pelo seu próprio arquivo Horizons, a solução do JPL com as suas acelerações não gravitacionais, amostrado com um passo de ${interstellarStepText}, e desenhado somente dentro de ±${INTERSTELLAR_WINDOW_YEARS} anos do periélio; os seus elementos hiperbólicos são só a reserva enquanto esse arquivo não chega.`,
+          en: `The ${binarySpacecraft.length} spacecraft and the ${INTERSTELLAR_OBJECTS.length} interstellar objects follow their own rule. A spacecraft is positioned only by its Horizons file, sampled at a fixed step (${craftStepText}), and is not drawn outside the file’s coverage.${segmentText} Its path, shown on request in the Orbit column of the display settings, is drawn through these same positions: its route outside the periods it orbits a body and, while it orbits one, its current revolution relative to that body. An interstellar object is positioned by its own Horizons file, the JPL solution with its non-gravitational accelerations, sampled at a step of ${interstellarStepText}, and drawn only within ±${INTERSTELLAR_WINDOW_YEARS} years of perihelion; its hyperbolic elements are only the fallback until that file arrives.`,
+          fr: `Les ${binarySpacecraft.length} sondes et les ${INTERSTELLAR_OBJECTS.length} objets interstellaires suivent leur propre règle. Une sonde est positionnée uniquement par son fichier Horizons, échantillonné à un pas fixe (${craftStepText}), et n’est pas dessinée hors de la couverture de ce fichier.${segmentText} Sa trajectoire, affichée sur demande dans la colonne Orbite des réglages d’affichage, passe par ces mêmes positions : sa route hors des périodes où elle tourne autour d’un corps et, pendant qu’elle tourne autour de l’un d’eux, sa révolution en cours relative à ce corps. Un objet interstellaire est positionné par son propre fichier Horizons, la solution de JPL avec ses accélérations non gravitationnelles, échantillonné au pas de ${interstellarStepText}, et dessiné seulement à ±${INTERSTELLAR_WINDOW_YEARS} ans de son périhélie ; ses éléments hyperboliques ne sont que le repli tant que ce fichier n’est pas arrivé.`,
+          es: `Las ${binarySpacecraft.length} sondas y los ${INTERSTELLAR_OBJECTS.length} objetos interestelares siguen su propia regla. Una sonda se sitúa únicamente por su archivo Horizons, muestreado con un paso fijo (${craftStepText}), y no se dibuja fuera de la cobertura del archivo.${segmentText} Su trayectoria, mostrada a petición en la columna Órbita de los ajustes de visualización, pasa por esas mismas posiciones: su ruta fuera de los periodos en que orbita un cuerpo y, mientras orbita uno, su revolución en curso relativa a ese cuerpo. Un objeto interestelar se sitúa por su propio archivo Horizons, la solución del JPL con sus aceleraciones no gravitacionales, muestreado con un paso de ${interstellarStepText}, y solo se dibuja dentro de ±${INTERSTELLAR_WINDOW_YEARS} años del perihelio; sus elementos hiperbólicos solo son el respaldo mientras ese archivo no llega.`,
+          'pt-BR': `As ${binarySpacecraft.length} sondas e os ${INTERSTELLAR_OBJECTS.length} objetos interestelares seguem a sua própria regra. Uma sonda é posicionada unicamente pelo seu arquivo Horizons, amostrado com um passo fixo (${craftStepText}), e não é desenhada fora da cobertura do arquivo.${segmentText} A sua trajetória, mostrada sob pedido na coluna Órbita dos ajustes de exibição, passa por essas mesmas posições: a sua rota fora dos períodos em que orbita um corpo e, enquanto orbita um, a sua revolução em curso relativa a esse corpo. Um objeto interestelar é posicionado pelo seu próprio arquivo Horizons, a solução do JPL com as suas acelerações não gravitacionais, amostrado com um passo de ${interstellarStepText}, e desenhado somente dentro de ±${INTERSTELLAR_WINDOW_YEARS} anos do periélio; os seus elementos hiperbólicos são só a reserva enquanto esse arquivo não chega.`,
         })}</p>`
     )
   );

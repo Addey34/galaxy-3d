@@ -45,6 +45,13 @@
       "citation": "Horizons -1023: \"Mass to the Moon : 24,000 kg\""
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2022-11-16T09:00:00Z",
+      "to": "2022-12-11T17:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

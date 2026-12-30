@@ -45,6 +45,18 @@
       "citation": "Horizons -155: \"Mass : 678 kg\""
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2022-08-07T00:00:00Z",
+      "to": "2022-12-03T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2022-12-04T00:00:00Z",
+      "to": "2027-06-30T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

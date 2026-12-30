@@ -76,6 +76,46 @@ describe('placement des objets d’instrument', () => {
     );
   });
 
+  it('autour de la LUNE, se pose près de la Lune dessinée, elle-même posée autour de la Terre', () => {
+    const earth = CELESTIAL_CONFIG.bodies.earth!;
+    const moon = earth.satellites!.moon!;
+    const earthAU = new THREE.Vector3(1, 0, 0);
+    const moonAU = earthAU.clone().add(new THREE.Vector3(0, 0, 0.00257));
+    const date = new Date('2026-12-30T00:00:00Z');
+    const place = spacecraftPlacer(
+      [
+        {
+          name: 'lro',
+          satelliteOf: [
+            { body: 'moon', fromMs: 0, toMs: Date.parse('2030-01-01') },
+          ],
+        },
+      ],
+      CELESTIAL_CONFIG.bodies,
+      (name) => (name === 'moon' ? moonAU : name === 'earth' ? earthAU : null)
+    );
+    const offset = new THREE.Vector3(1.3e-5, 0, 0);
+    const at = (morph: number) =>
+      place(
+        new THREE.Vector3(),
+        'lro',
+        moonAU.clone().add(offset),
+        date,
+        morph
+      );
+    const drawnMoon = scaleToScene(new THREE.Vector3(), 1, 0, 0, 0).add(
+      new THREE.Vector3(0, 0, educationalSatelliteDistance(earth, 0.00257))
+    );
+    expect(at(0).distanceTo(drawnMoon)).toBeCloseTo(
+      educationalSatelliteDistance(moon, offset.length()),
+      10
+    );
+    // En Explo, la vraie position, comme partout.
+    expect(
+      at(1).distanceTo(moonAU.clone().add(offset).multiplyScalar(SQRT_K))
+    ).toBeLessThan(1e-9);
+  });
+
   it('le placeur des sondes applique la phase déclarée, et elle seule', () => {
     const phase = { body: 'jupiter', fromMs: 0, toMs: 1000 };
     const place = spacecraftPlacer(

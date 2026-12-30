@@ -45,6 +45,13 @@
       "citation": "Horizons -139479: \"Total launch mass 2029 kg\""
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2013-12-21T00:00:00Z",
+      "to": "2025-02-03T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

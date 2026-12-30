@@ -88,6 +88,13 @@ const GROUND = [
   },
 ];
 
+/**
+ * Atterrissages dont Horizons sert une PRÉVISION, lu dans son en-tête le 2026-12-30. Perseverance : fichier `edl-landed.v0.1`, page révisée le
+ * jour de l'atterrissage et disant encore « in flight ». Il pose le rover à 18,57° N, 77,68° E, une quinzaine de kilomètres à côté du site
+ * atteint, et deux minutes trop tôt. Curiosity et InSight, eux, ont la reconstitution d'après l'atterrissage.
+ */
+const FORECAST_LANDINGS = new Set(['perseverance/mars']);
+
 const argv = process.argv.slice(2);
 const OFFLINE = argv.includes('--offline');
 const CHECK = argv.includes('--check');
@@ -148,7 +155,9 @@ function largestRadiusKm(id) {
 /** Période de rotation de la fiche, en heures (`null` si elle n'en publie pas). */
 const rotationHours = (id) => {
   const value = fiche(id).facts?.rotationPeriod?.value;
-  return typeof value === 'number' ? value : null;
+  // Une planète porte sa période dans ses éléments (`$rotationHours`), un petit corps dans son fait.
+  const hours = value ?? fiche(id).config?.rotationSpeed?.$rotationHours;
+  return typeof hours === 'number' ? Math.abs(hours) : null;
 };
 
 const { relative } = horizonsRelative({
@@ -207,7 +216,14 @@ function firstRest(rows) {
 
 async function restOn(probe, body, enc, largest) {
   const fromMs = Date.parse(enc.from);
-  const toMs = Date.parse(enc.to);
+  // Un atterrissage : la rencontre du plan peut se fermer AVANT le sol (Curiosity, trois minutes), son segment va jusqu'à la fin du fichier.
+  const toMs =
+    enc.segment?.kind === 'flyby'
+      ? Math.max(
+          Date.parse(enc.to),
+          Date.parse(`${enc.segment.to.replace(' ', 'T')}:00Z`) - 2 * MINUTE
+        )
+      : Date.parse(enc.to);
   const closest = Date.parse(enc.closestAt);
   // La minute : deux jours avant le plus proche du plan, plus tôt si la sonde y est déjà posée
   // (au repos, le « plus proche » du plan tombe n'importe où dans la pose).
@@ -464,6 +480,10 @@ for (const enc of plan.encounters) {
       excluded.push({ probe, body, reason: 'unresolved' });
     continue;
   }
+  if (FORECAST_LANDINGS.has(`${probe}/${body}`)) {
+    excluded.push({ probe, body, reason: 'forecast' });
+    continue;
+  }
   const largest = largestRadiusKm(body);
   if (largest === null) throw new Error(`aucun rayon pour ${body}`);
   if (enc.closestKm > 2 * largest) continue;
@@ -484,7 +504,7 @@ excluded.sort((a, b) =>
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI) ; `impact`, la sonde passe en une seconde de sa vitesse d’approche (`speedKmS`) à l’immobilité sur le corps (`distanceKm`) ; `ground`, la sonde passe à pleine vitesse sous l’ellipsoïde de référence d’une planète rocheuse, sur une trajectoire livrée AVANT l’événement (`predictedOn`), en regard de l’impact publié ensuite (`published`). Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage, `null` quand l’arc servi ne ralentit pas dans l’atmosphère. `excluded` : unresolved, trajectoire servie non résolue près du corps.',
+      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI) ; `impact`, la sonde passe en une seconde de sa vitesse d’approche (`speedKmS`) à l’immobilité sur le corps (`distanceKm`) ; `ground`, la sonde passe à pleine vitesse sous l’ellipsoïde de référence d’une planète rocheuse, sur une trajectoire livrée AVANT l’événement (`predictedOn`), en regard de l’impact publié ensuite (`published`). Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage, `null` quand l’arc servi ne ralentit pas dans l’atmosphère. `excluded` : unresolved, trajectoire servie non résolue près du corps ; forecast, Horizons y sert une prévision d’avant l’atterrissage.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; rayons et pôles du noyau PCK de l’UAI (relevé des faits) ; périodes de rotation des fiches de Galaxy',
     contacts,

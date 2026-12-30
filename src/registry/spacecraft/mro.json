@@ -45,6 +45,13 @@
       "citation": "Horizons -74: \"launch weight= 2180 kg\""
     }
   },
+  "satelliteOf": [
+    {
+      "body": "mars",
+      "from": "2006-03-11T00:00:00Z",
+      "to": "2027-05-06T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

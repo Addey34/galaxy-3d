@@ -48,6 +48,18 @@
       }
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2009-06-19T00:00:00Z",
+      "to": "2009-06-23T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2009-06-24T00:00:00Z",
+      "to": "2028-06-11T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

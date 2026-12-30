@@ -20,6 +20,28 @@
       "kind": "jumpToMissionEvent",
       "craft": "juice",
       "event": "flyby",
+      "body": "moon",
+      "occurrence": 1
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "juice",
+      "distanceRadii": 1.9
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "19 August 2024, 21:14:55 UTC. JUICE, launched on 14 April 2023 to study Ganymede, Europa and Callisto, passes 2,490 km from the centre of the Moon, at 4.15 km/s, on the Horizons trajectory. The Moon bends its path just before the Earth does.",
+        "fr": "19 août 2024, 21:14:55 UTC. JUICE, lancée le 14 avril 2023 pour étudier Ganymède, Europe et Callisto, passe à 2 490 km du centre de la Lune, à 4,15 km/s, sur la trajectoire d’Horizons. La Lune courbe sa route juste avant la Terre.",
+        "es": "19 de agosto de 2024, 21:14:55 UTC. JUICE, lanzada el 14 de abril de 2023 para estudiar Ganímedes, Europa y Calisto, pasa a 2 490 km del centro de la Luna, a 4,15 km/s, en la trayectoria de Horizons. La Luna curva su ruta justo antes que la Tierra.",
+        "pt-BR": "19 de agosto de 2024, 21:14:55 UTC. A JUICE, lançada em 14 de abril de 2023 para estudar Ganímedes, Europa e Calisto, passa a 2.490 km do centro da Lua, a 4,15 km/s, na trajetória do Horizons. A Lua curva a sua rota logo antes da Terra."
+      }
+    },
+    {
+      "kind": "jumpToMissionEvent",
+      "craft": "juice",
+      "event": "flyby",
       "body": "earth",
       "occurrence": 1
     },
@@ -32,10 +54,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "20 August 2024, 21:56:14 UTC. JUICE, launched on 14 April 2023 to study Ganymede, Europa and Callisto, passes 13,210 km from the centre of the Earth, at 8.44 km/s, on the Horizons trajectory. It heads for Jupiter by gravity assists, not by a direct burn: the list derived from Horizons holds 4 of them.",
-        "fr": "20 août 2024, 21:56:14 UTC. JUICE, lancée le 14 avril 2023 pour étudier Ganymède, Europe et Callisto, passe à 13 210 km du centre de la Terre, à 8,44 km/s, sur la trajectoire d’Horizons. Elle gagne Jupiter par assistances gravitationnelles, pas par une poussée directe : la liste dérivée d’Horizons en compte 4.",
-        "es": "20 de agosto de 2024, 21:56:14 UTC. JUICE, lanzada el 14 de abril de 2023 para estudiar Ganímedes, Europa y Calisto, pasa a 13 210 km del centro de la Tierra, a 8,44 km/s, en la trayectoria de Horizons. Se dirige a Júpiter mediante asistencias gravitatorias, no con un impulso directo: la lista derivada de Horizons recoge 4.",
-        "pt-BR": "20 de agosto de 2024, 21:56:14 UTC. A JUICE, lançada em 14 de abril de 2023 para estudar Ganímedes, Europa e Calisto, passa a 13 210 km do centro da Terra, a 8,44 km/s, na trajetória do Horizons. Segue para Júpiter por assistências gravitacionais, não por uma queima direta: a lista derivada do Horizons traz 4."
+        "en": "20 August 2024, 21:56:14 UTC. A day after the Moon, JUICE passes 13,210 km from the centre of the Earth, at 8.44 km/s. It heads for Jupiter by gravity assists, not by a direct burn: the list derived from Horizons holds 6 flybys, two of them of the Moon.",
+        "fr": "20 août 2024, 21:56:14 UTC. Un jour après la Lune, JUICE passe à 13 210 km du centre de la Terre, à 8,44 km/s. Elle gagne Jupiter par assistances gravitationnelles, pas par une poussée directe : la liste dérivée d’Horizons compte 6 survols, dont deux de la Lune.",
+        "es": "20 de agosto de 2024, 21:56:14 UTC. Un día después de la Luna, JUICE pasa a 13 210 km del centro de la Tierra, a 8,44 km/s. Se dirige a Júpiter mediante asistencias gravitatorias, no con un impulso directo: la lista derivada de Horizons recoge 6 sobrevuelos, dos de ellos de la Luna.",
+        "pt-BR": "20 de agosto de 2024, 21:56:14 UTC. Um dia depois da Lua, a JUICE passa a 13 210 km do centro da Terra, a 8,44 km/s. Segue para Júpiter por assistências gravitacionais, não por uma queima direta: a lista derivada do Horizons traz 6 sobrevoos, dois deles da Lua."
       }
     },
     {

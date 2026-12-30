@@ -119,7 +119,8 @@ function windowedService(
   for (const [segment, entry] of Object.entries(horizonsManifest.bodies)) {
     if ((entry as { segmentOf?: string }).segmentOf !== name) continue;
     const segmentWindow = planBodyWindow(gridOf(segment), { date: SCENE_DATE });
-    const center = entry.center!;
+    // La Lune n'a pas de fichier : c'est celui de la Terre qui la porte (`core/moonCentre.ts`).
+    const center = entry.center === 'moon' ? 'earth' : entry.center!;
     const centerWindow = planBodyWindow(gridOf(center), { date: SCENE_DATE });
     if (!segmentWindow || !centerWindow) continue;
     loaded.set(segment, loadWindow(segment, segmentWindow));
@@ -600,7 +601,8 @@ describe('ce que la première vue coûte réellement', () => {
     // 71 526 576 avec Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour : quatre fichiers au pas d'un jour et
     // quarante-sept segments, dont NEAR un an autour d'Éros au pas d'une heure, 1 765 008 octets).
     // 71 529 504 avec le passage d'Apophis près de la Terre (2026-12-25, 2 928 o).
-    expect(shipped).toBe(71_529_504);
+    // 71 530 080 avec quatre passages près de la Lune (2026-12-30 : JUICE deux fois, Lucy, Stardust, 576 octets).
+    expect(shipped).toBe(71_530_080);
     // 62 au lot 17, plus les 23 cibles de missions du 2026-10-04 et leurs deux satellites : une
     // requête par corps ; 90 avec les trois objets interstellaires (2026-10-08), couverts à
     // cette date ; 93 avec les trois sondes de l'ESA (2026-10-09), couvertes elles aussi.

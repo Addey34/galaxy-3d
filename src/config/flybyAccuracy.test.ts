@@ -38,7 +38,8 @@ function worstShare(
   for (const { date, km } of reference) {
     const when = new Date(date);
     const served = service.getHeliocentricAU(probe, when);
-    const drawn = service.getHeliocentricAU(planet, when);
+    // La Lune n'a pas de position héliocentrique à elle : la Terre dessinée, plus la Lune autour d'elle.
+    const drawn = service.getCentreAU(planet, when);
     if (!served || !drawn)
       throw new Error(`${probe} ${date} : position absente`);
     const truth = eclipticToScene(

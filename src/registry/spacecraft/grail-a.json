@@ -46,6 +46,18 @@
       "citation": "NSSDCA/COSPAR 2011-046A"
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2011-09-13T00:00:00Z",
+      "to": "2011-12-30T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2011-12-31T00:00:00Z",
+      "to": "2012-12-17T22:20:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

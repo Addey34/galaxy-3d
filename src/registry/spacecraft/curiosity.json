@@ -42,9 +42,9 @@
       "published": false,
       "reason": {
         "en": "The NSSDCA page says only “over 750 kg” for the rover, and the JPL Horizons header gives no mass for it, so none is shown.",
-        "fr": "La page du NSSDCA dit seulement « over 750 kg » (plus de 750 kg) pour le rover, et l’en-tête de JPL Horizons n’en donne pas : aucune masse n’est donc affichée.",
-        "es": "La página del NSSDCA solo dice «over 750 kg» (más de 750 kg) para el róver, y la cabecera de JPL Horizons no da ninguna: por eso no se muestra ninguna masa.",
-        "pt-BR": "A página do NSSDCA diz apenas «over 750 kg» (mais de 750 kg) para o rover, e o cabeçalho do JPL Horizons não dá nenhuma: por isso nenhuma massa é exibida."
+        "fr": "La page du NSSDCA dit seulement « over 750 kg » (« plus de ») pour le rover, et l’en-tête de JPL Horizons n’en donne pas : aucune masse n’est donc affichée.",
+        "es": "La página del NSSDCA solo dice «over 750 kg» («más de») para el róver, y la cabecera de JPL Horizons no da ninguna: por eso no se muestra ninguna masa.",
+        "pt-BR": "A página do NSSDCA diz apenas «over 750 kg» («mais de») para o rover, e o cabeçalho do JPL Horizons não dá nenhuma: por isso nenhuma massa é exibida."
       }
     }
   },

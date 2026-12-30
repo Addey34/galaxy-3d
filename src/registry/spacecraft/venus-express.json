@@ -48,6 +48,13 @@
       "citation": "Horizons -248: \"Launch mass : 1270 kg\""
     }
   },
+  "satelliteOf": [
+    {
+      "body": "venus",
+      "from": "2006-04-12T00:00:00Z",
+      "to": "2014-12-31T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [

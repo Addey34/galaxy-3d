@@ -1993,6 +1993,9 @@ export const cardEn = {
   'journal.reason.companion':
     'the craft flies alongside this body without being bound by its gravity',
   'journal.reason.coverage': 'the published trajectory stops before',
+  'journal.reason.passing': 'it is bound there for a few days only',
+  'journal.reason.forecast':
+    'the served trajectory was written before the landing',
   'journal.reason.unresolved': 'the served trajectory does not resolve it',
   'journal.instruments': 'Instruments and investigations',
   'journal.noObservations':

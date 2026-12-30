@@ -61,6 +61,23 @@ export function placeInstrument(
     .add(educ);
 }
 
+/** Le repère d'une sonde satellite de `body` : une planète, un petit corps, ou une lune portée par sa planète. */
+export function satelliteFrame(
+  bodies: Readonly<Record<string, CelestialBodyConfig>>,
+  body: string,
+  parentAt: (name: string, date: Date) => THREE.Vector3 | null,
+  date: Date
+): SatelliteFrame | null {
+  const planet = bodies[body]
+    ? undefined
+    : Object.keys(bodies).find((id) => bodies[id]!.satellites?.[body]);
+  const parent = planet ? bodies[planet]!.satellites![body] : bodies[body];
+  const parentAU = parent && parentAt(body, date);
+  if (!parent || !parentAU) return null;
+  const around = planet && satelliteFrame(bodies, planet, parentAt, date);
+  return { parent, parentHelioAU: parentAU, ...(around ? { around } : {}) };
+}
+
 /** Place un objet d'instrument nommé à `helioAU`, pour une date et un état de morph. */
 export type InstrumentPlacer = (
   out: THREE.Vector3,
@@ -96,16 +113,6 @@ export function spacecraftPlacer(
     cache.set(body, { ms, au });
     return au;
   };
-  const frameOf = (body: string, date: Date): SatelliteFrame | null => {
-    const planet = bodies[body]
-      ? undefined
-      : Object.keys(bodies).find((id) => bodies[id]!.satellites?.[body]);
-    const parent = planet ? bodies[planet]!.satellites![body] : bodies[body];
-    const parentAU = parent && parentAt(body, date);
-    if (!parent || !parentAU) return null;
-    const around = planet ? frameOf(planet, date) : null;
-    return { parent, parentHelioAU: parentAU, ...(around ? { around } : {}) };
-  };
   return (out, name, helioAU, date, morph) => {
     if (phases.size !== missions.length)
       phases = new Map(missions.map((m) => [m.name, m.satelliteOf]));
@@ -113,7 +120,7 @@ export function spacecraftPlacer(
     return placeInstrument(
       out,
       helioAU,
-      body ? frameOf(body, date) : null,
+      body ? satelliteFrame(bodies, body, parentAt, date) : null,
       morph
     );
   };

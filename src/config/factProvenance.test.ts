@@ -2039,7 +2039,9 @@ describe('faits nommés : recopiés de leur source', () => {
       const { facts } = JSON.parse(
         readFileSync(resolve(`src/registry/spacecraft/${name}.json`), 'utf8')
       ) as { facts: Record<string, { published?: false }> };
-      return [...NAME_FACTS].filter((field) => facts[field]?.published === false);
+      return [...NAME_FACTS].filter(
+        (field) => facts[field]?.published === false
+      );
     });
     expect(cases.length + unpublished.length).toBe(
       2 * SPACECRAFT_MISSIONS.length

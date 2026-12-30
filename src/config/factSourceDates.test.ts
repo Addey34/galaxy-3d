@@ -172,6 +172,8 @@ const CARRIED_OVER = [
   'nssdcaMasterCatalog.bepicolombo',
   'nssdcaMasterCatalog.cassini',
   'nssdcaMasterCatalog.hayabusa2',
+  // La page de Cassini, commune aux deux : même identifiant COSPAR.
+  'nssdcaMasterCatalog.huygens',
   'nssdcaMasterCatalog.rosetta',
 ];
 

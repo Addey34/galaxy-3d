@@ -1991,6 +1991,9 @@ export const cardEs: Record<CardMessageKey, string> = {
   'journal.reason.companion':
     'la sonda acompaña a este cuerpo sin estar ligada por su gravedad',
   'journal.reason.coverage': 'la trayectoria publicada se detiene antes',
+  'journal.reason.passing': 'solo queda ligada allí unos días',
+  'journal.reason.forecast':
+    'la trayectoria disponible se escribió antes del aterrizaje',
   'journal.reason.unresolved': 'la trayectoria disponible no lo resuelve',
   'journal.instruments': 'Instrumentos e investigaciones',
   'journal.noObservations':

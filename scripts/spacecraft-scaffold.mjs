@@ -207,7 +207,12 @@ if (process.argv.includes('--no-plan')) process.exit(0);
 const ids = recipe.map(({ id }) => id).join(',');
 for (const argv of [
   ['scripts/measure-flybys.mjs', '--write', '--only', ids],
-  ['scripts/generate-horizons-ephemerides.mjs', '--only', ids],
+  [
+    'scripts/generate-horizons-ephemerides.mjs',
+    '--only',
+    ids,
+    '--with-segments',
+  ],
   ['scripts/measure-flybys.mjs', '--write', '--only', ids],
   ['scripts/derive-spacecraft-phases.mjs'],
   ['scripts/generate-search-index.mjs'],

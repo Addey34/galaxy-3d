@@ -1978,6 +1978,9 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'journal.reason.companion':
     'a sonda acompanha este corpo sem estar ligada pela gravidade dele',
   'journal.reason.coverage': 'a trajetória publicada termina antes',
+  'journal.reason.passing': 'ela só fica ligada ali por alguns dias',
+  'journal.reason.forecast':
+    'a trajetória disponível foi escrita antes do pouso',
   'journal.reason.unresolved': 'a trajetória disponível não o resolve',
   'journal.instruments': 'Instrumentos e investigações',
   'journal.noObservations':

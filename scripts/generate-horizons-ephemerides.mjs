@@ -474,6 +474,14 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 4,
+    // L'année de Deep Impact, l'orbite que la mission a établie (`epoxi_merged`) : la sonde y passe à 500 km, la distance publiée, et non à
+    // 113 km. En 2011 c'est l'inverse, la solution courante qui rend Stardust à 214 km (celle-ci est alors à 97 000 km) : d'où la borne.
+    primary: {
+      target: '1000093',
+      insideJdTdb: 2453555.5,
+      expectedName: '(1000093)',
+      between: ['2005-01-03', '2005-12-31'],
+    },
   },
   {
     name: 'borrelly',
@@ -507,6 +515,8 @@ const BODIES = [
     center: 'sun',
     splitAtSolutionEpoch: true,
     stepDays: 4,
+    // L'orbite de la mission EPOXI, d'un an avant son passage à deux ans après : 694 km, la distance publiée.
+    primary: { target: '1000041', insideJdTdb: 2455504.5 },
   },
   {
     name: 'churyumov-gerasimenko',
@@ -1120,6 +1130,18 @@ const BODIES = [
   },
 ];
 
+// Les sondes amorcées par `scripts/spacecraft-scaffold.mjs`, AVANT les segments, qui cherchent leur sonde ici.
+BODIES.push(
+  ...Object.entries(
+    JSON.parse(
+      await readFile(
+        new URL('./horizons-spacecraft.json', import.meta.url),
+        'utf8'
+      )
+    ).spacecraft
+  ).map(([name, craft]) => ({ name, ...craft }))
+);
+
 /**
  * LES SEGMENTS DE SURVOL (ligne 45.10, 2026-10-11), un par rencontre planétaire qui en a
  * besoin, LUS dans le plan que `pnpm ephemeris:flybys --write` écrit
@@ -1198,16 +1220,7 @@ BODIES.push(
         'utf8'
       )
     ).bodies
-  ).map(([name, body]) => ({ name, ...body })),
-  // Et les sondes, par `scripts/spacecraft-scaffold.mjs`.
-  ...Object.entries(
-    JSON.parse(
-      await readFile(
-        new URL('./horizons-spacecraft.json', import.meta.url),
-        'utf8'
-      )
-    ).spacecraft
-  ).map(([name, craft]) => ({ name, ...craft }))
+  ).map(([name, body]) => ({ name, ...body }))
 );
 
 /**
@@ -1799,6 +1812,10 @@ const only = flybys
   : onlyIndex === -1
     ? null
     : new Set(process.argv[onlyIndex + 1].split(','));
+// `--with-segments` : avec `--only`, les segments planifiés de ces sondes aussi.
+if (only && process.argv.includes('--with-segments'))
+  for (const segment of FLYBY_SEGMENTS)
+    if (only.has(segment.segmentOf)) only.add(segment.name);
 if (only) {
   const manifest = JSON.parse(
     await readFile(resolve(OUTPUT_DIR, 'manifest.json'), 'utf8')

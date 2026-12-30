@@ -46,6 +46,13 @@
       "citation": "NSSDCA/COSPAR 2006-047A"
     }
   },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2006-10-28T00:00:00Z",
+      "to": "2007-01-06T00:00:00Z"
+    }
+  ],
   "coverage": {
     "temporal": {
       "interval": [
