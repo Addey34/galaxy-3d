@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error : script .mjs sans déclaration de types
-import {
-  buildingTiles,
-  compareFiles,
-} from '../../scripts/check-asset-origin.mjs';
+import * as check from '../../scripts/check-asset-origin.mjs';
+
+const { buildingTiles, compareFiles } = check;
 
 describe('garde de l’origine des gros fichiers', () => {
   const local = new Map([
