@@ -660,7 +660,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'craft.presence.fill': 'Luz de lectura (no física)',
   'craft.presence.leave': 'Volver a la vista general',
   'webxr.menu.title': 'Destinos',
-  'webxr.menu.hint': 'Apunte y pulse el gatillo · Agarre izquierdo: cerrar',
+  'webxr.menu.hint': 'Apunte y use gatillo o pellizco · Cerrar: agarre izq.',
   'webxr.tour.next':
     'Gatillo izquierdo: siguiente · Agarre izquierdo: cerrar la visita',
   'webxr.tour.wait': 'La visita continúa sola',
@@ -1608,6 +1608,14 @@ export const cardEs: Record<CardMessageKey, string> = {
   'tr.addr.refused':
     'No se aplicaron la fecha y la hora del enlace: este planeta no tiene una efeméride que se pueda propagar, así que no se conserva ningún instante para él.',
   // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.time.row': 'El tiempo ›',
+  'webxr.time.title': 'El tiempo',
+  'webxr.time.faster': 'Más rápido',
+  'webxr.time.slower': 'Más lento, luego al pasado',
+  'webxr.time.realtime': 'Tiempo real',
+  'webxr.time.paused': 'En pausa',
+  'webxr.menu.return': 'Volver al lugar anterior',
+  'webxr.menu.closeTour': 'Cerrar la visita',
   'webxr.menu.tours': 'Visitas guiadas ›',
   'webxr.menu.toursTitle': 'Visitas guiadas',
   'webxr.menu.toursHint': 'Gatillo: iniciar · (parcial): pasos omitidos',
@@ -1620,8 +1628,9 @@ export const cardEs: Record<CardMessageKey, string> = {
   'ds.backSky': 'Ver en el cielo',
   'ds.reset': 'Recentrar la vista',
   'ds.level.near': 'Cúmulos cercanos (0,5 kpc)',
-  'ds.level.galaxy': 'La Vía Láctea (10 kpc)',
+  'ds.level.galaxy': 'La Vía Láctea (15 kpc)',
   'ds.level.group': 'El Grupo Local (1 Mpc)',
+  'ds.level.virgo': 'Cúmulo de Virgo (20 Mpc)',
   'ds.level.announce': 'Escala: {name}',
   'ds.list': 'Objetos con una distancia publicada',
   'ds.listItem': '{name} · {distance}',
@@ -1674,6 +1683,25 @@ export const cardEs: Record<CardMessageKey, string> = {
   'ds.method.cepheids': 'Estrellas variables cefeidas',
   'ds.method.stellar-orbit':
     'Órbita de una estrella alrededor del agujero negro central',
+  'ds.method.hst-parallax': 'Paralaje medida por el telescopio Hubble',
+  'ds.method.red-giant-tip': 'Extremo de la rama de las gigantes rojas',
+  'ds.method.blue-supergiants':
+    'Supergigantes azules (brillo deducido de su espectro)',
+  'ds.method.surface-brightness-fluctuations':
+    'Fluctuaciones del brillo superficial',
+  'ds.method.maser-disc':
+    'Órbitas de un disco de máseres alrededor del agujero negro central',
+  'ds.of.central-star': 'la estrella central',
+  'ds.of.pulsar': 'el púlsar del centro',
+  'ds.arm.three-kpc': 'Brazo de 3 kpc',
+  'ds.arm.norma': 'Brazo de Norma',
+  'ds.arm.scutum-centaurus': 'Brazo Escudo-Centauro',
+  'ds.arm.sagittarius-carina': 'Brazo Sagitario-Carina',
+  'ds.arm.local': 'Brazo local (Orión)',
+  'ds.arm.perseus': 'Brazo de Perseo',
+  'ds.arm.outer': 'Brazo exterior',
+  'ds.arms.note':
+    'Brazos espirales: líneas ajustadas por los autores a las distancias medidas por radio de {stars} estrellas masivas jóvenes, con el centro a {centre} kpc. La banda es su dispersión (una desviación típica). Solo se dibuja la parte donde se han medido estrellas: la cara opuesta de la Galaxia está vacía por falta de medidas, no por falta de brazos.',
   'ds.of.young-stars': 'las estrellas jóvenes del cúmulo',
   'ds.of.members': 'los miembros del cúmulo',
   'ds.of.cluster': 'el cúmulo',

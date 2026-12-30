@@ -16,3 +16,20 @@
 .ds-visit .sv-visit-paused[hidden] {
   display: none;
 }
+
+.sv-label--arm {
+  color: #a9ccff;
+  font-style: italic;
+}
+.ds-list-level {
+  margin: 8px 0 2px;
+  color: var(--text-secondary, #9fb0c8);
+  font-size: 12px;
+}
+.ds-list-level:first-child {
+  margin-top: 0;
+}
+/* Une soixantaine d'objets : cinq lignes visibles ne suffisaient plus. */
+#deep-space-list {
+  max-height: max(11rem, 38vh);
+}

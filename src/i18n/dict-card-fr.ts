@@ -660,7 +660,8 @@ export const cardFr: Record<CardMessageKey, string> = {
   'craft.presence.fill': 'Éclairage de lecture (non physique)',
   'craft.presence.leave': 'Retour à la vue d’ensemble',
   'webxr.menu.title': 'Destinations',
-  'webxr.menu.hint': 'Visez et appuyez sur la gâchette · Prise gauche : fermer',
+  'webxr.menu.hint':
+    'Visez, puis gâchette ou pincement · Fermer : prise gauche',
   'webxr.tour.next':
     'Gâchette gauche : suivant · Prise gauche : fermer la visite',
   'webxr.tour.wait': 'La visite continue d’elle-même',
@@ -1606,6 +1607,14 @@ export const cardFr: Record<CardMessageKey, string> = {
   'tr.addr.refused':
     'La date et l’heure du lien n’ont pas été appliquées : cette planète n’a pas d’éphéméride propagable, aucun instant n’est donc retenu pour elle.',
   // Entrée d'une visite guidée depuis le casque (GAL-XR-TOUR-ENTRY-001), ajoutées en fin de fichier.
+  'webxr.time.row': 'Le temps ›',
+  'webxr.time.title': 'Le temps',
+  'webxr.time.faster': 'Plus vite',
+  'webxr.time.slower': 'Moins vite, puis vers le passé',
+  'webxr.time.realtime': 'Temps réel',
+  'webxr.time.paused': 'En pause',
+  'webxr.menu.return': 'Revenir à l’endroit précédent',
+  'webxr.menu.closeTour': 'Fermer la visite',
   'webxr.menu.tours': 'Visites guidées ›',
   'webxr.menu.toursTitle': 'Visites guidées',
   'webxr.menu.toursHint': 'Gâchette : lancer · (partiel) : étapes omises',
@@ -1618,8 +1627,9 @@ export const cardFr: Record<CardMessageKey, string> = {
   'ds.backSky': 'Voir dans le ciel',
   'ds.reset': 'Recentrer la vue',
   'ds.level.near': 'Amas proches (0,5 kpc)',
-  'ds.level.galaxy': 'La Voie lactée (10 kpc)',
+  'ds.level.galaxy': 'La Voie lactée (15 kpc)',
   'ds.level.group': 'Le Groupe local (1 Mpc)',
+  'ds.level.virgo': 'Amas de la Vierge (20 Mpc)',
   'ds.level.announce': 'Échelle : {name}',
   'ds.list': 'Objets dont une distance est publiée',
   'ds.listItem': '{name} · {distance}',
@@ -1673,6 +1683,25 @@ export const cardFr: Record<CardMessageKey, string> = {
   'ds.method.eclipsing-binaries': 'Étoiles binaires à éclipses',
   'ds.method.cepheids': 'Étoiles variables Céphéides',
   'ds.method.stellar-orbit': 'Orbite d’une étoile autour du trou noir central',
+  'ds.method.hst-parallax': 'Parallaxe mesurée par le télescope Hubble',
+  'ds.method.red-giant-tip': 'Sommet de la branche des géantes rouges',
+  'ds.method.blue-supergiants':
+    'Supergéantes bleues (éclat déduit de leur spectre)',
+  'ds.method.surface-brightness-fluctuations':
+    'Fluctuations de brillance de surface',
+  'ds.method.maser-disc':
+    'Orbites d’un disque de masers autour du trou noir central',
+  'ds.of.central-star': 'l’étoile centrale',
+  'ds.of.pulsar': 'le pulsar au centre',
+  'ds.arm.three-kpc': 'Bras de 3 kpc',
+  'ds.arm.norma': 'Bras de la Règle',
+  'ds.arm.scutum-centaurus': 'Bras Écu-Centaure',
+  'ds.arm.sagittarius-carina': 'Bras Sagittaire-Carène',
+  'ds.arm.local': 'Bras local (Orion)',
+  'ds.arm.perseus': 'Bras de Persée',
+  'ds.arm.outer': 'Bras extérieur',
+  'ds.arms.note':
+    'Bras spiraux : lignes ajustées par les auteurs sur les distances mesurées par radio de {stars} jeunes étoiles massives, avec le centre à {centre} kpc. La bande est leur dispersion (un écart-type). Seule la portion où des étoiles ont été mesurées est dessinée : la face opposée de la Galaxie reste vide faute de mesures, pas faute de bras.',
   'ds.of.young-stars': 'les jeunes étoiles de l’amas',
   'ds.of.members': 'les membres de l’amas',
   'ds.of.cluster': 'l’amas',

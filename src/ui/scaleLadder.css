@@ -23,6 +23,11 @@
   margin: 0;
 }
 
+/* Dans l'en-tête, la barre s'arrête au volet : à cinq échelles, la dernière passait dessous à 1280 px. */
+.sv-head > .scale-ladder {
+  max-width: calc(100% - 21rem - var(--sp-3));
+}
+
 /* Dans la feuille (petits écrans), la barre passe avant la fiche et la liste ; pendant une visite, après
    le récit de l'arrêt. */
 .sv-side > .scale-ladder {
@@ -32,7 +37,7 @@
   order: 5;
 }
 
-/* Dans la feuille, étroite : deux colonnes, pour que les quatre échelles soient toutes visibles. Une ligne
+/* Dans la feuille, étroite : deux colonnes, pour que toutes les échelles soient toutes visibles. Une ligne
    qui défile en cachait deux, sans rien pour le dire (mesuré à 390 px). */
 .sv-side > .scale-ladder .scale-ladder-rungs {
   display: grid;

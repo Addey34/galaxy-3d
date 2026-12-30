@@ -1,6 +1,6 @@
 {
-  "readOn": "2026-12-09",
-  "note": "Chaque valeur est lue dans l'article cité (PDF d'arXiv, relu le jour indiqué), jamais recopiée d'un autre catalogue. Aucun catalogue n'est redistribué : une valeur, son incertitude, sa méthode, sa référence. Les droits de lecture du résultat d'une publication sont ceux d'une citation ; aucune table complète n'est reproduite.",
+  "readOn": "2026-12-30",
+  "note": "Chaque valeur est lue dans l'article cité (PDF d'arXiv, relu le jour indiqué), jamais recopiée d'un autre catalogue. Aucun catalogue n'est redistribué : une valeur, son incertitude, sa méthode, sa référence. Les droits de lecture du résultat d'une publication sont ceux d'une citation ; aucune table complète n'est reproduite. Une distance publiée sous forme de MODULE garde ce module (`modulus`) : les parsecs en sont le calcul, 10^(m/5 + 1), arrondi à 10 kpc.",
   "references": {
     "kounkel2017": {
       "authors": "Kounkel et al.",
@@ -50,6 +50,97 @@
       "doi": "10.1051/0004-6361/202040208",
       "arxiv": "2101.12098",
       "where": "équation 38 : R0 = 8275 ± 9 (stat.) ± 33 (syst.) pc"
+    },
+    "lin2023": {
+      "authors": "Lin et al.",
+      "year": 2023,
+      "doi": "10.3847/1538-4357/acdc98",
+      "arxiv": "2306.01617",
+      "where": "résumé : 1,90 +0,22 −0,18 kpc, parallaxe radio du pulsar du Crabe"
+    },
+    "xu2011": {
+      "authors": "Xu et al.",
+      "year": 2011,
+      "doi": "10.1088/0004-637X/733/1/25",
+      "arxiv": "1103.3139",
+      "where": "résumé : 1,98 +0,14 −0,12 kpc pour G15.03−0.68, dans la région de M17"
+    },
+    "benedict2009": {
+      "authors": "Benedict et al.",
+      "year": 2009,
+      "doi": "10.1088/0004-6256/138/6/1969",
+      "arxiv": "0909.4281",
+      "where": "résumé : parallaxes des étoiles centrales de NGC 6853 et NGC 7293"
+    },
+    "harris2010": {
+      "authors": "Harris, Rejkuba & Harris",
+      "year": 2010,
+      "doi": "10.1071/AS09061",
+      "arxiv": "0911.3180",
+      "where": "résumé : 3,8 ± 0,1 Mpc, moyenne de quatre méthodes"
+    },
+    "mcquinn2016a": {
+      "authors": "McQuinn et al.",
+      "year": 2016,
+      "doi": "10.3847/0004-637X/826/1/21",
+      "arxiv": "1606.04120",
+      "where": "résumé : 8,58 ± 0,10 Mpc ; erreur systématique 0,28 Mpc donnée par McQuinn et al. (2017)"
+    },
+    "mcquinn2016b": {
+      "authors": "McQuinn et al.",
+      "year": 2016,
+      "doi": "10.3847/0004-6256/152/5/144",
+      "arxiv": "1610.03857",
+      "where": "résumé : 9,55 ± 0,13 ± 0,31 Mpc"
+    },
+    "mcquinn2017": {
+      "authors": "McQuinn et al.",
+      "year": 2017,
+      "doi": "10.3847/1538-3881/aa7aad",
+      "arxiv": "1706.06586",
+      "where": "tableau 2, distance avec erreurs statistique et systématique"
+    },
+    "reid2019ngc4258": {
+      "authors": "Reid, Pesce & Riess",
+      "year": 2019,
+      "doi": "10.3847/2041-8213/ab552d",
+      "arxiv": "1908.05625",
+      "where": "résumé : 7,576 ± 0,082 (stat.) ± 0,076 (syst.) Mpc"
+    },
+    "beaton2019": {
+      "authors": "Beaton et al.",
+      "year": 2019,
+      "doi": "10.3847/1538-4357/ab4263",
+      "arxiv": "1908.06120",
+      "where": "résumé : 6,52 ± 0,12 (stat.) ± 0,15 (syst.) Mpc"
+    },
+    "hoyt2019": {
+      "authors": "Hoyt et al.",
+      "year": 2019,
+      "doi": "10.3847/1538-4357/ab1f81",
+      "arxiv": "1907.05891",
+      "where": "tableau 3"
+    },
+    "eht2019": {
+      "authors": "Event Horizon Telescope Collaboration",
+      "year": 2019,
+      "doi": "10.3847/2041-8213/ab1141",
+      "arxiv": "1906.11243",
+      "where": "§ 8.1 : 16,8 +0,8 −0,7 Mpc"
+    },
+    "kudritzki2012": {
+      "authors": "Kudritzki et al.",
+      "year": 2012,
+      "doi": "10.1088/0004-637X/747/1/15",
+      "arxiv": "1112.3643",
+      "where": "§ 8 : module de distance 27,7 ± 0,1"
+    },
+    "mei2007": {
+      "authors": "Mei et al.",
+      "year": 2007,
+      "doi": "10.1086/509598",
+      "arxiv": "astro-ph/0702510",
+      "where": "tableau des distances : module (m−M) de chaque galaxie, erreur systématique 0,15 mag dite au § 3"
     }
   },
   "galacticCentre": {
@@ -63,15 +154,6 @@
   },
   "objects": [
     {
-      "designation": "NGC 1976",
-      "pc": 388,
-      "errStatPc": 5,
-      "nature": "geometric",
-      "method": "vlba-parallax",
-      "of": "young-stars",
-      "ref": "kounkel2017"
-    },
-    {
       "designation": "NGC 2632",
       "pc": 187.35,
       "errStatPc": 3.89,
@@ -82,6 +164,35 @@
       "ref": "lodieu2019"
     },
     {
+      "designation": "NGC 7293",
+      "pc": 216,
+      "errPlusPc": 14,
+      "errMinusPc": 12,
+      "nature": "geometric",
+      "method": "hst-parallax",
+      "of": "central-star",
+      "ref": "benedict2009"
+    },
+    {
+      "designation": "NGC 1976",
+      "pc": 388,
+      "errStatPc": 5,
+      "nature": "geometric",
+      "method": "vlba-parallax",
+      "of": "young-stars",
+      "ref": "kounkel2017"
+    },
+    {
+      "designation": "NGC 6853",
+      "pc": 405,
+      "errPlusPc": 28,
+      "errMinusPc": 25,
+      "nature": "geometric",
+      "method": "hst-parallax",
+      "of": "central-star",
+      "ref": "benedict2009"
+    },
+    {
       "designation": "NGC 6121",
       "pc": 1851,
       "errPlusPc": 15,
@@ -90,6 +201,26 @@
       "method": "multi-method-mean",
       "of": "cluster",
       "ref": "baumgardt2021"
+    },
+    {
+      "designation": "NGC 1952",
+      "pc": 1900,
+      "errPlusPc": 220,
+      "errMinusPc": 180,
+      "nature": "geometric",
+      "method": "vlba-parallax",
+      "of": "pulsar",
+      "ref": "lin2023"
+    },
+    {
+      "designation": "NGC 6618",
+      "pc": 1980,
+      "errPlusPc": 140,
+      "errMinusPc": 120,
+      "nature": "geometric",
+      "method": "vlba-parallax",
+      "of": "young-stars",
+      "ref": "xu2011"
     },
     {
       "designation": "NGC 104",
@@ -151,6 +282,221 @@
       "method": "cepheids",
       "of": "galaxy",
       "ref": "breuval2023"
+    },
+    {
+      "designation": "NGC 3031",
+      "pc": 3470000,
+      "modulus": 27.7,
+      "errModulus": 0.1,
+      "errPlusPc": 160000,
+      "errMinusPc": 160000,
+      "nature": "standard-candle",
+      "method": "blue-supergiants",
+      "of": "galaxy",
+      "ref": "kudritzki2012"
+    },
+    {
+      "designation": "NGC 5128",
+      "pc": 3800000,
+      "errStatPc": 100000,
+      "nature": "combined",
+      "method": "multi-method-mean",
+      "of": "galaxy",
+      "ref": "harris2010"
+    },
+    {
+      "designation": "NGC 5457",
+      "pc": 6520000,
+      "errStatPc": 120000,
+      "errSystPc": 150000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "beaton2019"
+    },
+    {
+      "designation": "NGC 4258",
+      "pc": 7576000,
+      "errStatPc": 82000,
+      "errSystPc": 76000,
+      "nature": "geometric",
+      "method": "maser-disc",
+      "of": "galaxy-centre",
+      "ref": "reid2019ngc4258"
+    },
+    {
+      "designation": "NGC 5194",
+      "pc": 8580000,
+      "errStatPc": 100000,
+      "errSystPc": 280000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "mcquinn2016a"
+    },
+    {
+      "designation": "NGC 5055",
+      "pc": 8870000,
+      "errStatPc": 100000,
+      "errSystPc": 290000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "mcquinn2017"
+    },
+    {
+      "designation": "NGC 4559",
+      "pc": 8910000,
+      "errStatPc": 190000,
+      "errSystPc": 290000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "mcquinn2017"
+    },
+    {
+      "designation": "NGC 1269",
+      "pc": 9080000,
+      "errStatPc": 190000,
+      "errSystPc": 290000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "mcquinn2017"
+    },
+    {
+      "designation": "NGC 4594",
+      "pc": 9550000,
+      "errStatPc": 130000,
+      "errSystPc": 310000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "mcquinn2016b"
+    },
+    {
+      "designation": "NGC 628",
+      "pc": 9770000,
+      "errStatPc": 170000,
+      "errSystPc": 320000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "mcquinn2017"
+    },
+    {
+      "designation": "NGC 3627",
+      "pc": 11120000,
+      "errStatPc": 190000,
+      "errSystPc": 330000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "hoyt2019"
+    },
+    {
+      "designation": "NGC 3368",
+      "pc": 11430000,
+      "errStatPc": 130000,
+      "errSystPc": 320000,
+      "nature": "standard-candle",
+      "method": "red-giant-tip",
+      "of": "galaxy",
+      "ref": "hoyt2019"
+    },
+    {
+      "designation": "NGC 4621",
+      "pc": 14930000,
+      "modulus": 30.87,
+      "errModulus": 0.06,
+      "errStatPc": 420000,
+      "errSystPc": 1070000,
+      "nature": "standard-candle",
+      "method": "surface-brightness-fluctuations",
+      "of": "galaxy",
+      "ref": "mei2007"
+    },
+    {
+      "designation": "NGC 4552",
+      "pc": 15850000,
+      "modulus": 31.0,
+      "errModulus": 0.06,
+      "errStatPc": 440000,
+      "errSystPc": 1130000,
+      "nature": "standard-candle",
+      "method": "surface-brightness-fluctuations",
+      "of": "galaxy",
+      "ref": "mei2007"
+    },
+    {
+      "designation": "NGC 4486",
+      "pc": 16800000,
+      "errPlusPc": 800000,
+      "errMinusPc": 700000,
+      "nature": "combined",
+      "method": "multi-method-mean",
+      "of": "galaxy",
+      "ref": "eht2019"
+    },
+    {
+      "designation": "NGC 4406",
+      "pc": 16830000,
+      "modulus": 31.13,
+      "errModulus": 0.07,
+      "errStatPc": 550000,
+      "errSystPc": 1200000,
+      "nature": "standard-candle",
+      "method": "surface-brightness-fluctuations",
+      "of": "galaxy",
+      "ref": "mei2007"
+    },
+    {
+      "designation": "NGC 4472",
+      "pc": 17140000,
+      "modulus": 31.17,
+      "errModulus": 0.07,
+      "errStatPc": 560000,
+      "errSystPc": 1230000,
+      "nature": "standard-candle",
+      "method": "surface-brightness-fluctuations",
+      "of": "galaxy",
+      "ref": "mei2007"
+    },
+    {
+      "designation": "NGC 4649",
+      "pc": 17300000,
+      "modulus": 31.19,
+      "errModulus": 0.07,
+      "errStatPc": 570000,
+      "errSystPc": 1240000,
+      "nature": "standard-candle",
+      "method": "surface-brightness-fluctuations",
+      "of": "galaxy",
+      "ref": "mei2007"
+    },
+    {
+      "designation": "NGC 4382",
+      "pc": 17860000,
+      "modulus": 31.26,
+      "errModulus": 0.05,
+      "errStatPc": 420000,
+      "errSystPc": 1280000,
+      "nature": "standard-candle",
+      "method": "surface-brightness-fluctuations",
+      "of": "galaxy",
+      "ref": "mei2007"
+    },
+    {
+      "designation": "NGC 4374",
+      "pc": 18450000,
+      "modulus": 31.33,
+      "errModulus": 0.05,
+      "errStatPc": 430000,
+      "errSystPc": 1320000,
+      "nature": "standard-candle",
+      "method": "surface-brightness-fluctuations",
+      "of": "galaxy",
+      "ref": "mei2007"
     }
   ]
 }

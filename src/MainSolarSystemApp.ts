@@ -1145,7 +1145,8 @@ function wireChrome(): {
       planetNav,
       bodyNames,
       // Le lecteur est créé plus bas ; l'appel n'a lieu qu'à un geste dans un casque, bien après.
-      (id) => tourPlayer.start(id)
+      (id) => tourPlayer.start(id),
+      { controls: playback, date: () => orbitalMechanics.simulationDate }
     );
     const exploTourNudge = setupExploTourNudge();
     const modeSwitcher = setupModeSwitcher(

@@ -46,7 +46,12 @@ export type DistanceMethod =
   | 'multi-method-mean'
   | 'eclipsing-binaries'
   | 'cepheids'
-  | 'stellar-orbit';
+  | 'stellar-orbit'
+  | 'hst-parallax'
+  | 'red-giant-tip'
+  | 'blue-supergiants'
+  | 'surface-brightness-fluctuations'
+  | 'maser-disc';
 export const METHODS: readonly DistanceMethod[] = [
   'vlba-parallax',
   'gaia-mean-parallax',
@@ -54,11 +59,23 @@ export const METHODS: readonly DistanceMethod[] = [
   'eclipsing-binaries',
   'cepheids',
   'stellar-orbit',
+  'hst-parallax',
+  'red-giant-tip',
+  'blue-supergiants',
+  'surface-brightness-fluctuations',
+  'maser-disc',
 ];
 
 /** Ce à quoi la distance s'applique : l'objet entier, ses étoiles, ou le centre d'une galaxie profonde. */
 export type DistanceOf =
-  'young-stars' | 'members' | 'cluster' | 'galaxy' | 'galaxy-centre' | 'sgra';
+  | 'young-stars'
+  | 'members'
+  | 'cluster'
+  | 'galaxy'
+  | 'galaxy-centre'
+  | 'sgra'
+  | 'central-star'
+  | 'pulsar';
 export const OF_VALUES: readonly DistanceOf[] = [
   'young-stars',
   'members',
@@ -66,6 +83,8 @@ export const OF_VALUES: readonly DistanceOf[] = [
   'galaxy',
   'galaxy-centre',
   'sgra',
+  'central-star',
+  'pulsar',
 ];
 
 export interface Reference {
@@ -78,6 +97,9 @@ export interface Reference {
 
 interface DistanceFields {
   pc: number;
+  /** Le module de distance, quand c'est lui que l'article publie : `pc` en est le calcul. */
+  modulus?: number;
+  errModulus?: number;
   errPlusPc?: number;
   errMinusPc?: number;
   errStatPc?: number;
@@ -129,7 +151,7 @@ export function parseDeepSpaceData(raw: unknown): DeepSpaceData {
       typeof ref.authors !== 'string' ||
       !isPositive(ref.year) ||
       !/^10\.\d{4,9}\/\S+$/.test(ref.doi) ||
-      !/^\d{4}\.\d{4,5}$/.test(ref.arxiv) ||
+      !/^(\d{4}\.\d{4,5}|astro-ph\/\d{7})$/.test(ref.arxiv) ||
       typeof ref.where !== 'string'
     )
       throw new Error(`référence mal formée : ${key}`);
@@ -280,9 +302,9 @@ export function readableDistance(pc: number): {
 export const lightYears = (pc: number): number => pc * LIGHT_YEARS_PER_PARSEC;
 
 // ---------------------------------------------------------------------------------------------
-// Les niveaux d'échelle : un repère, trois cadrages
+// Les niveaux d'échelle : un repère, quatre cadrages
 
-export type LevelId = 'near' | 'galaxy' | 'group';
+export type LevelId = 'near' | 'galaxy' | 'group' | 'virgo';
 
 export interface Level {
   id: LevelId;
@@ -290,6 +312,8 @@ export interface Level {
   radiusPc: number;
   /** Les cercles d'échelle (parsecs), dans le plan galactique : des repères d'instrument. */
   ringsPc: readonly number[];
+  /** Le recul de la caméra, en rayons du niveau, quand le cadrage commun coupe ce qu'il montre. */
+  reach?: number;
 }
 
 const ringsEvery = (step: number, count: number): number[] =>
@@ -297,8 +321,14 @@ const ringsEvery = (step: number, count: number): number[] =>
 
 export const LEVELS: readonly Level[] = [
   { id: 'near', radiusPc: 500, ringsPc: ringsEvery(100, 5) },
-  { id: 'galaxy', radiusPc: 10_000, ringsPc: ringsEvery(2_000, 5) },
+  { id: 'galaxy', radiusPc: 15_000, ringsPc: ringsEvery(3_000, 5) },
   { id: 'group', radiusPc: 1_000_000, ringsPc: ringsEvery(200_000, 5) },
+  {
+    id: 'virgo',
+    radiusPc: 20_000_000,
+    ringsPc: ringsEvery(4_000_000, 5),
+    reach: 3.4,
+  },
 ];
 
 export const levelById = (id: LevelId): Level =>
@@ -323,8 +353,21 @@ export function levelFor(pc: number): Level {
 
 /** Le recul de la caméra (kiloparsecs) qui cadre un niveau : le Soleil au centre, le dernier cercle dans le champ. */
 export function levelCameraKpc(level: Level): number {
-  return (level.radiusPc * 2.6) / PC_PER_KPC;
+  return (level.radiusPc * (level.reach ?? 2.6)) / PC_PER_KPC;
 }
+
+/**
+ * La hauteur (kiloparsecs) au-dessus du plan galactique que vise la caméra à ce recul. Zéro jusqu'au Groupe local ;
+ * au-delà elle monte : l'amas de la Vierge est presque au pôle nord galactique, et une vue centrée sur le Soleil
+ * le laissait hors de l'écran. Elle ne dépend que du recul, donc un changement d'échelle reste continu.
+ */
+export function levelFocusHeightKpc(distanceKpc: number): number {
+  const group = levelCameraKpc(levelById('group'));
+  const virgo = levelCameraKpc(levelById('virgo'));
+  const share = (distanceKpc - group) / (virgo - group);
+  return VIRGO_FOCUS_KPC * Math.max(0, Math.min(1, share));
+}
+const VIRGO_FOCUS_KPC = 11_000;
 
 /**
  * Le recul à l'instant `p` (0 à 1) d'un changement de niveau : géométrique (même rapport à chaque

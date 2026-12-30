@@ -1,7 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { blockExternalNetwork } from './netBlock';
 import { openSettingsTab } from './settingsTab';
+
+const DISTANCES = JSON.parse(
+  readFileSync('src/registry/deep-space/distances.json', 'utf8')
+) as { objects: unknown[] };
 
 /**
  * L'ESPACE PROFOND (GAL-UNIVERSE-EXPANSION-001) : une vue à part qui place dans l'espace les objets du
@@ -71,7 +76,9 @@ for (const [label, viewport, hasTouch] of [
       await expect(view.locator('#deep-space-title')).toHaveText(
         'Deep space: from the sky to distances'
       );
-      await expect(view.locator('#deep-space-list button')).toHaveCount(9);
+      await expect(view.locator('#deep-space-list button')).toHaveCount(
+        DISTANCES.objects.length
+      );
       await expect(view.locator('#deep-space-field')).toContainText(
         'Field width'
       );

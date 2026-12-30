@@ -1,0 +1,22 @@
+{
+  "readOn": "2026-12-30",
+  "note": "Paramètres ajustés par les auteurs sur les parallaxes radio de jeunes étoiles massives. Seul l'arc d'azimut où ces étoiles ont été mesurées est dessiné : au-delà, l'article prolonge les bras par un modèle, Galaxy non.",
+  "reference": {
+    "authors": "Reid et al.",
+    "year": 2019,
+    "doi": "10.3847/1538-4357/ab4a11",
+    "arxiv": "1910.03357",
+    "where": "tableau 2, « Spiral Arm Characteristics », et § 3"
+  },
+  "sunToCentreKpc": 8.15,
+  "widthSlopeKpcPerKpc": 0.042,
+  "arms": [
+    { "id": "three-kpc", "stars": 3, "tangencyDeg": 337.0, "azimuthDeg": [15, 18], "kinkDeg": 15, "kinkKpc": 3.52, "pitchBeforeDeg": -4.2, "pitchAfterDeg": -4.2, "widthKpc": 0.18 },
+    { "id": "norma", "stars": 11, "tangencyDeg": 327.5, "azimuthDeg": [5, 54], "kinkDeg": 18, "kinkKpc": 4.46, "pitchBeforeDeg": -1.0, "pitchAfterDeg": 19.5, "widthKpc": 0.14 },
+    { "id": "scutum-centaurus", "stars": 36, "tangencyDeg": 306.1, "azimuthDeg": [0, 104], "kinkDeg": 23, "kinkKpc": 4.91, "pitchBeforeDeg": 14.1, "pitchAfterDeg": 12.1, "widthKpc": 0.23 },
+    { "id": "sagittarius-carina", "stars": 35, "tangencyDeg": 285.6, "azimuthDeg": [2, 97], "kinkDeg": 24, "kinkKpc": 6.04, "pitchBeforeDeg": 17.1, "pitchAfterDeg": 1.0, "widthKpc": 0.27 },
+    { "id": "local", "stars": 28, "tangencyDeg": null, "azimuthDeg": [-8, 34], "kinkDeg": 9, "kinkKpc": 8.26, "pitchBeforeDeg": 11.4, "pitchAfterDeg": 11.4, "widthKpc": 0.31 },
+    { "id": "perseus", "stars": 41, "tangencyDeg": null, "azimuthDeg": [-23, 115], "kinkDeg": 40, "kinkKpc": 8.87, "pitchBeforeDeg": 10.3, "pitchAfterDeg": 8.7, "widthKpc": 0.35 },
+    { "id": "outer", "stars": 11, "tangencyDeg": null, "azimuthDeg": [-16, 71], "kinkDeg": 18, "kinkKpc": 12.24, "pitchBeforeDeg": 3.0, "pitchAfterDeg": 9.4, "widthKpc": 0.65 }
+  ]
+}

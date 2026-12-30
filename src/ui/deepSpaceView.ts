@@ -23,6 +23,7 @@ import {
   galacticCentreScene,
   levelById,
   levelCameraKpc,
+  levelFocusHeightKpc,
   levelTransitionKpc,
   distanceUncertainty,
   lightYears,
@@ -45,6 +46,13 @@ import {
   type Formatter,
 } from '@/core/deepSpaceVisit';
 import type { DeepSkyFile } from '@/core/deepsky';
+import {
+  SPIRAL_ARMS,
+  SPIRAL_REFERENCE,
+  SPIRAL_STARS,
+  SPIRAL_SUN_TO_CENTRE_KPC,
+  armLabelPoint,
+} from '@/core/spiralArms';
 import {
   parseDeepSpaceAddress,
   serializeDeepSpaceAddress,
@@ -322,8 +330,17 @@ export async function setupDeepSpaceView(
     toSky.hidden = true;
     card.append(cardTitle, facts, notes, toSky);
     const symbolicNote = el('p', 'sv-note sv-symbolic');
+    const armsNote = el('p', 'sv-note', 'deep-space-arms');
     const frameNote = el('p', 'sv-note sv-frame');
-    side.append(visitBox, listTitle, list, card, symbolicNote, frameNote);
+    side.append(
+      visitBox,
+      listTitle,
+      list,
+      card,
+      armsNote,
+      symbolicNote,
+      frameNote
+    );
     root.append(surface, labels, head, help, side);
     document.body.append(root);
 
@@ -367,8 +384,8 @@ export async function setupDeepSpaceView(
     };
     const placeCamera = (distance: number, dir?: THREE.Vector3): void => {
       const d = dir ?? new THREE.Vector3(...HOME_DIRECTION);
-      scene.camera.position.copy(d.clone().multiplyScalar(distance));
-      controls.target.set(0, 0, 0);
+      controls.target.set(0, levelFocusHeightKpc(distance), 0);
+      scene.camera.position.copy(controls.target).addScaledVector(d, distance);
       scene.fitClipping(distance);
       controls.update();
     };
@@ -386,6 +403,7 @@ export async function setupDeepSpaceView(
       const changed = id !== levelId;
       levelId = id;
       scene.setLevel(level);
+      armsNote.hidden = id !== 'galaxy';
       root.dataset['level'] = id;
       levelButtons.forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset['level'] === id))
@@ -440,10 +458,26 @@ export async function setupDeepSpaceView(
       listTitle.textContent = t('ds.list');
       cardTitle.textContent = t('ds.selected');
       symbolicNote.textContent = t('ds.symbolic');
+      const source = el('a');
+      source.href = `https://doi.org/${SPIRAL_REFERENCE.doi}`;
+      source.rel = 'noopener noreferrer';
+      source.target = '_blank';
+      source.textContent = t('ds.card.referenceValue', {
+        authors: SPIRAL_REFERENCE.authors,
+        year: String(SPIRAL_REFERENCE.year),
+        doi: SPIRAL_REFERENCE.doi,
+      });
+      armsNote.replaceChildren(
+        `${t('ds.arms.note', {
+          stars: String(SPIRAL_STARS),
+          centre: format.fixed(SPIRAL_SUN_TO_CENTRE_KPC, 2),
+        })} `,
+        source
+      );
       frameNote.textContent = t('ds.frame');
       toSky.textContent = t('ds.backSky');
       list.replaceChildren(
-        ...placed.map((o, i) => {
+        ...placed.flatMap((o, i) => {
           const item = el('li');
           const button = el('button', 'sv-star');
           button.type = 'button';
@@ -456,7 +490,11 @@ export async function setupDeepSpaceView(
           });
           button.addEventListener('click', () => select(i));
           item.append(button);
-          return item;
+          if (placed[i - 1]?.level === o.level) return [item];
+          // Un titre à chaque changement d'échelle : à soixante lignes, la liste nue ne se lit plus.
+          const heading = el('li', 'ds-list-level');
+          heading.textContent = t(`ds.level.${o.level}`);
+          return [heading, item];
         })
       );
       renderCard();
@@ -472,7 +510,13 @@ export async function setupDeepSpaceView(
       const now = performance.now();
       if (!force && now - fieldAt < 100) return;
       fieldAt = now;
-      const distance = scene.camera.position.distanceTo(controls.target);
+      // La profondeur du Soleil le long du regard : la visée peut être au-dessus de lui.
+      const distance = Math.max(
+        0,
+        -scene.camera.position.dot(
+          scene.camera.getWorldDirection(new THREE.Vector3())
+        )
+      );
       const widthKpc =
         2 *
         distance *
@@ -623,7 +667,11 @@ export async function setupDeepSpaceView(
         labelItems.push({ el: node, priority, point, width: 0 });
       };
       add(t('ds.sun'), 'sv-label--sun', 100, () => [0, 0, 0]);
-      if (scene.currentLevel.id === 'galaxy')
+      if (scene.currentLevel.id === 'galaxy') {
+        for (const arm of SPIRAL_ARMS)
+          add(t(`ds.arm.${arm.id}`), 'sv-label--arm', 75, () =>
+            armLabelPoint(arm)
+          );
         add(
           t('ds.centre', {
             distance: distanceText(data.galacticCentre.pc, format),
@@ -632,6 +680,7 @@ export async function setupDeepSpaceView(
           80,
           () => centre
         );
+      }
       placed.forEach((o, i) => {
         if (!scene.isShown(i)) return;
         const text = `${displayName(o)} · ${objectDistanceText(o)}`;

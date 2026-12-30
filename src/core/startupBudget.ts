@@ -618,6 +618,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       "les visites guidées dans le menu du casque (2026-12-07, GAL-XR-TOUR-ENTRY-001) : logique de pages, démarrage par le lecteur existant, importée par `ui/webxr` au DÉBUT d'une session immersive seulement (jamais à la détection de la VR, jamais au démarrage).",
   },
   {
+    chunk: 'webxrTime',
+    reason:
+      "la vitesse du temps et les mains dans le casque (2026-12-30, lot 8) : stick et boutons de la manette droite, panneau de vitesse, sphères des articulations, importée par `ui/webxr` au DÉBUT d'une session immersive seulement (jamais à la détection de la VR, jamais au démarrage).",
+  },
+  {
     chunk: 'xrTourBridge',
     reason:
       "le pont entre le lecteur de visites et la session immersive (2026-12-05, GAL-IMMERSIVE-EXPLORATION-003) : un objet sans dépendance, partagé par `ui/tourPlayer` et `ui/webxr`, donc extrait en morceau à part ; il part avec l'un ou l'autre, jamais au démarrage.",

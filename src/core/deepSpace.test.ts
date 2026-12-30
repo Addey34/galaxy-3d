@@ -10,7 +10,9 @@ import {
   galacticCentreScene,
   galacticCoordinates,
   galacticPositionPc,
+  levelById,
   levelCameraKpc,
+  levelFocusHeightKpc,
   levelFor,
   levelTransitionKpc,
   parseDeepSpaceData,
@@ -37,11 +39,14 @@ describe('le registre des distances', () => {
     expect(placed.length).toBe(data.objects.length);
   });
 
-  it('compte entre 6 et 10 objets et couvre les trois échelles', () => {
-    expect(placed.length).toBeGreaterThanOrEqual(6);
-    expect(placed.length).toBeLessThanOrEqual(10);
+  it('couvre les quatre échelles, et chaque objet se voit à la sienne', () => {
+    for (const p of placed)
+      expect(
+        visibleAtLevel(levelById(p.level), p.distance.pc),
+        p.designation
+      ).toBe(true);
     expect(new Set(placed.map((p) => p.level))).toEqual(
-      new Set(['near', 'galaxy', 'group'])
+      new Set(['near', 'galaxy', 'group', 'virgo'])
     );
   });
 
@@ -49,13 +54,20 @@ describe('le registre des distances', () => {
     for (const entry of [data.galacticCentre, ...data.objects]) {
       const ref = data.references[entry.ref]!;
       expect(ref.doi).toMatch(/^10\./);
-      expect(ref.arxiv).toMatch(/^\d{4}\.\d{4,5}$/);
+      expect(ref.arxiv).toMatch(/^(\d{4}\.\d{4,5}|astro-ph\/\d{7})$/);
     }
     // Aucune référence orpheline : chacune est citée au moins une fois.
     const cited = new Set(
       [data.galacticCentre, ...data.objects].map((e) => e.ref)
     );
     expect(Object.keys(data.references).sort()).toEqual([...cited].sort());
+  });
+
+  it('une distance publiée en module en est bien le calcul', () => {
+    const withModulus = data.objects.filter((o) => o.modulus !== undefined);
+    expect(withModulus.length).toBeGreaterThan(5);
+    for (const o of withModulus)
+      expect(Math.abs(o.pc - 10 ** (o.modulus! / 5 + 1))).toBeLessThan(5_001);
   });
 
   it("la nature d'une distance ne se confond pas : les Céphéides ne sont pas géométriques", () => {
@@ -243,6 +255,18 @@ describe('les adresses', () => {
   });
 });
 
+describe('la visée de la caméra', () => {
+  it('reste sur le Soleil jusqu’au Groupe local, puis monte vers la Vierge', () => {
+    for (const id of ['near', 'galaxy', 'group'] as const)
+      expect(levelFocusHeightKpc(levelCameraKpc(levelById(id)))).toBe(0);
+    const height = levelFocusHeightKpc(levelCameraKpc(levelById('virgo')));
+    // Les galaxies de la Vierge sont bien au-dessus du plan, et la visée est entre elles et le Soleil.
+    const m87 = bySlug('ngc-4486').scene;
+    expect(m87[1]).toBeGreaterThan(height);
+    expect(height).toBeGreaterThan(m87[1] / 3);
+  });
+});
+
 describe('la précision numérique (positions envoyées au GPU en simple précision)', () => {
   it("l'écart de représentation reste très au-dessous de l'incertitude publiée de chaque distance", () => {
     for (const o of placed) {
@@ -254,8 +278,9 @@ describe('la précision numérique (positions envoyées au GPU en simple précis
           gpu[2]! - o.scene[2]
         ) * 1000;
       const { plusPc, minusPc } = distanceUncertainty(o.distance);
-      // Au plus 1 % de la plus petite incertitude publiée, et jamais plus de 0,13 pc même à 1 Mpc.
-      expect(errPc, o.designation).toBeLessThan(0.13);
+      // Au plus 1 % de la plus petite incertitude publiée, et jamais plus de 0,13 pc jusqu'à 1 Mpc.
+      if (o.distance.pc <= 1_000_000)
+        expect(errPc, o.designation).toBeLessThan(0.13);
       expect(errPc, o.designation).toBeLessThan(
         0.01 * Math.min(plusPc, minusPc)
       );
