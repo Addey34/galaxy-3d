@@ -1371,11 +1371,11 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
           'pt-BR': 'Mapas dos polos',
         }),
         `<p>${L({
-          en: 'Near a pole, the ground comes from maps published in polar projection. The images are read from their publisher; the heights are cut into tiles offline from the published grids.',
-          fr: 'Près d’un pôle, le sol vient de cartes publiées en projection polaire. Les images sont lues chez leur éditeur ; les altitudes sont découpées en tuiles hors ligne depuis les grilles publiées.',
-          es: 'Cerca de un polo, el suelo procede de mapas publicados en proyección polar. Las imágenes se leen de su editor; las altitudes se cortan en teselas fuera de línea a partir de las cuadrículas publicadas.',
+          en: 'Near a pole, the ground comes from maps in polar projection. An image published in that projection is read from its publisher; otherwise Galaxy cuts it offline from the mosaic of the globe. The heights are always cut into tiles offline, from the published grids.',
+          fr: 'Près d’un pôle, le sol vient de cartes en projection polaire. Une image publiée dans cette projection est lue chez son éditeur ; sinon, Galaxy la découpe hors ligne dans la mosaïque du globe. Les altitudes sont toujours découpées en tuiles hors ligne, depuis les grilles publiées.',
+          es: 'Cerca de un polo, el suelo procede de mapas en proyección polar. Una imagen publicada en esa proyección se lee de su editor; si no, Galaxy la corta fuera de línea en el mosaico del globo. Las altitudes se cortan siempre en teselas fuera de línea, a partir de las cuadrículas publicadas.',
           'pt-BR':
-            'Perto de um polo, o solo vem de mapas publicados em projeção polar. As imagens são lidas no site que as publica; as altitudes são cortadas em blocos offline a partir das grades publicadas.',
+            'Perto de um polo, o solo vem de mapas em projeção polar. Uma imagem publicada nessa projeção é lida no site que a publica; senão, a Galaxy a corta offline no mosaico do globo. As altitudes são sempre cortadas em blocos offline, a partir das grades publicadas.',
         })}</p>` +
           docTable(
             L({

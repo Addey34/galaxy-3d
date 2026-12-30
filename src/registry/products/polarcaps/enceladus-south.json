@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "enceladus-south",
+  "type": "polarcap",
+  "body": "enceladus",
+  "pole": "south",
+  "providerId": "galaxy-data-tiles",
+  "mission": "Cassini-Huygens",
+  "toneRadiusKm": 87.8,
+  "innerRadiusKm": 92.6,
+  "outerRadiusKm": 97.5,
+  "imagery": {
+    "title": "Enceladus Cassini ISS global mosaic, 100 m (Enceladus_Cassini_mosaic_global_100m_schenk2024), built on the photogrammetric control network of the global elevation model",
+    "instrument": "Imaging Science Subsystem (ISS)",
+    "fromTileset": "enceladus-cassini-schenk-mosaic-100m",
+    "tileSizePx": 256,
+    "maxLevel": 3,
+    "acquired": {
+      "basis": "mission-phase",
+      "interval": [
+        [
+          "2004-07-01T00:00:00Z",
+          "2017-09-15T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "relief": {
+    "title": "Cassini ISS global digital elevation model of Enceladus, photogrammetric control network and stereo models (Enceladus_Cassini_DEM_global_200m_schenk2024): 200 m grid (distinct from the spacing of the measurements, about 400 m), published vertical precision 25 to 100 m, heights above a triaxial ellipsoid",
+    "instrument": "Imaging Science Subsystem (ISS)",
+    "manifest": "assets/polar-heights/enceladus-south/manifest.json",
+    "generatedBy": "scripts/bake-polar-heights.mjs",
+    "acquired": {
+      "basis": "mission-phase",
+      "interval": [
+        [
+          "2004-07-01T00:00:00Z",
+          "2017-09-15T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "rights": "notice",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.lpi.usra.edu/icy_moons/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/enceladus-cassini-schenk-mosaic-100m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-dem-200m-schenk"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "NASA/JPL-Caltech/Space Science Institute, Cassini ISS Team",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Paul M. Schenk and William B. McKinnon, Lunar and Planetary Institute (LPI/USRA), free use with citation of the authors",
+      "roles": [
+        "licensor",
+        "producer"
+      ],
+      "url": "https://www.lpi.usra.edu/icy_moons/"
+    },
+    {
+      "name": "USGS Astrogeology Science Center (Astropedia)",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-mosaic-100m-schenk"
+    }
+  ],
+  "verified": "2026-12-30"
+}

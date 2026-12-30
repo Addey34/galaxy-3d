@@ -65,6 +65,29 @@ export function polarTiles(manifest) {
     throw new Error(
       `${directory} : ${tiles.length} tuiles attendues, ${manifest.tiles} annoncées`
     );
+  // L'image, quand elle est cuite avec le relief : ses poids sont au manifeste, niveau par niveau, ligne par ligne.
+  const { images } = manifest;
+  if (images) {
+    const sizes = images.sizes.split(' ').map(Number);
+    const pictures = [];
+    for (let level = grid.baseLevel; level <= images.finest; level += 1) {
+      const spanKm = grid.rootSpanKm / 2 ** level;
+      const half = 2 ** (level - grid.baseLevel);
+      const near = (index) => Math.max(0, index - half, half - index - 1);
+      for (let row = 0; row < 2 * half; row += 1)
+        for (let column = 0; column < 2 * half; column += 1)
+          if (Math.hypot(near(row), near(column)) * spanKm < images.outerKm)
+            pictures.push([
+              `${directory}/${level}/${row}/${column}.jpg`,
+              sizes[pictures.length],
+            ]);
+    }
+    if (pictures.length !== images.tiles || sizes.length !== images.tiles)
+      throw new Error(
+        `${directory} : ${pictures.length} images attendues, ${images.tiles} annoncées`
+      );
+    tiles.push(...pictures);
+  }
   return tiles;
 }
 

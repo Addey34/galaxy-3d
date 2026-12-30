@@ -9693,7 +9693,7 @@ restait posé sans panneau ouvert et assombrissait la scène de 35 % : il suit m
 
 **Limite.** Une tuile entière d'immeubles se pose à UNE hauteur, celle du sol en son centre : sur une forte pente, une partie s'enfonce.
 
-### Les calottes polaires de la Lune (lot 10, 2026-12-30)
+### Les calottes polaires (lots 10 et 11, 2026-12-30)
 
 La grille du globe est équirectangulaire : à 89 degrés de latitude, un de ses carreaux fins (niveau 8) fait 21 km du nord au sud et 0,4 km d'est en ouest.
 Le sol y devenait des stries et le budget de carreaux s'épuisait (510 sur 512 au-dessus de Shackleton). Près d'un pôle, le sol vient donc d'une
@@ -9708,7 +9708,15 @@ SECONDE grille, stéréographique, celle des mosaïques polaires que NASA Trek p
 - **La couture.** Le globe cesse de se dessiner sous `innerRadiusKm`, au fragment, et la calotte s'efface entre `innerRadiusKm` et
   `outerRadiusKm` : les deux se recouvrent, donc aucun trou, même si leurs reliefs diffèrent. La carte d'ombres coupe le globe au même cercle
   (`cut` de `GroundShadow`). Le moteur ne garde sous la calotte que le carreau du nadir.
-- **La calotte ne se montre que si le relief du globe est à l'écran** : de plus loin la sphère est lisse, et le disque y ferait une pièce rapportée.
+- **La calotte ne se montre que si le relief du globe est POSÉ** (`engine.reliefIsPosed`, la sphère livrée abaissée) : de plus loin la sphère est
+  lisse, et le disque y ferait une pièce rapportée. Jamais le relief ANNONCÉ au bandeau : la calotte posée, le globe redemande dessous des carreaux
+  grossiers et n'annonce plus rien le temps qu'ils arrivent ; la calotte se retirait puis revenait à chaque image (Mercure : 4 243 requêtes
+  annulées en 30 s, sol flou ; 5 après correction).
+- **Deux origines d'image.** Une mosaïque PUBLIÉE en projection polaire (`imagery.template` : la Lune ; Mercure, où c'est la mosaïque du globe,
+  luminosité égale et corrélation 0,63 au nord et 0,72 au sud, nulle dans le miroir) ; ou la mosaïque du globe REDÉCOUPÉE par le cuiseur
+  (`imagery.fromTileset` : Mars, Cérès, Encelade, Pluton et Charon au nord), livrée en `.jpg` à côté des `.hgt`, sa finesse et ses droits gardés,
+  `images` au manifeste. Ni détail ni date en plus : le même sol sans ses stries. `scripts/polar-globe-cap.mjs` la fait, relief compris.
+- **`segments` du manifeste** : les pas de relief par carreau d'image (64 ou 128), ce qui rend tout le relief publié à la finesse de l'image.
 - **La lumière.** Les mosaïques NAC sont plus sombres que celle du globe : `tone.gain` de la fiche les ramène à son niveau, mesuré à moins de
   100 km du pôle. Au-delà, un accord LOCAL (carte de 64 x 64, calculée par le cuiseur) prend le relais jusqu'au bord. Un seul gain laissait un
   anneau visible.
@@ -9725,7 +9733,9 @@ l'écart se perd dans la dispersion. En 390 x 844 ralenti quatre fois : 42 image
 
 **Limites, dites.** Les mosaïques finissent à 136 km du pôle : Odysseus et Athena sont dehors. Un pli droit suit le méridien 180° de la Lune hors
 des calottes : il est dans la mosaïque WAC publiée, éclairée d'un côté puis de l'autre (les deux bords se contredisent, corrélation jusqu'à −0,89), et
-le relief y est continu. Le pli reste : l'effacer demanderait d'inventer l'image. Mars n'a pas de calotte : sa glace change avec la saison.
+le relief y est continu. Le pli reste : l'effacer demanderait d'inventer l'image. Sur Mars la glace garde l'aspect de la mosaïque Viking, quelle que
+soit la saison de la scène. Sans calotte, et pourquoi (`config/surfaceGaps.ts`) : Vénus (le Soleil n'y monte pas à 3 degrés, le sol est noir), les
+pôles Sud de Pluton et de Charon (aucune image). Un monde sans relief posé (Europe, Ganymède, Callisto, Triton, Vesta, Titan) n'en a pas non plus.
 
 ### Le relief mesuré de Mercure et de Vénus (GAL-PLANETARY-RELIEF-001, 2026-11-28)
 

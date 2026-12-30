@@ -712,6 +712,49 @@ describe('le relief sous les carreaux', () => {
     expect(host.shell[host.shell.length - 1]).toBe(1);
   });
 
+  it('le relief reste POSÉ quand une calotte fait redemander des carreaux grossiers', async () => {
+    // Mercure, 2026-12-30 : la calotte suivait le relief ANNONCÉ, qui s'éteint le temps que ces carreaux arrivent. Elle se retirait et
+    // revenait à chaque image, chaque fois en annulant toutes les requêtes (4 243 en 30 s).
+    const fetchTile = vi.fn<TileFetcher>(async () => bitmap());
+    const fetchHeights = vi.fn<HeightFetcher>(async (url) => {
+      const [level, row, column] = url
+        .replace(/\.hgt$/, '')
+        .split('/')
+        .slice(-3)
+        .map(Number);
+      return heightTileBytes(
+        { level: level!, row: row!, column: column! },
+        -2000
+      );
+    });
+    const engine = new PlanetarySurfaceEngine({
+      fallbackLevels: 0,
+      budget: { maxTiles: 25, maxConcurrentLoads: 25 },
+      fetchTile,
+      fetchHeights,
+    });
+    const host = makeHost();
+    engine.attach(host, TILESET, RADIUS_KM, HEIGHTS);
+    const camera = cameraAt(8);
+    expect(engine.reliefIsPosed).toBe(false);
+    engine.update(camera, 800);
+    await vi.waitFor(() => expect(host.shell.length).toBeGreaterThan(0));
+    engine.update(camera, 800);
+    expect(engine.state?.relief).not.toBeNull();
+    expect(engine.reliefIsPosed).toBe(true);
+
+    fetchTile.mockImplementation(() => new Promise(() => undefined));
+    engine.setPatch({
+      covers: () => true,
+      groundRadiusKm: () => null,
+      widthPx: 0,
+    });
+    engine.update(camera, 800);
+    expect(engine.state?.relief).toBeNull();
+    expect(engine.reliefIsPosed).toBe(true);
+    engine.dispose();
+  });
+
   it('borne la jupe au dénivelé du carreau, pas à la sphère abaissée', async () => {
     // Première version : la jupe descendait jusqu'à la sphère livrée abaissée, pour qu'on ne
     // voie jamais à travers. Sur la Lune cela fait dix kilomètres de mur sous CHAQUE carreau,

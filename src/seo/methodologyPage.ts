@@ -2039,7 +2039,7 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
   // La luminosité des surfaces : la règle et sa table, lues (2026-10-07).
   sections.push(brightnessSection(displayAlbedoTable, config, locale, name));
   sections.push(shadowSection(locale));
-  sections.push(polarSection(input.polarCaps, locale));
+  sections.push(polarSection(input.polarCaps, locale, name));
 
   // 9. Limites connues
   const earth = productionOf('earth');

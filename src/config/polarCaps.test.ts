@@ -7,6 +7,7 @@ import {
   polarImageUrl,
 } from './polarCaps';
 import { landingSitesOf } from './landingSites';
+import { POLAR_CAP_PRODUCTS, TILESET_PRODUCTS } from '@/registry/products';
 import {
   fromPolarPlane,
   polarTileSpanKm,
@@ -17,25 +18,41 @@ const manifestOf = (path: string): Record<string, unknown> =>
   JSON.parse(readFileSync(`public/${path}`, 'utf-8'));
 
 describe('les calottes polaires livrées', () => {
-  it('une par pôle de la Lune, et le manifeste dit le même pôle que la fiche', () => {
-    expect(POLAR_CAPS.map((cap) => cap.id).sort()).toEqual([
-      'moon-north',
-      'moon-south',
-    ]);
+  it('la fiche et le manifeste disent le même pôle, et l’image en vient', () => {
+    expect(POLAR_CAPS.length).toBeGreaterThan(0);
     for (const cap of POLAR_CAPS) {
       const heights = parsePolarHeights(manifestOf(cap.relief.manifestPath));
+      expect(cap.id).toBe(`${cap.body}-${cap.pole}`);
       expect(heights.grid.pole, cap.id).toBe(cap.pole);
-      expect(cap.imagery.template).toContain(
-        cap.pole === 'south' ? '/SP/' : '/NP/'
-      );
-      expect(cap.relief.title).toContain(cap.pole === 'south' ? '85S' : '85N');
+      if (cap.imagery.template) {
+        expect(cap.imagery.template).toContain(
+          cap.pole === 'south' ? '/SP/' : '/NP/'
+        );
+        expect(heights.imageUrl, cap.id).toBeNull();
+      } else
+        expect(
+          polarImageUrl(cap, heights, { level: 2, row: 1, column: 3 })
+        ).toMatch(new RegExp(`/${cap.id}/[0-9a-f]+/2/1/3\\.jpg$`));
+      if (cap.body === 'moon')
+        expect(cap.relief.title).toContain(
+          cap.pole === 'south' ? '85S' : '85N'
+        );
     }
   });
 
   it('l’image et le relief couvrent tout le disque dessiné', () => {
     for (const cap of POLAR_CAPS) {
       const heights = parsePolarHeights(manifestOf(cap.relief.manifestPath));
-      for (let level = heights.grid.baseLevel; level <= 8; level += 1)
+      const { grid } = heights;
+      // Le disque tient dans les 2 x 2 tuiles de base.
+      expect(polarTileSpanKm(grid, grid.baseLevel), cap.id).toBeGreaterThan(
+        cap.outerRadiusKm
+      );
+      expect(heights.withinKm.get(heights.coarsest), cap.id).toBeGreaterThan(
+        cap.outerRadiusKm
+      );
+      if (cap.body !== 'moon') continue;
+      for (let level = grid.baseLevel; level <= 8; level += 1)
         expect(heights.withinKm.get(level)).toBeGreaterThan(cap.outerRadiusKm);
       expect(hasPolarHeights(heights, { level: 9, row: 32, column: 32 })).toBe(
         true
@@ -48,16 +65,47 @@ describe('les calottes polaires livrées', () => {
 
   it('ramène l’indice de la calotte à celui de la grille publiée', () => {
     const cap = POLAR_CAPS.find((c) => c.id === 'moon-south')!;
-    const { grid } = parsePolarHeights(manifestOf(cap.relief.manifestPath));
+    const heights = parsePolarHeights(manifestOf(cap.relief.manifestPath));
+    const { grid } = heights;
     // Témoin : au niveau 4, les quatre tuiles qui se touchent au pôle sont 7 et 8 chez Trek.
-    expect(polarImageUrl(cap, grid, { level: 4, row: 0, column: 1 })).toContain(
-      '/4/7/8.png'
-    );
+    expect(
+      polarImageUrl(cap, heights, { level: 4, row: 0, column: 1 })
+    ).toContain('/4/7/8.png');
     expect(polarTileSpanKm(grid, cap.imagery.maxLevel)).toBeCloseTo(1.07, 2);
   });
 
+  /** Une calotte tirée du globe EST la mosaïque du globe : même titre, même finesse, même luminosité, ou la couture se verrait. */
+  it('une image reprise du globe garde le titre, les droits et la finesse de sa mosaïque', () => {
+    const recut = POLAR_CAP_PRODUCTS.filter((cap) => cap.imagery.fromTileset);
+    expect(recut.length).toBeGreaterThan(0);
+    for (const cap of recut) {
+      const source = TILESET_PRODUCTS.find(
+        (set) => set.id === cap.imagery.fromTileset
+      )!;
+      expect(source.body, cap.id).toBe(cap.body);
+      expect(cap.imagery.title).toBe(source.title);
+      expect(cap.imagery.acquired).toEqual(source.acquired);
+      expect(cap.imagery.tone).toBeUndefined();
+      if (source.rights === 'notice') expect(cap.rights).toBe('notice');
+      const credits = cap.providers.map((p) => p.name);
+      for (const provider of source.providers)
+        expect(credits, cap.id).toContain(provider.name);
+      const { grid } = parsePolarHeights(manifestOf(cap.relief.manifest));
+      const metres = (polarTileSpanKm(grid, cap.imagery.maxLevel) * 1000) / 256;
+      const { matrix, maxLevel } = source.service;
+      const degrees =
+        360 / (matrix.columnsAtLevelZero * 2 ** maxLevel * matrix.tileSizePx);
+      expect(
+        metres / ((degrees * Math.PI * grid.radiusKm * 1000) / 180),
+        cap.id
+      ).toBeCloseTo(1, 1);
+    }
+  });
+
   it('refuse un manifeste à moitié écrit', () => {
-    const whole = manifestOf(POLAR_CAPS[0]!.relief.manifestPath);
+    const whole = manifestOf(
+      POLAR_CAPS.find((cap) => cap.id === 'moon-south')!.relief.manifestPath
+    );
     expect(() => parsePolarHeights(whole)).not.toThrow();
     for (const [key, value] of [
       ['directory', '../ailleurs'],
@@ -77,7 +125,7 @@ describe('les calottes polaires livrées', () => {
   it('aucun site d’atterrissage de la Lune n’est sous une calotte', () => {
     const sites = landingSitesOf('moon');
     expect(sites.length).toBeGreaterThan(10);
-    for (const cap of POLAR_CAPS) {
+    for (const cap of POLAR_CAPS.filter((c) => c.body === 'moon')) {
       const { grid } = parsePolarHeights(manifestOf(cap.relief.manifestPath));
       for (const site of sites) {
         const p = toPolarPlane(grid, site.lat, site.lon);
@@ -93,7 +141,7 @@ describe('les calottes polaires livrées', () => {
       (pole) =>
         parsePolarHeights(
           manifestOf(
-            POLAR_CAPS.find((c) => c.pole === pole)!.relief.manifestPath
+            POLAR_CAPS.find((c) => c.id === `moon-${pole}`)!.relief.manifestPath
           )
         ).grid
     );

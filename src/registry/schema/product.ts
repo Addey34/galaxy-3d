@@ -742,7 +742,9 @@ const polarCap = z
       .object({
         title: z.string().min(1),
         instrument: z.string().min(1),
-        template: httpsUrl,
+        /** La mosaïque publiée en projection polaire. Absente : `fromTileset`, celle du globe, cuite avec le relief. */
+        template: httpsUrl.optional(),
+        fromTileset: kebabId.optional(),
         tileSizePx: z.number().int().positive(),
         maxLevel: z.number().int().min(1),
         /** Le gain qui met cette mosaïque à la luminosité de celle du globe, MESURÉ sur l'anneau où les deux se touchent. */
@@ -752,7 +754,8 @@ const polarCap = z
             measured: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
             method: z.string().min(1),
           })
-          .strict(),
+          .strict()
+          .optional(),
         acquired: capInterval,
       })
       .strict(),
@@ -766,12 +769,18 @@ const polarCap = z
       })
       .strict(),
     license: z.literal('other'),
-    rights: z.literal('public-domain'),
+    rights: z.enum(['public-domain', 'notice']),
     links: z.array(link).min(2),
     providers: z.array(provider).min(1),
     verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date ISO AAAA-MM-JJ'),
   })
   .strict()
+  .refine(
+    (cap) =>
+      (cap.imagery.template === undefined) !==
+      (cap.imagery.fromTileset === undefined),
+    'une calotte a une image publiée ou celle du globe, jamais les deux'
+  )
   .refine(
     (cap) =>
       cap.toneRadiusKm < cap.innerRadiusKm &&

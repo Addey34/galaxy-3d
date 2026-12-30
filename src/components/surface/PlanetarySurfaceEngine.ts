@@ -669,6 +669,15 @@ export class PlanetarySurfaceEngine {
     this._patch = patch;
   }
 
+  /**
+   * Le relief est POSÉ et la sphère livrée abaissée sous lui. Ce fait-là, et non le relief annoncé au bandeau : la calotte polaire
+   * posée, le globe redemande dessous des carreaux grossiers, n'annonce plus de relief le temps qu'ils arrivent, et la calotte
+   * se retirait puis revenait à chaque image (Mercure, 2026-12-30 : 4 243 requêtes annulées en 30 s, l'image restait floue).
+   */
+  get reliefIsPosed(): boolean {
+    return this._shellScaled;
+  }
+
   /** Rayon du sol sous la visée, en km : mesuré, sinon celui de référence. */
   get groundRadiusKm(): number {
     return this._measuredGroundKm ?? this._radiusKm;

@@ -52,13 +52,11 @@ import { SurfaceTile } from './SurfaceTile';
 
 /** Au-dessus du sol lu sous la caméra, ce qui peut dépasser l'horizon ou une boîte englobante (km). */
 const HIGHEST_RELIEF_KM = 7;
-/** Ancêtres demandés sous une feuille fine : le sol se précise par étapes au lieu d'attendre la plus fine. */
-const RELAY_LEVELS = [6, 8] as const;
+/** Ancêtres demandés sous une feuille fine, en niveaux au-dessus de la base : le sol se précise par étapes au lieu d'attendre la plus fine. */
+const RELAY_STEPS = [2, 4] as const;
 const MAX_HEIGHT_TILES = 64;
 const RETRY_MS = 8000;
 const MISSING_HOLD_MS = 600_000;
-/** Pas par côté d'un carreau : le pas du relief publié, ou un sur deux quand le budget est petit. */
-const FULL_SEGMENTS = 64;
 
 interface Place {
   latitudeDeg: number;
@@ -391,9 +389,10 @@ export class PolarCap implements GroundPatch {
     const now = performance.now();
     const order = new Map<string, TileIndex>();
     for (const root of this._roots()) order.set(keyOf(root), root);
-    for (const level of RELAY_LEVELS)
+    for (const step of RELAY_STEPS)
       for (const leaf of leaves)
-        if (leaf.level > level + 1) {
+        if (leaf.level > this._relief.grid.baseLevel + step + 1) {
+          const level = this._relief.grid.baseLevel + step;
           const relay = parentOf(leaf, level);
           order.set(keyOf(relay), relay);
         }
@@ -437,7 +436,7 @@ export class PolarCap implements GroundPatch {
           loadDeadline(failures),
           (signal, onHeaders) =>
             defaultFetcher(
-              polarImageUrl(this.set, this._relief.grid, index),
+              polarImageUrl(this.set, this._relief, index),
               signal,
               onHeaders
             ),
@@ -701,19 +700,21 @@ export class PolarCap implements GroundPatch {
     const window = heightWindow(
       index,
       relief.intervals,
+      relief.segments,
       relief.coarsest,
       relief.finest,
       (at) => hasPolarHeights(relief, at)
     );
     if (!window) throw new Error(`aucune hauteur pour ${keyOf(index)}`);
     const tile = await this._heightTile(window.index);
+    // Le pas du relief publié, ou un sur deux quand le budget est petit.
     const most =
       tileBudgetForSize(
         this._options.budget.maxTiles,
         this.set.imagery.tileSizePx
       ) >= 256 && !this._options.software
-        ? FULL_SEGMENTS
-        : FULL_SEGMENTS / 2;
+        ? relief.segments
+        : relief.segments / 2;
     let step = 1;
     while (window.segments / step > most) step *= 2;
     const segments = window.segments / step;
@@ -782,7 +783,10 @@ export class PolarCap implements GroundPatch {
       (polarTileSpanKm(grid, at) * 1000) / imagery.tileSizePx;
     const heights = Math.min(
       this._relief.finest,
-      Math.max(this._relief.coarsest, level - 2)
+      Math.max(
+        this._relief.coarsest,
+        level - Math.log2(this._relief.intervals / this._relief.segments)
+      )
     );
     return {
       main: this._under,

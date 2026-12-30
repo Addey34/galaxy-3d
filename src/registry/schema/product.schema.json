@@ -1240,6 +1240,10 @@
               "type": "string",
               "pattern": "^https:\\/\\/[^\\s\"']+$"
             },
+            "fromTileset": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
             "tileSizePx": {
               "type": "integer",
               "exclusiveMinimum": 0,
@@ -1308,10 +1312,8 @@
           "required": [
             "title",
             "instrument",
-            "template",
             "tileSizePx",
             "maxLevel",
-            "tone",
             "acquired"
           ],
           "additionalProperties": false
@@ -1382,7 +1384,10 @@
         },
         "rights": {
           "type": "string",
-          "const": "public-domain"
+          "enum": [
+            "public-domain",
+            "notice"
+          ]
         },
         "links": {
           "minItems": 2,

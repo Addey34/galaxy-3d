@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "mercury-south",
+  "type": "polarcap",
+  "body": "mercury",
+  "pole": "south",
+  "providerId": "nasa-trek",
+  "mission": "MESSENGER",
+  "toneRadiusKm": 560,
+  "innerRadiusKm": 600,
+  "outerRadiusKm": 630,
+  "imagery": {
+    "title": "MSGR MDIS, Mosaic South Polar BDR (Mercury_MESSENGER_MDIS_Basemap_BDR_SPole_166m)",
+    "instrument": "Mercury Dual Imaging System",
+    "template": "https://trek.nasa.gov/tiles/Mercury/SP/Mercury_MESSENGER_MDIS_Basemap_BDR_SPole_166m/1.0.0/default/default028mm/{TileMatrix}/{TileRow}/{TileCol}.png",
+    "tileSizePx": 256,
+    "maxLevel": 6,
+    "acquired": {
+      "interval": [
+        [
+          "2011-04-04T20:40:00Z",
+          "2015-04-30T19:26:00Z"
+        ]
+      ]
+    }
+  },
+  "relief": {
+    "title": "MESSENGER MDIS global digital elevation model, stereo control network (Mercury_Messenger_USGS_DEM_Global_665m_v2, 64 pixels/degree)",
+    "instrument": "Mercury Dual Imaging System",
+    "manifest": "assets/polar-heights/mercury-south/manifest.json",
+    "generatedBy": "scripts/bake-polar-heights.mjs",
+    "acquired": {
+      "interval": [
+        [
+          "2011-04-04T20:40:00Z",
+          "2015-04-30T19:26:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://trek.nasa.gov/tiles/Mercury/SP/Mercury_MESSENGER_MDIS_Basemap_BDR_SPole_166m/1.0.0/WMTSCapabilities.xml"
+    },
+    {
+      "rel": "via",
+      "href": "https://planetarymaps.usgs.gov/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA Solar System Treks",
+      "roles": [
+        "host"
+      ],
+      "url": "https://trek.nasa.gov/mercury/"
+    },
+    {
+      "name": "MESSENGER MDIS Team, Johns Hopkins University Applied Physics Laboratory",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "USGS Astrogeology Science Center",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://astrogeology.usgs.gov/"
+    },
+    {
+      "name": "Kris Becker et al. (USGS, Arizona State University, Johns Hopkins APL, Carnegie Institution for Science)",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-30"
+}

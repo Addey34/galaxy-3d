@@ -58,7 +58,7 @@ afterEach(() => {
 });
 
 function setup(pole: 'north' | 'south', latitudeDeg: number, altitudeKm = 40) {
-  const set = POLAR_CAPS.find((cap) => cap.pole === pole)!;
+  const set = POLAR_CAPS.find((cap) => cap.id === `moon-${pole}`)!;
   const relief = parsePolarHeights(
     JSON.parse(readFileSync(`public/${set.relief.manifestPath}`, 'utf-8'))
   );
