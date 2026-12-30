@@ -48,6 +48,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GeoMoon } from 'astronomy-engine';
 import { REGISTRY_CONFIG } from './lib/registry-config.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -320,7 +321,9 @@ const loader = await createServer({
 const load = (p) => loader.ssrLoadModule(p);
 const { CELESTIAL_CONFIG } = await load('/src/config/bodies.ts');
 const { flattenBodies } = await load('/src/config/catalog.ts');
-const { eclipticToScene } = await load('/src/core/frames.ts');
+const { eclipticToScene, equatorialToScene } = await load(
+  '/src/core/frames.ts'
+);
 const { jdTdbFromDate } = await load('/src/core/timeScale.ts');
 const { horizonsServiceFromDisk } = await load(
   '/src/core/horizonsTestFixture.ts'
@@ -702,12 +705,28 @@ async function segmentStates(
   return { ...probe, samples };
 }
 
+/**
+ * D'où se compte la distance à la planète. La Terre dessinée est au barycentre Terre-Lune, 4 700 km à côté de son centre ; la Lune est à
+ * sa vraie place, et l'engin que porte un segment LUNAIRE aussi. Compter la distance depuis la Terre dessinée lui prêtait cet écart voulu :
+ * TESS et Artemis 1 « ne tenaient » plus dès que leur segment lunaire était livré (2026-12-30). Sous un tel segment, on remonte de la Lune
+ * dessinée au vrai centre de la Terre, comme `flybyAccuracy.test.ts`.
+ */
+function originAU(enc, date) {
+  if (
+    enc.planet !== 'earth' ||
+    service._segmentAt(enc.probe, date)?.manifest.center !== 'moon'
+  )
+    return service.getCentreAU(enc.planet, date);
+  const { x, y, z } = GeoMoon(date);
+  return service.getCentreAU('moon', date).sub(equatorialToScene(x, y, z));
+}
+
 /** Écart relatif à la planète dessinée, sur les échantillons vrais d'une rencontre. */
 function measure(enc, samples, position) {
   let worst = { share: 0, errKm: 0, jd: samples[0].jd };
   for (const sample of samples) {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getCentreAU(enc.planet, date);
+    const planetPos = originAU(enc, date);
     const served = position(date);
     if (!planetPos || !served)
       return { share: Infinity, errKm: Infinity, jd: sample.jd };
@@ -738,7 +757,7 @@ async function findImpulses(enc, samples, segment, centerId, dynamics) {
   const intervals = new Set();
   for (const sample of samples) {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getCentreAU(enc.planet, date);
+    const planetPos = originAU(enc, date);
     const p = service.getHeliocentricAU(enc.probe, date);
     if (!planetPos || !p) continue;
     if (
@@ -746,9 +765,11 @@ async function findImpulses(enc, samples, segment, centerId, dynamics) {
       SEGMENT_SHARE * sample.rKm
     )
       continue;
-    intervals.add(
-      Math.floor((jdTdbFromDate(date) - m.startJdTdb) / m.stepDays)
+    const interval = Math.floor(
+      (jdTdbFromDate(date) - m.startJdTdb) / m.stepDays
     );
+    // Hors du segment, c'est un autre fichier qui sert la sonde : rien à y chercher (Artemis 1, une demande aux dates inversées).
+    if (interval >= 0 && interval < m.sampleCount - 1) intervals.add(interval);
   }
   // Intervalles contigus regroupés : une poussée déborde souvent sur ses deux voisins.
   const sorted = [...intervals].sort((a, b) => a - b);
@@ -1293,7 +1314,7 @@ const DETAIL_THRESHOLD_KM = 0.0001;
 /** L'écart relatif d'un échantillon de vérité à ce que `position` sert. */
 function shareAt(enc, sample, position) {
   const date = dateOfUtJd(sample.jd);
-  const body = service.getCentreAU(enc.planet, date);
+  const body = originAU(enc, date);
   const served = position(date);
   if (!body || !served) return Infinity;
   return (served.sub(body).distanceTo(sample.rel) * KM_PER_AU) / sample.rKm;
@@ -1469,7 +1490,7 @@ for (const enc of encounters) {
   const baseline = (d) => service._samplePosition(helio, d);
   const failing = samples.filter((sample) => {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getCentreAU(enc.planet, date);
+    const planetPos = originAU(enc, date);
     const p = baseline(date);
     if (!planetPos || !p) return false;
     return (

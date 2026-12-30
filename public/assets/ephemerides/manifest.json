@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-30T00:28:18.533Z",
+  "generatedAt": "2026-12-30T18:03:24.041Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -5666,12 +5666,12 @@
       "sampleCount": 14910
     },
     "tess": {
-      "file": "tess.841586fc4984.bin",
+      "file": "tess.45b16ea33921.bin",
       "target": "-95",
       "center": "sun",
       "startJdTdb": 2458228.5,
       "stepDays": 1,
-      "sampleCount": 3129
+      "sampleCount": 3716
     },
     "gaia": {
       "file": "gaia.78eced14897c.bin",
@@ -7194,15 +7194,6 @@
       "sampleCount": 204,
       "segmentOf": "stereo-b"
     },
-    "tess--earth-2018-05-04": {
-      "file": "tess--earth-2018-05-04.e10bd1f58b92.bin",
-      "target": "-95",
-      "center": "earth",
-      "startJdTdb": 2458228.5,
-      "stepDays": 0.5,
-      "sampleCount": 6257,
-      "segmentOf": "tess"
-    },
     "tianwen-1--earth-2020-07-24": {
       "file": "tianwen-1--earth-2020-07-24.8bbbddcb0196.bin",
       "target": "-9901491",
@@ -8587,13 +8578,22 @@
       "segmentOf": "stereo-b",
       "flyby": true
     },
+    "tess--earth-2018-05-04": {
+      "file": "tess--earth-2018-05-04.155ebbe51b8b.bin",
+      "target": "-95",
+      "center": "earth",
+      "startJdTdb": 2458228.5,
+      "stepDays": 0.5,
+      "sampleCount": 7431,
+      "segmentOf": "tess"
+    },
     "tess--moon-2018-05-17": {
-      "file": "tess--moon-2018-05-17.11abcfaf1d76.bin",
+      "file": "tess--moon-2018-05-17.dd98aa478123.bin",
       "target": "-95",
       "center": "moon",
       "startJdTdb": 2458255,
       "stepDays": 0.5,
-      "sampleCount": 5,
+      "sampleCount": 4,
       "segmentOf": "tess",
       "flyby": true
     }

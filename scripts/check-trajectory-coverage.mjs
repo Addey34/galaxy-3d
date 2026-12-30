@@ -97,7 +97,6 @@ export const ENDED = {
  * l'instant donné est au milieu de lui.
  */
 export const HOLES = {
-  tess: '2026-11-14 12:00',
   roman: '2026-12-31 12:00',
 };
 
