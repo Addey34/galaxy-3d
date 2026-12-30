@@ -68,6 +68,21 @@
     },
     {
       "kind": "flyTo",
+      "body": "kalliope",
+      "from": "linus",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Kalliope, 151 km wide, seen from the direction of its moon Linus. It weighs four times as much as water for its size: probably a metal core, laid bare by an ancient collision. Linus, 28 km wide, a giant among asteroid moons, may come from the same crash. It goes round in 3.6 days, 1,095 km away.",
+        "fr": "Calliope, 151 km de large, vue depuis la direction de sa lune Linus. À volume égal, elle pèse quatre fois plus que l’eau : sans doute un cœur de métal, mis à nu par une ancienne collision. Linus, 28 km, une géante parmi les lunes d’astéroïdes, viendrait du même choc. Elle tourne en 3,6 jours, à 1 095 km.",
+        "es": "Calíope, de 151 km de ancho, vista desde la dirección de su luna Linus. A igual volumen pesa cuatro veces más que el agua: probablemente un núcleo de metal, dejado al descubierto por una antigua colisión. Linus, de 28 km, una gigante entre las lunas de asteroides, vendría del mismo choque. Da la vuelta en 3,6 días, a 1 095 km.",
+        "pt-BR": "Calíope, com 151 km de largura, vista da direção da sua lua Linus. Para o mesmo volume, pesa quatro vezes mais do que a água: provavelmente um núcleo de metal, exposto por uma antiga colisão. Linus, com 28 km, uma gigante entre as luas de asteroides, viria do mesmo choque. Dá a volta em 3,6 dias, a 1 095 km."
+      }
+    },
+    {
+      "kind": "flyTo",
       "body": "chariklo",
       "distanceRadii": 11
     },

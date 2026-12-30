@@ -176,7 +176,9 @@
     "varda": 0.4955,
     "kamooalewa": 0.49948,
     "encke": 0.35492,
-    "hale-bopp": 0.30863
+    "hale-bopp": 0.30863,
+    "kalliope": 0.19231,
+    "camilla": 0.19231
   },
   "albedos": {
     "mercury": 0.142,
@@ -353,7 +355,9 @@
     "varda": 0.099,
     "kamooalewa": 0.59,
     "encke": 0.046,
-    "hale-bopp": 0.04
+    "hale-bopp": 0.04,
+    "kalliope": 0.166,
+    "camilla": 0.059
   },
   "rows": [
     {
@@ -2805,6 +2809,36 @@
       },
       "tintLuminance": 0.0648,
       "gain": 0.30863
+    },
+    {
+      "body": "kalliope",
+      "rule": "baked",
+      "albedo": 0.166,
+      "gain": 0.19231
+    },
+    {
+      "body": "linus",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "camilla",
+      "rule": "baked",
+      "albedo": 0.059,
+      "gain": 0.19231
+    },
+    {
+      "body": "camilla-s2",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "camilla-s1",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
     }
   ]
 }

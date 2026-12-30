@@ -374,6 +374,16 @@
       "path": "assets/models/toutatis/toutatis_shape_1k.glb",
       "bytes": 58844,
       "sha256": "c4f94d1082e9afb5897d666ede31dc93a3374f571e81ec29ca5759b04985fc03"
+    },
+    {
+      "path": "assets/models/camilla/camilla_shape_1k.glb",
+      "bytes": 15692,
+      "sha256": "b9cacbdf4c74dd5cef2c1a3284097bbbbde679c01bced6bc88e1fd7d996bf608"
+    },
+    {
+      "path": "assets/models/kalliope/kalliope_shape_1k.glb",
+      "bytes": 40220,
+      "sha256": "b01a8874e6ea39bb702a246c9e711c7047009f320ea6efc93acf63ab9dd9481a"
     }
   ],
   "retain": [

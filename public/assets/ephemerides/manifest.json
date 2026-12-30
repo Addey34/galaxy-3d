@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-30T00:28:18.533Z",
+  "generatedAt": "2026-12-30T11:12:52.841Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -8596,6 +8596,22 @@
       "sampleCount": 5,
       "segmentOf": "tess",
       "flyby": true
+    },
+    "kalliope": {
+      "file": "kalliope.bcf1512e8c79.bin",
+      "target": "22;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 8,
+      "sampleCount": 9177
+    },
+    "camilla": {
+      "file": "camilla.a8bf82e2d585.bin",
+      "target": "107;",
+      "center": "sun",
+      "startJdTdb": 2415020.5,
+      "stepDays": 16,
+      "sampleCount": 4589
     }
   }
 }

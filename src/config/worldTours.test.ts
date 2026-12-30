@@ -308,6 +308,10 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     says(id, 2, orbit('romulus').semiMajorAxisAU * KM_PER_AU);
     says(id, 2, period('romulus'), 1);
     says(id, 2, period('remus'), 1);
+    says(id, 4, 2 * radiusKm('kalliope'));
+    says(id, 4, 2 * radiusKm('linus'));
+    says(id, 4, orbit('linus').semiMajorAxisAU * KM_PER_AU);
+    says(id, 4, period('linus'), 1);
     // « Plus de vingt fois la pleine Lune ».
     const wide =
       (2 *

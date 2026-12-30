@@ -411,6 +411,7 @@ const SALACIA_LOCKED =
 const KLEOPATRA_AXES = 'or the semimajor axes 499 and 655 km';
 const KLEOPATRA_MOONS =
   'the sizes of the outer and inner satellites were estimated to 8.9±1.6 km and 6.9±1.6 km respectively';
+const KALLIOPE_SIZE = 'The volume-equivalent diameters of (22), D1 = 151.0 km';
 const PETIT_PRINCE =
   'Petit-Prince (Diameter~7 km) and S/2004 (45) 1 (Diameter~5 km). The two moons orbit at 1165 and 610 km';
 const HEKTOR_MASS =
@@ -823,6 +824,74 @@ const ARTICLE_VALUES: Record<
       orbitPeriodDays: {
         value: Number(((2 * Math.PI) / 1.3322).toFixed(4)),
         quote: 'Mean motion 1.3322 3.5047',
+      },
+    },
+  },
+  'marchis-2008-binaries': {
+    linus: {
+      distanceAU: { value: 1095 / KM_PER_AU, quote: '1095 ± 11 1180 ± 8' },
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed.linus.siderealPeriodDays,
+        quote: '3.596± 0.001 4.765 ± 0.001',
+      },
+    },
+  },
+  'broz-2023-kalliope': {
+    kalliope: {
+      radiusKm: { value: 75.5, quote: KALLIOPE_SIZE },
+      // La somme des masses, en masses solaires, moins la part de Linus : quatre chiffres, comme la fiche.
+      massKg: {
+        value: Number(
+          (
+            (3.902028e-12 * (1.3271244e20 / 6.6743e-11)) /
+            (1 + 6.129e-3)
+          ).toPrecision(4)
+        ),
+        quote: '3.902028 · 10-12 3.902434 · 10-12 1',
+      },
+      gravity: { value: gravityFromMass(7.712e18, 75.5), quote: KALLIOPE_SIZE },
+    },
+    linus: {
+      radiusKm: {
+        value: 14,
+        quote: 'we confirmed the size of Linus, (28 ± 1) km',
+      },
+    },
+  },
+  'pajuelo-2018-camilla': {
+    camilla: {
+      massKg: {
+        value: 1.12e19,
+        quote: 'Combining the mass of (1.12 ± 0.01) × 1019 kg',
+      },
+      gravity: {
+        value: gravityFromMass(1.12e19, 130),
+        quote: 'Combining the mass of (1.12 ± 0.01) × 1019 kg',
+      },
+    },
+    'camilla-s1': {
+      radiusKm: {
+        value: 6.35,
+        quote: 'implies a size of 12.7 ± 3.5 km for S1',
+      },
+      distanceAU: { value: 1247.8 / KM_PER_AU, quote: '1247.8 ± 3.8' },
+      orbitPeriodDays: {
+        value: 3.71234,
+        quote: 'P (day) 3.712 34 ± 0.000 04',
+      },
+    },
+    'camilla-s2': {
+      radiusKm: {
+        value: 2,
+        quote: 'this magnitude difference implies a size of 4.0 ± 1.2 km',
+      },
+      distanceAU: {
+        value: 643.8 / KM_PER_AU,
+        quote: '7.8 1.376 643.8 Orbital elements EQJ2000',
+      },
+      orbitPeriodDays: {
+        value: publishedOrbits.fixed['camilla-s2'].siderealPeriodDays,
+        quote: '7.8 1.376 643.8 Orbital elements EQJ2000',
       },
     },
   },

@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "kalliope",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Kalliope",
+      "fr": "Calliope",
+      "es": "Calíope",
+      "pt-BR": "Calíope"
+    },
+    "a": 2.909367506143094,
+    "e": 0.09886530269848341,
+    "iDeg": 13.70179944129848,
+    "omDeg": 65.96638821371042,
+    "wDeg": 358.2542119690447,
+    "maDeg": 318.7964837678097,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd9b48f",
+    "fallbackColor": "0x717171",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.65,
+      "albedo": 0.166,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.166 +/- 0.005",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Brož et al. 2023 (A&A 676, A60), DAMIT model 16282 (CC BY 4.0), used at its full 2,160 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Brož et al. 2023 (A&A 676, A60), modèle DAMIT 16282 (CC BY 4.0), employé avec ses 2 160 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Brož et al. 2023 (A&A 676, A60), modelo DAMIT 16282 (CC BY 4.0), usado con sus 2160 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Brož et al. 2023 (A&A 676, A60), modelo DAMIT 16282 (CC BY 4.0), usado com as suas 2160 facetas completas."
+      }
+    },
+    "description": {
+      "en": "A dense asteroid about 150 kilometres wide, named after the muse of epic poetry. It weighs four times as much as water for its size: a large part of it must be metal, as in a tiny Mercury. An ancient collision probably tore off its rocky shell and gave it its moon, Linus. It spins lying on its side.",
+      "fr": "Un astéroïde dense d’environ 150 kilomètres, qui porte le nom de la muse de la poésie épique. À volume égal, il pèse quatre fois plus que l’eau : une grande part doit être du métal, comme dans un Mercure en miniature. Une ancienne collision lui a sans doute arraché son enveloppe de roche et donné sa lune, Linus. Il tourne couché sur le côté.",
+      "es": "Un asteroide denso de unos 150 kilómetros, que lleva el nombre de la musa de la poesía épica. A igual volumen pesa cuatro veces más que el agua: una gran parte debe de ser metal, como en un Mercurio en miniatura. Una antigua colisión le arrancó probablemente su envoltura de roca y le dio su luna, Linus. Gira tumbado de lado.",
+      "pt-BR": "Um asteroide denso de cerca de 150 quilômetros, com o nome da musa da poesia épica. Para o mesmo volume, pesa quatro vezes mais do que a água: uma grande parte deve ser metal, como em um Mercúrio em miniatura. Uma antiga colisão provavelmente arrancou a sua camada de rocha e lhe deu a sua lua, Linus. Gira deitado de lado."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/22_Kalliope",
+      "fr": "https://fr.wikipedia.org/wiki/(22)_Calliope",
+      "es": "https://es.wikipedia.org/wiki/(22)_Cal%C3%ADope",
+      "pt-BR": "https://pt.wikipedia.org/wiki/22_Cal%C3%ADope"
+    },
+    "satellites": [
+      "linus"
+    ]
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 151
+      },
+      "source": "broz-2023-kalliope",
+      "method": "derived",
+      "uncertainty": 0.5,
+      "detail": "volumetricRadiusFromDiameter"
+    },
+    "massKg": {
+      "value": 7.712e+18,
+      "source": "broz-2023-kalliope",
+      "method": "measured"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 7.712e+18,
+        "$radiusKm": {
+          "$diameterKm": 151
+        }
+      },
+      "source": "broz-2023-kalliope",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 97.6,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 16282, Brož et al. (2023)"
+    },
+    "rotationPeriod": {
+      "value": 4.148202,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 16282, Brož et al. (2023)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (22;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur.",
+    "facts.massKg": "Somme des masses du tableau 2 (3,902028e-12 masse solaire), moins la part de Linus (6,129e-3)."
+  }
+}

@@ -47,6 +47,9 @@ const resolver = new BodyPositionResolver(
     ['skamandrios', 'hektor'],
     ['actaea', 'salacia'],
     ['ilmare', 'varda'],
+    ['linus', 'kalliope'],
+    ['camilla-s1', 'camilla'],
+    ['camilla-s2', 'camilla'],
   ]),
   new Map()
 );
@@ -742,6 +745,9 @@ describe.each([
   ['petit-prince', 'eugenia', 34, 'Marchis et al. 2010'],
   ['skamandrios', 'hektor', 13, 'Marchis et al. 2014'],
   ['ilmare', 'varda', 15, 'Proudfoot et al. 2026'],
+  ['linus', 'kalliope', 46, 'Marchis et al. 2008'],
+  ['camilla-s1', 'camilla', 80, 'Pajuelo et al. 2018'],
+  ['camilla-s2', 'camilla', 11, 'Pajuelo et al. 2018'],
 ] as const)('%s, la lune de %s', (name, primary, count, article) => {
   const { elements, gap, published: rows } = published.fixed[name];
   const cfg = CELESTIAL_CONFIG.bodies[primary]!.satellites![name]!;
@@ -793,4 +799,34 @@ it('Skamandrios tourne à la distance que donnent la masse et la période de son
       (6.6743e-11 * mass * (2.9651 * 86_400) ** 2) / (4 * Math.PI ** 2)
     ) / 1000;
   expect(Math.abs(axisKm / elements.semiMajorAxisKm - 1)).toBeLessThan(0.01);
+});
+
+/**
+ * LINUS, QUINZE ANS PLUS TARD (2026-12-30). Son orbite est ajustée sur des photos de 2001 à 2006. Brož et al. (2023, tableau 2) l'ont
+ * retrouvée fin 2021, quand elle passait devant Calliope et derrière elle, sans qu'aucune de leurs mesures serve ici : même tour moyen, même
+ * plan, et une place à quelques degrés près. La fiche annonce cet écart.
+ */
+it('Linus est encore à cinq degrés près là où une autre équipe l’a vue en 2021', () => {
+  const { elements } = published.fixed.linus;
+  // Leur période de rotation de Linus, supposée égale à son tour moyen (« Prot2 »).
+  expect(Math.abs(elements.periodDays - 3.595713)).toBeLessThan(1e-5);
+  // Leur nœud se compte à 90 degrés du nôtre, comme pour Cléopâtre ; leur longitude vraie part du même point.
+  const theirs = {
+    node: 373.127 - 90,
+    inclination: 88.774,
+    along: 359.793 - 373.127 + 180,
+  };
+  const epochJd = 2459546.692102;
+  const days = epochJd - 2440587.5 - Date.parse(elements.epoch) / 86_400_000;
+  const along =
+    elements.argPericentreDeg +
+    elements.meanAnomalyDeg +
+    (360 * days) / elements.periodDays;
+  const gap = ((((theirs.along - along) % 360) + 540) % 360) - 180;
+  expect(gap).toBeGreaterThan(4);
+  expect(gap).toBeLessThan(6);
+  expect(Math.abs(elements.ascendingNodeDeg - theirs.node)).toBeLessThan(3);
+  expect(Math.abs(elements.inclinationDeg - theirs.inclination)).toBeLessThan(
+    1
+  );
 });

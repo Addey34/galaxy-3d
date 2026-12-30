@@ -185,6 +185,8 @@
     "hektor": { "cache": ".cache/shapes/hektor_damit232.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/232/shape.obj", "dataset": "DAMIT, modèle 232 (Kaasalainen et al. (2002))", "flags": [ "--z-up" ] },
     "phaethon": { "cache": ".cache/shapes/phaethon_damit4394.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4394/shape.obj", "dataset": "DAMIT, modèle 4394 (Hanuš et al. (2018))", "flags": [ "--z-up" ] },
     "toutatis": { "cache": ".cache/shapes/toutatis.obj", "url": "https://echo.jpl.nasa.gov/asteroids/shapes/toutatis.obj", "dataset": "NASA/JPL, asteroid radar research, toutatis.obj (Hudson et Ostro 1995)", "flags": [ "--z-up" ] },
-    "geographos": { "cache": ".cache/shapes/geographos_damit270.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/270/shape.obj", "dataset": "DAMIT, modèle 270 (Ďurech et al. (2008))", "flags": [ "--z-up", "--scale=2.0633" ] }
+    "geographos": { "cache": ".cache/shapes/geographos_damit270.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/270/shape.obj", "dataset": "DAMIT, modèle 270 (Ďurech et al. (2008))", "flags": [ "--z-up", "--scale=2.0633" ] },
+    "kalliope": { "cache": ".cache/shapes/kalliope_damit16282.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/16282/shape.obj", "dataset": "DAMIT, modèle 16282 (Brož et al. (2023))", "flags": [ "--z-up" ] },
+    "camilla": { "cache": ".cache/shapes/camilla_damit1813.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/1813/shape.obj", "dataset": "DAMIT, modèle 1813 (Hanuš et al. (2017))", "flags": [ "--z-up" ] }
   }
 }

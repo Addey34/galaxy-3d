@@ -143,10 +143,13 @@ describe('pages d’atterrissage par corps', () => {
       expect(article.map((page) => page.body).sort()).toEqual(
         [
           'alexhelios',
+          'camilla-s1',
+          'camilla-s2',
           'cleoselene',
           'dactyl',
           'hiiaka',
           'ilmare',
+          'linus',
           'mk2',
           'namaka',
           'petit-prince',

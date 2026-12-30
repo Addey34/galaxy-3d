@@ -39,6 +39,12 @@
     },
     "kamooalewa": { "target": "469219;", "expectedName": "kamo`oalewa", "center": "sun", "splitAtSolutionEpoch": true },
     "encke": { "target": "90000091;", "expectedName": "encke", "center": "sun", "splitAtSolutionEpoch": true },
-    "hale-bopp": { "target": "90002260;", "expectedName": "hale-bopp", "center": "sun", "splitAtSolutionEpoch": true }
+    "hale-bopp": { "target": "90002260;", "expectedName": "hale-bopp", "center": "sun", "splitAtSolutionEpoch": true },
+    "kalliope": { "target": "22;", "expectedName": "kalliope", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "camilla": { "target": "107;", "expectedName": "camilla", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 16
+    }
   }
 }

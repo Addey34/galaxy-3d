@@ -60,7 +60,9 @@
     "varda": "174567",
     "kamooalewa": "469219",
     "encke": "2P",
-    "hale-bopp": "C/1995 O1"
+    "hale-bopp": "C/1995 O1",
+    "kalliope": "22",
+    "camilla": "107"
   },
   "nssdcaMasterCatalog": {
     "voyager1": {
@@ -255,7 +257,9 @@
         "eugenia": { "naifId": 2000045, "model": 1812, "expect": "(45) Eugenia", "iau": "stored_files/open/254/IAUspin.txt" },
         "hektor": { "naifId": 2000624, "model": 232, "expect": "(624) Hektor", "iau": "stored_files/open/749/IAUspin.txt" },
         "phaethon": { "naifId": 2003200, "model": 4394, "expect": "(3200) Phaethon", "iau": "stored_files/open/51144/IAUspin.txt" },
-        "geographos": { "naifId": 2001620, "model": 270, "expect": "(1620) Geographos" }
+        "geographos": { "naifId": 2001620, "model": 270, "expect": "(1620) Geographos" },
+        "kalliope": { "naifId": 2000022, "model": 16282, "expect": "(22) Kalliope", "iau": "stored_files/open/126504/IAUspin" },
+        "camilla": { "naifId": 2000107, "model": 1813, "expect": "(107) Camilla", "iau": "stored_files/open/355/IAUspin.txt" }
       }
     },
     "kernel": "pck00011.tpc",

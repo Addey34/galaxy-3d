@@ -1485,6 +1485,30 @@ const ARTICLES = {
       'Mean motion 1.3322 3.5047',
     ],
   },
+  'marchis-2008-binaries': {
+    arxivPdf: '0804.1383v1',
+    quotes: ['1095 ± 11 1180 ± 8', '3.596± 0.001 4.765 ± 0.001'],
+  },
+  'broz-2023-kalliope': {
+    arxivPdf: '2306.04768v1',
+    quotes: [
+      'we confirmed the size of Linus, (28 ± 1) km',
+      'The volume-equivalent diameters of (22), D1 = 151.0 km',
+      '3.902028 · 10-12 3.902434 · 10-12 1',
+      '6.129 · 10-3 6.129 · 10-3 day',
+    ],
+  },
+  'pajuelo-2018-camilla': {
+    arxivPdf: '1803.02722v1',
+    quotes: [
+      'Combining the mass of (1.12 ± 0.01) × 1019 kg',
+      'P (day) 3.712 34 ± 0.000 04',
+      '7.8 1.376 643.8 Orbital elements EQJ2000',
+      '1247.8 ± 3.8',
+      'implies a size of 12.7 ± 3.5 km for S1',
+      'this magnitude difference implies a size of 4.0 ± 1.2 km',
+    ],
+  },
   'marchis-2014-hektor': {
     arxivPdf: '1402.7336v1',
     quotes: [

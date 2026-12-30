@@ -329,5 +329,7 @@
   "gaia": { "en": "Gaia", "fr": "Gaia", "es": "Gaia", "pt-BR": "Gaia" },
   "euclid": { "en": "Euclid", "fr": "Euclid", "es": "Euclid", "pt-BR": "Euclid" },
   "roman": { "en": "Roman Space Telescope", "fr": "Télescope Roman", "es": "Telescopio Roman", "pt-BR": "Telescópio Roman" },
-  "roadster": { "en": "Tesla Roadster", "fr": "Tesla Roadster", "es": "Tesla Roadster", "pt-BR": "Tesla Roadster" }
+  "roadster": { "en": "Tesla Roadster", "fr": "Tesla Roadster", "es": "Tesla Roadster", "pt-BR": "Tesla Roadster" },
+  "kalliope": { "en": "Kalliope", "fr": "Calliope", "es": "Calíope", "pt-BR": "Calíope" },
+  "camilla": { "en": "Camilla", "fr": "Camille", "es": "Camila", "pt-BR": "Camila" }
 }

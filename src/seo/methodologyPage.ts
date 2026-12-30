@@ -806,6 +806,11 @@ function methodologyPage(input: MethodologyInput, locale: DocLocale): DocPage {
         names: [],
         years: [from.slice(0, 4), to.slice(0, 4)],
       };
+      // Deux lunes d'un même article n'ont pas été suivies aussi longtemps : la période donnée est celle qui les couvre toutes.
+      group.years = [
+        [group.years[0]!, from.slice(0, 4)].sort()[0]!,
+        [group.years[1]!, to.slice(0, 4)].sort()[1]!,
+      ];
       group.names.push(
         `${escapeHtml(name(id, lang))} (${exact(meanKm, lang)} km)`
       );

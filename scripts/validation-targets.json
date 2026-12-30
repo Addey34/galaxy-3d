@@ -604,7 +604,9 @@
     "gaia": { "command": "-139479", "expect": "gaia" },
     "euclid": { "command": "-680", "expect": "euclid" },
     "roman": { "command": "-211", "expect": "roman space telescope" },
-    "roadster": { "command": "-143205", "expect": "spacex roadster" }
+    "roadster": { "command": "-143205", "expect": "spacex roadster" },
+    "kalliope": { "command": "22;", "expect": "kalliope" },
+    "camilla": { "command": "107;", "expect": "camilla" }
   },
   "centers": {
     "vesta": {

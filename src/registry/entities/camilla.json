@@ -1,0 +1,118 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "camilla",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Camilla",
+      "fr": "Camille",
+      "es": "Camila",
+      "pt-BR": "Camila"
+    },
+    "a": 3.494012609396873,
+    "e": 0.06663571224081617,
+    "iDeg": 9.999028018827238,
+    "omDeg": 172.4864054811919,
+    "wDeg": 303.5906081865825,
+    "maDeg": 338.8901747960684,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x7fa3c9",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.47,
+      "albedo": 0.059,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.059 +/- 0.012",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Hanuš et al. 2017 (A&A 601, A114), DAMIT model 1813 (CC BY 4.0), used at its full 800 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Hanuš et al. 2017 (A&A 601, A114), modèle DAMIT 1813 (CC BY 4.0), employé avec ses 800 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1813 (CC BY 4.0), usado con sus 800 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 1813 (CC BY 4.0), usado com as suas 800 facetas completas."
+      }
+    },
+    "description": {
+      "en": "A dark asteroid about 260 kilometres wide, just beyond the outer edge of the main belt. It is so light for its size that it must hold ice and empty spaces. Two moons go around it: one was found in 2001 by the Hubble telescope, the other, smaller and closer, was announced in 2016.",
+      "fr": "Un astéroïde sombre d’environ 260 kilomètres, juste au-delà du bord extérieur de la ceinture principale. Il est si léger pour sa taille qu’il doit contenir de la glace et des vides. Deux lunes tournent autour de lui : l’une trouvée en 2001 par le télescope Hubble, l’autre, plus petite et plus proche, annoncée en 2016.",
+      "es": "Un asteroide oscuro de unos 260 kilómetros, justo más allá del borde exterior del cinturón principal. Es tan ligero para su tamaño que debe de contener hielo y huecos. Dos lunas giran a su alrededor: una hallada en 2001 por el telescopio Hubble; la otra, más pequeña y más cercana, anunciada en 2016.",
+      "pt-BR": "Um asteroide escuro de cerca de 260 quilômetros, logo além da borda externa do cinturão principal. É tão leve para o seu tamanho que deve conter gelo e espaços vazios. Duas luas giram ao seu redor: uma encontrada em 2001 pelo telescópio Hubble; a outra, menor e mais próxima, anunciada em 2016."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/107_Camilla",
+      "fr": "https://fr.wikipedia.org/wiki/(107)_Camille",
+      "es": "https://es.wikipedia.org/wiki/(107)_Camila",
+      "pt-BR": "https://pt.wikipedia.org/wiki/107_Camila"
+    },
+    "satellites": [
+      "camilla-s2",
+      "camilla-s1"
+    ]
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 260
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 3,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 1813, Hanuš et al. (2017)"
+    },
+    "massKg": {
+      "value": 1.12e+19,
+      "source": "pajuelo-2018-camilla",
+      "method": "measured"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 1.12e+19,
+        "$radiusKm": {
+          "$diameterKm": 260
+        }
+      },
+      "source": "pajuelo-2018-camilla",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 2,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 24.7,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 1813, Hanuš et al. (2017)"
+    },
+    "rotationPeriod": {
+      "value": 4.843928,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 1813, Hanuš et al. (2017)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (107;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

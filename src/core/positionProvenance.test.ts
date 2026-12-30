@@ -197,10 +197,13 @@ describe('couverture déclarée par source', () => {
     // L'écart des autres se mesure à des observations passées, jamais jusqu'à aujourd'hui (`publishedOrbit.to` de chaque fiche). La fiche le dit (`position.error.publishedOutside`).
     expect(missing.sort()).toEqual([
       'alexhelios (kepler, relatif)',
+      'camilla-s1 (kepler, relatif)',
+      'camilla-s2 (kepler, relatif)',
       'cleoselene (kepler, relatif)',
       'dactyl (kepler, relatif)',
       'daphnis (kepler, relatif)',
       'ilmare (kepler, relatif)',
+      'linus (kepler, relatif)',
       'mk2 (kepler, relatif)',
       'petit-prince (kepler, relatif)',
       'queta (kepler, relatif)',
