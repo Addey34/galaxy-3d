@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error : script .mjs sans déclaration de types
-import { compareFiles } from '../../scripts/check-asset-origin.mjs';
+import {
+  buildingTiles,
+  compareFiles,
+} from '../../scripts/check-asset-origin.mjs';
 
 describe('garde de l’origine des gros fichiers', () => {
   const local = new Map([
@@ -27,5 +30,15 @@ describe('garde de l’origine des gros fichiers', () => {
     expect(compareFiles(local, remote)).toEqual([
       "taille 9 sur l'origine, 10 dans la build : assets/textures/a.jpg",
     ]);
+  });
+
+  it('attend chaque tuile d’immeubles qu’un manifeste annonce, à sa taille', () => {
+    expect(
+      buildingTiles({
+        directory: 'assets/buildings/ville/abc',
+        zoom: 14,
+        tiles: [{ column: 3, row: 5, buildings: 2, bytes: 70 }],
+      })
+    ).toEqual([['assets/buildings/ville/abc/14/3/5.bin', 70]]);
   });
 });

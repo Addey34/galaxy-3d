@@ -12,9 +12,13 @@
  *
  * Deux origines : `VITE_ASSET_ORIGIN` (éphémérides, lues par `Range`) et `VITE_STATIC_ORIGIN`
  * (textures et modèles). Sans `VITE_ASSET_ORIGIN` il n'y a rien à vérifier et le script sort en code 0.
+ * Les tuiles d'IMMEUBLES (2026-12-30) ne sont pas dans la build : leurs manifestes, si, avec la taille de chacune.
+ * Une ville au manifeste publié sans ses tuiles se choisirait dans l'application et ne montrerait rien. Sur une
+ * répétition (`workflow_dispatch`), qui ne publie pas, ce manque-là AVERTIT ; avant une publication, il bloque.
+ *
  * Sortie : 0 tout est là, 1 manque ou taille différente, 2 origine illisible.
  */
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -23,7 +27,9 @@ const ORIGIN = clean(process.env.VITE_ASSET_ORIGIN);
 // Textures et modèles : origine statique (Cloudflare), à défaut celle des éphémérides.
 const STATIC = clean(process.env.VITE_STATIC_ORIGIN) || ORIGIN;
 const originOf = (path) =>
-  path.startsWith('assets/ephemerides/') ? ORIGIN : STATIC;
+  path.startsWith('assets/ephemerides/') || path.startsWith('assets/buildings/')
+    ? ORIGIN
+    : STATIC;
 const ROOT = process.env.DIST_DIR ?? 'dist';
 const DIRS = ['assets/textures', 'assets/models', 'assets/ephemerides'];
 const CONCURRENCY = 12;
@@ -34,6 +40,14 @@ async function* walk(dir) {
     if (entry.isDirectory()) yield* walk(path);
     else yield path;
   }
+}
+
+/** Les tuiles que chaque manifeste d'immeubles annonce : chemin et taille. */
+export function buildingTiles(manifest) {
+  return manifest.tiles.map((tile) => [
+    `${manifest.directory}/${manifest.zoom}/${tile.column}/${tile.row}.bin`,
+    tile.bytes,
+  ]);
 }
 
 /** Compare ce que la build porte à ce que l'origine annonce, et nomme chaque écart. */
@@ -88,6 +102,14 @@ async function main() {
     console.error(`aucun fichier lourd dans ${ROOT} : la build manque ?`);
     return 2;
   }
+  if (ORIGIN) {
+    const index = join(ROOT, 'assets/buildings/index.json');
+    for (const set of JSON.parse(await readFile(index, 'utf-8')).sets)
+      for (const [path, size] of buildingTiles(
+        JSON.parse(await readFile(join(ROOT, set.manifest), 'utf-8'))
+      ))
+        local.set(path, size);
+  }
   const remote = new Map();
   const queue = [...local.keys()];
   let unreadable = 0;
@@ -118,6 +140,15 @@ async function main() {
       `${problems.length} écart(s) entre la build et ses origines :`
     );
     for (const p of problems.slice(0, 20)) console.error(`  ${p}`);
+    if (
+      process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' &&
+      problems.every((p) => p.includes(' : assets/buildings/'))
+    ) {
+      console.log(
+        `::warning::${problems.length} tuiles d'immeubles à envoyer avant de fusionner`
+      );
+      return 0;
+    }
     return 1;
   }
   console.log(
