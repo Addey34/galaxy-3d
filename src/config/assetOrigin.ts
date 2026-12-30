@@ -34,8 +34,10 @@ export const STATIC_ORIGIN: string =
 /**
  * Le manifeste que l'application demande : celui des mondes du démarrage (`scripts/lib/startup-manifest.mjs`). Il s'appelle
  * `manifest.json` parce que le serveur de données donne à ce nom-là un cache court.
+ * Le dossier était `startup` jusqu'au 2026-12-30 : l'ancien fichier, où les sondes figurent, reste sur le serveur pour les visiteurs qui ont
+ * encore la version d'avant. Un manifeste qui PERD des entrées change donc d'adresse.
  */
-export const STARTUP_MANIFEST_PATH = 'assets/ephemerides/startup/manifest.json';
+export const STARTUP_MANIFEST_PATH = 'assets/ephemerides/boot/manifest.json';
 
 /** Les éphémérides sont lues par `Range` : seule leur origine le sert. */
 export function originFor(

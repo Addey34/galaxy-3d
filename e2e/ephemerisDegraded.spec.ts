@@ -64,7 +64,7 @@ const openBody = async (page: Page, body: string): Promise<void> => {
  */
 async function neededBodies(page: Page): Promise<number> {
   return page.evaluate(async (iso: string) => {
-    const response = await fetch('/assets/ephemerides/startup/manifest.json');
+    const response = await fetch('/assets/ephemerides/boot/manifest.json');
     const manifest = (await response.json()) as {
       bodies: Record<
         string,
@@ -103,7 +103,7 @@ test('what arrived still serves, and what is missing is said on screen', async (
   // Et le compte a bien un sens : il est inférieur au manifeste, parce que deux missions
   // closes n'ont rien à recevoir à cette date.
   const inManifest = await page.evaluate(async () => {
-    const response = await fetch('/assets/ephemerides/startup/manifest.json');
+    const response = await fetch('/assets/ephemerides/boot/manifest.json');
     const manifest = (await response.json()) as {
       bodies: Record<string, unknown>;
     };

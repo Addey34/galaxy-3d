@@ -60,7 +60,7 @@
         ]
       },
       {
-        "source": "/assets/ephemerides/startup/manifest.json",
+        "source": "/assets/ephemerides/boot/manifest.json",
         "headers": [
           {
             "key": "Cache-Control",

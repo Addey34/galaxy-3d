@@ -1849,7 +1849,7 @@ export default defineConfig({
             // le réseau à chaque fois que possible — cohérent avec le Cache-Control d'1h que
             // Firebase applique déjà à ce chemin précis (voir firebase.json).
             urlPattern: ({ url }) =>
-              url.pathname === '/assets/ephemerides/startup/manifest.json',
+              url.pathname === '/assets/ephemerides/boot/manifest.json',
             handler: 'NetworkFirst',
             options: {
               cacheName: 'ssv-ephemeris-manifest',

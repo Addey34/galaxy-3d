@@ -45,7 +45,7 @@ export const horizonsManifest = JSON.parse(
 
 /** Celui que l'application charge au démarrage : le même, sans les mondes tardifs (`src/build/lateWorlds.ts`). */
 export const startupManifest = JSON.parse(
-  readFileSync(EPHEMERIDES_DIR + 'startup/manifest.json', 'utf-8')
+  readFileSync(EPHEMERIDES_DIR + 'boot/manifest.json', 'utf-8')
 ) as { bodies: Record<string, HorizonsManifestEntry> };
 
 /** Les vingt-cinq sondes de Galaxy au 2026-12-24 : une liste FIGÉE, pour que ces mesures ne bougent pas à chaque sonde de plus. */

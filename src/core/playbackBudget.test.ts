@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import startup from '../../public/assets/ephemerides/startup/manifest.json';
+import startup from '../../public/assets/ephemerides/boot/manifest.json';
 import { openedCraftManifest as manifest } from './horizonsTestFixture';
 import {
   BYTES_PER_SAMPLE,

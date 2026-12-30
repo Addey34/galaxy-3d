@@ -160,7 +160,7 @@ async function assertCardIsNotImmutable() {
 /** Les URLs stables qui peuvent changer entre deux releases doivent se revalider rapidement. */
 async function assertStableAssetsRevalidate() {
   const paths = [
-    '/assets/ephemerides/startup/manifest.json',
+    '/assets/ephemerides/boot/manifest.json',
     '/assets/textures/earth/earth_surface_1k.jpg',
   ];
   for (const path of paths) {

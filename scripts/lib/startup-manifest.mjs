@@ -3,7 +3,7 @@
  * LE MANIFESTE DES ÉPHÉMÉRIDES QUE LE DÉMARRAGE DEMANDE, dérivé du manifeste complet.
  *
  * `public/assets/ephemerides/manifest.json` reste le propriétaire : tous les outils et les tests le lisent. Mais il grandit d'environ
- * 300 octets par monde et il est demandé à CHAQUE démarrage. `startup/manifest.json` en est la copie sans les mondes tardifs
+ * 300 octets par monde et il est demandé à CHAQUE démarrage. `boot/manifest.json` en est la copie sans les mondes tardifs
  * (`"startup": false` dans leur fiche) et sans indentation ; un monde tardif reçoit son entrée dans son paquet
  * (`src/build/worldsPlugin.ts`). Le dossier est à part pour que le serveur de données lui applique la règle de cache qu'il
  * applique déjà à tout `manifest.json`.
@@ -16,7 +16,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-export const STARTUP_MANIFEST = 'startup/manifest.json';
+export const STARTUP_MANIFEST = 'boot/manifest.json';
 
 /** Les mondes et les sondes tardifs, lus dans les fiches. */
 export function lateWorldIds(root = ROOT) {
@@ -52,7 +52,7 @@ export function startupManifest(manifest, late) {
   };
 }
 
-/** Redérive `startup/manifest.json` depuis le manifeste complet du dossier. À appeler après TOUTE écriture de celui-ci. */
+/** Redérive `boot/manifest.json` depuis le manifeste complet du dossier. À appeler après TOUTE écriture de celui-ci. */
 export function refreshStartupManifest(
   directory = join(ROOT, 'public/assets/ephemerides'),
   late = lateWorldIds()
