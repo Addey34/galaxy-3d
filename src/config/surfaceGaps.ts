@@ -86,12 +86,6 @@ export interface RegionGap {
 export const REGION_GAPS: readonly RegionGap[] = [
   {
     body: 'moon',
-    place: 'Odysseus (80 S), Athena (85 S)',
-    detail:
-      'les deux sites sont hors de la mosaique polaire de 1 m, qui finit a 136 km du pole (Athena en est a 158 km) ; chacun demande sa propre image regionale',
-  },
-  {
-    body: 'moon',
     place: 'Surveyor 6 (Sinus Medii)',
     detail:
       'aucune mosaique NAC controlee ni ortho-image de ce site a l’archive du LROC',

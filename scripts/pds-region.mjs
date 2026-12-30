@@ -85,6 +85,8 @@ export function readRegionSource(file, source) {
       pixelsPerDegree,
       standardParallel,
       centerLongitude,
+      window: source.window,
+      enclosedShadows: source.enclosedShadows,
     });
   const latTop = label.number('LINE_PROJECTION_OFFSET') / pixelsPerDegree;
   const lonWest =
@@ -235,6 +237,59 @@ export function fillShadows(data, width, shadow) {
 }
 
 /**
+ * Les trous ENTOURÉS d'image d'une ortho-image rasante (Odysseus, 80° sud) : le relief stéréo n'a pas de valeur au fond des cratères à
+ * l'ombre, et la carte générale y mettait des taches claires. Chaque trou qui ne touche pas l'extérieur de la bande prend la valeur du quart
+ * le plus sombre de son bord ; le reste demeure sans donnée. À ne demander (`source.enclosedShadows`) que si `rims` montre des bords sombres.
+ */
+export function fillEnclosedShadows(data, width) {
+  const height = data.length / width;
+  const seen = new Uint8Array(data.length);
+  const stack = [];
+  const push = (i, rim) => {
+    if (seen[i]) return;
+    if (Number.isNaN(data[i])) {
+      seen[i] = 1;
+      stack.push(i);
+    } else if (rim) rim.push(data[i]);
+  };
+  const flood = (rim, found) => {
+    while (stack.length) {
+      const i = stack.pop();
+      found?.push(i);
+      const x = i % width;
+      if (x > 0) push(i - 1, rim);
+      if (x < width - 1) push(i + 1, rim);
+      if (i >= width) push(i - width, rim);
+      if (i < data.length - width) push(i + width, rim);
+    }
+  };
+  for (let x = 0; x < width; x++) {
+    push(x);
+    push(data.length - 1 - x);
+  }
+  for (let y = 0; y < height; y++) {
+    push(y * width);
+    push(y * width + width - 1);
+  }
+  flood();
+  const rims = [];
+  let filled = 0;
+  for (let start = 0; start < data.length; start++) {
+    if (seen[start] || !Number.isNaN(data[start])) continue;
+    const rim = [];
+    const found = [];
+    push(start);
+    flood(rim, found);
+    rim.sort((a, b) => a - b);
+    const dark = rim[rim.length >> 2];
+    for (const i of found) data[i] = dark;
+    filled += found.length;
+    rims.push({ pixels: found.length, median: rim[rim.length >> 1], dark });
+  }
+  return { filled, rims };
+}
+
+/**
  * Une ortho-image en STÉRÉOGRAPHIQUE POLAIRE (le site de Chandrayaan-3, 69° sud) : l'échelle est vraie au parallèle publié, la longitude
  * centrale est verticale. L'emprise à cuire est son cadre.
  */
@@ -252,27 +307,59 @@ function readPolar(source) {
     scaleM,
   };
   const at = (x, y) => geographicOfPolar(polar, x, y);
-  // L'étiquette ne publie pas les extrêmes du cadre (une projection polaire courbe ses bords) mais ceux de points précis, retrouvés par la
-  // mesure : le milieu du bord haut sous la longitude centrale, les deux coins du haut, le coin bas gauche. On confronte les mêmes points.
   const axis = -polar.originX / scaleM;
-  const deviations = {
-    MAXIMUM_LATITUDE: at(axis, 0).lat - label.number('MAXIMUM_LATITUDE'),
-    MINIMUM_LATITUDE: at(0, height - 1).lat - label.number('MINIMUM_LATITUDE'),
-    WESTERNMOST_LONGITUDE: at(0, 0).lon - label.number('WESTERNMOST_LONGITUDE'),
-    EASTERNMOST_LONGITUDE:
-      at(width - 1, 0).lon - label.number('EASTERNMOST_LONGITUDE'),
+  const right = width - 1;
+  const bottom = height - 1;
+  const corners = [at(0, 0), at(right, 0), at(0, bottom), at(right, bottom)];
+  const edge = [...corners, at(axis, 0), at(axis, bottom)];
+  // Les étiquettes publient leur emprise de trois façons, retrouvées par la mesure. Celle de Chandrayaan-3 : des points précis (le milieu du
+  // bord haut sous la longitude centrale, les deux coins du haut, le coin bas gauche). Celle d'Odysseus : les vrais extrêmes du cadre, l'axe
+  // compris s'il le traverse. Celle de la mosaïque d'Athena : l'étendue de ses images, dont seul le bord haut est celui du cadre ; le reste
+  // doit tenir dedans. L'une d'elles doit tomber juste, à cinq pixels près au sol, en entier.
+  const published = {
+    MAXIMUM_LATITUDE: label.number('MAXIMUM_LATITUDE'),
+    MINIMUM_LATITUDE: label.number('MINIMUM_LATITUDE'),
+    WESTERNMOST_LONGITUDE: label.number('WESTERNMOST_LONGITUDE'),
+    EASTERNMOST_LONGITUDE: label.number('EASTERNMOST_LONGITUDE'),
   };
-  for (const [key, value] of Object.entries(deviations))
-    if (Math.abs(value) > 5 / pixelsPerDegree)
-      throw new Error(
-        `${key} : ${(value * pixelsPerDegree).toFixed(1)} pixels d'écart à l'étiquette`
-      );
-  // L'emprise à cuire, elle, est le vrai cadre : ses coins, et ses bords haut et bas sous la longitude centrale.
-  const edge = [0, axis, width - 1].flatMap((x) => [
-    at(x, 0),
-    at(x, height - 1),
-  ]);
-  const window = {
+  const keys = Object.keys(published);
+  const crossed = axis >= 0 && axis <= right ? edge : corners;
+  const extremes = (key) => crossed.map((e) => e[key]);
+  const frame = [
+    Math.max(...extremes('lat')),
+    Math.min(...extremes('lat')),
+    Math.min(...extremes('lon')),
+    Math.max(...extremes('lon')),
+  ];
+  const [north, south, west, east] = Object.values(published);
+  const inside = south >= frame[1] && west >= frame[2] && east <= frame[3];
+  // Un degré de longitude, si près du pôle, est bien plus court au sol qu'un degré de latitude.
+  const eastPixels =
+    pixelsPerDegree *
+    Math.cos((Math.min(Math.abs(north), Math.abs(south)) * Math.PI) / 180);
+  const worst = (deviation) =>
+    Math.max(
+      ...keys.map(
+        (key) =>
+          Math.abs(deviation[key]) *
+          (key.endsWith('LATITUDE') ? pixelsPerDegree : eastPixels)
+      )
+    );
+  const deviations = [
+    [at(axis, 0).lat, at(0, bottom).lat, at(0, 0).lon, at(right, 0).lon],
+    frame,
+    ...(inside ? [[at(axis, 0).lat, south, west, east]] : []),
+  ]
+    .map((read) =>
+      Object.fromEntries(keys.map((key, i) => [key, read[i] - published[key]]))
+    )
+    .reduce((a, b) => (worst(b) < worst(a) ? b : a));
+  if (worst(deviations) > 5)
+    throw new Error(
+      `emprise de l'étiquette : ${worst(deviations).toFixed(1)} pixels d'écart (${JSON.stringify(deviations)})`
+    );
+  // L'emprise à cuire est le vrai cadre, ou la fenêtre que la recette y découpe (GAL-REGIONAL-EXPLORATION-001).
+  const window = source.window ?? {
     west: normalizeLongitude(Math.min(...edge.map((e) => e.lon))),
     east: normalizeLongitude(Math.max(...edge.map((e) => e.lon))),
     south: Math.min(...edge.map((e) => e.lat)),
@@ -281,6 +368,7 @@ function readPolar(source) {
   const data = new Float32Array(width * height);
   for (let i = 0; i < data.length; i++)
     data[i] = sample.read(buffer, offset + i * sample.bytes);
+  if (source.enclosedShadows) fillEnclosedShadows(data, width);
   return {
     sha256: createHash('sha256').update(buffer).digest('hex'),
     bytes: buffer.length,

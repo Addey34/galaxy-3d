@@ -251,6 +251,8 @@ describe('la donnée publiée, lue sans être modifiée', () => {
   const ADOPTED_AFTER_FREEZE: Record<string, number[]> = {
     mercury: [16508, 16509, 16510, 16511, 16512, 16513, 16514, 16519, 16520],
     mars: [16515, 16516, 16517],
+    // Rima Wollaston et Rima Toscanelli, adoptées le 2026-12-28.
+    moon: [16521, 16522],
   };
 
   for (const [body, c] of bodies) {

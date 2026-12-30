@@ -1,0 +1,124 @@
+{
+  "id": "moon-lroc-nac-athena-5m",
+  "body": "moon",
+  "source": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/BDR/NAC_ROI/MNMOUTONLOB/NAC_ROI_MNMOUTONLOB_P847S0283_5M.IMG",
+    "bytes": 568019520,
+    "sha256": "7749e969082dec63f87dade326f81e118eb5288ad622f341245d8175ee79f58d",
+    "width": 13602,
+    "height": 10439,
+    "channels": 1,
+    "format": "PDS3 PC_REAL 32 bits",
+    "productId": "NAC_ROI_MNMOUTONLOB_P847S0283_5M",
+    "productVersion": "v1.2",
+    "productCreated": "2026-10-22T22:19:02",
+    "productWidth": 13602,
+    "productHeight": 10439,
+    "window": {
+      "west": 27.2,
+      "east": 31.2,
+      "south": -84.99,
+      "north": -84.59
+    },
+    "pixelsPerDegree": 6064.6700848299,
+    "standardParallel": -84.7,
+    "centerLongitude": 28.3,
+    "radiusKm": 1737.4,
+    "georeferenceDeviationDeg": {
+      "MAXIMUM_LATITUDE": 0.000013759790107314984,
+      "MINIMUM_LATITUDE": 0,
+      "WESTERNMOST_LONGITUDE": 0,
+      "EASTERNMOST_LONGITUDE": 0
+    }
+  },
+  "region": {
+    "bbox": [
+      27.0703125,
+      -85.078125,
+      31.2890625,
+      -84.375
+    ],
+    "levels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "writtenLevels": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "fill": {
+      "base": "moon-lroc-wac-global-303ppd-v02",
+      "level": 8
+    },
+    "dnPerUnit": 486.74,
+    "toneMatch": {
+      "reference": "LRO WAC v02 (Trek), niveau 8",
+      "method": "facteur = niveau moyen de la base / valeur moyenne de la région réduite à la maille de la base, sur les échantillons communs (scripts/region-tone-match.mjs)",
+      "baseMeanDn": 62.391,
+      "regionMean": 0.128181,
+      "samples": 212722,
+      "correlation": 0.447,
+      "note": "Appariement de continuité à la base (éclairage différent), pas un étalonnage radiométrique ; la corrélation ne le valide pas."
+    },
+    "photometry": {
+      "validSamples": 82551286,
+      "nullSamples": 59439992,
+      "meanReflectance": 0.1245311134990275,
+      "maxReflectance": 1.9510293006896973,
+      "clippedHighFraction": 0.0016774541828458009,
+      "zeroFraction": 0.018580473719089004
+    },
+    "tilesPerLevel": {
+      "9": {
+        "written": 24,
+        "skipped": 0
+      },
+      "10": {
+        "written": 72,
+        "skipped": 0
+      },
+      "11": {
+        "written": 230,
+        "skipped": 0
+      },
+      "12": {
+        "written": 920,
+        "skipped": 0
+      }
+    },
+    "probes": [
+      {
+        "level": 9,
+        "row": 496,
+        "column": 594
+      },
+      {
+        "level": 12,
+        "row": 3975,
+        "column": 4759
+      }
+    ],
+    "provenance": {
+      "site": "Athena landing site, five days after landing",
+      "imageStart": "2025-03-11T12:41:16",
+      "imageStop": "2025-03-11T20:29:15"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 9,
+  "maxLevel": 12,
+  "format": "image/jpeg",
+  "jpegQuality": 90,
+  "path": "default/galaxy-eq2x1",
+  "hash": "9914c4edf1fa",
+  "tileCount": 1246,
+  "totalBytes": 13253478
+}

@@ -253,7 +253,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": null
+        "imageM": 3
       },
       {
         "name": "Chang'e 6",
@@ -286,7 +286,7 @@
           "label": "NASA NSSDCA",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
         },
-        "imageM": null
+        "imageM": 5
       }
     ],
     "mars": [
