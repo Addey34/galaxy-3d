@@ -110,9 +110,24 @@ test('what arrived still serves, and what is missing is said on screen', async (
     return Object.keys(manifest.bodies).length;
   });
   expect(declared).toBeLessThan(inManifest);
+  // Aucune sonde n'est là au démarrage (2026-12-30) : le bandeau n'en annonce aucune.
+  await expect(notice).not.toContainText('without any position');
+});
+
+test('a probe whose file was cut has no position, and the notice counts it', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await cutMostBinaries(page);
+  await openBody(page, 'juno');
+
   // Une sonde n'a aucun repli képlérien : son fichier manquant la laisse SANS position, ce
   // qui n'est pas la même chose qu'une position moins précise, et le bandeau le distingue.
-  await expect(notice).toContainText('without any position');
+  await expect(page.locator('#body-info .bi-name')).toHaveText('Juno');
+  await expect(page.locator('#ephemeris-notice')).toContainText(
+    'Spacecraft left without any position: 1.',
+    { timeout: 30_000 }
+  );
 });
 
 test('a body whose file was cut falls back, and says which source places it', async ({
