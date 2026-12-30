@@ -12,6 +12,7 @@ import {
 } from '@/i18n/locales';
 import { ALL_FACT_FIELDS, bodyFact } from '@/core/bodyFacts';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
+import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { parseSmallBodyDataset, type SmallBodyDatasetFile } from '@/core/sbdb';
 import { SQRT_K } from '@/core/ScaleService';
 import { MIN_SAMPLES_PER_ORBIT_FOR_HERMITE } from '@/core/HorizonsEphemerisService';
@@ -602,10 +603,10 @@ describe('page /sources', () => {
       (n: number) => (n === 1 ? 'a manobra' : `as ${n} manobras`),
     ];
     const unseparatedMethod = [
-      'without separating its manoeuvres',
-      'sans séparer ses manœuvres',
-      'sin separar sus maniobras',
-      'sem separar as suas manobras',
+      'without separating the manoeuvres',
+      'sans séparer les manœuvres',
+      'sin separar las maniobras',
+      'sem separar as manobras',
     ];
     // Autour d'un PETIT CORPS, les phases sont dites en une phrase, avec le TOTAL de leurs
     // manœuvres (lues à 10 min ; les détails ont les leurs) : une phrase par phase en aurait
@@ -616,21 +617,32 @@ describe('page /sources', () => {
       ['asteroid', 'comet', 'dwarf'].includes(
         catalogue.get(center)?.kind ?? ''
       );
-    const total = Object.values(manifest.bodies)
-      .filter(
-        (e) => e.segmentOf && !e.flyby && !e.detail && aroundSmallBody(e.center)
-      )
-      .reduce((n, e) => n + (e.impulses?.length ?? 0), 0);
-    expect(total).toBeGreaterThan(0);
+    // Autour d'une planète ou de la Lune, de même depuis le 2026-12-30 : vingt-deux phases, une phrase.
+    const total = (small: boolean) =>
+      Object.values(manifest.bodies)
+        .filter(
+          (e) =>
+            e.segmentOf &&
+            !e.flyby &&
+            !e.detail &&
+            !e.approach &&
+            aroundSmallBody(e.center) === small
+        )
+        .reduce((n, e) => n + (e.impulses?.length ?? 0), 0);
+    expect(total(true)).toBeGreaterThan(0);
+    expect(total(false)).toBeGreaterThan(0);
     methodology.forEach((page, i) => {
+      for (const small of [true, false])
+        expect(page.body.toLowerCase()).toContain(
+          methodWords[i]!(total(small))
+        );
+      expect(page.body).toContain(unseparatedMethod[i]!);
       for (const [, entry] of segments)
         if (!aroundSmallBody(entry.center))
           expect(page.body).toContain(
-            entry.impulses
-              ? methodWords[i]!(entry.impulses.length)
-              : unseparatedMethod[i]!
+            SPACECRAFT_MISSIONS.find((m) => m.name === entry.segmentOf)!
+              .displayName[LOCALES[i]!]
           );
-      expect(page.body).toContain(methodWords[i]!(total));
     });
   });
 
@@ -712,14 +724,13 @@ describe('page /sources', () => {
     expect(departures).toBeGreaterThan(0);
     const n = flybys.length - departures;
     const words = [
-      `${n} planetary flybys and ${departures} departures from the Earth`,
-      `${n} survols de planètes et ${departures} départs de la Terre`,
-      `${n} sobrevuelos de planetas y ${departures} salidas desde la Tierra`,
-      `${n} sobrevoos de planetas e ${departures} partidas da Terra`,
+      `${n} flybys of a planet or the Moon and ${departures} departures from the Earth`,
+      `${n} survols de planètes ou de la Lune et ${departures} départs de la Terre`,
+      `${n} sobrevuelos de planetas o de la Luna y ${departures} salidas desde la Tierra`,
+      `${n} sobrevoos de planetas ou da Lua e ${departures} partidas da Terra`,
     ];
     methodology.forEach((page, i) => {
       expect(page.body).toContain(words[i]);
-      expect(page.body).not.toMatch(/tourne autour de Vénus|orbits Venus/);
     });
   });
 

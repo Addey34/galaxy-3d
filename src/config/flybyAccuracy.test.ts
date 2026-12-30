@@ -4,6 +4,9 @@ import {
   horizonsManifest,
   horizonsServiceFromDisk,
 } from '@/core/horizonsTestFixture';
+import { GeoMoon } from 'astronomy-engine';
+import { equatorialToScene } from '@/core/frames';
+import { jdTdbFromDate } from '@/core/timeScale';
 import plan from './flybyEncounters.json';
 
 /**
@@ -28,6 +31,27 @@ const KM_PER_AU = 149_597_870.7;
 const TDB_MINUS_UTC_MS = 69_184;
 const service = horizonsServiceFromDisk();
 
+/**
+ * La Terre d'où se compte la distance. La Terre dessinée est au barycentre Terre-Lune, 4 700 km à côté de son centre ; la Lune, elle, est
+ * à sa vraie place, et l'engin que porte un segment LUNAIRE aussi. Le mesurer depuis la Terre dessinée lui compterait cet écart voulu :
+ * on remonte de la Lune dessinée au vrai centre de la Terre. Sous un segment terrestre, c'est la Terre dessinée qui fait foi.
+ */
+function originAU(probe: string, planet: string, when: Date) {
+  const lunar =
+    planet === 'earth' &&
+    Object.values(bodies).some((b) => {
+      if (b.segmentOf !== probe || b.center !== 'moon') return false;
+      const jd = jdTdbFromDate(when);
+      return (
+        jd >= b.startJdTdb &&
+        jd <= b.startJdTdb + (b.sampleCount - 1) * b.stepDays
+      );
+    });
+  if (!lunar) return service.getCentreAU(planet, when);
+  const { x, y, z } = GeoMoon(when);
+  return service.getCentreAU('moon', when)!.sub(equatorialToScene(x, y, z));
+}
+
 /** L'écart de la sonde servie à la vérité, relativement à la planète DESSINÉE. */
 function worstShare(
   probe: string,
@@ -38,7 +62,8 @@ function worstShare(
   for (const { date, km } of reference) {
     const when = new Date(date);
     const served = service.getHeliocentricAU(probe, when);
-    const drawn = service.getHeliocentricAU(planet, when);
+    // La Lune n'a pas de position héliocentrique à elle : la Terre dessinée, plus la Lune autour d'elle.
+    const drawn = originAU(probe, planet, when);
     if (!served || !drawn)
       throw new Error(`${probe} ${date} : position absente`);
     const truth = eclipticToScene(
@@ -59,6 +84,8 @@ const bodies = horizonsManifest.bodies as Record<
     file: string;
     center?: string;
     segmentOf?: string;
+    startJdTdb: number;
+    sampleCount: number;
     stepDays: number;
     flyby?: boolean;
     detail?: boolean;

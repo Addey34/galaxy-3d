@@ -367,6 +367,23 @@ const planets = [...catalogue]
       sphereAU: (position) => hillRadiusAU(position.length(), mu),
     };
   });
+/**
+ * La LUNE (LRO, Danuri, GRAIL, 2026-12-29) : une sonde qui y tourne est aussi dans la sphère de la Terre, dix-neuf ans durant pour LRO.
+ * Un instant passé dans la sphère de la Lune ne compte donc pas pour la Terre ; un simple passage (Artemis II, moins de deux jours) ne
+ * coupe pas la rencontre terrestre, et le segment lunaire y est lu en premier (`_segmentAt`).
+ */
+const LUNAR_SPHERE_AU =
+  catalogue.get('moon').realData.distanceAU *
+  Math.pow(
+    catalogue.get('moon').realData.massKg /
+      catalogue.get('earth').realData.massKg,
+    0.4
+  );
+planets.push({
+  name: 'moon',
+  radiusKm: catalogue.get('moon').realData.radiusKm,
+  sphereAU: () => LUNAR_SPHERE_AU,
+});
 
 /**
  * Distance minimale (UA) entre deux échantillons, le mouvement relatif pris RECTILIGNE : un
@@ -438,7 +455,7 @@ for (const probe of probes) {
     };
     let previous = null;
     for (const row of coarse) {
-      const p = service.getHeliocentricAU(planet.name, dateOfUtJd(row.jd));
+      const p = service.getCentreAU(planet.name, dateOfUtJd(row.jd));
       if (!p) {
         previous = null;
         continue;
@@ -455,7 +472,12 @@ for (const probe of probes) {
         rel.length() < sphere || !previous
           ? row.jd
           : previous.jd + pass.t * (row.jd - previous.jd);
-      if (pass.distance < sphere) {
+      const lunar =
+        planet.name === 'earth' &&
+        sceneOfKm(row.km).distanceTo(
+          service.getCentreAU('moon', dateOfUtJd(row.jd))
+        ) < LUNAR_SPHERE_AU;
+      if (pass.distance < sphere && !lunar) {
         // Deux passages séparés de moins de deux marges se mesurent ensemble.
         if (open !== null && jd - last > 2 * MARGIN_DAYS) close();
         if (open === null) open = jd;
@@ -685,7 +707,7 @@ function measure(enc, samples, position) {
   let worst = { share: 0, errKm: 0, jd: samples[0].jd };
   for (const sample of samples) {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getHeliocentricAU(enc.planet, date);
+    const planetPos = service.getCentreAU(enc.planet, date);
     const served = position(date);
     if (!planetPos || !served)
       return { share: Infinity, errKm: Infinity, jd: sample.jd };
@@ -716,7 +738,7 @@ async function findImpulses(enc, samples, segment, centerId, dynamics) {
   const intervals = new Set();
   for (const sample of samples) {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getHeliocentricAU(enc.planet, date);
+    const planetPos = service.getCentreAU(enc.planet, date);
     const p = service.getHeliocentricAU(enc.probe, date);
     if (!planetPos || !p) continue;
     if (
@@ -1271,7 +1293,7 @@ const DETAIL_THRESHOLD_KM = 0.0001;
 /** L'écart relatif d'un échantillon de vérité à ce que `position` sert. */
 function shareAt(enc, sample, position) {
   const date = dateOfUtJd(sample.jd);
-  const body = service.getHeliocentricAU(enc.planet, date);
+  const body = service.getCentreAU(enc.planet, date);
   const served = position(date);
   if (!body || !served) return Infinity;
   return (served.sub(body).distanceTo(sample.rel) * KM_PER_AU) / sample.rKm;
@@ -1415,6 +1437,20 @@ for (const enc of encounters) {
       step,
       center.id
     );
+    // Autour de la LUNE, la rencontre s'arrête à sa sphère, à dix minutes près : son segment l'emporte sur celui de la Terre, et une marge
+    // d'un jour lui confiait le passage au plus près de la TERRE, qu'il ne tient qu'à 0,5 % de la distance à la Lune (Lucy le 2022-10-16 :
+    // 1 725 km d'écart à 6 791 km du centre de la Terre).
+    if (enc.planet === 'moon') {
+      const inside = rows.filter(
+        (row) => Math.hypot(...row.km) < LUNAR_SPHERE_AU * KM_PER_AU
+      );
+      if (inside.length > 0) {
+        const [from, to] = [inside[0].jd, inside.at(-1).jd];
+        rows = rows.filter((row) => row.jd >= from && row.jd <= to);
+        enc.fromJd = from;
+        enc.toJd = to;
+      }
+    }
   }
   const samples = rows.map((row) => {
     const rel = sceneOfKm(row.km);
@@ -1433,7 +1469,7 @@ for (const enc of encounters) {
   const baseline = (d) => service._samplePosition(helio, d);
   const failing = samples.filter((sample) => {
     const date = dateOfUtJd(sample.jd);
-    const planetPos = service.getHeliocentricAU(enc.planet, date);
+    const planetPos = service.getCentreAU(enc.planet, date);
     const p = baseline(date);
     if (!planetPos || !p) return false;
     return (
@@ -1474,8 +1510,9 @@ for (const enc of encounters) {
   let plan = null;
   let note = '';
   if (failing.length > 0) {
-    const needFrom = failing[0].jd - 0.25;
-    const needTo = failing.at(-1).jd + 0.25;
+    const spare = enc.planet === 'moon' ? 1 / 24 : 0.25;
+    const needFrom = failing[0].jd - spare;
+    const needTo = failing.at(-1).jd + spare;
     const covering = shippedSegments.find(
       ([, e]) =>
         e.segmentOf === enc.probe &&
@@ -1520,6 +1557,13 @@ for (const enc of encounters) {
       if (!(mu > 0))
         throw new Error(`aucune masse au catalogue pour ${enc.planet}`);
       const name = segmentName(enc, closestIso);
+      // Les détails DÉJÀ LIVRÉS de cette rencontre s'écartent pendant qu'on la replanifie : ils cachaient les défauts du pas grossier, qui
+      // « tenait » alors seul, et la seconde passe les retirait du plan (les atterrissages sur Mars, Akatsuki, 2026-12-30).
+      const shippedDetails = [...service.bodies].filter(([key]) =>
+        key.startsWith(`${name}-`)
+      );
+      for (const [key] of shippedDetails) service.bodies.delete(key);
+      if (shippedDetails.length > 0) service._segmentIndex = null;
       // La même dynamique que le service : la gravité de la planète, et son aplatissement
       // quand le manifeste le publie (`pnpm ephemeris:oblateness`).
       const flat = manifest.bodies[enc.planet]?.oblateness;
@@ -1618,7 +1662,9 @@ for (const enc of encounters) {
       // alors comme autour d'un petit corps : un tirage au pas de 10 min de TOUTE la phase, les
       // poussées lues dans ses résidus sous la dynamique du service (J2 compris), puis le pas le
       // plus grossier qui tient, et des détails là où les manœuvres se suivent.
-      if (!plan && !smallBody && orbital) {
+      // Une ARRIVÉE AU SOL (InSight, Curiosity, Perseverance, 2026-12-30) casse la propagation de la même façon : freinage, parachute,
+      // puis une sonde posée qui tourne avec Mars. Même remède, et la rencontre reste un passage, pas une phase en orbite.
+      if (!plan && !smallBody) {
         // Une phase qui court jusqu'à la FIN du fichier y pose son dernier nœud : son début est
         // reculé sur la grille de 12 h qui y aboutit, et tous les pas candidats la divisent.
         // Sans cela, le dernier nœud de Mars Express tombait à 19 h, cinq heures avant la fin
@@ -1651,12 +1697,14 @@ for (const enc of encounters) {
           steps: PLANET_ORBIT_STEPS_MINUTES,
           detailThresholdKm: PLANET_DETAIL_THRESHOLD_KM,
         });
-        if (many.plan) plan = many.plan;
+        if (many.plan)
+          plan = { ...many.plan, kind: orbital ? 'orbit' : 'flyby' };
         else {
           note = many.note;
           enc.unresolved = many.unresolved;
         }
       }
+      for (const [key, value] of shippedDetails) enlist(key, value);
       if (!plan && !smallBody && !note)
         note = `aucun pas jusqu'à ${candidates.at(-1)} min ne tient la borne`;
     }

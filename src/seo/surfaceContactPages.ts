@@ -110,7 +110,7 @@ interface GroundContact extends ContactBase {
 export type SurfaceContact =
   RestContact | EntryContact | ImpactContact | GroundContact;
 
-type SurfaceContactExclusion = 'unresolved';
+type SurfaceContactExclusion = 'unresolved' | 'forecast';
 
 export interface SurfaceContactRecord {
   source: string;
@@ -140,11 +140,11 @@ const TEXT = {
       '{count} contatos de uma sonda com um planeta, um cometa, um asteroide ou sua lua, cada um medido ao segundo sobre sua trajetória Horizons da NASA/JPL.',
   },
   indexIntro: {
-    en: 'A trajectory meets a body in five ways: it comes to rest on a small body and stays there until it ends; it rests on it for a few seconds, then leaves; it strikes it at several kilometres per second; it falls onto a rocky planet at full speed; or it passes below the 1-bar level of a giant planet, which has no solid surface. Each instant is read to the second on the true trajectory of the spacecraft Galaxy follows.',
-    fr: 'Une trajectoire rencontre un corps de cinq façons : elle s’immobilise sur un petit corps et y reste jusqu’à sa fin ; elle s’y immobilise quelques secondes, puis repart ; elle le percute à plusieurs kilomètres par seconde ; elle tombe à pleine vitesse sur une planète rocheuse ; ou elle passe sous le niveau de 1 bar d’une planète géante, qui n’a pas de surface solide. Chaque instant est lu à la seconde sur la vraie trajectoire des sondes que Galaxy suit.',
-    es: 'Una trayectoria encuentra un cuerpo de cinco maneras: queda inmóvil sobre un cuerpo menor y permanece allí hasta su final; queda inmóvil unos segundos y luego se aleja; choca contra él a varios kilómetros por segundo; cae a toda velocidad sobre un planeta rocoso; o pasa por debajo del nivel de 1 bar de un planeta gigante, que no tiene superficie sólida. Cada instante se lee al segundo sobre la trayectoria real de las sondas que Galaxy sigue.',
+    en: 'A trajectory meets a body in five ways: it comes to rest on the ground of a planet or a small body and stays there until it ends; it rests on it for a few seconds, then leaves; it strikes it at several kilometres per second; it falls onto a rocky planet at full speed; or it passes below the 1-bar level of a giant planet, which has no solid surface. Each instant is read to the second on the true trajectory of the spacecraft Galaxy follows.',
+    fr: 'Une trajectoire rencontre un corps de cinq façons : elle s’immobilise sur le sol d’une planète ou d’un petit corps et y reste jusqu’à sa fin ; elle s’y immobilise quelques secondes, puis repart ; elle le percute à plusieurs kilomètres par seconde ; elle tombe à pleine vitesse sur une planète rocheuse ; ou elle passe sous le niveau de 1 bar d’une planète géante, qui n’a pas de surface solide. Chaque instant est lu à la seconde sur la vraie trajectoire des sondes que Galaxy suit.',
+    es: 'Una trayectoria encuentra un cuerpo de cinco maneras: queda inmóvil sobre el suelo de un planeta o de un cuerpo menor y permanece allí hasta su final; queda inmóvil unos segundos y luego se aleja; choca contra él a varios kilómetros por segundo; cae a toda velocidad sobre un planeta rocoso; o pasa por debajo del nivel de 1 bar de un planeta gigante, que no tiene superficie sólida. Cada instante se lee al segundo sobre la trayectoria real de las sondas que Galaxy sigue.',
     'pt-BR':
-      'Uma trajetória encontra um corpo de cinco maneiras: fica imóvel sobre um corpo menor e permanece ali até o seu fim; fica imóvel alguns segundos e depois se afasta; colide com ele a vários quilômetros por segundo; cai em alta velocidade sobre um planeta rochoso; ou passa abaixo do nível de 1 bar de um planeta gigante, que não tem superfície sólida. Cada instante é lido ao segundo sobre a trajetória real das sondas que a Galaxy acompanha.',
+      'Uma trajetória encontra um corpo de cinco maneiras: fica imóvel sobre o solo de um planeta ou de um corpo menor e permanece ali até o seu fim; fica imóvel alguns segundos e depois se afasta; colide com ele a vários quilômetros por segundo; cai em alta velocidade sobre um planeta rochoso; ou passa abaixo do nível de 1 bar de um planeta gigante, que não tem superfície sólida. Cada instante é lido ao segundo sobre a trajetória real das sondas que a Galaxy acompanha.',
   },
   excludedLead: {
     en: 'These stays have no page:',
@@ -158,6 +158,13 @@ const TEXT = {
     es: '{probe} en {body}: la trayectoria que sirve Horizons da saltos cerca del cuerpo, y en ella no puede leerse ningún contacto.',
     'pt-BR':
       '{probe} em {body}: a trajetória que o Horizons serve dá saltos perto do corpo, e nela nenhum contato pode ser lido.',
+  },
+  forecast: {
+    en: '{probe} at {body}: the trajectory Horizons serves for the landing is a forecast written before it, so its instant is not the real one.',
+    fr: '{probe} à {body} : la trajectoire que sert Horizons pour l’atterrissage est une prévision écrite avant lui, et son instant n’est pas le vrai.',
+    es: '{probe} en {body}: la trayectoria que sirve Horizons para el aterrizaje es una previsión escrita antes de él, y su instante no es el real.',
+    'pt-BR':
+      '{probe} em {body}: a trajetória que o Horizons serve para o pouso é uma previsão escrita antes dele, e seu instante não é o real.',
   },
   tableCaption: {
     en: 'Contacts, by date',
@@ -806,7 +813,7 @@ export function checkSurfaceContactRecord(
       throw new Error(`contact sans distance : ${slug}`);
   }
   for (const e of record.excluded)
-    if (e.reason !== 'unresolved')
+    if (!['unresolved', 'forecast'].includes(e.reason))
       throw new Error(`écart sans raison connue : ${e.probe} / ${e.body}`);
   return record;
 }

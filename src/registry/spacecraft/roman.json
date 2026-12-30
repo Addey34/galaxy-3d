@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "roman",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Roman Space Telescope",
+    "fr": "Télescope Roman",
+    "es": "Telescopio Roman",
+    "pt-BR": "Telescópio Roman"
+  },
+  "description": {
+    "en": "NASA’s newest space telescope, launched on 30 August 2026 and named after astronomer Nancy Grace Roman. Its mirror is as wide as Hubble’s, 2.4 metres, but its camera takes in a far larger piece of sky at once. Its published path has a gap after 28 December 2026, so it stops there for now.",
+    "fr": "Le plus récent télescope spatial de la NASA, lancé le 30 août 2026 et nommé d’après l’astronome Nancy Grace Roman. Son miroir est aussi large que celui de Hubble, 2,4 mètres, mais sa caméra embrasse d’un coup un morceau de ciel bien plus grand. Sa route publiée a un trou après le 28 décembre 2026 : elle s’arrête donc là pour l’instant.",
+    "es": "El telescopio espacial más reciente de la NASA, lanzado el 30 de agosto de 2026 y llamado así por la astrónoma Nancy Grace Roman. Su espejo es tan ancho como el del Hubble, 2,4 metros, pero su cámara abarca de una vez un trozo de cielo mucho mayor. Su ruta publicada tiene un hueco después del 28 de diciembre de 2026, así que por ahora se detiene ahí.",
+    "pt-BR": "O mais recente telescópio espacial da NASA, lançado em 30 de agosto de 2026 e batizado em homenagem à astrônoma Nancy Grace Roman. Seu espelho é tão largo quanto o do Hubble, 2,4 metros, mas sua câmera abrange de uma só vez um pedaço de céu muito maior. A sua rota publicada tem uma lacuna depois de 28 de dezembro de 2026, por isso para ali por enquanto."
+  },
+  "launchDate": "2026-08-30",
+  "color": "0xf7a072",
+  "identifiers": {
+    "naif": -211
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -211: \"It launched 2026-Aug-30 11:26:04 UTC on a Falcon Heavy from Kennedy Space Center (LC-39A)\""
+    },
+    "launchVehicle": {
+      "value": "Falcon Heavy",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -211: \"on a Falcon Heavy from Kennedy Space Center (LC-39A)\""
+    },
+    "launchSite": {
+      "value": "Kennedy Space Center (LC-39A)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -211: \"on a Falcon Heavy from Kennedy Space Center (LC-39A)\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Neither the NSSDCA catalogue nor the JPL Horizons header gives the mass of this spacecraft, so none is shown.",
+        "fr": "Ni le catalogue du NSSDCA ni l’en-tête de JPL Horizons ne donnent la masse de cet engin : aucune n’est donc affichée.",
+        "es": "Ni el catálogo del NSSDCA ni la cabecera de JPL Horizons dan la masa de esta nave: por eso no se muestra ninguna.",
+        "pt-BR": "Nem o catálogo do NSSDCA nem o cabeçalho do JPL Horizons dão a massa desta nave: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2026-09-01T00:00:00Z",
+      "to": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2026-08-31T00:00:00Z",
+          "2026-12-28T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

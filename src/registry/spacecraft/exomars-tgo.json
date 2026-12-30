@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "exomars-tgo",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "ExoMars Trace Gas Orbiter",
     "fr": "ExoMars Trace Gas Orbiter",

@@ -149,7 +149,7 @@ describe('en-têtes du site déployé', () => {
     expect(genericIndex).toBeGreaterThanOrEqual(0);
 
     for (const source of [
-      '/assets/ephemerides/startup/manifest.json',
+      '/assets/ephemerides/boot/manifest.json',
       '/assets/textures/**',
       '/assets/models/**',
     ]) {

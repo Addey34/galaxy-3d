@@ -152,7 +152,11 @@ for (const enc of plan.encounters) {
     continue;
   }
   const planMs = Date.parse(enc.closestAt);
-  if (planMs - Date.parse(enc.from) < FIRST_SAMPLE_MS) {
+  // Aucune trajectoire ne commence à la Lune : un plus proche au début de sa rencontre y est un passage au bord de sa sphère (JUICE, 2029).
+  if (
+    enc.planet !== 'moon' &&
+    planMs - Date.parse(enc.from) < FIRST_SAMPLE_MS
+  ) {
     excluded.push({ ...key, reason: 'departure' });
     continue;
   }
@@ -233,10 +237,17 @@ const missionBodies = Object.keys(missionSolutions).filter(
   (id) => !id.startsWith('$')
 );
 /**
- * L'orbite que le fichier livré d'un corps visité porte à cette date (Wild 2 : celle de 2004) ; elle
+ * L'orbite que le fichier livré d'un corps visité porte à cette date (Wild 2 : celle de 2004 ; Tempel 1 : celle de la mission en 2005, la
+ * solution courante en 2011) ; elle
  * doit être la même des deux côtés, sans quoi la page et la scène donneraient deux distances.
  */
-const { relative: relativeToDrawn } = horizonsRelative({
+const { relative: relativeToFile } = horizonsRelative({
+  cacheDir: CACHE_DIR,
+  offline: OFFLINE,
+  targets,
+  centers: {},
+});
+const { relative: relativeToPrimary } = horizonsRelative({
   cacheDir: CACHE_DIR,
   offline: OFFLINE,
   targets: {
@@ -244,7 +255,16 @@ const { relative: relativeToDrawn } = horizonsRelative({
     ...Object.fromEntries(
       visitedBodies.bodies.flatMap((id) =>
         files[id].primary
-          ? [[id, { ...targets[id], command: files[id].primary.target }]]
+          ? [
+              [
+                id,
+                {
+                  ...targets[id],
+                  command: files[id].primary.target,
+                  expect: targets[id].primaryExpect ?? targets[id].expect,
+                },
+              ],
+            ]
           : []
       )
     ),
@@ -254,7 +274,7 @@ const { relative: relativeToDrawn } = horizonsRelative({
 const inPrimary = (id, ms) => {
   const { fromJdTdb, toJdTdb } = files[id].primary ?? {};
   const jd = ms / DAY_MS + 2440587.5;
-  return !files[id].primary || (fromJdTdb < jd && jd < toJdTdb);
+  return files[id].primary !== undefined && fromJdTdb < jd && jd < toJdTdb;
 };
 /** Un passage que le plan des rencontres porte déjà (Mathilde), ou une phase en orbite (Éros). */
 const alreadyKnown = (probe, body, ms) =>
@@ -303,9 +323,11 @@ for (const probe of Object.keys(targets).filter((id) =>
   for (const body of [...missionBodies, ...visitedBodies.bodies])
     for (const near of passesOf(probe, body)) {
       if (alreadyKnown(probe, body, near)) continue;
-      const measured = byMission(body) ? relativeToMission : relativeToDrawn;
-      if (!byMission(body) && !inPrimary(body, near))
-        throw new Error(`${probe} / ${body} : passage hors de l'orbite servie`);
+      const measured = byMission(body)
+        ? relativeToMission
+        : inPrimary(body, near)
+          ? relativeToPrimary
+          : relativeToFile;
       const coarse = await measured(
         probe,
         body,

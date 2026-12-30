@@ -88,7 +88,7 @@ export const fr: Record<MessageKey, string> = {
   'ephemeris.notice.waiting':
     'Votre connexion est plus lente que la vitesse de lecture demandée. Rien de faux n’est affiché : la date avance au rythme des octets.',
   'offline.hint':
-    'Téléchargez les fichiers d’éphémérides pour que l’application place les corps à n’importe quelle date sans réseau. Une petite lune absente de la scène au départ est comprise dès que vous l’avez ouverte. Rien n’est téléchargé tant que vous ne le demandez pas.',
+    'Téléchargez les fichiers d’éphémérides pour que l’application place les corps à n’importe quelle date sans réseau. Une petite lune ou une sonde absente de la scène au départ est comprise dès que vous l’avez ouverte. Rien n’est téléchargé tant que vous ne le demandez pas.',
   'offline.reading': 'Lecture de ce que cet appareil tient déjà…',
   'offline.unavailable':
     'Ce navigateur ne garde aucun stockage pour l’application : le hors-ligne ne peut pas être préparé ici.',

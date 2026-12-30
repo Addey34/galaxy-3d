@@ -1080,7 +1080,12 @@ describe('Juno : le périjove 73 est le plus proche du centre de toute la liste'
 describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
   /** Le jour où les survols d'une sonde ont été lus : dans le relevé, jamais recopié (la constante a vieilli). */
   const readOn = (probe: string): string => {
-    const days = new Set(flybys(probe).map((e) => e.retrieved));
+    // Les passages près de la Lune ont été ajoutés au relevé plus tard (2026-12-30), sans que la trajectoire ait changé.
+    const days = new Set(
+      flybys(probe)
+        .filter((e) => e.body !== 'moon')
+        .map((e) => e.retrieved)
+    );
     expect(days.size, `${probe} : une seule date de lecture`).toBe(1);
     return [...days][0]!;
   };
@@ -1539,7 +1544,8 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
   it('Lucy : chaque passage du relevé dans l’ordre, le futur dit prédit, et les deux dates de Patrocle', () => {
     const id = 'lucy-trojans';
     const steps = script(id).steps;
-    const all = flybys('lucy');
+    // Lucy frôle aussi la sphère de la Lune, à 56 000 km : un passage du relevé, pas une étape de la visite.
+    const all = flybys('lucy').filter((e) => e.body !== 'moon');
     // Le deuxième passage à la Terre est le seul que la visite ne joue pas.
     const played = missionSteps(id).map((s) => missionEventOf(s).at);
     expect(played).toEqual(
@@ -1612,7 +1618,7 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     }
   });
 
-  it('JUICE : trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {
+  it('JUICE : la Lune, trois survols de la Terre et un de Vénus, le futur est dit prédit, aucune insertion à Jupiter', () => {
     const id = 'juice-jupiter-assists';
     const all = flybys('juice');
     expectEverywhere(id, new RegExp(`(?<!\\d)${all.length}(?!\\d)`));
@@ -1625,6 +1631,7 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     expectReadDate(id, read);
     expect(third.closestAt.slice(0, 10) > read).toBe(true);
     for (const e of [
+      flybyOf(id, 'juice', 'moon', 1),
       flybyOf(id, 'juice', 'earth', 1),
       flybyOf(id, 'juice', 'venus'),
       flybyOf(id, 'juice', 'earth', 2),

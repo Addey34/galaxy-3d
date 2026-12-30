@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "grail-a",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "GRAIL-A (Ebb)",
+    "fr": "GRAIL-A (Ebb)",
+    "es": "GRAIL-A (Ebb)",
+    "pt-BR": "GRAIL-A (Ebb)"
+  },
+  "description": {
+    "en": "One of a pair of twins launched in September 2011. By following GRAIL-B (Flow) around the Moon and measuring the distance between them, it charted lunar gravity in fine detail in 2012. Both were crashed near the north pole on 17 December 2012.",
+    "fr": "L’une de deux jumelles lancées en septembre 2011. En volant de concert avec GRAIL-B (Flow) autour de la Lune et en mesurant la distance qui les séparait, elle a cartographié finement la gravité lunaire en 2012. Les deux ont été écrasées près du pôle Nord le 17 décembre 2012.",
+    "es": "Una de dos gemelas lanzadas en septiembre de 2011. Volando junto a GRAIL-B (Flow) alrededor de la Luna y midiendo la distancia entre ambas, cartografió con detalle la gravedad lunar en 2012. Las dos se estrellaron a propósito cerca del polo norte el 17 de diciembre de 2012.",
+    "pt-BR": "Uma de duas gêmeas lançadas em setembro de 2011. Voando junto com a GRAIL-B (Flow) ao redor da Lua e medindo a distância entre as duas, mapeou em detalhe a gravidade lunar em 2012. Ambas foram derrubadas de propósito perto do polo norte em 17 de dezembro de 2012."
+  },
+  "launchDate": "2011-09-10",
+  "color": "0x8fe0d0",
+  "identifiers": {
+    "naif": -177
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2011-046A"
+    },
+    "launchVehicle": {
+      "value": "Delta II",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2011-046A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2011-046A"
+    },
+    "massKg": {
+      "value": 132.6,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2011-046A"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2011-09-13T00:00:00Z",
+      "to": "2011-12-30T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2011-12-31T00:00:00Z",
+      "to": "2012-12-17T22:20:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2011-09-11T22:20:00Z",
+          "2012-12-17T22:20:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "deep-space-1",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Deep Space 1",
+    "fr": "Deep Space 1",
+    "es": "Deep Space 1",
+    "pt-BR": "Deep Space 1"
+  },
+  "description": {
+    "en": "Launched in October 1998 to try out new technology, it was the first deep-space mission driven by an ion engine. It flew past asteroid Braille in July 1999 and comet Borrelly in September 2001.",
+    "fr": "Lancée en octobre 1998 pour essayer des techniques nouvelles, elle a été la première mission lointaine propulsée par un moteur ionique. Elle a survolé l’astéroïde Braille en juillet 1999 et la comète Borrelly en septembre 2001.",
+    "es": "Lanzada en octubre de 1998 para probar nuevas tecnologías, fue la primera misión al espacio profundo impulsada por un motor iónico. Sobrevoló el asteroide Braille en julio de 1999 y el cometa Borrelly en septiembre de 2001.",
+    "pt-BR": "Lançada em outubro de 1998 para testar novas tecnologias, foi a primeira missão ao espaço profundo movida por um motor iônico. Passou pelo asteroide Braille em julho de 1999 e pelo cometa Borrelly em setembro de 2001."
+  },
+  "launchDate": "1998-10-24",
+  "color": "0x7fe3ff",
+  "identifiers": {
+    "naif": -30
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1998-061A"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7326",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1998-061A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1998-061A"
+    },
+    "massKg": {
+      "value": 373.7,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1998-061A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1998-10-25T00:00:00Z",
+          "2003-12-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

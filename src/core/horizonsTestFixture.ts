@@ -31,6 +31,8 @@ export const EPHEMERIDES_DIR = 'public/assets/ephemerides/';
 export interface HorizonsManifestEntry {
   file: string;
   center?: string;
+  /** Le corps dont ce fichier est un tronçon (survol, phase en orbite). */
+  segmentOf?: string;
   stepDays: number;
   startJdTdb: number;
   sampleCount: number;
@@ -43,8 +45,51 @@ export const horizonsManifest = JSON.parse(
 
 /** Celui que l'application charge au démarrage : le même, sans les mondes tardifs (`src/build/lateWorlds.ts`). */
 export const startupManifest = JSON.parse(
-  readFileSync(EPHEMERIDES_DIR + 'startup/manifest.json', 'utf-8')
+  readFileSync(EPHEMERIDES_DIR + 'boot/manifest.json', 'utf-8')
 ) as { bodies: Record<string, HorizonsManifestEntry> };
+
+/** Les vingt-cinq sondes de Galaxy au 2026-12-24 : une liste FIGÉE, pour que ces mesures ne bougent pas à chaque sonde de plus. */
+const OPENED_CRAFT: ReadonlySet<string> = new Set([
+  'voyager1',
+  'voyager2',
+  'parker-solar-probe',
+  'jwst',
+  'new-horizons',
+  'cassini',
+  'juno',
+  'rosetta',
+  'bepicolombo',
+  'osiris-rex',
+  'hayabusa2',
+  'solar-orbiter',
+  'juice',
+  'hera',
+  'mars-express',
+  'exomars-tgo',
+  'galileo',
+  'near-shoemaker',
+  'stardust',
+  'messenger',
+  'dawn',
+  'lucy',
+  'dart',
+  'psyche-spacecraft',
+  'europa-clipper',
+]);
+
+/**
+ * La scène de quelqu'un qui a ouvert ces sondes, tardives depuis le 2026-12-29 : c'est elle qui met à l'épreuve les couvertures bornées,
+ * les segments et la demande au pic. Le démarrage, lui, n'en demande aucune (`startupManifest`).
+ */
+export const openedCraftManifest = {
+  ...horizonsManifest,
+  bodies: Object.fromEntries(
+    Object.entries(horizonsManifest.bodies).filter(
+      ([name, { segmentOf }]) =>
+        name in startupManifest.bodies || OPENED_CRAFT.has(segmentOf ?? name)
+    )
+  ),
+};
 
 /**
  * Instancie le service sur les fichiers du dépôt, avec la MÊME table de dynamique que la
@@ -137,7 +182,7 @@ export function serveRealEphemerides(
   ): Promise<unknown> => {
     const url = String(input);
     if (url.endsWith('manifest.json'))
-      return { ok: true, json: async () => startupManifest };
+      return { ok: true, json: async () => openedCraftManifest };
 
     const body = bodyOfUrl(url);
     const status = options.fail?.[body];

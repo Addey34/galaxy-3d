@@ -14,6 +14,10 @@
       "type": "string",
       "const": "spacecraft"
     },
+    "startup": {
+      "type": "boolean",
+      "const": false
+    },
     "displayName": {
       "type": "object",
       "properties": {

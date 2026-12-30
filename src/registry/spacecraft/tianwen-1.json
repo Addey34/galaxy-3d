@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "tianwen-1",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Tianwen-1",
+    "fr": "Tianwen-1",
+    "es": "Tianwen-1",
+    "pt-BR": "Tianwen-1"
+  },
+  "description": {
+    "en": "China’s first mission to Mars, launched in July 2020: an orbiter, a lander and the Zhurong rover, which landed in May 2021. Its path is not published by the agency: this one was worked out from observations by volunteers, and stops at the arrival, on 10 February 2021.",
+    "fr": "La première mission chinoise vers Mars, lancée en juillet 2020 : un orbiteur, un atterrisseur et le rover Zhurong, posé en mai 2021. L’agence ne publie pas sa route : celle-ci a été reconstituée à partir des observations de bénévoles, et s’arrête à l’arrivée, le 10 février 2021.",
+    "es": "La primera misión china a Marte, lanzada en julio de 2020: un orbitador, un módulo de aterrizaje y el róver Zhurong, que se posó en mayo de 2021. La agencia no publica su ruta: esta se reconstruyó con observaciones de voluntarios y termina en la llegada, el 10 de febrero de 2021.",
+    "pt-BR": "A primeira missão chinesa a Marte, lançada em julho de 2020: um orbitador, um módulo de pouso e o rover Zhurong, que pousou em maio de 2021. A agência não publica sua rota: esta foi reconstruída a partir de observações de voluntários e termina na chegada, em 10 de fevereiro de 2021."
+  },
+  "launchDate": "2020-07-23",
+  "color": "0xff5a5a",
+  "identifiers": {
+    "naif": -9901491
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -9901491: \"Jul 23, 2020 04:41 UTC (in flight)\""
+    },
+    "launchVehicle": {
+      "value": "Long March 5",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -9901491: \"LAUNCH VEHICLE: Long March 5 from Wenchang (Hainan Island) Peoples Republic of China\""
+    },
+    "launchSite": {
+      "value": "Wenchang (Hainan Island) Peoples Republic of China",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -9901491: \"LAUNCH VEHICLE: Long March 5 from Wenchang (Hainan Island) Peoples Republic of China\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Neither the NSSDCA catalogue nor the JPL Horizons header gives the mass of this spacecraft, so none is shown.",
+        "fr": "Ni le catalogue du NSSDCA ni l’en-tête de JPL Horizons ne donnent la masse de cet engin : aucune n’est donc affichée.",
+        "es": "Ni el catálogo del NSSDCA ni la cabecera de JPL Horizons dan la masa de esta nave: por eso no se muestra ninguna.",
+        "pt-BR": "Nem o catálogo do NSSDCA nem o cabeçalho do JPL Horizons dão a massa desta nave: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2020-07-24T13:00:00Z",
+          "2021-02-10T13:00:00Z"
+        ]
+      ]
+    }
+  }
+}

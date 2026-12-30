@@ -4,7 +4,7 @@
  * mission ou une observation reliée le nomme : les deux index sont lus à la première fiche d'un monde, jamais
  * au démarrage. Le bouton passe par la commande de la racine (`ObservationActions.openJournal`).
  */
-import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
+import { knownCraft } from '@/config/lateWorlds';
 import {
   INSTRUMENT_OBSERVATIONS,
   PROBE_OBSERVATIONS,
@@ -16,9 +16,7 @@ import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import type { ObservationActions } from './observationAccess';
 
-const PROBES: ReadonlySet<string> = new Set(
-  SPACECRAFT_MISSIONS.map((m) => m.name)
-);
+const PROBES: ReadonlySet<string> = new Set(knownCraft().map((m) => m.name));
 
 let worlds: Promise<ReadonlySet<string>> | null = null;
 

@@ -5,6 +5,7 @@
  *
  *   pnpm entity:scaffold Himalia Elara            par leur nom anglais, celui de l'UAI, ou leur code Horizons
  *   pnpm entity:scaffold --small-bodies r.json    des petits corps, par leur recette (`small-body-scaffold.mjs`)
+ *   pnpm entity:scaffold --spacecraft r.json      des sondes, par leur recette (`spacecraft-scaffold.mjs`)
  *   pnpm entity:scaffold --dry Himalia            imprime la fiche, n'écrit rien (son fichier de positions doit déjà exister)
  *
  * Dans l'ordre : le code de la lune dans la liste d'Horizons (`COMMAND='MB'`), ses lignes dans les tables du JPL et du NSSDCA, son
@@ -81,6 +82,10 @@ const SHAPE_PUBLISHED = {
 };
 
 const args = process.argv.slice(2);
+if (args.includes('--spacecraft')) {
+  await import('./spacecraft-scaffold.mjs');
+  process.exit(0);
+}
 if (args.includes('--small-bodies')) {
   await import('./small-body-scaffold.mjs');
   process.exit(0);

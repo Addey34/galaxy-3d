@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "galileo",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Galileo",
     "fr": "Galileo",

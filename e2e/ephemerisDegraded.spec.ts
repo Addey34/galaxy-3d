@@ -64,7 +64,7 @@ const openBody = async (page: Page, body: string): Promise<void> => {
  */
 async function neededBodies(page: Page): Promise<number> {
   return page.evaluate(async (iso: string) => {
-    const response = await fetch('/assets/ephemerides/startup/manifest.json');
+    const response = await fetch('/assets/ephemerides/boot/manifest.json');
     const manifest = (await response.json()) as {
       bodies: Record<
         string,
@@ -103,16 +103,31 @@ test('what arrived still serves, and what is missing is said on screen', async (
   // Et le compte a bien un sens : il est inférieur au manifeste, parce que deux missions
   // closes n'ont rien à recevoir à cette date.
   const inManifest = await page.evaluate(async () => {
-    const response = await fetch('/assets/ephemerides/startup/manifest.json');
+    const response = await fetch('/assets/ephemerides/boot/manifest.json');
     const manifest = (await response.json()) as {
       bodies: Record<string, unknown>;
     };
     return Object.keys(manifest.bodies).length;
   });
   expect(declared).toBeLessThan(inManifest);
+  // Aucune sonde n'est là au démarrage (2026-12-30) : le bandeau n'en annonce aucune.
+  await expect(notice).not.toContainText('without any position');
+});
+
+test('a probe whose file was cut has no position, and the notice counts it', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await cutMostBinaries(page);
+  await openBody(page, 'juno');
+
   // Une sonde n'a aucun repli képlérien : son fichier manquant la laisse SANS position, ce
   // qui n'est pas la même chose qu'une position moins précise, et le bandeau le distingue.
-  await expect(notice).toContainText('without any position');
+  await expect(page.locator('#body-info .bi-name')).toHaveText('Juno');
+  await expect(page.locator('#ephemeris-notice')).toContainText(
+    'Spacecraft left without any position: 1.',
+    { timeout: 30_000 }
+  );
 });
 
 test('a body whose file was cut falls back, and says which source places it', async ({

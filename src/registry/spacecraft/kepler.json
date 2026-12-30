@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "kepler",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Kepler",
+    "fr": "Kepler",
+    "es": "Kepler",
+    "pt-BR": "Kepler"
+  },
+  "description": {
+    "en": "Launched in March 2009, this telescope stared at more than 150,000 stars at once to catch planets passing in front of them, and found more than 2,600. Out of fuel, it was retired on 30 October 2018; its path after that date is a prediction.",
+    "fr": "Lancé en mars 2009, ce télescope a fixé plus de 150 000 étoiles à la fois pour surprendre des planètes passant devant elles, et en a trouvé plus de 2 600. À court de carburant, il a été arrêté le 30 octobre 2018 ; sa route après cette date est une prévision.",
+    "es": "Lanzado en marzo de 2009, este telescopio miró fijamente más de 150 000 estrellas a la vez para sorprender planetas pasando por delante, y encontró más de 2600. Sin combustible, se retiró el 30 de octubre de 2018; su ruta después de esa fecha es una predicción.",
+    "pt-BR": "Lançado em março de 2009, este telescópio observou fixamente mais de 150.000 estrelas ao mesmo tempo para flagrar planetas passando na frente delas, e encontrou mais de 2.600. Sem combustível, foi aposentado em 30 de outubro de 2018; sua rota depois dessa data é uma previsão."
+  },
+  "launchDate": "2009-03-07",
+  "color": "0x6fd3a8",
+  "identifiers": {
+    "naif": -227
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-011A"
+    },
+    "launchVehicle": {
+      "value": "Delta II",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-011A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-011A"
+    },
+    "massKg": {
+      "value": 1052,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2009-011A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2009-03-08T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

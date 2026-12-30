@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "huygens",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Huygens",
+    "fr": "Huygens",
+    "es": "Huygens",
+    "pt-BR": "Huygens"
+  },
+  "description": {
+    "en": "ESA’s probe travelled to Saturn attached to Cassini, separated from it on 25 December 2004 and landed on Titan on 14 January 2005, the most distant landing ever made. The path shown is the descent predicted a week before arrival: the public source has not replaced it with the real one.",
+    "fr": "La sonde de l’ESA a voyagé jusqu’à Saturne accrochée à Cassini, s’en est séparée le 25 décembre 2004 et s’est posée sur Titan le 14 janvier 2005, l’atterrissage le plus lointain jamais réussi. La route montrée est la descente prévue une semaine avant l’arrivée : la source publique ne l’a pas remplacée par la vraie.",
+    "es": "La sonda de la ESA viajó hasta Saturno unida a Cassini, se separó de ella el 25 de diciembre de 2004 y se posó en Titán el 14 de enero de 2005, el aterrizaje más lejano jamás logrado. La ruta mostrada es el descenso previsto una semana antes de la llegada: la fuente pública no la ha sustituido por la real.",
+    "pt-BR": "A sonda da ESA viajou até Saturno presa à Cassini, separou-se dela em 25 de dezembro de 2004 e pousou em Titã em 14 de janeiro de 2005, o pouso mais distante já realizado. A rota mostrada é a descida prevista uma semana antes da chegada: a fonte pública não a substituiu pela real."
+  },
+  "launchDate": "1997-10-15",
+  "color": "0xffc27a",
+  "identifiers": {
+    "naif": -150
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1997-061A"
+    },
+    "launchVehicle": {
+      "value": "Titan IV-Centaur",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1997-061A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1997-061A"
+    },
+    "massKg": {
+      "value": 318,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -150: \"The 318-kilogram (701-pound) Huygens probe\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "saturn",
+      "from": "2004-12-25T02:10:00Z",
+      "to": "2005-01-14T12:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2004-12-25T02:10:00Z",
+          "2005-01-14T12:00:00Z"
+        ]
+      ]
+    }
+  }
+}

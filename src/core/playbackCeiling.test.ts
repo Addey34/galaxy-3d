@@ -6,7 +6,7 @@ import { bodyDynamics } from '@/config/gravity';
 import { HorizonsEphemerisService } from './HorizonsEphemerisService';
 import {
   EPHEMERIDES_DIR,
-  startupManifest as horizonsManifest,
+  openedCraftManifest as horizonsManifest,
 } from './horizonsTestFixture';
 import { MAX_SIMULATION_SCALE } from '@/ui/speedSlider';
 import { bytesPerSimulatedDay, sustainableTimeScale } from './playbackBudget';
@@ -233,7 +233,8 @@ describe('le débit mesuré par le service (phase 17D)', () => {
     // 251 avec Dawn (même jour : un fichier, deux passages, deux phases et deux détails), finie en 2018.
     // 302 avec Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour), finies entre 2001 et 2015.
     // 303 avec le passage d'Apophis près de la Terre (2026-12-25), dix jours d'avril 2029.
-    expect(Object.keys(horizonsManifest.bodies).length).toBe(303);
+    // 307 avec les passages près de la Lune (2026-12-30) : deux de JUICE, un de Lucy, un de Stardust.
+    expect(Object.keys(horizonsManifest.bodies).length).toBe(307);
     expect(today.length).toBe(102);
     expect(then.length).toBeLessThan(today.length);
     expect(bytesPerSimulatedDay(then)).toBeLessThan(

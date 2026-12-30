@@ -249,7 +249,7 @@ const nssdcaMaster = snapshot.nssdcaMasterCatalog as Record<
     launchDate: string;
     launchVehicle: string | null;
     launchSite: string | null;
-    massKg: number;
+    massKg: number | null;
     launchMassMentions: string[];
   }
 >;
@@ -291,14 +291,17 @@ const MONTHS = [
   'Nov',
   'Dec',
 ];
-/** La date d'une phrase d'Horizons, sous ses deux formes publiées : `2020-Feb-10` et `April 14, 2023`. */
-function quotedDate(quote: string): string | null {
-  const iso = /(\d{4})-([A-Z][a-z]{2})-(\d{2})/.exec(quote);
-  const prose = /([A-Z][a-z]+) (\d{1,2}), (\d{4})/.exec(quote);
+/**
+ * La date d'une phrase d'Horizons, sous ses formes publiées : `2020-Feb-10`, `2022-Aug-4`, `April 14, 2023`, `May 9th, 2003`, et
+ * `April 1 @ 22:35:12` (Artemis II), qui ne dit pas l'année : seuls le mois et le jour sont alors vérifiés.
+ */
+function quotedDate(quote: string, published: string): string | null {
+  const iso = /(\d{4})-([A-Z][a-z]{2})-(\d{1,2})/.exec(quote);
+  const prose = /([A-Z][a-z]+) (\d{1,2})(?:(?:th)?, (\d{4})| @)/.exec(quote);
   const [year, month, day] = iso
     ? [iso[1], iso[2], iso[3]]
     : prose
-      ? [prose[3], prose[1]!.slice(0, 3), prose[2]]
+      ? [prose[3] ?? published.slice(0, 4), prose[1]!.slice(0, 3), prose[2]]
       : [];
   const index = MONTHS.indexOf(month ?? '');
   if (index < 0) return null;
@@ -1589,16 +1592,16 @@ function expected(
           fail(
             'la page cite une masse au lancement différente : la fiche doit préciser ce qu’elle publie'
           );
-        return { values: [row.massKg], tolerance: 0 };
+        return { values: [row.massKg!], tolerance: 0 };
       }
       break;
     }
     case 'jpl-horizons-object-data': {
       const quote = horizonsQuote(name, p.citation);
       if (field === 'massKg') {
-        const kg = /(\d+(?:\.\d+)?) kg/.exec(quote);
+        const kg = /(\d[\d,]*(?:\.\d+)?)(?: kg|-kilogram)/.exec(quote);
         if (!kg) fail(`aucune masse en kg dans « ${quote} »`);
-        return { values: [Number(kg![1])], tolerance: 0 };
+        return { values: [Number(kg![1].replace(',', ''))], tolerance: 0 };
       }
       break;
     }
@@ -1984,7 +1987,7 @@ describe('faits datés : confrontés à leur source', () => {
       provenance.source === 'jpl-horizons-object-data'
     ) {
       const quote = horizonsQuote(name, provenance.citation);
-      expect(quotedDate(quote), `${name}.launchDate`).toBe(iso);
+      expect(quotedDate(quote, iso), `${name}.launchDate`).toBe(iso);
       return;
     }
     if (field === 'launchDate') {
@@ -2031,7 +2034,18 @@ describe('faits nommés : recopiés de leur source', () => {
         cases.push([`${name}.${field}`, name, cfg, field]);
 
   it('couvre le lanceur et le site de chaque sonde', () => {
-    expect(cases.length).toBe(2 * SPACECRAFT_MISSIONS.length);
+    // Un lanceur ou un site que sa source ne nomme pas est DÉCLARÉ non publié, avec sa raison, et compte pour vu.
+    const unpublished = SPACECRAFT_MISSIONS.flatMap(({ name }) => {
+      const { facts } = JSON.parse(
+        readFileSync(resolve(`src/registry/spacecraft/${name}.json`), 'utf8')
+      ) as { facts: Record<string, { published?: false }> };
+      return [...NAME_FACTS].filter(
+        (field) => facts[field]?.published === false
+      );
+    });
+    expect(cases.length + unpublished.length).toBe(
+      2 * SPACECRAFT_MISSIONS.length
+    );
   });
 
   it.each(cases)('%s', (_label, name, cfg, field) => {

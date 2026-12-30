@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "spitzer",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Spitzer",
+    "fr": "Spitzer",
+    "es": "Spitzer",
+    "pt-BR": "Spitzer"
+  },
+  "description": {
+    "en": "NASA’s infrared telescope, launched in August 2003. It trailed the Earth around the Sun, a little farther behind each year, and observed until January 2020. Its path after that date is a prediction.",
+    "fr": "Le télescope infrarouge de la NASA, lancé en août 2003. Il suivait la Terre autour du Soleil, un peu plus loin derrière chaque année, et a observé jusqu’en janvier 2020. Sa route après cette date est une prévision.",
+    "es": "El telescopio infrarrojo de la NASA, lanzado en agosto de 2003. Seguía a la Tierra alrededor del Sol, un poco más atrás cada año, y observó hasta enero de 2020. Su ruta después de esa fecha es una predicción.",
+    "pt-BR": "O telescópio infravermelho da NASA, lançado em agosto de 2003. Seguia a Terra ao redor do Sol, um pouco mais para trás a cada ano, e observou até janeiro de 2020. Sua rota depois dessa data é uma previsão."
+  },
+  "launchDate": "2003-08-25",
+  "color": "0xff6b6b",
+  "identifiers": {
+    "naif": -79
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-038A"
+    },
+    "launchVehicle": {
+      "value": "Delta 7920H ELV",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-038A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2003-038A"
+    },
+    "massKg": {
+      "value": 865,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2003-038A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2003-08-26T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

@@ -341,9 +341,10 @@ for (const id of order) {
      * exactement sur ce produit que cette garde a été falsifiée.
      */
     const type = one(props['pds:Instrument_Host.pds:type']);
-    if (type !== 'Spacecraft')
+    // Un engin posé garde son type publié : InSight est un « Lander », Perseverance un « Rover » (2026-12-29).
+    if (!['Spacecraft', 'Lander', 'Rover'].includes(type))
       throw new Error(
-        `${hostLid} est publié comme « ${String(type)} » et non « Spacecraft » : ` +
+        `${hostLid} est publié comme « ${String(type)} », ni « Spacecraft », ni « Lander », ni « Rover » : ` +
           `la déclaration de ${id} pointe autre chose qu'une sonde.`
       );
     /**

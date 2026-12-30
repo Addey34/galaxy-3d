@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "curiosity",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Curiosity",
+    "fr": "Curiosity",
+    "es": "Curiosity",
+    "pt-BR": "Curiosity"
+  },
+  "description": {
+    "en": "Launched in November 2011, this car-sized rover was lowered on cables into Gale crater on 6 August 2012. It has been climbing the mountain at its centre since then, and showed that a lake once lay there. The path shown is the journey, up to the landing.",
+    "fr": "Lancé en novembre 2011, ce rover de la taille d’une voiture a été déposé au bout de câbles dans le cratère Gale le 6 août 2012. Il en gravit depuis la montagne centrale, et il a montré qu’un lac s’y trouvait autrefois. La route montrée est celle du voyage, jusqu’à l’atterrissage.",
+    "es": "Lanzado en noviembre de 2011, este róver del tamaño de un coche fue bajado con cables al cráter Gale el 6 de agosto de 2012. Desde entonces sube la montaña central, y demostró que allí hubo un lago. La ruta mostrada es la del viaje, hasta el aterrizaje.",
+    "pt-BR": "Lançado em novembro de 2011, este rover do tamanho de um carro foi baixado por cabos na cratera Gale em 6 de agosto de 2012. Desde então sobe a montanha central, e mostrou que ali já houve um lago. A rota mostrada é a da viagem, até o pouso."
+  },
+  "launchDate": "2011-11-26",
+  "color": "0xe07b39",
+  "identifiers": {
+    "naif": -76
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2011-070A"
+    },
+    "launchVehicle": {
+      "value": "Atlas V",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2011-070A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2011-070A"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The NSSDCA page says only “over 750 kg” for the rover, and the JPL Horizons header gives no mass for it, so none is shown.",
+        "fr": "La page du NSSDCA dit seulement « over 750 kg » (« plus de ») pour le rover, et l’en-tête de JPL Horizons n’en donne pas : aucune masse n’est donc affichée.",
+        "es": "La página del NSSDCA solo dice «over 750 kg» («más de») para el róver, y la cabecera de JPL Horizons no da ninguna: por eso no se muestra ninguna masa.",
+        "pt-BR": "A página do NSSDCA diz apenas «over 750 kg» («mais de») para o rover, e o cabeçalho do JPL Horizons não dá nenhuma: por isso nenhuma massa é exibida."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2011-11-27T05:30:00Z",
+          "2012-08-06T05:30:00Z"
+        ]
+      ]
+    }
+  }
+}

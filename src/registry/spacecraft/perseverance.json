@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "perseverance",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Perseverance",
+    "fr": "Perseverance",
+    "es": "Perseverance",
+    "pt-BR": "Perseverance"
+  },
+  "description": {
+    "en": "Launched in July 2020, this rover landed in Jezero crater, an ancient river delta, on 18 February 2021. It collects rock samples there, and it carried Ingenuity, the first helicopter to fly on another planet. The path shown is the journey, up to the landing; its last minutes are a forecast.",
+    "fr": "Lancé en juillet 2020, ce rover s’est posé dans le cratère Jezero, un ancien delta de rivière, le 18 février 2021. Il y prélève des échantillons de roche, et il a emporté Ingenuity, le premier hélicoptère à voler sur une autre planète. La route montrée est celle du voyage, jusqu’à l’atterrissage ; ses dernières minutes sont une prévision.",
+    "es": "Lanzado en julio de 2020, este róver se posó en el cráter Jezero, un antiguo delta fluvial, el 18 de febrero de 2021. Allí recoge muestras de roca, y llevó a Ingenuity, el primer helicóptero que voló en otro planeta. La ruta mostrada es la del viaje, hasta el aterrizaje; sus últimos minutos son una previsión.",
+    "pt-BR": "Lançado em julho de 2020, este rover pousou na cratera Jezero, um antigo delta de rio, em 18 de fevereiro de 2021. Lá coleta amostras de rocha, e levou o Ingenuity, o primeiro helicóptero a voar em outro planeta. A rota mostrada é a da viagem, até o pouso; seus últimos minutos são uma previsão."
+  },
+  "launchDate": "2020-07-30",
+  "color": "0xd9d9d9",
+  "identifiers": {
+    "naif": -168
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2020-052A"
+    },
+    "launchVehicle": {
+      "value": "Atlas V",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2020-052A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2020-052A"
+    },
+    "massKg": {
+      "value": 1050,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2020-052A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2020-07-31T21:00:00Z",
+          "2021-02-18T21:00:00Z"
+        ]
+      ]
+    }
+  }
+}

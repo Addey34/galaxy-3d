@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { LANDING_PAGE_BODIES, NAVIGABLE_TARGETS } from '@/config/navigable';
+import { INTERSTELLAR_OBJECTS } from '@/config/interstellar';
+import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { bodyFact } from '@/core/bodyFacts';
 import { messages } from '@/i18n/allDictionaries';
 import { LOCALES } from '@/i18n/locales';
@@ -64,10 +66,9 @@ describe('les pages des objets d’instrument', () => {
         locale
       );
       expect(pages.length).toBe(NAVIGABLE_TARGETS.size);
-      // Vingt-cinq sondes (onze, puis les trois de l'ESA le 2026-10-09, ses deux orbiteurs de Mars le
-      // 2026-10-11, et le 2026-12-24 Lucy, DART, Psyche, Europa Clipper, Dawn, Galileo, MESSENGER,
-      // NEAR Shoemaker et Stardust) et trois interstellaires.
-      expect(pages.length).toBe(28);
+      expect(pages.length).toBe(
+        SPACECRAFT_MISSIONS.length + INTERSTELLAR_OBJECTS.length
+      );
       for (const page of pages) {
         expect(page.title).toBe(
           messages[locale]['title.instrument'].replace(

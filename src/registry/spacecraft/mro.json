@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "mro",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Mars Reconnaissance Orbiter",
+    "fr": "Mars Reconnaissance Orbiter",
+    "es": "Mars Reconnaissance Orbiter",
+    "pt-BR": "Mars Reconnaissance Orbiter"
+  },
+  "description": {
+    "en": "Launched in August 2005, it has circled Mars since March 2006. Its camera sees details smaller than a metre, and it relays to Earth much of what the rovers send.",
+    "fr": "Lancé en août 2005, il tourne autour de Mars depuis mars 2006. Sa caméra distingue des détails de moins d’un mètre, et il relaie vers la Terre une bonne part de ce qu’envoient les rovers.",
+    "es": "Lanzado en agosto de 2005, gira alrededor de Marte desde marzo de 2006. Su cámara distingue detalles de menos de un metro y retransmite a la Tierra buena parte de lo que envían los róveres.",
+    "pt-BR": "Lançado em agosto de 2005, gira ao redor de Marte desde março de 2006. Sua câmera distingue detalhes de menos de um metro e ele retransmite à Terra boa parte do que os rovers enviam."
+  },
+  "launchDate": "2005-08-12",
+  "color": "0xff7a5c",
+  "identifiers": {
+    "naif": -74
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2005-029A"
+    },
+    "launchVehicle": {
+      "value": "Atlas V 401",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2005-029A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2005-029A"
+    },
+    "massKg": {
+      "value": 2180,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -74: \"launch weight= 2180 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "mars",
+      "from": "2006-03-11T00:00:00Z",
+      "to": "2027-05-06T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2005-08-13T00:00:00Z",
+          "2027-05-06T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

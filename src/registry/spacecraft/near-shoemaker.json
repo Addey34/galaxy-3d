@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "near-shoemaker",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "NEAR Shoemaker",
     "fr": "NEAR Shoemaker",

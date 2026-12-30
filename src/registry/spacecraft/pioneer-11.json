@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "pioneer-11",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Pioneer 11",
+    "fr": "Pioneer 11",
+    "es": "Pioneer 11",
+    "pt-BR": "Pioneer 11"
+  },
+  "description": {
+    "en": "Launched in 1973, it flew past Jupiter in December 1974, then became the first spacecraft to visit Saturn, in September 1979. It stopped answering in 1995 and is leaving the solar system.",
+    "fr": "Lancée en 1973, elle a survolé Jupiter en décembre 1974, puis elle est devenue la première sonde à visiter Saturne, en septembre 1979. Elle ne répond plus depuis 1995 et quitte le Système solaire.",
+    "es": "Lanzada en 1973, sobrevoló Júpiter en diciembre de 1974 y después fue la primera sonda en visitar Saturno, en septiembre de 1979. No responde desde 1995 y está saliendo del sistema solar.",
+    "pt-BR": "Lançada em 1973, passou por Júpiter em dezembro de 1974 e depois se tornou a primeira sonda a visitar Saturno, em setembro de 1979. Não responde desde 1995 e está deixando o Sistema Solar."
+  },
+  "launchDate": "1973-04-06",
+  "color": "0x9fc4ff",
+  "identifiers": {
+    "naif": -24
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1973-019A"
+    },
+    "launchVehicle": {
+      "value": "Atlas-Centaur",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1973-019A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1973-019A"
+    },
+    "massKg": {
+      "value": 259,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1973-019A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "1973-04-07T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

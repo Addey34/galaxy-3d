@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "new-horizons",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "New Horizons",
     "fr": "New Horizons",

@@ -31,6 +31,8 @@ export const spacecraftSchema = z
     $schema: z.literal('../schema/spacecraft.schema.json'),
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
     targetClass: z.literal('spacecraft'),
+    /** Absent du démarrage : la sonde entre quand on la demande (`src/build/lateWorlds.ts`). */
+    startup: z.literal(false).optional(),
     displayName: localized,
     description: localized,
     launchDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

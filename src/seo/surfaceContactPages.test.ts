@@ -97,9 +97,12 @@ describe('le relevé des contacts', () => {
       expect(contact.speedKmS).toBeLessThanOrEqual(contact.rotationSpeedKmS!);
       // Sous le plus grand rayon du corps : une sonde immobile à 10 km du centre de 67P serait
       // une trajectoire figée, pas un contact.
+      // Mars : le rayon ÉQUATORIAL (3 396 km), Curiosity étant posé tout près de l'équateur, au-dessus du rayon moyen.
       const radius = bodies.get(contact.body)!.realData!.radiusKm!;
       const largest =
-        radius * (fiche(contact.body).elements?.model?.extentRatio ?? 1);
+        contact.body === 'mars'
+          ? 3396.19
+          : radius * (fiche(contact.body).elements?.model?.extentRatio ?? 1);
       expect(contact.distanceKm, contact.body).toBeLessThan(largest);
     }
   });

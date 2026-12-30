@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "lro",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Lunar Reconnaissance Orbiter",
+    "fr": "Lunar Reconnaissance Orbiter",
+    "es": "Lunar Reconnaissance Orbiter",
+    "pt-BR": "Lunar Reconnaissance Orbiter"
+  },
+  "description": {
+    "en": "Launched in June 2009, it has mapped the Moon ever since: its relief, its temperatures, its shadowed craters, and even the tracks left by the Apollo astronauts.",
+    "fr": "Lancé en juin 2009, il cartographie la Lune depuis : son relief, ses températures, ses cratères dans l’ombre, et même les traces laissées par les astronautes d’Apollo.",
+    "es": "Lanzado en junio de 2009, cartografía la Luna desde entonces: su relieve, sus temperaturas, sus cráteres en sombra e incluso las huellas de los astronautas del Apolo.",
+    "pt-BR": "Lançado em junho de 2009, mapeia a Lua desde então: seu relevo, suas temperaturas, suas crateras sombreadas e até as pegadas deixadas pelos astronautas da Apollo."
+  },
+  "launchDate": "2009-06-18",
+  "color": "0xdfe6ee",
+  "identifiers": {
+    "naif": -85
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-031A"
+    },
+    "launchVehicle": {
+      "value": "Atlas V 401",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-031A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2009-031A"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The NSSDCA page contradicts itself: 500 kg in its summary, about 1846 kg at launch in its text. No figure is shown until a source settles it.",
+        "fr": "La page du NSSDCA se contredit : 500 kg dans son résumé, environ 1846 kg au lancement dans son texte. Aucun chiffre n’est affiché tant qu’une source ne tranche pas.",
+        "es": "La página del NSSDCA se contradice: 500 kg en su resumen, unos 1846 kg en el lanzamiento en su texto. No se muestra ninguna cifra mientras una fuente no lo aclare.",
+        "pt-BR": "A página do NSSDCA se contradiz: 500 kg em seu resumo, cerca de 1846 kg no lançamento em seu texto. Nenhuma cifra é exibida enquanto uma fonte não resolver a questão."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2009-06-19T00:00:00Z",
+      "to": "2009-06-23T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2009-06-24T00:00:00Z",
+      "to": "2028-06-11T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2009-06-19T00:00:00Z",
+          "2028-06-11T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

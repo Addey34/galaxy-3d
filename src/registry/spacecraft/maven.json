@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "maven",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "MAVEN",
+    "fr": "MAVEN",
+    "es": "MAVEN",
+    "pt-BR": "MAVEN"
+  },
+  "description": {
+    "en": "Launched in November 2013, it entered orbit around Mars in September 2014 to find out how the planet lost its atmosphere to space. It has not been heard since 6 December 2025, so its path stops here the day before.",
+    "fr": "Lancé en novembre 2013, il est entré en orbite autour de Mars en septembre 2014 pour comprendre comment la planète a perdu son atmosphère dans l’espace. Il ne répond plus depuis le 6 décembre 2025 : sa route s’arrête ici la veille.",
+    "es": "Lanzado en noviembre de 2013, entró en órbita alrededor de Marte en septiembre de 2014 para averiguar cómo el planeta perdió su atmósfera en el espacio. No responde desde el 6 de diciembre de 2025: su ruta se detiene aquí la víspera.",
+    "pt-BR": "Lançado em novembro de 2013, entrou em órbita de Marte em setembro de 2014 para descobrir como o planeta perdeu sua atmosfera para o espaço. Não responde desde 6 de dezembro de 2025: sua rota termina aqui na véspera."
+  },
+  "launchDate": "2013-11-18",
+  "color": "0xc7a0ff",
+  "identifiers": {
+    "naif": -202
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -202: \"Nov 18, 2013 @ 18:28 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Atlas V-401",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -202: \"LAUNCH VEHICLE: Atlas V-401\""
+    },
+    "launchSite": {
+      "value": "Cape Canaveral Air Force Station, Florida, USA Space Launch Complex 41 (SLC-41)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -202: \"Cape Canaveral Air Force Station, Florida, USA Space Launch Complex 41 (SLC-41)\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "JPL Horizons gives only an approximate mass (“5622 pounds max (2550 kilograms)”). No exact published figure was found, so none is shown.",
+        "fr": "JPL Horizons ne donne qu’une masse approchée (« 5622 pounds max (2550 kilograms) »). Aucun chiffre publié exact n’a été trouvé : aucun n’est donc affiché.",
+        "es": "JPL Horizons solo da una masa aproximada («5622 pounds max (2550 kilograms)»). No se ha encontrado ninguna cifra exacta publicada: por eso no se muestra ninguna.",
+        "pt-BR": "O JPL Horizons dá apenas uma massa aproximada («5622 pounds max (2550 kilograms)»). Nenhuma cifra exata publicada foi encontrada: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "mars",
+      "from": "2014-09-23T00:00:00Z",
+      "to": "2025-12-05T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2013-11-19T00:00:00Z",
+          "2025-12-05T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

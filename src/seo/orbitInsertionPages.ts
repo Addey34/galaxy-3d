@@ -59,7 +59,7 @@ export interface OrbitInsertion {
 }
 
 type OrbitInsertionExclusion =
-  'boundAtEntry' | 'companion' | 'coverage' | 'unresolved';
+  'boundAtEntry' | 'companion' | 'coverage' | 'passing' | 'unresolved';
 
 export interface OrbitInsertionRecord {
   source: string;
@@ -82,18 +82,18 @@ const TEXT = {
     'pt-BR': 'As inserções em órbita das sondas',
   },
   indexDescription: {
-    en: '{count} spacecraft entering orbit around a planet or a small body, each instant measured to the second on its NASA/JPL Horizons trajectory.',
-    fr: '{count} sondes mises en orbite autour d’une planète ou d’un petit corps, chaque instant mesuré à la seconde sur sa trajectoire Horizons de la NASA/JPL.',
-    es: '{count} sondas que entran en órbita alrededor de un planeta o de un cuerpo menor, cada instante medido al segundo sobre su trayectoria Horizons de la NASA/JPL.',
+    en: '{count} spacecraft entering orbit around a planet, the Moon or a small body, each instant measured to the second on its NASA/JPL Horizons trajectory.',
+    fr: '{count} sondes mises en orbite autour d’une planète, de la Lune ou d’un petit corps, chaque instant mesuré à la seconde sur sa trajectoire Horizons de la NASA/JPL.',
+    es: '{count} sondas que entran en órbita alrededor de un planeta, de la Luna o de un cuerpo menor, cada instante medido al segundo sobre su trayectoria Horizons de la NASA/JPL.',
     'pt-BR':
-      '{count} sondas que entram em órbita ao redor de um planeta ou de um corpo menor, cada instante medido ao segundo sobre sua trajetória Horizons da NASA/JPL.',
+      '{count} sondas que entram em órbita ao redor de um planeta, da Lua ou de um corpo menor, cada instante medido ao segundo sobre sua trajetória Horizons da NASA/JPL.',
   },
   indexIntro: {
-    en: 'A spacecraft is in orbit around a body when it no longer has the energy to leave it: its speed relative to the body falls below the escape speed at its distance. These instants are measured on the true trajectory of each spacecraft Galaxy follows, inside the sphere of influence of a planet or the Hill sphere of a small body, and only the first one counts: near a small body, proximity manoeuvres cross that threshold again and again.',
-    fr: 'Une sonde est en orbite autour d’un corps quand elle n’a plus l’énergie de le quitter : sa vitesse par rapport à lui passe sous la vitesse de libération à sa distance. Ces instants sont mesurés sur la vraie trajectoire de chaque sonde que Galaxy suit, dans la sphère d’influence d’une planète ou la sphère de Hill d’un petit corps, et seul le premier compte : près d’un petit corps, les manœuvres de proximité refranchissent ce seuil à maintes reprises.',
-    es: 'Una sonda está en órbita alrededor de un cuerpo cuando ya no tiene la energía para abandonarlo: su velocidad respecto a él cae por debajo de la velocidad de escape a su distancia. Estos instantes se miden sobre la trayectoria real de cada sonda que Galaxy sigue, dentro de la esfera de influencia de un planeta o la esfera de Hill de un cuerpo menor, y solo cuenta el primero: cerca de un cuerpo menor, las maniobras de proximidad vuelven a cruzar ese umbral una y otra vez.',
+    en: 'A spacecraft is in orbit around a body when it no longer has the energy to leave it: its speed relative to the body falls below the escape speed at its distance. These instants are measured on the true trajectory of each spacecraft Galaxy follows, inside the sphere of influence of a planet or the Moon, or the Hill sphere of a small body, and only the first one counts: near a small body, proximity manoeuvres cross that threshold again and again.',
+    fr: 'Une sonde est en orbite autour d’un corps quand elle n’a plus l’énergie de le quitter : sa vitesse par rapport à lui passe sous la vitesse de libération à sa distance. Ces instants sont mesurés sur la vraie trajectoire de chaque sonde que Galaxy suit, dans la sphère d’influence d’une planète ou de la Lune, ou la sphère de Hill d’un petit corps, et seul le premier compte : près d’un petit corps, les manœuvres de proximité refranchissent ce seuil à maintes reprises.',
+    es: 'Una sonda está en órbita alrededor de un cuerpo cuando ya no tiene la energía para abandonarlo: su velocidad respecto a él cae por debajo de la velocidad de escape a su distancia. Estos instantes se miden sobre la trayectoria real de cada sonda que Galaxy sigue, dentro de la esfera de influencia de un planeta o de la Luna, o la esfera de Hill de un cuerpo menor, y solo cuenta el primero: cerca de un cuerpo menor, las maniobras de proximidad vuelven a cruzar ese umbral una y otra vez.',
     'pt-BR':
-      'Uma sonda está em órbita ao redor de um corpo quando já não tem energia para deixá-lo: sua velocidade em relação a ele cai abaixo da velocidade de escape à sua distância. Estes instantes são medidos sobre a trajetória real de cada sonda que a Galaxy acompanha, dentro da esfera de influência de um planeta ou da esfera de Hill de um corpo menor, e só o primeiro conta: perto de um corpo menor, as manobras de proximidade voltam a cruzar esse limiar repetidas vezes.',
+      'Uma sonda está em órbita ao redor de um corpo quando já não tem energia para deixá-lo: sua velocidade em relação a ele cai abaixo da velocidade de escape à sua distância. Estes instantes são medidos sobre a trajetória real de cada sonda que a Galaxy acompanha, dentro da esfera de influência de um planeta ou da Lua, ou da esfera de Hill de um corpo menor, e só o primeiro conta: perto de um corpo menor, as manobras de proximidade voltam a cruzar esse limiar repetidas vezes.',
   },
   excludedLead: {
     en: 'These arrivals have no page:',
@@ -121,6 +121,13 @@ const TEXT = {
     es: '{probe} en {body}: la trayectoria publicada termina antes de que quede ligada.',
     'pt-BR':
       '{probe} em {body}: a trajetória publicada termina antes que ela fique ligada.',
+  },
+  passing: {
+    en: '{probe} at {body}: it is bound there for a few days only, on a path that leads beyond the sphere of influence, and then it leaves.',
+    fr: '{probe} à {body} : elle n’y est liée que quelques jours, sur une trajectoire qui sort de la sphère d’influence, puis elle repart.',
+    es: '{probe} en {body}: solo queda ligada unos días, en una trayectoria que sale de la esfera de influencia, y luego se marcha.',
+    'pt-BR':
+      '{probe} em {body}: ela só fica ligada por alguns dias, em uma trajetória que sai da esfera de influência, e depois parte.',
   },
   unresolved: {
     en: '{probe} at {body}: the trajectory Horizons serves jumps discontinuously near the body, and no instant can be read on it.',
@@ -236,11 +243,11 @@ const TEXT = {
       'Uma manobra detectada na mesma trajetória, por outro método (a trajetória que se afasta de um voo sob a gravidade apenas), cai no mesmo minuto.',
   },
   longBurn: {
-    en: 'The spacecraft brakes for a long time: from {from} to {to}, {duration}, its energy relative to {body} falls without a break, far faster than during the rest of the day. Gravity alone does not do that: it is a burn, and this instant falls within it.',
-    fr: 'La sonde freine longtemps : du {from} au {to}, soit {duration}, son énergie par rapport à {body} baisse sans interruption, bien plus vite que pendant le reste de la journée. La seule gravité ne fait pas cela : c’est une poussée, et cet instant tombe pendant elle.',
-    es: 'La sonda frena durante mucho tiempo: del {from} al {to}, es decir, {duration}, su energía respecto a {body} baja sin interrupción, mucho más rápido que durante el resto del día. La sola gravedad no hace eso: es un encendido, y este instante cae dentro de él.',
+    en: 'The spacecraft brakes: from {from} to {to}, {duration}, its energy relative to {body} falls without a break, far faster than during the rest of the day. Gravity alone does not do that: it is a burn, and this instant falls within it.',
+    fr: 'La sonde freine : du {from} au {to}, soit {duration}, son énergie par rapport à {body} baisse sans interruption, bien plus vite que pendant le reste de la journée. La seule gravité ne fait pas cela : c’est une poussée, et cet instant tombe pendant elle.',
+    es: 'La sonda frena: del {from} al {to}, es decir, {duration}, su energía respecto a {body} baja sin interrupción, mucho más rápido que durante el resto del día. La sola gravedad no hace eso: es un encendido, y este instante cae dentro de él.',
     'pt-BR':
-      'A sonda freia por muito tempo: de {from} a {to}, ou seja, {duration}, sua energia em relação a {body} cai sem interrupção, muito mais rápido do que no resto do dia. A gravidade sozinha não faz isso: é uma queima, e este instante cai dentro dela.',
+      'A sonda freia: de {from} a {to}, ou seja, {duration}, sua energia em relação a {body} cai sem interrupção, muito mais rápido do que no resto do dia. A gravidade sozinha não faz isso: é uma queima, e este instante cai dentro dela.',
   },
   shortBurn: {
     en: 'The spacecraft brakes sharply: between {from} and {to}, its energy relative to {body} falls all at once, while it hardly changes during the rest of the day. Gravity alone does not do that: it is a burn, and this instant falls within it.',
@@ -453,9 +460,9 @@ function insertionPage(
   const lasted = thrust
     ? Math.round((Date.parse(thrust.to) - Date.parse(thrust.from)) / 60_000)
     : 0;
-  // NEAR à Éros freine en moins d'une minute : « longtemps » serait faux.
+  // NEAR à Éros freine en moins d'une minute ; Mars Odyssey et Akatsuki, vingt minutes ; Europa Clipper, six heures.
   const burnText =
-    lasted < 60
+    lasted < 5
       ? TEXT.shortBurn
       : lasted < 1440
         ? TEXT.longBurn
@@ -467,7 +474,9 @@ function insertionPage(
         to: edge(thrust.to),
         duration:
           lasted < 1440
-            ? `${Math.floor(lasted / 60)} h ${lasted % 60} min`
+            ? lasted < 60
+              ? `${lasted} min`
+              : `${Math.floor(lasted / 60)} h ${lasted % 60} min`
             : `${lasted / 60} h`,
         body,
       })
@@ -609,9 +618,13 @@ export function checkOrbitInsertionRecord(
   }
   for (const e of record.excluded)
     if (
-      !['boundAtEntry', 'companion', 'coverage', 'unresolved'].includes(
-        e.reason
-      )
+      ![
+        'boundAtEntry',
+        'companion',
+        'coverage',
+        'passing',
+        'unresolved',
+      ].includes(e.reason)
     )
       throw new Error(`écart sans raison connue : ${e.probe} / ${e.body}`);
   return record;

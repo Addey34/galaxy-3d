@@ -36,6 +36,11 @@
  * plus lent des survols publiés (`src/seo/flybyEvents.json`) passe à plus d'un kilomètre par
  * seconde, et le halo de JWST n'est pas concerné : il est lié par l'énergie.
  *
+ * Deux compléments du 2026-12-29. Un vol qui ne QUITTE JAMAIS la sphère de Hill de son corps (Artemis I et II, Huygens) en est le satellite
+ * d'un bout à l'autre, si court soit-il : en faire un objet du Soleil le cachait dans la sphère agrandie de sa planète. Et une sonde
+ * autour de la LUNE (`around`) tourne aussi autour de la Terre : sa phase lunaire l'emporte, et celle de la Terre s'arrête une seconde
+ * avant et reprend une seconde après, sans jour de vide entre les deux.
+ *
  * Un survol reste donc héliocentrique, et peut traverser la sphère agrandie d'une planète
  * pendant quelques semaines : c'est la conséquence des tailles Éducatif, pas un repère faux.
  * L'étendre à un survol ferait jaillir l'objet à des dizaines d'unités de sa planète dès qu'il
@@ -87,11 +92,23 @@ export interface PhaseCandidate {
    * du corps (`educationalSurfaceClampAU`). Cf. l'en-tête pour son usage.
    */
   surfaceClampAU: number;
+  /** Une lune : la planète autour de laquelle elle tourne, et son propre rayon de Hill (UA). */
+  around?: { body: string; hillAU: number };
 }
 
 const DAY_MS = 86_400_000;
 /** Demi-pas de la différence centrée qui donne la vitesse relative (jours). */
 const VELOCITY_HALF_STEP_DAYS = 0.25;
+/**
+ * Plus vite qu'aucune sonde ne s'approche d'un corps : 0,15 UA/jour, 260 km/s (Parker Solar Probe en atteint 192 au ras du Soleil). Loin
+ * d'un corps, les jours où elle ne peut pas encore être arrivée ne sont pas calculés : même réponse, cent fois moins de positions.
+ */
+const FASTEST_AU_PER_DAY = 0.15;
+/**
+ * Au-delà de trois rayons de Hill, la sonde est PARTIE : si elle revient, c'est une autre phase. Akatsuki a manqué Vénus le 2010-12-07, a
+ * tourné cinq ans autour du Soleil et n'y est entrée que le 2015-12-07 ; une seule phase l'aurait dite en orbite tout ce temps.
+ */
+const DEPARTURE_HILL_RADII = 3;
 
 /**
  * Phases d'une sonde, jour par jour sur `[fromMs, toMs]`, pour chaque candidat. Cf. l'en-tête
@@ -104,23 +121,42 @@ export function deriveSatellitePhases(
   toMs: number
 ): SatellitePhase[] {
   const h = VELOCITY_HALF_STEP_DAYS * DAY_MS;
-  const phases: SatellitePhase[] = [];
+  let phases: SatellitePhase[] = [];
   const start = Math.ceil(fromMs / DAY_MS) * DAY_MS;
   for (const candidate of candidates) {
     let first: number | null = null;
     let last = 0;
     let boundDays = 0;
+    let everLeft = false;
+    /** Le plus loin où la sonde est allée depuis son dernier jour lié, en rayons de Hill (ou de surface agrandie). */
+    let away = 0;
+    const bind = (t: number): void => {
+      if (first !== null && away > DEPARTURE_HILL_RADII) {
+        if (boundDays >= SATELLITE_MIN_BOUND_DAYS)
+          phases.push({ body: candidate.name, fromMs: first, toMs: last });
+        first = null;
+        boundDays = 0;
+      }
+      first ??= t;
+      last = t;
+      boundDays++;
+      away = 0;
+    };
     for (let t = start; t <= toMs; t += DAY_MS) {
       const p = probe(new Date(t));
       const b = candidate.position(new Date(t));
       if (!p || !b) continue;
       const d = p.distanceTo(b);
-      const hill = hillRadiusAU(b.length(), candidate.mu);
-      if (!(d > 0) || d >= hill) continue;
+      const hill =
+        candidate.around?.hillAU ?? hillRadiusAU(b.length(), candidate.mu);
+      if (!(d > 0) || d >= hill) {
+        everLeft = true;
+        away = Math.max(away, d / Math.max(hill, candidate.surfaceClampAU));
+        t += Math.floor(Math.max(0, d - hill) / FASTEST_AU_PER_DAY) * DAY_MS;
+        continue;
+      }
       if (hill <= candidate.surfaceClampAU) {
-        first ??= t;
-        last = t;
-        boundDays++;
+        bind(t);
         continue;
       }
       const pm = probe(new Date(t - h));
@@ -134,9 +170,7 @@ export function deriveSatellitePhases(
         .divideScalar(2 * VELOCITY_HALF_STEP_DAYS);
       const bound = v.lengthSq() / 2 - candidate.mu / d < 0;
       if (!bound && v.length() >= COMPANION_MAX_AU_PER_DAY) continue;
-      first ??= t;
-      last = t;
-      boundDays++;
+      bind(t);
     }
     // Liée au dernier jour que le fichier couvre, la sonde l'est jusqu'à la fin du fichier : la
     // phase va alors au minuit suivant. Sinon le dernier jour, que le fichier couvre jusqu'à
@@ -148,8 +182,27 @@ export function deriveSatellitePhases(
     // exactement en binaire.
     if (first !== null && last + DAY_MS >= toMs && last < toMs)
       last = Math.round(toMs / 1000) * 1000;
-    if (first !== null && boundDays >= SATELLITE_MIN_BOUND_DAYS)
+    if (first === null) continue;
+    if (!everLeft && !candidate.around)
+      phases.push({
+        body: candidate.name,
+        fromMs: Math.round(fromMs / 1000) * 1000,
+        toMs: Math.round(toMs / 1000) * 1000,
+      });
+    else if (boundDays >= SATELLITE_MIN_BOUND_DAYS)
       phases.push({ body: candidate.name, fromMs: first, toMs: last });
+  }
+  for (const { name, around } of candidates) {
+    const inner = phases.find((phase) => phase.body === name);
+    if (!around || !inner) continue;
+    phases = phases.flatMap((phase) =>
+      phase.body === around.body
+        ? [
+            { ...phase, toMs: Math.min(phase.toMs, inner.fromMs - 1000) },
+            { ...phase, fromMs: Math.max(phase.fromMs, inner.toMs + 1000) },
+          ].filter(({ fromMs: a, toMs: b }) => a < b)
+        : [phase]
+    );
   }
   return phases.sort((a, b) => a.fromMs - b.fromMs);
 }

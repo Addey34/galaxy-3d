@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "artemis-2",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Orion (Artemis II)",
+    "fr": "Orion (Artemis II)",
+    "es": "Orion (Artemis II)",
+    "pt-BR": "Orion (Artemis II)"
+  },
+  "description": {
+    "en": "In April 2026, Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen flew around the Moon and back in the Orion capsule: the first people to travel there since Apollo 17 in 1972. The flight lasted nine days.",
+    "fr": "En avril 2026, Reid Wiseman, Victor Glover, Christina Koch et Jeremy Hansen ont contourné la Lune et sont revenus dans la capsule Orion : les premiers humains à faire ce voyage depuis Apollo 17, en 1972. Le vol a duré neuf jours.",
+    "es": "En abril de 2026, Reid Wiseman, Victor Glover, Christina Koch y Jeremy Hansen rodearon la Luna y regresaron en la cápsula Orion: las primeras personas en hacer ese viaje desde el Apolo 17, en 1972. El vuelo duró nueve días.",
+    "pt-BR": "Em abril de 2026, Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen contornaram a Lua e voltaram na cápsula Orion: as primeiras pessoas a fazer essa viagem desde a Apollo 17, em 1972. O voo durou nove dias."
+  },
+  "launchDate": "2026-04-01",
+  "color": "0xffd9a8",
+  "identifiers": {
+    "naif": -1024
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1024: \"Launched April 1 @ 22:35:12 UTC from pad LC-39B at the Kennedy Space Center, USA\""
+    },
+    "launchVehicle": {
+      "value": "Space Launch System",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1024: \"\"SLS\" refers to the Space Launch System, or rocket launching Orion into space\""
+    },
+    "launchSite": {
+      "value": "pad LC-39B at the Kennedy Space Center, USA",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -1024: \"Launched April 1 @ 22:35:12 UTC from pad LC-39B at the Kennedy Space Center, USA\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "JPL Horizons gives only an approximate mass (“~27,000 kg”). No exact published figure was found, so none is shown.",
+        "fr": "JPL Horizons ne donne qu’une masse approchée (« ~27,000 kg »). Aucun chiffre publié exact n’a été trouvé : aucun n’est donc affiché.",
+        "es": "JPL Horizons solo da una masa aproximada («~27,000 kg»). No se ha encontrado ninguna cifra exacta publicada: por eso no se muestra ninguna.",
+        "pt-BR": "O JPL Horizons dá apenas uma massa aproximada («~27,000 kg»). Nenhuma cifra exata publicada foi encontrada: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2026-04-02T02:00:00Z",
+      "to": "2026-04-10T23:50:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2026-04-02T02:00:00Z",
+          "2026-04-10T23:50:00Z"
+        ]
+      ]
+    }
+  }
+}

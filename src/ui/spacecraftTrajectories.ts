@@ -44,6 +44,8 @@ import type { SpacecraftMission } from '@/config/spacecraft';
 /** Ce que le tracé demande au service des éphémérides. */
 export interface TrajectoryService {
   getHeliocentricAU(name: string, date: Date): THREE.Vector3 | null;
+  /** Le corps autour duquel la sonde tourne, la Lune comprise, qui n'a pas de fichier. */
+  getCentreAU(name: string, date: Date): THREE.Vector3 | null;
   trajectoryCoverage(name: string): TrajectoryCoverage | null;
   ensureCoverage(request: SceneWindowRequest): Promise<unknown>;
 }
@@ -183,7 +185,7 @@ export class SpacecraftTrajectories {
     const relAt = (ms: number): THREE.Vector3 | null => {
       const d = new Date(ms);
       const probe = this.service.getHeliocentricAU(mission.name, d);
-      const parent = this.service.getHeliocentricAU(body, d);
+      const parent = this.service.getCentreAU(body, d);
       return probe && parent ? probe.sub(parent) : null;
     };
     const here = relAt(nowMs);

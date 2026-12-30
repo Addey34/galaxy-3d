@@ -39,6 +39,18 @@ const pagesOf = Object.fromEntries(
 );
 const DAY = 86_400_000;
 
+const startOf = (probe: string): number =>
+  Date.parse(
+    (
+      JSON.parse(
+        readFileSync(
+          resolve(ROOT, `src/registry/spacecraft/${probe}.json`),
+          'utf8'
+        )
+      ) as { coverage: { temporal: { interval: [string, string][] } } }
+    ).coverage.temporal.interval[0]![0]
+  );
+
 const phasesOf = (probe: string) =>
   (
     JSON.parse(
@@ -78,6 +90,16 @@ describe('le relevé des mises en orbite', () => {
       for (const phase of phasesOf(probe)) {
         const pair = `${probe}/${phase.body}`;
         if (NOT_AN_ORBIT.has(pair)) continue;
+        // Une phase qui commence avec la trajectoire est un lancement ou une séparation, pas une arrivée : ni page, ni raison.
+        if (Date.parse(phase.from) - startOf(probe) < 2 * DAY) {
+          expect(
+            [...record.insertions, ...record.excluded].some(
+              (e) => e.probe === probe && e.body === phase.body
+            ),
+            pair
+          ).toBe(false);
+          continue;
+        }
         const insertion = record.insertions.find(
           (i) => i.probe === probe && i.body === phase.body
         );
@@ -115,7 +137,8 @@ describe('le relevé des mises en orbite', () => {
         // NEAR à Éros : 9,97 puis 1,20 m/s d'une minute à la suivante. Les autres poussent des heures ou des jours.
         const brief = insertion.probe === 'near-shoemaker';
         if (brief) expect(to - from).toBe(60_000);
-        else expect(to - from).toBeGreaterThan(3_600_000);
+        // Les moteurs chimiques poussent vingt minutes (Mars Odyssey, Akatsuki) ; les autres, des heures ou des jours.
+        else expect(to - from).toBeGreaterThan(15 * 60_000);
         for (const locale of LOCALES) {
           const page = pagesOf[locale]!.find(
             (p) => p.slug === orbitInsertionSlug(insertion)

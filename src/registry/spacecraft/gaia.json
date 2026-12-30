@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "gaia",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Gaia",
+    "fr": "Gaia",
+    "es": "Gaia",
+    "pt-BR": "Gaia"
+  },
+  "description": {
+    "en": "ESA’s star surveyor, launched in December 2013. From a point 1.5 million kilometres from Earth, it measured the position and distance of more than a billion stars. It left that point in March 2025 and now circles the Sun in silence; its path since then is a prediction.",
+    "fr": "L’arpenteur d’étoiles de l’ESA, lancé en décembre 2013. D’un point situé à 1,5 million de kilomètres de la Terre, il a mesuré la position et la distance de plus d’un milliard d’étoiles. Il a quitté ce point en mars 2025 et tourne désormais en silence autour du Soleil ; sa route depuis est une prévision.",
+    "es": "El agrimensor de estrellas de la ESA, lanzado en diciembre de 2013. Desde un punto a 1,5 millones de kilómetros de la Tierra, midió la posición y la distancia de más de mil millones de estrellas. Dejó ese punto en marzo de 2025 y ahora gira en silencio alrededor del Sol; su ruta desde entonces es una predicción.",
+    "pt-BR": "O agrimensor de estrelas da ESA, lançado em dezembro de 2013. De um ponto a 1,5 milhão de quilômetros da Terra, mediu a posição e a distância de mais de um bilhão de estrelas. Deixou esse ponto em março de 2025 e agora gira em silêncio ao redor do Sol; sua rota desde então é uma previsão."
+  },
+  "launchDate": "2013-12-19",
+  "color": "0xe5c07b",
+  "identifiers": {
+    "naif": -139479
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -139479: \"It launched December 19, 2013 @ 09:12 UTC on a Soyuz launcher from Kourou, French Guiana\""
+    },
+    "launchVehicle": {
+      "value": "Soyuz",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -139479: \"on a Soyuz launcher from Kourou, French Guiana\""
+    },
+    "launchSite": {
+      "value": "Kourou, French Guiana",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -139479: \"on a Soyuz launcher from Kourou, French Guiana\""
+    },
+    "massKg": {
+      "value": 2029,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -139479: \"Total launch mass 2029 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2013-12-21T00:00:00Z",
+      "to": "2025-02-03T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2013-12-20T00:00:00Z",
+          "2050-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

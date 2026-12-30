@@ -201,13 +201,22 @@ test('display settings, every group unfolded, has no automatically detectable a1
   // d'astéroïdes porte depuis le lot 8b une mention de provenance datée.
   await boot(page);
   await page.locator('#settings-trigger').click();
+  // Les mondes tardifs s'inscrivent un instant après l'ouverture, et le groupe des sondes n'existe que par eux : compter avant en oublie un.
+  await expect(
+    page.locator('[data-group="nav.group.spacecraft"] .oo-group-toggle')
+  ).toBeVisible({ timeout: 30_000 });
   const toggles = page.locator('#settings-table .oo-group-toggle');
   for (const toggle of await toggles.all())
-    if ((await toggle.getAttribute('aria-expanded')) === 'false')
+    if ((await toggle.getAttribute('aria-expanded')) === 'false') {
       await toggle.click();
-  await expect(page.locator('#settings-table .oo-tr:visible')).toHaveCount(
-    await page.locator('#settings-table .oo-tr').count()
-  );
+      // Déplier un groupe vide (les sondes) fait VENIR ses mondes : le tableau se reconstruit à leur arrivée.
+      await expect(
+        page.locator(
+          '#settings-table .oo-group:has([aria-expanded="true"]):not(:has(.oo-tr:not(.oo-more-row)))'
+        )
+      ).toHaveCount(0, { timeout: 30_000 });
+    }
+  await expect(page.locator('#settings-table .oo-tr[hidden]')).toHaveCount(0);
   await expect(page.locator('#smallbody-filters')).toBeVisible();
   await expect(page.locator('#smallbody-filters .sb-source')).toBeVisible();
   const results = await runAxe(page);

@@ -11,6 +11,8 @@
 import groups, { packets } from 'virtual:late-worlds';
 import type { BodyKind, CelestialBodyConfig, LocalizedText } from '@/types';
 import { loadCatalogue, type EntityRecord } from '@/registry/load';
+import { spacecraftMission } from '@/registry/spacecraft';
+import type { SpacecraftRecord } from '@/registry/schema/spacecraft';
 import type { HorizonsBodyManifest } from '@/core/HorizonsEphemerisService';
 import { nameLateWorlds } from '@/i18n/bodyText';
 import { CELESTIAL_CONFIG } from './bodies';
@@ -18,7 +20,12 @@ import { deriveTextures } from './catalog';
 import { adoptFigures } from './datedRotation';
 import { adoptAlbedos } from './displayAlbedo';
 import gazetteerIndex from './gazetteerIndex.json';
-import { LANDING_PAGE_BODIES, NAVIGABLE_BODIES } from './navigable';
+import {
+  LANDING_PAGE_BODIES,
+  NAVIGABLE_BODIES,
+  adoptSpacecraft,
+} from './navigable';
+import { SPACECRAFT_MISSIONS, type SpacecraftMission } from './spacecraft';
 import { adoptTraits, type WorldTraits } from './worldTraits';
 
 /** L'index tel que la construction l'écrit : un parent, un genre, une proximité, puis `[id, couleur, nom anglais, noms qui en diffèrent]`. */
@@ -30,7 +37,10 @@ export type LateIndexGroup = readonly [
     id: string,
     color: string,
     name: string,
-    others?: Partial<LocalizedText>,
+    others?: Partial<LocalizedText> | 0,
+    launchDate?: string,
+    covers?: readonly [from: string, to: string],
+    ...phases: (readonly [body: string, from: string, to: string])[],
   ])[],
 ];
 
@@ -45,6 +55,10 @@ export interface LateIndexRow {
   /** `0xRRGGBB`, comme dans les fiches. */
   readonly color: string;
   readonly displayName: LocalizedText;
+  /** Une sonde : ce que le journal et les fiches des mondes en disent avant qu'elle ne soit chargée. */
+  readonly craft?: Pick<SpacecraftMission, 'launchDate' | 'satelliteOf'>;
+  /** Une sonde : les jours que ses positions couvrent. */
+  readonly covers?: { readonly fromMs: number; readonly toMs: number };
 }
 
 /** Tout ce qu'un monde apporte, et les lunes qui entrent avec lui. */
@@ -59,6 +73,12 @@ export interface LatePacket {
   readonly ephemerides: Readonly<Record<string, HorizonsBodyManifest>>;
 }
 
+/** Une sonde n'apporte que sa fiche et ses positions : elle n'a rien de ce que la scène fabrique. */
+export interface LateCraftPacket {
+  readonly craft: SpacecraftRecord;
+  readonly ephemerides: LatePacket['ephemerides'];
+}
+
 /** Ce qu'un monde entré au catalogue demande encore à la scène. */
 export interface JoinedWorlds {
   /** Un parent toujours avant ses lunes. */
@@ -68,13 +88,35 @@ export interface JoinedWorlds {
 
 const worlds: readonly LateIndexRow[] = groups.flatMap(
   ([parent, kind, near, rows]) =>
-    rows.map(([id, color, en, others]) => ({
+    rows.map(([id, color, en, others, launchDate, covers, ...phases]) => ({
       id,
       parent,
       kind,
       near: near === 1,
       color,
-      displayName: { en, fr: en, es: en, 'pt-BR': en, ...others },
+      displayName: {
+        en,
+        fr: en,
+        es: en,
+        'pt-BR': en,
+        ...(others || {}),
+      },
+      ...(launchDate && covers
+        ? {
+            covers: {
+              fromMs: Date.parse(covers[0]),
+              toMs: Date.parse(covers[1]),
+            },
+            craft: {
+              launchDate,
+              satelliteOf: phases.map(([body, from, to]) => ({
+                body,
+                fromMs: Date.parse(from),
+                toMs: Date.parse(to),
+              })),
+            },
+          }
+        : {}),
     }))
 );
 nameLateWorlds(worlds);
@@ -84,6 +126,28 @@ const byId = new Map(worlds.map((row) => [row.id, row]));
 /** Les mondes que les listes doivent montrer sans qu'ils soient au catalogue. */
 export const lateWorldRows = (): LateIndexRow[] =>
   worlds.filter((row) => !NAVIGABLE_BODIES.has(row.id));
+
+/** Toutes les sondes, arrivées ou non : leur lancement et les corps qu'elles ont accompagnés. */
+export const knownCraft = (): Pick<
+  SpacecraftMission,
+  'name' | 'launchDate' | 'satelliteOf'
+>[] => {
+  const present = new Set(SPACECRAFT_MISSIONS.map(({ name }) => name));
+  return [
+    ...SPACECRAFT_MISSIONS,
+    ...worlds.flatMap(({ id, craft }) =>
+      craft && !present.has(id) ? [{ name: id, ...craft }] : []
+    ),
+  ];
+};
+
+/** Les jours que couvre chaque sonde de l'index : ce que la liste en dit avant de la charger. */
+export const lateCraftCoverage = (): {
+  name: string;
+  fromMs: number;
+  toMs: number;
+}[] =>
+  worlds.flatMap(({ id, covers }) => (covers ? [{ name: id, ...covers }] : []));
 
 /** Les petites lunes qui entrent quand on regarde ce corps, ou la planète dont il est la lune. */
 export function companionsOf(name: string): string[] {
@@ -118,6 +182,12 @@ export async function joinCatalogue(
   const ephemerides: Record<string, HorizonsBodyManifest> = {};
   for (const [id, packet] of arrived) {
     if (NAVIGABLE_BODIES.has(id)) continue;
+    if ('craft' in packet) {
+      adoptSpacecraft(spacecraftMission(packet.craft));
+      names.push(id);
+      Object.assign(ephemerides, packet.ephemerides);
+      continue;
+    }
     // Les particularités d'abord : la rotation adoptée lit le repère de la carte.
     adoptTraits(packet.traits);
     adoptFigures(packet.figures);

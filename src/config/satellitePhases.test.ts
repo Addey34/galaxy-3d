@@ -9,7 +9,11 @@ import {
   hillRadiusAU,
   type PhaseCandidate,
 } from '@/core/satellitePhases';
-import { placeInstrument, spacecraftPlacer } from '@/core/instrumentPlacement';
+import {
+  placeInstrument,
+  satelliteFrame,
+  spacecraftPlacer,
+} from '@/core/instrumentPlacement';
 import { scaleToScene } from '@/core/overlayScale';
 import { gravitationalParameter } from '@/core/twoBodyPropagation';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
@@ -75,29 +79,59 @@ describe('phases de satellite des sondes', () => {
   });
   afterAll(() => vi.unstubAllGlobals());
 
-  /** Corps héliocentriques massifs qui ont un fichier : les seuls repères possibles. */
-  const candidates = (): PhaseCandidate[] =>
-    Object.entries(CELESTIAL_CONFIG.bodies)
-      .filter(
-        ([name, cfg]) =>
-          cfg.kind !== 'star' &&
-          cfg.kind !== 'skybox' &&
-          cfg.frame !== 'parentRelative' &&
-          (cfg.realData?.massKg ?? 0) > 0 &&
-          manifest.bodies[name] !== undefined
-      )
-      .map(([name, cfg]) => ({
-        name,
-        mu: gravitationalParameter(cfg.realData!.massKg!),
-        position: (date: Date) => service.getHeliocentricAU(name, date),
-        surfaceClampAU: educationalSurfaceClampAU(cfg),
-      }));
+  /** Corps héliocentriques massifs qui ont un fichier, et la Lune : les seuls repères possibles. */
+  const candidates = (): PhaseCandidate[] => {
+    const { earth } = CELESTIAL_CONFIG.bodies;
+    const moon = earth!.satellites!['moon']!;
+    const moonMass = moon.realData!.massKg!;
+    return [
+      ...Object.entries(CELESTIAL_CONFIG.bodies)
+        .filter(
+          ([name, cfg]) =>
+            cfg.kind !== 'star' &&
+            cfg.kind !== 'skybox' &&
+            cfg.frame !== 'parentRelative' &&
+            (cfg.realData?.massKg ?? 0) > 0 &&
+            manifest.bodies[name] !== undefined
+        )
+        .map(([name, cfg]) => ({
+          name,
+          mu: gravitationalParameter(cfg.realData!.massKg!),
+          position: (date: Date) => service.getHeliocentricAU(name, date),
+          surfaceClampAU: educationalSurfaceClampAU(cfg),
+        })),
+      {
+        name: 'moon',
+        mu: gravitationalParameter(moonMass),
+        position: (date: Date) => service.getCentreAU('moon', date),
+        surfaceClampAU: educationalSurfaceClampAU(moon),
+        around: {
+          body: 'earth',
+          hillAU:
+            moon.realData!.distanceAU! *
+            Math.cbrt(moonMass / (3 * earth!.realData!.massKg!)),
+        },
+      },
+    ];
+  };
 
   const coverageMs = (name: string): [number, number] => {
     const entry = manifest.bodies[name]!;
     const from = (entry.startJdTdb - 2440587.5) * DAY_MS;
     return [from, from + entry.stepDays * (entry.sampleCount - 1) * DAY_MS];
   };
+
+  /** Le repère du corps, par la règle de l'application : la Lune, elle, est portée par la Terre. */
+  const frameAt = (body: string, date: Date) =>
+    satelliteFrame(
+      CELESTIAL_CONFIG.bodies,
+      body,
+      (name, d) => service.getCentreAU(name, d),
+      date
+    );
+  const configOf = (body: string) =>
+    CELESTIAL_CONFIG.bodies[body] ??
+    CELESTIAL_CONFIG.bodies.earth!.satellites![body]!;
 
   const iso = (ms: number): string =>
     new Date(ms).toISOString().replace('.000Z', 'Z');
@@ -183,11 +217,11 @@ describe('phases de satellite des sondes', () => {
     const out = new THREE.Vector3();
     for (const mission of SPACECRAFT_MISSIONS)
       for (const phase of mission.satelliteOf) {
-        const parent = CELESTIAL_CONFIG.bodies[phase.body]!;
+        const parent = configOf(phase.body);
         for (let t = phase.fromMs; t <= phase.toMs; t += 2 * DAY_MS) {
           const date = new Date(t);
           const probe = service.getHeliocentricAU(mission.name, date);
-          const parentAU = service.getHeliocentricAU(phase.body, date);
+          const parentAU = service.getCentreAU(phase.body, date);
           // Une phase liée jusqu'au bout va au minuit qui suit la fin du fichier (grille TDB,
           // quelques dizaines de secondes avant) : au-delà, il n'y a plus de position.
           if (!probe || !parentAU) {
@@ -196,12 +230,11 @@ describe('phases de satellite des sondes', () => {
             );
             continue;
           }
-          placeInstrument(out, probe, { parent, parentHelioAU: parentAU }, 0);
-          const center = scaleToScene(
+          placeInstrument(out, probe, frameAt(phase.body, date), 0);
+          const center = placeInstrument(
             new THREE.Vector3(),
-            parentAU.x,
-            parentAU.y,
-            parentAU.z,
+            parentAU,
+            frameAt(phase.body, date)!.around ?? null,
             0
           );
           if (out.distanceTo(center) <= parent.radius)
@@ -229,18 +262,19 @@ describe('phases de satellite des sondes', () => {
     // unités de scène, moins que Juno (5,61) ou Cassini (3,87). Un saut n'est donc refusé que s'il
     // est grand des DEUX façons. Un fondu continu entre les deux repères ramènerait l'écart de
     // dizaines d'unités décrit dans `core/satellitePhases.ts`.
+    const all = candidates();
     const report: string[] = [];
     const out = new THREE.Vector3();
     const before = new THREE.Vector3();
     for (const mission of SPACECRAFT_MISSIONS)
       for (const phase of mission.satelliteOf) {
-        const parent = CELESTIAL_CONFIG.bodies[phase.body]!;
+        const parent = configOf(phase.body);
         const mu = gravitationalParameter(parent.realData!.massKg!);
         let worstHill = 0;
         for (let t = phase.fromMs; t <= phase.toMs; t += DAY_MS) {
           const date = new Date(t);
           const probe = service.getHeliocentricAU(mission.name, date);
-          const parentAU = service.getHeliocentricAU(phase.body, date);
+          const parentAU = service.getCentreAU(phase.body, date);
           if (!probe || !parentAU) {
             expect(t, `${mission.name} ${iso(t)}`).toBeGreaterThanOrEqual(
               coverageMs(mission.name)[1]
@@ -249,7 +283,9 @@ describe('phases de satellite des sondes', () => {
           }
           worstHill = Math.max(
             worstHill,
-            probe.distanceTo(parentAU) / hillRadiusAU(parentAU.length(), mu)
+            probe.distanceTo(parentAU) /
+              (all.find((c) => c.name === phase.body)!.around?.hillAU ??
+                hillRadiusAU(parentAU.length(), mu))
           );
         }
         const clampAU = educationalSurfaceClampAU(parent);
@@ -257,7 +293,7 @@ describe('phases de satellite des sondes', () => {
         for (let t = phase.fromMs; t <= phase.toMs; t += DAY_MS) {
           const date = new Date(t);
           const probe = service.getHeliocentricAU(mission.name, date);
-          const parentAU = service.getHeliocentricAU(phase.body, date);
+          const parentAU = service.getCentreAU(phase.body, date);
           if (!probe || !parentAU) continue; // au-delà du fichier, cf. plus haut
           worstClamp = Math.max(
             worstClamp,
@@ -269,12 +305,15 @@ describe('phases de satellite des sondes', () => {
             `${mission.name}/${phase.body} Hill ${worstHill.toFixed(3)}`
           );
         for (const edge of [phase.fromMs, phase.toMs]) {
+          // Au tout début ou à la toute fin du fichier, il n'y a rien avant ou rien après : aucun saut à voir (Huygens).
+          if (coverageMs(mission.name).some((ms) => Math.abs(ms - edge) < 1000))
+            continue;
           const date = new Date(edge);
           const probe = service.getHeliocentricAU(mission.name, date);
-          const parentAU = service.getHeliocentricAU(phase.body, date);
+          const parentAU = service.getCentreAU(phase.body, date);
           if (!probe || !parentAU) continue;
           placeInstrument(before, probe, null, 0);
-          placeInstrument(out, probe, { parent, parentHelioAU: parentAU }, 0);
+          placeInstrument(out, probe, frameAt(phase.body, date), 0);
           const jump = out.distanceTo(before) / parent.radius;
           if (jump > 4.5 && jump * parent.radius > 2.5)
             report.push(

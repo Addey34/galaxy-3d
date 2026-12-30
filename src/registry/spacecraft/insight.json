@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "insight",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "InSight",
+    "fr": "InSight",
+    "es": "InSight",
+    "pt-BR": "InSight"
+  },
+  "description": {
+    "en": "Launched in May 2018, it landed on the plain of Elysium Planitia on 26 November 2018 and set down the seismometer that recorded the first confirmed marsquakes. It fell silent in December 2022, its panels covered in dust. The path shown is the journey, up to the landing.",
+    "fr": "Lancé en mai 2018, il s’est posé sur la plaine d’Elysium Planitia le 26 novembre 2018 et y a déposé le sismomètre qui a enregistré les premiers tremblements de Mars confirmés. Il s’est tu en décembre 2022, ses panneaux couverts de poussière. La route montrée est celle du voyage, jusqu’à l’atterrissage.",
+    "es": "Lanzado en mayo de 2018, se posó en la llanura de Elysium Planitia el 26 de noviembre de 2018 y colocó el sismómetro que registró los primeros martemotos confirmados. Calló en diciembre de 2022, con los paneles cubiertos de polvo. La ruta mostrada es la del viaje, hasta el aterrizaje.",
+    "pt-BR": "Lançado em maio de 2018, pousou na planície de Elysium Planitia em 26 de novembro de 2018 e instalou o sismômetro que registrou os primeiros tremores de Marte confirmados. Silenciou em dezembro de 2022, com os painéis cobertos de poeira. A rota mostrada é a da viagem, até o pouso."
+  },
+  "launchDate": "2018-05-05",
+  "color": "0xffc857",
+  "identifiers": {
+    "naif": -189
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2018-042A"
+    },
+    "launchVehicle": {
+      "value": "Atlas V 401",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2018-042A"
+    },
+    "launchSite": {
+      "value": "Vandenberg AFB, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2018-042A"
+    },
+    "massKg": {
+      "value": 360,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2018-042A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2018-05-06T20:00:00Z",
+          "2018-11-26T20:00:00Z"
+        ]
+      ]
+    }
+  }
+}

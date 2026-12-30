@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "mmx",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "MMX",
+    "fr": "MMX",
+    "es": "MMX",
+    "pt-BR": "MMX"
+  },
+  "description": {
+    "en": "Japan’s mission to the moons of Mars, launched on 19 October 2026. It should reach Mars in August 2027, land on Phobos, and bring a sample of it back to Earth in 2031.",
+    "fr": "La mission japonaise vers les lunes de Mars, lancée le 19 octobre 2026. Elle doit atteindre Mars en août 2027, se poser sur Phobos et en rapporter un échantillon sur Terre en 2031.",
+    "es": "La misión japonesa a las lunas de Marte, lanzada el 19 de octubre de 2026. Debe llegar a Marte en agosto de 2027, posarse en Fobos y traer una muestra a la Tierra en 2031.",
+    "pt-BR": "A missão japonesa às luas de Marte, lançada em 19 de outubro de 2026. Deve chegar a Marte em agosto de 2027, pousar em Fobos e trazer uma amostra à Terra em 2031."
+  },
+  "launchDate": "2026-10-19",
+  "color": "0x9be7c4",
+  "identifiers": {
+    "naif": -239
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -239: \"October 19, 2026 19:41:03 UTC\""
+    },
+    "launchVehicle": {
+      "value": "H3",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -239: \"LAUNCH VEHICLE: H3 (from Tanegashima Space Center, Japan)\""
+    },
+    "launchSite": {
+      "value": "Tanegashima Space Center, Japan",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -239: \"LAUNCH VEHICLE: H3 (from Tanegashima Space Center, Japan)\""
+    },
+    "massKg": {
+      "value": 4480,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -239: \"Launch mass : 4480 kg\""
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2026-10-20T00:00:00Z",
+          "2027-01-15T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

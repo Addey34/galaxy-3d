@@ -86,10 +86,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "One landing took place: ESA’s Huygens probe, on 14 January 2005. NASA describes the site as a frigid floodplain; two dark dunes were found about 30 km north of it. Galaxy does not draw Huygens. The Cassini visit shows the landing site on the map.",
-        "fr": "Un seul atterrissage a eu lieu : la sonde Huygens de l’ESA, le 14 janvier 2005. La NASA décrit le site comme une plaine d’inondation glaciale ; deux dunes sombres ont été trouvées à environ 30 km au nord. Galaxy ne dessine pas Huygens. La visite de Cassini montre le site d’atterrissage sur la carte.",
-        "es": "Hubo un aterrizaje: la sonda Huygens de la ESA, el 14 de enero de 2005. La NASA describe el lugar como una llanura aluvial helada; se hallaron dos dunas oscuras a unos 30 km al norte. Galaxy no dibuja la Huygens. La visita de Cassini muestra el lugar de aterrizaje en el mapa.",
-        "pt-BR": "Houve um pouso: a sonda Huygens da ESA, em 14 de janeiro de 2005. A NASA descreve o local como uma planície aluvial gelada; duas dunas escuras foram encontradas a cerca de 30 km ao norte. O Galaxy não desenha a Huygens. A visita da Cassini mostra o local de pouso no mapa."
+        "en": "One landing took place: ESA’s Huygens probe, on 14 January 2005. NASA describes the site as a frigid floodplain; two dark dunes were found about 30 km north of it. Galaxy follows the predicted path of Huygens, but does not draw its shape. The Cassini visit shows the landing site on the map.",
+        "fr": "Un seul atterrissage a eu lieu : la sonde Huygens de l’ESA, le 14 janvier 2005. La NASA décrit le site comme une plaine d’inondation glaciale ; deux dunes sombres ont été trouvées à environ 30 km au nord. Galaxy suit la route prévue de Huygens, mais n’en dessine pas la forme. La visite de Cassini montre le site d’atterrissage sur la carte.",
+        "es": "Hubo un aterrizaje: la sonda Huygens de la ESA, el 14 de enero de 2005. La NASA describe el lugar como una llanura aluvial helada; se hallaron dos dunas oscuras a unos 30 km al norte. Galaxy sigue la ruta prevista de la Huygens, pero no dibuja su forma. La visita de Cassini muestra el lugar de aterrizaje en el mapa.",
+        "pt-BR": "Houve um pouso: a sonda Huygens da ESA, em 14 de janeiro de 2005. A NASA descreve o local como uma planície aluvial gelada; duas dunas escuras foram encontradas a cerca de 30 km ao norte. O Galaxy segue a rota prevista da Huygens, mas não desenha sua forma. A visita da Cassini mostra o local de pouso no mapa."
       }
     }
   ]

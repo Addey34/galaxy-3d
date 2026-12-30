@@ -2,6 +2,7 @@
   "$schema": "../schema/spacecraft.schema.json",
   "id": "solar-orbiter",
   "targetClass": "spacecraft",
+  "startup": false,
   "displayName": {
     "en": "Solar Orbiter",
     "fr": "Solar Orbiter",

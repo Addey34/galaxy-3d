@@ -91,18 +91,18 @@ const TEXT = {
     'pt-BR': 'Os sobrevoos das sondas',
   },
   indexDescription: {
-    en: '{count} flybys of planets and small bodies by the spacecraft Galaxy follows, each closest approach measured to the second against NASA/JPL Horizons.',
-    fr: '{count} survols de planètes et de petits corps par les sondes que Galaxy suit, chaque point le plus proche mesuré à la seconde contre Horizons de la NASA/JPL.',
-    es: '{count} sobrevuelos de planetas y cuerpos menores por las sondas que Galaxy sigue, cada máxima aproximación medida al segundo con Horizons de la NASA/JPL.',
+    en: '{count} flybys of planets, the Moon and small bodies by the spacecraft Galaxy follows, each closest approach measured to the second against NASA/JPL Horizons.',
+    fr: '{count} survols de planètes, de la Lune et de petits corps par les sondes que Galaxy suit, chaque point le plus proche mesuré à la seconde contre Horizons de la NASA/JPL.',
+    es: '{count} sobrevuelos de planetas, de la Luna y de cuerpos menores por las sondas que Galaxy sigue, cada máxima aproximación medida al segundo con Horizons de la NASA/JPL.',
     'pt-BR':
-      '{count} sobrevoos de planetas e corpos menores pelas sondas que a Galaxy acompanha, cada máxima aproximação medida ao segundo com o Horizons da NASA/JPL.',
+      '{count} sobrevoos de planetas, da Lua e de corpos menores pelas sondas que a Galaxy acompanha, cada máxima aproximação medida ao segundo com o Horizons da NASA/JPL.',
   },
   indexIntro: {
-    en: 'These flybys are detected on the true trajectory of each spacecraft Galaxy follows: a pass through the sphere of influence of a planet, or the Hill sphere of a small body. An asteroid or a comet that a mission went to see also counts, even without a published mass, when the spacecraft passes closer than {passKm} km. The closest approach of each is then measured at a one-second step, from the centre of the body. {excluded} other encounters have no page: a launch from Earth is not a flyby, an arrival that the published trajectory does not yet reach has no closest approach, and a spacecraft that stays near a body, in orbit or hovering, is not flying by it.',
-    fr: 'Ces survols sont détectés sur la vraie trajectoire de chaque sonde que Galaxy suit : un passage dans la sphère d’influence d’une planète, ou dans la sphère de Hill d’un petit corps. Un astéroïde ou une comète qu’une mission est allée voir compte aussi, même sans masse publiée, quand la sonde passe à moins de {passKm} km. Le point le plus proche de chacun est ensuite mesuré au pas d’une seconde, depuis le centre du corps. {excluded} autres rencontres n’ont pas de page : un lancement depuis la Terre n’est pas un survol, une arrivée que la trajectoire publiée n’atteint pas encore n’a pas de point le plus proche, et une sonde qui reste près d’un corps, en orbite ou en vol stationnaire, ne le survole pas.',
-    es: 'Estos sobrevuelos se detectan en la trayectoria real de cada sonda que Galaxy sigue: un paso por la esfera de influencia de un planeta, o por la esfera de Hill de un cuerpo menor. Un asteroide o un cometa que una misión fue a ver también cuenta, incluso sin masa publicada, cuando la sonda pasa a menos de {passKm} km. La máxima aproximación de cada uno se mide luego con un paso de un segundo, desde el centro del cuerpo. Otros {excluded} encuentros no tienen página: un lanzamiento desde la Tierra no es un sobrevuelo, una llegada que la trayectoria publicada aún no alcanza no tiene máxima aproximación, y una sonda que permanece cerca de un cuerpo, en órbita o suspendida sobre él, no lo sobrevuela.',
+    en: 'These flybys are detected on the true trajectory of each spacecraft Galaxy follows: a pass through the sphere of influence of a planet or the Moon, or the Hill sphere of a small body. An asteroid or a comet that a mission went to see also counts, even without a published mass, when the spacecraft passes closer than {passKm} km. The closest approach of each is then measured at a one-second step, from the centre of the body. {excluded} other encounters have no page: a launch from Earth is not a flyby, an arrival that the published trajectory does not yet reach has no closest approach, and a spacecraft that stays near a body, in orbit or hovering, is not flying by it.',
+    fr: 'Ces survols sont détectés sur la vraie trajectoire de chaque sonde que Galaxy suit : un passage dans la sphère d’influence d’une planète ou de la Lune, ou dans la sphère de Hill d’un petit corps. Un astéroïde ou une comète qu’une mission est allée voir compte aussi, même sans masse publiée, quand la sonde passe à moins de {passKm} km. Le point le plus proche de chacun est ensuite mesuré au pas d’une seconde, depuis le centre du corps. {excluded} autres rencontres n’ont pas de page : un lancement depuis la Terre n’est pas un survol, une arrivée que la trajectoire publiée n’atteint pas encore n’a pas de point le plus proche, et une sonde qui reste près d’un corps, en orbite ou en vol stationnaire, ne le survole pas.',
+    es: 'Estos sobrevuelos se detectan en la trayectoria real de cada sonda que Galaxy sigue: un paso por la esfera de influencia de un planeta o de la Luna, o por la esfera de Hill de un cuerpo menor. Un asteroide o un cometa que una misión fue a ver también cuenta, incluso sin masa publicada, cuando la sonda pasa a menos de {passKm} km. La máxima aproximación de cada uno se mide luego con un paso de un segundo, desde el centro del cuerpo. Otros {excluded} encuentros no tienen página: un lanzamiento desde la Tierra no es un sobrevuelo, una llegada que la trayectoria publicada aún no alcanza no tiene máxima aproximación, y una sonda que permanece cerca de un cuerpo, en órbita o suspendida sobre él, no lo sobrevuela.',
     'pt-BR':
-      'Estes sobrevoos são detectados na trajetória real de cada sonda que a Galaxy acompanha: uma passagem pela esfera de influência de um planeta, ou pela esfera de Hill de um corpo menor. Um asteroide ou um cometa que uma missão foi ver também conta, mesmo sem massa publicada, quando a sonda passa a menos de {passKm} km. A máxima aproximação de cada um é então medida com passo de um segundo, a partir do centro do corpo. Outros {excluded} encontros não têm página: um lançamento a partir da Terra não é um sobrevoo, uma chegada que a trajetória publicada ainda não alcança não tem máxima aproximação, e uma sonda que permanece perto de um corpo, em órbita ou pairando sobre ele, não o sobrevoa.',
+      'Estes sobrevoos são detectados na trajetória real de cada sonda que a Galaxy acompanha: uma passagem pela esfera de influência de um planeta ou da Lua, ou pela esfera de Hill de um corpo menor. Um asteroide ou um cometa que uma missão foi ver também conta, mesmo sem massa publicada, quando a sonda passa a menos de {passKm} km. A máxima aproximação de cada um é então medida com passo de um segundo, a partir do centro do corpo. Outros {excluded} encontros não têm página: um lançamento a partir da Terra não é um sobrevoo, uma chegada que a trajetória publicada ainda não alcança não tem máxima aproximação, e uma sonda que permanece perto de um corpo, em órbita ou pairando sobre ele, não o sobrevoa.',
   },
   tableCaption: {
     en: 'Flybys, by date',
@@ -283,9 +283,31 @@ export const fill = (
   text: string,
   values: Readonly<Record<string, string | number>>
 ): string =>
-  text.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? String(values[key]) : match
-  );
+  text
+    .replace(/\{(\w+)\}/g, (match, key: string, at: number) => {
+      if (!(key in values)) return match;
+      const value = String(values[key]);
+      const inSentence = key === 'body' && WITH_ARTICLE.get(value);
+      if (!inSentence) return value;
+      return at === 0
+        ? inSentence.charAt(0).toUpperCase() + inSentence.slice(1)
+        : inSentence;
+    })
+    // Le portugais contracte la préposition et l'article.
+    .replace(/\bde a (Terra|Lua)\b/g, 'da $1')
+    .replace(/\bem a (Terra|Lua)\b/g, 'na $1')
+    .replace(/\ba a (Terra|Lua)\b/g, 'à $1');
+
+/** Les noms qui prennent un article dans une phrase : « Survol de la Terre », « flyby of the Moon ». */
+const WITH_ARTICLE: ReadonlyMap<string, string> = new Map([
+  ['Moon', 'the Moon'],
+  ['Terre', 'la Terre'],
+  ['Lune', 'la Lune'],
+  ['Tierra', 'la Tierra'],
+  ['Luna', 'la Luna'],
+  ['Terra', 'a Terra'],
+  ['Lua', 'a Lua'],
+]);
 
 /** Le chemin d'une page de survol sans la langue : `flybys/voyager2-neptune-1989-08-25`. */
 export const flybySlug = (

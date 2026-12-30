@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "roadster",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Tesla Roadster",
+    "fr": "Tesla Roadster",
+    "es": "Tesla Roadster",
+    "pt-BR": "Tesla Roadster"
+  },
+  "description": {
+    "en": "An electric car with a mannequin in a spacesuit at the wheel, sent up as ballast on the first flight of the Falcon Heavy rocket, in February 2018. It circles the Sun beyond the orbit of Mars and back, in about a year and a half. No one has seen it since a few weeks after launch: its position is calculated.",
+    "fr": "Une voiture électrique avec un mannequin en combinaison spatiale au volant, envoyée comme lest au premier vol de la fusée Falcon Heavy, en février 2018. Elle tourne autour du Soleil, jusqu’au-delà de l’orbite de Mars, en un an et demi environ. Personne ne l’a revue après les premières semaines : sa position est calculée.",
+    "es": "Un coche eléctrico con un maniquí en traje espacial al volante, enviado como lastre en el primer vuelo del cohete Falcon Heavy, en febrero de 2018. Gira alrededor del Sol, hasta más allá de la órbita de Marte, en un año y medio aproximadamente. Nadie lo ha vuelto a ver después de las primeras semanas: su posición es calculada.",
+    "pt-BR": "Um carro elétrico com um manequim em traje espacial ao volante, enviado como lastro no primeiro voo do foguete Falcon Heavy, em fevereiro de 2018. Gira ao redor do Sol, até além da órbita de Marte, em cerca de um ano e meio. Ninguém o viu de novo depois das primeiras semanas: sua posição é calculada."
+  },
+  "launchDate": "2018-02-06",
+  "color": "0xe63946",
+  "identifiers": {
+    "naif": -143205
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -143205: \"LAUNCHED: 2018-Feb-06 20:45 UTC by Falcon Heavy (FH-1) from Kennedy Space Center, USA (launchpad 39A)\""
+    },
+    "launchVehicle": {
+      "value": "Falcon Heavy (FH-1)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -143205: \"LAUNCHED: 2018-Feb-06 20:45 UTC by Falcon Heavy (FH-1) from Kennedy Space Center, USA (launchpad 39A)\""
+    },
+    "launchSite": {
+      "value": "Kennedy Space Center, USA (launchpad 39A)",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -143205: \"LAUNCHED: 2018-Feb-06 20:45 UTC by Falcon Heavy (FH-1) from Kennedy Space Center, USA (launchpad 39A)\""
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "JPL Horizons gives an approximate mass for the car alone (“~1250 kg”), which is still attached to the rocket’s upper stage, so none is shown.",
+        "fr": "JPL Horizons donne une masse approchée pour la voiture seule (« ~1250 kg »), encore fixée au dernier étage de la fusée : aucune n’est donc affichée.",
+        "es": "JPL Horizons da una masa aproximada solo para el coche («~1250 kg»), que sigue unido a la última etapa del cohete: por eso no se muestra ninguna.",
+        "pt-BR": "O JPL Horizons dá uma massa aproximada apenas para o carro («~1250 kg»), que continua preso ao último estágio do foguete: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2018-02-08T00:00:00Z",
+          "2090-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

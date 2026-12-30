@@ -67,9 +67,11 @@ export function twoBodyResiduals(
     const p = oblateness
       ? propagateOblate(r, v, dt, mu, oblateness, out)
       : propagateTwoBody(r, v, dt, mu, out);
-    if (!p) throw new Error(`propagation impossible à l'état ${i}`);
+    // Une trajectoire presque RADIALE (l'arrivée d'un atterrisseur, les premiers instants après une séparation) peut ne pas se
+    // propager : l'intervalle se juge alors en ligne droite, plutôt que d'arrêter toute la mesure (2026-12-30).
+    if (!p) out.copy(r).addScaledVector(v, dt);
     residuals.push(
-      Math.hypot(p.x - next[0], p.y - next[1], p.z - next[2]) * KM_PER_AU
+      Math.hypot(out.x - next[0], out.y - next[1], out.z - next[2]) * KM_PER_AU
     );
   }
   return residuals;

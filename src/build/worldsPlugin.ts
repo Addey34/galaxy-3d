@@ -21,6 +21,7 @@ import { clientFactSnapshot } from './clientFactSnapshot';
 import {
   KM_PER_AU,
   isCompanion,
+  lateCraft,
   lateWorlds,
   onlyBodies,
   startupRecord,
@@ -35,6 +36,7 @@ import {
 } from './worldTraits';
 
 const RECORDS_ID = 'virtual:entity-records';
+const CRAFT_ID = 'virtual:spacecraft-records';
 const TRAITS_ID = 'virtual:world-traits';
 const INDEX_ID = 'virtual:late-worlds';
 const PACKET_PREFIX = 'virtual:late-world/';
@@ -63,10 +65,27 @@ type FullRecord = WorldRecord &
     readonly elements?: Record<string, unknown>;
   };
 
+interface CraftRecord {
+  readonly id: string;
+  readonly startup?: false;
+  readonly color: string;
+  readonly displayName: LocalizedText;
+  readonly launchDate: string;
+  readonly satelliteOf?: readonly {
+    readonly body: string;
+    readonly from: string;
+    readonly to: string;
+  }[];
+}
+
 interface Registry {
   readonly records: ReadonlyMap<string, FullRecord>;
   readonly order: readonly string[];
   readonly late: readonly LateWorld[];
+  readonly craft: ReadonlyMap<string, CraftRecord>;
+  /** Les sondes tardives, dans l'ordre de leur registre. */
+  readonly lateCraftIds: readonly string[];
+  /** Tous les tardifs, mondes et sondes : `assertUniqueBodyNames` leur interdit déjà de partager un nom. */
   readonly lateIds: ReadonlySet<string>;
 }
 
@@ -85,11 +104,21 @@ export function readRegistry(root: string): Registry {
   const records = jsonFiles<FullRecord>(dir);
   const { order } = json<{ order: string[] }>(dir, 'order.json');
   const late = lateWorlds(records, order);
+  const craftDir = join(root, 'src/registry/spacecraft');
+  const craft = new Map(
+    jsonFiles<CraftRecord>(craftDir).map((record) => [record.id, record])
+  );
+  const lateCraftIds = lateCraft(
+    craft,
+    json<{ order: string[] }>(craftDir, 'order.json').order
+  );
   return {
     records: new Map(records.map((record) => [record.id, record])),
     order,
     late,
-    lateIds: new Set(late.map(({ id }) => id)),
+    craft,
+    lateCraftIds,
+    lateIds: new Set([...late.map(({ id }) => id), ...lateCraftIds]),
   };
 }
 
@@ -125,6 +154,18 @@ const without = (
     Object.entries(record).filter(([key]) => !fields.includes(key))
   );
 
+/** `[id, couleur, nom anglais]`, et les seules langues où le nom change. */
+function indexRow(id: string, color: unknown, names: LocalizedText): unknown[] {
+  const { en, ...others } = names;
+  const differ = Object.entries(others).filter(([, name]) => name !== en);
+  return [
+    id,
+    color,
+    en,
+    ...(differ.length > 0 ? [Object.fromEntries(differ)] : []),
+  ];
+}
+
 const moduleOf = (value: unknown): string =>
   `export default ${JSON.stringify(value)};`;
 
@@ -154,8 +195,46 @@ export function worldsPlugin(root: string) {
       jsonFiles(join(root, 'src/registry/products/textures'))
     );
 
-  /** Tout ce qu'un monde tardif demande, et les lunes qui entrent avec lui. */
+  /** Les entrées du manifeste complet qui dépendent de ces tardifs. */
+  const ephemeridesOf = (ids: ReadonlySet<string>): Record<string, unknown> => {
+    const { bodies } = table<{
+      bodies: Record<string, { file: string; center?: string }>;
+    }>('public/assets/ephemerides/manifest.json');
+    return Object.fromEntries(
+      Object.entries(bodies).filter(
+        ([name, entry]) => lateOwner(name, entry, ids) !== null
+      )
+    );
+  };
+
+  /** Le premier et le dernier jour du fichier d'une sonde : la liste la grise hors de là sans l'avoir chargée. */
+  const coveredDays = (id: string): [string, string] => {
+    const { bodies } = table<{
+      bodies: Record<
+        string,
+        { startJdTdb: number; stepDays: number; sampleCount: number }
+      >;
+    }>('public/assets/ephemerides/manifest.json');
+    const { startJdTdb, stepDays, sampleCount } = bodies[id]!;
+    const day = (jd: number): string =>
+      new Date((jd - 2_440_587.5) * 86_400_000).toISOString().slice(0, 10);
+    // Le jour ENTAMÉ compte : la source, une fois là, tranche à la minute.
+    return [
+      day(startJdTdb),
+      day(startJdTdb + (sampleCount - 1) * stepDays + 1),
+    ];
+  };
+
+  /** Tout ce qu'un monde tardif demande, et les lunes qui entrent avec lui ; une sonde n'a que sa fiche et ses positions. */
   const packet = (registry: Registry, packetId: string): unknown => {
+    if (registry.lateCraftIds.includes(packetId))
+      return {
+        craft: without(registry.craft.get(packetId)!, [
+          ...REPOSITORY_ONLY_FIELDS,
+          ...SERVER_ONLY_FIELDS,
+        ]),
+        ephemerides: ephemeridesOf(new Set([packetId])),
+      };
     const members = registry.late.filter((world) => world.packet === packetId);
     if (members.length === 0)
       throw new Error(`monde tardif inconnu : ${packetId}`);
@@ -168,9 +247,6 @@ export function worldsPlugin(root: string) {
     const gazetteer = table<{ bodies: Record<string, unknown> }>(
       'src/config/gazetteerIndex.json'
     );
-    const manifest = table<{
-      bodies: Record<string, { file: string; center?: string }>;
-    }>('public/assets/ephemerides/manifest.json');
     return {
       records: members.map(({ id }) =>
         without(registry.records.get(id)!, [
@@ -191,19 +267,16 @@ export function worldsPlugin(root: string) {
       gains: onlyBodies(albedo.gains, keep),
       albedos: onlyBodies(albedo.albedos, keep),
       gazetteer: onlyBodies(gazetteer.bodies, keep),
-      ephemerides: Object.fromEntries(
-        Object.entries(manifest.bodies).filter(
-          ([name, entry]) => lateOwner(name, entry, ids) !== null
-        )
-      ),
+      ephemerides: ephemeridesOf(ids),
     };
   };
 
   /**
    * L'index, compact parce qu'une adresse directe l'attend : un groupe par parent, par genre et par proximité (`isCompanion`), puis
-   * `[id, couleur, nom anglais]` et les seules langues où le nom change. `config/lateWorlds.ts` le déplie.
+   * `[id, couleur, nom anglais]` et les seules langues où le nom change. Une sonde ajoute son lancement et les corps dont elle a été le
+   * satellite : le journal et les fiches des mondes la citent sans la charger. `config/lateWorlds.ts` le déplie.
    */
-  const index = ({ late, records }: Registry): string => {
+  const index = ({ late, records, craft, lateCraftIds }: Registry): string => {
     type Group = [string | null, string, 0 | 1, unknown[]];
     const groups: Group[] = [];
     for (const { id, parent } of late) {
@@ -211,8 +284,7 @@ export function worldsPlugin(root: string) {
       const body = (record.config ?? record.elements)!;
       const kind = String(body.kind ?? 'asteroid');
       const color = body.orbitalColor ?? body.color ?? body.fallbackColor;
-      const { en, ...others } = body.displayName as LocalizedText;
-      const differ = Object.entries(others).filter(([, name]) => name !== en);
+      const row = indexRow(id, color, body.displayName as LocalizedText);
       const near = isCompanion(
         orbitOf(record)?.semiMajorAxisAU,
         parent === null ? undefined : radiusOf(records.get(parent))
@@ -225,14 +297,35 @@ export function worldsPlugin(root: string) {
           ? last
           : [parent, kind, near, []];
       if (group !== last) groups.push(group);
-      group[3].push([
-        id,
-        color,
-        en,
-        ...(differ.length > 0 ? [Object.fromEntries(differ)] : []),
-      ]);
+      group[3].push(row);
     }
-    const loaders = [...new Set(late.map((world) => world.packet))].map(
+    if (lateCraftIds.length > 0)
+      groups.push([
+        null,
+        'spacecraft',
+        0,
+        lateCraftIds.map((id) => {
+          const { color, displayName, launchDate, satelliteOf } =
+            craft.get(id)!;
+          const [name, tint, en, others = 0] = indexRow(id, color, displayName);
+          return [
+            name,
+            tint,
+            en,
+            others,
+            launchDate,
+            coveredDays(id),
+            ...(satelliteOf ?? []).map(({ body, from, to }) => [
+              body,
+              from,
+              to,
+            ]),
+          ];
+        }),
+      ]);
+    const loaders = [
+      ...new Set([...late.map((world) => world.packet), ...lateCraftIds]),
+    ].map(
       (id) =>
         `${JSON.stringify(id)}:()=>import(${JSON.stringify(PACKET_PREFIX + id)})`
     );
@@ -246,6 +339,7 @@ export function worldsPlugin(root: string) {
     enforce: 'pre' as const,
     resolveId(id: string): string | null {
       return id === RECORDS_ID ||
+        id === CRAFT_ID ||
         id === TRAITS_ID ||
         id === INDEX_ID ||
         id.startsWith(PACKET_PREFIX)
@@ -255,18 +349,18 @@ export function worldsPlugin(root: string) {
     load(id: string, options?: { ssr?: boolean }): string | null {
       if (!id.startsWith('\0virtual:')) return null;
       const name = id.slice(1);
-      if (name === RECORDS_ID) {
+      if (name === RECORDS_ID || name === CRAFT_ID) {
         // Le glob garde chaque fiche dans la chaîne des greffons (texte différé, notes retirées) ; au navigateur il EXCLUT les
         // tardives par leur nom : elles n'y laissent rien, pas même un `null`.
-        const excluded = options?.ssr
-          ? []
-          : [...registryNow().lateIds].map(
-              (late) => `!/src/registry/entities/${late}.json`
-            );
+        const { late, lateCraftIds } = registryNow();
+        const [dir, absent] =
+          name === RECORDS_ID
+            ? ['/src/registry/entities', late.map(({ id }) => id)]
+            : ['/src/registry/spacecraft', lateCraftIds];
         const patterns = [
-          '/src/registry/entities/*.json',
-          '!/src/registry/entities/order.json',
-          ...excluded,
+          `${dir}/*.json`,
+          `!${dir}/order.json`,
+          ...(options?.ssr ? [] : absent.map((id) => `!${dir}/${id}.json`)),
         ];
         return `export default Object.values(import.meta.glob(${JSON.stringify(patterns)}, { eager: true, import: 'default' }));`;
       }
@@ -294,7 +388,7 @@ export function worldsPlugin(root: string) {
     ): string | null {
       if (options?.ssr) return null;
       const file = id.replace(/\\/g, '/');
-      if (/\/src\/registry\/entities\/order\.json$/.test(file)) {
+      if (/\/src\/registry\/(entities|spacecraft)\/order\.json$/.test(file)) {
         const { order } = JSON.parse(code) as { order: string[] };
         return JSON.stringify({ order: order.filter((body) => !isLate(body)) });
       }

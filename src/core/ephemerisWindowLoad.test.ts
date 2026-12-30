@@ -5,7 +5,7 @@ import { flattenBodies } from '@/config/catalog';
 import { HorizonsEphemerisService } from './HorizonsEphemerisService';
 import type { SceneWindowRequest } from './HorizonsEphemerisService';
 import {
-  startupManifest as horizonsManifest,
+  openedCraftManifest as horizonsManifest,
   horizonsServiceFromDisk,
   serveRealEphemerides,
   stubBrowser,
@@ -139,7 +139,8 @@ describe('le service charge des fenêtres (lot 17C)', () => {
     // 71 526 576 avec Galileo, NEAR Shoemaker, Stardust et MESSENGER (même jour : quatre fichiers au pas d'un jour et
     // quarante-sept segments, dont NEAR un an autour d'Éros au pas d'une heure, 1 765 008 octets).
     // 71 529 504 avec le passage d'Apophis près de la Terre (2026-12-25 : dix jours au pas de 4 h, 2 928 octets).
-    expect(shipped).toBe(71_529_504);
+    // 71 530 080 avec quatre passages près de la Lune (2026-12-30 : JUICE deux fois, Lucy, Stardust, 576 octets).
+    expect(shipped).toBe(71_530_080);
     // MESURÉ ici avec TOUTES les lignes d'orbite allumées, le pire cas qu'un visiteur obtient en
     // allumant la colonne entière : Halley en demande 333 Ko à elle seule (76 ans de révolution,
     // pas de 4 jours), Uranus 368 Ko. Le démarrage, lui, ne demande depuis le 2026-10-04 que les

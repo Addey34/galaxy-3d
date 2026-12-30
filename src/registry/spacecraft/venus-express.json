@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "venus-express",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Venus Express",
+    "fr": "Venus Express",
+    "es": "Venus Express",
+    "pt-BR": "Venus Express"
+  },
+  "description": {
+    "en": "ESA’s first mission to Venus, launched in November 2005. It circled the planet from pole to pole from April 2006 and studied its atmosphere for eight years, until its fuel ran out in November 2014.",
+    "fr": "La première mission de l’ESA vers Vénus, lancée en novembre 2005. Elle a tourné autour de la planète d’un pôle à l’autre à partir d’avril 2006 et étudié son atmosphère pendant huit ans, jusqu’à la panne de carburant de novembre 2014.",
+    "es": "La primera misión de la ESA a Venus, lanzada en noviembre de 2005. Giró alrededor del planeta de polo a polo desde abril de 2006 y estudió su atmósfera durante ocho años, hasta que se quedó sin combustible en noviembre de 2014.",
+    "pt-BR": "A primeira missão da ESA a Vênus, lançada em novembro de 2005. Girou ao redor do planeta de polo a polo a partir de abril de 2006 e estudou sua atmosfera por oito anos, até ficar sem combustível em novembro de 2014."
+  },
+  "launchDate": "2005-11-09",
+  "color": "0xffe39a",
+  "identifiers": {
+    "naif": -248
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -248: \"Launched : 2005-Nov-9 03:33:34 UT (from Baikonur Cosmodrome, launch pad #6)\""
+    },
+    "launchVehicle": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Horizons header does not name the launch vehicle, and the NSSDCA page for this spacecraft does not answer, so none is shown.",
+        "fr": "L’en-tête de JPL Horizons ne nomme pas le lanceur, et la page du NSSDCA pour cette sonde ne répond pas : aucun n’est donc affiché.",
+        "es": "La cabecera de JPL Horizons no nombra el lanzador, y la página del NSSDCA de esta sonda no responde: por eso no se muestra ninguno.",
+        "pt-BR": "O cabeçalho do JPL Horizons não cita o foguete, e a página do NSSDCA desta sonda não responde: por isso nenhum é exibido."
+      }
+    },
+    "launchSite": {
+      "value": "Baikonur Cosmodrome, launch pad #6",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -248: \"Launched : 2005-Nov-9 03:33:34 UT (from Baikonur Cosmodrome, launch pad #6)\""
+    },
+    "massKg": {
+      "value": 1270,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -248: \"Launch mass : 1270 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "venus",
+      "from": "2006-04-12T00:00:00Z",
+      "to": "2014-12-31T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2005-11-10T00:00:00Z",
+          "2014-12-31T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

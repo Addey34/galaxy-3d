@@ -111,6 +111,8 @@ describe('archive des sondes livrée', () => {
   it('donne une RAISON mesurée, et pas une excuse, à chaque sonde absente', () => {
     expect(Object.keys(index.absent).length).toBeGreaterThan(0);
     for (const id of Object.keys(index.absent)) {
+      // La voiture n'est pas une sonde : rien à chercher au PDS.
+      if (id === 'roadster') continue;
       const reason = targets.spacecraft[id]?.absent ?? '';
       // Une raison doit dire ce qui a été CHERCHÉ et avec quel TÉMOIN, sinon ce n'est pas une
       // mesure. Le témoin est ce qui distingue « la source ne le déclare pas » de « ma requête

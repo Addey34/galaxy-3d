@@ -150,6 +150,17 @@ describe('les distances que les légendes donnent sont celles de la scène', () 
     expect(distanceKm('rosetta', 'steins', steins)).toBeLessThan(570);
   });
 
+  it('Deep Space 1 passe, dans la scène, à environ 180 000 km de Borrelly', () => {
+    const start = Date.parse('2001-09-22T00:00:00Z');
+    const nearest = Math.min(
+      ...Array.from({ length: 48 * 12 }, (_, i) =>
+        distanceKm('deep-space-1', 'borrelly', new Date(start + i * 300_000))
+      )
+    );
+    expect(Math.round(nearest / 10_000) * 10_000).toBe(180_000);
+    says('comets-visited', 7, 180_000);
+  });
+
   it('Webb reste entre 1,20 et 1,75 million de kilomètres de février 2022 à juillet 2031', () => {
     let [low, high] = [Infinity, 0];
     for (

@@ -167,6 +167,15 @@ describe('spacecraft ephemerides stay within plausible bounds', () => {
 describe('launch dates agree with the ephemeris coverage', () => {
   const JD_TO_MS = 86_400_000;
   const JD_UNIX_EPOCH = 2_440_587.5;
+  /**
+   * Les trajectoires qu'Horizons ne sert pas depuis le lancement, avec leur vrai premier jour (lu le 2026-12-29) : le seul retour pour
+   * Hayabusa, le vol libre depuis Cassini pour Huygens, l'orbite de travail pour Chandra.
+   */
+  const LATE_STARTS: Record<string, string> = {
+    hayabusa: '2009-01-27',
+    huygens: '2004-12-25',
+    chandra: '1999-08-08',
+  };
 
   it.each(SPACECRAFT_MISSIONS.map((m) => [m.name, m.launchDate] as const))(
     '%s launched %s',
@@ -181,6 +190,12 @@ describe('launch dates agree with the ephemeris coverage', () => {
         gapDays,
         `${name}: first sample is ${gapDays.toFixed(1)} days after the stated launch date`
       ).toBeGreaterThanOrEqual(0);
+      if (LATE_STARTS[name]) {
+        expect(firstSample.toISOString().slice(0, 10), name).toBe(
+          LATE_STARTS[name]
+        );
+        return;
+      }
       expect(gapDays, `${name}: stated launch date looks wrong`).toBeLessThan(
         5
       );

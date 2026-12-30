@@ -4,6 +4,8 @@
  */
 export function servedEndMs(text: string): number;
 export const ENDED: Readonly<Record<string, string>>;
+export const HOLES: Readonly<Record<string, string>>;
+export function isFrozen(positions: readonly (readonly number[])[]): boolean;
 export function isLonger(
   fileEndMs: number,
   servedMs: number,

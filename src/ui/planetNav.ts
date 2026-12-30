@@ -53,12 +53,21 @@ export function setupPlanetControls(
   let request = 0;
   const selectBody = (name: string): void => {
     const mine = ++request;
-    if (name === 'overview' || worldReady(name)) return select(name);
+    if (name === 'overview' || worldReady(name)) {
+      palette.close();
+      return select(name);
+    }
+    // Fermée tout de suite : celle que le visiteur rouvre pendant l'attente est à lui, l'arrivée du monde ne la ferme pas.
     palette.close();
     palette.setPending(name);
     void ensureWorlds([name]).then((ready) => {
       if (mine !== request) return;
-      if (ready) return select(name);
+      // Palette rouverte pendant l'attente : la fiche du monde qui arrive l'aurait fermée sous les doigts. On attend qu'elle se referme, et si
+      // le visiteur y choisit autre chose, c'est ce choix qui compte.
+      if (ready)
+        return palette.whenClosed(() => {
+          if (mine === request) select(name);
+        });
       palette.setActive(selectedBody);
       announceLoadFailure(`world:${name}`);
     });
@@ -67,7 +76,6 @@ export function setupPlanetControls(
   const select = (name: string): void => {
     selectedBody = name;
     palette.setActive(name === 'overview' ? 'overview' : name);
-    palette.close();
     if (name === 'overview') {
       camera.goToOverview();
     } else {

@@ -3,6 +3,8 @@ import { MAJOR_BODIES } from './exploHud';
 import { defaultDisplay, INSTRUMENT_KINDS } from './defaultDisplay';
 import { CELESTIAL_CONFIG } from '@/config/bodies';
 import { flattenBodies } from '@/config/catalog';
+import { INTERSTELLAR_OBJECTS } from '@/config/interstellar';
+import { SPACECRAFT_MISSIONS } from '@/config/spacecraft';
 import { NAVIGABLE_TARGETS } from '@/config/navigable';
 
 /**
@@ -90,10 +92,9 @@ describe('affichage par défaut', () => {
     // 3I/ATLAS nommés dès le chargement, le nom d'OSIRIS-REx sur celui de Vénus. Les sondes
     // et les objets interstellaires sont des aides de navigation, en option comme les orbites
     // des petits corps ; l'objet sélectionné, lui, reste toujours peint (cf. les overlays).
-    // 17 depuis les trois sondes de l'ESA (2026-10-09), 19 depuis ses deux orbiteurs de Mars
-    // (2026-10-11) ; 24 avec Lucy, DART, Psyche, Europa Clipper et Dawn (2026-12-24), 28 avec Galileo, NEAR Shoemaker,
-    // Stardust et MESSENGER (même jour) : vingt-cinq sondes, trois interstellaires.
-    expect(NAVIGABLE_TARGETS.size).toBe(28);
+    expect(NAVIGABLE_TARGETS.size).toBe(
+      SPACECRAFT_MISSIONS.length + INTERSTELLAR_OBJECTS.length
+    );
     for (const [name, cfg] of NAVIGABLE_TARGETS) {
       expect(INSTRUMENT_KINDS.has(cfg.kind)).toBe(true);
       expect(defaultDisplay(name, cfg.kind)).toEqual({

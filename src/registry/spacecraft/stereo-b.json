@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "stereo-b",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "STEREO-B",
+    "fr": "STEREO-B",
+    "es": "STEREO-B",
+    "pt-BR": "STEREO-B"
+  },
+  "description": {
+    "en": "The twin of STEREO-A, launched with it in October 2006. It circles the Sun a little more slowly than the Earth and fell behind it. Contact was lost on 1 October 2014 and found again only briefly in 2016; its path after that is a prediction.",
+    "fr": "La jumelle de STEREO-A, lancée avec elle en octobre 2006. Elle tourne autour du Soleil un peu plus lentement que la Terre et a pris du retard sur elle. Le contact a été perdu le 1er octobre 2014 et retrouvé brièvement en 2016 seulement ; sa route ensuite est une prévision.",
+    "es": "La gemela de STEREO-A, lanzada con ella en octubre de 2006. Gira alrededor del Sol algo más despacio que la Tierra y se fue quedando atrás. El contacto se perdió el 1 de octubre de 2014 y solo se recuperó brevemente en 2016; su ruta después es una predicción.",
+    "pt-BR": "A gêmea da STEREO-A, lançada com ela em outubro de 2006. Gira ao redor do Sol um pouco mais devagar que a Terra e foi ficando para trás. O contato foi perdido em 1º de outubro de 2014 e recuperado apenas brevemente em 2016; sua rota depois disso é uma previsão."
+  },
+  "launchDate": "2006-10-26",
+  "color": "0xa3b8ff",
+  "identifiers": {
+    "naif": -235
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2006-047B"
+    },
+    "launchVehicle": {
+      "value": "Delta II",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2006-047B"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2006-047B"
+    },
+    "massKg": {
+      "value": 620,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2006-047B"
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2006-10-28T00:00:00Z",
+      "to": "2007-02-17T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2006-10-27T12:00:00Z",
+          "2018-10-17T12:00:00Z"
+        ]
+      ]
+    }
+  }
+}

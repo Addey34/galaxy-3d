@@ -8,6 +8,8 @@ import {
 } from '../../scripts/check-data-drift.mjs';
 import {
   ENDED,
+  HOLES,
+  isFrozen,
   isLonger,
   isSteady,
   nodesAcross,
@@ -189,7 +191,36 @@ describe('guetteur des trajectoires de sondes et de petits corps', () => {
       'galileo',
       'messenger',
       'near-shoemaker',
+      'akatsuki',
+      'insight',
+      'curiosity',
+      'perseverance',
+      'maven',
+      'stereo-b',
     ]);
+    // Les trous d'Horizons (TESS, Roman, 2026-12-30) : le fichier finit AVANT l'instant interrogé, sans quoi il porterait la position figée.
+    for (const [name, at] of Object.entries(HOLES)) {
+      const {
+        startJdTdb: from,
+        stepDays: step,
+        sampleCount: n,
+      } = bodies[name]!;
+      expect((from + step * (n - 1) - 2440587.5) * 86_400_000).toBeLessThan(
+        Date.parse(`${at.replace(' ', 'T')}Z`)
+      );
+    }
+    expect(
+      isFrozen([
+        [1, 2, 3],
+        [1, 2, 3],
+      ])
+    ).toBe(true);
+    expect(
+      isFrozen([
+        [1, 2, 3],
+        [1, 2, 4],
+      ])
+    ).toBe(false);
     const { startJdTdb, stepDays, sampleCount } = bodies['dart']!;
     const end = startJdTdb + stepDays * (sampleCount - 1);
     const impact = bodies['dimorphos']!.impulses![0]!;

@@ -32,7 +32,8 @@ import type { EphemerisLoadReport } from '@/core/HorizonsEphemerisService';
 import { onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 
-const SPACECRAFT_NAMES = new Set(SPACECRAFT_MISSIONS.map((m) => m.name));
+const isSpacecraft = (name: string): boolean =>
+  SPACECRAFT_MISSIONS.some((m) => m.name === name);
 
 /**
  * En dessous de cette attente, on se TAIT (phase 17D, décision D4).
@@ -53,9 +54,8 @@ export const NOTICE_CHANGED = 'galaxy:ephemeris-notice';
 
 /** Combien de SONDES ce rapport laisse sans aucune position (elles n'ont pas de repli). */
 export function spacecraftWithoutPosition(report: EphemerisLoadReport): number {
-  if (report.manifestFailed) return SPACECRAFT_NAMES.size;
-  return report.missing.filter((failure) => SPACECRAFT_NAMES.has(failure.body))
-    .length;
+  if (report.manifestFailed) return SPACECRAFT_MISSIONS.length;
+  return report.missing.filter((failure) => isSpacecraft(failure.body)).length;
 }
 
 /** Ce que le bandeau doit afficher pour un rapport donné. Pur : testable sans DOM. */

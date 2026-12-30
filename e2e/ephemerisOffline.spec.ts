@@ -49,7 +49,7 @@ function countBinaries(page: Page): { requests: number } {
  */
 async function shippedFiles(page: Page): Promise<number> {
   return page.evaluate(async () => {
-    const response = await fetch('/assets/ephemerides/startup/manifest.json');
+    const response = await fetch('/assets/ephemerides/boot/manifest.json');
     const manifest = (await response.json()) as { bodies: object };
     return Object.keys(manifest.bodies).length;
   });

@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "tess",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "TESS",
+    "fr": "TESS",
+    "es": "TESS",
+    "pt-BR": "TESS"
+  },
+  "description": {
+    "en": "Kepler’s successor, launched in April 2018. It surveys almost the whole sky, strip after strip, for planets around bright, nearby stars. It goes around the Earth twice while the Moon goes around once. Its published path has a gap after 12 November 2026, so it stops there for now.",
+    "fr": "Le successeur de Kepler, lancé en avril 2018. Il balaie presque tout le ciel, bande après bande, à la recherche de planètes autour d’étoiles brillantes et proches. Il fait deux tours de la Terre pendant que la Lune en fait un. Sa route publiée a un trou après le 12 novembre 2026 : elle s’arrête donc là pour l’instant.",
+    "es": "El sucesor de Kepler, lanzado en abril de 2018. Rastrea casi todo el cielo, franja a franja, en busca de planetas alrededor de estrellas brillantes y cercanas. Da dos vueltas a la Tierra mientras la Luna da una. Su ruta publicada tiene un hueco después del 12 de noviembre de 2026, así que por ahora se detiene ahí.",
+    "pt-BR": "O sucessor do Kepler, lançado em abril de 2018. Vasculha quase todo o céu, faixa por faixa, em busca de planetas ao redor de estrelas brilhantes e próximas. Dá duas voltas na Terra enquanto a Lua dá uma. A sua rota publicada tem uma lacuna depois de 12 de novembro de 2026, por isso para ali por enquanto."
+  },
+  "launchDate": "2018-04-18",
+  "color": "0x5cc8ff",
+  "identifiers": {
+    "naif": -95
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -95: \"Launched : 2018-Apr-18 22:51 UTC\""
+    },
+    "launchVehicle": {
+      "value": "Falcon 9 Block 4",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -95: \"Launch vehicle : Falcon 9 Block 4\""
+    },
+    "launchSite": {
+      "value": "SLC-40, Cape Canaveral",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -95: \"Launch site : SLC-40, Cape Canaveral\""
+    },
+    "massKg": {
+      "value": 362,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -95: \"Payload mass : 362 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2018-04-20T00:00:00Z",
+      "to": "2026-11-12T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2018-04-20T00:00:00Z",
+          "2026-11-12T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}
