@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T01:36:49.183Z",
+ "generatedAt": "2026-12-30T18:10:51.006Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -40369,7 +40369,7 @@
    "provider": "horizons-binary",
    "windowKind": "binary",
    "windowFrom": "2018-04-21",
-   "windowTo": "2026-11-11",
+   "windowTo": "2028-06-20",
    "windowClipped": false,
    "target": "-95",
    "relative": false,
@@ -40379,10 +40379,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 4714,
-    "median": 4741,
-    "p95": 4907,
-    "max": 4928
+    "mean": 4630,
+    "median": 4577,
+    "p95": 4922,
+    "max": 4936
    },
    "radii": null
   },
