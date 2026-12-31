@@ -61,6 +61,11 @@ export type Capability =
   | 'card';
 
 interface PositionState {
+  /** L'orbite d'un article ou de photos, pour un monde qu'Horizons ne sert pas, avec son écart écrit ; sinon `null`. */
+  readonly published: {
+    readonly article: string;
+    readonly meanKm: number;
+  } | null;
   /** Binaire Horizons livré, tel que le manifeste le déclare, ou `null`. */
   readonly binary: {
     readonly file: string;
@@ -329,7 +334,11 @@ function positionOf(
         : best.size === 1
           ? own.filter((row) => row.km !== null)
           : [];
+  const { publishedOrbit } = cfg;
   return {
+    published: publishedOrbit
+      ? { article: publishedOrbit.article, meanKm: publishedOrbit.meanKm }
+      : null,
     binary: entry
       ? {
           file: entry.file,
@@ -647,7 +656,11 @@ export function collectInventory(root: string): Inventory {
     const card = documents.has(`social/${id}.jpg`);
 
     const absent: Capability[] = [];
-    if (applicable.includes('position') && position.medianKm === null)
+    if (
+      applicable.includes('position') &&
+      position.medianKm === null &&
+      position.published === null
+    )
       absent.push('position');
     if (
       applicable.includes('texture') &&

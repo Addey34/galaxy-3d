@@ -15,7 +15,12 @@ import {
   relativeError,
 } from '@/config/interstellarAccuracy';
 import { SHAPE_MODEL_GAPS, shapeGapLine } from '@/config/shapeModelGaps';
-import { REGION_GAPS, RELIEF_GAPS } from '@/config/surfaceGaps';
+import {
+  REGION_GAPS,
+  RELIEF_GAPS,
+  SEARCHED_ON,
+  TEXTURE_CEILINGS,
+} from '@/config/surfaceGaps';
 import type { Capability, Inventory, InventoryRow } from './collect';
 
 /**
@@ -60,7 +65,9 @@ function km(value: number | null): string {
 
 function positionCell(row: InventoryRow): string {
   if (!row.applicable.includes('position')) return '-';
-  const { binary, medianKm } = row.position;
+  const { binary, medianKm, published } = row.position;
+  if (published && medianKm === null)
+    return `orbite publiee (${published.article}), ${km(published.meanKm)}`;
   const step = binary ? `bin ${binary.stepDays} j` : 'sans binaire';
   const perRev =
     binary?.samplesPerRevolution != null
@@ -300,12 +307,12 @@ export function renderInventory(inventory: Inventory): string {
             layer.refusedAbove!.kind === 'above-source'
               ? layer.refusedAbove!.sourcePixelWidth
               : 0
-          } px`
+          } px ; ${TEXTURE_CEILINGS[row.id] ?? 'PERSONNE N’A CHERCHE MIEUX'}`
       )
   );
   out.push(
     '',
-    `PALIERS PLAFONNES PAR LEUR SOURCE PUBLIEE (${capped.length})`,
+    `PALIERS PLAFONNES PAR LEUR SOURCE PUBLIEE (${capped.length}, recherche du ${SEARCHED_ON})`,
     ...capped.map((line) => `  ${line}`)
   );
 
@@ -349,7 +356,7 @@ export function renderInventory(inventory: Inventory): string {
 
   out.push(
     '',
-    `SURFACE CARTOGRAPHIEE, SANS RELIEF (${RELIEF_GAPS.length}, recherche du 2026-12-30)`,
+    `SURFACE CARTOGRAPHIEE, SANS RELIEF (${RELIEF_GAPS.length}, recherche du ${SEARCHED_ON})`,
     ...RELIEF_GAPS.map((gap) => `  ${pad(gap.body, 12)} ${gap.detail}`),
     '',
     `LIEUX SANS IMAGE REGIONALE (${REGION_GAPS.length})`,

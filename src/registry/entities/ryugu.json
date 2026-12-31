@@ -48,8 +48,12 @@
       "pt-BR": "https://pt.wikipedia.org/wiki/162173_Ryugu"
     },
     "surfaceResolutions": [
+      "8k",
+      "4k",
+      "2k",
       "1k"
-    ]
+    ],
+    "surfaceEdition": "jaxa_2026"
   },
   "facts": {
     "radiusKm": {
@@ -120,6 +124,6 @@
     "facts.axialTilt": "DÉRIVÉE du pôle SBDB (RA 96,3956°, Dec −66,3937°, Preusker et al. 2019) : rétrograde.",
     "facts.massKg": "GM = 3,00e-8 km³/s² (SBDB) ÷ G.",
     "model.extentRatio": "Mesuré sur le fichier : rayon max / rayon équivalent-volume.",
-    "model.albedo": "Drapé depuis le 2026-10-05 d'une carte d'albédo FABRIQUÉE depuis les cubes ONC de Hayabusa2 (src/registry/products/textures/ryugu-surface.json), calée sur l'albédo géométrique 0,045 (Sugita et al. 2019). Jusque-là : couleur uniforme à cet albédo, aucune carte n'étant publiée comme donnée ; et avant le 2026-10-04, une couleur lue dans une FIGURE d'article RGBA, sans rapport avec la surface."
+    "model.albedo": "Drapé depuis le 2026-12-31 des cartes que la JAXA publie (src/registry/products/textures/ryugu-surface.json), calées sur l'albédo géométrique 0,045 (Sugita et al. 2019). Du 2026-10-05 à cette date, une carte plus floue tirée de 27 cubes ONC ; avant, une couleur uniforme à cet albédo ; et avant le 2026-10-04, une couleur lue dans une FIGURE d'article RGBA, sans rapport avec la surface."
   }
 }

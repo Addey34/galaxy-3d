@@ -130,18 +130,16 @@ provenance (source URL, resolution, licence) is in one file per texture layer un
    on /sources. The program asks publications to cite Simon et al. 2015 and Wong et al. 2020 (as listed on the MAST page)
    and the DOI.
 
-   **`ryugu` (since 2026-10-05)** carries an albedo map made by this project: no albedo map of
-   Ryugu is published as a data product. Source: the Hayabusa2 ONC seven-filter cubes,
-   photometrically corrected and co-registered (Sugita, S. et al., Hayabusa2 Optical Navigation
-   Camera Data, doi:10.17597/isas.darts/hyb2-00200, collection
-   `urn:jaxa:darts:hyb2_onc:data_reflectance_coregistered`, served by NASA PDS at PSI). Licence:
-   Government of Japan Standard Terms of Use 2.0, declared compatible with CC BY 4.0 (ISAS Data
-   Policy, read 2026-10-05). **Data credit: ISAS/JAXA.** **Modification (stated as required)**:
-   the 550 nm reflectance of 27 cubes is binned into a 0.25° map through each pixel's own latitude
-   and longitude planes (`scripts/mosaic-onc-images.mjs`), scaled to the published geometric
-   albedo 0.045 (Sugita et al. 2019), and given the MEAN colour of the 700, 550 and 480 nm bands
-   only; unobserved areas (shadows, polar caps, 13 % of the surface) are filled smoothly from
-   their edges, with no detail added.
+   **`ryugu` (new map since 2026-12-31)** is composed by this project from three maps published in 2026 by the
+   Lunar and Planetary Exploration Data Analysis group of JAXA ("Global Base Map Images of Ryugu (JADE2)",
+   `jlpeda.jaxa.jp/en/product/archive/detail_02/`, files served by ISAS's archive DARTS under `pub/hayabusa2/map_product/`):
+   the v-band normal albedo map (Yokota et al. 2021, doi:10.3847/PSJ/ac14ba) and two photomosaics of the Hayabusa2 ONC.
+   Licence: Government of Japan Standard Terms of Use 2.0, declared compatible with CC BY 4.0 (ISAS Data Policy, read
+   2026-10-05 and 2026-12-31). **Data credit: ISAS/JAXA.** **Modification (stated as required)**: the albedo map is
+   multiplied by the fine detail of the two photomosaics, each divided by its own blurred version, so that the boulders stay and the
+   lighting of the day goes (`scripts/compose-ryugu-map.mjs`); that detail fades out between 62 and 72 degrees of latitude, where the
+   mosaics are stretched; the result is scaled to the published geometric albedo 0.045 (Sugita et al. 2019) and given the MEAN
+   colour of the 700, 550 and 480 nm bands, measured on the ONC seven-filter cubes (doi:10.17597/isas.darts/hyb2-00200).
 
 2b. **CC BY-NC 3.0 IGO: ESA, for `lutetia` and `churyumov-gerasimenko` (since 2026-10-06).** The ESA Space Science Archives,
    which serve the Rosetta OSIRIS images through the Planetary Science Archive, distribute their

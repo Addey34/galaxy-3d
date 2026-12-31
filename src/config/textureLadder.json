@@ -1,6 +1,6 @@
 {
   "$comment": "Relevé écrit par `pnpm textures:ladder --write`. Ne pas éditer à la main. `detail` = part de variance (pondérée cos lat) que le palier porte en plus de son aller-retour en demi-résolution.",
-  "measuredAt": "2026-12-29",
+  "measuredAt": "2026-12-31",
   "rows": [
     {
       "body": "amalthea",
@@ -702,11 +702,19 @@
     {
       "body": "ryugu",
       "layer": "surface",
+      "edition": "jaxa_2026",
       "shipped": [
-        "1k"
+        "1k",
+        "2k",
+        "4k",
+        "8k"
       ],
-      "detail": {},
-      "bytes": 44411
+      "detail": {
+        "2k": 0.21955,
+        "4k": 0.11939,
+        "8k": 0.04968
+      },
+      "bytes": 2771705
     },
     {
       "body": "saturn",
@@ -737,6 +745,16 @@
       ],
       "detail": {},
       "bytes": 17089
+    },
+    {
+      "body": "saturn",
+      "layer": "surface",
+      "edition": "opal_2026a_natural",
+      "shipped": [
+        "1k"
+      ],
+      "detail": {},
+      "bytes": 17232
     },
     {
       "body": "stars",

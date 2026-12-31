@@ -131,7 +131,7 @@
     "bennu": 0.20508,
     "eros": 0.19585,
     "itokawa": 0.49227,
-    "ryugu": 0.19223,
+    "ryugu": 0.19129,
     "ida": 0.37268,
     "dactyl": 0.29923,
     "lutetia": 0.19227,
@@ -2356,9 +2356,9 @@
         "path": "sbdb.ryugu.albedo",
         "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=162173"
       },
-      "texture": "public/assets/textures/ryugu/ryugu_surface_1k.jpg",
-      "textureMeanLuminance": 0.11705,
-      "gain": 0.19223
+      "texture": "public/assets/textures/ryugu/ryugu_surface__jaxa_2026_1k.jpg",
+      "textureMeanLuminance": 0.11762,
+      "gain": 0.19129
     },
     {
       "body": "ida",
