@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { queuedLoadCount, MAX_CONCURRENT_LOADS } from '@/core/loadGate';
 import * as THREE from 'three';
 import {
+  turnInwardNormals,
   AbortedCraftLoad,
   activeCraftLoads,
   applySunOnlyMaterials,
@@ -463,5 +464,38 @@ describe('omitCraftNodes : les ressources partagées avec une partie conservée 
     root.add(stray);
     omitCraftNodes(root, ['stray']);
     expect(image.close).not.toHaveBeenCalled();
+  });
+});
+
+describe('des normales publiées à l envers', () => {
+  const facing = (inward: boolean): THREE.BufferGeometry => {
+    const geometry = new THREE.SphereGeometry(1, 12, 8);
+    const normal = geometry.getAttribute('normal');
+    if (inward)
+      for (let i = 0; i < normal.count; i += 1)
+        normal.setXYZ(i, -normal.getX(i), -normal.getY(i), -normal.getZ(i));
+    return geometry;
+  };
+  const dotAt = (g: THREE.BufferGeometry, i: number): number =>
+    new THREE.Vector3()
+      .fromBufferAttribute(g.getAttribute('position'), i)
+      .dot(
+        new THREE.Vector3().fromBufferAttribute(g.getAttribute('normal'), i)
+      );
+
+  it('sont retournées une seule fois, même quand deux pièces partagent la géométrie', () => {
+    const geometry = facing(true);
+    const root = new THREE.Group();
+    root.add(new THREE.Mesh(geometry), new THREE.Mesh(geometry));
+    expect(dotAt(geometry, 20)).toBeCloseTo(-1, 5);
+    expect(turnInwardNormals(root)).toBe(1);
+    expect(dotAt(geometry, 20)).toBeCloseTo(1, 5);
+    expect(turnInwardNormals(root)).toBe(0);
+  });
+
+  it('un fichier juste n est pas touché', () => {
+    const geometry = facing(false);
+    expect(turnInwardNormals(new THREE.Mesh(geometry))).toBe(0);
+    expect(dotAt(geometry, 20)).toBeCloseTo(1, 5);
   });
 });

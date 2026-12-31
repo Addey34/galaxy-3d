@@ -282,6 +282,18 @@ describe('registre des modèles d’engins', () => {
         byNode('parker-solar-probe', 'heatShield_Mounting'),
         byNode('parker-solar-probe', 'boom'),
       ],
+      // Les ouvertures des télescopes devant, les antennes tournées vers la Terre derrière.
+      sdo: [byMaterial('sdo', 'SDO-instr-img5'), byMaterial('sdo', 'SDO-dish')],
+      // Les instruments du pont au Soleil devant, la jupe de l'anneau de lancement derrière.
+      ace: [
+        byMaterial('ace', 'ACE-mainbodyTopINST2'),
+        byMaterial('ace', 'ACE-mainbottomskirt'),
+      ],
+      // Le bouclier devant, les antennes qui regardent le ciel froid derrière.
+      wmap: [
+        byMaterial('wmap', 'MAP-BigBaseBottom'),
+        byMaterial('wmap', 'dish'),
+      ],
     };
     const facing = CRAFT_MODELS.filter((m) => m.sunFacing);
     expect(facing.map((m) => m.id).sort()).toEqual(Object.keys(pieces).sort());

@@ -60,6 +60,19 @@
       }
     },
     {
+      "kind": "approachCraft",
+      "craft": "ace"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same instant, up close: ACE, on guard since 1997. Its body is 1.6 m across and 1 m high, and it always shows the Sun the same side: the one that carries most of its instruments. The model is at a presentation scale and in an illustrative orientation; its place is the real one.",
+        "fr": "Le même instant, de près : ACE, de garde depuis 1997. Son corps fait 1,6 m de large et 1 m de haut, et il montre toujours au Soleil le même côté : celui qui porte la plupart de ses instruments. Le modèle est à une échelle de présentation et dans une orientation illustrative ; sa place est la vraie.",
+        "es": "El mismo instante, de cerca: ACE, de guardia desde 1997. Su cuerpo mide 1,6 m de ancho y 1 m de alto, y siempre muestra al Sol el mismo lado: el que lleva la mayoría de sus instrumentos. El modelo está a una escala de presentación y en una orientación ilustrativa; su lugar es el verdadero.",
+        "pt-BR": "O mesmo instante, de perto: o ACE, de guarda desde 1997. Seu corpo tem 1,6 m de largura e 1 m de altura, e ele mostra sempre ao Sol o mesmo lado: o que leva a maioria dos instrumentos. O modelo está em uma escala de apresentação e em uma orientação ilustrativa; o lugar é o verdadeiro."
+      }
+    },
+    {
       "kind": "flyTo",
       "body": "earth",
       "from": "dscovr",
@@ -113,10 +126,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: the positions come from JPL Horizons, and the Earth is lit as it was at each moment. In 2024 and 2026 the camera looks from the direction of each craft, but from closer. The storm and the solar wind are told, not drawn. Galaxy has no 3D model of these craft, so none is drawn.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les positions viennent de JPL Horizons, et la Terre est éclairée comme elle l’était à chaque instant. En 2024 et en 2026, la caméra regarde depuis la direction de chaque engin, mais de plus près. La tempête et le vent solaire sont racontés, pas dessinés. Galaxy n’a pas de modèle 3D de ces engins, aucun n’est donc dessiné.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: las posiciones vienen de JPL Horizons, y la Tierra está iluminada como lo estaba en cada momento. En 2024 y en 2026, la cámara mira desde la dirección de cada nave, pero de más cerca. La tormenta y el viento solar se cuentan, no se dibujan. Galaxy no tiene un modelo 3D de estas naves, así que no se dibuja ninguna.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: as posições vêm do JPL Horizons, e a Terra está iluminada como estava em cada momento. Em 2024 e em 2026, a câmera olha da direção de cada nave, mas de mais perto. A tempestade e o vento solar são contados, não desenhados. O Galaxy não tem um modelo 3D destas naves, por isso nenhuma é desenhada."
+        "en": "What this tour measured and what it represented: the positions come from JPL Horizons, and the Earth is lit as it was at each moment. In 2024 and 2026 the camera looks from the direction of each craft, but from closer. The storm and the solar wind are told, not drawn. The model of ACE is NASA’s, enlarged and turned for the eye: only its position comes from the trajectory. The other sentinels are told, not drawn.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les positions viennent de JPL Horizons, et la Terre est éclairée comme elle l’était à chaque instant. En 2024 et en 2026, la caméra regarde depuis la direction de chaque engin, mais de plus près. La tempête et le vent solaire sont racontés, pas dessinés. Le modèle d’ACE est celui de la NASA, agrandi et tourné pour l’œil : seule sa position vient de la trajectoire. Les autres sentinelles sont racontées, pas dessinées.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las posiciones vienen de JPL Horizons, y la Tierra está iluminada como lo estaba en cada momento. En 2024 y en 2026, la cámara mira desde la dirección de cada nave, pero de más cerca. La tormenta y el viento solar se cuentan, no se dibujan. El modelo de ACE es el de la NASA, ampliado y girado para la vista: solo su posición viene de la trayectoria. Los otros centinelas se cuentan, no se dibujan.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as posições vêm do JPL Horizons, e a Terra está iluminada como estava em cada momento. Em 2024 e em 2026, a câmera olha da direção de cada nave, mas de mais perto. A tempestade e o vento solar são contados, não desenhados. O modelo do ACE é o da NASA, ampliado e girado para os olhos: só a posição vem da trajetória. As outras sentinelas são contadas, não desenhadas."
       }
     }
   ]

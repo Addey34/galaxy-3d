@@ -97,13 +97,7 @@ const MODELLESS_TOURS = [
   'lucy-trojans',
   'mars-express-moons',
   'psyche-europa-clipper',
-  'pioneers-jupiter-saturn',
-  'moon-lro-artemis',
   'venus-express-akatsuki',
-  'mars-odyssey-insight',
-  'deep-impact-comets',
-  'space-telescopes',
-  'ulysses-stereo-sun',
 ] as const;
 
 const script = (id: string) => {
@@ -352,12 +346,26 @@ describe('les visites de mission nomment leurs événements, elles ne les datent
         for (const locale of LOCALES)
           for (const word of words[locale])
             expect(captionAfter(steps, index, locale), locale).toMatch(word);
-        // L'engin approché est celui dont un événement vient d'être montré.
-        const lastEvent = steps
+        // L'engin approché est celui dont un événement vient d'être montré ; après un saut à une date, la légende le NOMME.
+        const last = steps
           .slice(0, index)
           .reverse()
-          .find((s): s is Mission => s.kind === 'jumpToMissionEvent');
-        expect(lastEvent?.craft, `${id} étape ${index}`).toBe(step.craft);
+          .find(
+            (s) => s.kind === 'jumpToMissionEvent' || s.kind === 'jumpToDate'
+          );
+        if (last?.kind === 'jumpToMissionEvent')
+          expect(last.craft, `${id} étape ${index}`).toBe(step.craft);
+        else
+          for (const locale of LOCALES)
+            expect(
+              captionAfter(steps, index, locale),
+              `${id} étape ${index} ${locale}`
+            ).toMatch(
+              new RegExp(
+                `\\b${/^[a-z]+(-\d+)?/.exec(step.craft)![0].replace('-', '.')}\\b`,
+                'i'
+              )
+            );
       });
       expect(approaches).toBeGreaterThan(0);
     }
@@ -1732,5 +1740,49 @@ describe('GAL-MISSION-COVERAGE-003 : visites enrichies et neuves', () => {
     expect(launch('juice')).toBe('2023-04-14');
     expect(launch('hera')).toBe('2024-10-07');
     expect(launch('lucy')).toBe('2021-10-16');
+  });
+});
+
+describe('ce qu’une visite dit des modèles 3D', () => {
+  /** Les engins que les étapes nomment : suivis, approchés, ou d'où l'on regarde. */
+  const craftOf = (steps: readonly TourStep[]): string[] =>
+    steps.flatMap((s) =>
+      [
+        'craft' in s ? s.craft : undefined,
+        'from' in s ? s.from : undefined,
+        'body' in s ? s.body : undefined,
+      ].filter((n): n is string => typeof n === 'string')
+    );
+  /** « Galaxy n'en a pas de modèle », hors des phrases qui ne parlent que des AUTRES engins de la visite. */
+  const NONE = {
+    en: /Galaxy has no (?:reliable )?3D model of (?!the other)/,
+    fr: /Galaxy n’(?:en )?a pas de modèle 3D(?: fiable)?(?! (?:fiable )?des (?:cinq )?autres)/,
+  };
+
+  it('aucune ne dit « pas de modèle » d’un engin qui en a un', () => {
+    let said = 0;
+    for (const tour of TOUR_SCRIPTS) {
+      const modelled = craftOf(tour.steps).filter((n) => craftModelFor(n));
+      for (const step of tour.steps) {
+        if (step.kind !== 'caption') continue;
+        for (const lang of ['en', 'fr'] as const) {
+          if (!NONE[lang].test(step.text[lang])) continue;
+          said += 1;
+          expect(modelled, `${tour.id} (${lang})`).toEqual([]);
+        }
+      }
+    }
+    // Le témoin : des visites le disent encore, donc les deux motifs reconnaissent bien leur phrase.
+    expect(said).toBeGreaterThan(10);
+  });
+
+  it('chaque engin approché a un modèle', () => {
+    for (const tour of TOUR_SCRIPTS)
+      for (const step of tour.steps)
+        if (step.kind === 'approachCraft' || step.kind === 'inspectCraft')
+          expect(
+            craftModelFor(step.craft),
+            `${tour.id} ${step.craft}`
+          ).not.toBe(null);
   });
 });

@@ -163,14 +163,14 @@ function shownRect(element: HTMLElement | null): ScreenRect | null {
 
 /**
  * Le rectangle estimé du bandeau de présence tant qu'il n'est pas affiché (il apparaît dès que le modèle se pose) :
- * ses mesures sont celles de `craftPresence.css`. Téléphone : bas à 212 px, 190 px de haut (trois lignes de texte et trois
+ * ses mesures sont celles de `craftPresence.css`. Téléphone : bas à 92 px, 160 px de haut (trois lignes de texte et trois
  * rangées de boutons, mesuré), jusqu'à la colonne des boutons de la fenêtre. Bureau : bas à 144 px, 74 px de haut, à
  * gauche de la fiche (22 rem) et d'au plus 46 rem.
  */
 function nominalChip(width: number, height: number): ScreenRect {
   if (width <= 900) {
-    const bottom = height - 212;
-    return { left: 0, top: bottom - 190, right: width - 72, bottom };
+    const bottom = height - 92;
+    return { left: 0, top: bottom - 160, right: width - 72, bottom };
   }
   const bottom = height - 144;
   return {
@@ -183,8 +183,8 @@ function nominalChip(width: number, height: number): ScreenRect {
 
 /**
  * La zone de la fenêtre que RIEN ne recouvre : la fenêtre moins la fiche du corps (à droite en bureau, carte en haut
- * sur un téléphone), la carte de la visite en cours et le bandeau de présence (affiché, ou estimé tant qu'il ne l'est
- * pas). La carte passe AVANT le bandeau : sans elle, sur un petit téléphone, la plus grande place libre semblait être
+ * sur un téléphone), la carte de la visite en cours, le bandeau de présence (affiché, ou estimé tant qu'il ne l'est
+ * pas) et les commandes de la fenêtre. La carte passe AVANT le bandeau : sans elle, sur un petit téléphone, la plus grande place libre semblait être
  * sous le bandeau, donc derrière la carte, et l'engin y était caché (Rosetta et Dawn à 360 x 640, 2026-12-24).
  */
 function measureFreeWindow(): ScreenRect {
@@ -195,6 +195,15 @@ function measureFreeWindow(): ScreenRect {
   if (panel) obstacles.push(panel);
   const tour = shownRect(document.querySelector<HTMLElement>('.stour-card'));
   if (tour) obstacles.push(tour);
+  // Les commandes de la fenêtre : la barre du bas, et la colonne de droite d'un téléphone (en bureau, c'est une rangée en haut).
+  // Avant le bandeau : sinon la place derrière la barre passait pour libre.
+  const bar = shownRect(document.querySelector<HTMLElement>('.dock--bottom'));
+  if (bar) obstacles.push(bar);
+  const tools = shownRect(
+    document.querySelector<HTMLElement>('.dock--top-right')
+  );
+  if (tools && tools.bottom - tools.top > tools.right - tools.left)
+    obstacles.push(tools);
   obstacles.push(
     shownRect(document.getElementById('craft-presence-chip')) ??
       nominalChip(width, height)
