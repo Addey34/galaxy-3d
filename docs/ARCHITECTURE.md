@@ -7411,6 +7411,13 @@ les années à venir. Rien ne le signalait, seule la trajectoire de BepiColombo 
   `ephemeris:generate --only`, `ephemeris:flybys --write`, `ephemeris:generate --flybys`, `spacecraft:phases`, les cinq
   relevés d'événements, `ephemeris:validate`, `search:generate`, le build et son empreinte. Les `.bin` vont sur l'origine
   des données AVANT le manifeste, et le manifeste avant la fusion.
+- **Depuis le 2026-12-31, une commande fait cette liste** : `pnpm ephemeris:extend` montre les fins qui approchent et ce qu'Horizons sert
+  aujourd'hui ; `--write <noms>` recule la borne et la `coverage`, met les réponses en cache de côté, relit la trajectoire, compare le passé
+  commun (un écart de plus de 100 km demande de relire les textes), puis rejoue rencontres, segments, phases et relevés. Elle refuse une
+  suite figée et une mission finie. Sous cinq jours de gain, elle relit sans reculer la fin : un jour de plus à ESCAPADE Blue ajoutait un
+  second passage près de Mars et changeait le découpage de toute son arrivée. Le guetteur prévient aussi, depuis ce jour, d'un gain de six
+  jours quand la fin est à moins de trois semaines : DSCOVR, servi par tranches d'une semaine, aurait quitté la scène en silence. Restent la relecture de la fiche, la validation, le build et l'envoi des fichiers, qu'elle nomme. Première
+  application : le télescope Roman, sorti de la scène le 28 décembre et servi de nouveau jusqu'à la fin de 2028.
 - **Hera n'est pas en orbite, elle accompagne Didymos.** L'ESA le dit et la trajectoire le montre : des arcs que les
   propulseurs referment tous les trois ou quatre jours, au-dessus de la vitesse de libération. Sans phase, la règle
   héliocentrique la cachait au centre de la sphère Éducatif de Didymos, et le relevé des survols lui en prêtait un à

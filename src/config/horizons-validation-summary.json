@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T10:41:27.461Z",
+ "generatedAt": "2026-12-31T12:48:49.823Z",
  "samplesPerCase": 48,
  "spk": {
   "kernel": true,
@@ -49122,7 +49122,7 @@
    "provider": "horizons-binary",
    "windowKind": "binary",
    "windowFrom": "2026-09-01",
-   "windowTo": "2026-12-27",
+   "windowTo": "2028-12-26",
    "windowClipped": false,
    "target": "-211",
    "relative": false,
@@ -49132,10 +49132,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 376.8,
-    "median": 0.02498,
-    "p95": 4512,
-    "max": 4557
+    "mean": 93.37,
+    "median": 0.01687,
+    "p95": 0.03838,
+    "max": 4481
    },
    "radii": null
   },
@@ -49254,7 +49254,7 @@
    "provider": "horizons-binary",
    "windowKind": "binary",
    "windowFrom": "2019-07-24",
-   "windowTo": "2027-01-19",
+   "windowTo": "2027-01-29",
    "windowClipped": false,
    "target": "-152",
    "relative": false,
@@ -49264,10 +49264,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 113.2,
-    "median": 10.42,
-    "p95": 16.76,
-    "max": 4931
+    "mean": 11.14,
+    "median": 11.15,
+    "p95": 15.65,
+    "max": 19.33
    },
    "radii": null
   },
@@ -49892,7 +49892,7 @@
    "provider": "horizons-binary",
    "windowKind": "binary",
    "windowFrom": "2015-02-13",
-   "windowTo": "2027-01-10",
+   "windowTo": "2027-01-16",
    "windowClipped": false,
    "target": "-78",
    "relative": false,
@@ -49902,10 +49902,10 @@
    "rejected": 0,
    "sources": {},
    "km": {
-    "mean": 0.7183,
-    "median": 0.0148,
-    "p95": 3.626,
-    "max": 22.48
+    "mean": 6.959,
+    "median": 0.0189,
+    "p95": 5.831,
+    "max": 314
    },
    "radii": null
   },

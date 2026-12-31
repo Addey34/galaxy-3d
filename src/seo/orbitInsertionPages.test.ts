@@ -138,8 +138,9 @@ describe('le relevé des mises en orbite', () => {
         // NEAR à Éros : 9,97 puis 1,20 m/s d'une minute à la suivante. Les autres poussent des heures ou des jours.
         const brief = insertion.probe === 'near-shoemaker';
         if (brief) expect(to - from).toBe(60_000);
-        // Les moteurs chimiques poussent vingt minutes (Mars Odyssey, Akatsuki) ; les autres, des heures ou des jours.
-        else expect(to - from).toBeGreaterThan(15 * 60_000);
+        // Les moteurs chimiques poussent vingt minutes (Mars Odyssey, Akatsuki), onze pour ESCAPADE Blue (énergie relue minute par
+        // minute chez Horizons le 2026-12-31 : elle ne baisse que de 00:19 à 00:30 UT) ; les autres, des heures ou des jours.
+        else expect(to - from).toBeGreaterThan(10 * 60_000);
         for (const locale of LOCALES) {
           const page = pagesOf[locale]!.find(
             (p) => p.slug === orbitInsertionSlug(insertion)

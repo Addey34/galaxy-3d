@@ -341,7 +341,7 @@
       "massSensitivitySeconds": null,
       "solution": "chandrayaan-2_orbiter_me",
       "measuredFrom": "centre",
-      "retrieved": "2026-12-30"
+      "retrieved": "2026-12-31"
     },
     {
       "probe": "hope-probe",
@@ -398,15 +398,16 @@
       "at": "2027-09-09T00:28:22Z",
       "distanceKm": 3798.378,
       "speedKmS": 4.74859888,
-      "manoeuvre": {
-        "at": "2027-09-09T00:26:00Z",
-        "minutesFromInsertion": -2
+      "manoeuvre": null,
+      "thrust": {
+        "from": "2027-09-09T00:19:00Z",
+        "to": "2027-09-09T00:30:00Z"
       },
       "massRelativeUncertainty": null,
       "massSensitivitySeconds": null,
       "solution": "EscaPADE-Blue_merged",
       "measuredFrom": "centre",
-      "retrieved": "2026-12-30"
+      "retrieved": "2026-12-31"
     },
     {
       "probe": "europa-clipper",
