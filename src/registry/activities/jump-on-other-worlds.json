@@ -1,0 +1,223 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "jump-on-other-worlds",
+  "title": {
+    "en": "How high would you jump on the Moon?",
+    "fr": "Quelle hauteur sauteriez-vous sur la Lune ?",
+    "es": "¿A qué altura saltarías en la Luna?",
+    "pt-BR": "Que altura você pularia na Lua?"
+  },
+  "summary": {
+    "en": "Pupils measure their own jump, then work out what the same push would give on the Moon and on Mars.",
+    "fr": "Les élèves mesurent leur propre saut, puis calculent ce que la même poussée donnerait sur la Lune et sur Mars.",
+    "es": "Los alumnos miden su propio salto y calculan lo que daría el mismo impulso en la Luna y en Marte.",
+    "pt-BR": "Os alunos medem o próprio pulo e calculam o que o mesmo impulso daria na Lua e em Marte."
+  },
+  "tour": "landing-sites",
+  "ages": {
+    "from": 10,
+    "to": 15
+  },
+  "durationMinutes": 45,
+  "difficulty": "easy",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Tell mass from weight.",
+      "fr": "Distinguer la masse et le poids.",
+      "es": "Distinguir la masa y el peso.",
+      "pt-BR": "Distinguir massa e peso."
+    },
+    {
+      "en": "Use a simple proportion between gravity and the height of a jump.",
+      "fr": "Utiliser une proportion simple entre la pesanteur et la hauteur d’un saut.",
+      "es": "Usar una proporción sencilla entre la gravedad y la altura de un salto.",
+      "pt-BR": "Usar uma proporção simples entre a gravidade e a altura de um pulo."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "Chalk and a tape measure, against a wall.",
+      "fr": "De la craie et un mètre ruban, contre un mur.",
+      "es": "Tiza y una cinta métrica, junto a una pared.",
+      "pt-BR": "Giz e uma fita métrica, junto a uma parede."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "moonWeak": {
+      "kind": "gravity",
+      "body": "moon",
+      "quantity": "timesWeakerThanEarth",
+      "decimals": 1
+    },
+    "marsWeak": {
+      "kind": "gravity",
+      "body": "mars",
+      "quantity": "timesWeakerThanEarth",
+      "decimals": 1
+    },
+    "moonJump": {
+      "kind": "gravity",
+      "body": "moon",
+      "quantity": "jumpCm",
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "marsJump": {
+      "kind": "gravity",
+      "body": "mars",
+      "quantity": "jumpCm",
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "earthTime": {
+      "kind": "gravity",
+      "body": "earth",
+      "quantity": "jumpSeconds",
+      "decimals": 1
+    },
+    "moonTime": {
+      "kind": "gravity",
+      "body": "moon",
+      "quantity": "jumpSeconds",
+      "decimals": 1
+    },
+    "marsTime": {
+      "kind": "gravity",
+      "body": "mars",
+      "quantity": "jumpSeconds",
+      "decimals": 1
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Jump",
+        "fr": "Sauter",
+        "es": "Saltar",
+        "pt-BR": "Pular"
+      },
+      "teacher": {
+        "en": "Each pupil stands against the wall, marks the height of their raised hand, jumps and marks again. The gap is the height of the jump, whatever their size: often 20 to 50 cm. The sheet takes 50 cm as an example; pupils redo the sum with their own jump. Then play the tour, which goes to five places on the Moon and four on Mars.",
+        "fr": "Chaque élève se met contre le mur, marque la hauteur de sa main levée, saute et marque de nouveau. L’écart est la hauteur du saut, quelle que soit sa taille : souvent 20 à 50 cm. La fiche prend 50 cm en exemple ; les élèves refont le calcul avec leur propre saut. Jouez ensuite la visite, qui se pose en cinq endroits de la Lune et quatre de Mars.",
+        "es": "Cada alumno se pone junto a la pared, marca la altura de su mano levantada, salta y vuelve a marcar. La diferencia es la altura del salto, sea cual sea su estatura: a menudo entre 20 y 50 cm. La ficha toma 50 cm como ejemplo; los alumnos repiten el cálculo con su propio salto. Después reproduzca la visita, que va a cinco lugares de la Luna y cuatro de Marte.",
+        "pt-BR": "Cada aluno fica junto à parede, marca a altura da mão levantada, pula e marca de novo. A diferença é a altura do pulo, qualquer que seja a sua estatura: muitas vezes de 20 a 50 cm. A ficha usa 50 cm como exemplo; os alunos refazem a conta com o próprio pulo. Depois reproduza a visita, que vai a cinco lugares da Lua e quatro de Marte."
+      },
+      "steps": [
+        {
+          "en": "Mark the height of your raised hand on the wall, jump, and mark again. Measure the gap.",
+          "fr": "Marquez sur le mur la hauteur de votre main levée, sautez, et marquez de nouveau. Mesurez l’écart.",
+          "es": "Marca en la pared la altura de tu mano levantada, salta y vuelve a marcar. Mide la diferencia.",
+          "pt-BR": "Marque na parede a altura da sua mão levantada, pule e marque de novo. Meça a diferença."
+        },
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        }
+      ],
+      "questions": [
+        {
+          "id": "high",
+          "prompt": {
+            "en": "Gravity is {moonWeak} times weaker on the Moon and {marsWeak} times weaker on Mars. How high would a 50 cm jump become?",
+            "fr": "La pesanteur est {moonWeak} fois plus faible sur la Lune et {marsWeak} fois sur Mars. Que deviendrait un saut de 50 cm ?",
+            "es": "La gravedad es {moonWeak} veces más débil en la Luna y {marsWeak} veces en Marte. ¿En qué se convertiría un salto de 50 cm?",
+            "pt-BR": "A gravidade é {moonWeak} vezes mais fraca na Lua e {marsWeak} vezes em Marte. Em que se transformaria um pulo de 50 cm?"
+          },
+          "answer": {
+            "en": "With the same push, the height is multiplied by the same number: about {moonJump} cm on the Moon and {marsJump} cm on Mars. The astronauts did not jump that high: their suits were heavy and stiff.",
+            "fr": "Avec la même poussée, la hauteur est multipliée par le même nombre : environ {moonJump} cm sur la Lune et {marsJump} cm sur Mars. Les astronautes n’ont pas sauté si haut : leur combinaison était lourde et raide.",
+            "es": "Con el mismo impulso, la altura se multiplica por el mismo número: unos {moonJump} cm en la Luna y {marsJump} cm en Marte. Los astronautas no saltaron tan alto: sus trajes eran pesados y rígidos.",
+            "pt-BR": "Com o mesmo impulso, a altura é multiplicada pelo mesmo número: cerca de {moonJump} cm na Lua e {marsJump} cm em Marte. Os astronautas não pularam tão alto: os trajes eram pesados e rígidos."
+          },
+          "evidence": [
+            "moonWeak",
+            "marsWeak",
+            "moonJump",
+            "marsJump"
+          ]
+        },
+        {
+          "id": "long",
+          "prompt": {
+            "en": "On the Earth that jump lasts {earthTime} s. Guess how long it lasts on the Moon.",
+            "fr": "Sur la Terre, ce saut dure {earthTime} s. Devinez combien il dure sur la Lune.",
+            "es": "En la Tierra ese salto dura {earthTime} s. Adivina cuánto dura en la Luna.",
+            "pt-BR": "Na Terra esse pulo dura {earthTime} s. Adivinhe quanto ele dura na Lua."
+          },
+          "answer": {
+            "en": "{moonTime} s, and {marsTime} s on Mars. That is why the astronauts in the films seem to move in slow motion.",
+            "fr": "{moonTime} s, et {marsTime} s sur Mars. C’est pourquoi les astronautes semblent bouger au ralenti dans les films.",
+            "es": "{moonTime} s, y {marsTime} s en Marte. Por eso los astronautas parecen moverse a cámara lenta en las películas.",
+            "pt-BR": "{moonTime} s, e {marsTime} s em Marte. É por isso que os astronautas parecem se mover em câmera lenta nos filmes."
+          },
+          "evidence": [
+            "earthTime",
+            "moonTime",
+            "marsTime"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Mass and weight",
+        "fr": "Masse et poids",
+        "es": "Masa y peso",
+        "pt-BR": "Massa e peso"
+      },
+      "teacher": {
+        "en": "Bathroom scales measure how hard you press on them, then print kilograms as if you were on the Earth. On another world they would be wrong, although you have not changed. A balance with two pans, which compares two objects, would still be right.",
+        "fr": "Un pèse-personne mesure la force avec laquelle on appuie dessus, puis affiche des kilogrammes comme si l’on était sur la Terre. Sur un autre monde, il se tromperait, alors que vous n’avez pas changé. Une balance à deux plateaux, qui compare deux objets, resterait juste.",
+        "es": "Una báscula mide la fuerza con la que se la pisa y muestra kilogramos como si se estuviera en la Tierra. En otro mundo se equivocaría, aunque uno no haya cambiado. Una balanza de dos platillos, que compara dos objetos, seguiría siendo correcta.",
+        "pt-BR": "Uma balança de banheiro mede a força com que se pisa nela e mostra quilogramas como se a pessoa estivesse na Terra. Em outro mundo ela erraria, embora a pessoa não tenha mudado. Uma balança de dois pratos, que compara dois objetos, continuaria certa."
+      },
+      "steps": [
+        {
+          "en": "Divide 60 kg by the two numbers of the first question.",
+          "fr": "Divisez 60 kg par les deux nombres de la première question.",
+          "es": "Divide 60 kg entre los dos números de la primera pregunta.",
+          "pt-BR": "Divida 60 kg pelos dois números da primeira pergunta."
+        }
+      ],
+      "questions": [
+        {
+          "id": "scales",
+          "prompt": {
+            "en": "A person of 60 kg steps on bathroom scales on the Moon. What do they show, and has the person lost weight in the everyday sense?",
+            "fr": "Une personne de 60 kg monte sur un pèse-personne sur la Lune. Qu’affiche-t-il, et a-t-elle maigri ?",
+            "es": "Una persona de 60 kg se sube a una báscula en la Luna. ¿Qué marca, y ha adelgazado?",
+            "pt-BR": "Uma pessoa de 60 kg sobe em uma balança de banheiro na Lua. O que ela mostra, e a pessoa emagreceu?"
+          },
+          "answer": {
+            "en": "60 divided by {moonWeak} makes about 10 kg. The person has not lost any matter: their mass is still 60 kg. Only the pull of the ground is weaker. On Mars the scales would show about 23 kg, 60 divided by {marsWeak}.",
+            "fr": "60 divisé par {moonWeak} fait environ 10 kg. Elle n’a perdu aucune matière : sa masse est toujours de 60 kg. Seule l’attraction du sol est plus faible. Sur Mars, l’appareil afficherait environ 23 kg, 60 divisé par {marsWeak}.",
+            "es": "60 dividido entre {moonWeak} son unos 10 kg. No ha perdido materia: su masa sigue siendo de 60 kg. Solo la atracción del suelo es más débil. En Marte la báscula marcaría unos 23 kg, 60 dividido entre {marsWeak}.",
+            "pt-BR": "60 dividido por {moonWeak} dá cerca de 10 kg. Ela não perdeu matéria: a sua massa continua sendo de 60 kg. Só a atração do chão é mais fraca. Em Marte a balança mostraria cerca de 23 kg, 60 dividido por {marsWeak}."
+          },
+          "evidence": [
+            "moonWeak",
+            "marsWeak"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "mars-backwards",
+  "title": {
+    "en": "Why does Mars go backwards?",
+    "fr": "Pourquoi Mars recule-t-elle ?",
+    "es": "¿Por qué Marte va hacia atrás?",
+    "pt-BR": "Por que Marte anda para trás?"
+  },
+  "summary": {
+    "en": "In early 2027 Mars stops among the stars, goes back for weeks, then sets off again. Pupils draw two orbits and find the reason.",
+    "fr": "Début 2027, Mars s’arrête parmi les étoiles, recule pendant des semaines, puis repart. Les élèves dessinent deux orbites et trouvent pourquoi.",
+    "es": "A principios de 2027 Marte se detiene entre las estrellas, retrocede durante semanas y vuelve a avanzar. Los alumnos dibujan dos órbitas y descubren la razón.",
+    "pt-BR": "No começo de 2027, Marte para entre as estrelas, recua por semanas e depois volta a avançar. Os alunos desenham duas órbitas e descobrem o motivo."
+  },
+  "tour": "planets-2027",
+  "ages": {
+    "from": 12,
+    "to": 18
+  },
+  "durationMinutes": 60,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Tell what a planet does from what we see from a moving Earth.",
+      "fr": "Distinguer ce que fait une planète et ce qu’on en voit depuis une Terre qui bouge.",
+      "es": "Distinguir lo que hace un planeta y lo que se ve desde una Tierra que se mueve.",
+      "pt-BR": "Distinguir o que um planeta faz e o que se vê de uma Terra em movimento."
+    },
+    {
+      "en": "Build a line of sight on a drawing and follow it from date to date.",
+      "fr": "Construire une ligne de visée sur un dessin et la suivre de date en date.",
+      "es": "Construir una línea de visión en un dibujo y seguirla de fecha en fecha.",
+      "pt-BR": "Construir uma linha de visada em um desenho e segui-la de data em data."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A compass, a ruler and a large sheet of paper per group.",
+      "fr": "Un compas, une règle et une grande feuille par groupe.",
+      "es": "Un compás, una regla y una hoja grande por grupo.",
+      "pt-BR": "Um compasso, uma régua e uma folha grande por grupo."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "start": {
+      "kind": "retrograde",
+      "body": "mars",
+      "opposition": "2027-02-19T15:44:00Z",
+      "quantity": "start",
+      "decimals": 0
+    },
+    "end": {
+      "kind": "retrograde",
+      "body": "mars",
+      "opposition": "2027-02-19T15:44:00Z",
+      "quantity": "end",
+      "decimals": 0
+    },
+    "days": {
+      "kind": "retrograde",
+      "body": "mars",
+      "opposition": "2027-02-19T15:44:00Z",
+      "quantity": "days",
+      "decimals": 0
+    },
+    "degrees": {
+      "kind": "retrograde",
+      "body": "mars",
+      "opposition": "2027-02-19T15:44:00Z",
+      "quantity": "degrees",
+      "decimals": 1
+    },
+    "again": {
+      "kind": "synodic",
+      "inner": "earth",
+      "outer": "mars",
+      "quantity": "days",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Overtaking",
+        "fr": "Le dépassement",
+        "es": "El adelantamiento",
+        "pt-BR": "A ultrapassagem"
+      },
+      "teacher": {
+        "en": "Pupils draw the orbits as two circles with the same centre, 10 cm and 15 cm in radius. In one month the Earth covers about 30° and Mars about 16°. They mark both planets every month, three months before and three months after the date when they are side by side, then draw each line from the Earth through Mars out to the edge of the sheet. The end of the line first moves one way, then the other. The orbit of Mars is really an oval; circles are enough to see the reason.",
+        "fr": "Les élèves dessinent les orbites comme deux cercles de même centre, de 10 cm et 15 cm de rayon. En un mois, la Terre avance d’environ 30° et Mars d’environ 16°. Ils marquent les deux planètes chaque mois, trois mois avant et trois mois après la date où elles sont côte à côte, puis tracent chaque ligne de la Terre à Mars jusqu’au bord de la feuille. Le bout de la ligne va d’abord dans un sens, puis dans l’autre. L’orbite de Mars est en réalité un ovale ; des cercles suffisent pour voir la raison.",
+        "es": "Los alumnos dibujan las órbitas como dos círculos con el mismo centro, de 10 cm y 15 cm de radio. En un mes la Tierra avanza unos 30° y Marte unos 16°. Marcan los dos planetas cada mes, tres meses antes y tres meses después de la fecha en que están uno al lado del otro, y trazan cada línea de la Tierra a Marte hasta el borde de la hoja. El extremo de la línea va primero en un sentido y luego en el otro. La órbita de Marte es en realidad un óvalo; los círculos bastan para ver la razón.",
+        "pt-BR": "Os alunos desenham as órbitas como dois círculos de mesmo centro, com 10 cm e 15 cm de raio. Em um mês a Terra avança cerca de 30° e Marte cerca de 16°. Eles marcam os dois planetas a cada mês, três meses antes e três meses depois da data em que estão lado a lado, e traçam cada linha da Terra a Marte até a borda da folha. A ponta da linha vai primeiro em um sentido e depois no outro. A órbita de Marte é na verdade um oval; círculos bastam para ver o motivo."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Draw the two orbits, mark both planets month by month, and draw the seven lines of sight.",
+          "fr": "Dessinez les deux orbites, marquez les deux planètes mois par mois, et tracez les sept lignes de visée.",
+          "es": "Dibuja las dos órbitas, marca los dos planetas mes a mes y traza las siete líneas de visión.",
+          "pt-BR": "Desenhe as duas órbitas, marque os dois planetas mês a mês e trace as sete linhas de visada."
+        }
+      ],
+      "questions": [
+        {
+          "id": "when",
+          "prompt": {
+            "en": "Seen from the Earth, Mars moves backwards from {start} to {end} 2027. How long does that last?",
+            "fr": "Vue de la Terre, Mars recule du {start} au {end} 2027. Combien de temps cela dure-t-il ?",
+            "es": "Visto desde la Tierra, Marte retrocede del {start} al {end} de 2027. ¿Cuánto dura?",
+            "pt-BR": "Visto da Terra, Marte recua de {start} a {end} de 2027. Quanto tempo isso dura?"
+          },
+          "answer": {
+            "en": "{days} days. The middle falls close to 19 February, when the Earth passes between the Sun and Mars.",
+            "fr": "{days} jours. Le milieu tombe près du 19 février, quand la Terre passe entre le Soleil et Mars.",
+            "es": "{days} días. La mitad cae cerca del 19 de febrero, cuando la Tierra pasa entre el Sol y Marte.",
+            "pt-BR": "{days} dias. O meio cai perto de 19 de fevereiro, quando a Terra passa entre o Sol e Marte."
+          },
+          "evidence": [
+            "start",
+            "end",
+            "days"
+          ]
+        },
+        {
+          "id": "really",
+          "prompt": {
+            "en": "Does Mars really turn back?",
+            "fr": "Mars fait-elle vraiment demi-tour ?",
+            "es": "¿Marte da realmente media vuelta?",
+            "pt-BR": "Marte dá mesmo meia-volta?"
+          },
+          "answer": {
+            "en": "No. Both planets always go the same way. The Earth, on the inside, is faster: it catches Mars up and overtakes it. For {days} days Mars seems to slide back, like a slower car seen from the one that passes it.",
+            "fr": "Non. Les deux planètes tournent toujours dans le même sens. La Terre, à l’intérieur, va plus vite : elle rattrape Mars et la double. Pendant {days} jours, Mars semble glisser en arrière, comme une voiture plus lente vue de celle qui la dépasse.",
+            "es": "No. Los dos planetas giran siempre en el mismo sentido. La Tierra, en el interior, va más rápido: alcanza a Marte y lo adelanta. Durante {days} días Marte parece deslizarse hacia atrás, como un coche más lento visto desde el que lo adelanta.",
+            "pt-BR": "Não. Os dois planetas giram sempre no mesmo sentido. A Terra, do lado de dentro, é mais rápida: alcança Marte e o ultrapassa. Durante {days} dias Marte parece deslizar para trás, como um carro mais lento visto daquele que o ultrapassa."
+          },
+          "evidence": [
+            "days"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "In the real sky",
+        "fr": "Dans le vrai ciel",
+        "es": "En el cielo real",
+        "pt-BR": "No céu de verdade"
+      },
+      "teacher": {
+        "en": "If the weather allows, the class can check it. Mars is the orange point near Jupiter in the evening sky of early 2027. Once a week, pupils draw it with the three or four bright stars around it. A fist held at arm’s length covers about 10° of sky.",
+        "fr": "Si le temps le permet, la classe peut le vérifier. Mars est le point orange près de Jupiter dans le ciel du soir, au début de 2027. Une fois par semaine, les élèves la dessinent avec les trois ou quatre étoiles brillantes voisines. Un poing tenu à bout de bras couvre environ 10° de ciel.",
+        "es": "Si el tiempo lo permite, la clase puede comprobarlo. Marte es el punto naranja cerca de Júpiter en el cielo de la tarde, a principios de 2027. Una vez por semana, los alumnos lo dibujan con las tres o cuatro estrellas brillantes vecinas. Un puño con el brazo estirado cubre unos 10° de cielo.",
+        "pt-BR": "Se o tempo permitir, a turma pode conferir. Marte é o ponto laranja perto de Júpiter no céu da noite, no começo de 2027. Uma vez por semana, os alunos o desenham com as três ou quatro estrelas brilhantes vizinhas. Um punho com o braço esticado cobre cerca de 10° de céu."
+      },
+      "steps": [
+        {
+          "en": "Hold your fist at arm’s length: it covers about 10° of sky.",
+          "fr": "Tendez le bras, poing fermé : il couvre environ 10° de ciel.",
+          "es": "Estira el brazo con el puño cerrado: cubre unos 10° de cielo.",
+          "pt-BR": "Estique o braço com o punho fechado: ele cobre cerca de 10° de céu."
+        }
+      ],
+      "questions": [
+        {
+          "id": "width",
+          "prompt": {
+            "en": "Mars goes back by {degrees}°. How many fists is that?",
+            "fr": "Mars recule de {degrees}°. Combien de poings cela fait-il ?",
+            "es": "Marte retrocede {degrees}°. ¿Cuántos puños son?",
+            "pt-BR": "Marte recua {degrees}°. Quantos punhos são?"
+          },
+          "answer": {
+            "en": "About two: {degrees}° divided by 10°. You can see it without any instrument, week after week. The astronomers of Antiquity had noticed it.",
+            "fr": "Deux environ : {degrees}° divisés par 10°. Cela se voit sans instrument, de semaine en semaine. Les astronomes de l’Antiquité l’avaient remarqué.",
+            "es": "Unos dos: {degrees}° divididos entre 10°. Se ve sin ningún instrumento, semana tras semana. Los astrónomos de la Antigüedad ya lo habían notado.",
+            "pt-BR": "Cerca de dois: {degrees}° divididos por 10°. Dá para ver sem nenhum instrumento, semana após semana. Os astrônomos da Antiguidade já tinham notado."
+          },
+          "evidence": [
+            "degrees"
+          ]
+        },
+        {
+          "id": "next",
+          "prompt": {
+            "en": "The Earth overtakes Mars every {again} days on average. In what year will it happen again?",
+            "fr": "La Terre double Mars tous les {again} jours en moyenne. En quelle année cela se reproduira-t-il ?",
+            "es": "La Tierra adelanta a Marte cada {again} días de media. ¿En qué año volverá a ocurrir?",
+            "pt-BR": "A Terra ultrapassa Marte a cada {again} dias em média. Em que ano isso vai acontecer de novo?"
+          },
+          "answer": {
+            "en": "{again} days is about two years and two months: in March 2029, because the exact wait changes a little each time. That is also why probes leave for Mars every 26 months: they wait for the two planets to be well placed.",
+            "fr": "{again} jours font environ deux ans et deux mois : en mars 2029, car l’attente exacte varie un peu à chaque fois. C’est aussi pourquoi les sondes partent vers Mars tous les 26 mois : elles attendent que les deux planètes soient bien placées.",
+            "es": "{again} días son unos dos años y dos meses: en marzo de 2029, porque la espera exacta cambia un poco cada vez. También por eso las sondas salen hacia Marte cada 26 meses: esperan a que los dos planetas estén bien situados.",
+            "pt-BR": "{again} dias são cerca de dois anos e dois meses: em março de 2029, porque a espera exata muda um pouco a cada vez. É também por isso que as sondas partem para Marte a cada 26 meses: elas esperam que os dois planetas estejam bem posicionados."
+          },
+          "evidence": [
+            "again"
+          ],
+          "level": "high"
+        }
+      ]
+    }
+  ]
+}

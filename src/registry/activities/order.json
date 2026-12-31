@@ -17,6 +17,13 @@
     "telescope-orbits",
     "ryugu-weak-gravity",
     "eclipse-duration",
-    "sun-rotation"
+    "sun-rotation",
+    "moon-phases",
+    "mars-backwards",
+    "jump-on-other-worlds",
+    "ring-gap",
+    "mars-seasons",
+    "weigh-jupiter",
+    "comet-tails"
   ]
 }

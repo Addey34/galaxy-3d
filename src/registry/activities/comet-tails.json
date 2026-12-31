@@ -1,0 +1,211 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "comet-tails",
+  "title": {
+    "en": "Why does a comet have two tails?",
+    "fr": "Pourquoi une comète a-t-elle deux queues ?",
+    "es": "¿Por qué un cometa tiene dos colas?",
+    "pt-BR": "Por que um cometa tem duas caudas?"
+  },
+  "summary": {
+    "en": "One is gas, the other dust, and neither follows the comet like smoke. Pupils work out how fast the gas goes and where a tail points.",
+    "fr": "L’une est du gaz, l’autre de la poussière, et aucune ne suit la comète comme une fumée. Les élèves calculent la marche du gaz et trouvent où pointe une queue.",
+    "es": "Una es de gas, la otra de polvo, y ninguna sigue al cometa como el humo. Los alumnos calculan el viaje del gas y hallan hacia dónde apunta una cola.",
+    "pt-BR": "Uma é de gás, a outra de poeira, e nenhuma segue o cometa como fumaça. Os alunos calculam a viagem do gás e descobrem para onde aponta uma cauda."
+  },
+  "tour": "comet-tails",
+  "ages": {
+    "from": 12,
+    "to": 18
+  },
+  "durationMinutes": 45,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Predict where a comet’s tail points from the place of the Sun.",
+      "fr": "Prévoir où pointe la queue d’une comète d’après la place du Soleil.",
+      "es": "Predecir hacia dónde apunta la cola de un cometa según el lugar del Sol.",
+      "pt-BR": "Prever para onde aponta a cauda de um cometa a partir do lugar do Sol."
+    },
+    {
+      "en": "Combine two speeds to explain an angle.",
+      "fr": "Combiner deux vitesses pour expliquer un angle.",
+      "es": "Combinar dos velocidades para explicar un ángulo.",
+      "pt-BR": "Combinar duas velocidades para explicar um ângulo."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A hair dryer and a ribbon tied to a stick.",
+      "fr": "Un sèche-cheveux et un ruban attaché à un bâton.",
+      "es": "Un secador de pelo y una cinta atada a un palo.",
+      "pt-BR": "Um secador de cabelo e uma fita presa a um palito."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "sun": {
+      "kind": "comet",
+      "body": "hale-bopp",
+      "at": "1997-04-01T03:00:00Z",
+      "quantity": "sunMillionKm",
+      "decimals": 0
+    },
+    "length": {
+      "kind": "comet",
+      "body": "hale-bopp",
+      "at": "1997-04-01T03:00:00Z",
+      "quantity": "lengthMillionKm",
+      "decimals": 0
+    },
+    "speed": {
+      "kind": "comet",
+      "body": "hale-bopp",
+      "at": "1997-04-01T03:00:00Z",
+      "quantity": "speedKmS",
+      "decimals": 0
+    },
+    "days": {
+      "kind": "comet",
+      "body": "hale-bopp",
+      "at": "1997-04-01T03:00:00Z",
+      "quantity": "windDays",
+      "decimals": 1
+    },
+    "lag": {
+      "kind": "comet",
+      "body": "hale-bopp",
+      "at": "1997-04-01T03:00:00Z",
+      "quantity": "lagDeg",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Which way does it point?",
+        "fr": "Vers où pointe-t-elle ?",
+        "es": "¿Hacia dónde apunta?",
+        "pt-BR": "Para onde ela aponta?"
+      },
+      "teacher": {
+        "en": "The hair dryer is the Sun. A pupil walks round it with the ribbon: whichever way they walk, the ribbon points away from the dryer. When they move away from it, the ribbon goes in front of them. Then play the tour and look for the Sun at each stop.",
+        "fr": "Le sèche-cheveux est le Soleil. Un élève tourne autour avec le ruban : dans quelque sens qu’il marche, le ruban pointe à l’opposé. Quand il s’en éloigne, le ruban passe devant lui. Jouez ensuite la visite, et cherchez où est le Soleil à chaque arrêt.",
+        "es": "El secador es el Sol. Un alumno camina a su alrededor con la cinta: vaya en el sentido que vaya, la cinta apunta en dirección contraria. Cuando se aleja, la cinta va delante de él. Después reproduzca la visita y busque dónde está el Sol en cada parada.",
+        "pt-BR": "O secador é o Sol. Um aluno anda ao redor dele com a fita: qualquer que seja o sentido, a fita aponta para o lado oposto. Quando ele se afasta, a fita vai na frente. Depois reproduza a visita e procure onde está o Sol em cada parada."
+      },
+      "steps": [
+        {
+          "en": "Walk round the hair dryer with the ribbon, then walk away from it. Draw the ribbon each time.",
+          "fr": "Tournez autour du sèche-cheveux avec le ruban, puis éloignez-vous. Dessinez le ruban chaque fois.",
+          "es": "Camina alrededor del secador con la cinta y luego aléjate. Dibuja la cinta cada vez.",
+          "pt-BR": "Ande em volta do secador com a fita e depois se afaste. Desenhe a fita a cada vez."
+        },
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        }
+      ],
+      "questions": [
+        {
+          "id": "front",
+          "prompt": {
+            "en": "On 1 April 1997 Hale-Bopp passes {sun} million km from the Sun, its closest, then moves away. In the weeks that follow, is its gas tail behind it?",
+            "fr": "Le 1er avril 1997, Hale-Bopp passe à {sun} millions de km du Soleil, au plus près, puis s’en éloigne. Dans les semaines qui suivent, sa queue de gaz est-elle derrière elle ?",
+            "es": "El 1 de abril de 1997 Hale-Bopp pasa a {sun} millones de km del Sol, su punto más cercano, y luego se aleja. En las semanas siguientes, ¿está su cola de gas detrás de él?",
+            "pt-BR": "Em 1º de abril de 1997 o Hale-Bopp passa a {sun} milhões de km do Sol, o seu ponto mais próximo, e depois se afasta. Nas semanas seguintes, a sua cauda de gás está atrás dele?"
+          },
+          "answer": {
+            "en": "No, in front. The tail points away from the Sun, so a comet that moves away from it travels tail first. What decides is where the Sun is, not where the comet is going.",
+            "fr": "Non, devant. La queue pointe à l’opposé du Soleil : une comète qui s’en éloigne voyage donc la queue en avant. Ce qui décide, c’est la place du Soleil, et non le chemin de la comète.",
+            "es": "No, delante. La cola apunta en dirección contraria al Sol: un cometa que se aleja viaja con la cola por delante. Lo que decide es dónde está el Sol, y no adónde va el cometa.",
+            "pt-BR": "Não, na frente. A cauda aponta para o lado oposto ao Sol: um cometa que se afasta viaja com a cauda na frente. O que decide é onde está o Sol, e não para onde vai o cometa."
+          },
+          "evidence": [
+            "sun"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Straight or curved",
+        "fr": "Droite ou courbe",
+        "es": "Recta o curva",
+        "pt-BR": "Reta ou curva"
+      },
+      "teacher": {
+        "en": "The gas is carried by the solar wind, particles that leave the Sun at about 400 km/s on average. The dust is only pushed by light, gently; each grain keeps most of the comet’s own speed and slowly falls behind. The sheet uses the average speed of the wind; the real one changes from day to day.",
+        "fr": "Le gaz est emporté par le vent solaire, des particules qui quittent le Soleil à environ 400 km/s en moyenne. La poussière n’est poussée que par la lumière, doucement ; chaque grain garde presque la vitesse de la comète et prend peu à peu du retard. La fiche emploie la vitesse moyenne du vent ; la vraie change d’un jour à l’autre.",
+        "es": "El gas lo arrastra el viento solar, partículas que salen del Sol a unos 400 km/s de media. Al polvo solo lo empuja la luz, suavemente; cada grano conserva casi la velocidad del cometa y se va retrasando poco a poco. La ficha usa la velocidad media del viento; la real cambia de un día a otro.",
+        "pt-BR": "O gás é levado pelo vento solar, partículas que saem do Sol a cerca de 400 km/s em média. A poeira é empurrada só pela luz, de leve; cada grão mantém quase a velocidade do cometa e se atrasa pouco a pouco. A ficha usa a velocidade média do vento; a real muda de um dia para o outro."
+      },
+      "steps": [
+        {
+          "en": "Divide the length of the tail by 400 km/s, then by 86,400 seconds.",
+          "fr": "Divisez la longueur de la queue par 400 km/s, puis par 86 400 secondes.",
+          "es": "Divide la longitud de la cola entre 400 km/s y después entre 86 400 segundos.",
+          "pt-BR": "Divida o comprimento da cauda por 400 km/s e depois por 86 400 segundos."
+        }
+      ],
+      "questions": [
+        {
+          "id": "time",
+          "prompt": {
+            "en": "The tail is about {length} million km long. How long did the gas at its tip take to get there?",
+            "fr": "La queue mesure environ {length} millions de km. Combien de temps a mis le gaz arrivé au bout ?",
+            "es": "La cola mide unos {length} millones de km. ¿Cuánto ha tardado el gas que está en el extremo?",
+            "pt-BR": "A cauda mede cerca de {length} milhões de km. Quanto tempo levou o gás que está na ponta?"
+          },
+          "answer": {
+            "en": "About {days} days at 400 km/s. What we see is not one object but a flow, always renewed. The comet loses that gas for good.",
+            "fr": "Environ {days} jours, à 400 km/s. Ce que l’on voit n’est pas un objet mais un courant, toujours renouvelé. La comète perd ce gaz pour de bon.",
+            "es": "Unos {days} días, a 400 km/s. Lo que vemos no es un objeto, sino una corriente que se renueva siempre. El cometa pierde ese gas para siempre.",
+            "pt-BR": "Cerca de {days} dias, a 400 km/s. O que vemos não é um objeto, mas uma corrente sempre renovada. O cometa perde esse gás para sempre."
+          },
+          "evidence": [
+            "length",
+            "days"
+          ]
+        },
+        {
+          "id": "angle",
+          "prompt": {
+            "en": "The comet itself moves at {speed} km/s. Why is the gas tail not pointing exactly away from the Sun?",
+            "fr": "La comète avance à {speed} km/s. Pourquoi la queue de gaz ne pointe-t-elle pas exactement à l’opposé du Soleil ?",
+            "es": "El cometa avanza a {speed} km/s. ¿Por qué la cola de gas no apunta exactamente en dirección contraria al Sol?",
+            "pt-BR": "O cometa avança a {speed} km/s. Por que a cauda de gás não aponta exatamente para o lado oposto ao Sol?"
+          },
+          "answer": {
+            "en": "While the gas flies off, the comet moves sideways: the tail leans back by about {lag}°, like rain on the window of a moving car. This small angle, measured on photographs, is how the solar wind was discovered in 1951, before any probe.",
+            "fr": "Pendant que le gaz s’envole, la comète avance de côté : la queue penche d’environ {lag}°, comme la pluie sur la vitre d’une voiture qui roule. C’est ce petit angle, mesuré sur des photographies, qui a fait découvrir le vent solaire en 1951, avant toute sonde.",
+            "es": "Mientras el gas se escapa, el cometa avanza de lado: la cola se inclina unos {lag}°, como la lluvia en la ventanilla de un coche en marcha. Ese pequeño ángulo, medido en fotografías, permitió descubrir el viento solar en 1951, antes de cualquier sonda.",
+            "pt-BR": "Enquanto o gás escapa, o cometa avança de lado: a cauda se inclina cerca de {lag}°, como a chuva na janela de um carro em movimento. Esse pequeno ângulo, medido em fotografias, permitiu descobrir o vento solar em 1951, antes de qualquer sonda."
+          },
+          "evidence": [
+            "speed",
+            "lag"
+          ],
+          "level": "high"
+        }
+      ]
+    }
+  ]
+}

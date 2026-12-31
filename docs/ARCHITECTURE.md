@@ -7300,6 +7300,14 @@ joue dans la scène est la VISITE que l'activité nomme, ouverte par `?tour=<id>
   distance moyenne d'un satellite de période donnée, troisième loi de Kepler). `roundTo` arrondit au multiple annoncé, un nombre de cinq
   chiffres prend ses milliers séparés selon la langue. La visite et sa fiche doivent dire le même nombre : un test compare la pesanteur
   de Ryugu et les distances d'ISO et de XMM-Newton.
+- **Une valeur peut sortir de la marche des astres dans le ciel** (lot 31, 2026-12-31, `src/core/activitySky.ts`) : `synodic` (deux
+  mobiles qui se retrouvent alignés : la lunaison, le rendez-vous de la Terre et de Mars, ou le retard d'un jour à l'autre), `retrograde`
+  (les deux arrêts d'une planète extérieure autour d'une opposition, le chemin parcouru à l'envers), `planetSeason` (la durée d'une
+  saison du nord, cherchée là où la latitude du Soleil s'annule ou cesse de monter), `sunlightRange` (au plus près contre au plus loin),
+  `centralMass` (la masse d'une planète tirée d'une de ses lunes), `orbitRadius` avec `resonance`, `ringEdge` (là où un anneau de Saturne
+  s'arrête dans l'occultation que la scène dessine) et `comet` (ce que la fiche d'une comète dessine à une date, lu dans sa trajectoire :
+  `src/seo/activitySky.ts`). Un test confronte ces nombres aux visites. **Les consignes de l'élève peuvent porter un emplacement**, avec
+  les mêmes règles que les questions ; le guide de l'enseignant n'en porte pas, un test le refuse.
 - **Une valeur peut sortir d'une éclipse de Soleil datée** (2026-12-31, activité `eclipse-duration`) : `solarEclipse` donne la largeur
   apparente de la Lune ou du Soleil, ou le temps de nuit en un lieu, avec la rotation du sol ou sans elle (`core/eclipseStay.ts`). Le
   rayon de la Lune est celui des tables d'éclipses, qui tient compte des vallées de son bord : les durées publiées de 2026 et de 2027 sont

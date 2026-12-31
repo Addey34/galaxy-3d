@@ -20,7 +20,13 @@ import {
   fillSlots,
   type FactReader,
 } from '@/core/activityValues';
+import { Body } from 'astronomy-engine';
+import { planetSeasons } from '@/core/activitySky';
 import { LOCALES } from '@/i18n/locales';
+import {
+  catalogueCometReader,
+  catalogueRingEdgeReader,
+} from '@/seo/activitySky';
 import type { ActivityRecord } from '@/registry/schema/activity';
 import { AXIAL_TILT_DISPLAY_DECIMALS } from '@/core/bodyFacts';
 
@@ -44,7 +50,9 @@ describe.each(activities.map((a) => [a.id, a] as const))(
       readFact,
       catalogueEditionReader,
       catalogueEventReader,
-      catalogueSpotReader
+      catalogueSpotReader,
+      catalogueCometReader,
+      catalogueRingEdgeReader
     );
 
     it('chaque fait cité est sourcé dans le catalogue', () => {
@@ -76,13 +84,21 @@ describe.each(activities.map((a) => [a.id, a] as const))(
     it.each(LOCALES)(
       'chaque texte se remplit en %s, sans accolade restante',
       (locale) => {
-        for (const part of activity.parts)
-          for (const q of part.questions)
-            for (const text of [q.prompt[locale], q.answer[locale]]) {
-              const filled = fillSlots(text, values, locale);
-              expect(filled).not.toMatch(/[{}]/);
-              expect(filled).not.toContain('—');
-            }
+        for (const part of activity.parts) {
+          // Le guide de l'enseignant ne porte pas de valeur : la page ne l'y remplirait pas.
+          expect(part.teacher[locale]).not.toMatch(/[{}]/);
+          for (const text of [
+            ...part.steps.map((step) => step[locale]),
+            ...part.questions.flatMap((q) => [
+              q.prompt[locale],
+              q.answer[locale],
+            ]),
+          ]) {
+            const filled = fillSlots(text, values, locale);
+            expect(filled).not.toMatch(/[{}]/);
+            expect(filled).not.toContain('—');
+          }
+        }
       }
     );
   }
@@ -523,5 +539,116 @@ describe('les cinq fiches du lot 25 : ce que le corrigé affirme', () => {
           `${id} ${locale}`
         ).toContain(title[locale]);
     }
+  });
+});
+
+describe('les sept fiches du lot 31 : ce que le corrigé affirme', () => {
+  const read = (id: string, facts: FactReader = readFact) => {
+    const values = evaluateActivityValues(
+      activities.find((a) => a.id === id)!,
+      facts,
+      catalogueEditionReader,
+      catalogueEventReader,
+      catalogueSpotReader,
+      catalogueCometReader,
+      catalogueRingEdgeReader
+    );
+    return (name: string): string => fillSlots(`{${name}}`, values, 'fr');
+  };
+  const number = (text: string): number =>
+    Number(text.replace(/\s/g, '').replace(',', '.'));
+  const captions = (id: string): string =>
+    TOUR_SCRIPTS.find((s) => s.id === id)!
+      .steps.flatMap((s) => (s.kind === 'caption' ? [s.text.fr] : []))
+      .join(' ');
+
+  it('la Lune : 27,3 jours pour un tour, 29,5 pour les phases', () => {
+    const fr = read('moon-phases');
+    expect(fr('orbit')).toBe('27,3');
+    expect(fr('lunation')).toBe('29,5');
+    expect(fr('delay')).toMatch(/4[89]|50/);
+    expect(captions('moon-phases')).toContain('29 jours et demi');
+  });
+
+  it('Mars recule autour de l’opposition que la visite montre', () => {
+    const fr = read('mars-backwards');
+    expect(fr('start')).toContain('10 janvier');
+    expect(fr('end')).toContain('1');
+    expect(fr('end')).toContain('avril');
+    expect(fr('days')).toBe('81');
+    expect(fr('degrees')).toMatch(/^19,5/);
+    expect(fr('again')).toBe('780');
+    expect(captions('planets-2027')).toContain('19 février 2027');
+  });
+
+  it('le saut : la hauteur suit la pesanteur', () => {
+    const fr = read('jump-on-other-worlds');
+    expect(fr('moonWeak')).toBe('6,0');
+    expect(fr('marsWeak')).toBe('2,6');
+    expect(fr('moonJump')).toBe('300');
+    expect(fr('marsJump')).toBe('130');
+    expect(fr('earthTime')).toBe('0,6');
+    expect(fr('moonTime')).toBe('3,9');
+    expect(fr('marsTime')).toBe('1,7');
+    expect(60 / 6.05).toBeCloseTo(10, 0);
+    expect(60 / 2.634).toBeCloseTo(23, 0);
+  });
+
+  it('l’anneau B s’arrête à moins de 1 % de la résonance avec Mimas', () => {
+    const fr = read('ring-gap');
+    const [mimas, twice, edge] = ['mimas', 'twice', 'edge'].map((n) =>
+      number(fr(n))
+    );
+    expect(mimas! / 1.587).toBeCloseTo(twice!, -3);
+    expect(edge).toBe(117_500);
+    expect(Math.abs(twice! / edge! - 1)).toBeLessThan(0.01);
+  });
+
+  it('les saisons de Mars : celles que la visite annonce', () => {
+    const fr = read('mars-seasons');
+    const said = captions('mars-seasons');
+    for (const season of ['spring', 'summer', 'autumn'])
+      expect(said).toContain(`${Math.round(number(fr(season)))}`);
+    expect(said).toContain('45 % de lumière');
+    expect(fr('light')).toBe('1,45');
+    expect(fr('lightEarth')).toBe('1,07');
+    expect(fr('yearRatio')).toBe('1,9');
+    const total = ['spring', 'summer', 'autumn', 'winter'].reduce(
+      (sum, season) => sum + number(fr(season)),
+      0
+    );
+    expect(total).toBeCloseTo(readFact('mars', 'orbitPeriodDays')!, 0);
+  });
+
+  it('les saisons de la Terre diffèrent de moins de cinq jours, comme le dit la visite de Mars', () => {
+    const days = Object.values(
+      planetSeasons(Body.Earth, new Date('2026-03-01T00:00:00Z'), 365.25)
+    ).map((season) => season.days);
+    expect(Math.max(...days) - Math.min(...days)).toBeLessThan(5);
+  });
+
+  it('Jupiter pèse 318 Terres, avec Io comme avec Callisto', () => {
+    const fr = read('weigh-jupiter');
+    for (const name of ['io', 'callisto', 'card']) expect(fr(name)).toBe('318');
+    expect(fr('titan')).toBe('95');
+    expect(fr('saturn')).toBe('95');
+    // La masse vient de la durée du tour : la changer change le résultat.
+    const slow: FactReader = (body, fact) =>
+      body === 'io' && fact === 'orbitPeriodDays'
+        ? readFact(body, fact)! * 2
+        : readFact(body, fact);
+    expect(read('weigh-jupiter', slow)('io')).toBe('80');
+  });
+
+  it('Hale-Bopp : la fiche de classe et la visite disent la même distance au Soleil', () => {
+    const fr = read('comet-tails');
+    expect(fr('sun')).toBe('137');
+    expect(number(fr('days'))).toBeCloseTo(
+      (number(fr('length')) * 1e6) / 400 / 86_400,
+      0
+    );
+    expect(captions('comet-tails')).toContain(`${fr('sun')} millions`);
+    expect(number(fr('lag'))).toBeGreaterThan(4);
+    expect(number(fr('lag'))).toBeLessThan(8);
   });
 });

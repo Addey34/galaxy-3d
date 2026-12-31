@@ -1,0 +1,196 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "moon-phases",
+  "title": {
+    "en": "Why does the Moon change shape?",
+    "fr": "Pourquoi la Lune change-t-elle de forme ?",
+    "es": "¿Por qué cambia de forma la Luna?",
+    "pt-BR": "Por que a Lua muda de forma?"
+  },
+  "summary": {
+    "en": "Pupils act out a month with a lamp and a ball, check it in the scene, and find out why the Moon rises later every day.",
+    "fr": "Les élèves jouent un mois entier avec une lampe et une balle, vérifient dans la scène, et trouvent pourquoi la Lune se lève chaque jour plus tard.",
+    "es": "Los alumnos representan un mes con una lámpara y una pelota, lo comprueban en la escena y descubren por qué la Luna sale cada día más tarde.",
+    "pt-BR": "Os alunos representam um mês com uma lâmpada e uma bola, conferem na cena e descobrem por que a Lua nasce cada dia mais tarde."
+  },
+  "tour": "moon-phases",
+  "ages": {
+    "from": 8,
+    "to": 14
+  },
+  "durationMinutes": 45,
+  "difficulty": "easy",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Explain the phases by the place of the Moon, not by the shadow of the Earth.",
+      "fr": "Expliquer les phases par la place de la Lune, et non par l’ombre de la Terre.",
+      "es": "Explicar las fases por el lugar de la Luna, y no por la sombra de la Tierra.",
+      "pt-BR": "Explicar as fases pelo lugar da Lua, e não pela sombra da Terra."
+    },
+    {
+      "en": "Tell the time of a full turn from the time between two new moons.",
+      "fr": "Distinguer la durée d’un tour complet et le temps entre deux nouvelles lunes.",
+      "es": "Distinguir la duración de una vuelta completa y el tiempo entre dos lunas nuevas.",
+      "pt-BR": "Distinguir a duração de uma volta completa e o tempo entre duas luas novas."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A bright lamp without a shade, and a light-coloured ball on a stick for each group.",
+      "fr": "Une lampe vive sans abat-jour, et une balle claire sur un bâton par groupe.",
+      "es": "Una lámpara potente sin pantalla y una pelota clara en un palo por grupo.",
+      "pt-BR": "Uma lâmpada forte sem cúpula e uma bola clara em um palito por grupo."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "orbit": {
+      "kind": "fact",
+      "body": "moon",
+      "fact": "orbitPeriodDays",
+      "decimals": 1
+    },
+    "lunation": {
+      "kind": "synodic",
+      "inner": "moon",
+      "outer": "earth",
+      "quantity": "days",
+      "decimals": 1
+    },
+    "delay": {
+      "kind": "synodic",
+      "inner": "moon",
+      "outer": "earth",
+      "quantity": "dailyDelay",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "A month with a lamp",
+        "fr": "Un mois avec une lampe",
+        "es": "Un mes con una lámpara",
+        "pt-BR": "Um mês com uma lâmpada"
+      },
+      "teacher": {
+        "en": "Darken the room and put the lamp at head height: it is the Sun. Each pupil’s head is the Earth, the ball held at arm’s length, a little above the head, is the Moon. They turn slowly on the spot and watch the lit part of the ball. Many will expect a shadow: let them find out that their head casts one only when the ball is exactly opposite the lamp. Then play the tour.",
+        "fr": "Assombrissez la salle et placez la lampe à hauteur de tête : c’est le Soleil. La tête de chaque élève est la Terre ; la balle, tenue à bout de bras un peu au-dessus de la tête, est la Lune. Ils tournent lentement sur place et regardent la partie éclairée de la balle. Beaucoup s’attendent à une ombre : laissez-les découvrir que leur tête n’en fait une que si la balle est exactement à l’opposé de la lampe. Jouez ensuite la visite.",
+        "es": "Oscurezca el aula y ponga la lámpara a la altura de la cabeza: es el Sol. La cabeza de cada alumno es la Tierra; la pelota, sostenida con el brazo estirado un poco por encima de la cabeza, es la Luna. Giran despacio sobre sí mismos y miran la parte iluminada de la pelota. Muchos esperarán una sombra: deje que descubran que su cabeza solo la da cuando la pelota está justo enfrente de la lámpara. Después reproduzca la visita.",
+        "pt-BR": "Escureça a sala e ponha a lâmpada na altura da cabeça: é o Sol. A cabeça de cada aluno é a Terra; a bola, segura com o braço esticado um pouco acima da cabeça, é a Lua. Eles giram devagar no lugar e olham a parte iluminada da bola. Muitos vão esperar uma sombra: deixe que descubram que a cabeça só faz uma quando a bola está exatamente do lado oposto à lâmpada. Depois reproduza a visita."
+      },
+      "steps": [
+        {
+          "en": "Turn slowly on the spot with the ball in your outstretched hand, and draw the lit part every quarter turn.",
+          "fr": "Tournez lentement sur place, la balle à bout de bras, et dessinez la partie éclairée à chaque quart de tour.",
+          "es": "Gira despacio con la pelota en la mano extendida y dibuja la parte iluminada en cada cuarto de vuelta.",
+          "pt-BR": "Gire devagar com a bola na mão estendida e desenhe a parte iluminada a cada quarto de volta."
+        },
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        }
+      ],
+      "questions": [
+        {
+          "id": "shadow",
+          "prompt": {
+            "en": "“The phases are the shadow of the Earth.” How can you show that this is wrong?",
+            "fr": "« Les phases, c’est l’ombre de la Terre. » Comment montrer que c’est faux ?",
+            "es": "«Las fases son la sombra de la Tierra.» ¿Cómo demostrar que es falso?",
+            "pt-BR": "“As fases são a sombra da Terra.” Como mostrar que isso está errado?"
+          },
+          "answer": {
+            "en": "The Earth’s shadow can only fall on the Moon at full moon, for a few hours: that is an eclipse. The phases go on for {lunation} days, and at new moon, when the Moon is dark, the Earth is not between it and the Sun.",
+            "fr": "L’ombre de la Terre ne peut tomber sur la Lune qu’à la pleine lune, pendant quelques heures : c’est une éclipse. Les phases, elles, durent {lunation} jours, et à la nouvelle lune, quand la Lune est sombre, la Terre n’est pas entre elle et le Soleil.",
+            "es": "La sombra de la Tierra solo puede caer sobre la Luna en luna llena, durante unas horas: es un eclipse. Las fases duran {lunation} días, y en luna nueva, cuando la Luna está oscura, la Tierra no está entre ella y el Sol.",
+            "pt-BR": "A sombra da Terra só pode cair sobre a Lua na lua cheia, por algumas horas: é um eclipse. As fases duram {lunation} dias, e na lua nova, quando a Lua está escura, a Terra não está entre ela e o Sol."
+          },
+          "evidence": [
+            "lunation"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Two more days",
+        "fr": "Deux jours de plus",
+        "es": "Dos días más",
+        "pt-BR": "Dois dias a mais"
+      },
+      "teacher": {
+        "en": "Go back to the lamp. One pupil is the Earth and walks slowly round the lamp while another walks round them as the Moon. After one full turn of the Moon, measured against the wall behind, the Moon is not yet between the Earth and the lamp: it has to walk a little more. That is the whole difference between the two numbers.",
+        "fr": "Reprenez la lampe. Un élève est la Terre et marche lentement autour de la lampe ; un autre, la Lune, marche autour de lui. Après un tour complet de la Lune, repéré sur le mur du fond, elle n’est pas encore entre la Terre et la lampe : elle doit marcher encore un peu. C’est toute la différence entre les deux nombres.",
+        "es": "Vuelva a la lámpara. Un alumno es la Tierra y camina despacio alrededor de la lámpara; otro, la Luna, camina a su alrededor. Después de una vuelta completa de la Luna, medida con la pared del fondo, todavía no está entre la Tierra y la lámpara: tiene que caminar un poco más. Esa es toda la diferencia entre los dos números.",
+        "pt-BR": "Volte à lâmpada. Um aluno é a Terra e anda devagar em volta da lâmpada; outro, a Lua, anda em volta dele. Depois de uma volta completa da Lua, medida pela parede do fundo, ela ainda não está entre a Terra e a lâmpada: precisa andar mais um pouco. Essa é toda a diferença entre os dois números."
+      },
+      "steps": [
+        {
+          "en": "Note the date of the first and of the last new moon of the tour, at the bottom of the screen.",
+          "fr": "Notez la date de la première et de la dernière nouvelle lune de la visite, en bas de l’écran.",
+          "es": "Anota la fecha de la primera y de la última luna nueva de la visita, en la parte inferior de la pantalla.",
+          "pt-BR": "Anote a data da primeira e da última lua nova da visita, na parte de baixo da tela."
+        }
+      ],
+      "questions": [
+        {
+          "id": "turn",
+          "prompt": {
+            "en": "The Moon goes round the Earth in {orbit} days. Why does it need {lunation} days to go through all its phases?",
+            "fr": "La Lune fait le tour de la Terre en {orbit} jours. Pourquoi lui faut-il {lunation} jours pour passer par toutes ses phases ?",
+            "es": "La Luna da la vuelta a la Tierra en {orbit} días. ¿Por qué necesita {lunation} días para pasar por todas sus fases?",
+            "pt-BR": "A Lua dá a volta na Terra em {orbit} dias. Por que ela precisa de {lunation} dias para passar por todas as fases?"
+          },
+          "answer": {
+            "en": "While the Moon makes its turn, the Earth moves along its own path round the Sun. After {orbit} days the direction of the Sun has changed, and the Moon needs about two more days to line up with it again: {lunation} days in all.",
+            "fr": "Pendant que la Lune fait son tour, la Terre avance sur son propre chemin autour du Soleil. Au bout de {orbit} jours, la direction du Soleil a changé, et il faut à la Lune environ deux jours de plus pour s’aligner de nouveau : {lunation} jours en tout.",
+            "es": "Mientras la Luna da su vuelta, la Tierra avanza por su propio camino alrededor del Sol. Al cabo de {orbit} días, la dirección del Sol ha cambiado, y la Luna necesita unos dos días más para volver a alinearse: {lunation} días en total.",
+            "pt-BR": "Enquanto a Lua dá a sua volta, a Terra avança no seu próprio caminho em torno do Sol. Depois de {orbit} dias, a direção do Sol mudou, e a Lua precisa de cerca de dois dias a mais para se alinhar de novo: {lunation} dias ao todo."
+          },
+          "evidence": [
+            "orbit",
+            "lunation"
+          ]
+        },
+        {
+          "id": "later",
+          "prompt": {
+            "en": "The Moon rises later every day. By how much, on average?",
+            "fr": "La Lune se lève chaque jour plus tard. De combien, en moyenne ?",
+            "es": "La Luna sale cada día más tarde. ¿Cuánto, de media?",
+            "pt-BR": "A Lua nasce cada dia mais tarde. Quanto, em média?"
+          },
+          "answer": {
+            "en": "In {lunation} days it loses one whole day of 24 hours on the Sun. 24 hours divided by {lunation} makes about {delay} a day. In a week the difference is almost six hours: a quarter of a day, for a quarter of the phases.",
+            "fr": "En {lunation} jours, elle prend un jour entier de retard sur le Soleil. 24 heures divisées par {lunation} font environ {delay} par jour. En une semaine, l’écart atteint presque six heures : un quart de jour, pour un quart des phases.",
+            "es": "En {lunation} días se retrasa un día entero respecto al Sol. 24 horas divididas entre {lunation} son unos {delay} al día. En una semana la diferencia es de casi seis horas: un cuarto de día, para un cuarto de las fases.",
+            "pt-BR": "Em {lunation} dias ela se atrasa um dia inteiro em relação ao Sol. 24 horas divididas por {lunation} dão cerca de {delay} por dia. Em uma semana a diferença é de quase seis horas: um quarto de dia, para um quarto das fases."
+          },
+          "evidence": [
+            "lunation",
+            "delay"
+          ],
+          "level": "high"
+        }
+      ]
+    }
+  ]
+}

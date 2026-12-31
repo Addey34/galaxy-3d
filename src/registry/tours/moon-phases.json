@@ -1,0 +1,124 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-phases",
+  "title": {
+    "en": "The phases of the Moon",
+    "fr": "Les phases de la Lune",
+    "es": "Las fases de la Luna",
+    "pt-BR": "As fases da Lua"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToEvent",
+      "event": "new-moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "New moon. This is the Moon as the Earth looks at it: almost black. It stands on the side of the Sun, and the half we never see is the one in daylight. Nothing hides it. The Earth casts no shadow on it either: the Earth is on the other side.",
+        "fr": "Nouvelle lune. Voici la Lune telle que la Terre la regarde : presque noire. Elle est du côté du Soleil, et c’est la moitié que nous ne voyons jamais qui est en plein jour. Rien ne la cache. La Terre ne lui fait pas d’ombre non plus : elle est de l’autre côté.",
+        "es": "Luna nueva. Así mira la Tierra a la Luna: casi negra. Está del lado del Sol, y la mitad que nunca vemos es la que está a plena luz del día. Nada la oculta. La Tierra tampoco le da sombra: está al otro lado.",
+        "pt-BR": "Lua nova. É assim que a Terra vê a Lua: quase preta. Ela está do lado do Sol, e a metade que nunca vemos é a que está em pleno dia. Nada a esconde. A Terra também não faz sombra nela: está do outro lado."
+      }
+    },
+    {
+      "kind": "jumpToEvent",
+      "event": "first-quarter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "First quarter, about a week later. The Moon has gone a quarter of the way round us. Half of the side we see is lit: the right half for people in the north, the left half for those in the south, who look at it upside down. It sets around midnight.",
+        "fr": "Premier quartier, une semaine plus tard environ. La Lune a fait un quart de tour autour de nous. La moitié de la face visible est éclairée : la moitié droite pour les gens du nord, la gauche pour ceux du sud, qui la voient à l’envers. Elle se couche vers minuit.",
+        "es": "Cuarto creciente, más o menos una semana después. La Luna ha dado un cuarto de vuelta a nuestro alrededor. Está iluminada la mitad de la cara visible: la derecha para la gente del norte, la izquierda para la del sur, que la ve al revés. Se pone hacia medianoche.",
+        "pt-BR": "Quarto crescente, cerca de uma semana depois. A Lua deu um quarto de volta ao nosso redor. Metade da face visível está iluminada: a direita para quem está no norte, a esquerda para quem está no sul, que a vê de cabeça para baixo. Ela se põe perto da meia-noite."
+      }
+    },
+    {
+      "kind": "jumpToEvent",
+      "event": "full-moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Full moon. The Moon stands opposite the Sun: the whole side we see is in daylight, and it rises when the Sun sets. Why does the Earth’s shadow not fall on it every month? Because its orbit is tilted by about 5°: most often it passes above or below the shadow. When it does not, there is an eclipse.",
+        "fr": "Pleine lune. La Lune est à l’opposé du Soleil : toute la face que nous voyons est au jour, et elle se lève quand le Soleil se couche. Pourquoi l’ombre de la Terre ne tombe-t-elle pas dessus chaque mois ? Parce que son orbite est penchée d’environ 5° : le plus souvent, elle passe au-dessus ou au-dessous. Sinon, c’est une éclipse.",
+        "es": "Luna llena. La Luna está en el lado opuesto al Sol: toda la cara que vemos está a la luz del día, y sale cuando el Sol se pone. ¿Por qué la sombra de la Tierra no cae sobre ella cada mes? Porque su órbita está inclinada unos 5°: casi siempre pasa por encima o por debajo. Cuando no es así, hay un eclipse.",
+        "pt-BR": "Lua cheia. A Lua está no lado oposto ao Sol: toda a face que vemos está à luz do dia, e ela nasce quando o Sol se põe. Por que a sombra da Terra não cai sobre ela todo mês? Porque a sua órbita é inclinada em cerca de 5°: quase sempre ela passa por cima ou por baixo. Quando não passa, há um eclipse."
+      }
+    },
+    {
+      "kind": "jumpToEvent",
+      "event": "third-quarter"
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Last quarter. Now the other half is lit. The Moon rises around midnight and can still be seen in the morning. Look at the dark patches: they have not moved. The Moon always shows us the same side, because it turns on itself exactly once while it goes round us once.",
+        "fr": "Dernier quartier. C’est maintenant l’autre moitié qui est éclairée. La Lune se lève vers minuit et se voit encore le matin. Regardez les taches sombres : elles n’ont pas bougé. La Lune nous montre toujours la même face, parce qu’elle fait exactement un tour sur elle-même pendant un tour autour de nous.",
+        "es": "Cuarto menguante. Ahora está iluminada la otra mitad. La Luna sale hacia medianoche y todavía se ve por la mañana. Mire las manchas oscuras: no se han movido. La Luna siempre nos muestra la misma cara, porque da exactamente una vuelta sobre sí misma mientras da una vuelta a nuestro alrededor.",
+        "pt-BR": "Quarto minguante. Agora é a outra metade que está iluminada. A Lua nasce perto da meia-noite e ainda pode ser vista de manhã. Olhe as manchas escuras: elas não se mexeram. A Lua sempre nos mostra a mesma face, porque dá exatamente uma volta sobre si mesma enquanto dá uma volta ao nosso redor."
+      }
+    },
+    {
+      "kind": "jumpToEvent",
+      "event": "new-moon"
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "moon",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "New moon again, about 29 and a half days after the first one. This time we look from the Moon: the Earth is full. The Earth has phases too, seen from there, and they are always the opposite of the Moon’s.",
+        "fr": "Nouvelle lune de nouveau, 29 jours et demi environ après la première. Cette fois, nous regardons depuis la Lune : la Terre est pleine. Vue de là-bas, la Terre a des phases elle aussi, et elles sont toujours l’inverse de celles de la Lune.",
+        "es": "Luna nueva otra vez, unos 29 días y medio después de la primera. Esta vez miramos desde la Luna: la Tierra está llena. Vista desde allí, la Tierra también tiene fases, y siempre son lo contrario de las de la Luna.",
+        "pt-BR": "Lua nova de novo, cerca de 29 dias e meio depois da primeira. Desta vez olhamos a partir da Lua: a Terra está cheia. Vista de lá, a Terra também tem fases, e elas são sempre o contrário das fases da Lua."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour calculated: the dates of the phases, and the light on the Moon and the Earth, from their positions. What it represented: the Moon is shown from the direction of the Earth, but much closer, so that you can see it well.",
+        "fr": "Ce que cette visite a calculé : les dates des phases, et l’éclairage de la Lune et de la Terre d’après leurs positions. Ce qu’elle a représenté : la Lune est montrée depuis la direction de la Terre, mais de bien plus près, pour qu’on la voie bien.",
+        "es": "Lo que esta visita ha calculado: las fechas de las fases, y la luz sobre la Luna y la Tierra según sus posiciones. Lo que ha representado: la Luna se muestra desde la dirección de la Tierra, pero mucho más de cerca, para que se vea bien.",
+        "pt-BR": "O que esta visita calculou: as datas das fases, e a luz sobre a Lua e a Terra de acordo com as suas posições. O que ela representou: a Lua é mostrada a partir da direção da Terra, mas de muito mais perto, para que se veja bem."
+      }
+    }
+  ]
+}

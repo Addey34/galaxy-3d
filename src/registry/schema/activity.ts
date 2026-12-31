@@ -18,6 +18,7 @@
  */
 import { z } from 'zod';
 import { APSIS_EVENTS, SEASON_EVENTS } from '@/core/activityMeasures';
+import { PLANET_SEASONS } from '@/core/planetSeasons';
 
 /** Les quatre langues, obligatoires, comme dans tout le registre depuis le lot 20. */
 const localized = z
@@ -47,7 +48,12 @@ const agrees = z
   .strict();
 
 /** Les faits dont une activité sait prendre le rapport : fermé, un fait s'ajoute avec l'activité qui le cite. */
-const RATIO_FACTS = ['orbitPeriodDays', 'radiusKm', 'distanceAU'] as const;
+const RATIO_FACTS = [
+  'orbitPeriodDays',
+  'radiusKm',
+  'distanceAU',
+  'massKg',
+] as const;
 
 /** Les grandeurs qu'une activité sait tirer d'un événement de mission : fermé, comme `RATIO_FACTS`. */
 const MISSION_QUANTITIES = [
@@ -64,6 +70,9 @@ const GRAVITY_QUANTITIES = [
   'timesWeakerThanEarth',
   'escapeSpeedMs',
   'fallSeconds',
+  /** Hauteur, en cm, et durée d'un saut qui monte de cinquante centimètres sur la Terre. */
+  'jumpCm',
+  'jumpSeconds',
 ] as const;
 const SPIN_QUANTITIES = [
   'solarDays',
@@ -98,7 +107,7 @@ const value = z.discriminatedUnion('kind', [
        * Les seuls faits qu'une activité sait lire, en degrés. Fermé et minimal : un fait s'ajoute
        * avec l'activité qui le cite.
        */
-      fact: z.enum(['axialTilt']),
+      fact: z.enum(['axialTilt', 'orbitPeriodDays']),
       /** `complement90` : 90° moins le fait, la latitude du cercle polaire pour l'inclinaison. */
       form: z.enum(['value', 'complement90']).optional(),
       decimals,
@@ -200,7 +209,12 @@ const value = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('orbitRadius'),
       body: kebab,
-      periodHours: z.number().positive(),
+      periodHours: z.number().positive().optional(),
+      /** À la place d'une durée : `turns` tours pendant que cette lune en fait un. */
+      resonance: z
+        .object({ moon: kebab, turns: z.number().int().positive() })
+        .strict()
+        .optional(),
       roundTo: z.number().int().positive().optional(),
       decimals,
     })
@@ -269,6 +283,74 @@ const value = z.discriminatedUnion('kind', [
    * dans la fiche de tuiles de l'édition, jamais recopié : un mois et une année, parce que c'est
    * la précision d'une mosaïque (elle assemble des mois de passages, pas un jour).
    */
+  /** Deux mobiles qui se retrouvent alignés : la lunaison, ou le rendez-vous de deux planètes. `dailyDelay` : le retard d'un jour à l'autre. */
+  z
+    .object({
+      kind: z.literal('synodic'),
+      inner: kebab,
+      outer: kebab,
+      quantity: z.enum(['days', 'dailyDelay']),
+      decimals,
+    })
+    .strict(),
+  /** La masse de `planet` en masses de la Terre, tirée de la distance et de la durée d'une de ses lunes (loi de Kepler). */
+  z
+    .object({
+      kind: z.literal('centralMass'),
+      planet: kebab,
+      moon: kebab,
+      decimals,
+    })
+    .strict(),
+  /** Le recul apparent d'une planète extérieure autour d'une opposition. */
+  z
+    .object({
+      kind: z.literal('retrograde'),
+      body: kebab,
+      opposition: z.iso.datetime(),
+      quantity: z.enum(['start', 'end', 'days', 'degrees']),
+      decimals,
+    })
+    .strict(),
+  /** Combien de fois plus de soleil une planète reçoit au plus près qu'au plus loin de son orbite. */
+  z
+    .object({ kind: z.literal('sunlightRange'), body: kebab, decimals })
+    .strict(),
+  /** La durée d'une saison de l'hémisphère nord d'une planète, en jours terrestres. */
+  z
+    .object({
+      kind: z.literal('planetSeason'),
+      body: kebab,
+      season: z.enum(PLANET_SEASONS),
+      after: z.iso.datetime(),
+      decimals,
+    })
+    .strict(),
+  /** Une comète à une date : ce que sa fiche dessine (`core/cometTails.ts`). */
+  z
+    .object({
+      kind: z.literal('comet'),
+      body: kebab,
+      at: z.iso.datetime(),
+      quantity: z.enum([
+        'sunMillionKm',
+        'lengthMillionKm',
+        'speedKmS',
+        'windDays',
+        'lagDeg',
+      ]),
+      decimals,
+    })
+    .strict(),
+  /** Le bord d'un anneau de Saturne, lu dans l'occultation de Voyager 2 que la scène dessine : là où il devient transparent après `afterKm`. */
+  z
+    .object({
+      kind: z.literal('ringEdge'),
+      afterKm: z.number().positive(),
+      roundTo: z.number().int().positive().optional(),
+      decimals,
+    })
+    .strict(),
   z
     .object({
       kind: z.literal('imageryEdition'),
@@ -390,6 +472,15 @@ export const activitySchema = z
           message: 'un rapport de faits demande deux corps différents',
         });
       if (
+        v.kind === 'orbitRadius' &&
+        (v.periodHours === undefined) === (v.resonance === undefined)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['values', name],
+          message: 'un rayon d’orbite part d’une durée ou d’une résonance',
+        });
+      if (
         v.kind === 'missionEvent' &&
         (v.event === 'flyby') !== (v.body !== undefined)
       )
@@ -417,7 +508,39 @@ export const activitySchema = z
           });
       }
     }
-    record.parts.forEach((p, pi) =>
+    // Les emplacements : déclarés, et LES MÊMES dans les quatre langues, sans quoi une traduction
+    // pourrait taire un nombre que les autres affirment.
+    const checkSlots = (
+      texts: Record<string, string>,
+      path: (string | number)[]
+    ): void => {
+      const perLanguage = Object.entries(texts).map(
+        ([lang, text]) =>
+          [lang, [...text.matchAll(SLOT)].map((m) => m[1]!).sort()] as const
+      );
+      const reference = perLanguage[0]![1].join(',');
+      for (const [lang, slots] of perLanguage) {
+        if (slots.join(',') !== reference)
+          ctx.addIssue({
+            code: 'custom',
+            path: [...path, lang],
+            message: `emplacements différents de l'anglais : ${slots.join(', ')}`,
+          });
+        for (const name of slots) {
+          used.add(name);
+          if (!declared.has(name))
+            ctx.addIssue({
+              code: 'custom',
+              path: [...path, lang],
+              message: `emplacement « {${name}} » non déclaré`,
+            });
+        }
+      }
+    };
+    record.parts.forEach((p, pi) => {
+      p.steps.forEach((step, si) =>
+        checkSlots(step, ['parts', pi, 'steps', si])
+      );
       p.questions.forEach((q, qi) => {
         const where = ['parts', pi, 'questions', qi];
         for (const name of q.evidence) {
@@ -429,34 +552,10 @@ export const activitySchema = z
               message: `preuve « ${name} » non déclarée`,
             });
         }
-        // Les emplacements : déclarés, et LES MÊMES dans les quatre langues, sans quoi une
-        // traduction pourrait taire un nombre que les autres affirment.
-        for (const field of ['prompt', 'answer'] as const) {
-          const perLanguage = Object.entries(q[field]).map(
-            ([lang, text]) =>
-              [lang, [...text.matchAll(SLOT)].map((m) => m[1]!).sort()] as const
-          );
-          const reference = perLanguage[0]![1].join(',');
-          for (const [lang, slots] of perLanguage) {
-            if (slots.join(',') !== reference)
-              ctx.addIssue({
-                code: 'custom',
-                path: [...where, field, lang],
-                message: `emplacements différents de l'anglais : ${slots.join(', ')}`,
-              });
-            for (const name of slots) {
-              used.add(name);
-              if (!declared.has(name))
-                ctx.addIssue({
-                  code: 'custom',
-                  path: [...where, field, lang],
-                  message: `emplacement « {${name}} » non déclaré`,
-                });
-            }
-          }
-        }
-      })
-    );
+        checkSlots(q.prompt, [...where, 'prompt']);
+        checkSlots(q.answer, [...where, 'answer']);
+      });
+    });
     for (const name of declared)
       if (!used.has(name))
         ctx.addIssue({
