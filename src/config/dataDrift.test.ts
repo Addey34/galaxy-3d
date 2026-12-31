@@ -165,6 +165,10 @@ describe('guetteur des trajectoires de sondes et de petits corps', () => {
     const parker = [at('2029-12-31'), at('2033-01-01')] as const;
     expect(isLonger(...parker, at('2026-12-23'))).toBe(false);
     expect(isLonger(...parker, at('2029-02-01'))).toBe(true);
+    // DSCOVR, servi par tranches d'une semaine (2026-12-31) : la petite rallonge ne compte que quand la fin est proche.
+    const dscovr = [at('2027-01-11'), at('2027-01-18')] as const;
+    expect(isLonger(...dscovr, at('2026-12-31'))).toBe(true);
+    expect(isLonger(...dscovr, at('2026-12-01'))).toBe(false);
   });
 
   it('une mission finie n’alerte plus, et son fichier s’arrête à sa vraie fin : DART à l’impact, Dawn à la fin de la reconstruction', () => {

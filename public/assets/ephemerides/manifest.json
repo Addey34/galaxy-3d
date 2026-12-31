@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "NASA/JPL Horizons",
-  "generatedAt": "2026-12-31T10:33:25.354Z",
+  "generatedAt": "2026-12-31T12:44:22.117Z",
   "frame": "ECLIPTIC_J2000",
   "center": "SUN",
   "units": "AU-D",
@@ -5690,12 +5690,12 @@
       "sampleCount": 3017
     },
     "roman": {
-      "file": "roman.32b3a70eaa01.bin",
+      "file": "roman.af27b10a5863.bin",
       "target": "-211",
       "center": "sun",
       "startJdTdb": 2461283.5,
       "stepDays": 1,
-      "sampleCount": 120
+      "sampleCount": 850
     },
     "roadster": {
       "file": "roadster.d40275f9422a.bin",
@@ -8630,12 +8630,12 @@
       "sampleCount": 224
     },
     "chandrayaan-2": {
-      "file": "chandrayaan-2.1ea270274239.bin",
+      "file": "chandrayaan-2.ab5c6cc4f271.bin",
       "target": "-152",
       "center": "sun",
       "startJdTdb": 2458687.5,
       "stepDays": 1,
-      "sampleCount": 2739
+      "sampleCount": 2749
     },
     "chandrayaan-3": {
       "file": "chandrayaan-3.6369095c43ef.bin",
@@ -8774,7 +8774,7 @@
       "sampleCount": 2461
     },
     "escapade-blue": {
-      "file": "escapade-blue.53caaa63988e.bin",
+      "file": "escapade-blue.f438f8030705.bin",
       "target": "-9",
       "center": "sun",
       "startJdTdb": 2460993.5,
@@ -8862,12 +8862,12 @@
       "sampleCount": 14842
     },
     "dscovr": {
-      "file": "dscovr.06b757451f78.bin",
+      "file": "dscovr.619b5c3a16ef.bin",
       "target": "-78",
       "center": "sun",
       "startJdTdb": 2457065.5,
       "stepDays": 1,
-      "sampleCount": 4352
+      "sampleCount": 4358
     },
     "lisa-pathfinder": {
       "file": "lisa-pathfinder.2453b28f434d.bin",
@@ -9019,12 +9019,12 @@
       "flyby": true
     },
     "chandrayaan-2--moon-2020-05-22": {
-      "file": "chandrayaan-2--moon-2020-05-22.b06accafabca.bin",
+      "file": "chandrayaan-2--moon-2020-05-22.32d5332f4af2.bin",
       "target": "-152",
       "center": "moon",
       "startJdTdb": 2458714.5,
       "stepDays": 0.041666666666666664,
-      "sampleCount": 65065,
+      "sampleCount": 65305,
       "impulses": [
         2458715.660009,
         2458716.815303,
@@ -9524,29 +9524,6 @@
       ],
       "segmentOf": "escapade-blue",
       "flyby": true
-    },
-    "escapade-blue--mars-2027-09-09": {
-      "file": "escapade-blue--mars-2027-09-09.3c372e5a48a2.bin",
-      "target": "-9",
-      "center": "mars",
-      "startJdTdb": 2461656.375,
-      "stepDays": 0.5,
-      "sampleCount": 7,
-      "impulses": [
-        2461657.518857
-      ],
-      "segmentOf": "escapade-blue",
-      "flyby": true
-    },
-    "escapade-blue--mars-2027-09-09-2027-09-08-23h23": {
-      "file": "escapade-blue--mars-2027-09-09-2027-09-08-23h23.70f0e1993b8e.bin",
-      "target": "-9",
-      "center": "mars",
-      "startJdTdb": 2461657.474305556,
-      "stepDays": 0.003472222222222222,
-      "sampleCount": 25,
-      "segmentOf": "escapade-blue",
-      "detail": true
     },
     "escapade-gold--earth-2025-11-14": {
       "file": "escapade-gold--earth-2025-11-14.15d9a66f09ec.bin",
@@ -13494,6 +13471,16 @@
       "sampleCount": 45,
       "segmentOf": "xmm-newton",
       "detail": true
+    },
+    "escapade-blue--mars-2027-09-09": {
+      "file": "escapade-blue--mars-2027-09-09.848d80b9250e.bin",
+      "target": "-9",
+      "center": "mars",
+      "startJdTdb": 2461656.375,
+      "stepDays": 0.003472222222222222,
+      "sampleCount": 898,
+      "segmentOf": "escapade-blue",
+      "flyby": true
     }
   }
 }

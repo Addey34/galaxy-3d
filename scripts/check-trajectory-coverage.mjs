@@ -41,6 +41,9 @@ const DAY_MS = 86_400_000;
 const AU_KM = 149_597_870.7;
 const LONGER_DAYS = 30;
 const SOON_DAYS = 365;
+/** Une fin à moins de trois semaines : une semaine de plus suffit alors à prévenir, sans quoi la sonde quitterait la scène en silence. */
+const URGENT_DAYS = 21;
+const URGENT_GAIN_DAYS = 6;
 const REVISED_KM = 1000;
 const REVISED_BODY_KM = 500;
 const LOOK_AHEAD_DAYS = [0, 90, 180, 365];
@@ -112,19 +115,19 @@ export const ENDED = {
 /**
  * Les TROUS d'Horizons : la réponse y est une position FIGÉE par rapport à la Terre, puis nulle, servie sans un mot d'avertissement
  * (lu le 2026-12-30). Le fichier de Galaxy s'arrête avant, et le guetteur ne parle que lorsque la sonde bouge de nouveau dans le trou :
- * l'instant donné est au milieu de lui.
+ * l'instant donné est au milieu de lui (`roman: '2026-12-31 12:00'` jusqu'au 2026-12-31, où le JPL l'a comblé). Vide aujourd'hui.
  */
-export const HOLES = {
-  roman: '2026-12-31 12:00',
-};
+export const HOLES = {};
 
 /** Une source figée rend deux fois la même position, à deux heures d'écart, vue de la Terre. */
 export const isFrozen = ([a, b]) => a.every((x, i) => x === b[i]);
 
 /** Horizons sert-il une suite dont Galaxy a besoin maintenant ? */
 export const isLonger = (fileEndMs, servedMs, nowMs) =>
-  servedMs - fileEndMs >= LONGER_DAYS * DAY_MS &&
-  fileEndMs - nowMs < SOON_DAYS * DAY_MS;
+  (servedMs - fileEndMs >= LONGER_DAYS * DAY_MS &&
+    fileEndMs - nowMs < SOON_DAYS * DAY_MS) ||
+  (servedMs - fileEndMs >= URGENT_GAIN_DAYS * DAY_MS &&
+    fileEndMs - nowMs < URGENT_DAYS * DAY_MS);
 
 /** Les nœuds du fichier à comparer : ceux des échéances que le fichier ET Horizons couvrent. */
 export function nodesToCompare(entry, servedMs, nowMs) {
@@ -293,7 +296,7 @@ async function main() {
     return;
   }
   console.log(
-    `${drift.length} trajectoire(s) a dérivé. Remède : pnpm ephemeris:generate --only <nom>, puis les étapes de docs/ARCHITECTURE.md § « Quand une trajectoire de sonde change ».\n${drift.join('\n')}`
+    `${drift.length} trajectoire(s) a dérivé. Remède, pour une sonde : pnpm ephemeris:extend --write <nom> ; sinon, docs/ARCHITECTURE.md § « Quand une trajectoire de sonde change ».\n${drift.join('\n')}`
   );
   process.exitCode = 1;
 }
