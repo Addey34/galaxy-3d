@@ -1,0 +1,160 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "earth-observatories",
+  "title": {
+    "en": "Eyes above the air: seven observatories",
+    "fr": "Des yeux au-dessus de l’air : sept observatoires",
+    "es": "Ojos por encima del aire: siete observatorios",
+    "pt-BR": "Olhos acima do ar: sete observatórios"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1987-02-24T12:10:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "iue",
+      "distanceRadii": 7.8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 February 1987. A star has just been seen exploding in a small galaxy next to ours, the brightest such event in centuries. IUE is ready. Here is the Earth as this ultraviolet telescope sees it, from 49,774 km away: always above the Atlantic, and astronomers steer it live. The air stops most ultraviolet light: only a telescope up here can see it.",
+        "fr": "24 février 1987. On vient de voir une étoile exploser dans une petite galaxie voisine, l’événement de ce genre le plus brillant depuis des siècles. IUE est prêt. Voici la Terre telle que ce télescope ultraviolet la voit, à 49 774 km : toujours au-dessus de l’Atlantique, et les astronomes le pilotent en direct. L’air arrête presque tout l’ultraviolet : seul un télescope placé là-haut peut le voir.",
+        "es": "24 de febrero de 1987. Acaba de verse explotar una estrella en una pequeña galaxia vecina, el suceso de este tipo más brillante en siglos. IUE está listo. Esta es la Tierra tal como la ve este telescopio ultravioleta, a 49 774 km: siempre sobre el Atlántico, y los astrónomos lo dirigen en directo. El aire detiene casi todo el ultravioleta: solo un telescopio situado ahí arriba puede verlo.",
+        "pt-BR": "24 de fevereiro de 1987. Acaba-se de ver uma estrela explodir numa pequena galáxia vizinha, o evento desse tipo mais brilhante em séculos. O IUE está pronto. Esta é a Terra como este telescópio ultravioleta a vê, a 49 774 km: sempre acima do Atlântico, e os astrônomos o pilotam ao vivo. O ar barra quase todo o ultravioleta: só um telescópio lá em cima pode vê-lo."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1997-03-29T12:40:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "iso"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "29 March 1997. ISO, of ESA, sees heat: the infrared light of cold clouds where stars are born. A warm telescope would blind itself, so liquid helium keeps it close to absolute zero. Twelve hours ago it was 7,593 km from the centre of the Earth; now it is 76,742 km away. In April 1998 the helium ran out, and ISO went blind.",
+        "fr": "29 mars 1997. ISO, de l’ESA, voit la chaleur : la lumière infrarouge des nuages froids où naissent les étoiles. Un télescope tiède s’éblouirait lui-même : de l’hélium liquide le garde près du zéro absolu. Il y a douze heures, il était à 7 593 km du centre de la Terre ; le voici à 76 742 km. En avril 1998, l’hélium s’est épuisé et ISO est devenu aveugle.",
+        "es": "29 de marzo de 1997. ISO, de la ESA, ve el calor: la luz infrarroja de las nubes frías donde nacen las estrellas. Un telescopio templado se deslumbraría a sí mismo: el helio líquido lo mantiene cerca del cero absoluto. Hace doce horas estaba a 7 593 km del centro de la Tierra; ahora está a 76 742 km. En abril de 1998 se acabó el helio, e ISO se quedó ciego.",
+        "pt-BR": "29 de março de 1997. O ISO, da ESA, vê o calor: a luz infravermelha das nuvens frias onde nascem as estrelas. Um telescópio morno ofuscaria a si mesmo: hélio líquido o mantém perto do zero absoluto. Há doze horas, ele estava a 7 593 km do centro da Terra; agora está a 76 742 km. Em abril de 1998, o hélio acabou, e o ISO ficou cego."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1998-06-01T07:40:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "halca"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 June 1998. HALCA, a Japanese radio telescope, 27,763 km from the centre of the Earth. Radio waves do cross the air, so why go up? To be far from the others. Joined to antennas on the ground, its 8 m dish works like a single telescope wider than the Earth, and the wider the telescope, the finer the detail.",
+        "fr": "1er juin 1998. HALCA, un radiotélescope japonais, à 27 763 km du centre de la Terre. Les ondes radio traversent bien l’air, alors pourquoi monter ? Pour être loin des autres. Reliée à des antennes au sol, son antenne de 8 m travaille comme un seul télescope plus large que la Terre, et plus un télescope est large, plus il voit fin.",
+        "es": "1 de junio de 1998. HALCA, un radiotelescopio japonés, a 27 763 km del centro de la Tierra. Las ondas de radio sí atraviesan el aire; entonces, ¿por qué subir? Para estar lejos de los demás. Unida a antenas en tierra, su antena de 8 m trabaja como un solo telescopio más ancho que la Tierra, y cuanto más ancho es un telescopio, más detalle ve.",
+        "pt-BR": "1 de junho de 1998. O HALCA, um radiotelescópio japonês, a 27 763 km do centro da Terra. As ondas de rádio atravessam o ar; então, por que subir? Para ficar longe dos outros. Ligada a antenas no solo, sua antena de 8 m trabalha como um só telescópio mais largo que a Terra, e quanto mais largo o telescópio, mais fino o detalhe."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-01T21:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "xmm-newton"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "1 December 2026. XMM-Newton, 97,901 km from the centre of the Earth, launched in 1999, catches X-rays. They come from the hottest places there are, such as the gas falling into black holes, and our air stops them all. One day from now it will swing back to 35,980 km, then climb again: a full turn takes 48 hours.",
+        "fr": "1er décembre 2026. XMM-Newton, à 97 901 km du centre de la Terre, lancé en 1999, capte les rayons X. Ils viennent des endroits les plus chauds qui soient, comme le gaz qui tombe dans les trous noirs, et notre air les arrête tous. Dans un jour, il redescendra à 35 980 km, puis remontera : un tour complet dure 48 heures.",
+        "es": "1 de diciembre de 2026. XMM-Newton, a 97 901 km del centro de la Tierra, lanzado en 1999, capta los rayos X. Vienen de los lugares más calientes que existen, como el gas que cae en los agujeros negros, y nuestro aire los detiene todos. Dentro de un día bajará a 35 980 km y volverá a subir: una vuelta completa dura 48 horas.",
+        "pt-BR": "1 de dezembro de 2026. O XMM-Newton, a 97 901 km do centro da Terra, lançado em 1999, capta os raios X. Eles vêm dos lugares mais quentes que existem, como o gás que cai nos buracos negros, e o nosso ar barra todos. Daqui a um dia, ele descerá a 35 980 km e subirá de novo: uma volta completa dura 48 horas."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "sdo"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same moment. The Solar Dynamics Observatory looks the other way, at the Sun, day and night. It is about 42,200 km from the centre of the Earth, where one turn takes one day. That way it never loses sight of its ground station, and can send down a flood of images without stopping.",
+        "fr": "Le même instant. Le Solar Dynamics Observatory regarde de l’autre côté, vers le Soleil, jour et nuit. Il est à environ 42 200 km du centre de la Terre, là où un tour dure un jour. Il ne perd ainsi jamais de vue sa station au sol, et peut lui envoyer sans arrêt un flot d’images.",
+        "es": "El mismo instante. El Solar Dynamics Observatory mira hacia el otro lado, hacia el Sol, día y noche. Está a unos 42 200 km del centro de la Tierra, donde una vuelta dura un día. Así nunca pierde de vista su estación en tierra y puede enviarle sin parar un torrente de imágenes.",
+        "pt-BR": "O mesmo instante. O Solar Dynamics Observatory olha para o outro lado, para o Sol, dia e noite. Está a cerca de 42 200 km do centro da Terra, onde uma volta dura um dia. Assim, nunca perde de vista sua estação em terra e pode lhe enviar sem parar uma enxurrada de imagens."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-02T03:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "mms"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2 December 2026. MMS-1 is 177,180 km away, almost halfway to the Moon. It flies with three twins, and they do not take pictures: they feel. Where the magnetic fields of the Sun and the Earth break and join, energy bursts out and feeds the auroras. Four probes together can tell in which direction it goes.",
+        "fr": "2 décembre 2026. MMS-1 est à 177 180 km, presque à mi-chemin de la Lune. Il vole avec trois jumeaux, et ils ne prennent pas de photos : ils sentent. Là où les champs magnétiques du Soleil et de la Terre se rompent et se rejoignent, une énergie jaillit et nourrit les aurores. Quatre engins ensemble peuvent dire dans quelle direction elle part.",
+        "es": "2 de diciembre de 2026. MMS-1 está a 177 180 km, casi a medio camino de la Luna. Vuela con tres gemelos, y no hacen fotos: sienten. Donde los campos magnéticos del Sol y de la Tierra se rompen y se unen, brota una energía que alimenta las auroras. Cuatro naves juntas pueden decir en qué dirección va.",
+        "pt-BR": "2 de dezembro de 2026. O MMS-1 está a 177 180 km, quase a meio caminho da Lua. Ele voa com três gêmeos, e eles não tiram fotos: eles sentem. Onde os campos magnéticos do Sol e da Terra se rompem e se unem, uma energia jorra e alimenta as auroras. Quatro naves juntas podem dizer em que direção ela vai."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-11-07T18:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "smile",
+      "distanceRadii": 9
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "7 November 2026. The youngest: SMILE, of ESA and the Chinese Academy of Sciences, launched in May. This is the Earth from its side. From 125,163 km away, high above the Arctic, it films what nobody had ever seen whole: the bubble that the Earth’s magnetic field digs in the wind of the Sun, and the ring of auroras at the same time.",
+        "fr": "7 novembre 2026. Le plus jeune : SMILE, de l’ESA et de l’Académie des sciences de Chine, lancé en mai. Voici la Terre vue de son côté. À 125 163 km, très haut au-dessus de l’Arctique, il filme ce que personne n’avait jamais vu en entier : la bulle que le champ magnétique de la Terre creuse dans le vent du Soleil, et en même temps l’anneau des aurores.",
+        "es": "7 de noviembre de 2026. El más joven: SMILE, de la ESA y de la Academia China de Ciencias, lanzado en mayo. Esta es la Tierra vista desde su lado. A 125 163 km, muy por encima del Ártico, filma lo que nadie había visto nunca entero: la burbuja que el campo magnético de la Tierra excava en el viento del Sol y, al mismo tiempo, el anillo de las auroras.",
+        "pt-BR": "7 de novembro de 2026. O mais jovem: o SMILE, da ESA e da Academia Chinesa de Ciências, lançado em maio. Esta é a Terra vista do lado dele. A 125 163 km, muito acima do Ártico, ele filma o que ninguém jamais tinha visto inteiro: a bolha que o campo magnético da Terra escava no vento do Sol e, ao mesmo tempo, o anel das auroras."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: every distance comes from JPL Horizons, counted from the centre of the Earth. Galaxy has no reliable 3D model of these seven craft: when one is on screen, it is only a marker at its true place. The Earth is at its true size and in the light of that moment.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : chaque distance vient de JPL Horizons, comptée depuis le centre de la Terre. Galaxy n’a de modèle 3D fiable d’aucun de ces sept engins : quand l’un d’eux est à l’écran, ce n’est qu’un repère, à sa vraie place. La Terre est à sa vraie taille et dans la lumière de cet instant.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: cada distancia viene de JPL Horizons, contada desde el centro de la Tierra. Galaxy no tiene un modelo 3D fiable de ninguna de estas siete naves: cuando una está en pantalla, es solo una marca en su lugar verdadero. La Tierra está a su tamaño real y con la luz de ese instante.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: cada distância vem do JPL Horizons, contada a partir do centro da Terra. O Galaxy não tem um modelo 3D confiável de nenhuma destas sete naves: quando uma está na tela, é só um marcador em seu lugar verdadeiro. A Terra está em seu tamanho real e na luz daquele instante."
+      }
+    }
+  ]
+}

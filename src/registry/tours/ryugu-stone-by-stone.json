@@ -1,0 +1,127 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "ryugu-stone-by-stone",
+  "title": {
+    "en": "Ryugu, stone by stone",
+    "fr": "Ryugu, pierre par pierre",
+    "es": "Ryugu, piedra a piedra",
+    "pt-BR": "Ryugu, pedra por pedra"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-10-03T02:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ryugu",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "3 October 2018, 02:00 UTC. Ryugu, about 900 m wide, a near-Earth asteroid shaped like a spinning top. It is one of the darkest things in the Solar System: it sends back about 4% of the light it receives. Hayabusa2, a Japanese spacecraft, has been studying it since June.",
+        "fr": "3 octobre 2018, 02:00 UTC. Ryugu, large d’environ 900 m, un astéroïde proche de la Terre en forme de toupie. C’est l’une des choses les plus sombres du Système solaire : il renvoie environ 4 % de la lumière qu’il reçoit. Hayabusa2, une sonde japonaise, l’étudie depuis juin.",
+        "es": "3 de octubre de 2018, 02:00 UTC. Ryugu, de unos 900 m de ancho, un asteroide cercano a la Tierra con forma de peonza. Es una de las cosas más oscuras del Sistema Solar: devuelve alrededor del 4 % de la luz que recibe. Hayabusa2, una sonda japonesa, lo estudia desde junio.",
+        "pt-BR": "3 de outubro de 2018, 02:00 UTC. Ryugu, com cerca de 900 m de largura, um asteroide próximo da Terra em forma de pião. É uma das coisas mais escuras do Sistema Solar: devolve cerca de 4% da luz que recebe. A Hayabusa2, uma sonda japonesa, o estuda desde junho."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Otohime Saxum",
+      "frameKm": 0.4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Otohime Saxum, near the south pole, the largest boulder on Ryugu, more than 100 m across. “Saxum” is Latin for stone: the word was added to the official list of names for Ryugu, because there are stones everywhere. Seen in colour, this one is not quite like the ground around it.",
+        "fr": "Otohime Saxum, près du pôle sud, le plus gros rocher de Ryugu, plus de 100 m de large. « Saxum » veut dire pierre en latin : le mot est entré dans la liste officielle des noms pour Ryugu, parce qu’il y a des pierres partout. En couleur, celle-ci ne ressemble pas tout à fait au sol qui l’entoure.",
+        "es": "Otohime Saxum, cerca del polo sur, la roca más grande de Ryugu, de más de 100 m de ancho. «Saxum» significa piedra en latín: la palabra entró en la lista oficial de nombres por Ryugu, porque hay piedras por todas partes. En color, esta no es del todo como el suelo que la rodea.",
+        "pt-BR": "Otohime Saxum, perto do polo sul, a maior rocha de Ryugu, com mais de 100 m de largura. “Saxum” quer dizer pedra em latim: a palavra entrou na lista oficial de nomes por causa de Ryugu, porque há pedras por toda parte. Em cores, esta não é bem como o solo ao redor."
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "MASCOT",
+      "frameKm": 0.25
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "This is where MASCOT was that day, a box built in Germany and France that Hayabusa2 had just dropped. Pulled by a gravity about 66,000 times weaker than ours, it fell slowly, bounced and hopped. It saw no dust, only bare rocks, and inside one of them tiny coloured grains.",
+        "fr": "C’est ici que se trouvait MASCOT ce jour-là, une boîte construite en Allemagne et en France que Hayabusa2 venait de lâcher. Attirée par une gravité environ 66 000 fois plus faible que la nôtre, elle est tombée lentement, a rebondi et sauté. Elle n’a pas vu de poussière, seulement des rochers nus, et dans l’un d’eux de minuscules grains colorés.",
+        "es": "Aquí estaba MASCOT aquel día, una caja construida en Alemania y Francia que Hayabusa2 acababa de soltar. Atraída por una gravedad unas 66 000 veces más débil que la nuestra, cayó despacio, rebotó y saltó. No vio polvo, solo rocas desnudas, y dentro de una de ellas diminutos granos de colores.",
+        "pt-BR": "Era aqui que estava o MASCOT naquele dia, uma caixa construída na Alemanha e na França que a Hayabusa2 tinha acabado de soltar. Puxado por uma gravidade cerca de 66 000 vezes mais fraca que a nossa, ele caiu devagar, quicou e saltou. Não viu poeira, só rochas nuas, e dentro de uma delas minúsculos grãos coloridos."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2018-10-03T05:30:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ryugu",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Urashima",
+      "frameKm": 0.7
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The same day, 05:30 UTC: Ryugu has made almost half a turn. Urashima, about 300 m wide (IAU), is its largest crater. The team first called it the Death Star. The names given since come from children’s tales: Urashima is a fisherman invited to the palace of the dragon under the sea, Ryugu.",
+        "fr": "Le même jour, 05:30 UTC : Ryugu a fait presque un demi-tour. Urashima, environ 300 m de large (UAI), est son plus grand cratère. L’équipe l’appelait d’abord l’Étoile de la mort. Les noms donnés depuis viennent de contes pour enfants : Urashima est un pêcheur invité au palais du dragon, sous la mer, Ryugu.",
+        "es": "El mismo día, 05:30 UTC: Ryugu ha dado casi media vuelta. Urashima, de unos 300 m de ancho (UAI), es su mayor cráter. El equipo lo llamaba al principio la Estrella de la Muerte. Los nombres dados después vienen de cuentos infantiles: Urashima es un pescador invitado al palacio del dragón, bajo el mar, Ryugu.",
+        "pt-BR": "No mesmo dia, 05:30 UTC: Ryugu deu quase meia volta. Urashima, com cerca de 300 m de largura (UAI), é sua maior cratera. No início, a equipe a chamava de Estrela da Morte. Os nomes dados depois vêm de contos infantis: Urashima é um pescador convidado ao palácio do dragão, sob o mar, Ryugu."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2019-07-11T01:06:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "ryugu",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "diveTo",
+      "place": "Hayabusa2 TD2",
+      "frameKm": 0.25
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "11 July 2019, 01:06 UTC. In April, Hayabusa2 fired a 2 kg copper projectile at this area, at 2 km/s. It dug a crater 14.5 m wide, about seven times wider than on Earth: the ground hardly holds together. Three months later the spacecraft came down here, close by, to pick up grains thrown up from below the surface.",
+        "fr": "11 juillet 2019, 01:06 UTC. En avril, Hayabusa2 a tiré vers cette zone un projectile de cuivre de 2 kg, à 2 km/s. Il a creusé un cratère de 14,5 m de large, environ sept fois plus large que sur la Terre : le sol tient à peine ensemble. Trois mois plus tard, la sonde est descendue ici, tout près, pour ramasser des grains venus de sous la surface.",
+        "es": "11 de julio de 2019, 01:06 UTC. En abril, Hayabusa2 disparó hacia esta zona un proyectil de cobre de 2 kg, a 2 km/s. Excavó un cráter de 14,5 m de ancho, unas siete veces más ancho que en la Tierra: el suelo apenas se sostiene. Tres meses después, la sonda bajó aquí, muy cerca, para recoger granos llegados de debajo de la superficie.",
+        "pt-BR": "11 de julho de 2019, 01:06 UTC. Em abril, a Hayabusa2 disparou contra esta área um projétil de cobre de 2 kg, a 2 km/s. Ele escavou uma cratera de 14,5 m de largura, cerca de sete vezes mais larga que na Terra: o solo mal se sustenta. Três meses depois, a sonda desceu aqui, bem perto, para recolher grãos vindos de baixo da superfície."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the shape is the one published by the mission, and the map was made by Galaxy from maps published by JAXA in 2026, removing the shadows of the photos. Those photos date from 2018, so the crater of April 2019 is not on it. In December 2020, 5.4 g of Ryugu reached the Earth.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : la forme est celle que la mission a publiée, et la carte a été composée par Galaxy à partir de cartes publiées par la JAXA en 2026, en retirant les ombres des photos. Ces photos datent de 2018 : le cratère d’avril 2019 n’y est donc pas. En décembre 2020, 5,4 g de Ryugu sont arrivés sur la Terre.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: la forma es la que publicó la misión, y el mapa lo compuso Galaxy a partir de mapas publicados por la JAXA en 2026, quitando las sombras de las fotos. Esas fotos son de 2018, así que el cráter de abril de 2019 no aparece en él. En diciembre de 2020, 5,4 g de Ryugu llegaron a la Tierra.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: a forma é a que a missão publicou, e o mapa foi composto pelo Galaxy a partir de mapas publicados pela JAXA em 2026, retirando as sombras das fotos. Essas fotos são de 2018, por isso a cratera de abril de 2019 não aparece nele. Em dezembro de 2020, 5,4 g de Ryugu chegaram à Terra."
+      }
+    }
+  ]
+}

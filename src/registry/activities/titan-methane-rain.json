@@ -1,0 +1,181 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "titan-methane-rain",
+  "title": {
+    "en": "Rivers without water: the rain of Titan",
+    "fr": "Des rivières sans eau : la pluie de Titan",
+    "es": "Ríos sin agua: la lluvia de Titán",
+    "pt-BR": "Rios sem água: a chuva de Titã"
+  },
+  "summary": {
+    "en": "Pupils make rivers in a tray of sand, then find out why, on Titan, the rain is methane and the rocks are water ice.",
+    "fr": "Les élèves font naître des rivières dans un bac de sable, puis cherchent pourquoi, sur Titan, il pleut du méthane sur des rochers de glace.",
+    "es": "Los alumnos hacen nacer ríos en una bandeja de arena y averiguan por qué en Titán llueve metano sobre rocas de hielo.",
+    "pt-BR": "Os alunos criam rios em uma bandeja de areia e descobrem por que, em Titã, chove metano sobre rochas de gelo."
+  },
+  "tour": "titan-by-radar",
+  "ages": {
+    "from": 10,
+    "to": 15
+  },
+  "durationMinutes": 50,
+  "difficulty": "easy",
+  "subjects": [
+    "earthScience",
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Recognise the work of a flowing liquid in a landscape.",
+      "fr": "Reconnaître dans un paysage le travail d’un liquide qui coule.",
+      "es": "Reconocer en un paisaje el trabajo de un líquido que fluye.",
+      "pt-BR": "Reconhecer em uma paisagem o trabalho de um líquido que corre."
+    },
+    {
+      "en": "Understand that a substance is solid, liquid or gas depending on the temperature.",
+      "fr": "Comprendre qu’une matière est solide, liquide ou gazeuse selon la température.",
+      "es": "Comprender que una materia es sólida, líquida o gaseosa según la temperatura.",
+      "pt-BR": "Entender que uma matéria é sólida, líquida ou gasosa conforme a temperatura."
+    },
+    {
+      "en": "Link the cold of a world to its distance from the Sun.",
+      "fr": "Relier le froid d’un monde à sa distance au Soleil.",
+      "es": "Relacionar el frío de un mundo con su distancia al Sol.",
+      "pt-BR": "Relacionar o frio de um mundo com a sua distância do Sol."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A tray, damp sand, a jug of water, a book to tilt the tray.",
+      "fr": "Un bac, du sable humide, une carafe d’eau, un livre pour incliner le bac.",
+      "es": "Una bandeja, arena húmeda, una jarra de agua y un libro para inclinar la bandeja.",
+      "pt-BR": "Uma bandeja, areia úmida, uma jarra de água, um livro para inclinar a bandeja."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "far": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "saturn",
+      "inner": "earth",
+      "decimals": 1
+    },
+    "light": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "saturn",
+      "inner": "earth",
+      "power": 2,
+      "decimals": 0
+    },
+    "fallEarth": {
+      "kind": "gravity",
+      "body": "earth",
+      "quantity": "fallSeconds",
+      "decimals": 1
+    },
+    "fallTitan": {
+      "kind": "gravity",
+      "body": "titan",
+      "quantity": "fallSeconds",
+      "decimals": 1
+    },
+    "weak": {
+      "kind": "gravity",
+      "body": "titan",
+      "quantity": "timesWeakerThanEarth",
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Making a river",
+        "fr": "Faire une rivière",
+        "es": "Hacer un río",
+        "pt-BR": "Fazer um rio"
+      },
+      "teacher": {
+        "en": "Spread the sand in the tray, tilt it with the book and pour the water slowly at the top. Small channels appear, join and end in a fan at the bottom. Then play the tour “Titan by radar, under the haze”, with the link below: Vid Flumina, in the last part, shows the same drawing. According to NASA, the ground of Titan is at about −179 °C. There, the methane of our kitchen gas is a liquid that rains, runs and fills seas.",
+        "fr": "Étalez le sable dans le bac, inclinez-le avec le livre et versez l’eau lentement en haut. De petits chenaux se creusent, se rejoignent et finissent en éventail. Puis jouez la visite « Titan au radar, sous la brume » avec le lien ci-dessous : Vid Flumina, dans la dernière partie, montre le même dessin. D’après la NASA, le sol de Titan est à environ −179 °C. Là-bas, le méthane de notre gaz de cuisine est un liquide qui pleut, coule et remplit des mers.",
+        "es": "Extienda la arena en la bandeja, inclínela con el libro y vierta el agua despacio en la parte alta. Se abren pequeños cauces, se juntan y terminan en abanico. Luego reproduzca la visita «Titán por radar, bajo la bruma» con el enlace de abajo: Vid Flumina, en la última parte, muestra el mismo dibujo. Según la NASA, el suelo de Titán está a unos −179 °C. Allí, el metano de nuestro gas de cocina es un líquido que llueve, corre y llena mares.",
+        "pt-BR": "Espalhe a areia na bandeja, incline-a com o livro e despeje a água devagar na parte alta. Pequenos canais se abrem, se juntam e terminam em leque. Depois reproduza a visita “Titã por radar, sob a névoa” com o link abaixo: Vid Flumina, na última parte, mostra o mesmo desenho. Segundo a NASA, o solo de Titã está a cerca de −179 °C. Lá, o metano do nosso gás natural é um líquido que chove, corre e enche mares."
+      },
+      "steps": [
+        {
+          "en": "Pour the water and draw the channels you see.",
+          "fr": "Versez l’eau et dessinez les chenaux que vous voyez.",
+          "es": "Vierte el agua y dibuja los cauces que ves.",
+          "pt-BR": "Despeje a água e desenhe os canais que você vê."
+        },
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Compare your drawing with Vid Flumina.",
+          "fr": "Comparez votre dessin avec Vid Flumina.",
+          "es": "Compara tu dibujo con Vid Flumina.",
+          "pt-BR": "Compare o seu desenho com Vid Flumina."
+        }
+      ],
+      "questions": [
+        {
+          "id": "cold",
+          "prompt": {
+            "en": "Saturn and its moon Titan are {far} times as far from the Sun as we are. How many times weaker is the sunlight there?",
+            "fr": "Saturne et sa lune Titan sont {far} fois plus loin du Soleil que nous. Combien de fois la lumière du Soleil y est-elle plus faible ?",
+            "es": "Saturno y su luna Titán están {far} veces más lejos del Sol que nosotros. ¿Cuántas veces más débil es allí la luz del Sol?",
+            "pt-BR": "Saturno e sua lua Titã estão {far} vezes mais longe do Sol do que nós. Quantas vezes mais fraca é a luz do Sol lá?"
+          },
+          "answer": {
+            "en": "About {light} times: multiply {far} by itself. With so little heat, water stays frozen as hard as rock, and methane, a gas in our homes, becomes a liquid.",
+            "fr": "Environ {light} fois : on multiplie {far} par lui-même. Avec si peu de chaleur, l’eau reste gelée, dure comme la roche, et le méthane, un gaz chez nous, devient liquide.",
+            "es": "Unas {light} veces: se multiplica {far} por sí mismo. Con tan poco calor, el agua permanece helada, dura como la roca, y el metano, un gas en nuestras casas, se vuelve líquido.",
+            "pt-BR": "Cerca de {light} vezes: multiplica-se {far} por ele mesmo. Com tão pouco calor, a água fica congelada, dura como rocha, e o metano, um gás na nossa casa, vira líquido."
+          },
+          "evidence": [
+            "far",
+            "light"
+          ]
+        },
+        {
+          "id": "stone",
+          "level": "high",
+          "prompt": {
+            "en": "On Earth a pebble takes {fallEarth} s to fall 1 m. And on Titan, where gravity is about {weak} times weaker?",
+            "fr": "Sur Terre, un caillou met {fallEarth} s pour tomber d’un mètre. Et sur Titan, où la pesanteur est environ {weak} fois plus faible ?",
+            "es": "En la Tierra, una piedra tarda {fallEarth} s en caer 1 m. ¿Y en Titán, donde la gravedad es unas {weak} veces más débil?",
+            "pt-BR": "Na Terra, uma pedra leva {fallEarth} s para cair 1 m. E em Titã, onde a gravidade é cerca de {weak} vezes mais fraca?"
+          },
+          "answer": {
+            "en": "About {fallTitan} s. That is for a pebble: a raindrop falls more slowly still, because the thick air of Titan holds it back.",
+            "fr": "Environ {fallTitan} s. C’est le temps d’un caillou : une goutte de pluie tombe plus lentement encore, car l’air épais de Titan la retient.",
+            "es": "Unos {fallTitan} s. Es el tiempo de una piedra: una gota de lluvia cae aún más despacio, porque el aire espeso de Titán la frena.",
+            "pt-BR": "Cerca de {fallTitan} s. É o tempo de uma pedra: uma gota de chuva cai ainda mais devagar, porque o ar espesso de Titã a freia."
+          },
+          "evidence": [
+            "fallEarth",
+            "fallTitan",
+            "weak"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "telescope-orbits",
+  "title": {
+    "en": "How high is a space telescope?",
+    "fr": "À quelle hauteur tourne un télescope spatial ?",
+    "es": "¿A qué altura gira un telescopio espacial?",
+    "pt-BR": "A que altura gira um telescópio espacial?"
+  },
+  "summary": {
+    "en": "Pupils use the distances quoted in a tour to find how long each observatory takes to go round the Earth, with Kepler’s third law.",
+    "fr": "Les élèves partent des distances citées dans une visite et trouvent, avec la troisième loi de Kepler, combien de temps chaque observatoire met à faire le tour de la Terre.",
+    "es": "Los alumnos parten de las distancias citadas en una visita y averiguan, con la tercera ley de Kepler, cuánto tarda cada observatorio en dar la vuelta a la Tierra.",
+    "pt-BR": "Os alunos partem das distâncias citadas em uma visita e descobrem, com a terceira lei de Kepler, quanto tempo cada observatório leva para dar a volta na Terra."
+  },
+  "tour": "earth-observatories",
+  "ages": {
+    "from": 14,
+    "to": 18
+  },
+  "durationMinutes": 50,
+  "difficulty": "hard",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Average the farthest and closest points of a stretched orbit.",
+      "fr": "Faire la moyenne entre le point le plus loin et le point le plus proche d’une orbite allongée.",
+      "es": "Calcular la media entre el punto más lejano y el más cercano de una órbita alargada.",
+      "pt-BR": "Calcular a média entre o ponto mais distante e o mais próximo de uma órbita alongada."
+    },
+    {
+      "en": "Use Kepler’s third law: the cube of the distance follows the square of the time.",
+      "fr": "Se servir de la troisième loi de Kepler : le cube de la distance suit le carré du temps.",
+      "es": "Usar la tercera ley de Kepler: el cubo de la distancia sigue al cuadrado del tiempo.",
+      "pt-BR": "Usar a terceira lei de Kepler: o cubo da distância acompanha o quadrado do tempo."
+    },
+    {
+      "en": "Say why some telescopes must leave the ground.",
+      "fr": "Dire pourquoi certains télescopes doivent quitter le sol.",
+      "es": "Decir por qué algunos telescopios deben salir del suelo.",
+      "pt-BR": "Dizer por que alguns telescópios precisam sair do solo."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "oneDay": {
+      "kind": "orbitRadius",
+      "body": "earth",
+      "periodHours": 24,
+      "roundTo": 100,
+      "decimals": 0
+    },
+    "twoDays": {
+      "kind": "orbitRadius",
+      "body": "earth",
+      "periodHours": 48,
+      "roundTo": 100,
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "One turn a day",
+        "fr": "Un tour par jour",
+        "es": "Una vuelta al día",
+        "pt-BR": "Uma volta por dia"
+      },
+      "teacher": {
+        "en": "Play the tour “Eyes above the air: seven observatories” with the link below. For ISO and XMM-Newton it quotes two distances from the centre of the Earth, the farthest and the closest. Their average is the one that counts in Kepler’s law, however stretched the orbit is. Before starting, ask what our air stops: ultraviolet light, X-rays, much of the infrared. A telescope that wants them has to climb.",
+        "fr": "Jouez la visite « Des yeux au-dessus de l’air : sept observatoires » avec le lien ci-dessous. Pour ISO et XMM-Newton, elle cite deux distances au centre de la Terre, la plus grande et la plus petite. C’est leur moyenne qui compte dans la loi de Kepler, même si l’orbite est très allongée. Avant de commencer, demandez ce que notre air arrête : l’ultraviolet, les rayons X, une grande partie de l’infrarouge. Un télescope qui les cherche doit monter.",
+        "es": "Reproduzca la visita «Ojos por encima del aire: siete observatorios» con el enlace de abajo. Para ISO y XMM-Newton cita dos distancias al centro de la Tierra, la mayor y la menor. Su media es la que cuenta en la ley de Kepler, por muy alargada que sea la órbita. Antes de empezar, pregunte qué detiene nuestro aire: el ultravioleta, los rayos X, gran parte del infrarrojo. Un telescopio que los busca tiene que subir.",
+        "pt-BR": "Reproduza a visita “Olhos acima do ar: sete observatórios” com o link abaixo. Para o ISO e o XMM-Newton, ela cita duas distâncias ao centro da Terra, a maior e a menor. É a média delas que conta na lei de Kepler, por mais alongada que seja a órbita. Antes de começar, pergunte o que o nosso ar barra: o ultravioleta, os raios X, grande parte do infravermelho. Um telescópio que os procura precisa subir."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Note the farthest and closest distances of ISO, then those of XMM-Newton. Work out the average of each pair.",
+          "fr": "Notez la plus grande et la plus petite distance d’ISO, puis celles de XMM-Newton. Calculez la moyenne de chaque paire.",
+          "es": "Anota la mayor y la menor distancia de ISO, y luego las de XMM-Newton. Calcula la media de cada pareja.",
+          "pt-BR": "Anote a maior e a menor distância do ISO, depois as do XMM-Newton. Calcule a média de cada par."
+        }
+      ],
+      "questions": [
+        {
+          "id": "iso",
+          "prompt": {
+            "en": "A satellite that goes round in 24 hours is {oneDay} km from the centre of the Earth on average. How long does ISO take?",
+            "fr": "Un satellite qui fait le tour en 24 heures est en moyenne à {oneDay} km du centre de la Terre. Combien de temps met ISO ?",
+            "es": "Un satélite que da la vuelta en 24 horas está de media a {oneDay} km del centro de la Tierra. ¿Cuánto tarda ISO?",
+            "pt-BR": "Um satélite que dá a volta em 24 horas está em média a {oneDay} km do centro da Terra. Quanto tempo leva o ISO?"
+          },
+          "answer": {
+            "en": "24 hours too: the average of its two distances is also about {oneDay} km. A stretched orbit and a round one with the same average take the same time.",
+            "fr": "24 heures aussi : la moyenne de ses deux distances vaut aussi environ {oneDay} km. Une orbite allongée et une orbite ronde de même moyenne durent le même temps.",
+            "es": "También 24 horas: la media de sus dos distancias también es de unos {oneDay} km. Una órbita alargada y otra redonda con la misma media duran lo mismo.",
+            "pt-BR": "Também 24 horas: a média das suas duas distâncias também é de cerca de {oneDay} km. Uma órbita alongada e uma redonda com a mesma média duram o mesmo tempo."
+          },
+          "evidence": [
+            "oneDay"
+          ]
+        },
+        {
+          "id": "xmm",
+          "level": "high",
+          "prompt": {
+            "en": "XMM-Newton takes 48 hours, twice as long. Is it twice as far on average? Work it out with Kepler’s law, then check with the tour.",
+            "fr": "XMM-Newton met 48 heures, deux fois plus. Est-il en moyenne deux fois plus loin ? Calculez-le avec la loi de Kepler, puis vérifiez avec la visite.",
+            "es": "XMM-Newton tarda 48 horas, el doble. ¿Está de media al doble de distancia? Calcúlalo con la ley de Kepler y compruébalo con la visita.",
+            "pt-BR": "O XMM-Newton leva 48 horas, o dobro. Está em média duas vezes mais longe? Calcule com a lei de Kepler e confira com a visita."
+          },
+          "answer": {
+            "en": "No. Twice the time squared is 4, and the cube root of 4 is about 1.59: {twoDays} km instead of {oneDay}. The two distances quoted in the tour have almost the same average.",
+            "fr": "Non. Deux au carré font 4, et la racine cubique de 4 vaut environ 1,59 : {twoDays} km au lieu de {oneDay}. Les deux distances citées dans la visite ont presque la même moyenne.",
+            "es": "No. Dos al cuadrado son 4, y la raíz cúbica de 4 es aproximadamente 1,59: {twoDays} km en lugar de {oneDay}. Las dos distancias citadas en la visita tienen casi la misma media.",
+            "pt-BR": "Não. Dois ao quadrado são 4, e a raiz cúbica de 4 é cerca de 1,59: {twoDays} km em vez de {oneDay}. As duas distâncias citadas na visita têm quase a mesma média."
+          },
+          "evidence": [
+            "oneDay",
+            "twoDays"
+          ]
+        }
+      ]
+    }
+  ]
+}

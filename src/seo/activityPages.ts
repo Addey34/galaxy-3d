@@ -20,6 +20,7 @@ import {
   evaluateActivityValues,
   fillSlots,
   type EvaluatedValue,
+  type ActivityFact,
 } from '@/core/activityValues';
 import {
   catalogueFactProvenance,
@@ -53,10 +54,14 @@ const ESA_FORMAT_SOURCE = {
 } as const;
 
 /** Le nom de la grandeur lue, dans la ligne de source : un fait ajouté à une activité s'y nomme. */
-const QUANTITY: Record<
-  'axialTilt' | 'orbitPeriodDays' | 'radiusKm' | 'distanceAU',
-  Record<Locale, string>
-> = {
+const QUANTITY: Record<ActivityFact, Record<Locale, string>> = {
+  massKg: { en: 'mass', fr: 'masse', es: 'masa', 'pt-BR': 'massa' },
+  rotationPeriod: {
+    en: 'rotation period',
+    fr: 'période de rotation',
+    es: 'período de rotación',
+    'pt-BR': 'período de rotação',
+  },
   axialTilt: {
     en: 'axial tilt',
     fr: 'inclinaison axiale',
@@ -100,6 +105,14 @@ const HALVED: Record<Locale, string> = {
   fr: ', la moitié du diamètre publié',
   es: ', la mitad del diámetro publicado',
   'pt-BR': ', metade do diâmetro publicado',
+};
+
+/** La masse d'un petit corps ou d'une lune sort de son attraction mesurée, divisée par la constante G. */
+const WEIGHED: Record<Locale, string> = {
+  en: ', derived from its measured pull',
+  fr: ', tirée de son attraction mesurée',
+  es: ', deducida de su atracción medida',
+  'pt-BR': ', deduzida da sua atração medida',
 };
 
 const TEXT = {
@@ -416,11 +429,29 @@ function factLines(
               ]
             : value.kind === 'lightTime'
               ? [{ body: value.body, fact: 'distanceAU' }]
-              : value.kind === 'missionEvent' &&
-                  value.body !== undefined &&
-                  value.quantity !== 'speedKmS'
-                ? [{ body: value.body, fact: 'radiusKm' }]
-                : [];
+              : value.kind === 'gravity'
+                ? [
+                    { body: value.body, fact: 'massKg' },
+                    { body: value.body, fact: 'radiusKm' },
+                    ...(value.quantity === 'timesWeakerThanEarth'
+                      ? ([
+                          { body: 'earth', fact: 'massKg' },
+                          { body: 'earth', fact: 'radiusKm' },
+                        ] as const)
+                      : []),
+                  ]
+                : value.kind === 'spin'
+                  ? [
+                      { body: value.body, fact: 'rotationPeriod' },
+                      { body: value.body, fact: 'orbitPeriodDays' },
+                    ]
+                  : value.kind === 'orbitRadius'
+                    ? [{ body: value.body, fact: 'massKg' }]
+                    : value.kind === 'missionEvent' &&
+                        value.body !== undefined &&
+                        value.quantity !== 'speedKmS'
+                      ? [{ body: value.body, fact: 'radiusKm' }]
+                      : [];
     for (const { body: bodyId, fact } of read) {
       const key = `${bodyId}.${fact}`;
       if (seen.has(key)) continue;
@@ -442,7 +473,9 @@ function factLines(
                 ? ''
                 : fact === 'radiusKm'
                   ? HALVED[locale]
-                  : DERIVED[locale]),
+                  : fact === 'massKg'
+                    ? WEIGHED[locale]
+                    : DERIVED[locale]),
             publisher: source.publisher,
             title: source.title,
             date: longDay(source.accessed, locale),

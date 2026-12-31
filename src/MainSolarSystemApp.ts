@@ -85,6 +85,7 @@ import { EARTH_NAMES_BODY } from './core/earthNames';
 import { SpacecraftOverlay } from './ui/spacecraftOverlay';
 import { createNavigableAnchors } from './ui/navigableAnchors';
 import { spacecraftPlacer } from './core/instrumentPlacement';
+import { activeSatelliteBody } from './core/satellitePhases';
 import { NAVIGABLE_TARGETS } from './config/navigable';
 import { SPACECRAFT_MISSIONS } from './config/spacecraft';
 import { setupBodyPicker } from './ui/bodyPicker';
@@ -767,7 +768,16 @@ function wireChrome(): {
       sceneSystem.scene,
       horizonsEphemeris,
       placeInstrument,
-      () => orbitalMechanics.simulationDate
+      () => orbitalMechanics.simulationDate,
+      (name, date) => {
+        const body = activeSatelliteBody(
+          SPACECRAFT_MISSIONS.find((m) => m.name === name)?.satelliteOf ?? [],
+          date
+        );
+        const target = body && sceneSystem.getBody(body);
+        const helioAU = body && orbitalMechanics.heliocentricAU(body, date);
+        return target && helioAU ? { target, helioAU } : null;
+      }
     );
     cameraSystem.registerTargets(navigableAnchors.targets);
     // Un engin à modèle reçoit ce modèle en enfant de son ancre quand la caméra s'en approche (morceau chargé à la

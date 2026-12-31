@@ -3602,6 +3602,13 @@ jamais aux vues demandées par une visite ou un lien (`viewFromBody`, `viewBesid
 besoin. Garde : `core/viewAngles.test.ts` rejoue l'arrivée pour chaque lune du catalogue, tout le long de son orbite et sous huit
 directions du Soleil, avec le défaut pour témoin.
 
+**Arriver près d'un engin qui tourne autour d'un monde** (2026-12-31). En Explo, la caméra se posait à la même distance de tous les
+engins, 34 millions de kilomètres, et l'orbite de LRO ou de Juno n'y était qu'un point. L'ancre d'un engin (`ui/navigableAnchors.ts`) dit
+maintenant à la caméra l'astre dont il est le satellite à la date de la scène (`CameraTarget.getPrimary`) et une distance d'arrivée de
+`ORBIT_VIEW_SEPARATIONS` fois leur écart (`getArrivalDistance`) : l'astre tient dans l'image, à sa vraie taille. L'Éducatif, un engin en
+croisière et le recul maximal ne changent pas. L'approche d'un modèle 3D (`CraftPresenceController`) suspend cette distance le temps de son
+vol. Aucune taille n'est changée : seule la place de la caméra l'est.
+
 **Une planète est solide pour la caméra qui suit sa lune** (2026-12-26). Le suivi garde un décalage fixe pendant que la lune tourne :
 temps accéléré, la Terre traversait la caméra un dixième du mois, et Saturne plus du tiers de chaque tour de Mimas. À chaque image,
 `outsidePrimary` (`core/viewAngles.ts`) écarte la vue de l'angle qui laisse la caméra à la surface, ou, quand l'horizon mordrait sur la
@@ -7286,6 +7293,13 @@ joue dans la scène est la VISITE que l'activité nomme, ouverte par `?tour=<id>
   lumière ; un sélecteur ambigu lève. `lightTime` part de la distance moyenne au Soleil, et la fiche doit dire l'écart de huit minutes
   avec la Terre. `factRatio` prend une puissance (`power` : 1,5 pour Kepler, 3 pour un volume). La ligne de source nomme alors la
   trajectoire et son jour de lecture. **Chaque thème du menu des visites a son activité** : `activities.test.ts` refuse un thème sans fiche.
+- **Une valeur peut sortir de la masse, de la rotation ou de l'année d'un corps** (2026-12-31, activités `ryugu-weak-gravity`,
+  `titan-methane-rain`, `mercury-long-day`, `telescope-orbits`) : `gravity` (combien de fois la pesanteur est plus faible que celle de la
+  Terre, la vitesse qui suffit pour partir, le temps d'une chute d'un mètre ; corps supposé rond et immobile, et la fiche le dit), `spin`
+  (le temps d'un midi à l'autre et le nombre de tours par année ; un corps qui tourne moins d'une fois par an lève) et `orbitRadius` (la
+  distance moyenne d'un satellite de période donnée, troisième loi de Kepler). `roundTo` arrondit au multiple annoncé, un nombre de cinq
+  chiffres prend ses milliers séparés selon la langue. La visite et sa fiche doivent dire le même nombre : un test compare la pesanteur
+  de Ryugu et les distances d'ISO et de XMM-Newton.
 - **Une valeur peut être le rapport d'un même fait de deux corps, ou un diamètre apparent** (2026-10-28, activités `galileans`, `kuiper`, `eclipse`) : `factRatio` (`fact` parmi `orbitPeriodDays`, `radiusKm`, `distanceAU` ; `outer` / `inner` ; `decimals`) lit le fait dans la fiche de chacun des deux corps (`config/activityFacts.ts::catalogueFactReader`, en jours, km et UA comme le catalogue) et divise ; `angularSize` (`body`, `distanceOf`) donne 2·atan(rayon / distance) en degrés, le rayon lu dans la fiche de `body` et la distance moyenne (le demi-grand axe du NSSDCA) dans celle de `distanceOf`. Jamais une valeur recopiée dans l'activité. Un corps avec lui-même est refusé par le schéma ; un fait absent fait échouer le build. La fiche cite la source de CHAQUE fait lu, et dit « dérivée des éléments orbitaux » quand la valeur est dérivée (période d'une planète naine). La note qui introduit les sources dépend de ce que l'activité cite (`years` : mesures de la scène ; une édition d'imagerie : dates relues ; sinon : faits sourcés des fiches), pas du seul repli.
 
 Gardes : `src/config/activities.test.ts` (chaque valeur évaluée sur tout le domaine, chaque

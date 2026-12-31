@@ -38,7 +38,7 @@ export type LateIndexGroup = readonly [
   near: 0 | 1,
   worlds: readonly (readonly [
     id: string,
-    color: string,
+    color: string | 0,
     name: string,
     others?: Partial<LocalizedText> | 0,
     launchDate?: string | 0,
@@ -94,14 +94,17 @@ export interface JoinedWorlds {
   readonly ephemerides: Readonly<Record<string, HorizonsBodyManifest>>;
 }
 
-const worlds: readonly LateIndexRow[] = groups.flatMap(
+let shade = '';
+/** Tout l'index déplié, arrivés compris. */
+export const worlds: readonly LateIndexRow[] = groups.flatMap(
   ([parent, kind, near, rows]) =>
     rows.map(([id, color, en, others, launchDate, covers, ...phases]) => ({
       id,
       parent,
       kind,
       near: near === 1,
-      color,
+      // `0` : la couleur de la ligne précédente.
+      color: (shade = color || shade),
       displayName: {
         en,
         fr: en,
@@ -180,10 +183,23 @@ const packetOf = ({ id, parent }: LateIndexRow): string =>
   parent !== null && byId.has(parent) ? parent : id;
 
 /** Charge un paquet, en passant par l'étagère de sa famille. */
-async function fetchPacket(id: string): Promise<LatePacket | LateCraftPacket> {
+export async function fetchPacket(
+  id: string
+): Promise<LatePacket | LateCraftPacket> {
   const { parent, kind } = byId.get(id)!;
   const shelf = await shelves[shelfOf(parent, kind === 'spacecraft')]!();
   return (await shelf.default[id]!()).default;
+}
+
+/** Un paquet n'écrit que la fin d'un nom de fichier quand le début est celui de son entrée. */
+export function addEphemerides(
+  into: Record<string, HorizonsBodyManifest>,
+  entries: LatePacket['ephemerides']
+): void {
+  for (const [name, entry] of Object.entries(entries))
+    into[name] = entry.file.startsWith('.')
+      ? { ...entry, file: name + entry.file }
+      : entry;
 }
 
 /**
@@ -207,7 +223,7 @@ export async function joinCatalogue(
     if ('craft' in packet) {
       adoptSpacecraft(spacecraftMission(packet.craft));
       names.push(id);
-      Object.assign(ephemerides, packet.ephemerides);
+      addEphemerides(ephemerides, packet.ephemerides);
       continue;
     }
     // Les particularités d'abord : la rotation adoptée lit le repère de la carte.
@@ -228,7 +244,7 @@ export async function joinCatalogue(
       (LANDING_PAGE_BODIES as Set<string>).add(name);
       names.push(name);
     }
-    Object.assign(ephemerides, packet.ephemerides);
+    addEphemerides(ephemerides, packet.ephemerides);
   }
   return { names, ephemerides };
 }

@@ -1,0 +1,237 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "mercury-long-day",
+  "title": {
+    "en": "The world where a day lasts two years",
+    "fr": "Le monde où un jour dure deux ans",
+    "es": "El mundo donde un día dura dos años",
+    "pt-BR": "O mundo onde um dia dura dois anos"
+  },
+  "summary": {
+    "en": "Pupils walk round a chair to find out why, on Mercury, two years go by between one noon and the next.",
+    "fr": "Les élèves tournent autour d’une chaise pour comprendre pourquoi, sur Mercure, deux années passent entre un midi et le suivant.",
+    "es": "Los alumnos dan vueltas alrededor de una silla para descubrir por qué, en Mercurio, pasan dos años entre un mediodía y el siguiente.",
+    "pt-BR": "Os alunos andam em volta de uma cadeira para descobrir por que, em Mercúrio, passam dois anos entre um meio-dia e o seguinte."
+  },
+  "tour": "mercury-up-close",
+  "ages": {
+    "from": 11,
+    "to": 15
+  },
+  "durationMinutes": 45,
+  "difficulty": "medium",
+  "subjects": [
+    "astronomy",
+    "physics"
+  ],
+  "objectives": [
+    {
+      "en": "Tell apart a turn on itself and a day, from one noon to the next.",
+      "fr": "Distinguer un tour sur soi-même et un jour, d’un midi au suivant.",
+      "es": "Distinguir una vuelta sobre sí mismo y un día, de un mediodía al siguiente.",
+      "pt-BR": "Distinguir uma volta em torno de si mesmo e um dia, de um meio-dia ao seguinte."
+    },
+    {
+      "en": "Use one’s own body as a model.",
+      "fr": "Se servir de son propre corps comme modèle.",
+      "es": "Usar el propio cuerpo como modelo.",
+      "pt-BR": "Usar o próprio corpo como modelo."
+    },
+    {
+      "en": "Understand that light weakens with the square of the distance.",
+      "fr": "Comprendre que la lumière faiblit avec le carré de la distance.",
+      "es": "Comprender que la luz se debilita con el cuadrado de la distancia.",
+      "pt-BR": "Entender que a luz enfraquece com o quadrado da distância."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A chair in an open space.",
+      "fr": "Une chaise dans un espace dégagé.",
+      "es": "Una silla en un espacio despejado.",
+      "pt-BR": "Uma cadeira em um espaço livre."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "turns": {
+      "kind": "spin",
+      "body": "mercury",
+      "quantity": "turnsPerYear",
+      "decimals": 1
+    },
+    "dayDays": {
+      "kind": "spin",
+      "body": "mercury",
+      "quantity": "solarDays",
+      "decimals": 0
+    },
+    "dayYears": {
+      "kind": "spin",
+      "body": "mercury",
+      "quantity": "solarDayYears",
+      "decimals": 0
+    },
+    "earthDay": {
+      "kind": "spin",
+      "body": "earth",
+      "quantity": "solarDayTime",
+      "decimals": 0
+    },
+    "light": {
+      "kind": "factRatio",
+      "fact": "distanceAU",
+      "outer": "earth",
+      "inner": "mercury",
+      "power": 2,
+      "decimals": 1
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Three turns in two years",
+        "fr": "Trois tours en deux ans",
+        "es": "Tres vueltas en dos años",
+        "pt-BR": "Três voltas em dois anos"
+      },
+      "teacher": {
+        "en": "Play the tour “Mercury: a small planet up close” with the link below. The card of Mercury gives two durations: the sidereal rotation (one turn on itself, measured against the stars) and the year. Then play the scene: the chair is the Sun, a pupil is Mercury. The pupil walks once round the chair while turning one and a half times on the spot, in the same direction. At the start they face the chair: it is noon on their nose. Have them say what they see after one lap, then after two.",
+        "fr": "Jouez la visite « Mercure : une petite planète vue de près » avec le lien ci-dessous. La fiche de Mercure donne deux durées : la rotation sidérale (un tour sur elle-même, mesuré par rapport aux étoiles) et l’année. Puis jouez la scène : la chaise est le Soleil, un élève est Mercure. L’élève fait une fois le tour de la chaise en tournant une fois et demie sur lui-même, dans le même sens. Au départ, il fait face à la chaise : il est midi sur son nez. Faites-lui dire ce qu’il voit après un tour, puis après deux.",
+        "es": "Reproduzca la visita «Mercurio: un planeta pequeño visto de cerca» con el enlace de abajo. La ficha de Mercurio da dos duraciones: la rotación sideral (una vuelta sobre sí mismo, medida respecto a las estrellas) y el año. Luego represente la escena: la silla es el Sol y un alumno es Mercurio. El alumno da una vuelta alrededor de la silla girando vez y media sobre sí mismo, en el mismo sentido. Al empezar mira a la silla: es mediodía en su nariz. Pídale que diga qué ve después de una vuelta y después de dos.",
+        "pt-BR": "Reproduza a visita “Mercúrio: um planeta pequeno visto de perto” com o link abaixo. A ficha de Mercúrio dá duas durações: a rotação sideral (uma volta em torno de si mesmo, medida em relação às estrelas) e o ano. Depois encenem: a cadeira é o Sol, um aluno é Mercúrio. O aluno dá uma volta em torno da cadeira girando uma vez e meia sobre si mesmo, no mesmo sentido. No início ele olha para a cadeira: é meio-dia no seu nariz. Peça que diga o que vê depois de uma volta e depois de duas."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Open the card of Mercury and note the lines “Sidereal rotation” and “Year”.",
+          "fr": "Ouvrez la fiche de Mercure et notez les lignes « Rotation sidérale » et « Année ».",
+          "es": "Abre la ficha de Mercurio y anota las líneas «Rotación sideral» y «Año».",
+          "pt-BR": "Abra a ficha de Mercúrio e anote as linhas “Rotação sideral” e “Ano”."
+        },
+        {
+          "en": "Walk round the chair while turning one and a half times on yourself. Stop after each lap: are you facing the chair?",
+          "fr": "Faites le tour de la chaise en tournant une fois et demie sur vous-même. Arrêtez-vous après chaque tour : faites-vous face à la chaise ?",
+          "es": "Da la vuelta a la silla girando vez y media sobre ti mismo. Párate después de cada vuelta: ¿estás de cara a la silla?",
+          "pt-BR": "Dê a volta na cadeira girando uma vez e meia sobre si mesmo. Pare depois de cada volta: você está de frente para a cadeira?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "turns",
+          "prompt": {
+            "en": "How many times does Mercury turn on itself in one of its years?",
+            "fr": "Combien de fois Mercure tourne-t-elle sur elle-même pendant une de ses années ?",
+            "es": "¿Cuántas veces gira Mercurio sobre sí mismo en uno de sus años?",
+            "pt-BR": "Quantas vezes Mercúrio gira sobre si mesmo em um dos seus anos?"
+          },
+          "answer": {
+            "en": "Divide the year by the rotation: {turns} times. That is three turns in two years.",
+            "fr": "On divise l’année par la rotation : {turns} fois. Cela fait trois tours en deux ans.",
+            "es": "Se divide el año entre la rotación: {turns} veces. Son tres vueltas en dos años.",
+            "pt-BR": "Divide-se o ano pela rotação: {turns} vezes. São três voltas em dois anos."
+          },
+          "evidence": [
+            "turns"
+          ]
+        },
+        {
+          "id": "noon",
+          "prompt": {
+            "en": "It is noon at one place on Mercury. How long until the next noon there?",
+            "fr": "Il est midi quelque part sur Mercure. Dans combien de temps sera-t-il de nouveau midi au même endroit ?",
+            "es": "Es mediodía en un lugar de Mercurio. ¿Cuánto falta para el próximo mediodía allí?",
+            "pt-BR": "É meio-dia em um lugar de Mercúrio. Quanto falta para o próximo meio-dia ali?"
+          },
+          "answer": {
+            "en": "{dayDays} Earth days, or {dayYears} years of Mercury. After one lap, the pupil has their back to the chair: it is midnight. Only after the second lap is it noon again.",
+            "fr": "{dayDays} jours terrestres, soit {dayYears} années de Mercure. Après un tour, l’élève tourne le dos à la chaise : il est minuit. Il n’est de nouveau midi qu’après le deuxième tour.",
+            "es": "{dayDays} días terrestres, es decir, {dayYears} años de Mercurio. Después de una vuelta, el alumno da la espalda a la silla: es medianoche. Solo después de la segunda vuelta vuelve a ser mediodía.",
+            "pt-BR": "{dayDays} dias terrestres, ou seja, {dayYears} anos de Mercúrio. Depois de uma volta, o aluno está de costas para a cadeira: é meia-noite. Só depois da segunda volta é meio-dia de novo."
+          },
+          "evidence": [
+            "dayDays",
+            "dayYears"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Discussion",
+        "fr": "Discussion",
+        "es": "Debate",
+        "pt-BR": "Discussão"
+      },
+      "teacher": {
+        "en": "The Earth does the same thing, but so fast that nobody notices: its card gives 23 h 56 min for one turn, not 24 hours. For the light, draw a square on the board: twice as far from a lamp, the same light covers a square twice as wide and twice as high, so four times as large.",
+        "fr": "La Terre fait la même chose, mais si vite que personne ne le remarque : sa fiche donne 23 h 56 min pour un tour, et non 24 heures. Pour la lumière, dessinez un carré au tableau : deux fois plus loin d’une lampe, la même lumière couvre un carré deux fois plus large et deux fois plus haut, donc quatre fois plus grand.",
+        "es": "La Tierra hace lo mismo, pero tan deprisa que nadie se da cuenta: su ficha da 23 h 56 min para una vuelta, y no 24 horas. Para la luz, dibuje un cuadrado en la pizarra: al doble de distancia de una lámpara, la misma luz cubre un cuadrado el doble de ancho y el doble de alto, es decir, cuatro veces mayor.",
+        "pt-BR": "A Terra faz a mesma coisa, mas tão depressa que ninguém percebe: a sua ficha dá 23 h 56 min para uma volta, e não 24 horas. Para a luz, desenhe um quadrado no quadro: duas vezes mais longe de uma lâmpada, a mesma luz cobre um quadrado duas vezes mais largo e duas vezes mais alto, ou seja, quatro vezes maior."
+      },
+      "steps": [
+        {
+          "en": "Discuss in your group, then answer.",
+          "fr": "Discutez en groupe, puis répondez.",
+          "es": "Debatid en grupo y luego responded.",
+          "pt-BR": "Discutam em grupo e depois respondam."
+        }
+      ],
+      "questions": [
+        {
+          "id": "light",
+          "prompt": {
+            "en": "The Earth is 2.6 times as far from the Sun as Mercury. How many times stronger is sunlight on Mercury?",
+            "fr": "La Terre est 2,6 fois plus loin du Soleil que Mercure. Combien de fois la lumière du Soleil est-elle plus forte sur Mercure ?",
+            "es": "La Tierra está 2,6 veces más lejos del Sol que Mercurio. ¿Cuántas veces más fuerte es la luz del Sol en Mercurio?",
+            "pt-BR": "A Terra está 2,6 vezes mais longe do Sol que Mercúrio. Quantas vezes mais forte é a luz do Sol em Mercúrio?"
+          },
+          "answer": {
+            "en": "{light} times: 2.6 multiplied by itself. And each place takes it for almost three months without a break, before a night as long.",
+            "fr": "{light} fois : 2,6 multiplié par lui-même. Et chaque lieu la reçoit pendant près de trois mois sans répit, avant une nuit aussi longue.",
+            "es": "{light} veces: 2,6 multiplicado por sí mismo. Y cada lugar la recibe durante casi tres meses sin descanso, antes de una noche igual de larga.",
+            "pt-BR": "{light} vezes: 2,6 multiplicado por ele mesmo. E cada lugar a recebe durante quase três meses sem descanso, antes de uma noite igualmente longa."
+          },
+          "evidence": [
+            "light"
+          ]
+        },
+        {
+          "id": "earth",
+          "level": "high",
+          "prompt": {
+            "en": "The Earth turns on itself in 23 h 56 min. Why do our days last longer?",
+            "fr": "La Terre tourne sur elle-même en 23 h 56 min. Pourquoi nos journées durent-elles plus longtemps ?",
+            "es": "La Tierra gira sobre sí misma en 23 h 56 min. ¿Por qué nuestros días duran más?",
+            "pt-BR": "A Terra gira sobre si mesma em 23 h 56 min. Por que os nossos dias duram mais?"
+          },
+          "answer": {
+            "en": "During one turn, the Earth has also moved along its path round the Sun. It must turn a little more to face it again: four minutes more, {earthDay} in all.",
+            "fr": "Pendant un tour, la Terre a aussi avancé sur son chemin autour du Soleil. Elle doit tourner encore un peu pour lui faire face : quatre minutes de plus, {earthDay} en tout.",
+            "es": "Durante una vuelta, la Tierra también ha avanzado en su camino alrededor del Sol. Tiene que girar un poco más para volver a mirarlo: cuatro minutos más, {earthDay} en total.",
+            "pt-BR": "Durante uma volta, a Terra também avançou no seu caminho em torno do Sol. Ela precisa girar um pouco mais para voltar a ficar de frente para ele: quatro minutos a mais, {earthDay} ao todo."
+          },
+          "evidence": [
+            "earthDay"
+          ]
+        }
+      ]
+    }
+  ]
+}

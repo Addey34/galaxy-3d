@@ -115,6 +115,13 @@ export function clearOfPrimary(view: {
   return nearest.dot(sun) >= 0.4 ? nearest : asideOf(sun, axis, angle);
 }
 
+/**
+ * La distance d'où regarder un engin pour voir AUSSI l'astre dont il fait le tour, `separation` étant leur écart (2026-12-31). Le demi-champ
+ * d'Explo (55 degrés en tout) couvre 0,52 fois cette distance : à deux fois et demie, l'astre tient dans l'image où qu'il soit autour.
+ * Avant, la caméra arrivait à 34 millions de kilomètres de tout engin, et l'orbite de Juno comme celle de LRO n'y étaient qu'un point.
+ */
+export const ORBIT_VIEW_SEPARATIONS = 2.5;
+
 /** Les coques d'une planète (atmosphère, nuages) dépassent un peu de son globe, et cachent les étoiles du côté de la nuit. */
 const PRIMARY_SKIN = 1.05;
 /** Une lune posée sur sa planète grossie ne laisse pas plus que cette part de leur distance. */
