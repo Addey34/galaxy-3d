@@ -1,9 +1,8 @@
 /**
  * Bascule de mode Éducatif ↔ Exploration (#mode-controls .mode-btn).
  *
- * Lance la transition animée des positions et tailles entre les deux échelles. Le cadrage de la
- * caméra reste inchangé pendant le morph ; la sélection est conservée, mais le suivi automatique
- * est suspendu jusqu'à une nouvelle sélection. Respecte prefers-reduced-motion : bascule
+ * Lance la transition animée des positions et tailles entre les deux échelles. Un monde choisi garde
+ * sa taille à l'écran (`CameraSystem.transitionScaleMode`) ; la vue d'ensemble ne bouge pas. Respecte prefers-reduced-motion : bascule
  * instantanée si l'utilisateur le demande.
  * Le bouton Explo actif déclenche aussi le HUD « Voyage spatial » via `onModeChange`.
  */
@@ -47,23 +46,9 @@ export function setupModeSwitcher(
     onModeChange?.(mode);
   };
   modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.disabled || btn.classList.contains('is-active')) return;
-      const mode = btn.dataset['mode'] === 'explo' ? 'explo' : 'educ';
-      const isExplo = mode === 'explo';
-      modeBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      document.body.classList.toggle('is-explo-mode', isExplo);
-
-      // La caméra conserve son cadrage pendant que seules les positions et tailles morphent.
-      camera.transitionScaleMode(mode);
-      om.setMode(mode, !prefersReducedMotion());
-
-      onModeChange?.(mode);
-    });
+    btn.addEventListener('click', () =>
+      setMode(btn.dataset['mode'] === 'explo' ? 'explo' : 'educ')
+    );
   });
   return {
     setMode,

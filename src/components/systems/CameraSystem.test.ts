@@ -171,6 +171,106 @@ describe('CameraSystem target flights', () => {
     expect(cameraSystem.camera.position.x).toBeCloseTo(45);
     expect(cameraSystem.tweenGroup.getAll()).toHaveLength(0);
   });
+
+  /** Un monde suivi dont le rayon affiché glisse d'une échelle à l'autre, caméra à `radii` de lui. */
+  function morphing(from: 'educ' | 'explo', radii: number) {
+    const sizes = { educ: 2, explo: 0.004 };
+    const body = bodyAt(35);
+    let rendered = sizes[from];
+    const cameraSystem = new CameraSystem();
+    cameraSystem.camera = new THREE.PerspectiveCamera(55);
+    cameraSystem.camera.position.set(35 + radii * rendered, 0, 0);
+    // Les vraies bornes d'OrbitControls : c'est elles qui repoussaient la caméra.
+    const controls = {
+      target: new THREE.Vector3(35, 0, 0),
+      enabled: true,
+      minDistance: 0,
+      maxDistance: 1e6,
+      update: () => {
+        const offset = cameraSystem.camera.position
+          .clone()
+          .sub(controls.target);
+        cameraSystem.camera.position
+          .copy(controls.target)
+          .add(offset.clampLength(controls.minDistance, controls.maxDistance));
+      },
+    };
+    cameraSystem.controls = controls as unknown as CameraSystem['controls'];
+    cameraSystem.renderer = {
+      toneMappingExposure: 1,
+      xr: { isPresenting: false },
+    } as unknown as CameraSystem['renderer'];
+    cameraSystem.tweenGroup = new TweenGroup();
+    Reflect.set(cameraSystem, '_scaleMode', from);
+    Reflect.set(cameraSystem, 'celestialBodies', {
+      mars: {
+        group: body.group,
+        cameraDistance: { educ: 8, explo: 0.016 },
+        renderedRadius: () => rendered,
+        getFrameRadius: (mode: 'educ' | 'explo') => sizes[mode],
+      },
+    });
+    Reflect.set(cameraSystem, 'currentTarget', {
+      name: 'mars',
+      group: body.group,
+      distance: 0,
+    });
+    const to = from === 'educ' ? 'explo' : 'educ';
+    return {
+      cameraSystem,
+      /** Joue le glissement, et rend la distance en rayons à chaque image. */
+      play(steps = 10): number[] {
+        cameraSystem.transitionScaleMode(to);
+        const seen: number[] = [];
+        for (let i = 1; i <= steps; i++) {
+          rendered = sizes[from] + ((sizes[to] - sizes[from]) * i) / steps;
+          body.group.position.x = 35 + i;
+          cameraSystem.update(0);
+          seen.push(
+            cameraSystem.camera.position.distanceTo(body.group.position) /
+              rendered
+          );
+        }
+        return seen;
+      },
+    };
+  }
+
+  it.each(['educ', 'explo'] as const)(
+    'garde la taille du monde suivi à l’écran en quittant %s, à chaque image',
+    (from) => {
+      for (const radii of [1.3, 4, 40])
+        for (const seen of morphing(from, radii).play())
+          expect(seen, `${radii} rayons`).toBeCloseTo(radii, 6);
+      // Sans mouvement (réglage « réduire les animations »), le glissement tient en une image.
+      expect(morphing(from, 4).play(1)[0]).toBeCloseTo(4, 6);
+    }
+  );
+
+  it('finit au cadrage d’arrivée quand le changement de mode interrompt un vol encore loin', () => {
+    const { cameraSystem, play } = morphing('explo', 5_000);
+    Reflect.set(cameraSystem, 'isAnimating', true);
+    const seen = play();
+    // 8 unités pour un rayon de 2 : quatre rayons, et on s'en approche sans à-coup.
+    expect(seen.at(-1)).toBeCloseTo(4, 6);
+    expect([...seen].sort((a, b) => b - a)).toEqual(seen);
+  });
+
+  it('garde un zoom fait pendant le changement de mode', () => {
+    const { cameraSystem, play } = morphing('explo', 4);
+    let frame = 0;
+    const update = cameraSystem.controls.update.bind(cameraSystem.controls);
+    cameraSystem.controls.update = (delta) => {
+      if (++frame === 5) {
+        const { position } = cameraSystem.camera;
+        position.sub(cameraSystem.controls.target).multiplyScalar(2);
+        position.add(cameraSystem.controls.target);
+        cameraSystem.controls.maxDistance = 1e6;
+      }
+      return update(delta);
+    };
+    expect(play().at(-1)).toBeCloseTo(8, 6);
+  });
 });
 it('clamps optical FOV in Educational mode too', () => {
   const cameraSystem = new CameraSystem();

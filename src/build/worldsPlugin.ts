@@ -485,11 +485,15 @@ export function worldsPlugin(root: string) {
         });
       }
       if (/\/src\/config\/gazetteerIndex\.json$/.test(file)) {
-        const data = JSON.parse(code);
+        // Le navigateur ne demande que QUELS corps ont des noms ; source, comptes et poids servent aux pages construites.
+        const { bodies } = JSON.parse(code);
         const { lateIds } = registryNow();
         return JSON.stringify({
-          ...data,
-          bodies: onlyBodies(data.bodies, (body) => !lateIds.has(body)),
+          bodies: Object.fromEntries(
+            Object.keys(bodies)
+              .filter((body) => !lateIds.has(body))
+              .map((body) => [body, 1])
+          ),
         });
       }
       if (/\/src\/config\/factSources[.]snapshot[.]json$/.test(file)) {

@@ -3040,6 +3040,13 @@ répertoire haché et la grille des tuiles DEMANDÉES.
 
 ### La descente regarde l'horizon : une bascule géométrique, et un quadtree de carreaux (lot 48, pas 5)
 
+**Changer de mode garde la taille du monde suivi (lot 33, 2026-12-31).** `CameraSystem.transitionScaleMode` gardait la position en
+unités de scène : un monde grossit jusqu'à mille fois en passant d'Explo à Éduc, et la caméra se retrouvait collée à son sol.
+`_holdFraming` tient désormais la distance en RAYONS AFFICHÉS (`renderedRadius`), image par image, donc un zoom fait pendant le
+glissement est gardé ; un vol interrompu, encore loin, s'achève au cadrage d'arrivée du nouveau mode. Pendant le glissement, les
+bornes de zoom, calculées pour la taille finale, s'effacent devant la distance courante. Sans monde choisi, rien ne bouge ; un engin,
+dont l'ancre n'a pas de rayon affiché, garde l'ancien comportement.
+
 La caméra suivie orbite autour du CENTRE du corps et le regarde. De loin c'est le bon cadrage ;
 près du sol la vue reste verticale, et un relief mesuré vu d'aplomb n'est qu'une carte. Deux
 pièces, chacune pure et testée, et un constat mesuré sur captures au-dessus du massif du
@@ -10923,6 +10930,12 @@ Quatre corrections bornées, une seule branche. Contrat de chacune, ce qui est m
 **Axe B. Capacité.** `e2e/durations.json` est actualisé depuis deux runs complets de 16 shards (47798437537 et 47784895378) : les estimations de `deepUniverse`, `dustRing`, `transitPhase` et `exoplanetPermalink` deviennent des mesures, `tourRegistryEven` passe de 565 à 719 s, `tourExpeditions` de 862 à 670 s. Aucune machine ajoutée, un worker par runner, 16 shards, seuils 24 min (alerte) et 30 min (garde-fou) inchangés. Limite DITE : la normalisation par processeur suppose que la durée suit le processeur ; les visites jouées à leur cadence (`tourRegistry*`) n'y obéissent pas, d'où un shard 7 à 24,4 min sur un processeur rapide pour 21,8 prévus. Le plan ne peut pas le corriger sans un modèle à deux composantes (temps fixe et temps de calcul), non construit ici. Les valeurs avant/après sont dans le rapport du lot.
 
 **Axe C. Le débordement mobile sous la CSP.** `page.addStyleTag` injecte un `<style>`, que `style-src 'self'` refuse : le scénario « en français, à 390 px » de `exoplanetPermalink.spec.ts` échouait contre la production, par la faute du banc. `e2e/injectCss.ts` pose la feuille par le CSSOM (feuille construite, adoptée par le document), que la politique n'interdit pas. `e2e/built-exoplanetOverflowCsp.spec.ts` rejoue le scénario sur le BUILD sous la politique réelle de `firebase.json` (même lecture que `prepare-pages.mjs`), avec trois contrôles contre un faux vert : l'ancien moyen est refusé et la violation signalée, la feuille construite s'applique (espacement calculé 1 px), aucune violation de style. Falsifié : remplacer l'aide par `addStyleTag` fait échouer le test. Aucun `bypassCSP`, aucun `unsafe-inline`. Qualification EN NAVIGATEUR ÉMULÉ ; ce n'est pas un téléphone.
+
+**Les pages générées ont leur machine (lot 33, 2026-12-31).** Elles prenaient la moitié du job `verify`, qui atteignait 22 min
+sur 25 sur un runner lent. Le job `pages` reconstruit le site et les joue EN MÊME TEMPS que `verify`. Tester une autre construction
+que celle publiée serait un trou : la construction étant déterministe (deux constructions, mêmes 12 273 fichiers), chacun des deux jobs
+calcule l'empreinte de tout son `dist-pages`, et `release-gate` refuse la publication si elles diffèrent ou manquent. Une répétition
+occupe donc 20 machines à la fois, la limite de l'offre gratuite.
 
 **Axe D. La publication.** Le déploiement ne part plus du job `verify`. Quatre jobs : `verify` (vérifie, construit, prépare `dist-pages` et le dépose en artefact avec `build-provenance.json`), `e2e-full` (chaque shard dépose son résumé `shard-summary.json`, dérivé du rapport JSON de Playwright), `release-gate` (décide) et `publish` (déploie le dossier téléchargé, vérifie la production). Contrat à jour de la revue CTO du 2026-12-08, § suivant. Le contrôle des fichiers lourds sur leurs origines reste AVANT le dépôt de l'artefact, dans `verify`. Conséquence assumée : la mise en ligne attend désormais les shards (de l'ordre de 25 min après la fin de `verify`) ; un shard rouge ou manquant bloque la publication au lieu de la suivre. SUPERSEDED (2026-12-08) : la première version de ce paragraphe disait que la porte vérifiait `index.html` seul, comparait le plan nominal comme preuve de couverture et bloquait à 27 min comme règle acquise ; rien de cela n'est plus vrai.
 

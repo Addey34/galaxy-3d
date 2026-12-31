@@ -256,17 +256,39 @@ describe('release gate: the decision', () => {
   });
 
   it('refuses unless EVERY required job succeeded (failure, cancelled, skipped, absent)', () => {
-    const ok = { verify: 'success', secrets: 'success', e2e: 'success' };
+    const ok = {
+      verify: 'success',
+      pages: 'success',
+      secrets: 'success',
+      e2e: 'success',
+      tree: 'abc',
+      pagesTree: 'abc',
+    };
     expect(requiredJobs(ok)).toEqual([]);
-    for (const key of ['verify', 'secrets', 'e2e'] as const)
+    for (const key of ['verify', 'pages', 'secrets', 'e2e'] as const)
       for (const result of ['failure', 'cancelled', 'skipped', '', undefined])
         expect(
           requiredJobs({ ...ok, [key]: result }),
           `${key}=${String(result)}`
         ).toHaveLength(1);
     expect(
-      requiredJobs({ verify: undefined, secrets: undefined, e2e: undefined })
-    ).toHaveLength(3);
+      requiredJobs({
+        ...ok,
+        verify: undefined,
+        pages: undefined,
+        secrets: undefined,
+        e2e: undefined,
+      })
+    ).toHaveLength(4);
+    // Le dossier testé n'est pas celui à publier, ou rien ne le prouve : refus, même quand tous les jobs sont verts.
+    for (const trees of [
+      { pagesTree: 'abd' },
+      { pagesTree: '' },
+      { tree: undefined, pagesTree: undefined },
+    ])
+      expect(requiredJobs({ ...ok, ...trees }).join()).toContain(
+        'dossier testé'
+      );
   });
 
   it('keeps ONE envelope (same module, same step name) for ci:health and the gate', () => {
@@ -558,6 +580,10 @@ describe('ci.yml: publishing is a separate job behind the gate', () => {
     const gate = job('release-gate');
     expect(gate).toMatch(/needs:\s*\[[^\]]*secret-scan[^\]]*\]/);
     expect(gate).toContain('needs.secret-scan.result');
+    expect(gate).toMatch(/needs:\s*\[[^\]]*pages[^\]]*\]/);
+    expect(gate).toContain('--pages "${{ needs.pages.result }}"');
+    expect(gate).toContain('--tree "${{ needs.verify.outputs.tree }}"');
+    expect(gate).toContain('--pages-tree "${{ needs.pages.outputs.tree }}"');
     expect(gate).toContain('needs.verify.result');
     expect(gate).toContain('needs.e2e-full.result');
     expect(job('publish')).toContain("needs.release-gate.result == 'success'");

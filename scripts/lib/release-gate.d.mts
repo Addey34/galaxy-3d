@@ -45,6 +45,9 @@ export function decide(
 ): { publish: boolean; blockers: string[]; warnings: string[] };
 export function requiredJobs(results: {
   verify: string | undefined;
+  pages: string | undefined;
+  tree: string | undefined;
+  pagesTree: string | undefined;
   e2e: string | undefined;
   secrets: string | undefined;
   proven?: boolean;

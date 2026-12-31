@@ -5,7 +5,7 @@
  * (journal + `GITHUB_STEP_SUMMARY`) et sort en code 1 si la publication est refusée. Aucun appel réseau ni à
  * `ci:health` : voir `scripts/lib/release-gate.mjs`.
  *
- *   node scripts/check-release-gate.mjs --dir summaries --total 17 --sha <sha> --verify success --secrets success --e2e success
+ *   node scripts/check-release-gate.mjs --dir summaries --total 17 --sha <sha> --verify success --pages success --tree <racine> --pages-tree <racine> --secrets success --e2e success
  *
  * `--proof-run` et `--proof-sha` (vides d'ordinaire) : la répétition du même arbre que `scripts/find-rehearsal.mjs` a acceptée. Les
  * résumés lus sont alors les siens, et les lots de ce run doivent avoir été sautés.
@@ -63,7 +63,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const sha = arg('sha');
   if (!(total >= 1) || !sha) {
     console.error(
-      'usage : --dir <d> --total <N> --sha <sha> --verify <r> --secrets <r> --e2e <r>'
+      'usage : --dir <d> --total <N> --sha <sha> --verify <r> --pages <r> --tree <t> --pages-tree <t> --secrets <r> --e2e <r>'
     );
     process.exit(2);
   }
@@ -74,6 +74,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const jobBlockers = requiredJobs({
     proven,
     verify: arg('verify'),
+    pages: arg('pages'),
+    tree: arg('tree'),
+    pagesTree: arg('pages-tree'),
     secrets: arg('secrets'),
     e2e: arg('e2e'),
   });

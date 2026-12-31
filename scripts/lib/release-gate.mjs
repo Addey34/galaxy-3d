@@ -291,19 +291,35 @@ export function decide(summaries, { sha, total, plan }) {
 /**
  * Les résultats de jobs que le workflow passe au script (`needs.<job>.result`) : seul `success` passe. Avec la preuve d'une répétition
  * du même arbre (`rehearsal-proof.mjs`), les lots de navigateur sont `skipped`, et rien d'autre : la porte lit alors SES résumés.
+ *
+ * `tree` et `pagesTree` : l'empreinte du dossier que `verify` dépose et de celui que `pages` a testé. Différentes, ou absentes, ce
+ * qui a été testé n'est pas prouvé être ce qui serait publié.
  */
-export function requiredJobs({ verify, e2e, secrets, proven = false }) {
+export function requiredJobs({
+  verify,
+  pages,
+  e2e,
+  secrets,
+  tree,
+  pagesTree,
+  proven = false,
+}) {
   const blockers = [];
   const need = (label, result, expected = 'success') => {
     if (result !== expected)
       blockers.push(`job « ${label} » : ${result || 'absent'}`);
   };
   need('Verify and build', verify);
+  need('Generated pages', pages);
   need('Secret scan', secrets);
   need(
     'Browser tests (un seul shard non vert suffit)',
     e2e,
     proven ? 'skipped' : 'success'
   );
+  if (!tree || tree !== pagesTree)
+    blockers.push(
+      `le dossier testé (${pagesTree || 'sans empreinte'}) n'est pas celui à publier (${tree || 'sans empreinte'})`
+    );
   return blockers;
 }

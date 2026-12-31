@@ -107,7 +107,8 @@ describe('la preuve d’une répétition', () => {
 });
 
 describe('la porte, avec et sans preuve', () => {
-  const ok = { verify: 'success', secrets: 'success' };
+  const built = { pages: 'success', tree: 'abc', pagesTree: 'abc' };
+  const ok = { ...built, verify: 'success', secrets: 'success' };
 
   it('exige des lots sautés avec une preuve, joués et verts sans elle', () => {
     expect(requiredJobs({ ...ok, e2e: 'skipped', proven: true })).toEqual([]);
@@ -120,6 +121,7 @@ describe('la porte, avec et sans preuve', () => {
   it('exige toujours le build et la recherche de secrets', () => {
     expect(
       requiredJobs({
+        ...built,
         verify: 'failure',
         secrets: 'skipped',
         e2e: 'skipped',
