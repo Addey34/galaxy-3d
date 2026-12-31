@@ -603,6 +603,49 @@
     }
    ]
   },
+  "camilla": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1868-11-17",
+     "who": "Pogson, N. R.",
+     "where": "Madras",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=107",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "camilla-s1": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": null,
+     "ref": "Storrs et al. (2001), IAUC 7599",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=107",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
+  "camilla-s2": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2016
+     ],
+     "who": null,
+     "ref": "Marsset et al. (2016), IAUC 9282",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=107",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "carme": {
    "claims": [
     {
@@ -2275,6 +2318,19 @@
     }
    ]
   },
+  "kalliope": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "day",
+     "day": "1852-11-16",
+     "who": "Hind, J. R.",
+     "where": "London",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=22",
+     "retrieved": "2026-12-30"
+    }
+   ]
+  },
   "kalyke": {
    "claims": [
     {
@@ -2444,6 +2500,21 @@
      "where": "Xinglong",
      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=11351",
      "retrieved": "2026-12-23"
+    }
+   ]
+  },
+  "linus": {
+   "claims": [
+    {
+     "source": "sbdb",
+     "form": "years",
+     "years": [
+      2001
+     ],
+     "who": null,
+     "ref": "Merline and Menard (2001), IAUC 7703; Margot and Brown (2001), IAUC 7703",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=22",
+     "retrieved": "2026-12-30"
     }
    ]
   },
@@ -4269,6 +4340,13 @@
    "bytes": 93,
    "retrieved": "2026-12-30"
   },
+  "camilla": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=107",
+   "total": 2,
+   "bytes": 226,
+   "retrieved": "2026-12-30"
+  },
   "daphne": {
    "source": "sbdb",
    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=41",
@@ -4366,6 +4444,13 @@
    "total": 115,
    "bytes": 12190,
    "retrieved": "2026-12-23"
+  },
+  "kalliope": {
+   "source": "sbdb",
+   "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=22",
+   "total": 1,
+   "bytes": 170,
+   "retrieved": "2026-12-30"
   },
   "kleopatra": {
    "source": "sbdb",

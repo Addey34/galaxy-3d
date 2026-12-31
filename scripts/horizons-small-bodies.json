@@ -115,6 +115,12 @@
     },
     "gkunhomdima": { "target": "229762;", "expectedName": "g!kun||'homdima", "center": "sun", "splitAtSolutionEpoch": true,
       "stepDays": 64
+    },
+    "kalliope": { "target": "22;", "expectedName": "kalliope", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "camilla": { "target": "107;", "expectedName": "camilla", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 16
     }
   }
 }

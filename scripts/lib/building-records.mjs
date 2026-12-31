@@ -28,6 +28,14 @@ export function heightOf(properties, { field, scale = 1, minus }) {
   return height > 0 ? height : null;
 }
 
+/**
+ * Une hauteur multiple EXACT d'une hauteur d'étage convenue n'a pas été mesurée : c'est un compte d'étages (Buenos Aires, 2,8 m, neuf
+ * immeubles sur dix, alors que la source les dit tous « Fotogrametría »).
+ */
+export const isStoreyCount = (height, storeyM) =>
+  storeyM > 0 &&
+  Math.abs(height / storeyM - Math.round(height / storeyM)) < 1e-6;
+
 /** Vrai si l'objet passe chaque filtre déclaré : `{ champ: [valeurs gardées] }`. */
 export const passes = (properties, keep) =>
   Object.entries(keep ?? {}).every(([field, values]) =>
@@ -59,9 +67,11 @@ export function toRecord(feature, record, bbox) {
   const methode =
     hauteur === null
       ? 'none'
-      : record.height.methodField
-        ? (properties[record.height.methodField] ?? 'unknown')
-        : 'measured';
+      : isStoreyCount(hauteur, record.height.storeyM)
+        ? 'floors'
+        : record.height.methodField
+          ? (properties[record.height.methodField] ?? 'unknown')
+          : 'measured';
   return {
     geometry: feature.geometry,
     properties: { hauteur, methode },

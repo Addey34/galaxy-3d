@@ -1,0 +1,133 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "asteroid-hunters",
+  "title": {
+    "en": "The asteroid hunters: seven finds, from 1845 to 1910",
+    "fr": "Les chasseurs d’astéroïdes : sept trouvailles, de 1845 à 1910",
+    "es": "Los cazadores de asteroides: siete hallazgos, de 1845 a 1910",
+    "pt-BR": "Os caçadores de asteroides: sete achados, de 1845 a 1910"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-31T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "astraea",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Astraea, about 110 km across. In 1807 four asteroids were known, and then nobody found another one for 38 years. Karl Hencke, an amateur who had worked for the post office, went on searching for fifteen years. In December 1845, there it was: the fifth.",
+        "fr": "Astrée, environ 110 km de large. En 1807, on connaissait quatre astéroïdes, puis personne n’en a trouvé d’autre pendant 38 ans. Karl Hencke, un amateur, ancien employé des postes, a continué à chercher pendant quinze ans. En décembre 1845, le voilà : le cinquième.",
+        "es": "Astrea, de unos 110 km de ancho. En 1807 se conocían cuatro asteroides, y después nadie halló otro en 38 años. Karl Hencke, un aficionado que había trabajado en correos, siguió buscando durante quince años. En diciembre de 1845, ahí estaba: el quinto.",
+        "pt-BR": "Astreia, com cerca de 110 km de largura. Em 1807 eram conhecidos quatro asteroides, e depois ninguém achou outro durante 38 anos. Karl Hencke, um amador que tinha trabalhado nos correios, continuou procurando por quinze anos. Em dezembro de 1845, lá estava: o quinto."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "hebe",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Hebe, about 195 km. Hencke found it too, in 1847. For a long time it was believed to be the source of one of the most common kinds of meteorites. Then a very large telescope looked at its craters: they are too small to have supplied them all.",
+        "fr": "Hébé, environ 195 km. C’est encore Hencke qui l’a trouvée, en 1847. On a longtemps cru que l’une des sortes de météorites les plus communes venait d’elle. Puis un très grand télescope a regardé ses cratères : ils sont trop petits pour les avoir toutes fournies.",
+        "es": "Hebe, de unos 195 km. También la halló Hencke, en 1847. Durante mucho tiempo se creyó que de ella venía uno de los tipos de meteoritos más comunes. Después, un telescopio muy grande miró sus cráteres: son demasiado pequeños para haberlos dado todos.",
+        "pt-BR": "Hebe, com cerca de 195 km. Também foi Hencke quem a achou, em 1847. Por muito tempo se acreditou que um dos tipos mais comuns de meteoritos vinha dela. Depois, um telescópio muito grande olhou suas crateras: são pequenas demais para ter fornecido todos eles."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "iris",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Iris, about 220 km, found in London the same year by John Russell Hind. Its rock is pale, so it reflects a lot of sunlight: at its best, a pair of binoculars is enough to see it from a garden. The hunt was on again, and it would not stop.",
+        "fr": "Iris, environ 220 km, trouvée à Londres la même année par John Russell Hind. Sa roche est claire et renvoie beaucoup de lumière : dans ses meilleurs moments, une paire de jumelles suffit pour la voir depuis un jardin. La chasse était relancée, et elle ne s’arrêterait plus.",
+        "es": "Iris, de unos 220 km, hallada en Londres ese mismo año por John Russell Hind. Su roca es clara y refleja mucha luz: en sus mejores momentos, bastan unos prismáticos para verla desde un jardín. La caza volvía a empezar, y ya no pararía.",
+        "pt-BR": "Íris, com cerca de 220 km, achada em Londres no mesmo ano por John Russell Hind. Sua rocha é clara e reflete muita luz: em seus melhores momentos, basta um binóculo para vê-la de um jardim. A caçada tinha recomeçado, e não pararia mais."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "eunomia",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Eunomia, about 270 km, found in Naples in 1851 by Annibale de Gasparis. It is not alone: several thousand smaller bodies travel on orbits like its own. They are pieces torn off it by an old collision. Astronomers call this a family.",
+        "fr": "Eunomie, environ 270 km, trouvée à Naples en 1851 par Annibale de Gasparis. Elle n’est pas seule : plusieurs milliers de corps plus petits suivent des orbites qui ressemblent à la sienne. Ce sont des morceaux arrachés par une ancienne collision. Les astronomes appellent cela une famille.",
+        "es": "Eunomia, de unos 270 km, hallada en Nápoles en 1851 por Annibale de Gasparis. No está sola: varios miles de cuerpos más pequeños siguen órbitas parecidas a la suya. Son trozos arrancados por una antigua colisión. Los astrónomos lo llaman una familia.",
+        "pt-BR": "Eunomia, com cerca de 270 km, achada em Nápoles em 1851 por Annibale de Gasparis. Ela não está sozinha: vários milhares de corpos menores seguem órbitas parecidas com a sua. São pedaços arrancados por uma antiga colisão. Os astrônomos chamam isso de família."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "themis",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Themis, about 200 km, another find by de Gasparis, in 1853. It leads a family too, a very dark one. In 2010, two teams announced that they had seen water ice on its ground, a surprise so close to the Sun.",
+        "fr": "Thémis, environ 200 km, une autre trouvaille de de Gasparis, en 1853. Elle aussi mène une famille, très sombre. En 2010, deux équipes ont annoncé avoir vu de la glace d’eau sur son sol, une surprise si près du Soleil.",
+        "es": "Temis, de unos 200 km, otro hallazgo de De Gasparis, en 1853. También encabeza una familia, muy oscura. En 2010, dos equipos anunciaron que habían visto hielo de agua en su suelo, una sorpresa tan cerca del Sol.",
+        "pt-BR": "Têmis, com cerca de 200 km, outro achado de De Gasparis, em 1853. Ela também lidera uma família, muito escura. Em 2010, duas equipes anunciaram ter visto gelo de água em seu solo, uma surpresa tão perto do Sol."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "europa-asteroid",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Europa, about 320 km wide and dark as coal. Hermann Goldschmidt was a painter; he found it from Paris in 1858. Do not mix it up with Europa, the icy moon of Jupiter, which is ten times wider: the two share a name, nothing else.",
+        "fr": "Europe, environ 320 km de large, sombre comme du charbon. Hermann Goldschmidt était peintre ; il l’a trouvée depuis Paris en 1858. À ne pas confondre avec Europe, la lune glacée de Jupiter, dix fois plus large : elles n’ont en commun que le nom.",
+        "es": "Europa, de unos 320 km de ancho y oscura como el carbón. Hermann Goldschmidt era pintor; la halló desde París en 1858. No hay que confundirla con Europa, la luna helada de Júpiter, diez veces más ancha: solo comparten el nombre.",
+        "pt-BR": "Europa, com cerca de 320 km de largura e escura como carvão. Hermann Goldschmidt era pintor; ele a achou de Paris em 1858. Não a confunda com Europa, a lua gelada de Júpiter, dez vezes mais larga: as duas só têm o nome em comum."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "interamnia",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Interamnia, about 330 km, the fifth largest body in the main belt. It was found late, in 1910, by Vincenzo Cerulli in Teramo, Italy: large as it is, it is dark. It is almost round, like a small dwarf planet, and so light for its size that it must hold a lot of ice.",
+        "fr": "Interamnia, environ 330 km, le cinquième plus gros corps de la ceinture principale. Elle a été trouvée tard, en 1910, par Vincenzo Cerulli, à Teramo, en Italie : elle est grosse, mais sombre. Elle est presque ronde, comme une petite planète naine, et si légère pour sa taille qu’elle doit contenir beaucoup de glace.",
+        "es": "Interamnia, de unos 330 km, el quinto cuerpo más grande del cinturón principal. Se halló tarde, en 1910; la encontró Vincenzo Cerulli en Teramo, Italia: es grande, pero oscura. Es casi redonda, como un pequeño planeta enano, y tan ligera para su tamaño que debe de contener mucho hielo.",
+        "pt-BR": "Interamnia, com cerca de 330 km, o quinto maior corpo do cinturão principal. Foi achada tarde, em 1910, por Vincenzo Cerulli, em Teramo, na Itália: é grande, mas escura. É quase redonda, como um pequeno planeta anão, e tão leve para o seu tamanho que deve conter muito gelo."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the positions come from JPL Horizons, for 31 December 2026. No probe has ever visited these seven worlds. Their shapes were worked out from Earth, from pictures by very large telescopes and from the way their light changes as they turn; their ground is shown in one plain grey, because nobody has mapped it.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les positions viennent de JPL Horizons, pour le 31 décembre 2026. Aucune sonde n’a jamais visité ces sept mondes. Leurs formes ont été retrouvées depuis la Terre, d’après des images de très grands télescopes et la façon dont leur lumière change quand ils tournent ; leur sol est d’un gris uni, parce que personne ne l’a cartographié.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las posiciones vienen de JPL Horizons, para el 31 de diciembre de 2026. Ninguna sonda ha visitado nunca estos siete mundos. Sus formas se dedujeron desde la Tierra, a partir de imágenes de telescopios muy grandes y de cómo cambia su luz al girar; su suelo se muestra de un gris uniforme, porque nadie lo ha cartografiado.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as posições vêm do JPL Horizons, para 31 de dezembro de 2026. Nenhuma sonda jamais visitou estes sete mundos. Suas formas foram deduzidas da Terra, a partir de imagens de telescópios muito grandes e do modo como sua luz muda quando eles giram; seu solo aparece em um cinza uniforme, porque ninguém o mapeou."
+      }
+    }
+  ]
+}

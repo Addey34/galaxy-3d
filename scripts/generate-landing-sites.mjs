@@ -14,6 +14,10 @@
  * InSight et Zhurong, dont le RÉSUMÉ est lu dans Europe PMC (une base ouverte faite pour les programmes ; la page de l'éditeur oppose
  * un contrôle anti-robot, qu'on ne contourne pas).
  *
+ * LES POINTS D'IMPACT DE LA LUNE (lot 16) viennent de la même table, même règle : la photo de LRO (note « d »). Une exception, LCROSS (note
+ * « y ») : son cratère est dans une ombre perpétuelle qu'aucun appareil ne voit, sa position est mesurée par Marshall et al. 2012. Les
+ * autres impacts n'ont qu'une position calculée, parfois à des dizaines de km près : aucun point.
+ *
  * `imageM` est DÉRIVÉ des jeux de tuiles régionaux livrés : la finesse (m par pixel) de celui dont l'inventaire porte la tuile du site au
  * niveau le plus fin, `null` quand seule la base de la planète le montre.
  *
@@ -75,6 +79,30 @@ const MOON_NAMES = {
   'Odysseus (IM-1)': 'Odysseus',
   'Blue Ghost 1': 'Blue Ghost 1',
   'Intuitive Machines 2': 'Athena (IM-2)',
+};
+
+/** Les engins qui se sont écrasés sur la Lune : même table, même usage. */
+const MOON_IMPACTS = {
+  'Ranger 6': 'Ranger 6',
+  'Ranger 7': 'Ranger 7',
+  'Ranger 8': 'Ranger 8',
+  'Ranger 9': 'Ranger 9',
+  'Apollo 13 S-IVB': 'Apollo 13 S-IVB',
+  'Apollo 14 S-IVB': 'Apollo 14 S-IVB',
+  'Apollo 15 S-IVB': 'Apollo 15 S-IVB',
+  'Apollo 16 S-IVB': 'Apollo 16 S-IVB',
+  'Apollo 17 S-IVB': 'Apollo 17 S-IVB',
+  'LCROSS Centaur': 'LCROSS Centaur',
+  'LCROSS spacecraft': 'LCROSS',
+  'GRAIL A': 'GRAIL A',
+  'GRAIL B': 'GRAIL B',
+  LADEE: 'LADEE',
+  Beresheet: 'Beresheet',
+  'Longjiang 2': 'Longjiang-2',
+  Vikram: 'Vikram',
+  'Hakuto-R Mission 1': 'Hakuto-R 1',
+  'Luna 25': 'Luna 25',
+  'Hakuto-R Mission 2': 'Hakuto-R 2',
 };
 
 const epmc = (doi) =>
@@ -206,21 +234,26 @@ export function isoDay(text) {
   return `${match[3]}-${String(month + 1).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
 }
 
-/** Les engins posés de la table du NSSDCA dont la position vient d'une photo de LRO (note « d »). */
-export function moonSites(html) {
+const LANDED = {
+  kind: /^(Crewed Landing|Soft Landing|Lander)$/,
+  names: MOON_NAMES,
+  notes: ['d'],
+};
+const CRASHED = { kind: /^Impact$/, names: MOON_IMPACTS, notes: ['d', 'y'] };
+
+/** Les engins posés, ou écrasés, de la table du NSSDCA dont la position est mesurée (photo de LRO : note « d »). */
+export function moonSites(html, { kind, names, notes } = LANDED) {
   const sites = [];
   for (const row of html.split(/<tr[^>]*>/i)) {
     const cells = row
       .split(/<td[^>]*>/i)
       .map((c) => pageText(c).replaceAll('|', '').trim());
-    const at = cells.findIndex((c) =>
-      /^(Crewed Landing|Soft Landing|Lander)$/.test(c)
-    );
+    const at = cells.findIndex((c) => kind.test(c));
     if (at < 1) continue;
     const source = cells[at - 1];
-    const name = MOON_NAMES[source];
+    const name = names[source];
     const position = /^(-?[\d.]+), (-?[\d.]+)$/.exec(cells[at + 3] ?? '');
-    if (!name || !position || cells[at + 4] !== 'd') {
+    if (!name || !position || !notes.includes(cells[at + 4])) {
       console.log(`Lune : ${source} écarté (note « ${cells[at + 4]} »)`);
       continue;
     }
@@ -232,7 +265,7 @@ export function moonSites(html) {
       source: NSSDCA,
     });
   }
-  const missing = Object.values(MOON_NAMES).filter(
+  const missing = Object.values(names).filter(
     (n) => !sites.some((s) => s.name === n)
   );
   if (missing.length) throw new Error(`NSSDCA : ${missing.join(', ')} absents`);
@@ -306,11 +339,13 @@ export function imageMetres(body, lat, lon) {
   return best;
 }
 
-const bodies = {
-  moon: moonSites(await page(NSSDCA.url)),
-  mars: await marsSites(),
-};
-for (const [body, sites] of Object.entries(bodies)) {
+const table = await page(NSSDCA.url);
+const bodies = { moon: moonSites(table), mars: await marsSites() };
+const impacts = { moon: moonSites(table, CRASHED) };
+for (const [body, sites] of [
+  ...Object.entries(bodies),
+  ...Object.entries(impacts),
+]) {
   sites.sort(
     (a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name)
   );
@@ -322,7 +357,7 @@ for (const [body, sites] of Object.entries(bodies)) {
       .join(', ')}`
   );
 }
-const text = `${JSON.stringify({ generatedBy: 'pnpm landings:generate', bodies }, null, 2)}\n`;
+const text = `${JSON.stringify({ generatedBy: 'pnpm landings:generate', bodies, impacts }, null, 2)}\n`;
 if (check) {
   if (!existsSync(OUT) || readFileSync(OUT, 'utf8') !== text) {
     console.error(

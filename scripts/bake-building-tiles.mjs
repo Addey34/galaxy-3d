@@ -466,9 +466,9 @@ async function readGeoJson(set) {
 
 /** Un shapefile dans un ZIP : dézippé dans le cache, lu et reprojeté par DuckDB pour la seule boîte du jeu. */
 async function readShapefile(set) {
-  const { url, srs, record, minIntervalMs } = set.source;
+  const { url, srs, record, merge, minIntervalMs } = set.source;
   const part = await extracted(
-    `${url}:${JSON.stringify([srs, record, set.bboxLonLat])}`,
+    `${url}:${JSON.stringify([srs, record, set.bboxLonLat, ...(merge ? [merge] : [])])}`,
     minIntervalMs,
     async () => {
       const name = createHash('sha1').update(url).digest('hex').slice(0, 16);
@@ -500,6 +500,13 @@ async function readShapefile(set) {
           `--height=${record.height.field}`,
           `--method=${record.height.methodField}`,
           `--out=${out}`,
+          ...(merge
+            ? [
+                `--merge=${merge.by}`,
+                `--min-area=${merge.minAreaM2}`,
+                `--simplify=${merge.simplifyDeg}`,
+              ]
+            : []),
         ],
         { stdio: 'inherit' }
       );

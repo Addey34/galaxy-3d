@@ -203,7 +203,9 @@
     "achlys": 0.49699,
     "huya": 0.5052,
     "chaos": 0.38578,
-    "leleakuhonua": 0.50327
+    "leleakuhonua": 0.50327,
+    "kalliope": 0.19231,
+    "camilla": 0.19231
   },
   "albedos": {
     "mercury": 0.142,
@@ -407,7 +409,9 @@
     "achlys": 0.097,
     "huya": 0.079,
     "chaos": 0.05,
-    "leleakuhonua": 0.21
+    "leleakuhonua": 0.21,
+    "kalliope": 0.166,
+    "camilla": 0.059
   },
   "rows": [
     {
@@ -3143,6 +3147,36 @@
     },
     {
       "body": "goe-hu",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "kalliope",
+      "rule": "baked",
+      "albedo": 0.166,
+      "gain": 0.19231
+    },
+    {
+      "body": "linus",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "camilla",
+      "rule": "baked",
+      "albedo": 0.059,
+      "gain": 0.19231
+    },
+    {
+      "body": "camilla-s2",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "camilla-s1",
       "rule": "excluded",
       "exclusion": "noColour",
       "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"

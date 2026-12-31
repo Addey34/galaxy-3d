@@ -1,0 +1,149 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-impacts",
+  "title": {
+    "en": "What fell on the Moon, and where",
+    "fr": "Ce qui est tombé sur la Lune, et où",
+    "es": "Lo que cayó en la Luna, y dónde",
+    "pt-BR": "O que caiu na Lua, e onde"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1964-07-31T13:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Ranger 7",
+      "frameKm": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "31 July 1964, 13:00 UTC. In 25 minutes, Ranger 7 will crash here, at 2.62 km/s, and that is its job. It has no legs and no brakes, only six television cameras. In its last 17 minutes it sends 4,308 pictures; the last one shows details of half a metre. This plain was then named Mare Cognitum, the Sea that has become Known.",
+        "fr": "31 juillet 1964, 13:00 UTC. Dans 25 minutes, Ranger 7 va s’écraser ici, à 2,62 km/s, et c’est son travail. Il n’a ni pieds ni freins, seulement six caméras de télévision. Dans ses 17 dernières minutes, il envoie 4 308 images ; la dernière montre des détails d’un demi-mètre. Cette plaine a ensuite reçu le nom de Mare Cognitum, la mer désormais connue.",
+        "es": "31 de julio de 1964, 13:00 UTC. Dentro de 25 minutos, Ranger 7 se estrellará aquí, a 2,62 km/s, y ese es su trabajo. No tiene patas ni frenos, solo seis cámaras de televisión. En sus últimos 17 minutos envía 4 308 imágenes; la última muestra detalles de medio metro. Esta llanura recibió después el nombre de Mare Cognitum, el mar ya conocido.",
+        "pt-BR": "31 de julho de 1964, 13:00 UTC. Daqui a 25 minutos, a Ranger 7 vai se chocar aqui, a 2,62 km/s, e esse é o seu trabalho. Ela não tem pés nem freios, só seis câmeras de televisão. Em seus últimos 17 minutos, envia 4.308 imagens; a última mostra detalhes de meio metro. Esta planície recebeu depois o nome de Mare Cognitum, o mar que ficou conhecido."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1965-03-24T14:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Ranger 9",
+      "frameKm": 0.4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 March 1965, 14:00 UTC. Ranger 9 is falling towards the crater Alphonsus, live on television: for the first time, viewers at home come down towards the Moon with the pictures. In eight minutes it will hit this ground at 2.67 km/s. It dug a hole 14 m wide, which you can look for in this picture, taken 45 years later from orbit.",
+        "fr": "24 mars 1965, 14:00 UTC. Ranger 9 tombe vers le cratère Alphonse, en direct à la télévision : les téléspectateurs descendent vers la Lune avec les images. Dans huit minutes, il touchera ce sol à 2,67 km/s. Il a creusé un trou de 14 m, que vous pouvez chercher sur cette image, prise depuis l’orbite 45 ans plus tard.",
+        "es": "24 de marzo de 1965, 14:00 UTC. Ranger 9 cae hacia el cráter Alphonsus, en directo por televisión: los telespectadores bajan hacia la Luna con las imágenes. Dentro de ocho minutos chocará con este suelo a 2,67 km/s. Excavó un hoyo de 14 m, que puede buscar en esta imagen, tomada desde la órbita 45 años después.",
+        "pt-BR": "24 de março de 1965, 14:00 UTC. A Ranger 9 cai em direção à cratera Alphonsus, ao vivo na televisão: os telespectadores descem para a Lua com as imagens. Daqui a oito minutos, ela vai bater neste solo a 2,67 km/s. Ela cavou um buraco de 14 m, que você pode procurar nesta imagem, tirada da órbita 45 anos depois."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1970-04-21T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Apollo 13 S-IVB",
+      "frameKm": 0.25
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "21 April 1970. The three men of Apollo 13 did not land, but part of their rocket did reach the Moon. On 15 April its empty third stage, 13 tonnes, struck here on purpose at 2.58 km/s, so that the seismometer left by Apollo 12, 135 km away, would feel the shock. The crater is 30 m wide; you can see the rays of soil thrown out. Four more stages followed.",
+        "fr": "21 avril 1970. Les trois hommes d’Apollo 13 ne se sont pas posés, mais un morceau de leur fusée a bien atteint la Lune. Le 15 avril, son troisième étage vide, 13 tonnes, a frappé ici, exprès, à 2,58 km/s, pour que le sismomètre laissé par Apollo 12, à 135 km, ressente le choc. Le cratère a 30 m de large ; on voit les rayons de terre projetée. Quatre autres étages ont suivi.",
+        "es": "21 de abril de 1970. Los tres hombres del Apolo 13 no se posaron, pero una parte de su cohete sí llegó a la Luna. El 15 de abril, su tercera etapa vacía, de 13 toneladas, golpeó aquí a propósito, a 2,58 km/s, para que el sismómetro dejado por el Apolo 12, a 135 km, sintiera el choque. El cráter mide 30 m de ancho; se ven los rayos de tierra lanzada. Siguieron otras cuatro etapas.",
+        "pt-BR": "21 de abril de 1970. Os três homens da Apollo 13 não pousaram, mas uma parte do foguete deles chegou à Lua. Em 15 de abril, seu terceiro estágio vazio, de 13 toneladas, bateu aqui de propósito, a 2,58 km/s, para que o sismômetro deixado pela Apollo 12, a 135 km, sentisse o choque. A cratera tem 30 m de largura; dá para ver os raios de terra lançada. Outros quatro estágios vieram depois."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2019-04-22T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Beresheet",
+      "frameKm": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "22 April 2019. Eleven days ago, Beresheet, the small lander of the Israeli association SpaceIL, was to land gently here, in the Sea of Serenity. It hit the ground. Today NASA’s LRO orbiter passes overhead and finds a dark smudge about 10 m wide. Our general map is too coarse to show it.",
+        "fr": "22 avril 2019. Il y a onze jours, Beresheet, le petit atterrisseur de l’association israélienne SpaceIL, devait se poser en douceur ici, dans la mer de la Sérénité. Il a percuté le sol. Aujourd’hui, l’orbiteur LRO de la NASA passe au-dessus et trouve une tache sombre d’environ 10 m. Notre carte générale est trop grossière pour la montrer.",
+        "es": "22 de abril de 2019. Hace once días, Beresheet, el pequeño módulo de la asociación israelí SpaceIL, debía posarse con suavidad aquí, en el mar de la Serenidad. Se estrelló contra el suelo. Hoy el orbitador LRO de la NASA pasa por encima y encuentra una mancha oscura de unos 10 m. Nuestro mapa general es demasiado grueso para mostrarla.",
+        "pt-BR": "22 de abril de 2019. Há onze dias, a Beresheet, o pequeno módulo da associação israelense SpaceIL, devia pousar suavemente aqui, no Mar da Serenidade. Ela se chocou com o solo. Hoje o orbitador LRO da NASA passa por cima e encontra uma mancha escura de cerca de 10 m. O nosso mapa geral é grosseiro demais para mostrá-la."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2023-08-24T12:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Luna 25",
+      "frameKm": 60
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 August 2023. Luna 25, from Russia, was aiming for a spot near the South Pole. On 19 August it fell here, about 400 km short of it, on the steep inner edge of an older crater. LRO found a new hole there, 10 m wide, that was not on the picture of June 2022. Landing on the Moon is still hard.",
+        "fr": "24 août 2023. Luna 25, partie de Russie, visait un endroit proche du pôle Sud. Le 19 août, elle est tombée ici, à environ 400 km de là, sur le bord intérieur raide d’un cratère plus ancien. LRO y a trouvé un trou nouveau, de 10 m, absent de l’image de juin 2022. Se poser sur la Lune reste difficile.",
+        "es": "24 de agosto de 2023. Luna 25, llegada de Rusia, apuntaba a un lugar cercano al polo sur. El 19 de agosto cayó aquí, a unos 400 km de él, en el borde interior empinado de un cráter más antiguo. LRO halló allí un hoyo nuevo, de 10 m, que no estaba en la imagen de junio de 2022. Posarse en la Luna sigue siendo difícil.",
+        "pt-BR": "24 de agosto de 2023. A Luna 25, vinda da Rússia, mirava um lugar perto do polo sul. Em 19 de agosto, ela caiu aqui, a cerca de 400 km de lá, na borda interna íngreme de uma cratera mais antiga. A LRO achou ali um buraco novo, de 10 m, que não estava na imagem de junho de 2022. Pousar na Lua ainda é difícil."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the places are those where LRO photographed the marks; the speeds are those NASA publishes. The Moon is lit as it was at each moment. The crashes are told, not drawn. The card of the Moon lists all the known impacts whose place has been measured.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les lieux sont ceux où LRO a photographié les traces ; les vitesses sont celles que publie la NASA. La Lune est éclairée comme elle l’était à chaque instant. Les chocs sont racontés, pas dessinés. La fiche de la Lune donne la liste des impacts dont le lieu a été mesuré.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: los lugares son aquellos donde LRO fotografió las huellas; las velocidades son las que publica la NASA. La Luna está iluminada como lo estaba en cada instante. Los choques se cuentan, no se dibujan. La ficha de la Luna da la lista de los impactos cuyo lugar se ha medido.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: os lugares são aqueles onde a LRO fotografou as marcas; as velocidades são as que a NASA publica. A Lua está iluminada como estava em cada instante. Os choques são contados, não desenhados. A ficha da Lua dá a lista dos impactos cujo lugar foi medido."
+      }
+    }
+  ]
+}

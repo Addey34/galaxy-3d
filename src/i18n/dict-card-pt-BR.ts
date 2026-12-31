@@ -512,6 +512,8 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.notable.diving': 'Mergulhando em {place}',
   'bi.notable.sources': 'Fontes',
   'bi.notable.iau': 'Ficha da UAI',
+  'bi.cities.night':
+    'É noite neste lugar na data exibida: só o clarão da cidade ilumina o solo.',
   'bi.notable.night':
     'É noite neste lugar na data exibida: o solo fica escuro.',
   'bi.notable.morning': 'Ir para a próxima manhã aqui',
@@ -524,6 +526,11 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'Aqui a imagem do solo chega a {metres} m por pixel. A faixa da fonte informa a data dela, que não é a do pouso.',
   'bi.landing.noImage':
     'Não há imagem fina neste ponto exato: o que você vê é o mapa geral deste mundo.',
+  'bi.impact.label': 'Pontos de impacto',
+  'bi.impact.hint':
+    'O que caiu na Lua, onde já foi localizado: estágios de foguete lançados de propósito, sondas no fim da missão, pousos que falharam. A LRO fotografou as marcas, menos a da LCROSS, que caiu numa sombra onde nenhuma câmera enxerga. Em ordem de data.',
+  'bi.impact.image':
+    'Aqui a imagem do solo chega a {metres} m por pixel. A faixa da fonte informa a data dela, que não é a do impacto.',
   'bi.landing.position': 'Posição',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marselha',
@@ -561,6 +568,7 @@ export const cardPtBR: Record<CardMessageKey, string> = {
   'bi.cities.name.sanfrancisco-datasf': 'São Francisco',
   'bi.cities.name.boston-bpda': 'Boston',
   'bi.cities.name.toronto-massing': 'Toronto',
+  'bi.cities.name.buenosaires-tejido': 'Buenos Aires',
   'bi.cities.name.melbourne-footprints': 'Melbourne',
   'bi.cities.name.losangeles-overture': 'Los Angeles',
   'bi.cities.name.miami-overture': 'Miami',

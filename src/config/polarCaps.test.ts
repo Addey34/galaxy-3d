@@ -6,7 +6,7 @@ import {
   POLAR_CAPS,
   polarImageUrl,
 } from './polarCaps';
-import { landingSitesOf } from './landingSites';
+import { impactPointsOf, landingSitesOf } from './landingSites';
 import { POLAR_CAP_PRODUCTS, TILESET_PRODUCTS } from '@/registry/products';
 import {
   fromPolarPlane,
@@ -123,7 +123,7 @@ describe('les calottes polaires livrées', () => {
 
   /** La finesse annoncée sur une fiche de site vient des images du globe : sous une calotte, elle serait fausse. */
   it('aucun site d’atterrissage de la Lune n’est sous une calotte', () => {
-    const sites = landingSitesOf('moon');
+    const sites = [...landingSitesOf('moon'), ...impactPointsOf('moon')];
     expect(sites.length).toBeGreaterThan(10);
     for (const cap of POLAR_CAPS.filter((c) => c.body === 'moon')) {
       const { grid } = parsePolarHeights(manifestOf(cap.relief.manifestPath));

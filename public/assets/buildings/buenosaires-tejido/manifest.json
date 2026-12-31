@@ -1,0 +1,181 @@
+{
+  "id": "buenosaires-tejido",
+  "title": "Bâtiments de Buenos Aires, Tejido urbano",
+  "body": "earth",
+  "format": "GXBD",
+  "version": 1,
+  "zoom": 14,
+  "directory": "assets/buildings/buenosaires-tejido/6d38561b97",
+  "source": {
+    "name": "Buenos Aires Data, Tejido urbano",
+    "typeName": "tejido-urbano",
+    "license": "CC BY 2.5 AR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "attribution": "Tejido urbano, Buenos Aires Data, Gobierno de la Ciudad de Buenos Aires, https://data.buenosaires.gob.ar, CC BY 2.5 AR. Processed by Galaxy: parts of one parcel with the same height are merged, remains under 5 square metres are left out. Heights that are a whole number of 2.8 m storeys are read as floor counts, not as measurements.",
+    "readFrom": "2026-12-30",
+    "readTo": "2026-12-30"
+  },
+  "bboxLonLat": [
+    -58.44,
+    -34.64,
+    -58.35,
+    -34.565
+  ],
+  "totals": {
+    "tiles": 23,
+    "bytes": 12104914,
+    "sourceFeatures": 353682,
+    "polygons": 353682,
+    "skippedNonPolygon": 0,
+    "skippedNoFootprint": 0,
+    "verticesAtMarginEdge": 0,
+    "heightAboveRange": 0,
+    "byOrigin": {
+      "absent": 0,
+      "measured": 42781,
+      "interpolated": 0,
+      "derivedFromFloors": 310901,
+      "unspecified": 0
+    }
+  },
+  "tiles": [
+    {
+      "column": 5532,
+      "row": 9870,
+      "buildings": 10773,
+      "bytes": 361103
+    },
+    {
+      "column": 5532,
+      "row": 9871,
+      "buildings": 20635,
+      "bytes": 704217
+    },
+    {
+      "column": 5532,
+      "row": 9872,
+      "buildings": 22729,
+      "bytes": 767175
+    },
+    {
+      "column": 5532,
+      "row": 9873,
+      "buildings": 23912,
+      "bytes": 816288
+    },
+    {
+      "column": 5532,
+      "row": 9874,
+      "buildings": 8354,
+      "bytes": 301874
+    },
+    {
+      "column": 5533,
+      "row": 9870,
+      "buildings": 4983,
+      "bytes": 166553
+    },
+    {
+      "column": 5533,
+      "row": 9871,
+      "buildings": 38353,
+      "bytes": 1272191
+    },
+    {
+      "column": 5533,
+      "row": 9872,
+      "buildings": 32165,
+      "bytes": 1106535
+    },
+    {
+      "column": 5533,
+      "row": 9873,
+      "buildings": 31938,
+      "bytes": 1116142
+    },
+    {
+      "column": 5533,
+      "row": 9874,
+      "buildings": 9535,
+      "bytes": 342401
+    },
+    {
+      "column": 5534,
+      "row": 9870,
+      "buildings": 1821,
+      "bytes": 62383
+    },
+    {
+      "column": 5534,
+      "row": 9871,
+      "buildings": 29748,
+      "bytes": 990772
+    },
+    {
+      "column": 5534,
+      "row": 9872,
+      "buildings": 35447,
+      "bytes": 1198677
+    },
+    {
+      "column": 5534,
+      "row": 9873,
+      "buildings": 27561,
+      "bytes": 971463
+    },
+    {
+      "column": 5534,
+      "row": 9874,
+      "buildings": 6047,
+      "bytes": 218353
+    },
+    {
+      "column": 5535,
+      "row": 9870,
+      "buildings": 117,
+      "bytes": 3527
+    },
+    {
+      "column": 5535,
+      "row": 9871,
+      "buildings": 7393,
+      "bytes": 237123
+    },
+    {
+      "column": 5535,
+      "row": 9872,
+      "buildings": 16346,
+      "bytes": 557350
+    },
+    {
+      "column": 5535,
+      "row": 9873,
+      "buildings": 15390,
+      "bytes": 549634
+    },
+    {
+      "column": 5535,
+      "row": 9874,
+      "buildings": 7807,
+      "bytes": 271349
+    },
+    {
+      "column": 5536,
+      "row": 9872,
+      "buildings": 9,
+      "bytes": 459
+    },
+    {
+      "column": 5536,
+      "row": 9873,
+      "buildings": 1389,
+      "bytes": 46015
+    },
+    {
+      "column": 5536,
+      "row": 9874,
+      "buildings": 1230,
+      "bytes": 43330
+    }
+  ]
+}

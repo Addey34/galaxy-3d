@@ -679,7 +679,9 @@
     "huya": { "command": "38628;", "expect": "huya" },
     "chaos": { "command": "19521;", "expect": "chaos" },
     "leleakuhonua": { "command": "541132;", "expect": "leleakuhonua" },
-    "gkunhomdima": { "command": "229762;", "expect": "g!kun||'homdima" }
+    "gkunhomdima": { "command": "229762;", "expect": "g!kun||'homdima" },
+    "kalliope": { "command": "22;", "expect": "kalliope" },
+    "camilla": { "command": "107;", "expect": "camilla" }
   },
   "centers": {
     "vesta": {

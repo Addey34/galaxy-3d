@@ -2566,6 +2566,775 @@
         }
       ]
     },
+    "linus": {
+      "source": {
+        "url": "https://arxiv.org/abs/0804.1383v1",
+        "table": "table 6",
+        "positions": "https://arxiv.org/abs/0804.1383v1, table 5a",
+        "sha256": "a9b003f61030efa1c66484d50a159cbb93bd3afb18e1de5fe84ebf0b5ec21bc0",
+        "retrieved": "2026-12-29"
+      },
+      "elements": {
+        "semiMajorAxisKm": 1095,
+        "eccentricity": 0,
+        "inclinationDeg": 88.0105,
+        "ascendingNodeDeg": 284.9934,
+        "argPericentreDeg": 290.6864,
+        "meanAnomalyDeg": 4.1419,
+        "epoch": "2001-10-01T11:55:41.000Z",
+        "periodDays": 3.595716
+      },
+      "siderealPeriodDays": 3.5957,
+      "gap": {
+        "from": "2001-08-31",
+        "to": "2006-12-12",
+        "meanKm": 34,
+        "maxKm": 93
+      },
+      "published": [
+        {
+          "at": "2001-08-31T14:32:38.000Z",
+          "eastArcsec": -0.111,
+          "northArcsec": 0.555
+        },
+        {
+          "at": "2001-09-01T13:40:48.000Z",
+          "eastArcsec": 0.234,
+          "northArcsec": 0.072
+        },
+        {
+          "at": "2001-09-07T12:31:41.000Z",
+          "eastArcsec": -0.225,
+          "northArcsec": 0.449
+        },
+        {
+          "at": "2001-09-08T12:11:31.000Z",
+          "eastArcsec": 0.176,
+          "northArcsec": 0.285
+        },
+        {
+          "at": "2001-09-09T10:58:04.000Z",
+          "eastArcsec": 0.149,
+          "northArcsec": -0.525
+        },
+        {
+          "at": "2001-10-03T13:11:01.000Z",
+          "eastArcsec": 0.107,
+          "northArcsec": 0.461
+        },
+        {
+          "at": "2001-10-03T13:23:52.000Z",
+          "eastArcsec": 0.123,
+          "northArcsec": 0.45
+        },
+        {
+          "at": "2001-10-04T09:47:16.000Z",
+          "eastArcsec": 0.147,
+          "northArcsec": -0.489
+        },
+        {
+          "at": "2001-10-04T10:56:08.000Z",
+          "eastArcsec": 0.148,
+          "northArcsec": -0.53
+        },
+        {
+          "at": "2001-10-04T13:10:21.000Z",
+          "eastArcsec": 0.118,
+          "northArcsec": -0.593
+        },
+        {
+          "at": "2001-10-06T10:09:23.000Z",
+          "eastArcsec": -0.109,
+          "northArcsec": 0.631
+        },
+        {
+          "at": "2001-10-06T10:38:26.000Z",
+          "eastArcsec": -0.093,
+          "northArcsec": 0.638
+        },
+        {
+          "at": "2001-10-06T12:50:44.000Z",
+          "eastArcsec": -0.078,
+          "northArcsec": 0.686
+        },
+        {
+          "at": "2001-11-02T07:23:22.000Z",
+          "eastArcsec": 0.145,
+          "northArcsec": -0.685
+        },
+        {
+          "at": "2001-11-02T07:30:25.000Z",
+          "eastArcsec": 0.141,
+          "northArcsec": -0.675
+        },
+        {
+          "at": "2001-11-02T11:33:26.000Z",
+          "eastArcsec": 0.075,
+          "northArcsec": -0.768
+        },
+        {
+          "at": "2001-11-02T11:40:52.000Z",
+          "eastArcsec": 0.074,
+          "northArcsec": -0.77
+        },
+        {
+          "at": "2001-11-03T07:15:36.000Z",
+          "eastArcsec": -0.197,
+          "northArcsec": -0.269
+        },
+        {
+          "at": "2001-11-03T07:19:01.000Z",
+          "eastArcsec": -0.208,
+          "northArcsec": -0.261
+        },
+        {
+          "at": "2001-12-10T06:15:50.000Z",
+          "eastArcsec": -0.151,
+          "northArcsec": 0.874
+        },
+        {
+          "at": "2002-04-02T04:09:15.000Z",
+          "eastArcsec": 0.106,
+          "northArcsec": -0.421
+        },
+        {
+          "at": "2002-12-29T14:12:29.000Z",
+          "eastArcsec": 0.505,
+          "northArcsec": 0.131
+        },
+        {
+          "at": "2002-12-29T16:16:19.000Z",
+          "eastArcsec": 0.493,
+          "northArcsec": 0.215
+        },
+        {
+          "at": "2003-01-14T08:53:59.000Z",
+          "eastArcsec": -0.53,
+          "northArcsec": 0.241
+        },
+        {
+          "at": "2003-01-14T09:00:19.000Z",
+          "eastArcsec": -0.526,
+          "northArcsec": 0.239
+        },
+        {
+          "at": "2003-01-14T09:07:39.000Z",
+          "eastArcsec": -0.53,
+          "northArcsec": 0.232
+        },
+        {
+          "at": "2003-02-14T08:21:57.000Z",
+          "eastArcsec": 0.625,
+          "northArcsec": 0.161
+        },
+        {
+          "at": "2003-07-15T00:58:10.000Z",
+          "eastArcsec": 0.425,
+          "northArcsec": -0.126
+        },
+        {
+          "at": "2003-07-16T00:01:32.000Z",
+          "eastArcsec": 0.105,
+          "northArcsec": 0.438
+        },
+        {
+          "at": "2004-03-03T10:08:26.000Z",
+          "eastArcsec": -0.188,
+          "northArcsec": -0.355
+        },
+        {
+          "at": "2004-03-04T10:13:54.000Z",
+          "eastArcsec": 0.158,
+          "northArcsec": -0.245
+        },
+        {
+          "at": "2004-06-04T09:46:02.000Z",
+          "eastArcsec": -0.34,
+          "northArcsec": -0.04
+        },
+        {
+          "at": "2004-06-05T08:21:22.000Z",
+          "eastArcsec": -0.051,
+          "northArcsec": -0.703
+        },
+        {
+          "at": "2004-06-05T11:07:04.000Z",
+          "eastArcsec": 0.04,
+          "northArcsec": -0.643
+        },
+        {
+          "at": "2004-06-05T12:07:29.000Z",
+          "eastArcsec": 0.031,
+          "northArcsec": -0.697
+        },
+        {
+          "at": "2004-06-05T13:22:58.000Z",
+          "eastArcsec": 0.069,
+          "northArcsec": -0.624
+        },
+        {
+          "at": "2004-06-28T02:20:44.000Z",
+          "eastArcsec": 0.389,
+          "northArcsec": 0.346
+        },
+        {
+          "at": "2004-07-24T04:06:17.000Z",
+          "eastArcsec": -0.103,
+          "northArcsec": 0.492
+        },
+        {
+          "at": "2004-07-25T05:40:48.000Z",
+          "eastArcsec": -0.307,
+          "northArcsec": -0.444
+        },
+        {
+          "at": "2004-07-25T05:47:42.000Z",
+          "eastArcsec": -0.341,
+          "northArcsec": -0.431
+        },
+        {
+          "at": "2004-07-26T01:26:47.000Z",
+          "eastArcsec": 0.154,
+          "northArcsec": -0.44
+        },
+        {
+          "at": "2004-07-26T03:23:10.000Z",
+          "eastArcsec": 0.214,
+          "northArcsec": -0.378
+        },
+        {
+          "at": "2004-07-26T04:51:14.000Z",
+          "eastArcsec": 0.239,
+          "northArcsec": -0.329
+        },
+        {
+          "at": "2004-10-07T00:31:15.000Z",
+          "eastArcsec": 0.15,
+          "northArcsec": 0.347
+        },
+        {
+          "at": "2004-10-07T00:45:10.000Z",
+          "eastArcsec": 0.159,
+          "northArcsec": 0.366
+        },
+        {
+          "at": "2006-12-12T13:41:59.000Z",
+          "eastArcsec": 0.153,
+          "northArcsec": -0.854
+        }
+      ]
+    },
+    "camilla-s1": {
+      "source": {
+        "url": "https://arxiv.org/abs/1803.02722v1",
+        "table": "table 1",
+        "positions": "https://arxiv.org/abs/1803.02722v1, table A.5",
+        "sha256": "fce98c431b38c19161840ba66fd4cc55dd7598493f5236154316b209aaac0143",
+        "retrieved": "2026-12-30"
+      },
+      "elements": {
+        "semiMajorAxisKm": 1247.8,
+        "eccentricity": 0,
+        "inclinationDeg": 37.0769,
+        "ascendingNodeDeg": 162.9463,
+        "argPericentreDeg": 73.6619,
+        "meanAnomalyDeg": 0,
+        "epoch": "2003-07-15T09:38:53.000Z",
+        "periodDays": 3.71234
+      },
+      "siderealPeriodDays": 3.7123,
+      "gap": {
+        "from": "2001-03-01",
+        "to": "2016-08-11",
+        "meanKm": 19,
+        "maxKm": 79
+      },
+      "published": [
+        {
+          "at": "2001-03-01T05:48:13Z",
+          "eastArcsec": -0.573,
+          "northArcsec": -0.084
+        },
+        {
+          "at": "2001-03-01T06:00:12Z",
+          "eastArcsec": -0.565,
+          "northArcsec": -0.07
+        },
+        {
+          "at": "2002-05-08T10:46:01Z",
+          "eastArcsec": 0.472,
+          "northArcsec": -0.189
+        },
+        {
+          "at": "2003-06-06T14:03:06Z",
+          "eastArcsec": 0.402,
+          "northArcsec": -0.214
+        },
+        {
+          "at": "2003-06-06T14:08:23Z",
+          "eastArcsec": 0.406,
+          "northArcsec": -0.213
+        },
+        {
+          "at": "2003-06-06T14:13:30Z",
+          "eastArcsec": 0.402,
+          "northArcsec": -0.218
+        },
+        {
+          "at": "2003-07-15T07:32:50Z",
+          "eastArcsec": -0.54,
+          "northArcsec": 0.216
+        },
+        {
+          "at": "2003-07-15T07:37:26Z",
+          "eastArcsec": -0.536,
+          "northArcsec": 0.222
+        },
+        {
+          "at": "2003-08-14T10:35:08Z",
+          "eastArcsec": -0.183,
+          "northArcsec": 0.227
+        },
+        {
+          "at": "2003-08-15T08:35:22Z",
+          "eastArcsec": 0.554,
+          "northArcsec": -0.062
+        },
+        {
+          "at": "2003-08-15T08:39:27Z",
+          "eastArcsec": 0.55,
+          "northArcsec": -0.066
+        },
+        {
+          "at": "2003-08-17T10:50:08Z",
+          "eastArcsec": -0.568,
+          "northArcsec": 0.146
+        },
+        {
+          "at": "2003-08-17T10:53:39Z",
+          "eastArcsec": -0.567,
+          "northArcsec": 0.144
+        },
+        {
+          "at": "2004-09-01T05:07:38Z",
+          "eastArcsec": 0.504,
+          "northArcsec": -0.164
+        },
+        {
+          "at": "2004-09-01T05:17:22Z",
+          "eastArcsec": 0.51,
+          "northArcsec": -0.165
+        },
+        {
+          "at": "2004-09-01T08:06:43Z",
+          "eastArcsec": 0.576,
+          "northArcsec": -0.169
+        },
+        {
+          "at": "2004-09-03T06:51:57Z",
+          "eastArcsec": -0.623,
+          "northArcsec": 0.166
+        },
+        {
+          "at": "2004-09-05T04:28:20Z",
+          "eastArcsec": 0.624,
+          "northArcsec": -0.163
+        },
+        {
+          "at": "2004-09-08T06:41:20Z",
+          "eastArcsec": 0.211,
+          "northArcsec": -0.12
+        },
+        {
+          "at": "2004-09-11T04:34:26Z",
+          "eastArcsec": -0.539,
+          "northArcsec": 0.087
+        },
+        {
+          "at": "2004-09-13T03:42:52Z",
+          "eastArcsec": 0.47,
+          "northArcsec": -0.075
+        },
+        {
+          "at": "2004-09-13T05:47:28Z",
+          "eastArcsec": 0.386,
+          "northArcsec": -0.046
+        },
+        {
+          "at": "2004-09-14T04:09:30Z",
+          "eastArcsec": -0.5,
+          "northArcsec": 0.153
+        },
+        {
+          "at": "2004-09-15T04:18:34Z",
+          "eastArcsec": -0.321,
+          "northArcsec": 0.035
+        },
+        {
+          "at": "2004-09-15T04:26:56Z",
+          "eastArcsec": -0.315,
+          "northArcsec": 0.036
+        },
+        {
+          "at": "2004-10-07T02:02:03Z",
+          "eastArcsec": -0.54,
+          "northArcsec": 0.123
+        },
+        {
+          "at": "2004-10-08T02:22:38Z",
+          "eastArcsec": 0.356,
+          "northArcsec": -0.106
+        },
+        {
+          "at": "2004-10-08T04:47:21Z",
+          "eastArcsec": 0.435,
+          "northArcsec": -0.125
+        },
+        {
+          "at": "2004-10-20T00:39:22Z",
+          "eastArcsec": 0.553,
+          "northArcsec": -0.136
+        },
+        {
+          "at": "2004-11-02T07:36:13Z",
+          "eastArcsec": -0.344,
+          "northArcsec": 0.088
+        },
+        {
+          "at": "2004-11-02T07:38:36Z",
+          "eastArcsec": -0.34,
+          "northArcsec": 0.09
+        },
+        {
+          "at": "2004-11-05T08:09:18Z",
+          "eastArcsec": -0.538,
+          "northArcsec": 0.138
+        },
+        {
+          "at": "2005-12-21T09:05:51Z",
+          "eastArcsec": 0.684,
+          "northArcsec": 0
+        },
+        {
+          "at": "2006-01-01T10:17:12Z",
+          "eastArcsec": 0.651,
+          "northArcsec": -0.035
+        },
+        {
+          "at": "2006-01-09T05:20:11Z",
+          "eastArcsec": 0.557,
+          "northArcsec": 0.116
+        },
+        {
+          "at": "2006-01-16T05:16:51Z",
+          "eastArcsec": 0.619,
+          "northArcsec": -0.017
+        },
+        {
+          "at": "2009-06-07T10:29:14Z",
+          "eastArcsec": 0.51,
+          "northArcsec": 0.054
+        },
+        {
+          "at": "2009-06-07T10:32:18Z",
+          "eastArcsec": 0.511,
+          "northArcsec": 0.055
+        },
+        {
+          "at": "2009-06-07T10:54:08Z",
+          "eastArcsec": 0.516,
+          "northArcsec": 0.055
+        },
+        {
+          "at": "2009-06-07T11:23:04Z",
+          "eastArcsec": 0.53,
+          "northArcsec": 0.044
+        },
+        {
+          "at": "2009-06-07T11:25:56Z",
+          "eastArcsec": 0.53,
+          "northArcsec": 0.039
+        },
+        {
+          "at": "2009-08-16T06:47:02Z",
+          "eastArcsec": -0.036,
+          "northArcsec": 0.239
+        },
+        {
+          "at": "2010-08-15T08:07:02Z",
+          "eastArcsec": -0.421,
+          "northArcsec": 0.182
+        },
+        {
+          "at": "2010-08-15T08:16:53Z",
+          "eastArcsec": -0.412,
+          "northArcsec": 0.181
+        },
+        {
+          "at": "2010-08-28T08:49:11Z",
+          "eastArcsec": 0.379,
+          "northArcsec": -0.189
+        },
+        {
+          "at": "2010-08-28T08:54:01Z",
+          "eastArcsec": 0.378,
+          "northArcsec": -0.186
+        },
+        {
+          "at": "2010-09-02T06:45:32Z",
+          "eastArcsec": -0.588,
+          "northArcsec": 0.157
+        },
+        {
+          "at": "2010-10-31T05:58:48Z",
+          "eastArcsec": -0.271,
+          "northArcsec": -0.008
+        },
+        {
+          "at": "2010-10-31T06:03:23Z",
+          "eastArcsec": -0.29,
+          "northArcsec": -0.002
+        },
+        {
+          "at": "2011-09-27T05:04:41Z",
+          "eastArcsec": -0.287,
+          "northArcsec": 0.236
+        },
+        {
+          "at": "2011-09-29T05:21:18Z",
+          "eastArcsec": 0.44,
+          "northArcsec": -0.217
+        },
+        {
+          "at": "2011-11-08T03:21:35Z",
+          "eastArcsec": -0.438,
+          "northArcsec": -0.061
+        },
+        {
+          "at": "2011-11-10T01:22:04Z",
+          "eastArcsec": 0.386,
+          "northArcsec": 0.093
+        },
+        {
+          "at": "2015-05-29T04:38:46Z",
+          "eastArcsec": -0.188,
+          "northArcsec": 0.24
+        },
+        {
+          "at": "2015-05-29T04:38:46Z",
+          "eastArcsec": -0.184,
+          "northArcsec": 0.237
+        },
+        {
+          "at": "2015-05-29T04:51:27Z",
+          "eastArcsec": -0.176,
+          "northArcsec": 0.239
+        },
+        {
+          "at": "2015-05-29T04:51:27Z",
+          "eastArcsec": -0.18,
+          "northArcsec": 0.241
+        },
+        {
+          "at": "2015-05-29T05:07:36Z",
+          "eastArcsec": -0.166,
+          "northArcsec": 0.245
+        },
+        {
+          "at": "2015-05-29T05:07:36Z",
+          "eastArcsec": -0.164,
+          "northArcsec": 0.241
+        },
+        {
+          "at": "2015-05-29T05:15:13Z",
+          "eastArcsec": -0.157,
+          "northArcsec": 0.242
+        },
+        {
+          "at": "2015-05-29T05:15:13Z",
+          "eastArcsec": -0.158,
+          "northArcsec": 0.245
+        },
+        {
+          "at": "2015-05-29T05:25:55Z",
+          "eastArcsec": -0.152,
+          "northArcsec": 0.245
+        },
+        {
+          "at": "2015-05-29T05:28:59Z",
+          "eastArcsec": -0.148,
+          "northArcsec": 0.243
+        },
+        {
+          "at": "2015-05-29T05:28:59Z",
+          "eastArcsec": -0.15,
+          "northArcsec": 0.247
+        },
+        {
+          "at": "2015-05-29T05:32:04Z",
+          "eastArcsec": -0.148,
+          "northArcsec": 0.245
+        },
+        {
+          "at": "2015-05-29T05:32:04Z",
+          "eastArcsec": -0.146,
+          "northArcsec": 0.243
+        },
+        {
+          "at": "2016-07-02T08:47:22Z",
+          "eastArcsec": -0.279,
+          "northArcsec": -0.09
+        },
+        {
+          "at": "2016-07-12T05:04:19Z",
+          "eastArcsec": 0.601,
+          "northArcsec": -0.129
+        },
+        {
+          "at": "2016-07-12T05:11:41Z",
+          "eastArcsec": 0.601,
+          "northArcsec": -0.13
+        },
+        {
+          "at": "2016-07-12T05:19:03Z",
+          "eastArcsec": 0.601,
+          "northArcsec": -0.129
+        },
+        {
+          "at": "2016-07-28T05:50:56Z",
+          "eastArcsec": -0.208,
+          "northArcsec": -0.138
+        },
+        {
+          "at": "2016-07-28T05:57:12Z",
+          "eastArcsec": -0.212,
+          "northArcsec": -0.137
+        },
+        {
+          "at": "2016-07-28T06:03:30Z",
+          "eastArcsec": -0.216,
+          "northArcsec": -0.135
+        },
+        {
+          "at": "2016-07-30T01:37:12Z",
+          "eastArcsec": 0.192,
+          "northArcsec": 0.141
+        },
+        {
+          "at": "2016-07-30T01:44:17Z",
+          "eastArcsec": 0.194,
+          "northArcsec": 0.135
+        },
+        {
+          "at": "2016-07-30T01:51:22Z",
+          "eastArcsec": 0.199,
+          "northArcsec": 0.135
+        },
+        {
+          "at": "2016-08-11T00:18:43Z",
+          "eastArcsec": 0.579,
+          "northArcsec": -0.159
+        },
+        {
+          "at": "2016-08-11T02:41:34Z",
+          "eastArcsec": 0.559,
+          "northArcsec": -0.189
+        },
+        {
+          "at": "2016-08-11T02:48:41Z",
+          "eastArcsec": 0.56,
+          "northArcsec": -0.189
+        },
+        {
+          "at": "2016-08-11T02:55:50Z",
+          "eastArcsec": 0.556,
+          "northArcsec": -0.194
+        }
+      ]
+    },
+    "camilla-s2": {
+      "source": {
+        "url": "https://arxiv.org/abs/1803.02722v1",
+        "table": "table 1",
+        "positions": "https://arxiv.org/abs/1803.02722v1, table A.6",
+        "sha256": "fce98c431b38c19161840ba66fd4cc55dd7598493f5236154316b209aaac0143",
+        "retrieved": "2026-12-30"
+      },
+      "elements": {
+        "semiMajorAxisKm": 643.8,
+        "eccentricity": 0.18,
+        "inclinationDeg": 47.8054,
+        "ascendingNodeDeg": 205.1224,
+        "argPericentreDeg": 219.5151,
+        "meanAnomalyDeg": 340.1827,
+        "epoch": "2003-07-14T19:34:53.000Z",
+        "periodDays": 1.375929
+      },
+      "siderealPeriodDays": 1.3759,
+      "gap": {
+        "from": "2015-05-29",
+        "to": "2016-07-30",
+        "meanKm": 15,
+        "maxKm": 30
+      },
+      "published": [
+        {
+          "at": "2015-05-29T04:38:46Z",
+          "eastArcsec": 0.087,
+          "northArcsec": 0.14
+        },
+        {
+          "at": "2015-05-29T04:51:27Z",
+          "eastArcsec": 0.102,
+          "northArcsec": 0.141
+        },
+        {
+          "at": "2015-05-29T05:07:36Z",
+          "eastArcsec": 0.111,
+          "northArcsec": 0.137
+        },
+        {
+          "at": "2015-05-29T05:15:13Z",
+          "eastArcsec": 0.121,
+          "northArcsec": 0.142
+        },
+        {
+          "at": "2015-05-29T05:32:04Z",
+          "eastArcsec": 0.135,
+          "northArcsec": 0.136
+        },
+        {
+          "at": "2016-07-12T05:04:19Z",
+          "eastArcsec": -0.271,
+          "northArcsec": 0.115
+        },
+        {
+          "at": "2016-07-12T05:11:41Z",
+          "eastArcsec": -0.275,
+          "northArcsec": 0.113
+        },
+        {
+          "at": "2016-07-12T05:19:03Z",
+          "eastArcsec": -0.272,
+          "northArcsec": 0.119
+        },
+        {
+          "at": "2016-07-30T01:37:12Z",
+          "eastArcsec": -0.295,
+          "northArcsec": 0.104
+        },
+        {
+          "at": "2016-07-30T01:44:17Z",
+          "eastArcsec": -0.295,
+          "northArcsec": 0.103
+        },
+        {
+          "at": "2016-07-30T01:51:22Z",
+          "eastArcsec": -0.288,
+          "northArcsec": 0.102
+        }
+      ]
+    },
     "ilmare": {
       "source": {
         "url": "https://arxiv.org/abs/2605.28636v1",

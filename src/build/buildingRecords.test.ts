@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   featureOfLine,
   heightOf,
+  isStoreyCount,
   linesOf,
   meshCodes,
   numberOf,
@@ -67,6 +68,14 @@ describe('la lecture des jeux officiels de bâtiments', () => {
     });
     expect(read({ type: 'pont', h: 8 })).toBeNull();
     expect(read({ type: 'maison', h: 8 }, 50)).toBeNull();
+  });
+
+  it('lit un multiple exact d’une hauteur d’étage comme un compte, pas une mesure', () => {
+    // 11.2 et 19.6 tels que la source les écrit, au dernier chiffre d'un double près.
+    expect(isStoreyCount(11.199999999999999, 2.8)).toBe(true);
+    expect(isStoreyCount(19.600000000000001, 2.8)).toBe(true);
+    expect(isStoreyCount(3.5, 2.8)).toBe(false);
+    expect(isStoreyCount(5.6, undefined)).toBe(false);
   });
 
   it('nomme les mailles japonaises : la gare de Tokyo est dans la 53394611', () => {

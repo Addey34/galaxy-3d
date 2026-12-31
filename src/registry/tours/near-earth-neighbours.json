@@ -1,0 +1,150 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "near-earth-neighbours",
+  "title": {
+    "en": "Our asteroid neighbours, from Apollo to 2024 YR4",
+    "fr": "Nos voisins les astéroïdes, d’Apollon à 2024 YR4",
+    "es": "Nuestros vecinos asteroides, de Apolo a 2024 YR4",
+    "pt-BR": "Nossos vizinhos asteroides, de Apolo a 2024 YR4"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1932-05-15T04:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "apollo",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "15 May 1932. Apollo, 1.5 km wide, passes 11.2 million km from Earth. It was found a few weeks ago, and it is a surprise: the first asteroid known to cross our orbit. It will then be lost until 1973. The asteroids that cross our path on a wider orbit than ours are named after it.",
+        "fr": "15 mai 1932. Apollon, 1,5 km de large, passe à 11,2 millions de km de la Terre. On l’a trouvé il y a quelques semaines, et c’est une surprise : le premier astéroïde connu à croiser notre orbite. Il sera ensuite perdu jusqu’en 1973. Les astéroïdes qui croisent notre route sur une orbite plus large que la nôtre portent son nom.",
+        "es": "15 de mayo de 1932. Apolo, de 1,5 km de ancho, pasa a 11,2 millones de km de la Tierra. Lo hallaron hace unas semanas, y es una sorpresa: el primer asteroide conocido que cruza nuestra órbita. Después estará perdido hasta 1973. Los asteroides que cruzan nuestro camino en una órbita más amplia que la nuestra llevan su nombre.",
+        "pt-BR": "15 de maio de 1932. Apolo, com 1,5 km de largura, passa a 11,2 milhões de km da Terra. Ele foi achado há poucas semanas, e é uma surpresa: o primeiro asteroide conhecido a cruzar a nossa órbita. Depois ficará perdido até 1973. Os asteroides que cruzam o nosso caminho em uma órbita mais larga do que a nossa levam o seu nome."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1968-06-14T20:38:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "icarus",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "14 June 1968, 20:38 UTC. Icarus, about 1 km wide, is 6.36 million km from Earth. Radio waves are sent towards it, and an echo comes back: it is the first asteroid ever caught by radar. Six weeks earlier it was skimming the Sun, at less than a fifth of our distance. Hence its name.",
+        "fr": "14 juin 1968, 20:38 UTC. Icare, environ 1 km de large, est à 6,36 millions de km de la Terre. On lui envoie des ondes radio, et un écho revient : c’est le premier astéroïde jamais capté au radar. Six semaines plus tôt, il frôlait le Soleil, à moins d’un cinquième de notre distance. D’où son nom.",
+        "es": "14 de junio de 1968, 20:38 UTC. Ícaro, de alrededor de 1 km de ancho, está a 6,36 millones de km de la Tierra. Se le envían ondas de radio, y vuelve un eco: es el primer asteroide captado por radar. Seis semanas antes rozaba el Sol, a menos de un quinto de nuestra distancia. De ahí su nombre.",
+        "pt-BR": "14 de junho de 1968, 20:38 UTC. Ícaro, com cerca de 1 km de largura, está a 6,36 milhões de km da Terra. Ondas de rádio são enviadas até ele, e um eco volta: é o primeiro asteroide já captado por radar. Seis semanas antes, ele passava rente ao Sol, a menos de um quinto da nossa distância. Daí o seu nome."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "1986-10-10T00:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "cruithne",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "October 1986. Duncan Waldron has just found Cruithne, about 2 km wide, in Australia. It has been called the second moon of the Earth. It is not: it goes around the Sun, but its year lasts 364 days, almost exactly ours. Seen from here, it seems to follow us along a path shaped like a bean.",
+        "fr": "Octobre 1986. Duncan Waldron vient de trouver Cruithne, environ 2 km de large, en Australie. On l’a appelé la deuxième lune de la Terre. Ce n’en est pas une : il tourne autour du Soleil, mais son année dure 364 jours, presque exactement la nôtre. Vu d’ici, il semble nous suivre sur un chemin en forme de haricot.",
+        "es": "Octubre de 1986. Duncan Waldron acaba de hallar Cruithne, de unos 2 km de ancho, en Australia. Se lo ha llamado la segunda luna de la Tierra. No lo es: gira alrededor del Sol, pero su año dura 364 días, casi exactamente el nuestro. Visto desde aquí, parece seguirnos por un camino con forma de judía.",
+        "pt-BR": "Outubro de 1986. Duncan Waldron acaba de achar Cruithne, com cerca de 2 km de largura, na Austrália. Já o chamaram de segunda lua da Terra. Não é: ele gira em torno do Sol, mas o seu ano dura 364 dias, quase exatamente o nosso. Visto daqui, ele parece nos seguir por um caminho em forma de feijão."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2003-05-20T16:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "golevka",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "20 May 2003. Golevka, 530 m wide, is 13.8 million km away. Radar finds it 15 km from where gravity alone would have put it. What pushed it? Sunlight: the ground warms up by day, gives the heat back later, and each time that pushes a little. The effect had long been predicted; here, for the first time, it is measured.",
+        "fr": "20 mai 2003. Golevka, 530 m de large, est à 13,8 millions de km. Le radar le trouve à 15 km de la place que la gravité seule lui aurait donnée. Qui l’a poussé ? La lumière du Soleil : le sol se réchauffe le jour, rend sa chaleur plus tard, et cela pousse un peu à chaque fois. L’effet était prévu depuis longtemps ; ici, pour la première fois, on le mesure.",
+        "es": "20 de mayo de 2003. Golevka, de 530 m de ancho, está a 13,8 millones de km. El radar lo halla a 15 km del lugar que le habría dado la gravedad por sí sola. ¿Quién lo empujó? La luz del Sol: el suelo se calienta de día, devuelve el calor más tarde, y eso empuja un poco cada vez. El efecto estaba previsto desde hacía mucho; aquí, por primera vez, se mide.",
+        "pt-BR": "20 de maio de 2003. Golevka, com 530 m de largura, está a 13,8 milhões de km. O radar o encontra a 15 km do lugar que só a gravidade lhe daria. Quem o empurrou? A luz do Sol: o solo se aquece de dia, devolve o calor mais tarde, e isso empurra um pouco a cada vez. O efeito estava previsto havia muito tempo; aqui, pela primeira vez, ele é medido."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2019-05-25T23:00:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moshup",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "25 May 2019, 23:00 UTC. Moshup, 1.3 km wide, passes 5.2 million km away. Look at its waist: it is a spinning top. It turns so fast, in less than three hours, that pebbles barely stay on the ground at its equator. A small moon, Squannit, goes around it; Galaxy does not draw it.",
+        "fr": "25 mai 2019, 23:00 UTC. Moshup, 1,3 km de large, passe à 5,2 millions de km. Regardez sa taille : c’est une toupie. Il tourne si vite, en moins de trois heures, qu’à son équateur les cailloux tiennent à peine au sol. Une petite lune, Squannit, en fait le tour ; Galaxy ne la dessine pas.",
+        "es": "25 de mayo de 2019, 23:00 UTC. Moshup, de 1,3 km de ancho, pasa a 5,2 millones de km. Mire su cintura: es una peonza. Gira tan rápido, en menos de tres horas, que en su ecuador las piedras apenas se sostienen en el suelo. Una pequeña luna, Squannit, da vueltas a su alrededor; Galaxy no la dibuja.",
+        "pt-BR": "25 de maio de 2019, 23:00 UTC. Moshup, com 1,3 km de largura, passa a 5,2 milhões de km. Olhe a sua cintura: é um pião. Ele gira tão rápido, em menos de três horas, que no seu equador as pedras mal ficam no chão. Uma pequena lua, Squannit, dá voltas em torno dele; o Galaxy não a desenha."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2032-12-22T14:58:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "from": "2024-yr4",
+      "distanceRadii": 13.8
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "22 December 2032, 14:58 UTC. This is the Moon seen from 2024 YR4, a rock 60 m wide. For a few days in February 2025, it had about a 3 % chance of hitting the Earth on this date. Better measurements ruled that out, and in 2026 the James Webb telescope showed that it will miss the Moon too. On the computed path, it passes about 24,000 km from its centre.",
+        "fr": "22 décembre 2032, 14:58 UTC. Voici la Lune vue depuis 2024 YR4, un rocher de 60 m. Pendant quelques jours de février 2025, il a eu environ 3 % de chances de frapper la Terre à cette date. De meilleures mesures l’ont exclu, et en 2026 le télescope James-Webb a montré qu’il manquera aussi la Lune. Sur la route calculée, il passe à environ 24 000 km de son centre.",
+        "es": "22 de diciembre de 2032, 14:58 UTC. Esta es la Luna vista desde 2024 YR4, una roca de 60 m. Durante unos días de febrero de 2025 tuvo cerca de un 3 % de probabilidades de chocar con la Tierra en esta fecha. Mejores mediciones lo descartaron, y en 2026 el telescopio James Webb mostró que tampoco dará en la Luna. En la ruta calculada, pasa a unos 24 000 km de su centro.",
+        "pt-BR": "22 de dezembro de 2032, 14:58 UTC. Esta é a Lua vista de 2024 YR4, uma rocha de 60 m. Durante alguns dias de fevereiro de 2025, ele teve cerca de 3% de chance de atingir a Terra nesta data. Medições melhores descartaram isso, e em 2026 o telescópio James Webb mostrou que ele também não atingirá a Lua. Na rota calculada, ele passa a cerca de 24.000 km do centro dela."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the dates and distances come from JPL Horizons, counted from the centre of the Earth or the Moon; the one for 2032 is a forecast. The shapes of Apollo, Golevka and Moshup are published ones; Icarus and Cruithne have none, so each is a plain ball of the right size.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les dates et les distances viennent de JPL Horizons, comptées depuis le centre de la Terre ou de la Lune ; celle de 2032 est une prévision. Les formes d’Apollon, de Golevka et de Moshup sont des formes publiées ; Icare et Cruithne n’en ont pas, chacun est donc une boule unie de la bonne taille.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: las fechas y las distancias vienen de JPL Horizons, contadas desde el centro de la Tierra o de la Luna; la de 2032 es una previsión. Las formas de Apolo, Golevka y Moshup son formas publicadas; Ícaro y Cruithne no tienen, así que cada uno es una bola lisa del tamaño correcto.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: as datas e as distâncias vêm do JPL Horizons, contadas a partir do centro da Terra ou da Lua; a de 2032 é uma previsão. As formas de Apolo, Golevka e Moshup são formas publicadas; Ícaro e Cruithne não têm nenhuma, por isso cada um é uma bola lisa do tamanho certo."
+      }
+    }
+  ]
+}

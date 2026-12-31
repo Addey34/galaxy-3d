@@ -199,6 +199,8 @@
     "themis": { "cache": ".cache/shapes/themis_damit5916.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/5916/shape.obj", "dataset": "DAMIT, modèle 5916 (Vernazza et al. (2021))", "flags": [ "--z-up" ] },
     "apollo": { "cache": ".cache/shapes/apollo_damit273.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/273/shape.obj", "dataset": "DAMIT, modèle 273 (Ďurech et al. (2008))", "flags": [ "--z-up", "--scale=1.2090" ] },
     "golevka": { "cache": ".cache/shapes/golevka.obj", "url": "https://echo.jpl.nasa.gov/asteroids/shapes/golevka.obj", "dataset": "NASA/JPL, asteroid radar research, golevka.obj (R. S. Hudson et al. 2000)", "flags": [ "--z-up" ] },
-    "moshup": { "cache": ".cache/shapes/moshup.obj", "url": "https://echo.jpl.nasa.gov/asteroids/shapes/kw4a.obj", "dataset": "NASA/JPL, asteroid radar research, kw4a.obj (S. J. Ostro et al. 2006)", "flags": [ "--z-up" ] }
+    "moshup": { "cache": ".cache/shapes/moshup.obj", "url": "https://echo.jpl.nasa.gov/asteroids/shapes/kw4a.obj", "dataset": "NASA/JPL, asteroid radar research, kw4a.obj (S. J. Ostro et al. 2006)", "flags": [ "--z-up" ] },
+    "kalliope": { "cache": ".cache/shapes/kalliope_damit16282.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/16282/shape.obj", "dataset": "DAMIT, modèle 16282 (Brož et al. (2023))", "flags": [ "--z-up" ] },
+    "camilla": { "cache": ".cache/shapes/camilla_damit1813.obj", "url": "https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/1813/shape.obj", "dataset": "DAMIT, modèle 1813 (Hanuš et al. (2017))", "flags": [ "--z-up" ] }
   }
 }

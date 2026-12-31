@@ -9758,6 +9758,53 @@
           "pmQuadDegPerDay2": 0
         },
         "radiiKm": null
+      },
+      "kalliope": {
+        "naifId": 2000022,
+        "system": null,
+        "damitModel": 16282,
+        "rotation": {
+          "poleRaDeg": [
+            198
+          ],
+          "poleDecDeg": [
+            -5
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 2.3,
+          "pmRateDegPerDay": 2082.830349,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null,
+        "damitDiameterKm": null,
+        "damitAlbedo": null
+      },
+      "camilla": {
+        "naifId": 2000107,
+        "system": null,
+        "damitModel": 1813,
+        "rotation": {
+          "poleRaDeg": [
+            53
+          ],
+          "poleDecDeg": [
+            77
+          ],
+          "nutPrecRa": null,
+          "nutPrecDec": null,
+          "nutPrecPm": null,
+          "pmDeg": 181.3,
+          "pmRateDegPerDay": 1783.676388,
+          "pmQuadDegPerDay2": 0
+        },
+        "radiiKm": null,
+        "damitDiameterKm": {
+          "value": 260,
+          "sigma": 6
+        },
+        "damitAlbedo": null
       }
     }
   },
@@ -13403,6 +13450,116 @@
         "H",
         "rot_per"
       ]
+    },
+    "kalliope": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=22",
+      "retrieved": "2026-12-30",
+      "fullname": "22 Kalliope (A852 WA)",
+      "diameterKm": {
+        "value": 167.536,
+        "sigma": 3.053,
+        "ref": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2014ApJ...791..121M)",
+        "notes": null,
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": {
+        "value": 0.491,
+        "sigma": 0.05,
+        "ref": "Margot & Brown, Science 300,  1939-1942 (2003)",
+        "notes": "Low density M-type (chondritic) confirmed as binary system in 2001.",
+        "desc": "standard gravitational parameter: product of the mass (M) and gravitational constant (G)"
+      },
+      "densityGcm3": {
+        "value": 2.37,
+        "sigma": 0.4,
+        "ref": "Margot & Brown, Science 300, 1939-1942 (2003)",
+        "notes": null,
+        "desc": "bulk density"
+      },
+      "rotationHours": {
+        "value": 4.1483,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "REFERENCE LIST:[Ahmad, I.I. (1954) Astrophys. J. 120, 551-560.], [Gehrels, T.; Owings, D. (1962) Astrophys. J. 135, 906-924.], [Scaltriti, F.; Zappala, V.; Stanzel, R. (1978) Icarus 34, 93-98.], [Zappala, V.; van Houten-Groeneveld, I. (1979) Icarus 40, 289-296.], [Lupishko, D.F.; Bel'skaya, I.N.; Tupieva, F.A.; Chernova, G.P. (1982) Astron. Vestn. 16, 101-108; Solar System Res. 16, 75-80.], [Magnusson, P. (1986) Icarus 68, 1-39.], [Weidenschilling, S.J.; Chapman, C.R.; Davis, D.R.; Greenberg, R.; et al. (1987) Icarus 70, 191-245.], [Drummond, J.D.; Weidenschilling, S.J.; Chapman, C.R.; Davis, D.R. (1988) Icarus 76, 19-77.], [Magnusson, P. (1990) Icarus 85, 229-240.], [Michalowski, T.; Velichko, F.P. (1990) Acta Astronomica 40, 321-332.], [Drummond, J.D.; Weidenschilling, S.J.; Chapman, C.R.; Davis, D.R. (1991) Icarus 89, 44-64.], [De Angelis, G. (1992) in Physical properties of small solar system bodies. A. Brahic, J.-C. Gerard, J. Surdej, eds. Universite de Liege, Institut d'Astrophysique, Liege, pp. 195-201.], [De Angelis, G. (1995) Planet. Space Sci. 43, 649-682.], [Piironen, J.; Magnusson, P.; Lagerkvist, C.-I.; Williams, I.P.; et al. (1997) Astron. Astrophys. Suppl. Ser. 121, 489-497.], [Kaasalainen, M.; Torppa, J.; Piironen, J. (2002) Icarus 159, 369-395.], [Trigo-Rodriquez, J.M.; Caso, A.S. (2003) Minor Planet Bull. 30, 26-27.], [Behrend, R. (2004) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Behrend, R. (2006) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Alton, K.B. (2007) Minor Planet Bull. 34, 56.], [Behrend, R. (2007) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Gungor, C. (2007) Minor Planet Bull. 34, 53.], [Warner, B.D. (2007) Minor Planet Bull. 34, 72-77.], [Durech, J.; Kaasalainen, M.; Herald, D.; Dunham, D.; et al. (2011) Icarus 214, 652-670.], [Proyecto ECLA (Silvia Alonso Perez) (2011) http://www.geocities.com/proyectoecla/], [Hamanowa, H.; Hamanowa, H. (2011) http://www2.ocn.ne.jp/~hamaten/astlcdata.htm], [Marchis, F. (2011) http://astro.berkeley.edu/~fmarchis/Science/Asteroids], [Behrend, R. (2012) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Garlitz, J. (2012) http://eoni.com/~garlitzj/Period.htm], [Hanus, J.; Marchis, F.; Durech, J. (2013) Icarus 226, 1045-1057.], [Behrend, R. (2016) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Hanus, J.; Durech, J.; Oszkiewicz, D.A.; Behrend, R.; et al. (2016) Astron. Astrophys. 586, A108.], [Hanus, J.; Viikinkoski, M.; Marchis, F.; Durech, J.; et al (2017) Astron. Astrophys. 601, A114.], [Behrend, R. (2018) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Pal, A.; Szakats, R.; Kiss, C.; Bodi, A.; et al. (2020) Ap. J. Supl. Ser. 247, id.26.], [Vernazza, P.; Ferrais, M.; Jorda, L.; Hanus, J.; et al. (2021) Astron. Astrophys 654, id. A56.], [Ferrais, M.; Vernazza, P.; Jorda, L.; Jehin, E.; et al. (2022) Minor Planet Bull. 49, 307-313.], [Stephens, R.D.; Warner, B.D. (2022) Minor Planet Bull. 49, 108-110.], [Behrend, R. (2023) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.166,
+        "sigma": 0.005,
+        "ref": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2014ApJ...791..121M)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 1,
+      "physicalParameterNames": [
+        "BV",
+        "G",
+        "GM",
+        "H",
+        "UB",
+        "albedo",
+        "density",
+        "diameter",
+        "rot_per",
+        "spec_B",
+        "spec_T"
+      ]
+    },
+    "camilla": {
+      "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=107",
+      "retrieved": "2026-12-30",
+      "fullname": "107 Camilla (A868 WA)",
+      "diameterKm": {
+        "value": 210.37,
+        "sigma": 8.326,
+        "ref": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2014ApJ...791..121M)",
+        "notes": null,
+        "desc": "effective body diameter"
+      },
+      "gmKm3s2": {
+        "value": 0.7475,
+        "sigma": 0.0022,
+        "ref": "Pajuelo, M.; Carry, B.; Vachier, F.; Marsset, M.; et al. (2018) Icarus 309, 134-161",
+        "notes": null,
+        "desc": "standard gravitational parameter: product of the mass (M) and gravitational constant (G)"
+      },
+      "densityGcm3": {
+        "value": 1.28,
+        "sigma": 0.043,
+        "ref": "Pajuelo, M.; Carry, B.; Vachier, F.; Marsset, M.; et al. (2018) Icarus 309, 134-161",
+        "notes": null,
+        "desc": "bulk density"
+      },
+      "rotationHours": {
+        "value": 4.844,
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "notes": "REFERENCE LIST:[Di Martino, M.; Zappala, V.; De Campos, J.A.; Debehogne, H.; Lagerkvist, C.-I. (1987) Astron. Astrophys. Suppl. Ser. 67, 95-101.], [Weidenschilling, S.J.; Chapman, C.R.; Davis, D.R.; Greenberg, R.; et al. (1987) Icarus 70, 191-245.], [Drummond, J.D.; Weidenschilling, S.J.; Chapman, C.R.; Davis, D.R. (1988) Icarus 76, 19-77.], [Harris, A.W.; Young, J.W. (1989) Icarus 81, 314-364.], [Magnusson, P. (1990) Icarus 85, 229-240.], [Drummond, J.D.; Weidenschilling, S.J.; Chapman, C.R.; Davis, D.R. (1991) Icarus 89, 44-64.], [De Angelis, G. (1995) Planet. Space Sci. 43, 649-682.], [Svoren, J.; Babiakova, U. (2002) Mem. Soc. Astron. Ital. 73, 726-729.], [Torppa, J.; Kaasalainen, M.; Michalowski, T.; Kwiatkowski, T.; et al. (2003) Icarus 164, 346-383.], [Behrend, R. (2004) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Polishook, D. (2009) Minor Planet Bull. 36, 119-120.], [Behrend, R. (2010) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Durech, J.; Kaasalainen, M.; Herald, D.; Dunham, D.; et al. (2011) Icarus 214, 652-670.], [Pietschnig, M. (2011) http://web.utanet.at/pietschm/], [Hanus, J.; Marchis, F.; Durech, J. (2013) Icarus 226, 1045-1057.], [Behrend, R. (2015) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Tanigawa, T.; Omae, Y.; Ebisu, D.; Mawano, M.; et al. (2015) Minor Planet Bull. 42, 248.], [Hanus, J.; Durech, J.; Oszkiewicz, D.A.; Behrend, R.; et al. (2016) Astron. Astrophys. 586, A108.], [Behrend, R. (2017) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Hanus, J.; Viikinkoski, M.; Marchis, F.; Durech, J.; et al (2017) Astron. Astrophys. 601, A114.], [Pajuelo, M.; Carry, B.; Vachier, F.; Marsset, M.; et al. (2018) Icarus 309, 134-161.], [Pal, A.; Szakats, R.; Kiss, C.; Bodi, A.; et al. (2020) Ap. J. Supl. Ser. 247, id.26.]",
+        "desc": "body rotation period (synodic)"
+      },
+      "albedo": {
+        "value": 0.059,
+        "sigma": 0.012,
+        "ref": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt] (http://adsabs.harvard.edu/abs/2014ApJ...791..121M)",
+        "notes": null,
+        "desc": "geometric albedo"
+      },
+      "pole": null,
+      "confirmedSatellites": 2,
+      "physicalParameterNames": [
+        "BV",
+        "G",
+        "GM",
+        "H",
+        "UB",
+        "albedo",
+        "density",
+        "diameter",
+        "rot_per",
+        "spec_B",
+        "spec_T"
+      ]
     }
   },
   "sbdbInterstellar": {
@@ -16589,6 +16746,36 @@
           "value": 0.065,
           "quote": "The geometric albedo of the comet is 6.5$\\pm$0.2\\% at 649 nm"
         }
+      ]
+    },
+    "marchis-2008-binaries": {
+      "url": "https://arxiv.org/abs/0804.1383",
+      "retrieved": "2026-12-30",
+      "verifiedQuotes": [
+        "1095 ± 11 1180 ± 8",
+        "3.596± 0.001 4.765 ± 0.001"
+      ]
+    },
+    "broz-2023-kalliope": {
+      "url": "https://arxiv.org/abs/2306.04768",
+      "retrieved": "2026-12-30",
+      "verifiedQuotes": [
+        "we confirmed the size of Linus, (28 ± 1) km",
+        "The volume-equivalent diameters of (22), D1 = 151.0 km",
+        "3.902028 · 10-12 3.902434 · 10-12 1",
+        "6.129 · 10-3 6.129 · 10-3 day"
+      ]
+    },
+    "pajuelo-2018-camilla": {
+      "url": "https://arxiv.org/abs/1803.02722",
+      "retrieved": "2026-12-30",
+      "verifiedQuotes": [
+        "Combining the mass of (1.12 ± 0.01) × 1019 kg",
+        "P (day) 3.712 34 ± 0.000 04",
+        "7.8 1.376 643.8 Orbital elements EQJ2000",
+        "1247.8 ± 3.8",
+        "implies a size of 12.7 ± 3.5 km for S1",
+        "this magnitude difference implies a size of 4.0 ± 1.2 km"
       ]
     }
   },

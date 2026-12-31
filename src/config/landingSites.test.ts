@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest';
 
 import type { NamedFeature } from '@/core/gazetteer';
 import {
+  IMPACT_FRAME_KM,
+  IMPACT_POINT_CODE,
   LANDING_FRAME_KM,
+  impactPointsOf,
   LANDING_SITE_CODE,
   landingSitesOf,
   withLandingSites,
@@ -56,9 +59,11 @@ function finestImage(body: string, lat: number, lon: number): number | null {
   return metres.length ? Math.min(...metres) : null;
 }
 
-describe.each(BODIES)('sites d’atterrissage : %s', (body) => {
-  const sites = landingSitesOf(body);
-
+describe.each([
+  ['moon', 'atterrissages', landingSitesOf('moon')],
+  ['moon', 'impacts', impactPointsOf('moon')],
+  ['mars', 'atterrissages', landingSitesOf('mars')],
+] as const)('%s, %s', (body, _kind, sites) => {
   it('dans l’ordre des dates, sans doublon, dans les bornes', () => {
     expect(sites.length).toBeGreaterThan(5);
     expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
@@ -90,6 +95,22 @@ describe.each(BODIES)('sites d’atterrissage : %s', (body) => {
       sites.filter((s) => names.has(s.name.toLowerCase())).map((s) => s.name)
     ).toEqual([]);
   });
+});
+
+describe.each(BODIES)('%s : la liste des noms', (body) => {
+  const sites = [...landingSitesOf(body), ...impactPointsOf(body)];
+
+  it('aucun atterrissage ne porte le nom d’un impact', () => {
+    expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
+  });
+
+  it('un impact sous une image fine se cadre de plus près', () => {
+    const merged = withLandingSites(body, []);
+    for (const s of impactPointsOf(body))
+      expect(merged.find((f) => f.name === s.name)?.diameterKm, s.name).toBe(
+        s.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM
+      );
+  });
 
   it('se glissent dans la liste des noms sans en casser l’ordre', () => {
     const features = read<NamedFeature[]>(
@@ -98,7 +119,10 @@ describe.each(BODIES)('sites d’atterrissage : %s', (body) => {
     const merged = withLandingSites(body, features);
     expect(merged).toHaveLength(features.length + sites.length);
     expect(merged.filter((f) => f.code === LANDING_SITE_CODE)).toHaveLength(
-      sites.length
+      landingSitesOf(body).length
+    );
+    expect(merged.filter((f) => f.code === IMPACT_POINT_CODE)).toHaveLength(
+      impactPointsOf(body).length
     );
     for (let i = 1; i < merged.length; i++)
       expect(merged[i]!.diameterKm).toBeLessThanOrEqual(

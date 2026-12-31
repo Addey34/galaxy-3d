@@ -193,6 +193,7 @@ const IDENTICAL_TO_ENGLISH: Record<string, string> = {
   'bi.cities.name.sanfrancisco-datasf': 'nom propre de ville, identique',
   'bi.cities.name.boston-bpda': 'nom propre de ville, identique',
   'bi.cities.name.toronto-massing': 'nom propre de ville, identique',
+  'bi.cities.name.buenosaires-tejido': 'nom propre de ville, identique',
   'bi.cities.name.melbourne-footprints': 'nom propre de ville, identique',
   'bi.cities.name.losangeles-overture': 'nom propre de ville, identique',
   'bi.cities.name.miami-overture': 'nom propre de ville, identique',

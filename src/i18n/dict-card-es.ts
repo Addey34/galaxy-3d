@@ -513,6 +513,8 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.notable.diving': 'Descendiendo a {place}',
   'bi.notable.sources': 'Fuentes',
   'bi.notable.iau': 'Ficha de la UAI',
+  'bi.cities.night':
+    'Es de noche en este lugar en la fecha mostrada: solo el resplandor de la ciudad ilumina el suelo.',
   'bi.notable.night':
     'Es de noche en este lugar en la fecha mostrada: el suelo queda oscuro.',
   'bi.notable.morning': 'Ir a la próxima mañana aquí',
@@ -525,6 +527,11 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Aquí la imagen del suelo llega a {metres} m por píxel. La banda de la fuente indica su fecha, que no es la del aterrizaje.',
   'bi.landing.noImage':
     'No hay imagen fina en este punto exacto: lo que ve es el mapa general de este mundo.',
+  'bi.impact.label': 'Puntos de impacto',
+  'bi.impact.hint':
+    'Lo que cayó en la Luna, allí donde se ha localizado: etapas de cohete estrelladas a propósito, sondas al final de su misión, aterrizajes fallidos. LRO fotografió sus huellas, salvo la de LCROSS, que cayó en una sombra donde ninguna cámara puede ver. Por orden de fecha.',
+  'bi.impact.image':
+    'Aquí la imagen del suelo llega a {metres} m por píxel. La banda de la fuente indica su fecha, que no es la del impacto.',
   'bi.landing.position': 'Posición',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marsella',
@@ -562,6 +569,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'bi.cities.name.sanfrancisco-datasf': 'San Francisco',
   'bi.cities.name.boston-bpda': 'Boston',
   'bi.cities.name.toronto-massing': 'Toronto',
+  'bi.cities.name.buenosaires-tejido': 'Buenos Aires',
   'bi.cities.name.melbourne-footprints': 'Melbourne',
   'bi.cities.name.losangeles-overture': 'Los Ángeles',
   'bi.cities.name.miami-overture': 'Miami',

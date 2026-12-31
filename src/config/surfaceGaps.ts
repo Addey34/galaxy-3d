@@ -91,6 +91,18 @@ export const REGION_GAPS: readonly RegionGap[] = [
       'aucune mosaique NAC controlee ni ortho-image de ce site a l’archive du LROC',
   },
   {
+    body: 'moon',
+    place: 'GRAIL A et B (points d’impact)',
+    detail:
+      'l’ortho-image existe (NAC_DTM_GRAIL, 6 m par pixel) mais aucune trace ne s’y voit au point publie (regarde le 2026-12-31)',
+  },
+  {
+    body: 'moon',
+    place: 'les autres points d’impact',
+    detail:
+      'aucune ortho-image a l’adresse attendue des produits NAC_DTM du LROC ; livrees : Ranger 9 et les etages d’Apollo 13, 15 et 17',
+  },
+  {
     body: 'mars',
     place: 'poles',
     detail:

@@ -1,0 +1,110 @@
+{
+  "id": "lunar-impacts-004",
+  "additive": true,
+  "note": "Un seul jeu de répertoires hachés immuables, additif : aucun fichier publié n’est remplacé ni supprimé. Rien n’est publié par ce fichier.",
+  "totals": {
+    "regions": 4,
+    "objects": 6038,
+    "bytes": 24695364
+  },
+  "regions": [
+    {
+      "id": "moon-lroc-nac-apollo13-sivb-2m",
+      "body": "moon",
+      "hash": "1eda4de891cb",
+      "destination": "assets/imagery/moon-lroc-nac-apollo13-sivb-2m/1eda4de891cb/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo13-sivb-2m/1eda4de891cb/",
+      "mime": "image/jpeg",
+      "count": 1806,
+      "totalBytes": 7944453,
+      "tilesPerLevel": {
+        "9": 4,
+        "10": 12,
+        "11": 36,
+        "12": 110,
+        "13": 352,
+        "14": 1292
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo13-sivb-2m/objects.json",
+      "inventorySha256": "cb3232128ad3cb668e98aebfd4167f3763c4aac55b46b0e6b4d6a9ee0adee4b7"
+    },
+    {
+      "id": "moon-lroc-nac-apollo15-sivb-5m",
+      "body": "moon",
+      "hash": "52b2212b0070",
+      "destination": "assets/imagery/moon-lroc-nac-apollo15-sivb-5m/52b2212b0070/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo15-sivb-5m/52b2212b0070/",
+      "mime": "image/jpeg",
+      "count": 508,
+      "totalBytes": 1603540,
+      "tilesPerLevel": {
+        "9": 12,
+        "10": 33,
+        "11": 104,
+        "12": 359
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo15-sivb-5m/objects.json",
+      "inventorySha256": "978991d2e9826b93bb4b32b48b203606c7f171f7ea79a8bff51db905ef33e370"
+    },
+    {
+      "id": "moon-lroc-nac-apollo17-sivb-2m",
+      "body": "moon",
+      "hash": "f03ac79daf62",
+      "destination": "assets/imagery/moon-lroc-nac-apollo17-sivb-2m/f03ac79daf62/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-apollo17-sivb-2m/f03ac79daf62/",
+      "mime": "image/jpeg",
+      "count": 1915,
+      "totalBytes": 6607335,
+      "tilesPerLevel": {
+        "9": 8,
+        "10": 12,
+        "11": 36,
+        "12": 115,
+        "13": 352,
+        "14": 1392
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-apollo17-sivb-2m/objects.json",
+      "inventorySha256": "cc209d48402dde1ad3936ce04fd6a17ce07fb3292847b681b674e820c3bdbff0"
+    },
+    {
+      "id": "moon-lroc-nac-ranger9-2m",
+      "body": "moon",
+      "hash": "951860d5f0be",
+      "destination": "assets/imagery/moon-lroc-nac-ranger9-2m/951860d5f0be/",
+      "origin": "https://galaxy-data.adrianguichard.dev/assets/imagery/moon-lroc-nac-ranger9-2m/951860d5f0be/",
+      "mime": "image/jpeg",
+      "count": 1809,
+      "totalBytes": 8540036,
+      "tilesPerLevel": {
+        "9": 4,
+        "10": 7,
+        "11": 31,
+        "12": 110,
+        "13": 352,
+        "14": 1305
+      },
+      "license": "other",
+      "rights": "public-domain",
+      "credit": [
+        "NASA/GSFC/Arizona State University (LROC Science Operations Center, PDS product, orthoimage of a NAC stereo terrain model)"
+      ],
+      "inventory": "scripts/pending-publication/moon-lroc-nac-ranger9-2m/objects.json",
+      "inventorySha256": "b86b78771362521ec4abf0feecc9f4956f672d7596675b84ac933b766f461594"
+    }
+  ]
+}

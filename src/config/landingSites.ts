@@ -1,5 +1,5 @@
 /**
- * LES SITES D'ATTERRISSAGE DE LA LUNE ET DE MARS (lot 6) : `config/landingSites.json` (`pnpm landings:generate`) rendu sous la forme d'un
+ * LES SITES D'ATTERRISSAGE DE LA LUNE ET DE MARS (lot 6), ET LES POINTS D'IMPACT DE LA LUNE (lots 9 et 16) : `config/landingSites.json` (`pnpm landings:generate`) rendu sous la forme d'un
  * lieu nommé, pour passer par les mêmes chemins que les noms de l'UAI (recherche, `?place=`, noms au sol, visites). Aucun système parallèle :
  * les deux lecteurs du gazetteer (`config/placeObservations`, `ui/gazetteerOverlay`) appellent `withLandingSites`.
  *
@@ -14,7 +14,7 @@ export interface LandingSite {
   readonly lat: number;
   /** Longitude EST, 0 à 360, comme le gazetteer. */
   readonly lon: number;
-  /** Jour de l'atterrissage tel que publié : UTC, sauf Zhurong (heure de Pékin, le 14 mai en UTC). */
+  /** Jour de l'atterrissage, ou de l'impact, tel que publié : UTC, sauf Zhurong (heure de Pékin, le 14 mai en UTC). */
   readonly date: string;
   readonly source: { readonly label: string; readonly url: string };
   /** Finesse, en mètres par pixel, de l'image régionale qui montre le point ; `null` : la carte de la planète seule. */
@@ -24,32 +24,59 @@ export interface LandingSite {
 /** Le code de type d'un site ; l'UAI n'en a pas de tel. */
 export const LANDING_SITE_CODE = 'LANDING';
 
+/** Ce qui a frappé sans se poser : un autre type, la même façon d'y plonger. */
+export const IMPACT_POINT_CODE = 'IMPACT';
+
 /** Largeur de terrain cadrée autour d'un engin posé, km : lui-même ne mesure que quelques mètres. */
 export const LANDING_FRAME_KM = 2;
+/** Largeur cadrée autour d'un impact sous une image fine, km : un étage de Saturn V a creusé une trentaine de mètres. Sans image fine, celle d'un site. */
+export const IMPACT_FRAME_KM = 0.25;
 
-const BODIES: Readonly<Record<string, readonly LandingSite[]>> = data.bodies;
+type SitesByBody = Readonly<Record<string, readonly LandingSite[]>>;
+const BODIES: SitesByBody = data.bodies;
+const IMPACTS: SitesByBody = data.impacts;
 
 export const landingSitesOf = (body: string): readonly LandingSite[] =>
   BODIES[body] ?? [];
 
-/** Les noms de l'UAI et les sites, dans l'ordre que les lecteurs attendent : du plus grand au plus petit. */
+/** Où des engins se sont écrasés, exprès ou non. */
+export const impactPointsOf = (body: string): readonly LandingSite[] =>
+  IMPACTS[body] ?? [];
+
+/** Les noms de l'UAI, les sites et les points d'impact, dans l'ordre que les lecteurs attendent : du plus grand au plus petit. */
 export function withLandingSites(
   body: string,
   features: readonly NamedFeature[]
 ): NamedFeature[] {
-  const sites = landingSitesOf(body).map((site) => ({
+  const named = (
+    site: LandingSite,
+    code: string,
+    type: string,
+    diameterKm: number
+  ): NamedFeature => ({
     name: site.name,
-    code: LANDING_SITE_CODE,
-    type: 'Landing site',
+    code,
+    type,
     lat: site.lat,
     lon: site.lon,
-    diameterKm: LANDING_FRAME_KM,
+    diameterKm,
     approved: '',
     origin: '',
     iauId: 0,
-  }));
+  });
+  const sites = [
+    ...landingSitesOf(body).map((site) =>
+      named(site, LANDING_SITE_CODE, 'Landing site', LANDING_FRAME_KM)
+    ),
+    ...impactPointsOf(body).map((site) =>
+      named(
+        site,
+        IMPACT_POINT_CODE,
+        'Impact point',
+        site.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM
+      )
+    ),
+  ];
   if (sites.length === 0) return [...features];
-  const at = features.findIndex((f) => f.diameterKm < LANDING_FRAME_KM);
-  const cut = at < 0 ? features.length : at;
-  return [...features.slice(0, cut), ...sites, ...features.slice(cut)];
+  return [...features, ...sites].sort((a, b) => b.diameterKm - a.diameterKm);
 }
