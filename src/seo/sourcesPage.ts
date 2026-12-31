@@ -19,6 +19,9 @@
  */
 import TIDES from '@/config/tideModel.json';
 import SUN_SPOTS from '../../public/assets/sun/spots.json';
+import COMET_TAILS from '@/config/cometTails.json';
+import { SOLAR_WIND_KM_S, WATER_LIMIT_AU } from '@/core/cometTails';
+import type { CometTailFacts } from '@/ui/cometTailsBlock';
 import { TIDE_FROM_MS, TIDE_TO_MS } from '@/core/tides';
 import type { CelestialConfig } from '@/types';
 import { flattenBodies } from '@/config/catalog';
@@ -2013,6 +2016,47 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
         fr: `Le relevé donne la place et l’aire d’un groupe, pas sa forme : Galaxy dessine une seule tache ronde de même aire, dont le cœur sombre occupe ${umbra} % quand il n’a pas été mesuré, la part moyenne des groupes où il l’a été. Pour ${spotRedated} jours, l’heure publiée est fausse d’une demi-journée ou d’une journée, ce que montrent les longitudes du même jour ; elle a été rétablie. Seule la face tournée vers la Terre est relevée. Le disque uni, plus sombre au bord, suit l’assombrissement de la lumière visible que donne le livre Allen’s Astrophysical Quantities ; sa teinte orangée est un choix d’affichage, car le Soleil est blanc.`,
         es: `El registro da el lugar y el área de un grupo, no su forma: Galaxy dibuja una sola mancha redonda de la misma área, con un núcleo oscuro que ocupa el ${umbra} % cuando no se midió, la parte media de los grupos en que sí se midió. En ${spotRedated} días la hora publicada está equivocada en medio día o un día, como muestran las longitudes del mismo día; se ha corregido. Solo se registra la cara vuelta hacia la Tierra. El disco uniforme, más oscuro en el borde, sigue el oscurecimiento de la luz visible que da el libro Allen’s Astrophysical Quantities; su tono anaranjado es una elección de presentación, pues el Sol es blanco.`,
         'pt-BR': `O registro dá o lugar e a área de um grupo, não a sua forma: o Galaxy desenha uma única mancha redonda de mesma área, com um núcleo escuro que ocupa ${umbra}% quando não foi medido, a parte média dos grupos em que foi. Em ${spotRedated} dias a hora publicada está errada em meio dia ou um dia, como mostram as longitudes do mesmo dia; ela foi corrigida. Só a face voltada para a Terra é registrada. O disco uniforme, mais escuro na borda, segue o escurecimento da luz visível dado no livro Allen’s Astrophysical Quantities; seu tom alaranjado é uma escolha de exibição, pois o Sol é branco.`,
+      })}</p>`
+    )
+  );
+
+  const comets = Object.values(COMET_TAILS as Record<string, CometTailFacts>);
+  const cometReadings = comets.flatMap((c) => c.observed ?? []);
+  const [cometCount, seenCount] = [comets.length, cometReadings.length].map(
+    String
+  );
+  const readings = cometReadings
+    .map(({ url, label }) => link(url, label))
+    .join(', ');
+  const dustPaper = link(
+    'https://arxiv.org/abs/2309.12759',
+    'Agarwal et al., Comets III'
+  );
+  const lengthLaw = link(
+    'https://www.projectpluto.com/update7b.htm',
+    'Project Pluto'
+  );
+  const wind = String(SOLAR_WIND_KM_S);
+  const waterLimit = String(WATER_LIMIT_AU);
+  sections.push(
+    docSection(
+      'comet-tails',
+      L({
+        en: 'The tails of comets',
+        fr: 'Les queues des comètes',
+        es: 'Las colas de los cometas',
+        'pt-BR': 'As caudas dos cometas',
+      }),
+      `<p>${L({
+        en: `The card of ${cometCount} comets draws their tails on the date of the scene, within ${waterLimit} astronomical units of the Sun, where the water of the nucleus evaporates. Their direction is calculated. Each grain of the dust tail follows its own orbit, with gravity weakened by the push of sunlight (${dustPaper}); the gas tail points where a solar wind of ${wind} km/s, an average value, carries it from a moving comet. Tests compare the result with the angles astronomers published for Hale-Bopp, Hyakutake, Halley, Swift-Tuttle and Tsuchinshan-ATLAS: the gas tail falls within a few degrees.`,
+        fr: `La fiche de ${cometCount} comètes dessine leurs queues à la date de la scène, à moins de ${waterLimit} unités astronomiques du Soleil, là où l’eau du noyau s’évapore. Leur direction est calculée. Chaque grain de la queue de poussière suit sa propre orbite, sous une gravité affaiblie par la poussée de la lumière (${dustPaper}) ; la queue de gaz pointe là où un vent solaire de ${wind} km/s, valeur moyenne, l’emporte depuis une comète en mouvement. Des tests comparent le résultat aux angles publiés par les astronomes pour Hale-Bopp, Hyakutake, Halley, Swift-Tuttle et Tsuchinshan-ATLAS : la queue de gaz tombe à quelques degrés près.`,
+        es: `La ficha de ${cometCount} cometas dibuja sus colas en la fecha de la escena, a menos de ${waterLimit} unidades astronómicas del Sol, donde el agua del núcleo se evapora. Su dirección se calcula. Cada grano de la cola de polvo sigue su propia órbita, con la gravedad debilitada por el empuje de la luz (${dustPaper}); la cola de gas apunta hacia donde un viento solar de ${wind} km/s, valor medio, la lleva desde un cometa en movimiento. Unas pruebas comparan el resultado con los ángulos publicados por los astrónomos para Hale-Bopp, Hyakutake, Halley, Swift-Tuttle y Tsuchinshan-ATLAS: la cola de gas cae a unos pocos grados.`,
+        'pt-BR': `A ficha de ${cometCount} cometas desenha as suas caudas na data da cena, a menos de ${waterLimit} unidades astronômicas do Sol, onde a água do núcleo evapora. A direção delas é calculada. Cada grão da cauda de poeira segue a sua própria órbita, com a gravidade enfraquecida pelo empurrão da luz (${dustPaper}); a cauda de gás aponta para onde um vento solar de ${wind} km/s, valor médio, a leva a partir de um cometa em movimento. Testes comparam o resultado com os ângulos publicados pelos astrônomos para o Hale-Bopp, o Hyakutake, o Halley, o Swift-Tuttle e o Tsuchinshan-ATLAS: a cauda de gás fica a poucos graus.`,
+      })}</p><p>${L({
+        en: `Their length is an estimate: an empirical law by Andreas Kammerer, published by ${lengthLaw}, reads it from the brightness of the comet. For ${seenCount} comets the brightness is set by one dated reading of the tail (${readings}); for the others it is the total magnitude published by JPL, and the tail can be much too short. Brightness, colours and the fine rays of the gas tail are a choice of drawing. Sudden outbursts, jets and the pieces of a broken comet are not drawn.`,
+        fr: `Leur longueur est une estimation : une loi empirique d’Andreas Kammerer, publiée par ${lengthLaw}, la lit dans l’éclat de la comète. Pour ${seenCount} comètes, l’éclat est réglé par un relevé daté de la queue (${readings}) ; pour les autres, c’est la magnitude totale publiée par le JPL, et la queue peut être bien trop courte. L’éclat, les couleurs et les fins rayons de la queue de gaz sont un choix de dessin. Les sursauts, les jets et les morceaux d’une comète brisée ne sont pas dessinés.`,
+        es: `Su longitud es una estimación: una ley empírica de Andreas Kammerer, publicada por ${lengthLaw}, la lee en el brillo del cometa. Para ${seenCount} cometas, el brillo se ajusta con una medida fechada de la cola (${readings}); para los demás es la magnitud total publicada por el JPL, y la cola puede quedar demasiado corta. El brillo, los colores y los rayos finos de la cola de gas son una elección de dibujo. Los estallidos, los chorros y los trozos de un cometa roto no se dibujan.`,
+        'pt-BR': `O comprimento delas é uma estimativa: uma lei empírica de Andreas Kammerer, publicada pelo ${lengthLaw}, o lê no brilho do cometa. Para ${seenCount} cometas, o brilho é ajustado por uma medida datada da cauda (${readings}); para os outros, é a magnitude total publicada pelo JPL, e a cauda pode ficar curta demais. O brilho, as cores e os raios finos da cauda de gás são uma escolha de desenho. As explosões de brilho, os jatos e os pedaços de um cometa partido não são desenhados.`,
       })}</p>`
     )
   );

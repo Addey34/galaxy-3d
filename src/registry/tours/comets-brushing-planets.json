@@ -115,10 +115,10 @@
     {
       "kind": "caption",
       "text": {
-        "en": "What this tour measured and what it represented: every distance comes from the positions of JPL Horizons, counted from the centre of the planet. Galaxy draws the solid heart of each comet, neither its tail nor its cloud of dust. And when a comet comes closer still? In 1994, one of them fell on Jupiter: it has its own tour.",
-        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : chaque distance vient des positions de JPL Horizons, comptée depuis le centre de la planète. Galaxy dessine le cœur solide de chaque comète, ni sa queue ni son nuage de poussière. Et quand une comète passe encore plus près ? En 1994, l’une d’elles est tombée sur Jupiter : elle a sa propre visite.",
-        "es": "Lo que esta visita ha medido y lo que ha representado: cada distancia viene de las posiciones de JPL Horizons, contada desde el centro del planeta. Galaxy dibuja el corazón sólido de cada cometa, ni su cola ni su nube de polvo. ¿Y cuando un cometa pasa aún más cerca? En 1994, uno de ellos cayó en Júpiter: tiene su propia visita.",
-        "pt-BR": "O que esta visita mediu e o que ela representou: cada distância vem das posições do JPL Horizons, contada a partir do centro do planeta. O Galaxy desenha o coração sólido de cada cometa, nem a cauda nem a nuvem de poeira. E quando um cometa passa ainda mais perto? Em 1994, um deles caiu em Júpiter: ele tem sua própria visita."
+        "en": "What this tour measured and what it represented: every distance comes from the positions of JPL Horizons, counted from the centre of the planet. Galaxy draws the solid heart of each comet; its tails, calculated, show only from far away. And when a comet comes closer still? In 1994, one of them fell on Jupiter: it has its own tour.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : chaque distance vient des positions de JPL Horizons, comptée depuis le centre de la planète. Galaxy dessine le cœur solide de chaque comète ; ses queues, calculées, ne se voient que de loin. Et quand une comète passe encore plus près ? En 1994, l’une d’elles est tombée sur Jupiter : elle a sa propre visite.",
+        "es": "Lo que esta visita ha medido y lo que ha representado: cada distancia viene de las posiciones de JPL Horizons, contada desde el centro del planeta. Galaxy dibuja el corazón sólido de cada cometa; sus colas, calculadas, solo se ven desde lejos. ¿Y cuando un cometa pasa aún más cerca? En 1994, uno de ellos cayó en Júpiter: tiene su propia visita.",
+        "pt-BR": "O que esta visita mediu e o que ela representou: cada distância vem das posições do JPL Horizons, contada a partir do centro do planeta. O Galaxy desenha o coração sólido de cada cometa; as suas caudas, calculadas, só aparecem de longe. E quando um cometa passa ainda mais perto? Em 1994, um deles caiu em Júpiter: ele tem sua própria visita."
       }
     }
   ]

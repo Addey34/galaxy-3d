@@ -3,6 +3,31 @@ import type { CardMessageKey } from './dict-card-en';
 
 export const cardEs: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'comet.tail.short':
+    'El cometa está a {au} UA del Sol. Nada sobresale de su cabellera, de unos {length} de ancho.',
+  'comet.tail.published':
+    'Longitud ajustada a una observación: al menos {length}, el {day}.',
+  'comet.tail.noGas':
+    'En marfil, el polvo: cada grano sigue la órbita calculada que le deja el empuje de la luz. La cola de gas se buscó desde la Tierra sin llegar a verse: no está dibujada. El brillo y los colores se han elegido para que se vean.',
+  'comet.tail.label': 'Sus colas en esta fecha',
+  'comet.tail.now':
+    'El cometa está a {au} UA del Sol. Longitud de la cola: unos {length}.',
+  'comet.tail.far':
+    'El cometa está a {au} UA del Sol: más allá de 3 UA, el agua de su núcleo sigue helada y Galaxy no dibuja ninguna cola.',
+  'comet.tail.unknown':
+    'Su posición en esta fecha aún no se ha leído, o no está publicada.',
+  'comet.tail.millions': '{count} millones de {unit}',
+  'comet.tail.observed':
+    'Longitud ajustada a una observación: {deg}° en el cielo, el {day}.',
+  'comet.tail.estimated':
+    'Longitud estimada a partir del brillo que publica el JPL. Puede quedarse muy corta.',
+  'comet.tail.whole': 'Alejarse para verlas enteras',
+  'comet.tail.earth': 'Verlas desde el lado de la Tierra',
+  'comet.tail.near': 'Lo más cerca del Sol: {day}',
+  'comet.tail.seen': 'El día de la observación: {day}',
+  'comet.tail.show': 'Mostrar las colas y la cabellera',
+  'comet.tail.note':
+    'En marfil, el polvo: cada grano sigue la órbita calculada que le deja el empuje de la luz. En azul, el gas, arrastrado por un viento solar tomado a 400 km/s. La dirección y la curvatura están calculadas; el brillo y los colores se han elegido para que se vean.',
   'sun.spots.label': 'Las manchas en esta fecha',
   'sun.spots.reading': 'Leyendo el registro…',
   'sun.spots.failed': 'El registro de manchas no se puede leer por ahora.',

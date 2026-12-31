@@ -3,6 +3,31 @@ import type { CardMessageKey } from './dict-card-en';
 
 export const cardPtBR: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'comet.tail.short':
+    'O cometa está a {au} UA do Sol. Nada ultrapassa a sua coma, com cerca de {length} de largura.',
+  'comet.tail.published':
+    'Comprimento ajustado a uma observação: pelo menos {length}, em {day}.',
+  'comet.tail.noGas':
+    'Em marfim, a poeira: cada grão segue a órbita calculada que o empurrão da luz lhe deixa. A cauda de gás foi procurada da Terra sem nunca ser vista: ela não é desenhada. O brilho e as cores foram escolhidos para que se possa vê-las.',
+  'comet.tail.label': 'Suas caudas nesta data',
+  'comet.tail.now':
+    'O cometa está a {au} UA do Sol. Comprimento da cauda: cerca de {length}.',
+  'comet.tail.far':
+    'O cometa está a {au} UA do Sol: além de 3 UA, a água do seu núcleo continua congelada e o Galaxy não desenha nenhuma cauda.',
+  'comet.tail.unknown':
+    'Sua posição nesta data ainda não foi lida, ou não está publicada.',
+  'comet.tail.millions': '{count} milhões de {unit}',
+  'comet.tail.observed':
+    'Comprimento ajustado a uma observação: {deg}° no céu, em {day}.',
+  'comet.tail.estimated':
+    'Comprimento estimado a partir do brilho publicado pelo JPL. Pode estar muito subestimado.',
+  'comet.tail.whole': 'Recuar para vê-las inteiras',
+  'comet.tail.earth': 'Vê-las do lado da Terra',
+  'comet.tail.near': 'Mais perto do Sol: {day}',
+  'comet.tail.seen': 'O dia da observação: {day}',
+  'comet.tail.show': 'Mostrar as caudas e a coma',
+  'comet.tail.note':
+    'Em marfim, a poeira: cada grão segue a órbita calculada que o empurrão da luz lhe deixa. Em azul, o gás, levado por um vento solar tomado a 400 km/s. A direção e a curvatura são calculadas; o brilho e as cores foram escolhidos para que se possa vê-las.',
   'sun.spots.label': 'As manchas nesta data',
   'sun.spots.reading': 'Lendo o registro…',
   'sun.spots.failed': 'O registro das manchas não pode ser lido no momento.',

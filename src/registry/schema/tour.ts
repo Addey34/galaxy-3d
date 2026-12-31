@@ -90,6 +90,12 @@ const step = z.discriminatedUnion('kind', [
        * toucherait la sphère, au-dessus de 60 elle ne cadrerait plus rien.
        */
       distanceRadii: z.number().min(1.5).max(60).optional(),
+      /**
+       * Pour une comète : reculer jusqu'à voir ses queues entières, au-dessus de son orbite (`whole`) ou depuis le côté de la
+       * Terre (`earth`), les deux boutons de sa fiche. Une queue mesure des millions de rayons du noyau : aucun `distanceRadii`
+       * ne la cadre. Exclusif des trois autres cadrages.
+       */
+      tails: z.enum(['whole', 'earth']).optional(),
     })
     .strict(),
   z
@@ -255,6 +261,17 @@ export const tourSchema = z
           code: 'custom',
           path: ['steps', index, 'side'],
           message: '`from` et `side` posent deux cadrages : en choisir un',
+        });
+      if (
+        s.kind === 'flyTo' &&
+        s.tails &&
+        (s.from ?? s.side ?? s.distanceRadii) !== undefined
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['steps', index, 'tails'],
+          message:
+            '`tails` pose son propre cadrage : ni `from`, ni `side`, ni `distanceRadii`',
         });
       if (s.kind === 'flyTo' && s.side === s.body)
         ctx.addIssue({

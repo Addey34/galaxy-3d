@@ -3,6 +3,31 @@ import type { CardMessageKey } from './dict-card-en';
 
 export const cardFr: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'comet.tail.short':
+    'La comète est à {au} UA du Soleil. Rien ne dépasse de sa chevelure, large d’environ {length}.',
+  'comet.tail.published':
+    'Longueur calée sur un relevé : {length} au moins, le {day}.',
+  'comet.tail.noGas':
+    'En ivoire, la poussière : chaque grain suit l’orbite calculée que lui laisse la poussée de la lumière. La queue de gaz a été cherchée depuis la Terre sans jamais être vue : elle n’est pas dessinée. L’éclat et les couleurs sont choisis pour qu’on les voie.',
+  'comet.tail.label': 'Ses queues à cette date',
+  'comet.tail.now':
+    'La comète est à {au} UA du Soleil. Longueur de queue : environ {length}.',
+  'comet.tail.far':
+    'La comète est à {au} UA du Soleil : au-delà de 3 UA, l’eau de son noyau reste gelée et Galaxy ne dessine pas de queue.',
+  'comet.tail.unknown':
+    'Sa position à cette date n’est pas encore lue, ou n’est pas publiée.',
+  'comet.tail.millions': '{count} millions de {unit}',
+  'comet.tail.observed':
+    'Longueur calée sur un relevé : {deg}° dans le ciel, le {day}.',
+  'comet.tail.estimated':
+    'Longueur estimée d’après l’éclat que publie le JPL. Elle peut être très sous-estimée.',
+  'comet.tail.whole': 'Reculer pour les voir entières',
+  'comet.tail.earth': 'Les voir du côté de la Terre',
+  'comet.tail.near': 'Au plus près du Soleil : {day}',
+  'comet.tail.seen': 'Le jour du relevé : {day}',
+  'comet.tail.show': 'Montrer les queues et la chevelure',
+  'comet.tail.note':
+    'En ivoire, la poussière : chaque grain suit l’orbite calculée que lui laisse la poussée de la lumière. En bleu, le gaz, emporté par un vent solaire pris à 400 km/s. Direction et courbure sont calculées ; l’éclat et les couleurs sont choisis pour qu’on les voie.',
   'sun.spots.label': 'Les taches à cette date',
   'sun.spots.reading': 'Lecture du relevé…',
   'sun.spots.failed':

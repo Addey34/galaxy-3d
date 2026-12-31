@@ -17,6 +17,7 @@ import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import { setupAtmosphereBlock } from './atmosphereBlock';
 import { setupCitiesBlock } from './citiesBlock';
+import { setupCometTailsBlock } from './cometTailsBlock';
 import type { CraftApproach, CraftOpener } from './craftAccess';
 import { setupCraftBlock } from './craftBlock';
 import { setupDiscoveryBlock } from './discoveryBlock';
@@ -53,6 +54,7 @@ export function setupCardBlocks(
   setupNotablePlacesBlock(api, bodyInfo);
   setupRingBlock(api, bodyInfo);
   setupSunSpotsBlock(api, bodyInfo);
+  setupCometTailsBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

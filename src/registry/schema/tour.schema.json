@@ -66,6 +66,13 @@
                 "type": "number",
                 "minimum": 1.5,
                 "maximum": 60
+              },
+              "tails": {
+                "type": "string",
+                "enum": [
+                  "whole",
+                  "earth"
+                ]
               }
             },
             "required": [

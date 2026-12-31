@@ -33,6 +33,7 @@ function toStep(step: TourStepRecord, where: string): TourStep {
         ...(step.distanceRadii !== undefined
           ? { distanceRadii: step.distanceRadii }
           : {}),
+        ...(step.tails !== undefined ? { tails: step.tails } : {}),
       };
     case 'jumpToDate':
       // Même forme déclarée que partout dans le registre : `{"$date": "…Z"}`, décodée par le

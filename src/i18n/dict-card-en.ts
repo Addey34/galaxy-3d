@@ -11,6 +11,31 @@
 
 export const cardEn = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'comet.tail.short':
+    'The comet is {au} AU from the Sun. Nothing reaches out of its coma, about {length} wide.',
+  'comet.tail.published':
+    'Length set from an observation: at least {length} on {day}.',
+  'comet.tail.noGas':
+    'In ivory, the dust: each grain follows the computed orbit that the push of sunlight leaves it. The gas tail was looked for from the Earth and never seen, so it is not drawn. Brightness and colours are chosen so that they can be seen.',
+  'comet.tail.label': 'Its tails on this date',
+  'comet.tail.now':
+    'The comet is {au} AU from the Sun. Tail length: about {length}.',
+  'comet.tail.far':
+    'The comet is {au} AU from the Sun: beyond 3 AU the water in its nucleus stays frozen, and Galaxy draws no tail.',
+  'comet.tail.unknown':
+    'Its position on this date has not been read yet, or is not published.',
+  'comet.tail.millions': '{count} million {unit}',
+  'comet.tail.observed':
+    'Length set from an observation: {deg}° across the sky on {day}.',
+  'comet.tail.estimated':
+    'Length estimated from the brightness published by JPL. It may be far too short.',
+  'comet.tail.whole': 'Step back to see them whole',
+  'comet.tail.earth': 'See them from the Earth’s side',
+  'comet.tail.near': 'Closest to the Sun: {day}',
+  'comet.tail.seen': 'The day of the observation: {day}',
+  'comet.tail.show': 'Show the tails and the coma',
+  'comet.tail.note':
+    'In ivory, the dust: each grain follows the computed orbit that the push of sunlight leaves it. In blue, the gas, carried by a solar wind taken at 400 km/s. Direction and curvature are computed; brightness and colours are chosen so that they can be seen.',
   'sun.spots.label': 'Sunspots at this date',
   'sun.spots.reading': 'Reading the record…',
   'sun.spots.failed': 'The sunspot record cannot be read right now.',
