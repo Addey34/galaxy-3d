@@ -5,7 +5,7 @@ import { blockExternalNetwork } from './netBlock';
 /**
  * JUPITER ET SATURNE OBSERVÉS (GAL-CATALOG-EXCELLENCE-001) : la fiche dit la NATURE de l'image (couleur
  * naturelle) et sa DATE d'observation, en clair, indépendante de la date de la scène, et que des latitudes
- * sont complétées ; le client demande le fichier de l'ÉDITION (`__opal_2025a_natural`), jamais l'ancien nom.
+ * sont complétées ; le client demande le fichier de l'ÉDITION (`__opal_…_natural`), jamais l'ancien nom.
  */
 test.beforeEach(async ({ page }) => {
   await blockExternalNetwork(page);
@@ -35,9 +35,9 @@ async function openCard(
   return textures;
 }
 
-for (const [body, day] of [
-  ['jupiter', 'December 11, 2025'],
-  ['saturn', 'August 29, 2025'],
+for (const [body, day, edition] of [
+  ['jupiter', 'December 11, 2025', '__opal_2025a_natural_'],
+  ['saturn', 'September 14, 2026', '__opal_2026a_natural_'],
 ] as const)
   test(`${body} : nature, date de l'observation, latitudes complétées, fichier de l'édition`, async ({
     page,
@@ -56,17 +56,11 @@ for (const [body, day] of [
     await expect(note).toContainText('not the date of the scene');
     await expect(note).toContainText('measured mean colour of their edges');
     await expect
-      .poll(
-        () =>
-          textures.filter((f) => f.includes('__opal_2025a_natural_')).length,
-        {
-          timeout: 30_000,
-        }
-      )
+      .poll(() => textures.filter((f) => f.includes(edition)).length, {
+        timeout: 30_000,
+      })
       .toBeGreaterThan(0);
-    expect(
-      textures.filter((f) => !f.includes('__opal_2025a_natural_'))
-    ).toEqual([]);
+    expect(textures.filter((f) => !f.includes(edition))).toEqual([]);
   });
 
 test('en français, et axe sur la fiche à 390 px sans débordement', async ({

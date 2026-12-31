@@ -454,6 +454,31 @@
       "path": "assets/models/kalliope/kalliope_shape_1k.glb",
       "bytes": 40220,
       "sha256": "b01a8874e6ea39bb702a246c9e711c7047009f320ea6efc93acf63ab9dd9481a"
+    },
+    {
+      "path": "assets/textures/ryugu/ryugu_surface__jaxa_2026_1k.jpg",
+      "bytes": 54987,
+      "sha256": "281b21c6e47ab55a00aae10e359e0bf0a56ba1d4b6c56c25fa7b1cfcaf60ea6c"
+    },
+    {
+      "path": "assets/textures/ryugu/ryugu_surface__jaxa_2026_2k.jpg",
+      "bytes": 201755,
+      "sha256": "2252b29ad65a590fc5e427513a3efefd908a2add8d459d73492c8eb78b27ba6a"
+    },
+    {
+      "path": "assets/textures/ryugu/ryugu_surface__jaxa_2026_4k.jpg",
+      "bytes": 655515,
+      "sha256": "bf2f3f2f0be5982187db0bd85ee3d4bc8b88dba75b77edb33dedd3923dc1399c"
+    },
+    {
+      "path": "assets/textures/ryugu/ryugu_surface__jaxa_2026_8k.jpg",
+      "bytes": 1859448,
+      "sha256": "ed7a4d69e96cc9480d62b26a577ef0e3352da40444a73cdf2afe71f1ee7aaeaf"
+    },
+    {
+      "path": "assets/textures/saturn/saturn_surface__opal_2026a_natural_1k.jpg",
+      "bytes": 17232,
+      "sha256": "7180ab2697554c38d255e2f89d8c4a1489b2b91a52535037922ae6ac4518b123"
     }
   ],
   "retain": [
@@ -930,6 +955,12 @@
       "bytes": 81986,
       "sha256": "211b6ab37bc1b0060dd1d53afc5222e797c2e15b0fc4a8c93ffa15d63c8ffc59",
       "commit": "11d0d73897403c775951f4d3dadcc4b34972ca8c"
+    },
+    {
+      "path": "assets/textures/ryugu/ryugu_surface_1k.jpg",
+      "bytes": 44411,
+      "sha256": "c0d79e076c0f15cdafe54a178cd27bb2cef3ab1bfdeca6e72fa49af33aa48f8d",
+      "commit": "815b1d5384099e67747bbaab0f2e6cca7e81cfd0"
     }
   ],
   "replace": [

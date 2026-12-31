@@ -4,7 +4,8 @@
  *
  *   node scripts/mosaic-onc-images.mjs --dir <dossier> --out carte.tif [--step 0.25]
  *
- * Aucune carte d'albédo de Ryugu n'est publiée comme donnée. PSI sert pourtant, dans la collection
+ * SUPERSEDED le 2026-12-31 : la JAXA publie ses cartes depuis février 2026, et la carte livrée vient d'elles
+ * (`scripts/compose-ryugu-map.mjs`) ; il reste d'ici la COULEUR moyenne. Alors, aucune carte d'albédo de Ryugu n'était publiée comme donnée. PSI sert pourtant, dans la collection
  * `urn:jaxa:darts:hyb2_onc:data_reflectance_coregistered`, des cubes à SEPT filtres (390, 480,
  * 550, 589, 700, 860 et 950 nm) étalonnés, photométriquement corrigés et recalés (`*_l2erc.fit`),
  * et pour chacun ses plans géométriques (`*_l2dbpc.fit`, collection `geometry`) : longitude,

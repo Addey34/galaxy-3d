@@ -182,8 +182,8 @@ describe('relevés d’observation', () => {
   it('date une texture par les jours qu’elle écrit, une mosaïque par sa fiche', () => {
     const of = (id: string) => records.find((r) => r.id === id)!;
     expect(of('ryugu-surface')).toMatchObject({
-      from: '2018-06-28T00:00:00Z',
-      to: '2018-07-12T00:00:00Z',
+      from: '2018-06-30T00:00:00Z',
+      to: '2018-11-22T00:00:00Z',
     });
     expect(of('triton-voyager2-global-600m').from).toBe('1989-06-07T18:39:36Z');
     expect(of('titan-cassini-vims-colorratio-global-32ppd').optIn).toBe(true);

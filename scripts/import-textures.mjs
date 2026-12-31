@@ -564,26 +564,22 @@ const IMPORTS = [
     tier: 'free',
   },
   {
-    // Carte d'albédo FABRIQUÉE le 2026-10-05 : aucune n'est publiée comme donnée. Cubes ONC à sept
-    // filtres, photométriquement corrigés et recalés (urn:jaxa:darts:hyb2_onc:data_reflectance_
-    // coregistered, PSI), reportés par leurs plans de latitude et longitude :
-    // `scripts/mosaic-onc-images.mjs --step 0.25` (550 nm), puis `scripts/compose-albedo-texture.mjs`
-    // avec le même fichier en trois bandes, `--albedo 0.045` (Sugita et al. 2019) et `--width 1440`.
-    // Grille : longitude 0 au bord gauche, Est vers la droite, d'où le recentrage. Teinte : la
-    // couleur MOYENNE de 700, 550 et 480 nm (rapports 1,013 / 1 / 0,994) ; ses variations ne se
-    // reproduisent pas d'une date à l'autre, celles de l'albédo si (r 0,79 à 0,84).
+    // Refaite le 2026-12-31 depuis les cartes que la JAXA publie depuis février 2026 (map_product de DARTS) : l'albédo normal à 550 nm
+    // (Yokota et al. 2021), multiplié par le détail de deux mosaïques de photos : `scripts/compose-ryugu-map.mjs`, puis
+    // `scripts/compose-albedo-texture.mjs` avec le même fichier en trois bandes, `--albedo 0.045` (Sugita et al. 2019) et `--width 8192`.
+    // Grille : longitude 0 au bord gauche, Est vers la droite, d'où le recentrage. Teinte : la couleur MOYENNE de 700, 550 et 480 nm
+    // mesurée le 2026-10-05 sur les cubes à sept filtres (`scripts/mosaic-onc-images.mjs`, rapports 1,013 / 1 / 0,994).
     body: 'ryugu',
     layer: 'surface',
-    src: `${V1}/ryugu/ryugu_onc_albedo.png`,
-    resolutions: ['1k'],
-    // Lacunes déjà comblées par propagation dans la mosaïque : le flou unique de `fillHoles`
-    // laissait noires les calottes polaires jamais vues.
+    edition: 'jaxa_2026',
+    src: `${SMALL_BODY_MAPS}/ryugu_jaxa_2026.png`,
+    resolutions: ['1k', '2k', '4k', '8k'],
     fillHoles: false,
     tint: [255, 254, 253],
     centerLongitude: 180,
-    source: 'https://darts.isas.jaxa.jp/doi/hyb2/hyb2-00200.html',
+    source: 'https://data.darts.isas.jaxa.jp/pub/hayabusa2/map_product/',
     license: 'CC BY 4.0',
-    credit: 'ISAS/JAXA Hayabusa2 ONC (Sugita et al.), données modifiées',
+    credit: 'ISAS/JAXA Hayabusa2 ONC, données modifiées',
     tier: 'free',
   },
   {
@@ -1068,6 +1064,20 @@ const IMPORTS = [
     layer: 'surface',
     edition: 'opal_2018a_natural',
     src: `${GIANTS}/saturn-2018a.png`,
+    resolutions: ['4k', '2k', '1k'],
+    fillHoles: false,
+    centerLongitude: 180,
+    unobserved: 'latitude-band-mean',
+    unobservedMarginDeg: 3,
+    unobservedBandDeg: 2,
+    ...OPAL,
+  },
+  {
+    // Hubble OPAL, rotation 2026a (2026-09-14, cycle 33), même cadrage.
+    body: 'saturn',
+    layer: 'surface',
+    edition: 'opal_2026a_natural',
+    src: `${GIANTS}/saturn-2026a.png`,
     resolutions: ['4k', '2k', '1k'],
     fillHoles: false,
     centerLongitude: 180,

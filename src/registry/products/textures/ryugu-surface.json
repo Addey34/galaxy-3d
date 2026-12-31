@@ -13,39 +13,42 @@
     },
     {
       "rel": "via",
-      "href": "https://sbnarchive.psi.edu/pds4/hayabusa2/hyb2_onc/"
+      "href": "https://data.darts.isas.jaxa.jp/pub/hayabusa2/map_product/"
     },
     {
       "rel": "describedby",
-      "href": "https://darts.isas.jaxa.jp/doi/hyb2/hyb2-00200.html"
+      "href": "https://jlpeda.jaxa.jp/en/product/archive/detail_02/"
     }
   ],
   "providers": [
     {
-      "name": "ISAS/JAXA, Hayabusa2 ONC (Sugita, S. et al., Hayabusa2 Optical Navigation Camera Data, doi:10.17597/isas.darts/hyb2-00200)",
-      "roles": ["licensor", "producer"]
+      "name": "ISAS/JAXA, Global Base Map Images of Ryugu (JADE2), Hayabusa2 ONC; normal albedo map of Yokota et al. 2021, doi:10.3847/PSJ/ac14ba",
+      "roles": [
+        "licensor",
+        "producer"
+      ]
     }
   ],
   "tier": "free",
   "colorNature": "colorized",
   "seen": {
-    "share": 0.87,
+    "share": 0.92,
     "probe": "Hayabusa2",
     "rest": "edges"
   },
   "review": {
     "status": "ready",
     "processing": "import-textures",
-    "downloadUrl": "https://sbnarchive.psi.edu/pds4/hayabusa2/hyb2_onc/data_reflectance_coregistered/",
-    "sourcePage": "https://darts.isas.jaxa.jp/doi/hyb2/hyb2-00200.html",
-    "sourceResolution": "0.25 degree/pixel albedo map built from 27 ONC seven-filter cubes (2018-06-28, 2018-07-03, 2018-07-12)",
-    "sourcePixelWidth": 1440,
+    "downloadUrl": "https://data.darts.isas.jaxa.jp/pub/hayabusa2/map_product/",
+    "sourcePage": "https://jlpeda.jaxa.jp/en/product/archive/detail_02/",
+    "sourceResolution": "0.036 degree/pixel photomosaic of the low latitudes (2018-10-03 and 2018-10-04), 0.1 degree/pixel photomosaic elsewhere (2018-06-30 to 2018-11-22) and 0.1 degree/pixel normal albedo map",
+    "sourcePixelWidth": 10000,
     "projection": "equirectangular",
     "qualityClass": "native",
-    "note": "Fabriquee le 2026-10-05 : aucune carte d'albedo de Ryugu n'est publiee comme donnee. Cubes ONC a sept filtres, photometriquement corriges et recales (collection data_reflectance_coregistered), reportes par leurs plans de latitude et longitude (scripts/mosaic-onc-images.mjs), ponderes par cos i . cos e, pixels vus et eclaires sous 70 degres ; deux cubes du 2018-06-28 ecartes (bandes 860 et 950 nm vides). Luminosite calee sur l'albedo geometrique publie 0,045 (Sugita et al. 2019) par scripts/compose-albedo-texture.mjs. Temoins : l'albedo a 550 nm se reproduit d'une date a l'autre (r 0,79 a 0,84 par blocs de 2 degres, 0,73 a 0,83 sans la moyenne de chaque latitude) ; les longitudes des plans sont celles du modele livre (residu d'emission median 9,4 degres contre 17 a 18 decale ou en miroir). La COULEUR ne se reproduit pas entre dates : seule sa moyenne est posee (rapports 700/550/480 nm 1,013 / 1 / 0,994). 87 % de la surface mesuree ; les ombres et les poles sont combles sans detail invente.",
-    "license": "Government of Japan Standard Terms of Use 2.0, compatible CC BY 4.0 (ISAS Data Policy, read 2026-10-05)",
+    "note": "Refaite le 2026-12-31 : la JAXA publie depuis fevrier 2026 les cartes que la fiche disait absentes. L'albedo normal a 550 nm (Yokota et al. 2021, Soleil dans le dos, presque sans ombre) est multiplie par le detail de deux mosaiques de photos, chacune divisee par sa version floutee sur 1,5 degre : les rochers restent, l'ombrage du jour des photos, que l'application calcule, s'en va (scripts/compose-ryugu-map.mjs). Temoins mesures ce jour : les deux mosaiques se superposent au pixel (correlation 0,85 au decalage nul) et l'albedo tombe sur la premiere (0,32, decalage nul) ; la carte du 2026-10-05, faite par Galaxy de 27 cubes ONC, s'y retrouve a sa place (0,38, contre 0,04 en miroir). La mosaique fine couvre 37,5 % du sol ; 92 % de la surface mesuree par des photos. Hors de la bande fine la source s'arrete a 3 600 pixels de tour, le palier 8k n'y ajoute rien. Entre 62 et 72 degres de latitude le detail des photos s'eteint, car elles y etirent des vues rasantes ; au-dela, l'albedo seul, floute et borne a 4 % autour de sa mediane. Luminosite calee sur l'albedo geometrique publie 0,045 (Sugita et al. 2019). Couleur : la moyenne mesuree le 2026-10-05 (rapports 700/550/480 nm 1,013 / 1 / 0,994), ses variations ne se reproduisant pas d'une date a l'autre.",
+    "license": "Government of Japan Standard Terms of Use 2.0, compatible CC BY 4.0 (ISAS Data Policy, read 2026-10-05 and 2026-12-31)",
     "credit": "ISAS/JAXA",
     "attributionNeeded": true,
-    "provenanceNote": "ISAS data policy (read 2026-10-05): free use including commercial; credit 'ISAS/JAXA'; state that the data were modified and how (mosaicked from ONC cubes, calibrated to the published albedo, mean colour only)."
+    "provenanceNote": "ISAS data policy (read 2026-10-05 and 2026-12-31), served by ISAS's own archive DARTS: free use including commercial; credit 'ISAS/JAXA'; state that the data were modified and how (albedo map multiplied by the fine detail of two photomosaics, calibrated to the published albedo, mean colour only)."
   }
 }

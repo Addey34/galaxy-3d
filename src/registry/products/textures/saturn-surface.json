@@ -30,23 +30,23 @@
   "colorNature": "natural",
   "filled": true,
   "observed": {
-    "from": "2025-08-29T05:53:28Z",
-    "to": "2025-08-29T14:20:17Z"
+    "from": "2026-09-14T09:19:28Z",
+    "to": "2026-09-14T17:43:27Z"
   },
-  "sourceUrl": "https://archive.stsci.edu/hlsp/opal/opal-saturn-cycle-32",
+  "sourceUrl": "https://archive.stsci.edu/hlsp/opal/opal-saturn-cycle-33",
   "review": {
     "status": "ready",
     "processing": "import-textures",
-    "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f502n_v1_globalmap.fits",
-    "sourcePage": "https://archive.stsci.edu/hlsp/opal/opal-saturn-cycle-32",
-    "sourceResolution": "5 pixels/degree global map (1800 x 900), Hubble WFC3/UVIS, rotation 2025a",
+    "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle33/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2026a_f502n_v1_globalmap.fits",
+    "sourcePage": "https://archive.stsci.edu/hlsp/opal/opal-saturn-cycle-33",
+    "sourceResolution": "5 pixels/degree global map (1800 x 900), Hubble WFC3/UVIS, rotation 2026a",
     "sourcePixelWidth": 1800,
     "projection": "equirectangular",
     "qualityClass": "dynamic",
-    "license": "CC BY 4.0 (FITS header LICENSE, LIC_ATTR read 2026-11-26)",
+    "license": "CC BY 4.0 (FITS header LICENSE, LIC_ATTR read 2026-12-31)",
     "credit": "NASA, ESA, A.A. Simon, M.H. Wong",
     "attributionNeeded": true,
-    "note": "Couleur NATURELLE depuis le 2026-12-25 (`pnpm giants:colours`, qui dit la methode et ses temoins) : les trois cartes calibrees du jeu (FITS, un filtre chacune) remplacent le composite du producteur, qui etirait chaque filtre a part. Remplace le 2026-11-26 la carte de Solar System Scope (illustrative). Filtres F631N, F502N et F395N, premiere rotation du cycle 32 : 2025-08-29 05:53:28 a 14:20:17 UTC (README du jeu), cinq mois apres le passage de la Terre dans le plan des anneaux. Cadrage du README : bord gauche = 360 degres Ouest System III, decroissant vers la droite (meme cadrage que Jupiter), roule d'un demi-tour. Latitudes non observees : calottes au-dela d'environ 82 degres et une bande d'environ 1,6 degre pres de 3 degres Nord (ombre et tranche des anneaux), plus 3 degres de franges : calottes a la couleur moyenne mesuree des 2 degres qui les bordent, bande au passage lineaire entre ses deux bords, sans detail en longitude. Une couture verticale de la mosaique du producteur reste visible. 1k au plus : 1800 px de source."
+    "note": "Couleur NATURELLE depuis le 2026-12-25 (`pnpm giants:colours`, qui dit la methode et ses temoins) : les trois cartes calibrees du jeu (FITS, un filtre chacune) remplacent le composite du producteur, qui etirait chaque filtre a part. Remplace le 2026-11-26 la carte de Solar System Scope (illustrative). Filtres F631N, F502N et F395N, premiere rotation du cycle 33 : 2026-09-14 09:19:28 a 17:43:27 UTC (README du jeu) ; jusqu'au 2026-12-31 la carte montree etait celle du 2025-08-29, gardee comme observation datee. Cadrage du README : bord gauche = 360 degres Ouest System III, decroissant vers la droite (meme cadrage que Jupiter), roule d'un demi-tour. Latitudes non observees : calotte au-dela d'environ 76 degres Nord et une bande d'environ 11 degres au nord de l'equateur (anneaux et leur ombre), plus 3 degres de franges : calottes a la couleur moyenne mesuree des 2 degres qui les bordent, bande au passage lineaire entre ses deux bords, sans detail en longitude. Une couture verticale de la mosaique du producteur reste visible. 1k au plus : 1800 px de source."
   },
   "editions": [
     {
@@ -89,7 +89,21 @@
       "tiers": ["1k"],
       "colorNature": "natural",
       "filledShare": 0.147,
-      "note": "Edition publiee le 2026-11-26, cinq mois apres le passage de la Terre dans le plan des anneaux. 14,7 % de la surface completes."
+      "note": "Edition publiee le 2026-11-26, montree par defaut jusqu'au 2026-12-31 ; cinq mois apres le passage de la Terre dans le plan des anneaux. 14,7 % de la surface completes."
+    },
+    {
+      "edition": "opal_2026a_natural",
+      "observed": {
+        "from": "2026-09-14T09:19:28Z",
+        "to": "2026-09-14T17:43:27Z"
+      },
+      "downloadUrl": "https://archive.stsci.edu/missions/hlsp/opal/cycle33/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2026a_f502n_v1_globalmap.fits",
+      "sourcePage": "https://archive.stsci.edu/hlsp/opal/opal-saturn-cycle-33",
+      "sourcePixelWidth": 1800,
+      "tiers": ["1k"],
+      "colorNature": "natural",
+      "filledShare": 0.213,
+      "note": "Le pole Sud est vu jusqu'au bout ; les anneaux et leur ombre cachent une bande au nord de l'equateur, au passage lineaire entre ses deux bords. 21,3 % de la surface completes."
     }
   ]
 }

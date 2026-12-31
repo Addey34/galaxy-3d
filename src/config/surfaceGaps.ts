@@ -1,12 +1,68 @@
 /**
- * LE RELIEF QUI MANQUE ET LES RÉGIONS QU'ON N'A PAS CUITES, ET POURQUOI (lot 6, recherche du 2026-12-30).
+ * LE RELIEF QUI MANQUE ET LES RÉGIONS QU'ON N'A PAS CUITES, ET POURQUOI (lot 6), LES TEXTURES PLAFONNÉES (lot 22).
  *
  * Module PUR, lu par l'inventaire (`pnpm inventory:gaps`) et par son test, jamais par l'application. Même règle que
  * `shapeModelGaps.ts` : un manque se comble ou s'écrit avec sa raison, et « personne n'a cherché » ne se confond pas avec « rien n'existe ».
  *
  * Où on a cherché : le registre du PDS (`pds.mcp.nasa.gov/api/search`), les tableaux de produits de l'USGS
- * (`fdp.astrogeology.usgs.gov/fdp/{jupiter,saturn,uranus,neptune}/`), DataCite.
+ * (`fdp.astrogeology.usgs.gov/fdp/{jupiter,saturn,uranus,neptune}/`), DataCite ; pour les textures, en plus : le STAC de l'USGS, les
+ * catalogues Trek de la NASA, le programme OPAL de Hubble (MAST), l'archive DARTS de la JAXA.
  */
+/** Le jour de la dernière recherche complète. */
+export const SEARCHED_ON = '2026-12-31';
+
+const OPAL =
+  'la carte du dernier cycle de Hubble (OPAL) ; le programme n’en publie pas de plus fine';
+const VOYAGER =
+  'carte faite par Galaxy de toutes les images utiles de Voyager 2, seul passage ; le pixel de la meilleure image fixe le palier';
+const LORRI = 'carte faite par Galaxy des images de New Horizons, seul passage';
+const LUCY =
+  'carte faite par Galaxy des images de Lucy ; aucune carte de l’equipe au registre du PDS';
+const STOOKE =
+  'photomosaique de Stooke, V3.0 ; la reedition PDS4 de septembre 2025 est a l’archive des petits corps du PDS, qui oppose un controle anti-robot';
+
+/** Pourquoi la texture d'un monde s'arrête sous le palier suivant, une fois une source plus fine cherchée. */
+export const TEXTURE_CEILINGS: Readonly<Record<string, string>> = {
+  jupiter: OPAL,
+  saturn: OPAL,
+  uranus: OPAL,
+  neptune: OPAL,
+  miranda: VOYAGER,
+  ariel: VOYAGER,
+  umbriel: VOYAGER,
+  titania: VOYAGER,
+  oberon: VOYAGER,
+  proteus: VOYAGER,
+  nix: LORRI,
+  hydra: LORRI,
+  dinkinesh: LUCY,
+  donaldjohanson: LUCY,
+  deimos: STOOKE,
+  ida: STOOKE,
+  steins: STOOKE,
+  itokawa:
+    'photomosaique de Stooke ; aucune carte globale plus fine a l’archive DARTS de la JAXA ni au registre du PDS',
+  ceres:
+    'les mosaiques plus fines (LAMO et 59 pixels par degre) sont servies de pres en tuiles ; en carte du globe elles noircissent ou brulent les poles, la lumiere du jour des photos n’y est pas corrigee (essaye le 2026-12-31)',
+  iapetus:
+    'la mosaique de 803 m de l’USGS ; rien de plus fin au STAC ni au registre du PDS',
+  mimas:
+    'la mosaique DLR de 216 m ; les cartes du modele SPC sont a l’archive des petits corps du PDS, qui oppose un controle anti-robot',
+  phoebe:
+    'la carte de 233 m de l’equipe des cameras ; les cartes du modele SPC sont a l’archive des petits corps du PDS, qui oppose un controle anti-robot',
+  hyperion:
+    'carte faite par Galaxy de cinquante-deux images de Cassini ; aucune carte publiee, la lune culbute',
+  pallas: 'carte faite par Galaxy d’images du VLT : aucune sonde n’y est allee',
+  lutetia:
+    'carte faite par Galaxy des images de Rosetta, seul passage ; aucune carte publiee comme donnee',
+  arrokoth:
+    'carte d’albedo publiee avec le modele de 2024, tiree des images les mieux resolues du seul passage',
+  'tempel-1': 'mosaique livree avec le modele de forme par ses auteurs',
+  'hartley-2': 'mosaique livree avec le modele de forme par ses auteurs',
+  'churyumov-gerasimenko':
+    'atlas fait par Galaxy de vingt-deux images de Rosetta ; aucune carte publiee comme donnee',
+};
+
 export type ReliefGapReason =
   | 'no-solid-surface'
   | 'published-behind-manual-download'

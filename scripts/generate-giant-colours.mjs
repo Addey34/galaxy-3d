@@ -53,7 +53,12 @@ const GIANTS = {
   saturn: {
     column: 4,
     filters: VISIBLE,
-    maps: { '2018a': [25, 2], '2022a': [29, 1], '2025a': [32, 1] },
+    maps: {
+      '2018a': [25, 2],
+      '2022a': [29, 1],
+      '2025a': [32, 1],
+      '2026a': [33, 1],
+    },
   },
   uranus: {
     column: 5,
