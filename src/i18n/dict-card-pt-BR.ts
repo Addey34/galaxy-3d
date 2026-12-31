@@ -3,6 +3,87 @@ import type { CardMessageKey } from './dict-card-en';
 
 export const cardPtBR: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  // ── L’intérieur des mondes (lot 35) ──
+  'interior.label': 'O interior, em corte',
+  'interior.read': 'lido em {day}',
+  'interior.scale':
+    'Desenhado em escala, da superfície no alto ao centro embaixo. As cores foram escolhidas. Uma linha tracejada marca a incerteza publicada.',
+  'interior.range': '{from} a {to}{unit}',
+  'interior.max': 'no máximo {amount}',
+  'interior.thickness': 'espessura: {amount}',
+  'interior.radius': 'raio: {amount}',
+  'interior.percent': 'raio: {percent}% do total, ou seja, {amount}',
+  'interior.deducedThickness':
+    'espessura deduzida das outras camadas: cerca de {amount}',
+  'interior.deducedRadius':
+    'raio deduzido das outras camadas: cerca de {amount}',
+  'interior.unmeasured':
+    'Sem corte: não encontramos nenhuma medida publicada do tamanho de suas camadas.',
+  'interior.basis.waves':
+    'Medido a partir das vibrações do Sol, vistas em sua superfície.',
+  'interior.basis.quakes':
+    'Medido sobretudo graças aos sismos, cujas ondas atravessam suas camadas.',
+  'interior.basis.spin':
+    'Calculado a partir de sua massa e de seu modo de girar.',
+  'interior.basis.gravity':
+    'Calculado para reproduzir sua gravidade, medida por sondas. Outras disposições de camadas continuam possíveis.',
+  'interior.basis.rings':
+    'Calculado a partir das ondas que Saturno levanta em seus anéis e de sua gravidade.',
+  'interior.basis.tides':
+    'Calculado a partir de como Saturno deforma esta lua a cada volta, medido pela Cassini.',
+  'interior.basis.orbit':
+    'Calculado a partir da lenta deriva de sua órbita, acompanhada nos dados da Cassini.',
+  'interior.layer.convective': 'Zona que borbulha',
+  'interior.layer.radiative': 'Zona que a luz atravessa lentamente',
+  'interior.layer.fusion': 'Núcleo, onde nasce a energia',
+  'interior.layer.crust': 'Crosta de rocha',
+  'interior.layer.mantle': 'Manto de rocha',
+  'interior.layer.rock': 'Rocha: crosta e manto',
+  'interior.layer.moltenRock': 'Rocha fundida',
+  'interior.layer.liquidCore': 'Núcleo de ferro líquido',
+  'interior.layer.solidCore': 'Núcleo de ferro sólido',
+  'interior.layer.metalCore': 'Núcleo de metal',
+  'interior.layer.hydrogen': 'Hidrogênio e hélio',
+  'interior.layer.diluteCore':
+    'Núcleo difuso: elementos pesados misturados ao hidrogênio',
+  'interior.layer.waterRich': 'Fluido rico em água',
+  'interior.layer.carbonNitrogen': 'Fluido de carbono, nitrogênio e hidrogênio',
+  'interior.layer.rockCore': 'Núcleo de rocha',
+  'interior.layer.iceOcean': 'Gelo, e provavelmente um oceano abaixo',
+  'interior.layer.ice': 'Gelo',
+  'interior.layer.ocean': 'Oceano de água líquida',
+  'interior.layer.iceThenRock':
+    'Gelo sob pressão, depois rocha: limite não medido',
+  'interior.layer.iceRock': 'Gelo e rocha misturados',
+  'interior.layer.rockMetalCore': 'Núcleo de rocha e metal',
+  'interior.layer.pressureIce': 'Gelo sob pressão',
+  'interior.layer.oceanThenRock': 'Oceano, depois rocha: limite não medido',
+  'interior.layer.iceSaltCrust': 'Crosta de gelo, sais e minerais hidratados',
+  'interior.layer.hydratedRock': 'Rocha hidratada, como a argila',
+  'interior.note.venus': 'Uma estimativa grosseira, segundo seus autores.',
+  'interior.note.mars': 'O núcleo sólido só foi anunciado em 2025.',
+  'interior.note.jupiter':
+    'O núcleo não tem borda nítida. Outros cálculos do mesmo estudo o encontram bem menor.',
+  'interior.note.saturn':
+    'O núcleo não tem borda nítida: sua rocha e seu gelo rareiam pouco a pouco para cima.',
+  'interior.note.iceGiants':
+    'Um modelo entre outros: a Voyager 2 é a única sonda que passou perto de Urano e Netuno.',
+  'interior.note.io':
+    'O tamanho do núcleo depende de sua composição, desconhecida. Em 2025, as medidas da Juno descartaram um oceano de magma perto da superfície.',
+  'interior.note.europa':
+    'A gravidade não diz onde acaba o gelo e onde começa o oceano.',
+  'interior.note.ganymede':
+    'As espessuras do gelo e do oceano são estimativas.',
+  'interior.note.callisto':
+    'Os mesmos dados também admitem uma Calisto sem camadas, com gelo e rocha misturados até o centro.',
+  'interior.note.titan':
+    'Por muito tempo se atribuiu a Titã um oceano sob o gelo. Este estudo de 2025, que retoma as medidas da Cassini, o descarta em favor de um gelo perto de derreter.',
+  'interior.note.dione':
+    'Um estudo posterior admite muitas soluções e prefere um gelo mais espesso sobre um oceano mais fino.',
+  'interior.note.mimas':
+    'Um oceano jovem: provavelmente menos de 25 milhões de anos, segundo este estudo.',
+  'interior.note.ceres':
+    'As medidas da sonda Dawn não vão além de cerca de 100 km de profundidade.',
   'shadow.label': 'As sombras de suas luas',
   'shadow.now': 'Sombra sobre o planeta nesta data: {moons}.',
   'shadow.none': 'Nenhuma sombra de lua sobre o planeta nesta data.',

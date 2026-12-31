@@ -41,6 +41,8 @@ const DEFERRED_READERS: Record<string, string> = {
   'ui/sunSpotsBlock.ts': 'cardBlocks',
   'ui/cometTailsBlock.ts': 'cardBlocks',
   'ui/moonShadowsBlock.ts': 'cardBlocks',
+  'ui/interiorBlock.ts': 'cardBlocks',
+  'core/interior.ts': 'cardBlocks',
   'ui/surfaceEditionsBlock.ts': 'cardBlocks',
   'ui/tumbleBlock.ts': 'cardBlocks',
   'ui/lifespanBlock.ts': 'cardBlocks',

@@ -11,6 +11,86 @@
 
 export const cardEn = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  // ── L’intérieur des mondes (lot 35) ──
+  'interior.label': 'Inside, in cross-section',
+  'interior.read': 'read on {day}',
+  'interior.scale':
+    'Drawn to scale, from the surface at the top to the centre at the bottom. The colours are chosen. A dashed line marks the published uncertainty.',
+  'interior.range': '{from} to {to}{unit}',
+  'interior.max': 'at most {amount}',
+  'interior.thickness': 'thickness: {amount}',
+  'interior.radius': 'radius: {amount}',
+  'interior.percent': 'radius: {percent}% of the whole, or {amount}',
+  'interior.deducedThickness':
+    'thickness worked out from the other layers: about {amount}',
+  'interior.deducedRadius':
+    'radius worked out from the other layers: about {amount}',
+  'interior.unmeasured':
+    'No cross-section: we found no published measurement of the size of its layers.',
+  'interior.basis.waves':
+    'Measured from the vibrations of the Sun, seen on its surface.',
+  'interior.basis.quakes':
+    'Measured mostly from quakes, whose waves cross its layers.',
+  'interior.basis.spin': 'Calculated from its mass and from the way it spins.',
+  'interior.basis.gravity':
+    'Calculated to match its gravity, measured by spacecraft. Other arrangements of layers remain possible.',
+  'interior.basis.rings':
+    'Calculated from the waves Saturn raises in its own rings, and from its gravity.',
+  'interior.basis.tides':
+    'Calculated from the way Saturn deforms it at each orbit, measured by Cassini.',
+  'interior.basis.orbit':
+    'Calculated from the slow drift of its orbit, tracked in Cassini’s data.',
+  'interior.layer.convective': 'Zone that churns like boiling water',
+  'interior.layer.radiative': 'Zone that light crosses slowly',
+  'interior.layer.fusion': 'Core, where the energy is made',
+  'interior.layer.crust': 'Rock crust',
+  'interior.layer.mantle': 'Rock mantle',
+  'interior.layer.rock': 'Rock: crust and mantle',
+  'interior.layer.moltenRock': 'Molten rock',
+  'interior.layer.liquidCore': 'Liquid iron core',
+  'interior.layer.solidCore': 'Solid iron core',
+  'interior.layer.metalCore': 'Metal core',
+  'interior.layer.hydrogen': 'Hydrogen and helium',
+  'interior.layer.diluteCore':
+    'Spread-out core: heavy elements mixed with hydrogen',
+  'interior.layer.waterRich': 'Fluid rich in water',
+  'interior.layer.carbonNitrogen': 'Fluid of carbon, nitrogen and hydrogen',
+  'interior.layer.rockCore': 'Rock core',
+  'interior.layer.iceOcean': 'Ice, and probably an ocean beneath it',
+  'interior.layer.ice': 'Ice',
+  'interior.layer.ocean': 'Ocean of liquid water',
+  'interior.layer.iceThenRock':
+    'Ice under pressure, then rock: boundary not measured',
+  'interior.layer.iceRock': 'Ice and rock mixed together',
+  'interior.layer.rockMetalCore': 'Core of rock and metal',
+  'interior.layer.pressureIce': 'Ice under pressure',
+  'interior.layer.oceanThenRock': 'Ocean, then rock: boundary not measured',
+  'interior.layer.iceSaltCrust': 'Crust of ice, salts and hydrated minerals',
+  'interior.layer.hydratedRock': 'Hydrated rock, like clay',
+  'interior.note.venus': 'Its authors call this a rough estimate.',
+  'interior.note.mars': 'The solid core was only announced in 2025.',
+  'interior.note.jupiter':
+    'The core has no sharp edge. Other calculations in the same study find it much smaller.',
+  'interior.note.saturn':
+    'The core has no sharp edge: its rock and ice thin out little by little upwards.',
+  'interior.note.iceGiants':
+    'One model among several: Voyager 2 is the only spacecraft that has flown past Uranus and Neptune.',
+  'interior.note.io':
+    'The size of the core depends on what it is made of, which is unknown. In 2025, Juno’s measurements ruled out an ocean of magma close to the surface.',
+  'interior.note.europa':
+    'Gravity does not tell where the ice stops and where the ocean begins.',
+  'interior.note.ganymede':
+    'The thicknesses of the ice and of the ocean are estimates.',
+  'interior.note.callisto':
+    'The same data also allow a Callisto without layers, ice and rock mixed down to the centre.',
+  'interior.note.titan':
+    'Titan was long thought to hide an ocean under its ice. This 2025 study, which goes back to Cassini’s measurements, rules it out in favour of ice close to melting.',
+  'interior.note.dione':
+    'A later study accepts many arrangements, and prefers thicker ice over a thinner ocean.',
+  'interior.note.mimas':
+    'A young ocean: probably less than 25 million years old, according to this study.',
+  'interior.note.ceres':
+    'Dawn’s measurements do not reach deeper than about 100 km.',
   'shadow.label': 'Its moons’ shadows',
   'shadow.now': 'Shadow on the planet on this date: {moons}.',
   'shadow.none': 'No moon’s shadow is on the planet on this date.',

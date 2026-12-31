@@ -3040,6 +3040,15 @@ répertoire haché et la grille des tuiles DEMANDÉES.
 
 ### La descente regarde l'horizon : une bascule géométrique, et un quadtree de carreaux (lot 48, pas 5)
 
+**L'intérieur des mondes, en coupe (lot 35, 2026-12-31).** `scripts/interior-targets.json` déclare, de la surface au centre, chaque couche
+avec sa mesure telle qu'elle est publiée (épaisseur, rayon, ou part du rayon) et la phrase qui la donne ; `pnpm interiors:generate` refuse une
+phrase absente de la page lue, un nombre absent de la phrase, une frontière que rien ne fixe et deux mesures qui se contredisent. Une couche
+sans mesure est DÉDUITE de ses voisines, et la fiche le dit. `core/interior` (pur) écrit la phrase de chaque couche et les arrêts du dégradé :
+la fiche (`ui/interiorBlock`) et la page publiée (`seo/bodyLandingPage`) disent donc la même chose. Un bord que la publication dit étalé
+(Jupiter, Saturne) est un fondu, une incertitude visible est un trait en pointillés, et une croûte trop mince pour être vue reste trop mince.
+Les grands mondes sans mesure trouvée sont dans `unmeasured` ; un test exige que chaque planète et chaque lune de plus de 190 km de rayon soit
+d'un côté ou de l'autre. Titan est montré SANS océan, d'après l'étude de 2025, et la remarque dit qu'on a longtemps pensé le contraire.
+
 **L'ombre des lunes sur les planètes géantes (lot 34, 2026-12-31).** `core/moonShadows` (pur) mesure tout en RAYONS DE LA PLANÈTE, depuis son
 centre : à 5 UA une position du monde en simple précision ne suffit plus. `components/celestial/moonShadows` refait ce calcul par fragment,
 chaîné sur le matériau de la surface ; `ui/moonShadowsBlock` lui donne le Soleil et les lunes à chaque image, dans les deux modes, depuis les

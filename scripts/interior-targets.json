@@ -1,0 +1,861 @@
+{
+  "comment": [
+    "L'INTÉRIEUR DES MONDES (lot 35, 2026-12-31). Les couches vont de la surface au centre. `given` est la mesure telle qu'elle est publiée :",
+    "`thickness` (épaisseur, km), `radius` (rayon du haut de la couche, km) ou `percent` (part du rayon du monde). `value` avec `minus` et `plus`,",
+    "ou `from` et `to` ; `bound: max` = au plus. `quote` doit se trouver dans la page lue, et porter les nombres : `pnpm interiors:generate` échoue",
+    "sinon. `noteQuotes` : ce qui fonde la remarque affichée. `diffuse` : la publication dit une frontière étalée. `basis` : la mesure qui a permis de voir dedans. `unmeasured` : les grands mondes",
+    "dont nous n'avons pas trouvé de mesure publiée de la taille des couches."
+  ],
+  "sources": {
+    "sunCore": {
+      "publisher": "NASA/MSFC",
+      "title": "The Solar Interior",
+      "url": "https://solarscience.msfc.nasa.gov/interior.shtml"
+    },
+    "sunZone": {
+      "publisher": "Bahcall et al. 2004",
+      "title": "How Accurately Can We Calculate the Depth of the Solar Convective Zone?",
+      "url": "https://arxiv.org/abs/astro-ph/0403604"
+    },
+    "mercury": {
+      "publisher": "Margot et al. 2018",
+      "title": "Mercury's Internal Structure",
+      "url": "https://arxiv.org/abs/1806.02024"
+    },
+    "venus": {
+      "publisher": "Margot et al. 2021",
+      "title": "Spin state and moment of inertia of Venus",
+      "url": "https://arxiv.org/abs/2103.01504"
+    },
+    "earthUsgs": {
+      "publisher": "USGS",
+      "title": "This Dynamic Earth: Inside the Earth",
+      "url": "https://pubs.usgs.gov/gip/dynamic/inside.html"
+    },
+    "earthNssdc": {
+      "publisher": "NASA NSSDCA",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    "moonCrust": {
+      "publisher": "Wieczorek et al. 2013",
+      "title": "The Crust of the Moon as Seen by GRAIL",
+      "url": "https://doi.org/10.1126/science.1231530"
+    },
+    "moonNasa": {
+      "publisher": "NASA",
+      "title": "Moon Composition & Structure",
+      "url": "https://science.nasa.gov/moon/composition/"
+    },
+    "moonCore": {
+      "publisher": "Briaud et al. 2023",
+      "title": "The lunar solid inner core and the mantle overturn",
+      "url": "https://doi.org/10.1038/s41586-023-05935-7"
+    },
+    "marsCrust": {
+      "publisher": "Knapmeyer-Endrun et al. 2021",
+      "title": "Thickness and structure of the martian crust from InSight seismic data",
+      "url": "https://doi.org/10.1126/science.abf8966"
+    },
+    "marsCore": {
+      "publisher": "Khan et al. 2023",
+      "title": "Evidence for a liquid silicate layer atop the Martian core",
+      "url": "https://doi.org/10.1038/s41586-023-06586-4"
+    },
+    "marsInner": {
+      "publisher": "Bi et al. 2025",
+      "title": "Seismic detection of a 600-km solid inner core in Mars",
+      "url": "https://doi.org/10.1038/s41586-025-09361-9"
+    },
+    "jupiter": {
+      "publisher": "Howard et al. 2023",
+      "title": "Jupiter's interior from Juno: Equation-of-state uncertainties and dilute core extent",
+      "url": "https://arxiv.org/abs/2302.09082"
+    },
+    "saturn": {
+      "publisher": "Mankovich & Fuller 2021",
+      "title": "A diffuse core in Saturn revealed by ring seismology",
+      "url": "https://arxiv.org/abs/2104.13385"
+    },
+    "iceGiants": {
+      "publisher": "Militzer 2024",
+      "title": "Phase separation of planetary ices explains nondipolar magnetic fields of Uranus and Neptune",
+      "url": "https://doi.org/10.1073/pnas.2403981121"
+    },
+    "io": {
+      "publisher": "Anderson et al. 1996",
+      "title": "Galileo Gravity Results and the Internal Structure of Io",
+      "url": "https://doi.org/10.1126/science.272.5262.709"
+    },
+    "ioJuno": {
+      "publisher": "Park et al. 2025",
+      "title": "Io's tidal response precludes a shallow magma ocean",
+      "url": "https://doi.org/10.1038/s41586-024-08442-5"
+    },
+    "europa": {
+      "publisher": "Kimura 2024",
+      "title": "Europa's structural conditions for the existence of subsurface ocean",
+      "url": "https://arxiv.org/abs/2403.01336"
+    },
+    "ganymedeNasa": {
+      "publisher": "NASA",
+      "title": "Ganymede: Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+    },
+    "ganymedeCore": {
+      "publisher": "Kimura et al. 2026",
+      "title": "Constraining Ganymede's Interior Structure and Bulk Composition",
+      "url": "https://arxiv.org/abs/2611.05727"
+    },
+    "callisto": {
+      "publisher": "Anderson et al. 1998",
+      "title": "Distribution of Rock, Metals, and Ices in Callisto",
+      "url": "https://doi.org/10.1126/science.280.5369.1573"
+    },
+    "titan": {
+      "publisher": "Petricca et al. 2025",
+      "title": "Titan's strong tidal dissipation precludes a subsurface ocean",
+      "url": "https://doi.org/10.1038/s41586-025-09818-x"
+    },
+    "floating": {
+      "publisher": "Beuthe et al. 2016",
+      "title": "Enceladus's and Dione's floating ice shells supported by minimum stress isostasy",
+      "url": "https://arxiv.org/abs/1610.00548"
+    },
+    "dione2019": {
+      "publisher": "Zannoni et al. 2020",
+      "title": "The gravity field and interior structure of Dione",
+      "url": "https://arxiv.org/abs/1908.07284"
+    },
+    "mimas": {
+      "publisher": "Lainey et al. 2024",
+      "title": "A recently formed ocean inside Saturn's moon Mimas",
+      "url": "https://doi.org/10.1038/s41586-023-06975-9"
+    },
+    "ceres": {
+      "publisher": "NASA/JPL-Caltech",
+      "title": "Ceres' Internal Structure (PIA22660)",
+      "url": "https://photojournal.jpl.nasa.gov/catalog/PIA22660"
+    },
+    "vesta": {
+      "publisher": "Russell et al. 2012",
+      "title": "Dawn at Vesta: Testing the Protoplanetary Paradigm",
+      "url": "https://doi.org/10.1126/science.1219381"
+    }
+  },
+  "worlds": {
+    "sun": {
+      "basis": "waves",
+      "sources": {
+        "sunZone": "https://arxiv.org/abs/astro-ph/0403604",
+        "sunCore": "https://solarscience.msfc.nasa.gov/interior.shtml"
+      },
+      "layers": [
+        {
+          "name": "convective"
+        },
+        {
+          "name": "radiative",
+          "given": {
+            "kind": "percent",
+            "value": 71.3,
+            "minus": 0.1,
+            "source": "sunZone",
+            "quote": "R(CZ) = (0.713 +- 0.001)R(Sun)"
+          }
+        },
+        {
+          "name": "fusion",
+          "given": {
+            "kind": "radius",
+            "value": 175000,
+            "source": "sunCore",
+            "quote": "25% of the distance to the surface or 175,000 km from the center"
+          }
+        }
+      ]
+    },
+    "mercury": {
+      "basis": "spin",
+      "sources": {
+        "mercury": "https://ar5iv.labs.arxiv.org/html/1806.02024"
+      },
+      "layers": [
+        {
+          "name": "crust",
+          "given": {
+            "kind": "thickness",
+            "from": 35,
+            "to": 53,
+            "source": "mercury",
+            "quote": "preferred crustal thickness in the range 35-53 km"
+          }
+        },
+        {
+          "name": "mantle"
+        },
+        {
+          "name": "metalCore",
+          "given": {
+            "kind": "radius",
+            "value": 2024,
+            "minus": 9,
+            "source": "mercury",
+            "quote": "=2024\\pm 9 km"
+          }
+        }
+      ]
+    },
+    "venus": {
+      "basis": "spin",
+      "note": "venus",
+      "noteQuotes": [
+        {
+          "source": "venus",
+          "quote": "rough estimate of the size of the core"
+        }
+      ],
+      "sources": {
+        "venus": "https://ar5iv.labs.arxiv.org/html/2103.01504"
+      },
+      "layers": [
+        {
+          "name": "rock"
+        },
+        {
+          "name": "metalCore",
+          "given": {
+            "kind": "radius",
+            "value": 3500,
+            "minus": 500,
+            "source": "venus",
+            "quote": "core radius of approximately 3500 km (58% of the planetary radius) with large ( > > 500 km)"
+          }
+        }
+      ]
+    },
+    "earth": {
+      "basis": "quakes",
+      "sources": {
+        "earthUsgs": "https://pubs.usgs.gov/gip/dynamic/inside.html",
+        "earthNssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      },
+      "layers": [
+        {
+          "name": "crust",
+          "given": {
+            "kind": "thickness",
+            "value": 30,
+            "source": "earthUsgs",
+            "quote": "thickness of the crust beneath continents is much more variable but averages about 30 km"
+          }
+        },
+        {
+          "name": "mantle"
+        },
+        {
+          "name": "liquidCore",
+          "given": {
+            "kind": "radius",
+            "value": 3485,
+            "source": "earthNssdc",
+            "quote": "Core radius (km) 3485"
+          }
+        },
+        {
+          "name": "solidCore",
+          "given": {
+            "kind": "radius",
+            "value": 1250,
+            "source": "earthUsgs",
+            "quote": "1,250 km-thick solid inner core"
+          }
+        }
+      ]
+    },
+    "moon": {
+      "basis": "quakes",
+      "sources": {
+        "moonCrust": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.1231530&format=json&resultType=core",
+        "moonNasa": "https://science.nasa.gov/moon/composition/",
+        "moonCore": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-023-05935-7&format=json&resultType=core"
+      },
+      "layers": [
+        {
+          "name": "crust",
+          "given": {
+            "kind": "thickness",
+            "from": 34,
+            "to": 43,
+            "source": "moonCrust",
+            "quote": "average crustal thickness between 34 and 43 kilometers"
+          }
+        },
+        {
+          "name": "mantle"
+        },
+        {
+          "name": "liquidCore",
+          "given": {
+            "kind": "percent",
+            "value": 20,
+            "source": "moonNasa",
+            "quote": "core extends about 20 percent of the way from the moon's center to its surface"
+          }
+        },
+        {
+          "name": "solidCore",
+          "given": {
+            "kind": "radius",
+            "value": 258,
+            "minus": 40,
+            "source": "moonCore",
+            "quote": "inner core with a radius of 258 ± 40 km"
+          }
+        }
+      ]
+    },
+    "mars": {
+      "basis": "quakes",
+      "note": "mars",
+      "noteQuotes": [
+        {
+          "source": "marsInner",
+          "quote": "demonstrating that Mars has a solid inner core"
+        }
+      ],
+      "sources": {
+        "marsCrust": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.abf8966&format=json&resultType=core",
+        "marsCore": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-023-06586-4&format=json&resultType=core",
+        "marsInner": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-025-09361-9&format=json&resultType=core"
+      },
+      "layers": [
+        {
+          "name": "crust",
+          "given": {
+            "kind": "thickness",
+            "from": 24,
+            "to": 72,
+            "source": "marsCrust",
+            "quote": "average thickness of the martian crust lies between 24 and 72 kilometers"
+          }
+        },
+        {
+          "name": "mantle"
+        },
+        {
+          "name": "moltenRock",
+          "given": {
+            "kind": "thickness",
+            "value": 150,
+            "minus": 15,
+            "source": "marsCore",
+            "quote": "thickness and density of the molten silicate layer are 150 ± 15 km"
+          }
+        },
+        {
+          "name": "liquidCore",
+          "given": {
+            "kind": "radius",
+            "value": 1675,
+            "minus": 30,
+            "source": "marsCore",
+            "quote": "decreased core radius of 1,675 ± 30 km"
+          }
+        },
+        {
+          "name": "solidCore",
+          "given": {
+            "kind": "radius",
+            "value": 613,
+            "minus": 67,
+            "source": "marsInner",
+            "quote": "radius of the Martian inner core to about 613 ± 67 km"
+          }
+        }
+      ]
+    },
+    "jupiter": {
+      "basis": "gravity",
+      "note": "jupiter",
+      "sources": {
+        "jupiter": "https://ar5iv.labs.arxiv.org/html/2302.09082"
+      },
+      "layers": [
+        {
+          "name": "hydrogen"
+        },
+        {
+          "name": "diluteCore",
+          "diffuse": true,
+          "given": {
+            "kind": "percent",
+            "from": 63,
+            "to": 75,
+            "source": "jupiter",
+            "quote": "dilute cores that respectively reach 65%-75% and 63% of Jupiter's radius"
+          }
+        }
+      ]
+    },
+    "saturn": {
+      "basis": "rings",
+      "note": "saturn",
+      "sources": {
+        "saturn": "https://arxiv.org/abs/2104.13385"
+      },
+      "layers": [
+        {
+          "name": "hydrogen"
+        },
+        {
+          "name": "diluteCore",
+          "diffuse": true,
+          "given": {
+            "kind": "percent",
+            "value": 60,
+            "source": "saturn",
+            "quote": "extending to approximately 60% of the planet's radius"
+          }
+        }
+      ]
+    },
+    "uranus": {
+      "basis": "gravity",
+      "note": "iceGiants",
+      "sources": {
+        "iceGiants": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11626115/fullTextXML"
+      },
+      "layers": [
+        {
+          "name": "hydrogen"
+        },
+        {
+          "name": "waterRich",
+          "given": {
+            "kind": "percent",
+            "value": 81.56,
+            "source": "iceGiants",
+            "quote": "r 1 [PU] 0.8156"
+          }
+        },
+        {
+          "name": "carbonNitrogen",
+          "given": {
+            "kind": "percent",
+            "value": 48.97,
+            "source": "iceGiants",
+            "quote": "r 2 [PU] 0.4897"
+          }
+        },
+        {
+          "name": "rockCore",
+          "given": {
+            "kind": "percent",
+            "value": 14.71,
+            "source": "iceGiants",
+            "quote": "r 3 [PU] 0.1471"
+          }
+        }
+      ]
+    },
+    "neptune": {
+      "basis": "gravity",
+      "note": "iceGiants",
+      "sources": {
+        "iceGiants": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11626115/fullTextXML"
+      },
+      "layers": [
+        {
+          "name": "hydrogen"
+        },
+        {
+          "name": "waterRich",
+          "given": {
+            "kind": "percent",
+            "value": 88.58,
+            "source": "iceGiants",
+            "quote": "r 1 [PU] 0.8156 0.8858"
+          }
+        },
+        {
+          "name": "carbonNitrogen",
+          "given": {
+            "kind": "percent",
+            "value": 52.32,
+            "source": "iceGiants",
+            "quote": "r 2 [PU] 0.4897 0.5232"
+          }
+        },
+        {
+          "name": "rockCore",
+          "given": {
+            "kind": "percent",
+            "value": 21.59,
+            "source": "iceGiants",
+            "quote": "r 3 [PU] 0.1471 0.2159"
+          }
+        }
+      ]
+    },
+    "io": {
+      "basis": "gravity",
+      "note": "io",
+      "noteQuotes": [
+        {
+          "source": "ioJuno",
+          "quote": "If Io has a shallow global magma ocean, its tidal deformation would be much larger"
+        }
+      ],
+      "sources": {
+        "io": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.272.5262.709&format=json&resultType=core",
+        "ioJuno": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-024-08442-5&format=json&resultType=core"
+      },
+      "layers": [
+        {
+          "name": "rock"
+        },
+        {
+          "name": "metalCore",
+          "given": {
+            "kind": "percent",
+            "from": 36,
+            "to": 52,
+            "source": "io",
+            "quote": "about 52 percent of Io's mean radius of 1821.3 kilometers; if the core is pure iron, it comprises 10.5 ± 3.7 percent of the total mass with a radius of about 36 percent"
+          }
+        }
+      ]
+    },
+    "europa": {
+      "basis": "gravity",
+      "note": "europa",
+      "sources": {
+        "europa": "https://arxiv.org/abs/2403.01336"
+      },
+      "layers": [
+        {
+          "name": "iceOcean",
+          "given": {
+            "kind": "thickness",
+            "from": 120,
+            "to": 170,
+            "source": "europa",
+            "quote": "thickness of the outermost water layer is 120-170 km"
+          }
+        },
+        {
+          "name": "mantle"
+        },
+        {
+          "name": "metalCore",
+          "given": {
+            "kind": "percent",
+            "from": 12,
+            "to": 43,
+            "source": "europa",
+            "quote": "radius of the metallic core is 0.12-0.43 times the surface radius"
+          }
+        }
+      ]
+    },
+    "ganymede": {
+      "basis": "gravity",
+      "note": "ganymede",
+      "sources": {
+        "ganymedeNasa": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/",
+        "ganymedeCore": "https://arxiv.org/html/2611.05727"
+      },
+      "layers": [
+        {
+          "name": "ice",
+          "given": {
+            "kind": "thickness",
+            "value": 150,
+            "source": "ganymedeNasa",
+            "quote": "95-mile- (150-kilometer-) thick crust of mostly ice"
+          }
+        },
+        {
+          "name": "ocean",
+          "given": {
+            "kind": "thickness",
+            "value": 100,
+            "source": "ganymedeNasa",
+            "quote": "60 miles (100 kilometers) thick"
+          }
+        },
+        {
+          "name": "iceThenRock"
+        },
+        {
+          "name": "metalCore",
+          "given": {
+            "kind": "radius",
+            "from": 550,
+            "to": 850,
+            "source": "ganymedeCore",
+            "quote": "core radius ranging from 550 to 850 km"
+          }
+        }
+      ]
+    },
+    "callisto": {
+      "basis": "gravity",
+      "note": "callisto",
+      "noteQuotes": [
+        {
+          "source": "callisto",
+          "quote": "Models in which ice and rock are mixed all the way to the center of Callisto are also consistent with the data"
+        }
+      ],
+      "sources": {
+        "callisto": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.280.5369.1573&format=json&resultType=core"
+      },
+      "layers": [
+        {
+          "name": "ice",
+          "given": {
+            "kind": "thickness",
+            "value": 350,
+            "bound": "max",
+            "source": "callisto",
+            "quote": "outer layer of clean ice less than 350 km thick"
+          }
+        },
+        {
+          "name": "iceRock"
+        },
+        {
+          "name": "rockMetalCore",
+          "given": {
+            "kind": "percent",
+            "value": 25,
+            "bound": "max",
+            "source": "callisto",
+            "quote": "rock-metal core less than 25 percent of Callisto's radius"
+          }
+        }
+      ]
+    },
+    "titan": {
+      "basis": "tides",
+      "note": "titan",
+      "noteQuotes": [
+        {
+          "source": "titan",
+          "quote": "preclude the existence of a subsurface ocean on Titan"
+        }
+      ],
+      "sources": {
+        "titan": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12711566/fullTextXML"
+      },
+      "layers": [
+        {
+          "name": "ice",
+          "given": {
+            "kind": "thickness",
+            "value": 170,
+            "minus": 17,
+            "plus": 17,
+            "source": "titan",
+            "quote": "170-17+17km"
+          }
+        },
+        {
+          "name": "pressureIce",
+          "given": {
+            "kind": "thickness",
+            "value": 378,
+            "minus": 150,
+            "plus": 151,
+            "source": "titan",
+            "quote": "378-150+151km"
+          }
+        },
+        {
+          "name": "rockCore",
+          "given": {
+            "kind": "radius",
+            "value": 2026,
+            "minus": 147,
+            "plus": 146,
+            "source": "titan",
+            "quote": "2,026-147+146km"
+          }
+        }
+      ]
+    },
+    "enceladus": {
+      "basis": "gravity",
+      "sources": {
+        "floating": "https://ar5iv.labs.arxiv.org/html/1610.00548"
+      },
+      "layers": [
+        {
+          "name": "ice",
+          "given": {
+            "kind": "thickness",
+            "value": 23,
+            "minus": 4,
+            "source": "floating",
+            "quote": "23\\pm 4"
+          }
+        },
+        {
+          "name": "ocean",
+          "given": {
+            "kind": "thickness",
+            "value": 38,
+            "minus": 4,
+            "source": "floating",
+            "quote": "38\\pm 4"
+          }
+        },
+        {
+          "name": "rockCore"
+        }
+      ]
+    },
+    "dione": {
+      "basis": "gravity",
+      "note": "dione",
+      "noteQuotes": [
+        {
+          "source": "dione2019",
+          "quote": "the best fitting models tend towards large shell thicknesses and small ocean thicknesses"
+        }
+      ],
+      "sources": {
+        "floating": "https://ar5iv.labs.arxiv.org/html/1610.00548",
+        "dione2019": "https://arxiv.org/abs/1908.07284"
+      },
+      "layers": [
+        {
+          "name": "ice",
+          "given": {
+            "kind": "thickness",
+            "value": 99,
+            "minus": 23,
+            "source": "floating",
+            "quote": "d_{s}=99\\pm 23"
+          }
+        },
+        {
+          "name": "ocean",
+          "given": {
+            "kind": "thickness",
+            "value": 65,
+            "minus": 30,
+            "source": "floating",
+            "quote": "d_{o}=65\\pm 30"
+          }
+        },
+        {
+          "name": "rockCore",
+          "given": {
+            "kind": "radius",
+            "value": 398,
+            "minus": 14,
+            "source": "floating",
+            "quote": "r_{c}=398\\pm 14"
+          }
+        }
+      ]
+    },
+    "mimas": {
+      "basis": "orbit",
+      "note": "mimas",
+      "noteQuotes": [
+        {
+          "source": "mimas",
+          "quote": "the ocean is likely to be less than 25 million years old"
+        }
+      ],
+      "sources": {
+        "mimas": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-023-06975-9&format=json&resultType=core"
+      },
+      "layers": [
+        {
+          "name": "ice",
+          "given": {
+            "kind": "thickness",
+            "from": 20,
+            "to": 30,
+            "source": "mimas",
+            "quote": "global ocean, at a depth of 20-30 kilometres"
+          }
+        },
+        {
+          "name": "oceanThenRock"
+        }
+      ]
+    },
+    "ceres": {
+      "basis": "gravity",
+      "note": "ceres",
+      "noteQuotes": [
+        {
+          "source": "ceres",
+          "quote": "cannot \"see\" below about 62 miles (100 kilometers)"
+        }
+      ],
+      "sources": {
+        "ceres": "https://photojournal.jpl.nasa.gov/catalog/PIA22660"
+      },
+      "layers": [
+        {
+          "name": "iceSaltCrust",
+          "given": {
+            "kind": "thickness",
+            "value": 40,
+            "source": "ceres",
+            "quote": "(40-kilometer) thick crust"
+          }
+        },
+        {
+          "name": "hydratedRock"
+        }
+      ]
+    },
+    "vesta": {
+      "basis": "gravity",
+      "sources": {
+        "vesta": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.1219381&format=json&resultType=core"
+      },
+      "layers": [
+        {
+          "name": "rock"
+        },
+        {
+          "name": "metalCore",
+          "given": {
+            "kind": "radius",
+            "from": 107,
+            "to": 113,
+            "source": "vesta",
+            "quote": "core having an average radius of 107 to 113 kilometers"
+          }
+        }
+      ]
+    }
+  },
+  "unmeasured": [
+    "rhea",
+    "tethys",
+    "iapetus",
+    "miranda",
+    "ariel",
+    "umbriel",
+    "titania",
+    "oberon",
+    "triton",
+    "proteus",
+    "pluto",
+    "charon",
+    "eris",
+    "dysnomia",
+    "vanth",
+    "haumea"
+  ]
+}
