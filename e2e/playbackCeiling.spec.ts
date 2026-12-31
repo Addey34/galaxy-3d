@@ -157,7 +157,15 @@ test('quand le lien se rétablit, le plafond remonte et la vitesse DEMANDÉE rev
     .poll(
       async () => {
         const value = await slider.getAttribute('data-capped');
-        return value === null ? -1 : Number(value);
+        if (value !== null) return Number(value);
+        // Sur une machine rapide, le lien rétabli ne limite plus rien : l'attribut disparaît, et la poignée est de retour en fin de
+        // course (mesuré en CI le 2026-12-31). Disparu avec une poignée plus bas, c'est le défaut décrit ci-dessus.
+        return (await slider.evaluate(
+          (el) =>
+            (el as HTMLInputElement).value === (el as HTMLInputElement).max
+        ))
+          ? Infinity
+          : -1;
       },
       { timeout: 90_000, message: 'le plafond ne remonte pas' }
     )
