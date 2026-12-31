@@ -26,6 +26,7 @@ import type { PreciseEphemerisProvider } from './PreciseEphemerisProvider';
 import { KM_PER_AU, ScaleService, SQRT_K } from './ScaleService';
 import { computeLightAttenuation, computeUmbralShadow } from './eclipse';
 import { BodyPositionResolver } from './BodyPositionResolver';
+import { livesAt } from './lifespan';
 import { OrbitPathBuilder, drawnPeriodDays } from './orbitPath';
 import { educationalParentOrbitScale } from './educationalScale';
 import { HOURS_TO_RAD } from './MathConstants';
@@ -605,6 +606,12 @@ export class OrbitalMechanics {
   ): void {
     const body = this.bodies[name];
     if (!body) return;
+
+    if (cfg.lifespan) {
+      const present = livesAt(cfg, date);
+      body.setPresent(present);
+      if (!present) return;
+    }
 
     // Pendant la transition animée : on interpole la position Éduc ↔ Explo par `_morph`.
     // Le lerp gère d'un coup le changement d'échelle radiale ET le morphing cercle→ellipse.

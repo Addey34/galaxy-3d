@@ -310,7 +310,15 @@ export function worldsPlugin(root: string) {
       const body = (record.config ?? record.elements)!;
       const kind = String(body.kind ?? 'asteroid');
       const color = body.orbitalColor ?? body.color ?? body.fallbackColor;
-      const row = indexRow(id, color, body.displayName as LocalizedText);
+      const row: unknown[] = indexRow(
+        id,
+        color,
+        body.displayName as LocalizedText
+      );
+      // Un monde borné dans le temps le dit à la liste, sans lancement.
+      const { from = 0, to = 0 } =
+        (body.lifespan as { from?: string; to?: string } | undefined) ?? {};
+      if (from || to) row.push(...(row.length < 4 ? [0] : []), 0, [from, to]);
       const near = isCompanion(
         orbitOf(record)?.semiMajorAxisAU,
         parent === null ? undefined : radiusOf(records.get(parent))

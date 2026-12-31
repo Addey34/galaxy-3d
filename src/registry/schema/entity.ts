@@ -317,8 +317,15 @@ const catalogueConfig = z
 const smallBodyElements = z
   .object({
     displayName: displayName.optional(),
-    a: z.number().positive(),
+    /** Négatif pour une orbite OUVERTE (`e` au-dessus de 1), convention du JPL. */
+    a: z.number().refine((a) => a !== 0),
     e: z.number().nonnegative(),
+    /** Le monde n'existe qu'entre ces instants : comète brisée au Soleil, astéroïde tombé sur Terre. */
+    lifespan: z
+      .object({ from: isoInstant.optional(), to: isoInstant.optional() })
+      .strict()
+      .refine(({ from, to }) => from ?? to)
+      .optional(),
     iDeg: z.number(),
     omDeg: z.number(),
     wDeg: z.number(),
@@ -345,7 +352,10 @@ const smallBodyElements = z
     wiki: wikiLinks.optional(),
     satellites: satellites.optional(),
   })
-  .strict();
+  .strict()
+  .refine(({ a, e }) => e !== 1 && e < 1 === a > 0, {
+    message: 'demi-grand axe et excentricité se contredisent',
+  });
 
 /** Classes de cible, vocabulaire EPNCore `target_class` (EPN-TAP 2.0), lu à la source. */
 const targetClass = z.enum([

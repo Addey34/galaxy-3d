@@ -284,6 +284,25 @@ export function keplerianPositionEcliptic(
   return perifocalToEcliptic(el, xOrb, yOrb);
 }
 
+/**
+ * Les dates où passe la ligne d'une orbite OUVERTE, de part et d'autre du périhélie jusqu'à `reachAU` du Soleil. Réparties en anomalie
+ * hyperbolique, comme une ellipse l'est en anomalie excentrique : serrées au périhélie, où la courbe tourne.
+ */
+export function openOrbitDates(
+  el: OrbitalElements,
+  reachAU: number,
+  count: number
+): Date[] {
+  const e = el.eccentricity;
+  const reach = Math.acosh((reachAU / Math.abs(el.semiMajorAxisAU) + 1) / e);
+  return Array.from({ length: count }, (_, i) => {
+    const f = reach * ((2 * i) / (count - 1) - 1);
+    const mean = e * Math.sinh(f) - f;
+    const days = (mean - el.meanAnomalyAtEpochRad) / meanMotion(el);
+    return new Date(el.epoch.getTime() + days * MS_PER_DAY);
+  });
+}
+
 /** Le même point du plan orbital, péricentre avancé puis plan tourné autour de l'axe du corps central (Rodrigues). */
 function precessed(
   el: OrbitalElements,

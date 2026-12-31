@@ -8,6 +8,7 @@ import {
   type PreciseEphemerisProvider,
 } from './PreciseEphemerisProvider';
 import type { PositionSource } from './positionProvenance';
+import { livesAt } from './lifespan';
 import {
   isPlausibleHeliocentricPosition,
   isPlausibleRelativePosition,
@@ -167,6 +168,7 @@ export class BodyPositionResolver {
     date: Date,
     out: { source: PositionSource | null } | null
   ): THREE.Vector3 | null {
+    if (!livesAt(cfg, date)) return null;
     const precise = this.precise(name, cfg, date);
     if (precise) {
       if (out) out.source = this._preciseSource(name, cfg, date);

@@ -409,6 +409,7 @@ export class SceneSystem {
   ): void {
     for (const [name, body] of Object.entries(this._celestialBodies)) {
       if (!body.group || this.config.bodies[name]?.kind === 'skybox') continue;
+      if (body.isNowhere()) continue;
       body.group.getWorldPosition(this._tmpWorldPos);
       cb(name, this._tmpWorldPos);
     }

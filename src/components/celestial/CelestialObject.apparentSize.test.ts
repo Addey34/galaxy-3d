@@ -47,6 +47,18 @@ afterEach(() => {
 });
 
 describe('la taille à l’écran décide de ce qui est dessiné', () => {
+  it('un monde hors de ses dates reste caché, quoi que disent la taille et le visiteur', () => {
+    const object = create('mars');
+    object.setPresent(false);
+    expect(object.isNowhere()).toBe(true);
+    at(object, 40);
+    object.setVisible(true);
+    expect(shown(object)).toBe(false);
+    object.setPresent(true);
+    expect(object.isNowhere()).toBe(false);
+    expect(shown(object)).toBe(true);
+  });
+
   it('un corps bien plus petit qu’un pixel disparaît, puis revient', () => {
     const mimas = create('mimas');
     at(mimas, 0.1);

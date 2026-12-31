@@ -1,3 +1,4 @@
+import type { Lifespan } from '@/core/lifespan';
 import type { SkyScatteringModelId } from '@/core/atmosphereScattering';
 import type { AerialCompileContext } from '@/components/celestial/aerialPrecompile';
 import type { ModelQuality } from '@/core/modelLod';
@@ -287,6 +288,8 @@ export interface CelestialBodyConfig {
    * Utilisés seulement si `astroBody` est absent. Propagés par `OrbitalElementsService`.
    */
   orbitalElements?: OrbitalElements;
+  /** Le monde n'existe qu'entre ces dates : hors d'elles, ni place, ni dessin, ni nom (`core/lifespan.ts`). */
+  lifespan?: Lifespan;
   /** Référentiel de position : héliocentrique (planètes) ou relatif au parent (lunes).
    *  Défaut heliocentric. */
   frame?: OrbitFrame;

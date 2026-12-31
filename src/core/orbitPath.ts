@@ -3,7 +3,7 @@ import type { CelestialBodyConfig, CelestialConfig } from '@/types';
 import type { BodyPositionResolver } from './BodyPositionResolver';
 import type { ScaleService } from './ScaleService';
 import { SQRT_K } from './ScaleService';
-import { solveKepler } from './kepler';
+import { openOrbitDates, solveKepler } from './kepler';
 import { educationalParentOrbitScale } from './educationalScale';
 import {
   MU_SUN_AU3_PER_DAY2,
@@ -73,6 +73,9 @@ function lineRefinement(cfg: CelestialBodyConfig): number {
   const e = cfg.orbitalElements?.eccentricity ?? 0;
   return e < 1 ? Math.ceil(Math.sqrt((1 + e) / (1 - e)) / 14) : 1;
 }
+
+/** Jusqu'où va la ligne d'une orbite ouverte : au-delà de Neptune, comme les plus grandes orbites dessinées d'office. */
+const OPEN_ORBIT_AU = 40;
 
 export class OrbitPathBuilder {
   constructor(
@@ -311,6 +314,26 @@ export class OrbitPathBuilder {
     };
   }
 
+  /** La ligne d'une orbite ouverte : tirée des éléments, elle arrive du lointain et y repart sans se refermer. */
+  private openOrbitPoints(
+    cfg: CelestialBodyConfig,
+    date: Date,
+    count: number
+  ): Float32Array | null {
+    const points = new Float32Array(count * 3);
+    const dates = openOrbitDates(cfg.orbitalElements!, OPEN_ORBIT_AU, count);
+    for (const [i, at] of dates.entries()) {
+      const point = this.positions.elementsOnly(cfg, at, date);
+      if (!point) return null;
+      const distance = point.length();
+      point.multiplyScalar(
+        this.scale.mode === 'explo' ? SQRT_K : SQRT_K / Math.sqrt(distance)
+      );
+      point.toArray(points, i * 3);
+    }
+    return points;
+  }
+
   /** Calcule la trajectoire orbitale adaptée au mode courant. */
   computeOrbitPoints(
     _name: string,
@@ -320,6 +343,8 @@ export class OrbitPathBuilder {
       ? EXPLO_ORBIT_SAMPLE_COUNT
       : ORBIT_SAMPLE_COUNT) * lineRefinement(cfg)
   ): Float32Array | null {
+    if ((cfg.orbitalElements?.eccentricity ?? 0) > 1)
+      return this.openOrbitPoints(cfg, _date, nPoints);
     if (this.scale.mode === 'explo') {
       const periodDays = drawnPeriodDays(cfg);
       if (!periodDays || periodDays <= 0) return null;

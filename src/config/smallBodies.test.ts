@@ -48,6 +48,26 @@ describe('smallBodyToConfig', () => {
     );
   });
 
+  it('une orbite ouverte n’a ni distance moyenne ni année', () => {
+    const open = smallBodyToConfig({
+      name: 'test',
+      a: -9000,
+      e: 1.0001,
+      iDeg: 30,
+      omDeg: 45,
+      wDeg: 60,
+      maDeg: 0.01,
+      epoch: '2026-01-01T00:00:00Z',
+      lifespan: { to: '2030-01-01T00:00:00Z' },
+      radiusKm: 1,
+    });
+    expect(open.realData).not.toHaveProperty('distanceAU');
+    expect(open.realData).not.toHaveProperty('orbitPeriodDays');
+    expect(open.realData?.sources).toEqual({});
+    expect(open.lifespan?.toMs).toBe(Date.UTC(2030, 0, 1));
+    expect(cfg.lifespan).toBeUndefined();
+  });
+
   it('defaults to the asteroid kind and carries no texture (no mesh, invariant-safe)', () => {
     expect(cfg.kind).toBe('asteroid');
     // `textures` est dérivé au niveau du catalogue (deriveTextures), pas par le converter.

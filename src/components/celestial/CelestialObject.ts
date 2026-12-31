@@ -1345,11 +1345,27 @@ export default class CelestialObject {
    */
   setVisible(visible: boolean): void {
     this._shown = visible;
-    this._tiltGroup.visible = visible && this._largeEnough;
+    this._tiltGroup.visible = this._drawn();
+  }
+
+  /** Un monde borné dans le temps (`core/lifespan.ts`) : hors de ses dates il n'a ni place, ni dessin, ni nom. */
+  setPresent(present: boolean): void {
+    this._present = present;
+    this._tiltGroup.visible = this._drawn();
+  }
+
+  /** Lu par la caméra et par les noms de la scène : ce monde n'existe pas à la date montrée. */
+  isNowhere(): boolean {
+    return !this._present;
+  }
+
+  private _drawn(): boolean {
+    return this._shown && this._largeEnough && this._present;
   }
 
   /** Le choix du visiteur, et la taille à l'écran : les deux doivent dire oui. */
   private _shown = true;
+  private _present = true;
   private _largeEnough = true;
 
   /**
@@ -1368,7 +1384,7 @@ export default class CelestialObject {
     this._largeEnough =
       apparentPixels(radius * reach, distance, pixelsPerUnitAngle) >=
       SMALLEST_DRAWN_PIXELS;
-    this._tiltGroup.visible = this._shown && this._largeEnough;
+    this._tiltGroup.visible = this._drawn();
     if (!this._tiltGroup.visible) return;
     const pixels = apparentPixels(radius, distance, pixelsPerUnitAngle);
     this._useLightSphere(pixels < LIGHT_SPHERE_PIXELS);
