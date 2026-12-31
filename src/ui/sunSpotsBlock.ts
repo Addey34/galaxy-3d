@@ -70,7 +70,8 @@ export function setupSunSpotsBlock(
   if (!anchor || !sun || !sunRadiusKm || !earthRadiusKm) return;
 
   const block = document.createElement('details');
-  block.className = 'bi-notable bi-sunspots';
+  // Pas `bi-notable` : c'est le nom du bloc des lieux remarquables, que d'autres cherchent.
+  block.className = 'bi-measured bi-sunspots';
   block.id = 'sun-spots';
   block.hidden = true;
   block.open = true;
@@ -86,7 +87,7 @@ export function setupSunSpotsBlock(
   face.type = 'button';
   face.className = 'bi-notable-place bi-sunspots-face';
   const daysTitle = document.createElement('p');
-  daysTitle.className = 'bi-notable-title';
+  daysTitle.className = 'bi-measured-title';
   const list = document.createElement('ul');
   list.className = 'bi-notable-list';
   const buttons = SPOT_DAYS.map((day) => {

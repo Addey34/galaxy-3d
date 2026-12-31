@@ -4255,6 +4255,7 @@ body.is-capturing #loader {
 /* Lieux remarquables d'une lune : même gabarit que les villes en 3D (boutons d'action), plus la
    phrase sourcée du lieu choisi. Les liens se coupent n'importe où : une URL ne doit pas déborder. */
 .bi-notable,
+.bi-measured,
 .bi-ring {
   margin: var(--sp-2) 0 0;
   font-size: 0.75rem;
@@ -4262,10 +4263,12 @@ body.is-capturing #loader {
   color: var(--ink-dim);
 }
 .bi-notable[hidden],
+.bi-measured[hidden],
 .bi-ring[hidden] {
   display: none;
 }
 .bi-notable summary,
+.bi-measured summary,
 .bi-ring summary {
   cursor: pointer;
   color: var(--ink);
@@ -4304,7 +4307,8 @@ body.is-capturing #loader {
   overflow-wrap: anywhere;
 }
 .bi-impact-title,
-.bi-notable-title {
+.bi-notable-title,
+.bi-measured-title {
   color: var(--ink);
 }
 .bi-notable-morning {
