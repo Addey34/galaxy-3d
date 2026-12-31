@@ -12,6 +12,27 @@
 export const cardEn = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
   // ── L’intérieur des mondes (lot 35) ──
+  'frontiers.centre': 'The Sun and all its planets',
+  'frontiers.close': 'Close',
+  'frontiers.ask': 'Choose what to look at.',
+  'frontiers.shock': 'Termination shock, around {au} AU',
+  'frontiers.heliopause': 'Heliopause, around {au} AU',
+  'frontiers.oortInner': 'Assumed inner edge, {au} AU',
+  'frontiers.oortOuter': 'Assumed Oort cloud, {au} AU',
+  'frontiers.point.earth': '{point}, Earth',
+  'frontiers.point.jupiter': '{point}, Jupiter',
+  'frontiers.view.earthPoints': 'Points near Earth',
+  'frontiers.about.earthPoints':
+    'At five places, called Lagrange points, the pull of the Sun and of the Earth lets a small object keep pace with us. Here are L1 and L2, about 1.5 million km away. Solar observatories stay near the first, James Webb near the second, always circling around it.',
+  'frontiers.view.jupiterPoints': 'Points near Jupiter',
+  'frontiers.about.jupiterPoints':
+    'L4 travels one sixth of an orbit ahead of Jupiter, L5 one sixth behind. Things stay there on their own: thousands of asteroids, the Trojans, have gathered around both.',
+  'frontiers.view.heliosphere': 'The Sun’s bubble',
+  'frontiers.about.heliosphere':
+    'The Sun blows a wind of particles that carves a bubble among the stars. It brakes at the termination shock and stops at the heliopause. Only the two Voyagers have been through, at the four points shown. The bubble is drawn round at their distance, because its true shape is unknown.',
+  'frontiers.view.oort': 'The Oort cloud',
+  'frontiers.about.oort':
+    'Nobody has ever seen it. Comets that come from very far, from every direction, suggest a huge reservoir of icy bodies. Its edges are estimates: it would begin between 2,000 and 5,000 times the Earth-Sun distance and end between 10,000 and 100,000. The widest limits are drawn.',
   'interior.label': 'Inside, in cross-section',
   'interior.read': 'read on {day}',
   'interior.scale':

@@ -84,6 +84,26 @@ export function payloadPages() {
   return [...pages].map(([url, word]) => ({ url, word }));
 }
 
+/** Les pages lues pour les frontières du Système solaire (lot 36), avec un mot relu sur chacune le 2026-12-31 ; `frontiers.test` les compare à la carte. */
+export const FRONTIER_PAGES = [
+  {
+    url: 'https://www.esa.int/Enabling_Support/Operations/What_are_Lagrange_points',
+    word: '1.5 million',
+  },
+  {
+    url: 'https://science.nasa.gov/solar-system/resources/faq/what-are-lagrange-points/',
+    word: 'equilateral triangles',
+  },
+  {
+    url: 'https://science.nasa.gov/mission/voyager/interstellar-mission/',
+    word: 'at 94 AU',
+  },
+  {
+    url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/',
+    word: '100,000',
+  },
+];
+
 /** Les pages dont viennent les coupes (lot 35), et un nombre que chacune doit porter : le premier que `interiors:generate` y cherche. */
 export function interiorPages() {
   const { worlds } = JSON.parse(
@@ -122,6 +142,11 @@ const MARKERS = [
     prefix: url,
     marker: () => word,
     what: "page d'intérieur",
+  })),
+  ...FRONTIER_PAGES.map(({ url, word }) => ({
+    prefix: url,
+    marker: () => word,
+    what: 'page des frontières du Système solaire',
   })),
   {
     prefix: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/',
@@ -611,7 +636,7 @@ export function derivedSources() {
     urls.add(instruments.provider.api);
 
   for (const { url } of payloadPages()) urls.add(url);
-  for (const { url } of interiorPages()) urls.add(url);
+  for (const { url } of [...interiorPages(), ...FRONTIER_PAGES]) urls.add(url);
 
   /**
    * Les sources de la découverte (lot 44), DÉRIVÉES de l'index : chaque affirmation cite l'adresse

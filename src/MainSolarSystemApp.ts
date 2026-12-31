@@ -70,6 +70,7 @@ import { setupGazetteerOnDemand } from './ui/gazetteerOnDemand';
 import { setupGazetteerToggle } from './ui/gazetteerToggle';
 import { setupSkyLayerToggles } from './ui/skyLayerToggles';
 import { setupSatelliteToggle } from './ui/satelliteToggle';
+import { setupFrontierToggle } from './ui/frontierToggle';
 import type {
   CraftApproach,
   CraftInspector,
@@ -729,6 +730,13 @@ function wireChrome(): {
           camera: cameraSystem,
         })
       : null;
+    const frontiers = setupFrontierToggle({
+      camera: cameraSystem,
+      select: (name) => planetNav.selectBody(name),
+      helioAU: (name, date) => orbitalMechanics.heliocentricAU(name, date),
+      simulationDate: () => orbitalMechanics.simulationDate,
+      morph: () => orbitalMechanics.scaleMorph,
+    });
     setupKeepAppearanceToggle();
 
     // Couche instrument 2D des sondes spatiales — positions réelles Horizons (mêmes binaires
@@ -1106,6 +1114,7 @@ function wireChrome(): {
         occlusion,
         labelSpace
       );
+      frontiers.update(orbitalMechanics.simulationDate, morph, labelSpace);
       // APRÈS les couches globales : leurs libellés sont prioritaires dans la place commune,
       // et les événements terrestres ne se peignent de toute façon qu'une fois la Terre assez
       // grande à l'écran (zoom sémantique, cf. `EarthEventLayer.minEarthRadiusPx`).
@@ -1259,6 +1268,7 @@ function wireChrome(): {
       playback,
       {
         openCraft,
+        frontiers,
         scene: sceneSystem,
         craft: {
           approach: startApproach,

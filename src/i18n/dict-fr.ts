@@ -401,6 +401,7 @@ export const fr: Record<MessageKey, string> = {
   'settings.meteors.active':
     '{count} pluie(s) de météores active(s) à cette date, radiants de l’IAU Meteor Data Center.',
   'settings.satellites': 'Satellites en orbite',
+  'settings.frontiers': 'Frontières du Système solaire',
   'settings.satellites.loading': 'Chargement des éléments orbitaux…',
   'settings.satellites.valid':
     '{count} satellites aux éléments valides, lus chez CelesTrak le {date} UTC. Les éléments ne servent qu’autour de leur époque.',

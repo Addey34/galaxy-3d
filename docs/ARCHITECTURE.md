@@ -3040,6 +3040,15 @@ répertoire haché et la grille des tuiles DEMANDÉES.
 
 ### La descente regarde l'horizon : une bascule géométrique, et un quadtree de carreaux (lot 48, pas 5)
 
+**Les frontières du Système solaire (lot 36, 2026-12-31).** Couche d'instrument 2D (`ui/frontierLayer`, son morceau à elle), éteinte par
+défaut et jamais mémorisée. `core/lagrange` place L1, L2 et L3 par dichotomie sur l'équilibre du problème à trois corps, L4 et L5 à 60°,
+et ses tests confrontent le résultat à des trajectoires réelles : un an de James Webb autour de L2, de SOHO autour de L1, Eurybate et
+Patrocle de part et d'autre de Jupiter. `config/frontiers` porte les quatre passages des Voyager (position de la sonde relue dans son
+fichier Horizons, distance comparée à celle que la NASA publie). Une bulle est dessinée par le contour d'une sphère vue de l'œil, seulement
+si on est dehors et si elle se lit ; ronde parce que sa forme est inconnue, et la carte le dit. `CameraSystem.viewWide` lève la borne de
+recul pour UNE vue : elle revient avec une autre cible, un autre mode ou la fermeture. L'étape de visite `showFrontiers` cadre les mêmes
+quatre vues (`core/frontierView`) et éteint la couche à la fin si c'est elle qui l'avait allumée.
+
 **L'intérieur des mondes, en coupe (lot 35, 2026-12-31).** `scripts/interior-targets.json` déclare, de la surface au centre, chaque couche
 avec sa mesure telle qu'elle est publiée (épaisseur, rayon, ou part du rayon) et la phrase qui la donne ; `pnpm interiors:generate` refuse une
 phrase absente de la page lue, un nombre absent de la phrase, une frontière que rien ne fixe et deux mesures qui se contredisent. Une couche

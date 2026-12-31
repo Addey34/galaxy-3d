@@ -15,7 +15,7 @@ import type { LocalizedText } from '../../types';
 
 /**
  * Ce qu'une visite demande et qu'un casque ne reproduit pas, LU dans ses étapes (GAL-XR-TOUR-ENTRY-001) :
- * `craft` approche/inspection d'un engin, `view` point de vue `from`/`side`, `dive` plongée sur un lieu.
+ * `craft` approche/inspection d'un engin, `view` point de vue `from`/`side` ou vue des frontières, `dive` plongée sur un lieu.
  * Même vocabulaire que le pont immersif (`ui/xrTourBridge`), qui y ajoute `place` (objet sans corps dans la
  * scène : se constate à l'exécution, pas dans la fiche).
  */
@@ -27,7 +27,10 @@ export function tourXRLimits(steps: readonly unknown[]): StaticXRLimit[] {
     const step = raw as { kind?: string; from?: unknown; side?: unknown };
     if (step.kind === 'approachCraft' || step.kind === 'inspectCraft')
       found.add('craft');
-    else if (step.kind === 'flyTo' && (step.from || step.side))
+    else if (
+      (step.kind === 'flyTo' && (step.from || step.side)) ||
+      step.kind === 'showFrontiers'
+    )
       found.add('view');
     else if (step.kind === 'diveTo') found.add('dive');
   }
@@ -68,8 +71,17 @@ export function tourReach(steps: readonly unknown[]): {
   const places: { body: string; name: string }[] = [];
   let current: string | null = null;
   for (const raw of steps) {
-    const step = raw as { kind?: string; body?: unknown; place?: unknown };
-    if (step.kind === 'flyTo' && typeof step.body === 'string') {
+    const step = raw as {
+      kind?: string;
+      body?: unknown;
+      place?: unknown;
+      view?: unknown;
+    };
+    // Les points de Lagrange se regardent autour d'une planète : `earthPoints`, `jupiterPoints`.
+    if (step.kind === 'showFrontiers') {
+      const planet = /^(\w+)Points$/.exec(String(step.view))?.[1];
+      if (planet && !bodies.includes(planet)) bodies.push(planet);
+    } else if (step.kind === 'flyTo' && typeof step.body === 'string') {
       current = step.body;
       if (!bodies.includes(step.body)) bodies.push(step.body);
     } else if (

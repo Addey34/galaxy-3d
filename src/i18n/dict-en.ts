@@ -423,6 +423,7 @@ export const en = {
   'settings.meteors.active':
     '{count} meteor shower(s) active on this date, radiants from the IAU Meteor Data Center.',
   'settings.satellites': 'Satellites in orbit',
+  'settings.frontiers': 'Frontiers of the solar system',
   'settings.satellites.loading': 'Loading orbital elements…',
   'settings.satellites.valid':
     '{count} satellites with valid elements, read from CelesTrak on {date} UTC. Elements are only used around their epoch.',

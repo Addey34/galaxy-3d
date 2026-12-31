@@ -151,9 +151,13 @@ describe('les corps et lieux rejoints (GAL-OBSERVATION-001), lus dans les étape
   it('chaque visite rejoint au moins un corps, sans doublon, comme ses étapes le disent', () => {
     for (const record of TOUR_RECORDS) {
       const e = entry(record.id);
-      const flyTo = record.steps
-        .filter((s) => s.kind === 'flyTo')
-        .map((s) => (s as { body: string }).body);
+      const flyTo = record.steps.flatMap((s) =>
+        s.kind === 'flyTo'
+          ? [s.body]
+          : s.kind === 'showFrontiers' && s.view.endsWith('Points')
+            ? [s.view.replace('Points', '')]
+            : []
+      );
       expect(e.bodies.length, record.id).toBeGreaterThan(0);
       expect(new Set(e.bodies).size).toBe(e.bodies.length);
       expect([...new Set(flyTo)]).toEqual(e.bodies);

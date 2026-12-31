@@ -411,6 +411,7 @@ export const es: Record<MessageKey, string> = {
   'settings.meteors.active':
     '{count} lluvia(s) de meteoros activa(s) en esta fecha, radiantes del IAU Meteor Data Center.',
   'settings.satellites': 'Satélites en órbita',
+  'settings.frontiers': 'Fronteras del Sistema Solar',
   'settings.satellites.loading': 'Cargando los elementos orbitales…',
   'settings.satellites.valid':
     '{count} satélites con elementos válidos, leídos de CelesTrak el {date} UTC. Los elementos solo se usan en torno a su época.',

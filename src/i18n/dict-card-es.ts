@@ -4,6 +4,27 @@ import type { CardMessageKey } from './dict-card-en';
 export const cardEs: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
   // ── L’intérieur des mondes (lot 35) ──
+  'frontiers.centre': 'El Sol y todos sus planetas',
+  'frontiers.close': 'Cerrar',
+  'frontiers.ask': 'Elija lo que quiere ver.',
+  'frontiers.shock': 'Choque de terminación, hacia {au} UA',
+  'frontiers.heliopause': 'Heliopausa, hacia {au} UA',
+  'frontiers.oortInner': 'Borde interior supuesto, {au} UA',
+  'frontiers.oortOuter': 'Nube de Oort supuesta, {au} UA',
+  'frontiers.point.earth': '{point}, Tierra',
+  'frontiers.point.jupiter': '{point}, Júpiter',
+  'frontiers.view.earthPoints': 'Cerca de la Tierra',
+  'frontiers.about.earthPoints':
+    'En cinco lugares, los puntos de Lagrange, la atracción del Sol y la de la Tierra dejan que un objeto pequeño nos acompañe. Aquí están L1 y L2, a unos 1,5 millones de km. Cerca del primero hay observatorios del Sol; cerca del segundo, el James Webb, siempre girando a su alrededor.',
+  'frontiers.view.jupiterPoints': 'Cerca de Júpiter',
+  'frontiers.about.jupiterPoints':
+    'L4 va un sexto de órbita por delante de Júpiter y L5 un sexto por detrás. Allí las cosas se quedan solas: miles de asteroides, los troyanos, se han reunido alrededor de ambos.',
+  'frontiers.view.heliosphere': 'La burbuja del Sol',
+  'frontiers.about.heliosphere':
+    'El Sol sopla un viento de partículas que abre una burbuja entre las estrellas. Frena en el choque de terminación y se detiene en la heliopausa. Solo las dos Voyager la han cruzado, en los cuatro puntos mostrados. La burbuja se dibuja redonda a esa distancia, porque su forma real se desconoce.',
+  'frontiers.view.oort': 'La nube de Oort',
+  'frontiers.about.oort':
+    'Nadie la ha visto nunca. Cometas que vienen de muy lejos, de todas las direcciones, hacen pensar en una enorme reserva de cuerpos helados. Sus bordes son estimaciones: empezaría entre 2 000 y 5 000 veces la distancia de la Tierra al Sol y terminaría entre 10 000 y 100 000. Se dibujan los límites más amplios.',
   'interior.label': 'El interior, en corte',
   'interior.read': 'leído el {day}',
   'interior.scale':

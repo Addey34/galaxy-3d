@@ -1,0 +1,96 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "solar-frontiers",
+  "title": {
+    "en": "Where does the solar system end?",
+    "fr": "Où finit le Système solaire ?",
+    "es": "¿Dónde termina el Sistema Solar?",
+    "pt-BR": "Onde termina o Sistema Solar?"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2026-12-31T12:00:00Z"
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "earthPoints"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Let us start close to home. The Earth is the small dot in the middle. L1, towards the Sun, and L2, on the other side, are invisible places: nothing marks them. There, the pull of the Sun and of the Earth lets a spacecraft go around the Sun in one year, just as we do. They are about 1.5 million km away.",
+        "fr": "Commençons tout près de chez nous. La Terre est le petit point du milieu. L1, du côté du Soleil, et L2, de l’autre côté, sont des lieux invisibles : rien ne les marque. L’attraction du Soleil et celle de la Terre y laissent un engin faire le tour du Soleil en un an, comme nous. Ils sont à 1,5 million de km environ.",
+        "es": "Empecemos cerca de casa. La Tierra es el puntito del centro. L1, hacia el Sol, y L2, al otro lado, son lugares invisibles: nada los señala. Allí, la atracción del Sol y la de la Tierra dejan que una nave dé la vuelta al Sol en un año, igual que nosotros. Están a unos 1,5 millones de km.",
+        "pt-BR": "Vamos começar perto de casa. A Terra é o pontinho do meio. L1, na direção do Sol, e L2, do outro lado, são lugares invisíveis: nada os marca. Ali, a atração do Sol e a da Terra deixam uma nave dar a volta no Sol em um ano, como nós. Eles ficam a cerca de 1,5 milhão de km."
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "jupiterPoints"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Around Jupiter, nature uses two such places. L4 travels one sixth of an orbit ahead of the planet, L5 one sixth behind. Things stay there on their own, and thousands of asteroids have gathered: the Trojans. NASA’s Lucy probe should visit the first group in 2027.",
+        "fr": "Autour de Jupiter, la nature se sert de deux de ces lieux. L4 a un sixième d’orbite d’avance sur la planète, L5 un sixième de retard. On y reste sans effort, et des milliers d’astéroïdes s’y sont rassemblés : les troyens. La sonde Lucy de la NASA doit visiter le premier groupe en 2027.",
+        "es": "Alrededor de Júpiter, la naturaleza usa dos de esos lugares. L4 va un sexto de órbita por delante del planeta y L5 un sexto por detrás. Allí las cosas se quedan solas, y se han reunido miles de asteroides: los troyanos. La sonda Lucy de la NASA debe visitar el primer grupo en 2027.",
+        "pt-BR": "Em volta de Júpiter, a natureza usa dois desses lugares. L4 vai um sexto de órbita à frente do planeta e L5 um sexto atrás. Ali as coisas ficam sem esforço, e milhares de asteroides se juntaram: os troianos. A sonda Lucy, da NASA, deve visitar o primeiro grupo em 2027."
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "heliosphere"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Now far beyond Neptune. The Sun blows a wind of particles that carves a bubble among the stars. On 16 December 2004, at 94 times the Earth-Sun distance, Voyager 1 felt that wind suddenly brake: this is the termination shock. On 25 August 2012, at 122 times that distance, it left the bubble. No machine had ever done so.",
+        "fr": "Allons bien au-delà de Neptune. Le Soleil souffle un vent de particules qui creuse une bulle parmi les étoiles. Le 16 décembre 2004, à 94 fois la distance Terre-Soleil, Voyager 1 a senti ce vent freiner d’un coup : c’est le choc terminal. Le 25 août 2012, à 122 fois cette distance, elle est sortie de la bulle. Aucune machine ne l’avait jamais fait.",
+        "es": "Vayamos mucho más allá de Neptuno. El Sol sopla un viento de partículas que abre una burbuja entre las estrellas. El 16 de diciembre de 2004, a 94 veces la distancia de la Tierra al Sol, la Voyager 1 notó que ese viento frenaba de golpe: es el choque de terminación. El 25 de agosto de 2012, a 122 veces esa distancia, salió de la burbuja. Ninguna máquina lo había hecho antes.",
+        "pt-BR": "Vamos muito além de Netuno. O Sol sopra um vento de partículas que abre uma bolha entre as estrelas. Em 16 de dezembro de 2004, a 94 vezes a distância da Terra ao Sol, a Voyager 1 sentiu esse vento frear de repente: é o choque de terminação. Em 25 de agosto de 2012, a 122 vezes essa distância, ela saiu da bolha. Nenhuma máquina tinha feito isso antes."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Voyager 2 followed on 5 November 2018, on the other side of the plane of the planets. These crossings are the only measurements ever made on the spot, so nobody knows the true shape of the bubble: long like a comet, almost round, or bent like a croissant. We draw it round because we do not know.",
+        "fr": "Voyager 2 a suivi le 5 novembre 2018, de l’autre côté du plan des planètes. Ces passages sont les seules mesures jamais faites sur place, et personne ne connaît donc la vraie forme de la bulle : allongée comme une comète, presque ronde, ou courbée comme un croissant. On la dessine ronde faute de savoir.",
+        "es": "La Voyager 2 la siguió el 5 de noviembre de 2018, al otro lado del plano de los planetas. Estos cruces son las únicas mediciones hechas allí mismo, así que nadie conoce la forma real de la burbuja: alargada como un cometa, casi redonda o curvada como un cruasán. La dibujamos redonda porque no lo sabemos.",
+        "pt-BR": "A Voyager 2 a seguiu em 5 de novembro de 2018, do outro lado do plano dos planetas. Essas travessias são as únicas medições já feitas no local, então ninguém conhece a forma real da bolha: comprida como um cometa, quase redonda ou curvada como um croissant. Nós a desenhamos redonda porque não sabemos."
+      }
+    },
+    {
+      "kind": "showFrontiers",
+      "view": "oort"
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "The Sun still holds things much farther out. Comets arrive from every direction, on journeys of thousands of years: they suggest a huge reservoir of icy bodies, the Oort cloud. Nobody has ever seen it. It could reach 100,000 times the Earth-Sun distance. At this scale, the Sun and all its planets fit in the dot in the middle.",
+        "fr": "Le Soleil retient encore des choses bien plus loin. Des comètes arrivent de toutes les directions, après des voyages de milliers d’années : elles font penser à un immense réservoir de corps glacés, le nuage d’Oort. Personne ne l’a jamais vu. Il pourrait aller jusqu’à 100 000 fois la distance Terre-Soleil. À cette échelle, le Soleil et toutes ses planètes tiennent dans le point du milieu.",
+        "es": "El Sol aún retiene cosas mucho más lejos. Llegan cometas de todas las direcciones, tras viajes de miles de años: hacen pensar en una enorme reserva de cuerpos helados, la nube de Oort. Nadie la ha visto nunca. Podría llegar hasta 100 000 veces la distancia de la Tierra al Sol. A esta escala, el Sol y todos sus planetas caben en el punto del centro.",
+        "pt-BR": "O Sol ainda segura coisas muito mais longe. Cometas chegam de todas as direções, depois de viagens de milhares de anos: eles sugerem um enorme reservatório de corpos gelados, a nuvem de Oort. Ninguém nunca a viu. Ela poderia ir até 100.000 vezes a distância da Terra ao Sol. Nesta escala, o Sol e todos os seus planetas cabem no ponto do meio."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Voyager 1, the most distant machine ever built, will take about 300 years to reach the near edge of this cloud, and perhaps 30,000 to come out the other side. So where does the solar system end? Where the Sun’s wind stops, or where its pull stops: it depends on what you call the end. You can come back here from the settings, under “Frontiers of the solar system”.",
+        "fr": "Voyager 1, la machine la plus lointaine jamais construite, mettra environ 300 ans à atteindre le bord le plus proche de ce nuage, et peut-être 30 000 à en ressortir. Alors, où finit le Système solaire ? Là où s’arrête le vent du Soleil, ou là où s’arrête son attraction : tout dépend de ce qu’on appelle la fin. Vous pouvez revenir ici depuis les réglages, avec « Frontières du Système solaire ».",
+        "es": "La Voyager 1, la máquina más lejana jamás construida, tardará unos 300 años en llegar al borde más cercano de esta nube, y quizá 30 000 en salir por el otro lado. Entonces, ¿dónde termina el Sistema Solar? Donde se detiene el viento del Sol o donde se detiene su atracción: depende de lo que llamemos final. Puede volver aquí desde los ajustes, con «Fronteras del Sistema Solar».",
+        "pt-BR": "A Voyager 1, a máquina mais distante já construída, levará cerca de 300 anos para chegar à borda mais próxima dessa nuvem, e talvez 30.000 para sair do outro lado. Então, onde termina o Sistema Solar? Onde para o vento do Sol ou onde para a sua atração: depende do que chamamos de fim. Você pode voltar aqui pelas configurações, em “Fronteiras do Sistema Solar”."
+      }
+    }
+  ]
+}

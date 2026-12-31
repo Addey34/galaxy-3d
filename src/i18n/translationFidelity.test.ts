@@ -66,6 +66,8 @@ const UNTRANSLATABLE = [
  * d'exceptions qui couvre autre chose que ce qu'elle dit.
  */
 const IDENTICAL_TO_ENGLISH: Record<string, string> = {
+  // Un repère de point de Lagrange et le nom de Jupiter, le même dans les deux langues.
+  'frontiers.point.jupiter': '« Jupiter » s’écrit pareil en français',
   // Journal de mission : mots communs à l'anglais et au français, et le symbole d'unité « min ».
   'journal.kind.surface-contact': '« contact » est le même mot en français',
   'bi.landing.position': '« position » est le même mot en français',
