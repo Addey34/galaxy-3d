@@ -988,6 +988,12 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Vistos de frente, sus dos anillos detienen menos del 1 % de la luz que los atraviesa, y la imagen los muestra así: casi invisibles. Esta ayuda de instrumento los aclara. La claridad de su polvo no se ha medido: se supone tan oscuro como el suelo de Quaoar. Una parte del anillo exterior es mucho más densa, pero no se sabe dónde está hoy ni cuánto mide: no se dibuja.',
   'bi.shapeOrigin.arcs':
     'Sus anillos son tan finos y tan oscuros que Voyager 2 tuvo que mirarlos a contraluz para verlos bien, y la imagen los muestra así: invisibles. Esta ayuda de instrumento los aclara. Su brillo es el que midió el telescopio Webb en luz infrarroja en 2022. Dos arcos más densos del anillo exterior, Fraternité y Égalité, se colocan según su movimiento, seguido desde 1989; otros dos, Liberté y Courage, habían desaparecido en 2009 y no se dibujan.',
+  // Un monde absent à la date de la scène (`ui/lifespanBlock`).
+  'life.over':
+    '{body} ya no existe en la fecha de la escena. Galaxy muestra este mundo hasta el {date}.',
+  'life.notYet':
+    '{body} todavía no existe en la fecha de la escena. Galaxy muestra este mundo a partir del {date}.',
+  'life.go': 'Ir al {date}',
   // Un corps qui culbute (`ui/tumbleBlock`).
   'tb.title': 'Su orientación',
   'tb.period': 'del {from} al {to}',

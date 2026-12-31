@@ -211,7 +211,7 @@ lieu de 360° sur une période.
 révolution, calculé sur la période **catalogue** (stable) et non sur la période osculatrice de
 l'état courant (erratique dès que le mouvement n'est pas à deux corps) :
 
-- **≥ 100 échantillons/orbite** → Hermite cubique (planètes, sondes).
+- **≥ 100 échantillons/orbite** → Hermite cubique (planètes, sondes), sauf là où le corps est si près du Soleil qu'un tour à cette distance en compterait moins de cinquante (« Orbites ouvertes et mondes qui finissent »).
 - **< 100** → `twoBodyPropagation.ts` : les deux états qui encadrent la date sont propagés le long
   de leur conique, l'un vers l'avant l'autre vers l'arrière, puis fondus en smoothstep. Chaque
   ancre reste exacte à l'échantillon (poids 0 puis 1, dérivée nulle aux deux bouts → raccord C¹),
@@ -7405,7 +7405,8 @@ Mars Express, James Webb, Psyche et Europa Clipper, et le passage d'Apophis le 1
   Soleil, il ignorait la Terre, qui plie la route de l'astéroïde en quelques heures : jusqu'à 229 000 km d'écart avec
   Horizons du 11 au 17 avril 2029. `apophis-earth` est un segment relatif à la Terre (`segmentOf`, `approach: true`),
   du 9 au 19 avril au pas de 4 h : 11,7 km au pire. `/methodology` et `/sources` le disent, `flybyAccuracy.test.ts` et
-  `worldTours.test.ts` le gardent. Aucun autre passage de petit corps du catalogue n'en demande un.
+  `worldTours.test.ts` le gardent. SUPERSEDED le 2026-12-31 (« aucun autre passage de petit corps du catalogue n'en demande un ») : les
+  comètes célèbres en ont, et 2024 YR4 aussi, voir « Orbites ouvertes et mondes qui finissent ».
 - **Les chiffres des légendes sont recalculés** depuis les fichiers livrés (`src/config/worldTours.test.ts` : distances,
   vitesses, tailles dans le ciel, croissants, ouverture des anneaux, tailles de l'UAI). Les légendes y sont désignées par
   leur RANG : en ajouter une oblige à relire ce fichier.
@@ -10684,7 +10685,7 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Aujourd'hui, leur place n'est qu'une possibilité** : les dernières observations datent de 2007 à 2024, et la fiche dit que l'écart n'est pas mesuré à la date affichée.
 - **Linus et les deux lunes de Camille** (2026-12-30). Celle du dehors de Camille suit telle quelle l'orbite de Pajuelo et al. (2018), à 19 km près en moyenne sur quatre-vingts positions. Pour les deux autres, la période imprimée est arrondie au millième de jour, ce qui ne suffit pas à rejoindre les positions : elle s'ajuste avec le plan et l'anomalie (`refit`). Témoin de Linus, qui ne sert à aucun calcul : Brož et al. (2023) l'ont retrouvée fin 2021, à cinq degrés de la nôtre, avec la même période moyenne à 3 millionièmes de jour près.
 - **Calliope a la taille et la masse de Brož et al.**, 151 km : la SBDB en est restée à 168 km et à une masse de 2003.
-- **Pulcova écartée** (2026-12-30). DAMIT donne deux axes possibles ; autour de l'un comme de l'autre, la forme publiée tourne à 40 degrés de son axe de plus grande inertie, ce qu'aucun corps de cette taille ne fait durablement (la garde de `shapeModels.test.ts` l'a vu). Et l'orbite imprimée pour sa lune contredit les dix positions du même article. À reprendre si un relevé plus récent paraît.
+- **La lune et la forme de Pulcova écartées** (2026-12-30 ; Pulcova elle-même est entrée le 2026-12-31, en boule de la bonne taille). DAMIT donne deux axes possibles ; autour de l'un comme de l'autre, la forme publiée tourne à 40 degrés de son axe de plus grande inertie, ce qu'aucun corps de cette taille ne fait durablement (la garde de `shapeModels.test.ts` l'a vu). Et l'orbite imprimée pour sa lune contredit les dix positions du même article. À reprendre si un relevé plus récent paraît.
 - **Non fait** : la seconde lune d'Eugénie, sans nom officiel. Un ajustement propre à Galaxy pour Ilmarë n'améliore rien : trois nuits de mesures s'écartent nettement des autres.
 
 **Les lunes de Daphné, de Huya et de Gǃkúnǁʼhòmdímà** (2026-12-30), par le même générateur et les mêmes tests.
@@ -10694,7 +10695,23 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Une lune confirmée que la SBDB ne nomme pas** (Florence, Apollon, Huya) prend la désignation des circulaires de l'UAI, année, numéro, rang (`generate-discovery-index.mjs`).
 - **Une découverte que la SBDB ne date pas** (2024 YR4, Hyakutake, NEOWISE) se cite d'une page de la NASA ou de l'ESA (`quotes` de `discovery-targets.json`).
 - **Non fait** : Squannit, la lune de Moshup. Scheirich et al. (arXiv 1912.06456) publient son orbite, mais aucune position : son mouvement accélère, ce que l'ellipse fixe d'une fiche ne sait pas dire. Les lunes d'Apollon et de Florence n'ont pas d'orbite complète publiée, celle d'Achlys non plus.
-- **Écartés** : la comète Tsuchinshan-ATLAS, dont l'orbite est ouverte (la famille des petits corps demande une ellipse, et « interstellaire » serait faux) ; les comètes West et Ikeya-Seki, dont aucun noyau n'a de taille publiée.
+- **Écartés** : la comète Tsuchinshan-ATLAS, dont l'orbite est ouverte (SUPERSEDED le 2026-12-31 : la famille des petits corps accepte une orbite ouverte, la comète est là) ; les comètes West et Ikeya-Seki, dont aucun noyau n'a de taille publiée.
+
+### Orbites ouvertes et mondes qui finissent (2026-12-31)
+
+Vingt-huit comètes et astéroïdes : ISON, Lovejoy, McNaught, Siding Spring, Tsuchinshan-ATLAS, Shoemaker-Levy 9, les cibles de missions à venir (Justitia et ses six voisins, 311P, 2015 BM510), Duende, 2008 TC3, et d'autres. Trois choses que la famille des petits corps ne savait pas dire :
+
+- **Une orbite ouverte.** Une excentricité de 1 ou plus est permise : ni période, ni distance moyenne dans la fiche. La ligne va du lointain au lointain, jusqu'à 40 UA (`OPEN_ORBIT_AU`, `core/orbitPath.ts`) ; elle suit le fichier Horizons quand il couvre le trajet, sinon les éléments. Une ellipse d'un tour de plus de cent millions de jours (Siding Spring, un demi-million d'années) se trace de même : ses dates sortent de ce que `Date` sait écrire.
+- **Un monde qui n'existe pas à toute date** (`lifespan` de la fiche, `core/lifespan.ts`) : ISON finit le 28 novembre 2013, Lovejoy le 17 décembre 2011, 2008 TC3 en entrant dans l'air, Shoemaker-Levy 9 va de sa rupture en 1992 à sa chute en 1994. Hors de ces dates il n'a ni place, ni dessin, ni nom, et la palette le grise. Sa fiche dit pourquoi et propose d'y aller (`ui/lifespanBlock.ts`, hors du corps repliable : sur un téléphone, l'écran n'aurait montré qu'un ciel vide). Sa page et son onglet ne disent ni « en direct » ni « en ce moment » (`bodyTitleKey`).
+- **Un petit corps pris par une planète** (`aroundPlanet`) : Shoemaker-Levy 9 tournait autour de Jupiter. Ses éléments autour du Soleil ne voudraient rien dire : pas de repli képlérien, pas de ligne tirée d'une ellipse, seulement ses fichiers. Le dernier jour est au pas de 18 minutes. Galaxy suit le fragment G.
+
+**L'interpolation près du Soleil corrige aussi des mondes déjà en ligne.** Au pas de quatre jours, la cubique de Hermite plaçait Lovejoy à 10 millions de km de sa place au périhélie, Phaéton à 345 000 km, Icare à 91 000, Hyakutake à 42 500, NEOWISE à 12 500, Encke à 6 700. La validation à 48 dates n'en voyait rien : elle ne tombe jamais sur un périhélie. `isFastHere` (`HorizonsEphemerisService`) pose donc la question du pas à la distance du moment, et non pour l'orbite entière.
+
+- **Le seuil local est de cinquante pas par tour**, soit 0,67 UA au pas de quatre jours, en deçà de Vénus. À cent, comme pour l'orbite entière, la dynamique prenait la main jusqu'à la Terre, dont elle ignore la gravité : 2024 YR4 passait à 27 000 km de la Lune, pour 23 000 selon Horizons, et l'arrivée de Hayabusa2 à Ryugu glissait d'un jour. Deux tests déjà là l'ont dit.
+- **Le témoin est `src/config/closePassages.json`** : les passages au plus près, positions d'Horizons, écart borné à cinq dix-millièmes de la distance. Chaque fichier d'approche doit y avoir le sien, et le test échoue sans eux.
+- **Un fichier d'approche se compte depuis l'astre qui compte.** La Terre dessinée est au barycentre Terre-Lune : un passage près de la Lune compté depuis la Terre tombe 4 700 km à côté. `2024-yr4-moon` est donc relatif à la Lune (`getCentreAU`), et la légende de sa visite dit maintenant 23 000 km, contre 24 000.
+
+**Laissées de côté** : Biela, disparue au XIXe siècle ; PANSTARRS (C/2011 L4) et la seconde Lovejoy (C/2014 Q2), homonymes d'une comète présente et sans taille de noyau retenue. **Le modèle de Justitia** (DAMIT 4966) a son axe de plus grande inertie à 10,05 degrés de son pôle, déclaré dans `shapeModels.test.ts`. **1950 DA** a deux formes publiées : Galaxy montre la rétrograde.
 
 **Dactyle, la lune d'Ida** (2026-12-29). Aucun catalogue ne la place : ni Horizons, ni la SBDB, ni les noyaux de Galileo. Galaxy l'a mesurée sur les photos du 28 août 1993, les seules qui la montrent.
 

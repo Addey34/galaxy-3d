@@ -23,6 +23,7 @@ import { setupDiscoveryBlock } from './discoveryBlock';
 import { setupImaginedReliefBlock } from './imaginedReliefBlock';
 import { setupInstrumentsBlock } from './instrumentsBlock';
 import { setupLabBlock } from './labBlock';
+import { setupLifespanBlock } from './lifespanBlock';
 import { setupMissionJournalBlock } from './missionJournalBlock';
 import { setupMissionsBlock } from './missionsBlock';
 import { setupNotablePlacesBlock } from './notablePlacesBlock';
@@ -44,6 +45,7 @@ export function setupCardBlocks(
   approachCraft: CraftApproach
 ): void {
   setupPositionProvenance(api, bodyInfo);
+  setupLifespanBlock(api, bodyInfo);
   setupDiscoveryBlock(api, bodyInfo);
   setupAtmosphereBlock(api, bodyInfo);
   setupCitiesBlock(api, bodyInfo);

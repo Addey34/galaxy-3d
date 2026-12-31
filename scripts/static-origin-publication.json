@@ -479,6 +479,21 @@
       "path": "assets/textures/saturn/saturn_surface__opal_2026a_natural_1k.jpg",
       "bytes": 17232,
       "sha256": "7180ab2697554c38d255e2f89d8c4a1489b2b91a52535037922ae6ac4518b123"
+    },
+    {
+      "path": "assets/models/1950-da/1950-da_shape_1k.glb",
+      "bytes": 19644,
+      "sha256": "c344c251ef2e976c2b932b42c774980724278df250dff92cf7661411231048fd"
+    },
+    {
+      "path": "assets/models/chimaera/chimaera_shape_1k.glb",
+      "bytes": 21956,
+      "sha256": "463bc4a9c174dd60719ef9096b64d78082c681283772372a7716911caad6306d"
+    },
+    {
+      "path": "assets/models/justitia/justitia_shape_1k.glb",
+      "bytes": 21952,
+      "sha256": "840530c0dfd129fc31e10f283a85629e609958d13ccfc845b42fbb8d1d9c6a9d"
     }
   ],
   "retain": [

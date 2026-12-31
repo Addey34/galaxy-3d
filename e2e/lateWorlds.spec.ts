@@ -124,6 +124,24 @@ test('regarder Jupiter fait entrer ses lunes proches, pas les lointaines, et rie
 });
 
 /**
+ * Un monde qui n'existe plus (2026-12-31) : ISON s'est défaite en 2013. Son adresse s'ouvrait sur un ciel vide, sans un mot.
+ */
+test('un monde disparu dit jusqu’à quand il a existé, et son bouton y mène', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/ison/?date=2026-01-01T00:00:00Z');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 60_000 });
+  await expect(card(page)).toHaveText('ISON', { timeout: 30_000 });
+  const absence = page.locator('#lifespan');
+  await expect(absence).toContainText('November 28, 2013', { timeout: 30_000 });
+  await expect(page).toHaveTitle('ISON in 3D: orbit and key facts');
+  await absence.getByRole('button').click();
+  await expect(absence).toBeHidden();
+  await expect(page).toHaveURL(/date=2013-11-27/, { timeout: 30_000 });
+});
+
+/**
  * Un engin en orbite autour de la LUNE (2026-12-30). La Lune n'est pas au premier niveau du catalogue et n'a pas de fichier de position : le bloc
  * « Poursuivre l'observation » tombait en erreur à l'ouverture de n'importe quelle sonde.
  */

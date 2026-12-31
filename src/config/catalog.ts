@@ -55,6 +55,12 @@ export function articleOrbitOf(
   return article === 'JPL Horizons' ? undefined : article;
 }
 
+/** Le titre de la page et de l'onglet d'un corps. « En direct » ne vaut ni pour une orbite d'article, ni pour un monde disparu (ISON). */
+export const bodyTitleKey = (config: CelestialBodyConfig | undefined) =>
+  articleOrbitOf(config) || config?.lifespan
+    ? 'title.articleOrbit'
+    : 'title.body';
+
 /** Chemin de base de l'image au relief imaginé d'un corps (`CelestialBodyConfig.imaginedRelief`). */
 export function imaginedReliefPath(bodyName: string): string {
   return texturePath(bodyName, 'surface');
