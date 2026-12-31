@@ -212,7 +212,16 @@
     "wind-spacecraft": { "id": "1994-071A", "expect": "Wind" },
     "ace": { "id": "1997-045A", "expect": "ACE" },
     "genesis": { "id": "2001-034A", "expect": "Genesis" },
-    "wmap": { "id": "2001-027A", "expect": "WMAP" }
+    "wmap": { "id": "2001-027A", "expect": "WMAP" },
+    "snoopy": { "id": "1969-043A", "expect": "Apollo 10" },
+    "ice-spacecraft": { "id": "1978-079A", "expect": "ISEE 3" },
+    "contour": { "id": "2002-034A", "expect": "CONTOUR" },
+    "genesis-capsule": { "id": "2001-034D", "expect": "Genesis Sample Collection and Return Capsule" },
+    "stardust-capsule": { "id": "1999-003D", "expect": "Stardust Sample Return Capsule" },
+    "osiris-rex-capsule": { "id": "2016-055A", "expect": "OSIRIS-REx" },
+    "omotenashi": { "id": "2022-156A", "expect": "Artemis 1", "noMass": true },
+    "nea-scout": { "id": "2022-156H", "expect": "NEA Scout" },
+    "lunar-trailblazer": { "id": "2025-038C", "expect": "Lunar Trailblazer" }
   },
   "horizonsObjectData": {
     "$comment": "Sondes que le Master Catalog du NSSDCA ne sert pas (2026-10-09 : Solar Orbiter et JUICE rendent sa page d'erreur générique, Hera « ORA-01403: no data found » ; 2026-10-11 : Mars Express 2003-022A et ExoMars TGO 2016-017A rendent la page d'erreur, Juno témoin lisible ; 2026-12-24 : Galileo 1989-084B rend la page d'erreur, son site de lancement se lit sur la page du vol STS 34 qui l'a déployée, la masse et le lanceur de cette page étant ceux de la navette ; MESSENGER, NEAR et Stardust sont servies et leur en-tête ne sert que de témoin) : leur lancement se lit dans l'en-tête de l'objet Horizons. `expect` doit figurer, avec la commande, sur la première ligne de cet en-tête. Arrokoth (2026-12-24) n'est pas une sonde : son en-tête publie la distance reconstruite du survol de New Horizons, témoin de `flybyPages.test.ts`.",
@@ -305,7 +314,19 @@
     "swfo-l1": { "command": "-231", "expect": "SWFO-L1" },
     "carruthers": { "command": "-171", "expect": "Carruthers Geocorona Observatory" },
     "galileo-probe": { "command": "-344", "expect": "Galileo Probe" },
-    "liciacube": { "command": "-210", "expect": "LICIACube Spacecraft" }
+    "liciacube": { "command": "-210", "expect": "LICIACube Spacecraft" },
+    "snoopy": { "command": "-399101", "expect": "Apollo 10 LM" },
+    "ice-spacecraft": { "command": "-111", "expect": "ISEE-3/ICE" },
+    "integral": { "command": "-198", "expect": "INTEGRAL" },
+    "contour": { "command": "-204", "expect": "CONTOUR-A" },
+    "genesis-capsule": { "command": "-47900", "expect": "Genesis (SRC)" },
+    "stardust-capsule": { "command": "-29900", "expect": "Stardust Spacecraft Sample Return Capsule" },
+    "osiris-rex-capsule": { "command": "-64090", "expect": "OSIRIS-REx Spacecraft Sample Return Capsule" },
+    "chandrayaan-1": { "command": "-86", "expect": "Chandrayaan-1" },
+    "omotenashi": { "command": "-75", "expect": "OMOTENASHI" },
+    "nea-scout": { "command": "-182", "expect": "NEA Scout" },
+    "lunar-trailblazer": { "command": "-242", "expect": "Lunar Trailblazer" },
+    "odin": { "command": "-10001001", "expect": "Odin" }
   },
   "sbdbInterstellar": {
     "oumuamua": {

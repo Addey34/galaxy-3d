@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "chandrayaan-1",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Chandrayaan-1",
+    "fr": "Chandrayaan-1",
+    "es": "Chandrayaan-1",
+    "pt-BR": "Chandrayaan-1"
+  },
+  "description": {
+    "en": "India’s first Moon mission, launched in October 2008. It took more than 70,000 images before contact was lost on 29 August 2009. In 2016 radar from the Earth found it again, silent and still circling the Moon. The path shown starts from those echoes; from September 2020 on it is an extrapolation.",
+    "fr": "La première mission lunaire de l’Inde, lancée en octobre 2008. Elle a pris plus de 70 000 images avant la perte du contact, le 29 août 2009. En 2016, des radars l’ont retrouvée depuis la Terre, muette et tournant toujours autour de la Lune. La route montrée part de ces échos ; à partir de septembre 2020, c’est une extrapolation.",
+    "es": "La primera misión lunar de la India, lanzada en octubre de 2008. Tomó más de 70 000 imágenes antes de perderse el contacto, el 29 de agosto de 2009. En 2016, un radar desde la Tierra la encontró de nuevo, muda y aún en órbita de la Luna. La ruta mostrada parte de esos ecos; desde septiembre de 2020 es una extrapolación.",
+    "pt-BR": "A primeira missão lunar da Índia, lançada em outubro de 2008. Fez mais de 70.000 imagens antes da perda de contato, em 29 de agosto de 2009. Em 2016, um radar na Terra a reencontrou, muda e ainda girando em torno da Lua. A rota mostrada parte desses ecos; a partir de setembro de 2020, é uma extrapolação."
+  },
+  "launchDate": "2008-10-22",
+  "color": "0xffc46b",
+  "identifiers": {
+    "naif": -86
+  },
+  "facts": {
+    "launchDate": {
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -86: \"It launched October 22, 2008\""
+    },
+    "launchVehicle": {
+      "value": "PSLV-C11",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -86: \"on a PSLV (Polar Satellite Launch Vehicle, PSLV-C11)\""
+    },
+    "launchSite": {
+      "value": "Satish Dhawan Space Center (SDSC) in Sriharikota, India",
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -86: \"from the Satish Dhawan Space Center (SDSC) in Sriharikota, India\""
+    },
+    "massKg": {
+      "value": 1050,
+      "source": "jpl-horizons-object-data",
+      "method": "measured",
+      "citation": "Horizons -86: \"Launch mass : 1050 kg\""
+    }
+  },
+  "satelliteOf": [
+    {
+      "body": "earth",
+      "from": "2016-07-03T00:00:00Z",
+      "to": "2016-07-03T23:59:59Z"
+    },
+    {
+      "body": "moon",
+      "from": "2016-07-04T00:00:00Z",
+      "to": "2022-09-30T00:00:00Z"
+    }
+  ],
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2016-07-03T00:00:00Z",
+          "2022-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

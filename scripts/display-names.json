@@ -406,5 +406,17 @@
   "leleakuhonua": { "en": "Leleākūhonua", "fr": "Leleākūhonua", "es": "Leleākūhonua", "pt-BR": "Leleākūhonua" },
   "gkunhomdima": { "en": "Gǃkúnǁʼhòmdímà", "fr": "Gǃkúnǁʼhòmdímà", "es": "Gǃkúnǁʼhòmdímà", "pt-BR": "Gǃkúnǁʼhòmdímà" },
   "kalliope": { "en": "Kalliope", "fr": "Calliope", "es": "Calíope", "pt-BR": "Calíope" },
-  "camilla": { "en": "Camilla", "fr": "Camille", "es": "Camila", "pt-BR": "Camila" }
+  "camilla": { "en": "Camilla", "fr": "Camille", "es": "Camila", "pt-BR": "Camila" },
+  "snoopy": { "en": "Snoopy (Apollo 10)", "fr": "Snoopy (Apollo 10)", "es": "Snoopy (Apollo 10)", "pt-BR": "Snoopy (Apollo 10)" },
+  "ice-spacecraft": { "en": "ICE (ISEE-3)", "fr": "ICE (ISEE-3)", "es": "ICE (ISEE-3)", "pt-BR": "ICE (ISEE-3)" },
+  "integral": { "en": "INTEGRAL", "fr": "INTEGRAL", "es": "INTEGRAL", "pt-BR": "INTEGRAL" },
+  "contour": { "en": "CONTOUR", "fr": "CONTOUR", "es": "CONTOUR", "pt-BR": "CONTOUR" },
+  "genesis-capsule": { "en": "Genesis capsule", "fr": "Capsule de Genesis", "es": "Cápsula de Genesis", "pt-BR": "Cápsula da Genesis" },
+  "stardust-capsule": { "en": "Stardust capsule", "fr": "Capsule de Stardust", "es": "Cápsula de Stardust", "pt-BR": "Cápsula da Stardust" },
+  "osiris-rex-capsule": { "en": "OSIRIS-REx capsule", "fr": "Capsule d’OSIRIS-REx", "es": "Cápsula de OSIRIS-REx", "pt-BR": "Cápsula da OSIRIS-REx" },
+  "chandrayaan-1": { "en": "Chandrayaan-1", "fr": "Chandrayaan-1", "es": "Chandrayaan-1", "pt-BR": "Chandrayaan-1" },
+  "omotenashi": { "en": "OMOTENASHI", "fr": "OMOTENASHI", "es": "OMOTENASHI", "pt-BR": "OMOTENASHI" },
+  "nea-scout": { "en": "NEA Scout", "fr": "NEA Scout", "es": "NEA Scout", "pt-BR": "NEA Scout" },
+  "lunar-trailblazer": { "en": "Lunar Trailblazer", "fr": "Lunar Trailblazer", "es": "Lunar Trailblazer", "pt-BR": "Lunar Trailblazer" },
+  "odin": { "en": "Odin", "fr": "Odin", "es": "Odin", "pt-BR": "Odin" }
 }

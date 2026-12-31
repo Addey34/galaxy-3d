@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "lunar-trailblazer",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Lunar Trailblazer",
+    "fr": "Lunar Trailblazer",
+    "es": "Lunar Trailblazer",
+    "pt-BR": "Lunar Trailblazer"
+  },
+  "description": {
+    "en": "A small NASA orbiter that was to map water on the Moon. Contact was lost twelve hours after launch, on 27 February 2025: its solar arrays were not facing the Sun. It never reached the Moon, and NASA closed the mission on 31 July 2025. Its path is measured up to 10 April 2025, by radar and telescope, and predicted after that.",
+    "fr": "Un petit orbiteur de la NASA qui devait cartographier l’eau de la Lune. Le contact a été perdu douze heures après le lancement, le 27 février 2025 : ses panneaux solaires ne regardaient pas le Soleil. Il n’a jamais atteint la Lune, et la NASA a clos la mission le 31 juillet 2025. Sa route est mesurée jusqu’au 10 avril 2025, au radar et au télescope, et prédite ensuite.",
+    "es": "Un pequeño orbitador de la NASA que debía cartografiar el agua de la Luna. El contacto se perdió doce horas después del lanzamiento, el 27 de febrero de 2025: sus paneles solares no miraban al Sol. Nunca llegó a la Luna, y la NASA cerró la misión el 31 de julio de 2025. Su ruta está medida hasta el 10 de abril de 2025, con radar y telescopio, y predicha después.",
+    "pt-BR": "Um pequeno orbitador da NASA que deveria mapear a água da Lua. O contato foi perdido doze horas após o lançamento, em 27 de fevereiro de 2025: seus painéis solares não estavam voltados para o Sol. Nunca chegou à Lua, e a NASA encerrou a missão em 31 de julho de 2025. Sua rota é medida até 10 de abril de 2025, por radar e telescópio, e prevista depois."
+  },
+  "launchDate": "2025-02-27",
+  "color": "0x8fc7ff",
+  "identifiers": {
+    "naif": -242
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2025-038C"
+    },
+    "launchVehicle": {
+      "value": "Falcon 9",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2025-038C"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2025-038C"
+    },
+    "massKg": {
+      "value": 200,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 2025-038C"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2025-02-28T00:00:00Z",
+          "2038-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

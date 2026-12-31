@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "ice-spacecraft",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "ICE (ISEE-3)",
+    "fr": "ICE (ISEE-3)",
+    "es": "ICE (ISEE-3)",
+    "pt-BR": "ICE (ISEE-3)"
+  },
+  "description": {
+    "en": "Launched in 1978 as ISEE-3, it was the first craft to orbit the balance point between the Earth and the Sun. Renamed ICE, it became the first to visit a comet, Giacobini-Zinner, in September 1985. In 2014 volunteers got back in touch with it, and it passed near the Moon on 10 August. JPL serves its positions for 2014 and 2015 only.",
+    "fr": "Lancée en 1978 sous le nom d’ISEE-3, elle fut la première à tourner autour du point d’équilibre entre la Terre et le Soleil. Rebaptisée ICE, elle fut la première à visiter une comète, Giacobini-Zinner, en septembre 1985. En 2014, des bénévoles ont repris contact avec elle, et elle est passée près de la Lune le 10 août. Le JPL ne sert ses positions que pour 2014 et 2015.",
+    "es": "Lanzada en 1978 como ISEE-3, fue la primera en orbitar el punto de equilibrio entre la Tierra y el Sol. Rebautizada ICE, fue la primera en visitar un cometa, Giacobini-Zinner, en septiembre de 1985. En 2014 unos voluntarios recuperaron el contacto con ella, y pasó cerca de la Luna el 10 de agosto. El JPL solo ofrece sus posiciones para 2014 y 2015.",
+    "pt-BR": "Lançada em 1978 como ISEE-3, foi a primeira a orbitar o ponto de equilíbrio entre a Terra e o Sol. Rebatizada ICE, foi a primeira a visitar um cometa, Giacobini-Zinner, em setembro de 1985. Em 2014, voluntários retomaram o contato com ela, e ela passou perto da Lua em 10 de agosto. O JPL só oferece suas posições para 2014 e 2015."
+  },
+  "launchDate": "1978-08-12",
+  "color": "0x9ff0ff",
+  "identifiers": {
+    "naif": -111
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1978-079A"
+    },
+    "launchVehicle": {
+      "value": "Delta",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1978-079A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1978-079A"
+    },
+    "massKg": {
+      "value": 390,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1978-079A"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2014-01-01T00:00:00Z",
+          "2016-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  }
+}

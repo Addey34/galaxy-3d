@@ -99,6 +99,12 @@ export const ENDED = {
   'mars-orbiter-mission': 'plus de contact depuis avril 2022, mission close',
   maven: 'plus de contact depuis le 2025-12-06, orbite modifiée',
   'stereo-b': 'mission close le 2018-10-17, prédiction qui saute ensuite',
+  'genesis-capsule': 'rentrée dans l’atmosphère de la Terre',
+  'stardust-capsule': 'rentrée dans l’atmosphère de la Terre',
+  'osiris-rex-capsule': 'rentrée dans l’atmosphère de la Terre',
+  snoopy: 'le JPL ne sert que cinq jours, reconstitués en 2012',
+  integral:
+    'éléments publics après janvier 2005, qui sautent (mesuré le 2026-12-31)',
 };
 
 /**

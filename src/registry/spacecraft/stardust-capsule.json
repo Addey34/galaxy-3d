@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "stardust-capsule",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "Stardust capsule",
+    "fr": "Capsule de Stardust",
+    "es": "Cápsula de Stardust",
+    "pt-BR": "Cápsula da Stardust"
+  },
+  "description": {
+    "en": "It carried dust from comet Wild 2, caught by Stardust in blocks of aerogel, a very light material. Released on 15 January 2006 at 05:57 UTC, it reached the atmosphere four hours later and came down under a parachute in Utah. Its path is shown until a few minutes before the atmosphere.",
+    "fr": "Elle portait des poussières de la comète Wild 2, capturées par Stardust dans des blocs d’aérogel, une matière très légère. Lâchée le 15 janvier 2006 à 05:57 UTC, elle a atteint l’atmosphère quatre heures plus tard et est descendue sous un parachute dans l’Utah. Sa route est montrée jusqu’à quelques minutes de l’atmosphère.",
+    "es": "Llevaba polvo del cometa Wild 2, capturado por Stardust en bloques de aerogel, un material muy ligero. Liberada el 15 de enero de 2006 a las 05:57 UTC, llegó a la atmósfera cuatro horas después y descendió en paracaídas en Utah. Su ruta se muestra hasta unos minutos antes de la atmósfera.",
+    "pt-BR": "Levava poeira do cometa Wild 2, capturada pela Stardust em blocos de aerogel, um material muito leve. Solta em 15 de janeiro de 2006 às 05:57 UTC, chegou à atmosfera quatro horas depois e desceu de paraquedas em Utah. Sua rota é mostrada até poucos minutos antes da atmosfera."
+  },
+  "launchDate": "1999-02-07",
+  "color": "0xd8f3a2",
+  "identifiers": {
+    "naif": -29900
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-003D"
+    },
+    "launchVehicle": {
+      "value": "Delta II 7426",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-003D"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 1999-003D"
+    },
+    "massKg": {
+      "value": 46,
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "detail": "nssdcaFactsInBrief",
+      "citation": "NSSDCA/COSPAR 1999-003D"
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2005-12-28T09:50:00Z",
+          "2006-01-15T09:50:00Z"
+        ]
+      ]
+    }
+  }
+}

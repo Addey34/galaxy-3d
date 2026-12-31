@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/spacecraft.schema.json",
+  "id": "osiris-rex-capsule",
+  "targetClass": "spacecraft",
+  "startup": false,
+  "displayName": {
+    "en": "OSIRIS-REx capsule",
+    "fr": "Capsule d’OSIRIS-REx",
+    "es": "Cápsula de OSIRIS-REx",
+    "pt-BR": "Cápsula da OSIRIS-REx"
+  },
+  "description": {
+    "en": "It brought back the pebbles and dust that OSIRIS-REx took from asteroid Bennu. Released on 24 September 2023, it entered the atmosphere four hours later and landed in Utah at 14:52 UTC, while the main craft flew on towards asteroid Apophis. Its path is shown until a few minutes before the atmosphere.",
+    "fr": "Elle rapportait les cailloux et les poussières qu’OSIRIS-REx avait pris à l’astéroïde Bennu. Lâchée le 24 septembre 2023, elle est entrée dans l’atmosphère quatre heures plus tard et s’est posée dans l’Utah à 14:52 UTC, pendant que la sonde repartait vers l’astéroïde Apophis. Sa route est montrée jusqu’à quelques minutes de l’atmosphère.",
+    "es": "Traía las piedras y el polvo que OSIRIS-REx había tomado del asteroide Bennu. Liberada el 24 de septiembre de 2023, entró en la atmósfera cuatro horas después y aterrizó en Utah a las 14:52 UTC, mientras la sonda seguía rumbo al asteroide Apofis. Su ruta se muestra hasta unos minutos antes de la atmósfera.",
+    "pt-BR": "Trazia as pedras e a poeira que a OSIRIS-REx havia retirado do asteroide Bennu. Solta em 24 de setembro de 2023, entrou na atmosfera quatro horas depois e pousou em Utah às 14:52 UTC, enquanto a sonda seguia rumo ao asteroide Apófis. Sua rota é mostrada até poucos minutos antes da atmosfera."
+  },
+  "launchDate": "2016-09-08",
+  "color": "0xb8e0c8",
+  "identifiers": {
+    "naif": -64090
+  },
+  "facts": {
+    "launchDate": {
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2016-055A"
+    },
+    "launchVehicle": {
+      "value": "Atlas V",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2016-055A"
+    },
+    "launchSite": {
+      "value": "Cape Canaveral, United States",
+      "source": "nssdca-master-catalog",
+      "method": "measured",
+      "citation": "NSSDCA/COSPAR 2016-055A"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Neither the NSSDCA catalogue nor the JPL Horizons header gives the mass of the capsule alone, so none is shown.",
+        "fr": "Ni le catalogue du NSSDCA ni l’en-tête de JPL Horizons ne donnent la masse de la capsule seule : aucune n’est donc affichée.",
+        "es": "Ni el catálogo del NSSDCA ni la cabecera de JPL Horizons dan la masa de la cápsula sola: por eso no se muestra ninguna.",
+        "pt-BR": "Nem o catálogo do NSSDCA nem o cabeçalho do JPL Horizons dão a massa da cápsula sozinha: por isso nenhuma é exibida."
+      }
+    }
+  },
+  "coverage": {
+    "temporal": {
+      "interval": [
+        [
+          "2023-08-25T14:30:00Z",
+          "2023-09-24T14:30:00Z"
+        ]
+      ]
+    }
+  }
+}

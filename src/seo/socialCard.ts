@@ -550,26 +550,30 @@ const BOLD_CHAR_WIDTH = 0.62;
  */
 function titleSvg(displayName: string, clean: (v: string) => string): string {
   const width = CARD_WIDTH - TEXT_LEFT - TEXT_RIGHT_MARGIN;
+  // Un sigle est plus large que des minuscules : une capitale qui en suit une autre compte pour 1,2 (OMOTENASHI, 2026-12-31).
+  const chars = (text: string): number =>
+    [...text].length + 0.2 * (text.match(/(?<=\p{Lu})\p{Lu}/gu)?.length ?? 0);
   const fits = (text: string, size: number): boolean =>
-    [...text].length * size * BOLD_CHAR_WIDTH <= width;
+    chars(text) * size * BOLD_CHAR_WIDTH <= width;
   const line = (text: string, y: number, size: number): string =>
     `<text x="${TEXT_LEFT}" y="${y}" font-size="${size}" font-weight="700" fill="#ffffff">${clean(text)}</text>`;
   if (fits(displayName, 84)) return line(displayName, 298, 84);
-  const shrunk = Math.floor(
-    width / ([...displayName].length * BOLD_CHAR_WIDTH)
-  );
+  const shrunk = Math.floor(width / (chars(displayName) * BOLD_CHAR_WIDTH));
   if (shrunk >= 56) return line(displayName, 298, shrunk);
   // Deux lignes, coupées à l'espace le plus proche du milieu, à la taille qui fait tenir la plus
   // longue des deux. Un tiret est aussi une coupure (gardé en fin de première ligne) : sans lui,
   // « Churyumov–Gerasimenko », un seul mot, ne trouvait aucune coupure et sortait en
   // `font-size="0"`, un titre invisible que la garde de la marge ne pouvait pas voir (2026-10-06).
-  const chars = [...displayName];
+  const letters = [...displayName];
   const cuts: [string, string][] = [];
-  chars.forEach((c, i) => {
+  letters.forEach((c, i) => {
     if (c === ' ')
-      cuts.push([chars.slice(0, i).join(''), chars.slice(i + 1).join('')]);
-    else if ((c === '–' || c === '-') && i > 0 && i < chars.length - 1)
-      cuts.push([chars.slice(0, i + 1).join(''), chars.slice(i + 1).join('')]);
+      cuts.push([letters.slice(0, i).join(''), letters.slice(i + 1).join('')]);
+    else if ((c === '–' || c === '-') && i > 0 && i < letters.length - 1)
+      cuts.push([
+        letters.slice(0, i + 1).join(''),
+        letters.slice(i + 1).join(''),
+      ]);
   });
   let best: [string, string] = [displayName, ''];
   let bestLonger = Infinity;

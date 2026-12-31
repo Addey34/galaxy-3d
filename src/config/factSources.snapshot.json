@@ -35,13 +35,15 @@
       "2026-12-23",
       "2026-12-24",
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2026-12-31"
     ],
     "horizonsObjectData": [
       "2026-12-23",
       "2026-12-24",
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2026-12-31"
     ],
     "articles": [
       "2026-12-23",
@@ -14363,6 +14365,116 @@
       "massKg": 840,
       "nominalPowerW": 419,
       "launchMassMentions": []
+    },
+    "snoopy": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-043A",
+      "retrieved": "2026-12-31",
+      "cosparId": "1969-043A",
+      "name": "Apollo 10",
+      "launchDate": "1969-05-18",
+      "launchVehicle": "Saturn 5",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 28834,
+      "nominalPowerW": null,
+      "launchMassMentions": []
+    },
+    "ice-spacecraft": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-079A",
+      "retrieved": "2026-12-31",
+      "cosparId": "1978-079A",
+      "name": "ISEE 3",
+      "launchDate": "1978-08-12",
+      "launchVehicle": "Delta",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 390,
+      "nominalPowerW": 173,
+      "launchMassMentions": []
+    },
+    "contour": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2002-034A",
+      "retrieved": "2026-12-31",
+      "cosparId": "2002-034A",
+      "name": "CONTOUR",
+      "launchDate": "2002-07-03",
+      "launchVehicle": "Delta II 7425",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 328,
+      "nominalPowerW": null,
+      "launchMassMentions": []
+    },
+    "genesis-capsule": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2001-034D",
+      "retrieved": "2026-12-31",
+      "cosparId": "2001-034D",
+      "name": "Genesis Sample Collection and Return Capsule",
+      "launchDate": "2001-08-08",
+      "launchVehicle": "Delta II 7326",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 225,
+      "nominalPowerW": null,
+      "launchMassMentions": []
+    },
+    "stardust-capsule": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-003D",
+      "retrieved": "2026-12-31",
+      "cosparId": "1999-003D",
+      "name": "Stardust Sample Return Capsule",
+      "launchDate": "1999-02-07",
+      "launchVehicle": "Delta II 7426",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 46,
+      "nominalPowerW": null,
+      "launchMassMentions": []
+    },
+    "osiris-rex-capsule": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2016-055A",
+      "retrieved": "2026-12-23",
+      "cosparId": "2016-055A",
+      "name": "OSIRIS-REx",
+      "launchDate": "2016-09-08",
+      "launchVehicle": "Atlas V",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 1528,
+      "nominalPowerW": null,
+      "launchMassMentions": [
+        "Launch mass including propellant is 1529 kg."
+      ]
+    },
+    "omotenashi": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-156A",
+      "retrieved": "2026-12-29",
+      "cosparId": "2022-156A",
+      "name": "Artemis 1",
+      "launchDate": "2022-11-16",
+      "launchVehicle": "SLS Block 1 Crew",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": null,
+      "nominalPowerW": null,
+      "launchMassMentions": []
+    },
+    "nea-scout": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-156H",
+      "retrieved": "2026-12-31",
+      "cosparId": "2022-156H",
+      "name": "NEA Scout",
+      "launchDate": "2022-11-16",
+      "launchVehicle": "SLS Block 1 Crew",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 14,
+      "nominalPowerW": null,
+      "launchMassMentions": []
+    },
+    "lunar-trailblazer": {
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-038C",
+      "retrieved": "2026-12-31",
+      "cosparId": "2025-038C",
+      "name": "Lunar Trailblazer",
+      "launchDate": "2025-02-27",
+      "launchVehicle": "Falcon 9",
+      "launchSite": "Cape Canaveral, United States",
+      "massKg": 200,
+      "nominalPowerW": 280,
+      "launchMassMentions": []
     }
   },
   "horizonsObjectData": {
@@ -14995,6 +15107,90 @@
       "command": "-210",
       "name": "LICIACube Spacecraft",
       "text": "Revised: Mar 01, 2024 LICIACube Spacecraft / Sun -210 https://dart.jhuapl.edu/ https://www.nasa.gov/planetarydefense/dart LICIACube (\"Light Italian Cubesat for Imaging of Asteroids\") is a 6U Cubesat that piggy-backed on the DART mission's ten-month cruise to the 65803 Didymos system. Released from DART several days before the impact (2022-Sep-26 11:17 UTC), it traveled past the asteroid at a minimum distance of 57.7 km at 23:17:11.5 UTC, about three minutes after DART impacted, to confirm the impact, document the spread of the resulting plume, and capture images of the newly formed crater and the opposite side of Dimorphos. The spacecraft launched on a SpaceX Falcon 9 rocket out of Vandenberg Space Force Base in California on 2021-Nov-24 @ 06:21:02 UTC. SEC01 was 10 minutes after launch. SECO2 was ~20 minutes after that. Spacecraft/booster separation at 07:17:20 UTC. DART impacted Didymos' satellite (Dimorphos) on 26-Sep-2022 @ 23:14:24.183 UTC, equivalent to 2022-Sep-26 23:15:33.365359 TDB. PHYSICAL CHARACTERISTICS: - box, dimensions 10 x 20 x 30 cm, from which other structures - mass 14 kg - autonomous navigation - two light solar panels - 50 mN thrusters with ISP of 40s - two cameras - X-band radio system for direct communication with Earth TRAJECTORY: This mission reconstructed trajectory can be used as an observing center (use '@' prefix ) OR as a target (drop the '@'). Related objects: @ -135 (DART spacecraft, mission navigation reconstruction) @ 20065803 (65803 Didymos system barycenter, pre-computed JPL s205) @ 920065803 (Didymos primary center, reconstructed JPL s547) @ 120065803 (Dimorphos, satellite of Didymos, reconstructed JPL s547) To numerically integrate the latest JPL ground-based solution for the Didymos system barycenter, request \"65803;\" (or select from menu list). To use LICIACube as an observing platform, set coordinate origin as \"@-210\", such as with a target of \"120065803\" (Dimorphos). Name Start (TDB) Stop (TDB) --------------------------------------- ----------------- ------------------ licia_2022_254_2023_091_rec_v04 2022-Sep-11 23:15 2023-Apr-01 00:00"
+    },
+    "snoopy": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-399101'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-399101",
+      "name": "Apollo 10 LM",
+      "text": "Revised: Mar 22, 2016 Apollo 10 LM (Spacecraft) -399101 BACKGROUND: Launched: May 18, 1969 @ 16:49 GMT/UTC from Kennedy Space Center, USA Apollo 10 was the fourth manned mission in the United States Apollo space program, and the second (after Apollo 8) to orbit the Moon. It was a \"dress rehearsal\" for the first Moon landing, testing all of the components and procedures, just short of actually landing. This helped refine the model of the lunar gravity field for future landing accuracy. The Lunar Module (LM), whose later ascent-stage post-jettison trajectory is represented here, came within 14.4 km of the lunar surface (May 22 @ 21:30:43 GMT/UTC), the point where the powered descent to the lunar surface would have begun for an actual landing. During autonomous lunar orbit operations, and after closest approach, the LM then jettisoned its descent stage at a selenocentric altitude of 58.2 km. Because the crewed LM ascent stage was not launched from the Moon's surface, docking with the Command Service Module (CSM) in lunar orbit was achieved with considerable propellant remaining on the LM. After docking and crew transfer from the LM to CSM, the LM was jettisoned and the surplus propellant expended in ground-commanded separation and depletion burns, ultimately departing the Earth-Moon space with a heliocentric trajectory estimated here. The LM descent-stage was left in lunar orbit but eventually crashed into the lunar surface. It was not tracked. The Apollo 10 astronauts returned to Earth on May 26, 1969 @ 16:52:23 GMT/UTC, the spacecraft splashing down in the Pacific Ocean, 740 km east of American Samoa. Apollo 10 astronauts: Thomas P. Stafford (Commander) John W. Young (Command Module Pilot) Eugene A. Cernan (Lunar Module Pilot) SPACECRAFT TRAJECTORY: The trajectory here is a reconstruction of the Apollo 10 Lunar Module ascent stage (\"Snoopy\") departure trajectory developed by Daniel R. Adamo under contract to NASA in 2012. The trajectory spans the time interval from 1969-May-23 05:38 to May 28 @ 00:06 (GMT/UTC). To extrapolate to future times, the following heliocentric IAU76 J2000 ecliptic osculating elements can be manually input into Horizons as starting conditions for a ballistic numerical integration using the telnet or e-mail interfaces: EPOCH= 2440369.50 ! A.D. 1969-May-28 00:00:00.0 (TDB) EC= 1.019060921246732E-01 QR= 8.529502470438327E-01 IN= 1.768522392707621E-01 OM= 6.388513395075357E+01 W = 4.378387492993282E+01 Tp= 2440246.670238981955 ... where EPOCH Epoch Julian Day Number, Barycentric Dynamical Time EC Eccentricity, e QR Periapsis distance, q (au) IN Inclination w.r.t xy-plane, i (degrees) OM Longitude of Ascending Node, OMEGA, (degrees) W Argument of Perifocus, w (degrees) Tp Time of periapsis (Julian Day Number) Uncertainties and errors in the extrapolated position prediction will increase as the time from the EPOCH increases. Predictions for this man-made object years past the EPOCH are problematic due to unmodeled-but-cumulative solar pressure and out-gassing accelerations, yet no further tracking data to characterize the forces. Supplemental orbital elements (FYI, at same epoch): N = 1.064881177193962E+00 MA= 1.307991005072184E+02 TA= 1.389309449363020E+02 A = 9.497339193199819E-01 AD= 1.046517591596131E+00 PR= 3.380658872651178E+02 ... where N Mean motion, n (degrees/day) MA Mean anomaly, M (degrees) TA True anomaly, nu (degrees) A Semi-major axis, a (au) AD Apoapsis distance (au) PR Sidereal orbit period (day) See Horizons documentation for more information on how to use these elements. Contact \"adamod@earthlink.com\" for more information on the reconstruction."
+    },
+    "ice-spacecraft": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-111'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-111",
+      "name": "ISEE-3/ICE",
+      "text": "Revised: Aug 19, 2014 ISEE-3/ICE Spacecraft -111 (Heliocentric) http://heasarc.gsfc.nasa.gov/docs/heasarc/missions/isee3.html http://spacecollege.org/isee3 https://www.facebook.com/ISEE3Reboot UPDATE (2014-Aug-19): --------------------- New post-encounter measurements have been used to produce trajectory solution s45. The reconstructed/actual encounter: Date (CT) Body CA Dist MinDist MaxDist Vrel TCA3Sg Nsigs P_i/p ----------------- ----- ------- ------- ------- ------ ------ ------ ------- 2014 Aug 09.12355 Earth .001238 .001237 .001239 2.637 5.53 11759. .000000 2014 Aug 10.80526 Moon .000123 .000123 .000124 2.014 4.05 805.49 .000000 The ICE lunar close-approach was nominally ~18401 +/- 27 km from the Moon's center (so 16663 +/- 27 km above the lunar surface) on 2014-Aug-10 at 19:18:27 UTC +/- 1.4 minutes. The July 15 prediction was thus off about 6.52 +/- 1.4 minutes, or 0.08-sigma. Closest approach was over far-side selenographic coordinates (107.2 deg. E, 22.3 deg. S). 3-sigma plane-of-sky ballistic uncertainties: arcsec arcsec km km/s Date__(UT)__HR:MN RA_3sigma DEC_3sigma RNG_3sigma RNGRT_3sig 2014-Aug-20 00:00 17.501 17.546 1249.5841 0.0016795 2014-Aug-30 00:00 23.306 24.047 2723.8292 0.0018272 2014-Sep-09 00:00 26.175 26.805 4379.0938 0.0020391 2014-Sep-19 00:00 26.514 26.867 6274.4781 0.0023488 2014-Sep-29 00:00 25.186 25.040 8482.7591 0.0027475 2014-Oct-09 00:00 23.560 22.326 11050.4431 0.0032061 2014-Oct-19 00:00 21.952 19.372 14003.6902 0.0036933 2014-Oct-29 00:00 20.719 16.538 17343.3711 0.0041830 2014-Nov-08 00:00 20.186 14.128 21050.3178 0.0046584 2014-Nov-18 00:00 20.179 12.155 25097.6215 0.0051088 2014-Nov-28 00:00 20.724 10.602 29445.6620 0.0055302 2014-Dec-08 00:00 21.810 9.444 34048.4264 0.0059227 2014-Dec-18 00:00 23.253 8.579 38860.1013 0.0062857 2014-Dec-28 00:00 25.053 7.934 43827.9240 0.0066225 2015-Jan-27 00:00 32.029 6.361 59154.2673 0.0075006 2015-Feb-26 00:00 40.436 3.347 74076.8814 0.0082249 2015-Mar-28 00:00 49.027 2.672 87416.7908 0.0088268 2015-Apr-27 00:00 56.534 11.294 98239.2813 0.0092978 2015-May-27 00:00 62.489 20.459 105853.206 0.0095905 2015-Jun-26 00:00 67.559 27.495 109792.553 0.0096483 2015-Jul-26 00:00 72.865 29.952 109889.820 0.0094931 2015-Aug-25 00:00 78.954 25.516 106559.267 0.0093559 2015-Sep-24 00:00 84.405 12.541 101211.387 0.0096626 2015-Oct-24 00:00 85.462 6.375 96264.0243 0.0107030 2015-Nov-23 00:00 81.372 22.582 94242.7151 0.0123396 2015-Dec-23 00:00 77.182 30.657 96477.0574 0.0142057 NOTE (2014-Aug-07): No new measurements since July 15 despite some potential unmodeled thruster pulses just prior to that. However, Arecibo signal strength on August 5th suggests s41 was within ~100 arcsec of actual. ICE may be observable visually at mag. 19-20 over the Aug 9-20 interval. Nominal encounters for s41: Date (CT) Body CA Dist MinDist MaxDist Vrel TCA3Sg Nsigs P_i/p ----------------- ----- ------- ------- ------- ------ ------ ------ ------- 2014 Aug 09.13047 Earth .001235 .001149 .001318 2.638 186.04 40.915 .000000 2014 Aug 10.80979 Moon .000118 .000001 .000282 2.018 243.66 2.1921 .004321 UPDATE (2014-Jul-15): Trajectory updated to JPL solution #41 (s41), based on 48 coarse Arecibo plane-of-sky angular measurements spanning May 22 - Jul 15. UPDATE (2014-Jul-10): Trajectory updated to JPL solution #36 (s36), based on 45 coarse Arecibo plane-of-sky angular measurements spanning May 22 - Jul 09. UPDATE (2014-Jul-03): Trajectory update from ISEE-3 Reboot based on Arecibo angular data and DSN two-way Doppler. UPDATE (2014-Jun-23): Trajectory updated to JPL solution #32 (s32), based on 42 coarse Arecibo plane-of-sky angular measurements spanning May 22 - Jun 23 ... (not delay/Doppler). UPDATE (2014-Jun-13): Trajectory updated to JPL solution #27 (s27), based on coarse Arecibo plane-of-sky angular measurements (not delay/Doppler). UPDATE (2014-Jun-09): Trajectory updated to JPL solution #24 (s24), based on coarse Arecibo plane-of-sky angular measurements (not delay/Doppler). UPDATE (2014-Jun-05): Trajectory updated to JPL solution #21 (s21), based on coarse Arecibo plane-of-sky angular measurements (not delay/Doppler). UPDATE (2014-Jun-03): Trajectory updated to JPL solution #17 (s17), based on coarse Arecibo plane-of-sky angular measurements (not delay/Doppler). UPDATE (2014-Jun-01): The trajectory has been updated to JPL solution #6 (s6), based on coarse Arecibo plane-of-sky angular measurements (not delay/Doppler). UPDATE (2014-May-23): While too distant/small for radar echos, Arecibo obtained one plane-of-sky measurement about 0.39 deg (RSS) from this trajectory. A full, three dimensional orbit solution update is not yet possible, but will be made available here if/when it is. UPDATE (2014-Mar-10): Reacquired carrier signal by AMSAT-DL/Bochum: http://www.amsat-dl.org/index.php/news-mainmenu-97/199-ice-satellite-received-in-bochum SPACECRAFT TRAJECTORY Trajectory name Start Stop -------------------------------------------------- ----------- ----------- ice_s41 2014-Jan-01 2014-Dec-31 BACKGROUND: Launched 1978-Aug-12 15:12 UTC on a Delta 2914, the International Sun-Earth Explorer 3 was the third of a trio of spacecraft launched to study interplanetary space; Earth's magnetosphere and its interaction with the solar wind. ISEE-1 and 2 were Earth-orbiters. ISEE-3 was the first spacecraft to orbit a libration point (Earth-Sun L1, about 1.5 million km from Earth) beginning 1978-Nov-20. The mission was managed by NASA/GSFC. After completion of its primary mission, it was renamed International Cometary Explorer (ICE) and sent to study comet Giacobini-Zinner and comet Halley. Fifteen maneuvers and five lunar passes (the last on 1983-Dec-22, at an altitude of 119.4 km, not far from the Apollo 11 landing site on the surface) were used to maneuver it to the heliocentric escape orbit achieved 1983-Dec-22. It was the first spacecraft to fly past a comet, being initially maneuvered to a point 26550 km behind comet Giacobini-Zinner on 1985-Jun-05 so as to sample the tail, then approached the nucleus to within 7862 km on 1985-Sep-11 with a relative velocity of 20.7 km/s, confirming for the first time theories that comets are 'dirty snowballs' of ice and rock. The spacecraft later flew between the Sun and comet Halley on 1986-Mar-28, 31 million km from the comet. NASA headquarters approved an update to the ICE mission in 1991: a heliospheric mission consisting of investigations of coronal mass ejections in coordination with ground-based observations, continued cosmic ray studies, and special-period observations such as when ICE and Ulysses were on the same solar radial line. By May 1995, ICE was being operated with only a low duty cycle, with some support being provided by the Ulysses project for data analysis. Two years later, on May 5, 1997, NASA authorized termination of operations. Twelve of its thirteen instruments were working and the spacecraft retained a 150 m/s delta-V fuel capacity. At 20:49 UTC on September 18, 2008, the 70-meter Goldstone antenna DSS-14 locked onto the carrier signal of the ISEE-3/ICE spacecraft, still transmitting and relatively close to the position based on predictions from several years earlier. The remainder of the 3-hour track was then used to gather Doppler tracking data for future use. When last contacted, the spacecraft was on a trajectory that will bring it close to Earth in August 2014. Current transmitter hardware of the Deep Space Network no longer includes the equipment needed to transmit commands to ISEE-3 without some modification, but the spacecraft's transmitter signal could still be detected and down-linked data understood. PHYSICAL DATA: Cylindrical: 1.7-m diameter x 1.6-m height Mass : 390 kg (478 kg at launch) Spin rate : 20 rpm Solar power: 160 watts (cells cover body surface) Two 3-meter booms carrier magnetometer and plasma wave sensors. Four antennas span 91-meters for radio and plasma wave studies."
+    },
+    "integral": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-198'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-198",
+      "name": "INTEGRAL",
+      "text": "Revised: Dec 30, 2026 INTEGRAL Spacecraft (gamma-ray observatory) -198 http://www.esa.int/export/esaMI/Integral/ESAR0RPV16D_0.html INTEGRAL (INTErnational Gamma-Ray Astrophysics Laboratory): Deployment (Proton) = Oct 17, 2002 Diameter/length (meters) = 3.7/5 m ORBITAL DATA: Inclination = 51 degrees Orbital period = ~72 hours Apogee altitude = ~ 155000 km Perigee altitude = ~9,000 km The spacecraft will spend most of its time above an altitude of 40,000 km (outside Earth's radiation belts), thus minimizing background radiation effects. Will study black holes, neutron stars, active galactic nuclei and supernovae, providing information on formation of new chemical elements and gamma-ray bursts. ESA mission. WEIGHTS & PROPULSION: Launch Mass: 4 tonnes SPACECRAFT TRAJECTORY Launch to 2005-Jan-31 JPL Multi-Mission Navigation Team, merged solutions: OD0018_021017, OD0020_021019, OD0022_021021, OD0030_021029, OD0035_021108, OD0037_021119, OD0040_021129, OD0042_021206, OD0045_021216, OD0047_021222, OD0051_030102, OD0053_030108, OD0057_030120, OD0060_030127, OD0062_030207, OD0066_030219, OD0068_030228, OD0071_030310, OD0075_030321, OD0079_030402, OD0084_030416, OD0089_030502, OD0090_030505, OD0097_030529, OD0105_030624, OD0113_030721, OD0122_030817, OD0127_030907, OD0131_030919, OD0134_031001, OD0141_031022, OD0148_031117, OD0153_031201, OD0157_031212, OD0163_031230, OD0169_040126, OD0179_040222, OD0182_040302, OD0184_040309, OD0192_040401, OD0202_040428, OD0209_040521, OD0212_040530, OD0219_040620, OD0227_040714, OD0236_040810, OD0240_040822, OD0246_040906, OD0251_040927, OD0256_041015, OD0260_041101, OD0267_041123, OD0277_041215, OD0285_050101. 2005-Jan-31 to 2015-Jan-01: JSpOC TLEs 2015-Jan-01 to 2015-Dec-02: ESA-provided ephemeris 2015-Dec-02 to PRESENT : JSpOC TLEs NOTE: The ESA ephemeris is used for much of 2015 since TLE's issued by JSpOC were based on an obsolete predictive ephemeris for the spacecraft that did not reflect January 2015 maneuvering of INTEGRAL to a different orbit. http://sci.esa.int/integral/55345-integral-manoeuvres-for-the-future/"
+    },
+    "contour": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-204'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-204",
+      "name": "CONTOUR-A",
+      "text": "Revised: Dec 03, 2002 CONTOUR-A (FRAGMENT) / (Sun) -204 BACKGROUND: Trajectory RECOVERY solution 'OD20A'. Based on radiometric data Aug 13->SRM, revised optical data thereafter. 'A' refers to the brightest of the three observed objects. SPACECRAFT TRAJECTORY (from CONTOUR NAV [JPL]): OD20A (2002 AUG 13 06:00 to 2003 Sep 01 00:00)"
+    },
+    "genesis-capsule": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-47900'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-47900",
+      "name": "Genesis (SRC)",
+      "text": "Revised: Nov 19, 2004 Genesis (SRC) Spacecraft / (Earth) -47900 http://genesismission.jpl.nasa.gov/ Genesis Sample Return Cannister (SRC): Launched: Aug 8, 2001 12:13:40 p.m. EDT (Delta 2 rocket) The SRC release was a one-second duration event beginning at 8-Sep-2004 11:54:11.5 TDB. End of contact with the springs was to occur at 11:54:12.5 TDB. At this time, object -47900 (Genesis Sample Return Capsule) separated from -47 (Genesis bus). Half an hour later, the bus was diverted to an ultimately heliocentric trajectory, available separately using ID -47. SRC atmospheric entry was Sep 8, 2004 15:52:47.6 UTC. The SRC failed to deploy the drogue/parafoil at entry +127 seconds as planned, instead tumbling ballistically through the Earth's atmosphere to impact at 193 mph in sandy soil at geodetic coordinates 40.1278 deg (lat), 246.4919 deg (long). The capsule broke open on impact. However, sample contamination was limited and the analysis team was able to achieve most of their primary goals. SPACECRAFT TRAJECTORY (from JPL navigation team): Solution name Span --------------------------------------- -------------------------- OD145 2004-Aug-09 to 2004-Sep-06 OD154 2004-Sep-06 to 2004-Sep-08"
+    },
+    "stardust-capsule": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-29900'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-29900",
+      "name": "Stardust Spacecraft Sample Return Capsule",
+      "text": "Revised: Jan 11, 2006 Stardust Spacecraft Sample Return Capsule -29900 http://stardust.jpl.nasa.gov/ BACKGROUND Launched: Feb 7, 1999. Primary goal: collect comet dust and sample other volatiles during a close-encounter with comet Wild 2 in Jan 2004. Captured particles will be parachuted to Earth in 2006. See the web-page above for extensive information on the Stardust Mission. SPACECRAFT TRAJECTORY: The spacecraft has two components. This specific trajectory is for the Sample Return Capsule (ID= -29900), which will parachute back to Earth. Time of separation from s/c bus: 15-JAN-2006 05:57:05.519 UTC Time of atmospheric entry : 15-JAN-2006 09:56:42.441 UTC (@125 km) The predicted trajectory was released by JPL navigation 2006-Jan-11. It ends a few km above the ground over the Utah Test and Training Range (UTTR). Atmosphere and related drag deceleration are modelled, but the result is not authoritative for times after atmospheric entry."
+    },
+    "osiris-rex-capsule": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-64090'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-64090",
+      "name": "OSIRIS-REx Spacecraft Sample Return Capsule",
+      "text": "Revised: Jun 01, 2023 OSIRIS-REx Spacecraft Sample Return Capsule -64090 http://www.asteroidmission.org https://directory.eoportal.org/web/eoportal/satellite-missions/o/osiris-rex http://www.nasa.gov/sites/default/files/atoms/files/osiris-rex_press_kit_0.pdf NOTE: 2023-Sep-18 The OSIRIS-REx project indicates this trajectory remains accurate within atmospheric/weather/wind uncertainties. BACKGROUND Launched Sep 08, 2016 the primary mission goal was to collect and return material from the surface of asteroid 101955 Bennu. The OSIRIS-REx sampler arm successfully touched-down on Bennu on 20 October 2020 @ 22:13 UTC. Imaging confirmed that the sampler had made contact within 92 cm of the target location. Asteroid material weighing more than 60 grams was collected and stored in the Sample Return Capsule (SRC) for return to Earth. The SRC will separate from the main spacecraft at 10:42 UTC on 2023-Sep-24 and parachute back to Earth, landing at the Air Force Utah Test and Training Range at ~14:44 UTC the same day. The main spacecraft (-64), having approached Earth's center to within 7152.1 km moments later at 14:45 UTC, will be retasked as OSIRIS-APEX and sent on to rendevous with asteroid Apophis in 2029. SPACECRAFT TRAJECTORY: This predicted trajectory is for the Sample Return Capsule (ID= -64090). To obtain ephemerides of SRC with respect to the main spacecraft, set the target as '-64090' and observing center as '@ -64'. Trajectory name Start (UTC) Stop (UTC) ---------------------------------------------- ----------- ----------- (concatenated; see ORX listing for details) 2016-Sep-08 2022-Apr-01 orx_220922_260101_230216_od348-R-TCM10-P-DSM3_v1 2022-Sep-22 2023-Sep-24 14:54"
+    },
+    "chandrayaan-1": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-86'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-86",
+      "name": "Chandrayaan-1",
+      "text": "Revised: 2016-Oct-10 Chandrayaan-1 Spacecraft / (Moon) -86 https://directory.eoportal.org/web/eoportal/satellite-missions/c-missions/chandrayaan-1#spacecraft https://solarsystem.nasa.gov/missions/chandrayaan-1/in-depth/ Trajectory extended: 2020-Dec-05 (extrapolation, no new data) Chandrayaan-1 was India's first mission to the Moon. It launched October 22, 2008 on a PSLV (Polar Satellite Launch Vehicle, PSLV-C11) from the Satish Dhawan Space Center (SDSC) in Sriharikota, India. Launch mass : 1050 kg Lunar orbital mass: 550 kg Dimensions : 1.5 meter cube, plus extended solar panel RESULTS: The mission studied the Moon's environment and surface processes for a period of about nine months during 2008-2009, establishing ... 1) A tenuous but active hydrosphere, 2) a volcanically active and geologically dynamic Moon, and 3) global melting of Moon's surface regions and formation of magma ocean early in the history of Moon. On Aug. 29, 2009, ISRO abruptly lost contact with the Chandrayaan-1 spacecraft. All attempts to recover the mission failed. The spacecraft operationally completed 312 days in orbit, making more than 3400 functional orbits of the moon, but the planned mission of two years was cut in half. About 95% of the mission objectives were completed, including collection of over 70,000 images. TRAJECTORY: The inactive spacecraft, still in orbit around the Moon, was detected by radar echoes seven times over Jul-Sep 2016 using the Goldstone Solar System Radar. Delay and Doppler measurements were used to estimate the current trajectory available here. Trajectory name Start (TDB) Stop (TDB) ---------------------------- ----------- ----------- traj_ch1_161007 2016-Jul-02 2020-Sep-01 traj_ch1_010920-011022 2020-Sep-01 2022-Oct-01"
+    },
+    "omotenashi": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-75'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-75",
+      "name": "OMOTENASHI",
+      "text": "Revised: Dec 07, 2022 OMOTENASHI / Spacecraft (Moon) -75 https://www.isas.jaxa.jp/home/omotenashi/index.html https://directory.eoportal.org/web/eoportal/satellite-missions/content/-/article/equuleus-and-omotenashi NOTE: Communications with this spacecraft were unreliable after deployment. It is believed the solar panels did not successfully point to the Sun. Recovery attempts ended November 22 when JAXA determined it could not perform the lunar mission. BACKGROUND: The \"Outstanding MOon exploration TEchnologies demonstrated by NAno Semi-Hard Impactor (OMOTENASHI), is a 6U Cubesat built by JAXA. It was carried with the Orion EM-1 (Exploration Mission-1) into a heliocentric orbit in cislunar space on the maiden flight of the NASA SLS (Space Launch System) The goal is to demonstrate a low-cost technology for semi-hard landing on the Moon's surface after being deployed in a lunar fly-by orbit After deploying from SLS, OMOTENASHI will perform two deterministic maneuvers: DV1: will separate from the Orbiting Module (OM) and inject OMOTENASHI onto a Moon-impacting trajectory. After midcourse Trajectory Correction Maneuvers (TCMs) as needed ... DV2: a solid rocket motor will then be ignited shortly before lunar collision, when moving at a speed of approximately 2.5 km/s. After the deceleration maneuver (DV2), OMOTENASHI will free-fall from a low altitude (~100 m) and arrive at the Moon surface with a speed of 20-30 m/s. SPACECRAFT PHYSICAL CHARACTERISTICS: * Dimensions : 10.0 x 22.73 x 36.6 cm (6U CubeSat) * Orbiting Module (OM): 8.6 kg * Surface Probe (SP) : 0.7 kg (airbag) * Retro motor (RM) : 4.4 kg (decelerates Surface Probe to surface) * Total mass : 14 kg * Communications : X-band, UHF (amateur radio accessible) SPACECRAFT TRAJECTORY: Post-launch reconstruction trajectory from JAXA. Trajectory name Start (TDB) Stop (TDB) ------------------------------- ----------------- ----------------- 20221116_0155_0100_V0.1 2022-Nov-16 10:33 2023-Mar-31 23:59"
+    },
+    "nea-scout": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-182'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-182",
+      "name": "NEA Scout",
+      "text": "Revised: Dec 07, 2022 NEA Scout / Spacecraft (Sun) -182 https://www.nasa.gov/content/nea-scout NOTE: Contact was not established with NEA Scout after deployment and the spacecraft was lost. BACKGROUND: NEA Scout is a 6U CubeSat deployed by the Artemis I mission. Launch date was 2022-Nov-16 at 06:47:44 UTC from Kennedy Pad 39-B. After Orion has separated from the upper stage, NEA Scout will deploy from the SLS. Once in the vicinity of the Moon, NEA Scout will do imaging to calibrate instruments. Cold gas thrusters will provide initial propulsive maneuvers to place the spacecraft on the right trajectory for target rendevous. NEA Scout will then deploy an 86-m^2 aluminized polymer solar sail on four 6.8-m booms and spiral out of lunar orbit, propelled by solar radiation pressure to a slow (30 m/s) flyby of \"Near Earth Asteroid\" (NEA), 2020 GE. Having an estimated ~18 meters diameter, this will be the smallest asteroid visited so far. Solar sail deployment takes about 30 minutes. The solar sail will enable extended propulsion capability and efficient transit to the target asteroid during a two-year cruise. The solar sail will offer approximately 2 km/s of delta-v capability, which greatly exceeds the performance of other currently available CubeSat-sized propulsion systems. Nominal arrival is September 2024. NEA Scout will take photographs at resolutions of 10-50 cm/pixel or less to determine physical properties, such as shape, volume, rotation, debris/dust field, and regolith characteristics. On-board image compression will be done to speed downlink time. SPACECRAFT PHYSICAL CHARACTERISTICS: * Dimensions : 10.0 x 20 x 30 cm (6U CubeSat, shoebox sized) * Total mass : 14 kg * Communications : X-band, 2 watts SPACECRAFT TRAJECTORY: Post-launch NEA Scout trajectory from JPL navigation, however there has been no tracking or down-link with the spacecraft since deployment: Trajector name Start (TDB) Stop (TDB) ---------------------------------- ----------------- ----------------- neas_trj_ops_od000v4 2022-Nov-16 10:24 2023-Jun-30 23:59"
+    },
+    "lunar-trailblazer": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-242'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-242",
+      "name": "Lunar Trailblazer",
+      "text": "Revised: Sep 10, 2025 Lunar Trailblazer (spacecraft) / (Sun) -242 https://trailblazer.caltech.edu/index.html https://www.jpl.nasa.gov/news/nasas-lunar-trailblazer-moon-mission-ends/ NOTE: 2025-Jul-31: The mission was formally ended, contact not being re-established. Ground radar, optical telescopic data, and limited initial data from the s/c indicated the spacecraft's solar arrays were not properly oriented toward the Sun, which caused its batteries to become depleted. 2025-Mar-24: An approximate asteroid magnitude model has been added, H= 31.0, G= 0.15 2025-Mar-09: The spacecraft has not been in contact with ground controllers since shortly after launch. Recovery attempts are underway. MISSION LAUNCH DATE: MOON ARRIVAL DATE: 2025-Feb-27 00:16:32 UTC 4-7 months after launch LAUNCH VEHICLE: SpaceX Falcon 9 Launch Complex 39A, Kennedy Space Center BACKGROUND: Lunar Trailblazer was a NASA mission to understand the form, abundance, and distribution of water on the Moon, and the lunar water cycle: * Determine the form and abundance of water on the sunlit side of the Moon * Measure how the distribution of water changes across the lunar surface over time * Determine the form and abundance of ice inside permanently shadowed craters -- locations that do not receive direct sunlight * Develop high-resolution temperature maps of the lunar surface and study how temperature affects the distribution of water * Improve understanding of water cycles on airless bodies in the solar system After launch, a 4-7 month cruise phase to a lunar polar orbit ~100 km over the Moon's surface was planned, with two trajectory correction maneuvers before a lunar flyby March 3. A second lunar flyby was planned for May 8, before entering lunar orbit July 7. Over the following ~1.5 years, it was to orbit the Moon 12 times a day for the science mission phase. SPACECRAFT PHYSICAL PROPERTIES: Total mass: 200 kg 3.5 meters wide with two solar panels deployed INSTRUMENTS: High-resolution Volatiles and Minerals Moon Mapper (HVM3, a shortwave infrared imaging spetrometer) Lunar Thermal Mapper (LTM, mid-imfrared imager) SPACECRAFT TRAJECTORY: Final post-launch reconstruction from navigation (JPL). A fit to tracking, optical and radar astrometry through April 10, predicts thereafter. Includes 24 hours of 2 way radiometric data post launch, and radar and optical astrometric observations between Mar 1 to Apr 10 2025. No maneuvers were performed. Trajectory files Start (TDB) Stop (TDB) ------------------------------------------------- ----------- ----------- ltb_trj_od007v1 2025-Feb-27 2051-Jan-01"
+    },
+    "odin": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-10001001'&OBJ_DATA=YES&MAKE_EPHEM=NO",
+      "retrieved": "2026-12-31",
+      "command": "-10001001",
+      "name": "Odin",
+      "text": "Revised: Mar 06, 2025 Odin / (Spacecraft) -10001001 https://www.astroforge.com/updates/mission-2-preview NOTE: Aside from a couple short bursts of telemetry after launch, there has been no contact with the spacecraft (or confirmed optical sightings). BACKGROUND Odin was developed in ten months by OrbAstro for the U.S. mining company AstroForge and launched 2025-Feb-27 00:16:32 UTC on a SpaceX Falcon 9 from Launch Complex 39A, Kennedy Space Center. PURPOSE Odin is designed to obtain imagery of asteroid 2022 OB5 for a follow-up mission, named Vestri, which will aim to land on the asteroid. The missions are part of AstroForge's plans to make space resources available on Earth. SPACECRAFT Mass: 120 kg SPACECRAFT TRAJECTORY: Post-launch trajectory from AstroForge released Feb. 28, 2025. No tracking data was obtained for the spacecraft, so the accuracy of this prediction will degrade quickly. File name Begins (TDB) Ends (TDB) ---------------------------------------- ----------------- ----------------- Astroforge_2022OB5_2025Feb27_OPM 2025-Feb-27 01:07 2026-Mar-02 03:25"
     }
   },
   "articles": {

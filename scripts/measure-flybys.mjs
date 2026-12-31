@@ -1622,7 +1622,8 @@ for (const enc of [
       const stopOnGrid = (stepMinutes) => {
         const step = stepMinutes * 60_000;
         const wanted = (lastJd - UNIX_EPOCH_JD) * MS_PER_DAY;
-        const limit = (gridEnd(entry) - UNIX_EPOCH_JD) * MS_PER_DAY;
+        // Une demi-seconde de tolérance : un jour julien arrondi mettait 09:50 une fraction de milliseconde après la fin (Stardust).
+        const limit = (gridEnd(entry) - UNIX_EPOCH_JD) * MS_PER_DAY + 500;
         let n = Math.ceil((wanted - startMs) / step);
         while (n > 0 && startMs + n * step > limit) n--;
         return isoOfMs(startMs + n * step);
@@ -1676,7 +1677,17 @@ for (const enc of [
         : orbital
           ? ORBITAL_STEPS_MINUTES
           : SEGMENT_STEPS_MINUTES;
-      for (const stepMinutes of candidates) {
+      // UNE ROUTE QUI FINIT SUR UN MONDE (les trois capsules, 2026-12-31) : un pas dont la grille s'arrête avant elle laisse ses dernières
+      // minutes au fichier d'un jour, 27 à 47 % faux là où la visite regarde, et la détection, arrêtée un quart d'heure plus tôt, ne le voit pas.
+      const leavesTail = (stepMinutes) =>
+        lastJd >= gridEnd(entry) &&
+        (gridEnd(entry) - UNIX_EPOCH_JD) * MS_PER_DAY -
+          msOfIso(stopOnGrid(stepMinutes)) >
+          2 * 60_000;
+      const reaching = (smallBody ? [] : [...candidates, 5]).filter(
+        (step) => !leavesTail(step)
+      );
+      for (const stepMinutes of reaching.length > 0 ? reaching : candidates) {
         const stopIso = stopOnGrid(stepMinutes);
         const states = await segmentStates(
           target.command,

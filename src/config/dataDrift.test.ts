@@ -207,6 +207,11 @@ describe('guetteur des trajectoires de sondes et de petits corps', () => {
       'mars-orbiter-mission',
       'maven',
       'stereo-b',
+      'genesis-capsule',
+      'stardust-capsule',
+      'osiris-rex-capsule',
+      'snoopy',
+      'integral',
     ]);
     // Les trous d'Horizons (TESS, Roman, 2026-12-30) : le fichier finit AVANT l'instant interrogé, sans quoi il porterait la position figée.
     for (const [name, at] of Object.entries(HOLES)) {
