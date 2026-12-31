@@ -1,5 +1,6 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 
 import type { NamedFeature } from '@/core/gazetteer';
@@ -9,9 +10,13 @@ import {
   LANDING_FRAME_KM,
   impactPointsOf,
   LANDING_SITE_CODE,
+  type LandingSite,
   landingSitesOf,
   withLandingSites,
 } from './landingSites';
+import { CELESTIAL_CONFIG } from './bodies';
+import { flattenBodies } from './catalog';
+import { UNNAMED_LANDING_BODIES } from './unnamedLandingBodies';
 
 /**
  * LES SITES D'ATTERRISSAGE (lot 6). La finesse annoncée au lecteur (`imageM`) est confrontée aux tuiles réellement cuites, relues ici sans
@@ -22,7 +27,19 @@ const ROOT = resolve(import.meta.dirname, '../..');
 const read = <T>(path: string): T =>
   JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as T;
 
-const BODIES = ['moon', 'mars'] as const;
+const { bodies, impacts } = read<{
+  bodies: Record<string, LandingSite[]>;
+  impacts: Record<string, LandingSite[]>;
+}>('src/config/landingSites.json');
+const BODIES = [
+  ...new Set([...Object.keys(bodies), ...Object.keys(impacts)]),
+].sort();
+
+/** Les noms de l'UAI d'un monde ; aucun fichier pour un monde qu'elle n'a pas nommé. */
+const iauNames = (body: string): NamedFeature[] =>
+  UNNAMED_LANDING_BODIES.has(body)
+    ? []
+    : read<NamedFeature[]>(`public/assets/gazetteer/${body}.json`);
 
 const regions = readdirSync(resolve(ROOT, 'public/assets/imagery'))
   .filter((id) => /^(moon-lroc-nac|mars-(hirise|ctx))-/.test(id))
@@ -59,13 +76,13 @@ function finestImage(body: string, lat: number, lon: number): number | null {
   return metres.length ? Math.min(...metres) : null;
 }
 
-describe.each([
-  ['moon', 'atterrissages', landingSitesOf('moon')],
-  ['moon', 'impacts', impactPointsOf('moon')],
-  ['mars', 'atterrissages', landingSitesOf('mars')],
-] as const)('%s, %s', (body, _kind, sites) => {
+describe.each(
+  BODIES.flatMap((body): [string, string, readonly LandingSite[]][] => [
+    [body, 'atterrissages', landingSitesOf(body)],
+    [body, 'impacts', impactPointsOf(body)],
+  ]).filter(([, , sites]) => sites.length > 0)
+)('%s, %s', (body, _kind, sites) => {
   it('dans l’ordre des dates, sans doublon, dans les bornes', () => {
-    expect(sites.length).toBeGreaterThan(5);
     expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
     const dates = sites.map((s) => s.date);
     expect(dates).toEqual([...dates].sort());
@@ -86,11 +103,7 @@ describe.each([
   );
 
   it('aucun nom de l’UAI n’est caché par un site du même nom', () => {
-    const names = new Set(
-      read<NamedFeature[]>(`public/assets/gazetteer/${body}.json`).map((f) =>
-        f.name.toLowerCase()
-      )
-    );
+    const names = new Set(iauNames(body).map((f) => f.name.toLowerCase()));
     expect(
       sites.filter((s) => names.has(s.name.toLowerCase())).map((s) => s.name)
     ).toEqual([]);
@@ -104,18 +117,19 @@ describe.each(BODIES)('%s : la liste des noms', (body) => {
     expect(new Set(sites.map((s) => s.name)).size).toBe(sites.length);
   });
 
-  it('un impact sous une image fine se cadre de plus près', () => {
+  it('un impact sous une image fine se cadre de plus près, un petit monde aussi', () => {
     const merged = withLandingSites(body, []);
     for (const s of impactPointsOf(body))
       expect(merged.find((f) => f.name === s.name)?.diameterKm, s.name).toBe(
-        s.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM
+        s.frameKm ?? (s.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM)
       );
+    const radius =
+      flattenBodies(CELESTIAL_CONFIG).get(body)!.realData!.radiusKm!;
+    for (const f of merged) expect(f.diameterKm).toBeLessThan(radius / 3);
   });
 
   it('se glissent dans la liste des noms sans en casser l’ordre', () => {
-    const features = read<NamedFeature[]>(
-      `public/assets/gazetteer/${body}.json`
-    );
+    const features = iauNames(body);
     const merged = withLandingSites(body, features);
     expect(merged).toHaveLength(features.length + sites.length);
     expect(merged.filter((f) => f.code === LANDING_SITE_CODE)).toHaveLength(
@@ -128,12 +142,101 @@ describe.each(BODIES)('%s : la liste des noms', (body) => {
       expect(merged[i]!.diameterKm).toBeLessThanOrEqual(
         merged[i - 1]!.diameterKm
       );
-    expect(merged.some((f) => f.diameterKm < LANDING_FRAME_KM)).toBe(true);
   });
 });
 
 it('un autre monde n’a pas de site, et sa liste de noms est rendue telle quelle', () => {
   const names = [{ name: 'X', diameterKm: 3 } as NamedFeature];
-  expect(landingSitesOf('venus')).toEqual([]);
-  expect(withLandingSites('venus', names)).toEqual(names);
+  expect(landingSitesOf('callisto')).toEqual([]);
+  expect(withLandingSites('callisto', names)).toEqual(names);
+});
+
+/** LOT 17 : Vénus, Titan, Mercure et les petits mondes. */
+const place = (body: string, name: string): LandingSite =>
+  [...landingSitesOf(body), ...impactPointsOf(body)].find(
+    (s) => s.name === name
+  )!;
+/** Écart au sol entre deux points d'un monde, km. */
+const apartKm = (
+  body: string,
+  a: { lat: number; lon: number },
+  b: { lat: number; lon: number }
+): number => {
+  const [x, y] = [a, b].map(({ lat, lon }) =>
+    new Vector3().setFromSphericalCoords(
+      1,
+      ((90 - lat) * Math.PI) / 180,
+      (lon * Math.PI) / 180
+    )
+  );
+  return (
+    x!.angleTo(y!) *
+    flattenBodies(CELESTIAL_CONFIG).get(body)!.realData!.radiusKm!
+  );
+};
+
+describe('hors de la Lune et de Mars', () => {
+  it('les mondes sans nom de l’UAI sont exactement ceux que le démarrage connaît', () => {
+    expect(
+      BODIES.filter(
+        (body) =>
+          !existsSync(resolve(ROOT, `public/assets/gazetteer/${body}.json`))
+      )
+    ).toEqual([...UNNAMED_LANDING_BODIES]);
+  });
+
+  it('Vénus dit à combien de km près, ou que la source ne le dit pas ; les autres mondes n’en parlent pas', () => {
+    for (const body of BODIES)
+      for (const s of [...landingSitesOf(body), ...impactPointsOf(body)])
+        expect(s.withinKm !== undefined, s.name).toBe(body === 'venus');
+    expect(
+      landingSitesOf('venus')
+        .filter((s) => s.withinKm)
+        .every((s) => s.frameKm === 2 * s.withinKm!)
+    ).toBe(true);
+  });
+
+  it('DART est tombé entre les deux rochers que l’UAI a nommés depuis ses images', () => {
+    const dart = place('dimorphos', 'DART');
+    const rocks = iauNames('dimorphos').filter((f) =>
+      ['Atabaque Saxum', 'Bodhran Saxum'].includes(f.name)
+    );
+    expect(rocks).toHaveLength(2);
+    for (const rock of rocks)
+      expect(apartKm('dimorphos', dart, rock)).toBeLessThan(0.004);
+  });
+
+  it('le calcul qui place NEAR, Rosetta et OSIRIS-REx retrouve les atterrisseurs de Mars photographiés depuis l’orbite', () => {
+    const { contacts } = read<{
+      contacts: {
+        probe: string;
+        body: string;
+        latitudeDeg: number;
+        longitudeEastDeg?: number;
+      }[];
+    }>('src/seo/surfaceContacts.json');
+    const at = (probe: string) => {
+      const c = contacts.find((x) => x.probe === probe)!;
+      return { lat: c.latitudeDeg, lon: c.longitudeEastDeg! };
+    };
+    for (const [probe, name] of [
+      ['spirit', 'Spirit'],
+      ['opportunity', 'Opportunity'],
+      ['phoenix-lander', 'Phoenix'],
+      ['curiosity', 'Curiosity'],
+      ['insight', 'InSight'],
+    ] as const)
+      expect(
+        apartKm('mars', at(probe), place('mars', name)),
+        name
+      ).toBeLessThan(1);
+    // Le même décalage d'une minute dans le temps ferait 16 km sur Mars.
+    expect(at('rosetta').lat).toBe(
+      place('churyumov-gerasimenko', 'Rosetta').lat
+    );
+    // Bennu : le site choisi, Nightingale, est publié à 56° N, 43° E.
+    expect(
+      apartKm('bennu', place('bennu', 'OSIRIS-REx'), { lat: 56, lon: 43 })
+    ).toBeLessThan(0.005);
+  });
 });

@@ -53,6 +53,9 @@ export function buildSearchIndex() {
       ...(impacts[body] ?? []).map((site) => site.name),
     ];
   }
+  // Un monde sans aucun nom de l'UAI, où un engin s'est posé (67P).
+  for (const [body, sites] of Object.entries(landings))
+    places[body] ??= sites.map((site) => site.name);
   // LA TERRE (lot 53), que l'UAI ne nomme pas : ses noms de Natural Earth, dans les quatre
   // langues que la source publie, pour que « mer Méditerranée » se trouve en français comme
   // « Mediterranean Sea » en anglais. La position se relit dans le fichier servi à l'approche.

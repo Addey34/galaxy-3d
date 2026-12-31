@@ -1,5 +1,5 @@
 /**
- * LES SITES D'ATTERRISSAGE DE LA LUNE ET DE MARS (lot 6), ET LES POINTS D'IMPACT DE LA LUNE (lots 9 et 16) : `config/landingSites.json` (`pnpm landings:generate`) rendu sous la forme d'un
+ * OÙ LES ENGINS SE SONT POSÉS OU ÉCRASÉS : la Lune et Mars (lots 6, 9 et 16), Vénus, Titan, Mercure et les petits mondes (lot 17) : `config/landingSites.json` (`pnpm landings:generate`) rendu sous la forme d'un
  * lieu nommé, pour passer par les mêmes chemins que les noms de l'UAI (recherche, `?place=`, noms au sol, visites). Aucun système parallèle :
  * les deux lecteurs du gazetteer (`config/placeObservations`, `ui/gazetteerOverlay`) appellent `withLandingSites`.
  *
@@ -19,6 +19,10 @@ export interface LandingSite {
   readonly source: { readonly label: string; readonly url: string };
   /** Finesse, en mètres par pixel, de l'image régionale qui montre le point ; `null` : la carte de la planète seule. */
   readonly imageM: number | null;
+  /** Vénus : rayon, en km, du cercle où la source situe l'engin ; `null` : elle ne donne aucune marge. Absent ailleurs. */
+  readonly withinKm?: number | null;
+  /** Largeur de terrain à cadrer, km, quand `LANDING_FRAME_KM` ne va pas : un petit monde, un cercle de 150 km. */
+  readonly frameKm?: number;
 }
 
 /** Le code de type d'un site ; l'UAI n'en a pas de tel. */
@@ -33,8 +37,8 @@ export const LANDING_FRAME_KM = 2;
 export const IMPACT_FRAME_KM = 0.25;
 
 type SitesByBody = Readonly<Record<string, readonly LandingSite[]>>;
-const BODIES: SitesByBody = data.bodies;
-const IMPACTS: SitesByBody = data.impacts;
+const BODIES = data.bodies as SitesByBody;
+const IMPACTS = data.impacts as SitesByBody;
 
 export const landingSitesOf = (body: string): readonly LandingSite[] =>
   BODIES[body] ?? [];
@@ -66,14 +70,20 @@ export function withLandingSites(
   });
   const sites = [
     ...landingSitesOf(body).map((site) =>
-      named(site, LANDING_SITE_CODE, 'Landing site', LANDING_FRAME_KM)
+      named(
+        site,
+        LANDING_SITE_CODE,
+        'Landing site',
+        site.frameKm ?? LANDING_FRAME_KM
+      )
     ),
     ...impactPointsOf(body).map((site) =>
       named(
         site,
         IMPACT_POINT_CODE,
         'Impact point',
-        site.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM
+        site.frameKm ??
+          (site.imageM === null ? LANDING_FRAME_KM : IMPACT_FRAME_KM)
       )
     ),
   ];

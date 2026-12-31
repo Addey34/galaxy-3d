@@ -56,6 +56,11 @@ function sunFrom(body: string, date: Date): Vector3 {
   const helio = astroBody
     ? ephemeris.getHeliocentricAU(astroBody, date)
     : horizons.getHeliocentricAU(body, date)!.clone();
+  // La lune d'un petit monde est servie autour de lui : Dimorphos autour de Didymos.
+  if (!astroBody && cfg.frame === 'parentRelative') {
+    const [parent] = [...catalogue].find(([, c]) => c.satellites?.[body])!;
+    helio.add(horizons.getHeliocentricAU(parent, date)!);
+  }
   return helio.negate().normalize();
 }
 
@@ -110,7 +115,9 @@ describe('la lumière des visites qui fixent leur date', () => {
       'callisto',
       'ceres',
       'charon',
+      'churyumov-gerasimenko',
       'deimos',
+      'dimorphos',
       'dione',
       'eros',
       'europa',
@@ -123,10 +130,12 @@ describe('la lumière des visites qui fixent leur date', () => {
       'moon',
       'phobos',
       'rhea',
+      'ryugu',
       'tethys',
       'titan',
       'titania',
       'triton',
+      'venus',
       'vesta',
     ]);
   });
@@ -136,6 +145,11 @@ describe('la lumière des visites qui fixent leur date', () => {
     (_tour, _place, dive) => {
       const place = placeOf(dive.body, dive.place);
       const height = sunHeightDeg(dive.body, place, dive.date)!;
+      // Venera 8 s'est posée juste après l'aube, et sa légende le dit.
+      if (dive.place === 'Venera 8') {
+        expect(Math.round(height)).toBe(4);
+        return;
+      }
       // Près d'un pôle le Soleil ne monte jamais plus haut que la colatitude : Cabeus, à 5° du pôle sud de la Lune, est au soleil à 5,7°.
       expect(height).toBeGreaterThan(
         Math.min(10, 0.9 * (90 - Math.abs(place.lat)))
@@ -168,6 +182,12 @@ describe('la lumière des visites qui fixent leur date', () => {
       landing
     )!;
     expect(Math.round(huygens)).toBe(56);
+    expect(Math.round(heightAt('venus-titan-landings', 'Venera 9'))).toBe(55);
+    said('venus-titan-landings', /4°.*55°/);
+    // Hayabusa2 : « presque à la verticale ».
+    expect(heightAt('touching-small-worlds', 'Hayabusa2 TD1')).toBeGreaterThan(
+      85
+    );
     said('cassini-saturn-titan', numberPattern(56, 0));
 
     expect(Math.round(heightAt('voyager2-giants', 'Hili'))).toBe(54);

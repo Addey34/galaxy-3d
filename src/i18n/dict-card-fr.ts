@@ -532,6 +532,12 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Ce qui est tombé sur la Lune, là où on l’a retrouvé : étages de fusée écrasés exprès, sondes en fin de mission, atterrissages manqués. LRO en a photographié les traces, sauf pour LCROSS, tombé dans une ombre où aucun appareil ne voit. Dans l’ordre des dates.',
   'bi.impact.image':
     'À cet endroit, l’image du sol descend à {metres} m par pixel. Le bandeau de la source donne sa date, qui n’est pas celle de l’impact.',
+  'bi.impact.hintOther':
+    'Ce qui est tombé sur ce monde, dans l’ordre des dates. L’engin lui-même n’est pas dessiné.',
+  'bi.landing.within':
+    'La source le situe à {km} km près : l’engin est quelque part dans ce cercle.',
+  'bi.landing.noMargin':
+    'La source ne donne pas de marge d’erreur pour cette position.',
   'bi.landing.position': 'Position',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marseille',

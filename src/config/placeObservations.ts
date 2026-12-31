@@ -15,6 +15,7 @@
  */
 import type { NamedFeature } from '@/core/gazetteer';
 import { withLandingSites } from './landingSites';
+import { UNNAMED_LANDING_BODIES } from './unnamedLandingBodies';
 import { EARTH_NAMES_BODY, type EarthName } from '@/core/earthNames';
 import Logger from '@/utils/Logger';
 
@@ -105,6 +106,10 @@ const features = new Map<string, Promise<NamedFeature[] | null>>();
 /** Les formations nommées d'un corps : le fichier que le gazetteer charge déjà à l'approche. */
 export function loadFormations(body: string): Promise<NamedFeature[] | null> {
   let p = features.get(body);
+  if (!p && UNNAMED_LANDING_BODIES.has(body)) {
+    p = Promise.resolve(withLandingSites(body, []));
+    features.set(body, p);
+  }
   if (!p) {
     // La Terre a ses noms de Natural Earth (lot 53), un fichier à part ; chaque nom TRADUIT y
     // devient une entrée de plus au même point, puisque la recherche le retrouve par son nom.

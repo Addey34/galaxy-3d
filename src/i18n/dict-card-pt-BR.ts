@@ -531,6 +531,11 @@ export const cardPtBR: Record<CardMessageKey, string> = {
     'O que caiu na Lua, onde já foi localizado: estágios de foguete lançados de propósito, sondas no fim da missão, pousos que falharam. A LRO fotografou as marcas, menos a da LCROSS, que caiu numa sombra onde nenhuma câmera enxerga. Em ordem de data.',
   'bi.impact.image':
     'Aqui a imagem do solo chega a {metres} m por pixel. A faixa da fonte informa a data dela, que não é a do impacto.',
+  'bi.impact.hintOther':
+    'O que caiu neste mundo, em ordem de data. A nave em si não está desenhada.',
+  'bi.landing.within':
+    'A fonte a situa com uma margem de {km} km: a nave está em algum ponto desse círculo.',
+  'bi.landing.noMargin': 'A fonte não dá margem de erro para esta posição.',
   'bi.landing.position': 'Posição',
   'bi.cities.name.lyon-bdtopo': 'Lyon',
   'bi.cities.name.marseille-bdtopo': 'Marselha',

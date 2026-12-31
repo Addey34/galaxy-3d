@@ -129,8 +129,16 @@ const { CELESTIAL_CONFIG } = await loader.ssrLoadModule(
   '/src/config/bodies.ts'
 );
 const { flattenBodies } = await loader.ssrLoadModule('/src/config/catalog.ts');
-const { spinAngularMomentum, equatorialToEcliptic, centuriesFromJ2000 } =
-  await loader.ssrLoadModule('/src/core/iauPole.ts');
+const {
+  spinAngularMomentum,
+  equatorialToEcliptic,
+  centuriesFromJ2000,
+  iauPoleDeg,
+  iauMeridianDeg,
+} = await loader.ssrLoadModule('/src/core/iauPole.ts');
+const { northPoleEquatorial, primeMeridianEquatorial } =
+  await loader.ssrLoadModule('/src/core/bodyRotation.ts');
+const { jdTdbFromDate } = await loader.ssrLoadModule('/src/core/timeScale.ts');
 await loader.close();
 const catalogue = new Map(flattenBodies(CELESTIAL_CONFIG));
 const naif = snapshot.naifRotation;
@@ -212,6 +220,37 @@ function firstRest(rows) {
   return -1;
 }
 
+/**
+ * Latitude et longitude EST (planétocentriques) d'une position, par le modèle de rotation du corps ; `{}` sans modèle publié. Le méridien
+ * se compte en TDB : l'oublier décale de 1,2° sur Éros. TÉMOINS : les atterrisseurs de Mars, dont la position publiée vient d'une photo (`landingSites.test.ts`).
+ */
+function placeOf(body, row) {
+  const known = naif.bodies[body];
+  if (!known?.rotation) return {};
+  const t = (jdTdbFromDate(new Date(row.at)) - 2_451_545) / 36_525;
+  const angles = naif.systems[known.system] ?? [];
+  // Le relevé écrit `null` là où le noyau ne publie pas de terme.
+  const model = Object.fromEntries(
+    Object.entries(known.rotation).filter(([, value]) => value !== null)
+  );
+  const { raDeg, decDeg } = iauPoleDeg(model, angles, t);
+  const axis = ({ x, y, z }) => equatorialToEcliptic([x, y, z]);
+  const z = axis(northPoleEquatorial(raDeg, decDeg));
+  const x = axis(
+    primeMeridianEquatorial(
+      raDeg,
+      decDeg,
+      iauMeridianDeg(model, angles, t * 36_525)
+    )
+  );
+  const degrees = (radians) => (radians * 180) / Math.PI;
+  const longitude = degrees(Math.atan2(dot(row.p, cross(z, x)), dot(row.p, x)));
+  return {
+    latitudeDeg: round(degrees(Math.asin(dot(row.p, z) / norm(row.p))), 2),
+    longitudeEastDeg: round((longitude + 360) % 360, 2),
+  };
+}
+
 // ─────────────────────────── le repos sur un petit corps ───────────────────────────
 
 async function restOn(probe, body, enc, largest) {
@@ -282,6 +321,7 @@ async function restOn(probe, body, enc, largest) {
       sceneAt: iso(contact.at),
       restSeconds: leftAt === null ? null : (leftAt - contact.at) / 1000,
       distanceKm: round(distanceKm, 5),
+      ...placeOf(body, contact),
       speedKmS: round(norm(contact.v), 8),
       rotationSpeedKmS:
         hours === null
@@ -504,7 +544,7 @@ excluded.sort((a, b) =>
 const output = `${JSON.stringify(
   {
     $comment:
-      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI) ; `impact`, la sonde passe en une seconde de sa vitesse d’approche (`speedKmS`) à l’immobilité sur le corps (`distanceKm`) ; `ground`, la sonde passe à pleine vitesse sous l’ellipsoïde de référence d’une planète rocheuse, sur une trajectoire livrée AVANT l’événement (`predictedOn`), en regard de l’impact publié ensuite (`published`). Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage, `null` quand l’arc servi ne ralentit pas dans l’atmosphère. `excluded` : unresolved, trajectoire servie non résolue près du corps ; forecast, Horizons y sert une prévision d’avant l’atterrissage.',
+      'Écrit par `pnpm contacts:generate` (scripts/generate-surface-contacts.mjs), jamais à la main. Contacts d’une sonde avec un corps lus sur la trajectoire servie par Horizons, à la seconde : `rest`, la distance au centre cesse de varier jusqu’à la fin de la trajectoire ; `touch`, elle cesse de varier quelques secondes puis la sonde repart ; `entry`, la sonde passe sous le niveau de 1 bar d’une planète géante (ellipsoïde du noyau PCK, pôle de l’UAI) ; `impact`, la sonde passe en une seconde de sa vitesse d’approche (`speedKmS`) à l’immobilité sur le corps (`distanceKm`) ; `ground`, la sonde passe à pleine vitesse sous l’ellipsoïde de référence d’une planète rocheuse, sur une trajectoire livrée AVANT l’événement (`predictedOn`), en regard de l’impact publié ensuite (`published`). `latitudeDeg` et `longitudeEastDeg` d’un repos : le lieu, planétocentrique, par le modèle de rotation du corps. Témoins : `rotationSpeedKmS`, vitesse d’un point de la surface à cette distance par la période de la fiche ; `peak`, la plus grande vitesse relative à la planète en rotation avant le passage, `null` quand l’arc servi ne ralentit pas dans l’atmosphère. `excluded` : unresolved, trajectoire servie non résolue près du corps ; forecast, Horizons y sert une prévision d’avant l’atterrissage.',
     source:
       'NASA/JPL Horizons, CENTER 500@<corps> (différence de deux vecteurs héliocentriques quand le corps n’est pas un centre), ECLIPTIC J2000, VEC_CORR NONE, UT ; rayons et pôles du noyau PCK de l’UAI (relevé des faits) ; périodes de rotation des fiches de Galaxy',
     contacts,

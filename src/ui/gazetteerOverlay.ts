@@ -26,6 +26,7 @@ import {
   type EarthName,
 } from '@/core/earthNames';
 import { withLandingSites } from '@/config/landingSites';
+import { UNNAMED_LANDING_BODIES } from '@/config/unnamedLandingBodies';
 import { diameterFromWebZoom } from '@/core/placeDive';
 import { getLocale } from '@/i18n';
 import { GAZETTEER_LOAD_RADII } from '@/core/layerDistances';
@@ -166,6 +167,11 @@ export class GazetteerOverlay {
   private _ensure(body: string): NamedFeature[] | null {
     const cached = this.cache.get(body);
     if (cached) return cached;
+    if (UNNAMED_LANDING_BODIES.has(body)) {
+      const sites = withLandingSites(body, []);
+      this.cache.set(body, sites);
+      return sites;
+    }
     if (this.failed.has(body) || this.loading) return null;
     this.loading = body;
     // Chemin ABSOLU, et ce n'est pas un detail : le corps est porte par le CHEMIN de l'URL
