@@ -180,8 +180,13 @@ describe('200 mondes tardifs de plus', () => {
     const index = plugin.load('\0virtual:late-worlds')!;
     for (let i = 0; i < COUNT; i++) {
       const id = fictive(i);
+      const family = PARENTS[i % PARENTS.length]!;
+      const shelf = plugin.load(`\0virtual:late-shelf/${family}`)!;
+      expect(index).toContain(
+        `"${family}":()=>import("virtual:late-shelf/${family}")`
+      );
       expect(index).toContain(`["${id}",`);
-      expect(index).toContain(`"${id}":()=>import("virtual:late-world/${id}")`);
+      expect(shelf).toContain(`"${id}":()=>import("virtual:late-world/${id}")`);
       const packet = plugin.load(`\0virtual:late-world/${id}`)!;
       expect(packet).toContain(`"id":"${id}"`);
       expect(packet).toContain(`"${id}":{"file"`);
@@ -191,11 +196,11 @@ describe('200 mondes tardifs de plus', () => {
     }
   });
 
-  it('tiennent dans l’index à moins de 200 octets chacun, chargeur compris', () => {
-    // Une adresse directe (`/himalia/`) attend l'index entier : le profil `late-link` du budget en dépend.
+  it('tiennent dans l’index à moins de 100 octets chacun, leur chargeur étant sur l’étagère de leur famille', () => {
+    // Une adresse directe (`/himalia/`) attend l'index entier et UNE étagère : le profil `late-link` du budget en dépend.
     const size = (root: string): number =>
       worldsPlugin(root).load('\0virtual:late-worlds')!.length;
-    expect((size(after) - size(before)) / COUNT).toBeLessThan(200);
+    expect((size(after) - size(before)) / COUNT).toBeLessThan(100);
   });
 });
 

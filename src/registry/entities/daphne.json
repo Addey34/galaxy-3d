@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "daphne",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Daphne",
+      "fr": "Daphné",
+      "es": "Dafne",
+      "pt-BR": "Dafne"
+    },
+    "a": 2.768260535158632,
+    "e": 0.2703928483953762,
+    "iDeg": 15.73001322019632,
+    "omDeg": 177.6115938567391,
+    "wDeg": 46.94887451735239,
+    "maDeg": 297.1798568923556,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x8bbf9f",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.39,
+      "albedo": 0.059,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.059 +/- 0.007",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Carry et al. 2019 (A&A 623, A132), DAMIT model 1793 (CC BY 4.0), used at its full 1,800 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Carry et al. 2019 (A&A 623, A132), modèle DAMIT 1793 (CC BY 4.0), employé avec ses 1 800 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Carry et al. 2019 (A&A 623, A132), modelo DAMIT 1793 (CC BY 4.0), usado con sus 1800 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Carry et al. 2019 (A&A 623, A132), modelo DAMIT 1793 (CC BY 4.0), usado com as suas 1800 facetas completas."
+      }
+    },
+    "satellites": [
+      "peneius"
+    ],
+    "description": {
+      "en": "A dark, angular asteroid about 190 kilometres wide, with large flat faces that may be the scars of great impacts. Hermann Goldschmidt found it from Paris in 1856. A tiny moon, Peneius, found in 2008, goes around it in a little more than a day.",
+      "fr": "Un astéroïde sombre et anguleux d’environ 190 kilomètres, aux grandes faces plates qui sont peut-être les cicatrices de gros impacts. Hermann Goldschmidt l’a trouvé depuis Paris en 1856. Une toute petite lune, Pénée, trouvée en 2008, en fait le tour en un peu plus d’un jour.",
+      "es": "Un asteroide oscuro y anguloso de unos 190 kilómetros, con grandes caras planas que quizá sean las cicatrices de grandes impactos. Hermann Goldschmidt lo halló desde París en 1856. Una luna diminuta, Peneo, hallada en 2008, da la vuelta a su alrededor en algo más de un día.",
+      "pt-BR": "Um asteroide escuro e anguloso de cerca de 190 quilômetros, com grandes faces planas que talvez sejam as cicatrizes de grandes impactos. Hermann Goldschmidt o encontrou em Paris em 1856. Uma lua minúscula, Peneu, encontrada em 2008, dá a volta nele em pouco mais de um dia."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/41_Daphne",
+      "fr": "https://fr.wikipedia.org/wiki/(41)_Daphn%C3%A9",
+      "es": "https://es.wikipedia.org/wiki/(41)_Dafne",
+      "pt-BR": "https://pt.wikipedia.org/wiki/41_Dafne"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 187
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 3.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 1793, Carry et al. (2019)"
+    },
+    "massKg": {
+      "value": 6100000000000000000,
+      "source": "carry-2019-daphne",
+      "method": "measured",
+      "uncertainty": 890000000000000000,
+      "detail": "massFromMoonOrbit"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 6100000000000000000,
+        "$radiusKm": 93.5
+      },
+      "source": "carry-2019-daphne",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 126.7,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 1793, Carry et al. (2019)"
+    },
+    "rotationPeriod": {
+      "value": 5.987981,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 1793, Carry et al. (2019)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (41;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

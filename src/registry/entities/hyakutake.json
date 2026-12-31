@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "hyakutake",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Hyakutake",
+      "fr": "Hyakutake",
+      "es": "Hyakutake",
+      "pt-BR": "Hyakutake"
+    },
+    "a": 1734.242437925834,
+    "e": 0.999867918839673,
+    "iDeg": 124.7689817643783,
+    "omDeg": 188.4580261740177,
+    "wDeg": 130.4012172146584,
+    "maDeg": 0.1479787349386432,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "comet",
+    "color": "0x7fe0c0",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The Great Comet of 1996. Yuji Hyakutake, a Japanese amateur, found it with binoculars in January; in March it passed 15 million kilometres from Earth and its tail stretched across the sky. The Ulysses spacecraft crossed that tail more than 500 million kilometres from its head. It will not be back for tens of thousands of years.",
+      "fr": "La grande comète de 1996. Yuji Hyakutake, un amateur japonais, l’a trouvée aux jumelles en janvier ; en mars, elle est passée à 15 millions de kilomètres de la Terre et sa queue traversait le ciel. La sonde Ulysse a croisé cette queue à plus de 500 millions de kilomètres de la tête. Elle ne reviendra pas avant des dizaines de milliers d’années.",
+      "es": "El gran cometa de 1996. Yuji Hyakutake, un aficionado japonés, lo halló con prismáticos en enero; en marzo pasó a 15 millones de kilómetros de la Tierra y su cola cruzaba el cielo. La sonda Ulysses atravesó esa cola a más de 500 millones de kilómetros de la cabeza. No volverá hasta dentro de decenas de miles de años.",
+      "pt-BR": "O grande cometa de 1996. Yuji Hyakutake, um amador japonês, o encontrou com binóculo em janeiro; em março ele passou a 15 milhões de quilômetros da Terra e a sua cauda atravessava o céu. A sonda Ulysses cruzou essa cauda a mais de 500 milhões de quilômetros da cabeça. Ele só voltará daqui a dezenas de milhares de anos."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_Hyakutake",
+      "fr": "https://fr.wikipedia.org/wiki/C/1996_B2_(Hyakutake)",
+      "es": "https://es.wikipedia.org/wiki/Cometa_Hyakutake",
+      "pt-BR": "https://pt.wikipedia.org/wiki/Cometa_Hyakutake"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 4.2
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "DASTCOM"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=C/1996 B2;, CENTER=500@0).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

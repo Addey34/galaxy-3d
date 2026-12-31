@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "gkunhomdima",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Gǃkúnǁʼhòmdímà",
+      "fr": "Gǃkúnǁʼhòmdímà",
+      "es": "Gǃkúnǁʼhòmdímà",
+      "pt-BR": "Gǃkúnǁʼhòmdímà"
+    },
+    "a": 73.43816419435117,
+    "e": 0.4887394925469479,
+    "iDeg": 23.35756167046467,
+    "omDeg": 131.1772874701227,
+    "wDeg": 346.4329168746243,
+    "maDeg": 348.3925007448021,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xc99b6d",
+    "fallbackColor": "0x606060",
+    "visualRadius": 0.0496,
+    "satellites": [
+      "goe-hu"
+    ],
+    "description": {
+      "en": "A dark world about 630 kilometres wide, on a stretched orbit beyond Neptune, found at Palomar in 2007. Its name comes from the San people of southern Africa: in their stories, the beautiful aardvark girl defends her own with magic. The marks in the name stand for clicks of the tongue. It has a moon, Gǃòʼé ǃHú.",
+      "fr": "Un monde sombre d’environ 630 kilomètres, sur une orbite étirée au-delà de Neptune, trouvé à Palomar en 2007. Son nom vient du peuple san, en Afrique australe : dans ses récits, la belle fille oryctérope défend les siens par la magie. Les signes du nom notent des clics de la langue. Il a une lune, Gǃòʼé ǃHú.",
+      "es": "Un mundo oscuro de unos 630 kilómetros, en una órbita alargada más allá de Neptuno, hallado en Palomar en 2007. Su nombre viene del pueblo san, del sur de África: en sus relatos, la bella muchacha cerdo hormiguero defiende a los suyos con magia. Los signos del nombre indican chasquidos de la lengua. Tiene una luna, Gǃòʼé ǃHú.",
+      "pt-BR": "Um mundo escuro de cerca de 630 quilômetros, em uma órbita alongada além de Netuno, encontrado em Palomar em 2007. O seu nome vem do povo san, do sul da África: nas suas histórias, a bela moça porco-formigueiro defende os seus com magia. Os sinais do nome indicam estalos da língua. Tem uma lua, Gǃòʼé ǃHú."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/229762_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0",
+      "fr": "https://fr.wikipedia.org/wiki/(229762)_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0",
+      "es": "https://es.wikipedia.org/wiki/(229762)_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0",
+      "pt-BR": "https://pt.wikipedia.org/wiki/229762_G%C7%83k%C3%BAn%C7%81%CA%BCh%C3%B2md%C3%ADm%C3%A0"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 632
+      },
+      "source": "grundy-2019-gkunhomdima",
+      "method": "derived",
+      "uncertainty": 17,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "value": 136100000000000000000,
+      "source": "grundy-2019-gkunhomdima",
+      "method": "measured",
+      "uncertainty": 3300000000000000000,
+      "detail": "systemMass"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 136100000000000000000,
+        "$radiusKm": {
+          "$diameterKm": 632
+        }
+      },
+      "source": "grundy-2019-gkunhomdima",
+      "method": "derived",
+      "detail": "gravityFromSystemMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 11.05,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (229762;, CENTER=500@0).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

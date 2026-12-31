@@ -101,16 +101,12 @@ declare module 'virtual:world-traits' {
   const traits: WorldTraits;
   export default traits;
 }
-// Les mondes tardifs : l'index et un chargeur par paquet, demandés au premier besoin (`config/lateWorlds.ts`).
+// Les mondes tardifs : l'index et un chargeur par étagère de paquets, demandés au premier besoin (`config/lateWorlds.ts`).
 declare module 'virtual:late-worlds' {
-  import type {
-    LateCraftPacket,
-    LateIndexGroup,
-    LatePacket,
-  } from '@/config/lateWorlds';
+  import type { LateIndexGroup, LateShelf } from '@/config/lateWorlds';
   const groups: readonly LateIndexGroup[];
   export default groups;
-  export const packets: Readonly<
-    Record<string, () => Promise<{ default: LatePacket | LateCraftPacket }>>
+  export const shelves: Readonly<
+    Record<string, () => Promise<{ default: LateShelf }>>
   >;
 }

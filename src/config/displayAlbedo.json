@@ -176,7 +176,34 @@
     "varda": 0.4955,
     "kamooalewa": 0.49948,
     "encke": 0.35492,
-    "hale-bopp": 0.30863
+    "hale-bopp": 0.30863,
+    "astraea": 0.19231,
+    "hebe": 0.19231,
+    "iris": 0.19231,
+    "flora": 0.19231,
+    "metis-asteroid": 0.19231,
+    "eunomia": 0.19231,
+    "europa-asteroid": 0.19231,
+    "cybele": 0.5017,
+    "davida": 0.19231,
+    "interamnia": 0.19231,
+    "bamberga": 0.38578,
+    "daphne": 0.19231,
+    "themis": 0.19231,
+    "massalia": 0.49736,
+    "apollo": 0.19231,
+    "aten": 0.50352,
+    "icarus": 0.5011,
+    "cruithne": 0.49829,
+    "florence": 0.50056,
+    "golevka": 0.19231,
+    "moshup": 0.19231,
+    "tempel-tuttle": 0.46294,
+    "mani": 0.50051,
+    "achlys": 0.49699,
+    "huya": 0.5052,
+    "chaos": 0.38578,
+    "leleakuhonua": 0.50327
   },
   "albedos": {
     "mercury": 0.142,
@@ -353,7 +380,34 @@
     "varda": 0.099,
     "kamooalewa": 0.59,
     "encke": 0.046,
-    "hale-bopp": 0.04
+    "hale-bopp": 0.04,
+    "astraea": 0.274,
+    "hebe": 0.2679,
+    "iris": 0.2766,
+    "flora": 0.226,
+    "metis-asteroid": 0.118,
+    "eunomia": 0.248,
+    "europa-asteroid": 0.057,
+    "cybele": 0.0706,
+    "davida": 0.076,
+    "interamnia": 0.078,
+    "bamberga": 0.05,
+    "daphne": 0.059,
+    "themis": 0.067,
+    "massalia": 0.241,
+    "apollo": 0.25,
+    "aten": 0.26,
+    "icarus": 0.51,
+    "cruithne": 0.365,
+    "florence": 0.231,
+    "golevka": 0.151,
+    "moshup": 0.162,
+    "tempel-tuttle": 0.06,
+    "mani": 0.1,
+    "achlys": 0.097,
+    "huya": 0.079,
+    "chaos": 0.05,
+    "leleakuhonua": 0.21
   },
   "rows": [
     {
@@ -2805,6 +2859,293 @@
       },
       "tintLuminance": 0.0648,
       "gain": 0.30863
+    },
+    {
+      "body": "astraea",
+      "rule": "baked",
+      "albedo": 0.274,
+      "gain": 0.19231
+    },
+    {
+      "body": "hebe",
+      "rule": "baked",
+      "albedo": 0.2679,
+      "gain": 0.19231
+    },
+    {
+      "body": "iris",
+      "rule": "baked",
+      "albedo": 0.2766,
+      "gain": 0.19231
+    },
+    {
+      "body": "flora",
+      "rule": "baked",
+      "albedo": 0.226,
+      "gain": 0.19231
+    },
+    {
+      "body": "metis-asteroid",
+      "rule": "baked",
+      "albedo": 0.118,
+      "gain": 0.19231
+    },
+    {
+      "body": "eunomia",
+      "rule": "baked",
+      "albedo": 0.248,
+      "gain": 0.19231
+    },
+    {
+      "body": "europa-asteroid",
+      "rule": "baked",
+      "albedo": 0.057,
+      "gain": 0.19231
+    },
+    {
+      "body": "cybele",
+      "rule": "plain",
+      "albedo": 0.0706,
+      "source": {
+        "path": "sbdb.cybele.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=65"
+      },
+      "tintLuminance": 0.07036,
+      "gain": 0.5017
+    },
+    {
+      "body": "davida",
+      "rule": "baked",
+      "albedo": 0.076,
+      "gain": 0.19231
+    },
+    {
+      "body": "interamnia",
+      "rule": "baked",
+      "albedo": 0.078,
+      "gain": 0.19231
+    },
+    {
+      "body": "bamberga",
+      "rule": "plain",
+      "albedo": 0.05,
+      "source": {
+        "path": "sbdb.bamberga.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=324"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.38578
+    },
+    {
+      "body": "daphne",
+      "rule": "baked",
+      "albedo": 0.059,
+      "gain": 0.19231
+    },
+    {
+      "body": "peneius",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "themis",
+      "rule": "baked",
+      "albedo": 0.067,
+      "gain": 0.19231
+    },
+    {
+      "body": "massalia",
+      "rule": "plain",
+      "albedo": 0.241,
+      "source": {
+        "path": "sbdb.massalia.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=20"
+      },
+      "tintLuminance": 0.24228,
+      "gain": 0.49736
+    },
+    {
+      "body": "apollo",
+      "rule": "baked",
+      "albedo": 0.25,
+      "gain": 0.19231
+    },
+    {
+      "body": "aten",
+      "rule": "plain",
+      "albedo": 0.26,
+      "source": {
+        "path": "sbdb.aten.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2062"
+      },
+      "tintLuminance": 0.25818,
+      "gain": 0.50352
+    },
+    {
+      "body": "amor",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "icarus",
+      "rule": "plain",
+      "albedo": 0.51,
+      "source": {
+        "path": "sbdb.icarus.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1566"
+      },
+      "tintLuminance": 0.50888,
+      "gain": 0.5011
+    },
+    {
+      "body": "cruithne",
+      "rule": "plain",
+      "albedo": 0.365,
+      "source": {
+        "path": "sbdb.cruithne.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3753"
+      },
+      "tintLuminance": 0.36625,
+      "gain": 0.49829
+    },
+    {
+      "body": "florence",
+      "rule": "plain",
+      "albedo": 0.231,
+      "source": {
+        "path": "sbdb.florence.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3122"
+      },
+      "tintLuminance": 0.23074,
+      "gain": 0.50056
+    },
+    {
+      "body": "golevka",
+      "rule": "baked",
+      "albedo": 0.151,
+      "gain": 0.19231
+    },
+    {
+      "body": "moshup",
+      "rule": "baked",
+      "albedo": 0.162,
+      "gain": 0.19231
+    },
+    {
+      "body": "2024-yr4",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "hyakutake",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "neowise",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "holmes",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "swift-tuttle",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "tempel-tuttle",
+      "rule": "plain",
+      "albedo": 0.06,
+      "source": {
+        "path": "sbdb.tempel-tuttle.albedo",
+        "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=55P"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.46294
+    },
+    {
+      "body": "mani",
+      "rule": "plain",
+      "albedo": 0.1,
+      "source": {
+        "path": "articles.rommel-2023-mani.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2308.08062"
+      },
+      "tintLuminance": 0.0999,
+      "gain": 0.50051
+    },
+    {
+      "body": "achlys",
+      "rule": "plain",
+      "albedo": 0.097,
+      "source": {
+        "path": "articles.dias-oliveira-2017-achlys.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/1705.10895"
+      },
+      "tintLuminance": 0.09759,
+      "gain": 0.49699
+    },
+    {
+      "body": "huya",
+      "rule": "plain",
+      "albedo": 0.079,
+      "source": {
+        "path": "articles.santos-sanz-2022-huya.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2205.12882"
+      },
+      "tintLuminance": 0.07819,
+      "gain": 0.5052
+    },
+    {
+      "body": "huya-moon",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "chaos",
+      "rule": "plain",
+      "albedo": 0.05,
+      "source": {
+        "path": "articles.vilenius-2012-chaos.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/1204.0697"
+      },
+      "tintLuminance": 0.0648,
+      "gain": 0.38578
+    },
+    {
+      "body": "leleakuhonua",
+      "rule": "plain",
+      "albedo": 0.21,
+      "source": {
+        "path": "articles.buie-2020-leleakuhonua.albedoOf.0.value",
+        "url": "https://arxiv.org/abs/2011.03889"
+      },
+      "tintLuminance": 0.20864,
+      "gain": 0.50327
+    },
+    {
+      "body": "gkunhomdima",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
+    },
+    {
+      "body": "goe-hu",
+      "rule": "excluded",
+      "exclusion": "noColour",
+      "reason": "ni texture, ni couleur cuite, ni albédo publié dans les sources du relevé : la teinte de repli de la fiche"
     }
   ]
 }

@@ -1,0 +1,112 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "huya",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "occultation-only",
+      "source": "Santos-Sanz et al. 2022, occultation du 2019-03-18"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Huya",
+      "fr": "Huya",
+      "es": "Huya",
+      "pt-BR": "Huya"
+    },
+    "a": 39.41257772283122,
+    "e": 0.276065946352671,
+    "iDeg": 15.47375659549806,
+    "omDeg": 169.3227212793683,
+    "wDeg": 67.88070802817428,
+    "maDeg": 15.84521004347383,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xd08a70",
+    "fallbackColor": "0x4f4f4f",
+    "visualRadius": 0.0323,
+    "satellites": [
+      "huya-moon"
+    ],
+    "description": {
+      "en": "A reddish world about 410 kilometres wide, found from Venezuela in 2000 by Ignacio Ferrín. It carries the name of the rain god of the Wayuu people. Like Pluto, it goes around the Sun twice while Neptune goes around three times. A large moon, seen by Hubble, goes around it in three and a half days.",
+      "fr": "Un monde rougeâtre d’environ 410 kilomètres, trouvé depuis le Venezuela en 2000 par Ignacio Ferrín. Il porte le nom du dieu de la pluie du peuple wayuu. Comme Pluton, il fait deux tours du Soleil pendant que Neptune en fait trois. Une grosse lune, vue par Hubble, en fait le tour en trois jours et demi.",
+      "es": "Un mundo rojizo de unos 410 kilómetros, hallado desde Venezuela en 2000 por Ignacio Ferrín. Lleva el nombre del dios de la lluvia del pueblo wayuu. Como Plutón, da dos vueltas al Sol mientras Neptuno da tres. Una luna grande, vista por el Hubble, gira a su alrededor en tres días y medio.",
+      "pt-BR": "Um mundo avermelhado de cerca de 410 quilômetros, encontrado na Venezuela em 2000 por Ignacio Ferrín. Tem o nome do deus da chuva do povo wayuu. Como Plutão, dá duas voltas ao Sol enquanto Netuno dá três. Uma lua grande, vista pelo Hubble, gira ao seu redor em três dias e meio."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/38628_Huya",
+      "fr": "https://fr.wikipedia.org/wiki/(38628)_Huya",
+      "es": "https://es.wikipedia.org/wiki/(38628)_Huya",
+      "pt-BR": "https://pt.wikipedia.org/wiki/38628_Huya"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 411
+      },
+      "source": "santos-sanz-2022-huya",
+      "method": "derived",
+      "uncertainty": 3.65,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "value": 45200000000000000000,
+      "source": "rommel-2025-huya",
+      "method": "measured",
+      "uncertainty": 1600000000000000000,
+      "detail": "systemMass"
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 45200000000000000000,
+        "$radiusKm": {
+          "$diameterKm": 411
+        }
+      },
+      "source": "rommel-2025-huya",
+      "method": "derived",
+      "detail": "gravityFromSystemMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 6.725,
+      "source": "santos-sanz-2022-huya",
+      "method": "measured",
+      "uncertainty": 0.006
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (38628;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

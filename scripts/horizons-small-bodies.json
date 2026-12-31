@@ -39,6 +39,82 @@
     },
     "kamooalewa": { "target": "469219;", "expectedName": "kamo`oalewa", "center": "sun", "splitAtSolutionEpoch": true },
     "encke": { "target": "90000091;", "expectedName": "encke", "center": "sun", "splitAtSolutionEpoch": true },
-    "hale-bopp": { "target": "90002260;", "expectedName": "hale-bopp", "center": "sun", "splitAtSolutionEpoch": true }
+    "hale-bopp": { "target": "90002260;", "expectedName": "hale-bopp", "center": "sun", "splitAtSolutionEpoch": true },
+    "astraea": { "target": "5;", "expectedName": "astraea", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "hebe": { "target": "6;", "expectedName": "hebe", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "iris": { "target": "7;", "expectedName": "iris", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "flora": { "target": "8;", "expectedName": "flora", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "metis-asteroid": { "target": "9;", "expectedName": "metis", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "eunomia": { "target": "15;", "expectedName": "eunomia", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "europa-asteroid": { "target": "52;", "expectedName": "europa", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 16
+    },
+    "cybele": { "target": "65;", "expectedName": "cybele", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 16
+    },
+    "davida": { "target": "511;", "expectedName": "davida", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "interamnia": { "target": "704;", "expectedName": "interamnia", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "bamberga": { "target": "324;", "expectedName": "bamberga", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "daphne": { "target": "41;", "expectedName": "daphne", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "themis": { "target": "24;", "expectedName": "themis", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "massalia": { "target": "20;", "expectedName": "massalia", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "apollo": { "target": "1862;", "expectedName": "apollo", "center": "sun", "splitAtSolutionEpoch": true },
+    "aten": { "target": "2062;", "expectedName": "aten", "center": "sun", "splitAtSolutionEpoch": true },
+    "amor": { "target": "1221;", "expectedName": "amor", "center": "sun", "splitAtSolutionEpoch": true },
+    "icarus": { "target": "1566;", "expectedName": "icarus", "center": "sun", "splitAtSolutionEpoch": true },
+    "cruithne": { "target": "3753;", "expectedName": "cruithne", "center": "sun", "splitAtSolutionEpoch": true },
+    "florence": { "target": "3122;", "expectedName": "florence", "center": "sun", "splitAtSolutionEpoch": true },
+    "golevka": { "target": "6489;", "expectedName": "golevka", "center": "sun", "splitAtSolutionEpoch": true },
+    "moshup": { "target": "66391;", "expectedName": "moshup", "center": "sun", "splitAtSolutionEpoch": true },
+    "2024-yr4": { "target": "DES=2024 YR4;", "expectedName": "2024 yr4", "center": "sun", "splitAtSolutionEpoch": true },
+    "hyakutake": { "target": "DES=C/1996 B2;", "expectedName": "hyakutake", "center": "sun", "splitAtSolutionEpoch": true },
+    "neowise": { "target": "DES=C/2020 F3;", "expectedName": "neowise", "center": "sun", "splitAtSolutionEpoch": true },
+    "holmes": { "target": "90000287;", "expectedName": "holmes", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 8
+    },
+    "swift-tuttle": { "target": "90000985;", "expectedName": "swift-tuttle", "center": "sun", "splitAtSolutionEpoch": true },
+    "tempel-tuttle": { "target": "90000626;", "expectedName": "tempel-tuttle", "center": "sun", "splitAtSolutionEpoch": true },
+    "mani": { "target": "307261;", "expectedName": "mani", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "achlys": { "target": "208996;", "expectedName": "achlys", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "huya": { "target": "38628;", "expectedName": "huya", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "chaos": { "target": "19521;", "expectedName": "chaos", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "leleakuhonua": { "target": "541132;", "expectedName": "leleakuhonua", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    },
+    "gkunhomdima": { "target": "229762;", "expectedName": "g!kun||'homdima", "center": "sun", "splitAtSolutionEpoch": true,
+      "stepDays": 64
+    }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "santos-sanz-2022-huya",
+  "role": "fact-source",
+  "publisher": "Santos-Sanz et al.",
+  "title": "Physical properties of the trans-Neptunian object (38628) Huya from a multi-chord stellar occultation",
+  "url": "https://arxiv.org/abs/2205.12882",
+  "kind": "article",
+  "journal": "Astronomy & Astrophysics 664, A130",
+  "published": "2022",
+  "accessed": "2026-12-30"
+}

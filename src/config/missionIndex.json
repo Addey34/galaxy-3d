@@ -17,6 +17,14 @@
  "retrieved": "2026-12-22",
  "missions": 113,
  "bodies": {
+  "2024-yr4": {
+   "count": 0,
+   "bytes": 0
+  },
+  "achlys": {
+   "count": 0,
+   "bytes": 0
+  },
   "actaea": {
    "count": 0,
    "bytes": 0
@@ -53,6 +61,10 @@
    "count": 2,
    "bytes": 229
   },
+  "amor": {
+   "count": 0,
+   "bytes": 0
+  },
   "ananke": {
    "count": 0,
    "bytes": 0
@@ -73,6 +85,10 @@
    "count": 0,
    "bytes": 0
   },
+  "apollo": {
+   "count": 0,
+   "bytes": 0
+  },
   "apophis": {
    "count": 1,
    "bytes": 120
@@ -89,11 +105,23 @@
    "count": 2,
    "bytes": 329
   },
+  "astraea": {
+   "count": 0,
+   "bytes": 0
+  },
+  "aten": {
+   "count": 0,
+   "bytes": 0
+  },
   "atlas-moon": {
    "count": 0,
    "bytes": 0
   },
   "autonoe": {
+   "count": 0,
+   "bytes": 0
+  },
+  "bamberga": {
    "count": 0,
    "bytes": 0
   },
@@ -161,6 +189,10 @@
    "count": 0,
    "bytes": 0
   },
+  "chaos": {
+   "count": 0,
+   "bytes": 0
+  },
   "chariklo": {
    "count": 0,
    "bytes": 0
@@ -189,7 +221,15 @@
    "count": 0,
    "bytes": 0
   },
+  "cruithne": {
+   "count": 0,
+   "bytes": 0
+  },
   "cupid": {
+   "count": 0,
+   "bytes": 0
+  },
+  "cybele": {
    "count": 0,
    "bytes": 0
   },
@@ -201,9 +241,17 @@
    "count": 0,
    "bytes": 0
   },
+  "daphne": {
+   "count": 0,
+   "bytes": 0
+  },
   "daphnis": {
    "count": 1,
    "bytes": 135
+  },
+  "davida": {
+   "count": 0,
+   "bytes": 0
   },
   "deimos": {
    "count": 2,
@@ -305,6 +353,10 @@
    "count": 0,
    "bytes": 0
   },
+  "eunomia": {
+   "count": 0,
+   "bytes": 0
+  },
   "eupheme": {
    "count": 0,
    "bytes": 0
@@ -316,6 +368,10 @@
   "europa": {
    "count": 8,
    "bytes": 1021
+  },
+  "europa-asteroid": {
+   "count": 0,
+   "bytes": 0
   },
   "eurybates": {
    "count": 1,
@@ -334,6 +390,14 @@
    "bytes": 0
   },
   "ferdinand": {
+   "count": 0,
+   "bytes": 0
+  },
+  "flora": {
+   "count": 0,
+   "bytes": 0
+  },
+  "florence": {
    "count": 0,
    "bytes": 0
   },
@@ -372,6 +436,18 @@
   "giacobini-zinner": {
    "count": 1,
    "bytes": 159
+  },
+  "gkunhomdima": {
+   "count": 0,
+   "bytes": 0
+  },
+  "goe-hu": {
+   "count": 0,
+   "bytes": 0
+  },
+  "golevka": {
+   "count": 0,
+   "bytes": 0
   },
   "gonggong": {
    "count": 0,
@@ -421,6 +497,10 @@
    "count": 0,
    "bytes": 0
   },
+  "hebe": {
+   "count": 0,
+   "bytes": 0
+  },
   "hegemone": {
    "count": 0,
    "bytes": 0
@@ -457,6 +537,22 @@
    "count": 0,
    "bytes": 0
   },
+  "holmes": {
+   "count": 0,
+   "bytes": 0
+  },
+  "huya": {
+   "count": 0,
+   "bytes": 0
+  },
+  "huya-moon": {
+   "count": 0,
+   "bytes": 0
+  },
+  "hyakutake": {
+   "count": 0,
+   "bytes": 0
+  },
   "hydra": {
    "count": 1,
    "bytes": 129
@@ -477,6 +573,10 @@
    "count": 2,
    "bytes": 245
   },
+  "icarus": {
+   "count": 0,
+   "bytes": 0
+  },
   "ida": {
    "count": 1,
    "bytes": 119
@@ -489,11 +589,19 @@
    "count": 0,
    "bytes": 0
   },
+  "interamnia": {
+   "count": 0,
+   "bytes": 0
+  },
   "io": {
    "count": 6,
    "bytes": 783
   },
   "iocaste": {
+   "count": 0,
+   "bytes": 0
+  },
+  "iris": {
    "count": 0,
    "bytes": 0
   },
@@ -577,6 +685,10 @@
    "count": 0,
    "bytes": 0
   },
+  "leleakuhonua": {
+   "count": 0,
+   "bytes": 0
+  },
   "leucus": {
    "count": 1,
    "bytes": 113
@@ -601,6 +713,10 @@
    "count": 0,
    "bytes": 0
   },
+  "mani": {
+   "count": 0,
+   "bytes": 0
+  },
   "margaret": {
    "count": 0,
    "bytes": 0
@@ -608,6 +724,10 @@
   "mars": {
    "count": 21,
    "bytes": 2779
+  },
+  "massalia": {
+   "count": 0,
+   "bytes": 0
   },
   "masursky": {
    "count": 1,
@@ -637,6 +757,10 @@
    "count": 1,
    "bytes": 111
   },
+  "metis-asteroid": {
+   "count": 0,
+   "bytes": 0
+  },
   "mimas": {
    "count": 3,
    "bytes": 347
@@ -657,6 +781,10 @@
    "count": 31,
    "bytes": 4303
   },
+  "moshup": {
+   "count": 0,
+   "bytes": 0
+  },
   "mundilfari": {
    "count": 1,
    "bytes": 135
@@ -672,6 +800,10 @@
   "narvi": {
    "count": 1,
    "bytes": 135
+  },
+  "neowise": {
+   "count": 0,
+   "bytes": 0
   },
   "neptune": {
    "count": 2,
@@ -744,6 +876,10 @@
   "patroclus": {
    "count": 1,
    "bytes": 113
+  },
+  "peneius": {
+   "count": 0,
+   "bytes": 0
   },
   "perdita": {
    "count": 0,
@@ -921,6 +1057,10 @@
    "count": 1,
    "bytes": 135
   },
+  "swift-tuttle": {
+   "count": 0,
+   "bytes": 0
+  },
   "sycorax": {
    "count": 0,
    "bytes": 0
@@ -949,6 +1089,10 @@
    "count": 3,
    "bytes": 423
   },
+  "tempel-tuttle": {
+   "count": 0,
+   "bytes": 0
+  },
   "tethys": {
    "count": 3,
    "bytes": 347
@@ -962,6 +1106,10 @@
    "bytes": 111
   },
   "thelxinoe": {
+   "count": 0,
+   "bytes": 0
+  },
+  "themis": {
    "count": 0,
    "bytes": 0
   },

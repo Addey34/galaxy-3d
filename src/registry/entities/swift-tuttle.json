@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "swift-tuttle",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Swift-Tuttle",
+      "fr": "Swift-Tuttle",
+      "es": "Swift-Tuttle",
+      "pt-BR": "Swift-Tuttle"
+    },
+    "a": 26.19173128157715,
+    "e": 0.9631437947859451,
+    "iDeg": 112.9366346623207,
+    "omDeg": 139.8317494517476,
+    "wDeg": 153.2438145838594,
+    "maDeg": 88.70750514362541,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "comet",
+    "color": "0x9ab8ff",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The mother of the Perseids: every August, Earth crosses the dust it left behind, and shooting stars streak the sky. Its nucleus, 26 kilometres wide, is one of the largest that come near our orbit. Lewis Swift and Horace Tuttle found it in July 1862. It came back in 1992 and will return in 2126.",
+      "fr": "La mère des Perséides : chaque mois d’août, la Terre traverse la poussière qu’elle a laissée, et des étoiles filantes rayent le ciel. Son noyau, large de 26 kilomètres, est l’un des plus gros qui s’approchent de notre orbite. Lewis Swift et Horace Tuttle l’ont trouvée en juillet 1862. Elle est revenue en 1992 et repassera en 2126.",
+      "es": "La madre de las Perseidas: cada agosto, la Tierra cruza el polvo que dejó, y las estrellas fugaces rayan el cielo. Su núcleo, de 26 kilómetros de ancho, es uno de los mayores que se acercan a nuestra órbita. Lewis Swift y Horace Tuttle lo hallaron en julio de 1862. Volvió en 1992 y regresará en 2126.",
+      "pt-BR": "A mãe das Perseidas: todo mês de agosto, a Terra atravessa a poeira que ele deixou, e estrelas cadentes riscam o céu. O seu núcleo, com 26 quilômetros de largura, é um dos maiores que se aproximam da nossa órbita. Lewis Swift e Horace Tuttle o encontraram em julho de 1862. Ele voltou em 1992 e regressará em 2126."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_Swift%E2%80%93Tuttle",
+      "fr": "https://fr.wikipedia.org/wiki/109P/Swift-Tuttle",
+      "es": "https://es.wikipedia.org/wiki/109P/Swift-Tuttle",
+      "pt-BR": "https://pt.wikipedia.org/wiki/109P/Swift-Tuttle"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 26
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Lamy,P.L.;Toth,I.;Fernandez,Y.R.;Weaver,H.A. (2004) Comets II, pp. 223-264"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (90000985;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

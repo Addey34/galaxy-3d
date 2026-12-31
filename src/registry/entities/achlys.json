@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "achlys",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Achlys",
+      "fr": "Achlys",
+      "es": "Aclis",
+      "pt-BR": "Áclis"
+    },
+    "a": 39.46962917439222,
+    "e": 0.1790410564176769,
+    "iDeg": 13.56473391778022,
+    "omDeg": 252.0294699897206,
+    "wDeg": 15.11656237086768,
+    "maDeg": 242.3294136739788,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0xb8a0c8",
+    "fallbackColor": "0x585858",
+    "visualRadius": 0.0606,
+    "description": {
+      "en": "A distant world stretched like an egg, about 770 kilometres wide on average, that goes around the Sun twice while Neptune goes around three times, like Pluto. When it hid a star in 2014, its edge showed a dark notch: perhaps a chasm more than 8 kilometres deep. Its former name was 2003 AZ84.",
+      "fr": "Un monde lointain étiré comme un œuf, d’environ 770 kilomètres en moyenne, qui fait deux tours du Soleil pendant que Neptune en fait trois, comme Pluton. Quand il a caché une étoile en 2014, son bord a montré une entaille : peut-être un gouffre de plus de 8 kilomètres de profondeur. Il s’appelait auparavant 2003 AZ84.",
+      "es": "Un mundo lejano alargado como un huevo, de unos 770 kilómetros de media, que da dos vueltas al Sol mientras Neptuno da tres, como Plutón. Cuando ocultó una estrella en 2014, su borde mostró una muesca: quizá un abismo de más de 8 kilómetros de profundidad. Antes se llamaba 2003 AZ84.",
+      "pt-BR": "Um mundo distante alongado como um ovo, com cerca de 770 quilômetros em média, que dá duas voltas ao Sol enquanto Netuno dá três, como Plutão. Quando escondeu uma estrela em 2014, a sua borda mostrou um entalhe: talvez um abismo de mais de 8 quilômetros de profundidade. Antes se chamava 2003 AZ84."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/208996_Achlys",
+      "fr": "https://fr.wikipedia.org/wiki/(208996)_Achlys",
+      "es": "https://es.wikipedia.org/wiki/(208996)_Aclis",
+      "pt-BR": "https://pt.wikipedia.org/wiki/208996_%C3%81clis"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": 386,
+      "source": "dias-oliveira-2017-achlys",
+      "method": "measured",
+      "uncertainty": 6
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 13.42,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "detail": "partialLightcurve",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (208996;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

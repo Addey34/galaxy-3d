@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "mani",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Máni",
+      "fr": "Máni",
+      "es": "Máni",
+      "pt-BR": "Máni"
+    },
+    "a": 41.7373936473792,
+    "e": 0.145275167109811,
+    "iDeg": 17.69306154501373,
+    "omDeg": 216.0736408772555,
+    "wDeg": 214.5794965354642,
+    "maDeg": 230.6503398819371,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "asteroid",
+    "color": "0x9cc3d8",
+    "fallbackColor": "0x595959",
+    "visualRadius": 0.0625,
+    "description": {
+      "en": "One of the largest worlds of the Kuiper belt that is not called a dwarf planet: about 800 kilometres wide. In August 2020, dozens of telescopes watched it hide a star, and the outline of its edge appeared: a hollow 320 kilometres long and 45 deep. Known for a long time as 2002 MS4, it now carries the name of the Moon in Norse stories.",
+      "fr": "L’un des plus grands mondes de la ceinture de Kuiper qui ne soit pas appelé planète naine : environ 800 kilomètres. En août 2020, des dizaines de télescopes l’ont regardé cacher une étoile, et le tracé de son bord est apparu : un creux de 320 kilomètres de long et de 45 de profondeur. Longtemps connu sous le nom de 2002 MS4, il porte maintenant celui de la Lune dans les récits nordiques.",
+      "es": "Uno de los mayores mundos del cinturón de Kuiper que no se llama planeta enano: unos 800 kilómetros. En agosto de 2020, decenas de telescopios lo vieron ocultar una estrella, y apareció el trazo de su borde: una hondonada de 320 kilómetros de largo y 45 de profundidad. Conocido durante mucho tiempo como 2002 MS4, lleva ahora el nombre de la Luna en los relatos nórdicos.",
+      "pt-BR": "Um dos maiores mundos do cinturão de Kuiper que não é chamado de planeta anão: cerca de 800 quilômetros. Em agosto de 2020, dezenas de telescópios o viram esconder uma estrela, e o traçado da sua borda apareceu: uma depressão de 320 quilômetros de comprimento e 45 de profundidade. Conhecido por muito tempo como 2002 MS4, tem agora o nome da Lua nas histórias nórdicas."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/307261_M%C3%A1ni",
+      "fr": "https://fr.wikipedia.org/wiki/(307261)_M%C3%A1ni",
+      "es": "https://es.wikipedia.org/wiki/(307261)_M%C3%A1ni",
+      "pt-BR": "https://pt.wikipedia.org/wiki/307261_M%C3%A1ni"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 796
+      },
+      "source": "rommel-2023-mani",
+      "method": "derived",
+      "uncertainty": 12,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (307261;, CENTER=500@0).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "davida",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Davida",
+      "fr": "Davida",
+      "es": "Davida",
+      "pt-BR": "Davida"
+    },
+    "a": 3.163093524825817,
+    "e": 0.18955038746955,
+    "iDeg": 15.95008206551836,
+    "omDeg": 107.5555100906536,
+    "wDeg": 336.6280214454277,
+    "maDeg": 42.46606988461267,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x7d9cb0",
+    "fallbackColor": "0x4e4e4e",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.29,
+      "albedo": 0.076,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.076 +/- 0.007",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Vernazza et al. 2021 (A&A 654, A56), DAMIT model 5921 (CC BY 4.0), used at its full 1,568 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Vernazza et al. 2021 (A&A 654, A56), modèle DAMIT 5921 (CC BY 4.0), employé avec ses 1 568 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5921 (CC BY 4.0), usado con sus 1568 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5921 (CC BY 4.0), usado com as suas 1568 facetas completas."
+      }
+    },
+    "description": {
+      "en": "A dark giant of the main belt, about 300 kilometres wide: only a handful of asteroids are larger. Raymond Dugan found it at Heidelberg in 1903 and named it after an American astronomer, David Todd. It turns once in just over five hours.",
+      "fr": "Un géant sombre de la ceinture principale, large d’environ 300 kilomètres : seule une poignée d’astéroïdes sont plus gros. Raymond Dugan l’a trouvé à Heidelberg en 1903 et lui a donné le prénom d’un astronome américain, David Todd. Il tourne sur lui-même en un peu plus de cinq heures.",
+      "es": "Un gigante oscuro del cinturón principal, de unos 300 kilómetros de ancho: solo un puñado de asteroides son mayores. Raymond Dugan lo halló en Heidelberg en 1903 y le puso el nombre de un astrónomo estadounidense, David Todd. Gira sobre sí mismo en algo más de cinco horas.",
+      "pt-BR": "Um gigante escuro do cinturão principal, com cerca de 300 quilômetros de largura: só um punhado de asteroides são maiores. Raymond Dugan o encontrou em Heidelberg em 1903 e lhe deu o nome de um astrônomo americano, David Todd. Gira sobre si mesmo em pouco mais de cinco horas."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/511_Davida",
+      "fr": "https://fr.wikipedia.org/wiki/(511)_Davida",
+      "es": "https://es.wikipedia.org/wiki/(511)_Davida",
+      "pt-BR": "https://pt.wikipedia.org/wiki/511_Davida"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 298
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 2,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 5921, Vernazza et al. (2021)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 61,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 5921, Vernazza et al. (2021)"
+    },
+    "rotationPeriod": {
+      "value": 5.129365,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 5921, Vernazza et al. (2021)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (511;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

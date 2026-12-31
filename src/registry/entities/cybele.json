@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "cybele",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "ambiguous-solutions",
+      "source": "DAMIT 783 (sans échelle) et 1843 (313 ± 25 km, Viikinkoski et al. 2017), contre 237 km à la SBDB"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Cybele",
+      "fr": "Cybèle",
+      "es": "Cibeles",
+      "pt-BR": "Cibele"
+    },
+    "a": 3.40745850451191,
+    "e": 0.12776925733991,
+    "iDeg": 3.565067806690876,
+    "omDeg": 155.0989906605136,
+    "wDeg": 104.1682759561335,
+    "maDeg": 279.032005159211,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xa58fb5",
+    "fallbackColor": "0x4b4b4b",
+    "description": {
+      "en": "A large, dark asteroid found by Ernst Tempel at Marseille in 1861. It travels beyond the outer edge of the main belt, in a sparse region where a small group of bodies carries its name. Its published sizes disagree, from about 240 to more than 300 kilometres.",
+      "fr": "Un gros astéroïde sombre, trouvé par Ernst Tempel à Marseille en 1861. Il circule au-delà du bord extérieur de la ceinture principale, dans une région peu peuplée où un petit groupe de corps porte son nom. Ses tailles publiées ne s’accordent pas : d’environ 240 à plus de 300 kilomètres.",
+      "es": "Un asteroide grande y oscuro, hallado por Ernst Tempel en Marsella en 1861. Circula más allá del borde exterior del cinturón principal, en una región poco poblada donde un pequeño grupo de cuerpos lleva su nombre. Sus tamaños publicados no coinciden: de unos 240 a más de 300 kilómetros.",
+      "pt-BR": "Um asteroide grande e escuro, encontrado por Ernst Tempel em Marselha em 1861. Circula além da borda externa do cinturão principal, em uma região pouco povoada onde um pequeno grupo de corpos tem o seu nome. Os seus tamanhos publicados não concordam: de cerca de 240 a mais de 300 quilômetros."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/65_Cybele",
+      "fr": "https://fr.wikipedia.org/wiki/(65)_Cyb%C3%A8le",
+      "es": "https://es.wikipedia.org/wiki/(65)_Cibeles",
+      "pt-BR": "https://pt.wikipedia.org/wiki/65_Cibele"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 237.26
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 2.1,
+      "detail": "radiusFromDiameter",
+      "citation": "IRAS-A-FPA-3-RDR-IMPS-V6.0"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 6.0814,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (65;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

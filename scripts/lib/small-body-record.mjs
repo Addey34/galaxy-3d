@@ -118,6 +118,27 @@ export function smallBodyRecord(body, facts, orbit, shape) {
       `${body.id} : la SBDB ne publie pas sa taille, à chercher dans un article (« facts.radiusKm » de la recette)`
     );
   const sigma = diameterKm?.sigma;
+  // Sans GM, la base donne parfois la densité, de la même référence que la taille : la masse s'en déduit (Moshup). Une densité hors de l'échelle
+  // d'un corps solide est une erreur d'unité, elle ne compte pas.
+  const { densityGcm3: density } = facts;
+  const dense =
+    !gmKm3s2 &&
+    !shape?.diameterKm &&
+    density?.value > 0.1 &&
+    density.value < 10 &&
+    density.ref === diameterKm?.ref
+      ? {
+          $density: density.value,
+          $radiusKm: { $diameterKm: diameterKm.value },
+        }
+      : null;
+  const derived = (value, detail, from) => ({
+    value,
+    source: sbdb,
+    method: 'derived',
+    detail,
+    ...cite(from),
+  });
   const damit = shape?.model ? `DAMIT ${shape.model}, ${shape.article}` : null;
   return {
     $schema: '../schema/entity.schema.json',
@@ -130,7 +151,9 @@ export function smallBodyRecord(body, facts, orbit, shape) {
           : 'asteroid',
     source: 'small-body',
     startup: false,
-    ...(shape?.hours ? { publishedRotation: true } : {}),
+    ...(shape?.hours || body.publishedRotation
+      ? { publishedRotation: true }
+      : {}),
     ...(!shape && body.shapeGap ? { gaps: { shapeModel: body.shapeGap } } : {}),
     elements: {
       displayName: body.names,
@@ -169,26 +192,26 @@ export function smallBodyRecord(body, facts, orbit, shape) {
           : { detail: 'radiusFromDiameter', ...cite(diameterKm) }),
       },
       massKg: gmKm3s2
-        ? {
-            value: { $gm: gmKm3s2.value },
-            source: sbdb,
-            method: 'derived',
-            detail: 'massFromGM',
-            ...cite(gmKm3s2),
-          }
-        : unknown(REASONS.noMass),
+        ? derived({ $gm: gmKm3s2.value }, 'massFromGM', gmKm3s2)
+        : dense
+          ? derived(dense, 'massFromDensity', density)
+          : unknown(REASONS.noMass),
       gravity: gmKm3s2
-        ? {
-            value: {
+        ? derived(
+            {
               $gm: gmKm3s2.value,
               $radiusKm: { $diameterKm: diameterKm.value },
             },
-            source: sbdb,
-            method: 'derived',
-            detail: 'gravityFromGM',
-            ...cite(gmKm3s2),
-          }
-        : unknown(REASONS.noGravity),
+            'gravityFromGM',
+            gmKm3s2
+          )
+        : dense
+          ? derived(
+              { $massKg: dense, $radiusKm: { $diameterKm: diameterKm.value } },
+              'gravityFromMass',
+              density
+            )
+          : unknown(REASONS.noGravity),
       meanTempC: unknown(REASONS.noTemperature),
       moonCount: {
         value: facts.confirmedSatellites,

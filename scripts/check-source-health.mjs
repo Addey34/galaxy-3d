@@ -142,6 +142,23 @@ const MARKERS = [
     what: 'manifeste de mosaïque cuite',
   },
   {
+    // Lus le 2026-12-30 : la phrase qui date la découverte de 2024 YR4, puis celle de Hyakutake. Une adresse inconnue rend 404.
+    prefix: 'https://www.esa.int/Space_Safety/Planetary_Defence/',
+    marker: () => '2024 YR4 was discovered on',
+    what: 'page de l’ESA',
+  },
+  {
+    prefix: 'https://sci.esa.int/web/soho/',
+    marker: () => 'Discovered by Yuji Hyakutake',
+    what: 'page de l’ESA',
+  },
+  {
+    // Lu le 2026-12-30 : un article déposé à la NASA, en PDF. Témoin : un numéro inventé rend une page d'erreur, sans cet en-tête.
+    prefix: 'https://ntrs.nasa.gov/api/citations/',
+    marker: () => '%PDF-',
+    what: 'article déposé à la NASA (PDF)',
+  },
+  {
     // Le survol de Dinkinesh par Lucy : la phrase qui date la découverte de Selam (`sbdbCorrections`).
     prefix: 'https://www.nasa.gov/image-article/nasas-lucy-spacecraft-',
     marker: () => 'the satellite is behind the primary asteroid',

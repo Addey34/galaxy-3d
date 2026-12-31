@@ -5526,6 +5526,8 @@ ait bougé.
 
 **Ce qui est tenu.** `src/build/lateWorlds.test.ts` ajoute 200 lunes fictives et compare les modules du démarrage octet par octet, avec un témoin (les mêmes, non tardives, l'alourdissent). Une vraie construction avec ces 200 lunes, le 2026-12-29 : démarrage ordinaire identique à l'octet, adresse directe d'un monde tardif 1 277 712 o (plafond : `core/startupBudget.ts`, profil `late-link`). La première version rangeait les tardifs par planète : la même construction donnait 1 406 770 o, parce qu'ouvrir une lune de Jupiter téléchargeait les cinquante. D'où un paquet par monde.
 
+**Les étagères (2026-12-30).** L'index portait aussi un chargeur par paquet, 65 octets l'un : 17 Ko sur 38, payés à chaque adresse directe, et le profil `late-link` n'avait plus que 2,8 Ko de marge. Les chargeurs voyagent maintenant par famille (`core/lateShelf.ts` : la planète d'une lune, les petits mondes, les engins), dans `virtual:late-shelf/<famille>`, et une adresse directe n'en charge qu'une : 10,7 Ko de marge. Un monde de plus coûte moins de 100 octets à l'index, tenu par le même test.
+
 **Les compagnes d'une planète (2026-12-29).** Une lune petite et proche (`lateWorlds.isCompanion`) entre avec sa planète : la regarder l'appelle (`worldsOnDemand.ensureCompanions`), les lunes lointaines restent à la demande. Ce que la planète garde au démarrage est un couple de nombres, sa lune la plus serrée (`tightestMoon`, quelques octets par planète géante) : l'écartement Éducatif est donc le même avant et après leur arrivée, et un test compare les deux planète par planète.
 
 **Une lune lointaine n'est pas sur une ellipse.** Le Soleil la fait balancer, et les tests qui comparaient un fichier à son ellipse le prenaient pour un défaut. `horizonsTestFixture.solarSwing` DÉRIVE l'amplitude permise de la théorie de la Lune (évection, variation, équation annuelle) : elle est négligeable pour une lune proche, il n'y a donc ni seuil ni liste de noms. Une orbite dans le mauvais plan reste vue.
@@ -10574,6 +10576,15 @@ Depuis le 2026-12-26 Hauméa a ses deux lunes. Le JPL n'en publie aucune éphém
 - **Une lune qui tourne à l'envers a une rotation négative** (`$spinPeriodDays`), pour montrer toujours la même face à un astre lui-même à l'envers.
 - **Aujourd'hui, leur place n'est qu'une possibilité** : les dernières observations datent de 2007 à 2024, et la fiche dit que l'écart n'est pas mesuré à la date affichée.
 - **Non fait** : la seconde lune d'Eugénie, sans nom officiel. Un ajustement propre à Galaxy pour Ilmarë n'améliore rien : trois nuits de mesures s'écartent nettement des autres.
+
+**Les lunes de Daphné, de Huya et de Gǃkúnǁʼhòmdímà** (2026-12-30), par le même générateur et les mêmes tests.
+
+- **Huya : la période imprimée contredit les positions.** Avec les 3,46293 jours de Rommel et al. (2025), la lune tombe de l'autre côté de Huya en 2002, et l'article juge lui-même son ajustement mauvais. Seule la période est refaite, sur les huit positions du tableau 5 ; tout le reste de l'orbite est celui de l'article. La fiche le dit (`detail.orbitRefitted`).
+- **Gǃkúnǁʼhòmdímà** : l'article donne la longitude du péricentre et la longitude moyenne, pas l'argument ni l'anomalie. La position du 31 mars 2018, où les deux astres se confondent, est écartée (sa marge vaut la moitié de l'écart mesuré).
+- **Une lune confirmée que la SBDB ne nomme pas** (Florence, Apollon, Huya) prend la désignation des circulaires de l'UAI, année, numéro, rang (`generate-discovery-index.mjs`).
+- **Une découverte que la SBDB ne date pas** (2024 YR4, Hyakutake, NEOWISE) se cite d'une page de la NASA ou de l'ESA (`quotes` de `discovery-targets.json`).
+- **Non fait** : Squannit, la lune de Moshup. Scheirich et al. (arXiv 1912.06456) publient son orbite, mais aucune position : son mouvement accélère, ce que l'ellipse fixe d'une fiche ne sait pas dire. Les lunes d'Apollon et de Florence n'ont pas d'orbite complète publiée, celle d'Achlys non plus.
+- **Écartés** : la comète Tsuchinshan-ATLAS, dont l'orbite est ouverte (la famille des petits corps demande une ellipse, et « interstellaire » serait faux) ; les comètes West et Ikeya-Seki, dont aucun noyau n'a de taille publiée.
 
 **Dactyle, la lune d'Ida** (2026-12-29). Aucun catalogue ne la place : ni Horizons, ni la SBDB, ni les noyaux de Galileo. Galaxy l'a mesurée sur les photos du 28 août 1993, les seules qui la montrent.
 

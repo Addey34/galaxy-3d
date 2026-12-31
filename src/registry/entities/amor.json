@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "amor",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "Amor",
+      "fr": "Amor",
+      "es": "Amor",
+      "pt-BR": "Amor"
+    },
+    "a": 1.91982934074149,
+    "e": 0.4346447591244298,
+    "iDeg": 11.86901947183371,
+    "omDeg": 171.2364969076536,
+    "wDeg": 26.75805695734898,
+    "maDeg": 75.0611069860683,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xe58fa0",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "It gives its name to the asteroids that come close to Earth’s orbit from the outside without crossing it. Eugène Delporte found it at Uccle, in Belgium, in March 1932, a few weeks before Apollo. It is only about a kilometre wide.",
+      "fr": "Il donne son nom aux astéroïdes qui s’approchent de l’orbite de la Terre par l’extérieur sans la croiser. Eugène Delporte l’a trouvé à Uccle, en Belgique, en mars 1932, quelques semaines avant Apollon. Il ne mesure qu’un kilomètre environ.",
+      "es": "Da su nombre a los asteroides que se acercan a la órbita de la Tierra desde fuera sin cruzarla. Eugène Delporte lo halló en Uccle, en Bélgica, en marzo de 1932, unas semanas antes que Apolo. Mide solo un kilómetro, más o menos.",
+      "pt-BR": "Ele dá o seu nome aos asteroides que se aproximam da órbita da Terra por fora sem cruzá-la. Eugène Delporte o encontrou em Uccle, na Bélgica, em março de 1932, algumas semanas antes de Apolo. Tem só cerca de um quilômetro."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/1221_Amor",
+      "fr": "https://fr.wikipedia.org/wiki/(1221)_Amor",
+      "es": "https://es.wikipedia.org/wiki/(1221)_Amor",
+      "pt-BR": "https://pt.wikipedia.org/wiki/1221_Amor"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 1
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Hazards due to Comets and Asteroids (1994), Ed. T. Gehrels, pp.540-543"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (1221;, CENTER=500@10).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

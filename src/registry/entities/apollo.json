@@ -1,0 +1,115 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "apollo",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Apollo (asteroid)",
+      "fr": "Apollon",
+      "es": "Apolo (asteroide)",
+      "pt-BR": "Apolo (asteroide)"
+    },
+    "a": 1.470906021250543,
+    "e": 0.5599679074023542,
+    "iDeg": 6.351327891195513,
+    "omDeg": 35.53234292937331,
+    "wDeg": 286.0610112275675,
+    "maDeg": 136.5290423075029,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xf0b45a",
+    "fallbackColor": "0x898989",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.61,
+      "albedo": 0.25,
+      "albedoSource": "Hazards due to Comets and Asteroids (1994), Ed. T. Gehrels, pp.540-543 (JPL SBDB), 0.25",
+      "colourSource": null,
+      "credit": {
+        "en": "Light curves, convex shape model (its hollows are not drawn) by Ďurech et al. 2008 (A&A 488, 345), DAMIT model 273 (CC BY 4.0), used at its full 2,040 facets and scaled to its published mean diameter of 1.5 km.",
+        "fr": "Courbes de lumière, modèle de forme convexe (ses creux ne sont pas dessinés) de Ďurech et al. 2008 (A&A 488, 345), modèle DAMIT 273 (CC BY 4.0), employé avec ses 2 040 facettes et mis à l’échelle de son diamètre moyen publié, 1,5 km.",
+        "es": "Curvas de luz, modelo de forma convexo (sus huecos no están dibujados) de Ďurech et al. 2008 (A&A 488, 345), modelo DAMIT 273 (CC BY 4.0), usado con sus 2040 facetas completas y puesto a la escala de su diámetro medio publicado, 1,5 km.",
+        "pt-BR": "Curvas de luz, modelo de forma convexo (os seus côncavos não são desenhados) de Ďurech et al. 2008 (A&A 488, 345), modelo DAMIT 273 (CC BY 4.0), usado com as suas 2040 facetas completas e posto na escala do seu diâmetro médio publicado, 1,5 km."
+      }
+    },
+    "description": {
+      "en": "The first asteroid known to cross Earth’s orbit. Karl Reinmuth found it at Heidelberg in 1932, then it was lost until 1973. All the asteroids that cross our path on a wider orbit than ours are called Apollos after it. Sunlight makes it spin a little faster every year. Radar found it a tiny moon in 2005.",
+      "fr": "Le premier astéroïde connu à croiser l’orbite de la Terre. Karl Reinmuth l’a trouvé à Heidelberg en 1932, puis il a été perdu jusqu’en 1973. Les astéroïdes qui croisent notre route sur une orbite plus large que la nôtre portent son nom, les Apollon. La lumière du Soleil le fait tourner un peu plus vite chaque année. Le radar lui a trouvé une toute petite lune en 2005.",
+      "es": "El primer asteroide conocido que cruza la órbita de la Tierra. Karl Reinmuth lo halló en Heidelberg en 1932 y después estuvo perdido hasta 1973. Los asteroides que cruzan nuestro camino en una órbita más amplia que la nuestra se llaman Apolo por él. La luz del Sol lo hace girar un poco más rápido cada año. El radar le halló una luna diminuta en 2005.",
+      "pt-BR": "O primeiro asteroide conhecido a cruzar a órbita da Terra. Karl Reinmuth o encontrou em Heidelberg em 1932, e depois ele ficou perdido até 1973. Os asteroides que cruzam o nosso caminho em uma órbita mais larga do que a nossa se chamam Apolo por causa dele. A luz do Sol o faz girar um pouco mais rápido a cada ano. O radar encontrou uma lua minúscula dele em 2005."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/1862_Apollo",
+      "fr": "https://fr.wikipedia.org/wiki/(1862)_Apollon",
+      "es": "https://es.wikipedia.org/wiki/(1862)_Apolo",
+      "pt-BR": "https://pt.wikipedia.org/wiki/1862_Apolo"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 1.5
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "detail": "radiusFromDiameter",
+      "citation": "Hazards due to Comets and Asteroids (1994), Ed. T. Gehrels, pp.540-543"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 1,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 162.3,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 273, Ďurech et al. (2008)"
+    },
+    "rotationPeriod": {
+      "value": 3.065424,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 273, Ďurech et al. (2008)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (1862;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

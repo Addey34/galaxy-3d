@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "rivkin-2025-yr4",
+  "role": "fact-source",
+  "publisher": "Rivkin et al.",
+  "title": "JWST Observations of Potentially Hazardous Asteroid 2024 YR4",
+  "url": "https://ntrs.nasa.gov/citations/20250003212",
+  "kind": "article",
+  "journal": "Research Notes of the AAS",
+  "published": "2025",
+  "accessed": "2026-12-30"
+}

@@ -62,6 +62,18 @@ import collyer2025Salacia from './collyer-2025-salacia.json';
 import lellouch2017Varuna from './lellouch-2017-varuna.json';
 import fernandezValenzuela2019Varuna from './fernandez-valenzuela-2019-varuna.json';
 import kilic2026Ixion from './kilic-2026-ixion.json';
+import hanus2020Interamnia from './hanus-2020-interamnia.json';
+import carry2019Daphne from './carry-2019-daphne.json';
+import scheirich2019Moshup from './scheirich-2019-moshup.json';
+import rivkin2025Yr4 from './rivkin-2025-yr4.json';
+import rommel2023Mani from './rommel-2023-mani.json';
+import diasOliveira2017Achlys from './dias-oliveira-2017-achlys.json';
+import santosSanz2022Huya from './santos-sanz-2022-huya.json';
+import rommel2025Huya from './rommel-2025-huya.json';
+import vilenius2012Chaos from './vilenius-2012-chaos.json';
+import buie2020Leleakuhonua from './buie-2020-leleakuhonua.json';
+import grundy2019Gkunhomdima from './grundy-2019-gkunhomdima.json';
+import nasaNeowise from './nasa-neowise.json';
 import souami2020Varda from './souami-2020-varda.json';
 import pereira2025ChironRings from './pereira-2025-chiron-rings.json';
 import proudfoot2026Varda from './proudfoot-2026-varda.json';
@@ -168,6 +180,18 @@ export const FACT_SOURCE_PROVIDERS = {
     fernandezValenzuela2019Varuna
   ),
   'kilic-2026-ixion': asFactSource(kilic2026Ixion),
+  'hanus-2020-interamnia': asFactSource(hanus2020Interamnia),
+  'carry-2019-daphne': asFactSource(carry2019Daphne),
+  'scheirich-2019-moshup': asFactSource(scheirich2019Moshup),
+  'rivkin-2025-yr4': asFactSource(rivkin2025Yr4),
+  'rommel-2023-mani': asFactSource(rommel2023Mani),
+  'dias-oliveira-2017-achlys': asFactSource(diasOliveira2017Achlys),
+  'santos-sanz-2022-huya': asFactSource(santosSanz2022Huya),
+  'rommel-2025-huya': asFactSource(rommel2025Huya),
+  'vilenius-2012-chaos': asFactSource(vilenius2012Chaos),
+  'buie-2020-leleakuhonua': asFactSource(buie2020Leleakuhonua),
+  'grundy-2019-gkunhomdima': asFactSource(grundy2019Gkunhomdima),
+  'nasa-neowise': asFactSource(nasaNeowise),
   'souami-2020-varda': asFactSource(souami2020Varda),
   'pereira-2025-chiron-rings': asFactSource(pereira2025ChironRings),
   'proudfoot-2026-varda': asFactSource(proudfoot2026Varda),

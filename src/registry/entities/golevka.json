@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "golevka",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "elements": {
+    "displayName": {
+      "en": "Golevka",
+      "fr": "Golevka",
+      "es": "Golevka",
+      "pt-BR": "Golevka"
+    },
+    "a": 2.476145334459728,
+    "e": 0.6188963070811921,
+    "iDeg": 2.25948989209604,
+    "omDeg": 208.6586037912237,
+    "wDeg": 69.61192851843718,
+    "maDeg": 262.7512891102967,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xb89f6f",
+    "fallbackColor": "0x6c6c6c",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.49,
+      "albedo": 0.151,
+      "albedoSource": "Hudson et al., Icarus 148, 2000. (JPL SBDB), 0.151 +/- 0.023",
+      "colourSource": null,
+      "credit": {
+        "en": "Radar from Goldstone (NASA/JPL) and Arecibo, shape model by R. S. Hudson et al. 2000 (Icarus 148, 37), NASA/JPL asteroid radar research, used at its full 4,092 facets.",
+        "fr": "Radar de Goldstone (NASA/JPL) et d’Arecibo, modèle de forme de R. S. Hudson et al. 2000 (Icarus 148, 37), NASA/JPL asteroid radar research, employé avec ses 4 092 facettes.",
+        "es": "Radar de Goldstone (NASA/JPL) y de Arecibo, modelo de forma de R. S. Hudson et al. 2000 (Icarus 148, 37), NASA/JPL asteroid radar research, usado con sus 4092 facetas completas.",
+        "pt-BR": "Radar de Goldstone (NASA/JPL) e de Arecibo, modelo de forma de R. S. Hudson et al. 2000 (Icarus 148, 37), NASA/JPL asteroid radar research, usado com as suas 4092 facetas completas."
+      }
+    },
+    "description": {
+      "en": "An angular rock about 500 metres wide. In 2003, radar showed that it was 15 kilometres away from the place that gravity alone would have given it: sunlight, by warming its ground, had pushed it, an effect predicted long before and never measured until then. Its name joins those of three observatories: Goldstone, Evpatoria and Kashima.",
+      "fr": "Un rocher anguleux d’environ 500 mètres. En 2003, le radar a montré qu’il se trouvait à 15 kilomètres de la place que la gravité seule lui aurait donnée : la lumière du Soleil, en chauffant son sol, l’avait poussé, un effet prévu depuis longtemps et jamais mesuré jusque-là. Son nom réunit ceux de trois observatoires : Goldstone, Eupatoria et Kashima.",
+      "es": "Una roca angulosa de unos 500 metros. En 2003, el radar mostró que estaba a 15 kilómetros del lugar que le habría dado la gravedad sola: la luz del Sol, al calentar su suelo, lo había empujado, un efecto previsto desde hacía mucho y nunca medido hasta entonces. Su nombre une los de tres observatorios: Goldstone, Eupatoria y Kashima.",
+      "pt-BR": "Uma rocha angulosa de cerca de 500 metros. Em 2003, o radar mostrou que ela estava a 15 quilômetros do lugar que a gravidade sozinha lhe teria dado: a luz do Sol, ao aquecer o seu solo, a havia empurrado, um efeito previsto há muito tempo e nunca medido até então. O seu nome une os de três observatórios: Goldstone, Eupatória e Kashima."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/6489_Golevka",
+      "fr": "https://fr.wikipedia.org/wiki/(6489)_Golevka",
+      "es": "https://es.wikipedia.org/wiki/(6489)_Golevka",
+      "pt-BR": "https://pt.wikipedia.org/wiki/6489_Golevka"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 0.53
+      },
+      "source": "jpl-sbdb",
+      "method": "derived",
+      "uncertainty": 0.015,
+      "detail": "radiusFromDiameter",
+      "citation": "Hudson et al., Icarus 148, 2000."
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "value": 6.026,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "citation": "LCDB (Rev. 2023-October); Warner et al., 2009"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (6489;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

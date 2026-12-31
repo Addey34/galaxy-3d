@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "scheirich-2019-moshup",
+  "role": "fact-source",
+  "publisher": "Scheirich et al.",
+  "title": "A satellite orbit drift in binary near-Earth asteroids (66391) 1999 KW4 and (88710) 2001 SL9 - Indication of the BYORP effect",
+  "url": "https://arxiv.org/abs/1912.06456v1",
+  "kind": "article",
+  "published": "2019",
+  "accessed": "2026-12-30"
+}

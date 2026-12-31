@@ -1022,6 +1022,32 @@ async function naifRotation() {
     };
   }
   Object.assign(bodies, await damitRotation());
+  // Un modèle de forme du radar (Moshup) : l'axe et la période d'un article, un méridien arbitraire, que l'article ne donne pas.
+  for (const [body, { naifId, article }] of Object.entries(
+    NAIF_TARGET.articleSpins.bodies
+  )) {
+    const spin = ARTICLES[article].spinOf.find((entry) => entry.body === body);
+    const pole = orbitPole({
+      inclinationDeg: 90 - spin.eclipticLatitude,
+      ascendingNodeDeg: spin.eclipticLongitude + 90,
+    });
+    bodies[body] = {
+      naifId,
+      system: null,
+      article,
+      rotation: {
+        poleRaDeg: [pole.poleRaDeg],
+        poleDecDeg: [pole.poleDecDeg],
+        nutPrecRa: null,
+        nutPrecDec: null,
+        nutPrecPm: null,
+        pmDeg: 0,
+        pmRateDegPerDay: Number(((360 * 24) / spin.periodHours).toFixed(8)),
+        pmQuadDegPerDay2: 0,
+      },
+      radiiKm: null,
+    };
+  }
   return {
     url: NAIF_TARGET.url,
     retrieved: response.retrieved,
@@ -1237,6 +1263,142 @@ const ARTICLES = {
   'farnham-thomas-2013-hartley2': {
     url: 'https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=DIF-C-HRIV%2FMRI-5-HARTLEY2-SHAPE-V1.0',
     quotes: ['Radius of eq. volume sphere: 0.58 +/- 0.018 km'],
+  },
+  // LES PETITS MONDES CÉLÈBRES, SECOND LOT (2026-12-30) : ce que la SBDB ne publie pas d'eux.
+  'hanus-2020-interamnia': {
+    arxivPdf: '1911.13049v2',
+    quotes: ['estimate of its mass (3.79 ± 1.28) × 1019 kg'],
+  },
+  'carry-2019-daphne': {
+    arxivPdf: '1901.01890v1',
+    quotes: [
+      'P (day) 1.137 446 ± 0.000 009',
+      'M (×1018 kg) 6.10',
+      'and 463.5 ± 22.8',
+      '187 ± 21.5 km, we derive a diameter of 2.4',
+    ],
+  },
+  // L'orbite de Squannit donne l'axe de Moshup, que l'article dit commun aux deux ; la seconde version imprime ses décimales dans une
+  // police que l'extraction perd.
+  'scheirich-2019-moshup': {
+    arxivPdf: '1912.06456v1',
+    quotes: [
+      'pV 0.162 ± 0.034',
+      'P1 (h) 2.7645 ± 0.0003',
+      '(329.6, -62.3) ± (12 × 4)',
+      'Porb (h) 17.45763 ± 0.00004',
+      'a (km) 2.548 ± 0.015',
+    ],
+    albedoOf: [{ body: 'moshup', value: 0.162, quote: 'pV 0.162 ± 0.034' }],
+    spinOf: [
+      {
+        body: 'moshup',
+        eclipticLongitude: 329.6,
+        eclipticLatitude: -62.3,
+        periodHours: 2.7645,
+      },
+    ],
+  },
+  'rivkin-2025-yr4': {
+    pdf: 'https://ntrs.nasa.gov/api/citations/20250003212/downloads/RNAAS_YR4_submitted_28mar25.pdf',
+    quotes: [
+      'observe 2024 YR4 and find a diameter of 60± 7 m',
+      "2024 YR4's spin period is 19.46 minutes",
+    ],
+  },
+  'dewit-2026-yr4': {
+    arxivPdf: '2605.20498v1',
+    quotes: ['a predicted miss distance of 22 900 ± 800 km'],
+  },
+  'nasa-neowise': {
+    url: 'https://science.nasa.gov/earth/earth-observatory/on-this-day-in-2020-comet-neowise-151536/',
+    quotes: ['roughly 5 kilometers (3 miles) in diameter'],
+  },
+  'rommel-2023-mani': {
+    arxivPdf: '2308.08062v2',
+    quotes: [
+      "2002 MS4's geometric albedo of pV = 0.1 ± 0.025",
+      'a projected area-equivalent diameter of 796 ± 24 km',
+      'with an extension of 322 ± 39 km and 45.1 ± 1.5 km deep',
+    ],
+    albedoOf: [
+      {
+        body: 'mani',
+        value: 0.1,
+        quote: "2002 MS4's geometric albedo of pV = 0.1 ± 0.025",
+      },
+    ],
+  },
+  'dias-oliveira-2017-achlys': {
+    arxivPdf: '1705.10895v1',
+    quotes: [
+      'the equivalent radius of the body, Req = 386 ± 6 km',
+      'albedo of pV = 0.097 ± 0.009',
+    ],
+    albedoOf: [
+      { body: 'achlys', value: 0.097, quote: 'albedo of pV = 0.097 ± 0.009' },
+    ],
+  },
+  'santos-sanz-2022-huya': {
+    arxivPdf: '2205.12882v3',
+    quotes: [
+      'the projected area-equivalent diameter is of 411.0 ± 7.3 km',
+      'a geometric albedo of pV = 0.079 ± 0.004 for Huya',
+      'Lomb-Scargle periodogram is 6.725 ± 0.006 h',
+    ],
+    albedoOf: [
+      {
+        body: 'huya',
+        value: 0.079,
+        quote: 'a geometric albedo of pV = 0.079 ± 0.004 for Huya',
+      },
+    ],
+  },
+  'rommel-2025-huya': {
+    arxivPdf: '2501.09739v1',
+    quotes: [
+      'a 45.2-1.5 +1.6 44.9',
+      'e 1898-21 +22 1895',
+      'with a minimum diameter of D = 165 km',
+      'of 406 ± 16 km and 213 ± 30 km, respectively',
+      '3.46293-0.00001 +0.00001',
+    ],
+  },
+  'vilenius-2012-chaos': {
+    arxivPdf: '1204.0697v1',
+    quotes: ['19521 Chaos 600+140 -130 0.050+0.030 -0.016'],
+    albedoOf: [
+      {
+        body: 'chaos',
+        value: 0.05,
+        quote: '19521 Chaos 600+140 -130 0.050+0.030 -0.016',
+      },
+    ],
+  },
+  'buie-2020-leleakuhonua': {
+    arxivPdf: '2011.03889v1',
+    quotes: [
+      'the radius is r = 110-10 +14 km corresponding to a geometric albedo pV = 0.21-0.05 +0.03',
+    ],
+    albedoOf: [
+      {
+        body: 'leleakuhonua',
+        value: 0.21,
+        quote:
+          'the radius is r = 110-10 +14 km corresponding to a geometric albedo pV = 0.21-0.05 +0.03',
+      },
+    ],
+  },
+  'grundy-2019-gkunhomdima': {
+    pdf: 'https://ntrs.nasa.gov/api/citations/20210012935/downloads/21-52.pdf',
+    flow: true,
+    quotes: [
+      'of 632 ± 34 km, corresponding to a sphere with the volume of',
+      'We find a system mass of (1.361 ± 0.033) × 1020 kg',
+      'smaller, or 142 ± 8 km',
+      '11.31473 ± 0.00016',
+      '6035 ± 48',
+    ],
   },
   // LES PETITS MONDES CÉLÈBRES ET LEURS LUNES (2026-12-29). Chariklo et Chiron ont des anneaux, vus quand ils cachent une étoile : l'axe
   // publié est celui des anneaux. Le sens de la rotation et la face montrée ne sont pas publiés.

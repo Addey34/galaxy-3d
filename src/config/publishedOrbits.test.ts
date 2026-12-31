@@ -47,6 +47,9 @@ const resolver = new BodyPositionResolver(
     ['skamandrios', 'hektor'],
     ['actaea', 'salacia'],
     ['ilmare', 'varda'],
+    ['peneius', 'daphne'],
+    ['huya-moon', 'huya'],
+    ['goe-hu', 'gkunhomdima'],
   ]),
   new Map()
 );
@@ -742,6 +745,9 @@ describe.each([
   ['petit-prince', 'eugenia', 34, 'Marchis et al. 2010'],
   ['skamandrios', 'hektor', 13, 'Marchis et al. 2014'],
   ['ilmare', 'varda', 15, 'Proudfoot et al. 2026'],
+  ['peneius', 'daphne', 30, 'Carry et al. 2019'],
+  ['huya-moon', 'huya', 8, 'Rommel et al. 2025'],
+  ['goe-hu', 'gkunhomdima', 7, 'Grundy et al. 2019'],
 ] as const)('%s, la lune de %s', (name, primary, count, article) => {
   const { elements, gap, published: rows } = published.fixed[name];
   const cfg = CELESTIAL_CONFIG.bodies[primary]!.satellites![name]!;

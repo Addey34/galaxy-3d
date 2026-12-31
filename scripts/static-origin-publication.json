@@ -374,6 +374,76 @@
       "path": "assets/models/toutatis/toutatis_shape_1k.glb",
       "bytes": 58844,
       "sha256": "c4f94d1082e9afb5897d666ede31dc93a3374f571e81ec29ca5759b04985fc03"
+    },
+    {
+      "path": "assets/models/astraea/astraea_shape_1k.glb",
+      "bytes": 15688,
+      "sha256": "dc46a4958ba9149ca2923da5ec85c13fccb98ee124ea25c44b489e69a9aff527"
+    },
+    {
+      "path": "assets/models/hebe/hebe_shape_1k.glb",
+      "bytes": 29512,
+      "sha256": "b38ebb18dd27028a71a03bd6fedcad20e8ac13253851c8867afdd54840383427"
+    },
+    {
+      "path": "assets/models/iris/iris_shape_1k.glb",
+      "bytes": 15688,
+      "sha256": "afaee8b65f53bc88103bde53689ad5a9d8d6266860091195e14897385547bcf9"
+    },
+    {
+      "path": "assets/models/flora/flora_shape_1k.glb",
+      "bytes": 22020,
+      "sha256": "15e848cc8ca9b105f797e14855eb87fb47f3ec49a58d8daf063af294de03592c"
+    },
+    {
+      "path": "assets/models/metis-asteroid/metis-asteroid_shape_1k.glb",
+      "bytes": 22048,
+      "sha256": "9a9e4d389dda70a93973766e9f646f6aca8468f2f3dfcb0de77830ffdf378e14"
+    },
+    {
+      "path": "assets/models/eunomia/eunomia_shape_1k.glb",
+      "bytes": 22032,
+      "sha256": "c4556482146be77860f891a92a0c882a1e19776ec5c2b243cf8f1595bbd87e40"
+    },
+    {
+      "path": "assets/models/europa-asteroid/europa-asteroid_shape_1k.glb",
+      "bytes": 15716,
+      "sha256": "61b1527b96c10404c23ee5408ec004aaeb1dd74793acedb13cfc44b06100c977"
+    },
+    {
+      "path": "assets/models/davida/davida_shape_1k.glb",
+      "bytes": 29516,
+      "sha256": "4f6cb31202fc3871352c2bc152f41182c89de7f23607d944b3f73b27a474fb10"
+    },
+    {
+      "path": "assets/models/interamnia/interamnia_shape_1k.glb",
+      "bytes": 38168,
+      "sha256": "9273baded65c911fa481440963aa3b1168846b3cb6d81a211a3c37f30da9cca2"
+    },
+    {
+      "path": "assets/models/daphne/daphne_shape_1k.glb",
+      "bytes": 33692,
+      "sha256": "7b31eb01069021f016a17634dc322b23bb2db1637e9ec0fd26cb658d1a459199"
+    },
+    {
+      "path": "assets/models/themis/themis_shape_1k.glb",
+      "bytes": 15724,
+      "sha256": "17bb4e5968b59eeb8665af3e3352f374014a7851aa621ba98e513451558c5315"
+    },
+    {
+      "path": "assets/models/apollo/apollo_shape_1k.glb",
+      "bytes": 38068,
+      "sha256": "092c09a2516049c44041d9a15eab924480ffc48c69e61c5e78e65333a9584620"
+    },
+    {
+      "path": "assets/models/golevka/golevka_shape_1k.glb",
+      "bytes": 73316,
+      "sha256": "1f2b05d7bd34616dfd7a8aa0e1eaf1c0bdc052b00e7924d187d51f030bfe5f69"
+    },
+    {
+      "path": "assets/models/moshup/moshup_shape_1k.glb",
+      "bytes": 73312,
+      "sha256": "450ba5d5f3610c91e636e103934997f756f85e75ab51cfb3f591f6b81bcf69f7"
     }
   ],
   "retain": [

@@ -7,8 +7,8 @@
  *      tardifs (`lateWorlds.ts`) ; aux tests et aux pages générées, toutes ;
  *   2. les tables du démarrage dont les clés sont des corps (ordre, relevé des faits, albédos, index des noms) perdent les mondes
  *      tardifs, côté navigateur seulement ;
- *   3. `virtual:late-worlds` (l'index, chargé au premier besoin) et `virtual:late-world/<paquet>` : tout ce qu'un monde demande, ses
- *      textes dans les quatre langues compris (2 Ko, pour une requête au lieu de deux).
+ *   3. `virtual:late-worlds` (l'index, chargé au premier besoin), `virtual:late-shelf/<famille>` (les chargeurs d'une famille) et
+ *      `virtual:late-world/<paquet>` : tout ce qu'un monde demande, ses textes dans les quatre langues compris (2 Ko).
  *
  * L'ENTRÉE/SORTIE est ici, les règles dans `lateWorlds.ts` et `worldTraits.ts`. `root` se remplace par un dossier d'essai :
  * c'est ainsi que `lateWorlds.test.ts` ajoute 200 mondes et compare les modules du démarrage.
@@ -17,6 +17,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { LocalizedText } from '../types';
 import { lateOwner } from '../../scripts/lib/startup-manifest.mjs';
+import { shelfOf } from '../core/lateShelf';
 import { clientFactSnapshot } from './clientFactSnapshot';
 import {
   KM_PER_AU,
@@ -40,6 +41,8 @@ const CRAFT_ID = 'virtual:spacecraft-records';
 const TRAITS_ID = 'virtual:world-traits';
 const INDEX_ID = 'virtual:late-worlds';
 const PACKET_PREFIX = 'virtual:late-world/';
+/** Une étagère de chargeurs (`shelfOf`) : une adresse directe n'en charge qu'une. */
+const SHELF_PREFIX = 'virtual:late-shelf/';
 
 /** Ce que seul le dépôt lit dans une fiche : jamais livré, ni au démarrage ni avec un monde tardif. */
 export const REPOSITORY_ONLY_FIELDS: readonly string[] = [
@@ -169,6 +172,28 @@ function indexRow(id: string, color: unknown, names: LocalizedText): unknown[] {
 const moduleOf = (value: unknown): string =>
   `export default ${JSON.stringify(value)};`;
 
+/** `{"a":()=>import("préfixe/a"),…}` : un import dynamique par nom. */
+const loadersOf = (prefix: string, names: readonly string[]): string =>
+  `{${names
+    .map(
+      (name) =>
+        `${JSON.stringify(name)}:()=>import(${JSON.stringify(prefix + name)})`
+    )
+    .join(',')}}`;
+
+/** Les paquets de chaque étagère, dans l'ordre du catalogue. */
+function shelvesOf({ late, lateCraftIds }: Registry): Map<string, string[]> {
+  const shelves = new Map<string, string[]>();
+  const put = (shelf: string, id: string): void => {
+    shelves.set(shelf, [...(shelves.get(shelf) ?? []), id]);
+  };
+  // Une lune entrée avec son parent tardif n'a pas de paquet à elle.
+  for (const { id, parent, packet } of late)
+    if (packet === id) put(shelfOf(parent, false), id);
+  for (const id of lateCraftIds) put(shelfOf(null, true), id);
+  return shelves;
+}
+
 /**
  * Le registre et les grandes tables, relus au plus une fois par demi-seconde : chaque fiche transformée et chaque paquet les
  * demandent, et une construction en a des centaines (44 ms par paquet quand chacun relisait tout).
@@ -276,7 +301,8 @@ export function worldsPlugin(root: string) {
    * `[id, couleur, nom anglais]` et les seules langues où le nom change. Une sonde ajoute son lancement et les corps dont elle a été le
    * satellite : le journal et les fiches des mondes la citent sans la charger. `config/lateWorlds.ts` le déplie.
    */
-  const index = ({ late, records, craft, lateCraftIds }: Registry): string => {
+  const index = (registry: Registry): string => {
+    const { late, records, craft, lateCraftIds } = registry;
     type Group = [string | null, string, 0 | 1, unknown[]];
     const groups: Group[] = [];
     for (const { id, parent } of late) {
@@ -323,13 +349,7 @@ export function worldsPlugin(root: string) {
           ];
         }),
       ]);
-    const loaders = [
-      ...new Set([...late.map((world) => world.packet), ...lateCraftIds]),
-    ].map(
-      (id) =>
-        `${JSON.stringify(id)}:()=>import(${JSON.stringify(PACKET_PREFIX + id)})`
-    );
-    return `${moduleOf(groups)}\nexport const packets={${loaders.join(',')}};`;
+    return `${moduleOf(groups)}\nexport const shelves=${loadersOf(SHELF_PREFIX, [...shelvesOf(registry).keys()])};`;
   };
 
   const isLate = (body: string): boolean => registryNow().lateIds.has(body);
@@ -342,6 +362,7 @@ export function worldsPlugin(root: string) {
         id === CRAFT_ID ||
         id === TRAITS_ID ||
         id === INDEX_ID ||
+        id.startsWith(SHELF_PREFIX) ||
         id.startsWith(PACKET_PREFIX)
         ? `\0${id}`
         : null;
@@ -375,6 +396,13 @@ export function worldsPlugin(root: string) {
         );
       }
       if (name === INDEX_ID) return index(registryNow());
+      if (name.startsWith(SHELF_PREFIX)) {
+        const packets = shelvesOf(registryNow()).get(
+          name.slice(SHELF_PREFIX.length)
+        );
+        if (!packets) throw new Error(`étagère inconnue : ${name}`);
+        return `export default ${loadersOf(PACKET_PREFIX, packets)};`;
+      }
       if (name.startsWith(PACKET_PREFIX))
         return moduleOf(
           packet(registryNow(), name.slice(PACKET_PREFIX.length))

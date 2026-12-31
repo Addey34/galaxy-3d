@@ -1221,6 +1221,11 @@ export const NON_BOOT_CHUNK_FAMILIES: readonly NonBootChunkFamily[] = [
       "les fiches de visites (GAL-TOUR-SCALE-001) : une fiche par visite, quatre langues comprises, téléchargée par `registry/tours/lazy` à l'ouverture de CETTE visite et d'aucune autre. Nommées `tour-<id>` par `chunkFileNames` de `vite.config.ts` ; ajouter une visite est une fiche et une ligne dans `order.json`, donc rien à déclarer ici.",
   },
   {
+    prefix: 'shelf-',
+    reason:
+      'les étagères des mondes tardifs (`core/lateShelf.ts`) : les chargeurs des paquets d’une famille, demandés par `config/lateWorlds` quand on choisit un de ses mondes.',
+  },
+  {
     prefix: 'late-',
     reason:
       'les mondes tardifs (`src/build/worldsPlugin.ts`), un paquet par monde `"startup": false` : fiche dans les quatre langues, rotation et fichier de positions, téléchargés par `config/lateWorlds` quand on le choisit. Ajouter un monde est une fiche, donc rien à déclarer ici.',
@@ -1255,9 +1260,9 @@ export const CONDITIONAL_START_PROFILES: readonly ConditionalStartProfile[] = [
   {
     id: 'late-link',
     label:
-      "ouverture directe d'un monde tardif (`/himalia/`, `?body=`) : l'index et son paquet entrent au catalogue avant la scène",
+      "ouverture directe d'un monde tardif (`/himalia/`, `?body=`) : l'index, l'étagère de sa famille et son paquet entrent au catalogue avant la scène",
     chunks: ['lateWorlds'],
-    families: ['late-'],
+    families: ['shelf-', 'late-'],
   },
   {
     id: 'worst-case-body',

@@ -59,6 +59,13 @@ const MEASURED_POLE_FRAME: Readonly<Record<string, number>> = {
 const LONG_AXIS_ROLLERS: ReadonlySet<string> = new Set(['toutatis']);
 
 /**
+ * ASTRÉE (2026-12-30) : son modèle publié (DAMIT 1816) est un œuf couché, de 126,8 km sur 115,5 sur 115,7. Son axe de rotation et l'autre
+ * petit axe s'y valent à 0,2 % près, moins que ce que des photos prises du sol savent distinguer : seul le grand axe est défini, et la règle
+ * des corps presque ronds s'applique.
+ */
+const TWIN_SHORT_AXES: ReadonlySet<string> = new Set(['astraea']);
+
+/**
  * MODÈLES DE FORME — ce que le contrat doit garantir.
  *
  * Une sphère ne dit rien de vrai d'un corps de quelques centaines de mètres : ce qui fait
@@ -243,7 +250,10 @@ describe('orientation des modèles livrés', () => {
         (Math.acos(Math.min(1, Math.abs(axis[1]))) * 180) / Math.PI;
       if (LONG_AXIS_ROLLERS.has(name))
         expect(angleToY(axes[0]), name).toBeLessThan(MAX_POLE_OFFSET_DEG);
-      else if (moments[2] / moments[1] >= DEFINED_AXIS_RATIO) {
+      else if (
+        moments[2] / moments[1] >= DEFINED_AXIS_RATIO &&
+        !TWIN_SHORT_AXES.has(name)
+      ) {
         const tiltDeg = angleToY(axes[2]);
         expect(
           tiltDeg,

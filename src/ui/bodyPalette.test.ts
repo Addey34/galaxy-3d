@@ -64,6 +64,7 @@ describe('palette de recherche', () => {
       }
     expect(accented).toBeGreaterThan(40);
     expect(matchesQuery('Hiʻiaka', "hi'iaka")).toBe(true);
+    expect(matchesQuery('Gǃkúnǁʼhòmdímà', "g!kun||'hom")).toBe(true);
     expect(matchesQuery('Churyumov–Gerasimenko', 'churyumov-ger')).toBe(true);
     expect(matchesQuery('Éris', 'ceres')).toBe(false);
   });

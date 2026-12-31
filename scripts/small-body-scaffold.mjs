@@ -9,7 +9,7 @@
  *     "damit": { "model": 786, "spin": "stored_files/open/23/IAUspin.txt", "article": "Viikinkoski et al. (2015)", "credit": { … } },
  *     "shapeGap": { "reason": …, "source": … }, "command": "3;", "barycentric": true, "names": { … }, "description": { en, fr, es, pt-BR } }
  * `facts`, `albedo`, `elements` : ce qu'un article publie et que la SBDB ignore (voir `lib/small-body-record.mjs`) ; `axis` : la source
- * d'une forme de `articles.*.shapeOf`, dont l'inclinaison de l'axe se calcule ; `mesh` : un maillage hors de DAMIT, sans rotation.
+ * d'une forme de `articles.*.shapeOf` (ou `articleSpins`), dont l'inclinaison de l'axe se calcule ; `mesh` : un maillage hors de DAMIT, sans rotation.
  * `damit.spin` absent : DAMIT ne joint pas de fichier de l'UAI, le relevé calcule la rotation.
  * `official` : le nom des tables, quand le nôtre s'en écarte (« Juno (asteroid) », parce que la sonde Juno a déjà pris le nom).
  * `article` : le titre anglais de Wikipédia, d'où viennent les liens et les noms des trois autres langues ; `names` les corrige.
@@ -321,9 +321,12 @@ for (const body of bodies) {
     shape = { credit, extentRatio: ratio };
   }
   if (body.axis) {
-    const { rotation } = snapshot.articles[body.axis.from].shapeOf.find(
-      (entry) => entry.body === id
-    );
+    const { rotation } =
+      body.axis.from === 'articleSpins'
+        ? snapshot.naifRotation.bodies[id]
+        : snapshot.articles[body.axis.from].shapeOf.find(
+            (entry) => entry.body === id
+          );
     body.facts.axialTilt = {
       value: Number(tilt(rotation, orbit).toFixed(1)),
       source: body.axis.source,

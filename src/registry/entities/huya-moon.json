@@ -1,0 +1,162 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "huya-moon",
+  "targetClass": "satellite",
+  "source": "catalogue",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "config": {
+    "kind": "moon",
+    "displayName": {
+      "en": "S/2012 (38628) 1",
+      "fr": "S/2012 (38628) 1",
+      "es": "S/2012 (38628) 1",
+      "pt-BR": "S/2012 (38628) 1"
+    },
+    "radius": 0.03,
+    "rotationSpeed": {
+      "$spinPeriodDays": 3.4619
+    },
+    "orbitalColor": "0xc6b4e0",
+    "fallbackColor": "0x4f4f4f",
+    "frame": "parentRelative",
+    "relativeOrbitalElements": {
+      "semiMajorAxisAU": {
+        "$km": 1898
+      },
+      "eccentricity": 0.036,
+      "inclinationRad": {
+        "$deg": 65.8
+      },
+      "ascendingNodeRad": {
+        "$deg": 122.9
+      },
+      "argPerihelionRad": {
+        "$deg": 101
+      },
+      "meanAnomalyAtEpochRad": {
+        "$deg": 147
+      },
+      "epoch": {
+        "$date": "2002-05-05T12:00:00.000Z"
+      },
+      "periodDays": 3.461888
+    },
+    "publishedOrbit": {
+      "article": "Rommel et al. 2025",
+      "from": "2002-06-30",
+      "to": "2023-06-24",
+      "meanKm": 162
+    },
+    "textureResolutions": {},
+    "realData": {
+      "orbitalInclination": 0,
+      "ascendingNode": 0,
+      "description": {
+        "en": "The moon of Huya, about 210 kilometres wide: half the width of the world it circles. The Hubble telescope found it in 2012, on images from that year and older ones from 2002. It has no name yet. In 2021 and 2023 it hid stars, which showed that it is at least 165 kilometres wide. Its orbit is known roughly: the place shown can be off by a few degrees.",
+        "fr": "La lune de Huya, large d’environ 210 kilomètres : la moitié du monde dont elle fait le tour. Le télescope Hubble l’a trouvée en 2012, sur des images de cette année-là et sur d’autres, de 2002. Elle n’a pas encore de nom. En 2021 et en 2023, elle a caché des étoiles, ce qui a montré qu’elle mesure au moins 165 kilomètres. Son orbite est connue de façon grossière : la place montrée peut être fausse de quelques degrés.",
+        "es": "La luna de Huya, de unos 210 kilómetros de ancho: la mitad del mundo al que rodea. El telescopio Hubble la halló en 2012, en imágenes de ese año y en otras de 2002. Todavía no tiene nombre. En 2021 y 2023 ocultó estrellas, lo que mostró que mide al menos 165 kilómetros. Su órbita se conoce de forma aproximada: el lugar mostrado puede fallar en unos grados.",
+        "pt-BR": "A lua de Huya, com cerca de 210 quilômetros de largura: metade do mundo que ela circunda. O telescópio Hubble a encontrou em 2012, em imagens daquele ano e em outras, de 2002. Ainda não tem nome. Em 2021 e 2023 ela ocultou estrelas, o que mostrou que mede pelo menos 165 quilômetros. A sua órbita é conhecida de forma aproximada: o lugar mostrado pode errar por alguns graus."
+      },
+      "wiki": {
+        "en": "https://en.wikipedia.org/wiki/Moon_of_38628_Huya",
+        "fr": "https://fr.wikipedia.org/wiki/Satellite_de_(38628)_Huya",
+        "es": "https://es.wikipedia.org/wiki/(38628)_Huya",
+        "pt-BR": "https://pt.wikipedia.org/wiki/Sat%C3%A9lite_de_38628_Huya"
+      }
+    },
+    "cameraDistance": {
+      "educ": 0.5,
+      "explo": {
+        "$cameraFromRadiusKm": 106.5
+      }
+    },
+    "loadPriority": 13
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 213.0
+      },
+      "source": "rommel-2025-huya",
+      "method": "derived",
+      "uncertainty": 15,
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is too light next to Huya for its pull to show.",
+        "fr": "Jamais mesurée : elle est trop légère à côté de Huya pour que son attraction se voie.",
+        "es": "Nunca se ha medido: es demasiado ligera al lado de Huya para que se note su atracción.",
+        "pt-BR": "Nunca foi medida: ela é leve demais ao lado de Huya para que a sua atração se note."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity needs a mass, and the mass of this moon has not been measured.",
+        "fr": "La gravité de surface demande une masse, et celle de cette lune n’a pas été mesurée.",
+        "es": "La gravedad en la superficie necesita una masa, y la de esta luna no se ha medido.",
+        "pt-BR": "A gravidade na superfície precisa de uma massa, e a desta lua não foi medida."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The articles that give its orbit and its size publish no temperature.",
+        "fr": "Les articles qui donnent son orbite et sa taille ne publient aucune température.",
+        "es": "Los artículos que dan su órbita y su tamaño no publican ninguna temperatura.",
+        "pt-BR": "Os artigos que dão a sua órbita e o seu tamanho não publicam nenhuma temperatura."
+      }
+    },
+    "axialTilt": {
+      "value": {
+        "$deg": 0
+      },
+      "published": false,
+      "reason": {
+        "en": "Its spin axis has never been measured.",
+        "fr": "Son axe de rotation n’a jamais été mesuré.",
+        "es": "Su eje de rotación nunca se ha medido.",
+        "pt-BR": "O seu eixo de rotação nunca foi medido."
+      }
+    },
+    "distanceAU": {
+      "value": {
+        "$km": 1898
+      },
+      "source": "rommel-2025-huya",
+      "method": "measured",
+      "uncertainty": {
+        "$km": 22
+      }
+    },
+    "orbitPeriodDays": {
+      "value": 3.4619,
+      "source": "rommel-2025-huya",
+      "method": "derived",
+      "detail": "orbitRefitted"
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "Never measured: it is only a point of light. It is drawn always showing Huya the same face, an assumption.",
+        "fr": "Jamais mesurée : ce n’est qu’un point lumineux. Elle est dessinée montrant toujours la même face à Huya, une supposition.",
+        "es": "Nunca se ha medido: es solo un punto de luz. Se dibuja mostrando siempre la misma cara a Huya, una suposición.",
+        "pt-BR": "Nunca foi medida: ela é só um ponto de luz. É desenhada mostrando sempre a mesma face a Huya, uma suposição."
+      }
+    }
+  },
+  "notes": {
+    "": "Ajoutée le 2026-12-30 (lot « Trente-quatre petits mondes célèbres »).",
+    "relativeOrbitalElements": "Orbite de Rommel et al. 2025, sauf la période : celle que l'article imprime (3,46293 jours) met la lune de l'autre côté de Huya en 2002, et l'article juge lui-même son ajustement mauvais. La période est donc refaite sur ses huit positions (`scripts/lib/article-orbit-moons.mjs`) ; `src/config/publishedOrbits.test.ts` les confronte.",
+    "facts.axialTilt": "Valeur de TRAVAIL (rendu seulement) : une sphère unie ne montre pas son axe.",
+    "fallbackColor": "Celle de l'astre dont elle fait le tour : aucune couleur n'est publiée pour elle.",
+    "radius": "Taille de rendu en mode éducatif, comme les autres petites lunes."
+  }
+}

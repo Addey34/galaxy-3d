@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "neowise",
+  "targetClass": "comet",
+  "source": "small-body",
+  "startup": false,
+  "gaps": {
+    "shapeModel": {
+      "reason": "not-found-in-registries"
+    }
+  },
+  "elements": {
+    "displayName": {
+      "en": "NEOWISE",
+      "fr": "NEOWISE",
+      "es": "NEOWISE",
+      "pt-BR": "NEOWISE"
+    },
+    "a": 360.3547574243737,
+    "e": 0.9991894391522975,
+    "iDeg": 128.7498590926737,
+    "omDeg": 60.87897355180505,
+    "wDeg": 37.13107604571792,
+    "maDeg": 0.2893602767854007,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "barycentric": true,
+    "kind": "comet",
+    "color": "0xffd08a",
+    "fallbackColor": "0x606060",
+    "description": {
+      "en": "The bright comet of July 2020, seen with the naked eye all over the northern hemisphere. NASA’s NEOWISE space telescope had found it in March. Its nucleus is about five kilometres wide. It passed inside the orbit of Mercury and will not return for more than six thousand years.",
+      "fr": "La comète brillante de juillet 2020, vue à l’œil nu dans tout l’hémisphère nord. Le télescope spatial NEOWISE de la NASA l’avait trouvée en mars. Son noyau mesure environ cinq kilomètres. Elle est passée à l’intérieur de l’orbite de Mercure et ne reviendra pas avant plus de six mille ans.",
+      "es": "El cometa brillante de julio de 2020, visto a simple vista en todo el hemisferio norte. El telescopio espacial NEOWISE de la NASA lo había hallado en marzo. Su núcleo mide unos cinco kilómetros. Pasó por dentro de la órbita de Mercurio y no volverá hasta dentro de más de seis mil años.",
+      "pt-BR": "O cometa brilhante de julho de 2020, visto a olho nu em todo o hemisfério norte. O telescópio espacial NEOWISE da NASA o havia encontrado em março. O seu núcleo tem cerca de cinco quilômetros. Ele passou por dentro da órbita de Mercúrio e só voltará daqui a mais de seis mil anos."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/Comet_NEOWISE",
+      "fr": "https://fr.wikipedia.org/wiki/C/2020_F3_(NEOWISE)",
+      "es": "https://es.wikipedia.org/wiki/C/2020_F3_(NEOWISE)",
+      "pt-BR": "https://pt.wikipedia.org/wiki/C/2020_F3_(NEOWISE)"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 5
+      },
+      "source": "nasa-neowise",
+      "method": "derived",
+      "detail": "radiusFromDiameter"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no spin-axis solution for this body, and an axial tilt cannot be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucune solution de pôle pour ce corps, et une inclinaison axiale ne se dérive pas sans elle.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ninguna solución de polo para este cuerpo, y una inclinación axial no puede derivarse sin ella.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhuma solução de polo para este corpo, e uma inclinação axial não se deriva sem ela."
+      }
+    },
+    "rotationPeriod": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no rotation period for this body.",
+        "fr": "La base des petits corps de JPL ne publie aucune période de rotation pour ce corps.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún periodo de rotación para este cuerpo.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum período de rotação para este corpo."
+      }
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (DES=C/2020 F3;, CENTER=500@0).",
+    "fallbackColor": "Aucun albédo publié : une teinte d'attente, pas une mesure."
+  }
+}

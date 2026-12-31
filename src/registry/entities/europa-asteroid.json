@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "europa-asteroid",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Europa (asteroid)",
+      "fr": "Europe (astéroïde)",
+      "es": "Europa (asteroide)",
+      "pt-BR": "Europa (asteroide)"
+    },
+    "a": 3.092450487444229,
+    "e": 0.1120630428528202,
+    "iDeg": 7.480975471351877,
+    "omDeg": 128.577907402538,
+    "wDeg": 342.93577121339,
+    "maDeg": 319.9844953727823,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x8fa9c4",
+    "fallbackColor": "0x484848",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.2,
+      "albedo": 0.057,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.057 +/- 0.007",
+      "colourSource": null,
+      "credit": {
+        "en": "Adaptive-optics images and light curves, ADAM shape model by Hanuš et al. 2017 (A&A 601, A114), DAMIT model 463 (CC BY 4.0), used at its full 800 facets.",
+        "fr": "Images d'optique adaptative et courbes de lumière, modèle de forme ADAM de Hanuš et al. 2017 (A&A 601, A114), modèle DAMIT 463 (CC BY 4.0), employé avec ses 800 facettes.",
+        "es": "Imágenes de óptica adaptativa y curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 463 (CC BY 4.0), usado con sus 800 facetas completas.",
+        "pt-BR": "Imagens de óptica adaptativa e curvas de luz, modelo de forma ADAM de Hanuš et al. 2017 (A&A 601, A114), modelo DAMIT 463 (CC BY 4.0), usado com as suas 800 facetas completas."
+      }
+    },
+    "description": {
+      "en": "One of the largest bodies of the main belt, about 320 kilometres wide, and as dark as coal. The painter Hermann Goldschmidt found it from Paris in 1858. It must not be confused with Europa, the icy moon of Jupiter, which is ten times wider.",
+      "fr": "L’un des plus gros corps de la ceinture principale, large d’environ 320 kilomètres, et sombre comme du charbon. Le peintre Hermann Goldschmidt l’a trouvé depuis Paris en 1858. À ne pas confondre avec Europe, la lune glacée de Jupiter, dix fois plus large.",
+      "es": "Uno de los mayores cuerpos del cinturón principal, de unos 320 kilómetros de ancho, y oscuro como el carbón. El pintor Hermann Goldschmidt lo halló desde París en 1858. No hay que confundirlo con Europa, la luna helada de Júpiter, diez veces más ancha.",
+      "pt-BR": "Um dos maiores corpos do cinturão principal, com cerca de 320 quilômetros de largura, e escuro como carvão. O pintor Hermann Goldschmidt o encontrou em Paris em 1858. Não deve ser confundido com Europa, a lua gelada de Júpiter, dez vezes mais larga."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/52_Europa",
+      "fr": "https://fr.wikipedia.org/wiki/(52)_Europe",
+      "es": "https://es.wikipedia.org/wiki/(52)_Europa",
+      "pt-BR": "https://pt.wikipedia.org/wiki/52_Europa"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 319
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 2.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 463, Hanuš et al. (2017)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 56.8,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 463, Hanuš et al. (2017)"
+    },
+    "rotationPeriod": {
+      "value": 5.629959,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 463, Hanuš et al. (2017)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (52;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

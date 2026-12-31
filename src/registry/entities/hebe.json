@@ -1,0 +1,116 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "hebe",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Hebe",
+      "fr": "Hébé",
+      "es": "Hebe",
+      "pt-BR": "Hebe"
+    },
+    "a": 2.425420017731017,
+    "e": 0.2022141339986873,
+    "iDeg": 14.73615834673262,
+    "omDeg": 138.6147607391069,
+    "wDeg": 239.6987820513543,
+    "maDeg": 3.259855694534431,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0xd9a27f",
+    "fallbackColor": "0x8d8d8d",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.27,
+      "albedo": 0.2679,
+      "albedoSource": "IRAS-A-FPA-3-RDR-IMPS-V6.0 (JPL SBDB), 0.2679 +/- 0.008",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Vernazza et al. 2021 (A&A 654, A56), DAMIT model 5925 (CC BY 4.0), used at its full 1,568 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Vernazza et al. 2021 (A&A 654, A56), modèle DAMIT 5925 (CC BY 4.0), employé avec ses 1 568 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5925 (CC BY 4.0), usado con sus 1568 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Vernazza et al. 2021 (A&A 654, A56), modelo DAMIT 5925 (CC BY 4.0), usado com as suas 1568 facetas completas."
+      }
+    },
+    "description": {
+      "en": "The second find of the amateur Karl Hencke, in 1847. This rocky world is about 195 kilometres wide. It was long thought to be the source of one of the most common kinds of meteorites; images taken by the Very Large Telescope made that less likely, because its craters are too small to have supplied them all.",
+      "fr": "La deuxième trouvaille de l’amateur Karl Hencke, en 1847. Ce monde rocheux mesure environ 195 kilomètres. On a longtemps vu en lui la source d’une des sortes de météorites les plus communes ; les images du Very Large Telescope ont rendu cette idée moins probable, parce que ses cratères sont trop petits pour les avoir toutes fournies.",
+      "es": "El segundo hallazgo del aficionado Karl Hencke, en 1847. Este mundo rocoso mide unos 195 kilómetros. Durante mucho tiempo se pensó que era el origen de uno de los tipos de meteoritos más comunes; las imágenes del Very Large Telescope hicieron menos probable esa idea, porque sus cráteres son demasiado pequeños para haberlos aportado todos.",
+      "pt-BR": "O segundo achado do amador Karl Hencke, em 1847. Este mundo rochoso tem cerca de 195 quilômetros. Por muito tempo se pensou que ele fosse a origem de um dos tipos de meteoritos mais comuns; as imagens do Very Large Telescope tornaram essa ideia menos provável, porque as suas crateras são pequenas demais para ter fornecido todos eles."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/6_Hebe",
+      "fr": "https://fr.wikipedia.org/wiki/(6)_H%C3%A9b%C3%A9",
+      "es": "https://es.wikipedia.org/wiki/(6)_Hebe",
+      "pt-BR": "https://pt.wikipedia.org/wiki/6_Hebe"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 195
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 1.5,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 5925, Vernazza et al. (2021)"
+    },
+    "massKg": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database publishes no GM for this body, and no mass can be derived without one.",
+        "fr": "La base des petits corps de JPL ne publie aucun GM pour ce corps, et aucune masse ne se dérive sans lui.",
+        "es": "La base de datos de cuerpos menores del JPL no publica ningún GM para este cuerpo, y no puede derivarse ninguna masa sin él.",
+        "pt-BR": "A base de pequenos corpos do JPL não publica nenhum GM para este corpo, e nenhuma massa se deriva sem ele."
+      }
+    },
+    "gravity": {
+      "published": false,
+      "reason": {
+        "en": "Surface gravity is derived from a mass, and none is published for this body.",
+        "fr": "La gravité de surface se dérive d’une masse, et aucune n’est publiée pour ce corps.",
+        "es": "La gravedad en la superficie se deriva de una masa, y no se publica ninguna para este cuerpo.",
+        "pt-BR": "A gravidade na superfície se deriva de uma massa, e nenhuma é publicada para este corpo."
+      }
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 35.9,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 5925, Vernazza et al. (2021)"
+    },
+    "rotationPeriod": {
+      "value": 7.274467,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 5925, Vernazza et al. (2021)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (6;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

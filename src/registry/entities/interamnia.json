@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema/entity.schema.json",
+  "id": "interamnia",
+  "targetClass": "asteroid",
+  "source": "small-body",
+  "startup": false,
+  "publishedRotation": true,
+  "elements": {
+    "displayName": {
+      "en": "Interamnia",
+      "fr": "Interamnia",
+      "es": "Interamnia",
+      "pt-BR": "Interamnia"
+    },
+    "a": 3.056324252093212,
+    "e": 0.1552104265193359,
+    "iDeg": 17.31545429242803,
+    "omDeg": 280.1662943778031,
+    "wDeg": 94.09935284312498,
+    "maDeg": 191.7779099414964,
+    "epoch": "2026-01-01T00:00:00.000Z",
+    "kind": "asteroid",
+    "color": "0x86b0b8",
+    "fallbackColor": "0x4f4f4f",
+    "model": {
+      "resolutions": [
+        "1k"
+      ],
+      "extentRatio": 1.1,
+      "albedo": 0.078,
+      "albedoSource": "urn:nasa:pds:neowise_diameters_albedos::2.0[mainbelt (JPL SBDB), 0.078 +/- 0.014",
+      "colourSource": null,
+      "credit": {
+        "en": "ESO VLT/SPHERE images and light curves, ADAM shape model by Hanuš et al. 2020 (A&A 633, A65), DAMIT model 4393 (CC BY 4.0), used at its full 2,048 facets.",
+        "fr": "Images ESO VLT/SPHERE et courbes de lumière, modèle de forme ADAM de Hanuš et al. 2020 (A&A 633, A65), modèle DAMIT 4393 (CC BY 4.0), employé avec ses 2 048 facettes.",
+        "es": "Imágenes ESO VLT/SPHERE y curvas de luz, modelo de forma ADAM de Hanuš et al. 2020 (A&A 633, A65), modelo DAMIT 4393 (CC BY 4.0), usado con sus 2048 facetas completas.",
+        "pt-BR": "Imagens ESO VLT/SPHERE e curvas de luz, modelo de forma ADAM de Hanuš et al. 2020 (A&A 633, A65), modelo DAMIT 4393 (CC BY 4.0), usado com as suas 2048 facetas completas."
+      }
+    },
+    "description": {
+      "en": "The fifth largest body of the main belt, about 330 kilometres wide. It is almost round, like a small dwarf planet, and so light for its size that it must hold a lot of ice. Vincenzo Cerulli found it in 1910 at Teramo, in Italy, and gave it the Latin name of the town.",
+      "fr": "Le cinquième plus gros corps de la ceinture principale, large d’environ 330 kilomètres. Il est presque rond, comme une petite planète naine, et si léger pour sa taille qu’il doit contenir beaucoup de glace. Vincenzo Cerulli l’a trouvé en 1910 à Teramo, en Italie, et lui a donné le nom latin de la ville.",
+      "es": "El quinto cuerpo más grande del cinturón principal, de unos 330 kilómetros de ancho. Es casi redondo, como un pequeño planeta enano, y tan ligero para su tamaño que debe de contener mucho hielo. Vincenzo Cerulli lo halló en 1910 en Teramo, en Italia, y le dio el nombre latino de la ciudad.",
+      "pt-BR": "O quinto maior corpo do cinturão principal, com cerca de 330 quilômetros de largura. É quase redondo, como um pequeno planeta anão, e tão leve para o seu tamanho que deve conter muito gelo. Vincenzo Cerulli o encontrou em 1910 em Teramo, na Itália, e lhe deu o nome latino da cidade."
+    },
+    "wiki": {
+      "en": "https://en.wikipedia.org/wiki/704_Interamnia",
+      "fr": "https://fr.wikipedia.org/wiki/(704)_Interamnia",
+      "es": "https://es.wikipedia.org/wiki/(704)_Interamnia",
+      "pt-BR": "https://pt.wikipedia.org/wiki/704_Interamnia"
+    }
+  },
+  "facts": {
+    "radiusKm": {
+      "value": {
+        "$diameterKm": 332
+      },
+      "source": "damit",
+      "method": "derived",
+      "uncertainty": 3,
+      "detail": "volumetricRadiusFromDiameter",
+      "citation": "DAMIT 4393, Hanuš et al. (2020)"
+    },
+    "massKg": {
+      "value": 37900000000000000000,
+      "source": "hanus-2020-interamnia",
+      "method": "measured",
+      "uncertainty": 12800000000000000000
+    },
+    "gravity": {
+      "value": {
+        "$massKg": 37900000000000000000,
+        "$radiusKm": 166
+      },
+      "source": "hanus-2020-interamnia",
+      "method": "derived",
+      "detail": "gravityFromMass"
+    },
+    "meanTempC": {
+      "published": false,
+      "reason": {
+        "en": "The JPL Small-Body Database, the source of its other figures, publishes no temperature among its physical parameters.",
+        "fr": "La base des petits corps de JPL, d'où viennent ses autres chiffres, ne publie aucune température parmi ses paramètres physiques.",
+        "es": "La base de datos de cuerpos menores del JPL, de donde proceden sus demás cifras, no publica ninguna temperatura entre sus parámetros físicos.",
+        "pt-BR": "A base de pequenos corpos do JPL, de onde vêm os seus outros números, não publica nenhuma temperatura entre os seus parâmetros físicos."
+      }
+    },
+    "moonCount": {
+      "value": 0,
+      "source": "jpl-sbdb",
+      "method": "measured",
+      "asOf": "2026-12-30",
+      "detail": "confirmedSatellites"
+    },
+    "axialTilt": {
+      "value": 34.9,
+      "source": "damit",
+      "method": "derived",
+      "detail": "obliquityFromPole",
+      "citation": "DAMIT 4393, Hanuš et al. (2020)"
+    },
+    "rotationPeriod": {
+      "value": 8.712337,
+      "source": "damit",
+      "method": "measured",
+      "citation": "DAMIT 4393, Hanuš et al. (2020)"
+    }
+  },
+  "notes": {
+    "scaffold": "Fiche amorcée par scripts/small-body-scaffold.mjs depuis la SBDB et DAMIT. Éléments osculateurs JPL Horizons EXACTEMENT à cette époque (704;, CENTER=500@10).",
+    "fallbackColor": "Gris de l'albédo géométrique publié, plancher 0x48 pour rester visible. Ce n'est pas une mesure de couleur."
+  }
+}

@@ -81,6 +81,7 @@ const SOURCE_LABEL: Record<DiscoveryClaim['source'], string> = {
   'jpl-planets': 'JPL',
   'nasa-science': 'NASA Science',
   nasa: 'NASA',
+  esa: 'ESA',
 };
 
 /**

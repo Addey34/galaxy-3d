@@ -61,6 +61,9 @@ export const DISCOVERY_SOURCE_HOSTS: ReadonlySet<string> = new Set([
   'nssdc.gsfc.nasa.gov',
   'science.nasa.gov',
   'www.nasa.gov',
+  'cneos.jpl.nasa.gov',
+  'www.esa.int',
+  'sci.esa.int',
   'arxiv.org',
 ]);
 
