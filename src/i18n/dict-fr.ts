@@ -441,7 +441,7 @@ export const fr: Record<MessageKey, string> = {
   'surface.relief.filled':
     '{percent} % de la surface sans mesure, comblés par interpolation',
   'surface.relief.coverage':
-    '{measured} % de la surface mesurée, {edge} % interpolés sur {km} km au bord de la zone mesurée, {none} % sans mesure (surface de référence, aucun relief)',
+    '{measured} % de la surface mesurée, {edge} % interpolés sur {km} km au plus, au bord de la zone mesurée, {none} % sans mesure (surface de référence, aucun relief)',
   'surface.relief.here.none':
     'aucune mesure sous la visée : le sol dessiné est la surface de référence, pas une surface mesurée',
   'surface.relief.here.edge':

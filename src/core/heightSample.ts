@@ -53,6 +53,7 @@ export interface ReliefModel {
   elevationReference?: {
     kind: string;
     radiiKm: readonly [number, number, number];
+    relative?: boolean;
   } | null;
   /** Ondulation du géoïde ajoutée par le cuiseur (la Terre) : non retirée des hauteurs lues. */
   geoid?: { minimumMetres: number; maximumMetres: number } | null;
@@ -72,6 +73,8 @@ export interface VerticalReference {
   flattening: number;
   /** Écart du géoïde que le produit a ajouté et que la hauteur lue CONTIENT encore, ou `null`. */
   geoidUndulationM: { min: number; max: number } | null;
+  /** Altitudes RELATIVES (Europe) : rattachées à aucun niveau global, elles ne se comparent pas d'une aire à l'autre. */
+  relative?: boolean;
 }
 
 function allEqual(r: readonly number[]): boolean {
@@ -104,6 +107,7 @@ export function verticalReferenceOf(model: ReliefModel): VerticalReference {
       radiiKm: own,
       flattening: flatteningOf(own),
       geoidUndulationM: geoid,
+      ...(model.elevationReference?.relative ? { relative: true } : {}),
     };
   }
   const figure = model.figure.radiiKm;

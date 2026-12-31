@@ -1826,6 +1826,8 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Las alturas se cuentan sobre una esfera de referencia de radio {radius}, aquella respecto a la cual se publican los datos. No es un nivel del mar.',
   'measure.ref.ellipsoid':
     'Las alturas se cuentan sobre el elipsoide de referencia del cuerpo ({axes} km). No es ni un nivel del mar ni un geoide.',
+  'measure.ref.relative':
+    'La fuente no vincula estas alturas a ningún nivel global: cada zona de relieve se apoya en su propia mediana. Las alturas se comparan dentro de una misma zona, nunca entre dos.',
   'measure.ref.geoid':
     'Los datos también contienen la ondulación del geoide ({low} a {high}): al nivel del mar una altura lee ese valor, no cero.',
   'measure.cov.transition':

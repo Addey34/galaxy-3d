@@ -761,3 +761,47 @@ describe('les lieux, les tailles et les orbites', () => {
     says('apophis-2029', 4, 80);
   });
 });
+
+describe('« Europe : la glace de près » et « Io : des montagnes qui ne sont pas des volcans »', () => {
+  const place = (body: string, name: string) =>
+    (
+      JSON.parse(
+        readFileSync(resolve(`public/assets/gazetteer/${body}.json`), 'utf-8')
+      ) as { name: string; lat: number; lon: number; diameterKm: number }[]
+    ).find((n) => n.name === name)!;
+
+  it('les tailles dites sont celles des fiches et de l’UAI', () => {
+    expect(Math.round(2 * radiusKm('europa'))).toBe(3122);
+    says('europa-ice-up-close', 1, 3122);
+    expect(radiusKm('europa')).toBeLessThan(radiusKm('moon'));
+    expect(place('europa', 'Tyre').diameterKm).toBe(149);
+    says('europa-ice-up-close', 4, 149);
+    expect(place('io', 'Boosaule Montes').diameterKm).toBe(540);
+    says('io-mountains', 2, 540);
+    expect(radiusKm('io') / radiusKm('moon')).toBeLessThan(1.06);
+    expect(radiusKm('io')).toBeGreaterThan(radiusKm('moon'));
+  });
+
+  it('les deux cratères volcaniques voisins de Tohil Mons sont bien au nord-est, le petit puis le grand', () => {
+    const tohil = place('io', 'Tohil Mons');
+    const small = place('io', 'Radegast Patera');
+    const large = place('io', 'Tohil Patera');
+    for (const patera of [small, large]) {
+      expect(patera.lat).toBeGreaterThan(tohil.lat);
+      expect(patera.lon).toBeGreaterThan(tohil.lon);
+    }
+    expect(small.diameterKm).toBeLessThan(large.diameterKm / 3);
+  });
+
+  it('le relief mesuré couvre environ la moitié d’Io', () => {
+    const manifest = JSON.parse(
+      readFileSync(
+        resolve('public/assets/height-tiles/io/manifest.json'),
+        'utf-8'
+      )
+    ) as { coverage: { measurement?: { measuredFraction: number } }[] };
+    const fraction = manifest.coverage[0]!.measurement!.measuredFraction;
+    expect(fraction).toBeGreaterThan(0.45);
+    expect(fraction).toBeLessThan(0.55);
+  });
+});

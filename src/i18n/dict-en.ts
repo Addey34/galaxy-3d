@@ -461,7 +461,7 @@ export const en = {
   'surface.relief.filled':
     '{percent}% of the surface without measurement, filled by interpolation',
   'surface.relief.coverage':
-    '{measured}% of the surface measured, {edge}% interpolated over {km} km at the edge of the measured area, {none}% without measurement (reference surface, no relief)',
+    '{measured}% of the surface measured, {edge}% interpolated over up to {km} km at the edge of the measured area, {none}% without measurement (reference surface, no relief)',
   'surface.relief.here.none':
     'no measurement under the view: the ground drawn is the reference surface, not a measured surface',
   'surface.relief.here.edge':

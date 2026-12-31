@@ -1244,10 +1244,10 @@ function sourcesPage(input: SourcesInput, locale: DocLocale): DocPage {
                 const pct = (v: number, comma: boolean) =>
                   (v * 100).toFixed(1).replace('.', comma ? ',' : '.');
                 return L({
-                  en: `${pct(c.measured, false)}% of the surface measured, ${pct(c.edge, false)}% interpolated over ${c.transitionKm} km at the edge of the measured area, ${pct(c.none, false)}% without measurement (reference surface, no relief)`,
-                  fr: `${pct(c.measured, true)} % de la surface mesurée, ${pct(c.edge, true)} % interpolés sur ${c.transitionKm} km au bord de la zone mesurée, ${pct(c.none, true)} % sans mesure (surface de référence, aucun relief)`,
-                  es: `${pct(c.measured, true)} % de la superficie medida, ${pct(c.edge, true)} % interpolado en ${c.transitionKm} km al borde de la zona medida, ${pct(c.none, true)} % sin medición (superficie de referencia, sin relieve)`,
-                  'pt-BR': `${pct(c.measured, true)} % da superfície medida, ${pct(c.edge, true)} % interpolados em ${c.transitionKm} km na borda da área medida, ${pct(c.none, true)} % sem medição (superfície de referência, sem relevo)`,
+                  en: `${pct(c.measured, false)}% of the surface measured, ${pct(c.edge, false)}% interpolated over up to ${c.transitionKm} km at the edge of the measured area, ${pct(c.none, false)}% without measurement (reference surface, no relief)`,
+                  fr: `${pct(c.measured, true)} % de la surface mesurée, ${pct(c.edge, true)} % interpolés sur ${c.transitionKm} km au plus, au bord de la zone mesurée, ${pct(c.none, true)} % sans mesure (surface de référence, aucun relief)`,
+                  es: `${pct(c.measured, true)} % de la superficie medida, ${pct(c.edge, true)} % interpolado en un máximo de ${c.transitionKm} km al borde de la zona medida, ${pct(c.none, true)} % sin medición (superficie de referencia, sin relieve)`,
+                  'pt-BR': `${pct(c.measured, true)} % da superfície medida, ${pct(c.edge, true)} % interpolados em até ${c.transitionKm} km na borda da área medida, ${pct(c.none, true)} % sem medição (superfície de referência, sem relevo)`,
                 });
               })()}`
             : '') +

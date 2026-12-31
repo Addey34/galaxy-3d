@@ -952,6 +952,180 @@
           "fullExtent": true
         }
       ]
+    },
+    {
+      "id": "europa-galileo-local-dtms",
+      "body": "europa",
+      "$comment": "Lot 20. Cinq reliefs locaux d'Europe tirés de paires d'images de Galileo (USGS, CC0), rattachés au réseau de Bland et al. 2021. Altitudes RELATIVES, précision verticale publiée 36 à 100 m, détail réel de 2 à 3 points de la grille. Aucun modèle global : ailleurs, l'ellipsoïde.",
+      "output": "public/assets/height-tiles/europa",
+      "tiles": {
+        "origin": "https://galaxy-data.adrianguichard.dev",
+        "output": ".cache/galaxy-data",
+        "witnesses": {
+          "$comment": "Quelques tuiles copiées dans le dépôt, lues par les gardes.",
+          "output": "src/config/heightWitnesses",
+          "tiles": [
+            {
+              "level": 3,
+              "row": 0,
+              "column": 0,
+              "why": "pôle nord, aucune mesure"
+            },
+            {
+              "level": 7,
+              "row": 62,
+              "column": 254,
+              "why": "Cilix, cratère"
+            },
+            {
+              "level": 5,
+              "row": 20,
+              "column": 47,
+              "why": "Pwyll"
+            },
+            {
+              "level": 5,
+              "row": 23,
+              "column": 57,
+              "why": "Agenor Linea"
+            },
+            {
+              "level": 7,
+              "row": 38,
+              "column": 223,
+              "why": "Rhadamanthys"
+            },
+            {
+              "level": 9,
+              "row": 303,
+              "column": 975,
+              "why": "crêtes près de Yelland Linea"
+            },
+            {
+              "level": 3,
+              "row": 7,
+              "column": 0,
+              "why": "pôle sud, aucune mesure"
+            }
+          ]
+        }
+      },
+      "base": {
+        "level": 3,
+        "localDtms": {
+          "quantumMetres": 1,
+          "maskCellDeg": 5,
+          "maskFactor": 4,
+          "reference": {
+            "radiiKm": [
+              1562.6,
+              1560.3,
+              1559.5
+            ],
+            "source": "Ellipsoïde du noyau PCK de NAIF, celui que l'application dessine ; la source dit ses altitudes relatives et ne nomme aucune surface globale"
+          }
+        }
+      },
+      "areas": [
+        {
+          "id": "cilix",
+          "name": "Cilix",
+          "gazetteerFeatureId": 1216,
+          "centre": {
+            "latitudeDeg": 2.6,
+            "longitudeDeg": 178.1
+          },
+          "diameterKm": 15,
+          "levels": [
+            5,
+            6,
+            7
+          ],
+          "dtm": {
+            "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater.tif",
+            "sha256": "c85ea869ab415150f5280de15107d19279e6236376b38dd3a471af27cdad11d8",
+            "fadeKm": 8
+          }
+        },
+        {
+          "id": "pwyll",
+          "name": "Pwyll",
+          "gazetteerFeatureId": 4878,
+          "centre": {
+            "latitudeDeg": -25.2,
+            "longitudeDeg": 88.6
+          },
+          "diameterKm": 45,
+          "levels": [
+            5
+          ],
+          "dtm": {
+            "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater.tif",
+            "sha256": "20ca7a54d9906a4edaec8f12963b55b678b4711041be61ddca450771849b537c",
+            "fadeKm": 20
+          }
+        },
+        {
+          "id": "agenor-linea",
+          "name": "Agenor Linea",
+          "gazetteerFeatureId": 84,
+          "centre": {
+            "latitudeDeg": -43.8,
+            "longitudeDeg": 146.5
+          },
+          "diameterKm": 1496,
+          "levels": [
+            5
+          ],
+          "dtm": {
+            "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor.tif",
+            "sha256": "335c16fcb53c5e278f5660f3df5f42f58cd65d0ce78722c9a055ee2e7a053d62",
+            "fadeKm": 20
+          }
+        },
+        {
+          "id": "rhadamanthys-linea",
+          "name": "Rhadamanthys Linea",
+          "gazetteerFeatureId": 5012,
+          "centre": {
+            "latitudeDeg": 19.3,
+            "longitudeDeg": 159.5
+          },
+          "diameterKm": 1747,
+          "levels": [
+            5,
+            6,
+            7
+          ],
+          "dtm": {
+            "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys.tif",
+            "sha256": "846064aa32ac0323caf6245fed1f91e981f41aaa5330bb4b7d8991ca368c4251",
+            "fadeKm": 10
+          }
+        },
+        {
+          "id": "yelland-linea",
+          "name": "Yelland Linea",
+          "gazetteerFeatureId": 6651,
+          "centre": {
+            "latitudeDeg": -16.7,
+            "longitudeDeg": 164
+          },
+          "diameterKm": 186,
+          "levels": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "dtm": {
+            "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges.tif",
+            "sha256": "608ed235e9c62abff00fec2da68d4b6c74ddb3e0dfcac039d4a9d0bb74ce8f37",
+            "fadeKm": 4
+          }
+        }
+      ]
     }
   ]
 }

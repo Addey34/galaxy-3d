@@ -95,6 +95,8 @@ export interface HeightManifest {
   elevationReference?: {
     kind: string;
     radiiKm: readonly [number, number, number];
+    /** Altitudes rattachées à aucun niveau global : chaque aire est posée sur sa propre médiane (Europe). */
+    relative?: boolean;
   } | null;
   /** Ondulation du géoïde que le cuiseur a ajoutée aux hauteurs (la Terre), `null` ailleurs. */
   geoid?: { minimumMetres: number; maximumMetres: number } | null;
@@ -214,7 +216,11 @@ interface RawManifest {
   elevationMetres?: { minimum?: unknown; maximum?: unknown };
   figureFloorRatio?: unknown;
   figure?: { source?: unknown; renderRadiusKm?: unknown; radiiKm?: unknown };
-  elevationReference?: { kind?: unknown; radiiKm?: unknown };
+  elevationReference?: {
+    kind?: unknown;
+    radiiKm?: unknown;
+    relative?: unknown;
+  };
   geoid?: { minimumMetres?: unknown; maximumMetres?: unknown };
 }
 
@@ -428,6 +434,9 @@ export function parseHeightManifest(raw: unknown): HeightManifest {
             radiiKm: (data.elevationReference.radiiKm as unknown[]).map((r) =>
               number(r, 'demi-axe de référence', Number.MIN_VALUE)
             ) as unknown as [number, number, number],
+            ...(data.elevationReference.relative === true
+              ? { relative: true }
+              : {}),
           }
         : null,
     geoid:

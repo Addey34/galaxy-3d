@@ -62,12 +62,6 @@ export const RELIEF_GAPS: readonly ReliefGap[] = [
     reason: 'announced-never-released' as const,
     detail: `${SCHENK}, 25 a 45 % de la surface`,
   })),
-  {
-    body: 'europa',
-    reason: 'no-published-relief',
-    detail:
-      'aucun modele global ; l’USGS publie cinq reliefs locaux tires de paires d’images (Agenor, Cilix, Pwyll, Rhadamanthys, Yelland), pas encore cuits',
-  },
   ...['ganymede', 'callisto', 'umbriel', 'oberon'].map((body) => ({
     body,
     reason: 'no-published-relief' as const,

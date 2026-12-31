@@ -104,6 +104,7 @@ describe('le référentiel vertical de chaque relief livré', () => {
     'earth-etopo-2022-trek': 'ellipsoid',
     'enceladus-cassini-schenk-dem': 'ellipsoid',
     'io-galileo-voyager-stereo-dem': 'ellipsoid',
+    'europa-galileo-local-dtms': 'ellipsoid',
   };
 
   it('couvre tous les jeux déclarés, sans en oublier ni en inventer', () => {

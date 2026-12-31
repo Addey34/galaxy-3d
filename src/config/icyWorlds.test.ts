@@ -10,6 +10,7 @@ import {
 } from './surfaceHeights';
 import { decodeHeightTile, heightMetresAt } from '@/core/heightTile';
 import { coverageAt } from '@/core/heightCoverageMask';
+import { referenceRadiusKm } from '@/core/surfaceGeodesy';
 import { tileBounds } from '@/core/tilePyramid';
 
 /**
@@ -362,6 +363,50 @@ describe('Charon : relief mesuré sur une part du globe seulement (New Horizons,
       ])
     );
     expect(Math.max(...named.flatMap((e) => e.levels))).toBe(5);
+  });
+});
+
+describe('Europe : cinq reliefs locaux, relatifs, et rien ailleurs (USGS, Galileo)', () => {
+  const manifest = manifestOf('europa-galileo-local-dtms');
+  const { mask } = manifest.coverage.find((e) => e.measurement)!.measurement!;
+  const radii = [1562.6, 1560.3, 1559.5] as const;
+  const above = (v: { lat: number; lon: number; m: number }): number =>
+    v.m -
+    (referenceRadiusKm(
+      { latitudeDeg: v.lat, longitudeDeg: v.lon },
+      radii,
+      1560.8
+    ) -
+      1560.8) *
+      1000;
+
+  it('Cilix est un cratère : un fond, un rebord plus haut, à l’endroit publié et pas à son miroir', () => {
+    const points = vertices(manifest, { level: 7, row: 62, column: 254 });
+    const ring = (lat: number, lon: number, from: number, to: number) => {
+      const near = points.filter((v) => {
+        const d = distanceKm(1560.8, v, { lat, lon });
+        return d >= from && d <= to;
+      });
+      return near.reduce((sum, v) => sum + above(v), 0) / near.length;
+    };
+    expect(ring(2.6, 178.1, 8, 10) - ring(2.6, 178.1, 3, 5)).toBeGreaterThan(
+      100
+    );
+    expect(ring(2.6, 178.36, 8, 10) - ring(2.6, 178.36, 3, 5)).toBeLessThan(50);
+  });
+
+  it('le masque local voit une aire de treize kilomètres, le globe entier reste sans mesure', () => {
+    expect(coverageAt(mask, -16.83, 163.06)).toBe('measured');
+    expect(coverageAt(mask, 2.6, 178.1)).toBe('measured');
+    expect(coverageAt(mask, 2.6, 178.1 - 360)).toBe('measured');
+    expect(coverageAt(mask, 0, 0)).toBe('none');
+    expect(coverageAt(mask, 9, -87)).toBe('none');
+  });
+
+  it('dit que ses altitudes sont relatives, et pose le reste sur l’ellipsoïde', () => {
+    expect(manifest.elevationReference?.relative).toBe(true);
+    for (const v of vertices(manifest, { level: 3, row: 7, column: 0 }))
+      expect(Math.abs(above(v))).toBeLessThan(2);
   });
 });
 

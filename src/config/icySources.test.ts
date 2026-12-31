@@ -418,3 +418,29 @@ describe('le comblement et la transition vers « sans mesure »', () => {
     );
   });
 });
+
+describe('une aire locale (Europe, lot 20) : son masque voit ce qu’une cellule d’un degré ne voit pas', () => {
+  const grid = { factor: 2, pixelsPerDegree: 10, westDeg: 178, northDeg: 3 };
+
+  it('un bloc entièrement mesuré est mesuré, un bloc mêlé est un bord, un bloc vide est sans mesure', async () => {
+    const { buildLocalMask } = await load();
+    // Six colonnes, deux rangées : mesuré, puis un bloc mêlé, puis rien.
+    const state = Uint8Array.from([0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 2, 2]);
+    const mask = buildLocalMask(state, 6, 2, grid);
+    expect(mask).toMatchObject({
+      cellDeg: 0.2,
+      westDeg: 178,
+      northDeg: 3,
+      columns: 3,
+      rows: 1,
+    });
+    expect([...Buffer.from(mask.data, 'base64')]).toEqual([0b100100]);
+  });
+
+  it('un bloc de bord incomplet compte ses propres échantillons, pas des voisins absents', async () => {
+    const { buildLocalMask } = await load();
+    const mask = buildLocalMask(Uint8Array.from([2, 2, 0]), 3, 1, grid);
+    expect(mask.columns).toBe(2);
+    expect([...Buffer.from(mask.data, 'base64')]).toEqual([0b0010]);
+  });
+});

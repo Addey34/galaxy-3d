@@ -1,0 +1,218 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "europa-young-ice",
+  "title": {
+    "en": "Why has Europa so few craters?",
+    "fr": "Pourquoi Europe a-t-elle si peu de cratères ?",
+    "es": "¿Por qué Europa tiene tan pocos cráteres?",
+    "pt-BR": "Por que Europa tem tão poucas crateras?"
+  },
+  "summary": {
+    "en": "Pupils compare the ice of Europa with the ground of our Moon, almost the same size, and work out from the missing craters that one of the two surfaces is young.",
+    "fr": "Les élèves comparent la glace d’Europe au sol de notre Lune, de taille presque égale, et déduisent des cratères absents que l’une des deux surfaces est jeune.",
+    "es": "Los alumnos comparan el hielo de Europa con el suelo de nuestra Luna, de tamaño casi igual, y deducen de los cráteres que faltan que una de las dos superficies es joven.",
+    "pt-BR": "Os alunos comparam o gelo de Europa com o solo da nossa Lua, de tamanho quase igual, e deduzem pelas crateras ausentes que uma das duas superfícies é jovem."
+  },
+  "tour": "europa-ice-up-close",
+  "ages": {
+    "from": 10,
+    "to": 15
+  },
+  "durationMinutes": 40,
+  "difficulty": "medium",
+  "subjects": [
+    "astronomy",
+    "earthScience"
+  ],
+  "objectives": [
+    {
+      "en": "Use the number of craters to compare the ages of two surfaces.",
+      "fr": "Se servir du nombre de cratères pour comparer l’âge de deux surfaces.",
+      "es": "Usar el número de cráteres para comparar la edad de dos superficies.",
+      "pt-BR": "Usar o número de crateras para comparar a idade de duas superfícies."
+    },
+    {
+      "en": "Rule out an explanation with a figure: the size of the two moons.",
+      "fr": "Écarter une explication avec un chiffre : la taille des deux lunes.",
+      "es": "Descartar una explicación con una cifra: el tamaño de las dos lunas.",
+      "pt-BR": "Descartar uma explicação com um número: o tamanho das duas luas."
+    },
+    {
+      "en": "Tell which of two lines is older by looking at which one cuts the other.",
+      "fr": "Dire laquelle de deux lignes est la plus ancienne en regardant laquelle coupe l’autre.",
+      "es": "Decir cuál de dos líneas es más antigua mirando cuál corta a la otra.",
+      "pt-BR": "Dizer qual de duas linhas é mais antiga vendo qual corta a outra."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    }
+  ],
+  "values": {
+    "moonEuropa": {
+      "kind": "factRatio",
+      "fact": "radiusKm",
+      "outer": "moon",
+      "inner": "europa",
+      "decimals": 1
+    },
+    "moonEuropaMonth": {
+      "kind": "factRatio",
+      "fact": "orbitPeriodDays",
+      "outer": "moon",
+      "inner": "europa",
+      "decimals": 1
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "Counting craters",
+        "fr": "Compter les cratères",
+        "es": "Contar cráteres",
+        "pt-BR": "Contar crateras"
+      },
+      "teacher": {
+        "en": "Play the tour “Europa: the ice up close” with the link below, then let pupils fly to the Moon with the search box. Only a few strips of Europa were photographed from close up: ask pupils to compare the general views first, so that a blurred area is not mistaken for a smooth one.",
+        "fr": "Jouez la visite « Europe : la glace de près » avec le lien ci-dessous, puis laissez les élèves aller vers la Lune avec la recherche. Seules quelques bandes d’Europe ont été photographiées de près : faites d’abord comparer les vues générales, pour qu’une zone floue ne soit pas prise pour une zone lisse.",
+        "es": "Juega la visita «Europa: el hielo de cerca» con el enlace de abajo y deja luego que los alumnos vayan a la Luna con el buscador. Solo unas pocas franjas de Europa se fotografiaron de cerca: haz comparar primero las vistas generales, para que una zona borrosa no se tome por una lisa.",
+        "pt-BR": "Rode a visita “Europa: o gelo de perto” com o link abaixo e depois deixe os alunos irem até a Lua com a busca. Só algumas faixas de Europa foram fotografadas de perto: peça primeiro que comparem as vistas gerais, para que uma área borrada não seja tomada por uma área lisa."
+      },
+      "steps": [
+        {
+          "en": "Look at Europa as a whole for one minute and count the craters you are sure of.",
+          "fr": "Regardez Europe en entier pendant une minute et comptez les cratères dont vous êtes sûrs.",
+          "es": "Mira Europa entera durante un minuto y cuenta los cráteres de los que estás seguro.",
+          "pt-BR": "Olhe Europa inteira por um minuto e conte as crateras de que você tem certeza."
+        },
+        {
+          "en": "Do the same with the Moon.",
+          "fr": "Faites de même avec la Lune.",
+          "es": "Haz lo mismo con la Luna.",
+          "pt-BR": "Faça o mesmo com a Lua."
+        },
+        {
+          "en": "Open the card of each moon (the panel on the right) and note its radius.",
+          "fr": "Ouvrez la fiche de chaque lune (le panneau de droite) et notez son rayon.",
+          "es": "Abre la ficha de cada luna (el panel de la derecha) y anota su radio.",
+          "pt-BR": "Abra a ficha de cada lua (o painel à direita) e anote seu raio."
+        }
+      ],
+      "questions": [
+        {
+          "id": "size",
+          "prompt": {
+            "en": "Does Europa have fewer craters because it is much smaller than the Moon?",
+            "fr": "Europe a-t-elle moins de cratères parce qu’elle est bien plus petite que la Lune ?",
+            "es": "¿Tiene Europa menos cráteres porque es mucho más pequeña que la Luna?",
+            "pt-BR": "Europa tem menos crateras porque é muito menor que a Lua?"
+          },
+          "answer": {
+            "en": "No. The radius of the Moon is only about {moonEuropa} times that of Europa: the two are almost the same size.",
+            "fr": "Non. Le rayon de la Lune ne vaut qu’environ {moonEuropa} fois celui d’Europe : les deux ont presque la même taille.",
+            "es": "No. El radio de la Luna es solo unas {moonEuropa} veces el de Europa: las dos tienen casi el mismo tamaño.",
+            "pt-BR": "Não. O raio da Lua é só cerca de {moonEuropa} vezes o de Europa: as duas têm quase o mesmo tamanho."
+          },
+          "evidence": [
+            "moonEuropa"
+          ]
+        },
+        {
+          "id": "age",
+          "prompt": {
+            "en": "Then what does the lack of craters tell us?",
+            "fr": "Alors, que nous apprend ce manque de cratères ?",
+            "es": "Entonces, ¿qué nos dice esa falta de cráteres?",
+            "pt-BR": "Então, o que essa falta de crateras nos diz?"
+          },
+          "answer": {
+            "en": "Size does not explain it (a ratio of {moonEuropa}). The surface of Europa is young: the ice has been renewed and the old craters have disappeared. NASA gives it 40 to 90 million years at most, while the Moon has kept craters that are billions of years old.",
+            "fr": "La taille ne l’explique pas (un rapport de {moonEuropa}). La surface d’Europe est jeune : la glace s’est renouvelée et les vieux cratères ont disparu. La NASA lui donne 40 à 90 millions d’années au plus, alors que la Lune a gardé des cratères vieux de milliards d’années.",
+            "es": "El tamaño no lo explica (una razón de {moonEuropa}). La superficie de Europa es joven: el hielo se ha renovado y los cráteres antiguos han desaparecido. La NASA le da entre 40 y 90 millones de años como mucho, mientras que la Luna conserva cráteres de miles de millones de años.",
+            "pt-BR": "O tamanho não explica (uma razão de {moonEuropa}). A superfície de Europa é jovem: o gelo se renovou e as crateras antigas desapareceram. A NASA lhe dá de 40 a 90 milhões de anos no máximo, enquanto a Lua guardou crateras com bilhões de anos."
+          },
+          "evidence": [
+            "moonEuropa"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What keeps the ice moving?",
+        "fr": "Qu’est-ce qui fait bouger la glace ?",
+        "es": "¿Qué hace que se mueva el hielo?",
+        "pt-BR": "O que faz o gelo se mover?"
+      },
+      "teacher": {
+        "en": "At Agenor Linea, ask which is older, the bright band or the thin cracks across it: whatever is cut was there first. Then come to the cause. NASA explains that the rhythm of Io, Europa and Ganymede keeps their orbits slightly oval, so Jupiter squeezes and releases these moons again and again. The activity “The dance of Jupiter’s moons” deals with that rhythm.",
+        "fr": "À Agenor Linea, demandez ce qui est le plus ancien, la bande claire ou les fines fissures qui la traversent : ce qui est coupé était là avant. Venez ensuite à la cause. La NASA explique que le rythme d’Io, d’Europe et de Ganymède garde leurs orbites légèrement ovales, si bien que Jupiter serre et relâche ces lunes sans cesse. L’activité « La danse des lunes de Jupiter » traite de ce rythme.",
+        "es": "En Agenor Linea, pregunta qué es más antiguo, la banda clara o las finas grietas que la cruzan: lo que está cortado estaba antes. Pasa después a la causa. La NASA explica que el ritmo de Ío, Europa y Ganímedes mantiene sus órbitas ligeramente ovaladas, de modo que Júpiter aprieta y suelta estas lunas sin cesar. La actividad «La danza de las lunas de Júpiter» trata de ese ritmo.",
+        "pt-BR": "Em Agenor Linea, pergunte o que é mais antigo, a faixa clara ou as fissuras finas que a atravessam: o que está cortado já estava lá. Passe depois à causa. A NASA explica que o ritmo de Io, Europa e Ganimedes mantém suas órbitas levemente ovais, de modo que Júpiter aperta e solta essas luas sem parar. A atividade “A dança das luas de Júpiter” trata desse ritmo."
+      },
+      "steps": [
+        {
+          "en": "At Agenor Linea, find a thin crack that crosses the bright band, and say which came first.",
+          "fr": "À Agenor Linea, trouvez une fine fissure qui traverse la bande claire, et dites ce qui est arrivé en premier.",
+          "es": "En Agenor Linea, busca una grieta fina que cruce la banda clara y di qué llegó primero.",
+          "pt-BR": "Em Agenor Linea, ache uma fissura fina que atravesse a faixa clara e diga o que veio primeiro."
+        },
+        {
+          "en": "On the two cards, note the line “Orbit”: the time each moon takes to go round its planet.",
+          "fr": "Sur les deux fiches, notez la ligne « Orbite » : le temps que chaque lune met à faire le tour de sa planète.",
+          "es": "En las dos fichas, anota la línea «Órbita»: el tiempo que tarda cada luna en dar la vuelta a su planeta.",
+          "pt-BR": "Nas duas fichas, anote a linha “Órbita”: o tempo que cada lua leva para dar a volta em seu planeta."
+        }
+      ],
+      "questions": [
+        {
+          "id": "month",
+          "prompt": {
+            "en": "How many turns round Jupiter does Europa make while the Moon goes once round the Earth?",
+            "fr": "Combien de tours de Jupiter Europe fait-elle pendant que la Lune fait un tour de la Terre ?",
+            "es": "¿Cuántas vueltas da Europa a Júpiter mientras la Luna da una a la Tierra?",
+            "pt-BR": "Quantas voltas Europa dá em Júpiter enquanto a Lua dá uma na Terra?"
+          },
+          "answer": {
+            "en": "About {moonEuropaMonth}. Each time, the pull of Jupiter grows and shrinks a little, and the moon is squeezed and released.",
+            "fr": "Environ {moonEuropaMonth}. À chaque tour, l’attraction de Jupiter augmente puis diminue un peu, et la lune est serrée puis relâchée.",
+            "es": "Unas {moonEuropaMonth}. En cada vuelta, la atracción de Júpiter aumenta y disminuye un poco, y la luna se aprieta y se suelta.",
+            "pt-BR": "Cerca de {moonEuropaMonth}. A cada volta, a atração de Júpiter aumenta e diminui um pouco, e a lua é apertada e solta."
+          },
+          "evidence": [
+            "moonEuropaMonth"
+          ]
+        },
+        {
+          "id": "ocean",
+          "level": "advanced",
+          "prompt": {
+            "en": "What can this do to the inside of Europa?",
+            "fr": "Quel effet cela peut-il avoir à l’intérieur d’Europe ?",
+            "es": "¿Qué efecto puede tener esto en el interior de Europa?",
+            "pt-BR": "Que efeito isso pode ter no interior de Europa?"
+          },
+          "answer": {
+            "en": "Being squeezed {moonEuropaMonth} times a month makes heat, as when a piece of metal is bent again and again. That heat can keep water liquid under the ice. The ocean has not been seen: it is deduced from several clues, and the Europa Clipper probe will look for more.",
+            "fr": "Être serrée {moonEuropaMonth} fois par mois produit de la chaleur, comme un morceau de métal qu’on plie sans arrêt. Cette chaleur peut garder de l’eau liquide sous la glace. L’océan n’a pas été vu : il est déduit de plusieurs indices, et la sonde Europa Clipper en cherchera d’autres.",
+            "es": "Ser apretada {moonEuropaMonth} veces al mes produce calor, como un trozo de metal que se dobla una y otra vez. Ese calor puede mantener agua líquida bajo el hielo. El océano no se ha visto: se deduce de varios indicios, y la sonda Europa Clipper buscará más.",
+            "pt-BR": "Ser apertada {moonEuropaMonth} vezes por mês produz calor, como um pedaço de metal dobrado sem parar. Esse calor pode manter água líquida sob o gelo. O oceano não foi visto: ele é deduzido de vários indícios, e a sonda Europa Clipper vai procurar outros."
+          },
+          "evidence": [
+            "moonEuropaMonth"
+          ]
+        }
+      ]
+    }
+  ]
+}
