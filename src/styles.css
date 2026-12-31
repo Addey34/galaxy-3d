@@ -4291,6 +4291,9 @@ body.is-capturing #loader {
   padding: 0;
   list-style: none;
 }
+.bi-cities-sky {
+  margin: var(--sp-2) 0;
+}
 .bi-notable-place {
   min-height: 2.5rem;
   padding: 0 var(--sp-3);

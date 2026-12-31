@@ -1,0 +1,44 @@
+/* « Le ciel d'un lieu » (lot 37) : la vue, l'heure, et ce qui est levé. */
+.lab-sky-canvas {
+  display: block;
+  width: 100%;
+  margin-top: var(--sp-3);
+  height: clamp(260px, 46vh, 460px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: #05070d;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.lab-sky-canvas:active {
+  cursor: grabbing;
+}
+.lab-sky-now {
+  margin: var(--sp-2) 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.lab-sky-jumps {
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+.lab-sky .lab-control[hidden] {
+  display: none;
+}
+.lab-sky .lab-select {
+  width: 100%;
+}
+.lab-sky-sun p {
+  margin: var(--sp-1) 0;
+  font-size: 0.88rem;
+}
+.lab-sky-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+.lab-sky-list li {
+  padding: var(--sp-1) 0;
+  border-bottom: 1px solid var(--hairline);
+}

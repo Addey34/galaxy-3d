@@ -658,6 +658,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
       'les commandes des couches du ciel (lot 36) : ce que font les cases et les boutons de `ui/skyLayerToggles`, importées au premier geste sur l’un d’eux ou par une adresse `view=`.',
   },
   {
+    chunk: 'labSkyView',
+    reason:
+      'l’expérience « Le ciel d’un lieu » du laboratoire (lot 37), importée par `ui/labExperiments` à l’ouverture de son onglet ou depuis le bouton d’un lieu.',
+  },
+  {
     chunk: 'frontierLayer',
     reason:
       'les frontières du Système solaire (lot 36) : points de Lagrange, bulle du vent solaire et nuage d’Oort peints en 2D, et leur carte, importées par `ui/frontierToggle` à la première activation de la case ou par une visite, éteintes au démarrage.',
@@ -921,6 +926,11 @@ export const NON_BOOT_CHUNKS: readonly BootDynamicChunk[] = [
     chunk: 'paletteSearch',
     reason:
       "la recherche typée de la palette (lot 47 : lieux, missions, instruments, survols) n'est importée qu'à la première frappe d'au moins deux caractères ; son index (77 ko gzip) est un fichier servi, demandé au même moment.",
+  },
+  {
+    chunk: 'notablePlaces',
+    reason:
+      'les lieux remarquables (`config/notablePlaces.json`), partagés depuis le lot 37 par la fiche (`cardBlocks`) et « Le ciel d’un lieu » (`labSkyView`), tous deux hors démarrage.',
   },
   {
     chunk: 'landingSites',

@@ -52,8 +52,8 @@ export function setupCardBlocks(
   setupLifespanBlock(api, bodyInfo);
   setupDiscoveryBlock(api, bodyInfo);
   setupAtmosphereBlock(api, bodyInfo);
-  setupCitiesBlock(api, bodyInfo);
-  setupNotablePlacesBlock(api, bodyInfo);
+  setupCitiesBlock(api, bodyInfo, observation);
+  setupNotablePlacesBlock(api, bodyInfo, observation);
   setupRingBlock(api, bodyInfo);
   setupSunSpotsBlock(api, bodyInfo);
   setupCometTailsBlock(api, bodyInfo);

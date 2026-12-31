@@ -2042,6 +2042,71 @@ export const cardEs: Record<CardMessageKey, string> = {
     'Distancia {distance}, diferencia de altitud {delta}.',
   'measure.announce.cleared': 'Medición borrada.',
   // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.sky': 'El cielo de un lugar',
+  'lab.exp.sky.blurb':
+    'Póngase en el suelo de un mundo y mire hacia arriba: qué hay en el cielo, dónde, y cuándo sale el Sol.',
+  'lab.sky.intro':
+    'Elija un mundo y un lugar, y arrastre la vista para girar la cabeza. Todo está en su lugar real y a su tamaño real.',
+  'lab.sky.world': 'Mundo',
+  'lab.sky.place': 'Lugar',
+  'lab.sky.custom': 'Otro lugar…',
+  'lab.sky.lat': 'Latitud',
+  'lab.sky.lon': 'Longitud',
+  'lab.sky.time': 'Hora, a lo largo de un día del lugar',
+  'lab.sky.now': 'Fecha de la escena',
+  'lab.sky.toRise': 'Salida del Sol',
+  'lab.sky.toSet': 'Puesta del Sol',
+  'lab.sky.at':
+    '{time}. Hora solar del lugar: {hour}:{minute}, mediodía cuando el Sol está más alto.',
+  'lab.sky.direction': 'Mira hacia el {wind}',
+  'lab.sky.height': 'Mirar hacia arriba: {deg}',
+  'lab.sky.rise': 'Salida del Sol:',
+  'lab.sky.set': 'Puesta del Sol:',
+  'lab.sky.sunAt': '{time}, hacia el {wind}',
+  'lab.sky.noRise': 'El Sol no sale en todo este día: es la noche polar.',
+  'lab.sky.noSet': 'El Sol no se pone en todo este día: es el día polar.',
+  'lab.sky.dayHours': 'De un mediodía al siguiente: {v} horas.',
+  'lab.sky.dayDays': 'De un mediodía al siguiente: {v} días terrestres.',
+  'lab.sky.up': 'Sobre el horizonte',
+  'lab.sky.down': 'Bajo el horizonte',
+  'lab.sky.none': 'Solo las estrellas.',
+  'lab.sky.where': 'a {deg} de altura, hacia el {wind}',
+  'lab.sky.moons': '{v} veces la anchura de nuestra Luna llena',
+  'lab.sky.drowned': 'invisible de día',
+  'lab.sky.chart': 'El cielo hacia el {wind}. Sobre el horizonte: {list}.',
+  'lab.sky.air.none':
+    'Casi no hay aire aquí: el cielo es negro incluso a pleno día.',
+  'lab.sky.air.clear':
+    'De día, el aire iluminado por el Sol oculta las estrellas.',
+  'lab.sky.air.dust':
+    'De día, el polvo del aire vuelve el cielo ocre y oculta las estrellas.',
+  'lab.sky.air.veiled':
+    'Desde este suelo, la bruma o las nubes lo ocultan todo: nunca se verían estos astros. La vista muestra el cielo sin ellas.',
+  'lab.sky.assume1':
+    'El suelo se supone llano y desnudo: sin colinas, bordes de cráter ni edificios.',
+  'lab.sky.assume2':
+    'El Sol sale cuando su borde superior cruza el horizonte. En la Tierra, el aire lo eleva y se aplica la regla habitual de los almanaques; en los demás mundos no se cuenta este efecto.',
+  'lab.sky.assume3':
+    'Los discos tienen su anchura real. Las estrellas y los planetas lejanos son puntos: se dibujan más grandes para poder verlos. Los anillos de Saturno no se dibujan.',
+  'lab.sky.assume4':
+    'Solo se cita lo que se podría ver a simple vista. El brillo se calcula a partir de la parte de luz que refleja cada mundo.',
+  'lab.sky.here': 'Ver el cielo desde aquí',
+  'lab.sky.wind.n': 'norte',
+  'lab.sky.wind.ne': 'noreste',
+  'lab.sky.wind.e': 'este',
+  'lab.sky.wind.se': 'sureste',
+  'lab.sky.wind.s': 'sur',
+  'lab.sky.wind.sw': 'suroeste',
+  'lab.sky.wind.w': 'oeste',
+  'lab.sky.wind.nw': 'noroeste',
+  'lab.sky.short.n': 'N',
+  'lab.sky.short.ne': 'NE',
+  'lab.sky.short.e': 'E',
+  'lab.sky.short.se': 'SE',
+  'lab.sky.short.s': 'S',
+  'lab.sky.short.sw': 'SO',
+  'lab.sky.short.w': 'O',
+  'lab.sky.short.nw': 'NO',
   'lab.exp.atmosphere': 'Perfiles atmosféricos',
   'lab.exp.atmosphere.blurb':
     'Siga la presión y la temperatura medidas por la sonda Galileo en Júpiter y por la sonda Huygens en Titán, una muestra publicada tras otra, y compare después las dos a igual presión.',

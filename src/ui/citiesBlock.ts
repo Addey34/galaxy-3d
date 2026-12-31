@@ -14,12 +14,14 @@ import {
   type BuildingSetIndex,
   type BuildingSetIndexEntry,
 } from '@/config/buildingSets';
+import { cityZone } from '@/config/groundSky';
 import { EARTH_NAMES_BODY } from '@/core/earthNames';
 import { intlLocale, onLocaleChange, t } from '@/i18n';
 import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import { getAnnouncer } from './announcer';
 import { waitForMorning } from './placeDaylight';
+import type { ObservationActions } from './observationAccess';
 import { requestPlaceDive } from './placeDive';
 
 /**
@@ -48,7 +50,8 @@ export const cityNameKey = (id: string): string => `bi.cities.name.${id}`;
 
 export function setupCitiesBlock(
   api: PublicAPI,
-  bodyInfo: BodyInfoPanel
+  bodyInfo: BodyInfoPanel,
+  observation: Pick<ObservationActions, 'openLab'>
 ): void {
   const panel = document.getElementById('body-info');
   const block = panel?.querySelector<HTMLDetailsElement>('.bi-cities');
@@ -77,13 +80,34 @@ export function setupCitiesBlock(
   const nightNote = document.createElement('div');
   nightNote.className = 'bi-cities-night';
   nightNote.hidden = true;
-  hint.after(nightNote);
+  // « Le ciel d'ici » (lot 37) : la même ville, vue du sol, dans le laboratoire.
+  const skyButton = document.createElement('button');
+  skyButton.type = 'button';
+  skyButton.className = 'bi-notable-place bi-cities-sky';
+  skyButton.hidden = true;
+  skyButton.addEventListener('click', () => {
+    if (!chosen) return;
+    observation.openLab({
+      experiment: 'sky',
+      place: {
+        body: EARTH_NAMES_BODY,
+        name: t(cityNameKey(chosen.id)),
+        lat: chosen.lat,
+        lon: chosen.lon,
+        zone: cityZone(chosen.id),
+      },
+    });
+  });
+  hint.after(nightNote, skyButton);
   const cityWait = (): number | null =>
     chosen ? waitForMorning(api, EARTH_NAMES_BODY, chosen.lat, chosen.lon) : 0;
   let morningAsked = false;
   const renderNight = (): void => {
     const wait = cityWait();
     nightNote.hidden = wait === 0;
+    skyButton.hidden = !chosen;
+    if (chosen)
+      skyButton.textContent = `${t(cityNameKey(chosen.id))}. ${t('lab.sky.here')}`;
     nightNote.replaceChildren();
     if (!chosen || wait === 0) return;
     const note = document.createElement('p');

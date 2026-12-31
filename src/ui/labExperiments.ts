@@ -24,7 +24,7 @@ import type { CelestialBodyConfig } from '@/types';
 import type { LabExperimentModule } from './labShared';
 
 export type ExperimentId =
-  'gravity' | 'scale' | 'orbit' | 'light' | 'energy' | 'atmosphere';
+  'gravity' | 'scale' | 'orbit' | 'light' | 'energy' | 'atmosphere' | 'sky';
 
 export interface PickerSpec {
   readonly min: number;
@@ -106,6 +106,15 @@ export const EXPERIMENTS: readonly ExperimentDef[] = [
     picker: null,
     fixedWorlds: ATMOSPHERE_WORLDS,
     load: () => import('./labAtmosphereView'),
+  },
+  {
+    // Son propre choix de monde et de lieu : l'expérience dit elle-même quel monde elle montre (`LabInstance.worlds`).
+    id: 'sky',
+    titleKey: 'lab.exp.sky',
+    blurbKey: 'lab.exp.sky.blurb',
+    picker: null,
+    fixedWorlds: ['earth', 'moon', 'mars'],
+    load: () => import('./labSkyView'),
   },
 ];
 

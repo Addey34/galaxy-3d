@@ -14,6 +14,7 @@ import { intlLocale, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { localizedOrKey } from '@/i18n/localizedOrKey';
 import type { CelestialBodyConfig } from '@/types';
+import type { SkyPlace } from './labSkyView';
 
 export const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -25,6 +26,8 @@ export interface LabContext {
     'simulationDate' | 'heliocentricAU' | 'positionSourceOf'
   >;
   config(name: string): CelestialBodyConfig | undefined;
+  /** Le lieu demandé par une fiche (« Le ciel d'ici ») ; lu au montage de l'expérience du ciel. */
+  readonly place?: SkyPlace;
   /** Le parent d'un satellite du catalogue, ou `null`. */
   parentOf(name: string): string | null;
   /** La sélection partagée de l'application (`planetNav.selectBody`) : ferme le laboratoire. */

@@ -39,12 +39,15 @@ import {
   type LabContext,
   type LabInstance,
 } from './labShared';
+import type { SkyPlace } from './labSkyView';
 import type { OverlayCoordinator } from './overlayCoordinator';
 
 export interface LabRequest {
   experiment?: ExperimentId;
   /** Un monde à mettre dans la comparaison (depuis sa fiche). */
   body?: string;
+  /** Un lieu de ce monde, pour l'expérience du ciel. */
+  place?: SkyPlace;
 }
 
 export interface LabPanel {
@@ -67,7 +70,11 @@ export function setupLab(deps: LabDeps): LabPanel {
     () => new Map(allBodies(CELESTIAL_CONFIG).map((b) => [b.name, b]))
   );
 
+  let place: SkyPlace | undefined;
   const ctx: LabContext = {
+    get place() {
+      return place;
+    },
     om,
     config: (name) => catalogue().get(name)?.config,
     parentOf: (name) => catalogue().get(name)?.parentName ?? null,
@@ -309,6 +316,7 @@ export function setupLab(deps: LabDeps): LabPanel {
       const next = [request.body, ...bodies.filter((n) => n !== request.body)];
       bodies = next;
     }
+    place = request.place;
     const wanted = request.experiment ?? current;
     coordinator.requestOpen('lab');
     opened = true;

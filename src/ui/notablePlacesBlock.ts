@@ -25,6 +25,9 @@ import {
   type LandingSite,
 } from '@/config/landingSites';
 import notablePlaces from '@/config/notablePlaces.json';
+import { CELESTIAL_CONFIG } from '@/config/bodies';
+import { flattenBodies } from '@/config/catalog';
+import { hasGroundSky } from '@/config/groundSky';
 import { loadFormations } from '@/config/placeObservations';
 import { formatIsoDay } from '@/core/dateText';
 import type { NamedFeature } from '@/core/gazetteer';
@@ -33,6 +36,7 @@ import type { PublicAPI } from '@/SolarSystemApp';
 import type { BodyInfoPanel } from './bodyInfo';
 import { getAnnouncer } from './announcer';
 import { waitForMorning } from './placeDaylight';
+import type { ObservationActions } from './observationAccess';
 import { requestPlaceDive } from './placeDive';
 
 export interface NotablePlace {
@@ -58,7 +62,8 @@ const OPEN_UP_TO = 8;
 
 export function setupNotablePlacesBlock(
   api: PublicAPI,
-  bodyInfo: BodyInfoPanel
+  bodyInfo: BodyInfoPanel,
+  observation: Pick<ObservationActions, 'openLab'>
 ): void {
   const panel = document.getElementById('body-info');
   const block = panel?.querySelector<HTMLDetailsElement>('.bi-notable');
@@ -105,6 +110,7 @@ export function setupNotablePlacesBlock(
     if (!chosen || !names) return;
     night = nightState();
     renderChosen();
+    renderSky();
     if (night === 'day') return;
     const note = document.createElement('p');
     note.className = 'bi-notable-night';
@@ -125,6 +131,26 @@ export function setupNotablePlacesBlock(
       om.jumpToDate(new Date(om.simulationDate.getTime() + wait * 86_400_000));
     });
     note.after(button);
+  };
+
+  /** « Le ciel d'ici » : le même lieu dans l'expérience du laboratoire (lot 37). */
+  const renderSky = (): void => {
+    const feature = names?.find((f) => f.name === chosen?.name);
+    const config = flattenBodies(CELESTIAL_CONFIG).get(chosen?.body ?? '');
+    if (!feature || !chosen || !config) return;
+    const { body } = chosen;
+    if (!hasGroundSky(body, config)) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bi-notable-place bi-notable-sky';
+    button.textContent = t('lab.sky.here');
+    button.addEventListener('click', () =>
+      observation.openLab({
+        experiment: 'sky',
+        place: { body, name: feature.name, ...pointOf(body, feature) },
+      })
+    );
+    detail.append(button);
   };
 
   const plunge = (): boolean => {

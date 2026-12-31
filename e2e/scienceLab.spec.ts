@@ -95,7 +95,7 @@ test('ouvre la gravité, compare des mondes, laisse la scène intacte et se ferm
   ).toBeGreaterThan(0);
   const panel = page.locator(PANEL);
   await expect(page.locator(TRIGGER)).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel.getByRole('tab')).toHaveCount(6);
+  await expect(panel.getByRole('tab')).toHaveCount(7);
   await expect(panel.getByRole('tab', { name: 'Gravity' })).toHaveAttribute(
     'aria-selected',
     'true'

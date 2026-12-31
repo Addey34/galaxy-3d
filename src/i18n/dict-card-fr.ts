@@ -2043,6 +2043,73 @@ export const cardFr: Record<CardMessageKey, string> = {
     'Distance {distance}, différence d’altitude {delta}.',
   'measure.announce.cleared': 'Mesure effacée.',
   // ── l'explorateur de profils atmosphériques (GAL-ATMOSPHERE-SCIENCE-002) ──
+  'lab.exp.sky': 'Le ciel d’un lieu',
+  'lab.exp.sky.blurb':
+    'Tenez-vous au sol d’un monde et levez les yeux : ce qu’il y a dans le ciel, où, et quand le Soleil se lève.',
+  'lab.sky.intro':
+    'Choisissez un monde et un lieu, puis faites glisser la vue pour tourner la tête. Tout est à sa vraie place et à sa vraie taille.',
+  'lab.sky.world': 'Monde',
+  'lab.sky.place': 'Lieu',
+  'lab.sky.custom': 'Un autre endroit…',
+  'lab.sky.lat': 'Latitude',
+  'lab.sky.lon': 'Longitude',
+  'lab.sky.time': 'Heure, sur une journée du lieu',
+  'lab.sky.now': 'Date de la scène',
+  'lab.sky.toRise': 'Lever du Soleil',
+  'lab.sky.toSet': 'Coucher du Soleil',
+  'lab.sky.at':
+    '{time}. Heure solaire du lieu : {hour} h {minute}, midi quand le Soleil est au plus haut.',
+  'lab.sky.direction': 'Vous regardez vers {wind}',
+  'lab.sky.height': 'Lever les yeux : {deg}',
+  'lab.sky.rise': 'Lever du Soleil :',
+  'lab.sky.set': 'Coucher du Soleil :',
+  'lab.sky.sunAt': '{time}, vers {wind}',
+  'lab.sky.noRise':
+    'Le Soleil ne se lève pas de toute cette journée : c’est la nuit polaire.',
+  'lab.sky.noSet':
+    'Le Soleil ne se couche pas de toute cette journée : c’est le jour polaire.',
+  'lab.sky.dayHours': 'D’un midi au suivant : {v} heures.',
+  'lab.sky.dayDays': 'D’un midi au suivant : {v} jours terrestres.',
+  'lab.sky.up': 'Au-dessus de l’horizon',
+  'lab.sky.down': 'Sous l’horizon',
+  'lab.sky.none': 'Seulement les étoiles.',
+  'lab.sky.where': 'à {deg} de haut, vers {wind}',
+  'lab.sky.moons': '{v} fois plus large que notre pleine Lune',
+  'lab.sky.drowned': 'invisible en plein jour',
+  'lab.sky.chart': 'Le ciel vers {wind}. Au-dessus de l’horizon : {list}.',
+  'lab.sky.air.none':
+    'Presque pas d’air ici : le ciel est noir même en plein jour.',
+  'lab.sky.air.clear':
+    'Le jour, l’air éclairé par le Soleil cache les étoiles.',
+  'lab.sky.air.dust':
+    'Le jour, la poussière de l’air rend le ciel ocre et cache les étoiles.',
+  'lab.sky.air.veiled':
+    'Depuis ce sol, la brume ou les nuages cachent tout : on ne verrait jamais ces astres. La vue montre le ciel sans eux.',
+  'lab.sky.assume1':
+    'Le sol est supposé plat et nu : ni colline, ni bord de cratère, ni immeuble.',
+  'lab.sky.assume2':
+    'Le Soleil se lève quand son bord supérieur passe l’horizon. Sur la Terre, l’air le relève, et la règle habituelle des almanachs est appliquée ; ailleurs, cet effet n’est pas compté.',
+  'lab.sky.assume3':
+    'Les disques ont leur vraie largeur. Les étoiles et les planètes lointaines sont des points : ils sont grossis pour être visibles. Les anneaux de Saturne ne sont pas dessinés.',
+  'lab.sky.assume4':
+    'Seul ce que l’œil nu pourrait voir est cité. L’éclat est calculé d’après la part de lumière que renvoie chaque monde.',
+  'lab.sky.here': 'Voir le ciel d’ici',
+  'lab.sky.wind.n': 'le nord',
+  'lab.sky.wind.ne': 'le nord-est',
+  'lab.sky.wind.e': 'l’est',
+  'lab.sky.wind.se': 'le sud-est',
+  'lab.sky.wind.s': 'le sud',
+  'lab.sky.wind.sw': 'le sud-ouest',
+  'lab.sky.wind.w': 'l’ouest',
+  'lab.sky.wind.nw': 'le nord-ouest',
+  'lab.sky.short.n': 'N',
+  'lab.sky.short.ne': 'NE',
+  'lab.sky.short.e': 'E',
+  'lab.sky.short.se': 'SE',
+  'lab.sky.short.s': 'S',
+  'lab.sky.short.sw': 'SO',
+  'lab.sky.short.w': 'O',
+  'lab.sky.short.nw': 'NO',
   'lab.exp.atmosphere': 'Profils atmosphériques',
   'lab.exp.atmosphere.blurb':
     'Suivez la pression et la température mesurées par la sonde Galileo dans Jupiter et par la sonde Huygens dans Titan, un échantillon publié après l’autre, puis comparez les deux à pression égale.',
