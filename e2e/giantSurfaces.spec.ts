@@ -23,7 +23,7 @@ async function openCard(
 ): Promise<string[]> {
   const textures: string[] = [];
   page.on('request', (r) => {
-    if (/\/textures\/(jupiter|saturn)\/.*surface/.test(r.url()))
+    if (r.url().includes(`/textures/${body}/${body}_surface`))
       textures.push(r.url().split('/').pop()!);
   });
   await page.addInitScript((l) => localStorage.setItem('ssv-locale', l), lang);
