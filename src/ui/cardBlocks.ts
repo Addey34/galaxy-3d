@@ -27,6 +27,7 @@ import { setupLabBlock } from './labBlock';
 import { setupLifespanBlock } from './lifespanBlock';
 import { setupMissionJournalBlock } from './missionJournalBlock';
 import { setupMissionsBlock } from './missionsBlock';
+import { setupMoonShadowsBlock } from './moonShadowsBlock';
 import { setupNotablePlacesBlock } from './notablePlacesBlock';
 import type { ObservationActions } from './observationAccess';
 import { setupObservationBlock } from './observationBlock';
@@ -55,6 +56,7 @@ export function setupCardBlocks(
   setupRingBlock(api, bodyInfo);
   setupSunSpotsBlock(api, bodyInfo);
   setupCometTailsBlock(api, bodyInfo);
+  setupMoonShadowsBlock(api, bodyInfo);
   setupMissionsBlock(api, bodyInfo);
   setupInstrumentsBlock(api, bodyInfo);
   setupCraftBlock(api, bodyInfo, openCraft, approachCraft);

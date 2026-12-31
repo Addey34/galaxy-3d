@@ -351,6 +351,13 @@ export class AnimationSystem {
       for (let j = 0; j < entries.length; j++) {
         if (j === i) continue;
         if (entries[j][0] === 'sun') continue;
+        // Une lune plus petite que sa planète ne peut pas l'éteindre ENTIÈRE : Io passant devant le Soleil assombrissait tout
+        // Jupiter. Son ombre est une tache, dessinée par fragment (`components/celestial/moonShadows`).
+        if (
+          this._lightingSnapshot[j].radius <
+          0.6 * this._lightingSnapshot[i].radius
+        )
+          continue;
         this._occluderList.push(this._lightingSnapshot[j]);
       }
 

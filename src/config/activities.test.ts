@@ -570,6 +570,19 @@ describe('les sept fiches du lot 31 : ce que le corrigé affirme', () => {
     expect(captions('moon-phases')).toContain('29 jours et demi');
   });
 
+  it('la lumière de Jupiter : quatorze minutes de plus en juillet qu’en février 2027', () => {
+    const fr = read('light-has-a-speed');
+    expect(fr('nearMinutes')).toBe('36');
+    expect(fr('farMinutes')).toBe('50');
+    expect(fr('late')).toBe('14');
+    const speed =
+      (Number(fr('more')) * 1e6) / Number(fr('lateSeconds').replace(' ', ''));
+    expect(Math.abs(speed - 299_792)).toBeLessThan(1500);
+    expect(fr('across')).toContain('17 min');
+    // La visite annonce le retard du jour qu'elle montre.
+    expect(captions('moon-shadows')).toContain('36 minutes');
+  });
+
   it('Mars recule autour de l’opposition que la visite montre', () => {
     const fr = read('mars-backwards');
     expect(fr('start')).toContain('10 janvier');

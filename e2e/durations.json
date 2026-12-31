@@ -135,6 +135,7 @@
     "e2e/subsolar.spec.ts": 94,
     "e2e/sunSpots.spec.ts": 60,
     "e2e/cometTails.spec.ts": 60,
+    "e2e/moonShadows.spec.ts": 60,
     "e2e/surfaceApproach.spec.ts": 36,
     "e2e/surfaceEditions.spec.ts": 176,
     "e2e/surfaceImagery.spec.ts": 765,

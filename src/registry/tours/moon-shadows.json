@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "moon-shadows",
+  "title": {
+    "en": "The shadows of the moons",
+    "fr": "Les ombres des lunes",
+    "es": "Las sombras de las lunas",
+    "pt-BR": "As sombras das luas"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2015-01-24T06:05:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "callisto",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "24 January 2015. Three moons pass in front of the Sun at the same time, and three round shadows fall on Jupiter: those of Io, Europa and Callisto. The Hubble telescope photographed them. Io’s and Europa’s are the crisper ones: these moons are closer to the planet.",
+        "fr": "24 janvier 2015. Trois lunes passent devant le Soleil en même temps, et trois ombres rondes tombent sur Jupiter : celles de Io, d’Europe et de Callisto. Le télescope Hubble les a photographiées. Celles de Io et d’Europe sont les plus nettes : ces lunes sont plus près de la planète.",
+        "es": "24 de enero de 2015. Tres lunas pasan delante del Sol al mismo tiempo, y tres sombras redondas caen sobre Júpiter: las de Ío, Europa y Calisto. El telescopio Hubble las fotografió. Las de Ío y Europa son las más nítidas: esas lunas están más cerca del planeta.",
+        "pt-BR": "24 de janeiro de 2015. Três luas passam diante do Sol ao mesmo tempo, e três sombras redondas caem sobre Júpiter: as de Io, Europa e Calisto. O telescópio Hubble as fotografou. As de Io e Europa são as mais nítidas: essas luas estão mais perto do planeta."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 600
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Time now runs at ten minutes per second, and each shadow glides along with its moon. In the middle of the spot the Sun is completely hidden: for the clouds below, this is a total eclipse. Seen from there, Io looks six times wider than the Sun.",
+        "fr": "Le temps avance maintenant de dix minutes par seconde, et chaque ombre glisse avec sa lune. Au milieu de la tache, le Soleil est entièrement caché : pour les nuages en dessous, c’est une éclipse totale. Vue de là, Io paraît six fois plus large que le Soleil.",
+        "es": "El tiempo avanza ahora diez minutos por segundo, y cada sombra se desliza con su luna. En el centro de la mancha, el Sol está totalmente oculto: para las nubes de abajo, es un eclipse total. Vista desde allí, Ío parece seis veces más ancha que el Sol.",
+        "pt-BR": "O tempo avança agora dez minutos por segundo, e cada sombra desliza com a sua lua. No meio da mancha, o Sol fica totalmente escondido: para as nuvens abaixo, é um eclipse total. Vista dali, Io parece seis vezes mais larga que o Sol."
+      }
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2025-07-18T08:15:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "saturn",
+      "from": "titan",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Saturn, 18 July 2025: the round spot is Titan’s shadow, the two dark lines are the shadow of the rings. The rings themselves, seen edge-on from here, vanish. Saturn is tilted, and Titan circles above its equator. Its shadow only reaches the planet when the Sun stands almost level with the rings, about every fifteen years. The next series begins in July 2038.",
+        "fr": "Saturne, 18 juillet 2025 : la tache ronde est l’ombre de Titan, les deux traits sombres sont celle des anneaux. Les anneaux eux-mêmes, vus d’ici par la tranche, disparaissent. Saturne est penchée, et Titan tourne au-dessus de son équateur. Son ombre n’atteint la planète que lorsque le Soleil est presque à la hauteur des anneaux, tous les quinze ans environ. La prochaine série commence en juillet 2038.",
+        "es": "Saturno, 18 de julio de 2025: la mancha redonda es la sombra de Titán, los dos trazos oscuros son la de los anillos. Los propios anillos, vistos de canto desde aquí, desaparecen. Saturno está inclinado, y Titán gira sobre su ecuador. Su sombra solo alcanza el planeta cuando el Sol está casi a la altura de los anillos, cada quince años más o menos. La próxima serie empieza en julio de 2038.",
+        "pt-BR": "Saturno, 18 de julho de 2025: a mancha redonda é a sombra de Titã, os dois traços escuros são a dos anéis. Os próprios anéis, vistos de perfil daqui, desaparecem. Saturno é inclinado, e Titã gira acima do seu equador. A sua sombra só alcança o planeta quando o Sol está quase na altura dos anéis, a cada quinze anos mais ou menos. A próxima série começa em julho de 2038."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2015-01-24T06:05:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "jupiter",
+      "from": "earth",
+      "distanceRadii": 5
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Back to Jupiter, as the Earth looks at it. On 24 January 2015, this scene took 36 minutes to reach us: the time its light needs to travel. In 1676 Ole Rømer noticed that Io’s eclipses arrive late when the Earth moves away from Jupiter. That is how we learned that light has a speed. On Jupiter’s card, “The next shadow” takes you to the one that follows.",
+        "fr": "Retour à Jupiter, telle que la Terre la regarde. Le 24 janvier 2015, cette scène a mis 36 minutes à nous parvenir : le temps du voyage de sa lumière. En 1676, Ole Rømer a remarqué que les éclipses de Io arrivent en retard quand la Terre s’éloigne de Jupiter. C’est ainsi qu’on a su que la lumière a une vitesse. Sur la fiche de Jupiter, « La prochaine ombre » mène à la suivante.",
+        "es": "De vuelta a Júpiter, tal como lo mira la Tierra. El 24 de enero de 2015, esta escena tardó 36 minutos en llegarnos: el tiempo del viaje de su luz. En 1676, Ole Rømer notó que los eclipses de Ío llegan con retraso cuando la Tierra se aleja de Júpiter. Así se supo que la luz tiene una velocidad. En la ficha de Júpiter, «La próxima sombra» lleva a la siguiente.",
+        "pt-BR": "De volta a Júpiter, como a Terra o vê. Em 24 de janeiro de 2015, esta cena levou 36 minutos para chegar até nós: o tempo da viagem da sua luz. Em 1676, Ole Rømer percebeu que os eclipses de Io chegam atrasados quando a Terra se afasta de Júpiter. Foi assim que se soube que a luz tem uma velocidade. Na ficha de Júpiter, “A próxima sombra” leva à seguinte."
+      }
+    }
+  ]
+}

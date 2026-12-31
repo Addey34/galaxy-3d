@@ -312,6 +312,17 @@ const value = z.discriminatedUnion('kind', [
       decimals,
     })
     .strict(),
+  /** La distance de la Terre à une planète un jour donné, ou ce qu'elle a pris DEPUIS un autre jour : en km, ou en temps de lumière. */
+  z
+    .object({
+      kind: z.literal('earthDistance'),
+      body: kebab,
+      at: z.iso.datetime(),
+      since: z.iso.datetime().optional(),
+      quantity: z.enum(['millionKm', 'minutes', 'seconds']),
+      decimals,
+    })
+    .strict(),
   /** Combien de fois plus de soleil une planète reçoit au plus près qu'au plus loin de son orbite. */
   z
     .object({ kind: z.literal('sunlightRange'), body: kebab, decimals })

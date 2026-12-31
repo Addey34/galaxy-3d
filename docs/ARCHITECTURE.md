@@ -3040,6 +3040,15 @@ répertoire haché et la grille des tuiles DEMANDÉES.
 
 ### La descente regarde l'horizon : une bascule géométrique, et un quadtree de carreaux (lot 48, pas 5)
 
+**L'ombre des lunes sur les planètes géantes (lot 34, 2026-12-31).** `core/moonShadows` (pur) mesure tout en RAYONS DE LA PLANÈTE, depuis son
+centre : à 5 UA une position du monde en simple précision ne suffit plus. `components/celestial/moonShadows` refait ce calcul par fragment,
+chaîné sur le matériau de la surface ; `ui/moonShadowsBlock` lui donne le Soleil et les lunes à chaque image, dans les deux modes, depuis les
+éphémérides et jamais depuis les positions comprimées de l'Éducatif. Chargé avec les blocs de la fiche, donc hors démarrage. Témoins, tenus par
+`core/moonShadows.test.ts` : la triple ombre du 24 janvier 2015 (06:28 à 06:52 UT, à trois minutes près) et Titan sur Saturne le 18 juillet
+2025. Dans le même lot, `AnimationSystem` ne laisse plus une lune bien plus petite que sa planète l'assombrir tout entière : Io éteignait Jupiter
+quand elle passait devant le Soleil vu de son centre. Limites : quatre ombres à la fois ; pas les lunes sous 0,0015 rayon ; pas Mars, dont le sol
+arrive par carreaux et où l'ombre de Phobos n'est qu'une pénombre ; pas l'ombre d'une lune sur les anneaux.
+
 **Changer de mode garde la taille du monde suivi (lot 33, 2026-12-31).** `CameraSystem.transitionScaleMode` gardait la position en
 unités de scène : un monde grossit jusqu'à mille fois en passant d'Explo à Éduc, et la caméra se retrouvait collée à son sol.
 `_holdFraming` tient désormais la distance en RAYONS AFFICHÉS (`renderedRadius`), image par image, donc un zoom fait pendant le

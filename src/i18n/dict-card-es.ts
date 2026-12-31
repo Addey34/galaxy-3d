@@ -3,6 +3,19 @@ import type { CardMessageKey } from './dict-card-en';
 
 export const cardEs: Record<CardMessageKey, string> = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'shadow.label': 'Las sombras de sus lunas',
+  'shadow.now': 'Sombra sobre el planeta en esta fecha: {moons}.',
+  'shadow.none': 'Ninguna sombra de luna sobre el planeta en esta fecha.',
+  'shadow.delay':
+    'Desde la Tierra, esta escena se ve {minutes} min más tarde: el tiempo que tarda su luz en llegar.',
+  'shadow.next': 'La próxima sombra',
+  'shadow.nothing':
+    'Ninguna en los {days} días siguientes: sus lunas pasan por encima o por debajo de la línea que va al Sol.',
+  'shadow.look': 'Situarse frente a la sombra',
+  'shadow.three': 'Tres sombras a la vez: {day}',
+  'shadow.titan': 'La sombra de Titán: {day}',
+  'shadow.note':
+    'Cada sombra se calcula en su lugar y con su tamaño verdaderos, a partir de las posiciones medidas. Su borde difuso es donde la luna solo oculta una parte del Sol.',
   'comet.tail.short':
     'El cometa está a {au} UA del Sol. Nada sobresale de su cabellera, de unos {length} de ancho.',
   'comet.tail.published':

@@ -11,6 +11,19 @@
 
 export const cardEn = {
   // ── Les taches du Soleil (lot 29, 2026-12-31) ──
+  'shadow.label': 'Its moons’ shadows',
+  'shadow.now': 'Shadow on the planet on this date: {moons}.',
+  'shadow.none': 'No moon’s shadow is on the planet on this date.',
+  'shadow.delay':
+    'From Earth, this scene is seen {minutes} min later: the time its light takes to arrive.',
+  'shadow.next': 'The next shadow',
+  'shadow.nothing':
+    'None in the {days} days that follow: its moons pass above or below the line that runs to the Sun.',
+  'shadow.look': 'Face the shadow',
+  'shadow.three': 'Three shadows at once: {day}',
+  'shadow.titan': 'Titan’s shadow: {day}',
+  'shadow.note':
+    'Each shadow is computed at its true place and true size, from the measured positions. Its soft edge is where the moon hides only part of the Sun.',
   'comet.tail.short':
     'The comet is {au} AU from the Sun. Nothing reaches out of its coma, about {length} wide.',
   'comet.tail.published':
