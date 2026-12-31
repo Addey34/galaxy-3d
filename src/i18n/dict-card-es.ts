@@ -1829,7 +1829,7 @@ export const cardEs: Record<CardMessageKey, string> = {
   'measure.ref.geoid':
     'Los datos también contienen la ondulación del geoide ({low} a {high}): al nivel del mar una altura lee ese valor, no cero.',
   'measure.cov.transition':
-    '{count} muestras están en una transición hacia la esfera de referencia: interpoladas, no medidas.',
+    '{count} muestras están en una transición hacia la superficie de referencia: interpoladas, no medidas.',
   'measure.cov.none':
     '{count} muestras no tienen ninguna medición: no se da altura para ellas.',
   'measure.cov.unavailable': '{count} muestras no se pudieron leer.',

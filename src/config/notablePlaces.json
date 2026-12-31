@@ -16,6 +16,40 @@
             "url": "https://www.jpl.nasa.gov/images/pia00320-loki-patera/"
           }
         ]
+      },
+      {
+        "name": "Boosaule Montes",
+        "note": {
+          "en": "The highest known mountain on Io, about 18 km according to NASA. The relief drawn here comes from pairs of Voyager 1 and Galileo images; it covers only part of Io, and the rest of the globe is drawn smooth.",
+          "fr": "La plus haute montagne connue d’Io, environ 18 km selon la NASA. Le relief dessiné ici vient de paires d’images de Voyager 1 et de Galileo ; il ne couvre qu’une partie d’Io, et le reste du globe est dessiné lisse.",
+          "es": "La montaña más alta conocida de Ío, de unos 18 km según la NASA. El relieve dibujado aquí procede de pares de imágenes de la Voyager 1 y la Galileo; solo cubre una parte de Ío, y el resto del globo se dibuja liso.",
+          "pt-BR": "A montanha mais alta conhecida de Io, com cerca de 18 km segundo a NASA. O relevo desenhado aqui vem de pares de imagens da Voyager 1 e da Galileo; ele cobre apenas parte de Io, e o resto do globo é desenhado liso."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Tvashtar",
+            "url": "https://science.nasa.gov/photojournal/tvashtar-in-motion/"
+          }
+        ]
+      },
+      {
+        "name": "Tohil Mons",
+        "note": {
+          "en": "A mountain about 5.4 km high, give or take 1.1 km, beside two volcanic craters. Few of Io’s mountains look like volcanoes, and how they form is still an open question.",
+          "fr": "Une montagne d’environ 5,4 km de haut, à 1,1 km près, voisine de deux cratères volcaniques. Peu de montagnes d’Io ressemblent à des volcans, et la façon dont elles se forment reste une question ouverte.",
+          "es": "Una montaña de unos 5,4 km de altura, con un margen de 1,1 km, junto a dos cráteres volcánicos. Pocas montañas de Ío parecen volcanes, y cómo se forman sigue siendo una pregunta abierta.",
+          "pt-BR": "Uma montanha de cerca de 5,4 km de altura, com margem de 1,1 km, ao lado de duas crateras vulcânicas. Poucas montanhas de Io parecem vulcões, e como elas se formam ainda é uma pergunta em aberto."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Tohil Mons",
+            "url": "https://science.nasa.gov/photojournal/tohil-mons-io/"
+          },
+          {
+            "label": "NASA Photojournal, Tohil Mons, mosaic",
+            "url": "https://science.nasa.gov/photojournal/tall-mountain-tohil-mons-on-io/"
+          }
+        ]
       }
     ],
     "europa": [
@@ -31,6 +65,71 @@
           {
             "label": "NASA/JPL PIA01403",
             "url": "https://www.jpl.nasa.gov/images/pia01403-a-closer-look-at-chaos-on-europa/"
+          }
+        ],
+        "frameKm": 60
+      },
+      {
+        "name": "Cilix",
+        "frameKm": 45,
+        "note": {
+          "en": "A crater 20 km across, its rim up to 500 m high, with a central massif as high as the rim. The floor seems to have risen back into a dome after the impact. The close image was taken by Galileo in May 1998.",
+          "fr": "Un cratère de 20 km, au rebord haut de 500 m par endroits, avec un massif central aussi haut que le rebord. Le fond semble être remonté en dôme après le choc. L’image rapprochée a été prise par Galileo en mai 1998.",
+          "es": "Un cráter de 20 km, con un borde de hasta 500 m de altura y un macizo central tan alto como el borde. El fondo parece haberse elevado en forma de cúpula tras el impacto. La imagen cercana la tomó Galileo en mayo de 1998.",
+          "pt-BR": "Uma cratera de 20 km, com borda de até 500 m de altura e um maciço central tão alto quanto a borda. O fundo parece ter se erguido em forma de domo após o impacto. A imagem próxima foi feita pela Galileo em maio de 1998."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Cilix",
+            "url": "https://science.nasa.gov/photojournal/topography-around-europas-cilix-crater-2/"
+          }
+        ]
+      },
+      {
+        "name": "Tyre",
+        "frameKm": 80,
+        "note": {
+          "en": "The trace of a large impact: rings of troughs and ridges, five to seven of them easy to tell apart. NASA says fluid material, perhaps liquid water, may have lain below the surface at the time. The blurred strips are gaps in the data Galileo sent back, filled here with the general map.",
+          "fr": "La trace d’un grand choc : des anneaux de creux et de crêtes, dont cinq à sept se distinguent sans peine. Selon la NASA, une matière fluide, peut-être de l’eau liquide, se trouvait peut-être sous la surface à ce moment-là. Les bandes floues sont des trous dans les données de Galileo, comblés ici par la carte générale.",
+          "es": "La huella de un gran impacto: anillos de surcos y crestas, de los que cinco a siete se distinguen con facilidad. Según la NASA, bajo la superficie pudo haber entonces un material fluido, quizá agua líquida. Las franjas borrosas son huecos en los datos de Galileo, rellenados aquí con el mapa general.",
+          "pt-BR": "A marca de um grande impacto: anéis de sulcos e cristas, dos quais cinco a sete se distinguem com facilidade. Segundo a NASA, podia haver sob a superfície, naquele momento, um material fluido, talvez água líquida. As faixas borradas são falhas nos dados da Galileo, preenchidas aqui com o mapa geral."
+        },
+        "sources": [
+          {
+            "label": "NASA Science, Tyre",
+            "url": "https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/the-tyre-multi-ring-structure-on-europa/"
+          }
+        ]
+      },
+      {
+        "name": "Manannan",
+        "frameKm": 40,
+        "note": {
+          "en": "A crater about 30 km across. Impact structures wider than 20 km are rare on Europa, and this one is shallow for its size. The close strip crosses it from side to side.",
+          "fr": "Un cratère d’environ 30 km. Les traces de choc de plus de 20 km sont rares sur Europe, et celle-ci est peu profonde pour sa taille. La bande d’images rapprochées la traverse de part en part.",
+          "es": "Un cráter de unos 30 km. Las huellas de impacto de más de 20 km son raras en Europa, y esta es poco profunda para su tamaño. La franja de imágenes cercanas la cruza de lado a lado.",
+          "pt-BR": "Uma cratera de cerca de 30 km. As marcas de impacto com mais de 20 km são raras em Europa, e esta é rasa para o seu tamanho. A faixa de imagens próximas a atravessa de lado a lado."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Europa impacts",
+            "url": "https://science.nasa.gov/photojournal/pj-large-impact-structures-on-europa/"
+          }
+        ]
+      },
+      {
+        "name": "Agenor Linea",
+        "frameKm": 44,
+        "note": {
+          "en": "A bright band that is not a ridge: Galileo found it almost flat, made of several long bands with fine striations. It was thought to be one of the youngest features on Europa; these images suggest it is not.",
+          "fr": "Une bande claire qui n’est pas une crête : Galileo l’a trouvée presque plate, faite de plusieurs longues bandes finement striées. On la croyait parmi les traits les plus jeunes d’Europe ; ces images indiquent que non.",
+          "es": "Una banda clara que no es una cresta: Galileo la encontró casi plana, formada por varias bandas largas con estrías finas. Se creía que era uno de los rasgos más jóvenes de Europa; estas imágenes indican que no.",
+          "pt-BR": "Uma faixa clara que não é uma crista: a Galileo a encontrou quase plana, feita de várias faixas longas com estrias finas. Acreditava-se que fosse uma das feições mais jovens de Europa; estas imagens indicam que não."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Agenor Linea",
+            "url": "https://science.nasa.gov/photojournal/agenor-linea-at-high-resolution/"
           }
         ]
       }
@@ -241,6 +340,41 @@
           {
             "label": "NASA Science, Triton",
             "url": "https://science.nasa.gov/neptune/moons/triton/"
+          }
+        ]
+      }
+    ],
+    "tethys": [
+      {
+        "name": "Odysseus",
+        "note": {
+          "en": "A crater about 450 km across on a moon 1,071 km wide, with steep cliffs around it and mountains rising at its centre.",
+          "fr": "Un cratère d’environ 450 km sur une lune de 1 071 km, entouré de falaises raides, avec des montagnes en son centre.",
+          "es": "Un cráter de unos 450 km en una luna de 1071 km, rodeado de acantilados abruptos y con montañas en su centro.",
+          "pt-BR": "Uma cratera de cerca de 450 km em uma lua de 1.071 km, cercada de penhascos íngremes e com montanhas no centro."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Odysseus",
+            "url": "https://science.nasa.gov/photojournal/mighty-odysseus/"
+          }
+        ]
+      }
+    ],
+    "rhea": [
+      {
+        "name": "Tirawa",
+        "frameKm": 370,
+        "note": {
+          "en": "Rhea’s second largest impact basin: 370 km across and roughly 6 km deep. Its floor is covered with craters, a sign that it is very old.",
+          "fr": "Le deuxième plus grand bassin d’impact de Rhéa : 370 km de large et environ 6 km de profondeur. Son fond est couvert de cratères, signe qu’il est très ancien.",
+          "es": "La segunda mayor cuenca de impacto de Rea: 370 km de ancho y unos 6 km de profundidad. Su fondo está cubierto de cráteres, señal de que es muy antigua.",
+          "pt-BR": "A segunda maior bacia de impacto de Reia: 370 km de largura e cerca de 6 km de profundidade. Seu fundo é coberto de crateras, sinal de que é muito antiga."
+        },
+        "sources": [
+          {
+            "label": "NASA Photojournal, Tirawa",
+            "url": "https://science.nasa.gov/photojournal/edge-of-tirawa/"
           }
         ]
       }

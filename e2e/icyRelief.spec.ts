@@ -89,14 +89,14 @@ test('Pluto: says that only part of the surface is measured, and that Sputnik Pl
   const relief = badge.locator('.si-relief');
   await expect(relief).toContainText('New Horizons');
   await expect(relief).toContainText('% of the surface measured');
-  await expect(relief).toContainText('without measurement (reference sphere');
+  await expect(relief).toContainText('without measurement (reference surface');
   // Sputnik Planitia est mesuré : aucune phrase de « sans mesure sous la visée ».
   await expect(badge).toHaveAttribute('data-coverage', 'measured');
   await expect(relief).not.toContainText('no measurement under the view');
   expect(errors, errors.join(' | ')).toEqual([]);
 });
 
-test('Pluto: Simonelli crater lies where New Horizons measured nothing, and the banner says the ground is the reference sphere', async ({
+test('Pluto: Simonelli crater lies where New Horizons measured nothing, and the banner says the ground is the reference surface', async ({
   page,
 }) => {
   const badge = await dive(page, 'pluto', 'Simonelli');

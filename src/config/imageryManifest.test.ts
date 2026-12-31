@@ -57,6 +57,7 @@ interface Manifest {
     channels: number;
     centerLongitude: number;
     pixelsPerDegree?: number;
+    inset?: { pixelsPerDegree: number };
     productId?: string;
   };
   region?: {
@@ -206,13 +207,16 @@ describe('mosaïques cuites : recette, manifeste, fiche', () => {
             m.matrix.columnsAtLevelZero *
             2 ** m.maxLevel) /
           360;
+        // Une image plus fine posée sur la première (Conamara Chaos) fixe la finesse à servir.
+        const finest =
+          m.source.inset?.pixelsPerDegree ?? m.source.pixelsPerDegree!;
         // Une région peut déclarer UN niveau sous le niveau dérivé (quatre fois moins de tuiles)
         // tant qu'elle garde 95 % de la finesse publiée (`regionalServedLevel`, GAL-REGIONAL-
         // EXPLORATION-001) : NAC niveau 12 = 96,05 %, CTX niveau 13 = 98,3 %.
         expect(levelPpd, id).toBeGreaterThanOrEqual(
-          m.source.pixelsPerDegree! * REGIONAL_SHORTFALL_TOLERANCE
+          finest * REGIONAL_SHORTFALL_TOLERANCE
         );
-        expect(levelPpd, id).toBeLessThan(m.source.pixelsPerDegree! * 2);
+        expect(levelPpd, id).toBeLessThan(finest * 2);
         continue;
       }
       const pyramidWidth =

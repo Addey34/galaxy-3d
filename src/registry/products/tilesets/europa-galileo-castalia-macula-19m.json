@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "europa-galileo-castalia-macula-19m",
+  "type": "tileset",
+  "body": "europa",
+  "title": "Galileo controlled mosaic, Castalia Macula, 19 m (14ESDRKSPT01), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      132.1875,
+      -2.8125,
+      136.40625,
+      1.40625
+    ]
+  },
+  "mission": "Galileo",
+  "instrument": "Solid State Imaging (SSI)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-castalia-macula-19m/bc137f16da44/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 7,
+    "maxLevel": 10
+  },
+  "publishedPixelsPerDegree": 1433.74,
+  "acquired": {
+    "interval": [
+      [
+        "1998-03-29T13:18:39Z",
+        "1998-03-29T13:19:22Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/europa-galileo-castalia-macula-19m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/14ESDRKSPT01/14ESDRKSPT01_GalileoSSI_Equi.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "name": "NASA/JPL, Galileo SSI Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

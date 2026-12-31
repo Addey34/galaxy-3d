@@ -1,0 +1,25 @@
+{
+  "id": "rhea-cassini-voyager-417m",
+  "body": "rhea",
+  "source": {
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Rhea_Cassini_Voyager_mosaic_global_417m.tif",
+    "bytes": 66401915,
+    "sha256": "ce537c3c93670a0d4ea5a64b99bffb76ff308727eb3eabeee0a38cf9f6f1abc7",
+    "width": 11520,
+    "height": 5760,
+    "channels": 1,
+    "centerLongitude": 0
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "maxLevel": 5,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "df3ad43a1e8b",
+  "tileCount": 2730,
+  "totalBytes": 12778600
+}

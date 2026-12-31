@@ -13,7 +13,7 @@ import { coverageAt } from '@/core/heightCoverageMask';
 import { tileBounds } from '@/core/tilePyramid';
 
 /**
- * LES RELIEFS D'ENCELADE, DE PLUTON ET DE CHARON (GAL-ICY-WORLDS-001), CONFRONTÉS À DES TÉMOINS INDÉPENDANTS
+ * LES RELIEFS D'ENCELADE, DE PLUTON, DE CHARON (GAL-ICY-WORLDS-001) ET D'IO, CONFRONTÉS À DES TÉMOINS INDÉPENDANTS
  * sur les octets RÉELLEMENT livrés (les tuiles de témoins copiées dans le dépôt, les autres sont sur le service
  * de données). Trois conventions se vérifient ici, parce qu'un relief décalé d'un demi-tour ou d'un signe reste
  * plausible à l'œil : la longitude (Est, méridien central 180° pour Pluton, 0° pour Charon), le signe (un
@@ -383,4 +383,96 @@ describe('ces trois reliefs sont des jeux du registre, chacun avec son manifeste
       expect(manifest.quantumMetres).toBe(1);
     }
   );
+});
+
+describe('Io : relief mesuré sur une part du globe seulement (Voyager 1 et Galileo, White et al. 2014)', () => {
+  const id = 'io-galileo-voyager-stereo-dem';
+  const raw = rawManifest(id);
+  const manifest = manifestOf(id);
+  const base = manifest.coverage.find((e) => e.measurement)!;
+  const [a, b, c] = raw.elevationReference.radiiKm as [number, number, number];
+
+  /** Un point nommé contre sa couronne, en mètres au-dessus de l'ELLIPSOÏDE : 14 km séparent ses axes, la sphère penche. */
+  const contrast = (
+    index: { level: number; row: number; column: number },
+    lat: number,
+    lon: number,
+    radiusKm: number
+  ) => {
+    const r = Math.PI / 180;
+    const all = vertices(manifest, index).map((v) => {
+      const x = Math.cos(v.lat * r) * Math.cos(v.lon * r);
+      const y = Math.cos(v.lat * r) * Math.sin(v.lon * r);
+      const z = Math.sin(v.lat * r);
+      const ellipsoid =
+        1000 / Math.sqrt((x / a) ** 2 + (y / b) ** 2 + (z / c) ** 2);
+      return {
+        d: distanceKm(1821.49, v, { lat, lon }),
+        h: manifest.datumRadiusKm * 1000 + v.m - ellipsoid,
+      };
+    });
+    const inner = all.filter((v) => v.d < 0.3 * radiusKm).map((v) => v.h);
+    const ring = all
+      .filter((v) => v.d > 0.9 * radiusKm && v.d < 1.5 * radiusKm)
+      .map((v) => v.h);
+    expect(inner.length).toBeGreaterThan(3);
+    expect(ring.length).toBeGreaterThan(50);
+    return mean(inner) - mean(ring);
+  };
+
+  it('54 % du sol mesuré, et le reste DIT sans mesure', () => {
+    const m = base.measurement!;
+    expect(m.measuredFraction).toBeGreaterThan(0.53);
+    expect(m.measuredFraction).toBeLessThan(0.55);
+    expect(m.noneFraction).toBeGreaterThan(0.3);
+    expect(m.measuredFraction + m.edgeFraction + m.noneFraction).toBeCloseTo(
+      1,
+      3
+    );
+    expect(setById(id).title).toContain('part of the surface only');
+  });
+
+  it("ses altitudes se comptent depuis l'ellipsoïde, et les octets le prouvent : la sphère laisserait 8 km d'écart", () => {
+    const reference = raw.elevationReference;
+    expect(reference.kind).toBe('triaxial-ellipsoid');
+    for (const d of reference.axisResidualMetres as number[])
+      expect(Math.abs(d)).toBeLessThan(1000);
+    expect((a - manifest.datumRadiusKm) * 1000).toBeGreaterThan(7000);
+    expect(
+      raw.coverage[0].measurement.measuredElevationMetres.maximum
+    ).toBeCloseTo(16941.8, 1);
+  });
+
+  it('une montagne est une bosse, une caldeira est un creux (longitude, signe)', () => {
+    const at = (level: number, row: number, column: number) => ({
+      level,
+      row,
+      column,
+    });
+    // Noms, places et diamètres de l'index UAI. Mesuré : +4 601 m, +4 737 m et −1 086 m.
+    const rata = contrast(at(4, 11, 30), -36.404, 158.74, 84);
+    const seth = contrast(at(4, 8, 4), -10.756, -134.13, 64);
+    const tohilPatera = contrast(at(4, 10, 1), -26.245, -158.09, 63);
+    expect(rata).toBeGreaterThan(3000);
+    expect(seth).toBeGreaterThan(3000);
+    expect(tohilPatera).toBeLessThan(-700);
+  });
+
+  it('le point le plus haut de la source est dans Boosaule Montes, la plus haute montagne nommée d’Io', () => {
+    const top = vertices(manifest, { level: 4, row: 8, column: 23 }).reduce(
+      (best, v) => (v.m > best.m ? v : best)
+    );
+    // −3,749° ; 90,89° Est, 540 km (index UAI).
+    expect(distanceKm(1821.49, top, { lat: -3.749, lon: 90.89 })).toBeLessThan(
+      270
+    );
+  });
+
+  it('au pôle Nord, sans mesure, la surface dessinée est l’ellipsoïde, à 10 m près', () => {
+    const pole = vertices(manifest, { level: 4, row: 0, column: 0 })[0]!;
+    expect(pole.lat).toBe(90);
+    expect(coverageAt(base.measurement!.mask, pole.lat, pole.lon)).toBe('none');
+    const poleKm = manifest.datumRadiusKm + pole.m / 1000;
+    expect(Math.abs(poleKm - c)).toBeLessThan(0.01);
+  });
 });

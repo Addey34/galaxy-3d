@@ -1,0 +1,126 @@
+{
+  "id": "europa-galileo-yelland-linea-25m",
+  "body": "europa",
+  "source": {
+    "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESWEDGE_02/12ESWEDGE_02_GalileoSSI_Equi.tif",
+    "bytes": 13088856,
+    "sha256": "8fbd6a500e90cd638072d38a3c1a05fc3d02fb7c199e3e9a63009f471496c61a",
+    "width": 4710,
+    "height": 5783,
+    "channels": 1,
+    "format": "GeoTIFF flottant 32 bits (USGS, I/F)",
+    "productId": "12ESWEDGE_02_GalileoSSI_Equi",
+    "productVersion": null,
+    "productCreated": null,
+    "productWidth": 4710,
+    "productHeight": 5783,
+    "stretch": {
+      "offset": -41.2902,
+      "slope": 309.697
+    },
+    "pixelsPerDegree": 1089.6439586051,
+    "standardParallel": 0,
+    "centerLongitude": 180,
+    "radiusKm": 1560.8,
+    "georeferenceDeviationDeg": {
+      "MaximumLatitude": 0.0003246738370776825,
+      "MinimumLatitude": -0.0002914100535562625,
+      "MinimumLongitude": -0.00026715793208609284,
+      "MaximumLongitude": -0.00033609404835033274
+    }
+  },
+  "region": {
+    "bbox": [
+      161.71875,
+      -18.28125,
+      167.34375,
+      -12.65625
+    ],
+    "levels": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "writtenLevels": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "fill": {
+      "base": "europa-voyager-galileossi-global-500m",
+      "level": 5
+    },
+    "dnPerUnit": 1,
+    "toneMatch": {
+      "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+      "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+      "baseMeanDn": 139.447,
+      "regionMean": 0.583593,
+      "samples": 31138,
+      "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+    },
+    "photometry": {
+      "validSamples": 3114196,
+      "nullSamples": 24123734,
+      "meanReflectance": 139.47358443253052,
+      "maxReflectance": 294.3355712890625,
+      "clippedHighFraction": 0.0016020186269586115,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "7": {
+        "written": 8,
+        "skipped": 8,
+        "filled": 8
+      },
+      "8": {
+        "written": 18,
+        "skipped": 38,
+        "filled": 18
+      },
+      "9": {
+        "written": 49,
+        "skipped": 159,
+        "filled": 49
+      },
+      "10": {
+        "written": 137,
+        "skipped": 669,
+        "filled": 106
+      }
+    },
+    "probes": [
+      {
+        "level": 7,
+        "row": 74,
+        "column": 244
+      },
+      {
+        "level": 10,
+        "row": 599,
+        "column": 1959
+      }
+    ],
+    "provenance": {
+      "sequence": "12ESWEDGE_02",
+      "imageStart": "1997-12-16T12:08:19Z",
+      "imageStop": "1997-12-16T12:08:49Z",
+      "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 7,
+  "maxLevel": 10,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "fc04c7aa6816",
+  "tileCount": 212,
+  "totalBytes": 1635106
+}

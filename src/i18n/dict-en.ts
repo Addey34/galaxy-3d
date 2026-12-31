@@ -461,11 +461,11 @@ export const en = {
   'surface.relief.filled':
     '{percent}% of the surface without measurement, filled by interpolation',
   'surface.relief.coverage':
-    '{measured}% of the surface measured, {edge}% interpolated over {km} km at the edge of the measured area, {none}% without measurement (reference sphere, no relief)',
+    '{measured}% of the surface measured, {edge}% interpolated over {km} km at the edge of the measured area, {none}% without measurement (reference surface, no relief)',
   'surface.relief.here.none':
-    'no measurement under the view: the ground drawn is the reference sphere, not a measured surface',
+    'no measurement under the view: the ground drawn is the reference surface, not a measured surface',
   'surface.relief.here.edge':
-    'edge of the measured area: relief interpolated toward the reference sphere',
+    'edge of the measured area: relief interpolated toward the reference surface',
   'settings.surfaceCompare': 'Compare with the year',
   'settings.surfaceCompare.none': 'No comparison',
   'settings.weatherLink': 'Earth weather layers…',

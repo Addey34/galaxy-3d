@@ -56,19 +56,19 @@ export const RELIEF_GAPS: readonly ReliefGap[] = [
     detail:
       'Corlies et al. 2017, 4 pixels par degre, CC0, doi 10.7298/m4dv-gv95 : le depot de Cornell oppose un controle anti-robot ; interpole depuis 9 % de sol mesure',
   },
-  {
-    body: 'io',
-    reason: 'no-published-relief',
-    detail:
-      'White et al. 2014 (stereo, 75 % de la surface) est cite par l’USGS sans adresse de fichier ; le jeu de Dryad 10.5061/dryad.b8gtht7k6 ne porte que les grandes longueurs d’onde',
-  },
   { body: 'iapetus', reason: 'announced-never-released', detail: SCHENK },
   ...['miranda', 'ariel', 'titania', 'triton'].map((body) => ({
     body,
     reason: 'announced-never-released' as const,
     detail: `${SCHENK}, 25 a 45 % de la surface`,
   })),
-  ...['europa', 'ganymede', 'callisto', 'umbriel', 'oberon'].map((body) => ({
+  {
+    body: 'europa',
+    reason: 'no-published-relief',
+    detail:
+      'aucun modele global ; l’USGS publie cinq reliefs locaux tires de paires d’images (Agenor, Cilix, Pwyll, Rhadamanthys, Yelland), pas encore cuits',
+  },
+  ...['ganymede', 'callisto', 'umbriel', 'oberon'].map((body) => ({
     body,
     reason: 'no-published-relief' as const,
     detail:

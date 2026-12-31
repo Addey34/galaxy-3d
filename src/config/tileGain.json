@@ -9,9 +9,12 @@
     "enceladus": 1.75829,
     "europa": 1.08266,
     "ganymede": 2.91384,
+    "io": 1.17814,
     "mercury": 1.08819,
     "moon": 0.61723,
     "pluto": 1.59131,
+    "rhea": 2.15022,
+    "tethys": 1.95946,
     "triton": 1.08268,
     "vesta": 2.23552
   },
@@ -101,6 +104,18 @@
       "baseGain": 2.93762
     },
     {
+      "body": "io",
+      "tileset": "io-galileo-voyager-colour-1km",
+      "albedo": 0.62,
+      "level": 2,
+      "tiles": 32,
+      "missingTiles": 0,
+      "blackFraction": 0,
+      "tileMeanLuminance": 0.26313,
+      "gain": 1.17814,
+      "baseGain": 1.19295
+    },
+    {
       "body": "mercury",
       "tileset": "mercury-messenger-mdis-bdr-global-166m",
       "albedo": 0.142,
@@ -135,6 +150,30 @@
       "tileMeanLuminance": 0.16339,
       "gain": 1.59131,
       "baseGain": 1.62763
+    },
+    {
+      "body": "rhea",
+      "tileset": "rhea-cassini-voyager-417m",
+      "albedo": 0.7,
+      "level": 2,
+      "tiles": 32,
+      "missingTiles": 0,
+      "blackFraction": 0.0001,
+      "tileMeanLuminance": 0.16277,
+      "gain": 2.15022,
+      "baseGain": 2.19463
+    },
+    {
+      "body": "tethys",
+      "tileset": "tethys-cassini-293m",
+      "albedo": 0.8,
+      "level": 2,
+      "tiles": 32,
+      "missingTiles": 0,
+      "blackFraction": 0.0004,
+      "tileMeanLuminance": 0.20414,
+      "gain": 1.95946,
+      "baseGain": 2.02549
     },
     {
       "body": "triton",

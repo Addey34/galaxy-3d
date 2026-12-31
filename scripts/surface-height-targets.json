@@ -776,6 +776,182 @@
           "fullExtent": true
         }
       ]
+    },
+    {
+      "id": "io-galileo-voyager-stereo-dem",
+      "body": "io",
+      "$comment": "Lot 19. MNT stéréo global d'Io (White, Schenk, Nimmo et Hoogenboom 2014, JGR Planets 119, 1276, doi 10.1002/2013JE004591), servi par NASA Trek (« IoDEM ») : 11 500 x 5 750 cellules, hauteurs en MÈTRES rapportées à un ellipsoïde et non à la sphère de 1 821,49 km de ses balises (mesuré sur les octets), « sans donnée » là où la stéréo manque ou a été masquée. La notice annonce environ 75 % du sol ; le fichier en porte 54 % en aire (compté à la cuisson, voir `measurement` du manifeste).",
+      "output": "public/assets/height-tiles/io",
+      "tiles": {
+        "origin": "https://galaxy-data.adrianguichard.dev",
+        "output": ".cache/galaxy-data",
+        "witnesses": {
+          "$comment": "Les témoins : quelques tuiles copiées DANS le dépôt, pour que les gardes de pnpm verify lisent les vrais octets servis (les autres ne sont que sur le service de données). Les deux pôles, et les formations ou les zones sans mesure que les témoins scientifiques confrontent.",
+          "output": "src/config/heightWitnesses",
+          "tiles": [
+            {
+              "level": 4,
+              "row": 0,
+              "column": 0,
+              "why": "pôle nord, sans mesure"
+            },
+            {
+              "level": 4,
+              "row": 15,
+              "column": 0,
+              "why": "pôle sud"
+            },
+            {
+              "level": 4,
+              "row": 8,
+              "column": 23,
+              "why": "Boosaule Montes, point le plus haut du MNT"
+            },
+            {
+              "level": 5,
+              "row": 17,
+              "column": 47,
+              "why": "Boosaule Montes, aire nommée niveau 5"
+            },
+            {
+              "level": 4,
+              "row": 8,
+              "column": 4,
+              "why": "Seth Mons"
+            },
+            {
+              "level": 4,
+              "row": 11,
+              "column": 30,
+              "why": "Rata Mons"
+            },
+            {
+              "level": 4,
+              "row": 10,
+              "column": 1,
+              "why": "Tohil Patera, cuvette"
+            },
+            {
+              "level": 4,
+              "row": 7,
+              "column": 1,
+              "why": "Michabo Patera, cuvette"
+            }
+          ]
+        }
+      },
+      "base": {
+        "level": 4,
+        "partialGeoTiff": {
+          "url": "https://trek.nasa.gov/io/TrekWS/rest/cat/data/stream?label=IoDEM",
+          "file": "IoDEM.tif",
+          "sha256": "9b9159c64337c32ba203fad629ed0d1d344a8482546e277c3b984c01b417d61d",
+          "fadeKm": 20,
+          "maskCellDeg": 1,
+          "quantumMetres": 1,
+          "maxAxisResidualMetres": 1000,
+          "reference": {
+            "radiiKm": [
+              1829.4,
+              1819.4,
+              1815.7
+            ],
+            "source": "Ellipsoïde du noyau PCK de NAIF, celui que l'application dessine ; la source ne nomme pas sa surface de référence, le résidu à trois axes mesuré sur ses octets écarte la sphère"
+          }
+        }
+      },
+      "areas": [
+        {
+          "id": "boosaule-montes",
+          "name": "Boosaule Montes",
+          "gazetteerFeatureId": 854,
+          "centre": {
+            "latitudeDeg": -3.749,
+            "longitudeDeg": 90.89
+          },
+          "diameterKm": 540,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "seth-mons",
+          "name": "Seth Mons",
+          "gazetteerFeatureId": 5440,
+          "centre": {
+            "latitudeDeg": -10.756,
+            "longitudeDeg": -134.13
+          },
+          "diameterKm": 128,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "euboea-montes",
+          "name": "Euboea Montes",
+          "gazetteerFeatureId": 1859,
+          "centre": {
+            "latitudeDeg": -47.945,
+            "longitudeDeg": 24.22
+          },
+          "diameterKm": 274.9,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "egypt-mons",
+          "name": "Egypt Mons",
+          "gazetteerFeatureId": 1733,
+          "centre": {
+            "latitudeDeg": -41.558,
+            "longitudeDeg": 103.03
+          },
+          "diameterKm": 218.5,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "tohil-mons",
+          "name": "Tohil Mons",
+          "gazetteerFeatureId": 6043,
+          "centre": {
+            "latitudeDeg": -28.421,
+            "longitudeDeg": -161.56
+          },
+          "diameterKm": 433.4,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        },
+        {
+          "id": "rata-mons",
+          "name": "Rata Mons",
+          "gazetteerFeatureId": 4953,
+          "centre": {
+            "latitudeDeg": -36.404,
+            "longitudeDeg": 158.74
+          },
+          "diameterKm": 167.9,
+          "levels": [
+            5
+          ],
+          "fromBase": true,
+          "fullExtent": true
+        }
+      ]
     }
   ]
 }

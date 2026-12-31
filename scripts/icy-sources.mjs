@@ -236,6 +236,61 @@ export function float32EquirectangularGrid(
 }
 
 /**
+ * La grille d'un GeoTIFF flottant EN DEGRÉS (longitude, latitude), sur une sphère déclarée : le MNT d'Io que sert NASA Trek. Rend la même
+ * forme que `parsePds4Dtm`, et refuse une source qui ne couvre pas exactement le globe ou dont la sphère n'en est pas une.
+ */
+export function degreeFloatGrid(tags, source) {
+  const one = (tag, name) => {
+    const value = tags.get(tag);
+    if (!Array.isArray(value) || value.length === 0)
+      throw new Error(`${source} : balise ${name} (${tag}) absente`);
+    return value;
+  };
+  const samples = one(TAG.width, 'ImageWidth')[0];
+  const lines = one(TAG.height, 'ImageLength')[0];
+  const bits = one(TAG.bitsPerSample, 'BitsPerSample')[0];
+  const format = (tags.get(TAG.sampleFormat) ?? [1])[0];
+  if (bits !== 32 || format !== 3)
+    throw new Error(`${source} : ${bits} bits au format ${format}`);
+  const MODEL_TYPE = 1024;
+  const GEOGRAPHIC = 2;
+  if (geoKey(tags, MODEL_TYPE) !== GEOGRAPHIC)
+    throw new Error(`${source} : grille autre qu'en degrés`);
+  // Demi-grand axe et aplatissement inverse, sans clés 2057 à 2059 : le triplet suit le facteur d'angle dans les doubles.
+  const [, a, b] = one(TAG.geoDoubles, 'GeoDoubleParams');
+  if (!(a > 0) || a !== b)
+    throw new Error(`${source} : demi-axes ${a} et ${b} m, attendu une sphère`);
+  const [sx, sy] = one(TAG.pixelScale, 'ModelPixelScale');
+  const [i, j, , west, north] = one(TAG.tiepoint, 'ModelTiepoint');
+  const spanLon = samples * sx;
+  const spanLat = lines * sy;
+  const gridMismatchDeg = Math.max(
+    Math.abs(spanLon - 360),
+    Math.abs(spanLat - 180),
+    Math.abs(west + 180),
+    Math.abs(north - 90)
+  );
+  if (i !== 0 || j !== 0 || gridMismatchDeg > 1e-6)
+    throw new Error(
+      `${source} : emprise ${west}…${west + spanLon}° x ${north - spanLat}…${north}°, pas le globe`
+    );
+  return {
+    samples,
+    lines,
+    pixelsPerDegree: samples / 360,
+    gridPixelsPerDegree: samples / 360,
+    radiusKm: a / 1000,
+    westDeg: -180,
+    eastDeg: 180,
+    northDeg: 90,
+    southDeg: -90,
+    centerLongDeg: 0,
+    gridMismatchDeg,
+    declaredStatistics: null,
+  };
+}
+
+/**
  * Les flottants d'un GeoTIFF, grille COMPLÈTE (remplissage compris), bande par bande. `grid` vient de
  * `float32EquirectangularGrid`. Rend un `Float32Array` de `fullWidth x fullHeight`.
  */

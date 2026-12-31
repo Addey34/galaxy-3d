@@ -1837,7 +1837,7 @@ export const cardEn = {
   'measure.ref.geoid':
     'The data also contain the geoid undulation ({low} to {high}): at sea level a height reads that value, not zero.',
   'measure.cov.transition':
-    '{count} samples lie in a transition toward the reference sphere: interpolated, not measured.',
+    '{count} samples lie in a transition toward the reference surface: interpolated, not measured.',
   'measure.cov.none':
     '{count} samples have no measurement: no height is given for them.',
   'measure.cov.unavailable': '{count} samples could not be read.',

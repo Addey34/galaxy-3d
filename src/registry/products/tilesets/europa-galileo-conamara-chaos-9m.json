@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "europa-galileo-conamara-chaos-9m",
+  "type": "tileset",
+  "body": "europa",
+  "title": "Galileo controlled mosaic, Conamara Chaos, 9 m and 53 m (E6ESBRTPLN01, 12ESCHAOS_01), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      81.5625,
+      8.4375,
+      90,
+      11.25
+    ]
+  },
+  "mission": "Galileo",
+  "instrument": "Solid State Imaging (SSI)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-conamara-chaos-9m/08e7f749b101/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 6,
+    "maxLevel": 11
+  },
+  "publishedPixelsPerDegree": 3026.79,
+  "acquired": {
+    "interval": [
+      [
+        "1997-02-20T16:47:07Z",
+        "1997-02-20T16:47:33Z"
+      ],
+      [
+        "1997-12-16T11:59:07Z",
+        "1997-12-16T11:59:42Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/europa-galileo-conamara-chaos-9m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/E6ESBRTPLN01/E6ESBRTPLN01_GalileoSSI_Equi.tif"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/12ESCHAOS_01/12ESCHAOS_01_GalileoSSI_Equi.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "name": "NASA/JPL, Galileo SSI Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

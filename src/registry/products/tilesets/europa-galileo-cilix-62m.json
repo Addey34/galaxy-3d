@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/product.schema.json",
+  "id": "europa-galileo-cilix-62m",
+  "type": "tileset",
+  "body": "europa",
+  "title": "Galileo controlled mosaic, Cilix crater, 62 m (15ESCILIXS02), tile edges completed with the global mosaic",
+  "providerId": "galaxy-data-tiles",
+  "regional": true,
+  "coverage": {
+    "bbox": [
+      175.78125,
+      -1.40625,
+      180,
+      4.21875
+    ]
+  },
+  "mission": "Galileo",
+  "instrument": "Solid State Imaging (SSI)",
+  "service": {
+    "template": "https://galaxy-data.adrianguichard.dev/assets/imagery/europa-galileo-cilix-62m/1ab8499b7f98/{Style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpg",
+    "style": "default",
+    "tileMatrixSet": "galaxy-eq2x1",
+    "format": "image/jpeg",
+    "matrix": {
+      "columnsAtLevelZero": 2,
+      "rowsAtLevelZero": 1,
+      "tileSizePx": 256
+    },
+    "minLevel": 7,
+    "maxLevel": 9
+  },
+  "publishedPixelsPerDegree": 439.37,
+  "acquired": {
+    "interval": [
+      [
+        "1998-05-31T21:07:15Z",
+        "1998-05-31T21:08:47Z"
+      ]
+    ]
+  },
+  "license": "other",
+  "rights": "public-domain",
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://galaxy.adrianguichard.dev/assets/imagery/europa-galileo-cilix-62m/manifest.json"
+    },
+    {
+      "rel": "via",
+      "href": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "rel": "via",
+      "href": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/15ESCILIXS02/15ESCILIXS02_GalileoSSI_Equi.tif"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galaxy",
+      "roles": [
+        "host"
+      ],
+      "url": "https://galaxy.adrianguichard.dev/"
+    },
+    {
+      "name": "Michael T. Bland, USGS Astrogeology Science Center (controlled mosaic), CC0",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://doi.org/10.5066/P9VKKK7C"
+    },
+    {
+      "name": "NASA/JPL, Galileo SSI Team",
+      "roles": [
+        "producer"
+      ]
+    }
+  ],
+  "verified": "2026-12-31"
+}

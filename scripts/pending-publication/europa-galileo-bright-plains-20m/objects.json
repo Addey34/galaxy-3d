@@ -1,0 +1,801 @@
+{
+ "id": "europa-galileo-bright-plains-20m",
+ "hash": "b4b80286e60b",
+ "root": "assets/imagery/europa-galileo-bright-plains-20m/b4b80286e60b",
+ "count": 142,
+ "totalBytes": 1294233,
+ "objects": [
+  {
+   "path": "default/galaxy-eq2x1/7/52/188.jpg",
+   "bytes": 3915,
+   "sha256": "27f966e31e6798bdce70f57db658156b2093e52802cef470548f63b8b34ea816",
+   "share": 0.032
+  },
+  {
+   "path": "default/galaxy-eq2x1/7/52/189.jpg",
+   "bytes": 8360,
+   "sha256": "21b27b30f6bab3ea64c52ba24baa4fc691b82d429a2a2df42717b924634e5006",
+   "share": 0.26
+  },
+  {
+   "path": "default/galaxy-eq2x1/7/53/188.jpg",
+   "bytes": 4566,
+   "sha256": "d9d81e35d5923800e9bf687f66c4d1ad768872900f0826c199356c07b6a6eace",
+   "share": 0.056
+  },
+  {
+   "path": "default/galaxy-eq2x1/7/53/189.jpg",
+   "bytes": 16375,
+   "sha256": "de65d12f45bbd5d86262ff9dbf0f71c387c1e3f79f7466bafa60847a2a19c8fd",
+   "share": 0.724
+  },
+  {
+   "path": "default/galaxy-eq2x1/7/54/189.jpg",
+   "bytes": 4916,
+   "sha256": "402ec4ea270ac8357bc364e7eb8eda139014766124e9272c5d434fd8b3fd1fb5",
+   "share": 0.086
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/105/377.jpg",
+   "bytes": 5048,
+   "sha256": "d03b63579280ab035da1182a8ab29749d1dd9df0108b6e5e01fc4f27a1487658",
+   "share": 0.13
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/105/378.jpg",
+   "bytes": 13833,
+   "sha256": "5f37c4905dd8ef5a037eff1e6b9c4ed16cbc97dca22b98c5881d8767412671cc",
+   "share": 0.657
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/105/379.jpg",
+   "bytes": 10322,
+   "sha256": "c326550cc662319a514f502d3116d760c1cd4190f711a441edb85e7eba3ba7f5",
+   "share": 0.393
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/106/377.jpg",
+   "bytes": 5423,
+   "sha256": "77f5b7ad5f5fb321a2127838d6528f88a515bf4d276207266bed47bea5ee2322",
+   "share": 0.16
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/106/378.jpg",
+   "bytes": 18777,
+   "sha256": "860b95e8816b09fc073718541e30adc5a3b744b684e6c04411266019f10a05b7"
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/106/379.jpg",
+   "bytes": 13059,
+   "sha256": "9356637db8639ab8d6465945b02136c4bbf88a5dd20ce9bb0d1f89ca727b089a",
+   "share": 0.61
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/107/377.jpg",
+   "bytes": 3588,
+   "sha256": "258c0953958f34d1b0a3cb83df4255534bde3916061ada44ba818b9d45fc867a",
+   "share": 0.068
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/107/378.jpg",
+   "bytes": 13980,
+   "sha256": "77941204aefcc6ada2b9320b4c21d7a398a9985f106a837581d269be65225e15",
+   "share": 0.657
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/107/379.jpg",
+   "bytes": 14185,
+   "sha256": "7a1a30565afb3f90d06ddb06cf5cea28c2669e1178a6a1dafa6923c83507bc52",
+   "share": 0.634
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/108/378.jpg",
+   "bytes": 4158,
+   "sha256": "93fc04505ab2a5e58d571080098f794a66669b38e74f5b0521ed7166adfa33ea",
+   "share": 0.095
+  },
+  {
+   "path": "default/galaxy-eq2x1/8/108/379.jpg",
+   "bytes": 6988,
+   "sha256": "3cdb41bbf6cfc0b96cd4cd8cf72474a675ecdce879a5f80ffaa6d72ea8f2a7e5",
+   "share": 0.253
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/210/755.jpg",
+   "bytes": 3593,
+   "sha256": "30f20b4cf671c4700500c8874de48676b632fdca3a3444a706e38084552205ed",
+   "share": 0.105
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/210/756.jpg",
+   "bytes": 7048,
+   "sha256": "6bdf2d0d0a080e3f2c8232591e823607a00e9bb108218af3d1e9cd9f451174d1",
+   "share": 0.299
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/210/757.jpg",
+   "bytes": 7256,
+   "sha256": "05b6e6516165db4b5c6dc1492dc902cc82dfbd7ff905b2818c7d441acc18af3b",
+   "share": 0.353
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/210/758.jpg",
+   "bytes": 8505,
+   "sha256": "80ec0dabd38e496b8e50f54e4413987a29b23ae90a768bb8d0cdb6e15e8ac4d6",
+   "share": 0.431
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/210/759.jpg",
+   "bytes": 2315,
+   "sha256": "e91224543f0c56e19d2bd18f2971cf27708f054e83c428fb1fdcf7b3fc1cd35e",
+   "share": 0.037
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/211/755.jpg",
+   "bytes": 7887,
+   "sha256": "592ba08e8944b6200a76e4b2c898251e7007c282b8d4bf7bc0a9223e9e5a844b",
+   "share": 0.416
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/211/756.jpg",
+   "bytes": 14701,
+   "sha256": "a6bfd3a46567e1b9acc8e8e4b640d73fad94dbfb39f6ff6ae70e68ff2b52b3a6"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/211/757.jpg",
+   "bytes": 15166,
+   "sha256": "fbfa69e42aebce4486cb2b5f9dff6ec54429031e67ceb71219131d671b48bacc",
+   "share": 0.98
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/211/758.jpg",
+   "bytes": 16358,
+   "sha256": "b48e8e71ad4d2e53b7554680cab4f9b982e7f37d49efbed7ad9f71e668eae15e",
+   "share": 0.974
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/211/759.jpg",
+   "bytes": 4470,
+   "sha256": "51176b11eb219dd49867beb23cace938b88ea121401f76e430a1210b3a4efdd6",
+   "share": 0.137
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/212/755.jpg",
+   "bytes": 7015,
+   "sha256": "5938b46a6baa21c6368cda155f0a65c1495d29a8d2d9cc9c9ad58aa6a0f2b5f5",
+   "share": 0.345
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/212/756.jpg",
+   "bytes": 15575,
+   "sha256": "9b9ab43c4d06a3315cb690ca792c43a5f1a81bbcebf16c8def7cf2353bf5c75b"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/212/757.jpg",
+   "bytes": 15418,
+   "sha256": "6beb387ebb324361b615345a0e612aae3d5a68d2d0462ad146cc803063be9635"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/212/758.jpg",
+   "bytes": 14757,
+   "sha256": "3d507d941dc5c65468e61b6a74c164232eee7f86b8ba46d25a82045fc244cbdd"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/212/759.jpg",
+   "bytes": 5071,
+   "sha256": "132ec863bb311772c46e24196c2f6dc3b69348e897f88d6d38d9b21923f74145",
+   "share": 0.226
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/213/755.jpg",
+   "bytes": 6097,
+   "sha256": "53b6561fd4e5423ad057df850d5fafa405a36f4c277bfd42a949ea6de8885487",
+   "share": 0.299
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/213/756.jpg",
+   "bytes": 14626,
+   "sha256": "7f1f81acc25949a118cb3df6013b8c84fa61e795106b0ee5eb3c1e473125d14e"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/213/757.jpg",
+   "bytes": 13261,
+   "sha256": "a76c4372211ec92c056785b354715fc375857ceac3f05e0eb906fc36db0fd8c6"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/213/758.jpg",
+   "bytes": 15077,
+   "sha256": "680350d0dcedff3d47cb79af09afdca638d3e3e66710a55f2a91a75619b0ad72"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/213/759.jpg",
+   "bytes": 5439,
+   "sha256": "864de1e3289c3d5970457e57ffcd2121d0db9ed9f71014a2754c04f22fdecac7",
+   "share": 0.219
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/214/755.jpg",
+   "bytes": 5037,
+   "sha256": "fc947e6fc090b44e9e3fb4844ef6f5096e52ce4cf1aec64d153a03d478fba6b0",
+   "share": 0.242
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/214/756.jpg",
+   "bytes": 14249,
+   "sha256": "b6d256fdcd38e0a4b871a8e8428b0551df183482702fbb9aa86234d0fe487281"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/214/757.jpg",
+   "bytes": 15689,
+   "sha256": "2bf6c35033ef539b0321d1f0a8ce6c740ef4e79f2406167bb6a2ab4ecb9f3d93"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/214/758.jpg",
+   "bytes": 15840,
+   "sha256": "257d870870e010e9435a8c56873ca8d5bc462937f9d07af2eae51745f81ad688"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/214/759.jpg",
+   "bytes": 6540,
+   "sha256": "f40af4318ef7a79539cb02bf59f9939c253f288b0a52e1cf675294845edfcaa1",
+   "share": 0.275
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/215/755.jpg",
+   "bytes": 2080,
+   "sha256": "a464a64e81fbc534613a7c98e5a5ed6b79c94342ae5b186d8733535a7b746aef",
+   "share": 0.033
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/215/756.jpg",
+   "bytes": 3700,
+   "sha256": "1f0770d230aad2bc09a2a0adbf8c45a5bc292d7435a15c9e48b567f542f813b5",
+   "share": 0.102
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/215/757.jpg",
+   "bytes": 9207,
+   "sha256": "241144ad51500becf78bc03affc5ec7ad9eb81561eb2e4a7a54f2d6eadcd5247",
+   "share": 0.531
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/215/758.jpg",
+   "bytes": 15148,
+   "sha256": "07d2f549cb94cf3b421bcfb404d9bffafec2dcf9c80fb1f6af6e3daabe5a7348"
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/215/759.jpg",
+   "bytes": 6183,
+   "sha256": "e3fddfa878a5a8148370ccb94b661497d69b3004a8b775d3935b5a9ed845b899",
+   "share": 0.265
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/216/757.jpg",
+   "bytes": 7589,
+   "sha256": "e29e060863cb9b5234e1dd0a6b0f200068cc7540cc63c5dea1e584e828511464",
+   "share": 0.383
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/216/758.jpg",
+   "bytes": 12446,
+   "sha256": "d770fd804fb97c9012b9c08cf3c00ccbb3000c560c879a07a2d18b4ba31d27de",
+   "share": 0.786
+  },
+  {
+   "path": "default/galaxy-eq2x1/9/216/759.jpg",
+   "bytes": 5434,
+   "sha256": "57aac79bf68c84623aaedbbc68a55f3cf657448003cc317b6acbb5fb1baecb74",
+   "share": 0.23
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1511.jpg",
+   "bytes": 6024,
+   "sha256": "4be53e38a36ca399ebd51e823a33b66833cde9da673e590c45f1c48087060752",
+   "share": 0.423
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1512.jpg",
+   "bytes": 8245,
+   "sha256": "6dc1de45969f736f070f6c2e9d56202c9d0497b8c67e4d07529d3238682597ab",
+   "share": 0.553
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1513.jpg",
+   "bytes": 8582,
+   "sha256": "051646b19f8cfab721f67c8fed1adaa962c8406acc5e265d77282e383561ec79",
+   "share": 0.651
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1514.jpg",
+   "bytes": 8501,
+   "sha256": "b4505b361615a3bc52b64b6f2dfd0d0ba433f5a3c672dc55f172b9d636b7adff",
+   "share": 0.702
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1515.jpg",
+   "bytes": 8320,
+   "sha256": "5db2d14bae6b437ff0036468b1674d20e79f39ff0067aec4031b8dc70c1b14a6",
+   "share": 0.717
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1516.jpg",
+   "bytes": 9083,
+   "sha256": "63745516716d660c009f102e087ff289b583bed6cddc16e7051b29a5c813eef1",
+   "share": 0.815
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1517.jpg",
+   "bytes": 10781,
+   "sha256": "4f988c5e6b9f4a0fb4707d6dd6e0662a2b854307db7a87c879eb46cc17c8d3a6",
+   "share": 0.914
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/421/1518.jpg",
+   "bytes": 3124,
+   "sha256": "50a9525e8f8265f67f63eaf6a8813306367b5838949ea2629fd9c5972df3ea1b",
+   "share": 0.151
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1511.jpg",
+   "bytes": 9811,
+   "sha256": "57acedc5489631634d46eaf2f5696d88dad9d8df8fa7e6e4567d40eb84181ebd",
+   "share": 0.87
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1512.jpg",
+   "bytes": 10669,
+   "sha256": "9fb7878280a3d8a096f20b3ef91ae7c9214274c576f6b7bc19c9e035c40e72fd"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1513.jpg",
+   "bytes": 10772,
+   "sha256": "5947cb6d2f8c02e0a52fae01efa4eab752a8fd26d6175061e13adc165a9277f7"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1514.jpg",
+   "bytes": 10735,
+   "sha256": "b7ec654e9a2ce43c6210763dfcc47c2f8f4232e9e66228715475138975057baf",
+   "share": 1
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1515.jpg",
+   "bytes": 11215,
+   "sha256": "bce60034fd9993ca05e8b2221b07388174d2bcbff66f708df0ef3f402f0e34ef",
+   "share": 0.998
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1516.jpg",
+   "bytes": 11470,
+   "sha256": "99a94712d00f57cf15b84e39a6ae78fe18837d04ecc25de2cec1c254d69f5058",
+   "share": 0.996
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1517.jpg",
+   "bytes": 11633,
+   "sha256": "9a4e64e70595430af607da616075a55994818c6d24defc4e5b523f5b887e7634"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/422/1518.jpg",
+   "bytes": 4187,
+   "sha256": "e296c825c5904f8aa020cfe2dcdfbce99903612316cbf146488233737c8db221",
+   "share": 0.242
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1511.jpg",
+   "bytes": 8819,
+   "sha256": "3e17b80f8d9d497e70f9d6f352c979bd7c70d75ca2e9ae699ae049c67f43741a",
+   "share": 0.8
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1512.jpg",
+   "bytes": 10147,
+   "sha256": "50ea5f63dc4a4307e778b0ef7decda750e9e21bc266ee494096b4fd4a1a3ad84"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1513.jpg",
+   "bytes": 9849,
+   "sha256": "6387b33ebc7fd526d689ea43a7ac9de96cfd62e4e44c64ba35148738558fa901"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1514.jpg",
+   "bytes": 10087,
+   "sha256": "84d5af978efc21578ffe72dc3b5efeac3f08bd4173f6758574a3b81e07201398",
+   "share": 0.977
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1515.jpg",
+   "bytes": 9907,
+   "sha256": "70ca7a7b9202bd4cd39c905889b4d86f8118c055fcca9063937c154f57e6ea66",
+   "share": 0.953
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1516.jpg",
+   "bytes": 10653,
+   "sha256": "190810ddf1ce161a9ea00dd13b18e06d23cca630d1a41f2d133e3138f25987f9",
+   "share": 0.956
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1517.jpg",
+   "bytes": 10701,
+   "sha256": "b91fef3507b7508a4e74b0c5d5967e327cf7a0c3d3a61ca2384faa46d716da73",
+   "share": 0.956
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/423/1518.jpg",
+   "bytes": 5308,
+   "sha256": "05755588b65a54dd4ea09f8d7554d4af3a93d3f2319a4e4285090ab7b12dcb4c",
+   "share": 0.313
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1511.jpg",
+   "bytes": 8386,
+   "sha256": "0a7dcbe33271fc99f7b2969efaa23d6179f8b9371c2a708c1a464afafcc6ea69",
+   "share": 0.729
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1512.jpg",
+   "bytes": 10749,
+   "sha256": "fe8885e2fbf8dd369e9b5fc4e28816fb2d9755e0fb0a63e55bcb814ace90f5f2"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1513.jpg",
+   "bytes": 10494,
+   "sha256": "4c9fcd50241256025f6190d4875dc4749997db5cd03544fa39c9794ba971b15c"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1514.jpg",
+   "bytes": 10614,
+   "sha256": "4d51949c048f3685aa99ac378657a1f36507470537972cae6849a2e699475786"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1515.jpg",
+   "bytes": 11049,
+   "sha256": "4154fb96023929711ef4ad2eb6c60f3a664599946838edbad49c25b4c2db4fbe"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1516.jpg",
+   "bytes": 10370,
+   "sha256": "319904647f4b3597d8d0be400c2dc738ff56fb53299e044ce426c4c6ef04b487"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1517.jpg",
+   "bytes": 10203,
+   "sha256": "a7f94b96150782d7f5608df69979e0717304681b12b6f0ebc860a9d024fe668a"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/424/1518.jpg",
+   "bytes": 5814,
+   "sha256": "55f2d4ad9367f6411f6a935539e496fbf54edf7f90c7ed063e24696dc187b072",
+   "share": 0.412
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1511.jpg",
+   "bytes": 7530,
+   "sha256": "d0a51454a207b62904fead196340a6826fa372d5773b98e6aa922aa5fc68c041",
+   "share": 0.658
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1512.jpg",
+   "bytes": 10885,
+   "sha256": "0319b85e7f0fac0ff4a9fd5d196ed1346820a78b463729f698723c0e1868534a"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1513.jpg",
+   "bytes": 10904,
+   "sha256": "1ad9c3cee02ad5b776282a9c9245cc60ee1463ca25721fdac17333fc2443cbc3"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1514.jpg",
+   "bytes": 10187,
+   "sha256": "074e9bff58fbfb77bd716bc7c8eccde4acf507045ffb09176d460c59a27de76f"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1515.jpg",
+   "bytes": 10391,
+   "sha256": "058ced27b499cea1ed11df7eb7fd029dc13c95d444407137730a2dcf9d02b4ad"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1516.jpg",
+   "bytes": 10224,
+   "sha256": "c1cb069d2852f487301df015448ec6c9e64409abf74a6de038221c1a0dc08670"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1517.jpg",
+   "bytes": 9580,
+   "sha256": "b081df6c287cd70dfa789c5583bd76c2493dd559637df7dbe9df93997e3582e9"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/425/1518.jpg",
+   "bytes": 6049,
+   "sha256": "a64dd2c7667dbf4237130f25d4f468c5cc55977139897cdfe53d38265ebef6f9",
+   "share": 0.497
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1511.jpg",
+   "bytes": 7680,
+   "sha256": "c4fc3a889c288d64ad9ab0773274a8a1c2738868312ce8976c63fb09f0ec01f0",
+   "share": 0.626
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1512.jpg",
+   "bytes": 10679,
+   "sha256": "69ef85ed048b6c9b7e02f042a4730bdd6379782297f5c31f146c626fa573adfa"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1513.jpg",
+   "bytes": 10235,
+   "sha256": "2ebe8b5c0e06974f24fffea4fcebb3bf45c87a614c6c7e72a8a6d507eefde009"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1514.jpg",
+   "bytes": 9755,
+   "sha256": "dc1b9c3b048ed505c8354f4f1998801af45cf357f232ad4769062e38acec0357"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1515.jpg",
+   "bytes": 9101,
+   "sha256": "34b68cadb4e47a642b41a7f6bc25998735b37c4ff16dfce7390ab11727d1b367"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1516.jpg",
+   "bytes": 9410,
+   "sha256": "3f25ebf09f387e7846c78da843c24e00e1c5d2364aea195bba932ce607d9e770"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1517.jpg",
+   "bytes": 10227,
+   "sha256": "bdc91c98bca8d9bc259e658332ab46577f11c5979366437494bfdbdd94f4cb11"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/426/1518.jpg",
+   "bytes": 5961,
+   "sha256": "53563e3e7ace91fa0fb78371095e2c2ab5cd4d9b81cf18234cd2f733153bc1ec",
+   "share": 0.416
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1511.jpg",
+   "bytes": 6574,
+   "sha256": "0456a532d64f479bdc98debd3f7c9b425c6fd010d1f18afa946a284ea8cd0a25",
+   "share": 0.575
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1512.jpg",
+   "bytes": 10247,
+   "sha256": "0c89ca604ec3703f7b7afe6ac63dcf4786d1df954414d47437ee78d144a97a38"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1513.jpg",
+   "bytes": 10296,
+   "sha256": "e832c47cc98e8b5fe6d6f00d3612700139058fa2412ca9f7ae042c54be9f5a97"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1514.jpg",
+   "bytes": 9582,
+   "sha256": "5733051dfd73b96e4854952e7339bec2bc13fb03add89ea8d109303f03020a42"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1515.jpg",
+   "bytes": 8849,
+   "sha256": "e91e75baf4e0cbdd667cb90b12c3f632055ee142f8c6e6758c2e2f8c1fdf6d55"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1516.jpg",
+   "bytes": 10769,
+   "sha256": "195c0fd733a3a300ce496e4ad123c44933cd204771a50892e00f2aa0b5484fc4"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1517.jpg",
+   "bytes": 11312,
+   "sha256": "8fd6d2ca2294cffb7371db1b70c0cd608c690dedb1c5b984b130933e4a89e074"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/427/1518.jpg",
+   "bytes": 6586,
+   "sha256": "3b8c69e654fb79f1e311c228b0b16432357e0cb2131d6ce5dcde17d18c790adf",
+   "share": 0.466
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1511.jpg",
+   "bytes": 6066,
+   "sha256": "b82fbb7a857852232d8dc201b2e555a42d1dcd1f515ffdc25c9506ccfa9d163e",
+   "share": 0.517
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1512.jpg",
+   "bytes": 10390,
+   "sha256": "a0fd13afc8181e8e0bace47d3136e1173cddd86d71aded15b7803f650add385e"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1513.jpg",
+   "bytes": 9391,
+   "sha256": "578945c18e67bd5e737a9e8a77c369034d7db7452bbef47016cffa1440326757"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1514.jpg",
+   "bytes": 10053,
+   "sha256": "b8b8d7500425469ea5f1377c3850a47ea51410dfba9e84df78831ce285d17ae3"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1515.jpg",
+   "bytes": 11107,
+   "sha256": "50094cbe0e925dd75eac5e31ac2d221d713041788ce5c89c756d3ae37682b8c5"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1516.jpg",
+   "bytes": 10977,
+   "sha256": "3a38f4de7ae0850feef20cd56bd3e19e862f820440a77bcd1b861647b3537026"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1517.jpg",
+   "bytes": 11260,
+   "sha256": "331ebfb068ab92482bd311285a86a441c3b1216d996f164121be2eb28680aa4e"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/428/1518.jpg",
+   "bytes": 7571,
+   "sha256": "78b1311e03cc2e0511c633ae4457ab2349c2fe85dfedb25307fa85b82fd22f74",
+   "share": 0.541
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1511.jpg",
+   "bytes": 5424,
+   "sha256": "b58b5b4ceb1cdf9d5409e403fe4acb9b04b85d2004bbe52c6ae0b76d8f1fafe8",
+   "share": 0.458
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1512.jpg",
+   "bytes": 9365,
+   "sha256": "3a086053d1ea7afbe8c7cca384ab2bbc1c303b97fe42dab2413f302baa2a9ea1"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1513.jpg",
+   "bytes": 10310,
+   "sha256": "1ba4417b55706e4bd64e4a29eea9fd0ffa4321a3f09d7bc020a31e32491b8fa1"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1514.jpg",
+   "bytes": 10811,
+   "sha256": "0959270cca49efbe9b33998a40424e2e8f95996a4d3a0503f5e2f44fb6690a85"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1515.jpg",
+   "bytes": 10883,
+   "sha256": "bc43d961d043fd4588d590d874aab3fd97ff3a7a00f3401c810fd2838a94cee6"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1516.jpg",
+   "bytes": 11019,
+   "sha256": "d1d6b62a2628d7b4a994fcccf9cbf47de2fffb510a8688e75320b8bb0249ee72"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1517.jpg",
+   "bytes": 10312,
+   "sha256": "f6a7265f88bad33b59ad2ee85073619ef2bbf365cc281558341e8dd3ead24cb8"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/429/1518.jpg",
+   "bytes": 7456,
+   "sha256": "0da0f6f8c24894eba82a3578464b3619f14f15830d898dd4dc9a9a50d543af5b",
+   "share": 0.567
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1511.jpg",
+   "bytes": 2513,
+   "sha256": "555dced1000fe59ff351f64eb066ae3685cfc13f086cd9ace95b2cbc5c332f21",
+   "share": 0.134
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1512.jpg",
+   "bytes": 4101,
+   "sha256": "551f326068cebd10d78b2bf30753073ceb9fe222b0f53d31e7d29d3c15b27aca",
+   "share": 0.255
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1513.jpg",
+   "bytes": 3301,
+   "sha256": "c755bd54a3f873f54e3b462f3d7b8f52d9280a649481fb1f14949dcce8fd6d80",
+   "share": 0.16
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1514.jpg",
+   "bytes": 3001,
+   "sha256": "51cc0637cd59ed7863d78a8b3b74efeaa9a21c450f381450a02e4ed3a9751ec7",
+   "share": 0.131
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1515.jpg",
+   "bytes": 10406,
+   "sha256": "1d0ace3b9bf6d9f92343a8b460dffc7dfe341561ce5c7b2766972a6a6498a9d5"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1516.jpg",
+   "bytes": 10475,
+   "sha256": "4e4ab117bb428544decdec41be1ab631759114a487701e72c5d1b03e6b7acaac"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1517.jpg",
+   "bytes": 10534,
+   "sha256": "0e1f0e5b80b7e52507af03608aefd65c80d475672b43a39e7ac3104591cc92bf"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/430/1518.jpg",
+   "bytes": 6769,
+   "sha256": "1b8ce7a690ddb8b657f084d4c4a61b7c77a3c1a2f2f040f7c1adc097e61babbe",
+   "share": 0.501
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/431/1514.jpg",
+   "bytes": 1352,
+   "sha256": "daa6ef0608c35c7e533efe3a1e141d3a9621260fc5fb03057a95fbfc53d2cca9",
+   "share": 0.009
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/431/1515.jpg",
+   "bytes": 10102,
+   "sha256": "d58473149827feadf40b4091717117fcebd5c85061b41616526634c9ec7e5533",
+   "share": 0.99
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/431/1516.jpg",
+   "bytes": 10223,
+   "sha256": "649bf53d32f91170d8f4df65b44a658ee71971190762d5e2e5b08a817c13cd5f"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/431/1517.jpg",
+   "bytes": 10946,
+   "sha256": "db6cf8ff5314ec6817fb4235be0b66173f23e51b0c1a6bea5496a35636f6e3f2"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/431/1518.jpg",
+   "bytes": 7789,
+   "sha256": "6cfd10a410296da42a5af68e9546757b7be5141449a86dae973a96def898aae7",
+   "share": 0.565
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/432/1515.jpg",
+   "bytes": 10406,
+   "sha256": "0ae5f0b9aae4f68826e2115ab5ed84b4e85b635122ec5b63f086dcff273e1aed",
+   "share": 0.927
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/432/1516.jpg",
+   "bytes": 10392,
+   "sha256": "d97d74c9ef55ebf58cf9abf26957f7b8f9b696b0e763be9ae185677282226410"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/432/1517.jpg",
+   "bytes": 10510,
+   "sha256": "400fe8c59a1c9d5a1e0835330543bba30820de506886768a8a3391070da6129b"
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/432/1518.jpg",
+   "bytes": 7994,
+   "sha256": "065ad0205b2e4479b2398f1c9c83a3e5d0ec69b30a75ef87a5bc787f8fa1017a",
+   "share": 0.628
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/433/1515.jpg",
+   "bytes": 7209,
+   "sha256": "f9abbdcdaa5070ccc565a60fc27ab1bda817948058c4b4339fdeb017004526c1",
+   "share": 0.613
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/433/1516.jpg",
+   "bytes": 7134,
+   "sha256": "d6dd4a690f0e5ae28f518d03a3965cc2213ff353aac9867c948259dc67a3e5fd",
+   "share": 0.624
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/433/1517.jpg",
+   "bytes": 6591,
+   "sha256": "89bd4834dc8be76405dbeb999c7df47f3456d082bb9717b3422ff627cb986165",
+   "share": 0.526
+  },
+  {
+   "path": "default/galaxy-eq2x1/10/433/1518.jpg",
+   "bytes": 4505,
+   "sha256": "9bcb840c14161eba4ded7f4031383764469a01e8e74cd7f34f2279d371f0cf1f",
+   "share": 0.297
+  }
+ ]
+}

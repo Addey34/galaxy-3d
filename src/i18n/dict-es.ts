@@ -452,11 +452,11 @@ export const es: Record<MessageKey, string> = {
   'surface.relief.filled':
     '{percent} % de la superficie sin medición, completado por interpolación',
   'surface.relief.coverage':
-    '{measured} % de la superficie medida, {edge} % interpolado en {km} km al borde de la zona medida, {none} % sin medición (esfera de referencia, sin relieve)',
+    '{measured} % de la superficie medida, {edge} % interpolado en {km} km al borde de la zona medida, {none} % sin medición (superficie de referencia, sin relieve)',
   'surface.relief.here.none':
-    'sin medición bajo la mirada: el suelo dibujado es la esfera de referencia, no una superficie medida',
+    'sin medición bajo la mirada: el suelo dibujado es la superficie de referencia, no una superficie medida',
   'surface.relief.here.edge':
-    'borde de la zona medida: relieve interpolado hacia la esfera de referencia',
+    'borde de la zona medida: relieve interpolado hacia la superficie de referencia',
   'settings.surfaceCompare': 'Comparar con el año',
   'settings.surfaceCompare.none': 'Sin comparación',
   'settings.weatherLink': 'Capas meteorológicas de la Tierra…',

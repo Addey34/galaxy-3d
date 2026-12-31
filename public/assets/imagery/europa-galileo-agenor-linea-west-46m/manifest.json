@@ -1,0 +1,119 @@
+{
+  "id": "europa-galileo-agenor-linea-west-46m",
+  "body": "europa",
+  "source": {
+    "url": "https://astrogeo-ard.s3.us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_mosaics/17ESAGENOR03/17ESAGENOR03_GalileoSSI_Equi_1.tif",
+    "bytes": 30923467,
+    "sha256": "71e17255f03b8f2f8c65d8fff3b4f664c8ca3a0460af3ea1099427aa88e26454",
+    "width": 8655,
+    "height": 1861,
+    "channels": 1,
+    "format": "GeoTIFF flottant 32 bits (USGS, I/F)",
+    "productId": "17ESAGENOR03_GalileoSSI_Equi_1",
+    "productVersion": null,
+    "productCreated": null,
+    "productWidth": 8655,
+    "productHeight": 1861,
+    "stretch": {
+      "offset": 73.07,
+      "slope": 324.9
+    },
+    "pixelsPerDegree": 592.1978035897282,
+    "standardParallel": 0,
+    "centerLongitude": 180,
+    "radiusKm": 1560.8,
+    "georeferenceDeviationDeg": {
+      "MaximumLatitude": 0.0015284622776974288,
+      "MinimumLatitude": 0.0001832267866674897,
+      "MinimumLongitude": -0.0009377292355168265,
+      "MaximumLongitude": 0.00026554290650437906
+    }
+  },
+  "region": {
+    "bbox": [
+      133.59375,
+      -46.40625,
+      150.46875,
+      -40.78125
+    ],
+    "levels": [
+      7,
+      8,
+      9
+    ],
+    "writtenLevels": [
+      7,
+      8,
+      9
+    ],
+    "fill": {
+      "base": "europa-voyager-galileossi-global-500m",
+      "level": 5
+    },
+    "dnPerUnit": 1,
+    "toneMatch": {
+      "reference": "Europa_Voyager_GalileoSSI_global_mosaic_500m (Trek), niveau 5",
+      "method": "droite niveau = offset + slope x I/F : la moyenne de l'image va sur celle de la carte générale au même endroit, et 0,3 % des échantillons au plus sont écrêtés de chaque côté",
+      "baseMeanDn": 149.899,
+      "regionMean": 0.236469,
+      "samples": 117941,
+      "note": "Continuité avec la carte générale (éclairage différent), pas un étalonnage radiométrique."
+    },
+    "photometry": {
+      "validSamples": 7547688,
+      "nullSamples": 8559267,
+      "meanReflectance": 149.9185907577851,
+      "maxReflectance": 361.2493896484375,
+      "clippedHighFraction": 0.0022408186453918076,
+      "zeroFraction": 0
+    },
+    "tilesPerLevel": {
+      "7": {
+        "written": 25,
+        "skipped": 23,
+        "filled": 25
+      },
+      "8": {
+        "written": 75,
+        "skipped": 57,
+        "filled": 62
+      },
+      "9": {
+        "written": 234,
+        "skipped": 196,
+        "filled": 121
+      }
+    },
+    "probes": [
+      {
+        "level": 7,
+        "row": 94,
+        "column": 228
+      },
+      {
+        "level": 9,
+        "row": 379,
+        "column": 915
+      }
+    ],
+    "provenance": {
+      "sequence": "17ESAGENOR03",
+      "imageStart": "1998-09-26T03:43:30Z",
+      "imageStop": "1998-09-26T03:45:05Z",
+      "datesReadAt": "https://opus.pds-rings.seti.org/opus/"
+    }
+  },
+  "matrix": {
+    "columnsAtLevelZero": 2,
+    "rowsAtLevelZero": 1,
+    "tileSizePx": 256
+  },
+  "minLevel": 7,
+  "maxLevel": 9,
+  "format": "image/jpeg",
+  "jpegQuality": 85,
+  "path": "default/galaxy-eq2x1",
+  "hash": "5f0a42da5df0",
+  "tileCount": 334,
+  "totalBytes": 2737060
+}

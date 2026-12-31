@@ -16,6 +16,8 @@ export interface RegionSource {
   polar?: PolarFrame;
   /** Le format des échantillons, quand ce ne sont pas des flottants 32 bits. */
   sampleFormat?: string | null;
+  /** Une image plus fine posée sur celle-ci, qui passe devant là où elle a une donnée. */
+  inset?: RegionSource;
   deviations: Record<string, number>;
   label: {
     productId: string;
