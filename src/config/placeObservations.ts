@@ -138,6 +138,7 @@ export function loadFormations(body: string): Promise<NamedFeature[] | null> {
                     approved: '',
                     origin: '',
                     iauId: 0,
+                    ...(n.names ? { names: n.names } : {}),
                   }) satisfies NamedFeature
               )
             )

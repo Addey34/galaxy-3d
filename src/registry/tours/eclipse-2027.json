@@ -1,0 +1,138 @@
+{
+  "$schema": "../schema/tour.schema.json",
+  "id": "eclipse-2027",
+  "title": {
+    "en": "The great eclipse of 2 August 2027",
+    "fr": "La grande éclipse du 2 août 2027",
+    "es": "El gran eclipse del 2 de agosto de 2027",
+    "pt-BR": "O grande eclipse de 2 de agosto de 2027"
+  },
+  "steps": [
+    {
+      "kind": "setMode",
+      "mode": "explo"
+    },
+    {
+      "kind": "setTimeScale",
+      "scale": 1
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-08-02T08:47:00Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth"
+    },
+    {
+      "kind": "diveTo",
+      "place": "Gibraltar",
+      "frameKm": 3000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "2 August 2027, 08:47 UTC. The dark patch on the sea is the shadow of the Moon, as it passes over the Strait of Gibraltar. In Tarifa and Tangier the Sun disappears for more than four and a half minutes; in Cádiz for almost three. In Madrid it is only partly hidden, about 86%.",
+        "fr": "2 août 2027, 08:47 UTC. La tache sombre sur la mer est l’ombre de la Lune, au moment où elle passe sur le détroit de Gibraltar. À Tarifa et à Tanger, le Soleil disparaît plus de quatre minutes et demie ; à Cadix, presque trois. À Madrid, il n’est caché qu’en partie, à 86 % environ.",
+        "es": "2 de agosto de 2027, 08:47 UTC. La mancha oscura sobre el mar es la sombra de la Luna, en el momento en que pasa por el estrecho de Gibraltar. En Tarifa y en Tánger el Sol desaparece más de cuatro minutos y medio; en Cádiz, casi tres. En Madrid solo se oculta en parte, alrededor del 86 %.",
+        "pt-BR": "2 de agosto de 2027, 08:47 UTC. A mancha escura sobre o mar é a sombra da Lua, no momento em que passa pelo estreito de Gibraltar. Em Tarifa e em Tânger o Sol desaparece por mais de quatro minutos e meio; em Cádis, por quase três. Em Madri ele fica só em parte encoberto, cerca de 86%."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-08-02T09:31:00Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Benghazi",
+      "frameKm": 3000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "09:31 UTC. In three quarters of an hour the shadow has run along the coast of Africa, over Algeria and Tunisia, and reached Benghazi, in Libya: more than six minutes of darkness. Around the dark patch, in Europe as in Africa, the Sun is a crescent. In Paris, half of it is hidden.",
+        "fr": "09:31 UTC. En trois quarts d’heure, l’ombre a longé l’Afrique, par l’Algérie et la Tunisie, et atteint Benghazi, en Libye : plus de six minutes de nuit. Autour de la tache, en Europe comme en Afrique, le Soleil est un croissant. À Paris, la moitié en est cachée.",
+        "es": "09:31 UTC. En tres cuartos de hora la sombra ha recorrido la costa de África, por Argelia y Túnez, y ha llegado a Bengasi, en Libia: más de seis minutos de noche. Alrededor de la mancha, tanto en Europa como en África, el Sol es una hoz. En París, la mitad queda oculta.",
+        "pt-BR": "09:31 UTC. Em três quartos de hora a sombra percorreu a costa da África, pela Argélia e pela Tunísia, e chegou a Bengasi, na Líbia: mais de seis minutos de noite. Ao redor da mancha, na Europa como na África, o Sol é uma foice. Em Paris, metade dele fica encoberta."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-08-02T10:06:42Z"
+      }
+    },
+    {
+      "kind": "diveTo",
+      "place": "Luxor",
+      "frameKm": 3000
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "10:06 UTC, near Luxor, in Egypt: the longest moment, 6 min 23 s, with the Sun almost overhead. No eclipse seen from land will last as long until 2114. The one of 12 August 2026 lasted 2 min 18 s at most.",
+        "fr": "10:06 UTC, près de Louxor, en Égypte : le moment le plus long, 6 min 23 s, avec le Soleil presque au-dessus de la tête. Aucune éclipse vue de la terre ferme ne durera autant avant 2114. Celle du 12 août 2026 a duré au plus 2 min 18 s.",
+        "es": "10:06 UTC, cerca de Lúxor, en Egipto: el momento más largo, 6 min 23 s, con el Sol casi en lo más alto. Ningún eclipse visto desde tierra firme durará tanto hasta 2114. El del 12 de agosto de 2026 duró como mucho 2 min 18 s.",
+        "pt-BR": "10:06 UTC, perto de Luxor, no Egito: o momento mais longo, 6 min 23 s, com o Sol quase a pino. Nenhum eclipse visto de terra firme durará tanto até 2114. O de 12 de agosto de 2026 durou no máximo 2 min 18 s."
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "moon",
+      "side": "earth",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Why so long? This is the Moon at that moment, seen from the side: the Sun lights the half on the left, Egypt faces the dark half. That day it is close to the Earth, 357,375 km away, so it looks large. The Sun is far, 151.8 million km away, so it looks a little smaller. And near the equator the ground turns fast, in the same direction as the shadow: it stays under it longer.",
+        "fr": "Pourquoi si long ? Voici la Lune à cet instant, vue de côté : le Soleil éclaire la moitié gauche, l’Égypte est du côté sombre. Ce jour-là, elle est proche de la Terre, à 357 375 km, donc elle paraît grande. Le Soleil est loin, à 151,8 millions de km, donc il paraît un peu plus petit. Et près de l’équateur, le sol tourne vite, dans le même sens que l’ombre : il reste plus longtemps dessous.",
+        "es": "¿Por qué tan largo? Esta es la Luna en ese instante, vista de lado: el Sol ilumina la mitad izquierda y Egipto queda del lado oscuro. Ese día está cerca de la Tierra, a 357 375 km, así que parece grande. El Sol está lejos, a 151,8 millones de km, así que parece algo más pequeño. Y cerca del ecuador el suelo gira deprisa, en el mismo sentido que la sombra: permanece más tiempo debajo.",
+        "pt-BR": "Por que tão longo? Esta é a Lua nesse instante, vista de lado: o Sol ilumina a metade esquerda, e o Egito fica do lado escuro. Nesse dia ela está perto da Terra, a 357.375 km, por isso parece grande. O Sol está longe, a 151,8 milhões de km, por isso parece um pouco menor. E perto do equador o solo gira depressa, no mesmo sentido da sombra: fica mais tempo embaixo dela."
+      }
+    },
+    {
+      "kind": "jumpToDate",
+      "date": {
+        "$date": "2027-02-06T15:59:40Z"
+      }
+    },
+    {
+      "kind": "flyTo",
+      "body": "earth",
+      "from": "moon",
+      "distanceRadii": 4
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "Six months earlier, 6 February 2027, 15:59 UTC, off Uruguay. The Moon passes in front of the Sun too, but it is 402,696 km away: it looks too small to cover it. A ring of Sun remains, and the shadow on the Earth is only a paler patch. From Chile to the Gulf of Guinea, people see this ring.",
+        "fr": "Six mois plus tôt, le 6 février 2027, 15:59 UTC, au large de l’Uruguay. La Lune passe aussi devant le Soleil, mais elle est à 402 696 km : elle paraît trop petite pour le couvrir. Il reste un anneau de Soleil, et l’ombre sur la Terre n’est qu’une tache plus pâle. Du Chili au golfe de Guinée, on voit cet anneau.",
+        "es": "Seis meses antes, el 6 de febrero de 2027, 15:59 UTC, frente a Uruguay. La Luna también pasa por delante del Sol, pero está a 402 696 km: parece demasiado pequeña para cubrirlo. Queda un anillo de Sol, y la sombra sobre la Tierra es solo una mancha más pálida. De Chile al golfo de Guinea se ve ese anillo.",
+        "pt-BR": "Seis meses antes, em 6 de fevereiro de 2027, 15:59 UTC, ao largo do Uruguai. A Lua também passa na frente do Sol, mas está a 402.696 km: parece pequena demais para cobri-lo. Resta um anel de Sol, e a sombra na Terra é só uma mancha mais pálida. Do Chile ao golfo da Guiné, vê-se esse anel."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "If you go and see one: never look at the Sun without eclipse glasses, even when only a thin crescent is left. They come off only while the Sun is entirely hidden, inside the band of total eclipse, and go back on at the first ray. An annular eclipse is watched with glasses from beginning to end.",
+        "fr": "Si vous allez en voir une : ne regardez jamais le Soleil sans lunettes spéciales, même quand il n’en reste qu’un fin croissant. On ne les retire que pendant que le Soleil est entièrement caché, dans la bande de l’éclipse totale, et on les remet au premier rayon. Une éclipse annulaire se regarde avec les lunettes du début à la fin.",
+        "es": "Si vas a ver uno: no mires nunca al Sol sin gafas especiales, ni siquiera cuando solo queda una fina hoz. Solo se quitan mientras el Sol está totalmente oculto, dentro de la banda del eclipse total, y se vuelven a poner con el primer rayo. Un eclipse anular se mira con gafas de principio a fin.",
+        "pt-BR": "Se você for ver um: nunca olhe para o Sol sem óculos especiais, nem mesmo quando só resta uma foice fina. Eles só são retirados enquanto o Sol está totalmente encoberto, dentro da faixa do eclipse total, e voltam ao primeiro raio. Um eclipse anular se olha com óculos do começo ao fim."
+      }
+    },
+    {
+      "kind": "caption",
+      "text": {
+        "en": "What this tour measured and what it represented: the times, the distances and the time without Sun in each city are calculated from the motions of the Sun and the Moon. The record of 6 min 23 s and the year 2114 come from published eclipse tables. The clouds you see are not a forecast: nobody knows yet what the sky will be like that day.",
+        "fr": "Ce que cette visite a mesuré et ce qu’elle a représenté : les heures, les distances et la durée sans Soleil dans chaque ville sont calculées d’après les mouvements du Soleil et de la Lune. Le record de 6 min 23 s et l’année 2114 viennent de tables d’éclipses publiées. Les nuages que vous voyez ne sont pas une prévision : personne ne sait encore quel ciel il fera ce jour-là.",
+        "es": "Qué midió esta visita y qué representó: las horas, las distancias y el tiempo sin Sol en cada ciudad están calculados a partir de los movimientos del Sol y de la Luna. El récord de 6 min 23 s y el año 2114 vienen de tablas de eclipses publicadas. Las nubes que ves no son un pronóstico: nadie sabe todavía qué cielo hará ese día.",
+        "pt-BR": "O que esta visita mediu e o que representou: as horas, as distâncias e o tempo sem Sol em cada cidade são calculados a partir dos movimentos do Sol e da Lua. O recorde de 6 min 23 s e o ano 2114 vêm de tabelas de eclipses publicadas. As nuvens que você vê não são uma previsão: ninguém sabe ainda como estará o céu nesse dia."
+      }
+    }
+  ]
+}

@@ -7,6 +7,8 @@
  * noms, parmi les neuf mille de la Lune, méritent d'être écrits à cette distance-là.
  */
 
+import type { EarthName } from './earthNames';
+
 /** Une formation nommée, telle que le fichier livré la porte. */
 export interface NamedFeature {
   readonly name: string;
@@ -25,6 +27,8 @@ export interface NamedFeature {
   readonly origin: string;
   /** Identifiant de fiche UAI : c'est lui qui rend le nom vérifiable à la source. */
   readonly iauId: number;
+  /** Terre seulement : le même nom dans les autres langues, quand la source le publie. */
+  readonly names?: EarthName['names'];
   /**
    * La position que l'UAI publie, quand `lat` et `lon` en diffèrent : le nom est alors posé là où une photo légendée par l'USGS le
    * montre sur le modèle livré (Hypérion, `scripts/lib/measured-places.mjs`).

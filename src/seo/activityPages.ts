@@ -16,6 +16,7 @@ import type { CelestialConfig } from '@/types';
 import type { Locale } from '@/i18n/locales';
 import type { ActivityRecord } from '@/registry/schema/activity';
 import type { TourScript } from '@/core/tourEngine';
+import { ECLIPSE_TABLE_SOURCE } from '@/core/eclipseStay';
 import {
   evaluateActivityValues,
   fillSlots,
@@ -248,6 +249,19 @@ const TEXT = {
     'pt-BR':
       'Cada valor das respostas é lido dos fatos com fonte das fichas dos corpos, e não digitado. Fontes:',
   },
+  eclipseNote: {
+    en: 'Every figure of the answer key is calculated by Galaxy from the motions of the Sun and the Moon, not typed. The method finds the durations of published tables to the second. Source:',
+    fr: 'Chaque valeur du corrigé est calculée par Galaxy d’après les mouvements du Soleil et de la Lune, et non tapée. La méthode retrouve à la seconde les durées des tables publiées. Source :',
+    es: 'Cada valor de las respuestas lo calcula Galaxy a partir de los movimientos del Sol y de la Luna, no se escribe a mano. El método encuentra las duraciones de las tablas publicadas con una precisión de un segundo. Fuente:',
+    'pt-BR':
+      'Cada valor das respostas é calculado pelo Galaxy a partir dos movimentos do Sol e da Lua, e não digitado. O método reencontra as durações das tabelas publicadas com precisão de um segundo. Fonte:',
+  },
+  eclipseLine: {
+    en: '{publisher}, “{title}”, read on {date}.',
+    fr: '{publisher}, « {title} », lu le {date}.',
+    es: '{publisher}, «{title}», consultado el {date}.',
+    'pt-BR': '{publisher}, “{title}”, consultado em {date}.',
+  },
   editionNote: {
     en: 'Image dates quoted from the product sheets of the imagery editions, not computed. Sources:',
     fr: 'Dates des images citées depuis les fiches de produit des éditions d’imagerie, et non calculées. Sources :',
@@ -413,6 +427,20 @@ function factLines(
       }
       if (detail.retrieved > latest) latest = detail.retrieved;
     }
+    if (value.kind === 'solarEclipse' && !seen.has(ECLIPSE_TABLE_SOURCE.url)) {
+      const { publisher, title, url, accessed } = ECLIPSE_TABLE_SOURCE;
+      seen.add(url);
+      lines.push(
+        `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(
+          fill(TEXT.eclipseLine[locale], {
+            publisher,
+            title,
+            date: longDay(accessed, locale),
+          })
+        )}</a>`
+      );
+      if (accessed > latest) latest = accessed;
+    }
     // Les faits que la valeur LIT dans le catalogue : un fait seul, ou les deux périodes d'un rapport.
     const read: { body: string; fact: keyof typeof QUANTITY }[] =
       value.kind === 'fact'
@@ -569,7 +597,11 @@ function activityPage(
                 (v) => v.kind === 'missionEvent'
               )
             ? TEXT.eventNote[locale]
-            : TEXT.factsNote[locale]
+            : Object.values(activity.values).some(
+                  (v) => v.kind === 'solarEclipse'
+                )
+              ? TEXT.eclipseNote[locale]
+              : TEXT.factsNote[locale]
     )}</p>` + list(facts.lines);
 
   const pupil =

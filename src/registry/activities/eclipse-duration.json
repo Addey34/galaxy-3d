@@ -1,0 +1,265 @@
+{
+  "$schema": "../schema/activity.schema.json",
+  "id": "eclipse-duration",
+  "title": {
+    "en": "Why will this eclipse last so long?",
+    "fr": "Pourquoi cette éclipse dure-t-elle si longtemps ?",
+    "es": "¿Por qué dura tanto este eclipse?",
+    "pt-BR": "Por que este eclipse dura tanto?"
+  },
+  "summary": {
+    "en": "With the eclipses of 2027, pupils find out why the Moon sometimes hides the whole Sun and sometimes leaves a ring, and why the darkness of 2 August lasts more than six minutes.",
+    "fr": "Avec les éclipses de 2027, les élèves trouvent pourquoi la Lune cache parfois tout le Soleil et laisse parfois un anneau, et pourquoi la nuit du 2 août dure plus de six minutes.",
+    "es": "Con los eclipses de 2027, los alumnos descubren por qué la Luna a veces oculta todo el Sol y a veces deja un anillo, y por qué la noche del 2 de agosto dura más de seis minutos.",
+    "pt-BR": "Com os eclipses de 2027, os alunos descobrem por que a Lua às vezes esconde todo o Sol e às vezes deixa um anel, e por que a noite de 2 de agosto dura mais de seis minutos."
+  },
+  "tour": "eclipse-2027",
+  "ages": {
+    "from": 13,
+    "to": 18
+  },
+  "durationMinutes": 50,
+  "difficulty": "medium",
+  "subjects": [
+    "physics",
+    "astronomy"
+  ],
+  "objectives": [
+    {
+      "en": "Work out how wide something looks from its size and its distance.",
+      "fr": "Calculer de quelle largeur paraît un objet à partir de sa taille et de sa distance.",
+      "es": "Calcular lo ancho que parece un objeto a partir de su tamaño y su distancia.",
+      "pt-BR": "Calcular com que largura um objeto aparece a partir do seu tamanho e da sua distância."
+    },
+    {
+      "en": "Explain why the same Moon can hide the whole Sun, or leave a ring.",
+      "fr": "Expliquer pourquoi la même Lune peut cacher tout le Soleil, ou laisser un anneau.",
+      "es": "Explicar por qué la misma Luna puede ocultar todo el Sol o dejar un anillo.",
+      "pt-BR": "Explicar por que a mesma Lua pode esconder todo o Sol ou deixar um anel."
+    },
+    {
+      "en": "Understand that the time spent in a moving shadow depends on our own movement.",
+      "fr": "Comprendre que le temps passé dans une ombre qui avance dépend de notre propre mouvement.",
+      "es": "Comprender que el tiempo que pasamos en una sombra que avanza depende de nuestro propio movimiento.",
+      "pt-BR": "Compreender que o tempo passado em uma sombra que avança depende do nosso próprio movimento."
+    }
+  ],
+  "material": [
+    {
+      "en": "A computer or tablet per group, with a recent web browser (the scene uses WebGL).",
+      "fr": "Un ordinateur ou une tablette par groupe, avec un navigateur récent (la scène utilise WebGL).",
+      "es": "Un ordenador o una tableta por grupo, con un navegador reciente (la escena usa WebGL).",
+      "pt-BR": "Um computador ou tablet por grupo, com um navegador recente (a cena usa WebGL)."
+    },
+    {
+      "en": "A calculator, and the printed pupil sheet below.",
+      "fr": "Une calculatrice, et la fiche élève ci-dessous, imprimée.",
+      "es": "Una calculadora y la ficha del alumno de abajo, impresa.",
+      "pt-BR": "Uma calculadora e a ficha do aluno abaixo, impressa."
+    },
+    {
+      "en": "A sheet or a wide piece of card, about 1 m across, to stand for the shadow.",
+      "fr": "Un drap ou un grand carton, d’environ 1 m de large, pour jouer l’ombre.",
+      "es": "Una sábana o un cartón grande, de alrededor de 1 m de ancho, para hacer de sombra.",
+      "pt-BR": "Um lençol ou um papelão grande, com cerca de 1 m de largura, para fazer o papel da sombra."
+    }
+  ],
+  "values": {
+    "moonAug": {
+      "kind": "solarEclipse",
+      "at": "2027-08-02T10:06:42Z",
+      "quantity": "moonWidthDeg",
+      "decimals": 2
+    },
+    "sunAug": {
+      "kind": "solarEclipse",
+      "at": "2027-08-02T10:06:42Z",
+      "quantity": "sunWidthDeg",
+      "decimals": 2
+    },
+    "moonFeb": {
+      "kind": "solarEclipse",
+      "at": "2027-02-06T15:59:40Z",
+      "quantity": "moonWidthDeg",
+      "decimals": 2
+    },
+    "sunFeb": {
+      "kind": "solarEclipse",
+      "at": "2027-02-06T15:59:40Z",
+      "quantity": "sunWidthDeg",
+      "decimals": 2
+    },
+    "longest": {
+      "kind": "solarEclipse",
+      "at": "2027-08-02T10:06:42Z",
+      "quantity": "totality",
+      "place": {
+        "latitude": 25.5,
+        "longitude": 33.18
+      },
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "still": {
+      "kind": "solarEclipse",
+      "at": "2027-08-02T10:06:42Z",
+      "quantity": "totalityStill",
+      "place": {
+        "latitude": 25.5,
+        "longitude": 33.18
+      },
+      "roundTo": 10,
+      "decimals": 0
+    },
+    "cadiz": {
+      "kind": "solarEclipse",
+      "at": "2027-08-02T08:47:00Z",
+      "quantity": "totality",
+      "place": {
+        "latitude": 36.527,
+        "longitude": -6.288
+      },
+      "roundTo": 10,
+      "decimals": 0
+    }
+  },
+  "parts": [
+    {
+      "title": {
+        "en": "A Moon that is large enough, or not",
+        "fr": "Une Lune assez grande, ou pas",
+        "es": "Una Luna lo bastante grande, o no",
+        "pt-BR": "Uma Lua grande o bastante, ou não"
+      },
+      "teacher": {
+        "en": "Play the tour “The great eclipse of 2 August 2027” with the link below. It gives the distance of the Moon on 2 August and on 6 February. To find how wide something looks, in degrees, multiply its real width by 57.3 and divide by its distance. The Moon is 3,475 km wide, the Sun 1,391,400 km. Never let pupils look at the Sun to check: these widths are found with numbers only.",
+        "fr": "Jouez la visite « La grande éclipse du 2 août 2027 » avec le lien ci-dessous. Elle donne la distance de la Lune le 2 août et le 6 février. Pour savoir de quelle largeur paraît un objet, en degrés, on multiplie sa vraie largeur par 57,3 et on divise par sa distance. La Lune mesure 3 475 km de large, le Soleil 1 391 400 km. Ne laissez jamais les élèves regarder le Soleil pour vérifier : ces largeurs se trouvent seulement par le calcul.",
+        "es": "Reproduce la visita «El gran eclipse del 2 de agosto de 2027» con el enlace de abajo. Da la distancia de la Luna el 2 de agosto y el 6 de febrero. Para saber lo ancho que parece un objeto, en grados, se multiplica su anchura real por 57,3 y se divide por su distancia. La Luna mide 3475 km de ancho, el Sol 1 391 400 km. No dejes nunca que los alumnos miren al Sol para comprobarlo: estas anchuras se hallan solo con cálculos.",
+        "pt-BR": "Reproduza a visita “O grande eclipse de 2 de agosto de 2027” com o link abaixo. Ela dá a distância da Lua em 2 de agosto e em 6 de fevereiro. Para saber com que largura um objeto aparece, em graus, multiplica-se a sua largura real por 57,3 e divide-se pela distância. A Lua tem 3.475 km de largura, o Sol 1.391.400 km. Nunca deixe os alunos olharem para o Sol para conferir: essas larguras se encontram só com cálculos."
+      },
+      "steps": [
+        {
+          "en": "Open the tour with the link on this sheet and play it to the end.",
+          "fr": "Ouvrez la visite avec le lien de cette fiche et suivez-la jusqu’au bout.",
+          "es": "Abre la visita con el enlace de esta ficha y síguela hasta el final.",
+          "pt-BR": "Abra a visita com o link desta ficha e acompanhe-a até o fim."
+        },
+        {
+          "en": "Write down the distance of the Moon on 2 August 2027 and on 6 February 2027, and the distance of the Sun on 2 August.",
+          "fr": "Notez la distance de la Lune le 2 août 2027 et le 6 février 2027, et celle du Soleil le 2 août.",
+          "es": "Anota la distancia de la Luna el 2 de agosto de 2027 y el 6 de febrero de 2027, y la del Sol el 2 de agosto.",
+          "pt-BR": "Anote a distância da Lua em 2 de agosto de 2027 e em 6 de fevereiro de 2027, e a do Sol em 2 de agosto."
+        }
+      ],
+      "questions": [
+        {
+          "id": "august",
+          "prompt": {
+            "en": "How wide do the Moon and the Sun look on 2 August? Which one looks wider?",
+            "fr": "De quelle largeur paraissent la Lune et le Soleil le 2 août ? Lequel paraît le plus large ?",
+            "es": "¿Cuánto miden en el cielo la Luna y el Sol el 2 de agosto? ¿Cuál parece más ancho?",
+            "pt-BR": "Com que largura aparecem a Lua e o Sol em 2 de agosto? Qual parece mais largo?"
+          },
+          "answer": {
+            "en": "The Moon looks about {moonAug}° wide and the Sun {sunAug}°. The Moon is wider: it can hide the whole Sun.",
+            "fr": "La Lune paraît large d’environ {moonAug}° et le Soleil de {sunAug}°. La Lune est plus large : elle peut cacher tout le Soleil.",
+            "es": "La Luna parece medir unos {moonAug}° y el Sol {sunAug}°. La Luna es más ancha: puede ocultar todo el Sol.",
+            "pt-BR": "A Lua parece ter cerca de {moonAug}° e o Sol {sunAug}°. A Lua é mais larga: pode esconder todo o Sol."
+          },
+          "evidence": [
+            "moonAug",
+            "sunAug"
+          ]
+        },
+        {
+          "id": "february",
+          "prompt": {
+            "en": "On 6 February the Sun looks {sunFeb}° wide. And the Moon? What do people in Chile see at the middle of the eclipse?",
+            "fr": "Le 6 février, le Soleil paraît large de {sunFeb}°. Et la Lune ? Que voit-on au Chili au milieu de l’éclipse ?",
+            "es": "El 6 de febrero el Sol parece medir {sunFeb}°. ¿Y la Luna? ¿Qué se ve en Chile en la mitad del eclipse?",
+            "pt-BR": "Em 6 de fevereiro o Sol parece ter {sunFeb}°. E a Lua? O que se vê no Chile no meio do eclipse?"
+          },
+          "answer": {
+            "en": "The Moon looks only {moonFeb}° wide, less than the Sun ({sunFeb}°). It cannot cover it all: a bright ring remains around it.",
+            "fr": "La Lune ne paraît large que de {moonFeb}°, moins que le Soleil ({sunFeb}°). Elle ne peut pas tout couvrir : il reste un anneau brillant autour d’elle.",
+            "es": "La Luna solo parece medir {moonFeb}°, menos que el Sol ({sunFeb}°). No puede cubrirlo todo: queda un anillo brillante a su alrededor.",
+            "pt-BR": "A Lua parece ter só {moonFeb}°, menos que o Sol ({sunFeb}°). Ela não pode cobrir tudo: resta um anel brilhante ao redor dela."
+          },
+          "evidence": [
+            "moonFeb",
+            "sunFeb"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Walking with the shadow",
+        "fr": "Marcher avec l’ombre",
+        "es": "Caminar con la sombra",
+        "pt-BR": "Andar com a sombra"
+      },
+      "teacher": {
+        "en": "Two pupils hold the sheet flat, like a roof, and walk slowly across the room: it is the shadow of the Moon. A third stands still while it passes over; the class counts the seconds. Do it again, but this time the third pupil walks in the same direction as the sheet, more slowly. The time spent underneath grows. The shadow of the Moon crosses the Earth from west to east, and the ground turns from west to east too.",
+        "fr": "Deux élèves tiennent le drap à plat, comme un toit, et traversent lentement la salle : c’est l’ombre de la Lune. Un troisième reste immobile pendant qu’il passe au-dessus de lui ; la classe compte les secondes. Recommencez, mais cette fois le troisième élève marche dans le même sens que le drap, plus lentement. Le temps passé dessous s’allonge. L’ombre de la Lune traverse la Terre d’ouest en est, et le sol tourne aussi d’ouest en est.",
+        "es": "Dos alumnos sujetan la sábana en horizontal, como un techo, y cruzan despacio el aula: es la sombra de la Luna. Un tercero se queda quieto mientras pasa por encima; la clase cuenta los segundos. Repetidlo, pero esta vez el tercer alumno camina en el mismo sentido que la sábana, más despacio. El tiempo que pasa debajo aumenta. La sombra de la Luna cruza la Tierra de oeste a este, y el suelo también gira de oeste a este.",
+        "pt-BR": "Dois alunos seguram o lençol na horizontal, como um teto, e atravessam a sala devagar: é a sombra da Lua. Um terceiro fica parado enquanto ela passa por cima; a turma conta os segundos. Repitam, mas desta vez o terceiro aluno anda no mesmo sentido do lençol, mais devagar. O tempo embaixo aumenta. A sombra da Lua atravessa a Terra de oeste para leste, e o solo também gira de oeste para leste."
+      },
+      "steps": [
+        {
+          "en": "Time how long you stay under the sheet standing still, then walking.",
+          "fr": "Chronométrez le temps passé sous le drap immobile, puis en marchant.",
+          "es": "Cronometrad el tiempo que pasáis bajo la sábana quietos y luego caminando.",
+          "pt-BR": "Cronometrem o tempo que passam embaixo do lençol parados e depois andando."
+        },
+        {
+          "en": "Discuss in your group, then answer.",
+          "fr": "Discutez en groupe, puis répondez.",
+          "es": "Debatid en grupo y luego responded.",
+          "pt-BR": "Discutam em grupo e depois respondam."
+        }
+      ],
+      "questions": [
+        {
+          "id": "turning",
+          "prompt": {
+            "en": "Near Luxor the Sun stays hidden for about {longest}. How long would it be if the Earth did not turn: more, or less?",
+            "fr": "Près de Louxor, le Soleil reste caché environ {longest}. Si la Terre ne tournait pas, serait-ce plus long ou plus court ?",
+            "es": "Cerca de Lúxor el Sol queda oculto unos {longest}. Si la Tierra no girara, ¿sería más o menos tiempo?",
+            "pt-BR": "Perto de Luxor o Sol fica escondido por cerca de {longest}. Se a Terra não girasse, seria mais ou menos tempo?"
+          },
+          "answer": {
+            "en": "Less: about {still} instead of {longest}. The ground follows the shadow, so the shadow takes longer to leave it behind.",
+            "fr": "Plus court : environ {still} au lieu de {longest}. Le sol suit l’ombre, qui met donc plus de temps à le dépasser.",
+            "es": "Menos: unos {still} en lugar de {longest}. El suelo sigue a la sombra, que tarda más en dejarlo atrás.",
+            "pt-BR": "Menos: cerca de {still} em vez de {longest}. O solo acompanha a sombra, que demora mais para deixá-lo para trás."
+          },
+          "evidence": [
+            "longest",
+            "still"
+          ]
+        },
+        {
+          "id": "edge",
+          "level": "high",
+          "prompt": {
+            "en": "The same day the shadow also passes over Cádiz, in Spain, but only for about {cadiz}. Cádiz is near the edge of the shadow’s path. Draw a circle for the shadow and explain.",
+            "fr": "Le même jour, l’ombre passe aussi sur Cadix, en Espagne, mais seulement pendant environ {cadiz}. Cadix est près du bord du chemin de l’ombre. Dessinez un cercle pour l’ombre et expliquez.",
+            "es": "El mismo día la sombra pasa también por Cádiz, en España, pero solo durante unos {cadiz}. Cádiz está cerca del borde del camino de la sombra. Dibuja un círculo que haga de sombra y explícalo.",
+            "pt-BR": "No mesmo dia a sombra passa também por Cádis, na Espanha, mas só por cerca de {cadiz}. Cádis fica perto da borda do caminho da sombra. Desenhe um círculo para a sombra e explique."
+          },
+          "answer": {
+            "en": "A place in the middle of the path crosses the circle along its full width. A place near the edge only cuts across a short piece of it: {cadiz}, against {longest} near Luxor, where the shadow is also larger.",
+            "fr": "Un lieu au milieu du chemin traverse le cercle dans toute sa largeur. Un lieu près du bord n’en coupe qu’un petit morceau : {cadiz}, contre {longest} près de Louxor, où l’ombre est aussi plus large.",
+            "es": "Un lugar en el centro del camino cruza el círculo a todo lo ancho. Un lugar cerca del borde solo corta un trozo corto: {cadiz}, frente a {longest} cerca de Lúxor, donde la sombra es también más grande.",
+            "pt-BR": "Um lugar no meio do caminho atravessa o círculo em toda a largura. Um lugar perto da borda corta só um pedaço curto: {cadiz}, contra {longest} perto de Luxor, onde a sombra também é maior."
+          },
+          "evidence": [
+            "cadiz",
+            "longest"
+          ]
+        }
+      ]
+    }
+  ]
+}

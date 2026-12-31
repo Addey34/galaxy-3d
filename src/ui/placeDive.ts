@@ -8,11 +8,12 @@
  * La plongée ne choisit donc aucune donnée, elle ne fait que rapprocher.
  */
 import * as THREE from 'three';
+import { earthNameIn } from '@/core/earthNames';
 import { iauLongitudeToSceneLongitude } from '@/core/gazetteer';
 import { createMarkerIntent } from '@/core/markerIntent';
 import { altitudeToFrame, diveDistance } from '@/core/placeDive';
 import { viewAnglesFromDirection } from '@/core/viewAngles';
-import { t } from '@/i18n';
+import { getLocale, t } from '@/i18n';
 import { bodyDisplayName } from '@/i18n/bodyText';
 import { prefersReducedMotion } from '@/utils/reducedMotion';
 import type { CameraSystem } from '@/components/systems/CameraSystem';
@@ -338,7 +339,8 @@ export function setupPlaceDive(
     if (!feature) return false;
     const started = dive({
       body,
-      name,
+      // Le repère parle la langue de l'interface : une visite nomme « Luxor », un Français lit « Louxor ».
+      name: earthNameIn(feature, getLocale()),
       lat: feature.lat,
       lon: feature.lon,
       diameterKm: frameKm ?? feature.diameterKm,

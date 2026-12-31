@@ -72,6 +72,14 @@ const SPIN_QUANTITIES = [
   'turnsPerYear',
 ] as const;
 
+/** Ce qu'une activité sait tirer d'une éclipse de Soleil datée : la largeur apparente des deux disques, et le temps de nuit en un lieu. */
+const ECLIPSE_QUANTITIES = [
+  'moonWidthDeg',
+  'sunWidthDeg',
+  'totality',
+  'totalityStill',
+] as const;
+
 const value = z.discriminatedUnion('kind', [
   z
     .object({
@@ -154,6 +162,27 @@ const value = z.discriminatedUnion('kind', [
       kind: z.literal('spin'),
       body: kebab,
       quantity: z.enum(SPIN_QUANTITIES),
+      decimals,
+    })
+    .strict(),
+  /**
+   * Une éclipse de Soleil datée, calculée (`core/eclipseStay.ts`) : la largeur apparente de la Lune ou du Soleil vue du centre de la
+   * Terre, ou le temps pendant lequel le Soleil est entièrement caché en un lieu, arrondi à `roundTo` secondes. `totalityStill` : le même
+   * temps si le sol ne tournait pas.
+   */
+  z
+    .object({
+      kind: z.literal('solarEclipse'),
+      at: z.iso.datetime(),
+      quantity: z.enum(ECLIPSE_QUANTITIES),
+      place: z
+        .object({
+          latitude: z.number().min(-90).max(90),
+          longitude: z.number().min(-180).max(180),
+        })
+        .strict()
+        .optional(),
+      roundTo: z.number().int().positive().optional(),
       decimals,
     })
     .strict(),
@@ -345,6 +374,15 @@ export const activitySchema = z
           code: 'custom',
           path: ['values', name, 'body'],
           message: 'un survol nomme son corps, un périhélie non',
+        });
+      if (
+        v.kind === 'solarEclipse' &&
+        v.quantity.startsWith('totality') !== (v.place !== undefined)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['values', name, 'place'],
+          message: 'une durée se compte en un lieu, une largeur apparente non',
         });
       if ('agrees' in v && v.agrees !== undefined) {
         used.add(v.agrees.value);
