@@ -93,7 +93,7 @@ test('s’ouvre avec ses mondes et ses résultats même sans fiche ouverte avant
   const panel = page.locator(PANEL);
   await expect(panel.locator('.lab-card')).toHaveCount(3);
   await expect(panel.locator('.lab-card[data-body="moon"]')).toContainText(
-    /\d N/
+    /\d\sN/
   );
 });
 
